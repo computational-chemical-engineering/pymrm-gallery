@@ -1,7 +1,7 @@
 # A2.4: Tanks in series
 
 **Catalog ID:** `A2.4` · **Section:** A · **Tier:** T0 · **Priority:** P1 ·
-**Structures:** `S1`, `S3`, `S5` · **Data tier:** 6 (no measurement exists)
+**Structures:** `S1`, `S3`, `S5` · **Data tier:** 6 (no measurement used)
 
 Built from Octave Levenspiel, *Chemical Reaction Engineering*, **3rd edition,
 John Wiley & Sons (1999), ISBN 0-471-25424-X**, **Chapter 14 "The
@@ -18,36 +18,41 @@ p. 303 in Chapter 13**, which Fig. 14.7's own annotation names.
 
 ## What the page shows
 
-The tanks-in-series model has one adjustable number, and Chapter 14 fits it three
-times. Reproducing an RTD from an $N$ fitted to that same RTD would be a goodness
-of fit, so the page does not do it. It fits $N$ where Levenspiel fits it (from
-**two moments**, in worked example E14.4) and then asks what the fit is worth on
+Levenspiel's worked example E14.4 represents a vessel with a mean residence time
+of 60 s and a variance of 900 s² by four equal stirred tanks. **A mean and a
+variance do not fix the outlet concentration of a first-order reactor at high
+conversion, and the tanks-in-series fit can be wrong on either side.** Five tanks
+of 9, 9, 9, 9 and 24 s have the same mean and variance, and at $k\bar t = 10$ they
+let through 23.2 % <!-- claim: ambiguity_first_order_max_gap --> less than the four tanks. A vessel in which 4 % of the feed
+bypasses five equal tanks of 12.5 s without delay has them too, and it lets through 6.5 <!-- claim: ambiguity_bypass_ratio_kt10 --> times as
+much. All three vessels convert more than 95 % there, so the difference matters
+for what is left in the outlet and much less for the conversion.
+
+The tanks-in-series model has one adjustable number, $N$. Chapter 14 finds it from
+two moments in worked example E14.4 and from a peak width in E14.3. Reproducing an
+RTD from an $N$ fitted to that same RTD would be a goodness of fit, so the page does
+not do it. It fits $N$ where E14.4 fits it and then asks what the fit is worth on
 quantities held out of it.
 
-**The headline is a limit, not an agreement.** E14.4 reads $\bar t = 60$ s and
-$\sigma^2 = 900$ s² off a pair of tracer curves and concludes "4 tanks". A chain
-of five *unequal* tanks of 9, 9, 9, 9 and 24 s has
+- **Outlet concentration and conversion are different statements.** The gap of the
+  five-tank chain is 23.2 % in first-order outlet concentration and only
+  0.16 % <!-- claim: ambiguity_conversion_gap_kt10 --> in *conversion* (99.334 % against 99.488 %). Over the whole sweep the
+  relative gap in conversion never exceeds 0.38 % <!-- claim: ambiguity_conversion_max_gap -->.
+- **The gap grows with conversion**: 1.53 % at $k\bar t = 2$, 69.7 % <!-- claim: ambiguity_conc_gap_kt50 --> at
+  $k\bar t = 50$, so the value at $k\bar t = 10$ is not a maximum.
+- **The limit over all chains of ideal stirred tanks** with $T = \sum t_i$ and
+  $S = \sum t_i^2$ is closed form at first order: the lowest outlet concentration is
+  $C/C_0 = e^{-k(T-\sqrt S)}/(1+k\sqrt S)$, approached by one 30 s tank followed by
+  30 s of plug flow. It is 83.1 % <!-- claim: ambiguity_family_sup_gap --> below the four tanks at $k\bar t = 10$. Within chains of
+  ideal stirred tanks, E14.4's two numbers fix the first-order outlet concentration
+  only to within a factor of 5.9 <!-- claim: ambiguity_family_factor --> there; four equal tanks are the end of that range
+  with the highest outlet concentration.
+- **A vessel with bypass can lie outside this range.** The vessel with the 4 %
+  bypass lets through 0.0434 <!-- claim: ambiguity_bypass_outlet_kt10 --> of the feed, against 0.0067 for the four tanks.
+- **At second order the order of the tanks matters too**: the gap at
+  $kC_0\bar t = 10$ is 6.1 % <!-- claim: ambiguity_second_order_max_gap --> with the 24 s tank last and 0.05 % <!-- claim: ambiguity_second_order_gap_large_first --> with it first.
 
-$$\textstyle\sum t_i = 60\ \text{s},\qquad \sum t_i^2 = 4(81)+576 = 900\ \text{s}^2$$
-
-These are exactly the two numbers the method uses. Three things have to be said carefully
-about what follows, and the page says all three:
-
-- the difference is **23.2 % <!-- claim: ambiguity_first_order_max_gap --> in outlet concentration**, first order, and only
-  **0.16 %** in *conversion* (99.334 % against 99.488 %). Over the whole sweep
-  the relative gap in conversion never exceeds 0.38 %;
-- 23.2 % is the value at $k\bar t = 10$, and it is **monotone** (1.53 % at
-  $k\bar t = 2$, 69.7 % at $k\bar t = 50$), so it is where the sweep stops, not a
-  maximum over it;
-- it is **one chain**, hence a lower bound. Over *every* chain matching the same
-  two moments the supremum is closed form (the extremal chain has at most two
-  distinct tank sizes, by a two-line Lagrange argument, and the bound is
-  $\ln(1+k\sqrt S) + k(T-\sqrt S)$): **83.1 %** at $k\bar t = 10$, approached by
-  one 30 s tank followed by 30 s of plug flow. E14.4's two numbers pin the outlet
-  concentration only to within a factor of 5.9 there.
-
-The exit curves differ by 6.9 % of the peak, and the second-order gap is 6.1 %.
-Two moments do not determine a conversion, and the page measures by how much.
+The exit curves of the two chains differ by 6.9 % <!-- claim: ambiguity_rtd_peak_gap --> of the peak.
 
 ## Five printed defects, each proved from the book's own arithmetic
 
@@ -60,8 +65,9 @@ Two moments do not determine a conversion, and the page measures by how much.
    under that corrected form the annotation's threshold $N>50$ is exactly
    $\mathbf{D}/uL < 0.01$, the printed validity limit of the very figure it
    points at. Read literally the rule sends a reader at $N = 64$ to
-   $\mathrm{Pe} = 0.0078$ instead of 128: 138 % wrong in conversion at
-   $k\bar t = 2$, against 0.053 % de-inverted. Reported, not repaired.
+   $\mathrm{Pe} = 0.0078$ instead of 128: 138 % <!-- claim: defect_fig147_printed_rule_reldev --> too high in outlet concentration
+   (conversion 66.7 % <!-- claim: defect_fig147_printed_rule_conversion --> instead of 86.0 % <!-- claim: defect_fig147_tanks_conversion -->) at $k\bar t = 2$, first order, against
+   0.053 % <!-- claim: defect_fig147_derived_rule_reldev --> for the corrected ratio. Reported, not repaired.
 1. **A factor of two.** Section 14.2 (p. 328) prints, for equal final conversion,
    $V_{N\,\text{tanks}}/V_p = 1 + k\bar t_i = 1 + k\bar t/(2N)$. With the book's
    own $\bar t = N\bar t_i$ those differ by two. Expanding the book's own Eq. 9
@@ -94,16 +100,20 @@ printed.
   equal tanks in series *is* `construct_convflux_upwind` + `construct_div` on
   $N$ cells, exactly, so the model's numerical diffusion is $u L/(2N)$ and the
   equivalent Péclet number is $\mathrm{Pe} = 2N$, which is Fig. 14.7's printed
-  annotation the right way up (defect 0 above). With the rule de-inverted, the
-  two models' first-order conversions agree to 0.71 % at worst for $N\ge16$,
-  $k\bar t\le2$, and disagree by 44 % at $N=2$, $k\bar t=5$. Matching on the
+  annotation the right way up (defect 0 above). The relation itself is known: equal variances give $N \cong \mathrm{Pe}/2 + 1/2$
+  (Froment, De Wilde and Bischoff 2011, p. 705, eq. 12.7.2-7b), and $\mathrm{Pe} = 2N$ is its limit
+  for many tanks. With the ratio corrected, the
+  two models' first-order outlet concentrations differ by 0.71 % <!-- claim: disp_reldiff_window_max --> at worst for $N\ge16$,
+  $k\bar t\le2$, and by 44 % <!-- claim: disp_reldiff_max --> at $N=2$, $k\bar t=5$ (4.0 % <!-- claim: disp_conversion_diff_max --> in conversion). Part of
+  this last gap comes from the matching rule: at equal closed-vessel variance it is
+  25.6 % <!-- claim: disp_reldiff_max_equal_variance -->. Matching on the
   closed-vessel variance or on the conversion instead of on the small-deviation
   variance shifts Pe by an $O(1)$ offset (1.01 and 1.34 at $N=64$), so the three
   rules agree to $O(1/N)$ relatively and the page says so.
 - **A caution about outflow boundaries.** The usual PDE outflow, zero-gradient,
   reconstructs the exit face to second order: right for a discretised PDE, wrong
   when the cell count is a physical parameter. It costs **5.9 % <!-- claim: outflow_bc_relerr_N2 -->
-  at $N=2$ and 3.8 % <!-- claim: outflow_bc_relerr_N4 --> at $N=4$** and decays as
+  at $N=2$ and 3.8 % <!-- claim: outflow_bc_relerr_N4 --> at $N=4$** in outlet concentration (first order, $k\bar t = 2$) and decays as
   $N^{-0.87}$, i.e. it is indistinguishable from ordinary discretisation error and
   is not it. `model.py` uses the boundary `{"outflow": True}` (pymrm pitfall P6);
   the page also builds the stirred exit by hand (no flux on the exit face, the
@@ -129,19 +139,48 @@ stochastic and the seed is set anyway.
 
 ## What this page cannot conclude
 
-- **Nothing is validated against experiment.** Chapter 14 contains no measurement
-  of any kind. Every comparison is against the book's arithmetic or an analytical
+- **Nothing is validated against experiment.** The worked examples
+  contain no measurement with a source. The problems print tracer tables, also without
+  a source, and Problems 14.10 and 14.11 ask for the conversion both from the fitted
+  tanks and directly from the table; this page does not use them. Every comparison is against the book's arithmetic or an analytical
   limit.
 - **Independence is assumed, not tested.** Levenspiel's own footnote flags laminar
   flow as a case where it fails; the additivity check would pass anyway.
 - **The equal-tank assumption cuts both ways.** The page cannot say the vessel *is*
   four equal tanks either, only that the two chains are indistinguishable by the
   two-moment method.
-- **Fig. 14.3's $E_{\theta,\text{inf}}$ annotation is not settled.** The two
-  inflection points have different heights (0.4267 and 0.6943 of the maximum at
-  $N=4$) and the figure draws one level. Both are reported and neither is scored.
-- **E14.3 is scoped out.** Its data live only in the curve of Fig. E14.3a, and no
-  curve is traced anywhere on this page.
+- **Fig. 14.3's $E_{\theta,\text{inf}}$ annotation is not settled.** The figure
+  draws both inflection points, the left one lower than the right one, but prints one
+  ratio for them: 0.55 for $N=4$ and 0.61 for $N\ge10$, with the arrow at the
+  right-hand point. At $N=4$ the two heights are 0.427 <!-- claim: fig143_Einf_lo_N4 --> and 0.694 <!-- claim: fig143_Einf_hi_N4 --> of the maximum, so
+  0.55 is neither. The page reports both heights and does not score the annotation.
+- **E14.3 is not reproduced here.** It fits a recycle model to a curve with three
+  peaks; its inputs are printed on Fig. E14.3a.
 - **Exact reproductions are bounds, not values.** Several claims reproduce a
   printed number to 0; they are bounds at 1e-12 with their basis, checked on every
   run. Five identities no break row can move are registered as structural.
+
+## Corrections
+
+- 2026-12-23: said Chapter 14 contains no measurement of any kind. Its problems print
+  tracer tables (14.1, 14.8, 14.10 and 14.11), without a source.
+- 2026-12-23: called the four-tank fit the least-converting vessel with E14.4's two
+  moments and the conservative end. That holds for chains of ideal stirred tanks at
+  first order only; a vessel with a 4 % bypass and the same moments converts less.
+- 2026-12-23: gave 138 % (the printed rule of Fig. 14.7), 0.71 % and 44 % (tanks
+  against dispersion) as differences in conversion. They are differences in outlet
+  concentration.
+- 2026-12-23: said Fig. 14.3 draws a single inflection level. It draws two and prints
+  one ratio for them.
+- 2026-12-23: said Chapter 14 fits $N$ three times, in E14.1, E14.2 and E14.4, and
+  from data only in E14.4. E14.1 and E14.2 find no $N$; E14.4 finds it from two
+  moments and E14.3 from a peak width.
+- 2026-12-23: said the data of E14.3 exist only as a curve. Its inputs are printed as
+  numbers on Fig. E14.3a.
+- 2026-12-23: said all seven annotations of Fig. 14.3 are reproduced. The five
+  algebraic ones and the 2 % threshold are; the two printed inflection heights are not.
+- 2026-12-23: said pymrm has no pure-outflow boundary condition. It has
+  `{"outflow": True}`, which `model.py` uses.
+- 2026-12-23: said the closed-form bound holds for any staged model fitted on a mean
+  and a variance. It holds for a first-order reaction in a chain of ideal stirred
+  tanks without bypass or recycle.

@@ -1042,24 +1042,24 @@ models:
     slug: tanks-in-series
     title: "Tanks in series: what two moments of an RTD do and do not buy you"
     description: >
-      The tanks-in-series model has one adjustable number, and Levenspiel's Chapter 14
-      fits it three times. Fitting N to an RTD and then reporting that the RTD comes
-      back is a goodness of fit, so this page fits N where the chapter fits it - from
-      two moments, in worked example E14.4 - and then tests the consequences that were
-      held out of the fit: the shape of the exit curve, the F curve, first- and
-      second-order conversion, the macrofluid conversion, and Eq. 4's additivity.
-      All three worked examples reproduce with zero deviation and all seven Fig. 14.3
-      annotations to 3e-15, including the printed threshold "error < 2 % for N > 5",
-      which root-finds to N = 5.2004 and is therefore correct at the tightest integer.
-      The headline is a limit rather than an agreement: a five-stage chain of
-      9, 9, 9, 9, 24 s matches E14.4's measured mean and variance EXACTLY and differs
-      by 23.2 % in outlet concentration at k tbar = 10 (0.16 % in conversion), while
-      the closed-form supremum over every chain matching those two moments is 83.1 %
-      there. Along the way the model turns out to be the first-order upwind
-      finite-volume scheme on N cells, so its equivalent Peclet number is 2N - which
-      makes the chapter's opening claim about the dispersion model quantitative and
-      de-inverts the chapter's own printed rule on Fig. 14.7 - and five printed
-      defects are proved from the book's own arithmetic.
+      The tanks-in-series model has one adjustable number, N. Levenspiel's Chapter 14
+      finds it from two moments in worked example E14.4 and from a peak width in E14.3.
+      A mean and a variance do not fix the outlet concentration of a first-order reactor
+      at high conversion, and the tanks-in-series fit can be wrong on either side. With
+      E14.4's two moments (60 s and 900 s^2) and k tbar = 10, five tanks of 9, 9, 9, 9
+      and 24 s let through 23.2 % less than the four fitted tanks (0.16 % in
+      conversion), and a vessel in which 4 % of the feed bypasses five equal tanks of
+      12.5 s without delay lets through 6.5 times as much. For chains of ideal stirred tanks only, the
+      first-order limit is closed form: 83.1 % below the four tanks. The page fits N
+      where E14.4 fits it and tests what was held out of the fit: the exit curve, the F
+      curve, first- and second-order conversion, the macrofluid conversion and Eq. 4's
+      additivity. Three of the four worked examples reproduce with zero deviation. The
+      five algebraic annotations of Fig. 14.3 are reproduced to below 1e-10, and the
+      threshold "error < 2 % for N > 5" is confirmed (2 % is crossed at N = 5.20); the
+      two printed inflection heights are not reproduced. The model is the first-order
+      upwind finite-volume scheme on N cells, so its equivalent Peclet number is 2N,
+      which corrects the inverted rule printed on Fig. 14.7; five printed defects are
+      proved from the book's own arithmetic.
     section: A
     status: published
     page: pages/A2.4-tanks-in-series/
@@ -1144,20 +1144,21 @@ models:
 
       THE HEADLINE IS A LIMIT, NOT AN AGREEMENT. A five-stage chain with residence
       times 9, 9, 9, 9 and 24 s has sum(t_i) = 60 s and sum(t_i^2) = 900 s^2 - exactly
-      E14.4's two measured numbers, both deviations 0 and asserted in code - and its
+      E14.4's two numbers, both deviations 0 and asserted in code - and its
       exit curve differs by 6.9 % of the peak and its first-order OUTLET
-      CONCENTRATION by 23.2 % at k tbar = 10 (6.1 % second order). Stated carefully,
+      CONCENTRATION by 23.2 % at k tbar = 10 (at second order 6.1 % with the 24 s tank
+      last and 0.05 % with it first). Stated carefully,
       because each of these is a way of overstating it: that is a CONCENTRATION gap,
       not a conversion gap (the two chains convert 99.334 % and 99.488 %, and the
-      relative conversion gap never exceeds 0.38 % anywhere); it is the value at the
-      right-hand edge of the sweep and is monotone (1.53 % at k tbar = 2, 69.7 % at
-      50); and it is one chain, hence a LOWER BOUND. The supremum over every chain
-      matching both moments is closed form - the Lagrange condition has at most two
-      roots, so every extremal chain has at most two distinct tank sizes, and the
-      bound ln(1+k sqrt(S)) + k(T - sqrt(S)) is proved rather than searched - and
-      equals 83.1 % at k tbar = 10, i.e. a factor of 5.9, approached by one 30 s tank
-      followed by 30 s of plug flow. The ambiguity is one-sided: no admissible chain
-      converts LESS than Levenspiel's four equal tanks. The pymrm unequal chain
+      relative conversion gap never exceeds 0.38 % anywhere); it is monotone in k tbar
+      (1.53 % at 2, 69.7 % at 50), so it is not a maximum; and it is one chain, hence a LOWER BOUND. The first-order limit over every chain of ideal stirred tanks matching both moments is closed form - the Lagrange condition has at most two
+      roots, so every extremal chain has at most two distinct tank sizes, and the lowest outlet C/C0 = exp(-k(T - sqrt(S)))/(1 + k sqrt(S)) is proved rather
+      than searched - and lies 83.1 % below the four tanks at k tbar = 10, i.e. a factor of 5.9, approached by one 30 s tank
+      followed by 30 s of plug flow. Among
+      these chains, at first order, none converts LESS than four equal tanks. A real
+      vessel can: 4 % bypass without delay around five equal tanks of 12.5 s has the same mean and
+      variance and lets through 0.0434 of the feed at k tbar = 10, 6.5 times as much as
+      the four tanks, so the fit is no safe limit for a real vessel. The pymrm unequal chain
       reproduces the staged product prod(1+k t_i)^-1 to 8.3e-17, so this is physics
       and not a solver artefact. It is not a criticism of E14.4 - Levenspiel says
       plainly that the tanks are assumed equal - it is the measured worth of the
@@ -1171,9 +1172,10 @@ models:
       0.988 implicit Euler), Simpson panels (3.98) and, in the dispersion comparison
       only, the grid (2.07 with van Leer, 1.29 without) - are all measured. The
       scheme's numerical diffusion u*dz/2 gives Pe = 2N, which makes the chapter's
-      opening claim quantitative: at Pe = 2N the two models' first-order conversions
-      differ by at most 0.71 % for N >= 16 and k tbar <= 2, and by 44.4 % at N = 2,
-      k tbar = 5, the gap falling as N^-1.79. Root-finding the Peclet number that
+      opening claim quantitative: at Pe = 2N the two models' first-order outlet
+      concentrations differ by at most 0.71 % for N >= 16 and k tbar <= 2, and by 44.4 %
+      at N = 2, k tbar = 5 (4.0 % in conversion; 25.6 % in outlet concentration at equal
+      closed-vessel variance), the gap falling as N^-1.79. Root-finding the Peclet number that
       actually reproduces N tanks gives 0.9895 of 2N at N = 64, k tbar = 0.5 and
       0.6213 of it at N = 4, k tbar = 5; matching the closed-vessel variance instead
       leaves an O(1) offset (2N - Pe = 1.008 at N = 64), so the three matching rules
@@ -1189,9 +1191,11 @@ models:
       to 0; and under the corrected form the annotation's own threshold N > 50 is
       exactly D/uL < 0.01, the printed validity limit of the very figure it points
       at, to 0. Read as printed it sends a reader at N = 64 to Pe = 0.0078 instead of
-      128 - 138 % wrong in conversion at k tbar = 2, against 0.053 % de-inverted. So
-      Pe = 2N is not merely derived here rather than borrowed: it is the chapter's
-      own rule, corrected, and that is the page's strongest contribution.
+      128 - 138 % too high in outlet concentration (conversion 66.7 instead of 86.0 %) at
+      k tbar = 2, against 0.053 % for the corrected ratio. Pe = 2N is the chapter's own
+      rule, corrected. The relation itself is known: equal variances give
+      n close to Pe/2 + 1/2 (Froment, De Wilde and Bischoff 2011, p. 705, eq. 12.7.2-7b), and
+      Pe = 2N is its limit for many tanks.
       (1) Section 14.2, p. 328: V_Ntanks/V_p = 1 + k tbar_i = 1 + k tbar/(2N). With
       the book's own tbar = N tbar_i the two right-hand sides differ by a factor of
       EXACTLY 2 - a limit, extrapolated to x = 0 rather than fitted, because a finite
@@ -1213,16 +1217,14 @@ models:
       tbar^N is required for the kernel to normalise, and the book prints the raised
       form itself two pages later in E14.4.
 
-      A PYMRM FINDING, not a Levenspiel one. There is no pure-outflow boundary
-      condition in the library. The nearest, zero-gradient, makes the operator
-      reconstruct the exit face to second order as (9 C_N - C_N-1)/8 - correct for a
-      discretised PDE, a MODELLING error here, because a perfectly mixed tank
-      discharges its own contents. It costs 5.9 % at N = 2 and 3.8 % at N = 4 and
-      decays as N^-0.87, which is exactly what an ordinary first-order discretisation
-      error looks like and is the reason it would be dismissed. The page suppresses
-      the boundary flux (b=1, d=0) and adds the outflow as a
-      construct_coefficient_matrix sink on the last tank, which is exact. Worth a
-      documented recipe or a bc kind in pymrm itself.
+      THE OUTFLOW BOUNDARY. Use {"outflow": True} for a chain of tanks. A perfectly
+      mixed tank discharges its own contents. The zero-gradient condition reconstructs
+      the exit face as (9 C_N - C_N-1)/8, which is right for a discretised PDE and wrong
+      here: at first order and k tbar = 2 it costs 5.9 % of the outlet concentration at
+      N = 2 and 3.8 % at N = 4, and it decays as N^-0.87, like an ordinary discretisation
+      error. The page also builds the stirred exit by hand (b=1, d=0 on the exit face and
+      a construct_coefficient_matrix sink on the last tank) and shows that it is the same
+      operator.
 
       WHAT IS STRUCTURAL, AND SAID SO. The agreement with Eq. 9 is an identity against
       the physics - but not against the assembly. Two of its four break rows resolve
@@ -1238,23 +1240,24 @@ models:
       Brent-refined rather than sampled, which is what Eq. 4's parenthesis "(all of
       the same size)" is worth. Eq. 3's two printed variance columns are the same
       number by definition. The alternative chain's moment match is exact by
-      construction and asserted. 26 of the 81 metrics sit below check_agreement.py's
-      ABS_FLOOR of 1e-12 and are outside CI entirely, and each is named with an
-      above-floor companion that the companion string must NAME - asserted.
+      construction and asserted. The claims that
+      reproduce a number to round-off are bounds with their basis, checked on every run.
 
-      THE BREAK TABLE IS 35 ROWS AND EACH PINS A METRIC. Every row recomputes the one
-      metric named in its `metric` column, and that row's baseline is asserted to
+      THE BREAK TABLE: EACH ROW PINS A METRIC. Every row recomputes the one metric named in its `metric` column, and that row's baseline is asserted to
       equal the reported value of that metric, so no row can report a metric against
       an unrelated number and still be named as its mover. The wider mover list is a declared scope with
       every name checked against agreement.json, and the coverage map is built from
       those lists rather than written by hand.
 
       WHAT THE PAGE SAYS IT CANNOT DO. Nothing is validated against experiment;
-      Chapter 14 measures nothing. Independence is assumed and untestable here.
-      Fig. 14.3's E_theta,inf annotation is not settled - the two inflection points
-      sit at 0.4267 and 0.6943 of the maximum at N = 4 while the figure draws one
-      level, so both are reported and neither is scored. E14.3 is scoped out because
-      its data live only in the curve of Fig. E14.3a and no curve is traced anywhere.
+      the worked examples contain no measurement with a source, and the tracer tables of
+      Problems 14.1, 14.8, 14.10 and 14.11 (no source given) are not used. Independence is assumed and untestable here.
+      Fig. 14.3 draws both inflection points, the left one lower than the right one, but
+      prints one ratio for them (0.55 for N = 4, 0.61 for N >= 10, arrow at the right-hand
+      point); at N = 4 the two heights are 0.4267 and 0.6943 of the maximum, so 0.55 is
+      neither, and the annotation is not scored. E14.3 is not reproduced here: it fits a
+      recycle model to a curve with three peaks, and its inputs are printed on
+      Fig. E14.3a.
       The dispersion comparison depends on a matching rule; Pe = 2N is what the upwind
       truncation error AND Levenspiel's own small-deviation variance both give, and
       the closed-vessel-variance and conversion-matched Peclet numbers are reported
@@ -1263,13 +1266,13 @@ models:
       ALSO READ FROM CHAPTER 13. Two printed values on book p. 303 - Fig. 13.12's
       sigma^2_theta = 2(D/uL) and the "Small Deviation from Plug Flow, D/uL < 0.01"
       heading - are in the CSV, because Fig. 14.7's annotation names fig. 13-11 and
-      those two numbers are what settle its inversion. Everything else is Chapter 14.
+      those two numbers are what settle its inversion. Everything else is Chapter 14,
+      except the relation n close to Pe/2 + 1/2 (Froment et al. 2011).
 
-      NO OTHER PAGE'S DATASET IS LOADED. A2.8 uses Erlang RTDs of N equal tanks and
-      states in its own caveats that A2.4 is not built; it publishes no RTD dataset,
+      NO OTHER PAGE'S DATASET IS LOADED. A2.8 uses RTDs of N equal tanks and publishes no RTD dataset,
       so nothing is borrowed. A2.8's central finding - that for a reaction order other
       than one the RTD alone does not fix the conversion - is re-established here
-      independently as the 25.4 % gap between Levenspiel's own microfluid Eq. 10 and
+      independently as the 25.4 % gap in outlet concentration between Levenspiel's own microfluid Eq. 10 and
       macrofluid Eq. 11, and is consistent.
 
   - id: A2.5

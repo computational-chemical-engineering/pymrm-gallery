@@ -2,10 +2,10 @@
   "page": "A2.4",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -358,6 +358,16 @@
       "value": 1.3846235838005292,
       "rtol": 0.05
     },
+    "defect_fig147_printed_rule_conversion": {
+      "kind": "value",
+      "value": 0.6672436935223698,
+      "rtol": 0.05
+    },
+    "defect_fig147_tanks_conversion": {
+      "kind": "value",
+      "value": 0.8604575125658638,
+      "rtol": 0.05
+    },
     "defect_fig147_derived_rule_reldev": {
       "kind": "value",
       "value": 0.0005338232722914766,
@@ -439,6 +449,48 @@
       "value": 0.82705782528653,
       "rtol": 0.05
     },
+    "ambiguity_family_factor": {
+      "kind": "value",
+      "value": 5.9340538416690345,
+      "rtol": 0.05,
+      "note": "chains of ideal stirred tanks, first order, k tbar = 10"
+    },
+    "ambiguity_conversion_gap_kt10": {
+      "kind": "value",
+      "value": 0.001554247379454916,
+      "rtol": 0.05
+    },
+    "ambiguity_second_order_gap_large_first": {
+      "kind": "value",
+      "value": 0.000512386495040682,
+      "rtol": 0.05,
+      "note": "the 24 s tank first instead of last"
+    },
+    "ambiguity_bypass_mean_dev": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "4 % bypass around five tanks of 12.5 s has a mean of 60 s"
+    },
+    "ambiguity_bypass_var_dev": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "the same vessel has a variance of 900 s^2"
+    },
+    "ambiguity_bypass_outlet_kt10": {
+      "kind": "value",
+      "value": 0.04344483831518297,
+      "rtol": 0.05
+    },
+    "ambiguity_bypass_ratio_kt10": {
+      "kind": "value",
+      "value": 6.519441049672146,
+      "rtol": 0.05,
+      "note": "against the four fitted tanks"
+    },
     "disp_grid_order": {
       "kind": "bound",
       "value": 2.0738977181884306,
@@ -471,6 +523,18 @@
       "kind": "value",
       "value": 0.4444087695810579,
       "rtol": 0.05
+    },
+    "disp_conversion_diff_max": {
+      "kind": "value",
+      "value": 0.03950300174053848,
+      "rtol": 0.05,
+      "note": "the case of disp_reldiff_max, in conversion"
+    },
+    "disp_reldiff_max_equal_variance": {
+      "kind": "value",
+      "value": 0.2560938534277706,
+      "rtol": 0.05,
+      "note": "the same case at equal closed-vessel variance"
     },
     "disp_reldiff_order_in_N": {
       "kind": "value",
@@ -521,6 +585,9 @@
   "quoted": {
     "ambiguity_first_order_max_gap": [
       "23.2 %"
+    ],
+    "ambiguity_bypass_ratio_kt10": [
+      "6.5"
     ]
   },
   "breaks": {
@@ -688,6 +755,12 @@
     "defect_fig147_printed_rule_reldev": [
       "Fig 14.7: printed-rule cost with the per-tank k tbar_i in place of k tbar"
     ],
+    "defect_fig147_printed_rule_conversion": [
+      "Fig 14.7: printed-rule conversion with the per-tank k tbar_i in place of k tbar"
+    ],
+    "defect_fig147_tanks_conversion": [
+      "Fig 14.7: 64-tank conversion with the per-tank k tbar_i in place of k tbar"
+    ],
     "defect_fig147_derived_rule_reldev": [
       "Fig 14.7: de-inverted rule with Pe = N instead of 2N"
     ],
@@ -715,11 +788,32 @@
     "ambiguity_second_order_max_gap": [
       "ambiguity: alternative chain sized by COUNT, second order"
     ],
+    "ambiguity_second_order_gap_large_first": [
+      "ambiguity: 24 s tank last instead of first, second order"
+    ],
+    "ambiguity_conversion_gap_kt10": [
+      "ambiguity: alternative chain sized by COUNT, conversion at k tbar = 10"
+    ],
+    "ambiguity_bypass_mean_dev": [
+      "bypass: tanks of 12 s, the mean not corrected for the bypass"
+    ],
+    "ambiguity_bypass_var_dev": [
+      "bypass: tanks of 12 s, the mean not corrected for the bypass (variance)"
+    ],
+    "ambiguity_bypass_outlet_kt10": [
+      "bypass: the bypass stream left out of the outlet"
+    ],
+    "ambiguity_bypass_ratio_kt10": [
+      "bypass: the bypass stream left out of the outlet (ratio)"
+    ],
     "ambiguity_rtd_peak_gap": [
       "ambiguity: RTD of the alternative chain taken as 5 EQUAL tanks"
     ],
     "ambiguity_family_sup_gap": [
       "family bound: input variance not subtracted (S = var_out, not Delta var)"
+    ],
+    "ambiguity_family_factor": [
+      "family bound: input variance not subtracted (factor)"
     ],
     "ambiguity_family_sup_gap_kt2": [
       "family bound: input variance not subtracted, at k tbar = 2"
@@ -742,6 +836,12 @@
     ],
     "disp_reldiff_max": [
       "dispersion: Pe = N instead of 2N, worst case"
+    ],
+    "disp_conversion_diff_max": [
+      "dispersion: Pe = N instead of 2N, worst case, conversion"
+    ],
+    "disp_reldiff_max_equal_variance": [
+      "dispersion: Pe = 2N where equal closed-vessel variance was meant"
     ],
     "disp_reldiff_order_in_N": [
       "dispersion: Pe = N instead of 2N (decay in N)"
