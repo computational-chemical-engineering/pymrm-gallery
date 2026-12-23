@@ -1771,3 +1771,7 @@
   metric: r4_root_orders_inside
   date: 2026-12-23
   reason: "break row replaced, not weakened: 'R4 roots from the 250, 500, 1100 ladder' is now 'R4 roots from the 240, 500, 1000 ladder', the same defect (one wrong grid level) at a lower cost; it still fails the claim"
+- page: J3.8
+  metric: fz_lead
+  date: 2026-12-23
+  reason: "the claim now covers six freezing temperatures, 1061 degC (the highest solid temperature in the paper's Table 2) included, where counter-flow leads by 3.0 mV, so its bound is 5 mV instead of 0; the old statement, no lead at 900 to 1000 degC, stays as fz_lead_1000 with the bound 0"
