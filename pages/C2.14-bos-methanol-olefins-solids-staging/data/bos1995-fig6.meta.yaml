@@ -22,9 +22,11 @@ acquisition:
     the notes outside the repository)
   procedure: Axes from the frame lines and printed ticks (linear). Marker centres from the bounding box after a
     morphological opening that removes the lines; curve points from the centres of dark runs along a pixel row or
-    column. No model value was used. The two largest bed volumes were read by eye. No number on the page rests on
-    the bed volumes.
-  estimated_error: +-0.1 points (propene at 5 min +-0.4, merged marker); bed volume as in its own column
+    column. At 5 min the ethene and propene markers overlap; on a render at 600 ppi the lower edge of the joint
+    shape was taken as the edge of the ethene circle and the upper tip as that of the propene triangle, each with the
+    distance to its centre measured on the free markers at 1 and 15 min. The two largest bed volumes were read by eye.
+    The page uses the bed volumes only for the ratio of the largest to the smallest.
+  estimated_error: +-0.1 points (ethene and propene at 5 min +-0.2, overlapping markers); bed volume as in its own column
   resolution: 300 ppi, the native resolution of the 1-bit scan
 conditions: DIGITISED markers of curves the paper computed, not measurements. 1.7 bar, 450 C, 99 % conversion, fast
   bed with 10 % solids holdup and 3 m/s; Fig. 7 (turbulent bed) shows the same selectivities

@@ -4588,9 +4588,9 @@ models:
       rate and deactivation constants of the paper. The paper computes a clear ethene gain from a second mixed
       solids stage. The page shows that the averaged rate constants behind it give the whole bed the coke of the
       leaving catalyst, which breaks the coke balance, solves the staged bed as a population balance over the
-      coke content coupled to the gas, and finds that at equal solids residence time little of the gain is left,
-      that at equal mean coke, the comparison the paper draws, about two points remain, and that the order in
-      which the gas meets the stages decides.
+      coke content coupled to the gas, and finds, for two equal stages at 99 % conversion with the gas meeting
+      the older catalyst first, little of the gain at equal solids residence time and about two points at equal
+      mean coke in the bed; the other two gas paths lose at equal residence time.
     section: C
     status: planned
     tier: T1
@@ -4708,7 +4708,7 @@ models:
       nor refitted. D3.5 (same source) loads the combustion-rate
       factor F_fig6 from this page with load_claims.
     page: pages/C2.11-borman-westerterp-eo-selectivity/
-    related: [D3.5, C2.10, C2.1, C2.13, C2.15, C1.1]
+    related: [D3.5, C2.10, C2.1, C2.13, C2.15, C1.1, C2.14]
   - id: C2.9
     slug: broderick-gates-dbt-hds
     title: "Broderick and Gates (1981): DBT hydrodesulfurisation, does the selectivity follow from the paper's own rates?"

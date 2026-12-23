@@ -295,8 +295,34 @@ def closed_bed(kin, path, tc_min, p_in=1.7, conv=0.99, phi=0.5, split=0.5):
                    growth=100 * kin.f * p_in * np.exp(lg))
 
 
+def one_rate_bed(kin, tc_min, p_in=1.7, conv=0.99):
+    """Two equal stages that coke at one rate, the gas meeting the older catalyst first.
+
+    Stage 1 has the ages of Eq. 37 and stage 2 those of Eq. 38 (half of the total time per stage), both
+    cokes at the log-mean methanol pressure of the bed, and each stage has its own averaged constants.
+    """
+    tc, nl = tc_min / 60, -np.log(1 - conv)
+    x = 100 * kin.f * kin.a[6] * kin.k[6] * conv / nl * p_in * tc / 2
+    avg = [_age_average(kin, x), _age_average(kin, x, 1)]
+    k = [kin.k * q[:12] for q in avg]
+    tau = nl / (sum(q[:7].sum() for q in k) * p_in / 2)
+    w = FEED
+    for j in (1, 0):
+        w = plug_flow(w, k[j], p_in, tau / 2)[0]
+    return _result(kin, w, tau, (avg[0][12] + avg[1][12]) / 2, avg[1][12], tc)
+
+
 def bed(kin, mode, tc_min, **kw):
-    """``paper_bed`` for 'eq37', 'eq38', 'avg'; ``closed_bed`` for 'one', 'counter', 'co', 'split'."""
+    """``paper_bed`` for 'eq37', 'eq38', 'avg'; ``closed_bed`` for 'one', 'counter', 'co', 'split'.
+
+    'one_rate' is ``one_rate_bed``; 'eq38_mean' is Eq. 38 with the coke content averaged over both stages.
+    """
+    if mode == "one_rate":
+        return one_rate_bed(kin, tc_min, **kw)
+    if mode == "eq38_mean":
+        d = paper_bed(kin, "eq38", tc_min, **kw)
+        d["cbed"] = paper_bed(kin, "avg", tc_min, **kw)["cbed"]
+        return d
     return (paper_bed if mode in ("eq37", "eq38", "avg") else closed_bed)(kin, mode, tc_min, **kw)
 
 
@@ -560,6 +586,9 @@ class StagedBed:
         if kin.cap is not None:
             raise ValueError("the population balance has no coke ceiling; use closed_bed")
         self.kin, self.p_in, self.conv, self.flux_average = kin, p_in, conv, flux_average
+        self.limiter = limiter
+        self.args = dict(tc_min=tc_min, parts=parts, order=order, p_in=p_in, conv=conv, n_coke=n_coke, c_max=c_max,
+                         flux_average=flux_average)
         self.parts, self.tc = np.array(parts), tc_min / 60
         self.n_st, self.nc = len(parts), n_coke
         self.t = self.tc * self.parts
@@ -683,7 +712,13 @@ class StagedBed:
         return u
 
     def solve(self, u0=None):
-        """Newton solve; raises when it does not converge."""
+        """Newton solve; raises when it does not converge.
+
+        Without ``u0`` a bed with a limiter is solved with first-order upwind first, on the same grid, and
+        the limiter starts from that solution.
+        """
+        if u0 is None and self.limiter is not upwind:
+            u0 = StagedBed(self.kin, limiter=upwind, **self.args).solve()["x"]
         s = newton(self.residual, self.guess() if u0 is None else u0, tol=1e-9, maxfev=60, damping="monotone")
         if not s.success:
             raise RuntimeError(s.message)
@@ -696,10 +731,14 @@ class StagedBed:
 
 @lru_cache(maxsize=None)
 def staged_bed(kin, path, tc_min, n_coke, limiter=vanleer, **kw):
-    """Solve a ``StagedBed`` twice on one grid: first-order upwind, then the limiter from that state."""
+    """Solve one stage or two equal stages with ``StagedBed``; ``path`` sets the stages and the gas order.
+
+    Other stage sizes or numbers of stages go to ``StagedBed`` itself: ``parts`` and ``order`` raise TypeError.
+    """
+    if {"parts", "order"} & kw.keys():
+        raise TypeError("staged_bed takes its stages from `path`; use StagedBed(kin, tc_min, parts=..., order=...)")
     kw.update(parts=(1.0,) if path == "one" else (0.5, 0.5), order="co" if path == "co" else "counter", n_coke=n_coke)
-    d = StagedBed(kin, tc_min, limiter=upwind, **kw).solve()
-    return d if limiter is upwind else StagedBed(kin, tc_min, limiter=limiter, **kw).solve(d["x"])
+    return StagedBed(kin, tc_min, limiter=limiter, **kw).solve()
 
 
 def jacobian_gap(kin):
@@ -718,21 +757,20 @@ def jacobian_gap(kin):
 
 READINGS = {  # label: (bed, coke on the axis, total residence time over the time of the marker)
     "Eq. 38 for the whole bed, leaving coke": ("eq38", "cex", 1.0),
-    "both stages averaged, bed coke": ("avg", "cbed", 1.0),
+    "Eq. 38 for the whole bed, coke averaged over both stages": ("eq38_mean", "cbed", 1.0),
+    "Eq. 37 in stage 1, Eq. 38 in stage 2, one methanol pressure, older first, bed coke, time per stage": ("one_rate", "cbed", 2.0),
     "closed, older catalyst first, bed coke": ("counter", "cbed", 1.0),
-    "closed, older catalyst first, leaving coke": ("counter", "cex", 1.0),
     "closed, gas split, bed coke": ("split", "cbed", 1.0),
-    "closed, fresh catalyst first, bed coke": ("co", "cbed", 1.0),
     "closed, older catalyst first, bed coke, time per stage": ("counter", "cbed", 2.0),
     "closed, gas split, bed coke, time per stage": ("split", "cbed", 2.0),
 }
-REFIT_START = {  # best of 7 starts (six for the locus) spread over the bounds, made before the page: alpha_7, k7, P*, ceiling
+REFIT_START = {  # best of 5 to 7 starts spread over the bounds, made outside the page: alpha_7, k7, P*, ceiling
     "Eq. 38 for the whole bed, leaving coke": ((0.237, 30.7, 1.69, 17.95), (0.245, 3.50, 1.318, 17.94)),
-    "both stages averaged, bed coke": ((0.338, 115.8, 1.69, 17.85), (0.2713, 21.46, 1.636, 17.79)),
+    "Eq. 38 for the whole bed, coke averaged over both stages": ((0.245, 43.1, 1.575, 18.42), (0.368, 9.24, 0.878, 19.36)),
+    "Eq. 37 in stage 1, Eq. 38 in stage 2, one methanol pressure, older first, bed coke, time per stage": (
+        (0.213, 24.5, 1.69, 17.87), (0.267, 4.85, 1.229, 17.94)),
     "closed, older catalyst first, bed coke": ((0.2895, 80.6, 1.69, 18.62), (0.2834, 10.38, 1.284, 18.16)),
-    "closed, older catalyst first, leaving coke": ((0.3395, 85.3, 1.69, 17.80), (0.517, 27.1, 1.074, 36.0)),
     "closed, gas split, bed coke": ((0.3986, 234.0, 1.69, 15.25), (0.2183, 16.91, 1.69, 17.84)),
-    "closed, fresh catalyst first, bed coke": ((0.3737, 144.6, 1.69, 18.18), (0.2788, 18.32, 1.615, 17.63)),
     "closed, older catalyst first, bed coke, time per stage": ((0.2472, 38.0, 1.69, 18.71), None),
     "closed, gas split, bed coke, time per stage": ((0.2577, 61.6, 1.69, 16.18), None),
 }
@@ -925,7 +963,7 @@ def study_time(c, data):
     saved = [1 - d["tau"] / o["tau"] for d, o in zip(bed3["counter"], one)]
     return dict(gains=g, saved=saved, one=one, beds=bed3, c9_min=min(g["counter"]), c9_max=max(g["counter"]), c9_gain_30=g["counter"][3],
                 c9_formula_30=g["formula"][3], c10_co_max=max(g["co"]), c10_split_max=max(g["split"]), c10_averaged_max=max(g["counted"]),
-                c11_min=min(saved), c11_max=max(saved), c11_saved_30=saved[3],
+                c10_averaged_30=g["counted"][3], c11_min=min(saved), c11_max=max(saved), c11_saved_30=saved[3],
                 closed_balance=max(abs(d["balance"] - 1) for v in bed3.values() for d in v))
 
 
@@ -998,7 +1036,9 @@ def study_sets(c, data):
             tab[name, t] = dict(time_formula=gain_equal_time(kin, c.formula, t, **kw), time_counter=gain_equal_time(kin, c.counter, t, **kw),
                                 coke_formula=gain_equal(kin, c.formula, t, "cbed", **kw)[0], coke_counter=gain_equal(kin, c.counter, t, "cbed", **kw)[0])
     g = [r["time_counter"] for r in tab.values()]
-    return dict(sets=tab, c22_min=min(g), c22_max=max(g), c22_ratio=max(r["time_counter"] / r["time_formula"] for r in tab.values()),
+    cap = [tab["alpha_7 0.226, ceiling 18 wt%", t]["coke_counter"] for t in (30.0, 60.0)]
+    high = c.kin.changed(k={7: 30.0 + 42.0})           # Table 2: k7 plus its printed standard deviation
+    return dict(c22_cap_low=min(cap), c22_cap_high=max(cap), c22_k7_high=gain_equal_time(high, c.counter, 30.0, **kw), sets=tab, c22_min=min(g), c22_max=max(g), c22_ratio=max(r["time_counter"] / r["time_formula"] for r in tab.values()),
                 c22_balance=max(gap))
 
 
@@ -1149,7 +1189,10 @@ def study_drawn(c, data):
     shift = two - data["fig8"].query("stages == 1").coke_wt_pct.to_numpy()
     counted = [bed(c.kin, m, t, **kw)["cbed"] - d["cbed"] for m in dict.fromkeys((c.counted, c.counter, c.co, c.split))
                for t, d in zip(TIMES, q)]
-    return dict(d1_fig6_rms=_rms(gap6), d1_fig8_rms=_rms(gap8), d1_fig6_gap=gap6, d2_shift_low=float(shift.min()),
+    volume = data["fig6"].bed_volume_m3.to_numpy()
+    per_ethene = [d["tau"] / d["E"] for d in q]
+    return dict(volume_factor=volume[-1] / volume[0], contact_factor=per_ethene[-1] / per_ethene[0],
+                d1_fig6_rms=_rms(gap6), d1_fig8_rms=_rms(gap8), d1_fig6_gap=gap6, d2_shift_low=float(shift.min()),
                 d2_shift_high=float(shift.max()), d2_counted_high=max(counted))
 
 
@@ -1165,11 +1208,18 @@ def study_reach(c, data):
         e = []
         for n in (200, 400):
             kw = dict(parts=(1 / 3,) * 3, order=c.counter, p_in=c.p_in, conv=c.conv, n_coke=n)
-            e.append(StagedBed(c.kin, t, **kw).solve(StagedBed(c.kin, t, limiter=upwind, **kw).solve()["x"])["E"])
+            e.append(StagedBed(c.kin, t, **kw).solve()["E"])
         three[t] = (4 * e[1] - e[0]) / 3 - one[t]
     return dict(reach=r, three_stages=three, r1_conv90=r[0.9][0], r1_conv90_coke=r[0.9][1], r1_conv999=r[0.999][0],
                 r1_conv999_coke=r[0.999][1], r2_pressure=gain_equal_time(c.kin, c.counter, 30.0, p_in=0.6, conv=c.conv),
                 r4_three_30=three[30.0], r4_three_1=three[1.0])
+
+
+def study_phi(c, data):
+    """The division of the catalyst with the largest ethene selectivity, 30 min, 5 to 50 % in stage 1."""
+    kw = dict(p_in=c.p_in, conv=c.conv)
+    best, share = maximum(lambda p: closed_bed(c.kin, c.counter, 30.0, phi=p, **kw)["E"], 0.05, 0.5, interior=c.interior)
+    return dict(c24_split_share=share, c24_split_gain=best - closed_bed(c.kin, "one", 30.0, **kw)["E"])
 
 
 def study_small(c, data):
@@ -1183,7 +1233,7 @@ def study_small(c, data):
 STUDIES = {"pulse": study_pulse, "riser": study_riser, "sentence": study_sentence, "balance": study_balance, "fig8": study_fig8,
            "time": study_time, "peaks": study_peaks, "bases": study_bases, "coke": study_coke, "conversion": study_conversion,
            "young": study_young, "drawn": study_drawn, "reach": study_reach, "small": study_small,
-           "sets": study_sets, "fv": study_fv, "refit": study_refit}
+           "sets": study_sets, "fv": study_fv, "refit": study_refit, "phi": study_phi}
 
 
 def run(c, names, data):

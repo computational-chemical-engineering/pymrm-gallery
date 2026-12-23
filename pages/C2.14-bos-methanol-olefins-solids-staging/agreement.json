@@ -53,7 +53,7 @@
     },
     "d1_fig6_rms": {
       "kind": "value",
-      "value": 0.9480779534119195,
+      "value": 0.9109535501048829,
       "rtol": 1e-05
     },
     "d1_fig8_rms": {
@@ -113,8 +113,8 @@
     },
     "c23_rival": {
       "kind": "bound",
-      "value": 1.075611270076677,
-      "min": 1.0,
+      "value": 0.5537136129162886,
+      "min": 0.4,
       "basis": "chosen",
       "note": "best other reading, 20 values"
     },
@@ -127,8 +127,8 @@
     },
     "c23_rival_locus": {
       "kind": "bound",
-      "value": 0.40649858500854125,
-      "min": 0.3,
+      "value": 0.2317283217589204,
+      "min": 0.15,
       "basis": "chosen",
       "note": "best other reading, 10 values"
     },
@@ -204,6 +204,11 @@
       "max": 0.0,
       "basis": "chosen",
       "note": "averaged bed, largest"
+    },
+    "c10_averaged_30": {
+      "kind": "value",
+      "value": -0.18699606142481429,
+      "rtol": 1e-05
     },
     "scan_loss": {
       "kind": "bound",
@@ -440,6 +445,31 @@
       "basis": "tolerance",
       "note": "coke balance of the closed bed, all sets"
     },
+    "c22_cap_low": {
+      "kind": "value",
+      "value": 3.2512143749795683,
+      "rtol": 1e-05
+    },
+    "c22_cap_high": {
+      "kind": "value",
+      "value": 4.286292864482753,
+      "rtol": 1e-05
+    },
+    "c22_k7_high": {
+      "kind": "value",
+      "value": 1.0469813320907377,
+      "rtol": 1e-05
+    },
+    "c24_split_share": {
+      "kind": "value",
+      "value": 0.1404973536276431,
+      "rtol": 0.001
+    },
+    "c24_split_gain": {
+      "kind": "value",
+      "value": 1.7209721327677272,
+      "rtol": 1e-05
+    },
     "r1_conv90": {
       "kind": "value",
       "value": -0.3033790381847439,
@@ -483,29 +513,14 @@
     "c9_formula_30": [
       "6.0"
     ],
-    "c12_cross": [
-      "7.39"
+    "c12_bed_coke": [
+      "2"
     ],
-    "c11_saved_30": [
-      "24 %"
+    "c19_conversion": [
+      "95 %"
     ],
     "k1_activity": [
       "8.9"
-    ],
-    "c4_ratio_30": [
-      "above 2.2"
-    ],
-    "c12_counter_top": [
-      "2.1"
-    ],
-    "c12_counter_low": [
-      "1.75"
-    ],
-    "c12_formula_low": [
-      "0.89"
-    ],
-    "c12_formula_high": [
-      "5.56"
     ]
   },
   "breaks": {
@@ -541,7 +556,7 @@
       "Eq. 38 in the place of the averaged bed"
     ],
     "c9_min": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "conversion 90 %"
     ],
     "c9_max": [
@@ -550,7 +565,7 @@
     ],
     "c9_gain_30": [
       "P* = 1.4 bar in the reactors",
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
@@ -560,7 +575,7 @@
       "conversion 90 %"
     ],
     "c10_co_max": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c10_split_max": [
       "gas split taken as older catalyst first"
@@ -568,20 +583,25 @@
     "c10_averaged_max": [
       "Eq. 38 in the place of the averaged bed"
     ],
+    "c10_averaged_30": [
+      "P* = 1.4 bar in the reactors",
+      "Eq. 38 in the place of the averaged bed",
+      "conversion 90 %"
+    ],
     "c11_min": [
       "P* = 1.4 bar in the reactors",
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
     "c11_max": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
     "c11_saved_30": [
       "P* = 1.4 bar in the reactors",
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
@@ -590,11 +610,11 @@
     ],
     "c12_counter_low": [
       "P* = 1.4 bar in the reactors",
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c12_counter_top": [
       "P* = 1.4 bar in the reactors",
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c12_formula_low": [
       "P* = 1.4 bar in the reactors",
@@ -608,7 +628,7 @@
       "fresh catalyst first taken for the split bed"
     ],
     "c12_co_high": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c12_cross": [
       "P* = 1.4 bar in the reactors"
@@ -638,22 +658,22 @@
       "both stages averaged in the place of Eq. 38"
     ],
     "c9_peak": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
     "c9_peak_min": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
     "scan_loss": [
       "Eq. 38 in the place of the averaged bed",
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "gas split taken as older catalyst first"
     ],
     "c11_peak": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 90 %"
     ],
@@ -670,28 +690,28 @@
       "best other reading and Eq. 38 exchanged in the refits"
     ],
     "c12_size": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c12_bed_coke": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c12_leaving_coke": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed"
     ],
     "c21_leaving_ratio": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "stage 1 taken for the leaving catalyst"
     ],
     "c21_bed_ratio": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c21_bed": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "conversion 95 %"
     ],
     "c21_leaving": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "conversion 95 %",
       "stage 1 taken for the leaving catalyst"
     ],
@@ -699,16 +719,16 @@
       "conversion 95 %"
     ],
     "c21_one_coke": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "conversion 95 %"
     ],
     "c22_min": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 95 %"
     ],
     "c22_max": [
-      "gas path reversed in both two-stage beds",
+      "sensitivity: gas path reversed in both two-stage beds",
       "Eq. 38 in the place of the closed bed",
       "conversion 95 %"
     ],
@@ -718,20 +738,41 @@
     "c22_balance": [
       "Eq. 38 in the place of the closed bed"
     ],
+    "c22_cap_low": [
+      "sensitivity: gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 95 %"
+    ],
+    "c22_cap_high": [
+      "sensitivity: gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 95 %"
+    ],
+    "c22_k7_high": [
+      "sensitivity: gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 95 %"
+    ],
+    "c24_split_share": [
+      "sensitivity: gas path reversed in both two-stage beds"
+    ],
+    "c24_split_gain": [
+      "sensitivity: gas path reversed in both two-stage beds"
+    ],
     "r1_conv90": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "r1_conv90_coke": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "r2_pressure": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "r4_three_30": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "r4_three_1": [
-      "gas path reversed in both two-stage beds"
+      "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c19_roots": [
       "Eq. 38 in the place of the closed bed"

@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -29,6 +31,18 @@ def test_population_balance():
     ref = M.closed_bed(M.Kinetics(), "counter", 30.0)
     assert abs(d["E"] / ref["E"] - 1) < 1e-3
     assert abs(d["balance"] - 1) < 1e-10
+
+
+def test_staged_bed_refuses_parts():
+    """``staged_bed`` knows one or two equal stages and says so."""
+    with pytest.raises(TypeError):
+        M.staged_bed(M.Kinetics(), "counter", 30.0, 100, parts=(1 / 3,) * 3)
+
+
+def test_unequal_stages_start_themselves():
+    """``StagedBed.solve`` without a start solves three stages and closes the coke balance."""
+    d = M.StagedBed(M.Kinetics(), 30.0, parts=(1 / 3,) * 3, n_coke=100).solve()
+    assert abs(d["balance"] - 1) < 1e-8
 
 
 def test_stored_claim():

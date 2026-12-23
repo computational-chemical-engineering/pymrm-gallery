@@ -21,6 +21,6 @@ paper:
   open_access: null
   checked: '2026-12-23'
 blocker: null
-notes: 'The case file pointed to Gayubo et al. 2000 (10.1021/ie990188z); the model is Bos et al. 1995. Eqs 22 and 32 omit factors that eq 23
+notes: 'The case file pointed to Gayubo et al. 2000 (10.1021/ie990188z); the model is Bos et al. 1995. Eq 32 omits factors that eq 23
   prints; the text swaps the numbers of reactions 10 and 11. Eq 38 gives the whole two-stage bed the ages of the leaving catalyst.'
 updated: '2026-12-23'

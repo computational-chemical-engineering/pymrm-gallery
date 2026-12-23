@@ -22,7 +22,7 @@ reference:
   doi: "10.1021/ie00038a018"
   note: >
     Read from the page images (journal page = PDF page + 3807): Table 1 (p. 3809), Eqs. 1 to 21 and Fig. 2
-    (pp. 3810-3811), Table 2 and Eqs. 22 and 23 (p. 3812), Eqs. 31 to 34 and Fig. 5 (p. 3814), Eqs. 37 and 38 and
+    (pp. 3810-3811), Table 2 and Eq. 22 (p. 3812), Eq. 23 (p. 3813), Eqs. 31 to 34 and Fig. 5 (p. 3814), Eqs. 37 and 38 and
     Figs. 6 and 8 (p. 3815). The averaged bed, the closed beds, the gas paths and the coke ratio are the
     page's own. No PDF and no page image is stored in the repository.
 
@@ -43,7 +43,7 @@ reference_secondary:
       connected beds in Eqs. 38 to 42 (p. 1155).
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 95
+runtime_seconds: 99
 datasets:
   - bos1995-table1.csv
   - bos1995-table2.csv
@@ -68,7 +68,7 @@ adds: >
 
 agreement: >
   Table 2 meets the measured Table 1 to 1.9 points rms and the printed one-stage sentence. It misses the one-stage
-  curves of Fig. 6 by 0.95 points rms, more than the reading error; the cause is not established. The values are
+  curves of Fig. 6 by 0.91 points rms, more than the reading error; the cause is not established. The values are
   printed on the page and checked by CI.
 
 caveats: >
