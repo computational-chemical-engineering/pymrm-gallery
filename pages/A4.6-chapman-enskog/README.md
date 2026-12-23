@@ -12,8 +12,9 @@ and the 17 <!-- claim: d12_rest_n_pairs --> other pairs from 2.6 <!-- claim: d12
 4.4 <!-- claim: d12_rest_other_pct --> %. So check the force constants before quoting an
 accuracy, first of all σ of CO₂ and N₂O. A closed diffusion tube modelled with the
 composition-dependent second approximation reports, for He–Xe, a diffusivity
-2.5 <!-- claim: cell_apparent_excess_pct_HeXe --> % above the first approximation, which is inside the
-"several per cent" error the book gives for the measurements.
+2.5 <!-- claim: cell_apparent_excess_pct_HeXe --> % above the first approximation, comparable to the
+"several per cent" by which, the book says, a measured value may be wrong in unfavourable
+cases.
 
 **Source.** Chapman, S. and Cowling, T. G. (1970), *The Mathematical Theory of
 Non-Uniform Gases: An Account of the Kinetic Theory of Viscosity, Thermal
@@ -61,14 +62,16 @@ and a worst case of **-10.06 <!-- claim: d12_worst_dev_pct --> %** (N₂–CO₂
 "in general agree fairly well" is worth on the book's own tables; the book gives no
 number. Wilke and Lee (1955, Table IV) print an average deviation of "7.0" % for 64
 systems with constants from viscosity and "10.1" to "12.0" % with the length constant
-estimated from critical constants or molar volumes; Fuller et al. (1966) call the
-method "quite reliable with an average error of only 6.4%".
+estimated from critical constants or molar volumes (at "12.0" % also ε/k, from the
+boiling point); Fuller et al. (1966) call the method "quite reliable with an average
+error of only 6.4%", of which Table II prints "5.4" % where the force constants were
+available and "8.9" % where they were estimated from critical properties.
 
 The 11 <!-- claim: d12_all_linear_n_pairs --> pairs with CO₂ or N₂O deviate by
 6.46 <!-- claim: d12_all_linear_mean_abs_pct --> % (bias -5.91 <!-- claim: d12_all_linear_bias_pct --> %), the other
 28 <!-- claim: d12_all_rest_n_pairs --> by 2.54 <!-- claim: d12_all_rest_mean_abs_pct --> % (bias
 -1.50 <!-- claim: d12_all_rest_bias_pct --> %). Pairs that share a gas are not independent, so the
-standard errors are lower guides. Part of the bias is the first approximation: the
+standard errors here are probably too small. Part of the bias is the first approximation: the
 second approximation at equimolar composition gives 3.50 <!-- claim: d12_second_mean_abs_dev_pct --> %
 with a bias of -1.74 <!-- claim: d12_second_bias_pct --> % (standard error 0.66 <!-- claim: d12_second_bias_se_pct --> %).
 
@@ -198,10 +201,11 @@ size and of at least 0.9 <!-- claim: cell_time_order --> and at most 1.1 <!-- cl
 shortfall growing with the mass ratio at both steps
 (2 <!-- claim: cell_shortfall_falls_with_mass_ratio --> of 2) and vanishing for the
 control. The equimolar [D₁₂]₂ is therefore a good stand-in for what the cell
-reports. The book finds (p. 262) that mixtures with helium need a C "at least 20
+reports. The book reports (p. 262) that mixtures with helium need a C "at least 20
 per cent greater" than the 12,6 value used here; with 1.2 C the He–Xe excess is
-3.68 <!-- claim: cell_apparent_excess_pct_HeXe_scaled_C --> %, still inside the "several per cent" of
-§14.32. This is a model of the apparatus, not the apparatus, and no correction to be
+3.68 <!-- claim: cell_apparent_excess_pct_HeXe_scaled_C --> %. That is a lower estimate: the book says
+"at least", and that fit used B = 3/4 (p. 261) where this page takes B from Table 6. The
+"several per cent" of §14.32 is the error of a measured value "in unfavourable cases". This is a model of the apparatus, not the apparatus, and no correction to be
 applied to Table 22.
 
 ## Scope
@@ -224,8 +228,16 @@ mixture rule is not stated, named or attributed anywhere.
   other pairs those constants cost about two points and still recover most of the
   gain over rigid spheres.
 - 2026-12-22: `d12_second` ignored the temperature it was given in its prefactor, so
-  He–Xe at 500 K came out at the 273.15 K value. `T` and `n` now enter both factors,
-  and the pure-gas viscosities at `T` must be passed. No number at 273.15 K changes.
+  He–Xe at 500 K came out at the 273.15 K value. `T` now enters both factors, the
+  pure-gas viscosities at `T` must be passed, and the default `n` of `d12_first` and
+  `d12_second` is that of 1 atm at `T` (it was that of 273.15 K, which made `d12_first(T=500)`,
+  the call this page recommended, far too low for He–Xe). No number at 273.15 K changes.
+- 2026-12-22: "the apparatus behind many Table 22
+  entries is a closed tube whose composition runs from 0 to 1 along its own length". The book
+  does not name the apparatus of any row.
+- 2026-12-22: the notebook called the difference between the cell and the equimolar second
+  approximation "resolvable" for He–Xe. It is 0.15 <!-- claim: cell_shortfall_pp_HeXe --> percentage
+  points, far below the measurement error.
 - 2026-12-22: "The same skeleton is a Stefan tube or a two-bulb cell with a different
   boundary condition." It holds for equimolar counter-diffusion only; a Stefan tube
   needs the net molar flux and a two-bulb cell a balance for each bulb.

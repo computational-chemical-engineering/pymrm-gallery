@@ -50,8 +50,9 @@
 # 20.1 %, and the 17 other pairs from 2.6 to 4.4 %. So check the force constants
 # before quoting an accuracy, first of all $\sigma$ of CO₂ and N₂O. A closed diffusion
 # tube modelled with the composition-dependent second approximation reports, for
-# He–Xe, a diffusivity 2.5 % above the first approximation, which is inside the
-# "several per cent" error the book gives for the measurements.
+# He–Xe, a diffusivity 2.5 % above the first approximation, comparable to the
+# "several per cent" by which, the book says, a measured value may be wrong in
+# unfavourable cases.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -162,9 +163,11 @@ def half_unit(col):
 # combination-rule constants "in general agree fairly well with the experimental
 # values". The book gives no number. Wilke and Lee (1955, Table IV) give 7.0 % on
 # 64 systems with both constants from viscosity, and 10.1 to 12.0 % with the length
-# constant estimated from critical constants or molar volumes; Fuller, Schettler and
-# Giddings (1966) give 6.4 % for the same method on their own collection of
-# measurements. This page gives it for the book's own Tables 17 and 22, which hold
+# constant estimated from critical constants or molar volumes (at 12.0 % also
+# $\varepsilon/k$, from the boiling point); Fuller, Schettler and Giddings (1966,
+# Table II) give 6.4 % for the same method on their own collection of 340
+# measurements: 5.4 % where the constants were available and 8.9 % where they were
+# estimated from critical properties. This page gives it for the book's own Tables 17 and 22, which hold
 # pairs of small molecules only.
 
 # %% [markdown]
@@ -820,7 +823,7 @@ these tables. The {DS['d12_all_linear_n_pairs']} pairs with CO₂ or N₂O devia
 {DS['d12_all_linear_mean_abs_pct']:.2f} % (bias {DS['d12_all_linear_bias_pct']:+.2f} %), the other
 {DS['d12_all_rest_n_pairs']} by {DS['d12_all_rest_mean_abs_pct']:.2f} % (bias
 {DS['d12_all_rest_bias_pct']:+.2f} %); pairs that share a gas are not independent, so the standard
-errors here are lower guides.
+errors here are probably too small.
 
 **Part of the bias is the first approximation.** The second approximation at equimolar composition
 gives a mean absolute deviation of {DS['d12_second_mean_abs_dev_pct']:.2f} % and a bias of
@@ -1247,9 +1250,12 @@ Two consequences.
 1. **On the 12,6 model the neglect of §14.31 is worth {ap.app_pct[0]:.1f} % for He–Xe.** The book
    reports (p. 262) that for mixtures containing helium the C "required to fit the observations was at
    least 20 per cent greater" than the 12,6 value; with 1.2 C the cell gives
-   {CV['cell_apparent_excess_pct_HeXe_scaled_C']:.1f} %. Both are inside the "several per cent"
-   experimental error of §14.32. The book also warns that this error "may be decidedly greater than the
-   corresponding errors for" viscosity and conductivity when the masses are very different.
+   {CV['cell_apparent_excess_pct_HeXe_scaled_C']:.1f} %. That is a lower estimate: the book says "at least", and
+   that fit used $B = 3/4$ (p. 261) where this page takes $B$ from Table 6. Both numbers are comparable to the
+   "several per cent" by which, by §14.32, a measured value may be wrong "in unfavourable cases". The book
+   also warns that the error of neglecting the difference between $[D_{{12}}]_1$ and $D_{{12}}$ "may be
+   decidedly greater than the corresponding errors for" viscosity and conductivity when the masses are very
+   different.
 2. **The reported $D_{{12}}$ of a transient cell is a weighted average over a composition history,
    not a value at a stated composition.** For He–Xe the cell and the equimolar value differ by
    {ap.shortfall_pp[0]:.2f} percentage points, far below the measurement error: the equimolar
@@ -1531,18 +1537,21 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # tabulated $\mathscr{W}^{(1)}_{12}(1)$. Substituting your own force constants is a
 # change to the `eps` and `sig` dictionaries. At another temperature pass `T`; `n`
 # then defaults to 1 atm at that temperature, so at another pressure pass
-# `n = p/(kT)` as well. $\Delta$ also needs the pure-gas viscosities at that
+# `n = p/(kT)` in 1/cm³ as well (`model.KB` is in erg/K, so p in dyn/cm²). $\Delta$ also needs the pure-gas viscosities at that
 # temperature: the `mu` dictionary holds those at 273.15 K, and `d12_second` stops
 # with an error unless you pass your own, for example
 # `mu={g: ce.viscosity_first(g, T) for g in (g1, g2)}`, the 12,6 values.
 #
 # **Quote it with the right error bar.** On this dataset the mean absolute
 # deviation is a few per cent and the bias is negative: the model tends to
-# *under*-predict. Two cautions that come out of the numbers above:
+# *under*-predict. This is tested at 0 °C only: for N₂–CO₂ Fuller et al. (1966,
+# Table III) find the same method 9 % low at 298 K and 15 % low at 1200 K. Two cautions that come out of the numbers above:
 #
 # - **Check the force constants, first of all $\sigma$ of CO₂ and N₂O.** With the
 #   book's virial constants the pairs containing them are 20 % low; the other pairs
-#   lose about two points (4.4 % against 2.6 %). Find out what property a set was
+#   lose about two points (4.4 % against 2.6 %). Krypton is the next to check: its second
+#   $\sigma$ is 3.96 against 3.61 (Table 17), and its pairs are not in this comparison because the book prints two
+#   values of $\varepsilon/k$ with it. Find out what property a set was
 #   fitted to before you quote an accuracy.
 # - **Do not use it below about $kT/\varepsilon_{12} = 1$ on the strength of this
 #   page.** Every pair here sits above that, because at 273 K and with Table 17's

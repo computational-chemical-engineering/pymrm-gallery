@@ -101,7 +101,7 @@ models:
       Swapping in the book's own virial-derived constants raises the error from
       4.13 <!-- claim: d12_visc_params_subset_mean_abs_pct --> to
       10.23 <!-- claim: d12_other_params_subset_mean_abs_pct --> % on the pairs that have both,
-      nearly all of it in pairs with CO2 or N2O, so sigma of those two gases is the
+      most of it in the 10 <!-- claim: d12_linear_n_pairs --> pairs with CO2 or N2O, so sigma of those two gases is the
       first constant to check. pymrm answers the question the book sets aside: which
       D12 a transient Loschmidt cell reports when the second approximation makes D12
       composition-dependent.

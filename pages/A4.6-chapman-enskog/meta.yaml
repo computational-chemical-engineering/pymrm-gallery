@@ -42,8 +42,8 @@ adds: >
   refinement ladders. With it the page answers the question the book sets aside
   (section 14.31 ignores the composition dependence of D12): a Loschmidt cell run
   on the second approximation reports an apparent D12 2.53 <!-- claim: cell_apparent_excess_pct_HeXe --> % above [D12]_1 for He-Xe
-  (3.68 <!-- claim: cell_apparent_excess_pct_HeXe_scaled_C --> % with C raised by the 20 per cent
-  that the book reports for helium mixtures), against
+  (3.68 <!-- claim: cell_apparent_excess_pct_HeXe_scaled_C --> % with C raised by 20 per cent,
+  the least the book reports for helium mixtures), against
   2.68 <!-- claim: cell_equimolar_excess_pct_HeXe --> % for the equimolar second
   approximation, a shortfall of 0.15 <!-- claim: cell_shortfall_pp_HeXe -->
   percentage points that falls with the mass ratio and vanishes for the
