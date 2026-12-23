@@ -26,13 +26,13 @@
 #
 # **Catalog ID:** `J3.17` · **Structures:** `S8`, `S10`, `S3` · **Tier:** T1
 #
-# Chen et al. (2020) measured the parameters of a commercial lithium-ion cell (LG M50, 5 Ah) and then changed eight of
+# Chen et al. (2020) measured most of the parameters of a commercial lithium-ion cell (LG M50, 5 Ah) and then changed eight of
 # them, so that their battery model would follow measured discharges better. This page solves that model
 # (Doyle-Fuller-Newman, DFN: lithium moves through the electrolyte between the two electrodes and by diffusion inside
 # the electrode particles) from the printed numbers, to see what the changes do. **With the measured exponents for
 # transport through the pores put back and the other changes kept, the smallest salt concentration in the electrolyte
-# falls to 1 % of its initial value after 267 s of a discharge at 1C (5 A, about one hour), which supports the paper's
-# reason for replacing them, that the electrolyte "depletes after a few minutes".** The paper also calls lithium
+# falls to 1 % of its initial value, the level that this page takes as depleted, after 267 s of a discharge at 1C (5 A,
+# about one hour), which supports one of the paper's reasons for replacing them, that the electrolyte "depletes after a few minutes".** The paper also calls lithium
 # diffusion in the negative electrode the more sensitive one, and in the model it is: the discharged capacity responds
 # 15.6, 4.5 and 1.4 times more strongly to it than to diffusion in the positive electrode at C/2, 1C and 1.5C, each with
 # the negative diffusivity that the paper gives for that rate. The model is isothermal and uses the paper's fitted
@@ -105,8 +105,8 @@ def md(text):
 # (their refs. 16, 8, 9 and 10). "In order to improve the fit between simulations and experiments" (p. 17) they tuned
 # eight (Table IX): both solid diffusivities, both maximum concentrations, the positive stoichiometry at 100 % SOC and
 # the three Bruggeman exponents (all set to 1.5; on p. 19 the paper says that these three "were set to their theoretical value
-# rather than tuned"). The paper (p. 17) gives the reasons in words: the Table VII exponents
-# give "unphysical simulation results in which the electrolyte depletes after a few minutes of a 1C discharge"; the
+# rather than tuned"). The paper (p. 17) gives the reasons in words: 1.5 is the theoretical value for packed spheres,
+# the geometry that the model assumes, and the Table VII exponents give "unphysical simulation results in which the electrolyte depletes after a few minutes of a 1C discharge"; the
 # maximum concentrations were adjusted "to match the discharge time"; and the negative diffusivity "(which is more
 # sensitive)" was adjusted "for each C-rate to match the final voltage". Doyle et al. (1996) is the classic comparison
 # of such a model with measured discharges; per its abstract they also fitted the carbon diffusivity to rate data and
@@ -290,7 +290,7 @@ positive reaches only $x_p$ = {QT['xp_at_xn0']:.4f} when the negative reaches it
 **OCV ends (C2).** At the printed limits eqs. 8-9 give {ocv100:.4f} V at 100 % SOC and {ocv0:.4f} V at 0 % SOC. The rounding band of the
 printed coefficients is ±{1e3 * band100:.2f} mV at 100 % ({1e3 * rows['A_ocv100_centre_only_band_V']:.2f} mV from the two printed centres 0.3117 and 0.3120
 alone: the two 17.7 V tanh terms of eq. 8 nearly cancel) and ±{1e3 * band0:.2f} mV at 0 %. The paper tuned $x_p$ at 100 % SOC to match the initial voltage (p. 17);
-in the model its step from {PM['xp100']:.4f} to {PT['xp100']:.2f} lowers that voltage by {dOCV_xp:.1f} mV, less than the rounding band of its level.
+in the model its step from {PM['xp100']:.4f} to {PT['xp100']:.2f} lowers that voltage by {dOCV_xp:.1f} mV.
 
 **Printed arithmetic (C5, C6).** Eq. 18 reproduces the Table VI $j_0$ from $R_{{ct}}$ within the rounding of the printed entries at every one of the ten
 entries (largest deviation {100 * T6['worst']:.2f} %, smallest slack {T6['slack']:.1e}). Eq. 20 on the printed 25 °C $j_0$ gives
@@ -763,20 +763,23 @@ lap("break rows 31-32")
 # maximum concentrations, rate constants. The current density of 1C is the key `I1C` (A m⁻²) and does not follow a changed `area`.
 #
 # **Another cell.** A cell with other electrode materials or another electrolyte needs these replaced together, as keywords of the same call:
-# - the table values (geometry `Ln`, `Ls`, `Lp`, `Rn`, `Rp`, `area`; volume fractions `eps_*`, `act_*`; `b_*`, `Dsn`, `Dsp`, `sig_n`, `sig_p`, `cmax_n`,
-#   `cmax_p`, `m_n`, `m_p`, `tplus`, `ce0`);
+# - the table values, all in SI units, with volume fractions between 0 and 1 (Table VII prints per cent) and `m_n` and `m_p` in the unit of
+#   Table VII (geometry `Ln`, `Ls`, `Lp`, `Rn`, `Rp`, `area`; volume fractions `eps_*`, `act_*`; `b_*`, `Dsn`, `Dsp`, `sig_n`, `sig_p`, `cmax_n`,
+#   `cmax_p`, `m_n`, `m_p`, `tplus`, `ce0`) and `T`, the temperature of these values;
 # - the two open-circuit potentials `ocp_n` and `ocp_p`, functions of the stoichiometry and a coefficient list (`Un_coef`, `Up_coef`; a function
 #   may ignore it), which must accept arrays with any stoichiometry between 0 and 1;
 # - the electrolyte functions `d_e(c, P)` and `sigma_e(c, P)`, with `c` in mol m⁻³;
 # - the 1C current density `I1C`;
 # - the stoichiometries at 100 % SOC, `xn100` and `xp100` (the start of the discharge), and at 0 % SOC, `xn0` and `xp0` (the capacity window).
 #
-# With new table values alone the model keeps the potentials and the electrolyte of the LG M50, and it can run without a warning. The cut-off
+# With new table values alone the model keeps the potentials and the electrolyte of the LG M50, and it can run without a warning (an unknown keyword or a
+# volume fraction outside 0 to 1 raises an error). The cut-off
 # voltage of the studies is `studies.V_CUT`; the checks and claims of this page hold only for the LG M50 numbers.
 #
 # **Another current.** The tuned $D_{s,n}$ belongs to one current: `parameters(s, "tuned")` holds the 1C value, so pass `Dsn` for C/2 and 1.5C.
-# The paper gives it for these three rates and says that it "needs to be adjusted for a given current profile" (p. 17). With the 1C value the
-# fully relaxed voltage is 0.16 V too low at C/2 and 0.08 V too high at 1.5C, compared with the paper's value for that rate.
+# The paper gives it for these three rates and says that it "needs to be adjusted for a given current profile" (p. 17). After a discharge
+# to 2.5 V and a complete rest, the model voltage with the 1C value is 0.16 V lower at C/2 and 0.08 V higher at 1.5C than with the
+# $D_{s,n}$ that the paper gives for that rate.
 #
 # **Another temperature.** The keyword `T` changes only $RT/F$. The activation energies of Table VII are not used, so it does not give the cell at
 # another temperature.

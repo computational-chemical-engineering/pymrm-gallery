@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -34,6 +35,13 @@ def test_short_discharge_conserves_salt_and_lithium():
     assert abs(m.salt(y) / m.salt(y0) - 1) < 1e-12
     assert abs((m.lithium(y0, "n") - m.lithium(y, "n")) / q - 1) < 1e-12
     assert abs(m.voltage(r["nodes"][600.0], PT["I1C"]) / CHECK.loc["B_1C_V_600s_V", "value"] - 1) < 2e-3   # f = 1 is not converged
+
+
+def test_wrong_keywords_are_refused():
+    """A misspelt key and a volume fraction in per cent raise an error."""
+    for change in ({"Dn": 1e-14}, {"eps_n": 25.0}):
+        with pytest.raises(ValueError):
+            cf.parameters(S, "tuned", **change)
 
 
 def test_other_material_functions_reach_the_model():

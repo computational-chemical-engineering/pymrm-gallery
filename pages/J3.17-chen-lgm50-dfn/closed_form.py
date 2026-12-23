@@ -97,7 +97,12 @@ def parameters(s, which="tuned", **change):
         b = f("tuned_b")
         P.update(Dsn=f("tuned_Dsn"), Dsp=f("tuned_Dsp"), cmax_n=f("tuned_cmax_n"),
                  cmax_p=f("tuned_cmax_p"), xp100=f("tuned_xp100"), b_n=b, b_s=b, b_p=b)
+    if set(change) - set(P):
+        raise ValueError(f"unknown parameter(s) {sorted(set(change) - set(P))}; the keys are {sorted(P)}")
     P.update(change)
+    for k in ("eps_n", "eps_s", "eps_p", "act_n", "act_p"):
+        if not 0 < P[k] < 1:
+            raise ValueError(f"{k} = {P[k]:g}: volume fractions lie between 0 and 1")
     return P
 
 
