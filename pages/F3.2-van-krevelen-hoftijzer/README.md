@@ -2,8 +2,8 @@
 
 When a gas dissolves into a liquid that reacts with it, the reaction multiplies
 the absorption rate by a number called the enhancement factor. Textbooks give
-this factor as a chart, calculated with the approximate formula of Van Krevelen
-and Hoftijzer. **For a stagnant liquid film, an irreversible reaction that is
+this factor as a chart that goes back to Van Krevelen and Hoftijzer, who used an
+approximate formula. **For a stagnant liquid film, an irreversible reaction that is
 first order in each reactant, and no dissolved gas left in the bulk liquid, the
 formula is never above the numerical solution and at most
 2.80 <!-- claim: vkh_worst_shortfall_pct --> % below it, over
@@ -73,8 +73,11 @@ enhancement factor, holds on the computed film to at most
 0.11 <!-- claim: beta_excess_max --> at its maximum
 (γ = 4.1 <!-- claim: gamma_at_beta_excess_max -->) and
 0.0012 <!-- claim: beta_excess_at_gamma_100 --> at γ = 100; the ratio in the table
-grows without bound only because β(0) goes to zero. Froment's own sentence is
-qualified to moderately fast reactions, and measured, that qualified claim stands.
+grows without bound only because β(0) goes to zero. Froment (p. 335) says
+that weak depletion was reasonably confirmed for moderately fast reactions. The worst
+point is one of those, and there the depletion is not weak
+(β(0) = 0.1647 <!-- claim: beta_interface_at_worst -->), while the formula is still within
+2.80 <!-- claim: vkh_worst_shortfall_pct --> %.
 
 **Levenspiel's expansions.** At q = 4, 1 + M_H²/3 is within 1 % of the film solution
 up to M_H = 0.7231 <!-- claim: lev_small_M_1pct_threshold -->. The limit depends on q:
@@ -160,7 +163,9 @@ positions), per-species boundary conditions, `newton` with `NumJac` on the
 pointwise rate and a lower bound of zero, `compute_boundary_values` for β(0), and
 `pymrm.checks` for the root scans and the refinement ladder. That the approximation
 is close to the film solution was known (DeCoursey 1974, p. 1867; Froment et al.,
-p. 340); this page adds the place of the largest error, its size and its cause.
+p. 340); the sources read here do not give the place and the
+exact size of the largest error, or its cause, and this page does. De Santiago and
+Farina (1970) was not read.
 
 ## Reuse
 
@@ -169,8 +174,11 @@ p. 340); this page adds the place of the largest error, its size and its cause.
 C_Ab = 0.3 C_Ai at γ = 0.05, q = 4 it is 0.701 <!-- claim: reuse_bulk_flux -->, and divided by
 1 − C_Ab/C_Ai the factor is 1.001 <!-- claim: reuse_bulk_enhancement -->. With Bi = 5 at
 γ = 10, q = 4 it is 2.822 <!-- claim: reuse_gas_flux -->, and divided by α(0) the factor is
-6.480 <!-- claim: reuse_gas_enhancement -->; Froment's (6.3.2-12) with the pseudo-first-order
-F_A gives a flux 18 <!-- claim: froment_lumped_flux_excess_pct --> % too high there. Both recipes
+6.480 <!-- claim: reuse_gas_enhancement -->. Froment gives (6.3.2-12) for first-order and
+pseudo-first-order reactions; used here, with the F_A of (6.3.2-11), it makes the flux
+18 <!-- claim: froment_lumped_flux_excess_pct --> % too high. With gas in the bulk and a
+gas-side resistance together, `alpha_bulk` is C_Ab/C* and the factor is
+N/(α(0) − C_Ab/C*). Both recipes
 agree with a second route to at most 1e-6 <!-- claim: reuse_bulk_max_rel_diff --> and
 1e-6 <!-- claim: reuse_gas_max_rel_diff --> relative.
 
@@ -195,6 +203,7 @@ reference list carries both.
 - 2026-12-23: stated "so a designer has an approximation and no way to price it". DeCoursey (1974, p. 1867) quotes de Santiago and Farina (1970) for a maximum error below 3 % against the film model.
 - 2026-12-23: the reuse table gave boundary-condition changes for gas in the bulk and for gas-side resistance without saying that the returned number is then not the enhancement factor. It has to be divided by 1 − C_Ab/C_Ai and by α(0): in the two examples under Reuse it is 0.701 <!-- claim: reuse_bulk_flux --> for a factor 1.001 <!-- claim: reuse_bulk_enhancement -->, and 2.822 <!-- claim: reuse_gas_flux --> for 6.480 <!-- claim: reuse_gas_enhancement -->.
 - 2026-12-23: stated "this is the local closure inside `F2.1`/`F3.5`". Neither page uses an enhancement factor: `F2.1` has no reaction and `F3.5` is itself a film.
+- 2026-12-23: stated "Froment's own sentence is qualified to moderately fast reactions, and measured, that qualified claim stands." His sentence (p. 335) says that weak depletion of B near the interface was reasonably confirmed for such reactions. At the worst point, which is one of them, β(0) is 0.1647 <!-- claim: beta_interface_at_worst -->: the formula is accurate there, but the depletion is not weak.
 
 ## What this page cannot conclude
 

@@ -6793,7 +6793,7 @@ models:
     title: "Van Krevelen–Hoftijzer: the chart replaced by a solve, and the assumption behind it measured"
     description: >
       Textbooks give the enhancement factor of a second-order gas-liquid reaction as
-      a chart, calculated with the approximate formula of Van Krevelen and Hoftijzer.
+      a chart that goes back to Van Krevelen and Hoftijzer, who used an approximate formula.
       The page solves the two film equations with pymrm over the whole chart: the
       formula is never above the numerical solution and at most
       2.80 <!-- claim: vkh_worst_shortfall_pct --> % below it, at gamma =

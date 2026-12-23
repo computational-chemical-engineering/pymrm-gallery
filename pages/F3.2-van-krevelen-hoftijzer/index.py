@@ -28,8 +28,8 @@
 #
 # When a gas dissolves into a liquid that reacts with it, the reaction multiplies
 # the absorption rate by a number called the enhancement factor. Textbooks give
-# this factor as a chart, calculated with the approximate formula of Van Krevelen
-# and Hoftijzer. **For a stagnant liquid film, an irreversible reaction that is
+# this factor as a chart that goes back to Van Krevelen and Hoftijzer, who used an
+# approximate formula. **For a stagnant liquid film, an irreversible reaction that is
 # first order in each reactant, and no dissolved gas left in the bulk liquid, the
 # formula is never above the numerical solution and at most 2.80 % below it, over
 # the whole range of the chart.** The largest error occurs at a Hatta number
@@ -91,10 +91,11 @@ claims = Claims(PAGE.split("-")[0])
 # than it would be by dissolution alone. The ratio is the **enhancement factor**,
 # and for a genuinely second-order reaction it has no closed form: the two film
 # equations are coupled and nonlinear, and the design charts in the two books
-# read here come from one approximate solution of them.
+# read here go back to Van Krevelen and Hoftijzer. Froment (p. 340) says that they
+# plotted the approximate solution (6.3.5-1); Levenspiel's caption says *"modified from
+# the numerical solution of"* the same authors.
 #
-# That approximation is **Van Krevelen and Hoftijzer's (1948)**. This page
-# solves the implicit relation and the film equations side by side, and traces
+# This page solves the implicit relation and the film equations side by side, and traces
 # the difference between them to the assumption the approximation is built on.
 #
 # ### The source situation, stated plainly
@@ -639,10 +640,11 @@ print(f"a scan of gamma = {G_WIDE[0]:g} to {G_WIDE[-1]:g}, q = {Q_WIDE[0]:g} to 
 # this curve, but it does not order the error on every curve: the identity weights
 # it with $h$ and $\gamma^2$ as well.
 #
-# Froment's own claim on p. 335 is qualified to *moderately fast* reactions, and
-# the worst point found above sits inside that band - between his printed
-# $\gamma > 3$ line and the instantaneous ones - and still errs by less than the 10
-# percent he prints. Measured, his qualified sentence stands.
+# Froment adds on p. 335 that weak depletion was reasonably confirmed for
+# *moderately fast* reactions, his name for the curves between the
+# pseudo-first-order line and the instantaneous ones. The worst point lies on
+# such a curve, and there $\beta(0)$ is 0.16: the depletion is not weak, and the
+# formula is still within 2.80 % of the film solution.
 
 # %%
 # the two wordings, printed from the CSV rather than retyped here
@@ -1614,8 +1616,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # have to be solved numerically. That the approximation is close to their solution
 # was known: DeCoursey (1974, p. 1867) quotes de Santiago and Farina (1970) for a
 # maximum error below 3 %, and Froment *et al.* (p. 340) print "within 10
-# percent". This page adds the place of the largest error and its size, -2.80 % at
-# $\gamma$ = 4.73, $q$ = 1.52, and what causes it. pymrm solves the film in a few
+# percent". The sources read here do not give the place and the exact size of the
+# largest error, or its cause. This page does: -2.80 % at $\gamma$ = 4.73,
+# $q$ = 1.52. De Santiago and Farina (1970) was not read. pymrm solves the film in a few
 # lines: two fields, per-species boundary conditions in one pair of dictionaries,
 # a graded grid because the reaction layer is thin (`construct_grad` and
 # `construct_div` take arbitrary face positions), `newton` with `NumJac` on the
@@ -1654,12 +1657,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # | Change | Where |
 # |---|---|
-# | A different reaction order | change `rate` in `Film.solve`, with $\gamma^2 = k\,C_{Ai}^{m-1}C_{Bb}^{n}D_A/k_L^2$; Froment book p. 341 prints Hikita and Asai's $m,n$ form of the approximation, which replaces `f_a_vkh`. Tested for orders 1 and 2; with an order of 0.5 in either reactant Newton stopped at some points |
+# | A different reaction order | change `rate` in `Film.solve`, with $\gamma^2 = k\,C_{Ai}^{m-1}C_{Bb}^{n}D_A/k_L^2$; Froment book p. 341 prints Hikita and Asai's $m,n$ form of the approximation, which replaces `f_a_vkh` (use the first form he prints for $\gamma''$, with $C_{Bi} = C_{Bb}(1 - (F_A - 1)/q)$). Tested for orders 1 and 2; with an order of 0.5 in either reactant Newton stopped at some points |
 # | Reaction in the bulk, $C_{Ab} > 0$ | `Film(alpha_bulk=a_b)` with $a_b = C_{Ab}/C_{Ai}$, and divide the returned number by $1 - a_b$ to get the enhancement factor; Froment's (6.3.2-10) is the undivided number for a pseudo-first-order reaction |
-# | Gas-side resistance | scale $\alpha$ and $q$ with $C^* = p_{Ab}/H$ and use `Film(biot=Bi)`, $\mathrm{Bi} = k_G H/k_L$. The returned number $N$ is the flux over $k_L C^*$, $\alpha(0) = 1 - N/\mathrm{Bi}$, and the enhancement factor is $N/\alpha(0)$. Froment's (6.3.2-12), with the $F_A$ of (6.3.2-11) he puts in it, is this result only for a pseudo-first-order reaction |
+# | Gas-side resistance | scale $\alpha$ and $q$ with $C^* = p_{Ab}/H$ and use `Film(biot=Bi)`, $\mathrm{Bi} = k_G H/k_L$. The returned number $N$ is the flux over $k_L C^*$, $\alpha(0) = 1 - N/\mathrm{Bi}$, and the enhancement factor is $N/\alpha(0)$. Froment's (6.3.2-12), with the $F_A$ of (6.3.2-11) he puts in it, is this result only for a pseudo-first-order reaction. With dissolved gas in the bulk as well, `alpha_bulk` is $C_{Ab}/C^*$ and the factor is $N/(\alpha(0) - C_{Ab}/C^*)$ |
 # | Reversible reaction | add the product as a third field; the `NumJac` shape becomes `(n_x, 3)` |
 # | Surface renewal instead of a film | `F3.3` solves the second-order reaction with surface renewal; `A3.2` and `A3.3` are the penetration and renewal models themselves |
-# | A reactor, not a film | `F2.6` couples a reacting film to a stirred tank; `A3.8` has a counter-current absorber without reaction |
+# | A reactor, not a film | `F2.6` couples a reacting film, with the liquid reactant in excess, to a stirred tank; `A3.8` has a counter-current absorber without reaction |
 #
 # **Related pages:** `F3.1` Hatta number and the regimes (owns Hatta, and the
 # VKH error reconciled above) · `F3.3` DeCoursey · `F3.5` CO2-amine absorption ·
