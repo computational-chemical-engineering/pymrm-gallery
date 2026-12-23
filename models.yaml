@@ -145,8 +145,10 @@ models:
     slug: duncan-toor
     title: "Duncan–Toor ternary gas diffusion"
     description: >
-      The two-bulb experiment where Fick's law provably fails: nitrogen
-      diffuses uphill, stops against its own gradient, then reverses.
+      In a closed two-bulb cell nitrogen keeps flowing when its own gradient has
+      vanished, and then flows against it. A Fick law for nitrogen cannot do
+      that; the Maxwell-Stefan equations predict the measured compositions with
+      nothing fitted.
     section: A
     status: published
     tier: T0

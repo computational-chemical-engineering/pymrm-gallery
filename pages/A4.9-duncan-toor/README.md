@@ -1,9 +1,16 @@
 # A4.9: Duncan-Toor ternary gas diffusion
 
-Two bulbs of gas joined by a capillary. Nitrogen starts slightly apart,
-closes that gap, then keeps going *against* its own gradient until it is twice as
-far apart the other way, and finally stops dead at the moment its gradient is
-largest. Fick's law can produce none of that.
+**When three gases interdiffuse, one of them can flow against its own gradient. In
+the closed two-bulb cell of Duncan and Toor (hydrogen, nitrogen and carbon dioxide
+at 35.2 °C and 1 atm) the measured nitrogen difference between the bulbs shrinks to
+zero and then grows the other way, which a Fick law for nitrogen with a positive
+diffusivity cannot give.** The Maxwell–Stefan equations do give it with constants from
+binary measurements, nothing fitted: their mean deviation from the measured mole
+fractions after the start is 0.75 % <!-- claim: mean_abs_dev_after_t0 --> (absolute). Scalar Wilke diffusivities from the
+same constants give the crossing too when a correction flux makes the fluxes sum to
+zero, but then the mean error in the nitrogen difference over the start and the four
+later sampling times is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolute), against
+1.4 % <!-- claim: ms_n2_dev --> for Maxwell–Stefan.
 
 - **Structures:** `S3` (1D steady BVP), `S9` (implicit multicomponent flux)
 - **Reference:** Duncan & Toor (1962), AIChE J 8(1) 38-41, doi:10.1002/aic.690080112
@@ -13,25 +20,40 @@ largest. Fick's law can produce none of that.
 
 0.59 % <!-- claim: mean_abs_deviation --> mean absolute deviation in mole
 fraction on the 28 <!-- claim: n_points --> digitised points, largest 1.79 % <!-- claim: max_abs_deviation -->,
-nothing fitted.
+nothing fitted. The t = 0 rows among them are the model's input: over the
+22 <!-- claim: n_points_after_t0 --> points after t = 0 the mean is
+0.75 % <!-- claim: mean_abs_dev_after_t0 -->, where the paper reports
+0.7 % <!-- claim: paper_dev_these_runs --> for its own predictions of these runs.
 
 Point O (osmotic diffusion) at 0.96 <!-- claim: point_o_time_h --> h and the
 diffusion barrier at 7.50 <!-- claim: barrier_time_h --> h: roots of the N2
 difference and of the N2 flux on the time-exact `solve_ivp` route. At the barrier
 the N2 difference is 2.0 <!-- claim: n2_extreme_ratio --> times its initial value,
-with the opposite sign.
+with the opposite sign. The measured difference is still largest at the last
+sample, so the barrier and the return after it are the model's. The paper's Figure 3,
+for runs that start with equal nitrogen, does show the measured difference falling
+again.
 
-## The comparison with the data is the only guard
+## The comparison with the data is the only check on the constants, and a coarse one
+
+It exposes a lost decade in any of the three diffusivities and 61.8 for 16.8 in
+D(N2-CO2), which more than double the mean deviation. It does not expose every digit
+swap, nor an error of about ten percent: 4 <!-- claim: n_wrong_readings_fit_better --> wrong
+readings fit slightly better than the values of the paper. They are 86.0 for 68.0 in
+D(H2-CO2), 93.3 for 83.3 in D(H2-N2), 15.8 for 16.8 in D(N2-CO2), and the geometric
+(L/A) in place of the effective one (values in the notebook). The constants
+rest on the reading of the paper.
 
 Flux uniformity along the capillary (below 1e-12 <!-- claim: flux_nonuniformity -->)
 and the closed-cell mole balance (below 1e-13 <!-- claim: mole_balance_error -->)
 are one algebraic identity: the capillary solve drives `div(N)` to the Newton
 tolerance with `construct_div(nu=0)`, which on a Cartesian grid is the flux
 difference between faces, and a uniform flux makes the two bulb updates cancel.
-Neither can see a wrong constant. The notebook's break table perturbs each of
-the five transcribed constants by one digit: every row moves the data
+Neither can see a wrong constant. The notebook's break table perturbs the
+three pair diffusivities, the effective (L/A) and the volume of bulb 2 by a digit
+swap or a lost decade: every row moves the data
 comparison, the regime times or both, and none lifts the flux non-uniformity
-above 1e-10 (5 <!-- claim: n_injections_flux_within_bound --> of 5). They are kept, labelled structural, because they catch what
+above 1e-10 (6 <!-- claim: n_injections_flux_within_bound --> rows). They are kept, labelled structural, because they catch what
 nothing else here catches: an unconverged capillary solve and a wrong `nu`.
 
 ## Numerical error
@@ -51,14 +73,33 @@ spatial error.
 
 The discretisation: constant `construct_grad` and `construct_div` operators with
 the bulb compositions entering through `shapes_d`, a `NumJac` Jacobian for the
-implicit Maxwell-Stefan flux and a checked `newton` solve. Against Fick with
-Wilke effective diffusivities, which cannot cross zero, the N2 difference is off
-by 9.1 % <!-- claim: fick_n2_dev --> against 1.4 % <!-- claim: ms_n2_dev --> for
-Maxwell-Stefan; against Toor's linearisation, resolving the composition
-dependence of [B] changes the N2 difference by up to 5.0 % <!-- claim: toor_dev_frac -->
-of its value at the barrier. That dependence is the whole gap: with every pair
-diffusivity equal, so that [B] is constant, Toor's closed form and the
-time-exact route agree to below 1e-10 <!-- claim: toor_gap_equal_d -->.
+implicit Maxwell-Stefan flux and a checked `newton` solve. The composition-dependent
+Maxwell-Stefan solution itself is in the paper, which solved it by Newton iteration;
+the page repeats it.
+
+- Without a net flux, a scalar law with a positive diffusivity cannot move a species at
+  zero gradient or against its own gradient. This holds for a species that carries the law itself. It does
+  not hold for a species taken by difference, nor when a correction flux is added to all
+  species. With Wilke diffusivities the mean error in the N2 difference (mole %) is
+  9.1 % <!-- claim: fick_n2_dev --> when nitrogen has its own law,
+  3.4 % <!-- claim: wilke_n2_by_difference_dev --> with nitrogen by difference,
+  2.7 % <!-- claim: wilke_correction_flux_dev --> with a correction flux and
+  1.4 % <!-- claim: ms_n2_dev --> for Maxwell-Stefan.
+- The error of the correction-flux form belongs to Wilke's diffusivities, not to that
+  form. With three constant diffusivities fitted to these same points it has a mean
+  deviation of 0.39 % <!-- claim: fitted_scalar_mean_dev --> over all points, below the
+  Maxwell-Stefan prediction. A Fick law for nitrogen itself fails with any positive
+  diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
+  flux alone carries it. These constants hold for these runs only: with them no nitrogen
+  could enter a bulb that starts without it, as it does in the paper's Figure 4. What
+  Maxwell-Stefan offers here is a prediction from binary data; the four runs do not rule
+  out a fitted scalar form.
+- Against the linearisation with [B] frozen at the mean composition (Taylor and Krishna
+  1993, Example 5.4.1; the paper makes a similar comparison, with Toor's 1957 approximate solution, in its Figure 3) the N2 difference
+  changes by up to 5.0 % <!-- claim: toor_dev_frac --> of its value at the barrier. The
+  data do not distinguish the two. The composition dependence of [B] is the whole gap:
+  with every pair diffusivity equal, so that [B] is constant, the closed form and the
+  time-exact route agree to below 1e-10 <!-- claim: toor_gap_equal_d -->.
 
 ## Data
 
@@ -72,6 +113,35 @@ notebook prints both.
 
 ## Corrections
 
+- 2026-12-23: "against Toor's linearisation, resolving the composition dependence of
+  [B]" was listed as an addition of the page, and the notebook said "The original
+  analysis froze $[B]$". The paper solves the composition-dependent equations by Newton
+  iteration, draws that solution in Figure 2 and compares it with Toor's approximate
+  solution in Figure 3.
+- 2026-12-23: "Fick with Wilke effective diffusivities, which cannot cross zero". Only a
+  Fick law for nitrogen itself cannot. With nitrogen by difference or with a correction
+  flux the same diffusivities give a crossing and a maximum, with errors in the N2
+  difference of 3.4 % <!-- claim: wilke_n2_by_difference_dev --> and
+  2.7 % <!-- claim: wilke_correction_flux_dev --> (mole %).
+- 2026-12-23: "The notebook's break table perturbs each of the five transcribed constants
+  by one digit", and the data comparison was called the guard on them. D(H2-CO2) was not
+  perturbed, and the rows are digit swaps and lost decades. The comparison does not expose
+  errors of about ten percent, nor 86.0 for 68.0 in D(H2-CO2):
+  4 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit slightly better than
+  the values of the paper.
+- 2026-12-23: reuse advice "add Knudsen terms to $[B]$: this becomes the dusty gas model" and
+  "add a source term to the residual". The dusty gas model needs all n fluxes, which do not
+  sum to zero; a source term is right only for a reaction that keeps the number of moles.
+- 2026-12-23: the nitrogen trajectory of the data was said to show all five steps, with the
+  barrier and the return. The data show the reversal; in these four runs the nitrogen
+  difference is still largest at the last sample, and the barrier and the return are the
+  model's.
+- 2026-12-23: the deviation was set beside the 0.45 mole % of the paper, which is for all its
+  ternary runs. For these four runs the paper reports 0.7 % <!-- claim: paper_dev_these_runs -->.
+- 2026-12-23: "stop dead while that gradient is at its largest" was described as coming after
+  the reversal of the flux. The stop is where the flux changes sign.
+- 2026-12-23: reuse advice "multiply $[B]^{-1}$ by the thermodynamic factor" gave no order, and the
+  helpers for three species were not named. The order is [B]^-1 [Gamma].
 - 2026-11-19: "Point O (osmotic diffusion) at 0.96 h, diffusion barrier at 7.52 h."
   The barrier is at 7.50 <!-- claim: barrier_time_h --> h, the root of the N2
   flux on the time-exact route; the old value was the backward-Euler step with
