@@ -1,0 +1,18 @@
+# Yagi & Kunii, AIChE J 3(3) 373-381 (1957), Figures 9 and 10, journal page 376.
+# THE AUTHORS' OWN CORRELATING LINES ONLY; the plotted points are not recorded.
+# kind = line_end: one end of a drawn line. Every line is straight on the log-log axes,
+#   so its two ends fix it. Figure 9: x = fraction void, y = phi (for air), lines A and B.
+#   Figure 10: x = kg/kair, y = phi/phi_air.
+# kind = gas: the abscissa kg/kair at which Figure 10 draws the vertical line of a fluid.
+# Traced on the scan's native 300 ppi image; uncertainty about 4 % in y, 1 % in x.
+figure,kind,item,x,y
+9,line_end,A,0.2373,0.01770
+9,line_end,A,0.5364,0.07972
+9,line_end,B,0.2785,0.01765
+9,line_end,B,0.5422,0.06030
+10,line_end,fluid,0.3561,0.6947
+10,line_end,fluid,28.52,3.193
+10,gas,CO2,0.594,
+10,gas,He,5.60,
+10,gas,H2,7.42,
+10,gas,H2O liquid,23.0,

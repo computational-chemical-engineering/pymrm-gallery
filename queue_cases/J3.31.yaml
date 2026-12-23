@@ -1,27 +1,28 @@
 id: J3.31
 section: J
-title: LiFePO4 electrode, shrinking-core discharge
 catalog_reference: Srinivasan & Newman, Journal of The Electrochemical Society 151
   (2004)
 priority: P2
 tier: T1
-structures: S12+S8+S10
 status: unclaimed
+title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (A-PAGE = PDF PAGE + 1515).
+  PARTICLE MODEL, TABLE I, OCP AND ELECTROLYTE PRINTED; ELECTRODE EQUATIONS CITED TO REF. 19 (NOT ON DISK, NOT NEEDED: SAME AS J3.4). RESULTS
+  ARE FIGURES, FOUR DIGITISED BY THE PLANNER. NOT PRINTED: TEMPERATURE, SEPARATOR POROSITY, SALT ACTIVITY, CORRECTION OF SIGMA, FORM OF I0.'
+structures: [S12, S8, S10]
 reference:
   authors:
   - Srinivasan, V.
   - Newman, J.
   year: 2004
   title: Discharge Model for the Lithium Iron-Phosphate Electrode
-  container: Journal of The Electrochemical Society 151 A1517
+  container: Journal of The Electrochemical Society 151(10) A1517-A1529
   doi: 10.1149/1.1785012
 paper:
-  on_disk: Srinivasan2004-discharge-model-lithium-iron-phosphate-JElectrochemSoc151-A1517.pdf
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Srinivasan2004-discharge-model-lithium-iron-phosphate-JElectrochemSoc151-A1517.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Table I prints i0 in A/m2; the potentials require A/cm2 (0.45 V against the stated 40 mV). Matrix conductivity carries (1 - eps)^1.5
+  (Figs. 5 and 6). PDF page 1 is a cover sheet. The case file held structures as a string and no page range.'
+updated: '2026-12-22'

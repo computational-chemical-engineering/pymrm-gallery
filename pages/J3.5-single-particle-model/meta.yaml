@@ -73,15 +73,18 @@ adds: >
   They are tested against J3.4's full model, copied unchanged, on the same grid with
   the same operators and parameter set, so the measured error is the reduction's
   error and nothing else's. The a-priori applicability conditions of their Table
-  VI, all five evaluated for the 1993 cell, say before any simulation that the
-  reduction holds at a few A/m2, is marginal at `I = 10` (C_e = 0.15 <!-- claim: Ce_doyle_at_I10 -->,
-  kappa_hat = 1.04 <!-- claim: kappa_hat_at_I10 -->) and fails at `I = 20`
-  (0.31 <!-- claim: Ce_at_I20 -->, 0.52 <!-- claim: kappa_hat_at_I20 -->), where
-  the first-order profile itself predicts zero salt at the collector above
-  I = 10.2 <!-- claim: I_depletion_Am2 --> A/m2: the transport-limited collapse
-  Doyle et al. describe at `I = 20` ("drops sharply when about 30 % of the cathode
-  material is utilized", their text, journal page 1529). Two of their five
-  conditions are groups Doyle, Fuller & Newman had already printed: C_e is exactly
+  VI, its five rows and the last of the three in its caption, evaluated for the 1993 cell, say before
+  any simulation that the reduction holds at `I = 1`, is at its limit near `I = 5`
+  (I L/(D F c_0) = 1.04 <!-- claim: salt_group_at_I5 -->) and fails at `I = 10` (2.07 <!-- claim: salt_group_at_I10 -->) and `20`; the measured
+  SPMe error is 2.8 <!-- claim: rms_spme_I5_mV --> mV at `I = 5` and 41 <!-- claim: rms_spme_I10_mV --> mV at `I = 10`. Of the five
+  rows the tightest are C_e (0.15 <!-- claim: Ce_doyle_at_I10 --> at `I = 10`, 0.31 <!-- claim: Ce_at_I20 --> at
+  `I = 20`) and kappa_hat (1.04 <!-- claim: kappa_hat_at_I10 --> and 0.52 <!-- claim: kappa_hat_at_I20 -->).
+  The first-order profile predicts zero salt at the collector above
+  I = 10.2 <!-- claim: I_depletion_Am2 --> A/m2. Salt depletion is also what ends the published
+  discharge at `I = 20` ("drops sharply when about 30 % of the cathode
+  material is utilized", Doyle et al., journal page 1529), but not at that moment: the SPMe
+  runs out at u = 0.03 <!-- claim: spme_salt_exhausted_u_I20 -->. The limit is the reduction's, not
+  the cell's. Two of the five rows are groups Doyle, Fuller & Newman had already printed: C_e is exactly
   their S_s (Eq. 27; 0.153 <!-- claim: Ce_doyle_at_I10 --> recomputed against `0.15`
   printed) and the solid-diffusion condition is their S_c (Eq. 26). The
   quasi-steady correction has a closed form (piecewise quadratic), giving an
@@ -113,23 +116,27 @@ caveats: >
   Marquis et al.'s own Table IV (RMS errors for their graphite/LCO cell) is NOT
   reproduced: the OCP and electrolyte property functions their cell needs are
   in their cited codes (DUALFOIL, fastDFN), not printed in the paper. Their
-  Table IV values are carried as context only, and the validation instead
+  Table IV values are used only for the slopes between them, and the validation
   reproduces their derived tables and their predicted error scaling.
 
   Because this cell's kappa and D are constants (kappa is J3.4's
   reconstruction), the SPMe's ohmic and diffusive corrections have exactly the
   right functional form, so its absolute accuracy here flatters the method
-  compared with a cell whose properties vary with concentration. The orders,
-  not the absolute mV values, are the transferable result, and the SPM's order 1
-  is close to structural on this cell rather than evidence: its ohmic and quasi-steady
+  compared with a cell whose properties vary with concentration. The order 2 is the
+  limit C_e -> 0 on this cell. Marquis et al. derive this order (their Eq. 49) but print no measured one, and their own Table IV
+  gives slopes of 1.2 <!-- claim: table4_spme_slope_min --> to 1.5 <!-- claim: table4_spme_slope_max --> for the SPMe between `0.1 C` and `3 C`
+  (1.0 <!-- claim: table4_spm_slope_min --> to 1.1 <!-- claim: table4_spm_slope_max --> for the SPM); the cause is not known. Do not assume that halving
+  the current divides the SPMe error by four on another cell. The SPM's order 1 is close
+  to structural on this cell rather than evidence: its ohmic and quasi-steady
   concentration corrections are exactly proportional to I.
 
   The SPMe order rises with current, so the asymptotic statement is the lowest
   triple; the higher triples are pre-asymptotic and are reported as such.
 
   The scaling does not resolve all four correction terms. Deleting the
-  electrode-averaged exchange-current correction is invisible on this cell, so
-  that term is NOT tested here; moving the anode overpotential to c_0 is visible
+  electrode-averaged exchange-current correction is invisible on this cell, whose cathode
+  kinetics are too fast for it to matter, so that term is NOT tested here; the matrix
+  ohmic drop, nanovolts here and the same closed form in both models, is not tested either; moving the anode overpotential to c_0 is visible
   but not sharp. Only the ohmic and concentration coefficients are resolved
   sharply. Nor can any comparison on this page test the parameter set: kappa,
   U_ocp, k_2, sigma and i_0_1 enter both models identically and cancel.

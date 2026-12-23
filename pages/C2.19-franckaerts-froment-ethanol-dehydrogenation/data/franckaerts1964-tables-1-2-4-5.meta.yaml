@@ -1,0 +1,49 @@
+dataset_id: franckaerts1964-tables-1-2-4-5
+title: 'Tables 1, 2, 4 and 5 of Franckaerts and Froment (1964): rate and adsorption constants with 95 % limits'
+status: complete
+provenance_tier:
+  tier: 2
+  note: PRINTED numbers of the paper.
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Tables 1 (p. 813), 2 (p. 814), 4 and 5 (p. 815)
+  tool: poppler pdftoppm
+  procedure: Read digit by digit on 600 ppi renders.
+  operator: planner (Claude Opus 5.6, assisted); read again digit by digit on 300 ppi page images by the builder
+  date: '2026-12-22'
+  estimated_error: as printed, two decimals
+  completeness: complete; Table 3 (regression coefficients with e) is in the ledger only for its t and F values
+conditions: Cu-Co-Cr2O3 catalyst on asbestos, 225 to 285 C, 1 to 10 atm; pure feed is ethanol with 13.5 mole % water.
+columns:
+- name: table
+  unit: '-'
+  description: table number
+- name: T_C
+  unit: deg C
+  description: temperature
+- name: n
+  unit: '-'
+  description: number of experimental points
+- name: constant
+  unit: '-'
+  description: k, K_A, K_R, K_S or K_R+K_S
+- name: value
+  unit: k mol/(h g); K 1/atm
+  description: printed value
+- name: limit95
+  unit: as value
+  description: printed t_0.05 s
+use: PRINTED. The cells the lines were fitted to, and the printed 95 % limits.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

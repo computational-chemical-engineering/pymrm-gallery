@@ -16,6 +16,7 @@ recurring defects condensed into one checklist.
 | file | what it is |
 | --- | --- |
 | `references/refresh-checklist.md` | the rules every refreshed page must meet, distilled from the learnings rows; the refresh agent applies it up front, the reviewer checks against it |
+| `references/message-checks.md` | nine questions on what the page says (source, conclusions, credit, reuse advice), for writer, reviewer and fixer; `gallery-source-reviewer` answers them from the source |
 | `references/briefs.md` | templates: A refresh (model-solving pages, Opus), A-light (light pages, Sonnet), B review, C fix round; the working-style block every brief carries |
 | `references/commit-and-merge.md` | staging with shared files, spot-checks, commit and PR text, CI and merge rules, known checker behaviour |
 | `.claude/agents/gallery-reviewer.md` | the review agent (Opus, xhigh, advice only, time-boxed) |
@@ -57,15 +58,17 @@ nothing; `claims.define_rows` and the rows step of accept_page.py now catch it.
    `model: opus`) for a model-solving page, **A-light** (`implement`, Sonnet) for a
    light one. The agent writes a progress file after every checkpoint, so a
    usage-limit stop is recoverable.
-3. **Review** with `gallery-reviewer` from brief B. Restate the implementer's
+3. **Review** with `gallery-reviewer` and, in parallel, `gallery-source-reviewer`, from brief B. Restate the implementer's
    findings as facts to verify and put the riskiest judgement call first (a
    reversed conclusion, a changed reading of an equation, a cited page).
 4. **Fix round** with `gallery-fixer` from brief C: the reviewer's items, each with
    file:line and the exact replacement wording, plus anything the coordinator adds.
    Drop review items that are themselves wrong (a change of definition or a fair
    rounding proposed as a correction) and say why in the commit message.
-5. **Spot-check and commit** (`references/commit-and-merge.md`): read the README
-   Corrections yourself; fix small wording defects directly, then the acceptance
+   When a published statement about the source, the message or the reuse advice changed,
+   have the correction checked with brief D before the merge.
+5. **Spot-check and commit** (`references/commit-and-merge.md`): read the opening and the
+   README Corrections yourself; fix small wording defects directly, then the acceptance
    subset in `references/commit-and-merge.md`.
 6. **Log the cost**: one row in `docs/refresh-cost-log.md` from
    `scripts/agent_tokens.py <session dir> --page <ID>` and the review's must-fix count.

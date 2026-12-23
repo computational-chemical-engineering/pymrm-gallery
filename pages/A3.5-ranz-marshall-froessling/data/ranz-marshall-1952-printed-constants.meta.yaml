@@ -65,22 +65,23 @@ validation:
     The role column is the point of the file. Only ONE constant in the correlation
     is theoretical (the 2.0), only ONE is fitted to the paper's own data (the 0.60),
     and BOTH exponents are assumptions carried over from Froessling. Reporting
-    agreement between the correlation and the paper's tables without that split is
-    the error this page exists to avoid.
+    agreement between the correlation and the paper's tables without that split mixes
+    a goodness of fit (Table 1) with tests (Tables 2, 3 and 4).
 
 printed_defects: []
 
 caveats: >
   ROLES ARE ASSIGNED FROM WHAT THE PAPERS SAY, NOT FROM CONVENTION. "theoretical"
   means the paper derives it (eq. 7); "fitted" means the paper obtains it from its
-  own plotted data; "assumed" means the paper states it as a form taken from
+  own plotted data (the 0.60 from Figure 6, which is Table 1);
+  "assumed" means the paper states it as a form taken from
   Froessling without testing it here; "derived" means the paper computes it from
   other printed quantities; "measured" means it is an experimental reading.
 
   THE 0.204 IS NOT A MEASURED DIFFUSIVITY. It is what the still-air data give IF the
   theoretical N_Nu' = 2.0 is imposed on them, and the authors immediately call it low
-  against other determinations. It is recorded as derived, and the page uses it only
-  to show which way the paper's own mass-transfer discrepancy points.
+  against other determinations. It is recorded as derived, and the page uses it
+  to recover the D_v behind Table 1's mass-transfer column.
 
   D_v ITSELF IS NOT IN THIS FILE. The diffusivity and every other transport property
   the authors used are presented in Part I as Figure 5, a graph, and are therefore

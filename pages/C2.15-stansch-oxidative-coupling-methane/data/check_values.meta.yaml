@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (rates and ratios at the printed state, plug-flow yields,
+  exhaustion, gains, crossing, Fig. 4 yields)
+status: complete
+source:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
+  doi: 10.1021/ie960562k
+  access: 'The equations and constants are those of the paper: Table 3 (p. 2574), Eqs. 2-17 (p. 2573), the state
+    of p. 2576. The oxygen-coordinate form, the halved-step gains and the crossing are the page''s own. The values
+    are computed by a second script, not read from the paper.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second script, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script c215_check_values.py (numpy and scipy: rates in
+    logarithmic form, LSODA with the oxygen flow as independent variable, LSODA in contact time after exhaustion,
+    brentq for the crossing; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: none beyond floating point for the closed forms; below 1e-8 for the plug-flow rows; rtol 2e-5
+    (plug flow), 2e-3 (gains), 1e-4 (crossing)
+conditions: Feed 70 % CH4, 10 % O2, 20 % N2; 101.325 kPa, gas volume 0.37 cm3/g, STP at 0 C, exponent 2 in Eq. 13
+  (CHOSEN) unless the row name says otherwise; 700 to 900 C; Fig. 4 feed on total carbon.
+notes: 116 rows; the script's output, unchanged.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations
+- name: value
+  unit: '-'
+  description: value computed by the second script
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

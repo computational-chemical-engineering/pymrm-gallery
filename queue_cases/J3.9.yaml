@@ -1,18 +1,31 @@
 id: J3.9
 section: J
-title: Water electrolyser (PEM/alkaline)
 catalog_reference: Marangio et al.; Carmo review
 priority: P1
 tier: T2
-structures: S3+S10
 status: unclaimed
-reference: {}
+title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). MARANGIO ET AL. ON DISK, READ IN FULL
+  (IJHE 34(3) 1143-1158, PAGE = PDF + 1142). MODEL AND CONSTANTS PRINTED; FOUR RESULTS AS NUMBERS (P. 1157); NO DATA TABLE;
+  FIGS 12, 13, 19-23 DIGITISED BY THE PLANNER FROM VECTOR PATHS. NOT PRINTED: MEMBRANE THICKNESS, I0AN USED, K1, ANODE
+  PRESSURE. CARMO 2013 USED FOR ONE ROW OF ITS TABLE 6. PEM ONLY: THE PAPER HAS NO ALKALINE CELL.'
+structures: [S3, S10]
+reference:
+  authors:
+  - Marangio, F.
+  - Santarelli, M.
+  - Cali, M.
+  year: 2009
+  title: 'Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production'
+  container: International Journal of Hydrogen Energy 34(3) 1143-1158
+  doi: 10.1016/j.ijhydene.2008.11.083
 paper:
   on_disk:
-  - /home/eajfpeters/papers/pymrm-gallery/Carmo2013-PEM-water-electrolysis-review-IJHE38-4901.pdf
   - /home/eajfpeters/papers/pymrm-gallery/Marangio2009-high-pressure-PEM-electrolyser-model-IJHE34-1143.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Carmo2013-PEM-water-electrolysis-review-IJHE38-4901.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Case file fixed: title said PEM/alkaline, reference was empty, structures was a string. Twelve misprints (j39_EQUATIONS.md
+  section 6); Eqs. 7-8 with Table 1 do not give the reversible voltage, so Fig. 1 is not redrawn.'
+updated: '2026-12-22'

@@ -89,6 +89,8 @@ class OperatingPoints:
     a_s_per_bed : bool
         True: ``a_s = 6 (1 - eps) / d_p`` per unit bed volume, the paper's
         convention. False: per unit particle volume, ``6 / d_p``.
+    eq8_prefactor : float
+        Numerical prefactor of Eq. 8, 155 as printed.
     """
 
     v_g: np.ndarray
@@ -101,6 +103,7 @@ class OperatingPoints:
     d_p: float
     eps_beta_r: float = 0.06
     a_s_per_bed: bool = True
+    eq8_prefactor: float = 155.0
 
     def __post_init__(self):
         n = np.size(self.v_g)
@@ -155,7 +158,7 @@ def closure_residual(b_dyn, op: OperatingPoints):
     beta_t = op.beta_r + b
     u_g = v_g / (eps * (1.0 - beta_t))                       # Eq. 6
     re_g = rho_g * u_g * eps * d_p / (eta_g * (1.0 - eps))   # Eq. 8 Reynolds group
-    dPL = (155.0 * re_g ** -0.37 * 0.5 * rho_g * u_g ** 2 / d_p
+    dPL = (op.eq8_prefactor * re_g ** -0.37 * 0.5 * rho_g * u_g ** 2 / d_p
            * (1.0 - eps) / (eps * (1.0 - beta_t)))           # Eqs. 5 and 8
     rhs = (3.8 * re_l ** 0.55
            * (ga_l * (1.0 + dPL / (op.rho_l * G))) ** -0.42
@@ -204,13 +207,17 @@ class HoldupPressureClosure:
         Returns
         -------
         dict
-            ``beta_dyn``, ``beta_t``, ``dPL`` (N/m3), ``Re_g`` (Eq. 8 group),
-            ``Re_l``, ``dP_grav`` (``dPL / (rho_l g)``), and ``result``.
+            ``beta_dyn``, ``beta_t``, ``dPL`` (N/m3), ``Re_g_hyd`` (gas Reynolds
+            number on the hydraulic diameter ``eps/a_s`` of the dry packing, the
+            one the paper's range 200 to 5000 is printed for), ``Re_g_eq8`` (the
+            group inside Eq. 8, 6 times larger), ``Re_l``, ``Ga_l``, ``dP_grav``
+            (``dPL / (rho_l g)``), and ``result``.
 
         Raises
         ------
         RuntimeError
-            If ``newton`` returns without convergence.
+            If ``newton`` returns without convergence. ``v_g = 0`` also raises
+            (``pymrm.NewtonBreakdown``): Eq. 8 contains ``Re_g**-0.37``.
         """
         kwargs = {"tol": tol, "bounds": (None, self.b_max)}
         kwargs.update(newton_kwargs)
@@ -263,9 +270,12 @@ class HoldupPressureClosure:
         dPL = closure_residual(b, op)[1].ravel()
         beta_t = op.beta_r + b
         u_g = op.v_g / (op.eps * (1.0 - beta_t))
+        r_h = op.eps * op.d_p / (6.0 * (1.0 - op.eps))   # eps/a_s, a_s per bed volume
+        re_g_hyd = op.rho_g * u_g * r_h / op.eta_g       # p. 411 and the symbol list
         return {"beta_dyn": b, "beta_t": beta_t, "dPL": dPL,
-                "Re_g": op.rho_g * u_g * op.eps * op.d_p / (op.eta_g * (1.0 - op.eps)),
+                "Re_g_hyd": re_g_hyd, "Re_g_eq8": 6.0 * re_g_hyd,
                 "Re_l": op.rho_l * op.v_l * op.d_p / op.eta_l,
+                "Ga_l": np.full(op.n, op.d_p ** 3 * op.rho_l ** 2 * G / op.eta_l ** 2),
                 "dP_grav": dPL / (op.rho_l * G), "result": result}
 
 

@@ -1,0 +1,43 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (light models, fits of Table 2, resolved channel)
+status: complete
+source:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  container: Scientific Reports 8, 5421
+  doi: 10.1038/s41598-018-23735-2
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow
+    photo microreactors
+  access: 'The equations are those of the paper: Eqs. 4, 6, 7, 8, 10 and 11 (pp. 5, 6) with Tables 2 and 3 (pp. 6, 9).
+    The light models with chords, the fits and the resolved channel are the page''s own. The values are computed by a
+    second route, not read from the paper.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j69_check_values.py (numpy and scipy: modified Bessel
+    and Struve functions, Gauss-Legendre quadrature of Eq. 4, brentq and minimize_scalar, polynomial Galerkin method
+    in the disk with Radau; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: none beyond floating point for the closed-form rows; the channel rows carry rtol 2e-4 to 1e-3
+conditions: 'Channel rows, TEST CONDITION: mean path 0.0847 cm, flux 8.23e-8 Einstein/s, eps_avg 8765 M-1 cm-1, phi_avg
+  0.0209, D 1.5e-5 cm2/s unless named in the row, 3.04e-4 and 11.74e-4 M. Rows named DIG_ use the DIGITISED spectrum
+  of Fig. 2b.'
+notes: 97 rows; the script's output, unchanged. The words tilted and collimated in row names stand for chords with a
+  fitted mean path and chords of a normal beam.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

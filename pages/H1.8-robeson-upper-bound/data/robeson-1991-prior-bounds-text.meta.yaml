@@ -1,0 +1,27 @@
+dataset_id: robeson-1991-prior-bounds-text
+title: >
+  Front factor k and slope n of the 1991 upper bound for nine gas pairs, as they stand in the
+  machine-read text of the 1991 paper
+source:
+  authors: ["Robeson, L. M."]
+  year: 1991
+  container: "Journal of Membrane Science 62, 165-185"
+  doi: "10.1016/0376-7388(91)80060-J"
+  location: "list of k and n for nine gas pairs just before eq. (7)"
+acquisition:
+  method: >
+    copied from the machine-read (OCR) text of the article supplied by the publisher's text
+    service. No page image was seen. The nine k carry their thousands commas; most decimal points of
+    the nine n are lost and stand as a space ("-1 5275"). The strings are kept as found.
+  date: "2026-12-22"
+  digitised: false
+columns:
+  gas_pair: "fast gas / slow gas; labels normalised from the OCR text, order as in the text."
+  k_in_text: "front factor in barrers, the string in the text."
+  n_in_text: "slope, dimensionless, the string in the text, decimal point mostly lost."
+notes: >
+  Used for one comparison only: the digits of these 18 strings against the digits of the prior block
+  of Table 12 in the 2008 paper. The two prior pairs that come from the 1994 paper (H2/CO2 and
+  He/CO2) are not in the 1991 list and are not checked. The values should be read once more on the
+  printed page before they are used for anything else.
+status: complete

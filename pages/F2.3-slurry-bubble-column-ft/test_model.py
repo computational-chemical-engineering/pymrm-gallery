@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import Operating, SlurryColumn, reactor_ode  # noqa: E402
+from model import NU_MEASURED, Operating, SlurryColumn, hydrodynamics, reactor_ode  # noqa: E402
 
 PAGE = HERE.name
 
@@ -43,6 +43,20 @@ def test_first_order_to_the_ode_route():
     ref = reactor_ode(op)["syngas_conversion"]
     e1, e2 = (abs(SlurryColumn(op, n).solve().syngas_conversion() - ref) for n in (200, 400))
     assert 1.8 < e1 / e2 < 2.2
+
+
+def test_no_small_bubbles_is_refused():
+    """Eq. 7 gives no positive small-bubble holdup above eps_s = 0.3857."""
+    assert hydrodynamics(0.3, 0.385)["eps_df"] > 0.0
+    with pytest.raises(ValueError, match="small-bubble holdup"):
+        hydrodynamics(0.3, 0.40)
+
+
+def test_measured_rate_basis_reproduced():
+    """With the rate as moles of CO + H2 the stored conversion comes back."""
+    stored = load_claims(PAGE)
+    x = SlurryColumn(Operating(0.40, 0.30, nu=NU_MEASURED), 1600).solve().syngas_conversion()
+    assert x == pytest.approx(stored["conversion_a-3_syngas_U040"], rel=1e-4)
 
 
 def test_stored_conversion_reproduced():

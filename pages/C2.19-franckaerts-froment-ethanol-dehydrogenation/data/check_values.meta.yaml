@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (gas constant of each line, constants of eq. 16, conversions,
+  Table 6, Table 1 with its limits)
+status: complete
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: 'The equations are those of the paper: eqs. 3 to 7 (pp. 811-812), 11 (p. 813) and 16 (p. 815), with the
+    lines and cells of Tables 1, 2, 4 and 5; the 29 conversions are those of problem 2.12 of Froment, De Wilde and
+    Bischoff (2011), pp. 146-147. The values are computed from these equations, not read from the paper.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 10 to 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script c219_check_values.py (numpy, scipy: closed-form
+    plug-flow integral with brentq, cross-checked there with quad and DOP853; normal equations written out) and,
+    for the conv29, x_275_1atm_WF4.54, x_275_10atm and table6 rows, the plan checker''s script new_check_rows.py
+    (scipy solve_ivp, LSODA); no pymrm, no page code, 2026-12-22 and 2026-12-23'
+  date: '2026-12-22'
+  estimated_error: none beyond floating point for the closed-form rows; the LSODA rows about 1e-8
+conditions: Test condition 250 C, 1 atm, pure feed, W/F_A0 = 0.88 g h/mol, eq. (16) with R_g = 2.00 cal/(mol K)
+  and K from the DIGITISED line of Fig. 2; the 29 conversions with the printed K = 0.589; T = t + 273.16 K (CHOSEN).
+notes: 199 rows; the scripts' output, unchanged. The closed form is the page's own exact route too, so its rows
+  guard the transcription; the LSODA rows are a different method.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

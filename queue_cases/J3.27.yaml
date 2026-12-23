@@ -1,11 +1,15 @@
 id: J3.27
 section: J
-title: SOFC MEA with elementary chemistry and dusty gas
 catalog_reference: Zhu et al., Journal of The Electrochemical Society 152 (2005)
 priority: P2
 tier: T1
-structures: S3+S9+S10
 status: unclaimed
+title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300-400 PPI). ORIGIN ON DISK, READ IN FULL (PAGE = PDF + 2425). TABLE I
+  PRINTS 42 STEPS WITH FORWARD AND REVERSE CONSTANTS; EQS. 11-17, 24-27, 37-49 AND TABLE II PRINT THE REST. NOT PRINTED: BINARY DIFFUSIVITIES,
+  VISCOSITY, THERMOCHEMISTRY, P_O2, STICKING CORRECTION (LEDGER X1-X10); TAKEN FROM GALLERY DATA (A4.5, D3.8) OR CHOSEN. NO MEASUREMENTS FOR THE
+  REFORMING CELL.'
+structures: [S2, S3, S9, S10]
 reference:
   authors:
   - Zhu, H.
@@ -14,17 +18,14 @@ reference:
   - Deutschmann, O.
   - Goodwin, D. G.
   year: 2005
-  title: Modeling Elementary Heterogeneous Chemistry and Electrochemistry in Solid-Oxide
-    Fuel Cells
-  container: Journal of The Electrochemical Society 152 A2427
+  title: Modeling Elementary Heterogeneous Chemistry and Electrochemistry in Solid-Oxide Fuel Cells
+  container: Journal of The Electrochemical Society 152(12) A2427-A2440
   doi: 10.1149/1.2116607
 paper:
   on_disk: Zhu2005-modeling-elementary-heterogeneous-chemistry-electrochemistry-JElectrochemSoc152-A2427.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Figs. 5, 6, 8 are model curves, digitised by the planner. They follow the sticking coefficients with the factor 1/(1 - g/2), which the paper does
+  not mention, and the leakage overpotential. Text "1.22 cm" for the anode is 1220 um. Container and structures of the case file were incomplete.'
+updated: '2026-12-22'

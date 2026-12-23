@@ -28,7 +28,7 @@ reference:
 
 pymrm_min_version: "3.4.0"
 modules: [studies.py]
-runtime_seconds: 299
+runtime_seconds: 313
 datasets:
   - degroote-1996-printed-tables.csv
   - nist-webbook-shomate.csv
@@ -52,13 +52,14 @@ adds: >
 
 agreement: >
   The consistent printed outlets are close to steam-reforming equilibrium with the correlation quoted with the
-  Xu-Froment kinetics (7 of 8 within rounding), fit one common shift intercept different from that
+  Xu-Froment kinetics (7 <!-- claim: r2_n_smr_corner_has_1 --> of 8 within rounding), fit one common shift intercept different from that
   correlation's, and carry less enthalpy than the stated 808 K feed. The calculated adiabatic equilibrium of
   feed 1 lies above both printed outlet temperatures. Numbers are in the README with claim markers.
 
 caveats: >
   The paper omits numerical rate and equilibrium constants and thermophysical inputs needed to reproduce its
-  profiles from the paper alone, so the plots compare the page's chosen model runs. The plug-flow model uses
+  profiles from its printed constants alone, so the plots compare the page's chosen model runs. The plug-flow model uses
   the numerator of Table 1's first combustion term with chosen A1 and E1, applies the Xu-Froment kinetics far
-  above their fitted range, and omits coking. The page names no cause of the energy deficit.
-  The industrial column gets no verdict.
+  above their fitted range, and omits coking. None of the tested combustion-rate factors gives both the printed
+  VDR peak and the printed BV outlet of feed 1. The page names no cause of the energy deficit.
+  The industrial column gets no verdict; the energy balance of the methane/air columns assumes their feed temperature.

@@ -2,7 +2,7 @@
   "page": "A2.8",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -312,7 +312,13 @@
       "value": 2.4383396627604878e-14,
       "max": 1e-10,
       "basis": "tolerance",
-      "note": "order 0.5 exhausts in finite time; DOP853 atol 1e-14"
+      "note": "order 0.5, K = 10, two tanks; DOP853 atol 1e-14"
+    },
+    "limit_order_0p7_mm_exit": {
+      "kind": "value",
+      "value": 0.0011890874133256022,
+      "rtol": 0.05,
+      "note": "order 0.7, K = 10, two tanks, c_e/c0"
     },
     "limit_order_half_seg": {
       "kind": "value",
@@ -394,6 +400,75 @@
       "kind": "value",
       "value": 0.6234671540526504,
       "rtol": 0.05
+    },
+    "bracket_gap_peak_points_n2": {
+      "kind": "value",
+      "value": 5.442102138253954,
+      "rtol": 0.01,
+      "note": "conversion points, two tanks"
+    },
+    "bracket_gap_peak_K_n2": {
+      "kind": "value",
+      "value": 10.030659386398668,
+      "rtol": 0.05,
+      "note": "K at the largest conversion gap, two tanks"
+    },
+    "bracket_gap_K50_points_n2": {
+      "kind": "value",
+      "value": 3.9749757249095663,
+      "rtol": 0.01,
+      "note": "conversion points"
+    },
+    "inhibited_conversion_segregation": {
+      "kind": "value",
+      "value": 49.49807230152938,
+      "rtol": 0.001,
+      "note": "percent"
+    },
+    "inhibited_conversion_max_mixedness": {
+      "kind": "value",
+      "value": 62.33385742430766,
+      "rtol": 0.001,
+      "note": "percent"
+    },
+    "inhibited_conversion_two_tanks": {
+      "kind": "value",
+      "value": 66.62774317072771,
+      "rtol": 0.001,
+      "note": "percent"
+    },
+    "inhibited_points_outside_the_pair": {
+      "kind": "value",
+      "value": 4.293885746420052,
+      "rtol": 0.01,
+      "note": "two ideally mixed tanks beyond the nearer state, conversion points"
+    },
+    "rate_states_vs_second_order_routes": {
+      "kind": "bound",
+      "value": 2.940148124963571e-13,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "the integration for any rate law with R = K g^2, K = 10, two tanks"
+    },
+    "laminar_error_source_at_centres": {
+      "kind": "value",
+      "value": 0.007975244800762837,
+      "rtol": 0.05,
+      "note": "800 cells, X = 20, K = 1"
+    },
+    "laminar_error_source_from_faces": {
+      "kind": "bound",
+      "value": 2.9066932478838403e-05,
+      "max": 0.0001,
+      "basis": "theory",
+      "note": "largest of 400 to 3200 cells; the discretisation error without the jump error"
+    },
+    "triangle_error_domain_at_record_end": {
+      "kind": "bound",
+      "value": 2.4205717458203324e-08,
+      "max": 1e-07,
+      "basis": "theory",
+      "note": "800 cells; second-order discretisation error"
     },
     "break_exit_cell_uniform_grid": {
       "kind": "value",
@@ -505,7 +580,41 @@
   },
   "quoted": {
     "bracket_max_ratio_hi_over_lo": [
-      "2.1"
+      "2.1",
+      "2.12"
+    ],
+    "tables_within_0p001_interchanged": [
+      "40"
+    ],
+    "n_printed_conversions": [
+      "44"
+    ],
+    "J_reproduced_within_1e-4": [
+      "7"
+    ],
+    "n_printed_J": [
+      "8"
+    ],
+    "bracket_gap_peak_points_n2": [
+      "5.4"
+    ],
+    "bracket_gap_peak_K_n2": [
+      "10"
+    ],
+    "bracket_gap_K50_points_n2": [
+      "4.0"
+    ],
+    "inhibited_conversion_two_tanks": [
+      "66.6"
+    ],
+    "inhibited_conversion_segregation": [
+      "49.5"
+    ],
+    "inhibited_conversion_max_mixedness": [
+      "62.3"
+    ],
+    "laminar_error_source_at_centres": [
+      "8.0e-3"
     ],
     "J_mm_3tank_rel_discrepancy": [
       "more than 3 %"
@@ -545,6 +654,9 @@
     ],
     "J_variance_identity_residual": [
       "below 1e-12"
+    ],
+    "rate_states_vs_second_order_routes": [
+      "below 1e-8"
     ],
     "break_farfield_root_shift": [
       "below 1e-12"
@@ -650,6 +762,9 @@
     ],
     "limit_order_half_seg": [
       "order 0.7 instead of 0.5"
+    ],
+    "limit_order_0p7_mm_exit": [
+      "order 0.9 instead of 0.7"
     ],
     "eq38_vs_table1_max_dev": [
       "closed form compared with Table 2"
@@ -771,6 +886,39 @@
     "bracket_mu_span": [
       "v_const=True in every case"
     ],
+    "bracket_gap_K50_points_n2": [
+      "v_const=True in every case"
+    ],
+    "bracket_gap_peak_K_n2": [
+      "three tanks instead of two"
+    ],
+    "bracket_gap_peak_points_n2": [
+      "three tanks instead of two"
+    ],
+    "inhibited_conversion_segregation": [
+      "A = 2 (curvature of one sign) instead of 7.5"
+    ],
+    "inhibited_conversion_max_mixedness": [
+      "A = 2 (curvature of one sign) instead of 7.5"
+    ],
+    "inhibited_conversion_two_tanks": [
+      "A = 2 (curvature of one sign) instead of 7.5"
+    ],
+    "inhibited_points_outside_the_pair": [
+      "A = 2 (curvature of one sign) instead of 7.5"
+    ],
+    "rate_states_vs_second_order_routes": [
+      "rate K g^2 with K = 10.1 instead of 10"
+    ],
+    "laminar_error_source_at_centres": [
+      "source from the faces instead of the centres"
+    ],
+    "laminar_error_source_from_faces": [
+      "E at the cell centres"
+    ],
+    "triangle_error_domain_at_record_end": [
+      "n_cells=50"
+    ],
     "break_exit_cell_uniform_grid": [
       "graded grid instead of uniform"
     ],
@@ -817,6 +965,10 @@
       "segregation from the printed table"
     ]
   },
+  "rows_missing_only": [
+    "rxn_sign=-1.0",
+    "reference: eq. (31) integrated forward from x = 0"
+  ],
   "rows_nan": {
     "mm_pymrm_vs_dop853_K10_n2": [
       "reference: eq. (31) integrated forward from x = 0",

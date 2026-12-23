@@ -2,7 +2,7 @@
   "page": "A3.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -71,6 +71,34 @@
       "max": 0.250000001,
       "basis": "theory",
       "note": "1/2 times the liquid share of the resistance, 1/2 at k_S = sqrt(Ds)"
+    },
+    "n_eq6_kE0p1": {
+      "kind": "value",
+      "value": 0.04545454546756034,
+      "rtol": 0.05
+    },
+    "n_eq6_kE1": {
+      "kind": "bound",
+      "value": 0.2500000000005276,
+      "min": 0.249999999,
+      "max": 0.250000001,
+      "basis": "theory",
+      "note": "1/2 times the surface layer's share of the resistance, 1/2 at k_E = sqrt(Ds)"
+    },
+    "n_eq15_c0p1": {
+      "kind": "value",
+      "value": 0.35060293529787234,
+      "rtol": 0.001
+    },
+    "n_eq15_c0p3": {
+      "kind": "value",
+      "value": 0.20775238924186645,
+      "rtol": 0.001
+    },
+    "n_eq15_c0p10": {
+      "kind": "value",
+      "value": 0.08478539290646125,
+      "rtol": 0.001
     },
     "eq25_collapse_to_eq9": {
       "kind": "bound",
@@ -406,6 +434,16 @@
       "value": 61.93124473917747,
       "rtol": 0.01
     },
+    "dec21_err_at_50_pct": {
+      "kind": "value",
+      "value": 0.20628767780663804,
+      "rtol": 0.01
+    },
+    "dec21_10pct_point": {
+      "kind": "value",
+      "value": 0.8229402824057267,
+      "rtol": 0.01
+    },
     "inst_vs_eq15_worst_pct": {
       "kind": "value",
       "value": 0.4797189815823111,
@@ -466,6 +504,11 @@
     "D_ratio_needed_3sigma_5pct": {
       "kind": "value",
       "value": 1.5284651603231783,
+      "rtol": 0.05
+    },
+    "n_eq10_kS_CO2_water": {
+      "kind": "value",
+      "value": 0.43805032843291514,
       "rtol": 0.05
     }
   },
@@ -551,6 +594,24 @@
     ],
     "n_eq10_kS1": [
       "k_S taken to scale as sqrt(D) (a surface resistance with the liquid's exponent)"
+    ],
+    "n_eq10_kS_CO2_water": [
+      "quoted k_S taken to scale as sqrt(D)"
+    ],
+    "n_eq6_kE0p1": [
+      "k_E taken to scale as sqrt(D) (eddy diffusion with the surface layer's exponent)"
+    ],
+    "n_eq6_kE1": [
+      "k_E taken to scale as sqrt(D) (eddy diffusion with the surface layer's exponent)"
+    ],
+    "n_eq15_c0p1": [
+      "eqs. 15 and 16 with the reagent's D' varied together with D"
+    ],
+    "n_eq15_c0p3": [
+      "eqs. 15 and 16 with the reagent's D' varied together with D"
+    ],
+    "n_eq15_c0p10": [
+      "eqs. 15 and 16 with the reagent's D' varied together with D"
     ],
     "eq25_collapse_to_eq9": [
       "eq. 25 exponent read as printed, k_G^2 theta/(H D)"
@@ -684,6 +745,12 @@
     ],
     "so_10pct_point_c0p_over_cstar": [
       "10 % point root-found on the raw march (250 cells, n_t = 400)"
+    ],
+    "dec21_err_at_50_pct": [
+      "DeCoursey's Eq. 21 with E_a - 1 not squared under M^2/4"
+    ],
+    "dec21_10pct_point": [
+      "DeCoursey's Eq. 21 with E_a - 1 not squared under M^2/4"
     ],
     "inst_vs_eq15_worst_pct": [
       "eq. 16 with erf and erfc swapped, as the instantaneous-limit target"

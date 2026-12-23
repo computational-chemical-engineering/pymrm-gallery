@@ -20,7 +20,12 @@ trace_branch
 trace_branch_own
     The same sweep by a plain warm-start loop, the page's second route.
 wh_reference
-    Independent reference: one shooting integration from the centre.
+    Reference without pymrm operators: one shooting integration from the centre,
+    the method of Weisz and Hicks (their Section VI).
+reference_phi
+    ``phi`` of the same reference for any centre value, given as its logarithm.
+max_states, count_states
+    Number of steady states read from ``phi`` along the centre value.
 locate_folds
     Turning points of the reference curve, bracketed on a scan and refined.
 reference_states
@@ -38,7 +43,8 @@ from scipy.sparse.linalg import spsolve
 from pymrm import NumJac, construct_div, construct_grad, continuation, newton
 
 __all__ = ["NU", "Pellet", "wh_rate", "CentrePinned", "trace_branch",
-           "trace_branch_own", "wh_reference", "locate_folds", "reference_states"]
+           "trace_branch_own", "wh_reference", "reference_phi", "max_states",
+           "count_states", "locate_folds", "reference_states"]
 
 NU = {"slab": 0, "cylinder": 1, "sphere": 2}
 
@@ -56,10 +62,12 @@ class Pellet:
         Geometry; sets ``nu`` of ``construct_div``.
     n_r : int, optional
         Number of cells.
-    nu : int, optional
-        Overrides the geometry index of ``construct_div`` while ``eta_from``
-        keeps the factor of ``geom``. Exists only for the page's break table
-        (a pellet assembled in the wrong geometry).
+    nu : int or callable, optional
+        Overrides the geometry index of ``construct_div`` (a callable is the area
+        profile ``A(u)``) while ``eta_from`` keeps the factor ``NU[geom] + 1``.
+        The page's break table uses it to assemble a pellet in the wrong
+        geometry; for another shape, replace that factor by
+        ``A(1) / integral of A over 0..1``.
 
     Attributes
     ----------
@@ -314,8 +322,9 @@ def trace_branch_own(problem, y_centres, psi_init=0.005, **newton_kwargs):
 
 
 def wh_reference(beta, gamma, y_c, nu=2):
-    """Independent reference: shoot outward from the centre.
+    """Reference without pymrm operators: shoot outward from the centre.
 
+    The method of Weisz and Hicks (1962, Section VI), who credit it to J. Wei.
     With ``s = phi u`` the equation no longer contains ``phi``, so the value
     of ``s`` at which ``y`` reaches 1 IS ``phi``. That makes ``eta`` a
     single-valued function of the centre value ``y_c``, without continuation.
@@ -352,6 +361,87 @@ def wh_reference(beta, gamma, y_c, nu=2):
         return None
     s_star = float(sol.t_events[0][0])
     return s_star, (nu + 1.0) * float(sol.y_events[0][0][1]) / s_star
+
+
+def reference_phi(beta, gamma, ln_y_c, y_core=1e-9):
+    """Thiele modulus of the sphere at centre value ``exp(ln_y_c)``, however small.
+
+    Below ``y_core`` the rate is linear, ``R = k^2 y`` with
+    ``k^2 = exp[gamma beta / (1 + beta)]``, so the core is
+    ``y = y_c sinh(k s) / (k s)`` in closed form; the shooting integration
+    starts where that solution reaches ``y_core``.
+
+    Parameters
+    ----------
+    beta, gamma : float
+        Prater and Arrhenius numbers.
+    ln_y_c : float
+        Logarithm of the centre value, negative.
+    y_core : float, optional
+        Largest value treated as linear.
+
+    Returns
+    -------
+    float
+        ``phi``.
+    """
+    rate = wh_rate(beta, gamma)
+    k = np.exp(0.5 * gamma * beta / (1 + beta))
+    ln_ratio = np.log(y_core) - ln_y_c
+    if ln_ratio > 1e-3:                  # solve ln[sinh(z)/z] = ln_ratio, z = k s
+        z = brentq(lambda z: z + np.log(-np.expm1(-2 * z) / (2 * z)) - ln_ratio,
+                   1e-6, 2 * ln_ratio + 50.0)
+        s0 = z / k
+        v0 = [y_core, y_core * (k / np.tanh(z) - 1 / s0)]
+    else:
+        s0, y_c = 1e-6, np.exp(ln_y_c)
+        v0 = [y_c + rate(y_c) * s0**2 / 6, rate(y_c) * s0 / 3]
+
+    def hit_surface(s, v):
+        return v[0] - 1.0
+    hit_surface.terminal, hit_surface.direction = True, 1
+    sol = solve_ivp(lambda s, v: [v[1], rate(v[0]) - (2 / s) * v[1]], (s0, 400.0), v0,
+                    events=hit_surface, rtol=1e-9, atol=1e-14)
+    if not sol.t_events[0].size:
+        raise RuntimeError(f"y does not reach 1 by s = 400 at ln y_c = {ln_y_c:.4g}")
+    return float(sol.t_events[0][0])
+
+
+def max_states(phi_curve):
+    """Largest possible number of states at one ``phi``: turning points plus one.
+
+    Parameters
+    ----------
+    phi_curve : array_like
+        ``phi`` at increasing centre values, over their whole range.
+
+    Returns
+    -------
+    int
+    """
+    return int(np.count_nonzero(np.diff(np.sign(np.diff(phi_curve))))) + 1
+
+
+def count_states(phi_curve, phi):
+    """Number of states at ``phi``, and its relative distance to the nearest fold.
+
+    Parameters
+    ----------
+    phi_curve : array_like
+        ``phi`` at increasing centre values, over their whole range.
+    phi : float
+        Thiele modulus.
+
+    Returns
+    -------
+    n : int
+    margin : float
+        Infinite for a curve without folds.
+    """
+    curve = np.asarray(phi_curve, float)
+    turn = np.nonzero(np.diff(np.sign(np.diff(curve))))[0] + 1
+    n = int(np.count_nonzero(np.diff(np.sign(curve - phi))))
+    return n, float(min(abs(curve[turn] / phi - 1), default=np.inf))
 
 
 def locate_folds(beta, gamma, y_scan, nu=2, n_folds=2):

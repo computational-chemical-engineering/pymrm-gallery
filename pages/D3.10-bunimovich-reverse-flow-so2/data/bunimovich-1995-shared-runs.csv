@@ -1,0 +1,15 @@
+x1_in,cycle_min,model,figure,conversion_pct,tmax_C
+0.06,40,dynamic,Table 2,86.9,598
+0.06,40,quasi-steady,Table 2,87.5,625
+0.06,40,dynamic,11,85.63,609.0
+0.06,40,quasi-steady,11,85.65,631.9
+0.03,40,dynamic,11,90.19,526.7
+0.03,40,quasi-steady,11,95.4,573.4
+0.03,40,dynamic,12,90.33,527.0
+0.03,40,quasi-steady,12,95.38,573.3
+0.03,,dynamic,13,90.0,526.8
+0.03,,quasi-steady,13,95.49,568.5
+0.09,40,dynamic,11,77.56,644.0
+0.09,40,quasi-steady,11,75.9,659.6
+0.09,,dynamic,13,78.6,639.5
+0.09,,quasi-steady,13,77.24,651.0

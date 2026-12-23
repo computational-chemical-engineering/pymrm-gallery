@@ -190,9 +190,8 @@ A2.7: "Westerterp1995-wave-model-longitudinal-dispersion-pt1-AIChEJ41-2013.pdf"
 #   ... Analysis of the model" is NOT on disk.
 A2.8: Zwietering1959-degree-of-mixing-CES11-1.pdf
 # ^ Zwietering, Th. N., "The degree of mixing in continuous flow systems",
-#   Chem. Eng. Sci. 11(1) 1-15 (1959). Note the page range: the running head
-#   continues to a printed folio 15, so the widely quoted "1-11" is short by
-#   four pages. Trilingual abstract (English/French/German) - the body is
+#   Chem. Eng. Sci. 11(1) 1-15 (1959). Pages 1-15,
+#   as the printed folios and Crossref have it. Trilingual abstract (English/French/German) - the body is
 #   English.
 A2.9: Baldyga1989-micromixing-simplification-pt1-ChemEngJ42-83.pdf
 # ^ Baldyga, J. & Bourne, J. R., "Simplification of Micromixing Calculations.

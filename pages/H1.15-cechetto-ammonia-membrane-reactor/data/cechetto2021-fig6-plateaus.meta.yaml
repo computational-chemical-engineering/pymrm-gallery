@@ -1,0 +1,54 @@
+dataset_id: cechetto2021-fig6-plateaus
+title: 'Fig. 6 of Cechetto et al. (2021): plateau means without and with vacuum'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Cechetto, V.
+  - Di Felice, L.
+  - Medrano, J. A.
+  - Makhloufi, C.
+  - Zuniga, J.
+  - Gallucci, F.
+  year: 2021
+  title: H2 production via ammonia decomposition in a catalytic membrane reactor
+  container: Fuel Processing Technology 216, 106772
+  doi: 10.1016/j.fuproc.2021.106772
+  access: Open access. The PDF is held outside the repository; no PDF and no page image is stored here.
+  licence: CC BY 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi (native figure image)
+  figure: Fig. 6, p. 6
+  tool: poppler pdfimages + the script digitise_cechetto.py (numpy, PIL), kept in the build notes (gallery-p-notes/h115_data/),
+    not in the repository
+  procedure: marker centroids of one colour, linear axes between the frame lines
+  operator: planner (Claude Opus 5.6, assisted)
+  date: '2026-12-22'
+  estimated_error: recovery 0.2 points (80.07 and 98.71 against the printed 80.2 and 98.7), purity 0.0001 points,
+    NH3 0.2 ppm
+conditions: 450 C, 3 bar(a), 0.5 L_N/min, double-sealed membrane; the first markers after each start are left out.
+columns:
+- name: permeate
+  unit: '-'
+  description: 'permeate side: atmospheric or vacuum (pressure of the vacuum runs not printed)'
+- name: n_recovery
+  unit: '-'
+  description: markers averaged
+- name: H2_recovery_pct
+  unit: '%'
+  description: hydrogen recovery, permeated over hydrogen fed as ammonia
+- name: n_purity
+  unit: '-'
+  description: markers averaged
+- name: H2_purity_pct
+  unit: '%'
+  description: hydrogen purity of the permeate
+- name: n_NH3
+  unit: '-'
+  description: markers averaged
+- name: NH3_permeate_ppm
+  unit: ppm
+  description: ammonia in the permeate

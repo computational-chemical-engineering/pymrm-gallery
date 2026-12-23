@@ -1,0 +1,7 @@
+quantity,value,reading_error,figure
+theta1_midbed,0.083,0.004,5e
+theta2_midbed,0.813,0.004,5f
+theta3_midbed,0.027,0.004,5g
+theta4_midbed,0.078,0.004,5h
+so3_outlet_peak,0.0659,0.001,3a
+so3_outlet_end_profile,0.071,0.001,6f

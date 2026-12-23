@@ -1,0 +1,36 @@
+dataset_id: bunimovich-1995-shared-runs
+title: "The same runs as printed in several places of Bunimovich et al. (1995), digitised"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 2, Figs. 11 to 13, pp. 573-576"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figures not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "dark-pixel runs on 600 dpi page renders (native scan 300 dpi), axes calibrated on the tick marks (own script digitise_bunimovich.py, not stored here)"
+  figure: "Table 2; Fig. 11 at 40 min; Fig. 12 lines 1 and 1prime at 40 min; Fig. 13 lines 1, 1prime, 2 and 2prime at kappa = 1"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "0.1 % and 0.5 C on Figs. 11 and 12, 0.3 % and 2 C on Fig. 13; Table 2 half a printed unit"
+
+columns:
+  - {name: x1_in, unit: "-", description: "SO2 mole fraction in the feed"}
+  - {name: cycle_min, unit: "min", description: "cycle period; empty where the caption gives none"}
+  - {name: model, unit: "-", description: "dynamic or quasi-steady catalyst"}
+  - {name: figure, unit: "-", description: "where it is printed"}
+  - {name: conversion_pct, unit: "%", description: "cycle-average SO2 conversion"}
+  - {name: tmax_C, unit: "C", description: "maximum temperature of the bed"}
+
+notes: >
+  Shows how well the paper reproduces its own numbers. The caption of Fig. 13 gives no cycle period. Comparison
+  only.
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). The original figure images are NOT reproduced.
