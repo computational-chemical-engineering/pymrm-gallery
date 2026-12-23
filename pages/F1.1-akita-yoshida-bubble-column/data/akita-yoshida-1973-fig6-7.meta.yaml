@@ -1,0 +1,62 @@
+dataset_id: akita-yoshida-1973-fig6-7
+title: "Measured kLa against measured gas holdup, Figures 6 and 7 of the 1973 paper"
+status: complete
+
+source:
+  authors: ["Akita, K.", "Yoshida, F."]
+  year: 1973
+  container: "Industrial & Engineering Chemistry Process Design and Development 12(1) 76-80"
+  doi: 10.1021/i260045a015
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), downloaded
+    through an institutional subscription (TU Eindhoven). No PDF and no page image is
+    stored in this repository.
+  licence: "all rights reserved (numeric facts extracted; no figure or page image reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Figures 6 and 7, journal page 79"
+  tool: "poppler pdftoppm at 300 dpi (the native scan resolution), 5x grid overlay read by eye, refined with numpy and scipy.ndimage"
+  procedure: >
+    Every marker was placed by eye on the grid overlay. Open circles and squares were
+    then refined to the centroid of their white interior; filled triangles and
+    diamonds were refined to the best match, within 4 px, of an isolated marker of the
+    same shape, and the triangle is read at its area centroid. The square of Figure 7
+    that a triangle half covers (x_px 1822) is read by eye. An overlay of all centres on the
+    scan was inspected. Both axes are logarithmic. Calibration in page pixels:
+    Figure 6, holdup 0.01 at column 1588 + 5 (y - 204)/766 with 293 px per decade, and
+    kLa 100 at row 675.5 - (x - 1592)/585 with 293.5 px per decade; Figure 7, holdup
+    0.01 at column 1598.5 + 3.7 (y - 1273)/587 with 292.6 px per decade, and kLa 100 at
+    row 1568.4 - 2.4 (x - 1602)/585 with 293.5 px per decade. The linear terms are the
+    small skew of the scanned frames, measured on opposite frame lines and ticks.
+    The marker shape gives the column, as in the legends. The drawn lines were not
+    extracted.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: >
+    Marker centre 1 px, 0.8 % in each coordinate; 2 px for triangles that touch another
+    marker. Calibration 1.5 px, 1.2 %.
+
+conditions: >
+  Figure 6: 0.15 M sodium sulfite solution with air at 20 C, columns of 7.7, 15.2,
+  30.1 and 60 cm; the paper says these are the data of Yoshida and Akita (1965),
+  replotted. Figure 7: water with oxygen at 30 C, columns of 7.7, 15.2 and 30.1 cm.
+  kLa is per unit volume of aerated liquid (page 76).
+
+columns:
+  - {name: marker, unit: "-", description: "index"}
+  - {name: figure, unit: "-", description: "6 or 7"}
+  - {name: system, unit: "-", description: "system, spelled as in akita-yoshida-1973-table2-ranges.csv"}
+  - {name: temp_C, unit: degC, description: temperature}
+  - {name: D_cm, unit: cm, description: "column diameter, from the marker shape"}
+  - {name: x_px, unit: px, description: "marker centre column at 300 ppi"}
+  - {name: y_px, unit: px, description: "marker centre row at 300 ppi"}
+  - {name: eps, unit: "-", description: "measured gas holdup, from the pixels through the calibration"}
+  - {name: kla_per_h, unit: 1/hr, description: "measured kLa, from the pixels through the calibration"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by a
+  research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or page image is
+  reproduced; figure points are re-plotted from the extracted coordinates.

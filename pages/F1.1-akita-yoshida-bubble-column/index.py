@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Akita and Yoshida: gas holdup and kLa in bubble columns"
-# description: "The two papers behind the most quoted bubble-column correlations, checked against their own tables and one of their figures, and against each other: the 1974 interfacial area and kL multiplied together against the 1973 kLa."
+# description: "The 1973 kLa correlation of Akita and Yoshida matches the water data that went into its coefficient, but not the higher kLa they measured in a sodium sulfite solution. Also checked: their holdup correlation against the printed ranges, and the 1974 area times kL against the 1973 kLa."
 # categories: [sec:F, struct:S1, tier:T0, data:tier2, phase:gas-liquid]
 # date: 2026-11-19
 # ---
@@ -22,13 +22,19 @@
 #
 # **Catalog ID:** `F1.1` · **Structures:** `S1` (algebraic closure) · **Tier:** T0
 #
-# Most bubble-column models take their gas holdup and their volumetric mass-transfer
-# coefficient from two short papers by Akita and Yoshida. The 1973 paper correlates
-# the holdup and $k_La$ with the liquid properties and the column diameter; the 1974
-# paper splits $k_La$ into the interfacial area $a$ and the liquid-side coefficient
-# $k_L$, through a correlation for the mean bubble size. This page checks what can be
-# checked from what the two papers print: their tables, one figure, and whether the
-# second paper's pieces multiply back to the first paper's product.
+# **Given the measured gas holdup, the correlation of Akita and Yoshida (1973) for the
+# volumetric mass-transfer coefficient $k_La$ of a bubble column matches the water data at
+# 30 °C that went into its coefficient, in columns of 15.2 and 30.1 cm (measured over
+# calculated 0.94 in the geometric mean, 0.71 to 1.25 per point), but the $k_La$ they
+# measured in a 0.15 M sodium sulfite solution, in columns of 15.2 to 60 cm, is 1.66 times
+# the correlation.** The paper's sulfite runs are oxidation experiments with air, its water runs
+# physical absorption of oxygen; the sulfite data are not in the legend of the figure from
+# which the coefficient was read, and the cause of the gap is not established here. In a 7.7 cm column,
+# which the authors left out of the fit, the measured $k_La$ of water is 0.52 times the
+# correlation. Their 1974 paper splits $k_La$ into the interfacial area and the
+# liquid-side coefficient $k_L$; the product of the two is 1.07 times the 1973 correlation, an
+# agreement that the authors state themselves. They fitted $k_L$ to new $k_La$ data, taken
+# with other spargers, and then confirmed it on $k_La$ data of the 1973 paper.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -98,16 +104,24 @@ def say(text, **v):
 # A bubble column is a vertical vessel of liquid with gas sparged in at the bottom.
 # Two numbers decide most designs: the gas holdup $\varepsilon_G$, the volume
 # fraction of gas in the aerated liquid, and the volumetric liquid-side coefficient
-# $k_La$, which sets the rate of absorption. Akita and Yoshida measured both in
-# columns of 7.7 to 60 cm with water, aqueous glycol and glycerol, methanol, carbon
-# tetrachloride and a sodium sulfite solution, and fitted dimensionless power laws
-# whose exponents were chosen so that the holdup does not depend on the column
-# diameter and $k_La$ grows with it as $D^{0.17}$.
+# $k_La$, which sets the rate of absorption. Both are per volume of aerated liquid, gas
+# plus liquid. Two short papers by Akita and Yoshida are a common source for them.
+# The 1973 paper correlates the holdup measured in columns of about 15 to 60 cm with water,
+# aqueous glycol and methanol, glycol, methanol, carbon tetrachloride, and sodium
+# sulfite and sodium chloride solutions, and $k_La$ for part of these liquids and
+# glycerol solutions. The exponents of its power laws make the holdup
+# independent of the column diameter and let $k_La$ grow with it as $D^{0.17}$. Both hold
+# for columns of about 15 cm and wider: the paper excepts its 7.7 cm column from the
+# slopes on which the $k_La$ exponents rest.
 #
 # The 1974 paper photographed the bubbles, so that $k_La$ could be divided into the
-# area per volume $a = 6\varepsilon_G/d_{vs}$ and $k_L$. Its correlations for
-# $d_{vs}$, $a$ and $k_L$ are built on the 1973 holdup correlation, which makes the
-# two papers one system that should be consistent with itself.
+# area per volume $a = 6\varepsilon_G/d_{vs}$ and $k_L$. Eq. 19 for $d_{vs}$ is fitted to the
+# photographed sizes, and the $k_L$ values are measured $k_La$ divided by the area (1974,
+# eq. 30). The $k_L$ correlation was obtained with perforated and porous plates, on new
+# data, and then confirmed with single-orifice spargers on the $k_La$ values of the 1973
+# paper (p. 88). Only the explicit form of the area, eq. 24, uses the 1973 holdup
+# correlation. The $k_La$ data of the 1973 paper thus entered the confirmation of
+# the $k_L$ correlation, not its fit.
 
 # %% [markdown]
 # ## The published model
@@ -159,13 +173,13 @@ display(PN[["name", "printed", "paper", "equation", "meaning"]].set_index("name"
 # %% [markdown]
 # ## The data
 #
-# Five files, each with a provenance sidecar:
+# Six files, each with a provenance sidecar:
 #
 # - **1974 Table II**, the properties of eleven liquids.
 # - **1974 Table IV**, the counted size distribution of one run (glycol-O₂, run
 #   conditions printed below) with its moments and the $d_{vs}$, $d_g$ and $\sigma$ the paper
-#   computes from it. The glycol concentration is not stated, so no property row is
-#   assigned to it.
+#   computes from it. The 1974 Table III and the text (p. 87) list glycol apart from the
+#   aqueous glycol solutions, so the run takes the 100 % glycol row of Table II.
 # - **1973 Table II**, the ranges of the mass-transfer experiments: for each system
 #   the lowest and highest gas velocity and holdup, and the Froude, Bond, Galilei
 #   and Schmidt numbers. The holdup range is not a pair of runs; the page pairs the
@@ -174,19 +188,25 @@ display(PN[["name", "printed", "paper", "equation", "meaning"]].set_index("name"
 #   1974 Table II carry its key.
 # - **1974 Figure 12**, calculated against observed $k_La$, the markers digitised at
 #   the native resolution of the scan, with the reading error stated in the sidecar.
+# - **1973 Figures 6 and 7**, measured $k_La$ against measured holdup for the sulfite
+#   solution at 20 °C and for water at 30 °C, every marker digitised at the native
+#   resolution, with the reading error stated in the sidecar.
 # - the printed constants above.
 #
-# The 1973 holdup data are in figures with many overlapping markers of seven shapes,
-# and the one small figure of $k_La$ against diameter (Figure 8) has a single
-# labelled ordinate tick, so its decade cannot be calibrated. Neither was extracted.
+# Not digitised: 1973 Figures 1, 3 and 4 with the measured holdup, Figure 8, which is
+# cross-plotted from Figures 6 and 7 at a holdup of 0.1 and already shows the sulfite curve
+# above the water curve, and Figure 9, the paper's own test
+# of eq. 18. Table I, the ranges of the dedicated holdup runs, is not used either.
 
 # %%
 PROPS = load_data("akita-yoshida-1974-table2-properties.csv", page=PAGE)
 T4 = load_data("akita-yoshida-1974-table4-bubble-sizes.csv", page=PAGE, dtype=str)
 T2 = load_data("akita-yoshida-1973-table2-ranges.csv", page=PAGE, dtype=str, keep_default_na=False)
 F12 = load_data("akita-yoshida-1974-fig12.csv", page=PAGE)
+F67 = load_data("akita-yoshida-1973-fig6-7.csv", page=PAGE)
 for name in ("akita-yoshida-1974-table2-properties", "akita-yoshida-1974-table4-bubble-sizes",
              "akita-yoshida-1973-table2-ranges", "akita-yoshida-1974-fig12",
+             "akita-yoshida-1973-fig6-7",
              "akita-yoshida-printed-numbers"):
     print(cite_data(load_meta(name + ".csv", page=PAGE)))
 display(PROPS.set_index("key"))
@@ -201,16 +221,18 @@ class Data:
     t4: pd.DataFrame
     t2: pd.DataFrame
     f12: pd.DataFrame
+    f67: pd.DataFrame
     g: float = 9.81
+    UG_max_1974: float = 150.0   # m/h, 1974 p. 90: the velocities its correlations rest on
 
 
-C = Data(PROPS, T4, T2, F12)
+C = Data(PROPS, T4, T2, F12, F67)
 
 # %% [markdown]
 # ## PyMRM implementation
 #
 # There is no pymrm model on this page: the correlations are closed forms. The
-# functions below take SI arguments and the dictionary `K`. The holdup of eq. 11 is
+# functions below take SI arguments or the dimensionless groups, and the dictionary `K`. The holdup of eq. 11 is
 # implicit in $\varepsilon_G$ and is solved with `pymrm.checks.find_roots`, which
 # scans the whole physical range and refines every sign change; the page raises
 # unless exactly one root is found. `study(K, C)` computes every number the page
@@ -288,6 +310,27 @@ def one_root(f, lo, hi, what, log=False):
 
 
 # %%
+def fig67_ratio(K, C):
+    """Measured k_L a of 1973 Figures 6 and 7 over eq. 18 at the measured holdup.
+
+    The sulfite solution takes its 1974 Table II row. Water at 30 C is not in that
+    table: nu and D_L follow from the Galilei and Schmidt numbers the 1973 Table II
+    prints for the 15.2 cm column, and gamma/rho from its Bond number."""
+    g, t2, f = C.g, C.t2, C.f67
+    w = t2[(t2.system == "water-oxygen") & (t2.temp_C.astype(float) == 30)
+           & (t2.D_cm.astype(float) == 15.2)].iloc[0]
+    D0 = float(w.D_cm) / 100
+    nu_w = np.sqrt(g * D0**3 / (float(w.NGa_em10) * 1e10))
+    water30 = (1.0, nu_w, g * D0**2 / (float(w.NBo_em3) * 1e3), nu_w / (float(w.NSc_em3) * 1e3))
+    D, eps, kla = (f[c].to_numpy(float) for c in ("D_cm", "eps", "kla_per_h"))
+    fig, D, out = f.figure.to_numpy(), D / 100, np.empty(len(f))
+    for n_, (rho, nu, gam, DL) in ((6, si_props(C.props, "sulfite_20")), (7, water30)):
+        s_ = fig == n_
+        Bo, Ga = groups(D[s_], rho, nu, gam, g)
+        out[s_] = kla[s_] / 3600 / kla_eq18(D[s_], nu, DL, Bo, Ga, eps[s_], K)
+    return out
+
+
 def study(K, C):
     """Every number the page reports, as a dict; ``name__margin`` are the margins
     of counts decided against a threshold."""
@@ -329,6 +372,12 @@ def study(K, C):
     M["t4_dF_column_over_total"] = t.dF_pct.astype(float).sum() / K["t4_dF_total"]
     M["t4_mu2_column_over_total"] = t.dmu2_mm2.astype(float).sum() / K["t4_mu2"]
     M["t4_mu3_column_minus_total"] = t.dmu3_mm3.astype(float).sum() - K["t4_mu3"]
+    # eq. 19 at the conditions of the run, 100 % glycol, against the counted size
+    rho, nu, gam, _ = si_props(C.props, "glycol_100")
+    D_ = K["t4_D_cm"] / 100
+    M["t4_dvs_eq19_mm"] = 1e3 * dvs_eq19(D_, *groups(D_, rho, nu, gam, g),
+                                         K["t4_UG_m_h"] / 3600 / np.sqrt(g * D_), K)
+    M["t4_dvs_eq19_over_counted"] = M["t4_dvs_eq19_mm"] / dvs
     for k, v in (("mu2", mu2), ("mu3", mu3), ("dvs_mm", dvs), ("dg_mm", dg), ("sigma", sig)):
         M[f"t4_{k}_over_printed"] = v / K[f"t4_{k}"]
     M["t4_n_total_gap"] = N - K["t4_n_total"]
@@ -384,17 +433,27 @@ def study(K, C):
         M[f"eps_{end}_geo_ratio"] = float(np.exp(np.mean(np.log(ratio))))
         M[f"eps_{end}_min_ratio"] = float(ratio.min())
         M[f"eps_{end}_max_ratio"] = float(ratio.max())
-    M["eps_hi_mean_abs_dev"] = float(np.mean(np.abs(R[R.end == "hi"].eps_pred
-                                                      / R[R.end == "hi"].eps_printed - 1)))
+    for end in ("lo", "hi"):
+        q = R[R.end == end]
+        M[f"eps_{end}_mean_abs_dev"] = float(np.mean(np.abs(q.eps_pred / q.eps_printed - 1)))
     # --- k_L a = k_L * a: the 1974 pieces against the 1973 product, same eps
     rr = R.kla74 / R.kla73
     M["kla_product_geo_ratio"] = float(np.exp(np.mean(np.log(rr))))
     M["kla_product_min_ratio"], M["kla_product_max_ratio"] = float(rr.min()), float(rr.max())
+    # the points inside the range the 1974 correlations rest on (p. 90), no electrolyte
+    q = R[(R.D < 0.31) & ~R.system.str.contains("Na2SO3")]
+    UG_ = q.UG * 3600 / C.UG_max_1974
+    ri = (q.kla74 / q.kla73)[UG_ < 1]
+    M["kla_product_in1974_n"] = int(len(ri))
+    M["kla_product_in1974_n__margin"] = float(np.min(np.abs(UG_ - 1)))
+    M["kla_product_in1974_geo_ratio"] = float(np.exp(np.mean(np.log(ri))))
     rr24 = R.kla74_eq24 / R.kla73
     M["kla_product_eq24_geo_ratio"] = float(np.exp(np.mean(np.log(rr24))))
     a24 = R.kla74_eq24 / R.kla74      # eq 24 area over eq 21 with eq 19, same k_L
     M["a_eq24_over_eq21_geo"] = float(np.exp(np.mean(np.log(a24))))
     M["a_eq24_over_eq21_min"], M["a_eq24_over_eq21_max"] = float(a24.min()), float(a24.max())
+    low = R.eps_pred < K["eps_max_eq23"]
+    M["a_eq24_below_limit_max_dev"] = float((a24[low] - 1).abs().max())
     M["a_implied24_over_eq21_geo"] = float(np.exp(np.mean(np.log(R.a_implied24 * R.dvs
                                                                    / (6 * R.eps_pred)))))
 
@@ -460,6 +519,17 @@ def study(K, C):
     for Dc in (7.7, 15.0):
         sel = np.isclose(f.D_cm, Dc)
         M[f"f12_geo_ratio_D{int(Dc)}"] = float(10**lr[sel].mean())
+    # --- 1973 Figures 6 and 7: measured k_L a over eq. 18 at the measured holdup
+    r67 = fig67_ratio(K, C)
+    for fig_ in (6, 7):
+        sel, D67 = C.f67.figure.to_numpy() == fig_, C.f67.D_cm.to_numpy()
+        wide = r67[sel & (D67 > 10)]
+        M[f"f{fig_}_wide_n"] = int(wide.size)
+        M[f"f{fig_}_wide_geo_ratio"] = float(np.exp(np.mean(np.log(wide))))
+        M[f"f{fig_}_wide_min_ratio"], M[f"f{fig_}_wide_max_ratio"] = float(wide.min()), float(wide.max())
+        for Dc in sorted(set(D67[sel])):
+            v = r67[sel & (D67 == Dc)]
+            M[f"f{fig_}_geo_ratio_D{int(Dc)}"] = float(np.exp(np.mean(np.log(v))))
     M["_R"] = R
     return M
 
@@ -505,6 +575,8 @@ say("From the unrounded fractions, $\\mu_2' = <<mu2:.4f>>$ mm² and $\\mu_3' = <
     dvs=M["t4_dvs_mm"], dg=M["t4_dg_mm"], sig=M["t4_sigma"], qv=M["t4_dvs_mm_over_printed"],
     qg=M["t4_dg_mm_over_printed"], qs=M["t4_sigma_over_printed"],
     ident=M["t4_lognormal_dvs_identity"])
+say("Eq. 19 gives $d_{vs}$ = <<e:.2f>> mm for this run with the 100 % glycol properties, <<q:.3f>> "
+    "times the counted value.", e=M["t4_dvs_eq19_mm"], q=M["t4_dvs_eq19_over_counted"])
 
 # %% [markdown]
 # ### The dimensionless groups of the 1973 Table II
@@ -548,18 +620,22 @@ plt.show()
 say("At the highest velocity of each row eq. 11 gives <<g:.3f>> times the printed holdup "
     "(geometric mean of <<n:d>> rows), from <<lo:.3f>> to <<hi:.3f>>, with a mean absolute "
     "deviation of <<mad:pct1>>. At the lowest velocity the geometric mean is <<gl:.3f>>, "
-    "from <<lol:.3f>> to <<hil:.3f>>. Each end is one run, and the table "
-    "does not say that the lowest holdup and the lowest velocity belong to the same run.",
+    "from <<lol:.3f>> to <<hil:.3f>>, with a mean absolute deviation of <<madl:pct1>>. The table "
+    "gives ranges, not runs: it does not say that the lowest holdup and the lowest velocity "
+    "belong to the same run. The paper's Table I gives the same ranges for 24 rows of "
+    "dedicated holdup runs; it is not used here.",
     g=M["eps_hi_geo_ratio"], n=M["n_matched_rows"], lo=M["eps_hi_min_ratio"],
     hi=M["eps_hi_max_ratio"], mad=M["eps_hi_mean_abs_dev"], gl=M["eps_lo_geo_ratio"],
-    lol=M["eps_lo_min_ratio"], hil=M["eps_lo_max_ratio"])
+    lol=M["eps_lo_min_ratio"], hil=M["eps_lo_max_ratio"], madl=M["eps_lo_mean_abs_dev"])
 
 # %% [markdown]
 # ### Does $k_L \times a$ give back $k_La$?
 #
 # At each of those points the holdup from eq. 11 gives $k_La$ by the 1973 eq. 18, and
 # $d_{vs}$ (eq. 19), $a = 6\varepsilon_G/d_{vs}$ (eq. 21) and $k_L$ (eq. 32) give the
-# 1974 product. Both use the same holdup, so only the correlations differ.
+# 1974 product. Both use the same holdup, so only the correlations differ. The 1974
+# paper itself states that the two agree (p. 90) and uses this to extend its range; here
+# the agreement gets a number.
 
 # %%
 fig, ax = plt.subplots(figsize=(6.2, 4.2))
@@ -573,12 +649,61 @@ plt.tight_layout()
 plt.show()
 say("Over the <<n:d>> points the 1974 product is <<g:.3f>> times the 1973 $k_La$ "
     "(geometric mean), from <<lo:.3f>> to <<hi:.3f>>. With eq. 24 for the area instead of "
-    "$6\\varepsilon_G/d_{vs}$ the geometric mean is <<g24:.3f>>.",
+    "$6\\varepsilon_G/d_{vs}$ the geometric mean is <<g24:.3f>>. The 1974 correlations rest on "
+    "columns of at most 30 cm, gas velocities below <<um:g>> m/h and, for eq. 19, liquids without "
+    "electrolyte; on the <<ni:d>> points inside these limits the geometric mean is <<gi:.3f>>.",
+    um=C.UG_max_1974, ni=M["kla_product_in1974_n"], gi=M["kla_product_in1974_geo_ratio"],
     n=len(R), g=M["kla_product_geo_ratio"], lo=M["kla_product_min_ratio"],
     hi=M["kla_product_max_ratio"], g24=M["kla_product_eq24_geo_ratio"])
 
 # %% [markdown]
+# ### The measured $k_La$ of the 1973 Figures 6 and 7
+#
+# The two figures plot measured $k_La$ against measured holdup, for the sulfite solution
+# and for water at 30 °C. Eq. 18 is evaluated at the measured holdup of each marker, so
+# the holdup correlation plays no part. Water at 30 °C is in the legend of Figure 9,
+# from which $c_2$ was read, for the 15.2 and 30.1 cm columns; the sulfite solution, the
+# 60 cm column and the 7.7 cm column are not, although the text says that the figure holds the
+# systems of Table II, which lists the sulfite solution and its 60 cm column.
+
+# %%
+r67 = fig67_ratio(K, C)
+fig, axs = plt.subplots(1, 2, figsize=(8.2, 4.0), sharey=True)
+for ax, fig_, what in ((axs[0], 6, "0.15 M sulfite solution, 20 °C"), (axs[1], 7, "water, 30 °C")):
+    for Dc, mk in ((7.7, "o"), (15.2, "^"), (30.1, "s"), (60.0, "D")):
+        sel = ((C.f67.figure == fig_) & np.isclose(C.f67.D_cm, Dc)).to_numpy()
+        if sel.any():
+            ax.semilogx(C.f67.eps[sel], r67[sel], mk, mfc="none" if Dc < 10 else None,
+                        label=f"{Dc:g} cm")
+    ax.axhline(1, color="k", lw=0.8)
+    ax.set_xlabel("measured holdup")
+    ax.set_xticks([0.02, 0.05, 0.1, 0.2, 0.4], ["0.02", "0.05", "0.1", "0.2", "0.4"])
+    ax.tick_params(axis="x", which="minor", labelbottom=False)
+    ax.set_title(f"{what} (digitised)", fontsize=9)
+    ax.legend(fontsize=7)
+axs[0].set_ylabel("measured $k_La$ / eq. 18")
+plt.tight_layout()
+plt.show()
+say("Sulfite solution: the measured $k_La$ is <<s:.2f>> times eq. 18 in the geometric mean of the "
+    "<<ns:d>> markers of the 15.2, 30.1 and 60 cm columns (from <<s0:.2f>> to <<s1:.2f>>; by column "
+    "<<s15:.2f>>, <<s30:.2f>> and <<s60:.2f>>). Water: <<w:.2f>> times in the <<nw:d>> markers of the "
+    "15.2 and 30.1 cm columns (from <<w0:.2f>> to <<w1:.2f>>; by column <<w15:.2f>> and <<w30:.2f>>). "
+    "In the 7.7 cm column the ratio is <<w7:.2f>> for water and <<s7:.2f>> for the sulfite solution, so "
+    "eq. 18 does not carry over to a column that narrow. Why the sulfite solution lies "
+    "higher is not established here: the paper names no cause, its sulfite runs are "
+    "oxidation experiments while the water runs are physical absorption, and the page cannot separate the area, "
+    "$k_L$ and an effect of the reaction in these data.",
+    s=M["f6_wide_geo_ratio"], ns=M["f6_wide_n"], s0=M["f6_wide_min_ratio"], s1=M["f6_wide_max_ratio"],
+    s15=M["f6_geo_ratio_D15"], s30=M["f6_geo_ratio_D30"], s60=M["f6_geo_ratio_D60"],
+    w=M["f7_wide_geo_ratio"], nw=M["f7_wide_n"], w0=M["f7_wide_min_ratio"], w1=M["f7_wide_max_ratio"],
+    w15=M["f7_geo_ratio_D15"], w30=M["f7_geo_ratio_D30"], w7=M["f7_geo_ratio_D7"], s7=M["f6_geo_ratio_D7"])
+
+# %% [markdown]
 # ### The calculated and observed $k_La$ of the 1974 Figure 12
+#
+# The calculated values are the paper's eq. 27 with $k_L$ from eq. 32 for each class of
+# the measured bubble size distribution. The figure therefore tests eq. 32, not eq. 19
+# for the bubble size and not the product above.
 
 # %%
 fig, ax = plt.subplots(figsize=(5.2, 4.6))
@@ -599,7 +724,7 @@ say("The <<n:d>> markers have a geometric-mean ratio calculated/observed of <<g:
     "largest deviation is <<w:+pct1>>. In the 7.7 cm column the ratio is <<g7:.3f>>, in the "
     "15.0 cm column <<g15:.3f>>. The pooled figure hides an offset by liquid: the <<ng:d>> "
     "glycol markers have a geometric-mean ratio of <<gg:.3f>>, <<zg:.1f>> standard errors "
-    "<<sideg>> 1, so the paper's own calculation underpredicts the glycol solutions.",
+    "<<sideg>> 1, so the paper's own calculation underpredicts glycol.",
     n=M["f12_n"], g=M["f12_geo_ratio"], z=abs(M["f12_bias_z"]),
     side="below" if M["f12_bias_z"] < 0 else "above", mad=M["f12_mean_abs_dev"],
     w=M["f12_worst_dev"], ng=int((C.f12.liquid == "glycol").sum()),
@@ -640,7 +765,9 @@ say("The combination gives $aD = <<c:.4f>>\\,N_{Bo}^{<<pb:.4f>>}N_{Ga}^{<<pg:.4f
     "the area of eq. 21 with eq. 19 (from <<lo:.3f>> to <<hi:.3f>>); the unrounded "
     "combination gives <<ai:.3f>> times, which is the effect of eq. 23 standing in for "
     "eq. 11 alone. The simplified exponents therefore take back most of what the larger "
-    "printed coefficient adds, on these points; it need not elsewhere.",
+    "printed coefficient adds, on these points; it need not elsewhere. On the points where eq. 11 gives a holdup below "
+    "<<em>>, the limit the paper sets for eq. 24, the two areas differ by at most <<db:pct1>>.",
+    em=PRINTED["eps_max_eq23"], db=M["a_eq24_below_limit_max_dev"],
     c=M["eq24_implied_coef"], pb=M["eq24_implied_Bo_exp"], pg=M["eq24_implied_Ga_exp"],
     pe=M["eq24_implied_eps_exp"], r=M["eq24_coef_printed_over_implied"],
     c24=PRINTED["c_eq24"], p24=PRINTED["p_eq24"], q24=PRINTED["q_eq24"], e24=PRINTED["e_eq24"],
@@ -685,8 +812,8 @@ say("The minimum lies <<mg:.3f>> above 1/1.1, so the ratio never falls more than
 #
 # The neighbouring pages measure a holdup correlation against its own figure. Their
 # committed numbers are read with `load_claims`, not retyped. The data differ
-# (large-bubble holdup in tetradecane against total holdup in aqueous liquids), so
-# this is a scale, not a ranking.
+# (large-bubble holdup in tetradecane against total holdup in water, aqueous solutions,
+# glycol and methanol), so this is a scale, not a ranking.
 
 # %%
 F14C, F13C = load_claims(F14), load_claims(F13)
@@ -700,7 +827,9 @@ display(pd.DataFrame({
                                 F14C["eq19_mean_abs_dev"],
                                 F13C["wilkinson_eps_b_mean_abs_dev"])]}).set_index("correlation"))
 say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 and "
-    "<<b:.2f>> times that of Wilkinson on F1.3.",
+    "<<b:.2f>> times that of Wilkinson on F1.3. Only the highest velocities are compared; the "
+    "deviation at the lowest velocities is <<c:.1f>> times as large.",
+    c=M["eps_lo_mean_abs_dev"] / M["eps_hi_mean_abs_dev"],
     a=M["eps_hi_mad_over_F14_eq19"], b=M["eps_hi_mad_over_F13_wilkinson"])
 
 # %% [markdown]
@@ -709,29 +838,46 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 # Nothing to the correlations: the page is algebra and calls no pymrm operator. pymrm
 # contributes `pymrm.checks.find_roots`, which solves the implicit holdup of eq. 11 at
 # every point and locates the minimum and the crossings of eq. 23 against eq. 11 as
-# bracketed roots on the whole range, raising when the count is not one. What the
-# page adds to the papers is a set of checks they do not print: their two tables
-# against each other, the 1974 pieces multiplied back against the 1973 product, the
-# rounding inside eq. 24, the range over which eq. 23 is a fair stand-in for eq. 11,
-# and the scatter of their own Figure 12 as a number.
+# bracketed roots on the whole range, raising when the count is not one.
+#
+# The 1974 paper itself states that its $k_L$ and $d_{vs}$, combined with the 1973 holdup,
+# agree with the 1973 $k_La$, and that eq. 24 is not to be used above a holdup of 0.14
+# (p. 90); the page puts numbers on both. It also adds checks that the papers do not
+# print: eq. 18 against the measured $k_La$ of Figures 6 and 7 as a ratio, their two tables against each
+# other, the rounding inside eq. 24, the range over which eq. 23 is a fair
+# stand-in for eq. 11, and the scatter of their own Figure 12 as a number.
 
 # %% [markdown]
 # ## Reuse
 #
-# - The functions `holdup_eq11`, `kla_eq18`, `dvs_eq19`, `kl_eq32` and `a_eq24` take SI
-#   arguments and the dictionary `K`, and can be lifted into a reactor model as
-#   closures for holdup and mass transfer.
+# - The functions `holdup_eq11`, `kla_eq18`, `dvs_eq19`, `kl_eq32` and `a_eq24` can be
+#   lifted into a reactor model as closures for holdup and mass transfer. Lengths and
+#   properties are in SI, the groups of the column come from `groups`, the constants from
+#   the dictionary `K`, and `holdup_eq11` takes $c_1$ as its last argument.
+# - $k_La$ and $a$ are per volume of aerated liquid (gas plus liquid): divide by
+#   $1-\varepsilon_G$ for a balance per volume of liquid.
 # - For $k_La$, eq. 18 and the product of eqs. 19, 21 and 32 are not the same
 #   correlation: the ratio printed in Results is the size of the choice. Use one
-#   consistently. Prefer eq. 21 with eq. 19 for the area: eq. 24 agrees with it on
-#   the Table II points because its simplified exponents offset its larger printed
-#   coefficient there (Validation 2).
+#   consistently.
+# - Use eq. 21 with eq. 19 for the area. The 1974 paper itself rules out eq. 24 above a
+#   holdup of 0.14; Validation 2 prints how far it is from eq. 21 below that.
 # - Use eq. 11 itself rather than eq. 23 outside the holdup window of Validation 3.
 # - The 1973 paper suggests the larger coefficient for electrolyte solutions; the page
 #   applies it to the sulfite rows only.
-# - Correlated range: the column diameters, velocities and liquids of the 1973 Table II
-#   and the two property tables. For columns wider than those tested, the 1973 paper
-#   advises taking the $k_La$ of its widest column.
+# - Range of eq. 11: the 1973 Table I, columns of 15 to 60 cm and gas velocities of 19 to
+#   1510 m/h.
+# - Range of eq. 18: its coefficient was read from the 1973 Figure 9, whose legend has
+#   water, glycol and its solutions, glycerol solutions and methanol in the 15.2 cm column, and
+#   water in the 30.1 cm column. The $k_La$ measured in the sulfite solution is higher than eq. 18 by
+#   the factor printed in Results, in all three columns of 15.2 to 60 cm, and the 1974 product, which
+#   is close to eq. 18 on those rows too, does not repair this. Do not use it for a 7.7 cm
+#   column.
+# - Range of eqs. 19, 24 and 32: columns of at most 30 cm, gas velocities below 150 m/h and,
+#   for the bubble sizes, holdups below 0.14. The figures behind them show no
+#   electrolyte solution, and the authors ask for further studies with electrolytes (1974, p. 90). They expect the correlations to hold "probably" up to 60 cm, 1500 m/h and
+#   30 % holdup, and not when gas absorption is very rapid (1974, p. 90).
+# - For columns wider than 60 cm the papers suggest the value for 60 cm: the 1973 paper for
+#   $k_La$, the 1974 paper for $d_{vs}$, $a$ and $k_La$, as the conservative side.
 
 # %% [markdown]
 # ### The break table
@@ -747,9 +893,10 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 RTOL = 1e-6
 STRUCTURAL = {"t4_lognormal_dvs_identity"}
 SPECIAL_EXACT = {"t4_n_total", "t4_entries", "fr_entries", "grp_entries", "n_matched_rows",
-                 "f12_n", "t4_worst_dmu3_class", "t4_worst_dF_class"}
+                 "f12_n", "f6_wide_n", "f7_wide_n", "t4_worst_dmu3_class", "t4_worst_dF_class"}
 COUNTS = {"t4_entries_off": 0.02, "t4_entries_off_three_units": 0.02, "fr_entries_off": 0.02,
-          "grp_entries_off_half": 0.02, "grp_entries_off_two": 0.02}
+          "grp_entries_off_half": 0.02, "grp_entries_off_two": 0.02,
+          "kla_product_in1974_n": 0.02}
 IDENTITY = {"eq17_exponent_gap", "eq33_exponent_gap", "holdup_D_exponent", "t4_n_total_gap"}
 for name, v in M.items():
     if name.endswith("__margin"):
@@ -768,7 +915,7 @@ for name, v in M.items():
         claims.value(name, v, rtol=RTOL)
 
 # %%
-BREAK_K = [k for k in K if not k.startswith("t4_D") and not k.startswith("t4_UG")]
+BREAK_K = list(K)
 
 
 FACTOR = {"b_Ga": 1.01, "a_eq23": 1.02, "b_eq23": 1.01, "e_eq23": 1.01}
@@ -820,6 +967,16 @@ def f12_drop(i):
     return f"Figure 12 marker {i} dropped", K, replace(C, f12=C.f12.drop(index=i).reset_index(drop=True))
 
 
+def f67_scaled(col, f):
+    t = C.f67.copy()
+    t[col] = t[col] * f
+    return f"Figures 6 and 7 {col} x {f:g}", K, replace(C, f67=t)
+
+
+def f67_drop(i):
+    return f"Figures 6 and 7 marker {i} dropped", K, replace(C, f67=C.f67.drop(index=i).reset_index(drop=True))
+
+
 def f12_relabel(i):
     t = C.f12.copy()
     old = t.loc[i, "D_cm"]
@@ -845,6 +1002,8 @@ DEFECTS = [mistyped(k) for k in BREAK_K] + [
     t4_drop(10), t2_drop(1),
     f12_scaled("kla_obs_per_h", 1.05), f12_scaled("kla_calc_per_h", 1.05),
     f12_drop(0), f12_drop(32), f12_relabel(0),
+    t2_change("NSc_em3", 3, "0.259"), f67_scaled("kla_per_h", 1.05), f67_scaled("eps", 1.05),
+    f67_drop(10), f67_drop(41),
 ]
 CONTROLS = [("control: clean rerun", K, C),
             ("control: Figure 12 markers in reverse order", K,
