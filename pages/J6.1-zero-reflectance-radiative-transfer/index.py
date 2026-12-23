@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"
-# description: "What a light-transmission test with a narrow beam tells about the light a TiO2 slurry absorbs: the extinction coefficient, not the absorbed fraction. The zero-reflectance model against the radiative transfer equation, with absorption and scattering coefficients digitised from Cassano and Alfano (2000)."
+# description: "What a light-transmission test tells about the light a TiO2 slurry absorbs: the extinction coefficient, when the detector sees only the unscattered beam, and not the absorbed fraction. The zero-reflectance model against the radiative transfer equation, with absorption and scattering coefficients digitised from Cassano and Alfano (2000)."
 # categories: [sec:J, struct:S3, struct:S5, tier:T1, data:tier2]
 # date: 2026-12-22
 # ---
@@ -284,14 +284,14 @@ assert B["c15_roots_m8"] == B["c15_roots_m9"] == 1, "stop rule: one crossing exp
 # ### The message
 
 # %%
-say("**A light-transmission test with a narrow beam gives the extinction coefficient of a TiO2 slurry, the rate at which the beam loses light with depth; it does not give the "
+say("**A light-transmission test in which the detector sees only the unscattered beam gives the extinction coefficient of a TiO2 slurry, the rate at which the beam loses light with depth; it does not give the "
     "fraction of the light that the catalyst absorbs.** Part of the lost light is only scattered and can leave the slurry again, while the zero-reflectance model of Brucato and "
     "Rizzuti counts all of it as absorbed. With the absorption and scattering coefficients that Cassano and Alfano draw for the TiO2 powder P25 (read from their figure), and "
     "scattering alike in all directions, the radiative transfer equation gives an absorbed fraction of <<p25_m9_diff:.0%>> to <<p25_m8_diff:.0%>> for diffuse light and "
     "<<p25_m9_col:.0%>> to <<p25_m8_col:.0%>> for a beam, in a slab without reflecting walls so thick that no light leaves at the rear, at the two data points on which the lamp peak can fall. "
     "A higher loading of the catalyst does not raise these values. They belong to this one set of coefficients: refitted for scattering that prefers the forward direction, the set gives "
     "<<refit_lo:.0%>> to <<refit_hi:.0%>>.\n\n"
-    "**Scope.** The condition of the narrow beam is BR's (p. 4744); R7 shows what a wide detector makes of the line. The two data points are markers 8 and 9 of CA's Fig. 9, one wavelength at a time. "
+    "**Scope.** The condition on the detector is BR's (p. 4744); R7 shows what a wide detector makes of the line. The two data points are markers 8 and 9 of CA's Fig. 9, one wavelength at a time. "
     "The height of the plateau is set by the absorption share of the extinction and by the phase function; over <<#pairs:d>> powder-marker pairs the highest is <<c10_max:.0%>>, for isotropic scattering.\n\n"
     "**The coefficients and the phase function belong together.** CA measure $\\beta^*$ by collimated transmittance, fit $\\sigma^*$ to the forward light collected by an "
     "integrating sphere with an assumed phase function, and take $\\kappa^*$ as the difference (pp. 176 to 178). CA's procedure ends with the isotropic phase function as the best "
@@ -537,9 +537,9 @@ say("**The two P25 suspensions differ, on the numbers drawn and printed.** If BR
     "<<c18_ratio:.2f>> of CA's " + f"{B['c18_ref']:.0f}" + " at marker 11 in reading A (<<c18_corner:.2f>> with every reading error pushed the other way); with CA's Eq. 14 it is <<alt_c18_ratio:.2f>>, with the forward-peaked function (CHOSEN, mean cosine 0.5) <<fwd_c18_ratio:.2f>>. "
     "The bound needs scattering that is not strongly forward: the ratio passes 0.5 at a mean cosine of <<c18_flip_half:.2f>> and 1 at <<c18_flip_one:.2f>> (<<c18_flip_one_corner:.2f>> with the reading errors). "
     "Without absorption the hemisphere reading would need a $\\sigma^*$ that rises from <<c18_sigma:.0f>> to <<c18_sigma_max:.0f>> cm²/g over the points, while a narrow beam needs nearly one coefficient: "
-    "$-\\ln(G_L/G_0)/C$ is <<narrow_min:.0f>> to <<narrow_max:.0f>> m³/kg over the same points. With absorption the shape of the line cannot exclude it: isotropic scattering with an absorption share of <<#det_share:g>> (CHOSEN) and one $\\beta^*$ of "
+    "$-\\ln(G_L/G_0)/C$ is <<narrow_min:.0f>> to <<narrow_max:.0f>> m³/kg over the same points. With absorption the shape of the line cannot exclude it: isotropic scattering with an absorption share of <<#det_share:g>> (CHOSEN, close to the best share) and one $\\beta^*$ of "
     "<<fit_beta:.0f>> cm²/g fits $\\ln(G_L/G_0)$ with an rms of <<fit_wide:.3f>>, the narrow beam with <<fit_narrow:.3f>>. At the largest share that CA's coefficients give at 366 nm the isotropic fit is worse (<<fit_ca_iso:.3f>>), "
-    "and with a mean cosine of 0.8 it is not (<<fit_ca_hg:.3f>>). The page names no cause for the difference between the suspensions.\n\n"
+    "and with a mean cosine of 0.8 (CHOSEN) it is not (<<fit_ca_hg:.3f>>), at a $\\beta^*$ of <<fit_ca_hg_beta:.0f>> cm²/g, near CA's own <<fit_ca_beta:.0f>> for that share. So the suspensions need not differ if BR's detector was wide and the scattering strongly forward; BR describe a thin beam and a small detector. The page does not decide.\n\n"
     "**A straight line is no proof of a narrow beam.** Let the detector collect the whole forward hemisphere, for P25 at markers 8 and 9 and optical thicknesses of <<#det_lo:g>> to <<#det_hi:g>>. The line stays nearly straight (squared correlation "
     "<<det_r2_min:.4f>> or more), and its slope is <<det_slope_iso_min:.2f>> to <<det_slope_iso_max:.2f>> of the extinction coefficient for isotropic scattering and <<det_slope_hg_min:.2f>> to <<det_slope_hg_max:.2f>> at a mean cosine of 0.5.\n\n"
     "**What the line cannot see.** At 366 nm the absorption share of CA's P25 is <<c20_A:.4f>>, <<c20_B:.4f>> or <<c20_C:.4f>> (readings A, B, C): almost only scattering. Take BR's own extinction at 0.1 kg/m³ in 5 cm. "
@@ -643,7 +643,7 @@ SPEC = [
     ("c18_points", "exact", dict(note="points of BR Fig. 3 with C of 0.02 kg/m3 or more")),
 ]
 _have = {n for n, _, _ in SPEC}
-_loose = {"limit_gap": 0.03, "fit_beta": 1e-4, "line_p25": 1e-3, "line_carlo": 1e-3, "fit_ph7": 1e-3, "c9_flip": 1e-5, "c10_flip": 1e-5, "sigma_flip": 1e-5, "wall_flip": 1e-5, "refit_sim_flip": 1e-5, "refit_cell_flip_lo": 1e-5, "refit_cell_flip_hi": 1e-5,
+_loose = {"limit_gap": 0.03, "fit_beta": 1e-4, "fit_ca_hg_beta": 1e-4, "line_p25": 1e-3, "line_carlo": 1e-3, "fit_ph7": 1e-3, "c9_flip": 1e-5, "c10_flip": 1e-5, "sigma_flip": 1e-5, "wall_flip": 1e-5, "refit_sim_flip": 1e-5, "refit_cell_flip_lo": 1e-5, "refit_cell_flip_hi": 1e-5,
           "c18_flip_half": 1e-5, "c18_flip_one": 1e-5, "c18_flip_one_corner": 1e-5, "c18_sigma_max": 1e-4, "c22_exact_order": 1e-4,
           "c6_exact_min": 1e-3, "c6_exact_max": 1e-3, "order_T_last": 1e-3, "T_T_diff_high": 1e-5, "T_T_col_high": 1e-5}
 SPEC += [(n, "value", V(_loose.get(n, 1e-6))) for n in sorted(USED - _have)]
@@ -680,7 +680,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("kappa exp(-kappa x) as the simple model", R(C0, simple="kappa"), ("beam",)),
     ("path of 1 cm in the transmission test", R(C0, path_cm=1.0), ("transmission",)),
     ("slope of Carlo Erba (-95) for P25", R(C0, slope_br=95.0), ("transmission",)),
-    ("330 nm instead of 366 nm", R(C0, wavelength=330.0), ("transmission",)),
+    ("330 nm instead of 366 nm", R(C0, wavelength=330.0), ("transmission", "detector")),
     ("only points with C of 0.03 kg/m3 or more", R(C0, window=0.03), ("transmission", "detector")),
     ("all points of Fig. 3", R(C0, window=0.0121), ("transmission", "detector")),
     ("concentration axis of Fig. 3 read 2 % off", R(C0, conc_scale=1.02), ("transmission", "hemisphere")),
@@ -739,8 +739,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **Another powder:** `plateau(share, inlet)` needs $\kappa/\beta$ and a phase function (isotropic unless `cfg` is given); `slab(t0, share, inlet)` gives $A$, $R$, $T$ and the local rate.
 # - **State the phase function.** Isotropic, Eq. 14 or a Henyey-Greenstein form with a mean cosine: `Config(phase=..., cosine=...)`. The plateau is sensitive to it.
 # - **A quick estimate** for diffuse light, isotropic scattering and a small absorption share: the P1 plateau $4s/(3+2s)$, $s = \sqrt{3\kappa/\beta}$. For a beam it is too low (R6).
-# - **Loading of one powder that varies with depth:** use `slab` unchanged, with $t=\int_0^x\beta\,dx$ and $t_0=\int_0^L\beta\,dx$.
-# - **Composition that varies with depth:** give `SlabRTE` a function of $t$ for `omega`. With a jump in it the convergence is irregular: refine until the answer stands still.
+# - **Loading of one powder that varies with depth:** use `slab` unchanged, with $t=\int_0^x\beta\,dx$ and $t_0=\int_0^L\beta\,dx$. The local rate per volume is $\kappa(x)\,g(t(x))\,q_0$, with $\kappa$ at that depth.
+# - **Composition that varies with depth:** give `SlabRTE` a function of $t$ for `omega`, the scattered share $1-\kappa/\beta$ (`slab` takes the absorbed share $\kappa/\beta$; neither checks which one it gets). With a jump in it the convergence is irregular: refine until the answer stands still.
 # - **Related pages:** `B1.1` (the same slab as diffusion and reaction), `B1.6` (the operator with heat), `H1.1` (another transport model with flux conditions at both faces).
 
 # %%

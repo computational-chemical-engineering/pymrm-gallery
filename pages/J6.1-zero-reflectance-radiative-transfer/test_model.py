@@ -43,10 +43,10 @@ def test_no_scattering_is_the_zero_reflectance_model():
 
 
 def test_omega_as_a_function_of_depth():
-    """A constant function gives the number's answer; a more absorbing rear half lies between the two uniform slabs."""
+    """A constant function gives the number's answer; a step agrees with the adding of two layers."""
     a = {k: M.SlabRTE(4.0, w, 100, n_dir=4, inlet="col").solve()["A"]
          for k, w in (("0.9", 0.9), ("f", lambda t: 0.9 + 0 * t), ("0.7", 0.7), ("step", lambda t: np.where(t < 2, 0.9, 0.7)))}
-    assert a["f"] == a["0.9"] < a["step"] < a["0.7"]
+    assert a["f"] == a["0.9"] and abs(a["step"] / 0.5409 - 1) < 5e-3  # 0.5409: adding of two layers
 
 
 def test_stored_claim():

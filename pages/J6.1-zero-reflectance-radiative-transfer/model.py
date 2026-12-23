@@ -679,8 +679,9 @@ def study_detector(cfg, data):
         return np.exp(q.x), q.fun
     out["fit_narrow"] = rms(y - c * (c @ y) / (c @ c))
     out["fit_beta"], out["fit_wide"] = fit(cfg.detector_share, cfg)
-    ca = max(k / (k + s) for k, s in (f9.at(cfg.wavelength, q) for q in READINGS))
-    out["fit_ca_iso"], out["fit_ca_hg"] = fit(ca, cfg)[1], fit(ca, hg(0.8))[1]
+    ca, out["fit_ca_beta"] = max((k / (k + s), k + s) for k, s in (f9.at(cfg.wavelength, q) for q in READINGS))
+    out["fit_ca_iso"] = fit(ca, cfg)[1]
+    out["fit_ca_hg_beta"], out["fit_ca_hg"] = fit(ca, hg(0.8))
     return out
 
 

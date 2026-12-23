@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -683,10 +683,20 @@
       "value": 9375.424157529773,
       "rtol": 0.0001
     },
+    "fit_ca_beta": {
+      "kind": "value",
+      "value": 56546.0,
+      "rtol": 1e-06
+    },
     "fit_ca_hg": {
       "kind": "value",
       "value": 0.08272487266503321,
       "rtol": 1e-06
+    },
+    "fit_ca_hg_beta": {
+      "kind": "value",
+      "value": 54645.84469595509,
+      "rtol": 0.0001
     },
     "fit_ca_iso": {
       "kind": "value",
@@ -2004,11 +2014,21 @@
       "only points with C of 0.03 kg/m3 or more",
       "all points of Fig. 3"
     ],
+    "fit_ca_beta": [
+      "330 nm instead of 366 nm"
+    ],
     "fit_ca_hg": [
+      "330 nm instead of 366 nm",
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
+    "fit_ca_hg_beta": [
+      "330 nm instead of 366 nm",
       "only points with C of 0.03 kg/m3 or more",
       "all points of Fig. 3"
     ],
     "fit_ca_iso": [
+      "330 nm instead of 366 nm",
       "only points with C of 0.03 kg/m3 or more",
       "all points of Fig. 3"
     ],
