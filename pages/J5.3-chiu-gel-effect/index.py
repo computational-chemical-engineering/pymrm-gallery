@@ -1041,7 +1041,7 @@ HELD = {}
 for TC in (50, 70, 90):
     HELD[TC] = [concave_from((TC, 0.0258), h) for h in ("initiator", "monomer")]
     print(f"{TC:4d} {CONCAVE[(TC, 0.0258)]['x_up_from']:11.5f} "
-          + " ".join(f"{'from 0.02 on' if v is None else format(v, '.4f'):>14}"
+          + " ".join(f"{'from 0.02 on' if v is None else format(v, '.3g'):>14}"
                      for v in HELD[TC]))
 print("  -> monomer consumption, the cause the paper names for a switched curve, makes most of it; initiator"
       "\n     decay adds a smaller part, largest at 90 degC.")
