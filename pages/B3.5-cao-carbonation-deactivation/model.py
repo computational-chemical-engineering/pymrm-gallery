@@ -1,7 +1,7 @@
 """Eq 5 of Criado, Arias & Abanades (2018) as an initial-value problem in the cycle number N (page B3.5).
 
 dX/dN = s K (X - X_r)^2 with K = alpha_k exp(E_h/RT), X_r = beta_r exp(-E_h/RT). The printed eq 5 has
-s = +1; eq 6 is its integral only with s = -1 and X(0) = 1 (both CHOSEN on the page). The march is the
+s = +1; eq 6 is its integral only with s = -1 and X(0) = 1 (the sign of the 2006 paper; the value of eq 6 at N = 0). The march is the
 theta-method with one ``pymrm.newton`` solve per step (one unknown, analytic Jacobian). No plotting and
 no data loading.
 """

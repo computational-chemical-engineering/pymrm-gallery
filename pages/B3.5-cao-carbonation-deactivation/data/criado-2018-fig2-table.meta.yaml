@@ -25,7 +25,7 @@ acquisition:
     The table cells were read as text from the crop: columns Symbol, Temperature (degC), k, X_r. Every digit is
     sharp at 300 ppi; the text layer of the PDF does not contain them (they are part of the image). The values are
     stored as printed (k to two decimals, X_r to three); a printed entry stands for half a unit of its last digit
-    either side. No marker or curve in Figs. 1-3 was digitised.
+    either side. This file holds no digitised marker or curve.
   operator: "Claude Opus 5.5 (assisted), planner for B3.5"
   date: 2026-12-09
   estimated_error: "none from reading (printed digits); rounding half a unit of the last printed digit: k +-0.005, X_r +-0.0005"

@@ -23,7 +23,8 @@ reference:
   note: >
     The ORIGIN of eq 1. Checked from the page images (6 pages, 8846-8851) after the page was built: eq 5 (p. 8850)
     is the form of eq 1; Table 1 (p. 8850, limestone, calcination below 950 C for at most 20 min, carbonation at
-    650 C) prints k = 0.52, X_r = 0.075; eq 4 (p. 8850) integrates with a minus sign from X = 1 at N = 0.
+    650 C) prints k = 0.52, X_r = 0.075; its first row is a compilation of
+    several limestones; eq 3 prints the decay with a minus sign and eq 4 integrates it from X = 1 at N = 0.
 
 reference_read_from:
   authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
@@ -38,24 +39,27 @@ reference_read_from:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py]
-runtime_seconds: 13
+runtime_seconds: 18
 datasets:
   - criado-2018-fig2-table.csv
+  - criado-2018-fig2-markers.csv
   - check_values.csv
 
 validation:
-  - "PRIMARY - Eq 6 fixes k(T) X_r(T) = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own Figure 2 table does not: rho = 1.625 <!-- claim: r2_rho --> for the product intervals, and one common product needs the cells moved by 9.8 <!-- claim: r2_lambda_tie --> log half-widths. No (alpha_k, beta_r, E_h) reproduces the table within 30 <!-- claim: r2_lambda_all --> half-widths, a number set by the k column alone (30.30 <!-- claim: r2_lambda_k_only --> without X_r). Over N = 1 to 10 eq 6 tracks the table's curves to 12 % <!-- claim: r3_gapwin_max --> at worst; the asymptote X_r of eq 6 lies 35 % <!-- claim: r3_gapinf_T650 --> from the 650 C fit, and the gap sits in X_r at 650 and 725 C but in k at 550 and 450 C (asymptote gap 0.61 <!-- claim: r3_ratio_T550 --> and 1.10 <!-- claim: r3_ratio_T450 --> times the window gap)."
-  - "Eq 6 is the integral of eq 5 with a minus sign and X(0) = 1 (both chosen); a theta-method march of eq 5 with pymrm.newton reproduces it after Richardson, with observed orders near 2 and a round-off companion. With the printed sign and X(0) = 1 (chosen) eq 5 has a pole before N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures."
+  - "PRIMARY - Eq 6 (three constants) against the 50 markers of Figure 2, digitised: rms error 0.022 <!-- claim: r5_rms_abs_eq6 --> in conversion, against 0.020 <!-- claim: r5_rms_abs_table --> for the note's separate fits (ten constants); relative 15 % <!-- claim: r5_rms_rel_eq6 --> against 12 % <!-- claim: r5_rms_rel_table -->. One law of eq 6's form refitted to the points gives 0.014 <!-- claim: r5_rms_abs_law -->, separate refits per temperature 0.011 <!-- claim: r5_rms_abs_each -->."
+  - "Eq 6 fixes k(T) X_r(T) = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br -->; the note's Figure 2 table does not (rho = 1.625 <!-- claim: r2_rho --> for the product intervals). Points on eq 6 with 5 % random scatter, refitted per temperature, break the tie too, in 100 <!-- claim: r5_scatter_count_broken --> of 100 trials, so the mismatch is by itself no evidence against eq 6. Over N = 1 to 10 eq 6 stays within 12 % <!-- claim: r3_gapwin_max --> of the table's curves; X_r differs by 35 % <!-- claim: r3_gapinf_T650 --> at 650 C. At 550 and 450 C the gap comes mainly from k (6 % <!-- claim: r3_gapwin_k_T550 --> and 10 % <!-- claim: r3_gapwin_k_T450 --> from k alone)."
+  - "Eq 6 is the integral of eq 5 with a minus sign, which eqs 4 and 5 leave out, and X = 1 at N = 0; a theta-method march of eq 5 with pymrm.newton reproduces it after Richardson, with observed orders near 2 and a round-off companion. Eqs 2 and 3 instead make the conversion proportional to h(T): X(450 C)/X(725 C) = 0.26 <!-- claim: r1_ratio_h --> at every N, where eq 6 gives 0.43 <!-- claim: r1_ratio_eq6_N1 --> at N = 1 and 0.28 <!-- claim: r1_ratio_eq6_N10 --> at N = 10. With the printed sign and X(0) = 1 eq 5 has a pole before N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures."
 
 adds: >
   pymrm contributes newton for each implicit step of eq 5 (one unknown, analytic Jacobian) and observed_orders for the
   step ladder. It adds nothing that scipy lacks: the step is a quadratic with a closed-form root, and the message is
-  algebra on printed numbers plus one scipy linprog.
+  algebra on printed numbers, one scipy linprog and least squares on 50 points.
 
 agreement: >
-  No figure points are compared: they are not printed. The page compares eq 6 with the note's own printed table and
-  reports the measured gaps; it does not claim that eq 6 or the table is wrong, or anything about the data.
+  The 50 points are read from the markers of Figure 2 (error 0.002 in conversion); the note prints no measure of the agreement.
+  The page reports the measured errors of eq 6 and of the note's fits. It does not claim that eq 6 or the table is wrong.
 
 caveats: >
-  R, the minus sign of eq 5, X(0) = 1, the rounding model, the window N = 1 to 10 and the verdict thresholds are the
-  page's choices; the sign and the start are the ones Grasa and Abanades (2006) use in their eq 4 (p. 8850). Eq 6 is not evaluated outside 450 to 725 C.
+  R, the minus sign of eq 5, the rounding model, the window N = 1 to 10, the verdict thresholds, the weights and the scatter test are the
+  page's choices; the sign is the one of eqs 3 and 4 of Grasa and Abanades (2006, p. 8850).
+  One limestone, calcined at 900 C in air; neither set of constants gives the capacity after many cycles. Eq 6 is not evaluated outside 450 to 725 C.

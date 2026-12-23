@@ -12,7 +12,8 @@ import math
 
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.optimize import linprog
+from scipy.optimize import least_squares, linprog
+from scipy.stats import f as f_dist
 
 CONST = dict(
     # eq 6 constants, text p. 12598 (below Fig. 3)
@@ -29,6 +30,8 @@ CONST = dict(
     n_window=10, nstar_threshold=10.0, ratio_threshold=3.0, n_plot=60,
     # CHOSEN: the cycle number of the comparisons, the ladder h = h0 / 2^k, k = 0..5
     n_end=10, h0=0.125, levels=6,
+    # CHOSEN: the scatter test of R5 (relative scatter of the points, number of trials, seed)
+    scatter=0.05, n_trials=100, seed=1,
 )
 T_EVAL = (725, 650, 550, 500, 450)          # degC, the five temperatures of the Figure 2 table
 T_MARCH = (650, 450, 725)                   # degC, the three cases of the march (verdict (a), V2)
@@ -285,6 +288,94 @@ def d3_proportional_gap(T1=450, T2=725, d3_x0=None):
         x0 = x0 if d3_x0 is None else d3_x0
         X.append(xr + 1.0 / (1.0 / (x0 - xr) + K * N)); hs.append(h)
     return float(np.max(np.abs(X[0] / X[1] / (hs[0] / hs[1]) - 1.0)))
+
+
+# -- R5: the measured points of Figure 2 ---------------------------------------------------------------
+
+def points_from_frame(df):
+    """Measured points as ``{T: (N, X)}`` from a frame with the columns T_degC, N, X_KD."""
+    return {int(T): (g["N"].to_numpy(float), g["X_KD"].to_numpy(float)) for T, g in df.groupby("T_degC", sort=False)}
+
+
+def sum_squares(points, model, relative=False):
+    """Sum over the points of (X_model - X)^2, or of (X_model/X - 1)^2; ``model`` maps T to (k, X_r) of eq 1."""
+    return float(sum(np.sum(((e1(N, *model[T]) - X) / (X if relative else 1.0)) ** 2) for T, (N, X) in points.items()))
+
+
+def fit_each(points, relative=False):
+    """Eq 1 fitted to each temperature by itself (two constants per temperature): ``{T: (k, X_r)}``."""
+    out = {}
+    for T, (N, X) in points.items():
+        w = 1.0 / X if relative else np.ones_like(X)
+        res = least_squares(lambda p: (e1(N, *p) - X) * w, (1.0 / X[0] - 1.0, 0.3 * X[-1]), bounds=([1e-6, 0.0], [np.inf, 0.99]),
+                            x_scale=(1.0, 0.01), xtol=1e-12, ftol=1e-12, gtol=1e-12)
+        out[T] = (float(res.x[0]), float(res.x[1]))
+    return out
+
+
+def fit_law(C, points, relative=False):
+    """One law of eq 6's form fitted to all points: the dictionary C with new alpha_k, beta_r and E_h. The fit runs in ln k and
+    ln X_r at the mean 1/T and in E_h/R, which are far less correlated than the three constants."""
+    x = {T: 1.0 / t_kelvin(C, T) for T in points}
+    xm = float(np.mean(list(x.values())))
+    start = fit_each(points, relative)
+
+    def pair(p, T):
+        return math.exp(p[0] + 1e3 * p[2] * (x[T] - xm)), math.exp(p[1] - 1e3 * p[2] * (x[T] - xm))
+
+    def residual(p):
+        r = [(e1(N, *pair(p, T)) - X) / (X if relative else 1.0) for T, (N, X) in points.items()]
+        return np.concatenate(r)
+    p0 = (np.mean([math.log(v[0]) for v in start.values()]), math.log(np.mean([v[1] for v in start.values()])), 3.0)
+    res = least_squares(residual, p0, xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    lk, lx, e = res.x
+    return dict(C, alpha_k=math.exp(lk - 1e3 * e * xm), beta_r=math.exp(lx + 1e3 * e * xm), E_h=1e3 * e * C["R"])
+
+
+def law_pairs(C, temperatures):
+    """(k, X_r) of eq 6 at each temperature."""
+    return {T: (k6(C, T), xr6(C, T)) for T in temperatures}
+
+
+def f_test(ss_law, ss_each, n_law, n_each, n_points):
+    """F and its p value for the extra constants of the separate fits (independent, equally weighted errors assumed)."""
+    d1, d2 = n_each - n_law, n_points - n_each
+    F = (ss_law - ss_each) / d1 / (ss_each / d2)
+    return float(F), float(f_dist.sf(F, d1, d2))
+
+
+def scatter_trials(C, table, scatter=None):
+    """Points exactly on eq 6 (N = 1 to 10, the temperatures of ``table``) with random relative scatter, refitted per temperature
+    (relative weights) and rounded to the digits of ``table``. Returns rho and lambda* of every trial's table."""
+    sc = C["scatter"] if scatter is None else scatter
+    rng = np.random.default_rng(C["seed"])
+    N = np.arange(1, C["n_window"] + 1, dtype=float)
+    rho, lam = [], []
+    for _ in range(C["n_trials"]):
+        pts = {T: (N, e6(C, T, N) * (1.0 + sc * rng.standard_normal(N.size))) for T in table}
+        tab = {}
+        for T, (k, xr) in fit_each(pts, relative=True).items():
+            nk, nx = len(table[T]["k_str"].split(".")[1]), len(table[T]["xr_str"].split(".")[1])
+            ks, xs = f"{k:.{nk}f}", f"{max(xr, 10.0 ** -nx):.{nx}f}"        # at least one unit of the last digit
+            tab[T] = dict(k=float(ks), xr=float(xs), dk=half_unit(ks), dxr=half_unit(xs), k_str=ks, xr_str=xs)
+        rho.append(rho_product(tab))
+        lam.append(lambda_lp(C, tab)[0])
+    return np.array(rho), np.array(lam)
+
+
+def coarse_k_table(table, step=0.05):
+    """The table with a k that is a multiple of ``step`` taken as rounded to that step (four of the note's five k are)."""
+    out = {}
+    for T, r in table.items():
+        coarse = abs(r["k"] / step - round(r["k"] / step)) < 1e-9
+        out[T] = dict(r, dk=0.5 * step if coarse else r["dk"])
+    return out
+
+
+def temperature_ratios(C, T1=450, T2=725):
+    """X(T1)/X(T2): h(T1)/h(T2) of eq 3, the ratio that eqs 2 and 3 give at every N, and eq 6's at N = 1 and 10."""
+    h = math.exp(-C["E_h"] / C["R"] * (1.0 / t_kelvin(C, T1) - 1.0 / t_kelvin(C, T2)))
+    return dict(h=h, n1=float(e6(C, T1, 1) / e6(C, T2, 1)), n10=float(e6(C, T1, 10) / e6(C, T2, 10)))
 
 
 # -- the check rows -----------------------------------------------------------------------------------
