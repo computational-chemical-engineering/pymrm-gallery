@@ -2,7 +2,7 @@
   "page": "G1.1",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -359,17 +359,22 @@
     },
     "two_phase_recipe_rel_error_4ft": {
       "kind": "value",
-      "value": 0.00332304768865938,
+      "value": 0.0033230477100269938,
+      "rtol": 0.001
+    },
+    "drop_4ft_psi": {
+      "kind": "value",
+      "value": 40.160400597665515,
       "rtol": 0.001
     },
     "two_phase_recipe_1pct_length_ft": {
       "kind": "value",
-      "value": 5.6012234970524135,
+      "value": 5.601223221373785,
       "rtol": 0.001
     },
     "sectioning_observed_order": {
       "kind": "bound",
-      "value": 1.9999080331373575,
+      "value": 1.9998814382753758,
       "min": 1.95,
       "max": 2.05,
       "basis": "theory",
@@ -377,7 +382,7 @@
     },
     "sectioning_finest_err_over_noise": {
       "kind": "bound",
-      "value": 33457363.885824483,
+      "value": 33458186.260179408,
       "min": 1000.0,
       "basis": "theory",
       "note": "error at 64 sections over the fixed-point tolerance 1e-14"
@@ -389,7 +394,7 @@
     },
     "fv_observed_order": {
       "kind": "bound",
-      "value": 1.0002798057404927,
+      "value": 1.000279805715092,
       "min": 0.95,
       "max": 1.05,
       "basis": "theory",
@@ -397,34 +402,34 @@
     },
     "fv_rel_error_at_n_fine": {
       "kind": "value",
-      "value": 3.783463416651145e-05,
+      "value": 3.783463416717758e-05,
       "rtol": 0.001
     },
     "fv_finest_err_over_noise": {
       "kind": "bound",
-      "value": 24415884.14036838,
+      "value": 24415884.14079824,
       "min": 1000.0,
       "basis": "theory",
       "note": "error at 1600 cells over the newton tol 1e-10 psi on pressures near 100 psia"
     },
     "fv_extrapolated_vs_quadrature_rel": {
       "kind": "value",
-      "value": 1.4677217663461306e-08,
+      "value": 1.4677216331193677e-08,
       "rtol": 0.001
     },
     "fv_extrap_orders_below_recipe": {
       "kind": "value",
-      "value": 5.35489283895523,
+      "value": 5.354892881169201,
       "rtol": 0.001
     },
     "fv_extrap_orders_below_nfine": {
       "kind": "value",
-      "value": 3.411245804134743,
+      "value": 3.411245843563792,
       "rtol": 0.001
     },
     "fv_richardson_remainder_order": {
       "kind": "bound",
-      "value": 2.0004965797319083,
+      "value": 2.000496186776584,
       "min": 1.9,
       "max": 2.1,
       "basis": "theory",
@@ -432,15 +437,22 @@
     },
     "fv_richardson_remainder_finest_over_noise": {
       "kind": "bound",
-      "value": 2367.147887430119,
+      "value": 2367.1483173154375,
       "min": 1000.0,
       "basis": "theory",
       "note": "remainder of the (1600, 3200) pair over the newton tol 1e-10 psi on pressures near 100 psia"
     },
     "fv_error_signed_n_fine": {
       "kind": "value",
-      "value": -3.783463416651145e-05,
+      "value": -3.783463416717758e-05,
       "rtol": 0.001
+    },
+    "fv_three_grid_vs_quadrature_rel": {
+      "kind": "bound",
+      "value": 1.3341328042315581e-11,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "three-grid extrapolation of a first-order scheme: O(h^3)"
     },
     "gas_friction_over_static_head_at_inlet": {
       "kind": "value",
@@ -454,7 +466,7 @@
     },
     "zg_lastcell_balance_gap_nfine": {
       "kind": "value",
-      "value": 7.661324687267562e-05,
+      "value": 7.661324687161395e-05,
       "rtol": 0.001
     },
     "zg_first_cell_face_over_centre_distance": {
@@ -466,7 +478,7 @@
     },
     "zg_lastcell_error_signed_nfine": {
       "kind": "value",
-      "value": 9.848802592360428e-06,
+      "value": 9.848802591694295e-06,
       "rtol": 0.001
     },
     "fv_outflow_vs_hand_march_rel": {
@@ -533,45 +545,147 @@
     },
     "outflow_over_zg_face_error_ratio": {
       "kind": "value",
-      "value": 1.0002085813378143,
+      "value": 1.0002085813378105,
       "rtol": 0.001
     },
     "cbv_over_upwind_face_outlet_error_ratio": {
       "kind": "value",
-      "value": 3.840745497624236,
+      "value": 3.840745497951645,
       "rtol": 0.001
     },
     "zg_lastcell_extrapolated_vs_quadrature_rel": {
       "kind": "value",
-      "value": 7.463497597726132e-10,
+      "value": 7.463510920402427e-10,
       "rtol": 0.001
     },
     "zg_face_extrapolated_vs_quadrature_rel": {
       "kind": "value",
-      "value": 1.1085012907585678e-09,
+      "value": 1.1085026230261974e-09,
       "rtol": 0.001
     },
     "two_phase_recipe_1pct_length_max_ft": {
       "kind": "value",
-      "value": 466.9536630975849,
+      "value": 466.95370781688905,
       "rtol": 0.001
     },
     "two_phase_recipe_1pct_length_min_ft": {
       "kind": "value",
-      "value": 5.6012234970524135,
+      "value": 5.601223221373785,
       "rtol": 0.001
     },
     "two_phase_recipe_1pct_runs_inside_experimental_column": {
       "kind": "exact",
       "value": 1,
-      "margin": 0.19982521470679807,
+      "margin": 0.19982525408945925,
       "min_margin": 0.02
     },
-    "two_phase_recipe_1pct_runs_inside_commercial_reactor": {
+    "one_section_1pct_own_pressure_run23_ft": {
+      "kind": "value",
+      "value": 5.972461758714406,
+      "rtol": 0.001
+    },
+    "one_section_1pct_own_pressure_run28_ft": {
+      "kind": "value",
+      "value": 3.389357348112228,
+      "rtol": 0.001
+    },
+    "one_section_1pct_own_pressure_run57_ft": {
+      "kind": "value",
+      "value": 5.028979817856119,
+      "rtol": 0.001
+    },
+    "one_section_1pct_own_pressure_run63_ft": {
+      "kind": "value",
+      "value": 3.0834986716877206,
+      "rtol": 0.001
+    },
+    "one_section_1pct_own_pressure_run86_ft": {
+      "kind": "value",
+      "value": 24.37811020692797,
+      "rtol": 0.001
+    },
+    "one_section_1pct_own_pressure_run90_ft": {
+      "kind": "value",
+      "value": 5.105867344612392,
+      "rtol": 0.001
+    },
+    "one_section_1pct_own_pressure_runs_inside_column": {
       "kind": "exact",
-      "value": 4,
-      "margin": 0.0889468478513697,
+      "value": 5,
+      "margin": 0.14679117732651342,
       "min_margin": 0.02
+    },
+    "drop_4ft_scatter_high_psi": {
+      "kind": "value",
+      "value": 46.097658559203914,
+      "rtol": 0.001
+    },
+    "drop_4ft_scatter_low_psi": {
+      "kind": "value",
+      "value": 35.07513575144766,
+      "rtol": 0.001
+    },
+    "one_section_1pct_length_scatter_short_ft": {
+      "kind": "value",
+      "value": 4.950164679442415,
+      "rtol": 0.001
+    },
+    "one_section_1pct_length_scatter_long_ft": {
+      "kind": "value",
+      "value": 6.339049552823903,
+      "rtol": 0.001
+    },
+    "one_section_error_7ft_pct": {
+      "kind": "value",
+      "value": 2.750188987813331,
+      "rtol": 0.001
+    },
+    "two_section_error_7ft_pct": {
+      "kind": "value",
+      "value": 0.964557100747277,
+      "rtol": 0.001
+    },
+    "one_section_1pct_length_fig7_run63_ft": {
+      "kind": "value",
+      "value": 5.6057166894639225,
+      "rtol": 0.001
+    },
+    "one_section_1pct_length_fig7_run86_ft": {
+      "kind": "value",
+      "value": 450.94742608624915,
+      "rtol": 0.001
+    },
+    "eq23_drawn_curve_log_at_chi1": {
+      "kind": "value",
+      "value": -0.745,
+      "rtol": 0.001
+    },
+    "eq23_drawn_minus_typeset_rms_decade": {
+      "kind": "value",
+      "value": 0.035265658460698936,
+      "rtol": 0.001
+    },
+    "eq23_drawn_minus_fig7_rms_decade": {
+      "kind": "value",
+      "value": 0.01112055154507484,
+      "rtol": 0.001
+    },
+    "eq23_drawn_minus_fig7_at_chi01_decade": {
+      "kind": "value",
+      "value": 0.05833333333333338,
+      "rtol": 0.001
+    },
+    "sphere_alpha_figure2_vs_text_pct": {
+      "kind": "value",
+      "value": 0.2538071065989911,
+      "rtol": 0.001
+    },
+    "one_section_1pct_lengths_fv_vs_quadrature_rel": {
+      "kind": "bound",
+      "value": 3.37904436453762e-06,
+      "max": 1e-05,
+      "basis": "theory",
+      "note": "the 1 % lengths by pymrm (O(h^3) reference) and by quadrature"
     }
   },
   "quoted": {
@@ -706,7 +820,9 @@
     ],
     "two_phase_recipe_1pct_length_ft": [
       "5.6012",
-      "5.6012"
+      "5.60",
+      "5.6012",
+      "5.60"
     ],
     "two_phase_recipe_1pct_length_min_ft": [
       "5.6012",
@@ -720,16 +836,99 @@
       "1",
       "1"
     ],
-    "two_phase_recipe_1pct_runs_inside_commercial_reactor": [
-      "4",
-      "4"
-    ],
     "choking_length_ft": [
       "8.0627"
     ],
     "sectioning_observed_order": [
       "1.9999",
       "1.9999"
+    ],
+    "one_section_1pct_own_pressure_run63_ft": [
+      "3.1",
+      "3.1"
+    ],
+    "one_section_1pct_own_pressure_run28_ft": [
+      "3.4",
+      "3.4"
+    ],
+    "one_section_1pct_own_pressure_run57_ft": [
+      "5.0",
+      "5.0"
+    ],
+    "one_section_1pct_own_pressure_run90_ft": [
+      "5.1",
+      "5.1"
+    ],
+    "one_section_1pct_own_pressure_run23_ft": [
+      "6.0",
+      "6.0"
+    ],
+    "one_section_1pct_own_pressure_run86_ft": [
+      "24",
+      "24"
+    ],
+    "one_section_1pct_own_pressure_runs_inside_column": [
+      "5",
+      "5"
+    ],
+    "one_section_1pct_length_scatter_short_ft": [
+      "4.95",
+      "4.95"
+    ],
+    "one_section_1pct_length_scatter_long_ft": [
+      "6.34",
+      "6.34"
+    ],
+    "drop_4ft_scatter_low_psi": [
+      "35.1",
+      "35.1"
+    ],
+    "drop_4ft_scatter_high_psi": [
+      "46.1",
+      "46.1"
+    ],
+    "drop_4ft_psi": [
+      "40.2",
+      "40.2"
+    ],
+    "one_section_error_7ft_pct": [
+      "2.75",
+      "2.75"
+    ],
+    "two_section_error_7ft_pct": [
+      "0.96",
+      "0.96"
+    ],
+    "one_section_1pct_length_fig7_run63_ft": [
+      "5.606",
+      "5.606"
+    ],
+    "one_section_1pct_length_fig7_run86_ft": [
+      "451",
+      "451"
+    ],
+    "one_section_1pct_lengths_fv_vs_quadrature_rel": [
+      "below 1e-5",
+      "below 1e-5"
+    ],
+    "eq23_drawn_curve_log_at_chi1": [
+      "-0.745",
+      "-0.745"
+    ],
+    "eq23_drawn_minus_fig7_rms_decade": [
+      "0.011",
+      "0.011"
+    ],
+    "eq23_drawn_minus_typeset_rms_decade": [
+      "0.035",
+      "0.035"
+    ],
+    "eq23_drawn_minus_fig7_at_chi01_decade": [
+      "0.058",
+      "0.058"
+    ],
+    "sphere_alpha_figure2_vs_text_pct": [
+      "0.25"
     ],
     "cbv_over_upwind_face_outlet_error_ratio": [
       "3.84",
@@ -984,6 +1183,21 @@
       "the two-phase correlation switched off: delta_lg = delta_l + delta_g",
       "the section evaluated at its inlet pressure, not the mean of its terminals",
       "the geometric mean of the terminals instead of the arithmetic one",
+      "the grid pair 1200 and 1600 cells read as a doubling",
+      "the demonstration column built on the mildest two-phase row (run 86)"
+    ],
+    "drop_4ft_psi": [
+      "alpha transcribed as Ergun's 150 (the paper prints 266)",
+      "beta transcribed as 1.75 (the paper prints 2.33)",
+      "specific surface at 147.5, the bottom of what '148' rounds from",
+      "specific surface at 148.5, the top of the same interval",
+      "D_p taken as the nominal 3/8 in. instead of Eq. (19)'s 6(1-eps)/S",
+      "Table 2's air density read as at 80 F instead of at 32 F",
+      "Eq. (22) read with natural logs instead of log10",
+      "Eq. (23)'s linear coefficient read as 0.252, a transposition of 0.525",
+      "chi defined as sqrt(delta_g/delta_l), the reciprocal of the printed one",
+      "the gravity term of Eq. (5) dropped from the column",
+      "the two-phase correlation switched off: delta_lg = delta_l + delta_g",
       "the demonstration column built on the mildest two-phase row (run 86)"
     ],
     "two_phase_recipe_1pct_length_ft": [
@@ -1003,7 +1217,9 @@
       "the demonstration column built on the mildest two-phase row (run 86)"
     ],
     "sectioning_observed_order": [
-      "the section evaluated at its inlet pressure, not the mean of its terminals"
+      "the section evaluated at its inlet pressure, not the mean of its terminals",
+      "the grid pair 1200 and 1600 cells read as a doubling",
+      "the column solved on 50 and 100 cells instead of 800 and 1600"
     ],
     "sectioning_finest_err_over_noise": [
       "the recipe's fixed point stopped at 1e-6",
@@ -1125,6 +1341,10 @@
       "zero-gradient outlet, read from the last cell (pitfall P8)",
       "the demonstration column built on the mildest two-phase row (run 86)"
     ],
+    "fv_three_grid_vs_quadrature_rel": [
+      "the grid pair 1200 and 1600 cells read as a doubling",
+      "the column solved on 50 and 100 cells instead of 800 and 1600"
+    ],
     "gas_friction_over_static_head_at_inlet": [
       "alpha transcribed as Ergun's 150 (the paper prints 266)",
       "beta transcribed as 1.75 (the paper prints 2.33)",
@@ -1242,10 +1462,6 @@
       "the section evaluated at its inlet pressure, not the mean of its terminals"
     ],
     "two_phase_recipe_1pct_runs_inside_experimental_column": [
-      "porosity taken as the 3/8-in. sphere value 0.362",
-      "the section evaluated at its inlet pressure, not the mean of its terminals"
-    ],
-    "two_phase_recipe_1pct_runs_inside_commercial_reactor": [
       "porosity taken as the 3/8-in. sphere value 0.362",
       "the section evaluated at its inlet pressure, not the mean of its terminals"
     ],
@@ -1379,6 +1595,76 @@
     ],
     "eq23_fig7_constant_worth_pct": [
       "Eq. (23) taken with the constant term Figure 7 prints, -0.744"
+    ],
+    "eq23_drawn_curve_log_at_chi1": [
+      "the drawn curve of Figure 5 read as -0.845 at chi = 1 (read -0.745)"
+    ],
+    "eq23_drawn_minus_typeset_rms_decade": [
+      "Eq. (23)'s linear coefficient read as 0.252, a transposition of 0.525",
+      "Eq. (23) taken with the constant term Figure 7 prints, -0.744",
+      "the drawn curve of Figure 5 read as -0.845 at chi = 1 (read -0.745)"
+    ],
+    "eq23_drawn_minus_fig7_rms_decade": [
+      "Eq. (23)'s linear coefficient read as 0.252, a transposition of 0.525",
+      "the drawn curve of Figure 5 read as -0.845 at chi = 1 (read -0.745)"
+    ],
+    "eq23_drawn_minus_fig7_at_chi01_decade": [
+      "Eq. (23)'s linear coefficient read as 0.252, a transposition of 0.525",
+      "the drawn curve of Figure 3 read as -1.225 at chi = 0.1 (read -1.325)"
+    ],
+    "sphere_alpha_figure2_vs_text_pct": [
+      "the sphere constant inside Figure 2 read as 118.8 (printed 118.5)"
+    ],
+    "one_section_1pct_own_pressure_run23_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_own_pressure_run28_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_own_pressure_run57_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_own_pressure_run63_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_own_pressure_run86_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals",
+      "Table 3 average pressure of run 86 read as 8.22 (printed 2.82)"
+    ],
+    "one_section_1pct_own_pressure_run90_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_own_pressure_runs_inside_column": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "drop_4ft_scatter_high_psi": [
+      "the correlation's scatter taken as 16 %, that of the liquid saturation"
+    ],
+    "drop_4ft_scatter_low_psi": [
+      "the correlation's scatter taken as 16 %, that of the liquid saturation"
+    ],
+    "one_section_1pct_length_scatter_short_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals",
+      "the correlation's scatter taken as 16 %, that of the liquid saturation"
+    ],
+    "one_section_1pct_length_scatter_long_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals",
+      "the correlation's scatter taken as 16 %, that of the liquid saturation"
+    ],
+    "one_section_error_7ft_pct": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "two_section_error_7ft_pct": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_length_fig7_run63_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_length_fig7_run86_ft": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_1pct_lengths_fv_vs_quadrature_rel": [
+      "the reference grids 200, 400 and 600 cells read as doublings (run 63)"
     ],
     "t4_chi_selfcheck_max_pct": [
       "Table 4 chi of run 23 read as 3.502 (printed 3.205)"

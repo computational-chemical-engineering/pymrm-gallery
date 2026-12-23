@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Larkins: the authors' own worked example redone, and the average-pressure shortcut under it priced"
-# description: "Larkins, White and Jeffrey print Table 3 measured and Table 4 calculated for the same eight runs, so their whole chain can be redone cell by cell: seven rows close, run 5 does not, an unprinted air viscosity is recovered from the two tables, and the arithmetic-mean pressure rule of their design procedure is shown exact for one phase and priced for two."
+# description: "Larkins, White and Jeffrey print Table 3 measured and Table 4 calculated for the same eight runs, so their whole chain can be redone cell by cell: seven rows close, run 5 does not, an unprinted air viscosity is recovered from the two tables, and the arithmetic-mean pressure rule of their design procedure is shown exact for one phase and priced for two with pymrm: 1 % at 5.60 ft from 90 psig, sooner from a lower pressure, against a 13 % scatter of the correlation."
 # categories: [sec:G, struct:S3, tier:T0, data:tier2, phase:gas-liquid-solid]
 # date: 2026-08-14
 # ---
@@ -26,11 +26,17 @@
 #
 # **Catalog ID:** `G1.1` · **Structures:** `S3` (1-D steady BVP) · **Tier:** T0
 #
-# Larkins, White and Jeffrey print Table 3 (measured) and Table 4 (their own
-# calculation) for the same eight runs. This page redoes the chain cell by cell,
-# recovers a constant the paper never prints, and solves the column with pymrm to
-# price the shortcut the paper's design procedure rests on: evaluating densities
-# at the arithmetic mean of a section's terminal pressures.
+# **To predict the pressure drop of a packed bed with gas and liquid flowing down
+# together, Larkins, White and Jeffrey (1961) take the densities of a whole section
+# at the mean of its two end pressures; solving the same column with pymrm shows what
+# that shortcut costs.** It is exact for one phase in horizontal flow, and for air and
+# water on 3/8-in. Raschig rings from 90 psig one section is 0.332 % wrong in the
+# pressure drop over 4 ft and 1 % wrong at 5.60 ft. The 1 % length shrinks with the
+# inlet pressure: with each of the paper's six two-phase runs started at its own
+# average pressure it lies between 3.1 and 24 ft. All of this is small beside the
+# correlation itself, whose printed standard deviation is 13 % in the friction loss
+# of nonfoaming systems. The authors' own worked example (Table 3 to Table 4) is
+# redone cell by cell and closes on seven of its eight runs, not on run 5.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -68,8 +74,9 @@ from scipy.optimize import brentq
 from pymrm import compute_boundary_values
 from gallery_utils import Claims, cite_data, load_data, load_meta
 from model import (CP_LB_FT_MIN, SEC_PER_MIN2, Column, ColumnFV, Larkins,
-                   backward_euler_march, choking_length, quad_outlet, recipe_error,
-                   recipe_outlet, recover_mu_air, threshold_length)
+                   backward_euler_march, choking_length, fv_richardson_outlet,
+                   quad_outlet, recipe_error, recipe_outlet, recover_mu_air,
+                   threshold_length)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 pd.set_option("display.width", 200)
@@ -106,17 +113,20 @@ claims = Claims(PAGE.split("-")[0])
 # 3. **Test Eqs. (22) and (23) against Table 4, and say plainly that this is a
 #    goodness of fit, not a test**, with a null baseline printed beside every
 #    agreement number.
-# 4. **Solve a column with pymrm** and price the shortcut the paper's own design
+# 4. **Solve the column with pymrm and price the shortcut** the paper's own design
 #    procedure rests on: that densities may be evaluated at the arithmetic mean
-#    of the terminal pressures of a section.
+#    of the terminal pressures of a section. The pymrm outlet pressure is the
+#    reference of every recipe error; an adaptive quadrature of the same equation
+#    checks it, and the price is set beside the scatter of the correlation.
 #
 # ### What is out of scope, and why
 #
 # The paper carries nine figures. Figures 2-9 are correlation plots whose curves
 # are the printed equations, and the individual data points that fall around them
 # are **not tabulated anywhere**. A worked example with printed intermediates
-# ranks above a digitised figure, and it exists here, so nothing on this page is
-# traced off a curve. The page can therefore say nothing about the 600+ points
+# ranks above a digitised figure, and it exists here, so no data point is read off
+# a figure. The one use of the figures is nine readings of the drawn Eq. (23) curve,
+# to compare it with the two constants printed for it. The page can therefore say nothing about the 600+ points
 # behind Figure 7, about the foaming deviations of Figure 8, or about the
 # comparison with Lockhart-Martinelli in Figure 9 beyond what the prose states in
 # words.
@@ -199,8 +209,8 @@ claims = Claims(PAGE.split("-")[0])
 # The typeset equation gives $-0.774$; the annotation inside Figure 7, on the
 # facing column of the same page, gives $-0.744$, with $0.525$, $0.109$ and the
 # whole of Eq. (22) identical in both places. Both readings were taken on 300 ppi
-# crops enlarged to digit scale. The page carries both, measures both, and
-# reports the discrepancy rather than choosing.
+# crops enlarged to digit scale. The page carries both and measures both. The
+# column uses the typeset $-0.774$; the drawn curves favour $-0.744$ (Results).
 #
 # The paper is explicit about the difference in their status: "Equation (22)
 # exhibits all properties of the friction loss correlation and may be
@@ -276,8 +286,8 @@ claims = Claims(PAGE.split("-")[0])
 # %% [markdown]
 # ## The data
 #
-# Three CSVs, all transcribed from 300 ppi crops of the scan, cell by cell, at
-# digit scale. Nothing is digitised from a figure anywhere on this page.
+# Three CSVs transcribed from 300 ppi crops of the scan, cell by cell, at digit
+# scale, and one of figure readings. No data point is digitised.
 #
 # - `larkins1961-table3-measured.csv`: Table 3, book p. 234, "SAMPLE PROCESSED
 #   DATA FOR WATER ON 3/8-IN. RASCHIG RINGS IN 4-IN. PIPE". Eight runs. The
@@ -289,6 +299,9 @@ claims = Claims(PAGE.split("-")[0])
 #   arithmetic** on the identically numbered Table 3 row.
 # - `larkins1961-printed-constants.csv`: every constant used here, with its book
 #   page and the printed string.
+# - `larkins1961-figure-readings.csv`: the drawn liquid-saturation curve of Figures
+#   3, 5 and 7 read at $\chi$ = 0.1, 1 and 10, to about 0.01 decade, and the sphere
+#   constant printed inside Figure 2.
 #
 # **These rows are inside the correlations' own fit.** The paper calls Table 3
 # "a sample of the processed data" (book p. 234) and says Figure 7 "summarizes
@@ -307,6 +320,7 @@ T3 = load_data("larkins1961-table3-measured.csv", page=PAGE)
 T4 = load_data("larkins1961-table4-calculated.csv", page=PAGE)
 K = load_data("larkins1961-printed-constants.csv", page=PAGE)
 KV = dict(zip(K.quantity, K.value.astype(float)))
+FIG = load_data("larkins1961-figure-readings.csv", page=PAGE)
 print(cite_data(load_meta("larkins1961-table3-measured.csv", page=PAGE)))
 print(f"Table 3: {len(T3)} runs, liquid rate "
       f"{T3.liquid_rate_lb_sqft_min.min():.0f}-{T3.liquid_rate_lb_sqft_min.max():.0f}"
@@ -374,18 +388,27 @@ class Cfg:
     m: Larkins
     t3: pd.DataFrame
     t4: pd.DataFrame
+    fig: pd.DataFrame               # the figure readings
     manometer: bool = True          # book p. 236: one foot of liquid off Table 3's drop
     rho_m_mode: str = "eq21"        # "eq21" | "liquid"
     mean_rule: str = "arithmetic"   # "arithmetic" | "geometric" | "inlet"
     rootfind: bool = True           # extrema and thresholds root-found, not sampled
     root_xtol: float = 1e-13
     n_fv: tuple = (800, 1600)
+    ref_grids: tuple = (200, 400, 800)  # read as doublings
+    check_runs: tuple | None = None     # rows of the quadrature check, all by default
+    scatter_pct: float = KV["friction_loss_standard_deviation_pct"]
     outlet: str = "outflow"         # "outflow" | "zero_gradient"
     read: str = "face"              # "face" (compute_boundary_values) | "cell"
     newton_tol: float = 1e-10
     recipe_tol: float = 1e-14
     primitive_cp: float | None = None   # the ft-lb-s route with its own centipoise
     demo_run: int = 63
+
+    def reference(self, col, p_in, length):
+        """The pymrm outlet pressure every recipe error is measured against."""
+        return fv_richardson_outlet(col, p_in, length, grids=self.ref_grids,
+                                    outlet=self.outlet, read=self.read, tol=self.newton_tol)
 
 
 MODEL_FIELDS = set(Larkins.__dataclass_fields__)
@@ -399,13 +422,13 @@ def make(**changes):
     """
     mk = {k: v for k, v in changes.items() if k in MODEL_FIELDS}
     ak = {k: v for k, v in changes.items() if k not in MODEL_FIELDS}
-    t3, t4 = ak.pop("t3", T3), ak.pop("t4", T4)
+    t3, t4, fig = ak.pop("t3", T3), ak.pop("t4", T4), ak.pop("fig", FIG)
     m = Larkins.from_constants(KV, **mk)
     mg = t3.air_rate_lb_sqft_min.values > 0
     s, i, _, _ = recover_mu_air(m, t3.air_rate_lb_sqft_min.values[mg],
                                 t3.column_temperature_F.values[mg],
                                 t4.reynolds_air.values[mg])
-    return Cfg(m=replace(m, mu_air_line=(s, i)), t3=t3, t4=t4, **ak)
+    return Cfg(m=replace(m, mu_air_line=(s, i)), t3=t3, t4=t4, fig=fig, **ak)
 
 
 BASE = make()
@@ -899,8 +922,49 @@ print(tab.to_string(index=False) + "\n"
 # 117.9 %. Figure 7's constant term is worth 7.15 % in $R_l$ everywhere; on these
 # six rows it is better in r.m.s. (18.33 % against 19.55 %) and worse on the
 # "within 20 %" count (three rows against two), and six rows cannot separate a
-# 7.15 % shift against a standard deviation the paper puts at 16 %. The page
-# adopts neither reading.
+# 7.15 % shift against a standard deviation the paper puts at 16 %. The column
+# below uses the typeset -0.774; the drawn curves, read next, favour -0.744.
+
+# %%
+def block_curves(cfg):
+    """The drawn Eq. (23) curves of Figures 3, 5 and 7 against its two printed constants."""
+    f = cfg.fig[cfg.fig.quantity == "log10_liquid_saturation"]
+    t, y = np.log10(f.chi.values.astype(float)), f.value.values.astype(float)
+    c0, c1, c2 = cfg.m.eq23_c
+    slope_part = c1 * t + c2 * t * t
+    up = t >= 0.0
+    rms = lambda x: float(np.sqrt(np.mean(x**2)))
+    sph = float(cfg.fig.value[cfg.fig.quantity == "sphere_alpha"].iloc[0])
+    return {
+        "eq23_drawn_curve_log_at_chi1": float(np.mean(y[t == 0.0])),
+        "eq23_drawn_minus_typeset_rms_decade": rms((y - c0 - slope_part)[up]),
+        "eq23_drawn_minus_fig7_rms_decade":
+            rms((y - KV["eq23_c0_figure7"] - slope_part)[up]),
+        "eq23_drawn_minus_fig7_at_chi01_decade":
+            float(np.mean((y - KV["eq23_c0_figure7"] - slope_part)[t < 0.0])),
+        "sphere_alpha_figure2_vs_text_pct": 100.0 * (sph / KV["sphere_alpha"] - 1.0),
+    }
+
+
+CUR = block_curves(BASE)
+print("the drawn EQUATION (23), log10 R_l read at three chi:\n"
+      + FIG[FIG.quantity == "log10_liquid_saturation"].pivot(
+          index="chi", columns="figure", values="value").to_string() + "\n"
+      f"mean at chi = 1: {CUR['eq23_drawn_curve_log_at_chi1']:.3f}; r.m.s. distance over"
+      f" chi = 1 and 10: {CUR['eq23_drawn_minus_fig7_rms_decade']:.3f} decade from Eq. (23) with"
+      f" {KV['eq23_c0_figure7']}, {CUR['eq23_drawn_minus_typeset_rms_decade']:.3f} with"
+      f" {KV['eq23_c0']}\nat chi = 0.1 the drawn curve lies"
+      f" {CUR['eq23_drawn_minus_fig7_at_chi01_decade']:.3f} decade above the"
+      f" {KV['eq23_c0_figure7']} form\nsphere constant, Figure 2 against the text:"
+      f" {CUR['sphere_alpha_figure2_vs_text_pct']:+.2f} %")
+
+# %% [markdown]
+# The paper says that the curves of Figures 3, 5, 6 and 7 were constructed from
+# Eqs. (22) and (23). At $\chi$ = 1 the three drawn liquid-saturation curves pass
+# through $\log_{10} R_l$ = -0.745 in the mean. Over $\chi$ = 1 and 10 they lie
+# 0.011 decade (r.m.s.) from Eq. (23) with -0.744, which is the reading error, and
+# 0.035 decade from it with -0.774. At $\chi$ = 0.1 the drawn curve lies above both
+# forms, 0.058 decade above the one with -0.744.
 
 # %% [markdown]
 # ### What the two correlations look like, root-found
@@ -1024,32 +1088,43 @@ print(f"Eq. (22): maximum {S['eq22_max_parameter']:.6f} at chi = {S['eq22_argmax
 # **Add the second phase and it stops being small.** $\delta_{lg}$ is
 # $f_{22}(\chi)\,(\delta_l + \delta_g)$ with $\chi = \sqrt{\delta_l P/K_g}$, and
 # $\rho_m$ carries $R_l$ from Eq. (23): neither is $\propto 1/P$, so the algebra
-# above has nothing to work with. The page solves
+# above has nothing to work with. All of the error comes from the gas density
+# changing with pressure: at a constant gas density the right-hand side below is a
+# constant, and one section is exact at any length. The page solves
 #
 # $$\frac{\mathrm{d}P}{\mathrm{d}z} = \frac{\rho_m(P)}{144} - \delta_{lg}(P)$$
 #
 # for the bed **three independent ways**: the paper's own sectional march,
 # pymrm finite volumes, and $z(P)$ by adaptive quadrature inverted by `brentq`.
-# It then root-finds the bed length at which the one-section recipe is 1 % wrong
-# (`threshold_length`). The error vanishes as the bed shortens (the recipe is
+# The recipe is measured against the pymrm column, extrapolated from three grids
+# (200, 400 and 800 cells, `fv_richardson_outlet`; 400, 800 and 1600 at 4 ft); the quadrature checks that
+# reference, and it carries the one-phase identity, which is tested at round-off.
+# The page then root-finds the bed length at which the one-section recipe is 1 %
+# wrong (`threshold_length`). The error vanishes as the bed shortens (the recipe is
 # second order), so the bracket starts at a short bed and is widened, through
-# converged evaluations only and never to the choking length, until the error
+# converged evaluations only and never to the length where the pressure runs out,
+# until the error
 # exceeds 1 %; the error is checked to rise monotonically on twelve points of
 # that bracket (checked on twelve points) before `brentq` takes the root.
 #
 # The demonstration column uses run 63's own rates, temperature and liquid
 # viscosity, with the inlet at the **90 lb/sq.in. gauge the paper prints as its
 # equipment limit** (book p. 234). It is a *design calculation in the paper's own
-# sense*, not a reproduction of a measurement: no run in Table 3 is a seven-foot
-# bed.
+# sense*, not a reproduction of a measurement: Table 3 gives the gradient over the
+# middle section of the 7-ft column, not the pressure along it.
 #
-# **Run 63 is the extreme row, and the page says so rather than generalising from
-# it.** It carries the largest friction loss of the eight (the largest printed
-# $\delta_{lg}$ in Table 4), which is precisely the condition step 1 names ("if
-# the bed is of great length **or the friction loss is large**"). The 1 % length
-# is therefore a **worst case**, and the page prints the same root-find over
-# *every* two-phase row of Table 3. `Cfg.demo_run` selects the row and a break
-# row moves it.
+# **Run 63 carries the largest friction loss of the eight** (the largest printed
+# $\delta_{lg}$ in Table 4), which is the condition step 1 names ("if the bed is of
+# great length **or the friction loss is large**"). `Cfg.demo_run` selects the row
+# and a break row moves it.
+#
+# **The length depends on the inlet pressure as much as on the run.** 90 psig is
+# the highest pressure the equipment allows and most runs were far below it. The
+# main table therefore starts each two-phase run at its own average pressure in
+# Table 3 (the inlet itself is not printed and was higher), and the same rows from
+# 90 psig stand beside it as the upper extreme. At 90 psig the 1 % length of run 63
+# is the shortest of the six. It is **not a lower bound**: the length falls with the
+# inlet pressure.
 
 # %%
 PIN = KV["equipment_pressure_limit"] + BASE.m.p_atm
@@ -1078,6 +1153,19 @@ def fv_outlet(cfg, col, p_in, L, n, outlet=None, read=None):
     return fv.outlet_value(P, read or cfg.read)
 
 
+LENGTHS = {}    # one root per operating point and setting, so no block repeats a solve
+
+
+def one_pct_length(cfg, col, p_in):
+    """Bed length at which one section is 1 % wrong, against the pymrm column."""
+    key = (col.m, col.Gl, col.Gg, col.TF, col.mu_l, p_in, cfg.mean_rule, cfg.ref_grids,
+           cfg.outlet, cfg.read, cfg.newton_tol)
+    if key not in LENGTHS:
+        LENGTHS[key] = threshold_length(col, p_in, 0.01, rule=cfg.mean_rule, lo=1.0,
+                                        reference=cfg.reference)[0]
+    return LENGTHS[key]
+
+
 def block_col(cfg):
     """The average-pressure claim, the 1 % length, sectioning, and the pymrm grid study."""
     m = cfg.m
@@ -1097,30 +1185,34 @@ def block_col(cfg):
     col = run_column(cfg, cfg.demo_run)
     Lch = choking_length(col, Pin)
     L4 = 4.0
-    Pe4 = quad_outlet(col, Pin, L4)
+    Pq4 = quad_outlet(col, Pin, L4)         # the independent check
+    # pymrm on n1/2, n1 and n2 cells, read as doublings and extrapolated
+    n1, n2 = cfg.n_fv
+    P0, P1, P2 = (fv_outlet(cfg, col, Pin, L4, n) for n in (n1 // 2, n1, n2))
+    Pe4 = (8.0 * P2 - 6.0 * P1 + P0) / 3.0
     e4 = rel(recipe_outlet(col, Pin, L4, rule=cfg.mean_rule, tol=cfg.recipe_tol), Pe4)
     if cfg.rootfind:
-        L1, _ = threshold_length(col, Pin, 0.01, rule=cfg.mean_rule)
+        L1 = one_pct_length(cfg, col, Pin)
     else:                                   # the break table's sampled variant
         g = np.arange(0.1, 0.97 * Lch, 0.1)
-        L1 = float(g[int(np.argmin([abs(recipe_error(col, Pin, x, rule=cfg.mean_rule) - 0.01)
+        L1 = float(g[int(np.argmin([abs(recipe_error(col, Pin, x, rule=cfg.mean_rule,
+                                                     reference=cfg.reference) - 0.01)
                                     for x in g]))])
     es = [rel(recipe_outlet(col, Pin, L4, N, rule=cfg.mean_rule, tol=cfg.recipe_tol), Pe4)
           for N in (32, 64)]
     # pymrm finite volumes against the quadrature
-    n1, n2 = cfg.n_fv
-    P1, P2 = fv_outlet(cfg, col, Pin, L4, n1), fv_outlet(cfg, col, Pin, L4, n2)
-    e1, e2 = abs(P1 / Pe4 - 1.0), abs(P2 / Pe4 - 1.0)
+    e1, e2 = abs(P1 / Pq4 - 1.0), abs(P2 / Pq4 - 1.0)
     order_fv = float(np.log2(e1 / e2))      # the pair is read as a doubling
-    ext = abs((2.0 * P2 - P1) / Pe4 - 1.0)
+    ext = abs((2.0 * P2 - P1) / Pq4 - 1.0)
     # Richardson remainders of the pairs (n1/2, n1), (n1, n2), (n2, 2 n2): O(h^2)
-    P0, P3 = fv_outlet(cfg, col, Pin, L4, n1 // 2), fv_outlet(cfg, col, Pin, L4, 2 * n2)
-    rem = [abs((2.0 * Pb - Pa) / Pe4 - 1.0) for Pa, Pb in ((P0, P1), (P1, P2), (P2, P3))]
+    P3 = fv_outlet(cfg, col, Pin, L4, 2 * n2)
+    rem = [abs((2.0 * Pb - Pa) / Pq4 - 1.0) for Pa, Pb in ((P0, P1), (P1, P2), (P2, P3))]
     return {
         "gas_horizontal_arith_mean_max_rel_error": float(max(err_a)),
         "gas_horizontal_geom_mean_max_rel_error": float(max(err_g)),
         "gas_downflow_arith_mean_rel_error_2ft": float(err_dn),
         "two_phase_recipe_rel_error_4ft": float(e4),
+        "drop_4ft_psi": float(Pin - Pe4),
         "two_phase_recipe_1pct_length_ft": L1,
         "sectioning_observed_order": float(np.log2(es[0] / es[1])),
         "sectioning_finest_err_over_noise":
@@ -1134,31 +1226,77 @@ def block_col(cfg):
         "fv_extrap_orders_below_nfine": float(np.log10(e2 / ext)),
         "fv_richardson_remainder_order": float(np.log2(rem[1] / rem[2])),
         "fv_richardson_remainder_finest_over_noise": float(rem[2] / (cfg.newton_tol / P3)),
-        "fv_error_signed_n_fine": float(P2 / Pe4 - 1.0),
+        "fv_error_signed_n_fine": float(P2 / Pq4 - 1.0),
+        "fv_three_grid_vs_quadrature_rel": float(abs(Pe4 / Pq4 - 1.0)),
         "gas_friction_over_static_head_at_inlet": float(cgd.dg(Pin) / (m.rho_air(Pin, cgd.TF) / 144.0)),
-        "_Pe4": Pe4, "_Pin": Pin, "_col": col, "_L4": L4, "_es": es,
+        "_Pe4": Pe4, "_Pq4": Pq4, "_Pin": Pin, "_col": col, "_L4": L4, "_es": es,
     }
 
 
-def block_spread(cfg):
-    """The same 1 % root-find over every two-phase row in Table 3."""
-    Pin = KV["equipment_pressure_limit"] + cfg.m.p_atm
-    lens = {r: threshold_length(run_column(cfg, r), Pin, 0.01, rule=cfg.mean_rule)[0]
+def own_pressure(cfg, run):
+    """Table 3's average column pressure of ``run``, psia."""
+    return float(cfg.t3.average_pressure_psig[cfg.t3.run == run].iloc[0]) + cfg.m.p_atm
+
+
+def block_own(cfg):
+    """The 1 % length of every two-phase row from its own average pressure."""
+    lens = {r: one_pct_length(cfg, run_column(cfg, r), own_pressure(cfg, r))
             for r in TWO_PHASE_RUNS}
+    out = {f"one_section_1pct_own_pressure_run{r}_ft": float(v) for r, v in lens.items()}
+    out["one_section_1pct_own_pressure_runs_inside_column"] = int(
+        np.sum(np.array(list(lens.values())) <= KV["experimental_column_length"]))
+    return {**out, "_lens": lens}
+
+
+def block_spread(cfg):
+    """The same root-find with every two-phase row started at the 90 psig limit."""
+    Pin = KV["equipment_pressure_limit"] + cfg.m.p_atm
+    lens = {r: one_pct_length(cfg, run_column(cfg, r), Pin) for r in TWO_PHASE_RUNS}
     v = np.array(list(lens.values()))
     return {
         "two_phase_recipe_1pct_length_max_ft": float(v.max()),
         "two_phase_recipe_1pct_length_min_ft": float(v.min()),
         "two_phase_recipe_1pct_runs_inside_experimental_column":
             int(np.sum(v <= KV["experimental_column_length"])),
-        "two_phase_recipe_1pct_runs_inside_commercial_reactor":
-            int(np.sum(v <= KV["commercial_reactor_length"])),
         "_lens": lens,
     }
 
 
+def block_design(cfg):
+    """The price beside the scatter of the correlation, and the other Eq. (23) constant."""
+    Pin = KV["equipment_pressure_limit"] + cfg.m.p_atm
+    col, f = run_column(cfg, cfg.demo_run), 1.0 + cfg.scatter_pct / 100.0
+    high, low = (run_column(replace(cfg, m=replace(cfg.m, param_factor=k)), cfg.demo_run)
+                 for k in (f, 1.0 / f))
+    drop = lambda c: float(Pin - cfg.reference(c, Pin, 4.0))
+    err7 = lambda n: 100.0 * recipe_error(col, Pin, KV["experimental_column_length"], n,
+                                          rule=cfg.mean_rule, reference=cfg.reference)
+    c0, c1, c2 = cfg.m.eq23_c
+    m7 = replace(cfg, m=replace(cfg.m, eq23_c=(KV["eq23_c0_figure7"], c1, c2)))
+    return {
+        "drop_4ft_scatter_high_psi": drop(high), "drop_4ft_scatter_low_psi": drop(low),
+        "one_section_1pct_length_scatter_short_ft": one_pct_length(cfg, high, Pin),
+        "one_section_1pct_length_scatter_long_ft": one_pct_length(cfg, low, Pin),
+        "one_section_error_7ft_pct": err7(1), "two_section_error_7ft_pct": err7(2),
+        "one_section_1pct_length_fig7_run63_ft": one_pct_length(m7, run_column(m7, 63), Pin),
+        "one_section_1pct_length_fig7_run86_ft": one_pct_length(m7, run_column(m7, 86), Pin),
+    }
+
+
+def block_check(cfg):
+    """The twelve 1 % lengths by quadrature: largest relative distance from the pymrm ones."""
+    Pin = KV["equipment_pressure_limit"] + cfg.m.p_atm
+    gap = []
+    for r in cfg.check_runs or TWO_PHASE_RUNS:
+        c = run_column(cfg, r)
+        for p, L in ((Pin, one_pct_length(cfg, c, Pin)),
+                     (own_pressure(cfg, r), one_pct_length(cfg, c, own_pressure(cfg, r)))):
+            gap.append(abs(L / threshold_length(c, p, 0.01, rule=cfg.mean_rule, lo=1.0)[0] - 1.0))
+    return {"one_section_1pct_lengths_fv_vs_quadrature_rel": float(max(gap))}
+
+
 COL = block_col(BASE)
-SPR = block_spread(BASE)
+SPR, OWN, DES, CHK = block_spread(BASE), block_own(BASE), block_design(BASE), block_check(BASE)
 col, L4 = COL["_col"], COL["_L4"]
 DELTA_LG_ARGMAX_RUN = int(T4.run.values[int(np.argmax(T4.delta_lg_psi_per_ft.values))])
 assert DELTA_LG_ARGMAX_RUN == BASE.demo_run, "the demonstration column is not Table 4's largest delta_lg"
@@ -1166,13 +1304,21 @@ spread = pd.DataFrame(
     {"run": list(SPR["_lens"]),
      "delta_lg printed, psi/ft": [float(T4.delta_lg_psi_per_ft[T3.run.values == r].iloc[0])
                                   for r in SPR["_lens"]],
-     "1 % bed length, ft": [round(v, 4) for v in SPR["_lens"].values()]}
-).sort_values("1 % bed length, ft").reset_index(drop=True)
+     "average pressure, psig": [float(T3.average_pressure_psig[T3.run == r].iloc[0])
+                                for r in SPR["_lens"]],
+     "1 % length from it, ft": [round(OWN["_lens"][r], 2) for r in SPR["_lens"]],
+     "chi over that bed": [
+         "{:.2f} to {:.2f}".format(*(float(run_column(BASE, r).state(p)[2]) for p in (
+             own_pressure(BASE, r),
+             quad_outlet(run_column(BASE, r), own_pressure(BASE, r), OWN["_lens"][r]))))
+         for r in SPR["_lens"]],
+     "1 % length from 90 psig, ft": [round(v, 2) for v in SPR["_lens"].values()]}
+).sort_values("1 % length from it, ft").reset_index(drop=True)
 print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.ft.min) water,"
       f" {col.Gg:.2f} air) at {col.TF:.0f} F, inlet {KV['equipment_pressure_limit']:.0f} psig ="
       f" {PIN:.3f} psia\n"
       f"  delta_l = {col.dl:.4f} lb/sq.in./ft (pressure-independent); delta_g = {col.dg(PIN):.4f}"
-      f" at the inlet; the bed chokes (P -> 0) at {COL['choking_length_ft']:.4f} ft\n"
+      f" at the inlet; the pressure reaches zero at {COL['choking_length_ft']:.4f} ft\n"
       "ONE PHASE, HORIZONTAL, arithmetic mean of the terminals, worst over 0.5, 1 and 2 ft:"
       f" below 1e-11, an identity (here {COL['gas_horizontal_arith_mean_max_rel_error']:.1e})\n"
       f"  the geometric mean of the same terminals: {COL['gas_horizontal_geom_mean_max_rel_error']:.3e}\n"
@@ -1187,14 +1333,25 @@ print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.f
       f" {COL['sectioning_finest_err_over_noise']:.1e} times the fixed-point tolerance\n"
       f"Run {BASE.demo_run} prints Table 4's largest delta_lg,"
       f" {T4.delta_lg_psi_per_ft.max():.4f} lb/sq.in./ft. The same root-find over every"
-      f" two-phase row, at the same inlet:\n{spread.to_string(index=False)}\n"
-      f"  {SPR['two_phase_recipe_1pct_length_min_ft']:.4f} ft to"
-      f" {SPR['two_phase_recipe_1pct_length_max_ft']:.4f} ft, a factor of"
-      f" {SPR['two_phase_recipe_1pct_length_max_ft']/SPR['two_phase_recipe_1pct_length_min_ft']:.0f};"
-      f" {SPR['two_phase_recipe_1pct_runs_inside_experimental_column']} of"
-      f" {len(SPR['_lens'])} inside the {KV['experimental_column_length']:.0f}-ft column"
-      f" (book p. 232), {SPR['two_phase_recipe_1pct_runs_inside_commercial_reactor']} inside"
-      f" the {KV['commercial_reactor_length']:.0f}-ft commercial reactor")
+      f" two-phase row, from its own average pressure and from 90 psig:\n{spread.to_string(index=False)}\n"
+      f"  from their own average pressures {OWN['one_section_1pct_own_pressure_runs_inside_column']}"
+      f" of {len(OWN['_lens'])} fall inside the {KV['experimental_column_length']:.0f}-ft column"
+      f" (book p. 232); from 90 psig {SPR['two_phase_recipe_1pct_runs_inside_experimental_column']},"
+      f" and the lengths run from {SPR['two_phase_recipe_1pct_length_min_ft']:.4f} to"
+      f" {SPR['two_phase_recipe_1pct_length_max_ft']:.4f} ft\n"
+      "  the twelve lengths by quadrature instead of pymrm: below 1e-5 relative (here"
+      f" {CHK['one_section_1pct_lengths_fv_vs_quadrature_rel']:.0e})\n"
+      f"BESIDE THE CORRELATION: its standard deviation is {BASE.scatter_pct:.0f} %. With the"
+      f" parameter multiplied or divided by {1 + BASE.scatter_pct/100:.2f}, run {BASE.demo_run}"
+      f" from 90 psig loses {DES['drop_4ft_scatter_high_psi']:.1f} or"
+      f" {DES['drop_4ft_scatter_low_psi']:.1f} psi over 4 ft (nominal {COL['drop_4ft_psi']:.1f}),"
+      f" and the 1 % length is {DES['one_section_1pct_length_scatter_short_ft']:.2f} or"
+      f" {DES['one_section_1pct_length_scatter_long_ft']:.2f} ft\n"
+      f"  over the whole {KV['experimental_column_length']:.0f} ft: one section"
+      f" {DES['one_section_error_7ft_pct']:.2f} % wrong, two {DES['two_section_error_7ft_pct']:.2f} %\n"
+      f"  with Eq. (23) at {KV['eq23_c0_figure7']} the 1 % length from 90 psig is"
+      f" {DES['one_section_1pct_length_fig7_run63_ft']:.3f} ft (run 63) and"
+      f" {DES['one_section_1pct_length_fig7_run86_ft']:.2f} ft (run 86)")
 
 # %% [markdown]
 # For a single phase in horizontal flow the arithmetic-mean recipe is exact to
@@ -1202,12 +1359,24 @@ print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.f
 # with gravity the arithmetic mean is wrong at 1.72e-07 over 2 ft, where the
 # friction loss of air at the inlet is 129 times its static head. With the
 # two-phase correlation in the loop, one section over 4 ft is 0.332 % wrong and
-# the error reaches 1 % at 5.6012 ft on run 63, inside the paper's 7-ft column.
-# Over the six two-phase rows the same length runs from 5.6012 ft to 466.9537 ft:
-# 1 of the 6 is inside the 7-ft column and 4 inside the 40-ft commercial
-# reactor. The bed chokes at 8.0627 ft. Sectioning converges at second order
-# (observed 1.9999), the midpoint rule, so the number of sections a target
-# accuracy needs follows from one number.
+# the error reaches 1 % at 5.6012 ft on run 63, from 90 psig. Started from its own
+# average pressure in Table 3, each two-phase run gets there sooner: at 3.1 ft (run
+# 63), 3.4 (run 28), 5.0 (run 57), 5.1 (run 90), 6.0 (run 23) and 24 ft (run 86), so
+# 5 of the 6 lie inside the 7-ft column. Over these beds $\chi$ stays inside the
+# declared range of Eq. (23), except at the end of run 90's. From 90 psig the same six run from 5.6012 ft
+# to 466.9537 ft, and only 1 lies inside it. The pressure reaches zero at 8.0627 ft
+# for run 63 from 90 psig; Eq. (5) has no kinetic term, so this is an upper limit to
+# the bed length, not a choking calculation. Sectioning converges at second order
+# (observed 1.9999), the midpoint rule, so the number of sections a target accuracy
+# needs follows from one number.
+#
+# **Set beside the correlation this is small.** The paper gives 13 % as the standard
+# deviation of the friction loss, and says that such errors "are those which would
+# occur in the design calculation" (book p. 237). That alone moves the 1 % length
+# between 4.95 and 6.34 ft and the drop over 4 ft between 35.1 and 46.1 psi, around
+# 40.2 psi. One section over the whole 7-ft column is 2.75 % wrong, two are 0.96 %.
+# Sectioning matters for the arithmetic, not for the accuracy of the prediction,
+# unless the bed is close to the length at which the pressure runs out.
 
 # %%
 rows = []
@@ -1220,19 +1389,21 @@ sec["order"] = [np.nan] + [np.log2(sec["error in dP, %"][i - 1] / sec["error in 
 rows = []
 for n in (100, 200, 400, 800, 1600):
     Pn = fv_outlet(BASE, col, PIN, L4, n)
-    rows.append((n, Pn, abs(Pn / COL["_Pe4"] - 1)))
+    rows.append((n, Pn, abs(Pn / COL["_Pq4"] - 1)))
 fv = pd.DataFrame(rows, columns=["cells", "P_out psia", "rel error"])
 fv["order"] = [np.nan] + [np.log2(fv["rel error"][i - 1] / fv["rel error"][i])
                           for i in range(1, len(fv))]
 print(sec.round(6).to_string(index=False) + "\n"
-      f"exact outlet pressure (quadrature): {COL['_Pe4']:.8f} psia\n\n"
+      f"reference outlet pressure: pymrm {COL['_Pe4']:.6f} psia, quadrature"
+      f" {COL['_Pq4']:.6f} psia, below 1e-9 apart (here"
+      f" {COL['fv_three_grid_vs_quadrature_rel']:.0e})\n\n"
       + fv.to_string(index=False) + "\n"
       f"pymrm, outflow outlet: first order (observed {COL['fv_observed_order']:.4f}); the"
       f" error at 1600 cells is {COL['fv_finest_err_over_noise']:.1e} times the Newton tolerance."
       f"\nthe Richardson pair (800, 1600) lands on the quadrature to"
       f" {COL['fv_extrapolated_vs_quadrature_rel']:.2e} relative,"
       f" {COL['fv_extrap_orders_below_recipe']:.1f} orders below the"
-      f" {100*COL['two_phase_recipe_rel_error_4ft']:.3f} % recipe error it is used to measure"
+      f" {100*COL['two_phase_recipe_rel_error_4ft']:.3f} % recipe error"
       f" and {COL['fv_extrap_orders_below_nfine']:.1f} orders below 1600 cells alone.")
 
 
@@ -1432,8 +1603,9 @@ plt.show()
 # 3. **A stated result in the text**: the average-pressure claim of book p. 236,
 #    checked algebraically for one phase and numerically for two, with three
 #    independent routes to the column and a discrete balance.
-# 4. **Nothing from a figure.** The correlation curves plotted above are the
-#    printed equations.
+# 4. **No data from a figure.** The correlation curves plotted above are the
+#    printed equations; the nine figure readings only compare the drawn Eq. (23)
+#    curve with its two printed constants.
 #
 # **And what is NOT validation.** The comparison of Eqs. (22)/(23) with Table 4 is
 # a goodness of fit to data inside the fit. It is on the page because the size of
@@ -1450,11 +1622,12 @@ plt.show()
 
 # %%
 def run_blocks(cfg, which=("repro", "recon", "run5", "self", "corr", "shape", "col",
-                              "outlet", "spread")):
+                              "outlet", "spread", "own", "design", "curves", "check")):
     """Every claimed number of the named blocks, recomputed under ``cfg``."""
     blocks = {"repro": block_repro, "recon": block_recon, "run5": block_run5,
               "self": block_selfcheck, "corr": block_corr, "shape": block_shape,
-              "col": block_col, "outlet": block_outlet, "spread": block_spread}
+              "col": block_col, "outlet": block_outlet, "spread": block_spread, "own": block_own,
+              "design": block_design, "curves": block_curves, "check": block_check}
     out = {}
     for k in which:
         out.update({a: b for a, b in blocks[k](cfg).items() if not a.startswith("_")})
@@ -1516,8 +1689,14 @@ for name, x in ALL.items():
     elif name == "two_phase_recipe_1pct_runs_inside_experimental_column":
         claims.count(name, list(SPR["_lens"].values()), KV["experimental_column_length"],
                      above=False, min_margin=0.02)
-    elif name == "two_phase_recipe_1pct_runs_inside_commercial_reactor":
-        claims.count(name, list(SPR["_lens"].values()), KV["commercial_reactor_length"],
+    elif name == "fv_three_grid_vs_quadrature_rel":
+        claims.bound(name, x, max=1e-9, basis="theory",
+                     note="three-grid extrapolation of a first-order scheme: O(h^3)")
+    elif name == "one_section_1pct_lengths_fv_vs_quadrature_rel":
+        claims.bound(name, x, max=1e-5, basis="theory",
+                     note="the 1 % lengths by pymrm (O(h^3) reference) and by quadrature")
+    elif name == "one_section_1pct_own_pressure_runs_inside_column":
+        claims.count(name, list(OWN["_lens"].values()), KV["experimental_column_length"],
                      above=False, min_margin=0.02)
     else:
         # deterministic arithmetic, root-finds and grid errors: spread below 1e-12
@@ -1545,6 +1724,14 @@ def cell(table, run, column, value):
     return t
 
 
+def reading(quantity, figure, chi, value):
+    """A copy of the figure readings with one of them read differently."""
+    t = FIG.copy()
+    at = (t.quantity == quantity) & (t.figure == figure)
+    t.loc[at if chi is None else at & (t.chi == chi), "value"] = value
+    return t
+
+
 ROWS = [
     ("alpha transcribed as Ergun's 150 (the paper prints 266)",
      dict(alpha=KV["cylinder_alpha"]), ("repro", "run5", "col")),
@@ -1559,7 +1746,8 @@ ROWS = [
     ("rho_m taken as the liquid density instead of Eq. (21)'s mixture",
      dict(rho_m_mode="liquid"), ("repro", "run5")),
     ("air viscosity fixed at Table 2's 0.0192 cP instead of the recovered line",
-     dict(mu_air_mode="table2"), ("repro", "col", "outlet", "spread")),
+     dict(mu_air_mode="table2"),
+     ("repro", "col", "outlet", "spread")),
     ("Table 2's air viscosity 0.0192 read as 0.0129",
      dict(mu_air_table2=0.0129), ("repro", "recon")),
     ("D_p taken as the nominal 3/8 in. instead of Eq. (19)'s 6(1-eps)/S",
@@ -1581,10 +1769,10 @@ ROWS = [
     ("Eq. (22)'s two constants swapped",
      dict(eq22_a=KV["eq22_offset"], eq22_b=KV["eq22_numerator"]), ("corr", "shape")),
     ("Eq. (23)'s linear coefficient read as 0.252, a transposition of 0.525",
-     dict(eq23_c=(KV["eq23_c0"], 0.252, KV["eq23_c2"])), ("corr", "shape", "col")),
+     dict(eq23_c=(KV["eq23_c0"], 0.252, KV["eq23_c2"])), ("corr", "shape", "col", "curves")),
     ("Eq. (23) taken with the constant term Figure 7 prints, -0.744",
      dict(eq23_c=(KV["eq23_c0_figure7"], KV["eq23_c1"], KV["eq23_c2"])),
-     ("corr", "shape", "col", "spread")),
+     ("corr", "shape", "col", "spread", "curves")),
     ("chi defined as sqrt(delta_g/delta_l), the reciprocal of the printed one",
      dict(chi_inverted=True), ("corr", "col")),
     ("the gravity term of Eq. (5) dropped from the column",
@@ -1592,7 +1780,7 @@ ROWS = [
     ("the two-phase correlation switched off: delta_lg = delta_l + delta_g",
      dict(two_phase=False), ("col",)),
     ("the section evaluated at its inlet pressure, not the mean of its terminals",
-     dict(mean_rule="inlet"), ("col", "spread")),
+     dict(mean_rule="inlet"), ("col", "spread", "own", "design")),
     ("the geometric mean of the terminals instead of the arithmetic one",
      dict(mean_rule="geometric"), ("col",)),
     ("extrema and thresholds sampled on a grid instead of root-found",
@@ -1603,6 +1791,8 @@ ROWS = [
      dict(n_fv=(1200, 1600)), ("col",)),
     ("the column solved on 50 and 100 cells instead of 800 and 1600",
      dict(n_fv=(50, 100)), ("col", "outlet")),
+    ("the reference grids 200, 400 and 600 cells read as doublings (run 63)",
+     dict(ref_grids=(200, 400, 600), check_runs=(63,)), ("check",)),
     ("Newton tolerance loosened to 1e-3",
      dict(newton_tol=1e-3), ("col",)),
     ("the recipe's fixed point stopped at 1e-6",
@@ -1631,6 +1821,16 @@ ROWS = [
      dict(t4=cell(T4, 23, "chi", 3.502)), ("self",)),
     ("Table 3 liquid rate of run 86 read as 79.93 (printed 97.93)",
      dict(t3=cell(T3, 86, "liquid_rate_lb_sqft_min", 79.93)), ("repro",)),
+    ("the correlation's scatter taken as 16 %, that of the liquid saturation",
+     dict(scatter_pct=KV["liquid_saturation_standard_deviation_pct"]), ("design",)),
+    ("Table 3 average pressure of run 86 read as 8.22 (printed 2.82)",
+     dict(t3=cell(T3, 86, "average_pressure_psig", 8.22)), ("own",)),
+    ("the drawn curve of Figure 5 read as -0.845 at chi = 1 (read -0.745)",
+     dict(fig=reading("log10_liquid_saturation", 5, 1.0, -0.845)), ("curves",)),
+    ("the drawn curve of Figure 3 read as -1.225 at chi = 0.1 (read -1.325)",
+     dict(fig=reading("log10_liquid_saturation", 3, 0.1, -1.225)), ("curves",)),
+    ("the sphere constant inside Figure 2 read as 118.8 (printed 118.5)",
+     dict(fig=reading("sphere_alpha", 2, None, 118.8)), ("curves",)),
 ]
 
 BREAK = []
@@ -1710,10 +1910,21 @@ print("\n".join(lines))
 # scale; the difference is a transposition. Figures 3, 5 and 6 carry the same
 # curves but print only the labels "EQUATION (22)" and "EQUATION (23)" beside
 # them, not the coefficients (each was cropped and read), so Figure 7 is the only
-# second printing of either equation in the paper. **Neither reading is
-# adopted**, and the paper's own printed data cannot settle it (Results).
+# second printing of either equation in the paper. **The drawn curves decide it as
+# far as they can be read.** The paper says that the curves of Figures 3, 5, 6 and 7
+# were constructed from these equations; at $\chi$ = 1 the three liquid-saturation
+# curves pass through $\log_{10} R_l$ = -0.756, -0.745 and -0.734, each read to about
+# 0.01, around the constant printed in Figure 7. At $\chi$ = 0.1 they lie 0.058 decade
+# above that reading. This page computes the column with the typeset -0.774; with
+# -0.744 the 1 % length from 90 psig changes from 5.601 to 5.606 ft (run 63) and from
+# 467 to 451 ft (run 86).
 #
-# **3. The notation's units make Eq. (17) inconsistent with the printed $g_c$.**
+# **3. The sphere constant is printed twice as well.** For 3/8-in. spheres the text
+# (book p. 236) gives $\alpha$ = 118.2 and Figure 2 (book p. 235) prints
+# "A' = (118.5 + 1.0 N_Re)". The two differ by 0.25 %, and the friction loss by no
+# more. No printed data on this page exercise either.
+#
+# **4. The notation's units make Eq. (17) inconsistent with the printed $g_c$.**
 # Verbatim: `mu = viscosity, (lb. mass/ft.-min.)` and `g_c = conversion factor,
 # 32.17 pdl./lb.-mass in English units`. With $\mu$ on those units Eq. (17)
 # reproduces Table 4 only if the conversion factor carries $\mathrm{min}^{-2}$,
@@ -1722,7 +1933,7 @@ print("\n".join(lines))
 # per pound-**force**, but that is a reading of the words rather than of the
 # arithmetic. **Neither is repaired.**
 #
-# **4. Not a defect.** Eq. (23) cannot return a full column for any $\chi$, and
+# **5. Not a defect.** Eq. (23) cannot return a full column for any $\chi$, and
 # its maximum sits more than eight times beyond the upper limit it is declared for. The
 # paper says on book p. 238 that Eq. (23) "is a power series fit which is only
 # good within the limits given", and it attributes the $R_l \to 1$ and
@@ -1731,7 +1942,7 @@ print("\n".join(lines))
 #
 # **Where the search for these went.** All nine pages were rendered at their
 # native 300 ppi and read; the numerals of Tables 2, 3, 4 and 5, of Eqs. (17)
-# to (23), and of every equation annotated inside Figures 3, 5, 6 and 7 were
+# to (23), and of every equation annotated inside Figures 2, 3, 5, 6 and 7 were
 # re-read on enlarged crops at digit scale. The claim that no footnote attaches
 # to Table 3 or Table 4 was checked by cropping the strip beneath each table. The
 # claim that the tables are discussed nowhere else was checked by reading both
@@ -1745,29 +1956,32 @@ print("\n".join(lines))
 # **Not the correlation, and not the worked example.** Eqs. (17)-(23) are
 # arithmetic. The reproduction of Table 4 above uses NumPy and nothing else.
 #
-# **What pymrm buys is the question the 1961 procedure could only answer by
-# judgement.** The paper's design calculation is a march with an assumed average
-# pressure per section, iterated to consistency, and its own step 1 tells the
-# reader to split the bed when it is long or the loss is large, without saying
-# how long or how many sections. Written as a differential equation and solved
-# on a grid, the same physics answers both questions:
+# **What pymrm carries is the price of the one-section recipe.** The paper's design
+# calculation is a march with an assumed average pressure per section, iterated to
+# consistency, and its own step 1 tells the reader to split the bed when it is long
+# or the loss is large, without saying how long or how many sections. Every recipe
+# error, 1 % length and sectioning order above is measured against the outlet
+# pressure of the same column solved on a grid. **The price does not need pymrm:**
+# the right-hand side depends on $P$ alone, so $z(P)$ is a quadrature, and that
+# independent route gives the same lengths to below 1e-5. The column equation
+# answers what step 1 leaves to judgement:
 #
 # - the one-section recipe is **exact** for a single phase in horizontal flow,
-#   proved algebraically above and confirmed at round-off, so the sectioning
-#   advice is not about compressibility as such;
-# - with the two-phase correlation in the loop it reaches 1 % at a bed length
-#   root-found on the page: inside the paper's own column for the
-#   largest-friction-loss row of Table 3, and far outside the 40-ft commercial
-#   reactor for the mildest;
+#   proved algebraically above and confirmed at round-off, so gas expansion alone
+#   does not call for sections; it does as soon as the loss is not proportional to
+#   $1/P$, which is what the second phase does;
+# - with the two-phase correlation in the loop it reaches 1 % at 5.60 ft for run 63
+#   from 90 psig, and sooner from a lower pressure;
 # - sectioning converges at second order, so the number of sections needed for a
 #   target accuracy follows from one number instead of from judgement.
+#
+# Against the 13 % standard deviation of the correlation a 1 % sectioning error is
+# minor, so none of this makes the predicted pressure drop more accurate.
 #
 # The assembly is small: `construct_convflux_upwind` and `construct_div` at
 # $v = 1$, an inlet dictionary and the `{"outflow": True}` outlet,
 # `NumJac((n, 1))` for a pointwise source, `newton`, and
-# `compute_boundary_values` for the outlet. What it is worth is not speed (a
-# quadrature does this problem too, and is used here as the independent route)
-# but that the same operators carry over the moment anything else is added to the
+# `compute_boundary_values` for the outlet. What it is worth is not speed but that the same operators carry over the moment anything else is added to the
 # column: a reaction, a species balance, a heat balance, or a second spatial
 # dimension.
 #
@@ -1782,10 +1996,11 @@ print("\n".join(lines))
 #
 # | Change | Where |
 # |---|---|
-# | A different packing | `alpha`, `beta`, `eps`, `s_surf` of `Larkins` (`Larkins.from_constants(KV, alpha=..., ...)`); book p. 236 prints (118.2, 1.0) for 3/8-in. spheres and Ergun's own (150, 1.75) for cylinders, **neither of which any printed data on this page exercises** |
-# | A different gas-liquid system | `rho_w`, `rho_air_ref`, `t_air_ref` and the air viscosity (`mu_air_mode="table2"` with `mu_air_table2`, or your own `mu_air_line`); Table 2 carries eleven fluids |
-# | Horizontal flow | `Larkins.from_constants(KV, gravity=False)` drops the static head |
-# | Upflow | the static head opposes the flow: change the sign of the $\rho_m$ term in `Column.dPdz` (with $z$ along the flow) |
+# | A different packing | `alpha`, `beta`, `eps`, `s_surf` of `Larkins` (`Larkins.from_constants(KV, alpha=..., ...)`); book p. 236 prints (118.2, 1.0) for 3/8-in. spheres (Figure 2 prints 118.5) and Ergun's own (150, 1.75) for cylinders, **neither of which any printed data on this page exercises**. Measure the single-phase loss of your own bed: the paper finds friction losses "varying by as much as 50%" at the same porosity (p. 236). Small packing makes foaming worse (p. 238, and the next row) |
+# | A different gas-liquid system | `rho_w`, `rho_air_ref`, `t_air_ref` and the air viscosity (`mu_air_mode="table2"` with `mu_air_table2`, or your own `mu_air_line`); Table 2 carries eleven fluids. **Nonfoaming systems only**: for foaming ones the paper finds the two-phase parameter "as much as five times" the predicted value (p. 238), and its Table 1 marks the 0.5 % methylcellulose, the soap solution and, at high rates, kerosene as severe foamers |
+# | Horizontal flow | `Larkins.from_constants(KV, gravity=False)` drops the static head (expected by the paper to hold for true concurrent flow, p. 238; not tested there or here) |
+# | Upflow | the static head opposes the flow: change the sign of the $\rho_m$ term in `Column.dPdz` (with $z$ along the flow; the same expectation, also untested) |
+# | Another inlet pressure or bed length | `threshold_length(col, p_in, reference=fv_richardson_outlet)` gives the 1 % length in ft, `recipe_error(col, p_in, length, n_sections)` the error of a given sectioning (a fraction), with `col = Column(m, Gl, Gg, TF, mu_l)` and `p_in` in psia |
 # | A reaction in the bed | add species fields to `ColumnFV`: the shape becomes `(n, 1 + n_c)` and `NumJac((n, 1 + n_c))` couples the last axis in full. The `v = 1` of the pressure equation is only a device for marching it; species are convected with their own phase velocities, so they need their own convection operators |
 # | Heat as well | a temperature field in the same state, with its own bc dictionaries; the `S3` pattern is unchanged |
 # | A hold-up closure instead of Eq. (23) | replace `Larkins.f23`; `G1.7` (Wammes) is the high-pressure alternative and `G1.8` the partial-wetting one |
@@ -1867,8 +2082,28 @@ for lit, name in [
     ("5.6012", "two_phase_recipe_1pct_length_min_ft"),
     ("466.9537", "two_phase_recipe_1pct_length_max_ft"),
     ("1", "two_phase_recipe_1pct_runs_inside_experimental_column"),
-    ("4", "two_phase_recipe_1pct_runs_inside_commercial_reactor"),
     ("8.0627", "choking_length_ft"), ("1.9999", "sectioning_observed_order"),
+    ("5.60", "two_phase_recipe_1pct_length_ft"),
+    ("3.1", "one_section_1pct_own_pressure_run63_ft"),
+    ("3.4", "one_section_1pct_own_pressure_run28_ft"),
+    ("5.0", "one_section_1pct_own_pressure_run57_ft"),
+    ("5.1", "one_section_1pct_own_pressure_run90_ft"),
+    ("6.0", "one_section_1pct_own_pressure_run23_ft"),
+    ("24", "one_section_1pct_own_pressure_run86_ft"),
+    ("5", "one_section_1pct_own_pressure_runs_inside_column"),
+    ("4.95", "one_section_1pct_length_scatter_short_ft"),
+    ("6.34", "one_section_1pct_length_scatter_long_ft"),
+    ("35.1", "drop_4ft_scatter_low_psi"), ("46.1", "drop_4ft_scatter_high_psi"),
+    ("40.2", "drop_4ft_psi"), ("2.75", "one_section_error_7ft_pct"),
+    ("0.96", "two_section_error_7ft_pct"),
+    ("5.606", "one_section_1pct_length_fig7_run63_ft"),
+    ("451", "one_section_1pct_length_fig7_run86_ft"),
+    ("below 1e-5", "one_section_1pct_lengths_fv_vs_quadrature_rel"),
+    ("-0.745", "eq23_drawn_curve_log_at_chi1"),
+    ("0.011", "eq23_drawn_minus_fig7_rms_decade"),
+    ("0.035", "eq23_drawn_minus_typeset_rms_decade"),
+    ("0.058", "eq23_drawn_minus_fig7_at_chi01_decade"),
+    ("0.25", "sphere_alpha_figure2_vs_text_pct"),
     ("3.84", "cbv_over_upwind_face_outlet_error_ratio"),
     # Printed features
     ("3593.8", "gc_minute_conversion_recovered"),
@@ -1900,7 +2135,6 @@ for lit, name in [
     ("5.6012", "two_phase_recipe_1pct_length_min_ft"),
     ("466.9537", "two_phase_recipe_1pct_length_max_ft"),
     ("1", "two_phase_recipe_1pct_runs_inside_experimental_column"),
-    ("4", "two_phase_recipe_1pct_runs_inside_commercial_reactor"),
     ("1.9999", "sectioning_observed_order"), ("1.0003", "fv_observed_order"),
     ("1.47e-08", "fv_extrapolated_vs_quadrature_rel"), ("5.35", "fv_extrap_orders_below_recipe"),
     ("below 1e-10", "fv_outflow_vs_hand_march_rel"), ("below 1e-10", "fv_balance_gap"),
@@ -1914,6 +2148,26 @@ for lit, name in [
     ("25.53", "eq22_max_abs_dev_pct"), ("12.81", "eq22_rms_dev_pct"), ("33.90", "eq23_max_abs_dev_pct"),
     ("4.05", "eq22_gain_over_bestconst"), ("2.48", "eq22_free_rows_gain_over_bestconst"),
     ("14.79", "eq22_free_rows_rms_dev_pct"),
+    ("5.60", "two_phase_recipe_1pct_length_ft"),
+    ("3.1", "one_section_1pct_own_pressure_run63_ft"),
+    ("3.4", "one_section_1pct_own_pressure_run28_ft"),
+    ("5.0", "one_section_1pct_own_pressure_run57_ft"),
+    ("5.1", "one_section_1pct_own_pressure_run90_ft"),
+    ("6.0", "one_section_1pct_own_pressure_run23_ft"),
+    ("24", "one_section_1pct_own_pressure_run86_ft"),
+    ("5", "one_section_1pct_own_pressure_runs_inside_column"),
+    ("4.95", "one_section_1pct_length_scatter_short_ft"),
+    ("6.34", "one_section_1pct_length_scatter_long_ft"),
+    ("35.1", "drop_4ft_scatter_low_psi"), ("46.1", "drop_4ft_scatter_high_psi"),
+    ("40.2", "drop_4ft_psi"), ("2.75", "one_section_error_7ft_pct"),
+    ("0.96", "two_section_error_7ft_pct"),
+    ("5.606", "one_section_1pct_length_fig7_run63_ft"),
+    ("451", "one_section_1pct_length_fig7_run86_ft"),
+    ("below 1e-5", "one_section_1pct_lengths_fv_vs_quadrature_rel"),
+    ("-0.745", "eq23_drawn_curve_log_at_chi1"),
+    ("0.011", "eq23_drawn_minus_fig7_rms_decade"),
+    ("0.035", "eq23_drawn_minus_typeset_rms_decade"),
+    ("0.058", "eq23_drawn_minus_fig7_at_chi01_decade"),
 ]:
     claims.says(lit, name)
 
