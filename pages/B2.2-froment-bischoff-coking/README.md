@@ -5,11 +5,13 @@
 measurements; everything is reproduction, see below)
 
 **In a fixed bed that loses activity by coke, coke made from the reactant is
-thickest at the inlet and coke made from the product is thickest at the outlet,
-so the slope of the deposit shows which of the two routes is the stronger.**
-Froment and Bischoff (1961) derived the two directions by tying the activity to
-the carbon on the catalyst instead of to the time on stream, for an isothermal
-plug-flow bed without diffusion. This page solves their three cases exactly,
+thickest at the inlet and coke made from the product is thickest at the outlet;
+when both form, the slope of the deposit shows which of the two first-order
+coking reactions has the larger rate coefficient.**
+Froment and Bischoff (1961) derived the two directions by coupling the rate of
+coke formation to the gas composition along an isothermal plug-flow bed without
+diffusion, and they tied the activity to the carbon on the catalyst instead of
+to the time on stream. This page solves their three cases exactly,
 meets the solutions with one pymrm bed, and measures what their hand
 approximations cost: the approximation behind their consecutive curves is up to
 29 % <!-- claim: ce_patch_relC_T10 --> low in carbon on the time range they plot. The mean carbon content against
@@ -53,8 +55,8 @@ api-text of a class known to drop decimal points, and it contributes nothing.
   The limits of 1.0 at early times reproduce; the printed onsets of slope 0.5, at
   about 4 (CE) and about 10 (PH), do not (0.710 and 0.726 there; CE crosses 0.5
   once, near 13, with no plateau; 0.5 is PH's asymptote, reached far beyond 10).
-  The low CE slope is that of the approximation (46)+(49), from which Fig. 4 was
-  built: 0.54 <!-- claim: fig4_ce_chord_patch --> between 3.16 and 10, where the
+  The low CE slope is that of the approximation (46)+(49), from which Fig. 4's CE
+  curves beyond αbη = 2 were built: 0.54 <!-- claim: fig4_ce_chord_patch --> between 3.16 and 10, where the
   exact curve has 0.65 <!-- claim: fig4_ce_chord_exact -->.
 - **The Voorhies comparison depends on whether the coking reaction is itself
   deactivated.** In the paper's parallel-exponential case it is not, and the
@@ -82,8 +84,8 @@ api-text of a class known to drop decimal points, and it contributes nothing.
   average coke grows linearly in time (exponent 1), or as ln(1 + T/2), T = αbη,
   when the coking reaction is deactivated too. The balance itself is the paper's
   remark (p. 199) and is already in Voorhies (1945, p. 320).
-- **The travelling hot spot in closed form**: x* = ln(e^T - 1) in the parallel
-  case (speed 2 at the inlet, falling towards 1), and y = W/s for the hyperbolic
+- **The travelling hot spot in closed form**: x* = ln(e^T - 1) in the
+  parallel-exponential case (speed 2 at the inlet, falling towards 1), and y = W/s for the hyperbolic
   case; the paper prints neither.
 
 ## Fit vs test
@@ -104,17 +106,17 @@ paper alone and used only in the comparison the paper itself makes.
   reactions deactivated the parallel-exponential exponent passes all five.
 - 2026-12-23: said the printed slope onsets of 0.5 are chord readings on a short
   graphical window, and that the paper half-says so. The CE slope is that of the
-  approximation (46)+(49), from which Fig. 4 was built; for PH the printed curve
-  itself has a slope of 0.7 to 0.8, and why the text says 0.5 is not known. The
+  approximation (46)+(49), from which Fig. 4's CE curves beyond αbη = 2 were
+  built; for PH the printed curve itself has a slope of 0.7 to 0.8, and why the text says 0.5 is not known. The
   quoted sentence of the paper is about the accuracy of the experimental data.
 - 2026-12-23: said the hot spot travels with unit speed. Its speed is
   e^T/(e^T - 1): 2 at the inlet, 1.14 <!-- claim: ridge_speed_outlet_aL2 --> at
   the outlet of a bed of aL = 2, and 1 only for large T.
 - 2026-12-23: said the descending signature is already below a 10 %-assay
   detection floor, so that failing to see it rules out little. That holds for two
-  half-bed samples only; three equal sections resolve it with 10 % assays.
+  half-bed samples only; three equal sections resolve it with 10 % assays at αbη = 5.
 - 2026-12-23: the title said the coke profile names the fouling mechanism. Both
-  routes may act together; the slope shows the stronger one.
+  routes may act together; the slope shows which has the larger rate coefficient.
 - 2026-12-23: said the consecutive inlet anchor c(0) = 0 never fades. It holds in
   this model only; with diffusion limitation in the pellets the inlet cokes too.
 - 2026-12-23: said the parallel signature fades as 1/t. That is the exponential
@@ -133,12 +135,15 @@ paper alone and used only in the comparison the paper itself makes.
   law is for the carbon content; the loss of conversion was correlated with time
   separately.
 - 2026-12-23: said the locus of maximum rate travels down the bed, without the
-  condition. That is the parallel case; in the consecutive case it stays at the inlet.
+  condition. That is the parallel-exponential case; in the consecutive and the
+  parallel-hyperbolic case the maximum stays at the inlet. The paper says (p. 200)
+  that it travels with the hyperbolic law too; its eqs. (36)-(37) do not give that.
 - 2026-12-23: said the bed meets all three printed solutions at second order. It
   meets the exact solutions, CE at orders of 1.73 to 1.93; the printed CE
   solutions are approximations.
 - 2026-12-23: said the balanced mixed source gives a smooth Voorhies curve. Its
-  average coke grows linearly in time (exponent 1), outside the quoted range.
+  average coke grows linearly in time (exponent 1) when the coking reaction is not deactivated, outside the quoted
+  range.
 - 2026-12-23: said the four-term series is 22 % off at its claimed corner. That
   counts four terms after -az; with -az as the first term it is 68 %.
 - 2026-12-23: called the ethylbenzene data the authors' own unpublished data. The

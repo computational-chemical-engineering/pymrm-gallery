@@ -28,11 +28,13 @@
 # `S5` (convection-dominated, van Leer TVD) · **Tier:** T0
 #
 # **In a fixed bed that loses activity by coke, coke made from the reactant is
-# thickest at the inlet and coke made from the product is thickest at the outlet,
-# so the slope of the deposit shows which of the two routes is the stronger.**
-# Froment and Bischoff (1961) derived the two directions by tying the activity to
-# the carbon on the catalyst instead of to the time on stream, for an isothermal
-# plug-flow bed without diffusion. This page solves their three cases exactly,
+# thickest at the inlet and coke made from the product is thickest at the outlet;
+# when both form, the slope of the deposit shows which of the two first-order
+# coking reactions has the larger rate coefficient.**
+# Froment and Bischoff (1961) derived the two directions by coupling the rate of
+# coke formation to the gas composition along an isothermal plug-flow bed without
+# diffusion, and they tied the activity to the carbon on the catalyst instead of
+# to the time on stream. This page solves their three cases exactly,
 # meets the solutions with one pymrm bed, and measures what their hand
 # approximations cost: the approximation behind their consecutive curves is up to
 # 29 % low in carbon on the time range they plot. The mean carbon content against
@@ -74,7 +76,7 @@ from scipy.optimize import minimize_scalar
 from pymrm import compute_boundary_values, minmod
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, cite_data, load_data, load_meta
-from model import (Bed, SolveFailed, cbar_slope, ce_exact, ce_patch, contrast_of_profile,  # this page's model.py
+from model import (Bed, mixed_route_coke, SolveFailed, cbar_slope, ce_exact, ce_patch, contrast_of_profile,  # this page's model.py
                    err_vs_exact, half_contrast, patch_cbar, pe2_exact, pe_exact, pe_gamma_ode,
                    ph_exact, slope_assay_limit)
 
@@ -120,9 +122,12 @@ def brk(row, metric, broken):
 # it (fed by the product). The coke then lays down as a **profile** along the bed,
 # descending for the parallel mechanism and ascending for the consecutive one. In
 # a real system both may act, and the profile then tends to become flat (p. 199).
-# In the parallel case the locus of maximum rate, and of maximum heat release,
-# **travels down the bed** as the catalyst ages; in the consecutive case the
-# maximum stays at the inlet.
+# In the parallel case with the exponential law, the coking reaction not
+# deactivated, the locus of maximum rate, and of maximum heat release,
+# **travels down the bed** as the catalyst ages. In the consecutive case the
+# maximum stays at the inlet, and so it does in the paper's parallel case with the
+# hyperbolic law, although p. 200 says that it travels there too: eqs. (36)-(37)
+# give a rate that falls along the bed at every time (computed below).
 #
 # **Hand computation.** The paper solves by hand: it simplifies the rate equations
 # "so that the mathematical treatment remained fairly simple", and leaves out the
@@ -770,6 +775,9 @@ for mech in ("PE", "PH", "CE"):
     REACH[mech] = int(inside.sum())
     claims.exact(f"voorhies_reachable_{mech}", REACH[mech], margin=margin, min_margin=1e-6,
                  note="quoted exponents inside [min, max] of the exponent on T = 1 to 31.6")
+(_phlo, _), (_phhi, _) = EXT["PH"]
+assert set(NQ[(NQ >= _phlo) & (NQ <= _phhi)]) == set(np.sort(NQ)[NQ.size - REACH["PH"]:]), \
+    "the exponents that PH reaches are the upper ones"       # the page's text says 'the upper three'
 for mech in ("PE", "PH", "CE"):
     (lo, _), (hi, _) = EXT[_swap[mech]]
     brk(f"{_swap[mech]} exponent range used for {mech}", f"voorhies_reachable_{mech}",
@@ -844,6 +852,16 @@ FIG4_PATCH = {aL: log_and_chord(lambda T: patch_cbar(aL, T)) for aL in (1, 2)}
 FIG4_BAD = log_and_chord(lambda T: patch_cbar(2, T, depth=lambda x: 200.0 * x))
 # my readings of the printed Fig. 4 (p. 198, 600 ppi): log at 10 (+-0.01), chord (+-0.03)
 FIG4_READ = {("CE", 2): (0.32, 0.51), ("CE", 1): (0.21, 0.61), ("PH", 2): (0.45, 0.80), ("PH", 1): (0.51, 0.70)}
+claims.bound("fig4_ce_read_vs_patch_gap", max(abs(FIG4_READ["CE", aL][0] - FIG4_PATCH[aL][0]) for aL in (1, 2)),
+             max=0.025, basis="tolerance",
+             note="the reading error of 0.01 in the logarithm, plus the width of the plotted line")
+brk("readings compared with the exact solution instead of (46)+(49)", "fig4_ce_read_vs_patch_gap",
+    max(abs(FIG4_READ["CE", aL][0] - FIG4["CE", aL][0]) for aL in (1, 2)))
+claims.bound("fig4_ce_exact_above_read", min(FIG4["CE", aL][0] - FIG4_READ["CE", aL][0] for aL in (1, 2)),
+             min=0.10, basis="tolerance",
+             note="exact minus printed curve in the logarithm at 10, smaller of aL = 1 and 2")
+brk("readings compared with (46)+(49) instead of the exact solution", "fig4_ce_exact_above_read",
+    min(FIG4_PATCH[aL][0] - FIG4_READ["CE", aL][0] for aL in (1, 2)))
 claims.value("fig4_ce_log_cbar_T10_exact", FIG4["CE", 2][0], rtol=1e-6)
 claims.value("fig4_ce_chord_exact", FIG4["CE", 2][1], rtol=1e-6)
 claims.value("fig4_ce_log_cbar_T10_patch", FIG4_PATCH[2][0], rtol=1e-6)
@@ -927,7 +945,8 @@ not agree with the exact exponents**:
 
 (Readings: $\\pm 0.01$ in the logarithm, $\\pm 0.03$ in the slope.) The low consecutive slope comes from the
 approximation (46)+(49), not from reading the graph: Fig. 4 was integrated from Fig. 3, whose large-$\\eta$
-curves are (46)+(49), and the printed CE curves lie on that approximation, not on the exact solution. For
+curves are (46)+(49), and the printed CE curves lie within {claims['fig4_ce_read_vs_patch_gap']:.2f} of that approximation and at least
+{claims['fig4_ce_exact_above_read']:.2f} below the exact solution (both in the logarithm at 10, my readings $\\pm 0.01$). For
 the hyperbolic case the printed curves agree with the exact ones and have a slope of 0.7 to 0.8 there; why
 the text says 0.5 at about 10 is not known.
 
@@ -949,8 +968,9 @@ PE2 is the option that the paper names on p. 192 and does not solve. Its exponen
 $T = {claims['pe2_T_at_exponent_038']:.0f}$; CE reaches {NQ.min():g} only at $T = {CE_038[0]:.1f}$. The pymrm bed
 marched to $T$ = {W_HI:g} (200 cells, 316 steps) gives the same PE2 exponents to below 1e-4
 (here {claims['pe2_bed_exponent_gap']:.0e}) and the same coke to {claims['pe2_bed_maxerr_C_n200']:.1e}.
-The quoted exponents therefore do not separate parallel from consecutive coking, nor the exponential from the
-hyperbolic law: with the exponential law, the parallel cases stay above 1 or pass all five according to
+The quoted exponents therefore do not separate parallel from consecutive coking. The upper {REACH['PH']} do not
+separate the exponential from the hyperbolic law either; the lowest, {NQ.min():g}, lies below the 0.5 to which the PH
+exponent falls. With the exponential law, the parallel cases stay above 1 or pass all five according to
 whether the coking reaction is itself deactivated. The five experiments themselves were not consulted for this page.
 
 **The space-time claim reproduces**: at $T = 5$, going from $aL = 1$ to $aL = 2$ moves
@@ -968,8 +988,11 @@ the paper's Sec. 7(a) sign test for the mechanism from runs at two space times, 
 # $\mathrm{d}x^{\ast}/\mathrm{d}T = e^T/(e^T - 1)$: 2 at the inlet, 1.14 at the outlet
 # of a bed of $aL = 2$, and 1 (that is, $\mathrm{d}z^{\ast}/\mathrm{d}\eta = \alpha b/a$)
 # only for large $T$. The rate on the ridge is $(1 + 1/(e^T - 1))/4 \to 1/4$ of the
-# fresh inlet rate. This holds for the parallel case; in the consecutive case $y$
-# and $e^{-C}$ both fall along the bed, so the maximum stays at the inlet.
+# fresh inlet rate. This holds for the parallel-exponential case with the coking
+# reaction not deactivated. In the parallel-hyperbolic case the rate is
+# $W/[s(1+W)]$, which falls along the bed because $W$ does, and in the consecutive
+# case $y$ and $e^{-C}$ both fall along the bed: in both the maximum stays at the
+# inlet (computed below).
 
 # %%
 Tg = np.linspace(0.01, 3.0, 320)
@@ -1025,8 +1048,60 @@ print(f"ridge at T = 2: maximiser x = {RIDGE.x:.6f} against ln(e^2 - 1) = {X_STA
       f"{claims['ridge_rate_vs_closed_T2']:.0e})")
 print(f"speed of the ridge as it leaves a bed of aL = 2 (T = {T_EXIT:.3f}): {claims['ridge_speed_outlet_aL2']:.3f} "
       f"from the located maxima, e^T/(e^T - 1) = {np.exp(T_EXIT) / np.expm1(T_EXIT):.3f}")
-print("This is Sec. 7(b) made quantitative: with a descending coke profile the hot spot MOVES; "
+print("This is Sec. 7(b) made quantitative: in this parallel-exponential case the hot spot MOVES; "
       "a control scheme tuned to the fresh-bed profile chases it.")
+
+# %% [markdown]
+# **Where the maximum is in the other two cases.** The paper (p. 200) says of the
+# parallel mechanism: "Whenever the carbon profile is such that it decreases along
+# the reactor length, the locus of maximum rate, and consequently of maximum heat
+# evolution, will travel down the bed as time progresses." and, after the heat
+# exchange remarks, "This conclusion is also valid for the hyperbolic activity
+# function, in fact, for any type of mechanism or any condition that leads to a
+# descending carbon profile." The rate of the main reaction is
+# $r' = y\,\varphi(C)$, with $y$ falling along the bed and the activity $\varphi$
+# rising where the carbon falls, so a descending carbon profile alone does not
+# place the maximum. For the hyperbolic law, eqs. (36)-(37) give
+# $r' = W/[s(1+W)]$, which falls along the bed because $W$ does. The cell below
+# evaluates the rate of the three exact solutions on $aL = 2$ at 30 times, $T = 1$ to 30.
+
+# %%
+X_RATE = np.linspace(0.0, 2.0, 201)
+T_RATE = np.geomspace(1.0, 30.0, 30)
+
+
+def rate_profile(mech, T, x=X_RATE):
+    """Main-reaction rate ``y phi(C)`` of an exact solution at coking time ``T``."""
+    if mech == "PE":
+        y, C = pe_exact(x, T)
+        return y * np.exp(-C)
+    if mech == "PH":
+        y, W = ph_exact(x, T)
+        return y / (1.0 + W)
+    y, C = ce_exact(x, [T])
+    return y[:, 0] * np.exp(-C[:, 0])
+
+
+def count_falling(mech):
+    """At how many of the 30 times does the rate fall strictly along the bed."""
+    return sum(bool(np.all(np.diff(rate_profile(mech, T)) < 0)) for T in T_RATE)
+
+
+for mech in ("PH", "CE"):
+    claims.exact(f"rate_falls_along_bed_{mech.lower()}_of_30", count_falling(mech),
+                 note="the rate y phi(C) falls strictly along the bed at T = 1 to 30, aL = 2 (201 points)")
+    brk("parallel-exponential law in place of the case named", f"rate_falls_along_bed_{mech.lower()}_of_30",
+        count_falling("PE"))
+_rph = rate_profile("PH", 10.0)
+claims.value("ph_rate_outlet_over_inlet_T10", _rph[-1] / _rph[0], rtol=1e-3)
+brk("parallel-exponential law in place of the hyperbolic", "ph_rate_outlet_over_inlet_T10",
+    rate_profile("PE", 10.0)[-1] / rate_profile("PE", 10.0)[0])
+print(f"rate at the outlet over the rate at the inlet, aL = 2, T = 10: PH "
+      f"{claims['ph_rate_outlet_over_inlet_T10']:.3f} (the rate falls along the bed), "
+      f"PE {rate_profile('PE', 10.0)[-1] / rate_profile('PE', 10.0)[0]:.2f} (it rises towards the moving ridge)")
+print(f"times, of 30 between T = 1 and 30, at which the rate falls strictly from the inlet to the outlet: "
+      f"PH {claims['rate_falls_along_bed_ph_of_30']}, CE {claims['rate_falls_along_bed_ce_of_30']}, "
+      f"PE {count_falling('PE')}")
 
 # %% [markdown]
 # **The profile diagnostic: when can a carbon assay show the slope?** The measure is the half-bed contrast
@@ -1072,7 +1147,7 @@ DH_MIX = [mixed_contrast(w) for w in W_GRID]
 a2.plot(W_GRID, DH_MIX, color="#4a4a4a", lw=2, marker="o", ms=4)
 a2.axhline(0, color="0.6", lw=0.8)
 a2.set(xlabel="consecutive weight $w$ in the mixed source $(1-w)y + w(1-y)$", ylabel=r"$\Delta_h$",
-       title="the stronger route sets the sign of the slope")
+       title="the larger rate coefficient sets the sign of the slope")
 a2.grid(alpha=0.25)
 fig.tight_layout()
 plt.show()
@@ -1106,6 +1181,8 @@ for name, d in SIG.items():
     claims.value(name, abs(d) / FLOOR, rtol=1e-6)
     brk("floor of two sigma on one assay (factor 2) instead of a difference of two", name, abs(d) / 2.0)
 
+claims.value("diag_sigma_pe_two_assays", np.sqrt(2.0) * abs(DH["diag_halfcontrast_pe_base"]) / FLOOR, rtol=1e-6)
+brk("one assay of each half instead of two", "diag_sigma_pe_two_assays", abs(DH["diag_halfcontrast_pe_base"]) / FLOOR)
 SECTIONS = (2, 3, 5, 10)
 SEC = {(m, k): slope_assay_limit(m, 2.0, 5.0, k) for m in ("PE", "CE") for k in SECTIONS}
 for k in SECTIONS[1:]:                                    # two sections: diag_sigma_max_pe_base
@@ -1156,6 +1233,30 @@ def mixed_half_exponent(deactivated, T=5.0):
 
 claims.value("mixed_w05_deactivated_exponent_T5", mixed_half_exponent(True), rtol=1e-3)
 brk("coking reaction not deactivated", "mixed_w05_deactivated_exponent_T5", mixed_half_exponent(False))
+
+
+def route_study(w, T, deactivated=(False, False), aL=2.0):
+    """End-to-end deposit ``C(L) - C(0)`` and the share of the coke from the reactant (bed average)."""
+    x, A, B = mixed_route_coke(w, aL, T, int(60 * T), deactivated=deactivated)
+    C = A + B
+    return float(C[-1] - C[0]), float(A.mean() / C.mean())
+
+
+_up, _share = route_study(0.6, 5.0)
+claims.value("mixed_w06_share_from_reactant_T5", _share, rtol=1e-2)
+brk("weights of the two routes exchanged (w -> 1 - w)", "mixed_w06_share_from_reactant_T5",
+    route_study(0.4, 5.0)[1])
+claims.exact("mixed_w06_deposit_ascends_T5", bool(_up > 0), margin=abs(_up) / 2.0, min_margin=1e-3)
+brk("weights of the two routes exchanged (w -> 1 - w)", "mixed_w06_deposit_ascends_T5",
+    bool(route_study(0.4, 5.0)[0] > 0))
+_d5, _ = route_study(0.3, 5.0, (True, False))
+_d20, _ = route_study(0.3, 20.0, (True, False))
+claims.exact("mixed_w03_parallel_deactivated_descends_T5", bool(_d5 < 0), margin=abs(_d5) / 1.5, min_margin=1e-3)
+claims.exact("mixed_w03_parallel_deactivated_ascends_T20", bool(_d20 > 0), margin=abs(_d20) / 2.7, min_margin=1e-3)
+brk("weights of the two routes exchanged (w -> 1 - w)", "mixed_w03_parallel_deactivated_descends_T5",
+    bool(route_study(0.7, 5.0, (True, False))[0] < 0))
+brk("both routes deactivated", "mixed_w03_parallel_deactivated_ascends_T20",
+    bool(route_study(0.3, 20.0, (True, True))[0] > 0))
 sec_rows = "\n".join(f"| {k} | {100 * SEC['PE', k]:.1f} % | {100 * SEC['CE', k]:.1f} % |" for k in SECTIONS)
 
 display(Markdown(f"""
@@ -1187,12 +1288,17 @@ at $10^3$; it drops below 20 % at $T = {claims['diag_ce_floor20_crossing_T']:.2f
 In this model $c(0) = 0$ at every $T$, because pure feed carries no product and the pellets have no internal
 gradients; with diffusion limitation the inlet pellets coke as well. So the paper's Sec. 7(a) verdict ("What is
 needed are careful experiments in which the carbon profile is actually measured") has a quantitative edge: the
-descending profile needs more than two sections. These limits count the random error of the assays only.
+descending profile at $\\alpha b\\eta = 5$ needs three sections ({100 * claims['diag_sigma_pe_3_sections']:.1f} % assays resolve
+it, against {100 * claims['diag_sigma_max_pe_base']:.1f} % for two halves), or two assays of each half
+({100 * claims['diag_sigma_pe_two_assays']:.1f} %). These limits count the random error of the assays only.
 
 **A mixed source.** With both routes first order and a consecutive weight $w$, the coke source is
 $(1-w)y + w(1-y)$. The profile still descends at $w = 0.3$ (half-bed contrast
 {claims['mixed_w03_halfcontrast']:+.2f} at $T = 5$) and ascends at $w = 0.7$
-({claims['mixed_w07_halfcontrast']:+.2f}): the slope shows the stronger route, not the only one. At
+({claims['mixed_w07_halfcontrast']:+.2f}): the slope shows which coking reaction has the larger rate coefficient, not
+which made more coke: at $w = 0.6$ the deposit ascends, although {100 * claims['mixed_w06_share_from_reactant_T5']:.0f} % of it
+came from the reactant ($aL = 2$, $T = 5$). The rule is for two first-order routes that are deactivated alike: with only
+the parallel route deactivated, the profile at $w = 0.3$ descends at $T = 5$ and ascends at $T = 20$. At
 $w = 1/2$ the source is $\\tfrac12$ whatever $y$ is, so the profile is *identically* flat
 (the bed gives $|\\Delta_h|$ below 1e-12, here {claims['mixed_w05_halfcontrast']:.0e}) and independent of
 $aL$, while the average coke grows linearly in time (exponent 1), or as $\\ln(1 + T/2)$ when the coking reaction
@@ -1751,7 +1857,7 @@ display(Markdown(f"""
   needs {100 * claims['diag_sigma_pe_3_sections']:.1f} % and with ten {100 * claims['diag_sigma_pe_10_sections']:.0f} %
   ($\\sigma$ relative to the bed average, two sigma on a fitted line). The descending profile fades as $1/t$ with the
   exponential law and as $1/\\sqrt{{t}}$ with the hyperbolic one, the ascending one roughly as $1/\\ln t$.
-- **The ridge in closed form**: $x^* = \\ln(e^T-1)$, the travelling hot spot of Sec. 7(b) (its speed falls from 2
+- **The ridge of the parallel-exponential case in closed form**: $x^* = \\ln(e^T-1)$, the travelling hot spot of Sec. 7(b) (its speed falls from 2
   at the inlet towards 1 in canonical variables). The paper does not print this form.
 """))
 

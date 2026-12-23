@@ -57,7 +57,7 @@ from pymrm import (ConvFluxTVD, compute_boundary_values, construct_coefficient_m
 
 __all__ = ["SolveFailed", "pe_exact", "ph_exact", "ce_exact", "pe2_exact", "pe_gamma_ode", "ei", "ce_patch",
            "patch_cbar", "slope_assay_limit",
-           "cbar_slope", "contrast_of_profile", "half_contrast", "Bed", "err_vs_exact"]
+           "cbar_slope", "contrast_of_profile", "half_contrast", "Bed", "err_vs_exact", "mixed_route_coke"]
 
 
 class SolveFailed(RuntimeError):
@@ -698,3 +698,48 @@ def err_vs_exact(mech, T_end, n, m, nrec=5, L=2.0, on_grid=True, return_bed=Fals
             ye, Ce = ye[:, 0], Ce[:, 0]
         ey, eC = max(ey, np.abs(y - ye).max()), max(eC, np.abs(C - Ce).max())
     return (ey, eC, bed) if return_bed else (ey, eC)
+
+
+def mixed_route_coke(w, L, T, m, n=160, deactivated=(False, False)):
+    """Coke laid down by each route of the mixed source, on the pymrm bed.
+
+    The source is ``(1 - w) y`` from the reactant plus ``w (1 - y)`` from the
+    product, each multiplied by the activity when its entry of ``deactivated``
+    is True. Same Heun march as :meth:`Bed.march`, with the two deposits kept apart.
+
+    Parameters
+    ----------
+    w : float
+        Consecutive weight.
+    L : float
+        Bed length ``a L``.
+    T : float
+        Final coking time.
+    m : int
+        Number of coking steps.
+    n : int, optional
+        Number of cells.
+    deactivated : tuple of bool, optional
+        Whether the activity multiplies the (reactant route, product route).
+
+    Returns
+    -------
+    x, A, B : numpy.ndarray
+        Cell centres, and the carbon (``alpha c``) from the reactant and from the product.
+    """
+    bed = Bed("MIX", L=L, n=n, w_mix=w)
+    A, B, y, dt = np.zeros(n), np.zeros(n), None, T / m
+
+    def rates(C, y):
+        phi = bed.activity(C)
+        return ((1.0 - w) * y * (phi if deactivated[0] else 1.0),
+                w * (1.0 - y) * (phi if deactivated[1] else 1.0))
+
+    for _ in range(m):
+        C = A + B
+        y = bed.solve_y(C, y)
+        a1, b1 = rates(C, y)
+        y2 = bed.solve_y(C + dt * (a1 + b1), y)
+        a2, b2 = rates(C + dt * (a1 + b1), y2)
+        A, B = A + 0.5 * dt * (a1 + a2), B + 0.5 * dt * (b1 + b2)
+    return bed.x_c, A, B

@@ -268,6 +268,20 @@
       "basis": "chosen",
       "note": "bed (200 cells, 316 steps) against the ODE in x, at T = 1 and 31.6; 1e-4 is a hundredth of the last digit quoted"
     },
+    "fig4_ce_read_vs_patch_gap": {
+      "kind": "bound",
+      "value": 0.019870672745743168,
+      "max": 0.025,
+      "basis": "tolerance",
+      "note": "the reading error of 0.01 in the logarithm, plus the width of the plotted line"
+    },
+    "fig4_ce_exact_above_read": {
+      "kind": "bound",
+      "value": 0.10714950235605017,
+      "min": 0.1,
+      "basis": "tolerance",
+      "note": "exact minus printed curve in the logarithm at 10, smaller of aL = 1 and 2"
+    },
     "fig4_ce_log_cbar_T10_exact": {
       "kind": "value",
       "value": 0.45400424699788866,
@@ -365,6 +379,21 @@
       "basis": "tolerance",
       "note": "rate at the located maximum against (1 + 1/(e^T - 1))/4"
     },
+    "rate_falls_along_bed_ph_of_30": {
+      "kind": "exact",
+      "value": 30,
+      "note": "the rate y phi(C) falls strictly along the bed at T = 1 to 30, aL = 2 (201 points)"
+    },
+    "rate_falls_along_bed_ce_of_30": {
+      "kind": "exact",
+      "value": 30,
+      "note": "the rate y phi(C) falls strictly along the bed at T = 1 to 30, aL = 2 (201 points)"
+    },
+    "ph_rate_outlet_over_inlet_T10": {
+      "kind": "value",
+      "value": 0.8680100349360796,
+      "rtol": 0.001
+    },
     "diag_halfcontrast_pe_base": {
       "kind": "value",
       "value": -0.24421527164212017,
@@ -435,6 +464,11 @@
       "value": 0.07553138684453381,
       "rtol": 1e-06
     },
+    "diag_sigma_pe_two_assays": {
+      "kind": "value",
+      "value": 0.12210763582106009,
+      "rtol": 1e-06
+    },
     "diag_sigma_pe_3_sections": {
       "kind": "value",
       "value": 0.11510501075139742,
@@ -489,6 +523,29 @@
       "kind": "value",
       "value": 0.570175852875082,
       "rtol": 0.001
+    },
+    "mixed_w06_share_from_reactant_T5": {
+      "kind": "value",
+      "value": 0.622949033661858,
+      "rtol": 0.01
+    },
+    "mixed_w06_deposit_ascends_T5": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.2388223564676466,
+      "min_margin": 0.001
+    },
+    "mixed_w03_parallel_deactivated_descends_T5": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.016439448504556697,
+      "min_margin": 0.001
+    },
+    "mixed_w03_parallel_deactivated_ascends_T20": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.14237095783063347,
+      "min_margin": 0.001
     },
     "pe_maxerr_y_n400": {
       "kind": "value",
@@ -935,6 +992,12 @@
     "pe2_bed_exponent_gap": [
       "coking reaction not deactivated (Bed without coking_deactivated=True)"
     ],
+    "fig4_ce_read_vs_patch_gap": [
+      "readings compared with the exact solution instead of (46)+(49)"
+    ],
+    "fig4_ce_exact_above_read": [
+      "readings compared with (46)+(49) instead of the exact solution"
+    ],
     "fig4_ce_log_cbar_T10_exact": [
       "PE cbar read as CE (mechanism swapped)"
     ],
@@ -989,6 +1052,15 @@
     "ridge_rate_vs_closed_T2": [
       "maximum read off the plotted 320 x 320 grid (row T = 1.9971)"
     ],
+    "rate_falls_along_bed_ph_of_30": [
+      "parallel-exponential law in place of the case named"
+    ],
+    "rate_falls_along_bed_ce_of_30": [
+      "parallel-exponential law in place of the case named"
+    ],
+    "ph_rate_outlet_over_inlet_T10": [
+      "parallel-exponential law in place of the hyperbolic"
+    ],
     "diag_halfcontrast_pe_base": [
       "half-bed means as averages over 400 nodes"
     ],
@@ -1032,6 +1104,9 @@
     "diag_sigma_max_ce_T1e3": [
       "floor of two sigma on one assay (factor 2) instead of a difference of two"
     ],
+    "diag_sigma_pe_two_assays": [
+      "one assay of each half instead of two"
+    ],
     "diag_sigma_pe_3_sections": [
       "profile taken at T = 20 instead of 5"
     ],
@@ -1058,6 +1133,18 @@
     ],
     "mixed_w05_deactivated_exponent_T5": [
       "coking reaction not deactivated"
+    ],
+    "mixed_w06_share_from_reactant_T5": [
+      "weights of the two routes exchanged (w -> 1 - w)"
+    ],
+    "mixed_w06_deposit_ascends_T5": [
+      "weights of the two routes exchanged (w -> 1 - w)"
+    ],
+    "mixed_w03_parallel_deactivated_descends_T5": [
+      "weights of the two routes exchanged (w -> 1 - w)"
+    ],
+    "mixed_w03_parallel_deactivated_ascends_T20": [
+      "both routes deactivated"
     ],
     "march_newton_vs_deferred": [
       "deferred sweeps stopped at a change of 1e-4"
