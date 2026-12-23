@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The dusty gas model"
-# description: "One diffusivity per species is not enough for a gas mixture in a pore when a reaction changes the number of moles. Against the dusty gas model it makes an inert gas uniform where its concentration varies by 24.4 %, and gives a pressure rise of 43 % where the model gives 16 % (equal wall and molecular resistance). A drift term repairs this only when all pair diffusivities are equal."
+# description: "One diffusivity per species is not enough for a gas mixture in a pore when a reaction changes the number of moles. Against the dusty gas model it makes an inert gas uniform where its concentration varies by 24.4 %, and gives a pressure rise of 41 % where the model gives 16 % (equal wall and molecular resistance). Using N_i - x_i N_t in the molecular resistance repairs this only when all pair diffusivities are equal."
 # categories: [sec:A, struct:S9, tier:T1, data:tier6, phase:gas]
 # date: 2026-08-01
 # ---
@@ -27,22 +27,22 @@
 # **Catalog ID:** `A4.3` · **Structure:** `S9` (coupled multicomponent transport) ·
 # **Tier:** T1
 #
-# **One diffusivity per species, $N_i = -D_i\nabla c_i$, is not enough for a gas
-# mixture in a pore when a reaction changes the number of moles.** In a spherical
-# pellet with a fast reaction A → 2B (Thiele modulus 20 or more), with the
-# resistances of the pore wall and of the collisions between molecules equal, the
-# dusty gas model without viscous flow makes an inert gas, which does not flow at
-# all, 24.4 % more concentrated at the surface than in the centre (half A, half
-# inert outside), where such a law makes it uniform; with pure A outside the pressure
-# in the centre is 1.16 times that outside, where such a law, with the diagonal of the
-# dusty gas matrix for its diffusivities, gives 1.43 times. A drift term $x_i N_t$,
-# with $N_t$ the total flux, removes both errors when all pair diffusivities are
-# equal, but not otherwise: when the inert's pair diffusivity with B is five times that
-# with A, its concentration at the surface is 0.878 times that in the centre in the
-# dusty gas model, and 1.14 times in the scalar form with drift. Viscous flow lowers
-# the centre pressure by 0.64 % or less in pores of 1 nm to 100 µm for hydrogen at
-# 1 atm with a viscosity of 2 × 10⁻⁵ Pa s. These are comparisons of models, not with
-# measurements.
+# **When a reaction changes the number of moles, one diffusivity per species,
+# $N_i = -D_i\nabla c_i$ with $D_i$ independent of the fluxes, is not enough for a gas
+# mixture in a pore, unless the molecules collide mainly with the pore wall.**
+# Take a fast reaction A → 2B (Thiele modulus 20 or more) in a spherical pellet, with
+# equal resistances from the wall and from other molecules for A at the surface, and no
+# viscous flow: in the dusty gas model an inert gas that does not flow is 24.4 % more
+# concentrated at the surface than in the centre (half A, half inert outside), where
+# such a law makes it uniform, and with pure A outside the centre pressure is 1.16 times
+# that outside, where the diagonal of the dusty gas matrix as $D_i$ gives 1.41 times.
+# Using $N_i - x_i N_t$, with $N_t$ the total flux, in the molecular resistance only
+# removes both errors when all pair diffusivities are equal, but when the inert's pair
+# diffusivity with B is five times that with A, its surface concentration is 0.878 times
+# that in the centre and this form gives 1.14 times. Viscous flow lowers the centre
+# pressure by 0.64 % at its largest, in pores of 1 nm to 100 µm, for hydrogen at 1 atm with an
+# assumed viscosity of 2 × 10⁻⁵ Pa s, about twice that of hydrogen. These are
+# comparisons of models, not with measurements.
 #
 # Inside a pore a molecule collides with other molecules and with the wall. The
 # **dusty gas model** handles both at once by treating the wall as a giant
@@ -60,14 +60,15 @@
 # wrong:
 #
 # - an **inert species with zero flux and a concentration that varies by tens of
-#   percent** across a pellet; without a drift term $x_i N_t$ a scalar closure makes
-#   that profile flat (with it, the scalar form is exact when all pair diffusivities
-#   are equal, and can have the wrong sign when they are not);
+#   percent** across a pellet; a scalar closure makes that profile flat unless it
+#   carries $N_i - x_i N_t$ in the molecular resistance, which is exact when all pair
+#   diffusivities are equal and can give the wrong sign when they are not;
 # - **uphill diffusion**, which no pore size rules out: what shrinks as the pore
 #   shrinks is the *composition window* in which it happens, and this page
 #   measures how;
-# - a **reaction-generated internal pressure**, which the scalar form without drift
-#   gives correctly only in the Knudsen limit, and the share of it that viscous flow
+# - a **reaction-generated internal pressure**, which the diagonal of the matrix, used
+#   as one diffusivity per species, gives correctly only in the Knudsen limit (eq. (109),
+#   which contains the flux ratios, gives it exactly), and the share of it that viscous flow
 #   removes, which grows with pore size.
 #
 # Everything below is the equations of Krishna and Wesselingh's 1997 review,
@@ -110,7 +111,8 @@ from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (RGAS, SYMMETRY, DustyGas, dirichlet, knudsen_D, pair_matrix,
                    capillary as _capillary, pellet as _pellet, capillary_bvp as _capillary_bvp,
-                   ms_bvp as _ms_bvp, pellet_centre as _pellet_centre)
+                   ms_bvp as _ms_bvp, pellet_centre as _pellet_centre,
+                   scalar_closure_centre as _scalar_closure_centre)
 
 PAGE_A42 = "A4.2-maxwell-stefan-vs-fick"      # cross-page: the printed pair diffusivities
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -283,7 +285,7 @@ claims = Claims(PAGE.split("-")[0])
 #   contribution [the third term on the right-hand side of eq. (109)] is not very
 #   serious; this result is typical (Haynes, 1978)". In that figure, read by eye,
 #   the viscous term raises the peak diffusivity from about 1.05 to about
-#   1.54 × 10⁻⁶ m²/s. This page computes what the term does to another quantity,
+#   1.54 × 10⁻⁶ m²/s (read by eye, about ± 2 × 10⁻⁸ m²/s each). This page computes what the term does to another quantity,
 #   the pressure in a pellet.
 # - p. 893: "Kaza and Jackson (1980) demonstrate the possibility of uphill
 #   diffusion within a catalyst particle, a phenomena impossible to explain with
@@ -454,13 +456,13 @@ for s, M in zip(SPEC, MOLAR):
 # eq. (87)'s off-diagonals, `knudsen=False` deletes the wall term, `face_rule`
 # takes the interior face composition from the left cell. Two scalar closures are
 # there for contrast: `scalar=True` replaces $[B^e]^{-1}$ by the inverse of its
-# diagonal, $N_i = -D_i\nabla c_i$; `scalar="drift"` adds a drift term,
+# diagonal, $N_i = -D_i\nabla c_i$; `scalar="drift"` (the scalar form with drift below)
+# enters the molecular resistance with $N_i - x_i N_t$ in place of $N_i$, with
+# $N_t = \sum_k N_k$ the total flux,
 #
 # $$
-# N_i\left(\frac{1}{\mathrm{D}^e_{iM}} + \frac{1}{D_{im}}\right)
-# = -\nabla c_i + \frac{x_i N_t}{D_{im}}, \qquad
+# \frac{N_i}{\mathrm{D}^e_{iM}} + \frac{N_i - x_i N_t}{D_{im}} = -\nabla c_i, \qquad
 # \frac{1}{D_{im}} = \frac{1}{1-x_i}\sum_{k\neq i}\frac{x_k}{\mathrm{D}^e_{ik}},
-# \qquad N_t = \sum_k N_k ,
 # $$
 #
 # the usual mixture-averaged form, with the diffusivity of Wilke's formula.
@@ -548,6 +550,11 @@ def pellet(nu_b, kn, phi, **kw):
 def pellet_centre(nu_b, kn, **kw):
     """Centre of a fully converted pellet by the composition route (no pymrm operator)."""
     return _pellet_centre(nu_b, kn, **{"mass_exp": KN_EXP, **kw})
+
+
+def scalar_closure_centre(nu_b, kn, **kw):
+    """Centre pressure of the closure without drift, grid-free, with this page's eq. (85)."""
+    return _scalar_closure_centre(nu_b, kn, **{"mass_exp": KN_EXP, **kw})
 
 
 def mid_flux(d0, xa=X_UP, xb=XB_CAP, n_cell=100, **kw):
@@ -750,6 +757,13 @@ def drift_study(contrast="drift", **kw):
 
 
 DR = drift_study()
+# the composition route is exact in the pair ratio: where the inert's gradient changes sign
+_sign = find_roots(lambda r: 0.5 / pellet_centre(2.0, 1.0, x_as=0.5, x_extra=0.5,
+                   pair_rel=np.array([[1, 1, 1], [1, 1, r], [1, r, 1]], float))[2] - 1.0,
+                   1.0, PAIR_RATIO, n_scan=33)
+if len(_sign["roots"]) != 1 or _sign["failed"]:
+    raise RuntimeError(f"sign change of the inert gradient: {_sign['message']}")
+SIGN_RATIO = _sign["roots"][0]
 print(f"c_C(surface)/c_C(centre) - 1; unequal pairs: D_CB = {PAIR_RATIO:.2f} D_CA, D_AB = D_CA")
 print(f"{'pairs':<9} {'Kn':>5} {'matrix':>9} {'scalar + drift':>15} {'composition route':>18}")
 for lab, rows in (("equal", DR["_eq"]), ("unequal", DR["_un"])):
@@ -773,10 +787,10 @@ here, whatever the Knudsen number**, and that is run, not asserted:
 replacing $[B^e]^{{-1}}$ by its diagonal and re-solving the same three pellets gives
 a variation below 1e-12 (here {IN['inert_scalar_closure_variation']:.0e}).
 
-**What is missing in these three pellets is the drift $x_C N_t$, not the matrix.**
+**What is missing in these three pellets is the $x_C N_t$ in the molecular resistance, not the matrix.**
 All their pair diffusivities are equal, and eq. (82) then reads
-$N_i(1/\mathrm{{D}}^e_{{iM}} + 1/\mathrm{{D}}^e) = -\nabla c_i + x_i N_t/\mathrm{{D}}^e$:
-one diffusivity per species plus drift. The scalar form with drift reproduces the
+$N_i/\mathrm{{D}}^e_{{iM}} + (N_i - x_i N_t)/\mathrm{{D}}^e = -\nabla c_i$,
+which is the scalar form with drift: one diffusivity per species. It reproduces the
 matrix there to within 1e-9 (here {DR['inert_drift_gap_equal_pairs']:.0e}).
 
 **The matrix is needed when the pair diffusivities differ.** Let the inert's pair
@@ -785,7 +799,8 @@ with hydrogen and with carbon dioxide. At $\mathrm{{Kn}} = 1$ the inert's concen
 at the surface is then *lower* than in the centre,
 {DR['inert_unequal_pairs_matrix_kn1']:.3f} times it, while the scalar form with drift
 still makes it *higher*, {DR['inert_unequal_pairs_drift_kn1']:.3f} times: the gradient has
-the wrong sign.
+the wrong sign; at $\mathrm{{Kn}} = 1$ it changes sign at $\mathrm{{D}}_{{CB}}/\mathrm{{D}}_{{CA}} =
+{SIGN_RATIO:.3f}$, which is $\nu_B$.
 The inert is pushed inwards by A and outwards by B; twice as much B leaves as A enters,
 but A now has the stronger grip. A total flux cannot tell the two apart. The composition
 route (`pellet_centre`, no grid and no pymrm operator) gives the matrix values in all six
@@ -1034,9 +1049,10 @@ diffusivity cannot give uphill diffusion. The scalar form with a drift term does
 it, but in the wrong compositions: at 10 nm for $x_{{\rm N_2}}$ between
 {DW['uphill_drift_window_lower_10nm']:.4f} and {DW['uphill_drift_window_upper_10nm']:.4f}
 at the near end, where the matrix has it between {DW['_matrix'][0]:.4f} and
-{DW['_matrix'][1]:.4f}. Page [`A4.9`](../A4.9-duncan-toor/index.ipynb) finds the same
-against measurements in free space: scalar diffusivities whose fluxes are made to sum to
-zero do give the reversal, with a larger error than Maxwell–Stefan.
+{DW['_matrix'][1]:.4f}. Page [`A4.9`](../A4.9-duncan-toor/index.ipynb) compares with
+measurements in free space: Wilke diffusivities with a correction flux that makes the
+fluxes sum to zero give the reversal too, with about twice the error of Maxwell–Stefan
+in the nitrogen difference.
 """))
 
 # %% [markdown]
@@ -1107,16 +1123,44 @@ def jackson_nu_study(**kw):
     return {"jackson_general_nu_dev": max(abs(v / (-(nu - 1) / 2) - 1) for nu, v in r), "_r": r}
 
 
+LADDER = (200, 400, 800)
+
+
+def p0_ext(nu_b, kn, phi, **kw):
+    """p0_of extrapolated to zero cell size from 200, 400 and 800 cells."""
+    return observed_orders(lambda n: p0_of(nu_b, kn, phi, n_cell=n, **kw), LADDER)["extrapolated"]
+
+
+def closure_centre(kn, contrast=True, **kw):
+    """Grid-free centre pressure: the closure without drift, or (contrast=False) the matrix."""
+    kw = {k: v for k, v in kw.items() if k in ("mass_ratio", "mass_exp")}   # what the route reads
+    if contrast:
+        return scalar_closure_centre(2.0, kn, **kw)
+    return float(pellet_centre(2.0, kn, **kw).sum())
+
+
 def scalar_pressure_study(contrast=True, **kw):
-    """Centre pressure of the closure without drift, at Kn = 1e4 and Kn = 1, and the matrix's."""
-    return {"p0_scalar_closure_knudsen": p0_of(2.0, KN_HI, PHI_HI, **{**kw, "scalar": contrast}),
-            "p0_scalar_closure_kn1": p0_of(2.0, 1.0, PHI_HI, **{**kw, "scalar": contrast}),
-            "p0_matrix_kn1": p0_of(2.0, 1.0, PHI_HI, **kw)}
+    """Centre pressure of the closure without drift, at Kn = 1e4 and Kn = 1, and the matrix's.
+
+    The closure's values come from the grid-free route; the matrix's is extrapolated to
+    zero cell size from 200, 400 and 800 cells."""
+    return {"p0_scalar_closure_knudsen": closure_centre(KN_HI, contrast, **kw),
+            "p0_scalar_closure_kn1": closure_centre(1.0, contrast, **kw),
+            "p0_matrix_kn1": p0_ext(2.0, 1.0, PHI_HI, **kw)}
+
+
+def scalar_grid_study(n_fine=1600, contrast=True, **kw):
+    """Gap of the finite-volume closure at ``n_fine`` cells from the grid-free route, Kn = 1."""
+    fv = p0_of(2.0, 1.0, PHI_HI, n_cell=n_fine, scalar=contrast, **kw)
+    return {"p0_scalar_closure_grid_gap": abs(fv / closure_centre(1.0, **kw) - 1.0),
+            "_fv": fv}
 
 
 JK = jackson_study()
 JN = jackson_nu_study()
 SP = scalar_pressure_study()
+SG = scalar_grid_study()
+SG_LADDER = [p0_of(2.0, 1.0, PHI_HI, n_cell=n, scalar=True) for n in LADDER] + [SG["_fv"]]
 print("Knudsen control (Kn = 1e4, phi = 60, 200 cells), pure A at the surface, mass conserved:")
 for nu, p in JK["_jack"]:
     print(f"  nu_B = {nu:.0f}   p_0/p = {p:.6f}   sqrt(nu_B) = {np.sqrt(nu):.6f}   dev {p/np.sqrt(nu)-1:+.2e}")
@@ -1134,8 +1178,12 @@ print(f"extrapolated departure from sqrt(2): {d4:+.4e} at Kn = 1e4, {d6:+.4e} at
       f"{d4phi:+.4e} at Kn = 1e4 and phi = 200")
 print("Kn x (p_0/(p sqrt(nu_B)) - 1) at Kn = 1e4, composition route: "
       + ", ".join(f"{v:.4f} for nu_B = {nu:.0f}" for nu, v in JN["_r"]))
-print(f"scalar closure without drift: p_0/p = {SP['p0_scalar_closure_knudsen']:.4f} at Kn = 1e4, "
-      f"{SP['p0_scalar_closure_kn1']:.4f} at Kn = 1 (matrix {SP['p0_matrix_kn1']:.4f})")
+print(f"closure without drift, grid-free route: p_0/p = {SP['p0_scalar_closure_knudsen']:.4f} at "
+      f"Kn = 1e4, {SP['p0_scalar_closure_kn1']:.5f} at Kn = 1 (matrix {SP['p0_matrix_kn1']:.4f}, "
+      f"extrapolated)")
+print("finite-volume closure at Kn = 1 on 200, 400, 800, 1600 cells: "
+      + ", ".join(f"{v:.5f}" for v in SG_LADDER)
+      + f"; gap of the finest from the grid-free route {SG['p0_scalar_closure_grid_gap']:.1e}")
 
 # %%
 display(Markdown(rf"""
@@ -1165,11 +1213,16 @@ at $\mathrm{{Kn}} = 10^4$.
 bulk-controlled pellet overstates the internal pressure by a factor approaching
 $\sqrt{{\nu_B}}$ itself.
 
-**A scalar closure without drift finds the same $\sqrt{{\nu_B}}$**, as the derivation
-above shows: in the Knudsen limit the matrix is diagonal
-({SP['p0_scalar_closure_knudsen']:.4f} at $\mathrm{{Kn}} = 10^4$). It keeps the rise when
-the pore widens, though: at $\mathrm{{Kn}} = 1$ it gives
-{SP['p0_scalar_closure_kn1']:.4f}, where the matrix gives {SP['p0_matrix_kn1']:.4f}.
+**The closure without drift that takes the diagonal of $[B^e]$ gives $\sqrt{{\nu_B}}$ at
+every Knudsen number** (pure $A$ outside, full conversion, $M_A = \nu_B M_B$): dividing its
+two flux laws gives $c_B + c_B^2/(2\mathrm{{Kn}}) = \sqrt{{\nu_B}} + \nu_B/(2\mathrm{{Kn}})$ in the
+centre, with root $c_B = \sqrt{{\nu_B}}$. That is right in the Knudsen limit
+({SP['p0_scalar_closure_knudsen']:.4f} at $\mathrm{{Kn}} = 10^4$) and wrong at
+$\mathrm{{Kn}} = 1$, where the matrix gives {SP['p0_matrix_kn1']:.4f}. The grid-free route
+(`scalar_closure_centre`, the integral of the two flux laws) gives
+{SP['p0_scalar_closure_kn1']:.4f} at $\mathrm{{Kn}} = 1$; the finite-volume closure
+approaches it from above as the grid is refined (printed above for 200, 400, 800 and 1600
+cells) and is within {SG['p0_scalar_closure_grid_gap']:.0e} of it on the finest.
 """))
 
 # %% [markdown]
@@ -1177,7 +1230,7 @@ the pore widens, though: at $\mathrm{{Kn}} = 1$ it gives
 #
 # The review, on p. 893, calls neglect of the viscous term "not very serious" for the
 # effective diffusivity of hydrogen in a reforming pellet, where its Fig. 55 shows
-# a change of up to about 45 % (read by eye). The quantity below is another one, the
+# a change of up to about 45 % (read by eye, about ± 2 × 10⁻⁸ m²/s on each value). The quantity below is another one, the
 # pressure in the centre of a pellet.
 #
 # The viscous term enters eq. (101) as
@@ -1207,8 +1260,9 @@ the pore widens, though: at $\mathrm{{Kn}} = 1$ it gives
 # both follow, and the cost of not doing that is measured at the end.
 
 # %%
-ETA_GAS = 2.0e-5                # Pa s, a representative gas viscosity, not from the
-                                # review; it enters only this group
+ETA_GAS = 2.0e-5                # Pa s, an assumed viscosity, about twice that of hydrogen,
+                                # not from the review; it enters only this group
+ETA_H2 = 0.9e-5                 # Pa s, hydrogen near 35 C (kinetic theory), for one comparison
 
 
 def d_visc_over_diM(d0, pois_den=POIS_DEN, kn_den=KN_DEN, p=P_ATM, T=T_REV, eta=ETA_GAS):
@@ -1262,9 +1316,6 @@ print(f"\nclosed form 3 p d_0/(32 eta v_bar) reproduces the assembled group to "
 # %%
 # One variable, d_0: Kn and D_visc/D^e_AM both follow it (A = H2, B its product).
 VISC_D0 = 10.0 ** np.arange(-9.0, -3.9, 0.25)     # 1 nm to 100 um, quarter decades
-LADDER = (200, 400, 800)
-
-
 def relief(d0, n_cell=200, pois_den=POIS_DEN, kn_den=KN_DEN, frozen_kn=None, **kw):
     """Relative change of p_0/p when the viscous term is kept, A -> 2B, phi = 60."""
     kn = float(kn_of(d0, 0, kn_den)) if frozen_kn is None else frozen_kn
@@ -1306,19 +1357,23 @@ HEAVY = dict(molar=MOLAR[2], d_ab=D_PAIR[(1, 2)])   # a second gas A: 44 g/mol, 
 
 
 def path_visc_study(pois_den=POIS_DEN, kn_den=KN_DEN):
-    """Viscous relief by the composition route: share of the rise, and a heavier gas."""
-    def both(d0, molar=MOLAR[0], d_ab=D_PAIR[(0, 1)]):
+    """Viscous relief by the composition route: share of the rise, a heavier gas, and the
+    largest change of hydrogen with its own viscosity."""
+    def both(d0, molar=MOLAR[0], d_ab=D_PAIR[(0, 1)], eta=ETA_GAS):
         dm = knudsen_D(d0, T_REV, molar, EPS_TAU, kn_den, KN_EXP)
-        dv = P_ATM * EPS_TAU * d0 ** 2 / (pois_den * ETA_GAS) / dm
+        dv = P_ATM * EPS_TAU * d0 ** 2 / (pois_den * eta) / dm
         a, b = (pellet_centre(2.0, EPS_TAU * d_ab / dm, dvisc=v).sum() for v in (0.0, dv))
         return (a - b) / (a - 1.0), 1.0 - b / a
 
     opt = minimize_scalar(lambda l: -both(10 ** l, **HEAVY)[1], bounds=(-8.0, -5.0),
                           method="bounded", options={"xatol": 1e-4})
-    return {"viscous_share_of_rise_1um": both(1e-6)[0], "viscous_share_of_rise_10um": both(1e-5)[0],
+    opt_h2 = minimize_scalar(lambda l: -both(10 ** l, eta=ETA_H2)[1], bounds=(-8.0, -5.0),
+                             method="bounded", options={"xatol": 1e-4})
+    return {"viscous_relief_hydrogen_own_viscosity_max": -opt_h2.fun,
+            "viscous_share_of_rise_1um": both(1e-6)[0], "viscous_share_of_rise_10um": both(1e-5)[0],
             "viscous_share_of_rise_100um": both(1e-4)[0], "viscous_relief_heavy_gas_max": -opt.fun,
             "viscous_composition_route_gap": abs(both(1e-6)[1] / VS["viscous_relief_1um_pore"] - 1),
-            "_heavy_d0": 10 ** opt.x}
+            "_heavy_d0": 10 ** opt.x, "_h2_d0": 10 ** opt_h2.x}
 
 
 VS = viscous_study()
@@ -1335,6 +1390,8 @@ print(f"\nextrapolated to zero cell size: {VS['viscous_relief_1nm_pore']:.3%} at
 print(f"share of the rise p_0/p - 1 that viscous flow removes: "
       f"{PV['viscous_share_of_rise_1um']:.1%} at 1 um, {PV['viscous_share_of_rise_10um']:.1%} at 10 um, "
       f"{PV['viscous_share_of_rise_100um']:.1%} at 100 um")
+print(f"hydrogen with eta = {ETA_H2:.1e} Pa s: largest change "
+      f"{PV['viscous_relief_hydrogen_own_viscosity_max']:.2%} at d_0 = {PV['_h2_d0'] * 1e9:.0f} nm")
 print(f"gas of 44 g/mol: largest change {PV['viscous_relief_heavy_gas_max']:.2%} at d_0 = "
       f"{PV['_heavy_d0'] * 1e9:.0f} nm")
 print(f"Kn frozen at {KN_HI:g} with the 1 um viscous group: "
@@ -1356,8 +1413,10 @@ axes[1].semilogx(d0n, [100 * abs(s[0]) for s in VS["_scan"]], "o-", lw=2, color=
 axes[1].axvline(VS["viscous_relief_worst_d0_nm"], color="C3", ls="--", lw=1.5)
 axes[1].set_xlabel(r"pore diameter $d_0$ / nm")
 axes[1].set_ylabel(r"change in $p_0/p$ when viscous flow is kept / %")
-axes[1].set_title("Viscous flow lowers p$_0$ by under a percent,\nbut removes most of the rise in a large pore\n"
-                  r"($A\rightarrow 2B$, H$_2$/$B$ at 1 atm, $\phi = 60$)")
+axes[1].set_title(f"Viscous flow lowers p$_0$ by at most {VS['viscous_relief_worst_over_pore_sizes']:.2%},\n"
+                  "but removes most of the rise in a large pore\n"
+                  r"($A\rightarrow 2B$, H$_2$/$B$ at 1 atm, $\phi = 60$, "
+                  rf"$\eta = {ETA_GAS * 1e5:.0f}\times10^{{-5}}$ Pa s)")
 plt.tight_layout(); plt.show()
 
 # %%
@@ -1377,8 +1436,9 @@ size). Over the whole range 1 nm to 100 µm the change is largest at
 {VS['viscous_relief_worst_at_kn']:.2f}$, and is **{VS['viscous_relief_worst_over_pore_sizes']:.2%}**
 there.
 
-**So for this gas the centre pressure changes by under a percent at every pore size
-from 1 nm to 100 µm, but the pressure rise does not.** Viscous flow removes
+**So for this gas and this assumed viscosity the centre pressure changes by at most
+{VS['viscous_relief_worst_over_pore_sizes']:.2%} at any pore size from 1 nm to 100 µm,
+but the pressure rise does not.** Viscous flow removes
 {PV['viscous_share_of_rise_1um']:.0%} of the rise at 1 µm,
 {PV['viscous_share_of_rise_10um']:.0%} at 10 µm and
 {PV['viscous_share_of_rise_100um']:.0%} at 100 µm. The change of $p_0$ stays small
@@ -1388,8 +1448,10 @@ come from the composition route, which has no grid; its change of $p_0$ at 1 µm
 with the extrapolated one to within 1e-3 of itself (here
 {PV['viscous_composition_route_gap']:.0e}).
 
-**How large the change gets depends on the gas.** The numbers above are for hydrogen
-with a viscosity of 2 × 10⁻⁵ Pa s and $\nu_B = 2$. The size is set by
+**How large the change gets depends on the gas and its viscosity.** The numbers above are
+for hydrogen with an assumed viscosity of {ETA_GAS * 1e5:.0f} × 10⁻⁵ Pa s, about twice that of
+hydrogen, and $\nu_B = 2$. With {ETA_H2 * 1e5:.1f} × 10⁻⁵ Pa s the largest change is
+{PV['viscous_relief_hydrogen_own_viscosity_max']:.1%}, at {PV['_h2_d0'] * 1e9:.0f} nm. The size is set by
 $(9/32)\,p\mathrm{{D}}_{{AB}}/(\eta\bar v_A^2)$, the product of the two groups, which
 contains neither the pore size nor, since $\mathrm{{D}}_{{AB}} \propto 1/p$, the pressure:
 {VG['kn_1um'] * VG['visc_group_1um']:.3f} here. For a gas of 44 g/mol with a pair
@@ -1792,7 +1854,7 @@ STUDIES = {"bmatrix": BM, "transcription": TR, "inert": IN, "window_1mm": UW,
            "jackson": JK, "visc_group": VG, "viscous": VS, "collocation": V1,
            "eq103": V2, "graham": V3, "prefactor": PF, "v4": V4, "eq109": V5,
            "exponents": V6, "drift": DR, "drift_window": DW, "jackson_nu": JN,
-           "scalar_pressure": SP, "bundle": BU, "path_visc": PV}
+           "scalar_pressure": SP, "scalar_grid": SG, "bundle": BU, "path_visc": PV}
 ALL = {k: v for s in STUDIES.values() for k, v in s.items() if not k.startswith("_")}
 BOUNDS = {
     "bmatrix_wall_free_null_vector": dict(max=1e-14, basis="identity",
@@ -1858,6 +1920,9 @@ BOUNDS = {
              "kernels (2.2e-3 of itself) is too large for a value claim: held to a band"),
     "maxwell_stefan_tol_effect": dict(max=0.02, basis="tolerance",
         note="tenfold tighter Newton tolerance at 1 mm, relative to the departure"),
+    "p0_scalar_closure_grid_gap": dict(max=1e-4, basis="chosen",
+        note="finite-volume closure on 1600 cells against the grid-free route at Kn = 1, phi = 60; "
+             "the ladder 200, 400, 800, 1600 is printed, and 200 cells would give 9e-3"),
     "eq109_collapse_worst": dict(max=1e-10, basis="identity",
         note="2x2 inversion against eq. (109), face by face"),
 }
@@ -1937,6 +2002,8 @@ ROWS = [
     ("matrix in place of the closure without drift: centre pressure",
      scalar_pressure_study, dict(contrast=False)),
     ("eq. (87) off-diagonals x 0.9: centre pressure at Kn = 1", scalar_pressure_study, SIGN),
+    ("closure without drift on 200 cells in place of 1600: gap from the grid-free route",
+     scalar_grid_study, dict(n_fine=200)),
     ("M_B/M_A = 1 (mass not conserved): departure for nu_B = 2, 3, 4", jackson_nu_study,
      dict(mass_ratio=1.0)),
     ("B0 without the factor eps/tau: flux of a bundle", bundle_study, dict(b0_factor=1.0)),
@@ -1969,7 +2036,7 @@ BASE = {bmatrix_study: BM, transcription_study: TR, inert_study: IN,
         visc_group_study: VG, viscous_study: VS, collocation_study: V1,
         eq103_study: V2, graham_study: V3, prefactor_study: PF, v4_study: V4,
         eq109_study: V5, exponent_study: V6, drift_study: DR, drift_window_study: DW,
-        jackson_nu_study: JN, scalar_pressure_study: SP, bundle_study: BU,
+        jackson_nu_study: JN, scalar_pressure_study: SP, scalar_grid_study: SG, bundle_study: BU,
         path_visc_study: PV}                       # each study's baseline result
 claims.define_rows([r[0] for r in ROWS])
 BREAK = []
@@ -2020,8 +2087,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   $\mathrm{D}_{\rm visc}/\mathrm{D}^e_{iM} = 3pd_0/(32\eta\bar v_i)$ cannot be
 #   swept alone, because eq. (85) makes the Knudsen number a function of the same
 #   $d_0$. Tying both to $d_0$, viscous flow changes the pellet-centre pressure by
-#   under a percent from 1 nm to 100 µm for hydrogen with a viscosity of
-#   2 × 10⁻⁵ Pa s and $\nu_B = 2$ (about 2 % for a gas of 44 g/mol), although it
+#   0.64 % at the largest, from 1 nm to 100 µm, for hydrogen with an assumed viscosity of
+#   2 × 10⁻⁵ Pa s, about twice that of hydrogen, and $\nu_B = 2$ (about 2 % for a gas of
+#   44 g/mol), although it
 #   removes 69 % of the pressure rise in a 10 µm pore; freezing Kn instead
 #   overstates the 1 µm figure about elevenfold.
 # - **Kaza & Jackson's uphill diffusion, given the right axis**: the threshold
@@ -2031,7 +2099,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   case of a closed form the solver reproduces, with the relative departure at large
 #   Kn, $(\nu_B-1)/(2\,\mathrm{Kn})$, measured for $\nu_B = 2, 3, 4$.
 # - **What a scalar diffusivity misses, with and without drift**: the inert species in a
-#   reacting pellet. Without drift its profile is flat; with drift it is right for
+#   reacting pellet. Without drift its profile is flat; with $N_i - x_i N_t$ in the molecular
+#   resistance it is right for
 #   equal pair diffusivities and can have the wrong sign for unequal ones.
 #
 # What this page does **not** do: it compares nothing with a measurement (data tier
@@ -2069,8 +2138,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **A screening rule that falls out, and a trap inside it.** Before reaching for
 # the full matrix, form two ratios: $\mathrm{Kn} = \mathrm{D}^e_{ij}/\mathrm{D}^e_{iM}$
 # and $3pd_0/(32\eta\bar v_i)$. If the first is small the species are strongly
-# coupled and a scalar diffusivity without a drift term will mislead; with one it is
-# exact only if all pair diffusivities are equal. The second says how much viscous
+# coupled, and a law without drift misleads unless the total flux is zero and all pair
+# diffusivities are equal; the form `scalar="drift"`, with $N_i - x_i N_t$ in the
+# molecular resistance, is exact only if all pair diffusivities are equal. The second says how much viscous
 # conductance the pore has. **They are not independent**: the first is inverse-linear
 # in $d_0$ and the second linear, so a sweep that holds one fixed while varying the
 # other describes no pore that exists. If two dimensionless groups share a physical

@@ -40,8 +40,10 @@ adds: >
   alone because Kn depends on the same d0; tying both to d0, viscous flow changes
   the pellet-centre pressure by 0.634 % <!-- claim: viscous_relief_1um_pore --> at
   1 um and by 0.640 % <!-- claim: viscous_relief_worst_over_pore_sizes --> at most
-  from 1 nm to 100 um, for hydrogen with a viscosity of 2e-5 Pa s and nu_B = 2
-  (2.09 % <!-- claim: viscous_relief_heavy_gas_max --> for a gas of 44 g/mol), although
+  from 1 nm to 100 um, for hydrogen with an assumed viscosity of 2e-5 Pa s, about twice
+  that of hydrogen, and nu_B = 2 (2.09 % <!-- claim: viscous_relief_heavy_gas_max --> for a
+  gas of 44 g/mol; 1.2 % <!-- claim: viscous_relief_hydrogen_own_viscosity_max --> for
+  hydrogen with 9e-6 Pa s), although
   it removes 68.7 % <!-- claim: viscous_share_of_rise_10um --> of the pressure rise
   in a 10 um pore; freezing Kn overstates the 1 um figure
   10.9 <!-- claim: viscous_fixed_kn_overstatement --> fold. Uphill diffusion has
@@ -52,8 +54,8 @@ adds: >
   p0 = sqrt(nu_B) p is the Knudsen corner of a closed form, with a relative departure of
   -(nu_B - 1)/(2 Kn) at large Kn. An inert species with zero flux varies by
   24.4 % <!-- claim: inert_concentration_variation_kn1 --> at Kn = 1 where a
-  scalar closure without a drift term gives a flat profile; with drift the scalar form
-  is exact for equal pair diffusivities and has a gradient of the wrong sign (surface over
+  scalar closure without drift gives a flat profile; with N_i - x_i N_t in the molecular
+  resistance the scalar form is exact for equal pair diffusivities and has a gradient of the wrong sign (surface over
   centre 1.141 <!-- claim: inert_unequal_pairs_drift_kn1 --> against
   0.878 <!-- claim: inert_unequal_pairs_matrix_kn1 -->) when the inert's pair diffusivity
   with B is 4.96 times that with A.

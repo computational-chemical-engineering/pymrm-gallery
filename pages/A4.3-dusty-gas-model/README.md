@@ -1,20 +1,21 @@
 # A4.3: The dusty gas model
 
-**One diffusivity per species, N_i = -D_i ∇c_i, is not enough for a gas
-mixture in a pore when a reaction changes the number of moles.** In a spherical
-pellet with a fast reaction A → 2B (Thiele modulus 20 or more), with the
-resistances of the pore wall and of the collisions between molecules equal, the
-dusty gas model without viscous flow makes an inert gas, which does not flow at
-all, 24.4 % <!-- claim: inert_concentration_variation_kn1 --> more concentrated at the surface than in the centre (half A, half
-inert outside), where such a law makes it uniform; with pure A outside the pressure
-in the centre is 1.16 <!-- claim: p0_matrix_kn1 --> times that outside, where such a law, with the diagonal of the
-dusty gas matrix for its diffusivities, gives 1.43 <!-- claim: p0_scalar_closure_kn1 --> times. A drift term x_i N_t,
-with N_t the total flux, removes both errors when all pair diffusivities are
-equal, but not otherwise: when the inert's pair diffusivity with B is five times that
-with A, its concentration at the surface is 0.878 <!-- claim: inert_unequal_pairs_matrix_kn1 --> times that in the centre in the
-dusty gas model, and 1.14 <!-- claim: inert_unequal_pairs_drift_kn1 --> times in the scalar form with drift. Viscous flow lowers
-the centre pressure by 0.64 % <!-- claim: viscous_relief_worst_over_pore_sizes --> or less in pores of 1 nm
-to 100 µm for hydrogen at 1 atm with a viscosity of 2 × 10⁻⁵ Pa s. These are
+**When a reaction changes the number of moles, one diffusivity per species,
+N_i = −D_i ∇c_i with D_i independent of the fluxes, is not enough for a gas
+mixture in a pore, unless the molecules collide mainly with the pore wall.**
+Take a fast reaction A → 2B (Thiele modulus 20 or more) in a spherical pellet, with
+equal resistances from the wall and from other molecules for A at the surface, and no
+viscous flow: in the dusty gas model an inert gas that does not flow is
+24.4 % <!-- claim: inert_concentration_variation_kn1 --> more concentrated at the surface than in the centre (half A, half
+inert outside), where such a law makes it uniform, and with pure A outside the centre
+pressure is 1.16 <!-- claim: p0_matrix_kn1 --> times that outside, where the diagonal of the dusty gas matrix as D_i
+gives 1.41 <!-- claim: p0_scalar_closure_kn1 --> times. Using N_i − x_i N_t, with N_t the total flux, in the molecular
+resistance only removes both errors when all pair diffusivities are equal, but when the
+inert's pair diffusivity with B is five times that with A, its surface concentration is
+0.878 <!-- claim: inert_unequal_pairs_matrix_kn1 --> times that in the centre and this form gives
+1.14 <!-- claim: inert_unequal_pairs_drift_kn1 --> times. Viscous flow lowers the centre pressure by
+0.64 % <!-- claim: viscous_relief_worst_over_pore_sizes --> at its largest, in pores of 1 nm to 100 µm, for hydrogen at 1 atm with an
+assumed viscosity of 2 × 10⁻⁵ Pa s, about twice that of hydrogen. These are
 comparisons of models, not with measurements.
 
 Pore diffusion in its *n*-component form: the matrix that one effective
@@ -41,9 +42,10 @@ viscous term's effect on the pellet pressure, and one theorem.
    (conservation, not a prediction) with a concentration that varies between the
    centre and the surface by 24.4 % <!-- claim: inert_concentration_variation_kn1 -->
    at Kn = 1 and 45.1 % <!-- claim: inert_concentration_variation_kn0p1 --> at
-   Kn = 10⁻¹. A scalar closure **without the drift term x_i N_t**, run on the
-   same pellets, gives a variation of at most 1e-12 <!-- claim: inert_scalar_closure_variation -->. With it, and with the equal
-   pair diffusivities of these pellets, the scalar form is exact (to at most
+   Kn = 10⁻¹. A scalar closure **without drift**, run on the
+   same pellets, gives a variation of at most 1e-12 <!-- claim: inert_scalar_closure_variation -->. With N_i − x_i N_t, N_t the
+   total flux, in the molecular resistance, and with the equal pair diffusivities of these pellets,
+   the scalar form is exact (to at most
    1e-9 <!-- claim: inert_drift_gap_equal_pairs -->). With the inert's pair diffusivity with B 4.96 times that with A it
    has the wrong sign: the surface concentration is 1.141 <!-- claim: inert_unequal_pairs_drift_kn1 --> times that in the
    centre, where the matrix gives 0.878 <!-- claim: inert_unequal_pairs_matrix_kn1 --> times (Kn = 1). The review's own
@@ -61,8 +63,8 @@ viscous term's effect on the pellet pressure, and one theorem.
    1.09e-4 <!-- claim: uphill_window_halfwidth_1nm --> at 1 nm, a log–log slope of
    0.976 <!-- claim: uphill_window_width_slope_in_d0 --> in d₀. Every edge and
    threshold is a root found by a scan of the whole physical range. A scalar form
-   without drift gives no uphill diffusion; with drift it gives it in the wrong
-   compositions: at 10 nm for x_N2 from 0.5004 <!-- claim: uphill_drift_window_lower_10nm --> to
+   without drift gives no uphill diffusion; with N_i − x_i N_t in the molecular resistance it
+   gives it in the wrong compositions: at 10 nm for x_N2 from 0.5004 <!-- claim: uphill_drift_window_lower_10nm --> to
    0.5416 <!-- claim: uphill_drift_window_upper_10nm -->, where the matrix has it just below 0.5.
 3. **Jackson's** *p*₀ = √ν_B *p* is the corner case of
    *p*₀/*p* = 1 + (ν_B √(M_B/M_A) − 1)·x_A,s, needing pure A at the surface,
@@ -71,8 +73,10 @@ viscous term's effect on the pellet pressure, and one theorem.
    Kn = 10⁻²). At large Kn the centre falls short of √2 by the fraction 1/(2 Kn):
    Kn times the relative departure, extrapolated to zero cell size, is
    -0.4999 <!-- claim: jackson_dev_times_kn -->; for ν_B = 2, 3, 4 the fraction is (ν_B − 1)/(2 Kn).
-   A scalar closure without drift gives √2 too in the Knudsen limit, but
-   1.426 <!-- claim: p0_scalar_closure_kn1 --> at Kn = 1, where the matrix gives 1.162 <!-- claim: p0_matrix_kn1 -->.
+   The closure without drift that takes the diagonal of the matrix gives
+   √ν_B at every Kn, by a grid-free integral of its two flux laws; that is right in the Knudsen limit and wrong
+   at Kn = 1, where it gives 1.41 <!-- claim: p0_scalar_closure_kn1 --> and the matrix gives 1.162 <!-- claim: p0_matrix_kn1 -->.
+   The finite-volume closure is within 2.2e-5 <!-- claim: p0_scalar_closure_grid_gap --> of the grid-free value on 1600 cells.
 4. **What viscous flow does to the pellet pressure.** The screening group from the
    review's eqs. (85), (91) and (106) is
    D_visc/Ðᵉ_iM = 3 *p* d₀/(32 η v̄_i), 2.64e-4 <!-- claim: visc_group_1nm --> for
@@ -85,13 +89,15 @@ viscous term's effect on the pellet pressure, and one theorem.
    0.640 % <!-- claim: viscous_relief_worst_over_pore_sizes -->, at
    744 <!-- claim: viscous_relief_worst_d0_nm --> nm where
    Kn = 0.187 <!-- claim: viscous_relief_worst_at_kn --> (all extrapolated to zero
-   cell size), for hydrogen with a viscosity of 2 × 10⁻⁵ Pa s and ν_B = 2; for a
+   cell size), for hydrogen with an assumed viscosity of 2 × 10⁻⁵ Pa s, about twice that of
+   hydrogen, and ν_B = 2 (with 9 × 10⁻⁶ Pa s the largest change is
+   1.2 % <!-- claim: viscous_relief_hydrogen_own_viscosity_max -->); for a
    gas of 44 g/mol with a pair diffusivity of 1.68 × 10⁻⁵ m²/s the largest change is
    2.09 % <!-- claim: viscous_relief_heavy_gas_max -->. Of the pressure *rise* viscous flow removes much more:
    18.3 % <!-- claim: viscous_share_of_rise_1um --> at 1 µm, 68.7 % <!-- claim: viscous_share_of_rise_10um --> at 10 µm and
    95.6 % <!-- claim: viscous_share_of_rise_100um --> at 100 µm. The review calls neglect of the viscous term "not
    very serious" for another quantity, the effective diffusivity of hydrogen in
-   reforming, where its Fig. 55 shows a change of up to about 45 % (read by eye). Freezing Kn at 10⁴ instead gives
+   reforming, where its Fig. 55 shows a change of up to about 45 % (read by eye, about ± 2 × 10⁻⁸ m²/s on each value). Freezing Kn at 10⁴ instead gives
    6.90 % <!-- claim: viscous_relief_fixed_kn_artefact --> at the 1 µm viscous
    group, 10.9 <!-- claim: viscous_fixed_kn_overstatement --> times what a 1 µm
    pore shows.
@@ -191,11 +197,11 @@ every face) and the studies are the page's own.
   0.187 <!-- claim: viscous_relief_worst_at_kn -->, found by a bounded maximisation of
   the extrapolated change.
 - 2026-12-23: "Three things fall out that the scalar form cannot express at all" and "any scalar closure with a finite positive diffusivity forces that variation to be exactly zero"
-  hold only without a drift term. With the drift x_i N_t the scalar form is exact for the
-  equal pair diffusivities of those pellets, and the pressure √ν_B is a scalar result in
+  hold only without a drift term. With N_i − x_i N_t in the molecular resistance the scalar
+  form is exact for the equal pair diffusivities of those pellets, and the pressure √ν_B is a scalar result in
   the Knudsen limit. The matrix is needed when the pair diffusivities differ.
 - 2026-12-23: "no scalar closure shows it at any pore size", said of uphill diffusion, holds
-  only without drift; with drift it appears, in the wrong compositions.
+  only without drift; with drift it appears at 10 nm, in the wrong compositions.
 - 2026-12-23: the review's remark that neglect of the viscous term is not very serious was
   presented as a statement on the pellet pressure whose size is not given. The review
   makes it of the effective diffusivity of hydrogen, and its Fig. 55
@@ -209,6 +215,9 @@ every face) and the studies are the page's own.
   published number changes, because ε/τ = 1 here.
 - 2026-12-23: nitrogen was said to be "dragged by the much larger hydrogen flux going the
   other way". Carbon dioxide drags it; hydrogen opposes it.
+- 2026-12-23: "under a percent at every pore size" holds for the assumed viscosity of
+  2 × 10⁻⁵ Pa s, about twice that of hydrogen. With 9 × 10⁻⁶ Pa s the largest change
+  of the centre pressure is 1.2 % <!-- claim: viscous_relief_hydrogen_own_viscosity_max -->.
 - 2026-12-23: that the viscous term is not serious at every pore size, "not just for
   catalysts", was computed for one gas. The largest change is 0.640 % <!-- claim: viscous_relief_worst_over_pore_sizes --> for hydrogen and
   2.09 % <!-- claim: viscous_relief_heavy_gas_max --> for a gas of 44 g/mol.

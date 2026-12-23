@@ -349,6 +349,37 @@ def pellet_centre(nu_b, kn, x_as=1.0, x_extra=0.0, mass_ratio=None, dvisc=0.0, p
     return np.array([0.0, sol.y[0, -1], sol.y[1, -1]])
 
 
+def scalar_closure_centre(nu_b, kn, mass_ratio=None, mass_exp=-0.5):
+    """Centre pressure of the closure without drift in a fully converted pellet, grid-free.
+
+    Pure A at the surface, ``N_B = -nu_B N_A``, ``c_A = 0`` in the centre, scaling
+    of ``pellet``. The closure is ``N_i = -grad c_i / d_i`` with ``d_i`` the
+    diagonal of ``[B^e]``: ``d_A = 1/D^e_AM + c_B/kn`` and
+    ``d_B = 1/D^e_BM + c_A/kn``. Dividing the two flux laws removes length, rate
+    and geometry: ``d_A dc_B = -nu_B d_B dc_A``, which integrates from the surface
+    (``c_A = 1``, ``c_B = 0``) to the centre as
+    ``c_B/D_AM + c_B**2/(2 kn) = nu_B (1/D_BM + 1/(2 kn))``. Uses no pymrm operator.
+
+    Parameters
+    ----------
+    nu_b, kn : float
+        Stoichiometric coefficient of B and the Knudsen number of the pellet.
+    mass_ratio : float, optional
+        ``M_B/M_A``; ``1/nu_b`` (mass conserved) by default.
+    mass_exp : float
+        Exponent of eq. (85): ``D^e_BM/D^e_AM = mass_ratio**mass_exp``.
+
+    Returns
+    -------
+    float
+        Total concentration in the centre over that at the surface, ``c_B``.
+    """
+    mr = (1.0 / nu_b) if mass_ratio is None else mass_ratio
+    inv_a, inv_b = 1.0, 1.0 / mr ** mass_exp
+    rhs = nu_b * (inv_b + 0.5 / kn)
+    return float((-inv_a + np.sqrt(inv_a ** 2 + 2.0 * rhs / kn)) * kn)
+
+
 def capillary_bvp(d0, xa, xb, *, molar, dij_ct, T, p, L, eps_tau=1.0, kn_den=3.0,
                   mass_exp=-0.5, nz=41, tol=1e-10):
     """Eq. (82) as an ODE system in ``c_i`` with the fluxes as unknown parameters.

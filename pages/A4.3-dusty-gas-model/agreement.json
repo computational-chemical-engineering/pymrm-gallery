@@ -424,18 +424,25 @@
     },
     "p0_scalar_closure_knudsen": {
       "kind": "value",
-      "value": 1.4142146468370562,
+      "value": 1.4142135623740337,
       "rtol": 1e-06
     },
     "p0_scalar_closure_kn1": {
       "kind": "value",
-      "value": 1.4263794170855006,
+      "value": 1.414213562373095,
       "rtol": 1e-06
     },
     "p0_matrix_kn1": {
       "kind": "value",
-      "value": 1.1616301107196847,
+      "value": 1.1621942376557153,
       "rtol": 1e-06
+    },
+    "p0_scalar_closure_grid_gap": {
+      "kind": "bound",
+      "value": 2.187107496043339e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "finite-volume closure on 1600 cells against the grid-free route at Kn = 1, phi = 60; the ladder 200, 400, 800, 1600 is printed, and 200 cells would give 9e-3"
     },
     "bundle_flux_dev": {
       "kind": "bound",
@@ -443,6 +450,11 @@
       "max": 1e-10,
       "basis": "identity",
       "note": "eps/tau multiplies the Knudsen and the viscous term alike"
+    },
+    "viscous_relief_hydrogen_own_viscosity_max": {
+      "kind": "value",
+      "value": 0.01237923117646178,
+      "rtol": 1e-06
     },
     "viscous_share_of_rise_1um": {
       "kind": "value",
@@ -733,11 +745,17 @@
     "p0_matrix_kn1": [
       "eq. (87) off-diagonals x 0.9: centre pressure at Kn = 1"
     ],
+    "p0_scalar_closure_grid_gap": [
+      "closure without drift on 200 cells in place of 1600: gap from the grid-free route"
+    ],
     "jackson_general_nu_dev": [
       "M_B/M_A = 1 (mass not conserved): departure for nu_B = 2, 3, 4"
     ],
     "bundle_flux_dev": [
       "B0 without the factor eps/tau: flux of a bundle"
+    ],
+    "viscous_relief_hydrogen_own_viscosity_max": [
+      "eq. (91) 32 -> 8: composition route"
     ],
     "viscous_share_of_rise_1um": [
       "eq. (91) 32 -> 8: composition route"
@@ -771,8 +789,8 @@
     ]
   },
   "rows": {
-    "defined": 49,
-    "recorded": 49
+    "defined": 50,
+    "recorded": 50
   },
   "rows_missing_only": [
     "wall term deleted: collocation and grid"

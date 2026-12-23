@@ -46,3 +46,12 @@ def test_pellet_knudsen_limit():
     """A -> 2B under Knudsen control approaches sqrt(2) at the centre."""
     m, c = model.pellet(2.0, 1e4, 60.0)
     assert abs(m.faces(c)[0][0].sum() / np.sqrt(2.0) - 1.0) < 1e-4
+
+
+def test_scalar_closure_centre_against_finite_volume():
+    """The grid-free root equals sqrt(nu_B) and the 200-cell closure approaches it."""
+    for nu, kn in ((2.0, 1.0), (3.0, 0.1), (4.0, 10.0)):
+        assert abs(model.scalar_closure_centre(nu, kn) / np.sqrt(nu) - 1.0) < 1e-12
+    m, c = model.pellet(2.0, 1.0, 60.0, scalar=True, n_cell=400)
+    fv = float(m.faces(c)[0][0].sum())
+    assert 0.0 < fv / model.scalar_closure_centre(2.0, 1.0) - 1.0 < 5e-3
