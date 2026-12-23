@@ -2,10 +2,10 @@
   "page": "F3.1",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -106,19 +106,14 @@
       "value": 8.234257264829093,
       "rtol": 0.0001
     },
-    "vkh_worst_ha_over_ei": {
-      "kind": "value",
-      "value": 1.6468514529658187,
-      "rtol": 0.0001
-    },
     "decoursey_worst_ha": {
       "kind": "value",
       "value": 1.4267572383876628,
       "rtol": 0.0001
     },
-    "decoursey_worst_ha_over_ei": {
+    "decoursey_worst_ha_lowest": {
       "kind": "value",
-      "value": 0.014267572383876628,
+      "value": 1.2969506554698627,
       "rtol": 0.0001
     },
     "decoursey_pfo_limit_max_error_pct": {
@@ -151,6 +146,16 @@
       "max": 0.0001,
       "basis": "chosen",
       "note": "F3.2's graded, extrapolated reference against this page's uniform 400-cell film, at the same three E_i"
+    },
+    "vkh_any_ei_worst_error_pct": {
+      "kind": "value",
+      "value": 2.795458317021613,
+      "rtol": 1e-06
+    },
+    "vkh_any_ei_worst_e_i": {
+      "kind": "value",
+      "value": 2.5217221896648656,
+      "rtol": 0.0001
     }
   },
   "quoted": {
@@ -175,17 +180,20 @@
     "vkh_worst_ha": [
       "8.23"
     ],
-    "vkh_worst_ha_over_ei": [
-      "1.65"
-    ],
     "decoursey_worst_error_pct": [
       "8.73"
     ],
     "decoursey_worst_ha": [
       "1.43"
     ],
-    "decoursey_worst_ha_over_ei": [
-      "0.0143"
+    "decoursey_worst_ha_lowest": [
+      "1.30"
+    ],
+    "vkh_any_ei_worst_error_pct": [
+      "2.80"
+    ],
+    "vkh_any_ei_worst_e_i": [
+      "2.52"
     ],
     "decoursey_pfo_limit_max_error_pct": [
       "8.81"
@@ -250,10 +258,6 @@
       "VKH divided by E_i instead of E_i - 1",
       "worst points read off the 55-point scan, not refined"
     ],
-    "vkh_worst_ha_over_ei": [
-      "VKH divided by E_i instead of E_i - 1",
-      "worst points read off the 55-point scan, not refined"
-    ],
     "vkh_worst_vs_f32_rootfound_rel": [
       "VKH divided by E_i instead of E_i - 1"
     ],
@@ -269,8 +273,14 @@
     "decoursey_worst_ha": [
       "worst points read off the 55-point scan, not refined"
     ],
-    "decoursey_worst_ha_over_ei": [
+    "decoursey_worst_ha_lowest": [
       "worst points read off the 55-point scan, not refined"
+    ],
+    "vkh_any_ei_worst_error_pct": [
+      "F3.2's q taken for E_i at its worst point"
+    ],
+    "vkh_any_ei_worst_e_i": [
+      "F3.2's q taken for E_i at its worst point"
     ],
     "decoursey_pfo_limit_max_error_pct": [
       "DeCoursey limit against sqrt(1 + Ha^2) (exact by construction)"
@@ -283,8 +293,8 @@
     ]
   },
   "rows": {
-    "defined": 13,
-    "recorded": 13
+    "defined": 14,
+    "recorded": 14
   },
   "rows_nan": {
     "decoursey_worst_share_of_pfo_limit": [
