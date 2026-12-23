@@ -164,10 +164,10 @@ def _pair_xy(d, c1, c2, se, drop, S0_override):
 
 
 def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_printed=None,
-              common_intercept=True):
+              common_intercept=True, weighted=False):
     """Eq. (7) on a pair of cultures that differ only in S0: the A-ratio test.
 
-    Models, all ordinary least squares of 1/R:
+    Models, all least squares of 1/R (ordinary, or weighted with ``weighted=True``):
 
     * ``m3``: common intercept 1/R_m, one slope A_i/R_m per culture (what Fig. 4
       draws: both dashed lines of a panel meet the y-axis at one point);
@@ -191,6 +191,9 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
         Feed concentrations to use instead of the printed ones (a break row).
     slopes_printed : dict or None
         Printed slopes (p. 47), for the over-printed ratios.
+    weighted : bool
+        True multiplies every squared residual of 1/R by R^2, the weight for a
+        constant relative error in R (d(1/R) = -(dR/R)/R).
 
     Returns
     -------
@@ -200,6 +203,10 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
     k, x, y, pe, S0, (g1, g2) = _pair_xy(d, c1, c2, se, drop, S0_override)
     n = len(y)
     one = np.ones(n)
+    s0v = np.where(k == 0, S0[0], S0[1])
+    if weighted:                           # each row of the regression times R
+        w = 1.0 / y
+        one, x, y = w * one, w * x, w * y
     if common_intercept:
         X3 = np.column_stack([one, x * (k == 0), x * (k == 1)])
         b3, rss3, cov3 = ols(X3, y)
@@ -208,7 +215,7 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
         r = float(s2 / s1)
         grad = np.array([0.0, -s2 / s1 ** 2, 1.0 / s1])
         # Fieller interval of r = s2/s1: roots of (s1^2 - t^2 v11) r^2 - 2 (s1 s2 - t^2 v12) r
-        # + (s2^2 - t^2 v22) = 0, exact for a ratio of two fitted slopes
+        # + (s2^2 - t^2 v22) = 0, exact for equal, independent Gaussian errors in the fitted 1/R
         tq = float(t_dist.ppf(0.975, n - 3))
         v11, v22, v12 = cov3[1, 1], cov3[2, 2], cov3[1, 2]
         qa = s1 ** 2 - tq ** 2 * v11
@@ -232,7 +239,6 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
     se_r = float(np.sqrt(grad @ cov3 @ grad))
     rho = float(S0[1] / S0[0])
     bm, rssm, _ = ols(np.column_stack([one, x]), y)
-    s0v = np.where(k == 0, S0[0], S0[1])
     b9, rss9, _ = ols(np.column_stack([one, s0v * x]), y)
     _, rss10, _ = ols(np.column_stack([one, pe * x]), y)
     dof = n - X3.shape[1]
@@ -262,11 +268,12 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
     return out
 
 
-def monod_free_Rm_p(d, c1, c2, se="measured", drop=None):
+def monod_free_Rm_p(d, c1, c2, se="measured", drop=None, proportional=False):
     """Monod's A-common test when each culture keeps its own R_m (four parameters).
 
     The restricted model is 1/R = i_g (1 + A/S_e) with one intercept i_g per culture and one
-    A common to the pair; for a given A it is linear in the i_g, so the residual sum is
+    A common to the pair (``proportional=True`` tests eq. (8) instead: A of the high-feed
+    culture is S0_2/S0_1 times that of the low-feed one); for a given A it is linear in the i_g, so the residual sum is
     minimised over A by a scan of ln A followed by a bounded refinement. It is tested against
     two separate lines, F(1, n - 4).
 
@@ -275,10 +282,12 @@ def monod_free_Rm_p(d, c1, c2, se="measured", drop=None):
     float
         The p value.
     """
-    k, x, y, _, _, _ = _pair_xy(d, c1, c2, se, drop, None)
+    k, x, y, _, S0, _ = _pair_xy(d, c1, c2, se, drop, None)
     n = len(y)
     X4 = np.column_stack([1.0 * (k == 0), 1.0 * (k == 1), x * (k == 0), x * (k == 1)])
     rss4 = ols(X4, y)[1]
+    if proportional:
+        x = x * np.where(k == 0, 1.0, S0[1] / S0[0])
 
     def rss(lnA):
         z = 1.0 + np.exp(lnA) * x
@@ -291,6 +300,71 @@ def monod_free_Rm_p(d, c1, c2, se="measured", drop=None):
     rss_r = min(float(best.fun), float(vals[i]))
     F = (rss_r - rss4) / (rss4 / (n - 4))
     return float(f_dist.sf(F, 1, n - 4))
+
+
+def interval_coverage(rho, r_true, weighted, sd_R=0.02, sd_P=0.0, constant_in_inverse=False,
+                      n_sets=3000, seed=1959):
+    """Share of synthetic pairs whose 95 % Fieller interval of A2/A1 holds the true ratio.
+
+    Each set is a pair of cultures with six steady states each, at 0.95, 0.8, 0.65, 0.5,
+    0.35 and 0.2 of the culture's washout rate, from Monod's law with R_m = 1 1/h common to
+    the pair, feeds 5 and 5 rho mM, A = 0.5 and 0.5 r_true mM and a yield of 0.4. The fit is
+    the common-R_m fit of :func:`pair_test`, solved for all sets at once.
+
+    Parameters
+    ----------
+    rho, r_true : float
+        Feed ratio and true A ratio.
+    weighted : bool
+        Squared residuals of 1/R times R^2 (R as measured), or unweighted.
+    sd_R : float
+        Relative standard deviation of the Gaussian error in R.
+    sd_P : float
+        Relative standard deviation of the error in P and in cS0; when it is not zero, S_e is
+        computed from them by eq. (2). Sets with an S_e at or below zero are left out.
+    constant_in_inverse : bool
+        True gives 1/R one constant error (sd_R at R = 0.5 1/h) in place of the relative one.
+
+    Returns
+    -------
+    float
+        The coverage, over the sets kept.
+    """
+    rng = np.random.default_rng(seed)
+    k = np.repeat([0, 1], 6)
+    S0 = np.array([5.0, 5.0 * rho])[k]
+    A = np.array([0.5, 0.5 * r_true])[k]
+    R = np.tile([0.95, 0.8, 0.65, 0.5, 0.35, 0.2], 2) * S0 / (A + S0)
+    S = A * R / (1.0 - R)
+    e = rng.standard_normal((n_sets, 12))
+    y = 1.0 / R + sd_R / 0.5 * e if constant_in_inverse else 1.0 / (R * (1.0 + sd_R * e))
+    Se = np.broadcast_to(S, y.shape)
+    if sd_P > 0:
+        P = 0.4 * (S0 - S) * (1.0 + sd_P * rng.standard_normal(y.shape))
+        cS0 = 0.4 * S0 * (1.0 + sd_P * rng.standard_normal((n_sets, 2)))[:, k]
+        Se = S0 * (cS0 - P) / cS0
+        keep = (Se > 0).all(axis=1)
+        y, Se = y[keep], Se[keep]
+    X = np.stack([np.ones_like(y), (k == 0) / Se, (k == 1) / Se], axis=-1)
+    if weighted:
+        X, y = X / y[..., None], np.ones_like(y)
+    G = np.linalg.inv(np.swapaxes(X, 1, 2) @ X)
+    beta = (G @ (np.swapaxes(X, 1, 2) @ y[..., None]))[..., 0]
+    s2 = np.sum((y - (X @ beta[..., None])[..., 0]) ** 2, axis=1) / (12 - 3)
+    # r_true is in the interval when s2 - r_true s1 is within t standard errors of zero
+    var = s2 * (G[:, 2, 2] - 2 * r_true * G[:, 1, 2] + r_true ** 2 * G[:, 1, 1])
+    dist = np.abs(beta[:, 2] - r_true * beta[:, 1])
+    return float(np.mean(dist <= t_dist.ppf(0.975, 12 - 3) * np.sqrt(var)))
+
+
+def slowest_fall(P_start, D_before, D_after, t):
+    """Lowest density eq. (12) allows a time t after a step up in dilution rate from steady state.
+
+    On cS + P = cS0, eq. (2), R of eq. (12) rises when P falls, so R stays at or above
+    D_before and eq. (3) gives P(t) >= P_start exp(-(D_after - D_before) t). Monod's law
+    obeys the same bound.
+    """
+    return P_start * np.exp(-(D_after - D_before) * np.asarray(t, dtype=float))
 
 
 def loo_pvalues(d, c1, c2, se="measured"):
@@ -506,7 +580,7 @@ def monod_p_at_scale(d, scale, c1="2A", c2="2B", alpha=0.05):
 
 
 def analyse_tables(raw, slopes_printed, se3="measured", common_intercept=True,
-                   direction="y_on_x", scale_window=(0.7, 1.5)):
+                   direction="y_on_x", scale_window=(0.7, 1.5), weighted=True):
     """Every table-derived result of the page, from the transcribed tables.
 
     Parameters
@@ -523,6 +597,9 @@ def analyse_tables(raw, slopes_printed, se3="measured", common_intercept=True,
         Regression direction of the separate lines (1/R on 1/Se, or the reverse).
     scale_window : tuple
         Range of the Se scale factor searched for the pair-2 Monod p = 0.05 root.
+    weighted : bool
+        Weights of the second route (``w_`` keys), R^2 on the squared residuals of 1/R;
+        False is a break row.
 
     Returns
     -------
@@ -578,6 +655,14 @@ def analyse_tables(raw, slopes_printed, se3="measured", common_intercept=True,
         out[f"m3_slope_{c2}_dev"] = t["m3_slope_2_over_printed"] - 1.0
         loo = loo_ratios(d, c1, c2, se)
         out[f"p_monod_free_Rm_{pr}"] = monod_free_Rm_p(d, c1, c2, se)
+        out[f"p_contois8_free_Rm_{pr}"] = monod_free_Rm_p(d, c1, c2, se, proportional=True)
+        v = pair_test(d, c1, c2, se, weighted=weighted)
+        out[f"w_A_ratio_{pr}"] = v["A_ratio"]
+        out[f"w_fieller_lo_{pr}"], out[f"w_fieller_hi_{pr}"] = v["A_ratio_fieller_lo"], v["A_ratio_fieller_hi"]
+        out[f"w_p_monod_{pr}"], out[f"w_p_contois9_{pr}"] = v["p_monod_vs_m3"], v["p_contois9_vs_m3"]
+        for end, other in (("lo", "hi"), ("hi", "lo")):
+            f_ = v[f"A_ratio_fieller_{other}"]
+            out[f"w_novick_{end}_{pr}"] = (v["S0_ratio"] - f_) / (f_ - 1.0)
         out[f"loo_p_monod_list_{pr}"], out[f"loo_p_contois9_list_{pr}"] = loo_pvalues(d, c1, c2, se)
         out[f"loo_A_ratio_min_{pr}"], out[f"loo_A_ratio_max_{pr}"] = float(loo.min()), float(loo.max())
         out[f"loo_over_rho_{pr}_list"] = list(loo / t["S0_ratio"])
@@ -607,6 +692,7 @@ def analyse_tables(raw, slopes_printed, se3="measured", common_intercept=True,
     out["p_monod_list"], out["p_contois9_list"] = p_monod, p_c9
     out["p_contois10_list"] = p_c10
     out["p_monod_free_Rm_list"] = [out[f"p_monod_free_Rm_{pr}"] for pr in PAIRS]
+    out["p_contois8_free_Rm_list"] = [out[f"p_contois8_free_Rm_{pr}"] for pr in PAIRS]
     out["r_over_rho_list"] = r_over_rho
     out["m3_dev_maxabs"] = max(abs(out[f"m3_slope_{c}_dev"]) for c in FIT_CULTURES)
     out["A_ratio_pair3_eq2_Se"] = pair_test(d, "3A", "3B", "eq2")["A_ratio"]

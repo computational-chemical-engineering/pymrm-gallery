@@ -9604,17 +9604,19 @@ models:
       Contois (1959) concluded from six chemostat cultures of Aerobacter aerogenes
       that Monod's half-saturation constant A is proportional to the feed
       concentration, A = b S0, which makes the specific growth rate depend on
-      population density, R = u_m S/(B P + S). Within one culture that law is
-      Monod exactly; only a change of feed separates them, and Contois ran that
-      experiment twice. Refitting his Tables 1-3 with R_m common to each pair
+      population density, R = u_m S/(B P + S). At the steady states of one
+      chemostat culture that law is Monod exactly, so they cannot separate the two;
+      a second feed concentration can, and Contois ran that experiment twice. Refitting his Tables 1-3 with R_m common to each pair
       (what his Fig. 4 draws, reproducing the four printed slopes within
       1.8 % <!-- claim: m3_dev_maxabs -->), doubling the feed raised A by
       a factor of 1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
-      between 1 and 2; pair 2's 95 % interval contains 2. Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
+      between 1 and 2; pair 2's 95 % interval contains 2, and pair 3's does when the
+      fit is weighted for a relative error in R (to 2.07 <!-- claim: w_fieller_hi_pair3 -->) but not
+      without weights (to 1.860 <!-- claim: A_ratio_fieller_hi_pair3 -->). Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
       of 6 tests with R_m common to the pair (in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs
-      with one R_m per culture) and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
+      with one R_m per culture, without weights) and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
       proportionality is not established by these tables; Novick's intercept is
-      not shown to be small, and in pair 2 not shown to be real. pymrm marches eqs. (11) and (12) in batch and
+      not shown to be small and, with those weights, not shown to be real in either pair. pymrm marches eqs. (11) and (12) in batch and
       in a chemostat against closed forms and finds thresholds as unique roots.
     section: J
     status: published
@@ -9644,7 +9646,8 @@ models:
       note: >
         ORIGIN_CONSULTED: all eleven pages read from 400 ppi renders. The catalogue
         line also names Moser (1958) and Tessier, which are not on disk; Contois
-        cites Moser only as a chemostat reference and does not cite Tessier, and
+        cites Moser as a chemostat reference and among those who take R as a function of
+        the limiting nutrient only, and does not cite Tessier, and
         nothing on the page is attributed to either.
     data:
       tier: 1
