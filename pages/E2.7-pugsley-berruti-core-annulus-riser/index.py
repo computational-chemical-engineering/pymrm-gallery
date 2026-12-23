@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
-# description: "Works out what the printed numbers of Pugsley and Berruti's predictive riser model decide. At the one case whose annulus velocity the text prints, the annulus particle velocity of 0.33 m/s is reproduced, among the readings tested, only with the core-area average of the core solids flux that the text describes; on the mass-consistent riser-area basis the annulus moves at most 0.075 m/s over the rounding corners under every reading tested. The acceleration length, solved in pymrm as a free-length problem, is set by the unprinted tolerance of the paper's search. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
+# title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity is met with the core-area flux average"
+# description: "For the Fig. 7 riser of Pugsley and Berruti's predictive model, the printed annulus velocity of 0.33 m/s comes out, among the readings tested, only when the core solids flux is averaged over the core area, where the mass balance needs it per unit riser area; with the flux per unit riser area the annulus moves at most 0.075 m/s over the rounding corners under every reading tested. The acceleration length, solved in pymrm as a free-length problem, depends on the unprinted tolerance of the search: at a thousandth of a metre per second it is 87 % (core-area basis) or 72 % (riser-area basis) of the length at exact continuity. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
 # categories: [sec:E, struct:S2, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -26,12 +26,12 @@
 #
 # **Catalog ID:** `E2.7` · **Structures:** `S2`, `S7`, `S10` · **Tier:** T1
 #
-# Pugsley and Berruti (1996) predict the flow in a circulating fluidized bed (CFB) riser from its inputs alone: a fully
-# developed zone with a dilute core moving up and a dense annulus moving down, above an acceleration zone at the base
-# whose length is found by a search using an end-velocity tolerance. Most model outputs are shown in figures. The text also gives a few numbers, including
-# the Fig. 5 core radius (p. 64) and the Fig. 7 core fraction and annulus velocity (p. 65). This page works out what those numbers decide, runs the 1989 core-annulus model of Berruti
-# and Kalogerakis at the same condition, compares the paper's eq 11 with its printed core radii, and solves the
-# acceleration zone in pymrm as a free-length problem.
+# **For the Fig. 7 riser of Pugsley and Berruti (1996), the printed annulus velocity "0.33 m/s" comes out, among the
+# readings tried, only when the core solids flux is averaged over the core area, where the mass balance needs it per
+# unit riser area.** With the flux per unit riser area the model gives at most 0.075 m/s, across all roundings and
+# readings tried. What the authors' program did is not known. Exact continuity gives acceleration lengths of 1.95 and
+# 2.64 m, respectively; a search tolerance of a thousandth of a metre per second, not printed in the paper, stops at
+# 87 and 72 % of these. The page compares with numbers printed in the paper, not measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -127,7 +127,7 @@ def say(text, **v):
 # \varepsilon = \frac{U_o\rho_s}{G_s\psi + U_o\rho_s}\ \text{(3)},$$
 #
 # with $Fr = U_o/\sqrt{gD_t}$, $Fr_t = V_t/\sqrt{gD_t}$; eq 1a, of Patience et al. as the paper cites it, has
-# $5.6/Fr$. Radial profiles: the particle velocity is a parabola that vanishes at $r_c$ (eq 5),
+# $5.6/Fr$. The paper proposes eq 1b for risers wider than 0.25 m at $U_o$ below 5 m/s (p. 59). Radial profiles: the particle velocity is a parabola that vanishes at $r_c$ (eq 5),
 # $V_{p,r} = V_{p,r=0}\,(1 - r^2/r_c^2)$; the core gas velocity is $U_{g,c} = U_o/\phi$ (eq 6) and
 # $V_{p,r=0} = 1.5\,U_{g,c}/\varepsilon_c - V_t$ (eq 7); the solids flux follows Rhodes et al. (eq 8),
 # $G_r/G_s = a[1 - (r/R)^m] + 1 - ma/(m+2)$ with $m$ = 5.0, and $a$ follows from $G_r(r_c) = 0$ (eq 9); the
@@ -194,7 +194,8 @@ def say(text, **v):
 # - Eq 6 as printed, $U_{g,c} = U_o/\phi_s$; the other readings are scored.
 # - tol2 = 1e-3 m/s for the headline length, with 1e-2 and 1e-4 beside it (the paper prints no value).
 # - B89: $\varepsilon_{avg}$ from P96 eq 3 (B89 needs a measured one, none printed), $U_t = V_t$, and
-#   $\varepsilon_{mf}$ in [0.40, 0.50] (printed nowhere).
+#   $\varepsilon_{mf}$ in [0.40, 0.50] (B89 prints no number for it; the annulus of its Fig. 2 is drawn at a higher voidage,
+#   so the R2 bounds hold for this window).
 # - The pymrm grid clusters cells at the inlet (below); the verdict thresholds and validation bounds were fixed in the plan
 #   before the run, the grid after it (see V1, V2).
 
@@ -210,9 +211,9 @@ print(f"CHOSEN: g {M.G} m/s2, rho_g {M.RHO_G} kg/m3, eps_b {M.EPS_B}, m {M.M_EXP
 # ## The data
 #
 # No measured data enter the page. The printed conditions and stated outputs (captions of Figs 2 and 4-10 and the
-# text of pp. 64-65) are read as strings, so that half a unit of each printed digit can be taken; B89's Table 1 is
+# text of pp. 64-65; Figs 3 and 11 are not used) are read as strings, so that half a unit of each printed digit can be taken; B89's Table 1 is
 # shown to say why that model is run at the P96 condition and not at its own cases (it needs $\varepsilon_{mf}$,
-# $U_t$ and a measured voidage profile, none printed); S92's Table 1 supplies $R_f$. A few points of the drawn Fig. 7
+# $U_t$ and a measured voidage profile, which its Table 1 does not give); S92's Table 1 supplies $R_f$. A few points of the drawn Fig. 7
 # model curve were digitised to score the readings of eq 6; no result rests on them. The data behind the
 # figures belong to the sources the captions cite (column `data_source_as_cited`: Pugsley, Bader et al., Hartge et al.,
 # Rhodes et al., Bodelein et al., Yang et al.), which were not consulted.
@@ -311,8 +312,10 @@ _ferr = re.search(r"([\d.]+) m/s", load_meta("pugsley-berruti-1996-fig7-reads.cs
 _v0d = float(F7.loc[F7["quantity"].str.contains("maximum"), "value"].iloc[0])
 say("The drawn Fig. 7 model curve (digitised, centreline about <<v0d:.2f>> m/s, read error about <<ferr>> m/s; no "
     "claim rests on it) does not agree with the text under any reading in the table: eq 6 as printed puts the "
-    "centreline at <<v0:.3f>> m/s; only $U_{g,c} = U_o\\phi_s$ comes near the drawing, and under it the literal "
-    "annulus velocity is at least <<mm:.3f>> m/s. The page uses eq 6 as printed (CHOSEN) and uses the "
+    "centreline at <<v0:.3f>> m/s; in Fig. 7 only $U_{g,c} = U_o\\phi_s$ comes near the drawing, and under it the literal "
+    "annulus velocity is at least <<mm:.3f>> m/s. Fig. 8 (p. 65), which the page does not use, speaks for eq 6 as printed: its drawn "
+    "centreline velocities rise with the solids flux, while the text says the core radius decreases with the flux. That is what "
+    "$U_o/\\phi_s$ gives, whereas $U_o\\phi_s$ would fall with $\\phi_s$. The page uses eq 6 as printed (CHOSEN) and uses the "
     "drawing only to compare the centreline velocities. At $V_t$ = 0.3 and 0.9 m/s (not a corner) the literal value is <<a:.4f>> and <<b:.4f>> m/s.",
     v0d=_v0d, ferr=_ferr, v0=B_["rd_V0_div"], mm=B_["rd_lit_1b_mul_min"], a=B_["vt0.3_literal"], b=B_["vt0.9_literal"])
 
@@ -380,19 +383,24 @@ _t4 = pd.DataFrame([(b, f"{tol:g}", f"{A[f'Lfin_{b}_{tol:g}']:.5f}", f"{A[f'LR_{
                      f"{A[f'LA_{b}_{tol:g}']:.6f}") for b in ("literal", "consistent") for tol in S.TOLS],
                    columns=["basis", "tol2 (m/s)", "pymrm n = 8000 (m)", "pymrm Richardson (m)", "route A (m)"])
 display(_t4)
-say("**The length is set by the unprinted tolerance, not by continuity alone.** From tol2 = 1e-2 to 1e-3 m/s the "
+say("**The length depends on the unprinted tolerance.** Exact continuity (tol2 = 0) gives <<xl:.3f>> m (literal) and <<xc:.3f>> m "
+    "(consistent) in the Fig. 7 case; a tolerance of 1e-2, 1e-3 or 1e-4 m/s stops the search at <<fl2:.0f>>, <<fl3:.0f>> or <<fl4:.0f>> % "
+    "of that (literal) and <<fc2:.0f>>, <<fc3:.0f>> or <<fc4:.0f>> % (consistent). From tol2 = 1e-2 to 1e-3 m/s the "
     "Richardson length grows by a factor <<rl:.3f>> (literal) and <<rc:.3f>> (consistent) (threshold 1.25, margin "
-    "<<m:.3f>>). The exact crossing $V(1) = V_{p,c}$ (route A) lies at <<xl:.4f>> m (literal) and <<xc:.4f>> m "
-    "(consistent). With $G'_c$ held at its developed value, the equation is autonomous in $V$ and $V_{p,c}$ is a fixed point that a "
+    "<<m:.3f>>). The exact crossing $V(1) = V_{p,c}$ is found by route A. With $G'_c$ held at its developed value, the equation is autonomous in $V$ and $V_{p,c}$ is a fixed point that a "
     "solution starting below it cannot cross. Eq 31 makes $G'_c$ vary along the zone. For the Fig. 7 case, as $L$ grows over the range searched, $V(1)$ passes $V_{p,c}$, "
     "reaches estimated peak overshoots of <<ol:.2e>> m/s (at $L$ = <<lol:.3f>> m) and <<oc:.2e>> m/s (at <<loc:.3f>> m), and "
     "returns towards $V_{p,c}$. Near the crossing $V(1)$ changes by <<sl:.2e>> and <<sc:.2e>> m/s per metre of $L$. The "
     "search \"determines the length of the acceleration region without relying on empirical correlations\" (p. 62); "
     "which length it returns depends on tol2, which the paper does not print, and on the length increment, which it "
-    "does not print either. The solvers here impose the tol2 threshold directly as an equality.",
+    "does not print either. The paper prints two acceleration lengths, \"roughly one metre\" and \"roughly 3.5 m\", at 45 and "
+    "198 kg/(m² s) in a 0.083 m riser (Fig. 3, p. 63). The page does not test them: neither $r_c/R$ nor $V_t$ is printed for "
+    "that case. The solvers here impose the tol2 threshold directly as an equality.",
     rl=A["c4_ratio_literal"], rc=A["c4_ratio_consistent"], m=A["c4_margin"], xl=A["root_literal"],
     xc=A["root_consistent"], ol=A["over_literal"], lol=A["Lover_literal"], oc=A["over_consistent"],
-    loc=A["Lover_consistent"], sl=A["slope_literal"], sc=A["slope_consistent"])
+    loc=A["Lover_consistent"], sl=A["slope_literal"], sc=A["slope_consistent"],
+    fl2=A["frac_literal_0.01"], fl3=A["frac_literal_0.001"], fl4=A["frac_literal_0.0001"],
+    fc2=A["frac_consistent_0.01"], fc3=A["frac_consistent_0.001"], fc4=A["frac_consistent_0.0001"])
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(9, 3.4))
@@ -434,7 +442,8 @@ say("S92 eqs 5 and 6 at the exit give the dilute upflow $1/(1 - R_f)$ and the st
     "times $G_sA_t$, an identity of the two equations at the printed $R_f$ (Table 1, p. 291): <<du:.2f>> and "
     "<<su:.2f>> for the UBC unit ($R_f$ <<rfu:.2f>>), <<ds:.2f>> and <<ss:.3f>> for Studsvik ($R_f$ <<rfs:.2f>>). The rest of "
     "the S92 model cannot be run from the paper: the terminal velocity, the gas properties at 845 °C, the "
-    "smooth-pipe friction factor and the constants of eq 29 are not printed.",
+    "smooth-pipe friction factor and the constants of eq 29 are not printed. S92 plot these flow rates against height in "
+    "their Fig. 8 (p. 292).",
     rfu=float(SB.set_index("quantity").loc["R_f", "UBC"]), rfs=float(SB.set_index("quantity").loc["R_f", "Studsvik"]),
     du=B_["s92_dilute_UBC"], su=B_["s92_streamer_UBC"], ds=B_["s92_dilute_Studsvik"], ss=B_["s92_streamer_Studsvik"])
 
@@ -507,6 +516,9 @@ def register(B, A):
             claims.value(f"Lfin_{b}_{tol:g}", A[f"Lfin_{b}_{tol:g}"], rtol=1e-6, note="pymrm n = 8000 [m]")
         for n_ in (f"c4_ratio_{b}", f"root_{b}", f"epsb0.80_{b}", f"epsb0.90_{b}"):
             claims.value(n_, A[n_], rtol=1e-6)
+        for tol in S.TOLS:
+            claims.value(f"frac_{b}_{tol:g}", A[f"frac_{b}_{tol:g}"], rtol=1e-6,
+                         note="route A length at the tolerance over route A length at exact continuity [%]")
         claims.value(f"over_{b}", A[f"over_{b}"], rtol=1e-4, note="bounded maximum of V(1) - V_pc [m/s]")
         claims.value(f"Lover_{b}", A[f"Lover_{b}"], rtol=1e-3, note="location of a maximum [m]")
         claims.value(f"slope_{b}", A[f"slope_{b}"], rtol=1e-3, note="central difference, h = 1e-4 m")
@@ -669,10 +681,13 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - Another riser: change the printed inputs in the data file (or the dict passed to `model.developed`) and the core
-#   radius. The model takes $r_c/R$ as an input; solving it from eq 17 needs a solids-wall friction factor.
-# - The basis of $G_c$ is one argument (`basis`); a core-annulus model that takes a core-area average into a
-#   balance per unit riser area should be run under both, as here.
+# - Another riser: call `model.developed` with its $U_o$, $G_s$, $\rho_s$, $D_t$, $V_t$ and core radius, and choose the
+#   slip factor. The default, eq 1b, is the paper's proposal for risers wider than 0.25 m at $U_o$ below 5 m/s (p. 59);
+#   outside that range pass `eq="1a"`. Check that `epsa` is below `epsc`: outside that range the default can return an
+#   annulus more dilute than the core. The model takes $r_c/R$ as an input; solving
+#   it from eq 17 needs a solids-wall friction factor.
+# - The basis of $G_c$ is one argument (`basis`). In a model of your own use the core flux per unit riser area, which
+#   closes the mass balance with eq 8; run the core-area average only to find out which basis a printed number came from.
 # - The acceleration zone: `model.AccelZone` takes any developed state; `fv_solve` is the pattern for an ODE whose
 #   length is fixed by an end condition (a bordered row in `newton`), with a stretched grid where the solution is
 #   steep. Use tol2 > 0 or report the overshoot: the exact crossing is ill-conditioned.

@@ -6221,7 +6221,7 @@ models:
 
   - id: E2.7
     slug: pugsley-berruti-core-annulus-riser
-    title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
+    title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity is met with the core-area flux average"
     description: >
       Pugsley and Berruti predict a circulating fluidized bed riser from its inputs alone: a fully developed core-annulus
       zone above an acceleration zone whose length is found by a search using an end-velocity tolerance. At the one case
@@ -6229,8 +6229,9 @@ models:
       only when the core flux entering the annulus balance is averaged over the core area, as the text describes. On the
       mass-consistent riser-area basis the annulus moves at most 0.075 <!-- claim: c1a_max --> m/s over the rounding
       corners under every reading tested. The acceleration length
-      solved as a free-length problem is set by the unprinted tolerance of the search, and the two readings give
-      different lengths. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
+      solved as a free-length problem depends on the unprinted tolerance of the search: at a thousandth of a metre per
+      second it is 87 <!-- claim: frac_literal_0.001 --> % (core-area basis) or 72 <!-- claim: frac_consistent_0.001 --> % (riser-area basis) of
+      the length at exact continuity. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
       gas-tracer correlation the paper quotes places the core boundary well inside the printed radii.
     section: E
     status: published
