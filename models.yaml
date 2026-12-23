@@ -9191,11 +9191,13 @@ models:
     title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
     description: >
       The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
-      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
-      where the order reverses up to a 2.5 V cut-off (the paper says that removing the contact and matrix
-      resistances helps mainly at high power, p. A1525). It checks the known closed form for one particle with a
+      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors. Up to a 2.5 V cut-off, doubling
+      the diffusivity wins back more at 2.6 and 3.8 mA/cm2, and halving the contact and matrix resistances more at 6.5 mA/cm2 (the
+      paper says that removing these resistances helps mainly at high power, p. A1525, and calls both smaller particles and lower
+      ohmic losses "very critical", p. A1527). It checks the known closed form for one particle with a
       pseudo-steady shell against the
-      resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
+      resolved front, finds that this shell, counted as full, changes the capacity of the whole electrode at constant current by at most
+      about 3.3 <!-- claim: c11_max --> of 156 mAh/g at the currents computed, and compares the front with a
       solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
       matrix conductivity from the paper's own figures.
     section: J

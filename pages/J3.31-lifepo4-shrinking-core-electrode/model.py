@@ -230,23 +230,25 @@ class ShellParticles:
 
 
 class QuasiSteadyShell:
-    """The front with a pseudo-steady shell: d(xi_i^3)/dtau = -3 Istar, theta_s = delta + Istar (1/xi_i - 1).
+    """The front with a pseudo-steady shell: count d(xi_i^3)/dtau = -3 Istar, theta_s = delta + Istar (1/xi_i - 1).
 
+    ``count`` is the c/c_max at which the shell behind the front counts. With 1, the default, it counts as full and all
+    charge moves the front, as in the closed form :func:`u0`; with ``delta`` it is the paper's front balance, Eq. 4.
     A particle whose core holds less than ``v_full`` of its volume counts as full from the next step on and
     takes no more current. ``planar=True`` uses the resistance of a planar shell, 1 - xi_i, in place of
     1/xi_i - 1 (defect).
     """
 
-    def __init__(self, delta=0.9525, s0=1e-3, planar=False, v_full=1e-4):
-        self.delta, self.s0, self.planar, self.v_full = delta, s0, planar, v_full
+    def __init__(self, delta=0.9525, s0=1e-3, planar=False, v_full=1e-4, count=1.0):
+        self.delta, self.s0, self.planar, self.v_full, self.count = delta, s0, planar, v_full, count
 
     def initial(self, n):
         """Start shells of thickness ``s0``."""
         return {"v": np.full(n, (1.0 - self.s0) ** 3)}
 
     def content(self, state):
-        """Utilisation 1 - xi_i^3."""
-        return 1.0 - state["v"]
+        """Mean c/c_max of each particle, ``count`` (1 - xi_i^3)."""
+        return self.count * (1.0 - state["v"])
 
     def take(self, state, p):
         """State of the particles ``p``."""
@@ -255,11 +257,11 @@ class QuasiSteadyShell:
     def step(self, hist, coef, istar, guess=None):
         """One implicit step at flux ``istar``."""
         full = self.full(hist[0])
-        v = -(coef[1] * hist[0]["v"] + coef[2] * hist[1]["v"] + 3.0 * istar) / coef[0]
+        v = -(coef[1] * hist[0]["v"] + coef[2] * hist[1]["v"] + 3.0 * istar / self.count) / coef[0]
         v = np.where(full, hist[0]["v"], v)
         if np.any(v <= 0.0):
             raise FloatingPointError("core consumed in the pseudo-steady shell")
-        xi, dv = np.cbrt(v), -3.0 / coef[0]
+        xi, dv = np.cbrt(v), -3.0 / coef[0] / self.count
         if self.planar:
             R, dR = 1.0 - xi, -xi / (3.0 * v)
         else:
@@ -539,7 +541,7 @@ class Electrode:
     ----------
     P : Params
     particle : ShellParticles or QuasiSteadyShell, optional
-        Default the resolved front with 10 cells.
+        Default the resolved front with 10 cells. A single ``delta`` of the particle must equal ``P.delta``.
     nx, ns : int
         Cells in the electrode and in the separator.
     collector : {"face", "cell"}
@@ -549,6 +551,10 @@ class Electrode:
     def __init__(self, P=None, particle=None, nx=12, ns=3, collector="face"):
         self.P = P = Params() if P is None else P
         self.particle = ShellParticles(10, P.delta) if particle is None else particle
+        own = getattr(self.particle, "delta", None)
+        if own is not None and np.ndim(own) == 0 and own != P.delta:
+            raise ValueError(f"the particle has delta = {own}, the electrode Params.delta = {P.delta}: "
+                             "build the particle with delta=P.delta")
         self.nx, self.ns, self.collector = nx, ns, collector
         n = self.n = nx + ns
         self.ne = ne = ns                                        # first electrode cell
@@ -684,7 +690,7 @@ class Electrode:
         """Flux (Istar) at which each particle surface reaches ``level`` in this step."""
         if "v" in hist[0]:                                       # pseudo-steady: theta_s rises with the flux, bisection
             lo = np.zeros_like(guess)
-            hi = top = -(coef[1] * hist[0]["v"] + coef[2] * hist[1]["v"]) / 3.0
+            hi = top = -(coef[1] * hist[0]["v"] + coef[2] * hist[1]["v"]) / 3.0 * self.particle.count
             for _ in range(60):
                 mid = 0.5 * (lo + hi)
                 low = self.particle.step(hist, coef, mid)[1] < level
@@ -872,6 +878,7 @@ class Config:
     sweep: float = 1.0           # factor on the sweep flux
     collector: str = "face"      # potential read at the collector face
     planar: bool = False         # planar shell resistance in the pseudo-steady route only
+    eq4_full: bool = False       # the shell counts as full in the paper's front balance too
     power: int = 3               # exponent of the closed form
     inventory: bool = True       # the first correction counts what the shell still holds
     e_fig2: float = 0.01         # 1 - delta of the solid lines of Fig. A2
@@ -896,16 +903,16 @@ class Runs:
         self.store = {}
         self.count = 0
 
-    def __call__(self, cfg, i_mA, P=None, quasi=False, levels=None, marks=(), grid=None, **kw):
-        """Discharge ``P`` (default ``cfg.P``) at ``i_mA`` with the particle model named by ``quasi``."""
+    def __call__(self, cfg, i_mA, P=None, quasi=False, count=1.0, levels=None, marks=(), grid=None, **kw):
+        """Discharge ``P`` (default ``cfg.P``) at ``i_mA`` with the particle model named by ``quasi`` (its shell counts at ``count``)."""
         P = cfg.P if P is None else P
         nx, nr = (cfg.nx, cfg.nr) if grid is None else grid
         levels = tuple(sorted({2.5, self.ends.get(i_mA, 2.5)}) if levels is None else levels)
         planar = cfg.planar and quasi
-        key = (P, i_mA, quasi, planar, levels, marks, nx, nr, cfg.sweep, cfg.front, cfg.surface, cfg.collector,
+        key = (P, i_mA, quasi, planar, count, levels, marks, nx, nr, cfg.sweep, cfg.front, cfg.surface, cfg.collector,
                tuple(sorted(kw.items())))
         if key not in self.store:
-            part = (QuasiSteadyShell(P.delta, planar=planar) if quasi
+            part = (QuasiSteadyShell(P.delta, planar=planar, count=count) if quasi
                     else ShellParticles(nr, P.delta, surface=cfg.surface, sweep=cfg.sweep, front=cfg.front))
             self.store[key] = Electrode(P, part, nx=nx, ns=max(3, nx // 4),
                                         collector=cfg.collector).discharge(i_mA, levels=levels, marks=marks, **kw)
@@ -1060,6 +1067,10 @@ def study_hand(cfg, D, runs):
     b = int(np.sum(np.diff(v) < 0))
     s = minimize_scalar(f, bounds=(grid[b - 1], grid[b + 1]), method="bounded", options=dict(xatol=1e-10))
     R.update(c8_closed_rms=s.fun, c8_closed_D=P.istar(1.0, D=1.0) / (cfg.hand_window * np.exp(s.x)) * 1e18)
+    # one particle: the resolved front makes the charge, the closed form reads the diffusivity back, over the true one
+    for J, U in zip(*D["scan"][0.9525]):
+        if J in (0.5, 1.0):
+            R[f"hand_ratio_J{J:g}"] = J * 0.0475 / (cfg.hand_window * j_of_u(u0(J) if cfg.closed_data else U))
     R["_hand"] = [P.d_by_hand(k, q[k], cfg.hand_window) * 1e18 for k in i]
     return R
 
@@ -1153,6 +1164,12 @@ def study_shell(cfg, D, runs):
     return {"c11_max": max(abs(v) for v in g.values()), "_gap": g, **{f"c11_{i:g}": g[i] for i in g}}
 
 
+def study_count(cfg, D, runs):
+    """The same with the shell counted at c_eq, as in the paper's front balance (Eq. 4), at two currents."""
+    n = 1.0 if cfg.eq4_full else cfg.P.delta
+    return {f"count_eq_{i:g}": runs(cfg, i)["cap"][2.5] - runs(cfg, i, quasi=True, count=n)["cap"][2.5] for i in (0.3, 2.6)}
+
+
 def halved(P):
     """Both ohmic resistances of the solid halved: matrix conductivity x 2, contact resistance / 2."""
     return replace(P, sigma=2.0 * P.sigma, Rc=0.5 * P.Rc)
@@ -1173,12 +1190,27 @@ def study_equal(cfg, D, runs):
     R = {"eq_radius_2.6": small[2.6], "eq_radius_6.5": small[6.5], "eq_lead_2.6": lead[2.6][0], "eq_lead_3.8": lead[3.8][0],
          "eq_lead_6.5": -lead[6.5][0], "eq_tie_3.8": abs(lead[3.8][1]), "_equal": g,
          "_both": {i: runs(cfg, i, halved(replace(P, D=2.0 * P.D)), levels=V)["cap"][2.5] - base(i) for i in g}}
+    R["eq_diffusion_after_6.5"] = R["_both"][6.5] - g[6.5][1][0]  # diffusivity x 2 with the resistances already halved
     for i in (2.6, 6.5):
         R[f"eq_diffusion_{i}"], R[f"eq_ohmic_{i}"] = g[i][0][0], g[i][1][0]
     if P == Params():                                            # the same order with half the exchange current density
         h = {i: gains(replace(P, i0_ref=0.5 * P.i0_ref), i) for i in (2.6, 6.5)}
         R.update(_half=h, eq_half_i0=min(h[2.6][0][0] - h[2.6][1][0], h[6.5][1][0] - h[6.5][0][0]))
     return R
+
+
+def study_turn(cfg, D, runs):
+    """Lead of the diffusivity x 2 over both ohmic resistances / 2 at two currents around the turn, 2.5 V."""
+    P, R = cfg.P, {}
+    for i in (4.5, 4.7):
+        fast = replace(halved(P) if cfg.both else P, D=2.0 * P.D)
+        R[f"turn_{i:g}"] = runs(cfg, i, fast)["cap"][2.5] - runs(cfg, i, halved(P))["cap"][2.5]
+    return R
+
+
+def study_low(cfg, D, runs):
+    """Capacity won back at 2.5 V by halving both ohmic resistances at two lower currents."""
+    return {f"low_ohmic_{i:g}": runs(cfg, i, halved(cfg.P))["cap"][2.5] - runs(cfg, i)["cap"][2.5] for i in (0.65, 1.3)}
 
 
 def study_split(cfg, D, runs):
@@ -1380,7 +1412,7 @@ def study_ragone(cfg, D, runs):
 
 STUDIES = {"order": study_order, "figA": study_figA, "dashed": study_dashed, "closed": study_closed,
            "ratio": study_ratio, "solid": study_solid, "hand": study_hand, "onesize": study_onesize, "unit": study_unit, "fig5": study_fig5,
-           "shell": study_shell, "equal": study_equal, "split": study_split, "start": study_start, "balance": study_balance,
+           "shell": study_shell, "count": study_count, "equal": study_equal, "turn": study_turn, "low": study_low, "split": study_split, "start": study_start, "balance": study_balance,
            "grid": study_grid, "readings": study_readings, "refit": study_refit,
            "ragone": study_ragone}
 

@@ -46,7 +46,7 @@ origin_not_consulted:
     note: "Not on disk; cited by the paper for the porous-electrode equations. The page uses the forms of J3.4."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 176
+runtime_seconds: 178
 datasets:
   - srinivasan2004-fig4b-ends.csv
   - srinivasan2004-fig5-lines.csv
@@ -72,11 +72,11 @@ validation:
 adds: >
   The gain in capacity by equal changes of diffusion and of ohmic resistance at three currents, the check of the closed form
   of Subramanian et al. (2000) against the resolved front, its first correction, the size of the pseudo-steady error in the
-  whole electrode, the comparison with a solid solution split into its two parts, and scored readings of Table I. pymrm supplies the
+  whole electrode for two ways of counting the shell, the comparison with a solid solution split into its two parts, and scored readings of Table I. pymrm supplies the
   gradient, the divergence, BlockLayout, newton and checks; the moving front itself is the page's own code.
   The paper says that removing the contact and matrix resistances helps mainly at high power, with little change at low
   and intermediate rates (p. A1525); the page puts numbers to this at equal factors and finds the current range in which
-  the order turns.
+  the order turns. The paper calls both smaller particles and lower ohmic losses "very critical" (p. A1527).
 
 agreement: >
   The six model lines of Fig. 5 (DIGITISED) end within the CHOSEN 3.5 mAh/g of the page and the fronts of Fig. A1 within
