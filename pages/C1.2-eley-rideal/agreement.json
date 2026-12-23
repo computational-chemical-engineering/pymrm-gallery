@@ -2,7 +2,7 @@
   "page": "C1.2",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -170,6 +170,49 @@
       "value": 5.3108998051634516e-05,
       "rtol": 0.001
     },
+    "rate_tolerance_pct": {
+      "kind": "value",
+      "value": 16.856047963757813,
+      "rtol": 0.001
+    },
+    "wstar_tol169_center03": {
+      "kind": "value",
+      "value": 607.4961863869573,
+      "rtol": 0.001
+    },
+    "wstar_tol169_center3": {
+      "kind": "value",
+      "value": 3.9145578607986695,
+      "rtol": 0.001
+    },
+    "wstar_tol169_center10": {
+      "kind": "value",
+      "value": 2.279507660897749,
+      "rtol": 0.001
+    },
+    "wstar_centers_two_routes_rel": {
+      "kind": "bound",
+      "value": 3.1444447046169444e-10,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "misfit_center001_at_widest_span": {
+      "kind": "bound",
+      "value": 0.032758690758498805,
+      "max": 0.16856047963757814,
+      "basis": "chosen",
+      "note": "the tolerance: no span of the range reaches it at this centre"
+    },
+    "wpartner_tol169_center1": {
+      "kind": "value",
+      "value": 1.9592557877118462,
+      "rtol": 0.001
+    },
+    "wpartner_tol169_center01": {
+      "kind": "value",
+      "value": 24.38710706441719,
+      "rtol": 0.001
+    },
     "codimer_KU_per_atm": {
       "kind": "value",
       "value": 0.5543478260869565,
@@ -323,6 +366,137 @@
       "basis": "chosen",
       "note": "two standard errors, the page's convention for calling a paired difference resolved"
     },
+    "meas_KH_F_200C": {
+      "kind": "value",
+      "value": 17.659308930226203,
+      "rtol": 0.01
+    },
+    "meas_KH_F_275C": {
+      "kind": "value",
+      "value": 3.8493980394179297,
+      "rtol": 0.01
+    },
+    "meas_KH_F_325C": {
+      "kind": "value",
+      "value": 17.885820310316976,
+      "rtol": 0.01
+    },
+    "meas_KH_p_200C": {
+      "kind": "value",
+      "value": 0.0029871207594139794,
+      "rtol": 0.01
+    },
+    "meas_KH_p_275C": {
+      "kind": "value",
+      "value": 0.08138388737107927,
+      "rtol": 0.01
+    },
+    "meas_KH_p_325C": {
+      "kind": "value",
+      "value": 0.0014144069015842417,
+      "rtol": 0.01
+    },
+    "meas_oH_mean_pct_200C": {
+      "kind": "value",
+      "value": 15.404694098829266,
+      "rtol": 0.01
+    },
+    "meas_KH_F_pooled": {
+      "kind": "value",
+      "value": 11.970782508380042,
+      "rtol": 0.01
+    },
+    "meas_KH_p_pooled": {
+      "kind": "value",
+      "value": 3.196161976367945e-05,
+      "rtol": 0.01
+    },
+    "meas_KH_F_200C_mid_pH": {
+      "kind": "value",
+      "value": 1.0467063066752875,
+      "rtol": 0.01
+    },
+    "all_o_mean_pct": {
+      "kind": "value",
+      "value": 22.336854699692417,
+      "rtol": 0.01
+    },
+    "all_d_mean_pct": {
+      "kind": "value",
+      "value": 14.948146220391232,
+      "rtol": 0.01
+    },
+    "all_gap_pts": {
+      "kind": "value",
+      "value": 7.388708479301184,
+      "rtol": 0.01
+    },
+    "all_gap_se_pts": {
+      "kind": "value",
+      "value": 2.6496425608790384,
+      "rtol": 0.01
+    },
+    "all_gap_lo_pts": {
+      "kind": "value",
+      "value": 2.0293005300682028,
+      "rtol": 0.01
+    },
+    "all_gap_hi_pts": {
+      "kind": "value",
+      "value": 12.748116428534164,
+      "rtol": 0.01
+    },
+    "loo_o_mean_pct": {
+      "kind": "value",
+      "value": 28.74519818511676,
+      "rtol": 0.01
+    },
+    "loo_d_mean_pct": {
+      "kind": "value",
+      "value": 21.531729953307583,
+      "rtol": 0.01
+    },
+    "loo_gap_pts": {
+      "kind": "value",
+      "value": 7.213468231809178,
+      "rtol": 0.01
+    },
+    "loo_gap_se_pts": {
+      "kind": "value",
+      "value": 3.5498124036788457,
+      "rtol": 0.01
+    },
+    "loo_gap_over_se": {
+      "kind": "value",
+      "value": 2.032070264990202,
+      "rtol": 0.01
+    },
+    "loo_gap_lo_pts": {
+      "kind": "value",
+      "value": 0.033294915054107754,
+      "rtol": 0.01
+    },
+    "loo_gap_hi_pts": {
+      "kind": "value",
+      "value": 14.393641548564247,
+      "rtol": 0.01
+    },
+    "all_gap_over_se": {
+      "kind": "bound",
+      "value": 2.7885680085278843,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "two standard errors, the page's convention for calling a paired difference resolved"
+    },
+    "codimer_pH_span_at_scatter": {
+      "kind": "value",
+      "value": 10.209709047844944,
+      "rtol": 0.001
+    },
+    "n_runs_all": {
+      "kind": "exact",
+      "value": 40
+    },
     "mw_parity_atm_low": {
       "kind": "value",
       "value": 1000.0,
@@ -354,7 +528,35 @@
       "rtol": 0.001
     }
   },
-  "quoted": {},
+  "quoted": {
+    "rate_tolerance_pct": [
+      "16.86"
+    ],
+    "wstar_tol169": [
+      "39.8"
+    ],
+    "wstar_tol169_center3": [
+      "3.9"
+    ],
+    "wpartner_tol169_center1": [
+      "2.0"
+    ],
+    "wpartner_tol169_center01": [
+      "24"
+    ],
+    "n_runs_all": [
+      "40"
+    ],
+    "all_gap_pts": [
+      "7.4"
+    ],
+    "all_gap_lo_pts": [
+      "2.0"
+    ],
+    "all_gap_hi_pts": [
+      "12.7"
+    ]
+  },
   "breaks": {
     "runs_at_200C": [
       "block read at 275 C instead of 200 C"
@@ -432,13 +634,38 @@
     "deg3c3b_gap_vs_closed_form": [
       "closed form evaluated at beta = 0.35, law at 0.3"
     ],
+    "rate_tolerance_pct": [
+      "tolerance read in R-space (the book's average deviation)"
+    ],
+    "wstar_tol169_center03": [
+      "every window centre moved by a factor 1.5"
+    ],
+    "wstar_tol169": [
+      "every window centre moved by a factor 1.5",
+      "worst-case (minimax) norm instead of the mean"
+    ],
+    "wstar_tol169_center3": [
+      "every window centre moved by a factor 1.5"
+    ],
+    "wstar_tol169_center10": [
+      "every window centre moved by a factor 1.5"
+    ],
+    "wstar_centers_two_routes_rel": [
+      "route A with its window centres moved by a factor 1.5"
+    ],
+    "misfit_center001_at_widest_span": [
+      "the widest window centred on the maximum instead"
+    ],
+    "wpartner_tol169_center1": [
+      "L-H denominator exponent 1 instead of 2 (window in c_B)"
+    ],
+    "wpartner_tol169_center01": [
+      "L-H denominator exponent 1 instead of 2 (window in c_B)"
+    ],
     "wstar_tol844": [
       "worst-case (minimax) norm instead of the mean"
     ],
     "wstar_tol5": [
-      "worst-case (minimax) norm instead of the mean"
-    ],
-    "wstar_tol169": [
       "worst-case (minimax) norm instead of the mean"
     ],
     "wstar_tol844_two_routes_rel": [
@@ -573,6 +800,84 @@
     "lr_gap_measured_over_se": [
       "standard error taken as sd / n"
     ],
+    "meas_KH_F_200C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_F_275C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_F_325C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_p_200C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_p_275C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_p_325C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_oH_mean_pct_200C": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_F_pooled": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_p_pooled": [
+      "hydrogen held constant in the added term"
+    ],
+    "meas_KH_F_200C_mid_pH": [
+      "hydrogen held constant in the added term"
+    ],
+    "all_o_mean_pct": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "all_d_mean_pct": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "all_gap_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "all_gap_se_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "all_gap_over_se": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "all_gap_lo_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "all_gap_hi_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_o_mean_pct": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_d_mean_pct": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_gap_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_gap_se_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_gap_over_se": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_gap_lo_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "loo_gap_hi_pts": [
+      "rates generated by the fitted impact law in place of the measured ones"
+    ],
+    "codimer_pH_span_at_scatter": [
+      "tolerance read in R-space (the book's average deviation)"
+    ],
+    "n_runs_all": [
+      "block read at 275 C only"
+    ],
     "mw_parity_atm_low": [
       "printed L-R flux mistyped with a factor 10"
     ],
@@ -594,6 +899,9 @@
       "D-on-Cu binding energy read as 420"
     ]
   },
+  "rows_missing_only": [
+    "window centred at x0 = 0.01, where both laws are first order (no admissible root on the whole range: expected one root on [1.05, 5e+04]: no sign change in the scanned range)"
+  ],
   "rows_nan": {
     "wstar_tol844": [
       "window centred at x0 = 0.01, where both laws are first order (no admissible root on the whole range: expected one root on [1.05, 5e+04]: no sign change in the scanned range)"
