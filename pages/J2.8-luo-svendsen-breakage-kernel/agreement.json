@@ -54,6 +54,11 @@
       "basis": "theory",
       "note": "-16/33"
     },
+    "c2_edge_weight_ratio": {
+      "kind": "value",
+      "value": 0.35763101281198995,
+      "rtol": 1e-06
+    },
     "id_symmetry": {
       "kind": "bound",
       "value": 3.774758283725532e-15,
@@ -142,6 +147,11 @@
       "kind": "value",
       "value": 0.010474693641625676,
       "rtol": 1e-05
+    },
+    "c7_change_small": {
+      "kind": "value",
+      "value": 0.1332402582968516,
+      "rtol": 1e-06
     },
     "c8_order_last": {
       "kind": "bound",
@@ -724,6 +734,11 @@
       "c_f replaced by f",
       "eddy density as lambda^(-3)"
     ],
+    "c2_edge_weight_ratio": [
+      "edge exponent as a weight tried on a 3 mm drop instead of 0.10 mm",
+      "c_f replaced by f",
+      "eddy density as lambda^(-3)"
+    ],
     "id_symmetry": [
       "c_f replaced by f"
     ],
@@ -767,6 +782,10 @@
     ],
     "c7_first_change": [
       "a 1.5 mm bubble at 1 m2/s3 added to the six conditions",
+      "upper end of the eddy limit 20 instead of 31.4"
+    ],
+    "c7_change_small": [
+      "small bubble of the eddy-limit test 2 mm instead of 1.5 mm",
       "upper end of the eddy limit 20 instead of 31.4"
     ],
     "c9_d10_e1_mm": [
@@ -861,7 +880,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 29,
+    "recorded": 29
   }
 }

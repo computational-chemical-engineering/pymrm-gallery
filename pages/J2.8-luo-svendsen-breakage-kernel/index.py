@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
-# description: "The breakage rate of drops and bubbles in isotropic turbulence, rebuilt from the paper: the daughter distribution is an output, the rates drawn in Fig. 5 average about twice Eq. 28 at the digitised points from 4 mm up, and the lower eddy size affects the bubble count in the example balance."
+# description: "The breakage rate of drops and bubbles in isotropic turbulence, rebuilt from the paper: the printed equations closely redraw its daughter distributions, the rates drawn in Fig. 5 average about twice Eq. 28 at the digitised points from 4 mm up, and the lower eddy size, left open, affects the rate of small bubbles and the bubble count in the example balance."
 # categories: [sec:J, struct:S11, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -95,7 +95,8 @@ def say(text, **v):
 #
 # A population balance for a dispersion needs two breakage functions: how often a particle of volume $v$
 # breaks, and what it breaks into. The paper states that the rate models it cites take the second one as a predefined
-# distribution (p. 1230), as in `J2.7`. Luo and Svendsen compute both from one picture:
+# distribution (p. 1230), as in `J2.7`, although it also names Nambiar (1992) for a method that predicts the daughter
+# sizes, with zero probability for equal halves (p. 1226). Luo and Svendsen compute both from one picture:
 # eddies of the inertial subrange bombard the particle, and an eddy breaks it when its kinetic energy
 # exceeds the surface energy that the new area costs. A split into very unequal parts creates little new
 # area, so it needs little energy and is the most frequent.
@@ -136,15 +137,19 @@ def say(text, **v):
 # range, not the value it used, and no formula for $\lambda_d$, the "eddy size of viscous dissipation"
 # (p. 1233).
 #
-# **What the page derives (not in the paper).** Without an eddy limit, the dimensionless eddy integral and the normalized daughter shape depend on conditions through one group,
+# **What the page works out from these equations.** Without an eddy limit, the dimensionless eddy integral and the normalized daughter shape depend on conditions through one group,
 # $b = 12\sigma/(\beta\rho_c\varepsilon^{2/3}d^{5/3})$, so $\chi_c = b\,c_f\,\xi^{-11/3}$. The paper says
-# that the integrand of Eq. 27 "can be expressed by the incomplete gamma functions" (p. 1230) without giving the form. With
+# that the integrand of Eq. 27 "can be expressed by the incomplete gamma functions" (p. 1230) without giving the form;
+# it is worked out here. The same form is in Bannari et al. (2008), Comput. Chem. Eng. 32, 3224-3237, Eq. 49, as cited by the
+# [OpenFOAM documentation](https://cpp.openfoam.org/dev/classFoam_1_1populationBalance_1_1breakupModels_1_1LuoSvendsen.html)
+# (the paper itself was not read). With
 # $t = B\xi^{-11/3}$, $B = b\,c_f$ and $p_j = 8/11, 5/11, 2/11$ for $j = 0, 1, 2$:
 #
 # $$\int_{\xi_{min}}^1 \frac{(1+\xi)^2}{\xi^{11/3}}e^{-B\xi^{-11/3}}d\xi = \frac{3}{11}\sum_{j=0}^{2}
 #   \binom{2}{j} B^{-p_j}\left[\Gamma(p_j, B) - \Gamma(p_j, B\,\xi_{min}^{-11/3})\right].$$
 #
-# Three limits follow, all without an eddy limit unless stated, and each is checked below:
+# Three limits follow, all without an eddy limit unless stated, and each is checked below. They are derived on this page;
+# no search for other derivations was made.
 #
 # - $f \to 0$: $\omega \propto c_f^{-8/11} \propto f^{-16/33}$, infinite at the edge but integrable; with
 #   $\xi_{min} > 0$ the edge value is finite.
@@ -261,19 +266,17 @@ assert B["c17_turns"] == 2, "stop rule: one turning point per extreme"
 # ### The message
 
 # %%
-say("**With no fitted constant and water properties CHOSEN by the page (25 °C), Eq. 29 matches the Fig. 1 circles and Fig. 2 bars "
-    "within the CHOSEN thresholds and closely redraws the model curves in Fig. 4. The Fig. 1 circles have an RMS difference of <<p1:.1f>> pixels "
-    "and same-sign residuals. The distribution is an output of the model, as the paper says. The drawn "
-    "rates do not follow from Eq. 28 as printed. At the digitised points of Fig. 5 from 4 mm up they are close to the integral over the whole "
-    "interval $0 < f < 1$, which is Eq. 28 without its printed factor 1/2 (mean ratio to Eq. 28 <<q:.2f>>). The exact no-eddy-limit rate from Eq. 28 "
-    "falls less steeply than the rate drawn for small drops in Fig. 7 and approaches a $d^{11/6}$ law as the diameter tends to zero. "
-    "With the printed eddy limit the rate is zero for drops smaller than 11.4 to 31.4 $\\lambda_d$. For larger bubbles the distribution gets flatter "
-    "from 3 to 6 mm, as the paper shows. Without an eddy limit it does not become flat: the shape depends on $b$ alone, the lowest first-interval share "
-    "over the scanned range of $b$ (<<b0:.0e>> to <<b1:.0f>>) is <<m:.3f>> against 0.1 for a flat distribution, and the limit $b \\to 0$ is <<f:.3f>>. The lower eddy "
-    "size, which the paper leaves open, moves the rate by at most <<c:.2f>> % at the paper's six bubble conditions, but "
-    "the number of bubbles in a breakage-only balance by <<a:.0f>> to <<b:.0f>> %.**",
-    q=B["c6_ratio_mean"], p1=B["c3_fig1_px"], m=B["c17_min_first"], f=B["c16_first"], b0=B["scan"][0][0], b1=B["scan"][0][-1],
-    c=100 * B["c7_rate_change"], a=-100 * B["c21_number_change_tau1"], b=-100 * B["c21_number_change_tau10"])
+say("**Computed from the printed equations with no fitted constant, the breakage model of Luo and Svendsen (1996) for drops"
+    " and bubbles in a turbulent liquid closely redraws the daughter size distributions that the paper draws for air "
+    "bubbles of 3 and 6 mm in water, but not its breakage rates: at the points read from the paper's rate figure for "
+    "bubbles of 4 mm and larger, the drawn rates average <<q:.2f>> times the printed rate equation, close to that equation "
+    "without its factor 1/2.** The paper prints no water properties, so the page takes those at 25 °C. It also leaves open "
+    "the size of the smallest eddy that counts, for which it prints a range. From the low to the high end of that range the"
+    " rate falls by <<c:.2f>> % or less at the six conditions of the redrawn distributions, but by <<s:.1f>> % for a bubble"
+    " of 1.5 mm at 1 m²/s³, and the number of bubbles leaving a vessel with breakage only (6 mm feed, 1 m²/s³) changes by "
+    "<<a:.1f>> % at a residence time of 1 s and by <<b:.1f>> % at 10 s.",
+    q=B["c6_ratio_mean"], c=100 * B["c7_rate_change"], s=100 * B["c7_change_small"],
+    a=100 * B["c21_number_change_tau1"], b=100 * B["c21_number_change_tau10"])
 
 # %% [markdown]
 # ### R1. The constants
@@ -298,6 +301,10 @@ say("The gamma form agrees with adaptive quadrature in $\\xi$ to below $10^{-10}
     "the derived edge exponent is $-16/33$ = <<x:.5f>>. The symmetry $\\omega(f) = \\omega(1-f)$ is an identity "
     "of $c_f$ and holds to below $10^{-12}$ (here <<s:.1e>>).",
     g=B["c2_gamma_gap"], e=B["c2_edge_exponent"], x=-16 / 33, s=B["id_symmetry"])
+say("**The edge exponent is no general quadrature weight.** It holds only for $f \\ll b^{-3/2}$, which is <<fb:.1e>> for an oil drop of "
+    "<<d:.2f>> mm at 1 m²/s³. For that drop, without an eddy limit, a <<n:d>>-point Gauss-Jacobi rule with the weight $f^{-16/33}$ in the first "
+    "interval of 0.05 gives <<j:.3f>> times the exact rate. The map $f = 0.05\\,s^5$ with the same number of points gives <<m:.4f>> times.",
+    fb=B["edge_f"], d=1e3 * C0.edge_weight_d, n=C0.edge_weight_n, j=B["c2_edge_weight_ratio"], m=B["map_ratio"])
 
 # %% [markdown]
 # ### R3. The daughter distribution of Figs. 1 and 2 (DIGITISED)
@@ -327,9 +334,9 @@ plt.show()
 # %%
 say("rms of Eq. 29 minus the digitised figure, exact integral over $f$, no eddy limit:\n\n"
     "| figure | points | water 25 °C | water 20 °C | CHOSEN threshold |\n|---|---|---|---|---|\n"
-    "| Fig. 1, circles | <<n1:d>> | <<a:.4f>> | <<b:.4f>> | 0.03 |\n"
+    "| Fig. 1, circles (3 mm) | <<n1:d>> | <<a:.4f>> | <<b:.4f>> | 0.03 |\n"
     "| Fig. 2, bars | <<n2:d>> | <<c:.4f>> | <<d:.4f>> | 0.005 |\n\n"
-    "Both pass at both temperatures, at thresholds the page chose. The verdicts depend on the surface tension, which the paper does not print: "
+    "The 6 mm triangles of Fig. 1 are read less surely and are not scored. Both pass at both temperatures, at thresholds the page chose. The verdicts depend on the surface tension, which the paper does not print: "
     "keeping the other 25 °C values, Fig. 1 passes from <<s3a:.4f>> to <<s3b:.4f>> N/m and Fig. 2 from <<s4a:.4f>> to <<s4b:.4f>> N/m "
     "(roots on 0.060 to 0.076 N/m).",
     n1=B["n_fig1"], n2=B["n_fig2"], a=B["c3_fig1_rms_25"], b=B["c3_fig1_rms_20"], c=B["c4_fig2_rms_25"],
@@ -403,14 +410,17 @@ say("At the digitised points at 4 mm and above, the drawn rates are close to the
 print("     d, mm   eps, m2/s3   rate at 11.4   rate at 31.4   change")
 for (tag, d, e), ch in zip(M.CONDITIONS, B["c7_all"]):
     print(f"{d * 1e3:10g} {e:12g} {K0.total(d, e, 11.4):14.4f} {K0.total(d, e, 31.4):14.4f} {-100 * ch:8.2f} %")
-say("At the paper's six air-water conditions the rate falls by at most <<a:.2f>> % and the first interval changes by at "
+say("At the six conditions of Figs. 1, 2 and 4 (3 and 6 mm) the rate falls by at most <<a:.2f>> % and the first interval changes by at "
     "most <<b:.2f>> %, so the limit is indeed of little importance there (CHOSEN threshold 3 %). This rests on the CHOSEN "
     "viscosity: the largest change reaches 3 % at $\\nu$ = <<nu:.3e>> m²/s, and it is <<a20:.2f>> % with water at 20 °C.",
     a=100 * B["c7_rate_change"], b=100 * B["c7_first_change"], nu=NU7, a20=100 * B20["c7_rate_change"])
-say("It is not negligible for smaller bubbles. The change from 11.4 to 31.4 costs 10 % of the rate at "
+_f5 = F5.sort_values("d_mm").iloc[0]
+assert (_f5.d_mm * 1e-3, _f5.eps_m2_s3) == C0.c7_small, "the smallest digitised point of Fig. 5"
+say("It is not negligible for smaller bubbles. At the smallest digitised point of Fig. 5, <<ds:.1f>> mm at <<es:g>> m²/s³, the rate falls by "
+    "<<cs:.1f>> %. The change from 11.4 to 31.4 costs 10 % of the rate at "
     "<<d1:.3f>> mm for 1 m²/s³ and at <<d2:.3f>> mm for 0.5 m²/s³ (each scan from 1.02 times the upper cutoff diameter to "
     "20 mm found one crossing; at 20 °C the crossings found are <<e1:.3f>> and <<e2:.3f>> mm).",
-    d1=B["c9_d10_e1_mm"], d2=B["c9_d10_e05_mm"], e1=B20["c9_d10_e1_mm"], e2=B20["c9_d10_e05_mm"])
+    ds=_f5.d_mm, es=_f5.eps_m2_s3, cs=100 * B["c7_change_small"], d1=B["c9_d10_e1_mm"], d2=B["c9_d10_e05_mm"], e1=B20["c9_d10_e1_mm"], e2=B20["c9_d10_e05_mm"])
 say("**The law of the deficit.** The rate removed by a limit $\\xi_{min}$ follows $\\xi_{min}^{17/6}$ for small "
     "$\\xi_{min}$ (exponent <<th:.4f>>). At 3 mm and 0.5 m²/s³, for $\\xi_{min}$ = 0.4, 0.2, 0.1, 0.05, the orders against the "
     "exact reference (the rate without a limit) are <<o1:.3f>>, <<o2:.3f>>, <<o3:.3f>>: they fall towards 17/6 and the "
@@ -451,7 +461,8 @@ say("**(a) Without an eddy limit** the exact Eq. 28 rate falls less steeply than
 say("**(b) With the printed limit** the rate is zero for $d \\le \\lambda_{min}$, because the allowed eddy-size interval has zero width or is empty. At "
     "1 m²/s³, 11.4 $\\lambda_d$ is <<l:.1f>> µm (CHOSEN viscosity, the page's $\\lambda_d$), and the rate is zero at <<n:d>> of the "
     "<<m:d>> digitised nodes of Fig. 7. Using the dissipation rate of each Fig. 6 point gives zero rates at <<k:d>> of <<k6:d>> digitised points. "
-    "The paper draws positive rates at those points in both figures. The Fig. 7 count changes "
+    "The paper draws positive rates at those points in both figures, although it speaks of a \"bubble size under which no breakage occurs\" that "
+    "decreases as the energy dissipation rate increases (p. 1232). The Fig. 7 count changes "
     "when $\\nu$ falls below <<a:.3e>> or rises above <<b:.3e>> m²/s; it is <<n20:d>> with water at 20 °C. To allow the first node, "
     "0.10 mm, $\\nu$ would have to be below <<c:.3e>> m²/s, <<fr:.2f>> times the value for water.",
     l=B["c11_lambda_um"], n=B["c11_count"], m=B["c11_n"], k=B["fig6_forbidden"], k6=B["fig6_n"], a=B["c11_nu_flip"][0],
@@ -471,7 +482,8 @@ say("**(c) A quadrature reading that reproduces the drawn curve.** The paper sum
     N=C0.single_n, a7=B["c14_alt_fig7_rms"], a6=B["c14_alt_fig6_rms"], f1=B["c14_first_node"], f2=B["c14_alt_first_node"])
 say("**Against Laso et al.** The paper says that its rates are higher than theirs above 0.2 mm and lower for smaller drops "
     "(p. 1232). That is true of the drawn curve. Eq. 28 as printed, integrated exactly and without an eddy limit, lies above the digitised "
-    "Laso curve at <<n:d>> of <<m:d>> nodes, by at least <<g:.3f>> decades (at <<d:.2f>> mm).",
+    "Laso curve at <<n:d>> of <<m:d>> nodes, by at least <<g:.3f>> decades (at <<d:.2f>> mm). "
+    "The abstract's claim that the model gives breakage-rate values \"bracketed by other models\" (p. 1225) is not tested on this page.",
     n=B["c15_above"], m=B["c15_n"], g=B["c15_margin"], d=B["c15_d_mm"])
 
 # %% [markdown]
@@ -520,7 +532,7 @@ for a, j, lim, flat, yl in ((ax[0], 1, B["c16_first"], 0.1, "first-interval frac
         a.plot(b, K0.shape(b)[j], "ko", ms=4)
     a.set(xlabel="group $b$ (large bubbles to the left)", ylabel=yl)
     a.legend()
-ax[0].set_title("dots: the paper's six air-water conditions")
+ax[0].set_title("dots: the six conditions of Figs. 1, 2 and 4")
 fig.tight_layout()
 plt.show()
 
@@ -565,7 +577,7 @@ say("**Fig. 4.** The paper calls the agreement with the measured bars \"very goo
     a=B["c18_rms_ls"], b=B["c18_rms_flat"], c=B["c18_rms_hesketh"], n=B["c18_count"], g=B["c18_min_gap"], f=B["c18_first"], fd=B["c18_first_data"],
     n6=B["c18_count_6mm"], r6=B["c18_rms_ls_6mm"])
 say("**Oil against air.** The paper explains the low oil-water rates by \"the increased density and viscosity of the fluid "
-    "particles\" (p. 1232). Eqs. 27 and 28 contain neither. At equal diameter and dissipation rate only the surface tension differs, "
+    "particles\" (p. 1232). The next sentence adds that smaller drops need higher energy levels to break. Eqs. 27 and 28 contain neither the density nor the viscosity of the particles. At equal diameter and dissipation rate only the surface tension differs, "
     "and it favours the oil: at 1 m²/s³ Eq. 28 gives oil drops <<a:.4f>> times the rate of air bubbles at 0.38 mm and <<b:.4f>> times at 1 mm "
     "(no eddy limit). The largest digitised diameters are <<d6:.2f>> mm in Fig. 6 and <<d5:.1f>> mm in Fig. 5, and the rate rises with the diameter.",
     a=B["c19_ratio_380um"], b=B["c19_ratio_1mm"], d6=DATA["fig6"].d_mm.max(), d5=DATA["fig5"].d_mm.max())
@@ -702,6 +714,7 @@ SPEC = [  # (name, kind, options)
     ("c1_c4_rounded_round", "value", V(1e-9)),
     ("c2_gamma_gap", "bound", dict(max=1e-10, basis="tolerance", note="gamma form against scipy quad, 52 cases")),
     ("c2_edge_exponent", "bound", dict(min=-0.486, max=-0.483, basis="theory", note="-16/33")),
+    ("c2_edge_weight_ratio", "value", V(1e-6)),
     ("id_symmetry", "bound", dict(max=1e-12, basis="identity", note="c_f(f) = c_f(1 - f)")),
     ("c3_fig1_rms_25", "bound", dict(max=0.03, basis=CH, note="DIGITISED Fig. 1, 16 circles; 6 px")),
     ("c3_fig1_rms_20", "bound", dict(max=0.03, basis=CH, note="the same with water at 20 C")),
@@ -716,6 +729,7 @@ SPEC = [  # (name, kind, options)
     ("c6_ratio_max", "value", V(1e-5)),
     ("c7_rate_change", "bound", dict(max=0.03, basis=CH, note="rate change 11.4 to 31.4, worst of 6 conditions")),
     ("c7_first_change", "value", V(1e-5)),
+    ("c7_change_small", "value", V(1e-6)),
     ("c8_order_last", "bound", dict(min=17 / 6, max=3.0, basis="theory", note="order against the exact reference; law 17/6")),
     ("c8_falling", "exact", dict(note="falls between successive orders, of 2")),
     ("c8_self_last", "value", V(1e-5)),
@@ -800,11 +814,13 @@ ROWS = [  # (label, configuration, studies rerun)
     ("2.0 for 2.41 in the rounded-input c4", replace(C0, printed_betat=2.0), ("constants",)),
     ("beta = 2.41 (beta-tilde used for beta)", replace(C0, beta=2.41), ("shapes", "rates")),
     ("gamma route only: exponent 5/11 replaced by 6/11", replace(C0, gamma_p2=6 / 11), ("gamma",)),
+    ("edge exponent as a weight tried on a 3 mm drop instead of 0.10 mm", replace(C0, edge_weight_d=3e-3), ("gamma",)),
     ("c_f replaced by f", replace(C0, cf_kind="f"), ("gamma", "deficit", "small")),
     ("eddy density as lambda^(-3)", replace(C0, eddy_power=3.0), ("gamma", "large")),
     ("sigma = 0.040 N/m", replace(C0, sigma_aw=0.040), ("shapes", "large")),
     ("Eq. 28 without its factor 1/2", replace(C0, half=1.0), ("rates",)),
     ("a 1.5 mm bubble at 1 m2/s3 added to the six conditions", replace(C0, c7_extra=((1.5e-3, 1.0),)), ("limit",)),
+    ("small bubble of the eddy-limit test 2 mm instead of 1.5 mm", replace(C0, c7_small=(2e-3, 1.0)), ("limit",)),
     ("deficit against xi_min = 0.04 instead of no limit", replace(C0, c8_reference_xi=0.04), ("deficit",)),
     ("upper end of the eddy limit 20 instead of 31.4", replace(C0, r_high=20.0), ("limit",)),
     ("beta-tilde alternative 2.40 instead of 2.0", replace(C0, betat_alt=2.40), ("limit",)),
@@ -866,10 +882,14 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **State the lower eddy limit.** `Kernel.total(d, eps, r)` and `Kernel.partial(f, d, eps, r)` take
 #   $r = \lambda_{min}/\lambda_d$; `r=0` is no limit. If the number of small bubbles matters, run both ends of
 #   the printed range.
-# - **Integrate the first interval in $f$ with a map** such as $f = h s^5$ (`exact_rule`), or use the edge
-#   exponent. A plain rule loses the rate of small particles.
-# - **Another fluid pair:** change the surface tension, the density and the viscosity in `Config`. The
-#   dispersed phase does not enter; a viscous drop needs another model.
+# - **Integrate the first interval in $f$ with a map** such as $f = h s^5$ (`exact_rule`). A plain rule loses the
+#   rate of small particles. The edge exponent $-16/33$ is no safe substitute: it holds only for $f \ll b^{-3/2}$ and only
+#   without an eddy limit (R2).
+# - **Another fluid pair:** set `sigma_aw`, `rho` and `nu` in `Config` and use `Kernel(cfg)`. `sigma_ow` is read only by
+#   `Kernel(cfg, "ow")`; when it is changed, `Kernel(cfg)` without a system stops with an error. The dispersed phase does not
+#   enter; a viscous drop needs another model.
+# - **Later work:** Hagesaether, Jakobsen and Svendsen (2002), Chem. Eng. Sci. 57, 3251-3267, is a later revision of this
+#   model. It was not consulted for this page.
 # - **Related pages:** `J2.1` (the general population balance), `J2.6` (coagulation), `J2.7` (a kernel with a chosen
 #   daughter distribution and fitted constants).
 

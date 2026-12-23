@@ -8651,7 +8651,8 @@ models:
     description: >
       The Luo-Svendsen breakage kernel for drops and bubbles in isotropic turbulence, rebuilt from the
       paper with its eddy integral in incomplete gamma functions. The page tests the claim that the
-      daughter size distribution is a result and not an input, finds that digitised Fig. 5 rates average
+      daughter size distribution is a result and not an input, finds that the printed equations closely redraw
+      the drawn distributions, that digitised Fig. 5 rates average
       about twice the printed total rate from 4 mm up, that the exact no-eddy-limit rate falls less steeply than the drawn rate for small drops in Fig. 7,
       and that without an eddy limit the large-bubble distribution tends to a fixed U shape (the smallest first-interval share found in the scan stays well above that of a flat distribution), and
       measures what the open lower eddy size does to the rate and to a breakage population balance.
