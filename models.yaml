@@ -6463,8 +6463,8 @@ models:
       desorption result. The printed constants give enhancement factors that
       are too high; a one-scalar reconstruction, from the paper's own numbers,
       of K3 = Kw/Kc2 removes most of the difference. The promotion factors of
-      Table 2 prefer the scalar on Kc2 and the desorption case prefers it on
-      Kw, so its place inside K3 stays open.
+      Table 2 prefer the scalar on Kc2 the desorption case prefers it on Kw
+      and is met by the printed constants too, so its place stays open.
     section: F
     status: published
     tier: T1

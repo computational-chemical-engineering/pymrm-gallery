@@ -6,12 +6,12 @@ computed this with a film model that keeps every reversible reaction, and
 concluded that the two usual explanations, a carbamate shuttle and catalysis
 of the hydration, both oversimplify. This page rebuilds that model. **With the
 constants printed in the paper, all twelve enhancement factors of its Table 2
-come out high, by up to 21.4% <!-- claim: E_maxdev_printed -->; dividing one equilibrium constant,
+come out high, by up to 21.4% <!-- claim: E_maxdev_printed -->, and the fluxes by more; dividing one equilibrium constant,
 K3 = Kw/Kc2, by 1.4585 <!-- claim: k3_scale_fitted -->, a number fitted to the results without amine in that
 table, brings the fluxes without amine within 3.8% <!-- claim: Ju_maxdev_reconstructed --> and the enhancement factors
-with amine within 7.6% <!-- claim: E_promoted_maxdev_reconstructed -->.** Whether the factor belongs to Kc2 or to Kw stays
-open: the promotion factors for absorption favour Kc2, the paper's desorption
-case favours Kw.
+with amine within 7.6% <!-- claim: E_promoted_maxdev_reconstructed -->.** Where the factor belongs stays open:
+on Kc2 it fits the promotion factors for absorption better, on Kw the paper's
+desorption case, which the constants as printed fit too.
 
 - **Structure:** `S3` (1D steady BVP) + `S10` (instantaneous-equilibrium
   constraints)
@@ -54,7 +54,8 @@ K_w instead of K_c2 every unpromoted quantity is identical, and the promotion
 factors miss by 8.6% <!-- claim: Fmax_branch_Kw --> against
 5.6% <!-- claim: Fmax_branch_Kc2 --> on K_c2, while the desorption case below prefers
 K_w: the split is not resolved. This is for a change of one constant; dividing
-K_c1 and k_OH both by the scalar does as well on the unpromoted rows.
+K_c1 and k_OH both by the scalar gives nearly the same numbers as K_w, for Table 2
+and for the desorption case, so the paper does not single out K3.
 
 **A route that uses no enhancement factor at all:** the unpromoted bulk CO2
 read off Figures 2, 3 and 4 implies a mean scalar of
@@ -146,9 +147,9 @@ exponents) with the transcription checks described in the sidecars.
 - 2026-08-05: the carbon- and amine-flux closures were described as "genuine" because "they mix the three different diffusivities". Every reaction conserves carbon and the amine count, so the closures hold for any set of diffusivities; they test the stoichiometry matrix.
 - 2026-11-17: stated that physical_E1, second_order_cross, collapse_residual, charge_flux and electroneutrality "have no break row and none is constructible". Each now has one: the film made thicker than D_CO2/k_L, one amine per CO2 in reaction (2), the K_eq scan stopped early, the stoichiometry rows and a halved D(HCO3−).
 - 2026-11-17: stated "Electroneutrality (2.8e-11) and charge flux (1.1e-9) are algebraically guaranteed by the equal ion diffusivities". The charge flux vanishes for any diffusivities, because every reaction conserves charge and only neutral CO2 crosses the interface; only electroneutrality needs the equal ion diffusivities.
-- 2026-12-23: stated that the paper "ended" or "settled" the argument between shuttle and homogeneous catalysis. The paper says that its simulations cannot resolve the differences between Astarita et al. (1981) and Danckwerts (1981); it concludes that both mechanisms oversimplify.
+- 2026-12-23: stated that the paper "ended" or "settled" the argument between shuttle and homogeneous catalysis. The paper does not say so: it calls a discussion about the two extreme models "of little value for the understanding of the real process" and concludes that both mechanisms oversimplify.
 - 2026-12-23: stated, without naming the amine, that both mechanisms operate at once. The paper finds this for HDA; for DEA, at the condition of its Figure 3, it finds the shuttle and no increase of the hydration.
-- 2026-12-23: stated that the desorption case is evidence against the reconstruction and that the paper contradicts itself there. It argues against the scalar on K_c2 only: on K_w the cut of the driving force is met and the promotion factor is off by -4.8% <!-- claim: desorption_F_dev_Kw -->. The paper's text, Figure 4 and Table 2 agree on the cut.
+- 2026-12-23: stated that the desorption case is evidence against the reconstruction and that the paper contradicts itself there. It argues against the scalar on K_c2: on K_w the cut of the driving force is met and the promotion factor is off by -4.8% <!-- claim: desorption_F_dev_Kw -->, against -2.3% <!-- claim: desorption_F_dev_printed_constants --> with the constants as printed. The paper's text, Figure 4 and Table 2 agree on the cut.
 - 2026-12-23: stated that the paper rejects its eq. (14) as well as its eq. (15). Its section 5.3 rejects eq. (15) only; eq. (14) is the maximum shuttle factor of Savage et al. (1984).
 - 2026-12-23: the reuse advice was to add another amine as a row of the Table 1 CSV, and to set K_c = 0 for a tertiary amine, which would then not promote. Neither runs: the constants go into the parameter dictionary, and K_c must be small but not zero. A tertiary amine that is a strong base still promotes in the model.
 

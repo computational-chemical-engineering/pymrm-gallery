@@ -37,8 +37,9 @@ adds: >
   s = 1.4585 <!-- claim: k3_scale_fitted -->, fitted to the paper's own c_b
   identity, reproduces the unpromoted fluxes within
   3.8% <!-- claim: Ju_maxdev_reconstructed -->. It is a reconstruction, not a
-  closure: the promotion factors of Table 2 prefer Kc2 and the desorption case
-  prefers Kw, so the place inside K3 stays open.
+  closure: the promotion factors of Table 2 prefer Kc2 the desorption
+  case prefers Kw to Kc2 and is met by the printed constants too, so its place
+  stays open.
 
 agreement: >
   Deviation is (model - paper)/paper throughout. With Table 1 exactly as

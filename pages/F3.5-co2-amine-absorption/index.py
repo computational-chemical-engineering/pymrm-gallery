@@ -33,12 +33,12 @@
 # concluded that the two usual explanations, a carbamate shuttle and catalysis
 # of the hydration, both oversimplify. This page rebuilds that model. **With the
 # constants printed in the paper, all twelve enhancement factors of its Table 2
-# come out high, by up to 21.4%; dividing one equilibrium constant,
+# come out high, by up to 21.4%, and the fluxes by more; dividing one equilibrium constant,
 # K3 = Kw/Kc2, by 1.4585, a number fitted to the results without amine in that
 # table, brings the fluxes without amine within 3.8% and the enhancement factors
-# with amine within 7.6%.** Whether the factor belongs to Kc2 or to Kw stays
-# open: the promotion factors for absorption favour Kc2, the paper's desorption
-# case favours Kw.
+# with amine within 7.6%.** Where the factor belongs stays open:
+# on Kc2 it fits the promotion factors for absorption better, on Kw the paper's
+# desorption case, which the constants as printed fit too.
 #
 # The model is a seven-species boundary-value problem with two kinetic
 # reactions and two acid-base equilibria, the shape of problem pymrm's
@@ -73,10 +73,10 @@
 # network and found **both pictures too simple**. For HDA the computed profiles
 # show carbamate transport to the bulk *and* a raised free-CO2 level that speeds
 # up hydration. For DEA, whose carbamate is more stable, they found the shuttle
-# but no raised CO2 level at the condition of their Figure 3. They did not decide
-# between Astarita et al. (1981) and Danckwerts (1981): their simulations
-# "cannot be used to resolve the differences", and with Astarita et al. they
-# regard the two mechanisms as extremes of the same process.
+# but no raised CO2 level at the condition of their Figure 3. They did not settle
+# the matter: with Astarita et al. (1981) they regard the two mechanisms as extremes
+# of the same process, and call a discussion about the extreme models "of little
+# value for the understanding of the real process".
 # Their simulations bracket the measured promotion factors using, in their
 # words, "independently determined and estimated parameters only", and support
 # the explanation of Mahajani and Danckwerts (1983) why tertiary amines do not
@@ -451,8 +451,9 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 # by the sign and size of the E offset; the *$K_{c2}$-versus-$K_w$* split
 # inside $K_3$ is not settled: the promotion factors of Table 2 prefer $K_{c2}$,
 # the desorption case prefers $K_w$. This holds for a change of one constant.
-# Dividing $K_{c1}$ *and* $k_{OH}$ by the same scalar does as well on the
-# unpromoted rows (printed with the branches below).
+# Dividing $K_{c1}$ *and* $k_{OH}$ by the same scalar gives nearly the $K_w$
+# numbers, because only the trace OH⁻ then differs, so neither Table 2 nor the
+# desorption case singles out $K_3$ (printed with the branches below).
 #
 # **Why $K_3$ differs from its printed parts is not determined by anything on
 # this page.** An ionic-strength effect has the right sign (the ionic strength
@@ -691,13 +692,13 @@ print("rejected. K_c2 and K_w are the same change on every unpromoted quantity a
 print("nearly so on the promoted enhancement factors; only the promotion factors")
 print("prefer the K_c2 branch, at the level of the residual scatter. The desorption")
 print("case below prefers K_w, so the split stays open; the page uses K_c2.")
-# a second repair, of two constants: K_c1 raises c_b, k_OH lowers the Hatta number
+# a second repair, of two constants: it differs from the K_w branch only in the trace OH-
 _, _dev2, _ = table2_comparison(
-    dict(P, KC1=P["KC1"] / S_FIT, KOH=P["KOH"] / S_FIT), 1.0, amines=(None,))
+    dict(P, KC1=P["KC1"] / S_FIT, KOH=P["KOH"] / S_FIT), 1.0)
 _two = summarise(_dev2)
-print(f"\nK_c1 and k_OH both divided by the scalar, unpromoted rows: J_u max "
-      f"{_two['Ju_max']:.1%}, E_u max {_two['Eu_max']:.1%}.\nThe unpromoted rows alone do "
-      "not single out K_3.")
+print(f"\nK_c1 and k_OH both divided by the scalar: J_u max {_two['Ju_max']:.1%}, E_u max "
+      f"{_two['Eu_max']:.1%}, E_p max {_two['Ep_max']:.1%},\nF max {_two['F_max']:.1%}. This is nearly the "
+      "K_w row: the two differ only in the trace OH-, so Table 2\ndoes not single out K_3.")
 # scaling c_carb instead is algebraically the same change as K_c1: OH- =
 # K_3 [CO3]/[HCO3] is invariant under a uniform scaling of the carbonate
 # concentrations, so it fails identically and is not run separately.
@@ -891,7 +892,7 @@ print(f"\nAgainst Figure 2 itself: free HDA runs {fh.c[0, fh.idx['Am']]:.0f} at 
 # either: the printed constants meet both numbers. What they miss is the bulk
 # CO2 itself, with and without amine, which Figure 4 shows well above them. The
 # promotion factors of Table 2 prefer $K_{c2}$ (largest deviation 5.6% against
-# 8.6%), so the place of the scalar inside $K_3$ remains open.
+# 8.6%), so the place of the scalar remains open.
 
 # %%
 # ---- desorption: the promotion factor stated in section 4.2 (Fig. 4) ------
@@ -1448,7 +1449,7 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   unpromoted fluxes and the full Table 2 land within the deviations printed
 #   above. It is a **reconstruction, not a closure**: *why* the constant differs
 #   is not established, and the promotion factors of Table 2 prefer $K_{c2}$
-#   while the desorption case prefers $K_w$, so the place inside $K_3$ stays
+#   while the desorption case prefers $K_w$, so its place stays
 #   open.
 # - **The machinery, reusable.** In 1989 this calculation was a dedicated
 #   research code. Here it is `model.py` on pymrm operators: `construct_grad`
@@ -1476,7 +1477,9 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # - **Different amine:** add its three constants to the dictionary under a new
 #   name, `P['KP']['MEA']`, `P['KCC']['MEA']` and `P['K2']['MEA']` ($K_p$, $K_c$,
-#   $k_2$), and pass `'MEA'` to `run_case`. The diffusivity `P['D']['Am']` stays
+#   $k_2$), and pass `'MEA'` to `run_case`. Without a fifth argument it
+#   uses the constants as printed; `S_FIT` as fifth argument puts the scalar on
+#   $K_{c2}$. The promotion factor depends on this choice, so run both. The diffusivity `P['D']['Am']` stays
 #   that of Table 1 unless you change it.
 # - **Tertiary amine:** `bulk` takes the logarithm of $K_c$, so it cannot be
 #   zero; use $K_c = 10^{-10}$ m³/mol and $k_2 = 0$. The amine then acts only as a
