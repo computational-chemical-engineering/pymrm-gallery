@@ -1,0 +1,951 @@
+{
+  "page": "J6.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_gap": {
+      "kind": "bound",
+      "value": 2.641755580956584e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "repaired Eq. 17 against the pymrm layer, 12 points"
+    },
+    "c1_low_light": {
+      "kind": "bound",
+      "value": 8.484043934053886e-08,
+      "max": 1e-06,
+      "basis": "theory",
+      "note": "limit (1 - exp(-L))/L at phi = 1e-3"
+    },
+    "c2_unit_ratio": {
+      "kind": "bound",
+      "value": 40392470403295.04,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "Eq. 17 as printed, metres over micrometres"
+    },
+    "c3_least_miss": {
+      "kind": "bound",
+      "value": 8.99999999914184,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "least of the largest misses of three readings"
+    },
+    "c3_printed": {
+      "kind": "value",
+      "value": 1045710.6050746492,
+      "rtol": 0.0001
+    },
+    "c3_prefactor_only": {
+      "kind": "value",
+      "value": 125485.27260895791,
+      "rtol": 0.0001
+    },
+    "c3_argument_only": {
+      "kind": "value",
+      "value": 9.99999999914184,
+      "rtol": 0.0001
+    },
+    "c4_identity_gap": {
+      "kind": "bound",
+      "value": 9.106239096112745e-10,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "order = mean relative concentration; first order"
+    },
+    "c5_lowest": {
+      "kind": "bound",
+      "value": 0.5004173627070622,
+      "min": 0.5,
+      "basis": "theory",
+      "note": "light from the liquid, 0.1 to 40 decay lengths"
+    },
+    "c5_asymptote": {
+      "kind": "bound",
+      "value": 1.4161072243168427e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "order at 10 minus order at 40 decay lengths"
+    },
+    "front_L1": {
+      "kind": "value",
+      "value": 0.870015377907658,
+      "rtol": 1e-06
+    },
+    "front_L10": {
+      "kind": "value",
+      "value": 0.7353669298305467,
+      "rtol": 1e-06
+    },
+    "back_L1": {
+      "kind": "value",
+      "value": 0.8038742887918486,
+      "rtol": 1e-06
+    },
+    "back_L3": {
+      "kind": "value",
+      "value": 0.458583456455907,
+      "rtol": 1e-06
+    },
+    "back_L10": {
+      "kind": "value",
+      "value": 0.15420925645843092,
+      "rtol": 1e-06
+    },
+    "back_min_L3": {
+      "kind": "value",
+      "value": 0.368396361798695,
+      "rtol": 1e-06
+    },
+    "back_min_L5": {
+      "kind": "value",
+      "value": 0.27033590623193776,
+      "rtol": 1e-06
+    },
+    "c6_L": {
+      "kind": "bound",
+      "value": 1.3911659673135155,
+      "min": 1.35,
+      "max": 1.45,
+      "basis": "chosen",
+      "note": "decay lengths at which the lowest order is 0.45"
+    },
+    "c7_biot": {
+      "kind": "value",
+      "value": 45.2446746264619,
+      "rtol": 1e-06
+    },
+    "c7_biot_40": {
+      "kind": "value",
+      "value": 12.524349673250203,
+      "rtol": 1e-06
+    },
+    "c8_ratio": {
+      "kind": "bound",
+      "value": 29.840170809716383,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "channel's own film over the film needed, window 0.45 to 0.55"
+    },
+    "c8_ratio_40": {
+      "kind": "bound",
+      "value": 8.260170652477669,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "the same, window 0.40 to 0.60"
+    },
+    "c8_film_um": {
+      "kind": "value",
+      "value": 0.49115663679069277,
+      "rtol": 1e-06
+    },
+    "c8_film_um_40": {
+      "kind": "value",
+      "value": 1.7743214459817391,
+      "rtol": 1e-06
+    },
+    "c8_own_um": {
+      "kind": "value",
+      "value": 14.656197936160103,
+      "rtol": 1e-06
+    },
+    "c9_falls": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.02786787099835164,
+      "min_margin": 0.01,
+      "note": "of 3 steps in thickness, Biot number falls"
+    },
+    "c9_thick_gap": {
+      "kind": "bound",
+      "value": 1.7166787154465624e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "10 decay lengths against the thick limit"
+    },
+    "c9_biot_L03": {
+      "kind": "value",
+      "value": 199.67890199411403,
+      "rtol": 1e-06
+    },
+    "c10_low_min": {
+      "kind": "bound",
+      "value": 0.7397690445180928,
+      "min": 0.7,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "lowest order half a decade below, 120 cases"
+    },
+    "c10_high_max": {
+      "kind": "bound",
+      "value": 0.3126592852256991,
+      "max": 0.3333333333333333,
+      "basis": "chosen",
+      "note": "highest order half a decade above, 120 cases"
+    },
+    "c10_low_min_value": {
+      "kind": "value",
+      "value": 0.7397690445180928,
+      "rtol": 1e-05
+    },
+    "c10_low_max": {
+      "kind": "value",
+      "value": 0.7688481637490884,
+      "rtol": 1e-05
+    },
+    "c10_high_min": {
+      "kind": "value",
+      "value": 0.23071127928157403,
+      "rtol": 1e-05
+    },
+    "c10_high_max_value": {
+      "kind": "value",
+      "value": 0.3126592852256991,
+      "rtol": 1e-05
+    },
+    "c15_one_max": {
+      "kind": "bound",
+      "value": 0.0854267646700321,
+      "min": 0.05,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "best power law, one decade, 120 cases"
+    },
+    "c15_opening": {
+      "kind": "bound",
+      "value": 0.0854267646700321,
+      "min": 0.05,
+      "max": 0.09,
+      "basis": "chosen",
+      "note": "the 9 % of the opening"
+    },
+    "c15_two_min": {
+      "kind": "bound",
+      "value": 0.2542720305934743,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "best power law, two decades, 120 cases"
+    },
+    "c15_one_min": {
+      "kind": "value",
+      "value": 0.06827317459266456,
+      "rtol": 0.0001
+    },
+    "c15_one_max_value": {
+      "kind": "value",
+      "value": 0.0854267646700321,
+      "rtol": 0.0001
+    },
+    "c15_two_min_value": {
+      "kind": "value",
+      "value": 0.2542720305934743,
+      "rtol": 0.0001
+    },
+    "c15_two_max": {
+      "kind": "value",
+      "value": 0.32960468877821597,
+      "rtol": 0.0001
+    },
+    "slope_min": {
+      "kind": "value",
+      "value": 0.4997072891333509,
+      "rtol": 0.0001
+    },
+    "slope_max": {
+      "kind": "value",
+      "value": 0.5097006374480549,
+      "rtol": 0.0001
+    },
+    "width_min": {
+      "kind": "value",
+      "value": 1.4656308816267842,
+      "rtol": 1e-05
+    },
+    "width_max": {
+      "kind": "value",
+      "value": 1.6137694960131994,
+      "rtol": 1e-05
+    },
+    "width40_min": {
+      "kind": "value",
+      "value": 2.1658108830479055,
+      "rtol": 1e-05
+    },
+    "width40_max": {
+      "kind": "value",
+      "value": 2.6463430155338377,
+      "rtol": 1e-05
+    },
+    "short_low": {
+      "kind": "value",
+      "value": 0.7109216822125201,
+      "rtol": 1e-05
+    },
+    "short_high": {
+      "kind": "value",
+      "value": 0.3442745999696991,
+      "rtol": 1e-05
+    },
+    "slow_low": {
+      "kind": "value",
+      "value": 0.6688400535231228,
+      "rtol": 1e-05
+    },
+    "slow_high": {
+      "kind": "value",
+      "value": 0.38758556794016275,
+      "rtol": 1e-05
+    },
+    "far_end_max": {
+      "kind": "value",
+      "value": 0.0030273669876562824,
+      "rtol": 0.0001
+    },
+    "far_dip": {
+      "kind": "value",
+      "value": 0.12140913159121543,
+      "rtol": 1e-05
+    },
+    "far_top": {
+      "kind": "value",
+      "value": 0.25111568757145536,
+      "rtol": 1e-05
+    },
+    "far_rises_liquid": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 60 cases lit from the liquid, order rises somewhere"
+    },
+    "far_rises_support": {
+      "kind": "exact",
+      "value": 14,
+      "note": "of 60 cases lit through the support"
+    },
+    "c11_K_gap": {
+      "kind": "bound",
+      "value": 1.0237633450033018e-07,
+      "max": 2e-06,
+      "basis": "tolerance",
+      "note": "two routes, 24 cases lit from the liquid, extrapolated"
+    },
+    "c11_n_gap": {
+      "kind": "bound",
+      "value": 5.2956658114222677e-08,
+      "max": 2e-06,
+      "basis": "tolerance",
+      "note": "the same for the order in light"
+    },
+    "c11_order_min": {
+      "kind": "bound",
+      "value": 1.9775564437371007,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "self-convergence, 40, 80, 160 cells"
+    },
+    "c11_order_max": {
+      "kind": "bound",
+      "value": 2.000181385391125,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c11_back_gap": {
+      "kind": "bound",
+      "value": 3.805868289272517e-07,
+      "max": 2e-06,
+      "basis": "tolerance",
+      "note": "12 cases lit through the support"
+    },
+    "c11_back_order_min": {
+      "kind": "value",
+      "value": 1.9468283285666568,
+      "rtol": 0.001
+    },
+    "c11_back_order_max": {
+      "kind": "value",
+      "value": 2.138971525200765,
+      "rtol": 0.001
+    },
+    "c11_signal": {
+      "kind": "bound",
+      "value": 303790.0206751705,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest difference over round-off, 36 cases"
+    },
+    "m_gap": {
+      "kind": "bound",
+      "value": 2.7884452302728846e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "march, extrapolated, against the exact first-order rate"
+    },
+    "m_order_min": {
+      "kind": "bound",
+      "value": 1.9977173551144092,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "march, three K"
+    },
+    "m_order_max": {
+      "kind": "bound",
+      "value": 1.99775600104474,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "march, three K"
+    },
+    "m_sat_gap": {
+      "kind": "bound",
+      "value": 7.397508272610764e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "march against the method of lines, K = 1 and 10"
+    },
+    "m_signal": {
+      "kind": "bound",
+      "value": 1262523982.453843,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest difference over round-off"
+    },
+    "m_total": {
+      "kind": "value",
+      "value": -3.478989165317525e-05,
+      "rtol": 0.001
+    },
+    "m_share": {
+      "kind": "value",
+      "value": 1.0609821590196635,
+      "rtol": 0.001
+    },
+    "c12_gap": {
+      "kind": "bound",
+      "value": 0.009474279361828764,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "film estimate of the order, four lengths"
+    },
+    "c12_gap_value": {
+      "kind": "value",
+      "value": 0.009474279361828764,
+      "rtol": 0.0001
+    },
+    "c13_min": {
+      "kind": "bound",
+      "value": 0.9090909090909091,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "order at a Carberry number of 0.1; first order"
+    },
+    "c13_channel_min": {
+      "kind": "value",
+      "value": 0.9142446813646706,
+      "rtol": 1e-06
+    },
+    "c13_channel_max": {
+      "kind": "value",
+      "value": 0.9154722893705699,
+      "rtol": 1e-06
+    },
+    "conv_low": {
+      "kind": "value",
+      "value": 0.0517553590795633,
+      "rtol": 1e-06
+    },
+    "conv_high": {
+      "kind": "value",
+      "value": 0.3068528194400547,
+      "rtol": 1e-06
+    },
+    "c14_max": {
+      "kind": "bound",
+      "value": 0.5068220262907229,
+      "max": 0.51,
+      "basis": "chosen",
+      "note": "losses in pairs, QE 1 %, 0.1 decay lengths to thick"
+    },
+    "c14_max_value": {
+      "kind": "value",
+      "value": 0.5068220262907229,
+      "rtol": 1e-06
+    },
+    "c14_even": {
+      "kind": "value",
+      "value": 0.5025125628140703,
+      "rtol": 1e-06
+    },
+    "c14b": {
+      "kind": "bound",
+      "value": 0.6688963210702341,
+      "min": 0.6,
+      "basis": "chosen",
+      "note": "half of the losses first order in holes"
+    },
+    "c14b_value": {
+      "kind": "value",
+      "value": 0.6688963210702341,
+      "rtol": 1e-06
+    },
+    "third_order": {
+      "kind": "value",
+      "value": 0.3355704697986578,
+      "rtol": 1e-06
+    },
+    "c16_t10_low_rises": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.02646934497000264,
+      "min_margin": 0.005,
+      "note": "of 2 steps in K, layer and film, Deff/D 0.045"
+    },
+    "c16_t10_high_falls": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.02646934497000264,
+      "min_margin": 0.005,
+      "note": "of 2 steps in K"
+    },
+    "c16_t1_low_rises": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.06311026449274884,
+      "min_margin": 0.005,
+      "note": "of 2 steps in K, Deff/D 0.45"
+    },
+    "c16_t1_high_falls": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.06311026449274884,
+      "min_margin": 0.005,
+      "note": "of 2 steps in K"
+    },
+    "c16_ch_low_rises": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.027670818852871037,
+      "min_margin": 0.005,
+      "note": "of 2 steps in K, channel"
+    },
+    "c16_ch_high_falls": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.027670818852871037,
+      "min_margin": 0.005,
+      "note": "of 2 steps in K, channel"
+    },
+    "ch_low_0": {
+      "kind": "value",
+      "value": 0.7411403410741667,
+      "rtol": 0.0001
+    },
+    "ch_high_0": {
+      "kind": "value",
+      "value": 0.29703511721693204,
+      "rtol": 0.0001
+    },
+    "ch_low_1": {
+      "kind": "value",
+      "value": 0.8057950871188138,
+      "rtol": 0.0001
+    },
+    "ch_high_1": {
+      "kind": "value",
+      "value": 0.269364298364061,
+      "rtol": 0.0001
+    },
+    "ch_low_2": {
+      "kind": "value",
+      "value": 0.9412941164434804,
+      "rtol": 0.0001
+    },
+    "ch_high_2": {
+      "kind": "value",
+      "value": 0.2367772708139624,
+      "rtol": 0.0001
+    },
+    "f_t10_share_0": {
+      "kind": "value",
+      "value": 0.05795993044398531,
+      "rtol": 0.0001
+    },
+    "f_t10_share_10": {
+      "kind": "value",
+      "value": 0.23425757642400527,
+      "rtol": 0.0001
+    },
+    "f_t1_share_0": {
+      "kind": "value",
+      "value": 0.0930710382384596,
+      "rtol": 0.0001
+    },
+    "f_t1_share_10": {
+      "kind": "value",
+      "value": 0.3973289954418665,
+      "rtol": 0.0001
+    },
+    "c17_gap": {
+      "kind": "bound",
+      "value": 1.861092900345973e-05,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "orders at both ends of the decade, two routes, three K"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_gap": [
+      "light through the support where the page says from the liquid",
+      "Eq. 17 as printed in place of the repaired form"
+    ],
+    "c1_low_light": [
+      "Eq. 17 as printed in place of the repaired form"
+    ],
+    "c2_unit_ratio": [
+      "both repairs in each of the three readings"
+    ],
+    "c3_least_miss": [
+      "both repairs in each of the three readings"
+    ],
+    "c3_printed": [
+      "light through the support where the page says from the liquid",
+      "both repairs in each of the three readings",
+      "readings of Eq. 17 with lengths in metres"
+    ],
+    "c3_prefactor_only": [
+      "light through the support where the page says from the liquid",
+      "both repairs in each of the three readings",
+      "readings of Eq. 17 with lengths in metres"
+    ],
+    "c3_argument_only": [
+      "light through the support where the page says from the liquid",
+      "both repairs in each of the three readings",
+      "readings of Eq. 17 with lengths in metres"
+    ],
+    "c4_identity_gap": [
+      "mean concentration not weighted with the local rate"
+    ],
+    "c5_lowest": [
+      "light through the support where the page says from the liquid"
+    ],
+    "c5_asymptote": [
+      "light through the support where the page says from the liquid",
+      "decay length doubled in the layer model only"
+    ],
+    "front_L1": [
+      "light through the support where the page says from the liquid",
+      "decay length doubled in the layer model only"
+    ],
+    "front_L10": [
+      "light through the support where the page says from the liquid",
+      "decay length doubled in the layer model only"
+    ],
+    "back_L1": [
+      "decay length doubled in the layer model only"
+    ],
+    "back_L3": [
+      "decay length doubled in the layer model only"
+    ],
+    "back_L10": [
+      "decay length doubled in the layer model only"
+    ],
+    "back_min_L3": [
+      "decay length doubled in the layer model only"
+    ],
+    "back_min_L5": [
+      "decay length doubled in the layer model only"
+    ],
+    "c6_L": [
+      "decay length doubled in the layer model only"
+    ],
+    "far_end_max": [
+      "channel height 30 um"
+    ],
+    "far_dip": [
+      "channel height 30 um"
+    ],
+    "far_top": [
+      "channel height 30 um"
+    ],
+    "far_rises_liquid": [
+      "light through the support where the page says from the liquid"
+    ],
+    "far_rises_support": [
+      "channel height 30 um"
+    ],
+    "c7_biot": [
+      "width in light read in the square of the light"
+    ],
+    "c7_biot_40": [
+      "width in light read in the square of the light"
+    ],
+    "c8_ratio": [
+      "channel height 1 um"
+    ],
+    "c8_ratio_40": [
+      "width in light read in the square of the light",
+      "channel height 1 um"
+    ],
+    "c8_film_um": [
+      "width in light read in the square of the light"
+    ],
+    "c8_film_um_40": [
+      "width in light read in the square of the light"
+    ],
+    "c8_own_um": [
+      "channel height 1 um"
+    ],
+    "c9_falls": [
+      "Biot number on the layer thickness, not on the decay length"
+    ],
+    "c9_thick_gap": [
+      "Biot number on the layer thickness, not on the decay length"
+    ],
+    "c9_biot_L03": [
+      "width in light read in the square of the light",
+      "Biot number on the layer thickness, not on the decay length"
+    ],
+    "c10_low_min": [
+      "half a decade and one decade in place of one and two"
+    ],
+    "c10_high_max": [
+      "half a decade and one decade in place of one and two"
+    ],
+    "c10_low_min_value": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c10_low_max": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c10_high_min": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c10_high_max_value": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_one_max": [
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_opening": [
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_two_min": [
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_one_min": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_one_max_value": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_two_min_value": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "c15_two_max": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "slope_min": [
+      "half a decade and one decade in place of one and two"
+    ],
+    "slope_max": [
+      "channel height 60 um",
+      "half a decade and one decade in place of one and two"
+    ],
+    "width_min": [
+      "channel height 60 um"
+    ],
+    "width_max": [
+      "channel height 60 um"
+    ],
+    "width40_min": [
+      "channel height 60 um"
+    ],
+    "width40_max": [
+      "channel height 60 um"
+    ],
+    "short_low": [
+      "channel height 30 um"
+    ],
+    "short_high": [
+      "channel height 30 um"
+    ],
+    "slow_low": [
+      "channel height 30 um"
+    ],
+    "slow_high": [
+      "channel height 30 um"
+    ],
+    "c11_K_gap": [
+      "pymrm only: light at the lit face of each cell",
+      "pymrm only: flux condition without Deff/D"
+    ],
+    "c11_n_gap": [
+      "pymrm only: light at the lit face of each cell",
+      "pymrm only: flux condition without Deff/D"
+    ],
+    "c11_order_min": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "c11_order_max": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "c11_back_gap": [
+      "pymrm only: light at the lit face of each cell",
+      "pymrm only: flux condition without Deff/D"
+    ],
+    "c11_back_order_min": [
+      "pymrm only: light at the lit face of each cell",
+      "pymrm only: flux condition without Deff/D"
+    ],
+    "c11_back_order_max": [
+      "pymrm only: light at the lit face of each cell",
+      "pymrm only: flux condition without Deff/D"
+    ],
+    "c11_signal": [
+      "companion solve perturbed by 1e-6 instead of 1e-13"
+    ],
+    "m_gap": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "m_order_min": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "m_order_max": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "m_sat_gap": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "m_signal": [
+      "companion solve perturbed by 1e-6 instead of 1e-13"
+    ],
+    "m_total": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "m_share": [
+      "pymrm only: light at the lit face of each cell"
+    ],
+    "c17_gap": [
+      "pymrm only: flux condition without Deff/D, K = 1"
+    ],
+    "c16_t10_low_rises": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "c16_t10_high_falls": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "c16_t1_low_rises": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "c16_t1_high_falls": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "c16_ch_low_rises": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "c16_ch_high_falls": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "ch_low_0": [
+      "K = 1 in all three saturation cases"
+    ],
+    "ch_high_0": [
+      "K = 1 in all three saturation cases"
+    ],
+    "ch_low_1": [
+      "K = 0 in all three saturation cases"
+    ],
+    "ch_high_1": [
+      "K = 0 in all three saturation cases"
+    ],
+    "ch_low_2": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "ch_high_2": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "f_t10_share_0": [
+      "K = 1 in all three saturation cases"
+    ],
+    "f_t10_share_10": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "f_t1_share_0": [
+      "K = 1 in all three saturation cases"
+    ],
+    "f_t1_share_10": [
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "c12_gap": [
+      "long-channel Sherwood number at every length"
+    ],
+    "c12_gap_value": [
+      "long-channel Sherwood number at every length"
+    ],
+    "c13_min": [
+      "Carberry number 0.3"
+    ],
+    "c13_channel_min": [
+      "Carberry number 0.3"
+    ],
+    "c13_channel_max": [
+      "Carberry number 0.3"
+    ],
+    "conv_low": [
+      "conversions of 20 % and 60 %"
+    ],
+    "conv_high": [
+      "conversions of 20 % and 60 %"
+    ],
+    "c14_max": [
+      "quantum efficiency 10 %"
+    ],
+    "c14_max_value": [
+      "quantum efficiency 10 %"
+    ],
+    "c14_even": [
+      "quantum efficiency 10 %"
+    ],
+    "c14b": [
+      "no share of first-order losses"
+    ],
+    "c14b_value": [
+      "quantum efficiency 10 %",
+      "no share of first-order losses"
+    ],
+    "third_order": [
+      "quantum efficiency 10 %"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  }
+}

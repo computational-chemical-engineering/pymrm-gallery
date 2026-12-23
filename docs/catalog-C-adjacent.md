@@ -197,7 +197,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J6.5 | Sonochemical reactor | Storey & Szeri, *Proceedings of the Royal Society A* 456 (2000) | Cavitation-driven rates | S1 | T3 | P3 |
 | J6.6 | Digital-twin / data-driven hybrid | Physics-informed NN literature | Hybrid closure fitting | — | T3 | P3 |
 | J6.7 | Microphotoreactor with light absorption and diffusion | Aillet et al., *AIChE Journal* 61 (2015) | Conversion versus residence time and absorbance | S6+S5 | T2 | P1 |
-| J6.8 | Photocatalytic reactor efficiencies (thin-film) | Visan et al., *Industrial & Engineering Chemistry Research* 58 (2019) | Apparent rate versus intrinsic rate and photon use | S6+S3 | T2 | P1 |
+| J6.8 | Photocatalytic film on a channel wall: light, diffusion and flow | Visan et al., *Industrial & Engineering Chemistry Research* 58 (2019) | Apparent order of the rate in light intensity | S3+S6+S7 | T2 | P1 |
 | J6.9 | Photon flux in flow photomicroreactors by actinometry | Roibu et al., *Scientific Reports* 8 (2018) | Photon flux and optical path length | S2+S6 | T2 | P1 |
 | J6.10 | Plasma CO2 conversion benchmark | Snoeckx & Bogaerts, *Chemical Society Reviews* 46 (2017) | Conversion versus specific energy input | S1+S10 | T2 | P2 |
 | J6.11 | Thermal CO2 splitting in microwave plasma with quenching | Vermeiren & Bogaerts, *The Journal of Physical Chemistry C* 124 (2020) | CO yield versus quench rate | S2+S1 | T3 | P2 |

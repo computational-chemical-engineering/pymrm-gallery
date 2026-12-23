@@ -9742,6 +9742,35 @@ models:
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
     related: [B1.1, B1.6, H1.1]
+  - id: J6.8
+    slug: visan-photocatalytic-film-light-order
+    title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
+    description: >
+      Light absorption, diffusion and laminar flow in a wall-coated photocatalytic channel, built from the
+      equations of a review by Visan et al. The page repairs the printed effectiveness factor for light and
+      diffusion, and computes the apparent order of the rate in light intensity. Diffusion lowers an
+      intrinsic order of 1, but in a liquid channel the order passes one half and falls from about 3/4 to below
+      1/3 within one decade of light. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
+      also shows for which recombination laws an order between 1/2 and 1 needs no transport at all.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S3, S6, S7]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Visan, A.", "van Ommen, J. R.", "Kreutzer, M. T.", "Lammertink, R. G. H."]
+      year: 2019
+      container: "Industrial & Engineering Chemistry Research 58(14), 5349-5357"
+      doi: 10.1021/acs.iecr.9b00381
+    pymrm_api: [construct_grad, construct_div, construct_interface_matrices, NumJac, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: analytical, status: complete}
+    note: >
+      Read from the page images (300 ppi). The review prints no kinetic data; the tortuosity, the channel, the
+      mass transfer coefficient and the lit side are not printed and are scanned. Eq. 17 is used with two
+      misprints repaired. The laminar channel, the light through the support and the width of the half-order
+      range are the page's own.
+    related: [J6.1, B1.1, B1.7, A3.15, I1.3]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
