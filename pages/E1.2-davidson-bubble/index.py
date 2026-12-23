@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Davidson bubble: where 0.711's companions come from"
-# description: "A single bubble in an incipiently fluidised bed is a Laplace problem with a uniform-pressure hole in it. Solving it once, with pymrm, produces both the cloud that Kunii and Levenspiel's equation 9 gives and the 4.5 that opens their equation 10: two consecutive equations that are stated, never derived, and turn out to be one flow field read twice."
+# description: "A single bubble in an incipiently fluidised bed is a Laplace problem with a uniform-pressure hole in it. Solving it once, with pymrm, gives both the cloud of Kunii and Levenspiel's equation 9 and the 4.5 that opens their equation 10. The paper prints the two and leaves the derivation to a companion paper; here both are derived from one flow field."
 # categories: [sec:E, struct:S3, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-31
 # ---
@@ -26,20 +26,25 @@
 #
 # **Catalog ID:** `E1.2` · **Structures:** `S3` (1D steady BVP) · **Tier:** T0
 #
-# Every bubbling fluidised-bed reactor model starts from three numbers about *one*
-# bubble: how fast it rises, how much emulsion it drags round with it as a
-# **cloud**, and how much gas percolates straight **through** it. Two of the three
-# come out of a single idea: treat the emulsion as an inviscid incompressible fluid
-# and the interstitial gas as a Darcy flow through it, so that the bubble becomes a
-# sphere of *uniform pressure* embedded in a harmonic pressure field.
+# **For a spherical bubble in Davidson's picture, the cloud around it and the gas
+# that flows through it follow from one flow field, so the `3` in Kunii and
+# Levenspiel's equation 9 and the `4.5` that opens their equation 10 are not
+# independent constants.** Kunii and Levenspiel's bubbling bed model starts from
+# three numbers about *one* bubble: how fast it rises, how thick a layer of
+# emulsion its own gas circulates through (the **cloud**), and how much gas
+# percolates **through** it. This page solves the pressure field around the
+# bubble once with pymrm and gets the last two from it; the rise velocity is taken
+# as given. The `4.5` holds at every rise velocity, but the cloud exists only if the
+# bubble rises faster than the gas in the emulsion, which the bubble of the
+# paper's appendix B does not (ratio 0.79). Nothing here is compared with a
+# measurement.
 #
-# This page solves that flow problem numerically and recovers **two** of the three,
-# the cloud and the through-flow. The rise velocity is **taken as given**: the
-# `0.711` is the Davies–Taylor spherical-cap coefficient and does not follow from
-# the percolation problem at all. A closed form exists, and the page derives it and
-# uses it as the reference. The point is that the cloud volume and the interchange
-# coefficient, which appear in the reactor literature as two unrelated
-# correlations, are **one field evaluated twice**.
+# The method: treat the emulsion as an inviscid incompressible fluid and the
+# interstitial gas as a Darcy flow through it, so that the bubble becomes a sphere
+# of *uniform pressure* embedded in a harmonic pressure field. The `0.711` in the
+# rise velocity is the Davies–Taylor spherical-cap coefficient and does not follow
+# from the percolation problem at all. A closed form exists, and the page derives
+# it and uses it as the reference.
 #
 # **On sources, plainly.** Every equation and every number on this page was read
 # from **Kunii & Levenspiel (1968)**,
@@ -59,6 +64,8 @@
 # Orcutt, Davidson & Pigford (1958); equation 3, equation 9 and the `0.711` carry
 # no citation at all; and the derivations are credited to their own companion paper
 # (Kunii & Levenspiel, *I&EC Fundamentals* **7** 446, 1968b), which is not on disk.
+# Kato and Wen (1969, journal page 1355; page `E2.2`) print the same cloud radius
+# and attribute it to Davidson.
 # The monograph normally cited as the origin of these results, Davidson &
 # Harrison's *Fluidised Particles*, was **not consulted**, is the source of nothing
 # here, and even the knowledge that it is the usual citation is general background
@@ -127,9 +134,10 @@ def brk(row, metric, broken):
 # therefore, the gas moves at roughly $u_f - u_{br}$, *downwards* whenever the
 # bubble outruns the percolating gas. Gas that leaves the top of a fast bubble
 # cannot escape upwards; it is swept back down around the outside and re-enters at
-# the bottom. The closed recirculating region that results is the **cloud**, and it
-# is the only place fresh bubble gas meets catalyst before it has to diffuse into
-# the emulsion.
+# the bottom. The closed recirculating region that results is the **cloud**: the
+# emulsion that bubble gas flows through. In Kunii and Levenspiel's reactor model
+# that gas also meets the solids of the wake and a few dispersed in the bubble
+# (their equations 16 and 17).
 #
 # **The through-flow.** The same solution says how much gas makes that circuit per
 # second. That flow, divided by the bubble volume, *is* the convective part of the
@@ -141,7 +149,7 @@ def brk(row, metric, broken):
 # over the bubble surface is **uniform**. Outside, Darcy's law makes the gas
 # velocity proportional to $-\nabla p$ and incompressibility makes $p$ harmonic. A
 # sphere held at constant potential in a uniform gradient: the problem is a
-# textbook one, and its solution is the whole of the single-bubble theory.
+# textbook one, and its solution is Davidson's picture of the bubble.
 
 # %% [markdown]
 # ## The published model
@@ -196,8 +204,8 @@ def brk(row, metric, broken):
 # * $0.711$: **taken as given.** It is the Davies–Taylor spherical-cap rise
 #   velocity and does not follow from the percolation problem at all; it enters as
 #   the far-field solids velocity. Kunii & Levenspiel print equation 3 bare, with
-#   no citation for the constant, so this page cannot say where it came from
-#   either.
+#   no citation for the constant; that it is the Davies–Taylor value is general
+#   background.
 # * the `5.85` diffusive terms: **not touched.** They are a penetration-theory
 #   contribution across the bubble surface. The 1968 paper prints them without
 #   derivation and defers to its companion, which is not on disk, so this page
@@ -283,7 +291,7 @@ for k, b in BEDS.items():
 # ## The data
 #
 # **There is no experimental data on this page, and there is none in the source
-# either.** Kunii & Levenspiel (1968) contains measurements (figures 3, 5, 7, 8
+# either.** Kunii & Levenspiel (1968) contains measurements (figures 3 to 5, 7, 8
 # and 9), but they are conversions and transfer coefficients for whole beds, not
 # observations of a single bubble. Nothing on this page is compared with a
 # measurement. **Tier 6.**
@@ -397,7 +405,7 @@ claims.value("cloud_shell_C", RC_C / R_C - 1, rtol=1e-6,
 # the dividing streamline $\psi = 0$ sits where $W$ changes sign: that is the
 # cloud, and it is what the root-find locates.
 #
-# Appendix C's real bubble is fast, so its cloud is a shell only 10 % thick (at
+# Appendix C's bubble is fast, so its cloud is a shell only 10 % thick (at
 # $r/R$ = 1.099) and the first panel has to be zoomed to show it at all. The middle
 # panel is the same solve at $u_{br}/u_f$ = 2, where the recirculation is
 # unmistakable. The third is a bed in which the bubble is **slower** than the
@@ -497,11 +505,11 @@ for k, b in BEDS.items():
 b = BEDS["B"]
 DB_THR = (b["uf"] / 0.711) ** 2 / G          # u_br(d_b) = u_f: no cloud below this
 ax[1].axvline(b["db"], color="C1", ls="--", lw=1.2)
-ax[1].annotate(f"B's fitted $d_b$ = {b['db']:.2f} cm\nis below its own\nthreshold {DB_THR:.2f} cm",
+ax[1].annotate(f"B's estimated $d_b$ = {b['db']:.2f} cm\nis below its own\nthreshold {DB_THR:.2f} cm",
                (b["db"], 600.0), textcoords="offset points", xytext=(-5, 0),
                ha="right", va="top", fontsize=7.5, color="C1")
 ax[1].set_xlabel("$d_b$ [cm]"); ax[1].set_ylabel("$V_c/V_b$ [-]")
-ax[1].set_title("and it is the most $d_b$-sensitive thing in the model", fontsize=9)
+ax[1].set_title("each bed has its own smallest $d_b$ with a cloud", fontsize=9)
 ax[1].legend(fontsize=8)
 fig.tight_layout(); plt.show()
 
@@ -522,7 +530,8 @@ def appendix_B_verdict(c_ubr=0.711):
     emf_implied = 1.0 - printed[("B", "one_minus_ef_times_ub")] / ubr   # (1-eps_mf) u_br = 8.70
     return dict(ubr_over_uf=ubr / b["uf"], vc_eq9=3 / (ubr / b["uf"] - 1),
                 db_threshold=(b["uf"] / c_ubr) ** 2 / G, emf_implied=emf_implied,
-                ubr_over_uf_implied=ubr * emf_implied / b["umf"], emf_needed=b["umf"] / ubr)
+                ubr_over_uf_implied=ubr * emf_implied / b["umf"], emf_needed=b["umf"] / ubr,
+                u0_fast=6.0 * b["umf"] - ubr)   # u_b = u_0 - u_mf + u_br > 5 u_mf
 
 
 VB = appendix_B_verdict()
@@ -535,23 +544,27 @@ print(f"  which moves u_br/u_f from {VB['ubr_over_uf']:.3f} to {VB['ubr_over_uf_
 print(f"  a cloud would need eps_mf > {VB['emf_needed']:.3f} at this d_b; both values are below.")
 for key, name in (("ubr_over_uf", "ubr_over_uf_B"), ("vc_eq9", "Vc_over_Vb_eq9_B"),
                   ("db_threshold", "db_threshold_B"), ("emf_implied", "emf_implied_B"),
-                  ("ubr_over_uf_implied", "ubr_over_uf_B_implied"), ("emf_needed", "emf_needed_B")):
+                  ("ubr_over_uf_implied", "ubr_over_uf_B_implied"), ("emf_needed", "emf_needed_B"),
+                  ("u0_fast", "u0_fast_B")):
     claims.value(name, VB[key], rtol=1e-6, note="closed-form arithmetic on appendix B")
 VB_072 = appendix_B_verdict(c_ubr=0.72)
 for key, name in (("ubr_over_uf", "ubr_over_uf_B"), ("vc_eq9", "Vc_over_Vb_eq9_B"),
                   ("db_threshold", "db_threshold_B"), ("emf_implied", "emf_implied_B"),
-                  ("ubr_over_uf_implied", "ubr_over_uf_B_implied"), ("emf_needed", "emf_needed_B")):
+                  ("ubr_over_uf_implied", "ubr_over_uf_B_implied"), ("emf_needed", "emf_needed_B"),
+                  ("u0_fast", "u0_fast_B")):
     brk("rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)", name, VB_072[key])
 
 # %% [markdown]
 # **Appendix B of the source paper is on the wrong side of that threshold.** Its
 # printed $d_b$ = 0.50 cm, $u_{mf}$ = 10 cm/s and $\varepsilon_{mf}$ = 0.50 give
-# $u_{br}/u_f$ = 0.787, and equation 9 would give $V_c/V_b$ = -14.1. Nothing in the
-# paper is wrong: appendix B is a heat-transfer example that needs $\gamma_b$ and
-# $H_{bc}$ and never evaluates equation 9. But a reader who carries equation 9 into
-# a bed like that gets a nonsense number with no *quantitative* warning: the paper
-# says equation 9 is for "beds with fast rising bubbles" and never says how fast is
-# fast. The bubble would have to exceed $d_b$ = 0.81 cm for a cloud to exist there.
+# $u_{br}/u_f$ = 0.787, and equation 9 would give $V_c/V_b$ = -14.1. Appendix B
+# never evaluates equation 9: it is a heat-transfer example that needs $\gamma_b$
+# and $H_{bc}$. The paper gives a number for a fast bubble, $u_b > 5u_{mf}$
+# (journal page 482), but that does not protect equation 9: $u_b$ contains
+# $u_0 - u_{mf}$, and equation 9 contains only $u_{br}$. With appendix B's
+# $u_b = u_0 + 5.8$ (journal page 491) the criterion is met from $u_0$ = 44.3 cm/s,
+# and equation 9 stays negative. The condition for equation 9 is
+# $u_{br} > u_{mf}/\varepsilon_{mf}$; in this bed that needs $d_b$ above 0.81 cm.
 #
 # The verdict does not depend on the one appendix-B number in doubt. Its printed
 # $(1-\varepsilon_f)(u_0+5.8)$ implies $\varepsilon_{mf}$ = 0.447 rather than the
@@ -879,19 +892,32 @@ def bubble_2d(**kw):
 def results_2d(s):
     rc = s.cloud_radius() / R_C
     ex = cloud_radius_exact(C["uf"], C["ubr"], nu=1)
-    return rc, abs(rc - ex) / ex, s.throughflow_per_volume(C["emf"]) * C["db"] / C["umf"]
+    return (rc, abs(rc - ex) / ex, s.throughflow_per_volume(C["emf"]) * C["db"] / C["umf"],
+            rc**2 - 1.0)      # V_c/V_b of a circular bubble, per unit length
 
 
-RC2, RC2_ERR, Q2 = results_2d(bubble_2d())
+RC2, RC2_ERR, Q2, VC2 = results_2d(bubble_2d())
+
+
+def cloud_volume_ratio_3d(rc, radius):
+    """V_c/V_b of the spherical bubble from a cloud radius."""
+    return (rc / radius) ** 3 - 1.0
+
+
+VC3 = cloud_volume_ratio_3d(RC_C, R_C)
 print(f"   R_c/R = {RC2:.6f} against the 3-D {RC_C / R_C:.6f}")
 print(f"   closed form [(u_br+u_f)/(u_br-u_f)]^(1/2): deviation {RC2_ERR:.1e}")
 print(f"   through-flow per unit bubble area: {Q2:.6f} u_mf/d_b, closed form 8/pi = {8 / np.pi:.6f}")
+print(f"   V_c/V_b = {VC2:.4f} against the 3-D {VC3:.4f} at the same velocity ratio")
 claims.value("Rc2_over_R_C", RC2, rtol=1e-6)
+claims.value("Vc_over_Vb_2d_C", VC2, rtol=1e-5, note="(R_c/R)^2 - 1 of the solved field; closed form 2 u_f/(u_br - u_f)")
+claims.value("Vc_over_Vb_3d_C", VC3, rtol=1e-5, note="(R_c/R)^3 - 1 of the solved field; closed form 3 u_f/(u_br - u_f)")
 claims.value("cloud_2d_rel_error", RC2_ERR)
 claims.value("throughflow_2d_coefficient", Q2, rtol=1e-4,
              note="closed form 8/pi; discretisation error about 1e-6")
 _b2 = results_2d(bubble_2d(sink_coeff=2))
-for name, v in zip(("Rc2_over_R_C", "cloud_2d_rel_error", "throughflow_2d_coefficient"), _b2):
+for name, v in zip(("Rc2_over_R_C", "cloud_2d_rel_error", "throughflow_2d_coefficient",
+                    "Vc_over_Vb_2d_C"), _b2):
     brk("2-D model with the 3-D sink coefficient (nu=1, sink_coeff=2)", name, v)
 
 # %% [markdown]
@@ -935,6 +961,8 @@ BLIND = max(identity(DEF[n][0]) for n in _blind)
 claims.bound("defect_identity_worst_blind", BLIND, max=1e-10, basis="identity", structural=True,
              note="consistent defects: the identity telescopes whatever the nu and the bc")
 
+_sink1 = "sink coefficient 1 (sink_coeff=1)"
+brk(_sink1, "Vc_over_Vb_3d_C", cloud_volume_ratio_3d(DEF[_sink1][1], R))
 _far2 = "far-field factor nu for nu + 1 (far_factor=2)"
 brk(_far2, "f_field_rel_error_n1600", field_error(DEF[_far2][0]))
 brk(_far2, "Kbc_Hbc_worst_pct", worst_pct(rebuilt_K_H(
@@ -995,11 +1023,11 @@ print("rows that do not fail their claim: "
 # is short, and every number the solve gives is also given by the closed form
 # derived on this page.
 #
-# **One flow field, read twice.** In the reactor literature the cloud volume and
-# the interchange coefficient are two *consecutive* equations, 9 and 10, and
-# nothing in the paper connects them. Neither is derived; both are stated, with
-# different-looking constants (`3` in equation 9, `4.5` in equations 10 and 11).
-# The derivation on this page connects them: $-f'(R) = 3u_f$ gives the
+# **One flow field, read twice.** The paper prints the cloud volume and the
+# interchange coefficient as two consecutive equations, 9 and 10, with different
+# constants (`3` and `4.5`), and refers to its companion paper for the derivation,
+# which was not read here. The derivation on this page gets both constants from
+# one field: $-f'(R) = 3u_f$ gives the
 # through-flow, and the sum of that gas flux with the solids potential flow gives
 # the dividing streamline. What the pymrm solve adds beyond the derivation is a
 # check of it: the discrete operator, given only the boundary-value problem,
@@ -1010,14 +1038,19 @@ print("rows that do not fail their claim: "
 # **A threshold, not a limit.** $V_c/V_b = 3/(u_{br}/u_f - 1)$ has a pole. Below
 # it there is no cloud at all, and equation 9 returns a negative number; applied
 # to the paper's own appendix beds, this puts appendix B on the wrong side
-# (*Results*).
+# (*Results*). The condition is not new: Kato and Wen (1969, eq. 3, journal page
+# 1355; page `E2.2`) print the cloud radius as Davidson's, with
+# $u_b \ge u_{mf}/\varepsilon_{mf}$, and say that their model does not apply
+# below it. New here is the check on the three appendix beds.
 #
 # **The through-flow, unlike the cloud, has no such threshold.** $u_{br}$ never
 # enters the gas potential; the bubble's speed affects where the gas *goes*, not
-# how much crosses the surface. So the `4.5` term in equations 10 and 11 holds on
-# both sides of the threshold, and the `3` in equation 9 does not. The two
-# constants are usually quoted together as though they had the same standing. One
-# qualification: what is speed-independent is the *volumetric* through-flow
+# how much crosses the surface. So in this model the `4.5` term in equations 10 and 11
+# holds on both sides of the threshold, and the `3` in equation 9 does not. The
+# `4.5` itself is Davidson's: Sit and Grace (1981, eq. 2, journal page 333; page
+# `E1.4`) take the first term of their interchange coefficient from Murray's
+# analysis as $U_{mf}/4$ per unit bubble surface, a smaller through-flow than this
+# page's. One qualification: what is speed-independent is the *volumetric* through-flow
 # $q = 3u_{mf}\pi R^2$. Whether $q/V_b$ still deserves the name "bubble-to-cloud
 # interchange" below the threshold is an interpretive step, since the series
 # bubble, cloud, emulsion has lost its middle term there.
@@ -1025,11 +1058,11 @@ print("rows that do not fail their claim: "
 # **The two-dimensional bubble, from one argument.** `nu=1` instead of `nu=2` turns
 # the same operator into the slab-bed problem and gives
 # $R_c/R = [(u_{br}+u_f)/(u_{br}-u_f)]^{1/2}$, an exponent of $1/2$ instead of
-# $1/3$, so a **larger** cloud at the same velocity ratio (1.103 against 1.099 for
-# appendix C's bed), and a through-flow of $8u_{mf}/(\pi d_b)$ = 2.55 $u_{mf}/d_b$
-# against 4.5 in three dimensions. Photographs of bubbles and clouds mostly come
-# from two-dimensional beds, while the correlations they calibrate are
-# three-dimensional. Kunii & Levenspiel print only the three-dimensional form.
+# $1/3$. At the same velocity ratio the cloud radius is larger (1.103 against 1.099
+# for appendix C's ratio), but the cloud volume per bubble volume is smaller,
+# $2u_f/(u_{br}-u_f)$ against $3u_f/(u_{br}-u_f)$ (0.218 against 0.326). The
+# through-flow is $8u_{mf}/(\pi d_b)$ = 2.55 $u_{mf}/d_b$ against 4.5 in three
+# dimensions. Kunii & Levenspiel print only the three-dimensional form.
 #
 # **And the honest negative.** This page cannot say whether any of it is *true*.
 # Nothing on it is compared with a measurement (the source contains none for a
@@ -1049,12 +1082,14 @@ print("rows that do not fail their claim: "
 # ```
 #
 # **What transfers.** `DavidsonBubble` is not really about bubbles. Its operator is
-# the radial factor of *any* $\ell = 1$ spherical or cylindrical harmonic with a
-# mixed set of boundary conditions, which is the shape of every "uniform far field
-# meets a sphere" problem: flow past a drop, a conducting sphere in a uniform
-# electric field, a spherical inclusion in a temperature gradient. The two
-# conditions used here, potential fixed on the sphere and normal derivative zero
-# on the sphere, are the two limiting cases those problems interpolate between.
+# the radial factor of an $\ell = 1$ harmonic outside a sphere or a circular
+# cylinder, so it serves problems that obey Laplace's equation with a uniform far
+# field: inviscid flow past a sphere, a conducting sphere in a uniform electric
+# field, a spherical inclusion in a uniform temperature gradient. The two
+# conditions used here are the perfectly conducting and the insulating inclusion;
+# for a conductivity ratio $k$ and equal far fields the outside field is
+# $a f + (1-a) g$ with $a = k/(k+2)$. Creeping flow past a drop or a solid sphere
+# does not obey Laplace's equation and is not covered.
 #
 # The **exact far-field Robin condition** $h' + (\nu/r)h = (\nu+1)A$ is the
 # reusable trick. Whenever a solution is a sum of a growing and a decaying
@@ -1064,22 +1099,22 @@ print("rows that do not fail their claim: "
 # the discretisation of the outer cells.
 #
 # **What does not transfer.** $d_b$ is not a measured bubble diameter; in the
-# reactor model it is a fitted effective size, and `E2.1` says so at length. The
+# reactor model it is an effective size estimated from the bed, and `E2.1` says so at length. The
 # wake fraction $\alpha$ in equation 17 is empirical and is *not* part of this
 # theory: potential flow past a sphere has no wake. And the spherical bubble is a
 # convenience: real bubbles are spherical caps.
 #
 # **Where else this structure appears.** As a 1D steady BVP with `construct_grad`,
 # `construct_div` and a geometry index it is the same `S3` skeleton as `B1.1`
-# (Thiele modulus), `B1.6` (Prater relation) and `J1.5` (LDF), differing only in
-# what multiplies the unknown. As *physics* the continuation is `E2.1`, which takes
+# (Thiele modulus), `B1.6` (Prater relation) and `J1.5` (LDF), which differ in what
+# multiplies the unknown and, for `B1.1` and `J1.5`, in coupling and time dependence. As *physics* the continuation is `E2.1`, which takes
 # $u_{br}$, $V_c/V_b$ and $K_{bc}$ as inputs and builds the bubbling-bed reactor
 # model on them; `E1.1` (two-phase theory) is the earlier picture this refines.
 #
 # **And if you copy this skeleton, watch the right line.** The number that catches
 # a broken operator here is the through-flow `4.5`, not the conservation line.
-# A boundary-sign error is the kind of mistake the identity is built to catch;
-# a closing conservation check is not evidence against one.
+# A sign error in the outer boundary condition leaves the identity at round-off, so
+# a closing conservation check is no evidence against one.
 
 # %%
 # Numbers stated in the Markdown cells, each checked against its claim.
@@ -1088,7 +1123,8 @@ PROSE = [("10 %", "cloud_shell_C"), ("1.099", "Rc_over_R_C"), ("0.787", "ubr_ove
          ("0.704", "ubr_over_uf_B_implied"), ("0.635", "emf_needed_B"),
          ("7.2e-8", "Rc_rel_error_n1600"), ("1.1e-6", "throughflow_coefficient_rel"),
          ("1.103", "Rc2_over_R_C"), ("2.55", "throughflow_2d_coefficient"),
-         ("14.4", "Rc_over_R_x1001")]
+         ("14.4", "Rc_over_R_x1001"), ("0.79", "ubr_over_uf_B"), ("44.3", "u0_fast_B"),
+         ("0.218", "Vc_over_Vb_2d_C"), ("0.326", "Vc_over_Vb_3d_C")]
 for _lit, _name in PROSE:
     claims.says(_lit, _name)
 print(f"{len(PROSE)} prose literals checked against {len({n for _, n in PROSE})} claims")
