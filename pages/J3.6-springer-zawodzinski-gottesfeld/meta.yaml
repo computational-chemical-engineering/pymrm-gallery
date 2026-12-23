@@ -58,7 +58,7 @@ agreement: >
   gives 0.2757 <!-- claim: r6_R_wet -->; none gives 0.285, and the cause of the gap is not established. The
   paper's resistance at full hydration (0.13, p. 2339) favours the dry coordinate over the
   stretched path. At the second operating case (p. 2338) the membrane with the same constant
-  gives alpha = 2.1550 <!-- claim: r8_alpha_mem -->, against 2.1370 <!-- claim: r8_alpha_xw1 --> and 2.1446 <!-- claim: r8_alpha_xw4 -->
+  gives alpha = 2.1460 <!-- claim: r8_alpha_mem -->, against 2.1370 <!-- claim: r8_alpha_xw1 --> and 2.1446 <!-- claim: r8_alpha_xw4 -->
   from the printed gas humidities. Read literally, Eq. 24 needs alpha below
   0.2262 <!-- claim: r5_literal_bound -->.
 

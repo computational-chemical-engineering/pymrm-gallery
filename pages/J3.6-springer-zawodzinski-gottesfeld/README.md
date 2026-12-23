@@ -2,8 +2,8 @@
 
 **With the electro-osmotic drag counted once, and one constant that the paper does not print
 fitted to the water flux of its base case, the membrane equations of Springer, Zawodzinski
-and Gottesfeld (1991) give the water flux of the paper's second operating case with a
-deviation of +0.8 <!-- claim: r8_gap_xw1_pct --> % and the membrane resistance of the base case with a deviation of -2.2 <!-- claim: r4_R_gap_pct --> %.**
+and Gottesfeld (1991) give the water flux that the printed gas humidities of the paper's second
+operating case imply with a deviation of +0.4 <!-- claim: r8_gap_xw1_pct --> % and the membrane resistance of the base case with a deviation of -2.2 <!-- claim: r4_R_gap_pct --> %.**
 Their model describes the water balance of a complete polymer electrolyte fuel cell, in which
 the protons drag water from anode to cathode and part of it diffuses back. In their laboratory
 they measured the water sorption, the water diffusion coefficient and the conductivity of the
@@ -12,7 +12,7 @@ assumed proportionality. At the base case (`0.5` A/cm², 80 °C) the printed net
 per H₂ fixes the constant, the dry density over the equivalent weight, at 0.00169 <!-- claim: r4_cf_star --> mol/cm³; the
 resistance is then 0.279 <!-- claim: r4_R_star --> Ω cm² against the printed `0.285`, and the cause of this gap is not
 established. The flux of the second case is not printed: it follows from the two printed gas
-humidities by the paper's flow balances.
+humidities by the paper's flow balances, and it tests the constant only mildly, because the drag dominates there.
 
 T. E. Springer, T. A. Zawodzinski and S. Gottesfeld, "Polymer electrolyte fuel cell model",
 *J. Electrochem. Soc.* **138**, 2334-2342 (1991), doi:10.1149/1.2085971. The membrane is solved
@@ -43,10 +43,10 @@ not printed) and the polarisation curves are not rebuilt and not judged.
   0.1311 <!-- claim: r7_full_R_dry_nu1 --> against 0.1534 <!-- claim: r7_full_R_stretched_nu4 --> to 0.1559 <!-- claim: r7_full_R_stretched_nu1 -->. It does not test the wet thickness.
 - Second operating case (p. 2338: humidifiers at `105` and `20` °C, `nu_O = 8.4`): the printed relative
   humidities `0.914` and `0.930` give alpha = 2.1370 <!-- claim: r8_alpha_xw1 --> (Eq. 8) and 2.1446 <!-- claim: r8_alpha_xw4 --> (Eq. 7). The membrane,
-  with the constant from Table I and nothing refitted, gives 2.1550 <!-- claim: r8_alpha_mem -->, and 2.1315 <!-- claim: r8_alpha_lo --> to
-  2.1787 <!-- claim: r8_alpha_hi --> over the rounding of its printed inputs. The anode drop of Eq. 14, scaled from Table I,
-  matters: without it the value is 2.1925 <!-- claim: r8_alpha_nodrop -->. The test is mild, because drag dominates: fitted to
-  the second case alone, the constant would be 0.001735 <!-- claim: r8_cf_xw4 --> to 0.001765 <!-- claim: r8_cf_xw1 --> mol/cm3.
+  with the constant from Table I and nothing refitted, gives 2.1460 <!-- claim: r8_alpha_mem -->, and 2.1225 <!-- claim: r8_alpha_lo --> to
+  2.1696 <!-- claim: r8_alpha_hi --> over the rounding of the anode humidity, `x_w1`, `x_w2` and `x_liq,3` (the rounding of Table I's alpha, which enters through the constant, is not included). The anode drop of Eq. 14, scaled from Table I,
+  matters: without it the value is 2.1833 <!-- claim: r8_alpha_nodrop -->. The test is mild, because drag dominates: fitted to
+  the second case alone, the constant would be 0.001699 <!-- claim: r8_cf_xw4 --> to 0.001730 <!-- claim: r8_cf_xw1 --> mol/cm3.
 - The gas side of Table I closes on alpha: Eqs. 7 and 8 back-solved from `x_w1`, `x_w4` and
   `x_O4` give 0.3993 <!-- claim: r2_alpha_xw1 -->, 0.3980 <!-- claim: r2_alpha_xw4 --> and
   0.3968 <!-- claim: r2_alpha_xO4 -->. Eq. 27 gives `V_cell` = 0.66844 <!-- claim: r7_vcell_xliq077 -->
@@ -62,7 +62,7 @@ not printed) and the polarisation curves are not rebuilt and not judged.
   for lower values is not printed, but Fig. 3 draws `D_lambda` at 30 °C down to `lambda = 2`, so a drying
   anode can be run from a figure read. This page does not do that.
 - Eq. 18, the drag proportional to `lambda`, is an assumption of the paper (p. 2336).
-- As printed, Eq. 12 lacks a factor `0.5` in its nitrogen term and Eq. 13 has `D_ON` where Eq. 9 gives `D_wO`.
+- As printed, Eq. 12 lacks a factor `0.5` in its nitrogen term and Eq. 13 has `D_ON` where Eq. 9 gives `D_wO`. The printed signs hold from interface 3 to 4. Table I's `x_O3` and `x_w3` do not follow from the repaired rows.
 - Fig. 4's caption (`nu_H = 1` at `1` A/cm2) contradicts the text, "The J = 0.5 A/cm² curve, corresponding to the values of Table I" (p. 2338). Eq. 8 sides with the text: at `nu_H = 2` Table I's `x_w1` gives alpha = 0.256 <!-- claim: r2_alpha_xw1_nuH2 -->, not `0.4`. The model's midpoint is 0.84 <!-- claim: r4_fig4_dev --> reading errors from that curve.
 - The gas constant of Eq. 27 is not printed; the page uses `8.314` J/(mol K).
 
@@ -78,5 +78,9 @@ not printed) and the polarisation curves are not rebuilt and not judged.
 - 2026-12-23: said that high-current cases with a drying anode cannot be run from the paper. The table of `D_lambda` below
   `lambda = 4` is not printed, but Fig. 3 (p. 2337) draws the curve down to `lambda = 2`.
 - 2026-12-23: called this the first water-management model of a polymer electrolyte fuel cell, with four properties measured
-  as functions of the water content. The paper names earlier models (p. 2334), and it assumes that the drag coefficient is
-  proportional to the water content (p. 2336).
+  as functions of the water content. The paper names earlier models (p. 2334). It says there that all four are measured as
+  functions of water content, but for the drag it measured two water contents and assumed proportionality (p. 2336).
+- 2026-12-23: said that everything outside Table I is figures and that `x_liq,4` is the only printed liquid fraction. The text of
+  p. 2338 prints a second operating case, with `x_liq,3 = 0.0035`.
+- 2026-12-23: said that `solve_alpha` returns `c_f` and that `Membrane` takes any interface water contents. It returns the
+  object, whose property `c_f` holds the constant, and Eq. 22 needs water contents above `4`.

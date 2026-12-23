@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Springer, Zawodzinski and Gottesfeld (1991): water balance and resistance of a PEM fuel cell membrane"
-# description: "The printed membrane model of Springer, Zawodzinski and Gottesfeld, with the drag counted once and the unprinted dry density over equivalent weight fitted to the water flux of the base case. It gives the printed membrane resistance with a deviation of -2.2 % and the water flux of the paper's second operating case with a deviation of +0.8 %."
+# description: "The printed membrane model of Springer, Zawodzinski and Gottesfeld, with the drag counted once and the unprinted dry density over equivalent weight fitted to the water flux of the base case. It gives the printed membrane resistance with a deviation of -2.2 % and the water flux that the printed gas humidities of the paper's second operating case imply with a deviation of +0.4 %."
 # categories: [sec:J, struct:S3, struct:S10, tier:T1, data:tier0, phase:gas-solid]
 # date: 2026-11-27
 # ---
@@ -29,8 +29,9 @@
 #
 # **With the electro-osmotic drag counted once, and one constant that the paper does not print
 # fitted to the water flux of its base case, the membrane equations of Springer, Zawodzinski
-# and Gottesfeld (1991) give the water flux of the paper's second operating case with a
-# deviation of +0.8 % and the membrane resistance of the base case with a deviation of -2.2 %.**
+# and Gottesfeld (1991) give the water flux that the printed gas humidities of the paper's
+# second operating case imply with a deviation of +0.4 % and the membrane resistance of the
+# base case with a deviation of -2.2 %.**
 # Their model describes the water balance of a complete polymer electrolyte fuel cell, in which
 # the protons drag water from anode to cathode and part of it diffuses back. In their laboratory
 # they measured the water sorption, the water diffusion coefficient and the conductivity of the
@@ -39,7 +40,8 @@
 # per H₂ fixes the constant, the dry density over the equivalent weight, at 0.00169 mol/cm³; the
 # resistance is then 0.279 Ω cm² against the printed 0.285, and the cause of this gap is not
 # established. The flux of the second case is not printed: it follows from the two printed gas
-# humidities by the paper's flow balances.
+# humidities by the paper's flow balances, and it tests the constant only mildly, because the
+# drag dominates there.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -572,7 +574,7 @@ def second_case(cfg, b, alpha, rh=0, x1=0, x2=0, xl=0):
     x_w2, and x_liq3 by half a unit of their last printed digit."""
     C, pn = b["C"], cfg.pn
     half = lambda k: 0.5 * float(Decimal(10) ** Decimal(pn[k]).as_tuple().exponent)
-    p = C["P_A"] / b["ps"]
+    p = 1.0 / C["x_I_w"]    # activity = relative humidity: x_w over the same saturated fraction
     # Eq. 14: x_w2 - w = (x_w1 - w) e with w = alpha/(1 + alpha). The factor e =
     # exp(R T I t_A/(P_A D_wH)) is the same in both cases; it is taken from Table I
     w = C["alpha"] / (1.0 + C["alpha"])
@@ -608,8 +610,7 @@ def part_r8(cfg, b, M):
     M["r8_alpha_hi"] = at(**second_case(cfg, b, a1, 1, -1, 1, -1)[0])
     M["_r8_inside"] = [min(a - M["r8_alpha_lo"], M["r8_alpha_hi"] - a) for a in (a1, a4)]
     # without the anode drop: x_w2 = x_w1
-    xw1 = C["RelHum1_2"] * C["x_I_w"]
-    M["r8_alpha_nodrop"] = at(l2=lam_iso(xw1 * C["P_A"] / b["ps"], C), l3=kw["l3"])
+    M["r8_alpha_nodrop"] = at(l2=lam_iso(C["RelHum1_2"], C), l3=kw["l3"])
     # the c_f that the second case alone would give; none when alpha is above the drag at
     # lambda_2, because lambda rises towards the cathode
     for tag, a in (("xw1", a1), ("xw4", a4)):
@@ -903,7 +904,8 @@ say("**Full hydration.** p. 2339: \"near 14 water molecules per membrane charge 
 # $x_{liq,3}$ = 0.0035, but not $\alpha$ or $R_{mem}$. What enters, and what is tested:
 #
 # - **From Table I:** $J$, $\nu_H$, the pressures, the cell temperature and $t_{mem}$, unchanged; the
-#   saturated fraction 0.1558 that its relative humidities refer to; and the factor
+#   saturated fraction 0.1558 that its relative humidities refer to, also in the activity
+#   $x_wP/P_{sat}$ of Eqs. 16 and 17, which is the relative humidity (p. 2336); and the factor
 #   $\exp[RTIt_A/(P_AD_{wH})]$ of Eq. 14, which is the same in both cases, from $x_{w1}$, $x_{w2}$ and
 #   $\alpha$.
 # - **From the second case:** $x_{w1}$ from the anode humidity, then $x_{w2}$ by Eq. 14 and
@@ -1167,12 +1169,15 @@ print(f"\n{len(by_row)} rows recorded, {len(CRASH)} crashed; {len(_caught)} of "
 #   derive the cathode rows from Eq. 9, with a porosity of your own: as printed, the nitrogen term of
 #   Eq. 12 lacks a factor 0.5 and the last term of Eq. 13 has $D_{ON}$ where Eq. 9 gives $D_{wO}$. With
 #   both repaired the three gradients of the cathode gas sum to zero; as printed they do not.
+#   The printed signs hold from interface 3 to 4; from 4 to 3 they reverse. Do not test the repaired
+#   rows on Table I: its $x_{O3}$ and $x_{w3}$ do not follow from them.
 # - Below $\lambda$ = 4 Eq. 22 does not hold, and `solve` and `solve_alpha` raise a `ValueError` when an
 #   interface value or the profile falls to 4 or below. Fig. 3 draws $D_\lambda$ at 30 °C down to
 #   $\lambda$ = 2. To go lower, give your own function, `model.d_lambda = my_d`, called as
 #   `my_d(lam, T, C, arrh)` and returning cm²/s, and set `C["eq22_lambda_min"]` to its lower limit.
-# - Another membrane: replace `d_lambda` in this way, and `sigma`, `lam_iso` and `ndrag` likewise (the
-#   dictionary `C` holds every printed constant).
+# - Another membrane: replace `d_lambda` in this way, and `sigma` and `ndrag` likewise (the dictionary
+#   `C` holds every printed constant). `Membrane` does not use the isotherm: compute `lam2` and `lam3`
+#   with your own, and for `low_current` assign the name in this notebook, `lam_iso = my_iso`.
 # - Read Eqs. 23 and 24 with the drag counted once, and state $\rho_{dry}/M_m$ and the
 #   thickness convention: they move $R_{mem}$ by more than the printed precision.
 # - Related pages: `J3.4` (Doyle-Fuller-Newman), `J3.5` (single particle models), `J3.2`

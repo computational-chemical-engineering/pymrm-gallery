@@ -8840,9 +8840,9 @@ models:
       below 0.2262 <!-- claim: r5_literal_bound -->. The membrane resistance is then
       0.27875 <!-- claim: r4_R_star --> Ohm cm2, -2.19 <!-- claim: r4_R_gap_pct --> % against the
       printed 0.285; the cause of this gap is not established, and the paper's resistance at full hydration
-      (0.13, p. 2339) favours the dry coordinate. With the same constant the membrane gives the water flux of
-      the paper's second operating case with a deviation of 0.85 <!-- claim: r8_gap_xw1_pct --> % from the
-      value that the printed anode humidity gives.
+      (0.13, p. 2339) favours the dry coordinate over a current path stretched by the swelling. With the same
+      constant the membrane gives the water flux that the printed anode humidity of the paper's second operating
+      case implies with a deviation of 0.42 <!-- claim: r8_gap_xw1_pct --> %.
     section: J
     status: published
     page: pages/J3.6-springer-zawodzinski-gottesfeld/

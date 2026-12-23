@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -557,52 +557,52 @@
     },
     "r8_lambda2": {
       "kind": "value",
-      "value": 10.419573436512149,
+      "value": 10.387388913445871,
       "rtol": 1e-06
     },
     "r8_lambda3": {
       "kind": "value",
-      "value": 14.032904960691141,
+      "value": 14.031450577663671,
       "rtol": 1e-06
     },
     "r8_alpha_mem": {
       "kind": "value",
-      "value": 2.1550171127992734,
+      "value": 2.1459513211130385,
       "rtol": 1e-06
     },
     "r8_gap_xw1_pct": {
       "kind": "value",
-      "value": 0.8452820072318623,
+      "value": 0.42104300059604416,
       "rtol": 1e-06
     },
     "r8_gap_xw4_pct": {
       "kind": "value",
-      "value": 0.48530855323736244,
+      "value": 0.06258389390165764,
       "rtol": 1e-06
     },
     "r8_alpha_lo": {
       "kind": "value",
-      "value": 2.1314679078526817,
+      "value": 2.1224979178040875,
       "rtol": 1e-06
     },
     "r8_alpha_hi": {
       "kind": "value",
-      "value": 2.178737583778385,
+      "value": 2.1695750157922618,
       "rtol": 1e-06
     },
     "r8_alpha_nodrop": {
       "kind": "value",
-      "value": 2.192510987634944,
+      "value": 2.183291973548477,
       "rtol": 1e-06
     },
     "r8_cf_xw1": {
       "kind": "value",
-      "value": 0.0017654909059561037,
+      "value": 0.0017295499857799418,
       "rtol": 1e-06
     },
     "r8_cf_xw4": {
       "kind": "value",
-      "value": 0.0017354068510833283,
+      "value": 0.0016994737873384982,
       "rtol": 1e-06
     },
     "r7_full_beta_nu1": {
@@ -683,7 +683,7 @@
     "r8_n_inside": {
       "kind": "exact",
       "value": 2,
-      "margin": 0.005485918747487606,
+      "margin": 0.014455908796081829,
       "min_margin": 0.001,
       "note": "alpha from Eqs. 8 and 7 inside the rounding band of the membrane's alpha"
     }
@@ -1245,8 +1245,7 @@
       "printed RelHum1_2 0.914 -> 0.904"
     ],
     "r8_lambda3": [
-      "printed x_I_w 0.1558 -> 0.1556",
-      "printed eq15_c0 -2.1794 -> -2.1784"
+      "printed x_I_w 0.1558 -> 0.1556"
     ],
     "r8_alpha_mem": [
       "printed nu_H 4 -> 3",
