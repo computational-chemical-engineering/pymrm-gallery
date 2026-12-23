@@ -31,10 +31,11 @@
 # that dispersion puts the syngas conversion at 0.35 m/s and 30 vol% solids at 0.73, closer to plug flow (0.76) than to
 # a well-mixed slurry (0.68).** This takes their rate as moles of CO; it was measured as moles of H₂ plus CO (Yates and
 # Satterfield 1991), a third of that activity, and with the measured rate the three conversions are 0.268, 0.269 and
-# 0.264: the verdict stays, but assuming a well-mixed slurry then costs 0.4 point of conversion instead of 5.6. At
-# 0.35 m/s the verdict holds for the four solids fractions of the paper's Fig. 18, for both rates and for both readings
-# of the bubble rise velocity. Near the lowest velocities of that figure it reverses for some solids fractions with
-# either rate.
+# 0.264: the verdict stays, but assuming a well-mixed slurry then costs 0.4 point of conversion instead of 5.6. These
+# numbers leave out the paper's gas-density correction of the large-bubble rise velocity; with it and their rate they
+# are 0.54, 0.55 and 0.52 and the cost is 2.6 points, and at 0.35 m/s the verdict holds with and without it, for both
+# rates and for the four solids fractions of the paper's Fig. 18. Near the lowest velocities of that figure it reverses
+# for some solids fractions with either rate.
 #
 # Krishna and Sie (2000) design a commercial Fischer-Tropsch slurry bubble column (7 m diameter, 30 m dispersion
 # height) from cold-flow correlations, and model it with large bubbles in plug flow over a well-mixed dense phase
@@ -175,7 +176,7 @@ def say(text, **v):
 # - **Readings of the rise velocity at pressure.** KS write that eqs 10-11 "can be introduced into the Eqs.
 #   (1)–(7)" (p. 91): reading A uses eq. 10 with $DF$ of eq. 11; reading B uses eq. 3 ($DF = 1$). Maretto and Krishna
 #   [44] use neither: their eq. 9 (p. 283) gives $\varepsilon_b = 0.3\,(U - U_{df})^{0.58}$ for columns wider than 1 m,
-#   without a density factor on the large bubbles. The page calls it reading MK and gives $\psi$ with it (R4). Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2), and the headline
+#   without a density factor on the large bubbles. The page calls it reading MK and gives $\psi$ with it (R4). Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2; [44] left the density factor out as well, so this score does not test eqs 10-11), and the headline
 #   and dispersion comparisons report both readings. Every verdict is computed under both readings; the verdicts that hold for
 #   both, and those that hold for reading B only, are listed with the verdict margins (Claims).
 # - **The basis of the rate.** Yates and Satterfield's rate is moles of H₂ plus CO converted per time per mass of
@@ -285,8 +286,8 @@ say("Eqs 15-16 at $D_T$ = 7 m and $U$ = 0.35 m/s give $D_{ax,L}$ = <<d:.4f>> m²
     skb=BASE["sk_dax_B"], ska=BASE["sk_dax_A"], v1=S.FIG15_SK[0.25], v2=S.FIG15_SK[0.35], vb=BASE["sk_fig15_vb"],
     sf=BASE["sk_fig15_dax"])
 say("The printed 10 m²/s is an extrapolation in diameter and in magnitude: the measured coefficients of KS's Fig. 15 "
-    "stay below 1 m²/s, in columns of at most 1.07 m. SK's Fig. 16 shows two gas-liquid points near 3.2 m, at about 0.2 and "
-    "0.5 m²/s (read to about 10 %; the figure gives no velocity for single points); eq. 16 gives <<d:.1f>> m²/s at 3.2 m "
+    "stay below 1 m²/s, in columns of at most 1.07 m. SK's Fig. 16 shows two gas-liquid points near 3.2 m, at about 0.25 and "
+    "0.5 m²/s (read to about 10 %; the printed U = 0.3 m/s belongs to the curve); eq. 16 gives <<d:.1f>> m²/s at 3.2 m "
     "and 0.3 m/s. A smaller coefficient than 10 m²/s would put the conversion still closer to plug flow (figure of R3).",
     d=BASE["dax_3p2m"])
 say("At the test condition the dense phase disperses CO with $E_{CO}$ = <<eb:.3f>> $D_{ax}$ (B) and <<ea:.3f>> "
@@ -312,7 +313,7 @@ say("Well-mixed conversion against the <<n:d>> scoring points of Fig. 18: rms <<
     f40=float(FIG18.query("eps_s == 0.3 and U_m_per_s == 0.398")["chi_read"].iloc[0]))
 say("With the holdup of [44] (reading MK), whose model made Fig. 18, the rms is <<rm:.4f>>. The simulations of [44] "
     "rest on the rate as moles of CO: they report that doubling $a$ raises the productivity by 60 % at $U$ = 0.40 m/s and "
-    "$\\varepsilon_s$ = 0.25 (p. 287); the well-mixed model here (B) gives <<g:.0f>> % with their rate and <<gm:.0f>> % "
+    "$\\varepsilon_s$ = 0.25 (p. 287); the well-mixed model here (reading B, not the holdup of [44]) gives <<g:.0f>> % with their rate and <<gm:.0f>> % "
     "with the rate as measured.", rm=BASE["rms_MK"], g=BASE["double_a_gain"], gm=BASE["double_a_gain_meas"])
 
 # %% [markdown]
@@ -674,9 +675,12 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 #
 # - Change `Config` (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved inventory) or the printed
 #   numbers CSV; `DispersedFV(case, n, dax)` accepts a nonnegative dispersion coefficient. For a small `dax` at high conversion start
-#   Newton from the solution at 10 m²/s (`fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
+#   Newton from the solution at 10 m²/s (`fv10 = DispersedFV(case, n, 10.0)`, the same `n`, solved from
+#   `fv10.guess_well_mixed(well_mixed(case))`; then `fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
 #   reach a root with negative concentrations, and `solve` raises. `plug_ivp(case)` gives the plug-flow limit directly.
-#   The closures need $U$ above $U_{df}$ and $\varepsilon_s$ above 0.16 (KS p. 88).
+#   The closures need $U$ above $U_{df}$ and $\varepsilon_s$ above 0.16: KS find the large-bubble holdup practically independent
+#   of $\varepsilon_s$ between 0.16 and 0.36 (p. 87), and their relations for it leave $\varepsilon_s$ out. Above 0.386 eq. 9
+#   gives a negative small-bubble holdup and `Case` raises a `ValueError`.
 # - For a design with this catalyst use the rate as measured, `Config(a_fac=MEASURED)`: the default is three times the
 #   measured activity, and 3 MPa is twice the highest pressure of the measurements.
 # - The large-bubble flux formulation and per-species Danckwerts conditions are reusable in two-class bubble-column
@@ -689,7 +693,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # Numbers stated in the opening, each checked against its claim.
 for lit_, name_ in (("10", "dax_7m"), ("0.73", "X_D_B"), ("0.76", "X_plug_B"), ("0.68", "X_wm_B"),
                     ("0.268", "X_D_meas_B"), ("0.269", "X_plug_meas_B"), ("0.264", "X_wm_meas_B"),
-                    ("0.4", "cost_points_meas_B"), ("5.6", "cost_points_B")):
+                    ("0.4", "cost_points_meas_B"), ("5.6", "cost_points_B"), ("0.54", "X_D_A"), ("0.55", "X_plug_A"),
+                    ("0.52", "X_wm_A"), ("2.6", "cost_points_A")):
     claims.says(lit_, name_)
 
 # %%

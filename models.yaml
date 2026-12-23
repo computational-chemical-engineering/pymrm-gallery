@@ -6243,7 +6243,9 @@ models:
       uses their rate, moles of CO; it was measured as moles of H2 plus CO, a third of that activity. With the
       measured rate the verdict stays, but at 30 vol% solids the conversion falls from 0.73 <!-- claim: X_D_B --> to
       0.27 <!-- claim: X_D_meas_B --> and the well-mixed assumption costs 0.4 <!-- claim: cost_points_meas_B --> point
-      of conversion instead of 5.6 <!-- claim: cost_points_B -->. Near the lowest velocities of Fig. 18 the verdict
+      of conversion instead of 5.6 <!-- claim: cost_points_B --> (these numbers leave out the paper's gas-density correction of the
+      large-bubble rise velocity; with it the conversion falls from 0.54 <!-- claim: X_D_A --> to 0.19 <!-- claim: X_D_meas_A -->
+      and the cost is 0.2 <!-- claim: cost_points_meas_A --> point instead of 2.6 <!-- claim: cost_points_A -->). Near the lowest velocities of Fig. 18 the verdict
       reverses for some solids fractions with either rate. pymrm solves the dispersed reactor; the correlations are
       evaluated in numpy.
     section: F

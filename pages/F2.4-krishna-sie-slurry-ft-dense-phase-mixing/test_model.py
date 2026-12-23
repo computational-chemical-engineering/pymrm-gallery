@@ -77,3 +77,11 @@ def test_rate_as_measured():
     c, cm = M.Case(_p(), S.C0), M.Case(_p(), replace(S.C0, a_fac=M.MEASURED))
     assert abs(c.r0 / cm.r0 - 3.0) < 1e-12
     assert abs(M.well_mixed(cm)["chi"] - load_claims(PAGE)["X_wm_meas_B"]) < 1e-6
+
+
+def test_solids_fraction_beyond_eq9_raises():
+    """Eq. 9 gives a negative small-bubble holdup above eps_s = 0.386: the closures raise."""
+    import dataclasses
+    import pytest
+    with pytest.raises(ValueError, match="eps_s = 0.4"):
+        M.Case(_p(), dataclasses.replace(S.C0, eps_s=0.40))

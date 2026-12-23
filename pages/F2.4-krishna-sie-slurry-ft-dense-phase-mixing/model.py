@@ -137,8 +137,17 @@ def hydrodynamics(p, U, eps_s, D_T, reading, rho_g):
     -------
     dict
         edf, vs, udf, ub0 (= U - U_df), db, sf, af, df, vb, eb, e.
+
+    Raises
+    ------
+    ValueError
+        If eq. 9 gives a negative small-bubble holdup (eps_s above eps_df0 / c_edf).
     """
     edf = p["eps_df0"] * (rho_g / p["rho_G_ref"]) ** p["n_edf"] * (1 - p["c_edf"] / p["eps_df0"] * eps_s)  # (9)
+    if edf < 0.0:
+        lim = p["eps_df0"] / p["c_edf"]
+        raise ValueError(f"eq. 9 gives a negative small-bubble holdup {edf:.4f} at solids fraction eps_s = {eps_s:g}: "
+                         f"the closures hold only for eps_s below {lim:.3f}")
     vs = p["V_small0"] * (1 + p["c_vs"] / p["V_small0"] * eps_s)                                            # (1)
     udf = vs * edf
     ub0 = U - udf
