@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 522
+runtime_seconds: 490
 datasets:
   - oh-cavendish-1982-parameters.csv
   - oh-cavendish-1982-cell-density.csv
