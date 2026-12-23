@@ -22,7 +22,9 @@ reference:
   doi: "10.1021/ie5048829"
   note: >
     Read from the page images (journal page = PDF page + 3026): Eqs. 1 to 14 (p. 3029), Eqs. 15 to 19 (p. 3030),
-    Eqs. 20 to 25 (p. 3031), Fig. 3 (p. 3032). No PDF and no page image is stored in the repository.
+    Eqs. 20 to 25 (p. 3031), Fig. 3 (p. 3032). The authors' Correction (Ind. Eng. Chem. Res. 54, 12466, 2015,
+    doi 10.1021/acs.iecr.5b04305) was read too: the recovery map of Fig. 4B was computed wrongly and is replaced, with one
+    sentence of section 3.2; no equation changes and the page does not use that figure. No PDF and no page image is stored in the repository.
 
 reference_read_from:
   authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]

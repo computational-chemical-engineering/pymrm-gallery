@@ -695,6 +695,10 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
+# **A correction by the authors.** Joss et al. replaced the recovery map of their Fig. 4B, and one sentence on recovery, in a Correction
+# (Ind. Eng. Chem. Res. 54, 12466, 2015): the denominator of Eq. 24 had been computed wrongly. The equation stands, and this
+# page does not use that figure.
+#
 # **What the page does not claim.** That the shortcut is unusable: Joss et al. present it as an upper bound. That it overstates the uptake
 # everywhere: close to the step $f$ is above 1. That the page reproduces the detailed model of either paper, or that anything
 # here is tested by experiment. That mass transfer can be ignored at another uptake rate. That a margin of tens of kelvin is a property
