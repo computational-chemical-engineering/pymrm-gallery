@@ -8966,9 +8966,10 @@ models:
     description: >
       The transient two-dimensional vanadium redox-flow cell of Shah, Watt-Smith and Walsh, with two porous
       electrodes, a membrane, current collectors and two tanks. The page solves the charge and vanadium balances
-      in one Newton system and tests the paper's statements on flow rate and porosity against a closed-form balance,
-      the drawn discharge curves and the contour maps, from which it also reads the rate constant of the negative
-      electrode.
+      in one Newton system and tests the paper's times with a one-line vanadium balance. With the drawn
+      charge times and a start at 5 % state of charge the balance meets the discharge times the paper draws at 10 A and 1, 2 and
+      3 mL/s within 1.1 %; it allows one charge time where the paper prints three for three porosities. The contour maps
+      also give the rate constant of the negative electrode.
     section: J
     status: published
     page: pages/J3.10-shah-vanadium-flow-battery/
@@ -8986,8 +8987,8 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised for this page"}
     note: >
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
-      flow rate of Fig. 11 and the end criterion of a discharge are not printed; the readings with competing values are scored. The 131 mV shift
-      and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
+      flow rate of Fig. 11 and the end voltage of a simulated discharge are not printed; the readings with competing values are scored. The 131 mV shift
+      and the rate constant k1 are fits of the authors. Water transport, pressure, the proton balance and migration are left out.
     related: [J3.1, J3.4, J3.6, J3.17]
 
   - id: J3.11

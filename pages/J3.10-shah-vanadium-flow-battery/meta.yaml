@@ -23,10 +23,10 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 8086): Eqs. 4 to 20 (pp. 8089-8090), Eqs. 21 to 23 and
     Tables 2 to 5 (p. 8091), Eqs. 24 to 33 (pp. 8092-8093), Eq. 34 (p. 8094), Figs. 2, 3, 8, 9, 10 and 11. The closed
-    form for the discharge time is the page's own. No PDF and no page image is stored in the repository.
+    form for the discharge time is derived on this page. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 149
+runtime_seconds: 158
 datasets:
   - shah2008-measured-voltage.csv
   - shah2008-drawn-voltage.csv
@@ -49,8 +49,9 @@ adds: >
   paper's times. The balances themselves need no pymrm.
 
 agreement: >
-  The state of charge and the flow-rate effect on the drawn discharge times follow from the vanadium balance with one start,
-  the V(III) of Table 2 with the 5 % of its footnote; this rests on the CHOSEN proton diffusivity. The charge times printed for the porosities 0.6 and 0.8 do not satisfy Eq. 34 of the paper at one
+  With one start, the V(III) of Table 2 and the 5 % of its footnote, Eq. 34 gives the printed state of charge and the
+  balance meets the drawn discharge times at 10 A and 1, 2 and 3 mL/s within 1.1 %. The 2-D cell meets them within 1.3 %
+  at the CHOSEN proton diffusivity. The charge times printed for the porosities 0.6 and 0.8 do not satisfy Eq. 34 of the paper at one
   electrolyte volume. The printed parameters start the charge at too low a voltage. The values are printed on the
   page and checked by CI.
 

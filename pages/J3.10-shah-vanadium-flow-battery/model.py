@@ -137,8 +137,22 @@ def soc_faraday(p, t=None):
     return p.current * (p.t_charge if t is None else t) / (F * p.V_T * p.c_ox)
 
 
+def charge_limit(p):
+    """State of charge at which the outlet runs out of V(III), quasi-steady electrode and tank."""
+    return 1 - delta(p) * (1 - p.b / 2) / p.c_ox
+
+
 def discharge_time(p, outlet_limit=True, holdup=True):
-    """Closed form for the discharge time: the outlet runs out of V(II), quasi-steady electrode and tank."""
+    """Closed form for the discharge time: the outlet runs out of V(II), quasi-steady electrode and tank.
+
+    Raises
+    ------
+    ValueError
+        When the charge of ``p.t_charge`` needs more V(III) than `charge_limit` allows.
+    """
+    if soc_faraday(p) > charge_limit(p):
+        raise ValueError(f"a charge of {p.t_charge:g} s reaches a state of charge of {soc_faraday(p):.3f}; "
+                         f"the outlet runs out of V(III) at {charge_limit(p):.3f}: shorten t_charge")
     d = delta(p, holdup) * (1 - (p.b if holdup else 0.0) / 2) if outlet_limit else 0.0
     return p.t_charge + F * p.V_T / p.current * (p.c_ch - d)
 
@@ -929,6 +943,48 @@ def study_closed(runs, data, holdup=True, D_H=None, E=None, only=None, **grid):
     return {"gaps": gap, "c3_max_gap": max(abs(g) for g in gap.values())}
 
 
+def study_current(runs, data, current=20.0):
+    """Discharge time of the cell over the closed form, minus 1 (%), at another current and the charge of 2017 s at 10 A.
+
+    Steps of at most 20 s: near the end of a 20 A charge Newton does not converge with steps of 100 s.
+    """
+    p, out = Case(), {}
+    for tag, D in (("", p.D_H), ("_dh0", 0.0), ("_dh93", 9.31e-9)):
+        q = replace(p, current=current, t_charge=p.t_charge * p.current / current, D_H=D)
+        out[f"c23_gap_20A{tag}"] = 100 * (runs.t_d(q, dt_max=20.0) / discharge_time(q) - 1)
+    return out
+
+
+def study_balance_drawn(runs, data, start=None):
+    """Closed form against the drawn discharge times at 1, 2 and 3 mL/s: times and steps in s, gaps in %."""
+    t, drawn, ev = [], [], drawn_events(data["events"])
+    for k in (1, 2, 3):
+        tc, td, _ = ev[f"w{k}"]
+        t.append(discharge_time(replace(Case(), flow=k * 1e-6, t_charge=tc, **(START5 if start is None else start))))
+        drawn.append(td)
+    gaps = [100 * (a / b - 1) for a, b in zip(t, drawn)]
+    return {"t": t, "drawn": drawn, "gaps": gaps, "steps": np.diff(t), "c22_balance_max_gap": max(abs(g) for g in gaps),
+            "c22_balance_min_gap": min(abs(g) for g in gaps)}
+
+
+def study_measured(runs, data, E=0.6):
+    """How much longer (%) the closed form is than the measured discharges at 1 mL/s (Figs. 2 and 8), down to ``E``.
+
+    The end of the rest lies between two measured points, so each discharge has a shortest and a longest reading.
+    """
+    m, short, long_ = data["measured"], [], []
+    for fig in (2, 8):
+        q = m[(m["figure"] == fig) & (m["c_total_mol_m3"] == 1080) & (m["flow_mL_s"] == 1) & (m["t_min"] > 33.5)]
+        t, e = q["t_min"].to_numpy() * 60, q["E_V"].to_numpy()
+        k = int(np.argmax(e < 1.3))  # first point of the discharge
+        end = np.interp(-E, -e, t)
+        short.append(end - t[k])
+        long_.append(end - t[k - 1])
+    table, five = discharge_time(Case()), discharge_time(replace(Case(), **START5))
+    return {"t_short": min(short), "t_long": max(long_), "t_table": table, "t_five": five,
+            "c24_measured_min": 100 * (table / max(long_) - 1), "c24_measured_max": 100 * (five / min(short) - 1)}
+
+
 def study_start(runs, data, outlet_limit=True):
     """C4: start state of charge (in % of V(III)) that the drawn discharge times need."""
     p, out = Case(), {}
@@ -1057,13 +1113,33 @@ def study_soc_meanings(runs, data, tank=lambda e: 1.0, second=2e-6):
 
 
 def study_discharge_08(runs, data, start=None, from_zero=False):
-    """Drawn discharge at porosity 0.8 (Fig. 10) and the closed form after the drawn charge, s."""
+    """Drawn discharge at porosity 0.8 (Fig. 10), and the closed form and the cell after the drawn charge, s."""
     ev = data["events"]
     r = ev[(ev["figure"] == 10) & (ev["series"] == "eps 0.8")].iloc[0]
     rest = r["rest_end_min"] * 60
     q = replace(Case(), eps=0.8, t_charge=rest - 120.0, **(START5 if start is None else start))
+    fast = replace(q, flow=2e-6)
     return {"c8_drawn_08": r["t_last_min"] * 60 - (0.0 if from_zero else rest), "c8_balance_08": discharge_time(q),
-            "t_charge": q.t_charge, "E_last": r["E_last_V"]}
+            "c8_balance_08_2mL": discharge_time(fast), "c8_cell_08": runs.t_d(q, r["E_last_V"]),
+            "c8_cell_08_2mL": runs.t_d(fast, r["E_last_V"]), "t_charge": q.t_charge, "E_last": r["E_last_V"]}
+
+
+def study_drawn_ratio(runs, data, with_rest=False):
+    """Discharge over charge time of the drawn curves of Fig. 10, down to 1.016 V and to 0.8 V, and at the last point
+    of every drawn curve (``ends``). ``with_rest`` counts the rest as discharge (a defect)."""
+    ev, v = data["events"], data["voltage"]
+    rest = {f"eps {r.porosity:g}" if r.figure == 10 else r.series: r.rest_end_min for r in ev.itertuples()}
+    rest["eps 0.68"] = rest["flow 1"]  # the base case, drawn in Figs. 8 and 10
+    out, extra = {}, 2.0 if with_rest else 0.0
+    for series, tag in (("eps 0.6", "06"), ("eps 0.68", "068"), ("eps 0.8", "08")):
+        q = v[(v["figure"] == 10) & (v["series"] == series) & (v["t_min"] > rest[series] + 0.2)]
+        curve = PchipInterpolator(q["t_min"], q["E_V"])
+        for E, end in ((1.016, ""), (0.8, "_08V")):
+            if q["E_V"].min() <= E:
+                t = q["t_min"].iloc[-1] if q["E_V"].min() == E else curve.solve(E, extrapolate=False)[0]
+                out[f"c25_drawn_{tag}{end}"] = (t - rest[series] + extra) / (rest[series] - 2)
+    ends = [(r.t_last_min - r.rest_end_min) / (r.rest_end_min - 2) for r in ev.itertuples()]
+    return dict(out, ends=(min(ends), max(ends)))
 
 
 def study_protons(runs, data, gain=1.0):
