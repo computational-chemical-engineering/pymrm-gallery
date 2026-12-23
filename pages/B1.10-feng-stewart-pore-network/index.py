@@ -1,0 +1,529 @@
+# ---
+# jupyter:
+#   jupytext:
+#     cell_metadata_filter: -all
+#     formats: ipynb,py:percent
+#     text_representation:
+#       extension: .py
+#       format_name: percent
+#       format_version: '1.3'
+#       jupytext_version: 1.19.6
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# ---
+# title: "Feng and Stewart (1973): pore radii fitted to diffusion leave the permeability open"
+# description: "The constants printed for 18 samples: what permeability each diffusion fit implies, what range the diffusion fluxes allow, and how both depend on the lowest pressure of the runs."
+# categories: [sec:B, struct:S9, tier:T2, data:tier2]
+# date: 2026-12-23
+# ---
+#
+# # Feng and Stewart (1973): pore radii fitted to diffusion leave the permeability open
+#
+# **Catalog ID:** `B1.10` · **Structures:** `S9` · **Tier:** T2
+#
+# **Pore radii fitted to diffusion at equal pressure leave the permeability of the solid open: at equal pressure it drops out
+# of the flux equations of Feng and Stewart (1973), and it follows from the fitted radii only if they are taken as real pores.
+# In these 18 samples it is most open where the lowest pressure of the runs lies above p\*, the pressure at which the widest
+# fitted pore has equal Knudsen and molecular diffusivity: in 14 samples the printed one-radius and two-radius fits then imply
+# permeabilities 6.5 to 79 times apart, in the other 4 they are 1.1 to 5.3 times apart. For helium and nitrogen near room
+# temperature p\* is about 800 atm divided by the pore radius in angstrom. So measure a flow before computing one from
+# diffusion constants.**
+#
+# For Harshaw, the only sample with a printed permeability, the two fitted radii do give it (0.84 against 0.82, in
+# 10⁻⁶ g cm s⁻² atm⁻¹). The diffusion fluxes alone are much less definite: pore distributions that keep the helium flux within
+# 2 % of the printed fit, with pores up to twice the widest printed radius, have permeabilities from 0.27 to 2.81. The pressure
+# test is necessary, not sufficient: at p\* itself the same kind of range is still a factor of up to 15.4, and at a tenth of p\*
+# up to 3.0.
+
+# %%
+# Bootstrap: the pymrm this page was checked with, and the gallery files it was
+# published with. Works in a checkout, in CI and on a fresh Colab VM.
+GALLERY_REF = "main"  # replaced by the release tag at publication
+PYMRM = ">=3.4.1,<4"  # equals meta.yaml pymrm_min_version, up to the next major
+PAGE = "B1.10-feng-stewart-pore-network"  # equals the page directory
+
+import os, sys, urllib.request
+from pathlib import Path
+_shared = next((p / "shared" for p in (Path.cwd(), *Path.cwd().parents)
+                if (p / "shared" / "gallery_bootstrap.py").is_file()), None)
+if _shared is None:
+    _shared = (Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+               / "pymrm-gallery" / GALLERY_REF)
+    _shared.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/computational-chemical-engineering/"
+        f"pymrm-gallery/{GALLERY_REF}/shared/gallery_bootstrap.py",
+        _shared / "gallery_bootstrap.py")
+sys.path.insert(0, str(_shared))
+sys.modules.pop("gallery_bootstrap", None)
+from gallery_bootstrap import setup
+setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
+
+# %%
+# Imports. pymrm is used in model.py: the plate with a pressure difference, observed_orders and find_roots.
+import contextlib
+import io
+import time
+from dataclasses import replace
+
+import numpy as np
+import matplotlib.pyplot as plt
+from IPython.display import Markdown, display
+from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
+import model as M
+
+plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
+claims = Claims(PAGE.split("-")[0])
+T_START, TIMES = time.time(), {}
+say = lambda text: display(Markdown(text))      # prose whose numbers are written by code
+up = lambda x, n: f"{np.ceil(x * 10**n) / 10**n:.{n}f}"        # bounds in prose are rounded outward
+down = lambda x, n: f"{np.floor(x * 10**n) / 10**n:.{n}f}"
+
+# %% [markdown]
+# ## Background
+#
+# Two things move a gas through a porous solid. A difference in composition drives diffusion: in narrow pores the molecules
+# collide mainly with the wall (Knudsen), in wide pores with each other (molecular). A difference in pressure drives viscous
+# flow. A solid is usually characterised by a diffusion experiment, with two gases at equal pressure on the two sides of a
+# pellet, and the constants fitted to it are then at hand when a flow has to be computed.
+#
+# Feng and Stewart extend the flux model of Mason and Evans (1969) to a network of pores with a wide range of radii. They fit
+# three simplified forms to helium-nitrogen fluxes from the literature and recommend the form with two lumped pore radii "for
+# accurate work" (p. 146). This page asks what the radii fitted to diffusion say about the permeability of the same solid.
+#
+# **What the paper already says.** At equal pressure the permeability term of its working equations is zero. The paper keeps
+# the permeability as a separate constant: it can be written as an integral over the pore distribution, but is "better obtained by
+# fitting (11) to mass flux measurements" (p. 144). It fitted one for Harshaw, "since tests with pressure gradient were
+# available" (Table II, note b, p. 145). That flow weighs a pore by the square of its radius and Knudsen diffusion by
+# the radius is textbook knowledge (Froment, De Wilde and Bischoff 2011, p. 233, give $r^2/8$ for a long cylinder), and so is the comparison of the two diffusivities. The page adds the numbers for the 18
+# samples and the comparison with the lowest pressure; these are not in the paper. It is not a correction of the paper.
+
+# %% [markdown]
+# ## The published model
+#
+# **One pore (Eqs. 2 to 4, 7, p. 143).** In a pore of radius $r$ the viscous flux is $-c_i\,(r^2/8\mu)\,dp/dl$, and the diffusion
+# fluxes follow from
+#
+# $$\frac{dc_i}{dl} = -\frac{N_i}{D_{iK}(r)} + \sum_j\frac{N_j x_i - N_i x_j}{D_{ij}},\qquad
+#   D_{iK} = 9.7\times10^{-5}\,r\sqrt{T/M_i}\quad(r\text{ in Å, }D\text{ in cm}^2/\text{s}),$$
+#
+# in matrix form $[N] = -[F(r)]^{-1}[dc/dl]$.
+#
+# **The network (Eqs. 10, 11, p. 144).** The pores are assumed to be thoroughly cross-linked, so that neighbouring pores hold nearly the same gas.
+# Summing over all pores gives a viscous term with the permeability $\beta$ and a diffusion term weighted by the
+# tortuosity-corrected void fraction $\kappa(r)\,d\epsilon(r)$. Comparing the two equations term by term gives
+#
+# $$\beta = \int\frac{r^2}{8}\,\kappa(r)\,d\epsilon(r).$$
+#
+# The paper does not write this line out.
+#
+# **Working forms (Eqs. 13 to 16, pp. 144-145).** For $m$ lumped radii, with a surface diffusivity $D_s$ for each species,
+#
+# $$[N_z] = -[c]\,\frac{\beta}{\mu}\frac{dp}{dz} - \sum_{k=1}^{m}W_k\,[F(r_k)]^{-1}\left[\frac{dc}{dz}\right]
+#   - [D_s]\left[\frac{dc}{dz}\right].$$
+#
+# Eq. 13 is $m=1$ (with $W_1 = \epsilon\kappa$), Eq. 15 with $m=2$ is the recommended form. A third fit takes its two radii from the
+# measured pore distribution, at 67.6 and 97.7 per cent of the pore volume (Eq. 16), and fits only $W_1$ and $W_2$. Eq. 14, the
+# integral over the whole measured distribution, is "the least accurate" (p. 145) and is not used here: the paper prints five points of each
+# distribution (three quartiles and the two radii of Eq. 16), and none for the widest 2.3 per cent of the pore volume.
+#
+# **What the page derives.**
+#
+# - *Implied permeability.* The $W_k$ and $r_k$ "may be regarded as lumped contributions" to the tortuosity-corrected
+#   distribution (p. 145). Read as real pores they imply $\beta = \sum_k W_k r_k^2/8$. This reading is the page's.
+# - *Flux at equal pressure.* With $dp/dz=0$ the sum of the equations of a pore gives $N_{N_2}/N_{He} = -\sqrt{M_{He}/M_{N_2}}$, and
+#   the helium flux is a closed form,
+#   $N_{He}L/c = \sum_k W_k\,g(r_k,p)$ with $g = \frac{D}{a}\ln\frac{1+q-a\,x_L}{1+q-a\,x_0}$, $D = D_{He,N_2}(p)$, $q = D/D_{He,K}(r)$,
+#   $a = 1-\sqrt{M_{He}/M_{N_2}}$, and $x_0$, $x_L$ the helium fractions at the two faces.
+# - *The pressure $p^*$.* $D_{He,K}(r) = D_{He,N_2}(p^*)$, so $q = 1$ at $p = p^*$ and $p^* \propto 1/r$. The page takes $r = r_2$, the
+#   wider radius of Eq. 15.
+# - *Why the lowest pressure matters.* Far above $p^*$ the flux through a pore does not depend on its radius, so it says how much
+#   wide pore there is, but not how wide. Far below $p^*$ the flux is
+#   $\sum W_kD_{K,k} - \left(1+\sqrt{M_{He}/M_{N_2}}\right)\frac{p}{2\,pD}\sum W_kD_{K,k}^2 + \dots$ (pure gases at the faces, $pD$ the product of pressure and
+#   $D_{He,N_2}$), and $D_K^2\propto r^2$: the first effect of pressure carries the same sum as the permeability. This is checked under Validation.
+#
+# | symbol | meaning | code |
+# |---|---|---|
+# | $W_k, r_k$ | weights and radii of a fit | `Sample.fits["one"]`, `["two"]`, `["pct"]` |
+# | $\beta$ | permeability, g cm s⁻² atm⁻¹ | `implied_beta` |
+# | $g$ | flux of a unit weight at equal pressure | `Gas.unit_flux` |
+# | $p^*$ | equal Knudsen and molecular diffusivity | `Gas.p_star` |
+# | $N = -A\,dc/dz$ | Eq. 15 solved for the fluxes | `Gas.matrix` |
+
+# %% [markdown]
+# ## Parameters and assumptions
+#
+# **Printed and used:** the constants of the three fits, the pressure ranges, the standard errors and largest deviations.
+#
+# **Not printed in the paper:** any single flux, the temperature, the gas compositions at the two faces, the pellet lengths,
+# and the values of the viscosity and diffusivity (only their source, Hirschfelder et al. 1954, not consulted here).
+# Every flux on this page is therefore a **computed flux** of a **printed fit**. "Measured" refers only to the runs behind Table III.
+#
+# **CHOSEN by the page:** 298.15 K; pure helium and pure nitrogen at the faces; ideal gas; viscosity and diffusivity from Bird,
+# Stewart and Lightfoot (2002: Eqs. 1.4-14 to 1.4-16, 17.3-12, Tables E.1 and E.2), kinetic theory with the force constants printed there;
+# for the ranges a flux window of ±2 %, 10 pressures spaced evenly in the logarithm, and pores from 5 Å (1 Å for Corning, whose $r_1$ is 2 Å) up to twice the largest printed radius of the sample; for the plate a
+# pressure difference of 5 % at the geometric mean of the pressure range, helium on the high-pressure side, no surface diffusion; and the value 1.1 of
+# $p_{low}/p^*$ that divides the samples. The implied permeabilities use none of the gas properties.
+
+# %%
+GAS = M.Gas()
+print(f"298.15 K: p D(He-N2) = {GAS.pD:.6f} cm2 atm/s, viscosity He {GAS.muA:.4e}, N2 {GAS.muB:.4e} g/(cm s)")
+print(f"p* x radius (atm A): {GAS.p_star(1.0):.0f} at 298 K, " + ", ".join(f"{M.Gas(replace(M.C0, T=T)).p_star(1.0):.0f} at {T:.0f} K" for T in (273.15, 323.15)))
+
+# %% [markdown]
+# ## The data
+#
+# Tables I to III of the paper, transcribed as printed (tier 2). Table I (pp. 144-145) holds the constants, Table III (p. 146) the pressure
+# ranges and misfits of the helium fluxes, Table II (p. 145) the misfits of helium and nitrogen fluxes for Cadle's four solids. From Table II the page uses
+# one window, for Harshaw. The paper has no figure.
+#
+# Points to know before using these numbers:
+#
+# - **18 samples are 16 batches**: G-3B(2) and (2R), and G-35(3) and (3R), are from the same batches (Table I, note c). "Solid 1" is the name of
+#   two different samples (Cunningham, Foster), so the page names samples by experimenter and solid.
+# - For Cadle's four solids Table I prints the constants of Table II, which "correspond, within their uncertainty, to the values used in Table III"
+#   (note b). The Harshaw constants come from a joint fit that includes the runs with a pressure gradient.
+# - For BASF and G52 the fitted $r_2$ of Eq. 15 equals the percentile radius of Eq. 16 to the last digit (2919 and 6340 Å); for Harshaw the two are 2542 and 2563 Å.
+# - Some entries do not go together: Zn-0103T has 444 Å at 67.6 per cent of the volume, below its 676 Å at 25 per cent; for Foster's Solid 2
+#   $\epsilon\kappa$ and $W_1+W_2$ exceed the void fraction 0.16; for Corning $W_1+W_2$ exceeds 0.326, with $r_1$ = 2 Å, no longer large
+#   relative to a molecule. The page uses the values as printed.
+# - Not used: Eq. 14, the quartile radii, the F-test flags, and the surface diffusivities except that of Harshaw in the validation plate.
+
+# %%
+TAB = {i: load_data(f"feng-stewart-1973-table{i}.csv", page=PAGE, dtype=str, keep_default_na=False) for i in (1, 2, 3)}
+for f in [f"feng-stewart-1973-table{i}.csv" for i in (1, 2, 3)] + ["check_values.csv"]:
+    print(cite_data(load_meta(f, page=PAGE)))
+S = M.samples(TAB[1], TAB[3])
+_h = TAB[2].set_index("solid").loc["Harshaw"]
+assert M.HARSHAW_TABLE_II == (float(_h.He_15_min_pct) / 100, float(_h.He_15_max_pct) / 100)
+print(f"{len(S)} samples; printed permeability: " + "; ".join(f"{n} {', '.join(f'{1e6 * b:.2f}' for b in s.beta.values())} (1e-6; Eqs. 13, 15, 15 with 16)"
+                                                             for n, s in S.items() if np.isfinite(s.beta["two"])))
+
+# %% [markdown]
+# ## PyMRM implementation
+#
+# The implied permeabilities and the fluxes at equal pressure are closed forms, and the ranges of R2 are linear programmes (SciPy, HiGHS).
+# pymrm solves the case that has no closed form: a plate with different pressures on its two sides, where composition and pressure are
+# coupled (`Plate` in `model.py`).
+#
+# - **Unknowns** $c_{He}$ and $c_{N_2}$ in `n` cells, shape `(n, 2)`, divided by the total concentration at $z=0$. The pressure is $RT(c_{He}+c_{N_2})$.
+# - **Boundary conditions**: fixed concentrations at both faces, `{"a": 0, "b": 1, "d": c_i}` in `construct_grad`. The outward normal plays no part because $a = 0$.
+# - **Operators** built once: `construct_grad` and `construct_div` (`nu=0`, flat plate), `construct_boundary_value_matrices` for the two outer faces, and the
+#   mean of the two neighbouring cells on the inner faces.
+# - **Flux** on every face: $N = -A\,dc/dz$, with one 2 x 2 inverse of $[F(r_k)]$ per pore radius plus the viscous term. Its derivative comes from `NumJac` with
+#   `axes_diagonals=[0]`, because the flux itself reads the two neighbouring cells.
+# - `newton` solves $\nabla\cdot N = 0$; the fluxes at `n` = 160 and 320 are extrapolated (second order).
+#
+# Fluxes are $N L$, because the pellet length is not printed. Before any result, every row of an independent check table must agree within its tolerance. Its rows for the
+# 18 samples come from another code (interior-point linear programmes, plates by shooting); its first rows are the planning script's closed forms, simplex programmes and plate root-finding.
+
+# %%
+_t = time.time()
+R1, R2, R3 = M.study_implied(S), M.study_range(S), M.study_plate(S)
+_cv = M.check_rows(S, R1, R2, R3)
+with contextlib.redirect_stdout(io.StringIO()):
+    CHECK = assert_check_values(_cv, page=PAGE)
+_tab = load_data("check_values.csv", page=PAGE)
+print(f"{len(CHECK)} of {len(_tab)} check values reproduced, each within its rtol "
+      f"(here worst |deviation|/rtol {max(abs(CHECK[n]) / r for n, r in zip(_tab.name, _tab.rtol)):.2f})")
+TIMES["results and check"] = time.time() - _t
+_t = time.time()
+STUDIES = ("implied", "range", "plate", "windows", "readings", "scan", "moment", "numerics", "change", "flips", "bounds")
+B = M.run(S, M.C0, STUDIES)
+assert max(B["k1_gap_he"], B["k1_gap_n2"], B["k2_gap"]) < 1e-7, "stop rule: route gap"
+TIMES["studies"] = time.time() - _t
+ORDER = sorted(S, key=lambda n: R1["x"][n])
+LOW = R1["low"]
+COL = {n: "tab:blue" if n in LOW else "tab:red" for n in S}
+
+# %% [markdown]
+# ## Results
+#
+# ### R1. The permeability that each printed fit implies
+
+# %%
+print(f"{'sample':<22}{'p_low/p*':>9}{'one radius':>12}{'two radii':>12}{'Eq. 16 radii':>13}{'two/one':>9}{'largest/smallest':>18}   (1e-6 g cm s-2 atm-1)")
+for n in ORDER:
+    b = R1["beta"][n]
+    print(f"{n:<22}{R1['x'][n]:9.3f}" + "".join(f"{1e6 * b[k]:{w}.4g}" for k, w in (("one", 12), ("two", 12), ("pct", 13))) + f"{R1['ratio'][n]:9.2f}{R1['spread'][n]:18.2f}")
+
+# %%
+fig, ax = plt.subplots(figsize=(7.6, 4.6))
+ax.axvspan(B["x_low_max"], B["x_high_min"], color="0.9", label="no sample")
+for sel, lab in ((LOW, "lowest pressure below p*"), ([n for n in S if n not in LOW], "lowest pressure above p*")):
+    ax.loglog([R1["x"][n] for n in sel], [R1["ratio"][n] for n in sel], "o", color=COL[sel[0]], label=lab)
+_shift = {"Haynes G-35(3)": (5, -11), "Haynes T-126": (5, 3), "Haynes G-35(3R)": (-62, 2), "Haynes G-3B(2)": (6, 4), "Haynes G-3B(2R)": (6, -9),
+          "Haynes C-20": (-38, 5), "Cadle Harshaw": (-46, -8), "Haynes Al-1404T": (-14, 7), "Haynes Zn-0103T": (-62, 4), "Haynes C-46": (-30, -10), "Cadle BASF": (-2, -11), "Foster Solid 1": (4, 5)}
+for n in S:
+    ax.annotate(n.split(" ", 1)[1] if "Solid" not in n else n, (R1["x"][n], R1["ratio"][n]), textcoords="offset points", xytext=_shift.get(n, (5, 4)), fontsize=7)
+ax.set_xlabel("lowest pressure of the runs / p* of the widest fitted pore")
+ax.set_ylabel("implied permeability,\ntwo radii / one radius")
+ax.set_xlim(0.006, 40)
+ax.legend(loc="upper left", fontsize=8)
+ax.set_title("What two printed diffusion fits of the same sample imply for flow", fontsize=10)
+plt.show()
+
+# %%
+say(f"**In {B['n_low']} samples the runs start at or below $p^*$ ($p_{{low}}/p^*$ at most {up(B['x_low_max'], 3)}), and the two printed fits imply permeabilities "
+    f"{B['ratio_min']:.2f} to {B['ratio_low_max']:.2f} times apart. In the other {B['n_high']} they start above it (at least {down(B['x_high_min'], 3)}), and the fits are "
+    f"{B['ratio_high_min']:.2f} to {B['ratio_max']:.1f} times apart.** No sample lies between. The margin is thin: {B['ratio_low_max']:.2f} (Corning) against "
+    f"{B['ratio_high_min']:.2f} (G-35(3)); when every printed constant moves by half a unit of its last digit, {B['corner_low_max']:.2f} against {B['corner_high_min']:.2f}. "
+    f"With the third printed fit included, the largest and the smallest implied permeability differ by at most {up(B['spread_low_max'], 2)} and at least {down(B['spread_high_min'], 2)} times, "
+    "which still splits, with almost no margin.\n\n"
+    f"This is partly algebra. The two-radius permeability contains $r_2^2$ and $p^*$ contains $1/r_2$, and {sum(s.p[0] == 1 for s in S.values())} of the 18 samples start at 1 atm, so for them the test "
+    f"only asks whether $r_2$ is wider than {B['pstar_r']:.0f} Å. Only Cunningham's Solid 1 separates pressure from radius: it has the wide $r_2$ of {S['Cunningham Solid 1'].r_wide:.0f} Å, but runs from "
+    f"{S['Cunningham Solid 1'].p[0]:g} atm, and its fits agree within a factor {R1['ratio']['Cunningham Solid 1']:.2f}. R2 tests the pattern without reading any fitted radius as a real pore, and R3 weighs the same two permeabilities in a flow.\n\n"
+    f"**Harshaw.** Two radii imply {B['beta_har_two']:.3f} against {1e6 * S['Cadle Harshaw'].beta['two']:.2f} printed (×10⁻⁶), a ratio of {B['k7_two']:.3f}; the Eq. 16 radii {B['beta_har_pct']:.3f} against "
+    f"{1e6 * S['Cadle Harshaw'].beta['pct']:.2f}; one radius {B['beta_har_one']:.3f} against {1e6 * S['Cadle Harshaw'].beta['one']:.2f}. The good agreement of the first is one sample, and its constants were fitted together "
+    "with the runs that have a pressure gradient.")
+
+# %% [markdown]
+# ### R2. The range that the diffusion fluxes allow
+#
+# Drop the lumping and ask: which permeabilities belong to *any* set of pores, up to a largest radius, whose computed helium flux stays within ±2 % of
+# that of the printed two-radius fit over the pressure range of the runs? The weights enter the flux and the permeability linearly, so the smallest and the
+# largest permeability are two linear programmes per sample. The same window for every sample keeps the comparison to one change.
+# **The upper end depends on the largest pore allowed**, here twice the largest printed radius of the sample.
+
+# %%
+fig, (ax, ax2) = plt.subplots(1, 2, figsize=(11.5, 5.0), gridspec_kw={"width_ratios": [1.35, 1]})
+for i, n in enumerate(ORDER):
+    b0 = R1["beta"][n]["two"]
+    ax.plot(np.array(R2["range"][n]) / b0, [i, i], "-", lw=5, color=COL[n], alpha=0.5, solid_capstyle="butt")
+    ax.plot(R1["beta"][n]["one"] / b0, i, "k<", ms=5, label="one radius" if i == 0 else None)
+    ax.plot(1, i, "ko", ms=4, label="two radii" if i == 0 else None)
+    ax.plot(R1["beta"][n]["pct"] / b0, i, "kx", ms=5, label="Eq. 16 radii" if i == 0 else None)
+ax.set_xscale("log")
+ax.set_yticks(range(len(ORDER)), [f"{n}  ({R1['x'][n]:.2g})" for n in ORDER], fontsize=7.5)
+ax.set_xlabel("permeability / that implied by the two-radius fit")
+ax.set_title("Range allowed by the fluxes within 2 %\n(in brackets: lowest pressure / p*)", fontsize=9.5)
+ax.legend(fontsize=7.5, loc="lower left")
+for n, c in (("Cunningham Solid 1", "tab:blue"), ("Cadle Harshaw", "tab:red")):
+    f = np.geomspace(0.01, 10, 13)
+    p = f * GAS.p_star(S[n].r_wide)
+    p = p[p < 0.7 * S[n].p[1]]
+    r = [M.sample_range(S[n], replace(M.C0, p_low=((n, q),))) for q in p]
+    ax2.loglog(p / GAS.p_star(S[n].r_wide), [b / a for a, b in r], "-", color=c, label=n)
+    ax2.plot(R1["x"][n], R2["span"][n], "o", color=c)
+ax2.axvline(1, color="0.5", ls=":")
+ax2.set_xlabel("lowest pressure / p*")
+ax2.set_ylabel("largest / smallest permeability")
+ax2.set_title("One change: the lowest pressure\n(circles: the runs of the paper)", fontsize=9.5)
+ax2.legend(fontsize=8)
+plt.tight_layout()
+plt.show()
+
+# %%
+WIN = M.study_windows(S)
+READ = {k: M.study_range(S, replace(M.C0, **v)) for k, v in M.READINGS.items()}
+print("largest/smallest permeability: largest of the four samples | smallest of the fourteen")
+print(f"{'flux window':<34}" + "".join(f"{f'pores to {f:g} x r_max':>24}" for f in M.R_FACTORS))
+for w, lab in (("1 %", "+-1 %"), ("2 %", "+-2 %"), ("5 %", "+-5 %"), ("s", "+- standard error (Table III)"), ("own", "largest deviations (Table III)")):
+    print(f"{lab:<34}" + "".join(f"{a:12.2f} |{b:7.2f}{'  no' if a >= b else '    '}" for a, b in (WIN[w, f] for f in M.R_FACTORS)))
+print("\nother readings, window +-2 %, pores to 2 x r_max")
+for k, q in READ.items():
+    print(f"{k:<34}{q['k5_low_max']:12.2f} |{q['k5_high_min']:7.2f}")
+
+# %%
+say(f"**The range spans a factor {B['span_min']:.2f} to {B['span_low_max']:.2f} in the four samples that start at or below $p^*$ and {B['span_high_min']:.1f} to {B['span_max']:.0f} in the other fourteen.** "
+    f"Changing only the lowest pressure moves a sample across. Cunningham's Solid 1 goes from {R2['span']['Cunningham Solid 1']:.2f} to {B['cun_0.1']:.1f} when its runs start at 0.1 atm and to "
+    f"{B['cun_0.3']:.0f} from 0.3 atm; Harshaw goes from {R2['span']['Cadle Harshaw']:.1f} to {B['har_0.1']:.2f} when its runs start at 0.1 atm and to {B['har_0.01']:.2f} from 0.01 atm.\n\n"
+    f"**Where the split fails.** With each sample's own largest deviations from Table III and no pore wider than the largest printed radius, the four reach {B['own1_low_max']:.2f} and the fourteen start at "
+    f"{B['own1_high_min']:.2f}: no split. The same happens with the standard error as window ({B['s1_low_max']:.2f} against {B['s1_high_min']:.2f}). It fails in {B['n_window_fail']} of the {len(WIN)} "
+    f"combinations of the table, both with the smallest pore limit; with these windows the samples differ in two things, the pressure and the scatter of their data. Of the {len(READ)} other readings (temperature, faces, reference fit, "
+    f"number of pressures, pore limit) {B['n_read_split']} split. The closest call is the pore limit: with twice $r_2$ of Eq. 15 instead of twice the largest radius of the three fits, {B['r2_low_max']:.2f} "
+    f"against {B['r2_high_min']:.2f}; the rule > 8 of the table below then fails, the split does not.\n\n"
+    f"**The fits against the range.** The one-radius permeability lies outside the range in {B['n_one_outside']} of the 18 samples. This follows from the fluxes: a fit whose computed flux stayed within 2 % would be inside, "
+    "so in these samples the two printed fits give helium fluxes more than 2 % apart somewhere in the pressure range.\n\n"
+    f"**Harshaw in numbers** (10⁻⁶ g cm s⁻² atm⁻¹). Within ±2 % and with pores up to {2 * S['Cadle Harshaw'].r_max:.0f} Å: {B['har_min']:.2f} to {B['har_max']:.2f}. With its own deviations of Table III "
+    f"(+2.0, -2.3 %) and pores up to 10 000 Å: {B['k8_min']:.3f} to {B['k8_max']:.2f}; with runs from 0.1 atm {B['k8_min_01']:.3f} to {B['k8_max_01']:.2f}, from 0.01 atm {B['k8_min_001']:.3f} to {B['k8_max_001']:.2f}. "
+    f"With the wider helium deviations of Table II (+10.2, -6.4 %), the fit its constants come from, and pores up to {2 * S['Cadle Harshaw'].r_max:.0f} Å: {B['har_wide_min']:.3f} to {B['har_wide_max']:.2f}. "
+    "The printed 0.82 lies inside all of them.")
+
+# %% [markdown]
+# ### R3. A plate with a pressure difference
+#
+# How soon does the open permeability matter? The two-radius fit of each sample goes through a plate twice: once with its own implied permeability, once with
+# that of the one-radius fit. **Only the permeability changes**; radii, weights and gas are the same. The pressure on the helium side is 5 % above that on the nitrogen
+# side, which is at the geometric mean of the sample's pressure range.
+
+# %%
+fig, (ax, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.2))
+for sel, lab in ((LOW, "lowest pressure below p*"), ([n for n in S if n not in LOW], "lowest pressure above p*")):
+    ax.semilogx([R1["x"][n] for n in sel], [R3["plate"][n] for n in sel], "o", color=COL[sel[0]], label=lab)
+for n in ("Haynes C-46", "Haynes Zn-0103T", "Foster Solid 1", "Cadle G52"):
+    ax.annotate(n, (R1["x"][n], R3["plate"][n]), textcoords="offset points", xytext=(-8, 5), ha="right", fontsize=7.5)
+ax.axhline(1, color="0.5", ls=":")
+ax.set_xlabel("lowest pressure / p*")
+ax.set_ylabel("helium flux, permeability of\ntwo radii / of one radius")
+ax.set_title("Pressure difference 5 %, geometric mean pressure", fontsize=9.5)
+ax.legend(fontsize=8, loc="upper left")
+_H = S["Cadle Harshaw"]
+_p = np.sqrt(_H.p[0] * _H.p[1])
+_x = np.linspace(0, 0.1, 9)
+_n0 = GAS.flux(_H.fits["two"], _p) * _p / (M.RG * GAS.T)
+for k, lab, ls in (("two", "two radii", "-"), ("one", "one radius", "--")):
+    N = np.array([M.plate_fluxes(GAS, _H.fits["two"], M.implied_beta(_H.fits[k]), 0.0, _p * (1 + d), _p, n=80) for d in _x]) / _n0
+    ax2.plot(100 * _x, N[:, 0], "tab:red", ls=ls, label=f"helium, permeability of {lab}")
+    ax2.plot(100 * _x, -N[:, 1], "tab:gray", ls=ls, label=f"nitrogen (opposite), {lab}")
+ax2.set_xlabel("pressure difference (% of the pressure at the nitrogen side)")
+ax2.set_ylabel("flux / helium flux at equal pressure")
+ax2.set_title(f"Harshaw, two-radius fit, {_p:.2f} atm", fontsize=9.5)
+ax2.legend(fontsize=7.5)
+plt.tight_layout()
+plt.show()
+
+# %%
+say(f"**A pressure difference of 5 % makes the choice of permeability worth at most {up(100 * (B['plate_low_max'] - 1), 2)} % of the helium flux in the four samples, and {100 * (B['plate_high_min'] - 1):.1f} % "
+    f"to a factor {B['plate_max']:.2f} in the fourteen.** The effect grows with the pressure difference; the smallest of the fourteen (G-3B(2R)) reaches 4 % at a difference of {100 * B['flip_dp']:.2f} %. "
+    "These are computed plates: the paper does not print the size of the pressure gradients in its Harshaw runs.")
+
+# %% [markdown]
+# ## Validation
+#
+# - **Two routes for the plate.** The fluxes of the finite-volume plate against collocation (`solve_bvp`) for Harshaw with all its printed constants, and for the 36 plates of R3.
+#   Both call the same flux law (`Gas.matrix`); that law is tested by the check table, whose plates come from other codes.
+# - **Closed form.** At equal pressure the plate must give the closed form for each of the 18 samples.
+# - **Order.** From three successive grids (self-convergence) and against the collocation value. The window [1.9, 2.1] applies to the first.
+# - **Low-pressure limit.** The first pressure correction of the flux, read at $10^{-3}p^*$, must give the implied permeability.
+# - **The check table.** The closed-form rows are arithmetic on the printed numbers and guard the transcription. The ranges and plate ratios of the 18 samples come from an
+#   independent code.
+
+# %%
+say(f"Route gap for Harshaw at 10 atm with 0.1 atm difference below 1e-7 (here {B['k1_gap_he']:.1e} helium, {B['k1_gap_n2']:.1e} nitrogen); the same at 1 and 65 atm (here {B['k1_gap_siblings']:.1e}) "
+    f"and for the 36 plates of R3 (here {B['k1_gap_plates']:.1e}, the largest, C-46). Closed form at equal pressure: below 1e-7 (here {B['k2_gap']:.1e}).\n\n"
+    f"Orders on 80 to 640 cells: {B['k3_order_min']:.4f} to {B['k3_order_max']:.4f} from successive differences, {B['k3_ref_min']:.4f} to {B['k3_ref_max']:.4f} against the collocation value. "
+    f"The flux is uniform along the plate to a small part of the finest difference (below 1e-3, here {B['k3_roundoff']:.0e}), so the orders do not measure round-off. "
+    f"Low-pressure limit: within 0.2 % of the implied permeability for all 18 samples (here {100 * B['moment_gap']:.3f} %).")
+
+# %% [markdown]
+# ### Claims and break table
+#
+# **Every rule was set with the planning values known.** The rules guard the page against a change; they are not predictions that passed a test. The dividing value 1.1 is
+# natural only in its size: 1 is equal diffusivities, and Foster's Solid 2 sits just below it at 298 K.
+
+# %%
+V = lambda rtol, note=None: dict(rtol=rtol, note=note)
+CH = "chosen"
+SET = "set with the planning value known"
+SPEC = [  # name, kind, options
+    ("k1_gap_he", "bound", dict(max=1e-7, basis="tolerance", note="Harshaw, 10 atm, 0.1 atm difference")),
+    ("k1_gap_n2", "bound", dict(max=1e-7, basis="tolerance")),
+    ("k1_gap_siblings", "bound", dict(max=1e-7, basis="tolerance", note="1 and 65 atm")),
+    ("k1_gap_plates", "bound", dict(max=1e-7, basis="tolerance", note="the 36 plates of R3")),
+    ("k2_gap", "bound", dict(max=1e-7, basis="tolerance", note="18 samples at equal pressure")),
+    ("k3_order_min", "bound", dict(min=1.9, max=2.1, basis="theory")),
+    ("k3_order_max", "bound", dict(min=1.9, max=2.1, basis="theory")),
+    ("k3_ref_min", "value", V(1e-2)), ("k3_ref_max", "value", V(1e-2)),
+    ("k3_roundoff", "bound", dict(max=1e-3, basis="identity", structural=True, note="a converged steady flux is the same on every face")),
+    ("k4_low_max", "bound", dict(max=6, basis=CH, note=SET)), ("k4_high_min", "bound", dict(min=6, basis=CH, note=SET)),
+    ("k5_low_max", "bound", dict(max=5, basis=CH, note=SET)), ("k5_high_min", "bound", dict(min=8, basis=CH, note=SET)),
+    ("k6_low_max", "bound", dict(max=1.02, basis=CH, note=SET)), ("k6_high_min", "bound", dict(min=1.04, basis=CH, note=SET)),
+    ("k7_two", "bound", dict(min=0.95, max=1.05, basis=CH, note=SET)), ("k7_one", "bound", dict(max=0.1, basis=CH, note=SET)), ("k7_pct", "value", V(1e-6)),
+    *[(k + t, "value", V(2e-3)) for t in ("", "_01", "_001") for k in ("k8_min", "k8_max")],
+    ("n_low", "exact", dict(margin=min(1 - B["x_low_max"] / 1.1, B["x_high_min"] / 1.1 - 1), min_margin=0.05)), ("n_high", "exact", {}),
+    *[(k, "value", V(1e-6)) for k in ("x_low_max", "x_high_min", "pstar_r", "pstar_r_273", "pstar_r_323", "ratio_min", "ratio_low_max", "ratio_high_min", "ratio_max",
+                                     "corner_low_max", "corner_high_min", "spread_low_max", "spread_high_min", "beta_har_two", "beta_har_one", "beta_har_pct")],
+    ("n_one_radius", "exact", {}),
+    *[(k, "value", V(2e-3)) for k in ("span_min", "span_low_max", "span_high_min", "span_max", "cun_0.1", "cun_0.3", "har_0.1", "har_0.01", "har_min", "har_max", "har_wide_min",
+                                     "har_wide_max", "own1_low_max", "own1_high_min", "s1_low_max", "s1_high_min", "read_ratio_min", "r2_low_max", "r2_high_min", "scan1_r2_max", "scan1_min", "scan1_max",
+                                     "scan01_min", "scan01_max", "other01_max")],
+    ("n_window_fail", "exact", {}), ("n_read_split", "exact", {}), ("n_one_outside", "exact", {}),
+    *[(k, "value", V(1e-5)) for k in ("plate_low_max", "plate_high_min", "plate_max", "flip_T", "flip_dp")],
+    ("moment_gap", "bound", dict(max=2e-3, basis="theory", note="first correction read at p*/1000")),
+]
+for name, kind, opt in SPEC:
+    getattr(claims, kind)(name, B[name], **opt)
+
+# the numbers of the opening
+for lit, name in (("14", "n_high"), ("4", "n_low"), ("6.5", "ratio_high_min"), ("79", "ratio_max"), ("1.1", "ratio_min"), ("5.3", "ratio_low_max"), ("8e2", "pstar_r"), ("0.84", "beta_har_two"),
+                  ("0.27", "har_min"), ("2.81", "har_max"), ("15.4", "scan1_max"), ("3.0", "scan01_max")):
+    claims.says(lit, name)
+
+# %%
+C0 = M.C0
+CUN, HAR = "Cunningham Solid 1", "Cadle Harshaw"
+ROWS = [  # label, configuration, studies rerun, other arguments
+    ("viscous flow left out in the pymrm route only", replace(C0, viscous=0.0), ("numerics",), {}),
+    ("flux ratio M_A/M_B instead of its square root, closed form only", replace(C0, graham=1.0), ("numerics", "moment"), {}),
+    ("left-cell concentration on the faces of the plate", replace(C0, face="left"), ("numerics",), {}),
+    ("Cunningham Solid 1 taken from 1 atm", replace(C0, p_low=((CUN, 1.0),), regroup=True), ("implied",), {}),
+    ("Harshaw taken from 0.3 atm", replace(C0, p_low=((HAR, 0.3),), regroup=True), ("implied",), {}),
+    ("Cunningham Solid 1 from 0.3 atm, group kept", replace(C0, p_low=((CUN, 0.3),)), ("range", "windows", "readings"), {}),
+    ("Harshaw from 0.1 atm, group kept", replace(C0, p_low=((HAR, 0.1),)), ("range", "windows", "readings"), {}),
+    ("flux window +-5 % instead of +-2 %", replace(C0, window=(-0.05, 0.05)), ("range", "change", "scan"), {}),
+    ("pores to 3 x instead of 2 x the largest radius", replace(C0, r_factor=3.0), ("range", "scan"), {}),
+    ("pressure difference 0.5 % instead of 5 %", replace(C0, dp=0.005), ("plate",), {}),
+    ("plate at the highest pressure instead of the mean", replace(C0, at="high"), ("plate",), {}),
+    ("r^2/4 instead of r^2/8", replace(C0, geometry=1 / 4), ("implied", "plate"), {}),
+    ("sum W r instead of sum W r^2", replace(C0, power=1.0), ("implied",), {}),
+    ("Eq. 4 with 9.0e-5 instead of 9.7e-5", replace(C0, knudsen=9.0e-5), ("implied", "flips"), {}),
+    ("773 K instead of 298 K", replace(C0, T=773.15), ("implied",), {}),
+    ("Harshaw bounds with the lowest pressure 0.01 atm throughout", C0, ("bounds",), dict(p_low=0.01)),
+    ("Harshaw bounds with twice the printed deviations", C0, ("bounds",), dict(widen=2.0)),
+    ("low-pressure limit read at p*/10", C0, ("moment",), dict(f=0.1)),
+]
+claims.define_rows([r[0] for r in ROWS])
+_t = time.time()
+print(f"{'injected change':<66}{'failed':>7}  examples (claim: value with the change)")
+for label, cfg, names, kw in ROWS:
+    hit = [(k, x) for k, x in M.run(S, cfg, names, **kw).items() if k in claims.metrics and claims.breaks(label, k, x)]
+    _first = sorted(hit, key=lambda h: not h[0].startswith("k"))[:3]
+    print(f"{label:<66}{len(hit):7d}  " + "; ".join(f"{k}: {x:.4g}" for k, x in _first))
+TIMES["break table"] = time.time() - _t
+print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
+
+# %%
+X273, X323 = ([f([x[n] for n in S if (n in LOW) == g]) for f, g in ((max, True), (min, False))] for x in (M.groups(S, replace(C0, T=T))[0] for T in (273.15, 323.15)))
+say("| claim | rule | value | margin |\n|---|---|---|---|\n"
+    f"| K4 two over one implied permeability, largest of the four | < 6 | {B['k4_low_max']:.3f} | {100 * (1 - B['k4_low_max'] / 6):.0f} % |\n"
+    f"| K4 smallest of the fourteen | > 6 | {B['k4_high_min']:.3f} | {100 * (B['k4_high_min'] / 6 - 1):.0f} % |\n"
+    f"| K5 range at ±2 %, largest of the four | < 5 | {B['k5_low_max']:.3f} | {100 * (1 - B['k5_low_max'] / 5):.0f} % |\n"
+    f"| K5 smallest of the fourteen | > 8 | {B['k5_high_min']:.2f} | {100 * (B['k5_high_min'] / 8 - 1):.0f} % |\n"
+    f"| K6 plate, largest of the four | < 1.02 | {B['k6_low_max']:.4f} | {100 * (1.02 - B['k6_low_max']):.1f} points |\n"
+    f"| K6 smallest of the fourteen | > 1.04 | {B['k6_high_min']:.4f} | {100 * (B['k6_high_min'] - 1.04):.1f} points |\n"
+    f"| K7 Harshaw implied over printed, two radii | within 5 % of 1 | {B['k7_two']:.3f} | {100 * (0.05 - abs(B['k7_two'] - 1)):.1f} points |\n"
+    f"| K7 one radius | < 0.1 | {B['k7_one']:.3f} | {0.1 - B['k7_one']:.3f} |\n\n"
+    f"K4 is partly algebra (R1), and its margin is thin. K5 is the evidence that does not use the implied permeabilities; K6 uses the same two as K4, weighed against the diffusion flux. At 273 and 323 K the samples fall on the same "
+    f"sides of 1.1 as at 298 K (at 273 K the four reach {up(X273[0], 3)}, the fourteen start at {down(X273[1], 3)}; at 323 K {up(X323[0], 3)} and {down(X323[1], 3)}). Foster's Solid 2 starts exactly at $p^*$ at {B['flip_T']:.0f} K, so with 1 as the "
+    "dividing value it would change sides below that temperature.")
+
+# %% [markdown]
+# **What the page does not claim.** That the split is a law: it is a pattern in 18 printed fits, with a physical reason. That two radii underestimate or overestimate a flow. That the
+# implied permeability of any sample other than Harshaw is right or wrong: none is printed. That any flux, temperature or composition here is the paper's.
+
+# %% [markdown]
+# ## What pymrm adds
+#
+# Little for the main message: the implied permeabilities and the fluxes at equal pressure are closed forms, and the ranges are linear programmes in SciPy. pymrm solves the coupled composition and pressure profiles of R3, and its
+# `checks.observed_orders` and `checks.find_roots` give the orders and the two crossings. The paper prints the constants and misfits; the implied permeabilities, the ranges, the
+# comparison with the lowest pressure and the plates are computed on this page.
+
+# %% [markdown]
+# ## Reuse
+
+# %%
+OTHER = {k: (M.Gas(replace(C0, **v)).p_star(1.0), M.scan_p_star(S, replace(C0, **v), 1.0), M.scan_p_star(S, replace(C0, **v), 0.1)) for k, v in {"He and N2, 298 K": {}, **M.OTHER_GASES}.items()}
+print("range (largest/smallest permeability, fluxes within 2 %, pores to twice the largest printed radius) of the 18 samples")
+print(f"{'gas pair':<22}{'p* x radius (atm A)':>20}{'runs from p*':>18}{'runs from p*/10':>18}")
+for k, (q, a, b) in OTHER.items():
+    print(f"{k:<22}{q:20.0f}{f'{a.min():.2f} to {a.max():.1f}':>18}{f'{b.min():.2f} to {b.max():.2f}':>18}")
+say(f"- **Have diffusion data and need a flow? Compare the lowest pressure of the runs with $p^*$ of the widest fitted pore.** `Gas(Config(T=..., pair=(...))).p_star(r)` gives it for the pairs in the table above. "
+    f"The product of $p^*$ and the radius is {B['pstar_r_273']:.0f} to {B['pstar_r_323']:.0f} atm Å for helium and nitrogen from 273 to 323 K, but very different for other gases or temperatures: compute it, do not reuse the 800.\n"
+    f"- **Use the wider radius of a two-radius fit.** A one-radius fit misleads here: with its radius, {B['n_one_radius']} of the {B['n_high']} samples that start above $p^*$ would pass the test.\n"
+    f"- **Passing is not enough.** If no flow can be measured, extend the diffusion runs to $p^*/10$. For these 18 samples the range at ±2 % is then at most a factor {up(B['scan01_max'], 2)}, and at most {up(B['other01_max'], 2)} for the other gases in the table; "
+    f"with runs from $p^*$ itself it is still up to {up(B['scan1_max'], 1)} (up to {up(B['scan1_r2_max'], 1)} when no pore may be wider than twice $r_2$). Fluxes known to ±5 % leave up to {M.scan_p_star(S, replace(C0, window=(-0.05, 0.05)), 0.1).max():.1f} at $p^*/10$.\n"
+    "- **Your own sample:** `beta_range(gas, (W, r), pressures, window, r_min, r_max)` gives the range for any fit. Set `r_max` from what you know of the solid; the upper end follows it.\n"
+    "- **A plate with a pressure difference:** `plate_fluxes(gas, (W, r), beta, Ds, p0, pL)` returns both fluxes times the thickness.\n"
+    "- **Related pages:** `A4.3` (the dusty gas model with one pore size and viscous flow), `A4.4` (Knudsen and molecular diffusion in one pore size), `A4.2` (Maxwell-Stefan diffusion without walls), "
+    "`B1.9` (a formula that predicts pellet diffusion from the porosities, on helium-nitrogen fluxes), `B1.13` (reaction in designed pore networks).")
+
+# %%
+# Claims: prints every registered number, writes agreement.json for CI, and
+# raises when a claim fails its own check or has no break row.
+claims.report();   # the semicolon keeps the notebook from echoing the payload

@@ -1,0 +1,46 @@
+dataset_id: feng-stewart-1973-table3
+title: 'Table III of Feng and Stewart (1973): misfits for helium fluxes at equal pressures, 18 solids'
+status: complete
+provenance_tier:
+  tier: 2
+  note: numbers printed in tables of the paper
+source:
+  authors:
+  - Feng, C.
+  - Stewart, W. E.
+  year: 1973
+  title: Practical Models for Isothermal Diffusion and Flow of Gases in Porous Solids
+  container: Industrial & Engineering Chemistry Fundamentals 12(2), 143-147
+  doi: 10.1021/i160046a001
+  access: publisher PDF held outside the repository, lawful access
+  licence: all rights reserved (facts extracted; no table image or page image reproduced)
+acquisition:
+  method: table
+  figure: Table III, journal page 146
+  resolution: 300 ppi (native scan) and 450 ppi crops, read by eye; no text layer used
+  tool: poppler pdftoppm
+  procedure: Printed numbers transcribed character by character by the plan agent on enlarged page images and compared by the build agent with the page images. No value
+    was corrected.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: none beyond the printed rounding (half a unit in the last place)
+conditions: Isobaric binary experiments. s is the standard error of ln N with N-2, N-1, N-4 and N-2 degrees of freedom;
+  deviations are 100 (predicted - observed)/observed (notes a, b).
+columns:
+- name: p_lo_atm, p_hi_atm
+  unit: atm
+  description: printed pressure range
+- name: N
+  unit: '-'
+  description: number of data
+- name: sNN
+  unit: '-'
+  description: standard error of ln N for Eq. 13, 14, 15, and 15 with 16 (16)
+- name: devNN_max_pct, devNN_min_pct
+  unit: '%'
+  description: largest positive and negative deviation
+- name: s15_Ftest_flag
+  unit: '-'
+  description: 1 where the table prints note c (F-test, 95 % confidence that W2 is not zero)
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No table image or page image is reproduced.
