@@ -15,18 +15,21 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 420
+runtime_seconds: 522
 datasets:
   - oh-cavendish-1982-parameters.csv
   - oh-cavendish-1982-cell-density.csv
   - oh-cavendish-1982-results.csv
+  - oh-cavendish-1982-figure-readings.csv
 
 validation:
   - Table II reproduced from the cell density and the stated wall thickness alone, worst 0.09 %
   - the paper's own stated Lewis number for H2, 3.89 against about 4, which tests the Slattery-Bird diffusivities, the gas conductivity correlation and the assumed molecular weight together
   - species balance closed below 1e-7 of the smallest species flux fed at every time level, and the energy balance below 1e-10 of the heat released, net and without cancellation, with the outlet on the outflow face
   - steady-state outlet gas temperature against the adiabatic rise the achieved conversion pays for, and the H2 overshoot of the wall above it (97.9 K on 80 cells; the inlet value is first order in the grid, and its Richardson estimate puts the overshoot at about 108 K)
-  - all six numbers of Table III, three peak wall temperatures and three peak locations
+  - all six numbers of Table III, three peak wall temperatures and three peak locations, with the molar mass of the exhaust as air's and as nitrogen's
+  - the light-off time against a reading of the paper's Figure 4, 47.12 s against 47.1 s with a reading error of 0.3 s
+  - the cold step of case 2 with case 1's gas, which raises the wall by less than 10 K
   - the three tabulated square-duct Nusselt numbers and the two readings of eq 12 run against Table III, with what each gives printed
   - grid and time-step refinement of the light-off time and of the peak wall temperature, with the time of the peak extrapolated in the step
   - a defect-injection table in which every claim that is not structural fails at least one row
@@ -44,14 +47,15 @@ adds: >
   finite differences, and one bounded Newton call per step solves all twelve fields
   together, every step's convergence checked. The nesting disappears because
   there is nothing left to nest. Two consequences are more than tidiness: the
-  refinement study is affordable, and the paper's own x_max/L values still carry
-  the fingerprint of its fixed grid, being exact multiples of its spacing; and
+  refinement study is affordable (the paper used one grid and reports none, and
+  its x_max/L values are exact multiples of that spacing); and
   two modelling choices the paper leaves unstated become testable rather than
   assumed.
 
 agreement: >
-  All six numbers of Table III with nothing fitted: 0.63 % mean absolute
-  deviation in the peak wall temperature (990.4 / 986.1 / 966.9 K against
+  All six numbers of Table III within 0.9 % and 1.25 cells, no parameter adjusted
+  (one of three tabulated Nusselt numbers was chosen with that table): 0.63 %
+  mean absolute deviation in the peak wall temperature (990.4 / 986.1 / 966.9 K against
   996 / 991 / 975) and at worst 1.25 cells of the paper's own grid in its
   location. Both trends reproduced: raising the solid conductivity lowers the
   peak and moves it downstream. The transient temperature rise is 236 degC
@@ -59,25 +63,28 @@ agreement: >
   step and at 9.76 s extrapolated in the step, 3.4 % before their 10.1 s.
   Table II reproduces from geometry alone to 0.09 %, and the Lewis
   number of H2 comes out 3.89 against the about 4 they state. The light-off
-  time, 47.12 s to 50 % CO conversion, moves by 0.45 s (1.0 %) over a fourfold
+  time, 47.12 s to 50 % CO conversion against 47.1 s read from the paper's
+  Figure 4 (reading error 0.3 s), moves by 0.45 s (1.0 %) over a fourfold
   change in grid and a fourfold change in time step.
 
 caveats: >
-  Provenance tier 6. The paper contains no experimental data of any kind (its
-  two experimental references are qualitative appeals to other people's work
-  with no numbers), so this page is validated against a published reference
-  solution in the same sense as B1.1 and D2.2, and must not be described as
-  validated against experiment. The two cases are asymmetric and the page says
-  so: case 2 has the published numbers to check against, case 1 has none,
-  because the paper reports light-off entirely as figures. The light-off time is
-  therefore a prediction of this reimplementation, not a comparison. The Table
+  Provenance tier 6. The paper reports no measured converter response: every
+  temperature, conversion and light-off curve in it is computed. Two of its
+  inputs rest on measurements, the case-2 exhaust composition (engine-out
+  concentrations of a decelerating car, Mondt 1981) and the pre-exponential
+  factors of the rates (recycle-reactor data, Schlatter and Chou 1978). So this
+  page is validated against a published reference solution in the same sense as
+  B1.1 and D2.2, and must not be described as validated against experiment. Case
+  2 has printed numbers; case 1 is reported only as figures, from which the
+  light-off time and the walk of the hot spot were read. The Table
   III residual is a consistent -0.5 % to -0.8 % rather than scatter, and it is
   not discretisation: the value changes by 1.5 K over a fourfold grid refinement
-  while the gap to the paper is 4.9 K, so something small and systematic
-  separates this reimplementation from theirs, most plausibly one of the four
-  quantities the paper does not print. The page does not claim to have
-  identified which. Four such quantities are needed: S follows from the channel
+  while the gap to the paper is 4.9 K. Most of the residual goes with the
+  assumed molar mass of the exhaust: nitrogen's 28.01 g/mol instead of air's
+  28.97 brings the mean deviation from 0.63 % to 0.14 %. The paper does not state
+  its value, and the page keeps air's. Five quantities the model needs are not
+  printed: that molar mass is assumed, S follows from the channel
   geometry, D_i from the Slattery-Bird formula the paper cites, the heats of
   combustion from standard thermochemistry, and the limiting Nusselt and
-  Sherwood numbers, which are the only real ambiguity and are settled against
+  Sherwood numbers, which are settled against
   Table III among the three tabulated square-duct values.

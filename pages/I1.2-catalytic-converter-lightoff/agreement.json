@@ -2,7 +2,7 @@
   "page": "I1.2",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -233,6 +233,11 @@
     "table3_T_mean_abs_dev_pct": {
       "kind": "value",
       "value": 0.6301401614592125,
+      "rtol": 0.01
+    },
+    "table3_T_max_abs_dev_pct": {
+      "kind": "value",
+      "value": 0.8336990156435721,
       "rtol": 0.01
     },
     "table3_x_max_dev_cells": {
@@ -545,6 +550,138 @@
       "min_margin": 1.0,
       "note": "margin in K"
     },
+    "case2_case1_gas_rise_K": {
+      "kind": "bound",
+      "value": 2.6692001372776986,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "grid-sensitive and small: only its size matters, against 236 K"
+    },
+    "case2_feed600_T_max_K": {
+      "kind": "value",
+      "value": 1108.6130185754398,
+      "rtol": 0.0001
+    },
+    "case2_feed600_x_max": {
+      "kind": "value",
+      "value": 0.38125,
+      "rtol": 0.05,
+      "note": "a cell centre of 80"
+    },
+    "table3_N2_T_model_1.675e-03": {
+      "kind": "value",
+      "value": 993.7457204377068,
+      "rtol": 0.0001
+    },
+    "table3_N2_T_model_1.675e-02": {
+      "kind": "value",
+      "value": 990.2597931819645,
+      "rtol": 0.0001
+    },
+    "table3_N2_T_model_1.675e-01": {
+      "kind": "value",
+      "value": 973.8714210410732,
+      "rtol": 0.0001
+    },
+    "table3_N2_T_mean_abs_dev_pct": {
+      "kind": "value",
+      "value": 0.13892596518268988,
+      "rtol": 0.01
+    },
+    "table3_N2_x_max_dev_cells": {
+      "kind": "value",
+      "value": 0.7500000000000018,
+      "rtol": 0.01
+    },
+    "table3_N2_t_peak_dev_pct": {
+      "kind": "value",
+      "value": 3.62546929684927,
+      "rtol": 0.01
+    },
+    "alt_T_max_M_N2": {
+      "kind": "value",
+      "value": 989.560891968002,
+      "rtol": 0.0001
+    },
+    "alt_t_peak_M_N2": {
+      "kind": "value",
+      "value": 9.74907657377594,
+      "rtol": 0.0001
+    },
+    "alt_T_dev_pct_M_N2": {
+      "kind": "value",
+      "value": -0.14521776306740558,
+      "rtol": 0.01
+    },
+    "alt_t_dev_pct_M_N2": {
+      "kind": "value",
+      "value": -3.4744893685550533,
+      "rtol": 0.01
+    },
+    "paper_fig4_lightoff_CO_s": {
+      "kind": "value",
+      "value": 47.1,
+      "rtol": 1e-09,
+      "note": "read from the readings file"
+    },
+    "paper_fig2_hotspot_outlet_s": {
+      "kind": "value",
+      "value": 47.6,
+      "rtol": 1e-09,
+      "note": "read from the readings file"
+    },
+    "paper_fig2_hotspot_back_s": {
+      "kind": "value",
+      "value": 174.8,
+      "rtol": 1e-09,
+      "note": "read from the readings file"
+    },
+    "paper_fig4_read_error_s": {
+      "kind": "value",
+      "value": 0.3,
+      "rtol": 1e-09,
+      "note": "read from the readings file"
+    },
+    "lightoff_CO_minus_fig4_s": {
+      "kind": "bound",
+      "value": 0.022675189891835146,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "the error of the reading"
+    },
+    "lightoff_X_CO_40s": {
+      "kind": "value",
+      "value": 0.2221853814330118,
+      "rtol": 0.001
+    },
+    "hot_spot_outlet_s": {
+      "kind": "value",
+      "value": 46.60000000000039,
+      "rtol": 0.0,
+      "atol": 0.15,
+      "note": "a time level, 0.1 s apart"
+    },
+    "hot_spot_back_s": {
+      "kind": "value",
+      "value": 183.59999999999386,
+      "rtol": 0.0,
+      "atol": 0.15,
+      "note": "a time level, 0.1 s apart"
+    },
+    "hot_spot_walk_s": {
+      "kind": "value",
+      "value": 136.99999999999346,
+      "rtol": 0.0,
+      "atol": 0.25,
+      "note": "difference of two time levels"
+    },
+    "hot_spot_back_n40_s": {
+      "kind": "value",
+      "value": 210.19999999999234,
+      "rtol": 0.0,
+      "atol": 0.15,
+      "note": "a time level, 0.1 s apart"
+    },
     "paper_T_s_max_1.675e-03": {
       "kind": "value",
       "value": 996.0,
@@ -799,6 +936,11 @@
       "min": 0.0,
       "basis": "theory",
       "note": "mole fractions held in [0, y_in] by the bounds"
+    },
+    "liquid_water_T_max_K": {
+      "kind": "value",
+      "value": 1008.1877677220332,
+      "rtol": 0.0001
     }
   },
   "quoted": {
@@ -809,6 +951,16 @@
     "temperature_rise_K": [
       "236",
       "236"
+    ],
+    "lightoff_X_CO_40s": [
+      "0.2"
+    ],
+    "stated_T_g_in_case1_K": [
+      "600"
+    ],
+    "case2_case1_gas_rise_K": [
+      "less than 10",
+      "less than 10"
     ],
     "gas_residence_time_ms": [
       "9"
@@ -825,6 +977,25 @@
     "paper_grid_points": [
       "81"
     ],
+    "liquid_water_T_max_K": [
+      "1008"
+    ],
+    "table3_T_model_1.675e-02": [
+      "986",
+      "986.1"
+    ],
+    "paper_T_s_max_1.675e-02": [
+      "991",
+      "991"
+    ],
+    "paper_fig4_lightoff_CO_s": [
+      "47.1",
+      "47.1"
+    ],
+    "paper_fig4_read_error_s": [
+      "0.3",
+      "0.3"
+    ],
     "case2_velocity_ratio": [
       "3.0"
     ],
@@ -839,6 +1010,24 @@
     ],
     "ch4_max_conversion": [
       "below 1 %"
+    ],
+    "hot_spot_outlet_s": [
+      "47"
+    ],
+    "hot_spot_back_s": [
+      "184"
+    ],
+    "paper_fig2_hotspot_back_s": [
+      "175"
+    ],
+    "case2_feed600_T_max_K": [
+      "1109"
+    ],
+    "case2_feed600_x_max": [
+      "0.38"
+    ],
+    "table3_x_model_1.675e-02": [
+      "0.67"
     ],
     "zero_gradient_face_cell_gap": [
       "3e-3"
@@ -865,6 +1054,25 @@
       "0.63",
       "0.63"
     ],
+    "table3_N2_T_model_1.675e-03": [
+      "993.7"
+    ],
+    "table3_N2_T_model_1.675e-02": [
+      "990.3"
+    ],
+    "table3_N2_T_model_1.675e-01": [
+      "973.9"
+    ],
+    "table3_N2_T_mean_abs_dev_pct": [
+      "0.14",
+      "0.14"
+    ],
+    "table3_N2_x_max_dev_cells": [
+      "0.75"
+    ],
+    "table3_N2_t_peak_dev_pct": [
+      "3.6"
+    ],
     "table2_geometry_max_dev_pct": [
       "0.09"
     ],
@@ -877,17 +1085,11 @@
     "table3_T_model_1.675e-03": [
       "990.4"
     ],
-    "table3_T_model_1.675e-02": [
-      "986.1"
-    ],
     "table3_T_model_1.675e-01": [
       "966.9"
     ],
     "paper_T_s_max_1.675e-03": [
       "996"
-    ],
-    "paper_T_s_max_1.675e-02": [
-      "991"
     ],
     "paper_T_s_max_1.675e-01": [
       "975"
@@ -936,6 +1138,9 @@
     ],
     "t_peak_dt_richardson_dev_pct": [
       "3.4"
+    ],
+    "table3_T_max_abs_dev_pct": [
+      "below 0.9"
     ]
   },
   "breaks": {
@@ -1069,6 +1274,9 @@
       "heats of combustion with liquid water"
     ],
     "table3_T_mean_abs_dev_pct": [
+      "heats of combustion with liquid water"
+    ],
+    "table3_T_max_abs_dev_pct": [
       "heats of combustion with liquid water"
     ],
     "table3_x_max_dev_cells": [
@@ -1250,6 +1458,16 @@
     "table3_rows_below_paper": [
       "heats of combustion with liquid water"
     ],
+    "lightoff_CO_minus_fig4_s": [
+      "heats of combustion with liquid water",
+      "figure readings read one row off"
+    ],
+    "lightoff_X_CO_40s": [
+      "heats of combustion with liquid water"
+    ],
+    "liquid_water_T_max_K": [
+      "water as vapour in the liquid-water run"
+    ],
     "paper_T_s_max_1.675e-03": [
       "results file read one row off"
     ],
@@ -1372,6 +1590,69 @@
     ],
     "inertia_ratio_300K": [
       "C_ps derivative with the sign of its c2 term flipped"
+    ],
+    "table3_N2_T_model_1.675e-03": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "table3_N2_T_model_1.675e-02": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "table3_N2_T_model_1.675e-01": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "table3_N2_T_mean_abs_dev_pct": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "table3_N2_x_max_dev_cells": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "table3_N2_t_peak_dev_pct": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "alt_T_max_M_N2": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "alt_t_peak_M_N2": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "alt_T_dev_pct_M_N2": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "alt_t_dev_pct_M_N2": [
+      "nitrogen's molar mass left at air's"
+    ],
+    "case2_case1_gas_rise_K": [
+      "case 2's own gas in the comparison with case 1's"
+    ],
+    "case2_feed600_T_max_K": [
+      "the 600 K feed left at 300 K"
+    ],
+    "case2_feed600_x_max": [
+      "the 600 K feed left at 300 K"
+    ],
+    "paper_fig4_lightoff_CO_s": [
+      "figure readings read one row off"
+    ],
+    "paper_fig2_hotspot_outlet_s": [
+      "figure readings read one row off"
+    ],
+    "paper_fig2_hotspot_back_s": [
+      "figure readings read one row off"
+    ],
+    "paper_fig4_read_error_s": [
+      "reading error of Figure 2 taken for Figure 4"
+    ],
+    "hot_spot_outlet_s": [
+      "hot-spot trace taken on the other grid"
+    ],
+    "hot_spot_back_s": [
+      "hot-spot trace taken on the other grid"
+    ],
+    "hot_spot_walk_s": [
+      "hot-spot trace taken on the other grid"
+    ],
+    "hot_spot_back_n40_s": [
+      "hot-spot trace taken on the other grid"
     ],
     "bounded_first_step_min_y": [
       "all bounds removed, guarded full steps"

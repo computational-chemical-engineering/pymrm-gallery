@@ -1,0 +1,62 @@
+dataset_id: oh-cavendish-1982-figure-readings
+title: Light-off times and hot-spot times read from Figures 2 and 4 (case 1)
+status: complete
+
+source:
+  authors:
+    - "Oh, S. H."
+    - "Cavendish, J. C."
+  year: 1982
+  container: "Industrial & Engineering Chemistry Product Research and Development 21(1) 29-37"
+  doi: 10.1021/i300005a006
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+
+provenance_tier:
+  tier: 6
+  note: >
+    Not measurements: the curves are the authors' own computed results. The paper
+    prints no number for case 1, so these readings are what its light-off can be
+    compared with.
+
+acquisition:
+  method: digitised
+  figure: "Figure 4 (journal page 33) and Figure 2, curve B (journal page 32)"
+  tool: "poppler pdftoppm at 600 dpi (the scan is 300 dpi); pixel runs with numpy"
+  procedure: >
+    Axis ticks and curve taken as the middle of the ink run in one pixel row.
+    Figure 4: 11.76 px per second, 50 % conversion halfway between the 0 and 100 %
+    ticks (the 50 % minor tick agrees within 3 px); the page is tilted by 2.5 px
+    over that height, which moves the time by 0.2 s and is inside the stated error.
+    Figure 2: 5.62 px per second, the top of the curve for the outlet and the
+    point where curve B meets the time axis for the inlet.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: >
+    0.3 s in Figure 4 (line width 4 px, page tilt). 1 s in Figure 2 (the peak at
+    the outlet is 8 px wide; curve B meets the axis at a slant).
+
+review:
+  reviewed_by: "not yet reviewed by the maintainer"
+  status: pending
+  note: "NON-BLOCKING. The page prints the reading error beside the comparison."
+
+completeness:
+  note: >
+    Five readings, not whole curves. The page compares its standard case with the
+    2 % CO row and with curve B; the 1 and 2.5 % CO rows are not compared there.
+
+columns:
+  - {name: quantity,   unit: "-", description: "what was read"}
+  - {name: condition,  unit: "-", description: "the curve it belongs to"}
+  - {name: value,      unit: s,   description: "time read"}
+  - {name: read_error, unit: s,   description: "estimated error of the reading"}
+  - {name: unit,       unit: "-", description: "unit of value and read_error"}
+  - {name: source,     unit: "-", description: "figure in the paper"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3), which cannot be overridden
+  by contract. No page image is reproduced.

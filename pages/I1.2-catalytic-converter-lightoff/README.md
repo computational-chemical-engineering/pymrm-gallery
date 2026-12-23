@@ -1,7 +1,13 @@
 # I1.2: Light-off in a monolithic catalytic converter
 
-An ignition front sweeping down a monolith channel, and the wrong-way
-temperature rise that appears when the same converter is suddenly cooled.
+A cold converter meets hot exhaust at 600 <!-- claim: stated_T_g_in_case1_K --> K: the gas first heats a large lump of
+ceramic, and after 40 s only about a fifth of the CO is converted. Then the wall
+ignites near the outlet, and the hot spot walks *upstream* against the flow
+until it sits at the inlet. **Now start with the wall at 750 <!-- claim: stated_T_s0_case2_K --> K and send in cold
+exhaust that is rich in unburned fuel, as in a sudden deceleration: the wall
+temperature goes *up* by 241 <!-- claim: paper_temperature_rise_K --> °C in the paper (236 <!-- claim: temperature_rise_K --> °C here) before it comes
+down.** The fuel is essential: with the exhaust composition of the cold start,
+the same cooling raises the wall by less than 10 <!-- claim: case2_case1_gas_rise_K --> °C.
 
 - **Structures:** `S4` (transient 1-D convection and reaction), `S7` (two-phase
   gas/solid with interfacial transfer)
@@ -14,14 +20,17 @@ temperature rise that appears when the same converter is suddenly cooled.
   root-found events, and `peak`, which removes the sampling error of a maximum
   in time), tested by
   `test_model.py`.
-- **Runtime:** about 7 minutes, half of it the defect-injection table, which
+- **Runtime:** about 9 minutes on a busy machine, half of it the defect-injection table, which
   re-runs every transient result with one defect in place.
-- `data/`: Table I (parameters), Table II (cell density) and the printed case-2
-  results, each with its `.meta.yaml` provenance sidecar.
+- `data/`: Table I (parameters), Table II (cell density), the printed case-2
+  results and five times read from Figures 2 and 4, each with its `.meta.yaml`
+  provenance sidecar.
 
 ## Agreement
 
-**All six numbers of Table III, with nothing fitted.** 0.63 <!-- claim: table3_T_mean_abs_dev_pct --> %
+**All six numbers of Table III within 0.9 <!-- claim: table3_T_max_abs_dev_pct --> % and
+1.25 <!-- claim: table3_x_max_dev_cells --> cells, no parameter adjusted.** One of three tabulated Nusselt numbers was chosen with that table.
+0.63 <!-- claim: table3_T_mean_abs_dev_pct --> %
 mean absolute deviation in the peak wall temperature (990.4 <!-- claim: table3_T_model_1.675e-03 -->,
 986.1 <!-- claim: table3_T_model_1.675e-02 --> and 966.9 <!-- claim: table3_T_model_1.675e-01 --> K
 against 996 <!-- claim: paper_T_s_max_1.675e-03 -->, 991 <!-- claim: paper_T_s_max_1.675e-02 -->
@@ -47,37 +56,41 @@ together. The species balance closes below 1e-7 <!-- claim: species_balance_clos
 of the smallest species flux fed at every time level, and the energy balance below
 1e-10 <!-- claim: energy_balance_net_closure --> of the heat released.
 
-Light-off (a prediction, not a comparison; see below): 47.12 <!-- claim: lightoff_CO_s --> s
-to 50 % CO conversion, root-found on the step that crosses it, moving by
+Light-off (compared with a reading of the paper's Fig. 4): 47.12 <!-- claim: lightoff_CO_s --> s
+to 50 % CO conversion against 47.1 <!-- claim: paper_fig4_lightoff_CO_s --> s, read with an error of
+0.3 <!-- claim: paper_fig4_read_error_s --> s. It is root-found on the step that crosses it and moves by
 0.45 <!-- claim: lightoff_grid_dt_spread_s --> s over a fourfold change in grid
 and a fourfold change in time step.
 
 **The Table III residual is a bias, not scatter, and it is not the grid.** All
 three temperatures are low by roughly the same fraction; the value changes by
 1.5 <!-- claim: case2_change_80_320_K --> K over a fourfold grid refinement while
-the gap to the paper is 4.9 <!-- claim: table3_gap_to_paper_std_K --> K. Something
-small and systematic separates this reimplementation from theirs, most plausibly
-one of the four unprinted quantities below. The page does not claim to know which.
+the gap to the paper is 4.9 <!-- claim: table3_gap_to_paper_std_K --> K. Most of it
+goes with the assumed molar mass of the exhaust: nitrogen's 28.01 g/mol instead of
+air's 28.97 brings the mean deviation from 0.63 <!-- claim: table3_T_mean_abs_dev_pct --> % to
+0.14 <!-- claim: table3_N2_T_mean_abs_dev_pct --> %. The paper does not state its value, so this
+shows what the residual depends on, not what the authors used. The time of the peak
+does not improve; it stays 3.6 <!-- claim: table3_N2_t_peak_dev_pct --> % early at the same step.
 
 ## Provenance: tier 6, not experimental
 
-The paper contains **no experimental data of any kind**. Its two experimental
-references, Hegedus (1975) for the steady-state overshoot above adiabatic and
-Mondt (1981) for the absence of melting during a deceleration, are qualitative
-appeals to other people's work with no numbers attached. Everything checked here
-is the authors' own computed result, from a Galerkin discretisation integrated
-with GEAR. Do not describe this page as validated against experiment.
+The paper reports **no measured converter response**: every temperature, conversion
+and light-off curve in it is computed. Two of its inputs rest on measurements: the
+case-2 exhaust composition (engine-out concentrations of a decelerating car, Mondt
+1981) and the pre-exponential factors of the rates (recycle-reactor data, Schlatter
+and Chou 1978). The page is therefore checked against a published computed
+solution, from a Galerkin discretisation integrated with GEAR. Do not describe it
+as validated against experiment.
 
 The asymmetry between the two cases is the thing an integrator should know:
-**case 2 (step decrease) has the published numbers; case 1 (light-off) has
-none.** The light-off time on the page is a prediction, and the only claims made
-about it are that it is converged and that the qualitative sequence the paper
-describes in words comes out.
+**case 2 (step decrease) has printed numbers; case 1 (light-off) is reported only
+as figures.** The figures can be read: the light-off time is compared with the
+standard curve of Figure 4, and the walk of the hot spot with curve B of Figure 2.
 
-## Four things the paper needs and does not print
+## Five things the paper needs and does not print
 
-Each is taken from a source the paper itself names, and each is checked on the
-page rather than assumed:
+The first three come from the channel geometry or from a source the paper names,
+the fourth from standard thermochemistry, and the fifth is assumed:
 
 1. **`S`**, geometric area per unit volume, follows from the channel geometry,
    `S = 2*eps/R_h`. Checked by reproducing all six numbers of Table II from the
@@ -86,10 +99,14 @@ page rather than assumed:
    p. 505). Checked against the paper's own statement that H₂ has a Lewis number
    near 4.
 3. **`Nu_inf`, `Sh_inf`**: the paper says only "constant wall heat flux, Shah
-   and London (1971)", which for a square duct is three different numbers (H1,
-   H2 and T). Table III is used as the arbiter; the page prints what each
+   and London (1971)", which for a square duct is two different numbers (H1 and
+   H2); the constant-temperature value (T) is run as a third. Table III is used as the arbiter; the page prints what each
    alternative gives.
-4. **`(-dH)_i`**, standard formation enthalpies, water as vapour.
+4. **`(-dH)_i`**, standard formation enthalpies, water as vapour. Table III: with
+   liquid water the peak is 1008 <!-- claim: liquid_water_T_max_K --> K instead of
+   986 <!-- claim: table3_T_model_1.675e-02 --> K (paper 991 <!-- claim: paper_T_s_max_1.675e-02 --> K).
+5. **`M`**, the mean molar mass, taken as that of air. It sets the molar flow of
+   fuel; Table III responds to it (see Agreement).
 
 ## Two readings of the printed equations, and how they were settled
 
@@ -111,7 +128,7 @@ converted with the propylene ppm taken at face value. Voltz et al. define the
 propylene concentration in their rate equations as ppm of propylene measured as
 C6 by flame ionisation, half the propylene ppm, and their own calculated curves
 confirm that reading (`C2.13`). On that basis the pre-exponentials of K2 and K3
-for propylene mole fractions would be half and a quarter of those in Table I.
+for propylene mole fractions would be half and a quarter of those in eq 6.
 The page keeps Oh and Cavendish's printed constants, since it reproduces their
 model; the effect of the other basis on light-off is not computed.
 
@@ -149,10 +166,30 @@ python scripts/run_kernels.py pages/I1.2-catalytic-converter-lightoff
 GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/I1.2-catalytic-converter-lightoff/test_model.py
 ```
 
-No PDF is needed to rebuild: all three datasets are committed CSVs.
+No PDF is needed to rebuild: all four datasets are committed CSVs.
 
 ## Corrections
 
+- 2026-12-23: stated that sudden cooling makes the wall of a hot converter go up by
+  241 °C. The rise needs the fuel-rich exhaust of case 2; with the exhaust of the
+  cold start the same cooling raises the wall by less than 10 <!-- claim: case2_case1_gas_rise_K --> °C.
+- 2026-12-23: stated that the mean molar mass enters only through the gas density,
+  and that the Table III residual most plausibly comes from one of four other
+  quantities. The molar mass sets the molar flow of fuel, and most of the residual
+  goes with it.
+- 2026-12-23: stated that the paper contains no experimental data of any kind. It
+  reports no measured converter response, but the case-2 exhaust composition and
+  the calibration of the rates rest on measurements.
+- 2026-12-23: stated that the light-off time has nothing in the paper to be compared
+  with. The paper's Figure 4 gives it, and the two agree within the reading error.
+- 2026-12-23: stated that the hot spot walks back to the inlet over four minutes. It
+  takes a little over two.
+- 2026-12-23: stated that the second half of the paper asks why converters melt during
+  a deceleration. It computes how hot the wall becomes, and finds the rise too small
+  to melt the monolith.
+- 2026-12-23: the reuse advice was to change three things and nothing else. That list
+  left out the density of the substrate, the diffusivities, the molar mass and the
+  film-transfer inputs.
 - 2026-10-30: stated that the species balance closes to 3.7e-8 and the energy
   balance to 1.3e-11 of the heat released; the run gives
   5.3e-9 <!-- claim: species_balance_closure --> and
