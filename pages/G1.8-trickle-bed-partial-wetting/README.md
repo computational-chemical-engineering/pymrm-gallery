@@ -9,9 +9,9 @@ brings it to the wetted part. Figure 6 of Herskowitz and Smith (1983) is a
 calculation, not a measurement, of how much better, with the gas-side resistance
 taken as negligible. **From the second row down, the legend of that figure and its
 drawn curves disagree by one row: the paper's own equations give the first three
-curves at the liquid rates 0.50, 2.0 and 7.0 kg/(m² s), the first, third and fourth
+curves, counted from the top, at the liquid rates 0.50, 2.0 and 7.0 kg/(m² s), the first, third and fourth
 values of the legend.** At a Thiele modulus of 10 they then meet the curves within
-1.9 <!-- claim: chi10_dev_shifted_curve2_pct --> % with nothing fitted, while the legend as printed misses the third curve by
+the reading error of about 7 <!-- claim: chi_reading_error_worst_pct --> % with nothing fitted, while the legend as printed misses the third curve by
 314 <!-- claim: chi10_dev_printed_curve3_pct --> %. The fourth curve fits a rate of about 10, read back from the curve itself, and
 the figure cannot show whether the legend or the plotting is wrong.
 
@@ -40,8 +40,11 @@ resolves $L_m$ to 11 <!-- claim: L_rec_tol_curve1_pct -->,
 for the first three curves.
 
 A different correlation could have the shape the printed legend asks for, so the
-spacing of the curves alone does not exclude it. The paper does: Eq. 20 reproduces the
-$f_e$ printed beside each $L_m$, and with Eqs. 20 and 21 as printed the second and
+spacing of the curves alone does not exclude it. The figure and the paper do. With the
+$f_e$ printed beside each $L_m$, which is that of Eq. 20, the printed legend needs
+$\alpha_{gLs}$ = 0.72 <!-- claim: alt_c_alpha_gLs_curve1 -->, 1.54 <!-- claim: alt_c_alpha_gLs_curve2 -->,
+4.64 <!-- claim: alt_c_alpha_gLs_curve3 --> and 4.06 <!-- claim: alt_c_alpha_gLs_curve4 -->: three times larger
+at $L_m$ = 2.0 than at 1.0, and not larger at 7.0. With Eqs. 20 and 21 as printed the second and
 third curves fall on the $L_m$ of the third and fourth legend rows.
 
 Page 8 also cites "Table 2" for the solution for the sphere; it is in Table 1, page 4.
@@ -65,7 +68,8 @@ lists every row.
   the three printed values return within
   4.0 <!-- claim: L_rec_alpha_gs_300_worst_pct --> %.
 - The Eq. 6 superposition is used, not tested. The paper reports the test (page 5):
-  less than 10 % discrepancy with exact solutions over a wide range of parameters.
+  less than 10 % discrepancy with exact solutions over a wide range of parameters; its Figure 4,
+  for a slab, reads about 14 % at $\phi$ = 11, $\alpha_{gLs}$ = 1 and $\alpha_{gs}$ = 10⁴.
 
 ## Rebuilding the page
 
@@ -105,8 +109,9 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.8-trickle-bed-p
   the printed grid is rotated in the scan; the slopes, and the deviations away from
   $\phi = 10$ that rested on them, are not used.
 - 2026-12-23: stated that no reparameterisation can rescue the printed legend. A
-  different wetting correlation can; what excludes the printed legend is that the paper's
-  Eq. 20 reproduces the $f_e$ printed beside each $L_m$.
+  different wetting correlation can, but the figure prints the $f_e$ of
+  Eq. 20 beside each $L_m$, and a different Eq. 21 would have to triple $\alpha_{gLs}$ from
+  $L_m$ = 1.0 to 2.0 and not raise it from 2.0 to 7.0.
 - 2026-12-23: stated that for reaction orders other than one the gain has no closed form
   and that this page adds the case. The paper prints the superposition for any order
   (Eq. 7) and credits Goto et al. (1981) with a numerical and an explicit approximate
@@ -118,6 +123,13 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.8-trickle-bed-p
 - 2026-12-23: the catalogue said that with the legend corrected all four curves close with
   nothing fitted. That holds for three; the fourth $L_m$ is read back from the curve.
 - 2026-12-23: the Reuse table offered `m=...` for any reaction order. It works for $m$ of 1
-  or more; for $m$ = 0.5 the solver stops with an error from $\phi$ = 2.
+  or more; for $m$ = 0.5 the solver stops with an error from $\phi$ of about 1.2.
 - 2026-12-23: the notebook placed the largest observed grid order at $\phi = 45.5$ between
   $n_u$ = 200 and 400; it is between 400 and 800.
+- 2026-12-23: stated that Table 2 of the paper holds the pressure-drop constants. It holds
+  the constants of Eq. 10, the correlations for the gas-liquid mass transfer coefficient and
+  the interfacial area (page 5).
+- 2026-12-23: called the legend misaligned and the reconstruction conditional on an infinite
+  $\alpha_{gs}$. The figure cannot show whether the legend or the plotting is wrong, and at
+  $\alpha_{gs}$ = 300 the three printed values still return within
+  4.0 <!-- claim: L_rec_alpha_gs_300_worst_pct --> %.

@@ -99,7 +99,7 @@ validation:
     scan (on a 600 ppi render the verticals lean by about 0.006 px/px and the
     horizontals by 0.002 to 0.004), and the drawn curves are bent. The page therefore
     does not use the fitted slopes. The chi_at_phi_10 positions,
-    which carry the page's finding, are unaffected: the same re-digitisation
+    which carry the page's finding, change by less than the reading error: the same re-digitisation
     reproduces them to within 0.9 %.
 
 abscissa_calibrations:
@@ -170,7 +170,8 @@ legend_misalignment:
 second_printed_defect: >
   Page 8 states "The overall effectiveness factor is calculated from the
   approximate solution for a spherical particle given in Table 2." Table 2 holds
-  the pressure-drop constants beta and gamma; the spherical solution is the third
+  the constants beta and gamma of Eq. 10 (gas-liquid mass transfer coefficient and
+  interfacial area); the spherical solution is the third
   row of Table 1 (page 4). Confirmed against 600 dpi renders of both pages and
   against the notation list. Independent of the legend misalignment.
 

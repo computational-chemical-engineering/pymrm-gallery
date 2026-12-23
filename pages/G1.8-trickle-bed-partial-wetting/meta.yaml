@@ -55,7 +55,8 @@ caveats: >
   whether the legend or the plotting is wrong. The reconstruction needs a large alpha_gs.
   The Eq. 6 superposition is used by every route on the page and tested by none; the
   paper reports less than 10 % discrepancy with exact solutions over a wide range of
-  parameters, larger for phi < 1. The constants of Eq. 21 come from the Goto & Smith and
+  parameters, larger for phi < 1; its Figure 4, for a slab, reads about 14 % at phi = 11,
+  alpha_gLs = 1 and alpha_gs = 1e4. The constants of Eq. 21 come from the Goto & Smith and
   Specchia correlations, which were not consulted. The model is isothermal; the paper
   also reports temperature differences up to 15 C at poor wetting with extensive
   evaporation. For reaction orders below one the solver stops with an error in deep

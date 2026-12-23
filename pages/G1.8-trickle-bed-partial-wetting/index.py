@@ -33,9 +33,9 @@
 # calculation, not a measurement, of how much better, with the gas-side resistance
 # taken as negligible. **From the second row down, the legend of that figure and its
 # drawn curves disagree by one row: the paper's own equations give the first three
-# curves at the liquid rates 0.50, 2.0 and 7.0 kg/(m² s), the first, third and fourth
+# curves, counted from the top, at the liquid rates 0.50, 2.0 and 7.0 kg/(m² s), the first, third and fourth
 # values of the legend.** At a Thiele modulus of 10 they then meet the curves within
-# 1.9 % with nothing fitted, while the legend as printed misses the third curve by
+# the reading error of about 7 % with nothing fitted, while the legend as printed misses the third curve by
 # 314 %. The fourth curve fits a rate of about 10, read back from the curve itself, and
 # the figure cannot show whether the legend or the plotting is wrong.
 
@@ -195,7 +195,7 @@ COL = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd"]   # one colour per drawn curv
 # and $C^*_L = 1.0$.
 #
 # Page 8 says the solution for the sphere is "given in Table 2". Table 2 holds the
-# pressure-drop constants; the sphere is the third row of **Table 1**.
+# constants of Eq. 10, the gas-liquid mass transfer correlations; the sphere is the third row of **Table 1**.
 #
 # ### The chain collapses
 #
@@ -269,6 +269,8 @@ print("\n".join(lines))
 # The CSV holds one straight line per drawn curve, fitted in $(\log\phi, \log\chi)$.
 # This page reads only one number from each line, its $\chi$ at $\phi = 10$, near the
 # middle of the traced range, with the rms residual of the fit as the reading error.
+# At $\phi = 10$ a straight line through a curve of the model's shape lies about 3 % below
+# it, inside that error.
 # The data file reduces each drawn curve to a straight line, and the printed grid is
 # slightly rotated in the scan, so the slopes of the fitted lines are not used.
 #
@@ -534,7 +536,7 @@ fourth is what rounding {L_rec[3]:.2f} to 10 costs.
 # %% [markdown]
 # ### Can the printed legend be kept?
 #
-# Three ways to keep the printed legend, each given its best chance:
+# Four ways to keep the printed legend, each given its best chance:
 #
 # - **A mis-calibrated $\chi$ axis.** A constant factor on $\chi$ leaves the gaps
 #   between adjacent curves, in decades, unchanged. The gaps are the same four
@@ -544,10 +546,11 @@ fourth is what rounding {L_rec[3]:.2f} to 10 costs.
 #   curve sits below that limit (`alpha_gs_for`).
 # - **ALT B, another $f_e$ per curve**, with Eq. 21 unchanged. The collapsed $\chi$ is
 #   linear in $f_e$.
+# - **ALT C, another $\alpha_{gLs}$ per curve**, with the $f_e$ printed in the figure.
 
 # %%
-def alternatives(closures=PAPER):
-    """ALT A (alpha_gs per curve) and ALT B (f_e per curve), printed reading kept."""
+def alternatives(closures=PAPER, fe_figure=FE_PRINTED):
+    """ALT A (alpha_gs), ALT B (f_e) and ALT C (alpha_gLs) per curve, printed reading kept."""
     alt_a = []
     for L, c in zip(L_LEGEND, CHI10):
         # a root exists only below the alpha_gs -> inf limit (no root is a result, not a failure)
@@ -557,12 +560,13 @@ def alternatives(closures=PAPER):
     alt_a = np.array(alt_a)
     # chi = (1 - f_e) eta_s(10) 10^2 / a_gLs is linear in f_e
     alt_b = 1.0 - CHI10 * closures.alpha_gLs(L_LEGEND) / (float(eta_sphere(10.0)) * 100.0)
-    return {"alt_a": alt_a, "alt_b": alt_b,
+    alt_c = (1.0 - fe_figure) * float(eta_sphere(10.0)) * 100.0 / CHI10
+    return {"alt_a": alt_a, "alt_b": alt_b, "alt_c": alt_c,
             "a_spread": float(np.nanmax(alt_a) / np.nanmin(alt_a))}
 
 
 ALT = alternatives()
-alt_a, alt_b = ALT["alt_a"], ALT["alt_b"]
+alt_a, alt_b, alt_c = ALT["alt_a"], ALT["alt_b"], ALT["alt_c"]
 gaps_fig, g_printed, g_shifted = POS["gaps_fig"], POS["g_printed"], POS["g_shifted"]
 GAP_MISS_SHIFT, GAP_MISS_PRINT = POS["gap_miss_shift"], POS["gap_miss_print"]
 
@@ -571,13 +575,14 @@ lines = ["Gaps between adjacent curves, in decades, at phi = 10",
 for name, g in (("figure", gaps_fig), ("L_m = 0.5,1,2,7", g_printed), ("L_m = 0.5,2,7,10", g_shifted)):
     lines.append(f"  {name:<20}  {g[0]:6.3f}  {g[1]:6.3f}  {g[2]:6.3f}")
 lines += ["", "What the printed legend needs, per curve",
-          "  L_m     ALT A: alpha_gs   ALT B: f_e   Eq. 20    f_e printed beside it"]
+          "  L_m     ALT A: alpha_gs   ALT B: f_e   Eq. 20    f_e printed   ALT C: alpha_gLs   Eq. 21"]
 for k, L in enumerate(L_LEGEND):
     lines.append(f"  {L:<7.2f} {alt_a[k]:<17.1f} {alt_b[k]:<12.4f} {float(PAPER.f_e(L)):<9.4f} "
-                 f"{FE_PRINTED[k]:.2f}")
+                 f"{FE_PRINTED[k]:<13.2f} {alt_c[k]:<18.2f} {float(PAPER.alpha_gLs(L)):.2f}")
 print("\n".join(lines))
 
 # %%
+_e21 = PAPER.alpha_gLs(L_LEGEND)
 display(Markdown(rf"""
 - **Axis:** the printed legend misses the gaps by up to {GAP_MISS_PRINT:.3f} decades,
   the moved one by {GAP_MISS_SHIFT:.3f}. A constant factor on $\chi$ does not save it.
@@ -586,11 +591,16 @@ display(Markdown(rf"""
   very large value.
 - **ALT B** needs $f_e$ = {alt_b[0]:.4f}, {alt_b[1]:.4f}, {alt_b[2]:.4f} and
   {alt_b[3]:.4f}, which is not the $f_e$ column printed in the figure.
+- **ALT C** needs $\alpha_{{gLs}}$ = {alt_c[0]:.2f}, {alt_c[1]:.2f}, {alt_c[2]:.2f} and
+  {alt_c[3]:.2f}: {alt_c[2] / alt_c[1]:.1f} times larger at $L_m$ = 2.0 than at 1.0, and not
+  larger at 7.0. Eq. 21 rises by {100 * (_e21[2] / _e21[1] - 1):.0f} % and
+  {100 * (_e21[3] / _e21[2] - 1):.0f} % over the same steps.
 
 A different correlation could have the shape the printed legend asks for: the $f_e$
 values of ALT B give it. So the gaps alone do not exclude the printed legend. The
-paper does: Eq. 20 reproduces the $f_e$ printed beside each $L_m$, and with Eqs. 20
-and 21 as printed the second and third curves fall on the $L_m$ of the third and
+figure and the paper do: the $f_e$ printed beside each $L_m$ is that of Eq. 20, the
+$\alpha_{{gLs}}$ it then takes (ALT C) is not that of a mass transfer coefficient that rises
+steadily with the liquid rate, and with Eqs. 20 and 21 as printed the second and third curves fall on the $L_m$ of the third and
 fourth legend rows.
 """))
 
@@ -937,7 +947,10 @@ claims.bound("m1_first_step_rel_dev", M1_FIRST, max=1e-7, basis="tolerance",
 claims.value("ags_1000_at_phi30_pct", abs(AGS_1000_AT30) * 100, rtol=1e-6)
 for i in range(4):
     claims.value(f"alt_a_alpha_gs_curve{i+1}", alt_a[i], rtol=1e-6, note="brentq, xtol 1e-10")
+for i in range(4):
+    claims.value(f"alt_c_alpha_gLs_curve{i+1}", alt_c[i], rtol=1e-6, note="closed form, f_e as printed in the figure")
 claims.value("alt_a_spread", ALT["a_spread"], rtol=1e-6)
+claims.value("chi_reading_error_worst_pct", float(CHI_ERR_PCT.max()), rtol=1e-6, note="largest rms residual of the straight-line fits, in chi")
 claims.value("L_rec_alpha_gs_300_worst_pct", AGS300_WORST, rtol=1e-6, note="closed form, brentq")
 claims.value("chi_model_L05_phimax", float(chi_num_shift[0.5][-1]), rtol=1e-3,
              note="finite volume, L_m = 0.5, phi = 45.5")
@@ -996,11 +1009,11 @@ claims.value("m2_over_m1_excess_phimax_pct", (M_RATIO_HI - 1) * 100, rtol=1e-3)
 # | you want | change |
 # |---|---|
 # | a different pellet geometry | `WettedSphere(nu=0, n_scale=1)` slab, `WettedSphere(nu=1, n_scale=2)` cylinder: `n_scale` is $R/(V_p/S_x)$, 3 only for the sphere (checked below) |
-# | a different reaction order, $m$ of 1 or more | `sph.chi(phi, L_m, m=...)`. Below one a deep pellet has a core without reactant and `solve` stops with an error (seen for $m$ = 0.5 from $\phi$ = 2) |
+# | a different reaction order, $m$ of 1 or more | `sph.chi(phi, L_m, m=...)`. Below one a deep pellet has a core without reactant and `solve` stops with an error (seen for $m$ = 0.5 from $\phi$ of about 1.2) |
 # | a finite gas-side resistance | `sph.chi(..., alpha_gs=...)`; see the sweep in Validation |
-# | a nonvolatile reactant | `sph.chi(..., alpha_gs=0)` returns $f_e - 1$ at every $\phi$, the loss of a deep pellet; for this case the paper gives a separate expression, Eq. 8 (page 5) |
+# | a nonvolatile reactant | `sph.chi(..., alpha_gs=0)` returns $f_e - 1$ at every $\phi$ for $m$ = 1 (for $m$ = 2 `solve` stops with an error), the loss of a deep pellet; for this case the paper gives a separate expression, Eq. 8 (page 5) |
 # | a liquid below saturation | `C_star_L` on `chi`; the reference is the fully wetted pellet in the same liquid, as in Eq. 19 (checked below) |
-# | a different wetting or mass-transfer correlation | a `Closures` with other constants (`fe_coef`, `fe_expo`, `c21`), passed as `closures=`; Eq. 21 contains the caption's conditions, so another system needs Eq. 4d evaluated again |
+# | a different wetting or mass-transfer correlation | a `Closures` with other constants (`fe_coef`, `fe_expo`, `c21`), passed as `closures=`; Eq. 21 also contains the $f_e$ of Eq. 20, so a new wetting correlation needs a new `c21` too, and it contains the caption's conditions, so another system needs Eq. 4d evaluated again |
 # | the fully wetted pellet | `sph.solve(phi, alpha_gLs)` and `sph.eta`; with `alpha = np.inf` it is `B1.1`'s Dirichlet pellet |
 #
 # **Related pages.** `G1.7` (the hydrodynamics of the same reactor, including the
@@ -1073,9 +1086,13 @@ brk(ROW, "chi10_dev_printed_worst", float(np.max(np.abs(_p["d_printed"]))))
 brk(ROW, "gap_miss_printed_decades", _p["gap_miss_print"])
 brk(ROW, "eq20_max_abs_err_vs_printed", check_eq20(CL))
 brk(ROW, "recon_check_baseline", check_reconstruction(CL))
-_alt = alternatives(CL)
+_alt = alternatives(CL, CL.f_e(L_LEGEND))
 for i in range(4):
     brk(ROW, f"alt_a_alpha_gs_curve{i+1}", _alt["alt_a"][i])
+    brk(ROW, f"alt_c_alpha_gLs_curve{i+1}", _alt["alt_c"][i])
+
+# --- the reading error from the best fitted curve instead of the worst -------------------------
+brk("smallest fit residual in place of the largest", "chi_reading_error_worst_pct", float(CHI_ERR_PCT.min()))
 
 # --- Eq. 21: 1.05 -> 1.95, the dominant resistance --------------------------------------------
 ROW = "Eq. 21: 1.05 -> 1.95"
@@ -1182,7 +1199,9 @@ claims.says("13", "m2_over_m1_excess_phi2_pct")
 claims.says("-13", "m2_over_m1_excess_phimax_pct")
 claims.says("2.00", "grid_order_finest_phi2")
 claims.says("2.84", "grid_order")
-claims.says("1.9", "chi10_dev_shifted_curve2_pct")                # opening
+claims.says("7", "chi_reading_error_worst_pct")                   # opening
+for _lit, _i in (("0.72", 1), ("1.54", 2), ("4.64", 3), ("4.06", 4)):
+    claims.says(_lit, f"alt_c_alpha_gLs_curve{_i}")                # README
 claims.says("314", "chi10_dev_printed_curve3_pct")
 claims.says("17.7", "chi_model_L05_phimax")                         # Background
 claims.says("4.0", "L_rec_alpha_gs_300_worst_pct")                 # meta.yaml
