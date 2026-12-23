@@ -6515,12 +6515,12 @@ models:
     slug: deckwer-bubble-column-dispersion
     title: "Axial dispersion and kLa in tall bubble columns (Deckwer, Burckhart and Zoll, 1974)"
     description: >
-      The liquid axial dispersion model Deckwer, Burckhart and Zoll fitted to oxygen
-      profiles in two tall bubble columns to obtain kLa, its three simplifications
-      (the dispersion coefficient, plug flow or a stirred tank, a prescribed gas
-      composition) tested at the paper's own operating points against the scatter of
-      its own correlation, and the coupled liquid-dispersion and gas plug-flow model
-      that the paper set aside, solved with pymrm.
+      Deckwer, Burckhart and Zoll fitted a liquid axial dispersion model to
+      oxygen profiles in two tall bubble columns to obtain kLa. At their water
+      run in the 15 cm column with low gas and high liquid flow, a constant gas
+      composition gives a kLa 17 % low and one linear in height 6 % low, against a coupled liquid
+      and gas model solved with pymrm. The page also recomputes the effect of
+      the dispersion coefficient and of a plug-flow evaluation.
     section: F
     status: published
     page: pages/F2.1-deckwer-bubble-column-dispersion/

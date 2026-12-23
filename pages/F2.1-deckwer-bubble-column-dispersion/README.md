@@ -4,88 +4,80 @@ From Deckwer, W.-D., Burckhart, R. and Zoll, G., *Mixing and mass transfer in ta
 bubble columns*, *Chemical Engineering Science* **29** 2177-2188 (1974),
 [doi:10.1016/0009-2509(74)80025-4](https://doi.org/10.1016/0009-2509(74)80025-4).
 
+**Deckwer, Burckhart and Zoll (1974) fitted the volumetric mass-transfer coefficient $k_La$ to
+oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column with low gas
+and high liquid flow, such a fit returns 0.831 <!-- claim: s3_fit_cy_F10BCII --> of the $k_La$ put into a coupled liquid and gas model
+when the gas composition is taken as constant, and 0.943 <!-- claim: s3_fit_e7_F10BCII --> when it is linear in height.** The paper
+itself concludes that neglecting the variation of the gas composition "is not justified" at such
+flows, changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
+page adds the error that each form leaves against the coupled model, which the paper does not solve.
+At three water runs in the 20 cm column the constant composition gives 0.931 <!-- claim: s3_fit_cy_F10BCI3p0 --> to 0.987 <!-- claim: s3_fit_cy_F9BCI -->, within the
+scatter of the paper's $k_La$ correlation for that column. All profiles are computed at the paper's
+operating points with its correlations; its measured profiles are not refitted.
+
 - **Structures:** `S7` (gas-liquid coupling), `S4` (1-D convection, dispersion and exchange)
 - **Runtime:** see `meta.yaml`.
 
-## What the page does
-
-The paper reads kLa from measured liquid oxygen profiles by fitting a liquid-only axial
-dispersion model with a prescribed gas composition, and defends that evaluation with
-three statements: S1, a dispersion coefficient off by "up to 100 per cent" leaves
-Stanton numbers that "do not differ more than 3 per cent"; S2, the plug-flow NTU evaluation is low by
-an amount that "does not exceed more than 20 per cent"; S3, a gas composition varying
-along the column raises kLa by "up to 20 per cent". The page tests each at the paper's
-own operating points (Figs. 9 and 10) against the scatter of the paper's own Table 1
-correlation, and solves with pymrm the coupled liquid-dispersion and gas plug-flow
-model that the paper named and set aside.
-
 ## Findings
 
-- **S1 holds at the measuring ports in 17 <!-- claim: s1_D1_count_within_3pct --> of
-  20 <!-- claim: s1_D1_case_total --> cases, not in all.** With D halved or doubled and St
-  refitted on the ports of Fig. 10, three cases lie outside the paper's bound: the Fig. 9
-  BC I water point with D doubled, 15.3 % <!-- claim: s1_D1_dev_out1 -->, and the Fig. 9
-  BC I Na2SO4 point with D doubled, 12.7 % <!-- claim: s1_D1_dev_out2 -->, whose profiles
-  are flat after the first tenth of the column, and the Fig. 10 BC I point at the lower
-  liquid flow with D halved, 5.3 % <!-- claim: s1_D1_dev_out3 -->. The count is fragile to the input
-  reads: the nearest case inside the bound reads 2.99 % <!-- claim: s1_D1_nearest_dev -->,
-  and 3.03 % <!-- claim: s1_D1_nearest_dev_epsp01 --> with every gas holdup raised by the step the page
-  prints,
-  which leaves 16 <!-- claim: s1_D1_count_within_3pct_epsp01 --> within. On an evenly spaced
-  design the largest change is 24.2 % <!-- claim: s1_D2_worst_dev -->: S1 depends on where
-  the ports are.
-- **S2 holds for Fig. 11 as drawn; it is not a general bound.** Fig. 11's NTU line lies at
-  0.840 <!-- claim: s2_fig11_ratio_min --> to 0.878 <!-- claim: s2_fig11_ratio_max --> of the
-  BC II line, inside "20 per cent". The dispersion model gives an NTU St of
-  0.812 <!-- claim: s2_ntu_ratio_VL2p5_min --> to 0.908 <!-- claim: s2_ntu_ratio_VL2p5_max -->
-  times the dispersion St at the BC II water flow of Fig. 10, but
-  0.464 <!-- claim: s2_ntu_ratio_VL0p8_min --> to 0.622 <!-- claim: s2_ntu_ratio_VL0p8_max -->
-  at the flow of Fig. 9, beyond "20 per cent" and Table 1's
-  14.6 % <!-- claim: t1_scatter_BCII_water --> scatter; the NTU St falls 20 per cent below the dispersion St at
-  1.46 <!-- claim: s2_VL_ratio0p8_uG0p6 --> to 2.38 <!-- claim: s2_VL_ratio0p8_uG1p5 --> m3/h.
-  At the printed BC II operating points the ratio is
-  0.611 <!-- claim: s2_ntu_ratio_printed_mol_min --> to
-  0.686 <!-- claim: s2_ntu_ratio_printed_mol_max --> for the molasses runs of Fig. 9 and
-  0.918 <!-- claim: s2_ntu_ratio_printed_H2O --> for the water run of Fig. 10. Matching each
-  read ratio of Fig. 11 needs 1.73 <!-- claim: s2_implied_VL_uG0p6 --> to
-  3.38 <!-- claim: s2_implied_VL_uG1p5 --> m3/h, rising with u_G while Fig. 11's ratio rises
-  too: no single liquid flow reproduces the line, and the paper does not print the flow of
-  its NTU runs. A stirred-tank evaluation gives
-  2.63 <!-- claim: s2_cstr_ratio_min --> times the dispersion St or more: "too high", as
-  p. 2180 says.
-- **S3 holds.** The gas mole fraction changes by 0.0150 <!-- claim: s3_dyt_F10BCII --> at the most affected point, inside the paper's "value of 0.04". Eq. 7 raises St
-  over constant y by at most 13.4 % <!-- claim: s3_eq7_gain_max --> at the four points,
-  inside "up to 20 per cent". Against the coupled model, constant y gives
-  0.831 <!-- claim: s3_fit_cy_F10BCII --> of the true St at the BC II water point of Fig. 10,
-  beyond the 14.6 % <!-- claim: t1_scatter_BCII_water --> scatter; eq. 7, used for Fig. 10,
-  gives 0.943 <!-- claim: s3_fit_e7_F10BCII -->, beyond it at
-  0 <!-- claim: s3_count_e7_beyond_scatter --> of 4 points. The constant-y margin is smallest
-  at 6 m3/h, 15.2 % <!-- claim: s3_BCII_cy_bias_VL6 -->, and
-  14.5 % <!-- claim: s3_BCII_cy_bias_VL6_csat0p95 --> with c*_sat lowered; the bias is beyond
-  the scatter at all 13 <!-- claim: s3_BCII_scan_cy_beyond_scatter --> scan points of V_L, and at
-  12 <!-- claim: s3_BCII_scan_cy_beyond_scatter_csat0p95 --> of them with c*_sat lowered, so "beyond
-  the scatter at every liquid flow" depends on the saturation value. With n_G0 at the top
-  pressure instead of the entry pressure the constant-y ratio is
-  0.775 <!-- claim: s3_sens_ptop_cy_F10BCII --> and eq. 7's gain
-  18.3 % <!-- claim: s3_sens_ptop_gain_max -->, still inside "up to 20 per cent".
+- **S1, the dispersion coefficient: with D wrong by a factor 2 at every point, St stays within 3 per
+  cent in 17 <!-- claim: s1_D1_count_within_3pct --> of 20 <!-- claim: s1_D1_case_total --> cases.**
+  This is a harder test than the paper's statement, which is about its own runs, where fitted and
+  measured D "may differ up to 100 per cent" while the Stanton numbers "do not differ more than 3
+  per cent". With St refitted on the ports of Fig. 10, three cases lie outside: the Fig. 9 BC I
+  water point with D doubled, 15.3 % <!-- claim: s1_D1_dev_out1 -->, and the Fig. 9 BC I Na2SO4
+  point with D doubled, 12.7 % <!-- claim: s1_D1_dev_out2 -->, whose liquid is close to saturation
+  over most of the column, and the Fig. 10 BC I point at the lower liquid flow with D halved,
+  5.3 % <!-- claim: s1_D1_dev_out3 -->. On an evenly spaced design the largest change is
+  24.2 % <!-- claim: s1_D2_worst_dev -->: S1 depends on where the ports are.
+- **S2, plug flow: the paper's "does not exceed more than 20 per cent" holds for Fig. 11 as drawn;
+  at a low liquid flow dispersion alone exceeds it.** Fig. 11's NTU line lies at
+  0.840 <!-- claim: s2_fig11_ratio_min --> to 0.878 <!-- claim: s2_fig11_ratio_max --> of the BC II
+  line. For a gas that stays free of oxygen (c* = 0), which isolates dispersion, the NTU St is
+  0.812 <!-- claim: s2_ntu_ratio_VL2p5_min --> to 0.908 <!-- claim: s2_ntu_ratio_VL2p5_max --> times
+  the dispersion St at 2.5 m3/h and 0.464 <!-- claim: s2_ntu_ratio_VL0p8_min --> to
+  0.622 <!-- claim: s2_ntu_ratio_VL0p8_max --> at 0.8 m3/h. In a real run the gas takes up oxygen. The
+  formula ln(c0/c(1)), which takes c* = 0, then gives 0.70 <!-- claim: s2_ntu_ratio_coupled_H2O -->
+  of the St of the water run of Fig. 10 (outlet of the coupled model), against
+  0.918 <!-- claim: s2_ntu_ratio_printed_H2O --> from dispersion alone: the larger part of that error
+  is the neglected oxygen in the gas, not plug flow. The paper does not print which equilibrium
+  concentration its NTU evaluation used.
+- **S3, the gas composition: the paper concludes that at high liquid and low gas flow "the neglect of
+  the variation of the gas composition is not justified"; the coupled model adds the error that each
+  form leaves.** The mole
+  fraction changes by 0.0150 <!-- claim: s3_dyt_F10BCII --> at the most affected of the four points,
+  inside the paper's "value of 0.04", and eq. 7 raises St over constant y by at most
+  13.4 % <!-- claim: s3_eq7_gain_max -->, inside "up to 20 per cent". At the lowest gas and highest
+  liquid flow of the paper's ranges (BC II water, 0.25 cm/s, 6 m3/h) the change is
+  0.029 <!-- claim: s3_dyt_corner --> and the gain 16.0 % <!-- claim: s3_eq7_gain_corner -->.
+  Against the coupled model, constant y gives 0.831 <!-- claim: s3_fit_cy_F10BCII --> of the true St
+  at the BC II water point of Fig. 10, beyond the 14.6 % <!-- claim: t1_scatter_BCII_water -->
+  scatter; eq. 7, used for Fig. 10, gives 0.943 <!-- claim: s3_fit_e7_F10BCII -->, within it. At
+  the three BC I water points constant y gives 0.931 <!-- claim: s3_fit_cy_F10BCI3p0 --> to
+  0.987 <!-- claim: s3_fit_cy_F9BCI -->, within the scatter. On evenly spaced points (`x = k/20`)
+  the constant-y bias is beyond the scatter at all 13 <!-- claim: s3_BCII_scan_cy_beyond_scatter -->
+  scanned liquid flows of 0.4 to 6 m3/h, and at
+  12 <!-- claim: s3_BCII_scan_cy_beyond_scatter_csat0p95 --> of them with c*_sat 5 % lower. With
+  n_G0 at the top pressure instead of the entry pressure eq. 7's gain is
+  18.3 % <!-- claim: s3_sens_ptop_gain_max -->, 21.9 % <!-- claim: s3_eq7_gain_corner_ptop --> at the
+  extreme flows, just above "up to 20 per cent".
 
-These are self-consistency tests of the evaluation, not measurements: the profiles of
-Figs. 9 and 10 are not digitised, and Table 1 is the paper's regression of its own fits.
+Table 1 is a regression of fitted values, and its BC II water row includes Chang's data from another
+column (p. 2185). Its scatter is a mean deviation of single runs; a smaller bias still moves the
+fitted values in one direction.
 
 ## Assumptions
 
-- The feed of every BC I absorption point is an assumed value (the page's Parameters
-  section): Fig. 10's two open-circle feed marks cannot be assigned to one curve by marker
-  shape. Reading the larger mark instead moves the largest St change of S1 at the ports of
-  Fig. 10 to 16.1 % <!-- claim: s1_D1_worst_dev_feed1p05 --> (15.3 % <!-- claim: s1_D1_worst_dev -->
-  as read) and on the evenly spaced design to 25.0 % <!-- claim: s1_D2_worst_dev_feed1p05 -->
-  (24.2 % <!-- claim: s1_D2_worst_dev -->), and leaves the counts inside the paper's bound at
-  17 <!-- claim: s1_D1_count_within_3pct_feed1p05 --> and
-  13 <!-- claim: s1_D2_count_within_3pct_feed1p05 -->.
-- The feed of the BC II water desorption point is read at the square mark on Fig. 10's
-  ordinate.
-- H is not printed: it is set from the oxygen saturation of water under air (Benson and
-  Krause 1984); the page measures the effect of changing that saturation value.
+- D is taken from eq. 1. With the line of Fig. 5 for BC I instead, St of S1 stays within 3 per cent
+  in 16 <!-- claim: s1_D1_count_within_3pct_Dfig5 --> cases and its largest change is
+  17.8 % <!-- claim: s1_D1_worst_dev_Dfig5 -->.
+- The feed of every BC I absorption point is an assumed value, 0.6 mg/l: the open-circle marks on
+  the ordinates of Figs. 9 and 10 cannot be assigned to one curve by marker shape. Over their range
+  the count of S1 is 16 <!-- claim: s1_D1_count_within_3pct_feed0p2 --> (0.2 mg/l) or
+  17 <!-- claim: s1_D1_count_within_3pct_feed1p4 --> (1.4 mg/l) and the largest change
+  14.7 % <!-- claim: s1_D1_worst_dev_feed0p2 --> to 16.7 % <!-- claim: s1_D1_worst_dev_feed1p4 -->.
+- The feed of the BC II water desorption point is the square mark on Fig. 10's ordinate.
+- H is not printed: it is set from Benson and Krause's (1984) oxygen saturation of water.
 
 ## Contents
 
@@ -93,9 +85,16 @@ Figs. 9 and 10 are not digitised, and Table 1 is the paper's regression of its o
 | --- | --- |
 | `index.py` | the page source (jupytext percent format), paired with `index.ipynb`. Edit this, not the notebook |
 | `index.ipynb` | the executed page |
-| `model.py` | the groups of eqs. 1, 4, 5, 8; `adm_profile` (the closed forms A6 to A20, misprints corrected, printed forms as options); `fit_stanton`; `CoupledColumn` (liquid dispersion and gas plug flow on pymrm operators, one Newton system); `coupled_bvp` (the same model by `solve_bvp`) |
+| `model.py` | the closed forms A6 to A20 (`adm_profile`, misprints corrected), `fit_stanton`, `CoupledColumn` (liquid dispersion and gas plug flow, one Newton system on pymrm operators) and `coupled_bvp` (the same by `solve_bvp`) |
 | `test_model.py` | fast offline checks of `model.py` |
 | `agreement.json` | every number the page states, with how CI checks it |
 | `meta.yaml` | page metadata, validated against `models.yaml` |
-| `data/deckwer-1974-*.csv` | printed numbers, Table 1, the operating points, holdup reads, port positions, feed marks and Fig. 11 reads, each with its provenance sidecar |
-| `data/check_values.csv` | values of the page's functions at one test condition from a second route, asserted before any claim |
+| `data/deckwer-1974-*.csv` | printed numbers and figure reads, each with its provenance sidecar |
+| `data/check_values.csv` | values of the page's functions at one test condition from a second route |
+
+## Corrections
+
+- 2026-12-23: gave 0.918 as the ratio of an NTU evaluation to the dispersion model "for the water run of Fig. 10", and derived from Fig. 11 the liquid flows of the paper's NTU runs. The 0.918 is the effect of dispersion alone; the formula used, which takes c* = 0, gives 0.70 <!-- claim: s2_ntu_ratio_coupled_H2O --> on the outlet of the coupled model. The paper does not print the equilibrium concentration it used, so the flows cannot be inferred.
+- 2026-12-23: said that the paper "defends" its evaluation with S1 to S3, and called the choices tested its "three simplifications". The paper itself concludes that the variation of the gas composition may not be neglected at high liquid and low gas flow, and plug flow and the stirred tank are the usual evaluations that it replaces.
+- 2026-12-23: said that the profiles of the Fig. 9 BC I water and Na2SO4 points "are flat after the first tenth of the column". They rise to a maximum and then fall towards the top; what is small is the distance to saturation.
+- 2026-12-23: the reuse advice gave `adm_profile` "the gas composition as a polynomial". It takes the coefficients of the equilibrium concentration, which includes the pressure (`cstar_coefficients`).

@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -182,6 +182,45 @@
       "rtol": 1e-05,
       "note": "the nearest case of the baseline, eps_G raised by 0.01"
     },
+    "s1_D1_count_within_3pct_feed0p2": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.037535960329882864,
+      "min_margin": 0.001,
+      "note": "count within 3 %, BC I feed 0.2 mg/l"
+    },
+    "s1_D1_worst_dev_feed0p2": {
+      "kind": "value",
+      "value": 0.14674138404622417,
+      "rtol": 1e-05,
+      "note": "largest |St ratio - 1|, BC I feed 0.2 mg/l"
+    },
+    "s1_D1_count_within_3pct_feed1p4": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.06207140848074888,
+      "min_margin": 0.001,
+      "note": "count within 3 %, BC I feed 1.4 mg/l"
+    },
+    "s1_D1_worst_dev_feed1p4": {
+      "kind": "value",
+      "value": 0.16682665704277877,
+      "rtol": 1e-05,
+      "note": "largest |St ratio - 1|, BC I feed 1.4 mg/l"
+    },
+    "s1_D1_count_within_3pct_Dfig5": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.06207140848074888,
+      "min_margin": 0.001,
+      "note": "count within 3 %, D of BC I from Fig. 5"
+    },
+    "s1_D1_worst_dev_Dfig5": {
+      "kind": "value",
+      "value": 0.17772041035310782,
+      "rtol": 1e-05,
+      "note": "largest |St ratio - 1|, D of BC I from Fig. 5"
+    },
     "s1_root_BCI_VL0p8_x2_count": {
       "kind": "exact",
       "value": 1
@@ -328,42 +367,6 @@
       "value": 2.6342228750197334,
       "rtol": 1e-09
     },
-    "s2_implied_VL_uG0p6": {
-      "kind": "value",
-      "value": 1.7295075391034127,
-      "rtol": 1e-06,
-      "unit": "m3/h"
-    },
-    "s2_implied_VL_uG0p7": {
-      "kind": "value",
-      "value": 1.9303577830830254,
-      "rtol": 1e-06,
-      "unit": "m3/h"
-    },
-    "s2_implied_VL_uG0p8": {
-      "kind": "value",
-      "value": 2.0992355943848233,
-      "rtol": 1e-06,
-      "unit": "m3/h"
-    },
-    "s2_implied_VL_uG1p0": {
-      "kind": "value",
-      "value": 2.4249437029722656,
-      "rtol": 1e-06,
-      "unit": "m3/h"
-    },
-    "s2_implied_VL_uG1p2": {
-      "kind": "value",
-      "value": 2.8135863481327688,
-      "rtol": 1e-06,
-      "unit": "m3/h"
-    },
-    "s2_implied_VL_uG1p5": {
-      "kind": "value",
-      "value": 3.384388621661503,
-      "rtol": 1e-06,
-      "unit": "m3/h"
-    },
     "s2_VL_ratio0p8_uG0p6": {
       "kind": "value",
       "value": 1.4621799773123183,
@@ -498,6 +501,12 @@
       "rtol": 1e-05,
       "note": "eq. 7 St over the coupled St"
     },
+    "s2_ntu_ratio_coupled_H2O": {
+      "kind": "value",
+      "value": 0.6981951454562478,
+      "rtol": 1e-05,
+      "note": "ln(c0/c(1)) over St with the coupled model's outlet, BC II water of Fig. 10"
+    },
     "s3_count_dyt_within_0p04": {
       "kind": "exact",
       "value": 4,
@@ -568,6 +577,24 @@
       "value": 0.18315208833491448,
       "rtol": 0.0001,
       "note": "largest eq. 7 gain over the four points, n_G0 at p_t"
+    },
+    "s3_eq7_gain_corner": {
+      "kind": "value",
+      "value": 0.1603902412157301,
+      "rtol": 0.0001,
+      "note": "eq. 7 gain, BC II water, uG 0.25 cm/s, V_L 6 m3/h, n_G0 at the entry pressure"
+    },
+    "s3_dyt_corner": {
+      "kind": "value",
+      "value": 0.02924134076220607,
+      "rtol": 1e-05,
+      "note": "Delta y_t, BC II water, uG 0.25 cm/s, V_L 6 m3/h"
+    },
+    "s3_eq7_gain_corner_ptop": {
+      "kind": "value",
+      "value": 0.21851211416074445,
+      "rtol": 0.0001,
+      "note": "eq. 7 gain, BC II water, uG 0.25 cm/s, V_L 6 m3/h, n_G0 at the top pressure"
     },
     "s3_sens_csat_max": {
       "kind": "value",
@@ -837,6 +864,29 @@
       "(1 - eps_G) dropped in Pe",
       "eq. 1 coefficient twice as large"
     ],
+    "s1_D1_count_within_3pct_feed0p2": [
+      "A4 inlet sign as printed (M1)",
+      "A13 b' with the printed sign (M3)",
+      "eq. 1 uG exponent 0.5 for 0.3",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe",
+      "eq. 1 coefficient twice as large"
+    ],
+    "s1_D1_count_within_3pct_feed1p4": [
+      "A4 inlet sign as printed (M1)",
+      "A13 b' with the printed sign (M3)",
+      "eq. 1 uG exponent 0.5 for 0.3",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe",
+      "eq. 1 coefficient twice as large"
+    ],
+    "s1_D1_count_within_3pct_Dfig5": [
+      "A4 inlet sign as printed (M1)",
+      "A13 b' with the printed sign (M3)",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe",
+      "eq. 1 coefficient twice as large"
+    ],
     "s1_root_BCI_VL0p8_x2_count": [
       "A4 inlet sign as printed (M1)"
     ],
@@ -931,53 +981,6 @@
       "A4 inlet sign as printed (M1)"
     ],
     "s2_cstr_ratio_min": [
-      "A4 inlet sign as printed (M1)",
-      "eq. 1 uG exponent 0.5 for 0.3",
-      "Table 1 BC I and BC II rows swapped",
-      "(1 - eps_G) dropped in Pe",
-      "two-point NTU with c(0+) for the feed",
-      "eq. 1 coefficient twice as large"
-    ],
-    "s2_implied_VL_uG0p6": [
-      "A4 inlet sign as printed (M1)",
-      "eq. 1 uG exponent 0.5 for 0.3",
-      "Table 1 BC I and BC II rows swapped",
-      "(1 - eps_G) dropped in Pe",
-      "two-point NTU with c(0+) for the feed",
-      "eq. 1 coefficient twice as large"
-    ],
-    "s2_implied_VL_uG0p7": [
-      "A4 inlet sign as printed (M1)",
-      "eq. 1 uG exponent 0.5 for 0.3",
-      "Table 1 BC I and BC II rows swapped",
-      "(1 - eps_G) dropped in Pe",
-      "two-point NTU with c(0+) for the feed",
-      "eq. 1 coefficient twice as large"
-    ],
-    "s2_implied_VL_uG0p8": [
-      "A4 inlet sign as printed (M1)",
-      "eq. 1 uG exponent 0.5 for 0.3",
-      "Table 1 BC I and BC II rows swapped",
-      "(1 - eps_G) dropped in Pe",
-      "two-point NTU with c(0+) for the feed",
-      "eq. 1 coefficient twice as large"
-    ],
-    "s2_implied_VL_uG1p0": [
-      "A4 inlet sign as printed (M1)",
-      "Table 1 BC I and BC II rows swapped",
-      "(1 - eps_G) dropped in Pe",
-      "two-point NTU with c(0+) for the feed",
-      "eq. 1 coefficient twice as large"
-    ],
-    "s2_implied_VL_uG1p2": [
-      "A4 inlet sign as printed (M1)",
-      "eq. 1 uG exponent 0.5 for 0.3",
-      "Table 1 BC I and BC II rows swapped",
-      "(1 - eps_G) dropped in Pe",
-      "two-point NTU with c(0+) for the feed",
-      "eq. 1 coefficient twice as large"
-    ],
-    "s2_implied_VL_uG1p5": [
       "A4 inlet sign as printed (M1)",
       "eq. 1 uG exponent 0.5 for 0.3",
       "Table 1 BC I and BC II rows swapped",
@@ -1270,6 +1273,16 @@
       "c*_sat 5 % low",
       "eq. 1 coefficient twice as large"
     ],
+    "s2_ntu_ratio_coupled_H2O": [
+      "A13 b' with the printed sign (M3)",
+      "Lambda with mg for g in M_O2",
+      "R in J/(kmol K) for cm3 atm/(mol K)",
+      "eq. 1 uG exponent 0.5 for 0.3",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe",
+      "c*_sat 5 % low",
+      "eq. 1 coefficient twice as large"
+    ],
     "s3_count_dyt_within_0p04": [
       "R in J/(kmol K) for cm3 atm/(mol K)"
     ],
@@ -1296,6 +1309,19 @@
       "Lambda with mg for g in M_O2"
     ],
     "s3_sens_ptop_gain_max": [
+      "A19 B3 prefactor as printed (M2)",
+      "naive gas balance for Delta y_t (M4)",
+      "Lambda with mg for g in M_O2"
+    ],
+    "s3_eq7_gain_corner": [
+      "A19 B3 prefactor as printed (M2)",
+      "naive gas balance for Delta y_t (M4)",
+      "Lambda with mg for g in M_O2"
+    ],
+    "s3_dyt_corner": [
+      "Lambda with mg for g in M_O2"
+    ],
+    "s3_eq7_gain_corner_ptop": [
       "A19 B3 prefactor as printed (M2)",
       "naive gas balance for Delta y_t (M4)",
       "Lambda with mg for g in M_O2"
@@ -1341,6 +1367,25 @@
       "Table 1 BC I and BC II rows swapped",
       "(1 - eps_G) dropped in Pe",
       "eq. 1 coefficient twice as large"
+    ],
+    "s1_D1_worst_dev_feed0p2": [
+      "A13 b' with the printed sign (M3)",
+      "eq. 1 uG exponent 0.5 for 0.3",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe",
+      "eq. 1 coefficient twice as large"
+    ],
+    "s1_D1_worst_dev_feed1p4": [
+      "A13 b' with the printed sign (M3)",
+      "eq. 1 uG exponent 0.5 for 0.3",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe",
+      "eq. 1 coefficient twice as large"
+    ],
+    "s1_D1_worst_dev_Dfig5": [
+      "A13 b' with the printed sign (M3)",
+      "Table 1 BC I and BC II rows swapped",
+      "(1 - eps_G) dropped in Pe"
     ],
     "s3_BCII_cy_bias_scatter_crossings": [
       "c*_sat 5 % low"
