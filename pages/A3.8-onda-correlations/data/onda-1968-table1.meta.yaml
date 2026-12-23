@@ -87,16 +87,14 @@ redistribution_basis: >
   is reproduced here or on the page.
 
 caveat: >
-  TIER 3 in origin - these six rows reduce the authors' own measurements - but
-  they are NOT an out-of-sample test of Eq. (2), and the page says so in every
-  place the comparison is made. Page 57 states that these very runs were
-  replotted against Eq. (2) in Fig. 2: "Applying Eq. (1) to k_L a data obtained
-  in this work and reported in the literature for organic solvents, the same
-  plottings are shown in Fig. 2 in which the agreement of the observed values
-  and Eq. (2) is also satisfactory." So Eq. (2) has seen this data. What the
-  page tests against it is the one thing a fit cannot absorb: the exponent
-  window, which is fixed by the exponent SET of Eqs. (1) and (2) and cannot be
-  moved by either prefactor.
+  TIER 3 in origin: these six rows reduce the authors' own measurements. Page 57
+  draws Eq. (2) through the water data of Fig. 1 and then compares these runs with
+  it in Fig. 2: "Applying Eq. (1) to k_L a data obtained in this work and reported
+  in the literature for organic solvents, the same plottings are shown in Fig. 2
+  in which the agreement of the observed values and Eq. (2) is also satisfactory."
+  It does not say that they were used in the fit. The page compares the exponent
+  window with them, which is fixed by the exponents of Eqs. (1) and (2): refitting
+  either prefactor does not move it, refitting the exponents would.
 
   Six rows, no replicates, no error estimate on either alpha or n, and no stated
   L range. Two of the six rows lie outside the window; with six points and no

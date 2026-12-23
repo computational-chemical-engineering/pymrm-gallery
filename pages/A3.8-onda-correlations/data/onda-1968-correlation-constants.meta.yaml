@@ -38,9 +38,9 @@ identification:
     that belongs to Onda et al. and none of it is used here. Page 62 likewise
     begins the FOLLOWING article, "GAS ABSORPTION WITH CHEMICAL REACTION IN
     PACKED COLUMNS" by Onda, Sada and Takeuchi. That companion article is used
-    for exactly one purpose, stated under `validation` below: it reprints all
-    three correlations verbatim, giving a second independent printing against
-    which the transcription is checked.
+    for exactly one purpose, stated under `validation` below: it reprints the
+    three correlations with 5.23 only, a second printing of thirteen of the
+    fourteen constants.
 
 acquisition:
   method: equations
@@ -73,7 +73,8 @@ validation:
     character for character on all thirteen constants: 1.45, 0.75, 0.1, -0.05,
     0.2 / 5.23, 0.7, 1/3, -2.0 / 0.0051, 2/3, -1/2, 0.4. That is a genuine
     transcription check - two separate typesettings of the same equations - and
-    it is the reason no constant on this page rests on a single reading.
+    only the lower-branch 2.00 is not in it. This article prints 2.00 on page
+    58, in Fig. 3 and on page 60.
   internal_identity: >
     Eq. (4) is Eq. (3) rearranged by the authors for spheres. Recomputing it
     from the four constants of Eq. (3) recorded here gives a prefactor of
@@ -108,17 +109,18 @@ redistribution_basis: >
   is reproduced here or on the page.
 
 caveat: >
-  TIER 6 - these are the authors' fitted constants, not measurements. Eqs. (2)
-  and (3) were fitted to the k_L a and k_G a data plotted in Figs. 1, 2 and 3,
-  which include the authors' own runs of Table 1. Eq. (1) is carried over from
-  ref. 18 (Onda, Takeuchi & Koyama 1967) and is not refitted here. Nothing on
-  this page treats agreement between these constants and Table 1 as
-  out-of-sample.
+  TIER 6 - these are the authors' fitted constants, not measurements. The paper
+  draws Eq. (2) through the water data of Fig. 1 and Eq. (3) through the
+  absorption data of the higher group in Fig. 3. It then compares Eq. (2) with
+  organic-solvent data, the runs of Table 1 included (Fig. 2, page 57); it does
+  not say that those runs were used in the fit. Eq. (1) is carried over from
+  ref. 18 (Onda, Takeuchi & Koyama 1967) and is not refitted here.
 
   Eq. (3) is BRANCHED: the prefactor 5.23 applies to the upper group of Fig. 3
   and 2.00 to "Raschig rings and Berl saddles smaller than 15 mm" (page 58),
   which the Conclusion on page 61 restates as "Raschig rings smaller than 15 mm
   and Berl saddles smaller than 1/2 in". Page 60 adds that for 1/2-in spheres in
-  VAPORIZATION "the constant of Eq.(3) might be changed into 2.00" as well. Both
-  branches are exercised on the page; the branch criterion is stated, not
-  guessed.
+  VAPORIZATION "the constant of Eq.(3) might be changed into 2.00" as well. The
+  two limits for saddles differ; the lower group of Fig. 3 holds Raschig rings of
+  3/8 in, 10 mm, 1/2 in and 15 mm and Berl saddles of 1/2 in, and its 1/2-in
+  spheres lie in the upper group. Both branches are exercised on the page.

@@ -20,7 +20,7 @@ from pymrm import (ConvFluxTVD, compute_boundary_values, construct_coefficient_m
                    construct_convflux_upwind, construct_div, generate_grid,
                    interp_cntr_to_stagg_tvd, newton, vanleer)
 
-PRINTED = {}   # the fourteen printed constants, filled by set_printed_constants
+PRINTED = {}   # the thirteen printed constants, filled by set_printed_constants
 
 _NAMES = ("C_aw", "e_sigma", "e_Re_L", "e_Fr_L", "e_We_L", "C_kL", "e_Re_Lw", "e_Sc_L",
           "e_atDp_L", "C_kG", "e_Re_G", "e_Sc_G", "e_atDp_G")
