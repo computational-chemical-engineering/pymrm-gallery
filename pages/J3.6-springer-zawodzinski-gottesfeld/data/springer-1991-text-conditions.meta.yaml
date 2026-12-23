@@ -1,0 +1,41 @@
+dataset_id: springer-1991-text-conditions
+title: "The second operating case and the low-current condition of Fig. 6 as stated in the text of Springer, Zawodzinski and Gottesfeld (1991)"
+status: complete
+
+source:
+  authors: ["Springer, T. E.", "Zawodzinski, T. A.", "Gottesfeld, S."]
+  year: 1991
+  title: "Polymer electrolyte fuel cell model"
+  container: "Journal of the Electrochemical Society 138, 2334-2342"
+  doi: "10.1149/1.2085971"
+  access: >
+    Scanned journal PDF held outside the repository, lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "text of p. 2338 (second operating case, and the rule for the stoichiometries), text of p. 2339 on Fig. 6 and the label of Fig. 6"
+  resolution: "journal pages 2338 and 2339 rendered at 300 ppi; every entry read from the page image"
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: >
+    None beyond the printed precision; entries are kept as printed strings (read with
+    dtype=str). The paper calls beta = 2.3 "about 2.3".
+
+conditions: >
+  The second case refers "to the previous base case" (Table I) with the humidifier
+  temperatures and the cathode stoichiometry changed; the current density, the anode
+  stoichiometry, the pressures, the cell temperature and the thicknesses are those of Table I.
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: meaning, unit: "-", description: "what the entry is, with its unit"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.
