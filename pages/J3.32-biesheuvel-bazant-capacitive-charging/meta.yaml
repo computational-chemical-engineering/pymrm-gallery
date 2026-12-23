@@ -1,0 +1,64 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.32
+slug: biesheuvel-bazant-capacitive-charging
+title: "Biesheuvel and Bazant (2010): when a charging porous electrode runs short of salt"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S4, S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Biesheuvel, P. M.", "Bazant, M. Z."]
+  year: 2010
+  title: "Nonlinear dynamics of capacitive charging and desalination by porous electrodes"
+  container: "Physical Review E 81, 031502"
+  doi: "10.1103/PhysRevE.81.031502"
+  note: >
+    Read in the repository copy (author manuscript, own page numbers): Eqs. 1-11 (pp. 6-8), 12-15 (pp. 8, 9),
+    16-18 (p. 10), 19, 20 (p. 11), 21 (p. 12), parameters (p. 13), Figs. 3 and 4 (p. 14), A10-A14 (pp. 19, 20). The
+    numerical limit of the constant-salt line and the wall-conduction terms are the page's own. No PDF and no
+    page image is stored in the repository.
+
+also_read:
+  - authors: ["Bazant, M. Z.", "Thornton, K.", "Ajdari, A."]
+    year: 2004
+    container: "Physical Review E 70, 021506"
+    note: "Read in the arXiv version cond-mat/0401118v1: Eq. 8 (PDF p. 6), Eq. 127 (p. 20), Eqs. 130 and 131 (p. 21). Its length L is that of a flat cell."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 130
+datasets:
+  - biesheuvel2010-fig3-profiles.csv
+  - biesheuvel2010-fig4a-solid.csv
+  - biesheuvel2010-fig4b.csv
+  - check_values.csv
+  - check_values_wall.csv
+
+validation:
+  - "every row of the two check tables (spectral elements with Radau steps; finite volumes with BDF; neither uses the page's code) agrees within its rtol before the first result"
+  - "at low voltage the full model gives the Fourier series of Eq. 18, at second order"
+  - "second order in grid and time step together, and the extrapolated values against the spectral route"
+  - "without salt storage the full model gives the constant-salt line; after long times the closed forms of charge and salt"
+  - "charge and salt balances close to round-off (identities)"
+  - "each claim that is not an identity has a break row that moves it"
+
+adds: >
+  The gradient and divergence operators with the interface values as external unknowns, newton for each implicit stage,
+  compute_boundary_values, checks.check_jacobian and checks.find_roots. The time stepping, the double-layer model and
+  the wall terms are written on the page.
+
+agreement: >
+  With one fitted time per curve the model redraws the DIGITISED model curves of Fig. 3b; Fig. 3a and the salt
+  transport rate of Fig. 4b follow without a fit. The values are printed on the page and checked by CI.
+
+caveats: >
+  A model study without measurements. The paper's own case lies outside the assumptions of its model. The rule holds for a
+  voltage step, the charge, and the pore ratios and Biot numbers that were run; ion crowding is not included. The wall
+  terms assume continuous walls along the pore. The ion currents of Figs. 4a and 4b are stored but not scored.
