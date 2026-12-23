@@ -8901,11 +8901,12 @@ models:
     title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
     description: >
       Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
-      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
-      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
-      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
-      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
-      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
+      as three coupled temperature fields under one uniform cell voltage. With an ohmic law read from the paper's
+      cross-flow maps, the rebuilt cell gives at 300 mA/cm2 the voltage order of the paper's table (counter-, cross-,
+      co-flow) and the most even current in co-flow for all 14 tested combinations of the inputs that the paper does
+      not print; the co- and counter-flow rows agree within the page's windows for only 4 of them. Freezing the
+      temperature dependence of the three resistances (their Arrhenius factors) at 900 to 1000 degC removes the
+      counter-flow lead of 23.6 mV; at 1061 degC, the highest solid temperature in the table, 3.0 mV of it is left.
     section: J
     status: published
     page: pages/J3.8-achenbach-planar-sofc/
@@ -8922,7 +8923,7 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
     data: {tier: 6, method: digitised, status: complete}
     note: >
-      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
+      Read in full from the page images (300 ppi). Channel heat transfer coefficients, channel heights, effective in-plane conductivity
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
     related: [J3.1, J3.6, D3.1, D3.8, C2.1]

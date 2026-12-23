@@ -22,7 +22,7 @@ SCAN = [("base", {})] + [
     (f"a_f {v:g}", dict(a_f=v)) for v in (300.0, 1200.0)] + [
     (f"a_a {v:g}", dict(a_a=v)) for v in (100.0, 400.0)] + [
     (f"a_a {a:g}, ld {v:g}", dict(a_a=a, ld=v)) for v in (0.004, 0.0125) for a in (100.0, 400.0)]
-FREEZE_AT = (900.0, 941.0, 964.0, 983.0, 1000.0)        # degC, CHOSEN
+FREEZE_AT = (900.0, 941.0, 964.0, 983.0, 1000.0, 1061.0)  # degC, CHOSEN; the last is the highest of Table 2
 RESET = [(f"aa{v:g}", dict(a_a=v)) for v in (100.0, 146.0, 251.0, 400.0)] + [
     ("fr0p4", dict(f_r=0.4)), ("fr1", dict(f_r=1.0))]
 
@@ -56,10 +56,14 @@ def tables(ctx, cfg=M.BASE, extent=None, I=30.0, dU=0.0):
     fuel = t1["inlet", "n_fuel"] * (4 * x + cfg.x_in[0] + cfg.x_in[3])           # H2 equivalents, mol/h
     air, out = t1["inlet", "n_air"], t1["outlet", "n_air"]
     faraday, burnt = air - I / (4 * M.F) * 3600, air - fuel / 2
+    # oxygen atoms carried by the printed fuel stream, outlet minus inlet, as O2, mol/h
+    atoms = [t1[c, "n_fuel"] * (t1[c, "H2O"] + t1[c, "CO"] + 2 * t1[c, "CO2"]) / 100 for c in ("inlet", "outlet")]
+    uptake, o2 = (atoms[1] - atoms[0]) / 2, I / (4 * M.F) * 3600
     d = {"extent": extent, "comp": comp, "fuel": fuel, "air_faraday": faraday, "air_burnt": burnt,
          "utilisation": I / (2 * M.F) * 3600 / fuel,
          "c1_max_dev": max(abs(comp[k] - t1["inlet", k]) for k in comp),
          "c2_faraday_gap": abs(faraday - out), "c2_oxidation_gap": abs(burnt - out),
+         "fuel_uptake": uptake, "o2_faraday": o2, "c2_fuel_gap": abs(uptake - o2),
          "c4_Rc": 1e4 * float(M.R_cathode(cfg, 1273.15, 0.21)), "closure": {}}
     for f in M.FLOWS:
         mid, lo, hi = M.closure_range(th, cfg, f, ctx.t2[f, "U"] + dU)
@@ -120,6 +124,11 @@ def gradient_order(g):
     return " > ".join(rank), min(g[a] / g[b] - 1 for a, b in zip(rank[:-1], rank[1:]))
 
 
+def lead(U):
+    """Lead of counter-flow over the better of the two others, mV, from the three voltages."""
+    return 1e3 * (U["counter"] - max(U["co"], U["cross"]))
+
+
 def route_gap(ctx, r):
     """Largest differences of the cells ``r`` from the collocation rows: mV, degC and, in co-flow, mA/cm2."""
     gap = lambda f, k: abs(r[f][k] - ctx.ref[f"{f}_{k}"])
@@ -130,7 +139,7 @@ def route_gap(ctx, r):
 def cells(ctx, cfg=M.BASE, fine=2):
     """Claims C7 (cell), C8 to C10, C12 and C14, and the numbers of the three cells."""
     r = {f: ctx.run.limit(cfg, f, fine) for f in M.FLOWS}
-    out = {"cells": r, "dev": {f: deviations(ctx, cfg, f, fine) for f in M.FLOWS}}
+    out = {"cells": r, "dev": {f: deviations(ctx, cfg, f, fine) for f in M.FLOWS}, "v_lead": lead({f: r[f]["U"] for f in M.FLOWS})}
     for f in M.FLOWS:
         out.update({f"v_{f}_{k}": r[f][k] for k in ("U", *TEMPS, "grad", "dj")})
         out[f"c12_{f}"] = isotherm_rms(ctx, cfg, f, fine)
@@ -179,13 +188,15 @@ def frozen(ctx, which="all", T_C=1000.0):
 def freeze_range(ctx, which="all", partial="ohmic", temps=FREEZE_AT):
     """All resistances frozen at each temperature of ``temps``, and only the ohmic one at 1000 degC.
 
-    ``fz_lead`` is the largest lead of counter-flow over the better of the two others, mV.
+    ``fz_lead`` is the largest lead of counter-flow over ``temps``, ``fz_lead_1000`` that up to 1000 degC
+    and ``fz_lead_ohmic`` the one with only the ohmic resistance frozen.
     """
     rows = {T: frozen(ctx, which, T) for T in temps}
-    U = [r["frozen"] for r in rows.values()]
+    leads = {T: lead(r["frozen"]) for T, r in rows.items()}
     part = frozen(ctx, partial)
     return {"freeze": rows, "freeze_ohmic": part["frozen"], "fz_ohmic": part["c15_spread"],
-            "fz_lead": 1e3 * max(u["counter"] - max(u["co"], u["cross"]) for u in U),
+            "fz_lead": max(leads.values()), "fz_lead_1000": max(v for T, v in leads.items() if T <= 1000),
+            "fz_lead_ohmic": lead(part["frozen"]),
             **{f"fz_{T:.0f}": rows[T]["c15_spread"] for T in (900.0, 941.0)}}
 
 
@@ -222,6 +233,12 @@ def scan(ctx, extra=(), fine=1):
         out.update({f"s_{f}_U_min": min(u), f"s_{f}_U_max": max(u), f"s_{f}_T_worst": max(t),
                     f"s_{f}_dj_min": min(j), f"s_{f}_dj_max": max(j)})
     return out
+
+
+def printed_conductivity(ctx, lam=2.0, pitch=6.3e-3):
+    """Cross-flow cell with a conductivity (p. 341, W/(m K)) times the cell pitch (Fig. 4, m) as conduction number."""
+    cfg = replace(M.BASE, ld=lam * pitch)
+    return {"lam_ld": cfg.ld, "lam_Tsmin": ctx.run.limit(cfg, "cross")["Tsmin"], "lam_iso": isotherm_rms(ctx, cfg, "cross", 1)}
 
 
 def reset_scan(ctx, reset=True, T_min=823.0):

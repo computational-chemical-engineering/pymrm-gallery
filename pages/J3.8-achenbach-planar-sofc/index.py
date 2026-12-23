@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
-# description: "Achenbach's adiabatic planar solid oxide fuel cell with methane reforming, rebuilt as three coupled temperature fields under one voltage. The ohmic resistance, which the paper does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; the cell is then run in co- and counter-flow and set against the paper's table and isotherms."
+# description: "Achenbach's adiabatic planar solid oxide fuel cell with methane reforming, rebuilt as three coupled temperature fields under one voltage. With an ohmic law read from the paper's cross-flow maps, the rebuilt cell gives at 300 mA/cm² the voltage order of the paper's table and the most even current in co-flow for all 14 tested combinations of the inputs that the paper does not print; the co- and counter-flow rows agree within the page's windows for only 4 of them."
 # categories: [sec:J, struct:S6, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -26,12 +26,15 @@
 #
 # **Catalog ID:** `J3.8` · **Structures:** `S6`, `S7`, `S10` · **Tier:** T1
 #
-# Achenbach simulates a planar solid oxide fuel cell that reforms methane inside its fuel channel, and
-# compares three arrangements of the fuel and air streams. The paper prints its rate laws and a table of
-# results, but not the ohmic resistance, the heat transfer coefficients or the in-plane conduction. This page
-# asks whether the table follows from the printed equations. It reads the missing ohmic resistance off the
-# paper's own cross-flow maps, sets one conduction number on the cross-flow row, and then computes the other
-# two rows.
+# Achenbach simulates a planar solid oxide fuel cell that reforms methane inside its fuel channel, and compares
+# three arrangements of the fuel and air streams at 300 mA/cm². The paper prints its rate laws and a table of
+# results, but no ohmic resistance, no heat transfer coefficients of the channels and no effective in-plane
+# conductivity, so the table cannot be recomputed from the paper alone. **With an ohmic law read from the
+# paper's cross-flow maps, the rebuilt cell gives the voltage order of the table (counter-, cross-, co-flow) and
+# the most even current in co-flow for all 14 tested combinations of the missing inputs.** The co- and
+# counter-flow rows agree within 5 mV, 5 °C and 10 % of the current spread for only 4 <!-- claim: s_inside -->
+# of them. With the page's base inputs the printed largest temperature gradients of co- and counter-flow are not
+# met.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -100,7 +103,7 @@ def say(text, **v):
 # local resistance falls steeply with temperature, so the temperature field decides where the current flows, and
 # the current decides the temperature field. One voltage holds over the whole cell.
 #
-# The direction of the air relative to the fuel therefore matters. The paper finds the highest voltage for
+# The direction of the air relative to the fuel therefore matters. At 300 mA/cm² the paper finds the highest voltage for
 # counter-flow, the most even current for co-flow and the steepest temperature gradient for cross-flow
 # (discussion on p. 340 and Table 2 on p. 342).
 
@@ -156,8 +159,9 @@ def say(text, **v):
 # **Printed:** the constants of Eqs. 9 to 12; a cell of 130 mm × 130 mm with 100 mm × 100 mm active area and a
 # 15 mm frame (p. 337); inlets at 900 °C and 1 bar; 300 mA/cm²; and the streams of Table 1 (p. 340).
 #
-# **Not printed:** any value or law of the ohmic resistance; the heat transfer coefficients; the channel heights; the
-# effective conductivity in the plane; the area to which the reforming rate refers; the grid; the source of the
+# **Not printed:** any value or law of the ohmic resistance; the heat transfer coefficients of the channels; the channel
+# heights; the effective conductivity in the plane (Eq. 21 has one for each coordinate, without values; p. 341 prints a
+# conductivity of 2 W/(m K) for the ceramic design, see R6); the area to which the reforming rate refers; the grid; the source of the
 # thermodynamic data; the temperature (solid or gas) at which the rate laws are evaluated. The paper sends the
 # reader to a report for details (Rechenauer and Achenbach 1993, its reference 15), which was not consulted.
 #
@@ -253,7 +257,7 @@ CTX = S.Context(TH, M.Maps(MAPS), T1, T2, M.Runner(TH), dict(zip(_tab.name, _tab
 
 # %%
 STUDIES = (("tables", S.tables), ("law", S.law), ("area", S.area), ("cells", S.cells), ("map gradient", S.map_gradient),
-           ("energy", S.energy), ("frozen", S.frozen), ("freezing range", S.freeze_range), ("mean temperature", S.mean_temperature), ("scan", S.scan),
+           ("energy", S.energy), ("frozen", S.frozen), ("freezing range", S.freeze_range), ("mean temperature", S.mean_temperature), ("scan", S.scan), ("printed conductivity", S.printed_conductivity),
            ("reset scan", S.reset_scan),
            ("constant law", S.other_law), ("f_r = 1", S.near_tie), ("1-D route", S.one_d), ("orders", S.framed_orders),
            ("Jacobian", S.jacobian), ("flips", S.flips))
@@ -290,24 +294,25 @@ _tw = max(abs(B[f"c9_{f}_{k}"]) for f in S.COMPARED for k in S.TEMPS)
 _uw = max(abs(B["c8_co"]), abs(B["c8_counter"]))
 _jw = max(abs(B["c10_co"]), abs(B["c10_counter"]))
 assert B["s_counter_grad_min"] < T2["counter", "grad"] < B["s_counter_grad_max"] and T2["co", "grad"] > B["c11_cell"]
-assert B["fz_lead"] < 0 and B["fz_ohmic"] > 0.5 * 1e3 * B["gain"]
+assert B["fz_lead_1000"] < 0 < B["fz_lead"] < 0.2 * B["v_lead"] and B["fz_lead_ohmic"] > 0.5 * B["v_lead"]
+assert max(S.FREEZE_AT) == max(T2[f, "Tsmax"] for f in M.FLOWS) == 1061
 say("**The paper never prints the ohmic resistance of its cell. Under Eqs. 9 to 17 and the chosen map-reading assumptions, a two-parameter "
     "Arrhenius curve fits the resistance estimates from its cross-flow maps: <<R:.3f>> Ω cm² at 1000 °C with <<E:.1f>> kJ/mol "
     "(rms residual <<rms:.4f>> Ω cm²). With that law, the printed kinetics, a reforming area factor fitted to the methane map and one conduction "
     "number set on the cross-flow row, the page computes co- and counter-flow without directly fitting either row. At the base inputs they agree "
     "with Table 2 within <<u:.1f>> mV, <<t:.1f>> °C (solid extremes and air outlet) and <<j:.1f>> % (current spread). Over the <<n>> combinations "
-    "of the unprinted inputs all windows hold together in <<k>>. In all <<n>> the voltage order is counter-, cross-, co-flow and co-flow has "
-    "the most even current.**",
+    "of the unprinted inputs all windows of these two rows hold together in <<k>>. At 300 mA/cm² the voltage order is counter-, cross-, co-flow in all <<n>>, and co-flow has "
+    "the most even current.** In the paper's Fig. 7 (p. 344), where the air flow changes with the load, co-flow lies above cross-flow at the highest loads; the page does not treat that range.",
     R=B["c5_Ro"], E=B["c5_Eo"], rms=B["c5_rms"], u=_uw, t=_tw, j=_jw, n=len(B["scan"]), k=B["s_inside"])
 say("The ohmic law, the conduction number and the area factor were set on the cross-flow case; the other inputs were chosen with all of Table 2 in view. "
     "A constant resistance is closer on co-flow voltage, current spread and isotherms (<<ku:+.1f>> mV, <<kj:+.1f>> %, <<ki:.1f>> °C rms) and misses the counter-flow voltage by <<kc:.1f>> mV. "
-    "In the rebuilt cell counter-flow loses its lead in all five tests that freeze the temperature dependence of the resistances (their Arrhenius factors), "
-    "and keeps most of it when only the ohmic resistance is frozen. "
+    "In the rebuilt cell counter-flow leads by <<l0:.1f>> mV. With the temperature dependence of all three resistances (their Arrhenius factors) frozen at 900 to 1000 °C it has no lead; "
+    "frozen at 1061 °C, the highest solid temperature in Table 2, it leads by <<l1:.1f>> mV. With only the ohmic resistance frozen it keeps most of its lead. "
     "Two printed gradients are not met. The counter-flow value (<<h:.2f>> °C/mm in the table and <<hc:.1f>> for the cell's maximum pointwise magnitude) "
     "lies between the scan extrema of <<h1:.1f>> and <<h2:.1f>>. The co-flow value (<<g:.2f>> in the table, <<gc:.1f>> for the cell and <<gm:.1f>> on the sampled map) "
     "lies outside the scan's <<g1:.1f>> to <<g2:.1f>>.",
     ku=B["k_co_U"], kj=B["k_co_dj"], ki=B["k_iso_co"], kc=abs(B["k_counter_U"]), h1=B["s_counter_grad_min"], h2=B["s_counter_grad_max"],
-    g1=B["s_co_grad_min"], g2=B["c11_cell"],
+    g1=B["s_co_grad_min"], g2=B["c11_cell"], l0=B["v_lead"], l1=B["fz_lead"],
     g=T2["co", "grad"], gc=B["v_co_grad"], gm=B["c11_map"], h=T2["counter", "grad"], hc=B["v_counter_grad"])
 
 # %% [markdown]
@@ -321,7 +326,8 @@ say("- **Inlet gas.** The text gives a mixture of H₂O/CH₄ = 2.5 with 30 % pr
     "shift equilibrium at 900 °C all five printed fractions follow to <<d:.4f>> % (percentage points), inside half a unit of the last digit.\n"
     "- **Air outlet.** A current of 30 A takes <<a:.3f>> mol/h of air to the outlet by Faraday's law; Table 1 prints <<p:.2f>>. "
     "Complete oxidation of the fuel would give <<b:.3f>>. The printed outlet matches complete oxidation, not the "
-    "stated 85 % utilisation. The page does not know why.\n"
+    "stated 85 % utilisation. The page does not know why. The fuel outlet of the same table has taken up <<up:.3f>> mol/h of oxygen (from its flow and composition), "
+    "against <<fa:.3f>> by Faraday's law: the fuel side of the table agrees with the current, the air side does not.\n"
     "- **Energy.** Air outlet temperatures that close the adiabatic balance at the tested rounding corners of voltage and inlet flows and the endpoints of the fuel-outlet range:\n\n"
     "| arrangement | closing air outlet, °C | printed | ranges |\n|---|---|---|---|\n"
     + "\n".join(f"| {f}-flow | {_cl[f][1]:.1f} to {_cl[f][2]:.1f} | {T2[f, 'Taout']:.0f} | "
@@ -329,7 +335,7 @@ say("- **Inlet gas.** The text gives a mixture of H₂O/CH₄ = 2.5 with 30 % pr
     + "\n\nThe printed co- and counter-flow air outlets fall within the closure ranges for the assumed fuel-outlet temperatures. "
     "For the printed cross-flow inlets, voltage and fuel-outlet temperature, the balance with Faraday oxygen consumption and the calculated "
     "fuel-outlet composition needs an air outlet near <<c:.1f>> °C.",
-    w=T1["inlet", "H2O"] / T1["inlet", "CH4"], x=100 * B["extent"], d=B["c1_max_dev"], a=B["air_faraday"], p=T1["outlet", "n_air"], b=B["air_burnt"], c=B["c3_cross_closing"])
+    w=T1["inlet", "H2O"] / T1["inlet", "CH4"], x=100 * B["extent"], d=B["c1_max_dev"], a=B["air_faraday"], p=T1["outlet", "n_air"], b=B["air_burnt"], c=B["c3_cross_closing"], up=B["fuel_uptake"], fa=B["o2_faraday"])
 say("The cathode law with $p^0$ = 1 bar gives <<r:.4f>> Ω cm² at 1000 °C and 0.21 bar oxygen; the paper prints 0.1 (p. 335). "
     "Power and efficiency in Table 2 are proportional to the voltage at a fixed current, so they add no test.", r=B["c4_Rc"])
 
@@ -367,14 +373,15 @@ say("A two-parameter Arrhenius curve fits <<n>> resistance estimates on six line
     "The best constant leaves an rms of <<rc:.4f>> Ω cm². The cells use the rounded values 0.243 and 44.5. Below <<a:.0f>> °C the law is extrapolated; the coldest solid of the "
     "co-flow cell is at <<cold:.0f>> °C.\n\n"
     "This fit uses the digitised points, Eqs. 9 to 17 and the chosen map-reading assumptions. The paper lists "
-    "\"temperature-dependent ohmic resistances\" among the features of its model (p. 334), and its input law is unavailable for comparison.",
+    "\"temperature-dependent ohmic resistances\" among the features of its model (p. 334), but it does not print its input law; the report it refers to for details (its reference 15) was not consulted.",
     n=_l["n"], a=_all[:, 0].min() - M.T0C, b=_all[:, 0].max() - M.T0C, R=B["c5_Ro"], E=B["c5_Eo"], r=B["c5_rms"], m=B["c5_max"],
     dr=B["c5_loo_Ro"], de=B["c5_loo_Eo"], e1=B["c5_E_low"], e2=B["c5_E_high"], r3=B["c5_rms3"], e3=B["c5_E3"], rc=B["c5_rms_const"], cold=B["v_co_Tsmin"])
 
 # %% [markdown]
 # ### R3. The area on which the reforming rate acts
 #
-# The paper does not say to which area Eq. 12 refers. Fig. 2(a) draws the methane flux with labels of unstated unit. The page
+# The paper does not say to which area Eq. 12 refers. The caption of Fig. 2(a) calls the drawn quantity the "molar distribution" of
+# methane, without a unit. The page reads it as a flux: the labels of Fig. 2(c), for steam, reach 1.25, so they are not mole fractions. The page
 # integrates Eq. 12 along two lines at the temperatures of Fig. 3(a) and fits the label scale and an area factor $f_r$.
 
 # %%
@@ -457,7 +464,7 @@ assert all(abs(a) < abs(b) for a, b in ((B["k_co_U"], B["c8_co"]), (B["law_dev"]
 #
 # The paper explains it by temperature: "Therefore the mean cell temperature is highest and the internal ohmic resistances
 # lowest" (p. 340). Two experiments with the rebuilt cell test this. In the first, all activation energies of the three resistances are set to
-# zero with the rate constants at their values at one temperature, which is CHOSEN and therefore varied. The factor $T$ in front of Eqs. 9 to 11 stays, so "frozen" means
+# zero with the rate constants at their values at one temperature, which is CHOSEN and therefore varied from 900 to 1061 °C, the highest solid temperature in Table 2. The factor $T$ in front of Eqs. 9 to 11 stays, so "frozen" means
 # without the exponential. In the second, each cell is replaced by an isothermal one at its own mean solid temperature.
 
 # %%
@@ -467,20 +474,21 @@ _order = lambda u: " > ".join(sorted(u, key=u.get, reverse=True))
 display(Markdown("| voltage, V | cross | co | counter | spread, mV | order |\n|---|---|---|---|---|---|\n" + "\n".join(
     f"| {n} | " + " | ".join(f"{u[f]:.4f}" for f in M.FLOWS) + f" | {1e3 * (max(u.values()) - min(u.values())):.1f} | {_order(u)} |" for n, u in _rows)))
 _fz = {T: q["frozen"] for T, q in B["freeze"].items()}
-assert all(max(u, key=u.get) == "co" for T, u in _fz.items() if T < 1000) and abs(B["cells"]["co"]["Tsmean"] - 941) < 0.5
+assert all(max(u, key=u.get) == "co" for T, u in _fz.items() if T < 1000) and max(_fz[1061.0], key=_fz[1061.0].get) == "counter" and abs(B["cells"]["co"]["Tsmean"] - 941) < 0.5
 assert _order(B["freeze_ohmic"]) == _order(_rows[0][1])
 say("With all three resistances frozen, the spread and the order depend on the freezing temperature. At 941 °C, the mean of the co-flow cell, the spread is <<s9:.1f>> mV; at 1000 °C it is <<s:.1f>> mV. "
-    "Co-flow is highest at every freezing temperature of the table below 1000 °C. Counter-flow is ahead at none: its voltage stays at least <<w:.1f>> mV behind the best of the other two. With only the ohmic resistance frozen, "
-    "<<o:.1f>> of the <<g:.1f>> mV and the order remain. **In the rebuilt cell counter-flow loses its lead in all five tests that freeze the temperature dependence of the resistances (their Arrhenius factors), and keeps most of it when only the ohmic resistance is frozen.**\n\n"
+    "Co-flow is highest at every freezing temperature of the table below 1000 °C. Up to 1000 °C counter-flow stays at least <<w:.1f>> mV behind the best of the other two; at 1061 °C it is ahead by <<l1:.1f>> mV. With only the ohmic resistance frozen, "
+    "<<o:.1f>> of the <<g:.1f>> mV between counter- and co-flow and the order remain. **With all three resistances frozen, counter-flow has no lead at 900 to 1000 °C and leads by <<l1:.1f>> mV at 1061 °C, "
+    "against <<l0:.1f>> mV in the base case. With only the ohmic resistance frozen it keeps <<l2:.1f>> mV.**\n\n"
     "The mean solid temperatures are <<a:.0f>> °C (co) and <<b:.0f>> °C (counter). Isothermal cells at these temperatures give <<h:.0f>> % of the <<g:.1f>> mV counter-flow gain in the non-isothermal calculation.",
-    s=B["c15_spread"], s9=B["fz_941"], w=-B["fz_lead"], o=B["fz_ohmic"], a=B["cells"]["co"]["Tsmean"], b=B["cells"]["counter"]["Tsmean"], h=100 * B["c16_share"], g=1e3 * B["gain"])
+    s=B["c15_spread"], s9=B["fz_941"], w=-B["fz_lead_1000"], l0=B["v_lead"], l1=B["fz_lead"], l2=B["fz_lead_ohmic"], o=B["fz_ohmic"], a=B["cells"]["co"]["Tsmean"], b=B["cells"]["counter"]["Tsmean"], h=100 * B["c16_share"], g=1e3 * B["gain"])
 
 # %% [markdown]
 # ### R6. What survives the inputs that the paper does not print
 #
 # The scan covers $a_f$ 300 to 1200, $a_a$ 100 to 400 W/(m² K), $\ell$ 0.004 to 0.0125 W/K and $f_r$ 0.4 to 1, one at a time and at four corners of $a_a$ and $\ell$. The upper end of $\ell$ corresponds to a
 # slab about 6.3 mm thick, using the pitch read by eye from Fig. 4 with the drawn axis taken in cm and the ceramic-design conductivity of 2 W/(m K) (p. 341). In this scan $\ell$ is not reset
-# on the cross-flow minimum; the last table resets it in each case.
+# on the cross-flow minimum; the last table resets it in each case. The paper does not say that this conductivity holds in the plane.
 
 # %%
 print(f"{'case':22s} {'voltage, mV from Table 2':>28s} {'worst |dT|, C':>16s} {'spread, %':>16s} {'co gradient':>12s} {'windows':>8s}")
@@ -519,7 +527,9 @@ plt.tight_layout()
 plt.show()
 _t, _rs = B["tie"], list(B["reset"].values())
 say("**What survives.** The voltage order counter > cross > co holds in all <<n>> cases; the smallest steps are <<a:.1f>> mV (counter over cross) and <<b:.1f>> mV (cross over co). Co-flow has the smallest "
-    "current spread in all <<n>>. The largest co-flow gradient over the scan is <<g:.2f>> °C/mm.\n\n"
+    "current spread in all <<n>>. The largest co-flow gradient over the scan is <<g:.2f>> °C/mm. All cases are at 300 mA/cm².\n\n"
+    "**The printed conductivity.** The value $\\ell$ = 0.006 W/K set on the cross-flow minimum is about half of 2 W/(m K) times 6.3 mm, <<pl:.4f>> W/K. With that value the rebuilt cross-flow minimum is <<pt:.0f>> °C, <<pr:.0f>> °C above Table 2, "
+    "and the cross-flow isotherms are off by <<pi:.0f>> °C rms, against <<pb:.1f>> °C in the base case.\n\n"
     "**What does not.** The agreement in R4 rests on the choices. Every deviation of the co- and counter-flow rows stays inside the windows in <<k>> of <<n>> cases. Changing only $\\ell$ from the base case, "
     "the co-flow current spread leaves its window below <<l0:.4f>> W/K, the counter-flow minimum above <<l1:.4f>> and the co-flow voltage above <<l2:.4f>>. Changing only $a_a$, the co-flow minimum leaves below <<a1:.0f>> W/(m² K) "
     "and the co-flow current spread above <<a2:.0f>>. With $\\ell$ reset on 823 °C in each case, the largest miss at $a_a$ = 100, 146, 251 and 400 is <<r1:.2f>>, <<r2:.2f>>, <<r3:.2f>> and <<r4:.2f>> windows, respectively, and each of the four cases still misses a window. Over these four cases and $f_r$ = 0.4 and 1, the co- and counter-flow voltages stay within <<w1:.1f>> and <<w2:.1f>> mV of Table 2, while a temperature misses by up to <<w3:.1f>> °C and a current spread by up to <<w4:.0f>> %. Without the frame the co-flow current spread is <<nf:.0f>> % off. Over the scan the voltage deviates by <<c1:.1f>> to <<c2:+.1f>> mV in co-flow and <<c3:.1f>> to <<c4:+.1f>> mV in counter-flow.\n\n"
@@ -531,6 +541,7 @@ say("**What survives.** The voltage order counter > cross > co holds in all <<n>
     w3=max(abs(q["dev"][f][k]) for q in _rs for f in S.COMPARED for k in S.TEMPS), w4=max(abs(q["dev"][f]["dj"]) for q in _rs for f in S.COMPARED),
     r1=B["rs_aa100"], r2=B["rs_aa146"], r3=B["rs_aa251"], r4=B["rs_aa400"],
     x=B["v_cross_grad"], y=B["v_counter_grad"], z=B["v_co_grad"], x1=_t["cross"], y1=_t["counter"],
+    pl=B["lam_ld"], pt=B["lam_Tsmin"], pr=B["lam_Tsmin"] - T2["cross", "Tsmin"], pi=B["lam_iso"], pb=B["c12_cross"],
     p1=B["scan"][10]["cross"]["dj"], p2=B["scan"][10]["counter"]["dj"])
 
 # %% [markdown]
@@ -561,7 +572,7 @@ print(f"energy: |enthalpy in - out - power| / power below 1e-10 on all nine grid
 print(f"Jacobian against central differences, largest relative mismatch below 1e-4 (here {B['j_jacobian']:.1e})")
 
 # %% [markdown]
-# The Jacobian is tested at a state away from the solution. At the solution the methane flux near the outlet is about
+# The Jacobian is tested at a state away from the solution. At the solution the methane flux near the outlet is
 # many orders of magnitude below its inlet value and whole rows nearly cancel, so near the solution, small methane fluxes
 # and cancellation can make a relative Jacobian test sensitive to round-off.
 #
@@ -583,6 +594,7 @@ SPEC = [
     ("c1_max_dev", "bound", W(hi=0.0051, note="percentage points; half a unit of the last printed digit is 0.005")),
     ("c2_faraday_gap", "bound", W(lo=0.010, note="mol/h, printed air outlet against 30 A")),
     ("c2_oxidation_gap", "bound", W(hi=0.010, note="mol/h, printed air outlet against complete oxidation")),
+    ("c2_fuel_gap", "bound", W(hi=0.005, note="mol/h, oxygen taken up by the printed fuel stream against the current")),
     ("c3_cross_gap", "bound", W(lo=0.0, note="degC between printed range and closing range, positive when apart")),
     ("c3_co_gap", "bound", W(hi=0.0, note="as c3_cross_gap; negative: the ranges meet")),
     ("c3_counter_gap", "bound", W(hi=0.0, note="as c3_cross_gap; negative: the ranges meet")),
@@ -612,7 +624,10 @@ SPEC = [
     ("c13_counter_cross", "bound", W(lo=5.0, note="mV, smallest over the scan")), ("c13_cross_co", "bound", W(lo=5.0, note="mV, smallest over the scan")),
     ("c14_order", "exact", dict(margin=B["c14_margin"], min_margin=0.03, note="base case; margin is the smallest relative step")),
     ("c15_spread", "bound", W(hi=3.0, note="mV, all three resistances without their exponentials, at their 1000 degC values")),
-    ("fz_lead", "bound", W(hi=0.0, note="mV, largest counter-flow lead with all three frozen at 900, 941, 964, 983 or 1000 degC")),
+    ("fz_lead", "bound", W(hi=5.0, note="mV, largest counter-flow lead with all three frozen at 900, 941, 964, 983, 1000 or 1061 degC")),
+    ("fz_lead_1000", "bound", W(hi=0.0, note="mV, the same without 1061 degC")),
+    ("fz_lead_ohmic", "value", V(1e-2, "mV", "counter-flow lead, only the ohmic resistance frozen, at 1000 degC")),
+    ("v_lead", "value", V(1e-2, "mV", "counter-flow lead over the better of the two others, base case")),
     ("fz_900", "value", V(1e-2, "mV")), ("fz_941", "value", V(1e-2, "mV")), ("fz_ohmic", "value", V(1e-2, "mV", "only the ohmic resistance frozen, at 1000 degC")),
     ("c16_share", "bound", W(0.60, 0.75, note="isothermal cells at the mean temperatures, share of the gain")),
     *[(f"c17_U_{f}", "bound", W(hi=1e-5, note="relative, 200 and 400 cells extrapolated against solve_bvp")) for f in S.COMPARED],
@@ -628,6 +643,8 @@ SPEC = [
     *[(f"s_{f}_T_worst", "value", V(1e-2, "degC")) for f in S.COMPARED],
     *[(f"s_{f}_dj_{e}", "value", V(2e-2, "%")) for f in S.COMPARED for e in ("min", "max")],
     ("s_counter_grad_min", "value", V(2e-2, "degC/mm")), ("s_counter_grad_max", "value", V(2e-2, "degC/mm")), ("s_co_grad_min", "value", V(1e-2, "degC/mm")),
+    ("lam_Tsmin", "value", V(1e-3, "degC", "cross-flow minimum with l = 2 W/(m K) times 6.3 mm")),
+    ("lam_iso", "value", V(1e-2, "degC", "rms, DIGITISED Fig. 3(a), the same cell")),
     ("g_counter_map30", "value", V(1e-3, "degC/mm", "DIGITISED Fig. 3(b), 1010 to 1040 degC")),
     *[(f"rs_{n}", "value", V(2e-3, "windows", "largest miss, conduction number reset on 823 degC")) for n, _ in S.RESET],
     ("rt_U", "bound", W(hi=0.2, note="mV, finite volumes against collocation")), ("rt_T", "bound", W(hi=1.0, note="degC, the same")),
@@ -695,6 +712,7 @@ ROWS = [  # (label, study with the defect)
     ("Fig. 3(c) axis taken as 100 mm wide", lambda: S.map_gradient(CTX, 10.0)),
     ("only the ohmic resistance frozen", lambda: S.frozen(CTX, "ohmic")),
     ("only the ohmic frozen where all are, and the reverse", lambda: S.freeze_range(CTX, "ohmic", "all", (900.0, 941.0))),
+    ("conductivity of the metallic design, 27 W/(m K)", lambda: S.printed_conductivity(CTX, lam=27.0)),
     ("conduction number not reset", lambda: S.reset_scan(CTX, reset=False)),
     ("isothermal cells at the maximum temperatures", lambda: S.mean_temperature(CTX, "Tsmax")),
     ("a_a = 220 in the finite volumes only", lambda: S.one_d(CTX, replace(C0, a_a=220.0))),
@@ -742,13 +760,17 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Another flow arrangement or size:** `solve_cell(th, cfg, flow, nx, ny, n_frame)` with `flow` one of `"cross"`, `"co"`, `"counter"`; the numbers are in `Config`.
+# - **Another flow arrangement:** `solve_cell(th, cfg, flow, nx, ny, n_frame)` with `flow` one of `"cross"`, `"co"`, `"counter"`; the streams, the load,
+#   the kinetics and the heat transfer numbers are fields of `Config`.
+# - **Another size:** the cell is square. Set `Config.side` (active area) and `Config.frame_width`, both in m, and scale `n_fuel` and `n_air` with
+#   the active area to keep the utilisation and the air ratio. With twice both lengths, four times both flows and four times $\ell$ the voltages stay the same.
+# - **A gas without carbon** (hydrogen and steam only) stops with "Non-finite residual: at the initial guess". With 0.1 % carbon dioxide in the gas it solves.
 # - **Replace the ohmic law first.** `R_ohmic` uses an Arrhenius fit to resistance estimates from the paper's maps. For a real cell use the measured resistance of its layers.
-# - **Choose the thermal inputs with care.** Counter-flow has the highest voltage in every scan case, and the temperature extremes vary with the chosen inputs. They
+# - **Choose the thermal inputs with care.** At 300 mA/cm² counter-flow has the highest voltage in every scan case, and the temperature extremes vary with the chosen inputs. They
 #   need the real heat transfer coefficients and in-plane conductivity.
 # - **Carry enthalpy fluxes including formation.** The solid balance is then the total balance and the conservative discretisation closes to the reported solver tolerance on the tested grids.
 # - **Do not quote one grid.** The voltage converges at first order, and the coarse-grid cross-flow temperature minimum is sensitive to resolution. Use `richardson` on two grids.
-# - **Put no lower bound on the methane flux.** It runs out along the cell, and a bound at zero can stop `newton`.
+# - **The methane flux needs no lower bound.** It falls to nearly zero along the cell, and the solves of this page converge without a bound.
 # - **Related pages:** `J3.1` and `J3.6` (isothermal electrochemical cells), `D3.1`, `D3.8` and `C2.1` (methane reforming in packed beds).
 
 # %%

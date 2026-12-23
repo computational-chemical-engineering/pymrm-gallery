@@ -30,6 +30,13 @@
       "basis": "chosen",
       "note": "mol/h, printed air outlet against complete oxidation"
     },
+    "c2_fuel_gap": {
+      "kind": "bound",
+      "value": 0.0013117192713212877,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "mol/h, oxygen taken up by the printed fuel stream against the current"
+    },
     "c3_cross_gap": {
       "kind": "bound",
       "value": 4.494390373329793,
@@ -345,10 +352,31 @@
     },
     "fz_lead": {
       "kind": "bound",
+      "value": 3.0222721517030315,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "mV, largest counter-flow lead with all three frozen at 900, 941, 964, 983, 1000 or 1061 degC"
+    },
+    "fz_lead_1000": {
+      "kind": "bound",
       "value": -0.21180740355208894,
       "max": 0.0,
       "basis": "chosen",
-      "note": "mV, largest counter-flow lead with all three frozen at 900, 941, 964, 983 or 1000 degC"
+      "note": "mV, the same without 1061 degC"
+    },
+    "fz_lead_ohmic": {
+      "kind": "value",
+      "value": 18.888838324949365,
+      "rtol": 0.01,
+      "unit": "mV",
+      "note": "counter-flow lead, only the ohmic resistance frozen, at 1000 degC"
+    },
+    "v_lead": {
+      "kind": "value",
+      "value": 23.567576944902747,
+      "rtol": 0.01,
+      "unit": "mV",
+      "note": "counter-flow lead over the better of the two others, base case"
     },
     "fz_900": {
       "kind": "value",
@@ -652,6 +680,20 @@
       "rtol": 0.01,
       "unit": "degC/mm"
     },
+    "lam_Tsmin": {
+      "kind": "value",
+      "value": 874.79657577021,
+      "rtol": 0.001,
+      "unit": "degC",
+      "note": "cross-flow minimum with l = 2 W/(m K) times 6.3 mm"
+    },
+    "lam_iso": {
+      "kind": "value",
+      "value": 34.312818423452605,
+      "rtol": 0.01,
+      "unit": "degC",
+      "note": "rms, DIGITISED Fig. 3(a), the same cell"
+    },
     "g_counter_map30": {
       "kind": "value",
       "value": 5.102040816326531,
@@ -791,6 +833,9 @@
     ],
     "c2_oxidation_gap": [
       "methane fraction 0.160 instead of 0.171"
+    ],
+    "c2_fuel_gap": [
+      "current for 100 % utilisation, 35.26 A"
     ],
     "c3_cross_gap": [
       "table voltages 18 mV higher in the energy balance"
@@ -940,6 +985,13 @@
     ],
     "c14_order": [
       "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "v_lead": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC",
+      "ohmic resistance 15 % higher"
     ],
     "v_cross_U": [
       "air ratio 5 instead of 7",
@@ -1152,6 +1204,12 @@
     "fz_lead": [
       "only the ohmic frozen where all are, and the reverse"
     ],
+    "fz_lead_1000": [
+      "only the ohmic frozen where all are, and the reverse"
+    ],
+    "fz_lead_ohmic": [
+      "only the ohmic frozen where all are, and the reverse"
+    ],
     "fz_900": [
       "only the ohmic frozen where all are, and the reverse"
     ],
@@ -1160,6 +1218,12 @@
     ],
     "fz_ohmic": [
       "only the ohmic frozen where all are, and the reverse"
+    ],
+    "lam_Tsmin": [
+      "conductivity of the metallic design, 27 W/(m K)"
+    ],
+    "lam_iso": [
+      "conductivity of the metallic design, 27 W/(m K)"
     ],
     "rs_aa100": [
       "conduction number not reset"
@@ -1248,7 +1312,7 @@
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 36,
+    "recorded": 36
   }
 }
