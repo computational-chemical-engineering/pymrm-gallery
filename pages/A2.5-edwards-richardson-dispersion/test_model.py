@@ -10,8 +10,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import (D_two_zone, TwoZoneBed, invert_two_point, simulate_experiment,  # noqa: E402
-                   simulate_two_zone)
+from model import (D_two_zone, TwoZoneBed, appendix_b_experiment, invert_two_point,  # noqa: E402
+                   simulate_experiment, simulate_two_zone)
 
 # Figure 13 conditions, as the page computes them from the printed values
 NU_AIR = 0.72 * 0.205
@@ -26,6 +26,13 @@ def test_upwind_numerical_dispersion_is_predicted():
     D_hat = invert_two_point(t, c1, c2, dx)[1]
     pred = D13 + U13 * bed.h / 2 + U13 ** 2 * (0.5 * bed.h / U13) / 2
     assert abs(D_hat / pred - 1) < 1e-2
+
+
+def test_appendix_b_scheme_lowers_dispersion():
+    """The paper's Eqs. (20) to (23) carry the pulse with D (1 - (u dt/dx)^2)."""
+    for courant in (0.5, 0.25):
+        D_hat = invert_two_point(*appendix_b_experiment(U13, D13, n=400, courant=courant))[1]
+        assert abs(D_hat / D13 - (1.0 - courant ** 2)) < 1e-8
 
 
 def test_exchange_block_conserves_tracer():
