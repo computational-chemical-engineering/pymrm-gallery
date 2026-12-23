@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J1.4
 slug: iast-mixed-gas-adsorption
-title: "IAST 1965: mixture adsorption from pure-component isotherms alone, and a paper that prints no numbers"
+title: "IAST 1965: mixture adsorption from pure-component isotherms alone, its equations checked on model isotherms"
 section: J
 status: published
 tier: T0
@@ -15,21 +15,21 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 8
+runtime_seconds: 6
 datasets:
   - myers-1965-printed-claims.csv
   - iast-illustrative-reference.csv
 
 validation:
-  - "THE SCOPE DECISION IS THE PAGE'S FIRST RESULT, and it is stated with the search behind it: the paper contains NO tables (the only tabular matter in its seven pages is NOTATION and LITERATURE CITED), prints NO numerical result of the theory anywhere in its text, carries ALL FOUR experimental validations as figures (Figs. 3-10) whose points belong to four external papers none of which is on disk, and never tabulates even its own pure-component inputs: Fig. 2's legend box says its curves are 'CALCULATED FROM EXPERIMENTAL ADSORPTION ISOTHERMS OF SZEPESY & ILLES (1963)'. Reproducing Fig. 3 would mean differentiating a digitised integral of data from an absent paper. The experimental case is therefore scoped out, no curve is digitised, and the page says plainly that it establishes the theory's printed structure, NOT its empirical adequacy"
-  - "THE DERIVATION CHAIN VERIFIED SYMBOLICALLY: 11 <!-- claim: sym_zero_identity_count --> sympy identities all exactly zero: (11)+(12) -> (13); (22)+(41)+(42) -> (29); (20) -> (21) at constant P; eq. (19) on a Langmuir isotherm giving z = m ln(1+bP); (30) into (19) -> (32); the Henry-limit chain (32)-(35) recovering the statistical-mechanical n_i = K_i P y_i (31) exactly; both lever rules (45) and (46); the equal-capacity closed form; and the extended-Langmuir curl in closed form plus its vanishing at m1 = m2. They verify algebra, not numerics; reading eq. (11) as printed drops the count by one"
+  - "THE SCOPE DECISION IS THE PAGE'S FIRST RESULT, and it is stated with the search behind it: the paper contains NO tables (the only tabular matter in its seven pages is NOTATION and LITERATURE CITED), prints NO numerical result of the theory in its text (the predictions are curves in Figs. 3-10), carries ALL FOUR experimental validations as figures (Figs. 3-10) whose points belong to four external papers none of which is on disk, and does not tabulate its own pure-component inputs: they appear as Fig. 2's curves and as the pure ends of the curves in Figs. 4-8, and Fig. 2's legend box says its curves are 'CALCULATED FROM EXPERIMENTAL ADSORPTION ISOTHERMS OF SZEPESY & ILLES (1963)'. The y-x curve of Fig. 3 could be recomputed in part from Fig. 2 with eqs. (45) and (46); this page does not do it, because one digitised figure would be compared with another. The experimental case is left out by choice, no curve is digitised, and the page says plainly that it establishes the theory's printed structure, NOT its empirical adequacy"
+  - "THE MAIN EQUATIONS VERIFIED SYMBOLICALLY: 11 <!-- claim: sym_zero_identity_count --> sympy identities all exactly zero: (11)+(12) -> (13); (22)+(41)+(42) -> (29); (20) -> (21) at constant P; eq. (19) on a Langmuir isotherm giving z = m ln(1+bP); (30) into (19) -> (32); the Henry-limit chain (32)-(35) recovering the statistical-mechanical n_i = K_i P y_i (31) exactly; both lever rules (45) and (46); the equal-capacity closed form; and the extended-Langmuir curl in closed form plus its vanishing at m1 = m2. They verify algebra, not numerics; reading eq. (11) as printed drops the count by one"
   - "TWO PRINTED EQUATION DEFECTS FOUND BY THAT CHAIN, reported and not repaired. Eq. (11) as printed reads 'g_i(T) + RT ln P_i(pi) RT ln gamma_i x_i' [sic], with no operator between the two RT ln terms; the product form is dimensionally incoherent (energy squared) and demonstrably does not yield eq. (13) on equating with (12), while the sum form yields it exactly; since (11) is by construction (10) substituted into (9), both printed correctly, the defect is proved from the paper's own equations and the lost '+' is labelled an inference. And p. 123 verbatim: 'With the pressure P of the mixture held constant, Equation (21) becomes', introducing eq. (21) by its own number where the derivation needs (20); d ln(P y_i) = d ln y_i at constant P is verified symbolically"
   - "THE SOLVER PROVED AGAINST A CLOSED FORM IT NEVER TOUCHES: the page derives symbolically that for equal-capacity Langmuir pairs the IAST solution IS extended Langmuir, and the Newton solver (which iterates on the spreading-pressure match and knows nothing of that form) reproduces it to its tolerance, below 1e-12 <!-- claim: equal_m_closed_form_max_rel -->, over a grid spanning three decades of pressure; unequal capacities, a 1 % error in b1 and a Newton iteration stopped on a 1e-3 step alone each fail that bound in the defect table"
   - "THE HENRY-LAW LIMIT, THE ONE CASE THE PAPER ITSELF PROVES RIGOROUS (eqs. 30-35): on pure Henry isotherms the solver reproduces n_i = K_i P y_i to below 1e-12 <!-- claim: henry_model_solver_max_rel --> at arbitrary pressure; on the unequal-capacity Langmuir pair the selectivity converges to K1/K2 at first order in P, observed orders from successive differences between 0.95 and 1.05 <!-- claim: henry_convergence_order --> on a ladder of pressures a decade apart, so the deviation of 2.75e-8 <!-- claim: henry_selectivity_dev_P1em8 --> at P = 1e-8 is a first-order approach to the limit; isotherms without a Henry region (Sips exponent 1/2) drop the order to 1/2"
   - "THE GIBBS ADSORPTION ISOTHERM AS A SOLVER TEST THAT CAN FAIL: along a constant-P composition path, the pure-component route to Delta(pi A/RT) agrees with the path integral of the mixture amounts (eq. 21) to below 1e-12 <!-- claim: gibbs_path_gauss64_rel --> on Gauss-64 and to 8.8e-5 <!-- claim: gibbs_path_trap65_rel --> on the trapezoid with 65 nodes, observed order between 1.9 and 2.1 <!-- claim: gibbs_path_trap_order -->. The two plausible wrong readings fail it on 4001-node trapezoids: eq. (26) taken as an ARITHMETIC mean by 1.5 % <!-- claim: gibbs_path_arith_mean_rel -->, and the two components' spreading pressures mismatched by 1 % (a broken eq. 40) by 0.16 % <!-- claim: gibbs_path_mismatch_rel -->; refinement cannot fix a wrong identity"
-  - "THE PAPER'S CONSISTENCY CHARGE MADE QUANTITATIVE, COMPUTED TWO INDEPENDENT WAYS. P. 125 reports that Bering and Serpenskii noted the Langmuir mixture model 'was not thermodynamically consistent'. Around a closed loop in (P, y1), IAST closes the Gibbs one-form to below 1e-12 <!-- claim: loop_circulation_iast_abs --> (and fails at 2e-3 <!-- claim: loop_circulation_iast_mismatch_abs --> with a 1 % spreading-pressure mismatch injected), while extended Langmuir with unequal capacities leaves a deficit of -0.1548 <!-- claim: loop_circulation_ext_langmuir -->, 11.9 % <!-- claim: loop_deficit_share_of_scale --> of the loop's own spreading-pressure scale, by boundary line integral AND by area integral of the sympy-derived curl (m2-m1) b1 b2 P^2/D^2, routes sharing no assembly, agreeing to below 1e-12 <!-- claim: circulation_route_rel_agreement -->. The curl's denominator contains no m, so the deficit is EXACTLY linear in m2-m1: doubling m1-m2 doubles it to below 1e-12 <!-- claim: circulation_linearity_dev -->, and at m2 = m1 it vanishes"
-  - "ONE STRUCTURAL RESULT THE PAPER STOPS SHORT OF, verified and broken: under IAST, two pure isotherms that are the same curve shifted in log P give EXACTLY constant selectivity 1/kappa; the Henry-limit constancy of eqs. (30)-(35) is the linear special case, and equal-capacity Langmuir pairs are another. Verified on a dual-site pair (numerical isotherm inversion, nothing shared with the closed forms) to a relative spread below 1e-10 <!-- claim: shape_translation_selectivity_rel_spread --> over a grid spanning a hundredfold in pressure; perturbing ONE site's affinity by five percent moves the spread to 1.1e-2 <!-- claim: shape_perturbed_selectivity_rel_spread -->. Searched for in the paper and not found: the Fig. 10 discussion (pp. 125-126) treats composition dependence as a prediction, and the conclusions never connect selectivity constancy to isotherm shape. Consequence stated on the page: composition-dependent selectivity under IAST is a SHAPE signal"
-  - "EXTREMA REFINED OR CLOSED-FORM, NEVER SAMPLED: the extended-Langmuir total-amount deviation from IAST is a window supremum (its maximum over y1 grows with P across the window, checked, so the sup sits on the P = 10 edge) with the maximum over y1 a bounded maximisation refined from a scan: 0.2151 <!-- claim: unequal_m_nt_dev_windowsup --> at y1* = 0.0996 <!-- claim: unequal_m_nt_dev_y_at_sup -->, with the 30 x 30 grid read of the same quantity 0.67 % <!-- claim: unequal_m_nt_dev_grid_low_frac --> low printed beside it as the reason; the dilute-component deviation is a closed-form y1 -> 0 limit (0.6417 <!-- claim: unequal_m_n1_dilute_limit_dev --> at P = 10); and both infinite-dilution selectivities have closed forms (5(1+sqrt(3)) = 13.660254 <!-- claim: selectivity_dilute1_P1 --> and exactly 60 <!-- claim: selectivity_dilute2_P1 --> at P = 1, composition-dependence factor 4.3923 <!-- claim: selectivity_dilute_ratio_P1 -->), the first also approached by the solver linearly in y1, 2.7e-8 <!-- claim: selectivity_dilute1_solver_vs_closed_rel --> at y1 = 1e-8 and 2.7e-7 <!-- claim: selectivity_dilute1_solver_vs_closed_rel_y1em7 --> at y1 = 1e-7"
+  - "THE PAPER'S CONSISTENCY CHARGE MADE QUANTITATIVE, COMPUTED TWO INDEPENDENT WAYS. P. 125 reports that Bering and Serpenskii noted the Langmuir mixture model 'was not thermodynamically consistent'. Around a closed loop in (P, y1), IAST closes the Gibbs one-form to below 1e-12 <!-- claim: loop_circulation_iast_abs --> (and fails at 2e-3 <!-- claim: loop_circulation_iast_mismatch_abs --> with a 1 % spreading-pressure mismatch injected), while extended Langmuir with unequal capacities leaves a deficit of -0.1548 <!-- claim: loop_circulation_ext_langmuir -->, 11.9 % <!-- claim: loop_deficit_share_of_scale --> of the change of pi A/RT of pure component 1 over the pressure range of the loop (P = 0.2 to 1, y1 = 0.2 to 0.8), by boundary line integral AND by area integral of the sympy-derived curl (m2-m1) b1 b2 P^2/D^2, routes sharing no assembly, agreeing to below 1e-12 <!-- claim: circulation_route_rel_agreement -->. The curl's denominator contains no m, so the deficit is EXACTLY linear in m2-m1: doubling m1-m2 doubles it to below 1e-12 <!-- claim: circulation_linearity_dev -->, and at m2 = m1 it vanishes. A loop that closes does not prove consistency: a two-site extended Langmuir rule closes the same rectangle to below 1e-12 <!-- claim: loop_dualsite_closed_abs --> while its halves in y1 leave -0.035 <!-- claim: loop_dualsite_lower_half --> and 0.035 <!-- claim: loop_dualsite_upper_half -->"
+  - "ONE STRUCTURAL RESULT THE PAPER STOPS SHORT OF, verified and broken: under IAST, two pure isotherms that are the same curve shifted in log P give EXACTLY constant selectivity 1/kappa; the Henry-limit constancy of eqs. (30)-(35) is the linear special case, and equal-capacity Langmuir pairs are another. Verified on a dual-site pair (numerical isotherm inversion, nothing shared with the closed forms) to a relative spread below 1e-10 <!-- claim: shape_translation_selectivity_rel_spread --> over a grid spanning a hundredfold in pressure; perturbing ONE site's affinity by five percent moves the spread to 1.1e-2 <!-- claim: shape_perturbed_selectivity_rel_spread -->. Searched for in the paper and not found: the Fig. 10 discussion (pp. 125-126) treats composition dependence as a prediction, and the conclusions do not connect selectivity constancy to a shift of the isotherms; no other source was searched for it. Consequence stated on the page: a selectivity that depends on composition means, under IAST, that the isotherms are not one curve shifted in log P; unequal capacities alone are enough (at equal affinity, capacities 1 and 0.5 give dilution limits a factor 1.46 <!-- claim: selectivity_capacity_only_ratio_P1 --> apart at P = 1)"
+  - "EXTREMA REFINED OR CLOSED-FORM, NEVER SAMPLED: the extended-Langmuir total-amount deviation from IAST is a window supremum (its maximum over y1 grows with P across the window, checked, so the sup sits on the P = 10 edge) with the maximum over y1 a bounded maximisation refined from a scan: 0.2151 <!-- claim: unequal_m_nt_dev_windowsup --> at y1* = 0.0996 <!-- claim: unequal_m_nt_dev_y_at_sup -->, with the 30 x 30 grid read of the same quantity 0.67 % <!-- claim: unequal_m_nt_dev_grid_low_frac --> low printed beside it as the reason; the trace-component deviations are closed-form limits: a trace of component 1 comes out too low by 0.6417 <!-- claim: unequal_m_n1_dilute_limit_dev --> at P = 10, a trace of component 2, the weaker one, 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount at P = 10 and 6 <!-- claim: trace2_ratio_P1 --> times at P = 1, and the solver at a mole fraction of 1e-6 differs from the P = 10 value by 1.2e-6 <!-- claim: trace2_solver_vs_closed_rel --> relative; and both infinite-dilution selectivities have closed forms (5(1+sqrt(3)) = 13.660254 <!-- claim: selectivity_dilute1_P1 --> and exactly 60 <!-- claim: selectivity_dilute2_P1 --> at P = 1, composition-dependence factor 4.3923 <!-- claim: selectivity_dilute_ratio_P1 -->), the first also approached by the solver linearly in y1, 2.7e-8 <!-- claim: selectivity_dilute1_solver_vs_closed_rel --> at y1 = 1e-8 and 2.7e-7 <!-- claim: selectivity_dilute1_solver_vs_closed_rel_y1em7 --> at y1 = 1e-7"
   - "THE PAPER'S OWN COUNTING CROSS-CHECKED FROM TRANSCRIBED SCALARS: eq. (18) gives a binary 2 - 2 + 3 = 3 <!-- claim: eq18_dof_binary --> degrees of freedom as printed, and the p. 124 scheme's unknowns minus equations equals the number of specified quantities, the degrees of freedom with T fixed; internally consistent, all numbers read from the claims CSV, none retyped"
   - "TWO BIBLIOGRAPHIC DEFECTS PROVED FROM THE REFERENCE LIST'S OWN NUMBERS: the Fig. 6 legend credits 'MARKHAM & BENTON (1950)' [sic] where the paper's only Markham & Benton reference (ref. 8) is J. Am. Chem. Soc. 53, 497 (1931) and the p. 125 text credits the 0 C data to '(8)', and 1950 is ref. 7, Lewis et al.; and ref. 5's 'Ibid, 63, 456 (1959)' attributes to J. Chem. Phys. a volume-year pair requiring 4.6 <!-- claim: ref5_volumes_per_year --> volumes/year against ref. 4's own (17, 1949), impossible for a journal that was at vol. 37 in 1962; that J. Phys. Chem. 63 (1959) was intended is labelled an inference. Ref. 5 is also cited nowhere in the running text (every '(5)' is equation (5); text layer used as a search index only, each hit verified on a crop). Also recorded: 'The absorbent is not counted as a component' [sic, p. 122], and the Serpenskii/SERPINSKII transliteration split between text and figure legends"
   - "A DEFECT-INJECTION TABLE: every claim fails at least one row, each row injecting its defect through an argument of the study that computes the claim (unequal capacities, a wrong affinity, a loosened Newton stop, an unrefined supremum, skipped matching, the wrong Henry limit, an isotherm without a Henry region, a linear grid, a dropped Henry anchor, a rectangle rule, ladders pushed into round-off, the arithmetic mean of eq. (26), a broken eq. (40), a coarse or incomplete loop, swapped chords, a perturbed site, a finite dilution, eq. (11) as printed, a misread reference year); one row removes every injected defect from the sensitivity studies and shows their values collapse"
@@ -47,13 +47,12 @@ adds: >
   nested vectorised newton solve, the machinery a user with tabulated
   isotherms (eq. 43) actually needs. (3) pymrm.checks.observed_orders gives
   the orders of the two quadratures and of the Henry-limit approach from
-  successive differences, each with its round-off margin. The one output
-  useful beyond reproduction is not pymrm at all: the closed-loop Gibbs
-  consistency diagnostic with its symbolically derived curl, applicable to
-  ANY proposed mixture-adsorption model n_i(P, y) with no IAST solve
-  required, and the identification of exactly when the extended-Langmuir
-  shortcut is safe (equal capacities, where it IS an ideal adsorbed
-  solution).
+  successive differences, each with its round-off margin. The part most
+  useful elsewhere is not pymrm: the closed-loop Gibbs consistency diagnostic
+  with its symbolically derived curl, applicable to any proposed binary
+  mixture model n_i(P, y1) at one temperature with no IAST solve required (a
+  loop that does not close proves inconsistency; one that closes does not
+  prove consistency).
 
 agreement: >
   Everything on this page is structural or solver-versus-closed-form;
@@ -71,48 +70,52 @@ agreement: >
   order); IAST loop closure below 1e-12 <!-- claim: loop_circulation_iast_abs -->.
   The discriminating number: extended Langmuir with unequal capacities leaves
   a loop deficit of 11.9 % <!-- claim: loop_deficit_share_of_scale --> of
-  scale, computed by two assembly-free routes agreeing to below
+  the change of pi A/RT of pure component 1 over the loop's pressure range, computed by two assembly-free routes agreeing to below
   1e-12 <!-- claim: circulation_route_rel_agreement -->, exactly linear in
   m2 - m1, and vanishing at equal capacities. Deviations of the shortcut
   model from IAST on the illustrative pair:
   21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> in total amount (window
   supremum, refined from a scan) and
-  64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> on the dilute
-  component (closed form). Symbolic: eleven identities exactly zero. Printed
+  64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> too low on
+  component 1 when it is the trace component, while a trace of component 2 is
+  51 <!-- claim: trace2_ratio_P10 --> times the IAST amount (closed forms, P = 10). Symbolic: eleven identities exactly zero. Printed
   defects: eq. (11) missing its '+'; the eq.-(21) self-citation; Fig. 6's
   'MARKHAM & BENTON (1950)' vs ref. 8's 1931; ref. 5's impossible Ibid
   volume-year pair (4.6 <!-- claim: ref5_volumes_per_year --> volumes/year);
   'absorbent' [sic]; Serpenskii vs SERPINSKII.
 
 caveats: >
-  NO EXPERIMENTAL CONTENT ANYWHERE, BY SCOPE DECISION STATED UP FRONT. The
+  NO EXPERIMENTAL CONTENT ANYWHERE. The
+  experimental case is left out by choice. The
   paper's four validation systems (methane-ethane and ethylene-CO2 on
-  activated carbon, CO-O2 and propane-propylene on silica gel) live entirely
-  in Figs. 3-10 as points from four external papers, none on disk; even the
-  pure-component inputs exist only as citations and as Fig. 2's
-  already-integrated curves. This page must not be cited as evidence that
+  activated carbon, CO-O2 and propane-propylene on silica gel) are in
+  Figs. 3-10 as points from four external papers, none on disk; the
+  pure-component inputs are given as Fig. 2's already-integrated curves and as
+  the pure ends of the curves in Figs. 4-8. This page must not be cited as evidence that
   IAST describes any real system. If the Szepesy & Illes tables (Acta Chim.
-  Hung. 35, 37/53/245) are acquired, the four comparisons become a natural
-  companion page.
+  Hung. 35, 37/53/245) are acquired, the methane-ethane comparison (Figs. 3
+  and 4) becomes a natural companion page; the other three systems need their
+  own data papers.
 
   TIER 6 BY CONSTRUCTION: pairs L, U and S are illustrative parameter sets
   in arbitrary units, chosen for no physical system, and the page says so at
   every use. The magnitudes of the loop deficit
-  (11.9 % <!-- claim: loop_deficit_share_of_scale --> of scale), the
+  (11.9 % <!-- claim: loop_deficit_share_of_scale --> of the scale defined above), the
   21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> and
-  64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> shortcut errors and
+  64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> shortcut errors, the
+  factor 51 <!-- claim: trace2_ratio_P10 --> for a trace of component 2 and
   the selectivity factor 4.39 <!-- claim: selectivity_dilute_ratio_P1 --> are
   properties of those illustrative parameters; the SIGNS and the structural
-  statements (deficit nonzero iff capacities differ, exactly linear in
-  m2 - m1; selectivity constant iff shapes match) are the claims.
+  statements (for extended Langmuir a deficit nonzero iff the capacities
+  differ, exactly linear in m2 - m1; selectivity constant for isotherms that
+  are log P shifts of each other) are the claims.
 
   EQ. (14), the fugacity form for high pressure, is transcribed and NOT
   exercised: the paper prints no real-gas model to put in it, and the page
-  says so rather than leaving it looking supported. Everything else the
-  paper prints as an equation, (1)-(13) and (15)-(46), is exercised
-  symbolically, numerically, or both; eqs. (1), (2), (4)-(8), (15)-(17) are
-  exercised only through their printed consequences ((9), (17), (19)-(21),
-  (23)-(26)), which is where the paper itself takes them.
+  says so. Re-derived with sympy are eqs. (13), (21), (29), (31), (32), (45)
+  and (46), and eq. (19) for a Langmuir isotherm; the solver uses (19), (22),
+  (26), (28) and (36)-(42), and the path and loop tests use (20) and (21).
+  The other equations are transcribed or cited, not derived.
 
   ORIGIN NOT CONSULTED, and nothing here derives from them: Szepesy & Illes
   (1963), Markham & Benton (1931), Lewis et al. (1950), Bering & Serpenskii
@@ -122,10 +125,16 @@ caveats: >
   inconsistent is the PAPER's, quoted as such; the inconsistency this page
   proves is extended Langmuir's, from its own closed form.
 
-  THE EQUAL-CAPACITY CLOSED FORM AND THE SHAPE-TRANSLATION RESULT are this
-  page's derivations (standard results, stated without attribution because
-  no source was consulted for them); both are proved symbolically on the
-  page rather than cited.
+  THAT EXTENDED LANGMUIR IS CONSISTENT ONLY AT EQUAL CAPACITIES IS KNOWN:
+  Kemball, Rideal and Guggenheim (1948) and Broughton (1948), cited by
+  Ruthven (1984, p. 106); the two 1948 papers were not read. The page
+  re-derives it with sympy. The result for isotherms shifted in log P is
+  derived in words on the page and checked numerically; no source was searched
+  for it beyond the 1965 paper.
+
+  WITH BET ISOTHERMS iast works below the smaller of the two saturation
+  pressures; very close to it the solve can fail, and above it newton usually stops at
+  its starting guess.
 
   WHAT THE PAGE DOES NOT SETTLE: whether ideality (gamma = 1) holds for any
   real mixture (the paper's own empirical claim) and anything dynamic;

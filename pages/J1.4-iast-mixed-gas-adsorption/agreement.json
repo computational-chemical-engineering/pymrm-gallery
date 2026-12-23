@@ -2,10 +2,10 @@
   "page": "J1.4",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -48,6 +48,12 @@
       "value": 4.392304845413265,
       "rtol": 1e-09
     },
+    "selectivity_capacity_only_ratio_P1": {
+      "kind": "value",
+      "value": 1.464101615137754,
+      "rtol": 1e-09,
+      "note": "equal affinity, capacities 1 and 0.5: 4/(1 + sqrt 3)"
+    },
     "pair_L_selectivity_mean": {
       "kind": "value",
       "value": 10.000000000000043,
@@ -59,7 +65,7 @@
       "value": 3.1587177318215117e-12,
       "max": 1e-10,
       "basis": "tolerance",
-      "note": "constant by the shape-translation identity; newton tolerance 1e-13"
+      "note": "constant for a log P shift; newton tolerance 1e-13"
     },
     "equal_m_closed_form_max_rel": {
       "kind": "bound",
@@ -88,6 +94,30 @@
       "kind": "value",
       "value": 0.6417424305044159,
       "rtol": 1e-09
+    },
+    "trace2_ratio_P10": {
+      "kind": "value",
+      "value": 51.00000000000003,
+      "rtol": 1e-09,
+      "note": "closed form, exactly 51"
+    },
+    "trace2_ratio_P1": {
+      "kind": "value",
+      "value": 6.000000000000002,
+      "rtol": 1e-09,
+      "note": "closed form, exactly 6"
+    },
+    "trace2_pure_pressure_ratio": {
+      "kind": "value",
+      "value": 510.00000000000017,
+      "rtol": 1e-09,
+      "note": "P2 at the spreading pressure of pure component 1 at P = 10, over P"
+    },
+    "trace2_solver_vs_closed_rel": {
+      "kind": "value",
+      "value": 1.1726258722921656e-06,
+      "rtol": 0.001,
+      "note": "solver at y2 = 1e-6, P = 10; first-order approach in y2"
     },
     "henry_model_solver_max_rel": {
       "kind": "bound",
@@ -214,7 +244,7 @@
       "kind": "value",
       "value": 0.11916849778016288,
       "rtol": 1e-06,
-      "note": "the magnitude of the deficit as a fraction of the loop's z scale"
+      "note": "magnitude of the deficit over the change of z of pure component 1, P = 0.2 to 1"
     },
     "circulation_route_rel_agreement": {
       "kind": "bound",
@@ -230,12 +260,31 @@
       "basis": "identity",
       "note": "the curl is linear in m2 - m1, its denominator holds no m"
     },
+    "loop_dualsite_closed_abs": {
+      "kind": "bound",
+      "value": 1.6653345369377348e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "mB2 chosen so that the full rectangle closes; the rule is still inconsistent"
+    },
+    "loop_dualsite_lower_half": {
+      "kind": "value",
+      "value": -0.035215898005197865,
+      "rtol": 1e-06,
+      "note": "y1 from 0.2 to 0.5"
+    },
+    "loop_dualsite_upper_half": {
+      "kind": "value",
+      "value": 0.035215898005197616,
+      "rtol": 1e-06,
+      "note": "y1 from 0.5 to 0.8"
+    },
     "shape_translation_selectivity_rel_spread": {
       "kind": "bound",
       "value": 4.651834473179406e-14,
       "max": 1e-10,
       "basis": "tolerance",
-      "note": "exactly constant by the shape identity; nested newton tolerance 1e-13"
+      "note": "exactly constant for a log P shift; nested newton tolerance 1e-13"
     },
     "shape_perturbed_selectivity_rel_spread": {
       "kind": "value",
@@ -311,6 +360,30 @@
       "64 %",
       "64.2 %",
       "0.6417"
+    ],
+    "trace2_ratio_P10": [
+      "51"
+    ],
+    "trace2_pure_pressure_ratio": [
+      "510"
+    ],
+    "trace2_ratio_P1": [
+      "6"
+    ],
+    "trace2_solver_vs_closed_rel": [
+      "1.2e-6"
+    ],
+    "selectivity_capacity_only_ratio_P1": [
+      "1.46"
+    ],
+    "loop_dualsite_closed_abs": [
+      "below 1e-12"
+    ],
+    "loop_dualsite_lower_half": [
+      "-0.035"
+    ],
+    "loop_dualsite_upper_half": [
+      "0.035"
     ],
     "selectivity_dilute1_P1": [
       "13.660254"
@@ -391,9 +464,22 @@
       "m2 = 0.6 in pair L (capacities made unequal)"
     ],
     "unequal_m_nt_dev_windowsup": [
+      "m2 -> m1 in pair U (the models coincide again)",
       "window supremum read off the y1 scan, not refined"
     ],
     "unequal_m_n1_dilute_limit_dev": [
+      "m2 -> m1 in pair U (the models coincide again)"
+    ],
+    "trace2_ratio_P10": [
+      "m2 -> m1 in pair U (the models coincide again)"
+    ],
+    "trace2_ratio_P1": [
+      "m2 -> m1 in pair U (the models coincide again)"
+    ],
+    "trace2_pure_pressure_ratio": [
+      "m2 -> m1 in pair U (the models coincide again)"
+    ],
+    "selectivity_capacity_only_ratio_P1": [
       "m2 -> m1 in pair U (the models coincide again)"
     ],
     "loop_circulation_ext_langmuir": [
@@ -474,6 +560,18 @@
     "selectivity_dilute1_solver_vs_closed_rel_y1em7": [
       "dilute selectivity read at y1 = 0.1 instead of the limit"
     ],
+    "trace2_solver_vs_closed_rel": [
+      "trace of component 2 read at y2 = 0.1 instead of 1e-6"
+    ],
+    "loop_dualsite_closed_abs": [
+      "second site of equal capacities (nothing cancels the first site)"
+    ],
+    "loop_dualsite_lower_half": [
+      "second site of equal capacities (nothing cancels the first site)"
+    ],
+    "loop_dualsite_upper_half": [
+      "second site of equal capacities (nothing cancels the first site)"
+    ],
     "selectivity_dilute1_P1": [
       "pair L (equal shape) in place of pair U"
     ],
@@ -500,12 +598,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
-  },
-  "rows_nan": {
-    "unequal_m_nt_dev_windowsup": [
-      "m2 -> m1 in pair U (the models coincide again)"
-    ]
+    "defined": 30,
+    "recorded": 30
   }
 }
