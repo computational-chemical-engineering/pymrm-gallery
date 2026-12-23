@@ -9,10 +9,10 @@ import math
 import numpy as np
 from pymrm.checks import find_roots, observed_orders
 
-from closed_form import gcrit_vol, phi_eq
+from closed_form import fronts, gcrit_vol
 from model import Bed, exact_drift_fn
 
-__all__ = ["one_root", "root_exact", "root_be", "ladder", "phi_css", "target", "nt_of", "slope_identity", "balance",
+__all__ = ["one_root", "root_exact", "root_be", "ladder", "phi_css", "target", "feed_front", "nt_of", "slope_identity", "balance",
            "TARGET"]
 
 TARGET = 1.0 / 4000.0      # Skarstrom's drier: 4000 ppm in, about one mol part per million out (cols. 8, 9)
@@ -75,16 +75,43 @@ def phi_css(P, gamma, n, *, equilibrium=True, coupled=False, P_bed=None, krylov=
 _CACHE = {}
 
 
-def target(P, n, coupled, lo=1.15, hi=1.5, n_scan=5, **bed_kw):
-    """Purge ratio at which the finite-rate cyclic steady state gives ``phi = 1/4000`` (G13), a root of ``log(4000 phi)``."""
-    key = (tuple(sorted(P.items())), n, coupled, lo, hi, n_scan, tuple(sorted(bed_kw.items())))
+def feed_front(P):
+    """Closed-form position of the feed front at the end of the feed step (``fronts``, ``z2``); raises when it reaches 1.
+
+    The front has then left the bed, and no purge gives a pure product.
+    """
+    z2 = fronts(P, 1.0)["z2"]
+    if z2 >= 1.0:
+        raise ValueError(f"the feed front travels {z2:.2f} bed lengths by the end of the feed step (thetaF = "
+                         f"{P['thetaF']}): no purge gives a pure product; use a longer bed or a shorter feed step")
+    return z2
+
+
+def target(P, n, coupled, lo=1.15, hi=1.5, n_scan=5, purity=TARGET, **bed_kw):
+    """Purge ratio at which the finite-rate cyclic steady state gives ``phi = purity`` (G13).
+
+    A root of ``log(phi / purity)`` on ``[lo, hi]``. The default bracket is the one of the page's case; for another
+    bed or purity give ``lo`` and ``hi``. Raises when the feed front leaves the bed (:func:`feed_front`) and, with
+    the product concentration at both ends of the bracket, when the bracket holds no root.
+    """
+    feed_front(P)
+    key = (tuple(sorted(P.items())), n, coupled, lo, hi, n_scan, purity, tuple(sorted(bed_kw.items())))
     if key not in _CACHE:
         bed = Bed(P, n, nt_of(n), 1.3, coupled=coupled, **bed_kw)
 
         def f(g):
             bed.set_gamma(g)
-            return math.log(bed.css()[1] / TARGET)
-        _CACHE[key] = one_root(f, lo, hi, f"purge target, n = {n}, coupled = {coupled}", n_scan=n_scan, xtol=1e-9)
+            return math.log(bed.css()[1] / purity)
+        try:
+            _CACHE[key] = one_root(f, lo, hi, f"purge target, n = {n}, coupled = {coupled}", n_scan=n_scan, xtol=1e-9)
+        except RuntimeError as err:
+            a, b = f(lo), f(hi)
+            if a * b < 0.0:
+                raise
+            raise ValueError(f"no purge between {lo} and {hi} feed volumes gives phi = {purity:.3g}: phi is "
+                             f"{purity * math.exp(a):.3g} at {lo} and {purity * math.exp(b):.3g} at {hi}; "
+                             + ("give a larger hi, or a longer bed or shorter step if phi hardly falls with the purge"
+                                if a > 0.0 else "give a smaller lo")) from err
     return _CACHE[key]
 
 

@@ -8305,8 +8305,8 @@ models:
     description: >
       Skarstrom's 1960 patent sizes the purge of a heatless drier by equating the actual volume of low-pressure purge
       with that of the high-pressure total primary effluent. This page derives where the equilibrium theory of the
-      cycle puts that boundary, finds it again as an extrapolated root of the one-cycle patch drift in pymrm, and
-      compares it with the purge target from the finite-rate cyclic steady state.
+      four-step cycle puts that boundary, finds it again in a pymrm solution of the cycle, and shows that at finite rates
+      the purge for a pure product depends on whether adsorption continues while the pressure changes.
     section: J
     status: published
     page: pages/J1.11-skarstrom-psa-cycle/
@@ -8320,10 +8320,12 @@ models:
       - the equilibrium cyclic steady state of the four-step cycle (feed pressurisation, feed, countercurrent blowdown,
         purge), with closed-form front positions plotted alongside pymrm profiles and a quantitative check of the
         relative product concentration at gamma = 0.3 and Pe = infinity
-      - whether 10 % more or less purge than the equilibrium boundary meets the stated cleaning or filling criterion, and
-        what Skarstrom's equality leaves in the product for CO2 on silica gel
-      - the purge needed for a chosen product purity at Ruthven's printed LDF and dispersion values, with the second
-        bed supplying the purge
+      - what a tenth more or less purge than the equilibrium boundary, and Skarstrom's equality, leave in the product for
+        CO2 on silica gel
+      - the purge needed for a chosen product purity at Ruthven's printed k and Pe, with the second bed supplying the
+        purge, if adsorption continues during the pressure steps
+      - the product and the start-up of the same cycle without adsorption in the pressure steps, against two points read
+        from Ruthven's Fig. 11.22
     pymrm_api:
       - construct_convflux_upwind
       - construct_grad
@@ -8354,7 +8356,7 @@ models:
         note: "Not on disk, not read; the page uses Ruthven's presentation of the equilibrium theory with the correction to eq. 11.8."
       - authors: ["Chan, Y. N. I.", "Hill, F. B.", "Wong, Y. W."]
         container: "Chemical Engineering Science 36, 243 (1981) (Ruthven ref. 27)"
-        note: "Not on disk, not read; Ruthven attributes the results in Fig. 11.20 to Chan, Hill and Wong; the page derives the ratio."
+        note: "Not on disk, not read; Ruthven (p. 363) says that they derived the critical purge-feed ratio and reprints their curves (Fig. 11.20) without the formula; the page derives the ratio again from his equations."
       - authors: ["Mitchell, J. E.", "Shendalman, L. H."]
         container: "AIChE Symposium Series 69(134), 25 (1973) (Ruthven ref. 29)"
         note: "Not on disk; Table 11.5 is used as Ruthven prints it; no experimental point is reproduced."
@@ -8367,8 +8369,8 @@ models:
       status: complete
       note: >
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
-        worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
-        prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
+        worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. Two points of
+        Fig. 11.22 were read by eye. The patent prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
     related: [J1.9, J1.10, J1.5, J1.12, J1.26]
 
   - id: J1.12

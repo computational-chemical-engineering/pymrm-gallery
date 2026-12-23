@@ -33,7 +33,10 @@ reference_read_from:
   doi: null
   note: >
     Second document, not a reprint of the patent: equilibrium theory (eqs. 11.5-11.9, Fig. 11.20), the dynamic model
-    (Table 11.4) and the parameter set (Table 11.5) read from its page images.
+    (Table 11.4) and the parameter set (Table 11.5) read from its page images. Two points of Fig. 11.22 (Pe = 1000,
+    k = 0.0467) were read by eye: C/C0 = 0.10 at half cycle 8 and 0.04 at half cycle 16, error 0.01, two independent
+    readings (0.10 and 0.045, 0.098 and 0.041). The curve was not digitised. That the ordinate is the end of the feed
+    step and that the beds start saturated are inferred.
 
 origin_not_consulted:
   - authors: ["Shendalman, L. H.", "Mitchell, J. E."]
@@ -41,7 +44,7 @@ origin_not_consulted:
     note: "Not on disk, not read; the page uses Ruthven's presentation of the equilibrium theory with the correction to eq. 11.8."
   - authors: ["Chan, Y. N. I.", "Hill, F. B.", "Wong, Y. W."]
     container: "Chemical Engineering Science 36, 243 (1981) (Ruthven ref. 27)"
-    note: "Not on disk, not read; Ruthven attributes the results in Fig. 11.20 to Chan, Hill and Wong; the page derives the ratio."
+    note: "Not on disk, not read; Ruthven (p. 363) says that they derived the critical purge-feed ratio and reprints their curves (Fig. 11.20) without the formula; the page derives the ratio again from his equations."
   - authors: ["Mitchell, J. E.", "Shendalman, L. H."]
     container: "AIChE Symposium Series 69(134), 25 (1973) (Ruthven ref. 29)"
     note: "Not on disk; Table 11.5 is used as Ruthven prints it; no experimental point is reproduced."
@@ -51,7 +54,7 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py, studies.py]
-runtime_seconds: 300
+runtime_seconds: 370
 datasets:
   - ruthven-1984-table-11-5.csv
   - skarstrom-1960-printed.csv
@@ -59,7 +62,8 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - the verdicts fixed before the run: the boundary is found again as the extrapolated root of the one-cycle drift within 1e-8 <!-- claim: r3_root_gap_to_closed_form --> of r^beta', exceeding 1 by at least 0.01 <!-- claim: r3_root_above_skarstrom -->, observed orders inside the windows fixed before the run; at cyclic steady state of the equilibrium CO2 case the relative product concentration at 1.1 gamma_c is below 1e-4 <!-- claim: r4_phi_110_max --> and at 0.9 gamma_c above 1e-2 <!-- claim: r4_phi_090_min -->, at Skarstrom's equality 0.0054 <!-- claim: r4_G9_100 --> in closed form; the finite-rate target is 1.27 <!-- claim: r5_target_coupled --> coupled and 1.24 <!-- claim: r5_target_clean --> clean"
+  - "PRIMARY - the verdicts fixed before the run: the boundary is found again as the extrapolated root of the one-cycle drift within 1e-8 <!-- claim: r3_root_gap_to_closed_form --> of r^beta', exceeding 1 by at least 0.01 <!-- claim: r3_root_above_skarstrom -->, observed orders inside the windows fixed before the run; at cyclic steady state of the equilibrium CO2 case the relative product concentration at 1.1 gamma_c is below 1e-4 <!-- claim: r4_phi_110_max --> and at 0.9 gamma_c above 1e-2 <!-- claim: r4_phi_090_min -->, at Skarstrom's equality 0.0054 <!-- claim: r4_G9_100 --> in closed form; the finite-rate target, with adsorption in all four steps, is 1.27 <!-- claim: r5_target_coupled --> coupled and 1.24 <!-- claim: r5_target_clean --> clean"
+  - "the start-up of the two beds without adsorption in the pressure steps against two points of Ruthven's Fig. 11.22 read by eye: within the reading error of 0.01 <!-- claim: r5_fig22_noexchange_gap -->; with adsorption in all steps, or in all but the blowdown, at least 0.02 <!-- claim: r5_fig22_exchange_gap --> off"
   - "two routes: every check value in data/check_values.csv agrees within its own tolerance (closed forms of a separate script and two finite-volume roots); cyclic steady state by GMRES against successive substitution; the trace balance of one cycle closes from face values; the exact-time drift root against its backward-Euler limit"
   - "V3, the closed-form purity against the cyclic steady state at gamma = 0.3 at Pe = infinity (G9's hypothesis, no dispersion): the observed order is 1.01 <!-- claim: v3_order --> (inside the window fixed before the run), and the first-order extrapolation is within 1e-7 <!-- claim: v3_extrapolated_gap --> of the closed form"
 
@@ -69,7 +73,8 @@ adds: >
   compute_boundary_values), finds the drift root and the finite-rate purge target as roots (find_roots) and gives
   observed_orders for the ladders. The model is linear, so no newton and no NumJac are used; the cyclic steady state is one
   GMRES solve. The closed forms of equilibrium theory are the answer to where the boundary is; pymrm adds the solution
-  of the cycle they idealise, the finite-rate target and the two-bed coupling.
+  of the cycle they idealise, the two-bed coupling, and the finite-rate product with and without adsorption in the
+  pressure steps.
 
 agreement: >
   Skarstrom's printed purge arithmetic agrees with the printed digits within half a unit of the last printed digit in every
@@ -79,6 +84,9 @@ agreement: >
 
 caveats: >
   The finite-rate results use the page's chosen pressure history, pressurisation boundary conditions and pressure-step
-  dispersion and mass-transfer prescriptions. Equilibrium theory is isothermal, linear and trace; Ruthven reports large
+  dispersion and mass-transfer prescriptions. The purge target holds for adsorption that continues in the pressure
+  steps; without it in either step the product at 2 feed volumes is still more than four
+  <!-- claim: r5_noexchange_over_target --> times the target (Ruthven's Table 11.4 prints the blowdown without adsorption and no
+  balance for the pressurisation). Equilibrium theory is isothermal, linear and trace; Ruthven reports large
   deviations from experiment for this system. Dispersion leaves the interior drift root unchanged when D is uniform in z
   within each step and endpoint contributions are negligible.
