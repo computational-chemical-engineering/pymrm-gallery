@@ -1415,3 +1415,11 @@
   metric: c5_eM_max
   date: 2026-12-23
   reason: "the value 0.424 belonged to row 2 of Table 6 at 15 bar, a pressure at which that run was not made; at its own pressure the largest methanol deviation is +31 %, stated in the text"
+- page: F3.1
+  metric: vkh_worst_ha_over_ei
+  date: 2026-12-23
+  reason: "the ratio Ha/E_i at the worst point is not a rule (1.65, 2.47 and 3.9 at E_i = 5, 20 and 100), so the page no longer states it; vkh_worst_ha still holds the worst point"
+- page: F3.1
+  metric: decoursey_worst_ha_over_ei
+  date: 2026-12-23
+  reason: "the ratio Ha/E_i at the worst point is not a rule: the worst Ha hardly depends on E_i (1.30 to 1.43 at E_i = 5 to 100); replaced by decoursey_worst_ha_lowest beside decoursey_worst_ha"
