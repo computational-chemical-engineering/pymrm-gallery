@@ -27,22 +27,22 @@
 # **Catalog ID:** `A3.7` · **Structures:** `S3` (1-D steady convection with a
 # linear sink), `S4` (1-D transient PDE coupled to a lumped phase) · **Tier:** T1
 #
-# **At one worked point, a $k_\mathrm{L}a$ measured by the dynamic gassing-out method comes out 19.1 % too
-# low in pure water and 45.4 % too low in a strong ionic solution when the gas loses
-# oxygen on its way up and the evaluation holds it at the inlet composition.** This is
-# computed for one case: a 2600 L vessel at a superficial gas velocity of 0.5 cm/s and
-# the middle of the correlation's power range, plug-flow gas that starts at the inlet
-# composition, the true $k_\mathrm{L}a$ from van 't Riet's correlation (1979), a fit
-# between 20 and 80 % of saturation, and an assumed gas holdup of 0.10 and Henry
-# constant of 30. The depletion causes the error, not the plug flow: a perfectly mixed
-# gas gives larger errors. So does nitrogen left in the bubbles at the start, as after
-# gassing out. Van 't Riet's review warns of the effect and refers to Dunn and Einsele
-# (1975) and Dang et al. (1977) for corrections; neither was read for this page.
+# **In one computed case, a $k_\mathrm{L}a$ evaluated from a gassing-out test comes out 19.1 % too
+# low in pure water and 45.4 % too low in a strong ionic solution, because the gas
+# loses oxygen on its way up while the evaluation holds it at the inlet composition.** In
+# such a test the oxygen is stripped from the liquid and its return is followed after the
+# air is switched on. The case is a 2600 L stirred vessel at a superficial gas velocity of
+# 0.5 cm/s and the geometric middle of the correlation's power range, with plug-flow gas
+# that starts at the inlet composition, the true $k_\mathrm{L}a$ from van 't Riet's correlation
+# (1979), and an assumed gas holdup of 0.10 and Henry constant (gas over liquid
+# concentration) of 30. At this point a perfectly mixed gas, or nitrogen left in the
+# bubbles at the start, makes both errors larger. Van 't Riet's review warns of the effect
+# and refers to Dunn and Einsele (1975) and Dang et al. (1977) for corrections; neither was
+# read for this page.
 #
-# With nitrogen in the bubbles at the start the two errors are 24.4 % and 71.6 %; with
-# a perfectly mixed gas that starts at the inlet composition they are 27.3 % and
-# 48.4 %. The ionic error also depends on the assumed holdup: 53 % at 0.05 and 23 % at
-# 0.20.
+# The ionic value depends on the assumptions: changing the holdup, the Henry constant, the
+# start gas, the gas mixing or the fit window one at a time moves it between 22.6 % and
+# 71.6 % over the values tried (Validation).
 #
 # The correlation predicts volumetric oxygen transfer in a stirred vessel from two
 # numbers, the power the impeller puts into the liquid and the superficial gas
@@ -380,7 +380,7 @@ for k, v in P0.items():
 # the transient is monolithic backward Euler for both phases, one LU
 # factorisation for every step.
 #
-# **One group governs the whole thing.** A gas parcel spends
+# **One group governs the quasi-steady error, two the transient.** A gas parcel spends
 # $\tau_\mathrm{G} = \epsilon H_\mathrm{t}/v_\mathrm{s}$ in the column (the
 # review's eq. 3) and is stripped at $(1-\epsilon)k/\epsilon$ per unit gas volume;
 # a driving force $u$ in liquid units is $Hu$ in gas units, so
@@ -389,8 +389,9 @@ for k, v in P0.items():
 #   = \frac{(1-\epsilon)\,k\,\tau_\mathrm{G}}{\epsilon H}
 #   = \frac{(1-\epsilon)\,k\,H_\mathrm{t}}{v_\mathrm{s}H}\;}$$
 #
-# and the holdup cancels except through $(1-\epsilon)$. **This is not the
-# review's criterion.** The review compares $\tau_\mathrm{G}$ with
+# and the holdup cancels except through $(1-\epsilon)$. The quasi-steady error
+# depends on $N_\mathrm{G}$ alone. The transient depends on $\tau_\mathrm{G}k$ as well, which
+# is the group in the review's criterion. The review compares $\tau_\mathrm{G}$ with
 # $1/k_\mathrm{L}A$, which is $N_\mathrm{G}$ *without* the factor
 # $(1-\epsilon)/(\epsilon H)$, printed for the worked case in Results 5. That
 # factor is below one when $\epsilon > 1/(1+H)$, also printed there. The two groups
@@ -536,9 +537,10 @@ def algebra(C=CORR, P=P0, W=W0):
         A[f"phi_ionic_{tag}"] = phi_i(height(V, t, W["geometry"]))
         A[f"bias_ionic_{tag}"] = 1.0 - A[f"phi_ionic_{tag}"]
     # Figure 4's largest vessel at its own gas velocities, quasi-steady: lowest P/V with the
-    # highest velocity, and the window centre with the lowest velocity
+    # highest velocity, and 1000 W/m3, the gridline
+    # to the right of both points, with the lowest velocity
     V_b, v_lo, v_hi = P["big_ion"]
-    for tag, pv, v in (("lo", pv_w[0], v_hi), ("hi", pv0, v_lo)):
+    for tag, pv, v in (("lo", pv_w[0], v_hi), ("hi", 1000.0, v_lo)):
         A[f"bias_ionic_4400L_{tag}"] = 1.0 - float(phi_closed(stripping_number(
             float(kc(C, "ionic", pv, v)), height(V_b * 1e-3, th, W["geometry"]), v, eps, Henry)))
     A["_eps_sweep"] = {e: phi_i(H_t, e) for e in (0.05, 0.10, 0.20)}
@@ -874,9 +876,9 @@ dep = pd.DataFrame([dict(branch=br, kLA=A[f"kLA_{tag}_worked"], N_G=A[f"NG_times
 print(dep.to_string(index=False, float_format=lambda v: f"{v:9.4f}"))
 print(f"\ntau_G = {A['tau_G_worked']:.1f} s; eq. 9 predicts {A['k_ratio_worked']:.1f}x eq. 8's "
       "transfer coefficient here, hence the same factor on N_G")
-print("`tauG_times_kLA` is the review's OWN criterion; `N_G` is the one the balance gives.")
+print("`tauG_times_kLA` is the review's criterion; `N_G` sets the quasi-steady error. The transient depends on both.")
 print(f"they differ by the factor (1-eps)/(eps H) = {A['criterion_factor']:.4f}, "
-      "which the review's criterion omits;")
+      "the review's criterion has no Henry constant in it;")
 print(f"the factor is below one for a holdup above 1/(1+H) = {100*A['criterion_eps_threshold']:.1f} %.")
 print(f"V as dispersion volume: at eps = {EPS} the dispersion height is larger by (1-eps)^(-1/3), "
       f"+{100*A['dispersion_height_NG_effect']:.1f} % on N_G")
@@ -895,7 +897,7 @@ print(f"\nionic quasi-steady bias: {100*A['bias_ionic_2p5L']:.1f} % at {P0['v_pr
       f"{100*A['bias_ionic_5100L']:.1f} % at {P0['v_printed'][1]:g} L")
 print(f"Figure 4's own largest vessel, {P0['big_ion'][0]:g} L at {P0['big_ion'][1]} and {P0['big_ion'][2]} m/s: "
       f"{100*A['bias_ionic_4400L_lo']:.1f} % at P/V = {P0['pv_win'][0]:.0f} W/m3 and the higher velocity, "
-      f"{100*A['bias_ionic_4400L_hi']:.1f} % at {PV0:.0f} W/m3 and the lower one")
+      f"{100*A['bias_ionic_4400L_hi']:.1f} % at 1000 W/m3 and the lower one")
 
 fig, ax = plt.subplots(figsize=(6.0, 4.0))
 for (br, _), col, lab in zip(BRANCHES, ("C0", "C3"), ("eq. 8, pure water", "eq. 9, ionic")):
@@ -928,8 +930,9 @@ ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.show()
 # **The branch matters more here than anywhere else on the page.** The whole
 # difference between the branches comes from the four constants: eq. 9 predicts
 # several times the transfer coefficient at this point (printed above), hence the
-# same factor on the stripping number in the same gas stream. The ionic error is
-# above the 20 to 40 % accuracy the review claims for its formulas.
+# same factor on the stripping number in the same gas stream. At the assumed holdup
+# and Henry constant the ionic error is above the 20 to 40 % accuracy the review claims for
+# its formulas; at a holdup of 0.20 or $H$ = 40 it is inside it (Validation).
 #
 # And across the vessel sizes the review's own legends print, the effect grows
 # with the volume, which is the review's sentence *"Problems become more serious at
@@ -943,8 +946,13 @@ ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.show()
 # Four qualifications.
 #
 # **The worked point combines a large vessel with a low gas velocity, and Figure 4 has
-# no such row.** Its largest vessel, 4400 L, was run at 3.6 and 4.6 cm/s, where the
-# same quasi-steady estimate gives the much smaller errors printed above. Its rows
+# no such row.** Its largest vessel, 4400 L (Smith et al., 1977), was run at 3.6 and
+# 4.6 cm/s, and both points lie to the left of the 1000 W/m³ gridline, where the same
+# quasi-steady estimate gives the much smaller errors printed above. Whether these data
+# carry the error is unknown: the review describes a design of Smith et al. in which *"all
+# N₂ bubbles are allowed to escape"* after gassing out, with a model for it (p. 358), and
+# shows their results only for the $P/V$ range *"in which the gas holdup cannot be of
+# influence"* (p. 361). Its rows
 # below 0.5 cm/s are vessels of 2.5 and 5 L. The 5100 L vessel was measured in
 # pure water by light transmission, so the ionic value at that volume belongs to no
 # measurement.
@@ -1196,7 +1204,9 @@ print(f"Headline (two-axis limits): eq. 2 under-reports by {100*TR['pure_water']
 # at 0.05 and 0.20, and $H$ at 20 and 40. The last case is a vessel of its own, chosen
 # so that $N_\mathrm{G}$ is small while the review's $\tau_\mathrm{G}k_\mathrm{L}A$ is
 # not, with nitrogen in the gas at the start as the review describes the method (p.
-# 357: *"deoxygenated by passing, for example, nitrogen through it"*). Each value is a
+# 357: *"deoxygenated by passing, for example, nitrogen through it"*).
+# The review knows the problem of the nitrogen bubbles and describes a design of Smith et al.
+# (1977) that lets them escape first (p. 358). Each value is a
 # first-order Richardson limit in step and cells.
 
 # %%
@@ -1697,7 +1707,7 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # depletion of the gas: in the quasi-steady limit eq. 2 returns $\varphi(N_\mathrm{G})$
 # times the truth for plug-flow gas and $1/(1+N_\mathrm{G})$ times for a perfectly
 # mixed one. The review's $\tau_\mathrm{G}k_\mathrm{L}A$ tells whether that limit
-# applies. If it is not well below one, the result can depend on the gas present at the
+# applies. If it is not well below one, and lower still for a mixed gas, the result can depend on the gas present at the
 # start and on the fit window: after gassing out with nitrogen, $N_\mathrm{G}$ = 0.25
 # with $\tau_\mathrm{G}k_\mathrm{L}A$ = 2.5 gives a value 36 % low where $\varphi$
 # predicts 12 % (Validation prints this case). A faster electrode does not remove this

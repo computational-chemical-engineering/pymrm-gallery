@@ -226,9 +226,9 @@ def stripping_number(k, H_t, v_s, eps, Henry):
 
         N_G = (1-eps) k tau_G / (eps H) = (1-eps) k H_t / (v_s H)
 
-    and the gas holdup cancels except through (1-eps). The review's own
-    criterion for this problem, tau_G against 1/(k_L A), omits the factor
-    (1-eps)/(eps H).
+    and the gas holdup cancels except through (1-eps). The review's
+    criterion, tau_G against 1/(k_L A), is a second group: it differs by the
+    factor (1-eps)/(eps H) and tells whether the quasi-steady limit applies.
 
     Parameters
     ----------

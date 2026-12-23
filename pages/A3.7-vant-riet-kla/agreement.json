@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -335,7 +335,7 @@
     },
     "bias_ionic_4400L_hi": {
       "kind": "value",
-      "value": 0.15093213528730087,
+      "value": 0.08999642044540801,
       "rtol": 1e-06
     },
     "eq3_forms_gap": {

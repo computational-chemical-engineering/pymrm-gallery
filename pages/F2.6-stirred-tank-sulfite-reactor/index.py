@@ -264,13 +264,14 @@ for k, v in {**P0, "tol": TOLS, "orders": ORD, "kL_floor": KL_FLOOR}.items():
 # 2. The legends of Figures 1-4 cite an equation number one lower than the text
 #    (Figure 4's lines say "equation (8)" for eq. 9). Not used: only the $v_S$ and
 #    salt columns are read.
-# 3. Eq. 9's $v_S^{0.2}$ is not resolved by the data: with the prefactor refitted,
-#    deleting it costs less than the review's accuracy (the value is printed below
-#    from A3.7's claims). This matters: $\mathrm{Al} \propto v_S^{-0.2}$, so the
+# 3. Deleting eq. 9's $v_S^{0.2}$, with the prefactor refitted, costs less than the
+#    upper end of the review's accuracy (the value is printed below from A3.7's claims);
+#    whether the data resolve the exponent cannot be said without them. This matters: $\mathrm{Al} \propto v_S^{-0.2}$, so the
 #    $v_S$ direction of the box rests on that exponent. The page keeps eq. 9 as
 #    printed and does not refit it.
-# 4. Eq. 2's gassing-out readings, the source of most of eq. 9's data, are biased
-#    low on the ionic branch at the window centre (value below, from A3.7). Eq. 9
+# 4. Eq. 2's gassing-out readings, the source of most of eq. 9's data, can be low
+#    when the gas is depleted. The value below, from A3.7, is for one worked point
+#    (2600 L at 0.5 cm/s); Figure 4 has no such row. Eq. 9
 #    as fitted contains whatever bias its data had; a $k_\mathrm{L}A$ higher than
 #    eq. 9 lowers $\mathrm{Al}$. The page takes eq. 9 at face value and says so.
 # 5. The "1-4 x 10^-4" sentence is garbled ("a factor in excess of 1-4"); A3.7

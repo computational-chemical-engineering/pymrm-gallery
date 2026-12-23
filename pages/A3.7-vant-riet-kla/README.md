@@ -1,21 +1,21 @@
 # A3.7: van 't Riet's k_L a correlation for stirred vessels, and what gas depletion does to a measured k_L a
 
-**At one worked point, a `k_L a` measured by the dynamic gassing-out method comes out 19.1 % <!-- claim: bias_pure_transient --> too
-low in pure water and 45.4 % <!-- claim: bias_ionic_transient --> too low in a strong ionic solution when the gas loses
-oxygen on its way up and the evaluation holds it at the inlet composition.** This is
-computed for one case: a 2600 L vessel at a superficial gas velocity of 0.5 cm/s and
-the middle of the correlation's power range, plug-flow gas that starts at the inlet
-composition, the true `k_L a` from van 't Riet's correlation (1979), a fit
-between 20 and 80 % of saturation, and an assumed gas holdup of 0.10 and Henry
-constant of 30. The depletion causes the error, not the plug flow: a perfectly mixed
-gas gives larger errors. So does nitrogen left in the bubbles at the start, as after
-gassing out. Van 't Riet's review warns of the effect and refers to Dunn and Einsele
-(1975) and Dang et al. (1977) for corrections; neither was read for this page.
+**In one computed case, a `k_L a` evaluated from a gassing-out test comes out 19.1 % <!-- claim: bias_pure_transient --> too
+low in pure water and 45.4 % <!-- claim: bias_ionic_transient --> too low in a strong ionic solution, because the gas
+loses oxygen on its way up while the evaluation holds it at the inlet composition.** In
+such a test the oxygen is stripped from the liquid and its return is followed after the
+air is switched on. The case is a 2600 L stirred vessel at a superficial gas velocity of
+0.5 cm/s and the geometric middle of the correlation's power range, with plug-flow gas
+that starts at the inlet composition, the true `k_L a` from van 't Riet's correlation
+(1979), and an assumed gas holdup of 0.10 and Henry constant (gas over liquid
+concentration) of 30. At this point a perfectly mixed gas, or nitrogen left in the
+bubbles at the start, makes both errors larger. Van 't Riet's review warns of the effect
+and refers to Dunn and Einsele (1975) and Dang et al. (1977) for corrections; neither was
+read for this page.
 
-With nitrogen in the bubbles at the start the two errors are 24.4 % <!-- claim: bias_pure_inert_start --> and 71.6 % <!-- claim: bias_ionic_inert_start -->; with
-a perfectly mixed gas that starts at the inlet composition they are 27.3 % <!-- claim: bias_pure_mixed_transient --> and
-48.4 % <!-- claim: bias_ionic_mixed_transient -->. The ionic error also depends on the assumed holdup: 53.2 % <!-- claim: bias_ionic_eps05 --> at 0.05 and 22.6 % <!-- claim: bias_ionic_eps20 --> at
-0.20.
+The ionic value depends on the assumptions: changing the holdup, the Henry constant, the
+start gas, the gas mixing or the fit window one at a time moves it between 22.6 % <!-- claim: bias_ionic_eps20 --> and
+71.6 % <!-- claim: bias_ionic_inert_start --> over the values tried (Validation).
 
 The correlation has two branches:
 `k_L A = 2.6e-2 (P/V)^0.4 v_s^0.5` for water and
@@ -118,7 +118,9 @@ exactly what the legends are and are not.
    at `T/H = 0.5` against 38.0 % <!-- claim: bias_ionic_TH15 --> at `T/H = 1.5`.
    The worked point combines a large vessel with a low gas velocity, and Figure 4 has no
    such row: its 4400 L data are at 3.6 and 4.6 cm/s, where the same quasi-steady
-   estimate gives 4.7 % <!-- claim: bias_ionic_4400L_lo --> (500 W/m³, 4.6 cm/s) to 15.1 % <!-- claim: bias_ionic_4400L_hi --> (window centre, 3.6 cm/s).
+   estimate gives 4.7 % <!-- claim: bias_ionic_4400L_lo --> (500 W/m³, 4.6 cm/s) to 9.0 % <!-- claim: bias_ionic_4400L_hi --> (1000 W/m³, 3.6 cm/s;
+   both points lie below that power). Whether these data carry the error is unknown: Smith et al.
+   (1977) let the nitrogen bubbles escape first and used a model for it (review, p. 358).
 
 **This is a self-consistency statement, not a correction.** If the underlying
 measurements were biased low by φ, eq. 9 as fitted already contains that bias.
@@ -148,7 +150,7 @@ Results 1 to 4 are `numpy`. To the measurement underneath it, a number at one wo
 point. The
 upwind convection operator with an outflow outlet, the divergence and the face
 reads discretise the gas column exchanging with a well-mixed liquid; with them the
-page gives the governing group `N_G = (1-ε) k H_t/(v_s H)`, beside the
+page gives the depletion group `N_G = (1-ε) k H_t/(v_s H)`, beside the
 review's `τ_G · k_L A` (they differ by `(1-ε)/(ε H)`, 0.300 <!-- claim: criterion_factor --> here), and the bias in a measured `k_L A`
 listed above. `N_G` gives the depletion, `τ_G · k_L A` tells whether the quasi-steady
 estimate applies: with nitrogen at the start, `N_G` = 0.25 <!-- claim: demo_N_G --> and `τ_G · k_L A` = 2.5 <!-- claim: demo_tauG_kLA -->, eq. 2 is
@@ -214,6 +216,14 @@ pre-equilibrated one moves from 0.435 <!-- claim: kapp_over_k_ionic_w19 --> to
 - 2026-12-23: said that the literature list "runs to a column and a half" and that the text
   spends "most of its length judging measuring methods". The list fills about one column,
   and the part on `k_L A` results and vessel geometry is longer than the part on methods.
+- 2026-12-23: called the ionic `v_s` exponent "inside its own error bar" and "not resolved". No
+  data are used here, so the page cannot say that; deleting the term costs 26.4 % <!-- claim: null_ion_beta0_cost -->, between
+  the 20 and 40 % ends of the review's accuracy.
+- 2026-12-23: called the low corner of the ion ratio "An internal inconsistency in the
+  review". It is a tension: an error of 21 % <!-- claim: error_each_to_reach_floor --> on each equation closes it, and the review
+  gives each 20 to 40 %.
+- 2026-12-23: said that "A fermentation broth is on the ionic side". The review does not say
+  where a broth belongs.
 
 ## Rebuilding
 
