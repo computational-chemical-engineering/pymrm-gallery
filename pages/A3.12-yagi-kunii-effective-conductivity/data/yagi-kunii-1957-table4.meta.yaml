@@ -73,9 +73,8 @@ known_issues:
      printed defect and measures what using it would cost."
 
 not_transcribed:
-  - "Figures 13 to 17, the authors' own measured ke0/kg against mean bed temperature.
-     They are the paper's only measurement of its own, they are figures, and digitising
-     them needs a maintainer review that is not available. Scoped out explicitly."
+  - "Figures 14 to 17, the authors' own measured ke0/kg against mean bed temperature.
+     Figure 13 is in yagi-kunii-1957-figure13-markers.csv."
 
 columns:
   - {name: solid, unit: "-", description: "packing as printed"}
