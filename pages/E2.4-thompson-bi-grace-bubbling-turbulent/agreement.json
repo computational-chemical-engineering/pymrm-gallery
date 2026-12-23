@@ -590,6 +590,201 @@
       "value": 0.09297204567784156,
       "rtol": 1e-06
     },
+    "w_box_lo": {
+      "kind": "value",
+      "value": 0.4872459931203861,
+      "rtol": 1e-06
+    },
+    "w_box_hi": {
+      "kind": "value",
+      "value": 0.8102144381538974,
+      "rtol": 1e-06
+    },
+    "sc10_frac_eps048": {
+      "kind": "value",
+      "value": 0.12288587035324271,
+      "rtol": 1e-06
+    },
+    "sc10_frac_eps0513": {
+      "kind": "value",
+      "value": 0.23913643710805485,
+      "rtol": 1e-06
+    },
+    "f_ls_hi_inputs": {
+      "kind": "value",
+      "value": 0.20145894349595106,
+      "rtol": 1e-06
+    },
+    "bias_m1_highU": {
+      "kind": "value",
+      "value": 2.1267492108582573,
+      "rtol": 1e-06
+    },
+    "bias_mstar_highU": {
+      "kind": "value",
+      "value": 0.2765682294234786,
+      "rtol": 1e-06
+    },
+    "blend_gamma485_rms": {
+      "kind": "value",
+      "value": 0.5321067728020146,
+      "rtol": 1e-06
+    },
+    "blend_logistic485_rms": {
+      "kind": "value",
+      "value": 0.558347400116241,
+      "rtol": 1e-06
+    },
+    "sp_m048": {
+      "kind": "value",
+      "value": 0.5739143916624109,
+      "rtol": 1e-06
+    },
+    "sp_ADPFR_rms": {
+      "kind": "value",
+      "value": 0.3018161906519564,
+      "rtol": 1e-06
+    },
+    "sp_eq34_048_G2PB_rms": {
+      "kind": "value",
+      "value": 1.201777933405326,
+      "rtol": 1e-06
+    },
+    "sp_eq34_048_GBTg_rms": {
+      "kind": "value",
+      "value": 0.9401202070254606,
+      "rtol": 1e-06
+    },
+    "sp_eq34_048_GBTl_rms": {
+      "kind": "value",
+      "value": 0.681975987289658,
+      "rtol": 1e-06
+    },
+    "sp_Umf_048_G2PB_rms": {
+      "kind": "value",
+      "value": 0.3215664818458479,
+      "rtol": 1e-06
+    },
+    "sp_Umf_048_GBTg_rms": {
+      "kind": "value",
+      "value": 0.4459655848304971,
+      "rtol": 1e-06
+    },
+    "sp_Umf_048_GBTl_rms": {
+      "kind": "value",
+      "value": 0.30964408923563214,
+      "rtol": 1e-06
+    },
+    "sp_Umf_free_G2PB_rms": {
+      "kind": "value",
+      "value": 0.3093439645719558,
+      "rtol": 1e-06
+    },
+    "sp_Umf_free_GBTg_rms": {
+      "kind": "value",
+      "value": 0.4311289466976042,
+      "rtol": 1e-06
+    },
+    "sp_Umf_free_GBTl_rms": {
+      "kind": "value",
+      "value": 0.31391563529719124,
+      "rtol": 1e-06
+    },
+    "sp_Umf_m_free": {
+      "kind": "value",
+      "value": 0.5843799248256503,
+      "rtol": 1e-06
+    },
+    "sp_Umf_eps_free": {
+      "kind": "value",
+      "value": 0.48193967667107884,
+      "rtol": 1e-06
+    },
+    "sp_Umf_rms_free": {
+      "kind": "value",
+      "value": 0.3092298405742502,
+      "rtol": 1e-06
+    },
+    "sp_Umf_m_joint048": {
+      "kind": "value",
+      "value": 0.5881876438386083,
+      "rtol": 1e-06
+    },
+    "sp_Umf_rms_joint048": {
+      "kind": "value",
+      "value": 0.3126813050437198,
+      "rtol": 1e-06
+    },
+    "sp_eq34_qH_U0.005": {
+      "kind": "value",
+      "value": 63.997398076737255,
+      "rtol": 1e-06
+    },
+    "sp_eq34_qH_U0.050": {
+      "kind": "value",
+      "value": 2.888770699860066,
+      "rtol": 1e-06
+    },
+    "sp_eq34_qH_U0.100": {
+      "kind": "value",
+      "value": -0.5594039150874197,
+      "rtol": 1e-06
+    },
+    "sp_eq34_qH_U0.300": {
+      "kind": "value",
+      "value": 5.196180673886053,
+      "rtol": 1e-06
+    },
+    "sp_eq34_qH_U0.500": {
+      "kind": "value",
+      "value": 25.005044910989238,
+      "rtol": 1e-06
+    },
+    "sp_eq34_qH_U0.700": {
+      "kind": "value",
+      "value": 37.30287291887997,
+      "rtol": 1e-06
+    },
+    "sp_Umf_qH_U0.005": {
+      "kind": "value",
+      "value": 42.3410869798264,
+      "rtol": 1e-06
+    },
+    "sp_Umf_qH_U0.050": {
+      "kind": "value",
+      "value": 5.544969663750443,
+      "rtol": 1e-06
+    },
+    "sp_Umf_qH_U0.100": {
+      "kind": "value",
+      "value": 4.264476208677426,
+      "rtol": 1e-06
+    },
+    "sp_Umf_qH_U0.300": {
+      "kind": "value",
+      "value": 10.699840453901288,
+      "rtol": 1e-06
+    },
+    "sp_Umf_qH_U0.500": {
+      "kind": "value",
+      "value": 28.19688349893086,
+      "rtol": 1e-06
+    },
+    "sp_Umf_qH_U0.700": {
+      "kind": "value",
+      "value": 38.17302590076049,
+      "rtol": 1e-06
+    },
+    "sp_eq34_fig4_dev": {
+      "kind": "value",
+      "value": 6.703819326113948,
+      "rtol": 1e-06
+    },
+    "sp_Umf_fig4_dev": {
+      "kind": "value",
+      "value": 1.2001595460987122,
+      "rtol": 1e-06
+    },
     "band_U_2.41_mstar_gamma485": {
       "kind": "value",
       "value": 0.7086604356143644,
@@ -721,11 +916,94 @@
       "min_margin": 1e-06,
       "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
     },
+    "blend_gamma485_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.16441745801085972,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "blend_logistic485_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.1018691676087542,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_eq34_048_G2PB_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.028118674806705712,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_eq34_048_GBTg_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.022190429639479703,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_eq34_048_GBTl_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.01466049957764426,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_048_G2PB_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.012338479302073324,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_048_GBTg_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.022220209505150024,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_048_GBTl_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.014667144750220018,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_free_G2PB_count": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.014673055634816023,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_free_GBTg_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.006306990109010258,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_free_GBTl_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.0033384171771615456,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
     "c1_n_corners": {
       "kind": "exact",
       "value": 16384,
       "structural": true,
       "note": "rounding corners scanned: 2^14 signs, the length of the array"
+    },
+    "sp_ADPFR_count": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "12 of 12 by the choice of m inside the window"
     },
     "v3_n_missed": {
       "kind": "exact",
@@ -1604,6 +1882,203 @@
       "pymrm route only: second-order rate x 1.001",
       "eigen route only: K_H x 1.01"
     ],
+    "w_box_lo": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_box_hi": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "sc10_frac_eps048": [
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "sc10_frac_eps0513": [
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "f_ls_hi_inputs": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "bias_m1_highU": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "bias_mstar_highU": [
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "blend_gamma485_rms": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "blend_logistic485_rms": [
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "sp_m048": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "sp_ADPFR_rms": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_048_G2PB_rms": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_eq34_048_GBTg_rms": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_eq34_048_GBTl_rms": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_048_G2PB_rms": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_048_GBTg_rms": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_048_GBTl_rms": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_free_G2PB_rms": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_free_GBTg_rms": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_free_GBTl_rms": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_m_free": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_eps_free": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_rms_free": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_m_joint048": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_rms_joint048": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_eq34_qH_U0.005": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_qH_U0.050": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_qH_U0.100": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_qH_U0.300": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_qH_U0.500": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_qH_U0.700": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_qH_U0.005": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_qH_U0.050": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_qH_U0.100": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_qH_U0.300": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_qH_U0.500": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_qH_U0.700": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_eq34_fig4_dev": [
+      "d_p = 75 um everywhere"
+    ],
+    "sp_Umf_fig4_dev": [
+      "d_p = 75 um everywhere"
+    ],
     "band_U_2.41_mstar_gamma485": [
       "d_p = 75 um everywhere",
       "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
@@ -1706,7 +2181,61 @@
     "dt010_count": [
       "eq 37: Pe x 0.58 everywhere"
     ],
+    "blend_gamma485_count": [
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "blend_logistic485_count": [
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "sp_eq34_048_G2PB_count": [
+      "printed G2PB column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_eq34_048_GBTg_count": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_eq34_048_GBTl_count": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0"
+    ],
+    "sp_Umf_048_G2PB_count": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_048_GBTg_count": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0"
+    ],
+    "sp_Umf_048_GBTl_count": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0"
+    ],
+    "sp_Umf_free_G2PB_count": [
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_free_GBTg_count": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "sp_Umf_free_GBTl_count": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
     "c1_n_corners": [],
+    "sp_ADPFR_count": [],
     "v3_n_missed": [
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",

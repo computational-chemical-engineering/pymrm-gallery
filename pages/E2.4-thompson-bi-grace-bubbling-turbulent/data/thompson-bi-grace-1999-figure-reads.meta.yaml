@@ -1,5 +1,5 @@
 dataset_id: thompson-bi-grace-1999-figure-reads
-title: Thompson, Bi and Grace (1999), a few points of Figs 2, 4 and 5, digitised to score readings of unprinted quantities
+title: Thompson, Bi and Grace (1999), a few points of Figs 2 to 5, digitised to score readings of unprinted quantities
 status: complete
 source:
   authors: ["Thompson, M. L.", "Bi, H.", "Grace, J. R."]
@@ -7,15 +7,15 @@ source:
   title: "A generalized bubbling/turbulent fluidized-bed reactor model"
   container: "Chemical Engineering Science 54, 2175-2185"
   doi: 10.1016/S0009-2509(98)00354-6
-  pages: "Fig. 2 p. 2180; Figs 4 and 5 p. 2182 (PDF page = journal page - 2174)"
+  pages: "Fig. 2 p. 2180; Fig. 3 p. 2181; Figs 4 and 5 p. 2182 (PDF page = journal page - 2174)"
   access: institutional subscription (lawful access)
   licence: all rights reserved (points extracted; no figure image reproduced)
 provenance_tier:
   tier: 7
   note: >
-    Digitised points of the paper's simulated curves (Figs 2, 4, 5 are model output, not data). Used only to score
-    readings of unprinted quantities (eps_mf, the sigmoid, the gas split); no claim, verdict or threshold of the page
-    rests on them.
+    Digitised points of the paper's simulated curves (Figs 2 to 5 are model output, not data). Used to score
+    readings of unprinted quantities (eps_mf, the sigmoid, the gas split). The claims on the distance from Fig. 4's
+    gas split use the 300 ppi rows; the reading eps_mf = 0.48 comes from Figs 3 and 5.
 acquisition:
   method: digitised
   date: 2026-12-17
@@ -26,13 +26,15 @@ acquisition:
     at 1281.5, 0 % at row 1079, 100 % at 514; Fig. 5: U 0 at 450, 1.2 at 1290, 0 at row 1884.5, 900 kg/m3 at
     1304.5); each value is the mean row of a dark-pixel run (grey below 140) in one pixel column, gridline rows
     excluded; curve identity by line weight and the legend. The column pixel_note gives the pixel column used.
+    Rows marked (300 ppi) and the Fig. 3 row: second reading on 2026-12-23, pdftoppm -r 300, PDF pages 8 and 7;
+    Fig. 4: U 0 at column 644.5, 1.2 at 1922.5, 0 % at row 1618.5, 100 % at 771.5; Fig. 3: 0 at row 2779.5, 1 at 2044.
   operator: "Claude Opus 5.5 (planner), 2026-12-17"
-  estimated_error: "about 2 px: Fig. 5 +-3 kg/m3; Fig. 2 +-0.004; Fig. 4 +-0.4 percentage point; identity of overlapping curves uncertain at Fig. 2 U >= 0.3 and Fig. 4 U >= 0.9"
+  estimated_error: "about 2 px: Fig. 5 +-3 kg/m3; Fig. 2 +-0.004; Fig. 4 +-0.4 percentage point (300 ppi rows +-0.3, but +-3 at U = 0.005, where the line is steep); Fig. 3 +-0.004; identity of overlapping curves uncertain at Fig. 2 U >= 0.3 and Fig. 4 U >= 0.9"
 use: >
-  Reported beside the page's values for the readings of eps_mf, the sigmoid and the gas split; not used in any fit
-  or verdict.
+  Reported beside the page's values for the readings of eps_mf, the sigmoid and the gas split, and used for the claims
+  on the distance from Fig. 4's gas split; not used in any fit.
 columns:
-- {name: figure, unit: "-", description: "Fig2, Fig4 or Fig5"}
+- {name: figure, unit: "-", description: "Fig2, Fig3, Fig4 or Fig5"}
 - {name: quantity, unit: "-", description: "curve read"}
 - {name: U_m_per_s, unit: "m/s", description: "superficial gas velocity of the read point"}
 - {name: value, unit: "see units", description: "value read"}
