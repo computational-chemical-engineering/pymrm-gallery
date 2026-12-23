@@ -9664,6 +9664,34 @@ models:
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
     related: [B1.1, B1.6, H1.1]
+  - id: J6.9
+    slug: roibu-actinometry-photon-flux
+    title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
+    description: >
+      A visible-light actinometer in a round microchannel gives the photon flux and the optical path length
+      from conversions at six concentrations. The page recovers the path of the paper from its printed table,
+      gives it a confidence interval, and refits the same table with the spread of the chords of a circle:
+      the fit is as good and the flux is 5 % higher. A pymrm model of the channel cross-section, with laminar
+      flow, diffusion and light absorbed along each ray, shows that slow mixing moves the path by about 1 %
+      and the fitted flux hardly at all.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S2, S6]
+    phases: [liquid]
+    reference:
+      authors: ["Roibu, A.", "Fransen, S.", "Leblebici, M. E.", "Meir, G.", "Van Gerven, T.", "Kuhn, S."]
+      year: 2018
+      container: "Scientific Reports 8, 5421"
+      doi: 10.1038/s41598-018-23735-2
+    pymrm_api: [construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: complete, note: "Tables 2 and 3 printed; spectra, conversions, S and calibration points digitised for checks"}
+    note: >
+      Read from the page images (300 ppi). The average absorption coefficient, the error of the path length
+      and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
+      the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
+    related: [J6.1, A2.3]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
