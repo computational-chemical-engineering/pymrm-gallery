@@ -22,15 +22,16 @@
 #
 # **Catalog ID:** `F3.3` · **Structures:** `S4` (1-D transient PDE) · **Tier:** T1
 #
-# A gas that dissolves in a liquid and reacts there with a dissolved reactant B is absorbed faster than
-# without the reaction; the ratio of the two rates is the enhancement factor. DeCoursey (1974) derived an
-# explicit but approximate formula for it, his Eq. (21), for Danckwerts' surface-renewal model, in which
-# liquid at the surface is replaced by fresh liquid at random moments. He expected it to be within about
-# 12 per cent of the exact result of that model at all practical values of the parameters, but knew of no
-# numerical solution to test it on (p. 1870). This page computes the exact result. **For the 12 combinations
-# of his Table 2 (enhancement by an instantaneous reaction of 3, 6, 11 and 21; diffusivity of B 0.02, 1 and
-# 10 times that of the gas) the formula is never more than 6.3 % from the exact model, at reaction rates from
-# very slow to nearly instantaneous ($M$ from 0.01 to 100 000).**
+# A gas that dissolves in a liquid and reacts there irreversibly with a dissolved reactant B (first
+# order in each) is absorbed faster than without the reaction; the ratio of the two rates is the
+# enhancement factor. DeCoursey (1974) derived an explicit but approximate formula for it, his Eq. (21),
+# for Danckwerts' surface-renewal model, in which liquid at the surface is replaced by fresh liquid at
+# random moments. He expected it to be within about 12 per cent of the exact result of that model at all
+# practical values of the parameters, but knew of no numerical solution to test it on (p. 1870). This
+# page computes the exact result. **For the 12 combinations of his Table 2 (enhancement by an
+# instantaneous reaction between 3 and 21, diffusivity of B 0.02, 1 or 10 times that of the gas) the
+# formula is never more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from 0.01
+# (very slow) to 100 000 (nearly instantaneous).**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -507,6 +508,7 @@ def part_test(c, M):
     allow = num(c.pn, "brian_chart_accuracy_pct") * (1 + corr / 100) + 0.5
     M["r4_n_round"], M["r4_n_round__margin"] = int(np.sum(g <= 0.5)), float(np.min(np.abs(g - 0.5)) / 0.5)
     M["r4_n_allow"], M["r4_n_allow__margin"] = int(np.sum(g <= allow)), float(np.min(np.abs(g / allow - 1)))
+    M["r4_n_zero_pass"] = sum(abs(num(c.pn, f"t1_corr_{i}")) <= num(c.pn, "brian_chart_accuracy_pct") + 0.5 for i in range(1, 8))
     M["r4_max_gap"], M["r4_max_gap_M"] = float(g.max()), T1_M[int(np.argmax(g))]
     M["r4_sum_abs_gap"] = float(g.sum())
     slow = extrap([(h.danckwerts(1e-2, c.weight) - 1) / (1e-2 / 2) for h in H])["extrapolated"]
@@ -727,7 +729,8 @@ for ea in EA_GRID:
 say("At equal diffusivities Eq. (19) with the exact mean overestimates $E$ by up to "
     "<<a:.2f>> % (largest over the four $E_a$; in <<i:d>> of 4 cases at the window end, "
     "$M = 10^5$), while Eq. (21) is within <<b:.3f>> %: where Eq. (21) is too high, (15) gives it "
-    "a lower $\\bar b_i$ than the exact mean, and this offsets most of the error. The two "
+    "a lower $\\bar b_i$ than the exact mean. The two largest errors are at different $M$: from the $M$ where Eq. (21) is worst "
+    "upwards this offsets most of the error of Eq. (19), at small $M$ hardly any of it. The two "
     "replacements are not separated here, so these numbers do not show which is the larger. At $D_B/D_A$ = 0.02 the bridging relation itself fails: at $E_a$ = 6, $M$ = 24 the "
     "exact mean of $b(0)$ is <<c:.4f>> against <<d:.4f>> from (15) with the exact $E_D$.",
     a=M["r3_e19_max_pct"], i=M["r3_n_e19_at_end"], b=M["r3_e21_max_r1_pct"],
@@ -749,8 +752,8 @@ for i, (x, p) in enumerate(zip(T1_M, T1_P), 1):
 say("<<a:d>> of 7 printed corrections round from the recomputed value; all <<b:d>> of 7 are within "
     "the charts' 3 % plus half a unit. The largest gap is <<g:.3f>> points, at $M$ = <<m:g>> "
     "(printed <<p>>, recomputed <<r:.3f>>). This is a weak test, here and in R5: the allowance is as "
-    "large as most corrections, and no correction at all would pass for <<z:d>> of the 7.",
-    z=sum(abs(p_) <= num(PN, "brian_chart_accuracy_pct") + 0.5 for p_ in T1_P),
+    "large as most corrections, and a recomputed correction of zero would also pass for <<z:d>> of the 7.",
+    z=M["r4_n_zero_pass"],
     a=M["r4_n_round"], b=M["r4_n_allow"], g=M["r4_max_gap"], m=M["r4_max_gap_M"],
     p=printed(PN, "t1_corr_4"), r=M["r4_corr_4"])
 
@@ -874,7 +877,7 @@ BOUNDS = {"c_e20_residual": (None, 1e-14, "identity", STRUCTURAL["c_e20_residual
 MARGINS = {"r1_n_within": 0.05, "r4_n_round": 0.01, "r4_n_allow": 0.05, "r5_n_inside": 0.05,
            "r5_n_max_above": 0.05, "r5_paper6_holds": 0.05, "r5_paper14_holds": 0.05,
            "r6_premise_holds": 0.05}
-EXACT = {"r1_n_interior", "r1_worst_case", "r3_n_e19_at_end"}
+EXACT = {"r4_n_zero_pass", "r1_n_interior", "r1_worst_case", "r3_n_e19_at_end"}
 
 
 def register(M):
@@ -1020,13 +1023,16 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 #   to 21 and $D_B/D_A$ 0.02 to 10 (and the $E_a$ = 100, $D_B/D_A$ = 1 case) this page says
 #   nothing.
 # - For another order ($m \ge 1$ in A, $n \ge 1$ in B) change the rate in
-#   `RenewalMarch._source`; $M$ is then $D_A k_{mn} A_i^{m-1} B_0^n/(k_L^*)^2$, without the
+#   `RenewalMarch._source`, with a non-integer power taken of `np.maximum(u, 0)` (an iterate
+#   slightly below zero otherwise stops the solve); $M$ is then $D_A k_{mn} A_i^{m-1} B_0^n/(k_L^*)^2$, without the
 #   factor $2/(m+1)$ of the paper's $M$ (p. 1871).
 # - For $A_0 \ne 0$ set $a = A_0/A_i$ in the condition at $\eta_{\max}$ (`right` in
 #   `RenewalMarch.__init__`) and divide `danckwerts(M)` and `higbie(M)` by $1 - A_0/A_i$: the
 #   paper's $E$ is based on $A_i - A_0$ (p. 1868), the class on $A_i$. The rate must vanish in
-#   the bulk, as for a reversible reaction at equilibrium. The class has no field for the
-#   product; it follows from $b$ when it is non-volatile and diffuses as fast as B.
+#   the bulk, as for a reversible reaction at equilibrium. Set $q = B_0/(zA_i)$
+#   directly: `q_from_ea` holds for an irreversible reaction with $A_0 = 0$. The class has no
+#   field for the product; when it is non-volatile and diffuses as fast as B it is
+#   $P = P_0 + (y/z)(B_0 - B)$.
 # - Related pages: `F3.1` (regimes and the film comparison), `F3.2` (Van
 #   Krevelen-Hoftijzer against the film), `A3.3` (Danckwerts surface renewal), `F3.5`
 #   (CO2-amine absorption).

@@ -4,15 +4,16 @@ W. J. DeCoursey, "Absorption with chemical reaction: development of a new relati
 Danckwerts model", *Chem. Eng. Sci.* **29**, 1867-1872 (1974),
 doi:10.1016/0009-2509(74)85003-7.
 
-A gas that dissolves in a liquid and reacts there with a dissolved reactant B is absorbed faster than
-without the reaction; the ratio of the two rates is the enhancement factor. DeCoursey (1974) derived an
-explicit but approximate formula for it, his Eq. (21), for Danckwerts' surface-renewal model, in which
-liquid at the surface is replaced by fresh liquid at random moments. He expected it to be within about
-12 per cent of the exact result of that model at all practical values of the parameters, but knew of no
-numerical solution to test it on (p. 1870). This page computes the exact result. **For the 12 combinations
-of his Table 2 (enhancement by an instantaneous reaction of 3, 6, 11 and 21; diffusivity of B `0.02`, 1 and
-10 times that of the gas) the formula is never more than 6.3 % from the exact model, at reaction rates from
-very slow to nearly instantaneous ($M$ from `0.01` to 100 000).**
+A gas that dissolves in a liquid and reacts there irreversibly with a dissolved reactant B (first order
+in each) is absorbed faster than without the reaction; the ratio of the two rates is the enhancement
+factor. DeCoursey (1974) derived an explicit but approximate formula for it, his Eq. (21), for
+Danckwerts' surface-renewal model, in which liquid at the surface is replaced by fresh liquid at random
+moments. He expected it to be within about 12 per cent of the exact result of that model at all
+practical values of the parameters, but knew of no numerical solution to test it on (p. 1870). This page
+computes the exact result. **For the 12 combinations of his Table 2 (enhancement by an instantaneous
+reaction between 3 and 21, diffusivity of B `0.02`, 1 or 10 times that of the gas) the formula is never
+more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from `0.01` (very slow) to
+100 000 (nearly instantaneous).**
 
 - **Structure:** `S4` (1-D transient PDE; the catalogue line says `S3`), tier T1, data tier 6
   (nothing measured).
@@ -34,7 +35,7 @@ very slow to nearly instantaneous ($M$ from `0.01` to 100 000).**
   2.855 <!-- claim: r2_ea100_worst_pct --> % (Richardson estimate 0.0060 <!-- claim: r2_ea100_errest --> points) at M =
   4.72e4 <!-- claim: r2_ea100_worst_M -->, 0.327 <!-- claim: r2_share_of_f31 --> of F3.1's
   worst, at a different M.
-- **The bridging relation offsets most of the error.** At equal diffusivities the bridging relation (15) is
+- **At large M the bridging relation offsets most of the error.** At equal diffusivities the bridging relation (15) is
   exact for the Danckwerts model (extrapolated gap at most 1e-6 <!-- claim: r2_idgap_ext -->), so the error of
   Eq. (21) comes from replacing B in the reaction term by the time mean of its interfacial value. With the
   exact mean that replacement (Eq. 19) overestimates E by up to 29.988 <!-- claim: r3_e19_max_pct --> % on the
@@ -49,7 +50,8 @@ very slow to nearly instantaneous ($M$ from `0.01` to 100 000).**
   printed range ends are within that allowance, and the exact maxima are
   4.8421 <!-- claim: r5_max_equal_pct --> % (equal diffusivities) and
   12.907 <!-- claim: r5_max_002_pct --> % (D_B/D_A = `0.02`), under the paper's "no more than 6"
-  and "no more than 14". Both are weak tests: that allowance is as large as most of the corrections.
+  and "no more than 14". The comparisons with Tables 1 and 2 are weak tests: the
+  allowance, about `3.5` points, is as large as most of the printed corrections.
 - **The premise** that the two models "agree within 3 per cent" (p. 1870) holds: the Higbie
   pseudo-first-order form differs from the Danckwerts one by -2.5494 <!-- claim: r6_pfo_worst_pct --> % at worst (M =
   1.2659 <!-- claim: r6_pfo_worst_M -->).
@@ -77,7 +79,7 @@ very slow to nearly instantaneous ($M$ from `0.01` to 100 000).**
 - 2026-12-23: stated, citing Tables 1 and 2, that Eq. (21) is not a Higbie estimate. The paper concludes from those
   tables that it approximates the Higbie numbers as well as Hikita and Asai's Eq. (23) does (p. 1870).
 - 2026-12-23: stated that for A_0 not zero only the source and the boundary values change, not the averages. The
-  paper's E is based on A_i - A_0 and the class on A_i, so its averages must be divided by 1 - A_0/A_i.
+  paper's E is based on A_i - A_0 and the class on A_i, so the averages of the class must be divided by 1 - A_0/A_i.
 - 2026-12-23: named a page `F3.4` on Danckwerts' theory, which does not exist; that page is `A3.3`.
 - 2026-12-23: stated without its condition that E_a - E_D falls as 1/M in the fast limit. It was measured at E_a = 6,
   D_B/D_A = 1 only.

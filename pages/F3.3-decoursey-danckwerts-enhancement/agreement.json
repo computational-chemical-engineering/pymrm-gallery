@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -552,6 +552,10 @@
       "margin": 0.5346894458312572,
       "min_margin": 0.05
     },
+    "r4_n_zero_pass": {
+      "kind": "exact",
+      "value": 5
+    },
     "r4_max_gap": {
       "kind": "value",
       "value": 1.6887687812174388,
@@ -841,6 +845,9 @@
       "Higbie exposure theta_e = M, not 4M/pi",
       "b = 1 at the interface, not b_eta = 0",
       "(E_a - 1)^1 under M^2/4 in Eq. (21)",
+      "printed brian_chart_accuracy_pct 3 -> 1"
+    ],
+    "r4_n_zero_pass": [
       "printed brian_chart_accuracy_pct 3 -> 1"
     ],
     "r4_max_gap": [
