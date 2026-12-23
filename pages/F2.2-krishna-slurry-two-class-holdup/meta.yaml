@@ -52,7 +52,7 @@ validation:
     <!-- claim: N018_factor_D038 --> for N = 0.18; judged by the marker scatter no single N fits the
     three columns, with the scatter between series it is not excluded; pairwise N
     -0.154 <!-- claim: dilute_pair_N_010_019 -->, 0.096 <!-- claim: dilute_pair_N_010_038 -->,
-    0.327 <!-- claim: dilute_pair_N_019_038 -->; slurry ratio 1.173 <!-- claim: slurry_ratio_D038 -->
+    0.327 <!-- claim: dilute_pair_N_019_038 -->; slurry ratio 1.148 <!-- claim: slurry_ratio_D038 -->
     at 0.38 m against 1 and the paper's own alpha2 ratio 1.119 <!-- claim: alpha2_ratio -->
   - >-
     the printed constants against the drawn lines: Fig. 5 lines -16.6 %
@@ -82,10 +82,11 @@ agreement: >
 
 caveats: >
   Of Fig. 4 only the series without solids are digitised. Fig. 7's stacks give ranges,
-  never means; at eps_s = 0 only the top of the stack (0.10 m circles) can be read by
-  diameter, so the range test of eps_df is made at eps_s = 0.16, where the lowest 0.10 m
+  never means; at eps_s = 0 only the top (0.10 m circles) and the bottom (0.19 m
+  squares) of the stack can be read by diameter, so the range test of eps_df is made at eps_s = 0.16, where the lowest 0.10 m
   centre is the lowest visible one, and eq. 1 with Figs. 4b and 8a gives eps_df of the
-  0.10 m column at eps_s = 0. Table 1 lists one column of each diameter, so the cause of the
+  0.10 m column at eps_s = 0. Eq. 1 couples the two halves: at one total holdup a higher eps_df
+  gives a lower eps_b, so they are not independent tests. Table 1 lists one column of each diameter, so the cause of the
   difference is not established. The 0.10 m reference of Fig. 8a pools three series (eps_s 0,
   0.05, 0.10); the standard errors are of the marker scatter and hold no scatter between
   series or repeated campaigns. In Fig. 8b only markers isolated from the dense band or visible

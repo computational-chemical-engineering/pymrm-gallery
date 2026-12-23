@@ -30,14 +30,13 @@
 # paraffin oil with porous silica into small bubbles, whose share of the slurry they found
 # practically independent of the column diameter, and large bubbles, whose holdup they found
 # virtually independent of the slurry concentration. **On the paper's own figures each half
-# holds only roughly: at both solids fractions run in the 0.10 m and in the 0.38 m column (0
-# and 0.16) the small-bubble voidage lies higher in the narrow column, and the large-bubble
-# holdup is higher in concentrated slurry, 1.12 times in the paper's own correlation.** What
-# the split means for a reactor is worked out here with the paper's correlations and a
-# first-order reaction per volume of gas (rate constant k illustrative, the same in both
-# bubble classes, small-bubble phase stirred). In the 0.38 m column at a gas velocity U of
-# 0.30 m/s, going from no solids to a solids fraction of 0.36 halves the gas holdup, but the
-# k H0/U needed for 90 % conversion (H0 the height without gas) rises only 1.24 times.
+# holds only roughly: at both solids fractions run in the 0.10 m and in the 0.38 m column the
+# small-bubble share is higher in the 0.10 m one, and the large-bubble holdup is higher in concentrated
+# slurry, 1.12 times in the paper's own correlation at the same gas flow through the large bubbles.** For a
+# reactor this page combines the paper's correlations with a first-order reaction per volume of gas (rate
+# constant illustrative, the same in both bubble classes, small-bubble phase stirred). In the 0.38 m column
+# at a gas velocity of 0.30 m/s, a solids fraction of 0.36 instead of none halves the gas holdup, but at the
+# same gas-free height the rate constant needed for 90 % conversion rises only 1.24 times.
 #
 # The numbers are read from the paper's figures, with standard errors and read errors. The
 # reactor has closed forms, checked by a pymrm finite-volume solve.
@@ -214,7 +213,7 @@ print("Table 1 H0 [m]:", H0)
 # What the figures allow, and what they do not. Fig. 7's markers overlap in stacks, so
 # no marker can be counted and the page never forms a mean from a stack: it uses the
 # range of marker centres. At ε_s = 0 the three diameters overlap on the y-axis line;
-# only the top of the stack (open 0.10 m circles) can be read by diameter. Fig. 8b's markers form one dense band; only the markers isolated
+# only its top (open 0.10 m circles) and its bottom (open 0.19 m squares) can be read by diameter. Fig. 8b's markers form one dense band; only the markers isolated
 # from it or visible at its edge carry a series label (circles below, pluses and crosses at the edges),
 # which can bias those series' amplitudes, and the page says so where it uses them.
 # Fig. 9's template shapes are often confused, so the page
@@ -639,7 +638,7 @@ def study_dense(p=P, dy6=0.0, legend=False, glyph=True, swap016=False, err7=ERR7
         m38 = float(np.interp(es, [float(s) for s in ES6], means))
         out[f"dense_D038_interp_es{TAG[es]}"] = m38
         out[f"dense_D038_interp_inside_es{TAG[es]}"] = min(m38 - g.centre_low, g.centre_high - m38)
-    out["fig6_max_es0"] = e[lab == "0"].max()
+    out["fig6_max_es0"], out["fig6_min_es0"] = e[lab == "0"].max(), e[lab == "0"].min()
     spans = {r.eps_s: r.centre_high - r.centre_low for r in st[(st.D_T == "0.10") & st.eps_s.isin([0.05, 0.10, 0.25])].itertuples()}
     out["fig7_016_D010_span"] = c10.centre_high - c10.centre_low
     out["fig7_D010_span_min"], out["fig7_D010_span_max"] = min(spans.values()), max(spans.values())
@@ -797,7 +796,9 @@ md(f"**Against eq. 4.** At 0.38 m the Fig. 6 means sit below eq. 4 in {n_below} 
    f"{E0['eq1_U_hi']:.2f} m/s ({E0['eq1_n_D010']} runs, read to about ±{err_eq1:.3f}), against the 0.38 m mean of "
    f"{R2['fig6_mean_es0']:.3f}: the lowest is {E0['eq1_gap_D010_minus_fig6']:.3f} above it. The same route on "
    f"{E0['eq1_n_D038']} runs of the 0.38 m column (Figs. 4a and 8a) gives a mean of {E0['eq1_edf_D038_mean']:.3f}, "
-   f"beside Fig. 6's {R2['fig6_mean_es0']:.3f}. So the 0.10 m column lies higher at both concentrations that "
+   f"beside Fig. 6's {R2['fig6_mean_es0']:.3f}. The voidage does not fall steadily with diameter: the bottom of the same "
+   f"stack is open 0.19 m squares, the lowest centred at {R2['fig7_es0_low']:.3f}, below the lowest 0.38 m marker of Fig. 6 "
+   f"({R2['fig6_min_es0']:.3f}). So the 0.10 m column lies higher at both concentrations that "
    f"Table 1 lists for these two columns. At ε_s = 0.25 and 0.35 its stacks "
    f"{'contain' if min(R2['dense_D038_interp_inside_es025'], R2['dense_D038_interp_inside_es035']) > 0 else 'do not both contain'} "
    f"the 0.38 m means interpolated in ε_s ({R2['dense_D038_interp_es025']:.3f} and "

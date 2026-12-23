@@ -29,7 +29,9 @@ acquisition:
     method: all 24 labelled markers of panel b looked at on a 600 ppi rendering
     result: '18 seen as labelled. Six set to unassigned, positions unchanged: pluses at U - U_df 0.337, 0.352,
       0.526 and 0.564 (no plus visible in the dark band; at 0.526 an inverted triangle), the plus at 0.397
-      (the apex of a triangle) and the circle at 0.618 (the visible circle is centred 0.013 lower).'
+      (the apex of a triangle) and the circle at 0.618 (the visible circle is centred 0.013 lower). Four markers of
+      the 0.38 m series that the templates had missed are labelled: pluses at 0.530 and 0.570 (upper edge of the
+      band), crosses at 0.330 and 0.473 (lower edge, read by eye to about 1 px, no template score).'
   calibration:
     panel_a:
       dpi: 300

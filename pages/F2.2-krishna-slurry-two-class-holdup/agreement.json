@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -45,7 +45,7 @@
     },
     "fig8_markers": {
       "kind": "exact",
-      "value": 199,
+      "value": 201,
       "structural": true,
       "note": "rows of the committed CSV"
     },
@@ -549,6 +549,11 @@
       "value": 0.29230903978700695,
       "rtol": 1e-06
     },
+    "fig6_min_es0": {
+      "kind": "value",
+      "value": 0.24046319710795094,
+      "rtol": 1e-06
+    },
     "fig7_016_D010_span": {
       "kind": "value",
       "value": 0.01991800000000002,
@@ -571,7 +576,7 @@
     },
     "fig7_es0_high": {
       "kind": "value",
-      "value": 0.308062,
+      "value": 0.313225,
       "rtol": 1e-06
     },
     "fig6_fit_intercept": {
@@ -665,18 +670,18 @@
     },
     "fig8_n_D038_high": {
       "kind": "exact",
-      "value": 12,
+      "value": 16,
       "structural": true,
       "note": "count of committed labelled reads; no model or calibration defect changes which read carries which label"
     },
     "fig8_amp_D038_high": {
       "kind": "value",
-      "value": 0.4774822690787599,
+      "value": 0.4672093900854783,
       "rtol": 1e-06
     },
     "fig8_amp_se_D038_high": {
       "kind": "value",
-      "value": 0.017522471371510955,
+      "value": 0.018853392579348736,
       "rtol": 1e-06
     },
     "dilute_ratio_D019_low": {
@@ -855,48 +860,48 @@
     },
     "slurry_ratio_D038": {
       "kind": "value",
-      "value": 1.1734435596043584,
+      "value": 1.1481972950330708,
       "rtol": 1e-06
     },
     "slurry_ratio_se_D038": {
       "kind": "value",
-      "value": 0.0267483704061823,
+      "value": 0.027365054541127497,
       "rtol": 1e-06
     },
     "slurry_ratio_z_vs_1_D038": {
       "kind": "value",
-      "value": 7.0166390411716355,
+      "value": 5.7983802900844585,
       "rtol": 1e-06
     },
     "slurry_ratio_z_vs_alpha2_D038": {
       "kind": "value",
-      "value": 2.0683321294857757,
+      "value": 1.0656478529918398,
       "rtol": 1e-06
     },
     "slurry_series_z_vs_1_D038": {
       "kind": "value",
-      "value": 2.098127995541396,
+      "value": 1.8128180395084057,
       "rtol": 1e-06
     },
     "slurry_series_z_vs_alpha2_D038": {
       "kind": "value",
-      "value": 0.6184763844182625,
+      "value": 0.33316642838527416,
       "rtol": 1e-06
     },
     "slurry_selected_over_band_D038": {
       "kind": "value",
-      "value": 0.06345992432475,
+      "value": 0.042549545594880334,
       "rtol": 1e-06
     },
     "fig8_n_band_b": {
       "kind": "exact",
-      "value": 99,
+      "value": 101,
       "structural": true,
       "note": "count of committed labelled reads; no model or calibration defect changes which read carries which label"
     },
     "slurry_D038_high_above_line": {
       "kind": "exact",
-      "value": 10,
+      "value": 12,
       "margin": 0.0015075134632374953,
       "min_margin": 0.001,
       "note": "isolated 0.38 m Fig. 8b markers above the drawn line; margin in ln y"
@@ -2215,6 +2220,9 @@
     "fig6_max_es0": [
       "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
       "Fig. 6 legend unmasked"
+    ],
+    "fig6_min_es0": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale"
     ],
     "fig7_016_D010_span": [
       "Fig. 7 eps_s 0.16 diameter labels swapped"
