@@ -10,14 +10,13 @@ coefficient times the bubble surface per volume of the bubbly mixture. Vandu and
 fraction of gas and P "practically independent" of the gas velocity U above
 0.08 m/s and, for liquids without particles, proportional to Sc^(-1/3) (the Schmidt number
 Sc is the kinematic viscosity of the liquid over the diffusivity of oxygen in it). **In the
-six measured series read here (columns of 0.1 and 0.38 m) P indeed changes by at most
-20 % <!-- claim: r3_delta_tellus_D0.38 --> while U rises 3.6 <!-- claim: r3_U_ratio_water --> to
-4.9 <!-- claim: r3_U_ratio_tellus_D0.38 --> times, but the Sc^(-1/3) line misses the measured P of
-the four liquids by -27 % <!-- claim: rule_miss_tetradecane --> to +30 % <!-- claim: rule_miss_tellus -->.**
-Four liquids do not fix the exponent: the 95 % interval of a free fit runs from
--0.67 <!-- claim: exp_ci_lo --> to -0.15 <!-- claim: exp_ci_hi -->. Silica particles lower P by up to a factor
-2.7 <!-- claim: slurry_reduction_max -->, so a value for the pure liquid must be corrected before it is
-used for a slurry.
+six measured series read here (columns of 0.1 and 0.38 m) a straight line fitted to P indeed changes by at most
+20 % <!-- claim: r3_delta_tellus_D0.38 --> of the mean P while U rises 3.6 <!-- claim: r3_U_ratio_water --> to
+4.9 <!-- claim: r3_U_ratio_tellus_D0.38 --> times, but the authors' Sc^(-1/3) line misses the measured P of
+the four liquids by -27 % <!-- claim: rule_miss_tetradecane --> (tetradecane) to +30 % <!-- claim: rule_miss_tellus --> (Tellus oil).**
+Four liquids do not fix the exponent. The authors' silica slurries have a P up to
+2.7 <!-- claim: slurry_reduction_max --> times lower than the pure liquid and a lower gas fraction too, so a
+pure-liquid value does not hold for a slurry.
 
 A correlation-and-data page; it calls no pymrm operator.
 
@@ -75,13 +74,13 @@ and Table II ranges are loaded from [F1.1](../F1.1-akita-yoshida-bubble-column/)
   constants and no sensor model, returns 0.89 <!-- claim: probe_log_rate_min_wt --> to
   0.94 <!-- claim: probe_log_rate_max_wt --> of the corrected kLa_L for water and tetradecane,
   0.999 <!-- claim: probe_tellus37_log_rate_over_kLaL --> for Tellus oil and 0.998 <!-- claim: probe_water14_es0136_log_rate_over_kLaL -->
-  to 1.000 <!-- claim: probe_water14_es0213_log_rate_over_kLaL --> for the two water slurries of Figure 3b. One
+  to 1.000 <!-- claim: probe_water14_es0213_log_rate_over_kLaL --> for the two water slurries of Figure 3b (with the sensor constant of water; the paper gives none for a slurry). One
   exponential fitted to the whole curve, its first moment or its half time returns
   0.56 <!-- claim: probe_rate_min_wt --> to 0.73 <!-- claim: probe_rate_max_wt_nodead --> for water and tetradecane,
   0.82 <!-- claim: probe_rate_min_wt_deadtime --> to 0.88 <!-- claim: probe_rate_max_wt --> with a fitted dead time. The paper
   calls the correction "small in all the experiments".
 - C carries 1/s and comes from the 0.1 m column with pure liquids and ambient air; for slurries
-  multiply by the ratios of R6 (water 0.55 <!-- claim: slurry_ratio_water_es0.136 --> and
+  multiply P (not kLa) by the ratios of R6 and use the gas holdup of the slurry, which is lower too (water 0.55 <!-- claim: slurry_ratio_water_es0.136 --> and
   0.37 <!-- claim: slurry_ratio_water_es0.213 --> at the two solids fractions, tetradecane
   0.87 <!-- claim: slurry_ratio_tetradecane_es0.045 --> to 0.47 <!-- claim: slurry_ratio_tetradecane_es0.250 -->).
 
@@ -94,7 +93,7 @@ and Table II ranges are loaded from [F1.1](../F1.1-akita-yoshida-bubble-column/)
 - 2026-12-23: said "carry the misses of R1 as the uncertainty otherwise" and "holds for these columns,
   spargers and ambient air only". The misses of R1 belong to liquids in the fit; a liquid left out is
   missed by -35 % <!-- claim: rule_loo_miss_tetradecane --> to +40 % <!-- claim: rule_loo_miss_tellus -->. The rule does not hold
-  for the slurries in these columns, where P is up to 2.7 <!-- claim: slurry_reduction_max --> times lower.
+  for the slurries in these columns, where P is up to 2.7 <!-- claim: slurry_reduction_max --> times lower than in the pure liquid.
 - 2026-12-23: said "The drawn line, the only printed form of the rule". Figure 9 draws a second line of
   the same slope, at 0.72 <!-- claim: fig9_C_over_fig5_C --> times the constant of Figure 5.
 - 2026-12-23: said that "From 0.1 to 0.63 m the water" plateau rises by a factor 1.106 <!-- claim: diam_ratio_water_063_over_010 -->, without naming the sparger, which

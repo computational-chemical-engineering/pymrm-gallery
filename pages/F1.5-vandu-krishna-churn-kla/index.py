@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Vandu and Krishna: kLa per unit gas holdup in the churn-turbulent regime"
-# description: "Vandu and Krishna estimate kLa as the gas holdup times P, with P practically independent of the gas velocity above 0.08 m/s and, for pure liquids, proportional to Sc^-1/3. P changes by at most 20 % in six measured series; the Sc line misses the four liquids by -27 to +30 %."
+# description: "Vandu and Krishna estimate kLa as the gas holdup times P, with P practically independent of the gas velocity above 0.08 m/s and, for pure liquids, proportional to Sc^-1/3. A line fitted to P changes by at most 20 % of the mean in six measured series; the Sc line misses the four liquids by -27 to +30 %."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-27
 # ---
@@ -29,11 +29,11 @@
 # "practically independent" of the gas velocity $U$ above 0.08 m/s and, for liquids without
 # particles, proportional to $Sc^{-1/3}$ (the Schmidt number $Sc$ is the kinematic viscosity
 # of the liquid over the diffusivity of oxygen in it). **In the six measured series read here
-# (columns of 0.1 and 0.38 m) $P$ indeed changes by at most 20 % while $U$ rises 3.6 to 4.9
-# times, but the $Sc^{-1/3}$ line misses the measured $P$ of the four liquids by -27 to
-# +30 %.** Four liquids do not fix the exponent: the 95 % interval of a free fit runs from
-# -0.67 to -0.15. Silica particles lower $P$ by up to a factor 2.7, so a value for the pure
-# liquid must be corrected before it is used for a slurry.
+# (columns of 0.1 and 0.38 m) a straight line fitted to $P$ indeed changes by at most 20 % of
+# the mean $P$ while $U$ rises 3.6 to 4.9 times, but the authors' $Sc^{-1/3}$ line misses the
+# measured $P$ of the four liquids by -27 % (tetradecane) to +30 % (Tellus oil).** Four liquids
+# do not fix the exponent. The authors' silica slurries have a $P$ up to 2.7 times lower than
+# the pure liquid and a lower gas fraction too, so a pure-liquid value does not hold for a slurry.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -997,7 +997,8 @@ say("What a neglected sensor costs depends on how the record is evaluated. The l
     "<<d1:.0%>> and <<d2:.0%>> the lowest of the three is <<al:.2f>>. One exponential fitted to the whole curve, its first "
     "moment or its half time returns <<pa:.2f>> to <<pn:.2f>> for water and tetradecane, and <<pd:.2f>> to <<pb:.2f>> with "
     "a fitted dead time. The authors fitted eq. 5, with the sensor, to the curves (caption of Figure 3) and call the "
-    "influence of the correction \"small in all the experiments\" (p. 992). The two least-squares columns are left empty where "
+    "influence of the correction \"small in all the experiments\" (p. 992). Van 't Riet's review (1979, p. 358) already "
+    "reports a bound for a first-order probe: an \"ultimate error\" below 6 % when the probe's time constant is less than $1/k_La$. The two least-squares columns are left empty where "
     "the plot stops well before saturation: the paper states that every run went on to saturation (p. 991).",
     c1=LOG_WINDOW[0], c2=LOG_WINDOW[1], d1=LOG_WINDOW_ALT[0], d2=LOG_WINDOW_ALT[1], a=M["probe_log_rate_min_wt"],
     b=M["probe_log_rate_max_wt"], t=M["probe_tellus37_log_rate_over_kLaL"], s1=M["probe_water14_es0136_log_rate_over_kLaL"],
@@ -1137,7 +1138,7 @@ say("**The exponent.** The paper's own plateaus give $b$ = <<b:.3f>> ± <<se:.3f
     "as its plateau stays open.\n\n"
     "**The probe correction.** Its size depends on how the record is evaluated. The logarithmic formula between 30 and "
     "90 % of saturation, applied to eq. 5 without a sensor model, returns <<ga:.2f>> to <<gb:.2f>> of the corrected "
-    "$k_La_L$ for water and tetradecane, and <<gt:.3f>> to <<gu:.3f>> for Tellus oil and the two water slurries. One exponential fitted to "
+    "$k_La_L$ for water and tetradecane, and <<gt:.3f>> to <<gu:.3f>> for Tellus oil and the two water slurries (with the sensor constant of water). One exponential fitted to "
     "the whole curve, its first moment or its half time returns <<pa:.2f>> to <<pn:.2f>> for water and tetradecane, "
     "<<pd:.2f>> to <<pb:.2f>> with a fitted dead time. So the paper's \"small in all the experiments\" (p. 992) holds within "
     "<<gc:.0%>> for that formula and window, and not for a whole-curve fit that ignores the sensor. The page sizes this from printed "
@@ -1179,19 +1180,21 @@ say("**The exponent.** The paper's own plateaus give $b$ = <<b:.3f>> ± <<se:.3f
 # %%
 _rw = {d: M["fig5_line_C"] * Sc["water"] ** (-1 / 3) / p - 1 for d, p in polylines(C, "fig11")["water"]}
 _low = sorted(-v for d, v in _rw.items() if d > 0.11)
-say("- For a pure liquid of the paper take its measured plateau. For another pure liquid $k_La = \\varepsilon_G\\,C\\,Sc^{-1/3}$ "
+say("- For a pure liquid of the paper take its measured plateau at the nearest column diameter (Figure 11 for water and Tellus oil). For another pure liquid $k_La = \\varepsilon_G\\,C\\,Sc^{-1/3}$ "
     "with $C$ from `drawn_line` gives the order of magnitude: predicting each of the four liquids from the other three misses by "
     "<<l1:+.0%>> to <<l2:+.0%>>, and the 95 % prediction interval is a factor <<pf:.1f>> either way. $C$ is in 1/s, comes from "
     "the 0.1 m column and goes with oxygen diffusivities estimated by Wilke-Chang and Hayduk-Minhas (p. 991); the rule is "
     "<<r1:.0%>> to <<r2:.0%>> low for water in the 0.15 to 0.63 m columns.\n"
-    "- With silica particles multiply by the ratio of R6: water <<w1:.2f>> at 13.6 vol% and <<w2:.2f>> at 21.3 vol%; tetradecane "
-    "<<t1:.2f>>, <<t2:.2f>> and <<t3:.2f>> at 4.5, 15 and 25 vol%, all in the 0.1 m column. The plateau of the pure liquid "
-    "alone is up to <<sm:.1f>> times too high for these slurries.\n"
+    "- With silica particles multiply $P$, not $k_La$, by the ratio of R6: water <<w1:.2f>> at 13.6 vol% and <<w2:.2f>> at 21.3 vol%; tetradecane "
+    "<<t1:.2f>>, <<t2:.2f>> and <<t3:.2f>> at 4.5, 15 and 25 vol%, all in the 0.1 m column. Use the gas holdup of "
+    "the slurry: the particles lower it too (Figures 6a and 6d). $P$ of the pure liquid alone is up to <<sm:.1f>> times too high for "
+    "these slurries. The ratio differs between the two liquids, so it cannot be assumed for another one.\n"
     "- $k_La$ here is per volume of dispersion; per volume of liquid divide by $1-\\varepsilon_G$, for a slurry by "
     "$(1-\\varepsilon_G)(1-f_s\\varepsilon_s)$ (eq. 6).\n"
     "- `ls_rate(k, ks, T)` and `dead_time_fit(k, ks, T)[0]` give the rate that a whole-curve exponential fit without sensor model "
     "returns for a true rate `k`, on a record of length `T`; `log(2)/t_half(k, ks)` gives the rate from the half time and "
-    "`log_rate(k, ks, c1, c2)` that from the logarithmic formula, which needs a smaller correction (R4). All need `k` different "
+    "`log_rate(k, ks, c1, c2)` that from the logarithmic formula; its correction is smaller for a late window and `k` well below `ks` (R4), not for an "
+    "early window or a slow probe. All need `k` different "
     "from `ks`.\n"
     "- Related pages: [F1.1](../F1.1-akita-yoshida-bubble-column/) (Akita-Yoshida), "
     "[F1.4](../F1.4-krishna-ellenberger-holdup/) (holdup in churn flow), [F1.8](../F1.8-shah-bubble-column-kla/) (kLa "
@@ -1262,7 +1265,7 @@ def register(M):
 register(M)
 # the numbers written by hand in the opening, the description and the Background
 for lit, name in (("20 %", "r3_delta_tellus_D0.38"), ("3.6", "r3_U_ratio_water"), ("4.9", "r3_U_ratio_tellus_D0.38"),
-                  ("-27 %", "rule_miss_tetradecane"), ("30 %", "rule_miss_tellus"), ("-0.67", "exp_ci_lo"), ("-0.15", "exp_ci_hi"), ("2.7", "slurry_reduction_max"),
+                  ("-27 %", "rule_miss_tetradecane"), ("30 %", "rule_miss_tellus"), ("2.7", "slurry_reduction_max"),
                   ("0.72", "fig9_C_over_fig5_C")):
     claims.says(lit, name)
 

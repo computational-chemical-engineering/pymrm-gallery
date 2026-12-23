@@ -69,7 +69,7 @@ agreement: >
   confirm nor refute it. The drawn line misses the plateaus by -27.4 % <!-- claim: rule_miss_tetradecane -->
   to +29.6 % <!-- claim: rule_miss_tellus -->; a liquid left out of the fit is missed by
   -35 % <!-- claim: rule_loo_miss_tetradecane --> to +40 % <!-- claim: rule_loo_miss_tellus -->. Above the paper's
-  threshold velocity P changes by at most 20 % <!-- claim: r3_delta_tellus_D0.38 --> of its mean while U rises
+  threshold velocity a line fitted to P changes by at most 20 % <!-- claim: r3_delta_tellus_D0.38 --> of the mean while U rises
   3.6 <!-- claim: r3_U_ratio_water --> to 4.9 <!-- claim: r3_U_ratio_tellus_D0.38 --> times, which supports "practically
   independent of U" for these series; 4 <!-- claim: r3_n_t_beyond_2 -->
   of 6 <!-- claim: r3_n_series --> digitised series have a slope beyond two standard
@@ -81,7 +81,7 @@ agreement: >
   logarithmic formula between 30 and 90 % of saturation returns 0.89 <!-- claim: probe_log_rate_min_wt --> to
   0.94 <!-- claim: probe_log_rate_max_wt --> of the corrected kLa_L for water and tetradecane, and
   0.998 <!-- claim: probe_water14_es0136_log_rate_over_kLaL --> to 1.000 <!-- claim: probe_water14_es0213_log_rate_over_kLaL -->
-  for Tellus oil and two water slurries; a whole-curve exponential, its first moment or half time
+  for Tellus oil and two water slurries (sensor constant of water); a whole-curve exponential, its first moment or half time
   returns 0.56 <!-- claim: probe_rate_min_wt --> to 0.73 <!-- claim: probe_rate_max_wt_nodead -->, and
   0.82 <!-- claim: probe_rate_min_wt_deadtime --> to 0.88 <!-- claim: probe_rate_max_wt --> with a fitted dead time (water and tetradecane).
 

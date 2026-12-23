@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -1660,12 +1660,6 @@
     ],
     "rule_miss_tellus": [
       "30 %"
-    ],
-    "exp_ci_lo": [
-      "-0.67"
-    ],
-    "exp_ci_hi": [
-      "-0.15"
     ],
     "slurry_reduction_max": [
       "2.7"
