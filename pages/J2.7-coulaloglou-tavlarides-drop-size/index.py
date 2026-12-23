@@ -22,16 +22,14 @@
 #
 # **Catalog ID:** `J2.7` · **Structures:** `S11` (population balance) · **Tier:** T0
 #
-# **Coulaloglou and Tavlarides (1977) coupled breakage and coalescence rates for drops in a
-# stirred vessel in a population balance, and fitted them to measured drop sizes and
-# coalescence frequencies. For the maximum stable drop size, where the exponential of their
-# breakage frequency dominates, they derive a fall with impeller speed as $N^{\ast -6/5}$
-# (p. 1291). Over their speeds of 190 to 310 rpm the Sauter mean diameter $d_{32}$ follows a flatter
-# power: the exponent is $-1.16$ to $-1.08$ in the rebuilt model and $-1.11$ to $-1.06$ in the
-# data of Fig. 3, over holdups of 0.05 to 0.15. In the rebuilt model breakage alone gives
-# $-1.41$, and coalescence flattens it. The paper prints no physical properties, so the page
-# fixes two property groups from the paper's own printed numbers and chooses the size of the
-# feed drops.**
+# Coulaloglou and Tavlarides (1977) put breakage and coalescence rates for drops in a stirred
+# vessel in one population balance. From the exponential term of the breakage rate they derive
+# that the maximum stable drop size falls with impeller speed as $N^{\ast -6/5}$ (p. 1291).
+# **Over the speeds and the three holdups of their Fig. 3 the Sauter mean diameter $d_{32}$ falls
+# less steeply, with an exponent of $-1.16$ to $-1.08$ in the rebuilt model and $-1.11$ to $-1.06$
+# in the data.** In the rebuilt model breakage alone gives $-1.41$, steeper than $-6/5$, and
+# coalescence flattens it. The paper prints no physical properties, so the page sets two property
+# groups from the paper's printed numbers and chooses the size of the feed drops.
 #
 # The kernels are a breakage frequency, a daughter distribution, a collision frequency and
 # a film-drainage coalescence efficiency for drops in locally isotropic turbulence, with four
@@ -127,7 +125,7 @@ def say(text, **v):
 # Resnick (Fig. 5), the light-transmittance method, and the measured histograms of Fig. 2.
 # The paper's own points in Fig. 5 are not used either. It draws the data at $\phi$ = 0.10 again,
 # but the two at 280 and 310 rpm read about 0.02 mm lower than in Fig. 3, so that a slope
-# through them is steeper and does not exclude $-6/5$. The caption of Fig. 2 (0.255 mm at
+# through its five points is steeper and does not exclude $-6/5$. The caption of Fig. 2 (0.255 mm at
 # 310 rpm) agrees with Fig. 3.
 
 # %% [markdown]
@@ -291,7 +289,7 @@ say("Printed constants: $C_1$ = <<C1:g>>, $C_2$ = <<C2:g>>, $C_3$ = <<C3:g>> cm$
 # symbol at 220 rpm has an undecidable shape and is kept as `unassigned`, outside every
 # series. The paper fitted $C_1$ to $C_4$ to these same Figs. 3 and 4 data at
 # $\phi$ = 0.05 (p. 1294), so agreement with them is not a validation of the model. The factor
-# $(1+\phi)$ was added after a first fit failed over the whole holdup range (p. 1294), so the
+# $(1+\phi)$ was added after a first attempt did not fit the data over the entire holdup range (p. 1294), so the
 # other holdups are not an independent test either.
 
 # %%
@@ -850,12 +848,13 @@ def part_ladder(cfg, p, M):
 
 
 def part_reuse(cfg, p, M):
-    """Reuse: the Fig. 2 point in another vessel volume, N*, D, holdup and theta kept."""
+    """Reuse: the Fig. 2 point in a similar vessel of another volume; N*^3 D^2, holdup and theta kept."""
     s, x, V = M["_S"], M["r1_X"], cfg.reuse_vol * p.VT
+    f = cfg.reuse_vol ** (1 / 3)      # length ratio of the two vessels
     n, phi = num(cfg.pn, "fig2_N_rpm") / 60, num(cfg.pn, "fig2_phi")
 
     def d32(c3):
-        m, y, _ = pbe(cfg.q, n, phi, s, x, p=replace(p, VT=V, C3=c3), x1=cfg.x1, d0=cfg.d0, octaves=cfg.octaves)
+        m, y, _ = pbe(cfg.q, n * f ** (-2 / 3), phi, s, x, p=replace(p, VT=V, D=p.D * f, C3=c3), x1=cfg.x1, d0=cfg.d0, octaves=cfg.octaves)
         return m.stats(y)["d32"] * 10
     M["reuse_24l_d32_mm"] = d32(p.C3 * p.VT / V * cfg.reuse_c3)
     M["_reuse_kept"], M["_reuse_divided"] = d32(p.C3), d32(p.C3 / V)
@@ -973,10 +972,11 @@ say("At 310 rpm and $\\phi$ = 0.10, $d_{32}(S)$ = 0.250 mm has <<n:d>> root on $
     xl=float(diameter(C0.x1 * 2.0**C0.octaves)) * 10,
     res=max(M["_r3_newton_residual"], 1e-12))
 say("Breakage alone at the same $S$ gives $d_{32}$ = <<b:.4f>> mm: coalescence multiplies "
-    "$d_{32}$ by <<f:.3f>>. Moving the feed mean diameter to 0.6 or 2 mm, or its spread to "
+    "$d_{32}$ by <<f:.3f>>. Moving the feed mean diameter to 0.6 mm or to the last pivot (<<xl:.2f>> mm), or its spread to "
     "0.3, moves $d_{32}$ by at most <<fd:.1e>>; halving $x_1$ or doubling $x_n$ moves "
     "$d_{32}$ and $\\omega_v$ by at most <<dm:.1e>>.",
-    b=M["r3_d32_brk_mm"], f=M["r3_coal_factor"], fd=M["r3_feed_max_change"], dm=M["r3_domain_max_change"])
+    b=M["r3_d32_brk_mm"], f=M["r3_coal_factor"], fd=M["r3_feed_max_change"], dm=M["r3_domain_max_change"],
+    xl=float(diameter(C0.x1 * 2.0**C0.octaves)) * 10)
 
 # %% [markdown]
 # ### R2: breakage alone, the closed form
@@ -1008,7 +1008,7 @@ say("Fig. 1 (caption constants, no $(1+\\phi)$ damping, $\\phi$ = <<phi:g>>, $N^
     "$S$ = <<s:.2f>> cm$^3$/s$^2$ when the plotted numbers are the kernel's own values. A free fit "
     "with an intercept puts the intercept <<t1:.1f>> standard errors from zero; read as $g$ in "
     "s$^{-1}$ shown per minute (times 60), <<t60:.1f>> standard errors. The line $f = 1/\\theta$ "
-    "with $\\theta$ = 10 min lies at <<fl:g>> on the same axis, so the axis is per minute. At this $S$ ($q$ = 16, the A5 feed) the breakage-only "
+    "with $\\theta$ = 10 min lies at <<fl:g>> on the same axis, so the axis is per minute (its label is printed as mm$^{-1}$). At this $S$ ($q$ = 16, the A5 feed) the breakage-only "
     "volume density peaks at <<bv:.4f>> mm$^3$ with <<bh:.1f>> mm$^{-3}$ under A2, at <<bva:.4f>> "
     "with <<bha:.1f>> under reading A; Fig. 1a reads <<rbh:.1f>> at <<rbv:.4f>>. With coalescence "
     "the peak is <<ch:.1f>> at <<cv:.4f>> under A2 and <<cha:.1f>> at <<cva:.4f>> under reading A, "
@@ -1371,10 +1371,13 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 #   system changes $S$ and $X$ (and the vessel's $D$, $V_T$, $\theta$). Give $\theta$ in minutes;
 #   the frequencies that come out are per minute. To work in seconds, divide $C_1$ and $C_3$
 #   by 60 and give $\theta$ in seconds.
-# - $C_3$ belongs to the paper's 12 l vessel. For another vessel volume $V$ in cm$^3$ set
-#   $V_T = V$ and use $C_3 \times 12000/V$: this keeps the coalescence rate per unit volume, so
-#   $d_{32}$ does not change when only the volume does. It follows from counting drops per
-#   vessel and is not a tested scale-up rule.
+# - $C_3$ belongs to the paper's 12 l vessel with its 10 cm impeller. For a vessel of the same
+#   proportions and volume $V$ in cm$^3$ set $V_T = V$ and $D = 10\,(V/12000)^{1/3}$ cm, and use
+#   $C_3 \times 12000/V$, which keeps the coalescence rate per unit volume. $d_{32}$ is then the
+#   same at the same $\theta$, holdup and $N^{\ast 3}D^2$ (power per unit volume). For other
+#   proportions the rule does not hold: the kernels take the dissipation as a fixed number times
+#   $N^{\ast 3}D^2$ (p. 1291), so they do not see that the same impeller spreads its power over
+#   more liquid. This follows from the equations and is not a tested scale-up rule.
 # - Choose `octaves` so that the last pivot lies above the feed drops: a feed above it is put
 #   at the last pivot without a warning.
 # - `SteadyPBE` takes any $q$; the fixed pivot converges at second order here, so two grids
@@ -1384,7 +1387,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 #   `J2.8` and `J2.9` (other kernels).
 
 # %%
-say("The volume rule, run at the Fig. 2 point with $V_T$ = <<V:g>> cm$^3$: $C_3 \\times 12000/V$ gives "
+say("The volume rule, run at the Fig. 2 point with $V_T$ = <<V:g>> cm$^3$, the impeller scaled with the vessel and $N^{\\ast 3}D^2$ kept: $C_3 \\times 12000/V$ gives "
     "$d_{32}$ = <<a:.4f>> mm, as in the 12 l vessel (<<b:.4f>> mm). The printed $C_3$ kept unchanged "
     "gives <<c:.4f>> mm, and $C_3/V$ gives <<d:.4f>> mm, the value of breakage alone (<<e:.4f>> mm).",
     V=C0.reuse_vol * P0.VT, a=M["reuse_24l_d32_mm"], b=M["_T"][0].stats(M["_T"][1])["d32"] * 10,

@@ -1,15 +1,13 @@
 # J2.7: Coulaloglou and Tavlarides (1977), drop breakage and coalescence in a stirred vessel
 
-**Coulaloglou and Tavlarides (1977) coupled breakage and coalescence rates for drops in a
-stirred vessel in a population balance, and fitted them to measured drop sizes and
-coalescence frequencies. For the maximum stable drop size, where the exponential of their
-breakage frequency dominates, they derive a fall with impeller speed as N^(-6/5)
-(p. 1291). Over their speeds of 190 to 310 rpm the Sauter mean diameter d32 follows a flatter
-power: the exponent is -1.16 <!-- claim: r5_m_full_0.05 --> to -1.08 <!-- claim: r5_m_full_0.15 --> in the rebuilt model and -1.11 <!-- claim: r5_data_m_0.05 --> to -1.06 <!-- claim: r5_data_m_0.15 --> in the
-data of Fig. 3, over holdups of `0.05` to `0.15`. In the rebuilt model breakage alone gives
--1.41 <!-- claim: r5_m_brk_0.15 -->, and coalescence flattens it. The paper prints no physical properties, so the page
-fixes two property groups from the paper's own printed numbers and chooses the size of the
-feed drops.**
+Coulaloglou and Tavlarides (1977) put breakage and coalescence rates for drops in a stirred
+vessel in one population balance. From the exponential term of the breakage rate they derive
+that the maximum stable drop size falls with impeller speed as N^(-6/5) (p. 1291).
+**Over the speeds and the three holdups of their Fig. 3 the Sauter mean diameter d32 falls
+less steeply, with an exponent of -1.16 <!-- claim: r5_m_full_0.05 --> to -1.08 <!-- claim: r5_m_full_0.15 --> in the rebuilt model and -1.11 <!-- claim: r5_data_m_0.05 --> to -1.06 <!-- claim: r5_data_m_0.15 -->
+in the data.** In the rebuilt model breakage alone gives -1.41 <!-- claim: r5_m_brk_0.15 -->, steeper than -6/5, and
+coalescence flattens it. The paper prints no physical properties, so the page sets two property
+groups from the paper's printed numbers and chooses the size of the feed drops.
 
 C. A. Coulaloglou and L. L. Tavlarides, "Description of interaction processes in agitated
 liquid-liquid dispersions", *Chem. Eng. Sci.* **32**, 1289-1297 (1977),
@@ -49,7 +47,7 @@ for the drops available for coalescence (p. 1292).
   eq. 14 steepens the exponent; coalescence flattens it by 0.249 <!-- claim: r5_shift_coal_0.05 --> to
   0.323 <!-- claim: r5_shift_coal_0.15 -->.
 - The paper's data in Fig. 3 are flatter than -6/5. (Fig. 5 draws the points at phi `0.10` again, the
-  two fastest about `0.02 mm` lower; a slope through those does not exclude -6/5. The Fig. 2 caption agrees
+  two fastest about `0.02 mm` lower; a slope through its five points is steeper and does not exclude -6/5. The Fig. 2 caption agrees
   with Fig. 3.) At phi `0.05` the data slope is flatter than the feed
   band of the reconstruction by less than its standard error (-1.114 <!-- claim: r5_data_m_0.05 --> ± 0.0194 <!-- claim: r5_data_se_0.05 --> against -1.166 <!-- claim: r5_m_full_0.05_feed_lo --> to
   -1.131 <!-- claim: r5_m_full_0.05_feed_hi -->); at phi `0.10` and `0.15` they lie inside the feed band of
@@ -80,16 +78,18 @@ for the drops available for coalescence (p. 1292).
 - C1 to C4 were fitted to the drop size distributions and coalescence frequencies at phi `0.05`
   (p. 1294), and S here is calibrated
   to one printed model result: agreement with those figures is not a validation. The factor
-  (1 + phi) was added after a first fit failed over the whole holdup range (p. 1294), so the other
+  (1 + phi) was added after a first attempt did not fit the data over the entire holdup range (p. 1294), so the other
   holdups are not an independent test either.
 - Give theta in minutes: theta = `10 min` meets g(v) and the breakage peak of Fig. 1 and comes closer than
   theta = `600 s` to Figs. 2 and 3. The frequencies are then in 1/min with N* in rev/s, as on the axis of
   Fig. 4; for a calculation in seconds divide C1 and C3 by 60 and give theta in s. The unprinted feed
-  moves S and the slopes (R3, R5).
-- C3 belongs to the paper's 12 l vessel. For another vessel volume V in cm3 set `VT` to V and use
-  C3 x 12000/V: this keeps the coalescence rate per unit volume, and at `24 l` d32 is
-  0.2500 <!-- claim: reuse_24l_d32_mm --> mm at the Fig. 2 point, as in the 12 l vessel. It follows from counting drops
-  per vessel and is not a tested scale-up rule.
+  moves S and the slopes (R3, R5): a larger feed steepens the model's slope. The paper's printed model
+  lines, which need no choice of feed, are flatter than -6/5 as well.
+- C3 belongs to the paper's 12 l vessel with its `10 cm` impeller. For a vessel of the same proportions
+  and volume V in cm3 set `VT` to V, scale `D` with the cube root of V and use C3 x 12000/V. At the same
+  theta, holdup and N*^3 D^2 (power per volume) d32 is then unchanged:
+  0.2500 <!-- claim: reuse_24l_d32_mm --> mm at `24 l` for the Fig. 2 point. For other proportions the rule does not hold, and it is
+  not a tested scale-up rule.
 - Choose `octaves` so that the last pivot lies above the feed drops: a feed above it is put at the last
   pivot without a warning (the feed of `2 mm` in the feed band enters at `1.36 mm`).
 - Eq. 25 is used with the exponent 4 (eqs. 23, 24, 27), eq. 32 with its sign and variance
@@ -135,3 +135,5 @@ for the drops available for coalescence (p. 1292).
   off; the factor is `12000`/V, with V in cm3.
 - 2026-12-23. The page gave its feed band as `0.6 to 2 mm`. The grid ends at `1.36 mm`, where the larger
   feed enters, so the band holds for `0.6 to 1.36 mm`.
+- 2026-12-23. The page said "the paper does not name d32". The paper plots d32 in Figs. 3 and 5; what it does
+  not do is state the -6/5 law for d32.

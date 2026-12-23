@@ -39,8 +39,8 @@ class Params:
 
     C1, C2 (eq. 36), C3 in cm^-3 per vessel and C4 in cm^-2 (eq. 37); D, V_T, theta from
     p. 1294; theta in min, with C1 and C3 as printed giving frequencies in 1/min. C3 is
-    that of the paper's 12 l vessel: for another volume V (cm3) set VT = V and use
-    C3 * 12000 / V. ``damp`` multiplies every power of (1 + phi) of eqs. 36 and 37 (1: as
+    that of the paper's 12 l vessel: for a similar vessel of volume V (cm3) set VT = V,
+    D = 10 (V / 12000)^(1/3) and use C3 * 12000 / V. ``damp`` multiplies every power of (1 + phi) of eqs. 36 and 37 (1: as
     printed, 0: no damping). ``shape_power`` is the exponent of
     v^(1/3) v'^(1/3)/(v^(1/3) + v'^(1/3)) in the efficiency (4: eq. 27). ``beta`` is
     'normalised' (on [0, v']) or 'printed' (the printed 2.4). ``assign`` is 'pivot'
