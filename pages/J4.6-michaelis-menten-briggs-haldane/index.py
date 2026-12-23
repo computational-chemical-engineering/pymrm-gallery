@@ -1402,7 +1402,7 @@ def refit_miss(rho, total=False, refit=True):
     q = np.log([rm_fit, KM_fit])
     if refit:
         q = least_squares(resid, q, xtol=1e-13, ftol=1e-13, gtol=1e-13).x
-    return float(np.sqrt(np.mean(resid(q)**2))/RES)
+    return float(f"{np.sqrt(np.mean(resid(q)**2))/RES:.3g}")   # a refit fixes the miss to three digits
 
 
 REFIT_CASES = {"refit_miss_free_rho_1em4": (RHO_LO, False), "refit_miss_free_rho_1e4": (RHO_HI, False),
