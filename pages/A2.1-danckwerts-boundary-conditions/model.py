@@ -168,8 +168,10 @@ class ClosedVessel(_Linear1D):
     """Danckwerts' closed vessel, ``0 <= z <= 1``, on the pymrm operators.
 
     Steady ``d(u c)/dz - (1/Pe) d2c/dz2 + R c = 0`` with the Danckwerts inlet
-    ``u c - D dc/dz = u c*`` (``c* = 1``) and the outlet ``dc/dz = 0``. The
-    operators are assembled once in the constructor; :meth:`solve` only solves.
+    ``u c - D dc/dz = u c*`` (``c* = 1``) and the outlet ``dc/dz = 0``. The model
+    has no accumulation term; in a transient the pair holds only when the pipes
+    before and after the bed do not disperse. The operators are assembled once in the
+    constructor; :meth:`solve` only solves.
 
     Parameters
     ----------

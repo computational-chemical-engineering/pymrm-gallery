@@ -2153,7 +2153,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **How to reuse the solver.** `Column` is eqs. (29)/(30) with nothing case-specific
 # in it: give it $u$, $D$, $\alpha$, $K$, $F_I$, $F_{II}$ and a length. Any linear
 # two-phase column with a first-order exchange is the same object, an adsorption
-# breakthrough ([`J1.5`](../J1.5-ldf-breakthrough/)), an ion-exchange column, a
+# breakthrough ([`J1.7`](../J1.7-rosen-solid-diffusion-breakthrough/)), an ion-exchange column, a
 # simulated-moving-bed section. The two-station cumulant reading is the part worth
 # copying: it gives the asymptotic plate height without ever needing to know what
 # the inlet did, and it costs one extra recording station.

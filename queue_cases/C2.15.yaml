@@ -1,20 +1,28 @@
 id: C2.15
 section: C
-title: Oxidative coupling of methane
 catalog_reference: Stansch, Mleczko & Baerns (1997)
 priority: P2
 tier: T2
-structures: ''
 status: unclaimed
+title: "Oxidative coupling of methane: what limits the C2 yield, and which printed rates to use"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 AND 600 PPI). ONE DOCUMENT, THE ORIGIN, ON DISK. TABLE 3 (P. 2574) PRINTS ALL CONSTANTS OF EQS. 12-17,
+  P. 2576 PRINTS ONE COMPLETE STATE WITH FIVE RATE RATIOS. RUNS ARE IN FIGS. 2-7 ONLY (DIGITISED). NOT PRINTED: THE DENOMINATOR EXPONENT OF EQ. 13, TOTAL PRESSURE, TEMPERATURE PROFILES,
+  DILUTION AND VOIDAGE PER RUN, THERMODYNAMIC DATA.'
+structures: [S2]
 reference:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: 'Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst'
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
   doi: 10.1021/ie960562k
 paper:
   on_disk: Stansch1997-OCM-kinetics-La2O3-CaO-IECR36-2568.pdf
   open_access: null
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-12-13'
-doi_source: crossref-auto
+notes: 'Units: k0 in mol/(g s Pa^(m+n)), step 2 in mol/(g s Pa), step 7 in mol/(m3 s Pa); no reference temperature. Misprints: Eq. 12 has O2 for CO2 in its last term; the ratios r5/r2, r6/r2 and r6/r8 of p. 2576 do not
+  follow from Table 3; the text exchanges the activation energies of steps 1 and 3 (p. 2576) and gives -182 for -186 (p. 2577); the S_C2H6 range of Table 2 does not hold Fig. 2.'
+updated: '2026-12-22'

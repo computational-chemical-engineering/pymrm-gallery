@@ -123,7 +123,7 @@ One case at a time throughout; each committed and pushed before the next began.
 
 | Page | Headline |
 |---|---|
-| `B3.3` Bhatia–Perlmutter | Reduces exactly to the two models it claims to subsume (eq. 40 ≡ published `B3.1` at ω→0, 1.1e-16; Petersen parts at X = 0.7423 against the printed "about 75 %"); **the paper's own least-squares integral contradicts its own sentence** — "this match at m = 1" is m = 0.6639, misfitting 5.34× worse at 1 |
+| `B3.3` Bhatia–Perlmutter | Grain-model integral eq. 40 equals published `B3.1` at ω→0 (1.1e-16), but the random pore model only approximates it (0.0131 in X at best); the other findings are in the page's README |
 | `J4.6` Michaelis–Menten / Briggs–Haldane | The two derivations are **exactly degenerate** — algebraically independent of k₂/k₋₁ at fixed (r_m, K_M), proved symbolically — so NO rate-versus-substrate dataset separates them. The discriminating signal lives in an induction layer ~2e-7 min wide; buying it back costs 18× the enzyme, where the QSSA is itself 89× larger than the effect |
 | `J4.1` Monod | **Contois IS Monod** on any constant-yield batch/PFR run (bijective reparameterisation, residual 0). The model ranking is decided by the DATA REDUCTION, not the data: F = 12.27 one way, 1.44 the other, and a bootstrap with a control convicts the reduction |
 | `J4.2` Andrews | Both Summary claims tested, not illustrated: the batch delay is 94 % lag (but only near his own target — 109 % elsewhere), and the continuous claim is proved with eigenvalues plus an exact bistable window he operates inside without saying so. **Eq. (9) as printed returns the root his own paper calls unstable** |
@@ -405,7 +405,7 @@ is not a paper.
 | Page | What it shows | Headline |
 |---|---|---|
 | `J1.3` BET | The 1938 paper's own refutation of the polarization theory, reproduced chain by chain | inflection ≤ 2/√3 · v_m for any c — so the authors' best corroboration (v_m vs point B) is largely guaranteed by their equation's own shape; "840 ± 70 for all twelve adsorbents" is the eleven-row number |
-| `A3.5` Ranz–Marshall | The four constants have four different statuses; only the intercept is testable | +2.91 / +2.61 / −13.39 % against a 0.68 % replicate scatter; page range resolved to 141–146 and the filename is now known to be wrong |
+| `A3.5` Ranz–Marshall | The 0.60 was fitted to Table 1 only; Tables 2, 3 and 4 are the authors' tests of it | hot-air runs over-predicted by 6.8 % (Table 2) and 6.4 % (Table 3) on the printed values (Table 2's depends on the sensible-heat correction); at exponent 1/2 the water mass-transfer runs extrapolate to 1.73 ± 0.19 at rest (95 %), with a free exponent they do not exclude 2.0; page range resolved to 141–146 and the filename is now known to be wrong |
 | `E1.1` Toomey–Johnstone | The postulate has two limbs and their data separate them | dense phase runs ~23 % above `u_mf`, so Y = 0.766 at 2 `u_mf`; `E2.1` inherits exactly the limb that fails. Tier 2 against `E2.1`'s tier 6 — that contrast is the case's reason to exist |
 | `A4.1` Wilke mixture rule | Broken against the exact solution of the author's **own** eight problems | 86.6 % worst / 21.6 % median — and the cause is the frozen *composition*, not the harmonic average: his own Method 2 keeps the mean, moves the composition, and drops the worst case to 12.1 % |
 | `A2.4` Tanks-in-series | What a two-moment fit is worth, and an inverted rule in the book's own figure | chains matching mean *and* variance exactly differ by up to 83.1 % in conversion (closed-form supremum, one-sided); Fig. 14.7's `N = ½(D/uL)` must be `½(uL/D)` |
@@ -447,9 +447,10 @@ Toomey & Johnstone's own beads gives 2.048 / 0.928 / 0.465, a 4.4× spread
 straddling 1, which cannot fix even the sign. Verification found the caveat
 buried in two files and absent from `README.md` entirely.
 
-`A3.5` also recovered a convention neither part states (properties at the film
-temperature) — and then found Part II states it after all, which turns Table 3
-into an unused held-out test 81 K beyond the fit range.
+`A3.5` first called the film temperature a convention that neither part states. Part I
+states it (folio 146, under eq. 16: "dry air at the arithmetic average temperature"), and
+the printed Reynolds column confirms it (w = 0.4996). Table 3 prints no Reynolds column
+and is a held-out test of that law, 81 K beyond the fit range.
 
 **Two defect classes went into the playbooks from these two cases** (see the
 commits): *settle an ambiguous glyph by arithmetic, never by pixel shape* —
@@ -496,9 +497,9 @@ structural and now supports nothing.
 | `A4.6` Chapman–Enskog | 3.65 % is a joint statement about theory *and* parameter provenance | same theory: 4.13 % (viscosity-fit constants) vs 10.23 % (virial) |
 | `B1.7` Mears criteria | Passing three criteria at once still admits **11.15 %** | every extremum root-found after two rounds of grid-limited numbers |
 | `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38–0.7 provably unreachable by parallel-exponential (≥ 1) |
-| `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
+| `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper), by a published transformation: Problem 4.2 of Froment, De Wilde and Bischoff (2011) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
 | `C1.1` LHHW (Hougen & Watson) | A 1946 worksheet error diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h structurally inseparable at this design |
-| `C1.3` Mars–van Krevelen | **Every number is SO₂**; the aromatic side the mechanism is named for has none | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
+| `C1.3` Mars–van Krevelen | **Every tabulated number is SO₂**; the aromatic rate constants are in figures only | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
 | `C2.10` Froment o-xylene | Hot spots reproduced; the padded bracket unpadded | 2-D runaway 0.008 °C *outside* the paper's bracket — reported, not padded; covers `D3.4` |
 | `H1.9` M–S membrane mixture | Data discriminate decisively between models and agree with neither | Funke +4.3 %, Bakker 3.38×; without exchange terms 31× low |
 
@@ -529,7 +530,7 @@ structural and now supports nothing.
 | `A4.4` Knudsen / Bosanquet | Bosanquet is exact under Knudsen control, worst under bulk | `D_Bos/D₁ = 1 + (ρ−1)x₁/(1+Kn)`, re-derived independently |
 | `D2.1` Barkelew diagram | The collapse drifts | τ_m 1.2879→1.1622 over S = 4–200, Richardson-extrapolated |
 | `A4.3` Dusty gas model | The n-component form and the viscous term | Wall term proved to make [B] invertible; Haynes's remark holds everywhere |
-| `A1.1` Ergun | Four correlations against the data Ergun fitted | **experimental** — k₁ = 151.9, k₂ = 1.697 vs his 150 and 1.75 |
+| `A1.1` Ergun | Four correlations on the data in Ergun's Figure 7 | **experimental** — k₁ = 151.9, k₂ = 1.697 vs his 150 and 1.75 |
 | `G1.7` Wammes–Westerterp | High-pressure trickle-bed hydrodynamics | **experimental** — 2.9 % holdup vs the paper's own 8 % |
 | `F3.5` CO₂–amine absorption | A reconstruction, with the evidence against it reported too | J_u within 3.8 %; desorption *favours* the printed constants |
 | `G1.8` Trickle-bed partial wetting | The legend is offset one row against the curves | Separability forces the spacing; three curves land on printed values |
@@ -554,7 +555,7 @@ paper on disk printing it in full with attribution. See `reference_read_from` an
 | `D2.2` Van Welsenaere–Froment runaway | Two criteria for the runaway boundary, swept over the operating plane | 0.054% over all 30 numbers in their Section 6; two independent methods agree to 0.18% |
 | `F3.1` Hatta regimes | Enhancement factor, 3 regimes | 6.3e-3 vs exact; VKH good to 2.1%, DeCoursey to 8.7% |
 | `A2.3` Taylor–Aris dispersion | Homogenisation closure, and when the lumped coefficient becomes defensible | 1.0e-4 vs Eq. 25 at n_r=200, O(h²); Taylor's own capillary run to 0.04% |
-| `J1.5` LDF breakthrough | What the linear-driving-force constant actually is | 6.6e-5 vs the exact series at n_r=400 |
+| `J1.5` Linear driving force | What the linear-driving-force constant actually is | 6.5e-5 vs the exact series at n_r=400 |
 | `F1.4` Krishna–Ellenberger holdup | A correlation with no fluid property in it, against the figure it was fitted to | **experimental** — 13.8% mean deviation, +2.8% bias over 63 digitised points |
 | `H1.7` Wijmans–Baker solution–diffusion | Two constants predict the third — and the figure cannot test the prediction | **experimental** — A and B fitted to 8 points, rejection predicted for the other 4 |
 | `B3.1` Yagi–Kunii shrinking core | The one equation all three textbook regimes come from, plus a map of where they are safe | 6.9e-16 against an independent derivation; all three limits to 2.4e-8 |

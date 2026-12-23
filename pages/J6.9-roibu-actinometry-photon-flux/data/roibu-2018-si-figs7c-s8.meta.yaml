@@ -1,0 +1,50 @@
+dataset_id: roibu-2018-si-figs7c-s8
+title: 'Supplementary Figs. S7c and S8 of Roibu et al. (2018): flux calculated for each residence time'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow
+    photo microreactors (Supplementary Information, 13 pages)
+  container: Scientific Reports 8, 5421
+  doi: 10.1038/s41598-018-23735-2
+  access: Open access; PDF held outside the repository. No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.0012e-8 (S7c) and 0.0025e-8 (S8) Einstein/s
+  figure: Supplementary Figs. S7c and S8, SI p. 8
+  tool: poppler pdftoppm at 300 ppi + the builder's script j69_digitise_si.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-p-notes/), not in the repository
+  procedure: Axes from the four frame lines. Marker = connected dark region left by a 6 px opening; centre of its bounding
+    box. Legend markers removed. A second reading of the same panels agrees within 0.0035 in absorbance and 0.003e-8
+    Einstein/s in flux.
+  estimated_error: +-0.0015e-8 (S7c) and +-0.003e-8 (S8) Einstein/s
+  completeness: 'all markers (seven in S7c, six in S8: no marker at 10 ml/min)'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+conditions: '2.76 mA per LED, path 0.0785 cm, numerical integration (Eq. 10). S7c: the caption says 8.3e-4 M, its legend
+  3e-4 M and the axes of panels a and d start at 3.0e-4 M. S8: 8.3e-4 M.'
+columns:
+- name: figure
+  unit: '-'
+  description: S7c or S8
+- name: residence_time_s
+  unit: s
+  description: residence time
+- name: I0_1e-8_Einstein_s-1
+  unit: 1e-8 Einstein/s
+  description: photon flux of that residence time
+use: 'DIGITISED: the real scatter over residence time, put into the refit (R3).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). The article is CC BY 4.0. No figure, table image or page image
+  is reproduced.

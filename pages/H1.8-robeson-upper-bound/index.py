@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Robeson upper bound, revisited: where the 2008 line moved, and what \"primarily the front factor\" can mean"
-# description: "Robeson's 2008 Table 12 prints k and n for thirteen gas pairs, but only nine support a prior-versus-present comparison. On those nine the shift is decomposed into a front-factor part and a slope part at a stated selectivity, and the split is shown to depend on that selectivity, because log-log lines pivot. The paper's own ranking of which bounds moved most is reproduced by the selectivity gain at fixed permeability and by neither delta-log-k nor the permeability gain at fixed selectivity. Tables 13a/13b reproduce from Table 12, one row aside. The only second route, a covering line re-estimated from the paper's own near-bound points, agrees on the size of the shift at a stated reference and not on its split."
+# description: "Robeson's 2008 upper bound, the line P = k alpha^n above which almost no homogeneous polymer membrane lies in a plot of selectivity against permeability, can be compared with his earlier one for nine gas pairs. Most of the rise sits in the front factor k, but the share depends on the selectivity at which it is read. The three helium pairs he calls significant come out on top by the selectivity gain at fixed permeability, a test that does not single out one measure. For H2/CO2 the two lines cross, as his Fig. 10 shows, at alpha = 37.5 on the Table 12 constants, so above it the 2008 line is the lower one. The line is a dated reference drawn by eye, not a limit: 19 of the 117 data points he tabulates close to his lines, for eleven gas pairs, lie above them."
 # categories: [sec:H, tier:T0, data:tier2, phase:gas, kind:correlation]
 # date: 2026-08-08
 # ---
@@ -25,6 +25,19 @@
 # # The Robeson upper bound, revisited
 #
 # **Catalog ID:** `H1.8` · **Structures:** none (see below) · **Tier:** T0
+#
+# **Robeson's 2008 upper bound, the line $P = k\alpha^n$ above which almost no
+# homogeneous polymer membrane lies in a plot of selectivity against permeability,
+# can be compared with his earlier one for nine gas pairs. Most of the rise sits in
+# the front factor $k$ (median share 0.98 at each pair's mean selectivity), but the
+# share depends on where it is read: for H2/CO2 it is 0.56 at one selectivity of
+# his own Table 13 and 1.39 at the pair's mean selectivity. The three helium pairs he calls
+# "significant" come out on top when the gain is measured in selectivity at fixed
+# permeability, a test that does not single out one measure. For H2/CO2 the two
+# lines cross, at $\alpha = 37.5$ on the Table 12 constants, so above that
+# selectivity the 2008 line is the lower one. The line is a dated reference drawn
+# by eye, not a limit: 19 of the 117 data points he tabulates close to his lines,
+# for eleven gas pairs, lie above them.**
 #
 # Every polymer membrane paper that plots selectivity against permeability draws
 # one diagonal line on it. That line is
@@ -34,8 +47,9 @@
 # \qquad \alpha_{ij}=\frac{P_i}{P_j},\qquad n<0,
 # $$
 #
-# Robeson's empirical **upper bound**: for a given selectivity there is a
-# permeability no homogeneous polymer film has beaten. In 1991 he drew it for
+# Robeson's empirical **upper bound**: for a given selectivity, a permeability
+# that virtually no homogeneous polymer film in the literature of the day
+# exceeded. In 1991 he drew it for
 # nine gas pairs. In 2008 he redrew it against seventeen more years of
 # literature and printed both sets of $(k,n)$ side by side, together with the
 # 2008 data points that set the new line, together with a Knudsen-transition
@@ -57,22 +71,29 @@
 #    one; CO2/N2 and N2/CH4 have a present bound and no prior one. Any statement
 #    about "the shift" lives on nine pairs. Robeson's own Conclusions name
 #    exactly those nine.
-# 2. **The claim holds where the paper says it holds, and the number to quote is
-#    not $\Delta\log k$.** Because $|n|$ varies by a factor of more than 7 across
-#    Table 12, the same $\Delta\log k$ buys wildly different amounts of separation.
-#    Ranked by the **selectivity gain at fixed permeability**, the paper's three
-#    *"significant"* pairs (He/CH4, He/CO2, He/H2) come out as the top three
-#    with a clean gap. Ranked by $\Delta\log k$, or by the permeability gain at
-#    fixed selectivity, they do not: CO2/CH4, which the paper calls *modest*,
-#    interleaves with them.
-# 3. **The two H2/CO2 bounds cross inside the paper's own data range.** For
-#    $\alpha \gtrsim 37$ the 2008 "upper bound" lies *below* the 1994 one, and
-#    Table 10 has **one** point out there, which is the whole of the "inside the
-#    range" half of this claim and is stated as such wherever it appears. The
-#    paper notices the slope change and warns its low-permeability end may be
-#    skewed; it does not state the crossing.
+# 2. **The claim holds where the paper says it holds, and the size of a shift
+#    depends on what is held fixed.** Because $|n|$ varies by a factor of more than
+#    7 across Table 12, the same $\Delta\log k$ buys very different amounts of
+#    separation. The **selectivity gain at fixed permeability** puts the paper's
+#    three *"significant"* pairs (He/CH4, He/CO2, He/H2) on top. $\Delta\log k$
+#    and the permeability gain at fixed selectivity do not: CO2/CH4, which the
+#    paper calls *modest*, interleaves with them. The distance between the two
+#    lines at right angles in the log-log plot (equal scales on both axes) gives the same top three, so the
+#    test does not show which measure Robeson used.
+# 3. **The two H2/CO2 bounds cross inside the paper's own data range.** Robeson's
+#    Fig. 10 draws both lines and shows the crossing; his text does not
+#    mention it. The text reports *"primarily a slight slope change resulting from a
+#    number of poly(trimethylsilylpropyne) data points at the higher permeability
+#    end"*, and adds that the few points at low permeability *"may have skewed the
+#    slope"*. This page puts a number on it: $\alpha^\star = 37$ from Table 12,
+#    and 17.9 when this page's covering line (V3) replaces the printed 2008 line,
+#    a wide range because the bounds are drawn by eye. Above $\alpha^\star$ the
+#    2008 "upper bound" lies *below* the 1994 one. Fig. 10 plots at least 4 films
+#    above $\alpha^\star = 37$ (eye readings, listed in Result 2); Table 10 lists
+#    one of them.
 # 4. **19 of the 117 points the paper tables as "close to the present empirical
-#    upper bound" lie above it**, by up to a factor 3.5 in permeability. That is
+#    upper bound" lie above it** (16 whatever the rounding of the printed $P$ and
+#    $\alpha$), by up to a factor 3.5 in permeability. That is
 #    not an error: the line is drawn *"by eye"*, as the paper says. It is what
 #    "by eye" amounts to, measured.
 #
@@ -141,15 +162,17 @@ claims = Claims(PAGE.split("-")[0])
 # Table 12 cells that carry them), which is exactly the class of glyph a naive
 # read drops or mis-parses. A break row below drops one.
 #
-# **The 1991 and 1994 papers are the ORIGIN of the "prior" numbers and were not
-# consulted.** Robeson (1991), *J. Membr. Sci.* **62**, 165, and Robeson,
-# Burgoyne, Langsam, Savoca & Tien (1994), *Polymer* **35**, 4970, are not on
-# disk. Every prior-bound value on this page was read from the 2008 paper, which
-# restates them under its own heading *"Prior upper bound data (1,2)"*. That is
-# the legitimate reprint route (`AGENTS.md`), and it has a limit this page
-# respects throughout: **nothing here can establish that the 2008 restatement of
-# the 1991 bounds is faithful to the 1991 paper.** Where a prior value carries a
-# result, the page says it is read from the 2008 restatement.
+# **The 1991 and 1994 papers are the origin of the "prior" numbers.** Every
+# prior-bound value on this page is read from the 2008 paper, which restates them
+# under its own heading *"Prior upper bound data (1,2)"*. Robeson (1991),
+# *J. Membr. Sci.* **62**, 165, prints $k$ and $n$ for nine pairs just before its
+# eq. (7). That paper was available only as machine-read (OCR) text, which has
+# lost most decimal points in this list: the digits of all 18 values equal those of
+# the prior block of the 2008 Table 12 (counted in the loading cell). They cover
+# seven of the nine comparable pairs, plus H2/O2 and He/O2. The values for H2/CO2
+# and He/CO2 come from Robeson, Burgoyne, Langsam, Savoca & Tien (1994),
+# *Polymer* **35**, 4970, which was not consulted, so those two are not checked
+# against their source.
 #
 # **What the paper does.** It re-reviews the literature since 1991 (*"the
 # number of papers where the data were obtained approached 300"*), redraws the
@@ -171,8 +194,8 @@ claims = Claims(PAGE.split("-")[0])
 #
 # **Where it sits in the gallery.** [`H1.7`](../H1.7-solution-diffusion/) is the
 # transport model underneath, permeability as solubility times diffusivity,
-# same units, same barrer. This page supplies the empirical *ceiling* that model
-# lives under; it does not derive it. [`H1.1`](../H1.1-sieverts-permeation/) and
+# same units, same barrer. This page supplies the empirical 2008 *reference line*
+# for that model's output; it does not derive it. [`H1.1`](../H1.1-sieverts-permeation/) and
 # [`H1.9`](../H1.9-zeolite-membrane-maxwell-stefan-mixture/) are the metal and
 # zeolite membranes to which the bound explicitly does **not** apply (p. 391:
 # *"Heterogeneous membranes, surface modified membranes and molecular sieve
@@ -182,11 +205,12 @@ claims = Claims(PAGE.split("-")[0])
 # tested only on what the source itself prints.
 #
 # **What this page deliberately does not do.** Twelve figures carry the actual
-# data clouds; none is digitised, and none needs to be, because Tables 1–13
-# print everything the arguments here use. Figure 12a/b, the correlation of
-# $-1/n$ against gas-diameter difference, **cannot** be checked from this
-# paper: it needs Lennard-Jones kinetic diameters, which the 2008 paper cites to
-# Breck [65] and never prints. That is a checked claim, not an assumption: every
+# data clouds. None is digitised as a data set: Tables 1–13 print what the
+# arguments here use, apart from five circles of Fig. 10 read by eye for Result 2.
+# Figure 12a/b, the correlation of $-1/n$ against gas-diameter difference, is not
+# tested: it needs Lennard-Jones kinetic diameters, which the 2008 paper cites to
+# Breck [65] and never prints (Table 2 of the 1991 paper lists them). That the
+# 2008 paper prints none is a checked claim: every
 # occurrence of the string `diameter` in the full text layer is prose, a caption
 # or eq. (1), and the only numeric diameters printed anywhere in the paper are
 # PTMSP's pore size, *"in the range of 0.9–1.2 nm"*. Eq. (2), Freeman's
@@ -255,8 +279,8 @@ claims = Claims(PAGE.split("-")[0])
 #
 # These two measures are *not* monotonically related across pairs, because they
 # differ by a factor $\sim 1/|n|$ and $|n|$ runs from 0.79 to 5.8 in Table 12.
-# Which one reproduces Robeson's own verbal ranking is a result, not a
-# convention.
+# Which of them puts the pairs Robeson calls *"significant"* on top is tested in
+# Result 3.
 #
 # **The Knudsen transition** (eqs. 3–5, Tables 13a/13b). Knudsen diffusion
 # selectivity is $D_i/D_j=(M_j/M_i)^{1/2}$ (eq. 3), and the solubility
@@ -321,16 +345,18 @@ claims = Claims(PAGE.split("-")[0])
 # %% [markdown]
 # ## The data
 #
-# Four datasets, all transcription of printed tables and printed sentences.
-# **Tier 2** throughout: the paper's own tabulated values, no figure digitised,
-# no number inferred. Each has a provenance sidecar, and what the sidecars
+# Four datasets are transcribed from printed tables and printed sentences,
+# **Tier 2** throughout: the paper's own tabulated values, no number inferred. Two
+# small lists support single statements: nine pairs of constants from the
+# machine-read text of the 1991 paper, and five circles of Fig. 10 read by eye.
+# Each has a provenance sidecar, and what the sidecars
 # record about the rows is collected here.
 #
 # - `robeson-2008-table12-upper-bounds`: Table 12, a prior and a present row
 #   for each of 13 gas pairs. **The `NA` structure is load-bearing**: H2/O2 and He/O2 have
 #   no present bound, CO2/N2 and N2/CH4 no prior one, so only nine pairs support
 #   a comparison. The `prior` rows are the 1991 and 1994 bounds as the 2008
-#   paper restates them; the originals were not consulted. The prior block
+#   paper restates them. The prior block
 #   prints `He/CO2` without the final subscript, a typographic slip normalised
 #   in the CSV. The `*_as_printed` columns keep the printed glyphs (commas,
 #   trailing zeros) and are loaded as strings, because the printed digits set
@@ -359,6 +385,12 @@ claims = Claims(PAGE.split("-")[0])
 #   wording. Two quoted sentences are printed defects, kept as printed: the
 #   Conclusions name He/CO2 twice and drop He/CH4, and the author repairs the
 #   N2/CH4 permeability in prose and not in Table 9.
+# - `robeson-1991-prior-bounds-text`: the 1991 paper's list of $k$ and $n$ for
+#   nine pairs, copied from OCR text without a page image. Most decimal points are
+#   lost, so only digits are compared.
+# - `robeson-2008-fig10-circles`: **eye readings** (about 5 %) of the five films
+#   near 0.05 barrer in Fig. 10. The topmost is also the first row of Table 10,
+#   which checks the reading.
 #
 # No dataset from another gallery page is loaded, so the cross-page
 # reconciliation rule has nothing to bite on here.
@@ -382,6 +414,20 @@ T13 = load_data("robeson-2008-table13-knudsen-transition.csv", page=PAGE)
 T13["ks_D_as_printed"] = load_data("robeson-2008-table13-knudsen-transition.csv", page=PAGE,
                                    dtype=str).ks_D_ratio
 CLM = load_data("robeson-2008-printed-claims.csv", page=PAGE)
+FIG10 = load_data("robeson-2008-fig10-circles.csv", page=PAGE)          # eye readings
+T91 = load_data("robeson-1991-prior-bounds-text.csv", page=PAGE, dtype=str).set_index("gas_pair")
+
+
+def ulp(s):
+    """Half a unit in the last printed decimal place of the string `s` (commas stripped)."""
+    s = str(s).replace(",", "").lstrip("-")
+    return 0.5 * (10.0 ** (-len(s.split(".")[1])) if "." in s else 1.0)
+
+
+# half a unit of the last printed digit of every P and alpha, for the count in Result 4
+_pts_str = load_data("robeson-2008-near-bound-points.csv", page=PAGE, dtype=str)
+PTS["P_half"] = _pts_str.P_fast_barrer.map(ulp)
+PTS["alpha_half"] = _pts_str.alpha.map(ulp)
 
 print(cite_data(load_meta("robeson-2008-table12-upper-bounds.csv", page=PAGE)))
 print(f"Table 12: {len(T12)} rows | Tables 1-11: {len(PTS)} points | "
@@ -411,6 +457,21 @@ print("  present bound NA (prior only):",
 print("  prior bound NA (present only):",
       ", ".join(g for g in PAIRS_ALL if not np.isfinite(prior.k_barrer[g])))
 print("  comparable:", ", ".join(PAIRS))
+
+
+def digits_equal_1991(pri):
+    """How many k and n of the 1991 text have the digits of the prior block `pri`."""
+    dig = lambda s: "".join(c for c in str(s) if c.isdigit())       # noqa: E731
+    return sum(int(g in pri.index and dig(r[a]) == dig(pri[b][g]))
+               for g, r in T91.iterrows()
+               for a, b in (("k_in_text", "k_as_printed"), ("n_in_text", "n_as_printed")))
+
+
+N_EQUAL_1991 = digits_equal_1991(prior)
+print(f"\nPrior block against the machine-read text of Robeson (1991): {N_EQUAL_1991} of {2 * len(T91)} "
+      f"values have the same digits.")
+print("  comparable pairs not in the 1991 list (from the 1994 paper, not checked):",
+      ", ".join(g for g in PAIRS if g not in T91.index))
 print("\nTables 1-11 exist for exactly the 11 pairs with a PRESENT bound:")
 print("  ", ", ".join(sorted(PTS.gas_pair.unique())))
 print("  pairs with a present bound but no table:",
@@ -475,7 +536,7 @@ print("  -> verified: {} data tables, {} present bounds, same set.".format(
 # cross that layer: $(P_i, \alpha_{ij})$ is the closure a module-scale membrane
 # model consumes. [`H1.7`](../H1.7-solution-diffusion/) builds the transport side
 # of that closure from solubility and diffusivity in the same units; the bound
-# tells you which $(P,\alpha)$ pairs that model is entitled to be handed. The
+# tells you how a $(P,\alpha)$ pair compares with the films known by 2008. The
 # two pages are complementary and neither computes the other.
 #
 # The rest of this page is therefore arithmetic on printed tables, which is
@@ -589,13 +650,13 @@ print("and outside it, below every tabulated point, for " + ", ".join(SH.index[S
 # asked whether $\alpha^\star$ falls inside the range of the paper's own
 # tabulated points for that pair.
 #
-# Two separate claims live here and they are of very different strengths. That
-# the two H2/CO2 lines cross at $\alpha^\star\approx 37$ is a property of four
-# printed numbers in Table 12. That the crossing happens **inside the range
-# Table 10 spans** is a property of a *single tabulated point*: the cell below
-# names it, prints the gap it sits across, and says what is left without it. A
-# break row further down mis-reads that one decimal point and takes the result to
-# zero.
+# That the two H2/CO2 lines cross at $\alpha^\star\approx 37$ is a property of
+# four printed constants in Table 12, and Fig. 10 of the paper shows the crossing.
+# Whether films exist above $\alpha^\star$ is answered twice: by Table 10, which
+# lists points near the bound, and by Fig. 10, which plots the whole compilation
+# (circle positions read by eye). Because the 2008 line is drawn by eye, the cell
+# also crosses the prior line with the covering line of V3, to show how far
+# $\alpha^\star$ moves with the way the line is drawn.
 
 # %%
 _lines = [f"{'pair':9s} {'alpha* (closed form)':>21s} {'alpha* (brentq)':>16s} "
@@ -640,37 +701,38 @@ for _, r in above.iterrows():
 PRESENT_BELOW_PRIOR_PCT = float(100 * (P_bound(sub.alpha.max(), k1, n1)
                                        / P_bound(sub.alpha.max(), k0, n0) - 1))
 
-# How much does this verdict rest on? Exactly one tabulated point, and the page must say so.
-_below = sub[sub.alpha < ALPHA_STAR]
-print(f"\nAND HOW THIN IS THAT. 'Inside the paper's own tabulated range' rests on "
-      f"{len(above)} point{'s' if len(above) != 1 else ''} of")
-print(f"the {len(sub)}: alpha* = {ALPHA_STAR:.2f} sits between the tabulated alpha = "
-      f"{_below.alpha.max():.4g} and alpha = {above.alpha.min():.4g},")
-print(f"a gap of a factor {above.alpha.min()/_below.alpha.max():.1f} with nothing in it. Delete the "
-      f"{above.polymer.iloc[0][:38]}")
-print(f"point at alpha = {above.alpha.min():.4g} - or mis-read its decimal point, which is a break "
-      f"row below - and")
-print(f"alpha* falls outside Table 10's range and Result 2 has nothing to stand on. The crossing")
-print(f"itself would survive: it is a property of the two printed lines and moves only with them.")
-print(f"What would not survive is the claim that it happens where the paper has data. Any use of")
-print(f"this result has to carry that sentence with it.")
-print(f"\nThe paper anticipates the cause and says so on p. 396 - the H2/CO2 shift is")
-print(f'"primarily a slight slope change" and "the limited number of data points at the lower')
-print(f'permeability area of the dataset may have skewed the slope versus the original')
-print(f'correlation [2]". Searched the full text for any statement that the two lines CROSS or')
-print(f"that the new bound falls below the old one anywhere: none - the words cross/crossing/")
-print(f"intersect appear only inside the polymer name 'crosslinked' and in reference titles.")
-print(f"So the crossing is a consequence of what the paper says, not a contradiction of it -")
-print(f"but it is a consequence the paper does not draw, and it is the one place in the table")
-print(f"where 'upper bound' is not monotone in time.")
+# What supports it: Table 10's rows, Fig. 10's circles, and another way to draw the line.
+N_FIG10_ABOVE = int((FIG10.alpha > ALPHA_STAR).sum())
+_kenv, _nenv, _ = envelope_fit(np.log10(sub.alpha.to_numpy(float)),
+                               np.log10(sub.P_fast_barrer.to_numpy(float)))
+ALPHA_STAR_ENV = float(10.0 ** (-np.log10(_kenv / k0) / (_nenv - n0)))
+N_ABOVE_ENV = int((sub.alpha > ALPHA_STAR_ENV).sum())
+print(f"\nTable 10 lists {len(above)} point above alpha*; Fig. 10 plots at least {N_FIG10_ABOVE}. "
+      "Eye readings of Fig. 10 there:")
+print("\n".join(f"  P about {r.P_H2_barrer:.2g} barrer, alpha about {r.alpha:.3g}"
+                for r in FIG10[FIG10.alpha > ALPHA_STAR].itertuples()))
+print("The figure draws the crossing, the text does not mention it.")
+print(f"\nalpha* = {ALPHA_STAR:.2f} is where the two PRINTED lines cross, and both are drawn by eye.")
+print(f"With the covering line through Table 10's {len(sub)} points (V3: k = {_kenv:,.0f}, n = {_nenv:.3f}) in "
+      f"place of the")
+print(f"printed 2008 line, the crossing moves to alpha = {ALPHA_STAR_ENV:.1f}, with {N_ABOVE_ENV} of the "
+      f"{len(sub)} tabulated points above it:")
+print(f"a factor {ALPHA_STAR / ALPHA_STAR_ENV:.1f} between two ways of drawing one of the lines.")
+print(f"\nThe paper names the cause on p. 396: \"primarily a slight slope change resulting from a number of")
+print("poly(trimethylsilylpropyne) data points at the higher permeability end of the relationship\". It adds")
+print("that \"the limited number of data points at the lower permeability area of the dataset may have")
+print("skewed the slope versus the original correlation [2]\".")
 
 # %% [markdown]
-# ### Result 3: Vertical or horizontal? Which measure reproduces the paper's own ranking
+# ### Result 3: Vertical or horizontal? Which measures put the "significant" pairs on top
 #
-# The paper sorts the nine pairs into *modest* (5), *minor* (1) and
-# *significant* (3). Nothing forces that verbal sorting to agree with any
-# particular arithmetic measure, so it is a real test of which measure Robeson
-# was actually reasoning with.
+# The Conclusions of the paper sort the nine pairs into *modest* (5), *minor* (1) and
+# *significant* (3). The test here is whether a measure of the shift puts the
+# three significant pairs in its top three. It says nothing about the order
+# within or below that class, so the place of the one *minor* pair, H2/CO2, is
+# printed as well. The lower two classes are not sharp in the paper: its text calls
+# the shifts of H2/N2 and He/N2 *"very minor"* (p. 393) and its Conclusions call them
+# *modest*.
 
 # %%
 rank_rows = []
@@ -713,8 +775,8 @@ print(f"\nThe paper's three 'significant' pairs: {', '.join(SIG)}")
 print(f"  top 3 by selectivity gain dlogA : {', '.join(TOP3_A):40s} {HITS_A} of 3")
 print(f"  top 3 by front factor  dlog k   : {', '.join(TOP3_K):40s} {HITS_K} of 3")
 print(f"  top 3 by permeability  dlogP    : {', '.join(TOP3_P):40s} {HITS_P} of 3")
-print(f"\nOnly the horizontal measure reproduces it, and it does so with a clean gap: "
-      f"{RK.dlogA.iloc[2]:.4f} vs {RK.dlogA.iloc[3]:.4f}")
+print(f"\nOf these three measures only the selectivity gain puts them on top, with a gap of "
+      f"{RK.dlogA.iloc[2]:.4f} against {RK.dlogA.iloc[3]:.4f}")
 print(f"decades between third and fourth ({gap_A:.4f} decades, {100*gap_A/RK.dlogA.iloc[3]:.0f} % of the fourth).")
 print(f"\nThe reason is arithmetic, not taste. CO2/CH4 and He/CH4 have almost the same front-factor")
 print(f"shift ({SH.dlogk['CO2/CH4']:.3f} vs {SH.dlogk['He/CH4']:.3f} decades) but slopes differing by "
@@ -722,13 +784,15 @@ print(f"shift ({SH.dlogk['CO2/CH4']:.3f} vs {SH.dlogk['He/CH4']:.3f} decades) bu
 print(f"({present.n['CO2/CH4']} vs {present.n['He/CH4']}). Divide the vertical shift by |n| and the same")
 print(f"front-factor move buys CO2/CH4 a factor {RK.alpha_gain['CO2/CH4']:.2f} in selectivity and He/CH4 a factor "
       f"{RK.alpha_gain['He/CH4']:.2f}.")
-print(f"So both of Robeson's statements are true at once: the shift IS mostly in k, AND k is the")
-print(f"wrong number to rank pairs by. The abstract's sentence is about the SHAPE of the move;")
-print(f"the Conclusions' ranking is about its SIZE, and they are different quantities.")
+print(f"So both of Robeson's statements can be true at once: the shift is mostly in k, and the three")
+print(f"largest shifts in k are not the three pairs he calls significant ({HITS_K} of 3 are).")
+P_GAIN_HEH2 = float(10 ** SH.shift_gm["He/H2"]); A_GAIN_HEH2 = float(RK.alpha_gain["He/H2"])
+print(f"Which gain matters depends on the use: He/H2 gained a factor {P_GAIN_HEH2:.0f} in permeability at its mean")
+print(f"selectivity and a factor {A_GAIN_HEH2:.2f} in selectivity at its mean permeability.")
 
 # ---- the evaluation point is a choice here too, so sweep it ---------------------------
 # dlogA(P) varies with P for exactly the reason dlogP(alpha) varies with alpha: the two lines
-# are not parallel. The RANKING and the GAP are two different questions and get two answers.
+# are not parallel. The TOP THREE and the GAP are two different questions and get two answers.
 Pmin_all = max(PTS[PTS.gas_pair == g].P_fast_barrer.min() for g in PAIRS)
 Pmax_all = min(PTS[PTS.gas_pair == g].P_fast_barrer.max() for g in PAIRS)
 P_ALL_GM = float(np.exp(np.mean(np.log(PTS.P_fast_barrer.to_numpy(float)))))
@@ -767,7 +831,38 @@ print(f"a factor {EVAL_GAP_MAX/EVAL_GAP_MIN:.0f}, and it is smallest at {_lab_mi
 print(f"paper calls '{CLASS[FOURTH_MIN]}' - comes within {100*(10**EVAL_GAP_MIN-1):.0f} % of overtaking "
       f"{THIRD_MIN}. Quoting '{gap_A:.3f} decades' as")
 print(f"the margin without its reference is the same mistake this page's Result 1 is about.")
-print(f"Outside that shared range it does eventually fail, which is a statement about")
+
+# The test above looks at the top class only. Where does the one "minor" pair come?
+MINOR, = [g for g in PAIRS if CLASS[g] == "minor"]
+def gains_at(Pfun):
+    """Selectivity gain of every pair, decades, at the permeability Pfun(pair)."""
+    return pd.Series({g: float((np.log10(Pfun(g) / present.k_barrer[g])) / present.n[g]
+                               - np.log10(Pfun(g) / prior.k_barrer[g]) / prior.n[g]) for g in PAIRS})
+_rk_minor = [int((gains_at(f) >= gains_at(f)[MINOR]).sum()) for _, f in EVAL]
+MINOR_RANK_MIN, MINOR_RANK_MAX = min(_rk_minor), max(_rk_minor)
+print(f"\nBelow the top class the measure does not follow the paper: {MINOR}, the only pair the Conclusions call 'minor',")
+print(f"is number {', '.join(map(str, _rk_minor))} of {len(PAIRS)} at the {len(EVAL)} evaluation points above, "
+      f"so {MINOR_RANK_MIN}th to {MINOR_RANK_MAX}th.")
+
+# A measure with neither P nor alpha held fixed: the distance between the lines at right angles in
+# the log-log plot with equal scales, |dlogP| / sqrt(1 + n^2), from the prior line at alpha.
+def perp_top3(af):
+    """(hits in the top three, gap third to fourth) of the right-angle distance at alpha = af(pair)."""
+    d = pd.Series({g: abs(SH.dlogk[g] + SH.dn[g] * np.log10(af(g))) / np.hypot(1.0, present.n[g])
+                   for g in PAIRS}).sort_values(ascending=False)
+    return len(set(d.index[:3]) & set(SIG)), float(d.iloc[2] - d.iloc[3])
+_al = lambda f: (lambda g: float(f(PTS[PTS.gas_pair == g].alpha.to_numpy(float))))  # noqa: E731
+PERP = [(lab, *perp_top3(_al(f))) for lab, f in
+        [("alpha_min", np.min), ("alpha_gm", lambda a: np.exp(np.mean(np.log(a)))),
+         ("alpha_median", np.median), ("alpha_max", np.max)]]
+PERP_HITS_MIN = min(h for _, h, _ in PERP)
+PERP_GAP_MIN, PERP_GAP_MAX = min(gp for *_, gp in PERP), max(gp for *_, gp in PERP)
+print("\nThe distance between the two lines at right angles in the log-log plot (equal scales on both axes)\ngives the same top three:")
+print("\n".join(f"  each pair's own {lab:13s} {h} of 3, gap {gp:.4f} decades" for lab, h, gp in PERP))
+print("So this test does not show which measure Robeson used. It shows that dlog k and the permeability")
+print("gain at fixed selectivity do not give his top three.")
+
+print(f"\nOutside that shared range the selectivity gain does eventually fail, which is a statement about")
 _lines = ["extrapolating past the data rather than about the result:"]
 for c in (1.0, 10.0, 1e5):
     h, gp = rank_at(lambda g, c=c: c)
@@ -841,6 +936,12 @@ print("\n".join([f"{'pair':9s} {'N':>3s} {'above':>5s} {'r min':>7s} {'r max':>7
                    for g, sub in EX.groupby("gas_pair", sort=False)]))
 print(f"\n{N_ABOVE} of {N_POINTS} tabulated points ({100*FRAC_ABOVE:.1f} %) lie ABOVE the very "
       f"bound they are tabulated against.")
+_pt = PTS.loc[PTS.gas_pair.isin(EX.gas_pair)]
+_kp, _np = _pt.gas_pair.map(present.k_barrer), _pt.gas_pair.map(present.n)
+N_ABOVE_SURE = int((excursion(_pt.P_fast_barrer - _pt.P_half, _pt.alpha - _pt.alpha_half, _kp, _np) > 1).sum())
+N_ABOVE_POSSIBLE = int((excursion(_pt.P_fast_barrer + _pt.P_half, _pt.alpha + _pt.alpha_half, _kp, _np) > 1).sum())
+print(f"Within half a unit of the last printed digit of P and alpha, {N_ABOVE_SURE} stay above whatever the "
+      f"rounding and up to {N_ABOVE_POSSIBLE} could be.")
 print(f"r ranges {R_MIN:.3f} to {R_MAX:.3f}; geometric mean {R_GEOMEAN:.3f} - so the typical "
       f"tabulated point sits a factor")
 print(f"{1/R_GEOMEAN:.1f} BELOW the line in permeability, and the line is a genuine envelope in the "
@@ -971,9 +1072,11 @@ print("is its only real use, and why it appears here rather than among the valid
 # from the paper's own 117 near-bound points by a deterministic envelope
 # estimator. Substituting it for the printed present line gives an
 # **envelope-implied shift** that shares no arithmetic and no input with the
-# decomposition **except two things, both named**: the prior block, which both
-# routes read from the same restatement, and the reference selectivity
-# $\alpha_0$, which both routes take from Tables 1–11. The residual between the
+# decomposition **except three things**: the prior block, which both routes read
+# from the same restatement; the reference selectivity $\alpha_0$, which both
+# routes take from Tables 1–11; and the choice of the points, which Robeson
+# tabulated because they lie close to his present line, so agreement on the size
+# of the shift is partly built in. The residual between the
 # two routes is exactly V3's offset at $\alpha_0$, which is why that quantity is
 # the headline of this section rather than a footnote, and, because it carries
 # $\log\alpha_0$ explicitly, it is itself reference-dependent for the same reason
@@ -999,11 +1102,6 @@ MW = {"He": 4.0, "H2": 2.0, "O2": 32.0, "N2": 28.0, "CO2": 44.0, "CH4": 16.0}
 def sqrtM(pair):
     i, j = pair.split("/")
     return np.sqrt(MW[j] / MW[i])
-
-def ulp(s):
-    """Half a unit in the last printed decimal place of the string `s` (commas stripped)."""
-    s = str(s).replace(",", "").lstrip("-")
-    return 0.5 * (10.0 ** (-len(s.split(".")[1])) if "." in s else 1.0)
 
 # --- (a) the (Mj/Mi)^(1/2) column, from integer molecular weights -----------------
 T13 = T13.assign(sqrtM_calc=[sqrtM(g) for g in T13.gas_pair])
@@ -1463,7 +1561,7 @@ print(f"KINDEST of the {len(A0)}, which is exactly why it must be named: an unat
 print(f"as a property of the estimator and is instead the best of a range that reaches "
       f"{SR_WIDE_MAX_OVER_A0:.2f}.")
 
-# ---- and the same substitution applied to Result 3's ranking ---------------------------
+# ---- and the same substitution applied to Result 3's top three -------------------------
 rk_env = []
 for g in PAIRS:
     k0, n0 = prior.k_barrer[g], prior.n[g]
@@ -1497,7 +1595,7 @@ for lab, f in EVAL:
 print("\n".join(_lines))
 HITS_ENV_MIN = float(min(_he))
 _fail = [lab for (lab, _), h in zip(EVAL, _he) if h < max(_he)]
-print(f"\nSo the honest sentence is NOT 'it survives'. The substituted route reproduces the ranking")
+print(f"\nSo the honest sentence is NOT 'it survives'. The substituted route finds the top three")
 print(f"{HITS_ENV:.0f} of 3 at the reference used above and at {sum(h == HITS_ENV for h in _he) - 1} of the "
       f"other {len(EVAL) - 1} references, and {int(min(_he))} of 3 at the")
 print(f"remaining {len(_fail)} - {'; '.join(_fail)} - where {', '.join(sorted(_dropped))} drops out of "
@@ -1583,6 +1681,7 @@ def rerun_all(T12x=None, PTSx=None, T13x=None, CLMx=None, sign=1.0, logfun=np.lo
     cls = (clm[clm.shift_class.notna() & clm.gas_pair.notna()]
            .drop_duplicates("gas_pair").set_index("gas_pair").shift_class)
     sig = [g for g in pairs if cls.get(g) == "significant"]
+    o["prior_values_equal_1991_text"] = digits_equal_1991(pri)
     for c in ("modest", "minor", "significant"):
         o[f"pairs_classified_{c}"] = int(sum(cls.get(g) == c for g in pairs))
 
@@ -1654,6 +1753,15 @@ def rerun_all(T12x=None, PTSx=None, T13x=None, CLMx=None, sign=1.0, logfun=np.lo
     o["h2co2_alpha_max"] = float(ax.max())
     o["h2co2_points_above_crossing"] = int((ax > a_cf).sum())
     mg["h2co2_points_above_crossing"] = float(np.min(np.abs(np.log10(ax / a_cf))))
+    f10 = FIG10.alpha.to_numpy(float)
+    o["fig10_films_above_crossing"] = int((f10 > a_cf).sum())
+    mg["fig10_films_above_crossing"] = float(np.min(np.abs(np.log10(f10 / a_cf))))
+    k_e, n_e, _ = envelope_fit(np.log10(ax), np.log10(
+        pts[pts.gas_pair == gx].P_fast_barrer.to_numpy(float)))
+    a_env = float(cross_cf(np.log10(k_e / pri.k_barrer[gx]), n_e - pri.n[gx]))
+    o["h2co2_crossing_alpha_covering_line"] = a_env
+    o["h2co2_points_above_covering_crossing"] = int((ax > a_env).sum())
+    mg["h2co2_points_above_covering_crossing"] = float(np.min(np.abs(np.log10(ax / a_env))))
     o["h2co2_present_over_prior_at_alpha_max_pct"] = float(100 * (
         pre.k_barrer[gx] * ax.max() ** pre.n[gx] / (pri.k_barrer[gx] * ax.max() ** pri.n[gx]) - 1))
     o["h2co2_present_below_prior_at_alpha_max_pct"] = -o["h2co2_present_over_prior_at_alpha_max_pct"]
@@ -1682,6 +1790,8 @@ def rerun_all(T12x=None, PTSx=None, T13x=None, CLMx=None, sign=1.0, logfun=np.lo
     o["dlogA_gap_third_to_fourth"] = mg["dlogA_top3_hits"]
     o["dlogA_rootfind_max_abs"] = float(np.max(np.abs(rk.dlogA - rk.dlogA_rf)))
     o["alpha_gain_hech4"] = float(rk.alpha_gain["He/CH4"])
+    o["alpha_gain_heh2"] = float(rk.alpha_gain["He/H2"])
+    o["permeability_gain_heh2"] = float(10 ** sh.shift_gm["He/H2"])
     o["alpha_gain_co2ch4"] = float(rk.alpha_gain["CO2/CH4"])
     _gm = float(np.exp(np.mean(np.log(pts.P_fast_barrer.to_numpy(float)))))
     _own = lambda f: (lambda g: float(f(pts[pts.gas_pair == g].P_fast_barrer.to_numpy(float))))  # noqa: E731
@@ -1697,6 +1807,23 @@ def rerun_all(T12x=None, PTSx=None, T13x=None, CLMx=None, sign=1.0, logfun=np.lo
     o["dlogA_top3_hits_min_over_eval_points"] = int(min(_h))
     mg["dlogA_top3_hits_min_over_eval_points"] = float(min(_gp))
     o["dlogA_gap_min_over_eval_points"] = float(min(_gp))
+
+    ranks, dist = [], []
+    for f in evals:
+        d = {g: ((lg(f(g)) - lg(pre.k_barrer[g])) / pre.n[g]
+                 - (lg(f(g)) - lg(pri.k_barrer[g])) / pri.n[g]) for g in pairs}
+        ranks.append(sum(v >= d[gx] for v in d.values()))
+        dist.append(min(abs(v - d[gx]) for g, v in d.items() if g != gx))
+    o["h2co2_dlogA_rank_first"], o["h2co2_dlogA_rank_last"] = min(ranks), max(ranks)
+    mg["h2co2_dlogA_rank_first"] = mg["h2co2_dlogA_rank_last"] = float(min(dist))
+    perp = []
+    for f in (np.min, lambda a: np.exp(np.mean(np.log(a))), np.median, np.max):
+        d = pd.Series({g: abs(sh.dlogk[g] + sh.dn[g] * lg(f(pts[pts.gas_pair == g].alpha.to_numpy(float))))
+                       / np.hypot(1.0, pre.n[g]) for g in pairs}).sort_values(ascending=False)
+        perp.append((len(set(d.index[:3]) & set(sig)), float(d.iloc[2] - d.iloc[3])))
+    o["perp_top3_hits_min"] = min(h for h, _ in perp)
+    o["perp_gap_min"] = mg["perp_top3_hits_min"] = min(gp for _, gp in perp)
+    o["perp_gap_max"] = max(gp for _, gp in perp)
 
     # ---- Result 4 -------------------------------------------------------------------
     er = []
@@ -1715,6 +1842,12 @@ def rerun_all(T12x=None, PTSx=None, T13x=None, CLMx=None, sign=1.0, logfun=np.lo
     o["points_total"] = len(ex)
     o["points_above_present_bound"] = int((ex.r_present > 1).sum())
     mg["points_above_present_bound"] = float(np.min(np.abs(ex.r_present - 1)))
+    pk, pn = pts.gas_pair.map(pre.k_barrer), pts.gas_pair.map(pre.n)
+    for sg, name in ((-1, "points_above_whatever_rounding"), (1, "points_above_possible_with_rounding")):
+        sg = -sg if flip_r else sg
+        r = excursion(pts.P_fast_barrer + sg * pts.P_half, pts.alpha + sg * pts.alpha_half, pk, pn)
+        r = 1.0 / r if flip_r else r
+        o[name], mg[name] = int((r > 1).sum()), float(np.min(np.abs(r - 1)))
     o["frac_above_present_bound"] = o["points_above_present_bound"] / len(ex)
     _o2 = ex[ex.gas_pair == "O2/N2"].r_present
     o["o2n2_points_above_present_bound"] = int((_o2 > 1).sum())
@@ -1995,7 +2128,13 @@ NARRATIVE = dict(
     heh2_spread_over_shift=SH.spread_over_shift["He/H2"], pairs_alpha1_inside_range=len(IN1),
     pairs_crossing_inside_range=N_CROSSING_INSIDE, h2co2_crossing_alpha_rootfind_rel=ALPHA_STAR_AGREE,
     envelope_dn_positive=N_DN_POS, o2n2_points_above_present_bound=N_ABOVE_O2N2, h2co2_crossing_alpha=ALPHA_STAR,
-    h2co2_points_above_crossing=len(above),
+    h2co2_points_above_crossing=len(above), prior_values_equal_1991_text=N_EQUAL_1991,
+    fig10_films_above_crossing=N_FIG10_ABOVE, h2co2_crossing_alpha_covering_line=ALPHA_STAR_ENV,
+    h2co2_points_above_covering_crossing=N_ABOVE_ENV, permeability_gain_heh2=P_GAIN_HEH2,
+    alpha_gain_heh2=A_GAIN_HEH2, h2co2_dlogA_rank_first=MINOR_RANK_MIN,
+    h2co2_dlogA_rank_last=MINOR_RANK_MAX, perp_top3_hits_min=PERP_HITS_MIN,
+    perp_gap_min=PERP_GAP_MIN, perp_gap_max=PERP_GAP_MAX, points_above_whatever_rounding=N_ABOVE_SURE,
+    points_above_possible_with_rounding=N_ABOVE_POSSIBLE,
     h2co2_present_over_prior_at_alpha_max_pct=PRESENT_BELOW_PRIOR_PCT,
     dlogA_top3_hits=HITS_A, dlogk_top3_hits=HITS_K, dlogP_top3_hits=HITS_P,
     dlogA_gap_third_to_fourth=gap_A, dlogA_top3_hits_min_over_eval_points=EVAL_HITS_MIN,
@@ -2066,13 +2205,13 @@ print("\n".join([
     "against the committed values does. The crossing result is sensitive to the final digit of",
     "the prior k it depends on.",
     "",
-    "The ranking count is deliberately the coarsest quantity here. It survives both last-digit",
+    "The top-three count is deliberately the coarsest quantity here. It survives both last-digit",
     f"rows, and the 8<->3 glyph in n(He/CH4) too ({BASE['dlogA_top3_hits']} -> {o_g8['dlogA_top3_hits']}), "
     "because a shallower slope only",
     "pushes He/CH4 further UP the selectivity-gain ranking. What breaks it is a lost digit:",
     f"k(He/CH4) 19,800 -> 1,980 takes the count {BASE['dlogA_top3_hits']} -> {o_dd['dlogA_top3_hits']}, "
     "because He/CH4's shift then reverses sign.",
-    "So the ranking rests on the DECADE of every present k, which V1 pins hard.",
+    "So the top three rests on the DECADE of every present k, which V1 pins hard.",
     "",
     "A single slip in ONE cell of Tables 1-11:",
     f"  (T1) alpha(H2/CO2) 100.9 -> 10.09 takes pairs_crossing_inside_range "
@@ -2101,7 +2240,7 @@ print("\n".join([
 VAL = 1e-6
 EXACT_COUNTS = ["pairs_in_table12", "pairs_comparable", "cells_table12", "cells_tables1_11",
                 "cells_table13", "cells_total", "t13_rows", "references_cited", "points_total",
-                "lever_arm_set_size"]
+                "lever_arm_set_size", "prior_values_equal_1991_text"]
 BOUNDS = {
     "bound_roundtrip_max_rel": ("identity", "P_bound and alpha_bound are algebraic inverses"),
     "v2_is_v1_difference_max_abs": ("identity", "V2's residual is the difference of two V1 residuals"),
@@ -2140,10 +2279,12 @@ for lab, _ in ROWS:
 # 2. **The 117 points are a compilation.** They cite 44 distinct primary
 #    references, none of which was consulted. An error made in compiling them is
 #    inherited silently.
-# 3. **The prior bounds are a restatement.** The 1991 and 1994 papers are not on
-#    disk. If the 2008 paper misquotes its own earlier $k$ or $n$, every shift
-#    on this page is wrong by exactly that amount and nothing here would show
-#    it. V1 touches the prior block for only two of the nine pairs.
+# 3. **The prior bounds are read from a restatement.** The digits of the 1991
+#    paper's nine pairs of $k$ and $n$, in machine-read text, all equal the prior
+#    block of the 2008 Table 12. The 1994 values (H2/CO2 and He/CO2) were not
+#    checked against their source: if the 2008 paper misquotes them, the shifts
+#    of those two pairs are wrong by that amount. V1 confirms that the paper used
+#    the same H2/CO2 constants for its Table 13, not that they are the 1994 ones.
 # 4. **$k_s$, and therefore Tables 13a/13b's first column, is unchecked**, the
 #    critical and Lennard-Jones temperatures behind eqs. (4) and (5) are not
 #    printed. V1 and V2 take that column as given; had Robeson mis-evaluated
@@ -2152,7 +2293,7 @@ for lab, _ in ROWS:
 #    the printed points is defensible and stated, but the front-factor *share*
 #    is not a property of the data alone, and the page says so in three places
 #    because it is the single easiest thing to quote out of context. The same
-#    applies to Result 3's evaluation permeability: the ranking survives every
+#    applies to Result 3's evaluation permeability: the top three survives every
 #    reference tried inside the range all nine pairs share, but the *gap*
 #    between third and fourth does not, it is swept and printed above, with
 #    both its smallest and its largest value, and neither should be quoted
@@ -2178,8 +2319,8 @@ for lab, _ in ROWS:
 #    says nothing about whether those 19 polymers really beat the state of the
 #    art; it says the hand-drawn line does not enclose every point the author
 #    tabulated beside it, which he never claimed it would.
-# 9. **"The paper does not state the crossing" is a searched claim, not an
-#    assumption.** The full text was searched for cross / crossing /
+# 9. **The text does not mention the crossing; Fig. 10 shows it.** The full text
+#    was searched for cross / crossing /
 #    intersect / "below the prior"; the only hits are the polymer name
 #    *crosslinked*, reference titles containing *crosslinking*, and nothing
 #    else. What the paper *does* print, and this page quotes, is the slope
@@ -2194,19 +2335,19 @@ for lab, _ in ROWS:
 #    the four references swept), and on the magnitude to the tolerance printed
 #    in V3 wherever the lever arm allows, but it does **not** reproduce the front-factor share at all, which
 #    is blind spot 5 arriving from the other side. Its scope is the **present
-#    line only**: nothing on this page can give the *prior* block a second
-#    route, because both routes read it from the same restatement, and $\alpha_0$
-#    is likewise common to both. And its corroboration of Result 3's ranking is
+#    line only**: both routes read the *prior* block from the same
+#    restatement, and $\alpha_0$
+#    is likewise common to both. And its corroboration of Result 3's top three is
 #    **weaker than the primary route's**: swept over the same evaluation points
-#    the primary route is held to, the substituted route reproduces the ranking
+#    the primary route is held to, the substituted route finds the same three
 #    at most of them and not at all of them, while the primary route holds at
 #    every one. The counts are printed above; the asymmetry is the honest
 #    statement and it is the reported one.
-# 11. **The "inside its own tabulated range" half of Result 2 rests on a single
-#    tabulated point**, named and quantified in Result 2 and removed by break
-#    row (T1) above. The crossing itself does not (it is a property of
-#    the printed $(k,n)$), but the claim that it lands where the paper has data
-#    does.
+# 11. **The films above the crossing are few and near one permeability.** Table 10
+#    lists one, which break row (T1) removes; Fig. 10 plots at least 4, all near
+#    0.05 barrer and read by eye. The crossing itself is a property of the printed
+#    $(k,n)$, and its position moves from 37.47 to 17.9 when the covering line
+#    replaces the printed 2008 line.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -2234,16 +2375,19 @@ for lab, _ in ROWS:
 #   Robeson's own reference, $\alpha = 1$, is not outside the data either: it
 #   lies inside the tabulated range of 5 of the nine pairs.
 # - It shows that $\Delta\log k$, the quantity the abstract highlights, does
-#   **not** reproduce the paper's own ranking of which bounds moved most, and
-#   that the selectivity gain at fixed permeability does, exactly, at every
-#   evaluation point inside the range all nine pairs share, while the *margin*
-#   between third and fourth is itself reference-dependent and runs from 0.011
-#   to 0.111 decades across those points. Both of the paper's statements
-#   survive; they are statements about different things.
-# - It finds the one pair whose bounds **cross inside its own data range**, and
-#   says how thin that is: the crossing is a property of four printed numbers,
-#   but "inside its own range" rests on a single tabulated point.
-# - It measures what *"by eye"* costs: 19 of 117 points above the line. At
+#   **not** put the paper's three "significant" pairs on top, and that the
+#   selectivity gain at fixed permeability does at every evaluation point inside
+#   the range all nine pairs share, with a third-to-fourth margin of 0.011 to
+#   0.111 decades. It does not reproduce the rest: H2/CO2, the only pair the
+#   Conclusions call "minor", comes between place 4 and place 9 of the nine. The distance between
+#   the lines at right angles in the log-log plot (equal scales on both axes) gives the same top three
+#   (margin 0.085 to 0.125 decades), so the test does not show which measure
+#   Robeson used.
+# - It puts a number on the crossing that Robeson's Fig. 10 draws for H2/CO2, and
+#   shows how far that number moves (37.47 to 17.9) when the 2008 line is drawn
+#   as a covering line.
+# - It measures what *"by eye"* costs: 19 of 117 points above the line,
+#   16 whatever the rounding. At
 #   each pair's $\alpha_{gm}$ the tightest covering line through the same
 #   points sits above the printed one for 7 pairs and below it for 4; that
 #   count moves with the reference, while the slope does not: the covering line
@@ -2252,12 +2396,13 @@ for lab, _ in ROWS:
 #   identity. V2 looks like independent corroboration and is arithmetically
 #   incapable of failing unless V1 does; the real second route is the envelope
 #   of *Validation V3*, the only computation here that does not read the present
-#   bound out of Table 12. That route corroborates the size of the shift, at a
+#   bound out of Table 12. That route supports the size of the shift, partly by
+#   construction because its points were chosen for lying close to the line, at a
 #   stated reference and by an amount that itself depends on that reference
 #   (which is why the residual is swept and not quoted at one point), and
 #   refuses to corroborate its front-factor split, which is the page's own
 #   central claim arriving from a direction the page did not choose. It also
-#   corroborates Result 3's ranking **less strongly than the primary route
+#   corroborates Result 3's top three **less strongly than the primary route
 #   does**, under the identical evaluation-point sweep, and the page reports
 #   that gap rather than the flattering half of it.
 # - It leaves every printed defect in place and quoted: the doubled `He/CO2`
@@ -2272,11 +2417,16 @@ for lab, _ in ROWS:
 # %% [markdown]
 # ## Reuse
 #
-# **Use the bound as a sanity ceiling, and quote it correctly.** Given a claimed
-# $(P_i,\alpha_{ij})$ for a homogeneous polymer film, `excursion(P, alpha, k, n)`
-# in `model.py` returns $r$; $r>1$ means the claim is above the 2008 bound. Take the
-# $(k,n)$ from the `present` block of the Table 12 dataset, and note that only
-# eleven pairs have one.
+# **Use the bound as a dated reference line, and quote it correctly.** Given a
+# claimed $(P_i,\alpha_{ij})$ for a homogeneous polymer film,
+# `excursion(P, alpha, k, n)` in `model.py` returns $r$. $r>1$ means above the
+# 2008 line, not impossible: 19 of Robeson's own 117 tabulated points are above it, and
+# the line has been redrawn since for some gas pairs (Swaidan, Ghanem & Pinnau, *ACS Macro Lett.*
+# **4**, 947, 2015, doi:`10.1021/acsmacrolett.5b00512`; Comesaña-Gándara et al.,
+# *Energy Environ. Sci.* **12**, 2733, 2019, doi:`10.1039/c9ee01384a`; neither was
+# consulted here). Judge a new material against the latest line for its gas pair.
+# Take the 2008 $(k,n)$ from the `present` block of the Table 12 dataset, and note
+# that only eleven pairs have one.
 #
 # **Four cautions, in order of how often they bite.**
 #
@@ -2292,10 +2442,13 @@ for lab, _ in ROWS:
 #    this page's geometric-mean reference**, and undefined at $\alpha\approx 37$
 #    where the two lines cross. Name the reference or the number means nothing:
 #    the same pair, the same two bounds, and a share running from 0.56 to 1.39.
-# 3. **Rank pairs by selectivity gain, not by $k$.** $|n|$ runs from 0.79
-#    (He/CH4) to 5.8 (O2/N2) in Table 12, so equal moves in $\log k$ buy
-#    wildly unequal separation. This is the page's sharpest practical result and
-#    the easiest thing to get wrong.
+# 3. **Say which gain you rank by.** The gain in selectivity at fixed
+#    permeability and the gain in permeability at fixed selectivity order the
+#    pairs differently, because $|n|$ runs from 0.79 (He/CH4) to 5.8 (O2/N2). Use
+#    the first when selectivity limits the separation, the second when membrane
+#    area does; $\Delta\log k$ is the second at $\alpha = 1$. The two can differ
+#    widely: He/H2 gained a factor 2.35 in selectivity and 67 in permeability
+#    (each at the mean of its tabulated points).
 # 4. **The bound applies to homogeneous polymer films only.** The paper excludes
 #    heterogeneous, surface-modified, mixed-matrix, carbon molecular-sieve and
 #    thermally-rearranged membranes explicitly, and shows TR polymers above the
@@ -2305,12 +2458,10 @@ for lab, _ in ROWS:
 #    not news.
 #
 # **If you extend this page**, the highest-value additions are, in order:
-# (i) the 1991 paper itself, which would let the prior block be checked rather
-# than restated and would make every shift on this page a validated number
-# instead of a reproduced one; (ii) Breck's kinetic diameters, which would open
-# Fig. 12's $-1/n$ correlation; (iii) solubility constants, which would open
-# Freeman's eq. (2). None of the three is reachable from this file, and the page
-# claims nothing about any of them.
+# (i) Breck's kinetic diameters, printed in Table 2 of the 1991 paper, which open
+# Fig. 12's $-1/n$ correlation; (ii) the 1994 paper, to check the prior H2/CO2 and
+# He/CO2 constants; (iii) solubility constants, which would open Freeman's
+# eq. (2). The page claims nothing about any of them.
 #
 # **Datasets** are reusable as they stand: `robeson-2008-table12-upper-bounds`
 # is the canonical $(k,n)$ table, and `robeson-2008-near-bound-points` is 117
@@ -2325,7 +2476,12 @@ for lit, name in [
         ("104", "cells_table13"), ("26", "t13_rows"),
         ("13", "pairs_in_table12"), ("44", "references_cited"),                         # The data
         ("more than 7", "n_abs_ratio"), ("0.79", "n_abs_min"), ("5.8", "n_abs_max"),   # intro, model, Reuse
-        ("37", "h2co2_crossing_alpha"), ("37.47", "h2co2_crossing_alpha"),
+        ("37", "h2co2_crossing_alpha"), ("37.47", "h2co2_crossing_alpha"), ("37.5", "h2co2_crossing_alpha"),
+        ("17.9", "h2co2_crossing_alpha_covering_line"), ("4", "fig10_films_above_crossing"),
+        ("18", "prior_values_equal_1991_text"), ("16", "points_above_whatever_rounding"),
+        ("67", "permeability_gain_heh2"), ("2.35", "alpha_gain_heh2"),
+        ("4", "h2co2_dlogA_rank_first"), ("9", "h2co2_dlogA_rank_last"),
+        ("0.085", "perp_gap_min"), ("0.125", "perp_gap_max"), ("3", "perp_top3_hits_min"),
         ("19", "points_above_present_bound"), ("117", "points_total"),
         ("3.5", "excursion_max"), ("3.49", "excursion_max"),
         ("5", "pairs_alpha1_inside_range"),        # model, assumptions

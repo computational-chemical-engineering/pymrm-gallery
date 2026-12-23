@@ -2,7 +2,7 @@
   "page": "G1.7",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -29,6 +29,12 @@
       "value": 0.10382952368723761,
       "rtol": 0.05
     },
+    "fig6_max_n2_pressure_mpa": {
+      "kind": "value",
+      "value": 6.342521739130435,
+      "rtol": 0.05,
+      "note": "nitrogen, Table 2"
+    },
     "pgrad_bias": {
       "kind": "value",
       "value": 0.10318721216388585,
@@ -41,13 +47,31 @@
     },
     "pgrad_inrange_mean_abs_dev": {
       "kind": "value",
-      "value": 0.08862746831257194,
+      "value": 0.08550735500483048,
       "rtol": 0.05
     },
     "pgrad_inrange_bias": {
       "kind": "value",
-      "value": 0.0875569491069857,
+      "value": 0.08407999606404881,
       "rtol": 0.05
+    },
+    "pgrad_below200_mean_abs_dev": {
+      "kind": "value",
+      "value": 0.11882038897284343,
+      "rtol": 0.05,
+      "note": "Re_g on eps/a_s"
+    },
+    "holdup_inrange_mean_abs_dev": {
+      "kind": "value",
+      "value": 0.03573681410501719,
+      "rtol": 0.05,
+      "note": "Re_g on eps/a_s"
+    },
+    "holdup_below200_mean_abs_dev": {
+      "kind": "value",
+      "value": 0.0127777283239783,
+      "rtol": 0.05,
+      "note": "Re_g on eps/a_s"
     },
     "ser024_dev_min": {
       "kind": "value",
@@ -99,17 +123,65 @@
     },
     "fig7_n_re_g_in_range": {
       "kind": "exact",
-      "value": 12,
-      "margin": 0.02362242965346286,
+      "value": 11,
+      "margin": 0.01882562238029351,
       "min_margin": 0.01,
-      "note": "margin: closest Re_g to 5000, relative"
+      "note": "Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative"
+    },
+    "fig7_n_re_g_below_200": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.01882562238029351,
+      "min_margin": 0.01,
+      "note": "Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative"
+    },
+    "fig7_n_re_g_above_5000": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.01882562238029351,
+      "min_margin": 0.01,
+      "note": "Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative"
+    },
+    "fig7_re_g_min": {
+      "kind": "value",
+      "value": 41.84498086308739,
+      "rtol": 0.05
+    },
+    "fig7_re_g_max": {
+      "kind": "value",
+      "value": 1043.0217819358136,
+      "rtol": 0.05
     },
     "fig6_n_re_g_in_range": {
       "kind": "exact",
-      "value": 12,
-      "margin": 0.07743072953474202,
+      "value": 9,
+      "margin": 0.0803169951548854,
       "min_margin": 0.01,
-      "note": "margin: closest Re_g to 200 or 5000, relative"
+      "note": "Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative"
+    },
+    "fig6_n_re_g_below_200": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.0803169951548854,
+      "min_margin": 0.01,
+      "note": "Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative"
+    },
+    "fig6_n_re_g_above_5000": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0803169951548854,
+      "min_margin": 0.01,
+      "note": "Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative"
+    },
+    "fig6_re_g_min": {
+      "kind": "value",
+      "value": 4.361180795601129,
+      "rtol": 0.05
+    },
+    "fig6_re_g_max": {
+      "kind": "value",
+      "value": 1441.65283391452,
+      "rtol": 0.05
     },
     "fig6_n_dp_grav_above_16": {
       "kind": "exact",
@@ -160,6 +232,11 @@
       "kind": "value",
       "value": 51.2,
       "rtol": 1e-09
+    },
+    "ga_l_table2_min": {
+      "kind": "value",
+      "value": 34722.850772889426,
+      "rtol": 1e-06
     },
     "eq5_eq8_identity": {
       "kind": "bound",
@@ -301,6 +378,30 @@
       "value": 6.247694572957505,
       "rtol": 0.05
     },
+    "eq8_prefactor_zero_bias": {
+      "kind": "value",
+      "value": 135.37338580226788,
+      "rtol": 0.001,
+      "note": "brentq to 1e-9; 155 is printed"
+    },
+    "pgrad_mean_abs_dev_prefactor": {
+      "kind": "value",
+      "value": 0.037635961986426034,
+      "rtol": 0.05,
+      "note": "Fig. 6 at the zero-bias prefactor"
+    },
+    "holdup_mean_abs_dev_prefactor": {
+      "kind": "value",
+      "value": 0.020204334428286598,
+      "rtol": 0.05,
+      "note": "Fig. 7 at the zero-bias prefactor"
+    },
+    "holdup_bias_prefactor": {
+      "kind": "value",
+      "value": 0.004845719248638518,
+      "rtol": 0.05,
+      "note": "Fig. 7 at the zero-bias prefactor"
+    },
     "gas_flip_smallest_candidate": {
       "kind": "exact",
       "value": true,
@@ -363,6 +464,24 @@
       "value": 3.5311947978432734,
       "rtol": 0.05
     },
+    "gas_density_shift_model_he_pct": {
+      "kind": "value",
+      "value": 12.579722384576364,
+      "rtol": 0.05,
+      "note": "10.4 kg/m3 series in helium"
+    },
+    "vg_005_011_ratio_discrepancy_pct": {
+      "kind": "value",
+      "value": 2.4416393479169907,
+      "rtol": 0.05,
+      "note": "constant density"
+    },
+    "vg_011_024_ratio_discrepancy_pct": {
+      "kind": "value",
+      "value": -2.359017932728147,
+      "rtol": 0.05,
+      "note": "constant density"
+    },
     "matched_pair_vl_mismatch_max": {
       "kind": "value",
       "value": 0.010152284263959421,
@@ -387,6 +506,18 @@
       "kind": "value",
       "value": 0.2946519381510738,
       "rtol": 0.05
+    },
+    "no_gas_beta_dyn": {
+      "kind": "value",
+      "value": 0.42333881301463155,
+      "rtol": 0.01,
+      "note": "v_g = 1e-6 m/s, water at 8 mm/s"
+    },
+    "gas_side_limit_n2_bar": {
+      "kind": "value",
+      "value": 15.65217391304348,
+      "rtol": 1e-06,
+      "note": "18 kg/m3 of nitrogen"
     }
   },
   "quoted": {
@@ -408,6 +539,9 @@
     "pgrad_mean_abs_dev": [
       "10 %"
     ],
+    "fig6_max_n2_pressure_mpa": [
+      "6.3"
+    ],
     "gas_density_shift_meas_pct": [
       "9.2"
     ],
@@ -419,6 +553,42 @@
     ],
     "gas_density_ratio_discrepancy_pct": [
       "3.5"
+    ],
+    "gas_density_shift_model_he_pct": [
+      "12.6"
+    ],
+    "vg_005_011_ratio_discrepancy_pct": [
+      "2.4"
+    ],
+    "vg_011_024_ratio_discrepancy_pct": [
+      "-2.4"
+    ],
+    "gas_side_limit_n2_bar": [
+      "16"
+    ],
+    "pgrad_inrange_mean_abs_dev": [
+      "8.6 %"
+    ],
+    "fig6_n_re_g_in_range": [
+      "9"
+    ],
+    "fig7_n_re_g_below_200": [
+      "5"
+    ],
+    "fig6_n_re_g_below_200": [
+      "11"
+    ],
+    "eq8_prefactor_zero_bias": [
+      "135"
+    ],
+    "pgrad_mean_abs_dev_prefactor": [
+      "3.8 %"
+    ],
+    "holdup_mean_abs_dev_prefactor": [
+      "2.0 %"
+    ],
+    "ga_l_table2_min": [
+      "3.5e4"
     ],
     "eps_zero_shift": [
       "under 0.01"
@@ -474,7 +644,22 @@
     "fig7_beta_t_min": [
       "cylinder porosity 0.41 instead of 0.43"
     ],
-    "fig7_n_re_g_in_range": [
+    "holdup_inrange_mean_abs_dev": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "holdup_below200_mean_abs_dev": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "gas_density_shift_model_he_pct": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "vg_005_011_ratio_discrepancy_pct": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "vg_011_024_ratio_discrepancy_pct": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "no_gas_beta_dyn": [
       "cylinder porosity 0.41 instead of 0.43"
     ],
     "as_alt_factor": [
@@ -501,6 +686,36 @@
     "gas_density_ratio_discrepancy_pct": [
       "cylinder porosity 0.41 instead of 0.43"
     ],
+    "fig7_n_re_g_in_range": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig7_n_re_g_below_200": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig7_n_re_g_above_5000": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig7_re_g_min": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig7_re_g_max": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig6_n_re_g_in_range": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig6_n_re_g_below_200": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig6_n_re_g_above_5000": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig6_re_g_min": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
+    "fig6_re_g_max": [
+      "range 200 to 5000 applied to the group inside Eq. 8"
+    ],
     "ga_l_cap_relerr": [
       "water viscosity 1.5 mPa s instead of 1.0"
     ],
@@ -525,7 +740,10 @@
     "pgrad_inrange_bias": [
       "sphere diameter 3.5 mm instead of 3.0"
     ],
-    "fig6_n_re_g_in_range": [
+    "pgrad_below200_mean_abs_dev": [
+      "sphere diameter 3.5 mm instead of 3.0"
+    ],
+    "eq8_prefactor_zero_bias": [
       "sphere diameter 3.5 mm instead of 3.0"
     ],
     "fig6_n_dp_grav_above_16": [
@@ -555,6 +773,15 @@
     "dpl_eps_exponent_coupled_max": [
       "sphere diameter 3.5 mm instead of 3.0"
     ],
+    "pgrad_mean_abs_dev_prefactor": [
+      "Eq. 8 prefactor left at 155"
+    ],
+    "holdup_mean_abs_dev_prefactor": [
+      "Eq. 8 prefactor left at 155"
+    ],
+    "holdup_bias_prefactor": [
+      "Eq. 8 prefactor left at 155"
+    ],
     "pgrad_bias_dp25": [
       "sphere porosity 0.41 instead of 0.39"
     ],
@@ -582,6 +809,12 @@
     "gas_flip_dpl_change_max": [
       "He viscosity at 100 bar 0.025 mPa s instead of 0.020"
     ],
+    "gas_side_limit_n2_bar": [
+      "N2 density coefficient 1.25 per bar instead of 1.15"
+    ],
+    "fig6_max_n2_pressure_mpa": [
+      "N2 density coefficient 1.25 per bar instead of 1.15"
+    ],
     "table2_n2_density_relerr": [
       "N2 density coefficient 1.25 per bar instead of 1.15"
     ],
@@ -593,6 +826,9 @@
     ],
     "table2_he_density_relerr": [
       "He density coefficient 0.18 per bar instead of 0.16"
+    ],
+    "ga_l_table2_min": [
+      "ethylene glycol viscosity 2.6 mPa s instead of 2.9"
     ],
     "eq5_eq8_identity": [
       "Eq. 7 as printed used as the friction factor of Eq. 5"

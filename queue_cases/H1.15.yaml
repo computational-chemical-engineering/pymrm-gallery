@@ -1,11 +1,16 @@
 id: H1.15
 section: H
-title: Ammonia decomposition in a Pd-Ag membrane reactor
 catalog_reference: Cechetto et al., Fuel Processing Technology 216 (2021)
 priority: P1
-tier: T3
-structures: S2+S7
 status: unclaimed
+title: "Cechetto et al. (2021): hydrogen recovery from ammonia in a Pd-Ag membrane reactor, against the limit set by the pressure ratio"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (FUEL PROCESS.
+  TECHNOL. 216, 106772, 9 PAGES, PAGE = PDF PAGE, CC BY). EXPERIMENTAL: THREE EQUATIONS (REACTION, CONVERSION, RECOVERY), NO
+  MODEL, RATE LAW, SIEVERTS CONSTANT OR VACUUM PRESSURE. TABLES 3 TO 5 PRINT CONVERSION, RECOVERY AND PURITY AS NUMBERS. HEADLINE
+  FROM PRINTED NUMBERS; THE REACTOR MODEL IS THE PAGE''S OWN. SECONDARY, ON DISK: DYSON-SIMON 1968, EDWARDS-RICHARDSON 1968,
+  FULLER 1966. NOTHING WAITS FOR A MISSING DOCUMENT.'
+tier: T3
+structures: [S2, S3]
 reference:
   authors:
   - Cechetto, V.
@@ -19,12 +24,11 @@ reference:
   container: Fuel Processing Technology 216 106772
   doi: 10.1016/j.fuproc.2021.106772
 paper:
-  on_disk: Cechetto2021-h2-production-ammonia-decomposition-catalytic-FuelProcessTechnol216-106772.pdf
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Cechetto2021-h2-production-ammonia-decomposition-catalytic-FuelProcessTechnol216-106772.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Bibliography verified on the title page. Catalogue corrected: not a modelling study, S7 dropped (pure H2 permeate at fixed
+  pressure). The selectivity "above 400,000" (p. 3) does not follow from the printed permeances (1.5e-6/3.7e-11 = 40,541).
+  "Square root of the pressure difference" (p. 6) is not Sieverts'' law. The 400 C data are left out of the message.'
+updated: '2026-12-23'

@@ -2,13 +2,17 @@
   "page": "H1.8",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
+    "prior_values_equal_1991_text": {
+      "kind": "exact",
+      "value": 18
+    },
     "pairs_classified_modest": {
       "kind": "value",
       "value": 5.0,
@@ -181,6 +185,25 @@
       "min_margin": 1e-06,
       "note": "a count decided against a threshold; margin is its distance to it"
     },
+    "fig10_films_above_crossing": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.09846780980364304,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
+    "h2co2_crossing_alpha_covering_line": {
+      "kind": "value",
+      "value": 17.941409664971818,
+      "rtol": 1e-06
+    },
+    "h2co2_points_above_covering_crossing": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.1097554171223564,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
     "h2co2_present_over_prior_at_alpha_max_pct": {
       "kind": "value",
       "value": -30.392905011997495,
@@ -229,6 +252,16 @@
       "value": 5.02400458852596,
       "rtol": 1e-06
     },
+    "alpha_gain_heh2": {
+      "kind": "value",
+      "value": 2.3514305011279406,
+      "rtol": 1e-06
+    },
+    "permeability_gain_heh2": {
+      "kind": "value",
+      "value": 67.19709921343272,
+      "rtol": 1e-06
+    },
     "alpha_gain_co2ch4": {
       "kind": "value",
       "value": 1.8201764935293032,
@@ -246,6 +279,37 @@
       "value": 0.011275559892402642,
       "rtol": 1e-06
     },
+    "h2co2_dlogA_rank_first": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.006201625614011302,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
+    "h2co2_dlogA_rank_last": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.006201625614011302,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
+    "perp_top3_hits_min": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.08543879995147785,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
+    "perp_gap_min": {
+      "kind": "value",
+      "value": 0.08543879995147785,
+      "rtol": 1e-06
+    },
+    "perp_gap_max": {
+      "kind": "value",
+      "value": 0.1252403440469508,
+      "rtol": 1e-06
+    },
     "points_total": {
       "kind": "exact",
       "value": 117
@@ -254,6 +318,20 @@
       "kind": "exact",
       "value": 19,
       "margin": 0.0028515655271561524,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
+    "points_above_whatever_rounding": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.003967360502250106,
+      "min_margin": 1e-06,
+      "note": "a count decided against a threshold; margin is its distance to it"
+    },
+    "points_above_possible_with_rounding": {
+      "kind": "exact",
+      "value": 21,
+      "margin": 0.00283682961427445,
       "min_margin": 1e-06,
       "note": "a count decided against a threshold; margin is its distance to it"
     },
@@ -658,7 +736,41 @@
     ],
     "h2co2_crossing_alpha": [
       "37",
-      "37.47"
+      "37.47",
+      "37.5"
+    ],
+    "h2co2_crossing_alpha_covering_line": [
+      "17.9"
+    ],
+    "fig10_films_above_crossing": [
+      "4"
+    ],
+    "prior_values_equal_1991_text": [
+      "18"
+    ],
+    "points_above_whatever_rounding": [
+      "16"
+    ],
+    "permeability_gain_heh2": [
+      "67"
+    ],
+    "alpha_gain_heh2": [
+      "2.35"
+    ],
+    "h2co2_dlogA_rank_first": [
+      "4"
+    ],
+    "h2co2_dlogA_rank_last": [
+      "9"
+    ],
+    "perp_gap_min": [
+      "0.085"
+    ],
+    "perp_gap_max": [
+      "0.125"
+    ],
+    "perp_top3_hits_min": [
+      "3"
     ],
     "points_above_present_bound": [
       "19"
@@ -903,6 +1015,11 @@
     ]
   },
   "breaks": {
+    "prior_values_equal_1991_text": [
+      "(B) prior and present blocks swapped",
+      "(G0) glyph 8<->0: n(O2/N2, prior) -5.800 -> -5.000",
+      "(DP) digit dropped in the PRIOR block: k(He/H2, prior) 960 -> 96"
+    ],
     "pairs_classified_modest": [
       "(CL) Conclusions misread: H2/CO2 classed 'modest' instead of 'minor'"
     ],
@@ -1058,6 +1175,23 @@
       "(X) closed form of the crossing with its sign dropped",
       "(T1) TABLE 10 decimal slip: alpha(H2/CO2) 100.9 -> 10.09"
     ],
+    "fig10_films_above_crossing": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(L) natural log used in the decomposition",
+      "(X) closed form of the crossing with its sign dropped"
+    ],
+    "h2co2_crossing_alpha_covering_line": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(X) closed form of the crossing with its sign dropped",
+      "(D2) last digit: k(H2/CO2, prior) 1200 -> 1201"
+    ],
+    "h2co2_points_above_covering_crossing": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(X) closed form of the crossing with its sign dropped",
+      "(T1) TABLE 10 decimal slip: alpha(H2/CO2) 100.9 -> 10.09"
+    ],
     "h2co2_present_over_prior_at_alpha_max_pct": [
       "(S) n taken POSITIVE (sign convention flipped)",
       "(B) prior and present blocks swapped",
@@ -1104,6 +1238,23 @@
       "(G8) glyph 8<->3: n(He/CH4, present) -0.809 -> -0.309",
       "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980"
     ],
+    "alpha_gain_heh2": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(L) natural log used in the decomposition",
+      "(G9) glyph 9<->0: k(He/H2, present) 59,910 -> 59,010",
+      "(D1) last digit: n(He/H2, present) -4.864 -> -4.865",
+      "(DP) digit dropped in the PRIOR block: k(He/H2, prior) 960 -> 96"
+    ],
+    "permeability_gain_heh2": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(L) natural log used in the decomposition",
+      "(G9) glyph 9<->0: k(He/H2, present) 59,910 -> 59,010",
+      "(D1) last digit: n(He/H2, present) -4.864 -> -4.865",
+      "(DP) digit dropped in the PRIOR block: k(He/H2, prior) 960 -> 96",
+      "(T3) TABLE 7 glyph 3<->8: alpha(He/H2) 4.39 -> 4.89"
+    ],
     "alpha_gain_co2ch4": [
       "(S) n taken POSITIVE (sign convention flipped)",
       "(B) prior and present blocks swapped",
@@ -1126,6 +1277,48 @@
       "(DP) digit dropped in the PRIOR block: k(He/H2, prior) 960 -> 96",
       "(RT) Table 12 row lost: the prior He/CO2 row"
     ],
+    "h2co2_dlogA_rank_first": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
+      "(RT) Table 12 row lost: the prior He/CO2 row"
+    ],
+    "h2co2_dlogA_rank_last": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(C) thousands comma dropped: k(O2/N2, present) 1,396,000 -> 1396",
+      "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
+      "(RT) Table 12 row lost: the prior He/CO2 row"
+    ],
+    "perp_top3_hits_min": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(C) thousands comma dropped: k(O2/N2, present) 1,396,000 -> 1396",
+      "(RT) Table 12 row lost: the prior He/CO2 row"
+    ],
+    "perp_gap_min": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(L) natural log used in the decomposition",
+      "(C) thousands comma dropped: k(O2/N2, present) 1,396,000 -> 1396",
+      "(G9) glyph 9<->0: k(He/H2, present) 59,910 -> 59,010",
+      "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
+      "(D1) last digit: n(He/H2, present) -4.864 -> -4.865",
+      "(DP) digit dropped in the PRIOR block: k(He/H2, prior) 960 -> 96",
+      "(RT) Table 12 row lost: the prior He/CO2 row",
+      "(T3) TABLE 7 glyph 3<->8: alpha(He/H2) 4.39 -> 4.89"
+    ],
+    "perp_gap_max": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(L) natural log used in the decomposition",
+      "(C) thousands comma dropped: k(O2/N2, present) 1,396,000 -> 1396",
+      "(G9) glyph 9<->0: k(He/H2, present) 59,910 -> 59,010",
+      "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
+      "(D1) last digit: n(He/H2, present) -4.864 -> -4.865",
+      "(DP) digit dropped in the PRIOR block: k(He/H2, prior) 960 -> 96",
+      "(RT) Table 12 row lost: the prior He/CO2 row",
+      "(T3) TABLE 7 glyph 3<->8: alpha(He/H2) 4.39 -> 4.89"
+    ],
     "points_total": [
       "(RT) Table 12 row lost: the prior He/CO2 row",
       "(RP) Tables 1-11 row lost: He/CO2 Polyimide (6FDA-durene) (cross"
@@ -1138,6 +1331,28 @@
       "(G8) glyph 8<->3: n(He/CH4, present) -0.809 -> -0.309",
       "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
       "(RT) Table 12 row lost: the prior He/CO2 row",
+      "(T2) TABLE 1 decimal slip: P(O2/N2) 18.0 -> 1.80",
+      "(T3) TABLE 7 glyph 3<->8: alpha(He/H2) 4.39 -> 4.89",
+      "(T4) TABLE 9 decimal slip: the largest alpha(N2/CH4) read ten times too large"
+    ],
+    "points_above_whatever_rounding": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(I) excursion inverted: k*alpha^n / P",
+      "(C) thousands comma dropped: k(O2/N2, present) 1,396,000 -> 1396",
+      "(G8) glyph 8<->3: n(He/CH4, present) -0.809 -> -0.309",
+      "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
+      "(T2) TABLE 1 decimal slip: P(O2/N2) 18.0 -> 1.80",
+      "(T3) TABLE 7 glyph 3<->8: alpha(He/H2) 4.39 -> 4.89",
+      "(T4) TABLE 9 decimal slip: the largest alpha(N2/CH4) read ten times too large"
+    ],
+    "points_above_possible_with_rounding": [
+      "(S) n taken POSITIVE (sign convention flipped)",
+      "(B) prior and present blocks swapped",
+      "(I) excursion inverted: k*alpha^n / P",
+      "(C) thousands comma dropped: k(O2/N2, present) 1,396,000 -> 1396",
+      "(G8) glyph 8<->3: n(He/CH4, present) -0.809 -> -0.309",
+      "(DD) digit dropped: k(He/CH4, present) 19,800 -> 1,980",
       "(T2) TABLE 1 decimal slip: P(O2/N2) 18.0 -> 1.80",
       "(T3) TABLE 7 glyph 3<->8: alpha(He/H2) 4.39 -> 4.89",
       "(T4) TABLE 9 decimal slip: the largest alpha(N2/CH4) read ten times too large"

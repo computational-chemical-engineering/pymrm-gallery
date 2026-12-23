@@ -2,7 +2,7 @@
   "page": "B1.1",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -37,6 +37,11 @@
     "aris_max_spread": {
       "kind": "value",
       "value": 0.15393778238665848,
+      "rtol": 0.05
+    },
+    "aris_spread_peak_lambda": {
+      "kind": "value",
+      "value": 1.6028498375197116,
       "rtol": 0.05
     },
     "convergence_order_slab": {
@@ -111,6 +116,30 @@
       "value": 151.22018182406035,
       "rtol": 0.05
     },
+    "beta_max_oxide_600K": {
+      "kind": "value",
+      "value": 0.023333333333333334,
+      "rtol": 0.05
+    },
+    "eta_max_beta_oxide": {
+      "kind": "bound",
+      "value": 0.9998933086149352,
+      "min": 0.99,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "eta < 1 near phi = 0 when gamma beta < 1; approached as phi -> 0"
+    },
+    "max_states_gamma20": {
+      "kind": "exact",
+      "value": 3
+    },
+    "n_states_steep": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.12249464150380085,
+      "min_margin": 0.05,
+      "note": "gamma = 40, beta = 0.6, phi = 0.28; margin: distance to the nearest fold"
+    },
     "n_multivalued_curves": {
       "kind": "exact",
       "value": 3,
@@ -172,6 +201,16 @@
       "kind": "value",
       "value": 44.44991952996976,
       "rtol": 0.001
+    },
+    "eta_newton_default_guess": {
+      "kind": "value",
+      "value": 1.173074496982975,
+      "rtol": 0.05
+    },
+    "eta_newton_guess_07": {
+      "kind": "value",
+      "value": 6.205396751339891,
+      "rtol": 0.05
     },
     "ignited_over_extinguished": {
       "kind": "value",
@@ -262,6 +301,18 @@
     "aris_max_spread": [
       "15%"
     ],
+    "aris_spread_peak_lambda": [
+      "1.6"
+    ],
+    "phi_fold_lower": [
+      "0.297"
+    ],
+    "phi_fold_upper": [
+      "0.572"
+    ],
+    "beta_max_oxide_600K": [
+      "0.02"
+    ],
     "eta_max_beta08": [
       "151",
       "above 100"
@@ -317,6 +368,9 @@
       "cylinder V/A taken as R/3 (the sphere's)",
       "cylinder curve from nu = 2"
     ],
+    "aris_spread_peak_lambda": [
+      "cylinder V/A taken as R/3 (the sphere's)"
+    ],
     "convergence_order_slab": [
       "slab assembled with nu = 1"
     ],
@@ -352,6 +406,18 @@
     ],
     "n_multivalued_curves": [
       "Arrhenius number 12 for the beta = 0.4 curve"
+    ],
+    "beta_max_oxide_600K": [
+      "oxide catalyst at 500 K instead of 600 K"
+    ],
+    "eta_max_beta_oxide": [
+      "Prater number 0.1 instead of the oxide's"
+    ],
+    "max_states_gamma20": [
+      "Arrhenius number 40 at beta = 0.6"
+    ],
+    "n_states_steep": [
+      "Arrhenius number 20 instead of 40"
     ],
     "phi_fold_lower": [
       "Prater number 2 % high"
@@ -390,6 +456,12 @@
     ],
     "eta_ignited_pymrm": [
       "pymrm pellet assembled with nu = 1"
+    ],
+    "eta_newton_default_guess": [
+      "uniform guess y = 0.7 instead of 1"
+    ],
+    "eta_newton_guess_07": [
+      "uniform guess y = 1 instead of 0.7"
     ],
     "n_pymrm_states_converged": [
       "Newton at fixed phi with maxfev = 2"

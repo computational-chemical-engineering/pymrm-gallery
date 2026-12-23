@@ -34,9 +34,9 @@ validation:
     error 1e6 times its integrator noise; the same check fails with nu=0 and
     with the wall-film sign flipped.
   - >-
-    All eleven numerical statements the text makes about the case, in one
-    table: five stated model results reproduce to 4.0 % mean, worst 8.6 % (the
-    363 degC rise, which doubles every ~2 degC there); the 1-D runaway limit
+    Eleven of the paper's stated numbers, in one table: five stated model
+    results reproduce to 4.0 % mean, worst 8.6 % (the 363 degC rise; the
+    computed rise is 48 degC at an inlet 0.35 degC lower); the 1-D runaway limit
     (363.93) lands inside the paper's bracket (363, 365], the 2-D limit
     (360.006) is at 360 within the input reading (359.964 with the printed
     Pe_hR = 5.25).
@@ -64,22 +64,25 @@ adds: >
   runaway limits located to 1e-4 degC (the paper probed whole degrees), giving
   a 1-D/2-D gap of 3.9 degC, so the paper's "within five degrees" survives
   being computed properly; the Pe_mR = 8 "completely negligible" claim checked
-  at the runaway limit itself (a shift of 0.043 degC, a seventh of what 1 % of
-  heat-transfer capacity does); and the heat-transfer sensitivity drawn as a
-  curve (0.30 degC of runaway limit per percent of heat-transfer capacity)
-  where the paper had two points.
+  at the runaway limit itself (a shift of 0.043 degC, an eighth of what 1 % of
+  lambda_R and alpha_w together does); and the heat-transfer sensitivity drawn as
+  a curve (0.30 degC of runaway limit per percent of lambda_R and alpha_w
+  together, 0.15 for lambda_R alone) where the paper had two points.
 
 agreement: >
   Five stated model results reproduce to 4.0 % mean absolute deviation, worst
-  8.6 % on the 363 degC hot-spot rise (a quantity that doubles every ~2 degC
-  of inlet temperature); the 2-D hot spot at 357 degC is 29.53 against "about
+  8.6 % on the 363 degC hot-spot rise (the computed rise is 48 degC at
+  an inlet 0.35 degC lower); the 2-D hot spot at 357 degC is 29.53 against "about
   30"; the 1-D runaway limit sits inside the paper's bracket and the 2-D limit
   is at the paper's 360 within 0.01 degC (360.006; which side of 360 is set by
   reading the printed or the recomputed Pe_hR, not by the numerics), gap 3.9
   degC against "within five degrees". Four printed
-  transcription identities close to 0.29 % or better. The paper's "3 m is
-  sufficient to reach the maximum" in phthalic anhydride at 357 degC is not
-  reproduced: the maximum is at 6.6 m (at 360 degC it is at 3.2 m, almost).
+  transcription identities close to 0.29 % or better. The paper's "a
+  length of 3 meters is sufficient to reach the maximum" in phthalic anhydride at
+  357 degC is a misprint for insufficient (p. 25, where the next sentence raises
+  the temperature "to overcome this" and a later one calls 357 degC
+  "insufficient"; the author's 2011 textbook, p. 576), and the model agrees: the
+  maximum is at 6.6 m.
   Nothing is fitted anywhere.
 
 caveats: >
@@ -90,8 +93,10 @@ caveats: >
   name on the catalogue row, is not on disk. The absolute-temperature offset
   is unprinted (273.15 used; 273 shifts the 363 degC rise by 1.9 degC and
   every runaway limit by exactly 0.15 degC, since the model sees only T0 plus
-  the offset). k2 and k3 have no
-  independent witness anywhere on disk; the k2<->k3 break row is their only
-  guard. Page 24's "G = 4.684" and "dH3 = -1.090 kcal/gram mole" are European
+  the offset). k2 and k3 are
+  restated in the author's textbook (Froment, De Wilde & Bischoff 2011, p. 573, with
+  E/R = 13,588, 15,803 and 14,394 K, which is E/1.987; loaded from D1.1), which checks the transcription, not the kinetics.
+  With the textbook's rate constants and the paper's other data the 357 degC hot spot is 43.5 degC, not about 30.
+  Page 24's "G = 4.684" and "dH3 = -1.090 kcal/gram mole" are European
   thousands separators, and "44 gram moles/cu. meter" means 44 g/Nm3, all
   three resolved from the paper's own numbers, not by inference.

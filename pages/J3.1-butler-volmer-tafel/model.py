@@ -218,7 +218,7 @@ class Kinetics:
 
         For ``aa != ac`` the deviation is not monotonic in eta: the linear form
         overshoots, comes back through the exact law and then falls away, so
-        ``|dev| - eps`` has up to four roots on ``[1e-6, 4]`` V. The validity
+        ``|dev| - eps`` has up to three roots on ``[1e-6, 4]`` V. The validity
         boundary is the smallest (``crossing="first"``); ``"last"`` returns the
         largest (a defect). Raises when the scan finds no crossing.
         """
@@ -430,14 +430,20 @@ class Cell:
         raise ValueError(law)
 
     def cell_potential(self, y, I, anode_law=None):
-        """``Phi_1(collector) - Phi_1(anode)`` with ``Phi_1(anode) = 0`` (Eq. 22), V."""
+        """``Phi_1(collector) - Phi_1(anode)`` with ``Phi_1(anode) = 0`` (Eq. 22), V.
+
+        The solve holds the matrix potential of the cathode uniform (the gauge
+        ``Phi_1 = 0`` of :meth:`eta_surface`), which stands for the electrode
+        average. For a uniform reaction the matrix drop from x to the collector,
+        averaged over the electrode, is ``I delta_c / (3 sigma)``.
+        """
         c, phi2, _ = self.unpack(y)
         eta_s1, _ = self.eta_anode(c[0], I, anode_law)
         k0 = self.kappa * self.brug_k[0]
         dlnc = -(1 - self.t0_plus(c[0])) * I / (F_CONST * self.Df[0] * c[0])
         dphi = (-I + self.nu_factor * k0 * self.rtf * (1 - self.t0_plus(c[0])) * dlnc) / k0
         phi2_0 = phi2[0] - self.x_c[0] * dphi
-        return -phi2_0 - eta_s1 - I * self.dc / (2 * self.sigma)
+        return -phi2_0 - eta_s1 - I * self.dc / (3 * self.sigma)
 
     def utilisation(self, y):
         """Cathode utilisation, Eq. 25."""
@@ -562,6 +568,47 @@ class Cell:
             if dt_seq is None and ((I > 0 and v < v_stop) or u > u_stop or u < 1e-4):
                 break
         return np.array(out), np.array(dts)
+
+
+def start_front(kin, kappa, I, law="linear"):
+    """Cathode overpotential at the separator face for ``t -> 0``, in closed form.
+
+    With the initial, uniform concentrations and ``sigma >> kappa`` the
+    electrode obeys ``kappa_eff eta'' = a i(eta)`` with ``kappa_eff eta' = -I``
+    at the separator and zero slope at the collector. The linear law gives
+    ``eta = (RT/F) I / (a delta_c i0) nu coth(nu)`` with ``nu`` of Doyle's
+    Eq. 29 for ``1/sigma = 0``. The full symmetric law has the first integral
+    ``cosh(F eta / 2RT) - 1 = I^2 F / (8 kappa_eff a i0 RT)`` when the reaction
+    does not reach the collector (``nu >> 1``).
+
+    Parameters
+    ----------
+    kin : Kinetics
+        The parameter set, with ``alpha_a = alpha_c = 1/2``.
+    kappa : float
+        Bulk electrolyte conductivity, S/m (``kappa_eff = kappa eps^1.5``).
+    I : float
+        Current density per unit separator area, A/m2.
+    law : {"linear", "full"}
+        Kinetic law of the closed form.
+
+    Returns
+    -------
+    dict
+        ``eta`` (V), ``nu`` and ``crowding = nu coth(nu)``, the ratio of the
+        local value to the one at ``I / (a delta_c)`` in the linear law.
+    """
+    p, g = kin.par, kin.rtf
+    a, dc = 3.0 * (1 - p["epsilon"]) / p["R_s"], p["delta_c"]
+    ke = kappa * p["epsilon"] ** 1.5
+    i0 = float(kin.i0_eq30(p["c_0"], p["u_0"] * p["c_T"]))
+    nu = float(np.sqrt(a * i0 * dc ** 2 / (g * ke)))
+    crowding = float(nu / np.tanh(nu))
+    if law == "linear":
+        eta = g * I / (a * dc * i0) * crowding
+    else:
+        eta = 2 * g * np.arccosh(1.0 + I ** 2 / (8 * ke * a * i0 * g))
+    return {"eta": float(eta), "nu": nu, "crowding": crowding}
 
 
 def u_at_level(u, v, level):

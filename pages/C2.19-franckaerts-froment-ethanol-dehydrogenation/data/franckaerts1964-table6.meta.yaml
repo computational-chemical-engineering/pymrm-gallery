@@ -1,0 +1,41 @@
+dataset_id: franckaerts1964-table6
+title: 'Table 6 of Franckaerts and Froment (1964): mean deviations between experimental and calculated rates'
+status: complete
+provenance_tier:
+  tier: 2
+  note: PRINTED numbers.
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 6, journal page 817
+  tool: poppler pdftoppm
+  procedure: Read digit by digit on 300 ppi page images.
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-23'
+  estimated_error: as printed
+  completeness: complete
+conditions: Cu-Co-Cr2O3 catalyst on asbestos, 225 to 285 C, 1 to 10 atm; pure feed is ethanol with 13.5 mole % water.
+columns:
+- name: T_C
+  unit: deg C
+  description: temperature; the last row is the printed mean
+- name: initial_rate_data_pct
+  unit: '%'
+  description: printed deviation, initial rate data
+- name: all_rate_data_pct
+  unit: '%'
+  description: printed deviation, all rate data
+use: PRINTED. The first column is recalculated from eq. (16); the second cannot be tested without the rates of the
+  1963 thesis.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

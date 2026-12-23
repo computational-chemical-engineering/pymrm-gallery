@@ -1,8 +1,25 @@
 # D2.2: Parametric sensitivity and runaway in a fixed bed
 
-Two 1970 criteria for when a cooled tubular reactor stops being controllable,
-rebuilt and then swept over the whole operating plane the original could only
-sample.
+**In a cooled tubular reactor with an exothermic first-order reaction, a small rise of
+the inlet pressure can turn a mild hot spot into a runaway, and two criteria from 1970
+estimate the critical inlet pressure without integrating the reactor: the first from
+the highest point of the curve on which all temperature maxima lie in the
+pressure-temperature plane, the second from the first inflexion point of the
+temperature profile before its maximum. For the paper's base case, with feed and wall
+at the same temperature between 600 and 700 K, each criterion gives a lower and an
+upper limit that lie far apart, by 27 <!-- claim: bracket_width_c1_min_pct --> to
+66 <!-- claim: bracket_width_c1_max_pct --> % of the critical pressure for the first and
+21 <!-- claim: bracket_width_c2_min_pct --> to 37 <!-- claim: bracket_width_c2_max_pct --> %
+for the second, but the mean of the two is only
+0.3 <!-- claim: mean_error_c1_min_pct --> to 1.2 <!-- claim: mean_error_c1_max_pct --> % (first) and
+1.7 <!-- claim: mean_error_c2_min_pct --> to 4.7 <!-- claim: mean_error_c2_max_pct --> % (second)
+above that criterion's own value from integration. The second criterion is the more
+conservative one only in the simplified form the paper uses: with the full locus of
+inflexion points its critical pressure is
+4.9 <!-- claim: inflexion_above_c1_min_pct --> to 20.5 <!-- claim: inflexion_above_c1_max_pct --> %
+above that of the first. The first criterion marks the start of the sensitive region: at
+625 K the hot spot climbs most steeply about
+10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above its critical pressure.**
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Reference:** Van Welsenaere & Froment (1970), Chem Eng Sci 25(10) 1503–1516,
@@ -10,13 +27,14 @@ sample.
 - **Runtime:** about 25 s
 - **Source:** `index.py` (paired with `index.ipynb`); model code in `model.py`
   (`VWFCase`, the criteria `t_max_peak`, `t_tangency`, `inlet_limits`, the
-  phase-plane `back_integrate`, the pymrm reactor `RunawayTube` with
+  phase-plane `back_integrate`, `critical_p0_inflexion` for the full inflexion locus,
+  the pymrm reactor `RunawayTube` with
   `trace_inlet` for continuation, and `critical_p0`), tested by `test_model.py`
 
 ## Agreement
 
-**0.054 <!-- claim: examples_mean_dev_pct --> % mean absolute deviation over all
-30 <!-- claim: n_examples --> numbers printed in their Section 6**, worst
+**0.054 <!-- claim: examples_mean_dev_pct --> % mean absolute deviation for
+30 <!-- claim: n_examples --> of the numbers printed in their Section 6**, worst
 0.40 <!-- claim: examples_worst_dev_pct --> %, nothing fitted. Split by what they
 test: 0.051 <!-- claim: criterion_mean_dev_pct --> % over the 25 closed-form
 criterion values, 0.069 <!-- claim: integration_mean_dev_pct --> % over the 5
@@ -32,7 +50,7 @@ does not involve the paper.
 
 The paper contains **no experimental data of any kind.** Every value here is the
 authors' own computed result: partly closed-form extrapolation, partly their
-fourth-order Runge–Kutta. The page is validated against a published reference
+Runge–Kutta integration. The page is validated against a published reference
 solution in the same sense as `B1.1` and `F3.1`. Do not describe it as validated
 against experiment.
 
@@ -57,18 +75,26 @@ depend on the whole parameter table, and none was used to obtain it.
 Their Figs. 6 and 7 are graphical solutions of one implicit equation (Eq. 20),
 included explicitly so no computer was needed. Solving it directly turns both
 into checks. Their Fig. 8, recomputed by the same back-integration at 21 wall
-temperatures, shows that the second criterion has the narrower bracket and the
-more conservative critical value, as claimed, but that the **first**
-criterion's midpoint is the better estimate at every wall temperature. The paper
-compares them only at 625 K, where the midpoints are already
+temperatures, puts percentages on what the figure draws as curves: the second
+criterion (in the paper's simplified form) has the narrower bracket and the more
+conservative critical value, as the paper states, but the **first** criterion's
+midpoint is the better estimate at every wall temperature. The paper prints numbers
+for both only at 625 K (its Fig. 8 has the curves from 600 to 700 K), where the
+midpoints are already
 0.8 <!-- claim: mean_error_c1_625K_pct --> % and
 3.2 <!-- claim: mean_error_c2_625K_pct --> % above their exact values.
+
+The second criterion rests on a simplified locus of the inflexion points (Eq. 18). With
+the full locus the first inflexion before the maximum appears at
+0.01805 <!-- claim: p0_inflexion_at_625K --> atm at 625 K,
+9 <!-- claim: inflexion_above_c1_625K_pct --> % above the first criterion's critical pressure,
+so the simplification is what makes the second criterion the more conservative one.
 
 The pymrm reactor confirms the criterion-1 values, and `pymrm.continuation`
 draws the hot spot through the runaway region: at 625 K, 1 % more inlet pressure
 from 0.0182 atm raises it by 304 <!-- claim: dT_hotspot_1pct_converged_K --> K
 (converged in the grid). The steepest relative sensitivity lies about
-11 <!-- claim: steepest_sensitivity_above_crit_pct --> % above criterion 1's critical
+10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above criterion 1's critical
 inlet pressure: the criterion marks the start of the sensitive region, not the
 cliff. On the default 1500 cells the steep part is under-resolved by a few kelvin
 (3.1 <!-- claim: hotspot_grid_err_0182_K --> K at 0.0182 atm).
@@ -106,3 +132,17 @@ No PDF is needed to rebuild: both datasets are committed CSVs.
 - 2026-10-30: printed the hot-spot grid error "at n_z = 1500" from the
   n_z = 1600 solve (3.8e-2 K); at n_z = 1500 it is
   4.0e-2 <!-- claim: hotspot_error_n1500_K --> K.
+- 2026-12-22: stated that the paper's Fig. 8 is four curves through a handful of points
+  and that the paper compares the criteria at a single wall temperature; the figure draws
+  limits, mean and exact value of both criteria as curves from 600 to 700 K, and the page
+  adds the percentages.
+- 2026-12-22: presented the second criterion's curve (Eq. 18) as the locus of the inflexion
+  points; it is the paper's simplification of that locus, and with the full locus the second
+  criterion's critical pressure lies above the first's, by
+  9 <!-- claim: inflexion_above_c1_625K_pct --> % at 625 K.
+- 2026-12-22: advised passing the wall temperature as an array to a constructor that accepted
+  one number only; `RunawayTube` takes a profile of shape `(n_z,)` together with an explicit
+  inlet temperature `T0`.
+- 2026-12-22: stated that the 30 example values are all the numbers printed in Section 6, and
+  that the paper's integrations are fourth-order Runge-Kutta; Section 6 prints a few more,
+  listed in the data sidecar, and the paper does not give the order.

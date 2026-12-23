@@ -1,0 +1,47 @@
+dataset_id: taylor-1953-type-b1-runs
+title: Two type B1 runs and the diffusivities inferred from them (Sections 9 and 10)
+status: complete
+
+source:
+  authors:
+    - "Taylor, G. I."
+  year: 1953
+  container: "Proceedings of the Royal Society of London A 219(1137) 186-203"
+  doi: 10.1098/rspa.1953.0139
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+acquisition:
+  method: table
+  figure: "Sections 9 and 10, journal pages 202 (Eqs. 41 to 43) and 203 (text on Fig. 9), running text, not a table"
+  tool: "poppler pdftoppm at 300 dpi; values read from the rendered page image"
+  procedure: >
+    Read from the page image, not from the text layer, in which the raised decimal
+    points and the fractions of Eqs. 41 to 43 are garbled. Eq. 43 prints the
+    numerator of u0 as "2110" over 660 with the result 0.333 cm/s; it is 2(110),
+    twice the 110 cm of Eq. 34, and 110 is what is stored.
+  operator: "Claude Opus 5.6 (assisted), reviewed by the gallery maintainers"
+  date: 2026-12-22
+  estimated_error: >
+    None beyond the paper's own rounding.
+
+validation:
+  internal_consistency: >
+    The fitted curves give k = 0.01257 and 0.04583 cm2/s against the 1.25e-2 and
+    0.0459 printed, and with u0 = 2 distance / time and a = 0.0252 cm Eq. 25 gives
+    D = 7.85e-6 and 8.02e-6 cm2/s against the 0.79e-5 and 0.80e-5 printed. From the
+    rounded k and u0 that Eq. 42 itself uses, D is 7.92e-6, which rounds to 0.79e-5.
+
+columns:
+  - {name: quantity, unit: "-",    description: "what the number is"}
+  - {name: value,    unit: varies, description: "value as printed"}
+  - {name: unit,     unit: "-",    description: "unit, c.g.s. throughout"}
+  - {name: source,   unit: "-",    description: "the paper's equation number, or the cited measurement"}
+  - {name: note,     unit: "-",    description: "context"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3), which cannot be overridden
+  by contract. No page image is reproduced.

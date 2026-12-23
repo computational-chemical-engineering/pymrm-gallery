@@ -19,3 +19,6 @@ delta_eps_b_wilkinson,1.25,-,"Table 3","large-bubble holdup, Wilkinson Eqs. 1-4,
 delta_eps_b_this_work,0.16,-,"Table 3","large-bubble holdup, their Eqs. 8 and 19, ND = 1735"
 delta_eps_total_wilkinson,0.24,-,"Table 3","total holdup, Wilkinson Eqs. 1-4, ND = 1735"
 delta_eps_total_this_work,0.23,-,"Table 3","total holdup, their Eqs. 8, 19 and 20, ND = 1735"
+U_df_helium,0.0161,m/s,"Figure 6(b), read by eye","measured dense-phase velocity, helium; the read held by page F1.3"
+U_df_air,0.0230,m/s,"Figure 6(b), read by eye","measured dense-phase velocity, air; the read held by page F1.3"
+U_df_argon,0.0269,m/s,"Figure 6(b), read by eye","measured dense-phase velocity, argon; the read held by page F1.3"

@@ -16,31 +16,37 @@
 
 # %% [markdown]
 # ---
-# title: "Wakao-Funazkri: the correlation that came from putting axial dispersion back in"
-# description: "Sh = 2 + 1.1 Sc^(1/3) Re^0.6 is what the packed-bed mass-transfer data say once the axial dispersion coefficient is no longer assumed to be zero. This page rebuilds the re-analysis that produced it, and tests the two fitted constants against the figure they were fitted on."
+# title: "Wakao-Funazkri: packed-bed mass transfer data re-analysed with a larger axial dispersion coefficient"
+# description: "Sh = 2 + 1.1 Sc^(1/3) Re^0.6 is what Wakao and Funazkri obtained from published packed-bed data with a larger axial dispersion coefficient and an assumed limit Sh = 2. This page rebuilds the re-analysis, shows at which Reynolds numbers the older gas correlation agrees with it, and refits the two constants to the digitised liquid data."
 # categories: [sec:A, struct:S3, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-08-02
 # ---
 #
-# # Wakao-Funazkri: the correlation that came from putting axial dispersion back in
+# # Wakao-Funazkri: packed-bed mass transfer data re-analysed with a larger axial dispersion coefficient
 #
 # **Catalog ID:** `A3.4` · **Structures:** `S3` (steady 1-D convection-diffusion-reaction) · **Tier:** T1
 #
-# Almost every packed-bed model in use contains
+# **Wakao and Funazkri's `Sh = 2 + 1.1 Sc^(1/3) Re^0.6` is published packed-bed data analysed
+# again with a larger axial dispersion coefficient and an assumed limit `Sh = 2`. For a gas at low
+# `Re` this raises `Sh` several times over the plug-flow value; for a water-like liquid at
+# `Re >= 3` it changes `Sh` by at most 1.39 %. The
+# older gas correlation of Petrovic and Thodos, corrected in the same way, comes within
+# 1.67 % of it on average for
+# `100 <= Re <= 900` (ten particle layers, voidage fitted to the paper's Figure 2), but goes from too
+# low to too high at `Re = 10`. The digitised liquid data return the printed 1.1 when the exponent is
+# held at 0.6. Use the correlation with the paper's dispersion coefficient, not with plug flow or a
+# tracer's.** The numbers are computed in the Results.
 #
-# $$\mathrm{Sh} = 2 + 1.1\,\mathrm{Sc}^{1/3}\,\mathrm{Re}^{0.6}$$
+# Wakao and Funazkri did not measure anything. They took thirty-five years of
+# published mass-transfer data, most of it inverted with a bed model without axial
+# dispersion, and inverted it again with their own.
 #
-# and almost nobody remembers what it replaced. Wakao and Funazkri did not measure
-# anything. They took thirty-five years of published mass-transfer data, noticed
-# that the people who produced it had inverted their measurements with the wrong
-# bed model, and inverted them again with the right one.
-#
-# **The wrong bed model was plug flow.** A packed-bed transfer experiment measures
+# A packed-bed transfer experiment measures
 # one number, how much of the transferring species leaves the bed. Turning that
 # into a coefficient needs a model of the bed, and if the model has no axial
 # dispersion in it then all of the observed depletion is charged to the film. At
-# low flow rates that error is large, and it always runs the same way: it makes
-# the coefficient too small.
+# low flow rates of a gas the difference is large, and it always runs the same way:
+# plug flow gives the smaller coefficient.
 #
 # This page rebuilds that re-analysis. The bed model is a linear 1-D
 # convection-diffusion-reaction problem with Danckwerts boundary conditions,
@@ -79,7 +85,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
-from scipy.stats import theilslopes
+from scipy.stats import f as f_dist, theilslopes
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (theta_pymrm, theta_eq7, theta_eq8, pe_particle, theta_of_Sh,
@@ -116,7 +122,8 @@ T_START = time.time()
 # transferring* species does not have the same axial dispersion coefficient as an
 # inert tracer, and that its stagnant contribution is far larger. Put that number
 # in and the low-Re coefficients move: a lot for gases, hardly at all for liquids.
-# The result is a correlation with the stagnant-sphere limit built in.
+# The stagnant-sphere limit in their correlation is not a result of that: they
+# assume the form $2 + \alpha\,\mathrm{Sc}^{1/3}\mathrm{Re}^{\beta}$ and fit the two constants.
 
 # %% [markdown]
 # ## The published model
@@ -135,8 +142,8 @@ T_START = time.time()
 #
 # whereas under **inert** conditions (eq. 3) the stagnant term is only
 # $(0.6\text{ to }0.8)\,\varepsilon_b$. The ratio of the two stagnant terms is
-# printed in result 1; what moves the *data*, though, is the smaller ratio against
-# the $\mathrm{Pe}=2$ assumption Petrovic and Thodos used.
+# printed in result 1, with the smaller ratio against the $\mathrm{Pe}=2$ assumption
+# Petrovic and Thodos used.
 #
 # **The bed model** (eq. 4) with Danckwerts boundary conditions (eq. 5):
 #
@@ -177,7 +184,7 @@ T_START = time.time()
 # ## Parameters and assumptions
 #
 # Everything on this page is dimensionless, as the paper's own argument is;
-# reconstructing particle diameters and bed heights for thirty-eight literature
+# reconstructing particle diameters and bed heights for thirty-seven literature
 # sources would be inventing data. Three groups carry all of it. With
 # $a = 6(1-\varepsilon_b)/d_p$ for spheres and $L/d_p$ the number of particle
 # layers:
@@ -194,8 +201,10 @@ T_START = time.time()
 # assumed everywhere.
 #
 # **Assumptions taken from the paper.** All resistance in the fluid film, constant
-# surface concentration, steady state, spheres, all particles active, more than
-# two particle layers. The bed void fraction is the value that puts eq. (11) on
+# surface concentration, steady state, all particles active, more than
+# two particle layers. **Spheres are this page's choice**, through the area
+# $a = 6(1-\varepsilon_b)/d_p$: the paper's Tables 1 and 2 also list cylinders,
+# flakes and granules. The bed void fraction is the value that puts eq. (11) on
 # the line drawn in Figure 2 (it is in the parameter file, and is not stated in the
 # paper); $L/d_p$ is swept, because it is not reported per data set.
 #
@@ -238,8 +247,10 @@ T_START = time.time()
 #
 # Markers were located by fitting the marker **shape** and taking the centre of
 # the fitted shape. **Neither extraction has been confirmed by a maintainer**: the
-# review status of each sidecar is printed below. **Results 1, 2 and 3 depend on
-# neither figure.** They are algebra and a solved boundary-value problem.
+# review status of each sidecar is printed below. **Results 1, 2 and 3 use
+# none of the digitised markers.** They are algebra and a solved boundary-value
+# problem; one of their inputs, the bed voidage of results 2 and 3, is fitted to the
+# eq. (11) line drawn in Figure 2.
 
 # %%
 fig2 = load_data("wakao-funazkri-1978-fig2.csv", page=PAGE)
@@ -270,7 +281,9 @@ CAL3 = dict(col0=P["col0_fig3"], pxdec_x=P["pxdec_x_fig3"],
 CAL2 = dict(col0=P["col0_fig2"], pxdec_x=P["pxdec_x_fig2"],
             row0=P["row0_fig2"], pxdec_y=P["pxdec_y_fig2"])
 BAND_SHIPPED = 5           # erasure-band half-width (px) of the shipped Figure 3 set
-SC_LIQ = 1000.0            # a representative liquid Schmidt number for results 1 and 2
+SC_LIQ = 1000.0            # a water-like liquid Schmidt number for results 1 and 2
+SC_ACETONE = 160.0         # Table 2, Gaffney and Drew's acetone runs (Sc 160 to 180); their own
+                           # range of Re is not printed
 
 for k, m in META.items():
     print(f"{k:>10}: {cite_data(m)}")
@@ -390,7 +403,7 @@ for law in ("none", "pe2", "eq2"):
 # choices it uses. The break table at the end calls them again with one defect
 # injected, so a defect reaches every number it can move.
 #
-# * `algebra(C)`: results 1 to 3 and the conditioning limit; no data.
+# * `algebra(C)`: results 1 to 3 and the conditioning limit; no digitised marker.
 # * `bed_study(...)`: validation check 1, the pymrm solve on a grid ladder.
 # * `gas_study(C, cal2, ...)`: Figure 2, results 4 and checks 4 to 6.
 # * `recentre_study(...)`: check 7, the two marker passes of Figure 2.
@@ -399,7 +412,8 @@ for law in ("none", "pe2", "eq2"):
 # %%
 def correction_factor(Re, Sc, L_dp, C):
     """Sh/Sh' for a bed obeying eq. (12): forward through eq. (7) with eq. (2),
-    back through eq. (8). nan when the outlet is saturated to 1e-10."""
+    back through eq. (8). nan when the outlet is saturated to 1e-10. With
+    ``C["E0"] = 0`` eq. (2) is the constant Pe = 2 alone."""
     sh = eq12(Re, Sc, C)
     th = theta_of_Sh(sh, Re, Sc, L_dp, "eq2", C)
     return np.nan if th < 1e-10 else sh / Sh_of_theta(th, Re, Sc, L_dp, "none", C)
@@ -429,6 +443,8 @@ def reanalysis(Re, Sc, L_dp, C, route="eq7", n=N_PROD, bc_in=None):
 
 N_RE_LIQ = 200                                     # log-spaced Re over eq. (12)'s range
 RE_RE = np.logspace(2.0, np.log10(900.0), 120)     # 100 <= Re <= 900
+RE_FULL = np.logspace(np.log10(3.0), np.log10(900.0), 40)   # the stated range of eq. (11)
+RE_SENS = np.logspace(2.0, np.log10(900.0), 40)    # 100 <= Re <= 900, for the sensitivities
 L_SWEEP = (2.0, 5.0, 10.0, 20.0, 40.0, 100.0)
 SAT = 1e-3                                         # an outlet resolution, see the conditioning cell
 
@@ -455,6 +471,15 @@ def algebra(C, route_bc=None):
     out["liquid_correction_max"] = cmax[10.0][0]
     out["liquid_correction_max_all_Ldp"] = max(v[0] for v in cmax.values())
     out["_cmax"] = cmax
+    out["liquid_correction_max_acetone"] = max(
+        np.abs(np.array([correction_factor(x, SC_ACETONE, L, C) for x in re_liq]) - 1).max()
+        for L in L_SWEEP)
+    # result 1: what the ratio of dispersion coefficients does not say, at L/d_p = 5
+    pe2 = {**C, "E0": 0.0}
+    out["dax_ratio_gas_Re1000"] = 1.0 + sc_re / (C["sc_fig2"] * 1000.0)
+    out["gas_correction_Re1000_Ldp5"] = correction_factor(1000.0, C["sc_fig2"], 5.0, C)
+    out["liquid_correction_Re3_Ldp5"] = correction_factor(3.0, SC_LIQ, 5.0, C) - 1.0
+    out["liquid_correction_Re3_Ldp5_pe2"] = correction_factor(3.0, SC_LIQ, 5.0, pe2) - 1.0
     out["gas_correction_Re3_Ldp5"] = correction_factor(3.0, C["sc_fig2"], 5.0, C)
     # result 3: Petrovic-Thodos re-analysed
     dev = {L: np.array([reanalysis(x, C["sc_fig2"], L, C) for x in RE_RE]) for L in (10.0, 40.0)}
@@ -464,6 +489,20 @@ def algebra(C, route_bc=None):
     out["eq11_reanalysis_Ldp_effect"] = np.abs(dev[40.0] - dev[10.0]).max()
     out["eq11_reanalysis_Ldp_effect_mean"] = abs(np.abs(dev[40.0]).mean() - np.abs(dev[10.0]).mean())
     out["eq11_reanalysis_Ldp_effect_worst"] = abs(np.abs(dev[40.0]).max() - np.abs(dev[10.0]).max())
+    # the same comparison without the correction, on the whole stated range, and
+    # with another voidage or stagnant term
+    null = lambda re: np.abs(eq11_petrovic(re, C["sc_fig2"], C) / eq12(re, C["sc_fig2"], C) - 1.0)
+    mean_dev = lambda re, **kw: np.mean([abs(reanalysis(x, C["sc_fig2"], 10.0, {**C, **kw})) for x in re])
+    out["eq11_vs_eq12_mean_abs_dev"] = null(RE_RE).mean()
+    out["eq11_vs_eq12_worst"] = null(RE_RE).max()
+    out["eq11_vs_eq12_mean_abs_dev_Re3_900"] = null(RE_FULL).mean()
+    out["eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900"] = mean_dev(RE_FULL)
+    out["eq11_reanalysed_mean_abs_dev_eps_lo"] = mean_dev(RE_SENS, eps_b=C["eps_b"] - 0.01)
+    out["eq11_reanalysed_mean_abs_dev_eps_hi"] = mean_dev(RE_SENS, eps_b=C["eps_b"] + 0.02)
+    out["eq11_reanalysed_mean_abs_dev_E0_hi"] = mean_dev(RE_SENS, E0=C["E0"] + 5.0)
+    for x in (10.0, 30.0):
+        for L in (5.0, 40.0):
+            out[f"eq11_reanalysed_dev_Re{x:g}_Ldp{L:g}"] = reanalysis(x, C["sc_fig2"], L, C)
     re5 = np.array([100.0, 200.0, 300.0, 500.0, 900.0])
     d_m = np.array([reanalysis(x, C["sc_fig2"], 10.0, C, route="pymrm", bc_in=route_bc) for x in re5])
     d_7 = np.array([reanalysis(x, C["sc_fig2"], 10.0, C) for x in re5])
@@ -578,7 +617,31 @@ def gas_fit(re, sh, C, sigma=True):
     return p, np.sqrt(np.diag(cov))
 
 
-def gas_study(C, cal2, dedupe=True, second_pass=True, sigma=True):
+def gas_log_fit(re, sh, C, form, p0):
+    """Least squares in ln Sh: constants, standard errors and residual sum of
+    squares; nan when the fit does not converge."""
+    try:
+        p, cov = curve_fit(form, re, np.log(sh), p0=p0, maxfev=20000, ftol=1e-13, xtol=1e-13)
+    except RuntimeError:
+        return np.full(len(p0), np.nan), np.full(len(p0), np.nan), np.nan
+    return p, np.sqrt(np.diag(cov)), np.sum((np.log(sh) - form(re, *p)) ** 2)
+
+
+def span_bootstrap(re, d12, d11, seed, draws=20000):
+    """95 % intervals, resampling markers, of eq. (12)'s change of bias from the
+    lowest to the highest band and of how much more eq. (11)'s changes."""
+    lo = (re >= GAS_BANDS[0][0]) & (re < GAS_BANDS[0][1])
+    hi = (re >= GAS_BANDS[-1][0]) & (re < GAS_BANDS[-1][1])
+    idx = np.random.default_rng(seed).integers(0, len(re), (draws, len(re)))
+    wl, wh = lo[idx], hi[idx]
+    ok = wl.any(axis=1) & wh.any(axis=1)
+    idx, wl, wh = idx[ok], wl[ok], wh[ok]
+    span = lambda d: (d[idx] * wh).sum(1) / wh.sum(1) - (d[idx] * wl).sum(1) / wl.sum(1)
+    s12, s11 = span(d12), span(d11)
+    return np.percentile(s12, [2.5, 97.5]), np.percentile(s11 - s12, [2.5, 97.5])
+
+
+def gas_study(C, cal2, dedupe=True, second_pass=True, sigma=True, seed=20260802):
     """Result 4 and checks 4 to 6, from Figure 2's pixels."""
     out = {}
     obs, re, sh = gas_points(cal2, dedupe=dedupe, second_pass=second_pass)
@@ -599,6 +662,19 @@ def gas_study(C, cal2, dedupe=True, second_pass=True, sigma=True):
     span = {k: bands[k][-1][1] - bands[k][0][1] for k in d}
     out["fig2_span_eq12"], out["fig2_span_eq11"] = span["eq12"], span["eq11"]
     out["fig2_span_ratio_eq11_over_eq12"] = span["eq11"] / span["eq12"]
+    out["fig2_span_difference"] = span["eq11"] - span["eq12"]
+    ((out["fig2_span_eq12_ci_lo"], out["fig2_span_eq12_ci_hi"]),
+     (out["fig2_span_difference_ci_lo"], out["fig2_span_difference_ci_hi"])) = span_bootstrap(
+         re, d["eq12"], d["eq11"], seed)
+    # does the gas cloud fix the limit 2? eq. (12)'s form, a power law, a free limit
+    s13 = sc ** (1 / 3)
+    ab = (C["alpha"], C["beta"])
+    rss2 = gas_log_fit(re, sh, C, lambda r, a, b: np.log(2.0 + a * s13 * r ** b), ab)[2]
+    rss0 = gas_log_fit(re, sh, C, lambda r, a, b: np.log(a * s13 * r ** b), ab)[2]
+    p3, se3, _ = gas_log_fit(re, sh, C, lambda r, a, b, s0: np.log(np.maximum(s0 + a * s13 * r ** b, 1e-9)),
+                             (*ab, 2.0))
+    out["gas_rss_powerlaw_over_eq12_form"] = rss0 / rss2
+    out["gas_free_limit"], out["gas_free_limit_se"] = p3[2], se3[2]
     out["eq9_bands_negative"] = sum(m < 0 for _, m in bands["eq9"])
     out["_eq9_band_margin"] = min(abs(m) for _, m in bands["eq9"])
     # check 4: an ordinate origin off by one pixel, and the eq. (9) erasure band
@@ -712,6 +788,7 @@ def liquid_study(C, cal3, shipped=BAND_SHIPPED, bands=None, seed=SEED, draws=DRA
     out["fig3_drawn_line_alpha_skew"], out["fig3_drawn_line_beta_skew"], _ = line_control(cal3, False)
     # 5b: the erasure-band sweep
     sweep, af_all, a_all = {}, [], []
+    held = {db: [] for db in (-0.05, 0.0, 0.05)}
     for hw in bands:
         g, re, y = liquid_points(cal3, hw)
         yf = y_flat(g.row_px.values, cal3)
@@ -721,11 +798,15 @@ def liquid_study(C, cal3, shipped=BAND_SHIPPED, bands=None, seed=SEED, draws=DRA
         sweep[hw] = dict(n=len(g), a=a, b=b, la=la, lb=lb,
                          af=alpha_at_fixed_beta(re, y, C["beta"]),
                          aff=alpha_at_fixed_beta(re, yf, C["beta"]), on=int((on < ON_LINE).sum()))
+        for db in held:
+            held[db].append(alpha_at_fixed_beta(re, y, C["beta"] + db))
         for yy in (y, yf):
             af_all += [alpha_at_fixed_beta(re, yy, C["beta"], h) for h in ("log", "lin", "med")]
             a_all += [powerlaw_fit(re, yy)[0], powerlaw_fit_linear(re, yy, C)[0],
                       10.0 ** theilslopes(np.log10(yy), np.log10(re))[1]]
     out["_sweep"] = sweep
+    for db, tag in ((-0.05, "below"), (0.0, "printed"), (0.05, "above")):
+        out[f"alpha_band_spread_beta_{tag}"] = max(held[db]) / min(held[db]) - 1.0
     out["n_fig3_markers"] = sweep[shipped]["n"]
     out["n_fig3_markers_band_off"] = sweep[min(bands)]["n"]
     out["refit_liquid_alpha_band_lo"] = min(v["a"] for v in sweep.values())
@@ -770,6 +851,8 @@ def liquid_study(C, cal3, shipped=BAND_SHIPPED, bands=None, seed=SEED, draws=DRA
     out["refit_liquid_alpha_flat_calibration"] = fam[("flat", "log")][0]
     out["refit_liquid_beta_flat_calibration"] = fam[("flat", "log")][1]
     out["refit_liquid_alpha_beta_fixed"] = fam[("skew", "fix", "log")]
+    out["refit_liquid_alpha_beta_fixed_se"] = (out["refit_liquid_alpha_beta_fixed"] * np.log(10.0)
+                                               * mean_se(np.log10(y_s) - C["beta"] * np.log10(re_s))[1])
     out["refit_liquid_alpha_beta_fixed_linear_metric"] = fam[("skew", "fix", "lin")]
     out["refit_liquid_alpha_beta_fixed_median"] = fam[("skew", "fix", "med")]
     out["liquid_free_beta_max_shipped"] = max(fam[(c, k)][1] for c in ("flat", "skew")
@@ -832,6 +915,13 @@ def liquid_study(C, cal3, shipped=BAND_SHIPPED, bands=None, seed=SEED, draws=DRA
     out["refit_liquid_z_alpha_cluster"] = abs(a - C["alpha"]) / se_a_cl
     out["refit_liquid_z_beta_cluster"] = abs(b - C["beta"]) / se_b_cl
     out["refit_liquid_beta_ci_hi_gap_in_se"] = (C["beta"] - out["refit_liquid_beta_cluster_ci_hi"]) / se_b_cl
+    # the printed pair tested jointly: Wald with the bin-bootstrap covariance, F with iid errors
+    gap = np.array([np.log10(C["alpha"] / a), C["beta"] - b])
+    W = gap @ np.linalg.solve(np.cov(np.log10(bs[:, 0]), bs[:, 1]), gap)
+    out["refit_liquid_joint_wald_cluster"], out["refit_liquid_joint_p_cluster"] = W, np.exp(-W / 2.0)
+    res0 = ly - np.log10(C["alpha"]) - C["beta"] * lx
+    F = (res0 @ res0 - res @ res) / 2.0 / (res @ res / dof1)
+    out["refit_liquid_joint_F_iid"], out["refit_liquid_joint_p_iid"] = F, f_dist.sf(F, 2, dof1)
     half = 0.5 * (out["refit_liquid_alpha_band_hi"] - out["refit_liquid_alpha_band_lo"])
     out["band_halfwidth_over_iid_se"] = half / sa
     out["band_halfwidth_over_cluster_se"] = half / se_a_cl
@@ -863,7 +953,7 @@ print(f"studies computed (here {time.time() - T_START:.1f} s)")
 # %% [markdown]
 # ## Results
 #
-# ### 1. The whole paper is one ratio
+# ### 1. What eq. (2) adds to Pe = 2
 #
 # Divide eq. (2) by the Péclet-of-two assumption. Both carry the same
 # $0.5\,\mathrm{Sc}\,\mathrm{Re}$ convective term; the difference is the stagnant
@@ -873,11 +963,16 @@ print(f"studies computed (here {time.time() - T_START:.1f} s)")
 # = \frac{20 + 0.5\,\mathrm{Sc}\,\mathrm{Re}}{0.5\,\mathrm{Sc}\,\mathrm{Re}}
 # = 1 + \frac{40}{\mathrm{Sc}\,\mathrm{Re}} .$$
 #
-# So the re-analysis can only matter at small $\mathrm{Sc}\,\mathrm{Re}$. The cell
-# prints where the coefficient doubles for a gas and for a liquid: for a gas that
-# is most of the range the old correlations were fitted over, for a liquid it is
-# far below anything the paper accepts. **That single line predicts both halves of
-# the paper's first conclusion.**
+# So eq. (2) differs from Petrovic and Thodos' assumption only at small
+# $\mathrm{Sc}\,\mathrm{Re}$. The cell prints where the coefficient doubles.
+#
+# This ratio does not give the paper's first conclusion, which compares eq. (2)
+# with $D_{ax} = 0$: there the convective term counts as well. The last lines of the
+# cell print the correction $\mathrm{Sh}/\mathrm{Sh}'$ (result 2) at two points. A gas
+# at $\mathrm{Re} = 1000$ still has a sizeable one where the ratio is close to one.
+# The liquid data hardly move because $\mathrm{Sh}/(\mathrm{Sc}\,\mathrm{Re})$, and
+# with it $N/\mathrm{Pe}_L$, is small: $\mathrm{Pe} = 2$ alone gives nearly the same
+# small correction.
 
 # %%
 def dax_ratio(Sc_Re, C=C0):
@@ -911,6 +1006,10 @@ print(f"D_ax(eq. 2) = 2 D_ax(Pe = 2) at Sc Re = {A0['dax_double_ScRe']:.0f}: "
 print(f"against the INERT coefficient of eq. (3) the stagnant terms differ by a factor "
       f"{A0['inert_stagnant_ratio']:.1f} ({C0['E0']:.0f} against "
       f"{C0['E0_inert'] * C0['eps_b']:.2f} at eps_b = {C0['eps_b']})")
+print(f"gas at Re = 1000, L/d_p = 5: D_ax ratio {A0['dax_ratio_gas_Re1000']:.2f}, "
+      f"Sh/Sh' = {A0['gas_correction_Re1000_Ldp5']:.2f}")
+print(f"liquid at Re = 3, L/d_p = 5: Sh/Sh' - 1 = {100 * A0['liquid_correction_Re3_Ldp5']:.2f} % with eq. (2), "
+      f"{100 * A0['liquid_correction_Re3_Ldp5_pe2']:.2f} % with Pe = 2 alone")
 
 # %% [markdown]
 # ### 2. What that does to the reported Sherwood number
@@ -918,8 +1017,11 @@ print(f"against the INERT coefficient of eq. (3) the stagnant terms differ by a 
 # Take a bed that obeys eq. (12), run it forward through eq. (7) with the eq. (2)
 # dispersion coefficient to get the outlet such a bed would produce, then invert
 # eq. (8) on that outlet, which is what the original investigators did. The ratio
-# $\mathrm{Sh}/\mathrm{Sh}'$ is the error the paper corrects; its only free
-# parameter is the bed height.
+# $\mathrm{Sh}/\mathrm{Sh}'$ is the correction the paper makes; at a given
+# $\mathrm{Sc}$ and $\mathrm{Re}$ it depends on the bed height and the bed voidage. The
+# liquids of the paper's Table 2 are not all water-like, so the largest correction is
+# computed for acetone as well, down to $\mathrm{Re} = 3$. That is an upper bound: the table prints one
+# range of $\mathrm{Re}$ for acetone, n-butyl alcohol and benzene together.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.3))
@@ -957,30 +1059,46 @@ for L, (m, at) in A0["_cmax"].items():
 print(f"the largest correction sits at the low end of the range: "
       f"{100 * A0['liquid_correction_max']:.2f} % at L/d_p = 10, and at most "
       f"{100 * A0['liquid_correction_max_all_Ldp']:.2f} % for L/d_p up to {max(L_SWEEP):g}.")
+print(f"for acetone (Sc = {SC_ACETONE:g}, Table 2) it is at most "
+      f"{100 * A0['liquid_correction_max_acetone']:.1f} % for L/d_p up to {max(L_SWEEP):g}.")
 
 # %% [markdown]
 # ### 3. Redoing the paper's own recalculation
 #
 # Petrovic and Thodos' eq. (11) is *their data, already fitted*, under
 # $\mathrm{Pe}=2$. Run it forward through eq. (7) at $\mathrm{Pe}=2$ to recover the
-# outlet, then invert eq. (7) again with eq. (2)'s dispersion coefficient. If
-# Wakao and Funazkri's arithmetic is right, what comes out should be eq. (12).
-# Nothing is fitted: both correlations, both dispersion laws and the bed model are
-# printed in the paper. The statistics are over a log-spaced grid of
-# $100 \le \mathrm{Re} \le 900$, where both correlations are inside their stated
-# ranges.
+# outlet, then invert eq. (7) again with eq. (2)'s dispersion coefficient. Eq. (12)
+# was fitted to the liquid data, so this asks whether the gas correlation,
+# corrected, lands on it.
+#
+# No constant is adjusted here, but the bed voidage is not printed in the paper: it
+# is fitted, as the value that puts eq. (11) on its line in Figure 2, and the result
+# depends on it. Both correlations are stated from $\mathrm{Re} = 3$. The table covers
+# that range; the summary statistics are over log-spaced $\mathrm{Re}$.
 
 # %%
-Re_t = np.array([30, 50, 100, 200, 300, 500, 900])
-print("eq. (11) re-analysed with eq. (2), against eq. (12)")
-print(f"   {'Re':>6}{'eq. 11':>9}{'eq. 12':>9}" + "".join(f"{'L/dp=' + str(L):>11}" for L in (10, 20, 40)))
+Re_t = np.array([3, 10, 30, 50, 100, 200, 300, 500, 900])
+L_T = (2.5, 5.0, 10.0, 40.0)
+print(f"eq. (11) over eq. (12), minus 1, in %, for a gas (Sc = {C0['sc_fig2']}) and the fitted voidage "
+      f"eps_b = {C0['eps_b']}")
+print(f"   {'Re':>6}{'untouched':>11}" + "".join(f"{f'L/dp={L:g}':>10}" for L in L_T)
+      + "   (re-analysed with eq. 2)")
 for x in Re_t:
-    row = [(1 + reanalysis(x, C0["sc_fig2"], float(L), C0)) * eq12(x, C0["sc_fig2"], C0) for L in (10, 20, 40)]
-    print(f"   {x:6}{eq11_petrovic(x, C0['sc_fig2'], C0):9.2f}{eq12(x, C0['sc_fig2'], C0):9.2f}"
-          + "".join(f"{v:11.2f}" for v in row))
+    null_x = eq11_petrovic(x, C0["sc_fig2"], C0) / eq12(x, C0["sc_fig2"], C0) - 1.0
+    print(f"   {x:6}{100 * null_x:+11.1f}"
+          + "".join(f"{100 * reanalysis(x, C0['sc_fig2'], L, C0):+10.1f}" for L in L_T))
 print(f"\nover 100 <= Re <= 900 at L/d_p = 10: mean |dev| "
       f"{100 * A0['eq11_reanalysed_vs_eq12_mean_abs_dev_logRe']:.2f} %, worst "
       f"{100 * A0['eq11_reanalysed_vs_eq12_worst']:.2f} % at Re = {A0['_worst_at_Re']:.0f}, the top of eq. (11)'s range")
+print(f"   without the correction: mean {100 * A0['eq11_vs_eq12_mean_abs_dev']:.1f} %, worst "
+      f"{100 * A0['eq11_vs_eq12_worst']:.1f} %")
+print(f"   mean with the voidage {C0['eps_b'] - 0.01:.2f}: "
+      f"{100 * A0['eq11_reanalysed_mean_abs_dev_eps_lo']:.1f} %, {C0['eps_b'] + 0.02:.2f}: "
+      f"{100 * A0['eq11_reanalysed_mean_abs_dev_eps_hi']:.1f} %; with E0/D_v = {C0['E0'] + 5:.0f} instead of "
+      f"{C0['E0']:.0f}: {100 * A0['eq11_reanalysed_mean_abs_dev_E0_hi']:.1f} %")
+print(f"over 3 <= Re <= 900 at L/d_p = 10: mean |dev| "
+      f"{100 * A0['eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900']:.0f} %, without the correction "
+      f"{100 * A0['eq11_vs_eq12_mean_abs_dev_Re3_900']:.0f} %")
 print(f"L/d_p = 10 -> 40 moves the mean |dev| by {100 * A0['eq11_reanalysis_Ldp_effect_mean']:.2f} "
       f"and the worst by {100 * A0['eq11_reanalysis_Ldp_effect_worst']:.2f} percentage points; "
       f"the deviation at a single Re by at most {100 * A0['eq11_reanalysis_Ldp_effect']:.2f}")
@@ -989,6 +1107,15 @@ print(f"the same re-analysis with the forward solve and the inversion both on th
       f"{100 * A0['reanalysis_route_gap']:.3f} percentage points at the five tabulated Re >= 100")
 
 # %% [markdown]
+# **The correction accounts for most of the difference between the two correlations from
+# $\mathrm{Re} = 50$ to 300, at every bed height in the table, and overcorrects at low
+# $\mathrm{Re}$.** At $\mathrm{Re} = 10$ the untouched eq. (11) lies well below eq. (12) and the
+# corrected one above it, the more so the longer the bed. Above $\mathrm{Re} = 100$ eq. (11) is
+# close to eq. (12) even without the correction. Over the whole stated range of eq. (11) the
+# correction increases the mean deviation at $L/d_p = 10$; the paper does not tabulate the bed
+# heights. The agreement above $\mathrm{Re} = 100$ does not single out $E^0/D_v = 20$: a
+# somewhat larger value does slightly better.
+#
 # The second route shares the correlations, the dispersion laws and the root
 # finder with the first; it differs only in solving eq. (4) on the grid rather
 # than using eq. (7), so its gap is the first-order discretisation error of the
@@ -1000,7 +1127,13 @@ print(f"the same re-analysis with the forward solve and the inversion both on th
 # $\mathrm{Sh}$ for water evaporation, with eq. (12) drawn through it,
 # Ranz-Marshall below it and the Petrovic-Thodos line across it. Deviation is
 # $(\text{model}-\text{measured})/\text{measured}$ throughout; a mean deviation is
-# printed with its standard error, $s/\sqrt{n}$.
+# printed with its standard error, $s/\sqrt{n}$. The gas markers do not fix the limit
+# $\mathrm{Sh} = 2$: a power law without the 2 fits them equally well (last lines of the
+# cell).
+#
+# The paper's Figure 1 is not used. Its ordinate reads, by eye, eight to ten times
+# Figure 2's for the same Petrovic-Thodos points near $\mathrm{Re} = 5$, probably because
+# its decade labels are misprinted.
 
 # %%
 re2, sh2, d2 = G0["_re"], G0["_sh"], G0["_d"]
@@ -1033,6 +1166,9 @@ for i, (lo, hi) in enumerate(GAS_BANDS):
     n = G0["_bands"]["eq12"][i][0]
     print(f"   {str(lo) + '-' + str(hi):>14}{n:4d}" +
           "".join(f"{100 * G0['_bands'][k][i][1]:+9.1f}%" for k in ("eq12", "eq11", "eq9")))
+print(f"\nthe limit: a power law without the 2 has {G0['gas_rss_powerlaw_over_eq12_form']:.4f} times the residual "
+      f"sum of squares in ln Sh of eq. (12)'s form, two fitted constants each;\na fitted limit is "
+      f"{G0['gas_free_limit']:.1f} +/- {G0['gas_free_limit_se']:.1f}")
 
 # %% [markdown]
 # ### 5. The correlation against the data it was fitted to
@@ -1126,13 +1262,19 @@ print(f"free alpha over the same grid: {L0['refit_liquid_alpha_free_grid_lo']:.4
 # above), so they are more likely surviving fragments of the line than rescued
 # markers. That is a judgement; its cost if wrong is the width of the sweep.
 #
-# **One number barely moves**: $\alpha$ with $\beta$ held at the printed value,
-# across the whole sweep and both calibrations, while the free $\alpha$ moves by
-# tens of per cent. It is not a fixed point: the estimator and the starting
-# $\mathrm{Re}$ both move it by a few per cent, and the next cell prints both.
+# $\alpha$ with $\beta$ held at the printed value barely moves across the sweep and
+# both calibrations, while the free $\alpha$ moves by tens of per cent. **That
+# stability is arithmetic, not evidence for the printed exponent**: holding $\beta$ at
+# a lower value makes $\alpha$ more stable still (first lines of the next cell). The
+# estimator and the starting $\mathrm{Re}$ both move it by a few per cent.
 
 # %%
 fam = L0["_fam"]
+print("spread (largest over smallest, minus 1) of alpha across the erasure bands with beta held at " +
+      ", ".join(f"{C0['beta'] + db:.2f}: {100 * L0['alpha_band_spread_beta_' + tag]:.1f} %"
+                for db, tag in ((-0.05, "below"), (0.0, "printed"), (0.05, "above"))))
+print(f"alpha at beta = {C0['beta']} on the shipped set: {L0['refit_liquid_alpha_beta_fixed']:.2f} +/- "
+      f"{L0['refit_liquid_alpha_beta_fixed_se']:.2f} (iid standard error)\n")
 print(f"the fit family on the shipped set: {L0['n_fig3_markers']} markers; printed alpha = "
       f"{C0['alpha']}, beta = {C0['beta']}")
 print(f"   {'calibration':>12}{'estimator':>28}{'alpha':>10}{'beta':>10}")
@@ -1157,8 +1299,8 @@ for c0, (n, a, b, af) in L0["_cut"].items():
 # well correlated by eqn (12)"*, is drawn on log-log axes like every figure in the
 # paper, and the square is taken *"to enlarge the plot in the x-axis direction"*:
 # a presentational choice, not a weighting. A two-significant-figure correlation
-# drawn through data pooled from thirty-eight sources does not have a recoverable
-# loss function.
+# drawn through data pooled from the twenty-four papers of that figure's legend does
+# not have a recoverable loss function.
 #
 # **5d. The standard errors.** The ordinary least-squares errors assume
 # independent, identically distributed residuals. The markers come from eleven
@@ -1189,6 +1331,10 @@ for lab, sa, sb in rows_err:
 print(f"\n   bin bootstrap ({DRAWS} draws) 95 % interval: alpha {L0['refit_liquid_alpha_cluster_ci_lo']:.3f} "
       f"to {L0['refit_liquid_alpha_cluster_ci_hi']:.3f}, beta {L0['refit_liquid_beta_cluster_ci_lo']:.4f} "
       f"to {L0['refit_liquid_beta_cluster_ci_hi']:.4f}")
+print(f"   the printed pair tested jointly: Wald with the bin-bootstrap covariance chi2(2) = "
+      f"{L0['refit_liquid_joint_wald_cluster']:.1f}, p = {L0['refit_liquid_joint_p_cluster']:.2f}; iid errors "
+      f"F(2, {L0['_dof1']}) = {L0['refit_liquid_joint_F_iid']:.1f}, p below 1e-5 "
+      f"(here {L0['refit_liquid_joint_p_iid']:.0e})")
 print(f"   the erasure band alone spans a half-width of "
       f"{0.5 * (L0['refit_liquid_alpha_band_hi'] - L0['refit_liquid_alpha_band_lo']):.3f} in alpha: "
       f"{L0['band_halfwidth_over_iid_se']:.1f} iid standard errors, "
@@ -1197,18 +1343,22 @@ print(f"   the erasure band alone spans a half-width of "
 # %% [markdown]
 # **So what survives?**
 #
-# **The printed pair is not rejected by this figure.** The bin-bootstrap interval
-# on $\alpha$ contains the printed value; the one on $\beta$ ends at it, to a tenth
-# of a bootstrap standard error, and the linear-metric fit returns a $\beta$ inside
-# it. The extraction band alone
-# moves $\alpha$ by more than the iid standard error and by about half the
-# bootstrap one.
+# **Whether the figure rejects the printed pair depends on the error model, and neither
+# model settles it.** The bin-bootstrap interval of $\alpha$ contains the printed value; that
+# of $\beta$ stops just below it, by less than a tenth of a bootstrap standard error. Jointly the
+# pair is rejected with independent errors and not, at the 5 % level, with the bin bootstrap (the
+# cell above prints both). The bootstrap is the better of the two: markers of one laboratory share
+# an offset and the quadratic term is significant, so the errors about a straight line are not
+# independent. But it resamples only a few bins and its p value depends on how wide they are, so
+# it does not confirm the pair. The extraction band alone moves $\alpha$ by more than the iid standard
+# error and by about half the bootstrap one.
 #
-# **What survives is that the figure returns the printed $\alpha$ once $\beta$ is
-# held at its printed value**, within a few per cent under every band,
-# calibration and estimator tried, while the free $\alpha$ runs up to a third
-# high. Two things move the $\beta$-fixed $\alpha$, and both are printed: the
-# estimator, and the starting $\mathrm{Re}$.
+# **With $\beta$ held at the printed value the figure returns the printed $\alpha$**,
+# within ten per cent under every band, calibration and estimator tried, while the free
+# $\alpha$ runs up to a third high. The digits beyond the second carry no information:
+# the estimator and the starting $\mathrm{Re}$ each move it by more than its standard
+# error, and it averages markers above the drawn line at low $\mathrm{Re}$ with
+# markers below it at intermediate $\mathrm{Re}$.
 #
 # **And a weaker statement about shape.** The free exponent is below the printed
 # one under every estimator on the shipped set, because the markers at the lowest
@@ -1261,7 +1411,7 @@ print(f"the markers lie {100 * L0['fig3_excess_3_6']:.0f} % above the drawn line
 # %% [markdown]
 # ## Validation
 #
-# Seven checks. The first three involve no data. A break table at the end injects
+# Seven checks. The first three involve no digitised marker. A break table at the end injects
 # a defect into every input the claims depend on and records which claims catch
 # it.
 #
@@ -1301,8 +1451,8 @@ for Pe in (2, 10, 50, 200, 1e3, 1e4, 1e5):
     print(f"   Pe_L = {Pe:8.0f}: eq. 7 / eq. 8 = {r:.6f}   ln(ratio) Pe_L / N^2 = {np.log(r) * Pe / N ** 2:.5f}")
 
 # %% [markdown]
-# **3. The stagnant-sphere limit.** Eq. (12) was written as
-# $2 + \alpha\,\mathrm{Sc}^{1/3}\mathrm{Re}^{\beta}$ so that it cannot fall below 2,
+# **3. The stagnant-sphere limit.** Eq. (12) is assumed to have the form
+# $2 + \alpha\,\mathrm{Sc}^{1/3}\mathrm{Re}^{\beta}$, which cannot fall below 2,
 # for any $\alpha$ and positive $\beta$: an identity of the form, which cannot
 # fail. Eq. (11) has no such floor; where it crosses $\mathrm{Sh} = 2$ is a root
 # over $10^{-6} \le \mathrm{Re} \le 10^6$.
@@ -1373,14 +1523,21 @@ print(f"the liquid figure's standard errors are {SE_RATIO_A:.1f} times smaller i
 # their correlation."* That is a claim about a *trend in the residual*, which a
 # digitised figure can test even when the marker count is short. The cell reduces
 # the banded table of result 4 to one number per correlation: the change of the
-# binned bias from the lowest Reynolds band to the highest.
+# binned bias from the lowest Reynolds band to the highest. What the markers resolve
+# is the difference of the two changes, with an interval from resampling the markers;
+# the ratio is not resolved, because eq. (12)'s own change may be zero. On the mean
+# deviation the two correlations do not separate (result 4).
 
 # %%
 for k in ("eq12", "eq11", "eq9"):
     lo_, hi_ = G0["_bands"][k][0][1], G0["_bands"][k][-1][1]
     print(f"   {k}: {100 * lo_:+6.1f} % -> {100 * hi_:+6.1f} %, change {100 * (hi_ - lo_):+6.1f} points")
-print(f"eq. (11)'s bias changes {G0['fig2_span_ratio_eq11_over_eq12']:.1f} times as much across the range as "
-      f"eq. (12)'s; eq. (9) is negative in {G0['eq9_bands_negative']} of {len(GAS_BANDS)} bands")
+print(f"eq. (11)'s bias changes {100 * G0['fig2_span_difference']:.0f} points more than eq. (12)'s "
+      f"(95 % interval {100 * G0['fig2_span_difference_ci_lo']:.0f} to "
+      f"{100 * G0['fig2_span_difference_ci_hi']:.0f}), a ratio of {G0['fig2_span_ratio_eq11_over_eq12']:.1f}; "
+      f"eq. (12)'s own change has the interval {100 * G0['fig2_span_eq12_ci_lo']:+.0f} to "
+      f"{100 * G0['fig2_span_eq12_ci_hi']:+.0f}")
+print(f"eq. (9) is negative in {G0['eq9_bands_negative']} of {len(GAS_BANDS)} bands")
 
 # %% [markdown]
 # **7. What the re-centring did.** The maintainer's audit of the first extraction
@@ -1437,6 +1594,9 @@ print(f"theta_out = {SAT:g}: at L/d_p = 10 for Re below {A0['gas_saturation_Re_L
       f"{'nowhere' if not A0['gas_saturates_in_range_Ldp5'] else 'somewhere'} in "
       f"{C0['re_lo']:g} <= Re <= {C0['re_hi']:g} (the outlet stays at least "
       f"{np.exp(A0['_sat_min_L5']):.1f} times {SAT:g})")
+print("the stagnant term at Re = 10, L/d_p = 5: theta_out = " +
+      ", ".join(f"{theta_of_Sh(eq12(10.0, C0['sc_fig2'], C0), 10.0, C0['sc_fig2'], 5.0, 'eq2', {**C0, 'E0': e}):.1e}"
+                f" with E0/D_v = {e:g}" for e in (C0["E0"], 5.0, C0["E0_inert"] * C0["eps_b"])))
 
 # %% [markdown]
 # ### Claims
@@ -1454,10 +1614,14 @@ BOOT = ["refit_liquid_alpha_cluster_ci_lo", "refit_liquid_alpha_cluster_ci_hi",
         "refit_liquid_beta_cluster_ci_lo", "refit_liquid_beta_cluster_ci_hi",
         "refit_liquid_alpha_se_cluster", "refit_liquid_beta_se_cluster",
         "refit_liquid_cluster_se_inflation_alpha", "refit_liquid_z_alpha_cluster",
-        "refit_liquid_z_beta_cluster", "band_halfwidth_over_cluster_se"]
+        "refit_liquid_z_beta_cluster", "band_halfwidth_over_cluster_se",
+        "refit_liquid_joint_wald_cluster", "refit_liquid_joint_p_cluster"]
+GAS_BOOT = ["fig2_span_eq12_ci_lo", "fig2_span_eq12_ci_hi",
+            "fig2_span_difference_ci_lo", "fig2_span_difference_ci_hi"]
 SEEDS = [liquid_study(C0, CAL3, seed=s) for s in range(12)]
-BOOT_RTOL = {k: 3 * np.std([r[k] for r in SEEDS], ddof=1) / abs(np.mean([r[k] for r in SEEDS]))
-             for k in BOOT}
+GAS_SEEDS = [gas_study(C0, CAL2, seed=s) for s in range(12)]
+BOOT_RTOL = {k: 3 * np.std([r[k] for r in runs], ddof=1) / abs(np.mean([r[k] for r in runs]))
+             for names, runs in ((BOOT, SEEDS), (GAS_BOOT, GAS_SEEDS)) for k in names}
 print("bootstrap seed spread (relative, x3): " +
       ", ".join(f"{k.replace('refit_liquid_', '')} {v:.1e}" for k, v in BOOT_RTOL.items()))
 
@@ -1466,21 +1630,30 @@ ITERATIVE = {"refit_liquid_alpha_linear_metric", "refit_liquid_beta_linear_metri
              "refit_liquid_alpha_free_grid_lo", "refit_liquid_alpha_free_grid_hi",
              "liquid_free_beta_max_shipped", "refit_gas_alpha", "refit_gas_beta",
              "refit_gas_alpha_se", "refit_gas_beta_se", "refit_gas_max_z",
-             "recentre_alpha_shift_in_se", "recentre_beta_shift_in_se"}
+             "recentre_alpha_shift_in_se", "recentre_beta_shift_in_se",
+             "gas_rss_powerlaw_over_eq12_form", "gas_free_limit", "gas_free_limit_se"}
 VALUES = {
     "A": ["dax_double_ScRe", "dax_double_Re_gas", "dax_double_Re_liquid", "inert_stagnant_ratio",
           "liquid_correction_max", "liquid_correction_max_all_Ldp", "gas_correction_Re3_Ldp5",
           "eq11_reanalysed_vs_eq12_mean_abs_dev_logRe", "eq11_reanalysed_vs_eq12_worst",
           "eq11_reanalysis_Ldp_effect", "eq11_reanalysis_Ldp_effect_mean",
           "eq11_reanalysis_Ldp_effect_worst", "eq11_crosses_sh2_Re",
-          "gas_saturation_Re_Ldp10"],
+          "gas_saturation_Re_Ldp10", "liquid_correction_max_acetone", "dax_ratio_gas_Re1000",
+          "gas_correction_Re1000_Ldp5", "liquid_correction_Re3_Ldp5", "liquid_correction_Re3_Ldp5_pe2",
+          "eq11_vs_eq12_mean_abs_dev", "eq11_vs_eq12_worst", "eq11_vs_eq12_mean_abs_dev_Re3_900",
+          "eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900", "eq11_reanalysed_mean_abs_dev_eps_lo",
+          "eq11_reanalysed_mean_abs_dev_eps_hi", "eq11_reanalysed_mean_abs_dev_E0_hi",
+          "eq11_reanalysed_dev_Re10_Ldp5", "eq11_reanalysed_dev_Re10_Ldp40",
+          "eq11_reanalysed_dev_Re30_Ldp5", "eq11_reanalysed_dev_Re30_Ldp40"],
     "B": ["pymrm_vs_eq7_n1600"],
     "E": ["eq7_eq8_rate"],
     "G": ["eq12_vs_fig2_mean_abs_dev", "eq12_vs_fig2_bias", "eq12_vs_fig2_bias_se",
           "eq11_vs_fig2_bias", "eq11_vs_fig2_bias_se", "eq9_vs_fig2_bias", "eq9_vs_fig2_bias_se",
           "fig2_span_eq12", "fig2_span_eq11", "fig2_span_ratio_eq11_over_eq12", "fig2_sh_per_px",
           "fig2_eq9_nearest_px", "fig2_eq9_expected_in_band", "refit_gas_alpha", "refit_gas_beta",
-          "refit_gas_alpha_se", "refit_gas_beta_se", "refit_gas_max_z"],
+          "refit_gas_alpha_se", "refit_gas_beta_se", "refit_gas_max_z", "eq11_vs_fig2_mean_abs_dev",
+          "fig2_span_difference", "gas_rss_powerlaw_over_eq12_form", "gas_free_limit",
+          "gas_free_limit_se"] + GAS_BOOT,
     "R": ["recentre_median_shift_px", "recentre_row_shift_px",
           "recentre_row_shift_z", "recentre_sh_shift", "recentre_alpha_shift_in_se",
           "recentre_beta_shift_in_se"],
@@ -1505,7 +1678,9 @@ VALUES = {
           "hac_inflation_alpha_min", "hac_inflation_alpha_max", "refit_liquid_z_alpha_iid",
           "band_halfwidth_over_iid_se", "eq12_vs_fig3_mean_abs_dev", "eq12_vs_fig3_bias",
           "eq12_vs_fig3_bias_se", "fig3_excess_3_6", "fig3_excess_6_12", "fig3_excess_3_6_z",
-          "fig3_excess_6_12_z"] + BOOT,
+          "fig3_excess_6_12_z", "alpha_band_spread_beta_below", "alpha_band_spread_beta_printed",
+          "alpha_band_spread_beta_above", "refit_liquid_alpha_beta_fixed_se",
+          "refit_liquid_joint_F_iid"] + BOOT,
 }
 BASE = {"A": A0, "B": B0, "G": G0, "R": R0, "L": L0, "E": {"eq7_eq8_rate": eq7_rate()}}
 for grp, names in VALUES.items():
@@ -1690,7 +1865,8 @@ print(f"\npage computed (here {time.time() - T_START:.0f} s)")
 #
 # - It does not claim the printed $\alpha$ and $\beta$ are wrong: the estimator,
 #   the axis calibration, the erasure band and the error model each move the free
-#   fit by about as much as its distance from the printed pair (result 5).
+#   fit by about as much as its distance from the printed pair (result 5). It does not
+#   claim they are confirmed either: the joint test depends on the error model.
 # - It does not claim a marker count. Figure 2's recall in the dense band at high
 #   $\mathrm{Re}$ is short; Figure 3's markers merge into chains along the drawn
 #   correlation, and markers lying *on* that line are the ones most likely to be
@@ -1709,23 +1885,30 @@ print(f"\npage computed (here {time.time() - T_START:.0f} s)")
 # **The bed model is the reusable object.** `theta_pymrm` in `model.py` is a
 # steady 1-D convection-diffusion-reaction solve with Danckwerts boundary
 # conditions, the `S3` structure, written in $(N, \mathrm{Pe}_L)$ only, so it
-# applies unchanged to a first-order catalytic bed, an adsorber, or any closed
-# vessel with a linear sink. `theta_eq7` is its analytical solution and a free
-# regression test.
+# applies unchanged to any closed vessel with a linear sink: a first-order catalytic
+# bed, or an irreversible adsorber long before saturation (a steady sink gives no
+# breakthrough). `theta_eq7` is its analytical solution and a free regression test.
 #
 # **`Sh_of_theta` converts between dispersion assumptions.** Every packed-bed
 # transfer coefficient carries an implicit axial dispersion assumption; a pre-1978
-# correlation and a modern one are usually not the same quantity.
+# correlation and a modern one are usually not the same quantity. The conversion
+# needs the bed height $L/d_p$ and the voidage of the experiment: the cell of result 2
+# plots how strongly a gas depends on the height.
 #
-# **Use eq. (2) with eq. (12), not one without the other.** Conclusion 3 of the
-# paper: the correlation was extracted under a particular dispersion coefficient
-# and is self-consistent only with it. Pairing eq. (12) with $D_{ax}=0$, or with
-# the inert-tracer coefficient of eq. (3), puts back the error it was built to
-# remove.
+# **Use eq. (12) with the paper's dispersion coefficient.** Conclusion 3 of the
+# paper asks for eq. (1), in which the stagnant term $E^0$ depends on the
+# intraparticle diffusivity and the Jüttner (Thiele) modulus. Eq. (2),
+# $E^0/D_v = 20$, is its value for transfer controlled at the particle surface
+# (evaporation, dissolution, a very fast reaction). For a slower reaction in a porous
+# pellet take $E^0$ from the chart of Wakao et al. (ref. 1 of the paper), which this
+# page does not reproduce. Pairing eq. (12) with $D_{ax} = 0$, or with the inert-tracer coefficient of eq. (3), for a
+# surface-controlled system puts back the error it was built to remove. The conditioning cell prints the
+# outlet of one gas bed for three values of $E^0$.
 #
-# **Range.** $3 \lesssim \mathrm{Re} \le 10^4$, spheres, all particles active,
-# more than two particle layers, resistance in the fluid film only. Below the
-# range the correlation's value is the limit $\mathrm{Sh}\to 2$, a physical
+# **Range.** $3 \lesssim \mathrm{Re} \le 10^4$, all particles active, more than two
+# particle layers, spheres and other shapes (cylinders, flakes, granules) in the
+# data, resistance in the fluid film only. Below the range the correlation's value is
+# the assumed limit $\mathrm{Sh}\to 2$, a physical
 # statement rather than a fit.
 #
 # **Related pages.** `A3.5`, `D1.3` (packed-bed transport), `B1.1` (the

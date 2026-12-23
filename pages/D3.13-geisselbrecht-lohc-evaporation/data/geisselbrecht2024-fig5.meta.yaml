@@ -1,0 +1,38 @@
+dataset_id: geisselbrecht2024-fig5
+title: 'Fig. 5: calculated DoDH against time at four pressures'
+status: complete
+source:
+  authors:
+  - Geißelbrecht, M.
+  - Benker, R.
+  - Seidel, A.
+  - Preuster, P.
+  year: 2024
+  title: Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor
+  container: Energy Technology 12, 2300813
+  doi: 10.1002/ente.202300813
+  access: Publisher PDF held outside the repository, lawful access (open access). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY-NC-ND 4.0 for the article (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised (vector)
+  figure: Fig. 5, p. 4
+  tool: pdftocairo and numpy
+  resolution: vector coordinates of the PDF (no raster)
+  procedure: Vector paths of the figure (pdftocairo -svg), axes from the tick marks; script extract_vector.py of the build plan, kept outside the repository.
+  estimated_error: 1e-3 in DoDH, 0.05 min
+  completeness: all path points of the four curves
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+conditions: Batch, 310 C, 174.24 g H18-DBT, 65 g catalyst. MODEL curves of the paper, not measurements.
+columns:
+- name: p_bar
+  unit: bar
+  description: pressure
+- name: t_min
+  unit: min
+  description: time
+- name: DoDH
+  unit: '-'
+  description: degree of dehydrogenation
+redistribution_basis: Numerical facts extracted from a published article, re-tabulated; see docs/data-strategy.md.

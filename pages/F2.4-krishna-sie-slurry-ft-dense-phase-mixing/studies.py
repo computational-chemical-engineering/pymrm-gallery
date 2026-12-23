@@ -24,6 +24,9 @@ FIG18_U = (0.12, 0.20, 0.30, 0.35, 0.398)      # scoring set: the first column o
 PILOT_DT = 0.38
 DESIGN = dict(U=0.30, eps_s=0.35)              # KS p. 101: the design case, 0.3 m/s and 35 vol.% solids
 FIG18_CURVES = {0.20: (0.16, 0.40), 0.25: (0.12, 0.40), 0.30: (0.12, 0.40), 0.35: (0.12, 0.40)}  # eps_s: U range
+FIG15_SK = {0.25: 1.36, 0.35: 1.64}            # U: plateau V_b [m/s] of SK's Fig. 15 (eps_s 0.36), read to 0.01 at 600 dpi
+MK_PHI = -0.648                                # contraction factor of Maretto and Krishna (1999, p. 285)
+MK_DOUBLE = dict(U=0.40, eps_s=0.25)           # their sensitivity case (p. 287): a doubled
 N_MAP = (800, 1600)                            # Richardson pair of the Fig. 18 map (runtime; V-checked at one point)
 
 
@@ -131,6 +134,9 @@ def r1(p, cfg, S):
     out["dax_10m"] = M.dax_eq16(p, p["SK_U"], p["SK_DT"], nu=nu, dt_pow=cfg.dax_dt_pow)
     out["dax_038"] = M.dax_eq16(p, p["U_test"], p["D_T"] if cfg.pilot_dax_7m else PILOT_DT, nu=nu,
                                 dt_pow=cfg.dax_dt_pow)
+    out["dax_3p2m"] = M.dax_eq16(p, p["SK_U"], 3.2, nu=nu, dt_pow=cfg.dax_dt_pow)
+    out["sk_fig15_vb"] = float(np.mean(list(FIG15_SK.values())))     # halfway between 0.25 and 0.35 m/s
+    out["sk_fig15_dax"] = M.dax_sk(p, out["sk_fig15_vb"], p["SK_DT"], cfg.dax_dt_pow)
     out["DF"] = M.density_factor(p, rho)
     h_sk = M.hydrodynamics(p, p["SK_U"], p["SK_eps_s"], p["SK_DT"], "B", p["rho_G_ref"])
     vb_sk = h_sk["vb"] * (M.density_factor(p, rho) if cfg.sk_df else 1.0)
@@ -187,6 +193,17 @@ def r2(p, cfg, S, fig18):
     return out
 
 
+def r2_mk(p, cfg, S, fig18):
+    """The rms of reading MK on the same 20 points, and what doubling a does (B), with both bases of the rate."""
+    dev = np.array([S.well_mixed(replace(cfg, reading="MK", U=U, eps_s=es))["chi"] - chi
+                    for es, U, chi in scoring_points(fig18)])
+    out = dict(rms_MK=float(np.sqrt(np.mean(dev ** 2))))
+    for tag, fac in (("", cfg.a_fac), ("_meas", cfg.meas_fac)):     # productivity goes as U chi, at fixed U as chi
+        x1, x2 = (S.well_mixed(replace(cfg, reading="B", a_fac=k * fac, **MK_DOUBLE))["chi"] for k in (1.0, 2.0))
+        out[f"double_a_gain{tag}"] = 100.0 * (x2 / x1 - 1.0)        # per cent
+    return out
+
+
 def scoring_points(fig18):
     """(eps_s, U, chi) of the scoring set: U 0.12 (0.16 for eps_s 0.20, whose curve starts there), 0.20, 0.30,
     0.35 and 0.398."""
@@ -214,6 +231,7 @@ def r3(p, cfg, S):
         cfn = replace(cf, e_no_m="all")             # E_i without 1/m_i, every route (the solubility cause removed)
         out[f"psi_noM_{rd}"] = psi_of(xp, S.rich(cfn, S.case(cfn).dax), xw["chi"])
         out[f"deficit_{rd}"] = xd - xw["chi"]
+        out[f"cost_points_{rd}"] = 100.0 * out[f"deficit_{rd}"]     # points of conversion
         out[f"wratio_{rd}"] = S.rich(cf, c.dax, "xco_ratio")
         lo = [S.fv_solve(cf, n, c.dax)["fv"].faces()[0][2] for n in N_FINE]
         out[f"wbottom_{rd}"] = 2 * lo[1] - lo[0]
@@ -356,6 +374,45 @@ def r5(p, cfg, S):
                     f"pilot_X{suf}": xd, f"pilot_shift{suf}": xd - x7,
                     f"pilot_eb_diff{suf}": abs(c.h["eb"] - c7.h["eb"]),
                     f"pilot_gap{suf}": S.plug(cf) - x7})    # the whole plug-to-dispersed gap of the 7 m column
+    return out
+
+
+# ------------------------------------------------------------------ the rate as measured; the holdup of [44]
+def r_meas(p, cfg, S):
+    """The headline quantities with the rate as measured (a times ``cfg.meas_fac``), both readings (N_MAP)."""
+    out = {}
+    for rd in ("B", "A"):
+        cf = replace(cfg, reading=rd, a_fac=cfg.meas_fac)
+        c = S.case(cf)
+        xw, xp, xd = S.well_mixed(cf)["chi"], S.plug(cf), S.rich(cf, c.dax, pair=N_MAP)
+        out[f"X_wm_meas_{rd}"], out[f"X_plug_meas_{rd}"], out[f"X_D_meas_{rd}"] = xw, xp, xd
+        out[f"psi_meas_{rd}"] = psi_of(xp, xd, xw)
+        out[f"cost_points_meas_{rd}"] = 100.0 * (xd - xw)
+        out[f"wratio_meas_{rd}"] = S.rich(cf, c.dax, "xco_ratio", pair=N_MAP)
+        out[f"psi_noM_meas_{rd}"] = psi_of(xp, S.rich(replace(cf, e_no_m="all"), c.dax, pair=N_MAP), xw)
+        cp = replace(cf, D_T=PILOT_DT)
+        out[f"pilot_shift_meas_{rd}"] = S.rich(cp, S.case(cp).dax, pair=N_MAP) - xd
+        out[f"psi_design_meas_{rd}"] = S.psi(replace(cf, **DESIGN), pair=N_MAP)
+        out[f"psi_U035_max_meas_{rd}"] = max(S.psi(replace(cf, U=0.35, eps_s=es), pair=N_MAP) for es in FIG18_CURVES)
+    out["psi_U035_max_meas_AB"] = max(out["psi_U035_max_meas_A"], out["psi_U035_max_meas_B"])
+    return out
+
+
+def r_meas_range(p, cfg, S):
+    """:func:`r4_range` with the rate as measured: the same metrics with ``meas_`` before the curve's tag."""
+    out = r4_range(p, replace(cfg, a_fac=cfg.meas_fac), S)
+    return {k.replace("_es", "_meas_es").replace("flip_", "flip_meas_"): v for k, v in out.items()}
+
+
+def r_mk(p, cfg, S):
+    """psi with the large-bubble holdup of Maretto and Krishna (reading MK), and with their contraction (B)."""
+    cf = replace(cfg, reading="MK")
+    c, cp = S.case(cf), replace(cf, D_T=PILOT_DT)
+    out = dict(psi_MK=S.psi(cf, pair=N_MAP), X_D_MK=S.rich(cf, c.dax, pair=N_MAP), eb_MK=c.h["eb"],
+               eb_pilot_MK=S.case(cp).h["eb"])
+    out["psi_U035_max_MK"] = max(S.psi(replace(cf, U=0.35, eps_s=es), pair=N_MAP) for es in FIG18_CURVES)
+    out["pilot_shift_MK"] = S.rich(cp, S.case(cp).dax, pair=N_MAP) - out["X_D_MK"]
+    out["psi_phi_MK"] = S.psi(replace(cfg, reading="B", phi=MK_PHI), pair=N_MAP)
     return out
 
 
@@ -530,13 +587,15 @@ def check_rows(p, R, S, route="bvp"):
 def run_all(p, cfg, fig18, S=None, only=None):
     """Run every study (or those named in ``only``) for one configuration; returns (metrics, solver)."""
     S = Solver(p) if S is None else S
-    studies = {"r1": lambda: r1(p, cfg, S), "r2": lambda: r2(p, cfg, S, fig18), "r3": lambda: r3(p, cfg, S),
+    studies = {"r1": lambda: r1(p, cfg, S), "r2": lambda: r2(p, cfg, S, fig18), "r2_mk": lambda: r2_mk(p, cfg, S, fig18),
+               "r3": lambda: r3(p, cfg, S),
                "root": lambda: r4_root(p, cfg, S), "sweep": lambda: r4_sweep(p, cfg, S),
                "variants": lambda: r4_variants(p, cfg, S), "r5": lambda: r5(p, cfg, S),
                "ident": lambda: v_identities(p, cfg, S), "linear": lambda: v_linear(p, cfg, S),
                "bvp": lambda: v_bvp(p, cfg, S), "orders": lambda: v_orders(p, cfg, S),
                "wm": lambda: v_wm(p, cfg, S), "points": lambda: r4_points(p, cfg, S),
-               "range": lambda: r4_range(p, cfg, S)}
+               "range": lambda: r4_range(p, cfg, S), "meas": lambda: r_meas(p, cfg, S),
+               "meas_range": lambda: r_meas_range(p, cfg, S), "mk": lambda: r_mk(p, cfg, S)}
     out = {}
     for k, f in studies.items():
         if only is None or k in only:
@@ -567,10 +626,12 @@ STUDY_SETS = {
     "pymrm": ("r3", "root", "sweep", "variants", "r5", "ident", "linear", "bvp", "orders", "wm"),
 }
 STUDY_SETS["dispersion"] = ("r1",) + STUDY_SETS["pymrm"] + ("points",)     # the map's points at 0.35 m/s and design
+STUDY_SETS["dispersion_meas"] = STUDY_SETS["dispersion"] + ("meas", "mk")  # and the alternatives of the rate and holdup
 STUDY_SETS["dispersion_map"] = STUDY_SETS["dispersion"] + ("range",)       # the scan of the Fig. 18 curves
-STUDY_SETS["all"] = ("r1", "r2") + STUDY_SETS["pymrm"]
+STUDY_SETS["all"] = ("r1", "r2", "r2_mk") + STUDY_SETS["pymrm"]
 STUDY_SETS["well_mixed"] = ("r2", "r3", "root", "sweep", "variants", "wm")
 STUDY_SETS["plug"] = ("r3", "root", "sweep", "variants")
 STUDY_SETS["sk_recipe"] = ("r1", "r3")           # the SK recipe enters only R1 and the SK point of R3
+STUDY_SETS["measured"] = ("meas", "meas_range")  # only the rate as measured
 STUDY_SETS["pilot"] = ("r1", "r5")               # only a diameter other than 7 m
 STUDY_SETS["stoich_phi"] = ("r1", "variants")    # only the stoichiometric alternative

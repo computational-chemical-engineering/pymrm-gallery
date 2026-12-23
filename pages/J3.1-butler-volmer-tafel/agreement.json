@@ -181,6 +181,13 @@
       "rtol": 1e-06,
       "unit": "mV"
     },
+    "linear_5pct_alpha0p3_both_signs_mV": {
+      "kind": "value",
+      "value": 7.847694643906836,
+      "rtol": 1e-06,
+      "unit": "mV",
+      "note": "the smaller of the anodic and the cathodic threshold"
+    },
     "break_linear_threshold_last_crossing_mV": {
       "kind": "value",
       "value": 203.3980030678692,
@@ -248,29 +255,74 @@
       "kind": "value",
       "value": 1.6787258353065937,
       "rtol": 0.001,
+      "unit": "mV",
+      "note": "largest value up to the cutoff: the first time step, not the cutoff"
+    },
+    "peak_I20_time_s": {
+      "kind": "value",
+      "value": 0.19586861000000003,
+      "rtol": 1e-06,
+      "unit": "s"
+    },
+    "cathode_peak_at_cutoff_I20_mV": {
+      "kind": "value",
+      "value": 0.24561791509052136,
+      "rtol": 0.01,
       "unit": "mV"
+    },
+    "eta_front_start_I10_mV": {
+      "kind": "value",
+      "value": 2.0089767201539086,
+      "rtol": 1e-06,
+      "unit": "mV"
+    },
+    "eta_front_start_I20_mV": {
+      "kind": "value",
+      "value": 4.017953440307817,
+      "rtol": 1e-06,
+      "unit": "mV"
+    },
+    "start_local_over_mean": {
+      "kind": "value",
+      "value": 62.42085167036809,
+      "rtol": 1e-06
     },
     "u_cutoff_I20": {
       "kind": "value",
-      "value": 0.3706609317091768,
+      "value": 0.37066094424162194,
       "rtol": 0.001
     },
     "u_cutoff_I10": {
       "kind": "value",
-      "value": 0.8311504583302433,
+      "value": 0.8311504677457965,
       "rtol": 0.001
     },
     "u_1p9V_I20": {
       "kind": "value",
-      "value": 0.26384784248337473,
+      "value": 0.26384786287483325,
       "rtol": 0.001
     },
     "u_cutoff_I10_vs_J34_abs": {
       "kind": "bound",
-      "value": 1.1021196791305421e-05,
+      "value": 1.1011781238079443e-05,
       "max": 0.002,
       "basis": "chosen",
       "note": "the same cell and cutoff on J3.4; its run and readout differ"
+    },
+    "foil_alpha_lo_5pct": {
+      "kind": "value",
+      "value": 0.4069283330682751,
+      "rtol": 1e-06
+    },
+    "foil_alpha_hi_5pct": {
+      "kind": "value",
+      "value": 0.5367632554590154,
+      "rtol": 1e-06
+    },
+    "cathode_start_err_any_split": {
+      "kind": "value",
+      "value": 0.0315648177416763,
+      "rtol": 1e-06
     },
     "eta_separation_decades": {
       "kind": "value",
@@ -296,6 +348,24 @@
       "kind": "value",
       "value": 2.9498069719419138,
       "rtol": 0.001
+    },
+    "eta_front_start_nu_printed_mV": {
+      "kind": "value",
+      "value": 2.1885381777851705,
+      "rtol": 1e-06,
+      "unit": "mV"
+    },
+    "margin_start_nu_printed": {
+      "kind": "value",
+      "value": 7.223010398338879,
+      "rtol": 1e-06
+    },
+    "front_start_at_headroom_mV": {
+      "kind": "value",
+      "value": 41.01431233302981,
+      "rtol": 1e-06,
+      "unit": "mV",
+      "note": "t -> 0 at the current where the superficial reading is 5 % from Tafel"
     },
     "superficial_reading_linear_err": {
       "kind": "value",
@@ -492,6 +562,12 @@
       "value": 10.408898124368106,
       "rtol": 0.001
     },
+    "corner_peak_time_s": {
+      "kind": "value",
+      "value": 0.04896715250000001,
+      "rtol": 1e-06,
+      "unit": "s"
+    },
     "grid_peak_finest_mV": {
       "kind": "value",
       "value": 1.0076271536694215,
@@ -503,6 +579,16 @@
       "value": 0.9922561259787521,
       "rtol": 0.001,
       "unit": "mV"
+    },
+    "start_cell_over_closed_form": {
+      "kind": "value",
+      "value": 0.9792983807592824,
+      "rtol": 0.001
+    },
+    "margin_start_1pct": {
+      "kind": "value",
+      "value": 7.868599898008207,
+      "rtol": 1e-06
     },
     "sustained_peak_eta_mV": {
       "kind": "value",
@@ -534,9 +620,19 @@
     },
     "nu_factor_V_shift_mV": {
       "kind": "value",
-      "value": 49.4173537707252,
+      "value": 49.41735377072543,
       "rtol": 0.001,
       "unit": "mV"
+    },
+    "nu_factor_u_cutoff_shift_I10": {
+      "kind": "value",
+      "value": 0.0604422751157212,
+      "rtol": 0.01
+    },
+    "nu_factor_u_cutoff_shift_I20": {
+      "kind": "value",
+      "value": 0.0305481251960798,
+      "rtol": 0.01
     }
   },
   "quoted": {
@@ -645,6 +741,54 @@
     "corner_peak_margin_factor": [
       "10.4"
     ],
+    "corner_peak_time_s": [
+      "0.049"
+    ],
+    "peak_I20_time_s": [
+      "0.20"
+    ],
+    "eta_front_start_I10_mV": [
+      "2.01"
+    ],
+    "eta_front_start_I20_mV": [
+      "4.02"
+    ],
+    "margin_start_1pct": [
+      "7.9"
+    ],
+    "start_local_over_mean": [
+      "62"
+    ],
+    "eta_front_start_nu_printed_mV": [
+      "2.19"
+    ],
+    "margin_start_nu_printed": [
+      "at least 7.2"
+    ],
+    "cathode_peak_at_cutoff_I20_mV": [
+      "0.246"
+    ],
+    "front_start_at_headroom_mV": [
+      "41.0"
+    ],
+    "foil_alpha_lo_5pct": [
+      "0.41"
+    ],
+    "foil_alpha_hi_5pct": [
+      "0.54"
+    ],
+    "cathode_start_err_any_split": [
+      "3.2 %"
+    ],
+    "linear_5pct_alpha0p3_both_signs_mV": [
+      "7.85"
+    ],
+    "nu_factor_u_cutoff_shift_I10": [
+      "0.060"
+    ],
+    "nu_factor_u_cutoff_shift_I20": [
+      "0.031"
+    ],
     "sustained_peak_eta_mV": [
       "0.146"
     ],
@@ -734,6 +878,9 @@
     "linear_5pct_alpha0p42_mV": [
       "T read as 298.15 K"
     ],
+    "linear_5pct_alpha0p3_both_signs_mV": [
+      "T read as 298.15 K"
+    ],
     "linear_sym_asymptote_rel": [
       "sqrt(24 eps) written as sqrt(12 eps)"
     ],
@@ -806,6 +953,24 @@
       "k_2 halved",
       "i_o1 of the foil halved"
     ],
+    "eta_front_start_I10_mV": [
+      "k_2 halved"
+    ],
+    "eta_front_start_I20_mV": [
+      "k_2 halved"
+    ],
+    "start_local_over_mean": [
+      "k_2 halved"
+    ],
+    "margin_start_1pct": [
+      "k_2 halved"
+    ],
+    "cathode_start_err_any_split": [
+      "k_2 halved"
+    ],
+    "front_start_at_headroom_mV": [
+      "k_2 halved"
+    ],
     "cell_anode_eta_s_I10_mV": [
       "i_o1 of the foil halved"
     ],
@@ -832,6 +997,12 @@
       "i_o1 of the foil halved",
       "limit laws replaced by the exact law"
     ],
+    "foil_alpha_lo_5pct": [
+      "i_o1 of the foil halved"
+    ],
+    "foil_alpha_hi_5pct": [
+      "i_o1 of the foil halved"
+    ],
     "u_cutoff_I20": [
       "electrolyte diffusivity halved"
     ],
@@ -839,6 +1010,9 @@
       "electrolyte diffusivity halved"
     ],
     "cell_cathode_peak_I20_cutoff_mV": [
+      "electrolyte diffusivity halved"
+    ],
+    "cathode_peak_at_cutoff_I20_mV": [
       "electrolyte diffusivity halved"
     ],
     "u_cutoff_I10": [
@@ -911,6 +1085,18 @@
     "corner_peak_eta_mV": [
       "corner taken at 4x instead of 8x"
     ],
+    "corner_peak_time_s": [
+      "corner taken at 4x instead of 8x"
+    ],
+    "start_cell_over_closed_form": [
+      "start-up step left at the production size"
+    ],
+    "eta_front_start_nu_printed_mV": [
+      "k_2 halved in the start-up limit at the printed nu"
+    ],
+    "margin_start_nu_printed": [
+      "k_2 halved in the start-up limit at the printed nu"
+    ],
     "corner_peak_margin_factor": [
       "margin taken to the 5 % threshold"
     ],
@@ -924,6 +1110,9 @@
       "first-step transient kept in the sustained peak"
     ],
     "peak_eta_time_s": [
+      "production time step halved"
+    ],
+    "peak_I20_time_s": [
       "production time step halved"
     ],
     "defect_eq30_tail_swap_eq17_vs_eq30": [
@@ -947,13 +1136,19 @@
     "nu_factor_eta_sensitivity_frac": [
       "injected defects removed"
     ],
+    "nu_factor_u_cutoff_shift_I10": [
+      "injected defects removed"
+    ],
+    "nu_factor_u_cutoff_shift_I20": [
+      "injected defects removed"
+    ],
     "nu_factor_V_shift_mV": [
       "injected defects removed"
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 37,
+    "recorded": 37
   },
   "rows_nan": {
     "linear_jump_alpha_a_1pct": [

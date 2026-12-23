@@ -37,7 +37,9 @@ circles, and keeps the filled triangles and squares. Only markers that stand
 alone after the opening are recorded with a symbol; the clump below 0.3
 mmol/(min g) is recorded as one unassigned row. The two squares that stand alone
 touch the line, so their centres come from a second opening with a 10 px square
-element, which keeps a square whole and removes the line.
+element, which keeps a square whole and removes the line. From the clump only
+its right edge is read, as an upper bound of the measured rates, and the three
+open 230 C circles are read one by one (``fig8_reads``).
 """
 from __future__ import annotations
 
@@ -184,6 +186,37 @@ def design(ink, fig):
     return rows
 
 
+def fig8_reads(ink):
+    """The three 230 C circles of Figure 8 and the right edge of its clump of squares.
+
+    Rows (T, marker, u, v, reading error). Circles 1 and 2 stand alone: the centroid of the
+    white hole. A 240 C triangle covers part of circle 3: the shift of circle 1's ring that
+    covers most ink. The square: the rightmost centre at which a block of 11 x 13 px, one
+    pixel inside a lone square (13 x 15 px) on each side, is all ink. No square of the clump
+    can have its centre further to the right than that. ``clump_right_tab2`` is the same edge
+    at the heights (predicted rate 0.148 to 0.170) of the three 220 C runs nearest Table II's
+    state, whose predictions by eq. 16 are 0.154 to 0.164.
+    """
+    rows, h = [], 10
+    for k, (cu, cv) in enumerate(((1723, 1526), (1714, 1568)), start=1):
+        lab, _ = ndimage.label(~ink[cv - h:cv + h + 1, cu - h:cu + h + 1])
+        ys, xs = np.where(lab == lab[h, h])
+        rows.append((230, f"circle_{k}", cu - h + xs.mean(), cv - h + ys.mean(), 0.004))
+    cu, cv = 1723, 1526
+    ring = ink[cv - h:cv + h + 1, cu - h:cu + h + 1]
+    score = {(i, j): int((ring & ink[1590 + i - h:1591 + i + h, 1694 + j - h:1695 + j + h]).sum())
+             for i in range(-5, 6) for j in range(-5, 6)}
+    top = [ij for ij, s in score.items() if s == max(score.values())]
+    di, dj = np.mean(top, axis=0)
+    rows.append((230, "circle_3", rows[0][2] + 1694 + dj - cu, rows[0][3] + 1590 + di - cv, 0.006))
+    v0, v1, u0, u1 = 1630, 1700, 1625, 1705             # the clump
+    ys, xs = np.where(ndimage.binary_erosion(ink[v0:v1, u0:u1], np.ones((13, 11), bool)))
+    for name, keep in (("clump_right", ys >= 0), ("clump_right_tab2", (ys + v0 >= 1651) & (ys + v0 <= 1661))):
+        y, x = ys[keep], xs[keep]
+        rows.append((220, name, float(u0 + x.max()), v0 + y[x == x.max()].mean(), 0.006))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pdf")
@@ -224,6 +257,12 @@ def main():
         out.append(f"{SYMBOL.get(k, '?')},{rexp:.4f},{rpred:.4f},{u:.1f},{v:.1f},{area},{STATUS.get(k, '?')}")
         print(k, f"{rexp:.4f} {rpred:.4f} area {area} {w}x{h}")
     (DATA / "yates-satterfield-1991-fig8-parity.csv").write_text("\n".join(out) + "\n")
+    lines = ["T_C,marker,R_exp,R_pred,u_px,v_px,read_err"]
+    for T, marker, u, v, err in fig8_reads(ink):
+        rexp, rpred = to_axes(maps, u, v)
+        lines.append(f"{T},{marker},{rexp:.4f},{rpred:.4f},{u:.1f},{v:.1f},{err}")
+        print(lines[-1])
+    (DATA / "yates-satterfield-1991-fig8-reads.csv").write_text("\n".join(lines) + "\n")
 
 
 # symbol and status of each Figure 8 component (labels in scan order, top to bottom),

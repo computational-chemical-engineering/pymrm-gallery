@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -41,6 +42,23 @@ def test_march_agrees_with_pellet_in_time():
     x_bvp = M.Pellet(100, 1.0, "n1").X(1.0)
     x_cn = M.March(100, 1.0, "n1").run(0.01, t_end=1.0)[1][-1]
     assert abs(x_cn - x_bvp) < 1e-6
+
+
+@pytest.mark.parametrize("name", ("o2", "second", "n", "n2.5"))
+def test_unknown_kinetics_raises(name):
+    for f in (cf.f_kin, cf.df_kin, cf.W, cf.dW, M.d2W):
+        with pytest.raises(ValueError, match="unknown solid kinetics"):
+            f(0.5, name)
+    with pytest.raises(ValueError, match="unknown solid kinetics"):
+        cf.X_law(1.0, name, 1.0)
+    with pytest.raises(ValueError, match="unknown solid kinetics"):
+        M.Pellet(20, 1.0, name).X(1.0)
+
+
+def test_march_kinetics_without_second_derivative_raises():
+    for name in ("n2", "grain"):
+        with pytest.raises(ValueError, match="unknown solid kinetics"):
+            M.March(20, 1.0, name).run(0.1, t_end=0.1)
 
 
 def test_stored_claim():

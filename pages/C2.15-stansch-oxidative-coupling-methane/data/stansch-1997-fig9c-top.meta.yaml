@@ -1,0 +1,42 @@
+dataset_id: stansch1997-fig9c-top
+title: 'Fig. 9c of Stansch et al. (1997): calculated against measured ethane yield, points above 6.3 %'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
+  doi: 10.1021/ie960562k
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 ppi bitmap of the figure
+  figure: Fig. 9c, journal page 2575 (PDF page 8)
+  tool: poppler pdfimages + the planner's digitise script (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/c215_data/),
+    not in the repository
+  procedure: Bitmap enlarged twice; triangle centres read by eye against the frame.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 0.05 %
+  completeness: 15 rows. The calculated values are the authors' own simulations. Used only for the size of the calculated
+    yields.
+conditions: Conditions of the runs not printed, so a point cannot be tied to a run.
+columns:
+- name: Y_C2H6_exp_pct
+  unit: '%'
+  description: measured ethane yield
+- name: Y_C2H6_sim_pct
+  unit: '%'
+  description: the authors' calculated ethane yield
+use: 'DIGITISED READING: size of the calculated ethane yields (R3). The constants of the rate set were fitted by
+  the authors to these runs.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

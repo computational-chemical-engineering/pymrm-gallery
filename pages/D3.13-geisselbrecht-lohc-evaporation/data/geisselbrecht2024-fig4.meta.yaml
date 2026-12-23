@@ -1,0 +1,39 @@
+dataset_id: geisselbrecht2024-fig4
+title: 'Fig. 4: Arrhenius plot of the rate constant'
+status: complete
+source:
+  authors:
+  - Geißelbrecht, M.
+  - Benker, R.
+  - Seidel, A.
+  - Preuster, P.
+  year: 2024
+  title: Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor
+  container: Energy Technology 12, 2300813
+  doi: 10.1002/ente.202300813
+  access: Publisher PDF held outside the repository, lawful access (open access). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY-NC-ND 4.0 for the article (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised (vector)
+  figure: Fig. 4, p. 4
+  tool: pdftocairo and numpy
+  resolution: vector coordinates of the PDF (no raster)
+  procedure: 'Vector paths of the figure (pdftocairo -svg), axes from the tick marks; script extract_vector.py of the build plan, kept outside the repository.
+    Rows linefit_*: slope (K) and intercept of the drawn line in the last column.'
+  estimated_error: 1e-3 in ln k; markers fall on 270 to 320 C in steps of 10 C
+  completeness: six markers and the two ends of the drawn line
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+conditions: Batch experiments at 1 bar, 3.25 g catalyst, 29 g H18-DBT; k in m3 kg-1 s-1
+columns:
+- name: kind
+  unit: '-'
+  description: marker, line or linefit row
+- name: inv_T_1_per_K
+  unit: 1/K
+  description: inverse temperature
+- name: ln_k
+  unit: '-'
+  description: natural logarithm of k
+redistribution_basis: Numerical facts extracted from a published article, re-tabulated; see docs/data-strategy.md.

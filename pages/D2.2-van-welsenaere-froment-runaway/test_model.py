@@ -4,14 +4,16 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import (RunawayTube, VWFCase, critical_p0, critical_points,  # noqa: E402
-                   inlet_limits, t_max_peak)
+from model import (RunawayTube, VWFCase, critical_p0, critical_p0_inflexion,  # noqa: E402
+                   critical_points, inlet_limits, integrate_profile, ps_curve,
+                   t_max_peak)
 
 PAGE = HERE.name
 TW = 625.0
@@ -64,3 +66,27 @@ def test_critical_p0_raises_the_upper_end():
     lo, _, mean = inlet_limits(case, TM, 670.0)
     p_crit = critical_p0(case, 670.0, lo, mean, n_z=300)
     assert p_crit > mean
+
+
+def test_wall_temperature_profile():
+    """A constant profile equals the scalar; a ramp lies between its two ends."""
+    case, n_z = _case(), 400
+    flat = RunawayTube(case, 0.015, np.full(n_z, TW), T0=TW, n_z=n_z).solve()
+    assert np.array_equal(flat.u, RunawayTube(case, 0.015, TW, n_z=n_z).solve().u)
+    ramp = RunawayTube(case, 0.015, np.linspace(620.0, 630.0, n_z), T0=620.0, n_z=n_z).solve()
+    low, high = (RunawayTube(case, 0.015, T, T0=620.0, n_z=n_z).solve().hot_spot()
+                 for T in (620.0, 630.0))
+    assert low < ramp.hot_spot() < high
+    with pytest.raises(ValueError, match="explicit T0"):
+        RunawayTube(case, 0.015, np.full(n_z, TW), n_z=n_z)
+
+
+def test_inflexion_locus_against_profiles():
+    """The profile gains an inflexion before its maximum at the locus value, and with
+    the simplified Eq. 18 the same tangency gives the paper's second criterion."""
+    case = _case()
+    p0 = critical_p0_inflexion(case, TW)
+    assert integrate_profile(case, p0 * 0.999, TW)[1] < 0.0 < integrate_profile(
+        case, p0 * 1.001, TW)[1]
+    simplified = critical_p0_inflexion(case, TW, locus=lambda c, T, Tw: ps_curve(c, T))
+    assert abs(simplified / critical_points(case, TW)["p0_2"] - 1) < 1e-7

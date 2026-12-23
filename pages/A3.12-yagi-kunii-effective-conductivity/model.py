@@ -8,6 +8,7 @@ tables in (``set_air_table``, ``set_iron_sphere_row``) and the Table rows as
 objects with the attribute names of the data files.
 """
 import numpy as np
+from scipy.optimize import minimize_scalar
 from scipy.sparse.linalg import spsolve
 
 from pymrm import (NumJac, compute_boundary_values, construct_coefficient_matrix,
@@ -665,12 +666,121 @@ def ke0_iron(T, p=1.0):
                      iron_sphere_row.ks_kcal_m_hr_C, kg, h_rs(T, p), h_rv(T, iron_sphere_row.eps, p))
 
 
+def loglog_line(x1, y1, x2, y2):
+    """The power law through two points: a line drawn on log-log axes.
+
+    Parameters
+    ----------
+    x1, y1, x2, y2 : float
+        The two ends of the line.
+
+    Returns
+    -------
+    line : callable
+        ``line(x)`` on the drawn line.
+    exponent : float
+        Its slope on the log-log axes.
+    """
+    m = float(np.log(y2 / y1) / np.log(x2 / x1))
+    return (lambda x: y1 * (np.asarray(x, float) / x1) ** m), m
+
+
+def straight_mean_fraction(Ri=R_I, Ro=R_O, nu=1):
+    """Volume mean of a STRAIGHT profile, as the fraction of the drop below the hot face.
+
+    The paper's mean bed temperature t_m (page 377) for a profile taken as
+    straight in the radius: ``t_m = T_in - fraction * (T_in - T_out)``.
+
+    Parameters
+    ----------
+    Ri, Ro : float, optional
+        Inner (hot) and outer (cold) radius, m.
+    nu : int, optional
+        Geometry of the volume weight: 1 = cylindrical, 0 = Cartesian.
+
+    Returns
+    -------
+    float
+        ``[2/3 (1 - k^3)/(1 - k^2) - k]/(1 - k)`` with ``k = Ri/Ro`` for nu = 1.
+    """
+    if nu == 0:
+        return 0.5
+    k = Ri / Ro
+    return (2.0 / 3.0 * (1.0 - k**3) / (1.0 - k**2) - k) / (1.0 - k)
+
+
+def reduction_bias_pct(kfun, Ti, To, fraction, n=4001):
+    """Reduction bias in per cent for any bed, from the closed form of k_app.
+
+    Eq. (19) returns the average of ``kfun`` uniform in temperature; the authors
+    plot it at ``t_m = Ti - fraction * (Ti - To)``.
+
+    Parameters
+    ----------
+    kfun : callable
+        ke0 as a function of temperature, kcal/(m hr degC).
+    Ti, To : float
+        Inner (hot) and outer (cold) wall temperatures, degC.
+    fraction : float
+        From `straight_mean_fraction`.
+    n : int, optional
+        Points of the trapezoidal rule.
+
+    Returns
+    -------
+    float
+        ``100 (k_app / kfun(t_m) - 1)``.
+    """
+    Tg = np.linspace(To, Ti, n)
+    k_app = np.trapezoid(kfun(Tg), Tg) / (Ti - To)
+    return float(100 * (k_app / kfun(Ti - fraction * (Ti - To)) - 1))
+
+
+def fit_beta_phi(shape, y, beta_max=np.inf, phi_lo=1e-3, phi_hi=0.5):
+    """Least-squares beta and phi of Eq. (15) on relative residuals.
+
+    Eq. (15) is proportional to beta, so beta follows in closed form for every
+    phi and the fit is a bounded minimisation over phi alone, refined from a
+    logarithmic scan of the whole range.
+
+    Parameters
+    ----------
+    shape : callable
+        ``shape(phi)``: Eq. (15) at beta = 1 at the measured temperatures.
+    y : ndarray
+        Measured ke0/kg.
+    beta_max : float, optional
+        Largest beta allowed.
+    phi_lo, phi_hi : float, optional
+        Range of phi.
+
+    Returns
+    -------
+    beta, phi, rms_pct : float
+        The fit and its root-mean-square relative residual, per cent.
+    """
+    def fit(log_phi):
+        g = shape(np.exp(log_phi)) / y
+        beta = min(float(np.sum(g) / np.sum(g * g)), beta_max)
+        return beta, float(np.mean((beta * g - 1.0) ** 2))
+
+    grid = np.linspace(np.log(phi_lo), np.log(phi_hi), 61)
+    i = int(np.argmin([fit(v)[1] for v in grid]))
+    if i in (0, len(grid) - 1):
+        raise ValueError("the best phi lies on the end of its range")
+    best = minimize_scalar(lambda v: fit(v)[1], bounds=(grid[i - 1], grid[i + 1]),
+                           method="bounded", options={"xatol": 1e-10})
+    beta, mse = fit(best.x)
+    return beta, float(np.exp(best.x)), float(100 * np.sqrt(mse))
+
+
 def reduction_row(Ti, To, n=400, method="newton", tol=1e-10, nu=1):
     """Eq. (19)'s reduction of the iron-sphere bed run in the annulus.
 
     Solves the variable-conductivity annulus with ``ke0_iron`` and reports the
-    conductivity Eq. (19) would infer, against the true value at the
-    volume-averaged temperature.
+    conductivity Eq. (19) would infer, against the true value at the mean bed
+    temperature: the authors' own, which is the volume mean of a profile taken
+    as straight, and the volume mean of the solved profile.
 
     Parameters
     ----------
@@ -684,15 +794,18 @@ def reduction_row(Ti, To, n=400, method="newton", tol=1e-10, nu=1):
     Returns
     -------
     dict
-        Wall temperatures, drop ``dT``, volume-averaged temperatures for variable
-        and constant k, apparent conductivity ``k_app`` and its closed form
-        ``k_app_closed``, ``k_at_tm``, ``bias_pct`` and the departures from a
-        straight profile as a fraction of ``dT``.
+        Wall temperatures, drop ``dT``, the authors' mean temperature
+        ``tm_straight``, the volume means ``tm_varK`` and ``tm_constK`` of the
+        solved profiles, apparent conductivity ``k_app`` and its closed form
+        ``k_app_closed``, the biases ``bias_pct`` (at ``tm_straight``) and
+        ``bias_solved_pct`` (at ``tm_varK``) and the departures from a straight
+        profile as a fraction of ``dT``.
     """
     dT = Ti - To
     r_f, r_c, T, Qp = solve_annulus(n, Ti, To, kfun=ke0_iron, method=method, tol=tol, nu=nu)
     vol = 2 * np.pi * r_c * np.diff(r_f); vol /= vol.sum()
     tm = float(np.sum(vol * T))
+    tm_s = Ti - dT * straight_mean_fraction(nu=nu)                  # page 377's t_m
     k_app = float(Qp[0] / (2 * np.pi) * np.log(R_O / R_I) / dT)     # what Eq. (19) reports
     Tg = np.linspace(To, Ti, 20001)
     k_app_closed = float(np.trapezoid(ke0_iron(Tg), Tg) / dT)       # the identity above
@@ -700,8 +813,10 @@ def reduction_row(Ti, To, n=400, method="newton", tol=1e-10, nu=1):
     r_fc, r_cc, Tc_, _ = solve_annulus(n, Ti, To, k_const=1.0, nu=nu)
     volc = 2 * np.pi * r_cc * np.diff(r_fc); volc /= volc.sum()
     linc = np.polyval(np.polyfit(r_cc, Tc_, 1), r_cc)
-    return dict(t_out=To, t_in=Ti, dT=dT, tm_varK=tm, tm_constK=float(np.sum(volc * Tc_)),
+    return dict(t_out=To, t_in=Ti, dT=dT, tm_straight=tm_s, tm_varK=tm, tm_constK=float(np.sum(volc * Tc_)),
                 k_app=k_app, k_app_closed=k_app_closed,
-                k_at_tm=float(ke0_iron(tm)), face_spread=float(np.ptp(Qp) / abs(Qp[0])), bias_pct=100 * (k_app / ke0_iron(tm) - 1),
+                k_at_tm=float(ke0_iron(tm_s)), face_spread=float(np.ptp(Qp) / abs(Qp[0])),
+                bias_pct=float(100 * (k_app / ke0_iron(tm_s) - 1)),
+                bias_solved_pct=float(100 * (k_app / ke0_iron(tm) - 1)),
                 nonstraight_varK=float(np.max(np.abs(T - lin)) / dT),
                 nonstraight_constK=float(np.max(np.abs(Tc_ - linc)) / dT))

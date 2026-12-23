@@ -1,0 +1,46 @@
+dataset_id: danckwerts-1951-quoted-experiment
+title: The experimental surface-resistance coefficient quoted by Danckwerts (1951)
+status: complete
+
+source:
+  authors:
+    - "Danckwerts, P. V."
+  year: 1951
+  container: "Industrial and Engineering Chemistry 43(6) 1460-1467"
+  doi: 10.1021/ie50498a055
+  access: >
+    Institutional subscription (TU Eindhoven), lawful access. The ACS PDF is held
+    outside this repository and is not committed.
+  licence: "all rights reserved (one numeric fact extracted; no figure or page image reproduced)"
+
+acquisition:
+  method: table
+  tool: "pdftoppm render of p. 1463, read by eye"
+  figure: "none - running text, p. 1463"
+  operator: "pymrm-gallery builder agent"
+  date: 2026-12-22
+  estimated_error: >
+    None on the transcription. The paper prints the value as "ca." and calls it
+    apparent and in need of confirmation, so it is an order of magnitude.
+
+conditions:
+  provenance: >
+    The paper credits the experimental evidence to its reference (7), R. Higbie,
+    Trans. Am. Inst. Chem. Engrs. 31, 65 (1935) as printed (the
+    page is 365, see gallery page A3.2), which is not on disk and was not
+    consulted. The value is transcribed from the 1951 text only.
+
+columns:
+  - {name: id,            unit: "-",  description: stable key used by the notebook to look the row up}
+  - {name: journal_page,  unit: "-",  description: page of Ind. Eng. Chem. 43 on which the statement appears}
+  - {name: quantity,      unit: "-",  description: what the number is}
+  - {name: printed_value, unit: varies, description: the value as printed}
+  - {name: units,         unit: "-",  description: units as printed}
+  - {name: relation,      unit: "-",  description: the equation of the paper the value enters}
+  - {name: printed_text,  unit: "-",  description: the sentence transcribed from the page image}
+  - {name: kind,          unit: "-",  description: "quoted_experiment"}
+
+redistribution_basis: >
+  A numerical value is a fact and is not protected by copyright (Feist, 1991);
+  extraction for scientific research is covered by Art. 15n Auteurswet (DSM Art. 3).
+  One short quotation is included so that a reader can audit the transcription.

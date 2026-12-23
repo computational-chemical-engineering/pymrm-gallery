@@ -1,0 +1,66 @@
+dataset_id: edwards-richardson-1968-fig15
+title: Measured and computed second response curve for the 0.0097 cm beads (Figure 15)
+status: complete
+
+source:
+  authors:
+    - "Edwards, M. F."
+    - "Richardson, J. F."
+  year: 1968
+  container: "Chemical Engineering Science 23(2) 109-123"
+  doi: 10.1016/0009-2509(68)87056-3
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+
+conditions:
+  system: "argon pulse in air, 0.0097 cm glass beads"
+  legend: "0.0097 cm beads, Re = 0.0710, D_L = 0.503 cm2/sec"
+  note: >
+    Neither axis carries a scale and the legend prints no detector separation, so
+    only ratios that need no scale can be taken from this file: a time difference
+    over the width of the curve, a ratio of heights, a difference of curves that
+    are each scaled to their own peak.
+
+acquisition:
+  method: digitised
+  figure: "Figure 15, journal page 120"
+  tool: "poppler pdftoppm at 600 dpi + scipy.ndimage"
+  procedure: >
+    Measured curve: the middle of the ink of the solid line in each pixel column,
+    after a two-pixel erosion that detaches the circles; every tenth column is
+    kept. Computed curve: the centroid of the white interior of each of the 15
+    open circles. Both are expressed in the plot frame (left edge, right edge,
+    base line and top edge read from the frame lines).
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: >
+    About 5 px (0.4 % of the frame width, 0.3 % of its height) for a point. The
+    computed curve is known at 15 positions, two of them on either side of its
+    maximum, so its peak depends on the interpolant. The page varies both and
+    prints the resulting error of each ratio.
+
+review:
+  reviewed_by: "not yet reviewed by the maintainer"
+  status: pending
+  note: "NON-BLOCKING. The page prints the reading error beside what it takes from this file."
+
+validation:
+  internal_consistency: >
+    The two highest circles are 96 px apart and differ by 3 px in height, so the
+    maximum of the computed curve lies between them for a cubic, an Akima and a parabolic interpolant.
+
+columns:
+  - name: series
+    description: "measured (solid line) or computed (open circles)"
+  - name: time
+    unit: "fraction of the frame width"
+    description: "abscissa, no printed scale"
+  - name: concentration
+    unit: "fraction of the frame height"
+    description: "ordinate from the base line, no printed scale"
+  - name: pixel_x
+    unit: px
+    description: "position in a crop of the 600 dpi page render, for audit"
+  - name: pixel_y
+    unit: px
+    description: "position in a crop of the 600 dpi page render, for audit"

@@ -1,0 +1,43 @@
+dataset_id: geisselbrecht2024-fig10-greys
+title: 'Fig. 10: grey levels of the legend bands and of the surface corner at 280 C and 1 bar (DIGITISED)'
+status: complete
+source:
+  authors:
+  - Geißelbrecht, M.
+  - Benker, R.
+  - Seidel, A.
+  - Preuster, P.
+  year: 2024
+  title: Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor
+  container: Energy Technology 12, 2300813
+  doi: 10.1002/ente.202300813
+  access: Publisher PDF held outside the repository, lawful access (open access). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY-NC-ND 4.0 for the article (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised (raster)
+  figure: Fig. 10, p. 7
+  tool: native raster of the PDF (988 x 638 pixels, pdfimages), numpy
+  resolution: 8-bit grey levels
+  procedure: >
+    Median grey of a patch inside each of the six legend bands, and of a patch of the surface at its corner at 280 C and 1 bar
+    (columns 336 to 345, rows 355 to 367). No camera fit is involved.
+  estimated_error: the corner patch and the band have the same level; neighbouring bands differ by 27 levels or more
+  completeness: all six bands and one corner
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+conditions: The legend prints 0.8, 1.5, 2.2, 2.8 and 3.5 Nl/min, rounded; equal steps give 1.475, 2.15 and 2.825.
+columns:
+- name: item
+  unit: '-'
+  description: legend band, or the corner of the surface
+- name: lower_Nl_min
+  unit: Nl/min
+  description: printed lower level of the band
+- name: upper_Nl_min
+  unit: Nl/min
+  description: printed upper level of the band
+- name: grey
+  unit: '-'
+  description: grey level, 0 black to 255 white
+redistribution_basis: Numerical facts extracted from a published article, re-tabulated; see docs/data-strategy.md.

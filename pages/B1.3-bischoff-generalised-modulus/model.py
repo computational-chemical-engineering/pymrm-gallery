@@ -166,6 +166,41 @@ class VolChange:
         return (w * a * t + _t_minus_log1p(t)) / w ** 2
 
 
+class Inhibited:
+    """Rate with a maximum, ``r = c (1 + K)^2/(1 + K c)^2`` (strong adsorption inhibition).
+
+    Outside Bischoff's family: for large ``K`` the modulus ``m(C_L)`` is not
+    monotone and one ``m`` can have three steady states.
+
+    Parameters
+    ----------
+    K : float
+        Reduced adsorption constant ``K C_o``.
+    """
+
+    variable_d = False
+
+    def __init__(self, K):
+        self.K = float(K)
+        self.label = f"inhibited K = {K:g}"
+
+    def r(self, c):
+        """Normalised rate; zero for ``c <= 0``."""
+        cp = np.maximum(c, 0.0)
+        return cp * ((1.0 + self.K) / (1.0 + self.K * cp)) ** 2
+
+    def d(self, c):
+        """Normalised diffusivity, 1."""
+        return np.ones_like(np.asarray(c, float))
+
+    def Rint(self, a, b):
+        """``int_a^b r dc`` in closed form, without cancellation as ``b -> a``."""
+        K = self.K
+        t = K * (b - a) / (1.0 + K * a)
+        # with s = 1 + K c: int (s - 1)/s^2 ds = ln(1 + t) - t/(1 + K b)
+        return ((1.0 + K) / K) ** 2 * (K * b * t / (1.0 + K * b) - _t_minus_log1p(t))
+
+
 # ------------------------------------------------- Route B: eqs. (14)-(15)
 U_MIN = 1e-10
 
@@ -212,9 +247,13 @@ class Curve:
     A table of ``(u, m)`` built once brackets the centre concentration, which
     ``brentq`` then finds for each query, in ``logit(u)``.
 
+    Valid for a rate form whose ``m(u)`` is monotone. Where one ``m`` has
+    several steady states (:class:`Inhibited` with a large ``K``), :meth:`eta`
+    returns one of them without a warning.
+
     Parameters
     ----------
-    rf : Power, LHHW or VolChange
+    rf : Power, LHHW, VolChange or Inhibited
         Rate form.
     nu : int, optional
         Size of the bracketing table.
@@ -275,7 +314,7 @@ class ZeroOrder:
 def mstar_power(n):
     """Dead-zone onset ``m* = (n+1)/(1-n)`` of ``r = c^n``, ``n < 1``.
 
-    Derived from eq. (14) with ``C_L = 0``; not printed in the paper.
+    Eq. (14) with ``C_L = 0``; not printed in the paper.
     """
     return (n + 1.0) / (1.0 - n)
 

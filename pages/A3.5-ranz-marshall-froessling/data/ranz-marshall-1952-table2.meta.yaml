@@ -57,9 +57,10 @@ validation:
     significant figures (50, 58, 29, 9), so a single row carries up to +-5 %
     quantisation and the residuals there are quantisation, not disagreement.
   what_it_tests: >
-    Part of the fit set of Figure 9. Its value on this page is the two replicate
-    pairs it contains (runs 3/4 and runs 6/7), which are the only repeatability
-    estimate either part of the paper offers apart from Table 1's runs 8/9.
+    A test of the correlation, made after the fit: Part II obtains the 0.60 from
+    Figure 6 (Table 1) and plots this table in Figure 9. It also holds two replicate
+    pairs (runs 3/4 and runs 6/7), which with Table 1's runs 8/9 are the only
+    repeatability estimate in either part.
 
 printed_defects: []
 

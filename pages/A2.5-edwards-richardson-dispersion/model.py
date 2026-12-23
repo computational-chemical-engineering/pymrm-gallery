@@ -23,6 +23,12 @@ moments, invert_two_point
 emg, inverse_gaussian_kernel, peak_time, D_two_zone
     The injected pulse, the impulse response of the dispersion equation, a
     refined peak time and the two-zone closed form.
+shape_ratios
+    Lag, height ratio and scaled difference of a computed and a measured curve,
+    free of any time or concentration scale.
+appendix_b_experiment
+    The same experiment by the finite-difference scheme of the paper's
+    Appendix B (Eqs. 20 to 23).
 channelling_case, two_zone_split
     A two-zone bed tuned to an apparent ``D_L``, and the shape diagnostic of
     the second response curve computed from the first.
@@ -57,7 +63,8 @@ from pymrm import (ConvFluxTVD, construct_coefficient_matrix, construct_convflux
 
 __all__ = ["TracerBed", "TwoZoneBed", "simulate_experiment", "simulate_two_zone",
            "moments", "invert_two_point", "emg", "inverse_gaussian_kernel",
-           "peak_time", "D_two_zone", "channelling_case", "two_zone_split", "STEP_LOG",
+           "peak_time", "D_two_zone", "shape_ratios", "appendix_b_experiment",
+           "channelling_case", "two_zone_split", "STEP_LOG",
            "X0", "X1", "SIGMA", "TAIL", "L_TAIL"]
 
 # The bed layout, in cm: pulse released at X0, first detector at X1, and the bed
@@ -414,6 +421,67 @@ def peak_time(t, c):
     return t[i] + 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2) * (t[1] - t[0])
 
 
+def shape_ratios(t, measured, computed):
+    """Compare a computed with a measured curve on the same samples ``t``.
+
+    None of the three ratios needs a time or a concentration scale, so they can be
+    read from a figure whose axes carry none.
+
+    Returns
+    -------
+    dict
+        ``lag_w``, the computed peak time minus the measured one over the full
+        width at half height of the measured curve; ``height``, computed over
+        measured peak height; ``resid``, the peak-to-peak difference of the two
+        curves, each scaled to its own peak.
+    """
+    i = int(np.argmax(measured))
+    half = 0.5 * measured[i]
+    t_up = np.interp(half, measured[:i + 1], t[:i + 1])
+    t_down = np.interp(-half, -measured[i:], t[i:])
+    return dict(lag_w=(peak_time(t, computed) - peak_time(t, measured)) / (t_down - t_up),
+                height=float(computed.max() / measured[i]),
+                resid=float(np.ptp(computed / computed.max() - measured / measured[i])))
+
+
+def appendix_b_experiment(u, D, dx_probe=100.0, n=400, courant=0.5, t_end_mult=1.0):
+    """The two-detector experiment by the scheme of E&R's Appendix B.
+
+    Their Eqs. (20) to (23): central differences for the convection and for the
+    time derivative over two steps, and ``c(x, t+dt) + c(x, t-dt)`` in place of
+    ``2 c(x, t)`` in the diffusion term (Du Fort-Frankel). It is written out as the
+    explicit update they print, because the scheme itself is the subject. The
+    substitution adds ``-D (dt/dx)^2 d2c/dt2``, and with ``d2c/dt2`` close to
+    ``u^2 d2c/dx2`` the scheme transports with ``D (1 - courant^2)``,
+    ``courant = u dt/dx``.
+
+    Returns
+    -------
+    tuple
+        ``(t, c1, c2, dx)``, as :func:`invert_two_point` takes them.
+    """
+    x2 = X1 + dx_probe
+    h = (x2 + L_TAIL) / n
+    x = (np.arange(n) + 0.5) * h
+    dt = courant * h / u
+    # two starting levels: the pulse, and the pulse moved by u dt and spread by D
+    old = emg(x, X0, SIGMA, TAIL)
+    now = emg(x, X0 + u * dt, np.sqrt(SIGMA ** 2 + 2.0 * D * dt), TAIL)
+    i1, i2 = int(np.argmin(np.abs(x - X1))), int(np.argmin(np.abs(x - x2)))
+    spread = np.sqrt(2.0 * D * (x[i2] - X0) / u)
+    ns, t = _record(t_end_mult * (x[i2] - X0 + 6.0 * (SIGMA + TAIL) + 7.0 * spread) / u, dt)
+    rec = np.empty((ns + 1, 2))
+    rec[0], rec[1] = old[[i1, i2]], now[[i1, i2]]
+    d, a, s = D / h ** 2, 0.5 * u / h, 0.5 / dt
+    for k in range(2, ns + 1):
+        new = np.zeros(n)                             # c = 0 at the inlet cell
+        new[1:-1] = ((d + a) * now[:-2] + (s - d) * old[1:-1] + (d - a) * now[2:]) / (d + s)
+        new[-1] = new[-2]                             # zero gradient at the outlet
+        old, now = now, new
+        rec[k] = now[[i1, i2]]
+    return t, rec[:, 0], rec[:, 1], x[i2] - x[i1]
+
+
 def channelling_case(flux_frac, u, D0, D_apparent, th1=0.15, n=1000, dx_probe=100.0,
                      sigma=SIGMA, tail=TAIL, detector="flux", **bed_kw):
     """A two-zone bed whose two-point moments return a given apparent ``D_L``.
@@ -443,8 +511,8 @@ def channelling_case(flux_frac, u, D0, D_apparent, th1=0.15, n=1000, dx_probe=10
     -------
     dict
         ``u1``, ``u2``, ``kappa``, ``D_hat``, ``lag`` (computed peak time minus
-        simulated, over the simulated), ``resid`` (peak-to-peak of the scaled
-        difference of the two curves) and the curves ``t``, ``sim``, ``comp``,
+        simulated, over the simulated), ``lag_w``, ``height`` and ``resid``
+        (:func:`shape_ratios`) and the curves ``t``, ``sim``, ``comp``,
         ``first``.
     """
     u1 = flux_frac * u / th1
@@ -458,10 +526,9 @@ def channelling_case(flux_frac, u, D0, D_apparent, th1=0.15, n=1000, dx_probe=10
     g = g / np.trapezoid(g, t)
     comp = np.convolve(a, g)[:len(t)] * (t[1] - t[0])
     p_sim, p_comp = peak_time(t, b), peak_time(t, comp)
-    resid = float(np.ptp(comp / comp.max() - b / b.max()))
     return dict(flux_frac=flux_frac, th1=th1, u1=u1, u2=u2, kappa=kappa, D_hat=Dh,
-                lag=(p_comp - p_sim) / p_sim, resid=resid, dx=dx_probe, t=t, sim=b,
-                comp=comp, first=a)
+                lag=(p_comp - p_sim) / p_sim, **shape_ratios(t, b, comp), dx=dx_probe, t=t,
+                sim=b, comp=comp, first=a)
 
 
 def two_zone_split(th1, ratio, u, D0, D_apparent, n=500, **kw):

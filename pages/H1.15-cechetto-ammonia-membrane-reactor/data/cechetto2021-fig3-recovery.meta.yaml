@@ -1,0 +1,38 @@
+dataset_id: cechetto2021-fig3-recovery
+title: 'Fig. 3 of Cechetto et al. (2021): recovery of the dead-end membrane, mean from 100 to 178 min'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Cechetto, V.
+  - Di Felice, L.
+  - Medrano, J. A.
+  - Makhloufi, C.
+  - Zuniga, J.
+  - Gallucci, F.
+  year: 2021
+  title: H2 production via ammonia decomposition in a catalytic membrane reactor
+  container: Fuel Processing Technology 216, 106772
+  doi: 10.1016/j.fuproc.2021.106772
+  access: Open access. The PDF is held outside the repository; no PDF and no page image is stored here.
+  licence: CC BY 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi (native figure image)
+  figure: Fig. 3 (right), p. 4
+  tool: poppler pdfimages + the script digitise_fig9_fig3.py (numpy, PIL), kept in the build notes (gallery-p-notes/h115_data/),
+    not in the repository
+  procedure: mean height of the pixels of one colour between 100 and 178 min; linear axes between the frame lines
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-23'
+  estimated_error: 0.3 points
+conditions: 5 bar(a), permeate 1 bar, dead-end membrane; feed flow not printed for this figure.
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: H2_recovery_pct
+  unit: '%'
+  description: hydrogen recovery, permeated over hydrogen fed as ammonia

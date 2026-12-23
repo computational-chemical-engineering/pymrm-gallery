@@ -1,0 +1,36 @@
+dataset_id: bunimovich-1995-steady-exit
+title: "Exit of the steady state at 420 C inlet, line 1 of Figs. 4 to 6 of Bunimovich et al. (1995), digitised"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Figs. 4(a), 4(c), 5(a)-(d), 6(a)-(c), pp. 570-572"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figures not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "dark-pixel runs on 600 dpi page renders (native scan 300 dpi), axes calibrated on the tick marks (own script digitise_bunimovich.py, not stored here)"
+  figure: "line 1 (the initial profile) at the right-hand end of the panels, xi 0.90 to 0.99"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "column reading_error, one value per reading; x1 has the largest relative error because line 1 is the lower edge of a merged band in Fig. 6(a)"
+
+columns:
+  - {name: quantity, unit: "-", description: "mole fraction, coverage, temperature (C) or C3/C0"}
+  - {name: value, unit: "as named", description: "digitised value"}
+  - {name: reading_error, unit: "as named", description: "estimated reading error"}
+  - {name: figure, unit: "-", description: "panel"}
+
+notes: >
+  MODEL INPUT: the repaired reverse constants use x1, theta1, theta3 and theta4 of this file and nothing else.
+  The other rows are comparisons. Closure of the readings: the four coverages sum to 0.997, x1 + x3 = 0.0597
+  against 0.06 fed. The four input readings were read a second time from new renders and agree within their
+  reading error.
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). The original figure images are NOT reproduced.

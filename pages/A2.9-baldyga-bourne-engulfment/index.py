@@ -95,8 +95,8 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# A residence-time distribution does not fix the conversion of a nonlinear reaction; `A2.8` gives the two bounds it leaves
-# for one premixed feed. Here two feeds enter unmixed, two reactions compete, and the rate of mixing on the
+# A residence-time distribution does not fix the conversion of a nonlinear reaction; `A2.8` gives the two limits that it leaves
+# for one premixed feed and a power-law rate. Here two feeds enter unmixed, two reactions compete, and the rate of mixing on the
 # molecular scale has a value. The result is a selectivity, not a bracket.
 #
 # The reactions are A + B → R and R + B → S, the first much faster than the second. If B is mixed at once it
