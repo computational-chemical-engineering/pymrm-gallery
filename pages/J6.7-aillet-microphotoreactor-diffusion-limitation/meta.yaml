@@ -27,8 +27,9 @@ reference:
     concentration fields) was not read. The split of the loss, the identity for a transparent product and
     the losses at the paper's limit are the page's own. No PDF and no page image is stored in the repository.
 
+related: [J6.1, J6.9, A2.3, H1.3]
 pymrm_min_version: "3.4.1"
-runtime_seconds: 174
+runtime_seconds: 149
 datasets:
   - aillet-2015-fig5-conversion.csv
   - aillet-2015-fig6-centre-concentration.csv
@@ -54,10 +55,12 @@ adds: >
 
 agreement: >
   Table 5 is reproduced within one unit in every row at one fitted dose close to the printed one, and the markers of
-  Fig. 7 within 0.008 in conversion with no fitted number. The curves drawn in Fig. 8B lie closer together than the
+  Fig. 7 within 0.008 in conversion with no fitted number, but with gaps larger than the reading error; cause not
+  established. The curves drawn in Fig. 8B lie closer together than the
   computed ones; cause not established.
 
 caveats: >
-  Model results; the paper has no experiment. No table or figure of the paper tests the split, because all of them have
-  the laminar profile and the fading light together. The shares hold for absorbance 10 and both walls lit; the scan shows
+  Model results; the paper has no experiment. No table or figure of the article tests the split: each result is either
+  for the mixed channel or has the laminar profile and the fading light together. The Supporting Information was not
+  read. The shares hold for absorbance 10 and both walls lit; the scan shows
   where they do not. Equal diffusivities of A and B, collimated light and no flux at the walls are assumed.

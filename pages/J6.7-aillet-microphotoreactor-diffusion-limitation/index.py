@@ -26,20 +26,23 @@
 #
 # **Catalog ID:** `J6.7` · **Structures:** `S6`, `S5` · **Tier:** T2
 #
-# **In a thin channel lit through both walls a photoreaction loses conversion when diffusion cannot even out the
-# concentration over the depth. For the example of Aillet et al. (2015), a strongly absorbing liquid whose product
+# **In a thin channel lit through both walls, a photoreaction loses conversion when diffusion is too slow to even out
+# the concentration over the depth. In the example of Aillet et al. (2015), an absorbance of 10 and a product that
 # absorbs as strongly as the reactant, ten times the light flux that they advise as the maximum gives 88.7 %
-# conversion where a channel mixed over its depth gives 95 % for the same light dose. The paper names two causes,
-# light that fades with depth and slow liquid at the walls; in its model the first alone costs 2.1 points and the
-# second alone 1.1, and the other half of the loss arises only when both act, because the slow liquid lies where the
-# light is strongest. Making either one even over the depth therefore removes more than half of the loss. If the
-# product does not absorb and the velocity is even, nothing is lost, however slow the diffusion.**
+# conversion, where a channel mixed over its depth gives 95 % for the same light per volume of liquid. The paper
+# names two causes, and this page switches them on one at a time in its model: light that fades with depth costs 2.1
+# points alone and the laminar velocity profile 1.1. The other half of the loss arises only when both act, because
+# the slow liquid lies at the lit walls. In this example an even velocity, or even light, therefore removes more than
+# half of the loss; at other absorbances one of them may not.**
 #
-# These are results of a model, not of an experiment. The *light dose* is the light received per volume of liquid
-# during its stay; here it is the dose that gives 95 % when the depth is mixed. The *absorbance* is Napierian and is
-# 10 in the example: reactant and product together, each at the inlet concentration of the reactant. The table for a
-# product that absorbs more, less or not at all, for light through one wall, and the limit without diffusion follow
-# in the Results.
+# If the product does not absorb and the velocity is even, nothing is lost in this model, however slow the diffusion;
+# the paper finds that slow diffusion matters little when only the reactant absorbs (p. 1294). These are results of a
+# model, not of an experiment. "Alone" means that the other of the two is even over the depth.
+#
+# The *light dose* is the light received per volume of liquid during its stay; here it is the dose that gives 95 %
+# when the depth is mixed. The *absorbance* is Napierian and is 10 in the example: reactant and product together,
+# each at the inlet concentration of the reactant. The table for a product that absorbs more, less or not at all, for
+# light through one wall, and the limit without diffusion follow in the Results.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -108,7 +111,8 @@ def say(text, **v):
 # light together. The article does not separate what each costs. This page does, by making one of them even over the
 # depth at a time. The Supporting Information of the paper (boundary conditions, two limit cases, concentration
 # fields) was not read. A review by the same group (Loubiere et al., 2016, pp. 126 to 128) names both causes too and
-# does not separate them on those pages.
+# does not separate them on those pages. The review cites a conference paper of the group (IMRET13, 2014) for an
+# experimental demonstration; it was not read.
 
 # %% [markdown]
 # ## The published model
@@ -126,7 +130,7 @@ def say(text, **v):
 # |---|---|---|---|
 # | $A$ | $A_e^0$ | absorbance, $(\kappa_A+\kappa_B)C_{A0}W$, Napierian (decadic times 2.303) | `A` |
 # | $b$ | $\beta_A$ | share of the reactant in the absorption coefficients, $\kappa_A/(\kappa_A+\kappa_B)$: 0.5 when the product absorbs as strongly as the reactant, 1 when it is transparent | `b` |
-# | $s$, $Da_I$ | $Da_I x^*$, $Da_I$ | dimensionless light dose: light absorbed by A in a strongly absorbing fresh liquid, times the quantum yield, over the A fed | `dose` |
+# | $s$, $Da_I$ | $Da_I x^*$, $Da_I$ | dimensionless light dose, $\Phi\,b\,$(light received per volume of liquid during the stay)$/C_{A0}$ (Eq. 20), with $\Phi$ the quantum yield | `dose` |
 # | $Da_{II}$ | $Da_{II}$ | time to diffuse over the depth divided by the time of the photoreaction: small means mixed over the depth | `daii` |
 # | $v$ | $\upsilon$ | 1 with both walls lit, 0 with one | `v` |
 # | $E_\pm$ | $E^*_+$, $\upsilon E^*_-$ | light in the two directions over the flux at the wall | `z[..., 1:]` |
@@ -145,8 +149,8 @@ def say(text, **v):
 # walls do not reflect (p. 1286). $C_B=1-C_A$ over the depth holds only if A and B have the same diffusivity; the
 # paper uses it (Table 2) and does not say it.
 #
-# **What the page changes.** *Even velocity*: $u=1$ over the depth. *Even light*: the light absorbed in the whole depth
-# is the same, but every depth gets the same intensity, so the local rate is $C\,(1-e^{-A\bar a})/\bar a$ with $\bar a$
+# **What the page changes.** *Even velocity*: $u=1$ over the depth. *Even light*: for the same mean composition, the
+# light absorbed in the whole depth is the same, but every depth gets the same intensity, so the local rate is $C\,(1-e^{-A\bar a})/\bar a$ with $\bar a$
 # the depth mean of $a$. At $b=1/2$ this is a constant, $2(1-e^{-A/2})\,C$. Both are CHOSEN by the page and are not in
 # the paper.
 #
@@ -173,7 +177,7 @@ def say(text, **v):
 # %%
 C0 = M.Config()
 EX = M.example_rows()
-_lab = dict(depth=1e-3, conc=10.0, diffusivity=1e-9, kappa_a=500.0, kappa_b=500.0)   # Eq. 44, p. 1296
+_lab = dict(depth=1e-3, conc=10.0, diffusivity=1e-9, kappa_a=500.0, kappa_b=500.0)   # Eq. 44 (p. 1297), p. 1296
 _levels = [M.numbers_from_lab(flux=f, **_lab)["daii"] for f in (1e-5, 1e-4, 1e-3)]
 assert np.allclose(_levels, [1, 10, 100])
 _tau = [M.mixed_dose(10.0, 0.5) * M.numbers_from_lab(flux=f, **_lab)["tau_r"] for f in (1e-5, 1e-4)]
@@ -240,7 +244,7 @@ TIMES["check values"] = time.time() - _s
 
 # %%
 _s = time.time()
-B = M.run(C0, ("message", "levels", "dose", "middle", "roots"), DATA)
+B = M.run(C0, ("message", "levels", "dose", "middle", "roots", "removed"), DATA)
 LEVELS = [("1", 1.0), ("10", 10.0), ("100", 100.0), ("infinity", INF)]
 SPLIT = {"10": (B["loss_light"], B["loss_velocity"], B["loss_both"])}
 for tag, key in (("1", "D1"), ("100", "D100"), ("infinity", "Dinf")):
@@ -311,19 +315,20 @@ display(Markdown("Points lost at $Da_{II}=10$, absorbance 10, each at its own do
                  "| case | light gradient only | velocity profile only | both | only when both act |\n|---|---|---|---|---|\n"
                  + "".join(f"| {n} | {L:.2f} | {V:.2f} | {T:.2f} | {100 * (T - L - V) / T:.0f} % |\n" for n, L, V, T in _all)))
 say("At $b=0.9$ the velocity profile is the larger cause. At $b=1$ the light gradient alone costs nothing (the identity above), but added to the "
-    "laminar profile it still raises the loss, from <<v:.2f>> to <<t:.2f>> points. With one wall lit the joint part falls to <<o:.0f>> % of the loss: half "
-    "of the slow liquid now lies in the dark. The light gradient alone then "
-    "costs <<lo:.1f>> points.\n\n"
+    "laminar profile it still raises the loss, from <<v:.2f>> to <<t:.2f>> points, and even light then removes <<eb:.0f>> % of the loss. With one wall "
+    "lit half of the slow liquid lies in the dark: the part that needs both causes falls from <<jp:.2f>> to <<jo:.2f>> points, while the light "
+    "gradient alone costs <<lo:.1f>> points instead of <<l2:.2f>>, so the share that needs both falls to <<o:.0f>> %.\n\n"
     "A second test uses a *device* that is not a flow: both walls lit and the same speeds in reverse order, fast at the walls and slow in the middle. At "
     "$Da_{II}=10$ the loss is then <<r:.2f>> points, less than the <<l:.2f>> of the light gradient with an even velocity. The spread of the "
     "speeds is the same; only its place has changed.",
-    v=B["velocity_b1"], t=B["both_b1"], o=100 * B["joint_one"], lo=B["light_one"], r=B["loss_reversed"], l=B["loss_light"])
+    v=B["velocity_b1"], t=B["both_b1"], eb=100 * B["removed_even_light_b1"], jp=B["joint_points"], jo=B["joint_points_one"],
+    o=100 * B["joint_one"], lo=B["light_one"], l2=B["loss_light"], r=B["loss_reversed"], l=B["loss_light"])
 print("share of the loss removed at absorbance 10, both walls lit")
 print("  b      DaII   by even velocity   by even light")
 for b, d, f, e in B["half_rows"]:
     print(f"  {b:4.2f}  {d:5g}   {100 * f:12.0f} %   {100 * e:12.0f} %")
-say("At absorbance 10 either change removes more than half of the loss in <<n:d>> of <<k:d>> entries of this table (smallest <<m:.0f>> %). This is not "
-    "general: see the scan.", n=B["removed_over_half"], k=2 * len(B["half_rows"]), m=100 * B["removed_min"])
+say("At absorbance 10 and for $b$ from 0.1 to 0.9, not for a transparent product, either change removes more than half of the loss in <<n:d>> of "
+    "<<k:d>> entries of this table (smallest <<m:.0f>> %). This is not general: see the scan.", n=B["removed_over_half"], k=2 * len(B["half_rows"]), m=100 * B["removed_min"])
 TIMES["other b"] = time.time() - _s
 
 # %% [markdown]
@@ -359,12 +364,25 @@ for d, (L, V, T) in B["scan"].items():
     print(f"  DaII = {d:g}   " + ";  ".join(out))
 _L, _V, _T = B["scan"][INF]
 _k, _i, _i5 = M.SCAN_B.index(0.5), M.SCAN_A.index(15), M.SCAN_A.index(5)
-say("In all <<n:d>> cases of the scan some loss needs both causes (smallest <<m:.3f>> points, at low absorbance). The light gradient overtakes the velocity profile as the "
-    "absorbance rises; for $b=0.5$ the two cost the same at absorbance <<e:.2f>> ($Da_{II}=10$: <<e10:.2f>>), <<q:.2f>> points each without "
+say("In all <<n:d>> cases of the scan some loss needs both causes (smallest <<m:.3f>> points, at low absorbance). For $b$ below 1 and both walls "
+    "lit, the light gradient overtakes the velocity profile as the absorbance rises; for $b=0.5$ the two cost the same at absorbance <<e:.2f>> ($Da_{II}=10$: <<e10:.2f>>), <<q:.2f>> points each without "
     "diffusion. Outside absorbance 10 one change may not be enough: without diffusion and at $b=0.5$, an even velocity removes "
     "<<f:.0f>> % of the loss at absorbance 15, and even light <<g:.0f>> % at absorbance 5.",
     n=2 * len(M.SCAN_A) * len(M.SCAN_B), m=B["joint_min"], e=B["A_equal_Dinf"], e10=B["A_equal_D10"], q=B["equal_loss"],
     f=100 * (1 - _L[_k, _i] / _T[_k, _i]), g=100 * (1 - _V[_k, _i5] / _T[_k, _i5]))
+_Ld, _Vd, _Td = B["scan"][10.0]
+print("share of the loss removed at DaII = 10, b = 0.5, both walls lit")
+print("  absorbance   by even velocity   by even light")
+for a in (5, 10, 15, 20):
+    j = M.SCAN_A.index(a)
+    print(f"  {a:10g}   {100 * (1 - _Ld[_k, j] / _Td[_k, j]):14.0f} %   {100 * (1 - _Vd[_k, j] / _Td[_k, j]):11.0f} %")
+_f8 = DATA["fig8a"]
+_q = (_f8.DaI_no_diffusion / _f8.DaI_mixed).to_numpy(float)
+_i1, _i3 = M.SCAN_A.index(1), M.SCAN_A.index(3)
+say("The paper calls the doses at low absorbance and $b=0.5$ \"very close\" with and without diffusion (p. 1294). Without diffusion the model "
+    "loses <<a:.1f>> points at absorbance 1 and <<b:.1f>> at 3, and Fig. 8A (DIGITISED) shows <<e:.0f>> % more light at absorbance <<x:g>>. At "
+    "$Da_{II}=10$ the losses are <<c:.1f>> and <<d:.1f>> points.",
+    a=_T[_k, _i1], b=_T[_k, _i3], e=100 * (_q[0] - 1), x=_f8.A.iloc[0], c=_Td[_k, _i1], d=_Td[_k, _i3])
 say("The conclusion (p. 1298) says that the loss grows when $\\beta_A$ increases; Fig. 7A and p. 1293 show that at $A=10$ it grows when $\\beta_A$ "
     "decreases, as the authors write in 2016 (Loubiere et al., p. 128: \"The smallest the competitive absorption factor is ... the more "
     "pronounced the effect\"). The scan gives the same at absorbance 10. It is not a general rule: at absorbance 20 without diffusion the loss is "
@@ -387,13 +405,17 @@ for d, p, q, r_ in zip(M.T5_DAII, _p, B["t5_ea"], _e15):
 say("**Table 5.** The footnote prints $Da_I=1.5$. At exactly 1.5 the largest gap is <<w15:.2f>> units. One fitted dose, <<s:.4f>>, brings <<n:d>> of <<k:d>> "
     "rows within one unit, the largest gap being <<w:.2f>>; rounding explains 0.5. The same dose gives the <<nf:d>> centre concentrations of Fig. 6 at finite "
     "$Da_{II}$ (DIGITISED) within <<g:.4f>>. Why the fitted dose is not 1.5: cause not established. The drawn mixed-channel doses of "
-    "Fig. 8A also lie at <<a:.3f>> to <<b:.3f>> of the exact ones.",
+    "Fig. 8A also lie at <<a:.3f>> to <<b:.3f>> of the exact ones. The footnote also says \"for a conversion of 95%\" (p. 1293); that "
+    "dose, <<st:.3f>>, misses by up to <<sg:.1f>> units.",
     w15=np.abs(_e15 - _p).max(), s=B["t5_dose"], n=B["t5_within"], k=len(_p), w=B["t5_worst"], nf=len(B["fig6_mid"]), g=B["fig6_gap"],
-    a=B["fig8a_mixed"].min(), b=B["fig8a_mixed"].max())
+    a=B["fig8a_mixed"].min(), b=B["fig8a_mixed"].max(), st=B["t5_stated_dose"], sg=B["t5_stated_gap"])
+_read = load_meta("aillet-2015-fig7-conversion.csv", page=PAGE)["acquisition"]["estimated_error"]
 say("**Fig. 7 (DIGITISED).** <<n:d>> markers, thirteen series of $b$ and absorbance, no fitted number: largest gap <<m:.4f>> in $X$, rms <<r:.4f>>. "
+    "The estimated read error is <<err:s>>, so the largest gap is larger than the read error; all but <<nb:d>> of the <<na:d>> computed values of panel A lie "
+    "above the reads; cause not established. "
     "**Fig. 5 (DIGITISED).** <<p:d>> reads at finite $Da_{II}$ within <<f:.4f>>. The curve labelled infinity lies up to <<i:.4f>> from the limit without "
     "diffusion and within <<j:.4f>> of the computed curve for $Da_{II}=1000$.",
-    n=len(DATA["fig7"]), m=B["fig7_gap_max"], r=B["fig7_rms"], p=B["fig5_points"], f=B["fig5_gap"], i=B["fig5_gap_inf"], j=B["fig5_gap_1000"])
+    n=len(DATA["fig7"]), m=B["fig7_gap_max"], r=B["fig7_rms"], err=_read, nb=B["fig7_a_not_above"], na=B["fig7_a_points"], p=B["fig5_points"], f=B["fig5_gap"], i=B["fig5_gap_inf"], j=B["fig5_gap_1000"])
 fig, ax = plt.subplots(1, 3, figsize=(13, 4))
 for a, pan, key, lab in ((ax[0], "A", "beta", "b"), (ax[1], "B", "A", "absorbance")):
     q = DATA["fig7"].assign(x=B["fig7_x"])
@@ -402,7 +424,9 @@ for a, pan, key, lab in ((ax[0], "A", "beta", "b"), (ax[1], "B", "A", "absorbanc
         a.semilogx(g.DaII, g.x, "-", color=f"C{i}", label=f"{lab} {val:g}")
         a.semilogx(g.DaII, g.X, "o", ms=4, mfc="none", color=f"C{i}")
     a.set(xlabel="$Da_{II}$", ylabel="exit conversion", title=f"Fig. 7{pan}: lines computed, circles digitised")
-    a.legend(fontsize=7)
+    if pan == "A":
+        a.set_ylim(bottom=0.52)
+    a.legend(fontsize=7, loc="lower left", ncol=2 if pan == "A" else 1)
 _s5 = np.linspace(0.05, 4, 60)
 for i, d in enumerate((1, 5, 10, 25, 50, 100, INF)):
     ax[2].plot(_s5, [M.linear_conversion(s, 10.0, d) for s in _s5], color=f"C{i}", lw=1)
@@ -432,7 +456,8 @@ print(f"The text values differ by up to 0.04 from the computed ones; the markers
 TIMES["paper"] = time.time() - _s
 
 # %% [markdown]
-# Not used: Figs. 3, 4, 10 and 11 show the mixed channel, and Fig. 9 is the reciprocal of Fig. 8A (Eq. 36). Fig. 8 follows next.
+# Not used: Figs. 3, 4 and 11 show the mixed channel. Fig. 10 is the paper's design diagram: the channel width at which
+# $Da_{II}=1$, with the residence time of the mixed channel. Fig. 9 is the reciprocal of Fig. 8A (Eq. 36). Fig. 8 follows next.
 # Every marker and curve above has the laminar profile and the fading light together, so none of them tests the split of R1.
 
 # %% [markdown]
@@ -462,6 +487,13 @@ say("The paper says of $b=1$ that \"for $1 \\le A_e^0 \\le 30$, the difference i
     a=100 * B["extra_b1_A1"], b=100 * B["extra_b1_A3"], c=100 * B["extra_b1_A5"], d=100 * B["extra_b1_A10"], r=B["A_ten_percent"],
     **{k: 100 * q / (1 + q) for k, q in zip(("a2", "b2", "c2", "d2"), B["extra_all"])},
     e=np.ceil(1e4 * B["fig8b_depth_off"]) / 100, f=100 * B["fig8a_depth_off"], g=np.ceil(1e3 * B["fig8a_flux_off"]) / 10)
+_s10 = M.mixed_dose(10.0, 1.0)
+_run = M.Spectral(10.0, 1.0, INF).solve(_s10)
+_f7 = DATA["fig7"]
+_x500 = _f7[(_f7.panel == "A") & (_f7.beta == 1) & (_f7.DaII == 500)].X.item()
+say("Fig. 7A for $b=1$ follows the flux mean too (<<x:.3f>> at $Da_{II}=500$, DIGITISED; without diffusion the flux mean gives <<f:.3f>> and the depth "
+    "mean would give <<d:.3f>>). The two figures do not agree with one definition of conversion; cause not established.",
+    x=_x500, f=_run.conversion(_s10), d=_run.conversion(_s10, "depth"))
 fig, ax = plt.subplots(figsize=(5.6, 3.8))
 ax.semilogx(M.SCAN_A, 100 * _scan1, "-", label="computed, flux mean (Eq. 24)")
 ax.semilogx(DATA["fig8b"].A, 100 * (B["fig8b_depth"] - 1), "--", label="computed, depth mean")
@@ -476,7 +508,7 @@ TIMES["b = 1"] = time.time() - _s
 # %% [markdown]
 # ### R6. The paper's rule for the maximum light
 #
-# The paper advises $Da_{II}\le1$ (pp. 1289 and 1297).
+# The paper advises $Da_{II}\le1$ (pp. 1289, 1296 and 1297) and draws it as a design diagram (Fig. 10).
 
 # %%
 _s = time.time()
@@ -488,8 +520,9 @@ for b, q in zip(M.SCAN_B, _loss):
     print(f"  b = {b:4.2f}                         " + " ".join(f"{x:5.2f}" for x in q))
 _g = [np.ptp(M.linear_profile(_dose, 10.0, 1.0, flow=f)[2]) for f in ("laminar", "flat")]
 say("At $Da_{II}=1$ the loss is at most <<m:.2f>> points at absorbance 10 for the six values of $b$, and <<h:.2f>> points at absorbance 30 with $b=0.5$. "
-    "For $b=0.5$ one point is lost at $Da_{II}=$ <<d10:.2f>> at absorbance 10 and at <<d30:.2f>> at absorbance 30: a strongly absorbing "
-    "liquid needs a stricter limit than 1 if one point matters. In the example at $Da_{II}=1$ the diffusion time is <<fo:.2f>> of the residence time, the paper's zone A, where gradients are "
+    "For $b=0.5$ one point is lost at $Da_{II}=$ <<d10:.2f>> at absorbance 10 and at <<d30:.2f>> at absorbance 30: at absorbance 30 the limit "
+    "must be stricter than 1 if one point matters. In the example at $Da_{II}=1$ the diffusion time is <<fo:.2f>> of the residence time, the border of the "
+    "paper's zone D (no gradients, p. 1289; p. 1296 calls $Da_{II}\\le1$ zone D) and zone A, where gradients are "
     "\"only due to the heterogeneous kinetic rate field\" (p. 1289). That sentence is about concentration gradients: the exit concentration varies by "
     "<<g1:.4f>> of the inlet value over the depth, and by <<g2:.4f>> with an even velocity. Of the <<l:.2f>> points lost there, the light gradient alone gives <<ll:.2f>>.",
     m=np.ceil(100 * _loss[:, M.SCAN_A.index(10)].max()) / 100, h=B["rule_A30_b05"], d10=B["daii_one_point_A10"], d30=B["daii_one_point_A30"],
@@ -501,7 +534,7 @@ TIMES["rule"] = time.time() - _s
 #
 # **Routes.** For $b=1/2$ the light does not depend on the conversion and the model is linear: eigenvalues give the exit
 # conversion at any $Da_{II}$, one quadrature gives it without diffusion. For other $b$ `model.Spectral` integrates the
-# collocation equations. Neither shares the grid, the light scheme or the time stepping of the pymrm route. All routes share
+# collocation equations, and even light without diffusion is a scalar quadrature (`model.spectral_conversion`). Neither shares the grid, the light scheme or the time stepping of the pymrm route. All routes share
 # the boundary conditions, equal diffusivities and collimated light, which no table of the paper tests.
 
 # %%
@@ -542,6 +575,8 @@ SPEC = [  # (name, kind, options)
     ("loss_velocity", "value", V(2e-3)), ("joint_share", "value", V(2e-3)),
     ("joint_share_window", "bound", dict(min=0.45, max=0.55, basis=CH, note="about half; " + KNOWN)),
     ("removed_by_flat_flow", "value", V(2e-3)), ("removed_by_even_light", "value", V(2e-3)),
+    ("joint_points", "value", V(2e-3)), ("joint_points_one", "value", V(5e-3)),
+    ("removed_flat_far", "value", V(2e-3)), ("removed_even_light_b1", "value", V(5e-3)),
     ("loss_reversed", "value", V(5e-3)),
     ("device_margin", "bound", dict(min=0.0, basis=CH, note="reversed profile loses less than the even one, points")),
     *[(f"{q}_{d}", "value", V(2e-3)) for d in ("D1", "D100", "Dinf") for q in ("light", "velocity", "both")],
@@ -557,9 +592,9 @@ SPEC = [  # (name, kind, options)
     ("equal_gap", "bound", dict(max=0.01, basis=CH, note="points, at the absorbance of the check table; " + KNOWN)),
     ("equal_loss", "value", V(2e-3)), ("A_equal_Dinf", "value", V(1e-5)), ("A_equal_D10", "value", V(1e-5)),
     ("fig7_gap_max", "bound", dict(max=0.008, basis=CH, note="1.2 times the gap known when it was set")),
-    ("fig7_rms", "value", V(0.02)), ("fig5_gap", "value", V(0.02)), ("fig5_gap_inf", "value", V(0.02)), ("fig5_gap_1000", "value", V(0.05)),
+    ("fig7_rms", "value", V(0.02)), ("fig7_a_not_above", "exact", {}), ("fig5_gap", "value", V(0.02)), ("fig5_gap_inf", "value", V(0.02)), ("fig5_gap_1000", "value", V(0.05)),
     ("t5_dose", "bound", dict(min=1.45, max=1.55, basis=CH, note="doses that round to the printed 1.5")),
-    ("t5_worst", "value", V(0.01)),
+    ("t5_worst", "value", V(0.01)), ("t5_stated_gap", "value", V(0.01)),
     ("t5_within", "exact", dict(margin=1 - B["t5_worst"], min_margin=0.1, note="rows of Table 5 within one unit")),
     ("fig6_gap", "bound", dict(max=0.002, basis=CH, note="two pixels of Fig. 6; " + KNOWN)),
     *[(f"extra_b1_A{a}", "value", V(1e-3)) for a in (1, 3, 5, 10)],
@@ -612,13 +647,14 @@ ROWS = [  # (label, configuration, studies rerun)
     ("b = 0.25 instead of 0.5", replace(C0, b=0.25), ("message",)),
     ("DaII = 100 instead of 10", replace(C0, daii=100.0), ("message",)),
     ("reversed run made with the laminar profile", replace(C0, device="laminar"), ("message",)),
-    ("velocity-only run made with an even velocity", replace(C0, flow_velocity="flat", dose_levels=(10.0,)), ("message", "levels", "dose", "equal")),
-    ("light-only run made with the laminar profile", replace(C0, flow_light="laminar"), ("message", "equal")),
-    ("absorbance 5 instead of 10", replace(C0, A=5.0), ("other_b", "middle")),
+    ("velocity-only run made with an even velocity", replace(C0, flow_velocity="flat", dose_levels=(10.0,)), ("message", "levels", "dose", "equal", "other_b")),
+    ("light-only run made with the laminar profile", replace(C0, flow_light="laminar"), ("message", "equal", "removed", "other_b")),
+    ("(sensitivity) absorbance 15 instead of 20 for the higher one", replace(C0, A_far=15.0), ("removed",)),
+    ("(sensitivity) absorbance 5 instead of 10", replace(C0, A=5.0), ("other_b", "middle")),
     ("b = 0.5 instead of 0.9 in the second case", replace(C0, b_other=0.5), ("other_b",)),
     ("scan of b = 1 with one wall lit", replace(C0, v=0.0, scan_b=(1.0,), scan_A=(10.0, 20.0)), ("joint",)),
     ("equal causes sought at absorbance 10", replace(C0, A_equal=10.0), ("equal",)),
-    ("roots at a mixed conversion of 0.90", replace(C0, target=0.90), ("roots",)),
+    ("(sensitivity) roots and footnote dose at a mixed conversion of 0.90", replace(C0, target=0.90), ("roots", "table5")),
     ("even velocity instead of laminar", replace(C0, flow="flat"), ("fig7", "table5", "figures")),
     ("Table 5 at the printed dose 1.500", replace(C0, fit_dose=1.5), ("table5",)),
     ("Table 5 at dose 1.6", replace(C0, fit_dose=1.6), ("table5",)),
@@ -664,9 +700,11 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 #
 # The coupled march for any $b$ and $Da_{II}$ with the light as upwind transport, many cases in one Newton system, and a
 # light balance that closes to round-off. For $b=1/2$ eigenvalues or one quadrature do the same with less work, and even
-# light at other $b$ was computed with SciPy only. The split into causes, the identity for $b=1$ and the losses at the
-# paper's limit are the page's own; the model, the two causes and the rule $Da_{II}\le1$ are the paper's. That laminar flow
-# without mixing gives a residence-time spread is textbook knowledge.
+# light at other $b$ was computed with SciPy only. Table 5 and Figs. 5, 6 and 8 are compared with the SciPy routes, Fig. 7
+# with pymrm. The split into causes, the exact form of the result for $b=1$ (with an even velocity) and the losses at the
+# paper's limit are the page's own; the model, the two causes, the rule $Da_{II}\le1$ and the finding that slow diffusion
+# matters little when only the reactant absorbs (p. 1294) are the paper's. That laminar flow without mixing gives a
+# residence-time spread is textbook knowledge.
 
 # %% [markdown]
 # ## Reuse
@@ -679,17 +717,27 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **Isotropic light** (`collimation=2`) acts as twice the absorbance in this model. Tried in the same way.
 # - **An unstirred layer lit for a time $\tau$** without flow is the run with an even velocity (`flow="flat"`), with $\tau$ as the residence
 #   time. Tried in the same way.
-# - **To reduce the loss** at absorbance 10, lower the flux and lengthen the stay at the same dose. The table of R1 gives
-#   the gain of each step in $Da_{II}$.
+# - **To reduce the loss** at absorbance 10, lower the flux and lengthen the stay at the same dose (table of R1); the
+#   amount converted per lit area and time then falls almost in proportion to the flux. If the solubility allows it,
+#   halve the depth and double the inlet concentration and keep the flux (the geometry of the paper's second case,
+#   p. 1297, where the flux is doubled): absorbance and residence time stay the same and $Da_{II}$ falls to a quarter.
+#   The cell below computes both for the example at $Da_{II}=10$.
 # - **Related pages:** `J6.1` (light in a scattering slurry, no flow), `A2.3` (laminar flow with diffusion over the
-#   cross-section, no reaction), `H1.3` (a laminar march with a flux at the wall). A page on reading the photon flux from the
-#   conversion in a capillary treats light through one side of a round tube.
+#   cross-section, no reaction), `H1.3` (a laminar march with a flux at the wall), `J6.9` (photon flux by actinometry
+#   in a round microchannel, with a parallel beam along the chords of the circle).
 
 # %%
 for f in (1e-5, 1e-4):
     _r = M.channel_report(flux=f, **_lab)
     print(f"flux {f:g} einstein m-2 s-1: DaII {_r['daii']:.3g}, residence time {_r['residence_time']:.0f} s, conversion {100 * _r['conversion']:.2f} %, lost "
           f"{_r['both']:.2f} points (light only {_r['light_only']:.2f}, velocity only {_r['velocity_only']:.2f}, needs both {_r['needs_both']:.2f})")
+_hi, _lo = (M.channel_report(flux=f, **_lab) for f in (1e-4, 1e-5))
+_half = M.channel_report(flux=1e-4, **(_lab | dict(depth=0.5e-3, conc=20.0)))
+say("From $Da_{II}$ = <<a:.0f>> to <<b:.0f>> by the flux, the loss falls from <<c:.2f>> to <<d:.2f>> points, and the amount converted per lit area "
+    "and time to <<e:.3f>> of what it was. At half the depth and twice the inlet concentration, same flux: $Da_{II}$ = <<f:.1f>>, residence time "
+    "<<g:.0f>> s, loss <<h:.2f>> points.",
+    a=_hi["daii"], b=_lo["daii"], c=_hi["both"], d=_lo["both"], e=0.1 * _lo["conversion"] / _hi["conversion"],
+    f=_half["daii"], g=_half["residence_time"], h=_half["both"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -19,7 +19,7 @@ import scipy.sparse as sp
 from pymrm import (NumJac, checks, construct_convflux_upwind, construct_div, construct_grad,
                    newton)
 from scipy.integrate import quad, solve_ivp
-from scipy.optimize import minimize_scalar
+from scipy.optimize import brentq, minimize_scalar
 
 INF = np.inf
 GAMMA = 1 - 1 / np.sqrt(2)      # SDIRK2, L-stable
@@ -194,10 +194,17 @@ def conversion(n=40, **case):
 
 # codehealth: allow params -- each is one physical input of the model or one numerical setting
 def dose_ratio(A, b, daii, X=TARGET, n=40, **case):
-    """DaI for conversion ``X`` over the DaI of the depth-mixed channel, by Newton in DaI."""
+    """DaI for conversion ``X`` over the DaI of the depth-mixed channel, by Newton in DaI.
+
+    Newton starts from the eigenvalue dose where b = 1/2 (it converges to the same root from any start).
+    """
     A, b, daii = np.broadcast_arrays(*(np.atleast_1d(np.asarray(q, float)) for q in (A, b, daii)))
     s0 = mixed_doses(A, b, X)
     s = s0.copy()
+    v, flow, even = (np.broadcast_to(np.asarray(case.get(key, default)), A.shape)
+                     for key, default in (("v", 1.0), ("flow", "laminar"), ("even", False)))
+    for i in np.flatnonzero(b == 0.5):
+        s[i] = _eigen_dose(s0[i], X, A[i], daii[i], float(v[i]), str(flow[i]), bool(even[i]))
     for _ in range(14):
         ch = [Channel(A, b, s, daii, n=k, **case) for k in (n, 2 * n)]
         x = [c.march() for c in ch]
@@ -206,6 +213,19 @@ def dose_ratio(A, b, daii, X=TARGET, n=40, **case):
             return s / s0
         s = np.minimum(s - gap / ch[1].slope, 3 * s)
     raise RuntimeError("no dose found")
+
+
+# codehealth: allow params -- each is one physical input of the model or one numerical setting
+def _eigen_dose(s0, X, A, daii, v, flow, even):
+    """Dose for conversion ``X`` at b = 1/2 from ``linear_conversion``; ``s0`` when it finds no bracket."""
+    def gap(s):
+        return linear_conversion(s, A, daii, v, flow, even) - X
+    lo, hi = 0.5 * s0, 2 * s0
+    for _ in range(12):
+        if gap(hi) > 0:
+            return brentq(gap, lo, hi, xtol=1e-8) if gap(lo) < 0 else s0
+        lo, hi = hi, 2 * hi
+    return s0
 
 
 # --------------------------------------------------------------------- second routes (numpy, scipy)
@@ -334,11 +354,27 @@ class Spectral:
         return r["roots"][0]
 
 
+def _even_no_diffusion(s, A, b, flow):
+    """Even light without diffusion: each layer has C = exp(-K / u), with dK/ds = k(depth mean of C)."""
+    y, w = _gauss(400, clustered=True)
+    u = speed(y, flow)
+
+    def rate(_, K):
+        a = b * (w @ np.exp(-K[0] / u)) + (1 - b) * (1 - w @ np.exp(-K[0] / u))
+        return [-np.expm1(-A * a) / a]
+    sol = solve_ivp(rate, (0, s), [0.0], method="DOP853", rtol=1e-11, atol=1e-13)
+    if sol.status != 0:
+        raise RuntimeError(sol.message)
+    return 1 - w @ (u * np.exp(-sol.y[0, -1] / u))
+
+
 # codehealth: allow params -- each is one physical input of the model or one numerical setting
 @lru_cache(maxsize=None)
 def spectral_conversion(A, b, daii, X=TARGET, n=32, **case):
-    """Conversion by ``Spectral`` at the dose of the depth-mixed channel."""
+    """Conversion at the dose of the depth-mixed channel: ``Spectral``, or a quadrature for even light without diffusion."""
     s = mixed_dose(float(A), float(b), float(X))
+    if np.isinf(daii) and case.get("even", False):
+        return _even_no_diffusion(s, A, b, case.get("flow", "laminar"))
     return Spectral(A, b, daii, n=n, **case).solve(s).conversion(s)
 
 
@@ -409,7 +445,8 @@ def channel_report(X=TARGET, n=40, **lab):
     """Loss of conversion of a channel given in laboratory units, at the dose for ``X`` when mixed.
 
     Returns the groups, the residence time (s), the conversion and the losses in points: ``both``,
-    ``light_only``, ``velocity_only`` and ``needs_both``.
+    ``light_only``, ``velocity_only`` and ``needs_both``. ``needs_both`` can be negative (for example
+    with b = 1 and one wall lit): the loss with both causes is then smaller than the sum of the two.
     """
     g = numbers_from_lab(**lab)
     s = mixed_dose(float(g["A"]), float(g["b"]), float(X))
@@ -451,6 +488,7 @@ class Config:
     flow_identity: str = "flat"
     b_other: float = 0.9               # case where the velocity is the larger cause
     A_equal: float = 8.058795          # check row A_equal_b05
+    A_far: float = 20.0                # absorbance at which an even velocity removes less than half
     mean: str = "flux"                 # mean conversion for the dose at b = 1
     b_extra: float = 1.0
     daii_rule: float = 1.0             # the paper's rule, DaII <= 1
@@ -491,7 +529,7 @@ def study_message(c):
     dev = 100 * (TARGET - conversion(A=c.A, b=c.b, dose=s, daii=c.daii, v=c.v, flow=c.device)[0])
     return {"x_both_pct": 100 * TARGET - B, "loss_both": B, "loss_light": L, "loss_velocity": V,
             "joint_share": (B - L - V) / B, "removed_by_flat_flow": 1 - L / B,
-            "removed_by_even_light": 1 - V / B, "loss_reversed": dev,
+            "removed_by_even_light": 1 - V / B, "joint_points": B - L - V, "loss_reversed": dev,
             "device_margin": L - dev}
 
 
@@ -522,14 +560,17 @@ def study_other_b(c):
     out, rows = {}, []
     for tag, b, v in (("b025", 0.25, c.v), ("b09", c.b_other, c.v), ("b1", 1.0, c.v), ("one", 0.5, 0.0)):
         s = mixed_dose(c.A, b)
-        x = conversion(A=c.A, b=b, dose=s, daii=c.daii, v=v, flow=np.array(["flat", c.flow]), **c.numerics)
-        e = spectral_conversion(c.A, b, c.daii, v=v, even=True)
+        x = conversion(A=c.A, b=b, dose=s, daii=c.daii, v=v, flow=np.array([c.flow_light, c.flow]), **c.numerics)
+        e = spectral_conversion(c.A, b, c.daii, v=v, flow=c.flow_velocity, even=True)
         L, B, V = *(100 * (TARGET - x)), 100 * (TARGET - e)
         rows.append((tag, b, v, L, V, B, (B - L - V) / B))
         out |= {f"both_{tag}": B, f"velocity_{tag}": V, f"joint_{tag}": (B - L - V) / B}
         if tag != "b1":
             out[f"light_{tag}"] = L
     out["b09_velocity_minus_light"] = rows[1][4] - rows[1][3]
+    one, clear = rows[3], rows[2]
+    out["joint_points_one"] = one[5] - one[4] - one[3]
+    out["removed_even_light_b1"] = 1 - clear[4] / clear[5]
     return out | {"other_rows": rows}
 
 
@@ -544,6 +585,12 @@ def study_half(c):
     by_flat, by_even = 1 - flat / lam, 1 - even / lam
     return {"half_rows": list(zip(b, d, by_flat, by_even)), "removed_min": min(by_flat.min(), by_even.min()),
             "removed_over_half": int(np.sum(np.concatenate([by_flat, by_even]) > 0.5))}
+
+
+def study_removed(c):
+    """Share of the loss that an even velocity removes at a higher absorbance (b = 1/2, ``c.daii``)."""
+    L, _, B = split(c, c.daii, A=c.A_far)[0]
+    return {"removed_flat_far": 1 - L / B}
 
 
 def study_scan(c, daii):
@@ -585,7 +632,9 @@ def study_fig7(c, fig7):
     A, b, d = (fig7[k].to_numpy(float) for k in ("A", "beta", "DaII"))
     x = conversion(A=A, b=b, dose=mixed_doses(A, b), daii=d, flow=c.flow, **c.numerics)
     gap = x - fig7["X"].to_numpy(float)
-    return {"fig7_x": x, "fig7_gap_max": np.abs(gap).max(), "fig7_rms": np.sqrt(np.mean(gap**2))}
+    panel_a = (fig7["panel"] == "A").to_numpy()
+    return {"fig7_x": x, "fig7_gap_max": np.abs(gap).max(), "fig7_rms": np.sqrt(np.mean(gap**2)),
+            "fig7_a_points": int(panel_a.sum()), "fig7_a_not_above": int(np.sum(gap[panel_a] <= 0))}
 
 
 def table5_ea(s, c):
@@ -611,9 +660,10 @@ def study_table5(c, table5, fig6):
         s = minimize_scalar(worst, bounds=(scan[k - 1], scan[k + 1]), method="bounded",
                             options={"xatol": 1e-6}).x
     ea = table5_ea(s, c)
+    stated = mixed_dose(float(c.A), 0.5, float(c.target))        # the footnote's "conversion of 95%"
     f6 = fig6[(fig6.DaII > 0) & np.isfinite(fig6.DaII)]
     mid = np.array([centre(s, c.A, d, c.flow) for d in f6.DaII])
-    return {"t5_dose": s, "t5_ea": ea, "t5_worst": np.abs(ea - printed).max(),
+    return {"t5_dose": s, "t5_stated_dose": stated, "t5_stated_gap": worst(stated), "t5_ea": ea, "t5_worst": np.abs(ea - printed).max(),
             "t5_within": int(np.sum(np.abs(ea - printed) <= 1)),
             "fig6_mid": mid, "fig6_gap": np.abs(mid - f6.C_centre.to_numpy(float)).max()}
 
@@ -792,7 +842,7 @@ def other_rows(fv):
 
 def example_rows():
     """The paper's example (Eqs. 36, 39, 41, 42, 44, 45) from laboratory units."""
-    W, conc, D, b = 1e-3, 10.0, 1e-9, 0.5                 # Eq. 44 and p. 1296
+    W, conc, D, b = 1e-3, 10.0, 1e-9, 0.5                 # Eq. 44 (p. 1297) and p. 1296
     k = D / (b * W**2)                                    # Eq. 41, 1/s
     chi, chi1 = mixed_dose(10.0, b) / b, mixed_dose(10.0, 1.0)
     eta10, eta5 = (b * TARGET / mixed_dose(A, b) for A in (10.0, 5.0))
@@ -851,7 +901,7 @@ def run(c, only, data):
              "other_b": study_other_b, "half": study_half, "equal": study_equal,
              "identity": study_identity, "extra": study_extra_light, "ten": study_ten_percent,
              "rule": study_rule, "ladder": study_ladder, "joint": study_joint, "roots": study_roots,
-             "middle": study_middle, "routes": study_routes,
+             "middle": study_middle, "routes": study_routes, "removed": study_removed,
              "check": lambda q: check_worst(fv_rows(**q.numerics), data["checks"]),
              "figures": lambda q: study_figures(q, data["fig5"], data["fig8a"], data["fig8b"]),
              "fig7": lambda q: study_fig7(q, data["fig7"]),
