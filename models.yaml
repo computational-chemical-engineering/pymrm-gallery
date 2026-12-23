@@ -5746,8 +5746,8 @@ models:
 
       The pymrm content is the one transport problem in the paper: the authors say
       the gas expands as the pressure changes through the bed, and do not compute it. The
-      excess velocity u_f - u_mf varies by 25.8 % (200 F) or 20.5 % (70 F) across a deep
-      bed near the threshold, and there is a band of superficial velocities exactly
+      excess velocity u_f - u_mf varies by 25.8 % (200 F) or 20.5 % (70 F) across the
+      deep bed of bead 3's lowest run (1.66 and 1.96 u_mf), and there is a band of superficial velocities exactly
       as wide as the bed's pressure ratio in which the top bubbles and the bottom
       does not. The model has no dP_ke, so it does not give the curvature of Figure 3.
     related: [E2.1, E1.2, E1.4, E1.3, E1.5]

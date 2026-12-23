@@ -30,7 +30,7 @@ datasets:
 # the point of intersection") and Figure 3 separates the two sets in its own
 # legend: three curves "AUTHORS' DATA" at D_p = 0.0148, 0.00861, 0.00418
 # in., four curves "DATA OF LEWIS, GILLILAND AND BAUER" at 0.0224, 0.0178,
-# 0.0112, 0.00881 in. So this page is about EQUATION (3), with numbers this paper
+# 0.0112, 0.0061 in. So this page is about EQUATION (3), with numbers this paper
 # printed; it does not measure u_e for this apparatus. The notebook says the same
 # thing in its title cell, in Results section 4 and in the Reuse section, and
 # README.md says it too.
@@ -57,8 +57,8 @@ adds: >
   The variation of the gas velocity that the authors name and do not compute. They
   write that the gas must expand as the pressure changes through the bed and that
   this, with the rotation of particles due to the wall, "would cause the data in
-  Figure 3 to show a slight curvature near the abscissa". In a deep bed near the
-  threshold the excess velocity u_f - u_mf varies by 25.8 % between distributor and
+  Figure 3 to show a slight curvature near the abscissa". In the deep bed of
+  bead 3's lowest run (1.66 u_mf at 200 F, 1.96 u_mf at 70 F) the excess velocity u_f - u_mf varies by 25.8 % between distributor and
   surface at the paper's stated 200 F and by 20.5 % at 70 F; u_f itself changes by 64 %
   or 76 % of the difference u_e - u_mf at the mean ratio. Equation (1) with u_f read at
   the bed surface over-predicts the expansion by 4.2 % at the reference run; read at
@@ -116,8 +116,8 @@ caveats: >
 
   The authors' own beads do not reach low enough velocities to test the ratio, as the
   paper says. The scan has no text layer and the dP_ke/dP_mf column of Table 2 is set
-  tighter than the rest; seventeen of its 41 cells are empty in the CSV rather than
-  guessed. Fitting equation (11) to the three or four legible cells per bead gives
+  tighter than the rest; seventeen of its 41 cells are empty in the CSV: eleven have no
+  printed value and six are blotted. Fitting equation (11) to the three or four legible cells per bead gives
   u_mf/u_e = 2.05, 0.93, 0.47 for beads 2, 3 and 4, too few points to use: with bead
   2's lowest run taken from Table 3 its 2.05 becomes 1.16. The authors' own lines, on
   which Table 3's dP_ke/L lies, give 1.02, 0.99, 1.01 at 200 F and appear to be drawn

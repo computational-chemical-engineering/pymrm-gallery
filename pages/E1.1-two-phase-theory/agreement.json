@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -107,6 +107,11 @@
       "value": 1.3888007141466672,
       "rtol": 0.05
     },
+    "local_exponent_beads4to3": {
+      "kind": "value",
+      "value": 1.420014343650951,
+      "rtol": 0.05
+    },
     "local_exponent_beads3to2": {
       "kind": "value",
       "value": 2.0630415474647186,
@@ -130,6 +135,16 @@
     "postulate_excess_at_2umf": {
       "kind": "value",
       "value": 0.30645161290322576,
+      "rtol": 0.05
+    },
+    "excess_at_2umf_lowest_ue": {
+      "kind": "value",
+      "value": 0.17567567567567566,
+      "rtol": 0.05
+    },
+    "excess_at_2umf_highest_ue": {
+      "kind": "value",
+      "value": 0.8157894736842113,
       "rtol": 0.05
     },
     "ue_excess_min": {
@@ -430,6 +445,15 @@
     "local_exponent_beads3to2": [
       "2.1"
     ],
+    "local_exponent_beads4to3": [
+      "1.4"
+    ],
+    "excess_at_2umf_lowest_ue": [
+      "18 %"
+    ],
+    "excess_at_2umf_highest_ue": [
+      "82 %"
+    ],
     "local_exponent_beads2to1": [
       "0.8"
     ],
@@ -573,7 +597,16 @@
     "local_exponent_beads2to1": [
       "Re_mf of bead 2 read 28.8 for 2.88 (decimal slip)"
     ],
+    "local_exponent_beads4to3": [
+      "Re_mf of bead 3 read 5.5 for 0.55 (decimal slip)"
+    ],
     "postulate_excess_at_2umf": [
+      "u_mf/u_e forced to 1.0 (equation (3) as printed)"
+    ],
+    "excess_at_2umf_lowest_ue": [
+      "u_mf/u_e forced to 1.0 (equation (3) as printed)"
+    ],
+    "excess_at_2umf_highest_ue": [
       "u_mf/u_e forced to 1.0 (equation (3) as printed)"
     ],
     "ue_excess_min": [

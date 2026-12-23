@@ -1,9 +1,9 @@
 # E1.1: Two-phase theory of fluidisation
 
-**Toomey and Johnstone's equation (3), $(u_f-u_{mf})A = V_g$, gives the bubbles 31 % <!-- claim: postulate_excess_at_2umf -->
-more gas at twice the minimum fluidisation velocity than the mean of the paper's own
-four estimates of where bubbling starts allows, if the dense phase keeps a constant
-flow.** Here $u_f$ is the superficial gas velocity, $u_{mf}$ its value at minimum
+**If the dense phase keeps a constant flow, Toomey and Johnstone's equation (3),
+$(u_f-u_{mf})A = V_g$, gives the bubbles 31 % <!-- claim: postulate_excess_at_2umf -->
+too much gas at twice the minimum fluidisation velocity, by the mean of the paper's own
+four estimates of where bubbling starts.** Here $u_f$ is the superficial gas velocity, $u_{mf}$ its value at minimum
 fluidisation, $A$ the bed area and $V_g$ the gas flow in the bubbles. Their two-phase
 theory of 1952 says that a bed stays one phase up to a critical velocity $u_e$ and that
 all gas beyond it passes as bubbles; equation (3) puts $u_{mf}$ in the place of $u_e$,
@@ -52,7 +52,7 @@ sizes tabulated in this paper. The authors say so in the sentence before them:
 and their Figure 3 separates the two sets in its own legend, three
 curves, *"AUTHORS' DATA"*, at `D_p` = 0.0148, 0.00861, 0.00418 in., and four
 curves, *"DATA OF LEWIS, GILLILAND AND BAUER"*, at 0.0224, 0.0178, 0.0112,
-0.00881 in. Four of their curves, four printed ratios.
+0.0061 in. Four of their curves, four printed ratios.
 
 So this page is about **equation (3)**, with numbers this paper printed. It is
 **not** a measurement of `u_e` for this apparatus, and the notebook says so in its
@@ -111,9 +111,10 @@ for Lewis, Gilliland and Bauer's particles, as the section above explains:
 - For bead 3 at its lowest run `Y` would be 0.646 (200 °F) or 0.756 (70 °F), if Lewis,
   Gilliland and Bauer's mean ratio is assumed for that bead; the authors' own line for
   bead 3 gives 0.99 for that ratio.
-- The straight lines are consistent with a dense-phase flow that does not depend on
-  `u_f`, as the paper says; they would be equally straight if the dense phase took a
-  fixed share of the extra gas. The paper reports no measured bubble flow.
+- The paper takes the good fit of the straight lines of Figure 3 as support for a
+  dense-phase flow that does not depend on `u_f` (p. 225). The lines are consistent with
+  that, but they would be equally straight if the dense phase took a fixed share of the
+  extra gas. The paper reports no measured bubble flow.
 
 ## The other results
 
@@ -228,8 +229,8 @@ bead sizes.
 The transferable method is the **arithmetic pin**: four digits of Table 2 were
 decided not by looking harder at the pixels but by the constraint the table
 imposes on itself. Where no such constraint exists, the whole `ΔP_ke/ΔP_mf`
-column, cells are **empty**, not guessed. Seventeen of forty-one are empty, and
-that is why this page takes the four intercept ratios the authors print instead
+column, cells are **empty**, not guessed. Seventeen of forty-one are empty: eleven
+have no printed value and six are blotted. That is why this page takes the four intercept ratios the authors print instead
 of refitting equation (11).
 
 ## Corrections
@@ -279,11 +280,20 @@ of refitting equation (11).
 - 2026-12-23: said that the pymrm solve computes the curvature of Figure 3 and that it is
   entirely a compressibility effect. The model has no `ΔP_ke`, and the paper names two
   causes, wall rotation of particles and gas expansion.
-- 2026-12-23: said that a conversion computed from the two-phase split at low excess
-  velocity is optimistic. Too much gas in the bubbles makes the computed conversion too low.
-- 2026-12-23: gave the nonlinearity of `δ` in `u` as the reason why equation (1) with a
-  single `u_f` over-predicts the expansion. Equation (1) is linear in `u`; the 4.2 % comes
-  from reading `u_f` at the bed surface.
+- 2026-12-23: called a conversion computed from the two-phase split at low excess velocity
+  "optimistic about bypass". The split sends too much gas through the bubbles, so the
+  computed conversion is too low.
+- 2026-12-23: said that the error of equation (1) with a single `u_f` grows with velocity
+  because `δ` is nonlinear in `u`. Equation (1) is linear in `u`. The 4.2 % comes from
+  reading `u_f` at the bed surface; it grows because the change of `u_f` across the bed is
+  proportional to `u_f` and `L_f/L_mf = 1/(1-δ)` amplifies it.
+- 2026-12-23: said that everything in `CompressibleBed` carries over to another expansion
+  law. `Lf_analytic` and `mean_excess_velocity` hold for equation (1) only.
+- 2026-12-23: gave the smallest of Lewis, Gilliland and Bauer's sizes as 0.00881 in. Figure 3
+  prints four decimals, 0.0061 in., and Figure 4 plots that size at a square root of 0.078.
+- 2026-12-23: said that the excess velocity varies by a quarter at the velocities where the
+  intercept is taken. That holds for the run computed, at 1.66 `u_mf`; the intercepts lie
+  lower, where the variation is larger.
 - 2026-12-23: said that the paper never says which of its statements on the power of `D_p`
   gives way. It asks for further verification of the constant Reynolds number over a range
   of particle sizes (p. 225), and the contradiction needs the reading that the

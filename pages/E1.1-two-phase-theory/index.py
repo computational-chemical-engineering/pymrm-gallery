@@ -26,10 +26,10 @@
 #
 # **Catalog ID:** `E1.1` · **Structures:** `S7` · **Tier:** T0
 #
-# **Toomey and Johnstone's equation (3), $(u_f-u_{mf})A = V_g$, gives the bubbles 31 %
-# more gas at twice the minimum fluidisation velocity than the mean of the paper's own
-# four estimates of where bubbling starts allows, if the dense phase keeps a constant
-# flow.** Here $u_f$ is the superficial gas velocity, $u_{mf}$ its value at minimum
+# **If the dense phase keeps a constant flow, Toomey and Johnstone's equation (3),
+# $(u_f-u_{mf})A = V_g$, gives the bubbles 31 % too much gas at twice the minimum
+# fluidisation velocity, by the mean of the paper's own four estimates of where bubbling
+# starts.** Here $u_f$ is the superficial gas velocity, $u_{mf}$ its value at minimum
 # fluidisation, $A$ the bed area and $V_g$ the gas flow in the bubbles. Their two-phase
 # theory of 1952 says that a bed stays one phase up to a critical velocity $u_e$ and that
 # all gas beyond it passes as bubbles; equation (3) puts $u_{mf}$ in the place of $u_e$,
@@ -63,19 +63,20 @@
 # Figure 3 labels seven curves and separates them in its own legend, three
 # *"AUTHORS' DATA"*, at $D_p = 0.0148''$, $0.00861''$ and $0.00418''$, and four
 # *"DATA OF LEWIS, GILLILAND AND BAUER"*, at $0.0224''$, $0.0178''$, $0.0112''$ and
-# $0.00881''$. Four of their curves, four printed ratios. So this page is a statement
+# $0.0061''$. Four of their curves, four printed ratios. So this page is a statement
 # about **equation (3)**, not about this apparatus. Section 4 shows what the authors'
 # own beads give, and why they do not test the ratio.
 #
-# **What the straight lines show.** The straight lines of Figure 3 are consistent with
-# a dense-phase flow that does not depend on $u_f$, as the paper says; they would be
-# equally straight if the dense phase took a fixed share of the extra gas (section 4).
+# **What the straight lines show.** The paper takes the good fit of the straight lines of
+# Figure 3 as support for a dense-phase flow that does not depend on $u_f$ (p. 225). The
+# lines are consistent with that, but they would be equally straight if the dense phase
+# took a fixed share of the extra gas (section 4).
 #
 # The authors also name an effect that they do not compute: their beds drop a tenth of
 # an atmosphere, so **$u_f$ itself is not a single number**. The excess velocity in
-# equation (3) varies by about a quarter across the bed at the velocities where the
-# intercept is taken (a fifth if the air is at room temperature rather than the
-# 200 °F the paper states; both figures are computed). That part is a pymrm solve.
+# equation (3) varies by about a quarter across the bed in the run computed here, at
+# $1.66u_{mf}$ (a fifth, at $1.96u_{mf}$, if the air is at room temperature rather than
+# the 200 °F the paper states), and by more at lower velocities. That part is a pymrm solve.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -301,8 +302,8 @@ print(f"mu_air( 70 F) = {mu_air(T_ROOM):.4e} Pa s   rho_air( 70 F) = {rho_air(T_
 #
 # **Legibility is the binding constraint on Table 2's last column.** The ratio
 # $\Delta P_{ke}/\Delta P_{mf}$ is set in a small typewriter face on microfilm and
-# several cells are over-struck. Those cells are **empty** in the CSV rather than
-# guessed, the playbook's rule, and the honest one, because no arithmetic
+# several cells are over-struck. Seventeen of its forty-one cells are **empty** in the CSV:
+# eleven have no printed value and six are blotted. The blotted ones are not guessed, the playbook's rule, and the honest one, because no arithmetic
 # constraint in the paper pins an individual cell of that column. The columns that
 # *are* pinned are $\Delta P_{mf}$ and $L_{mf}$: their ratio must be the same for
 # every run on one bead size, and that identity decides four otherwise ambiguous
@@ -822,9 +823,9 @@ print(f"gap = {UMF_EXP_GAP:.4f} +/- {UMF_EXP_SE:.4f}  ({UMF_EXP_GAP / UMF_EXP_SE
 print(f"worst point off the power law: factor {UMF_RESID_FACTOR:.3f}")
 print(f"\nfor reference, the textbook limits: viscous u_mf ~ D_p^2, inertial u_mf ~ D_p^1")
 
-# The intercepts are Lewis, Gilliland and Bauer's, 0.00881 to 0.0224 in. Is the
+# The intercepts are Lewis, Gilliland and Bauer's, 0.0061 to 0.0224 in. Is the
 # contradiction better or worse over THAT size range? Local (two-point) exponents:
-lgb_lo, lgb_hi = 0.00881 * IN * 1e6, 0.0224 * IN * 1e6
+lgb_lo, lgb_hi = 0.0061 * IN * 1e6, 0.0224 * IN * 1e6
 print(f"\nlocal exponent between neighbouring beads (LGB's sizes span "
       f"{lgb_lo:.0f}-{lgb_hi:.0f} um):")
 LOCAL = []
@@ -843,6 +844,7 @@ claims.value("umf_exponent_gap", UMF_EXP_GAP)
 claims.value("umf_exponent_gap_in_se", UMF_EXP_GAP / UMF_EXP_SE)
 claims.value("umf_exponent_two_point", UMF_EXP_2PT)
 claims.value("umf_power_law_worst_factor", UMF_RESID_FACTOR)
+claims.value("local_exponent_beads4to3", LOCAL[1])
 claims.value("local_exponent_beads3to2", LOCAL[2])
 claims.value("local_exponent_beads2to1", LOCAL[3])
 claims.value("dp_range_ratio", dp_um[-1] / dp_um[0])
@@ -863,6 +865,9 @@ _lab = f"Re_mf of bead 2 read {_rb[3]:.1f} for {re_mf[3]} (decimal slip)"
 brk(_lab, "umf_power_law_worst_factor", float(np.exp(np.abs(_y - (_s * _x + _c)).max())))
 brk(_lab, "local_exponent_beads3to2", float(np.diff(_y)[2] / np.diff(_x)[2] - 1))
 brk(_lab, "local_exponent_beads2to1", float(np.diff(_y)[3] / np.diff(_x)[3] - 1))
+_rb = re_mf.copy(); _rb[2] *= 10
+brk(f"Re_mf of bead 3 read {_rb[2]:.1f} for {re_mf[2]} (decimal slip)", "local_exponent_beads4to3",
+    float(np.diff(np.log(_rb))[1] / np.diff(_x)[1] - 1))
 
 # %% [markdown]
 # $u_{mf} \propto D_p^{1.51}$ is exactly where a real bed with $Re_{mf}$ crossing
@@ -874,11 +879,10 @@ brk(_lab, "local_exponent_beads2to1", float(np.diff(_y)[3] / np.diff(_x)[3] - 1)
 # exponent gap is one full unit.
 #
 # **Does it get better over the size range the intercepts actually come from?** No,
-# and it is worth checking rather than assuming, because Lewis, Gilliland and
-# Bauer's four sizes (0.00881 to 0.0224 in., i.e. 224–569 µm) sit at the coarse end
-# of these beads. The local two-point exponents printed above for the two bead
-# pairs overlapping that span are 2.1 and 0.8, neither is 0.5, and the
-# pair sitting furthest inside the span is the one *furthest* from it. What the
+# and it is worth checking rather than assuming. Lewis, Gilliland and Bauer's four
+# sizes (0.0061 to 0.0224 in., i.e. 155–569 µm) lie inside the range of these beads.
+# The local two-point exponents printed above for the three bead pairs that overlap
+# that span are 1.4, 2.1 and 0.8, and none is 0.5. What the
 # local exponents do show is that a single power law is a poor description here,
 # which is the caveat below rather than a sharpening of the claim.
 #
@@ -906,7 +910,7 @@ brk(_lab, "local_exponent_beads2to1", float(np.diff(_y)[3] / np.diff(_x)[3] - 1)
 # intercepts *they* read, but off **Lewis, Gilliland and Bauer's** four particle
 # sizes, the only ones that reach low enough velocities for the extrapolation
 # (p. 224, quoted above; Figure 3's legend and its four open-marker curves at
-# $D_p = 0.0224''$, $0.0178''$, $0.0112''$, $0.00881''$ against the three
+# $D_p = 0.0224''$, $0.0178''$, $0.0112''$, $0.0061''$ against the three
 # authors' curves). Everything in this section is therefore a statement about
 # **equation (3)**, backed by numbers this paper printed. It is not a measurement of
 # $u_e$ for the Scotchlite beads of Tables 1-3.
@@ -914,8 +918,8 @@ brk(_lab, "local_exponent_beads2to1", float(np.diff(_y)[3] / np.diff(_x)[3] - 1)
 # **What the intercept is.** It is the velocity at which $\Delta P_{ke}$ starts, and
 # the paper takes that as the start of the bubbles. In the printed Discussion (p. 226)
 # Max Leva suggests that $\Delta P_{ke}$ *"might be primarily due to the friction of the
-# solids on the wall"*; Toomey disagrees. If Leva is right, the intercept is not the
-# onset of bubbles.
+# solids on the wall"*; Toomey disagrees. If Leva is right, the intercept need not
+# be the onset of bubbles.
 #
 # **What the straight lines do not decide.** The derivation of equation (11) uses
 # $V_g = V - V_e$: all gas beyond $V_e$ is bubble gas. If the dense phase takes a fixed
@@ -972,11 +976,15 @@ print(f"\nat the mean ratio u_mf lies {SHORTFALL_ADD:.2%} below u_e, and u_e lie
       f"{SHORTFALL_MUL:.2%} above u_mf")
 claims.value("Y_at_2umf", Y2)
 claims.value("postulate_excess_at_2umf", 1 / Y2 - 1)
+claims.value("excess_at_2umf_lowest_ue", 1 / Y(2.0, R_MAX) - 1)
+claims.value("excess_at_2umf_highest_ue", 1 / Y(2.0, R_MIN) - 1)
 claims.value("ue_excess_min", 1 / R_MAX - 1)
 claims.value("ue_excess_max", 1 / R_MIN - 1)
 claims.value("printed_ratio_spread", R_MAX / R_MIN)
 _r1 = "u_mf/u_e forced to 1.0 (equation (3) as printed)"
 brk(_r1, "postulate_excess_at_2umf", 1 / Y(2.0, 1.0) - 1)
+brk(_r1, "excess_at_2umf_lowest_ue", 1 / Y(2.0, 1.0) - 1)
+brk(_r1, "excess_at_2umf_highest_ue", 1 / Y(2.0, 1.0) - 1)
 _ones = np.ones_like(r_vals)
 brk(_r1, "ue_excess_min", 1 / _ones.max() - 1)
 brk(_r1, "ue_excess_max", 1 / _ones.min() - 1)
@@ -1397,9 +1405,9 @@ brk(f"Table 3 dPke/L of bead {int(_bw[0])} at G = {_bw[1]:.0f} raised 30 %",
 #
 # Now the pymrm solve. The reference case is bead size 3 at its lowest bubbling
 # run, $\Delta P_{mf} = 40.7$ in. H₂O, $L_{mf} = 24.6$ in., $G = 66.0$
-# lb/(hr)(ft²), because that is a *deep* bed near the bubbling threshold, which is
-# where the Figure-3 intercept is read and where equation (1) is still inside its
-# range. The bed is given $u_e = u_{mf}/0.81$, the mean printed ratio; for this bead that
+# lb/(hr)(ft²), because that is a *deep* bed at the lowest of these velocities
+# that clears the mean threshold at both air temperatures, and equation (1) is still
+# inside its range there. The bed is given $u_e = u_{mf}/0.81$, the mean printed ratio; for this bead that
 # is an assumption (section 4).
 
 # %%
@@ -1982,6 +1990,8 @@ PROSE = [("15 %", "ue_excess_min"), ("45 %", "ue_excess_max"),
          ("0.79 %", "table3_worst_dev_beads34"), ("0.0160", "table3_bead2_dp_implied_in"),
          ("0.71 %", "table1_unit_consistency"), ("1.51", "umf_exponent"),
          ("1.39", "umf_power_law_worst_factor"), ("2.1", "local_exponent_beads3to2"),
+         ("1.4", "local_exponent_beads4to3"), ("18 %", "excess_at_2umf_lowest_ue"),
+         ("82 %", "excess_at_2umf_highest_ue"),
          ("0.8", "local_exponent_beads2to1"), ("15", "dp_range_ratio"),
          ("1.26", "printed_ratio_spread"), ("0.47", "fig5_n_interval_lo"),
          ("0.77", "fig5_n_interval_hi"), ("3 %", "fig5_half_cost"),
@@ -2014,9 +2024,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # **The variation of the gas velocity that the authors name and do not compute.** They
 # write that the gas must expand through the bed and that this, with the rotation of
-# particles due to the wall, would curve Figure 3 near the abscissa. In a deep bed near
-# the threshold the excess velocity $u_f - u_{mf}$ varies by about a quarter between
-# distributor and surface at the paper's stated 200 °F and by about a fifth at 70 °F. And
+# particles due to the wall, would curve Figure 3 near the abscissa. In the deep
+# bed of bead 3's lowest run ($1.66u_{mf}$ at 200 °F, $1.96u_{mf}$ at 70 °F) the excess
+# velocity $u_f - u_{mf}$ varies by about a quarter between distributor and surface at the
+# paper's stated 200 °F and by about a fifth at 70 °F. And
 # there is a band of superficial velocities, exactly as wide as the bed's pressure ratio,
 # in which the top of the bed bubbles and the bottom does not. The model has no
 # $\Delta P_{ke}$, so the curvature of Figure 3 itself is not computed.
@@ -2047,7 +2058,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **If you are about to use $\delta = (u_0-u_{mf})/u_b$**, which is what many
 # bubbling-bed models start from, the number to carry from this page is $Y$. At
 # $u_0 = 2u_{mf}$ equation (3) assigns 31 % more gas to the bubbles than the mean
-# printed ratio allows, if the dense phase keeps the constant flow $u_e$. On the same
+# printed ratio allows (18 % to 82 % for the single ratios), if the dense phase keeps the constant flow $u_e$. On the same
 # assumption the error is under 3 % at $10u_{mf}$, but nothing on this page tests that
 # assumption, so do not take equation (3) as accurate at high velocity on this evidence.
 # Two things follow:
