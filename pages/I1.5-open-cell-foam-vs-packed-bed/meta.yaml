@@ -1,0 +1,64 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.5
+slug: open-cell-foam-vs-packed-bed
+title: "Open-cell foam against a bed of spheres at the same pressure drop"
+section: I
+status: planned
+tier: T2
+priority: P2
+structures: [S3]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Giani, L.", "Groppi, G.", "Tronconi, E."]
+  year: 2005
+  title: "Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts"
+  container: "Industrial & Engineering Chemistry Research 44(14) 4993-5002"
+  doi: "10.1021/ie0490886"
+  note: >
+    Read from the page images (journal page = PDF page + 4992): Eqs. 2 to 8 and Table 1 (p. 4996), Eqs. 9 and 10 (p. 4997),
+    Figs. 9 and 10 (p. 4998), Eqs. 14 to 19 (p. 4999), Table 2 and Fig. 14 (p. 5000). The packed-bed lines of Froment, De Wilde
+    and Bischoff (2011), p. 158, and of Bird, Stewart and Lightfoot (2002), p. 441, were read on the page images too; Wakao and
+    Funazkri's line, dispersion coefficient and points come from page A3.4. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Perry, R. H.", "Green, D. W."]
+    year: 1999
+    container: "Perry's Chemical Engineering Handbook, 7th edition, as cited by Giani et al. (ref. 33)"
+    note: "Not read; the origin of the packed-bed constants 0.91 and 0.61 in Table 2."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 20
+datasets:
+  - giani-2005-table1.csv
+  - giani-2005-fig7-plateaus.csv
+  - giani-2005-fig8-km.csv
+  - giani-2005-fig9-sh-re.csv
+  - giani-2005-fig10-lines.csv
+  - giani-2005-fig14-index.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; the volume ratios of the table come from a route with dimensions and solve_bvp, the other rows guard the transcription"
+  - "pymrm finite volumes against Danckwerts' closed form at 15 pairs of transfer units and Peclet number, with observed orders of both kinds"
+  - "the volume ratio of the dispersed bed by pymrm and by the closed form"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Modest: the correlations and the plug-flow comparison need only a calculator. pymrm solves the axially dispersed bed
+  (construct_grad, construct_div, construct_convflux_upwind, compute_boundary_values) and checks.find_roots finds velocity and depth.
+
+agreement: >
+  The authors' conclusion that the foam is the better support holds with every packed-bed line tested. The size of the advantage does not carry over:
+  three standard correlations give about half the bed-to-foam volume ratio of the paper's Table 2. The values are printed on the page and checked by CI.
+
+caveats: >
+  Plug flow for the paper's Table 2 and for two of the standard correlations is CHOSEN, because their reduction model is not stated on the pages
+  read. The measured points include the dispersion correction of Wakao and Funazkri, and their extraction on page A3.4 is provisional.
+  The comparison holds for the void fractions 0.95 and 0.40; at foam Re 10 the Wakao-Funazkri row is sensitive to the first.
+  That Table 2's lines belong to a Reynolds number on the area per volume is likely, not established.

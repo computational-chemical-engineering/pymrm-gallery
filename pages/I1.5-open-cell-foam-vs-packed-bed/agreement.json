@@ -1,0 +1,1424 @@
+{
+  "page": "I1.5",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c5_gap": {
+      "kind": "bound",
+      "value": 4.754564998238342e-07,
+      "max": 3e-05,
+      "basis": "chosen",
+      "note": "1 - eta, Richardson(400, 800) against the closed form, 15 cases"
+    },
+    "c5_V_gap": {
+      "kind": "bound",
+      "value": 1.3333251931757495e-05,
+      "max": 3e-05,
+      "basis": "chosen",
+      "note": "volume ratio, pymrm against closed form, 5 beds"
+    },
+    "c6_order_min": {
+      "kind": "bound",
+      "value": 0.9978426295578476,
+      "min": 0.95,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind, against the closed form"
+    },
+    "c6_order_max": {
+      "kind": "bound",
+      "value": 1.0132195798151222,
+      "min": 0.95,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind, against the closed form"
+    },
+    "c6_self_min": {
+      "kind": "value",
+      "value": 0.9967707691982843,
+      "rtol": 0.001
+    },
+    "c6_self_max": {
+      "kind": "value",
+      "value": 1.0196902354223736,
+      "rtol": 0.001
+    },
+    "c13_cold": {
+      "kind": "bound",
+      "value": 161.8410755927469,
+      "max": 200.0,
+      "basis": "chosen",
+      "note": "the text's upper Re; foam B, 10000 cm3/min STP, 0 C"
+    },
+    "c13_fig9": {
+      "kind": "bound",
+      "value": 75.67,
+      "max": 100.0,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 9, largest Re"
+    },
+    "c13_300C": {
+      "kind": "value",
+      "value": 94.89348985940643,
+      "rtol": 1e-06
+    },
+    "c14_cells": {
+      "kind": "exact",
+      "value": 10,
+      "note": "of 10 printed cells, foams A to E"
+    },
+    "c14_F_dS": {
+      "kind": "bound",
+      "value": 0.7956276321370073,
+      "min": 0.7835131558071359,
+      "max": 0.8077866484432892,
+      "basis": "chosen",
+      "note": "mm; rounding window of a, b and eps"
+    },
+    "c15_spread": {
+      "kind": "bound",
+      "value": 1.0135137664356209,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 14 over Table 2, max/min; transcription or data check"
+    },
+    "c15_lo": {
+      "kind": "value",
+      "value": 0.8970624143919191,
+      "rtol": 0.001
+    },
+    "c15_hi": {
+      "kind": "value",
+      "value": 0.9091851063381857,
+      "rtol": 0.001
+    },
+    "c16_min": {
+      "kind": "bound",
+      "value": 4.444198758031005,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "foam index over bed index, four lines, two bases"
+    },
+    "n1_share_min": {
+      "kind": "bound",
+      "value": 0.39828258658449567,
+      "min": 0.35,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "standard over Table 2 volume ratio, 5 Re, 3 lines"
+    },
+    "n1_share_max": {
+      "kind": "bound",
+      "value": 0.6683289665020261,
+      "min": 0.35,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "n2_V_min": {
+      "kind": "bound",
+      "value": 3.022462781778365,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "smallest standard volume ratio"
+    },
+    "n3_mean": {
+      "kind": "bound",
+      "value": 2.034821749149386,
+      "min": 1.7,
+      "basis": "chosen",
+      "note": "DIGITISED points over Table 2, geometric mean"
+    },
+    "n4_N_ratio": {
+      "kind": "bound",
+      "value": 1.6044437683151902,
+      "min": 1.4,
+      "max": 1.8,
+      "basis": "chosen",
+      "note": "transfer units over plug flow, foam Re 10"
+    },
+    "n5_min": {
+      "kind": "bound",
+      "value": 1.274916474086215,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 10 line over Fig. 8 points"
+    },
+    "back_above_min": {
+      "kind": "exact",
+      "value": 58
+    },
+    "back_above_max": {
+      "kind": "exact",
+      "value": 60
+    },
+    "back_all_min": {
+      "kind": "exact",
+      "value": 68
+    },
+    "back_all_max": {
+      "kind": "exact",
+      "value": 76
+    },
+    "above_T2area": {
+      "kind": "exact",
+      "value": 49
+    },
+    "V_T2_10": {
+      "kind": "value",
+      "value": 8.858248326173689,
+      "rtol": 0.001
+    },
+    "V_T2_20": {
+      "kind": "value",
+      "value": 7.963691747414375,
+      "rtol": 0.001
+    },
+    "V_T2_30": {
+      "kind": "value",
+      "value": 7.400936261683316,
+      "rtol": 0.001
+    },
+    "V_T2_50": {
+      "kind": "value",
+      "value": 6.7403145265083095,
+      "rtol": 0.001
+    },
+    "V_T2_76": {
+      "kind": "value",
+      "value": 6.234686608649695,
+      "rtol": 0.001
+    },
+    "V_FB_10": {
+      "kind": "value",
+      "value": 4.198847786615475,
+      "rtol": 0.001
+    },
+    "V_FB_20": {
+      "kind": "value",
+      "value": 4.089143087628883,
+      "rtol": 0.001
+    },
+    "V_FB_30": {
+      "kind": "value",
+      "value": 4.016681605391539,
+      "rtol": 0.001
+    },
+    "V_FB_50": {
+      "kind": "value",
+      "value": 3.691365729027977,
+      "rtol": 0.001
+    },
+    "V_FB_76": {
+      "kind": "value",
+      "value": 3.4236327449800683,
+      "rtol": 0.001
+    },
+    "V_BSL_10": {
+      "kind": "value",
+      "value": 3.528086055956236,
+      "rtol": 0.001
+    },
+    "V_BSL_20": {
+      "kind": "value",
+      "value": 3.4014998133278245,
+      "rtol": 0.001
+    },
+    "V_BSL_30": {
+      "kind": "value",
+      "value": 3.304316514551346,
+      "rtol": 0.001
+    },
+    "V_BSL_50": {
+      "kind": "value",
+      "value": 3.1584379377461174,
+      "rtol": 0.001
+    },
+    "V_BSL_76": {
+      "kind": "value",
+      "value": 3.022462781778365,
+      "rtol": 0.001
+    },
+    "V_WF_disp_10": {
+      "kind": "value",
+      "value": 5.920223948849964,
+      "rtol": 0.001
+    },
+    "V_WF_disp_20": {
+      "kind": "value",
+      "value": 4.634848575032838,
+      "rtol": 0.001
+    },
+    "V_WF_disp_30": {
+      "kind": "value",
+      "value": 4.113165557098746,
+      "rtol": 0.001
+    },
+    "V_WF_disp_50": {
+      "kind": "value",
+      "value": 3.5850402967278043,
+      "rtol": 0.001
+    },
+    "V_WF_disp_76": {
+      "kind": "value",
+      "value": 3.2220547763704106,
+      "rtol": 0.001
+    },
+    "V_WF_10": {
+      "kind": "value",
+      "value": 3.2745292428623727,
+      "rtol": 0.001
+    },
+    "V_WF_20": {
+      "kind": "value",
+      "value": 3.0926079846909187,
+      "rtol": 0.001
+    },
+    "V_WF_30": {
+      "kind": "value",
+      "value": 2.9571229348485515,
+      "rtol": 0.001
+    },
+    "V_WF_50": {
+      "kind": "value",
+      "value": 2.7643400041102653,
+      "rtol": 0.001
+    },
+    "V_WF_76": {
+      "kind": "value",
+      "value": 2.594997250761265,
+      "rtol": 0.001
+    },
+    "V_T2area_10": {
+      "kind": "value",
+      "value": 3.936501364815566,
+      "rtol": 0.001
+    },
+    "V_T2area_20": {
+      "kind": "value",
+      "value": 3.836906428002466,
+      "rtol": 0.001
+    },
+    "V_T2area_30": {
+      "kind": "value",
+      "value": 3.795313710504904,
+      "rtol": 0.001
+    },
+    "V_T2area_50": {
+      "kind": "value",
+      "value": 3.47455931261313,
+      "rtol": 0.001
+    },
+    "V_T2area_76": {
+      "kind": "value",
+      "value": 3.223336043505977,
+      "rtol": 0.001
+    },
+    "N_ratio_10": {
+      "kind": "value",
+      "value": 1.6044437683151902,
+      "rtol": 0.001
+    },
+    "N_ratio_20": {
+      "kind": "value",
+      "value": 1.382501233963935,
+      "rtol": 0.001
+    },
+    "N_ratio_30": {
+      "kind": "value",
+      "value": 1.3028630653871263,
+      "rtol": 0.001
+    },
+    "N_ratio_50": {
+      "kind": "value",
+      "value": 1.2320572224911548,
+      "rtol": 0.001
+    },
+    "N_ratio_76": {
+      "kind": "value",
+      "value": 1.1898265116081517,
+      "rtol": 0.001
+    },
+    "depth_WF_10": {
+      "kind": "value",
+      "value": 6.5072091452235,
+      "rtol": 0.001
+    },
+    "depth_WF_20": {
+      "kind": "value",
+      "value": 8.016406310365893,
+      "rtol": 0.001
+    },
+    "depth_WF_30": {
+      "kind": "value",
+      "value": 9.187820748238888,
+      "rtol": 0.001
+    },
+    "depth_WF_50": {
+      "kind": "value",
+      "value": 11.031182428124072,
+      "rtol": 0.001
+    },
+    "depth_WF_76": {
+      "kind": "value",
+      "value": 12.90202418971417,
+      "rtol": 0.001
+    },
+    "share_low": {
+      "kind": "value",
+      "value": 0.39828258658449567,
+      "rtol": 0.001
+    },
+    "share_high": {
+      "kind": "value",
+      "value": 0.6683289665020261,
+      "rtol": 0.001
+    },
+    "scan_T2_min": {
+      "kind": "value",
+      "value": 6.234686608649695,
+      "rtol": 0.001
+    },
+    "scan_T2_max": {
+      "kind": "value",
+      "value": 8.863003943943735,
+      "rtol": 0.001
+    },
+    "scan_std_min": {
+      "kind": "value",
+      "value": 3.022462781778365,
+      "rtol": 0.001
+    },
+    "scan_std_max": {
+      "kind": "value",
+      "value": 5.920277197121072,
+      "rtol": 0.001
+    },
+    "scan_share_min": {
+      "kind": "value",
+      "value": 0.3963092669237099,
+      "rtol": 0.001
+    },
+    "scan_share_max": {
+      "kind": "value",
+      "value": 0.6683349776533449,
+      "rtol": 0.001
+    },
+    "front_T2_min": {
+      "kind": "value",
+      "value": 3.555344908307008,
+      "rtol": 0.001
+    },
+    "front_T2_max": {
+      "kind": "value",
+      "value": 3.827244672763528,
+      "rtol": 0.001
+    },
+    "front_std_min": {
+      "kind": "value",
+      "value": 2.6475480545788788,
+      "rtol": 0.001
+    },
+    "front_std_max": {
+      "kind": "value",
+      "value": 3.244912034411126,
+      "rtol": 0.001
+    },
+    "depth_min": {
+      "kind": "value",
+      "value": 4.752841435361329,
+      "rtol": 0.001
+    },
+    "depth_max": {
+      "kind": "value",
+      "value": 19.872597876069232,
+      "rtol": 0.001
+    },
+    "bed_re_min": {
+      "kind": "value",
+      "value": 47.20984179902639,
+      "rtol": 0.001
+    },
+    "bed_re_max": {
+      "kind": "value",
+      "value": 494.14001597975613,
+      "rtol": 0.001
+    },
+    "bed_pe_min": {
+      "kind": "value",
+      "value": 6.635093998214904,
+      "rtol": 0.001
+    },
+    "bed_pe_max": {
+      "kind": "value",
+      "value": 23.239897047920632,
+      "rtol": 0.001
+    },
+    "pair_FB_max": {
+      "kind": "value",
+      "value": 7.297304536716862,
+      "rtol": 0.001
+    },
+    "pair_share_min": {
+      "kind": "value",
+      "value": 0.4200785020721575,
+      "rtol": 0.001
+    },
+    "pair_share_max": {
+      "kind": "value",
+      "value": 0.5795207824619583,
+      "rtol": 0.001
+    },
+    "corner_rest_min": {
+      "kind": "value",
+      "value": 0.3798225687719715,
+      "rtol": 0.001
+    },
+    "corner_rest_max": {
+      "kind": "value",
+      "value": 0.6898234634643491,
+      "rtol": 0.001
+    },
+    "corner_low_min": {
+      "kind": "value",
+      "value": 0.5817444735884755,
+      "rtol": 0.001
+    },
+    "corner_low_max": {
+      "kind": "value",
+      "value": 0.9725177385005049,
+      "rtol": 0.001
+    },
+    "corner_V_min": {
+      "kind": "value",
+      "value": 1.9837350065189316,
+      "rtol": 0.001
+    },
+    "flip_eps_f": {
+      "kind": "value",
+      "value": 0.9343447316408281,
+      "rtol": 0.001
+    },
+    "V_WF_eta0.9_10": {
+      "kind": "value",
+      "value": 5.597597538108665,
+      "rtol": 0.001
+    },
+    "V_WF_eta0.999_10": {
+      "kind": "value",
+      "value": 6.032430176457187,
+      "rtol": 0.001
+    },
+    "idx_sameRe_T2_min": {
+      "kind": "value",
+      "value": 9.614657571367621,
+      "rtol": 0.001
+    },
+    "idx_sameRe_T2_max": {
+      "kind": "value",
+      "value": 19.367796149534485,
+      "rtol": 0.001
+    },
+    "idx_sameRe_FB_min": {
+      "kind": "value",
+      "value": 5.447997850232762,
+      "rtol": 0.001
+    },
+    "idx_sameRe_FB_max": {
+      "kind": "value",
+      "value": 10.617285841009867,
+      "rtol": 0.001
+    },
+    "idx_sameu_FB_min": {
+      "kind": "value",
+      "value": 9.704575456029513,
+      "rtol": 0.001
+    },
+    "idx_sameu_FB_max": {
+      "kind": "value",
+      "value": 12.108533530184122,
+      "rtol": 0.001
+    },
+    "c16_least": {
+      "kind": "value",
+      "value": 4.444198758031005,
+      "rtol": 0.001
+    },
+    "n3_ratio_mean": {
+      "kind": "value",
+      "value": 2.034821749149386,
+      "rtol": 0.001
+    },
+    "n3_least": {
+      "kind": "value",
+      "value": 1.0758093977253973,
+      "rtol": 0.001
+    },
+    "mean_FB": {
+      "kind": "value",
+      "value": 1.1973804387702276,
+      "rtol": 0.001
+    },
+    "mean_BSL": {
+      "kind": "value",
+      "value": 1.051313067823805,
+      "rtol": 0.001
+    },
+    "mean_WF": {
+      "kind": "value",
+      "value": 0.9540641473394549,
+      "rtol": 0.001
+    },
+    "mean_T2area": {
+      "kind": "value",
+      "value": 1.1386659655839557,
+      "rtol": 0.001
+    },
+    "rms_T2": {
+      "kind": "value",
+      "value": 0.7813851122761787,
+      "rtol": 0.001
+    },
+    "rms_FB": {
+      "kind": "value",
+      "value": 0.3598397717927597,
+      "rtol": 0.001
+    },
+    "rms_BSL": {
+      "kind": "value",
+      "value": 0.31036477872803053,
+      "rtol": 0.001
+    },
+    "rms_WF": {
+      "kind": "value",
+      "value": 0.3135883409346996,
+      "rtol": 0.001
+    },
+    "rms_T2area": {
+      "kind": "value",
+      "value": 0.337131641578087,
+      "rtol": 0.001
+    },
+    "back_mean_min": {
+      "kind": "value",
+      "value": 1.436668724577213,
+      "rtol": 0.001
+    },
+    "back_mean_max": {
+      "kind": "value",
+      "value": 1.607268445455011,
+      "rtol": 0.001
+    },
+    "one_sphere_Re": {
+      "kind": "value",
+      "value": 60.65430638291617,
+      "rtol": 0.001
+    },
+    "conv_low": {
+      "kind": "value",
+      "value": 1.792925360429965,
+      "rtol": 0.001
+    },
+    "conv_high": {
+      "kind": "value",
+      "value": 1.0522076935246716,
+      "rtol": 0.001
+    },
+    "conv_switch": {
+      "kind": "value",
+      "value": 189.0,
+      "rtol": 0.001
+    },
+    "n5_lo": {
+      "kind": "value",
+      "value": 1.274916474086215,
+      "rtol": 0.001
+    },
+    "n5_max": {
+      "kind": "value",
+      "value": 1.469261272987733,
+      "rtol": 0.001
+    },
+    "line_T_min": {
+      "kind": "value",
+      "value": 632.3858296047802,
+      "rtol": 0.001
+    },
+    "line_T_max": {
+      "kind": "value",
+      "value": 638.5751159916639,
+      "rtol": 0.001
+    },
+    "point_T_min": {
+      "kind": "value",
+      "value": 435.081625295075,
+      "rtol": 0.001
+    },
+    "point_T_max": {
+      "kind": "value",
+      "value": 516.619855663828,
+      "rtol": 0.001
+    },
+    "N_eq10_3000": {
+      "kind": "value",
+      "value": 2.123169959081138,
+      "rtol": 0.001
+    },
+    "N_eq10_6000": {
+      "kind": "value",
+      "value": 1.4302029291333316,
+      "rtol": 0.001
+    },
+    "N_fig8_3000": {
+      "kind": "value",
+      "value": 2.0616493617082825,
+      "rtol": 0.001
+    },
+    "N_fig8_6000": {
+      "kind": "value",
+      "value": 1.3634475059177433,
+      "rtol": 0.001
+    },
+    "Re_fig9": {
+      "kind": "value",
+      "value": 75.67,
+      "rtol": 0.001
+    },
+    "Re_cold": {
+      "kind": "value",
+      "value": 161.8410755927469,
+      "rtol": 0.001
+    },
+    "fig7_3000": {
+      "kind": "value",
+      "value": 93.48285714285714,
+      "rtol": 0.001
+    },
+    "fig7_6000": {
+      "kind": "value",
+      "value": 78.88,
+      "rtol": 0.001
+    },
+    "adiabatic_K": {
+      "kind": "value",
+      "value": 278.3606557377049,
+      "rtol": 0.001
+    },
+    "n3_above": {
+      "kind": "exact",
+      "value": 79,
+      "margin": 0.0758093977253973,
+      "min_margin": 0.05,
+      "note": "DIGITISED points above Table 2, of 79; transcription or data check"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c15_spread": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed void fraction 0.37 instead of 0.40",
+      "Fig. 14 compared with the FB line"
+    ],
+    "c15_lo": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "Fig. 14 compared with the FB line"
+    ],
+    "c15_hi": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "Fig. 14 compared with the FB line"
+    ],
+    "c16_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "foam friction doubled"
+    ],
+    "n1_share_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)"
+    ],
+    "n1_share_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "n2_V_min": [
+      "bed friction without (1 - eps)/eps^3"
+    ],
+    "n3_mean": [
+      "Table 2's bed Re read on the area, G/(SV mu)"
+    ],
+    "n4_N_ratio": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "back_above_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower"
+    ],
+    "back_above_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower",
+      "plug-flow reading with beds of 0.2 and 40 particles"
+    ],
+    "back_all_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower",
+      "plug-flow reading with beds of 0.2 and 40 particles"
+    ],
+    "back_all_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower",
+      "plug-flow reading with beds of 0.2 and 40 particles"
+    ],
+    "above_T2area": [
+      "measured Sh 10 % lower"
+    ],
+    "V_T2_10": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2_20": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2_30": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2_50": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2_76": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_FB_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_FB_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_FB_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_FB_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_FB_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_BSL_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_BSL_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_BSL_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_BSL_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_BSL_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_WF_disp_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "V_WF_disp_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "V_WF_disp_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "V_WF_disp_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "V_WF_disp_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "V_WF_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_WF_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_WF_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_WF_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_WF_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2area_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2area_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2area_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2area_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "V_T2area_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "N_ratio_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "N_ratio_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "N_ratio_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "N_ratio_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "N_ratio_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "depth_WF_10": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "depth_WF_20": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "depth_WF_30": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "depth_WF_50": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "depth_WF_76": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "share_low": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "share_high": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "scan_T2_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "scan_T2_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "scan_std_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "scan_std_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "scan_share_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "scan_share_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "front_T2_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "front_T2_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "front_std_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "front_std_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "depth_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "depth_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "bed_re_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "bed_re_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "no dispersion in the WF bed",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "bed_pe_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "bed_pe_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "stagnant dispersion term 0.7 instead of 20 (sensitivity)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled",
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "pair_FB_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "pair_share_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "foam friction doubled"
+    ],
+    "pair_share_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "corner_rest_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3"
+    ],
+    "corner_rest_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "stagnant dispersion term 40 in the corner scan"
+    ],
+    "corner_low_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "stagnant dispersion term 40 in the corner scan"
+    ],
+    "corner_low_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "stagnant dispersion term 40 in the corner scan"
+    ],
+    "corner_V_min": [
+      "bed friction without (1 - eps)/eps^3"
+    ],
+    "idx_sameRe_T2_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "idx_sameRe_T2_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "idx_sameRe_FB_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "idx_sameRe_FB_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "idx_sameu_FB_min": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "idx_sameu_FB_max": [
+      "bed friction without (1 - eps)/eps^3",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "c16_least": [
+      "bed friction without (1 - eps)/eps^3",
+      "Sc 0.9 instead of 0.75",
+      "bed void fraction 0.37 instead of 0.40",
+      "foam friction doubled"
+    ],
+    "n3_ratio_mean": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower"
+    ],
+    "n3_least": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower"
+    ],
+    "mean_FB": [
+      "measured Sh 10 % lower"
+    ],
+    "mean_BSL": [
+      "measured Sh 10 % lower"
+    ],
+    "mean_WF": [
+      "measured Sh 10 % lower"
+    ],
+    "mean_T2area": [
+      "measured Sh 10 % lower"
+    ],
+    "rms_T2": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower"
+    ],
+    "rms_FB": [
+      "measured Sh 10 % lower"
+    ],
+    "rms_BSL": [
+      "measured Sh 10 % lower"
+    ],
+    "rms_WF": [
+      "measured Sh 10 % lower"
+    ],
+    "rms_T2area": [
+      "measured Sh 10 % lower"
+    ],
+    "back_mean_min": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower",
+      "plug-flow reading with beds of 0.2 and 40 particles"
+    ],
+    "back_mean_max": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower",
+      "plug-flow reading with beds of 0.2 and 40 particles"
+    ],
+    "conv_low": [
+      "Table 2's bed Re read on the area, G/(SV mu)"
+    ],
+    "conv_high": [
+      "Table 2's bed Re read on the area, G/(SV mu)"
+    ],
+    "conv_switch": [
+      "Table 2's bed Re read on the area, G/(SV mu)"
+    ],
+    "n3_above": [
+      "Table 2's bed Re read on the area, G/(SV mu)",
+      "measured Sh 10 % lower"
+    ],
+    "flip_eps_f": [
+      "Sc 0.9 instead of 0.75"
+    ],
+    "V_WF_eta0.9_10": [
+      "Sc 0.9 instead of 0.75"
+    ],
+    "V_WF_eta0.999_10": [
+      "Sc 0.9 instead of 0.75"
+    ],
+    "c5_gap": [
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "c5_V_gap": [
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "c6_order_min": [
+      "inlet concentration set to the feed, pymrm route only"
+    ],
+    "c6_order_max": [
+      "inlet concentration set to the feed, pymrm route only",
+      "numerical diffusion subtracted, pymrm route only"
+    ],
+    "c6_self_min": [
+      "inlet concentration set to the feed, pymrm route only",
+      "numerical diffusion subtracted, pymrm route only"
+    ],
+    "c6_self_max": [
+      "inlet concentration set to the feed, pymrm route only",
+      "numerical diffusion subtracted, pymrm route only"
+    ],
+    "c14_cells": [
+      "area by the packed-bed model, Eq. 8"
+    ],
+    "c14_F_dS": [
+      "foam F as a cube"
+    ],
+    "c13_cold": [
+      "foam Re on the pore size"
+    ],
+    "c13_fig9": [
+      "foam Re on the pore size"
+    ],
+    "c13_300C": [
+      "foam Re on the pore size"
+    ],
+    "Re_fig9": [
+      "foam Re on the pore size"
+    ],
+    "Re_cold": [
+      "foam Re on the pore size"
+    ],
+    "fig7_3000": [
+      "Fig. 7 read 1 point low"
+    ],
+    "fig7_6000": [
+      "Fig. 7 read 1 point low"
+    ],
+    "adiabatic_K": [
+      "heat of combustion 242 kJ/mol"
+    ],
+    "one_sphere_Re": [
+      "sphere comparison at Sc 0.6"
+    ],
+    "n5_min": [
+      "Fig. 10 lines recomputed with properties at 465 K"
+    ],
+    "n5_lo": [
+      "Fig. 10 lines recomputed with properties at 465 K"
+    ],
+    "n5_max": [
+      "Fig. 10 lines recomputed with properties at 465 K"
+    ],
+    "line_T_min": [
+      "CO diffusivity 20 % higher"
+    ],
+    "line_T_max": [
+      "CO diffusivity 20 % higher"
+    ],
+    "point_T_min": [
+      "CO diffusivity 20 % higher"
+    ],
+    "point_T_max": [
+      "CO diffusivity 20 % higher"
+    ],
+    "N_eq10_3000": [
+      "CO diffusivity 20 % higher",
+      "foam E 7 mm deep instead of 6"
+    ],
+    "N_eq10_6000": [
+      "CO diffusivity 20 % higher",
+      "foam E 7 mm deep instead of 6"
+    ],
+    "N_fig8_3000": [
+      "foam E 7 mm deep instead of 6"
+    ],
+    "N_fig8_6000": [
+      "foam E 7 mm deep instead of 6"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}

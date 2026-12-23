@@ -1,0 +1,26 @@
+# I1.5: Open-cell foam against a bed of spheres at the same pressure drop
+
+Giani, Groppi and Tronconi (2005) measure mass transfer and pressure drop in metal foams used as catalyst supports, and compare the foams with honeycombs and packed beds through one index. The page turns the comparison with the packed bed into a reactor size, and asks how much of the answer depends on the packed-bed correlation and on axial dispersion.
+
+- **Structures:** `S3` (steady 1-D convection, dispersion and reaction)
+- **Reference:** L. Giani, G. Groppi and E. Tronconi, Ind. Eng. Chem. Res. 44(14), 4993-5002 (2005), doi `10.1021/ie0490886` (journal page = PDF page + 4992). Packed-bed lines: Froment, De Wilde and Bischoff, Chemical Reactor Analysis and Design, 3rd ed. (2011), p. 158; Bird, Stewart and Lightfoot, Transport Phenomena, 2nd ed. (2002), p. 441; Wakao and Funazkri (1978), page `A3.4`. The handbook that the paper cites for its own packed-bed line (Perry, 7th ed.) was not read.
+- **Data:** Table 1, typed; Figs. 7, 8, 9, 10 and 14, DIGITISED; the packed-bed points of page `A3.4` (borrowed, extraction provisional); independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**As a support for a fast reaction, an open-cell foam needs less volume than a bed of spheres that has the same gas, flow, pressure drop, area per volume and `99 %` conversion, but the volume ratio is about half (0.40 <!-- claim: share_low --> to 0.67 <!-- claim: share_high -->) of what Table 2 of Giani, Groppi and Tronconi gives. With their expressions the bed is 6.2 <!-- claim: scan_T2_min --> to 8.9 <!-- claim: scan_T2_max --> times as large as the foam (foam Re `10` to `76`, void fractions `0.95` and `0.40`); with three standard packed-bed correlations it is 3.0 <!-- claim: scan_std_min --> to 5.9 <!-- claim: scan_std_max --> times as large (two in plug flow, Wakao and Funazkri's with its own axial dispersion). Table 2's packed-bed line lies below all 79 <!-- claim: n3_above --> gas-phase points of Wakao and Funazkri's Figure 2, which include their dispersion correction. The beds are only 4.8 <!-- claim: depth_min --> to 19.9 <!-- claim: depth_max --> particles deep, so axial dispersion counts: with Wakao and Funazkri's coefficient the bed needs 1.60 <!-- claim: N_ratio_10 --> times the transfer units of plug flow at foam Re `10` and 1.19 <!-- claim: N_ratio_76 --> times at Re `76`.**
+
+- **The authors' conclusion stands.** The foam is the better support with every line tested, and they give its high void fraction as the reason. Plug flow for Table 2 and for the two textbook lines is the page's choice, because the pages read do not state how those lines were reduced. With Wakao and Funazkri's dispersion added, the line of Froment et al. reaches 7.3 <!-- claim: pair_FB_max --> at foam Re `10`. If every bed gets the same dispersion, Table 2's included, the shares are 0.42 <!-- claim: pair_share_min --> to 0.58 <!-- claim: pair_share_max -->.
+- **One sensitive case.** At foam Re `10` the share of the Wakao-Funazkri bed passes `0.75` when the foam's void fraction falls to 0.934 <!-- claim: flip_eps_f -->; of the paper's foams A to E (`0.927` to `0.945`), B (`0.927`) and E (`0.932`) lie below it.
+- **The measured points.** On average they lie a factor 2.03 <!-- claim: n3_ratio_mean --> from Table 2's line. Put back to plug flow, for assumed beds of `1` to `10` particles, the factor is 1.44 <!-- claim: back_mean_min --> to 1.61 <!-- claim: back_mean_max --> at Re of `50` and more.
+- **Likely cause, not established.** Read with the Reynolds number `G/(SV mu)`, the constants `0.91` and `0.61` become 1.79 <!-- claim: conv_low --> and 1.05 <!-- claim: conv_high --> on the sphere diameter at a void fraction of `0.37`, and the switch at `50` becomes 189 <!-- claim: conv_switch -->; Froment et al. print `1.66`, `0.983` and `190`. The points alone do not single out this reading: Table 2's line times one constant fits them as well.
+- **Limits and mismatches in the paper.**
+  - The line drawn as Eq. 10 in Fig. 10 (p. 4998) lies 1.27 <!-- claim: n5_lo --> to 1.47 <!-- claim: n5_max --> times higher than the points of Fig. 8 for the same foam and abscissa. It corresponds to gas properties at 632 <!-- claim: line_T_min --> to 639 <!-- claim: line_T_max --> K with a velocity at inlet conditions. Use Eq. 10 with velocity and properties at one temperature.
+  - The text gives `10 < Re < 200` for the mass-transfer data (pp. 5000 and 5001); the largest Re in Fig. 9 is 75.7 <!-- claim: Re_fig9 -->.
+  - The conversions quoted in the text (p. 4997), `96` and `80 %`, do not match the plotted plateaus, about 93.5 <!-- claim: fig7_3000 --> and 78.9 <!-- claim: fig7_6000 --> %: do not refit the exponent from them.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (correlations, the equal-duty comparison, the dispersed bed in pymrm and in closed form, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (Table 1, five digitised figures and the check values, each with a provenance sidecar).
