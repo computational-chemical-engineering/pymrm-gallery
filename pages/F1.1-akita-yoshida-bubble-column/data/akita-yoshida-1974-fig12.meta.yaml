@@ -36,7 +36,7 @@ acquisition:
     0.013 decade or 3 %. Calibration: 1 px, 0.5 %.
 
 conditions: >
-  Water, glycol (concentration not stated) and methanol at 20 C in the 7.7 and
+  Water, glycol (100 %: Table III lists the aqueous solution separately) and methanol at 20 C in the 7.7 and
   15.0 cm square columns with single-orifice spargers. The calculated values come
   from the authors' eq 27 with kL from eq 32 and measured bubble size
   distributions, which are not published, so the page cannot recompute them; it

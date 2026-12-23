@@ -6,9 +6,18 @@ Yoshida, *Ind. Eng. Chem. Process Des. Dev.* **12**(1) 76-80 (1973),
 size, interfacial area and liquid-side coefficient of their sequel, **13**(1)
 84-91 (1974), [doi:10.1021/i260049a016](https://doi.org/10.1021/i260049a016).
 
-The page checks the two papers against their own tables, one digitised figure and
-each other: the 1974 kL times the 1974 area against the 1973 kLa at the same
-holdup.
+**Given the measured gas holdup, the correlation of Akita and Yoshida (1973) for the
+volumetric mass-transfer coefficient $k_La$ of a bubble column matches the water data at
+30 °C that went into its coefficient, in columns of 15.2 and 30.1 cm (measured over
+calculated 0.94 <!-- claim: f7_wide_geo_ratio --> in the geometric mean, 0.71 <!-- claim: f7_wide_min_ratio --> to 1.25 <!-- claim: f7_wide_max_ratio --> per point), but the $k_La$ they
+measured in a 0.15 M sodium sulfite solution, in columns of 15.2 to 60 cm, is 1.66 <!-- claim: f6_wide_geo_ratio --> times
+the correlation.** The sulfite data are not in the legend of the figure from which the
+coefficient was read; the cause of the gap is not established here. In a 7.7 cm column,
+which the authors left out of the fit, the measured $k_La$ of water is 0.52 <!-- claim: f7_geo_ratio_D7 --> times the
+correlation. Their 1974 paper splits $k_La$ into the interfacial area and the
+liquid-side coefficient $k_L$; the product of the two is 1.07 <!-- claim: kla_product_geo_ratio --> times the 1973 correlation, an
+agreement that the authors state themselves and that is not an independent test, because
+the two papers share $k_La$ data.
 
 ## Contents
 
@@ -21,6 +30,7 @@ holdup.
 | `data/akita-yoshida-1974-table4-bubble-sizes.csv` | the counted bubble size distribution of one run, 1974 Table IV |
 | `data/akita-yoshida-1973-table2-ranges.csv` | ranges and dimensionless groups of the mass-transfer runs, 1973 Table II |
 | `data/akita-yoshida-1974-fig12.csv` | calculated against observed kLa, digitised from 1974 Figure 12 |
+| `data/akita-yoshida-1973-fig6-7.csv` | measured kLa against measured holdup, digitised from 1973 Figures 6 and 7 |
 | `data/akita-yoshida-printed-numbers.csv` | every published constant and printed result the page uses |
 | `meta.yaml` | page metadata, validated against `models.yaml` |
 
@@ -29,13 +39,21 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
 ## Things to know before reusing this
 
 **This is a correlation, not a discretised model.** The functions `holdup_eq11`,
-`kla_eq18`, `dvs_eq19`, `kl_eq32` and `a_eq24` in `index.py` take SI arguments
-and the dictionary of published constants; no pymrm operator appears. pymrm
+`kla_eq18`, `dvs_eq19`, `kl_eq32` and `a_eq24` in `index.py` take SI
+arguments or the dimensionless groups, and the dictionary of published constants; no pymrm operator appears. pymrm
 supplies `pymrm.checks.find_roots` for the implicit holdup.
 
 **The two papers' kLa are not one correlation.** The 1974 product of kL and area
 is 1.071 <!-- claim: kla_product_geo_ratio --> times the 1973 kLa at the same
-holdup, as a geometric mean over the matched 1973 Table II points.
+holdup, as a geometric mean over the matched 1973 Table II points. The authors state
+the agreement themselves (1974, page 90).
+
+**kLa and area are per volume of aerated liquid.** Divide by one minus the holdup for a
+balance per volume of liquid.
+
+**The ranges differ.** The 1974 correlations rest on columns of at most 30 cm and gas
+velocities below 150 m/h, the kLa coefficient of 1973 on columns of 15.2 and 30.1 cm
+without electrolyte; see Reuse on the page.
 
 **Eq. 23 is a power-law stand-in for the holdup correlation** that the 1974 paper
 uses up to the holdup limit it states. At that limit eq. 11 needs
@@ -46,3 +64,13 @@ same holdup. Use eq. 11.
 printed 25.54 <!-- claim: t4_worst_dmu3_printed --> where the counts give 23.55 <!-- claim: t4_worst_dmu3_computed -->;
 the printed column total agrees with the computed value, not with
 the printed entry.
+
+## Corrections
+
+- 2026-12-23: said that the check of the 1974 pieces against the 1973 product is one the papers "do not print". The 1974 paper states that agreement itself (page 90); the page adds the number.
+- 2026-12-23: gave as the "Correlated range" of all five functions "the column diameters, velocities and liquids of the 1973 Table II". The 1974 correlations for bubble size, area and kL rest on columns of at most 30 cm and gas velocities below 150 m/h; their authors expect them to hold "probably" up to 60 cm and 1500 m/h.
+- 2026-12-23: counted the sulfite solution among the correlated liquids of eq. 18. It is not in the legend of the figure from which the coefficient was read, and the kLa measured in it is 1.66 <!-- claim: f6_wide_geo_ratio --> times eq. 18 at the measured holdup in the columns of 15.2 to 60 cm.
+- 2026-12-23: said that the page "checks what can be checked" and that the 1973 kLa correlation "meets no measured kLa", because of a figure "without a calibratable ordinate". Figures 6 and 7 of the 1973 paper plot measured kLa on labelled axes; the page now compares eq. 18 with them.
+- 2026-12-23: said that the holdup is independent of the column diameter and that kLa grows as its power 0.17 for "columns of 7.7 to 60 cm". Both hold for columns of about 15 cm and wider; in the 7.7 cm column the measured kLa of water is 0.52 <!-- claim: f7_geo_ratio_D7 --> times eq. 18.
+- 2026-12-23: said that the 1974 correlations for bubble size, area and kL "are built on the 1973 holdup correlation". Only the explicit area, eq. 24, uses it. The two papers share part of their kLa data, so their agreement is a consistency check, not an independent test.
+- 2026-12-23: said of the Table IV run: "The glycol concentration is not stated". Table III and the text list glycol apart from the aqueous solutions, so the run is 100 % glycol; eq. 19 gives 1.10 <!-- claim: t4_dvs_eq19_over_counted --> times its counted bubble size.

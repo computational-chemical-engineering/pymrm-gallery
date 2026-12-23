@@ -151,7 +151,9 @@ def say(text, **v):
 # F1.1's transcription; for Validation V4 only, the Wilke-Chang and Hayduk-Minhas
 # diffusivity forms as commonly quoted from the paper's ref. [8], with an oxygen molar
 # volume of 25.6 cm3/mol. The test condition of the check values (air-water, $D_T$ = 0.38 m,
-# $\varepsilon_G$ = 0.25) lies inside Akita and Yoshida's ranges.
+# $\varepsilon_G$ = 0.25) lies inside the ranges of Akita and Yoshida's Table II, but
+# outside the water data behind their $k_La$ coefficient (columns of 15.2 and 30.1 cm,
+# holdup up to 0.161).
 
 # %%
 PN = load_data("vandu-krishna-2004-printed-numbers.csv", page=PAGE, dtype=str)
@@ -191,7 +193,8 @@ E13 = {"wc": 7.4e-8, "hm": 13.3e-8, "hm_T": 1.47, "hm_a": 10.2, "hm_b": 0.791, "
 # - Cross-page: F1.1's transcription of Akita and Yoshida's kLa constants and the
 #   ranges of their Table II. F1.1 establishes that its constants reproduce Akita and
 #   Yoshida's own printed results; the page uses only the constants and the Schmidt and
-#   diameter ranges, and nothing F1.1 flags concerns them.
+#   diameter ranges. F1.1 finds the measured $k_La$ of a sodium sulfite solution
+#   1.66 times the correlation; no liquid on this page contains a salt.
 
 # %%
 VEC = load_data("vandu-krishna-2004-vector.csv", page=PAGE)

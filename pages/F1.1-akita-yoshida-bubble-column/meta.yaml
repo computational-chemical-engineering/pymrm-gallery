@@ -27,12 +27,13 @@ reference:
     doi: 10.1021/i260049a016
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 7
+runtime_seconds: 8
 datasets:
   - akita-yoshida-1974-table2-properties.csv
   - akita-yoshida-1974-table4-bubble-sizes.csv
   - akita-yoshida-1973-table2-ranges.csv
   - akita-yoshida-1974-fig12.csv
+  - akita-yoshida-1973-fig6-7.csv
   - akita-yoshida-printed-numbers.csv
 
 validation:
@@ -42,23 +43,33 @@ validation:
   - the 1974 kL and interfacial area multiplied back against the 1973 kLa at the same holdup
   - the exponents of the dimensional eqs. 17 and 33 derived from the dimensionless ones, and eq. 24 derived from eqs. 19, 21 and 23
   - eq. 23 against eq. 11 over the holdup range the 1974 paper gives it, with its crossings and minimum as bracketed roots
+  - the 1973 kLa correlation at the measured holdup against the digitised kLa of 1973 Figures 6 and 7, by column and liquid
+  - the bubble size correlation at the conditions of the Table IV run against its counted mean size
   - the scatter of the digitised 1974 Figure 12 as a number
   - every number the page states is a registered claim with a break row that moves it
 
 adds: >
   Nothing to the correlations; the page is algebra, and pymrm contributes only
   pymrm.checks.find_roots for the implicit holdup and the roots of the eq. 23
-  comparison. What the page adds to the papers is a set of checks they do not
-  print: the two tables against each other, the 1974 pieces multiplied back
-  against the 1973 product, the rounding inside eq. 24, the range over which
-  eq. 23 stands in for eq. 11, and the scatter of Figure 12 as a number.
+  comparison. The 1974 paper itself states that its kL and bubble size, combined
+  with the 1973 holdup, agree with the 1973 kLa; the page puts a number on that. It
+  also adds checks the papers do not print: the 1973 kLa correlation against the
+  measured kLa of Figures 6 and 7 as a ratio, the two tables against each other, the
+  rounding inside eq. 24, the range over which eq. 23 stands in for eq. 11, and the
+  scatter of Figure 12 as a number.
 
 agreement: >
+  At the measured holdup, the measured kLa of 1973 Figures 6 and 7 in columns of 15.2 cm
+  and wider is 0.94 <!-- claim: f7_wide_geo_ratio --> times the 1973 correlation for water at
+  30 C, which went into its coefficient, and 1.66 <!-- claim: f6_wide_geo_ratio --> times for the
+  0.15 M sodium sulfite solution, which is not in the legend of the figure from which
+  the coefficient was read.
   The 1974 product of kL and area is 1.071 <!-- claim: kla_product_geo_ratio -->
   times the 1973 kLa at the same holdup (geometric mean over the matched 1973
   Table II points). The holdup correlation gives 1.039 <!-- claim: eps_hi_geo_ratio -->
   times the printed holdup at the highest velocity of each matched row, with a
-  mean absolute deviation of 13.3 % <!-- claim: eps_hi_mean_abs_dev --> and 1.232 <!-- claim: eps_lo_geo_ratio --> at the lowest velocity. The
+  mean absolute deviation of 13.3 % <!-- claim: eps_hi_mean_abs_dev --> and 1.232 <!-- claim: eps_lo_geo_ratio --> at the lowest velocity,
+  with a mean absolute deviation of 39.7 % <!-- claim: eps_lo_mean_abs_dev -->. The
   Figure 12 markers have a geometric-mean ratio calculated/observed of
   0.964 <!-- claim: f12_geo_ratio --> and a mean absolute deviation of
   16.3 % <!-- claim: f12_mean_abs_dev -->. Of its 68 <!-- claim: t4_entries --> derived entries, Table IV reproduces from its counts
@@ -68,10 +79,12 @@ agreement: >
 
 caveats: >
   This is a correlation page, not a discretised model. The holdup check uses the
-  ends of range tables, which are not paired runs. The 1973 holdup and kLa figures
-  were not digitised (overlapping markers, and one figure without a calibratable
-  ordinate), so the 1973 holdup correlation is tested against tables, not against its
-  full data, and the 1973 kLa correlation meets no measured kLa: it is compared
-  with the 1974 product kL a only. Figure 12 is digitised by hand with the error stated in its sidecar,
+  ends of range tables, which are not paired runs; the 1973 holdup figures were not
+  digitised. The 1973 kLa correlation is compared with the measured kLa of Figures 6
+  and 7 only: Figure 9, the paper's own test, was not digitised, and the cause of the
+  gap for the sulfite solution is not established. The 1974 correlations rest on columns of at
+  most 30 cm and gas velocities below 150 m/h; the comparison with the 1973 product
+  goes beyond both. Figures 6 and 7 are digitised with the error stated in their sidecar.
+  Figure 12 is digitised by hand with the error stated in its sidecar,
   and its calculated values cannot be recomputed because the bubble size
   distributions behind them are not published.
