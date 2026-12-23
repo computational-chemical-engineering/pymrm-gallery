@@ -34,13 +34,16 @@
 # the edge of runaway at an inlet three degrees higher. Rebuilt from the constants printed by Froment
 # (1967), with nothing fitted, the model that resolves the radial temperature
 # profile runs away above 360.0 °C and the one-dimensional model above 363.9 °C,
-# so the simpler model puts the limit about 4 °C too high. At 357 °C the bed is
+# so the simpler model puts the limit about 4 °C higher. At 357 °C the bed is
 # too short: the phthalic anhydride conversion at 3 m is 10 % below its maximum,
 # which lies at 6.6 m, and a hotter inlet that would shorten this distance runs
 # into the runaway limit. That limit moves by about 0.3 °C for every percent by
-# which both heat-transfer parameters change together, so the heat-transfer data,
-# not the numerics, decide how close to it one can operate. All comparisons are
-# with the author's own 1967 computations; the paper contains no measurements.**
+# which both heat-transfer parameters change together, and by about 2.4 °C when the
+# activation energies are divided by 1.987 instead of the paper's 1.98 (to 357.6 and
+# 361.5 °C: the gap between the models stays, the mild hot spot at 357 °C does not),
+# so the input data, not the numerics, decide how close to it one can operate. All
+# comparisons are with the author's own 1967 computations; the paper contains no
+# measurements.**
 #
 # Froment's 1967 paper is a widely used demonstration of this sensitivity with a
 # two-dimensional pseudo-homogeneous model. It builds on earlier two-dimensional
@@ -207,7 +210,8 @@ claims = Claims(PAGE.split("-")[0])
 #
 # The paper prints the wall term, and $K$ in the exchanger solution below,
 # without the $d_p$. With $z = z'/d_p$ it is needed, and the paper's own closed
-# form $K = (2a_2/R)\,4\alpha/(\alpha R + 4)$ contains it through $a_2$. The point of the comparison is that $U$ is **not free**: it is built from
+# form $K = (2a_2/R)\,4\alpha/(\alpha R + 4)$ reduces to $4U d_p/(G c_p d_t)$ when $a_2$, $\alpha$ and $R$ are
+# written out. The point of the comparison is that $U$ is **not free**: it is built from
 # the same $\lambda_R$ and $\alpha_w$ used in the 2-D model, by matching the
 # zero-order moment of the exact packed-bed heat-exchanger solution (pp. 25–26),
 # which collapses to
@@ -379,8 +383,9 @@ print(f"  0.15 K of the Kelvin offset at 357 degC: {100 * 0.15 / (357 + 273.15):
 # restates this case. The related page
 # [`D1.1`](../D1.1-froment-fixed-bed-ladder/) transcribed that table, and its rows
 # are loaded here. Of D1.1's findings on them two matter: the book prints
-# $E/1.987$ where the paper has $E/1.98$, so the book is a second set of rate
-# constants and not a confirmation of this one, and what the paper calls runaway
+# $E/R$ = 13,588, 15,803 and 14,394 K, which is $E/1.987$ where the paper has
+# $E/1.98$, so the book is a second set of rate constants and not a confirmation
+# of this one, and what the paper calls runaway
 # "for an inlet temperature of 360° C." the book calls "less than 360°C". The
 # printed $\ln A$ values are the same in both. It is a restatement by the same
 # author, so it guards the transcription, not the kinetics.
@@ -882,7 +887,9 @@ print(f"with the printed R^2 the series misses by a factor {K_PRINTED_FACTOR:.2f
 # Four derived inputs, five hot-spot rises and the two runaway limits, against
 # what the rebuilt models give. Statements that are not a single number to
 # compare (the bed length, the influence of $\mathrm{Pe}_{mR}$, the gap between
-# the models) are treated where they arise. The three hot-spot rows carry the
+# the models) are treated where they arise. The printed
+# $\mathrm{Re} = 121$ is checked in the parameters cell with a viscosity the paper
+# does not print, and the 43 and 30 °C lines of Figure 11 are not compared. The three hot-spot rows carry the
 # paper's own "about"; the runaway rows are integer-degree statements, so their
 # honest reading is a bracket (the stated limit runs away, the last probed
 # temperature below it does not).
@@ -922,6 +929,13 @@ TM357_BOOK = tube2d(357.0, case=CASE_BOOK).march(Z_END, cap=CAP_2D).hot_spot()[1
 print(f"\n2-D hot spot at 357 degC with the two printed sets of rate constants: {TM357:.1f} degC "
       f"with the paper's E/1.98 and {TM357_BOOK:.1f} degC with the textbook's E/1.987; both "
       "documents state 'about 30', which only the paper's set gives")
+T0C_2D_BOOK = limit_2d(lo=354.0, hi=362.0, case=CASE_BOOK)
+T0C_1D_BOOK = limit_1d(lo=358.0, hi=366.0, case=CASE_BOOK)
+print(f"runaway limits with the textbook's rate constants: 2-D {T0C_2D_BOOK:.3f} degC "
+      f"({T0C_2D - T0C_2D_BOOK:.2f} below the paper's set), 1-D {T0C_1D_BOOK:.3f} degC "
+      f"({T0C_1D - T0C_1D_BOOK:.2f} below); the gap between the models is "
+      f"{T0C_1D_BOOK - T0C_2D_BOOK:.2f} degC, and the textbook's 357 degC inlet lies "
+      f"{T0C_2D_BOOK - 357.0:.2f} degC below the 2-D limit")
 print("\nREPRODUCTION, not validation: every 'paper' value here is Froment's own 1967 "
       "Crank-Nicolson/numerical-integration result. Nothing was fitted (all model inputs "
       "are printed constants), so the agreement is a genuine test of the transcription and "
@@ -1133,13 +1147,13 @@ print(f"\nn_r = 160: runs away at 360 degC? {RA_360_N160}; limit {T0C_2D_N160:.4
 # - Bisected to 1e-4 °C, the margin above 360 °C is 0.006 °C.
 # - At $\mathrm{Pe}_{mR} = 8$, on the same radial grid and bisected to 1e-4 °C,
 #   the runaway limit shifts by 0.043 °C (What pymrm adds): resolved, and still
-#   small, about a seventh of the shift from a 1 % change in both heat-transfer
+#   small, about an eighth of the shift from a 1 % change in both heat-transfer
 #   parameters.
 # - At 357 °C the phthalic anhydride maximum is at 6.6 m and the 3 m exit is
 #   10 % below it. This agrees with the paper: 357 °C "is insufficient to realize
 #   the desired conversion in the given length of 2.5 to 3 meters" (p. 25). The
 #   "sufficient" printed higher in that column is a misprint (see the Results).
-#   At 360 °C the place of the maximum depends on the input reading: 3.2 m with
+#   At 360 °C the place of the maximum depends on the input reading: about 3.2 m with
 #   the recomputed $\mathrm{Pe}_{hR}$, 0.8 m, in a runaway, with the printed 5.25.
 #
 # ### Claims: what each number is, and how it is checked
@@ -1501,7 +1515,7 @@ brk("cap 40 degC (below the controlled peaks)", "t0crit_cap_range_C",
 #    paper reports the influence of $\mathrm{Pe}_{mR}$ = 8 vs 10 as "completely
 #    negligible", from calculations "repeated for several situations, drastic
 #    or not" (p. 26). The cell below confirms it for the 357 °C profile and for
-#    the *runaway limit itself*, which moves by 0.043 °C, about a seventh of what
+#    the *runaway limit itself*, which moves by 0.043 °C, about an eighth of what
 #    a 1 % change in both heat-transfer parameters does. It does not hold for the
 #    360 °C profile of this rebuild, which lies so close below the limit that the
 #    same change of $\mathrm{Pe}_{mR}$ turns it into a runaway.
@@ -1536,13 +1550,15 @@ print(f"the 360 degC profile lies between those two limits: its peak mean rise g
 SCALES = np.linspace(0.95, 1.25, 13)
 
 
+def limit_scaled(s, scale_lam=True, scale_aw=True):
+    """2-D runaway limit with lambda_R and/or alpha_w multiplied by ``s``."""
+    c = replace(CASE, lam_R=CASE.lam_R * (s if scale_lam else 1.0),
+                alpha_w=CASE.alpha_w * (s if scale_aw else 1.0))
+    return limit_2d(lo=355.0, hi=375.0, tol=1e-2, n_r=N_R_SWEEP, case=c)
+
+
 def margin_curve(scale_lam=True, scale_aw=True):
-    out = []
-    for s in SCALES:
-        c = replace(CASE, lam_R=CASE.lam_R * (s if scale_lam else 1.0),
-                    alpha_w=CASE.alpha_w * (s if scale_aw else 1.0))
-        out.append(limit_2d(lo=355.0, hi=375.0, tol=1e-2, n_r=N_R_SWEEP, case=c))
-    return np.array(out)
+    return np.array([limit_scaled(s, scale_lam, scale_aw) for s in SCALES])
 
 
 def slopes(crit):
@@ -1556,6 +1572,12 @@ CRIT_VS_SCALE = margin_curve()
 CRIT_LAM_ONLY = margin_curve(scale_aw=False)
 SLOPE, SLOPE_NOMINAL = slopes(CRIT_VS_SCALE)
 SLOPE_LAM = slopes(CRIT_LAM_ONLY)[0]
+I_NOM, I_UP = 2, 6                       # sweep nodes of the unscaled case and of +10 %
+assert np.isclose(SCALES[I_NOM], 1.0) and np.isclose(SCALES[I_UP], 1.10)
+UP_BOTH = CRIT_VS_SCALE[I_UP] - CRIT_VS_SCALE[I_NOM]
+UP_LAM = CRIT_LAM_ONLY[I_UP] - CRIT_LAM_ONLY[I_NOM]
+DOWN_BOTH = limit_scaled(0.90) - CRIT_VS_SCALE[I_NOM]               # direct -10 %
+DOWN_LAM = limit_scaled(0.90, scale_aw=False) - CRIT_LAM_ONLY[I_NOM]
 fig, ax = plt.subplots(figsize=(6.4, 4.0))
 ax.plot(100 * (SCALES - 1), CRIT_VS_SCALE, "o-", lw=1.6, ms=4,
         label=r"$\lambda_R$ and $\alpha_w$ together")
@@ -1570,17 +1592,26 @@ print(f"mean sensitivity over -5 to +25 %: {SLOPE:.2f} degC of runaway limit per
       f"{SLOPE_LAM:.2f} when lambda_R alone is scaled: the quantitative form of the paper's closing warning that "
       "prediction 'requires a degree of precision in the measurement of the experimental "
       "parameters seldom achieved'. The Pe_mR shift above is "
-      f"what {PE8_SHIFT / SLOPE:.2f} % in both parameters does.")
+      f"what {PE8_SHIFT / SLOPE_NOMINAL:.2f} % in both parameters does.")
+print(f"a direct change of 10 %: the limit rises by {UP_BOTH:.2f} degC when both parameters rise "
+      f"and by {UP_LAM:.2f} degC for lambda_R alone; it falls by {-DOWN_BOTH:.2f} and "
+      f"{-DOWN_LAM:.2f} degC for a fall of 10 %")
 
 claims.value("pe8_tm357_rel_shift", PE8_TM_SHIFT)
 claims.value("pe8_t0crit_shift_C", PE8_SHIFT, rtol=0.02)
 claims.value("heat_transfer_slope_C_per_pct", SLOPE, rtol=0.02)
 claims.value("heat_transfer_slope_nominal_C_per_pct", SLOPE_NOMINAL, rtol=0.02)
-claims.value("ten_percent_limit_shift_C", 10 * SLOPE, rtol=0.02)
-claims.value("ten_percent_lam_only_shift_C", 10 * SLOPE_LAM, rtol=0.02)
+claims.value("ten_percent_limit_shift_C", UP_BOTH, rtol=0.02)
+claims.value("ten_percent_lam_only_shift_C", UP_LAM, rtol=0.02)
+claims.value("minus_ten_percent_limit_shift_C", DOWN_BOTH, rtol=0.02)
+claims.value("minus_ten_percent_lam_only_shift_C", DOWN_LAM, rtol=0.02)
+claims.value("t0crit_2d_book_C", T0C_2D_BOOK, rtol=1e-5)
+claims.value("t0crit_1d_book_C", T0C_1D_BOOK, rtol=1e-5)
+claims.value("book_limit_drop_2d_C", T0C_2D - T0C_2D_BOOK, rtol=1e-3)
+claims.value("book_limit_drop_1d_C", T0C_1D - T0C_1D_BOOK, rtol=1e-3)
 claims.bound("pe8_peak_360_C", PE8_PEAK_360, min=CAP_2D, basis="chosen",
              note="peak radial-mean rise at 360 degC with Pe_mR = 8: past the runaway cap")
-claims.value("pe8_shift_over_one_pct", PE8_SHIFT / SLOPE, rtol=0.02)
+claims.value("pe8_shift_over_one_pct", PE8_SHIFT / SLOPE_NOMINAL, rtol=0.02)
 claims.bound("t0crit_1d_kelvin273_shift_C", T0C_1D_K273 - T0C_1D, min=0.1498, max=0.1502,
              basis="identity", structural=True,
              note="0.15 by construction: the model sees T0 only through T0 + offset, so "
@@ -1596,9 +1627,21 @@ brk("Pe_mR = 10 kept", "pe8_peak_360_C", peak_360(10.0))
 brk("only lam_R scaled (alpha_w fixed)", "heat_transfer_slope_C_per_pct", SLOPE_LAM)
 brk("only lam_R scaled (alpha_w fixed)", "heat_transfer_slope_nominal_C_per_pct",
     slopes(CRIT_LAM_ONLY)[1])
-brk("only lam_R scaled (alpha_w fixed)", "ten_percent_limit_shift_C", 10 * SLOPE_LAM)
-brk("both parameters scaled", "ten_percent_lam_only_shift_C", 10 * SLOPE)
-brk("only lam_R scaled (alpha_w fixed)", "pe8_shift_over_one_pct", PE8_SHIFT / SLOPE_LAM)
+brk("only lam_R scaled (alpha_w fixed)", "ten_percent_limit_shift_C", UP_LAM)
+brk("both parameters scaled", "ten_percent_lam_only_shift_C", UP_BOTH)
+brk("only lam_R scaled (alpha_w fixed)", "minus_ten_percent_limit_shift_C", DOWN_LAM)
+brk("both parameters scaled", "minus_ten_percent_lam_only_shift_C", DOWN_BOTH)
+brk("only lam_R scaled (alpha_w fixed)", "pe8_shift_over_one_pct",
+    PE8_SHIFT / slopes(CRIT_LAM_ONLY)[1])
+_book_paper_e = replace(CASE_BOOK, E=CASE.E, R_gas=CASE.R_gas)
+_lim2_paper_e = limit_2d(lo=354.0, hi=362.0, case=_book_paper_e)
+_lim1_paper_e = limit_1d(lo=358.0, hi=366.0, case=_book_paper_e)
+brk("the paper's E/1.98 in place of the textbook's E/1.987", "t0crit_2d_book_C", _lim2_paper_e)
+brk("the paper's E/1.98 in place of the textbook's E/1.987", "t0crit_1d_book_C", _lim1_paper_e)
+brk("the paper's E/1.98 in place of the textbook's E/1.987", "book_limit_drop_2d_C",
+    T0C_2D - _lim2_paper_e)
+brk("the paper's E/1.98 in place of the textbook's E/1.987", "book_limit_drop_1d_C",
+    T0C_1D - _lim1_paper_e)
 _case_k2733 = replace(CASE, kelvin=273.3)
 brk("offset 273.3 (the convention shift reversed)", "t0crit_1d_kelvin273_shift_C",
     limit_1d(case=_case_k2733) - T0C_1D)
@@ -1620,8 +1663,12 @@ claims.says("10%", "pa_shortfall_at_3m_357")                 # Four results
 claims.says("3.2", "z_pa_max_360_m")                         # Four results
 claims.says("0.3", "heat_transfer_slope_C_per_pct")          # Reuse
 claims.says("1.9", "rise363_kelvin273_shift_C")              # Reuse
-claims.says("3", "ten_percent_limit_shift_C")                # Reuse: "about 3 degC"
-claims.says("1.5", "ten_percent_lam_only_shift_C")           # Reuse
+claims.says("3.1", "ten_percent_limit_shift_C")              # Reuse: "about 3.1 degC"
+claims.says("1.6", "ten_percent_lam_only_shift_C")           # Reuse
+claims.says("357.6", "t0crit_2d_book_C")                     # opening, Reuse
+claims.says("361.5", "t0crit_1d_book_C")                     # opening, Reuse
+claims.says("2.4", "book_limit_drop_2d_C")                   # opening
+claims.says("2.4", "book_limit_drop_1d_C")                   # opening
 claims.says("30", "tm2d_hotspot_357_C")                      # opening
 claims.says("360.0", "t0crit_2d_C")                          # opening
 claims.says("363.9", "t0crit_1d_C")                          # opening
@@ -1723,8 +1770,8 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # paper as representative and never fitted to data in this document; do not
 # transplant them quantitatively. The runaway limit is exponentially sensitive:
 # this page measures 0.3 °C of limit per percent when $\lambda_R$ and $\alpha_w$
-# change together (so 10 % in both is worth about 3 °C, 10 % in $\lambda_R$ alone
-# about 1.5 °C), and even the
+# change together (so a rise of 10 % in both moves it by about 3.1 °C, a rise of 10 %
+# in $\lambda_R$ alone by about 1.6 °C), and even the
 # unprinted 273-vs-273.15 Kelvin convention, 0.5 % in $k_1$, moves every
 # limit by exactly 0.15 °C (the model sees only $T_0$ plus the offset) and the
 # 363 °C hot spot by 1.9 °C. Any reuse of the *numbers* (rather than the pattern)
@@ -1732,9 +1779,11 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 #
 # **Take the rate constants from one document, with its gas constant.** The
 # author's textbook (Froment, De Wilde & Bischoff 2011, section 11.7.3) restates
-# this case with $E/1.987$ where the paper has $E/1.98$. The 2-D model gives a
-# hot spot of 29.5 °C at 357 °C with the paper's constants and 43.5 °C with the
-# textbook's, and both texts state "about 30". The textbook shows the 1967 figures
+# this case with $E/R$ values that are $E/1.987$ where the paper has $E/1.98$.
+# The 2-D model gives a hot spot of 29.5 °C at 357 °C with the paper's rate constants
+# and 43.5 °C with the textbook's, all other data being the paper's, and both texts
+# state "about 30"; the 2-D runaway limit drops from 360.0 to 357.6 °C and the 1-D
+# limit from 363.9 to 361.5 °C. The textbook shows the 1967 figures
 # and no measurement, so it is no independent test; for more realistic kinetics
 # it refers to Papageorgiou & Froment (1995). Validation, for example on a
 # separate `D3.4` page, needs measured data, such as Calderbank's (not on disk).

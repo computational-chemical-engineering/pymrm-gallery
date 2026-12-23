@@ -457,13 +457,43 @@
     },
     "ten_percent_limit_shift_C": {
       "kind": "value",
-      "value": 3.008456387362575,
+      "value": 3.125,
       "rtol": 0.02
     },
     "ten_percent_lam_only_shift_C": {
       "kind": "value",
-      "value": 1.459692651098909,
+      "value": 1.5625,
       "rtol": 0.02
+    },
+    "minus_ten_percent_limit_shift_C": {
+      "kind": "value",
+      "value": -3.41796875,
+      "rtol": 0.02
+    },
+    "minus_ten_percent_lam_only_shift_C": {
+      "kind": "value",
+      "value": -1.81640625,
+      "rtol": 0.02
+    },
+    "t0crit_2d_book_C": {
+      "kind": "value",
+      "value": 357.6275329589844,
+      "rtol": 1e-05
+    },
+    "t0crit_1d_book_C": {
+      "kind": "value",
+      "value": 361.5348815917969,
+      "rtol": 1e-05
+    },
+    "book_limit_drop_2d_C": {
+      "kind": "value",
+      "value": 2.37841796875,
+      "rtol": 0.001
+    },
+    "book_limit_drop_1d_C": {
+      "kind": "value",
+      "value": 2.3984375,
+      "rtol": 0.001
     },
     "pe8_peak_360_C": {
       "kind": "bound",
@@ -474,7 +504,7 @@
     },
     "pe8_shift_over_one_pct": {
       "kind": "value",
-      "value": 0.1414190971231391,
+      "value": 0.13043834206586807,
       "rtol": 0.02
     },
     "t0crit_1d_kelvin273_shift_C": {
@@ -538,10 +568,22 @@
       "1.9"
     ],
     "ten_percent_limit_shift_C": [
-      "3"
+      "3.1"
     ],
     "ten_percent_lam_only_shift_C": [
-      "1.5"
+      "1.6"
+    ],
+    "t0crit_2d_book_C": [
+      "357.6"
+    ],
+    "t0crit_1d_book_C": [
+      "361.5"
+    ],
+    "book_limit_drop_2d_C": [
+      "2.4"
+    ],
+    "book_limit_drop_1d_C": [
+      "2.4"
     ],
     "tm2d_hotspot_357_C": [
       "30",
@@ -837,8 +879,26 @@
     "ten_percent_lam_only_shift_C": [
       "both parameters scaled"
     ],
+    "minus_ten_percent_limit_shift_C": [
+      "only lam_R scaled (alpha_w fixed)"
+    ],
+    "minus_ten_percent_lam_only_shift_C": [
+      "both parameters scaled"
+    ],
     "pe8_shift_over_one_pct": [
       "only lam_R scaled (alpha_w fixed)"
+    ],
+    "t0crit_2d_book_C": [
+      "the paper's E/1.98 in place of the textbook's E/1.987"
+    ],
+    "t0crit_1d_book_C": [
+      "the paper's E/1.98 in place of the textbook's E/1.987"
+    ],
+    "book_limit_drop_2d_C": [
+      "the paper's E/1.98 in place of the textbook's E/1.987"
+    ],
+    "book_limit_drop_1d_C": [
+      "the paper's E/1.98 in place of the textbook's E/1.987"
     ],
     "t0crit_1d_kelvin273_shift_C": [
       "offset 273.3 (the convention shift reversed)"
