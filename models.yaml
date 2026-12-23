@@ -2963,7 +2963,7 @@ models:
         sweep, plus the drawn correlation traced as a calibration control) is not
         yet reviewed. The re-analysis (results 1 to 3) uses no digitised marker; its
         bed voidage is fitted to a line drawn in Figure 2.
-    related: [A3.5, D1.3, B1.1, A2.3]
+    related: [A3.5, D1.3, B1.1, A2.3, I1.5]
 
   - id: B1.1
     slug: thiele-weisz-hicks
@@ -7808,7 +7808,38 @@ models:
       container: "AIChE Journal 42(8) 2382-2387"
       doi: 10.1002/aic.690420829
     data: {tier: 2, method: table}
-    related: [I1.3, I1.2, A3.12, A3.15]
+    related: [I1.3, I1.2, A3.12, A3.15, I1.5]
+
+  - id: I1.5
+    slug: open-cell-foam-vs-packed-bed
+    title: "Open-cell foam against a bed of spheres at the same pressure drop"
+    description: >
+      Giani, Groppi and Tronconi's metal foam as a support for a fast reaction, compared with a bed of spheres at the same gas,
+      flow, pressure drop, area per volume and conversion. The size of the advantage depends on the packed-bed correlation: the
+      page compares the one in the paper's Table 2 with three standard correlations and with the measured points of page A3.4,
+      and solves the bed with axial dispersion.
+    section: I
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S3]
+    phases: [gas-solid]
+    predicts:
+      - volume and frontal area of a sphere bed that replaces an open-cell foam at the same pressure drop
+      - conversion of an externally limited bed with and without axial dispersion
+      - the tradeoff index between mass transfer and pressure drop of foam and packed bed
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, compute_boundary_values, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Giani, L.", "Groppi, G.", "Tronconi, E."]
+      year: 2005
+      container: "Industrial & Engineering Chemistry Research 44(14) 4993-5002"
+      doi: 10.1021/ie0490886
+    data: {tier: 2, method: table, status: complete, note: "Tables 1 and 2 are printed; Figs. 7, 8, 9, 10 and 14 digitised"}
+    note: >
+      Read in full from the page images (300 ppi). Axial dispersion, gas property values and the temperature of the flow in Eq. 9 are not
+      printed (properties were taken at the mean of the two thermocouples, p. 4997); the dispersion model and the air properties are the
+      page's own choice.
+    related: [A3.4, A3.5, I1.3, I1.4, A2.1, A1.1]
 
   - id: I1.7
     slug: reverse-flow-reactor
