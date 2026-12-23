@@ -4,7 +4,7 @@ A polymer sample holds chains of many lengths; its polydispersity is the weight-
 chains are equally long. **In Ray's (1972) equations for free-radical polymerisation, long chains formed at one moment have a polydispersity between
 about 1.5 (all growing chains stop by joining in pairs) and just under 2 (none do).** Ray states this range, and says that larger measured values must
 come from conditions that vary with time or from special phenomena such as the gel effect. This page works out the values in between from his equations
-($2 - \beta^2/2$ for long chains, $\beta$ being the share of growing chains that stop by joining) and shows one batch, with parameters chosen here, in
+($2 - \beta^2/2$ for long chains, $\beta$ being the share of growing chains that stop by joining) and shows one batch without joining, with parameters chosen here, in
 which the polymer collected over time reaches 2.35 <!-- claim: r4_b0_pdi --> because chains made late are shorter than chains made early. Nothing here is a prediction for
 styrene: Ray prints no numerical rate constants for his example.
 
