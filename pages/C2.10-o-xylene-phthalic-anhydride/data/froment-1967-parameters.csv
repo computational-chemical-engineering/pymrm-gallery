@@ -38,4 +38,4 @@ alpha_w,134,kcal/(m2 hr degC),wall heat transfer coefficient (Yagi-Wakao),p. 24
 Pe_mR,10,-,radial mass Peclet number used in the calculations,p. 24
 Pe_hR,5.25,-,radial heat Peclet number as printed,p. 24
 Re,121,-,Reynolds number as printed,p. 24
-L_bed,3.0,m,bed length,"p. 23: tubes '2.5 to 3 meters long'; p. 25: 'a length of 3 meters is sufficient to reach the maximum in phthalic anhydride concentration' at 357 degC"
+L_bed,3.0,m,bed length,"p. 23: tubes '2.5 to 3 meters long'; p. 25: 'a length of 3 meters is sufficient to reach the maximum in phthalic anhydride concentration' at 357 degC; 'sufficient' is a misprint for insufficient, see froment-1967-stated-results.meta.yaml"

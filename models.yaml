@@ -4289,10 +4289,11 @@ models:
     slug: o-xylene-phthalic-anhydride
     title: "o-Xylene to phthalic anhydride: the classic hot spot"
     description: >
-      Froment's 1967 demonstration that effective kinetics plus a 2-D
-      pseudo-homogeneous model reproduces fixed-bed hot spots: the triangular
-      o-xylene oxidation scheme in both the 1-D and 2-D models, every stated
-      number reproduced, and the 1-D/2-D runaway-limit gap measured continuously.
+      Froment's 1967 two-dimensional pseudo-homogeneous model predicts hot spots
+      and runaway in a cooled o-xylene oxidation tube. Both of his models are
+      rebuilt from the printed constants and compared with eleven of his stated
+      numbers: the runaway limit lies at 360 degC (2-D) and 364 degC (1-D), and it
+      moves by about 0.3 degC per percent of both heat-transfer parameters.
     section: C
     status: published
     tier: T0
@@ -4316,7 +4317,7 @@ models:
       European thousands separators (G = "4.684", dH3 = "-1.090"), resolved from
       the paper's own numbers on the page.
     page: pages/C2.10-o-xylene-phthalic-anhydride/
-    related: [D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
+    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
 
   - id: C1.5
     slug: power-law-arrhenius
