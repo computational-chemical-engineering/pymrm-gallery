@@ -49,12 +49,13 @@ adds: >
   figure's length the models reproduce both, and the -10.83 degC between the page's two
   thresholds decomposes into -13.42 degC of length and +2.59 degC of model. On a common
   length the 2-D model needs a higher inlet temperature than either 1-D model
-  (+4.13 degC over the constant-Nu 1-D at L* = 0.25), half of it channel shape, a
-  mismatch the paper's own Fig. 12 comparison does not have. The "less than 2 degC"
-  claim is that figure: a 2-D run at 316 degC that falls between 1-D runs at 316 and
+  (+4.13 degC over the constant square-channel Nu 1-D at L* = 0.25), half of it channel shape, a
+  mismatch the paper's own Fig. 12 comparison does not have. The "less than a 2 degC
+  difference" claim is that figure: a 2-D run at 316 degC that falls between 1-D runs at 316 and
   314 degC. The page's Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC
   at 316 degC, depending on the mass-transfer group, which is close to the claim but
-  above it; the constant-Nu model of the parametric figures needs 5.0 to 5.7 degC.
+  above it; a constant Nu at the square-channel value of Fig. 2 needs 5.0 to 5.7 degC,
+  and one at the round-tube value 2.6 to 3.1 degC.
 
 agreement: >
   Against what the paper prints: four of the five reproducible Table 1 cells agree
@@ -65,9 +66,10 @@ agreement: >
   Against limits the paper did not have: the pole 8.7 % downstream of the flux
   zero, the 1-D/2-D light-off difference on a common length, and the equivalent
   inlet shift at a 316 degC inlet against the paper's 2 degC: +2.85 degC
-  (Grigull-Tratz 1-D) and +5.72 degC (constant-Nu 1-D) on groups from ordinary gas
+  (Grigull-Tratz 1-D) and +5.72 degC (constant square-channel Nu 1-D) on groups from ordinary gas
   properties, +2.42 and +4.97 degC on groups read from Figs. 2 and 3. The drawn curves
-  of Fig. 12 give 1.5 degC.
+  of Fig. 12 give 1.5 +/- 0.5 degC; Fig. 11 draws the same 2-D run with its light-off
+  spike at 0.186 instead of 0.180, which makes it 1.9 +/- 0.4 degC.
 
 caveats: >
   Data tier 6 - these are the paper's own printed values, not measurements, so

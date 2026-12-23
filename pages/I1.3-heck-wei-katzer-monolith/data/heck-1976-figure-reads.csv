@@ -1,5 +1,5 @@
-# Points read off the drawn curves of Heck, Wei & Katzer, AIChE J 22(3) 477-484 (1976), Figs. 1, 2, 3, 8, 9
-# and 12, plus two operating points and one case label printed there. `value_2` is a second reading of
+# Points read off the drawn curves of Heck, Wei & Katzer, AIChE J 22(3) 477-484 (1976), Figs. 1, 2, 3, 8, 9,
+# 11 and 12, plus two operating points and one case label printed there. `value_2` is a second reading of
 # the same item (the head of a jump whose foot is `value`); `error` is the reading error of one value.
 quantity,figure,T_inlet_C,Nu,value,value_2,error,unit,where
 line_at_zero_Cw,Fig. 1,316,,0.0097,,0.00015,kmol/m2 s,"p. 478, mass-transfer line 1 (C_G = 0.04) at C_w = 0; the line meets zero rate at C_w = 0.040"
@@ -24,3 +24,4 @@ wall_T_label_0.033,Fig. 9,,,0.47,,0.02,dimensionless,"p. 481, wall end of the cu
 fig12_1D,Fig. 12,316,,0.158,0.1626,0.005,Graetz units,"p. 482, 1-D model: kink of the curve, and its position at C = 0.035"
 fig12_2D,Fig. 12,316,,0.180,0.1831,0.005,Graetz units,"p. 482, 2-D model: kink of the curve, and its position at C = 0.035"
 fig12_1D,Fig. 12,314,,0.187,0.1906,0.005,Graetz units,"p. 482, 1-D model: kink of the curve, and its position at C = 0.035; 314 is the case label printed in the frame"
+fig11_2D,Fig. 11,316,,0.186,,0.002,Graetz units,"p. 482, 2-D model: centre of the light-off spike of case 2 (inlet 316 degC), the same 2-D run as Fig. 12"

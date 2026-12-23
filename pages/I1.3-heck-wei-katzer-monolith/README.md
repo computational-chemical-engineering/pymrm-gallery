@@ -1,18 +1,19 @@
 # I1.3: Heck, Wei & Katzer 1976: what the 1-D monolith model is adequate for
 
-**To predict where a catalytic monolith channel lights off, a one-dimensional model is
-close to a two-dimensional one only if its Nusselt number follows the round-tube
-entrance correlation instead of staying constant.** At the paper's 316 <!-- claim: paper_TG_inlet_fig1 --> °C
-inlet the two then differ by as much as a 2.4 <!-- claim: fig_shift_GT_at316 --> to
-2.9 <!-- claim: equiv_shift_GT_at316 --> °C change of inlet temperature would cause,
-slightly more than the "less than a 2 °C difference" the paper states; with a constant
-Nusselt number, as in its parametric figures, it is 5.0 <!-- claim: fig_shift_const_at316 --> to
-5.7 <!-- claim: equiv_shift_const_Nu_at316 --> °C. Each range spans two sets of gas
-properties, one estimated and one read from the paper's Figs. 2 and 3, and both
-differences grow with the inlet temperature. The infinite
+**To predict where a catalytic monolith channel lights off, a one-dimensional model comes
+close to a two-dimensional round-tube model if it uses the Nusselt number of a round
+tube; with the constant value of a square channel it is about twice as far off.** At
+the paper's 316 <!-- claim: paper_TG_inlet_fig1 --> °C inlet the difference equals a change of inlet temperature of 2.4 <!-- claim: fig_shift_GT_at316 --> to
+2.9 <!-- claim: equiv_shift_GT_at316 --> °C with the round-tube entrance correlation of its Fig. 12, slightly more than the
+"less than a 2 °C difference" it states, against 2.6 <!-- claim: fig_shift_round_at316 --> to
+3.1 <!-- claim: equiv_shift_round_at316 --> °C with the constant round-tube value and 5.0 <!-- claim: fig_shift_const_at316 --> to
+5.7 <!-- claim: equiv_shift_const_Nu_at316 --> °C with the constant square-channel value of its Fig. 2.
+Each range spans two sets of gas properties, one estimated and one read from the paper's
+Figs. 2 and 3, and the differences grow with the inlet temperature. The infinite
 Nusselt number the paper reports under a rapidly rising wall heat flux is real, but it
-lies 8.7 % <!-- claim: nu_pole_downstream_fig9 --> downstream of the point of zero flux, where the wall and the mean gas
-temperature are equal and the Nusselt number itself is zero.
+does not lie at the point of zero flux, where the Nusselt number is zero: it lies
+8.7 % <!-- claim: nu_pole_downstream_fig9 --> further downstream, where the wall and the mean gas temperature become
+equal.
 
 - **Structure:** `S6` (2-D PDE)
 - **Reference:** Heck, R. H., Wei, J. & Katzer, J. R., *Mathematical Modeling of
@@ -96,21 +97,25 @@ length the models reproduce both statements. The gap between the page's two thre
 +2.59 <!-- claim: T_windows_model_term_C --> degC of model; the paper's sampled cases are too far
 apart to test it. On a common length the
 2-D model needs a higher inlet temperature than either 1-D model,
-+4.13 <!-- claim: T_low_2d_minus_1d_const_L025 --> degC over the constant-Nu 1-D
++4.13 <!-- claim: T_low_2d_minus_1d_const_L025 --> degC over the constant square-channel Nu 1-D
 at $L^{*} = 0.25$, of which +2.07 <!-- claim: T_low_shape_effect_L025 --> degC is
 channel shape (square-channel Nu against a round tube, a mismatch the paper's own
 Fig. 12 comparison does not have).
 
 The "less than a 2 degC difference in inlet gas temperature" is the paper's Fig. 12, at a
-316 degC inlet; its drawn curves give 1.5 <!-- claim: fig12_drawn_shift_C --> degC. The
+316 degC inlet; its drawn curves give 1.5 <!-- claim: fig12_drawn_shift_C --> +/-
+0.5 <!-- claim: fig12_drawn_shift_error_C --> degC (the reading errors of the three positions, in quadrature).
+Fig. 11 draws the same 2-D run with its light-off spike at 0.186 <!-- claim: read_fig11_spike --> instead of
+the kink at 0.180 <!-- claim: read_fig12_2D_kink --> of Fig. 12, which between the kinks of Fig. 12's 1-D curves makes the shift
+1.9 <!-- claim: fig11_spike_shift_C --> +/- 0.4 <!-- claim: fig11_spike_shift_error_C --> degC. The
 equivalent inlet shift of the page's models, as a ratio to the claim:
 
 | 1-D model | groups | at 316 degC | 310 degC | 340 degC |
 |---|---|---|---|---|
 | Grigull-Tratz (Fig. 12) | from gas properties | 1.43 <!-- claim: equiv_shift_GT_over_claim_at316 --> | 1.09 <!-- claim: equiv_shift_GT_over_claim_min --> | 3.41 <!-- claim: equiv_shift_GT_over_claim_max --> |
 | Grigull-Tratz (Fig. 12) | from Figs. 2 and 3 | 1.21 <!-- claim: fig_shift_GT_over_claim_at316 --> | 0.93 <!-- claim: fig_shift_GT_over_claim_at310 --> | 3.13 <!-- claim: fig_shift_GT_over_claim_at340 --> |
-| constant Nu (Figs. 2 to 5) | from gas properties | 2.86 <!-- claim: equiv_shift_const_over_claim_at316 --> | 2.26 <!-- claim: equiv_shift_const_over_claim_min --> | 7.74 <!-- claim: equiv_shift_const_over_claim_max --> |
-| constant Nu (Figs. 2 to 5) | from Figs. 2 and 3 | 2.49 <!-- claim: fig_shift_const_over_claim_at316 --> | 1.98 <!-- claim: fig_shift_const_over_claim_at310 --> | 6.56 <!-- claim: fig_shift_const_over_claim_at340 --> |
+| constant Nu = 3.608 <!-- claim: paper_Nu_used_1D -->, square (Fig. 2) | from gas properties | 2.86 <!-- claim: equiv_shift_const_over_claim_at316 --> | 2.26 <!-- claim: equiv_shift_const_over_claim_min --> | 7.74 <!-- claim: equiv_shift_const_over_claim_max --> |
+| constant Nu = 3.608 <!-- claim: paper_Nu_used_1D -->, square (Fig. 2) | from Figs. 2 and 3 | 2.49 <!-- claim: fig_shift_const_over_claim_at316 --> | 1.98 <!-- claim: fig_shift_const_over_claim_at310 --> | 6.56 <!-- claim: fig_shift_const_over_claim_at340 --> |
 
 The 310 and 340 degC columns are the page's extension; the paper makes its claim at 316.
 Absolute thresholds on the page use the gas-property groups and are not the paper's
@@ -134,6 +139,29 @@ numbers; only differences between models on the same parameters are claimed.
   (3.96 <!-- claim: recon_min_equiv_shift_const --> to
   8.52 <!-- claim: recon_beta_over_1_5_shift_const -->).
 
+- 2026-12-23: stated "constant-Nu model of the paper's parametric figures" for a shift of
+  2.86 <!-- claim: equiv_shift_const_over_claim_at316 --> times the claim at a 316 degC inlet. That is the square-channel
+  value of Fig. 2 only; the constant round-tube value of Figs. 3 to 5 gives a shift of
+  2.6 <!-- claim: fig_shift_round_at316 --> to 3.1 <!-- claim: equiv_shift_round_at316 --> degC, the same as the Grigull-Tratz correlation
+  within the two sets of groups (2.4 <!-- claim: fig_shift_GT_at316 --> to
+  2.9 <!-- claim: equiv_shift_GT_at316 --> degC).
+- 2026-12-23: stated that the Grigull-Tratz correlation "closes most of the gap".
+  At a 316 degC inlet the constant round-tube value gives 2.6 <!-- claim: fig_shift_round_at316 --> to
+  3.1 <!-- claim: equiv_shift_round_at316 --> degC and the correlation 2.4 <!-- claim: fig_shift_GT_at316 --> to
+  2.9 <!-- claim: equiv_shift_GT_at316 --> degC, so most of the gap to the square-channel value
+  (5.0 <!-- claim: fig_shift_const_at316 --> to 5.7 <!-- claim: equiv_shift_const_Nu_at316 --> degC) is channel shape;
+  the correlation matters at higher inlet temperatures.
+- 2026-12-23: stated "The cause the text gives is not the cause." The paragraph of the paper that
+  names the point of zero flux gives the mechanism itself, in the signs of the gradient and of the
+  temperature difference, and its Fig. 8 draws the zero (0.0286 <!-- claim: read_nu_zero_case2 -->) and the pole
+  (0.0319 <!-- claim: read_nu_branch_top_X -->) apart.
+- 2026-12-23: stated that the gap between the paper's two light-off windows was "reproduced to" a small
+  fraction of a degree. The paper's temperatures are sampled cases and allow any gap from
+  -23 <!-- claim: window_gap_min_C --> to +12 <!-- claim: window_gap_max_C --> degC.
+- 2026-12-23: stated "'Adequate' is a property of the Fig. 12 procedure". The paper's Conclusions
+  (p. 483) rate the model with a constant Nusselt number as quantitatively similar to the 2-D one, and
+  the models with the analytical Nusselt numbers as in very good agreement with it.
+
 - 2026-12-22: stated that neither of the two groups can be recovered from the paper and
   that it prints one fact touching them. Its Figs. 2 and 3 fix both
   (424 <!-- claim: fig_dTad_K --> K and $\beta$ times
@@ -141,7 +169,7 @@ numbers; only differences between models on the same parameters are claimed.
   contradicts Figs. 2 and 3 by a factor 63 <!-- claim: fig1_beta_over_fig_beta --> in $\beta$.
 - 2026-12-22: stated that the paper's own runs carry the square-against-round mismatch,
   with Nu = 3.608 <!-- claim: paper_Nu_used_1D --> in Figs. 2 to 6. Figs. 3 to 5 run other
-  Nusselt numbers too, and its only 1-D/2-D comparison, Fig. 12, is round against round.
+  Nusselt numbers too, and the only figure that compares the two models, Fig. 12, is round against round.
 
 ## Cite the source, not this page
 

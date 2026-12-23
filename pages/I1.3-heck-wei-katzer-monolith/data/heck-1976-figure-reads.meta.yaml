@@ -1,5 +1,5 @@
 dataset_id: heck-1976-figure-reads
-title: "Points read off the drawn curves of Heck, Wei & Katzer (1976), Figs. 1, 2, 3, 8, 9 and 12"
+title: "Points read off the drawn curves of Heck, Wei & Katzer (1976), Figs. 1, 2, 3, 8, 9, 11 and 12"
 status: complete
 
 source:
@@ -22,7 +22,7 @@ provenance_tier:
 
 acquisition:
   method: digitised
-  figure: "Figs. 1, 2, 3, 8, 9 and 12, journal pages 478, 479, 481 and 482"
+  figure: "Figs. 1, 2, 3, 8, 9, 11 and 12, journal pages 478, 479, 481 and 482"
   date: 2026-12-22
   tool: "pdfimages, native 300 ppi bilevel page images; dark-pixel runs along single rows and columns"
   procedure: >
@@ -32,6 +32,8 @@ acquisition:
     Figs. 2 and 3 is drawn slightly slanted: `value` is its foot, where the cold
     branch ends, and `value_2` its head. The kinks of Fig. 12 are where each curve
     leaves the common branch; `value_2` is the position at a CO mole fraction of 0.035.
+    The spike of Fig. 11, case 2, is the centre of its dark-pixel run on three rows
+    between Nu = 15 and 17, calibrated on the 0.1 and 0.2 ticks.
     Three items are printed characters rather than drawn points: the operating points
     B and C are stated in the running text of p. 478, and 314 is a case label in
     Fig. 12's frame. Fig. 3 prints no inlet temperature; 316 degC is inferred from

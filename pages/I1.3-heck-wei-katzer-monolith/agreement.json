@@ -475,6 +475,12 @@
       "structural": true,
       "note": "read from heck-1976-figure-reads.csv"
     },
+    "read_fig11_2D_316": {
+      "kind": "exact",
+      "value": 0.186,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
     "fig_dTad_K": {
       "kind": "value",
       "value": 424.3333333333333,
@@ -1162,6 +1168,11 @@
       "value": 2.1747539900281936,
       "rtol": 0.0001
     },
+    "equiv_shift_round_at310": {
+      "kind": "value",
+      "value": 2.3042899817555735,
+      "rtol": 0.0001
+    },
     "equiv_G2d_at316": {
       "kind": "value",
       "value": 0.1457559640595544,
@@ -1170,6 +1181,11 @@
     "equiv_shift_GT_at316": {
       "kind": "value",
       "value": 2.852452255954006,
+      "rtol": 0.0001
+    },
+    "equiv_shift_round_at316": {
+      "kind": "value",
+      "value": 3.0839573080200466,
       "rtol": 0.0001
     },
     "equiv_G2d_at320": {
@@ -1187,6 +1203,11 @@
       "value": 3.409670647042219,
       "rtol": 0.0001
     },
+    "equiv_shift_round_at320": {
+      "kind": "value",
+      "value": 3.76679535574533,
+      "rtol": 0.0001
+    },
     "equiv_G2d_at330": {
       "kind": "value",
       "value": 0.0513717502338344,
@@ -1202,6 +1223,11 @@
       "value": 5.1535865850923415,
       "rtol": 0.0001
     },
+    "equiv_shift_round_at330": {
+      "kind": "value",
+      "value": 6.448184817143044,
+      "rtol": 0.0001
+    },
     "equiv_G2d_at340": {
       "kind": "value",
       "value": 0.022253171718773137,
@@ -1215,6 +1241,11 @@
     "equiv_shift_GT_at340": {
       "kind": "value",
       "value": 6.826947850613749,
+      "rtol": 0.0001
+    },
+    "equiv_shift_round_at340": {
+      "kind": "value",
+      "value": 11.156970153181476,
       "rtol": 0.0001
     },
     "equiv_shift_const_Nu_at316": {
@@ -1530,6 +1561,18 @@
       "structural": true,
       "note": "scipy quad warnings, counted"
     },
+    "window_gap_min_C": {
+      "kind": "exact",
+      "value": -23.0,
+      "structural": true,
+      "note": "sampled temperatures of the paper"
+    },
+    "window_gap_max_C": {
+      "kind": "exact",
+      "value": 12.0,
+      "structural": true,
+      "note": "sampled temperatures of the paper"
+    },
     "sampled_T_fig12_third": {
       "kind": "exact",
       "value": 314.0,
@@ -1549,6 +1592,11 @@
     "fig_shift_const_at316": {
       "kind": "value",
       "value": 4.973278379336648,
+      "rtol": 0.0001
+    },
+    "fig_shift_round_at316": {
+      "kind": "value",
+      "value": 2.579306893670662,
       "rtol": 0.0001
     },
     "fig_G1d_GT_at316": {
@@ -1571,6 +1619,11 @@
       "value": 3.9590789383481138,
       "rtol": 0.0001
     },
+    "fig_shift_round_at310": {
+      "kind": "value",
+      "value": 1.9448736829174322,
+      "rtol": 0.0001
+    },
     "fig_shift_GT_at340": {
       "kind": "value",
       "value": 6.268011089866491,
@@ -1579,6 +1632,11 @@
     "fig_shift_const_at340": {
       "kind": "value",
       "value": 13.120649103305766,
+      "rtol": 0.0001
+    },
+    "fig_shift_round_at340": {
+      "kind": "value",
+      "value": 9.000723724570491,
       "rtol": 0.0001
     },
     "fig_shift_GT_beta_min": {
@@ -1659,6 +1717,33 @@
       "kind": "value",
       "value": 1.4642857142857157,
       "rtol": 0.001
+    },
+    "fig12_drawn_shift_error_C": {
+      "kind": "value",
+      "value": 0.452851032552978,
+      "rtol": 0.001
+    },
+    "fig11_spike_shift_C": {
+      "kind": "value",
+      "value": 1.9310344827586206,
+      "rtol": 0.001
+    },
+    "fig11_spike_shift_error_C": {
+      "kind": "value",
+      "value": 0.3605736946915903,
+      "rtol": 0.001
+    },
+    "read_fig11_spike": {
+      "kind": "exact",
+      "value": 0.186,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_2D_kink": {
+      "kind": "exact",
+      "value": 0.18,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
     },
     "Tbar_X025_eq15": {
       "kind": "value",
@@ -2004,8 +2089,22 @@
     "fig_shift_GT_at340": [
       "6.3"
     ],
-    "equiv_shift_GT_max": [
+    "equiv_shift_GT_at340": [
       "6.8"
+    ],
+    "fig_shift_round_at316": [
+      "2.6",
+      "2.6"
+    ],
+    "equiv_shift_round_at316": [
+      "3.1",
+      "3.1"
+    ],
+    "fig_shift_round_at340": [
+      "9.0"
+    ],
+    "equiv_shift_round_at340": [
+      "11.2"
     ],
     "fig_shift_const_at340": [
       "13.1"
@@ -2096,6 +2195,21 @@
     ],
     "fig12_drawn_shift_C": [
       "1.5"
+    ],
+    "fig12_drawn_shift_error_C": [
+      "0.5"
+    ],
+    "fig11_spike_shift_C": [
+      "1.9"
+    ],
+    "fig11_spike_shift_error_C": [
+      "0.4"
+    ],
+    "read_fig11_spike": [
+      "0.186"
+    ],
+    "read_fig12_2D_kink": [
+      "0.180"
     ],
     "fluxzero_X_fig9": [
       "0.028680"
@@ -2464,6 +2578,15 @@
     "fig12_drawn_shift_C": [
       "Fig. 12 read at the kinks instead of at C = 0.035"
     ],
+    "fig11_spike_shift_C": [
+      "Fig. 11's spike taken from Fig. 12's 2-D kink"
+    ],
+    "fig11_spike_shift_error_C": [
+      "Fig. 11's spike read with Fig. 12's reading error"
+    ],
+    "fig12_drawn_shift_error_C": [
+      "Fig. 12's 2-D position read with Fig. 11's reading error"
+    ],
     "fig_beta_factor": [
       "figure abscissae read as 4x/(D Re Pr)",
       "lit plateau of Fig. 2 taken for the rise"
@@ -2503,7 +2626,12 @@
       "figure abscissae read as 4x/(D Re Pr)"
     ],
     "fig_shift_const_at316": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
+    "fig_shift_round_at316": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_G1d_GT_at316": [
       "figure abscissae read as 4x/(D Re Pr)"
@@ -2515,25 +2643,37 @@
       "figure abscissae read as 4x/(D Re Pr)"
     ],
     "fig_shift_const_at310": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
+    "fig_shift_round_at310": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_shift_GT_at340": [
       "figure abscissae read as 4x/(D Re Pr)"
     ],
     "fig_shift_const_at340": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
+    "fig_shift_round_at340": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_shift_GT_beta_min": [
       "figure abscissae read as 4x/(D Re Pr)"
     ],
     "fig_shift_const_beta_min": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_shift_GT_beta_max": [
       "figure abscissae read as 4x/(D Re Pr)"
     ],
     "fig_shift_const_beta_max": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_shift_GT_over_claim_at310": [
       "figure abscissae read as 4x/(D Re Pr)"
@@ -2545,13 +2685,16 @@
       "figure abscissae read as 4x/(D Re Pr)"
     ],
     "fig_shift_const_over_claim_at310": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_shift_const_over_claim_at316": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig_shift_const_over_claim_at340": [
-      "figure abscissae read as 4x/(D Re Pr)"
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)"
     ],
     "fig12_max_absdiff": [
       "figure abscissae read as 4x/(D Re Pr)"
@@ -2797,6 +2940,11 @@
       "dG x 10 (1e-3) in the 1-D march",
       "1-D Nusselt number on the radius (x 2)"
     ],
+    "equiv_shift_round_at310": [
+      "oxygen depleted stoichiometrically",
+      "nu=0 (Cartesian) in the 2-D radial div",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
     "equiv_G2d_at316": [
       "oxygen depleted stoichiometrically",
       "nu=0 (Cartesian) in the 2-D radial div"
@@ -2805,6 +2953,11 @@
       "oxygen depleted stoichiometrically",
       "nu=0 (Cartesian) in the 2-D radial div",
       "dG x 10 (1e-3) in the 1-D march",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
+    "equiv_shift_round_at316": [
+      "oxygen depleted stoichiometrically",
+      "nu=0 (Cartesian) in the 2-D radial div",
       "1-D Nusselt number on the radius (x 2)"
     ],
     "equiv_G2d_at320": [
@@ -2822,6 +2975,11 @@
       "dG x 10 (1e-3) in the 1-D march",
       "1-D Nusselt number on the radius (x 2)"
     ],
+    "equiv_shift_round_at320": [
+      "oxygen depleted stoichiometrically",
+      "nu=0 (Cartesian) in the 2-D radial div",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
     "equiv_G2d_at330": [
       "oxygen depleted stoichiometrically",
       "nu=0 (Cartesian) in the 2-D radial div"
@@ -2837,6 +2995,11 @@
       "dG x 10 (1e-3) in the 1-D march",
       "1-D Nusselt number on the radius (x 2)"
     ],
+    "equiv_shift_round_at330": [
+      "oxygen depleted stoichiometrically",
+      "nu=0 (Cartesian) in the 2-D radial div",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
     "equiv_G2d_at340": [
       "oxygen depleted stoichiometrically",
       "nu=0 (Cartesian) in the 2-D radial div"
@@ -2850,6 +3013,11 @@
       "oxygen depleted stoichiometrically",
       "nu=0 (Cartesian) in the 2-D radial div",
       "dG x 10 (1e-3) in the 1-D march",
+      "1-D Nusselt number on the radius (x 2)"
+    ],
+    "equiv_shift_round_at340": [
+      "oxygen depleted stoichiometrically",
+      "nu=0 (Cartesian) in the 2-D radial div",
       "1-D Nusselt number on the radius (x 2)"
     ],
     "equiv_shift_const_Nu_at316": [

@@ -7195,11 +7195,12 @@ models:
       decomposes into -13.42 degC of length and +2.59 degC of model. On a common
       length the 2-D model needs a higher inlet temperature than either 1-D model,
       about half of it channel shape (a mismatch the paper's own Fig. 12 comparison
-      does not have). The "less than 2 degC" claim is the paper's Fig. 12: a 2-D run
+      does not have). The "less than a 2 degC difference" claim is the paper's Fig. 12: a 2-D run
       at 316 degC that falls between 1-D runs at 316 and 314 degC. The page's
       Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC at 316 degC,
       depending on the mass-transfer group, which is close to the claim but above it;
-      the constant-Nu model of the parametric figures needs 5.0 to 5.7 degC. Three
+      a constant Nu at the square-channel value of Fig. 2 needs 5.0 to 5.7 degC, and one at
+      the round-tube value 2.6 to 3.1 degC. Three
       incompatible meanings of
       X* are separated against computations, and the printed check value
       Tbar(0.25) = 0.0224 measures the paper's own ten-point radial grid. Two

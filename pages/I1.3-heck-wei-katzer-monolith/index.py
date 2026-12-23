@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Heck, Wei & Katzer 1976: what the one-dimensional monolith model is adequate for"
-# description: "The paper's two claims, tested: Table 1's asymptotic Nusselt numbers derived from scratch, the Nusselt singularity root-found 8.7 % downstream of the flux zero, and the 'less than 2 degC' adequacy claim re-measured: 2.4 to 2.9 degC with the round-tube Nusselt correlation and 5.0 to 5.7 degC with a constant Nusselt number, at a 316 degC inlet."
+# description: "The paper's two claims, tested: Table 1's asymptotic Nusselt numbers derived from scratch, the Nusselt singularity root-found 8.7 % downstream of the flux zero, and the 'less than a 2 degC difference' adequacy claim re-measured: 2.4 to 2.9 degC with the round-tube Nusselt correlation and 5.0 to 5.7 degC with the constant Nusselt number of a square channel, at a 316 degC inlet."
 # categories: [sec:I, struct:S6, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-15
 # ---
@@ -26,19 +26,19 @@
 #
 # **Catalog ID:** `I1.3` · **Structure:** `S6` (2-D PDE) · **Tier:** T0
 #
-# **To predict where a catalytic monolith channel lights off, a one-dimensional model is
-# close to a two-dimensional one only if its Nusselt number follows the round-tube
-# entrance correlation instead of staying constant.** At the paper's 316 °C
-# inlet the two then differ by as much as a 2.4 to
-# 2.9 °C change of inlet temperature would cause,
-# slightly more than the "less than a 2 °C difference" the paper states; with a constant
-# Nusselt number, as in its parametric figures, it is 5.0 to
-# 5.7 °C. Each range spans two sets of gas
-# properties, one estimated and one read from the paper's Figs. 2 and 3, and both
-# differences grow with the inlet temperature. The infinite
-# Nusselt number the paper reports under a rapidly rising wall heat flux is real, but it
-# lies 8.7 % downstream of the point of zero flux, where the wall and the mean gas
-# temperature are equal and the Nusselt number itself is zero.
+# **To predict where a catalytic monolith channel lights off, a one-dimensional model comes
+# close to a two-dimensional round-tube model if it uses the Nusselt number of a round
+# tube; with the constant value of a square channel it is about twice as far off.** At
+# the paper's 316 °C inlet the difference equals a change of inlet temperature of 2.4 to
+# 2.9 °C with the round-tube entrance correlation of its Fig. 12, slightly more than the
+# "less than a 2 °C difference" it states, against 2.6 to 3.1 °C with the constant
+# round-tube value and 5.0 to 5.7 °C with the constant square-channel value of its Fig. 2.
+# Each range spans two sets of gas properties, one estimated and one read from the
+# paper's Figs. 2 and 3, and the differences grow with the inlet temperature. The
+# infinite Nusselt number the paper reports under a rapidly rising wall heat flux is
+# real, but it does not lie at the point of zero flux, where the Nusselt number is zero:
+# it lies 8.7 % further downstream, where the wall and the mean gas temperature become
+# equal.
 #
 # The abstract makes two claims and the page tests both:
 #
@@ -784,7 +784,7 @@ Nu = {fr('nu_branch_top_Nu'):.0f}, X* = {fr('nu_branch_top_X'):.4f} (here Nu = {
 # two points; this page locates them.
 #
 # Fig. 9's curve labelled 0.032 is the profile of this solve at 0.030. The label is
-# probably a misprint, because the wall temperature cannot rise from $-0.93$ to
+# probably a misprint (repeated in the text of p. 481, "When $X^{\ast} = 0.032$"), because the wall temperature cannot rise from $-0.93$ to
 # $+0.47$ within 0.001 of $X^{\ast}$ under this flux, and because at 0.030, between the
 # flux zero and the pole, the paper's sign statement is correct.
 #
@@ -876,11 +876,11 @@ print(f"""Operating points at {T_IN:.0f} C and C_G = {CG0} (A is the cold soluti
                                         B           C
   p. 478, in words                   ~{fr('point_B_stated'):.2f}       ~{fr('point_C_stated'):.3f}
   base set                          {F1['point_B_base_set']:.4f}      {F1['point_C_base_set']:.1e}
-  groups that reproduce Fig. 1      {F1['point_B_fig1_groups']:.4f}      {F1['point_C_fig1_groups']:.1e}
+  groups fitted to Fig. 1           {F1['point_B_fig1_groups']:.4f}      {F1['point_C_fig1_groups']:.1e}
 
 Fig. 1's groups are its drawn slope, {BETA_F1:.2f} kmol/m2 s, and the dT_AD that gives its drawn
-peak rate of {fr('rate_peak'):.4f} kmol/m2 s, {F1['fig1_dTad_needed_K']:.0f} K (the base set peaks at {F1['fig1_rate_peak_base_set']:.4f}). They do not fit the
-paper's other figures: Fig. 2's plateaus need {FG['fig_dTad_K']:.0f} K, and with Fig. 1's slope the
+peak rate of {fr('rate_peak'):.4f} kmol/m2 s, {F1['fig1_dTad_needed_K']:.0f} K (the base set peaks at {F1['fig1_rate_peak_base_set']:.4f}). That dT_AD holds for oxygen kept at its
+inlet value, which the paper does not state. The slope does not depend on this, and with it the
 {T_IN:.0f} C case of Fig. 2 would light off at G* = {F1['G_lightoff_1d_fig1_slope']:.0f} instead of the drawn {fr('jump', T_IN):.3f}.""")
 
 # %% [markdown]
@@ -1033,6 +1033,7 @@ def reacting(ch, dG1=DG, dG2=DG, nu_r=1, nu_scale=1.0):
         m[f"equiv_G2d_{tag}"] = g
         m[f"equiv_shift_const_{tag}"] = T2 - root(lambda T: g1q(T) - g, 280.0, 420.0)
         m[f"equiv_shift_GT_{tag}"] = T2 - root(lambda T: g1m(T) - g, 280.0, 420.0)
+        m[f"equiv_shift_round_{tag}"] = T2 - root(lambda T: g1q(T, nu_ci) - g, 280.0, 420.0)
     m["equiv_shift_const_Nu_at316"] = m.pop("equiv_shift_const_at316")
     sc = [m["equiv_shift_const_Nu_at316" if T2 == T_IN else f"equiv_shift_const_at{T2:.0f}"]
           for T2 in T_EQ]
@@ -1122,28 +1123,40 @@ def register_reacting(m):
 
 
 register_reacting(R)
+claims.exact("window_gap_min_C", T_F11 - T_IN, structural=True, note="sampled temperatures of the paper")
+claims.exact("window_gap_max_C", T_IN - T_F2, structural=True, note="sampled temperatures of the paper")
 
 # %%
-def figure_set(ch, fg, dG=DG):
-    """The 1-D/2-D shift at 316 C and over the range, on the groups read from Figs. 2 and 3."""
+def figure_set(ch, fg, dG=DG, nu_scale=1.0):
+    """The 1-D/2-D shift at 316 C and over the range, on the groups read from Figs. 2 and 3.
+
+    ``nu_scale`` multiplies the constant 1-D Nusselt numbers (a break-table defect).
+    """
     def shifts(c, T2):
         g = _fin(c.march_2d(T2, dG, GMAX))
-        lo = lambda F: brentq(F, T2 - 25.0, T2 + 5.0, xtol=1e-6)                 # noqa: E731
+        def lo(F):
+            a, b = T2 - 25.0, T2 + 5.0
+            if not F(a) * F(b) < 0:        # a defect can move a threshold out of range
+                a, b = 150.0, 700.0
+            return brentq(F, a, b, xtol=1e-6)
         return (g, T2 - lo(lambda T: _fin(c.march_1d(T, NUF_GT, dG, GMAX)) - g),
-                T2 - lo(lambda T: _fin(c.lightoff_quad(T, NU_SQ)) - g))
+                T2 - lo(lambda T: _fin(c.lightoff_quad(T, nu_scale * NU_SQ)) - g),
+                T2 - lo(lambda T: _fin(c.lightoff_quad(T, nu_scale * NU_CI)) - g))
 
     def at(factor):
         return replace(ch, dTad=fg["fig_dTad_K"], b0=factor * ch.b0)
     c = at(fg["fig_beta_factor"])
-    g, sg, sc = shifts(c, T_IN)
+    g, sg, sc, sr = shifts(c, T_IN)
     m = {"fig_G2d_at316": g, "fig_shift_GT_at316": sg, "fig_shift_const_at316": sc,
+         "fig_shift_round_at316": sr,
          "fig_G1d_GT_at316": c.march_1d(T_IN, NUF_GT, dG, GMAX),
          "fig_G1d_GT_at314": c.march_1d(T_314, NUF_GT, dG, GMAX)}
     for T2 in (T_EQ[0], T_EQ[-1]):
-        _, a, b = shifts(c, T2)
-        m.update({f"fig_shift_GT_at{T2:.0f}": a, f"fig_shift_const_at{T2:.0f}": b})
+        _, a, b, r = shifts(c, T2)
+        m.update({f"fig_shift_GT_at{T2:.0f}": a, f"fig_shift_const_at{T2:.0f}": b,
+                  f"fig_shift_round_at{T2:.0f}": r})
     for end in ("min", "max"):
-        _, a, b = shifts(at(fg[f"fig_beta_factor_{end}"]), T_IN)
+        _, a, b, _ = shifts(at(fg[f"fig_beta_factor_{end}"]), T_IN)
         m.update({f"fig_shift_GT_beta_{end}": a, f"fig_shift_const_beta_{end}": b})
     for kind in ("GT", "const"):
         for where in ("at310", "at316", "at340"):
@@ -1271,13 +1284,15 @@ both models are round.""")
 # %%
 eq = pd.DataFrame([(T2, R["equiv_G2d_at316" if T2 == T_IN else f"equiv_G2d_at{T2:.0f}"],
                     R["equiv_shift_const_Nu_at316" if T2 == T_IN else f"equiv_shift_const_at{T2:.0f}"],
-                    R["equiv_shift_GT_at316" if T2 == T_IN else f"equiv_shift_GT_at{T2:.0f}"])
+                    R["equiv_shift_GT_at316" if T2 == T_IN else f"equiv_shift_GT_at{T2:.0f}"],
+                    R["equiv_shift_round_at316" if T2 == T_IN else f"equiv_shift_round_at{T2:.0f}"])
                    for T2 in T_EQ],
-                  columns=["2-D inlet T (C)", "2-D light-off G*", "shift, const-Nu 1-D (C)",
-                           "shift, Grigull-Tratz 1-D (C)"])
+                  columns=["2-D inlet T (C)", "2-D light-off G*", "shift, square-channel const-Nu 1-D (C)",
+                           "shift, Grigull-Tratz 1-D (C)", "shift, round-tube const-Nu 1-D (C)"])
 show(eq.style.set_uuid("i13_equiv").hide(axis="index").format(
     {"2-D inlet T (C)": "{:.0f}", "2-D light-off G*": "{:.5f}",
-     "shift, const-Nu 1-D (C)": "{:+.2f}", "shift, Grigull-Tratz 1-D (C)": "{:+.2f}"}))
+     "shift, square-channel const-Nu 1-D (C)": "{:+.2f}", "shift, Grigull-Tratz 1-D (C)": "{:+.2f}",
+     "shift, round-tube const-Nu 1-D (C)": "{:+.2f}"}))
 
 
 def drawn_shift(col="value_2"):
@@ -1286,35 +1301,67 @@ def drawn_shift(col="value_2"):
     return (T_IN - T_314) * (x[1] - x[0]) / (x[2] - x[0]), x
 
 
+def shift_error(two_d, col, err_2d=None):
+    """Reading error (quadrature) of the drawn shift from the errors of its three positions."""
+    x1, x2, x3 = (fr("fig12_1D", T_IN, col), fr(two_d, T_IN, col), fr("fig12_1D", T_314, col))
+    e1, e3 = fr("fig12_1D", T_IN, "error"), fr("fig12_1D", T_314, "error")
+    e2 = fr(two_d, T_IN, "error") if err_2d is None else err_2d
+    dT, d = T_IN - T_314, x3 - x1
+    return dT * float(np.hypot(np.hypot(e2 / d, e1 * (x3 - x2) / d**2), e3 * (x2 - x1) / d**2))
+
+
+def fig11_shift(two_d="fig11_2D"):
+    """The shift when the 2-D position is Fig. 11's light-off spike, between Fig. 12's 1-D kinks."""
+    x1, x3 = fr("fig12_1D", T_IN), fr("fig12_1D", T_314)
+    return (T_IN - T_314) * (fr(two_d, T_IN) - x1) / (x3 - x1)
+
+
 DRAWN_SHIFT, drawn = drawn_shift()
+DRAWN_ERR = shift_error("fig12_2D", "value_2")
+F11_SHIFT, F11_ERR = fig11_shift(), shift_error("fig11_2D", "value")
 claims.value("fig12_drawn_shift_C", DRAWN_SHIFT, rtol=1e-3)
+claims.value("fig12_drawn_shift_error_C", DRAWN_ERR, rtol=1e-3)
+claims.value("fig11_spike_shift_C", F11_SHIFT, rtol=1e-3)
+claims.value("fig11_spike_shift_error_C", F11_ERR, rtol=1e-3)
+claims.exact("read_fig11_spike", fr("fig11_2D"), structural=True, note="read from heck-1976-figure-reads.csv")
+claims.exact("read_fig12_2D_kink", fr("fig12_2D"), structural=True,
+             note="read from heck-1976-figure-reads.csv")
 print(f"""The paper: the 1-D/2-D difference is 'equivalent to less than a {CLAIM_C:.0f} C difference in inlet
 gas temperature'. That is its Fig. 12: a 2-D run at {T_IN:.0f} C that falls between runs of the
 Grigull-Tratz 1-D model at {T_IN:.0f} and {T_314:.0f} C. At C = 0.035 the drawn curves lie at {drawn[0]:.3f}, {drawn[1]:.3f} and
-{drawn[2]:.3f}, so the drawn shift is {DRAWN_SHIFT:.1f} C. This page's shift, base set:
+{drawn[2]:.3f}, so the drawn shift is {DRAWN_SHIFT:.1f} +/- {DRAWN_ERR:.1f} C (the reading errors of the three positions, in quadrature).
+Fig. 11 draws the same 2-D run with its light-off spike at {fr('fig11_2D'):.3f} instead of the kink at {fr('fig12_2D'):.3f} of Fig. 12; between
+the kinks of Fig. 12's two 1-D curves that is a shift of {F11_SHIFT:.1f} +/- {F11_ERR:.1f} C. This page's shift, base set:
 
                      shift at {T_IN:.0f} C   / claim at {T_IN:.0f} C   / claim over {T_EQ[0]:.0f} to {T_EQ[-1]:.0f} C
   Grigull-Tratz 1-D: {R['equiv_shift_GT_at316']:+6.2f} C       {R['equiv_shift_GT_over_claim_at316']:5.2f}             {R['equiv_shift_GT_over_claim_min']:.2f} to {R['equiv_shift_GT_over_claim_max']:.2f}
-  constant-Nu 1-D:   {R['equiv_shift_const_Nu_at316']:+6.2f} C       {R['equiv_shift_const_over_claim_at316']:5.2f}             {R['equiv_shift_const_over_claim_min']:.2f} to {R['equiv_shift_const_over_claim_max']:.2f}
+  constant-Nu 1-D, square channel (Nu = {NU_SQ}):   {R['equiv_shift_const_Nu_at316']:+6.2f} C       {R['equiv_shift_const_over_claim_at316']:5.2f}             {R['equiv_shift_const_over_claim_min']:.2f} to {R['equiv_shift_const_over_claim_max']:.2f}
+  constant-Nu 1-D, round tube (Nu = {NU_CI}):      {R['equiv_shift_round_at316']:+6.2f} C       {R['equiv_shift_round_at316'] / CLAIM_C:5.2f}
 
 and with the groups read from Figs. 2 and 3:
 
   Grigull-Tratz 1-D: {FS['fig_shift_GT_at316']:+6.2f} C       {FS['fig_shift_GT_over_claim_at316']:5.2f}             {FS['fig_shift_GT_over_claim_at310']:.2f} to {FS['fig_shift_GT_over_claim_at340']:.2f}
-  constant-Nu 1-D:   {FS['fig_shift_const_at316']:+6.2f} C       {FS['fig_shift_const_over_claim_at316']:5.2f}             {FS['fig_shift_const_over_claim_at310']:.2f} to {FS['fig_shift_const_over_claim_at340']:.2f}
+  constant-Nu 1-D, square channel (Nu = {NU_SQ}):   {FS['fig_shift_const_at316']:+6.2f} C       {FS['fig_shift_const_over_claim_at316']:5.2f}             {FS['fig_shift_const_over_claim_at310']:.2f} to {FS['fig_shift_const_over_claim_at340']:.2f}
+  constant-Nu 1-D, round tube (Nu = {NU_CI}):      {FS['fig_shift_round_at316']:+6.2f} C       {FS['fig_shift_round_at316'] / CLAIM_C:5.2f}
+
+At {T_IN:.0f} C the square-channel shift is {FS['fig_shift_const_at316'] / FS['fig_shift_round_at316']:.2f} (figure set) and {R['equiv_shift_const_Nu_at316'] / R['equiv_shift_round_at316']:.2f} (base set) times the
+round-tube one, and the round-tube constant-Nu shift lies within {max(abs(R['equiv_shift_round_at316'] - R['equiv_shift_GT_at316']), abs(FS['fig_shift_round_at316'] - FS['fig_shift_GT_at316'])):.2f} C of the Grigull-Tratz one. At {T_EQ[-1]:.0f} C the shifts are: Grigull-Tratz
+{FS['fig_shift_GT_at340']:.1f} (figure set) and {R['equiv_shift_GT_at340']:.1f} (base set), round-tube constant Nu {FS['fig_shift_round_at340']:.1f} and {R['equiv_shift_round_at340']:.1f}, square-channel constant Nu {FS['fig_shift_const_at340']:.1f} and {R['equiv_shift_const_at340']:.1f} C.
 
 Over the reading error of beta (factor {FG['fig_beta_factor_max']:.2f} down to {FG['fig_beta_factor_min']:.2f}) the Grigull-Tratz shift is
-{FS['fig_shift_GT_beta_max']:.2f} to {FS['fig_shift_GT_beta_min']:.2f} C and the constant-Nu shift {FS['fig_shift_const_beta_max']:.2f} to {FS['fig_shift_const_beta_min']:.2f} C.
+{FS['fig_shift_GT_beta_max']:.2f} to {FS['fig_shift_GT_beta_min']:.2f} C and the square-channel constant-Nu shift {FS['fig_shift_const_beta_max']:.2f} to {FS['fig_shift_const_beta_min']:.2f} C.
 
 The paper makes its claim at {T_IN:.0f} C. There the Grigull-Tratz 1-D model needs an inlet shift
 of {FS['fig_shift_GT_at316']:.1f} to {R['equiv_shift_GT_at316']:.1f} C, depending on the mass-transfer group, which is close to the claim but
-above it; the constant-Nu model of the parametric figures needs {FS['fig_shift_const_at316']:.1f} to {R['equiv_shift_const_Nu_at316']:.1f} C. The other
+above it; a constant Nu at the square-channel value of Fig. 2 needs {FS['fig_shift_const_at316']:.1f} to {R['equiv_shift_const_Nu_at316']:.1f} C, and a constant Nu at the round-tube value {FS['fig_shift_round_at316']:.1f} to {R['equiv_shift_round_at316']:.1f} C. The other
 inlet temperatures are this page's extension: the shift grows with the inlet
 temperature, and at {T_EQ[0]:.0f} C the Grigull-Tratz shift of the figure set, {FS['fig_shift_GT_at310']:.2f} C, is
 within the {CLAIM_C:.0f} C.
 
 On the figure set the three light-off positions of Fig. 12 come out at {FS['fig_G1d_GT_at316']:.3f} (1-D, {T_IN:.0f} C),
 {FS['fig_G2d_at316']:.3f} (2-D, {T_IN:.0f} C) and {FS['fig_G1d_GT_at314']:.3f} (1-D, {T_314:.0f} C), against drawn breaks at {fr('fig12_1D', T_IN):.3f}, {fr('fig12_2D', T_IN):.3f} and {fr('fig12_1D', T_314):.3f}:
-within {FS['fig12_max_absdiff']:.3f}, the largest difference being the 2-D one. Interpolated between this page's own
+within {FS['fig12_max_absdiff']:.3f}, the largest difference being the 2-D one. Fig. 11 draws that same 2-D light-off at {fr('fig11_2D'):.3f},
+{abs(FS['fig_G2d_at316'] - fr('fig11_2D')):.3f} from this page's value, so this difference is mostly one between two figures of the paper. Interpolated between this page's own
 1-D positions, the drawn 2-D break would give a shift of {(T_IN - T_314) * (fr('fig12_2D', T_IN) - FS['fig_G1d_GT_at316']) / (FS['fig_G1d_GT_at314'] - FS['fig_G1d_GT_at316']):.1f} C.""")
 
 # %% [markdown]
@@ -1327,10 +1374,14 @@ within {FS['fig12_max_absdiff']:.3f}, the largest difference being the 2-D one. 
 #    the same threshold and length as the gap itself. The paper's Fig. 12 does not
 #    have this mismatch.
 # 2. **The thermal entrance region.** The 2-D model starts with an infinite local
-#    Nusselt number and relaxes towards the asymptote. A constant-$Nu$ 1-D model
-#    never has that, which is why the paper's Fig. 12 procedure (the
-#    Grigull-Tratz correlation before light-off) closes most of the gap.
-# 3. **Dimensionality proper**, what is left once 1 and 2 are matched.
+#    Nusselt number and relaxes towards the asymptote; a constant-$Nu$ 1-D model never
+#    has that. At a 316 °C inlet light-off lies behind the entrance region and this
+#    matters little: the constant round-tube value gives a shift of 2.6 to 3.1 °C, the
+#    Grigull-Tratz correlation 2.4 to 2.9 °C. At 340 °C light-off lies inside it, and the
+#    correlation gives 6.3 to 6.8 °C instead of 9.0 to 11.2 °C.
+# 3. **Dimensionality proper**, what is left once 1 and 2 are matched: before light-off
+#    the 2-D Nusselt number rises above the correlation, the hatched region of the
+#    paper's Fig. 11 (p. 482).
 #
 # The paper's Conclusions (p. 483) make the same distinction. With a constant Nusselt
 # number the 1-D model is "quantitatively similar" to the 2-D one; with the analytical
@@ -1614,17 +1665,17 @@ show(sens.style.set_uuid("i13_sens").hide(axis="index").format(
     {"1-D upper threshold (C)": "{:.2f}", f"2-D light-off G* at {T_IN:.0f} C": "{:.5f}",
      "shift, const-Nu 1-D (C)": "{:+.2f}", "shift, G-T 1-D (C)": "{:+.2f}"}))
 print(f"""A +/-10 % change in dT_AD and a factor 1.5 either way in beta move the absolute upper
-threshold over {R['recon_spread_upper_threshold_C']:.1f} C and the constant-Nu equivalent shift over {R['recon_spread_equiv_shift_C']:.2f} C.
+threshold over {R['recon_spread_upper_threshold_C']:.1f} C and the constant square-channel Nu equivalent shift over {R['recon_spread_equiv_shift_C']:.2f} C.
 
-Against the paper's {CLAIM_C:.0f} C: the constant-Nu 1-D shift exceeds it in {R['recon_rows_const_shift_above_claim']} of {len(RECON)} variations
+Against the paper's {CLAIM_C:.0f} C: the constant square-channel Nu 1-D shift exceeds it in {R['recon_rows_const_shift_above_claim']} of {len(RECON)} variations
 (smallest {R['recon_min_equiv_shift_const']:+.2f} C); the Grigull-Tratz 1-D shift exceeds it in {R['recon_rows_GT_shift_above_claim']} of {len(RECON)}
-(smallest {R['recon_min_equiv_shift_GT']:+.2f} C). So the statement that the constant-Nu model misses the claim does
+(smallest {R['recon_min_equiv_shift_GT']:+.2f} C). So the statement that the constant square-channel Nu model misses the claim does
 not depend on the reconstruction, while whether the Grigull-Tratz model meets it does.
 The beta read from Figs. 2 and 3, a factor {FG['fig_beta_factor']:.2f}, lies inside this range and gives {FS['fig_shift_GT_at316']:+.2f} C.
 
 What no perturbation of this kind can test is whether the model structure is the
-paper's: constant oxygen, Le = 1 and Sh = Nu are the paper's assumptions, and the
-first is a break-table row.""")
+paper's: Le = 1 and Sh = Nu are the paper's assumptions, constant oxygen is this page's, and the
+last is a break-table row.""")
 
 # %% [markdown]
 # ### The boundary read
@@ -1813,6 +1864,11 @@ brk("diffusivity left at 300 K", {"beta_reconstructed": beta_n})
 brk("diffusivity left at 300 K", {"fig1_beta_over_base_beta": BETA_F1 / beta_n})
 brk("Fig. 1's line 1 taken for the one of C_G = 0.023", {"fig1_beta": fig1_slope(0.023)})
 brk("Fig. 12 read at the kinks instead of at C = 0.035", {"fig12_drawn_shift_C": drawn_shift("value")[0]})
+brk("Fig. 11's spike taken from Fig. 12's 2-D kink", {"fig11_spike_shift_C": fig11_shift("fig12_2D")})
+brk("Fig. 11's spike read with Fig. 12's reading error",
+    {"fig11_spike_shift_error_C": shift_error("fig11_2D", "value", err_2d=fr("fig12_2D", T_IN, "error"))})
+brk("Fig. 12's 2-D position read with Fig. 11's reading error",
+    {"fig12_drawn_shift_error_C": shift_error("fig12_2D", "value_2", err_2d=0.002)})
 row = "figure abscissae read as 4x/(D Re Pr)"
 FG_4 = figure_groups(CH, unit=0.25)[0]
 brk(row, {k: v for k, v in FG_4.items() if k != "fig_dTad_K"} | figure_set(CH, FG_4))
@@ -1834,6 +1890,7 @@ for row, kw in (("oxygen depleted stoichiometrically", dict(ch=CH_O2)),
                 ("1-D Nusselt number on the radius (x 2)", dict(ch=CH, nu_scale=2.0))):
     Rb = reacting(**kw)
     brk(row, Rb | {"lower_threshold_2d_above_both_1d": low_count(Rb)})
+brk("1-D Nusselt number on the radius (x 2)", figure_set(CH, FG, nu_scale=2.0))
 brk("quad subdivision limit 600 -> 30",
     {"quad_CG_endpoint_error": float(max(abs(CH.lightoff_quad_CG(T, NU_SQ, limit=30)
                                              / CH.lightoff_quad(T, NU_SQ) - 1.0)
@@ -2010,7 +2067,9 @@ for lit, name in [
     ("0.001", "read_point_C_stated_316"), ("314", "sampled_T_fig12_third"), ("316", "paper_TG_inlet_fig1"),
     ("2.4", "fig_shift_GT_at316"), ("2.9", "equiv_shift_GT_at316"),
     ("5.0", "fig_shift_const_at316"), ("5.7", "equiv_shift_const_Nu_at316"),
-    ("6.3", "fig_shift_GT_at340"), ("6.8", "equiv_shift_GT_max"),
+    ("6.3", "fig_shift_GT_at340"), ("6.8", "equiv_shift_GT_at340"),
+    ("2.6", "fig_shift_round_at316"), ("3.1", "equiv_shift_round_at316"),
+    ("9.0", "fig_shift_round_at340"), ("11.2", "equiv_shift_round_at340"),
     ("13.1", "fig_shift_const_at340"), ("15.5", "equiv_shift_const_max"),
 ]:
     claims.says(lit, name)
@@ -2038,8 +2097,11 @@ for lit, name in [
     ("+2.85", "equiv_shift_GT_at316"), ("316", "paper_TG_inlet_fig1"),
     ("+2.42", "fig_shift_GT_at316"), ("+4.97", "fig_shift_const_at316"), ("2.4", "fig_shift_GT_at316"),
     ("2.9", "equiv_shift_GT_at316"), ("5.0", "fig_shift_const_at316"), ("5.7", "equiv_shift_const_Nu_at316"),
+    ("2.6", "fig_shift_round_at316"), ("3.1", "equiv_shift_round_at316"),
     ("314", "sampled_T_fig12_third"), ("424", "fig_dTad_K"), ("1.10", "fig_beta_factor_min"),
-    ("1.19", "fig_beta_factor_max"), ("0.24", "fig1_beta"), ("1.5", "fig12_drawn_shift_C"),
+    ("1.19", "fig_beta_factor_max"), ("0.24", "fig1_beta"), ("1.5", "fig12_drawn_shift_C"), ("0.5", "fig12_drawn_shift_error_C"),
+    ("1.9", "fig11_spike_shift_C"), ("0.4", "fig11_spike_shift_error_C"),
+    ("0.186", "read_fig11_spike"), ("0.180", "read_fig12_2D_kink"),
     ("0.028680", "fluxzero_X_fig9"), ("0.028789", "fluxzero_X_fig8"),
     ("0.029", "paper_Qw_zero_stated"), ("0.003", "paper_Cw_at_rate_maximum"),
     ("0.00261", "rate_max_Cw"), ("+5.72", "equiv_shift_const_Nu_at316"),
