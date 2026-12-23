@@ -176,7 +176,7 @@
     },
     "n_wrong_readings_fit_better": {
       "kind": "exact",
-      "value": 3,
+      "value": 4,
       "margin": 0.02053403430395584,
       "min_margin": 0.01,
       "note": "wrong readings whose mean deviation is below that of the paper's values"
@@ -275,7 +275,7 @@
       "2.7 %"
     ],
     "n_wrong_readings_fit_better": [
-      "3"
+      "4"
     ],
     "fitted_scalar_mean_dev": [
       "0.39 %"

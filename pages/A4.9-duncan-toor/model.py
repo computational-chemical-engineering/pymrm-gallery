@@ -388,7 +388,7 @@ def fick_difference(t, x1_0, x2_0, d_ms, area, length, vol_1, vol_2):
 def toor_difference(t, x1_0, x2_0, d_ms, area, length, vol_1, vol_2):
     """Bulb difference of the independent species with ``[B]`` frozen at the mean.
 
-    The linearised solution (Toor 1957; Taylor and Krishna 1993, Eq. 5.4.14): a
+    The linearised solution (Taylor and Krishna 1993, Eq. 5.4.14): a
     matrix exponential of the constant ``(A/L)(1/V1 + 1/V2)[B]^-1``.
 
     Returns

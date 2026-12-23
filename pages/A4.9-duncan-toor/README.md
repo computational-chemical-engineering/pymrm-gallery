@@ -8,7 +8,7 @@ diffusivity cannot give.** The Maxwell–Stefan equations do give it with consta
 binary measurements, nothing fitted: their mean deviation from the measured mole
 fractions after the start is 0.75 % <!-- claim: mean_abs_dev_after_t0 --> (absolute). Scalar Wilke diffusivities from the
 same constants give the crossing too when a correction flux makes the fluxes sum to
-zero, but then the mean error in the nitrogen difference is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolute), against
+zero, but then the mean error in the nitrogen difference over the five sampled times is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolute), against
 1.4 % <!-- claim: ms_n2_dev --> for Maxwell–Stefan.
 
 - **Structures:** `S3` (1D steady BVP), `S9` (implicit multicomponent flux)
@@ -35,11 +35,12 @@ again.
 
 ## The comparison with the data is the only check on the constants, and a coarse one
 
-It exposes a wrong decade or swapped leading digits in a diffusivity, which more than
-double the mean deviation. It does not expose an error of about ten percent:
-3 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit slightly better than the values of
-the paper. They are 15.8 for 16.8 in D(N2-CO2), 93.3 for 83.3 in D(H2-N2), and
-the geometric (L/A) in place of the effective one (values in the notebook). The constants
+It exposes a lost decade in any of the three diffusivities and 61.8 for 16.8 in
+D(N2-CO2), which more than double the mean deviation. It does not expose every digit
+swap, nor an error of about ten percent: 4 <!-- claim: n_wrong_readings_fit_better --> wrong
+readings fit slightly better than the values of the paper. They are 86.0 for 68.0 in
+D(H2-CO2), 93.3 for 83.3 in D(H2-N2), 15.8 for 16.8 in D(N2-CO2), and the geometric
+(L/A) in place of the effective one (values in the notebook). The constants
 rest on the reading of the paper.
 
 Flux uniformity along the capillary (below 1e-12 <!-- claim: flux_nonuniformity -->)
@@ -75,21 +76,25 @@ implicit Maxwell-Stefan flux and a checked `newton` solve. The composition-depen
 Maxwell-Stefan solution itself is in the paper, which solved it by Newton iteration;
 the page repeats it.
 
-- A scalar law with a positive diffusivity cannot move a species at zero gradient or
-  against its own gradient. This holds for a species that carries the law itself. It does
+- Without a net flux, a scalar law with a positive diffusivity cannot move a species at
+  zero gradient or against its own gradient. This holds for a species that carries the law itself. It does
   not hold for a species taken by difference, nor when a correction flux is added to all
   species. With Wilke diffusivities the mean error in the N2 difference (mole %) is
   9.1 % <!-- claim: fick_n2_dev --> when nitrogen has its own law,
   3.4 % <!-- claim: wilke_n2_by_difference_dev --> with nitrogen by difference,
   2.7 % <!-- claim: wilke_correction_flux_dev --> with a correction flux and
   1.4 % <!-- claim: ms_n2_dev --> for Maxwell-Stefan.
-- These errors belong to Wilke's diffusivities, not to the scalar form. With three constant
-  diffusivities fitted to the same points the correction-flux form has a mean deviation of
-  0.39 % <!-- claim: fitted_scalar_mean_dev --> over all points, below the Maxwell-Stefan prediction. What
+- The error of the correction-flux form belongs to Wilke's diffusivities, not to that
+  form. With three constant diffusivities fitted to these same points it has a mean
+  deviation of 0.39 % <!-- claim: fitted_scalar_mean_dev --> over all points, below the
+  Maxwell-Stefan prediction. A Fick law for nitrogen itself fails with any positive
+  diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
+  flux alone carries it. These constants hold for these runs only: with them no nitrogen
+  could enter a bulb that starts without it, as it does in the paper's Figure 4. What
   Maxwell-Stefan offers here is a prediction from binary data; the four runs do not rule
   out a fitted scalar form.
 - Against the linearisation with [B] frozen at the mean composition (Taylor and Krishna
-  1993, Example 5.4.1; the paper makes the comparison in its Figure 3) the N2 difference
+  1993, Example 5.4.1; the paper makes a similar comparison, with Toor's 1957 approximate solution, in its Figure 3) the N2 difference
   changes by up to 5.0 % <!-- claim: toor_dev_frac --> of its value at the barrier. The
   data do not distinguish the two. The composition dependence of [B] is the whole gap:
   with every pair diffusivity equal, so that [B] is constant, the closed form and the
@@ -120,8 +125,8 @@ notebook prints both.
 - 2026-12-23: "The notebook's break table perturbs each of the five transcribed constants
   by one digit", and the data comparison was called the guard on them. D(H2-CO2) was not
   perturbed, and the rows are digit swaps and lost decades. The comparison does not expose
-  errors of about ten percent:
-  3 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit slightly better than
+  errors of about ten percent, nor 86.0 for 68.0 in D(H2-CO2):
+  4 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit slightly better than
   the values of the paper.
 - 2026-12-23: reuse advice "add Knudsen terms to $[B]$: this becomes the dusty gas model" and
   "add a source term to the residual". The dusty gas model needs all n fluxes, which do not

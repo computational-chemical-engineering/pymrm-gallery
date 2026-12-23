@@ -35,8 +35,8 @@
 # binary measurements, nothing fitted: their mean deviation from the measured mole
 # fractions after the start is 0.75 % (absolute). Scalar Wilke diffusivities from the
 # same constants give the crossing too when a correction flux makes the fluxes sum to
-# zero, but then the mean error in the nitrogen difference is 2.7 % (absolute), against
-# 1.4 % for Maxwell–Stefan.
+# zero, but then the mean error in the nitrogen difference over the five sampled times is
+# 2.7 % (absolute), against 1.4 % for Maxwell–Stefan.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -504,12 +504,13 @@ print(f"the measured difference is largest at {exp_dx.abs().idxmax():.0f} h, the
 # The checks are **not** of equal weight.
 #
 # **1. The comparison with the digitised points of Figure 2 is the only check here
-# that depends on the constants, and it is a coarse one.** It exposes a wrong decade
-# or swapped leading digits in a diffusivity, which more than double the mean
-# deviation (the break table below). It does not expose an error of about ten
-# percent: 3 wrong readings, D(H$_2$-N$_2$) 93.3 for 83.3, D(N$_2$-CO$_2$) 15.8 for
-# 16.8 and the geometric $(L/A)$ for the effective one, each fit slightly better than
-# the values of the paper (printed below the break table). The constants rest on the
+# that depends on the constants, and it is a coarse one.** It exposes a lost decade
+# in any of the three diffusivities and 61.8 for 16.8 in D(N$_2$-CO$_2$), which more
+# than double the mean deviation (the break table below). It does not expose every
+# digit swap, nor an error of about ten percent: 4 wrong readings fit slightly better
+# than the values of the paper (printed below the break table). They are 86.0 for 68.0
+# in D(H$_2$-CO$_2$), 93.3 for 83.3 in D(H$_2$-N$_2$), 15.8 for 16.8 in
+# D(N$_2$-CO$_2$), and the geometric $(L/A)$ in place of the effective one. The constants rest on the
 # reading of the paper, not on this comparison.
 #
 # **2. Grid refinement** on the time-exact `solve_ivp` route, so the time error is
@@ -718,6 +719,7 @@ claims.count("n_injections_flux_within_bound", FLUX_VALS, 1e-10, above=False, mi
 WRONG_READINGS = [
     ("D(H2-N2) 93.3 instead of 83.3", dict(d_ms=with_d(0, 1, 93.3e-6))),
     ("D(N2-CO2) 15.8 instead of 16.8", dict(d_ms=with_d(1, 2, 15.8e-6))),
+    ("D(H2-CO2) 86.0 instead of 68.0", dict(d_ms=with_d(0, 2, 86.0e-6))),
     ("geometric L/A 251.1 instead of effective 258.1", dict(la_eff=LA_GEOM)),
 ]
 
@@ -904,9 +906,9 @@ for (_what, _), _r in zip(WRONG_READINGS, WRONG_RATIOS):
 # `NumJac` Jacobian for the implicit flux, and a checked `newton` solve per capillary
 # state. The page also measures simpler models against the same data.
 #
-# **Against scalar diffusivities.** A scalar law $N_i=-c_t D_i\nabla x_i$ with
-# $D_i>0$ cannot move a species at zero gradient or against its own gradient. This
-# holds for a species that carries the law itself. It does not hold for a species
+# **Against scalar diffusivities.** Without a net flux, a scalar law
+# $N_i=-c_t D_i\nabla x_i$ with $D_i>0$ cannot move a species at zero gradient or
+# against its own gradient. This holds for a species that carries the law itself. It does not hold for a species
 # taken by difference, nor when a correction flux is added to all species: the flux
 # then also depends on the gradients of the others and can run uphill.
 #
@@ -924,12 +926,15 @@ for (_what, _), _r in zip(WRONG_READINGS, WRONG_RATIOS):
 #   crossing and a maximum, with a mean error of 2.7 mole %, against 1.4 mole % for
 #   Maxwell–Stefan.
 #
-# These errors belong to Wilke's diffusivities, not to the scalar form. With three
-# constant diffusivities fitted to these same points, the form with a correction flux
-# has a mean deviation of 0.39 mole % over all points, below the 0.59 mole % of the
-# Maxwell–Stefan prediction. The fit sets the diffusivity of nitrogen to zero, so that
-# the correction flux alone carries it. What Maxwell–Stefan offers here is a prediction
-# from binary data; these four runs do not rule out a fitted scalar form.
+# The error of the correction-flux form belongs to Wilke's diffusivities, not to that
+# form. With three constant diffusivities fitted to these same points it has a mean
+# deviation of 0.39 mole % over all points, below the 0.59 mole % of the
+# Maxwell–Stefan prediction. A Fick law for nitrogen itself fails with any positive
+# diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
+# flux alone carries it. These constants hold for these runs only: with them no nitrogen
+# could enter a bulb that starts without it, as it does in the paper's Figure 4. What
+# Maxwell–Stefan offers here is a prediction from binary data; these four runs do not
+# rule out a fitted scalar form.
 #
 # The paper makes a similar distinction (p. 38): one of Wilke's two methods, as
 # modified by Toor, shows the interaction effects and the other does not.
@@ -1024,7 +1029,7 @@ print(f"mean |error| against the measured N2 difference: linearised "
 # | Different temperature or pressure | `D_MS`: the values hold at 35.2 °C and 1 atm and scale as $1/p$ and about $T^{1.75}$ (Fuller, Schettler and Giddings 1966, page `A4.5`). Changing only `T` or `p` changes nothing in the mole fractions, because $c_t$ cancels |
 # | Non-ideal mixture | in `TwoBulbCell.flux`, replace `grad_x` by $[\Gamma]\nabla x$ with the thermodynamic factor at the face composition, so that $(N) = -c_t [B]^{-1}[\Gamma](\nabla x)$; the order of the matrices matters |
 # | Porous medium instead of an open capillary | not by adding terms to this $[B]$: the wall takes momentum, so the $n$ fluxes are independent and do not sum to zero at uniform pressure. Use the $n \times n$ matrix of the dusty gas model (`A4.3`) |
-# | Add reaction | a source term in the residual of `TwoBulbCell.solve_capillary`, only when the reaction keeps the number of moles; otherwise the closing species is made or consumed, and all $n$ fluxes must be unknowns |
+# | Add reaction | a source term in the residual of `TwoBulbCell.solve_capillary`, only when the reaction keeps the number of moles; otherwise the fluxes no longer sum to zero, and all $n$ fluxes must be unknowns |
 #
 # `ms_b_matrix` and `TwoBulbCell.flux` are the reusable core and are independent
 # of the geometry: any page tagged `struct:S9` can use the same pattern. Keep the
@@ -1063,7 +1068,7 @@ SAYS = {
     "n_points": ["28"], "n_points_after_t0": ["22"],
     "mean_abs_dev_after_t0": ["0.75 %"], "paper_dev_these_runs": ["0.7 %"],
     "wilke_n2_by_difference_dev": ["3.4 %"], "wilke_correction_flux_dev": ["2.7 %"],
-    "n_wrong_readings_fit_better": ["3"], "fitted_scalar_mean_dev": ["0.39 %"],
+    "n_wrong_readings_fit_better": ["4"], "fitted_scalar_mean_dev": ["0.39 %"],
     "fick_n2_dev": ["9.1 %"], "ms_n2_dev": ["1.4 %"], "toor_dev_frac": ["5.0 %"],
     "toor_gap_equal_d": ["below 1e-10"], "exp_n2_diff_ratio": ["between 2.2 and 2.3"],
     "n_injections_flux_within_bound": ["6"],
