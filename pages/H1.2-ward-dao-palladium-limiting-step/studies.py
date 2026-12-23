@@ -22,7 +22,7 @@ N_ROUNDOFF = 256
 N_BASE = 16
 THICK = ((1e-4, "1um"), (1e-3, "10um"), (1e-2, "100um"))
 FRAME_FIG7 = 1.5e-4                          # mol H cm-2 s-1: Fig. 7 frame height
-NCC_MIN = 0.4                                # digitised points below are excluded (fixed before any comparison)
+NCC_MIN = 0.4                                # digitised points below are excluded
 H_FILM = 5.0                                 # cm/s, p. 213
 STUDIES = ("constants", "regime", "thalf", "routes", "testpoint", "figures", "text", "exponents", "langmuir")
 
@@ -72,6 +72,7 @@ def constants(cfg, data):
     out["C31_recomputed_Eq23_Eq30"] = p.Ks0 * math.sqrt(M.ATM) / (math.sqrt(p.k0) * p.Ns * (tp * p.M * M.R_ERG) ** 0.25)
     out["C31_with_M2_R1p987"] = (math.exp(11.65 / 1.987) * math.sqrt(M.ATM)
                                  / (math.sqrt(p.k0) * p.Ns * (tp * 2.0 * M.R_ERG) ** 0.25))
+    out["C31_with_M2_R1p987_Ns_formula"] = out["C31_with_M2_R1p987"] * p.Ns / out["Ns_from_Nb_formula"]
     out["P2_fig8_atm"] = P2_FIG8
     jx = 1e-3 / (2.0 if cfg.eq35_J_per_H2 else 1.0)      # the example flux, mol H cm-2 s-1
     out["h1_Eq35_cm_s"] = jx * M.R_ATM * 673.0 / (4.0 * 1.0 * 1.0)
@@ -286,7 +287,33 @@ def _figure_model(cfg, reading, data, ncc_min=NCC_MIN, abscissa="T_nominal_K", f
 
 
 FIGS = ("fig5a", "fig5b", "fig7", "fig9b", "fig10b")
-THRESH = {"fig5a": 0.02, "fig5b": 0.02, "fig7": 0.005, "fig9b": 0.01, "fig10b": 0.01}   # C8, fixed before the run
+THRESH = {"fig5a": 0.02, "fig5b": 0.02, "fig7": 0.005, "fig9b": 0.01, "fig10b": 0.01}   # C8, CHOSEN
+FLUX_FIGS = ("fig5a", "fig5b", "fig7")                                                    # the figures that plot fluxes
+MISS10B = ((10, 473, "10um_473"), (100, 420, "100um_420"), (100, 450, "100um_450"), (100, 473, "100um_473"))
+
+
+def _fig10b_misses(cfg, d, dev):
+    """The Fig. 10b symbols one by one: the four that reading L misses, the rest, and the P2 that would give the four.
+
+    ``d`` holds the rows compared and ``dev`` their absolute deviations. The P2 values are nan where no P2 between 0
+    and the paper's 8e-6 atm criterion (p. 218) gives the four plotted coverages.
+    """
+    out, rest, p2s, dj = {}, np.ones(len(d), bool), [], []
+    for L_um, T, tag in MISS10B:
+        at = np.flatnonzero((d["P1_atm"] == 1) & (d["thickness_um"] == L_um) & (d["T_nominal_K"] == T))[0]
+        rest[at] = False
+        out[f"fig10b_dev_{tag}"] = float(dev[at])
+        c, L, read = case(cfg, T), L_um * 1e-4, float(d["theta2_digitised"].iloc[at])
+        r = find_roots(lambda q: M.solve_chain(c, L, 1.0, float(q))["theta2"] - read, 0.0, 8e-6, n_scan=3, xtol=1e-13)
+        p2s.append(r["roots"][0] if r["roots"] else float("nan"))
+        dj.append(abs(M.solve_chain(c, L, 1.0, float(p2s[-1]))["J"] / M.solve_chain(c, L, 1.0)["J"] - 1.0)
+                  if r["roots"] else float("nan"))
+    out["fig10b_rest_max"] = float(dev[rest].max())
+    out["fig10b_n_within"] = int((dev <= THRESH["fig10b"]).sum())
+    out["fig10b_n_miss"] = len(dev) - out["fig10b_n_within"]
+    out["fig10b_P2_min"], out["fig10b_P2_max"] = float(np.min(p2s)), float(np.max(p2s))
+    out["fig10b_P2_dJ"] = float(np.max(dj))
+    return out
 
 
 def figures(cfg, data):
@@ -297,20 +324,16 @@ def figures(cfg, data):
             out[f"{f}_score_{r}"] = max(res[f])
             out[f"{f}_n"] = len(res[f])
         out[f"ratio_min_{r}"], out[f"ratio_max_{r}"] = min(ratios), max(ratios)
-    if set(cfg.readings) == set(M.READINGS):     # which of the three readings tested pass every C8 threshold
+    if set(cfg.readings) == set(M.READINGS):     # which of the three readings tested pass the thresholds of the flux figures
         out["readings_passing"] = "".join(r for r in M.READINGS
-                                          if all(out[f"{f}_score_{r}"] <= THRESH[f] for f in FIGS))
+                                          if all(out[f"{f}_score_{r}"] <= THRESH[f] for f in FLUX_FIGS))
         out["rejected_min_factor"] = min(out[f"{f}_score_{r}"] / THRESH[f] for r in ("U", "Z")
-                                         for f in ("fig5a", "fig5b", "fig7", "fig10b"))
+                                         for f in FLUX_FIGS)
     ch = cfg.reading
-    # Fig. 10b: symbols on the top frame line (theta2 = 1) are read above full coverage, where no model value can follow
-    res10, _ = _figure_model(cfg, ch, data, figs=("fig10b",))
-    reads, dev = np.array(res10["fig10b_reads"]), np.array(res10["fig10b"])
-    out["fig10b_read_max"] = float(reads.max())
-    out["fig10b_n_above_one"] = int((reads > 1.0).sum())
-    out["fig10b_score_le_one"] = float(dev[reads <= 1.0].max())
-    out["fig10b_score_all_points"] = max(_figure_model(cfg, ch, data, ncc_min=0.0, figs=("fig10b",))[0]["fig10b"])
-    out["fig10b_score_Tdig"] = max(_figure_model(cfg, ch, data, abscissa="T_digitised_K", figs=("fig10b",))[0]["fig10b"])
+    d10 = data["fig10b"][data["fig10b"]["ncc"] >= NCC_MIN]
+    out.update(_fig10b_misses(cfg, d10, np.array(_figure_model(cfg, ch, data, figs=("fig10b",))[0]["fig10b"])))
+    resT, _ = _figure_model(cfg, ch, data, abscissa="T_digitised_K", figs=("fig5a", "fig5b"))
+    out["fig5a_score_Tdig"], out["fig5b_score_Tdig"] = max(resT["fig5a"]), max(resT["fig5b"])
     # the p. 215 formula value of Ns in place of Table 1's, under the CHOSEN reading
     ns_formula = cfg.p.Nb ** (2.0 / 3.0) / M.N_AV ** (1.0 / 3.0)
     resN, _ = _figure_model(replace(cfg, p=replace(cfg.p, Ns=ns_formula)), ch, data, figs=("fig5a", "fig7"))
@@ -320,7 +343,7 @@ def figures(cfg, data):
         for tag, cf, kw in (("Ns_formula", cfgN, {}), ("Tdig", cfg, {"abscissa": "T_digitised_K"})):
             out[f"rejected_min_factor_{tag}"] = min(
                 max(_figure_model(cf, r, data, figs=(f,), **kw)[0][f]) / THRESH[f]
-                for r in ("U", "Z") for f in ("fig5a", "fig5b", "fig7", "fig10b"))
+                for r in ("U", "Z") for f in FLUX_FIGS)
     for f in FIGS:
         out[f"{f}_score"] = out[f"{f}_score_{ch}"]
         out[f"{f}_margin"] = THRESH[f] - out[f"{f}_score"]
