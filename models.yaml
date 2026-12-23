@@ -8680,10 +8680,10 @@ models:
     description: >
       The porous-electrode model of Biesheuvel and Bazant for capacitive charging, with double layers that take salt
       out of the pores, against two transmission lines in which the salt stays constant. The line with a
-      voltage-dependent capacity holds within 11 % <!-- claim: a_rule --> in the charge while the double layers want
-      less than a third of the salt in the pores, about 0.08 <!-- claim: rule_v --> V in the paper's example. At the
+      voltage-dependent capacity holds within about 12 % <!-- claim: a_rule_all --> in the charge in the cases run, while the double layers
+      want less than a third of the salt in the pores, about 0.08 <!-- claim: rule_v --> V in the paper's example. At the
       paper's `0.26 V` it gives twice the charge of the model after one diffusion time. The page adds conduction along
-      the pore walls, which the model leaves out, and shows what it changes.
+      the pore walls, which the model leaves out, with the terms of Shocron and Suss (2017), and shows what it changes.
     section: J
     status: planned
     tier: T1

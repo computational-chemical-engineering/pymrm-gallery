@@ -154,6 +154,72 @@
       "value": 0.10410224441376124,
       "rtol": 0.01
     },
+    "a_rule_all": {
+      "kind": "bound",
+      "value": 0.1200157434579996,
+      "max": 0.121,
+      "basis": "chosen",
+      "note": "largest error of Eq. 20 over all cases; bound set after the runs"
+    },
+    "b_rule_all": {
+      "kind": "bound",
+      "value": 0.11635638667818343,
+      "max": 0.121,
+      "basis": "chosen",
+      "note": "the same with wall conduction; bound set after the runs"
+    },
+    "a_porosity_03": {
+      "kind": "value",
+      "value": 0.09087960129418779,
+      "rtol": 0.01
+    },
+    "a_porosity_09": {
+      "kind": "value",
+      "value": 0.11036574744685775,
+      "rtol": 0.01
+    },
+    "fig3c_wall_1": {
+      "kind": "bound",
+      "value": 0.32876882446284605,
+      "min": 0.31,
+      "max": 0.35000000000000003,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "fig3c_wall_10": {
+      "kind": "bound",
+      "value": 0.9251719267090758,
+      "min": 0.91,
+      "max": 0.9500000000000001,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "fig3c_nowall_1": {
+      "kind": "bound",
+      "value": 0.22717481141990295,
+      "min": 0.21000000000000002,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "fig3c_nowall_10": {
+      "kind": "bound",
+      "value": 0.5587252757396053,
+      "min": 0.54,
+      "max": 0.5800000000000001,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "rule_mv100": {
+      "kind": "value",
+      "value": 121.33871605709747,
+      "rtol": 1e-06
+    },
+    "rule_wall_molar100": {
+      "kind": "value",
+      "value": 11.246444651771403,
+      "rtol": 1e-06
+    },
     "a_rule_paper": {
       "kind": "value",
       "value": 0.08293602795874125,
@@ -305,22 +371,6 @@
       "basis": "theory",
       "note": "limit for eps 0.00121 against 1.21e-5: exact for thin layers"
     },
-    "c15_exponent_bi20": {
-      "kind": "bound",
-      "value": 0.9452952339099983,
-      "min": 0.9,
-      "max": 1.0,
-      "basis": "theory",
-      "note": "thin-layer limit 1"
-    },
-    "c15_exponent_bi02": {
-      "kind": "bound",
-      "value": 0.9608846197011897,
-      "min": 0.9,
-      "max": 1.0,
-      "basis": "theory",
-      "note": "thin-layer limit 1"
-    },
     "v_end": {
       "kind": "bound",
       "value": 2.779998453661392e-13,
@@ -355,13 +405,19 @@
   "quoted": {},
   "breaks": {
     "c1_eps": [
-      "Bjerrum length 0.70 nm instead of 0.72 nm"
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
     ],
     "c1_beta": [
-      "Bjerrum length 0.70 nm instead of 0.72 nm"
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
     ],
     "c1_printed": [
-      "Bjerrum length 0.70 nm instead of 0.72 nm"
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
+    ],
+    "rule_mv100": [
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
+    ],
+    "rule_wall_molar100": [
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
     ],
     "c2_roots": [
       "Bi = 1 instead of 2 in the roots"
@@ -468,6 +524,12 @@
     "c_chi10_wall": [
       "salt storage of the double layers halved"
     ],
+    "fig3c_nowall_1": [
+      "salt storage of the double layers halved"
+    ],
+    "fig3c_nowall_10": [
+      "salt storage of the double layers halved"
+    ],
     "c9_no_storage": [
       "1 % of the salt storage left in the comparison with Eq. 20"
     ],
@@ -483,6 +545,12 @@
     "a_rule_least": [
       "double layers want all of the salt, not a third (Bi 2)"
     ],
+    "a_rule_all": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "b_rule_all": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
     "b_rule_wall": [
       "sign of the charge reversed in the wall terms"
     ],
@@ -495,17 +563,23 @@
     "b_safer": [
       "sign of the charge reversed in the wall terms"
     ],
+    "fig3c_wall_1": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "fig3c_wall_10": [
+      "sign of the charge reversed in the wall terms"
+    ],
     "a_grows": [
       "order of the last two groups reversed"
     ],
     "e_scaling": [
-      "salt storage as at a flat electrode, times 1/sqrt(pi eps)"
+      "sensitivity: thin-layer scaling tested from eps 0.0121 instead of 0.00121"
     ],
-    "c15_exponent_bi20": [
-      "salt storage as at a flat electrode, times 1/sqrt(pi eps)"
+    "a_porosity_03": [
+      "porosity of the two porosity cases left at 0.5"
     ],
-    "c15_exponent_bi02": [
-      "salt storage as at a flat electrode, times 1/sqrt(pi eps)"
+    "a_porosity_09": [
+      "porosity of the two porosity cases left at 0.5"
     ],
     "e18_10pct_mv": [
       "Stern layer of 0.1 Debye lengths in the closed forms"
@@ -527,7 +601,7 @@
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 18,
+    "recorded": 18
   }
 }

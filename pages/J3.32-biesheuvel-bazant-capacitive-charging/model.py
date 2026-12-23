@@ -35,9 +35,9 @@ class Case:
     delta : float
         Stern-layer thickness over Debye length (0: no Stern layer).
     wall : bool
-        Add conduction along the pore walls (the page's addition).
-    q_sign, wall_factor : float
-        Sign of the charge and size of the excess in the wall terms.
+        Add conduction along the pore walls (the terms of Shocron and Suss 2017, Eqs. 13 and 14).
+    q_sign : float
+        Sign of the charge in the wall terms.
     salt_storage : float
         Factor on the salt taken up by the double layers.
     scheme : str
@@ -52,7 +52,6 @@ class Case:
     delta: float = 0.0
     wall: bool = False
     q_sign: float = 1.0
-    wall_factor: float = 1.0
     salt_storage: float = 1.0
     scheme: str = "sdirk2"
 
@@ -270,7 +269,7 @@ class Electrode:
         gc, gp, cf = self.G @ c + self.g_out, self.G @ phi, self.M_ @ c + self.m_out
         a, b, s, e = np.ones_like(K), 0.0, cf, 0.0
         if k.wall:   # excess ions of the diffuse layers move with their electrochemical potential
-            f = k.eps * k.wall_factor
+            f = k.eps
             g = f * k.q_sign
             a, b, s, e = 1 + self.Me @ (f * w / c), self.Me @ (g * q), cf + self.Me @ (f * w), self.Me @ (g * q / c)
         J, I = -K * (a * gc + b * gp), -K * (s * gp + e * gc)
@@ -598,20 +597,6 @@ def paper_events(full, line, case):
         out[f"{tag}_full"] = one_root(lambda s: f("q", s) - frac * qe, 1.0, 59.0)
         out[f"{tag}_const"] = one_root(lambda s: float(ql(np.log(s))) - frac * qe, 0.5, 59.0)
     return out
-
-
-def closure_rows(eps=0.121, c=0.5, d=-4.0, c_t=-1.0, d_t=-3.0):  # codehealth: allow params -- the state named in the check table
-    """Eqs. 23 and A18 of the repository copy at one state, for the rows of the check table that hold them.
-
-    No result of the page uses these two equations: Eqs. 14 and A10 to A13 are solved.
-    """
-    r = np.sqrt(c)
-    q_t = -(np.sinh(d / 2) / r * c_t + r * np.cosh(d / 2) * d_t)
-    w_t = 2 * np.sinh(d / 4) ** 2 / r * c_t + r * np.sinh(d / 2) * d_t
-    lap_c, div_i = c_t + eps * w_t, eps * q_t
-    left = (1 - eps / r * np.tanh(d / 4)) * c_t
-    return {"eq23_printed_residual": left - lap_c - eps * np.tanh(d / 2) * div_i, "lambda_diff_exact": w_t / q_t,
-            "A18_printed": -np.tanh(d / 4) * (1 + np.tanh(d / 4) / r * c_t / q_t)}
 
 
 def voltage_limit(salt_mM, pore_nm, group=1 / 3, lambda_B=0.72e-9, V_T=25.693):  # codehealth: allow params -- laboratory inputs with their constants

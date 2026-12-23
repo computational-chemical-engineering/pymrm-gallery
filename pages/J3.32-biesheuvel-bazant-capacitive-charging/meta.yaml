@@ -23,17 +23,27 @@ reference:
   note: >
     Read in the repository copy (author manuscript, own page numbers): Eqs. 1-11 (pp. 6-8), 12-15 (pp. 8, 9),
     16-18 (p. 10), 19, 20 (p. 11), 21 (p. 12), parameters (p. 13), Figs. 3 and 4 (p. 14), A10-A14 (pp. 19, 20). The
-    numerical limit of the constant-salt line and the wall-conduction terms are the page's own. No PDF and no
+    numerical limit of the constant-salt line is the page's own; the wall-conduction terms are those of Shocron and
+    Suss (2017). No PDF and no
     page image is stored in the repository.
 
 also_read:
   - authors: ["Bazant, M. Z.", "Thornton, K.", "Ajdari, A."]
     year: 2004
     container: "Physical Review E 70, 021506"
-    note: "Read in the arXiv version cond-mat/0401118v1: Eq. 8 (PDF p. 6), Eq. 127 (p. 20), Eqs. 130 and 131 (p. 21). Its length L is that of a flat cell."
+    note: "Read in the arXiv version cond-mat/0401118v1: Eq. 8 (PDF p. 6), Eq. 127 (p. 20), Eqs. 130 and 131 (p. 21). Its length L is half the gap between two flat electrodes."
+  - authors: ["Shocron, A. N.", "Suss, M. E."]
+    year: 2017
+    container: "Journal of Physics: Condensed Matter 29, 084003"
+    doi: "10.1088/1361-648X/29/8/084003"
+    note: "Journal version: Eqs. 13 and 14 (p. 3), the wall terms; Fig. 3 and its conditions (p. 5)."
+  - authors: ["Shocron, A. N.", "Suss, M. E."]
+    year: 2020
+    container: "EPL 130, 34003"
+    note: "Conclusions: volume-averaged models against two-dimensional pore models."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 130
+runtime_seconds: 140
 datasets:
   - biesheuvel2010-fig3-profiles.csv
   - biesheuvel2010-fig4a-solid.csv
@@ -45,6 +55,7 @@ validation:
   - "every row of the two check tables (spectral elements with Radau steps; finite volumes with BDF; neither uses the page's code) agrees within its rtol before the first result"
   - "at low voltage the full model gives the Fourier series of Eq. 18, at second order"
   - "second order in grid and time step together, and the extrapolated values against the spectral route"
+  - "Fig. 3c of Shocron and Suss (2017), a published run with wall conduction, read by eye"
   - "without salt storage the full model gives the constant-salt line; after long times the closed forms of charge and salt"
   - "charge and salt balances close to round-off (identities)"
   - "each claim that is not an identity has a break row that moves it"
@@ -60,5 +71,6 @@ agreement: >
 
 caveats: >
   A model study without measurements. The paper's own case lies outside the assumptions of its model. The rule holds for a
-  voltage step, the charge, and the pore ratios and Biot numbers that were run; ion crowding is not included. The wall
-  terms assume continuous walls along the pore. The ion currents of Figs. 4a and 4b are stored but not scored.
+  voltage step, the charge, and the pore ratios and diffusion layers that were run; ion crowding is not included. The wall
+  terms assume continuous walls along the pore. The ion currents of Figs. 4a and 4b are stored but not scored;
+  they agree less well with the model, and the cause is not established.
