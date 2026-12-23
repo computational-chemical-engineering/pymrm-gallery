@@ -11,8 +11,8 @@ source:
     The equations are those of McGraw (1997): Eqs. 1, 2, 8-11 (pp. 256-259), Eqs. 13a and 14 (p. 260),
     Eqs. A1-A10 with A5 corrected to P(1,n-1) (p. 264), Eqs. B1-B3, and Table 1 (p. 264); and of
     Marchisio and Fox (2005), J. Aerosol Sci. 36, 43-73, doi 10.1016/j.jaerosci.2004.07.009: Eqs. 23-26
-    (p. 51) and the nodes printed on p. 54. The closed form of N-node QMOM for pure growth and the gamma
-    reading of the Laguerre higher moments are the page's own, verified on the page. The values are
+    (p. 51) and the nodes printed on p. 54. The closed form of N-node QMOM for pure growth integrates
+    Eqs. 25 and 26 of Marchisio and Fox; the gamma reading of the Laguerre higher moments is McGraw's p. 259. The values are
     computed from these equations by a second route, not read from the papers.
   licence: "computed values (no text, figure or page image reproduced)"
 acquisition:

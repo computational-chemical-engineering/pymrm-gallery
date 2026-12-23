@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -42,6 +43,24 @@ def test_inversion_returns_the_concentrations():
     c = rng.random((50, 3)) * 0.1
     f = M.f_of_c(c, M.K_EX)
     assert np.max(np.abs(M.c_of_f(f, M.K_EX) - c)) < 1e-14
+
+
+def test_restart_from_a_bed_profile_equals_one_run():
+    """Loading to tau = 3 and a second run from that profile with pure solvent give the state of one run with the switch."""
+    pulse = S.cin_pulse()
+    for sch in ("upwind", "minmod"):
+        one = M.Chromatogram(100, 6.0, scheme=sch).run(pulse, S.ZERO, [3.0, 5.0])
+        two = M.Chromatogram(100, 6.0, scheme=sch).run(S.cin_const(S.ZERO), one[3.0], [2.0])[2.0]
+        assert np.max(np.abs(one[5.0])) > 1e-2
+        assert np.max(np.abs(two - one[5.0])) < 1e-12
+
+
+def test_initial_state_is_uniform_or_a_profile_of_the_grid():
+    """A uniform state equals its tiled profile bit for bit; another shape raises."""
+    ch = M.Chromatogram(20, 1.0)
+    assert np.array_equal(ch.initial(S.FEEDV), ch.initial(np.tile(S.FEEDV, (20, 1))))
+    with pytest.raises(ValueError):
+        ch.initial(np.zeros((19, 3)))
 
 
 def test_march_at_n100_reproduces_the_check_values_and_conserves():

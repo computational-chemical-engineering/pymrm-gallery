@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
-# description: "The fixed pivot technique for aggregation and breakage rebuilt from the paper: two of M0, M1 and M2 kept by an in-range split, the remaining moment receiving a per-event error with a sign fixed by the pair, and comparisons with the paper at printed states and under chosen readings."
+# description: "The fixed pivot technique for aggregation and breakage keeps two moments in each split of a new particle; the remaining one of M0, M1 and M2 gets an error per split with a sign fixed by the pair. On the paper's grid of ratio 2, keeping numbers and mass over-predicts M2; keeping mass and v^2 gives it exactly for the constant, sum and pre-gel product kernels when the starting moments match and no aggregate outgrows the grid."
 # categories: [sec:J, struct:S11, tier:T1, data:tier6]
 # date: 2026-12-21
 # ---
@@ -26,23 +26,25 @@
 #
 # **Catalog ID:** `J2.4` · **Structures:** `S11` · **Tier:** T1
 #
-# Kumar and Ramkrishna (1996) discretise the population balance for aggregation and breakage on fixed
-# pivots: each new particle is shared between the two pivots around it so that two chosen properties,
-# here two of numbers ($v^0$), mass ($v^1$) and $v^2$, are kept exactly (their Eq. 21). The paper shows
-# the technique for the constant, sum and product aggregation kernels and for binary breakage, and argues
-# from Figs. 8 and 9 that the choice of the two preserved properties decides the quality of the result.
-# This page rebuilds the technique from the paper alone and measures what the choice buys.
+# **Keeping two moments is an identity, not an accuracy. The fixed pivot technique of Kumar and Ramkrishna
+# (1996) splits each aggregate that falls between two sizes of the grid so that the split keeps two chosen
+# moments of the size distribution: of the number $M_0$, the mass $M_1$ and the sum of squared volumes $M_2$,
+# the one left out gets an error in each split, with a sign fixed by the chosen pair, and through it a kept
+# moment can drift too ($M_2$, when number and $M_2$ are kept). On the paper's coarse grid, each size twice the
+# one before, and from a start $n \propto v\,e^{-v/v_0}$, keeping number and mass over-predicts $M_2$
+# 1.25 <!-- claim: k6_p01_M2_N0.074 -->-fold for a constant aggregation rate when 7.4 % of the particles are left, and
+# 14.7 <!-- claim: k8_ratio_0039 -->-fold for a rate proportional to the summed volume when 3.9 % are left.
+# Keeping mass and $M_2$ gives $M_2$ exactly for these two rates, and before gelation for a rate proportional to
+# the product of the volumes, because the exact equation for $M_2$ then contains no other moment, provided that
+# the starting moments match and no aggregate outgrows the grid. That the moments outside the pair suffer is the
+# paper's own expectation (pp. 1314, 1316), and it reports two of the signs (p. 1325); the closed form of the
+# error and the closure argument are derived here.**
 #
-# **Keeping two moments is an identity, not an accuracy. Of $M_0$, $M_1$ and $M_2$, the moment outside the
-# pair carries the in-range split error per event, with a sign fixed by the chosen pair. With mass and $v^2$
-# kept, closure gives exact $M_2$ for the constant, sum and pre-gel product kernels when the starting moments
-# match and all births are represented. The paper calls its constant- and sum-kernel results "extremely
-# accurate" in Figs. 8 and 9. With numbers and mass kept on the paper's coarse grid, $M_2$ is
-# over-predicted and the product kernel loses mass before the exact gel point. With numbers and mass kept, Eq. 42 at a grid ratio of 2
-# is the paper's Eq. 15 (Hounslow et al.) once the last summation limit of Eq. 15 is corrected. For the sum
-# kernel with numbers and mass, the measured $M_2$ error order from $q = 8$ to 16 is near two at the first sampled
-# state and lower at the later sampled states.**
-# The numbers behind each sentence are computed below and listed in the Results summary.
+# The paper argues from Figs. 8 and 9 that the choice of the two preserved properties decides the quality of
+# the result, and calls its mass-and-$v^2$ results there "extremely accurate" (p. 1325). This page rebuilds
+# the technique from the paper alone and measures what the choice buys. It also compares Eq. 42 at a grid
+# ratio of 2 with the paper's reprint of Hounslow et al. (Eq. 15, R3) and measures the order of the
+# numbers-and-mass error under refinement (R8).
 #
 # The class covered: pure aggregation and pure breakage on a geometric grid of pivots, with no growth
 # and no nucleation term.
@@ -117,6 +119,14 @@ def say(text, **v):
 # the paper reprints as its Eq. 15; the paper lets the reader choose two properties for the split via
 # Eq. 21 and shows that the choice matters (pp. 1317, 1319, 1325).
 #
+# That the moments outside the pair suffer is the paper's own expectation. Of Eq. 15 it writes: "Since these
+# equations cannot result in the correct discrete equation for other moments, it is to be expected that those
+# moments and corresponding densities will not be predicted well" (p. 1314), and of discretization in general
+# that "stressing accuracy on some properties [...] must necessarily relax on others" (p. 1316). The paper also
+# reports two of the signs: $M_2$ over-predicted with numbers and mass, mass lost with numbers and $v^2$ (p. 1325).
+# The closed form of the excess, which fixes its sign in every split (R2), and the closure argument (R7) are
+# derived on this page; they were not found in the paper.
+#
 # The question here is what the exact preservation of two moments buys and what it gives up, measured
 # against the paper's own claims at the states it prints. The page derives where the error goes per
 # event, checks the reduction to Eq. 15 and the reprint of Batterham et al. (Eq. 14), and solves the
@@ -175,9 +185,12 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# For the aggregation comparisons in Figs. 5-9 the paper omits the kernel prefactor, $N_0$, $v_0$ and the
-# largest pivot. It also omits its time integrator and tolerance. Figs. 5-7 print times and the
-# corresponding degrees of aggregation $N(t)/N(0)$. The page works in dimensionless form and places the
+# For the aggregation comparisons in Figs. 5-9 the paper writes the sum and product kernels without a
+# prefactor (p. 1323), and the page found no value of $N_0$, $v_0$, the largest pivot,
+# the time integrator or its tolerance in its text and captions. The plotted initial condition of Fig. 12(a) (sum kernel,
+# p. 1330) could be read for $v_0$ (the volume at its maximum, by Eq. 44) and for $N_0$ (its height); the page
+# did not read it and does not need it. Figs. 5-7 print times and the corresponding
+# degrees of aggregation $N(t)/N(0)$. The page works in dimensionless form and places the
 # printed states of Figs. 5-7 by their $N(t)/N(0)$ through the closed form of $M_0$:
 #
 # - CHOSEN: $v_0 = N_0 = Q_0 = 1$. Constant kernel $Q = 1$, $M_0 = 1/(1+T)$ with $T = Q_0N_0t/2$; sum kernel
@@ -211,7 +224,7 @@ print(f"Radau rtol {C0.rtol:g}; largest sum-kernel pivot 2^{C0.xm_sum}; fine gri
 #
 # The paper has no tables; its results are figures. The page uses three datasets, each with a provenance
 # sidecar: the printed $(t, N(t)/N(0))$ states of Figs. 3(b), 5, 6 and 7 (transcribed as printed, tier 2);
-# the last three symbol columns of Fig. 8 and the symbol columns of Fig. 9, DIGITISED (tier 4, readings of
+# three late symbol columns of Fig. 8 (the final one, on the right frame of the figure, is not digitised) and the symbol columns of Fig. 9, DIGITISED (tier 4, readings of
 # model output, never data); and the independent check values of a second route. No experimental data
 # enter the page. The Fig. 9 + marker (the legend of Fig. 9, p. 1326, assigns it to preservation of mass and $v^2$) at the last column was converted
 # from the pixel position the digitiser recorded, with the same calibration.
@@ -313,17 +326,19 @@ say("The two printed pairs of each kernel admit one time scale: the overlaps are
 # - (0,2): $a x_i + b x_{i+1} - v = -(v - x_i)(x_{i+1} - v)/(x_i + x_{i+1}) \le 0$: the mass excess is nonpositive;
 # - (1,2): $a + b - 1 = (v - x_i)(x_{i+1} - v)/(x_i x_{i+1}) \ge 0$: the number excess is nonnegative.
 #
-# Each is of order $(\ln s)^2$ relative to $v^2$, $v$ and 1. These are the page's derivations, checked below
+# Each is of order $(\ln s)^2$ relative to $v^2$, $v$ and 1. Relative to what the event adds to $M_2$, $2x_jx_k$, the
+# (0,1) excess is larger when the partners are unequal: for $x_k < (s-1)x_j$ on a geometric grid it is
+# $\tfrac12\left[(s-1) - x_k/x_j\right]$, first order in $s - 1$. These are the page's derivations, checked below
 # against the weights themselves.
 
 # %%
-say("Identity check of Eq. 21 against Eq. 12 (three kernels, three pairs, two grids, a state with no "
+say("Identity check of Eq. 21 against Eq. 12 (three kernels, all <<np:d>> pairs of `model.PAIRS`, two grids, a state with no "
     "aggregate past the last pivot): worst relative defect below 1e-13 (here <<d:.1e>>). The closed forms of "
     "the excess against the weights over <<n:d>> sampled events: worst gap below 1e-13 (here <<g:.1e>>) "
     "relative to $v^\\mu$; the sign "
     "holds for <<ns:d>> of <<n:d>>. One event, $v = 5$ in $[4, 8]$: excess <<e1:g>> ($v^2$, pair (0,1)), "
     "<<e2:g>> (mass, (0,2)), <<e3:g>> (numbers, (1,2)).",
-    d=B["k2_identity"], n=B["k3_n_events"], g=B["k3_formula_gap"], ns=B["k3_n_sign"],
+    d=B["k2_identity"], np=len(M.PAIRS), n=B["k3_n_events"], g=B["k3_formula_gap"], ns=B["k3_n_sign"],
     e1=B["k3_e01"], e2=B["k3_e02"], e3=B["k3_e12"])
 
 # %% [markdown]
@@ -380,8 +395,9 @@ say("Numbers and mass over-predict $M_2$ by the factors <<a:.4f>> and <<b:.4f>>;
     i=B["k6_p12_M0_N8e-4"], x=B["k6_exact_dev"])
 
 # %% [markdown]
-# **Fig. 8.** The figure's initial condition and time scale are not printed. The page compares, at the
-# three last symbol columns, the ratio symbol/line read from the figure with its own ratio at the same
+# **Fig. 8.** The figure's initial condition and time scale are not printed. The page compares, at
+# three late symbol columns ($M_2/M_2(0)$ of the line as in the table below; the fourth and final one, on the right
+# frame of the figure, is not used), the ratio symbol/line read from the figure with its own ratio at the same
 # $M_2/M_2(0)$ of the line, under three readings of the initial condition, none of them called the paper's:
 # Eq. 44 with each pair's own projection and $M_2$ against the exact $M_2$ (CHOSEN, as in R5); a
 # monodisperse start; and H, one initial array for every pair (the (0,1) projection of Eq. 44) with each
@@ -540,8 +556,8 @@ say("Under the CHOSEN reading the (0,1) diamonds lie <<a0:+.1%>> to <<a1:+.1%>> 
     rs=F9R["square"], qe=B["c2_p02_M2r_tau4.5"])
 say("**The end time.** The (0,1) over-prediction at the end of Fig. 9 is <<e:.2f>>-fold at $\\tau = 4.5$ (CHOSEN, "
     "$t = 90$ at 0.05). On the time scale of the first printed Fig. 6 state the same end time $t = <<t:g>>$ is "
-    "$\\tau$ = <<ta:.3f>>, where it is <<ea:.2f>>-fold (<<d:+.1%>>): the end time is a reading, and the printed "
-    "digits printed for the CHOSEN value are not more certain than that spread.",
+    "$\\tau$ = <<ta:.3f>>, where it is <<ea:.2f>>-fold (<<d:+.1%>>): the end time is a reading, and the digits "
+    "printed for the CHOSEN value are not more certain than that spread.",
     e=B["k9_M2r_top"], t=C0.fig9_t_end, ta=B["k9_tau_alt"], ea=B["k9_M2r_tau_alt"],
     d=B["k9_M2r_tau_alt"] / B["k9_M2r_top"] - 1)
 
@@ -553,7 +569,7 @@ say("**The end time.** The (0,1) over-prediction at the end of Fig. 9 is <<e:.2f
 # rates of $M_1$ and $M_2$ exact per event (Eq. 12 for $\mu = 1, 2$) reproduces $M_2(t)$ for all three kernels
 # while their moments are finite, and for the product kernel it suffices to keep the $M_2$ rate and match its
 # starting value. Closure accounts for the page's (1,2) agreement, with the numerical deviations reported in
-# R4 and R5. The paper calls its (1,2) values in Figs. 8 and 9 "extremely accurate".
+# R4 and R5. The paper calls its (1,2) results in Figs. 8 and 9 "extremely accurate" (p. 1325).
 #
 # ### R8. Refinement on nested grids
 #
@@ -618,6 +634,26 @@ say("At $s = 1.05$ the numbers-and-mass error of $M_2$ at the end of Fig. 9 is <
     e=B["k11_err_last"], m=0.05 - B["k11_err_last"], f=B["k11_flip_s"], nr=B["k11_n_roots"])
 
 # %% [markdown]
+# **The paper's own explanation and cures.** A uniformly fine grid is not the paper's only remedy. Section 4.4
+# (pp. 1327-1328) locates the over-prediction where the number density falls steeply across a section: there
+# "the front moves to larger sizes at a faster rate than its actual rate", and the more strongly the
+# kernel depends on size, the larger the over-prediction. It proposes two strategies. Section 5 (p. 1328, Fig. 12)
+# refines the grid at large sizes and coarsens it at small ones: for the sum kernel at $N/N_0 = 0.61$ and the same
+# 40 size ranges this "has improved the accuracy substantially without changing the computation time". For the
+# second, a technique sensitive to the variation of the density within a section, the paper refers to its Part II
+# (the moving pivot), which was not read for this page. The page tests neither.
+
+# %%
+say("How this page relates to that account. With numbers and mass kept at $s = 2$, $M_2$ is over-predicted "
+    "<<a:.2f>>-fold for the constant kernel at $N/N_0 = 0.074$, <<b:.2f>>-fold for the sum kernel at 0.37 and "
+    "<<c:.2f>>-fold for the product kernel at 0.8 (cutoff target $10^6$): the kernels that depend more strongly on size are further "
+    "off after less aggregation, in the order the paper gives for the densities. The page's own account is for "
+    "$M_2$ only. For these three kernels the $M_2$ rate of Eq. 12 closes in $M_1$ and $M_2$ (R7), so the "
+    "(0,1) over-prediction of $M_2$ enters only through the excess of R2 and the projected start, less what passes "
+    "the largest pivot. The page compares no density with the paper and does not test how the front moves.",
+    a=B["k6_p01_M2_N0.074"], b=B["c2_p01_M2r_N0.37"], c=B["k12_M2r_08_xM1e6"])
+
+# %% [markdown]
 # ### R10. Product kernel at the Fig. 7 states
 #
 # The exact solution keeps all mass until the gel point $t = 1/6$ ($N/N_0 = 2/3$); the last printed state
@@ -656,11 +692,14 @@ say("Closed form: $N/N_0$ = <<a:.4f>> at $t = 10$ and <<b:.2f>> at $3\\times10^4
     s3=B["k13_s3_ratio_max"] - 1, m=1.06 - B["k13_s3_ratio_max"], o=B["k13_order"])
 
 # %% [markdown]
-# **Not compared.** Figs. 3(b) and 5 to 7 are drawn by the page from its own solutions only in the sense of
-# the moments above; no density from these figures was digitised and no agreement with them is claimed. Fig. 4
-# (33 fragments, with daughter distribution and initial size unspecified), Fig. 10 (with $k_f$, $k_b$ and the
-# geometric grid ratio unspecified) and Figs. 11 and 12 (with Fig. 12(b)'s nonregular grid unspecified) are
-# outside the reproduction.
+# **Not compared.** The page draws none of the number densities of Figs. 3(b) and 5 to 7 and digitised none of
+# them; it uses only the printed pairs $(t, N(t)/N(0))$ of these figures.
+#
+# **Not reproduced.** Fig. 4 (33 fragments per breakage from particles of volume 1, the line marked "I.C." in
+# Fig. 4(b), with $\Gamma = v^{1.5}$): the page found no daughter distribution in the paper, whose caption refers to Ziff
+# (1991) for the analytical solution; that paper was not read. Fig. 10 (simultaneous breakage and aggregation): the page
+# found no values of $k_f$ and $k_b$. Figs. 11 and 12: Fig. 11 illustrates one aggregation step, and Fig. 12 shows its
+# two grids by the plotted points, as its caption says (p. 1330); the page did not read them.
 
 # %% [markdown]
 # ## Validation
@@ -902,8 +941,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # **What the page does not claim.** That the (1,2) results are a measured accuracy: they are the closure
 # identity of R7. Anything about the cell average technique or the moving pivot (Part II), which are not
 # consulted. Any comparison of cost or speed with the paper. The paper's grid or largest pivot: the bracket under H in
-# R6 is a reading, and no bracket is stated under the CHOSEN reading. The reason the sum-kernel order against the exact reference decreases across the three sampled states on the $q = 8 \to 16$ comparison. Agreement with Figs. 3(b), 4 to 7 or 10 to 12, or
-# with the squares of Figs. 8 and 9. What Hounslow et al. (1988) printed: only the reprint in this paper was
+# R6 is a reading, and no bracket is stated under the CHOSEN reading. The reason the sum-kernel order against the exact reference decreases across the three sampled states on the $q = 8 \to 16$ comparison. Agreement with Figs. 3(b), 4 to 7 or 10 to 12, with
+# the final symbol column of Fig. 8, which the page did not digitise, or with the squares of Figs. 8 and 9. What Hounslow et al. (1988) printed: only the reprint in this paper was
 # read.
 
 # %% [markdown]
@@ -921,10 +960,16 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #
 # - Another kernel: add it to `model.kernel`; Eq. 42 takes any $Q(x_j, x_k)$. Before relying on the (1,2) pair,
 #   check whether $dM_2/dt$ closes in $M_1$ and $M_2$, as it does for the constant, sum and product kernels.
-# - Another preserved pair: add its closed-form weights to `model.weights` (or solve Eq. 21) and to
-#   `project_eq44`; the identity and excess checks (R1, R2) apply unchanged.
+# - Another preserved pair: list its two exponents in `model.PAIRS` and add its weights to `model.weights`
+#   (or solve Eq. 21 there) and to `project_eq44` (for $v^3$ extend its integrals `I` to m = 3). The identity check (R1) loops over `PAIRS`, and `weights` refuses a
+#   pair that is not listed. The excess formulas of R2 hold for the three pairs of this page only, and `event_excess`
+#   refuses any other: derive the excess again for every moment outside the new pair (for numbers and $v^3$ both
+#   mass and $v^2$ are under-assigned).
 # - Another grid: `FixedPivotAggregation` takes any increasing pivots; R2's excess is then of order
-#   $(\ln s)^2$ cell by cell. The sum-kernel (0,1) tail needs a large largest pivot (R6); print the mass that
+#   $(\ln s)^2$ relative to $v^2$, cell by cell. Relative to what the event adds to $M_2$, $2x_jx_k$, it is first order
+#   when the smaller partner is smaller than the local cell width, so do not count on second order in $M_2$
+#   where much of its growth comes from small particles joining much larger ones. R8 measures a lower order at its later sum-kernel states; whether this is the reason was
+#   not tested. The sum-kernel (0,1) tail needs a large largest pivot (R6); print the mass that
 #   leaves.
 # - Growth or nucleation terms are outside this page.
 # - Related: `J2.6` (Smoluchowski, constant kernel in closed form), `J2.7` (the (0,1) fixed pivot on a

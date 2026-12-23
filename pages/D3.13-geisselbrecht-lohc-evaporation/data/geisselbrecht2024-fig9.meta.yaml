@@ -25,7 +25,7 @@ acquisition:
   completeness: all five points
   operator: Claude Opus 5.6 (assisted)
   date: '2026-12-22'
-conditions: Conditions as in Table 2. The paper prints no uncertainty of the measured flows.
+conditions: Conditions as in Table 2. The paper prints no measurement uncertainty; the dashed lines of the figure, "error +/- 15 %", are the deviation of the model from the measurement (p. 6).
 columns:
 - name: point
   unit: '-'

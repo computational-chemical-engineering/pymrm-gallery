@@ -376,7 +376,12 @@ class OxygenMarch:
 
 # codehealth: allow params -- one run: rates, temperature, feed, pressure, gas volume, and solver settings
 def c2_exhaustion(kin, T_C, feed=None, P=P0, vg=VG0, rtol=1e-8, parts=False):
-    """C2 yield (%) at oxygen exhaustion; with ``parts`` the ethane and ethylene yields."""
+    """C2 yield (%) at oxygen exhaustion; with ``parts`` the ethane and ethylene yields.
+
+    The contact time at exhaustion is not checked against Table 2 (0.76 to 250 kg s/m3): below about 760 C
+    feeds with much oxygen need more; read ``OxygenMarch(...).exhaust().x_ex``, or use :func:`contact_limit_T`. All ethane and ethylene at the end count, on
+    the methane fed: with ethane in the feed subtract ``200 * y_C2H6 / y_CH4`` of the feed.
+    """
     s = OxygenMarch(kin, T_C, feed, P, vg, rtol).exhaust()
     y = yields(s.y, s.y0)
     return (y["Y_C2H6"], y["Y_C2H4"]) if parts else y["Y_C2H6"] + y["Y_C2H4"]
@@ -400,6 +405,18 @@ def crossing(kin, group_a=(1, 3), group_b=(5, 6), g=0.5, lo=700.0, hi=955.0, xto
     if len(s["roots"]) != 1 or len(s["failed"]):
         raise RuntimeError(f"{len(s['roots'])} crossings, {len(s['failed'])} failed scan points")
     return s["roots"][0], margin(lo), margin(hi)
+
+
+# codehealth: allow params -- the kinetics, the feed, the limit and its search window, and the solver settings
+def contact_limit_T(kin, feed, limit=250.0, lo=700.0, hi=800.0, **kw):
+    """Temperature (C) below which the contact time at oxygen exhaustion of ``feed`` exceeds ``limit`` (kg s/m3).
+
+    Raises unless the contact time crosses ``limit`` exactly once between ``lo`` and ``hi``.
+    """
+    s = find_roots(lambda T: OxygenMarch(kin, T, feed, **kw).exhaust().x_ex - limit, lo, hi, n_scan=6, xtol=0.01)
+    if len(s["roots"]) != 1 or len(s["failed"]):
+        raise RuntimeError(f"{len(s['roots'])} crossings, {len(s['failed'])} failed scan points")
+    return s["roots"][0]
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -709,6 +726,22 @@ class Config:
     run_pair: tuple = (0, 1)            # C5: the two runs that bracket the printed state
     o2_step5: float = 0.5               # pymrm route only
     x1_finest: float = 1.0              # pymrm route only, finest grid of the ladder
+    refit: bool = True                  # joint refit: steps 1 to 5 take the factors of REFIT
+    slow6: float = 0.187                # joint refit: the slower step 6; also the factor on step 5 or 6 alone in the crossing
+    keep_kpa: tuple = (3.0, 5.0, 8.0)   # oxygen pressures, kPa, at which step 2 keeps its Table 3 rate when the order is changed
+    tiny6: float = 0.02                 # factor on step 6 alone in the crossing: nearly switched off
+    n2_750: float = 0.65                # order of oxygen adsorption in step 2 at 750 C (p. 2576)
+    per_c2: int = 2                     # carbon atoms per mole in the C2 rate taken from Fig. 2
+
+
+def first_order_constants(cfg):
+    """Conversion per unit of partial pressure at the state of p. 2576: ethane and ethylene over methane.
+
+    Methane is converted in steps 1, 2 (two per extent) and 3, ethane in steps 5 and 7, ethylene in step 6.
+    """
+    f = cfg.kin.at(STATE_T)(np.array([(STATE | UNPRINTED | {"N2": 0.0})[s] for s in SPECIES]))
+    ch4 = (f[0] + 2 * f[1] + f[2]) / STATE["CH4"]
+    return {"conv_c2h6": (f[4] + f[6] * cfg.vg * 1e-6) / STATE["C2H6"] / ch4, "conv_c2h4": f[5] / STATE["C2H4"] / ch4}
 
 
 def study_ratios(cfg, data):
@@ -723,7 +756,7 @@ def study_ratios(cfg, data):
             "vg_1121": 1e6 * r[5] / (1121 * r[7]), "c1_miss": min(miss.values()), "miss": miss,
             "c3_pair": float(np.exp(min(pairs.values()))), "pairs": {k: float(np.exp(v)) for k, v in pairs.items()},
             "c7_ethane": 1 - corner(5, 2, c), "c7_ethylene": 1 - corner(6, 5, c),
-            "first5": q["r5/r2"] * STATE["CH4"] / STATE["C2H6"], "first6": q["r6/r2"] * STATE["CH4"] / STATE["C2H4"]}
+            "first5": q["r5/r2"] * STATE["CH4"] / STATE["C2H6"], "first6": q["r6/r2"] * STATE["CH4"] / STATE["C2H4"]} | first_order_constants(cfg)
 
 
 def study_single(cfg, data):
@@ -813,17 +846,103 @@ def ethane_pyrolysis(T_C, vg=VG0):
 def study_runs(cfg, data):
     """R4: the runs of Fig. 2 at 830 and 700 C."""
     e = {T: fig2_errors(cfg.kin, data["fig2"], T, P=cfg.P, vg=cfg.vg) for T in (830, 700)}
+    d = data["fig2"][(data["fig2"].T_C == 700) & (data["fig2"].quantity == "X_O2")].sort_values("contact_time_kg_s_m3")
+    s = StanschPlugFlow(cfg.kin, 700, P=cfg.P, vg=cfg.vg).solve()
+    q = s.at(d.contact_time_kg_s_m3.to_numpy())["X_O2"] / d.value_pct.to_numpy()
     met = [e[700]["Y_C2H6"] <= 0.16, e[700]["X_CH4"] <= 0.15]
     return {"errors": e, "c11_ethane": e[830]["Y_C2H6"], "c11_methane": e[830]["X_CH4"],
             "c11b_ethane": e[700]["Y_C2H6"], "c11b_methane": e[700]["X_CH4"], "c11b_met": sum(met),
             "c11b_margin": min(abs(e[700]["Y_C2H6"] - 0.16), abs(e[700]["X_CH4"] - 0.15)),
-            "c12_ethylene": e[830]["Y_C2H4+"], "mean5_830": mean5(e[830])}
+            "c12_ethylene": e[830]["Y_C2H4+"], "mean5_830": mean5(e[830]),
+            "co_830": e[830]["Y_CO"], "co2_830": e[830]["Y_CO2"],
+            "xo2_700": q, **{f"xo2_700_{i + 1}": v for i, v in enumerate(q)}}
+
+
+def study_first_point(cfg, data):
+    """R4: mean rates of the first 700 C run of Fig. 2 (at the mean contact time of its markers) against Fig. 6 at the nearest O2 pressure, mol/(kg s)."""
+    d = data["fig2"][data["fig2"].T_C == 700].sort_values("contact_time_kg_s_m3").groupby("quantity").first()
+    tau = d.contact_time_kg_s_m3                  # the markers of one run are read at slightly different contact times: use their mean
+    rate = d.value_pct / 100 * FEED2["CH4"] * C_STP / tau.mean()                     # mol carbon/(kg s)
+    f = data["fig6"][data["fig6"].T_C == 700]
+    f = f[(f.p_O2_kPa > 9) & (f.p_O2_kPa < 10)].set_index("quantity")
+    c2, cox = (rate["Y_C2H6"] + rate["Y_C2H4+"]) / cfg.per_c2, rate["Y_CO"] + rate["Y_CO2"]
+    x_o2 = d.value_pct["X_O2"] / 100
+    t = differential_rates(cfg.kin, 700, (70.0, 10.0, 0.0), x_o2)
+    return {"fig2_c2": c2, "fig2_cox": cox, "fig6_c2": f.rate_mol_kg_s["R_C2+"], "fig6_cox": f.rate_mol_kg_s["R_COx"],
+            "fig6_p": f.p_O2_kPa["R_C2+"], "first_x_o2": 100 * x_o2, "fig2_tau": tau.mean(), "fig2_tau_min": tau.min(), "fig2_tau_max": tau.max(), "table_c2": t[0], "table_cox": t[1],
+            "fig2_over_fig6": c2 / f.rate_mol_kg_s["R_C2+"], "fig2_over_fig6_cox": cox / f.rate_mol_kg_s["R_COx"]}
 
 
 def study_fit(cfg, data):
     """R4: one factor on ethylene oxidation (step 6) fitted to the 830 C runs."""
     f, e, minima = best_factor_from(cfg.kin, 6, data["fig2"])
     return {"fit6_factor": f, "fit6_error": e, "fit6_minima": minima}
+
+
+# Factors on steps 1 to 5 fitted together to the six 830 C runs of Fig. 2 (:func:`joint_refit`), for three given
+# factors on step 6: as printed, slow, off. Each is the best of the starts tried: its error is an upper bound.
+REFIT = {
+    "printed": {1: 1.32, 2: 1.45, 3: 0.0332, 4: 0.726, 5: 1.94},
+    "slow": {1: 2.52, 2: 1.15, 3: 0.64, 4: 0.0317, 5: 1.32},
+    "off": {1: 2.67, 2: 1.08, 3: 0.809, 4: 0.0327, 5: 1.19},
+}
+
+
+# codehealth: allow params -- the rate of step 6, the start, the data and two settings of the search
+def joint_refit(factor6, start, fig2, n=768, maxfev=400):
+    """One factor on each of steps 1 to 5, fitted together to the 830 C runs of Fig. 2 (mean over ``FIVE``).
+
+    Nelder-Mead in the logarithms, factors between 0.03 and 32. Takes about a minute; the page stores the results
+    in ``REFIT`` and recomputes their errors. Returns the factors and the error.
+    """
+    def f(z):
+        if np.any(abs(z) > 1.5):
+            return 9 + abs(z).max()
+        k = Kinetics(factors={j: 10.0**a for j, a in zip(range(1, 6), z)} | {6: factor6})
+        return mean5(fig2_errors(k, fig2, 830, n=n))
+    z0 = np.log10([start[j] for j in range(1, 6)])
+    m = minimize(f, z0, method="Nelder-Mead", options={"maxfev": maxfev, "xatol": 1e-3, "fatol": 1e-5,
+                                                       "initial_simplex": np.vstack([z0, z0 + 0.02 * np.eye(5)])})
+    return {j: 10.0**a for j, a in zip(range(1, 6), m.x)}, float(m.fun)
+
+
+def study_refit(cfg, data):
+    """R2: with steps 1 to 5 refitted, do the 830 C runs still choose between three rates of step 6?"""
+    six = {"printed": 1.0, "slow": cfg.slow6, "off": cfg.off6}
+    kin = {k: cfg.kin.scaled((REFIT[k] if cfg.refit else {}) | {6: f}) for k, f in six.items()}
+    out = {f"refit_{k}": mean5(fig2_errors(v, data["fig2"], 830, P=cfg.P, vg=cfg.vg)) for k, v in kin.items()}
+    kw = dict(P=cfg.P, vg=cfg.vg)
+    for k in ("printed", "slow"):
+        out[f"refit_T_{k}"] = crossing(kin[k], cfg.group_a, cfg.group_b, **kw)[0]
+    off = study_noswitch(replace(cfg, kin=kin["off"], off6=1.0), data)
+    e = [out[f"refit_{k}"] for k in six]
+    return out | {"refit_spread": max(e) - min(e), "refit_off_margin": off["noswitch_margin"]}
+
+
+def step2_match(kin, n2, T_C, kPa):
+    """Factor on step 2 that gives it, with the oxygen order ``n2``, the rate of Table 3 at ``kPa`` of O2 (no CO2)."""
+    p = STATE | UNPRINTED | {"O2": kPa * 1e3, "CO2": 0.0}
+    c0 = table_constants() | kin.constants
+    r = [step_rates(c0 | {"n2": n}, T_C + 273.15, p, nd=kin.nd, eq12=kin.eq12)[2] for n in (c0["n2"], n2)]
+    return r[0] / r[1]
+
+
+def study_order750(cfg, data):
+    """R2: the two gains at 750 C with the order of oxygen adsorption that the paper gives for 750 C.
+
+    ``order_keep`` repeats it with step 2 scaled to its rate in Table 3 at each oxygen pressure of ``cfg.keep_kpa``.
+    """
+    k = replace(cfg.kin, constants=cfg.kin.constants | {"n2": cfg.n2_750})
+
+    def gains(kin):
+        y = {g: c2_exhaustion(kin.scaled({j: 0.5 for j in js}), 750.0, P=cfg.P, vg=cfg.vg)
+             for g, js in (("base", ()), ("a", cfg.group_a), ("b", cfg.group_b))}
+        return y["a"] - y["base"], y["b"] - y["base"]
+    keep = [gains(k.scaled({2: step2_match(cfg.kin, cfg.n2_750, 750.0, q)})) for q in cfg.keep_kpa]
+    a, b = gains(k)
+    return {"order_gain_a": a, "order_gain_b": b, "order_keep": keep,
+            "order_keep_a": (min(g[0] for g in keep), max(g[0] for g in keep)),
+            "order_keep_b": (min(g[1] for g in keep), max(g[1] for g in keep))}
 
 
 def study_rescue(cfg, data):
@@ -869,7 +988,7 @@ TEMPS = (750.0, 830.0, 900.0)
 def study_limit(cfg, data):
     """R6: what halving a group of steps adds to the C2 yield at oxygen exhaustion."""
     kw = dict(P=cfg.P, vg=cfg.vg, rtol=1e-9)
-    groups = {"a": cfg.group_a, "b": cfg.group_b, "5": (5,), "6": (6,)}
+    groups = {"a": cfg.group_a, "b": cfg.group_b, "5": (5,), "6": (6,), "4": (4,)}
     out, drop, table = {}, 0.0, {}
     for T in TEMPS:
         z = {}
@@ -907,12 +1026,12 @@ def alternatives(kin):
         ("feed with 5 % O2", True, {"feed": {"CH4": 0.7, "O2": 0.05, "N2": 0.25}}),
         ("feed with 18 % O2", True, {"feed": {"CH4": 0.7, "O2": 0.18, "N2": 0.12}}),
         ("feed with 30 % CH4", True, {"feed": {"CH4": 0.3, "O2": 0.1, "N2": 0.6}}),
-        ("step 6 x 0.177 (fits Fig. 2 better)", True, f(s6=0.177)),
+        ("step 6 x 0.187 (fits Fig. 2 better)", True, f(s6=0.187)),
         ("steps switched off, not halved", False, {"g": 0.0}),
         ("step 5 x 1.8", False, f(s5=1.8)), ("step 2 x 0.6", False, f(s2=0.6)), ("steps 1 and 3 x 0.7", False, f(s1=0.7, s3=0.7)),
         ("step 5 alone against 1 and 3", False, {"group_b": (5,)}),
         ("step 6 alone against 1 and 3", False, {"group_b": (6,)}),
-        ("step 6 alone, with step 6 x 0.177", False, {"group_b": (6,)} | f(s6=0.177)),
+        ("step 6 alone, with step 6 x 0.187", False, {"group_b": (6,)} | f(s6=0.187)),
         ("exponent 1, K of steps 1 and 3 x 2.95 (fits Fig. 7 too)", False,
          {"kin": replace(kin, nd=1.0, constants=kin.constants | {"K1": 2.95 * TABLE3[1][2], "K3": 2.95 * TABLE3[3][2]})}),
         ("exponent 1, steps 1 and 3 x 0.7", False, {"kin": replace(kin, nd=1.0).scaled({1: 0.7, 3: 0.7})}),
@@ -920,6 +1039,22 @@ def alternatives(kin):
 
 
 C19 = (780.0, 850.0)
+
+
+def _crossing_or_nan(*args, **kw):
+    """:func:`crossing` (root only), or nan when the margin keeps its sign."""
+    try:
+        return crossing(*args, **kw)[0]
+    except RuntimeError as err:
+        if not str(err).startswith("0 crossings, 0 failed"):
+            raise
+        return np.nan
+
+
+def crossings_one_rate(cfg):
+    """Crossing with step 6 nearly switched off (``tiny6``), step 5 or step 6 slowed by ``slow6``; the other rates as in ``cfg.kin``."""
+    return {key: _crossing_or_nan(cfg.kin.scaled({step: f}), cfg.group_a, cfg.group_b, P=cfg.P, vg=cfg.vg)
+            for key, step, f in (("T_s6_tiny", 6, cfg.tiny6), ("T_s5_slow", 5, cfg.slow6))}
 
 
 def study_crossing(cfg, data):
@@ -933,12 +1068,14 @@ def study_crossing(cfg, data):
             if not str(err).startswith("0 crossings, 0 failed"):
                 raise
             rows.append((label, listed, np.nan, np.nan, np.nan))      # the margin keeps its sign: no crossing
+    t4 = _crossing_or_nan(cfg.kin, (4,), cfg.group_b, hi=830.0, P=cfg.P, vg=cfg.vg)     # CO oxidation (step 4) against steps 5 and 6
+    one = crossings_one_rate(cfg)
     t = [r[2] for r in rows if r[1]]
     x = [r[2] for r in rows if not r[1]]
     every = t + x
     return {"T_cross": rows[0][2], "c19_low": float(np.nanmin(t)), "c19_high": float(np.nanmax(t)), "crossings": rows,
             "T_low": float(np.nanmin(every)), "T_high": float(np.nanmax(every)), "T_6alone": rows[15][2], "T_6alone_slow": rows[16][2],
-            "T_nd1_k": rows[17][2], "T_nd1_13": rows[18][2],
+            "T_co": t4, "T_s6_slow": rows[9][2], **one, "T_nd1_k": rows[17][2], "T_nd1_13": rows[18][2],
             "c19_extra_inside": sum(C19[0] <= v <= C19[1] for v in x),
             "c19_extra_margin": float(np.nanmin(np.abs(np.subtract.outer(x, C19))))}
 
@@ -982,7 +1119,8 @@ def study_slip_runs(cfg, data):
 
 
 STUDIES = {f.__name__[6:]: f for f in (
-    study_ratios, study_single, study_slips, study_sign, study_rates, study_runs, study_fit, study_rescue, study_cap,
+    study_ratios, study_single, study_slips, study_sign, study_rates, study_runs, study_first_point, study_fit,
+    study_refit, study_order750, study_rescue, study_cap,
     study_fig4, study_ladder, study_limit, study_crossing, study_noswitch,
     study_fv_gain, study_slip_runs)}
 

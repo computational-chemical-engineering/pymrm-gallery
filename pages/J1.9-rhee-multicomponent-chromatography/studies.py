@@ -47,7 +47,7 @@ def _margin(hu, thr=HALF_MARGIN):
 # R1, R2, R3 closed forms
 # ------------------------------------------------------------------------------------------------------------------
 def f_r1(ex, printed, N=cf.NCAP, entropy="normal", recurrence_swap=False, transmission_omega="upper"):
-    """R1: the h-transformation against the printed tables and figure labels (counts and second-route gaps)."""
+    """R1: the map onto omega against the printed tables and figure labels (counts and second-route gaps)."""
     o = cf.r1_omega(ex, N)
     b = cf.r1_back_map(ex, N)
     s = cf.r1_states(ex, N, swap=recurrence_swap)
@@ -93,6 +93,7 @@ def f_r3c(tau0=cf.TAU0, transmission_omega="upper", printed_length="4.7"):
         "r3_x_gamma_per_tau0": st["x_gamma"] / tau0, "r3_sample_to_bed": tau0 / st["x_gamma"],
         "r3_x_gamma_minus_x_beta": st["x_gamma"] - st["x_beta"],
         "r3_x_gamma_minus_printed": st["x_gamma"] - L,
+        "r3_x_gamma_rounded_up": math.ceil(10.0 * st["x_gamma"]) / 10.0,      # a length that "is needed", rounded up to the next tenth
     }
 
 

@@ -23,8 +23,10 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 1842): Tables 1 and 2 (p. 1845), Table 3 (p. 1846),
     Eqs. 5-10 (p. 1847), Eqs. 11 and 12 (p. 1848), Eq. 13 (p. 1849), Eq. 14 (p. 1850), Table 4 and Eqs. 15-17
-    (p. 1851), Nomenclature (p. 1853). The formulas for the mean concentration and the characteristic
-    reactivity, and the resolved particle, are the page's own. No PDF and no page image is stored in the
+    (p. 1851), Nomenclature (p. 1853). The page derives the formulas for the mean concentration and the
+    characteristic reactivity, which this paper does not print; the second is published (Adánez et al. 2012,
+    Prog. Energy Combust. Sci. 38, Table 12, p. 262, after Abad et al. 2007, Chem. Eng. Sci. 62, 533, ref 17 of the
+    paper). The resolved particle is the page's own. No PDF and no page image is stored in the
     repository.
 
 origin_not_consulted:
@@ -33,7 +35,7 @@ origin_not_consulted:
     note: "Cited by the paper for the copper kinetics and Eq. 14 (16, 17), the effect of total pressure (21) and mass-transfer calculations (30). Not consulted."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 27
+runtime_seconds: 32
 datasets:
   - abad2007-table1.csv
   - abad2007-table2.csv
@@ -56,8 +58,9 @@ adds: >
 agreement: >
   The copper and iron inventories of Table 4 follow from the reactivities of Table 3 at the stated gas conversion within
   the rounding of the printed inputs; the mean concentrations of the same table and the ranges in the text belong to
-  a gas conversion of 0.999, inferred from the printed numbers. Three nickel inventories (H2 at both pressures, syngas without shift) are not
-  reproduced with the equilibrium term as Eq. 5 prints it. The values are
+  a gas conversion of 0.999, inferred from the printed numbers. With the equilibrium term as Eq. 5 prints it, used in the bed only, three nickel inventories
+  (H2 at both pressures, syngas without shift) do not return. With the term also in the reactivity of Table 3 at 20 % fuel
+  they return, but the syngas inventory with shift does not. The values are
   printed on the page and checked by CI.
 
 caveats: >

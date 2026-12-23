@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -258,6 +258,46 @@
     "c13_ratio_maxima": {
       "kind": "value",
       "value": 4.019506591688856,
+      "rtol": 1e-06
+    },
+    "c13b_e3_min_ratio": {
+      "kind": "value",
+      "value": 0.07397279621630187,
+      "rtol": 1e-05
+    },
+    "c13b_e3_n_cross": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of |e3 QMOM| and |e3 Laguerre|, mu3 integrated (reading B), on [0.05, 20] s"
+    },
+    "c13b_e3_cross_t": {
+      "kind": "value",
+      "value": 1.6529738415754265,
+      "rtol": 1e-06
+    },
+    "c13b_e3_ratio_t20": {
+      "kind": "value",
+      "value": 10.323596315396097,
+      "rtol": 1e-06
+    },
+    "c13b_e5_min_ratio": {
+      "kind": "value",
+      "value": 0.05868706534455145,
+      "rtol": 1e-05
+    },
+    "c13b_e5_n_cross": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of |e5 QMOM| and |e5 Laguerre|, mu5 integrated (reading B), on [0.05, 20] s"
+    },
+    "c13b_e5_cross_t": {
+      "kind": "value",
+      "value": 2.339804859523384,
+      "rtol": 1e-06
+    },
+    "c13b_e5_ratio_t20": {
+      "kind": "value",
+      "value": 6.050100566385251,
       "rtol": 1e-06
     },
     "c14_dq_gap": {
@@ -640,6 +680,42 @@
       "N = 4 in the main run",
       "mu2 frozen at mu2(0) inside Eq. 10"
     ],
+    "c13b_e3_min_ratio": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13b_e3_n_cross": [
+      "N = 1 in the main run"
+    ],
+    "c13b_e3_cross_t": [
+      "N = 2 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13b_e3_ratio_t20": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13b_e5_min_ratio": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13b_e5_n_cross": [
+      "N = 2 in the main run",
+      "N = 1 in the main run"
+    ],
+    "c13b_e5_ratio_t20": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
     "c20_mu0_max": [
       "sectional domain [0, 20] um, n = 500, 1000"
     ],
@@ -684,6 +760,10 @@
     ],
     "c22_e3_bracket": [
       "N = 2 in the main run"
+    ],
+    "c13b_e5_cross_t": [
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
     ],
     "c10_rms_table_start": [
       "Fig. 3 'Table 1 start' scored with the exact start"

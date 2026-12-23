@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -332,7 +332,7 @@
       "min": 1.0,
       "max": 2.0,
       "basis": "chosen",
-      "note": "INSIDE: Ruthven's one to two times, coupled, extrapolated"
+      "note": "INSIDE: Ruthven's one to two times, coupled, extrapolated; adsorption in all four steps"
     },
     "r5_moved_coupled": {
       "kind": "bound",
@@ -394,6 +394,77 @@
       "kind": "value",
       "value": 1.2608140789320441,
       "rtol": 0.01
+    },
+    "r5_noexchange_phi_127": {
+      "kind": "value",
+      "value": 0.009821341068351922,
+      "rtol": 0.01
+    },
+    "r5_noexchange_phi_150": {
+      "kind": "value",
+      "value": 0.003423818380487639,
+      "rtol": 0.01
+    },
+    "r5_noexchange_phi_200": {
+      "kind": "value",
+      "value": 0.0011468632523479508,
+      "rtol": 0.01
+    },
+    "r5_noexchange_over_target": {
+      "kind": "bound",
+      "value": 4.587453009391803,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "no adsorption in the pressure steps, coupled, 2 feed volumes, extrapolated: product over 1 in 4000"
+    },
+    "r5_noexchange_order": {
+      "kind": "bound",
+      "value": 1.135487689710575,
+      "min": 0.9,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first order; n = 100, 200, 400 at 2 feed volumes"
+    },
+    "r5_noblowexchange_phi_150": {
+      "kind": "bound",
+      "value": 2.2439273363616045e-05,
+      "max": 0.00025,
+      "basis": "chosen",
+      "note": "no adsorption in the blowdown only: the product at alpha = 1.5 is below 1 in 4000 (n = 400)"
+    },
+    "r5_startup_noexchange_hc8": {
+      "kind": "value",
+      "value": 0.10561262888347785,
+      "rtol": 0.01
+    },
+    "r5_startup_exchange_hc8": {
+      "kind": "value",
+      "value": 0.07222207937043391,
+      "rtol": 0.01
+    },
+    "r5_startup_noexchange_hc16": {
+      "kind": "value",
+      "value": 0.035950185788516636,
+      "rtol": 0.01
+    },
+    "r5_startup_exchange_hc16": {
+      "kind": "value",
+      "value": 0.012262336814892492,
+      "rtol": 0.01
+    },
+    "r5_fig22_noexchange_gap": {
+      "kind": "bound",
+      "value": 0.005612628883477841,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "largest distance from the two readings, no adsorption in the pressure steps; the bound is the reading error"
+    },
+    "r5_fig22_exchange_gap": {
+      "kind": "bound",
+      "value": 0.025494870388372518,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "smallest distance from the two readings with adsorption in all steps or in all but the blowdown; twice the reading error"
     }
   },
   "quoted": {},
@@ -581,10 +652,46 @@
     ],
     "r5_order_clean": [
       "feed velocity error -1.0 sqrt(dx) in the finite-rate ladder"
+    ],
+    "r5_noexchange_phi_127": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_noexchange_phi_150": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_noexchange_phi_200": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_noexchange_over_target": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_noblowexchange_phi_150": [
+      "no adsorption in the pressure steps where the case has it"
+    ],
+    "r5_noexchange_order": [
+      "feed velocity error -1.0 sqrt(dx) in the finite-rate ladder"
+    ],
+    "r5_startup_noexchange_hc8": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_startup_exchange_hc8": [
+      "no adsorption in the pressure steps where the case has it"
+    ],
+    "r5_startup_noexchange_hc16": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_startup_exchange_hc16": [
+      "no adsorption in the pressure steps where the case has it"
+    ],
+    "r5_fig22_noexchange_gap": [
+      "adsorption in the pressure steps where the case has none"
+    ],
+    "r5_fig22_exchange_gap": [
+      "no adsorption in the pressure steps where the case has it"
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 29,
+    "recorded": 29
   }
 }

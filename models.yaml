@@ -3868,7 +3868,7 @@ models:
       container: "Chemical Papers 41(3), 375-393"
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 4, method: digitised, status: complete}
-    related: [B1.1, B2.2, B2.3, B3.1, B2.4]
+    related: [B1.1, B2.2, B2.3, B3.1, B2.4, B3.2, B3.4]
 
   - id: B3.2
     slug: grain-model
@@ -4120,12 +4120,12 @@ models:
     title: "Kobayashi, Howard and Sarofim (1977): two competing rates of coal devolatilization, and what their data fix"
     description: >
       Two competing first-order reactions with the six constants printed by Kobayashi, Howard and Sarofim. The page
-      recovers the unprinted particle heating times from the paper's calculated curves and tests the constants on the
+      recovers one heating time per curve calculated in the paper (which prints only a range) and tests the constants on the
       digitised yields of a lignite and a bituminous coal. Refits to both coals with very different low-temperature
       yields all lie closer to these yields than the printed set. They agree on the yield at 1e5 K/s, differ by about
-      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper, and by more in an extrapolation
-      below it. The consecutive scheme of the printed discussion, with four constants fitted on each side and a second
-      yield of 1, fits Fig. 6 somewhat better; this advantage nearly goes when two long-hold symbols of Fig. 2 are
+      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper (no run combines it with 2100 K), and by more in an
+      extrapolation below it. The consecutive scheme of the printed discussion, with four constants fitted on each side, a second
+      yield of 1 and a first yield of 0.3 in both, fits Fig. 6 somewhat better; this advantage nearly goes when two long-hold symbols of Fig. 2 are
       counted, but not when both yields are fitted too (six constants each). A sphere with radial conduction gives the
       particle size above which the yield falls by 0.01.
     section: B
@@ -4145,7 +4145,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 digitised by the planner: 133 symbols and 12 calculated curves; two long-hold symbols of Fig. 2"}
     note: >
       Read in full from the page images (300 ppi). The temperature histories, the particle size in micrometres and the
-      coal properties are not printed; the histories are recovered from Fig. 6, one heating time per curve.
+      coal density and thermal conductivity are not printed; the histories are recovered from Fig. 6, one heating time per curve.
     related: [B3.9, B3.1, C1.5]
 
   - id: B3.9
@@ -4818,10 +4818,10 @@ models:
     title: "Stansch, Mleczko and Baerns (1997): what limits the C2 yield in oxidative coupling of methane, and which printed rates to use"
     description: >
       The ten-step kinetics of oxidative coupling of methane over La2O3/CaO in a nine-species plug flow
-      where oxygen runs out at a finite contact time. In the rate set of Table 3 the C2 yield is held down
-      mostly by the direct oxidation of methane below about 814 degrees C and by the oxidation of ethane
-      and ethylene above it. The switch rests on the table's rate of ethylene oxidation, which the runs at
-      830 degrees C do not pin down. Three of the five rate ratios that the paper quotes at one complete
+      where oxygen runs out at a finite contact time. In the rate set of Table 3 the larger loss of C2
+      yield changes near 814 degrees C, for 70 % CH4 and 10 % O2 in isothermal plug flow at oxygen
+      exhaustion: below it the direct oxidation of methane, above it the oxidation of ethane and ethylene.
+      The runs at 830 degrees C do not fix that temperature: three refits of similar error give 767 degrees C, 840 degrees C, or no change up to 955. Three of the five rate ratios that the paper quotes at one complete
       state do not follow from the table; for the first two the measured runs side with the table.
     section: C
     status: published
@@ -5440,8 +5440,8 @@ models:
     title: "Vortmeyer-Schaefer equivalence of one- and two-phase bed heat models"
     description: >
       lambda_ax = lambda_0 + mdot^2 c^2/(h a): the one-phase axial conductivity equivalent to
-      the two-phase gas-solid heat model. Eq. 15 is the exact variance closure of the
-      two-phase model in an unbounded bed; in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
+      the two-phase gas-solid heat model. Eq. 15 matches the variance of that model exactly in an
+      unbounded adiabatic bed (derived on the page; Cresswell and Dixon 1982 matched the second moments with the conduction in the gas); in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
       their largest solid temperature difference is -0.00997 <!-- claim: maxdiff_signed_t005 --> at
       tau = 0.05, near the first curve of Fig. 4; at half temperature that difference displaces the
       one-phase curve by 0.28 <!-- claim: offset_over_line_width -->
@@ -5468,7 +5468,9 @@ models:
       status: complete
       note: >
         The digitised Fig. 4 curves are the authors' computed solutions, not measurements;
-        Figs. 1 and 2 compare two correlations and are recomputed, not digitised.
+        Figs. 1 and 2 compare two correlations and are recomputed, not digitised. Vortmeyer and
+        Berninger (1982, Table 1) print one set of gas, solid and bed properties, used for their own calculations at
+        Re = 5 to 1000 in beds of 0.1 to 1.0 m, read from the page image; they do not say that Fig. 4 used them.
     page: pages/D2.5-vortmeyer-schaefer-equivalence/
     related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1, A3.14]
   - id: D2.6
@@ -5568,11 +5570,12 @@ models:
 
   - id: D3.3
     slug: methanol-quasi-isothermal-tube
-    title: "Methanol synthesis reactor (Lurgi/quasi-isothermal)"
+    title: "Methanol synthesis tube: does a cooled tube beat the best isothermal tube?"
     description: >
       Graaf's methanol kinetics (page C2.4) at Vanden Bussche and Froment's Table 1 feed and 9.8 MPa: the best
       isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, with every
-      optimum a root of a derivative of the discrete model. At these conditions and equal catalyst, the chosen cooled tube beats the best isothermal tube.
+      optimum a root of a derivative of the discrete model. At its best coolant temperature the chosen cooled tube makes
+      4 <!-- claim: r4_more_pct --> % more methanol than the best isothermal tube, and 1 <!-- claim: r5_vbf_more_pct --> % more with the rate law of page C2.5.
     section: D
     status: published
     tier: T1
@@ -5588,14 +5591,15 @@ models:
       doi: 10.1002/cjce.5450740524
       note: >
         Read in full from the page images: Table 1 (feed, pressure, vessel) and the printed exit fractions. It prints no
-        reactor model, catalyst, heat or multitubular design. Kinetics: Graaf, Stamhuis and Beenackers, Chem. Eng. Sci.
+        reactor model, catalyst, heat of reaction or multitubular design. Kinetics: Graaf, Stamhuis and Beenackers, Chem. Eng. Sci.
         43(12) 3185-3195 (1988), doi 10.1016/0009-2509(88)85127-3, through page C2.4.
     data: {tier: 2, method: table, status: complete}
     note: >
       Imports page C2.4 (GraafKinetics, equilibrium_composition). The tube, its cooling, the bulk density, the
-      molar heat capacity of the feed and the inert are page choices on Table 1; no Lurgi design is on disk. At the chosen catalyst load of the Table 1 vessel
+      molar heat capacity of the feed and the inert are page choices on Table 1. The tube and its cooling are not a published design. At the chosen catalyst load of the Table 1 vessel
       the chosen tube beats the best isothermal tube by 0.00276 <!-- claim: r4_Delta_design --> in methanol mole
-      fraction, and 8 <!-- claim: r4_corners_beats --> of the eight corners beat it. VB's MBAR, RFR and STAR results
+      fraction, and 8 <!-- claim: r4_corners_beats --> of the eight corners beat it. The gain depends
+      on the rate law: 0.0031 <!-- claim: r5_g90_Delta --> with the 1990 constants of Graaf's group, 0.00075 <!-- claim: r5_vbf_Delta --> with the rate law of page C2.5. VB's MBAR, RFR and STAR results
       are quoted, not computed.
     page: pages/D3.3-methanol-quasi-isothermal-tube/
     related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7]
@@ -5808,8 +5812,8 @@ models:
     title: "Geisselbrecht et al. (2024): carrier evaporation, liquid residence time and hydrogen release from perhydro-dibenzyltoluene"
     description: >
       A cuboid fixed bed releases hydrogen from the liquid carrier perhydro-dibenzyltoluene, modelled by the
-      authors as ten stirred tanks in which carrier evaporates with the hydrogen. The printed equations leave open
-      whether the residence time of a tank is fixed by the feed or follows the liquid that evaporation leaves. The
+      authors as ten stirred tanks in which carrier evaporates with the hydrogen. The paper prints the residence
+      time with the feed flow and does not say whether it follows the liquid that evaporation leaves. The
       page shows what the choice does to the release and to the best pressure, tests whether it can explain the
       difference between Table 2 and Fig. 10 of the paper (it can for points 1 to 4 of the table, but not
       uniquely), and shows how evaporation limits the release through one number, 9 Pv/(p - Pv).
@@ -5830,7 +5834,7 @@ models:
     note: >
       Catalogue origin: Fikrt et al., Applied Energy 194, 1-8 (2017), doi 10.1016/j.apenergy.2017.02.070, which prints no
       kinetics or reactor equations. Table 2 is output of the authors' model; the measured flows are read from the vector
-      paths of Fig. 9. Vapour pressures, equilibrium correlation and density are cited by the paper and not printed.
+      paths of Fig. 9. Vapour pressures, equilibrium correlation and density are cited by the paper and not printed; it does not say whether the residence time of Eq. 6 is computed again from tank to tank.
       Fig. 10 is digitised from a raster.
     related: [D3.9, D3.11, D1.1, D3.8, H1.4]
 
@@ -6217,7 +6221,7 @@ models:
 
   - id: E2.7
     slug: pugsley-berruti-core-annulus-riser
-    title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
+    title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity is met with the core-area flux average"
     description: >
       Pugsley and Berruti predict a circulating fluidized bed riser from its inputs alone: a fully developed core-annulus
       zone above an acceleration zone whose length is found by a search using an end-velocity tolerance. At the one case
@@ -6225,8 +6229,9 @@ models:
       only when the core flux entering the annulus balance is averaged over the core area, as the text describes. On the
       mass-consistent riser-area basis the annulus moves at most 0.075 <!-- claim: c1a_max --> m/s over the rounding
       corners under every reading tested. The acceleration length
-      solved as a free-length problem is set by the unprinted tolerance of the search, and the two readings give
-      different lengths. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
+      solved as a free-length problem depends on the unprinted tolerance of the search: at a thousandth of a metre per
+      second it is 87 <!-- claim: frac_literal_0.001 --> % (core-area basis) or 72 <!-- claim: frac_consistent_0.001 --> % (riser-area basis) of
+      the length at exact continuity. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
       gas-tracer correlation the paper quotes places the core boundary well inside the printed radii.
     section: E
     status: published
@@ -8194,11 +8199,13 @@ models:
     slug: rhee-multicomponent-chromatography
     title: "Equilibrium theory / shock-wave"
     description: >
-      Rhee, Aris and Amundson solve the equilibrium chromatography of a Langmuir mixture with an h-transformation, shocks,
-      centred simple waves and closed forms for the interactions of waves, and their Example 5 ends with a column length
-      of "about 4.7" for the complete separation of three solutes. The page tests the printed tables and figure labels against
-      the paper's own formulas, computes the separation length from the transmission formula, and compares the computed and
-      printed lengths with an estimate from a conservative finite-volume march that uses the exact wave states to locate separation.
+      Rhee, Aris and Amundson solve the equilibrium chromatography of a Langmuir mixture with a map of the concentrations onto
+      characteristic parameters omega (they remark that it corresponds to Helfferich's h-transformation), shocks, centred simple
+      waves and closed forms for the interactions of waves. By these formulas their three-solute pulse is completely separated at
+      a dimensionless column length of 4.616, where the paper says that "about 4.7" is needed; 4.616 rounded up to the next tenth
+      is also 4.7, so the difference by itself does not show an error. The page also tests the printed tables and figure labels
+      against the formulas and compares the length with an estimate from a conservative finite-volume march that uses the exact
+      wave states to locate separation.
     section: J
     status: published
     page: pages/J1.9-rhee-multicomponent-chromatography/
@@ -8212,8 +8219,8 @@ models:
       container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
       doi: 10.1098/rsta.1970.0050
       note: >
-        Read from the page images (sections 1 to 5 and 7 to 10). Helfferich (1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis,
-        University of Minnesota), as listed in the paper's references, are not on disk and were not consulted.
+        Read from the page images (sections 1 to 5 and 7 to 10, and section 11 for heat effects only). Helfferich (1967,
+        Ind. Engng Chem. Fund. 6, 362; 1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis, University of Minnesota), as listed in the paper's references, are not on disk and were not consulted.
     reference_read_from:
       authors: ["Ruthven, D. M."]
       year: 1984
@@ -8221,7 +8228,7 @@ models:
       doi: null
       note: >
         Eqs 8.11, 8.13 and 8.15 read as the second printed route for a single solute; chapter 9 was not consulted.
-    predicts: [roots omega and states of the h-transformation, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
+    predicts: [roots omega and constant states of Langmuir mixtures, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
     related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26]
@@ -8301,8 +8308,8 @@ models:
     description: >
       Skarstrom's 1960 patent sizes the purge of a heatless drier by equating the actual volume of low-pressure purge
       with that of the high-pressure total primary effluent. This page derives where the equilibrium theory of the
-      cycle puts that boundary, finds it again as an extrapolated root of the one-cycle patch drift in pymrm, and
-      compares it with the purge target from the finite-rate cyclic steady state.
+      four-step cycle puts that boundary, finds it again in a pymrm solution of the cycle, and shows that at finite rates
+      the purge for a pure product depends on whether adsorption continues while the pressure changes.
     section: J
     status: published
     page: pages/J1.11-skarstrom-psa-cycle/
@@ -8316,10 +8323,12 @@ models:
       - the equilibrium cyclic steady state of the four-step cycle (feed pressurisation, feed, countercurrent blowdown,
         purge), with closed-form front positions plotted alongside pymrm profiles and a quantitative check of the
         relative product concentration at gamma = 0.3 and Pe = infinity
-      - whether 10 % more or less purge than the equilibrium boundary meets the stated cleaning or filling criterion, and
-        what Skarstrom's equality leaves in the product for CO2 on silica gel
-      - the purge needed for a chosen product purity at Ruthven's printed LDF and dispersion values, with the second
-        bed supplying the purge
+      - what a tenth more or less purge than the equilibrium boundary, and Skarstrom's equality, leave in the product for
+        CO2 on silica gel
+      - the purge needed for a chosen product purity at Ruthven's printed k and Pe, with the second bed supplying the
+        purge, if adsorption continues during the pressure steps
+      - the product and the start-up of the same cycle without adsorption in the pressure steps, against two points read
+        from Ruthven's Fig. 11.22
     pymrm_api:
       - construct_convflux_upwind
       - construct_grad
@@ -8350,7 +8359,7 @@ models:
         note: "Not on disk, not read; the page uses Ruthven's presentation of the equilibrium theory with the correction to eq. 11.8."
       - authors: ["Chan, Y. N. I.", "Hill, F. B.", "Wong, Y. W."]
         container: "Chemical Engineering Science 36, 243 (1981) (Ruthven ref. 27)"
-        note: "Not on disk, not read; Ruthven attributes the results in Fig. 11.20 to Chan, Hill and Wong; the page derives the ratio."
+        note: "Not on disk, not read; Ruthven (p. 363) says that they derived the critical purge-feed ratio and reprints their curves (Fig. 11.20) without the formula; the page derives the ratio again from his equations."
       - authors: ["Mitchell, J. E.", "Shendalman, L. H."]
         container: "AIChE Symposium Series 69(134), 25 (1973) (Ruthven ref. 29)"
         note: "Not on disk; Table 11.5 is used as Ruthven prints it; no experimental point is reproduced."
@@ -8363,8 +8372,8 @@ models:
       status: complete
       note: >
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
-        worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
-        prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
+        worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. Two points of
+        Fig. 11.22 were read by eye. The patent prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
     related: [J1.9, J1.10, J1.5, J1.12, J1.26]
 
   - id: J1.12
@@ -8413,14 +8422,14 @@ models:
     slug: smb-triangle-theory
     title: "The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it"
     description: >
-      Storti, Mazzotti, Morbidelli and Carra's 1993 analysis of a four-section countercurrent adsorber turns complete
-      separation into a region of the (m2, m3) plane with explicit boundaries and an optimal vertex. This page checks
-      agreement between the explicit and implicit regions on grids for the three printed systems, derives the
-      equilibrium purities for three zones outside the region (the paper does not print them), and compares them
-      with a pymrm staged true moving bed whose two streams run in opposite directions. The closed forms' corner
-      ranges overlap the printed rounding intervals of the paper's calculated purities, value by value. The search
-      with one feed composition for all runs found no joint match, and the printed digits leave one of the six runs
-      undecided.
+      Storti, Mazzotti, Morbidelli and Carra (1993) turn complete separation in a four-section countercurrent adsorber
+      into a region of the (m2, m3) plane with explicit boundaries. Where a point leaves that region across a curved
+      edge, equilibrium theory keeps one product pure, and a flux balance gives the purity of the other. The page derives
+      these purities in closed form, confirms them with a pymrm staged true moving bed whose two streams run in
+      opposite directions, and compares them with the calculated purities of the paper's Table 3: value by value they
+      agree within the rounding of the printed inputs, while the search with one feed composition for all runs found
+      no joint match. The rounding of the printed inputs alone does not fix on which side of the boundary run J lies;
+      its printed calculated purity does (outside).
     section: J
     status: published
     page: pages/J1.13-smb-triangle-theory/
@@ -8446,7 +8455,7 @@ models:
       - authors: ["Storti, G.", "Masi, M.", "Carra, S.", "Morbidelli, M."]
         container: "Optimal Design of Multicomponent Adsorption Separation Processes Involving Nonlinear Equilibria,
           Chemical Engineering Science 44, 1329 (1989)"
-        note: "Not on disk; cited by the paper for the single-section solution and the implicit boundaries of the region. The page derives its own closed forms."
+        note: "Not on disk; cited by the paper for the single-section solution, the implicit boundaries of the region and the calculation of the outlet streams outside it (p. 481). The page derives its own closed forms; whether this work has them is not known."
       - authors: ["Storti, G.", "Mazzotti, M.", "Furlan, L. T.", "Morbidelli, M.", "Carra, S."]
         container: "Performance of a Six Port Simulated Moving Bed Adsorption Pilot Plant for Vapor-Phase Separations,
           Separation Science and Technology 27, 1889 (1992)"
@@ -8461,9 +8470,10 @@ models:
       Joss et al.'s equilibrium shortcut for a four-step temperature swing cycle, applied to the step-shaped CO2 isotherms that
       Hefti et al. print for diamine-appended frameworks. The page rebuilds the shortcut's maps, then runs its adsorption step in a
       non-isothermal pymrm column with the gas flow as an unknown and changes one assumption at a time. It separates the uptake
-      lost to the heat of adsorption from that lost to mass transfer, finds how far the step must lie above the coolant
-      temperature, and shows in the full cycle that the recovery of one material falls at the shortcut's own step times and
-      returns with a shorter adsorption step and longer cooling, at a lower productivity.
+      lost to the heat of adsorption from that lost to mass transfer at the uptake rate the source assumes, finds how far the
+      step must lie above the coolant temperature, and shows in the full cycle that the recovery of one material falls at the
+      shortcut's own step times and returns with a shorter adsorption step, at about half the shortcut's productivity, or about
+      30 % below it when the heating and cooling times are changed as well.
     section: J
     status: published
     page: pages/J1.26-tsa-step-isotherm-shortcut/
@@ -8548,12 +8558,12 @@ models:
 
   - id: J2.3
     slug: nyvlt-metastable-zone-width
-    title: "Nucleation & growth kinetics"
+    title: "Nyvlt (1968): nucleation order from the metastable zone width"
     description: >
-      Nyvlt reads the nucleation order off the slope of the log cooling rate against the log maximum undercooling
-      at three cooling rates. A batch cooling model that removes the nucleated mass, with a nucleus-count and a
-      supersaturation-peak detection of the page's own, tests what the three-rate apparent order measures and what three rates can
-      resolve. The paper prints no table or numerical fits for individual substances, and the page uses no experimental data.
+      Nyvlt reads the nucleation order m off the slope of the log cooling rate against the log maximum undercooling
+      at three cooling rates. In a batch cooling model that slope depends on what is detected (a number of nuclei or the
+      supersaturation peak) and on crystal growth; the page also computes how often three rates
+      tell m from m + 1 when the error of the undercooling is known. The paper prints no table or numerical fits for individual substances, and the page uses no experimental data.
     section: J
     status: published
     page: pages/J2.3-nyvlt-metastable-zone-width/
@@ -8578,11 +8588,12 @@ models:
     slug: kumar-ramkrishna-fixed-pivot
     title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
     description: >
-      The fixed pivot technique for aggregation and breakage population balances, rebuilt from the
-      paper alone: which two of M0, M1 and M2 each pair keeps, the sign and order of the per-event error in
-      the remaining moment, the numbers-and-mass reduction to the paper's reprint of Hounslow et al. (Eq. 15)
-      once its last summation limit is corrected, and comparisons with the paper for the constant, sum and
-      product kernels and binary breakage.
+      The fixed pivot technique for aggregation and breakage population balances keeps two moments in
+      each split of a new particle; the remaining one of M0, M1 and M2 gets an error per split with a sign fixed
+      by the pair. On the paper's grid of ratio 2, keeping numbers and mass over-predicts M2; keeping mass and v^2
+      gives it exactly for the constant, sum and pre-gel product kernels when the starting moments match and no
+      aggregate outgrows the grid. Rebuilt from the paper alone, with the reduction to
+      its reprint of Hounslow et al. (Eq. 15, last summation limit corrected) and binary breakage.
     section: J
     status: published
     page: pages/J2.4-kumar-ramkrishna-fixed-pivot/
@@ -8606,9 +8617,12 @@ models:
       McGraw's three-node quadrature closure for droplets growing as dr/dt = k2/r from a gamma start,
       rebuilt from the paper (Table 1 reproduced from its printed moments, the product-difference
       algorithm with its Eq. A5 corrected), with Marchisio and Fox's direct form (DQMOM) as a second
-      route. The page tests McGraw's two-parts-per-thousand claim and the comparison with the Laguerre
-      closure, shows that for pure growth the weights stay fixed and the nodes follow the characteristics,
-      and measures how the error falls with the number of nodes and how many first-order upwind cells
+      route. The page checks numerically what the papers print for pure growth, that the weights stay fixed
+      and the nodes follow the characteristics, and confirms McGraw's two parts per thousand on the mean
+      radius. On the third and fifth moments QMOM is more than a hundred times closer than the Laguerre
+      closure from 0.05 to 20 s if that closure reads them from its gamma density; if it integrates their
+      own moment equations, the Laguerre error is the smaller one for the first seconds and about ten and
+      six times the QMOM error at 20 s. The page also measures how the error falls with the number of nodes and how many first-order upwind cells
       match three nodes.
     section: J
     status: published
@@ -8634,9 +8648,10 @@ models:
     data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 (computed curves, not experiment) digitised for reading scores only (C10, C11, C17)"}
     note: >
       Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
-      follows from the printed six-digit moments. The integrator, the start of the QMOM run and the
-      method for the Laguerre higher moments are not printed. The page chooses an integrator and scores the
-      readings of the QMOM start and the Laguerre higher moments against Figs. 3 and 2, respectively.
+      follows from the printed six-digit moments. McGraw does not print his integrator or whether
+      his QMOM run starts from rounded or exact moments. The page chooses an integrator, scores both QMOM
+      starts against Fig. 3, and scores two ways to obtain the Laguerre higher moments against Fig. 2, whose
+      curves follow McGraw's p. 259.
     related: [J2.1, J2.4, J2.6, J2.7]
 
   - id: J2.6
@@ -8695,7 +8710,8 @@ models:
     description: >
       The Luo-Svendsen breakage kernel for drops and bubbles in isotropic turbulence, rebuilt from the
       paper with its eddy integral in incomplete gamma functions. The page tests the claim that the
-      daughter size distribution is a result and not an input, finds that digitised Fig. 5 rates average
+      daughter size distribution is a result and not an input, finds that the printed equations closely redraw
+      the drawn distributions, that digitised Fig. 5 rates average
       about twice the printed total rate from 4 mm up, that the exact no-eddy-limit rate falls less steeply than the drawn rate for small drops in Fig. 7,
       and that without an eddy limit the large-bubble distribution tends to a fixed U shape (the smallest first-interval share found in the scan stays well above that of a flat distribution), and
       measures what the open lower eddy size does to the rate and to a breakage population balance.
@@ -8910,9 +8926,9 @@ models:
     description: >
       The polymer-electrolyte fuel cell of Bernardi and Verbrugge with a saturated membrane, where water is driven
       by pressure and by the potential gradient. The page solves the printed model with its two catalyst layers and tests
-      the paper's explicit formula for the water velocity, which treats these layers as interfaces. It measures how far
-      the layers move the range of current that needs no external water, shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
-      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula follows the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
+      the paper's explicit formula for the water velocity, which treats these layers as interfaces. In the base case the layers move the
+      range of current that needs no external water from 193 <!-- claim: edge_a11_lo --> to 564 <!-- claim: edge_a11_hi --> mA/cm² (formula, one sign corrected) to 166 <!-- claim: edge_full_lo --> to 417 <!-- claim: edge_full_hi --> mA/cm². The page shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
+      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula gives the three reversal currents of the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
     section: J
     status: published
     page: pages/J3.7-bernardi-verbrugge-water-flux/
@@ -8936,8 +8952,8 @@ models:
     data: {tier: 6, method: digitised, status: partial, note: "Figs. 3, 4, 8 and 9 (model curves of the paper) digitised by the planner"}
     note: >
       Read in full from the page images (300 ppi). All base-case inputs are printed; the membrane permeability and the cathode
-      exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The equation for the
-      cell potential is not printed and is the page's own sum.
+      exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The 1992 paper prints no equation for the
+      cell potential; the page extends Eqs. 63 and 64 of the 1991 paper.
     related: [J3.6, J3.4, J3.1, J3.17, B1.3]
 
   - id: J3.8
@@ -8945,11 +8961,13 @@ models:
     title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
     description: >
       Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
-      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
-      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
-      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
-      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
-      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
+      as three coupled temperature fields under one uniform cell voltage. With an ohmic law read from the paper's
+      cross-flow maps, the rebuilt cell gives at 300 mA/cm2 the voltage order of the paper's table (counter-, cross-,
+      co-flow) and the most even current in co-flow for all 14 tested combinations of the inputs that the paper does
+      not print; the co- and counter-flow rows agree within 5 mV, 5 °C and
+      10 % of the current spread for only 4 of them. Freezing the
+      temperature dependence of the three resistances (their Arrhenius factors) at 900 to 1000 degC removes the
+      counter-flow lead of 23.6 mV; at 1061 degC, the highest solid temperature in the table, 3.0 mV of it is left.
     section: J
     status: published
     page: pages/J3.8-achenbach-planar-sofc/
@@ -8966,7 +8984,7 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
     data: {tier: 6, method: digitised, status: complete}
     note: >
-      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
+      Read in full from the page images (300 ppi). Channel heat transfer coefficients, channel heights, effective in-plane conductivity
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
     related: [J3.1, J3.6, D3.1, D3.8, C2.1]
@@ -8975,12 +8993,13 @@ models:
     slug: marangio-pem-electrolyser-pressure
     title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
     description: >
-      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. Most of the
-      reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen and the anode stays
-      near atmospheric pressure, and the measured polarisation curves do not identify the loss that carries it. A resolved
-      membrane water balance (electro-osmotic drag, diffusion and Darcy back flow, with a cathode that water can leave but
-      not enter) keeps the membrane fully wet only as long as water leaves at the cathode, which the printed permeability
-      does not support.
+      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. At 1 A/cm2
+      most of the reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen
+      and the anode stays near atmospheric pressure, and the one measured polarisation curve at 7 MPa that the paper
+      shows does not identify the loss that carries it. A water balance over the membrane (electro-osmotic drag,
+      diffusion and Darcy back flow), with liquid water at the anode face and no water supply at the cathode, keeps
+      the membrane fully wet while water leaves at the cathode. With the printed permeability, viscosity and drag that
+      is so at 1 MPa above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C.
     section: J
     status: published
     page: pages/J3.9-marangio-pem-electrolyser-pressure/
@@ -8994,11 +9013,16 @@ models:
       container: "International Journal of Hydrogen Energy 34, 1143-1158"
       doi: 10.1016/j.ijhydene.2008.11.083
     also:
-      authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
-      year: 2013
-      container: "International Journal of Hydrogen Energy 38, 4901-4934"
-      doi: 10.1016/j.ijhydene.2013.01.151
-      note: "One row of its Table 6 only (exchange current densities it lists for Marangio et al.)."
+      - authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
+        year: 2013
+        container: "International Journal of Hydrogen Energy 38, 4901-4934"
+        doi: 10.1016/j.ijhydene.2013.01.151
+        note: "One row of its Table 6 only (exchange current densities it lists for Marangio et al.)."
+      - authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+        year: 1991
+        container: "AIChE Journal 37, 1151-1163"
+        doi: 10.1002/aic.690370805
+        note: "Table 3 only (source of the hydraulic permeability, Nafion 117 at 80 C, and the water viscosity)."
     predicts: [cell voltage against current density, share of each loss in the pressure penalty, membrane water profile and resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.check_jacobian]
     data: {tier: 4, method: digitised, status: complete}

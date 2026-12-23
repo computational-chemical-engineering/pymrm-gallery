@@ -23,8 +23,10 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 1224): Eq. 9 (p. 1227), Eqs. 10-16 (p. 1228),
     Eqs. 17-27 and the eddy limit (p. 1229), Eqs. 28 and 29, Fig. 1 and the text values of Fig. 2
-    (p. 1230), Figs. 2-4 (p. 1231), Figs. 5-7 (p. 1232). The incomplete gamma form, the asymptotes, the
-    large-bubble limit and the population balance are the page's own. No PDF and no page image is stored
+    (p. 1230), Figs. 2-4 (p. 1231), Figs. 5-7 (p. 1232). The incomplete gamma form is worked out from
+    the paper's remark on p. 1230; the same form is in Bannari et al. (2008), Eq. 49, as cited by the OpenFOAM
+    documentation (not consulted). The asymptotes, the large-bubble limit and the population balance are derived
+    on this page; no search for other derivations was made. No PDF and no page image is stored
     in the repository.
 
 origin_not_consulted:
@@ -44,9 +46,19 @@ origin_not_consulted:
     year: 1972
     container: "as cited by Luo and Svendsen (1996), 1972a"
     note: "Not on disk; cited by the paper for the measured beta-tilde."
+  - authors: ["Bannari, R.", "Kerdouss, F.", "Selma, B.", "Bannari, A.", "Proulx, P."]
+    year: 2008
+    container: "Computers & Chemical Engineering 32, 3224-3237"
+    doi: "10.1016/j.compchemeng.2008.05.016"
+    note: "Not read; its Eq. 49 (the incomplete gamma form) is known here from the OpenFOAM documentation of the class LuoSvendsen."
+  - authors: ["Hagesaether, L.", "Jakobsen, H. A.", "Svendsen, H. F."]
+    year: 2002
+    container: "Chemical Engineering Science 57, 3251-3267"
+    doi: "10.1016/s0009-2509(02)00197-5"
+    note: "Not read; named as a later revision of the model."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 38
+runtime_seconds: 42
 datasets:
   - luo1996-fig1.csv
   - luo1996-fig2.csv
@@ -71,7 +83,8 @@ adds: >
 
 agreement: >
   Eq. 29 redraws the daughter distributions of Figs. 1 and 2 with water at 25 C (CHOSEN; the paper prints no water properties) and no fitted constant.
-  The digitised rates in Fig. 5 average about twice Eq. 28 from 4 mm up. The values are printed on the page and checked by CI.
+  The digitised rates in Fig. 5 average about twice Eq. 28 from 4 mm up. The lower eddy size, which the paper leaves
+  open, changes the rate little at the six conditions of Figs. 1, 2 and 4, but not for a bubble of 1.5 mm. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no water properties, no value of the lower eddy limit used, no formula for lambda_d and

@@ -83,11 +83,21 @@ class Bed:
         Time step (default ``theta_F / Nt``). With ``steps_rounding`` a step count that is not a whole number is
         rounded instead of refused (defect).
     steps_rounding : bool, optional
+    pressure_exchange : tuple of str, optional
+        The pressure steps in which the adsorbed phase exchanges with the gas: ``("press", "blow")`` (default, the
+        linear driving force acts in all four steps) or ``()`` (``Q`` stays as it is while the pressure changes, the
+        form of the pressure step in Ruthven's Table 11.4). Finite-rate bed only.
     """
 
     def __init__(self, P, n, Nt, gamma, *, equilibrium=False, coupled=False, Pe=None, kscale=1.0,
                  freeze_pressure=False, closed_end="product", dispersion_pressure="uniform", wdefect=0.0,
-                 press_feed_conc="P", purge_factor=1.0, outlet_read="face", dt=None, steps_rounding=False):
+                 press_feed_conc="P", purge_factor=1.0, outlet_read="face", dt=None, steps_rounding=False,
+                 pressure_exchange=("press", "blow")):
+        if not set(pressure_exchange) <= {"press", "blow"}:
+            raise ValueError(f"pressure_exchange names the steps 'press' and 'blow', not {pressure_exchange}")
+        if equilibrium and set(pressure_exchange) != {"press", "blow"}:
+            raise ValueError("the equilibrium bed exchanges in every step")
+        self.exchange = tuple(pressure_exchange)
         self.P, self.n, self.equilibrium, self.coupled = P, n, equilibrium, coupled
         g = groups(P)
         self.kap, self.r = g["kap"], g["r"]
@@ -205,8 +215,12 @@ class Bed:
         def factor(T, k):
             M = sp.block_array([[I + dt * T, kap * I], [-dt * k * I, (1.0 + dt * k) * I]], format="csc")
             return splu(M)
-        self.lu["press"] = [factor(self.T["press"], kf * r * math.exp(-s * (j + 1) * dt)) for j in range(self.mp)]
-        self.lu["blow"] = [factor(self.T["blow"], kf * math.exp(s * (j + 1) * dt)) for j in range(self.mp)]
+        for name, k_of in (("press", lambda j: kf * r * math.exp(-s * (j + 1) * dt)),
+                           ("blow", lambda j: kf * math.exp(s * (j + 1) * dt))):
+            if name in self.exchange:
+                self.lu[name] = [factor(self.T[name], k_of(j)) for j in range(self.mp)]
+            else:                                                # k = 0: dQ/dt = 0, one matrix for the step
+                self.lu[name] = [factor(self.T[name], 0.0)] * self.mp
         self.lu["feed"] = factor(self.T["feed"], kf)
         self.lu["purge"] = factor(self.T["purge"], kf * r)
 
@@ -315,6 +329,42 @@ class Bed:
             return X, phi
         rec["purge"] = X.copy()
         return X, phi, {**fl, "states": rec, "inv": (inv0, self.inventory(X))}
+
+    # -- start-up of the two-bed unit --------------------------------------------------------------------------
+
+    def start_up(self, half_cycles):
+        """Two beds from saturation with feed gas, for ``half_cycles`` half cycles (finite-rate bed).
+
+        In each half cycle one bed is pressurised and fed while the other is blown down and purged with the first
+        one's simultaneous product (``coupled=True``) or with clean gas; then they swap. Both beds start with
+        ``Q = 1`` (equilibrium with the feed at ``P_H``): the first to be fed at ``P_L`` with the feed's mole
+        fraction in the gas (``c' = P_L/P_H``), the other at ``P_H`` (``c' = 1``).
+
+        Returns
+        -------
+        end, mean : ndarray
+            Product concentration ``c'`` at the end of the feed step and its mean over that step, per half cycle.
+        """
+        if self.equilibrium:
+            raise ValueError("start_up is written for the finite-rate bed")
+        n, dt, r, s = self.n, self.dt, self.r, self.s
+        on = np.concatenate([np.full(n, 1.0 / r), np.ones(n)])
+        off = np.ones(2 * n)
+        end, mean, z = [], [], np.zeros(n)
+        for _ in range(half_cycles):
+            for j in range(self.mp):
+                cin = math.exp(s * (j + 1) * dt) / r             # feed gas at P(t)
+                on = self._adv(on, self.lu["press"][j], self.bvec["press"] * cin)
+                off = self._adv(off, self.lu["blow"][j], z)
+            out = np.zeros(self.mf)
+            for j in range(self.mf):
+                on = self._adv(on, self.lu["feed"], self.bvec["feed"])
+                out[j] = self._face(on, "feed", 1)
+                off = self._adv(off, self.lu["purge"], self.bvec["purge"] * (out[j] / r if self.coupled else 0.0))
+            end.append(out[-1])
+            mean.append(float(np.mean(out)))
+            on, off = off, on
+        return np.array(end), np.array(mean)
 
     # -- cyclic steady state -----------------------------------------------------------------------------------
 

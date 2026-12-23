@@ -885,7 +885,10 @@ def study_limit(c, d):
     exponent = np.log2(d.equilibrium[0] / (1 - d.equilibrium[0]) / (d.equilibrium[2] / (1 - d.equilibrium[2])))
     odds = Xe / (1 - Xe) * (1 - K) ** -exponent
     span = np.array([released_any(Xe, K, a) for a in np.linspace(0, 2, 21)])     # pressure of H18-DBT held
-    return dict(c9_limit=top, c9_ratio=top / Xe, c9_gap=max(abs(v / top - 1) for v in far.values()), c9_eps=eps,
+    surface = {(T, q): v for T, q, v in d.fig10}
+    i = c.limit_point
+    return dict(c9_limit=top, c9_ratio=top / Xe,
+                meas_release=d.measured[i] / d.full_flow, fig10_release=surface[d.T[i] - T0, d.p[i]] / d.full_flow, c9_gap=max(abs(v / top - 1) for v in far.values()), c9_eps=eps,
                 c9_far=far["time"], K5=K, n6_gap=abs(contact_overall(x, K, c.contact_volatility) - x),
                 n6_limit_gap=abs(contact_plug(Group(50.0, K, Xe, c.contact_volatility), "holdup") - Xe),
                 contact_time=touch["time"], contact_holdup=touch["holdup"],

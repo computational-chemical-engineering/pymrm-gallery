@@ -60,7 +60,7 @@ cleanest "ladder" stories in the catalog and reuses D1's structure.
 |---|---|---|---|---|---|---|
 | J2.1 | Population balance equation | Hulburt & Katz, *Chem. Eng. Sci.* 19 (1964); Ramkrishna (2000) | Number density evolution | S11 | T0 | **P1** |
 | J2.2 | MSMPR steady-state CSD | Randolph & Larson (1971, 1988) | Exponential CSD, growth/nucleation from slope | S11 | T0 | **P1** |
-| J2.3 | Nucleation & growth kinetics | Mullin; Mersmann; Nývlt | B and G from supersaturation | S1 | T0 | P1 |
+| J2.3 | Nucleation order from the metastable zone width | Nývlt, *J. Crystal Growth* 3-4 (1968) | Slope of log cooling rate against log maximum undercooling | S1 | T0 | P1 |
 | J2.4 | Kumar–Ramkrishna fixed pivot / cell average | *Chem. Eng. Sci.* 51 (1996) | Conservative PBE discretisation | S11 | T1 | P2 |
 | J2.5 | QMOM / DQMOM | McGraw (1997); Marchisio & Fox (2005) | Moment closure for PBE | S1 | T1 | P2 |
 | J2.6 | Smoluchowski aggregation | (1917) | Coagulation kernel dynamics | S11 | T0 | P1 |

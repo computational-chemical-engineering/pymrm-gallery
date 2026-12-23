@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "McGraw (1997): the quadrature method of moments on diffusion-controlled droplet growth, and its direct form (Marchisio and Fox 2005)"
-# description: "McGraw's three-node quadrature closure rebuilt from the paper: Table 1 from its printed moments with Eq. A5 corrected, the weights fixed and the nodes on the characteristics for pure growth, the two-parts-per-thousand claim and the Laguerre comparison tested, the direct form as a second route, the node ladder and the number of first-order upwind cells that match three nodes."
+# description: "For droplets that only grow, the quadrature method of moments follows a few representative droplets with fixed weights. Three give McGraw's mean radius to two parts per thousand. On the third and fifth moments the gain over the Laguerre closure is more than a hundredfold when that closure reads them from its gamma density; when it integrates their own equations, its error is the smaller one in the first seconds and six to ten times the QMOM error at 20 s. Also: Table 1 from its printed moments, the direct form, the node ladder and an upwind comparison."
 # categories: [sec:J, struct:S1, struct:S11, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -26,30 +26,26 @@
 #
 # **Catalog ID:** `J2.5` · **Structures:** `S1`, `S11` · **Tier:** T1
 #
-# McGraw (1997) closes the moment equations of an aerosol population balance by an $N$-point Gauss
-# quadrature built from the moments themselves with the product-difference (PD) algorithm: the
-# quadrature method of moments (QMOM). He tests it on water droplets growing by diffusion,
+# The moments $\mu_k$ of a droplet size distribution (the integrals of $r^k$ over it) give the number,
+# the mean radius, the surface and the volume of the droplets, but the equation for one moment usually
+# contains another that is not tracked. McGraw (1997) closes the moment equations by an $N$-point Gauss
+# quadrature built from the moments themselves with the product-difference (PD) algorithm of Gordon
+# (1968): the quadrature method of moments (QMOM). He tests it on water droplets growing by diffusion,
 # $dr/dt = k_2/r$, from a gamma-shaped start, with three nodes, against the exact solution and against
-# the Laguerre closure of Hulburt and Katz. Marchisio and Fox (2005) transport the weights and weighted
-# abscissas directly (DQMOM). This page rebuilds both from the papers and measures what the closure
-# gets right, what it gets wrong, and what that depends on.
+# the Laguerre closure of Hulburt and Katz, which assumes a gamma density. Marchisio and Fox (2005)
+# transport the weights and weighted abscissas directly (DQMOM).
 #
-# **For pure growth in one internal coordinate, QMOM carries the initial Gauss nodes along the
-# characteristics with fixed weights. QMOM, DQMOM and the closed form give the same transported moments
-# in exact arithmetic. With $\phi = k_2/r$ and three nodes, $\mu_0$, $\mu_2$ and $\mu_4$ are exact by
-# construction, and among the transported moments only the odd orders have quadrature error. McGraw's
-# "two parts per thousand" within "the first 5 s" holds on $\mu_1$; his "decreasing
-# error ... for the remainder" holds until the $\mu_1$ error changes sign shortly before 20 s. Over the
-# 0.05 to 20 s comparison window the smallest Laguerre-to-QMOM error ratios favour QMOM on $\mu_3$ and
-# $\mu_5$; on $\mu_1$ the scan finds QMOM overtaking the Laguerre closure just before 1 s.
-# Among the tested first-order upwind grids, hundreds of cells are enough to beat the measured
-# three-node peak error on $\mu_1$ and thousands on $\mu_3$. The largest $|e_1|$ falls over the tested
-# node ladder with rising apparent algebraic order. For this start with mean scaling, double-precision
-# PD fails before ten nodes, when the products in a product-difference entry underflow to zero.** The numbers behind each sentence are computed
-# below and listed in the Results summary.
-#
-# The class covered: pure growth in one internal coordinate (the droplet radius), with no aggregation,
-# breakage or nucleation term.
+# **When droplets only grow, QMOM amounts to following a few representative droplets, each with a
+# fixed share of the droplet number, that grow as real droplets of their size do; McGraw uses this for his
+# growth law (p. 260), Marchisio and Fox print it for the direct form (their Eqs. 25 and 26), and the page
+# confirms it numerically. For McGraw's water droplets, three such representative droplets give the mean radius
+# within 0.2 % <!-- claim: c8_e1_absmax --> of the exact one over the 20 s he computes, as he states.
+# How much better QMOM is than the Laguerre closure on the higher odd moments $\mu_3$ and $\mu_5$
+# depends on how that closure is used. If the two moments are read from the fitted gamma density, as in
+# McGraw's Fig. 2, the Laguerre error is at least 112 <!-- claim: c13_e3_min_ratio --> times
+# the QMOM error from 0.05 s to 20 s. If they are integrated from their own moment equations, the
+# Laguerre error is the smaller one for the first seconds, and at 20 s it is
+# 10 <!-- claim: c13b_e3_ratio_t20 --> ($\mu_3$) and 6 <!-- claim: c13b_e5_ratio_t20 --> ($\mu_5$) times the QMOM error.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -127,8 +123,11 @@ def say(text, **v):
 # closure with nucleation). McGraw's QMOM assumes no parametric shape for $f$. It approximates the growth integrals in the
 # transported moment equations by an $N$-point Gauss quadrature whose nodes and weights are computed from
 # the first $2N$ moments at each instant. Marchisio and Fox's DQMOM transports the weights and weighted
-# abscissas directly and needs no PD algorithm; for one internal coordinate they show it equivalent to
-# QMOM.
+# abscissas directly and needs no PD algorithm after the start; for one internal coordinate they show it
+# equivalent to QMOM.
+#
+# The class covered here: pure growth in one internal coordinate (the droplet radius), with no
+# aggregation, breakage or nucleation term.
 
 # %% [markdown]
 # ## The published model
@@ -156,7 +155,8 @@ def say(text, **v):
 # what Eq. A6 and Table 1 require (R1).
 #
 # **Laguerre closure (Eq. 10).** $\mu_{-1} = \mu_0^2\mu_1/(2\mu_1^2 - \mu_0\mu_2)$, which is
-# $\mu_{-1}$ of the gamma density with the same $\mu_0$, $\mu_1$, $\mu_2$ (the page's identity).
+# $\mu_{-1}$ of the gamma density with the same $\mu_0$, $\mu_1$, $\mu_2$ (the class for which
+# McGraw states Eq. 10, p. 259).
 # McGraw integrates Eqs. 9 with it from the moments of Eq. 11 (p. 259).
 #
 # **DQMOM (Marchisio and Fox Eqs. 11, 18-26).** With $\zeta_\alpha = w_\alpha \xi_\alpha$, the $2N$
@@ -167,12 +167,12 @@ def say(text, **v):
 # his case: "the weights are unchanged because no particle loss mechanisms or sources of new
 # particles are present in the model" (p. 260).
 #
-# **The page's closed form (derived here, verified below).** Because the weights stay fixed and each
+# **Closed form (Eqs. 25 and 26 integrated, verified below).** Because the weights stay fixed and each
 # node follows its characteristic, $N$-node QMOM for pure growth is
 # $\mu_k^{Q}(t) = \sum_i w_i(0)\,R(t; r_i(0))^k$ with $R = \sqrt{r_0^2 + 2k_2t}$. With three nodes the
 # quadrature integrates $r_0^0$, $r_0^2$ and $r_0^4$ of $f_0$ exactly. Since $R^2$ is linear in $r_0^2$,
 # $\mu_0$, $\mu_2$ and $\mu_4$ are exact in exact arithmetic, and the transported odd moments can have
-# quadrature error.
+# quadrature error. McGraw shows this for $\mu_2$ and $\mu_4$ (Eqs. 12-14, p. 260).
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -186,12 +186,11 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # Printed by McGraw: $k_2 = 0.78\ \mu$m$^2$/s (air at 278 K, 101 % saturation, p. 259), $b = 0.6\
-# \mu$m$^{-1}$, three nodes, 0 to 20 s. Not printed (the page says so wherever it matters): the
-# integrator and its tolerance, the start of the QMOM run of Figs. 2-3, and how the Laguerre curves for
-# $\mu_3$-$\mu_5$ were obtained. The page scores the Table 1 inputs against the table, the two QMOM starts against Fig. 3 and the
+# \mu$m$^{-1}$, three nodes, 0 to 20 s. Not printed: the integrator and its tolerance, and
+# whether the QMOM run of Figs. 2-3 starts from rounded or exact moments (R3). The page scores the Table 1 inputs against the table, the two QMOM starts against Fig. 3 and the
 # higher-moment Laguerre readings against Fig. 2.
 #
-# CHOSEN by the page: the exact Gauss start for R3-R5 and R7 (the paper's start is a reading, R3); the
+# CHOSEN by the page: the exact Gauss start for R3-R5 and R7 (which moments the paper's run used is a reading, R3); the
 # linear law $\phi = c_0 + c_1 r$ with $c_0 = 0.1\ \mu$m/s, $c_1 = 0.05$ 1/s for the reduction to the
 # conventional method of moments; the break laws $\phi = k'/r^2$ with $k' = 3.9\ \mu$m$^3$/s ($k_2$
 # times the 5 $\mu$m mean) and $c_2 = -10^{-3}$ 1/($\mu$m s) added to the linear law; the node ladder
@@ -211,7 +210,7 @@ print(f"CHOSEN: ladder N = {C0.ladder}, PD mean scaling {C0.pd_scale}, sectional
 #
 # Table 1 of McGraw (p. 264) is transcribed as printed (tier 6: the paper's own numbers, read from the
 # page image). Three figures are DIGITISED (tier 4, figure reads, not data) and used only to score
-# readings of what the paper does not print: Fig. 3 (percent error of $\mu_1$, $\mu_3$, $\mu_5$),
+# readings of what the paper leaves open: Fig. 3 (percent error of $\mu_1$, $\mu_3$, $\mu_5$),
 # the thin Laguerre curves of Fig. 2, and Marchisio and Fox Fig. 1 ($d_{32}$ for $G = \xi^r$). The
 # check values are an independent second route (numpy, scipy and mpmath, not the page's code). Each
 # file has a provenance sidecar.
@@ -274,8 +273,8 @@ say("Reference check: the Gauss-Legendre exact moments ($k = -1$ to 5, eight tim
 # ### R1. Table 1 follows from its printed moments, with Eq. A5 corrected
 #
 # Table 1 lists the moments of the start (column 2, six digits) and the PD output: $a_n$, $b_n$, the
-# nodes $r_n$ (largest first) and the weights $w_n$. The page runs McGraw's PD algorithm (normalised
-# moments, no further scaling) on three readings of the input and scores the 11 printed outputs at half
+# nodes $r_n$ (largest first) and the weights $w_n$. The page runs the PD algorithm as McGraw prints
+# it (Eqs. A1-A10; he takes it from Gordon, 1968; normalised moments, no further scaling) on three readings of the input and scores the 11 printed outputs at half
 # a unit of their last printed digit.
 
 # %%
@@ -324,8 +323,8 @@ say("QMOM moment ODE (PD at every call, $N = 3$, exact start), largest $|e_2|$ a
     "<<n:d>> output times: below $10^{-10}$ (here <<e:.1e>>, the integrator floor). $\\mu_0$: below "
     "$10^{-13}$ (here <<z:.1e>>; structural, the weights never change). At 20 s the ODE gives "
     "$\\mu_2$ = <<m2:.10f>> and $\\mu_4$ = <<m4:.8f>>, Eqs. 13a and 14 give <<i2:.10f>> and "
-    "<<i4:.8f>>. For the CHOSEN linear law ($c_0 = 0.1$, $c_1 = 0.05$), where McGraw's Eq. 3 closure "
-    "holds, three-node QMOM is exact for its transported moments in exact arithmetic. At 20 s the largest "
+    "<<i4:.8f>>. For the CHOSEN linear law ($c_0 = 0.1$, $c_1 = 0.05$), which has the "
+    "form $a + br$ that Hulburt and Katz (1964) showed to give exact closure (McGraw, Eq. 3 and p. 256), three-node QMOM is exact for its transported moments in exact arithmetic. At 20 s the largest "
     "$|e_k(20)|$ for $k = 1..5$ is below $10^{-10}$ (here <<l:.1e>>).",
     n=C0.n_out, e=B["even_max"], z=B["mu0_max"], m2=B["even_mu2_t20"], m4=B["even_mu4_t20"],
     i2=CV["id_mu2_t20_eq13a"], i4=CV["id_mu4_t20_eq14"], l=B["lin_max"])
@@ -335,7 +334,8 @@ say("QMOM moment ODE (PD at every call, $N = 3$, exact start), largest $|e_2|$ a
 #
 # McGraw (p. 260): "For example, in the case of $\mu_1$ a maximum error of just two parts per thousand
 # is reached within the first 5 s of growth, followed by decreasing error with time for the remainder
-# of the calculation period". The extreme of $e_1$ is the root of $de_1/dt$ (`find_roots`, 400-point
+# of the calculation period", which he calls "a possible result of quadrature accuracy being favored by
+# the narrowing of the particle size distribution with time" (pp. 260, 262). The extreme of $e_1$ is the root of $de_1/dt$ (`find_roots`, 400-point
 # scan on [0.02, 20] s, exactly one root asserted); the sign changes of $e_1$ are located and refined
 # by a separate 400-point scan on [0.05, 20] s.
 
@@ -363,12 +363,15 @@ say("At the largest magnitude found, the signed error is $e_1$ = <<e:.6e>> at t 
     "from <<t:.2f>> s until <<z:.2f>> s, then grows again to 20 s. At 5 s, $e_1$ = <<e5:.4e>>. Fig. 3's "
     "$\\mu_1$ panel (calibration of the digitised panel) <<px:.2f>> px stand for $10^{-5}$ relative error, "
     "so $e_1(20)$ lies close to the zero line; the page does not read the sign change from the figure and "
-    "does not call the statement contradicted.",
-    e=B["q_e1_min"], t=B["q_e1_tmin"], nz=B["q_e1_nzero"], z=B["q_e1_zero_t"], e20=B["q_e1_t20"],
+    "does not call the statement contradicted. The last part of the fall is a passage through zero: past "
+    "the paper's window the same run gives $e_1$ = <<e30:+.2e>> at 30 s and <<e100:+.1e>> at 100 s. The "
+    "page does not test McGraw's reason.",
+    e30=E.e(30.0, 1), e100=E.e(100.0, 1), e=B["q_e1_min"], t=B["q_e1_tmin"], nz=B["q_e1_nzero"], z=B["q_e1_zero_t"], e20=B["q_e1_t20"],
     m1=abs(B["q_e1_min"]) - 1.5e-3, m2=2.5e-3 - abs(B["q_e1_min"]), mt=5.0 - B["q_e1_tmin"], e5=B["q_e1_t5"],
     px=1e-5 * 100 * M.PANEL_PX["fig3_mu1"])
-say("Start of the paper's run (reading A2). The paper does not print where its QMOM run starts. Against "
-    "the <<n:d>> DIGITISED points of Fig. 3's $\\mu_5$ panel, the run from the printed Table 1 nodes "
+say("Start of the paper's run (reading A2). McGraw's run starts from Eq. 11, whose six-digit "
+    "moments he lists in Table 1; he does not say whether the run used these rounded moments or exact ones. "
+    "Against the <<n:d>> DIGITISED points of Fig. 3's $\\mu_5$ panel, the run from the printed Table 1 nodes "
     "fits at rms <<a:.2f>> px, the run from the exact Gauss nodes at <<b:.1f>> px (threshold 2 px and 5 px, "
     "CHOSEN; this rests on digitised points). What the start contributes at t = 0: the printed nodes and "
     "weights carry $\\mu_1$, $\\mu_3$, $\\mu_5$ at <<s1:.3e>>, <<s3:.3e>>, <<s5:.3e>> relative to the "
@@ -382,10 +385,12 @@ say("Start of the paper's run (reading A2). The paper does not print where its Q
 # %% [markdown]
 # ### R4. The Laguerre closure, and where QMOM beats it
 #
-# Eq. 10 with $\mu_0 = 1$ and Eq. 13a for $\mu_2$ closes the $\mu_1$ equation. For $\mu_3$-$\mu_5$
-# the paper prints no method. Reading A (CHOSEN): the moments of the gamma density with the current
-# $\mu_0$-$\mu_2$, McGraw's "parameterized Laguerre distribution" (p. 259). Reading B: integrate
-# $d\mu_k/dt = k k_2 \mu_{k-2}$ for $k = 3, 4, 5$ with the Laguerre $\mu_1$ ($\mu_4$ is then exact).
+# Eq. 10 with $\mu_0 = 1$ and Eq. 13a for $\mu_2$ closes the $\mu_1$ equation. Eqs. 9 as printed (p. 258)
+# stop at $\mu_2$. For $\mu_3$-$\mu_5$ McGraw says that the first three moments fix the function, "in terms
+# of which all of the other moments can be expressed" (p. 259); **reading A** takes the moments of the gamma
+# density with the current $\mu_0$-$\mu_2$. **Reading B** is not McGraw's: it integrates $d\mu_k/dt = k k_2
+# \mu_{k-2}$ (Eq. 2c with Eq. 8) for $k = 3, 4, 5$ with the Laguerre $\mu_1$ ($\mu_4$ is then exact).
+# Hulburt and Katz (1964, Eqs. 3.14 and 3.15) compare the two for $\mu_3$ as a check of the closure.
 
 # %%
 lag, eL = B["lag_obj"]
@@ -403,6 +408,8 @@ ax[0].set_xlabel("r (um)"); ax[0].set_ylabel("normalised density"); ax[0].legend
 for k, c in ((1, "C0"), (3, "C1"), (5, "C2")):
     ax[1].semilogy(ts, [abs(eL(t, k)) for t in ts], "-", color=c, label=f"Laguerre (A), mu{k}")
     ax[1].semilogy(ts, [abs(E.e(t, k)) + 1e-16 for t in ts], "--", color=c, label=f"QMOM, mu{k}")
+    if k > 1:   # mu1 is the same in both readings
+        ax[1].semilogy(ts, [abs(B["lag_B_obj"](t, k)) for t in ts], ":", color=c, label=f"Laguerre (B), mu{k}")
 ax[1].set_xlabel("t (s)"); ax[1].set_ylabel("|relative error|"); ax[1].set_ylim(1e-7, 1); ax[1].legend(fontsize=7, ncol=2)
 fig.tight_layout()
 plt.show()
@@ -411,8 +418,8 @@ say("At 20 s the Laguerre closure (reading A) gives $e_1$ = <<e1:+.4%>>, $e_3$ =
     "of the exact density at <<er:.4f>> um). Reading B gives $e_3$ = <<b3:+.3%>> and $e_5$ = <<b5:+.3%>>. "
     "Against the <<n:d>> DIGITISED thin-curve points of Fig. 2, reading A lies within 3 px at <<ha:d>> "
     "(worst <<ma:.1f>> px, margin <<mga:.2f>> px), reading B at <<hb:d>> (nearest <<mb:.1f>> px). "
-    "Reading B also leaves $\\mu_4$ exact. McGraw's description of departures in the higher-order "
-    "moments (p. 259) supports reading A, which the page uses.",
+    "Reading B also leaves $\\mu_4$ exact, while the drawn $\\mu_4$ departs from the exact curve. So the drawn "
+    "curves follow reading A, which is what the paper describes.",
     e1=B["lag_e1_t20"], e3=B["lag_e3_t20"], e4=B["lag_e4_t20"], e5=B["lag_e5_t20"],
     lam=B["lag_shape_t20"], pr=B["lag_peak_r"], er=CV["b3_peak_r_t20"], b3=B["lag_B_e3_t20"],
     b5=B["lag_B_e5_t20"], n=B["fig2_n"], ha=B["fig2_a_hits"], ma=B["fig2_a_maxpx"],
@@ -424,12 +431,22 @@ say("QMOM against Laguerre (reading A), both against the exact moments, from 0.0
     "(`find_roots`, <<nc:d>> crossing on [0.05, 20] s); at the QMOM extreme the ratio is <<rq:.3f>>, "
     "and the largest Laguerre $|e_1|$ (<<lm:.4e>> at <<lt:.2f>> s) is <<rm:.3f>> times the largest QMOM "
     "$|e_1|$. McGraw's \"much smaller than the errors encountered with the Laguerre closure method\" "
-    "(p. 260) is supported for $\\mu_3$ and $\\mu_5$ by these smallest ratios on the window; on $\\mu_1$ "
+    "(p. 260) is supported for $\\mu_3$ and $\\mu_5$ of Fig. 2 by these smallest ratios on the window; on $\\mu_1$ "
     "the QMOM error is the smaller one after the crossing and 10 times smaller (the CHOSEN reading of "
     "\"much smaller\") from t = <<t10:.2f>> s.",
     r3=B["cmp_e3_min_ratio"], t3=B["cmp_e3_min_ratio_t"], r5=B["cmp_e5_min_ratio"], tc=B["cmp_cross_t"],
     nc=B["cmp_n_cross"], rq=B["cmp_ratio_at_qmin"], lm=B["lag_e1_absmax"], lt=B["lag_e1_tmax"],
     rm=B["cmp_ratio_maxima"], t10=B["cmp_e1_ratio10_t"])
+say("**The same comparison with reading B.** QMOM transports $\\mu_3$ and $\\mu_5$, and reading A does not, so "
+    "the ratios above change two things: the closure, and whether the moment is transported. With both "
+    "transported (reading B) only the closure differs. The Laguerre error is then the smaller one until "
+    "<<c3:.3f>> s on $\\mu_3$ and <<c5:.3f>> s on $\\mu_5$ (one crossing each on [0.05, 20] s). The smallest "
+    "$|e_k^L|/|e_k^Q|$ on that window is <<m3:.3f>> on $\\mu_3$ (at <<t3:.2f>> s) and <<m5:.3f>> on $\\mu_5$ (at <<t5:.2f>> s), and at 20 s the "
+    "ratio is <<r3:.2f>> and <<r5:.2f>>. A user who closes Eqs. 9 with Eq. 10 and integrates "
+    "$\\mu_3$ and $\\mu_5$ gains these factors from QMOM at 20 s, not those of reading A.",
+    c3=B["cmpB_e3_cross_t"], c5=B["cmpB_e5_cross_t"], m3=B["cmpB_e3_min_ratio"],
+    m5=B["cmpB_e5_min_ratio"], r3=B["cmpB_e3_ratio_t20"], r5=B["cmpB_e5_ratio_t20"],
+    t3=B["cmpB_e3_min_ratio_t"], t5=B["cmpB_e5_min_ratio_t"])
 
 # %% [markdown]
 # ### R5. DQMOM, QMOM and the closed form are one solution
@@ -658,6 +675,11 @@ def derive(R):
         D["c22_q_e1"] = abs(float(R["q_e1_min"]))
         D["c22_q_e3"] = abs(float(R["q_e3_min"]))
         D["r9_q_e5"] = float(R["q_e5_absmax"])
+    for k in (3, 5):
+        put(f"c13b_e{k}_min_ratio", f"cmpB_e{k}_min_ratio")
+        put(f"c13b_e{k}_n_cross", f"cmpB_e{k}_n_cross", int)
+        put(f"c13b_e{k}_cross_t", f"cmpB_e{k}_cross_t")
+        put(f"c13b_e{k}_ratio_t20", f"cmpB_e{k}_ratio_t20")
     if "fig3_rms_tab" in R:
         D["c10_rms_table_start"] = R["fig3_rms_tab"]
         D["c10_rms_exact_start"] = R["fig3_rms_exact"]
@@ -753,6 +775,14 @@ SPEC = [  # (name, kind, options); kinds: value, bound, exact, structural
     ("c13_cross_t", "value", V(1e-6)),
     ("c13_cross_window", "bound", dict(min=0.95, max=1.02, basis="chosen", note="crossing near 1 s")),
     ("c13_ratio_maxima", "value", V(1e-6)),
+    ("c13b_e3_min_ratio", "value", V(1e-5)),
+    ("c13b_e3_n_cross", "exact", dict(note="crossings of |e3 QMOM| and |e3 Laguerre|, mu3 integrated (reading B), on [0.05, 20] s")),
+    ("c13b_e3_cross_t", "value", V(1e-6)),
+    ("c13b_e3_ratio_t20", "value", V(1e-6)),
+    ("c13b_e5_min_ratio", "value", V(1e-5)),
+    ("c13b_e5_n_cross", "exact", dict(note="crossings of |e5 QMOM| and |e5 Laguerre|, mu5 integrated (reading B), on [0.05, 20] s")),
+    ("c13b_e5_cross_t", "value", V(1e-6)),
+    ("c13b_e5_ratio_t20", "value", V(1e-6)),
     ("c14_dq_gap", "bound", dict(max=1e-9, basis="tolerance", note="DOP853 rtol 1e-12")),
     ("c14_w_drift", "bound", dict(max=1e-10, basis="tolerance", note="DOP853 rtol 1e-12")),
     ("c15_cf_gap", "bound", dict(max=1e-10, basis="tolerance", note="DOP853 rtol 1e-12")),
@@ -882,23 +912,27 @@ say("**Summary.** Table 1: <<h:d>> of 11 entries from the printed moments with E
     "(<<hp:d>> of 11 as printed). Identities: $\\mu_0$, $\\mu_2$, $\\mu_4$ exact to the integrator floor "
     "(below $10^{-10}$); QMOM, DQMOM and the closed form agree to below $10^{-10}$. With the exact Gauss start, "
     "the scan finds a maximum absolute $\\mu_1$ relative error of <<e:.4e>> at <<t:.3f>> s and a sign change "
-    "at <<z:.3f>> s. QMOM against Laguerre: from 0.05 to 20 s the smallest Laguerre-to-QMOM error ratios are "
-    "<<r3:.1f>> on $\\mu_3$ and <<r5:.1f>> on $\\mu_5$; on $\\mu_1$ the scan finds a crossover at about "
+    "at <<z:.3f>> s. QMOM against Laguerre: with the Laguerre $\\mu_3$ and $\\mu_5$ taken from the gamma "
+    "density, the smallest Laguerre-to-QMOM error ratios from 0.05 to 20 s are "
+    "<<r3:.1f>> on $\\mu_3$ and <<r5:.1f>> on $\\mu_5$; with them integrated from their own moment equations, "
+    "the Laguerre error is the smaller one until <<b3:.2f>> s and <<b5:.2f>> s, and at 20 s it is <<s3:.1f>> and "
+    "<<s5:.1f>> times the QMOM error; on $\\mu_1$ the scan finds a crossover at about "
     "<<tc:.3f>> s, after which QMOM has the smaller error in the comparison. "
     "Node ladder: order against the exact reference <<o:.3f>> at $N$ = 7 to 8, still rising; PD fails at "
     "$N$ = <<ff:d>>. The tested first-order upwind grids bracket the three-node error between 400 and 800 cells on "
     "$\\mu_1$ and between 3200 and 6400 cells on $\\mu_3$.",
     h=B["t1_hits"], hp=B["t1_hits_a5_printed"],
     e=abs(B["q_e1_min"]), t=B["q_e1_tmin"], z=B["q_e1_zero_t"], r3=B["cmp_e3_min_ratio"],
-    r5=B["cmp_e5_min_ratio"], tc=B["cmp_cross_t"], o=B["lad_order_78"], ff=B["pd_first_fail"])
+    r5=B["cmp_e5_min_ratio"], b3=B["cmpB_e3_cross_t"], b5=B["cmpB_e5_cross_t"],
+    s3=B["cmpB_e3_ratio_t20"], s5=B["cmpB_e5_ratio_t20"], tc=B["cmp_cross_t"], o=B["lad_order_78"], ff=B["pd_first_fail"])
 
 # %% [markdown]
 # **What the page does not claim.** That the QMOM error decreases monotonically to 20 s, or that it is
-# below the Laguerre error on $\mu_1$ at every time. That QMOM beats sectional methods in general: only
+# below the Laguerre error at every time (on $\mu_1$, and on $\mu_3$ and $\mu_5$ with reading B, it is not). That QMOM beats sectional methods in general: only
 # first-order upwind on this case is compared. Exponential convergence in $N$. That QMOM and DQMOM
 # differ for this case. Any Marchisio-Fox Fig. 1 value as normalised. Any value for McGraw's integrator,
-# for $k_1$ or for a diffusion coefficient. That Figs. 2-3 were computed from the exact moments: which
-# start the paper used is a reading on digitised points (R3). Anything about aggregation, breakage or
+# for $k_1$ or for a diffusion coefficient. That Figs. 2-3 were computed from the exact moments:
+# whether the paper used rounded or exact ones is a reading on digitised points (R3). Anything about aggregation, breakage or
 # nucleation.
 
 # %% [markdown]
@@ -914,12 +948,16 @@ say("**Summary.** Table 1: <<h:d>> of 11 entries from the printed moments with E
 # %% [markdown]
 # ## Reuse
 #
-# - **Another growth law:** pass a law to `M.qmom_ode` or `M.dqmom_ode` (`phi` and `characteristic` in
-#   `model.py`); for pure growth the closed form `M.qmom_closed` holds for any law with a known
-#   characteristic. `M.laguerre` implements the Laguerre closure for $\phi = k_2/r$ and raises for
+# - **Another growth law:** `M.qmom_ode`, `M.dqmom_ode` and the closed form `M.qmom_closed` know the laws
+#   `("diff",)` ($k_2/r$), `("lin", c0, c1)` ($c_0 + c_1 r$; $c_1 = 0$ is a constant rate, the
+#   free-molecular case) and `("cube", kp)` ($k'/r^2$). For your own law add a branch to `phi` in
+#   `model.py`, and one to `characteristic` for the closed form, which holds for pure growth. Evaporation
+#   is not covered once a node reaches zero radius. `M.laguerre` implements the Laguerre closure for $\phi = k_2/r$ and raises for
 #   other laws. For a law $c_0 + c_1 r$ QMOM is the exact method of moments (R2).
-# - **Another start:** give the moments to `M.pd` (mean scaling on; in double precision keep $N$ below
-#   the first failure found in R8 for that distribution).
+# - **Another start:** give its moments $\mu_0$ to $\mu_{2N-1}$ to `M.pd` (mean scaling on) and check `ok`
+#   in the result. The largest usable $N$ depends on the distribution, and R8 tested one start only. `ok`
+#   is False when PD breaks down; it does not warn of digits lost in the nodes, which comes first for
+#   narrow distributions.
 # - **Nucleation, aggregation or breakage:** nucleation, aggregation or breakage can change the weights and
 #   require source terms. Marchisio and Fox's Eqs. 11 and 67 give linear systems for the DQMOM source
 #   coefficients. This page does not test that.

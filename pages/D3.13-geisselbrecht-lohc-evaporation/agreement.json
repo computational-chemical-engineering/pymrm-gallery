@@ -477,6 +477,16 @@
       "basis": "tolerance",
       "note": "its limit against the equilibrium, march with Da = 50, hold-up rule"
     },
+    "meas_release": {
+      "kind": "value",
+      "value": 0.547199857629013,
+      "rtol": 1e-06
+    },
+    "fig10_release": {
+      "kind": "value",
+      "value": 0.5284288045711139,
+      "rtol": 1e-06
+    },
     "contact_time": {
       "kind": "value",
       "value": 0.6037185067060209,
@@ -877,6 +887,12 @@
     ],
     "n6_limit_gap": [
       "vapour in contact, P0/P18 = 0.7"
+    ],
+    "meas_release": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "fig10_release": [
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "contact_time": [
       "sensitivity: limit at point 1 instead of point 5"

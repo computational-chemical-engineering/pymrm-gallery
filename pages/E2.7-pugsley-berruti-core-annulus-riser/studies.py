@@ -15,7 +15,7 @@ READINGS = [(eq, b, u) for eq in ("1b", "1a") for b in ("literal", "consistent")
 TOLS = (1e-2, 1e-3, 1e-4)
 LADDER = (250, 500, 1000, 2000, 4000, 8000)
 BETA = 4.0                       # CHOSEN grid clustering at the inlet (see model.AccelZone.fv_operators)
-EPS_MF = np.linspace(0.40, 0.50, 11)   # CHOSEN window for the 1989 annulus voidage; eps_mf is printed nowhere
+EPS_MF = np.linspace(0.40, 0.50, 11)   # CHOSEN window for the 1989 annulus voidage; B89 prints no number for eps_mf
 
 
 @dataclass(frozen=True)
@@ -279,6 +279,8 @@ def acc(PR, cfg=C0, extra=False):
                 o[f"_fin_{b}"] = fin
         o[f"c4_ratio_{b}"] = o[f"LR_{b}_0.001"] / o[f"LR_{b}_0.01"]
         o[f"root_{b}"] = ZA.length(0.0, guess=o[f"LA_{b}_0.0001"] * 1.02)
+        for tol in TOLS:                  # share of the exact-continuity length at which a tolerance stops the search [%]
+            o[f"frac_{b}_{tol:g}"] = 100.0 * o[f"LA_{b}_{tol:g}"] / o[f"root_{b}"]
         if extra:
             o[f"over_{b}"], o[f"Lover_{b}"] = ZA.overshoot(o[f"root_{b}"])
             h = 1e-4

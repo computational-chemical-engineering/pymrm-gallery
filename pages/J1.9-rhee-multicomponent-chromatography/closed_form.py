@@ -42,7 +42,10 @@ def sigma_of(lam, D, eps=EPS):
 
 
 class Langmuir:
-    """Competitive Langmuir isotherm n_i = N K_i c_i/D (Eq 2.1) and the h-transformation of Eqs 3.13 and 3.19."""
+    """Competitive Langmuir isotherm n_i = N K_i c_i/D (Eq 2.1) and the map between concentrations and omega, Eqs 3.13 and 3.19.
+
+    ``K`` in strictly increasing order.
+    """
 
     def __init__(self, K, N=NCAP, eps=EPS):
         self.K = np.asarray(K, float)
@@ -140,7 +143,7 @@ def examples_from_table(tbl):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# R1: the h-transformation against the printed tables and figure labels
+# R1: the map onto omega against the printed tables and figure labels
 # --------------------------------------------------------------------------------------------------------------------
 def omega_of(S, c):
     """Roots of Eq 3.13, or N K for a state that is pure carrier (all c = 0): the trivial roots."""

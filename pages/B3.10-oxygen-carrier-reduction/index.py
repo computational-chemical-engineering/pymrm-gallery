@@ -26,8 +26,8 @@
 #
 # **Catalog ID:** `B3.10` · **Structures:** `S3`, `S12` · **Tier:** T1
 #
-# Abad and co-workers measured how fast a copper, an iron and a nickel oxygen carrier are reduced by H₂ and CO,
-# fitted shrinking-core grain kinetics, and turned them into the mass of carrier that the fuel reactor of a
+# Abad and co-workers measured how fast a copper, an iron and a nickel oxygen carrier are reduced by H₂ and CO
+# (the copper constants are from another work that they cite), fitted shrinking-core grain kinetics, and turned them into the mass of carrier that the fuel reactor of a
 # chemical-looping combustor needs per MW of fuel. This page recomputes the printed reactivities and inventories
 # with the rounding of the printed inputs, shows what the last part of the fuel conversion costs and which gas
 # conversion the copper and iron inventories, the mean concentrations and the text ranges belong to, and resolves the porous carrier particle with pymrm to size the
@@ -101,10 +101,11 @@ def table(head, rows):
 #
 # In chemical-looping combustion a metal oxide carries the oxygen from an air reactor to a fuel reactor, so that
 # the fuel meets no nitrogen and the CO₂ comes out undiluted. The fuel reactor must hold enough carrier to
-# oxidise nearly all the gas while it rises through the bed. That amount, the solids inventory in kg per MW of
-# fuel, follows from the reduction kinetics. Abad et al. measured the kinetics by thermogravimetry on three
-# carriers supported on alumina: Cu10Al-I (impregnated), Fe60Al-FG and Ni40Al-FG (freeze granulated). They
-# give the inventories for H₂, for CO and for a syngas.
+# oxidise nearly all the gas while it rises through the bed. The circulation rate of the solids sets how much oxygen is
+# supplied; the reaction rate sets the amount held, the solids inventory in kg per MW of fuel, which therefore
+# follows from the reduction kinetics. Abad et al. measured the kinetics by thermogravimetry on two carriers supported on
+# alumina, Fe60Al-FG and Ni40Al-FG (freeze granulated); the constants of the third, Cu10Al-I (impregnated), are from an
+# work of the same authors that the paper cites (its ref 16), and the reactivities at 2.0 MPa from another (its ref 21). They give the inventories for H₂, for CO and for a syngas.
 #
 # The paper calls its reactor estimate preliminary (pp. 1850 and 1853) and says that "higher solids inventories
 # would be necessary" (p. 1852) where the gas exchange between bubbles and emulsion resists. Nothing on this
@@ -142,7 +143,7 @@ def table(head, rows):
 # | $d$ | mol O₂ per mol fuel, 1/2 for H₂ and CO | `two_d` $= 2d$ |
 # | $m^*_{OC}$ | carrier per MW of fuel, kg/MW | `inventory`, `Syngas` |
 #
-# **Three steps the paper does not print, derived here.**
+# **Three steps the paper does not print, derived here** (the characteristic reactivity is also published, see step 2).
 #
 # 1. *Mean concentration.* With the fuel mole fraction $y$, Eq. 16 for one gas gives
 #    $m^* \propto I(n, X_g) = \int_{1-X_g}^{1} y^{-n}\,dy$. Eq. 14 equals this integral when
@@ -150,7 +151,8 @@ def table(head, rows):
 #    reaction order of the reacting gas" (p. 1850).
 # 2. *Characteristic reactivity.* $\Phi = \Delta X_r/\theta$, where $\theta$ is the mean residence time over $\tau$
 #    at which perfectly mixed solids reach the mean conversion $\Delta X_r = 0.3$: $\theta(1-e^{-1/\theta})$ for
-#    plates and $3\theta - 6\theta^2 + 6\theta^3(1-e^{-1/\theta})$ for spheres.
+#    plates and $3\theta - 6\theta^2 + 6\theta^3(1-e^{-1/\theta})$ for spheres. Adánez et al. (2012, Table 12) print these formulas for any inlet
+#    conversion of the solids (at zero they are the ones above), and credit the characteristic reactivity to Abad et al. (2007, Chem. Eng. Sci. 62, 533; ref 17 of the paper).
 # 3. *The nickel mixture rule.* H₂ reacts alone until its rate has fallen to that of CO; from there both react
 #    "with the same reactivity, corresponding to any of them" (p. 1851), read here as a total uptake equal to that
 #    common rate.
@@ -178,6 +180,7 @@ def table(head, rows):
 #   The paper prints only 200 kJ/mol for the pattern syngas, which these two return.
 # - **CHOSEN, start from the printed reactivities.** Inventories use the reactivities of Table 3, not
 #   $k_0$, $E$ and $q$, whose rounding is coarser. The reaction order scales them from 20 % fuel to the bed.
+#   On nickel this leaves the equilibrium term out at 20 % fuel, which is a choice: R4 puts it there too.
 # - **CHOSEN, equilibrium on nickel:** a constant $y_{eq} = (1-X_{max})\times$ (fuel plus product), from the printed
 #   maximum conversions 0.993 (H₂) and 0.989 (CO). The two together also give the water-gas shift constant, so no
 #   equilibrium constant is imported.
@@ -251,14 +254,15 @@ assert B["c3_count"] == 6 and B["c4_count"] == 8 and B["c13_gap"] < 1e-6, "stop 
 _P = {(q["o"], q["g"]): q for q in B["particle_rows"]}
 _low = min(B["particle_rows"], key=lambda q: q["lowest"])
 NAME = {"Cu": "copper", "Fe": "iron", "Ni": "nickel"}
-say("**A chemical-looping fuel reactor must hold enough metal oxide, the oxygen carrier, to supply the fuel with oxygen, and the paper states "
-    "how much. For copper and iron, <<k:d>> of its <<N:d>> amounts for H₂ or CO alone follow from its own printed reaction rates at its stated fuel "
-    "conversion of 99.5 %; asking for 99.9 % takes <<c:.1f>> to <<d:.1f>> % more carrier in its idealised reactor. The average gas concentrations "
-    "it prints for these carriers fit 99.9 % instead, which the page infers and the paper does not say. In the page's particle model, 250 µm "
-    "particles take 5 % longer than 90 µm ones to reach half conversion only for a pore tortuosity factor of at least <<g:.1f>>, or <<j:.1f>> "
-    "with two less favourable assumptions together: molecular diffusion added and 5 % fuel. For nickel only part of the printed amounts is reproduced.**",
+say("**Abad et al. (2007) give copper and iron oxygen-carrier amounts for a chemical-looping fuel reactor; they follow from the reaction rates printed in the same paper, "
+    "<<k:d>> of <<N:d>> for H₂ or CO alone, at 99.5 % fuel and 30 % carrier conversion.** "
+    "Asking for 99.9 % fuel takes <<c:.1f>> to <<d:.1f>> % more carrier. "
+    "In the page's particle model, going from 90 to 250 µm, which the paper found to have no effect (p. 1847), lengthens "
+    "the time to half conversion by less than 5 % while the pore tortuosity factor is below about <<g:.1f>>, or <<j:.1f>> with molecular diffusion, "
+    "5 % fuel and the rounded oxygen capacity taken unfavourably. "
+    "For nickel only part of the printed amounts returns.",
     k=B["c4_count"], N=len(B["single_rows"]), c=100 * B["c6_cost_min"], d=100 * B["c6_cost_max"],
-    g=_P["Fe", "CO"]["t_star"], j=_low["lowest"])
+    g=_P["Fe", "CO"]["t_star"], j=B["r6_lowest_all"])
 
 # %% [markdown]
 # ### R1. Reactivities, characteristic reactivity and the mixture tests
@@ -375,14 +379,19 @@ plt.show()
 
 # %%
 _N = {(q["g"], q["i"], q["label"]): q for q in B["nickel_rows"]}
-table(["gas", "P, MPa", "printed", "with $C_{eq}$", "span", "without $C_{eq}$", "span", "with, as $(C-C_{eq})^n$", "span"],
-      [[g, ("0.1", "2.0")[i], _N[g, i, "with"]["printed"]] + [t for lab in ("with", "without", "with_pow") for t in
+table(["gas", "P, MPa", "printed", "with $C_{eq}$", "span", "without $C_{eq}$", "span", "with, as $(C-C_{eq})^n$", "span", "with $C_{eq}$ also at 20 % fuel", "span"],
+      [[g, ("0.1", "2.0")[i], _N[g, i, "with"]["printed"]] + [t for lab in ("with", "without", "with_pow", "both") for t in
         (f"{_N[g, i, lab]['value']:.1f}", f"{_N[g, i, lab]['lo']:.1f} to {_N[g, i, lab]['hi']:.1f}")] for g in M.GASES for i in (0, 1)])
 say("Eq. 5 prints the equilibrium term as $C^n - C_{eq}^n$. In that form <<a:d>> of 2 H₂ entries and <<b:d>> of 2 CO entries return with the term, and "
     "<<c:d>> of 2 and <<d:d>> of 2 without it. Written as $(C - C_{eq})^n$, which the paper does not print, the term returns <<x:d>> of 4 with one "
     "treatment for both gases. The page records this and does not "
-    "decide which form was used.",
-    a=B["c7_H2_with"], b=B["c7_CO_with"], c=B["c7_H2_without"], d=B["c7_CO_without"], x=B["c7_pow_count"])
+    "decide which form was used. Here the term acts in the bed only; the reactivity of Table 3 at 20 % fuel is scaled with $C^n$. "
+    "With the term in both places (last two columns) <<y:d>> of 4 entries return (<<h1:.1f>>, <<h2:.1f>>, <<c1:.1f>> and <<c2:.1f>> kg/MW), but the printed $k_0$, $E$ and $n$ "
+    "then give <<rb:.3f>> 1/s for the H₂ reactivity of Table 3 at 0.1 MPa, against <<rp>> printed and <<rf:.3f>> without the term. "
+    "The page keeps the term in the bed only because of H₂: at 0.1 MPa its reactivity without the term is closer to the printed one. For CO at 0.1 MPa the constants give <<cf:.4f>> without and <<cb:.4f>> with the term, and the printed <<cp>> lies between them.",
+    a=B["c7_H2_with"], b=B["c7_CO_with"], c=B["c7_H2_without"], d=B["c7_CO_without"], x=B["c7_pow_count"], y=B["c7_both_count"],
+    h1=B["nib_H2_0.1"], h2=B["nib_H2_2.0"], c1=B["nib_CO_0.1"], c2=B["nib_CO_2.0"], rb=B["c7_react_H2_both"], rf=B["c7_react_H2_free"],
+    rp=src.react_text["Ni", "H2"][0], cf=B["c7_react_CO_free"], cb=B["c7_react_CO_both"], cp=src.react_text["Ni", "CO"][0])
 
 # %% [markdown]
 # ### R5. Syngas at 2.0 MPa
@@ -396,17 +405,20 @@ say("<<k:d>> of the first 6 numbers return (<<c:d>> corners each). The seventh, 
     "The maximum conversion of the syngas on nickel is <<x:.5f>> (printed: 0.988). H₂ and CO react equally fast on nickel from <<s:.1f>> kg/MW on; the paper says about 4. On copper "
     "<<y:.2f>> % H₂ is left at 10 kg/MW, beyond which the paper has only CO reacting. The shift constant from the two maximum conversions is <<w:.3f>>.",
     k=B["c8_count"], c=B["syngas_rows"][0]["n"], l=B["c9_low"], x=B["c10_xmax"], s=B["syn_switch"], y=100 * B["syn_h2_at_10"], w=B["k_wgs"])
-table(["equilibrium term for", "faster gas (49)", "span", "equal rates from (about 4)", "rates added (36)", "with shift (34)", "maximum conversion (0.988)", "returned"],
-      [[q["name"], f"{q['total']:.1f}", f"{q['lo']:.1f} to {q['hi']:.1f}", f"{q['switch']:.1f}", f"{q['added']:.1f}", f"{q['wgs']:.1f}", f"{q['xmax']:.4f}", f"{q['hits']} of 4"]
+table(["equilibrium term for", "faster gas (49)", "span", "equal rates from (about 4)", "rates added (36)", "with shift (34)", "maximum conversion (0.988)", "returned", "equal rates agree with Fig. 8a"],
+      [[q["name"], f"{q['total']:.1f}", f"{q['lo']:.1f} to {q['hi']:.1f}", f"{q['switch']:.1f}", f"{q['added']:.1f}", f"{q['wgs']:.1f}", f"{q['xmax']:.4f}", f"{q['hits']} of 4", "yes" if q["fig8a"] >= 0 else "no"]
        for q in B["reading_rows"]])
 _Q = {q["name"]: q for q in B["reading_rows"]}
 assert _Q["both"]["hits_switch"] == _Q["CO only"]["hits_switch"]
-say("The table scores four readings of the equilibrium term of Eq. 5 on nickel. None of the four returns all four numbers; the best returns "
-    "<<m:d>>. With the term for CO only, <<t>> does return (<<lo:.1f>> to <<hi:.1f>>) and the rates become equal at <<s:.1f>> kg/MW, close to the paper's "
-    "\"about <<u>>\", but <<v>> and <<w>> do not. With the \"about <<u>>\" counted, both readings return <<k:d>> of 5. The page uses the term for "
-    "both gases, as Eq. 5 is printed.",
+say("The table scores five readings of the equilibrium term of Eq. 5 on nickel; the last puts the term also into the reactivity of Table 3 at 20 % fuel (R4). "
+    "None of the five returns all four numbers; the best returns <<m:d>>. With the term for CO only, <<t>> does return (<<lo:.1f>> to <<hi:.1f>>) and the rates become equal at <<s:.1f>> kg/MW, "
+    "close to the paper's \"about <<u>>\", but <<v>> and <<w>> do not. With the \"about <<u>>\" counted, both readings return <<k:d>> of 5. "
+    "Fig. 8a draws the change at about <<f:.1f>> kg/MW (a hand read, $\\pm$ <<fh:.1f>>), which agrees with the term for both gases (<<sb:.1f>>, span <<sbl:.1f>> to <<sbh:.1f>>) and not with CO only "
+    "(<<sc:.1f>>, span <<scl:.1f>> to <<sch:.1f>>). The page uses the term for both gases, as Eq. 5 is printed.",
     m=max(q["hits"] for q in B["reading_rows"]), t=src.syngas["Ni", False], lo=_Q["CO only"]["lo"], hi=_Q["CO only"]["hi"],
-    s=_Q["CO only"]["switch"], u=M.TEXT["ni_switch"], v=src.syngas["Ni", True], w=M.TEXT["xmax_syngas"], k=_Q["both"]["hits_switch"])
+    s=_Q["CO only"]["switch"], u=M.TEXT["ni_switch"], v=src.syngas["Ni", True], w=M.TEXT["xmax_syngas"], k=_Q["both"]["hits_switch"],
+    f=M.FIG8A_SWITCH[0], fh=M.FIG8A_SWITCH[1], sb=_Q["both"]["switch"], sbl=_Q["both"]["switch_lo"], sbh=_Q["both"]["switch_hi"],
+    sc=_Q["CO only"]["switch"], scl=_Q["CO only"]["switch_lo"], sch=_Q["CO only"]["switch_hi"])
 
 # %% [markdown]
 # ### R6. The porous particle: what would make its size matter
@@ -425,9 +437,9 @@ _two = [[_P[o, "CO"]["t_star"] / (1 + h / src.carrier[o]["R_OC"]) for h in (0.00
 say("The last table changes one reading at a time and then the first two together. Molecular diffusion uses binary diffusivities in N₂ of 7.8e-5 (H₂) and 2.0e-5 m²/s (CO) at 298 K, scaled with $T^{1.75}$ (CHOSEN "
     "round values, not from the paper); 5 % fuel is the lowest content in the paper's kinetic tests (p. 1845); $\\rho_m$ is the printed molar density of the grains, so this reading counts all the solid of the iron and nickel carriers as active oxide (Table 1: 60 and 40 wt %), an upper bound on the uptake; it is not applied to copper. The order of the six cases depends on these readings: "
     "with molecular diffusion and 5 % fuel together, <<jg>> on <<jo>> comes out lowest, at <<j:.1f>>. The rounding of $R_{OC}$ alone spreads the chosen values over <<f0:.1f>> to <<f1:.1f>> (CO on iron) and <<c0:.1f>> to <<c1:.1f>> (CO on copper), so these two "
-    "are not ranked against each other. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas. A gas film is left out; the paper found no effect of gas flow rate or "
+    "are not ranked against each other. With the rounding of $R_{OC}$ taken the unfavourable way as well (the printed capacity rounded up), the lowest of all becomes <<ja:.1f>>. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas. A gas film is left out; the paper found no effect of gas flow rate or "
     "sample weight (p. 1847). A film would lower these values.",
-    jg=_low["g"], jo=NAME[_low["o"]], j=_low["lowest"], f0=_two[0][0], f1=_two[0][1], c0=_two[1][0], c1=_two[1][1], s=B["r6_storage"])
+    jg=_low["g"], jo=NAME[_low["o"]], j=_low["lowest"], ja=B["r6_lowest_all"], f0=_two[0][0], f1=_two[0][1], c0=_two[1][0], c1=_two[1][1], s=B["r6_storage"])
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.2))
@@ -513,6 +525,14 @@ SPEC = [  # (name, kind, options)
       for g in M.GASES for w in ("with", "without")],
     ("c7_pow_count", "exact", dict(margin=B["c7_pow_margin"], min_margin=0.05, note="of 4 nickel entries that return with (C - Ceq)^n; margin in half units")),
     *[(f"c7_{g}_{w}_dev", "value", V(1e-4)) for g in M.GASES for w in ("with", "without")],
+    ("c7_both_count", "exact", dict(margin=B["c7_both_margin"], min_margin=0.05, note="of 4 nickel entries that return with Ceq also in the reactivity at 20 % fuel; margin in half units")),
+    *[(f"nib_{g}_{p}", "value", V(1e-4)) for g in M.GASES for p in ("0.1", "2.0")],
+    ("nib_syn_faster", "value", V(1e-6)), ("nib_syn_wgs", "value", V(1e-6)),
+    ("nib_syn_faster_ok", "exact", dict(margin=B["nib_syn_faster_margin"], min_margin=0.05, note="1 if the nickel syngas number 49 returns with Ceq also at 20 % fuel; margin in half units")),
+    ("nib_syn_wgs_ok", "exact", dict(margin=B["nib_syn_wgs_margin"], min_margin=0.05, note="1 if the nickel syngas number 34 returns with Ceq also at 20 % fuel; margin in half units")),
+    ("c7_react_H2_free", "value", V(1e-4)), ("c7_react_H2_both", "value", V(1e-4)),
+    ("fig8a_both", "exact", dict(margin=B["fig8a_both_margin"], min_margin=0.05, note="1 if the equal-rate window with the term for both gases contains the hand read of Fig. 8a; margin in reading errors")),
+    ("fig8a_co", "exact", dict(margin=B["fig8a_co_margin"], min_margin=0.05, note="1 if the equal-rate window with the term for CO only contains the hand read of Fig. 8a; margin in reading errors")),
     *[(f"syn_{k}", "value", V(1e-6)) for k in ("Cu", "Fe", "Cu_wgs", "Fe_wgs", "Ni_wgs", "Ni_added", "Ni")],
     ("c8_count", "exact", dict(margin=B["c8_margin"], min_margin=0.05, note="of 6 syngas numbers; margin in half units")),
     ("c9_low", "bound", dict(min=49.5, basis=CH, note="lowest corner of the entry printed as 49, kg/MW")),
@@ -539,7 +559,8 @@ SPEC = [  # (name, kind, options)
     ("c15_small_max", "bound", dict(max=5.0, basis=CH, note="critical tortuosity, CO on iron and copper")),
     ("c15_large_min", "bound", dict(min=8.0, basis=CH, note="critical tortuosity, the other four")),
     ("c16_effect_max", "bound", dict(max=0.05, basis=CH, note="largest size effect at tortuosity 3, six cases")),
-    ("r6_series_FeCO", "value", V(1e-5)), ("r6_lowest", "value", V(1e-5)), ("r6_storage", "value", V(1e-6)),
+    ("r6_series_FeCO", "value", V(1e-5)), ("r6_lowest", "value", V(1e-5)),
+    ("r6_round_FeCO", "value", V(1e-5)), ("r6_lowest_all", "value", V(1e-5)), ("r6_storage", "value", V(1e-6)),
 ]
 for name, kind, opt in SPEC:
     if kind == "exact":
@@ -550,7 +571,7 @@ for name, kind, opt in SPEC:
 # %%
 ROWS = [  # (label, configuration, studies rerun)
     ("no pressure factor (q = 0)", replace(C0, use_q=False), ("kinetics", "mixtures")),
-    ("reactivities of Table 3 at 1123 K", replace(C0, t_kinetics=1123.0), ("kinetics",)),
+    ("reactivities of Table 3 at 1123 K", replace(C0, t_kinetics=1123.0), ("kinetics", "nickel")),
     ("Eq. 10 with 2 instead of 3 (cylinders)", replace(C0, eq10_factor=2.0), ("kinetics",)),
     ("solids in plug flow instead of mixed", replace(C0, solids="plug"), ("kinetics",)),
     ("heat of combustion of H2 with liquid water", replace(C0, dh_h2=285.8), ("kinetics", "single")),
@@ -564,6 +585,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("order varied by 0.1 instead of 0.05", replace(C0, dn=0.1), ("single",)),
     ("nickel: maximum conversion 0.9999", replace(C0, x_max=0.9999), ("nickel",)),
     ("Phi = 2.0 for spherical grains", replace(C0, phi_sphere=2.0), ("nickel", "readings")),
+    ("Phi = 3.0 for spherical grains", replace(C0, phi_sphere=3.0), ("readings",)),
     ("copper: only the faster gas reacts", replace(C0, cu_rule="max"), ("syngas",)),
     ("water-gas shift constant upside down", replace(C0, k_wgs_power=-1.0), ("syngas",)),
     ("nickel syngas: equilibrium term for CO only", replace(C0, eq_gases=("CO",)), ("syngas",)),
@@ -616,16 +638,35 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Size a fuel reactor for the conversion you need.** `inventory(a1, n, x_gas, roc, phi, dh)` integrates the balance directly, so no
-#   mean concentration is needed. If you use Eq. 14 with a tabulated mean, check which conversion the mean belongs to
-#   (`slip_of_mean`).
-# - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. A bubbling-bed model such as
-#   the one of `E2.1` is the place to add the exchange resistance.
-# - **Another carrier:** add a column to the tables. For the particle, `t50(phi2, n, sphere, size)` and `phi2_star(n, sphere)`
-#   need only the order and the grain shape. `phi2_star` gives the critical $\phi^2$, from which $D_e = R^2 S_0/(\phi^2 C_0)$ follows without any pore model.
-# - **Do not run a plate-grain case past the point where the outer layer is used up** ($\theta = 1$): $g = 1$ then no longer holds.
+# - **Size a fuel reactor for the conversion you need.** For a feed of pure H₂ or CO, `inventory(a1, n, x_gas, roc, phi, dh)` integrates
+#   the balance directly, so no mean concentration is needed. `a1` is $1/\tau$ in pure fuel (`rate_at_unity`), not the printed reactivity.
+#   Set `phi` with `characteristic_reactivity(sphere, dx=...)` for your own solid conversion: it follows from the circulation rate by the oxygen
+#   balance (Adánez et al. 2012, Eq. 4), which this page does not treat. The function assumes a fully oxidised feed. If you use Eq. 14 with a tabulated mean, check which conversion the mean belongs
+#   to (`slip_of_mean`).
+# - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. Adánez et al. (2012, p. 264) put its effect on the inventory at a factor of 2 to 10. A bubbling-bed model such as
+#   the one of `E2.1` is the place to add the exchange resistance; `E2.1` treats a first-order reaction on a catalyst, so the grain orders
+#   of this page and the solid conversion have to be put in.
+# - **Another carrier:** the tables hold only the paper's three carriers, and a new column is ignored, so call the functions directly.
+#   `a1 = rate_at_unity(react, "Fe", n)` takes a reactivity at 20 % fuel and 30 % solid conversion for spherical grains (`"Cu"` for
+#   plates); `phi = characteristic_reactivity(sphere, dx=...)` takes the solid conversion of your reactor and raises an error outside the range
+#   of its root search (printed below the list); then call `inventory`. For the particle, `t50(phi2, n, sphere, size)` needs $\phi^2$, the order and the grain
+#   shape. `phi2_star(n, sphere)[2]` is the critical $\phi^2$ of a 250 µm particle against a 90 µm one at an effect of 5 %, and
+#   $D_e = R^2 S_0/(\phi^2 C_0)$ follows with R = 125 µm. `size` in `t50` is the number of grid cells, not the particle size (40 is enough); the particle size
+#   enters through $\phi^2 \propto R^2$. For diameters $d_1 < d_2$ the size effect is
+#   `t50(phi2, n, sphere, 40) / t50(phi2*(d1/d2)**2, n, sphere, 40) - 1`, with `phi2` that of $d_2$.
+# - **Do not run either grain shape past the point where the outer grains are used up** ($\theta = 1$, so check that the returned
+#   $t_{50}/\tau$ is below 1): the uptake $g$ is then wrong, and the code gives no message.
 # - **Related pages:** `B3.1` (shrinking core), `B3.2` (grain model), `B3.4` (additive reaction times), `B3.5` (loss of capacity over
 #   cycles), `E2.1` (bubbling bed).
+
+# %%
+def _dx_range(sphere):
+    # mean conversion of perfectly mixed solids at theta = 0.05 and 1, the ends of the root search of characteristic_reactivity
+    f = lambda a: 3 * a - 6 * a**2 + 6 * a**3 * -np.expm1(-1 / a) if sphere else a * -np.expm1(-1 / a)
+    return f(0.05), f(1.0)
+_s, _p = _dx_range(True), _dx_range(False)
+say("`characteristic_reactivity(sphere, dx=...)` accepts `dx` from <<a:.2f>> to <<b:.2f>> for spheres and from <<c:.2f>> to <<d:.2f>> for plates.",
+    a=_s[0], b=_s[1], c=_p[0], d=_p[1])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

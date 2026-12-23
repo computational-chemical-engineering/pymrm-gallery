@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Rhee, Aris and Amundson (1970): equilibrium theory of multicomponent chromatography"
-# description: "Rhee, Aris and Amundson solve the equilibrium chromatography of Langmuir mixtures with an h-transformation, shocks, centred simple waves and closed forms for their interactions. Their Example 5 ends with 'about 4.7'. The paper's own transmission formula puts the separation of the three solutes at 4.616, and a conservative finite-volume march, post-processed with the exact wave states, gives a close separation estimate."
+# description: "By the wave formulas of Rhee, Aris and Amundson for an ideal column at local equilibrium, their three-solute pulse is completely separated at a dimensionless column length of 4.616; the paper says that 'about 4.7' is needed, and 4.616 rounded up to the next tenth is also 4.7. The paper maps the concentrations onto characteristic parameters omega (it remarks that the map corresponds to Helfferich's h-transformation) and builds the solutions from shocks and centred simple waves. A conservative finite-volume march, with the separation located from the exact wave states, gives the same length to within 3e-3."
 # categories: [sec:J, struct:S5, tier:T0, data:tier2, phase:liquid-solid]
 # date: 2026-12-08
 # ---
@@ -26,10 +26,14 @@
 #
 # **Catalog ID:** `J1.9` · **Structures:** `S5` (a hyperbolic conservation system, convection only, sharp fronts) · **Tier:** T0
 #
-# Rhee, Aris and Amundson (1970) solve the chromatography of a Langmuir mixture in the equilibrium limit (no dispersion, no mass-transfer rate, local equilibrium). They map the concentrations onto roots
-# $\omega$ (the h-transformation), build the Riemann solutions from shocks and centred simple waves, and give closed forms for the interactions of waves. Their Example 5 is a three-solute pulse that ends with
-# one number, "a dimensionless column length of about 4.7 is needed to completely separate these three solutes" (p. 453). This page asks three things: **do the printed tables and figure labels follow
-# from the paper's own formulas, where do the paper's own interaction formulas put the separation, and does a conservative finite-volume march that advances the solution without wave theory reach the same place?**
+# **By the wave formulas of Rhee, Aris and Amundson (1970) for an ideal column at local equilibrium, their three-solute pulse is completely separated at a dimensionless column length of 4.616,
+# where the paper says that "about 4.7" is needed, which equals 4.616 rounded up to the next tenth.**
+# The pulse (their Example 5) is fed to a clean bed for a dimensionless time of 3, which is the sample volume divided by the volume of a bed of unit length, and is then eluted with pure solvent; the solutes follow
+# a competitive Langmuir isotherm, without dispersion or a mass-transfer rate. The paper maps the concentrations onto the roots $\omega$ of one equation, which it calls generalized characteristic parameters
+# (it remarks that this map "corresponds to the $h$-transformation of Helfferich (1968)", p. 428), builds the solutions from shocks and centred simple waves, and gives closed forms for the interactions of waves.
+# A conservative finite-volume march of the same balance, with the separation located from the exact wave states and extrapolated to zero cell size, differs from that length by at most 3e-3. The paper does not say how 4.7 was obtained.
+#
+# The page also tests the printed tables of $\omega$ and the figure labels against the paper's formulas (R1) and measures the convergence orders of the march on shocks and on centred waves (R2).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -96,7 +100,7 @@ def say(text, **v):
 # ## Background
 #
 # **The paper read.** H.-K. Rhee, R. Aris and N. R. Amundson, *On the theory of multicomponent chromatography*, Phil. Trans. R. Soc. Lond. A **267**, 419-455 (1970), doi 10.1098/rsta.1970.0050, was read from the
-# page images at 300 ppi: sections 1 to 5 and 7 to 10 (Eqs 1.1 to 5.7, 7.1 to 7.9 and 9.1 to 9.25), Examples 1 to 5 with Figs. 6, 8, 16 and 17. The approach of the paper is stated for Riemann problems (p. 421), but sections 8 and 9
+# page images at 300 ppi: sections 1 to 5 and 7 to 10 (Eqs 1.1 to 5.7, 7.1 to 7.9 and 9.1 to 9.25) and section 11 for heat effects only, Examples 1 to 5 with Figs. 6, 8, 16 and 17. The approach of the paper is stated for Riemann problems (p. 421), but sections 8 and 9
 # classify the interactions of waves and give closed forms for them, and section 10 works the three-solute pulse of Example 5 (pp. 449-453): the paper is not restricted to constant boundary data. D. M. Ruthven, *Principles of Adsorption and Adsorption Processes*
 # (Wiley, 1984), section 8.4 only (Eqs 8.11, 8.13, 8.15, pp. 227-228), is the second printed route for **one solute**: that section gives no shock-path or decay formula for a finite pulse and no worked numerical example of equilibrium theory, and its chapter 9 was not consulted.
 #
@@ -104,7 +108,7 @@ def say(text, **v):
 # tables of $\omega$ of Examples 1 to 5 (pp. 438-440, 452); the labels of Figs. 6, 8 and 16; and the sentence on p. 453 about "about 4.7". The paper presents the solutions "in the form of graphs with little further discussion" (p. 438) and
 # gives no independent numerical solve of Eq 1.1 for comparison and no experimental data for these examples. The paper does not say how 4.7 was obtained and the page does not guess.
 #
-# **What is not consulted.** Helfferich (1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis, University of Minnesota), as listed in the paper's references, are not on disk and nothing on this page is taken from them.
+# **What is not consulted.** Helfferich (1967, Ind. Engng Chem. Fund. 6, 362; 1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis, University of Minnesota), as listed in the paper's references, are not on disk. The name $h$-transformation and its credit to Helfferich are taken from the paper (pp. 420 and 428); a footnote on p. 420 says that the present work "had been completed when we learned of Helfferich's discussions, but little overlap is observed"; nothing on this page is taken from these texts themselves.
 #
 # **What the page chooses** (each choice is labelled CHOSEN where it is made): Example 5 as the test condition (the paper's own), the column lengths of the finite-volume runs, the grids, the time step, the minmod limiter and the time integrator, the metrics (time-averaged L1, a half-height front locator, a spline window for the separation point, Richardson with first-order extrapolation), and every defect of the break table.
 
@@ -248,7 +252,7 @@ for i, (g, k, p) in enumerate(ALL):
     TIMES[(g, k)] = TIMES.get((g, k), 0.0) + DONE[i][2]
 
 # %% [markdown]
-# ### R1. The h-transformation against the printed tables and figure labels
+# ### R1. The map onto $\omega$ against the printed tables and figure labels
 #
 # Roots of Eq 3.13 are computed from the printed concentrations of Examples 1 to 5 (the printed $c^i$ and $c^e$ are the inputs) and compared with the printed $\omega$ in half-units of the last printed digit (a computed value is within a printed entry when the distance is at most one half-unit).
 # Individual roots with $\omega_{(k)} = N K_k$ are excluded from the count.
@@ -262,7 +266,7 @@ print(df.to_string(index=False))
 miss = F_R1["_misses"]
 say("**Roots.** <<w:d>> of <<t:d>> non-trivial printed $\\omega$ are within half a unit of the roots of (3.13) from the printed concentrations. The <<nm:d>> that are not are all initial-state roots $\\omega^i$ of Examples 1 and 4: "
     "<<ml:s>> (example, solute, printed, computed, half-units). Mapped back by (3.19), the printed $\\omega^i$ of those two examples give concentrations that round to the printed $c^i$ for <<br:d>> of <<bt:d>> entries; "
-    "this is consistent with the printed $\\omega^i$ having been computed from unrounded concentrations, which the paper does not say (X5), and the page uses the printed $c^i$ as its inputs. "
+    "this is consistent with the printed $\\omega^i$ having been computed from unrounded concentrations, which the paper does not say, and the page uses the printed $c^i$ as its inputs. "
     "The two root finders (companion matrix and `find_roots` per bracket of (3.14)) differ by at most <<rg:.0e>> (here).",
     w=F_R1["r1_omega_within"], t=F_R1["r1_omega_total"], nm=len(miss), br=F_R1["r1_back_rounds"], bt=F_R1["r1_back_total"],
     ml="; ".join(f"Ex {a}{b}{c}: {d}, {e:.4f}, {f:.1f}" for a, b, c, d, e, f in miss), rg=F_R1["r1_omega_root_gap"])
@@ -345,10 +349,11 @@ say("The finest successive-difference orders are upwind shocks <<us:.3f>>, upwin
 E5 = cf.Example5()
 say("**Message.** By the paper's own transmission formula (9.21), applied as the paper says (k = 2, m = 3, p. 450), the three solutes of Example 5 separate at **$x_\\gamma$ = <<xg:.3f>> ($\\tau_\\gamma$ = <<tg:.2f>>)**, which is <<d:.4f>> below the 4.7 quoted on p. 453 (<<hu:.2f>> half-units of the printed 4.7). "
     "The closed form and the ODE route agree to <<gg:.0e>> (here). Also $x_\\alpha$ = <<xa:.4f>> ($\\tau_\\alpha$ = <<ta:.3f>>) and $x_\\beta$ = <<xb:.4f>> ($\\tau_\\beta$ = <<tb:.3f>>). The paper says \"By $\\tau$ = 10, $A_1$ has been separated from $A_2$ and $A_3$\" (p. 453): $\\tau_\\alpha$ and $\\tau_\\beta$ are both below 10 (the smaller margin is <<mc:.3f>>), "
-    "and $x_\\beta < x_\\gamma$, so the separation of $A_2$ from $A_3$ is the last event. Because the solution is self-similar, $x_\\gamma$ = <<kk:.5f>> $\\tau_0$ and the sample-to-bed volume ratio $\\tau_0/x_\\gamma$ is <<sb:.3f>>, not 3/4.7. "
-    "The page reports a difference from the printed 4.7 and its size; the paper does not say how 4.7 was obtained (X1; Fig. 16 is a construction whose method for curved shocks is not stated, X3).",
+    "and $x_\\beta < x_\\gamma$, so the separation of $A_2$ from $A_3$ is the last event. Because the solution is self-similar, $x_\\gamma$ = <<kk:.5f>> $\\tau_0$ and the sample-to-bed volume ratio $\\tau_0/x_\\gamma$ is <<sb:.3f>>; the paper prints 3/4.7 = <<sp:.3f>>. "
+    "The page reports a difference from the printed 4.7 and its size; the paper does not say how 4.7 was obtained "
+    "(it prints the equations of the curved shock lines, (9.8), (9.9), (9.21) and (9.22), pp. 444 and 447, and assigns them to the shocks on pp. 449 to 451, but does not say how Fig. 16 was drawn). It is a length that \"is needed\": $x_\\gamma$ rounded up to the next tenth is also <<ru:.1f>>, so the difference by itself does not show an error.",
     xg=F_R3C["r3_x_gamma"], tg=F_R3C["r3_tau_gamma"], d=abs(F_R3C["r3_x_gamma_minus_printed"]), hu=cf.half_units(F_R3C["r3_x_gamma"], "4.7"), gg=F_R3C["r3_gap_gamma"],
-    xa=F_R3C["r3_x_alpha"], ta=F_R3C["r3_tau_alpha"], xb=F_R3C["r3_x_beta"], tb=F_R3C["r3_tau_beta"], mc=F_R3C["r3_verdict_c_margin"], kk=F_R3C["r3_x_gamma_per_tau0"], sb=F_R3C["r3_sample_to_bed"])
+    xa=F_R3C["r3_x_alpha"], ta=F_R3C["r3_tau_alpha"], xb=F_R3C["r3_x_beta"], tb=F_R3C["r3_tau_beta"], mc=F_R3C["r3_verdict_c_margin"], kk=F_R3C["r3_x_gamma_per_tau0"], sb=F_R3C["r3_sample_to_bed"], sp=TAU0 / float(cf.PRINTED_LENGTH), ru=F_R3C["r3_x_gamma_rounded_up"])
 
 # %% [markdown]
 # **The finite-volume check.** The conservative march of (1.1) on $L$ = 6 to $\tau$ = 30 with $n = 200\cdot 2^k$ cells, $k$ = 0 to 3, upwind and minmod, uses no wave theory to advance the solution. **CHOSEN post-processing**, fixed in the plan (it uses the exact wave states to locate the separation): the front of $A_3$ at $\tau$ = 10 and at $\tau$ = 27, 27.5, ..., 30 is the last
@@ -555,16 +560,15 @@ for k_ in fv_names:
 # ## What the numbers say
 
 # %%
-say("**By the paper's own transmission formula (9.21), applied as p. 450 says (k = 2, m = 3), Example 5 separates at $x_\\gamma$ = <<xg:.3f>> ($\\tau_\\gamma$ = <<tg:.2f>>), outside the rounding half-width 0.05 of \"about 4.7\"; "
-    "a conservative finite-volume march of (1.1) that uses no wave theory puts the Richardson extrapolate of its separation point within <<gu:.1e>> (upwind) and <<gm:.1e>> (minmod) of $x_\\gamma$.** "
-    "The march advances the solution without wave theory and locates separation with the exact wave states; its extrapolates are at least <<d:.3f>> from 4.7. "
+say("**By the paper's own transmission formula (9.21), applied as p. 450 says (k = 2, m = 3), Example 5 separates at $x_\\gamma$ = <<xg:.3f>> ($\\tau_\\gamma$ = <<tg:.2f>>), where the paper says that \"about 4.7\" is needed; $x_\\gamma$ rounded up to the next tenth is also <<ru:.1f>>, so the difference by itself does not show an error.** "
+    "The conservative finite-volume march of (1.1) advances the solution without wave theory and locates separation with the exact wave states; the Richardson extrapolates of its separation point are within <<gu:.1e>> (upwind) and <<gm:.1e>> (minmod) of $x_\\gamma$ and at least <<d:.3f>> from 4.7. "
     "Verdict (a): $|x_\\gamma - 4.7|$ = <<xd:.4f>> exceeds the nearest-tenth rounding half-width of 0.05 by <<ma:.4f>>, with $x_\\gamma$ checked by a closed form and a numerical Rankine-Hugoniot ODE solve. "
     "Verdict (b): the first-order Richardson extrapolates of the finite-volume separation point are within 3e-3 of $x_\\gamma$ for both schemes and at least 0.08 from 4.7. "
     "Verdict (c): $x_\\beta < x_\\gamma$ (by <<xb:.3f>>) and $\\tau_\\alpha$, $\\tau_\\beta$ are below 10 (margin <<mc:.3f>>). "
     "The roots from (3.13) match <<w:d>> of <<wt:d>> non-trivial printed $\\omega$ within half a printed unit (the <<nm:d>> misses are the $\\omega^i$ of Examples 1 and 4). Of the Fig. 16 labels checked, <<fl:d>> of <<ft:d>> are within half a unit and all are within 2.5 half-units. The wave rules reproduce <<wv:d>> of <<wvt:d>> printed wave types. "
     "The finite-volume L1 orders (finest pair) are close to 1 and none is a second-order result: upwind <<us:.2f>> on shocks and <<uf:.2f>> on fans (slower, as the qualitative argument above expects); minmod <<ms:.2f>> and <<mf:.2f>>.",
     xg=F_R3C["r3_x_gamma"], tg=F_R3C["r3_tau_gamma"], gu=F_R3["r3_up_sep_gap"], gm=F_R3["r3_mm_sep_gap"], d=min(F_R3["r3_up_sep_dist47"], F_R3["r3_mm_sep_dist47"]),
-    xd=abs(F_R3C["r3_x_gamma_minus_printed"]), ma=F_R3C["r3_verdict_a_margin"], mc=F_R3C["r3_verdict_c_margin"], xb=F_R3C["r3_x_gamma_minus_x_beta"],
+    ru=F_R3C["r3_x_gamma_rounded_up"], xd=abs(F_R3C["r3_x_gamma_minus_printed"]), ma=F_R3C["r3_verdict_a_margin"], mc=F_R3C["r3_verdict_c_margin"], xb=F_R3C["r3_x_gamma_minus_x_beta"],
     w=F_R1["r1_omega_within"], wt=F_R1["r1_omega_total"], nm=F_R1["r1_omega_total"] - F_R1["r1_omega_within"], fl=F_R1["r1_fig16_within"], ft=F_R1["r1_fig16_total"], wv=F_R1["r1_wave_types"], wvt=F_R1["r1_wave_total"],
     us=F_R2["r2_up_shock_order"], uf=F_R2["r2_up_fan_order"], ms=F_R2["r2_mm_shock_order"], mf=F_R2["r2_mm_fan_order"])
 
@@ -575,7 +579,7 @@ say("The break table fails the separation-point order claims of the upwind slot 
 
 # %% [markdown]
 # **What the page does not claim.** That the authors erred in how they got 4.7 (the paper does not say how it was obtained; the page reports the difference and its size). That the printed $c^i$ of Examples 1 and 4 are rounded (the page says "consistent with"). Anything about experiments (the paper reports no experimental data for the examples) or mass-transfer rates (page `J1.5` owns finite-rate fronts).
-# Anything about the positions of lines in Figs. 16 or 17 (nothing is digitised). Anything from Helfferich (1968), Rhee (1968) or Ruthven's chapter 9 (not consulted). A decay law for the absorbed shock as the paper's (the paper describes continuous decay without disappearance during absorption and gives the shock path in (9.8), which the page uses as printed). That pymrm adds capability. A second-order result for any scheme on these solutions.
+# Anything about the positions of lines in Figs. 16 or 17 (nothing is digitised). Anything from Helfferich (1967, 1968), Rhee (1968) or Ruthven's chapter 9 (not consulted). A decay law for the absorbed shock as the paper's (the paper describes continuous decay without disappearance during absorption and gives the shock path in (9.8), which the page uses as printed). That pymrm adds capability. A second-order result for any scheme on these solutions.
 # The minmod separation-point orders carry no claim (the locator has a sub-cell phase).
 
 # %% [markdown]
@@ -588,22 +592,23 @@ say("The break table fails the separation-point order claims of the upwind slot 
 # %% [markdown]
 # ## Reuse
 #
-# `closed_form.Langmuir` gives the roots, the inverse map and the states for positive, strictly ordered $K_i$ and positive $N$; `Example5(tau0)` scales the Example 5 paths with the pulse length; `model.Chromatogram(n, L, K, scheme)` marches a compatible competitive-Langmuir feed and `studies.riemann_ladder` measures orders for Examples 2 and 3; replace `f_of_c` and `c_of_f` for another isotherm with an exact inversion.
-# A model of breakthrough with a finite rate, such as `J1.7`, can use the equilibrium shock speed (the reciprocal of the dimensionless slope in (5.2), corresponding to Ruthven's single-solute (8.13) after rescaling) as a reference for finite-rate breakthrough. For the isothermal core of a cyclic process, the rules (7.6) to (7.9),
-# the h-transformation for feed states and the conservative f to c march can be reused; heat effects are not in them (section 11 of the paper discusses them briefly). Related pages: `J1.1` (Langmuir isotherm), `J1.4` (mixture adsorption), `J1.5`, `J1.12`, `J1.13`.
+# `closed_form.Langmuir` gives the roots, the inverse map and the states for positive, strictly increasing $K_i$ and positive $N$; `Example5(tau0)` scales the Example 5 paths with the pulse length; `model.Chromatogram(n, L, K, scheme)` marches a compatible competitive-Langmuir feed and `studies.riemann_ladder` measures orders for Examples 2 and 3; for another isotherm with an exact inversion, replace `f_of_c` and `c_of_f` (the march calls `c_of_f` in two ways: with `D0`, a warm start it may ignore, and `return_D=True` it expects a pair with $c$ in front; without these two it expects $c$ alone).
+# A model of breakthrough with a finite rate, such as `J1.7`, can use the equilibrium front speed (the reciprocal of the dimensionless slope in (5.2), corresponding to Ruthven's single-solute (8.13) after rescaling) as a reference for finite-rate breakthrough. For the isothermal core of a cyclic process, the rules (7.6) to (7.9)
+# cover a step with a constant feed into a uniform bed. They do not cover a step that starts from a bed profile, which is what an earlier step in general leaves behind (for stepwise constant data the paper adds the wave interactions of its sections 8 and 9). The map (3.13), (3.19) holds for every state, so also cell by cell in a profile.
+# The f to c march can take such a step in the same flow direction: `run(cin, c, snaps)` accepts a profile `c` of shape `(n, M)`, such as the result of an earlier run, as well as one uniform state, and its time starts again at 0. Heat effects are in neither (section 11 of the paper, pp. 454-455, discusses them briefly). Related pages: `J1.1` (Langmuir isotherm), `J1.4` (mixture adsorption), `J1.5`, `J1.12`, `J1.13`.
 #
 # ## References
 #
-# Rhee, H.-K., Aris, R. and Amundson, N. R. (1970). *On the theory of multicomponent chromatography.* Phil. Trans. R. Soc. Lond. A **267**, 419-455, doi 10.1098/rsta.1970.0050. Read from the page images (sections 1 to 5 and 7 to 10).
+# Rhee, H.-K., Aris, R. and Amundson, N. R. (1970). *On the theory of multicomponent chromatography.* Phil. Trans. R. Soc. Lond. A **267**, 419-455, doi 10.1098/rsta.1970.0050. Read from the page images (sections 1 to 5 and 7 to 10, and section 11 for heat effects only).
 #
 # Ruthven, D. M. (1984). *Principles of Adsorption and Adsorption Processes.* Wiley, section 8.4 (Eqs 8.11, 8.13, 8.15), read as the second printed route for one solute.
 #
-# Helfferich, F. (1968), Adv. Chem. Ser. no. 79, 30, and Rhee, H. (1968), Ph.D. thesis, University of Minnesota, as listed in the paper's references; not on disk, not consulted.
+# Helfferich, F. (1967), Ind. Engng Chem. Fund. 6, 362, and (1968), Adv. Chem. Ser. no. 79, 30, and Rhee, H. (1968), Ph.D. thesis, University of Minnesota, as listed in the paper's references; not on disk, not consulted.
 
 # %%
 # Prose literals of README.md and meta.yaml, each checked against its claim; then the claims report.
 SAYS = {
-    "r3_x_gamma": ["4.616"], "r3_tau_gamma": ["28.04"], "r3_x_gamma_minus_printed": ["-0.0838"], "r3_verdict_a_margin": ["0.0338"], "r3_gap_gamma": ["at most 1e-10"],
+    "r3_x_gamma": ["4.616"], "r3_tau_gamma": ["28.04"], "r3_x_gamma_minus_printed": ["-0.0838"], "r3_x_gamma_rounded_up": ["4.7"], "r3_verdict_a_margin": ["0.0338"], "r3_gap_gamma": ["at most 1e-10"],
     "r3_up_sep_gap": ["at most 3e-3"], "r3_mm_sep_gap": ["at most 3e-3"], "r3_up_sep_dist47": ["at least 0.08"], "r3_tau_alpha": ["6.152"], "r3_x_beta": ["2.402"], "r3_tau_beta": ["8.543"],
     "r3_x_gamma_per_tau0": ["1.539"], "r3_sample_to_bed": ["0.650"],
     "r1_omega_within": ["14"], "r1_omega_total": ["19"], "r1_omega_distinct_within": ["8"], "r1_omega_distinct_total": ["13"], "r1_back_rounds": ["5"], "r1_back_total": ["5"], "r1_fig16_within": ["10"], "r1_fig16_total": ["15"],

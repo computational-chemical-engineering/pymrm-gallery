@@ -8,8 +8,9 @@ Four groups of functions:
 - the region (pp. 475-481): Eq. 14, the implicit conditions Eqs. 39-42 and 60-64, the explicit boundaries
   Eqs. 65-69 and the vertices Eqs. 70-78, as printed;
 - the purities outside the region: the tangency capacities g* and h* and the closed-form equilibrium purities
-  per zone. These are the PAGE's derivation; the paper prints neither them nor how its Table 3 purities
-  were calculated;
+  per zone. These are the PAGE's derivation; the paper prints no formula for them and refers to Storti et al.
+  (1989) for the calculation outside the region (p. 481). That paper was not read, so whether it has the closed
+  forms is not known;
 - the staged true moving bed (``StagedTMB``): first-order upwind finite volumes of the steady Eq. 1 with zero
   dispersion, which is the countercurrent cascade of N equilibrium stages per section (CHOSEN, not the paper's
   model), with the 16 node values as external unknowns, solved with pymrm's newton as one sparse system;
@@ -158,7 +159,8 @@ def caption_check(feed_swap=False):
 def gstar(m3, P, swap_K=False):
     """Largest net upward B flux in section 3 with no A (page's derivation): (sqrt(K_D m3) - sqrt K_B)^2/(K_D - K_B).
 
-    Eq. 68 is exactly (m3 - m2) y_B^F = g*(m3). ``swap_K`` exchanges K_B and K_D (a break-table defect).
+    Holds for K_B/K_D < m3 < K_D/K_B, where the maximum lies between y = 0 and y = 1; for m3 <= K_B/K_D the largest
+    upward flux is 0 (at y = 0), not this value. Eq. 68 is exactly (m3 - m2) y_B^F = g*(m3). ``swap_K`` exchanges K_B and K_D (a break-table defect).
     """
     KA, KB, KD, yA, yB = P
     if swap_K:
@@ -169,7 +171,7 @@ def gstar(m3, P, swap_K=False):
 def hstar(m2, P, swap_K=False):
     """Largest A flux section 2 carries down with the solid (page's derivation): (sqrt K_A - sqrt(K_D m2))^2/(K_A - K_D).
 
-    Eq. 67 is exactly (m3 - m2) y_A^F = h*(m2). ``swap_K`` exchanges K_A and K_D (a break-table defect).
+    Holds for K_D/K_A < m2 < K_A/K_D; for m2 >= K_A/K_D the largest downward flux is 0, not this value. Eq. 67 is exactly (m3 - m2) y_A^F = h*(m2). ``swap_K`` exchanges K_A and K_D (a break-table defect).
     """
     KA, KB, KD, yA, yB = P
     if swap_K:
@@ -183,11 +185,14 @@ def regenerating(m1, m4, P, m4_low):
     return m1 > KA / KD and m4_low < m4 < KB / KD
 
 
-def et_zone(m2, m3, P, b2_sign=1.0):
+def et_zone(m2, m3, P, b2_sign=1.0, limits=True):
     """Zone of (m2, m3): 'inside', 'feed', 'RB', 'QA', or None where the page derives no closed form.
 
     RB: below R (S) with e63 < 0 < e62 (raffinate pure, B in excess of g* leaves with the extract);
     QA: right of Q (T) with e62 < 0 < e63 (extract pure); feed: m2 < Omega_F/K_A and m3 > Omega_F/K_B.
+    RB needs m3 > K_B/K_D and QA needs m2 < K_A/K_D: beyond these limits the largest flux of ``gstar`` (``hstar``)
+    is 0, all B (all A) leaves with the other product, and the zone is None. ``limits=False`` leaves the two limits
+    out (a break-table defect).
     """
     if bool(implicit_inside(m2, m3, P, b2_sign)):
         return "inside"
@@ -199,18 +204,21 @@ def et_zone(m2, m3, P, b2_sign=1.0):
     lo, up = ("R", "Q") if W < KD else ("S", "T")
     e = conds(m2, m3, P, b2_sign)
     a = m3 - m2
-    if e["e63"] < 0 < e["e62"] and m3 < v[lo][1] and a > 0 and a * yB > gstar(m3, P):
+    if e["e63"] < 0 < e["e62"] and m3 < v[lo][1] and a > 0 and a * yB > gstar(m3, P) \
+            and (m3 > KB / KD or not limits):
         return "RB"
-    if e["e62"] < 0 < e["e63"] and m2 > v[up][0] and a > 0 and a * yA > hstar(m2, P):
+    if e["e62"] < 0 < e["e63"] and m2 > v[up][0] and a > 0 and a * yA > hstar(m2, P) \
+            and (m2 < KA / KD or not limits):
         return "QA"
     return None
 
 
-def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, theta_swap=False):
+def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, theta_swap=False, limits=True):
     """Equilibrium-theory purities (%) outside and inside the region: the PAGE's closed forms, not the paper's.
 
     Valid only with sections 1 and 4 regenerating and in the zones of ``et_zone``; raises ValueError elsewhere.
-    ``theta_swap`` computes theta^F of the feed zone from the exchanged feed (a break-table defect).
+    ``theta_swap`` computes theta^F of the feed zone from the exchanged feed, ``limits=False`` drops the limits of
+    ``et_zone`` (break-table defects).
 
     Returns
     -------
@@ -219,7 +227,7 @@ def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, theta_swap=False):
     """
     if not regenerating(m1, m4, P, m4_low):
         raise ValueError("sections 1 and 4 do not regenerate (Table 1): no closed form")
-    zone = et_zone(m2, m3, P)
+    zone = et_zone(m2, m3, P, limits=limits)
     KA, KB, KD, yA, yB = P
     a = m3 - m2
     s = yA + yB
@@ -235,7 +243,7 @@ def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, theta_swap=False):
         tA, tB = KA * fa / S, KB * fb / S
         return (100 * (tA - m2 * yA) / (tA + tB - m2 * (yA + yB)),
                 100 * (m3 * yB - tB) / (m3 * (yA + yB) - tA - tB), zone)
-    raise ValueError(f"no closed form at m2 = {m2}, m3 = {m3} (between zones)")
+    raise ValueError(f"no closed form at m2 = {m2}, m3 = {m3} (between the zones or beyond their limits)")
 
 
 # --------------------------------------------------------------------------------------- staged true moving bed
@@ -476,9 +484,12 @@ class Config:
     ladder_runs: tuple = ("G", "C", "J", "B", "F", "H")  # runs on the staged ladders
     cut_levels: tuple = (50, 200, 800)  # stages on the cut through run F (CHOSEN)
     cut_a: float = 1.167 - 0.798  # m3 - m2 of run F
+    limit_N: int = 200  # stages at the two points beyond the limits of the closed forms (CHOSEN)
     target: float = 99.0  # purity target of the edges, % (CHOSEN)
     ed_deltas: tuple = (0.001, 0.0005)  # dispersion of the equilibrium-dispersive route (CHOSEN)
     joint_starts: int = 60  # SLSQP starts of the joint min-max (CHOSEN), seed 1
+    zone_limits: bool = True  # the limits m3 > K_B/K_D (RB) and m2 < K_A/K_D (QA) of the closed forms (C10)
+    PR_J: float = None  # run J's printed calculated raffinate purity in the sample (None: Table 3's)
     joint_scale: float = 1.0  # multiplies the half units of the joint min-max boxes (C9 sensitivity rows)
     cache: dict = field(default_factory=dict, compare=False, hash=False)
 
@@ -647,6 +658,34 @@ def _corner_P(s, P, scale=1.0):
     return (KA + s[0] * h[0], KB, KD + s[1] * h[1], yA + s[2] * h[2], 1 - yA - s[2] * h[2])
 
 
+def match_J(cfg, data, n=200_000, seed=2):
+    """Run J: a uniform random sample of the rounding box of its inputs against its printed calculated raffinate purity.
+
+    Inside the region the equilibrium raffinate purity is 100 %; right of Q beyond curve QA it is the closed form of
+    ``et_purities``. Sample size and seed are CHOSEN.
+
+    Returns
+    -------
+    dict
+        n, n_in (samples inside the region), n_other (samples in neither zone), printed, n_match (samples whose
+        purity rounds to the printed value), n_inside (matches inside the region) and e62_max (largest e62 of a
+        match; negative is outside).
+    """
+    u = np.random.default_rng(seed).uniform(-1.0, 1.0, (5, n)) * np.array(HALF)[:, None]
+    P0, (_, m2, m3, _) = system14(cfg), _runs(data)["J"]
+    KA, KD, yA, m2, m3 = P0[0] + u[0], P0[2] + u[1], P0[3] + u[2], m2 + u[3], m3 + u[4]
+    P = (KA, P0[1], KD, yA, 1.0 - yA)
+    e, inside = conds(m2, m3, P, cfg.b2_sign), implicit_inside(m2, m3, P, cfg.b2_sign)
+    qa = ~inside & (e["e62"] < 0) & (e["e63"] > 0) & (m2 > KD / KA) & (m2 < KA / KD)
+    a = m3 - m2
+    PR = np.where(inside, 100.0, np.nan)
+    PR[qa] = (100 * a * P[4] / (a - (np.sqrt(KA) - np.sqrt(KD * m2)) ** 2 / (KA - KD)))[qa]
+    printed = cfg.PR_J or float(data["table3"].set_index("run").loc["J", "PR_calc"])
+    hit = np.abs(PR - printed) <= 0.05
+    return dict(n=n, n_in=int(inside.sum()), n_other=int(np.isnan(PR).sum()), printed=printed, n_match=int(hit.sum()),
+                n_inside=int((hit & inside).sum()), e62_max=float(e["e62"][hit].max()) if hit.any() else float("nan"))
+
+
 def study_runs(cfg, data, B, CV):
     """R3, R5: run placement under rounding corners (C4), closed forms and Table 3 windows (C7), cut ET edges."""
     P = system14(cfg)
@@ -686,6 +725,10 @@ def study_runs(cfg, data, B, CV):
     flip = find_roots(lambda y: float(conds(m2, m3, (P[0], P[1], P[2], y, 1 - y), cfg.b2_sign)["e62"]),
                       0.40, 0.60, xtol=1e-15)
     B["c4_J_yA_flip"] = flip["roots"][0] if len(flip["roots"]) == 1 else float("nan")
+    B["c4_J_match"] = match_J(cfg, data)
+    if B["c4_J_match"]["n_match"]:  # without a match there is nothing to place
+        B["c4_J_match_inside"], B["c4_J_match_e62"] = B["c4_J_match"]["n_inside"], B["c4_J_match"]["e62_max"]
+        B["c4_J_match_margin"] = abs(B["c4_J_match_e62"])
     a = lambda r: runs[r][2] - runs[r][1]
     CV["runG_zone_margin_a_yB_minus_gstar"] = a("G") * P[4] - gstar(runs["G"][2], P)
     CV["runC_zone_margin_a_yA_minus_hstar"] = a("C") * P[3] - hstar(runs["C"][1], P)
@@ -900,6 +943,28 @@ def study_ladder(cfg, data, B, CV):
         B["FH_min_purity"] = min(min(d["PE"], d["PR"]) for r in ("F", "H") for d in B["ladder"][r])
 
 
+# one point beyond each limit of the closed forms in the Table 2 system (CHOSEN; m1 and m4 of run F)
+LIMIT_POINTS = {"low": (0.30, 0.50), "high": (1.45, 1.55)}
+
+
+def study_limits(cfg, data, B, CV):
+    """R4: beyond m3 = K_B/K_D and m2 = K_A/K_D, staged purity against the RB and QA formulas used there (C10)."""
+    P = system14(cfg)
+    runs, ml = _runs(data), m4_low(data["table2"])
+    m1, m4 = runs["F"][0], runs["F"][3]
+    tmb = _tmb(cfg, cfg.limit_N, P)
+    B["c10_n_raise"] = 0
+    for k, (m2, m3) in LIMIT_POINTS.items():
+        s = tmb.solve((m1, m2, m3, m4), P[3:], tmb.initial(P[3:]))
+        i = 0 if k == "low" else 1
+        B[f"c10_{k}_staged"] = (s["PE"], s["PR"])[i]
+        B[f"c10_{k}_formula"] = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K, limits=False)[i]
+        try:
+            et_purities(m2, m3, P, m1, m4, ml, limits=cfg.zone_limits)
+        except ValueError:
+            B["c10_n_raise"] += 1
+
+
 def study_jac(cfg, data, B, CV):
     """pymrm.checks.check_jacobian once, N = 20, at a perturbed cold start of run G (away from the solution)."""
     P = system14(cfg)
@@ -1004,7 +1069,7 @@ def study_ed(cfg, data, B, CV):
 
 
 STUDIES = {"region": study_region, "runs": study_runs, "cut_et": study_cut_et, "joint": study_joint, "ladder": study_ladder,
-           "cut": study_cut, "ed": study_ed, "jac": study_jac}
+           "cut": study_cut, "limits": study_limits, "ed": study_ed, "jac": study_jac}
 
 
 def run(cfg, data, only=tuple(STUDIES), times=None):

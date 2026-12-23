@@ -23,8 +23,6 @@ from pymrm import (NumJac, compute_boundary_values, construct_convflux_upwind, c
                    continuation, newton)
 
 R, F = 8.314462618, 96485.33212      # J/(mol K), C/mol
-L = 0.1                              # side of the active area, m (printed)
-FRAME = 0.15                         # frame width / L (printed 15 mm)
 T0C = 273.15
 FLOWS = ("cross", "co", "counter")
 SPECIES = ("H2", "CH4", "H2O", "CO", "CO2")
@@ -41,6 +39,8 @@ class Config:
     x_in: tuple = (0.2626, 0.1710, 0.4934, 0.0294, 0.0436)   # H2, CH4, H2O, CO, CO2
     T_in: float = 1173.15            # K
     j_mean: float = 3000.0           # A/m2
+    side: float = 0.1                # side of the square active area, m
+    frame_width: float = 0.015       # m
     # printed: Eqs. 9 to 12 (pp. 335, 336)
     k_c: float = 1.49e10             # A/m2
     k_H2: float = 2.13e8
@@ -174,7 +174,7 @@ class ThermoMemo(Thermo):
 # --------------------------------------------------------------------------- pointwise laws
 def fuel_fluxes(th, cfg, c, e, T):
     """Species fluxes, mol/(s m), from methane flux, oxidised fuel and shift equilibrium at ``T``."""
-    q = cfg.n_fuel / L
+    q = cfg.n_fuel / cfg.side
     xH2, xCH4, xH2O, xCO, xCO2 = cfg.x_in
     r = q * xCH4 - c
     H2, H2O = q * xH2 + 3 * r - e, q * xH2O - r + e
@@ -210,7 +210,7 @@ def local_laws(th, cfg, c, e, Tf, o, Ta, Ts, U):
     """Rates, current density, fluxes and heat flows at a point (Eqs. 9 to 20)."""
     n = fuel_fluxes(th, cfg, c, e, Tf if cfg.shift_at == "fuel" else Ts)
     tot = sum(n.values())
-    nN2 = (1 - cfg.x_O2) * cfg.n_air / L
+    nN2 = (1 - cfg.x_O2) * cfg.n_air / cfg.side
     pO2 = o / (o + nN2)
     U0 = ocp(th, Ts, n["H2"] / tot, n["H2O"] / tot, pO2)
     gH, gC = anode_conductances(cfg, Ts, n["H2"] / tot, n["CO"] / tot)
@@ -228,13 +228,13 @@ def fuel_heat(th, cfg, d, Tf, Ts):
 
 
 # --------------------------------------------------------------------------- finite volumes
-def grid_faces(n, n_frame, stretch):
-    """Faces in units of L: active part stretched towards 0, uniform frame cells outside."""
+def grid_faces(n, n_frame, stretch, frame):
+    """Faces in units of the side: active part stretched towards 0, uniform cells over ``frame`` outside."""
     s = np.linspace(0, 1, n + 1)
     a = np.expm1(stretch * s) / np.expm1(stretch) if stretch else s
     if not n_frame:
         return a
-    f = np.linspace(0, FRAME, n_frame + 1)
+    f = np.linspace(0, frame, n_frame + 1)
     return np.r_[-f[:0:-1], a, 1 + f[1:]]
 
 
@@ -254,8 +254,9 @@ class Cell:
 
     def __init__(self, th, cfg, flow, nx, ny, n_frame=0, stretch=None):
         self.th, self.cfg, self.flow = th, cfg, flow
-        self.x_f = grid_faces(nx, n_frame, cfg.stretch if stretch is None else stretch)
-        self.y_f = grid_faces(ny, n_frame if ny > 1 else 0, 0.0)
+        frame = cfg.frame_width / cfg.side
+        self.x_f = grid_faces(nx, n_frame, cfg.stretch if stretch is None else stretch, frame)
+        self.y_f = grid_faces(ny, n_frame if ny > 1 else 0, 0.0, frame)
         self.x_c, self.y_c = (0.5 * (f[1:] + f[:-1]) for f in (self.x_f, self.y_f))
         self.dx, self.dy = np.diff(self.x_f), np.diff(self.y_f)
         NX, NY = self.x_c.size, self.y_c.size
@@ -271,11 +272,11 @@ class Cell:
     def set_scales(self):
         """Inlet values and the scales of the unknowns (fluxes by inlet values, T by 1000 K)."""
         cfg, th = self.cfg, self.th
-        self.q, self.o0 = cfg.n_fuel / L, cfg.x_O2 * cfg.n_air / L
-        self.E = cfg.j_mean * L                                   # W/m at 1 V
+        self.q, self.o0 = cfg.n_fuel / cfg.side, cfg.x_O2 * cfg.n_air / cfg.side
+        self.E = cfg.j_mean * cfg.side                            # W/m at 1 V
         c0, T = self.q * cfg.x_in[1], np.array(cfg.T_in)
         n = fuel_fluxes(th, cfg, np.array(c0), np.array(0.0), T)     # the equilibrated inlet gas
-        nN2 = (1 - cfg.x_O2) * cfg.n_air / L
+        nN2 = (1 - cfg.x_O2) * cfg.n_air / cfg.side
         self.Hf_printed = float(sum(self.q * x * th.h(k, T) for k, x in zip(SPECIES, cfg.x_in)))
         self.Hf_in = float(sum(n[k] * th.h(k, T) for k in n))
         self.Ha_in = float(self.o0 * th.h("O2", T) + nN2 * th.h("N2", T))
@@ -300,7 +301,7 @@ class Cell:
         elif self.flow == "co":
             up, up_bc = construct_convflux_upwind(shp, self.x_f, self.x_c, (inlet, out), v=air, axis=0)
             div_a = div_x
-        else:                                                     # counter-flow enters at x = L
+        else:                                                     # counter-flow enters at x = side
             up, up_bc = construct_convflux_upwind(shp, self.x_f, self.x_c, (out, inlet), v=-air, axis=0)
             div_a = div_x
         D, d0 = D + div_a @ up, d0 + div_a @ up_bc
@@ -317,7 +318,7 @@ class Cell:
         mix = pick(N_FIELD, N_FLUX, [(0, 0, 1), (1, 1, 1), (2, 2, 1), (3, 3, 1), (4, 4, 1), (5, 2, -1), (5, 4, -1)])
         src = pick(N_FIELD, N_OUT, [(0, 6, 1), (1, 7, -1), (2, 8, -1), (3, 9, 1), (4, 10, -1), (5, 11, -1)])
         balance = mix @ D @ flux + src
-        self.weights = self.mask * np.outer(self.dx, self.dy)     # active area 1 in units of L^2
+        self.weights = self.mask * np.outer(self.dx, self.dy)     # active area 1 in units of side^2
         row_j = sp.csc_array(self.weights.reshape(1, -1)) @ pick(1, N_OUT, [(0, 12, 1.0)])
         self.A = sp.vstack([balance, row_j], format="csc")
         # net shift rate = div(CO2) - CO2 made at the anode; its heat leaves the gas for the solid
@@ -332,7 +333,7 @@ class Cell:
         if NY > 1:
             cond = cond + construct_div(s1, self.y_f, axis=1) @ construct_grad(
                 s1, self.y_f, self.y_c, (wall, wall), axis=1)[0]
-        lam = self.cfg.ld * 1e3 / (self.cfg.j_mean * L**2)
+        lam = self.cfg.ld * 1e3 / (self.cfg.j_mean * self.cfg.side**2)
         Ts = pick(1, N_FIELD, [(0, 5, 1.0)])
         self.B = sp.block_diag([lam * (Ts.T @ cond @ Ts), sp.csc_array((1, 1))], format="csc")
         d0 = d0.toarray().ravel() if sp.issparse(d0) else np.asarray(d0).ravel()
@@ -360,15 +361,15 @@ class Cell:
         hO2 = th.h("O2", Ta)
         out[..., 4] = (o * hO2 + d["nN2"] * th.h("N2", Ta)) / E
         out[..., 5] = n["CO2"] / q
-        out[..., 6] = a * d["r"] * L / q
-        out[..., 7] = a * s * L / q
+        out[..., 6] = a * d["r"] * cfg.side / q
+        out[..., 7] = a * s * cfg.side / q
         out[..., 8] = a * fuel_heat(th, cfg, d, Tf, Ts) / jm
-        out[..., 9] = a * s / 2 * L / self.o0
+        out[..., 9] = a * s / 2 * cfg.side / self.o0
         out[..., 10] = a * (cfg.a_a * (Ts - Ta) - s / 2 * hO2) / jm
         out[..., 11] = a * U * d["j"] / jm
         out[..., 12] = a * d["j"] / jm
         out[..., 13] = th.dh_shift(Tf) * q / E
-        out[..., 14] = a * (1 - d["fH"]) * s * L / q
+        out[..., 14] = a * (1 - d["fH"]) * s * cfg.side / q
         return out
 
     def residual(self, x):
@@ -386,7 +387,7 @@ class Cell:
         """Linear profiles along the streams."""
         xi, yi = np.clip(self.x_c, 0, 1)[:, None], np.clip(self.y_c, 0, 1)[None]
         s = {"co": xi, "counter": 1 - xi, "cross": yi}[self.flow] + 0 * xi * yi
-        e1 = self.cfg.j_mean * L / (2 * F)
+        e1 = self.cfg.j_mean * self.cfg.side / (2 * F)
         T = self.cfg.T_in / 1e3
         u = np.empty(self.shape)
         u[..., 0] = self.cfg.x_in[1] * np.exp(-xi / 0.05)
@@ -524,7 +525,7 @@ class Solution:
         return lambda x, y, grid: s(x, y, grid=grid)
 
     def temperature(self, x, y):
-        """Solid temperature at points of the active area (units of L), degC."""
+        """Solid temperature at points of the active area (units of the side), degC."""
         if self.dims == 1:
             return np.interp(x, *self.Ts)
         return self.Ts(x, y, grid=False)
@@ -536,7 +537,7 @@ class Solution:
             f = lambda x, y, grid: np.abs(d(x, y, grid))
         else:
             f = lambda x, y, grid: np.hypot(self.Ts(x, y, dx=1, grid=grid), self.Ts(x, y, dy=1, grid=grid))
-        return _largest(f, self.dims) / (1e3 * L)
+        return _largest(f, self.dims) / (1e3 * self.cell.cfg.side)
 
     def outlets(self):
         """Mean air and fuel outlet temperature (K) and fuel composition (%).
@@ -566,7 +567,7 @@ class Solution:
         neg = lambda f: (lambda x, y, grid: -f(x, y, grid))
         Ta, Tf, comp = self.outlets()
         u = self.u[c.ax, c.ay]
-        ch4 = np.array([np.interp(0.15, c.x_c[c.ax], u[:, k, 0]) for k in range(u.shape[1])]) @ self.wy
+        ch4 = np.array([np.interp(0.015 / c.cfg.side, c.x_c[c.ax], u[:, k, 0]) for k in range(u.shape[1])]) @ self.wy
         out = dict(U=self.U, Tsmax=_largest(T, self.dims), Tsmin=-_largest(neg(T), self.dims), Taout=Ta - T0C,
                    grad=self.gradient(), dj=_largest(j, self.dims) + _largest(neg(j), self.dims), Tfout_K=Tf,
                    Tsmean=self.wx @ (1e3 * u[..., 5]) @ self.wy - T0C, CH4_15mm=ch4 / c.cfg.x_in[1])
@@ -641,9 +642,9 @@ def bvp_cell(th, cfg, sol, tol=1e-6):
     ``s = 1`` (co) or ``-1`` (counter), so the solid needs no second derivative. Gas balances are
     written for the temperatures. The unknown constants are U and K. ``sol`` gives the first guess.
     """
-    q, o0, sg = cfg.n_fuel / L, cfg.x_O2 * cfg.n_air / L, 1.0 if sol.cell.flow == "co" else -1.0
+    q, o0, sg = cfg.n_fuel / cfg.side, cfg.x_O2 * cfg.n_air / cfg.side, 1.0 if sol.cell.flow == "co" else -1.0
     S = np.array([q, q, 1e3, o0, 1e3, 1e3])
-    E = cfg.j_mean * L
+    E = cfg.j_mean * cfg.side
 
     def parts(Y, p):
         c, e, Tf, o, Ta, Ts = Y * S[:, None]
@@ -658,11 +659,11 @@ def bvp_cell(th, cfg, sol, tol=1e-6):
               + s * (d["fH"] * w("H2O") + (1 - d["fH"]) * w("CO2")))
         dTf = Qf / sum(n[k] * th.cp(k, Tf) for k in n)
         dTa = sg * cfg.a_a * (Ts - Ta) / (o * th.cp("O2", Ta) + d["nN2"] * th.cp("N2", Ta))
-        return np.array([-d["r"], s, dTf, -sg * s / 2, dTa, dTs]) * L / S[:, None], d["j"]
+        return np.array([-d["r"], s, dTf, -sg * s / 2, dTa, dTs]) * cfg.side / S[:, None], d["j"]
 
     def bc(a, b, p):
         air = a if sg > 0 else b
-        slope = lambda y: parts(y[:, None], p)[0][5, 0] * 1e3 * cfg.ld / L / E
+        slope = lambda y: parts(y[:, None], p)[0][5, 0] * 1e3 * cfg.ld / cfg.side / E
         return np.array([a[0] - cfg.x_in[1], a[1], a[2] - cfg.T_in / 1e3, air[3] - 1, air[4] - cfg.T_in / 1e3,
                          slope(a), slope(b), b[1] - E / (2 * F) / q])
 
@@ -679,14 +680,14 @@ def bvp_cell(th, cfg, sol, tol=1e-6):
 
 def isothermal_voltage(th, cfg, T_C, flow):
     """Voltage of a cell at one uniform temperature, with the oxygen path of ``flow``."""
-    q, o0, et = cfg.n_fuel / L, cfg.x_O2 * cfg.n_air / L, cfg.j_mean * L / (2 * F)
+    q, o0, et = cfg.n_fuel / cfg.side, cfg.x_O2 * cfg.n_air / cfg.side, cfg.j_mean * cfg.side / (2 * F)
     T = np.array(T_C + T0C)
 
     def excess(U):
         def rhs(x, y):
             o = o0 - (y[1] if flow == "co" else et - y[1]) / 2
             d = local_laws(th, cfg, y[0], y[1], T, o, T, T, U)
-            return [-float(d["r"]) * L, float(d["j"]) / (2 * F) * L]
+            return [-float(d["r"]) * cfg.side, float(d["j"]) / (2 * F) * cfg.side]
         s = solve_ivp(rhs, (0, 1), [q * cfg.x_in[1], 0.0], method="LSODA", rtol=1e-10, atol=1e-15)
         if s.status != 0:
             raise RuntimeError(s.message)
@@ -716,11 +717,11 @@ def prereformed(th, extent, T):
 
 def air_outlet_closing(th, cfg, Tf_K, U, I=30.0):
     """Air outlet temperature (degC) that closes the adiabatic energy balance."""
-    fo = fuel_fluxes(th, cfg, np.array(0.0), np.array(I / (2 * F) / L), np.array(Tf_K))
+    fo = fuel_fluxes(th, cfg, np.array(0.0), np.array(I / (2 * F) / cfg.side), np.array(Tf_K))
     o_in, nN2 = cfg.x_O2 * cfg.n_air, (1 - cfg.x_O2) * cfg.n_air
     h, T = th.h, cfg.T_in
     Hin = cfg.n_fuel * sum(x * h(k, T) for k, x in zip(SPECIES, cfg.x_in)) + o_in * h("O2", T) + nN2 * h("N2", T)
-    Hf = L * sum(fo[k] * h(k, Tf_K) for k in fo)
+    Hf = cfg.side * sum(fo[k] * h(k, Tf_K) for k in fo)
     f = lambda T: float(Hin - Hf - (o_in - I / (4 * F)) * h("O2", T) - nN2 * h("N2", T) - U * I)
     return brentq(f, 1100, 1500) - T0C
 
@@ -770,7 +771,7 @@ def ohmic_from_maps(th, cfg, maps, y, xs=X_POINTS, U=0.682):
     0.63 cm and the oxygen use is linear in ``y`` (CHOSEN). Rows: temperature (K), resistance.
     """
     fU, fj, fT = (maps.curve(f, y) for f in ("2d", "2e", "3a"))
-    q, xH2, xCH4, _, xCO, _ = (cfg.n_fuel / L, *cfg.x_in)
+    q, xH2, xCH4, _, xCO, _ = (cfg.n_fuel / cfg.side, *cfg.x_in)
     used = 0.85 / 7 * (y - 1.5) / 10
     pO2 = cfg.x_O2 * (1 - used) / (1 - cfg.x_O2 * used)
     out = []
@@ -825,7 +826,7 @@ def methane_along(cfg, maps, y, f_r, xs, edge_drop=3.0):
     Upstream of the first drawn isotherm the temperature falls linearly by ``edge_drop`` K to the
     edge of the active area (CHOSEN).
     """
-    fT, x0, q, xCH4 = maps.curve("3a", y), maps.raw["3a", y][0, 0], cfg.n_fuel / L, cfg.x_in[1]
+    fT, x0, q, xCH4 = maps.curve("3a", y), maps.raw["3a", y][0, 0], cfg.n_fuel / cfg.side, cfg.x_in[1]
     T0 = float(fT(x0))
     xs = np.asarray(xs, dtype=float)
 

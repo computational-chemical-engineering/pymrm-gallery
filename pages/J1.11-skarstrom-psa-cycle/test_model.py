@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE.parents[1] / "shared"))
 from gallery_utils import load_claims  # noqa: E402
 from closed_form import gcrit_vol, phi_eq, rule_R  # noqa: E402
 from model import Bed, exact_drift_fn  # noqa: E402
+from studies import target  # noqa: E402
 
 PAGE = HERE.name
 P = dict(eps=0.42, K=52.7, PH=4.0, PL=1.33, thetaF=10.91, pfrac=0.25, alpha=1.5, kH=0.0467, tstar=180.0, Pe=1000.0)
@@ -46,3 +47,19 @@ def test_stored_claim_reproduced():
     """The committed critical purge ratio, held to its own rtol."""
     stored = load_claims(PAGE)
     assert abs(gcrit_vol(P) / stored["r2_gcrit_co2"] - 1) <= 1e-6
+
+
+def test_pressure_exchange_switch():
+    """Without exchange the adsorbed phase does not change in a pressure step; the default is exchange in both."""
+    bed = Bed(P, 40, 200, 1.5, pressure_exchange=())
+    X = np.concatenate([np.full(40, 0.3), np.linspace(0.2, 0.9, 40)])
+    Y = bed._adv(X, bed.lu["press"][0], bed.bvec["press"])
+    assert np.allclose(Y[40:], X[40:], rtol=1e-13) and np.max(np.abs(Y[:40] - X[:40])) > 1e-3
+    with pytest.raises(ValueError):
+        Bed(P, 40, 200, 1.5, equilibrium=True, pressure_exchange=())
+
+
+def test_target_refuses_a_bed_that_loses_the_feed_front():
+    """A weakly adsorbing bed with the page's step time holds no front: no purge gives a pure product."""
+    with pytest.raises(ValueError, match="feed front"):
+        target({**P, "eps": 0.4, "K": 1.0, "PH": 3.7, "PL": 1.0}, 40, True)
