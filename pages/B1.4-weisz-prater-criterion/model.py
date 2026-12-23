@@ -9,7 +9,8 @@ Model code of gallery page B1.4. Two routes to the same steady pellet,
 ``shoot`` and ``Branch``
     an initial-value integration outward from a prescribed centre
     concentration, which reaches every state of a solution branch (upper,
-    middle and lower) in one deterministic pass;
+    middle and lower) in one deterministic pass (the method of Weisz and
+    Hicks' Section VI, which they credit to Wei);
 
 plus the closed-form isothermal effectiveness factor and the apparent
 activation energy of Weisz and Prater's printed relation.
@@ -22,8 +23,10 @@ Pellet
     ``nabla^2 y = phi_0^2 R(y)`` by pymrm, exact Jacobian.
 shoot, Branch, fold_depth, turning_points, max_log_slope, fold_onset
     The shooting reference and what is read off a traced branch.
-phi0_eq10, Phi_c_eq10a
-    The thresholds of Weisz and Hicks' eqs. (10) and (10a).
+unstable_range, in_range
+    The stretch of a branch whose states a pellet cannot stay in.
+phi0_eq10, Phi_c_eq10a, Phi_c_reduced
+    The thresholds of Weisz and Hicks' eqs. (10) and (10a), and of Mears' eq. (9).
 threshold_exact, eta_exact, dln_eta_dln_phi, q_ratio
     Closed forms of the isothermal first-order pellet.
 
@@ -36,6 +39,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq, minimize_scalar
+from scipy.sparse.linalg import eigs
 from scipy.special import i0e, i1e
 
 from pymrm import (NumJac, compute_boundary_values, construct_coefficient_matrix,
@@ -44,7 +48,8 @@ from pymrm.checks import find_roots
 
 __all__ = ["NU", "Power", "InhibitedLH", "WeiszHicks", "SolveFailed", "Pellet", "shoot",
            "Branch", "fold_depth", "turning_points", "max_log_slope", "fold_onset",
-           "phi0_eq10", "Phi_c_eq10a", "threshold_exact", "eta_exact", "dln_eta_dln_phi",
+           "unstable_range", "in_range", "phi0_eq10", "Phi_c_eq10a", "Phi_c_reduced",
+           "threshold_exact", "eta_exact", "dln_eta_dln_phi",
            "q_ratio"]
 
 NU = {"slab": 0, "cylinder": 1, "sphere": 2}
@@ -314,6 +319,38 @@ class Pellet:
         """
         return phi * phi * float(np.sum(rate.r(np.asarray(y).ravel()) * self.dv) / self.v_tot)
 
+    def leading_eigenvalue(self, y, phi, rate, source=True):
+        """Largest growth rate of a small disturbance of a steady state, in ``D/R^2``.
+
+        The transient pellet at Lewis number 1 (heat and reactant spread through
+        the pellet equally fast). The departure of the temperature from the Prater
+        relation then only decays, and what is left is
+        ``dy/dt = lap y - phi^2 R(y)``. Its Jacobian at the steady state is the one
+        of :meth:`residual`; a positive eigenvalue means that the state is unstable
+        at a fixed ``phi_0``.
+
+        The Laplacian has negative eigenvalues only, so none exceeds
+        ``max(-phi^2 dR/dy)``; the shift is put just above that and the eigenvalue
+        nearest to it is the largest.
+
+        Parameters
+        ----------
+        y : numpy.ndarray
+            Steady profile, cell values.
+        phi : float
+            Thiele modulus of the state.
+        rate : Power, InhibitedLH or WeiszHicks
+            Rate law.
+        source : bool, optional
+            ``False`` leaves the reaction out of the linearisation (a defect for
+            the break table).
+        """
+        _, jac = self.residual(y, phi if source else 0.0, rate)
+        top = float(np.max(-phi ** 2 * rate.dr(np.asarray(y, float)))) if source else 0.0
+        lam = eigs(jac, k=1, sigma=max(top, 0.0) + 1.0, v0=np.ones(self.n_u),
+                   return_eigenvectors=False)
+        return float(lam[0].real)
+
 
 # ------------------------------------------------------------- shooting route
 def shoot(nu, rate, t, rtol=1e-10, dense=False):
@@ -489,6 +526,37 @@ def turning_points(br, which="Phi", refine=True):
     return out
 
 
+def unstable_range(br, which="phi"):
+    """The branch parameters between which the steady states are unstable.
+
+    Along a branch an eigenvalue of the transient pellet passes through zero where
+    ``phi_0`` turns. The states between the first maximum of ``phi_0`` (ignition)
+    and its last minimum (extinction) are the unstable ones; the page checks that
+    against :meth:`Pellet.leading_eigenvalue`.
+
+    Parameters
+    ----------
+    br : Branch
+        Traced branch.
+    which : {"phi", "Phi"}, optional
+        ``"Phi"`` takes the turning points of the observable instead (a defect for
+        the break table).
+
+    Returns
+    -------
+    tuple or None
+        The two turning points ``(tau, phi_0, eta, Phi)``, ignition first, or
+        ``None`` when the branch does not turn.
+    """
+    tp = turning_points(br, which)
+    return (tp[0][1:], tp[-1][1:]) if tp else None
+
+
+def in_range(tau, rng):
+    """Whether branch parameter ``tau`` lies strictly inside :func:`unstable_range`."""
+    return rng is not None and rng[1][0] < tau < rng[0][0]
+
+
 def max_log_slope(br, which="Phi", h=1e-3):
     """Largest ``d ln x/d tau`` along a branch, ``x`` = ``Phi`` or ``phi_0``.
 
@@ -560,6 +628,18 @@ def Phi_c_eq10a(beta, gamma, denominator=True):
     ``denominator=False`` drops the ``1 + beta`` (a defect for the break table).
     """
     return float(np.exp(-gamma * beta / ((1.0 + beta) if denominator else 1.0)))
+
+
+def Phi_c_reduced(beta, gamma, n=1.0, heat=True):
+    """Threshold on the observable ``0.75/|n - gamma beta|``, Mears' (1971) eq. (9).
+
+    Mears rounds the 0.75 to 1. The small-``Phi`` expansion for the sphere,
+    ``eta = 1 - (n - gamma beta) Phi/15``, puts ``|eta - 1| = 0.05`` there; near
+    ``gamma beta = n`` the linear term vanishes and the threshold means nothing.
+    ``heat=False`` drops ``gamma beta`` (a defect for the break table).
+    """
+    d = abs(n - gamma * beta) if heat else abs(n)
+    return 0.75 / d if d > 0.0 else np.inf
 
 
 def threshold_exact(nu, target=1.0, length="R"):

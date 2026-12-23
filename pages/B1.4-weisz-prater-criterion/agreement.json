@@ -2,7 +2,7 @@
   "page": "B1.4",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -215,6 +215,26 @@
       "margin": 0.032316556607300595,
       "min_margin": 0.01
     },
+    "eq10a_worst_eta_deviation_small_beta": {
+      "kind": "value",
+      "value": 0.06353184441881965,
+      "rtol": 0.001
+    },
+    "eq10a_admits_5pc_below_gammabeta": {
+      "kind": "value",
+      "value": 0.13437107765009826,
+      "rtol": 0.001
+    },
+    "reduced_threshold_worst_eta_deviation": {
+      "kind": "value",
+      "value": 0.052931636714937724,
+      "rtol": 0.001
+    },
+    "reduced_threshold_vs_5pc_point_worst": {
+      "kind": "value",
+      "value": 0.05537125815397759,
+      "rtol": 0.001
+    },
     "fn_eq1_exothermic": {
       "kind": "exact",
       "value": 252,
@@ -266,6 +286,11 @@
     "observable_fold_turning_point_Phi_max": {
       "kind": "value",
       "value": 0.8055029159840799,
+      "rtol": 0.0001
+    },
+    "observable_fold_turning_point_Phi_min": {
+      "kind": "value",
+      "value": 0.10048498895714938,
       "rtol": 0.0001
     },
     "observable_fold_depth_worst": {
@@ -336,6 +361,60 @@
       "kind": "value",
       "value": 1.1582272371771,
       "rtol": 0.0001
+    },
+    "stability_sign_vs_branch_position_mismatches": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.1086175447785962,
+      "min_margin": 0.01
+    },
+    "Phi1_exothermic_states_unstable": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.534017257777343,
+      "min_margin": 0.1
+    },
+    "eta_max_stable_below_threshold": {
+      "kind": "value",
+      "value": 1.9350894825154297,
+      "rtol": 0.0001
+    },
+    "ignited_stable_Phi_min": {
+      "kind": "value",
+      "value": 2.4074149546934773,
+      "rtol": 0.0001
+    },
+    "observable_fold_eigenvalue_min": {
+      "kind": "value",
+      "value": 19.62354176075121,
+      "rtol": 0.001
+    },
+    "ambiguous_measurements_two_stable_states": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.18959865641567575,
+      "min_margin": 0.05
+    },
+    "ambiguous_measurements_no_stable_state": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.18959865641567575,
+      "min_margin": 0.05
+    },
+    "Phi_multivalued_cases_stable_states": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 1.0,
+      "min_margin": 0.5
+    },
+    "fn_eq1_exothermic_no_stable_state": {
+      "kind": "exact",
+      "value": 29
+    },
+    "lowest_fold_over_reduced_threshold": {
+      "kind": "value",
+      "value": 3.0815396613525814,
+      "rtol": 0.001
     },
     "Phi_flux_minus_Phi_volume": {
       "kind": "bound",
@@ -463,6 +542,18 @@
     "endothermic_beyond_ladder_eta_below_half": [
       "eq. (1) threshold read as 0.3"
     ],
+    "eq10a_worst_eta_deviation_small_beta": [
+      "branch traced with nu = 1"
+    ],
+    "eq10a_admits_5pc_below_gammabeta": [
+      "truth tolerance 4 % for 5 %"
+    ],
+    "reduced_threshold_worst_eta_deviation": [
+      "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
+    ],
+    "reduced_threshold_vs_5pc_point_worst": [
+      "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
+    ],
     "fn_eq10a_exothermic": [
       "eq. (10a) without its exponential factor (eq. (1) applied)"
     ],
@@ -492,6 +583,9 @@
       "branches traced on 12 states instead of 110 (n=12)"
     ],
     "observable_fold_turning_point_Phi_max": [
+      "turning points read off the traced ladder (refine=False)"
+    ],
+    "observable_fold_turning_point_Phi_min": [
       "turning points read off the traced ladder (refine=False)"
     ],
     "observable_fold_depth_worst": [
@@ -535,6 +629,36 @@
     ],
     "fig7d_fold_in_line_widths": [
       "turning points read off the traced ladder (refine=False)"
+    ],
+    "stability_sign_vs_branch_position_mismatches": [
+      "reaction left out of the linearised pellet (source=False)"
+    ],
+    "Phi1_exothermic_states_unstable": [
+      "reaction left out of the linearised pellet (source=False)"
+    ],
+    "eta_max_stable_below_threshold": [
+      "unstable states counted as measurable"
+    ],
+    "ignited_stable_Phi_min": [
+      "branch traced with nu = 1"
+    ],
+    "observable_fold_eigenvalue_min": [
+      "reaction left out of the linearised pellet (source=False)"
+    ],
+    "ambiguous_measurements_two_stable_states": [
+      "reaction left out of the linearised pellet (source=False)"
+    ],
+    "ambiguous_measurements_no_stable_state": [
+      "reaction left out of the linearised pellet (source=False)"
+    ],
+    "Phi_multivalued_cases_stable_states": [
+      "unstable states counted as measurable"
+    ],
+    "fn_eq1_exothermic_no_stable_state": [
+      "unstable stretch taken between the turns of Phi, not of phi_0"
+    ],
+    "lowest_fold_over_reduced_threshold": [
+      "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
     ],
     "Phi_flux_minus_Phi_volume": [
       "rate 1 % too large in the model (scale=1.01)",

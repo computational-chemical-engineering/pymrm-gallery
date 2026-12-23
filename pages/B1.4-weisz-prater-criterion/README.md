@@ -13,6 +13,20 @@ without knowing the kinetics:
 Phi = (dN/dt) * (1/c_0) * (R^2/D)  <  1
 ```
 
+**A measured rate that passes this test need not be the intrinsic rate: with a heat
+effect a pellet that passes can still run at
+0.484 <!-- claim: eta_at_Phi1_worst_endothermic --> to 1.94 <!-- claim: eta_max_stable_below_threshold -->
+times it.** To stay near the intrinsic rate, require Phi < 0.75/|1 - gamma\*beta| instead
+(Mears' criterion before rounding, `Phi_c_reduced` in `model.py`), for exothermic and
+endothermic reactions alike, but not where gamma\*beta is near 1; the effectiveness factor
+eta is then within 0.0529 <!-- claim: reduced_threshold_worst_eta_deviation --> of 1. The
+extension for exothermic reactions that Weisz and Hicks print, eq. (10a), is much stricter
+than needed there and must not be used for endothermic ones. Several steady states can
+share one Phi, but at most one of them is stable, so a measured Phi still fixes eta. This
+is for a first-order reaction in a sphere without an external film, over the page's grid of
+gamma (activation energy over RT at the surface) and beta (largest temperature rise over
+the surface temperature).
+
 - **Source:** `index.py` (paired with `index.ipynb`); the rate laws, the pymrm
   pellet and the shooting branch tracer in `model.py`, tested by `test_model.py`
 - **Runtime:** about 360 s
@@ -50,27 +64,38 @@ equations: eq. (1) OCRs as `$:$<I` and eq. (10a) as `expCrBK1 + LOI`.
    kinetics on a sphere it runs from exactly 1 (zero order) through
    0.8796 <!-- claim: eta_at_Phi1_second_order --> (second order) to
    1.0483 <!-- claim: eta_at_Phi1_inhibited_LH --> (self-inhibited
-   Langmuir-Hinshelwood).
+   Langmuir-Hinshelwood, K = 5).
 2. **A false-negative map** over beta and gamma: for an exothermic pellet
-   eq. (1) admits eta up to 3136 <!-- claim: eta_at_Phi1_worst_exothermic -->;
-   eq. (10a) holds eta within 0.0134 <!-- claim: eq10a_worst_eta_deviation_exothermic -->
-   of 1 at its threshold, at a conservatism up to a factor
-   1.01e5 <!-- claim: eq10a_max_conservatism --> in Phi. For an endothermic
-   pellet eq. (10a) inverts: its threshold is reached only at eta of
-   0.290 <!-- claim: eq10a_endothermic_eta_at_threshold_max --> or less.
+   eq. (1) admits a stable state with eta up to
+   1.94 <!-- claim: eta_max_stable_below_threshold --> on this grid. The steady state at
+   exactly Phi = 1 reaches 3136 <!-- claim: eta_at_Phi1_worst_exothermic -->, but it is
+   unstable and cannot be measured. Eq. (10a) holds eta within
+   0.0134 <!-- claim: eq10a_worst_eta_deviation_exothermic --> of 1 at its threshold on this
+   grid of beta, at a conservatism up to a factor
+   1.01e5 <!-- claim: eq10a_max_conservatism --> in Phi; for gamma\*beta up to
+   0.134 <!-- claim: eq10a_admits_5pc_below_gammabeta --> it too passes states
+   outside the page's tolerance band on eta. For an endothermic pellet eq. (10a) fails, as Mears (1971) states: its
+   threshold is reached only at eta of
+   0.290 <!-- claim: eq10a_endothermic_eta_at_threshold_max --> or less. Mears' eq. (9) with
+   its unrounded constant gives the edge of that band for either sign of beta, off by at most
+   a fraction 0.0554 <!-- claim: reduced_threshold_vs_5pc_point_worst -->.
 3. **The paper's Section V claim** that the observable "has removed the
-   multiplicity" is tested: it postpones it, from beta*gamma =
+   multiplicity" is tested. Over all steady states it postpones it, from beta*gamma =
    4.91 <!-- claim: multiplicity_onset_betagamma_min --> to
    5.56 <!-- claim: multiplicity_onset_betagamma_max --> in phi_0 to
    10.84 <!-- claim: observable_fold_onset_betagamma_min --> to
    21.74 <!-- claim: observable_fold_onset_betagamma_max --> in Phi (each onset
-   located as the cusp of the branch). Every fold sits below Phi = 1 (largest
-   turning point 0.8055 <!-- claim: observable_fold_turning_point_Phi_max -->),
-   inside the band the criterion certifies as safe. One of the four panels of
+   located as the cusp of the branch). Every fold found lies below Phi = 1 (largest
+   turning point on this grid
+   0.8055 <!-- claim: observable_fold_turning_point_Phi_max -->) and on the unstable part of
+   the branch, by the leading eigenvalue of the transient pellet at Lewis number 1:
+   of the 14 <!-- claim: ambiguous_measurements --> values of Phi that fit several steady
+   states, 0 <!-- claim: ambiguous_measurements_two_stable_states --> have two stable ones.
+   The stable states give one eta per Phi in all exothermic cases, as the paper's
+   Section V says. One of the four panels of
    Fig. 7 draws a curve in the folded regime; that fold spans
    6.9 <!-- claim: fig7d_fold_width_px_at_600dpi --> px on a 600 dpi render
-   against a 6 to 7 px printed stroke, so the figure is silent: a limit on the
-   claim, not a refutation of the paper.
+   against a 6 to 7 px printed stroke, so the figure is silent.
 
 ## Validation
 
@@ -142,3 +167,20 @@ No `data/`: nothing is digitised and no CSV is shipped.
   each straddling state root-found the counts are
   252 <!-- claim: fn_eq1_exothermic --> and
   406 <!-- claim: fp_eq10a_exothermic -->.
+- 2026-12-22: said "for an exothermic pellet eq. (1) admits eta up to 3136" and that
+  every fold lies "inside the band the criterion certifies as safe", as if a
+  measurement could be one of those states. They are unstable: the largest eta of a
+  stable exothermic state with Phi < 1 is 1.94 <!-- claim: eta_max_stable_below_threshold -->
+  on this grid, and of the 14 <!-- claim: ambiguous_measurements --> values of Phi that fit
+  several steady states 0 <!-- claim: ambiguous_measurements_two_stable_states --> have two
+  stable ones.
+- 2026-12-22: said that no "tightening of the threshold helps, because the ambiguity is
+  not at the boundary." It does help: the lowest turning point of Phi,
+  0.1005 <!-- claim: observable_fold_turning_point_Phi_min -->, lies far above the threshold of
+  eq. (10a), and every fold lies at least a factor
+  3.08 <!-- claim: lowest_fold_over_reduced_threshold --> above that of Mears' eq. (9).
+- 2026-12-22: said without a condition that eq. (10a) "holds eta within 0.0134" of 1 at
+  its threshold. That holds on the page's grid of beta, which starts well above zero. As beta goes to 0
+  the deviation grows to the isothermal one; it is
+  0.0635 <!-- claim: eq10a_worst_eta_deviation_small_beta --> at the
+  smallest beta tried.

@@ -24,6 +24,7 @@ validation:
   - pymrm (exact Jacobian through construct_coefficient_matrix, newton with stagnation and bounds, every solve required to report success) reproduces the same closed form to 8.3e-06 on 400 cells, observed orders 2.00 to 2.97 over the twelve cases with phi_0 > 0.1 on 100 to 200 cells (phi_0 = 0.1 is left out of the orders: its error is within a factor 1e2 of the round-off of eta), each order backed by a bound that the finest-grid error is at least 1e3 times that round-off
   - pymrm reproduces the shooting solution in the non-isothermal case to 5.0e-05 on 800 cells over 18 branch states including unstable ones, observed orders 1.98 to 2.03 from 200, 400 and 800 cells over the ten states with |eta - 1| > 0.1, with the finest difference at least 1e3 times the round-off of eta; the two share only the algebraic rate law
   - the Phi = 1 threshold located by a find_roots scan on pymrm agrees with the closed form to 1.1e-07, and pymrm seeded on every Phi = 1 state of the shooting branch agrees for five rate laws to 2.0e-07
+  - "stability from the leading eigenvalue of the pymrm Jacobian (Lewis number 1, fixed phi_0): exact for the first-order sphere to the grid error, and its sign agrees at every fourth traced exothermic state with Phi < 100 with the position between the first maximum and the last minimum of phi_0"
   - "three printed statements reproduced and used as inputs to nothing: the worked gamma = 20, beta = 0.3 case gives phi_0 = 0.099491 against the paper's 'phi_0 ~ 0.1'; the multiplicity onset, located as the cusp of the branch, is beta*gamma = 4.91 to 5.56 against the paper's 'beta*gamma >~ 5'; and Q'/Q falls monotonically from 1 to 0.5005 over phi_0 = 1e-3 to 1e3 against the paper's 'between Q and Q/2'"
   - "a break table of one injected defect per row (wrong geometry index, a 3-cell grid, a 1 % rate error, a first-order surface-gradient read, a misread exponent, coarse branch traces, ladder-read turning points, interpolated etas); every claim but one structural identity is failed by at least one row"
   - "the flux/volume form of eq. (11) is the volume-weighted residual of the solve, not a second route: it catches a 1 % rate mismatch and a stopped newton and is blind to a wrong geometry index and to a 3-cell grid, as the break table shows"
@@ -31,30 +32,36 @@ validation:
 adds: >
   Nothing to the criterion or to Weisz and Hicks' extension of it; both are
   reproduced as printed. What is added is the part left as an order of
-  magnitude. What Phi < 1 guarantees, computed exactly: eta = 0.9353 for a
+  magnitude, and the stability of the states. A rate with Phi < 1 comes from a
+  pellet that is not ignited, but with a heat effect it can still be about half
+  or about twice the intrinsic rate; for eta near 1 require
+  Phi < 0.75/|1 - gamma beta| (Mears' eq. (9) before rounding, not near
+  gamma beta = 1), for either sign of beta. At Phi = 1: eta = 0.9353 for a
   first-order sphere, 0.6948 for a slab; the spread across geometries falls
   from 0.240 to 0.132 on the volume-to-surface length. Across kinetics on one
   shape it runs from exactly 1 (zero order, where eta = 1 identically up to
   Phi = 6) through 0.8796 (second order) to 1.0483 for a self-inhibited
-  Langmuir-Hinshelwood rate, where eta exceeds 1 with no heat effect. A
-  false-negative map over the exothermic plane: eq. (1) admits eta up to 3136,
-  eq. (10a) passes none of the unclean measurements and holds eta within
-  1.3 % of 1 at its threshold, paying with a conservatism up to a factor
-  1.0e+05 in Phi. Applied to an endothermic pellet eq. (10a) inverts: its
-  threshold is reached only at eta of 0.29 or less, and it passes 369 of the
-  384 unclean endothermic measurements. A quantitative limit on the paper's
-  Section V claim that the observable "has removed the multiplicity": it
+  Langmuir-Hinshelwood rate (K = 5), where eta exceeds 1 with no heat effect. A
+  false-negative map over the exothermic plane: eq. (1) admits a stable state
+  with eta up to 1.94 on this grid; the steady state at exactly Phi = 1 reaches
+  3136 but is unstable and cannot be measured. For beta >= 0.1 eq. (10a) passes
+  none of the unclean measurements and holds eta within 1.3 % of 1 at its
+  threshold, paying with a conservatism up to a factor 1.0e+05 in Phi; for
+  gamma beta below 0.13 it too passes states outside 5 %. That eq. (10a)
+  fails for an endothermic pellet is stated by Mears (1971) and quantified here:
+  its threshold is reached only at eta of 0.29 or less, and it passes 369 of the
+  384 unclean endothermic measurements. The paper's Section V claim that the
+  observable "has removed the multiplicity" is tested. Over all steady states it
   postpones it, from beta*gamma = 4.91 to 5.56 in phi_0 to 10.84 to 21.74 in
   Phi, so Phi is multivalued in 4 of the 32 swept cases, inside the range the
-  paper says it computed. Every fold sits below Phi = 1 (largest turning
-  point 0.8055), inside the band eq. (1) certifies as safe; Phi = 1 keeps a
-  unique root in 32 of 32. The 14 ambiguous measurements on the page's grid
-  all have Phi < 1, the worst admitting eta from 2.19 to 220 (a factor 100.7).
+  paper says it computed. Every fold found lies below Phi = 1 (largest turning
+  point on this grid 0.8055) and on the unstable part of the branch; Phi = 1
+  keeps a unique root in 32 of 32. Of the 14 values of Phi on the page's grid
+  that fit several steady states none has two stable ones and 6 have none, so
+  the stable states give one eta per Phi, as the paper says.
   One of the four panels of Fig. 7 draws a curve in the folded regime
   (gamma = 40, beta = 0.3); its fold spans 6.9 px on a 600 dpi render against
   a 6 to 7 px stroke, so the figure neither shows the fold nor rules it out.
-  A limit on the claim, not a refutation: the criterion works everywhere the
-  authors apply it.
 
 agreement: >
   Not applicable in the experimental sense: tier 6. The checks with resolving
@@ -90,5 +97,7 @@ caveats: >
   confusion counts depend on the grid of synthetic measurements and are
   secondary to the continuous quantities. The film-free, steady,
   single-reaction, constant-property assumptions are carried without test
-  here; the film and transient breakdowns are on B1.6. Gamma is held fixed
+  here; the film and transient breakdowns are on B1.6. Stability is computed at
+  fixed phi_0 and Lewis number 1; a state that is stable there could still
+  oscillate at another Lewis number. Gamma is held fixed
   while phi_0 varies, which is what the printed Q'/Q relation assumes.

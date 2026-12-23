@@ -3023,9 +3023,10 @@ models:
       decides whether a rate is kinetics or transport. What its threshold
       actually guarantees, computed exactly for five kinetics and three shapes;
       a false-negative map of the isothermal form against Weisz and Hicks'
-      non-isothermal extension; and the corner of the authors' own parameter
-      range where their claim that the observable removes the multiplicity
-      stops holding.
+      non-isothermal extension. With a heat effect a rate that passes can still
+      be about half or about twice the intrinsic one. The page also shows that
+      the observable is still multivalued in a corner of the authors' parameter
+      range, but only on the unstable states they excluded.
     section: B
     status: published
     page: pages/B1.4-weisz-prater-criterion/
