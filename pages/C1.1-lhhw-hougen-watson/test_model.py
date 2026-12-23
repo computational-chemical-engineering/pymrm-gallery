@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -37,6 +38,19 @@ def test_bed_converges_and_matches_quadrature():
     assert bed.result.success
     assert np.allclose(bed.outlet(), bed.N[-1])
     assert abs(bed.conversion_out() - 0.998) < 0.01
+
+
+def test_hot_bed_has_no_negative_flow():
+    """At 548.16 K and w = 50 the bed takes the root with non-negative flows, and the
+    root newton finds without a lower bound is refused."""
+    th = _thermo()
+    rate = lambda pH, pU, pS: rate_eqq(548.16, pH, pU, pS, th)
+    bed = IsothermalBed(rate, 400, 50.0).solve()
+    assert bed.N.min() >= 0
+    X = bed.conversion_out()
+    assert abs(wf_quadrature(rate, X)[0] / 50.0 - 1) < 0.02
+    with pytest.raises(RuntimeError, match="negative flow"):
+        IsothermalBed(rate, 400, 50.0, lower=None).solve()
 
 
 def test_stored_claims():

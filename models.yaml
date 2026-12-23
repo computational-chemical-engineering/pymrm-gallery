@@ -4034,14 +4034,15 @@ models:
 
   - id: C1.1
     slug: lhhw-hougen-watson
-    title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"
+    title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the textbook codimer estimation, re-run"
     description: >
       The kinetic-term x driving-force / adsorption-group formalism, rebuilt from
       the people it is named after: Chapter XIX of Chemical Process Principles
       derives the dual-site machinery from the Langmuir isotherm and works a
       complete parameter estimation on printed data: 40 differential-reactor runs
       of codimer hydrogenation, 18 rival mechanisms fitted by linearised least
-      squares, sixteen rejected on sign grounds. The page re-runs the whole
+      squares, sixteen rejected because a constant is negative or is not zero
+      where the mechanism demands zero. The page re-runs the whole
       estimation: the 200 C transcription is proven by the book's own printed
       checksums, the mechanism-d constants reproduce by two independent routes
       (0.0063 <!-- claim: mechd_200C_two_routes_max_rel --> apart), and 38 <!-- claim: DEF_clean_row_count --> of the 54 printed mechanism rows are consistent
@@ -4051,11 +4052,12 @@ models:
       the boxed final equation misprints dS_S (-30.96 for Table G's -30.46,
       adjudicated from the book's own K_S row), and one Table C cell is a digit
       slip proven by its own row. The joint acceptance verdict survives
-      everything ({d, h} at every threshold swept), but with paired standard
+      everything ({d, h} at every threshold swept, 1 to 10 % of the largest
+      constant), but with paired standard
       errors the refit shows the data cannot separate d from h (0.36 <!-- claim: discrim_d_vs_h_gap_pct_points --> points,
-      standard error 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->; even noiseless h-rates are fitted by d to 3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> %), nor the
+      standard error 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->; the scatter hides the difference, noiseless h-rates being fitted by d to 3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> %), nor the
       best rejected forms from the survivors, so the book's choice of d stands on
-      chemistry and its sign test, not on fit quality. A pymrm plug-flow
+      chemistry and that of {d, h} on its test of the constants, not on fit quality. A pymrm plug-flow
       demonstration drives the fitted law through an isothermal bed where
       ignoring the mole contraction silently lengthens the bed by a relative 0.51 <!-- claim: reactor_naive_fixed_total_bias_rel -->.
     section: C
@@ -4096,7 +4098,7 @@ models:
         (PDF page = book page + 16). The catalogue's "(1943, 1947)" also names
         Ind. Eng. Chem. 35, 529 (1943), recorded on the page as
         origin_not_consulted, as is the Tschernitz et al. (1946) Trans. AIChE
-        paper whose data the book reprints as Table A.
+        paper from which the book takes the data (Table A) and their interpretation.
     data:
       tier: 2
       method: >
@@ -4135,19 +4137,20 @@ models:
       implementations that type the boxed equation inherit a K_S 22 <!-- claim: eqq_KS_low_pct --> % low;
       (4) 3 <!-- claim: DEF_duplicate_inconsistencies --> duplicate-row inconsistencies in Tables E/F, each judged by the
       implied-sum test; (5) the 275 C g/m row is unexplained by any
-      single-element repair. The famous +-8.44 % is in R = sqrt(pHpU/r) space;
+      single-element repair. The +-8.44 % is in R = sqrt(pHpU/r) space;
       the same fit scatters 16.9 <!-- claim: rate_space_scatter_pct_200C --> % in rate space (the delta-method factor of
       two for a square root, measured).
 
       THE DISCRIMINATION ANSWER, with paired standard errors over the runs: the
-      sign test's joint decision {d, h} is robust across the thresholds swept,
-      but fit quality resolves only the forms that fit 1.5 <!-- claim: nls_resolved_ratio_min --> to 3.4 <!-- claim: nls_resolved_ratio_max --> times worse
+      joint decision {d, h} of the book's test of the constants is robust across
+      the thresholds swept (1 to 10 % of the largest constant),
+      but the paired deviation resolves only the forms that fit 1.5 <!-- claim: nls_resolved_ratio_min --> to 3.4 <!-- claim: nls_resolved_ratio_max --> times worse
       than d; 3 <!-- claim: nls_unresolved_from_best --> mechanisms (d, and the rejected desorption-controlled forms
       among them) lie within two standard errors of the best fit, and dropping
-      the product term is not resolved either. The book's "the experimental fit
+      the product term is resolved only by the nested F test at 200 C. The book's "the experimental fit
       is better with mechanism d" does not survive rate-space refitting; its
-      chemical argument (no dissociation required) and its sign test carry the
-      choice.
+      chemical argument (no dissociation required) and its test of the constants
+      carry the choice.
 
       SCOPED OUT: the Johanson-Watson toluene example (book pp. 959-961), whose
       constants derive from conversion-curve figures; and Chapter XXI's

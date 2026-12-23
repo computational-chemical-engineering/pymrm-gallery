@@ -29,8 +29,7 @@ acquisition:
   figure: "Table A, book pp. 944-945 (PDF pages 960-961)"
   tool: "poppler pdftoppm at 150 dpi (native), then cropped and enlarged 4x nearest-neighbour"
   procedure: >
-    The scan is CCITT-G4 bilevel at 150 x 150 ppi native - the lowest native
-    resolution in this repository - so 150 dpi is the correct render resolution
+    The scan is CCITT-G4 bilevel at 150 x 150 ppi native, so 150 dpi is the correct render resolution
     and anything higher is interpolation. The text layer's prose is good but its
     equations and table columns are scrambled (the 275 C block comes back with
     columns interleaved), so EVERY numeric was read from cropped page-image
@@ -58,7 +57,7 @@ validation:
     The page reproduces this arithmetic.
   what_it_tests: >
     FIT DATA, not held-out data. Every constant in Chap. XIX's Illustration 2
-    (Tables D-G and eq. q) was fitted BY THE BOOK to these 40 runs. The page
+    (Tables D-G and eq. q) was fitted IN THE SOURCE to these 40 runs. The page
     re-derives those constants from these rows, so agreement tests the
     reproduction of the estimation, not the predictive power of the rate law.
     No held-out measurement exists anywhere in the source.
