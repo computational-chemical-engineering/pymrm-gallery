@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
-# description: "Mazzotti, Storti and Morbidelli (1997) design simulated moving beds as true moving beds. The page solves the switched ring of columns itself at cyclic steady state and counts how many mixed tanks per section a ring with one-tank port jumps needs for the same purities, for the paper's four printed runs and for one to ten columns per section."
+# description: "Mazzotti, Storti and Morbidelli (1997) design simulated moving beds as true moving beds. The page solves the switched ring of columns itself at cyclic steady state and counts how many mixed tanks per section a ring with one-tank port jumps needs for the same purities, for the paper's four printed runs and for one to five columns per section (runs 1 and 3 also with ten)."
 # categories: [sec:I, struct:S4, struct:S5, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-22
 # ---
@@ -114,7 +114,14 @@ def timed(label, start):
 # counter-current movement of the solid phase" (p. 4). Ruthven (1984, p. 400) writes of the commercial form:
 # "Provided that the problems of flow distribution and backmixing can be overcome, which requires good engineering
 # design of the injection and draw-off system, it is possible with sufficient sections in the column to obtain a close
-# approximation to ideal countercurrent flow". Neither says how close. That is the question of this page.
+# approximation to ideal countercurrent flow". These two passages give no number. For a periodic
+# countercurrent adsorber (adsorption only, a regenerated bed always at hand) Ruthven does (p. 396): the adsorbent is used
+# for about 33 % with one column, 78 % with two and about 85 % with six, and a true countercurrent system approaches 100 %
+# when it is long enough. For simulated beds the question was studied before the 1997 paper: by their abstract, Hidajat, Ching
+# and Ruthven (Chemical Engineering Science 41, 1986, 2953) compare steady counter-current profiles of fructose and glucose with
+# 1, 2, 4 and 8 divisions per switch interval. Storti et al. (AIChE Journal 39, 1993, p. 472) refer to Ruthven and Ching (1989)
+# for "an extensive review on the subject". The 1986 article (abstract only) and the review were not consulted, so the page
+# claims no priority. It counts the cost in tanks for the runs below.
 #
 # The paper states the limits of its own model: equilibrium theory "assumes that the columns have infinite
 # efficiency", and the switch time "can be chosen only on the base of a detailed model of the SMB unit which accounts
@@ -132,8 +139,8 @@ def timed(label, start):
 #
 # $$n_i = h c_i + \frac{\gamma_i c_i}{1 + K_A c_A + K_B c_B}, \qquad \gamma_i = N_i K_i, \qquad m_j' = m_j - h$$
 #
-# Complete separation needs $m_1 > \gamma_A$ (Eq. 18), $m_4 < m_{4,max}$ (Eq. 20) and $(m_2, m_3)$ inside a triangle
-# whose tip is the optimum (Eqs. 43 to 46, pp. 12 and 13).
+# Complete separation needs $m_1' > \gamma_A$ (Eq. 18), $m_4' < m_{4,max}$ (Eq. 20, with $m_2'$ and $m_3'$) and
+# $(m_2', m_3')$ inside a triangle whose tip is the optimum (Eqs. 43 to 46, pp. 12 and 13); $m_j' = m_j$ when $h = 0$.
 # With $\omega_G > \omega_F > 0$ the roots of Eq. 30 (p. 9),
 #
 # $$m_{2,opt} = \frac{\gamma_B\,\omega_G}{\gamma_A}, \qquad
@@ -391,6 +398,8 @@ for _n in M.RUNS:
         SHARE_BED[_n, _np] = M.cost(LAB, CASE[_n], 3, _np, reference=M.bed_reference(LAB))
 SHARE["2", 40] = M.cost(LAB, CASE["2"], 3, 40, nt=80, reference=M.fine_reference(LAB, 240))
 SHARE_BED["2", 40] = M.cost(LAB, CASE["2"], 3, 40, nt=80, reference=M.bed_reference(LAB))
+_steps4 = {n: M.cost(LAB, CASE[n], 3, 20, nt=160, reference=M.bed_reference(LAB))["share"] for n in M.RUNS}
+DT_MOVE = max(np.abs(SHARE_BED[n, 20]["share"] - _steps4[n]).max() for n in M.RUNS)   # points, 40 to 160 time steps
 LADDER = {n: {S: M.cost(LAB, CASE[n], S, 60 // S) for S in ((1, 2, 3, 5, 10) if n in "13" else (1, 2, 3, 5))} for n in M.RUNS}
 STAGES = {n: M.stage_equivalents(LAB, CASE[n], 3, 20) for n in M.RUNS}
 KEPT120 = LAB.equivalent(CASE["1"], LONG["P"][0], 0, 60)
@@ -418,6 +427,7 @@ for _np in NPS + (40,):
 print("\nthe same with the Fickian moving bed as reference")
 for _np in NPS + (40,):
     print(f"{_np:>8}        " + "  ".join(f"{cell(SHARE_BED[n, _np]['share'][0], '6.1f')}/{cell(SHARE_BED[n, _np]['share'][1], '6.1f')}" if (n, _np) in SHARE else "    not run  " for n in M.RUNS))
+print(f"four times as many time steps move the row at 20 tanks per column by at most {DT_MOVE:.2f} percentage point of share")
 print("\ncost in purity points, extract/raffinate, against the finest port motion")
 for _np in NPS + (40,):
     print(f"{_np:>8}        " + "  ".join(f"{SHARE[n, _np]['cost'][0]:+6.3f}/{SHARE[n, _np]['cost'][1]:+6.3f}" if (n, _np) in SHARE else "    not run  " for n in M.RUNS))
@@ -477,10 +487,10 @@ _one, _five = ([LADDER[n][S]["tanks"][k] for n in M.RUNS for k in (0, 1) if (n, 
 _xr = {S: LADDER["X"][S]["tanks"][1] for S in (1, 2)}
 say(f"**Columns per section, at 60 tanks per section.** The verdict windows (at most half of the tanks kept with one column, at least 90 % with five, tanks rising with the number of columns) were set for both products of run 1 and "
     f"the extract of run 3, and these three meet them. Both products of run 2 and the extract of run X do too: over the six, one column keeps {min(_one):.0f} to {max(_one):.0f} tanks and five keep {min(_five):.0f} to {max(_five):.0f}. "
-    f"The raffinate of run X does not follow them: it keeps {_xr[1]:.1f} tanks with one column per section and {_xr[2]:.1f} with two.")
+    f"The raffinate of run X does not follow them: it keeps {_xr[1]:.0f} tanks with one column per section and {_xr[2]:.0f} with two.")
 say(f"**The case nobody had run (15 tanks per column).** The rule was that all eight shares lie between 81 and 91 %. Seven do. The raffinate of run 3 has no "
-    f"equivalent, so the rule is **missed**: with the finest port motion this purity has a maximum of {PEAK[1]:.4f} % at {PEAK[0]} tanks per section and falls for more tanks, "
-    f"and the ring with three columns gives {_c15:.4f} %. (Doubling the time steps moves this purity by {_dt:.4f} point at 20 tanks per column.) "
+    f"equivalent, so the rule is **missed**: with the finest port motion this purity has a maximum of {PEAK[1]:.3f} % at {PEAK[0]} tanks per section and falls for more tanks, "
+    f"and the ring with three columns gives {_c15:.3f} %. (Doubling the time steps moves this purity by {_dt:.4f} point at 20 tanks per column.) "
     "With one or two columns per section at 60 tanks its equivalent does not exist or lies near the maximum, so "
     "the counts of tanks over columns per section leave this purity out.")
 say("**Where the jump acts (an argument, not a computed result).** Inside a section the march and the shift of the state commute for any isotherm, because the tanks are identical, so jumping adds no mixing there. "
@@ -798,6 +808,7 @@ VALUES = {  # name: (value, kind, options)
     "eq_PR_run1_low": (EQC["1"]["PR"][0], "value", dict(rtol=1e-6)), "eq_pure_corners_run1": (EQC["1"]["pure"], "exact", dict(note="of 512 corners of run 1 with no A in the raffinate")),
 }
 VALUES.update(alt_min_NP20=(ALT[0], "value", dict(rtol=5e-3)), alt_max_NP20=(ALT[1], "value", dict(rtol=5e-3)))
+VALUES["alt_dt_move"] = (DT_MOVE, "bound", dict(max=0.5, basis=CH, note="points of share at 20 tanks per column, Fickian reference, 40 against 160 time steps, four runs"))
 for _d in (v_share(SHARE), v_tanks(LADDER)):
     VALUES.update({k: (v, "value", dict(rtol=5e-3)) for k, v in _d.items()})
 for _d in (v_loss(SHARE, "loss"), v_loss(SHARE_BED, "alt_loss"), v_loss_run1(1, LADDER["1"][1]), v_loss_run1(5, LADDER["1"][5])):
@@ -916,6 +927,8 @@ row("sensitivity: Fickian moving bed as the reference", v_share(SHARE_BED), v_lo
     v_tanks({n: {S: M.cost(LAB, CASE[n], S, 60 // S, reference=bed) for S in (1, 2, 3, 5, 10)} for n in "13"}),
     v_c11(lambda n, q: SHARE_BED[n, q]["cost"]), v_cost(SHARE_BED), by_run(lambda n, q: LAB.bed(CASE[n], 3 * q)[0]))
 row("sensitivity: finest port motion in place of the Fickian moving bed", dict(zip(("alt_min_NP20", "alt_max_NP20"), share_range(SHARE, 20))), v_loss(SHARE, "alt_loss"))
+row("backward Euler, 40 against 160 time steps (run 2)", dict(alt_dt_move=np.abs(np.subtract(*(
+    M.cost(LAB, CASE["2"], 3, 20, nt=nt, scheme="euler", reference=bed)["share"] for nt in (40, 160)))).max()))
 row("moving bed with twice the dispersion", v_ref(lambda n, P: LAB.bed(CASE[n], P / 2)[0]))
 row("run X: m1 at 20.1 in place of m3 or m4 at the optimum", v_c10(XB["as printed"], XB["m1 = 20.1 (CHOSEN)"], XB["m1 = 20.1 (CHOSEN)"]))
 row("run X: m3 and m4 moved together", v_c10(XB["as printed"], XB["m3 and m4 at the optimum"], XB["m3 and m4 at the optimum"]))
@@ -962,8 +975,10 @@ for _t, _k in (("13", "loss_least_NP20"), ("19", "loss_most_NP20"), ("60", "loss
 # - **For a designer:** do not add the lost tanks one for one. With one column per section, run 1's extract keeps 23 and 33 of 60 and 120 tanks per section;
 #   three columns of 20 tanks keep 52. Compute your case with `M.cost(LAB, case, S, NP)` (`S` an integer).
 # - **Another separation:** make a `Case` with its isotherm constants, void fraction, feed and $m_j$, and call `Lab().ring(case, S, NP)`; `S` may be a tuple such as `(2, 4, 4, 2)`.
-#   For another isotherm replace `loading` and its derivative.
-# - **Unequal sections, dead volume, mass transfer:** the first is in the code. A dead volume enters as a shift of all $m_j$ (`Case.shifted`). A mass-transfer
+#   For another isotherm replace `loading` and its derivative, and start a new `Lab()`: an old one returns its
+#   stored result, of the old isotherm, for a `Case` it has already solved.
+# - **Unequal sections, dead volume, mass transfer:** the first is in the code. A dead volume $V_D$ per column, spread over its tanks, enters as a
+#   shift of all $m_j$ by $-V_D/[V(1-\varepsilon^*)]$: `case.shifted(-VD / (V * (1 - case.eps)))`. A mass-transfer
 #   resistance needs the loading as a second unknown per tank.
 # - **Start from the moving-bed profile** and find the cyclic state with a root finder. The largest eigenvalue of the switch map printed in R2 says how slowly plain
 #   repetition of switches converges.
@@ -975,7 +990,8 @@ for _t, _k in (("13", "loss_least_NP20"), ("19", "loss_most_NP20"), ("60", "loss
 # "set to operate at equal volumetric flow rates"; 1.0 closes the volume balance.
 #
 # **References.** M. Mazzotti, G. Storti, M. Morbidelli, J. Chromatogr. A 769 (1997) 3-24. D. B. Broughton, C. G. Gerhold, US Patent 2,985,589 (1961). D. M. Ruthven,
-# Principles of Adsorption and Adsorption Processes, Wiley (1984). Cited by the 1997 paper for the runs, not consulted: E. Küsters, G. Gerber, F. D. Antia, Chromatographia 40 (1995) 387;
+# Principles of Adsorption and Adsorption Processes, Wiley (1984). G. Storti, M. Mazzotti, M. Morbidelli, S. Carrà, AIChE J. 39 (1993) 471.
+# Not consulted: D. M. Ruthven, C. B. Ching, Chem. Eng. Sci. 44 (1989) 1011; K. Hidajat, C. B. Ching, D. M. Ruthven, Chem. Eng. Sci. 41 (1986) 2953 (abstract only). Cited by the 1997 paper for the runs, not consulted: E. Küsters, G. Gerber, F. D. Antia, Chromatographia 40 (1995) 387;
 # F. Charton, R.-M. Nicoud, J. Chromatogr. A 702 (1995) 97.
 
 # %%

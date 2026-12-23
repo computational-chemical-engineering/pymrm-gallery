@@ -10400,7 +10400,7 @@ models:
       Mazzotti, Storti and Morbidelli's 1997 design theory treats a simulated moving bed as the equivalent true moving bed.
       This page solves the switched bed itself, fixed columns in a ring whose ports jump one column per switch, at cyclic
       steady state, and counts what the jumps cost in mixed tanks: how many tanks per section a ring with one-tank port jumps
-      needs for the same purities, for the paper's four printed runs and for one to ten columns per section. A second part sets this cost
+      needs for the same purities, for the paper's four printed runs and for one to five columns per section (runs 1 and 3 also ten). A second part sets this cost
       beside the distance between the equilibrium theory and the printed purities, and says what the four runs can and
       cannot decide.
     section: I
@@ -10425,6 +10425,12 @@ models:
       container: "Journal of Chromatography A 769, 3-24"
       doi: 10.1016/S0021-9673(97)00048-4
     origin_not_consulted:
+      - authors: ["Hidajat, K.", "Ching, C. B.", "Ruthven, D. M."]
+        container: "Chemical Engineering Science 41, 2953 (1986)"
+        note: "Not on disk; only the abstract was read."
+      - authors: ["Ruthven, D. M.", "Ching, C. B."]
+        container: "Chemical Engineering Science 44, 1011 (1989)"
+        note: "Review, not on disk; named by Storti et al., AIChE Journal 39 (1993) 471, p. 472."
       - authors: ["Küsters, E.", "Gerber, G.", "Antia, F. D."]
         container: "Chromatographia 40, 387 (1995)"
         note: "Not on disk; the 1997 paper takes the three epoxide runs of Table 1 from it."
