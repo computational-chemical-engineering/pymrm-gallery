@@ -80,7 +80,7 @@ class Config:
     long: str = "as drawn"               # the two symbols of Fig. 2: "as drawn", "exchanged", or "" to leave them out of the fits
     limit_history: str = "exp"           # reading of the histories behind the limits of alpha1
     losses: tuple = (0.02, 0.05)         # collection loss of lignite and bituminous coal, upper limits printed on p. 414
-    condensed: float = 0.10              # added to the bituminous symbols above 30 % loss: condensed matter, "about 10 percent" (p. 423)
+    condensed: float = 0.10              # added to the bituminous symbols above 30 % loss: condensed matter, "about 10 percent" (p. 423); the step at 30 % is a choice (p. 418)
     part_T: float = 1260.0               # K, long hold at which the schemes are compared
     nu: int = 2                          # 2: sphere
     euler: bool = False                  # backward Euler in every step
@@ -394,7 +394,7 @@ class Symbols:
             use = (whole | cut) & (tt >= t_min)
             row += [i] * int(use.sum())
             t += list(tt[use])
-            w += list(ww[use] - lower[COALS.index(k[0])] + condensed * ((ww[use] > 0.30) & (k[0] == "bituminous")))
+            w += list(ww[use] - dict(zip(COALS, lower)).get(k[0], 0.0) + condensed * ((ww[use] > 0.30) & (k[0] == "bituminous")))
         for coal, Tf, tt, ww in fig.long_holds(long):
             row.append(self.keys.index((coal, Tf)))
             t.append(tt)

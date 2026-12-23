@@ -26,13 +26,12 @@
 #
 # **Catalog ID:** `B3.7` · **Structures:** `S1`, `S4` · **Tier:** T1
 #
-# **Rate constants that fit the same coal data about equally well can disagree about the volatile yield at slower
-# heating.** Kobayashi, Howard and Sarofim (1977) describe two coals with two competing reactions and six constants;
-# refits of four constants to both coals together fit the measurements better, within 8 % of each other in rms error,
-# for every first-reaction yield tried from `0` to `0.5`. Heated to 2100 K they differ by 0.02 of the coal at
-# $10^5$ K/s, by 0.10 at $10^4$ K/s, the paper's lowest rate, and by 0.28 at $10^3$ K/s, an extrapolation. The data do
-# not settle whether the reactions compete or follow each other. Do not carry the constants to slow heating or another
-# coal.
+# **Rate constants that fit the same coal data about equally well can disagree about the yield at slower heating.**
+# Kobayashi, Howard and Sarofim (1977) describe two coals by two competing reactions (six constants); four-constant
+# refits fit the measurements better and lie within 8 % of each other in rms error for first yields from `0` to `0.5`.
+# Heated to 2100 K the refits differ by 0.02 at $10^5$ K/s, by 0.10 at $10^4$ K/s and by 0.28 at $10^3$ K/s; the paper
+# did not run $10^4$ or $10^3$ K/s to 2100 K, so both are extrapolations. The data cannot say whether the reactions
+# compete or follow each other. Do not carry the constants to slow heating or another coal.
 #
 # The paper measured how much of a lignite and of a bituminous coal leaves as volatiles
 # between 1000 and 2100 K, and described both coals with two competing first-order reactions: one with a low
@@ -377,7 +376,7 @@ say("<<c7_above>> of <<n>> digitised symbols lie more than 0.01 above the bound,
     "<<c7_largest:.3fu>>. That is less than the collection loss of up to 0.05 that the paper reports for this coal, so no single symbol "
     "refutes the printed constants. At 1000 K a collection loss is a weak explanation: from the weight losses there the paper infers good collection (p. 416), and "
     "Fig. 2 (p. 415) has bituminous losses near zero up to 81 ms and one more symbol, of about 8 % at 201 ms, <<x:.2f>> above the bound. The printed constants are "
-    "probably too slow for the bituminous coal at 1000 K.", n=len(POINTS), x=0.08 - M.isothermal_loss(1000.0, 0.201 + M.SIG_T, P0), **B)
+    "probably too slow for the bituminous coal at 1000 K, and too fast for the lignite, which Fig. 2 draws near or below zero there.", n=len(POINTS), x=0.08 - M.isothermal_loss(1000.0, 0.201 + M.SIG_T, P0), **B)
 
 # %% [markdown]
 # ### R4. Two reactions against one, with the printed constants
@@ -399,8 +398,8 @@ for h_ in ALLH:
     print(f"{h_:<11} {HT[h_][0]:16.2f}  {HT[h_][1]:10.2f}  {HT[h_][2]:22.2f}  {HT[h_][3]:34.2f}")
 say("With the recovered histories the pair has <<c9_ratio_both:.2f>> times the rms of the single reaction for both coals together and "
     "<<c9_ratio_lignite:.2f>> times for the lignite. For the bituminous coal it is a tie (<<c9_ratio_bituminous:.3f>>). "
-    "The tie rests on the yields by weight difference: with the bituminous symbols above 30 % loss raised by 0.10, for the condensed matter that the paper says may have been "
-    "collected with the char (p. 423), the pair has <<r4_cond_ratio_bituminous:.2f>> of the rms of the single reaction. The abstract claims the better "
+    "The tie rests on the yields by weight difference: with 0.10 added to the bituminous symbols above 30 % loss (a step CHOSEN here, for the condensed matter that the paper says may have been "
+    "collected with the char, pp. 418 and 423), the pair has <<r4_cond_ratio_bituminous:.2f>> of the rms of the single reaction. The abstract claims the better "
     "fit for all conditions together, and there it holds. This compares two printed sets, six constants against three; the authors found the "
     "single-reaction constants from slopes (p. 418), not from a fit to these symbols. A refitted single reaction (three fitted constants, final yield <<r4_single_refit_V:.2f>>) has an rms of "
     "<<r4_single_refit_both:.3f>>, below the printed pair (<<c9_pair_both:.3f>>); the refitted pair with $\\alpha_1$ = 0.3 (four) has <<r4_pair_refit_both:.3f>>. Per coal the refitted "
@@ -552,8 +551,8 @@ say("With the printed constants the yield to 2100 K rises from <<r6_slow:.3f>> a
     "At $10^4$ K/s the refits to the lignite alone run from <<r6_lignite_mid_min:.2f>> to <<r6_lignite_mid_max:.2f>> (bituminous coal alone <<r6_bituminous_mid_min:.2f>> to "
     "<<r6_bituminous_mid_max:.2f>>); the three lowest ($\\alpha_1$ = 0 to 0.2) fit the lignite best but end on the bound of $E_1$, so these data hardly fix the lignite yield there. Lowering the symbols by the printed upper limits of the "
     "collection losses (0.02 and 0.05) moves the range to <<r6_loss_fast_min:.3fd>> to <<r6_loss_fast_max:.3fu>>. "
-    "Raising the bituminous symbols above 30 % loss by 0.10, for the condensed matter that may have been collected with the char (\"about 10 percent by weight of the bituminous coal\", "
-    "p. 423), moves it to <<r6_cond_fast_min:.3f>> to <<r6_cond_fast_max:.3f>>. Between the six values the yield at $10^5$ K/s goes slightly lower, to "
+    "Adding 0.10 to the bituminous symbols above 30 % loss (a step CHOSEN here, for the condensed matter that may have been collected with the char: \"about 10 percent by weight of the bituminous coal\", "
+    "p. 423; the loss of 30 % is where the two methods of p. 418 agree within ten percent), moves it to <<r6_cond_fast_min:.3f>> to <<r6_cond_fast_max:.3f>>. Between the six values the yield at $10^5$ K/s goes slightly lower, to "
     "<<r6_low_fast:.3f>> at $\\alpha_1$ = <<r6_low_alpha:.2f>>.\n\n"
     "**In the recovered histories no run combines $10^4$ K/s with 2100 K.** The slow runs (<<s1:.1f>> to <<s2:.1f>> $\\times 10^4$ K/s) are those at 1000 to 1510 K; the 2100 K runs heated at <<s3:.1f>> to <<s4:.1f>> "
     "$\\times 10^5$ K/s.\n\n"
@@ -736,7 +735,8 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(B[name]), **opt)
 claims.says("0.10", "c11_mid_spread")
 claims.says("0.28", "c11_slow_spread")
-for text_, name_ in (("0.02", "c11_fast_spread"), ("8 %", "c10_range"), ("0.638", "r6_fast"), ("0.570", "c11_fast_min"), ("0.592", "c11_fast_max")):
+for text_, name_ in (("0.02", "c11_fast_spread"), ("8 %", "c10_range"), ("0.638", "r6_fast"), ("0.570", "c11_fast_min"), ("0.592", "c11_fast_max"),
+                    ("0.618", "r6_cond_fast_min"), ("0.635", "r6_cond_fast_max")):
     claims.says(text_, name_)
 
 # %%
@@ -826,13 +826,13 @@ say("**A slip in the abstract.** It gives a yield of \"about 30% (d.a.f.) at 126
 # ## Reuse
 #
 # - **Do not carry the six constants to slow heating or to another coal.** Refits that describe these data better differ by 0.10 at $10^4$ K/s
-#   and by 0.28 at $10^3$ K/s. At $10^5$ K/s to 2100 K the printed constants give 0.638, above all six refits (0.570 to 0.592). The constants
-#   stand for two coals with 46 % volatile matter; the paper quotes rate constants an order of magnitude apart for eleven coals under the same
+#   and by 0.28 at $10^3$ K/s. At $10^5$ K/s to 2100 K the printed constants give 0.638 and the six refits 0.570 to 0.592, or 0.618 to 0.635 with the condensed matter of R6 added; the data do not show which is nearer. The constants
+#   stand for two coals with 46 % volatile matter (dry, ash-free); the paper quotes rate constants an order of magnitude apart for eleven coals under the same
 #   conditions (p. 419). Use data for your coal at the heating rate you need, or run the refits of R5 to see how far the answer spreads.
 # - **Your own data:** use the layouts of the two CSV files; the curves file needs only one row per series. With `import model as M`, first set
 #   `M.GRID = M.TimeGrid(t_end, n)` with `t_end` beyond your longest time and steps much shorter than the heating time (the grid of this page
 #   ends at 0.2 s; a later symbol raises an error), and `M.COALS` to a tuple with your coal names. Build `fig = M.Fig6(curves, points)`, let
-#   `M.history_temperatures` be a function of `(fig, name)` that returns a dictionary from (coal, furnace temperature) to your temperatures at
+#   `M.history_temperatures` be a function of `(fig, name)` that returns a dictionary from (coal, furnace temperature in whole kelvin) to your temperatures at
 #   `M.GRID.nodes`, shape (2, n), and call `M.fit_rates(M.Symbols(fig, coals=(name,)), "compete", 4, alpha1, alpha2)`.
 # - **Another scheme:** add a function like `loss_competing` to `LOSS` and pass starting values to `fit_rates` (`starts=`). Fit the total number of
 #   constants that you compare with.

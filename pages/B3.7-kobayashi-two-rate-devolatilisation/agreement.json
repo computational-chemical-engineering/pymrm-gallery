@@ -922,6 +922,12 @@
     ],
     "c11_fast_max": [
       "0.592"
+    ],
+    "r6_cond_fast_min": [
+      "0.618"
+    ],
+    "r6_cond_fast_max": [
+      "0.635"
     ]
   },
   "breaks": {

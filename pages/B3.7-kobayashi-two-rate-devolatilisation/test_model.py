@@ -54,3 +54,12 @@ def test_symbols_beyond_the_grid_or_of_an_unknown_coal(monkeypatch):
     monkeypatch.setattr(M, "GRID", M.TimeGrid(0.1, 1000))
     with pytest.raises(ValueError, match="GRID"):
         M.Symbols(fig)
+
+
+def test_symbols_for_three_coals(monkeypatch):
+    """With three coal names the default ``lower`` of two entries still works for the coal in third position."""
+    fig = M.Fig6(*(load_data(f"kobayashi1977-fig6-{n}.csv", page=PAGE) for n in ("curves", "points")))
+    monkeypatch.setattr(M, "history_temperatures", lambda fig, name: {k: M.GRID.nodes for k in fig.keys})
+    monkeypatch.setattr(M, "COALS", ("peat", "lignite", "bituminous"))
+    assert {k[0] for k in M.Symbols(fig, coals=("bituminous",)).keys} == {"bituminous"}
+    assert len(M.Symbols(fig, coals=M.COALS, lower=(0.0, 0.0)).keys) == len(M.Symbols(fig, coals=("lignite", "bituminous")).keys)
