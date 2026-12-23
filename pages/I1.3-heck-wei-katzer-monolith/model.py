@@ -640,6 +640,31 @@ class Channel:
         return brentq(lambda c: self.r_of(c, TG0) - beta * (CG - c), 1e-14, CG,
                       xtol=1e-18, rtol=8.9e-16)
 
+    def operating_points(self, CG, TG0, beta, n=4000):
+        """All wall mole fractions with ``r(C_w) = beta (C_G - C_w)``, in increasing order.
+
+        Parameters
+        ----------
+        CG : float
+            Bulk mole fraction.
+        TG0 : float
+            Inlet temperature, degC.
+        beta : float
+            Slope of the mass-transfer line, kmol/m^2 s per unit mole fraction.
+        n : int, optional
+            Points of the logarithmic scan from 1e-9 to ``CG`` that brackets the roots.
+
+        Returns
+        -------
+        list of float
+            One or three roots: the lit, the unstable and the cold solution.
+        """
+        def excess(c):
+            return self.r_of(c, TG0) - beta * (CG - c)
+        cs = np.geomspace(1e-9, CG, n)
+        i = np.where(np.diff(np.sign(excess(cs))) != 0)[0]
+        return [brentq(excess, cs[j], cs[j + 1], xtol=1e-18, rtol=8.9e-16) for j in i]
+
     def lightoff_quad(self, TG0, Sh, npts=120):
         """Light-off position of the constant-Nu 1-D model by quadrature in ``C_w``.
 
