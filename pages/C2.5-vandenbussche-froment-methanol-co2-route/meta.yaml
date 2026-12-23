@@ -86,7 +86,9 @@ agreement: >
 
 caveats: >
   The experiments are not printed, so the kinetics are not tested against data
-  here. Heats, heat capacities and the inert of Table 3 are not printed and are
-  read from other sources; the implied rate factor depends on them. Fig. 8's
-  W/F0 and temperature are fitted, and which temperature the authors used is
-  not known. The figure readings are about one pixel.
+  here. Heats and heat capacities are not printed and are read from the NIST
+  WebBook; the inert of Table 3 is not named and is read as argon, the internal
+  standard of the experiments (p. 2), with nitrogen computed beside it. The
+  implied rate factor depends on these inputs. Fig. 8's W/F0 and temperature are
+  fitted; the paper gives 250 C for the simulation (p. 9 and caption), which eq. 3
+  does not reproduce. The figure readings are about one pixel.

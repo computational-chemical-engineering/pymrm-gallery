@@ -1,0 +1,931 @@
+{
+  "page": "B1.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_insets": {
+      "kind": "bound",
+      "value": 0.4343728598884443,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "pixels; rms of the pore edges, worst of four insets, DIGITISED"
+    },
+    "c2_uni": {
+      "kind": "bound",
+      "value": 0.0023296176986510467,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "decades; Fig. 4, reads below a modulus of 100, DIGITISED"
+    },
+    "c2_ss": {
+      "kind": "bound",
+      "value": 0.0032647476174436476,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "as c2_uni"
+    },
+    "c2_uni_all": {
+      "kind": "value",
+      "value": 0.0037430799331527793,
+      "rtol": 0.05
+    },
+    "c2_ss_all": {
+      "kind": "value",
+      "value": 0.003158410336442967,
+      "rtol": 0.05
+    },
+    "c2_ss_sum": {
+      "kind": "value",
+      "value": 0.005551525476045342,
+      "rtol": 0.05
+    },
+    "c2_ss_min": {
+      "kind": "value",
+      "value": 0.0814648557994898,
+      "rtol": 0.05
+    },
+    "c8_kn10": {
+      "kind": "value",
+      "value": 0.9157967160895997,
+      "rtol": 0.002
+    },
+    "c8_kn32": {
+      "kind": "value",
+      "value": 0.9667320642706466,
+      "rtol": 0.002
+    },
+    "open_yield_gain": {
+      "kind": "value",
+      "value": 0.12745165203154274,
+      "rtol": 0.02
+    },
+    "open_content_gain": {
+      "kind": "value",
+      "value": 0.12345248130556397,
+      "rtol": 0.02
+    },
+    "open_equal_gain": {
+      "kind": "value",
+      "value": 0.12361014545909388,
+      "rtol": 0.02
+    },
+    "n1_content_d30": {
+      "kind": "value",
+      "value": 0.7367354312767135,
+      "rtol": 0.003
+    },
+    "n1_content_d300": {
+      "kind": "value",
+      "value": 0.8377986800772325,
+      "rtol": 0.003
+    },
+    "c3_uni": {
+      "kind": "bound",
+      "value": 0.003711374511699092,
+      "max": 0.012,
+      "basis": "chosen",
+      "note": "decades; Fig. 6, reads below a modulus of 300, DIGITISED"
+    },
+    "c3_ss": {
+      "kind": "bound",
+      "value": 0.005546044725976162,
+      "max": 0.012,
+      "basis": "chosen",
+      "note": "as c3_uni"
+    },
+    "c3_uni_all": {
+      "kind": "value",
+      "value": 0.004721510777051229,
+      "rtol": 0.05
+    },
+    "c4_fig5": {
+      "kind": "bound",
+      "value": 0.0039352333120166415,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "decades; 8 points of Fig. 5 up to a modulus of 100, DIGITISED"
+    },
+    "sum_fig5": {
+      "kind": "bound",
+      "value": 0.06590020862019588,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "decades; Fig. 5, uniform, modulus 100, crossing with the sum of the widths"
+    },
+    "c5_eta_316": {
+      "kind": "value",
+      "value": 0.11734322402207921,
+      "rtol": 0.01
+    },
+    "c5_eps_316": {
+      "kind": "value",
+      "value": 0.893220797907597,
+      "rtol": 0.005
+    },
+    "c5_eta_read_over_model": {
+      "kind": "value",
+      "value": 0.6226605806079791,
+      "rtol": 0.01
+    },
+    "c5_loss_316": {
+      "kind": "value",
+      "value": 0.027695300469323114,
+      "rtol": 0.03
+    },
+    "c5_eps_read": {
+      "kind": "value",
+      "value": 0.8359480808840097,
+      "rtol": 0.002
+    },
+    "c6_gain_mol": {
+      "kind": "bound",
+      "value": 1.0523243325921,
+      "min": 1.045,
+      "max": 1.055,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c6_gain_kn": {
+      "kind": "bound",
+      "value": 1.4101036620604837,
+      "min": 1.35,
+      "max": 1.45,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "text_yield31_mol": {
+      "kind": "value",
+      "value": 1.0419898722133265,
+      "rtol": 0.002
+    },
+    "text_yield31_kn": {
+      "kind": "value",
+      "value": 1.4055421082941897,
+      "rtol": 0.005
+    },
+    "text_eta31_kn": {
+      "kind": "value",
+      "value": 2.108649346002659,
+      "rtol": 0.01
+    },
+    "text_eta15_mol": {
+      "kind": "value",
+      "value": 1.2007951413233935,
+      "rtol": 0.005
+    },
+    "c7_over_ss": {
+      "kind": "bound",
+      "value": 1.1274516520315427,
+      "min": 1.1,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c7_over_uni": {
+      "kind": "bound",
+      "value": 1.1555041333687868,
+      "min": 1.1,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "gap_mol": {
+      "kind": "value",
+      "value": 1.1274516520315427,
+      "rtol": 0.002
+    },
+    "gap_mix": {
+      "kind": "value",
+      "value": 1.0706788913165826,
+      "rtol": 0.002
+    },
+    "gap_kn": {
+      "kind": "value",
+      "value": 1.0142226863981134,
+      "rtol": 0.001
+    },
+    "gap10_mol": {
+      "kind": "value",
+      "value": 1.0322200940261734,
+      "rtol": 0.001
+    },
+    "gap10_mix": {
+      "kind": "value",
+      "value": 1.037543769377129,
+      "rtol": 0.001
+    },
+    "gap10_kn": {
+      "kind": "value",
+      "value": 1.056,
+      "rtol": 0.002
+    },
+    "c10_order_at_10": {
+      "kind": "bound",
+      "value": 0.02384464985208057,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "Knudsen minus molecular yield gap at a modulus of 10"
+    },
+    "eta_ratio_mol": {
+      "kind": "value",
+      "value": 0.9964529115560983,
+      "rtol": 0.02
+    },
+    "eta_ratio_mix": {
+      "kind": "value",
+      "value": 0.9832177144751204,
+      "rtol": 0.02
+    },
+    "eta_ratio_kn": {
+      "kind": "value",
+      "value": 1.0094197257600286,
+      "rtol": 0.02
+    },
+    "eps_best_mol": {
+      "kind": "bound",
+      "value": 0.6573433450860959,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "above the limit of Johannessen et al. (2007) for many channels"
+    },
+    "eps_best_mix": {
+      "kind": "bound",
+      "value": 0.7653210469200069,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "as eps_best_mol"
+    },
+    "eps_best_kn": {
+      "kind": "bound",
+      "value": 0.8057077870882429,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "as eps_best_mol"
+    },
+    "starts_mol": {
+      "kind": "bound",
+      "value": 1.0,
+      "min": 0.51,
+      "basis": "chosen",
+      "note": "share of the wide random starts within 0.1 % of the best"
+    },
+    "starts_kn": {
+      "kind": "bound",
+      "value": 0.42857142857142855,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "as starts_mol"
+    },
+    "c12_gap_least": {
+      "kind": "bound",
+      "value": 1.0322200940261734,
+      "min": 1.02,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c12_gap_most": {
+      "kind": "bound",
+      "value": 1.184145144601715,
+      "min": 1.02,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c12_rise": {
+      "kind": "bound",
+      "value": 0.01901871985340131,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest step of the yield gap over four moduli"
+    },
+    "c12_eta_off": {
+      "kind": "bound",
+      "value": 0.06303903186882887,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n1_mol": {
+      "kind": "bound",
+      "value": 0.7930998193919585,
+      "min": 0.78,
+      "max": 0.82,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n1_mix": {
+      "kind": "bound",
+      "value": 0.8161054986239316,
+      "min": 0.8,
+      "max": 0.84,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n1_kn": {
+      "kind": "bound",
+      "value": 0.8373829077040307,
+      "min": 0.82,
+      "max": 0.86,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n1_mol_more": {
+      "kind": "value",
+      "value": 1.2361359292248155,
+      "rtol": 0.005
+    },
+    "n1_mix_more": {
+      "kind": "value",
+      "value": 1.2146528927713058,
+      "rtol": 0.005
+    },
+    "n1_kn_more": {
+      "kind": "value",
+      "value": 1.1885480551296304,
+      "rtol": 0.005
+    },
+    "n1_loss_at_080": {
+      "kind": "value",
+      "value": 0.009294634524927847,
+      "rtol": 0.1
+    },
+    "n1_eta_at_080": {
+      "kind": "value",
+      "value": 1.23838170684384,
+      "rtol": 0.002
+    },
+    "n1_mol_phi10": {
+      "kind": "value",
+      "value": 0.9289,
+      "rtol": 0.003
+    },
+    "n1_mol_phi32": {
+      "kind": "value",
+      "value": 0.8764967273892491,
+      "rtol": 0.003
+    },
+    "full_content": {
+      "kind": "value",
+      "value": 0.8443557580412707,
+      "rtol": 0.003
+    },
+    "full_gap": {
+      "kind": "value",
+      "value": 1.0709369942204476,
+      "rtol": 0.001
+    },
+    "full_eta": {
+      "kind": "value",
+      "value": 0.9429806565194442,
+      "rtol": 0.01
+    },
+    "ss_less_catalyst": {
+      "kind": "value",
+      "value": 0.10988669601948786,
+      "rtol": 0.08
+    },
+    "range_mol_less": {
+      "kind": "value",
+      "value": 1.0729,
+      "rtol": 0.005
+    },
+    "range_mol_more": {
+      "kind": "value",
+      "value": 0.932,
+      "rtol": 0.005
+    },
+    "range_mix_less": {
+      "kind": "value",
+      "value": 1.0641,
+      "rtol": 0.005
+    },
+    "range_mix_more": {
+      "kind": "value",
+      "value": 0.9384,
+      "rtol": 0.005
+    },
+    "range_kn_less": {
+      "kind": "value",
+      "value": 1.0562,
+      "rtol": 0.005
+    },
+    "range_kn_more": {
+      "kind": "value",
+      "value": 0.9456,
+      "rtol": 0.005
+    },
+    "n2_yield_min": {
+      "kind": "bound",
+      "value": 1.0897919528201359,
+      "min": 1.08,
+      "max": 1.14,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n2_yield_max": {
+      "kind": "bound",
+      "value": 1.1274516520315427,
+      "min": 1.08,
+      "max": 1.14,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n2_eta_7": {
+      "kind": "bound",
+      "value": 1.0483053564856757,
+      "min": 1.03,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n2_eta_15": {
+      "kind": "bound",
+      "value": 0.9964529115560983,
+      "min": 0.92,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "between the bounds of 7 and 31 pores, so the ratio falls"
+    },
+    "n2_eta_31": {
+      "kind": "bound",
+      "value": 0.898033278631415,
+      "max": 0.92,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n3_mol": {
+      "kind": "bound",
+      "value": 1.1236101454590939,
+      "min": 1.113,
+      "max": 1.133,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n3_mix": {
+      "kind": "bound",
+      "value": 1.0697573691121574,
+      "min": 1.061,
+      "max": 1.081,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n3_kn": {
+      "kind": "bound",
+      "value": 1.0138023210922151,
+      "min": 1.004,
+      "max": 1.024,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n4_mol": {
+      "kind": "bound",
+      "value": 1.071787536542547,
+      "min": 1.05,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n4_mix": {
+      "kind": "bound",
+      "value": 0.8527410057780885,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "n4_kn": {
+      "kind": "bound",
+      "value": 0.7042148401658141,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c14_solid": {
+      "kind": "bound",
+      "value": 6.513236207927875e-06,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c14_fast": {
+      "kind": "bound",
+      "value": 3.71272170243131e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "c15_order_mol": {
+      "kind": "bound",
+      "value": 1.8193058373455149,
+      "min": 1.6,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "self-convergence from three grids"
+    },
+    "c15_order_kn": {
+      "kind": "bound",
+      "value": 1.874689854746553,
+      "min": 1.6,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "as c15_order_mol"
+    },
+    "c15_order_least": {
+      "kind": "bound",
+      "value": 1.7018506633645683,
+      "min": 1.6,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "the same window for all nine networks, lowest"
+    },
+    "c15_order_most": {
+      "kind": "bound",
+      "value": 1.87782014528578,
+      "min": 1.6,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "the same, highest"
+    },
+    "c15_gap_mol": {
+      "kind": "bound",
+      "value": 0.00014061596286696343,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "against the finite elements"
+    },
+    "c15_gap_kn": {
+      "kind": "bound",
+      "value": 2.3666808863898048e-05,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "against the finite elements"
+    },
+    "c15_noise": {
+      "kind": "bound",
+      "value": 2.2590560132086864e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "round-off companion: flux gap over the finest grid difference"
+    },
+    "c16_mol": {
+      "kind": "bound",
+      "value": 2.0876868360668674e-06,
+      "max": 1e-05,
+      "basis": "tolerance"
+    },
+    "c16_kn": {
+      "kind": "bound",
+      "value": 5.212986354677767e-07,
+      "max": 1e-05,
+      "basis": "tolerance"
+    },
+    "c17_flux": {
+      "kind": "bound",
+      "value": 1.0227374502846942e-12,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "flux through the sides equals the reaction"
+    },
+    "c8_none_above": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.0018758704100593796,
+      "min_margin": 0.001,
+      "note": "drawn 7 x 7 optima of Fig. 1 below 1.001 of the best found here, of 9, DIGITISED"
+    },
+    "c8_near": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.005456430059816766,
+      "min_margin": 0.001,
+      "note": "drawn optima above 0.985, of 9"
+    },
+    "n3_identity": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "yield ratio = effectiveness factor ratio at equal content, by definition of the two; no row can move it"
+    }
+  },
+  "quoted": {
+    "open_yield_gain": [
+      "13 %"
+    ],
+    "open_equal_gain": [
+      "12 %"
+    ],
+    "n1_loss_at_080": [
+      "1 %"
+    ]
+  },
+  "breaks": {
+    "c2_uni": [
+      "competing reading: full side in Eqs. 3 and 4",
+      "competing reading: half side in Eq. 4 only (Fig. 4), in both (Fig. 6)"
+    ],
+    "c2_ss": [
+      "competing reading: full side in Eqs. 3 and 4",
+      "competing reading: half side in Eq. 4 only (Fig. 4), in both (Fig. 6)",
+      "competing reading: a crossing conducts as the narrower pore"
+    ],
+    "c2_uni_all": [
+      "competing reading: full side in Eqs. 3 and 4"
+    ],
+    "c2_ss_all": [
+      "competing reading: full side in Eqs. 3 and 4"
+    ],
+    "c3_uni": [
+      "competing reading: full side in Eqs. 3 and 4",
+      "competing reading: half side in Eq. 4 only (Fig. 4), in both (Fig. 6)"
+    ],
+    "c3_ss": [
+      "competing reading: full side in Eqs. 3 and 4",
+      "competing reading: half side in Eq. 4 only (Fig. 4), in both (Fig. 6)"
+    ],
+    "c3_uni_all": [
+      "competing reading: full side in Eqs. 3 and 4"
+    ],
+    "c7_over_ss": [
+      "competing reading: full side in Eqs. 3 and 4"
+    ],
+    "gap_mol": [
+      "competing reading: full side in Eqs. 3 and 4",
+      "the laws exchanged"
+    ],
+    "n1_eta_at_080": [
+      "competing reading: full side in Eqs. 3 and 4"
+    ],
+    "c1_insets": [
+      "competing reading: similarity ratio 2"
+    ],
+    "c4_fig5": [
+      "competing reading: Fig. 5 with 7 x 7 pores",
+      "competing reading: Fig. 5 with 31 x 31 pores"
+    ],
+    "c2_ss_sum": [
+      "sensitivity: the crossing rules 'narrower pore' and 'sum' exchanged"
+    ],
+    "c2_ss_min": [
+      "sensitivity: the crossing rules 'narrower pore' and 'sum' exchanged"
+    ],
+    "n1_content_d30": [
+      "sensitivity: D0/De = 100 in place of 30 and 300"
+    ],
+    "n1_content_d300": [
+      "sensitivity: D0/De = 100 in place of 30 and 300"
+    ],
+    "sum_fig5": [
+      "crossing with the wider pore in place of the sum (Fig. 5)"
+    ],
+    "c5_eta_316": [
+      "Fig. 5 at a modulus of 100 instead of 316"
+    ],
+    "c5_eps_316": [
+      "Fig. 5 at a modulus of 100 instead of 316"
+    ],
+    "c5_eta_read_over_model": [
+      "Fig. 5 at a modulus of 100 instead of 316"
+    ],
+    "c5_eps_read": [
+      "Fig. 5 at a modulus of 100 instead of 316"
+    ],
+    "c5_loss_316": [
+      "Fig. 5 at a modulus of 100 instead of 316"
+    ],
+    "gap10_mol": [
+      "the laws exchanged"
+    ],
+    "n4_mol": [
+      "the laws exchanged",
+      "uniform 15 x 15 in place of 31 x 31"
+    ],
+    "gap_mix": [
+      "the laws exchanged"
+    ],
+    "gap10_mix": [
+      "the laws exchanged"
+    ],
+    "n4_mix": [
+      "the laws exchanged"
+    ],
+    "gap_kn": [
+      "the laws exchanged"
+    ],
+    "gap10_kn": [
+      "the laws exchanged"
+    ],
+    "n4_kn": [
+      "the laws exchanged"
+    ],
+    "c6_gain_mol": [
+      "the laws exchanged"
+    ],
+    "c6_gain_kn": [
+      "the laws exchanged"
+    ],
+    "text_yield31_mol": [
+      "the laws exchanged"
+    ],
+    "text_yield31_kn": [
+      "the laws exchanged"
+    ],
+    "text_eta31_kn": [
+      "the laws exchanged"
+    ],
+    "text_eta15_mol": [
+      "the laws exchanged"
+    ],
+    "starts_mol": [
+      "the laws exchanged"
+    ],
+    "starts_kn": [
+      "the laws exchanged"
+    ],
+    "c7_over_uni": [
+      "the laws exchanged"
+    ],
+    "open_yield_gain": [
+      "the laws exchanged"
+    ],
+    "open_equal_gain": [
+      "the laws exchanged"
+    ],
+    "c10_order_at_10": [
+      "yield gaps compared at a modulus of 100 instead of 10"
+    ],
+    "c8_none_above": [
+      "best uniform network in place of the best found (Fig. 1)"
+    ],
+    "c8_near": [
+      "Fig. 1 networks run at another modulus than their own"
+    ],
+    "c8_kn10": [
+      "Fig. 1 networks run at another modulus than their own"
+    ],
+    "c8_kn32": [
+      "Fig. 1 networks run at another modulus than their own"
+    ],
+    "eta_ratio_mol": [
+      "uniform in place of the self-similar network"
+    ],
+    "eta_ratio_mix": [
+      "uniform in place of the self-similar network"
+    ],
+    "eta_ratio_kn": [
+      "uniform in place of the self-similar network"
+    ],
+    "n2_yield_max": [
+      "uniform in place of the self-similar network",
+      "Knudsen in place of molecular diffusion, number of pores"
+    ],
+    "n2_eta_7": [
+      "uniform in place of the self-similar network"
+    ],
+    "n2_eta_15": [
+      "uniform in place of the self-similar network"
+    ],
+    "n2_eta_31": [
+      "Knudsen in place of molecular diffusion, number of pores"
+    ],
+    "c12_eta_off": [
+      "uniform in place of the self-similar network"
+    ],
+    "c12_gap_least": [
+      "Knudsen in place of molecular diffusion, series over the modulus"
+    ],
+    "c12_rise": [
+      "Knudsen in place of molecular diffusion, series over the modulus"
+    ],
+    "n2_yield_min": [
+      "Knudsen in place of molecular diffusion, number of pores"
+    ],
+    "c12_gap_most": [
+      "last modulus of the series 316 instead of 178"
+    ],
+    "eps_best_mol": [
+      "modulus 3 instead of 100, 7 x 7 pores"
+    ],
+    "eps_best_mix": [
+      "modulus 3 instead of 100, 7 x 7 pores"
+    ],
+    "eps_best_kn": [
+      "modulus 3 instead of 100, 7 x 7 pores"
+    ],
+    "n1_mol": [
+      "yield loss 0.1 % instead of 1 %",
+      "modulus 10 instead of 100"
+    ],
+    "n1_mix": [
+      "yield loss 0.1 % instead of 1 %"
+    ],
+    "n1_kn": [
+      "yield loss 0.1 % instead of 1 %"
+    ],
+    "n1_mol_more": [
+      "yield loss 0.1 % instead of 1 %"
+    ],
+    "n1_mix_more": [
+      "yield loss 0.1 % instead of 1 %"
+    ],
+    "n1_kn_more": [
+      "yield loss 0.1 % instead of 1 %"
+    ],
+    "range_mol_less": [
+      "yield loss 1 % instead of 0.1 %"
+    ],
+    "range_mol_more": [
+      "yield loss 1 % instead of 0.1 %"
+    ],
+    "range_mix_less": [
+      "yield loss 1 % instead of 0.1 %"
+    ],
+    "range_mix_more": [
+      "yield loss 1 % instead of 0.1 %"
+    ],
+    "range_kn_less": [
+      "yield loss 1 % instead of 0.1 %"
+    ],
+    "range_kn_more": [
+      "yield loss 1 % instead of 0.1 %"
+    ],
+    "full_content": [
+      "modulus 10 instead of 100"
+    ],
+    "full_gap": [
+      "modulus 10 instead of 100"
+    ],
+    "full_eta": [
+      "modulus 10 instead of 100"
+    ],
+    "ss_less_catalyst": [
+      "modulus 10 instead of 100"
+    ],
+    "open_content_gain": [
+      "modulus 10 instead of 100"
+    ],
+    "n1_mol_phi10": [
+      "modulus 100 instead of 10 and 31.6"
+    ],
+    "n1_mol_phi32": [
+      "modulus 100 instead of 10 and 31.6"
+    ],
+    "n1_loss_at_080": [
+      "both resistances in place of molecular, 20 % less catalyst"
+    ],
+    "n3_mol": [
+      "each network at its own catalyst content, effectiveness factors"
+    ],
+    "n3_mix": [
+      "each network at its own catalyst content, effectiveness factors"
+    ],
+    "n3_kn": [
+      "each network at its own catalyst content, effectiveness factors"
+    ],
+    "c15_order_mol": [
+      "arithmetic face diffusivity"
+    ],
+    "c15_gap_mol": [
+      "arithmetic face diffusivity"
+    ],
+    "c15_order_kn": [
+      "arithmetic face diffusivity"
+    ],
+    "c15_gap_kn": [
+      "arithmetic face diffusivity"
+    ],
+    "c15_order_least": [
+      "arithmetic face diffusivity"
+    ],
+    "c15_order_most": [
+      "arithmetic face diffusivity"
+    ],
+    "c17_flux": [
+      "pores counted as catalyst in Eq. 2"
+    ],
+    "c15_noise": [
+      "pores counted as catalyst in Eq. 2"
+    ],
+    "c14_solid": [
+      "solid square with a porosity of 0.01"
+    ],
+    "c14_fast": [
+      "D0/De = 100 in place of infinitely fast pores"
+    ],
+    "c16_mol": [
+      "gradient without the adjoint term"
+    ],
+    "c16_kn": [
+      "gradient without the adjoint term"
+    ]
+  },
+  "rows": {
+    "defined": 31,
+    "recorded": 31
+  }
+}

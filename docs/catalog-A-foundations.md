@@ -147,7 +147,7 @@ exercise. It is the perfect "why this library exists" demonstration.
 | B1.10 | Feng–Stewart pore network | *IEC Fundam.* 12 (1973) | Multicomponent pore transport | S9 | T2 | P3 |
 | B1.11 | Multicomponent pellet with MS/DGM | Ethanol dehydrogenation, SMR pellets | Coupled selectivity in pellets | S9+S3 | T1 | P2 |
 | B1.12 | Contour-averaged non-spherical pellet | Peters (this suite's `particle_model` project) | η for arbitrary pellet shape via 1D reduction | S13 | T3 | *deferred* |
-| B1.13 | Bimodal / macro–micro pellet | — | Two-scale intraparticle resistance | S8 | T2 | P2 |
+| B1.13 | Gheorghiu–Coppens optimal pore networks | *AIChE J* 50 (2004) | Large pores in a nanoporous pellet, yield against catalyst content | S6 | T2 | P2 |
 | B1.14 | Fischer-Tropsch Co pellet with local chain growth | Vervloet et al., *Catalysis Science & Technology* 2 (2012) | Effectiveness and C5+ selectivity versus particle size | S3 | T1 | P1 |
 | B1.15 | H12-NEC dehydrogenation on egg-shell Pt pellets | Peters et al., *Energy & Environmental Science* 8 (2015) | LOHC H2 productivity versus temperature and shell thickness | S3 | T3 | P1 |
 | B1.16 | OCM microkinetic pellet with intraparticle radicals | Kechagiopoulos et al., *Industrial & Engineering Chemistry Research* 53 (2014) | C2 selectivity versus pellet size and pore radical quenching | S3+S8+S10 | T2 | P2 |
@@ -230,8 +230,8 @@ problem would fill that gap in the meantime.
 | C2.10 | o-Xylene → phthalic anhydride | Froment (1967); Calderbank | The classic hot-spot/runaway case | T0 | **P1** |
 | C2.11 | Ethylene oxidation to EO | Borman & Westerterp, *IECR* 34 (1995) | Selectivity + hot spot (TU/e lineage) | T1 | P1 |
 | C2.12 | SCR of NOx | Nova & Tronconi | Standard/fast SCR, NH3 inhibition | T1 | P2 |
-| C2.13 | Three-way catalyst / CO oxidation | Voltz et al. (1973) | Self-inhibited CO oxidation; used in every converter model | T0 | P1 |
-| C2.14 | Methanol-to-olefins / hydrocarbon pool | Gayubo, Bos et al. | Deactivating, autocatalytic | T2 | P2 |
+| C2.13 | CO and propylene oxidation on platinum | Voltz et al. (1973) | Self-inhibited CO oxidation; used with recalibrated rate constants in `I1.2` | T0 | P1 |
+| C2.14 | Methanol to olefins over SAPO-34, coking catalyst | Bos, Tromp & Akse, *IECR* 34 (1995) | What a second solids stage does for ethene once the coke balance closes | T1 | P2 |
 | C2.15 | Oxidative coupling of methane | Stansch, Mleczko & Baerns (1997) | What limits the C2 yield, and which printed rates to use | T2 | P2 |
 | C2.16 | Propylene ammoxidation | — | Mars–van Krevelen industrial case | T2 | P3 |
 | C2.17 | Methanation / Sabatier | Koschany et al., *Applied Catalysis B: Environmental* 181 (2016) | Power-to-gas relevance | T2 | P1 |

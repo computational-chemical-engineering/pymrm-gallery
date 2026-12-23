@@ -1,0 +1,646 @@
+{
+  "page": "J3.32",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_eps": {
+      "kind": "value",
+      "value": 0.12117090793538103,
+      "rtol": 1e-06
+    },
+    "c1_printed": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 printed constants (3.03 nm, 25 nm, 0.121) reproduced"
+    },
+    "c2_roots": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 printed roots reproduced"
+    },
+    "c3_order_min": {
+      "kind": "bound",
+      "value": 1.998145974757141,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "against Eq. 19, phi_1 = -0.01"
+    },
+    "c3_order_max": {
+      "kind": "bound",
+      "value": 2.0061279913761774,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "against Eq. 19, phi_1 = -0.01"
+    },
+    "c3_error": {
+      "kind": "bound",
+      "value": 1.8788262378111042e-05,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "largest relative charge error, 160 cells"
+    },
+    "c4_gap": {
+      "kind": "bound",
+      "value": 0.0003241010578299841,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "q, w, i at t 0.1, 1, 10 against the spectral route, 80 cells"
+    },
+    "c5_order_min": {
+      "kind": "bound",
+      "value": 1.9677210990067129,
+      "min": 1.8,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "three grids, q, w, i at t 0.1, 1, 10"
+    },
+    "c5_order_max": {
+      "kind": "bound",
+      "value": 2.0936891676645453,
+      "min": 1.8,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "three grids, q, w, i at t 0.1, 1, 10"
+    },
+    "c5_limit": {
+      "kind": "bound",
+      "value": 2.0077196170031897e-06,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "extrapolated value against the spectral route"
+    },
+    "c5_roundoff": {
+      "kind": "bound",
+      "value": 3.2105429426110277e-12,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "change of q, w, i with Newton tol 1e-11"
+    },
+    "c5_point_order": {
+      "kind": "bound",
+      "value": 1.9998401812884512,
+      "min": 1.8,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "mean c, c(1) at t 0.5 and phi(0) at t 1, against the check values"
+    },
+    "c6_c_rms": {
+      "kind": "bound",
+      "value": 0.0001964555008841059,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 4b, 22 curves, one time each"
+    },
+    "c6_phi_rms": {
+      "kind": "bound",
+      "value": 0.003381696559266201,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 4a at the times of Fig. 4b"
+    },
+    "c6_t_first": {
+      "kind": "value",
+      "value": 0.0011017634622666082,
+      "rtol": 0.01
+    },
+    "c6_t_last": {
+      "kind": "value",
+      "value": 0.5257401756529687,
+      "rtol": 0.005
+    },
+    "c7_rate_rms": {
+      "kind": "bound",
+      "value": 0.004569446187001634,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 5b, salt transport rate, t > 0.02"
+    },
+    "c8_early": {
+      "kind": "value",
+      "value": 0.03261869313581767,
+      "rtol": 0.05
+    },
+    "c8_middle": {
+      "kind": "value",
+      "value": 0.012854208904897326,
+      "rtol": 0.1
+    },
+    "c8_late": {
+      "kind": "bound",
+      "value": 0.0022046148003436183,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 5b, current, t from 1.7 to 10"
+    },
+    "c9_sides": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.0018177024351775262,
+      "min_margin": 0.001,
+      "note": "of 5 times: Eq. 19 low and Eq. 21 high"
+    },
+    "c9_no_storage": {
+      "kind": "bound",
+      "value": 5.262457136723242e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "full model without salt storage against Eq. 21"
+    },
+    "a_rule": {
+      "kind": "bound",
+      "value": 0.10410224441376124,
+      "max": 0.11,
+      "basis": "chosen",
+      "note": "largest error of Eq. 21, 11 cases at group 0.05, 0.15 and 1/3"
+    },
+    "a_rule_max": {
+      "kind": "value",
+      "value": 0.10410224441376124,
+      "rtol": 0.01
+    },
+    "a_rule_all": {
+      "kind": "bound",
+      "value": 0.1200157434579996,
+      "max": 0.121,
+      "basis": "chosen",
+      "note": "largest error of Eq. 21 over all cases; bound set after the runs"
+    },
+    "b_rule_all": {
+      "kind": "bound",
+      "value": 0.11635638667818343,
+      "max": 0.121,
+      "basis": "chosen",
+      "note": "the same with wall conduction; bound set after the runs"
+    },
+    "a_porosity_03": {
+      "kind": "value",
+      "value": 0.09087960129418779,
+      "rtol": 0.01
+    },
+    "a_porosity_09": {
+      "kind": "value",
+      "value": 0.11036574744685775,
+      "rtol": 0.01
+    },
+    "fig3c_wall_1": {
+      "kind": "bound",
+      "value": 0.32876882446284605,
+      "min": 0.31,
+      "max": 0.35000000000000003,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "fig3c_wall_10": {
+      "kind": "bound",
+      "value": 0.9251719267090758,
+      "min": 0.91,
+      "max": 0.9500000000000001,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "fig3c_nowall_1": {
+      "kind": "bound",
+      "value": 0.22717481141990295,
+      "min": 0.21000000000000002,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "fig3c_nowall_10": {
+      "kind": "bound",
+      "value": 0.5587252757396053,
+      "min": 0.54,
+      "max": 0.5800000000000001,
+      "basis": "chosen",
+      "note": "Fig. 3c of Shocron and Suss, read by eye, about 0.02"
+    },
+    "rule_mv100": {
+      "kind": "value",
+      "value": 121.33871605709747,
+      "rtol": 1e-06
+    },
+    "rule_wall_molar100": {
+      "kind": "value",
+      "value": 11.246444651771403,
+      "rtol": 1e-06
+    },
+    "a_rule_paper": {
+      "kind": "value",
+      "value": 0.08293602795874125,
+      "rtol": 0.01
+    },
+    "ion_ratio_paper": {
+      "kind": "value",
+      "value": 4.534278692128198,
+      "rtol": 1e-06
+    },
+    "ion_ratio_small": {
+      "kind": "value",
+      "value": 277.4784897809537,
+      "rtol": 1e-06
+    },
+    "a_rule_least": {
+      "kind": "value",
+      "value": 0.034968214154535306,
+      "rtol": 0.01
+    },
+    "a_grows": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.00639241032736803,
+      "min_margin": 0.0005,
+      "note": "of 44 steps to a larger group: larger error"
+    },
+    "b_rule_wall": {
+      "kind": "bound",
+      "value": 0.07388274088714514,
+      "max": 0.11,
+      "basis": "chosen",
+      "note": "the same with wall conduction, largest size of either sign"
+    },
+    "b_rule_wall_max": {
+      "kind": "value",
+      "value": 0.07388274088714514,
+      "rtol": 0.01
+    },
+    "b_rule_wall_low": {
+      "kind": "value",
+      "value": -0.02040459764117975,
+      "rtol": 0.02
+    },
+    "b_safer": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.006732129152055347,
+      "min_margin": 0.002,
+      "note": "of 11 cases at 1/3: smaller error with wall conduction"
+    },
+    "c_v10": {
+      "kind": "bound",
+      "value": 3.3070747656070365,
+      "min": 3.3,
+      "max": 3.32,
+      "basis": "chosen",
+      "note": "|phi_1| for 10 % error, eps 0.121, Bi 2"
+    },
+    "c_v10_wall": {
+      "kind": "bound",
+      "value": 4.412313278806757,
+      "min": 4.408,
+      "max": 4.428,
+      "basis": "chosen",
+      "note": "the same with wall conduction"
+    },
+    "c_chi10": {
+      "kind": "value",
+      "value": 0.41343319674988993,
+      "rtol": 0.006
+    },
+    "c_chi10_wall": {
+      "kind": "value",
+      "value": 0.8700954789231763,
+      "rtol": 0.006
+    },
+    "rule_mv": {
+      "kind": "value",
+      "value": 77.67846996815184,
+      "rtol": 1e-06
+    },
+    "rule_v": {
+      "kind": "value",
+      "value": 0.07767846996815185,
+      "rtol": 1e-06
+    },
+    "d_fixed": {
+      "kind": "bound",
+      "value": -0.508088079162518,
+      "min": -0.513,
+      "max": -0.503,
+      "basis": "chosen",
+      "note": "charge error at t = 1"
+    },
+    "d_growing": {
+      "kind": "bound",
+      "value": 1.0465056336452419,
+      "min": 1.042,
+      "max": 1.052,
+      "basis": "chosen",
+      "note": "charge error at t = 1"
+    },
+    "d_fixed_wall": {
+      "kind": "bound",
+      "value": -0.6000287894399984,
+      "min": -0.605,
+      "max": -0.595,
+      "basis": "chosen",
+      "note": "charge error at t = 1"
+    },
+    "d_growing_wall": {
+      "kind": "bound",
+      "value": 0.6640038613282175,
+      "min": 0.659,
+      "max": 0.669,
+      "basis": "chosen",
+      "note": "charge error at t = 1"
+    },
+    "m_wall_ratio": {
+      "kind": "value",
+      "value": 18.2844015043325,
+      "rtol": 0.01
+    },
+    "m_cmin": {
+      "kind": "value",
+      "value": 0.04385826650115199,
+      "rtol": 0.005
+    },
+    "m_debye": {
+      "kind": "value",
+      "value": 0.5777761880122465,
+      "rtol": 0.005
+    },
+    "m_coion": {
+      "kind": "value",
+      "value": -0.00526508550533597,
+      "rtol": 0.05
+    },
+    "m_cmin_wall": {
+      "kind": "value",
+      "value": 0.16289174600840928,
+      "rtol": 0.005
+    },
+    "fixed_10pct_mv": {
+      "kind": "value",
+      "value": 41.28536373504598,
+      "rtol": 1e-06
+    },
+    "fixed_low_at_rule": {
+      "kind": "value",
+      "value": 0.2991384449568081,
+      "rtol": 1e-06
+    },
+    "e_scaling": {
+      "kind": "bound",
+      "value": 0.00265392316232016,
+      "max": 0.005,
+      "basis": "theory",
+      "note": "limit for eps 0.00121 against 1.21e-5: exact for thin layers"
+    },
+    "v_end": {
+      "kind": "bound",
+      "value": 2.779998453661392e-13,
+      "max": 1e-06,
+      "basis": "theory",
+      "note": "charge and salt after 2000 diffusion times against A12, A13"
+    },
+    "v_jacobian": {
+      "kind": "bound",
+      "value": 1.7167930979094174e-09,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "check_jacobian, wall model with Stern layer"
+    },
+    "c18_charge": {
+      "kind": "bound",
+      "value": 2.6632029914708255e-12,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "conservative form"
+    },
+    "c18_salt": {
+      "kind": "bound",
+      "value": 2.2671642341265397e-11,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "conservative form"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_eps": [
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
+    ],
+    "c1_printed": [
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
+    ],
+    "rule_mv100": [
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm",
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "rule_wall_molar100": [
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm",
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "c2_roots": [
+      "Bi = 1 instead of 2 in the roots"
+    ],
+    "c3_order_min": [
+      "phi_1 = -1 compared with the low-voltage form"
+    ],
+    "c3_order_max": [
+      "phi_1 = -1 compared with the low-voltage form"
+    ],
+    "c3_error": [
+      "phi_1 = -1 compared with the low-voltage form"
+    ],
+    "c4_gap": [
+      "implicit Euler instead of SDIRK2"
+    ],
+    "c5_order_min": [
+      "implicit Euler instead of SDIRK2"
+    ],
+    "c5_order_max": [
+      "implicit Euler instead of SDIRK2"
+    ],
+    "c5_point_order": [
+      "implicit Euler instead of SDIRK2"
+    ],
+    "c5_limit": [
+      "diffusion layer 5 % thicker"
+    ],
+    "c5_roundoff": [
+      "Newton stopped on a step of 0.1 without the residual test"
+    ],
+    "c6_c_rms": [
+      "eps = 0.115 instead of 0.121 in the full model",
+      "Stern layer of 0.01 Debye lengths",
+      "salt storage of the double layers halved"
+    ],
+    "c6_phi_rms": [
+      "eps = 0.115 instead of 0.121 in the full model",
+      "Stern layer of 0.01 Debye lengths",
+      "salt storage of the double layers halved"
+    ],
+    "c6_t_first": [
+      "eps = 0.115 instead of 0.121 in the full model",
+      "salt storage of the double layers halved"
+    ],
+    "c6_t_last": [
+      "eps = 0.115 instead of 0.121 in the full model",
+      "Stern layer of 0.01 Debye lengths",
+      "salt storage of the double layers halved"
+    ],
+    "c7_rate_rms": [
+      "eps = 0.115 instead of 0.121 in the full model",
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "d_fixed": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "d_growing": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "m_cmin": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "m_wall_ratio": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "m_coion": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "m_debye": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "c9_sides": [
+      "no salt storage in the full model"
+    ],
+    "c8_early": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "c8_middle": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "c8_late": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "d_fixed_wall": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "d_growing_wall": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "m_cmin_wall": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "c_v10": [
+      "salt storage of the double layers halved"
+    ],
+    "c_chi10": [
+      "salt storage of the double layers halved"
+    ],
+    "c_v10_wall": [
+      "salt storage of the double layers halved"
+    ],
+    "c_chi10_wall": [
+      "salt storage of the double layers halved"
+    ],
+    "fig3c_nowall_1": [
+      "salt storage of the double layers halved"
+    ],
+    "fig3c_nowall_10": [
+      "salt storage of the double layers halved"
+    ],
+    "c9_no_storage": [
+      "1 % of the salt storage left in the comparison with Eq. 21"
+    ],
+    "ion_ratio_paper": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "ion_ratio_small": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "a_rule": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "a_rule_max": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "a_rule_paper": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "a_rule_least": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "a_rule_all": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "b_rule_all": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "b_rule_wall": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "b_rule_wall_max": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "b_rule_wall_low": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "b_safer": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "fig3c_wall_1": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "fig3c_wall_10": [
+      "sign of the charge reversed in the wall terms"
+    ],
+    "a_grows": [
+      "order of the last two groups reversed"
+    ],
+    "e_scaling": [
+      "sensitivity: thin-layer scaling tested from eps 0.0121 instead of 0.00121"
+    ],
+    "a_porosity_03": [
+      "porosity of the two porosity cases left at 0.5"
+    ],
+    "a_porosity_09": [
+      "porosity of the two porosity cases left at 0.5"
+    ],
+    "fixed_10pct_mv": [
+      "Stern layer of 0.1 Debye lengths in the closed forms"
+    ],
+    "fixed_low_at_rule": [
+      "Stern layer of 0.1 Debye lengths in the closed forms"
+    ],
+    "rule_mv": [
+      "Stern layer of 0.1 Debye lengths in the closed forms"
+    ],
+    "rule_v": [
+      "Stern layer of 0.1 Debye lengths in the closed forms"
+    ],
+    "v_end": [
+      "Stern layer of 0.1 Debye lengths in the closed forms"
+    ],
+    "v_jacobian": [
+      "wall terms left out of the Jacobian"
+    ]
+  },
+  "rows": {
+    "defined": 18,
+    "recorded": 18
+  }
+}

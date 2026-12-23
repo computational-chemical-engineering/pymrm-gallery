@@ -320,7 +320,7 @@ def half_ulp(s):
     return 0.5 * 10.0 ** (-dec) * 10.0 ** (int(e) if e else 0)
 
 
-def round_trip(rows, T_ref=None):
+def round_trip(rows, T_ref=None, R=R_KJ):
     """Table 5 to Table 6 round trip, each row against its own printed precision.
 
     ``A = value(T_ref) exp(E / (R T_ref))``. Half a unit in the last printed
@@ -334,6 +334,8 @@ def round_trip(rows, T_ref=None):
         ``T_ref`` (K), plus ``symbol``.
     T_ref : float, optional
         Force one reference temperature on every row.
+    R : float, optional
+        Gas constant (kJ/(mol K)).
 
     Returns
     -------
@@ -344,10 +346,10 @@ def round_trip(rows, T_ref=None):
     for r in rows:
         A, E, val = float(r["A"]), float(r["E"]), float(r["val"])
         Tr = float(r["T_ref"] if T_ref is None else T_ref)
-        A_c = val * np.exp(E / (R_KJ * Tr))
+        A_c = val * np.exp(E / (R * Tr))
         rel = abs(A_c - A) / A * 100
         bound = (half_ulp(r["A"]) / abs(A) + half_ulp(r["val"]) / abs(val)
-                 + half_ulp(r["E"]) / (R_KJ * Tr)) * 100
+                 + half_ulp(r["E"]) / (R * Tr)) * 100
         out.append(dict(symbol=r["symbol"], T_ref=Tr, A=A, A_computed=A_c, rel_pct=rel,
                         bound_pct=bound, ratio=rel / bound))
     return out

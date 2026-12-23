@@ -1,0 +1,14 @@
+name,value,rtol
+mol_n3_yield_ratio_equal_catalyst,1.12476326436,0.002
+mol_n1_catalyst_at_1pct_loss,0.797868300767,0.01
+mol_n4_uniform31_over_best15,1.07148974771,0.003
+mix_n3_yield_ratio_equal_catalyst,1.06987385278,0.002
+mix_n1_catalyst_at_1pct_loss,0.818341647658,0.01
+mix_n4_uniform31_over_best15,0.852731134993,0.003
+kn_n3_yield_ratio_equal_catalyst,1.01401639839,0.002
+kn_n1_catalyst_at_1pct_loss,0.838566530546,0.01
+kn_n4_uniform31_over_best15,0.704185061358,0.003
+mol_n2_7_yield_ratio,1.0895061442,0.002
+mol_n2_7_eta_ratio,1.04603838783,0.02
+mol_n2_31_yield_ratio,1.12233395948,0.002
+mol_n2_31_eta_ratio,0.89668278343,0.02

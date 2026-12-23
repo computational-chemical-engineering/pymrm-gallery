@@ -1,0 +1,50 @@
+dataset_id: gheorghiu-coppens-2004-insets
+title: 'Insets of Figs. 4 and 6 of Gheorghiu and Coppens (2004): pore edges of the drawn networks'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves or drawings of the paper, not measurements.
+source:
+  authors:
+  - Gheorghiu, S.
+  - Coppens, M.-O.
+  year: 2004
+  title: Optimal Bimodal Pore Networks for Heterogeneous Catalysis
+  container: AIChE Journal 50(4), 812-820
+  doi: 10.1002/aic.10076
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Insets of Fig. 4 (page 816, PDF page 5) and Fig. 6 (page 818, PDF page 7)
+  tool: poppler pdfimages + the planner's script digitise_gc.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/b113_data/),
+    not in the repository
+  procedure: Native 300 ppi 1-bit figure bitmap (pdfimages). Ink runs along rows (x) and columns (y) through the nanoporous
+    blocks of the drawn networks.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: +-0.5 px per edge; the side is about 216 px (Fig. 4) and 236 px (Fig. 6)
+  completeness: all runs that are resolved, first and last run are the frame
+  resolution: 300 ppi 1-bit figure bitmap
+conditions: 'Drawings of the paper, not measurements. Fig. 4: 31 pores per side, porosity 0.58. Fig. 6: 15 pores per
+  side, porosity 0.50.'
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: network
+  unit: '-'
+  description: uniform or fractal
+- name: axis
+  unit: '-'
+  description: direction of the count
+- name: line
+  unit: '-'
+  description: run number, 0 is the frame
+- name: start_px
+  unit: px
+  description: first pixel of the run
+- name: end_px
+  unit: px
+  description: first pixel after the run

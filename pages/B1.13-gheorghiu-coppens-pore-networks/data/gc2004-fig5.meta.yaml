@@ -1,0 +1,43 @@
+dataset_id: gheorghiu-coppens-2004-fig5
+title: 'Fig. 5 of Gheorghiu and Coppens (2004): effectiveness factor of optimised networks'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves or drawings of the paper, not measurements.
+source:
+  authors:
+  - Gheorghiu, S.
+  - Coppens, M.-O.
+  year: 2004
+  title: Optimal Bimodal Pore Networks for Heterogeneous Catalysis
+  container: AIChE Journal 50(4), 812-820
+  doi: 10.1002/aic.10076
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5, journal page 818 (PDF page 7)
+  tool: poppler pdfimages + the planner's script digitise_gc.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/b113_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Log axes calibrated on the ticks of all four sides (skew
+    removed). Each curve is drawn as straight segments between five points: a line fitted to each segment, each point
+    the mean of the two fits that meet there (the ends from one fit). The overall optimum is a separate marker, read
+    at the centre of its dark region.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: +-1 px; 1 px = 0.0020 decades in eta and 0.0036 decades in phi*
+  completeness: five points per curve and the optimum at phi* = 100
+  resolution: 300 ppi 1-bit figure bitmap
+conditions: Computed points of the paper, not measurements. DK/De = 1000, each network at its own optimal porosity. The
+  pore number is not printed; 15 x 15 pores fit.
+columns:
+- name: network
+  unit: '-'
+  description: 'network drawn: uniform, fractal or (Fig. 5) the overall optimum'
+- name: phi_star
+  unit: '-'
+  description: Thiele modulus read from the axis; the drawn curves follow with the length of Eq. 3 as stated under conditions
+- name: eta
+  unit: '-'
+  description: effectiveness factor

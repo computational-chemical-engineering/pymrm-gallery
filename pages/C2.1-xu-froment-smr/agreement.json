@@ -5,10 +5,15 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
+    "n_measurements": {
+      "kind": "exact",
+      "value": 61,
+      "note": "digitised markers of Figures 2 and 3"
+    },
     "W_F_measured_max": {
       "kind": "value",
       "value": 0.4046,
@@ -21,6 +26,19 @@
       "value": 0.0006,
       "rtol": 0.05,
       "note": "read from the data sidecar's estimated_error"
+    },
+    "param_round_trip_rows_over_precision": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.20348958057713462,
+      "min_margin": 0.05,
+      "note": "rows whose deviation exceeds their printed precision"
+    },
+    "param_round_trip_worst_ratio_R8312": {
+      "kind": "value",
+      "value": 0.36368464164983055,
+      "rtol": 0.05,
+      "note": "worst ratio to printed precision with R = 8.312 J/(mol K)"
     },
     "param_round_trip_worst_pct": {
       "kind": "value",
@@ -201,6 +219,18 @@
       "rtol": 0.05,
       "unit": "-"
     },
+    "mad_rel_773K_pct": {
+      "kind": "value",
+      "value": 8.34997311760975,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "mad_rel_848K_pct": {
+      "kind": "value",
+      "value": 1.5298739315782428,
+      "rtol": 0.05,
+      "unit": "%"
+    },
     "mad_activity_1p225": {
       "kind": "value",
       "value": 0.00628498053047186,
@@ -361,19 +391,56 @@
       "max": 0.001,
       "basis": "theory",
       "note": "max over the in-bed crossings of |finite volumes - Radau|, first-order grid error"
+    },
+    "v2_measured_median": {
+      "kind": "value",
+      "value": 1.005186793966963,
+      "rtol": 0.05,
+      "note": "paired markers at 798 to 848 K, K2 of this page"
+    },
+    "v2_law_median": {
+      "kind": "value",
+      "value": 0.8998944403525705,
+      "rtol": 0.05,
+      "note": "the law at the same space times"
+    },
+    "v2_law_below_measured": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.0018560140660652813,
+      "min_margin": 0.0001,
+      "note": "paired markers at which the law's V(II) is below the measured one"
     }
   },
   "quoted": {
+    "n_measurements": [
+      "61"
+    ],
+    "mad_conversion": [
+      "0.0017"
+    ],
+    "mad_rel_mean_pct": [
+      "2.7"
+    ],
+    "param_round_trip_rows_over_precision": [
+      "5"
+    ],
     "e_precision_share_pct": [
       "0.93"
     ]
   },
   "breaks": {
+    "n_measurements": [
+      "the markers of Figure 2 only"
+    ],
     "W_F_measured_max": [
       "the bed outlet TAU_MAX read as the last measurement"
     ],
     "digitisation_error_conversion": [
       "regular expression matching the W/F error instead of the conversion error"
+    ],
+    "param_round_trip_rows_over_precision": [
+      "R = 8.312 instead of 8.314 J/(mol K) (round_trip(..., R=8.312e-3))"
     ],
     "param_round_trip_worst_pct": [
       "k3 A 1.020e15 -> 1.002e15 (rows_with('k3', 'A', '1.002e15'))",
@@ -393,6 +460,17 @@
       "K_CH4 T_ref 823.0 -> 648.0 (rows_with('K_CH4', 'T_ref', 648.0))"
     ],
     "param_round_trip_ratio_sum": [
+      "K_CO A 8.23e-5 -> 8.32e-5 (rows_with('K_CO', 'A', '8.32e-5'))",
+      "k3 A 1.020e15 -> 1.002e15 (rows_with('k3', 'A', '1.002e15'))",
+      "K_H2O A 1.77e5 -> 1.71e5 (rows_with('K_H2O', 'A', '1.71e5'))",
+      "k2 A 1.955e6 -> 1.965e6 (rows_with('k2', 'A', '1.965e6'))",
+      "k1 E 240.1 -> 240.2 (rows_with('k1', 'E', '240.2'))",
+      "K_CH4 val 0.1791 -> 0.1719 (rows_with('K_CH4', 'val', '0.1719'))",
+      "k1 E 240.1 -> 241.1 (rows_with('k1', 'E', '241.1'))",
+      "k1 A 4.225e15 -> 4.225e14 (rows_with('k1', 'A', '4.225e14'))",
+      "K_CH4 T_ref 823.0 -> 648.0 (rows_with('K_CH4', 'T_ref', 648.0))"
+    ],
+    "param_round_trip_worst_ratio_R8312": [
       "K_CO A 8.23e-5 -> 8.32e-5 (rows_with('K_CO', 'A', '8.32e-5'))",
       "k3 A 1.020e15 -> 1.002e15 (rows_with('k3', 'A', '1.002e15'))",
       "K_H2O A 1.77e5 -> 1.71e5 (rows_with('K_H2O', 'A', '1.71e5'))",
@@ -505,6 +583,14 @@
       "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))",
       "k1 A 4.225e+15 -> 4.255e+15 (kin.edited('k1', A=4.255e15))"
     ],
+    "mad_rel_773K_pct": [
+      "K1 intercept b1 30.114 -> 31.114 (XuFroment(eq=...))",
+      "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
+    ],
+    "mad_rel_848K_pct": [
+      "K1 intercept b1 30.114 -> 31.114 (XuFroment(eq=...))",
+      "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
+    ],
     "mad_activity_1p225": [
       "K1 intercept b1 30.114 -> 31.114 (XuFroment(eq=...))"
     ],
@@ -599,6 +685,15 @@
       "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
     ],
     "tau90_III_848K": [
+      "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
+    ],
+    "v2_measured_median": [
+      "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
+    ],
+    "v2_law_median": [
+      "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
+    ],
+    "v2_law_below_measured": [
       "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
     ]
   }

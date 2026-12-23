@@ -29,7 +29,8 @@ conditions: >
   TC: 499.3 K, 50 bar, y (CO, CO2, H2, CH3OH, H2O) = (0.08, 0.10, 0.79, 0.02, 0.01). IC: 518.15 K, 50 bar,
   y = (0.10, 0.04, 0.82, 0.03, 0.01). Feed 7 of Table 5 at 499.3 K and 15, 30, 50 bar. R = 8.314 J/(mol K) in eqs
   46-51; CODATA 2018 constants in the entropy routes. Rows R1_ are the rate law, R2_ the equilibrium, R3_ the
-  spinning basket (Fig. 3) and its small-flow limit, R4_ Table 6, R5_ Table 9; BRK_ rows are the same quantities
+  spinning basket (Fig. 3) and its small-flow limit, R4_ Table 6 (R4_band_ and R4_z_: every row at 15, 30 and 50 bar; R4_arrow_: each row at
+  the pressure of its Fig. 3 arrow, 15, 30 and 30 bar), R5_ Table 9; BRK_ rows are the same quantities
   under a named defect. Units: T in K, fugacities in bar, rates in mol/(s kg), phi_v/W in m3/(s kg), entropies in
   J/(mol K).
 

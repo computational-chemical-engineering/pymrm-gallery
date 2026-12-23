@@ -7,11 +7,11 @@ source:
   year: 1917
   title: "Versuch einer mathematischen Theorie der Koagulationskinetik kolloider Loesungen"
   container: "Zeitschrift fuer physikalische Chemie 92, 129-168"
-  doi: null
+  doi: 10.1515/zpch-1918-9209
   access: >
     Scanned journal PDF held outside the repository (~/papers/pymrm-gallery/). No
-    PDF and no page image is stored in this repository. The article has no DOI;
-    it is cited by journal, volume and pages.
+    PDF and no page image is stored in this repository. DOI
+    10.1515/zpch-1918-9209 (Crossref dates the issue 1918).
   licence: "public domain by age (author died 1917); numbers transcribed, no page image reproduced"
 
 acquisition:

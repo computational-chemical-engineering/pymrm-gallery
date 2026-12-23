@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (rates, plug flow, staged beds, bases of comparison, riser, limits and fixed-bed fronts)"
+status: complete
+source:
+  authors: ["Bos, A. N. R.", "Tromp, P. J. J.", "Akse, H. N."]
+  year: 1995
+  title: "Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection"
+  container: "Industrial & Engineering Chemistry Research 34(11), 3808-3816"
+  doi: 10.1021/ie00038a018
+  access: >
+    The equations and constants are those of the paper: Table 2 (p. 3812), Eqs. 1 to 23, 31 to 34, 37 and 38. The
+    averaged bed, the closed beds, the bases of comparison and the countercurrent limit are the page's
+    own, not the paper's. The values are computed by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script c214_check_values.py (numpy and scipy: ODE integration of the gas, quadrature over the doses, exponential integral, brentq, minimize_scalar and shooting; no pymrm, no page code), 2026-12-23"
+  date: 2026-12-23
+  estimated_error: "none beyond the stated rtol; most rows were computed twice, with a tighter tolerance or a second formula"
+conditions: >
+  450 C, 1.7 bar pure methanol and 99 % conversion unless the row name says otherwise (P0.6: 0.6 bar; conv0.9:
+  90 %). tc is the total solids residence time in min; eq37, eq38 and avg are the beds with one mean gas composition; one, counter
+  (gas to stage 2 first), co (gas to stage 1 first) and par (gas split) are the closed beds.
+notes: >
+  321 rows; the script's output, unchanged. The page recomputes the rows of the beds one, counter and co with the
+  population balance (another scheme). The rows of eq37, eq38, avg and par and the guard rows use the same quadrature
+  method as the page and guard the transcription only.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name: selectivity in %, tau in h, coke in wt%, times in min"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

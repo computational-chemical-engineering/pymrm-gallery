@@ -38,6 +38,14 @@ def test_upper_threshold_reproduces_stored_claim():
     assert abs(T - T0) <= 1e-5 * abs(T0)
 
 
+def test_three_operating_points():
+    """At 316 degC and the inlet bulk the wall balance has a lit, an unstable and a cold root."""
+    ch, f, _ = _channel()
+    pts = ch.operating_points(ch.cg0, f("TG_inlet_fig1"), ch.b0 * f("Nu_used_1D"))
+    assert len(pts) == 3
+    assert abs(pts[1] / load_claims(PAGE)["point_B_base_set"] - 1.0) < 1e-5
+
+
 def test_lightoff_root_inside_its_step():
     """The refined 2-D light-off lies inside the step the unrefined march reports."""
     ch, _, _ = _channel()

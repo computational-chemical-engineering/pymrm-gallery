@@ -1,26 +1,28 @@
 id: J3.32
 section: J
-title: Capacitive charging and desalination by porous electrodes
 catalog_reference: Biesheuvel & Bazant, Physical Review E 81 (2010)
 priority: P2
 tier: T1
-structures: S4+S10
 status: unclaimed
+title: "Biesheuvel and Bazant (2010): when a charging porous electrode runs short of salt"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 AND 600 PPI). ORIGIN ON DISK AS THE REPOSITORY COPY ONLY
+  (21 PAGES, PRINTED PAGE = PDF PAGE), READ IN FULL. ALL EQUATIONS AND PARAMETERS PRINTED; RESULTS ONLY AS MODEL CURVES (FIGS. 3, 4),
+  VECTOR GRAPHICS, DIGITISED BY THE PLANNER; NO TABLE, NO MEASUREMENT. NOT PRINTED: GRID, METHOD, CURVE TIMES. BUILD MAY START; COMPARE
+  EQS. 5, 21, 23, A18 AND P. 12 WITH THE JOURNAL VERSION BEFORE PUBLICATION.'
+structures: [S4, S10]
 reference:
   authors:
   - Biesheuvel, P. M.
   - Bazant, M. Z.
   year: 2010
   title: Nonlinear dynamics of capacitive charging and desalination by porous electrodes
-  container: Physical Review E 81 031502
+  container: Physical Review E 81, 031502
   doi: 10.1103/PhysRevE.81.031502
 paper:
-  on_disk: Biesheuvel2010-nonlinear-dynamics-capacitive-charging-desalination-PRE81-031502-repository-copy.pdf
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Biesheuvel2010-nonlinear-dynamics-capacitive-charging-desalination-PRE81-031502.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  checked: '2026-12-23'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'The paper prints its equations and parameters (confirmed); results are figures only. The page was checked against the journal article (23 Dec); the source_decision above was written from the repository copy. Case
+  file corrected: structures was a string, on_disk had no folder, and the notes still said judged from abstracts.'
+updated: '2026-12-23'

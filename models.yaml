@@ -3267,6 +3267,37 @@ models:
       demonstration of S13.
     related: [B1.1, B1.2]
 
+  - id: B1.13
+    slug: gheorghiu-coppens-pore-networks
+    title: "Gheorghiu and Coppens (2004): optimal pore networks in a catalyst pellet, and what an equal effectiveness factor means"
+    description: >
+      First-order reaction and diffusion in a square nanoporous pellet crossed by a network of straight large
+      pores, rebuilt from the paper with uniform, self-similar and optimised pore widths. The paper finds that
+      the best fractal-like network has virtually the effectiveness factor of the optimum. The page shows that
+      an equal effectiveness factor does not show an equally good network, because the networks can hold
+      different amounts of catalyst, computes how flat, under strong diffusion limitation, the best yield is in
+      that amount, and compares the networks at equal catalyst content.
+    section: B
+    status: published
+    page: pages/B1.13-gheorghiu-coppens-pore-networks/
+    tier: T2
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Gheorghiu, S.", "Coppens, M.-O."]
+      year: 2004
+      container: "AIChE Journal 50(4), 812-820"
+      doi: 10.1002/aic.10076
+    predicts: [effectiveness factor of a pellet with a pore network, yield per pellet volume, optimal pore widths, yield against catalyst content]
+    pymrm_api: [construct_grad, construct_div, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: partial, note: "computed curves and drawings of the paper (Figs. 1, 4, 5, 6), digitised by the planner"}
+    note: >
+      Read in full from the page images (300 ppi). The similarity ratio, the diffusivity where pores cross and the
+      pore number of Fig. 5 are not printed; every reading is scored against Figs. 4 to 6. The drawn curves follow
+      with half the pellet side as the length in the pore diffusivity.
+    related: [B1.1, B1.4, B1.9, A3.13, A4.4]
+
   - id: B2.1
     slug: voorhies-coking-law
     title: "Voorhies' coking law: carbon on catalyst keeps time, not throughput"
@@ -3361,37 +3392,42 @@ models:
 
   - id: B2.2
     slug: froment-bischoff-coking
-    title: "Froment-Bischoff coke deactivation: the coke profile names the fouling mechanism"
+    title: "Froment-Bischoff coke deactivation: parallel coke descends along the bed, consecutive coke ascends"
     description: >
       Froment & Bischoff (1961) replaced time-on-stream deactivation bookkeeping
       with activity as a function of the carbon actually deposited, coupled the
-      coke's formation kinetics to the reactor continuity equation, and showed the
-      deposit forms a profile whose direction names the mechanism - descending for
-      coke from the reactant, ascending for coke from the product - with the locus
-      of maximum rate travelling down the bed as the catalyst ages. The page
-      re-derives all three printed solutions independently (including an exact
-      scalar-ODE reduction of the consecutive case the paper does not contain),
+      coke's formation kinetics to the reactor continuity equation, and showed for
+      each of two pure mechanisms that the deposit forms a profile - descending for
+      coke from the reactant, ascending for coke from the product - so the slope of
+      the deposit shows which coking reaction has the larger rate coefficient; in the
+      parallel-exponential case the locus of maximum rate travels down the bed as
+      the catalyst ages. The page
+      computes the exact solution of each of the three cases (the consecutive case
+      as a scalar ODE, the paper's eq. (29) under its own substitution table),
       meets them with one pymrm finite-volume bed (worst 1.7e-5 in y, 5.0e-5 in C
-      on 400 cells; second order for the parallel cases, orders rising towards 2
+      on 400 cells; second order for the parallel cases, orders 1.73 rising to 1.93
       for the consecutive one), and measures the paper's four hand-era
       approximations one by one: gamma = 0 costs 0.29 % at the paper's own gamma
-      and 5.9 % at its printed 0.02 bound; the four-term series is 22 % off at its
-      claimed corner; the large-eta patch under-counts carbon by an amount that
-      GROWS with time (1.16 in alpha*c by ab_eta = 10, so the printed Fig. 3(b) is
-      biased and the claim that the approximation improves with eta is false in
-      c); and eta ~= t costs 2.2e-5 for the paper's own reactor. A one-character
-      typo in eq. (49) (alpha*z for az, a factor ~200 here) is adjudicated from
-      the line above it. The Fig.-4 slope claims are recomputed exactly: the 1.0
+      and 5.9 % at its printed 0.02 bound; the series with four terms after -az is
+      22 % off at its claimed corner (68 % without the fourth; the paper does not
+      say which it counts); the large-eta patch under-counts carbon by an amount that
+      GROWS with time (1.16 in alpha*c by ab_eta = 10, so the printed Fig. 3(b) and
+      the consecutive curves of Fig. 4 are low and the claim that the approximation
+      improves with eta is false in c); and eta ~= t costs 2.2e-5 for the paper's
+      own reactor. A one-character typo in eq. (49) (alpha*z for az) is adjudicated
+      from the line above it. The Fig.-4 slope claims are recomputed exactly: the 1.0
       limits reproduce, the printed 0.5-onset values do not (CE crosses 0.5 near
       ab_eta = 13, not 4, with no plateau; 0.5 is PH's asymptote but unreached at
-      10), and the Voorhies comparison sharpens - every quoted experimental
-      exponent is reachable by the consecutive mechanism and none by
-      parallel-exponential. The profile diagnostic is then given an amplitude: the
-      ascending signature's half-bed contrast decays only logarithmically (below a
-      20 % assay floor from ab_eta = 7.8, though the inlet anchor is exact at every t), the descending
-      one is already invisible to 10 % assays at the paper's own operating point,
-      and equal-weight mixed mechanisms cancel the profile identically while
-      producing a perfectly smooth Voorhies curve.
+      10), and the Voorhies comparison depends on whether the coking reaction is
+      itself deactivated: parallel-exponential stays above 1 as solved in the paper
+      (it is not), and passes all five quoted exponents when it is. The profile
+      diagnostic is then given an amplitude (assay error relative to the bed
+      average, two sigma): with two half-bed samples the ascending profile needs
+      21 % assays at ab_eta = 5 and fades only logarithmically; the descending one
+      needs 8.6 % assays with two half-bed samples but only 11.5 % with three equal
+      sections, and fades as 1/t (exponential law) or 1/sqrt(t) (hyperbolic).
+      Equal-weight mixed mechanisms cancel the profile identically, while the
+      average coke grows linearly in time.
     section: B
     status: published
     page: pages/B2.2-froment-bischoff-coking/
@@ -3406,9 +3442,9 @@ models:
     predicts:
       - reactant mole fraction y(z, eta) as the bed ages, for parallel and consecutive coking with exponential or hyperbolic activity
       - the coke profile c(z, eta) - descending (parallel) vs ascending (consecutive) - and its distance average c_zav(eta)
-      - the instantaneous Voorhies exponent d ln c_zav / d ln eta for each mechanism/activity pair
-      - the travelling locus of maximum rate x* = ln(e^T - 1) and the rate on the ridge
-      - the detectability of the profile diagnostic as a function of assay precision, bed length group aL and time group ab_eta
+      - the instantaneous Voorhies exponent d ln c_zav / d ln eta for each mechanism/activity pair, and for the parallel-exponential case with the coking reaction deactivated as well
+      - the travelling locus of maximum rate x* = ln(e^T - 1) and the rate on the ridge (parallel-exponential case)
+      - the assay error that still resolves the slope of the coke profile, as a function of the number of bed sections, bed length group aL and time group ab_eta
       - the cost of each of the paper's four approximations (gamma = 0, series window, large-eta patch, eta ~= t)
     pymrm_api:
       - ConvFluxTVD
@@ -3439,7 +3475,7 @@ models:
         received-date (the OCR renders the year as 1901).
     data:
       tier: 6
-      method: "transcribed from cropped 300 dpi (native) renders of Appendix 2 and Secs. 5-7; no figure digitised - the paper contains no data figure, and all six solution figures are recomputed from the printed equations"
+      method: "transcribed from cropped 300 dpi (native) renders of Appendix 2 and Secs. 5-7; no figure digitised - the paper contains no data figure, and all six solution figures are recomputed from the printed equations; end values and slopes of Fig. 4 quoted as readings (600 ppi)"
       status: complete
     related:
       - B2.1
@@ -3459,18 +3495,19 @@ models:
 
       HEADLINE SECOND ROUTE: the closed-form baselines are themselves computed a
       second, independent way (the paper's eq.-29 ODE route, below 1e-10; the CE
-      reduction cross-checked symbolically against the printed series (44)), so a
+      scalar ODE cross-checked symbolically against the printed series (44)), so a
       wrong baseline cannot hide behind a matching solver.
 
       THREE QUANTIFIED FINDINGS against printed claims, all stated on the page:
       (1) eq. (49) prints alpha*z where eq. (48) requires az - a one-character
       typo worth a factor alpha/a; (2) the large-eta patch does NOT improve as eta
       increases in carbon - its deficit grows logarithmically in eta, and the
-      printed Fig. 3(b), which the text says was computed from it, inherits the
-      bias; (3) the two printed slope-onset readings (CE 0.5
-      at ~4, PH 0.5 at ~10) are graphical-chord values that exact computation puts
-      at 0.710 and 0.726, with the CE slope crossing 0.5 once, near 13, and
-      possessing no plateau.
+      printed Fig. 3(b), which the text says was computed from it, is low too, as
+      are the CE curves of Fig. 4; (3) the printed slope 0.5 for CE from ~4 is that
+      of the approximation (46)+(49), from which Fig. 4's CE curves beyond ab_eta = 2 were built; exact computation
+      gives 0.710 at 4 and crosses 0.5 once, near 13, with no plateau. The printed
+      0.5 at ~10 for PH is not the slope of its own printed curve (0.7 to 0.8);
+      exact 0.726.
 
       OUTLET FACE (measured in the fresh-bed table and break table): with a
       physical gradient at the outlet, both {"outflow": True} (face = last cell
@@ -4475,9 +4512,9 @@ models:
     slug: xu-froment-smr
     title: "Steam methane reforming kinetics (Xu & Froment)"
     description: >
-      The three rate equations almost every reformer simulation still uses,
-      rebuilt from the printed tables and put back against the runs they were
-      fitted to.
+      The Xu-Froment rate equations, rebuilt from the printed 1989 tables, reproduce
+      the 61 conversions of the paper's Figures 2 and 3, which are among the data the
+      constants were fitted to, to 0.0017 on average.
     section: C
     status: published
     tier: T1
@@ -4614,11 +4651,10 @@ models:
 
   - id: C2.13
     slug: voltz-co-propylene-oxidation
-    title: "Three-way catalyst: Voltz CO and propylene oxidation kinetics"
+    title: "CO and propylene oxidation on a platinum catalyst: the rate law of Voltz et al."
     description: >
       The self-inhibited Langmuir-Hinshelwood rates of CO and propylene on
-      platinum that most catalytic-converter models use: the rate maximum in CO
-      located by root finding, and the paper's isothermal integral reactor rebuilt
+      platinum: the rate maximum in CO located by root finding, and the paper's isothermal integral reactor rebuilt
       with pymrm and tested against the authors' own calculated curves and the
       measurements of their Figures 19 and 20.
     section: C
@@ -4638,16 +4674,50 @@ models:
     note: >
       Built from Voltz et al. itself. Table I read from a 600 dpi render; the
       measured markers of Figures 19 and 20 and one crossing per calculated line
-      digitised by extract_figures.py. The constants were fitted to these runs,
-      so agreement with the markers is reproduction, not validation. Two findings
-      the paper does not state: the propylene ppm of its feeds enter the rates
-      halved, as its "ppm of propylene (as C6 FID)" implies, and the figures'
-      space velocity relates to V/F by a factor no stated basis explains; the
-      page infers it from the authors' curves. The adsorption constants and
+      digitised by extract_figures.py, and three markers of Figure 13 read by
+      eye. The constants were fitted to these runs,
+      so agreement with the markers is not a validation. Two findings the paper
+      does not state: the propylene ppm of its feeds enter the rates halved, as
+      its "ppm of propylene (as C6 FID)" implies, and the figures' space
+      velocity corresponds to a V/F below that of the bulk bed volume, which a
+      voidage would give if the paper's V is the pellets alone; the page infers
+      the factor from the authors' curves. The reactor comes close to the
+      calculated lines of Figures 19 and 20 but does not reproduce them. The adsorption constants and
       activation energies of I1.2 (Oh and Cavendish) are checked to be these,
       unit-converted at face value.
     page: pages/C2.13-voltz-co-propylene-oxidation/
     related: [I1.2, C1.1, C2.1, C2.10, C2.15]
+
+  - id: C2.14
+    slug: bos-methanol-olefins-solids-staging
+    title: "Bos, Tromp and Akse (1995): what a second solids stage does in a methanol-to-olefins fluidised bed"
+    description: >
+      Methanol to olefins over SAPO-34 in a fluidised bed whose catalyst cokes as it ages, with the twelve
+      rate and deactivation constants of the paper. The paper computes a clear ethene gain from a second mixed
+      solids stage. The page shows that the averaged rate constants behind it give the whole bed the coke of the
+      leaving catalyst, which breaks the coke balance, solves the staged bed as a population balance over the
+      coke content coupled to the gas, and finds, for two equal stages at 99 % conversion with the gas meeting
+      the older catalyst first, little of the gain at equal solids residence time and about two points at equal
+      mean coke in the bed; the other two gas paths lose at equal residence time.
+    section: C
+    status: published
+    page: pages/C2.14-bos-methanol-olefins-solids-staging/
+    tier: T1
+    priority: P2
+    structures: [S2, S7, S11]
+    phases: [gas-solid]
+    reference:
+      authors: ["Bos, A. N. R.", "Tromp, P. J. J.", "Akse, H. N."]
+      year: 1995
+      container: "Industrial & Engineering Chemistry Research 34(11), 3808-3816"
+      doi: 10.1021/ie00038a018
+    pymrm_api: [ConvFluxTVD, construct_div, NumJac, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Tables 1 and 2 typed from the page images; Figs. 5, 6 and 8 digitised, model curves of the paper"}
+    note: >
+      Read in full from the page images (300 ppi). The inlet methanol pressure of the beds, the gas path through
+      two stages and the residence times of Fig. 8 are not printed; every reading is scored. The gas paths are
+      the page's own choice, and no measurement with staged solids exists in the paper.
+    related: [B2.1, B2.2, B2.3, C2.11]
 
   - id: C2.15
     slug: stansch-oxidative-coupling-methane
@@ -4720,12 +4790,14 @@ models:
     title: "Ethene epoxidation selectivity over silver (Borman and Westerterp)"
     description: >
       Do the selectivity conclusions of Borman and Westerterp (1995) follow from
-      their preferred model III with the printed Table 6? Not as printed: the
-      model gives 99.6 <!-- claim: sigma_T_F1_pct --> % selectivity where the
-      authors' own calculated curves lie far lower. One factor of
+      their preferred model III with the printed Table 6? At the composition of
+      their Figure 6 the directions do: CO2 raises the selectivity, ethene oxide
+      and temperature lower it. The level does not: the model gives
+      99.6 <!-- claim: sigma_T_F1_pct --> % where the authors' own calculated
+      curves lie at 66 <!-- claim: fig6_curves_min_pct --> to
+      75 <!-- claim: fig6_curves_max_pct --> %. One factor of
       112.8 <!-- claim: F_fig6 --> on the combustion rate constant reproduces all
-      three curves of their Figure 6; the trend signs and the fall of selectivity
-      with temperature hold for any factor.
+      three curves of that figure.
     section: C
     status: published
     tier: T1
@@ -4747,7 +4819,7 @@ models:
       nor refitted. D3.5 (same source) loads the combustion-rate
       factor F_fig6 from this page with load_claims.
     page: pages/C2.11-borman-westerterp-eo-selectivity/
-    related: [D3.5, C2.10, C2.1, C2.13, C2.15, C1.1]
+    related: [D3.5, C2.10, C2.1, C2.13, C2.15, C1.1, C2.14]
   - id: C2.9
     slug: broderick-gates-dbt-hds
     title: "Broderick and Gates (1981): DBT hydrodesulfurisation, does the selectivity follow from the paper's own rates?"
@@ -4791,10 +4863,10 @@ models:
     description: >
       The three-reaction LHHW rate law of Graaf, Stamhuis and Beenackers (model
       A3B2C3, eqs 43-51) as an importable API for the methanol reactor page, and
-      the paper's own perfectly mixed spinning-basket reactor (eqs 39-40) used to
-      test whether the printed model reproduces the paper's evidence for two
-      methanol routes: water above the shift equilibrium (Fig. 3) and the
-      methanol split of Table 6.
+      the paper's own perfectly mixed spinning-basket reactor (eqs 39-40), in
+      which the printed model is recomputed at the paper's evidence for two
+      methanol routes: water above the shift equilibrium (Fig. 3), with and
+      without the CO2 route, and the methanol split of Table 6.
     section: C
     status: published
     tier: T1
@@ -4811,8 +4883,9 @@ models:
     data: {tier: 2, method: table, status: complete}
     note: >
       Built from Graaf et al. (1988) itself. The constants are eqs 46-51, not a
-      table; the run-by-run rates are only plotted (Figs 3, 4 and 7), so there
-      is no parity test and no refit. The equilibrium constants are cited from
+      table, and are the 1988 set (the authors updated it in 1990). The runs are
+      only plotted (Q2/Kp2 in Fig. 3, rates in Fig. 4) and are not digitised, so
+      there is no parity test and no refit. The equilibrium constants are cited from
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
     page: pages/C2.4-graaf-methanol-synthesis/
@@ -4827,7 +4900,11 @@ models:
       constants) put back against the paper's own adiabatic bench-reactor
       simulations (Figs. 5 to 7) and its Klier comparison (Fig. 8), with pymrm
       solving the plug-flow reactors and the printed statistics rechecked from
-      their own digits.
+      their own digits. The plateaus of Figs. 5 to 7, which are adiabatic equilibria,
+      are reproduced with heats, heat capacities and an inert gas that the paper
+      does not give, apart from the temperatures of Fig. 7a; over part of its
+      range of CO2 in the feed the curve of Fig. 8 lies above the equilibrium of
+      the paper's own constants at its stated condition.
     section: C
     status: published
     tier: T1
@@ -4850,7 +4927,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
@@ -5131,11 +5208,11 @@ models:
     slug: barkelew-runaway-diagram
     title: "Barkelew's runaway diagram"
     description: >
-      The 1959 chart that collapses the runaway boundary of a cooled tubular
-      reactor onto two dimensionless groups - rebuilt from the paper that
-      reprints it, with the envelope computed instead of drawn, and the collapse
-      tested over a range six times wider than the four curves that fitted on
-      Barkelew's sheet.
+      Barkelew's 1959 chart puts the runaway boundary of a cooled tubular
+      reactor on two dimensionless groups. The page rebuilds it from a paper
+      that reprints it, computes the critical point on each curve, and compares
+      the critical inlet partial pressure of the reactant with a criterion that
+      keeps the Arrhenius law.
     section: D
     status: published
     tier: T0
@@ -5158,28 +5235,29 @@ models:
         numerical property of his critical locus (tau_m = 1.275 at the tangency,
         for all S) and applies their own first criterion in his notation
         (tau_m = 1). Barkelew's own paper is pre-DOI, is not on disk and was NOT
-        consulted. The definition of his dimensionless temperature is a
-        reconstruction, labelled as such on the page: the reduced system, the
-        reference temperature and the fact that the exponent is tau itself are
-        forced by printed sentences, but the temperature at which the exponent is
-        linearised is a modelling choice the paper never states. Verified on a
+        consulted. The definition of his dimensionless temperature is not written
+        out in Section 5; it is printed in Froment (1967, Ind. Engng Chem. 59(2) 18,
+        p. 19), reference 3 of the paper, tau = (E/RT_s^2)(T - T_s) with T_s the
+        coolant temperature. Also read: Froment, De Wilde and Bischoff (2011, p. 513
+        and 514) and Morbidelli and Varma (1982). Section 5 verified on a
         600 dpi render of journal pages 1504 and 1511-1513.
     predicts: [runaway boundary, hot spot temperature, critical inlet partial pressure]
     pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton]
     data: {tier: 6, method: table, status: complete}
     note: >
-      Tier 6: neither paper contains experimental data. No figure was digitised
+      Tier 6: Van Welsenaere and Froment's paper contains no experimental data
+      (Barkelew's was not read). No figure was digitised
       into the committed data - the only values in the CSVs from Figs. 9 and 10
       are labels printed inside them. The tangency hot spot, at a step size
       Richardson-extrapolated to zero, matches their stated 1.275 to 1.575 % over
-      the four S-curves Barkelew drew and 3.512 % over S = 3 to 200; Barkelew's
+      the four S-curves of their Fig. 9 and 3.512 % over S = 3 to 200; Barkelew's
       critical inlet pressure matches the criterion-1 back-integration to 1.767 %
       mean over 600-700 K, and that disagreement factorises exactly into a
       rate-law part (-5.05 to -7.70 %) and a criterion part (+2.82 to +12.73 %)
       with opposite signs that partly cancel. The page prints a deliberate-break
       table, a table of what each check is blind to, and one row printed because
-      it cannot fail. Four Fig. 10 blow-up positions were measured to
-      discriminate the one unforced step of the reconstruction; they are
+      it cannot fail. Four Fig. 10 blow-up positions were measured as
+      an independent test of the linearisation temperature; they are
       quarantined on the page and awaiting maintainer review, and nothing depends
       on them.
     page: pages/D2.1-barkelew-runaway-diagram/
@@ -5697,9 +5775,9 @@ models:
     description: >
       A single bubble in an incipiently fluidised bed is a Laplace problem with a
       uniform-pressure hole in it, and one pymrm solve of it produces both the
-      cloud that Kunii and Levenspiel's equation 9 gives and the 4.5 that opens
-      their equation 10: two consecutive equations, stated and never derived,
-      that turn out to be one flow field read twice. The through-flow coefficient
+      cloud of Kunii and Levenspiel's equation 9 and the 4.5 that opens their
+      equation 10. The paper leaves the derivation of both to a companion paper;
+      here they follow from one flow field. The through-flow coefficient
       comes out of the solve, never an input, at the discretisation error. The
       cloud, unlike the through-flow, has a pole rather than a limit at
       u_br = u_f, and the source paper's own appendix B bed sits on the wrong side
@@ -5740,7 +5818,7 @@ models:
         background rather than anything transcribed from a document read here, so
         it is deliberately not recorded in this block.
     data: {tier: 6, method: table, status: complete}
-    related: [E2.1, E1.1, B1.1, B1.6, A2.3]
+    related: [E2.1, E1.1, B1.1, B1.6, A2.3, E1.4, E2.2]
 
   - id: E1.1
     slug: two-phase-theory
@@ -6396,9 +6474,12 @@ models:
     slug: krishna-slurry-two-class-holdup
     title: "Two-bubble-class reactor model"
     description: >
-      Tests Krishna et al.'s 1997 slurry holdup split (dense-phase voidage, eq. 4;
-      large-bubble holdup, eq. 6) against the paper's own figures, and what it implies
-      for a first-order reaction (rate constant illustrative).
+      Tests Krishna et al.'s 1997 split of the gas holdup in slurry bubble columns
+      against the paper's own figures: the small-bubble voidage lies higher in the 0.10 m
+      than in the 0.38 m column at both solids fractions run in both, and the large-bubble
+      holdup is higher in concentrated slurry. Works out what the split, as the
+      correlations encode it, means for a first-order reaction per volume of gas (rate
+      constant illustrative).
     section: F
     status: published
     page: pages/F2.2-krishna-slurry-two-class-holdup/
@@ -6525,12 +6606,14 @@ models:
     title: "CO2 absorption into amine-promoted carbonate solutions"
     description: >
       Seven species, two kinetic reactions and two acid-base equilibria in a
-      stagnant film: the rigorous reversible-network model that settled the
-      shuttle-versus-homogeneous-catalysis debate for amine-promoted hot
-      potash, reproduced against the paper's Table 2 and desorption result -
-      including a one-scalar reconstruction, from the paper's own numbers, of
-      the equilibrium constant its code must have used, with the evidence
-      against that reconstruction reported alongside the evidence for it.
+      stagnant film: the rigorous reversible-network model behind the argument
+      that shuttle and homogeneous catalysis both oversimplify the promotion of
+      hot potash by amines, reproduced against the paper's Table 2 and
+      desorption result. The printed constants give enhancement factors that
+      are too high; a one-scalar reconstruction, from the paper's own numbers,
+      of K3 = Kw/Kc2 removes most of the difference. The promotion factors of
+      Table 2 prefer the scalar on Kc2 the desorption case prefers it on Kw
+      and is met by the printed constants too, so its place stays open.
     section: F
     status: published
     tier: T1
@@ -6558,7 +6641,7 @@ models:
     description: >
       Where reaction and diffusion compete in a liquid film: the exact
       first-order solution, and how far the Van Krevelen–Hoftijzer and DeCoursey
-      enhancement approximations can be trusted, and where each is worst: Van
+      enhancement factors depart from the film solution, and where each is worst: Van
       Krevelen-Hoftijzer in the fast-to-instantaneous transition, DeCoursey at
       the slow-to-fast transition, where its error is the film against the
       surface-renewal model it was derived for.
@@ -6572,11 +6655,26 @@ models:
       authors: ["Hatta, S."]
       year: 1932
       container: "Technological Reports of Tohoku University 10, 119-128"
+      note: >
+        Origin not consulted, and neither is the 1948 paper under `also`; both are
+        cited, not used (see reference_read_from).
     also:
       authors: ["Van Krevelen, D. W.", "Hoftijzer, P. J."]
       year: 1948
       container: "Recueil des Travaux Chimiques des Pays-Bas 67(7) 563-586"
       doi: 10.1002/recl.19480670708
+    reference_read_from:
+      authors: ["DeCoursey, W. J."]
+      year: 1974
+      container: "Chemical Engineering Science 29(9), 1867-1872"
+      doi: 10.1016/0009-2509(74)85003-7
+      note: >
+        Eq. (21) is DeCoursey's own relation and Eq. (22) Van Krevelen-Hoftijzer's;
+        p. 1867 quotes de Santiago and Farina for its maximum error, below 3 per
+        cent. Second source: Froment, De Wilde and Bischoff (2011), "Chemical Reactor
+        Analysis and Design", 3rd edition, Eq. (6.3.5-1) on p. 340 and Table 6.4.2.1
+        on p. 354. The definition of the Hatta number is Eq. (22) on p. 534 of
+        Levenspiel (1999), "Chemical Reaction Engineering", 3rd edition.
     predicts: [enhancement factor, absorption regime]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
@@ -7506,7 +7604,7 @@ models:
     slug: heck-wei-katzer-monolith
     title: "Heck-Wei-Katzer monolith: 1-D versus 2-D"
     description: >
-      The paper's two abstract claims, tested, and neither needs a figure. Table 1,
+      The paper's two abstract claims, tested. Table 1,
       the baseline against which the paper calls a Nusselt number unusual, is
       derived rather than quoted: 48/11 for the circular duct and 28/9 for the
       equilateral triangle in closed form, and the square pair on two
@@ -7518,21 +7616,25 @@ models:
       The anomaly reproduces from the two printed wall-flux functions with every
       landmark root-found: at the flux zero eq. (19)'s numerator vanishes, so the
       Nusselt number passes through zero, and the pole lies 8.7 % further
-      downstream in both. The running text's cause is a wrong one-sentence summary;
-      the paper's next paragraph gives the correct mechanism.
+      downstream in both, as the paper's own Fig. 8 draws it.
       On the adequacy claim, the paper's thresholds are sampled cases quoted at two
       channel lengths; root-found at each figure's length the page's models
-      reproduce both statements, and the gap between them decomposes into
-      -13.42 degC of length and +2.59 degC of model. On a common length the 2-D model
-      needs a higher inlet temperature than either 1-D model, about half of it
-      channel shape. As a ratio of the equivalent inlet shift to the "less than
-      2 degC" claim, the Grigull-Tratz 1-D model of Fig. 12 gives 1.43 at a 316 degC
-      inlet and 1.09 to 3.41 over 310 to 340 degC, and the constant-Nu model of the
-      parametric figures 2.86 at 316 degC and 2.26 to 7.74. Three incompatible meanings of
+      reproduce both statements, and the gap between the page's two thresholds
+      decomposes into -13.42 degC of length and +2.59 degC of model. On a common
+      length the 2-D model needs a higher inlet temperature than either 1-D model,
+      about half of it channel shape (a mismatch the paper's own Fig. 12 comparison
+      does not have). The "less than a 2 degC difference" claim is the paper's Fig. 12: a 2-D run
+      at 316 degC that falls between 1-D runs at 316 and 314 degC. The page's
+      Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC at 316 degC,
+      depending on the mass-transfer group, which is close to the claim but above it;
+      a constant Nu at the square-channel value of Fig. 2 needs 5.0 to 5.7 degC, and one at
+      the round-tube value 2.6 to 3.1 degC. Three
+      incompatible meanings of
       X* are separated against computations, and the printed check value
       Tbar(0.25) = 0.0224 measures the paper's own ten-point radial grid. Two
-      dimensional groups are reconstructed, so every conclusion is a difference
-      between models on identical parameters.
+      dimensional groups are reconstructed from gas properties and, as a second set,
+      read from Figs. 2 and 3, so every conclusion is a difference between models on
+      identical parameters.
     section: I
     status: published
     page: pages/I1.3-heck-wei-katzer-monolith/
@@ -8433,10 +8535,10 @@ models:
     title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"
     description: >
       Smoluchowski's closed forms for rapid coagulation, and his reading of Zsigmondy's
-      gold-sol counts that the particles must nearly touch to coagulate, tested with the
-      paper's own printed tables: how precisely the counts fix the capture radius, and
-      whether the contact value lies inside that precision once the conversion choices
-      are varied. A closed-form page; it calls no pymrm operator.
+      gold-sol counts that the particles must nearly touch to coagulate. The printed counts
+      support contact as an order of magnitude but do not fix it as a sharp value: the three
+      series differ, and single choices of the conversion can move the capture radius by more
+      than the scatter of the rows. A closed-form page; it calls no pymrm operator.
     section: J
     status: published
     page: pages/J2.6-smoluchowski-coagulation-kinetics/
@@ -8571,7 +8673,7 @@ models:
       it reaches a large audience outside classical reaction engineering.
       Figure 2 contains no measurements - every curve is the authors' own
       simulation - so this is a reference-solution page, not an experimental one.
-    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48]
+    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32]
 
   - id: J3.1
     slug: butler-volmer-tafel
@@ -8660,7 +8762,7 @@ models:
       and no parameter of the shared set. Their own Table IV gives slopes only: the
       property functions of their cell live in cited codes, not the printed
       paper.
-    related: [J3.4, J1.5, B1.1, J3.31, J3.48]
+    related: [J3.4, J1.5, B1.1, J3.31, J3.48, J3.32]
 
   - id: J3.6
     slug: springer-zawodzinski-gottesfeld
@@ -8973,6 +9075,40 @@ models:
       The electrode equations are cited in the paper, not printed; the page uses the forms of J3.4. Temperature,
       separator porosity and salt activity are not printed and are chosen by the page.
     related: [J3.5, J3.4, J3.17, J3.18, B3.1]
+
+  - id: J3.32
+    slug: biesheuvel-bazant-capacitive-charging
+    title: "Biesheuvel and Bazant (2010): when a charging porous electrode runs short of salt"
+    description: >
+      The porous-electrode model of Biesheuvel and Bazant for capacitive charging, with double layers that take salt
+      out of the pores, against two transmission lines in which the salt stays constant. The line with a
+      voltage-dependent capacity holds within about 12 % <!-- claim: a_rule_all --> in the charge in the cases run, while the double layers
+      want less than a third of the salt in the pores, about 0.08 <!-- claim: rule_v --> V in the paper's example. At the
+      paper's `0.26 V` it gives twice the charge of the model after one diffusion time. The page adds conduction along
+      the pore walls, which the model leaves out, with the terms of Shocron and Suss (2017), and shows what it changes.
+    section: J
+    status: published
+    page: pages/J3.32-biesheuvel-bazant-capacitive-charging/
+    tier: T1
+    priority: P2
+    structures: [S4, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Biesheuvel, P. M.", "Bazant, M. Z."]
+      year: 2010
+      container: "Physical Review E 81, 031502"
+      doi: 10.1103/PhysRevE.81.031502
+    predicts:
+      - charge, salt uptake and current of a porous electrode after a voltage step
+      - potential and salt profiles in the electrode and the diffusion layer
+      - the voltage up to which constant-salt charging holds within a stated error
+    pymrm_api: [construct_grad, construct_div, newton, compute_boundary_values, checks.check_jacobian, checks.find_roots]
+    data: {tier: 6, method: digitised, status: partial, note: "model curves of Figs. 4, 5a and 5b, read from the vector graphics"}
+    note: >
+      Read in full in the journal article. The figures are model curves, and the paper has no measurements. Curve
+      times are not printed and are fitted, one per curve. The group in the rule is that of Bazant, Thornton and
+      Ajdari (2004).
+    related: [J3.4, J3.5, J3.1]
 
   - id: J3.27
     slug: zhu-sofc-anode-elementary-chemistry

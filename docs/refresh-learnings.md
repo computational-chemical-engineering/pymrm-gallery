@@ -588,3 +588,9 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 561 | 2026-12-23 | `J1.26` | Search for a published correction of each source paper before planning, by title: the Crossref field `updated-by` was empty for a paper that has one (gallery-p-notes/sprint/find_corrections.py). |
 | 562 | 2026-12-23 | `A2.7` | Test the rate law that Reuse recommends at high conversion too: here the solver returned a negative outlet without a warning until the unknown was bounded. |
 | 563 | 2026-12-23 | `A2.7` | A headline on "the outlet" is computed for both readings (mixing cup and area mean) when the paper does not say which: here the ranking of the two terms reverses. |
+| 564 | 2026-12-23 | `C2.14` | A staging gain depends on what is held equal (time, mean coke, coke of the leaving catalyst): state the basis with every gain; here the sign changes with it. |
+| 565 | 2026-12-23 | `C2.14` | After inserting a sentence, reread the next ones: "they" and "the loss" had silently changed what they referred to. |
+| 566 | 2026-12-23 | `J3.32` | A digitised path can hold points outside the figure frame, which the printed figure does not show: check digitised maxima against the axis range. |
+| 567 | 2026-12-23 | `J3.32` | When a drawn derivative differs from the model at a boundary, difference the paper's own profile on its own grid before looking for a physical cause. |
+| 568 | 2026-12-23 | `B1.13` | An intensive measure (rate per amount of catalyst) that is equal for two designs says nothing until the amounts are compared: print both amounts beside it. |
+| 569 | 2026-12-23 | `B1.13` | A quoted number belongs to the section it is printed in: the 2 % and 10 % of p. 815 had moved to the wrong diffusion law when two sentences were joined. |

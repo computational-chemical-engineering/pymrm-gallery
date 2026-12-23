@@ -32,8 +32,8 @@ provenance_tier:
     numerical integrations, and every Van Welsenaere & Froment value here is
     likewise their own computed number. The page is validated against a
     published reference solution in the same sense as B1.1, F3.1 and D2.2, and
-    must not be described as validated against experiment. Neither paper
-    contains experimental data.
+    must not be described as validated against experiment. Van Welsenaere
+    & Froment's paper contains no experimental data (Barkelew's was not read).
 
 acquisition:
   method: table

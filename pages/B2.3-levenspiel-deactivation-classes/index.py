@@ -105,8 +105,8 @@
 # the contrast reverses sign, and one assay of the spent catalyst reads it off.
 # The profile singles out series decay; parallel and side-by-side decay share the
 # same profile at these orders.
-# That is `B2.2`'s finding (the profile names the mechanism), arrived at from
-# the opposite direction.
+# That is `B2.2`'s finding (parallel coke descends along the bed, consecutive coke
+# ascends), arrived at from the opposite direction.
 
 # %% [markdown]
 # ## Background
@@ -141,14 +141,16 @@
 # time-on-stream, $C_c = A\theta^n$, activity correlated with the clock.
 # `B2.2` is [Froment & Bischoff (1961)](../B2.2-froment-bischoff-coking/):
 # activity correlated with the carbon actually deposited, which becomes a
-# *profile* along a bed whose direction names the fouling mechanism. This paper
+# *profile* along a bed, descending for coke from the reactant and ascending for
+# coke from the product. This paper
 # takes the third step: activity as a state variable $a$ with its own $n'$-,
 # $d$-order rate law, and the question of what experiment could ever measure
 # those orders. The connection to `B2.2` turns out to be sharper than a shared
 # subject: the single device here that supports a spatial gradient is one of the
 # two whose exact degeneracy is narrowest, and the single-run measurement that
-# separates series from the other classes in it is the shape of the deposit,
-# which is `B2.2`'s finding arrived at from the opposite direction.
+# separates series from the other classes in it is the slope of the activity along
+# the bed, the counterpart of the coke slope in `B2.2`, which shows which of two
+# coking reactions has the larger rate coefficient when both act.
 #
 # **What the paper contains, and what it does not.** It contains 32 numbered
 # equations, six figures and no measurements. There is **no table anywhere in
@@ -1629,7 +1631,8 @@ print(f"So with random errors of {RES_X:g} the batch does refute parallel for a 
 #
 # **One caveat carried from `B2.2`.** `B2.2` measured its own *within-bed* coke
 # contrast at its operating point and found the descending coke (parallel) signature
-# too weak for 10 % carbon assays (its numbers are loaded below). That does not
+# too weak for 10 % carbon assays when the bed is cut into two halves (its numbers
+# are loaded below). That does not
 # contradict what is claimed here, because the two are different quantities:
 # `B2.2`'s discriminator is the *gradient* of the deposit along the bed, this
 # page's is the **inlet activity itself**, at one sampling point. But a reader
@@ -3456,7 +3459,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #    side-by-side have the same inlet activity and, at $n = n' = d = 1$, the same
 #    profile. Before designing on it, size the contrast your assay can actually
 #    reach: `B2.2`'s own *within-bed* parallel signature at its operating point
-#    needs carbon assays better than 10 % (its numbers are printed in §6), and
+#    needs carbon assays better than 10 % with two half-bed samples (its numbers
+#    are printed in §6), and
 #    that is the same family of measurement.
 # 6. **If the poison is consumed, hold $C_{\rm P}$ and compute the activity from
 #    the reactor balance.** Holding $C_{\rm P}$ is the paper's instruction for

@@ -477,6 +477,16 @@
       "value": 37.05888079874555,
       "rtol": 0.01
     },
+    "r5_norev_X2": {
+      "kind": "value",
+      "value": 84.2577461234635,
+      "rtol": 0.01
+    },
+    "r5_norev_X21": {
+      "kind": "value",
+      "value": 21.98029965886451,
+      "rtol": 0.01
+    },
     "r5_model_X21": {
       "kind": "value",
       "value": 21.15151661620724,
@@ -923,6 +933,14 @@
     "r5_removed_X21": [
       "Fig. 8 at its caption temperature (W/F0 fitted alone)"
     ],
+    "r5_norev_X2": [
+      "Fig. 8 at its caption temperature (W/F0 fitted alone)",
+      "reverse reaction of methanol kept in the second p. 9 test"
+    ],
+    "r5_norev_X21": [
+      "Fig. 8 at its caption temperature (W/F0 fitted alone)",
+      "reverse reaction of methanol kept in the second p. 9 test"
+    ],
     "r5_model_X21": [
       "Fig. 8 at its caption temperature (W/F0 fitted alone)"
     ],
@@ -988,7 +1006,7 @@
     ]
   },
   "rows": {
-    "defined": 47,
-    "recorded": 47
+    "defined": 48,
+    "recorded": 48
   }
 }

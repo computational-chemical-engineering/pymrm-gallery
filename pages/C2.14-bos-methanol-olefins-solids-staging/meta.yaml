@@ -1,0 +1,78 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.14
+slug: bos-methanol-olefins-solids-staging
+title: "Bos, Tromp and Akse (1995): what a second solids stage does in a methanol-to-olefins fluidised bed"
+section: C
+status: published
+tier: T1
+priority: P2
+structures: [S2, S7, S11]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bos, A. N. R.", "Tromp, P. J. J.", "Akse, H. N."]
+  year: 1995
+  title: "Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection"
+  container: "Industrial & Engineering Chemistry Research 34(11), 3808-3816"
+  doi: "10.1021/ie00038a018"
+  note: >
+    Read from the page images (journal page = PDF page + 3807): Table 1 (p. 3809), Eqs. 1 to 21 and Fig. 2
+    (pp. 3810-3811), Table 2 and Eq. 22 (p. 3812), Eq. 23 (p. 3813), Eqs. 31 to 34 and Fig. 5 (p. 3814), Eqs. 37 and 38 and
+    Figs. 6 and 8 (p. 3815). The averaged bed, the closed beds, the gas paths and the coke ratio are the
+    page's own. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  - authors: ["Danckwerts, P. V."]
+    year: 1953
+    title: "Continuous flow systems. Distribution of residence times"
+    container: "Chemical Engineering Science 2(1), 1-13"
+    doi: "10.1016/0009-2509(53)80001-1"
+    note: "Eq. 5 (p. 3): the ages in a steady vessel from the ages at its exit."
+  - authors: ["Li, H.", "Yuan, X.", "Gao, M.", "Ye, M.", "Liu, Z."]
+    year: 2019
+    title: "Study of catalyst coke distribution based on population balance theory: application to methanol to olefins process"
+    container: "AIChE Journal 65(4), 1149-1161"
+    doi: "10.1002/aic.16518"
+    note: >
+      Population balance of coke in methanol-to-olefins beds: Eq. 10 and its solution Eq. 11 (p. 1151), two
+      connected beds in Eqs. 38 to 42 (p. 1155).
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 99
+datasets:
+  - bos1995-table1.csv
+  - bos1995-table2.csv
+  - bos1995-fig5.csv
+  - bos1995-fig6.csv
+  - bos1995-fig8.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the rows of the one-stage, older-first and fresh-first beds are met by the population balance, a different scheme"
+  - "population balance against the dose route: orders near 2 and the extrapolated limit, three beds, 1 to 60 min"
+  - "coke leaving equals coke made in every closed bed; with Eq. 38 the ratio is 1.26 to 2.48"
+  - "closed form of the coke ratio (exponential integral) against quadrature"
+  - "Table 2 against the measured selectivities of Table 1, and the printed sentence on the one-stage bed (p. 3815)"
+  - "each claim that is not structural has a break row that moves it"
+
+adds: >
+  The staged bed as one Newton system: coke distribution of every stage, gas profiles, dose rates and contact time,
+  with coke conserved on every grid (ConvFluxTVD, construct_div, NumJac, BlockLayout, newton). The paper's own
+  beds are quadratures and need no pymrm. The population balance of coke is known (Li et al. 2019); the open coke
+  balance of Eq. 38 and the gains with a closed one are the page's results.
+
+agreement: >
+  Table 2 meets the measured Table 1 to 1.9 points rms and the printed one-stage sentence. It misses the one-stage
+  curves of Fig. 6 by 0.91 points rms, more than the reading error; the cause is not established. The values are
+  printed on the page and checked by CI.
+
+caveats: >
+  Figs. 5, 6 and 8 are curves the paper computed, not measurements, and no staged bed was measured. The gas path
+  through two stages is not printed in the paper; the three paths are the page's choice. The inlet methanol pressure
+  of 1.7 bar is inferred. The gains hold at 99 % conversion with the printed constants; the size of the loss
+  against Eq. 38 at equal mean coke depends on the constants.

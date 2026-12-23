@@ -165,10 +165,10 @@ K.update(eberly_n_early=0.77, eberly_n_late=0.55)
 # [`B2.2`](../B2.2-froment-bischoff-coking/)) argue that once coke lays down as
 # a *profile* along a bed, an activity correlated only with time is ill-posed,
 # and their Section 7(a) checks their mechanisms against the very exponent range
-# this paper prints. `B2.2` established which of their mechanism/activity pairs
-# can reach the Voorhies exponents; that finding is `B2.2`'s and is not restated
-# here, this page owns the original law, its tables, and its own printed
-# claims. `B2.3` (Levenspiel's deactivation orders) continues the ladder.
+# this paper prints. `B2.2` computes the exponents of their mechanisms and finds
+# that the Voorhies range does not separate coke made from the reactant from coke
+# made from the product; this page owns the original law, its tables, and its own
+# printed claims. `B2.3` (Levenspiel's deactivation orders) continues the ladder.
 #
 # **What this page deliberately does not do.** The fixed-bed carbon-vs-time
 # points (Fig. 1), the conversion–yield points (Fig. 3), the conversion–time
@@ -1705,7 +1705,9 @@ bookkeeping ($C_f = C_c/(W\theta/60)$). Two warnings, both measured above:
 
 **If your deactivation model consumes this law downstream** (activity against time-on-stream), read
 [`B2.2`](../B2.2-froment-bischoff-coking/) first: once coke forms a profile along a bed, a time-only activity is
-ill-posed, and `B2.2` maps which coking mechanisms can and cannot reproduce the exponent band printed here.
+ill-posed, and `B2.2` shows that both parallel and consecutive coking can give the exponent band printed here: the
+parallel case only with the exponential law and the coking reaction deactivated as well, since with the hyperbolic law
+the exponent stays above 0.5.
 `B2.3` (Levenspiel) and `B2.4` (Beeckman–Froment) continue the ladder.
 
 **Transcription reuse:** the three CSVs under `data/` carry Tables I and II and every printed constant with

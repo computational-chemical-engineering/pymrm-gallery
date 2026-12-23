@@ -496,7 +496,7 @@ structural and now supports nothing.
 | `A4.5` Fuller–Schettler–Giddings | The held-out test the authors said was impossible: LOO +31 % | text layer silently altered 24 of 340 digits; φ′ impossible as printed |
 | `A4.6` Chapman–Enskog | 3.65 % is a joint statement about theory *and* parameter provenance | same theory: 4.13 % (viscosity-fit constants) vs 10.23 % (virial) |
 | `B1.7` Mears criteria | Passing three criteria at once still admits **11.15 %** | every extremum root-found after two rounds of grid-limited numbers |
-| `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38–0.7 provably unreachable by parallel-exponential (≥ 1) |
+| `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38 to 0.7 not reached by parallel-exponential (at least 1) while the coking reaction is not deactivated; all five passed when it is |
 | `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper), by a published transformation: Problem 4.2 of Froment, De Wilde and Bischoff (2011) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
 | `C1.1` LHHW (Hougen & Watson) | A 1946 worksheet error diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h structurally inseparable at this design |
 | `C1.3` Mars–van Krevelen | **Every tabulated number is SO₂**; the aromatic rate constants are in figures only | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
@@ -528,11 +528,11 @@ structural and now supports nothing.
 | `B1.4` Weisz–Prater criterion | The inverse problem: what an observed rate can tell you | Non-uniqueness *inside* the safe band: one Φ below 1 can fit steady states whose η differ by a factor 100.7 |
 | `H1.1` Sieverts permeation | The half-power law in its own right | α_H derived, not quoted; Figure 1's printed bore breaks the circularity |
 | `A4.4` Knudsen / Bosanquet | Bosanquet is exact under Knudsen control, worst under bulk | `D_Bos/D₁ = 1 + (ρ−1)x₁/(1+Kn)`, re-derived independently |
-| `D2.1` Barkelew diagram | The collapse drifts | τ_m 1.2879→1.1622 over S = 4–200, Richardson-extrapolated |
+| `D2.1` Barkelew diagram | One chart in two groups | the reduction to N and S is exact under the chart's conditions; only the hot spot at the critical point drifts, τ_m 1.2879→1.1622 over S = 4–200, Richardson-extrapolated |
 | `A4.3` Dusty gas model | The n-component form and the viscous term | Wall term proved to make [B] invertible; viscous flow lowers the centre pressure by at most 0.64 % in pores of 1 nm to 100 µm (hydrogen at 1 atm) |
 | `A1.1` Ergun | Four correlations on the data in Ergun's Figure 7 | **experimental** — k₁ = 151.9, k₂ = 1.697 vs his 150 and 1.75 |
 | `G1.7` Wammes–Westerterp | High-pressure trickle-bed hydrodynamics | **experimental** — 2.9 % holdup vs the paper's own 8 % |
-| `F3.5` CO₂–amine absorption | A reconstruction, with the evidence against it reported too | J_u within 3.8 %; desorption *favours* the printed constants |
+| `F3.5` CO₂–amine absorption | A reconstruction, with the evidence against it reported too | J_u within 3.8 %; the desorption case argues against the scalar on K_c2 only: the printed constants meet both desorption numbers but miss the bulk CO₂ |
 | `G1.8` Trickle-bed partial wetting | The legend is offset one row against the curves | Separability forces the spacing; three curves land on printed values |
 | `A2.1` Danckwerts BCs (covers `A2.2`) | The canonical outward-normal case | Closed form at order 2.00; the outlet trap is *undetectable* |
 | `A1.7` Geldart classification | The boundaries, and what his own table says | **experimental** — but a null predictor scores 19/21, so 2-of-3 is the claim |

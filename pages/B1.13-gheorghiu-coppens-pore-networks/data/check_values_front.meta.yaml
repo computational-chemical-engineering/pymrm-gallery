@@ -1,0 +1,38 @@
+dataset_id: check-values-front
+title: Independent check values for the comparisons at a given catalyst content and for the number of pores
+status: complete
+source:
+  authors:
+  - Gheorghiu, S.
+  - Coppens, M.-O.
+  year: 2004
+  title: Optimal Bimodal Pore Networks for Heterogeneous Catalysis
+  container: AIChE Journal 50(4), 812-820
+  doi: 10.1002/aic.10076
+  access: The equations are Eqs. 1-4 and the Notation of the paper (pp. 813-819). The self-similar network with equal
+    blocks, the Richardson limits and the series for the solid square are the page's own. The values are computed from
+    these equations by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the build agent''s script b113_check_values_f13.py, on the finite elements and
+    the energy gradient of the plan agent''s b113_check_values.py (no pymrm, no page code); each network is optimised
+    there anew, 2026-12-23'
+  date: '2026-12-23'
+  estimated_error: as check_values.csv; optimised on elements of order 3, evaluated on order 5
+conditions: 'As check_values.csv, phi* = 100. n1: catalyst content over that of the best network where the yield, re-optimised,
+  is 1 % lower. n2: 7 x 7 and 31 x 31 pores, best over self-similar yield and self-similar over best effectiveness factor.
+  n3: best over self-similar yield at the catalyst content of the best self-similar network. n4: best uniform 31 x 31
+  over best 15 x 15 yield.'
+notes: 13 rows; written with the page, by the same agent, on a different discretisation and gradient.
+columns:
+- name: name
+  unit: '-'
+  description: quantity, as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

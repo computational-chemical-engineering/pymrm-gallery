@@ -1,0 +1,41 @@
+dataset_id: gheorghiu-coppens-2004-fig6
+title: 'Fig. 6 of Gheorghiu and Coppens (2004): dimensionless yield against Thiele modulus'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves or drawings of the paper, not measurements.
+source:
+  authors:
+  - Gheorghiu, S.
+  - Coppens, M.-O.
+  year: 2004
+  title: Optimal Bimodal Pore Networks for Heterogeneous Catalysis
+  container: AIChE Journal 50(4), 812-820
+  doi: 10.1002/aic.10076
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 6, journal page 818 (PDF page 7)
+  tool: poppler pdfimages + the planner's script digitise_gc.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/b113_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Log axes calibrated on the ticks of all four sides (skew
+    removed). Solid line: centre at equal steps of log phi*. Dotted line: centres of the dots.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: +-1 px; 1 px = 0.0049 decades in Y* and 0.0033 decades in phi*
+  completeness: 26 points of the solid line, 51 dots; the inset and overlapping parts are left out
+  resolution: 300 ppi 1-bit figure bitmap
+conditions: Computed curves of the paper, not measurements. 15 x 15 pores, porosity 0.5, DK/De = 2000. The curves follow
+  with the pellet side in Eq. 3 and half the side in the pore diffusivity.
+columns:
+- name: network
+  unit: '-'
+  description: 'network drawn: uniform, fractal or (Fig. 5) the overall optimum'
+- name: phi_star
+  unit: '-'
+  description: Thiele modulus read from the axis; the drawn curves follow with the length of Eq. 3 as stated under conditions
+- name: Y_star
+  unit: '-'
+  description: dimensionless yield Y/(De C0)

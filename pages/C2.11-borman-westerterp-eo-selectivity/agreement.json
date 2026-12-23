@@ -88,6 +88,27 @@
       "rtol": 0.005,
       "unit": "%"
     },
+    "sigma_T_Ffit_pct": {
+      "kind": "value",
+      "value": 69.99827937468608,
+      "rtol": 0.005,
+      "unit": "%",
+      "note": "model III with the fitted factor at the Figure 6 condition"
+    },
+    "sigma_T_modelI_pct": {
+      "kind": "value",
+      "value": 73.47690036804495,
+      "rtol": 0.005,
+      "unit": "%",
+      "note": "model I as printed (adsorption constants at 476 K) at the Figure 6 condition"
+    },
+    "sigma_T_modelII_pct": {
+      "kind": "value",
+      "value": 68.57510189789045,
+      "rtol": 0.005,
+      "unit": "%",
+      "note": "model II as printed (adsorption constants at 476 K) at the Figure 6 condition"
+    },
     "fig6_F1_min_pct": {
       "kind": "value",
       "value": 99.54520177911573,
@@ -140,6 +161,26 @@
       "value": 0.08350853284909476,
       "rtol": 0.2,
       "unit": "selectivity points"
+    },
+    "fig6_curves_min_pct": {
+      "kind": "bound",
+      "value": 65.9,
+      "min": 65.85000000000001,
+      "max": 65.95,
+      "basis": "identity",
+      "structural": true,
+      "unit": "%",
+      "note": "end of the digitised curves of the committed CSV; no break row can change the data file"
+    },
+    "fig6_curves_max_pct": {
+      "kind": "bound",
+      "value": 74.7,
+      "min": 74.65,
+      "max": 74.75,
+      "basis": "identity",
+      "structural": true,
+      "unit": "%",
+      "note": "end of the digitised curves of the committed CSV; no break row can change the data file"
     },
     "fig6_n_points": {
       "kind": "exact",
@@ -314,6 +355,65 @@
       "value": 1.0773855923992048,
       "rtol": 0.1,
       "unit": "selectivity points"
+    },
+    "water_sigma_rise_500K_pts": {
+      "kind": "value",
+      "value": -0.7041781226681199,
+      "rtol": 0.05,
+      "unit": "selectivity points",
+      "note": "water 0 to the Table 3 maximum at 500 K, factor of 476 K"
+    },
+    "water_sigma_rise_527K_pts": {
+      "kind": "value",
+      "value": -2.3018466420028916,
+      "rtol": 0.05,
+      "unit": "selectivity points",
+      "note": "water 0 to the Table 3 maximum at 527 K, factor of 476 K"
+    },
+    "water_sign_change_K": {
+      "kind": "value",
+      "value": 490.02394250728196,
+      "rtol": 0.002,
+      "unit": "K",
+      "note": "temperature at which the effect of water over its plotted range changes sign"
+    },
+    "r2_max_table3_527K": {
+      "kind": "value",
+      "value": 1.3919686462729044e-05,
+      "rtol": 0.02,
+      "unit": "mol/(kg s)",
+      "note": "largest model III combustion rate as printed over the ranges of Table 3 at 527 K"
+    },
+    "r1_max_over_F_table3_527K": {
+      "kind": "value",
+      "value": 1.90450740438742e-05,
+      "rtol": 0.02,
+      "unit": "mol/(kg s)",
+      "note": "largest model III epoxidation rate as printed over the ranges of Table 3 at 527 K, divided by the factor of Figure 6"
+    },
+    "fig4a_r1_max_read": {
+      "kind": "exact",
+      "value": 0.0003,
+      "structural": true,
+      "note": "hand read of Figure 4a, p. 55, at 400 ppi, to 5 %; no break row can move a reading"
+    },
+    "fig4a_read_err_pct": {
+      "kind": "exact",
+      "value": 5.0,
+      "structural": true,
+      "note": "reading error of the Figure 4a maximum, 5 pixels of 299 per decade, taken as 5 %"
+    },
+    "fig4b_r2_max_read": {
+      "kind": "exact",
+      "value": 0.00042,
+      "structural": true,
+      "note": "hand read of Figure 4b, p. 55, at 400 ppi, to 5 %; no break row can move a reading"
+    },
+    "fig4b_read_err_pct": {
+      "kind": "exact",
+      "value": 5.0,
+      "structural": true,
+      "note": "reading error of the Figure 4b maximum, 5 pixels of 288 per decade, taken as 5 %"
     },
     "KW2_over_KW1": {
       "kind": "value",
@@ -675,6 +775,23 @@
       "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
       "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2"
     ],
+    "sigma_T_Ffit_pct": [
+      "r2 factor fixed at 1 (Table 6 as printed)",
+      "r2 factor fixed at 100",
+      "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r2 T_act 14650 read as 16450"
+    ],
+    "sigma_T_modelI_pct": [
+      "selectivity without the factor 1/2, r1/(r1 + r2)",
+      "Figure 6 evaluated at 485 K",
+      "Table 6 model I r2 k_inf 1.42e6 read as 1.42e5"
+    ],
+    "sigma_T_modelII_pct": [
+      "selectivity without the factor 1/2, r1/(r1 + r2)",
+      "Figure 6 evaluated at 485 K",
+      "Table 6 model II r2 k_inf 8.1e9 read as 7.6e9"
+    ],
     "fig6_F1_min_pct": [
       "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
       "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2"
@@ -973,6 +1090,55 @@
     ],
     "water_sigma_rise_pts": [
       "r2 factor fixed at 1 (Table 6 as printed)",
+      "Figure 6 evaluated at 485 K",
+      "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r1 and r2 product constants swapped (model III)",
+      "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 T_ads,W 840 read as 940",
+      "Table 6 r2 T_act 14650 read as 16450",
+      "Table 6 r2 K_C 98.5 read as 89.5",
+      "Table 6 r1 K_O 84.8 read as 48.8"
+    ],
+    "water_sigma_rise_500K_pts": [
+      "r2 factor fixed at 1 (Table 6 as printed)",
+      "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r1 and r2 product constants swapped (model III)",
+      "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 K_E,inf 2.05e-7 read as 2.50e-7",
+      "Table 6 r1 T_ads,W 840 read as 940",
+      "Table 6 r2 T_act 14650 read as 16450",
+      "Table 6 r2 K_C 98.5 read as 89.5",
+      "Table 6 r1 K_O 84.8 read as 48.8"
+    ],
+    "water_sigma_rise_527K_pts": [
+      "r2 factor fixed at 1 (Table 6 as printed)",
+      "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r1 and r2 product constants swapped (model III)",
+      "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 T_ads,W 840 read as 940",
+      "Table 6 r2 T_act 14650 read as 16450",
+      "Table 6 r2 K_C 98.5 read as 89.5",
+      "Table 6 r1 K_O 84.8 read as 48.8"
+    ],
+    "water_sign_change_K": [
+      "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 T_ads,W 840 read as 940",
+      "Table 6 r2 K_C 98.5 read as 89.5",
+      "Table 6 r1 K_O 84.8 read as 48.8"
+    ],
+    "r2_max_table3_527K": [
+      "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r1 and r2 product constants swapped (model III)",
+      "Table 6 r2 T_act 14650 read as 16450"
+    ],
+    "r1_max_over_F_table3_527K": [
+      "r2 factor fixed at 1 (Table 6 as printed)",
+      "r2 factor fixed at 100",
+      "selectivity without the factor 1/2, r1/(r1 + r2)",
       "Figure 6 evaluated at 485 K",
       "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
       "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
