@@ -1747,3 +1747,15 @@
   metric: r4_fig4_min_rel_dev
   date: 2026-12-23
   reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
+- page: B3.5
+  metric: r2_lambda_k_only
+  date: 2026-12-23
+  reason: "the old README stated 30.30 half-widths for the k column alone; the new opening and README no longer make that statement (the page asks which law describes the measured points), and the value is still computed and printed in R2"
+- page: B3.5
+  metric: r3_ratio_T550
+  date: 2026-12-23
+  reason: "the old README stated the ratio 0.61 of the gap in X_r to the gap within ten cycles at 550 C; the new text gives the gap within ten cycles and its split into k and X_r instead, and the ratio is still computed and printed in R3"
+- page: B3.5
+  metric: r3_ratio_T450
+  date: 2026-12-23
+  reason: "the old README stated the same ratio, 1.10, at 450 C; the new text gives the gap within ten cycles and its split into k and X_r instead, and the ratio is still computed and printed in R3"
