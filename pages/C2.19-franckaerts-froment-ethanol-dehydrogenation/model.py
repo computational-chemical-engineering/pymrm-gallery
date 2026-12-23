@@ -482,7 +482,8 @@ def _mixed_feeds(cfg, data, T):
         for n in ("measured", "calculated"):
             R, g = bounded_min(lambda q: T.gap(column(q, s, n)), 1.95, 2.05, 201)   # noqa: B023
             out.append(dict(rates=s, norm=n, R=R, gap=g, g1987=T.gap(column(cfg.R_usual, s, n)), g2000=T.gap(column(cfg.R_line, s, n)),
-                            m2000=float(column(cfg.R_line, s, n).mean())))
+                            m2000=float(column(cfg.R_line, s, n).mean()),
+                            a2000=float(2 * column(cfg.R_line, s, n).mean() - T.column(cfg.R_line, s, n).mean())))
     return out
 
 
@@ -900,6 +901,7 @@ def _claims_rivals6(R, cfg):
     D.update(_span("mixed_R", [m["R"] for m in R["mixed"]]))
     D.update(_span("mixed_gap", [m["gap"] for m in R["mixed"]]))
     D.update(_span("mixed_mean", [m["m2000"] for m in R["mixed"]]))
+    D.update(_span("mixed_alone", [m["a2000"] for m in R["mixed"]]))
     D.update(_span("scatter", R["scatter"].values()))
     return D
 

@@ -270,6 +270,16 @@
       "value": 14.029051072824975,
       "rtol": 0.001
     },
+    "mixed_alone_lo": {
+      "kind": "value",
+      "value": 15.938067212184427,
+      "rtol": 0.001
+    },
+    "mixed_alone_hi": {
+      "kind": "value",
+      "value": 20.022753180901404,
+      "rtol": 0.001
+    },
     "c17_mean_200_lo": {
       "kind": "value",
       "value": 7.0990208875785825,
@@ -935,6 +945,12 @@
     "mixed_mean_hi": [
       "intercept of k 16.35 instead of 16.25, Table 6",
       "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_alone_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6"
+    ],
+    "mixed_alone_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6"
     ],
     "c17_mean_200_lo": [
       "intercept of k 16.35 instead of 16.25, Table 6",

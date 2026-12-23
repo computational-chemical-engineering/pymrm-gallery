@@ -26,12 +26,12 @@
 #
 # **Catalog ID:** `C2.19` · **Structures:** `S2` · **Tier:** T2
 #
-# **The rate constants that Franckaerts and Froment (1964) give for the dehydrogenation of ethanol belong with a gas
-# constant of 2.00 cal/(mol K), not the usual 1.987, with which the rate constant $k$ comes out 9 to 10 % too low.** The paper
-# prints energies in cal/mol but no gas constant. All 11 of its Arrhenius lines lie closer to their own tables with 2.00,
-# although their slopes alone fit 1.987 better. With 2.00 and the constants of eq. (16), the 29 conversions at 275 °C
-# printed in Froment's textbook come out 2.6 % low on average in a plug-flow reactor, with 1.987 7.8 % low. The constants
-# rest on ethanol-water azeotrope feed at 1 to 10 atm and 225 to 285 °C, and on a few feeds with acetaldehyde at 1 and 3 atm.
+# **The Arrhenius equations that Franckaerts and Froment (1964) give for ethanol dehydrogenation, with energies in cal/mol
+# and no gas constant, belong with 2.00 cal/(mol K), not the usual 1.987, which makes the rate constant $k$ 9 to 10 % too low.**
+# All 11 lines lie closer to their own tables with 2.00,
+# though their slopes alone fit 1.987 better. With 2.00 and the paper's final equations (eq. 16), the 29 conversions at 275 °C
+# in Froment's textbook come out 2.6 % low on average, with 1.987 7.8 % low. The constants
+# rest on azeotropic ethanol-water feed at 1 to 10 atm and 225 to 285 °C, and on four feeds with acetaldehyde at 1 and 3 atm.
 #
 # - **Use.** If you use these constants, take $E/R_g$ from the section "The constants without a gas constant".
 # - **The paper's Table 6.** For the azeotropic feed the mean deviation of the initial rates (rebuilt from Table 1 or read
@@ -291,7 +291,7 @@ say("**How the lines were made.** The paper says \"method of least squares\" of 
     "them with <<c3_min:.4f>> to <<c3_max:.4f>>.")
 say("**Counter-evidence: the slopes.** $E'$ over the least-squares slope of the cells is <<slope_min:.3f>> to "
     "<<slope_max:.3f>>, all below 2.00, and in root mean square closer to 1.987 (<<slope_rms_usual:.0f>> against <<slope_rms_line:.0f>> cal/mol). "
-    "Within the rounding of $E'$ (10 cal/mol) and of the cells (0.01) the slopes allow 1.987 for <<slope_ok_usual:d>> of 11 lines and 2.00 for <<slope_ok_line:d>> of 11. "
+    "Within the rounding of $E'$ (10 cal/mol) and of the cells (0.01) the slopes allow 1.987 for <<slope_ok_usual:d>> of 11 lines and 2.00 for <<slope_ok_line:d>> of 11 (6 if 0 °C is taken as 273 K). "
     "The level of the lines goes with 2.00: for all <<c1_closer:d>> of 11 the line passes closer to the mean of its cells with 2.00, and Fig. 6 (DIGITISED) gives <<c3_min:.4f>> to <<c3_max:.4f>>. "
     "And what 1.987 does to $k$, <<k_low_min_pc:.1f>> to <<k_low_max_pc:.1f>> % too low from 285 to 225 °C, lies inside the 95 % limits printed for "
     "$k$ in Table 5 (<<l5a:.0f>> to <<l5b:.0f>> %).",
@@ -367,7 +367,7 @@ say("**The second column (<<t6all:.1f>> %) cannot be tested here.** It needs rat
 # %% [markdown]
 # ### The 29 printed conversions, recalculated in the reactor
 #
-# The paper's programme ends at $W/F_{A0}$ = 1.6 (p. 810) and three of these runs lie beyond it, so it is not known whether they
+# The paper's programme ends at $W/F_{A0}$ = 1.6 (p. 810) and three of these runs lie beyond it, so it is not known whether those three
 # belong to the experiments behind the constants; this is a recalculation, not an independent test. The
 # lines are the pymrm reactor on its finest grid.
 
@@ -491,7 +491,7 @@ say("**Two sites are ahead of three, but the margin depends on the data and the 
     "Adsorption control, desorption control and a single site have at least <<ol:.1f>> times the sum of squares.", ol=np.floor(10 * D0["other_laws_min"]) / 10)
 _d = [q[_L[0]][0] for q in B["rival_table"].values()] + [B["one_T"][_L[0]]]
 assert sum(v < 1 for v in _d) == 1
-say("**These data cannot tell whether hydrogen dissociates.** All runs have $p_R = p_S$. A law with the terms $K_R p_R + \\sqrt{K_S p_S}$ contains the paper's law as $K_S = 0$, "
+say("**These data cannot tell whether hydrogen dissociates.** All runs used here are azeotropic feed, with $p_R = p_S$; the paper's runs with acetaldehyde in the feed, where the two differ, are not printed. A law with the terms $K_R p_R + \\sqrt{K_S p_S}$ contains the paper's law as $K_S = 0$, "
     "so it fits at least as well: <<kr_diss_66:.2f>> times the sum of squares of two sites on the full set, <<kr_diss_conv:.2f>> times on the 66 conversions alone. "
     "The columns \"$K_R = 0$, H2 diss.\" of the table are a narrower law, in which acetaldehyde does not adsorb and only dissociated hydrogen does. "
     "That law has <<a:.2f>> times the sum of squares on the full set and <<b:.2f>> times on the 29 printed conversions; with $K(T)$ refitted too the ratio is "
@@ -573,7 +573,7 @@ SPEC = [  # (name, kind, options)
     ("c17_pairs_min", "bound", dict(min=5.0, basis=CH, note="points, smallest gap with 2.00 over 16 pairs of lines, two divisors")),
     ("c17_pairs_max_R", "value", V(1e-4)), ("loo_lo", "value", V(1e-4)), ("loo_hi", "value", V(1e-4)),
     ("rival_fk_lo", "value", V(1e-3)), ("rival_fk_hi", "value", V(1e-3)), ("rival_shift_lo", "value", V(1e-3)), ("rival_shift_hi", "value", V(1e-3)),
-    ("mixed_mean_lo", "value", V(1e-3)), ("mixed_mean_hi", "value", V(1e-3)), ("c17_mean_200_lo", "value", V(1e-3)), ("c17_mean_200_hi", "value", V(1e-3)),
+    ("mixed_mean_lo", "value", V(1e-3)), ("mixed_mean_hi", "value", V(1e-3)), ("mixed_alone_lo", "value", V(1e-3)), ("mixed_alone_hi", "value", V(1e-3)), ("c17_mean_200_lo", "value", V(1e-3)), ("c17_mean_200_hi", "value", V(1e-3)),
     ("mixed_R_lo", "value", V(1e-4)), ("mixed_R_hi", "value", V(1e-4)), ("mixed_gap_lo", "value", V(1e-3)), ("mixed_gap_hi", "value", V(1e-3)),
     ("scatter_lo", "value", V(1e-3)), ("scatter_hi", "value", V(1e-3)),
     ("c4_mean_usual", "bound", dict(max=-0.06, basis=CH, note="29 PRINTED conversions, 1.987")),
@@ -736,8 +736,8 @@ say("- **Use $E/R_g$** = 8155 ($k$), 2945 ($K_A$), 5535 ($K_R$) and 3425 K ($K_S
     "- **Use this $K(T)$ with these constants, and do not extrapolate it.** The paper used its own $K$ to obtain them (eq. 6). The line of Fig. 2 has a slope of <<s:.0f>> K (<<h:.0f>> kJ/mol) and is empirical for 225 to 285 °C; "
     "the textbook uses 70 kJ/mol for the heat of this reaction (p. 172). They differ inside the range as well: from 225 to 285 °C the line raises $K$ <<kfac:.0f>> times, 70 kJ/mol <<kfac70:.1f>> times.\n"
     "- **For the azeotropic feed, do not take 15.8 % as the error of these equations with the $E/R_g$ above.** There the initial rates deviate by <<lo:.1f>> to <<hi:.1f>> % on average, "
-    "and the 66 conversions by <<c66:.1f>> % (root mean square). For feeds with acetaldehyde no measured rate is printed; against rates rebuilt from Table 4 the deviation is larger "
-    "(<<mlo:.1f>> to <<mhi:.1f>> % when these feeds carry half of the weight), so the smaller figures do not apply there. The 21.8 % that the paper prints for all rates is not tested here.\n"
+    "and the 66 conversions by <<c66:.1f>> % (root mean square). For feeds with acetaldehyde no measured rate is printed; against rates rebuilt from Table 4 (model values) the four feeds of p. 810 at 1 and 3 atm "
+    "deviate by <<alo:.1f>> to <<ahi:.1f>> % on average (divided by the rebuilt or by the calculated rate), so the smaller figures do not apply there. The 21.8 % that the paper prints for all rates is not tested here.\n"
     "- **Range of the constants.** They rest on the ethanol-water azeotrope at 1 to 10 atm and on feeds with 4.0 to 18.3 mole % acetaldehyde at 1 and 3 atm (p. 810). No printed feed contains hydrogen and $K_S$ is not significant: "
     "with 1 mol of hydrogen per mol of ethanol at 275 °C, 3 atm and 0.6 g h/mol, $K_S$ between 0 and its printed upper limit (<<ksh:.2f>> 1/atm, p. 815) gives conversions from <<xh0:.2f>> to <<xh1:.2f>> "
     "(<<xh_eq:.2f>> with eq. (16)). Water was varied up to 22.8 mole % (p. 815) and has no adsorption term here; a feed with more water is outside the data.\n"
@@ -746,7 +746,7 @@ say("- **Use $E/R_g$** = 8155 ($k$), 2945 ($K_A$), 5535 ($K_R$) and 3425 K ($K_S
     "$F_A + F_R$ is then not constant, so the third value of `solve` is no longer a check.\n"
     "- **Related pages:** `C1.1` (choosing between mechanisms), `C2.1`, `C2.5` and `C2.9` (printed kinetics tested against their own data), `C2.10`.",
     kfac=DATA.k_line(285) / DATA.k_line(225), kfac70=math.exp(70e3 / M.R_SI * (1 / 498.16 - 1 / 558.16)),
-    mlo=D0["mixed_mean_lo"], mhi=D0["mixed_mean_hi"], ksh=_ksh, xh0=_xh[0.0], xh1=_xh[_ksh], xh_eq=_xh["eq16"],
+    alo=D0["mixed_alone_lo"], ahi=D0["mixed_alone_hi"], ksh=_ksh, xh0=_xh[0.0], xh1=_xh[_ksh], xh_eq=_xh["eq16"],
     a=np.ceil(1000 * D0["reuse_k_dev"]) / 10, b=100 * B["reuse_k_dev_usual"], s=round(_sl, -2), h=_sl * M.R_SI / 1e3,
     kr=100 * abs(_KR[_i]), krt=M.TEMPS[_i], lo=D0["c16_line_lo"], hi=D0["c16_line_hi"], c66=_all66)
 
