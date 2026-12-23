@@ -31,7 +31,7 @@
 # takes the temperature as uniform across the heat flow. At an open frontal area of 0.7 it is 2.86 % too high for a
 # solid 5.4 times as conductive as the gas, and 10.45 % for one 1000 times as conductive. In the paper's
 # example, a honeycomb 40 channel pitches in diameter and length, heated through its outer wall, this excess
-# raises the heat taken up by the gas at the ratio 1000 by at most 4.11 % (constant properties, largest value
+# raises the heat taken up by the gas at the ratio 1000 by 4.11 % (constant properties, largest value
 # found over the paper's range of Nusselt numbers). There it is a larger error than a radial grid with one cell
 # per ring of channels, this page's stand-in for the paper's discrete model; at 5.4 the grid is the larger error.
 # The order at 5.4 belongs to this length and flow rate: the paper itself finds significant differences between
