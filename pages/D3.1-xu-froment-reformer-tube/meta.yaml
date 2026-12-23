@@ -62,4 +62,4 @@ caveats: >
   Part II's activity level, equilibrium constants, furnace model and pressure-drop inputs are
   not printed and enter as page choices. Fig. 3's conversion axis is read as (x + zeta)/(1 + zeta), a
   reading the paper does not state. The Shomate H2 row is applied above its
-  1000 K range, up to 1122 <!-- claim: R4_low_T_max --> K in the tubes at a = 0.01.
+  1000 K range, up to 1122 <!-- claim: R4_low_T_max --> K in the tube at a = 0.005.

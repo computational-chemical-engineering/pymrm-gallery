@@ -30,9 +30,10 @@
 # and steam react over catalyst rings heated through the wall, and concluded that the heat flux
 # is the main limit on the conversion. **In this page's rebuild of their model the exit
 # conversion does follow the heat: at the 232 kW per tube that the page reads from their
-# profiles, one percent more heat raises it about 122 times as much as one percent more
-# catalyst activity when the wall flux is imposed, and about 42 times as much when the outer
-# wall temperature is imposed.** The ratio stays above ten for catalyst activities from 0.5 to
+# profiles, one percent more heat raises the conversion at the end of the heated length about
+# 122 times as much as one percent more catalyst activity when the wall flux is imposed, and
+# about 42 times as much when the outer wall temperature is imposed and the extra heat comes
+# from a hotter wall.** The ratio stays above ten for catalyst activities from 0.5 to
 # 2.246 times the reference value of the kinetics and in every other sweep of the page; for a
 # catalyst a hundred times less active it does not. The paper does not print the activity, the
 # equilibrium constants or the furnace model, so these are choices of this page. Every
@@ -703,7 +704,8 @@ print(f"V5: rates against C2.1's XuFroment.rates, worst relative gap {V5['V5_rat
 # have reacted with steam to CH4, CO2 and H2, a step that Part II does not describe. The
 # natural gas itself carries more carbon than the 5.168 kmol/h of equivalent CH4, and that
 # extra carbon is the added CO2: with 5.168 kmol/h of CH4 given, the C, O and H balances over
-# the Nm³ flows (22.414 m³/kmol) predict the three printed ratios. Fig. 7's
+# the Nm³ flows (22.414 m³/kmol) predict the three printed ratios when the CH4 entry is the 81.4 vol. % of
+# the 2011 reprint (Part II prints 81.5). Fig. 7's
 # surface composition confirms that the simulation used this feed: x and y follow from its
 # CO/CH4 and CO2/CH4, and the printed ratios then predict its H2O/CH4 and H2/CH4.
 
@@ -727,6 +729,8 @@ r1 = pd.DataFrame([
 ], columns=["quantity", "recomputed", "printed or read"])
 show(r1, "d31r1", "6g")
 
+_p7 = F7["x_0e-5m"]                                      # surface partial pressures; nitrogen from the CH4 balance
+F7_SUM = float(_p7[["CH4", "H2O", "H2", "CO", "CO2"]].sum() + _p7["CH4"] * N0[5] / (1 - FIG["F7_x_from_surface"]))
 say(f"**The feed.** The balances after pre-conversion give CO2/CH4 = {TAB['T2_closed_CO2_CH4']:.4f}, H2O/CH4 = "
     f"{TAB['T2_closed_H2O_CH4']:.4f} and H2/CH4 = {TAB['T2_closed_H2_CH4']:.4f}, against {P('ratio_CO2_CH4')}, "
     f"{P('ratio_H2O_CH4')} and {P('ratio_H2_CH4')} printed. They use {Y_CH4_2011} vol. % CH4, the entry in the 2011 "
@@ -743,14 +747,16 @@ say(f"**The feed.** The balances after pre-conversion give CO2/CH4 = {TAB['T2_cl
     f"{TAB['ring_av_ratio_lateral_ends']:.5f}. The 2 mm layers on the lateral faces are "
     f"{TAB['ring_active_fraction']:.3f} of the ring's volume; the page's bed density counts all of it (A11).\n\n"
     f"**Fig. 3's conversion axis.** It is labelled x/(1 + ζ), with ζ = {N0[4]:g} the CO2/CH4 ratio of the feed. "
-    f"The page reads it as (x + ζ)/(1 + ζ), the feed's CO2 counted as converted; the paper does not say this. "
-    f"Reasons: (1) both conversion curves start together at {F30.CH4_axis:.3f} (± 0.003) at z = 0, where nothing "
-    f"has reacted, close to ζ/(1 + ζ) = {N0[4] / (1 + N0[4]):.3f}; (2) with the slope 1 + ζ and a free offset, the "
+    f"The page reads it as (x + ζ)/(1 + ζ), the feed's CO2 counted as converted; the paper does not say this, and the 2011 reprint keeps the label (p. 610). "
+    f"Reasons: (1) both conversion curves start together at {F30.CH4_axis:.3f} (± 0.003) at z = 0, where the "
+    f"conversion is zero (printed in the reprint, p. 606), close to ζ/(1 + ζ) = {N0[4] / (1 + N0[4]):.3f}; (2) with the slope 1 + ζ and a free offset, the "
     f"factors on K1 and K2 that Figs. 3 and 5 together imply vary least from 2 to 11.1 m for an offset of "
     f"{FIG['F3_axis_offset']:.3f} ({FIG['F3_axis_offset_lo']:.3f} to {FIG['F3_axis_offset_hi']:.3f} when one of the "
-    f"curves is moved by its reading error); (3) the energy at 0.25 and 0.75 m, below. Against it: the energy at 6 m; Fig. 7 at 4 m gives "
+    f"curves is moved by its reading error; below 2 m the CO content is a small difference of two readings, and Fig. 5's rows there are left out); (3) the energy at 0.25 and 0.75 m, below. Against it: the energy at 6 m; Fig. 7 at 4 m gives "
     f"x = {FIG['F7_x_from_surface']:.3f}, and Fig. 3 gives {FIG['F3_x_4m']:.3f} in this reading and "
-    f"{f3_at('CH4_axis', 4.0):.3f} read as x; and the figure's gas temperature starts at {F30.T_K:.0f} K, below Table 2's "
+    f"{f3_at('CH4_axis', 4.0):.3f} read as x (y = {FIG['F7_y_from_surface']:.3f} against {FIG['F3_y_4m']:.3f} and {f3_at('CO2_axis', 4.0):.3f}; "
+    f"with the nitrogen Fig. 7's partial pressures add up to {F7_SUM:.2f} bar where Fig. 3 has {float(np.interp(4.0, *FIG3_PT)):.2f} bar, so the two "
+    f"figures do not show quite the same state); the exit state of the tube, which fits both other readings better (R3); and the figure's gas temperature starts at {F30.T_K:.0f} K, below Table 2's "
     f"{CASE.T0} K, so at z = 0 neither reading closes the energy balance "
     f"({FIG['F3_excess_kW_0']:+.1f} kW in this reading, {FIG['F3_excess_kW_0_as_x']:+.1f} kW read as x).\n\n"
     f"**Fig. 3's energy.** Fig. 3's exit state is then x = {FIG['F3_x_exit']:.4f}, y = {FIG['F3_y_exit']:.4f} and holds "
@@ -1046,7 +1052,7 @@ plt.show()
 # %%
 def r3_study(case=None, z_split=4.0, reading="carbon"):
     case = CASE if case is None else case
-    Q = {"carbon": Q_BASE, "x": FIG["F3_duty_W_axis_as_x"]}[reading]
+    Q = {"carbon": Q_BASE, "x": FIG["F3_duty_W_axis_as_x"], "label": FIG["F3_duty_W_axis_times_1pz"]}[reading]
     res = tubes({("b", n): (case, ("q", flux_coef(Q)), FIG3_PT, n, None, False) for n in NS2})
     z = res[("b", 100)][0]
     Y = extrap(res, "b", NS2, z)
@@ -1084,6 +1090,7 @@ def r3_study(case=None, z_split=4.0, reading="carbon"):
 
 R3, SP3 = r3_study()
 R3X, SP3X = r3_study(reading="x")
+R3L, SP3L = r3_study(reading="label")
 R3K, SP3K = r3_study(case=KFIG_CASE)
 say(f"At 11.12 m the base tube gives x = {SP3(CASE.L_heat)[0]:.4f} against Fig. 3's "
     f"{FIG['F3_x_exit']:.4f} (difference {R3['R3_x_minus_fig3_1112']:+.4f}, "
@@ -1095,7 +1102,10 @@ say(f"At 11.12 m the base tube gives x = {SP3(CASE.L_heat)[0]:.4f} against Fig. 
     f"{R3K['R3_x_minus_fig3_1112']:+.4f} and {R3K['R3_T_minus_fig3_1112']:+.1f} K; the factors come from the "
     f"same figures, so this shows that Figs. 3 and 5 fit the model together, not that these are the authors' constants. Had the axis been read as x, the duty "
     f"would be {FIG['F3_duty_W_axis_as_x'] / 1e3:.1f} kW and the tube would give x = {SP3X(CASE.L_heat)[0]:.4f} "
-    f"({R3X['R3_x_minus_fig3_1112']:+.4f}) and T {R3X['R3_T_minus_fig3_1112']:+.1f} K. "
+    f"({R3X['R3_x_minus_fig3_1112']:+.4f}) and T {R3X['R3_T_minus_fig3_1112']:+.1f} K. Read as x/(1 + ζ), as labelled, the duty "
+    f"would be {FIG['F3_duty_W_axis_times_1pz'] / 1e3:.1f} kW and the tube would give x = {SP3L(CASE.L_heat)[0]:.4f} "
+    f"({R3L['R3_x_minus_fig3_1112']:+.4f}) and T {R3L['R3_T_minus_fig3_1112']:+.1f} K. Both other readings fit the exit better than the page's: "
+    f"evidence against it. The ratio of the elasticities hardly depends on the reading (R4 repeats it at the duty of the label). "
     f"For z > 4 m, {R3['R3_CH4_axis_outside_gt4']} of {R3['R3_CH4_axis_n_gt4']} x readings and "
     f"{R3['R3_T_K_outside_gt4']} of {R3['R3_T_K_n_gt4']} T readings lie outside the reading error; for "
     f"z ≤ 4 m, {R3['R3_CH4_axis_outside_le4']} of {R3['R3_CH4_axis_n_le4']} and "
