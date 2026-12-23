@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Knudsen diffusion and the Bosanquet relation"
-# description: "The Bosanquet formula 1/D = 1/D_K + 1/D_AB is exact only when the two gases cross in equal and opposite fluxes. Otherwise its error is largest under bulk control and fades only when the pore wall carries nearly all of the resistance: for A -> 2B in a pellet in pure A it is still 14 % too high in the effectiveness factor when the two resistances are equal."
+# description: "The Bosanquet formula 1/D = 1/D_K + 1/D_AB is exact only when the two gases cross in equal and opposite fluxes. Otherwise its error is largest under bulk control and, at a given composition, fades only when the pore wall carries nearly all of the resistance: for A -> 2B in a pellet in pure A it is still 14 % too high in the effectiveness factor when the two resistances are equal."
 # categories: [sec:A, struct:S3, tier:T0, data:tier6, phase:gas]
 # date: 2026-08-01
 # ---
@@ -31,17 +31,18 @@
 # pore wall to that of the collisions between molecules, and for a binary gas it is
 # exact at every pore size only when the two gases cross in equal and opposite
 # molar fluxes. Otherwise its error is largest when the wall resistance is
-# negligible, and fades only when the wall carries nearly all of the resistance.
-# Against the dusty gas model without viscous flow (a comparison of models, not with
+# negligible and, at a given composition, fades only when the wall carries nearly all
+# of the resistance. Against the dusty gas model without viscous flow and with the
+# pair diffusivity held at its surface value (a comparison of models, not with
 # measurements), it overestimates the effectiveness factor of a spherical pellet in
 # pure A with a fast reaction A → 2B (Thiele modulus 30) by 27.0 % when the wall
 # resistance is negligible, 14.1 % when the two resistances are equal and 2.7 % when
 # that of the wall is ten times larger; with 10 % A at the surface, the rest B, the
 # 27.0 % becomes 3.2 %. For hydrogen diffusing against nitrogen at equal pressure on
 # both sides (mole fractions 0.9 and 0.1) it underestimates the hydrogen flux by
-# 41.3 % when the wall resistance is negligible. Use it when the flux ratio minus
-# one (either sign), times the mole fraction, divided by one plus the wall-to-molecular resistance
-# ratio, is below the error you accept; otherwise use the full binary relation,
+# 41.3 % when the wall resistance is negligible. Use it when the moles of the other
+# gas crossing per mole of this one, minus one (either sign), times the largest mole
+# fraction of this gas, divided by one plus the wall-to-molecular resistance ratio, is below the error you accept; otherwise use the full binary relation,
 # which costs one extra term.**
 #
 # Inside a catalyst pellet or a membrane, a molecule collides with other
@@ -288,11 +289,15 @@ claims = Claims(PAGE.split("-")[0])
 # eq. (84)'s printed $\tau = 1$ (a straight cylindrical pore) together with an
 # **assumed** $\varepsilon = 1$, and standard molar masses.
 #
-# **Assumptions**, all of them the review's: isothermal ideal gas; no viscous
+# **Assumptions**, the review's except the last: isothermal ideal gas; no viscous
 # flow ($\mathrm{D}_{\rm visc} = 0$, so the third term of eq. 109 is dropped);
 # no surface diffusion; a single pore size; and, in the reacting pellet,
 # first-order kinetics in A and a steady state, so the flux ratio is fixed by
-# the stoichiometry.
+# the stoichiometry. In the pellet $\mathrm{D}^e_{AB}$ is held at its value at the
+# surface pressure. The review has it inversely proportional to the pressure
+# (p. 887), and the pressure rises inside the pellet. Results item 3 prints the
+# errors of the effectiveness factor with the local value (`dab_local=True`) beside
+# those with the surface value.
 #
 # **The two settings.** The Bosanquet relation is used in two places, and its
 # conditions fail differently in each:
@@ -883,6 +888,37 @@ print(f"Bischoff (1965), eq. (33), Kn -> 0 and phi -> infinity, pure A: "
       f"{SF['bischoff_limit_error']:.4%}")
 
 # %%
+BISCHOFF_TABLE1 = 1.28   # Bischoff (1965) Table 1, p. 355, omega C_0 = 1, eq. (33); read on the page image
+
+
+def bischoff_table_study(omega_c0=1.0):
+    """Eq. (33)'s correction factor at omega C_0 against the factor Table 1 prints for 1."""
+    f = 1.0 + float(eta_error_thick_pellet(omega_c0))
+    return {"_table1": BISCHOFF_TABLE1,
+            "bischoff_table1_dev": abs(f - BISCHOFF_TABLE1)}
+
+
+BI = bischoff_table_study()
+print(f"eq. (33) at omega C_0 = 1 against Bischoff's Table 1 ({BISCHOFF_TABLE1}): "
+      f"{BI['bischoff_table1_dev']:.1e} (half a unit of the printed digit: 5e-3)")
+
+
+def local_dab_study(dab_local=True, ns=NS_SURF):
+    """Bosanquet (pair diffusivity at its surface value) against the dusty gas model with
+    D_AB inversely proportional to the local total concentration; pure A, phi = 30."""
+    def err(kn_):
+        def q(n):
+            a, ca = pellet(kn_, NU_B, PHI, n=n, tol=TOL, dab_local=dab_local)
+            b, cb = pellet(kn_, NU_B, PHI, n=n, model="bosanquet", tol=TOL)
+            return b.eta(cb) / a.eta(ca) - 1.0
+        return float(observed_orders(q, ns)["extrapolated"])
+    return {"bosanquet_eta_error_kn1_dab_local": err(1.0),
+            "bosanquet_eta_error_kn10_dab_local": err(10.0)}
+
+
+LD = local_dab_study()
+
+# %%
 display(Markdown(rf"""
 **Read the left panel from the right.** Deep in the Knudsen regime the two
 closures sit on top of each other, both on Jackson's $\sqrt{{\nu_B}}$ line.
@@ -912,19 +948,30 @@ in pure A the error is {HD['bosanquet_eta_error_bulk_phi10']:.1%} at $\phi = 10$
 across the three values, because a thinner reacting shell samples the
 composition where $x_A$ is closest to its surface value. For $\phi \to \infty$ in the
 bulk limit the error has a closed form, Bischoff's (1965) eq. (33) for a first-order
-reaction with volume change: {SF['bischoff_limit_error']:.2%}. The errors at $\phi = {PHI:.0f}$
+reaction with volume change: {SF['bischoff_limit_error']:.2%} (his Table 1 prints the
+factor {BI['_table1']:.2f} for $\omega C_0 = 1$; here it is
+{1 + SF['bischoff_limit_error']:.4f}). The errors at $\phi = {PHI:.0f}$
 and 100, extrapolated in $1/\phi$, meet it. Page
 [`B1.3`](../B1.3-bischoff-generalised-modulus/index.ipynb) treats that equation. On the
 sweep at $\phi = {PHI:.0f}$ the error falls at every step in $\mathrm{{Kn}}$ and vanishes
 under Knudsen control.
 
-So the interpolation is accurate when the wall carries nearly all of the
-resistance, and not before. At $\mathrm{{Kn}} = 1$, where wall and bulk resistance
+**The pair diffusivity.** The solves of this section hold $\mathrm{{D}}^e_{{AB}}$ at its value at
+the surface pressure, while the review has it inversely proportional to the pressure
+(p. 887) and the total concentration rises inside the pellet (with the surface value, at
+$\mathrm{{Kn}} = 1$ by {p_demo.centre_total(c_demo) - 1:.0%} at the centre). With the local value
+(`dab_local=True`) the error of the effectiveness factor is
+{LD['bosanquet_eta_error_kn1_dab_local']:.1%} at $\mathrm{{Kn}} = 1$ and
+{LD['bosanquet_eta_error_kn10_dab_local']:.1%} at $\mathrm{{Kn}} = 10$, in place of
+{HD['bosanquet_eta_error_kn1']:.1%} and {SF['bosanquet_eta_error_kn10']:.1%}.
+
+So, at this composition, the interpolation is accurate when the wall carries nearly
+all of the resistance, and not before. At $\mathrm{{Kn}} = 1$, where wall and bulk resistance
 are equal, Bosanquet is still {HD['bosanquet_eta_error_kn1']:.1%} high for this pellet,
 and the isobaric H₂ flux above is {ISO['_rows'][1.0][3]:+.1%} off; at $\mathrm{{Kn}} = 10$
 the two are {SF['bosanquet_eta_error_kn10']:.1%} and {ISO['_rows'][10.0][3]:+.1%}. The
 practical reading: *that Knudsen diffusion matters is not enough. Bosanquet is safe
-when the flux ratio is 1, or when $|\rho-1|\,x_A/(1+\mathrm{{Kn}})$, the error of the
+when the flux ratio is 1 and the molar masses are equal (as for A -> B), or when $|\rho-1|\,x_A/(1+\mathrm{{Kn}})$, the error of the
 local diffusivity, is below the error you accept.* For this pellet that test is on the
 cautious side: at $\mathrm{{Kn}} = 10$ it gives {(NU_B - 1) / (1 + 10):.1%}, where the
 effectiveness factor is {SF['bosanquet_eta_error_kn10']:.1%} off.
@@ -1302,7 +1349,7 @@ print(f"worst relative deviation over the three geometries ({N_PELLET} cells): "
 # %%
 FIXED = 1e-6
 STUDIES = {"eq85": E85, "symbolic": SY, "isobaric": ISO, "jackson": JK, "sweep": SW,
-           "headline": HD, "surface": SF, "map": MAP, "scaling": SC, "perturbed": PT, "closure": V1,
+           "headline": HD, "surface": SF, "table1": BI, "local_dab": LD, "map": MAP, "scaling": SC, "perturbed": PT, "closure": V1,
            "grid": V2, "blindness": V3, "invariance": V4, "geometry": V5}
 ALL = {k: v for s in STUDIES.values() for k, v in s.items() if not k.startswith("_")}
 BOUNDS = {
@@ -1332,6 +1379,8 @@ BOUNDS = {
     "bulk_error_phi_limit_vs_bischoff": dict(max=5e-4, basis="theory",
         note="bulk-limit error at phi = 30 and 100 extrapolated in 1/phi against Bischoff's eq. (33); "
              "the next term is of order 1/phi^2"),
+    "bischoff_table1_dev": dict(max=5e-3, basis="theory",
+        note="eq. (33)'s factor at omega C_0 = 1 against Table 1's printed digits: half a unit of the last"),
     "closed_form_error_map_dev": dict(max=1e-14, basis="identity",
         note="both sides built from d_scalar"),
     "scaling_rate_knudsen": dict(min=-1.02, max=-0.98, basis="theory",
@@ -1415,6 +1464,10 @@ ROWS = [
      dict(ns=(20, 40, 80, 160, 320))),
     ("pure A at the surface: diluted pellet", surface_study, dict(xs=1.0)),
     ("nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit", surface_study, dict(nu_b=0.5)),
+    ("Bischoff's factor read at omega C_0 = 0.4: Table 1", bischoff_table_study,
+     dict(omega_c0=0.4)),
+    ("pair diffusivity held at its surface value: errors with the local value",
+     local_dab_study, dict(dab_local=False)),
     ("eq. (109) read with x_A/rho: closed-form map", closed_map_study, dict(nu_swap=True)),
     ("pair diffusivities held at their 1 atm value: scaling", scaling_study,
      dict(pair_const=True)),
@@ -1435,7 +1488,7 @@ ROWS = [
 ]
 BASE = {eq85_study: E85, symbolic_study: SY, isobaric_study: ISO, jackson_study: JK,
         blindness_study: V3, invariance_study: V4, sweep_study: SW, headline_study: HD,
-        surface_study: SF,
+        surface_study: SF, bischoff_table_study: BI, local_dab_study: LD,
         closed_map_study: MAP, scaling_study: SC, perturbed_study: PT, closure_study: V1,
         grid_study: V2, geometry_study: V5}       # each study's baseline result
 claims.define_rows([r[0] for r in ROWS])
@@ -1511,9 +1564,9 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # | Change | Where |
 # |---|---|
 # | Your own pore size, temperature and gas | `knudsen_D(d0, T, M)`; then `Kn = D_AB/D_K`, with the flux ratio, decides whether any of this matters |
-# | Your own surface composition | `xs` in `pellet(...)`, the mole fraction of A at the surface with B as the rest; the Bosanquet error is nearly proportional to it |
+# | Your own surface composition | `xs` in `pellet(...)`, the mole fraction of A at the surface with B as the rest; the Bosanquet error grows with it, somewhat less than in proportion |
 # | A different stoichiometry | `nu_b` in `pellet(...)`; mass conservation fixes $M_B = M_A/\nu_B$, so `dbm` follows |
-# | A different flux ratio (not from a reaction) | `rho=` together with `model="eq109"`, on `Cell` or `isobaric_slab`; the default `dgm` finds the ratio itself and refuses `rho` |
+# | A different flux ratio (not from a reaction) | Under bulk control (Kn of 0.01 or less) `isobaric_flux_closed_form(dam, dab, rho, x1, x2)`, also for `rho=0`, a stagnant second gas. When the wall counts, a flux ratio other than Graham's comes with a pressure difference: give `Cell` the two end states in `bc`, each as concentrations at its own pressure, and the default `dgm` finds the ratio |
 # | A porosity and tortuosity | `EPS_POROSITY` and `TAU_CYL`, whose ratio is `EPS_TAU`; eq. (83) scales $\mathrm{D}^e_{ij}$ and eq. (85) $\mathrm{D}^e_{iM}$ by the same factor, so `Kn` is unchanged and every dimensionless result carries over |
 # | More than two species | eq. (87) for general $n$ with `np.linalg.solve`: page `A4.3` (`DustyGas`) |
 # | Viscous flow | the third term of eq. (109), which needs $B_0$, $\eta$ and the $\alpha'_i$: page `A4.3` |

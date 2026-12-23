@@ -40,7 +40,7 @@ adds: >
   the error behind the review's "very restricted in its applicability" as the ratio
   of two known relations, D_Bos/D_1 = 1 + (rho-1) x_1/(1+Kn), and measures its
   consequence: for a spherical pellet in pure A running A -> 2B at phi = 30,
-  Bosanquet overestimates the
+  with the pair diffusivity held at its surface value, Bosanquet overestimates the
   effectiveness factor by 26.96 % <!-- claim: bosanquet_eta_error_bulk --> at
   Kn = 1e-3, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> at Kn = 1,
   2.67 % <!-- claim: bosanquet_eta_error_kn10 --> at Kn = 10 and
@@ -81,7 +81,7 @@ caveats: >
   diffusivities held) and with the diffusivities scaled by 1.3.
   eps/tau = 1 is eq. (84)'s tau = 1 with an assumed porosity of 1. The
   effectiveness-factor errors are quoted for a pellet in pure A at a named Thiele
-  modulus; they are nearly proportional to the surface mole fraction of A and vary
+  modulus; they grow with the surface mole fraction of A, somewhat less than in proportion, and vary
   much less with the Thiele modulus. The Knudsen number is defined here as D^e_12/D^e_1M, which the review never
   defines. The Jackson check is blind to the friction terms, the geometry and the
   grid in the Knudsen limit, all measured.

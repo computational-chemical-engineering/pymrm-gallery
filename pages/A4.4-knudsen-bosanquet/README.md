@@ -6,8 +6,9 @@ interpolation `1/D_eff = 1/D_K + 1/D_AB` is right.
 
 **In short.** For a binary gas the Bosanquet formula is exact at every pore size only
 when the two gases cross in equal and opposite molar fluxes. Otherwise its error is
-largest when the wall resistance is negligible, and fades only when the wall carries
-nearly all of the resistance. Against the dusty gas model without viscous flow, it
+largest when the wall resistance is negligible and, at a given composition, fades only
+when the wall carries nearly all of the resistance. Against the dusty gas model without
+viscous flow and with the pair diffusivity held at its surface value, it
 overestimates the effectiveness factor of a spherical pellet in pure A with a fast
 reaction `A -> 2B` (Thiele modulus of 30) by
 26.96 % <!-- claim: bosanquet_eta_error_bulk --> when the wall resistance is
@@ -15,8 +16,9 @@ negligible, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> when the two resista
 are equal and 2.67 % <!-- claim: bosanquet_eta_error_kn10 --> when that of the wall is
 ten times larger; with a tenth of A at the surface, the rest B, the first number
 becomes 3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. Use the formula when
-`|rho - 1| x_A / (1 + Kn)` is below the error you accept (`rho` the flux ratio, `Kn` the
-wall resistance over the molecular one); otherwise use the full binary relation.
+`|rho - 1| x_A / (1 + Kn)` is below the error you accept (`rho` the moles of B crossing
+per mole of A, `x_A` the largest mole fraction of A, `Kn` the wall resistance over the
+molecular one); otherwise use the full binary relation.
 
 **Source.** The dusty-gas relations on the page are read from **Krishna, R. &
 Wesselingh, J. A. (1997)**, "The Maxwell–Stefan approach to mass transfer",
@@ -61,7 +63,8 @@ Abasher (1993) and Reddy & Murty (1995), **not consulted**.
    27.43 % <!-- claim: bosanquet_eta_error_bulk_phi100 --> at phi = 100, rising
    with phi at both steps (2 <!-- claim: bosanquet_eta_error_grows_with_phi -->)
    towards 27.65 % <!-- claim: bischoff_limit_error -->, Bischoff's closed form for a
-   first-order reaction with volume change.
+   first-order reaction with volume change (his Table 1 prints the same factor for
+   omega C_0 = 1, to its printed digits <!-- claim: bischoff_table1_dev -->).
 3. **The isobaric H₂/N₂ counter-diffusion cell.** Graham's law fixes the flux
    ratio at `sqrt(M_A/M_B)`, so Bosanquet's flux error is
    -41.33 % <!-- claim: bosanquet_flux_error_isobaric_bulk --> at Kn = 1e-3 and
@@ -122,8 +125,8 @@ of Bischoff (1965).
   set-ups, the closed-form slab flux, the classical effectiveness factor and
   Bischoff's limit for a reaction with volume change.
 - `test_model.py`: one pellet solve against Jackson's limit and the stored value,
-  the slab against its closed form, and the refusal of a flux ratio that would be
-  ignored.
+  the slab against its closed form, the refusal of a flux ratio that would be
+  ignored, and a slab with two end pressures that returns the asked flux ratio.
 - `data/krishna-wesselingh-1997-porous-media.csv`: the printed constants and
   stated results of the review's dusty-gas sections (tier 6; provenance in the
   sidecar). The review's pair diffusivities are loaded cross-page from the `A4.2`
@@ -148,7 +151,8 @@ of Bischoff (1965).
   effectiveness factor is still
   14.12 % <!-- claim: bosanquet_eta_error_kn1 --> too high at Kn = 1 and
   2.67 % <!-- claim: bosanquet_eta_error_kn10 --> at Kn = 10. The formula is safe when
-  the flux ratio is 1 or when `|rho - 1| x_A / (1 + Kn)` is below the accepted error.
+  the flux ratio is 1 and the molar masses are equal (as for `A -> B`), or when
+  `|rho - 1| x_A / (1 + Kn)` is below the accepted error.
 - 2026-12-22: "Those percentages are conditions-specific, and the condition is the
   Thiele modulus." names the wrong condition. They hold for a pellet in pure A: with
   `x_A = 0.1` at the surface the bulk-limit error is
@@ -158,8 +162,15 @@ of Bischoff (1965).
   tortuosity, "`Kn` is unchanged" was not what the code did: `EPS_TAU` reached only the
   Knudsen diffusivity in the transition figure and the scaling check. It now multiplies
   both diffusivities; at the page's value of 1 no number moves. For a different flux
-  ratio, "`rho=` on `Cell`" had no effect with the default closure; it needs
-  `model="eq109"`, and the other closures refuse it.
+  ratio, "`rho=` on `Cell`" had no effect with the default closure, and between two faces
+  at equal pressure Graham's law already fixes the ratio. The row now gives the closed
+  form for bulk control and two end pressures otherwise.
+- 2026-12-23: "**Assumptions**, all of them the review's" was wrong for one of them: the
+  pellet held the pair diffusivity at its surface value, while the review has it inversely
+  proportional to the pressure (p. 887). With the local value the errors of the
+  effectiveness factor are 15.79 % <!-- claim: bosanquet_eta_error_kn1_dab_local --> at
+  Kn = 1 and 3.39 % <!-- claim: bosanquet_eta_error_kn10_dab_local --> at Kn = 10; the
+  headline numbers keep the surface value, and say so.
 - 2026-12-22: "and eq. (109)'s stoichiometric subscript" was said to be garbled by the
   OCR. The printed page itself has `nu_{1i}` in the first bracket of eq. (109), a
   misprint of the review; the formula used, with `nu_1`, is right.

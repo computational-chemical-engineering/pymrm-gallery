@@ -164,6 +164,23 @@
       "value": 0.27649742523652,
       "rtol": 1e-06
     },
+    "bischoff_table1_dev": {
+      "kind": "bound",
+      "value": 0.0035025747634800375,
+      "max": 0.005,
+      "basis": "theory",
+      "note": "eq. (33)'s factor at omega C_0 = 1 against Table 1's printed digits: half a unit of the last"
+    },
+    "bosanquet_eta_error_kn1_dab_local": {
+      "kind": "value",
+      "value": 0.15786398141477873,
+      "rtol": 1e-06
+    },
+    "bosanquet_eta_error_kn10_dab_local": {
+      "kind": "value",
+      "value": 0.033914429353873565,
+      "rtol": 1e-06
+    },
     "closed_form_error_map_dev": {
       "kind": "bound",
       "value": 6.661338147750939e-16,
@@ -437,6 +454,15 @@
     "bischoff_limit_error": [
       "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
     ],
+    "bischoff_table1_dev": [
+      "Bischoff's factor read at omega C_0 = 0.4: Table 1"
+    ],
+    "bosanquet_eta_error_kn1_dab_local": [
+      "pair diffusivity held at its surface value: errors with the local value"
+    ],
+    "bosanquet_eta_error_kn10_dab_local": [
+      "pair diffusivity held at its surface value: errors with the local value"
+    ],
     "closed_form_error_map_dev": [
       "eq. (109) read with x_A/rho: closed-form map"
     ],
@@ -488,8 +514,8 @@
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 32,
+    "recorded": 32
   },
   "rows_nan": {
     "bosanquet_eta_error_bulk_grid_error": [

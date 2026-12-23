@@ -308,8 +308,9 @@ models:
     description: >
       The Bosanquet formula 1/D = 1/D_K + 1/D_AB is exact at every pore size only
       when the two gases cross in equal and opposite fluxes. Otherwise its error is
-      largest under bulk control and fades only when the pore wall carries nearly
-      all of the resistance. Against the dusty gas model, for a spherical pellet in
+      largest under bulk control and, at a given composition, fades only when the pore
+      wall carries nearly all of the resistance. Against the dusty gas model with the
+      pair diffusivity held at its surface value, for a spherical pellet in
       pure A running A -> 2B at a Thiele modulus of 30, it overestimates the
       effectiveness factor by 26.96 % <!-- claim: bosanquet_eta_error_bulk --> at
       Kn = 1e-3, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> at Kn = 1 (equal

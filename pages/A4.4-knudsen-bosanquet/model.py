@@ -115,18 +115,25 @@ class Cell:
         left cell (first order).
     ca_s : float
         Surface concentration of A that ``eta`` refers the rate to.
+    dab_local : bool
+        Eq. (83)'s pair diffusivity inversely proportional to the pressure (K&W
+        p. 887): ``dab`` is its value at total concentration 1 and the local value
+        is ``dab / c_t``. Off by default (``dab`` constant); ``dgm`` only.
     """
 
     def __init__(self, n=200, geom=0, bc=(None, None), dam=1.0, dbm=1.0, dab=1.0,
                  phi=0.0, nu_b=1.0, model="dgm", rho=None, b_offdiag=1.0, nu_swap=False,
-                 L=1.0, face_rule="mean", ca_s=1.0):
+                 L=1.0, face_rule="mean", ca_s=1.0, dab_local=False):
         if model not in ("dgm", "eq109", "bosanquet"):
             raise ValueError(f"model {model!r}")
         if rho is not None and model != "eq109":
             raise ValueError(f"model {model!r} takes no flux ratio; use model='eq109' with rho")
         if model == "eq109" and rho is None and not phi:
             raise ValueError("model 'eq109' without a reaction needs rho = -N_B/N_A")
+        if dab_local and model != "dgm":
+            raise ValueError(f"dab_local is implemented for model 'dgm', not {model!r}")
         self.n, self.geom, self.shape = n, geom, (n, 2)
+        self.dab_local = dab_local
         self.dam, self.dbm, self.dab = dam, dbm, dab
         self.phi, self.nu_b, self.model = phi, nu_b, model
         self.rho = nu_b if rho is None else rho
@@ -160,14 +167,19 @@ class Cell:
         g = (self.grad @ cc + self.grad_bc).reshape(self.n + 1, 2)
         return cf, g
 
-    def b_matrix(self, xf):
-        """Eq. (87) for two species: ``B_ii = 1/D_iM + x_k/D_ik``, ``B_ij = -x_i/D_ij``."""
+    def b_matrix(self, xf, ct=None):
+        """Eq. (87) for two species: ``B_ii = 1/D_iM + x_k/D_ik``, ``B_ij = -x_i/D_ij``.
+
+        With ``dab_local`` the pair diffusivity is ``dab / c_t``, so ``D_AB`` is
+        ``dab / ct`` with ``ct`` the total concentration at each face.
+        """
         xa, xb = xf[:, 0], xf[:, 1]
+        dab = self.dab if ct is None else self.dab / ct         # D_AB, per face
         b = np.empty(xf.shape[:-1] + (2, 2))
-        b[..., 0, 0] = 1.0 / self.dam + xb / self.dab
-        b[..., 0, 1] = -self.b_offdiag * xa / self.dab
-        b[..., 1, 0] = -self.b_offdiag * xb / self.dab
-        b[..., 1, 1] = 1.0 / self.dbm + xa / self.dab
+        b[..., 0, 0] = 1.0 / self.dam + xb / dab
+        b[..., 0, 1] = -self.b_offdiag * xa / dab
+        b[..., 1, 0] = -self.b_offdiag * xb / dab
+        b[..., 1, 1] = 1.0 / self.dbm + xa / dab
         return b
 
     def d_scalar(self, xf, bosanquet=False):
@@ -196,9 +208,11 @@ class Cell:
     def flux(self, c):
         """Face fluxes ``(n + 1, 2)`` from the chosen closure (ideal gas, grad p_i = RT grad c_i)."""
         cf, g = self.faces(c)
-        xf = cf / cf.sum(axis=1, keepdims=True)
+        ct = cf.sum(axis=1, keepdims=True)
+        xf = cf / ct
         if self.model == "dgm":       # eq. (86): (N) = -[B^e]^-1 (grad c)
-            return -np.linalg.solve(self.b_matrix(xf), g[..., None])[..., 0]
+            b = self.b_matrix(xf, ct[:, 0] if self.dab_local else None)
+            return -np.linalg.solve(b, g[..., None])[..., 0]
         return -self.d_scalar(xf, self.model == "bosanquet") * g
 
     def _f(self, c):
@@ -247,7 +261,8 @@ class Cell:
 
 
 def pellet(kn, nu_b, phi, n=600, geom=2, model="dgm", mass_exp=-0.5, nu_src=None,
-           b_offdiag=1.0, nu_swap=False, face_rule="mean", tol=1e-12, xs=1.0):
+           b_offdiag=1.0, nu_swap=False, face_rule="mean", tol=1e-12, xs=1.0,
+           dab_local=False):
     """Dimensionless pellet, ``A -> nu_B B`` first order in A, pure A outside by default.
 
     Mass conservation fixes ``M_B = M_A/nu_B``, so eq. (85) gives
@@ -268,6 +283,9 @@ def pellet(kn, nu_b, phi, n=600, geom=2, model="dgm", mass_exp=-0.5, nu_src=None
         Passed to ``Cell`` and ``Cell.solve``.
     xs : float
         Mole fraction of A at the surface; the rest is B.
+    dab_local : bool
+        Pair diffusivity inversely proportional to the local total concentration
+        (see ``Cell``), with ``dab`` its value at the surface; ``dgm`` only.
 
     Returns
     -------
@@ -278,7 +296,7 @@ def pellet(kn, nu_b, phi, n=600, geom=2, model="dgm", mass_exp=-0.5, nu_src=None
     p = Cell(n=n, geom=geom, dam=dam, dbm=dam * (1.0 / nu_b) ** mass_exp, dab=dab,
              phi=phi, nu_b=nu_b if nu_src is None else nu_src, model=model,
              rho=nu_b if model == "eq109" else None, ca_s=xs,
-             b_offdiag=b_offdiag, nu_swap=nu_swap, face_rule=face_rule,
+             b_offdiag=b_offdiag, nu_swap=nu_swap, face_rule=face_rule, dab_local=dab_local,
              bc=(SYMMETRY,                  # centre: dc/dr = 0
                  dirichlet(xs, 1.0 - xs)))   # surface: c_A = xs, c_B = 1 - xs
     c0 = np.zeros(p.shape)
