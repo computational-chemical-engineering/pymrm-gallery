@@ -87,15 +87,15 @@ Four pairs cannot be tested, because one of their species occurs in no other sys
 air-Br₂, air-Cl₂, air-SO₂ and Ar-Xe.
 
 **A simple molecule outside Table I.** The paper allows summing the increments at
-lower accuracy (p. 21). On the 9 <!-- claim: summed_n_molecules --> molecules of Table I with
-more than one row this gives mean errors from 4.5 <!-- claim: summed_err_min_pct --> % (CO₂) to
+lower accuracy (p. 21). On the 9 <!-- claim: summed_n_molecules --> molecules of Table I that
+the increments can build and that have more than one row this gives mean errors from 4.5 <!-- claim: summed_err_min_pct --> % (CO₂) to
 27 <!-- claim: summed_err_max_pct --> % (N₂O), and D is too high for
 7 <!-- claim: summed_n_too_high --> of them.
 
 **Two sets of volumes are in use.** On the same points the 1966 set has a mean error
 of 4.30 <!-- claim: set1966_mean_err_pct --> % and the authors' 1969 revision
-4.58 <!-- claim: set1969_mean_err_pct --> %. The revision also covers F, Br and I. Do not mix
-the two sets.
+4.58 <!-- claim: set1969_mean_err_pct --> % (ring term on aromatic rings only). The revision
+also covers F, Br and I.
 
 ## Agreement
 
@@ -145,10 +145,11 @@ percentage points off), and M(D₂) is `4.00`. The
 22 <!-- claim: n_rows_inferred --> rows they rest on are not independent tests; of
 the remaining rows 1 <!-- claim: n_free_rows_failing --> is irreproducible.
 
-**A printed inconsistency.** The `AVE. ERROR` and `STANDARD DEVIATION` rows at the
-foot of Table III follow Table II's method order, not Table III's own column
-order. Only the FSG column is transcribed here; anyone using the other eight
-should settle the ordering first.
+**The column headings of Table III.** The `AVE. ERROR` and `STANDARD DEVIATION` rows
+at the foot of Table III follow Table II's method order, not the printed column
+headings. The 1966 errata replace the eight headings after FSG by Table II's order.
+Only the FSG column is transcribed here; anyone using the other eight needs the
+corrected headings.
 
 ## What pymrm adds
 
@@ -203,7 +204,7 @@ none.
   18 <!-- claim: wilke_lee_shared_rows --> of these rows.
 - 2026-12-22: said "For a simple molecule not in Table I there is no method". The
   paper allows summing the atomic increments at lower accuracy; on the molecules of
-  Table I with more than one row this gives mean errors of
+  Table I that the increments can build and that have more than one row this gives mean errors of
   4.5 <!-- claim: summed_err_min_pct --> % to 27 <!-- claim: summed_err_max_pct --> %.
 - 2026-12-22: said "The cost is largest where a compound is the only carrier of a structural feature".
   No held-out compound is the only carrier: even the rarest increments are in

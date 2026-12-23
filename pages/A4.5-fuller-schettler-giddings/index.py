@@ -1485,16 +1485,18 @@ print(f"pymrm against quadrature with b = 1.50 in both routes: {both:.2e} "
 #    Section 4 is the better guide. It covers compounds built from the increments
 #    in Table I; a compound with another structural feature is not tested. For an
 #    unmeasured pair of molecules that are both in Table I, the
-#    leave-one-system-out figure is the guide.
+#    leave-one-system-out figure is the guide, except for Xe, Cl₂, Br₂ and SO₂,
+#    which occur in one pair each and could not be tested.
 # 2. **For a simple molecule not in Table I** the paper allows summing the
-#    increments at lower accuracy (p. 21). On the molecules that are in Table I with
-#    more than one row of data this gives mean errors from 4.5 % (CO₂) to 27 % (N₂O),
-#    and $D$ is mostly too high.
+#    increments at lower accuracy (p. 21). On the molecules of Table I that the
+#    increments can build and that have more than one row of data this gives mean
+#    errors from 4.5 % (CO₂) to 27 % (N₂O), and $D$ is mostly too high. The 1966 set
+#    has no increment for F, Br or I.
 # 3. **Two sets are in use.** The 1966 volumes are the ones behind the printed
 #    errors; the 1969 revision (Fuller, Ensley and Giddings; Table 4.1 of Taylor and
 #    Krishna 1993) fits these 340 points about equally well (mean error 4.58 %
-#    against 4.30 %) and also covers F, Br and I. Do not mix the two sets, and say
-#    which one you use.
+#    against 4.30 %, ring term on aromatic rings only) and also covers F, Br and I.
+#    Say which one you use.
 # 4. **The 1966 errata do not touch the volumes.** They correct only the
 #    column headings of Table III (*The data*).
 #
@@ -1510,7 +1512,8 @@ print(f"pymrm against quadrature with b = 1.50 in both routes: {both:.2e} "
 # **The transport model.** `model.Tube` is a variable-coefficient 1-D diffusion
 # solve with Dirichlet ends. Its coefficient comes from `model.gamma`, a function of
 # the temperature $T$ and not of $z$; replace it for another $\Gamma(T)$.
-# `flux_quadrature` is its independent reference for a smooth coefficient.
+# `flux_quadrature` is its independent reference for a smooth coefficient;
+# `flux_closed_form` holds only for the power law.
 #
 # **Related pages.** `A4.6` (Chapman-Enskog) is the first-principles route to
 # the same quantity and should carry the comparison of the two on one measured
