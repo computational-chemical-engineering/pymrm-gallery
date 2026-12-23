@@ -6527,11 +6527,11 @@ models:
     slug: shah-bubble-column-kla
     title: "Shah, Kelkar, Godbole and Deckwer: the kLa recommendation"
     description: >
-      The 1982 bubble-column review recommends Akita-Yoshida as the conservative kLa
-      estimate, kLa = b uG^n with one exponent n, and that an influence of the liquid
-      velocity on kLa can be neglected. The
-      page tests the three statements against the correlations, table and figures the
-      review itself prints. A correlation page; it calls no pymrm operator.
+      The 1982 bubble-column review recommends Akita-Yoshida for a conservative kLa. In
+      water it gives 0.52 to 0.73 times the review's own nozzle fit, but it is no lower
+      bound: the review itself cites kLa values about half of it. The page also
+      tests kLa = b uG^n with n = 0.8 and the neglect of the liquid velocity against the
+      table and figures the review prints. It calls no pymrm operator.
     section: F
     status: published
     page: pages/F1.8-shah-bubble-column-kla/

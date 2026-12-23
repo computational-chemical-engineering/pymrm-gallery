@@ -36,8 +36,8 @@ acquisition:
     page (Validation V4).
 
 conditions: >
-  Abscissa (D_L/Dc^2) Sc^0.5 Bo^0.62 Ga^0.31 eps^1.1 with measured holdup, ordinate
-  measured kLa (1/s), as printed. Authors and column diameters from the legend:
+  Abscissa (D_L/Dc^2) Sc^0.5 Bo^0.62 Ga^0.31 eps^1.1, ordinate kLa (1/s),
+  as printed; the holdup eps is taken as measured (the review does not say). Authors and column diameters from the legend:
   triangle Towell et al. (1965) 0.406 m, square Deckwer et al. (1974) 0.20 m,
   diamond Kastanek et al. (1977) 1.00 m, circle Kataoka et al. (1979) 5.50 m; the
   last two were evaluated with Dc = 0.6 m (footnote). The line is labelled Akita,
