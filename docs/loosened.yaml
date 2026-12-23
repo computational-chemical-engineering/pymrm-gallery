@@ -1543,3 +1543,11 @@
   metric: v5_max_ratio
   date: 2026-12-23
   reason: "break row replaced: 's(T) = 1 in R5' injected the pellet factor that was on the wrong volume basis; 'pellet factor 1 in R5' injects the same defect on the right basis and moves the claim"
+- page: A3.8
+  metric: norman_exponent
+  date: 2026-12-23
+  reason: "2/3 divided by 0.61 read the 0.61 of page 57 as a ratio; the sentence lists exponents that agree with 2/3 and 0.61 is Norman's own exponent, so the claim and its break row 'Norman's 0.61 read as 0.16' had no meaning"
+- page: A3.8
+  metric: e_ScG_doubled_over_height_band
+  date: 2026-12-23
+  reason: "it supported the statement that no design calculation can see eq. (3)'s 1/3, which holds only near Sc_G = 1, and it used a band the paper gives for distillation heights; replaced by e_ScG_doubled_dev_Sc06 and e_ScG_doubled_dev_Sc18 (+12.7 % and -14.6 %)"
