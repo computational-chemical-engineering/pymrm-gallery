@@ -69,6 +69,18 @@ def test_cooled_tube_test_condition_and_sensitivity():
         assert np.ptp(inv[k]) < 1e-14
 
 
+def test_co2_route_rates_equal_page_c25_and_accept_complex_T():
+    c25_dir = HERE.parent / "C2.5-vandenbussche-froment-methanol-co2-route"
+    c25 = _load(c25_dir / "model.py", "c25_model")
+    par = c25.table2(pd.read_csv(c25_dir / "data" / "vandenbussche-1996-table2.csv", comment="#", dtype=str))
+    kin = D.CO2RouteKinetics(par, C24.equilibrium_constants, c25.R_GAS)
+    f, T = 98.0 * np.array([0.03, 0.028, 0.78, 0.02, 0.004]), 500.0
+    assert np.allclose(kin.rates(f, T), c25.Kinetics(par).rates(f, T), rtol=1e-12)
+    step = kin.rates(f, T + 1e-30j).imag / 1e-30
+    central = (kin.rates(f, T + 1e-3) - kin.rates(f, T - 1e-3)) / 2e-3
+    assert np.allclose(step, central, rtol=1e-6)
+
+
 def test_stored_claim_is_loadable():
     from gallery_utils import load_claims
     stored = load_claims("D3.3-methanol-quasi-isothermal-tube")

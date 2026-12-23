@@ -5526,11 +5526,12 @@ models:
 
   - id: D3.3
     slug: methanol-quasi-isothermal-tube
-    title: "Methanol synthesis reactor (Lurgi/quasi-isothermal)"
+    title: "Methanol synthesis tube: does a cooled tube beat the best isothermal tube?"
     description: >
       Graaf's methanol kinetics (page C2.4) at Vanden Bussche and Froment's Table 1 feed and 9.8 MPa: the best
       isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, with every
-      optimum a root of a derivative of the discrete model. At these conditions and equal catalyst, the chosen cooled tube beats the best isothermal tube.
+      optimum a root of a derivative of the discrete model. At its best coolant temperature the chosen cooled tube makes
+      4 <!-- claim: r4_more_pct --> % more methanol than the best isothermal tube, and 1 <!-- claim: r5_vbf_more_pct --> % more with the rate law of page C2.5.
     section: D
     status: published
     tier: T1
@@ -5546,14 +5547,15 @@ models:
       doi: 10.1002/cjce.5450740524
       note: >
         Read in full from the page images: Table 1 (feed, pressure, vessel) and the printed exit fractions. It prints no
-        reactor model, catalyst, heat or multitubular design. Kinetics: Graaf, Stamhuis and Beenackers, Chem. Eng. Sci.
+        reactor model, catalyst, heat of reaction or multitubular design. Kinetics: Graaf, Stamhuis and Beenackers, Chem. Eng. Sci.
         43(12) 3185-3195 (1988), doi 10.1016/0009-2509(88)85127-3, through page C2.4.
     data: {tier: 2, method: table, status: complete}
     note: >
       Imports page C2.4 (GraafKinetics, equilibrium_composition). The tube, its cooling, the bulk density, the
-      molar heat capacity of the feed and the inert are page choices on Table 1; no Lurgi design is on disk. At the chosen catalyst load of the Table 1 vessel
+      molar heat capacity of the feed and the inert are page choices on Table 1. The tube and its cooling are not a published design. At the chosen catalyst load of the Table 1 vessel
       the chosen tube beats the best isothermal tube by 0.00276 <!-- claim: r4_Delta_design --> in methanol mole
-      fraction, and 8 <!-- claim: r4_corners_beats --> of the eight corners beat it. VB's MBAR, RFR and STAR results
+      fraction, and 8 <!-- claim: r4_corners_beats --> of the eight corners beat it. The gain depends
+      on the rate law: 0.0031 <!-- claim: r5_g90_Delta --> with the 1990 constants of Graaf's group, 0.00075 <!-- claim: r5_vbf_Delta --> with the rate law of page C2.5. VB's MBAR, RFR and STAR results
       are quoted, not computed.
     page: pages/D3.3-methanol-quasi-isothermal-tube/
     related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7]

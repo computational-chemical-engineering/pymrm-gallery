@@ -1,6 +1,6 @@
 """A wall-cooled plug-flow methanol tube on Graaf's kinetics (page C2.4), solved with pymrm.
 
-Model code of gallery page D3.3. The rate law is not here: every function takes the kinetics object of page C2.4
+Model code of gallery page D3.3. Graaf's rate law is not here: every function takes the kinetics object of page C2.4
 (``GraafKinetics``, with ``rates(f, T)``) and its stoichiometric matrix ``nu`` as arguments, so a break row or a
 corner reaches the rates through a call argument.
 
@@ -17,6 +17,8 @@ CooledTube
 optimum
     The coolant (or isothermal) temperature of the largest outlet methanol fraction: the one root of the exact
     derivative on the coolant window (``pymrm.checks.find_roots``), E14.
+CO2RouteKinetics
+    The rate law of page C2.5 (methanol from CO2 only) in a form that accepts complex temperatures.
 richardson
     Richardson extrapolation of two grid levels.
 
@@ -33,7 +35,7 @@ from pymrm import (NewtonBreakdown, NumJac, compute_boundary_values, construct_c
                    construct_div, newton)
 from pymrm.checks import find_roots
 
-__all__ = ["heats", "CooledTube", "optimum", "richardson", "TubeFailure", "pmap"]
+__all__ = ["heats", "CO2RouteKinetics", "CooledTube", "optimum", "richardson", "TubeFailure", "pmap"]
 
 _JOBS = []
 
@@ -69,6 +71,38 @@ def heats(eq, r_gas, ln10=np.log(10.0)):
     return np.array([-r_gas * ln10 * (a3 - a2), -r_gas * ln10 * a2, -r_gas * ln10 * a3])
 
 
+class CO2RouteKinetics:
+    """Eq. 3 of Vanden Bussche and Froment (1996, J. Catal. 161) as page C2.5 uses it, for complex ``f`` and ``T``.
+
+    Methanol forms from CO2 only (reaction C) and CO enters through the reverse water gas shift (reaction B). The
+    ``Kinetics`` class of page C2.5 casts T to a real number, which removes the complex step in T; the formula is the
+    same.
+
+    Parameters
+    ----------
+    par : dict
+        ``A_<key>`` and ``B_<key>`` of ``kappa = A exp(B/(R T))`` (page C2.5's ``table2``).
+    equilibrium : callable
+        ``T -> (Kp1, Kp2, Kp3)``, pressures in bar (page C2.4's ``equilibrium_constants``, the same correlation).
+    r_gas : float
+        Gas constant of the exponentials, J/(mol K).
+    """
+
+    def __init__(self, par, equilibrium, r_gas):
+        self.par, self.equilibrium, self.r_gas = dict(par), equilibrium, float(r_gas)
+
+    def rates(self, f, T):
+        """``(r_C, r_B)`` in mol/(s kg_cat), shape ``(..., 2)``, from pressures ``f (..., 5)`` in bar."""
+        k = {q: self.par["A_" + q] * np.exp(self.par["B_" + q] / (self.r_gas * T))
+             for q in ("sqrtKH2", "KH2O", "Kw", "k5", "k1")}
+        _, kp2, kp3 = self.equilibrium(T)
+        co, co2, h2, m, w = np.moveaxis(np.asarray(f), -1, 0)
+        den = 1.0 + k["Kw"] * w / h2 + k["sqrtKH2"] * np.sqrt(h2) + k["KH2O"] * w
+        r_c = k["k5"] * (co2 * h2 - w * m / (kp3 * h2 ** 2)) / den ** 3
+        r_b = k["k1"] * (co2 - w * co / (kp2 * h2)) / den
+        return np.stack([r_c, r_b], axis=-1)
+
+
 class CooledTube:
     """Steady wall-cooled plug-flow tube, pseudo-homogeneous, isobaric, ideal gas (E7, E8).
 
@@ -81,10 +115,11 @@ class CooledTube:
     Parameters
     ----------
     kin : object
-        Kinetics with ``rates(f, T) -> (..., 3)`` for fugacities ``f (..., 5)`` in bar (page C2.4's
-        ``GraafKinetics``; complex arguments allowed, used for the complex-step Jacobian).
+        Kinetics with ``rates(f, T) -> (..., reactions)`` for fugacities ``f (..., 5)`` in bar (page C2.4's
+        ``GraafKinetics``). It must accept complex ``f`` and ``T``: the sensitivities are taken by complex step.
+        The number of reactions is free (the last axis of the rates, the columns of ``nu`` and ``dH`` agree).
     nu : numpy.ndarray
-        Stoichiometric matrix (5, 3).
+        Stoichiometric matrix (5, number of reactions), rows CO, CO2, H2, CH3OH, H2O.
     y_feed : array_like
         Feed mole fractions of the five reacting species (mol per mol of feed, inert excluded).
     y_inert : float
@@ -92,7 +127,7 @@ class CooledTube:
     p : float
         Pressure, bar.
     dH : array_like
-        Reaction enthalpies of the three reactions, J/mol.
+        Reaction enthalpies of the reactions, J/mol.
     C : float
         Heat-capacity flow per mol of feed, J/(K mol_feed).
     a : float
