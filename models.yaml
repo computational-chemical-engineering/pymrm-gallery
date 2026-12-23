@@ -4807,9 +4807,10 @@ models:
     description: >
       Steam cracking of ethane, propane and butanes by molecular schemes fitted
       per feed: the chain of printed constants from per-temperature estimates to
-      Arrhenius lines to the superposed mixture schemes, tested link by link,
-      with ethane model III and the ethane-propane scheme in an isothermal plug
-      flow in the equivalent reactor volume.
+      Arrhenius lines to the superposed mixture schemes, and the mixture schemes
+      in an isothermal plug flow against the printed yield curves. The measured
+      propylene rules out the ethane value of the two constants of one
+      reaction, and a printed frequency factor is very probably a misprint.
     section: C
     status: published
     tier: T1
@@ -4826,15 +4827,18 @@ models:
     data: {tier: 2, method: table, status: complete}
     note: >
       Catalogue line: radical network, molecular scheme. Built from both parts.
-      The mixture fits cannot be repeated (feeds, equivalent volumes and
-      temperature profiles of the mixture runs are not printed); the page tests
-      the printed chain instead: 9 <!-- claim: R3_partI_T7_identical --> of
+      The mixture fits are not repeated (flow rates, equivalent volumes and
+      profiles of the mixture runs are not printed); the page tests
+      the printed constants instead: 9 <!-- claim: R3_partI_T7_identical --> of
       10 <!-- claim: R3_partI_T7_rows --> rows of part I Table 7 and
       17 <!-- claim: R3_partII_T6_identical --> of 23 <!-- claim: R3_partII_T6_rows -->
       rows of part II Table 6 equal their cited single-feed entries, and the
       ethane regression and the propane value "estimated by trial and error"
       (part I p. 605) of C3H6 = C2H2 + CH4 differ by a factor
       97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> at 800 C.
+      The yield curves of part I Fig. 4 and part II Fig. 5 (figure readings)
+      rule out the ethane value, and support 7.0 x 10^12 for the 7.0 x 10^13 printed in
+      part II Table 6 row 12.
     page: pages/C2.8-sundaram-froment-thermal-cracking/
     related: [C2.1, C2.10, C2.13]
 

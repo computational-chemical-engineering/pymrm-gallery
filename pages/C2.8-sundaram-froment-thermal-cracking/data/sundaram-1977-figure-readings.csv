@@ -1,0 +1,35 @@
+# Sundaram and Froment (1977), readings of five figures: I Figs 2 and 4 and II Fig. 5 on 500 ppi renders of the page images,
+# II Figs 4 and 6 (one point each) by eye against the axis ticks on a crop of the page image.
+# II Fig. 5: 25/75 wt % n-butane/ethane, 0.4 kg steam/kg; x = n-butane conversion (%), y = wt %.
+# II Fig. 4: 50/50 wt % n-/iso-butane, 0.4 kg steam/kg; x = n-butane conversion (%), y = wt % ethylene.
+# II Fig. 6: 41.5/37.5/21 wt % ethane/propane/n-butane, 0.4 kg steam/kg; x = n-butane conversion (%), y = wt % ethylene (left axis).
+# I Fig. 4: 50/50 wt % ethane/propane, 0.4 kg steam/kg; x = propane conversion (%), y = wt %.
+# I Fig. 2: Arrhenius plot; only the filled points (ethane cracking) at 775 C; y in 1/h (k1) and l/(mol h) (k8).
+# kind: calculated = the authors' own calculated point (symbol), measured = the curve they label "Experimental"
+# read at that x, estimate = plotted rate-constant estimate. error: reading error in the unit of value.
+part,figure,journal_page,pdf_page,quantity,kind,x,value,error
+II,5,616,8,C2H4,calculated,21.1,5.2,0.4
+II,5,616,8,C2H4,calculated,61.3,20.0,0.4
+II,5,616,8,C2H4,calculated,74.8,27.0,0.4
+II,5,616,8,C2H4,measured,21.1,4.4,0.4
+II,5,616,8,C2H4,measured,61.3,20.7,0.4
+II,5,616,8,C2H4,measured,74.8,28.5,0.4
+II,5,616,8,C3H6,calculated,21.1,2.0,0.1
+II,5,616,8,C3H6,calculated,61.3,4.8,0.1
+II,5,616,8,C3H6,calculated,74.8,5.0,0.1
+II,5,616,8,C3H6,measured,21.1,2.2,0.1
+II,5,616,8,C3H6,measured,61.3,4.8,0.1
+II,5,616,8,C3H6,measured,74.8,5.0,0.1
+I,4,607,7,C3H6,calculated,27.8,5.3,0.2
+I,4,607,7,C3H6,calculated,50.0,8.4,0.2
+I,4,607,7,C3H6,calculated,68.2,9.4,0.2
+I,4,607,7,C3H6,calculated,79.7,9.1,0.2
+I,4,607,7,C3H6,measured,27.8,5.2,0.2
+I,4,607,7,C3H6,measured,50.0,7.9,0.2
+I,4,607,7,C3H6,measured,68.2,8.6,0.2
+I,4,607,7,C3H6,measured,75.0,8.5,0.2
+I,4,607,7,C3H6,measured,79.7,8.4,0.2
+II,4,615,7,C2H4,calculated,50.0,8.4,0.5
+II,6,616,8,C2H4,calculated,51.5,14.3,0.5
+I,2,605,5,k1,estimate,775,4.03e3,0.25e3
+I,2,605,5,k8,estimate,775,6.94e4,0.4e4
