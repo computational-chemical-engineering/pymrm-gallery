@@ -1767,3 +1767,7 @@
   metric: switch_logkt_jump
   date: 2026-12-23
   reason: "claim kept, unchanged in value and tolerance; the README no longer states the size of the jump (0.760194 of a decade), which the corrected curvature argument does not use"
+- page: D3.3
+  metric: r4_root_orders_inside
+  date: 2026-12-23
+  reason: "break row replaced, not weakened: 'R4 roots from the 250, 500, 1100 ladder' is now 'R4 roots from the 240, 500, 1000 ladder', the same defect (one wrong grid level) at a lower cost; it still fails the claim"
