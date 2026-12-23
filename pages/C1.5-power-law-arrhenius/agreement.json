@@ -245,6 +245,51 @@
       "value": 10.925419630081246,
       "rtol": 1e-06
     },
+    "R2_nlslog_se_ratio_lnk_over_lnkref": {
+      "kind": "value",
+      "value": 3.8060215306327936,
+      "rtol": 1e-05
+    },
+    "R2_ex32_loglog_se_ratio": {
+      "kind": "value",
+      "value": 2.0640302349275843,
+      "rtol": 1e-06
+    },
+    "R2_fraclife_loglog_se_ratio": {
+      "kind": "value",
+      "value": 2.530890239699343,
+      "rtol": 1e-06
+    },
+    "R2_c0free_F_n1": {
+      "kind": "value",
+      "value": 35.34223815230721,
+      "rtol": 1e-05
+    },
+    "R2_c0free_p_n1": {
+      "kind": "value",
+      "value": 0.004015879182251776,
+      "rtol": 1e-05
+    },
+    "R2_nls_rss": {
+      "kind": "value",
+      "value": 0.09401642434038572,
+      "rtol": 1e-06
+    },
+    "R2_eq59_rss_mol_L2": {
+      "kind": "value",
+      "value": 0.09262944389420533,
+      "rtol": 1e-05
+    },
+    "R2_eq59_order_10": {
+      "kind": "value",
+      "value": 1.271893182312799,
+      "rtol": 1e-05
+    },
+    "R2_eq59_order_1": {
+      "kind": "value",
+      "value": 1.7887732359405721,
+      "rtol": 1e-05
+    },
     "R2_n1_wald_se_units": {
       "kind": "value",
       "value": 5.648009224431775,
@@ -882,10 +927,12 @@
   },
   "quoted": {
     "R2_nls_n": [
-      "1.456"
+      "1.456",
+      "1.46"
     ],
     "R2_nls_se_n": [
-      "0.081"
+      "0.081",
+      "0.08"
     ],
     "R2_nls_dof": [
       "4"
@@ -897,7 +944,17 @@
       "-0.99930"
     ],
     "R2_nls_se_ratio_lnk_over_lnkref": [
-      "5.57"
+      "5.57",
+      "5.6"
+    ],
+    "R2_nls_Cref_decorrelating_mol_L": [
+      "5.9"
+    ],
+    "R2_c0free_n": [
+      "1.47"
+    ],
+    "R2_c0free_se_n": [
+      "0.085"
     ],
     "R2_nls_se_ratio_SI": [
       "26.8"
@@ -919,6 +976,33 @@
     ],
     "R3_melon_se_ratio": [
       "177"
+    ],
+    "R2_nlslog_se_ratio_lnk_over_lnkref": [
+      "3.8"
+    ],
+    "R2_ex32_loglog_se_ratio": [
+      "2.1"
+    ],
+    "R2_fraclife_loglog_se_ratio": [
+      "2.5"
+    ],
+    "R2_c0free_F_n1": [
+      "35"
+    ],
+    "R2_c0free_p_n1": [
+      "0.004"
+    ],
+    "R2_eq59_rss_mol_L2": [
+      "0.093"
+    ],
+    "R2_nls_rss": [
+      "0.094"
+    ],
+    "R2_eq59_order_10": [
+      "1.27"
+    ],
+    "R2_eq59_order_1": [
+      "1.79"
     ],
     "R2_n1_minimax_C0exact_mol_L": [
       "0.571"
@@ -1123,6 +1207,34 @@
     ],
     "R2_diff_n_halfunits_vs_143": [
       "abscissa of the differential line in natural logs against log10 rates"
+    ],
+    "R2_nlslog_se_ratio_lnk_over_lnkref": [
+      "C_A0 read as 9.95 mol/L",
+      "concentrations of the log-log lines read in mmol/L"
+    ],
+    "R2_ex32_loglog_se_ratio": [
+      "concentrations of the log-log lines read in mmol/L"
+    ],
+    "R2_fraclife_loglog_se_ratio": [
+      "concentrations of the log-log lines read in mmol/L"
+    ],
+    "R2_c0free_F_n1": [
+      "t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)"
+    ],
+    "R2_c0free_p_n1": [
+      "t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)"
+    ],
+    "R2_nls_rss": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_eq59_rss_mol_L2": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_eq59_order_10": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_eq59_order_1": [
+      "C_A0 read as 9.95 mol/L"
     ],
     "R2_n1_wald_se_units": [
       "C_A0 read as 9.95 mol/L",
@@ -1540,7 +1652,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }
