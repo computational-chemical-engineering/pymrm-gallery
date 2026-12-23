@@ -1,9 +1,9 @@
 """Drop breakage and coalescence in a continuous-flow stirred vessel.
 
 Coulaloglou and Tavlarides, Chem. Eng. Sci. 32, 1289-1297 (1977). Units as in the
-paper (cgs): v in cm3, d and D in cm, N* in rev/s, every frequency in the time unit
-of eqs. 36 and 37 (1/s with N* in rev/s); Params.theta defaults to 600 (test
-condition T), the page runs 10. The
+paper (cgs): v in cm3, d and D in cm; every frequency in 1/min with N* in rev/s;
+theta in min. For a calculation in seconds divide C1 and C3 by 60 and give theta in
+s; every rate then comes out per second. The
 physical properties are not printed; the model works with the groups
 S = sigma/rho_d (cm3/s2) and X = mu_c rho_c/sigma^2 (s3/cm4).
 
@@ -38,8 +38,9 @@ class Params:
     """Printed constants and the page's readings; every field is a break-row knob.
 
     C1, C2 (eq. 36), C3 in cm^-3 per vessel and C4 in cm^-2 (eq. 37); D, V_T, theta from
-    p. 1294; theta in the time unit of eqs. 36 and 37, default 600 (test condition T),
-    the page runs 10. ``damp`` multiplies every power of (1 + phi) of eqs. 36 and 37 (1: as
+    p. 1294; theta in min, with C1 and C3 as printed giving frequencies in 1/min. C3 is
+    that of the paper's 12 l vessel: for another volume V (cm3) set VT = V and use
+    C3 * 12000 / V. ``damp`` multiplies every power of (1 + phi) of eqs. 36 and 37 (1: as
     printed, 0: no damping). ``shape_power`` is the exponent of
     v^(1/3) v'^(1/3)/(v^(1/3) + v'^(1/3)) in the efficiency (4: eq. 27). ``beta`` is
     'normalised' (on [0, v']) or 'printed' (the printed 2.4). ``assign`` is 'pivot'
@@ -52,7 +53,7 @@ class Params:
     C4: float = 1.83e9
     D: float = 10.0
     VT: float = 12000.0
-    theta: float = 600.0
+    theta: float = 10.0
     damp: float = 1.0
     shape_power: float = 4.0
     beta: str = "normalised"
@@ -79,14 +80,14 @@ def breakage_group(v, n, phi, s, p=PRINTED):
 
 
 def breakage_frequency(v, n, phi, s, p=PRINTED):
-    """g(v) of eq. 36, 1/s."""
+    """g(v) of eq. 36, 1/min."""
     v = np.asarray(v, dtype=float)
     return (p.C1 * v ** (-2 / 9) * p.D ** (2 / 3) * n / (1 + phi) ** p.damp
             * np.exp(-breakage_group(v, n, phi, s, p)))
 
 
 def collision_frequency(v, w, n, phi, p=PRINTED):
-    """h(v, v') of eq. 37 per pair of drops, 1/s (counts per vessel, or per cm3)."""
+    """h(v, v') of eq. 37 per pair of drops, 1/min (counts per vessel, or per cm3)."""
     c3 = p.C3 / p.VT if p.per_volume else p.C3
     return (c3 * (v ** (2 / 3) + w ** (2 / 3)) * np.sqrt(v ** (2 / 9) + w ** (2 / 9))
             * p.D ** (2 / 3) * n / (1 + phi) ** p.damp)
@@ -194,6 +195,7 @@ class SteadyPBE:
         Smallest pivot (cm3) and the number of volume doublings of the grid.
     d0, rel0 : float
         Feed: Gaussian in v, mean diameter d0 (cm), standard deviation rel0 times the mean volume.
+        Feed drops above the last pivot are put at the last pivot, without a warning.
     coalescence : bool
         False drops K (breakage and throughflow only).
     """
@@ -235,14 +237,14 @@ class SteadyPBE:
         return _breakage_matrix(self.q, float(self.x[0]), self.n, self.p.beta)
 
     def rates(self, y):
-        """Coalescence events per pair (1/s), coalescence births, breakage births, coalescence loss."""
+        """Coalescence events per pair (1/min), coalescence births, breakage births, coalescence loss."""
         R = self.half * self.K[self.I, self.J] * y[self.I] * y[self.J]
         cb = (np.bincount(self.k, self.al * R, self.n)
               + np.bincount(self.kp, (1 - self.al) * R, self.n))
         return R, cb, self.B @ (self.g * y), y * (self.K @ y)
 
     def residual(self, y):
-        """Steady residual, drops per second per pivot."""
+        """Steady residual, drops per minute per pivot."""
         R, cb, br, loss = self.rates(y)
         return self.feed + br + cb - (self.g + 1 / self.p.theta) * y - loss
 
@@ -313,7 +315,7 @@ class SteadyPBE:
         return y, -1
 
     def stats(self, y):
-        """d32 (cm), omega_v (eq. 34, 1/s), omega_n (eq. 33, 1/s), N (drops) and the volume ratio."""
+        """d32 (cm), omega_v (eq. 34, 1/min), omega_n (eq. 33, 1/min), N (drops) and the volume ratio."""
         d = diameter(self.x)
         R, cb, br, loss = self.rates(y)
         return {"d32": float(np.sum(y * d**3) / np.sum(y * d**2)),

@@ -22,7 +22,7 @@ reference:
     doi: 10.1016/0009-2509(77)85023-9
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 231
+runtime_seconds: 196
 datasets:
   - coulaloglou-1977-printed-numbers.csv
   - coulaloglou-1977-fig3.csv
@@ -46,14 +46,14 @@ adds: >
   and pymrm.checks.observed_orders for the grid ladder.
 
 agreement: >
-  With theta = `10` in the kernels' time unit, which reproduces Fig. 1, the model's omega_v at
+  With theta = `10 min`, which meets g(v) and the breakage peak of Fig. 1, the model's omega_v at
   the Fig. 2 point is 1.0746 <!-- claim: r3_omega_v_ratio --> times the printed calculated value, more than the rounding of
-  "6 %" allows (with theta = `600`: 1.0228 <!-- claim: r3_omega_v_ratio_readA -->, within it). Over 190 to 310 rpm the full model's
-  d32 exponent is -1.157 <!-- claim: r5_m_full_0.05 --> to -1.084 <!-- claim: r5_m_full_0.15 --> and the data's pooled exponent
+  "6 %" allows. Over 190 to 310 rpm the full model's
+  d32 exponent is -1.157 <!-- claim: r5_m_full_0.05 --> to -1.084 <!-- claim: r5_m_full_0.15 --> and the pooled exponent of the data in Fig. 3
   -1.0951 <!-- claim: r5_pooled_m --> ± 0.0106 <!-- claim: r5_pooled_se -->, which excludes -6/5; neither reading reaches -6/5.
 
 caveats: >
   The constants were fitted to the same Fig. 3 and 4 data, S is calibrated to one printed
-  model result, and the physical properties, feed and counting convention are not printed;
+  model result, and the physical properties and the size of the feed drops are not printed;
   the figure reads carry the reading errors of their sidecars. The Fig. 2 width is not
   reproduced and no cause is named.

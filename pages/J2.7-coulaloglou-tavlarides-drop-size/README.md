@@ -1,42 +1,56 @@
 # J2.7: Coulaloglou and Tavlarides (1977), drop breakage and coalescence in a stirred vessel
 
+**Coulaloglou and Tavlarides (1977) coupled breakage and coalescence rates for drops in a
+stirred vessel in a population balance, and fitted them to measured drop sizes and
+coalescence frequencies. For the maximum stable drop size, where the exponential of their
+breakage frequency dominates, they derive a fall with impeller speed as N^(-6/5)
+(p. 1291). Over their speeds of 190 to 310 rpm the Sauter mean diameter d32 follows a flatter
+power: the exponent is -1.16 <!-- claim: r5_m_full_0.05 --> to -1.08 <!-- claim: r5_m_full_0.15 --> in the rebuilt model and -1.11 <!-- claim: r5_data_m_0.05 --> to -1.06 <!-- claim: r5_data_m_0.15 --> in the
+data of Fig. 3, over holdups of `0.05` to `0.15`. In the rebuilt model breakage alone gives
+-1.41 <!-- claim: r5_m_brk_0.15 -->, and coalescence flattens it. The paper prints no physical properties, so the page
+fixes two property groups from the paper's own printed numbers and chooses the size of the
+feed drops.**
+
 C. A. Coulaloglou and L. L. Tavlarides, "Description of interaction processes in agitated
 liquid-liquid dispersions", *Chem. Eng. Sci.* **32**, 1289-1297 (1977),
 doi:10.1016/0009-2509(77)85023-9. The page rebuilds the paper's breakage, daughter,
 collision and film-drainage kernels in a steady population balance for a continuous-flow
-stirred vessel (fixed pivots, `pymrm.newton`), fixes what the paper does not print from its
-own printed model numbers, and asks whether the scaling it derives for d_max from breakage
-alone, N^(-6/5) where the exponential of eq. 14 dominates (p. 1291), holds for d32 in its
-model, curves and data over 190 to 310 rpm; the paper does not name d32, but assumes this
-exponent for the drops available for coalescence (p. 1292).
+stirred vessel (fixed pivots, `pymrm.newton`) and compares the exponent of d32 in the model, in the
+printed curves and in the data. The paper does not state the -6/5 law for d32, but assumes this exponent
+for the drops available for coalescence (p. 1292).
 
 ## Findings
 
 - The paper prints no physical properties, and its time units disagree: the notation gives the
-  frequencies in s^-1, p. 1294 and the Fig. 1 caption give theta = `10 min`. Fig. 1 fixes the
-  reading. Eq. 36 at the caption constants fits the reads of g(v) in Fig. 1b with
+  frequencies in s^-1, p. 1294 and the Fig. 1 caption give theta = `10 min`, and the axis of
+  Fig. 4 is in min^-1. The page reads them per minute, and Fig. 1 agrees. Eq. 36 at the caption constants fits the reads of g(v) in Fig. 1b with
   S = 45.11 <!-- claim: r4_fig1b_S --> cm3/s2 when the plotted numbers are the kernel's own values (free
   intercept 0.3 <!-- claim: r4_fig1b_icpt_t_kernel --> standard errors from zero, against 77.4 <!-- claim: r4_fig1b_icpt_t_x60 --> when they are
-  read as 1/s shown per minute). With theta = `10` in the kernels' time unit the breakage-only
+  read as 1/s shown per minute). With theta = `10 min` the breakage-only
   density of Fig. 1a peaks at 81.9 <!-- claim: r4_fig1a_brk_peak_height --> mm^-3 at 0.0078 <!-- claim: r4_fig1a_brk_peak_v --> mm3, against the read
-  83.5 <!-- claim: r4_fig1a_brk_peak_height_read --> at 0.0077 <!-- claim: r4_fig1a_brk_peak_v_read -->; with theta = `600` it peaks at 274.0 <!-- claim: r4_fig1a_brk_peak_height_readA -->.
-- Counts are per vessel: counted per cm3 the calibrated omega_v is 0.0000906 <!-- claim: r3_pv_omega_v_ratio --> times
+  83.5 <!-- claim: r4_fig1a_brk_peak_height_read --> at 0.0077 <!-- claim: r4_fig1a_brk_peak_v_read -->; with theta = `600 s` and the constants per second it peaks at 274.0 <!-- claim: r4_fig1a_brk_peak_height_readA -->.
+  The coalescence frequency of Fig. 1b is met at its smallest read volume but overestimated at
+  larger ones, by up to a factor 1.66 <!-- claim: r4_fig1b_gamma_max_ratio -->; cause not established.
+- Counts are per vessel, as p. 1290 defines them: counted per cm3 the calibrated omega_v is 0.0000906 <!-- claim: r3_pv_omega_v_ratio --> times
   the printed value. With S = 45.9898 <!-- claim: r3_S --> cm3/s2 calibrated to the printed calculated d32 of
   Fig. 2 and X = mu_c rho_c/sigma^2 from the printed efficiency "6 %", omega_v is
   1.0746 <!-- claim: r3_omega_v_ratio --> times the printed calculated value; the rounding of
   "6 %" moves the ratio from 1.0429 <!-- claim: r3_omega_v_band_lo --> to 1.1048 <!-- claim: r3_omega_v_band_hi -->, which excludes 1, and the feed from 1.0523 <!-- claim: r3_omega_v_ratio_feed_lo --> to
-  1.0872 <!-- claim: r3_omega_v_ratio_feed_hi --> over feed mean diameters of `0.6 to 2 mm`. With theta = `600` it is
-  1.0228 <!-- claim: r3_omega_v_ratio_readA -->, and its band includes 1: the one printed number that favours that reading.
+  1.0872 <!-- claim: r3_omega_v_ratio_feed_hi --> over feed mean diameters of `0.6 to 1.36 mm`. With theta = `600 s`
+  the frequencies are in 1/s, and omega_v is 61.4 <!-- claim: r3_omega_v_per_min_ratio_readA --> times the printed value, which is per
+  minute (Fig. 4).
 - The exponent of d32 in N* over the paper's range is not -6/5 under either reading. The full
   model gives -1.157 <!-- claim: r5_m_full_0.05 -->, -1.110 <!-- claim: r5_m_full_0.10 --> and -1.084 <!-- claim: r5_m_full_0.15 --> (phi `0.05`, `0.10`, `0.15`;
   with theta = `600`: -1.075 <!-- claim: r5_m_full_0.05_readA --> to -1.020 <!-- claim: r5_m_full_0.15_readA -->); breakage alone with the
   residence time -1.405 <!-- claim: r5_m_brk_0.05 --> to -1.406 <!-- claim: r5_m_brk_0.15 -->; the closed form at d_max
   -1.368 <!-- claim: r2_slope_0.05 --> to -1.373 <!-- claim: r2_slope_0.15 -->, since y at d_max is 6.18 <!-- claim: r2_y_min --> to
-  7.29 <!-- claim: r2_y_max --> and -6/5 is the limit y -> infinity. Even breakage alone misses -6/5 at the
-  paper's y, and d32 is flatter still. At the finite y that g theta = 1 sets, the prefactor of
+  7.29 <!-- claim: r2_y_max --> and -6/5 is the limit y -> infinity. Even breakage alone misses -6/5 at
+  the y that the page's S gives, and d32 is flatter still. At the finite y that g theta = 1 sets, the prefactor of
   eq. 14 steepens the exponent; coalescence flattens it by 0.249 <!-- claim: r5_shift_coal_0.05 --> to
   0.323 <!-- claim: r5_shift_coal_0.15 -->.
-- The paper's own data are flatter than -6/5. At phi `0.05` the data slope is flatter than the feed
+- The paper's data in Fig. 3 are flatter than -6/5. (Fig. 5 draws the points at phi `0.10` again, the
+  two fastest about `0.02 mm` lower; a slope through those does not exclude -6/5. The Fig. 2 caption agrees
+  with Fig. 3.) At phi `0.05` the data slope is flatter than the feed
   band of the reconstruction by less than its standard error (-1.114 <!-- claim: r5_data_m_0.05 --> ± 0.0194 <!-- claim: r5_data_se_0.05 --> against -1.166 <!-- claim: r5_m_full_0.05_feed_lo --> to
   -1.131 <!-- claim: r5_m_full_0.05_feed_hi -->); at phi `0.10` and `0.15` they lie inside the feed band of
   the reconstruction (-1.092 <!-- claim: r5_data_m_0.10 --> against -1.120 <!-- claim: r5_m_full_0.10_feed_lo --> to
@@ -65,12 +79,19 @@ exponent for the drops available for coalescence (p. 1292).
 
 - C1 to C4 were fitted to the drop size distributions and coalescence frequencies at phi `0.05`
   (p. 1294), and S here is calibrated
-  to one printed model result: agreement with those figures is not a validation.
-- theta = `10` in the kernels' time unit reproduces Fig. 1 and comes closer than theta = `600` to
-  Figs. 2 and 3; only omega_v at the Fig. 2 point favours `600`. The steady state depends on
-  g theta and h theta alone, so this is theta = `10 s`, or C1 and C3 sixty times smaller at
-  theta = `10 min`; the paper does not say which. The unprinted feed moves S and the slopes (R3, R5).
-- C3 carries the 12 l vessel volume (counts per vessel); scale-up to another vessel is not tested.
+  to one printed model result: agreement with those figures is not a validation. The factor
+  (1 + phi) was added after a first fit failed over the whole holdup range (p. 1294), so the other
+  holdups are not an independent test either.
+- Give theta in minutes: theta = `10 min` meets g(v) and the breakage peak of Fig. 1 and comes closer than
+  theta = `600 s` to Figs. 2 and 3. The frequencies are then in 1/min with N* in rev/s, as on the axis of
+  Fig. 4; for a calculation in seconds divide C1 and C3 by 60 and give theta in s. The unprinted feed
+  moves S and the slopes (R3, R5).
+- C3 belongs to the paper's 12 l vessel. For another vessel volume V in cm3 set `VT` to V and use
+  C3 x 12000/V: this keeps the coalescence rate per unit volume, and at `24 l` d32 is
+  0.2500 <!-- claim: reuse_24l_d32_mm --> mm at the Fig. 2 point, as in the 12 l vessel. It follows from counting drops
+  per vessel and is not a tested scale-up rule.
+- Choose `octaves` so that the last pivot lies above the feed drops: a feed above it is put at the last
+  pivot without a warning (the feed of `2 mm` in the feed band enters at `1.36 mm`).
 - Eq. 25 is used with the exponent 4 (eqs. 23, 24, 27), eq. 32 with its sign and variance
   corrected, and the daughter distribution normalised on [0, v'].
 - The fixed pivot converges at second order (V3); the 15 conditions use q = 8 and 16 with one
@@ -102,3 +123,15 @@ exponent for the drops available for coalescence (p. 1292).
   at the Fig. 2 point within its sweep limit." Its sweep left out the breakage self-term of each
   pivot; with it the iteration converges in 253 <!-- claim: v4_march_sweeps --> sweeps, and the paper's stop
   rule leaves d32 a relative 0.00038 <!-- claim: v4_march_stop_gap --> below the steady state.
+- 2026-12-23. The page said of the time unit "the paper does not say which" and gave the model's
+  frequencies in 1/s. The paper gives theta = `10 min` (p. 1294) and the axis of Fig. 4 in min^-1; only
+  its notation list says seconds. The frequencies with the printed C1 and C3 are per minute.
+- 2026-12-23. The page called omega_v under theta = `600` "the one printed number that favours" that
+  reading. It compared a value per second with a printed value per minute; in one unit it is
+  61.4 <!-- claim: r3_omega_v_per_min_ratio_readA --> times the printed value.
+- 2026-12-23. The page said the paper prints no counting convention. Page 1290 defines N(t) as the total
+  number of drops in the vessel; the printed omega_v of Fig. 2 confirms it.
+- 2026-12-23. The page advised to divide C3 by the volume of another vessel. That switches coalescence
+  off; the factor is `12000`/V, with V in cm3.
+- 2026-12-23. The page gave its feed band as `0.6 to 2 mm`. The grid ends at `1.36 mm`, where the larger
+  feed enters, so the band holds for `0.6 to 1.36 mm`.

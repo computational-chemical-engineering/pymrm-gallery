@@ -133,6 +133,11 @@
       "value": 81.90159015753112,
       "rtol": 1e-06
     },
+    "r4_fig1b_gamma_max_ratio": {
+      "kind": "value",
+      "value": 1.6554501469127478,
+      "rtol": 1e-06
+    },
     "r4_fig1a_coal_peak_v": {
       "kind": "value",
       "value": 0.015763174979654015,
@@ -828,24 +833,14 @@
       "value": 0.00010264934819081972,
       "rtol": 1e-06
     },
+    "reuse_24l_d32_mm": {
+      "kind": "value",
+      "value": 0.25,
+      "rtol": 1e-06
+    },
     "r3_S_readA": {
       "kind": "value",
       "value": 48.684718626141255,
-      "rtol": 1e-06
-    },
-    "r3_omega_v_ratio_readA": {
-      "kind": "value",
-      "value": 1.022845211363535,
-      "rtol": 1e-06
-    },
-    "r3_omega_v_band_lo_readA": {
-      "kind": "value",
-      "value": 0.9913814798252574,
-      "rtol": 1e-06
-    },
-    "r3_omega_v_band_hi_readA": {
-      "kind": "value",
-      "value": 1.0528081850596323,
       "rtol": 1e-06
     },
     "r2_y_min_readA": {
@@ -917,6 +912,11 @@
     "r5_shift_coal_0.15_readA": {
       "kind": "value",
       "value": 0.2915554710417727,
+      "rtol": 1e-06
+    },
+    "r3_omega_v_per_min_ratio_readA": {
+      "kind": "value",
+      "value": 61.37071268181209,
       "rtol": 1e-06
     },
     "r3_omega_v_ratio_feed_lo": {
@@ -1056,6 +1056,14 @@
       "theta 10 min read as 600 s (reading A)",
       "Fig. 1b g(v) reads 3 % high"
     ],
+    "r4_fig1b_gamma_max_ratio": [
+      "counts per cm3 (C3 / V_T)",
+      "eq. 25 exponent 2 for 4",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high",
+      "Fig. 1b gamma(v) reads 3 % high"
+    ],
     "r4_fig1a_coal_peak_v": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
@@ -1148,7 +1156,7 @@
     ],
     "r3_omega_v_ratio": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
@@ -1166,7 +1174,7 @@
     ],
     "r3_omega_v_half_units": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
@@ -1216,7 +1224,7 @@
     ],
     "r3_omega_v_band_lo": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
@@ -1234,7 +1242,7 @@
     ],
     "r3_omega_v_band_hi": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
@@ -1320,7 +1328,7 @@
     ],
     "r3_pv_omega_v_ratio": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
@@ -1721,7 +1729,7 @@
     ],
     "r4_fig4_min_rel_dev": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
       "theta 10 min read as 600 s (reading A)",
@@ -1733,7 +1741,7 @@
     ],
     "r4_fig4_max_rel_dev": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
       "theta 10 min read as 600 s (reading A)",
@@ -1745,7 +1753,7 @@
     ],
     "r4_fig4_mean_ratio": [
       "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
+      "omega_v taken as 1/s, times 60 for 1/min",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
       "theta 10 min read as 600 s (reading A)",
@@ -1849,6 +1857,10 @@
       "smallest pivot tenfold larger",
       "marching stop rule 0.01 per increment"
     ],
+    "reuse_24l_d32_mm": [
+      "counts per cm3 (C3 / V_T)",
+      "24 l vessel with C3 divided by its V_T"
+    ],
     "v3_d32_order_min": [
       "nearest-pivot coalescence products",
       "V3 ladder with C1 off by 50/q^3 %"
@@ -1917,15 +1929,6 @@
     "r3_S_readA": [
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
-    "r3_omega_v_ratio_readA": [
-      "printed fig2_d32_calc_mm 0.250 -> 0.260"
-    ],
-    "r3_omega_v_band_lo_readA": [
-      "printed fig2_d32_calc_mm 0.250 -> 0.260"
-    ],
-    "r3_omega_v_band_hi_readA": [
-      "printed fig2_d32_calc_mm 0.250 -> 0.260"
-    ],
     "r2_y_min_readA": [
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
@@ -1969,6 +1972,9 @@
     "r5_shift_coal_0.15_readA": [
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
+    "r3_omega_v_per_min_ratio_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
     "r3_omega_v_ratio_feed_lo": [
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
@@ -1995,7 +2001,7 @@
     ]
   },
   "rows": {
-    "defined": 51,
-    "recorded": 51
+    "defined": 53,
+    "recorded": 53
   }
 }

@@ -15,6 +15,7 @@ from model import PRINTED, SteadyPBE, x_from_efficiency  # noqa: E402
 
 PAGE = HERE.name
 N_T, PHI_T, S_T = 31 / 6, 0.10, 48.0
+P_T = replace(PRINTED, theta=600.0)   # test condition T of check_values.csv
 
 
 def check_value(name):
@@ -24,7 +25,7 @@ def check_value(name):
 
 def test_volume_balance():
     """Volume is exact per breakage column and at the steady state."""
-    m = SteadyPBE(8, N_T, PHI_T, S_T, x_from_efficiency())
+    m = SteadyPBE(8, N_T, PHI_T, S_T, x_from_efficiency(), p=P_T)
     assert np.max(np.abs(m.x @ m.B[:, 1:] / m.x[1:] - 1)) < 1e-13
     y, info = m.solve()
     assert info["newton"].success
@@ -33,13 +34,13 @@ def test_volume_balance():
 
 def test_residence_only_identity():
     """Without breakage and coalescence the steady state is the feed times theta."""
-    m = SteadyPBE(8, N_T, PHI_T, S_T, x_from_efficiency(), p=replace(PRINTED, C1=0.0, C3=0.0))
-    assert np.allclose(m.breakage_only(), m.feed * PRINTED.theta, rtol=1e-14, atol=0)
+    m = SteadyPBE(8, N_T, PHI_T, S_T, x_from_efficiency(), p=replace(P_T, C1=0.0, C3=0.0))
+    assert np.allclose(m.breakage_only(), m.feed * P_T.theta, rtol=1e-14, atol=0)
 
 
 def test_check_value_d32():
     """The steady d32 at the test condition meets the second route's value."""
-    m = SteadyPBE(8, N_T, PHI_T, S_T, x_from_efficiency())
+    m = SteadyPBE(8, N_T, PHI_T, S_T, x_from_efficiency(), p=P_T)
     y, _ = m.solve()
     ref, rtol = check_value("T_q8_d32_cm")
     assert abs(m.stats(y)["d32"] / ref - 1) < rtol
@@ -48,15 +49,14 @@ def test_check_value_d32():
 def test_stored_claim():
     """A stored claim of the page is reproduced: breakage alone at the calibrated S."""
     stored = load_claims(PAGE)
-    page_p = replace(PRINTED, theta=PRINTED.theta / 60)   # the page's reading: theta = 10 in the kernels' unit
-    m = SteadyPBE(8, N_T, PHI_T, stored["r3_S"], x_from_efficiency(), p=page_p)
+    m = SteadyPBE(8, N_T, PHI_T, stored["r3_S"], x_from_efficiency())   # the default: theta = 10 min
     d32b = m.stats(m.breakage_only())["d32"] * 10
     assert abs(d32b / stored["r3_d32_brk_mm"] - 1) < 1e-6
 
 
 def test_march_stop_rule():
     """A looser per-increment stop rule stops after fewer sweeps; the tight default is not reached."""
-    m = SteadyPBE(4, N_T, PHI_T, S_T, x_from_efficiency())
+    m = SteadyPBE(4, N_T, PHI_T, S_T, x_from_efficiency(), p=P_T)
     _, n_loose = m.march(increment=1e-1)
     _, n_paper = m.march(increment=1e-3)
     assert 0 < n_loose < n_paper < 500

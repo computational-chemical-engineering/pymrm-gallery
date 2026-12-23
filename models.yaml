@@ -8560,10 +8560,10 @@ models:
     description: >
       The Coulaloglou-Tavlarides breakage, daughter, collision and film-drainage kernels in a
       steady population balance for a continuous-flow stirred vessel, rebuilt from the paper
-      alone (counting convention, frequency unit and the physical-property groups fixed from
-      its own printed model numbers), and whether the scaling it derives for the maximum stable
-      drop size, N^(-6/5), holds for d32 in the model, its printed curves and its data over
-      its own range of impeller speeds.
+      (time unit and the physical-property groups fixed from its own printed numbers). The paper
+      derives N^(-6/5) for the maximum stable drop size from breakage; over its impeller speeds
+      d32 follows a flatter power, in the rebuilt model and in the data of its Fig. 3, and in the
+      model coalescence flattens it.
     section: J
     status: published
     page: pages/J2.7-coulaloglou-tavlarides-drop-size/
