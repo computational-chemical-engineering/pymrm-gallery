@@ -18,7 +18,8 @@ from scipy import sparse
 from scipy.integrate import solve_ivp
 from scipy.special import erf, gammainc, gammaincc, gamma as gamma_fn
 
-PAIRS = {"01": (0, 1), "12": (1, 2), "02": (0, 2)}
+PAIRS = {"01": (0, 1), "12": (1, 2), "02": (0, 2)}   # every pair `weights` accepts; study_rates tests them all
+_THIRD = {"01": 2, "02": 1, "12": 0}   # the one moment of M0, M1, M2 outside the pair
 KERNELS = ("constant", "sum", "product")
 
 
@@ -87,7 +88,16 @@ def weights(v, xl, xr, pair="01"):
     Returns
     -------
     a, b : numpy.ndarray
+
+    Raises
+    ------
+    ValueError
+        For a pair that is not listed in ``PAIRS``: the identity check (``study_rates``) loops
+        over ``PAIRS``, so a pair with weights is always a tested pair.
     """
+    if pair not in PAIRS:
+        raise ValueError(f"pair {pair!r} is not in PAIRS: list its two exponents there, so that "
+                         "study_rates tests its weights")
     v, xl, xr = (np.asarray(t, dtype=float) for t in (v, xl, xr))
     d = xr - xl
     if pair == "01":
@@ -97,7 +107,15 @@ def weights(v, xl, xr, pair="01"):
     if pair == "02":
         d2 = xr ** 2 - xl ** 2
         return (xr ** 2 - v ** 2) / d2, (v ** 2 - xl ** 2) / d2
-    raise ValueError(f"unknown pair {pair!r}")
+    raise ValueError(f"no weights for pair {pair!r}")
+
+
+def _third_exponent(pair):
+    """Exponent of the moment outside ``pair``; the excess is derived for three pairs only."""
+    if pair not in _THIRD:
+        raise ValueError(f"the excess per event is derived for the pairs {', '.join(_THIRD)} only, not for "
+                         f"{pair!r}: derive it again for every moment outside the pair")
+    return _THIRD[pair]
 
 
 def event_excess(v, xl, xr, pair="01"):
@@ -109,18 +127,27 @@ def event_excess(v, xl, xr, pair="01"):
     Returns
     -------
     numpy.ndarray
+
+    Raises
+    ------
+    ValueError
+        For any other pair.
     """
+    _third_exponent(pair)
     p = (v - xl) * (xr - v)
     return {"01": p, "02": -p / (xl + xr), "12": p / (xl * xr)}[pair]
 
 
 # codehealth: allow params -- one event: size, its two pivots, the pair and a defect switch
 def event_excess_direct(v, xl, xr, pair="01", swap=False):
-    """The same excess from the weights themselves (``swap`` exchanges a and b: a defect)."""
+    """The same excess from the weights themselves (``swap`` exchanges a and b: a defect).
+
+    Holds for the pairs of :func:`event_excess`; any other pair raises ``ValueError``.
+    """
+    third = _third_exponent(pair)
     a, b = weights(v, xl, xr, pair)
     if swap:
         a, b = b, a
-    third = {"01": 2, "02": 1, "12": 0}[pair]
     return a * xl ** third + b * xr ** third - v ** third
 
 
@@ -676,7 +703,7 @@ def _b2_state(q=1):
 
 
 def study_rates(cfg, B, CV):
-    """B2, K2, K4, K5: Eq. 42 against Eq. 12, Eq. 15 (both readings) and Eq. 14."""
+    """B2, K2 (every pair of ``PAIRS``), K4, K5: Eq. 42 against Eq. 12, Eq. 15 (both readings) and Eq. 14."""
     tag = {"constant": "const", "sum": "sum", "product": "prod"}
     worst_id = 0.0
     for q in (1, 2):

@@ -1,5 +1,5 @@
 dataset_id: kumar-1996-fig8-late
-title: "Kumar and Ramkrishna (1996), Fig. 8, the last three symbol columns of M2(t), constant kernel, s = 2, DIGITISED"
+title: "Kumar and Ramkrishna (1996), Fig. 8, three late symbol columns of M2(t), constant kernel, s = 2, DIGITISED"
 status: complete
 source:
   authors: ["Kumar, S.", "Ramkrishna, D."]
@@ -21,12 +21,13 @@ acquisition:
   resolution: "300 ppi; frame top y = 245 (M2 = 1000), bottom y = 1394 (M2 = 0.1), 287.25 px per decade; time ticks 1e2 at x = 885.5 and 1e5 at x = 1614 (242.83 px per decade)"
   procedure: >-
     Symbol centres from dark-pixel components; the analytic value is read on the line at the symbol column. The
-    ratios symbol/line at one column need no time calibration.
+    ratios symbol/line at one column need no time calibration. The final symbol column of the figure, drawn on its
+    right frame, was not digitised.
   operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
   estimated_error: "about 1 px (0.8 % in M2) for symbol centres; about 2 px for the line value at a column"
 use: >-
   DIGITISED READING only: the ratios diamond/line and square/line at the three columns are compared with the page's
-  ratios at the same M2/M2(0) of the line, under two readings of the unprinted initial condition (K7).
+  ratios at the same M2/M2(0) of the line, under three readings of the unprinted initial condition (K7).
 columns:
 - {name: series, unit: "-", description: "analytic_line, diamond (numbers and mass) or square (numbers and v^2)"}
 - {name: preserved_pair, unit: "-", description: "preserved pair of the series"}

@@ -28,7 +28,7 @@ acquisition:
   estimated_error: "about 1 px for symbol centres, 1.2 % in M2 per px; the symbol columns read at t = 9.94 to 89.2 sit about 2 px left of t = 10, 15, ..., 90"
 use: >-
   DIGITISED READING only: the last column (t = 90) gives the ratios diamond/+ and square/+, compared with the page's
-  values at tau = 4.5 under two readings of the unprinted initial condition and largest pivot (R6). No claim of
+  values at tau = 4.5 under three readings of the unprinted initial condition and largest pivot (R6). No claim of
   agreement rests on it.
 columns:
 - {name: series, unit: "-", description: "diamond (numbers and mass), square (numbers and v^2), plus_marker (mass and v^2), analytic_line_extrapolated (not used)"}
