@@ -230,7 +230,7 @@ problem would fill that gap in the meantime.
 | C2.10 | o-Xylene → phthalic anhydride | Froment (1967); Calderbank | The classic hot-spot/runaway case | T0 | **P1** |
 | C2.11 | Ethylene oxidation to EO | Borman & Westerterp, *IECR* 34 (1995) | Selectivity + hot spot (TU/e lineage) | T1 | P1 |
 | C2.12 | SCR of NOx | Nova & Tronconi | Standard/fast SCR, NH3 inhibition | T1 | P2 |
-| C2.13 | Three-way catalyst / CO oxidation | Voltz et al. (1973) | Self-inhibited CO oxidation; used in every converter model | T0 | P1 |
+| C2.13 | CO and propylene oxidation on platinum | Voltz et al. (1973) | Self-inhibited CO oxidation; used with recalibrated rate constants in `I1.2` | T0 | P1 |
 | C2.14 | Methanol to olefins over SAPO-34, coking catalyst | Bos, Tromp & Akse, *IECR* 34 (1995) | What a second solids stage does for ethene once the coke balance closes | T1 | P2 |
 | C2.15 | Oxidative coupling of methane | Stansch, Mleczko & Baerns (1997) | What limits the C2 yield, and which printed rates to use | T2 | P2 |
 | C2.16 | Propylene ammoxidation | — | Mars–van Krevelen industrial case | T2 | P3 |
