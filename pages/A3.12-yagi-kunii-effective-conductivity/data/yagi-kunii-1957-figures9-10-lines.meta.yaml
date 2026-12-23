@@ -33,8 +33,8 @@ provenance_of_the_measurements: >
   with Eq. (15) or (16) from the beds of Table 2 (steel, lead, Carborundum, quartz).
 
 known_issues:
-  - "The paper assigns line B to spheres and cylinders (page 376). It does not say in
-     words what line A is for; the markers on it are mostly the granular solids."
+  - "The paper assigns line B to spheres and cylinders (page 376) and uses it for its own
+     granules and clinker too (Table 4, footnote). It does not say what line A is for."
 
 columns:
   - {name: figure, unit: "-", description: "journal figure number"}

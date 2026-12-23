@@ -28,7 +28,8 @@
 #
 # **Equation (15) of Yagi and Kunii predicts the stagnant conductivity $k_e^0$ of a packed
 # bed as a sum of mechanisms. With the film thickness $\varphi$ read from the authors' own
-# Figures 9 and 10 it returns the calculated column of their Table 3 to a mean of
+# Figures 9 and 10, and line A of Figure 9 assigned by this page to the granular solids, it
+# returns the calculated column of their Table 3 to a mean of
 # 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. Table 3 cannot test the term for radiation
 # from solid to solid, which carries at most 5.3 <!-- claim: table3_hrs_share_max_pct --> % of $k_e^0$
 # on its rows with a measurement and a particle diameter. The iron spheres of Figure 13 do
@@ -69,8 +70,8 @@
 # complete tabular material was deposited as document 5305 with the American
 # Documentation Institute, and that deposit is not in hand. The page reads the points of
 # one figure, the iron spheres of Figure 13, because they decide whether the
-# solid-to-solid radiation term is needed. Two readings of them agree within the stated
-# error, but no maintainer has reviewed the digitisation. **The measured points of Figures
+# solid-to-solid radiation term is needed. Two readings of them agree within the reading error stated in
+# the sidecar of the markers, but no maintainer has reviewed the digitisation. **The measured points of Figures
 # 14 to 17 are not read, and this page makes no claim about them.**
 #
 # What *is* printed for those beds is Table 4, every parameter Equation (15)
@@ -311,10 +312,12 @@ print(f"  {eq15(0.40, 1.0, 1.0, 0.034, 11.0e-3, 45.0, 0.0447, h_rs(400.0), h_rv(
 # drew it against the voidage in Figure 9, for air, and against the gas conductivity in
 # Figure 10. Figure 9 has two lines: the text gives "curve B for cylinders or spheres",
 # with 0.034 at $\epsilon = 0.4$, and Table 4 prints four $(\epsilon,\varphi)$ pairs its own
-# footnote attributes to that line B. Line A lies higher; the paper does not say in words
-# what it is for. For Table 3 the paper takes "the values of $\varphi$ being obtained from
-# Figures 9 and 10 for the given values of fraction void $\epsilon$", so its calculated
-# column is a prediction from other beds, not a fit.
+# footnote attributes to that line B. The porcelain granules and the cement clinker are
+# among them. Line A lies higher; the paper does not say what it is for. For Table 3 the
+# paper takes "the values of $\varphi$ being obtained from Figures 9 and 10 for the given
+# values of fraction void $\epsilon$", so its calculated column is a prediction as far as
+# $\varphi$ is concerned, not a fit of it. The solid conductivity is an estimate of the
+# authors on the rows Table 3 stars.
 # [Which mechanisms the data actually exercise](#which-mechanisms-the-data-actually-exercise)
 # recomputes it.
 
@@ -363,8 +366,8 @@ print(f"  {eq15(0.40, 1.0, 1.0, 0.034, 11.0e-3, 45.0, 0.0447, h_rs(400.0), h_rv(
 #    missing and excluded from every deviation statistic.
 # 2. **Six rows carry no $D_p$** (an em dash). Both radiation coefficients enter
 #    Eq. (15) only through the group $D_p h_r / k_g$, so those rows cannot have been
-#    computed with Eq. (15) at all, they must be Eq. (16), which is exactly what the
-#    text says was used ("by means of Equation (15) or (16)").
+#    computed with Eq. (15) at all, they must be Eq. (16), its form without radiation; the
+#    text names only Equation (15) for this table.
 # 3. **$\varphi$ is not in Table 3.** Every use of Table 3 below therefore takes $\varphi$
 #    from the authors' lines, or solves for the $\varphi$ each printed value implies.
 # 4. **Table 3's `Exp.` column is footnoted.** Journal page 377 prints, under the
@@ -699,10 +702,12 @@ print(f"  standard error of the bias: {METRICS['paper_calcd_vs_exp_bias_se_pct']
       f"standard errors from zero")
 
 # %% [markdown]
-# **This is a validation against measurement of other people's beds.** The $\varphi$ behind
-# the calculated column comes from Figures 9 and 10, that is from still other beds, so
-# nothing in it was adjusted to the measured column. How strongly it tests each *term* of
-# Eq. (15) is a separate question, and the next section measures it.
+# **This is a comparison with measurements on other people's beds.** The $\varphi$ behind
+# the calculated column comes from Figures 9 and 10, that is from still other beds, so it
+# was not fitted to the measured column. The solid conductivity is starred "estimated" on
+# the number of rows printed above, and the paper does not say how it was estimated. How
+# strongly the comparison tests each *term* of Eq. (15) is a separate question, and the
+# next section measures it.
 
 # %% [markdown]
 # ## Which mechanisms the data actually exercise
@@ -795,22 +800,32 @@ GAS_RATIO = {r["item"]: float(r.x) for _, r in fphi[fphi.kind == "gas"].iterrows
 GRANULAR = t3.solid.str.contains("^Glass$|Diphenylamine|Coal|Sand|Broken")     # line A
 
 
-def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=False):
-    """Table 3 recomputed with phi from the authors' lines, with and without h_rs."""
+PHI_READ_ERR_FACTOR = 1.04      # a reading error of 4 % in phi, for the shift it causes
+WITHIN_PCT = 5.0                # the tolerance of the count of rows reproduced
+
+
+def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=False, all_b=False):
+    """Table 3 recomputed with phi from the authors' lines, with and without h_rs.
+
+    ``all_b`` takes line B for every row, the comparison for the page's assignment of line A.
+    """
     lines, gas, m = phi_lines(swap, flat_gas)
     out = []
     for (_, r), gran in zip(t3.iterrows(), GRANULAR):
         ratio = GAS_RATIO[r.fluid]
         kg = float(kgf(r.temp_C)) * ratio
-        line = "A" if gran else "B"
+        line = "A" if (gran and not all_b) else "B"
         phi = float(lines[line](r.eps) * gas(ratio))
         Dp = 0.0 if np.isnan(r.Dp_mm) else r.Dp_mm * 1e-3       # no Dp: Eq. (16)
         hv = float(HV(r.temp_C, r.eps))
         val, no_hrs = (float(e15(r.eps, 1.0, 1.0, phi, Dp, r.ks_kcal_m_hr_C, kg, h, hv))
                        for h in (float(HS(r.temp_C)), 0.0))
+        val_hi = float(e15(r.eps, 1.0, 1.0, PHI_READ_ERR_FACTOR * phi, Dp, r.ks_kcal_m_hr_C, kg,
+                           float(HS(r.temp_C)), hv))
         out.append(dict(solid=r.solid, fluid=r.fluid, Dp_mm=r.Dp_mm, line=line, phi=phi,
                         exp=r.exp_ke0_over_kg, calcd=r.calcd_ke0_over_kg, eq15=val,
                         dev_pct=100 * (val / r.calcd_ke0_over_kg - 1), no_hrs=no_hrs,
+                        shift_pct=100 * (val_hi / val - 1),
                         hrs_share_pct=100 * (1 - no_hrs / val)))
     d = pd.DataFrame(out)
     both = d[d.exp.notna() & d.Dp_mm.notna()]
@@ -831,6 +846,15 @@ def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=Fa
          "fig10_factor_H2": float(gas(GAS_RATIO["H2"])),
          "fig10_factor_water": float(gas(GAS_RATIO["H2O liquid"])),
          "steel_H2_air_phi_over_fig10_phi": steel(0.034) / steel(0.034 * float(gas(GAS_RATIO["H2"])))}
+    if not all_b:
+        db = table3_study(e15, HS, HV, kgf, swap, flat_gas, all_b=True)[0]
+        g = np.asarray(GRANULAR, bool)
+        off = d.dev_pct.abs() > WITHIN_PCT
+        M.update({"table3_granular_line_a_mean_abs_pct": d.dev_pct.abs()[g].mean(),
+                  "table3_granular_line_b_mean_abs_pct": db.dev_pct.abs()[g].mean(),
+                  "table3_line_b_all_rows_mean_abs_pct": db.dev_pct.abs().mean(),
+                  "table3_rows_within_5pct": (~off).sum(),
+                  "table3_off_rows_phi_shift_max_pct": d.shift_pct.abs()[off].max() if off.any() else 0.0})
     return d, {k: float(v) for k, v in M.items()}
 
 
@@ -853,14 +877,30 @@ print(f"\nFigure 10: phi/phi_air = (kg/k_air)^{T3M['fig10_exponent']:.2f}; "
       f"hydrogen {T3M['fig10_factor_H2']:.1f}, water {T3M['fig10_factor_water']:.1f}")
 print(f"steel spheres in hydrogen at 20 degC, no radiation: the phi for air gives ke0 a factor "
       f"{T3M['steel_H2_air_phi_over_fig10_phi']:.1f} too high")
+METRICS["table3_ks_estimated_rows"] = float(t3.est_ks.sum())
+print(f"\nrows whose ks Table 3 stars as estimated: {METRICS['table3_ks_estimated_rows']:.0f} of {len(t3)}")
+print(f"granular rows: {np.sum(GRANULAR)}; mean |dev| from the calculated column "
+      f"{T3M['table3_granular_line_a_mean_abs_pct']:.1f} % with line A, "
+      f"{T3M['table3_granular_line_b_mean_abs_pct']:.1f} % with line B")
+print(f"line B on every row, Figure 10 included: mean |dev| "
+      f"{T3M['table3_line_b_all_rows_mean_abs_pct']:.1f} % instead of "
+      f"{T3M['table3_lines_vs_calcd_mean_abs_pct']:.1f} %")
+_off = tab3[tab3.dev_pct.abs() > WITHIN_PCT]
+print(f"rows reproduced within {WITHIN_PCT:g} %: {T3M['table3_rows_within_5pct']:.0f} of {len(tab3)}; the others:")
+print(_off[["solid", "fluid", "Dp_mm", "dev_pct"]].to_string(index=False, float_format=lambda v: f"{v:.1f}"))
+print(f"a reading error of {100 * (PHI_READ_ERR_FACTOR - 1):.0f} % in phi moves ke0 on those rows by at most "
+      f"{T3M['table3_off_rows_phi_shift_max_pct']:.1f} %")
 METRICS["ks_equals_kg_ratio_eps040"] = float(eq16(0.40, 1.0, 0.034, 1.0, 1.0))
 print(f"limit ks = kg at eps = 0.40: Eq. (16) gives ke0/kg = {METRICS['ks_equals_kg_ratio_eps040']:.2f}")
 
 # %% [markdown]
 # With the authors' own two lines and their gas correction, Eq. (15) and (16) return the
-# whole calculated column, helium and hydrogen included, close to the reading error of the
-# lines. The exception is the larger Celite bed. **Table 3 is therefore a prediction with
-# $\varphi$ taken from other beds, and it can be recomputed.**
+# calculated column, helium and hydrogen included, within 5 % on the rows counted above.
+# The others are beds of large particles, listed above: Celite of 12.7 mm, the catalyst of
+# 10.5 mm and alumina of 12 mm. The reading error of the lines does not explain them,
+# since the printed shift of $k_e^0$ for a reading error in $\varphi$ is small beside
+# their deviations. **Table 3 is a prediction as far as $\varphi$ is concerned, and it
+# can be recomputed.**
 #
 # The same table settles what it can say about $h_{rs}$. With $\varphi$ fixed, the
 # solid-to-solid term is a few per cent of $k_e^0$ or less on every row that has both a
@@ -1088,7 +1128,8 @@ print(f"without h_rs the equation follows its own complete curve to "
 # $\beta$ cannot draw this conclusion. The fit also takes $p = 1$ and a $\varphi$ that does
 # not change with temperature. It includes the term with $\beta$ =
 # 0.82 <!-- claim: fig13_hrs_beta -->, at the lower end of the paper's range and lower than the 1.0
-# and 0.9 the authors drew.
+# and 0.9 the authors drew. An emissivity below 1 makes the void-to-void term smaller, so
+# without $h_{rs}$ the fit then needs a still larger $\beta$.
 #
 # ### What the model does once the terms are switched on
 #
@@ -1669,7 +1710,7 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
               eq13_kind="ok", drop_phi_pair=None, phi_beta=1.0, phi_gamma=1.0,
               swap_hr=False, hrs_kind="ok", hrv_kind="ok", t1_ref15_raschig=False,
               f12_pad=0.0, method="newton", tol=1e-8, read_err=None,
-              tm_solved=False, swap_lines=False, flat_gas=False):
+              tm_solved=False, swap_lines=False, flat_gas=False, est_col="est_ks"):
     """Recompute EVERY published metric under an optional injected defect.
 
     Called once with no arguments for the baseline, then once per row of the break
@@ -1730,6 +1771,7 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
 
     # --- C. the paper's own comparison ------------------------------------------
     t3x = t3.copy()
+    M["table3_ks_estimated_rows"] = float(t3x[est_col].sum())
     if exp_shift:
         t3x["exp_ke0_over_kg"] = t3x.exp_ke0_over_kg.shift(1)
     hv_ = t3x[t3x.exp_ke0_over_kg.notna()]
@@ -2117,6 +2159,7 @@ INJECTIONS = [
     ("t_m taken as the volume mean of the solved profile",   dict(tm_solved=True)),
     ("Figure 9's lines A and B exchanged",                   dict(swap_lines=True)),
     ("Figure 10's correction for the gas left out",          dict(flat_gas=True)),
+    ("the stars on ks read from the temperature column",     dict(est_col="est_temp")),
 ]
 
 # Each row reruns the whole computation with one defect; the claims each row fails
@@ -2644,10 +2687,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # evidence for $h_{rv}$ in those beds is in Figures 14 to 17, whose points this page does
 # not read.
 #
-# **Take $\varphi$ from the authors' lines, and correct it for the gas.** For spheres and
-# cylinders in air Table 4 prints 0.034 at $\epsilon = 0.40$, 0.040 at 0.43, 0.050 at 0.50
-# and 0.060 at 0.54. For granular solids line A of Figure 9 reproduces the authors' own
-# calculations better. **These values are for air.** Figure 10 gives
+# **Take $\varphi$ from the authors' lines, and correct it for the gas.** In air Table 4
+# prints 0.034 at $\epsilon = 0.40$, 0.040 at 0.43, 0.050 at 0.50
+# and 0.060 at 0.54, all from line B, for spheres and cylinders and also for porcelain
+# granules and cement clinker. The calculated values of Table 3 for sand, coal, glass and
+# broken solids fit the higher line A instead. For a granular solid compute with both lines
+# and take the difference as the uncertainty. **These values are for air.** Figure 10 gives
 # the correction for another fluid, about $k_g/k_{air}$ to the power 0.35 <!-- claim: fig10_exponent -->: a factor
 # 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel
 # spheres in hydrogen, without radiation, come out a factor

@@ -2652,7 +2652,7 @@ models:
       results: Eq. (17) sets pi*l where the cylindrical solution requires 2*pi*l (its
       own Eq. (19) constant proves it, ratio 2.00095 <!-- claim: eq17_as_printed_over_eq19_ratio -->),
       and gamma = 1.2 mm/9.0 mm is printed as `0.0134`. With phi read from
-      the authors' Figures 9 and 10 the calculated column of Table 3 is recomputed to a mean of
+      the authors' Figures 9 and 10 (line A for granular solids is this page's assignment) the calculated column of Table 3 is recomputed to a mean of
       3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. That table cannot test the solid-to-solid radiation
       coefficient, which carries at most 5.3 <!-- claim: table3_hrs_share_max_pct --> % of ke0 on its rows with a
       measurement and a diameter. The measured iron spheres of Figure 13 need the term as

@@ -436,6 +436,36 @@
       "value": 1.9008461801700516,
       "rtol": 1e-06
     },
+    "table3_granular_line_a_mean_abs_pct": {
+      "kind": "value",
+      "value": 1.9121873350342327,
+      "rtol": 1e-06
+    },
+    "table3_granular_line_b_mean_abs_pct": {
+      "kind": "value",
+      "value": 13.778121407796517,
+      "rtol": 1e-06
+    },
+    "table3_line_b_all_rows_mean_abs_pct": {
+      "kind": "value",
+      "value": 9.997040575415927,
+      "rtol": 1e-06
+    },
+    "table3_rows_within_5pct": {
+      "kind": "value",
+      "value": 17.0,
+      "rtol": 1e-06
+    },
+    "table3_off_rows_phi_shift_max_pct": {
+      "kind": "value",
+      "value": 2.4812923203586523,
+      "rtol": 1e-06
+    },
+    "table3_ks_estimated_rows": {
+      "kind": "value",
+      "value": 15.0,
+      "rtol": 1e-06
+    },
     "ks_equals_kg_ratio_eps040": {
       "kind": "value",
       "value": 0.5802707930367504,
@@ -823,6 +853,9 @@
     "static_dynamic_crossover_PeM_median": [
       "Table 1's ke0/kg intercept column shifted by one row"
     ],
+    "table3_ks_estimated_rows": [
+      "the stars on ks read from the temperature column"
+    ],
     "paper_calcd_vs_exp_mean_abs_pct": [
       "deviation taken as measured/model (reciprocal)",
       "Table 3's Exp column shifted by one row"
@@ -997,6 +1030,56 @@
       "sign flip on the contact term in Eq. (15)",
       "1/phi in Eq. (15) read as phi",
       "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_granular_line_a_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_granular_line_b_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_line_b_all_rows_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_rows_within_5pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_off_rows_phi_shift_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
       "Figure 10's correction for the gas left out"
     ],
     "ks_equals_kg_ratio_eps040": [

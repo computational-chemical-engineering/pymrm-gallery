@@ -2,7 +2,8 @@
 
 **Equation (15) of Yagi and Kunii predicts the stagnant conductivity `ke0` of a packed bed
 as a sum of mechanisms. With the film thickness `phi` read from the authors' own Figures 9
-and 10 it returns the calculated column of their Table 3 to a mean of
+and 10, and line A of Figure 9 assigned by this page to the granular solids, it returns the
+calculated column of their Table 3 to a mean of
 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. Table 3 cannot test the term for radiation
 from solid to solid, which carries at most 5.3 <!-- claim: table3_hrs_share_max_pct --> % of `ke0`
 on its rows with a measurement and a particle diameter. The iron spheres of Figure 13 do
@@ -45,7 +46,7 @@ loses 40 <!-- claim: iron_hrs_share_800C_pct --> % of `ke0` for the iron spheres
 other packings of `2.6 mm` and more, where leaving out `h_rv` loses
 42 <!-- claim: others_hrv_share_800C_min_pct --> to 86 <!-- claim: others_hrv_share_800C_max_pct --> %.
 
-**Table 3 is a prediction, and it can be recomputed.** `phi`, the effective contact-film
+**Table 3 is a prediction as far as `phi` is concerned, and it can be recomputed.** `phi`, the effective contact-film
 thickness, is not free: the authors took it from other beds (Table 2) as a function of
 voidage (Figure 9) and of the gas (Figure 10). With line B for spheres and cylinders,
 as the paper says, and for pellets, and line A for granular solids, which is this page's
@@ -183,10 +184,14 @@ also follows from a closed form; the solve confirms it and gives the profile.
   radiation coefficients collapse to the same `0.1952(T/100)³`, so every other number
   on the page is blind to the emissivity structure of Eqs. (7) and (8); three break
   rows exist for exactly that.
-- **Line A of Figure 9 is assigned to granular solids by this page.** The paper says only
-  what line B is for. With line B on every row, from Table 4's four values, the mean
-  deviation from the calculated column is 10.6 <!-- claim: forward_from_phi_line_vs_calcd_mean_abs_pct --> %
-  instead of 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. The `phi` inferred row by row spans a factor
+- **Line A of Figure 9 is assigned to the granular solids of Table 3 by this page.** The paper
+  does not say what line A is for. The assignment rests on the calculated column itself: on
+  the granular rows the mean deviation is
+  1.9 <!-- claim: table3_granular_line_a_mean_abs_pct --> % with line A and
+  13.8 <!-- claim: table3_granular_line_b_mean_abs_pct --> % with line B. For their own porcelain
+  granules and cement clinker the authors used line B (footnote of Table 4). With line B on
+  every row the mean deviation is 10.0 <!-- claim: table3_line_b_all_rows_mean_abs_pct --> % instead of
+  3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. The `phi` inferred row by row spans a factor
   of 7.56 <!-- claim: phi_implied_spread_at_eps040 --> at `eps = 0.40`; that is mostly error
   amplification, because `kg/ks` dominates the resistance of the poor conductors.
 - **Not for `ks` close to `kg`.** Eq. (15) has no conduction through the open void: for
@@ -237,8 +242,13 @@ curves.
   `0.18 mm` clinker, 8.3 <!-- claim: reduction_bias_firebrick_min_pct --> % to 11.5 <!-- claim: reduction_bias_firebrick_max_pct --> % for the insulating firebrick.
 - 2026-12-22: said "Table 3's calculated column cannot be reproduced from printed material" and
   called the comparison "weak by construction" because `phi` was free per row. `phi` comes from
-  Figures 9 and 10, that is from other beds, and with the lines of those figures the column is
+  Figures 9 and 10 (line A for granular solids is this page's assignment), that is from other
+  beds, and with the lines of those figures the column is
   reproduced to a mean of 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %.
+- 2026-12-22: called the Raschig-ring ratio "a genuine prediction". The authors chose `beta` for
+  the rings with the data in hand (page 379 calls the value assumed).
+- 2026-12-22: said of Figure 12 that "no reading of the figure's abscissa changes it". On a
+  logarithmic radius axis a constant conductivity would be a straight line.
 - 2026-12-22: said that Eq. (7) can be deleted "with a `phi` that stays inside Table 4's printed band".
   7 <!-- claim: delete_hrs_rows_phi_below_printed --> rows need a `phi` below Table 4's lowest value; none
   needs one above its highest.
@@ -253,9 +263,11 @@ curves.
 
 ## Reuse
 
-Take `phi` from the authors' lines. For spheres and cylinders in air Table 4 prints `0.034`
-at `eps = 0.40`, `0.040` at `0.43`, `0.050` at `0.50`, `0.060` at `0.54`; for granular
-solids use line A of Figure 9. **These values are for air.** Figure 10 gives the correction
+Take `phi` from the authors' lines. In air Table 4 prints, all from line B, `0.034` at
+`eps = 0.40`, `0.040` at `0.43`, `0.050` at `0.50` and `0.060` at `0.54`, for spheres and
+cylinders and also for porcelain granules and cement clinker. The calculated values of
+Table 3 for sand, coal, glass and broken solids fit the higher line A instead. For a granular
+solid compute with both lines and take the difference as the uncertainty. **These values are for air.** Figure 10 gives the correction
 for another fluid, about `kg/k_air` to the power 0.35 <!-- claim: fig10_exponent -->: a factor
 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel spheres in
 hydrogen, without radiation, come out a factor 1.9 <!-- claim: steel_H2_air_phi_over_fig10_phi --> too high
