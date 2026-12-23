@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Groppi-Tronconi honeycomb: the radial conductivity bound and the one-channel grid"
-# description: "Groppi and Tronconi's resistance-network conductivity of a square-channel honeycomb (Eq. 12) is the isothermal-planes upper bound of the unit cell and exceeds the cell conductivity at the tested points. A pymrm solve of the cell measures the bias. In the paper's two-phase continuum model with constant properties, solved with pymrm on (z, r) and checked against Bessel modes, a radial grid one channel ring wide is the larger error at a solid-to-gas conductivity ratio of 5.4 and the bias at 1000."
+# description: "Groppi and Tronconi's resistance-network conductivity of a square-channel honeycomb (Eq. 12) is the isothermal-planes upper bound of the unit cell and exceeds the cell conductivity at the tested points. A pymrm solve of the cell measures the bias. In the paper's two-phase continuum model with constant properties, at the conditions of its Figs. 3 and 4 and solved with pymrm on (z, r), a radial grid one channel ring wide is the larger error at a solid-to-gas conductivity ratio of 5.4 and the bias at 1000."
 # categories: [sec:I, struct:S6, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -27,16 +27,15 @@
 # **Catalog ID:** `I1.4` · **Structures:** `S6`, `S7` · **Tier:** T1
 #
 # **The effective radial conductivity that Groppi and Tronconi (1996) derive for a honeycomb of square channels
-# from a network of thermal resistances (their Eq. 12) is an upper bound of the exact value: it is the
-# conductivity of a channel cell whose temperature is held uniform across the heat flow. A numerical solution of
-# the cell shows that it is 2.86 % too high for an open frontal area of 0.7 and a solid 5.4 times as conductive as
-# the gas, and at most 16.93 % for a solid 1000 times as conductive (largest value found for open areas of 0.1 to
-# 0.9). In their continuum model of a honeycomb heated through its outer wall, taken with constant properties, an
-# open area of 0.7 and Nusselt numbers of 0.3 to 30, this excess raises the heat taken up by the gas by 1.4 % at
-# the conductivity ratio 5.4 and by 1.96 % to 4.11 % at 1000. A radial grid with one cell per ring of channels,
-# the source of error that the paper names for discrete models, changes that heat (with this page's wall closure)
-# by 1.94 % to 10.62 % at 5.4 and by less than 0.06 % at 1000. So the coarse grid is the larger error at the ratio
-# 5.4, and the conductivity formula at 1000.**
+# from a network of thermal resistances (their Eq. 12) is an upper bound of the exact value, because the network
+# takes the temperature as uniform across the heat flow. At an open frontal area of 0.7 it is 2.86 % too high for a
+# solid 5.4 times as conductive as the gas, and 10.45 % for one 1000 times as conductive. In the paper's
+# example, a honeycomb 40 channel pitches in diameter and length, heated through its outer wall, this excess
+# raises the heat taken up by the gas at the ratio 1000 by at most 4.11 % (constant properties, largest value
+# found over the paper's range of Nusselt numbers). There it is a larger error than a radial grid with one cell
+# per ring of channels, this page's stand-in for the paper's discrete model; at 5.4 the grid is the larger error.
+# The order at 5.4 belongs to this length and flow rate: the paper itself finds significant differences between
+# its two models at short length, fast flow, low solid conductivity and high open area.**
 #
 # A ceramic or metal honeycomb heated or cooled through its outer wall conducts heat radially through its
 # connected walls and through the gas within each channel. Groppi and Tronconi (1996) write the honeycomb as two interpenetrating continua (gas in plug
@@ -289,7 +288,7 @@ say("**The printed \"varying from 0.35 to 0.035 times the solid conductivity for
     "<<n:d>> DIGITISED reads of Fig. 2's $\\epsilon = 0.9$ curve ($k_s^*$ <<k1:.0f>> to <<k2:.0f>>; <<no:d>> outside "
     "the frame) <<na:d>> lie above 0.0355, the lowest at <<mn:.4f>>. They lie <<lo:+.1f>> to <<hi:+.1f>> % from "
     "Eq. 12, <<nin:d>> of them within the reading error of <<re:.1f>> % (the drawn line is about 6 px, <<lw:.1f>> %, wide): "
-    "the figure shows Eq. 12, the printed range does not. 0.035 is the infimum of Eq. 12 at $\\epsilon$ = <<e35:.4f>>. One-digit repairs are "
+    "the drawn $\\epsilon = 0.9$ curve is Eq. 12 within that error, the printed range is not. 0.035 is the infimum of Eq. 12 at $\\epsilon$ = <<e35:.4f>>. One-digit repairs are "
     "windows, not values: Eq. 12 rounds to 0.055 at $\\epsilon = 0.9$ for $k_s^*$ from <<w1:.1f>> to <<w2:.1f>>, and to 0.37 at "
     "$\\epsilon = 0.5$ for $k_s^* \\ge$ <<w3:.1f>> (endpoints rounded for display). Both rounding windows include the right end of Fig. 2.",
     i5=B["f12_eps0.5_ksinf"], i9=B["f12_eps0.9_ksinf"], c5=B["printed_0.35_upper_corner_over_f12_eps0.5_ksinf"],
@@ -327,8 +326,8 @@ plt.show()
 # gives the lower bound $f_{low} = (1-s) + s/((1-s) + s k_s^*)$ with $s = \sqrt{\epsilon}$. Both bounds are classical;
 # the paper does not state either reading.
 #
-# **Duality of the cell** (a known result for two-dimensional two-phase media: Keller, J. Math. Phys. 5, 548 (1964),
-# cited, not consulted; short proof here). In two dimensions, a divergence-free flux $q = -k\nabla T$ rotated by 90° is a
+# **Duality of the cell** (a known result for a rectangular lattice of parallel cylinders, as here: Keller, J. Math. Phys. 5,
+# 548 (1964), cited, not consulted; short proof here). In two dimensions, a divergence-free flux $q = -k\nabla T$ rotated by 90° is a
 # gradient: $q^\perp = \nabla \psi$, and $\nabla\cdot(\nabla\psi/k) = 0$, so $\psi$ is a temperature field in the
 # medium of conductivity $1/k$. The square cell maps onto itself under the rotation, with isothermal faces
 # becoming adiabatic and the reverse, so the conductivities of the cell with materials $(k_1, k_2)$ and with
@@ -450,6 +449,11 @@ say("pymrm ring solve against the semi-discrete route: largest gap <<rg:.1e>>. "
     m4=B["c10_margin_searched_ks1000_two_point"], nf=B["c10_n_nu_flips"])
 print("orders in z of the pymrm ring solves (n_z 400, 800, 1600; k_s* 5.4 and 1000):",
       ", ".join(f"{o:.3f}" for o in B["c10_z_orders"]))
+say("**The order at $k_s^*$ 5.4 belongs to the length and flow rate of the paper's Figs. 3 and 4** ($L^*$ = 40, $Pe'$ = 202). At "
+    "$L^*$ = <<l:.0f>> (CHOSEN) and Nu 3 the Eq. 12 effect is <<e:.2f>> % and the ring gap <<q:.2f>> % with the pymrm closure, so the "
+    "order is reversed, and <<t:.2f>> % with the two-point closure, where it is not. The paper finds significant differences "
+    "between its two models \"at low values of the parameters\" $k_s^*$, $1/Pe'$, $L^*$ and $1-\\epsilon$ (p. 2385).",
+    l=S.LSTAR_LONG, e=100 * B["long_effect"], q=100 * B["long_gap_quadratic"], t=100 * B["long_gap_two_point"])
 say("The paper finds that \"D\\*, T\\*ext, and Nu do not affect significantly the deviations between continuous and "
     "discrete models\" (p. 2385). The 20-ring surrogate is the page's construction, not that discrete model. At $k_s^*$ 5.4 the gap "
     "from using the 20-ring grid changes by a factor <<s1:.2f>> (pymrm closure) and <<s2:.2f>> (two-point) in the "
@@ -503,7 +507,8 @@ _df = np.log(d3["gap_percent"].to_numpy() / 100) - np.interp(np.log(d3["ks_star"
 _i = np.flatnonzero(np.diff(np.sign(_df)))
 assert len(_i) == 1, "the Fig. 3 reads cross the Eq. 12 effect once"
 _x3 = float(d3["ks_star"].iloc[_i[0]])
-say("The paper says that the difference of the two models decreases \"to negligible values\" (p. 2385). The last read used "
+say("The paper says that the difference of the two models decreases \"to negligible values\" "
+    "when $k_s^*$, $1/Pe'$, $L^*$ and $1-\\epsilon$ all increase (p. 2385). The last read used "
     "of its Fig. 3 is <<g:.1f>> % at $k_s^*$ = <<k:.0f>>. The reads of Fig. 3 fall below the Eq. 12 effect at Nu 3 near $k_s^*$ = "
     "<<x:.0f>>, to the right of both surrogate crossovers at Nu 3 (<<a:.1f>> and <<b:.1f>>). This is a scale only, since the paper's Nu, its gas properties and its "
     "discrete model are not those of the page.", g=d3["gap_percent"].iloc[-1], k=d3["ks_star"].iloc[-1], x=_x3,
@@ -597,6 +602,9 @@ SPEC = [  # (claim name, result key, kind, options)
     ("c10_n_nu_flips", "c10_n_nu_flips", "exact", {}),
     ("c10_margin_searched_min", "c10_margin_searched_min", "bound",
      dict(min=0.0, basis="chosen", note="both orderings, both closures, from the searched extremes over Nu")),
+    ("long_effect", "long_effect", "value", dict(rtol=1e-5)),
+    ("long_gap_quadratic", "long_gap_quadratic", "value", dict(rtol=1e-5)),
+    ("long_gap_two_point", "long_gap_two_point", "value", dict(rtol=1e-5)),
     ("nu_spread_q_5p4", "nu_spread_quadratic_ks5.4", "value", dict(rtol=1e-5)),
     ("nu_spread_2_5p4", "nu_spread_two_point_ks5.4", "value", dict(rtol=1e-5)),
     ("nu_spread_q_sup_5p4", "nu_spread_quadratic_sup_ks5.4", "value", dict(rtol=1e-5)),
@@ -737,7 +745,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #   $T^*_{ext}$ are the module constants `PE0`, `LSTAR`, `DSTAR` and `TEXT`; set them first for another honeycomb. It is
 #   a linear heat-transfer model. A reacting monolith also needs a reactant balance as a third field, since heat terms
 #   alone put no limit on the heat released, and a new factorisation in every Newton step: `solve` factorises once, so
-#   call `newton` on the residual instead. Newton can still fail when the reaction ignites. This page does not solve
+#   write the residual of the three fields and call `newton` on it with its default solver (`solver="splu"`, as in
+#   `solve`, takes a ready factorisation). Newton can still fail when the reaction ignites. This page does not solve
 #   that case.
 # - `model.modal_q`, `model.ring_q`, `model.collocation_q`: exact and semi-discrete references for linear cases.
 # - Related: `I1.3` (one channel, 1-D against 2-D, the channel Nu), `I1.2` (light-off in a monolith),

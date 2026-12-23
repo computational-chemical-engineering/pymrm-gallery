@@ -337,15 +337,19 @@ def ring_study(cfg, data):
 
 
 # ---------------------------------------------------------------------------------------------- R4: effect vs gap
-def effect_and_gaps(cfg, ks, nu, fcell):
+def effect_and_gaps(cfg, ks, nu, fcell, **gk):
+    """Q with Eq. 12 and its relative excess over Q with the cell value and over the two ring grids; ``gk`` goes to
+    ``model.groups`` (for example ``lstar``)."""
+    gk = dict(kz_factor=cfg.kz_factor, **gk)
     f = f12(cfg, 0.7, ks)
-    q12 = M.modal_q(0.7, ks, nu, f=f, kz_factor=cfg.kz_factor, n_modes=cfg.n_modes)
-    qc = M.modal_q(0.7, ks, nu, f=fcell, kz_factor=cfg.kz_factor, n_modes=cfg.n_modes)
-    qq = M.ring_q(0.7, ks, nu, cfg.n_rings, "pymrm", f=f, nu_r=cfg.ring_nu_r, kz_factor=cfg.kz_factor)
-    q2 = M.ring_q(0.7, ks, nu, cfg.n_rings, "two_point", f=f, nu_r=cfg.ring_nu_r, kz_factor=cfg.kz_factor)
+    q12 = M.modal_q(0.7, ks, nu, f=f, n_modes=cfg.n_modes, **gk)
+    qc = M.modal_q(0.7, ks, nu, f=fcell, n_modes=cfg.n_modes, **gk)
+    qq = M.ring_q(0.7, ks, nu, cfg.n_rings, "pymrm", f=f, nu_r=cfg.ring_nu_r, **gk)
+    q2 = M.ring_q(0.7, ks, nu, cfg.n_rings, "two_point", f=f, nu_r=cfg.ring_nu_r, **gk)
     return q12, q12 / qc - 1.0, q12 / qq - 1.0, q12 / q2 - 1.0
 
 
+LSTAR_LONG = 200.0           # CHOSEN, five times the L* of the paper's Figs. 3 and 4
 SCAN_SERIES = ("eq12_effect_on_Q", "ring_gap_quadratic", "ring_gap_two_point")
 
 
@@ -392,6 +396,9 @@ def scan_study(cfg, data):
         out[f"eq12_effect_on_Q_Nu3_ks{ks}"] = eff
         out[f"ring_gap_quadratic_Nu3_ks{ks}"] = gq
         out[f"ring_gap_two_point_Nu3_ks{ks}"] = g2
+        if ks == 5.4:       # the same case in a longer honeycomb
+            _, out["long_effect"], out["long_gap_quadratic"], out["long_gap_two_point"] = \
+                effect_and_gaps(cfg, ks, NU_CHOSEN, fc, lstar=LSTAR_LONG)
         out[f"nu_spread_quadratic_ks{ks}"] = float(rows[:, 1].max() / rows[:, 1].min())
         out[f"nu_spread_two_point_ks{ks}"] = float(rows[:, 2].max() / rows[:, 2].min())
     for ks in (100.0, 200.0, 500.0):

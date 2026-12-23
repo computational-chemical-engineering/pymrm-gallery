@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -311,6 +311,21 @@
       "min": 0.0,
       "basis": "chosen",
       "note": "both orderings, both closures, from the searched extremes over Nu"
+    },
+    "long_effect": {
+      "kind": "value",
+      "value": 0.013721163257350621,
+      "rtol": 1e-05
+    },
+    "long_gap_quadratic": {
+      "kind": "value",
+      "value": 0.003510826591166971,
+      "rtol": 1e-05
+    },
+    "long_gap_two_point": {
+      "kind": "value",
+      "value": 0.037867343225401084,
+      "rtol": 1e-05
     },
     "nu_spread_q_5p4": {
       "kind": "value",
@@ -763,6 +778,19 @@
     "c10_margin_searched_min": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)"
+    ],
+    "long_effect": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "long_gap_quadratic": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "long_gap_two_point": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
     ],
     "nu_spread_q_5p4": [
       "Eq. 11 with R2 for R2/2",
