@@ -28,17 +28,18 @@
 #
 # A simulated moving bed separates two components in a ring of fixed columns whose ports jump one column per switch,
 # imitating a solid that moves. **In a model of the four runs printed by Mazzotti, Storti and Morbidelli (1997), with
-# three columns per section and 20 mixed tanks per column (CHOSEN: the paper prints no plate count), the jumps change
-# seven of the eight product purities as much as removing 13 to 19 % of the tanks would; the eighth rises slightly.**
+# three columns per section and 20 mixed tanks per column (CHOSEN: the paper prints no plate count), the jumps lower
+# seven of the eight product purities as much as removing 13 to 19 % of the tanks would; the eighth, the
+# raffinate of run 3, rises slightly.**
 # The comparison is a ring whose ports jump one tank at a time, the finest motion that these tanks allow. With one
-# column per section run 1 loses 60 to 62 % of its 60 tanks per section in this count, with five columns 6 %. The count
-# depends on what stands for the moving bed: against Fickian dispersion the loss is 11 to 16 %, while a cascade of
+# column per section run 1 loses 60 to 62 % of its 60 tanks per section in this count, with five columns 6 %. For the
+# same seven purities the count depends on what stands for the moving bed: against Fickian dispersion the loss is 11 to 16 %, while a cascade of
 # equilibrium stages (page `J1.13`) needs 62 to 104 stages per section to match the 60 tanks.
 #
 # A tank is a perfectly mixed cell whose liquid is in equilibrium with its solid, and a column is a row of tanks; their
 # number stands for the plate count. The share of its tanks that a unit keeps is the number of tanks per section with which
 # the ring with one-tank port jumps gives the same purity, divided by the unit's own number; the loss is the rest. The
-# change in purity points is printed beside it, but it depends on how close a run is to complete separation; the share
+# change in purity points is printed beside it, but it depends on how strongly the purity still responds to the number of tanks; the share
 # depends on that much less.
 #
 # The equilibrium theory of the paper is the moving bed without any mixing. What the four printed runs can and cannot
@@ -481,7 +482,7 @@ say(f"**The case nobody had run (15 tanks per column).** The rule was that all e
     f"equivalent, so the rule is **missed**: with the finest port motion this purity has a maximum of {PEAK[1]:.4f} % at {PEAK[0]} tanks per section and falls for more tanks, "
     f"and the ring with three columns gives {_c15:.4f} %. (Doubling the time steps moves this purity by {_dt:.4f} point at 20 tanks per column.) "
     "With one or two columns per section at 60 tanks its equivalent does not exist or lies near the maximum, so "
-    "the statements over columns per section use the other three purities.")
+    "the counts of tanks over columns per section leave this purity out.")
 say("**Where the jump acts (an argument, not a computed result).** Inside a section the march and the shift of the state commute for any isotherm, because the tanks are identical, so jumping adds no mixing there. "
     "It acts at the ports: feed enters and products leave over a stretch of one column instead of at a point that moves with the profile.")
 
@@ -959,7 +960,7 @@ for _t, _k in (("13", "loss_least_NP20"), ("19", "loss_most_NP20"), ("60", "loss
 # ## Reuse
 #
 # - **For a designer:** do not add the lost tanks one for one. With one column per section, run 1's extract keeps 23 and 33 of 60 and 120 tanks per section;
-#   three columns of 20 tanks keep 52. Compute your case with `M.cost(LAB, case, S, NP)`.
+#   three columns of 20 tanks keep 52. Compute your case with `M.cost(LAB, case, S, NP)` (`S` an integer).
 # - **Another separation:** make a `Case` with its isotherm constants, void fraction, feed and $m_j$, and call `Lab().ring(case, S, NP)`; `S` may be a tuple such as `(2, 4, 4, 2)`.
 #   For another isotherm replace `loading` and its derivative.
 # - **Unequal sections, dead volume, mass transfer:** the first is in the code. A dead volume enters as a shift of all $m_j$ (`Case.shifted`). A mass-transfer
