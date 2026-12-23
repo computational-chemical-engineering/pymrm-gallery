@@ -1,0 +1,51 @@
+dataset_id: biesheuvel2010-fig4-profiles
+title: 'Fig. 4 of Biesheuvel and Bazant (2010): potential and salt concentration at 22 times'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED model curves (figure reads), not data tables and not measurements.
+source:
+  authors:
+  - Biesheuvel, P. M.
+  - Bazant, M. Z.
+  year: 2010
+  title: Nonlinear dynamics of capacitive charging and desalination by porous electrodes
+  container: Physical Review E 81, 031502
+  doi: 10.1103/PhysRevE.81.031502
+  access: Journal article held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector path coordinates, rounded in the PDF; see estimated_error
+  figure: Figs. 4a and 4b, p. 8 of the article (031502-8)
+  read_from: >
+    The coordinates were read from the same drawing in the authors' own version of the article. They were compared with
+    the vector paths of Figs. 4a and 4b in the journal article: every point lies on the drawn curve within 0.0031 in phi
+    and 0.0004 in c.
+  tool: poppler pdftocairo -svg + the planner's digitising script (path coordinates, numpy), kept in the build notes
+    (gallery-p-notes/j332_data/), not in the repository
+  procedure: 'The figure is vector graphics: the coordinates are those of the path nodes, scaled with straight lines
+    through the drawn axis ticks. Each curve is a polyline with 27 nodes, 21 in the electrode (spacing 0.05) and 6 in
+    the diffusion layer (spacing 1/12); node positions deviate from this pattern by at most 2.4e-4 and are stored on
+    it.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: +-0.003 in phi, +-0.0004 in c (coordinate rounding of the PDF, and the largest distance to the curves of the journal article)
+  completeness: all 22 curves of both panels
+conditions: 'MODEL curves of the paper, not measurements: L_sdl = L_e = 100 um, d_sdl = 1, C_inf = 10 mM, p = 0.5, a
+  = 2e7 m2/m3, epsilon = 0.121, no Stern layer, phi_1 = -10 (p. 8). The times of the curves are NOT printed, only "0.001<t<0.5"
+  and t ~ 0.00125 for the first; the page fits one time per curve.'
+columns:
+- name: curve
+  unit: '-'
+  description: 0 (earliest) to 21, in the order of falling concentration
+- name: x
+  unit: '-'
+  description: X/L_e; negative in the diffusion layer, 0 at the electrode front, 1 at the current collector
+- name: phi
+  unit: '-'
+  description: pore potential over V_T
+- name: c
+  unit: '-'
+  description: salt concentration over C_inf
