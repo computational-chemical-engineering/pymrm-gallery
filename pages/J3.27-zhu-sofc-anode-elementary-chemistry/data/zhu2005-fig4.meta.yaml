@@ -1,0 +1,58 @@
+dataset_id: zhu2005-fig4
+title: 'Fig. 4 of Zhu et al. (2005): button-cell currents on hydrogen and steam, measured markers (upper panel) and one computed
+  curve (lower panel)'
+status: complete
+source:
+  authors:
+  - Zhu, H.
+  - Kee, R. J.
+  - Janardhanan, V. M.
+  - Deutschmann, O.
+  - Goodwin, D. G.
+  year: 2005
+  title: Modeling Elementary Heterogeneous Chemistry and Electrochemistry in Solid-Oxide Fuel Cells
+  container: Journal of The Electrochemical Society 152(12), A2427-A2440
+  doi: 10.1149/1.2116607
+  access: Publisher PDF, lawful access, held outside the repository. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+  note: The measured values are those of Jiang and Virkar, J. Electrochem. Soc. 150, A942-A951 (2003), as reproduced in the
+    upper panel of Fig. 4. That paper was not read for this page.
+provenance_tier:
+  tier: 4
+  note: DIGITISED. The rows "measured" are cell measurements reproduced by the paper; the rows "computed" are a model curve of
+    the paper.
+acquisition:
+  method: digitised
+  figure: Fig. 4, journal page A2435 (PDF p. 10), both panels
+  tool: poppler pdftoppm at 600 dpi (the embedded raster is 300 dpi), numpy, scipy.ndimage and Pillow
+  procedure: Linear axes from the frame and the printed ticks. Measured, centre of the grey voltage markers. "end" is the last
+    marker of a curve, "halfway" the marker whose current is nearest to half of the end current, "between" the other
+    markers of the 50 % curve below 0.5 V. Computed, middle of the 50 % voltage curve at the voltages of the measured
+    50 % markers.
+  operator: Claude Opus 5.6 (assisted)
+  date: 2026-12-23
+  estimated_error: +-0.03 A/cm2 and +-0.005 V (1 px = 0.0046 A/cm2 in the upper panel, 0.0074 A/cm2 in the lower, 0.0008 V)
+  completeness: selected markers only. The legend covers the lower tip of the last marker at 68 % H2 and the right half of
+    the last one at 50 % H2; their centres follow from the visible corners, and at 50 % H2 also from the power marker.
+conditions: 800 C, 1 atm, H2 and H2O only, button cell without fuel depletion. The legend of the upper panel gives the steam
+  content; h2_pct is 100 minus that.
+use: Compared with the page's cell (R2, R4); no constant of the page is fitted to it. The authors adjusted both exchange
+  constants and the leakage constants to these measurements.
+columns:
+- name: panel
+  unit: '-'
+  description: measured (upper panel) or computed (lower panel)
+- name: h2_pct
+  unit: '%'
+  description: hydrogen in the feed, the rest is steam
+- name: point
+  unit: '-'
+  description: end, halfway, between or curve, see the procedure
+- name: voltage_V
+  unit: V
+  description: cell voltage
+- name: i_A_cm2
+  unit: A/cm2
+  description: current density
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

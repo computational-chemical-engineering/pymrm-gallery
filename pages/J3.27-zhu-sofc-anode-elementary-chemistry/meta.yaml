@@ -23,11 +23,13 @@ reference:
   note: >
     Read from the page images: Eqs. 4-18 (pp. A2428-A2431), Table I (p. A2430), Eqs. 24-30 and 37-49
     (pp. A2431-A2434), Table II (p. A2435), Eqs. 51-53 and Figs. 4-8 (pp. A2434-A2437). No PDF and no page image is
-    stored in the repository.
+    stored in the repository. The measurements in Fig. 4 are those of Jiang and Virkar, J. Electrochem. Soc. 150, A942-A951
+    (2003), cited by the paper and not read for this page.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 144
+runtime_seconds: 140
 datasets:
+  - zhu2005-fig4.csv
   - zhu2005-fig6.csv
   - zhu2005-fig8-current.csv
   - zhu2005-fig8-species-kinetic.csv
@@ -58,5 +60,7 @@ caveats: >
   There are no measurements of the reforming cell, so the page tests neither the mechanism nor the model for it.
   Binary diffusivities, viscosity, thermochemistry and the sticking factor are not printed and are CHOSEN. The largest
   excess of equilibrium over the kinetics depends on the catalyst area, and a refit of the exchange constants and of
-  the diffusivities (0.52 <!-- claim: c13_d --> times) hides it in the current, but the computed curves of Fig. 4
-  exclude that refit for the paper's cell. Coke and nickel oxide are outside the model.
+  the diffusivities (0.52 <!-- claim: c13_d --> times) hides it in the current. The computed curves of Fig. 4
+  exclude that refit for the paper's model; the curves measured by Jiang and Virkar in the same figure do not exclude the
+  lower diffusivities, but their halfway points do not agree with them either. The authors fitted the exchange and
+  leakage constants to measured cell performance. Coke and nickel oxide are outside the model.

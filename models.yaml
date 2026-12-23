@@ -9199,7 +9199,7 @@ models:
       doi: 10.1149/1.2116607
     predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
     pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
-    data: {tier: 6, method: digitised, status: complete}
+    data: {tier: 4, method: digitised, status: complete}
     related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
 
   - id: J3.48

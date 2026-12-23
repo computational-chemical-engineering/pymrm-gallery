@@ -277,6 +277,58 @@
       "rtol": 0.002,
       "note": "largest ratio, refitted diffusivities in both cases"
     },
+    "c13_both_exit": {
+      "kind": "value",
+      "value": 1.0590245668162908,
+      "rtol": 0.002,
+      "note": "exit ratio, refitted diffusivities in both cases"
+    },
+    "c13_both_u": {
+      "kind": "value",
+      "value": 0.9013791711055664,
+      "rtol": 0.005,
+      "note": "share of the charge the kinetic case then uses"
+    },
+    "c13_end": {
+      "kind": "value",
+      "value": 0.15240943858860012,
+      "rtol": 0.1,
+      "unit": "A/cm2",
+      "note": "measured ends, 85 % H2 and less, refitted diffusivities only"
+    },
+    "c13_half_low": {
+      "kind": "value",
+      "value": 0.14196320779118532,
+      "rtol": 0.1,
+      "unit": "A/cm2",
+      "note": "smallest miss at the measured halfway points, same"
+    },
+    "c13_half_high": {
+      "kind": "value",
+      "value": 0.44357921182739846,
+      "rtol": 0.05,
+      "unit": "A/cm2",
+      "note": "largest miss at the measured halfway points, same"
+    },
+    "r2_end_low": {
+      "kind": "value",
+      "value": 0.44596263432135386,
+      "rtol": 0.05,
+      "unit": "A/cm2",
+      "note": "Fuller minus measured ends, 85 % H2 and less, smallest"
+    },
+    "f4_low": {
+      "kind": "value",
+      "value": 1.3930348258706469,
+      "rtol": 0.01,
+      "note": "Fig. 4, 50 % H2: computed over measured current, smallest"
+    },
+    "f4_high": {
+      "kind": "value",
+      "value": 1.6280000000000001,
+      "rtol": 0.01,
+      "note": "Fig. 4, 50 % H2: computed over measured current, largest"
+    },
     "c13_before": {
       "kind": "value",
       "value": 0.2076518444705239,
@@ -410,6 +462,76 @@
       "rtol": 0.01,
       "unit": "A/cm2",
       "note": "20 % H2 at 0.14 V, Fuller diffusivities"
+    },
+    "r2_m32": {
+      "kind": "value",
+      "value": 3.255136358978048,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 32 % H2, Fuller diffusivities"
+    },
+    "r2_m50": {
+      "kind": "value",
+      "value": 4.647485498666812,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 50 % H2, Fuller diffusivities"
+    },
+    "r2_m68": {
+      "kind": "value",
+      "value": 4.307145282227334,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 68 % H2, Fuller diffusivities"
+    },
+    "r2_m85": {
+      "kind": "value",
+      "value": 4.375962634321354,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 85 % H2, Fuller diffusivities"
+    },
+    "r2_m98": {
+      "kind": "value",
+      "value": 4.157502246655291,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 98 % H2, Fuller diffusivities"
+    },
+    "c13_m32": {
+      "kind": "value",
+      "value": 2.000043769370103,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 32 % H2, refitted diffusivities only"
+    },
+    "c13_m50": {
+      "kind": "value",
+      "value": 3.0524094385886,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 50 % H2, refitted diffusivities only"
+    },
+    "c13_m68": {
+      "kind": "value",
+      "value": 3.654593394520915,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 68 % H2, refitted diffusivities only"
+    },
+    "c13_m85": {
+      "kind": "value",
+      "value": 3.938337014670037,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 85 % H2, refitted diffusivities only"
+    },
+    "c13_m98": {
+      "kind": "value",
+      "value": 3.843226414431046,
+      "rtol": 0.01,
+      "unit": "A/cm2",
+      "note": "measured end at 98 % H2, refitted diffusivities only"
     },
     "r3_i_rms": {
       "kind": "value",
@@ -649,6 +771,9 @@
     ],
     "u_low": [
       "95 %"
+    ],
+    "u_high": [
+      "96 %"
     ],
     "c10_high": [
       "at most 5.4 %"
@@ -897,11 +1022,73 @@
     "c13_fig4": [
       "diffusivity factor 0.7 in place of the refitted one"
     ],
+    "c13_m98": [
+      "diffusivity factor 0.7 in place of the refitted one"
+    ],
+    "c13_m85": [
+      "diffusivity factor 0.7 in place of the refitted one"
+    ],
+    "c13_m68": [
+      "diffusivity factor 0.7 in place of the refitted one"
+    ],
+    "c13_m50": [
+      "diffusivity factor 0.7 in place of the refitted one"
+    ],
+    "c13_m32": [
+      "diffusivity factor 0.7 in place of the refitted one"
+    ],
     "c13_m20": [
       "diffusivity factor 0.7 in place of the refitted one"
     ],
     "c13_both": [
       "diffusivity factor 0.85 in both cases"
+    ],
+    "c13_both_exit": [
+      "diffusivity factor 0.85 in both cases"
+    ],
+    "c13_both_u": [
+      "diffusivity factor 0.85 in both cases"
+    ],
+    "c13_end": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "c13_half_low": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "c13_half_high": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "f4_low": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "f4_high": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "r2_m98": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "r2_m85": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "r2_m68": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4",
+      "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
+    ],
+    "r2_m50": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4",
+      "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
+    ],
+    "r2_m32": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4",
+      "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
+    ],
+    "r2_m20": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4",
+      "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
+    ],
+    "r2_end_low": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4",
+      "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
     ],
     "c14_h2": [
       "unequal Knudsen coefficients in the 'equal' runs"
@@ -962,9 +1149,6 @@
     "r2_i98": [
       "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
     ],
-    "r2_m20": [
-      "diffusivities x 1.1 in the H2-H2O cell (sensitivity)"
-    ],
     "r5_share_0": [
       "twice the catalyst area in the depth shares"
     ],
@@ -988,7 +1172,7 @@
     ]
   },
   "rows": {
-    "defined": 42,
-    "recorded": 42
+    "defined": 43,
+    "recorded": 43
   }
 }
