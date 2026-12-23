@@ -16,35 +16,32 @@
 
 # %% [markdown]
 # ---
-# title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"
-# description: "The dual-site rate law from the people it is named after: all 18 rival mechanisms refitted from the book's own printed data, with standard errors, a 1947 worksheet slip diagnosed, a misprint in the final equation adjudicated, and the fitted law driven through a pymrm plug-flow bed."
+# title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the textbook codimer estimation, re-run"
+# description: "Eighteen rival rate laws refitted to the 40 codimer hydrogenation runs in Hougen and Watson's textbook: the data do not separate the two laws the book keeps, and the book's final equation misprints an entropy that makes one adsorption constant 22 % too low."
 # categories: [sec:C, struct:S1, struct:S2, tier:T0, data:tier2, phase:gas, phase:gas-solid]
 # date: 2026-08-05
 # ---
 #
-# # Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run
+# # Langmuir-Hinshelwood-Hougen-Watson kinetics: the textbook codimer estimation, re-run
 #
 # **Catalog ID:** `C1.1` · **Structures:** `S1` (pointwise rate algebra),
 # `S2` (plug flow with reaction, demonstration) · **Tier:** T0
 #
-# Every catalytic rate expression of the form *kinetic term x driving force /
-# adsorption group* traces to one place: Hougen and Watson's *Chemical Process
-# Principles*, Part Three (1947), and the 1943 *Ind. Eng. Chem.* paper it grew
-# from. Chapter XIX does not quote the formalism: it derives it, postulates
-# **18 rival mechanisms** for one well-measured reaction, fits all of them to the
-# same printed data by least squares, and rejects sixteen on sign grounds alone.
-# That worked example, the hydrogenation of codimer, became the template for
-# every LHHW parameter estimation since.
-#
-# This page re-runs the whole of that estimation from the book's own printed
-# numbers: the 40-run data table, the 54 rows of fitted constants, the
-# temperature correlation, and the final recommended equation. It reproduces the
-# book's arithmetic where the arithmetic is right, diagnoses a 1947 worksheet
-# slip where it is not, adjudicates a misprint between two printings of the same
-# constant, asks the modern form of the discrimination question (*can these data
-# actually tell the mechanisms apart?*, answered with standard errors), and then
-# drives the fitted law through a pymrm plug-flow bed where the mole contraction
-# it predicts is worth half the catalyst.
+# Hougen and Watson's *Chemical Process Principles*, Part Three (1947), writes
+# the rate of a catalytic reaction as a kinetic term times a driving force over
+# an adsorption group, and works one example in full: 18 rival rate laws fitted
+# by least squares to 40 measured rates of codimer hydrogenation over nickel at
+# 200 to 325 °C. The book keeps two of them, which differ in whether hydrogen
+# adsorbs as molecules or as atoms, because each of the others has a fitted
+# constant that is negative, or that is not zero where the mechanism demands
+# zero. **Refitted to the rates themselves, these 40 runs do not separate the
+# two: their mean deviations differ by 0.36 percentage points with a standard
+# error of 0.58, so the choice of the molecular form rests on the book's
+# chemical argument that the reaction needs no dissociation of hydrogen.** To use
+# the result, take the constants from the book's Table G: the final
+# equation (q) misprints one entropy, which makes the product's adsorption constant
+# 22 % too low. The data and their interpretation come from Tschernitz et al.
+# (1946), as the book states.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -77,12 +74,13 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 import numpy as np
 import pandas as pd
 from scipy import stats
+from scipy.optimize import brentq
 import matplotlib.pyplot as plt
 from IPython.display import HTML, Markdown, display
 from pymrm.checks import observed_orders
 from gallery_utils import Claims, cite_data, load_data, load_meta
-from model import (MECH_LIN, MECH_RATE, MECH_ZEROS, RATE_D_NO_KS, RGAS, IsothermalBed, bed_wf,
-                   eqq_constants, fit_rate, lin_fit, rate_eqq, rate_max_temperature, wf_quadrature)
+from model import (MECH_LIN, MECH_RATE, MECH_ZEROS, RATE_C_KS, RATE_D_NO_KS, RATE_G_KS, RGAS,
+                   IsothermalBed, bed_wf, eqq_constants, fit_rate, lin_fit, rate_eqq, rate_max_temperature, wf_quadrature)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 pd.set_option("display.width", 200)
@@ -148,10 +146,11 @@ def cols(block):
 # *Ind. Eng. Chem.* **35**, 529 (1943); the book cites it in a footnote on book
 # p. 906 and then develops the same treatment at much greater length, so the
 # paper is recorded as origin-not-consulted and everything on this page comes
-# from the book. The experimental data themselves are from the pilot-plant study
-# of Tschernitz, Bornstein, Beckmann and Hougen, *Trans. AIChE* **42**, 883
-# (1946), which the book reprints as its Table A; that paper was not consulted
-# either.
+# from the book. The experimental data and their interpretation, so also the
+# estimation re-run here, are taken from Tschernitz, Bornstein, Beckmann and
+# Hougen, *Trans. AIChE* **42**, 883 (1946), as the book states on p. 944. That
+# paper was not consulted, so this page cannot say which of the slips it finds in
+# the book's tables are already in it.
 #
 # **What the formalism is.** Langmuir's isotherm gives the surface coverage of a
 # species adsorbing on a fixed number of active centers. Hinshelwood used it to
@@ -180,15 +179,16 @@ def cols(block):
 #
 # **The modern footnote.** The adjacent-pair-site assumption at the heart of the
 # dual-site derivation is still argued about: Kiani & Wachs, *ACS Catalysis*
-# (2024), doi:10.1021/acscatal.4c02813, read alongside this page, call it "the
-# conundrum of pair sites": on real oxide surfaces the isolated-site picture the
-# algebra assumes rarely survives spectroscopic scrutiny, and the fitted $K_i$
-# absorb whatever the geometry actually is. That is commentary on
-# interpretation, not on the mathematics; the rate *forms* fitted here are the
-# ones in universal use regardless.
+# (2024), doi:10.1021/acscatal.4c02813, call it "the conundrum of pair sites".
+# They argue that immobile adsorbates on a regular lattice of adjacent sites are
+# not supported by experiment for most solid catalysts, and that the squared
+# adsorption group follows without that assumption (their eq. 5). In the
+# derivation above the lattice enters only as the factor $s/2L$, which multiplies
+# the rate and so is part of the fitted $\alpha$, not of the $K_i$. That is
+# commentary on interpretation, not on the algebra fitted here.
 #
 # **A warning about this scan.** The PDF's native resolution is 150 ppi CCITT-G4
-# bilevel, the lowest of any source in this gallery, and its text layer
+# bilevel, and its text layer
 # destroys every equation and scrambles every table. The prose text layer was
 # used only to *locate* material; **every numeral and every equation on this
 # page was read from cropped page-image enlargements at native resolution**, and
@@ -216,7 +216,8 @@ def cols(block):
 # molecularly adsorbed H2, (IV) gas-phase codimer with atomically adsorbed H2,
 # (V) gas-phase H2 with adsorbed codimer, and (VI) the uncatalysed gas reaction,
 # each group split by controlling step (adsorption of either reactant, surface
-# reaction, desorption of product), lettered (a) through (r). Each is linearised
+# reaction, desorption of product), lettered (a) through (r): the book counts 17
+# mechanisms, (a) to (q), and the uncatalysed reaction (r). Each is linearised
 # into
 #
 # $$
@@ -228,10 +229,11 @@ def cols(block):
 # where the transformed observable $R$ depends on the mechanism: $p_H/r$,
 # $p_U/r$, $p_Hp_U/r$, $\sqrt{p_Hp_U/r}$, $\sqrt{p_H/r}$ or
 # $\sqrt[3]{p_Hp_U/r}$. The constants $a,b,c,f$ are ratios of adsorption
-# equilibrium constants to the lumped rate constant, so **the theory requires
-# every constant to be positive or zero**, and that requirement, not
-# goodness-of-fit, is the book's discriminator (Tables D, E, F). Only two
-# mechanisms survive it at all three temperatures:
+# equilibrium constants to the lumped rate constant, so **the theory requires the
+# constant of every term a mechanism contains to be positive, and the constants of
+# the other terms to be zero**. That test of the constants, not goodness-of-fit, is
+# the book's discriminator (Tables D, E, F, with the reasons "should be +" and
+# "should be 0"). Only two mechanisms pass it at all three temperatures:
 #
 # - **(d)** surface reaction between molecularly adsorbed H2 and adsorbed
 #   codimer on dual sites, $R = \sqrt{p_Hp_U/r} = a + fp_H + bp_U + cp_S$, i.e.
@@ -300,19 +302,20 @@ def cols(block):
 #   the sample standard deviation of the per-run differences over $\sqrt{n}$, per
 #   temperature, combined in quadrature for the mean over the three temperatures.
 #   A gap is called resolved only beyond `Z_RESOLVED` standard errors (set below).
-# - **Reactor demonstration conditions** are chosen inside the fitted range
-#   (200 C, 3.5 atm); the book's Chapter XXI poses exactly this integration as
-#   its Problem 1 but at 250 to 350 F, *outside* the 200 to 325 C range of
-#   eq. (q)'s constants, and prints no answer, so the demonstration stays at
-#   200 C and is labelled a demonstration, not a validation.
+# - **Reactor demonstration conditions** (200 C, 3.5 atm) lie within the
+#   temperatures and total pressures of the data. The book's Chapter XXI poses a
+#   similar integration as its Problem 1, but at 250 and 350 F and 150 lb per sq in
+#   gauge, outside both ranges, and prints no answer, so this is a demonstration,
+#   not a validation. Section 5 states which part of the bed has a codimer pressure
+#   below the lowest one measured.
 
 # %%
 # Parameters, with unit and source.
 T_OF = {200: 473.16, 275: 548.16, 325: 598.16}   # K, the book's T = t + 273.16
 TEMPS = (200, 275, 325)                          # C, the three blocks of Table A
 CLEAN_RHS = 0.03         # a printed Table D/E/F row is "consistent" below this implied-sum deviation (chosen)
-THR_SIGN = 0.05          # sign test: a constant is nonzero above this fraction of the fit's largest (chosen)
-THR_SWEEP = (0.01, 0.02, 0.05, 0.10)             # thresholds swept for the sign test
+THR_ZERO = 0.05          # test of the constants: one is nonzero above this fraction of the fit's largest (chosen)
+THR_SWEEP = (0.01, 0.02, 0.05, 0.10)             # thresholds swept for "should be 0"
 Z_RESOLVED = 2.0         # a paired gap is "resolved" beyond this many standard errors (chosen)
 P_BED = 3.5              # atm, total pressure of the bed demonstration (inside Table A's 1 to 3.5 atm)
 FEED = (1.0, 1.4, 0.0)   # U, H2, S per mole of U fed: hydrogen 40 % over stoichiometric (Chap. XXI, Problem 1)
@@ -486,8 +489,7 @@ below.
 # such. `model.py` holds:
 #
 # 1. **the rate-law library**: all 18 mechanism forms and the linearised
-#    least-squares engine, in the shape downstream pages (`C2.3`, `C2.4`,
-#    `C2.10`, `C2.19`, all LHHW instances) can import;
+#    least-squares engine (`C1.2` loads this page's data);
 # 2. **the rate-space fit** (`scipy.optimize.least_squares`), returning the solver
 #    status, the gradient at the solution and per-parameter standard errors;
 # 3. **eq. (q)** and the temperature of its rate maximum, the root of the analytic
@@ -498,7 +500,9 @@ below.
 #    `construct_div` (assembled once) for $\mathrm{d}N_i/\mathrm{d}w = \nu_i r$,
 #    a `NumJac((n, 3))` stencil (the rate couples the three species pointwise),
 #    and `newton` with its `success` checked. The rate is nonlinear in the flows,
-#    so the steady problem needs Newton. The reaction removes one mole per mole
+#    so the steady problem needs Newton. The rate law is positive again when both
+#    reactant flows are negative, so the flows are bounded below by zero
+#    (`bounds=0.0`) and `solve` refuses a negative flow. The reaction removes one mole per mole
 #    converted, so the partial pressures are built from the *local* total flow.
 #
 # Boundary conditions follow the outward-normal convention $a\,\partial N/\partial n
@@ -613,7 +617,7 @@ deviation of any *other* printed $R_{{calc}}$ from recomputation:
 """))
 
 # %% [markdown]
-# ### 2. Tables D, E, F re-fitted, and a 1947 worksheet slip
+# ### 2. Tables D, E, F re-fitted, and a worksheet slip in the printed tables
 #
 # The book prints fitted constants for all 18 mechanisms at all three
 # temperatures. Re-fitting every one from Table A and asking, for each printed
@@ -749,14 +753,14 @@ $\\Sigma R\\,p_S$ = **{DS['implied']['g']:.1f}**: the same wrong number to
 value reproduces the printed c-family constants to {claims['DEF_substituted_c_row_rel']:.1%} and the
 printed g/m constants to {claims['DEF_substituted_g_row_rel']:.1%}, so the
 {len(FAMILY[MECH_LIN['c']]) + len(FAMILY[MECH_LIN['g']])} rows of those two families in Table D
-({", ".join(FAMILY[MECH_LIN['c']] + FAMILY[MECH_LIN['g']])}) trace to one mis-summed column in 1947.
+({", ".join(FAMILY[MECH_LIN['c']] + FAMILY[MECH_LIN['g']])}) trace to one mis-summed column.
 Mechanism h's row implies the same column {claims['DEF_h200_sum_RpS_rel']:+.1%} off in its own
 (cube-root) worksheet; the accepted mechanism d's row is clean. Attributing the corruption to the
 neighbouring $\\Sigma R\\,p_U$ instead fails both tests: the two rows then imply values
 {alt['DEF_corrupted_sum_two_witness_gap_rel']:.0%} apart, and substituting the c-row's value
 misses the g/m row by {alt['DEF_substituted_g_row_rel']:.0%}. That is what makes this a diagnosis
-rather than a curve fit. What produced the wrong 1947 value (which digits were mis-added) is not
-identifiable from the printed record, and no repair is made.
+rather than a curve fit. What produced the wrong value (which digits were mis-added), and whether it is already in
+Tschernitz et al. (1946), is not identifiable from the book, and no repair is made.
 
 **Residual anomalies, reported as found:** the 275 C rows of e/l and f imply a
 single deviant $\\Sigma R\\,p_U$ ({claims['DEF_el275_sum_RpU_rel']:+.1%} and
@@ -773,7 +777,7 @@ between them.
 """))
 
 # %%
-# Does any of it matter? Recompute the book's sign verdicts at full precision.
+# Does the slip change the set the book accepts? Recompute its verdicts at full precision.
 # The book's "should be 0" test has no statistics in it: a constant was eyeballed
 # as materially nonzero or not. A constant counts as nonzero here when it exceeds a
 # fraction thr of the fit's largest coefficient; that knob is swept.
@@ -791,8 +795,8 @@ def verdicts(diag, thr):
     return out, margin
 
 
-def verdict_study(diag=None, thr=THR_SIGN, swept=THR_SWEEP):
-    """Sign verdicts at ``thr`` and over the thresholds ``swept``."""
+def verdict_study(diag=None, thr=THR_ZERO, swept=THR_SWEEP):
+    """Verdicts of the test of the constants at ``thr`` and over the thresholds ``swept``."""
     diag = DS["diag"] if diag is None else diag
     sweep = {}
     for t in sorted(set(swept) | {thr}):
@@ -810,7 +814,7 @@ def verdict_study(diag=None, thr=THR_SIGN, swept=THR_SWEEP):
 
 VS = verdict_study()
 claims.exact("DEF_verdict_flips_thr5pct", VS["DEF_verdict_flips_thr5pct"], margin=VS["margin"], min_margin=0.05,
-             note="margin: smallest relative distance of a should-be-zero constant to THR_SIGN")
+             note="margin: smallest relative distance of a should-be-zero constant to THR_ZERO")
 claims.exact("DEF_joint_acceptable_set_size", VS["DEF_joint_acceptable_set_size"])
 claims.exact("DEF_joint_acceptable_set", VS["DEF_joint_acceptable_set"])
 claims.exact("DEF_joint_set_same_at_all_thresholds", VS["DEF_joint_set_same_at_all_thresholds"])
@@ -819,13 +823,13 @@ sw_tbl = pd.DataFrame([(t, len(fl), ", ".join(f"{m}@{T}" for m, T in fl) or "non
                       columns=["threshold", "per-table flips vs printed", "which",
                                "acceptable at ALL three temperatures"])
 show(sw_tbl.style.hide(axis="index"), "c1104")
-fl5 = VS["sweep"][THR_SIGN][0]
+fl5 = VS["sweep"][THR_ZERO][0]
 c325 = [abs(diag[(m, 325)][0][2]) / np.max(np.abs(diag[(m, 325)][0])) for m in ("c", "g")]
 display(Markdown(f"""
 **The decision the book actually used, acceptability at *all three*
 temperatures, is robust:** the joint acceptable set is **{{{claims['DEF_joint_acceptable_set']}}}** at every
-threshold swept, worksheet slip and all. The *per-table* verdicts are less
-solid than Tables D to F suggest: at a {THR_SIGN:.0%} threshold,
+threshold swept ({THR_SWEEP[0]:.0%} to {THR_SWEEP[-1]:.0%} of the fit's largest constant), worksheet slip and all. The *per-table* verdicts are less
+solid than Tables D to F suggest: at a {THR_ZERO:.0%} threshold,
 {claims['DEF_verdict_flips_thr5pct']} of {len(rep)} flip ({", ".join(f"{m} at {T} C" for m, T in fl5)}),
 the desorption-controlled forms becoming locally acceptable at 325 C, because the saturate
 barely adsorbs there ($K_S$ = {TG.loc['K_S', 'val_325C']:g} in Table G) and their forbidden
@@ -841,12 +845,11 @@ for {", ".join(FAMILY[MECH_LIN['c']])}; each still fails its "should be 0" requi
 # %% [markdown]
 # ### 3. Can the data tell the mechanisms apart? The modern refit
 #
-# The standing criticism of LHHW practice, as old as the formalism, is that
-# rival mechanisms fit narrow-range data near-identically, so a good fit selects
-# nothing. The origin dataset is the right place to measure that. Every
+# Rival rate laws can fit the same data nearly equally well, and then a good fit
+# selects none of them. This section measures how far that holds for these 40 runs. Every
 # mechanism is refitted **in rate space** (relative residuals, matching the
 # book's own percentage metric) with all constants constrained positive (the
-# modern equivalent of the book's sign test) and scored on mean absolute
+# first half of the book's test of the constants) and scored on mean absolute
 # percentage deviation. Each gap between two mechanisms is a paired difference
 # over the same runs and carries its standard error (Parameters and assumptions).
 
@@ -944,6 +947,76 @@ se_tbl = pd.DataFrame([(m, T, F[(m, T)]["n"], F[(m, T)]["dof"], *F[(m, T)]["p"],
 show(se_tbl.style.format({c: "{:.3g}" for c in se_tbl.columns[4:]}).hide(axis="index"), "c1109")
 n_unres = claims["nls_unresolved_from_best"]
 unres = sorted((m for m in NL["z"] if NL["z"][m] < Z_RESOLVED), key=pool.get)
+resolved = [m for m in NL["z"] if m not in unres]
+gap_best = {m: pool[m] - pool[NL["best"]] for m in NL["z"]}
+
+
+def noiseless(mech):
+    """Table A with every rate replaced by mechanism ``mech``'s fitted rate at its run."""
+    out = A.copy()
+    for T in TEMPS:
+        m = (out.temp_C == T).to_numpy()
+        H, U, S, _ = cols(out[m])
+        out.loc[m, "r_lbmol_per_lb_hr"] = MECH_RATE[mech][1](F[(mech, T)]["p"], H, U, S)
+    return out
+
+
+def scatter_study(data=None):
+    """Paired gap of d behind h over the three temperatures on noiseless h rates; ``data`` replaces them."""
+    AA = noiseless("h") if data is None else data
+    G = {(m, T): fit_rate(MECH_RATE[m], *cols(AA[AA.temp_C == T])) for m in "dh" for T in TEMPS}
+    return {"discrim_noiseless_h_gap_pct_points": paired(G, "d", "h")[0]}
+
+
+def product_term_study(data=None):
+    """K_S p_S tested in d, c and g at every temperature (nested F tests, one parameter), and
+    the paired gap of d without the term behind d."""
+    AA = A if data is None else data
+    G, f_val, p_val = {}, {}, {}
+    for T in TEMPS:
+        block = cols(AA[AA.temp_C == T])
+        for m, full, red in (("d", MECH_RATE["d"], RATE_D_NO_KS), ("c", RATE_C_KS, MECH_RATE["c"]),
+                             ("g", RATE_G_KS, MECH_RATE["g"])):
+            G[(m, T)], G[(m + "-", T)] = fit_rate(full, *block), fit_rate(red, *block)
+            f_val[(m, T)], p_val[(m, T)] = nested_f(G[(m, T)], G[(m + "-", T)], df1=1)
+    if any(f["status"] <= 0 for f in G.values()):
+        raise RuntimeError("a fit of the product-term study did not converge")
+    gap, se = paired(G, "d-", "d")
+    return {"gap_noKS": gap, "nls_noKS_pooled_gap_over_se": gap / se,
+            "nls_KS_added_to_c_F_200C": f_val[("c", 200)], "nls_KS_added_to_g_F_200C": f_val[("g", 200)],
+            "nls_KS_F_pvalue_200C_max": max(p_val[(m, 200)] for m in "dcg"),
+            "nls_KS_F_pvalue_hot_min": min(p_val[(m, T)] for m in "dcg" for T in TEMPS[1:])}
+
+
+def linear_h_study(data=None, h_basis=None):
+    """Mean |deviation| in the rate at 200 C of mechanism h with its printed constants and
+    with the linear fit repeated on Table A; ``h_basis`` replaces its hydrogen basis."""
+    AA = A if data is None else data
+    H, U, S, r = cols(AA[AA.temp_C == 200])
+    coef, X, _ = lin_fit("h", H, U, S, r, basis=h_basis)
+    row = DEF[(DEF.mechanism == "h") & (DEF.temp_C == 200)].iloc[0]
+    dev = lambda k: float(np.mean(100 * np.abs(H * U / (X @ k) ** 3 / r - 1)))
+    return {"mechh_printed_rate_dev_pct_200C": dev(np.array([row.a, row.b, row.c, row.f], dtype=float)),
+            "mechh_linear_refit_rate_dev_pct_200C": dev(coef)}
+
+
+NS, PT, LH = scatter_study(), product_term_study(), linear_h_study()
+for name, got in (("discrim_noiseless_h_gap_pct_points", NS), ("nls_KS_added_to_c_F_200C", PT),
+                  ("nls_KS_added_to_g_F_200C", PT), ("mechh_printed_rate_dev_pct_200C", LH),
+                  ("mechh_linear_refit_rate_dev_pct_200C", LH)):
+    claims.value(name, got[name], rtol=0.05)
+claims.bound("nls_noKS_pooled_gap_over_se", PT["nls_noKS_pooled_gap_over_se"], max=Z_RESOLVED, basis="chosen",
+             note="the verdict 'not resolved' for d without K_S p_S by the paired deviation")
+claims.bound("nls_KS_F_pvalue_200C_max", PT["nls_KS_F_pvalue_200C_max"], max=0.05, basis="chosen",
+             note="K_S p_S in d, added to c and added to g: the nested test resolves all three at 200 C")
+claims.bound("nls_KS_F_pvalue_hot_min", PT["nls_KS_F_pvalue_hot_min"], min=0.05, basis="chosen",
+             note="the same tests at 275 and 325 C: none resolves the term")
+# d's printed constants in the rate at 200 C (the claim rate_space_scatter_pct_200C of Section 4)
+H2, U2, S2, r2 = cols(A[A.temp_C == 200])
+claims_d_printed = float(np.mean(100 * np.abs(
+    H2 * U2 / (BOOK_D200 @ np.array([np.ones_like(H2), U2, S2, H2])) ** 2 / r2 - 1)))
+claims.says("0.36", "discrim_d_vs_h_gap_pct_points")      # the opening
+claims.says("0.58", "discrim_d_vs_h_gap_se_pts")          # the opening
 display(Markdown(f"""
 Every one of the {claims['nls_fits_converged']} fits stops on a converged status, with the cost
 gradient at the solution at most 1e-4 (here {claims['nls_fit_max_gradient']:.0e}); the
@@ -959,13 +1032,23 @@ deviation in rate and mechanism h to **{claims['nls_h_mean_abs_pct_pooled']:.1f}
 {NL['gap200']:.1f} points, {NL['gap200'] / NL['se200']:.1f} standard errors, not resolved either. The
 book's stated ground that "the experimental fit is better with mechanism d" therefore does not
 survive refitting in rate space: the choice of d rests, as the book's second argument already had
-it, on chemistry (no dissociation needed), not statistics. The failure is structural, not a
-noise problem: *noiseless* rates generated from the fitted h are captured by
-mechanism d to {claims['discrim_power_d_fits_exact_h_pct']:.1f} % over the same
+it, on chemistry (no dissociation needed), not statistics.
+
+**The two forms are close, and the scatter hides the difference.** *Noiseless* rates generated from
+the fitted h are captured by mechanism d to {claims['discrim_power_d_fits_exact_h_pct']:.1f} % over the
 12 compositions of the 200 C block, against d's own {F[('d', 200)]['pct'].mean():.1f} % on the measured
-rates there. Kiani & Wachs
-(2024) make the same point about the pair-site content of these fits from the
-surface-science side.
+rates there. On noiseless h rates at all {len(A)} compositions d is
+{claims['discrim_noiseless_h_gap_pct_points']:.1f} points off, small beside the {pool['h']:.1f} % by which h
+itself misses the measured rates. The book gives the average deviation of
+$R$, {PRINTED['avg abs pct']} %, as the limit of the experimental accuracy of a run, "because of the small
+changes in composition obtained in the small catalyst beds" (p. 952).
+
+**With the book's own constants the row of h matters.** Taken into the rate at 200 C, h's printed
+constants miss the measured rates by {claims['mechh_printed_rate_dev_pct_200C']:.0f} % and d's by
+{claims_d_printed:.0f} %, but h's printed row is the one whose worksheet has the deviant
+$\\Sigma R\\,p_S$ (Section 2). The book's own linear fit, repeated on Table A, brings h to
+{claims['mechh_linear_refit_rate_dev_pct_200C']:.0f} %. The book does not say which numbers its remark on
+the better fit compares.
 
 **What the fits do resolve.** {n_unres} mechanisms sit within {Z_RESOLVED:g} standard errors of the
 best fit ({claims['nls_h_mean_abs_pct_pooled']:.1f} %, mechanism {NL['best']}): {", ".join(unres)}. The
@@ -975,14 +1058,23 @@ best rejected mechanism ({NL['third']}, desorption control) is
 errors), and dropping $K_Sp_S$ from d raises the 200 C deviation from
 {F[('d', 200)]['pct'].mean():.1f} to {claims['nls_d_noKS_200C_mean_abs_pct']:.1f} %, which the nested
 extra-sum-of-squares test ({MECH_RATE['d'][0]} against {RATE_D_NO_KS[0]} parameters, {F[('d', 200)]['n']} runs) resolves: F =
-{claims['nls_noKS_F_200C']:.1f}, p = {claims['nls_noKS_F_pvalue_200C']:.2f}. Fit quality therefore
-resolves the product term but not the control step: the desorption-controlled forms are not
-resolved from the survivors. The remaining
-{len(MECH_RATE) - 1 - n_unres} mechanisms are resolved: they fit
+{claims['nls_noKS_F_200C']:.1f}, p = {claims['nls_noKS_F_pvalue_200C']:.2f}.
+
+The two measures differ in sharpness. By the paired deviation over the three temperatures neither the
+desorption-controlled forms c and g nor the product term is resolved (d without $K_Sp_S$ is
+{PT['gap_noKS']:.1f} points behind d, {claims['nls_noKS_pooled_gap_over_se']:.1f} standard errors). By the
+nested test at 200 C the product term is, and c and g have no product term: adding $K_Sp_S$ to them
+gives F = {claims['nls_KS_added_to_c_F_200C']:.1f} and {claims['nls_KS_added_to_g_F_200C']:.1f}, and all
+three p values are at most 0.05 (here {claims['nls_KS_F_pvalue_200C_max']:.3f}). At 275 and 325 C none of
+these nested tests resolves the term (p at least 0.05, here {claims['nls_KS_F_pvalue_hot_min']:.3f}).
+
+The remaining
+{len(MECH_RATE) - 1 - n_unres} mechanisms are resolved by the paired deviation: they fit
 {claims['nls_resolved_ratio_min']:.1f} to {claims['nls_resolved_ratio_max']:.1f} times worse than d,
 among them the forms missing $p_U$ or $p_H$ in the numerator and the uncatalysed $r = kp_Hp_U$. The
-book's sign test, not the fit quality, is what separates {", ".join(sorted(set(unres) - {"d", "h"}))}
-from d and h.
+smallest resolved gap to the best fit is {min(gap_best[m] for m in resolved):.1f} points and the
+largest unresolved one {max(gap_best[m] for m in unres):.1f}. What separates c and g from d and h in the
+book is that their $p_S$ constant should be zero and is not.
 """))
 
 fig, ax = plt.subplots(figsize=(7.0, 4.6))
@@ -991,12 +1083,12 @@ cols_bar = ["#efb118" if m in ("d", "h") else "#4269d0" for m in dd.mech]
 ax.barh(np.arange(len(dd)), dd.pooled, color=cols_bar, height=0.62)
 ax.set_yticks(np.arange(len(dd)), dd.mech)
 ax.set_xlabel("mean |deviation| in rate, % (mean of the three temperatures)")
-ax.set_title("18 rival LHHW mechanisms refitted to the 1947 codimer data")
+ax.set_title("18 rival LHHW mechanisms refitted to the 40 codimer runs")
 for i, (m, v) in enumerate(zip(dd.mech, dd.pooled)):
     ax.text(v + 0.5, i, f"{v:.1f}", va="center", fontsize=8)
 ax.spines[["top", "right"]].set_visible(False)
 ax.margins(x=0.08)
-fig.text(0.99, 0.01, "survivors of the book's sign test in amber", ha="right", fontsize=8, color="#8a6d00")
+fig.text(0.99, 0.01, "mechanisms that pass the book's test of the constants in amber", ha="right", fontsize=8, color="#8a6d00")
 plt.tight_layout(); plt.show()
 
 # %% [markdown]
@@ -1051,17 +1143,18 @@ show(corr_tbl.style.format("{:.3f}"), "c1106")
 vh_tbl = pd.DataFrame({
     "refit dH (or A)": {k: v[0] for k, v in TS["vh"].items()},
     "refit dS (or B)": {k: v[1] for k, v in TS["vh"].items()},
-    "printed dH": {"K_U": TH["dH_U"], "K_S": TH["dH_S"], "K_H": TH["dH_H"], "alpha_Ek": -TH["A"]},
-    "printed dS": {"K_U": TH["dS_U"], "K_S": TH["dS_S"], "K_H": TH["dS_H"], "alpha_Ek": TH["B"]}})
+    "printed dH (or A)": {"K_U": TH["dH_U"], "K_S": TH["dH_S"], "K_H": TH["dH_H"], "alpha_Ek": TH["A"]},
+    "printed dS (or B)": {"K_U": TH["dS_U"], "K_S": TH["dS_S"], "K_H": TH["dS_H"], "alpha_Ek": TH["B"]}})
 show(vh_tbl.style.format("{:.2f}"), "c1107")
 for name in ("tableG_corrected_max_rel", "tableG_derived_K_max_rel", "KS_row_rms_rel_tableG_dSS",
              "KS_row_rms_rel_eqq_dSS", "eqq_KS_low_pct", "KS_refit_dSS"):
     claims.value(name, TS[name], rtol=0.05)
+claims.says("22", "eqq_KS_low_pct")                       # the opening
 claims.exact("KS_refit_between_printings", TS["KS_refit_between_printings"], margin=TS["between_margin"],
              min_margin=0.05, note="margin: distance to the nearer printing over the gap between them")
 display(Markdown(f"""
 The corrected constants refit to within
-**{claims['tableG_corrected_max_rel']:.1%}** of Table G (the book's hand-fitted lines), and the
+**{claims['tableG_corrected_max_rel']:.1%}** of Table G (the book's own least-squares lines), and the
 derived $K$ rows close to **{claims['tableG_derived_K_max_rel']:.1%}**, confirming the printed
 relations $K_U = b/a$, $K_S = c/a$, $K_H = f/a$, $\\alpha = 1/(a^2K_HK_U)$.
 
@@ -1069,7 +1162,7 @@ relations $K_U = b/a$, $K_S = c/a$, $K_H = f/a$, $\\alpha = 1/(a^2K_HK_U)$.
 Table G's $\\Delta S_S = {TH['dS_S']:g}$ reproduces the printed $K_S$ row
 ({", ".join(f"{v:g}" for v in TG.loc['K_S', GCOLS])}) to **{claims['KS_row_rms_rel_tableG_dSS']:.1%}** rms;
 eq. (q)'s ${TH['dS_S_eqq']:g}$ misses the same row by **{claims['KS_row_rms_rel_eqq_dSS']:.1%}**: the
-final boxed equation carries the typo, the table is right. An implementation
+final equation (q) carries the typo, the table is right. An implementation
 typed from the (more convenient) eq. (q) box inherits a $K_S$
 {claims['eqq_KS_low_pct']:.0f} % low. The free refit of the $K_S$ row lands at
 $\\Delta S_S$ = {claims['KS_refit_dSS']:.2f}, numerically *between* the two printed values, so the
@@ -1127,6 +1220,11 @@ for name in ("eqq_all40_mean_abs_pct", "eqq_mean_abs_pct_200C", "eqq_mean_abs_pc
     claims.value(name, EQ[name], rtol=0.05)
 claims.value("rate_space_over_R_space_ratio", RA["rate_space_over_R_space_ratio"], rtol=0.05)
 claims.value("rate_max_T_K_run3c_composition", RM["rate_max_T_K_run3c_composition"], rtol=1e-3, unit="K")
+RUN14A = A.set_index("run").loc["14a"]
+claims.value("rate_max_T_K_run14a_composition",
+             rate_max_temperature(TH, RUN14A.pH_atm, RUN14A.pU_atm, RUN14A.pS_atm, 380.0, 750.0), rtol=1e-3, unit="K")
+claims.says("579", "rate_max_T_K_run3c_composition")      # Reuse
+claims.says("478", "rate_max_T_K_run14a_composition")     # Reuse
 claims.exact("rate_max_inside_data_window", RM["rate_max_inside_data_window"], margin=RM["window_margin"],
              min_margin=0.05, note="margin: distance to the nearer end of 473.16 to 598.16 K over its width")
 Tm = claims["rate_max_T_K_run3c_composition"]
@@ -1135,7 +1233,7 @@ display(Markdown(f"""
 G's $\\Delta S_S$) reproduces the 40 measured rates to
 **{claims['eqq_all40_mean_abs_pct']:.1f} %** mean absolute deviation
 ({claims['eqq_mean_abs_pct_200C']:.1f} / {claims['eqq_mean_abs_pct_275C']:.1f} /
-{claims['eqq_mean_abs_pct_325C']:.1f} % at 200 / 275 / 325 C). That is *worse* than the book's famous
+{claims['eqq_mean_abs_pct_325C']:.1f} % at 200 / 275 / 325 C). That is *worse* than the book's
 +-{PRINTED['avg abs pct']} % for two reasons this page separates: the {PRINTED['avg abs pct']} is in the
 transformed variable $R \\propto 1/\\sqrt{{r}}$, so it corresponds to about
 **{claims['rate_space_scatter_pct_200C']:.1f} %** in the rate itself (at 200 C with the book's own
@@ -1151,8 +1249,10 @@ composition, eq. (q)'s rate peaks at **{Tm:.0f} K ({Tm - 273.16:.0f} C)**, the r
 $\\mathrm{{d}}\\ln r/\\mathrm{{d}}T$ (`find_roots` on 380 to 750 K, exactly one root). That is
 {"inside" if claims['rate_max_inside_data_window'] else "outside"} the experimental window of
 {T_OF[200]:g} to {T_OF[325]:g} K (margin {RM['window_margin']:.0%} of its width) and below the
-~650 K reversibility threshold: the adsorption-starvation maximum Fig. 189 draws (computed here from
-printed constants; the figure itself was never digitised). With the adsorption group deleted, the
+~650 K reversibility threshold. This is the optimum temperature that the book describes in words
+(pp. 956 and 958), without a value there; Fig. 189 plots only the constants. The value is computed here
+from the printed constants, and it depends on the composition: at run 14a's (rich in codimer) the
+maximum is at {claims['rate_max_T_K_run14a_composition']:.0f} K. With the adsorption group deleted, the
 derivative is the constant $A + \\Delta H_H + \\Delta H_U = {TH['A'] + TH['dH_H'] + TH['dH_U']:g}$ cal/mol,
 so the rate falls monotonically and has no maximum at all.
 """))
@@ -1168,7 +1268,7 @@ ax.plot(lim, [1.2 * x for x in lim], ":", color="0.85", lw=1, zorder=0)
 ax.plot(lim, [x / 1.2 for x in lim], ":", color="0.85", lw=1, zorder=0)
 ax.set_xlabel("measured rate, lb-mol/(hr lb cat)")
 ax.set_ylabel("eq. (q) rate, lb-mol/(hr lb cat)")
-ax.set_title("Final 1947 correlation vs its own 40 fitting runs\n(dotted: +-20 %)")
+ax.set_title("Eq. (q) vs the 40 runs it was fitted to\n(dotted: +-20 %)")
 ax.legend(frameon=False)
 ax.spines[["top", "right"]].set_visible(False)
 ax.set_xlim(lim); ax.set_ylim(lim)
@@ -1177,12 +1277,12 @@ plt.tight_layout(); plt.show()
 # %% [markdown]
 # ### 5. The fitted law in a bed: a pymrm plug-flow demonstration
 #
-# Chapter XXI poses exactly this problem (its Problem 1: isothermal bed, pure
-# codimer feed, hydrogen 40 per cent over stoichiometric, 99.8 per cent
-# hydrogenation, using "the nickel catalyst of Illustration 2") but at 250 to 350 F,
-# *below* the temperature range of the constants, and prints no answer. The
-# demonstration therefore runs at 200 C and 3.5 atm, inside the fitted range.
-# It is labelled a demonstration: no printed target exists.
+# Chapter XXI poses a similar problem (its Problem 1: isothermal bed, pure
+# hydrogen 40 per cent in excess, 99.8 per cent hydrogenation, with "the nickel
+# catalyst of Illustration 2") at a gauge pressure of 150 lb per sq in and at 250
+# and 350 F, above the pressures and below the temperatures of the data, and
+# prints no answer. The demonstration keeps its feed ratio and conversion but runs
+# at 200 C and 3.5 atm, so there is no printed target to compare with.
 #
 # Two independent routes: the pymrm finite-volume bed (upwind convection of the
 # three molar flows in catalyst-mass coordinate, Newton with a `NumJac((n, 3))`
@@ -1213,6 +1313,28 @@ def quad_study(P=P_BED, nu=NU, x_target=X_TARGET, epsrel=1e-12):
             "reactor_naive_fixed_total_bias_rel": (Wn - W) / W}
 
 
+def extrapolation_study(P=P_BED):
+    """The conversion at which p_U in the bed falls to the lowest value of Table A at 200 C
+    (P (1 - X) / (sum(FEED) - X) = p_min), and the catalyst fraction after that point."""
+    p_min = float(A[A.temp_C == 200].pU_atm.min())
+    X = (P - p_min * sum(FEED)) / (P - p_min)
+    rate = bed_rate()
+    W, W1 = (wf_quadrature(rate, x, FEED, NU, P)[0] for x in (X_TARGET, X))
+    return {"p_min": p_min, "bed_X_at_lowest_measured_pU": X, "bed_catalyst_fraction_below_lowest_pU": 1 - W1 / W}
+
+
+def hot_bed_study(lower=0.0, n=400, w_end=50.0):
+    """The bed at 275 C: smallest flow, outlet conversion, and its distance to the conversion at
+    which the quadrature needs the same catalyst. ``lower=None`` solves without the bound on the
+    flows and without the check of their sign."""
+    rate = lambda pH, pU, pS: rate_eqq(T_OF[275], pH, pU, pS, TH)
+    hot = IsothermalBed(rate, n, w_end, feed=FEED, nu=NU, P=P_BED, lower=lower).solve(check_sign=lower is not None)
+    X = brentq(lambda x: wf_quadrature(rate, x, FEED, NU, P_BED)[0] - w_end, 0.5, 0.9999, xtol=1e-12)
+    return {"X_bed": hot.conversion_out(), "X_quad": X, "success": hot.result.success,
+            "bed_275C_min_flow": float(hot.N.min()),
+            "bed_275C_conversion_gap": abs(hot.conversion_out() - X)}
+
+
 def column_study(P=P_BED, nu=NU, moving_total=True, outlet_bc=None, xtol=1e-9, ns=NS_BED, cells=None):
     """The pymrm bed on the grid ladder ``ns``: the root W/F per grid, observed orders,
     the extrapolated value, and the outlet state of the finest bed. ``cells`` maps a rung
@@ -1239,6 +1361,13 @@ def column_study(P=P_BED, nu=NU, moving_total=True, outlet_bc=None, xtol=1e-9, n
 
 QS = quad_study()
 CS = column_study()
+XS = extrapolation_study()
+HB, HB0 = hot_bed_study(), hot_bed_study(lower=None)
+claims.value("bed_X_at_lowest_measured_pU", XS["bed_X_at_lowest_measured_pU"], rtol=0.01)
+claims.value("bed_catalyst_fraction_below_lowest_pU", XS["bed_catalyst_fraction_below_lowest_pU"], rtol=0.05)
+claims.bound("bed_275C_min_flow", HB["bed_275C_min_flow"], min=0.0, basis="theory",
+             note="no molar flow is negative in any cell")
+claims.value("bed_275C_conversion_gap", HB["bed_275C_conversion_gap"], rtol=0.05)
 claims.value("reactor_WF_998_quadrature", QS["reactor_WF_998_quadrature"], rtol=1e-3)
 claims.bound("reactor_WF_quad_tolerance_rel", QS["reactor_WF_quad_tolerance_rel"], max=1e-9, basis="tolerance",
              note="quad's own error estimate and the gap to a second tolerance, relative")
@@ -1275,6 +1404,16 @@ perfectly smooth, plausible profile, lengthens the required bed by
 **{claims['reactor_naive_fixed_total_bias_rel']:.0%}** (two quadratures that differ only in the
 total). The book's own Chapter XXI material balance (Table LXI) is precisely this bookkeeping, done
 by hand.
+
+**Half of the catalyst sees less codimer than any run at 200 C.** Beyond a conversion of
+{claims['bed_X_at_lowest_measured_pU']:.1%} the codimer pressure is below the lowest one measured at
+200 C ({XS['p_min']:.3f} atm), and {claims['bed_catalyst_fraction_below_lowest_pU']:.0%} of the catalyst
+lies after that point, so there the rate law is extrapolated.
+
+**`newton`'s success flag alone does not show that the flows are physical.** At {T_OF[275]:g} K and
+$w$ = 50 the bed gives a conversion of {HB['X_bed']:.4f} against {HB['X_quad']:.4f} by quadrature; without the
+lower bound on the flows `newton` also reports success ({HB0['success']}), at a conversion of
+{HB0['X_bed']:.2f} and a smallest flow of {HB0['bed_275C_min_flow']:.2f}.
 """))
 
 bed = IsothermalBed(bed_rate(), 400, 2.0 * claims["reactor_WF_998_quadrature"], feed=FEED, nu=NU, P=P_BED).solve()
@@ -1339,16 +1478,6 @@ def slipped(data, run, column, value=None, factor=None):
     return out
 
 
-def noiseless(mech):
-    """Table A with every rate replaced by mechanism ``mech``'s fitted rate at its run."""
-    out = A.copy()
-    for T in TEMPS:
-        m = (out.temp_C == T).to_numpy()
-        H, U, S, _ = cols(out[m])
-        out.loc[m, "r_lbmol_per_lb_hr"] = MECH_RATE[mech][1](F[(mech, T)]["p"], H, U, S)
-    return out
-
-
 SLIP_10A = slipped(A, "10a", "pS_atm", 2.583)          # 2.538 typed as 2.583
 first = {T: A[A.temp_C == T].run.iloc[0] for T in TEMPS}
 RATE_SLIP = {T: slipped(A, first[T], "r_lbmol_per_lb_hr", factor=10.0) for T in TEMPS}
@@ -1370,7 +1499,7 @@ COLUMN = ["reactor_WF_extrapolated", "reactor_WF_extrap_error_rel", "reactor_WF_
           "reactor_order_roundoff_margin", "reactor_total_flow_contraction"]
 SWEEP_EXT = 0.5
 NEWLY_PASS = sorted(set(verdict_study(swept=THR_SWEEP + (SWEEP_EXT,))["sweep"][SWEEP_EXT][1])
-                    - set(VS["sweep"][THR_SIGN][1]))
+                    - set(VS["sweep"][THR_ZERO][1]))
 ROWS = [
     ("specimen per cent per unit index 5510 for 5150", lambda: specimen(factor=5510.0), None),
     ("Table A run 10a pS typed 2.583 for 2.538", lambda: {**checksums(SLIP_10A[SLIP_10A.temp_C == 200]),
@@ -1391,8 +1520,8 @@ ROWS = [
     ("r's c at 275 C typed as its siblings' 4.45", lambda: def_study(table=DEF_DUP), None),
     ("f's b at 275 C typed with a decimal slip (x10)", lambda: def_study(table=DEF_F275), None),
     ("g/m's a at 275 C typed -31.1 for -311", lambda: def_study(table=DEF_GM275), None),
-    ("sign-test threshold 1 % instead of 5 %", lambda: verdict_study(thr=0.01), None),
-    (f"sensitivity: sign-test sweep extended to {SWEEP_EXT:.0%} ({', '.join(NEWLY_PASS)} then pass)",
+    ("\"should be 0\" threshold 1 % instead of 5 %", lambda: verdict_study(thr=0.01), None),
+    (f"sensitivity: \"should be 0\" sweep extended to {SWEEP_EXT:.0%} ({', '.join(NEWLY_PASS)} then pass)",
      lambda: verdict_study(swept=THR_SWEEP + (SWEEP_EXT,)), None),
     ("rates replaced by noiseless mechanism-(h) rates", lambda: nls_study(noiseless("h")), None),
     ("rate-space fits capped at 5 evaluations", lambda: nls_study(max_nfev=5), None),
@@ -1421,6 +1550,17 @@ ROWS = [
     ("bed-length root tolerance 0.1 instead of 1e-9", lambda: column_study(xtol=0.1), None),
     ("conversion target 1 (the integral of 1/r diverges as p_U -> 0)", lambda: quad_study(x_target=1.0), None),
     ("quadrature relative tolerance 1e-4 instead of 1e-12", lambda: quad_study(epsrel=1e-4), None),
+    ("measured rates in place of the noiseless mechanism-(h) rates of the scatter test",
+     lambda: scatter_study(A), None),
+    (f"product-term tests with the rate of run {first[200]} (200 C) ten times too high",
+     lambda: product_term_study(RATE_SLIP[200]), None),
+    ("product-term tests on noiseless mechanism-(d) rates", lambda: product_term_study(noiseless("d")), None),
+    (f"mechanism h in the rate with the rate of run {first[200]} (200 C) ten times too high",
+     lambda: linear_h_study(RATE_SLIP[200]), None),
+    ("run 14a's rate maximum taken at run 3c's composition",
+     lambda: {"rate_max_T_K_run14a_composition": RM["rate_max_T_K_run3c_composition"]}, None),
+    ("share of the bed beyond the data at 1 atm instead of 3.5", lambda: extrapolation_study(P=1.0), None),
+    ("275 C bed solved without the lower bound on the flows", lambda: hot_bed_study(lower=None), None),
     ("bed ladder's 200-cell rung solved on 300 cells", lambda: column_study(cells={200: 300}), None),
 ]
 # Two rows leave no solution at all, so their nan is the detection; each is shown by a
@@ -1472,19 +1612,20 @@ print(f"{len(ROWS)} rows, {len(bt)} recorded entries, {len(uncaught)} that move 
 # work is transcription, linear algebra and `scipy.optimize`, and its value is
 # archival and statistical, not numerical. What the page adds over the book there
 # is (i) proof of which printed numbers are right, (ii) the forensic
-# identification of a single 1947 worksheet slip behind eight rows of Table D plus
+# identification of a single worksheet slip behind eight rows of Table D plus
 # the misprint adjudication in eq. (q), and (iii) the discrimination question with
-# standard errors: the founding dataset cannot resolve molecular vs atomic
-# hydrogen, nor the best rejected forms from the survivors, on fit quality.
+# standard errors: by the paired deviation these runs resolve neither molecular from
+# atomic hydrogen nor the best rejected forms from the two accepted ones.
 #
 # pymrm contributes two things. `pymrm.checks.find_roots` locates the rate
 # maximum of eq. (q) as the single root of the analytic temperature derivative of
 # $\ln r$ on its window, and the bed length of Section 5 as the root of the outlet
-# conversion. And Section 5's bed is the `S2` pattern downstream LHHW pages reuse:
+# conversion. And Section 5's bed is an `S2` pattern for an LHHW rate law in plug flow:
 # species on the last axis of a `(n, 3)` field, `NumJac((n, 3))` for a
 # pointwise-coupled source, upwind convection assembled once with the
 # outward-normal boundary convention and a `{"outflow": True}` outlet read by
-# `compute_boundary_values`, `newton` with its success checked, and
+# `compute_boundary_values`, `newton` with the flows bounded below by zero and its
+# success and the sign of the flows checked, and
 # `pymrm.checks.observed_orders` for the grid ladder. The mole-contraction
 # bookkeeping it carries is the one the naive implementation silently drops at a
 # measured cost of half the bed.
@@ -1492,36 +1633,41 @@ print(f"{len(ROWS)} rows, {len(bt)} recorded entries, {len(uncaught)} that move 
 # %% [markdown]
 # ## Reuse
 #
-# - **Take the rate law from Table G's foot, not from eq. (q).** The boxed final
+# - **Take the rate law from Table G's foot, not from eq. (q).** The final
 #   equation misprints $\Delta S_S$ ($-30.96$ for $-30.46$), which this page
 #   adjudicates from the book's own $K_S$ row; typing the box costs the $K_S$
 #   fraction printed in Section 4. The `eqq-thermo` dataset carries both
 #   printings, labelled.
-# - **Do not quote Tables D/E/F's constants for the rejected mechanisms** without
+# - **Do not quote Tables D/E/F's constants for the rejected mechanisms, or for h at
+#   200 C,** without
 #   this page's forensics (Section 2): at 200 C the c and g/m families descend
 #   from one corrupted $\Sigma R\,p_S$; duplicate rows disagree with their printed
 #   siblings; the 275 C g/m row is unexplained arithmetic. The book's joint
 #   decision {d, h} survives at full precision at every threshold swept.
-# - **The famous +-8.44 % is in $\sqrt{p_Hp_U/r}$, not in the rate.** In rate
+# - **The book's +-8.44 % is in $\sqrt{p_Hp_U/r}$, not in the rate.** In rate
 #   space the same fit scatters about twice that; quote the space with the
 #   number.
 # - **A gap between two fitted mechanisms needs its paired standard error** before
-#   it selects anything; on these 40 runs only gaps of more than a few points are
-#   resolved (Section 3).
+#   it selects anything; Section 3 lists the smallest gap these 40 runs resolve and the
+#   largest they do not. Where one law contains the other, use the nested F test, which is
+#   sharper here: at 200 C it keeps the product term $K_Sp_S$, which the paired deviation
+#   leaves open. It assumes independent errors of equal relative size.
 # - **The constants are fit-range constants.** 200 to 325 C, 1 to 3.5 atm,
-#   forward-only below ~650 K. Chapter XXI's own Problem 1 asks for 250 to 350 F,
-#   already an extrapolation; eq. (q)'s adsorption enthalpies make the rate
-#   *fall* with temperature above the maximum of Section 4, so extrapolation
-#   errors are not sign-safe.
+#   forward-only below ~650 K. Chapter XXI's own Problem 1 asks for 250 and 350 F at
+#   150 lb per sq in gauge, already an extrapolation. Eq. (q)'s adsorption enthalpies
+#   make the rate *fall* with temperature above a maximum that depends on the
+#   composition (579 K at run 3c's, 478 K at run 14a's), so extrapolation errors are
+#   not sign-safe.
 # - **In a bed, build partial pressures from the local total molar flow.** The
 #   hydrogenation removes a mole per mole converted; holding the inlet total
 #   (a smooth, plausible-looking slip) lengthens the 99.8 %-conversion bed by
-#   half. Keep the species on the last axis with `NumJac((n, 3))`; a field on a
+#   half. The rate law is positive when both reactant flows are negative, so bound the
+#   flows below by zero and check their minimum over the whole bed; a converged solve
+#   does not show it. Keep the species on the last axis with `NumJac((n, 3))`; a field on a
 #   grid never takes a bare `(n,)` shape, which builds a dense Jacobian.
 # - **Fit vs test:** everything in the source is fitting data; there is no
-#   held-out measurement. A page that needs LHHW constants *validated against
-#   independent data* must look to the downstream instances (`C2.1` uses
-#   digitised held-out points), not to this book.
+#   held-out measurement, so this page does not validate the constants against
+#   independent data.
 # - The two mechanism figures (Fig. 188a, Fig. 189) were never digitised;
 #   everything figure-shaped here is computed from printed constants. The
 #   Johanson-Watson toluene example (book pp. 959-961) is scoped out: its

@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -176,7 +176,7 @@
       "value": 2,
       "margin": 0.36622528902164275,
       "min_margin": 0.05,
-      "note": "margin: smallest relative distance of a should-be-zero constant to THR_SIGN"
+      "note": "margin: smallest relative distance of a should-be-zero constant to THR_ZERO"
     },
     "DEF_joint_acceptable_set_size": {
       "kind": "exact",
@@ -284,6 +284,52 @@
       "basis": "tolerance",
       "note": "infinity norm of the cost gradient in the log-parameters at every solution"
     },
+    "discrim_noiseless_h_gap_pct_points": {
+      "kind": "value",
+      "value": 2.5966986849509643,
+      "rtol": 0.05
+    },
+    "nls_KS_added_to_c_F_200C": {
+      "kind": "value",
+      "value": 10.16009084382405,
+      "rtol": 0.05
+    },
+    "nls_KS_added_to_g_F_200C": {
+      "kind": "value",
+      "value": 6.638770917620668,
+      "rtol": 0.05
+    },
+    "mechh_printed_rate_dev_pct_200C": {
+      "kind": "value",
+      "value": 32.47524281911456,
+      "rtol": 0.05
+    },
+    "mechh_linear_refit_rate_dev_pct_200C": {
+      "kind": "value",
+      "value": 15.281429934165155,
+      "rtol": 0.05
+    },
+    "nls_noKS_pooled_gap_over_se": {
+      "kind": "bound",
+      "value": 1.5004720235883315,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "the verdict 'not resolved' for d without K_S p_S by the paired deviation"
+    },
+    "nls_KS_F_pvalue_200C_max": {
+      "kind": "bound",
+      "value": 0.03279019076553745,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "K_S p_S in d, added to c and added to g: the nested test resolves all three at 200 C"
+    },
+    "nls_KS_F_pvalue_hot_min": {
+      "kind": "bound",
+      "value": 0.08123621325933145,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the same tests at 275 and 325 C: none resolves the term"
+    },
     "tableG_corrected_max_rel": {
       "kind": "value",
       "value": 0.07359547857505681,
@@ -357,12 +403,40 @@
       "rtol": 0.001,
       "unit": "K"
     },
+    "rate_max_T_K_run14a_composition": {
+      "kind": "value",
+      "value": 477.658057670297,
+      "rtol": 0.001,
+      "unit": "K"
+    },
     "rate_max_inside_data_window": {
       "kind": "exact",
       "value": true,
       "margin": 0.1513078798743737,
       "min_margin": 0.05,
       "note": "margin: distance to the nearer end of 473.16 to 598.16 K over its width"
+    },
+    "bed_X_at_lowest_measured_pU": {
+      "kind": "value",
+      "value": 0.9588235294117646,
+      "rtol": 0.01
+    },
+    "bed_catalyst_fraction_below_lowest_pU": {
+      "kind": "value",
+      "value": 0.511820658327804,
+      "rtol": 0.05
+    },
+    "bed_275C_min_flow": {
+      "kind": "bound",
+      "value": 0.004587217189960954,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "no molar flow is negative in any cell"
+    },
+    "bed_275C_conversion_gap": {
+      "kind": "value",
+      "value": 0.0001682822488328073,
+      "rtol": 0.05
     },
     "reactor_WF_998_quadrature": {
       "kind": "value",
@@ -383,29 +457,29 @@
     },
     "reactor_WF_extrapolated": {
       "kind": "value",
-      "value": 106.6238469892219,
+      "value": 106.62384698922219,
       "rtol": 0.001
     },
     "reactor_WF_extrap_error_rel": {
       "kind": "value",
-      "value": 0.0019722045334060845,
+      "value": 0.001972204533403414,
       "rtol": 0.05
     },
     "reactor_WF_two_routes_rel_n800": {
       "kind": "value",
-      "value": 0.003970552255654243,
+      "value": 0.003970552255653577,
       "rtol": 0.05
     },
     "reactor_WF_richardson_vs_quad_rel": {
       "kind": "bound",
-      "value": 1.0428491237341135e-05,
+      "value": 1.0428491240006768e-05,
       "max": 0.0001,
       "basis": "chosen",
       "note": "the second-order remainder of a first-order extrapolation on this ladder"
     },
     "reactor_observed_order_min": {
       "kind": "bound",
-      "value": 1.0057212955130745,
+      "value": 1.0057212955137993,
       "min": 0.9,
       "max": 1.1,
       "basis": "theory"
@@ -419,18 +493,34 @@
     },
     "reactor_order_roundoff_margin": {
       "kind": "bound",
-      "value": 85029741.77114594,
+      "value": 85029741.77111743,
       "min": 1000.0,
       "basis": "theory",
       "note": "finest successive difference over the root and Newton tolerances"
     },
     "reactor_total_flow_contraction": {
       "kind": "value",
-      "value": 0.4158333333333447,
+      "value": 0.4158333333333434,
       "rtol": 0.05
     }
   },
-  "quoted": {},
+  "quoted": {
+    "discrim_d_vs_h_gap_pct_points": [
+      "0.36"
+    ],
+    "discrim_d_vs_h_gap_se_pts": [
+      "0.58"
+    ],
+    "eqq_KS_low_pct": [
+      "22"
+    ],
+    "rate_max_T_K_run3c_composition": [
+      "579"
+    ],
+    "rate_max_T_K_run14a_composition": [
+      "478"
+    ]
+  },
   "breaks": {
     "run3c_specimen_rate_vs_tableA_rel": [
       "specimen per cent per unit index 5510 for 5150"
@@ -643,10 +733,10 @@
       "r's c at 275 C typed as its siblings' 4.45"
     ],
     "DEF_verdict_flips_thr5pct": [
-      "sign-test threshold 1 % instead of 5 %"
+      "\"should be 0\" threshold 1 % instead of 5 %"
     ],
     "DEF_joint_set_same_at_all_thresholds": [
-      "sensitivity: sign-test sweep extended to 50% (i, l then pass)"
+      "sensitivity: \"should be 0\" sweep extended to 50% (i, l then pass)"
     ],
     "nls_unresolved_from_best": [
       "rates replaced by noiseless mechanism-(h) rates"
@@ -734,11 +824,52 @@
     "reactor_total_flow_contraction": [
       "saturate coefficient 2 (no mole change: the fixed total is exact)",
       "outlet a Dirichlet zero (S has no inflow, a positive source and no outflow: no steady state)"
+    ],
+    "discrim_noiseless_h_gap_pct_points": [
+      "measured rates in place of the noiseless mechanism-(h) rates of the scatter test"
+    ],
+    "nls_noKS_pooled_gap_over_se": [
+      "product-term tests on noiseless mechanism-(d) rates"
+    ],
+    "nls_KS_added_to_c_F_200C": [
+      "product-term tests with the rate of run 1d (200 C) ten times too high",
+      "product-term tests on noiseless mechanism-(d) rates"
+    ],
+    "nls_KS_added_to_g_F_200C": [
+      "product-term tests with the rate of run 1d (200 C) ten times too high",
+      "product-term tests on noiseless mechanism-(d) rates"
+    ],
+    "nls_KS_F_pvalue_200C_max": [
+      "product-term tests with the rate of run 1d (200 C) ten times too high"
+    ],
+    "nls_KS_F_pvalue_hot_min": [
+      "product-term tests on noiseless mechanism-(d) rates"
+    ],
+    "mechh_printed_rate_dev_pct_200C": [
+      "mechanism h in the rate with the rate of run 1d (200 C) ten times too high"
+    ],
+    "mechh_linear_refit_rate_dev_pct_200C": [
+      "mechanism h in the rate with the rate of run 1d (200 C) ten times too high"
+    ],
+    "rate_max_T_K_run14a_composition": [
+      "run 14a's rate maximum taken at run 3c's composition"
+    ],
+    "bed_X_at_lowest_measured_pU": [
+      "share of the bed beyond the data at 1 atm instead of 3.5"
+    ],
+    "bed_catalyst_fraction_below_lowest_pU": [
+      "share of the bed beyond the data at 1 atm instead of 3.5"
+    ],
+    "bed_275C_min_flow": [
+      "275 C bed solved without the lower bound on the flows"
+    ],
+    "bed_275C_conversion_gap": [
+      "275 C bed solved without the lower bound on the flows"
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 44,
+    "recorded": 44
   },
   "rows_missing_only": [
     "adsorption group deleted (exponent 0: d ln r/dT is the constant -2310 cal/mol, no maximum)",
