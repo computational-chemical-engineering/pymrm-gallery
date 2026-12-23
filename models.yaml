@@ -1262,13 +1262,15 @@ models:
     slug: edwards-richardson-dispersion
     title: "Where the axial dispersion coefficient comes from: Edwards & Richardson's packed bed"
     description: >
-      The experimental side of axial dispersion: a pulse of argon in air, two
-      response curves, and the two-point moment method that turns them into D_L.
-      The whole measurement is simulated in pymrm and inverted with the paper's own
-      equations, which shows how much of a fitted dispersion coefficient can be the
-      grid; the correlation is tested against 55 points digitised from Figure 9,
-      against the null that has no radial-mixing term, and against the paper's own
-      fine-particle failure.
+      Gas spreads along a packed bed by molecular diffusion at low Reynolds number
+      and by mixing in the pores at high. Edwards and Richardson's correlation for
+      argon in air follows the 55 points read from their figure to 11.75 % on average
+      for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low
+      Reynolds number, and another laboratory's curve for air gives a dispersion
+      coefficient 2 to 3 times larger at Re of 1 to 4. The
+      pulse experiment is simulated in pymrm and inverted with the paper's two-point
+      moment method, which shows how much of a fitted dispersion coefficient can be
+      the grid.
     section: A
     status: published
     page: pages/A2.5-edwards-richardson-dispersion/
