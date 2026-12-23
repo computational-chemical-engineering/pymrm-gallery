@@ -34,12 +34,11 @@
 # value per grain, to show what the formula assumes.
 #
 # **The Wakao-Smith (1962) random-pore formula reproduces their 22 measured helium-nitrogen fluxes through alumina
-# pellets to about 10 % rms, with one small-pore diffusivity read from some of the same fluxes.** It adds three paths:
-# large pores, powder, and both in series. The fluxes do not prove the series path: a better conducting powder with one
-# fitted constant does about as well. With the small-pore fraction squared, as in the formula, the data want the
-# large-pore fraction squared too. It is not the diffusivity of a random grain network: with one composition per grain
-# that network passes only 36 to 89 % of the formula's flux, and in run D1 three cells per grain edge pass at least
-# 1.2 times more.
+# pellets to about 10 % rms, with one small-pore diffusivity read from some of those fluxes.** It adds three paths:
+# large pores, porous powder, and both in series. The data support squaring the large-pore fraction, given the same
+# rule inside the powder, but do not prove the series path: a better conducting powder with one fitted constant does
+# about as well. It is not the diffusivity of a random grain network, which with one gas composition per grain passes
+# only 36 to 89 % of the formula's flux. A finer grid, tried for one run, passes more.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -151,7 +150,7 @@ def say(text, **v):
 # **Effective diffusivity (Eqs. 17 to 20, p. 832).** $N_A RT/P = -D_e/(1-\alpha y_A)\,dy_A/dx$. With
 # macropores alone and no Knudsen resistance, $D_e/D_{AB} = \varepsilon_a^2$.
 #
-# **Beyond the paper: the page's own constructions, and one standard bound applied to them.**
+# **Beyond the paper: the page's own constructions, and standard variational bounds applied to them.**
 #
 # - *Plane family.* Let the composition be uniform on every $n$-th plane of half grains, with no exchange between
 #   the columns in between. Then $F_n = \sum_k \binom nk \varepsilon_a^k(1-\varepsilon_a)^{n-k}\,
@@ -218,9 +217,9 @@ print("Knudsen diffusivity by Eq. 3 (cm2/s): " + ", ".join(f"{a} A: {M.knudsen(a
 # pellet E by extrapolation, from six other pellets of the same powder (p. 828). The paper prints no error estimate for the rates.
 #
 # The paper also compares the formula with silver pellets (Fig. 6, p. 832), where the least dense one agrees reasonably
-# with Eq. 20, and with a low-area alumina in isobutane-helium at 200 to 700 mm Hg (Fig. 7, p. 833), where it reports
+# with Eq. 20 and the denser ones deviate, as the paper expects, and with a low-area alumina in isobutane-helium at 200 to 700 mm Hg (Fig. 7, p. 833), where it reports
 # agreement with Eq. 9. In the second case the micropore radius, 84 Angstrom, comes from the pore distribution and not
-# from a flux. The page does not repeat these tests: for the silver, the Knudsen diffusivities are not available, and for the low-area alumina the
+# from a flux. The page does not repeat these tests: for the silver the Knudsen diffusivities are not available, so that only Eq. 20 can be tested, on points of a figure, and for the low-area alumina the
 # diffusivity $D^\circ_{AB}$ and the temperature are not printed and the end compositions are assumed.
 
 # %%
@@ -279,15 +278,14 @@ R0 = M.make_runs(T["t1"], T["t2"], C0)
 
 # %%
 say("**The Wakao-Smith (1962) random-pore formula reproduces their <<k:d>> measured helium-nitrogen fluxes through alumina pellets to about "
-    "<<r:.0f>> % rms, with one small-pore diffusivity read from some of the same fluxes.** It adds three paths: large pores, powder, and both in series. "
-    "The fluxes do not prove the series path: a better conducting powder with one fitted constant does about as well. "
-    "With the small-pore fraction squared, as in the formula, the data want the large-pore fraction squared too. It is not the diffusivity of a random grain "
-    "network: with one composition per grain that network passes only <<lo:.0f>> to <<hi:.0f>> % of the formula's flux, and in run D1 three cells per grain edge "
-    "pass at least <<q:.1f>> times more.\n\n"
+    "<<r:.0f>> % rms, with one small-pore diffusivity read from some of those fluxes.** It adds three paths: large pores, porous powder, and both in series. "
+    "The data support squaring the large-pore fraction, given the same rule inside the powder, but do not prove the series path: "
+    "a better conducting powder with one fitted constant does about as well. It is not the diffusivity of a random grain "
+    "network, which with one gas composition per grain passes only <<lo:.0f>> to <<hi:.0f>> % of the formula's flux. A finer grid, tried for one run, passes more.\n\n"
     "The measured fluxes span a factor <<span:.0f>>, and calculated over observed lies between <<a:.2f>> and <<b:.2f>>. The micropore diffusivity was read by "
     "the authors from the fluxes of pellets C, D and E (Fig. 3a, p. 830), and the adsorption radius gives nearly the same score; no other constant was "
     "fitted to a flux.",
-    k=len(T["t2"]), span=B["span"], r=100 * B["rms_ws"], a=B["ws_min"], b=B["ws_max"], lo=100 * B["net_ratio_min"], hi=100 * B["net_ratio_max"], q=down(B["low3_over_network"], 1))
+    k=len(T["t2"]), span=B["span"], r=100 * B["rms_ws"], a=B["ws_min"], b=B["ws_max"], lo=100 * B["net_ratio_min"], hi=100 * B["net_ratio_max"])
 
 # %% [markdown]
 # The rms is that of $\ln(\text{calculated}/\text{observed})$ with equal weights.
@@ -728,12 +726,12 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %%
 say("- **To estimate a pellet diffusivity** from two porosities and two mean radii, use `joint(ea, Da, Di)` with Eqs. 5 and 6 (`Runs.diffusivities`). "
-    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$, <<a:.1f>> to <<b:.1f>> times larger in the <<k:d>> runs. "
-    "For another gas replace `D0` and multiply `knudsen`, which is for nitrogen at 24 °C, by $\\sqrt{(28.01/M)(T/297.15)}$. "
+    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$, <<a:.1f>> to <<b:.1f>> times larger in the <<k:d>> runs at the mean composition of each run. "
+    "For another gas or temperature replace `D0` by $P D_{AB}$ of that pair (atm cm²/s) and multiply both Knudsen diffusivities, `knudsen(a)` for the macropores and $\\bar D_{ki}$ (`Config.Dki`, 0.0072 cm²/s), by $\\sqrt{(28.01/M)(T/297.15)}$: both are for nitrogen at 24 °C. "
     "It worked to about <<r:.0f>> % for one powder pressed to five densities, one gas pair and one temperature. "
     "The authors report agreement for a second alumina with larger pores in isobutane-helium (p. 833); that is not recomputed here.\n"
     "- **Read the micropore diffusivity from adsorption or from a flux**, and state which. Here the two give nearly the same value; the case for the series path depends on that value.\n"
-    "- **Do not read the formula as the conductivity of a random grain network**, and do not use `network` to predict a pellet: it knows only the macroporosity, "
+    "- **Do not read the formula as the conductivity of a random grain network**, and do not use `network` to predict a pellet: of the pore structure it knows only the macroporosity, "
     "and it lies further from the measured flux than the formula in <<w:d>> of the <<k:d>> runs. For a measured structure use `Box.conductivity` "
     "(any array of positive diffusivities, one end plane at 1 and the other at 0), on two or more refinements of the voxels: in run D1 its value rose with refinement "
     "in every sample (smallest step <<o:.1f>> %).\n"
