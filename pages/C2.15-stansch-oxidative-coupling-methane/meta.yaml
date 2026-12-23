@@ -53,10 +53,12 @@ adds: >
 
 agreement: >
   Table 3 meets the paper's own average errors for ethane and methane conversion at 830 C (Fig. 2, DIGITISED). It
-  misses ethylene at 830 C and both rules at 700 C; the page records these misses. The constants were fitted
+  misses ethylene plus higher hydrocarbons at 830 C and both rules at 700 C; the page records these misses. The constants were fitted
   to these runs, so this is no independent test.
 
 caveats: >
+  The switch of the larger loss rests on the table's rate of ethylene oxidation, which the 830 C runs do not
+  pin down.
   Isothermal at the printed hot-spot temperature; the measured temperature profiles are not printed. The total
   pressure, the exponent of Eq. 13, the gas volume and the carbon basis of Fig. 4 are CHOSEN. Eq. 12 is used with
   the CO2 pressure and enthalpy in its last term. Thresholds were set with trial values known.

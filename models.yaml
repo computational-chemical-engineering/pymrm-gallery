@@ -4504,11 +4504,11 @@ models:
     title: "Stansch, Mleczko and Baerns (1997): what limits the C2 yield in oxidative coupling of methane, and which printed rates to use"
     description: >
       The ten-step kinetics of oxidative coupling of methane over La2O3/CaO in a nine-species plug flow
-      where oxygen runs out at a finite contact time. In this rate set the C2 yield is capped mostly by the
-      direct oxidation of methane below about 814 degrees C and by the oxidation of ethane and ethylene
-      above it. Three of the five rate ratios that the paper quotes at one complete state do not follow from
-      its Table 3 as printed; the measured runs side with the table, which gives the ethane at 830 degrees C
-      within the paper's own average error but the ethylene 41 % too low.
+      where oxygen runs out at a finite contact time. In the rate set of Table 3 the C2 yield is held down
+      mostly by the direct oxidation of methane below about 814 degrees C and by the oxidation of ethane
+      and ethylene above it. The switch rests on the table's rate of ethylene oxidation, which the runs at
+      830 degrees C do not pin down. Three of the five rate ratios that the paper quotes at one complete
+      state do not follow from the table; for the first two the measured runs side with the table.
     section: C
     status: planned
     tier: T2

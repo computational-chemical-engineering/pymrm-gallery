@@ -329,6 +329,8 @@ class OxygenMarch:
         ``c2_drop`` is the largest C2 yield on the integrator's steps minus the one at exhaustion, points.
         """
         s = self.march()
+        if not np.all(np.isfinite(s.y[:, -1])):
+            raise RuntimeError("oxygen does not run out before methane")
         self.extents, self.x_ex = s.y[:10, -1], s.y[10, -1]
         self.y = self.y0 + self.extents @ NU
         self.y[1] = 0.0
@@ -626,23 +628,17 @@ def largest_c2(factor_sets, x=25.0):
 BOX = ((10.0, 95.0), (1.0, 20.0), (700.0, 955.0))        # Table 2: p_CH4, p_O2 (kPa), temperature (C)
 
 
-def box_ceiling(kin, what="ethane", start=None):
-    """Largest ethane yield (up to 250 kg s/m3) or C2 yield at exhaustion over the box of Table 2.
+def box_ceiling(kin, start=None):
+    """Largest ethane yield (up to 250 kg s/m3) over the box of Table 2.
 
     Total pressure 100 kPa, or the sum of the two feeds where that is larger. A 4 x 4 x 5 scan, then a
     bounded Nelder-Mead search from the two best scan points. Returns (yield, p_CH4, p_O2, T_C).
-    Feeds with more oxygen than methane are left out for C2: there methane can run out before oxygen.
     """
     def f(v):
         c, o, t = (float(np.clip(a, *b)) for a, b in zip(v, BOX))
-        if what == "c2" and o > c:
-            return 0.0
         P = max(100.0, c + o)
         s = OxygenMarch(kin, t, {"CH4": c, "O2": o, "N2": P - c - o}, P=1e3 * P, rtol=1e-6)
-        if what == "ethane":
-            return -s.ethane_peak()
-        s.exhaust()
-        return -200 * (s.y[2] + s.y[3]) / s.y0[0]
+        return -s.ethane_peak()
     grid = sorted(product((10.0, 30.0, 60.0, 95.0), (1.0, 4.0, 10.0, 20.0), np.linspace(700, 955, 5)), key=f)
     top = np.array([b[1] for b in BOX])
     best = None
@@ -706,6 +702,8 @@ class Config:
     scan_keys: tuple = tuple(PRINTED)   # C22: ratios that a reading must meet
     formation: str = "measured"         # C6: measured, or the printed ratios times the table's r2
     capped: bool = True                 # C14: r5/r2 = 5 imposed
+    table_ceiling: tuple | None = None  # C14: box_ceiling of Table 3, reused when nothing is imposed
+    off6: float = 0.0                   # factor on step 6 in the sets without ethylene oxidation
     family: tuple = (1e-4, 1e-2, 0.1, 1.0, 3.0)   # C13: factor on step 2 in the sets that give the ratios
     rescue_only5: bool = False          # C13: only step 5 raised
     run_pair: tuple = (0, 1)            # C5: the two runs that bracket the printed state
@@ -838,7 +836,10 @@ def study_rescue(cfg, data):
 def study_cap(cfg, data):
     """R4: largest ethane yield over the box of Table 2 with r5/r2 = 5 imposed through step 5 or step 2."""
     f5 = ratio_factors()[5] if cfg.capped else 1.0
-    a, b = box_ceiling(Kinetics(factors={5: f5})), box_ceiling(Kinetics(factors={2: 1 / f5}))
+    if f5 == 1.0 and cfg.table_ceiling is not None:
+        a = b = cfg.table_ceiling
+    else:
+        a, b = box_ceiling(Kinetics(factors={5: f5})), box_ceiling(Kinetics(factors={2: 1 / f5}))
     return {"c14_r5up": a[0], "c14_r2down": b[0], "c14_at": (a[1:], b[1:])}
 
 
@@ -912,6 +913,9 @@ def alternatives(kin):
         ("step 5 alone against 1 and 3", False, {"group_b": (5,)}),
         ("step 6 alone against 1 and 3", False, {"group_b": (6,)}),
         ("step 6 alone, with step 6 x 0.177", False, {"group_b": (6,)} | f(s6=0.177)),
+        ("exponent 1, K of steps 1 and 3 x 2.95 (fits Fig. 7 too)", False,
+         {"kin": replace(kin, nd=1.0, constants=kin.constants | {"K1": 2.95 * TABLE3[1][2], "K3": 2.95 * TABLE3[3][2]})}),
+        ("exponent 1, steps 1 and 3 x 0.7", False, {"kin": replace(kin, nd=1.0).scaled({1: 0.7, 3: 0.7})}),
     ]
 
 
@@ -923,14 +927,29 @@ def study_crossing(cfg, data):
     rows = []
     for label, listed, kw in alternatives(cfg.kin):
         kw = {"kin": cfg.kin, "P": cfg.P, "vg": cfg.vg, "group_a": cfg.group_a, "group_b": cfg.group_b} | kw
-        rows.append((label, listed, *crossing(**kw)))
+        try:
+            rows.append((label, listed, *crossing(**kw)))
+        except RuntimeError as err:
+            if not str(err).startswith("0 crossings, 0 failed"):
+                raise
+            rows.append((label, listed, np.nan, np.nan, np.nan))      # the margin keeps its sign: no crossing
     t = [r[2] for r in rows if r[1]]
     x = [r[2] for r in rows if not r[1]]
     every = t + x
-    return {"T_cross": rows[0][2], "c19_low": min(t), "c19_high": max(t), "crossings": rows,
-            "T_low": min(every), "T_high": max(every), "T_6alone": rows[15][2], "T_6alone_slow": rows[16][2],
+    return {"T_cross": rows[0][2], "c19_low": float(np.nanmin(t)), "c19_high": float(np.nanmax(t)), "crossings": rows,
+            "T_low": float(np.nanmin(every)), "T_high": float(np.nanmax(every)), "T_6alone": rows[15][2], "T_6alone_slow": rows[16][2],
+            "T_nd1_k": rows[17][2], "T_nd1_13": rows[18][2],
             "c19_extra_inside": sum(C19[0] <= v <= C19[1] for v in x),
-            "c19_extra_margin": min(min(abs(v - C19[0]), abs(v - C19[1])) for v in x)}
+            "c19_extra_margin": float(np.nanmin(np.abs(np.subtract.outer(x, C19))))}
+
+
+def study_noswitch(cfg, data):
+    """R6: without ethylene oxidation, smallest gain (group a) minus gain (group b) from 700 to 955 C."""
+    k = cfg.kin.scaled({6: cfg.off6})
+    ka, kb = (k.scaled({j: 0.5 for j in js}) for js in (cfg.group_a, cfg.group_b))
+    kw = dict(P=cfg.P, vg=cfg.vg)
+    z = [(c2_exhaustion(ka, T, **kw) - c2_exhaustion(kb, T, **kw), T) for T in np.linspace(700.0, 955.0, 12)]
+    return {"noswitch_margin": min(z)[0], "noswitch_at": min(z)[1]}
 
 
 def study_fv_gain(cfg, data):
@@ -964,7 +983,8 @@ def study_slip_runs(cfg, data):
 
 STUDIES = {f.__name__[6:]: f for f in (
     study_ratios, study_single, study_slips, study_sign, study_rates, study_runs, study_fit, study_rescue, study_cap,
-    study_fig4, study_ladder, study_limit, study_crossing, study_fv_gain, study_slip_runs)}
+    study_fig4, study_ladder, study_limit, study_crossing, study_noswitch,
+    study_fv_gain, study_slip_runs)}
 
 
 def run(cfg, only, data, times=None):
