@@ -69,4 +69,4 @@ language:
   title-block-published: "Added"
 
 bibliography: references.bib
-csl: https://www.zotero.org/styles/elsevier-harvard
+csl: templates/quarto/elsevier-harvard.csl  # local copy (CC BY-SA 3.0, see the file): the site build must not need zotero.org
