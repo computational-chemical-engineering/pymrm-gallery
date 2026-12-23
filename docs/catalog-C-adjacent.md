@@ -22,7 +22,7 @@ Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I
 | J1.4 | IAST | Myers & Prausnitz, *AIChE J* 11 (1965) | Mixture equilibrium from pure isotherms | S10 | T0 | **P1** |
 | J1.5 | Glueckauf LDF | *Trans. Faraday Soc.* 51 (1955) | Lumped intraparticle rate (15D/R²) | S4 | T0 | **P1** |
 | J1.6 | Thomas / Bohart–Adams / Yoon–Nelson | (1944); (1920) | Analytical breakthrough curves | S4 | T0 | P1 |
-| J1.7 | Rosen solution | *J. Chem. Phys.* 20 (1952) | Breakthrough with pore diffusion | S4 | T0 | P2 |
+| J1.7 | Rosen solution | *J. Chem. Phys.* 20 (1952) | Breakthrough with solid diffusion in spheres | S4 | T0 | P2 |
 | J1.8 | General rate model | Guiochon; Gu; von Lieres & Andersson, *Computers & Chemical Engineering* 34 (2010) | Full film + pore + surface resolution | S4+S8 | T1 | **P1** |
 | J1.9 | Equilibrium theory / shock–wave | Rhee, Aris & Amundson | Front sharpening, wave interactions | S5 | T0 | P2 |
 | J1.10 | van Deemter plate height | van Deemter, Zuiderweg & Klinkenberg, *Chem. Eng. Sci.* 5 (1956) | HETP vs velocity, A/B/C terms | S4 | T0 | **P1** |

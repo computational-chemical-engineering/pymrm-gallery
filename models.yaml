@@ -8170,9 +8170,11 @@ models:
     title: "Rosen (1952): fixed-bed breakthrough with solid diffusion into spheres"
     description: >
       Rosen's exact breakthrough curve for a linear fixed bed with a liquid film and solid
-      diffusion in spheres, computed by two independent inversions, and his long-bed
-      error-function form tested against his own claim of 1 percent accuracy for long beds,
-      under two readings of that percent. A closed-form page; it calls no pymrm operator.
+      diffusion in spheres, computed by two independent inversions, and his error-function form
+      for long beds, which he calls accurate to 1 percent for gamma x >= 50 and nu <= 0.01. Over
+      that range the time to reach a breakthrough between 5 and 95 percent is within 0.73 percent,
+      but the concentration at a given time only within 0.014 of the feed. A closed-form page; it
+      calls no pymrm operator.
     section: J
     status: published
     page: pages/J1.7-rosen-solid-diffusion-breakthrough/
