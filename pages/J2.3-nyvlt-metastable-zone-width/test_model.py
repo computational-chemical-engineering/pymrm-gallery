@@ -46,6 +46,8 @@ def test_richardson_peak_matches_check_value_and_invariant():
 def test_unknown_detection_rule_raises():
     with pytest.raises(ValueError, match="unknown detection rule"):
         M.march_event(1.0, "mass", 0.04, 0.01)
+    with pytest.raises(ValueError, match="unknown detection rule"):
+        cf.ode_event(1.0, "mass", 0.1)
 
 
 def test_other_orders_match_radau():

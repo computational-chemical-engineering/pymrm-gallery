@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Nyvlt (1968): nucleation order from the metastable zone width"
-# description: "Nyvlt (1968) reads the nucleation order m off the slope of the log cooling rate against the log maximum undercooling at three cooling rates. In a batch cooling model solved with pymrm that slope depends on what is detected (a number of nuclei or the supersaturation peak) and on crystal growth; the page also computes from which order on three rates no longer tell m from m + 1."
+# description: "Nyvlt (1968) reads the nucleation order m off the slope of the log cooling rate against the log maximum undercooling at three cooling rates. In a batch cooling model solved with pymrm that slope depends on what is detected (a number of nuclei or the supersaturation peak) and on crystal growth; the page also computes how often three rates tell m from m + 1 when the error of the undercooling is known."
 # categories: [sec:J, struct:S1, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-12-07
 # ---
@@ -29,8 +29,8 @@
 # **Nyvlt (1968) cools a solution at three rates, measures the undercooling at which the first crystals appear, and takes the slope of log cooling rate against log undercooling as the nucleation order m.
 # In this page's batch cooling model, where the true order is 4 <!-- claim: chosen_m --> and the growth rate is proportional to the supersaturation, that slope depends on what is taken as the appearance of crystals and on how fast they grow.
 # For a fixed number of nuclei without growth it is 5.000 <!-- claim: r2_m_app_nref1e-6 --> at the smallest number tried and 7.896 <!-- claim: r2_m_app_nref1 --> at the largest.
-# For the moment at which the supersaturation peaks it is 3.598 <!-- claim: r3_m_app_gref1e-6 --> at the slowest growth tried and falls to 2.5 <!-- claim: r3_growth_limit_exponent --> as growth becomes dominant.
-# With one measurement per rate and a 2 % <!-- claim: chosen_sigma --> error, such a fit can tell m from m + 1 (95 % interval) in half of the experiments at m = 5.986 <!-- claim: r4_mstar --> and in 95 % of them only for m up to 4.29 <!-- claim: r4_m95 -->.**
+# For the moment at which the supersaturation peaks it is 3.598 <!-- claim: r3_m_app_gref1e-6 --> at the slowest growth on the page's grid and falls to 2.5 <!-- claim: r3_growth_limit_exponent --> as growth becomes dominant.
+# With one measurement per rate and an error known to be 2 % <!-- claim: chosen_sigma -->, the 95 % interval of such a fit leaves out m + 1 in 95 % of the experiments only for m up to 4.29 <!-- claim: r4_m95 -->.**
 #
 # Nyvlt obtains the line, Eq. (16), by combining Eqs. (12) to (15) (p. 380). This page notes the condition that this needs ($\mathrm{d}c/\mathrm{d}t$ of Eq. 14 equal to $\mathrm{d}c_s/\mathrm{d}t$ of Eq. 15) and checks the algebra.
 # It then asks what the three-rate slope measures in a model that does not assume Eqs. (11) and (15) but removes the mass the nuclei take out of solution. The two detection rules are the page's own
@@ -98,12 +98,12 @@ def say(text, **v):
 # **Source.** J. Nyvlt, *Kinetics of nucleation in solutions*, J. Crystal Growth **3-4**, 377-383 (1968), doi 10.1016/0022-0248(68)90179-6, read in full from the page images
 # (7 pages, journal page = PDF page + 376). **What it prints:** the nucleation law (Eqs. 1-10, pp. 377-378), the zone-limit balance (Eq. 11, p. 379), its logarithm (Eq. 12), the
 # supersaturation rate of a cooled solution (Eqs. 13-14, p. 380), the limit supersaturation (Eq. 15), the result (Eq. 16, p. 380), the undercooling ratio (p. 382), and Figures 1-10 (Fig. 1 is a schematic of the nucleation rate against the supersaturation). **What it does not print:** a table, a worked
-# example, fitted $k$ or $m$ values for individual substances in numbers (Figure 6 plots $m$ against the molecular weight of the substance and Figure 7 plots $k^{1/m}$ for named halides and sulphates), numerical values of the three cooling rates, a quantitative threshold for "the first crystals", the least-squares details, or an error of $\Delta t_{max}$ in numbers (Figures 2-5 plot repeated measurements at each rate). Figures 2-10
+# example, fitted $k$ or $m$ values for individual substances in numbers (Figure 6 plots $m$ against the molecular weight of the substance and Figure 7 plots $k^{1/m}$ for named halides and sulphates), numerical values of the three cooling rates, a quantitative threshold for "the first crystals", the least-squares details, or an error of $\Delta t_{max}$ in numbers (Figures 2-5 plot several measurements per rate). Figures 2-10
 # are cited on this page; no data point is read from them and nothing is digitised. **Not consulted:** Mullin, *Crystallization*, and Mersmann, *Crystallization Technology Handbook*; the page claims nothing from them.
 #
 # **The claim under test.** The paper measures "the first crystals appeared" on cooling and the temperature at which they dissolved on slow reheating, "determined for three different cooling rates b" (p. 379).
 # It offers the linearity of the plots as support ("These plots are always linear", p. 379) and concludes that "their slopes equal to the order of nucleation m" (p. 380).
-# The paper limits this claim itself: "a concrete physical meaning should not be ascribed to these nucleation parameters" (p. 379), repeated for $m$ in the printed discussion (p. 383), and it calls $k$ and $m$ "adjustable parameters" (p. 379). The premises are Eq. (11),
+# The paper adds a caution about the meaning of $m$, not about the slope: "a concrete physical meaning should not be ascribed to these nucleation parameters" (p. 379), repeated for $m$ in the printed discussion (p. 383), and it calls $k$ and $m$ "adjustable parameters" (p. 379). The premises are Eq. (11),
 # valid "within a limited period during which it is possible to neglect the growth of just formed crystals" (p. 379), and Eq. (15), which sets the supersaturation at the limit equal to the solubility
 # slope times the measured undercooling. **The question:** the paper gives a rate balance at the zone limit, without tracking the solution's depletion up to that event. If the nuclei are counted at the size $r_z$ of Eq. (9) and take their
 # mass out of solution, can (11) and (15) both hold at the event, and what does the three-rate slope then measure? This page is the page's own model of that question (CHOSEN, labelled below), not the paper's.
@@ -173,7 +173,7 @@ rows_ = [
     ("$\\varepsilon$", f"{C0['eps']:g}", "-", "hydrate factor of (14) (R1 only); an R1 test value, the identity holds for any"),
     ("$k$", f"{C0['k']:g}", "kg$^{-3}$ m$^{9}$ h$^{-1}$", "mass rate constant of (10) at $m = 4$ (R1 only); an R1 test value, the identity holds for any"),
     ("$\\kappa_0$", f"{C0['kappa0']:g}", "-", "solubility curvature $c''\\Delta t_N(b_{ref})/c'$ in the R1 test of 'dc_s/dt constant'; a mild curvature, so that the test asks whether a curvature of that size matters for the slope (the bound `r1_curv_shift`; a larger value is its break row)"),
-    ("$\\sigma$", f"{C0['sigma_rel']:g}", "-", "known standard deviation of the log error of one $\\Delta t_{max}$ (R4), approximately its relative standard deviation, for one measurement per rate; the paper gives no measurement error in numbers (Figures 2-5 plot repeated measurements at each rate), so this value is the page's choice; R4 prints the boundary for verdict (e)"),
+    ("$\\sigma$", f"{C0['sigma_rel']:g}", "-", "known standard deviation of the log error of one $\\Delta t_{max}$ (R4), approximately its relative standard deviation, for one measurement per rate; the paper gives no measurement error in numbers (Figures 2-5 plot several measurements per rate), so this value is the page's choice; R4 prints the boundary for verdict (e)"),
     ("$h_0$ (peak march)", f"{M.h0_peak(1.0):g} min(1, $\\gamma^{{{-3 / (Mo + 3 * Go + 3):g}}}$)", "-", "level-0 step of the peak march; production uses $h_0/2^k$ with $k = 4, 5$. At large $\\gamma$ the step shrinks with the growth-limit scale $\\gamma^{-3/(m+3g+3)}$ of R3, keeping the step count approximately constant in that regime; V2 checks second order on selected ladders"),
     ("seed, draws", f"{C0['seed']}, {C0['n_draw']:g}", "-", "Monte Carlo of R4; across the 12 seeds tested there, each result's spread is less than one third of the tolerance (asserted in R4, which prints the spreads)"),
 ]
@@ -587,7 +587,7 @@ for lab, m_ in zip(labels_, mapps_base):
     print(f"{lab:<24} {m_:8.4f} {max(R4['r4_ci_lo'] - m_, m_ - R4['r4_ci_hi']):30.4f}")
 say("$S_{xx}$ = <<sxx:.5f>>, $\\sigma_s$ = <<ss:.6f>>, the 95 % interval at $m$ = <<m:g>> is [<<lo:.4f>>, <<hi:.4f>>], and $m^*$ = <<ms:.4f>> (root by `find_roots`, closed form agrees to <<cg:.0e>>). "
     "At $m^*$ the interval leaves $m + 1$ out in half of the experiments; it does so in 95 % of them at $m$ = <<m95:.3f>>, and more often below that. "
-    "**The error is the page's choice.** The paper gives no measurement error in numbers; Figures 2 to 5 plot repeated measurements at each rate, whose scatter it does not quantify, and it speaks of \"the stochastic nature of nucleation\" (p. 382). "
+    "**The error is the page's choice.** The paper gives no measurement error in numbers; Figures 2 to 5 plot several measurements per rate, whose scatter it does not quantify (Figure 3 pools 30 to 70 °C), and it speaks of \"the stochastic nature of nucleation\" (p. 382). "
     "The <<sg:g>> % is chosen for one measurement per rate; $r$ independent repeats per rate divide it by $\\sqrt{r}$. At <<s5:g>> % and one measurement per rate $m^*$ is <<ms5:.3f>>. "
     "At the assumed $\\sigma$ = <<sg:g>> %, verdict (e) puts all 12 values outside the interval. Its boundary is $\\sigma$ = <<smx:.2f>> % (the root, by `find_roots`, of the smallest signed distance to the interval). "
     "The Monte Carlo reproduces $\\sigma_s$ to <<mg:.1e>> and the exclusion fraction to <<fg:.1e>> (tolerance 5e-3; the seed spread over 12 seeds is <<s1:.1e>> and <<s2:.1e>>, three times the larger is below it).",
@@ -823,7 +823,7 @@ say("**Nyvlt's derivation.** Nyvlt obtains Eq. (16) by combining Eqs. (12) to (1
     "**Count rule, growth off** ($m$ = <<m:g>>). The three-rate slope is $m + 1$ without depletion; with depletion it goes from <<c0:.3f>> to <<c1:.3f>> as the count threshold $n_{ref}$ rises from <<n0:g>> to <<n1:g>>. "
     "**Peak rule, growth on** ($m$ = <<m:g>>, $g$ = <<g:g>>). The slope is <<pk:.3f>> at the grid's smallest growth and falls to the limit $(m + 3g + 3)/4$ = <<lim:g>> "
     "as growth becomes dominant; with less growth it rises slowly toward $m$, inside the three-rate interval below $\\gamma_{ref}$ = <<ge:.1e>>. "
-    "**Three rates.** With one measurement per rate and a <<sg:g>> % error the 95 % interval leaves $m + 1$ out in half of the experiments at $m^*$ = <<ms:.3f>> and more often below it. "
+    "**Three rates.** With one measurement per rate and an error known to be <<sg:g>> % the 95 % interval leaves $m + 1$ out in half of the experiments at $m^*$ = <<ms:.3f>> and more often below it. "
     "All <<ne:d>> of 12 model values of $m_{app}$ on the page's grids lie outside the three-rate interval evaluated at the expected slope for $m$ = <<m:g>> and the chosen error; the nearest is <<l:.3f>> against the lower end <<lo:.3f>> (margin <<mg:.3f>>). "
     "This is a result for the page's model and its two chosen detection rules, at $m$ = <<m:g>> and $g$ = <<g:g>>; the paper records the first appearance of crystals without specifying a quantitative threshold, so the page leaves its correspondence to these rules open.",
     p4=PI4, m=Mo, g=Go, n0=cf.N_REF[0], n1=cf.N_REF[-1], c0=R2["r2_m_app_nref1e-6"], c1=R2["r2_m_app_nref1"], pk=R3["r3_m_app_gref1e-6"], lim=(Mo + 3 * Go + 3) / 4, sg=100 * C0["sigma_rel"],
@@ -833,7 +833,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:
 # %% [markdown]
 # **What the page does not claim.** That any salt's $m$ or $k$ is wrong (no data are used); anything about the linearity of Figures 2-5 (no data point of them is read); which detection rule is right (the paper records first appearance without a quantitative threshold); that the offset $m + 1$ is new
 # (later literature on it was not consulted and nothing is cited); anything from Mullin or Mersmann; results for other $m$ or $g$ beyond the analytic relations and the R2 bound (the grids use one $m$ and one $g$; V5 is a single point at other orders); that growth kinetics can be read from zone widths;
-# that the error of $\Delta t_{max}$ is the one chosen (the paper gives none in numbers; the scatter of the repeated measurements in Figures 2-5 is not evaluated here); that pymrm adds a capability here.
+# that the error of $\Delta t_{max}$ is the one chosen (the paper gives none in numbers; the scatter of the measurements in Figures 2-5 is not evaluated here); that pymrm adds a capability here.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -862,6 +862,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:
 # `N_REF` and `GAM_REF` of `closed_form.py`, not entries of `CONST`.
 #
 # **Another detection rule.** Add its name to `RULES` and a branch to `_event_value` in `model.py` that returns the event function (negative before the event, positive after it) and its time derivative; an unknown name raises a `ValueError`.
+# A level that stands for a fixed number or mass of crystals changes with the cooling rate in the scaled variables: pass $n_{ref}(b/b_{ref})^{-1/m}$, as for the count rule. The second route in `closed_form.py` knows `count` and `peak` only.
 #
 # **What this page hands to page J2.2** (the MSMPR crystalliser, planned): the kinetic forms $B = k_N P^m$ and $G = k_g P^g$, the groups $\gamma$ and $n$, and the rule that a zone-width $(k, m)$ is not a nucleation law until its
 # detection rule and the growth up to the detection are known (at $m = 4$ the peak rule alone gives the range of $m_{app}$ in the R3 table). **Related pages:** `J2.1` (the size-resolved population balance and the moment closure used here), `J2.2` (planned), `J2.6` (Smoluchowski's closed forms read against

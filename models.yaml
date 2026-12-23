@@ -8443,8 +8443,8 @@ models:
     description: >
       Nyvlt reads the nucleation order m off the slope of the log cooling rate against the log maximum undercooling
       at three cooling rates. In a batch cooling model that slope depends on what is detected (a number of nuclei or the
-      supersaturation peak) and on crystal growth; the page also computes from which order on three rates no longer tell m
-      from m + 1. The paper prints no table or numerical fits for individual substances, and the page uses no experimental data.
+      supersaturation peak) and on crystal growth; the page also computes how often three rates
+      tell m from m + 1 when the error of the undercooling is known. The paper prints no table or numerical fits for individual substances, and the page uses no experimental data.
     section: J
     status: published
     page: pages/J2.3-nyvlt-metastable-zone-width/

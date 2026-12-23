@@ -206,6 +206,8 @@ def refined_event(f, grad, n_y, rule, level=None, rtol=1e-12, method="Radau", sm
     ``count``: ``y0 = level``; ``peak``: ``f_0(Y) = 0``. The pilot event from ``solve_ivp`` locates the bracket;
     the event itself is the end of an integration with the event function (``y0`` or ``f_0``) as time.
     """
+    if rule not in ("count", "peak"):
+        raise ValueError(f"unknown detection rule {rule!r}; known: count, peak")
     Y0 = np.zeros(n_y)
     if rule == "count":
         ev = lambda s, Y: Y[1] - level
