@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Tanks in series: what two moments of an RTD do and do not buy you"
-# description: "Levenspiel's Ch. 14 fitted to its own worked examples, then pushed past them. A five-stage chain with exactly the same mean and variance as E14.4's four tanks leaves 23.2 % of the outlet concentration undetermined at the far end of the sweep, five printed defects are proved from the book's own arithmetic - including the inverted N-to-dispersion rule on Fig. 14.7 - and the model turns out to be the first-order upwind scheme with Pe = 2N."
+# description: "A mean and a variance do not fix the outlet concentration of a first-order reactor at high conversion, and the tanks-in-series fit can be wrong on either side. With the two moments of Levenspiel's example E14.4 (60 s and 900 s²) and k tbar = 10, five unequal tanks let through 23.2 % less than the four fitted tanks, and a vessel with a 4 % bypass 6.5 times as much. The page also corrects the printed rule between N and the dispersion number in Fig. 14.7."
 # categories: [sec:A, struct:S1, struct:S3, struct:S5, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-07
 # ---
@@ -27,28 +27,23 @@
 # **Catalog ID:** `A2.4` · **Structures:** `S1` (pointwise / staged algebra),
 # `S3` (1-D steady BVP), `S5` (convection-dominated) · **Tier:** T0
 #
-# The tanks-in-series model has one adjustable number. You measure a
-# residence-time distribution, you take its mean and its variance, you divide, and
-# you get $N$. Levenspiel's Chapter 14 does exactly that three times, in worked
-# examples E14.1, E14.2 and E14.4, and it is the reason the model is in every
-# course: it is the cheapest possible description of a vessel that is neither plug
-# flow nor a stirred tank.
+# Levenspiel's worked example E14.4 represents a vessel with a mean residence time
+# of 60 s and a variance of 900 s² by four equal stirred tanks. **A mean and a
+# variance do not fix the outlet concentration of a first-order reactor at high
+# conversion, and the tanks-in-series fit can be wrong on either side.** Five tanks
+# of 9, 9, 9, 9 and 24 s have the same mean and variance, and at $k\bar t = 10$ they
+# let through 23.2 % less than the four tanks. A vessel in which 4 % of the feed
+# bypasses five equal tanks of 12.5 s has them too, and it lets through 6.5 times as
+# much. All three vessels convert more than 95 % there, so the difference matters
+# for what is left in the outlet and much less for the conversion.
 #
-# Fitting $N$ to an RTD and then reporting that the RTD is reproduced would be a
-# goodness of fit and nothing more. This page does not do that. It fits $N$ where
-# the book fits it — from **two moments** — and then asks what the fit is worth on
-# quantities that were held out of it: the *shape* of the exit curve, the
-# *conversion*, and the *additivity* property the model must satisfy exactly.
-#
-# The answer is sharper than expected, and it is a limit rather than an agreement.
-# Levenspiel's E14.4 reads $\bar{t} = 60$ s and $\sigma^2 = 900$ s² off a pair of
-# tracer curves and concludes "4 tanks". A chain of **five unequal** tanks of
-# 9, 9, 9, 9 and 24 s has exactly the same mean and exactly the same variance — the
-# two numbers the method uses — and leaves the **outlet concentration** open by
-# 23.2 % at the far end of the range swept. That chain is only an example, not the
-# extreme: over *every* chain matching the same two moments the outlet
-# concentration is open by a factor that is computed in closed form below. Two
-# moments do not determine a conversion, and this page measures by how much.
+# The tanks-in-series model has one adjustable number, $N$. Levenspiel's Chapter 14
+# finds it from two moments in worked example E14.4 and from a peak width in E14.3.
+# Fitting $N$ to a residence-time distribution (RTD) and then reporting that the RTD
+# is reproduced would be a goodness of fit and nothing more. This page fits $N$
+# where E14.4 fits it and then asks what the fit is worth on quantities that were
+# held out of it: the *shape* of the exit curve, the *conversion*, and the
+# *additivity* property the model must satisfy exactly.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -104,7 +99,7 @@ claims = Claims(PAGE.split("-")[0])
 # [`A2.8`](../A2.8-zwietering-segregation/) asks what an RTD still leaves
 # undetermined once you have it, and answers with Zwietering's micromixing bounds.
 #
-# This page is the *other* one-parameter flow model — the one Levenspiel opens
+# This page is the *other* one-parameter flow model: the one Levenspiel opens
 # Chapter 14 by putting side by side with the dispersion model:
 #
 # > "This model can be used whenever the dispersion model is used; and for not too
@@ -115,22 +110,26 @@ claims = Claims(PAGE.split("-")[0])
 # $N$ equal, perfectly mixed tanks. It has three properties that make it worth a
 # page of its own:
 #
-# 1. **It is closed-form in $N$** — RTD, $F$ curve, first-order conversion,
+# 1. **It is closed-form in $N$**: RTD, $F$ curve, first-order conversion,
 #    second-order conversion and the macrofluid conversion are all printed in
 #    Chapter 14 as explicit formulae.
-# 2. **It is additive.** $M$ tanks followed by $N$ more tanks *is* $M+N$ tanks —
-#    Levenspiel's Eq. 4 — which is what lets E14.4 subtract a sloppy input signal
+# 2. **It is additive.** $M$ tanks followed by $N$ more tanks *is* $M+N$ tanks,
+#    Levenspiel's Eq. 4, which is what lets E14.4 subtract a sloppy input signal
 #    from a sloppy output signal instead of deconvolving them.
 # 3. **It is a discretisation.** $N$ equal stirred tanks in series are algebraically
 #    identical to the first-order upwind finite-volume scheme for plug flow on $N$
-#    cells. That identity is not in the chapter, it is derived below, and it is what
-#    makes the chapter's opening claim quantitative: the model's numerical diffusion
+#    cells. That identity is derived below, and it is what makes the chapter's opening claim quantitative: the model's numerical diffusion
 #    is $u L/(2N)$, so the equivalent Péclet number is $\mathrm{Pe} = 2N$. The
-#    chapter *does* print a conversion rule of its own — inside the axes box of
-#    Fig. 14.7, book p. 327 — and it is inverted. The derivation below de-inverts
+#    relation itself is known: equal variances of the two models give
+#    $N \cong \mathrm{Pe}/2 + 1/2$ for $\mathrm{Pe} > 2$ (Froment, De Wilde and
+#    Bischoff, *Chemical Reactor Analysis and Design*, 3rd ed., 2011, p. 705,
+#    eq. 12.7.2-7b, who call it similar to a relationship of Kramers and Alberda,
+#    1953), and $\mathrm{Pe} = 2N$ is its limit for many tanks. The chapter *does* print a conversion rule of its own, inside the axes box of
+#    Fig. 14.7, book p. 327, and it is inverted. The derivation below de-inverts
 #    it, and the book's own Chapter 13 settles which way round it goes.
 #
-# **What was read, and from where.** Everything on this page comes from
+# **What was read, and from where.** Except for that relation, everything on this
+# page comes from
 # Levenspiel, *Chemical Reaction Engineering*, 3rd edition (John Wiley & Sons,
 # 1999), ISBN 0-471-25424-X, **Chapter 14 "The Tanks-In-Series Model", sections
 # 14.1 (Pulse Response Experiments and the RTD) and 14.2 (Chemical Conversion)**,
@@ -151,7 +150,7 @@ claims = Claims(PAGE.split("-")[0])
 #   \theta = \frac{t}{\bar{t}}\ \text{(all $N$ tanks)},\qquad
 #   \theta_i = N\theta .$$
 #
-# ### The RTD — his Eq. 3
+# ### The RTD: his Eq. 3
 #
 # Four equivalent forms, all boxed together as **Eq. 3** on book p. 323, with the
 # means and variances alongside:
@@ -171,7 +170,7 @@ claims = Claims(PAGE.split("-")[0])
 # The chapter's own text says these "were first derived by MacMullin and Weber
 # (1935)".
 #
-# ### The properties of the curve — his Fig. 14.3
+# ### The properties of the curve: his Fig. 14.3
 #
 # Figure 14.3 is a sketch, but it is annotated with five *algebraic* statements and
 # two numbers, and all seven are testable:
@@ -188,7 +187,7 @@ claims = Claims(PAGE.split("-")[0])
 #
 # $\Delta\theta$ is the separation of the two inflection points.
 #
-# ### Independence — his Eq. 4
+# ### Independence: his Eq. 4
 #
 # > "If $M$ tanks are connected to $N$ more tanks (all of the same size) then the
 # > individual means and variances (in ordinary time units) are additive"
@@ -199,7 +198,7 @@ claims = Claims(PAGE.split("-")[0])
 # with a footnote defining independence as "the fluid loses its memory as it passes
 # from vessel to vessel", and warning that laminar flow often does not satisfy it.
 #
-# ### The one-shot tracer relation — his Eq. 5
+# ### The one-shot tracer relation: his Eq. 5
 #
 # Under the heading *One-shot Tracer Input*, on book p. 324, Eq. 4 is turned into
 # the relation E14.4 actually uses:
@@ -213,14 +212,15 @@ claims = Claims(PAGE.split("-")[0])
 # recirculation** loop, are printed but are not exercised anywhere here; nor is
 # Fig. 14.8's graphical construction for arbitrary kinetics (p. 328).
 #
-# ### The $F$ curve — his Eq. 8
+# ### The $F$ curve: his Eq. 8
 #
 # $$\mathbf{F} = 1 - e^{-N\theta}\left[1 + N\theta + \frac{(N\theta)^2}{2!} + \cdots
 #   + \frac{(N\theta)^{N-1}}{(N-1)!}\right] \tag{8}$$
 #
+# (the book prints a further "$+\cdots$" after the last term, inside the bracket)
 # with a brace under the terms reading "For one tank use the first term / For
 # $N = 2$ ...". Figure 14.7, which plots it, is captioned "from MacMullin and Weber
-# (1935)" — and inside its axes box it carries the chapter's **only** rule for
+# (1935)", and inside its axes box it carries the chapter's **only** rule for
 # turning $N$ into a dispersion number:
 #
 # > "When $N > 50$ the curve becomes symmetrical in which case use fig. 13-11
@@ -230,7 +230,7 @@ claims = Claims(PAGE.split("-")[0])
 # it, section 9 shows what the printed form costs, and it is reported as the most
 # consequential of the printed defects rather than repaired.
 #
-# ### Conversion — section 14.2
+# ### Conversion: section 14.2
 #
 # First order, one tank and then $N$ tanks (**Eq. 9**):
 #
@@ -245,8 +245,8 @@ claims = Claims(PAGE.split("-")[0])
 # \qquad
 # \text{for same volume } V:\ \frac{C_{A,N\text{tanks}}}{C_{Ap}} = 1 + \frac{(k\bar t)^2}{2N}.$$
 #
-# **The first of those two is printed inconsistently** — the middle and right-hand
-# expressions differ by a factor of two — and the page proves which one is wrong
+# **The first of those two is printed inconsistently**: the middle and right-hand
+# expressions differ by a factor of two, and the page proves which one is wrong
 # from the book's own Eq. 9 rather than from anywhere else.
 #
 # Second order for a microfluid, $A\to R$ or $A+B\to R$ with $C_{A0}=C_{B0}$,
@@ -283,33 +283,37 @@ claims = Claims(PAGE.split("-")[0])
 # - **All tanks are equal in size.** Levenspiel says so explicitly in Eq. 4's
 #   sentence. The page's headline result is what goes wrong when this is assumed
 #   rather than checked.
-# - **Stages are independent** — no memory carried from tank to tank. Levenspiel's
+# - **Stages are independent**: no memory carried from tank to tank. Levenspiel's
 #   own footnote flags laminar flow as a case where this fails. Nothing on this
 #   page tests it; it is an assumption inherited whole.
 # - **Constant density and constant volumetric flow**, so $\bar t = V/v$ and
 #   $\bar t_i = \bar t/N$.
 #
 # **Fit or test.** Every number this page compares against is a **held-out** one.
-# $N = 4$ in E14.4 is fitted — to two moments, by the book — and then the RTD
+# $N = 4$ in E14.4 is fitted, to two moments, by the book, and then the RTD
 # shape, the $F$ curve, the first- and second-order conversions and the macrofluid
 # conversion are all *consequences* of that fit that were not used to make it.
 # E14.1 and E14.2 fit nothing at all: they are pure arithmetic on printed inputs.
-# The Fig. 14.3 properties are fitted to nothing anywhere. There is **no experiment
-# in Chapter 14 at all**, so nothing here is experimental validation, and the page
-# says so wherever it matters.
+# The Fig. 14.3 properties are fitted to nothing anywhere. The worked examples
+# contain **no measurement with a source**, so nothing here is experimental
+# validation, and the page says so wherever it matters.
 
 # %% [markdown]
 # ## The data
 #
-# Chapter 14 contains **no measurement**. Its numbers are (a) the inputs and
-# intermediates of three worked examples, (b) the algebraic annotations of
+# The worked examples of Chapter 14 contain **no measurement with a source**. The
+# problems print tracer tables, also without a source (14.1, 14.8, 14.10 and 14.11),
+# and Problems 14.10 and 14.11 (pp. 337-338) ask for the conversion both from the
+# fitted tanks and directly from the tracer table; this page does not use them. The
+# numbers used here are (a) the inputs and
+# intermediates of three of the four worked examples, (b) the algebraic annotations of
 # Fig. 14.3, (c) two approximate ratios on that same figure, and (d) the threshold
 # and the coefficient of Fig. 14.7's dispersion-conversion annotation. Two further
-# rows come from **Chapter 13, book p. 303** — Fig. 13.12's printed
+# rows come from **Chapter 13, book p. 303**: Fig. 13.12's printed
 # $\sigma^2_\theta = 2(\mathbf{D}/uL)$ and the printed validity limit
-# $\mathbf{D}/uL < 0.01$ of Fig. 13.11 — because Fig. 14.7's annotation names that
+# $\mathbf{D}/uL < 0.01$ of Fig. 13.11, because Fig. 14.7's annotation names that
 # figure and those are the two numbers that settle whether its ratio is the right
-# way up. All of them are in the CSV below, transcribed from 600 dpi renders — the
+# way up. All of them are in the CSV below, transcribed from 600 dpi renders: the
 # scan's *native* resolution, checked with `pdfimages -list`, so anything higher
 # would be interpolation.
 #
@@ -327,11 +331,10 @@ claims = Claims(PAGE.split("-")[0])
 # **No other gallery page's dataset is loaded here**, so no cross-page
 # reconciliation applies. The one sibling page whose findings bear on this one is
 # [`A2.8`](../A2.8-zwietering-segregation/), which uses Erlang RTDs of $N$ equal
-# tanks and states in its own caveats that "`A2.4` is not built, so the RTDs used
-# here have no page of their own to cross-check against". It publishes no RTD
-# dataset, so there is nothing to borrow; what it establishes about these RTDs —
+# tanks. It publishes no RTD
+# dataset, so there is nothing to borrow; what it establishes about these RTDs,
 # that each integrates to one and has mean one, and that for a reaction order other
-# than one the RTD alone does not fix the conversion — is re-established
+# than one the RTD alone does not fix the conversion, is re-established
 # independently below and is consistent.
 
 # %%
@@ -376,7 +379,7 @@ display(Markdown(
 #  = \frac{C_i - C_{i-1}}{\bar t_i}.$$
 #
 # The two are the same equation. `construct_convflux_upwind` plus `construct_div`
-# with `nu=0` **is** the tanks-in-series model — not an approximation to it — and
+# with `nu=0` **is** the tanks-in-series model, not an approximation to it, and
 # $N$ is a *physical parameter*, not a mesh resolution. That has a consequence the
 # rest of this page keeps running into: **there is no grid-refinement axis here.**
 # Refining the grid changes the model. The axes that do carry numerical error are
@@ -429,7 +432,7 @@ assert OUTFLOW_VS_SINK <= 1e-14
 #
 # Every closed form below is transcribed from a 600 dpi crop of the boxed equation
 # it is named after. They are kept as free functions so that the pymrm solve and
-# the algebra never share a line of code — that separation is what makes the
+# the algebra never share a line of code: that separation is what makes the
 # comparisons in *Validation* mean anything.
 #
 # $\mathbf{E}$ is evaluated through `gammaln`, not by forming $N^N$ and $(N-1)!$,
@@ -520,19 +523,19 @@ print("sanity: eq9(4, 2) =", eq9(4, 2.0),
 # %% [markdown]
 # ## Results
 #
-# ### 1. The three worked examples, reproduced from their printed inputs
+# ### 1. Three of the four worked examples, reproduced from their printed inputs
 #
 # E14.1 (*Modifications to a winery*) and E14.2 (*A fable on river pollution*) fit
-# nothing: they apply $\sigma^2 \propto N \propto L$ — Levenspiel's own sentence,
+# nothing: they apply $\sigma^2 \propto N \propto L$, Levenspiel's own sentence,
 # "for small deviations from plug flow, from Eq. 3 $\sigma^2 \propto N$ or
-# $\sigma^2 \propto L$" — to printed inputs and produce printed answers. They are
-# reproduced here because they are the only place in the chapter where the
+# $\sigma^2 \propto L$", to printed inputs and produce printed answers. They are
+# reproduced here because they are the worked examples in which the
 # model's *scaling with length* is exercised, and because getting the square wrong
 # is the single most likely way to misuse it.
 #
 # E14.2's answer is obtained by **root-finding** the printed ratio
 # $14/10.5 = \sqrt{L/(L-119)}$ rather than by evaluating a rearrangement, and
-# checked against the closed form $L = 119/(1-(10.5/14)^2)$ — two routes that share
+# checked against the closed form $L = 119/(1-(10.5/14)^2)$: two routes that share
 # no algebra.
 
 # %%
@@ -558,7 +561,7 @@ E142_TWO_ROUTES = abs(E142_L - E142_L_CLOSED)
 E142_WRONG_POWER = X / (1.0 - SP / SC)              # spread ~ distance, not spread^2
 
 display(Markdown(f"""
-**E14.1** — pipeline {L1:g} m &rarr; {L2:g} m, spread {S1:g} bottles.
+**E14.1**: pipeline {L1:g} m &rarr; {L2:g} m, spread {S1:g} bottles.
 $\\sigma_2^2 = ({L2:g}/{L1:g})({S1SQ:g}) = {E141_S2SQ:.6g}$ against the printed
 {E141_S2SQ_P:g} (dev {E141_S2SQ_DEV:.1e}), so
 $\\sigma_2 = {E141_S2:.6g}$ against the printed {E141_S2_P:g}
@@ -566,7 +569,7 @@ $\\sigma_2 = {E141_S2:.6g}$ against the printed {E141_S2_P:g}
 Scaling $\\sigma$ instead of $\\sigma^2$ would give {E141_WRONG_POWER:.4g} bottles,
 {abs(E141_WRONG_POWER - E141_S2) / E141_S2 * 100:.0f} % high.
 
-**E14.2** — root-finding the printed ratio {SC:g}/{SP:g} = $\\sqrt{{L/(L-{X:g})}}$
+**E14.2**: root-finding the printed ratio {SC:g}/{SP:g} = $\\sqrt{{L/(L-{X:g})}}$
 gives $L = {E142_L:.6f}$ miles against the printed {E142_L_P:g}
 (dev {E142_L_DEV:.1e}); the closed form $L = {X:g}/(1-({SP:g}/{SC:g})^2)$ gives
 {E142_L_CLOSED:.6f}, the two routes agreeing to {E142_TWO_ROUTES:.1e}. Using the
@@ -577,8 +580,7 @@ spread rather than its square would put the source at {E142_WRONG_POWER:.0f} mil
 # %% [markdown]
 # ### 2. E14.4: the fit, and everything it was not fitted to
 #
-# E14.4 is the one place in the chapter where $N$ is obtained from data rather than
-# assumed, and it is the reason Eq. 4 exists. A sloppy tracer input with
+# E14.4 is the worked example in which $N$ is obtained from two moments. A sloppy tracer input with
 # $\bar t = 220$ s, $\sigma^2 = 100$ s² produces an output with $\bar t = 280$ s,
 # $\sigma^2 = 1000$ s². Rather than deconvolve, Levenspiel *subtracts moments*:
 #
@@ -661,10 +663,10 @@ see *Printed defects*.
 # %% [markdown]
 # ### 3. Fig. 14.3's seven annotations
 #
-# Figure 14.3 is drawn, not computed, but everything written on it is exact
-# algebra. Each statement below is obtained by **root-finding on Eq. 3** —
+# Figure 14.3 is drawn, not computed, but the five algebraic statements written on
+# it are exact. Each statement below is obtained by **root-finding on Eq. 3**,
 # $dE_\theta/d\theta = 0$ for the maximum, $d^2E_\theta/d\theta^2 = 0$ for the two
-# inflection points — never by scanning a grid, and then compared with the printed
+# inflection points, never by scanning a grid, and then compared with the printed
 # expression.
 #
 # The Stirling annotation is the sharpest of them. "error $< 2\%$ for $N > 5$" is a
@@ -770,16 +772,19 @@ therefore correct, and correct at the tightest integer &mdash; one lower and it
 would be false. (It is Stirling's series: the approximation is high by
 $1/(12(N-1))$, which is 2 % at $N-1 = 4.17$.)
 
-**The one annotation this page cannot settle.** Fig. 14.3 draws a single level
-$E_{{\\theta,\\text{{inf}}}}$ and labels it $\\cong {EINF_P4:g}\\,E_{{\\theta,\\max}}$ for
-$N=4$ and $\\cong {EINF_P10:g}\\,E_{{\\theta,\\max}}$ for $N\\ge 10$. The two inflection
-points do **not** sit at the same height: at $N=4$ they are at
-{EINF_LO_N4:.4f} and {EINF_HI_N4:.4f} of the maximum, and at $N=10$ at
+**The one annotation this page cannot settle.** Fig. 14.3 draws both
+inflection points, the left one lower than the right one, but prints one ratio for
+them, with the arrow at the right-hand point:
+$E_{{\\theta,\\text{{inf}}}} \\cong {EINF_P4:g}\\,E_{{\\theta,\\max}}$ for
+$N=4$ and $\\cong {EINF_P10:g}\\,E_{{\\theta,\\max}}$ for $N\\ge 10$. At $N=4$ the
+two heights are
+{EINF_LO_N4:.4f} and {EINF_HI_N4:.4f} of the maximum, so the printed ratio is
+neither, and at $N=10$ they are
 {EINF_LO_N10:.4f} and {EINF_HI_N10:.4f}. The printed value lies between them in both
 cases (their geometric mean is {np.sqrt(EINF_LO_N4 * EINF_HI_N4):.4f} at $N=4$,
 {np.sqrt(EINF_LO_N10 * EINF_HI_N10):.4f} at $N=10$), and the $N\\ge 10$ figure is the
-Gaussian limit $e^{{-1/2}} = {EINF_ASYMPTOTE:.4f}$. Which convention the figure
-intends is not recoverable from the page, so **both heights are reported and
+Gaussian limit $e^{{-1/2}} = {EINF_ASYMPTOTE:.4f}$. The figure does not say how the
+single ratio is defined, so **both heights are reported and
 neither is scored as an agreement.**
 """))
 
@@ -788,10 +793,10 @@ neither is scored as an agreement.**
 #
 # The exit curve is computed by
 #
-# 1. **pymrm** — a pulse into tank 1 of the $N$-cell cascade, marched with
+# 1. **pymrm**: a pulse into tank 1 of the $N$-cell cascade, marched with
 #    Crank–Nicolson;
-# 2. **Eq. 3** — the closed form, in the second of its four printed shapes;
-# 3. **explicit convolution** — $E_M \star E_N$ evaluated by Simpson quadrature,
+# 2. **Eq. 3**: the closed form, in the second of its four printed shapes;
+# 3. **explicit convolution**: $E_M \star E_N$ evaluated by Simpson quadrature,
 #    which is the *definition* of two vessels in series and shares no assembly with
 #    either of the others.
 #
@@ -901,8 +906,8 @@ to the RTD is the Crank-Nicolson march against Eq. 3 above ({RTD_MAX_DEV:.2e}).
 # distribution, and the check below closes to round-off because it must. Reporting
 # that as evidence would be exactly the "check that cannot fail".
 #
-# What the check *can* do is show what Eq. 4's parenthesis — "(all of the same
-# size)" — is worth. The means and variances of two **unequal** blocks still add:
+# What the check *can* do is show what Eq. 4's parenthesis, "(all of the same
+# size)", is worth. The means and variances of two **unequal** blocks still add:
 # that is true of any two independent stages and has nothing to do with tanks in
 # series. The *shape* does not follow. Below, two blocks with different tank sizes
 # are convolved, and the result is compared with the tanks-in-series curve carrying
@@ -990,14 +995,14 @@ Brent's method rather than read off the plotting grid, which would have given
 # and nothing else. Three routes to the first-order exit concentration, sharing no
 # code:
 #
-# - **pymrm** — one sparse factorisation of the cascade with a linear sink;
-# - **Eq. 9** — $\left(1+k\bar t/N\right)^{-N}$;
-# - **Eq. 11** — the macrofluid integral $\int_0^\infty e^{-kt}E(t)\,dt$ by Simpson
+# - **pymrm**: one sparse factorisation of the cascade with a linear sink;
+# - **Eq. 9**: $\left(1+k\bar t/N\right)^{-N}$;
+# - **Eq. 11**: the macrofluid integral $\int_0^\infty e^{-kt}E(t)\,dt$ by Simpson
 #   quadrature, which is the Laplace transform of Eq. 3 computed numerically.
 #
 # For a first-order reaction the last two *must* agree, because Levenspiel writes
-# "These equations apply to both micro- and macrofluids" — micromixing cannot
-# matter when the rate is linear — so route 3 is a real test of Eq. 11's
+# "These equations apply to both micro- and macrofluids": micromixing cannot
+# matter when the rate is linear, so route 3 is a real test of Eq. 11's
 # transcription, of the assumed $\bar t^{\,N}$ denominator, and of the quadrature,
 # against an algebraic answer none of them can see.
 #
@@ -1067,8 +1072,10 @@ order **{EQ11_QUAD_ORDER:.2f}**.
 {NEWTON_MAX_IT} iterations) against Eq. 10's nest of $N$ radicals to
 **{PYMRM_EQ10_DEV:.1e}**. Micro- and macrofluid are *not* the same here: the gap
 reaches **{MACRO_MICRO_MAX * 100:.2f} %** at $N = {int(MACRO_MICRO_ROW.N)}$,
-$kC_0\\bar t = {MACRO_MICRO_ROW.kC0tbar:g}$, and it is the macrofluid that converts
-further. This is the same statement [`A2.8`](../A2.8-zwietering-segregation/)
+$kC_0\\bar t = {MACRO_MICRO_ROW.kC0tbar:g}$, in outlet concentration relative to the
+microfluid, and it is the macrofluid that converts further (conversion
+{(1 - MACRO_MICRO_ROW.eq11_macro) * 100:.1f} against
+{(1 - MACRO_MICRO_ROW.eq10) * 100:.1f} %). This is the same statement [`A2.8`](../A2.8-zwietering-segregation/)
 makes with bounds; here it is the two specific states Levenspiel prints.
 
 **The printed asymptote.** $C_{{A,N}}/C_{{Ap}} = 1 + (k\\bar t)^2/(2N)$ for the same
@@ -1081,7 +1088,7 @@ final conversion is *not*; see the next section.
 # %% [markdown]
 # ### 7. Printed defects
 #
-# Six items are wrong or ambiguous as printed — five defects and one typesetting
+# Six items are wrong or ambiguous as printed: five defects and one typesetting
 # ambiguity. Each is established from the book's own numbers, and none is repaired
 # in the transcription: the CSV carries the glyphs as they appear and this section
 # says what they should be.
@@ -1149,7 +1156,7 @@ DEFECT_VAR_UNIT_VALUE_DEV = abs(DV - DV_P)     # the VALUE is right; the unit is
 
 display(DEFECT_SLOPE_TABLE.round(10))
 display(Markdown(f"""
-**(a) Fig. 14.7, book p. 327 — the dispersion-conversion rule is inverted.**
+**(a) Fig. 14.7, book p. 327: the dispersion-conversion rule is inverted.**
 Inside the axes box: *"When $N > {N_SYM:g}$ the curve becomes symmetrical in which
 case use fig. 13-11 with $N = {HALF:g}(\\mathbf{{D}}/uL)$"*. The ratio is upside
 down, and the book supplies the proof twice over.
@@ -1167,9 +1174,9 @@ heading of the section that owns Fig. 13.11: the two agree to
 **{DEFECT_FIG147_THRESHOLD_DEV:.0e}**. As printed, the same threshold would send
 the reader to $\\mathbf{{D}}/uL > {DEFECT_FIG147_THRESHOLD_DUL_PRINTED:g}$, off a
 figure drawn between 0.00005 and 0.0128 and at the opposite end of the flow
-regime. Section 9 measures what that costs in conversion.
+regime. Section 9 measures what that costs in outlet concentration.
 
-**(b) Section 14.2, book p. 328 — a factor of two.** The line reads
+**(b) Section 14.2, book p. 328: a factor of two.** The line reads
 $V_{{N\\,\\text{{tanks}}}}/V_p = 1 + k\\bar t_i = 1 + k\\bar t/(2N)$. With the book's own
 $\\bar t = N\\bar t_i$ those two right-hand sides differ by exactly two. Expanding the
 book's own Eq. 9 against plug flow gives $V_N/V_p = x/\\ln(1+x)$ with
@@ -1187,7 +1194,7 @@ missing a factor of $\\tfrac12$**; the right-hand form, and the companion
 equal-volume formula $1+(k\\bar t)^2/(2N)$, are correct as printed. Reported, not
 repaired.
 
-**(c) Eq. 11, book p. 329 — a subscript where a superscript belongs.** The
+**(c) Eq. 11, book p. 329: a subscript where a superscript belongs.** The
 prefactor denominator is set as $(N-1)!\\,\\bar t_N$ with $N$ lowered. With
 $\\bar t^{{\\,N}}$ the kernel integrates to {NORM_SUPER:.10f}; with the printed
 $\\bar t_N = \\bar t$ it integrates to {DEFECT_EQ11_NORM_SUB:.4g} at $N = {_N11}$,
@@ -1196,7 +1203,7 @@ prints the raised form two pages later in E14.4
 ($\\mathbf{{E}} = t^{{N-1}}/\\bar t^{{\\,N}}\\cdot N^N/(N-1)!\\cdot e^{{-tN/\\bar t}}$), which
 settles the reading. A typesetting slip, not a modelling one.
 
-**(d) Fig. E14.4b, book p. 334 — a transposed digit.** The top axis tick is
+**(d) Fig. E14.4b, book p. 334: a transposed digit.** The top axis tick is
 labelled {TICK_P:g} s⁻¹, on an axis whose other ticks are 0, 0.005 and 0.010 at
 equal spacing. The book's own printed $E(t) = {PRE_P:.4e}\\,t^3e^{{-{EXP_P:g}t}}$
 peaks at $t = {E144_TMAX_PRINTED:.6g}$ s with $E = {E144_EMAX_PRINTED:.7g}$ s⁻¹, so
@@ -1205,13 +1212,13 @@ the tick is {DEFECT_TICK_RATIO:.2f}$\\times$ the whole curve. It should read 0.0
 {E144_EMAX:.7g} s⁻¹ and the ratio {TICK_P / E144_EMAX:.2f}. The tick belongs to the
 printed curve, so the printed coefficients are the ones used here.)
 
-**(e) E14.2, book p. 331 — "$L = 272$ moles".** The quantity is a distance along
+**(e) E14.2, book p. 331: "$L = 272$ moles".** The quantity is a distance along
 the Ohio River. The Comment two lines below reads "any location where
 $L \\le 272$ **miles** is suspect", and every input to the calculation is in miles.
 The *value* {E142_L_P:g} is exactly right, as the reproduction above shows; only
 the unit is a slip.
 
-**(f) E14.4, book p. 333 — "$\\Delta(\\sigma^2) = 1000 - 100 = 900$ s".** The same
+**(f) E14.4, book p. 333: "$\\Delta(\\sigma^2) = 1000 - 100 = 900$ s".** The same
 class of slip as (e), in the same chapter: a variance carrying the unit of a
 time. The inputs two lines above are read off Fig. E14.4a as {V_IN:g} s² and
 {V_OUT:g} s², and the very next line divides $(\\Delta\\bar t)^2$ by this quantity to
@@ -1222,7 +1229,7 @@ carries the glyphs.
 """))
 
 # %% [markdown]
-# ### 8. What two moments cannot buy: the headline
+# ### 8. What two moments do not fix: the headline
 #
 # E14.4 uses exactly two numbers, $\Delta\bar t$ and $\Delta(\sigma^2)$, and
 # returns "4 tanks". The method assumes the vessel is $N$ **equal** tanks; with two
@@ -1235,12 +1242,10 @@ carries the glyphs.
 # $$\sum t_i = 60\ \text{s} = \Delta\bar t,\qquad
 #   \sum t_i^2 = 4(81) + 576 = 900\ \text{s}^2 = \Delta(\sigma^2),$$
 #
-# **exactly** the two numbers E14.4 measured — the same mean, the same variance, to
+# **exactly** the two numbers E14.4 is given: the same mean, the same variance, to
 # the last digit. It is therefore indistinguishable from Levenspiel's four equal
 # tanks by his own method, and every gallery page that reuses a fitted $N$ inherits
-# the ambiguity. It is also *admissible*: E14.3's own Figs. E14.3b–d (book p. 333)
-# work with $V_1 = \tfrac13$, $V_2 = \tfrac23$ and with $N_1 = 12$, $N_2 = 24$, so
-# unequal blocks are not excluded by the chapter. And it is the natural choice —
+# the ambiguity. Nothing in the two moments excludes it. And it is a natural choice:
 # 9, 9, 9, 9, 24 is the second root of $a^2 - 24a + 135 = 0$, i.e. the *only*
 # non-equal member of the four-equal-plus-one family.
 #
@@ -1249,11 +1254,11 @@ carries the glyphs.
 #
 # - it is a gap in **outlet concentration**, which is not the same as a gap in
 #   conversion, and both are printed below;
-# - it is the value at the **right-hand edge** of the range swept, and it is
-#   monotone in $k\bar t$, so the sweep is extended past that edge rather than
-#   stopped at it;
+# - it is the value at $k\bar t = 10$, and it is monotone in $k\bar t$, so it is
+#   not a maximum: the sweep goes on to $k\bar t = 50$;
 # - it is **one chain**, so it is a *lower* bound on what two moments leave open.
-#   The upper bound over the whole family is computed in closed form afterwards.
+#   The limit over all chains of ideal stirred tanks is computed in closed form
+#   afterwards (8b), and a vessel that is not such a chain follows in 8c.
 #
 # Both chains are built with the same `Cascade` class, differing only in `faces`.
 
@@ -1284,15 +1289,19 @@ for kt in [0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]:
                      conv_gap=abs((1.0 - b1) - (1.0 - a1)) / (1.0 - a1),
                      eq_second=a2, un_second=b2, second_gap=abs(b2 - a2) / a2))
 AMB = pd.DataFrame(rows)
-AMBIG_KT_HEADLINE = 10.0                      # the right-hand edge of the ORIGINAL sweep
+AMBIG_KT_HEADLINE = 10.0                      # the k tbar at which the page quotes the gap
 _hl = AMB.loc[AMB.ktbar == AMBIG_KT_HEADLINE].iloc[0]
 AMBIG_FIRST_MAX = float(_hl.conc_gap)         # the 5-stage chain AT k tbar = 10
-AMBIG_FIRST_MAX_SWEPT = float(AMB.conc_gap.max())      # ... and at the new edge, 50
+AMBIG_FIRST_MAX_SWEPT = float(AMB.conc_gap.max())      # ... and at the last value, 50
 AMBIG_CONV_MAX = float(AMB.conv_gap.max())    # the same thing in CONVERSION
 AMBIG_CONV_KT = float(AMB.loc[AMB.conv_gap.idxmax(), "ktbar"])
 AMBIG_CONV_HL = float(_hl.conv_gap)
 AMBIG_SECOND_MAX = float(AMB.loc[AMB.ktbar == AMBIG_KT_HEADLINE, "second_gap"].iloc[0])
 AMBIG_FIRST_KT2 = float(AMB.loc[AMB.ktbar == 2.0, "conc_gap"].iloc[0])
+# at second order the order of the tanks matters: the same five tanks, 24 s first
+AMBIG_SECOND_BIG_FIRST = float(
+    abs(chain(T_UN[::-1], DTB).order_n(AMBIG_KT_HEADLINE / DTB, order=2.0)[0]
+        - _hl.eq_second) / _hl.eq_second)
 # the pymrm unequal chain against the product formula it must satisfy
 _k = 2.0 / DTB
 _prod = 1.0 / np.prod(1.0 + _k * T_UN)
@@ -1321,8 +1330,8 @@ ax[1].set_title("what the two-moment fit does not fix"); ax[1].legend(fontsize=7
 plt.tight_layout(); plt.show()
 display(AMB.round(6))
 display(Markdown(f"""
-The two chains match E14.4's measured mean to **{AMBIG_MEAN_DEV:.0e}** s and its
-measured variance to **{AMBIG_VAR_DEV:.0e}** s² &mdash; that is, exactly. Their exit
+The two chains match E14.4's mean to **{AMBIG_MEAN_DEV:.0e}** s and its
+variance to **{AMBIG_VAR_DEV:.0e}** s² &mdash; that is, exactly. Their exit
 curves differ by **{AMBIG_RTD_GAP * 100:.1f} %** of the peak.
 
 **In exit concentration** the two chains differ by
@@ -1331,8 +1340,10 @@ That is the number this page quotes, and the table shows what it is and is not:
 it is monotone in $k\\bar t$, so it is not a maximum over the sweep but the value
 at whichever $k\\bar t$ one stops at &mdash; {AMBIG_FIRST_KT2 * 100:.2f} % at
 $k\\bar t = 2$, {AMB.conc_gap.iloc[-1] * 100:.1f} % at
-$k\\bar t = {AMB.ktbar.iloc[-1]:g}$. Second order at
-$k\\bar t = {AMBIG_KT_HEADLINE:g}$: {AMBIG_SECOND_MAX * 100:.1f} %.
+$k\\bar t = {AMB.ktbar.iloc[-1]:g}$. At second order the order of the tanks
+matters as well: at $kC_0\\bar t = {AMBIG_KT_HEADLINE:g}$ the gap is
+{AMBIG_SECOND_MAX * 100:.1f} % with the 24 s tank last and
+{AMBIG_SECOND_BIG_FIRST * 100:.2f} % with it first.
 
 **In conversion** it is a far smaller number, and saying "converts 23 %
 differently" would be wrong. At $k\\bar t = {AMBIG_KT_HEADLINE:g}$ the two chains
@@ -1359,17 +1370,18 @@ family it assumes, and the conversion it implies inherits that ambiguity.**
 # ### 8b. The whole family, in closed form
 #
 # One chain is an example. The honest question is the **range** of outlet
-# concentrations consistent with $\sum t_i = 60$ s and $\sum t_i^2 = 900$ s²,
-# because that is the set of vessels E14.4's two numbers cannot tell apart.
+# concentrations that chains of ideal stirred tanks can have with
+# $\sum t_i = 60$ s and $\sum t_i^2 = 900$ s², because these are the chains that
+# E14.4's two numbers cannot tell apart.
 #
 # The answer is not a search. For a first-order reaction
 # $C/C_0 = \prod (1+kt_i)^{-1}$, so maximising the ambiguity means extremising
 # $\sum \ln(1+kt_i)$ under two linear-and-quadratic constraints. The Lagrange
 # condition is $k/(1+kt_i) = \lambda + 2\mu t_i$ for every $i$, and that equation
-# has **at most two roots** in $t$: the left side is increasing and concave, the
+# has **at most two roots** in $t$: the left side is strictly convex, and the
 # right side is a straight line. So *every* extremal chain consists of at most two
 # distinct tank sizes, and the extremum can be enumerated over
-# $(n, m)$ — $m$ tanks of one size, $n-m$ of another, with the two moments fixing
+# $(n, m)$, $m$ tanks of one size, $n-m$ of another, with the two moments fixing
 # both sizes in closed form.
 #
 # The supremum itself is closed form. Write $T = \sum t_i$, $S = \sum t_i^2$, and
@@ -1382,12 +1394,12 @@ family it assumes, and the conversion it implies inherits that ambiguity.**
 #
 # with equality only when every $t_i$ is $0$ or $\sqrt S$. The bound is therefore
 # attained only in the limit of **one tank of $\sqrt S = 30$ s followed by plug
-# flow of $T - \sqrt S = 30$ s** — a chain of infinitely many infinitesimal tanks.
-# That is the most-converting vessel E14.4's two numbers permit, and no chain
-# reaches it.
+# flow of $T - \sqrt S = 30$ s**, a chain of infinitely many infinitesimal tanks.
+# That is the most-converting limit among chains of tanks at first order, and no
+# finite chain reaches it.
 
 # %%
-T_MOM, S_MOM = float(DTB), float(DV)          # the two numbers E14.4 measured
+T_MOM, S_MOM = float(DTB), float(DV)          # the two numbers E14.4 is given
 N_FAMILY_MAX = 400
 
 
@@ -1416,7 +1428,7 @@ def conc_of(ts, k):
 
 
 def family_sup(k, T=T_MOM, S=S_MOM):
-    """The closed-form supremum of the conversion: one sqrt(S) tank + plug flow."""
+    """Lowest first-order outlet C/C0 over chains: one sqrt(S) tank + plug flow."""
     return np.exp(-k * (T - np.sqrt(S))) / (1.0 + k * np.sqrt(S))
 
 
@@ -1454,6 +1466,7 @@ AMBIG_FAMILY_SUP_GAP = float(FAM.loc[FAM.ktbar == AMBIG_KT_HEADLINE, "sup_gap"].
 AMBIG_FAMILY_SUP_GAP_KT2 = float(FAM.loc[FAM.ktbar == 2.0, "sup_gap"].iloc[0])
 AMBIG_FAMILY_BEST_N = float(FAM.loc[FAM.ktbar == AMBIG_KT_HEADLINE,
                                     "gap_below"].iloc[0])
+AMBIG_FAMILY_FACTOR = 1.0 / (1.0 - AMBIG_FAMILY_SUP_GAP)   # chains only
 AMBIG_FAMILY_ABOVE = float(FAM.gap_above.max())
 
 display(FAM.round(8))
@@ -1466,29 +1479,79 @@ closed-form supremum &mdash; one {np.sqrt(S_MOM):g} s tank followed by
 {T_MOM - np.sqrt(S_MOM):g} s of plug flow &mdash; is
 **{AMBIG_FAMILY_SUP_GAP * 100:.1f} %**. At $k\\bar t = 2$ the same three numbers are
 {AMBIG_FIRST_KT2 * 100:.2f} %, {float(FAM.loc[FAM.ktbar == 2.0, "gap_below"].iloc[0]) * 100:.2f} %
-and {AMBIG_FAMILY_SUP_GAP_KT2 * 100:.2f} %. The ambiguity is **one-sided**: the
+and {AMBIG_FAMILY_SUP_GAP_KT2 * 100:.2f} %. Among chains of ideal stirred tanks at
+first order the ambiguity is **one-sided**: the
 enumeration finds no chain at all that converts *less* than four equal tanks
 (largest gap in that direction, {AMBIG_FAMILY_ABOVE * 100:.2f} %). Four equal
 tanks already sit at the smallest $\\sum t_i^2$ their stage count allows, so every
 other admissible chain must put more residence time into one stage and split the
 rest more finely &mdash; and the enumeration says that always converts further.
-Levenspiel's answer is therefore the *least*-converting vessel consistent with
-his own two numbers, which is the conservative end and worth knowing.
 
-So the correct statement of the headline is: E14.4's two numbers pin the outlet
-concentration only to within a factor of
-{1.0 / (1.0 - AMBIG_FAMILY_SUP_GAP):.2f} at $k\\bar t = {AMBIG_KT_HEADLINE:g}$; the
-9, 9, 9, 9, 24 s chain realises {AMBIG_FIRST_MAX * 100:.1f} % of that ambiguity
-with five tanks and is quoted because it is concrete, not because it is extreme.
+So, **for chains of ideal stirred tanks only**, E14.4's two numbers fix the
+first-order outlet concentration to within a factor of
+{AMBIG_FAMILY_FACTOR:.2f} at $k\\bar t = {AMBIG_KT_HEADLINE:g}$; the
+9, 9, 9, 9, 24 s chain lies {AMBIG_FIRST_MAX * 100:.1f} % below the four tanks
+and is quoted because it is concrete, not because it is extreme.
+"""))
+
+# %% [markdown]
+# ### 8c. A vessel with a bypass lies outside that range
+#
+# A real vessel need not be a chain of tanks. Let a fraction $b$ of the feed bypass
+# the tanks and let the rest pass $n$ equal tanks with a total residence time
+# $\theta$. The mean and the variance of the whole vessel are
+#
+# $$(1-b)\,\theta \qquad\text{and}\qquad
+#   (1-b)\,\theta^2\left(1+\tfrac1n\right) - (1-b)^2\theta^2 .$$
+#
+# With $b = 0.04$, $n = 5$ and tanks of 12.5 s these are 60 s and 900 s², the two
+# numbers of E14.4 again. For a first-order reaction the outlet is
+# $C/C_0 = b + (1-b)(1 + 12.5\,k)^{-5}$; the tanks are solved with `Cascade`.
+
+# %%
+BYPASS, N_BYP, T_BYP = 0.04, 5, 12.5
+
+
+def bypass_moments(b, n, ti):
+    """Mean and variance of a vessel with bypass b around n equal tanks of ti."""
+    theta = n * ti
+    mean = (1.0 - b) * theta
+    return mean, (1.0 - b) * theta ** 2 * (1.0 + 1.0 / n) - mean ** 2
+
+
+def bypass_outlet(b, n, ti, k):
+    """First-order outlet C/C0 of the same vessel; the tanks are a pymrm Cascade."""
+    return b + (1.0 - b) * Cascade(n, tbar=n * ti, c_in=1.0).first_order(k)[0]
+
+
+_mean, _var = bypass_moments(BYPASS, N_BYP, T_BYP)
+BYP_MEAN_DEV, BYP_VAR_DEV = abs(_mean - T_MOM), abs(_var - S_MOM)
+BYP = pd.DataFrame([dict(ktbar=kt, four_tanks=conc_of(T_EQ, kt / T_MOM),
+                         with_bypass=bypass_outlet(BYPASS, N_BYP, T_BYP, kt / T_MOM))
+                    for kt in [1.0, 2.0, 5.0, AMBIG_KT_HEADLINE]])
+BYP["ratio"] = BYP.with_bypass / BYP.four_tanks
+_b2, _b10 = (BYP[BYP.ktbar == kt].iloc[0] for kt in (2.0, AMBIG_KT_HEADLINE))
+BYP_OUTLET, BYP_RATIO = float(_b10.with_bypass), float(_b10.ratio)
+
+display(BYP.round(6))
+display(Markdown(f"""
+The vessel with the bypass has E14.4's mean and variance (to below $10^{{-9}}$), and
+at $k\\bar t = {AMBIG_KT_HEADLINE:g}$ its outlet concentration is
+**{BYP_OUTLET:.4f}** of the feed, against {_b10.four_tanks:.4f} for the four tanks:
+**{BYP_RATIO:.1f} times as high** (conversion {(1 - BYP_OUTLET) * 100:.1f} against
+{(1 - _b10.four_tanks) * 100:.1f} %). At $k\\bar t = 2$ the ratio is only
+{_b2.ratio:.2f}. The four-tank fit is therefore not a safe lower limit of the
+conversion of a real vessel, and the factor {AMBIG_FAMILY_FACTOR:.2f} of section 8b
+does not hold for a vessel with a bypass.
 """))
 
 
 # %% [markdown]
-# ### 9. "Both models give identical results" — quantified
+# ### 9. "Both models give identical results": quantified
 #
 # Chapter 14 opens by asserting that the tanks-in-series and dispersion models
 # agree "for not too large a deviation from plug flow ... for all practical
-# purposes". It also prints a rule for turning $N$ into a dispersion number — once,
+# purposes". It also prints a rule for turning $N$ into a dispersion number, once,
 # inside the axes box of Fig. 14.7 on book p. 327:
 #
 # > "When $N > 50$ the curve becomes symmetrical in which case use fig. 13-11
@@ -1500,15 +1563,15 @@ with five tanks and is quoted because it is concrete, not because it is extreme.
 # 1. Chapter 13 prints $\sigma^2_\theta = 2(\mathbf{D}/uL)$ for small deviations
 #    from plug flow (Fig. 13.12, book p. 303) and Chapter 14 prints
 #    $\sigma^2_\theta = 1/N$ (Eq. 3, book p. 323). Equating them gives
-#    $\mathbf{D}/uL = 1/(2N)$, i.e. $N = \tfrac12(uL/\mathbf{D})$ — the reciprocal
+#    $\mathbf{D}/uL = 1/(2N)$, i.e. $N = \tfrac12(uL/\mathbf{D})$, the reciprocal
 #    of what is printed.
 # 2. The annotation's own threshold. Under the correct form, $N > 50$ is exactly
-#    $\mathbf{D}/uL < 0.01$ — and "Small Deviation from Plug Flow,
+#    $\mathbf{D}/uL < 0.01$, and "Small Deviation from Plug Flow,
 #    $\mathbf{D}/uL < 0.01$" is the printed heading of the section that owns
 #    Fig. 13.11. The threshold and the limit are the same statement, which they
 #    cannot be under the printed form.
 # 3. Fig. 13.11 is drawn for $\mathbf{D}/uL$ between 0.00005 and 0.0128. As
-#    printed, a reader at $N > 50$ would enter it at $\mathbf{D}/uL > 100$ — four
+#    printed, a reader at $N > 50$ would enter it at $\mathbf{D}/uL > 100$, four
 #    orders of magnitude off the axis, and at the mixed-flow end rather than the
 #    plug-flow end the annotation is about.
 #
@@ -1518,12 +1581,12 @@ with five tanks and is quoted because it is concrete, not because it is extreme.
 #
 # First-order upwind differencing of $u\,\partial C/\partial z$ on cells of width
 # $\Delta z$ has a leading truncation error $\tfrac12 u\,\Delta z\,\partial^2C/\partial z^2$
-# — it behaves like a diffusivity $D_{\text{num}} = u\Delta z/2$. With
+# and behaves like a diffusivity $D_{\text{num}} = u\Delta z/2$. With
 # $\Delta z = L/N$ that is $uL/(2N)$, so
 #
 # $$\mathrm{Pe} = \frac{uL}{D_{\text{num}}} = 2N ,$$
 #
-# which is $N = \tfrac12(uL/\mathbf{D})$ — Fig. 14.7's annotation the right way up.
+# which is $N = \tfrac12(uL/\mathbf{D})$: Fig. 14.7's annotation the right way up.
 #
 # The dispersion model at $\mathrm{Pe} = 2N$ is solved here with pymrm on a **real**
 # grid: Danckwerts inlet, zero-gradient outlet (the construction published on
@@ -1597,8 +1660,10 @@ _Nd, _ktd = 64, 2.0
 _tis_d = eq9(_Nd, _ktd)
 DEFECT_FIG147_PE_PRINTED = HALF / _Nd
 DEFECT_FIG147_PE_DERIVED = _Nd / HALF
-DEFECT_FIG147_PRINTED_RELDEV = abs(dispersion_exit(DEFECT_FIG147_PE_PRINTED, _ktd)
-                                   - _tis_d) / _tis_d
+_dis_d = dispersion_exit(DEFECT_FIG147_PE_PRINTED, _ktd)
+DEFECT_FIG147_PRINTED_RELDEV = abs(_dis_d - _tis_d) / _tis_d
+DEFECT_FIG147_PRINTED_CONV = float(1.0 - _dis_d)      # conversion by the printed rule
+DEFECT_FIG147_TANKS_CONV = float(1.0 - _tis_d)        # conversion of the 64 tanks
 DEFECT_FIG147_DERIVED_RELDEV = abs(dispersion_exit(DEFECT_FIG147_PE_DERIVED, _ktd)
                                    - _tis_d) / _tis_d
 
@@ -1615,6 +1680,13 @@ PEVAR = pd.DataFrame([
     for N in [2, 4, 16, 64]])
 PEVAR["two_N_minus_Pe"] = 2.0 * PEVAR.N - PEVAR.Pe_var
 PE_VAR_OFFSET_N64 = float(PEVAR.two_N_minus_Pe.iloc[-1])
+# the worst case of the table again, with Pe from EQUAL closed-vessel variance
+_Ne, _kte = int(DISP_ROW_WORST.N), float(DISP_ROW_WORST.ktbar)
+PE_EQVAR_WORST = float(PEVAR.loc[PEVAR.N == _Ne, "Pe_var"].iloc[0])
+DISP_EQVAR_WORST = abs(dispersion_exit(PE_EQVAR_WORST, _kte) - eq9(_Ne, _kte)) / eq9(_Ne, _kte)
+# ... and the same case at Pe = 2N as a difference in CONVERSION
+DISP_MAX_CONV_DIFF = float(abs(DISP_ROW_WORST.disp_Pe2N - DISP_ROW_WORST.tis)
+                           / (1.0 - DISP_ROW_WORST.tis))
 PE_EFF_OFFSET_N64 = float(2 * 64 - DISP[(DISP.N == 64) & (DISP.ktbar == 0.5)].Pe_eff.iloc[0])
 
 display(SOLVER_CHANGE.round(8))
@@ -1639,24 +1711,28 @@ only genuine grid axis on this page.
 At $\\mathrm{{Pe}} = 2N$ the two models' first-order exit concentrations differ by
 **{DISP_DIFF_N64_KT05 * 100:.3f} %** at $N = 64$, $k\\bar t = 0.5$, rising to
 **{DISP_MAX_DIFF * 100:.1f} %** at $N = {int(DISP_ROW_WORST.N)}$,
-$k\\bar t = {DISP_ROW_WORST.ktbar:g}$. At fixed $k\\bar t$ the gap falls as
+$k\\bar t = {DISP_ROW_WORST.ktbar:g}$ ({DISP_MAX_CONV_DIFF * 100:.1f} % in conversion).
+Part of this largest gap comes from the matching rule: with the Péclet number that
+gives equal closed-vessel variance ({PE_EQVAR_WORST:.3f}) it is
+{DISP_EQVAR_WORST * 100:.1f} %. At fixed $k\\bar t$ the gap falls as
 $N^{{-{DISP_DIFF_ORDER_IN_N:.2f}}}$. Turned around: the Péclet number that exactly
 reproduces $N$ tanks is {PE_RATIO_N64:.4f} of $2N$ at $N = 64$, $k\\bar t = 0.5$, but
 only {PE_RATIO_N4_KT5:.4f} of it at $N = 4$, $k\\bar t = 5$.
 
 So Levenspiel's "identical for all practical purposes" is a claim about the
 *deviation from plug flow*, and it is a good one: at $N \\ge 16$ and
-$k\\bar t \\le 2$ the two models are within {DISP_DIFF_N16_KT2 * 100:.2f} %, which no
-tracer experiment resolves. It is **not** a claim you can carry to a strongly
+$k\\bar t \\le 2$ the two first-order outlet concentrations are within
+{DISP_DIFF_N16_KT2 * 100:.2f} %. It is **not** a claim you can carry to a strongly
 converting reactor with a broad RTD, and the table above says by how much.
 
 **What Fig. 14.7's rule costs as printed.** Read literally, $N = {HALF:g}
 (\\mathbf{{D}}/uL)$ sends a reader at $N = {_Nd}$ to
 $\\mathrm{{Pe}} = {DEFECT_FIG147_PE_PRINTED:.6g}$ instead of
 {DEFECT_FIG147_PE_DERIVED:g} &mdash; essentially a single stirred tank. At
-$k\\bar t = {_ktd:g}$ that is **{DEFECT_FIG147_PRINTED_RELDEV * 100:.0f} %** away from
-the {_Nd}-tank conversion, against {DEFECT_FIG147_DERIVED_RELDEV * 100:.3f} % for
-the de-inverted form. The de-inversion is not an opinion: the annotation's own
+$k\\bar t = {_ktd:g}$ that is **{DEFECT_FIG147_PRINTED_RELDEV * 100:.0f} %** above
+the {_Nd}-tank outlet concentration (conversion {DEFECT_FIG147_PRINTED_CONV * 100:.1f}
+instead of {DEFECT_FIG147_TANKS_CONV * 100:.1f} %), against
+{DEFECT_FIG147_DERIVED_RELDEV * 100:.3f} % for the de-inverted form. The de-inversion is not an opinion: the annotation's own
 threshold $N > {N_SYM:g}$ maps through it to
 $\\mathbf{{D}}/uL < {DEFECT_FIG147_THRESHOLD_DUL:g}$, which matches the printed
 validity limit of Fig. 13.11 itself to {DEFECT_FIG147_THRESHOLD_DEV:.0e}; and
@@ -1681,8 +1757,8 @@ order the annotation claims.
 #
 # ### The $F$ curve, and the branch its brace prescribes
 #
-# Eq. 8 is checked against a running integral of Eq. 3 — a different object
-# computed a different way — and at both ends of the brace the book draws under
+# Eq. 8 is checked against a running integral of Eq. 3, a different object
+# computed a different way, and at both ends of the brace the book draws under
 # it: the "for one tank use the first term" branch, and the general $N$ case.
 
 # %%
@@ -1726,7 +1802,8 @@ EMAX_SWEEP_RELERR = abs(E144_EMAX_SAMPLED - E144_EMAX) / E144_EMAX
 
 display(OUTFLOW.round(8))
 display(Markdown(f"""
-**The outflow condition, quantified.** Using the zero-gradient outflow instead
+**The outflow condition, quantified** (first order, $k\\bar t = 2$, outlet
+concentration). Using the zero-gradient outflow instead
 of the stirred-tank one costs **{OUTFLOW_N2 * 100:.1f} %** at $N=2$ and
 **{OUTFLOW_N4 * 100:.1f} %** at $N=4$, decaying as $N^{{-{OUTFLOW_ORDER:.2f}}}$ over
 $N = 2$ to 160 &mdash; close enough to first order to pass for an ordinary
@@ -1869,6 +1946,8 @@ value("defect_eq11_subscript_norm", DEFECT_EQ11_NORM_SUB)
 value("defect_e144_tick_ratio", DEFECT_TICK_RATIO, rtol=1e-4,
       note="against the printed curve; the unrounded curve gives 7.03")
 value("defect_fig147_printed_rule_reldev", DEFECT_FIG147_PRINTED_RELDEV)
+value("defect_fig147_printed_rule_conversion", DEFECT_FIG147_PRINTED_CONV)
+value("defect_fig147_tanks_conversion", DEFECT_FIG147_TANKS_CONV)
 value("defect_fig147_derived_rule_reldev", DEFECT_FIG147_DERIVED_RELDEV)
 bound("defect_fig147_threshold_dev", DEFECT_FIG147_THRESHOLD_DEV, max=1e-12, basis="chosen",
       note=PRINTED_NOTE)
@@ -1889,6 +1968,17 @@ bound("ambiguity_pymrm_vs_product_dev", AMBIG_PYMRM_DEV, max=1e-14, basis="ident
 value("ambiguity_family_sup_gap", AMBIG_FAMILY_SUP_GAP)
 value("ambiguity_family_sup_gap_kt2", AMBIG_FAMILY_SUP_GAP_KT2)
 value("ambiguity_family_enum_gap", AMBIG_FAMILY_BEST_N)
+value("ambiguity_family_factor", AMBIG_FAMILY_FACTOR,
+      note="chains of ideal stirred tanks, first order, k tbar = 10")
+value("ambiguity_conversion_gap_kt10", AMBIG_CONV_HL)
+value("ambiguity_second_order_gap_large_first", AMBIG_SECOND_BIG_FIRST,
+      note="the 24 s tank first instead of last")
+bound("ambiguity_bypass_mean_dev", BYP_MEAN_DEV, max=1e-9, basis="identity",
+      note="4 % bypass around five tanks of 12.5 s has a mean of 60 s")
+bound("ambiguity_bypass_var_dev", BYP_VAR_DEV, max=1e-9, basis="identity",
+      note="the same vessel has a variance of 900 s^2")
+value("ambiguity_bypass_outlet_kt10", BYP_OUTLET)
+value("ambiguity_bypass_ratio_kt10", BYP_RATIO, note="against the four fitted tanks")
 # --- the dispersion comparison ----------------------------------------------------
 bound("disp_grid_order", DISP_GRID_ORDER, min=1.8, max=2.3, basis="theory",
       note="van Leer TVD on a smooth profile is second order")
@@ -1901,6 +1991,10 @@ bound("disp_tvd_newton_vs_deferred", DISP_TVD_VS_DEFERRED, max=1e-9, basis="tole
            "floor of the exit value")
 value("disp_reldiff_N16_kt2", DISP_DIFF_N16_KT2)
 value("disp_reldiff_max", DISP_MAX_DIFF)
+value("disp_conversion_diff_max", DISP_MAX_CONV_DIFF,
+      note="the case of disp_reldiff_max, in conversion")
+value("disp_reldiff_max_equal_variance", DISP_EQVAR_WORST,
+      note="the same case at equal closed-vessel variance")
 value("disp_reldiff_order_in_N", DISP_DIFF_ORDER_IN_N)
 value("disp_Pe_ratio_N64", PE_RATIO_N64)
 value("disp_Pe_ratio_N4_kt5", PE_RATIO_N4_KT5)
@@ -2151,6 +2245,11 @@ _ktd_i = _ktd / _Nd
 brk("Fig 14.7: printed-rule cost with the per-tank k tbar_i in place of k tbar",
     "defect_fig147_printed_rule_reldev",
     abs(dispersion_exit(DEFECT_FIG147_PE_PRINTED, _ktd_i) - eq9(_Nd, _ktd_i)) / eq9(_Nd, _ktd_i))
+brk("Fig 14.7: printed-rule conversion with the per-tank k tbar_i in place of k tbar",
+    "defect_fig147_printed_rule_conversion",
+    1.0 - dispersion_exit(DEFECT_FIG147_PE_PRINTED, _ktd_i))
+brk("Fig 14.7: 64-tank conversion with the per-tank k tbar_i in place of k tbar",
+    "defect_fig147_tanks_conversion", 1.0 - eq9(_Nd, _ktd_i))
 brk("Fig 14.7: de-inverted rule with Pe = N instead of 2N", "defect_fig147_derived_rule_reldev",
     abs(dispersion_exit(float(_Nd), _ktd) - _tis_d) / _tis_d)
 
@@ -2188,6 +2287,21 @@ brk("ambiguity: alternative chain sized by COUNT, variance", "ambiguity_var_dev"
 _a2 = chain(T_EQ, DTB).order_n(_k10, order=2.0)[0]
 brk("ambiguity: alternative chain sized by COUNT, second order", "ambiguity_second_order_max_gap",
     abs(chain(_T5, DTB).order_n(_k10, order=2.0)[0] - _a2) / _a2)
+brk("ambiguity: 24 s tank last instead of first, second order",
+    "ambiguity_second_order_gap_large_first", AMBIG_SECOND_MAX,
+    "the residence-time distribution is the same; the outlet is not")
+brk("ambiguity: alternative chain sized by COUNT, conversion at k tbar = 10",
+    "ambiguity_conversion_gap_kt10",
+    float(_amb_bad.loc[_amb_bad.ktbar == AMBIG_KT_HEADLINE, "conv_gap"].iloc[0]))
+_bm, _bv = bypass_moments(BYPASS, N_BYP, DTB / N_BYP)
+brk("bypass: tanks of 12 s, the mean not corrected for the bypass",
+    "ambiguity_bypass_mean_dev", abs(_bm - T_MOM))
+brk("bypass: tanks of 12 s, the mean not corrected for the bypass (variance)",
+    "ambiguity_bypass_var_dev", abs(_bv - S_MOM))
+brk("bypass: the bypass stream left out of the outlet", "ambiguity_bypass_outlet_kt10",
+    bypass_outlet(0.0, N_BYP, T_BYP, _k10))
+brk("bypass: the bypass stream left out of the outlet (ratio)", "ambiguity_bypass_ratio_kt10",
+    bypass_outlet(0.0, N_BYP, T_BYP, _k10) / _c_eq10)
 brk("ambiguity: RTD of the alternative chain taken as 5 EQUAL tanks", "ambiguity_rtd_peak_gap",
     max_brent(lambda t: abs(float(E_time(t, 5, DTB)) - float(E_time(t, 4, DTB))),
               1e-9, 260.0) / E144_EMAX)
@@ -2195,6 +2309,8 @@ _sup_bad = lambda kt: (abs(np.exp(-kt / DTB * (DTB - np.sqrt(V_OUT))) / (1.0 + k
                            - conc_of(T_EQ, kt / DTB)) / conc_of(T_EQ, kt / DTB))
 brk("family bound: input variance not subtracted (S = var_out, not Delta var)",
     "ambiguity_family_sup_gap", _sup_bad(AMBIG_KT_HEADLINE))
+brk("family bound: input variance not subtracted (factor)", "ambiguity_family_factor",
+    1.0 / (1.0 - _sup_bad(AMBIG_KT_HEADLINE)))
 brk("family bound: input variance not subtracted, at k tbar = 2",
     "ambiguity_family_sup_gap_kt2", _sup_bad(2.0))
 _lo40 = min(conc_of(ts, _k10) for n in range(5, 41) for m in range(1, n)
@@ -2216,6 +2332,10 @@ brk("Fig 14.7: its rule AS PRINTED, N = 1/2 (D/uL), at N = 16", "disp_reldiff_N1
 _Nw, _kw = int(DISP_ROW_WORST.N), float(DISP_ROW_WORST.ktbar)
 brk("dispersion: Pe = N instead of 2N, worst case", "disp_reldiff_max",
     abs(dispersion_exit(float(_Nw), _kw) - eq9(_Nw, _kw)) / eq9(_Nw, _kw))
+brk("dispersion: Pe = N instead of 2N, worst case, conversion", "disp_conversion_diff_max",
+    abs(dispersion_exit(float(_Nw), _kw) - eq9(_Nw, _kw)) / (1.0 - eq9(_Nw, _kw)))
+brk("dispersion: Pe = 2N where equal closed-vessel variance was meant",
+    "disp_reldiff_max_equal_variance", DISP_MAX_DIFF)
 _gN = [abs(dispersion_exit(float(N), 1.0) - eq9(N, 1.0)) / eq9(N, 1.0) for N in _sub.N]
 brk("dispersion: Pe = N instead of 2N (decay in N)", "disp_reldiff_order_in_N",
     float(-np.polyfit(np.log(_sub.N), np.log(_gN), 1)[0]))
@@ -2276,8 +2396,8 @@ $10^{{-12}}$. Those are the two numbers to quote.
 # - `pymrm_eq9_max_dev`. The $N$-cell upwind cascade is *algebraically identical*
 #   to Eq. 9; agreement at round-off is an identity, not evidence about the
 #   physics. What it can still catch is every way of assembling it wrongly, and
-#   four break rows do exactly that — the zero-gradient outflow, `nu=1`, a reversed
-#   velocity and graded cells — with the range of shifts printed just above. It is
+#   four break rows do exactly that: the zero-gradient outflow, `nu=1`, a reversed
+#   velocity and graded cells, with the range of shifts printed just above. It is
 #   therefore a bound with basis identity, not a structural claim.
 # - `outflow_bc_vs_sink_construction`. pymrm's `{"outflow": True}` and the page's
 #   own sink construction are the same operator; the check keeps the page's
@@ -2324,25 +2444,25 @@ $10^{{-12}}$. Those are the two numbers to quote.
 # denominator, or the quadrature were wrong. The Simpson convolution
 # $E_M\star E_N$ is **not** on this list: for equal tanks it is an identity that
 # Simpson integrates exactly (see above), so it is not a second route to anything.
-# `pymrm_eq9_max_dev` is not on it either — the cascade *is* Eq. 9, so that pair
+# `pymrm_eq9_max_dev` is not on it either: the cascade *is* Eq. 9, so that pair
 # shares its algebra rather than avoiding it.
 #
-# **Refinement axes.** There is deliberately **no grid axis** for the cascade — the
+# **Refinement axes.** There is deliberately **no grid axis** for the cascade: the
 # cell count is Levenspiel's $N$, and refining it changes the model rather than the
 # error. The axes that do carry numerical error are all measured: the time step
 # (order 2 with Crank–Nicolson, 1 with implicit Euler), the Simpson panel count for
-# Eq. 11, and — in the dispersion comparison only, where there really is a
-# discretisation — the grid, at order 2 with van Leer TVD and about 1 without.
+# Eq. 11, and, in the dispersion comparison only, where there really is a
+# discretisation, the grid, at order 2 with van Leer TVD and about 1 without.
 #
 # **Every printed branch is exercised somewhere it is live.** Eq. 9 and Eq. 10 are
 # evaluated at $N$ = 1, 2, 3, 4, 6, 10, 20 and 40, so Eq. 10's radical nest runs at
-# depths 0, 1, 2, 3, 5, 9, 19 and 39 — eight depths spanning that range, not every
+# depths 0, 1, 2, 3, 5, 9, 19 and 39: eight depths spanning that range, not every
 # integer in it. Eq. 8's series is summed at $N$ = 1 (its "for one tank use the
 # first term" branch), 2, 3, 5, 10 and 30. Eq. 11 is evaluated on both of its
 # branches: first order, where Levenspiel says it must equal Eq. 9, and second
 # order, where it must not. Eq. 4 is exercised both where it is exact (equal tanks)
-# and where its parenthesis matters (unequal blocks), and **Eq. 5** — the one-shot
-# tracer relation $\Delta\sigma^2 = (\Delta\bar t)^2/N$, book p. 324 — is the most
+# and where its parenthesis matters (unequal blocks), and **Eq. 5**, the one-shot
+# tracer relation $\Delta\sigma^2 = (\Delta\bar t)^2/N$, book p. 324, is the most
 # exercised relation on the page: run backwards it *is* E14.4's fit, and section 8
 # is a statement about what it leaves undetermined.
 #
@@ -2357,43 +2477,50 @@ $10^{{-12}}$. Those are the two numbers to quote.
 
 # %%
 display(Markdown(f"""
-**To the physics, nothing.** Chapter 14 is right. Its three worked examples
-reproduce with zero deviation, its Fig. 14.3 annotations reproduce to below
-$10^{{-12}}$ (here {max(THETA_MAX_DEV, WIDTH_DEV):.0e}), its Eq. 8, Eq. 9 and Eq. 10 are correctly
+**To the physics, nothing.** Three of the four worked examples of Chapter 14
+reproduce with zero deviation, and the five algebraic annotations of Fig. 14.3 to
+below $10^{{-10}}$ (here {max(THETA_MAX_DEV, WIDTH_DEV, EMAX_DEV, AREA_DEV, VAR_DEV):.0e});
+the two printed inflection heights are not reproduced. Its Eq. 8, Eq. 9 and Eq. 10 are correctly
 transcribed and internally consistent, and its assertion that the model coincides
 with the dispersion model for small deviations from plug flow is confirmed and
-quantified. A 1999 textbook chapter is not the place to look for physics errors,
-and none was found.
+quantified.
 
-Four things are new here, and none of them is an improvement to the model:
+Four things this page adds to the chapter, and none of them is an improvement to
+the model:
 
 **1. The identity with the upwind scheme, and the correction of the chapter's own
 conversion rule.** $N$ equal tanks in series *is* `construct_convflux_upwind` +
 `construct_div` on $N$ cells, exactly (below $10^{{-12}}$ against Eq. 9 over
 {len(FO)} cases, here {PYMRM_EQ9_DEV:.0e}), and the equivalent Peclet number $2N$ follows from the scheme's
-numerical diffusion $u\\Delta z/2$. Chapter 14 does print a rule of its own, on
+numerical diffusion $u\\Delta z/2$. The relation itself is known: equal variances
+give $N \\cong \\mathrm{{Pe}}/2 + 1/2$ (Froment, De Wilde and Bischoff 2011,
+eq. 12.7.2-7b), and $\\mathrm{{Pe}} = 2N$ is its limit for many tanks. Chapter 14 does print a rule of its own, on
 Fig. 14.7 &mdash; $N = {HALF:g}(\\mathbf{{D}}/uL)$ &mdash; and it is **inverted**;
 the derivation here is the same rule the right way up, and the book's own Ch. 13
 settles it in two independent ways. Read as printed the rule is
-{DEFECT_FIG147_PRINTED_RELDEV * 100:.0f} % wrong in conversion at $N = 64$,
+{DEFECT_FIG147_PRINTED_RELDEV * 100:.0f} % too high in outlet concentration
+(conversion {DEFECT_FIG147_PRINTED_CONV * 100:.1f} instead of
+{DEFECT_FIG147_TANKS_CONV * 100:.1f} %) at $N = 64$,
 $k\\bar t = 2$, against {DEFECT_FIG147_DERIVED_RELDEV * 100:.3f} % de-inverted. With
-the rule fixed, the page then measures where it stops holding &mdash;
+the rule fixed, the page then measures where it stops holding, again in first-order
+outlet concentration &mdash;
 {DISP_WINDOW_MAX * 100:.2f} % at worst for $N\\ge 16,\\ k\\bar t\\le 2$, but
 {DISP_MAX_DIFF * 100:.0f} % at $N = {int(DISP_ROW_WORST.N)}$,
-$k\\bar t = {DISP_ROW_WORST.ktbar:g}$.
+$k\\bar t = {DISP_ROW_WORST.ktbar:g}$ ({DISP_MAX_CONV_DIFF * 100:.1f} % in conversion).
 
 **2. The measurement of what a two-moment fit is worth.** The five-stage chain
 9, 9, 9, 9, 24 s matches E14.4's $\\bar t$ and $\\sigma^2$ exactly
 (here {max(AMBIG_MEAN_DEV, AMBIG_VAR_DEV):.0e}) and differs in **outlet concentration**
 by **{AMBIG_FIRST_MAX * 100:.1f} %** at $k\\bar t = {AMBIG_KT_HEADLINE:g}$ (in
 *conversion*, {AMBIG_CONV_HL * 100:.2f} % &mdash; the two are not the same statement
-and the page prints both). That chain is a lower bound: over every chain matching
-the same two moments the closed-form supremum is
-**{AMBIG_FAMILY_SUP_GAP * 100:.1f} %**, i.e. E14.4's two numbers pin the outlet
-concentration only to within a factor of
-{1.0 / (1.0 - AMBIG_FAMILY_SUP_GAP):.2f} there. Neither number is in the chapter,
-and together they are the practical answer to "how much can I trust an $N$ fitted
-this way".
+and the page prints both). Within chains of ideal stirred tanks, E14.4's two numbers
+fix the first-order outlet concentration only to within a factor of
+{AMBIG_FAMILY_FACTOR:.2f} there (the closed-form limit lies
+**{AMBIG_FAMILY_SUP_GAP * 100:.1f} %** below the four tanks). A vessel with bypass can
+lie outside this range: 4 % bypass around five tanks of 12.5 s, with the same two
+moments, lets through **{BYP_RATIO:.1f} times** as much as the four tanks. The
+question itself is the book's: Problems 14.10 and 14.11 ask for the conversion both
+from the fitted tanks and directly from a tracer table.
 
 **3. Five printed defects**, each proved from the book's own arithmetic: the
 **inverted dispersion rule** on Fig. 14.7 (the consequential one), the factor of
@@ -2405,7 +2532,7 @@ typesetting ambiguity in Eq. 11's denominator, settled by the book's own E14.4.
 **4. A caution about outflow boundaries.** The usual PDE
 outflow, zero-gradient, reconstructs the exit face to second order: right for a
 discretised PDE, wrong for a model whose cell count is a physical parameter, and
-wrong by **{OUTFLOW_N4 * 100:.1f} %** at $N=4$ while decaying like
+wrong by **{OUTFLOW_N4 * 100:.1f} %** at $N=4$ (first order, $k\\bar t = 2$) while decaying like
 $N^{{-{OUTFLOW_ORDER:.2f}}}$, which is close enough to what ordinary discretisation
 error looks like to be dismissed as one. pymrm provides `{{"outflow": True}}`
 (pitfall P6), which `Cascade` uses. The page also builds the same boundary by hand
@@ -2430,9 +2557,9 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 # - **Do not use a zero-gradient outflow condition when the cells are tanks.** It
 #   reconstructs the exit face to second order and quietly changes the last stage's
 #   balance; the table in *Validation* gives the penalty against $N$. This is the
-#   mirror image of [`A2.6`](../A2.6-gunn-dispersion-correlations/)'s outlet trap —
+#   mirror image of [`A2.6`](../A2.6-gunn-dispersion-correlations/)'s outlet trap:
 #   there the *cell-centre* read was wrong and the face read right; here the face
-#   reconstruction is wrong and the cell value right — and the rule that covers
+#   reconstruction is wrong and the cell value right, and the rule that covers
 #   both is: ask what the model says the exit stream is, then read that. In
 #   pymrm, a stirred exit is `{"outflow": True}` (pitfall P6).
 # - **Steady TVD: `ConvFluxTVD` and Newton, not deferred correction.** The
@@ -2448,40 +2575,43 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 #   maximum to pass for converged while still being a grid value. Fig. 14.3's
 #   inflection points and the 2 % Stirling threshold are root-found for the same
 #   reason.
-# - **If you fit $N$ from two moments, say what it is worth.** Report the
-#   conversion the fit implies *and* the spread over chains that match the same two
-#   moments. Section 8 shows the cheap version — one alternative chain — and
-#   section 8b the complete one: the extremal chain has at most **two** distinct
-#   tank sizes (a two-line Lagrange argument), so the envelope is an enumeration
-#   rather than a search, and its supremum is the closed form
-#   $\ln(1+k\sqrt{S}) + k(T-\sqrt{S})$ with $T = \sum t_i$, $S = \sum t_i^2$. That
-#   bound transfers to any staged model fitted on a mean and a variance.
-# - **Say whether a gap is in concentration or in conversion.** They differ by more
-#   than an order of magnitude here, in opposite directions along the sweep, and
+# - **If you fit $N$ from two moments, say what it is worth.** For a first-order
+#   reaction in a chain of ideal stirred tanks, without bypass or recycle, the
+#   lowest outlet concentration that a mean $T$ and a variance $S$ allow is
+#   $C/C_0 = e^{-k(T-\sqrt S)}/(1+k\sqrt S)$: section 8b, where $T = \sum t_i$ and
+#   $S = \sum t_i^2$. For other reaction orders the order of the tanks also matters,
+#   and for other flow patterns this limit does not hold (section 8c): at high
+#   conversion, use the measured curve itself. For a first-order reaction
+#   $\int E\,e^{-kt}\,dt$ needs no flow model, only a well sampled curve.
+# - **Say whether a gap is in concentration or in conversion.** At $k\bar t = 5$ and
+#   above they differ by more than an order of magnitude here, and
 #   quoting the larger one under the other one's name is the easiest overstatement
 #   on this page to make.
 #
 # **What this page cannot conclude.**
 #
-# - **Nothing here is validated against experiment.** Chapter 14 contains no
-#   measurement of any kind. Every comparison is against the book's own arithmetic
+# - **Nothing here is validated against experiment.** The worked examples contain no
+#   measurement with a source, and the tracer tables of the problems are not used.
+#   Every comparison is against the book's own arithmetic
 #   or against an analytical limit; the page is tier 6, and calling it validation
 #   would be wrong.
 # - **Independence is assumed, not tested.** Levenspiel's own footnote says laminar
 #   flow often fails it. Nothing on this page can detect a vessel whose fluid
 #   carries memory from stage to stage, and the additivity check would pass anyway.
-# - **The equal-tank assumption is untestable from an RTD's first two moments** —
+# - **The equal-tank assumption is untestable from an RTD's first two moments**:
 #   that is the headline, and it cuts both ways: this page cannot say that
 #   Levenspiel's vessel *is* four equal tanks either, only that four equal tanks
 #   and the five-stage chain are indistinguishable by his method.
-# - **Fig. 14.3's $E_{\theta,\text{inf}}$ annotation is not settled.** The two
-#   inflection points have different heights and the figure draws one level; both
-#   are reported and neither is scored.
+# - **Fig. 14.3's $E_{\theta,\text{inf}}$ annotation is not settled.** The figure
+#   draws the two inflection points at different heights but prints one ratio for
+#   them; both heights are reported and the annotation is not scored.
+# - **E14.3 is not reproduced here.** It fits a recycle model to a curve with three
+#   peaks; its inputs are printed on Fig. E14.3a.
 # - **The dispersion comparison depends on a matching rule.** $\mathrm{Pe} = 2N$ is
 #   what the scheme's numerical diffusion gives and also what Levenspiel's own
 #   small-deviation $\sigma^2_\theta = 2(\mathbf{D}/uL)$ gives, exactly. Matching on
 #   the *closed-vessel* variance, or on the conversion, gives Péclet numbers a
-#   little below $2N$ — an $O(1)$ offset, printed as `disp_Pe_var_offset_N64` and
+#   little below $2N$: an $O(1)$ offset, printed as `disp_Pe_var_offset_N64` and
 #   as the root-found `Pe_eff` column, so the three rules agree to $O(1/N)$
 #   relatively and not exactly. Nothing here establishes that either model
 #   describes a real vessel.
@@ -2496,6 +2626,7 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 # (one unit in the last written place). The numbers in the generated text above
 # come from the claims themselves.
 claims.says("23.2 %", "ambiguity_first_order_max_gap")   # title cell and description
+claims.says("6.5", "ambiguity_bypass_ratio_kt10")        # title cell and description
 
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row that fails it.
