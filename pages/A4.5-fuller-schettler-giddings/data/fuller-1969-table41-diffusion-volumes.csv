@@ -1,0 +1,31 @@
+entry,diffusion_volume,kind
+C,15.9,atomic increment
+H,2.31,atomic increment
+O,6.11,atomic increment
+N,4.54,atomic increment
+S,22.9,atomic increment
+F,14.7,atomic increment
+Cl,21.0,atomic increment
+Br,21.9,atomic increment
+I,29.8,atomic increment
+aromatic ring,-18.3,structural increment
+heterocyclic ring,-18.3,structural increment
+He,2.67,simple molecule
+Ne,5.98,simple molecule
+Ar,16.2,simple molecule
+Kr,24.5,simple molecule
+Xe,32.7,simple molecule
+H2,6.12,simple molecule
+D2,6.84,simple molecule
+N2,18.5,simple molecule
+O2,16.3,simple molecule
+Air,19.7,simple molecule
+CO,18.0,simple molecule
+CO2,26.7,simple molecule
+N2O,35.9,simple molecule
+NH3,20.7,simple molecule
+H2O,13.1,simple molecule
+SF6,71.3,simple molecule
+Cl2,38.4,simple molecule
+Br2,69.0,simple molecule
+SO2,41.8,simple molecule

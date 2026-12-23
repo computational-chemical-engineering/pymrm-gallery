@@ -27,8 +27,10 @@ models:
       cross-validated (leave one organic compound out, refit, predict it), and that
       gives 6.61 <!-- claim: loco_held_out_pct --> % against
       5.04 <!-- claim: loco_in_sample_refit_pct --> % in sample on the same points.
-      The simple molecules admit no held-out test, because each carries its own
-      fitted parameter. 338 <!-- claim: n_rows_reproduced --> of the
+      For pairs of simple molecules, leaving out one binary system at a time gives
+      5.58 <!-- claim: loso_simple_held_out_pct --> % held out against
+      3.75 <!-- claim: loso_simple_in_sample_pct --> % in sample
+      (180 <!-- claim: loso_simple_n_points --> points). 338 <!-- claim: n_rows_reproduced --> of the
       340 <!-- claim: n_rows --> printed FSG errors reproduce to
       0.043 <!-- claim: max_abs_delta_pp --> percentage points, and the printed
       "standard deviation" is the residual standard deviation with every Table I
@@ -69,16 +71,14 @@ models:
         Equations 1-5 and every Table I diffusion volume were read off cropped page
         images, not off the text layer, which altered digits in some data rows; the
         CSV's image_corrected column names the field corrected in each.
-    erratum_not_consulted: >
-        doi:10.1021/ie50680a601, "Errata: A New Method for Predicting Gas
-        Diffusivities", Ind. Eng. Chem. 58 (1966). NOT on disk and NOT consulted.
-        The article's ten pages contain no correction notice and the strings
-        "errata"/"erratum" do not occur in them. An erratum to this paper would most
-        plausibly correct the atomic diffusion volumes, which are the whole content
-        of the correlation. The 1966 table is used exactly as printed; the
-        widely reproduced later increments appear on the page only as an injected
-        defect. Anyone with access should check the
-        volumes against the erratum before relying on the transcription.
+    erratum: >
+        doi:10.1021/ie50680a601, errata in Ind. Eng. Chem. 58(8), 83 (1966), read on the
+        page image 2026-12-23. For this article they correct the order of the eight column
+        headings after FSG in Table III, to the order of Table II, and nothing else: the
+        diffusion volumes of Table I stand as printed. The page uses only the FSG column.
+        The authors' 1969 revision of the volumes (Fuller, Ensley & Giddings, J. Phys.
+        Chem. 73, 3679), read from Table 4.1 of Taylor & Krishna (1993), is compared with
+        the 1966 table on the same data and serves as an injected defect.
     data:
       tier: 5
       method: table

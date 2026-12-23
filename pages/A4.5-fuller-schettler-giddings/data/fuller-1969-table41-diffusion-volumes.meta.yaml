@@ -1,0 +1,48 @@
+dataset_id: fuller-1969-table41-diffusion-volumes
+title: >
+  The 1969 revision of the Fuller diffusion volumes, as printed in Table 4.1 of
+  Taylor & Krishna (1993)
+status: complete
+
+source:
+  authors:
+    - "Taylor, R."
+    - "Krishna, R."
+  year: 1993
+  container: "Multicomponent Mass Transfer, 1st ed., Wiley, New York, Table 4.1, p. 69"
+  access: "book PDF on disk as BOOK-TaylorKrishna-1993-multicomponent-mass-transfer-1ed.pdf"
+  licence: "all rights reserved (facts extracted; no page image reproduced or redistributed)"
+
+conditions: >
+  Book page 69 (PDF page 100), "TABLE 4.1 Diffusion Volumes in
+  Fuller-Schettler-Giddings Correlation Parameters", footnote "From Fuller et al.
+  (1969)": Fuller, E. N., Ensley, K. & Giddings, J. C., J. Phys. Chem. 73,
+  3679-3685 (1969). That article is not on disk and was not consulted; the values
+  are the ones the book prints. The book uses them in the same equation as the
+  1966 paper, with C = 1.013e-2 for p in Pa and D in m^2/s, which is 1.00e-3 for
+  p in atm and D in cm^2/s.
+
+  CCl2F2 is not in the table. The page sums it from the C, Cl and F increments.
+
+acquisition:
+  method: table
+  figure: "Table 4.1, book page 69 (PDF page 100)"
+  tool: "poppler pdftoppm -r 200, read visually"
+  procedure: >
+    All 30 values were read off the rendered page image.
+
+columns:
+  entry:
+    description: "atom symbol, ring type or simple-molecule formula, as printed"
+    units: "-"
+  diffusion_volume:
+    description: "the fitted parameter v_i (increment) or Sigma v (simple molecule) of eq. (4)"
+    units: "cm^3/mol (nominal)"
+  kind:
+    description: "one of `atomic increment`, `structural increment`, `simple molecule`"
+    units: "-"
+
+tier: 6
+notes: >
+  TIER 6: fitted constants, not measurements. The page uses this set only to
+  compare its mean error with that of the 1966 set on the 340 points of Table III.
