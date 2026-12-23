@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -731,6 +731,16 @@
       "value": 120.59923580833009,
       "rtol": 0.001
     },
+    "rivalk_ratio_least": {
+      "kind": "value",
+      "value": 2.5368737675209356,
+      "rtol": 0.001
+    },
+    "rivalk_ratio_most": {
+      "kind": "value",
+      "value": 3.607158891419914,
+      "rtol": 0.001
+    },
     "rivalk_varies_least": {
       "kind": "value",
       "value": 4.892341198374493,
@@ -785,7 +795,7 @@
       "71"
     ],
     "ratio_most": [
-      "2.9"
+      "2.85"
     ],
     "one_min": [
       "0.96"
@@ -1437,6 +1447,14 @@
       "second rate coefficient x(1-x) instead of its square root (sensitivity)"
     ],
     "rivalk_span_max": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_ratio_least": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_ratio_most": [
       "surface reaction with a linear x(U)",
       "second rate coefficient x(1-x) instead of its square root (sensitivity)"
     ],

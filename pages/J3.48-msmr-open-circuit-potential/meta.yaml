@@ -66,5 +66,5 @@ caveats: >
   One constant lithium-vacancy coefficient is the hypothesis, not a result. The correction of a single step was tested
   for steps of 5, 10 and 20 mV read at half uptake with the surface at equilibrium, on Table I graphite, where x(U) is
   known exactly; its weight was chosen after a scan. A slow surface reaction alone also gives a spread and
-  an asymmetry. The derivative of Table I differs from the measured one between the plateaus, and the temperature of the
+  an asymmetry. A corrected value that stays the same agrees with a constant coefficient but does not prove it. The derivative of Table I differs from the measured one between the plateaus, and the temperature of the
   fits is not printed.

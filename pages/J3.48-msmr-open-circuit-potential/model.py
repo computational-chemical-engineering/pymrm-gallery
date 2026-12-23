@@ -686,7 +686,7 @@ def study_interface(c, data):
     """C15: surface reaction only, no diffusion resistance and no equation in space."""
     iso = c.iso() if c.rival == "table" else LinearIsotherm(F / (R * c.T))
     o, spans, ratios, varies, wvar, gap = {"rival": []}, [], [], [], [], 0.0
-    kspans, kvar = [], []
+    kspans, kvar, kratio = [], [], []
     for v in c.offsets:
         A, B = edges(c, c.step, v)
         d, b = interface_only(iso, A, B, area=c.rival_area), interface_only(iso, B, A, area=c.rival_area)
@@ -701,12 +701,14 @@ def study_interface(c, data):
         o["rival"].append(dict(A=A, B=B, down=d, back=b, average=av, one=one, ratio=r))
         dk, bk = (interface_only(iso, P, Q, area=c.rival_area, power=c.rival_k) for P, Q in ((A, B), (B, A)))
         kspans += [dk.max() / dk.min(), bk.max() / bk.min()]
+        kratio.append(np.maximum(dk / bk, bk / dk).max())
         onek = np.r_[dk / chi_mean(iso, A, B, c.weight), bk / chi_mean(iso, B, A, c.weight)]
         kvar.append(onek.max() / onek.min())
     o.update(rival_span_min=min(spans), rival_span_max=max(spans), rival_ratio_least=min(ratios), rival_ratio_most=max(ratios),
              rival_varies_least=min(varies), rival_varies_most=max(varies), rival_one_varies_least=min(wvar),
              rival_one_varies_most=max(wvar), rival_quad_gap=float(gap),
-             rivalk_span_min=min(kspans), rivalk_span_max=max(kspans), rivalk_varies_least=min(kvar), rivalk_varies_most=max(kvar))
+             rivalk_span_min=min(kspans), rivalk_span_max=max(kspans), rivalk_varies_least=min(kvar), rivalk_varies_most=max(kvar),
+             rivalk_ratio_least=min(kratio), rivalk_ratio_most=max(kratio))
     return o
 
 

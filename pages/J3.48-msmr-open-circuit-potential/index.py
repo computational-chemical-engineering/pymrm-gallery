@@ -30,13 +30,14 @@
 # chemical potential. With the open-circuit potential that Verbrugge and co-workers fitted to graphite, the diffusivity in Fick's law then
 # still varies by a factor of 71 between 0.05 and 0.25 V at room temperature. A simulated 10 mV potential step on a sphere, read with the
 # constant-diffusivity formula when half of its charge has passed, therefore gives a value that depends on the potential and, by up to a
-# factor of 2.9, on the direction of the step. Dividing the reading by a weighted mean of the thermodynamic factor over the step returns
-# $D_0$ within 5 % at each such step computed here, but only with the surface at equilibrium and the occupancy known exactly as a function
-# of potential; an error of 1 mV in potential already breaks this. Neither a diffusivity that varies nor one that depends on direction
-# shows a constant $D_0$, because a slow surface reaction gives both; a corrected value that stays the same over all steps agrees with a
-# constant $D_0$ but does not prove it.**
+# factor of 2.85, on the direction of the step. Dividing the reading by a weighted mean, over the step, of that Fick diffusivity relative
+# to $D_0$ returns $D_0$ within 5 % at each such step computed here, but only with the surface at equilibrium and the occupancy known
+# exactly as a function of potential; an error of 1 mV in potential can already make it 30 %. Neither the variation nor the dependence on
+# direction is by itself evidence for a constant $D_0$, because a slow surface reaction gives both; a corrected value that stays the same
+# over all steps agrees with a constant $D_0$ but does not prove it.**
 #
-# The open-circuit potential is Table I of the paper, $D_0$ is the constant lithium-vacancy coefficient of its Eq. 29, the temperature is
+# The open-circuit potential is Table I of the paper, $D_0$ is the constant lithium-vacancy coefficient of the flux law that this page
+# builds on Eq. 29 of the paper, the temperature is
 # 298 K and the stress is zero. The factor 71 is the printed curve rewritten, not a measurement. The weight of the mean is proportional to
 # the distance from the starting composition and was chosen on these simulations; on four staircases the corrected single steps lie
 # between 0.96 and 1.03 $D_0$. A reading from the long-time slope is not corrected this way. The surface reaction alone, with a rate
@@ -386,12 +387,12 @@ ax[0].legend(fontsize=8)
 fig.tight_layout()
 plt.show()
 say("The reaction alone gives a raw spread of <<a:.0f>>- to <<b:.0f>>-fold and a largest direction ratio of <<c:.2f>> to <<d:.2f>> over the four offsets, against <<e:.1f>> to <<f:.1f>> and <<g:.2f>> to <<h:.2f>> for the constant "
-    "$D_0$. These values are for a rate coefficient $k$ that does not depend on composition. With $k \\propto \\sqrt{x(1-x)}$ the raw spread is <<o:.0f>> to <<p:.0f>> and the corrected value varies <<q:.1f>>- to <<r:.1f>>-fold. "
+    "$D_0$. These values are for a rate coefficient $k$ that does not depend on composition. With $k \\propto \\sqrt{x(1-x)}$ the raw spread is <<o:.0f>> to <<p:.0f>>, the largest direction ratio <<s:.2f>> to <<t:.2f>>, and the corrected value varies <<q:.1f>>- to <<r:.1f>>-fold. "
     "**So a spread or an asymmetry of measured diffusivities does not show a Darken factor, nor that $D_0$ is constant.** The corrected value separates these two cases: it varies <<i:.0f>>- to <<j:.0f>>-fold for the reaction with constant $k$ (one step over the weighted mean; "
-    "<<k:.0f>> to <<l:.0f>> for the average over the plain mean), and for the constant $D_0$ it stays between <<m:.2f>> and <<n:.2f>> $D_0$. A real electrode can have both resistances; the page does not compute that case. A corrected value that stays the same agrees with a constant $D_0$ in the law used for the correction. It is not a proof: the only alternative computed here is the surface reaction alone, with two rate coefficients.",
+    "<<k:.0f>> to <<l:.0f>> for the average over the plain mean), and for the constant $D_0$ it stays between <<m:.2f>> and <<n:.2f>> $D_0$. A real electrode can have both resistances; the page does not compute that case. A corrected value that stays the same agrees with a constant $D_0$ in the law used for the correction. It is not a proof: the only mechanism besides diffusion computed here is the surface reaction alone, with two rate coefficients.",
     a=B["rival_span_min"], b=B["rival_span_max"], c=B["rival_ratio_least"], d=B["rival_ratio_most"], e=B["raw_span_min"], f=B["raw_span_max"], g=B["ratio_least"], h=B["ratio_most"],
     i=B["rival_one_varies_least"], j=B["rival_one_varies_most"], k=B["rival_varies_least"], l=B["rival_varies_most"], m=B["one_min"], n=B["one_max"],
-    o=B["rivalk_span_min"], p=B["rivalk_span_max"], q=B["rivalk_varies_least"], r=B["rivalk_varies_most"])
+    o=B["rivalk_span_min"], p=B["rivalk_span_max"], q=B["rivalk_varies_least"], r=B["rivalk_varies_most"], s=B["rivalk_ratio_least"], t=B["rivalk_ratio_most"])
 
 # %% [markdown]
 # ### Reading the printed table
@@ -549,7 +550,7 @@ SPEC += [
     "average_5mV_min", "average_5mV_max", "one_q0.1_min", "one_q0.1_max", "one_q0.9_min", "one_q0.9_max", "average_q0.1_min", "average_q0.1_max",
     "average_q0.9_min", "average_q0.9_max", "component_one_min", "component_one_max", "gallery_one_min",
     "gallery_one_max", "component_raw_span", "gallery_raw_span", "component_mismatch_max", "rival_span_max", "rival_ratio_most", "rival_varies_most",
-    "rival_one_varies_least", "rival_one_varies_most", "rivalk_span_min", "rivalk_span_max", "rivalk_varies_least",
+    "rival_one_varies_least", "rival_one_varies_most", "rivalk_span_min", "rivalk_span_max", "rivalk_ratio_least", "rivalk_ratio_most", "rivalk_varies_least",
     "rivalk_varies_most", "shift_one_min", "shift_one_max", "shift_charge_min", "shift_charge_max")]
 SPEC += [(f"best_e_q{q}", "value", dict(rtol=1e-3, note="weak: its break row fails it only because every exponent is equal there"))
          for q in M.QS]
@@ -558,7 +559,7 @@ for name, kind, opt in SPEC:
         claims.exact(name, int(B[name]), **opt)
     else:
         getattr(claims, kind)(name, float(B[name]), **opt)
-for lit, name in (("71", "chi_span"), ("2.9", "ratio_most"), ("0.96", "one_min"), ("1.03", "one_max"), ("124", "rival_span_min"),
+for lit, name in (("71", "chi_span"), ("2.85", "ratio_most"), ("0.96", "one_min"), ("1.03", "one_max"), ("124", "rival_span_min"),
                   ("2.38", "rival_ratio_least"), ("0.70", "shift_one_min"), ("1.33", "shift_one_max"), ("0.81", "shift_charge_min"),
                   ("1.29", "shift_charge_max")):   # the opening paragraphs and Reuse
     claims.says(lit, name)
@@ -626,8 +627,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # **What the page does not claim.** That $D_0$ is constant in graphite: it is the hypothesis. That a spread or an asymmetry of measured diffusivities shows a Darken factor. That the diffusion equation in
 # $U$, its use with this table, the averaging of two directions, or the correction of a single step is new. That a finite step on a
-# composition-dependent diffusivity gives a reading that depends on the size and the direction of the step: Ruthven (1984, pp. 170 to 173)
-# shows this for adsorption. That the 5 % holds for a measured electrode, for a surface reaction in series, or for another way of reading the step. That the
+# composition-dependent diffusivity gives a reading that depends on the size and the direction of the step: Ruthven (1984, Principles of
+# Adsorption and Adsorption Processes, pp. 170 to 173) shows this for adsorption with one constant $D_0$ and a Langmuir isotherm, and
+# describes measured uptake and release of ethane in zeolite 4A with it. That the 5 % holds for a measured electrode, for a surface reaction in series, or for another way of reading the step. That the
 # paper's fits are wrong. No statement here is about a measured diffusivity or a reaction rate.
 
 # %% [markdown]
@@ -640,12 +642,14 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Correct one step.** `chi_mean(iso, U_start, U_end, 1.0)` is the weighted mean for a reading at half uptake. It needs $x(U)$ over the step, not a derivative. Use steps of 10 mV or less on a material with plateaus as
-#   flat as these. The computed cases are 5, 10 and 20 mV and 288, 298 and 308 K; at 20 mV the error is larger than 5 %. The 5 % needs the surface at equilibrium and an exact $x(U)$.
+# - **Correct one step.** `chi_mean(iso, U_start, U_end, 1.0)` is the weighted mean for a reading at half uptake of a sphere; other shapes were not computed here. It needs $x(U)$ over the step, not a derivative. Use steps of 10 mV or less on a material with plateaus as
+#   flat as these (width $\omega RT/F$ about 2 mV), and smaller steps when they are flatter. The computed cases are 5, 10 and 20 mV and 288, 298 and 308 K; at 20 mV the error is larger than 5 %. The 5 % needs the surface at equilibrium and an exact $x(U)$.
 # - **Check the error of $x(U)$ first.** The 5 % is the error of the formula when $x(U)$ is exact. With Table I shifted by 1 mV either way
 #   along the potential axis (10 mV steps, offset 0, half uptake) the corrected value runs from 0.70 to 1.33 $D_0$; with $\Delta x$ from
 #   the unshifted curve, as a measured charge would give it, and the shifted table for the rest, from 0.81 to 1.29 $D_0$. The paper reports
 #   a reference electrode that is stable to 1 to 2 mV over a week (p. E3244). `chi_mean` takes $\Delta x$ from the isotherm.
+#   Compute `chi_mean` also with both potentials shifted by plus and minus your own error, and use only the steps where it changes by less
+#   than the error you accept. An error below 1 mV is not safe either.
 # - **Look at the corrected value over many steps.** A spread or a direction dependence alone does not show that $D_0$ is constant. If the
 #   corrected value varies, the surface may not be at equilibrium, the constant may belong to another law, or $x(U)$ may be wrong. If it
 #   stays the same, that agrees with a constant $D_0$ in the law used for the correction; it does not prove it, because the page computes
