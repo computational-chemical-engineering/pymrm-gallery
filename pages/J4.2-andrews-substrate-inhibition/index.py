@@ -28,14 +28,12 @@
 #
 # Substrate that feeds microorganisms can also inhibit their growth. **In Andrews'
 # model (1968) such inhibition only delays a batch culture, but it can make a
-# chemostat with a sterile feed wash out for good.** At his constants the batch takes
-# 5.26 times as long to reach 5 g/l of biomass as without inhibition; the tangent to
-# `ln X` at the peak growth rate calls 94 % of that delay lag, the tangent at the start
-# calls none of it lag, and the specific growth rate stays within a tenth of its
-# starting value for 76 % of the run. At his feed the chemostat has two stable states, operation
-# and washout, at residence times between 1.24 and 3.51 h, and Andrews' 3 h lies inside
-# that window. A start-up at 3 h, from a reactor without substrate, fails with less
-# than 0.184 g/l of biomass.
+# chemostat with a sterile feed wash out for good.** At his constants a batch
+# with 10 g/l of substrate takes 5.26 times as long to reach 5 g/l of biomass as without
+# inhibition: it grows slowly from the start, which on a linear plot looks like a lag. A
+# chemostat fed with 5 g/l of substrate has two stable states, operation and washout, at
+# residence times between 1.24 and 3.51 h. At his 3 h, a start-up from a reactor without
+# substrate washes out if it begins with less than 0.184 g/l of biomass.
 #
 # ## Background
 #
@@ -881,7 +879,7 @@ display(Markdown(
 # them.
 #
 # - **The fold.** For $\theta < \theta_w = \hat\mu_m^{-1}$ there is no nontrivial
-#   steady state at all: eq. (9)'s discriminant is negative. This is Andrews'
+#   steady state at all: eq. (9) has no positive root. This is Andrews'
 #   eq. (11), and it contains no $S_0$.
 # - **The transcritical crossing.** Washout is stable exactly when
 #   $\mu(S_0) < 1/\theta$, i.e. $\theta < 1/\mu(S_0)$. Above that, for a feed with
@@ -1078,9 +1076,11 @@ display(Markdown(
 # crop of the rotated landscape page, both of his $S_1$ curves emanate from the
 # origin, while the two $X_1$ curves start at their labelled inocula.
 #
-# **Fig. 10, forcing.** *"The effect of step forcing $S_0$ from 5 to 20 g/l ...
-# process failure ... the ramp forcing of $S_0$ from 5 to 20 g/l in one hour ...
-# the process recovers."* The critical step is also computed twice, by a root-find
+# **Fig. 10, forcing.** *"During continuous-flow operation failure may occur due to step
+# chances* [sic] *in $S_0$. The effect of step forcing $S_0$ from 5 to 20 g/l is shown in
+# Figure 10. ... the ramp forcing of $S_0$ from 5 to 20 g/l in one hour is also shown in
+# Figure 10. Under these conditions the process recovers."* That the step fails is read
+# from Fig. 10, where $X$ falls towards 0. The critical step is also computed twice, by a root-find
 # on the outcome and by asking on which side of the new system's separatrix the old
 # operating point lies.
 
@@ -1107,7 +1107,7 @@ def operating_state(key):
     P = dict(key)
     s = steady_states(P)
     if not s:
-        raise RuntimeError("no operating state: past the fold")
+        raise RuntimeError("no operating state: past the fold, or both roots above the feed")
     return s[0], P["Y"]*(P["S0"] - s[0])
 
 
@@ -1848,7 +1848,7 @@ print(f"claims no row fails: {missing or 'none'}")
 # %%
 SAYS = {   # this notebook, README.md, meta.yaml and the models.yaml entry, literal for literal
     "batch_time_ratio_vs_no_inhibition": ["5.2564", "5.26"],
-    "lag_share_of_delay_Ki2": ["94.40 %", "94 %"],
+    "lag_share_of_delay_Ki2": ["94.40 %"],
     "batch_near_start_rate_fraction": ["75.9 %", "76 %"], "batch_start_growth_rate_per_h": ["0.1666"],
     "lag_expo_share_Ki2": ["5.65 %"], "lag_share_of_delay_Ki10": ["87.78 %"],
     "lag_share_of_delay_Ki5": ["91.25 %"], "peak_growth_rate_drop_rel": ["-19.43 %"],

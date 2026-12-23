@@ -551,6 +551,8 @@ def fold_point(P):
     tuple of float
         ``(S_fold, X0_fold)``, g/l: the root of :func:`fold_eq` on the upper
         limb ``[S_m, S_0]`` and ``Y (S_0 - S)(1 - theta mu)/(theta mu)``.
+        Raises when a sterile feed gives no hysteresis; below theta_w a seed
+        can create one.
     """
     Sm = np.sqrt(P["Ks"] * P["Ki"])
     if Sm >= P["S0"]:

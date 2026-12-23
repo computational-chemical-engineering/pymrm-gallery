@@ -9224,7 +9224,7 @@ models:
       THE BATCH CLAIM SURVIVES AS A DELAY: going from no inhibition to his K_i
       multiplies the time to his target biomass by 5.2564 <!-- claim: batch_time_ratio_vs_no_inhibition -->,
       and 94.40 % <!-- claim: lag_share_of_delay_Ki2 --> of the increase is lag if the
-      lag is the tangent at the peak growth rate; by the tangent at the start none is,
+      lag is the tangent at the peak specific growth rate; by the tangent at the start none is,
       and the specific growth rate stays within 10 % of its initial value for
       75.9 % <!-- claim: batch_near_start_rate_fraction --> of the run.
       BOTH OF HIS STATED NUMERICAL RESULTS COME BACK FROM A CLOSED FORM for the batch
@@ -9234,9 +9234,9 @@ models:
       Fig. 7 annotation prints.
       THE CONTINUOUS CLAIM IS PROVED, NOT ILLUSTRATED: at his theta and S_0 the
       chemostat has three steady states, the upper one a saddle (the root eq. (9) as
-      printed returns) and washout locally stable, from the sign of det J =
-      mu'(S*) X_1/(Y theta), a textbook argument (Rawlings & Ekerdt, Exercise
-      10.9). Under Monod the same operating point barely moves and
+      printed returns), from the sign of det J = mu'(S*) X_1/(Y theta), a textbook
+      argument (Rawlings & Ekerdt, Exercise 10.9), and washout is locally stable
+      because mu(S_0) < 1/theta. Under Monod the same operating point barely moves and
       washout turns unstable. The exact bistable window runs from the fold of
       eq. (11) to the transcritical crossing mu(S_0) = 1/theta he does not print, and
       he operates inside it. The six outcomes of his Figs. 8 to 10
@@ -9268,7 +9268,7 @@ models:
       - how much of the delay inhibition causes in a batch culture is lag by the
         peak-rate tangent, against a no-inhibition control
       - all three chemostat steady states and the local stability of each, from the
-        sign of det J = mu'(S*) X_1/(Y theta)
+        Jacobian
       - the exact bistable window in residence time, from the fold (eq. 11) and
         from the transcritical crossing mu(S_0) = 1/theta that Andrews omits
       - the critical inoculum, critical step in feed concentration and critical

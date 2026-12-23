@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -545,8 +545,7 @@
       "5.26"
     ],
     "lag_share_of_delay_Ki2": [
-      "94.40 %",
-      "94 %"
+      "94.40 %"
     ],
     "batch_near_start_rate_fraction": [
       "75.9 %",

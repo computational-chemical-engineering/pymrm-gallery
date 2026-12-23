@@ -2,14 +2,12 @@
 
 Substrate that feeds microorganisms can also inhibit their growth. **In Andrews'
 model (1968) such inhibition only delays a batch culture, but it can make a
-chemostat with a sterile feed wash out for good.** At his constants the batch takes
-5.26 <!-- claim: batch_time_ratio_vs_no_inhibition --> times as long to reach 5 g/l of biomass as without inhibition; the tangent to
-`ln X` at the peak growth rate calls 94 % <!-- claim: lag_share_of_delay_Ki2 --> of that delay lag, the tangent at the start
-calls none of it lag, and the specific growth rate stays within a tenth of its
-starting value for 76 % <!-- claim: batch_near_start_rate_fraction --> of the run. At his feed the chemostat has two stable states, operation
-and washout, at residence times between 1.24 <!-- claim: theta_washout_h --> and 3.51 <!-- claim: theta_transcritical_h --> h, and Andrews' 3 h lies inside
-that window. A start-up at 3 h, from a reactor without substrate, fails with less
-than 0.184 <!-- claim: critical_inoculum_g_per_l --> g/l of biomass.
+chemostat with a sterile feed wash out for good.** At his constants a batch
+with 10 g/l of substrate takes 5.26 <!-- claim: batch_time_ratio_vs_no_inhibition --> times as long to reach 5 g/l of biomass as without
+inhibition: it grows slowly from the start, which on a linear plot looks like a lag. A
+chemostat fed with 5 g/l of substrate has two stable states, operation and washout, at
+residence times between 1.24 <!-- claim: theta_washout_h --> and 3.51 <!-- claim: theta_transcritical_h --> h. At his 3 h, a start-up from a reactor without
+substrate washes out if it begins with less than 0.184 <!-- claim: critical_inoculum_g_per_l --> g/l of biomass.
 
 The page tests the sentence of his Summary (p. 707):
 
@@ -30,7 +28,7 @@ curves of Figs. 9 and 10. None of them enters a computation.
 **The batch claim survives as a delay; how much of it is lag depends on the
 definition.** Going from no inhibition to Andrews' `K_i` multiplies the time to
 reach his target biomass by 5.2564 <!-- claim: batch_time_ratio_vs_no_inhibition -->.
-By the tangent to `ln X` at the peak growth rate,
+By the tangent to `ln X` at the peak specific growth rate,
 94.40 % <!-- claim: lag_share_of_delay_Ki2 --> of that increase is lag and
 5.65 % <!-- claim: lag_expo_share_Ki2 --> a slower exponential phase; the lag share
 is 87.78 % <!-- claim: lag_share_of_delay_Ki10 --> at `K_i = 10` g/l and
@@ -217,6 +215,8 @@ definition across overstates the maximum by
 - 2026-12-23: said that plug flow is the infinite-stage limit of Andrews' multistage proposal and confirms his prediction in that limit. His proposal has a separate substrate supply to each reactor; the plug-flow fermenter takes all substrate at the inlet and tests nothing about it.
 - 2026-12-23: said that a small feed biomass removes the hysteresis entirely, because washout stops being a steady state. The seed is small only near Andrews' feed (at 20 g/l it is 53 % <!-- claim: feed_seed_share_at_S0_20 --> of the operating biomass), and the hysteresis ends where the low-growth state and the saddle merge.
 - 2026-12-23: said that eq. (1) is 0/0 at `S = 0` and that every batch run begins there. Its limit there is 0, it only divides by `S`, and the batch runs start at 10 or 2 g/l; the start-up run of Fig. 9 begins at `S = 0`.
+- 2026-12-23: said that the second washout condition produces bistability, without its condition. It does so only if `S_0 > S_m`. For a more dilute feed `model.steady_states` returned a state above the feed, with negative biomass; it now returns none.
+- 2026-12-23: quoted p. 719 as saying that the step from 5 to 20 g/l ends in "process failure". Those words stand there in a sentence on shorter residence times; that the step fails is read from Fig. 10.
 
 ## Sources
 
