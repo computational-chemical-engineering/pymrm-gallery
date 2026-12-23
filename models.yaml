@@ -9986,13 +9986,13 @@ models:
     related: [J5.1, J5.3, J5.6, B1.1, B1.4, B1.6, B3.2]
   - id: J5.6
     slug: smith-ewart-emulsion-polymerisation
-    title: "Smith and Ewart (1948): emulsion polymerisation kinetics and particle number"
+    title: "Smith and Ewart (1948): the particle-number law of emulsion polymerisation and its constant"
     description: >
-      Smith-Ewart emulsion polymerisation: whether the particle-number law
-      N = k (rho/mu)^(2/5) (a_s S)^(3/5), its exponents and its bracket for k follow exactly
-      from the paper's two capture assumptions and its Case 2 growth premise, and over what
-      part of the paper's own (alpha, m) space of eq. 1, solved without its limiting
-      approximations, the Case 2 premise holds. Tests the paper's derivations; no physical values are printed.
+      The law N = k (rho/mu)^(2/5) (a_s S)^(3/5) with 0.37 < k < 0.53 follows from Smith and Ewart's
+      premises, for particles that grow at the half-radical rate from birth. Counting each particle's
+      radicals from birth lowers both ends of the range, and capture in proportion to particle radius
+      changes the exponents. Also: where half a radical per particle holds in the paper's steady
+      balance. Tests the derivations; no physical values are printed.
     section: J
     status: published
     page: pages/J5.6-smith-ewart-emulsion-polymerisation/

@@ -12,27 +12,35 @@
 
 # %% [markdown]
 # ---
-# title: "Smith and Ewart (1948): emulsion polymerisation kinetics and particle number"
-# description: "Whether Smith and Ewart's particle-number law N = k (rho/mu)^(2/5) (a_s S)^(3/5), its exponents and its bracket 0.37 < k < 0.53, follow from the paper's own premises, and over what part of the paper's own parameter space its Case 2 premise (half a radical per particle) holds."
+# title: "Smith and Ewart (1948): the particle-number law of emulsion polymerisation and its constant"
+# description: "The law N = k (rho/mu)^(2/5) (a_s S)^(3/5) with 0.37 < k < 0.53 follows from Smith and Ewart's premises, for particles that grow at the half-radical rate from birth. Counting each particle's radicals from birth lowers both ends of the range, and capture in proportion to particle radius changes the exponents. Also: where half a radical per particle holds in the paper's steady balance."
 # categories: [sec:J, struct:S1, struct:S11, tier:T0, data:tier0, phase:liquid-liquid]
 # date: 2026-11-24
 # ---
 #
-# # Smith and Ewart (1948): emulsion polymerisation kinetics and particle number
+# # Smith and Ewart (1948): the particle-number law of emulsion polymerisation and its constant
 #
 # **Catalog ID:** `J5.6` · **Structures:** `S1` (algebraic and recursion balances), `S11`
 # (population balance) · **Tier:** T0
 #
-# Smith and Ewart wrote the steady balance for the number of latex particles that hold
-# $n$ radicals, solved it in three limits, and, assuming the middle limit (Case 2, half a
-# radical per particle, so that every particle grows at the same rate), bounded the number
-# of particles formed while soap micelles last between two capture assumptions. The
-# result, $N = k\,(\rho/\mu)^{2/5}(a_s S)^{3/5}$ with $0.37 < k < 0.53$, is the best-known
-# formula of emulsion polymerisation. The paper prints no physical values; every printed
-# number is a pure constant. This page asks whether each printed constant, the exponents
-# and the bracket follow exactly from the paper's own premises, and over what part of the
-# paper's own $(\alpha, m)$ space the Case 2 premise holds when eq. 1 is solved without its
-# limiting approximations.
+# Smith and Ewart count the latex particles formed while soap micelles last and find
+# $N = k\,(\rho/\mu)^{2/5}(a_s S)^{3/5}$ with $0.37 < k < 0.53$, where $\rho$ is the rate at
+# which radicals form, $\mu$ the volume growth rate of a particle that holds half a radical
+# on average, and $a_sS$ the area the soap can cover. **Both ends of that range and the
+# exponents follow from the paper's premises, but the range is for particles that grow at
+# the half-radical rate from birth.** A new particle starts with one radical and grows
+# faster: counting radicals from birth, for instant termination and no escape of radicals,
+# lowers the two ends to 0.3045 and 0.400. The exponents change when radicals are caught in
+# proportion to particle radius, which the paper expects from diffusion: for micelles of
+# 0.15 times the radius of a particle grown for the time scale $t^\ast$ of the law, 2/5 and
+# 3/5 become 0.383 and 0.617.
+#
+# The paper prints no physical values; every printed number is a pure constant. Part I of
+# the paper is a steady balance for the number of particles that hold $n$ radicals, solved
+# in three limits; the middle one (Case 2, half a radical per particle) gives the growth
+# rate used in the law. The page also computes over what part of the paper's own
+# $(\alpha, m)$ space Case 2 holds when that balance is solved without its limiting
+# approximations.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -73,11 +81,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.interpolate import CubicSpline
+from scipy.optimize import minimize_scalar
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
-from model import (LAW, STAGE, Law, Stage, StageIPBE, appendix_nbar, appendix_series,
-                   dist, dslope_da, equation0_residual, exact_series, mittag_leffler,
-                   nbar_closed, nmax_for, recursion, slope_closed, stage_closed, stats)
+from model import (LAW, STAGE, Law, Stage, StageIPBE, StageIRadicals, StageISizeCapture,
+                   appendix_nbar, appendix_series, dist, dslope_da, equation0_residual, exact_series, mittag_leffler,
+                   nbar_closed, nmax_for, recursion, slope_closed, stage_closed,
+                   stage_size_capture, stats)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -100,15 +110,17 @@ def say(text, **v):
 # ## Background
 #
 # In an emulsion polymerisation, radicals formed in the water enter monomer-swollen soap
-# micelles and latex particles, where the polymer grows. Smith and Ewart (1948) split
+# micelles and latex particles, where the polymer grows. This picture, with soap micelles
+# as the place where particles form, is credited in the paper to Harkins (pp. 592 and 596).
+# Smith and Ewart (1948) split
 # the problem in two. Part I takes the particles as given and asks how many radicals each
 # one holds at steady state; entry, desorption and mutual termination inside a particle
 # set the distribution. Writing out a general solution, they say, "would appear to be
 # difficult" (p. 593), so they treat three limits: Case 1, few radicals per particle;
 # Case 2, about one half; Case 3, many. Case 2 is the one "which appears to apply to the
 # emulsion polymerization of styrene under normal conditions" (p. 595). Part II assumes
-# Case 2, so that every particle grows at the same constant volume rate $\mu$, and counts
-# the particles formed while micelles remain. Two idealised capture rules bracket the
+# Case 2 and a constant ratio of monomer to polymer in the particle (p. 597), so that every
+# particle grows at the same constant volume rate $\mu$, and counts the particles formed while micelles remain. Two idealised capture rules bracket the
 # count: all radicals enter micelles while any are left (too many particles), or
 # micelles and particles catch radicals in proportion to their area (too few). "The actual
 # situation should lie between that represented by Eqs. (26) and (26a)" (p. 599).
@@ -116,7 +128,7 @@ def say(text, **v):
 # This page complements `J5.3` (bulk free-radical kinetics and the gel effect): here the
 # radicals are compartmentalised in particles, and particles are formed. Not covered:
 # molecular weight (pp. 595 and 596), the water-phase kinetics of Case 1 (eqs. 3 to 6 and
-# 9, checked as algebra only) and any experiment (the paper prints none: "The
+# 9) and any experiment (the paper prints none: "The
 # application of this to experimental data will be discussed in a future paper", p. 599).
 # The page also does not test where any real system lies on the map, nor whether real
 # particle numbers fall inside the bracket.
@@ -146,8 +158,8 @@ def say(text, **v):
 #
 # **Closed form (later work, not Smith and Ewart's).** The generating function of $p_n$
 # obeys $(1+x)F'' + mF' - \alpha F = 0$, whose solution regular at $x = -1$ gives
-# $\bar n = (a/4)\,I_m(a)/I_{m-1}(a)$ with $a = \sqrt{8\alpha}$, the result of Stockmayer
-# (1957) for $m = 0$ and O'Toole (1965) in general. The page uses it as the exact solution
+# $\bar n = (a/4)\,I_m(a)/I_{m-1}(a)$ with $a = \sqrt{8\alpha}$. The solution is credited to
+# Stockmayer (1957) and O'Toole (1965), neither of which was read for this page. The page uses it as the exact solution
 # of eq. 1 and checks it against the truncated recursion. The local slope
 # $s = d\ln\bar n/d\ln\alpha = 1 - m + (a/2)(1/R - R)$, $R = I_m(a)/I_{m-1}(a)$, is 1 in
 # Case 1 and 1/2 in Case 3; a Case 2 plateau is where it is near zero.
@@ -155,7 +167,8 @@ def say(text, **v):
 # **Part II.** Soap $S$ (g per cm$^3$ water) covers $a_s$ cm$^2$ per gram, on micelles or
 # on particles (eq. 20). A particle born at $\tau$ has area
 # $a = [(4\pi)^{1/2} 3\mu(t-\tau)]^{2/3} = \theta (t-\tau)^{2/3}$ (eqs. 22 to 24, a sphere
-# growing at constant $dv/dt = \mu$, the Case 2 premise). Upper bound: $dN/dt = \rho$ while
+# growing at constant $dv/dt = \mu$, which the paper takes from Case 2 and a constant ratio
+# of monomer to polymer in the particle, p. 597). Upper bound: $dN/dt = \rho$ while
 # micelles exist (eq. 21), so $A_p = (3/5)\rho\theta t^{5/3}$, micelles vanish at
 # $t_1 = (5a_sS/3\rho\theta)^{3/5}$ and $N = \rho t_1 = 0.53(\rho/\mu)^{2/5}(a_sS)^{3/5}$
 # (eq. 26). Lower bound: $dN/dt = \rho(1 - A_p/a_sS)$ (eq. 27) with
@@ -183,14 +196,16 @@ def say(text, **v):
 # $m$; Part II in the scaling $t^\ast = (a_sS/\rho\theta)^{3/5}$, in which (28) becomes
 # $f(t) = 1 - \int_0^t (t-\tau)^{2/3} f(\tau)\,d\tau$ for $f = (dN/dt)/\rho$, so that
 # $f = E_{5/3}(-\Gamma(5/3)t^{5/3})$ and every Stage I number is a pure constant. Units
-# follow from the paper's rate expressions (it states none): cgs per cm$^3$ of water.
+# follow from the paper's rate expressions (beyond cc of water and grams of soap it states none): cgs per cm$^3$ of water.
 #
 # - **A1 test condition T**: $\alpha = 0.1$ ($\beta = 10$), $m = 0.01$, for the check values.
 # - **A2 thresholds** of "Case $i$ holds": within 10 % of its limit (and 1 % for Case 2);
 #   the plateau: slope down to 0.1. These are the page's choices; $m = 1/2$ below is not.
 # - **A3 eq. 8** is read with re-entry of desorbed radicals, $\alpha = \alpha_0 + m\bar n$ with
 #   $\alpha_0 = \rho v/(N k_t)$ (the paper equates termination in particles with the formation
-#   rate $\rho$ but writes eq. 2 with the entry rate $\rho'$; it does not say this).
+#   rate $\rho$ but writes eq. 2 with the entry rate $\rho'$). It does not repeat this at eq. 8,
+#   but it speaks of "rapid exchange of free radicals between water phase and polymer
+#   particles" in Case 1 (p. 594), and its balance needs it: entry exceeds formation.
 # - **A4 the map** is capped at $m \le 10$ and $\alpha \le 10^4$ (scaled Bessel functions and
 #   the recursion's size), and no boundary is extrapolated past it.
 
@@ -222,6 +237,8 @@ LADDER = (1600, 3200, 6400, 12800, 25600)
 T_END = {"upper": 1.40, "lower": 1.71}     # scaled march horizons, past each t_1
 
 
+M_DIP = 0.49                        # the dip of the slope is also located here
+R_M, R_M_LIMIT = 0.15, math.sqrt(500.0)  # micelle radius over R*: the case of R6, and one near the limit
 M_ASYM, ALPHA_ASYM = 0.3, 1e6       # the large-alpha asymptote of the slope is checked here
 
 
@@ -242,6 +259,9 @@ class Cfg:
     comp_scale: float = 1.0        # inflow factor of the PBE round-off companion
     inflow_scale: float = 1.0      # PBE inflow factor (a defect when not 1)
     scan_n: int = 25               # number of m values in the plateau scan, 1e-3 to 10
+    size_exp: float = 2.0 / 3.0    # m ~ v^size_exp for a growing particle (area)
+    cap_p: tuple = (1.0, 0.0)      # capture ~ r^p: the radius rule and the number rule of R6
+    growth: tuple = (0.0, 2.0)     # growth rate over mu with no radical and with one (R6)
 
 
 C0 = Cfg()
@@ -289,7 +309,10 @@ say("Printed Stage I constants (strings): eq. 26 <<a>>, eq. 30 <<b>>, $y_1$ = <<
 # row from the nonlocal inflow, factorised once with the cells numbered from the right so
 # that the dense row fills nothing. The end of Stage I is a root in time of a cubic spline
 # through the step values, extrapolated in the step on a five-level ladder after its order
-# is measured (`pymrm.checks.observed_orders`).
+# is measured (`pymrm.checks.observed_orders`). Two variants share this march:
+# `model.StageISizeCapture` replaces the inflow by a capture rule in a power of the particle
+# radius, and `model.StageIRadicals` carries two densities, for particles with no radical
+# and with one, that exchange at the rate at which a particle catches radicals.
 #
 # ### Check values
 #
@@ -324,6 +347,17 @@ def smin(m_eff, a_lo=math.sqrt(8e-8), a_hi=math.sqrt(8e4)):
     return a * a / 8.0, float(slope_closed(a * a / 8.0, m_eff))
 
 
+def smin_size(m, cfg):
+    """Smallest d ln nbar/d ln v over alpha at m, for alpha ~ v and m ~ v^size_exp."""
+    h, e = 1e-4, cfg.size_exp
+
+    def s(la):
+        up, dn = (math.log(nbar_closed(math.exp(la + d), m * math.exp(e * d), cfg.law)) for d in (h, -h))
+        return (up - dn) / (2 * h)
+    return minimize_scalar(s, bounds=(math.log(1e-4), math.log(3.0)), method="bounded",
+                           options={"xatol": 1e-7}).fun
+
+
 PBE_CACHE = {}
 
 
@@ -340,9 +374,9 @@ def pbe_run(nc, bound, cfg, factor="reversed", scale=1.0, t_end=None):
     return PBE_CACHE[key]
 
 
-def stage_end(h):
+def stage_end(h, key="N"):
     """t_1 (A_p = 1, a root of a cubic spline through the step values) and N(t_1)."""
-    t, ap, n = h["t"], h["Ap"], h["N"]
+    t, ap, n = h["t"], h["Ap"], h[key]
     above = np.nonzero(ap >= 1.0)[0]
     if above.size == 0:
         raise ValueError("A_p does not reach a_s S inside the march")
@@ -459,6 +493,11 @@ def part_p1(cfg, M):
         M["r1_m03_min_slope"] = smin(M_ASYM / law.term)[1]
         dev = float(slope_closed(ALPHA_ASYM, M_ASYM, law)) - 0.5
         M["r1_asym_dev"] = dev
+        # where the dip of the slope lies, and the slope in particle volume
+        for mm, key in ((M_ASYM, "r1_m03_dip_nbar"), (M_DIP, "r1_m049_dip_nbar")):
+            M[key] = nb(smin(mm / law.term)[0] * law.term, mm, cfg)
+        M["r1_size_m_plateau_01"] = one_root(lambda mm: smin_size(mm, cfg) - 0.1, 1e-3, 0.1,
+                                             "plateau slope in v", n_scan=8, xtol=1e-12)
         M["r1_asym_gap"] = abs(dev / ((2 * M_ASYM - 1) / (4 * math.sqrt(8 * ALPHA_ASYM))) - 1)
     # eq. 8 (A3)
     a0 = 1e-6
@@ -540,6 +579,12 @@ def part_rec(cfg, M):
             _, pp = nmax_for(al, mm, law, cap=cap)
             gaps.append(abs(stats(pp)["nbar"] / dist(al, mm, law)[0] - 1))
     M["v1_map_gap_max"], M["v1_map_n_points"] = max(gaps), len(gaps)
+    # the closed form at large m, for Reuse
+    al = np.geomspace(1e-8, 1e2, 11)
+    M["v1_m30_gap_max"] = max(abs(stats(nmax_for(x, 30.0, law, cap=cap)[1])["nbar"]
+                                  / nbar_closed(x, 30.0, law) - 1) for x in al)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        M["v1_m100_n_nan"] = int(np.sum(~np.isfinite(nbar_closed(al, 100.0, law))))
     _, pb = nmax_for(1e4, M_T, law, cap=cap)
     small = np.nonzero(np.abs(pb) / np.max(np.abs(pb)) < 1e-17)[0]
     small = small[small > np.argmax(pb)]
@@ -554,6 +599,8 @@ def part_stage(cfg, M):
     st, pn = cfg.stage, cfg.pn
     c = stage_closed(st, find_roots=find_roots)
     M["_noroot"] = c["noroot"]
+    M["r3_c_y_three_figures"] = math.prod(float(f"{v:.3g}") for v in (
+        (4 * math.pi) ** (2 * st.pi_exp / 3), 3 ** (2 / 3), math.gamma(st.q + 1)))
     M["r3_c_y"], M["r3_k_upper"], M["r3_ts1_upper"] = c["c_y"], c["k_upper"], c["ts1_upper"]
     M["r3_exp_rho"], M["r3_exp_aS"], M["r3_exp_mu"] = c["exp_rho"], c["exp_aS"], c["exp_mu"]
     x, y, z = c["exp_rho"], c["exp_mu"], c["exp_aS"]
@@ -644,7 +691,47 @@ def part_comp(cfg, M):
     M["v3_finest_over_roundoff"] = fd / d
 
 
-ALL = ("p1", "rec", "stage", "pbe1600", "ladder", "comp")
+R6_CELLS = (800, 1600)
+R6_CACHE = {}
+
+
+def r6_pbe(cfg, kind, arg, t_end):
+    """k, and the radicals per particle, at the stage end of one variant, extrapolated (order 1)."""
+    key = (kind, arg, cfg.inflow_defect)
+    if key not in R6_CACHE:
+        out = []
+        for nc in R6_CELLS:
+            if kind == "size":
+                s = StageISizeCapture(nc, R_M, arg, inflow_defect=cfg.inflow_defect)
+            else:
+                s = StageIRadicals(nc, growth=arg, inflow_defect=cfg.inflow_defect)
+            h = s.march(t_end)
+            n = stage_end(h)[1]
+            out.append((K_SCALE * n, stage_end(h, "N1")[1] / n))
+        R6_CACHE[key] = 2 * np.array(out[1]) - np.array(out[0])
+    return R6_CACHE[key]
+
+
+K_SCALE = (4 * math.pi) ** (-1 / 5) * 3 ** (-2 / 5)      # k over N/(rho t*)
+
+
+def part_r6(cfg, M):
+    """R6: other capture rules, and the radicals of a particle counted from its birth."""
+    f = 1.01                              # step of the logarithmic derivative in the micelle radius
+    for rule, p, rm, t_end in (("radius", cfg.cap_p[0], R_M, 1.8), ("number", cfg.cap_p[1], R_M_LIMIT, 40.0)):
+        k, up, dn = (K_SCALE * stage_size_capture(x, p, 4000, t_end)[1] for x in (rm, rm * f, rm / f))
+        d = math.log(up / dn) / (2 * math.log(f))        # d ln k/d ln(r_m/R*)
+        # R* ~ (a_s S)^(1/5) (mu/rho)^(1/5) at a fixed micelle radius
+        M[f"r6_{rule}_k"], M[f"r6_{rule}_exp_aS"], M[f"r6_{rule}_exp_rho"] = k, 0.6 - d / 5, 0.4 + d / 5
+    M["r6_radius_route_gap"] = abs(r6_pbe(cfg, "size", cfg.cap_p[0], 1.75)[0] - M["r6_radius_k"])
+    M["r6_birth_k_upper"] = stage_closed(cfg.stage, find_roots=find_roots)["k_upper"] * cfg.growth[1] ** (-2 / 5)
+    M["r6_birth_k_lower"], M["r6_birth_nbar_end"] = r6_pbe(cfg, "birth", cfg.growth, 1.71)
+    ctl = r6_pbe(cfg, "birth", (1.0, 1.0), 1.71)[0]
+    M["r6_control_k"] = ctl
+    M["r6_control_gap"] = abs(ctl - stage_closed(STAGE, find_roots=find_roots)["k_lower"])
+
+
+ALL = ("p1", "rec", "stage", "pbe1600", "ladder", "comp", "r6")
 
 
 def study(cfg, parts=ALL):
@@ -666,6 +753,8 @@ def study(cfg, parts=ALL):
         pbe_ladder(cfg, M)
     if "comp" in parts:
         part_comp(cfg, M)
+    if "r6" in parts:
+        part_r6(cfg, M)
     return M
 
 
@@ -729,15 +818,21 @@ say("**The plateau.** At $m$ = 0.01 the slope falls to <<sm:.5f>> at $\\alpha$ =
     "The boundary sits at $m$ = 1/2 because the large-$\\alpha$ slope is "
     "$s = \\tfrac12 + (2m - 1)/(4a) + O(a^{-2})$ with $a = \\sqrt{8\\alpha}$, below 1/2 for $m < 1/2$ "
     "and above it for $m > 1/2$; at $m$ = <<mq:.1f>> and $\\alpha$ = <<aq:.0e>> it gives $s - 1/2$ = "
-    "<<dv:.4e>>, within <<ag:.1e>> (relative) of the asymptote. This is the paper's "
-    "\"transition from case 1 to case 3 without ever realizing case 2\" (p. 596), with the "
-    "exact boundary at $k_0 a = k_t/2$, where the paper asks only that $k_0a$ \"must be much smaller "
-    "than $k_t$\" (p. 596).",
+    "<<dv:.4e>>, within <<ag:.1e>> (relative) of the asymptote. This boundary belongs to the "
+    "approach to Case 3, not to Case 2: the dip lies at $\\bar n$ = <<d3:.3f>> for $m$ = <<mq:.1f>> "
+    "and at <<d49:.3f>> for $m$ = <<md:.2f>>. For Case 2 the paper's condition is the relevant one: "
+    "$k_0a$ \"must be much smaller than $k_t$\", or the rate goes \"from case 1 to case 3 without "
+    "ever realizing case 2\" (p. 596). The threshold in $m$ above agrees with it.",
+    d3=M["r1_m03_dip_nbar"], d49=M["r1_m049_dip_nbar"], md=M_DIP,
     sm=M["r1_T_min_slope"], am=M["r1_T_alpha_min_slope"], mp=M["r1_m_plateau_01"],
     ns=M["r1_scan_n_m"], nm=M["r1_scan_n_min"], nb=M["r1_scan_n_below_half"],
     nab=M["r1_scan_n_m"] - M["r1_scan_n_below_half"], na=M["r1_scan_n_min_at_or_above_half"],
     s5=M["v2_slope_m_half"], mq=M_ASYM, s3=M["r1_m03_min_slope"], aq=ALPHA_ASYM, dv=M["r1_asym_dev"],
     ag=M["r1_asym_gap"])
+say("This slope is the response to the entry rate at fixed $m$. A particle that grows at a fixed "
+    "entry rate $\\rho'/N$ has $\\alpha \\propto v$ and $m \\propto v^{2/3}$, and the smallest slope "
+    "$d\\ln\\bar n/d\\ln v$ along that path is at most 0.1 for $m \\le$ <<ms:.5f>> ($m$ taken where "
+    "the slope is smallest).", ms=M["r1_size_m_plateau_01"])
 say("**Eqs. 7 and 8.** The ratio of termination in particles to $2(\\rho'/N)N_1$ is <<r7:.6f>> at T "
     "against its $\\alpha \\to 0$ limit $1/(1+m)$ = <<l7:.6f>>. Read with re-entry (A3), eq. 8 at "
     "$\\alpha_0$ = 1e-6 gives $\\alpha$ = <<a8:.6e>> and $\\bar n$ = <<n8:.6e>>, <<r8:.6f>> times "
@@ -781,15 +876,18 @@ say("The relative error of $\\bar n$ decreases with $\\beta$ over 1 to 1000 for 
 # %%
 say("The constant of eq. 26 is exactly $5^{3/5}/(3(4\\pi)^{1/5})$ = <<k:.6f>>, <<h:.2f>> half-units "
     "from the printed 0.53. The constant of eq. 30, $(4\\pi)^{1/3}3^{2/3}\\Gamma(5/3)$ = <<c:.6f>>, is "
-    "<<hc:.2f>> half-units from the printed 4.36: it rounds to 4.37, so the printed value is "
-    "truncated. Scaled, the upper bound ends Stage I at $t_1/t^\\ast$ = <<t:.6f>>.",
-    k=M["r3_k_upper"], h=M["r3_hu_k_upper"], c=M["r3_c_y"], hc=M["r3_hu_c_y"], t=M["r3_ts1_upper"])
+    "<<hc:.2f>> half-units from the printed 4.36: it rounds to 4.37. The printed value equals the "
+    "exact one cut, and also the product of its three factors rounded to three figures, "
+    "<<c3:.4f>>; which of the two happened is not established. Scaled, the upper bound ends Stage I at $t_1/t^\\ast$ = <<t:.6f>>.",
+    c3=M["r3_c_y_three_figures"], k=M["r3_k_upper"], h=M["r3_hu_k_upper"], c=M["r3_c_y"], hc=M["r3_hu_c_y"], t=M["r3_ts1_upper"])
 say("**Exponents.** Dimensional analysis alone ($N$ per cm$^3$, $\\rho$ per cm$^3$ s, $\\mu$ "
     "cm$^3$/s, $a_sS$ per cm) leaves $N = k\\rho^x\\mu^{-x}(a_sS)^{3-6x}$ with one free exponent. "
     "An area law $a \\propto (t-\\tau)^q$ gives $N \\propto \\rho^{q/(q+1)}(a_sS)^{1/(q+1)}$, and the "
-    "Case 2 sphere ($q$ = 2/3) fixes $\\rho$ <<x:.6f>>, $a_sS$ <<z:.6f>>, $\\mu$ <<y:.6f>>, "
-    "<<n:d>> of 3 as printed, with the dimensional residual <<d:.0e>>. The exponents rest on "
-    "the growth premise alone, not on the capture rule, which sets only $k$.",
+    "sphere at constant $dv/dt$ ($q$ = 2/3) fixes $\\rho$ <<x:.6f>>, $a_sS$ <<z:.6f>>, $\\mu$ <<y:.6f>>, "
+    "<<n:d>> of 3 as printed, with the dimensional residual <<d:.0e>>. They follow from "
+    "the growth premise for every capture rule in which the micelles' share of the radicals depends "
+    "only on $A_p/a_sS$, as in both of the paper's rules; such a rule sets only $k$. A rule with "
+    "another length in it changes them (R6).",
     x=M["r3_exp_rho"], z=M["r3_exp_aS"], y=M["r3_exp_mu"], n=M["r3_n_exponents_as_printed"],
     d=max(M["r3_dimension_residual"], 1e-16))
 
@@ -800,10 +898,10 @@ say("**Exponents.** Dimensional analysis alone ($N$ per cm$^3$, $\\rho$ per cm$^
 say("The Laplace transform of (28) gives (29) directly. $E_{5/3}(y)$ changes sign once on "
     "[-3, 0], at $y_1$ = <<y:.6f>> (<<hy:.2f>> half-units from the printed -2.13). The five printed "
     "terms of (29) alone put the root at <<y4:.6f>> (<<hy4:.2f>> half-units): \"By using a method of "
-    "successive approximation\" (p. 598): the five-term root rounds to <<y4:.2f>> but, cut as the constants of eq. 30 and $t_1$ are, it is the printed -2.13, so the digits do not show how many terms the method used; the sum to $n$ = <<k29:d>> is "
+    "successive approximation\" (p. 598): the five-term root rounds to <<y4:.2f>> but, cut, it is the printed -2.13, so the digits do not show how many terms the method used; the sum to $n$ = <<k29:d>> is "
     "the shortest from which every longer sum rounds to -2.13. The $t_1$ constant "
     "$(-y_1/4.366)^{3/5}$ is <<t:.6f>> (<<ht:.2f>> half-units from the printed 0.650; from the printed "
-    "2.13 and 4.36, <<tp:.6f>>, <<htp:.2f>> half-units): truncated again, 0.651 by rounding either way. "
+    "2.13 and 4.36, <<tp:.6f>>, <<htp:.2f>> half-units): equal to the cut value again, 0.651 by rounding either way. "
     "The bracket of (26a) is $E_{5/3,2}(y_1)$ = <<b:.6f>> and $k$ = <<k:.6f>>, <<hk:.2f>> half-units from "
     "0.370 (the printed chain 0.650 $E_{5/3,2}$(-2.13) gives <<kp:.6f>>, <<hkp:.2f>> half-units). The "
     "printed terms to $n$ = 4 give <<b4:.6f>>, to $n$ = 3 <<b3:.6f>>, to $n$ = 2 <<b2:.6f>> ($k$ "
@@ -849,7 +947,7 @@ say("On <<l0:d>> to <<l1:d>> cells (CFL 1) the stage end, a root in time of a sp
     "<<cl:.9f>> the gaps are below 1e-7, a chosen bound (here <<au:.0e>>, "
     "<<al:.0e>>, <<bu:.0e>> and <<bl:.0e>>), against error estimates of the finest grid of "
     "<<etu:.1e>>, <<etl:.1e>>, <<enu:.1e>> and <<enl:.1e>>. The largest gap is <<fr:.0e>> of its "
-    "error estimate, so the plan's rule (gaps within ten error estimates) could not fail here; "
+    "error estimate, so a limit of ten error estimates could not fail here; "
     "the bound is chosen from the gaps' size instead. The route "
     "that does not use eqs. 25a and 28 reproduces both bounds: the step from growth and nucleation to "
     "the paper's integral equation holds.",
@@ -862,6 +960,57 @@ say("On <<l0:d>> to <<l1:d>> cells (CFL 1) the stage end, a root in time of a sp
     fr=max(M[f"r5_{k}_ext_gap"] / M[f"r5_{k}_err_est"] for k in ("upper_t1", "lower_t1", "upper_Nt1", "lower_Nt1")))
 say("Physical scale, once: $t^\\ast = (a_sS/\\rho\\theta)^{3/5}$ and $N = k(\\rho/\\mu)^{2/5}(a_sS)^{3/5}$ "
     "with $k = (4\\pi)^{-1/5}3^{-2/5}N/(\\rho t^\\ast)$; the page uses no physical value.")
+
+# %% [markdown]
+# ### R6: two premises behind the law
+#
+# **The capture rule.** Both of the paper's rules depend on $A_p/a_sS$ alone. The paper
+# expects something else from diffusion: "the number entering a particle will be
+# proportional to the radius", which "introduces some difficult complications into the
+# problem" (p. 597). Such a rule brings in the micelle radius $r_m$. For capture
+# proportional to $r^p$, with $(a_sS - A_p)/4\pi r_m^2$ micelles, the micelles' share is
+#
+# $$\frac{1}{\rho}\frac{dN}{dt} = \frac{1-A_p/a_sS}{1-A_p/a_sS + (r_m/R^\ast)^{2-p}X},\qquad
+#   X = \int_0^{t/t^\ast} s^{p/3}\,\frac{1}{\rho}\frac{dN}{dt}\Big|_{t/t^\ast - s}ds,\qquad
+#   R^\ast = \Big(\frac{3\mu t^\ast}{4\pi}\Big)^{1/3},$$
+#
+# and $p = 2$ is the paper's area rule. $k$ then depends on $r_m/R^\ast$, and since
+# $R^\ast \propto (a_sS)^{1/5}(\mu/\rho)^{1/5}$, the exponents at a fixed $r_m$ change with it.
+# The end of that road can be read by scaling, for capture by number ($p = 0$, every
+# micelle and particle alike) when the particles catch nearly all radicals:
+#
+# 1. $dN/dt \approx \rho\,n_m/N$ with $n_m \propto a_sS/r_m^2$ micelles, so $N^2 \sim \rho\,a_sS\,t/r_m^2$;
+# 2. the micelles are gone when $N(\mu t)^{2/3} \sim a_sS$, so $t \sim (a_sS/N)^{3/2}/\mu$;
+# 3. together $N^{7/2} \sim \rho\,(a_sS)^{5/2}/(\mu\,r_m^2)$: exponents 5/7 for $a_sS$ and 2/7 for $\rho$.
+#
+# **The radicals of a young particle.** Part I is a steady state, reached after a particle
+# has caught several radicals. In Part II a particle is born when a radical enters a
+# micelle (p. 596), so it starts with one radical, not with half a radical. Under eq. 21
+# all radicals go to micelles while any are left: no particle catches a second one, every
+# particle grows at $2\mu$ all through Stage I, and since $N \propto \mu^{-2/5}$ the constant is
+# multiplied by $2^{-2/5}$. Under the area rule a particle catches radicals at the rate
+# $\rho a/a_sS$, and each catch switches it between one radical and none (instant
+# termination, $\beta \to \infty$, and no desorption, $m = 0$: the conditions of Case 2 met in
+# full). `model.StageIRadicals` solves that balance. This consequence of the premises was
+# not found in the paper.
+
+# %%
+say("**Capture proportional to radius.** At $r_m/R^\\ast$ = <<rm:.2f>>, $k$ = <<k:.4f>>, between the paper's "
+    "two values, and the local exponents are <<a:.3f>> for $a_sS$ and <<b:.3f>> for $\\rho$ (and "
+    "minus that for $\\mu$). The population balance with this inflow, on <<n0:d>> and <<n1:d>> cells and "
+    "extrapolated, gives the same $k$ to better than 1e-5 (here <<g:.0e>>). Capture by number at "
+    "$(r_m/R^\\ast)^2$ = <<c:.0f>>, a micelle far larger than the particles, chosen only to approach the limit, gives "
+    "<<a0:.3f>> and <<b0:.3f>>, against 5/7 = <<l0:.3f>> and 2/7 = <<l1:.3f>>.",
+    rm=R_M, k=M["r6_radius_k"], a=M["r6_radius_exp_aS"], b=M["r6_radius_exp_rho"], n0=R6_CELLS[0],
+    n1=R6_CELLS[1], g=max(M["r6_radius_route_gap"], 1e-16), c=R_M_LIMIT**2, a0=M["r6_number_exp_aS"],
+    b0=M["r6_number_exp_rho"], l0=5 / 7, l1=2 / 7)
+say("**Radicals counted from birth.** With $\\mu$ the growth rate at half a radical, eq. 21 gives "
+    "$k$ = <<ku:.4f>> instead of <<pu:.4f>>, and capture by area <<kl:.4f>> instead of <<pl:.4f>>; "
+    "the mean over the particles is still <<nb:.3f>> radicals when the micelles run out. The "
+    "exponents stay 2/5 and 3/5, because no other scale enters. As a control, the same "
+    "code with constant $dv/dt$ returns <<kc:.4f>>, within 1e-5 (here <<gc:.0e>>) of the closed form "
+    "of eq. 26a.", ku=M["r6_birth_k_upper"], pu=M["r3_k_upper"], kl=M["r6_birth_k_lower"],
+    pl=M["r4_k_lower"], nb=M["r6_birth_nbar_end"], kc=M["r6_control_k"], gc=max(M["r6_control_gap"], 1e-16))
 
 # %% [markdown]
 # ## Validation
@@ -914,8 +1063,11 @@ STRUCTURAL = {"v1_sum_p": "sum p = 1 is the replaced equation itself",
               "r1_scan_n_below_half": "scanned m values below 1/2", "v1_map_n_points": "7 m values times 17 alpha values",
               "r34_n_printed": "five printed Stage I constants",
               "r5_upper_Ap1_exact": "1/(q + 1), a formula"}
-BOUNDS = {"v1_T_gap": (None, 1e-12, "identity", "recursion against closed form (plan stop rule)"),
+BOUNDS = {"v1_T_gap": (None, 1e-12, "identity", "recursion against closed form"),
           "v1_map_gap_max": (None, 1e-11, "identity", "recursion against closed form over the map"),
+          "v1_m30_gap_max": (None, 1e-11, "identity", "recursion against closed form at m = 30"),
+          "r6_radius_route_gap": (None, 1e-5, "chosen", "extrapolated population balance against quadrature"),
+          "r6_control_gap": (None, 1e-5, "chosen", "two-state balance with constant dv/dt against eq. 26a"),
           "v1_sum_p": (None, 1e-14, "identity", STRUCTURAL["v1_sum_p"]),
           "v1_radical_balance": (None, 1e-15, "identity", "alpha(1 - p_nmax) = m nbar + 2 sum n(n-1) p_n"),
           "v1_eq0_residual_max": (None, 1e-14, "identity", "sum of eq. 1 over n is zero"),
@@ -929,14 +1081,14 @@ BOUNDS = {"v1_T_gap": (None, 1e-12, "identity", "recursion against closed form (
           "r3_dimension_residual": (None, 1e-14, "identity", "N in cm^-3 from rho, mu, a_s S"),
           "r4_ml_last_term": (None, 1e-16, "tolerance", "series stopped below 1e-17 relative"),
           "v3_upper_N_conservation": (None, 1e-12, "identity", STRUCTURAL["v3_upper_N_conservation"]),
-          "v3_finest_over_roundoff": (100.0, None, "chosen", "plan: finest difference 100 times round-off"),
+          "v3_finest_over_roundoff": (100.0, None, "chosen", "finest difference at least 100 times round-off"),
           "r1_asym_gap": (None, 1e-3, "chosen", "asymptote of the slope: O(1/a) remainder and round-off at a = 2828")}
 for k in ORDER_KEYS:
     BOUNDS[f"v3_{k}_order_min"] = (0.9, 1.1, "theory", "first-order upwind and implicit Euler: 1")
     BOUNDS[f"v3_{k}_order_max"] = (0.9, 1.1, "theory", "first-order upwind and implicit Euler: 1")
-    BOUNDS[f"r5_{k}_ext_gap"] = (None, 1e-7, "chosen", "Richardson remainder O(dv^2) on 12800 and 25600 cells; the plan's ten error estimates could not fail")
+    BOUNDS[f"r5_{k}_ext_gap"] = (None, 1e-7, "chosen", "Richardson remainder O(dv^2) on 12800 and 25600 cells; ten error estimates could not fail")
 EXACT = {"r1_scan_n_m", "r1_scan_n_below_half", "r1_scan_n_min", "r1_scan_n_min_at_or_above_half", "r1_scan_n_at_or_above_half", "r2_n_printed_coef_exact",
-         "r2_n_appendix_coef_exact", "r2_errors_decrease", "v1_T_nmax", "v1_nmax_alpha1e4",
+         "r2_n_appendix_coef_exact", "r2_errors_decrease", "v1_T_nmax", "v1_nmax_alpha1e4", "v1_m100_n_nan",
          "v1_map_n_points", "r3_n_exponents_as_printed", "r34_n_printed", "r4_min_terms_29",
          "r4_min_terms_26a"}
 COUNTS = {"r34_n_round": 0.05}
@@ -973,6 +1125,9 @@ register(M)
 for k in ORDER_KEYS:     # the error estimates are printed beside the gaps; their size is the ladder's
     claims.bound(f"r5_{k}_err_est", M[f"r5_{k}_err_est"], max=1e-4, basis="chosen",
                  note="Richardson error estimate on 1600 to 25600 cells")
+for lit, name in (("0.3045", "r6_birth_k_lower"), ("0.400", "r6_birth_k_upper"),      # the opening
+                  ("0.383", "r6_radius_exp_rho"), ("0.617", "r6_radius_exp_aS")):     # and Reuse
+    claims.says(lit, name)
 
 # %% [markdown]
 # ### The break table
@@ -1017,7 +1172,10 @@ DEFECTS = [
     ("recursion companion at alpha 1e-9 high", replace(C0, comp_alpha=1 + 1e-9), ("rec",)),
     ("PBE ladder 200 to 3200 cells (pre-asymptotic)", replace(C0, ladder=(200, 400, 800, 1600, 3200)), ("stage", "ladder")),
     ("Mittag-Leffler series stopped at 1e-8", replace(C0, stage=Stage(ml_tol=1e-8)), ST),
-    ("PBE inflow off by 50 dv^(1/2) % (grid-dependent)", replace(C0, inflow_defect=0.5), ("stage", "ladder")),
+    ("PBE inflow off by 50 dv^(1/2) % (grid-dependent)", replace(C0, inflow_defect=0.5), ("stage", "ladder", "r6")),
+    ("capture by area in both rules of R6", replace(C0, cap_p=(2.0, 2.0)), ("r6",)),
+    ("a particle grows at mu whatever it holds", replace(C0, growth=(1.0, 1.0)), ("r6",)),
+    ("slope in v with m held fixed", replace(C0, size_exp=0.0), P1),
     ("PBE companion with inflow 1e-6 high", replace(C0, comp_scale=1 + 1e-6), ("comp",)),
     printed_row("c_y_eq30", "4.38", ST),
     printed_row("y1", "-2.15", ST),
@@ -1033,7 +1191,7 @@ DEFECTS = [
 # the eq. 13 row runs the construction from n = 2; it is a reading of Appendix I, so it is
 # injected by wrapping the two construction functions the study calls
 EQ13_ROW = "eq. 13 also at n = 2"
-CONTROLS = [("control: clean rerun of the cheap parts", C0, ("p1", "stage"))]
+CONTROLS = [("control: clean rerun of the cheap parts", C0, ("p1", "stage", "r6"))]
 claims.define_rows([r_ for r_, _, _ in CONTROLS + DEFECTS])
 BREAK, CRASH = [], set()
 _app_nbar, _app_series = appendix_nbar, appendix_series
@@ -1091,7 +1249,8 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # (`shapes_d`, assembled once), `construct_div`, and `pymrm.newton` for each implicit
 # Euler step with the analytic Jacobian (bidiagonal plus one dense row from the nonlocal
 # inflow). It is the route that does not use eqs. 25a and 28, so it tests the paper's step
-# from growth and nucleation to its integral equation. `pymrm.checks.find_roots` gives
+# from growth and nucleation to its integral equation. With another inflow or a second
+# density the same march gives R6. `pymrm.checks.find_roots` gives
 # every case boundary, the plateau threshold, the eq. 8 state, $y_1$ and the stage end as
 # the only root on its range; `pymrm.checks.observed_orders` gives the orders and the
 # extrapolated stage end.
@@ -1099,13 +1258,28 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %% [markdown]
 # ## Reuse
 #
-# - `model.nbar_closed(alpha, m)` is the exact mean radical number for any entry and
-#   desorption group (desorption proportional to $n$, no re-entry unless added as in A3);
-#   `model.recursion` handles other laws, at the cost of a truncation level.
-# - The Case 2 premise is a statement about $\beta$ and $m$, not about the system: check
-#   $\beta$ above the 10 % value of R1 and $m \ll \alpha = 1/\beta$ (both sides of eq. 10) before using $\bar n = 1/2$ or the $N$ law; $m \ll 1/2$ alone is not enough.
-# - `model.stage_closed(Stage(q=...))` gives the bounds for another area law; `StageIPBE`
-#   takes another nucleation rule in `inflow`, which is where a real micelle model goes.
+# - `model.nbar_closed(alpha, m)` is the exact mean radical number for desorption
+#   proportional to $n$ (no re-entry unless added as in A3), checked for $m$ up to 30 and
+#   $\alpha$ from 1e-8 to 100. At $m$ of 100 and more it returns nan at small $\alpha$;
+#   `model.recursion` still works there and handles other laws, at the cost of a
+#   truncation level.
+# - Case 2 needs $\beta$ above the 10 % value of R1 and $m \ll \alpha = 1/\beta$ (both sides of
+#   eq. 10); $m \ll 1/2$ alone is not enough. This is for the steady state of eq. 1.
+# - For the $N$ law that check is not sufficient: a Stage I particle is born with
+#   one radical and has had few entries. Even for $\beta \to \infty$ and $m = 0$, counting
+#   radicals from birth gives $k$ = 0.3045 for capture by area and 0.400 for eq. 21, with $\mu$
+#   the growth rate at half a radical, in place of the paper's 0.37 and 0.53. The law also
+#   needs a constant ratio of monomer to polymer in the particles (p. 597), and a capture
+#   rule without a length of its own (R6).
+# - `model.stage_closed(Stage(q=...), find_roots, y_lo=...)`, with `find_roots` from
+#   `pymrm.checks`, gives for an area law $a = \theta(t-\tau)^q$ the stage ends `ts1_upper` and
+#   `ts1_lower` in units of $t^\ast = (a_sS/\rho\theta)^{1/(q+1)}$, the number `Ns_lower` in units of
+#   $\rho t^\ast$ (for the upper bound it equals `ts1_upper`), and the exponents of $\rho$ and $a_sS$.
+#   `k_upper`, `k_lower`, `t1_const`, `c_y` and `exp_mu` hold only for $q = 2/3$, because they use the
+#   $\theta$ of eq. 23. When the lower-bound values are nan, lower `y_lo`: the default -3 is enough
+#   up to $q$ = 1.2, and -12 for $q$ = 2.
+# - `StageIPBE` takes another nucleation rule when a subclass overrides its method `inflow`,
+#   as `StageISizeCapture` does; `v_max` must exceed the stage end, or the micelles never run out.
 # - Related pages: `J5.3` (bulk free-radical kinetics), `J5.1` (moments), `J5.2`
 #   (Flory-Schulz), `J2.1` and `J2.2` (population balances), `J2.6` (coagulation).
 
