@@ -8417,9 +8417,10 @@ models:
       Joss et al.'s equilibrium shortcut for a four-step temperature swing cycle, applied to the step-shaped CO2 isotherms that
       Hefti et al. print for diamine-appended frameworks. The page rebuilds the shortcut's maps, then runs its adsorption step in a
       non-isothermal pymrm column with the gas flow as an unknown and changes one assumption at a time. It separates the uptake
-      lost to the heat of adsorption from that lost to mass transfer, finds how far the step must lie above the coolant
-      temperature, and shows in the full cycle that the recovery of one material falls at the shortcut's own step times and
-      returns with a shorter adsorption step and longer cooling, at a lower productivity.
+      lost to the heat of adsorption from that lost to mass transfer at the uptake rate the source assumes, finds how far the
+      step must lie above the coolant temperature, and shows in the full cycle that the recovery of one material falls at the
+      shortcut's own step times and returns with a shorter adsorption step at a lower productivity, of which longer cooling
+      as well keeps more.
     section: J
     status: published
     page: pages/J1.26-tsa-step-isotherm-shortcut/
