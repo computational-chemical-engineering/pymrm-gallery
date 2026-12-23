@@ -89,7 +89,7 @@ A plug-flow lane with an unaerated head end, internal mixed-liquor recycle
 this kind as tanks in series) and return sludge, because the paper says its
 hydrolysis model exists to produce "realistic space-time ... electron acceptor
 profiles". `construct_convflux_upwind` + `construct_div` for transport with an
-`{"outflow": True}` exit, `NumJac((n, 14))` + `newton` (bounded below by zero)
+`{"outflow": True}` exit, `NumJac((n, 14))` + `newton` (guard bound just below zero)
 for the steady state, and both returns inside the same Newton system: the inlet
 value enters through `shapes_d` and the outlet value is the exit-face row of the
 convection operator, so one solve replaces the fixed-point iteration on the
@@ -171,8 +171,9 @@ nothing in the validation depends on the choice.
 - **A fixed point on the inlet value contracts at about the returned share of the
   inlet** per iterate; placing the returns inside the Newton system removes the
   iteration.
-- **The rate expressions clip negative concentrations**, so Newton is
-  bounded below by zero, `bounds=(0, None)`.
+- **Oxygen decays to zero in the unaerated cells.** With rates clipped at zero and a Newton
+  bound at zero the iteration can stop on that bound on a fine grid. Rates that are smooth
+  through zero, with a guard bound just below it, `bounds=(-1e-3, None)`, converge.
 - **The PDF text layer is unusable** for this paper's tables: 1/Y_H comes out as
   `I / r~` and (4.57-Y_A)/Y_A as `4 . 5 7 - Y4 / Y,~`. Journal pages 506, 507 and
   513 were rendered at 600 dpi and read as images.

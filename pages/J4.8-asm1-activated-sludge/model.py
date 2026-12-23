@@ -213,7 +213,7 @@ def rates(c, p, ix):
     ----------
     c : numpy.ndarray
         Concentrations, shape ``(..., n_components)``, g m-3 (alkalinity in
-        mol m-3); negative values are read as zero.
+        mol m-3). Smooth through zero, so a trace of round-off below it is harmless.
     p : dict
         Kinetic parameters by the paper's symbols. An extra ``K_ALK`` (mol
         m-3) multiplies the nitrification rate by ``S_ALK / (K_ALK + S_ALK)``;
@@ -227,7 +227,7 @@ def rates(c, p, ix):
         ``rho_j``, shape ``(..., 8)``, g COD m-3 d-1 (process 6 in g N).
     """
     def q(name):
-        return np.maximum(c[..., ix[name]], 0.0)
+        return c[..., ix[name]]
     S_S, S_O, S_NO, S_NH, S_ND = q("S_S"), q("S_O"), q("S_NO"), q("S_NH"), q("S_ND")
     X_S, X_BH, X_BA, X_ND = q("X_S"), q("X_BH"), q("X_BA"), q("X_ND")
     ox = S_O / (p["K_OH"] + S_O)                      # oxygen switch, eq. (4)
@@ -394,9 +394,9 @@ class Lane:
         return g, self.A - jac_s
 
     def _newton(self, fun, c0, tol, maxfev):
-        # concentrations are bounded below by zero: the clipped rates of Table 1
-        # give no restoring term below it (pitfalls P9)
-        sol = newton(fun, c0, maxfev=maxfev, tol=tol, stagnation=True, bounds=(0.0, None))
+        # guard bound below zero (pitfalls P9): it stops overshoots towards the poles of the
+        # Monod terms; at zero it would hold the oxygen of the unaerated cells, which decays to 0
+        sol = newton(fun, c0, maxfev=maxfev, tol=tol, stagnation=True, bounds=(-1e-3, None))
         if not sol.success:
             raise RuntimeError(f"lane newton failed (n={self.n}): {sol.message}")
         return sol

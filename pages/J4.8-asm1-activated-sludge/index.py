@@ -345,8 +345,9 @@ for k in ("Y_H", "Y_A", "f_P", "i_XB", "i_XP", "mu_hat_H", "K_S", "K_OH", "K_NO"
 # the same convection operator. Both returns are then one more constant sparse
 # matrix in the Newton system: one solve, every operator assembled once. The
 # nitrate arriving at the anoxic zone is *predicted* by the nitrification
-# downstream, not assumed. **The rate expressions clip negative concentrations**,
-# so Newton is bounded below by zero, `bounds=(0, None)`.
+# downstream, not assumed. **Oxygen decays to zero in the unaerated cells**, so the
+# rates are written smooth through zero and Newton gets a guard bound just below it,
+# `bounds=(-1e-3, None)`; a bound at zero would hold those cells and stop the iteration.
 #
 # **What is specified rather than predicted.** The solids of the return sludge, and
 # with them the mixed-liquor solids entering the lane. In a real plant they are set by

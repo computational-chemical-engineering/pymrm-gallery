@@ -81,18 +81,18 @@
     },
     "lane_otr": {
       "kind": "value",
-      "value": 666.6722513267539,
+      "value": 666.6722513267541,
       "rtol": 0.05,
       "unit": "g O2 m-3 d-1"
     },
     "xbh_change_one_pass": {
       "kind": "value",
-      "value": -0.022814428754697302,
+      "value": -0.022814428754697413,
       "rtol": 0.05
     },
     "reactor_charge_balance": {
       "kind": "bound",
-      "value": 3.552713678800501e-14,
+      "value": 1.4210854715202004e-14,
       "max": 1e-08,
       "basis": "identity",
       "unit": "g m-3 d-1",
@@ -100,7 +100,7 @@
     },
     "reactor_nitrogen_balance": {
       "kind": "bound",
-      "value": 9.094947017729282e-13,
+      "value": 4.547473508864641e-13,
       "max": 1e-08,
       "basis": "identity",
       "unit": "g m-3 d-1",
@@ -108,26 +108,26 @@
     },
     "reactor_cod_leak": {
       "kind": "value",
-      "value": 0.2127165198980947,
+      "value": 0.21271651990900864,
       "rtol": 0.05,
       "unit": "g m-3 d-1"
     },
     "reactor_cod_leak_grid_change": {
       "kind": "value",
-      "value": 0.0016958867474181627,
+      "value": 0.001695886661842172,
       "rtol": 0.05,
       "note": "relative change of the COD leak from n = 75 to n = 300"
     },
     "reactor_cod_leak_vs_prediction": {
       "kind": "bound",
-      "value": 3.806641873665139e-11,
+      "value": 6.586842838275452e-11,
       "max": 1e-08,
       "basis": "identity",
       "note": "identity of a conservative scheme at a converged solve: the leak is the matrix's two residuals times the rates, to round-off, max over grids"
     },
     "reactor_cod_leak_exact_factors": {
       "kind": "bound",
-      "value": 7.275957614183426e-12,
+      "value": 1.8189894035458565e-11,
       "max": 1e-08,
       "basis": "identity",
       "unit": "g m-3 d-1",
@@ -135,12 +135,12 @@
     },
     "reactor_cod_leak_fraction_of_otr": {
       "kind": "value",
-      "value": 0.0003190721069832508,
+      "value": 0.0003190721069996215,
       "rtol": 0.05
     },
     "zg_last_cell_balance": {
       "kind": "bound",
-      "value": 4.547473508864641e-13,
+      "value": 2.842170943040401e-14,
       "max": 1e-08,
       "basis": "identity",
       "unit": "g m-3 d-1",
@@ -148,39 +148,39 @@
     },
     "zg_last_cell_cod_shift": {
       "kind": "value",
-      "value": 0.5308724530004838,
+      "value": 0.5308724529932078,
       "rtol": 0.05,
       "unit": "g m-3 d-1"
     },
     "lane_order_min": {
       "kind": "bound",
-      "value": 0.9346941320353636,
+      "value": 0.9346941320487636,
       "min": 0.9,
       "basis": "theory",
       "note": "first-order upwind; outlet S_NH and S_ND, successive differences, n = 100 to 1600"
     },
     "lane_order_max": {
       "kind": "bound",
-      "value": 1.01712457430846,
+      "value": 1.017124574337626,
       "max": 1.1,
       "basis": "theory",
       "note": "first-order upwind; outlet S_NH and S_ND, successive differences, n = 100 to 1600"
     },
     "lane_order_preasymptotic_max": {
       "kind": "bound",
-      "value": 0.7634242728205103,
+      "value": 0.7634242728883981,
       "max": 0.8,
       "basis": "chosen",
       "note": "the other outlet values are not in the asymptotic range on n = 100 to 1600"
     },
     "tn_grid_change": {
       "kind": "value",
-      "value": 0.007047342897848807,
+      "value": 0.007047342897831044,
       "rtol": 0.05
     },
     "lane_order_roundoff_margin": {
       "kind": "bound",
-      "value": 9846201.445862236,
+      "value": 9846201.445373738,
       "min": 1000.0,
       "basis": "tolerance",
       "note": "finest successive difference over max(newton tol, eps |q|)"
@@ -192,12 +192,12 @@
     },
     "picard_contraction": {
       "kind": "value",
-      "value": 0.8336890171486847,
+      "value": 0.8336890163030375,
       "rtol": 0.05
     },
     "recycle_routes_gap": {
       "kind": "bound",
-      "value": 5.661114244048804e-09,
+      "value": 5.661149771185592e-09,
       "max": 1e-08,
       "basis": "tolerance",
       "unit": "g m-3",
@@ -213,50 +213,50 @@
     },
     "alk_linearity_dev": {
       "kind": "bound",
-      "value": 6.439293542825908e-15,
+      "value": 6.994405055138486e-15,
       "max": 1e-08,
       "basis": "identity",
       "note": "alkalinity is read by no rate: a passive tracer"
     },
     "tn_optimum_fraction": {
       "kind": "value",
-      "value": 0.49929632694327275,
+      "value": 0.4992963269430424,
       "rtol": 0.05
     },
     "tn_at_optimum": {
       "kind": "value",
-      "value": 10.590390466531703,
+      "value": 10.590390466531716,
       "rtol": 0.05,
       "unit": "g N m-3"
     },
     "tn_at_optimum_fine": {
       "kind": "value",
-      "value": 10.466397496078251,
+      "value": 10.466397496077846,
       "rtol": 0.05,
       "unit": "g N m-3",
       "note": "the fraction of tn_optimum_fraction on 1600 cells"
     },
     "n_out_soluble": {
       "kind": "value",
-      "value": 51.62625815987287,
+      "value": 51.62625815987283,
       "rtol": 0.05,
       "unit": "g N m-3",
       "note": "base lane, 30 % unaerated, dinitrogen included; the raw water brings 45"
     },
     "tn_no_anoxic": {
       "kind": "value",
-      "value": 47.20855290455574,
+      "value": 47.20855290455564,
       "rtol": 0.05,
       "unit": "g N m-3"
     },
     "tn_reduction_at_optimum": {
       "kind": "value",
-      "value": 0.7756679708453909,
+      "value": 0.7756679708453902,
       "rtol": 0.05
     },
     "alk_need_f0": {
       "kind": "value",
-      "value": 6.459901887767019,
+      "value": 6.4599018877670185,
       "rtol": 0.05,
       "unit": "mol m-3"
     },
@@ -268,13 +268,13 @@
     },
     "alk_need_f50": {
       "kind": "value",
-      "value": 3.3991489936555648,
+      "value": 3.3991489936555626,
       "rtol": 0.05,
       "unit": "mol m-3"
     },
     "alk_need_charge_gap": {
       "kind": "bound",
-      "value": 8.43769498715119e-15,
+      "value": 7.993605777301127e-15,
       "max": 1e-08,
       "basis": "identity",
       "unit": "mol m-3",
@@ -282,17 +282,17 @@
     },
     "ka_snd_rel_change": {
       "kind": "value",
-      "value": -0.7918623958760374,
+      "value": -0.7918623958760375,
       "rtol": 0.05
     },
     "ka_tn_rel_change": {
       "kind": "value",
-      "value": 0.1368805728773188,
+      "value": 0.1368805728773217,
       "rtol": 0.05
     },
     "ka_soluble_n_rel_change": {
       "kind": "value",
-      "value": -0.0036442941656796846,
+      "value": -0.003644294165677242,
       "rtol": 0.05
     }
   },
