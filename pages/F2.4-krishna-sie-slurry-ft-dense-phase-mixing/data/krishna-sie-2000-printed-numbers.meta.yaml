@@ -21,8 +21,8 @@ provenance_tier:
   tier: 6
   note: >
     Printed parameters and stated numbers. Table 1 gives the operating conditions and properties of the commercial
-    reactor; the closures' constants are the authors' fits or those of the works they cite (Krishna et al., Collins,
-    Riquarts, Yates and Satterfield as cited; not consulted).
+    reactor; the closures' constants are the authors' fits or those of the works they cite (Krishna et al., Collins and
+    Riquarts as cited, not consulted; Yates and Satterfield 1991, whose rate is in moles of H2 plus CO, p. 168).
 acquisition:
   method: table
   date: 2026-12-20

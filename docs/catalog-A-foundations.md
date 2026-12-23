@@ -236,7 +236,7 @@ problem would fill that gap in the meantime.
 | C2.16 | Propylene ammoxidation | — | Mars–van Krevelen industrial case | T2 | P3 |
 | C2.17 | Methanation / Sabatier | Koschany et al., *Applied Catalysis B: Environmental* 181 (2016) | Power-to-gas relevance | T2 | P1 |
 | C2.18 | CO2 hydrogenation to methanol/DME | Ng et al., *Chemical Engineering Science* 54 (1999) | Modern, active field | T3 | P2 |
-| C2.19 | Ethanol dehydrogenation | (in this suite's teacher exercises) | Already has an exercise to build from | T2 | P1 |
+| C2.19 | Ethanol dehydrogenation | Franckaerts & Froment, *Chem. Eng. Sci.* 19 (1964) 807 | Printed Arrhenius lines tested against their own tables; 29 conversions recalculated in a plug-flow reactor | T2 | P1 |
 | C2.20 | Claus process | — | Industrial sulfur recovery | T2 | P3 |
 | C2.21 | Methanol synthesis kinetic models compared on one data set | Slotboom et al., *Chemical Engineering Journal* 389 (2020) | Outlet methanol and CO2 conversion per kinetic model | T1 | P1 |
 | C2.22 | CO-insertion Fischer-Tropsch with full product distribution | Todic et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Carbon-number distribution and olefin/paraffin ratio | T1 | P1 |

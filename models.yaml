@@ -1262,13 +1262,15 @@ models:
     slug: edwards-richardson-dispersion
     title: "Where the axial dispersion coefficient comes from: Edwards & Richardson's packed bed"
     description: >
-      The experimental side of axial dispersion: a pulse of argon in air, two
-      response curves, and the two-point moment method that turns them into D_L.
-      The whole measurement is simulated in pymrm and inverted with the paper's own
-      equations, which shows how much of a fitted dispersion coefficient can be the
-      grid; the correlation is tested against 55 points digitised from Figure 9,
-      against the null that has no radial-mixing term, and against the paper's own
-      fine-particle failure.
+      Gas spreads along a packed bed by molecular diffusion at low Reynolds number
+      and by mixing in the pores at high. Edwards and Richardson's correlation for
+      argon in air follows the 55 points read from their figure to 11.75 % on average
+      for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low
+      Reynolds number, and another laboratory's curve for air gives a dispersion
+      coefficient 2 to 3 times larger at Re of 1 to 4. The
+      pulse experiment is simulated in pymrm and inverted with the paper's two-point
+      moment method, which shows how much of a fitted dispersion coefficient can be
+      the grid.
     section: A
     status: published
     page: pages/A2.5-edwards-richardson-dispersion/
@@ -1636,7 +1638,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5]
+    related: [A2.1, A2.5, J6.9]
 
   - id: A3.1
     slug: whitman-two-film
@@ -3415,7 +3417,7 @@ models:
 
   - id: B2.3
     slug: levenspiel-deactivation-classes
-    title: "Levenspiel's four deactivation classes: which reactor can tell them apart"
+    title: "Levenspiel's four deactivation classes: what one run hides and a second run shows"
     description: >
       Levenspiel (1972) sets out the four broad classes of catalyst deactivation -
       parallel, series, side-by-side, independent - as nth-order kinetics with
@@ -3429,10 +3431,25 @@ models:
       four printed branches d = 0, 1, 2, 3 - and then measures the question the
       paper poses, by solving all four classes in all four of its batch-solids
       contactings and fitting every class to every other class's response (64
-      fits, all parameters free). The answer is harder than the taxonomy suggests.
+      fits, all parameters free). ONE run at ONE flow rate hardly shows the class;
+      a second run at half the flow rate does, with the reaction order known: one set of constants for both runs
+      then leaves at least 1.69e-2 <!-- claim: two_runs_smallest --> RMS in
+      conversion between parallel and series in the batch, the bed and the
+      constant-flow mixed reactor, and independent decay, the n' = 0 member of
+      both, fits no better. In a batch an unknown reaction order undoes this
+      (3.2e-3 <!-- claim: two_runs_batch_free_n --> RMS for a reaction of order
+      0.5 with series decay against first-order reaction with parallel decay),
+      because both runs start at the same feed. Side-by-side keeps its parallel
+      twin in the batch and the bed at every flow rate, and in the mixed reactor
+      to 2.1e-4 <!-- claim: two_runs_mixed_sbs_vs_par --> RMS; another feed
+      separates them, with another poison content (up to
+      0.32 <!-- claim: sbs_twin_double_poison_plug --> in conversion in the bed
+      when it is doubled) or another reactant content at the same poison content
+      (0.46 <!-- claim: sbs_twin_double_reactant_plug --> in the bed when it is
+      doubled). The rest is about one run.
       ALL FOUR DEVICES ARE EXACTLY DEGENERATE SOMEWHERE, by five identity families
       the paper does not state: in any well-mixed fluid at constant flow the
-      performance relation makes C_R = kappa C_A^n a at every instant, so series
+      performance relation makes C_R = kappa C_A^n a at every instant, so in one run series
       deactivation of order (n', d) IS parallel deactivation of order
       (n n', d + n') for any n (below 1e-8 over nine order combinations at
       integrator rtol 1e-9, below 1e-11 at rtol 1e-13: the residual is the
@@ -3450,15 +3467,21 @@ models:
       against 1.2e-1 and 3.5e-1 in the two well-mixed devices where it correctly
       fails. So the bed is NOT the only device free of exact degeneracy; what it
       and the batch keep is a distinction between parallel, series and
-      independent, and what the bed alone has is a spatial coordinate. Then the
-      negative half: at a 0.2-percentage-point conversion
-      resolution, ONE of the twelve class pairs is separable in ONE of the four
-      devices (plug flow, parallel vs independent, 2.20e-3); parallel vs series in
-      a bed is 8.07e-4. Each of the 64 entries is min(multistart fit, identity
+      independent (the batch loses parallel against independent at kappa = lambda,
+      where a = c), and what the bed alone has is a spatial coordinate. At
+      kappa = 1.5, lambda = 3 and above a systematic error of 0.2 percentage points
+      in conversion, ONE of the twelve (truth, candidate) pairs is separable in ONE
+      of the four devices (plug flow, parallel vs independent,
+      2.20e-3 <!-- claim: sep_plug_par_vs_ind -->); parallel vs series in a bed is
+      8.07e-4 <!-- claim: sep_plug_par_vs_ser -->, and 2.2e-3
+      <!-- claim: one_run_plug_par_vs_ser_k1.5_l6 --> in a run twice as long.
+      Independent random errors of that size average out over the 41 readings, so
+      they hide less. Each of the 64 entries is min(multistart fit, identity
       twin) - 44 have a twin, and on one of those the fit alone stops more than
       1e-6 short of a minimum that is exactly zero, by 1.31e-3 (a wrong basin),
-      in the safe direction and changing no verdict. What does discriminate is not
-      the effluent but the activity PROFILE, and both bed inlet values are EXACT:
+      in the safe direction and changing no verdict. Within one run the best
+      discriminator is not the effluent but the activity PROFILE (it singles out
+      series; parallel and side-by-side share one profile at n = n' = d = 1), and both bed inlet values are EXACT:
       at the feed face C_R = 0, so the series inlet never decays at all (a = 1
       identically) while the parallel inlet is exp(-lambda theta) = 0.049787; the
       finite-volume first cell centre approaches each at first order, so the
@@ -3471,26 +3494,30 @@ models:
       "the coke profile names the mechanism" reached from the other direction. The
       recommended device is then priced: it gives d cleanly whatever n' is, but
       naming the class needs a SET of runs spanning 0.204 in C_A/C_A0 at 5 %
-      precision on k'_d (0.111 at 2 %), root-found - and that 0.204 is an ORDER,
+      precision on k'_d (0.111 at 2 %), root-found (two runs at the same C_A
+      with another feed C_A0 single out series only: k'_d changes there and not
+      for parallel or independent decay) - and that 0.204 is an ORDER,
       not a design constant: swept over the two unprinted choices it hides (where
       the level set starts, how many levels) it ranges 0.073 to 0.382. Its
       one-knob/two-constraint
       problem with a consumed poison has an exact blind spot at d = 1 (consumption
       ~ a^(d-1), so the recovered order is unbiased to below 1e-7 for any sigma) while
-      at d = 2 it biases the order by -30.8 % - though holding C_A rather than
-      C_P is the inverse of the paper's own instruction for eq. (6), and under
-      that instruction (sigma = 0) the order comes back unbiased to 5.4e-9. The
+      at d = 2 it biases the order by -30.8 %. The paper's own instruction for eq. (6)
+      is to hold C_P; C_A then drifts and the Fig.-6 plot of tau' returns 2 - 1/d
+      (1.500 <!-- claim: constP_tau_recovered_d2 --> for d = 2), while the activity
+      computed from the reactor balance and the measured C_A returns d. The
       pymrm bed (ConvFluxTVD, one newton solve per fluid profile, outlet on the
       extrapolated face) meets an independent quadrature at second order in
       space and in time, each axis refined with the other's error cancelled
       (1.6e-6 in conversion at production settings), and with the fluid accumulation term
       retained it prices the pseudo-steady assumption the paper states on p. 269:
       first order in eps (slope 1.000), crossing the stated resolution at eps* = 4.3e-3, i.e.
-      about four minutes of run for a 1 s fluid residence time - which is where
-      the paper draws the line in words. One printed defect, reported not
+      about four minutes of run for a 1 s fluid residence time, of the
+      same order as the paper's rule in words. One printed defect, reported not
       repaired: eq. (24) prints 1/k_d where the paper's own eq. (21) requires 1/k,
       the residual being exactly ln(k_d/k) and the printed argument dimensionally
-      impossible.
+      impossible; Levenspiel's own textbook has the corrected form (Chemical
+      Reaction Engineering, 3rd ed., 1999, eq. 31, p. 482).
     section: B
     status: published
     page: pages/B2.3-levenspiel-deactivation-classes/
@@ -3505,13 +3532,13 @@ models:
       - conversion history X_A(t) of a deactivating batch of solids under each of
         the four printed rate forms (parallel, series, side-by-side, independent)
         in four batch-solids contactings
-      - the activity profile a(s, t) down a plug-flow bed - descending for
-        parallel decay, ascending for series decay - and its gradient contrast
+      - the activity profile a(s, t) down a plug-flow bed - ascending for
+        parallel decay, descending for series decay - and its gradient contrast
       - the weight-time history tau'(t) of the mixed-flow reactor whose flow rate
         is lowered to hold C_A constant, and the straight lines of eqs. (28)-(32)
         it produces at d = 0, 1, 2, 3 and for general d
-      - the conversion resolution an experiment needs to distinguish any pair of
-        the four classes, per contacting
+      - the RMS misfit in conversion that remains when one class is fitted to
+        another, per contacting, for one run and for two runs at different flow rates
       - the span of held concentration a set of constant-C_A runs needs before the
         class can be assigned at a stated precision on k'_d
       - the bias in the recovered deactivation order when the poison of eq. (6) is
@@ -3535,8 +3562,8 @@ models:
       note: >
         LEVENSPIEL THE AUTHOR, NOT LEVENSPIEL THE BOOK. "Chemical Reaction
         Engineering" is a different work, cited by this paper as its own ref. 3
-        (2nd Ed., Chap. 15); it remains outstanding as a textbook-canonical source
-        and is what A2.4 is catalogued to. This page does not close that.
+        (2nd Ed., Chap. 15). The 3rd edition (1999) is used for one comparison only:
+        its eq. (31), p. 482, is the corrected form of eq. (24).
         Identity read from the document's own first page (running head "JOURNAL OF
         CATALYSIS 25, 265-272 (1972)", display title, by-line "OCTAVE LEVENSPIEL",
         Oregon State affiliation, "Received September 28, 1971", abstract).
@@ -4317,7 +4344,7 @@ models:
       European thousands separators (G = "4.684", dH3 = "-1.090"), resolved from
       the paper's own numbers on the page.
     page: pages/C2.10-o-xylene-phthalic-anhydride/
-    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
+    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1, C2.19]
 
   - id: C1.5
     slug: power-law-arrhenius
@@ -4392,7 +4419,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4]
+    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -4675,7 +4702,7 @@ models:
       ratios are scipy; pymrm marches the plug-flow check of the differential
       method. No reactor design (see D3.9).
     page: pages/C2.9-broderick-gates-dbt-hds/
-    related: [C2.1, C2.11, C2.7, C2.10, D3.9]
+    related: [C2.1, C2.11, C2.7, C2.10, D3.9, C2.19]
   - id: C2.4
     slug: graaf-methanol-synthesis
     title: "Methanol synthesis"
@@ -4741,7 +4768,38 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1]
+    related: [C2.1, C2.10, C1.1, C2.19]
+
+  - id: C2.19
+    slug: franckaerts-froment-ethanol-dehydrogenation
+    title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
+    description: >
+      The dual-site rate equation of Franckaerts and Froment for ethanol dehydrogenation to acetaldehyde over a
+      copper-cobalt-chromia catalyst, with its Arrhenius equations tested against the paper's own tables and Fig. 6.
+      The printed lines agree with a gas constant of 2.00 cal/(mol K), which the paper does not state. With it the mean
+      deviation of the initial rates is 7.1 to 8.1 % for the azeotropic feed, against 15.8 % in print; the cause of the
+      difference is not established.
+      A plug-flow reactor recalculates 29 printed conversions, and the constants are restated free of the gas constant.
+    section: C
+    status: published
+    page: pages/C2.19-franckaerts-froment-ethanol-dehydrogenation/
+    tier: T2
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    predicts: [reaction rate, conversion, approach to equilibrium]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Franckaerts, J.", "Froment, G. F."]
+      year: 1964
+      container: "Chemical Engineering Science 19, 807-818"
+      doi: 10.1016/0009-2509(64)85092-2
+    data: {tier: 2, method: table, status: partial, note: "Tables 1, 2, 4, 5, 6, the Arrhenius lines and 29 conversions are printed; Figs. 2 to 7 digitised by the planner"}
+    note: >
+      Read in full from the page images. The initial rates and most conversions are only plotted;
+      29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
+      pymrm marches the plug-flow reactor. No pellet data (see B1.11).
+    related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
@@ -6307,20 +6365,20 @@ models:
     related: [F1.4, F2.2, C2.7, F3.1]
   - id: F2.4
     slug: krishna-sie-slurry-ft-dense-phase-mixing
-    title: "Krishna and Sie (2000): at the printed 10 m2/s and 0.35 m/s, the syngas conversion of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+    title: "Krishna and Sie (2000): in a two-phase dispersion model at the printed 10 m2/s, the syngas conversion of the 7 m Fischer-Tropsch slurry column at 0.35 m/s is closer to plug flow than to well mixed"
     description: >
-      Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid
-      dispersion coefficient printed as "10 m2/s" for the 7 m reactor. Their correlations reproduce that number, but
-      with the large bubbles in plug flow and the dense phase dispersed at that value, in a two-phase model chosen by
-      the page, the syngas conversion at the velocity of that estimate lies closer to the plug-flow limit than to the
-      well-mixed one, and the dissolved CO at the top is about half (two thirds, A) its value at the bottom. The page
-      tests two effects of the dispersion coefficients. At the test condition the CO coefficient is a fifth to a
-      third of the liquid dispersion coefficient. Removing the solubility factor changes the verdict under reading B,
-      and equalising the two species' coefficients at their mean raises psi under both readings. The dispersed
-      conversion is halfway between the two limits at more than twice the Eq. 16 dispersion coefficient under both
-      readings. At low velocity on the lowest solids-fraction curve of Fig. 18, the model finds dispersed
-      conversions nearer the well-mixed limit. pymrm solves the two-phase dispersed
-      reactor; the hydrodynamic and dispersion correlations are evaluated in numpy.
+      Krishna and Sie take the slurry of their 7 m Fischer-Tropsch bubble column as well mixed from a liquid
+      dispersion coefficient of 10 m2/s, which their correlations reproduce. In a two-phase model chosen by the page
+      (large bubbles in plug flow, the dense phase dispersed at that value) the syngas conversion at 0.35 m/s lies
+      closer to the plug-flow limit than to the well-mixed one, for the four solids fractions of Fig. 18. The page
+      uses their rate, moles of CO; it was measured as moles of H2 plus CO, a third of that activity. With the
+      measured rate the verdict stays, but at 30 vol% solids the conversion falls from 0.73 <!-- claim: X_D_B --> to
+      0.27 <!-- claim: X_D_meas_B --> and the well-mixed assumption costs 0.4 <!-- claim: cost_points_meas_B --> point
+      of conversion instead of 5.6 <!-- claim: cost_points_B --> (these numbers leave out the paper's gas-density correction of the
+      large-bubble rise velocity; with it the conversion falls from 0.54 <!-- claim: X_D_A --> to 0.19 <!-- claim: X_D_meas_A -->
+      and the cost is 0.2 <!-- claim: cost_points_meas_A --> point instead of 2.6 <!-- claim: cost_points_A -->). Near the lowest velocities of Fig. 18 the verdict
+      reverses for some solids fractions with either rate. pymrm solves the dispersed reactor; the correlations are
+      evaluated in numpy.
     section: F
     status: published
     page: pages/F2.4-krishna-sie-slurry-ft-dense-phase-mixing/
@@ -6340,11 +6398,13 @@ models:
       doi: 10.1016/S0378-3820(99)00128-9
     data: {tier: 6, method: stated, status: complete}
     note: >
-      Equations, Table 1 and the stated numbers read from the page images; Fig. 18 digitised only to score two
-      readings of the rise velocity at pressure (the data stay stated; the digitised reads enter no headline
+      Equations, Table 1 and the stated numbers read from the page images; Fig. 18 digitised only to score the
+      readings of the large bubbles at pressure (the data stay stated; the digitised reads enter no headline
       verdict). Sie and Krishna, Applied Catalysis A 186 (1999) 55-70, doi 10.1016/S0926-860X(99)00164-7, supplies
-      the second dispersion estimate. Maretto and Krishna (1999), whose results the paper reports, and the
-      correlations' original sources are cited as the paper cites them, not consulted. The catalogue's "Chem. Eng.
+      the second dispersion estimate. Maretto and Krishna, Catalysis Today 52 (1999) 279-289, whose
+      results the paper reports, supply a third holdup relation; Yates and Satterfield, Energy & Fuels 5 (1991)
+      168-173, the basis of the measured rate. The correlations' original sources are cited as the paper cites them,
+      not consulted. The catalogue's "Chem. Eng.
       Sci. 55 (2000)" matches neither document.
     related: [F2.3, F2.1, F2.2, F1.4, C2.7, D3.7]
 
@@ -9767,7 +9827,38 @@ models:
       marker or hold under every reading. The plateaus are for isotropic scattering; the
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
-    related: [B1.1, B1.6, H1.1]
+    related: [B1.1, B1.6, H1.1, J6.9]
+  - id: J6.9
+    slug: roibu-actinometry-photon-flux
+    title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
+    description: >
+      A visible-light actinometer in a round microchannel gives the photon flux and the optical path length
+      from conversions at six concentrations. The page recovers the path of the paper from its printed table,
+      gives it a confidence interval, and refits the same table with the spread of the chords of a circle:
+      the fit is as good and the flux is 5 % higher. A pymrm model of the channel cross-section, with laminar
+      flow, diffusion and light absorbed along each ray, shows that slow mixing moves the path by about 1 %
+      and the fitted flux hardly at all. For one run at an absorbance over the diameter of 3.2 <!-- claim: c8_A_run --> or more and
+      a conversion of 28 <!-- claim: x_run_pct --> % or less (33 to 330 s with the light of the paper's table), the two fitted light models
+      differ by about 2 % or less in flux.
+    section: J
+    status: published
+    page: pages/J6.9-roibu-actinometry-photon-flux/
+    tier: T2
+    priority: P1
+    structures: [S2, S6]
+    phases: [liquid]
+    reference:
+      authors: ["Roibu, A.", "Fransen, S.", "Leblebici, M. E.", "Meir, G.", "Van Gerven, T.", "Kuhn, S."]
+      year: 2018
+      container: "Scientific Reports 8, 5421"
+      doi: 10.1038/s41598-018-23735-2
+    pymrm_api: [construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: complete, note: "Tables 2 and 3 printed; spectra, conversions, S and calibration points digitised for checks"}
+    note: >
+      Read from the page images (300 ppi). The average absorption coefficient, the error of the path length
+      and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
+      the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
+    related: [J6.1, A2.3]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
