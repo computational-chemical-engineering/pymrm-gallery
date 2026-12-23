@@ -11,19 +11,20 @@ rate deviates by less than 5 %*. This page solves the underlying pellet, film
 and dispersion problems exactly, for a sphere at steady state, and measures what
 the boundary of each pellet, film and axial criterion actually admits.
 
-**Mears (1971) collects one-line tests that should tell an experimenter whether
-heat and mass transport change a result by more than 5 %. Solved exactly for a
+Mears (1971) collects one-line tests that should tell an experimenter whether
+heat and mass transport change a result by more than 5 %. **Solved exactly for a
 spherical pellet and an isothermal bed at steady state, two of them can be trusted
 as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
-test (eqs. 30 and 32) at all conversions computed for orders 1 to 3. The pellet test
+test (eqs. 30 and 32) at all conversions computed for orders 1 to 3.** The pellet test
 for a reaction with a heat effect (eq. 9) is unsafe where that effect nearly cancels
 the diffusion limitation (gamma*beta, activation energy times heat of reaction in
 dimensionless form, close to the reaction order), a case the paper sets apart without
 saying how wide it is: at first order, gamma*beta = 0.95 and gamma = 30 it passes a rate
-that is 44 % <!-- claim: eq9_window_inside_dev_gb095 --> too low. The combined test for
-pellet and film (eq. 21) covers the pellet only and must be used together with eq. 17,
-and even then the two losses add up to 11.1 % <!-- claim: joint_pass_worst_dev --> for
-an isothermal first-order reaction.**
+that is 44 % <!-- claim: eq9_window_inside_dev_gb095 --> too low even with the stricter
+constant 0.75 in place of the printed 1. The combined test for pellet and film (eq. 21)
+covers the pellet only and must be used together with eq. 17, and even a rate that passes
+both and the isothermal pellet test (eq. 1) can be 11.1 % <!-- claim: joint_pass_worst_dev -->
+too low in an isothermal first-order reaction.
 
 ## Provenance
 
@@ -76,7 +77,7 @@ which is also how the literature cites them.
    at most 5.3 % <!-- claim: eq9_capped_worst --> over the paper's range |beta| up
    to 0.1, for orders 1, 2 and 3 at gamma = 30 and order 1 at gamma = 10 and 40.
    Eq. 21, scored with eta referred to the rate at surface conditions, admits 5.8 % <!-- claim: eq21_dev_surface_min --> to
-   7.0 % <!-- claim: eq21_dev_surface_max --> for Bi_m from 1 to 100; it leaves
+   7.0 % <!-- claim: eq21_dev_surface_max --> for orders 1 and 2 and Bi_m from 1 to 100; it leaves
    the film loss out and must be paired with eq. 17. Mears' axial criterion
    holds everywhere tested: 3.91 % <!-- claim: eq30_dev_X02 --> to
    4.95 % <!-- claim: eq30_dev_X099 --> at first order.
@@ -86,7 +87,7 @@ which is also how the literature cites them.
    two criteria bind at once.
 4. **Scores a case with multiple steady states**, far outside the paper's range
    (beta = 0.6, gamma = 40): the isothermal eq. 1, used where it does not apply,
-   passes stable states up to
+   passes stable states (at Lewis number 1) up to
    85 % <!-- claim: fold_stable_dev_below_ignition --> above the surface rate.
    The branch also has a deviation of
    3135 <!-- claim: eq1_fold_worst_certified_dev --> at Phi = 1, but that state
@@ -118,7 +119,7 @@ row that fails it.
   scored against the rate at bulk conditions, a deviation it does not bound.
   Against the rate at surface conditions, the reading of the paper's eta that
   gives its printed form, its boundary admits 5.8 % <!-- claim: eq21_dev_surface_min --> to
-  7.0 % <!-- claim: eq21_dev_surface_max --> for Bi_m from 1 to 100 and
+  7.0 % <!-- claim: eq21_dev_surface_max --> for orders 1 and 2 and Bi_m from 1 to 100 and
   11.5 % <!-- claim: eq21_dev_surface_Bim03 --> at Bi_m = 0.3 (first order). It
   covers the pellet effect only and must be paired with eq. 17.
 - 2026-12-23: said that eq. 1's band certifies a deviation of 3135 and eq. 9's

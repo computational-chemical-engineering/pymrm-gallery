@@ -26,18 +26,19 @@
 #
 # **Catalog ID:** `B1.7` · **Structures:** `S3` (1D steady BVP) + `S4` (axial dispersion) · **Tier:** T0
 #
-# **Mears (1971) collects one-line tests that should tell an experimenter whether
-# heat and mass transport change a result by more than 5 %. Solved exactly for a
+# Mears (1971) collects one-line tests that should tell an experimenter whether
+# heat and mass transport change a result by more than 5 %. **Solved exactly for a
 # spherical pellet and an isothermal bed at steady state, two of them can be trusted
 # as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
-# test (eqs. 30 and 32) at all conversions computed for orders 1 to 3. The pellet test
+# test (eqs. 30 and 32) at all conversions computed for orders 1 to 3.** The pellet test
 # for a reaction with a heat effect (eq. 9) is unsafe where that effect nearly cancels
 # the diffusion limitation ($\gamma\beta$, activation energy times heat of reaction in
 # dimensionless form, close to the reaction order), a case the paper sets apart without
 # saying how wide it is: at first order, $\gamma\beta = 0.95$ and $\gamma = 30$ it passes a rate
-# that is 44 % too low. The combined test for pellet and film (eq. 21) covers the pellet
-# only and must be used together with eq. 17, and even then the two losses add up to
-# 11.1 % for an isothermal first-order reaction.**
+# that is 44 % too low even with the stricter constant 0.75 in place of the printed 1.
+# The combined test for pellet and film (eq. 21) covers the pellet only and must be used
+# together with eq. 17, and even a rate that passes both and the isothermal pellet test
+# (eq. 1) can be 11.1 % too low in an isothermal first-order reaction.
 #
 # An experimenter measures a rate. Before that number can be called kinetics,
 # gradients must be ruled out in three domains: *intraparticle* (inside the
@@ -70,7 +71,7 @@
 #    unrounded 0.75 admits more than 5 %, and tests a repair of its own, a capped bound.
 # 4. **The combined criterion (eq. 21) bounds the pellet effect only.** Against the
 #    rate at surface conditions its boundary admits the same rounding again down to
-#    $\mathrm{Bi}_m = 1$. It says nothing about the loss
+#    $\mathrm{Bi}_m = 1$ at orders 1 and 2. It says nothing about the loss
 #    across the film, so it needs eq. 17 beside it; passing eqs. 1, 17 and 21 at
 #    once still admits more than twice the 5 %, because the tolerances stack.
 # 5. **The axial-dispersion criterion (eq. 30), Mears' own, holds its claim** at
@@ -733,7 +734,7 @@ print("so this checks the two pages' bookkeeping of the rate law and the observa
 # Carberry's eq. 16 group is $\eta k/(k_ca)$, and the deviation it admits depends
 # on which rate his $\eta$ references. Read bulk-referenced,
 # $\mathcal{R}/(k_caC_b) = \omega/3$ and 0.1 means $\omega = 0.3$; under Mears'
-# own $\eta$ (rate at *surface* conditions, page 542) the
+# own $\eta$ (page 542, read as the rate at *surface* conditions) the
 # group is $(C_b - C_s)/C_s$, so 0.1 pins $C_s/C_b = 1/1.1$. Neither this paper nor
 # a consulted original settles the reading, so both are printed.
 #
@@ -1513,7 +1514,7 @@ for name, x, broken in (
 claims.value("eq21_dev_surface_Bim03", EQ21[1.0, 0.3]["dev"], rtol=1e-5)
 brk("deviation taken against the rate at bulk conditions", "eq21_dev_surface_Bim03", EQ21[1.0, 0.3]["dev_bulk"])
 print(f"\nWith eta against surface conditions the bound admits {claims['eq21_dev_surface_min'] * 100:.1f}-"
-      f"{claims['eq21_dev_surface_max'] * 100:.1f} % for Bi_m from 1 to 100, Section 2's rounding again,")
+      f"{claims['eq21_dev_surface_max'] * 100:.1f} % for orders 1 and 2 and Bi_m from 1 to 100, Section 2's rounding again,")
 _om = EQ21[1.0, 0.3]["omega"]
 print(f"and {claims['eq21_dev_surface_Bim03'] * 100:.1f} % at Bi_m = 0.3 (first order), where 1 + 0.33 omega = "
       f"{1 + 0.33 * _om:.2f} falls short of the exact C_b/C_s = {1 / (1 - _om / 3):.2f}.")
@@ -2010,7 +2011,7 @@ display(Markdown(f"""
   determine the deviation on every branch.
 - **Eq. 21 bounds the intraparticle deviation, written in bulk observables**:
   {claims['eq21_dev_surface_min'] * 100:.1f}-{claims['eq21_dev_surface_max'] * 100:.1f} % at its boundary for
-  $\\mathrm{{Bi}}_m$ from 1 to 100 ({claims['eq21_dev_surface_Bim03'] * 100:.1f} % at $\\mathrm{{Bi}}_m = 0.3$, first
+  orders 1 and 2 and $\\mathrm{{Bi}}_m$ from 1 to 100 ({claims['eq21_dev_surface_Bim03'] * 100:.1f} % at $\\mathrm{{Bi}}_m = 0.3$, first
   order). Measured against the rate at bulk conditions the ratio of the exact 5 % state to its bound falls to
   {claims['eq21_ratio_Bim03']:.3f} at $\\mathrm{{Bi}}_m = 0.3$, because the film loss is not in it: apply eq. 17
   as well. Passing eqs. 1, 17 and 21 at once still admits {JOINT_WORST * 100:.1f} % for an isothermal
@@ -2035,9 +2036,9 @@ display(Markdown(f"""
 # | Axial criterion at your conversion and order | `axial_dev(X, n_react=..., n_z=...)` for $n \ge 1$; the closed form (`n_z=None`) is first order only |
 #
 # **How to screen a measurement, given what is above.** Use eq. 17 as printed: it
-# is exact at first order and close otherwise. For the pellet, use $0.75/n$, not
+# is exact at first order and close otherwise. For an isothermal pellet, use $0.75/n$, not
 # $1/n$, if the 5 % is meant literally, and take $r_p$ as a radius. If the reaction
-# is exothermic, compute $\gamma\beta$ first: near $\gamma\beta = n$ eq. 9 is no 5 %
+# has a heat effect, of either sign, compute $\gamma\beta$ first: near $\gamma\beta = n$ eq. 9 is no 5 %
 # test. Use this page's capped bound $\Phi < 0.75/\max(n, |n - \gamma\beta|)$, whose largest
 # deviation is printed per order in Section 4; it was tested for orders 1 to 3 and the
 # paper's range of $\beta$, not outside. The window printed there moves with $n$, so do
@@ -2045,7 +2046,7 @@ display(Markdown(f"""
 # *alongside* eq. 21, never eq. 21 alone, and remember that passing every test
 # still admits the stacked deviation of Section 5 when two resistances sit at
 # their boundaries at once. The axial criterion can be trusted as
-# printed for $n \ge 1$; lower orders were not computed.
+# printed for orders 1 to 3, the range computed here.
 #
 # **Reading the paper.** The scan's text layer destroys the criteria; read every
 # threshold off a 300 dpi render (the native resolution, so higher renders only
