@@ -680,7 +680,7 @@ for k, v in DT_TAB.items():
 
 # %%
 C27 = load_claims("C2.7-yates-satterfield-fischer-tropsch")
-P_CO_FIT = tuple(10.0 * C27[k] for k in ("r3_common_lo", "r3_common_hi"))   # MPa to bar
+P_CO_FIT = tuple(10.0 * C27[k] for k in ("r1_pco_lo_240", "r1_pco_hi_240"))   # MPa to bar, at 240 °C
 P_FIT = (5.0, 15.0)   # bar: total pressures of the Yates and Satterfield measurements
 #                       (Maretto and Krishna 1999, p. 280)
 
@@ -700,7 +700,7 @@ for k, v in PCO.items():
     claims.value(k, v, rtol=1e-4)
 display(Markdown(
     "The lower conversions are the ones that rest on the measured rate. Yates and "
-    f"Satterfield measured at {P_FIT[0]:.0f} to {P_FIT[1]:.0f} bar, with CO partial pressures "
+    f"Satterfield measured at {P_FIT[0]:.0f} to {P_FIT[1]:.0f} bar, at 240 °C with CO partial pressures "
     f"of {P_CO_FIT[0]:.1f} to {P_CO_FIT[1]:.1f} bar (`C2.7`); the liquid here is in "
     f"equilibrium with {PCO['p_co_liquid_measured_U012']:.1f} bar of CO at $U$ = 0.12 and "
     f"{PCO['p_co_liquid_measured_U040']:.1f} at 0.40, so the "
