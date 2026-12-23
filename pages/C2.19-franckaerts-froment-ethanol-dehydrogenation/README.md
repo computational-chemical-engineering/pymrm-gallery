@@ -5,7 +5,7 @@ Franckaerts and Froment (1964) fit a dual-site rate equation to the dehydrogenat
 - **Structures:** `S2` (steady plug flow in space time)
 - **Reference:** J. Franckaerts and G. F. Froment, Chem. Eng. Sci. 19, 807-818 (1964), doi `10.1016/0009-2509(64)85092-2` (journal page = PDF page + 806). The conversions at 275 °C are printed in G. F. Froment, J. De Wilde and K. B. Bischoff, Chemical Reactor Analysis and Design, 3rd ed. (2011), problem `2.12`, pp. 146-147. The 1963 thesis with the full tables was not consulted.
 - **Data:** PRINTED: Tables 1 to 6 and the Arrhenius lines of the paper, 29 conversions and one equilibrium constant of the book. DIGITISED: Figs. 2 to 7. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -5,7 +5,7 @@ Roibu et al. (2018) measure the photon flux in a round flow microreactor with a 
 - **Structures:** `S2` (plug-flow march), `S6` (resolved cross-section marched along the channel)
 - **Reference:** A. Roibu, S. Fransen, M. E. Leblebici, G. Meir, T. Van Gerven and S. Kuhn, Sci. Rep. 8, 5421 (2018), doi `10.1038/s41598-018-23735-2`, with its supplement. The light models with chords, the intervals, the design rule and the resolved channel are the page's own.
 - **Data:** Tables 2 and 3 (printed, tier 2) carry the headline; Figs. 2b, 2d, 4c, 4d, 5 and SI Figs. S2, S3, S7c, S8 are DIGITISED and serve as checks; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -4781,7 +4781,8 @@ models:
       difference is not established.
       A plug-flow reactor recalculates 29 printed conversions, and the constants are restated free of the gas constant.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.19-franckaerts-froment-ethanol-dehydrogenation/
     tier: T2
     priority: P1
     structures: [S2]
@@ -9814,7 +9815,8 @@ models:
       a conversion of 28 <!-- claim: x_run_pct --> % or less (33 to 330 s with the light of the paper's table), the two fitted light models
       differ by about 2 % or less in flux.
     section: J
-    status: planned
+    status: published
+    page: pages/J6.9-roibu-actinometry-photon-flux/
     tier: T2
     priority: P1
     structures: [S2, S6]
