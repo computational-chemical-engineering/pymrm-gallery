@@ -107,7 +107,7 @@
     },
     "gamma_at_beta_excess_max": {
       "kind": "value",
-      "value": 4.059255171740685,
+      "value": 4.06,
       "rtol": 0.05
     },
     "beta_excess_at_gamma_100": {
