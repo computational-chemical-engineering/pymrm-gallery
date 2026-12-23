@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Arnling Bååth et al. (2022): what the half-saturation constant of a PET hydrolase counts"
-# description: "Two enzymes that break down PET plastic, with the enzyme bound to the solid kept in the balance: at the published conditions the half-saturation constant of the cutinase TfC counts mostly binding sites, and the authors' surfactant law fits their digitised rates better when the bound enzyme is subtracted."
+# description: "Two enzymes that break down PET plastic, with the enzyme bound to the solid kept in the balance: at the published conditions and without surfactant the half-saturation constant of the cutinase TfC counts mostly binding sites, and the authors' surfactant law fits their digitised rates better when the bound enzyme is subtracted."
 # categories: [sec:J, struct:S10, tier:T3, data:tier4]
 # date: 2026-12-23
 # ---
@@ -26,20 +26,25 @@
 #
 # **Catalog ID:** `J4.19` · **Structures:** `S10` · **Tier:** T3
 #
-# **The half-saturation constant, the enzyme dose that gives half of the highest rate on a fixed amount of solid, tells how
-# tightly the enzyme binds only when the solid offers few binding sites compared with the enzyme. In the inverse Michaelis-Menten experiments of Arnling
-# Bååth et al. (rising doses of the cutinase TfC on a fixed 10 g/L of PET powder) their own 15 nmol/g of sites amounts to 150 nM, against doses of 31 to
-# 750 nM: infinitely tight binding would already give a constant of 89 nM, where they print 77 ± 15 nM (65 ± 18 nM for the curve
-# without surfactant fitted alone). When the enzyme on the solid is subtracted and the binding constant rises in proportion to the
-# surfactant, a law with as many constants as theirs leaves about a fifth of the squared error over all eight surfactant levels (rates
-# read from the figure) and returns 14.6 nmol/g, close to the density they measured by adsorption. Their conclusion that the surfactant weakens the binding
-# stands, but on another scale: in this law the binding constant rises from at most a few nM without surfactant to about 23 nM at 20 µM and 69 nM
-# at 60 µM of it, where their constant goes from 77 to 258 nM.**
+# **When more and more enzyme is added to a fixed amount of solid (an inverse Michaelis-Menten experiment), the dose that
+# gives half of the highest rate, the half-saturation constant, is the sum of two parts: the enzyme that fills half of the
+# binding sites, and the enzyme that must stay free in the water to keep them half filled. Only the second part, the binding
+# constant, measures how tightly the enzyme binds, so the dose tells the affinity only when the sites are few compared with
+# that constant. For the enzyme TfC on PET powder without surfactant they are not: the sites that Arnling Bååth et al. measured
+# by adsorption, with infinitely tight binding, already give 89 nM, where they print 77 ± 15 nM. Subtracting the enzyme on the
+# solid supports their conclusion that a surfactant weakens the binding of TfC, but puts the binding constant at 20 µM of
+# surfactant at 14 to 44 nM, depending on the data used, where their half-saturation constant is 138 ± 27 nM. For their second
+# enzyme, LCC, the same calculation fails: its measured sites would give at least 431 nM, where they print 86 ± 25 nM, and the
+# cause is not established.**
+#
+# The paper itself calls the constant "not a true binding constant". At 40 and 60 µM of surfactant their law is the closer one.
 #
 # When the rate equation holds is treated in earlier work: the paper refers for the "validity, and limitations"
-# of the approach to two papers that share authors with it (its refs 51 and 52). A tanh curve, which has no enzyme balance in it, fits almost as well,
-# and the 22 nM of the authors' own adsorption measurement is higher than the rates allow in this law. All this is for TfC; the second
-# enzyme, LCC, is a limit of the page.
+# of the approach to two papers that share authors with it (its refs 51 and 52). A tanh curve, which has no enzyme balance in it,
+# fits almost as well, and the 22 nM of the authors' own adsorption measurement is higher than the rates allow in this law.
+# Their volcano plot (rate against this constant) is not tested here. For TfC the binding constant of the balance also rises
+# steadily with the surfactant, so the order of its points stays; the value of about 140 nM that the paper gives for the
+# optimum contains, for TfC, half of its sites, 75 nM.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -137,8 +142,10 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # Printed in the paper: $K_D$ = 22 ± 1.9 nM and $\Gamma_{max}$ = 15 ± 0.025 nmol/g for TfC, 260 ± 54 nM and 40 ± 4.1 nmol/g for LCC (adsorption on 50 g/L
-# PET, 50 °C, no CTAB); ${}^{inv}K_M$ = 77 ± 15 nM for TfC without CTAB. The inverse series has 10 g/L of PET, the conventional series 0.1 µM
-# enzyme.
+# PET, 50 °C, no CTAB); ${}^{inv}K_M$ = 77 ± 15 nM for TfC without CTAB and 86 ± 25 nM for LCC without CTAB (Table S1A). The inverse series has 10 g/L of PET, the conventional series 0.1 µM
+# enzyme. The text gives doses of 0 to 1 µM of enzyme and 0 to 20 g/L of PET; Fig. 2 shows 0.031 to 0.75 µM and 2 to 15 g/L,
+# and the page uses the figure; the case "with a 1 uM dose" below covers the difference in the enzyme dose. The site densities
+# 0.6 nmol/g lower and 0.9 nmol/g higher in the same table are CHOSEN.
 #
 # Assumed by this page, not printed: the site density measured at 50 g/L also holds at 10 g/L (same powder, buffer and temperature, but other
 # shaking and contact time); the rate follows the covered sites; one kind of site; all enzyme is active; binding is at steady state.
@@ -154,7 +161,9 @@ def say(text, **v):
 # rates are DIGITISED from Fig. 2, the maximal rates from Fig. 3 and the isotherm from Fig. 5. The reading script contains no model; its
 # colour masks were corrected after a first look at the fits. The fitted constants of the paper are copied from its Table S1.
 #
-# Not used: Fig. 4 (stability and a soluble substrate), Figs. S3 and S4 (controls), Fig. 6 (the maximal rates of Fig. 3 against the constants of Table S1A).
+# Not used: Fig. 4 (stability and a soluble substrate), Fig. S3 (control), Fig. S4 (activity against CTAB), Figs. S1 and S2
+# (constants of the single fits and their correlation), Fig. 6 (maximal rates against the constants of Table S1A), and the
+# conventional constants and, apart from LCC without CTAB, the LCC constants of Table S1.
 
 # %%
 RATES = load_data("baath2022-fig2-rates.csv", page=PAGE)
@@ -186,6 +195,9 @@ R = M.rival_study(RATES, C0)
 Z = M.buffer_study(RATES, ISO, C0)
 BOTH = M.both_study(RATES, C0)
 L = M.lcc_study(RATES, C0)
+CONF = M.conflict_study(RATES, C0)
+NOISE = M.noise_study(RATES, C0)
+SPAN = M.opening_range(B, BOTH)
 E = M.load_study(C0)
 LIM = M.limit_study(C0)
 NEW = M.newton_study(RATES, B["fits"]["site, K = s c"], C0)
@@ -278,7 +290,10 @@ say(r"""With the printed 15 nmol/g the solid offers <<sites_nM:.0f>> nM of sites
 returns **<<tight_nM:.1f>> nM**, <<e0:.2f>> printed errors from 77 nM and <<local_tight:.2f>> from the 65 nM of the same curve fitted alone. The $K_D$ of the isotherm
 gives <<weak_nM:.1f>> nM, <<c2_errors:.2f>> and <<local_weak:.2f>> errors away. So a constant of this size is what the number of sites alone predicts, and
 it does not separate a small binding constant from zero. With one input changed at a time, the largest distance between tight binding and 77 nM is <<c1_max_errors:.2f>> errors.
-The first comparison is not quite like for like: 77 nM is the intercept of a fit to all eight CTAB levels.""",
+The first comparison is not quite like for like: 77 nM is the intercept of a fit to all eight CTAB levels.
+The returned constant is not exactly $N/2+K$, here <<half_sites_nM:.0f>> nM, because Eq. 3 is fitted to seven doses of a curve of another shape.
+The verdict flips at a site density of <<flip_density:.1f>> nmol/g, where tight binding returns 77 nM plus two printed errors: <<flip_above:.0%>> above the
+printed density, which was measured at 50 g/L and is assumed here at 10 g/L.""",
     low=A["bound_share_low"], h0=A["sites_nM"] / 2, e0=A["away"]["seven doses, 10 g/L, printed density"], **{k: v for k, v in A.items() if np.isscalar(v)})
 
 # %% [markdown]
@@ -336,12 +351,14 @@ constants. It returns $N$ = <<n_nM:.0f>> nM or **<<density:.1f>> nmol/g** (95 % 
 printed 15 nmol/g, which the fit did not use, and $K$ = <<slope:.2f>> nM per µM CTAB (<<slope_lo:.1f>> to <<slope_hi:.1f>>): <<K20_nM:.0f>> nM at 20 µM and <<K60_nM:.0f>> nM at 60 µM.
 
 **The surfactant does weaken the binding in this law, as the authors conclude.** One binding constant for all levels leaves <<c6_ratio:.2f>> times the squared error, and no effect
-of CTAB is rejected (F = <<F_no_effect:.0f>>, limit <<crit:.1f>>). The binding constant without surfactant stays below <<K0_upper_nM:.1f>> nM (95 %, for $K = K_0 + s\,c$).
+of CTAB is rejected (F = <<F_no_effect:.0f>>, limit <<crit:.1f>>). The binding constant without surfactant stays below <<K0_upper_nM:.1f>> nM (95 %, for $K = K_0 + s\,c$). Over the data rules of the next table $K$ is <<K20_lo:.0f>> to <<K20_hi:.0f>> nM at 20 µM
+and <<K60_lo:.0f>> to <<K60_hi:.0f>> nM at 60 µM, where this law fits worst; the fit to both series in part C gives <<K20_both_nM:.0f>> and <<K60_both_nM:.0f>> nM.
 
 **What the rates do not decide.** A tanh curve without any enzyme balance leaves only <<tanh_ratio_all:.2f>> times the squared error of the balance. On 0 to 20 µM CTAB, binding that stays infinitely
 tight on a number of sites that grows with the surfactant does nearly as well as weaker binding (<<more_sites_rising:.2f>> times); the levels of 40 and 60 µM separate the two
-(<<more_sites_all:.2f>> times). So the shape agrees with a balance of bound enzyme; it does not prove one.""",
-    n_nM=1e3 * own.p[0], **{k: v for k, v in (B | R).items() if np.isscalar(v)})
+(<<more_sites_all:.2f>> times), where, the supporting information says, the authors' fitted parameters are strongly correlated because the rates are
+far from saturation. So the shape agrees with a balance of bound enzyme; it does not prove one.""",
+    n_nM=1e3 * own.p[0], **{k: v for k, v in (B | R | BOTH).items() if np.isscalar(v)})
 
 # %%
 print("The comparison under other rules for the data (two constants each)\n")
@@ -384,8 +401,10 @@ ax.legend(fontsize=8)
 fig.tight_layout()
 plt.show()
 say(r"""When the authors' law is fitted to the exact rates of the balance, it returns <<echo_K0:.0f>> nM and a slope of <<echo_slope:.1f>> nM per µM, against
-<<r0:.0f>> ± <<r0e:.0f>> nM and <<r1:.1f>> ± <<r1e:.1f>> from the digitised rates. The balance thus reproduces the size of their constant; its rise with CTAB comes out smaller, by about one standard error.""",
-    echo_K0=B["echo_K0"], echo_slope=B["echo_slope"], r0=1e3 * FIT["fit"].p[0], r0e=1e3 * FIT["fit"].se[0],
+<<r0:.0f>> ± <<r0e:.0f>> nM and <<r1:.1f>> ± <<r1e:.1f>> from the digitised rates. The balance thus reproduces the size of their constant; its rise with CTAB comes out smaller, by about one standard error.
+The two returned constants lie well inside the joint 95 % region of the digitised fit (F = <<jf:.2f>>, limit <<jl:.2f>>); at 60 µM they give <<k60:.0f>> nM
+against the printed 258 ± 51 nM.""",
+    echo_K0=B["echo_K0"], echo_slope=B["echo_slope"], jf=B["joint_F"], jl=B["joint_limit"], k60=B["echo_K60"], r0=1e3 * FIT["fit"].p[0], r0e=1e3 * FIT["fit"].se[0],
     r1=1e3 * FIT["fit"].p[1], r1e=1e3 * FIT["fit"].se[1])
 
 # %% [markdown]
@@ -394,10 +413,14 @@ say(r"""When the authors' law is fitted to the exact rates of the balance, it re
 # %%
 one, two = BOTH["one"], BOTH["two"]
 low_ = {s: 15 * s for s in (2, 4, 6)}
-say(r"""**The conventional series.** The balance describes both series of TfC with one set of three constants (site density, $K_0$ and slope); Eqs. 3 and 5 need four. With every curve scaled by its largest
-rate, the balance leaves <<c7_ratio:.2f>> times the squared error of the four constants and gives <<density_both:.1f>> nmol/g. On the conventional curves alone it is the worse one,
-<<conv_ratio:.2f>> times. Each curve keeps its own maximal rate, so this tests shapes, not the level of the rates. The conventional series is itself not in excess of solid at low load: 2, 4 and 6 g/L offer <<a:.0f>>, <<b:.0f>> and <<c:.0f>> nM of sites
-for 100 nM of enzyme.""", a=low_[2], b=low_[4], c=low_[6], **{k: BOTH[k] for k in ("c7_ratio", "density_both", "conv_ratio")})
+say(r"""**The conventional series.** The balance describes both series of TfC with one set of three constants (site density, $K_0$ and slope); Eqs. 3 and 5 are
+fitted by the authors with four. With every curve scaled by its largest rate, the balance leaves <<c7_ratio:.2f>> times the squared error of the four;
+with markers at least a quarter visible it is <<c7_25:.2f>> and at least three quarters <<c7_75:.2f>>. The paper also prints ${}^{inv}K_M = {}^{conv}K_M\Gamma_{max}$,
+which would leave three constants; against that form the balance leaves <<c7_three:.2f>> times. The two descriptions are about equally good. The balance
+gives <<density_both:.1f>> nmol/g. On the conventional curves alone it is the worse one, <<conv_ratio:.2f>> times. Each curve keeps its own maximal rate,
+so this tests shapes, not the level of the rates. The conventional series is itself not in excess of solid at low load: 2, 4 and 6 g/L offer
+<<a:.0f>>, <<b:.0f>> and <<c:.0f>> nM of sites for 100 nM of enzyme.""", a=low_[2], b=low_[4], c=low_[6],
+    **{k: BOTH[k] for k in ("c7_ratio", "c7_25", "c7_75", "c7_three", "density_both", "conv_ratio")})
 
 print("Enzyme for 90 % coverage of the TfC sites (uM)\n")
 print(f"{'PET g/L':>8}{'balance, K = 0':>16}{'balance, K = 22 nM':>20}{'9 x 77 nM':>11}{'ratios':>14}")
@@ -416,17 +439,29 @@ print("LCC, inverse rates: 0.75 over 0.375 uM")
 print("  coverage from the printed isotherm (40 nmol/g, 260 nM): " + f"{L['c8_isotherm_rise']:.2f}")
 print("  measured (DIGITISED): " + ", ".join(f"{v:.2f} at {c} uM CTAB" for c, v in L["rise"].items()))
 print("  miss of the printed isotherm, own maximal rate: " + ", ".join(f"{v:.0%}" for v in L["miss"].values()))
-say(r"""**LCC.** Its isotherm (400 nM of sites, $K_D$ 260 nM) predicts a rate that still rises <<iso:.2f>> times between 0.375 and 0.75 µM of enzyme. The measured rates
-at 1 to 6 µM CTAB fall instead, to at most <<meas:.2f>> of their value. The balance with the printed constants does not describe LCC, and the message is not extended to it.
+say(r"""**LCC.** The calculation of part A fails for LCC. Its 40 nmol/g amounts to <<sites:.0f>> nM of sites, for which tight binding returns <<tight:.1f>> nM;
+the paper prints 86 ± 25 nM (Table S1A), <<errs:.1f>> printed errors lower and less than half of the site concentration, which this balance cannot give at any
+affinity with these doses. With the density free, the balance leaves less squared error than the authors' law (<<ratio:.1f>> times less, on the rates at
+0 to 10 µM CTAB), but at <<dens:.1f>> nmol/g (<<dens16:.1f>> on 1 to 6 µM). In this balance the LCC rates count fewer sites than the adsorption does;
+cause not established. With the printed $K_D$ of 260 nM the isotherm also predicts a rate that rises <<iso:.2f>> times between 0.375 and 0.75 µM of enzyme,
+while the measured ones at 1 to 6 µM CTAB fall, to at most <<meas:.2f>> of their value.
 
 **The isotherm's own $K_D$.** A refit of Fig. 5 without the two TfC points of negative free enzyme gives <<g:.2f>> ± <<ge:.2f>> nmol/g and <<k:.1f>> ± <<ke:.1f>> nM, the printed
 values (the printed ± 0.025 nmol/g is smaller than the refit's error). The rates do not agree with that 22 nM: with 15 nmol/g, the curve without CTAB misses by <<mi:.1%>> of its maximum at 22 nM, by <<mt:.1%>> at $K = 0$,
 and by <<mh:.1%>> with the best Eq. 3. In the law of part B, 22 nM without surfactant gives F = <<Fi:.0f>>. The curve without CTAB on its own is less strict: with sites and maximal rate both free it allows up to <<ka:.0f>> nM (95 %);
-it has <<nb>> readable markers and none at 125 nM, close to the site concentration. Cause not established.
+it has <<nb>> readable markers and none at 125 nM, close to the site concentration. Most of the conflict comes from the curves at 1 to 10 µM CTAB:
+without them the same law gives F = <<Fw:.1f>> (limit <<Fwl:.1f>>). In an unweighted fit with a free binding constant at every level those curves give at most
+<<fk:.1f>> nM, and 22 nM without surfactant gives F = <<Ff:.1f>> (limit <<Ffl:.1f>>); why they do is not established.
 
 **The data.** The rates are read from a figure, the paper's replicates are not used as weights, and the authors' law is the closer one at <<w>> µM CTAB.
+Tried once: random errors of <<sd:.2f>> nmol/(g s) on every rate (40 draws) move the ratio of the squared errors from <<r_lo:.1f>> to <<r_hi:.1f>>, the density
+from <<d_lo:.1f>> to <<d_hi:.1f>> nmol/g and $K$ at 20 µM from <<k_lo:.0f>> to <<k_hi:.0f>> nM.
 Why the maximal rate rises and then falls with CTAB is outside this page.""", iso=L["c8_isotherm_rise"], meas=L["c8_measured_rise"], g=Z["iso_density"], ge=Z["iso_density_se"],
-    k=Z["iso_K_nM"], ke=Z["iso_K_se"], mi=Z["miss_isotherm"], mt=Z["miss_tight"], mh=Z["miss_hyperbola"], Fi=B["F_isotherm"], ka=Z["K_alone_nM"], nb=Z["n_buffer"], w=" and ".join(map(str, worse)))
+    k=Z["iso_K_nM"], ke=Z["iso_K_se"], mi=Z["miss_isotherm"], mt=Z["miss_tight"], mh=Z["miss_hyperbola"], Fi=B["F_isotherm"], ka=Z["K_alone_nM"], nb=Z["n_buffer"], w=" and ".join(map(str, worse)),
+    sites=L["lcc_sites_nM"], tight=L["lcc_tight_nM"], errs=L["lcc_errors"], ratio=L["lcc_ratio"], dens=L["lcc_density"], dens16=L["lcc_density16"],
+    Fw=CONF["F_without_low"], Fwl=CONF["F_without_low_limit"], fk=CONF["free_K_low_max"], Ff=CONF["F_free"], Ffl=CONF["F_free_limit"], sd=C0.noise,
+    r_lo=NOISE["noise_ratio_lo"], r_hi=NOISE["noise_ratio_hi"], d_lo=NOISE["noise_density_lo"], d_hi=NOISE["noise_density_hi"],
+    k_lo=NOISE["noise_K20_lo"], k_hi=NOISE["noise_K20_hi"])
 
 # %% [markdown]
 # ## Validation
@@ -454,14 +489,14 @@ print(f"TfC here: 77 nM / 150 nM = {77 / A['sites_nM']:.2f}")
 # Every threshold below was set with the planning values known. Each row of the break table injects one defect and runs the same function again.
 
 # %%
-VAL = {k: v for d in (A, FIT, B, R, Z, BOTH, L, E, LIM, NEW) for k, v in d.items() if np.isscalar(v)}
+VAL = {k: v for d in (A, FIT, B, R, Z, BOTH, L, E, LIM, NEW, CONF, NOISE, SPAN) for k, v in d.items() if np.isscalar(v)}
 CH = "threshold set with the planning value known"
 BOUNDS = {"c1_max_errors": dict(max=2), "c2_errors": dict(min=2), "c3_K0_errors": dict(max=1), "c3_vmax_gap": dict(max=0.08),
           "c4_ratio": dict(min=2), "c4_min_ratio": dict(min=2), "c5_gap": dict(max=0.2), "c6_ratio": dict(min=1.5),
           "c7_ratio": dict(max=1), "c8_isotherm_rise": dict(min=1.3), "c8_measured_rise": dict(max=1),
           "c9_ratio": dict(min=2), "c9_ratio_tight": dict(min=2)}
 for n_, kw in BOUNDS.items():
-    claims.bound(n_, VAL[n_], basis="chosen", note=CH, **kw)
+    claims.bound(n_, VAL[n_], basis="chosen", note=CH + ("; base rule only" if n_ == "c7_ratio" else ""), **kw)
 for n_, top, basis in (("newton_gap", 1e-9, "tolerance"), ("jac_error", 1e-6, "tolerance"), ("floor_effect", 1e-5, "tolerance"),
                        ("half_gap", 1e-12, "identity"), ("cover_gap", 1e-12, "identity")):
     claims.bound(n_, VAL[n_], max=top, basis=basis)
@@ -469,16 +504,20 @@ VALUES = ["sites_nM", "tight_nM", "weak_nM", "local_tight", "local_weak", "bound
           "slope", "slope_lo", "slope_hi", "K20_nM", "K60_nM", "K20_lo", "K20_hi", "K60_lo", "K60_hi", "K0_upper_nM", "F_no_effect", "F_isotherm",
           "echo_K0", "echo_slope", "tanh_ratio_all", "rising_ratio", "more_sites_rising", "more_sites_all", "miss_isotherm", "miss_tight", "miss_hyperbola", "K_alone_nM",
           "iso_density", "iso_K_nM", "per_enzyme_20", "per_enzyme_60", "density_both", "conv_ratio", "miss_min", "miss_max", "dose90", "dose90_tight",
-          "limit_need", "limit_dose_lo", "limit_dose_hi"]
+          "limit_need", "limit_dose_lo", "limit_dose_hi", "flip_density", "flip_above", "half_sites_nM",
+          "lcc_sites_nM", "lcc_tight_nM", "lcc_errors", "lcc_density", "lcc_density16", "lcc_ratio", "K20_both_nM", "K60_both_nM",
+          "K20_both_25", "K20_both_75", "c7_25", "c7_75", "c7_three", "share_left_scaled", "echo_K60", "joint_F", "F_free",
+          "free_K_low_max", "F_without_low", "noise_ratio_lo", "noise_ratio_hi", "noise_density_lo", "noise_density_hi",
+          "noise_K20_lo", "noise_K20_hi", "K20_min", "K20_max"]
 for n_ in VALUES:
     claims.value(n_, VAL[n_], rtol=1e-3)
 
 rows = [
     ("site density 25 nmol/g", dict(gamma=25.0), "A Z"),
-    ("dissociation constant of the isotherm set to 0", dict(kd=0.0), "A Z B-"),
-    ("fits with relative weights", dict(relative=True), "A FIT Z"),
-    ("bound enzyme not subtracted", dict(subtract=False), "A B- R E LIM"),
-    ("doses of the inverse series halved", dict(dose_factor=0.5), "B Z"),
+    ("dissociation constant of the isotherm set to 0", dict(kd=0.0), "A Z B- CONF"),
+    ("fits with relative weights", dict(relative=True), "A FIT Z CONF"),
+    ("bound enzyme not subtracted", dict(subtract=False), "A B- R E LIM L CONF NOISE SPAN"),
+    ("doses of the inverse series halved", dict(dose_factor=0.5), "B Z CONF SPAN"),
     ("CTAB labels in reverse order", dict(reverse=True), "B-"),
     ("conventional series with 0.2 uM enzyme", dict(conv_dose=0.2), "BOTH"),
     ("LCC predicted with the TfC isotherm", dict(lcc="TfC"), "L"),
@@ -494,7 +533,9 @@ claims.define_rows([r[0] for r in rows])
 FUN = {"A": lambda q: M.constant_study(q), "FIT": lambda q: M.printed_fit_study(RATES, VMAX, q), "B": lambda q: M.law_study(RATES, q),
        "B-": lambda q: M.law_study(RATES, q, edges=False), "R": lambda q: M.rival_study(RATES, q), "Z": lambda q: M.buffer_study(RATES, ISO, q),
        "BOTH": lambda q: M.both_study(RATES, q), "L": lambda q: M.lcc_study(RATES, q), "E": M.load_study, "LIM": M.limit_study,
-       "NEW": lambda q: M.newton_study(RATES, own, q)}
+       "NEW": lambda q: M.newton_study(RATES, own, q),
+       "CONF": lambda q: M.conflict_study(RATES, q), "NOISE": lambda q: M.noise_study(RATES, q),
+       "SPAN": lambda q: M.opening_range(M.law_study(RATES, q, edges=False), M.both_study(RATES, q))}
 caught = {}
 print(f"{'injected defect':<56}{'fails':>6}  examples (claim: value with the defect)")
 for label, change, parts in rows:
@@ -510,8 +551,7 @@ print(f"\n{len(claims.metrics)} claims, not failed by any row: {', '.join(open_)
 print(f"run time (here {time.time() - T_START:.0f} s)")
 
 # the numbers written in the opening
-for text, n_ in (("150.0", "sites_nM"), ("89.", "tight_nM"), ("14.6", "density"), ("23.", "K20_nM"), ("69.", "K60_nM"),
-                 ("0.21", "share_left"), ("2.4", "K0_upper_nM")):
+for text, n_ in (("89.", "tight_nM"), ("14.", "K20_min"), ("44.", "K20_max"), ("431.", "lcc_tight_nM"), ("75.", "half_sites_nM")):
     claims.says(text, n_)
 
 # %% [markdown]
@@ -532,8 +572,13 @@ for text, n_ in (("150.0", "sites_nM"), ("89.", "tight_nM"), ("14.6", "density")
 say(r"""- **Before you read a half-saturation constant as an affinity, compare it with the sites on the solid** (density times load). The fitted constant is within 20 % of the
   binding constant when it is at least <<need:.0f>> times the site concentration, for one kind of site, unweighted fits and a highest dose between 1 and 24 times the binding constant. When the doses go further, less is
   enough (table under Validation). The ratio of the highest dose to the sites does not decide it: the 20 % point falls anywhere between <<lo:.0f>> and <<hi:.0f>>.
-- **If the constant is smaller than that, keep the bound enzyme in the balance.** `bound(dose, sites, k)` in `model.py` gives it, and `fit("site, K = s c", curves)` fits a family of curves
-  given as (surfactant, dose, rate). When the constant is close to half of the site concentration, as here, expect an upper limit of the binding constant, not a value.
+- **If the constant is smaller than that, keep the bound enzyme in the balance.** `bound(dose, sites, k)` in `model.py` gives it. The law
+  `"site, K = s c"` of this page sets the binding constant to zero without surfactant; that suits TfC here and gives wrong sites for an enzyme that binds
+  less tightly. For your own curves, given as (surfactant, dose, rate) with doses in µM, pass the law with its own constant, `fit(K0_LAW, curves)`
+  (`fit("site, one K", curves)` for one curve). It returns the sites, the binding constant without surfactant and its rise. The highest dose must exceed
+  the sites, and the starts in `K0_LAW` must be near your values. Compare the constant with what tight binding returns at your own doses,
+  `returned_constant(density, 0.0, load, doses)`: when they are close, as for TfC, expect an upper limit of the binding constant, not a value; when the
+  constant is far below, as for LCC, the density is not that of the sites that count in the rate.
 - **Do not carry the constant to another load.** The dose for a coverage $\theta$ is $\theta N + K\theta/(1-\theta)$ (`dose_for_coverage`).
 - **Related pages:** `J4.6` (what the Michaelis constant of a dissolved substrate hides), `J1.1` (the Langmuir isotherm), `J4.2` (a rate that falls at high substrate concentration), `B3.1` (a solid
   that is consumed from the outside).""", need=np.ceil(LIM["limit_need"]), lo=LIM["limit_dose_lo"], hi=LIM["limit_dose_hi"])

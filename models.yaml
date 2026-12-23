@@ -10019,8 +10019,8 @@ models:
     description: >
       Conventional and inverse Michaelis-Menten rate laws for two enzymes that hydrolyse solid PET, with the enzyme
       bound to the surface sites kept in the balance. The page tests whether the constant of the inverse law measures
-      affinity at the published conditions, puts the bound enzyme into the authors' own law for the effect of a
-      surfactant, and compares it with the digitised rates and with rival laws.
+      affinity at the published conditions without surfactant, puts the bound enzyme into the authors' own law for
+      the effect of a surfactant, and compares it with the digitised rates and with rival laws.
     section: J
     status: planned
     tier: T3

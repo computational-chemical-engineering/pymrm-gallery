@@ -38,3 +38,10 @@ def test_stored_claim():
     """One fast fit gives the stored site density."""
     f = M.fit("site, K = s c", M.curves(load_data("baath2022-fig2-rates.csv", page=PAGE)))
     assert abs(100 * f.p[0] / load_claims(PAGE)["density"] - 1) < 1e-3
+
+
+def test_law_with_K0_recovers_its_constants():
+    """One curve without surfactant made from 150 nM of sites and K = 50 nM, fitted with ``K0_LAW``."""
+    x = np.geomspace(0.05, 3.2, 7)
+    f = M.fit(M.K0_LAW, [(0, x, M.bound(x, 0.15, 0.05) / 0.15)])
+    assert np.allclose(f.p[:2], (0.15, 0.05), rtol=1e-6)

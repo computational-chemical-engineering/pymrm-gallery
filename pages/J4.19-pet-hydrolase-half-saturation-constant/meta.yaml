@@ -37,7 +37,7 @@ origin_not_consulted:
     note: "Ref. 52 of the paper; not read. Cited there for the inverse Michaelis-Menten equation and its validity."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 32
+runtime_seconds: 49
 datasets:
   - baath2022-fig2-rates.csv
   - baath2022-fig3-vmax.csv
@@ -56,10 +56,11 @@ adds: >
   dose, checks.check_jacobian and checks.find_roots.
 
 agreement: >
-  At the printed site density, tight binding gives a half-saturation constant within two printed errors of the printed one. With the
+  For TfC, at the printed site density, tight binding gives a half-saturation constant within two printed errors of the printed one. With the
   bound enzyme subtracted, a law with as many constants as the authors' leaves less than half of their squared error under every data
-  rule tried, and the fitted site density agrees with the isotherm. The isotherm's own dissociation constant of TfC does not agree with the
-  rates, and the LCC isotherm does not describe the LCC rates. The values are printed on the page and checked by CI.
+  rule tried, and the fitted site density of TfC agrees with the isotherm (that of LCC does not: 18 against 40 nmol/g). The isotherm's own
+  dissociation constant of TfC does not agree with the rates, and the LCC isotherm does not describe the LCC rates. For LCC the same
+  calculation gives 431.5 nM against the printed 86 ± 25 nM. The values are printed on the page and checked by CI.
 
 caveats: >
   The rates are DIGITISED from Fig. 2, the maximal rates from Fig. 3 and the isotherm from Fig. 5 (tier 4). The site density measured at

@@ -21,7 +21,7 @@ RISING = (0, 1, 3, 6, 10, 20)
 #: Printed constants: saturation coverage (nmol/g), dissociation constant (uM), and the
 #: half-saturation constant of TfC without CTAB with its printed error (uM), global fit and local fit.
 PRINTED = {"TfC": (15.0, 0.022), "LCC": (40.0, 0.260),
-           "KM": (0.077, 0.015), "KM_local": (0.065, 0.018)}
+           "KM": (0.077, 0.015), "KM_local": (0.065, 0.018), "KM_LCC": (0.086, 0.025)}
 
 
 @dataclass(frozen=True)
@@ -60,6 +60,8 @@ class Config:
         The two doses (uM) at which the rate per enzyme molecule is compared.
     negative_free : bool
         Keep the isotherm points with a negative free concentration (and the blank) in the refit.
+    noise : float
+        Standard deviation (nmol/(g s)) of the random reading error added to every rate.
     """
 
     gamma: float = 15.0
@@ -78,6 +80,7 @@ class Config:
     floor: float = 1e-6
     enzyme_pair: tuple = (0.03125, 0.125)
     negative_free: bool = False
+    noise: float = 0.02
 
 
 # ---------------------------------------------------------------- balance
@@ -193,7 +196,7 @@ def fit(law, curves, cfg=Config()):
     n = best.fun.size
     cov = np.linalg.pinv(best.jac.T @ best.jac) * 2 * best.cost / (n - p.size - len(curves))
     amp = [_residual(shape(p, c, x, cfg), y, cfg.relative)[1] for c, x, y in curves]
-    return Fit(p, 2 * best.cost, amp, n, p * np.sqrt(np.diag(cov)))
+    return Fit(p, 2 * best.cost, amp, n, p * np.sqrt(np.maximum(np.diag(cov), 0.0)))  # round-off can leave a negative zero-variance
 
 
 @lru_cache(maxsize=None)
@@ -202,6 +205,12 @@ def _returned(sites, k, doses, relative, subtract):
     y = bound(x, sites, k, subtract) / sites
     law = (LAWS["one constant"][0], [(k + sites * f,) for f in (0.3, 0.6, 1.0)])
     return fit(law, [(0, x, y)], Config(relative=relative)).p[0]
+
+
+#: Law with a binding constant that does not vanish without surfactant: sites, K = K0 + s c.
+#: Replace the starts (sites, K0, s) when yours are far from these.
+K0_LAW = (lambda p, c, x, q: bound(x, p[0], max(p[1] + p[2] * c, q.floor), q.subtract) / p[0],
+          [(n, k, s) for n in (0.1, 0.3) for k in (3e-3, 0.1) for s in (1e-3, 1e-2)])
 
 
 def returned_constant(gamma, k, load=10.0, doses=DOSES, relative=False, subtract=True):
@@ -258,11 +267,18 @@ def constant_study(cfg=Config()):
     sites = cfg.gamma * 0.01
     half = cfg.kd + sites / 2
     away = {n: abs(v - km) / err for n, v in tight.items()}
+    # the site density at which tight binding returns the printed constant plus two printed errors
+    r = find_roots(lambda g: returned_constant(g, cfg.k_tight, relative=cfg.relative, subtract=cfg.subtract)
+                   - km - 2 * err, 3.0, 40.0, n_scan=12, xtol=1e-9)
+    if len(r["roots"]) != 1:
+        raise RuntimeError(r["message"])
+    flip = r["roots"][0]
     return {"tight": tight, "weak": weak, "away": away,
             "sites_nM": 1e3 * sites, "tight_nM": 1e3 * tight[base], "weak_nM": 1e3 * weak[base],
             "c1_max_errors": max(away.values()),
             "c2_errors": abs(weak[base] - km) / err,
             "local_tight": abs(tight[base] - kl) / el, "local_weak": abs(weak[base] - kl) / el,
+            "flip_density": flip, "flip_above": flip / cfg.gamma - 1, "half_sites_nM": 500 * sites,
             "half_gap": abs(bound(half, sites, cfg.kd, cfg.subtract) / sites - 0.5),
             "bound_share_low": bound(DOSES[0], sites, cfg.kd, cfg.subtract) / DOSES[0]}
 
@@ -308,7 +324,8 @@ def law_study(rates, cfg=Config(), edges=True):
     with60 = [v for k, v in slopes.items() if k not in ("0 to 20 uM CTAB", "without 60 uM CTAB")]
     out.update(rule_ratio=ratios, rule_density=dens, rule_slope=slopes, c4_min_ratio=min(ratios.values()),
                K20_lo=20 * min(slopes.values()), K20_hi=20 * max(slopes.values()),
-               K60_lo=60 * min(with60), K60_hi=60 * max(with60))
+               K60_lo=60 * min(with60), K60_hi=60 * max(with60),
+               share_left_scaled=1 / ratios["curves scaled by their maximum"])
     n, dof = own.n, own.n - len(data) - 3
     sse = _profile(data, cfg)
     crit = f_dist.ppf(0.95, 1, dof)
@@ -330,7 +347,13 @@ def law_study(rates, cfg=Config(), edges=True):
     made = [(c, DOSES * cfg.dose_factor, v * bound(DOSES * cfg.dose_factor, N, max(s * c, cfg.floor)) / N)
             for c, v in zip(LEVELS, own.amplitude)]
     echo = fit("authors", made, cfg)
-    out.update(echo_K0=1e3 * echo.p[0], echo_slope=1e3 * echo.p[1])
+    out.update(echo_K0=1e3 * echo.p[0], echo_slope=1e3 * echo.p[1], echo_K60=1e3 * (echo.p[0] + 60 * echo.p[1]))
+    # joint 95 % region of the two constants of Eq. S1, fitted to all readable markers
+    read = curves(rates, share=0.25, cfg=cfg)
+    full = fit("authors", read, cfg)
+    at = sum(np.sum(_residual(x / (echo.p[0] + echo.p[1] * c + x), y, cfg.relative)[0] ** 2) for c, x, y in read)
+    free_dof = full.n - 2 - len(read)
+    out.update(joint_F=(at / full.sse - 1) * free_dof / 2, joint_limit=f_dist.ppf(0.95, 2, free_dof))
     if not edges:
         return out
     out.update(K0_upper_nM=1e3 * edge("K0", 0.0, 0.02),
@@ -405,25 +428,45 @@ def _both_shape(cfg):
 
 def both_study(rates, cfg=Config(), enzyme="TfC", levels=LEVELS):
     """Both series with three constants against the authors' Eqs. 3 and 5 with four; each curve scaled."""
-    inv = [(("inv", c), x, y) for c, x, y in curves(rates, enzyme, "inv", levels, scaled=True, cfg=cfg)]
-    con = [(("conv", c), x, y) for c, x, y in curves(rates, enzyme, "conv", levels, scaled=True, cfg=cfg)]
+    def series(kind, share):
+        return [((kind, c), x, y) for c, x, y in curves(rates, enzyme, kind, levels, share=share, scaled=True, cfg=cfg)]
+    inv, con = series("inv", 0.5), series("conv", 0.5)
 
     def hyper(p, c, x, q):
         i = 0 if c[0] == "inv" else 2
         return x / (p[i] + p[i + 1] * c[1] + x)
-    one = fit((_both_shape(cfg), [(g, s, k) for g in (12, 18) for s in (5e-4, 2e-3) for k in (1e-3, 2e-2)]),
-              inv + con, cfg)
-    two = fit((hyper, [(0.07, s, q, r) for s in (2e-3, 6e-3) for q in (1.0, 4.0) for r in (0.1, 1.0)]),
-              inv + con, cfg)
+    def three_constants(p, c, x, q):
+        # the paper's relation invKM = convKM Gmax: p = K0 and slope of invKM (uM), density (nmol/g)
+        k = p[0] + p[1] * c[1]
+        return x / ((k if c[0] == "inv" else 1000 * k / p[2]) + x)
+
+    def both(data):
+        one = fit((_both_shape(cfg), [(g, s, k) for g in (12, 18) for s in (5e-4, 2e-3) for k in (1e-3, 2e-2)]),
+                  data, cfg)
+        two = fit((hyper, [(0.07, s, q, r) for s in (2e-3, 6e-3) for q in (1.0, 4.0) for r in (0.1, 1.0)]),
+                  data, cfg)
+        return one, two
+
+    def K_at(f, c):
+        return 1e3 * (f.p[2] + c * f.p[1])
+    one, two = both(inv + con)
+    three = fit((three_constants, [(0.07, s, g) for s in (2e-3, 6e-3) for g in (5, 15, 30)]), inv + con, cfg)
+    other = {tag: both(series("inv", share) + series("conv", share)) for tag, share in (("25", 0.25), ("75", 0.75))}
 
     def split(shape, f, part):
         return sum(np.sum(_residual(shape(f.p, c, x, cfg), y, cfg.relative)[0] ** 2) for c, x, y in part)
     return {"one": one, "two": two, "c7_ratio": one.sse / two.sse, "density_both": one.p[0],
+            "c7_25": other["25"][0].sse / other["25"][1].sse, "c7_75": other["75"][0].sse / other["75"][1].sse,
+            "c7_three": one.sse / three.sse, "K20_both_nM": K_at(one, 20), "K60_both_nM": K_at(one, 60),
+            "K20_both_25": K_at(other["25"][0], 20), "K20_both_75": K_at(other["75"][0], 20),
             "conv_ratio": split(_both_shape(cfg), one, con) / split(hyper, two, con)}
 
 
 def lcc_study(rates, cfg=Config()):
-    """Limit: the printed isotherm of LCC against its rates at the two highest-dose ends, 1 to 6 uM CTAB."""
+    """LCC: the constant of tight binding against the printed one, the fitted density, and the isotherm's rise.
+
+    The fits of the site density use 0 to 10 uM CTAB (``lcc_density16``: 1 to 6 uM, the levels of the rise).
+    """
     g, k = PRINTED[cfg.lcc]
     lo, hi = cfg.lcc_pair
     rise, miss = {}, {}
@@ -432,8 +475,59 @@ def lcc_study(rates, cfg=Config()):
         rise[c] = q[hi] / q[lo]
         r, _ = _residual(bound(x, g * 0.01, k) / (g * 0.01), y, False)
         miss[c] = np.sqrt(np.mean(r ** 2)) / y.max()
+    km, err = PRINTED["KM_LCC"]
+    tight = returned_constant(g, 0.0, relative=cfg.relative, subtract=cfg.subtract)
+    wide = curves(rates, "LCC", "inv", (0, 1, 2, 3, 6, 10), cfg=cfg)
+    own = fit("site, K = s c", wide, cfg)
+    narrow = fit("site, K = s c", curves(rates, "LCC", "inv", (1, 2, 3, 6), cfg=cfg), cfg)
     return {"rise": rise, "miss": miss, "c8_isotherm_rise": bound(hi, g * 0.01, k) / bound(lo, g * 0.01, k),
-            "c8_measured_rise": max(rise.values()), "miss_min": min(miss.values()), "miss_max": max(miss.values())}
+            "c8_measured_rise": max(rise.values()), "miss_min": min(miss.values()), "miss_max": max(miss.values()),
+            "lcc_tight_nM": 1e3 * tight, "lcc_errors": abs(tight - km) / err, "lcc_sites_nM": 10 * g,
+            "lcc_density": 100 * own.p[0], "lcc_density16": 100 * narrow.p[0],
+            "lcc_ratio": fit("authors", wide, cfg).sse / own.sse}
+
+
+def conflict_study(rates, cfg=Config()):
+    """Where the isotherm's K_D of TfC and the rates disagree: the straight line against a free K per level."""
+    def per_level(data, fixed=None):
+        free = [c for c, _, _ in data if fixed is None or c != 0]
+
+        def shape(p, c, x, q):
+            k = fixed if c not in free else p[1 + free.index(c)]
+            return bound(x, p[0], max(k, q.floor), q.subtract) / p[0]
+        starts = [(n,) + tuple(k * (1 + 0.2 * i) for i in range(len(free))) for n in (0.12, 0.17) for k in (2e-3, 3e-2)]
+        return fit((shape, starts), data, cfg)
+
+    data = curves(rates, cfg=cfg)
+    any_k, at_kd = per_level(data), per_level(data, cfg.kd)
+    dof = any_k.n - len(data) - any_k.p.size
+    rest = curves(rates, levels=(0, 20, 40, 60), cfg=cfg)
+    line, profile = fit("site, K = s c", rest, cfg), _profile(rest, cfg)
+    rest_dof = line.n - len(rest) - 3
+    return {"F_free": (at_kd.sse / any_k.sse - 1) * dof, "F_free_limit": f_dist.ppf(0.95, 1, dof),
+            "free_K_low_max": 1e3 * max(any_k.p[1 + i] for i, (c, _, _) in enumerate(data) if 1 <= c <= 10),
+            "F_without_low": (profile(K0=cfg.kd) / min(line.sse, profile(K0=0.0)) - 1) * rest_dof,
+            "F_without_low_limit": f_dist.ppf(0.95, 1, rest_dof)}
+
+
+def noise_study(rates, cfg=Config(), draws=40, seed=1):
+    """Reading error of the digitised TfC rates: ranges over ``draws`` with ``cfg.noise`` added to every rate."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(draws):
+        t = rates.assign(rate=rates.rate + rng.normal(0.0, cfg.noise, len(rates)))
+        d = curves(t, cfg=cfg)
+        a, b = fit("authors", d, cfg), fit("site, K = s c", d, cfg)
+        out.append((a.sse / b.sse, 100 * b.p[0], 2e4 * b.p[1]))
+    lo, hi = np.min(out, axis=0), np.max(out, axis=0)
+    return {"noise_ratio_lo": lo[0], "noise_ratio_hi": hi[0], "noise_density_lo": lo[1], "noise_density_hi": hi[1],
+            "noise_K20_lo": lo[2], "noise_K20_hi": hi[2]}
+
+
+def opening_range(law, both):
+    """Lowest and highest binding constant at 20 uM CTAB (nM) over the data rules and the fits to both series."""
+    k = [law["K20_lo"], law["K20_hi"], law["K20_nM"]] + [both[n] for n in ("K20_both_nM", "K20_both_25", "K20_both_75")]
+    return {"K20_min": min(k), "K20_max": max(k)}
 
 
 def load_study(cfg=Config()):
