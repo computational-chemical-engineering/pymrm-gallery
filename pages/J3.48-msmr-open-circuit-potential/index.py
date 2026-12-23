@@ -36,8 +36,9 @@
 # direction is by itself evidence for a constant $D_0$, because a slow surface reaction gives both; a corrected value that stays the same
 # over all steps agrees with a constant $D_0$ but does not prove it.**
 #
-# The open-circuit potential is Table I of the paper, $D_0$ is the constant lithium-vacancy coefficient of the flux law that this page
-# builds on Eq. 29 of the paper, the temperature is
+# The open-circuit potential is Table I of the paper, $D_0$ is the constant lithium-vacancy coefficient of the flux law of Baker and
+# Verbrugge (2012), who already compared the resulting Fick diffusivity with measured ones of graphite; the finite steps and their
+# correction are this page's. The temperature is
 # 298 K and the stress is zero. The factor 71 is the printed curve rewritten, not a measurement. The weight of the mean is proportional to
 # the distance from the starting composition and was chosen on these simulations; on four staircases the corrected single steps lie
 # between 0.96 and 1.03 $D_0$. A reading from the long-time slope is not corrected this way. The surface reaction alone, with a rate
@@ -115,7 +116,14 @@ def say(text, **v):
 # single diffusion equation can be employed" (p. E3252). It also reports that potential-step (PITT) data on graphite "could be well
 # described using a Darken factor with only one fit diffusion constant" in its Ref. 7 (p. E3247), and it warns that the galleries may leave
 # equilibrium at high current (p. E3247). It gives no value or plot of the factor for the total occupancy and says nothing on
-# finite steps. This page adds the numbers and uses Eq. 29 as printed.
+# finite steps.
+#
+# **What the earlier paper already shows.** That Ref. 7, Baker and Verbrugge (2012, doi 10.1149/2.002208jes), prints the Fick diffusivity
+# of this page, $-x(1-x)\,D\,(F/RT)\,dU/dx$ (Eq. 28, p. A1345), for an earlier fit of the potential of graphite. With one constant
+# $D = 2\times10^{-10}$ cm²/s, fitted at 298 K, they set it beside the potential-step diffusivities of Levi et al. (Fig. 6, p. A1347) and
+# conclude that the coefficient left over is "to within our ability to resolve it, approximately constant" (p. A1348). For current steps
+# they ask that the step be "sufficiently small so that the effective diffusion coefficient" stays "close to constant" (p. A1348).
+# This page takes the 2017 table and asks what a step that is not that small gives, and how to correct it.
 #
 # **The question.** Suppose lithium in graphite has one constant coefficient $D_0$. What diffusivity does an experimenter read from
 # potential steps, and what returns the constant? That $D_0$ is constant is the hypothesis; the page does not show that graphite has such
@@ -136,13 +144,13 @@ def say(text, **v):
 #
 # $$\nabla\mu = -F\,(1 - x)\,\frac{dU}{dx}\,\nabla x .$$
 #
-# **What the page adds to it.** The paper prints no flux law. The page takes binary diffusion of lithium and vacancies on a fixed lattice
-# with one constant coefficient, $N = -c_T D_0\,(x/RT)\,\nabla\mu$, so that with Eq. 29 $N = -c_T D_0\,\chi\,\nabla x$ and
+# **What the page adds to it.** The 2017 paper prints no flux law. The page takes that of Baker and Verbrugge (2012, Eq. 8, p. A1342), binary
+# diffusion of lithium and vacancies on a fixed lattice, with one constant coefficient, $N = -c_T D_0\,(x/RT)\,\nabla\mu$, so that with Eq. 29 $N = -c_T D_0\,\chi\,\nabla x$ and
 #
 # $$\chi = -\frac{F}{RT}\,x(1 - x)\,\frac{dU}{dx} = \frac{x(1-x)}{g}, \qquad g = -\frac{dx}{du} = \sum_j \frac{X_j}{\omega_j}\,p_j(1 - p_j),
 #   \qquad u = \frac{FU}{RT},\ p_j = \frac{x_j}{X_j}.$$
 #
-# $\chi$ is the Fick diffusivity divided by $D_0$. It is a closed form of Table I. For any $\omega_j > 0$, $g > 0$: the potential falls
+# $\chi$ is the Fick diffusivity divided by $D_0$ (their $df/dx$, Eq. 26a). It is a closed form of Table I. For any $\omega_j > 0$, $g > 0$: the potential falls
 # strictly with $x$ and the model has no miscibility gap (an identity).
 #
 # **The sphere.** With $\tau = D_0t/R_p^2$ and the potential as the unknown, $x(u)$ is explicit:
@@ -150,9 +158,9 @@ def say(text, **v):
 # $$\frac{\partial x(u)}{\partial\tau} = -\frac{1}{r^2}\frac{\partial(r^2n)}{\partial r}, \qquad n = x(1-x)\,\frac{\partial u}{\partial r}, \qquad
 #   \left.\frac{\partial u}{\partial r}\right|_{0} = 0, \quad u(1,\tau) = u_{end}, \quad u(r,0) = u_{start}.$$
 #
-# This equation is not new. The MSMR example in the documentation of the battery package PyBaMM (read 2026-12-23) prints this flux law,
-# takes the potential as the unknown, and uses gallery parameters from the same paper; it cites Baker and Verbrugge (2018,
-# doi 10.1149/2.0771816jes) for the model. That paper and the 2012 paper of the same authors (Ref. 7) were not read for this page.
+# This equation is not new. Baker and Verbrugge (2018, doi 10.1149/2.0771816jes) print it for spheres with a constant coefficient (Eq. 21,
+# p. A3954) and use it for slow voltammetry of a manganese oxide electrode. The MSMR example in the documentation of the battery
+# package PyBaMM (read 2026-12-23) solves it with the potential as the unknown.
 #
 # **Reading a step.** $q$ is the fraction of the step's charge that has passed. A sphere with a constant diffusivity reaches $q$ at the Fourier number
 # $\theta(q)$ (Crank's series), so the experimenter reads $D_{app}/D_0 = \theta(q)/\tau(q)$. The page corrects one step with
@@ -637,7 +645,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # The nonlinear sphere: `construct_grad`, `construct_div` and `newton` solve all steps of a staircase as columns of one system, with the potential as the unknown and an exact sparse
 # Jacobian; `checks.check_jacobian`, `checks.observed_orders` and `checks.find_roots` do the checks. The isotherm, the factor $\chi$, the means and the surface-reaction case are numpy and
-# scipy. The check values show that scipy alone can solve the same problem; pymrm makes it short. The paper solves no diffusion problem; the steps and their correction are this page's application of Eq. 29. Whether others have published them was not checked.
+# scipy. The check values show that scipy alone can solve the same problem; pymrm makes it short. The 2017 paper solves no diffusion problem; the flux law and $\chi$ are in Baker and Verbrugge (2012), the sphere in Baker and Verbrugge (2018). The finite potential steps and their correction are this page's and are in none of the three papers. Whether others have published them was not checked.
 
 # %% [markdown]
 # ## Reuse

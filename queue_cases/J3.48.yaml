@@ -9,7 +9,7 @@ source_decision: 'Decided by the planner 2026-12-22 from page images (300 ppi, T
   Baker, Koch, Xiao and Gu, J. Electrochem. Soc. 164(11) E3243-E3253 (2017) [PDF page = journal page - 3241]. Printed in
   full: Eqs. 3-29 and Table I (U0_j, X_j, omega_j for graphite, silicon, LiFePO4, LiMn2O4 with J = 3 and J = 2, NMC622).
   Only as figures: measured and model U(x), dx/dU (Figs. 3-13). Not printed: the temperature of the fits (298 K only inside
-  Fig. 1), any diffusion coefficient, particle size or flux law. Cited, not on disk, not needed: Baker and Verbrugge 2012
+  Fig. 1), any diffusion coefficient, particle size or flux law. Read 2026-12-23 for the flux law, not for data: Baker and Verbrugge 2012
   (ref. 7, Darken factor with one diffusion constant for graphite), Levi et al. 1997 (ref. 17), Verbrugge et al. 2016
   (ref. 12, silicon and the fit method).'
 structures: S4
