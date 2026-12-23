@@ -92,17 +92,18 @@ models:
 
   - id: A4.6
     slug: chapman-enskog
-    title: "Chapman–Enskog binary diffusion"
+    title: "Chapman–Enskog binary diffusion: how far it depends on the force constants"
     description: >
-      A binary diffusivity derived from the intermolecular potential rather than
-      fitted to diffusion data, put against the 39 usable pairs of Chapman &
-      Cowling's Table 22 of measured D12. It predicts them to a few per cent,
-      but the Lennard-Jones constants it needs are a two-parameter fit to
-      viscosity, and swapping in the book's own virial-derived constants for the
-      same molecules more than doubles the error. The page separates what the
-      theory contributes from what the fit does, and uses pymrm to answer the
-      question the book sets aside: which D12 a transient Loschmidt cell
-      actually reports when the second approximation makes D12
+      Kinetic theory with a Lennard-Jones potential fitted to pure-gas
+      viscosities, put against the 39 <!-- claim: d12_n_pairs --> usable pairs of Chapman &
+      Cowling's Table 22 of measured D12: 3.65 <!-- claim: d12_mean_abs_dev_pct --> % on
+      average, where rigid spheres miss by 17.24 <!-- claim: d12_rigid_sphere_mean_abs_pct --> %.
+      Swapping in the book's own virial-derived constants raises the error from
+      4.13 <!-- claim: d12_visc_params_subset_mean_abs_pct --> to
+      10.23 <!-- claim: d12_other_params_subset_mean_abs_pct --> % on the pairs that have both,
+      nearly all of it in pairs with CO2 or N2O, so sigma of those two gases is the
+      first constant to check. pymrm answers the question the book sets aside: which
+      D12 a transient Loschmidt cell reports when the second approximation makes D12
       composition-dependent.
     section: A
     status: published
