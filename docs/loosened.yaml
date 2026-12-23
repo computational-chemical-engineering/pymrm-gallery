@@ -1831,3 +1831,35 @@
   metric: r2_c_gw_ucrit
   date: 2026-12-23
   reason: "value corrected from 0.132759 to 0.103880 m/s for the same reason as r2_c_pair"
+- page: J5.4
+  metric: c13_gas_margin
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (0.1352); replaced by c13_both_gas_margin (0.3932), Eqs. 23, 40 and 42 solved together, same bound"
+- page: J5.4
+  metric: c13_gas_eta_s
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (0.472, where Eq. 23 at the stated k_p C* gives 0.360); replaced by c13_both_gas_eta_s (0.159) and by the identity claims c13_identity_eta_s and c13_identity_rate"
+- page: J5.4
+  metric: c13_kC_gas
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (534 1/s); replaced by c13_both_gas_kC (1582 1/s)"
+- page: J5.4
+  metric: c13_slurry_max
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level; with a thick polymer shell round the crystallites an observed 4000 g/(g cat h) cannot be reached in ethylene slurry at Phi_g = 1, so there is no pair of factors to bound; replaced by c13_slurry_cap_most (largest cap 1875 g/(g cat h), below 4000)"
+- page: J5.4
+  metric: c13_slurry_eta_s
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (0.868, where Eq. 23 at the stated k_p C* gives 0.140); with a thick polymer shell no rate constant gives the rate; replaced by c13_slurry_cap (1715 g/(g cat h))"
+- page: J5.4
+  metric: c13_slurry_eta_l
+  date: 2026-12-23
+  reason: "belongs to an observed 4000 g/(g cat h) in ethylene slurry, which with a thick polymer shell no rate constant gives; replaced by c13_slurry_cap and by the factors at 400 1/s (kept) with c13_400_slurry_rate"
+- page: J5.4
+  metric: c13_kC_slurry
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (1838 1/s); with a thick polymer shell no rate constant gives the rate; replaced by c13_slurry_cap"
+- page: J5.4
+  metric: c13_flip_um
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level; with both levels solved together the gas verdict does not turn at 79.0 um (the particle cannot show 4000 g/(g cat h) at that size); removed"
