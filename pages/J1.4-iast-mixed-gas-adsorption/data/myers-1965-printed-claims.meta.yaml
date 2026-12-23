@@ -11,13 +11,14 @@ source:
   licence: "all rights reserved (numerical facts extracted; no figure or page image reproduced)"
 
 conditions: >
-  THE PAPER CONTAINS NO TABLES AND PRINTS NO NUMERICAL RESULTS. Its only
+  THE PAPER CONTAINS NO TABLES AND PRINTS NO COMPUTED RESULT IN ITS TEXT. Its only
   tabular matter is the NOTATION list and LITERATURE CITED; every experimental
   comparison (Figs. 3-10) is a figure whose points come from four external
-  sources, and even the pure-component inputs exist only as literature citations
-  (refs. 7-11) and as the already-integrated curves of Fig. 2, whose own legend
+  sources, and the pure-component inputs are given as literature citations
+  (refs. 7-11), as the pure ends of the curves in Figs. 4-8 and as the
+  already-integrated curves of Fig. 2, whose own legend
   says they are "CALCULATED FROM EXPERIMENTAL ADSORPTION ISOTHERMS OF SZEPESY &
-  ILLES (1963)". What remains printable as numbers - and what this file holds -
+  ILLES (1963)". What is printed as numbers - and what this file holds -
   is four kinds of scalar, kept apart by the `where` column:
 
   (1) EXPERIMENTAL CONDITIONS of the four comparisons: temperatures, total

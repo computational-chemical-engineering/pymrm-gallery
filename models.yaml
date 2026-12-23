@@ -7931,34 +7931,27 @@ models:
 
   - id: J1.4
     slug: iast-mixed-gas-adsorption
-    title: "IAST 1965: mixture adsorption from pure-component isotherms alone, and a paper that prints no numbers"
+    title: "IAST 1965: mixture adsorption from pure-component isotherms alone, its equations checked on model isotherms"
     description: >
-      Myers and Prausnitz derive the ideal adsorbed solution theory, Raoult's law
-      with the pure-component reference taken at matched SPREADING PRESSURE,
-      P y_i = P_i(pi) x_i, and with it predict mixture adsorption from
-      pure-component isotherms alone, no mixture data and no mixture parameters.
-      Every one of the paper's four experimental validations is a figure of
-      external data, and even the pure inputs are never tabulated (there is not
-      one table in the paper), so this page validates what the paper actually
-      prints: the derivation chain, verified with sympy (eleven identities exactly
-      zero), which surfaces two printed equation defects: eq. (11) is missing the
-      '+' between its two RT ln terms, and the sentence introducing eq. (21) cites
-      eq. (21) itself; the graphical lever-rule construction of Fig. 1, proved and
-      drawn; and the solver, tested against closed forms it never touches: the
-      equal-capacity case (where the page derives symbolically that IAST IS
-      extended Langmuir, reproduced to below
-      1e-12 <!-- claim: equal_m_closed_form_max_rel -->) and the Henry-law limit the paper
-      itself proves rigorous. The paper's consistency charge against the Langmuir
-      mixture rule is then made quantitative: around a closed loop in (P, y) the
-      Gibbs one-form leaves an 11.9 % <!-- claim: loop_deficit_share_of_scale --> of scale
-      spreading-pressure deficit for unequal-capacity extended Langmuir, computed
-      by line integral and by a symbolically derived curl, agreeing to below
-      1e-12 <!-- claim: circulation_route_rel_agreement -->, exactly linear in
-      m2 - m1, where IAST closes the same loop to below
-      1e-12 <!-- claim: loop_circulation_iast_abs -->. One structural result the paper
-      stops short of: IAST selectivity is exactly constant whenever the two pure
-      isotherms are the same curve shifted in log P, so composition-dependent
-      selectivity is a shape signal.
+      Ideal adsorbed solution theory gives mixture adsorption from pure-component
+      isotherms alone: P y_i = P_i(pi) x_i at one common spreading pressure pi, with
+      no mixture data and no mixture parameters. The page re-derives the main equations
+      of Myers and Prausnitz (1965) with sympy (eleven identities), reports two printed
+      equation defects (eq. (11) lacks the '+' between its two RT ln terms, and the
+      sentence introducing eq. (21) cites eq. (21) itself), draws the lever-rule
+      construction of Fig. 1, and tests a solver against closed forms on model Langmuir
+      isotherms. With equal capacities the extended Langmuir rule is the IAST solution,
+      reproduced to below 1e-12 <!-- claim: equal_m_closed_form_max_rel -->. With unequal
+      capacities it is not thermodynamically consistent: around the rectangle P = 0.2 to 1,
+      y1 = 0.2 to 0.8 the Gibbs adsorption isotherm leaves a mismatch in pi A/RT of
+      11.9 % <!-- claim: loop_deficit_share_of_scale --> of the change of pi A/RT of pure
+      component 1 over that pressure range, where IAST closes to below
+      1e-12 <!-- claim: loop_circulation_iast_abs -->. On the model pair at P = 10 the rule
+      misses the total amount by up to 21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> and
+      gives a trace of the weaker component 51 <!-- claim: trace2_ratio_P10 --> times too
+      high. IAST selectivity is exactly constant when the two pure isotherms are one curve
+      shifted in log P; unequal capacities alone make it depend on composition. The
+      comparisons with experiments in the paper are left out by choice.
     section: J
     status: published
     tier: T0
@@ -7973,8 +7966,8 @@ models:
     - reduced spreading pressure z = pi A/RT from any pure isotherm, eq. (19), analytic or by anchored quadrature
     - the Henry-limit closure n_i = K_i P y_i with constant selectivity K1/K2, eqs. (30)-(35)
     - the lever-rule graphical solution of Fig. 1, eqs. (45)-(46)
-    - the exact condition under which extended Langmuir is thermodynamically consistent (equal capacities, where it IS an IAST)
-    - a closed-loop Gibbs-consistency diagnostic applicable to any mixture-adsorption model n_i(P, y)
+    - the condition under which extended Langmuir is thermodynamically consistent (equal capacities, known from 1948; there it IS an IAST), re-derived
+    - a closed-loop Gibbs-consistency diagnostic applicable to any binary mixture model n_i(P, y1) at one temperature (a loop that does not close proves inconsistency; one that closes does not prove consistency)
     pymrm_api:
     - newton
     - NumJac
@@ -7994,8 +7987,9 @@ models:
       B. and Hoffman, W. H. (1950) J. Am. Chem. Soc. 72, 1153 - the
       propane-propylene data of Fig. 7; Bering, B. P. and Serpenskii, V. V. (1952)
       Zhur. Fiz. Khim. 26, 253 - the ethylene-CO2 surface behind Figs. 8-10.
-      These four are the sources of every experimental point in the paper, which
-      is exactly why the experimental case is out of the page's scope. Also not
+      These four are the sources of the experimental points in the paper. Kemball,
+      Rideal and Guggenheim (1948) and Broughton (1948), equal capacities as the
+      condition for consistency, credited through Ruthven (1984, p. 106). Also not
       consulted: Arnold (1949) J. Am. Chem. Soc. 71, 104 - the liquid entropy
       model, judged only in the paper's own words; Hill (1949, 1959, 1960); Young
       & Crowell (1962); de Boer (1953). Nothing on the page derives from any of
@@ -8005,13 +7999,14 @@ models:
       method: analytical
       status: complete
     note: >
-      THE PAPER PRINTS NO NUMBERS: no tables, no numerical results - all four
-      experimental validations are figures of external data and even the
-      pure-component inputs exist only as Fig. 2's already-integrated curves
-      ("CALCULATED FROM EXPERIMENTAL ADSORPTION ISOTHERMS OF SZEPESY & ILLES
-      (1963)"). The experimental case is scoped out rather than digitised
-      (figure-derived inputs would feed figure-derived targets), no curve is
-      digitised, and the page states plainly that it establishes the theory's
+      THE PAPER HAS NO TABLES and prints no computed result in its text: all four
+      experimental validations are figures of external data, and the pure-component
+      inputs are given as Fig. 2's already-integrated curves ("CALCULATED FROM
+      EXPERIMENTAL ADSORPTION ISOTHERMS OF SZEPESY & ILLES (1963)") and as the pure
+      ends of the curves in Figs. 4-8. The experimental case is left out by choice:
+      Fig. 3 could be recomputed in part from Fig. 2 with eqs. (45) and (46), but one
+      digitised figure would be compared with another. No curve is
+      digitised, and the page states plainly that it checks the theory's
       printed structure, not its empirical adequacy. All numerics run on
       illustrative parameter sets in arbitrary units, labelled as such at every
       use; the transcribed CSV holds the paper's printed scalars (conditions,
