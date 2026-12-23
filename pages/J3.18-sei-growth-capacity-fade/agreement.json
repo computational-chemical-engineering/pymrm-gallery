@@ -207,6 +207,37 @@
       "rtol": 1e-09,
       "note": "ln(printed D(15 C)) minus the 30-40-60 C line, over its prediction standard error (one degree of freedom)"
     },
+    "k4_less_loss_pct": {
+      "kind": "value",
+      "value": 19.680415481521518,
+      "rtol": 1e-09,
+      "note": "capacity loss at 15 C from the extrapolated D, below that from the printed D"
+    },
+    "k4_fig8_loss_pct": {
+      "kind": "value",
+      "value": 4.638554216867485,
+      "rtol": 1e-09,
+      "note": "Pinson's Fig. 8 model line at 400 d (DIGITISED, read error 0.06), loss from the printed 4.98 Ah"
+    },
+    "k4_fig8_vs_extrap_pct": {
+      "kind": "bound",
+      "value": 0.028316414742023177,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "two extrapolations of the 15 C loss after 400 d, in percentage points"
+    },
+    "k3p_plain_tc1h_pct": {
+      "kind": "value",
+      "value": 1.0737725866659442,
+      "rtol": 1e-09,
+      "note": "square root of time without D/k over eq. [3] after 1 year, minus 1"
+    },
+    "k3p_plain_tc1d_pct": {
+      "kind": "value",
+      "value": 5.3692465680922785,
+      "rtol": 1e-09,
+      "note": "square root of time without D/k over eq. [3] after 1 year, minus 1"
+    },
     "k5_n": {
       "kind": "value",
       "value": 0.5244139345502852,
@@ -276,6 +307,11 @@
       "value": 0.18673235944481892,
       "rtol": 0.0001
     },
+    "k7_P_maxgap_pct": {
+      "kind": "value",
+      "value": 0.18673235944481892,
+      "rtol": 0.0001
+    },
     "k7_P_end_over_eps": {
       "kind": "value",
       "value": -0.1671888559172996,
@@ -313,6 +349,11 @@
     "k7_MP_maxgap_over_eps": {
       "kind": "value",
       "value": 0.17632316964981876,
+      "rtol": 0.0001
+    },
+    "k7_MP_maxgap_pct": {
+      "kind": "value",
+      "value": 2.803834286095197,
       "rtol": 0.0001
     },
     "k7_MP_end_over_eps": {
@@ -451,6 +492,24 @@
       "rtol": 1e-09,
       "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
     },
+    "k12_excess_at_20pct_pct": {
+      "kind": "value",
+      "value": 1.3729379287729548,
+      "rtol": 1e-09,
+      "note": "C5, diffusion-limited, when the SEI holds 20 % of the lithium the graphite can store"
+    },
+    "k12_15C_10yr_li_pct": {
+      "kind": "value",
+      "value": 21.698542526515208,
+      "rtol": 0.0001,
+      "note": "lithium in the SEI of the sphere after 10 years over the lithium the graphite can store"
+    },
+    "k12_60C_10yr_li_pct": {
+      "kind": "value",
+      "value": 87.53439745979928,
+      "rtol": 0.0001,
+      "note": "lithium in the SEI of the sphere after 10 years over the lithium the graphite can store"
+    },
     "v6_qs_planar_t10": {
       "kind": "bound",
       "value": 9.42690669969437e-09,
@@ -466,7 +525,23 @@
       "note": "planned bound 1e-8 (fixed before the run): recorded as measured"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "k7_P_maxgap_pct": [
+      "0.19"
+    ],
+    "r1_eps_P": [
+      "0.01"
+    ],
+    "k7_MP_maxgap_pct": [
+      "2.8"
+    ],
+    "k12_15C_10yr_pct": [
+      "1.5"
+    ],
+    "k4_less_loss_pct": [
+      "20"
+    ]
+  },
   "breaks": {
     "r1_eps_P": [
       "rho(LiF) = 2.7 g/cm3"
@@ -576,6 +651,22 @@
     "k4_x_extrap_pct": [
       "Z_P = 1 in eq. 25"
     ],
+    "k4_less_loss_pct": [
+      "Arrhenius line evaluated at 30 C"
+    ],
+    "k4_fig8_loss_pct": [
+      "rated 5 Ah as the initial capacity in the Fig. 8 read"
+    ],
+    "k4_fig8_vs_extrap_pct": [
+      "rated 5 Ah as the initial capacity in the Fig. 8 read",
+      "Arrhenius line evaluated at 30 C"
+    ],
+    "k3p_plain_tc1h_pct": [
+      "plain square root compared after 10 years instead of 1"
+    ],
+    "k3p_plain_tc1d_pct": [
+      "plain square root compared after 10 years instead of 1"
+    ],
     "k5_n": [
       "tau ratio inverted (4/15)"
     ],
@@ -598,6 +689,9 @@
     "k13_hi": [
       "Pinson's hot point at 90 C"
     ],
+    "k7_P_maxgap_pct": [
+      "no filling term (pymrm route only)"
+    ],
     "k7_P_limit_over_eps": [
       "Stefan factor 1 (eq. 23 and the similarity problem)"
     ],
@@ -618,6 +712,9 @@
     "k9_P_slope": [
       "lambda by the quasi-steady route",
       "transient = False in the planar route"
+    ],
+    "k7_MP_maxgap_pct": [
+      "no filling term (pymrm route only)"
     ],
     "k7_MP_limit_over_eps": [
       "Stefan factor 1 (eq. 23 and the similarity problem)"
@@ -670,6 +767,15 @@
     "k12_60C_10yr_Dhi_pct": [
       "C5 with t_c = 1 day (closed-form route only)"
     ],
+    "k12_excess_at_20pct_pct": [
+      "graphite storing 186 mAh/g (LiC12)"
+    ],
+    "k12_15C_10yr_li_pct": [
+      "graphite storing 186 mAh/g (LiC12)"
+    ],
+    "k12_60C_10yr_li_pct": [
+      "graphite storing 186 mAh/g (LiC12)"
+    ],
     "k12_ratio_min": [
       "inward growth (sphere route)",
       "nu = 0 in the 60 C transient sphere route"
@@ -693,7 +799,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 26,
+    "recorded": 26
   }
 }

@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J3.18
 slug: sei-growth-capacity-fade
-title: "SEI growth and capacity fade (Pinson & Bazant): how exact the square-root law is, and what the printed diffusivities say about accelerated aging"
+title: "SEI growth and capacity fade (Pinson & Bazant): how exact the quasi-steady closed form is, and what the printed diffusivities say about aging"
 section: J
 status: published
 tier: T1
@@ -22,7 +22,7 @@ reference:
   doi: "10.1149/2.044302jes"
   note: >
     Read from the journal version, from the page images: eqs. [1]-[4], [9]-[11],
-    the unnumbered forms and numbers of pp. A244, A246, A248 and A249. No PDF and no page image is stored in the repository.
+    the unnumbered forms and numbers of pp. A244, A246, A248 and A249, the text of p. A247 and one point of the line in Fig. 8 (digitised). No PDF and no page image is stored in the repository.
 
 also:
   authors: ["Ploehn, H. J.", "Ramadass, P.", "White, R. E."]
@@ -31,9 +31,9 @@ also:
   container: "Journal of The Electrochemical Society 151(3) A456-A462"
   doi: "10.1149/1.1644601"
   note: >
-    Eqs. 1-3, 9-26, Tables I-III and the text of pp. A458 and A461, read from the journal version.
-    Single, Latz and Horstmann (2018, ChemSusChem 11 1950, doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative
-    point only, as provisional.
+    Eqs. 1-3, 9-26 (the similarity solution is known from silicon oxidation, their p. A458), Tables I-III and the text of pp. A458 and A461, read from the journal version.
+    Single, Latz and Horstmann (2018, ChemSusChem 11 1950, doi 10.1002/cssc.201800077) are cited from an arXiv copy for
+    the mechanism question only: they argue against solvent diffusion as the long-term mechanism.
 
 origin_not_consulted:
   - authors: ["Liu et al.", "Smith et al.", "Broussely et al.", "Ji et al.", "Park et al."]
@@ -42,9 +42,10 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py, studies.py]
-runtime_seconds: 150
+runtime_seconds: 165
 datasets:
   - pinson-2013-printed.csv
+  - pinson-2013-fig8-line.csv
   - ploehn-2004-table1.csv
   - ploehn-2004-table3.csv
   - check_values.csv
@@ -63,9 +64,10 @@ adds: >
 agreement: >
   Not compared with measurements. The maximum absolute thickness gap relative to the quasi-steady closed form is 0.1867 <!-- claim: k7_P_maxgap_over_eps --> eps
   on the output grid at Pinson's eps. The 30-60 C Arrhenius line of Ploehn's MP diffusivities gives 0.8032 <!-- claim: k4_x_ratio --> of the
-  capacity loss obtained at 15 C with the printed diffusivity. The log-diffusivity miss is 1.3 <!-- claim: k4_miss_over_se --> prediction standard errors of that three-point line (one degree of freedom).
+  capacity loss obtained at 15 C with the printed diffusivity. The log-diffusivity miss is 1.3 <!-- claim: k4_miss_over_se --> prediction standard errors of that three-point line;
+  with one degree of freedom this does not show that the extrapolation fails.
 
 caveats: >
   Outward growth, t_c = 1 h (k is not printed), the output grid, the 400-day horizon, the unweighted Arrhenius fit, tau proportional to 1/C-rate,
-  M(Li2CO3) and the constants are page choices (CHOSEN). Pinson's diffusivities have one digit and his radius is approximate; Ploehn's areas are
+  M(Li2CO3), the graphite capacity and density, and the constants are page choices (CHOSEN). Pinson's diffusivities have one digit and his radius is approximate; Ploehn's areas are
   order-of-magnitude estimates, and Table III gives point estimates for diffusivities and Arrhenius parameters.

@@ -8899,15 +8899,16 @@ models:
 
   - id: J3.18
     slug: sei-growth-capacity-fade
-    title: "SEI growth and capacity fade (Pinson & Bazant): how exact the square-root law is, and what the printed diffusivities say about accelerated aging"
+    title: "SEI growth and capacity fade (Pinson & Bazant): how exact the quasi-steady closed form is, and what the printed diffusivities say about aging"
     description: >
       Pinson and Bazant (2013) model SEI growth on graphite as first-order solvent reduction behind a layer the solvent
       must diffuse through, giving a closed form that turns from linear to square-root growth in time, and use its
       large-time form with an Arrhenius diffusivity for accelerated aging. The page solves the full moving-boundary problem in pymrm, with the
       transient profile, the solvent carried by the new solid and, on a sphere, the curvature, and finds that the planar
-      closed form's relative error is approximately proportional to the solvent volume scale at fixed dimensionless time,
-      while the outward curvature correction is larger in the ten-year comparisons at the printed particle size. It checks Ploehn et al.'s (2004) printed growth constants and diffusivities, extrapolates
-      them from 30-60 C to 15 C as an accelerated-aging test, and tests the per-cycle rule on the printed silicon fade
+      closed form is within 0.19 % of it at the printed values, with an error close to proportional to the solvent
+      concentration times the SEI molar volume. The curvature of the particle matters more: 1.5 % more lithium lost after ten years at 15 C with outward growth.
+      It checks Ploehn et al.'s (2004) printed growth constants and diffusivities and extrapolates them from 30-60 C to 15 C, which gives 20 % less
+      capacity loss than the printed 15 C value; three points are too few to show that such an extrapolation fails. It also tests the per-cycle rule on the printed silicon fade
       rates. No measured data are compared.
     section: J
     status: published
@@ -8933,9 +8934,9 @@ models:
       container: "Journal of The Electrochemical Society 151(3) A456-A462"
       doi: 10.1149/1.1644601
       note: >
-        The exact diffusion-limited solution (eqs 17-25) and Tables I and III (growth constants, diffusivities,
+        The exact diffusion-limited solution (eqs 17-25; known from silicon oxidation, p. A458) and Tables I and III (growth constants, diffusivities,
         activation energies) for the Broussely et al. cells. Single, Latz and Horstmann (2018, ChemSusChem 11 1950,
-        doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative point only, as provisional.
+        doi 10.1002/cssc.201800077) are cited from an arXiv copy for the mechanism question only.
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 

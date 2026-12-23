@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "SEI growth and capacity fade (Pinson & Bazant): how exact the square-root law is, and what the printed diffusivities say about accelerated aging"
-# description: "Solves SEI growth by solvent diffusion as a moving-boundary problem in pymrm, measures the error of Pinson and Bazant's quasi-steady closed form and of the planar assumption, checks Ploehn et al.'s printed growth constants and diffusivities, and tests Arrhenius extrapolation and the per-cycle rule on the printed numbers. No measured data are compared."
+# title: "SEI growth and capacity fade (Pinson & Bazant): how exact the quasi-steady closed form is, and what the printed diffusivities say about aging"
+# description: "Pinson and Bazant's quasi-steady closed form for the thickness of the SEI on graphite is within 0.19 % of the full moving-boundary solution at their printed values; the curvature of the particle matters more, 1.5 % of the lithium lost after ten years at 15 °C. The page also extrapolates Ploehn et al.'s printed diffusivities from higher temperatures to 15 °C, and checks their growth constants and the per-cycle rule. No measured capacity data are compared."
 # categories: [sec:J, struct:S12, struct:S4, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-17
 # ---
@@ -26,13 +26,20 @@
 #
 # **Catalog ID:** `J3.18` · **Structures:** `S12`, `S4`, `S3` · **Tier:** T1
 #
-# Pinson and Bazant (2013) model the growth of the solid-electrolyte interphase (SEI) on graphite as first-order reduction
+# **Pinson and Bazant's quasi-steady closed form for the thickness of the solid-electrolyte interphase (SEI) on graphite is accurate on a plane:
+# at their printed values the full moving-boundary solution differs from it by at most 0.19 %.** The error is close to proportional to ε, the
+# solvent concentration times the molar volume of the SEI (0.01 here), and reaches 2.8 % at the larger ε of Ploehn et al.'s MP cell.
+# The curvature of the graphite particle matters more: with outward growth a sphere of their size loses 1.5 % more lithium than a plane after ten years at 15 °C.
+# Ploehn et al.'s diffusivities from higher temperatures, extrapolated to 15 °C, give 20 % less capacity loss than their own 15 °C value, but three points
+# are too few to show that such an extrapolation fails. No measured capacity data are compared.
+#
+# Pinson and Bazant (2013) model the growth of the SEI on graphite as first-order reduction
 # of an electrolyte species that must diffuse through the layer already formed. With a quasi-steady concentration profile
 # and a constant area they obtain a closed form that turns from linear to square-root growth in time, and they use its
 # large-time form with an Arrhenius diffusivity for accelerated aging and lifetime prediction. Ploehn, Ramadass and White (2004), whom Pinson
-# and Bazant cite for the square-root law, solved the diffusion-limited growth exactly in time and printed their
-# parameters. This page solves the growing layer in full with pymrm, as a moving-boundary problem with a finite reaction
-# rate, and tests the arithmetic of the square-root law and of the printed numbers. No measured capacity data are compared.
+# and Bazant cite for the square-root law, applied the exact similarity solution for diffusion-limited growth, known from
+# silicon oxidation (their p. A458), and printed their growth constants and diffusivities. This page solves the growing layer in full with pymrm, as a moving-boundary problem with a finite reaction
+# rate, and tests the arithmetic of the closed form and of the printed numbers.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -69,6 +76,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
+from scipy.stats import t as student_t
 from gallery_utils import load_data, load_meta, cite_data, Claims, assert_check_values
 import closed_form as cf
 import model as M
@@ -93,24 +101,27 @@ def md(text):
 # ## Background
 #
 # Lithium that reacts with the electrolyte at the negative electrode is lost for cycling; the product stays as the SEI.
-# Pinson and Bazant (2013, p. A244) assume that solvent transport through the SEI is driven by a concentration gradient proportional to the thickness (linear, quasi-steady diffusion) and first-order reaction at the graphite
-# surface, and add that "for practical battery electrodes it is reasonable to assume a constant surface area as we do in
-# our initial model". Their closed form, eq. [3], grows linearly while the reaction limits and as the square root of time
+# Pinson and Bazant (2013, p. A244) assume that solvent transport through the SEI is driven by the concentration gradient
+# between its two surfaces, with a concentration difference proportional to the thickness and to the reaction rate (linear,
+# quasi-steady diffusion), and that the reaction at the graphite surface is first order. They take the surface area
+# constant; the argument they give there concerns the small expansion of graphite on lithium insertion, not a layer that grows on a curved particle. Their closed form, eq. [3], grows linearly while the reaction limits and as the square root of time
 # once diffusion through the layer limits; experimental data "suggest that the large time limit is reached within a few
-# days" (p. A244). They fit eq. [4] to capacity-fade data of other authors (not consulted here), find that "the
+# days" (p. A244), and for the data of Liu et al. eq. [4] holds "even after the first charge-discharge cycle". They fit eq. [4] to capacity-fade data of other authors (not consulted here), find that "the
 # diffusivities calculated from these data were consistent with an Arrhenius dependence" (p. A246), use that for
 # accelerated aging and extend the model to a fresh surface each cycle (silicon, p. A248) and to an SEI that is lost
 # again (p. A249).
 #
 # Two assumptions carry the closed form: the concentration profile in the layer is quasi-steady, and the area does not
-# change as the layer grows. Ploehn et al. (2004) solved the same growth without the first assumption, for an infinitely
-# fast reaction, and printed their growth constants, diffusivities and activation energies (Tables I and III).
+# change as the layer grows. Ploehn et al. (2004) treat the same growth without the first assumption, for an infinitely
+# fast reaction, with a solution known from silicon oxidation (p. A458), and printed their growth constants, diffusivities and activation energies (Tables I and III).
 #
 # **The question.** How large are the errors of the closed form at the printed parameters, and what do the printed
 # numbers (not the figures) support about Arrhenius extrapolation and the per-cycle rule? The printed numbers test the
-# arithmetic of the square-root law. Ploehn et al. restate an electron-conduction model (their eqs. 1-3) with the same
-# large-time square-root law, and Single, Latz and Horstmann (2018; arXiv copy, provisional) state qualitatively that several
-# transport mechanisms give square-root growth.
+# arithmetic of the closed form. Ploehn et al. restate an electron-conduction model (their eqs. 1-3) with the same
+# large-time square-root law. Single, Latz and Horstmann (2018; arXiv copy) state that solvent diffusion, electron conduction
+# and diffusion of lithium interstitials all give square-root growth, so the time law does not identify the mechanism. From the
+# dependence on the electrode potential they conclude that solvent diffusion, the mechanism solved here, is very unlikely to
+# control long-term growth, and they favour lithium interstitials.
 
 # %% [markdown]
 # ## The published model
@@ -159,6 +170,7 @@ def md(text):
 # $M(\mathrm{Li_2CO_3})=73.888$ g/mol (Ploehn prints $c_P$ as 2.11 g/cm³ and defines it as a molar concentration). Further
 # page choices, each labelled where it is used: outward growth; $t_c=1$ h for the sphere and the figure of R1 ($k$ is
 # not printed; Pinson says the large-time limit is reached "within a few days"), with the 1-day value as the sensitivity;
+# the graphite of R4 stores 372 mAh/g at 2.26 g/cm³ (handbook values);
 # the 400-day horizon of R6 (Pinson's procedure, p. A246); unweighted least squares in $\ln D$; $\tau\propto$ 1/C-rate;
 # the output grid $\hat t=10^{k/10}$, $k=-30\ldots40$ (T_GRID) and the maximum taken on it; the test condition
 # $\varepsilon=0.01$; the thresholds of the claims.
@@ -166,6 +178,7 @@ def md(text):
 # %%
 RD = lambda n: load_data(f"{n}.csv", page=PAGE, dtype=str, keep_default_na=False)   # noqa: E731
 DATA = {n: RD(n) for n in ("pinson-2013-printed", "ploehn-2004-table1", "ploehn-2004-table3")}
+FIG8 = RD("pinson-2013-fig8-line").set_index("key")
 P = cf.printed(DATA["pinson-2013-printed"], DATA["ploehn-2004-table1"], DATA["ploehn-2004-table3"])
 EPS_P = cf.val(P, "c_bulk") * cf.molar_volume(P)                       # Pinson: c V with LiF and 1 M
 EPS_HE, EPS_MP = cf.eps_cell(P, "HE"), cf.eps_cell(P, "MP")             # Ploehn: c_eq / c_P
@@ -181,10 +194,11 @@ md(f"""| quantity | value | source |
 # %% [markdown]
 # ## The data
 #
-# Three files hold printed numbers, each with a provenance sidecar. No numerical data are digitised from figures.
+# Three files hold printed numbers, each with a provenance sidecar. One value is DIGITISED: a point of the model line in
+# Pinson's Fig. 8 (`pinson-2013-fig8-line.csv`), used in R6 only.
 # `pinson-2013-printed.csv` holds the numbers of pp. A244, A246 and A248 (the LiF values and c = 1 M are the authors'
 # stated choices, the radius is "approximately 5 µm", the two diffusivities are one-digit fits of eq. [4] to data of
-# Liu et al., the silicon fade rates are read by the authors from data of Ji et al.; neither is consulted).
+# Liu et al. and, because LiF and 1 M are arbitrary choices, "will only be a vague guess at the correct values" (p. A244), the silicon fade rates are read by the authors from data of Ji et al.; neither is consulted).
 # `ploehn-2004-table1.csv` holds Table I (both cells; the areas are "estimated") with $c_P$ and $Z_P$ from p. A458;
 # `ploehn-2004-table3.csv` holds Table III and the one-parameter $R^2$ of Table II. No uncertainties are printed for the diffusivities, fitted slopes or Arrhenius parameters.
 # `check_values.csv` holds independent values computed by a second route (numpy and scipy, not the page's code).
@@ -192,6 +206,7 @@ md(f"""| quantity | value | source |
 # %%
 for n in DATA:
     print(cite_data(load_meta(f"{n}.csv", page=PAGE)))
+print(cite_data(load_meta("pinson-2013-fig8-line.csv", page=PAGE)))
 print(DATA["ploehn-2004-table3"].to_string(index=False))
 
 # %% [markdown]
@@ -291,9 +306,13 @@ for T, col in ((15, "C0"), (60, "C3")):
 ax.set_xlabel("time (days)"); ax.set_ylabel("SEI thickness s (nm)")
 ax.set_title("Pinson eq. [3] (solid), s = (D/k) t^ (dotted), eq. [4] (dashed); t_c = 1 h", fontsize=9)
 ax.legend(fontsize=8); plt.show()
+PLAIN = {tc: cf.plain_law_excess_pct(1.0, tc) for tc in (3600.0, 86400.0)}
+md(f"Dropping the term D/k is a larger error than the quasi-steady profile (R3): with the CHOSEN t_c = 1 h the plain square root of time is "
+   f"{PLAIN[3600.0]:.1f} % above eq. [3] after one year, with t_c = 1 day {PLAIN[86400.0]:.1f} %. Pinson and Bazant found the plain law less predictive "
+   "for the data of Smith et al. (p. A247, Fig. 7); for those of Broussely et al. the term was \"statistically indistinguishable from zero\" (p. A247).")
 
 # %% [markdown]
-# ### R2. Ploehn's exact solution and the printed growth constants
+# ### R2. The exact diffusion-limited solution and Ploehn's printed growth constants
 #
 # Eq. 23 at the printed $c_{eq}$ and $c_P$, with the range over every half-unit corner of both, against the printed
 # $\lambda$ and against the quasi-steady value $\sqrt{\varepsilon/2}$ (Pinson's $\sqrt{2cVDt}=2\lambda\sqrt{Dt}$). A
@@ -369,6 +388,11 @@ ax.set_title("curvature excess, outward growth, R = 5 µm, t_c = 1 h (dotted: 2u
 md(" ".join(f"{T} °C: excess " + ", ".join(f"{100 * x:.3f} %" for x in RUN[f'G{T}']['excess']) + " at 1, 3, 10 years; over 2u/3 "
             + ", ".join(f"{x:.4f}" for x in RUN[f'G{T}']['excess_over_2u3']) + f". With t_c = 1 day, C5 gives {100 * rows[f'G_{T}C_10yr_excess_quasi_steady_tc1d']:.3f} % at 10 years."
             for T in (15, 60)))
+LI_FRAC = {T: float(RUN[f"G{T}"]["vol"][-1]) * DK[T][0] / cf.graphite_layer_equivalent(P) for T in (15, 60)}
+EX20 = cf.excess_at_lithium_fraction(P, 0.2)
+md(f"The excess follows from the lithium lost: in the diffusion limit C5 gives {EX20:.1f} % when the SEI holds 20 % of the lithium that the graphite particle can store "
+   f"(372 mAh/g and 2.26 g/cm³, CHOSEN; one Li per LiF), whatever D, k and R are. After ten years the layer holds {100 * LI_FRAC[15]:.0f} % of it at 15 °C and "
+   f"{100 * LI_FRAC[60]:.0f} % at 60 °C. The 60 °C value is therefore an extrapolation far beyond the 20 % capacity loss that is often taken as the end of life of a cell.")
 
 # %% [markdown]
 # ### R5. Arrhenius on the printed diffusivities
@@ -393,6 +417,8 @@ md("MP residuals of the fit, fitted over printed minus 1: " + ", ".join(f"{T} °
 md(f"HE over MP: {rows['A_ratio_HE_MP_30C']:.3f} at 30 °C, {rows['A_ratio_HE_MP_60C']:.3f} at 60 °C; the equalising area factor is "
    f"{AF[30][0]:.3f} and {AF[60][0]:.3f} (largest corners {AF[30][2]:.3f}, {AF[60][2]:.3f}), not 2.2. "
    f"Pinson's pair: E = {LIU[0]:.3f} eV (corners {LIU[1]:.3f} to {LIU[2]:.3f}).")
+md(f"The two papers' diffusivities are not comparable as they stand: at 15 °C Pinson's D is {cf.val(P, 'D_15C'):.0e} m²/s and Ploehn's (MP) {cf.val(P, 'D_MP_15'):.2e} m²/s, a factor "
+   f"{cf.val(P, 'D_15C') / cf.val(P, 'D_MP_15'):.0f}. They rest on different cells, SEI compounds, concentrations and graphite areas.")
 
 # %% [markdown]
 # ### R6. Accelerated aging on the printed numbers
@@ -400,7 +426,9 @@ md(f"HE over MP: {rows['A_ratio_HE_MP_30C']:.3f} at 30 °C, {rows['A_ratio_HE_MP
 # Pinson and Bazant fit $D(T)$ and $k(T)$ using 30-60 °C data (p. A246) and illustrate lower-temperature capacity-fade prediction at 15 °C (p. A247). Applied to Ploehn's printed MP
 # diffusivities: the 30, 40 and 60 °C line evaluated at 15 °C against the printed 15 °C value, and the capacity loss of
 # eq. 25 after 400 days (CHOSEN horizon) with each. Absolute losses carry Ploehn's order-of-magnitude area estimate;
-# the ratio does not. No data points are drawn: Ploehn's Fig. 3 and Pinson's Fig. 8 are figures and are not compared.
+# the ratio does not. Pinson and Bazant made the same kind of extrapolation for a cell of Broussely et al. with a lithium cobalt oxide
+# electrode, from six months of data at 30-60 °C (p. A247, Fig. 8); Ploehn's MP cell is the LiCoO2 cell of the same data paper (Table I).
+# One point of their model line is read from the figure and compared below. No measured data points are drawn.
 
 # %%
 X15 = cf.extrapolate_15C(P)
@@ -415,7 +443,12 @@ ax.set_title("MP cell, Table I and III numbers (lines only, no data)", fontsize=
 md(f"D(15 °C) from the line: {X15['ratio']:.4f} of the printed value (corners {X15['lo']:.4f} to {X15['hi']:.4f}); capacity loss after 400 days "
    f"{100 * rows['A_MP_x_400d_15C_extrapD']:.2f} % against {100 * rows['A_MP_x_400d_15C_printedD']:.2f} % with the printed value "
    f"(ratio {math.sqrt(X15['ratio']):.4f}). The log-diffusivity miss is {cf.arrhenius_miss_over_se(P):.2f} prediction standard errors of the three-point line "
-   "(one degree of freedom).")
+   f"(one degree of freedom, two-sided p = {2 * student_t.sf(abs(cf.arrhenius_miss_over_se(P)), 1):.2f}): a miss of this size does not show that the extrapolation fails.")
+Q8, H8 = float(FIG8.loc["capacity", "value"]), float(FIG8.loc["capacity", "half_width"])
+LOSS8 = cf.fig8_loss_pct(Q8, cf.val(P, "Q0_MP_15"))
+md(f"Pinson and Bazant's line in Fig. 8 reads {Q8:.3f} ± {H8:.3f} Ah at {FIG8.loc['time', 'value']} days (DIGITISED), a loss of {LOSS8:.2f} ± {100 * H8 / cf.val(P, 'Q0_MP_15'):.2f} % "
+   f"of the initial {cf.val(P, 'Q0_MP_15'):.2f} Ah; the 30-60 °C line of Ploehn's diffusivities gives {100 * rows['A_MP_x_400d_15C_extrapD']:.2f} %. This compares two extrapolations "
+   "from data of the same paper and is not a validation: the measured points in Fig. 8 lie on that line or below it (an equal or a larger loss).")
 
 # %% [markdown]
 # ### R7. Fade per cycle and the unstable SEI
@@ -432,8 +465,12 @@ md(f"D(15 °C) from the line: {X15['ratio']:.4f} of the printed value (corners {
 NCY = cf.per_cycle_exponent(P)
 QG = float(np.max(np.abs(cf.unstable_q([0.5, 1.0, 5.0]) - cf.unstable_q_ode([0.5, 1.0, 5.0]))))
 md(f"n = {NCY[0]:.4f} (range {NCY[1]:.4f} to {NCY[2]:.4f}). The √τ rule predicts a fade ratio {rows['S_ratio_sqrt_tau']:.3f} against 2 from the printed rates. "
+   f"The rule itself, s per cycle = √(2cmDτ/ρ) - D/k, is linear in √τ with an offset: an offset of {100 * cf.offset_for_ratio(P):.1f} % of the fast-rate diffusion term gives the ratio 2, "
+   "so n need not be 0.5 for the rule to hold. "
    f"Unstable SEI: printed Q(t) against the ODE, largest gap {QG:.0e} at θ = 0.5, 1, 5. Long-term slope over the stable prefactor at t0 = 1: "
-   f"{rows['U_long_slope_over_stable_prefactor_t0_1']:.4f}; the printed form read literally gives {rows['U_printed_reading_1_over_2sqrt_t0_t0_1']:.1f}.")
+   f"{rows['U_long_slope_over_stable_prefactor_t0_1']:.4f}; the printed form read literally gives {rows['U_printed_reading_1_over_2sqrt_t0_t0_1']:.1f}. "
+   f"Pinson adds that this long-term behavior \"is not influenced by the assumption k→∞\". By eqs. [2], [10] and [11] that holds only when D/k is small against the steady thickness: "
+   f"a D/k of 10 % of it lowers the long-term rate by {100 * (1 - cf.unstable_long_rate(0.1)):.0f} %.")
 
 # %% [markdown]
 # ## Validation
@@ -489,7 +526,8 @@ ROWS = ["rho(LiF) = 2.7 g/cm3", "lambda by the quasi-steady route", "M_P = 88.06
         "Pinson's hot point at 50 C", "Pinson's hot point at 90 C", "no filling term (pymrm route only)", "transient = False in the planar route",
         "upwind convective face values (grid ladder, eps_P)", "backward Euler (time ladder, eps_P)",
         "inward growth (sphere route)", "transient = False in the 60 C sphere route only", "nu = 0 in the 60 C transient sphere route", "C5 with t_c = 1 day (closed-form route only)",
-        "t_c = 1 h in the 1-day sensitivity"]
+        "t_c = 1 h in the 1-day sensitivity", "plain square root compared after 10 years instead of 1", "graphite storing 186 mAh/g (LiC12)",
+        "rated 5 Ah as the initial capacity in the Fig. 8 read"]
 claims.define_rows(ROWS)
 
 
@@ -604,6 +642,19 @@ Pz = pset(Z_P_MP=1.0)
 claims.breaks("Z_P = 1 in eq. 25", "k4_x_printed_pct", 100 * cf.capacity_loss_eq25(Pz, "MP", cf.val(P, "D_MP_15"), t400))
 claims.breaks("Z_P = 1 in eq. 25", "k4_x_extrap_pct", 100 * cf.capacity_loss_eq25(Pz, "MP", X15["D_pred"], t400))
 
+claims.value("k4_less_loss_pct", 100 * (1 - math.sqrt(X15["ratio"])), rtol=1e-9, note="capacity loss at 15 C from the extrapolated D, below that from the printed D")
+claims.breaks("Arrhenius line evaluated at 30 C", "k4_less_loss_pct", 100 * (1 - math.sqrt(Xb["ratio"])))
+claims.value("k4_fig8_loss_pct", LOSS8, rtol=1e-9, note="Pinson's Fig. 8 model line at 400 d (DIGITISED, read error 0.06), loss from the printed 4.98 Ah")
+claims.bound("k4_fig8_vs_extrap_pct", abs(LOSS8 - claims["k4_x_extrap_pct"]), max=0.1, basis="chosen", note="two extrapolations of the 15 C loss after 400 d, in percentage points")
+Q5 = cf.fig8_loss_pct(Q8, float(DATA["ploehn-2004-table1"].set_index("key").loc["rated_capacity", "MP"]))
+claims.breaks("rated 5 Ah as the initial capacity in the Fig. 8 read", "k4_fig8_loss_pct", Q5)
+claims.breaks("rated 5 Ah as the initial capacity in the Fig. 8 read", "k4_fig8_vs_extrap_pct", abs(Q5 - claims["k4_x_extrap_pct"]))
+claims.breaks("Arrhenius line evaluated at 30 C", "k4_fig8_vs_extrap_pct", abs(LOSS8 - 100 * cf.capacity_loss_eq25(P, "MP", Xb["D_pred"], t400)))
+
+for lab, tc in (("1h", 3600.0), ("1d", 86400.0)):
+    claims.value(f"k3p_plain_tc{lab}_pct", PLAIN[tc], rtol=1e-9, note="square root of time without D/k over eq. [3] after 1 year, minus 1")
+    claims.breaks("plain square root compared after 10 years instead of 1", f"k3p_plain_tc{lab}_pct", cf.plain_law_excess_pct(10.0, tc))
+
 claims.value("k5_n", NCY[0], rtol=1e-9)
 claims.bound("k5_n_lo", NCY[1], min=0.0, max=0.5, basis="chosen", note="lower end of the exponent range: excludes 0, holds 0.5")
 claims.bound("k5_n_hi", NCY[2], min=0.5, max=1.0, basis="chosen", note="upper end: holds 0.5, excludes 1")
@@ -630,6 +681,8 @@ for lab, e in (("P", EPS_P), ("MP", EPS_MP)):
     R = RUN[lab]
     claims.bound(f"k7_{lab}_maxgap_window", R["maxgap"] / e, min=0.17, max=0.20, basis="chosen", note="largest |s/s_eq3 - 1| / eps on T_GRID")
     claims.value(f"k7_{lab}_maxgap_over_eps", R["maxgap"] / e, rtol=1e-4)
+    claims.value(f"k7_{lab}_maxgap_pct", 100 * R["maxgap"], rtol=1e-4)
+    claims.breaks("no filling term (pymrm route only)", f"k7_{lab}_maxgap_pct", 100 * RUN[f"NF_{lab}"]["maxgap"])
     claims.value(f"k7_{lab}_end_over_eps", GEND[lab], rtol=1e-4, note="gap / eps at t^ = 1e4, settling toward the eq. 23 limit")
     claims.value(f"k7_{lab}_limit_over_eps", cf.lam_limit_over_eps(e), rtol=1e-9, note="(lambda_eq23 / sqrt(eps/2) - 1) / eps, derived: -1/6 to first order in eps")
     claims.breaks("Stefan factor 1 (eq. 23 and the similarity problem)", f"k7_{lab}_limit_over_eps", cf.lam_limit_over_eps(e, stefan_factor=1.0))
@@ -685,6 +738,12 @@ for T, key in ((15, "D_15C"), (60, "D_60C")):
         Dc = cf.val(P, key) + sg * P[key][1]
         claims.value(f"k12_{T}C_10yr_D{nm}_pct", cf.c5_excess_pct(P, Dc), rtol=1e-9, note="C5 at the printed one-digit D minus (lo) or plus (hi) its half unit")
         claims.breaks("C5 with t_c = 1 day (closed-form route only)", f"k12_{T}C_10yr_D{nm}_pct", cf.c5_excess_pct(P, Dc, t_c=86400.0))
+LIC12 = 186.0
+claims.value("k12_excess_at_20pct_pct", EX20, rtol=1e-9, note="C5, diffusion-limited, when the SEI holds 20 % of the lithium the graphite can store")
+claims.breaks("graphite storing 186 mAh/g (LiC12)", "k12_excess_at_20pct_pct", cf.excess_at_lithium_fraction(P, 0.2, q=LIC12))
+for T in (15, 60):
+    claims.value(f"k12_{T}C_10yr_li_pct", 100 * LI_FRAC[T], rtol=1e-4, note="lithium in the SEI of the sphere after 10 years over the lithium the graphite can store")
+    claims.breaks("graphite storing 186 mAh/g (LiC12)", f"k12_{T}C_10yr_li_pct", 100 * LI_FRAC[T] * cf.graphite_layer_equivalent(P) / cf.graphite_layer_equivalent(P, q=LIC12))
 IN = {T: S.sphere(EPS_P, DK[T][1], full=False, planar_ref=RUN["P"], growth="inward") for T in (15, 60)}
 NU0 = S.sphere(EPS_P, DK[60][1], full=False, planar_ref=RUN["P"], nu=0)
 lap("curvature break rows")
@@ -714,18 +773,25 @@ claims.breaks("C5 with t_c = 1 day (closed-form route only)", "v6_qs_sphere_vs_C
 # %%
 KP, KMP = RUN["P"]["maxgap"] / EPS_P, RUN["MP"]["maxgap"] / EPS_MP
 C5LO15, C5HI15, C5LO60, C5HI60 = (cf.c5_excess_pct(P, cf.val(P, k) + sg * P[k][1]) for k in ("D_15C", "D_60C") for sg in (-1.0, 1.0))
-md(f"""**For the full pymrm moving-boundary solution, the maximum absolute thickness gap relative to Pinson and Bazant's quasi-steady closed form is
-{KP:.4f} ε on T_GRID at ε = {EPS_P:.2g} ({KMP:.4f} ε at Ploehn's ε = {EPS_MP:.3f}), that is {100 * RUN['P']['maxgap']:.2f} % and
-{100 * RUN['MP']['maxgap']:.1f} %. The signed relative gap settles toward the eq. 23 limits of {cf.lam_limit_over_eps(EPS_P):.4f} ε and {cf.lam_limit_over_eps(EPS_MP):.4f} ε (-ε/6 to first order in ε, derived).
-Ploehn's printed λ agree with eq. 23 within the rounding of his printed c_eq and c_P, and the quasi-steady values lie {K1['HE']['qs_distance']:.1f} and
-{K1['MP']['qs_distance']:.1f} half-widths of that rounding range above them. In the ten-year comparisons for Pinson's approximate 5 µm particle radius and t_c = 1 h, the outward curvature correction is larger than the planar transient correction.
-Outward growth loses about (2/3)(s_[3]/R) more lithium than planar growth, {100 * RUN['G15']['excess'][-1]:.2f} % at 15 °C and {100 * RUN['G60']['excess'][-1]:.2f} % at 60 °C
-with his diffusivities (outward growth CHOSEN). With just the rounding of his one-digit D, C5 gives ranges of {C5LO15:.2f} to {C5HI15:.2f} % and {C5LO60:.2f} to {C5HI60:.2f} %, respectively.
-The inward-growth break case reverses the sign of the curvature correction. Ploehn's printed diffusivities reproduce his activation energies. Their 30-60 °C Arrhenius line predicts
-{100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss at 15 °C than the loss obtained with his printed diffusivity. The log-diffusivity miss is {cf.arrhenius_miss_over_se(P):.1f} prediction standard errors of that
-three-point line (one degree of freedom). Table III gives point estimates for the diffusivities (no uncertainties). With τ proportional to 1/C-rate (CHOSEN), the half units of
-Pinson's two one-digit silicon fade rates bound the per-cycle exponent to {NCY[1]:.2f}-{NCY[2]:.2f}; 0 and 1 lie outside for that rounding.** The printed numbers test the arithmetic of the square-root law, not the mechanism, and no measured
-capacity data are compared.""")
+md(f"""**Pinson and Bazant's quasi-steady closed form for the thickness of the solid-electrolyte interphase (SEI) on graphite is accurate on a plane:
+at their printed values the full moving-boundary solution differs from it by at most {100 * RUN['P']['maxgap']:.2f} %.** The error is close to proportional to ε, the
+solvent concentration times the molar volume of the SEI ({EPS_P:.2g} here), and reaches {100 * RUN['MP']['maxgap']:.1f} % at the larger ε of Ploehn et al.'s MP cell.
+The curvature of the graphite particle matters more: with outward growth a sphere of their size loses {100 * RUN['G15']['excess'][-1]:.1f} % more lithium than a plane after ten years at 15 °C.
+Ploehn et al.'s diffusivities from higher temperatures, extrapolated to 15 °C, give {100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss than their own 15 °C value, but three points
+are too few to show that such an extrapolation fails. No measured capacity data are compared.
+
+- **Planar error.** The largest gap is {KP:.4f} ε at ε = {EPS_P:.2g} and {KMP:.4f} ε at Ploehn's ε = {EPS_MP:.3f}. At long times it settles toward the eq. 23 limits of
+  {cf.lam_limit_over_eps(EPS_P):.4f} ε and {cf.lam_limit_over_eps(EPS_MP):.4f} ε (-ε/6 to first order in ε, derived).
+- **Growth constants.** Ploehn's printed λ agree with eq. 23 within the rounding of his printed c_eq and c_P; the quasi-steady values lie {K1['HE']['qs_distance']:.1f} and
+  {K1['MP']['qs_distance']:.1f} half-widths of that rounding range above them.
+- **Curvature.** With his approximate 5 µm radius, his diffusivities, t_c = 1 h and outward growth (both CHOSEN) the sphere loses about (2/3)(s_[3]/R) more lithium than the plane:
+  {100 * RUN['G15']['excess'][-1]:.2f} % at 15 °C and {100 * RUN['G60']['excess'][-1]:.2f} % at 60 °C after ten years. With just the rounding of his one-digit D, C5 gives {C5LO15:.2f} to {C5HI15:.2f} % and {C5LO60:.2f} to {C5HI60:.2f} %.
+  The 60 °C layer would hold {100 * LI_FRAC[60]:.0f} % of the lithium the graphite can store, far beyond the usual life of a cell; at 20 % of it the excess is {EX20:.1f} %. Inward growth reverses the sign.
+- **Arrhenius.** Ploehn's printed diffusivities reproduce his activation energies. The miss of the 30-60 °C line at 15 °C is {cf.arrhenius_miss_over_se(P):.1f} prediction standard errors, with one degree of freedom.
+  Pinson and Bazant's own extrapolation for a cell of the same data paper (Fig. 8, read) gives {LOSS8:.1f} % loss after 400 days, Ploehn's line {100 * rows['A_MP_x_400d_15C_extrapD']:.1f} %.
+- **Fade per cycle.** With τ proportional to 1/C-rate (CHOSEN), the half units of Pinson's two one-digit silicon fade rates bound the exponent to {NCY[1]:.2f}-{NCY[2]:.2f}; 0 and 1 lie outside for that rounding.
+
+The printed numbers test the arithmetic of the closed form, not the mechanism.""")
 
 # %% [markdown]
 # ## What pymrm adds
@@ -736,22 +802,25 @@ capacity data are compared.""")
 # the closed-form inversions, and `checks.observed_orders` the ladders. The pymrm solve gives the main finite-rate planar
 # and spherical transient results and agrees with a first-order ε scaling of the planar relative thickness gap on the tested grid. Nothing here is beyond scipy: the independent check
 # values solve the same physics with Chebyshev collocation and Radau. Compared with the battery pages J3.4, J3.5 and
-# J3.17, which model one discharge, this page models years of film growth on the negative particle, a moving boundary,
+# J3.17, whose time scale is one charge or discharge, this page models years of film growth on the negative particle, a moving boundary,
 # Arrhenius extrapolation and per-cycle fade.
 
 # %% [markdown]
 # ## Reuse
 #
 # `model.SEILayer` is a moving-boundary layer with a first-order reaction at the inner face, convection of the solvent
-# by the new solid and an optional spherical shell; change the reacting-face row for another kinetics, `growth` for the
-# direction, `nu` for the geometry. `model.SimilarityBVP` solves the planar diffusion-limited Stefan similarity problem with fixed solvent concentrations at both faces. Nothing is reused from J3.4, J3.5 or J3.17 (no electrolyte, potentials, OCPs or solid diffusion enter;
+# by the new solid and an optional curved shell. For another kinetics override the method `rate(cb)` in a subclass, scaled so that `rate(1)` is 1: the reacting-face row, the
+# volume row, the solid velocity and the quadrature check all read it. `growth` sets the direction and `nu` the geometry
+# (0 plane, 1 cylinder, 2 sphere). `model.SimilarityBVP` solves the planar diffusion-limited Stefan similarity problem with fixed solvent concentrations at both faces. Nothing is reused from J3.4, J3.5 or J3.17 (no electrolyte, potentials, OCPs or solid diffusion enter;
 # Pinson's "single particle model" is not J3.5's SPM). Related: J3.5, J3.4, J3.17 (battery siblings on the time scale of
-# one discharge), B3.1 and B3.2 (quasi-steady moving fronts; this page is the transient one). Limits: the main spherical transient and
+# one charge or discharge), B3.1 and B3.2 (quasi-steady moving fronts; this page is the transient one). Limits: the main spherical transient and
 # curvature corrections use the stated k (through t_c), R and outward growth.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
+for lit, nm in (("0.19", "k7_P_maxgap_pct"), ("0.01", "r1_eps_P"), ("2.8", "k7_MP_maxgap_pct"), ("1.5", "k12_15C_10yr_pct"), ("20", "k4_less_loss_pct")):
+    claims.says(lit, nm)
 lap("claims")
 md("Runtime split (seconds, this machine): " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + f"; total {sum(TIMES.values()):.0f}.")
 claims.report();   # the semicolon keeps the notebook from echoing the payload
