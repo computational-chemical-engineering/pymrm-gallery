@@ -1,11 +1,18 @@
 # F3.2: Van Krevelen–Hoftijzer, the chart replaced by a solve
 
-The enhancement factor for a second-order gas-liquid reaction is an implicit
-relation that textbooks hand over as a chart. This page solves the two film
-equations with pymrm, prices the Van Krevelen-Hoftijzer approximation against
-them over the whole printed chart, tests the assumption it is said to rest on in
-both of the wordings the book prints, and checks Levenspiel's three printed
-expansions of the same result.
+When a gas dissolves into a liquid that reacts with it, the reaction multiplies
+the absorption rate by a number called the enhancement factor. Textbooks give
+this factor as a chart, calculated with the approximate formula of Van Krevelen
+and Hoftijzer. **For a stagnant liquid film, an irreversible reaction that is
+first order in each reactant, and no dissolved gas left in the bulk liquid, the
+formula is never above the numerical solution and at most
+2.80 <!-- claim: vkh_worst_shortfall_pct --> % below it, over
+the whole range of the chart.** The largest error occurs at a Hatta number
+(reaction against diffusion in the film) of
+4.73 <!-- claim: vkh_worst_gamma -->, when an infinitely fast
+reaction would enhance the absorption
+2.5 <!-- claim: vkh_worst_ceiling --> times. This agrees with the maximum
+below 3 % that DeCoursey (1974) quotes from de Santiago and Farina.
 
 - **Structure:** `S3` (1-D steady BVP), data tier 6 (nothing measured).
 - **Origin, cited but not consulted:** Van Krevelen, D. W. & Hoftijzer, P. J.
@@ -19,6 +26,8 @@ expansions of the same result.
   6.3.1 to 6.3.5 (book pp. 326–341), eqs. (6.3.2-11) and (6.3.5-1).
 - **Read, as an independent check on the constants:** Levenspiel (1999),
   *Chemical Reaction Engineering*, 3rd edn, Ch. 23, Fig. 23.4 (book p. 530).
+- **Read for the known size of the error:** DeCoursey (1974), Chem. Engng Sci.
+  **29**, 1867, doi:10.1016/0009-2509(74)85003-7, p. 1867.
 
 ## Headline
 
@@ -36,9 +45,10 @@ Both extrema are roots of a central difference of the error in ln γ and ln q,
 bracketed by a scan of the whole window. That the approximation never lies above
 the film solve is also a theorem: β′ = (α′ + F_A)/q ≥ 0, so β(ξ) ≥ β(0)
 everywhere, and (6.3.5-1) is the fixed point of the decreasing map that freezes
-β at β(0).
+β at β(0). That the error is small was known: the value is in line with the
+maximum below 3 % that DeCoursey (1974) quotes from de Santiago and Farina (1970).
 
-**The stated assumption, in both of its wordings, does not order the error.**
+**What the stated assumption explains, in both of its wordings.**
 Book p. 335 says the curves assume "B is only weakly depleted near the
 interface"; book p. 340 says "the concentration of B remains approximately
 constant close to the interface". Along the worst curve:
@@ -50,30 +60,46 @@ constant close to the interface". Along the worst curve:
 | B 99 % gone (root-found) | 13.038 <!-- claim: gamma_at_99pct_depletion --> | 0.01 | 19.20 <!-- claim: beta_constancy_at_99pct_depletion --> | -1.5035 <!-- claim: vkh_error_at_99pct_depletion_pct --> % |
 | B gone (γ = 1000, axis end) | | at most 1e-12 <!-- claim: beta_interface_at_axis_end --> | | -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> % |
 
-On a line of 21 points from γ = 0.5 to 100, β(0) falls on
-20 <!-- claim: depletion_falls_steps --> steps of 20 and the constancy ratio rises
-on 20 <!-- claim: constancy_rises_steps -->, while the error peaks in between and
-vanishes at both ends, because the ceiling F_A → 1 + q is a limit the
-approximation reproduces by construction. Froment's own sentence is qualified to
-moderately fast reactions, and measured, that qualified claim stands.
+Weak depletion of B at the interface (book p. 335) is sufficient for a small error
+but not necessary: at the worst point β(0) is well below 1, and at γ = 1000 on the
+same curve, where B at the interface is gone, the error has all but vanished. Constancy of
+B close to the interface (book p. 340) is the approximation itself: with β frozen at
+β(0) the film equation for A gives (6.3.5-1), and the whole error comes from β being
+larger than β(0) deeper in the film. The identity
+F_A − T(F_A) = γ² ∫ (β − β(0)) α h dξ, with h the frozen profile and T its
+enhancement factor, holds on the computed film to at most
+1e-6 <!-- claim: vkh_error_identity_max_abs_diff -->. The mean of β − β(0) weighted with α is
+0.010 <!-- claim: beta_excess_at_gamma_0p5 --> at γ = 0.5,
+0.11 <!-- claim: beta_excess_max --> at its maximum
+(γ = 4.1 <!-- claim: gamma_at_beta_excess_max -->) and
+0.0012 <!-- claim: beta_excess_at_gamma_100 --> at γ = 100; the ratio in the table
+grows without bound only because β(0) goes to zero. Froment's own sentence is
+qualified to moderately fast reactions, and measured, that qualified claim stands.
 
-**Levenspiel's expansions.** 1 + M_H²/3 holds to 1 % up to a root-found
-M_H = 0.7231 <!-- claim: lev_small_M_1pct_threshold -->. At the boundary
-E_i = 5 M_H his box declares, his pseudo-first-order expansion errs by
+**Levenspiel's expansions.** At q = 4, 1 + M_H²/3 is within 1 % of the film solution
+up to M_H = 0.7231 <!-- claim: lev_small_M_1pct_threshold -->. The limit depends on q:
+it is 0.57 <!-- claim: lev_small_M_1pct_threshold_q1 --> at q = 1 and
+0.88 <!-- claim: lev_small_M_1pct_threshold_q1000 --> at q = 1000. At E_i = 50, M_H = 10, on
+the boundary E_i = 5 M_H his box declares, his pseudo-first-order expansion errs by
 -0.5366 <!-- claim: lev_pfo_expansion_err_pct --> % against
 9.3004 <!-- claim: uncorrected_E_eq_M_err_pct --> % for E = M_H, and the same
 expansion of (6.3.5-1) by -0.7374 <!-- claim: vkh_form_pfo_expansion_err_pct --> %.
 His instantaneous correction E_i²(E_i−1)/M_H² is the large-γ asymptote of
 (6.3.5-1) only when E_i is large too (on the worst curve the VKH deficit at the
 axis end is 0.9727 <!-- claim: vkh_deficit_over_lev_correction_axis_end --> of it),
-and never of the film equations: it tracks the VKH deficit to
+and never of the film equations: at E_i = 20 it tracks the VKH deficit to
 0.9953 <!-- claim: lev_inst_asymptote_ratio_vkh --> of itself at M_H = 400 and the
 film's deficit to only 0.2286 <!-- claim: lev_inst_asymptote_ratio_num -->. The
 film's deficit is q β(0) exactly (the first integral), exponentially small: its
 local exponent steepens to -5.3385 <!-- claim: inst_deficit_exponent_num_steepest -->
 while the VKH deficit's converges on -2 (-1.9949 <!-- claim: inst_deficit_exponent_vkh_finest -->
-on the finest octave), so at M_H = 800 the printed correction is
-44.24 <!-- claim: lev_inst_overstatement_factor --> times the true deficit. Two
+on the finest octave). At E_i = 20 the printed correction helps at the edge of its
+range (M_H = 100: error -0.85 <!-- claim: lev_inst_err_pct_M100 --> % instead of
+3.07 <!-- claim: E_eq_Ei_err_pct_M100 --> % for E = E_i) and hurts at M_H = 300 and above
+(-0.26 <!-- claim: lev_inst_err_pct_M300 --> % instead of
+0.16 <!-- claim: E_eq_Ei_err_pct_M300 --> %); at M_H = 800 it is
+44.24 <!-- claim: lev_inst_overstatement_factor --> times the true deficit, but only
+0.06 <!-- claim: lev_inst_correction_pct_of_Ei_M800 --> % of E_i. Two
 independent methods agree on that deficit to at most
 1e-3 <!-- claim: inst_deficit_routes_max_rel_diff --> relative.
 
@@ -88,6 +114,7 @@ plateaus that differ by a factor up to 2.0 <!-- claim: chart_label_max_plateau_r
 | one graded n_x = 800 solve vs. scipy collocation, 20 chart points | at most 1e-5 <!-- claim: fv_vs_bvp_max_rel_diff --> in F_A, at most 5e-6 <!-- claim: fv_vs_bvp_max_abs_diff_beta --> in β(0) |
 | the reference vs. collocation | at most 1e-7 <!-- claim: ref_vs_bvp_max_rel_diff --> |
 | the reference vs. a finer extrapolation (800, 1600) | at most 1e-7 <!-- claim: ref_self_refinement_max_rel_diff --> |
+| the worst error with collocation as reference, in percentage points | at most 1e-5 <!-- claim: vkh_worst_error_vs_collocation_pct --> |
 | first integral q β(0) = 1 + q − F_A | at most 1e-8 <!-- claim: first_integral_max_abs_resid --> |
 | grid order at (γ, q) = (10, 4), successive differences, 100 to 800 cells | 2.00 <!-- claim: fv_convergence_order --> |
 | finest ladder difference over the Newton tolerance | at least 1e3 <!-- claim: fv_ladder_over_newton_tol --> |
@@ -97,14 +124,13 @@ plateaus that differ by a factor up to 2.0 <!-- claim: chart_label_max_plateau_r
 | (6.3.5-1) at q = 1e10 against γ/tanh γ | at most 2e-8 <!-- claim: vkh_pfo_limit_max_rel_error --> |
 | (6.3.5-1) at γ = 1e6 against 1 + q | at most 1e-9 <!-- claim: vkh_instantaneous_limit_rel_error --> |
 
-**What grading costs and buys.** At the grid-study point (γ, q) = (10, 4) the graded
-grid is at least 100 <!-- claim: grading_cost_ratio --> times less accurate than
-a uniform one of the same size, which is why the reference extrapolates. On
-`F3.1`'s own pseudo-first-order check to Ha = 200 it is the other way round: this
-page's graded grid is 893.9 <!-- claim: f31_first_order_error_ratio --> times
-tighter than `F3.1`'s stored number, of which grading at the same n_x is a factor
-124.8 <!-- claim: grading_worth_ratio --> and the refinement from 400 to 800
-cells a factor 7.163 <!-- claim: refinement_worth_ratio -->.
+**What grading costs and buys.** At (γ, q) = (10, 4) the graded grid is at least
+100 <!-- claim: grading_cost_ratio --> times less accurate than a uniform one of the
+same size, so the reference extrapolates. On `F3.1`'s pseudo-first-order check to
+Ha = 200 it is 893.9 <!-- claim: f31_first_order_error_ratio --> times tighter than
+`F3.1`'s stored number: grading at the same n_x gives a factor
+124.8 <!-- claim: grading_worth_ratio -->, the refinement from 400 to 800 cells
+7.163 <!-- claim: refinement_worth_ratio -->.
 
 **Reconciliation with `F3.1`.** `F3.1`'s stored maximum VKH error is loaded, not
 retyped. Its definition recomputed here on the reference gives
@@ -121,9 +147,9 @@ n_x = 800 8.847e-4 <!-- claim: pfo_max_rel_error_uniform_same_n --> and uniform
 n_x = 400 6.34e-3 <!-- claim: pfo_max_rel_error_uniform_half_n -->.
 
 A break table injects one defect per row (a sign, offset or group of (6.3.5-1),
-the depletion of B, the grid, the reference, the bulk boundary condition, the
-extremum search, the label set, Levenspiel's four constants, three solver
-tolerances) and every claim fails at least one row.
+the depletion of B, the grid, the reference, the boundary conditions, the
+extremum search, the label set, Levenspiel's four constants, the reading of the
+reuse recipes, three solver tolerances) and every claim fails at least one row.
 
 ## What pymrm adds
 
@@ -132,9 +158,21 @@ What pymrm supplies is the reference: the two coupled, nonlinear film equations
 on a graded grid (`construct_grad` and `construct_div` take arbitrary face
 positions), per-species boundary conditions, `newton` with `NumJac` on the
 pointwise rate and a lower bound of zero, `compute_boundary_values` for β(0), and
-`pymrm.checks` for the root scans and the refinement ladder. With it, the
-accuracy claim, the stated assumption and one of Levenspiel's corrections become
-measurements.
+`pymrm.checks` for the root scans and the refinement ladder. That the approximation
+is close to the film solution was known (DeCoursey 1974, p. 1867; Froment et al.,
+p. 340); this page adds the place of the largest error, its size and its cause.
+
+## Reuse
+
+`Film` also takes dissolved gas in the bulk (`alpha_bulk`) and a gas-side resistance
+(`biot`). Its returned number is then a flux, not yet the enhancement factor. With
+C_Ab = 0.3 C_Ai at γ = 0.05, q = 4 it is 0.701 <!-- claim: reuse_bulk_flux -->, and divided by
+1 − C_Ab/C_Ai the factor is 1.001 <!-- claim: reuse_bulk_enhancement -->. With Bi = 5 at
+γ = 10, q = 4 it is 2.822 <!-- claim: reuse_gas_flux -->, and divided by α(0) the factor is
+6.480 <!-- claim: reuse_gas_enhancement -->; Froment's (6.3.2-12) with the pseudo-first-order
+F_A gives a flux 18 <!-- claim: froment_lumped_flux_excess_pct --> % too high there. Both recipes
+agree with a second route to at most 1e-6 <!-- claim: reuse_bulk_max_rel_diff --> and
+1e-6 <!-- claim: reuse_gas_max_rel_diff --> relative.
 
 ## Data
 
@@ -144,7 +182,7 @@ assumption, and the ten curve labels both charts share. No curve is digitised.
 Froment's equations lose every Symbol-font operator under text extraction, so
 everything was read on renders; his Fig. 6.3.2-1 is an embedded 148 ppi raster
 and its labels were read at that native resolution. Levenspiel spells the first
-author "van Krevelens" in both places he names him; Froment cites the same paper
+author "van Krevelens" at every place found (pp. 530, 537, 558, 562 and the index); Froment cites the same paper
 (volume 67, page 563) as Van Krevelen. The two books' citations do not
 conflict: Froment cites the 1948 paper, Levenspiel's caption a 1954 one, and his
 reference list carries both.
@@ -152,6 +190,11 @@ reference list carries both.
 ## Corrections
 
 - 2026-11-17: stated "Putting F_A = 1 + q − d into (6.3.5-1) gives d → q(1+q)²/γ² for large γ, which in Levenspiel's symbols is E_i²(E_i−1)/M_H²: his correction is the algebraic asymptote of the approximation." The large-γ limit at fixed q is d → q x²/γ² with x = (1 + q) tanh x, which is Levenspiel's correction only as E_i grows; on the worst curve the ratio is 0.9727 <!-- claim: vkh_deficit_over_lev_correction_axis_end -->.
+- 2026-12-23: stated "Neither survives as an explanation of the error" of the two wordings of the assumption. Constancy of B close to the interface (p. 340) is the approximation itself and explains the whole error, by an identity that holds on the computed film to at most 1e-6 <!-- claim: vkh_error_identity_max_abs_diff -->; weak depletion (p. 335) is sufficient but not necessary.
+- 2026-12-23: stated "1 + M_H²/3 holds to 1 % up to a root-found M_H = 0.7231" without a condition. That is the limit at q = 4; at q = 1 it is 0.57 <!-- claim: lev_small_M_1pct_threshold_q1 -->.
+- 2026-12-23: stated "so a designer has an approximation and no way to price it". DeCoursey (1974, p. 1867) quotes de Santiago and Farina (1970) for a maximum error below 3 % against the film model.
+- 2026-12-23: the reuse table gave boundary-condition changes for gas in the bulk and for gas-side resistance without saying that the returned number is then not the enhancement factor. It has to be divided by 1 − C_Ab/C_Ai and by α(0): in the two examples under Reuse it is 0.701 <!-- claim: reuse_bulk_flux --> for a factor 1.001 <!-- claim: reuse_bulk_enhancement -->, and 2.822 <!-- claim: reuse_gas_flux --> for 6.480 <!-- claim: reuse_gas_enhancement -->.
+- 2026-12-23: stated "this is the local closure inside `F2.1`/`F3.5`". Neither page uses an enhancement factor: `F2.1` has no reaction and `F3.5` is itself a film.
 
 ## What this page cannot conclude
 

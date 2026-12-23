@@ -11,7 +11,7 @@ authors:
   - name: "PyMRM Gallery contributors"
     orcid: null
 pymrm_min_version: "3.4.0"
-runtime_seconds: 360
+runtime_seconds: 300
 datasets:
   - vkh-printed-claims
   - enhancement-chart-labels
@@ -22,7 +22,7 @@ validation:
   - "THE FIRST INTEGRAL q beta(0) = 1 + q - F_A, never told to the discretisation, holds to at most 1e-8 <!-- claim: first_integral_max_abs_resid -->."
   - "THE IMPLICIT RELATION SOLVED TWICE, for F_A and for gamma', agreeing to at most 1e-12 <!-- claim: vkh_two_routes_max_rel_diff -->; its two limits, q to infinity and gamma to infinity, reproduced."
   - "F3.1's own definition of the same error recomputed and reconciled against its stored agreement.json, and F3.1's first-order check reproduced on its own grid to at most 1e-12 <!-- claim: f31_first_order_reproduced_rel --> relative."
-  - "A DEFECT-INJECTION TABLE: every claim fails at least one row (the sign, offset and group of (6.3.5-1), the depletion of B, the grid, the reference, the bulk boundary condition, the extremum search, the label set, Levenspiel's four constants, three solver tolerances)."
+  - "A DEFECT-INJECTION TABLE: every claim fails at least one row (the sign, offset and group of (6.3.5-1), the depletion of B, the grid, the reference, the boundary conditions, the extremum search, the label set, Levenspiel's four constants, the reading of the reuse recipes, three solver tolerances)."
 adds: >
   pymrm solves the film equations the enhancement chart exists to avoid
   (construct_grad and construct_div on a graded grid, per-species boundary
@@ -34,16 +34,22 @@ adds: >
   4.728 <!-- claim: vkh_worst_gamma -->, q = 1.522 <!-- claim: vkh_worst_q -->,
   root-found in both directions, a margin of
   3.577 <!-- claim: froment_10pct_claim_margin --> against the "within 10
-  percent" printed for it. Neither wording of the stated assumption orders the
-  error: at the worst point beta(0) is 0.1647 <!-- claim: beta_interface_at_worst -->
-  and the rate-weighted mean of beta is 2.115 <!-- claim: beta_constancy_at_worst -->
-  times beta(0), while where B is gone the approximation is exact to
-  -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> %. Levenspiel's
-  instantaneous correction E_i^2(E_i-1)/M_H^2 is the large-gamma asymptote of
-  the approximation only when E_i is large too: it tracks the VKH deficit to
-  0.9953 <!-- claim: lev_inst_asymptote_ratio_vkh --> at M_H = 400, while the film's
-  own deficit is q beta(0), exponentially small, so at M_H = 800 the printed
-  correction is 44.24 <!-- claim: lev_inst_overstatement_factor --> times too large.
+  percent" printed for it and in line with the maximum below 3 % that DeCoursey
+  (1974) quotes from de Santiago and Farina. Weak depletion of B at the interface
+  (book p. 335) is sufficient for a small error but not necessary: at the worst
+  point beta(0) is 0.1647 <!-- claim: beta_interface_at_worst -->, and at gamma =
+  1000 on the same curve, where B at the interface is gone, the error is
+  -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> %. Constancy of B close
+  to the interface (book p. 340) is the approximation itself: the whole error comes
+  from beta being larger than beta(0) deeper in the film, an identity that holds to
+  at most 1e-6 <!-- claim: vkh_error_identity_max_abs_diff -->. Levenspiel's instantaneous
+  correction E_i^2(E_i-1)/M_H^2 is the large-gamma asymptote of the approximation
+  only when E_i is large too, while the film's own deficit is q beta(0),
+  exponentially small. At E_i = 20 the printed correction helps at the edge of its
+  range (M_H = 100: error -0.85 <!-- claim: lev_inst_err_pct_M100 --> % instead of
+  3.07 <!-- claim: E_eq_Ei_err_pct_M100 --> %) and hurts at M_H = 300 and above; at M_H = 800
+  it is 44.24 <!-- claim: lev_inst_overstatement_factor --> times the true deficit,
+  but only 0.06 <!-- claim: lev_inst_correction_pct_of_Ei_M800 --> % of E_i.
   On F3.1's first-order check, grading at the same n_x is worth a factor
   124.8 <!-- claim: grading_worth_ratio --> and the refinement from 400 to 800 cells
   a further 7.163 <!-- claim: refinement_worth_ratio -->.
@@ -68,6 +74,7 @@ caveats: >
   disk; both books print only "67, 563 (1948)". Froment's Fig. 6.3.2-1 is an
   embedded 148 ppi raster, so its curve labels were read at that native
   resolution. Levenspiel (1999) Ch. 23 is used only as an independent check on
-  the constants and to reconcile the two notations. Nothing here is evidence
+  the constants and to reconcile the two notations, and DeCoursey (1974) p. 1867
+  for the known size of the error. Nothing here is evidence
   about what the 1948 paper says, only about the equation two monographs
   attribute to it, and nothing here is evidence about a real absorber.
