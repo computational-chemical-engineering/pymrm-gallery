@@ -1,0 +1,945 @@
+{
+  "page": "D3.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "n1_diff": {
+      "kind": "bound",
+      "value": 0.29600000000000026,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "Nl/min, DIGITISED Fig. 10 minus Fig. 9 at 280 C, 1 bar; ten times the reading error"
+    },
+    "n1_band": {
+      "kind": "bound",
+      "value": 0.10400000000000054,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "Nl/min, lower level of the grey band of the corner minus Fig. 9"
+    },
+    "n1_fall": {
+      "kind": "bound",
+      "value": 0.06200000000000028,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "Nl/min, DIGITISED Fig. 10, 280 C, 1 minus 1.5 bar; reading error"
+    },
+    "c6_spread": {
+      "kind": "bound",
+      "value": 0.014478561348680126,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "spread of S over points 1 to 4, fixed time"
+    },
+    "c6_S5": {
+      "kind": "value",
+      "value": 1.2691583262929127,
+      "rtol": 1e-06
+    },
+    "c7_least": {
+      "kind": "bound",
+      "value": 0.011929606354676582,
+      "min": 0.008,
+      "basis": "chosen",
+      "note": "rms on 8 conversions, hold-up rule, 4 free constants, outlet and inlet rate"
+    },
+    "c7_free_Ea": {
+      "kind": "bound",
+      "value": 0.008809153237532612,
+      "min": 0.008,
+      "basis": "chosen",
+      "note": "the same with Ea free"
+    },
+    "c7_outlet": {
+      "kind": "value",
+      "value": 0.012947893646434784,
+      "rtol": 0.0001
+    },
+    "c7_inlet": {
+      "kind": "value",
+      "value": 0.011929606354676582,
+      "rtol": 0.0001
+    },
+    "five_time": {
+      "kind": "value",
+      "value": 0.0036041964155427036,
+      "rtol": 0.001
+    },
+    "five_holdup": {
+      "kind": "value",
+      "value": 0.012543579164574725,
+      "rtol": 0.001
+    },
+    "c8_max": {
+      "kind": "bound",
+      "value": 0.002244527215637726,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "points 1 to 4, liquid DoDH without a fitted number"
+    },
+    "c8_pt5": {
+      "kind": "value",
+      "value": -0.043979372882412604,
+      "rtol": 1e-05
+    },
+    "n2_lead_shared": {
+      "kind": "bound",
+      "value": 7.9744313234982895,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "misfit of the next best pairing over the claimed one, 10 constants, points 1 to 4"
+    },
+    "n2_lead_own": {
+      "kind": "bound",
+      "value": 4.468011945403047,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "the same, Fig. 10 with its own S and Ea"
+    },
+    "n2_cost": {
+      "kind": "value",
+      "value": 113.20247118867044,
+      "rtol": 0.001
+    },
+    "n2_cost_tt": {
+      "kind": "value",
+      "value": 902.7253321443462,
+      "rtol": 0.001
+    },
+    "n2_cost_hh": {
+      "kind": "value",
+      "value": 1491.239633572627,
+      "rtol": 0.001
+    },
+    "n2_cost_ht": {
+      "kind": "value",
+      "value": 1969.5110261242341,
+      "rtol": 0.001
+    },
+    "n2_cost_own": {
+      "kind": "value",
+      "value": 64.06819743310085,
+      "rtol": 0.001
+    },
+    "n2_cost_own_tt": {
+      "kind": "value",
+      "value": 322.8041173166817,
+      "rtol": 0.001
+    },
+    "n2_cost_own_hh": {
+      "kind": "value",
+      "value": 286.2574714515354,
+      "rtol": 0.001
+    },
+    "n2_cost_own_ht": {
+      "kind": "value",
+      "value": 450.48860014185544,
+      "rtol": 0.001
+    },
+    "n2_fig_rms": {
+      "kind": "value",
+      "value": 0.014722210318747785,
+      "rtol": 0.001
+    },
+    "n2_tab_rms": {
+      "kind": "value",
+      "value": 0.0032825589549070923,
+      "rtol": 0.01
+    },
+    "n2_fig_max": {
+      "kind": "value",
+      "value": 0.07840641890479927,
+      "rtol": 0.01
+    },
+    "n2_S": {
+      "kind": "value",
+      "value": 0.7953222641690199,
+      "rtol": 0.001
+    },
+    "n2_a": {
+      "kind": "value",
+      "value": 0.8479823712041629,
+      "rtol": 0.01
+    },
+    "n2_cost_pv": {
+      "kind": "value",
+      "value": 111.65445106459146,
+      "rtol": 0.01
+    },
+    "n2_cost_pv_tt": {
+      "kind": "value",
+      "value": 203.7278815783901,
+      "rtol": 0.01
+    },
+    "n2_lead_pv": {
+      "kind": "value",
+      "value": 1.8246283926516704,
+      "rtol": 0.01
+    },
+    "pv_tt_ratio": {
+      "kind": "value",
+      "value": 0.49996981575758054,
+      "rtol": 0.01
+    },
+    "feed_volume_shared": {
+      "kind": "value",
+      "value": 365.5386818993615,
+      "rtol": 0.01
+    },
+    "alone_time": {
+      "kind": "value",
+      "value": 0.020163252093908127,
+      "rtol": 0.001
+    },
+    "alone_holdup": {
+      "kind": "value",
+      "value": 0.009100000523059398,
+      "rtol": 0.001
+    },
+    "feed_volume": {
+      "kind": "value",
+      "value": 110.6926100469717,
+      "rtol": 0.01
+    },
+    "variant_wins": {
+      "kind": "exact",
+      "value": 14.0,
+      "margin": 0.03177156652063107,
+      "min_margin": 0.01,
+      "note": "of 14 variants in which the claimed pairing leads; margin on the lead"
+    },
+    "variant_three": {
+      "kind": "exact",
+      "value": 11.0,
+      "margin": 0.06472608031598437,
+      "min_margin": 0.01,
+      "note": "of 14 variants in which it leads by more than 3"
+    },
+    "variant_least": {
+      "kind": "value",
+      "value": 1.031771566520631,
+      "rtol": 0.005
+    },
+    "n3_mesh_time": {
+      "kind": "exact",
+      "value": 1.5,
+      "margin": 0.04945554087524462,
+      "min_margin": 0.02,
+      "note": "bar, 280 C, 0.5 bar mesh; margin in Nl/min"
+    },
+    "n3_mesh_holdup": {
+      "kind": "exact",
+      "value": 1.0,
+      "margin": 0.059391632102831604,
+      "min_margin": 0.02,
+      "note": "bar, 280 C, 0.5 bar mesh; margin in Nl/min"
+    },
+    "n3_apart": {
+      "kind": "bound",
+      "value": 0.37910587182283595,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "bar, best pressures of the two rules at 280 C"
+    },
+    "n3_apart_least": {
+      "kind": "bound",
+      "value": 0.3494341576929265,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "the same, smallest of five joint fits"
+    },
+    "n3_p_time": {
+      "kind": "value",
+      "value": 1.3976017753749816,
+      "rtol": 0.001
+    },
+    "n3_p_holdup": {
+      "kind": "value",
+      "value": 1.0184959035521457,
+      "rtol": 0.001
+    },
+    "n3_p310_time": {
+      "kind": "value",
+      "value": 3.200979640657869,
+      "rtol": 0.001
+    },
+    "n3_p310_holdup": {
+      "kind": "value",
+      "value": 3.0026583684101094,
+      "rtol": 0.001
+    },
+    "alone_p_time": {
+      "kind": "value",
+      "value": 1.125689493857559,
+      "rtol": 0.001
+    },
+    "n4_ratio": {
+      "kind": "bound",
+      "value": 1.1335268629173474,
+      "min": 1.1,
+      "max": 1.18,
+      "basis": "chosen",
+      "note": "release, hold-up over fixed time, 280 C, 1 bar"
+    },
+    "n4_excess": {
+      "kind": "value",
+      "value": 0.1335268629173474,
+      "rtol": 0.001
+    },
+    "n4_time": {
+      "kind": "value",
+      "value": 2.0736470216263783,
+      "rtol": 0.001
+    },
+    "n4_holdup": {
+      "kind": "value",
+      "value": 2.3505346032220493,
+      "rtol": 0.001
+    },
+    "n4_ratio_least": {
+      "kind": "value",
+      "value": 1.1179388037903928,
+      "rtol": 0.001
+    },
+    "n4_ratio_most": {
+      "kind": "value",
+      "value": 1.1492089928731837,
+      "rtol": 0.001
+    },
+    "n5_ratio_0": {
+      "kind": "bound",
+      "value": 2.305725050286155,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "rms on 5 measured flows, fixed time over hold-up, joint constants"
+    },
+    "n5_ratio_1": {
+      "kind": "bound",
+      "value": 2.19414791998719,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "the same, S free"
+    },
+    "n5_ratio_2": {
+      "kind": "bound",
+      "value": 1.603664359153107,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "the same, S and Ea free"
+    },
+    "n5_time_0": {
+      "kind": "value",
+      "value": 0.09470157559828585,
+      "rtol": 0.001
+    },
+    "n5_holdup_0": {
+      "kind": "value",
+      "value": 0.04107236272014861,
+      "rtol": 0.001
+    },
+    "n5_paper": {
+      "kind": "value",
+      "value": 0.09222182738711557,
+      "rtol": 1e-06
+    },
+    "n5_deletions": {
+      "kind": "exact",
+      "value": 5.0,
+      "margin": 0.8063947019814892,
+      "min_margin": 0.1,
+      "note": "of 5 deletions of one point that keep the order"
+    },
+    "c1_gap": {
+      "kind": "bound",
+      "value": 1.0411671524934718e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "closed form against marches, 4 rate laws x 2 rules"
+    },
+    "c1_X": {
+      "kind": "value",
+      "value": 0.3191423220485909,
+      "rtol": 1e-08
+    },
+    "c2_ratio": {
+      "kind": "bound",
+      "value": 1.0018881294181923,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "vapour pressures of points 1 and 3, plug flow, equal volatility"
+    },
+    "c2_overlap": {
+      "kind": "bound",
+      "value": 0.002351427515758356,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "bar, overlap of their rounding windows"
+    },
+    "c5_equal_margin": {
+      "kind": "bound",
+      "value": 0.2521781054290899,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "P0/P18 = 1 lies inside the allowed range by this much"
+    },
+    "c5_070_margin": {
+      "kind": "bound",
+      "value": 0.03308019575635068,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "P0/P18 = 0.70 lies inside by this much"
+    },
+    "c5_excluded": {
+      "kind": "bound",
+      "value": 1.0487604641972574,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "rounding windows for a non-volatile H0-DBT, lowest of point 1 over highest of point 3"
+    },
+    "c5_low": {
+      "kind": "value",
+      "value": 0.6669198042436493,
+      "rtol": 1e-05
+    },
+    "c5_high": {
+      "kind": "value",
+      "value": 1.25217810542909,
+      "rtol": 1e-05
+    },
+    "diff_pt5": {
+      "kind": "value",
+      "value": 0.2561460035233072,
+      "rtol": 1e-06
+    },
+    "diff_pt1": {
+      "kind": "value",
+      "value": 0.09135790741292693,
+      "rtol": 1e-06
+    },
+    "c9_ratio": {
+      "kind": "bound",
+      "value": 0.6474729426928258,
+      "min": 0.63,
+      "max": 0.66,
+      "basis": "chosen",
+      "note": "plug-flow limit over equilibrium, point 5"
+    },
+    "c9_limit": {
+      "kind": "value",
+      "value": 0.5451722177473594,
+      "rtol": 1e-08
+    },
+    "c9_limit_ten": {
+      "kind": "value",
+      "value": 0.5202173754647799,
+      "rtol": 1e-06
+    },
+    "dry_ten": {
+      "kind": "value",
+      "value": 0.7981287732774367,
+      "rtol": 1e-06
+    },
+    "c9_gap": {
+      "kind": "bound",
+      "value": 1.191269305422793e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "march with Da = 50 against the limit, both rules"
+    },
+    "a_least": {
+      "kind": "value",
+      "value": 0.5379897540932369,
+      "rtol": 1e-06
+    },
+    "a_most": {
+      "kind": "value",
+      "value": 0.546811400814831,
+      "rtol": 1e-06
+    },
+    "n6_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "X = x when all vapour stays with the liquid, equal volatility"
+    },
+    "n6_limit_gap": {
+      "kind": "bound",
+      "value": 2.8310687127941492e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "its limit against the equilibrium, march with Da = 50, hold-up rule"
+    },
+    "contact_time": {
+      "kind": "value",
+      "value": 0.6037185067060209,
+      "rtol": 1e-06
+    },
+    "contact_holdup": {
+      "kind": "value",
+      "value": 0.6263601125960784,
+      "rtol": 1e-06
+    },
+    "double_ten": {
+      "kind": "value",
+      "value": 0.5548633013216844,
+      "rtol": 1e-06
+    },
+    "partial_Xe": {
+      "kind": "value",
+      "value": 0.8604638510014015,
+      "rtol": 1e-06
+    },
+    "partial_limit": {
+      "kind": "value",
+      "value": 0.5522899564380238,
+      "rtol": 1e-06
+    },
+    "c12_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "ten outflow cells against ten tanks, x and X, both rules"
+    },
+    "c13_order_min": {
+      "kind": "bound",
+      "value": 0.9960225010737102,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "theory",
+      "note": "order of x against the exact value, first order, both rules"
+    },
+    "c13_order_max": {
+      "kind": "bound",
+      "value": 0.999319163442364,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c13_err_time": {
+      "kind": "bound",
+      "value": 0.0003300658545698498,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "relative error of x on 800 cells, fixed time"
+    },
+    "c13_err_holdup": {
+      "kind": "value",
+      "value": 0.0006701908301091075,
+      "rtol": 0.001
+    },
+    "c13_over_roundoff": {
+      "kind": "bound",
+      "value": 743242229824.25,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "error on 800 cells over the gap of c12"
+    },
+    "c13_limit_gap": {
+      "kind": "bound",
+      "value": 2.4407479370935903e-09,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "extrapolated ladder against the closed form"
+    },
+    "c14_gap": {
+      "kind": "bound",
+      "value": 1.6432146754397081e-09,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "extrapolated finite volumes against solve_bvp, Pe 25.9 and 13"
+    },
+    "mix_Pe25.9_time": {
+      "kind": "value",
+      "value": 0.3182897163571264,
+      "rtol": 1e-07
+    },
+    "mix_Pe25.9_holdup": {
+      "kind": "value",
+      "value": 0.37003596684893386,
+      "rtol": 1e-07
+    },
+    "mix_Pe13_time": {
+      "kind": "value",
+      "value": 0.31542037590364286,
+      "rtol": 1e-07
+    },
+    "mix_Pe13_holdup": {
+      "kind": "value",
+      "value": 0.36577730854326684,
+      "rtol": 1e-07
+    },
+    "mix_N10_time": {
+      "kind": "value",
+      "value": 0.32225188406783906,
+      "rtol": 1e-08
+    },
+    "mix_N10_holdup": {
+      "kind": "value",
+      "value": 0.3703188275128001,
+      "rtol": 1e-08
+    }
+  },
+  "quoted": {
+    "n4_excess": [
+      "13 %"
+    ],
+    "n3_p_holdup": [
+      "1.0"
+    ],
+    "n3_p_time": [
+      "1.4"
+    ],
+    "c9_limit": [
+      "0.55"
+    ],
+    "c9_limit_ten": [
+      "0.52"
+    ],
+    "dry_ten": [
+      "0.80"
+    ],
+    "variant_least": [
+      "1.03"
+    ]
+  },
+  "breaks": {
+    "n1_diff": [
+      "Figs. 9 and 10 compared at 280 C, 2 bar instead of 1 bar"
+    ],
+    "n1_band": [
+      "corner of Fig. 10 one grey band lower"
+    ],
+    "n1_fall": [
+      "fall from 1 to 1.5 bar read at 310 C"
+    ],
+    "c6_spread": [
+      "Table 2: constant hold-up in the place of the fixed time"
+    ],
+    "c6_S5": [
+      "Table 2: constant hold-up in the place of the fixed time"
+    ],
+    "c7_least": [
+      "Table 2: fixed time in the place of the constant hold-up"
+    ],
+    "c7_free_Ea": [
+      "Table 2: fixed time in the place of the constant hold-up"
+    ],
+    "c7_outlet": [
+      "Table 2: fixed time in the place of the constant hold-up"
+    ],
+    "c7_inlet": [
+      "Table 2: fixed time in the place of the constant hold-up"
+    ],
+    "five_time": [
+      "Table 2: constant hold-up in the place of the fixed time"
+    ],
+    "five_holdup": [
+      "Table 2: fixed time in the place of the constant hold-up"
+    ],
+    "c8_max": [
+      "printed k0 and Ea instead of the line drawn in Fig. 4"
+    ],
+    "c8_pt5": [
+      "printed k0 and Ea instead of the line drawn in Fig. 4"
+    ],
+    "n2_lead_shared": [
+      "the two rules exchanged between Table 2 and Fig. 10"
+    ],
+    "n2_lead_own": [
+      "the two rules exchanged between Table 2 and Fig. 10"
+    ],
+    "n2_cost": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_tt": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_hh": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_ht": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_own": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_own_tt": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_own_hh": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_own_ht": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_fig_rms": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_tab_rms": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_fig_max": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_S": [
+      "the two rules exchanged between Table 2 and Fig. 10"
+    ],
+    "n2_a": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_pv": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_pv_tt": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_lead_pv": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "pv_tt_ratio": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "feed_volume_shared": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "alone_time": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "alone_holdup": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "feed_volume": [
+      "the two rules exchanged between Table 2 and Fig. 10",
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "variant_wins": [
+      "the two rules exchanged between Table 2 and Fig. 10"
+    ],
+    "variant_three": [
+      "the two rules exchanged between Table 2 and Fig. 10"
+    ],
+    "variant_least": [
+      "the two rules exchanged between Table 2 and Fig. 10"
+    ],
+    "n3_mesh_time": [
+      "no evaporation",
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n3_mesh_holdup": [
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n3_apart": [
+      "no evaporation"
+    ],
+    "n3_apart_least": [
+      "no evaporation"
+    ],
+    "n3_p_time": [
+      "no evaporation",
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n3_p_holdup": [
+      "no evaporation",
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n3_p310_time": [
+      "no evaporation"
+    ],
+    "n3_p310_holdup": [
+      "no evaporation"
+    ],
+    "alone_p_time": [
+      "no evaporation"
+    ],
+    "n4_ratio": [
+      "no evaporation"
+    ],
+    "n4_excess": [
+      "no evaporation",
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n4_time": [
+      "no evaporation",
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n4_holdup": [
+      "no evaporation",
+      "best pressure at 290 C instead of 280 C"
+    ],
+    "n4_ratio_least": [
+      "no evaporation"
+    ],
+    "n4_ratio_most": [
+      "no evaporation"
+    ],
+    "n5_ratio_0": [
+      "no evaporation",
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "n5_ratio_1": [
+      "no evaporation",
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "n5_ratio_2": [
+      "no evaporation",
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "n5_time_0": [
+      "no evaporation",
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "n5_holdup_0": [
+      "no evaporation",
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "n5_paper": [
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "n5_deletions": [
+      "no evaporation",
+      "flow of Table 1 (1.5 Nl/min) for point 3"
+    ],
+    "c1_gap": [
+      "marches with P0/P18 = 1.25"
+    ],
+    "c1_X": [
+      "marches with P0/P18 = 1.25"
+    ],
+    "c2_ratio": [
+      "eps = 9 Pv/p instead of 9 Pv/(p - Pv)",
+      "pair at 280 C read with a non-volatile H0-DBT"
+    ],
+    "c2_overlap": [
+      "eps = 9 Pv/p instead of 9 Pv/(p - Pv)",
+      "pair at 280 C read with a non-volatile H0-DBT"
+    ],
+    "c5_equal_margin": [
+      "eps = 9 Pv/p instead of 9 Pv/(p - Pv)"
+    ],
+    "c5_070_margin": [
+      "eps = 9 Pv/p instead of 9 Pv/(p - Pv)"
+    ],
+    "c5_excluded": [
+      "equal volatility in the place of the excluded case"
+    ],
+    "c5_low": [
+      "eps = 9 Pv/p instead of 9 Pv/(p - Pv)",
+      "rounding windows of Table 2 twice as wide"
+    ],
+    "c5_high": [
+      "rounding windows of Table 2 twice as wide"
+    ],
+    "diff_pt5": [
+      "P0/P18 = 0.30 instead of 0.67 in the difference"
+    ],
+    "diff_pt1": [
+      "P0/P18 = 0.30 instead of 0.67 in the difference"
+    ],
+    "c9_ratio": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "c9_limit": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "c9_limit_ten": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "dry_ten": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "c9_gap": [
+      "one stirred tank at the limit instead of plug flow"
+    ],
+    "a_least": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "a_most": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "n6_gap": [
+      "vapour in contact, P0/P18 = 0.7"
+    ],
+    "n6_limit_gap": [
+      "vapour in contact, P0/P18 = 0.7"
+    ],
+    "contact_time": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "contact_holdup": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "double_ten": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "partial_Xe": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "partial_limit": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "c12_gap": [
+      "11 cells for ten tanks",
+      "zero-gradient outlet instead of outflow"
+    ],
+    "c13_order_min": [
+      "closed form of the other rule as reference"
+    ],
+    "c13_order_max": [
+      "closed form of the other rule as reference"
+    ],
+    "c13_err_time": [
+      "closed form of the other rule as reference"
+    ],
+    "c13_err_holdup": [
+      "closed form of the other rule as reference"
+    ],
+    "c13_over_roundoff": [
+      "11 cells for ten tanks",
+      "zero-gradient outlet instead of outflow"
+    ],
+    "c13_limit_gap": [
+      "closed form of the other rule as reference"
+    ],
+    "c14_gap": [
+      "collocation at the other Pe as reference"
+    ],
+    "mix_Pe25.9_time": [
+      "Da = 0.7 instead of 0.6 in the mixing results"
+    ],
+    "mix_Pe25.9_holdup": [
+      "Da = 0.7 instead of 0.6 in the mixing results"
+    ],
+    "mix_Pe13_time": [
+      "Da = 0.7 instead of 0.6 in the mixing results"
+    ],
+    "mix_Pe13_holdup": [
+      "Da = 0.7 instead of 0.6 in the mixing results"
+    ],
+    "mix_N10_time": [
+      "Da = 0.7 instead of 0.6 in the mixing results"
+    ],
+    "mix_N10_holdup": [
+      "Da = 0.7 instead of 0.6 in the mixing results"
+    ]
+  },
+  "rows": {
+    "defined": 25,
+    "recorded": 25
+  }
+}

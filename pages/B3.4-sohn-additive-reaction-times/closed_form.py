@@ -38,10 +38,10 @@ from pymrm.checks import find_roots
 
 # Printed in the paper: F_p = 3 and sigma = 1 for Figs. 1-2 (pp. 92-93); the criteria 0.3
 # and 3 (pp. 92-93); Fig. 7 Z = exp(30 t/(1 + 1.5 t)), Fig. 8 Z = 1 + 500 t, sigma_i = 0.3,
-# n = 1, F_p = 3 (p. 94). CHOSEN by the page: ramp factors 50 and 5000 (Fig. 8's 500 times
-# 1/10 and 10); R1 at sigma_s = 1, Sh* = 10 and five X; grain F_g = 3; Y = 1/(1 + t) to tau = 2.
+# n = 1, F_p = 3 (p. 94). CHOSEN by the page: ramp factors 50, 5000 and 1e5 (Fig. 8's 500 times
+# 1/10, 10 and 200); R1 at sigma_s = 1, Sh* = 10 and five X; grain F_g = 3; Y = 1/(1 + t) to tau = 2.
 CONST = dict(F_p=3, s_fig=1.0, crit_kin=0.3, crit_diff=3.0, fig7_E=30.0, fig7_b=1.5, fig8_a=500.0,
-             s_i=0.3, ramp_slow=50.0, ramp_fast=5000.0, F_g=3, Sh_R1=10.0, s_R1=1.0,
+             s_i=0.3, ramp_slow=50.0, ramp_fast=5000.0, ramp_fastest=1e5, F_g=3, Sh_R1=10.0, s_R1=1.0,
              X_R1=(0.1, 0.3, 0.5, 0.7, 0.9), g_R1=0.5, tau_Y=2.0)
 SIGMAS = (0.3, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0)   # CHOSEN scan of the modulus
 Z_MAX = {"n1": 25.0, "n3": 3.5, "grain": 1.0}            # centre exposure with X = 1 to 1e-10
@@ -78,11 +78,24 @@ def dp_F(X, F):
     return 2.0 * ((1.0 - X) ** (-1.0 / 3.0) - 1.0)
 
 
+def unknown_kinetics(kin):
+    """The error for a kinetics name that a function does not hold."""
+    return ValueError(f"unknown solid kinetics {kin!r}: add it to f_kin, df_kin, W and dW in closed_form.py "
+                      "and to d2W in model.py")
+
+
+def _erofeev_n(kin):
+    """Erofeev's n from the name "n<integer>"; any other name raises, so a missing kinetics is never read as Erofeev."""
+    if kin[:1] == "n" and kin[1:].isdecimal() and int(kin[1:]) > 0:
+        return int(kin[1:])
+    raise unknown_kinetics(kin)
+
+
 def f_kin(X, kin):
-    """Local kinetic time f: Erofeev [36] ``(-ln(1 - X))^(1/n)`` ("n1", "n3"), or ``g_3`` ("grain")."""
+    """Local kinetic time f: Erofeev [36] ``(-ln(1 - X))^(1/n)`` ("n1", "n3"), or ``g_3`` ("grain"); else ValueError."""
     if kin == "grain":
         return g_F(X, 3)
-    return (-np.log1p(-np.asarray(X, float))) ** (1.0 / int(kin[1:]))
+    return (-np.log1p(-np.asarray(X, float))) ** (1.0 / _erofeev_n(kin))
 
 
 def df_kin(X, kin):
@@ -90,7 +103,7 @@ def df_kin(X, kin):
     X = np.asarray(X, float)
     if kin == "grain":
         return dg_F(X, 3)
-    n = int(kin[1:])
+    n = _erofeev_n(kin)
     L = -np.log1p(-X)
     return L ** (1.0 / n - 1.0) / (n * (1.0 - X))
 
@@ -101,7 +114,7 @@ def W(z, kin):
     if kin == "grain":
         zc = np.minimum(z, 1.0)
         return zc * (3.0 - 3.0 * zc + zc**2)       # 1 - (1 - z)^3 without cancellation
-    return -np.expm1(-z ** int(kin[1:]))
+    return -np.expm1(-z ** _erofeev_n(kin))
 
 
 def dW(z, kin):
@@ -109,7 +122,7 @@ def dW(z, kin):
     z = np.asarray(z, float)
     if kin == "grain":
         return 3.0 * (1.0 - np.minimum(z, 1.0)) ** 2
-    n = int(kin[1:])
+    n = _erofeev_n(kin)
     return n * z ** (n - 1) * np.exp(-z**n)
 
 

@@ -1,0 +1,13 @@
+quantity,bed,T_C,value_pct
+X_C2H6,gas phase,800,45.6
+X_C2H6,gas phase,850,76.3
+X_C2H6,gas phase,880,82.7
+X_C2H6,catalytic,800,41.7
+X_C2H6,catalytic,850,72.1
+X_C2H6,catalytic,880,85.0
+Y_C2H4,gas phase,800,40.8
+Y_C2H4,gas phase,850,68.4
+Y_C2H4,gas phase,880,77.3
+Y_C2H4,catalytic,800,44.1
+Y_C2H4,catalytic,850,65.0
+Y_C2H4,catalytic,880,63.3

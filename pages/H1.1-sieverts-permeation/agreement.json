@@ -2,7 +2,7 @@
   "page": "H1.1",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -32,6 +32,17 @@
       "value": 0.0002,
       "rtol": 1e-09,
       "unit": "m"
+    },
+    "C_0_vs_holleck_H2_basis_pct": {
+      "kind": "value",
+      "value": -5.242619784878233,
+      "rtol": 0.001,
+      "note": "C_0 against Holleck's solubility at 1 atm counted as H2"
+    },
+    "holleck_H_basis_over_C_0": {
+      "kind": "value",
+      "value": 2.110653540082603,
+      "rtol": 0.0001
     },
     "alpha_H_dev_vs_printed_pct": {
       "kind": "value",
@@ -148,6 +159,19 @@
       "value": -30.592806247828957,
       "rtol": 0.001
     },
+    "layered_wall_D_only_gap_pct": {
+      "kind": "value",
+      "value": -53.126209471268695,
+      "rtol": 0.001,
+      "note": "two layers, D ratio 0.5 and solubility ratio 5, solved for c with D(r)"
+    },
+    "layered_wall_root_p_rel": {
+      "kind": "bound",
+      "value": 1.5814854092965902e-08,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "the same wall solved for sqrt(p/P_0) with D C_0; discretisation error at n_r = 400"
+    },
     "Pi_itoh": {
       "kind": "value",
       "value": 51.379310344827594,
@@ -187,6 +211,51 @@
       "kind": "value",
       "value": 2499.999999999999,
       "rtol": 1e-06
+    },
+    "separator_inlet_mole_fraction": {
+      "kind": "value",
+      "value": 0.3714644877435575,
+      "rtol": 1e-06
+    },
+    "reactor_conversion_printed_alpha": {
+      "kind": "value",
+      "value": 0.998344308212901,
+      "rtol": 1e-05
+    },
+    "reactor_conversion_shift_alpha_third": {
+      "kind": "bound",
+      "value": 3.547162563677375e-13,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "the conversion does not see alpha_H at a third of its printed value"
+    },
+    "reactor_alpha_divisor_drop_0p001": {
+      "kind": "value",
+      "value": 6.567429981542337,
+      "rtol": 0.001
+    },
+    "reactor_alpha_divisor_drop_0p01": {
+      "kind": "value",
+      "value": 7.531871126140046,
+      "rtol": 0.001
+    },
+    "reactor_margin_fig4_feed_0p80": {
+      "kind": "value",
+      "value": 1.2544453232660653,
+      "rtol": 0.001,
+      "note": "u_C0 0.80e-6 mol/s, the purge of the reported run"
+    },
+    "reactor_margin_fig4_feed_1p64": {
+      "kind": "value",
+      "value": 1.0066395450261107,
+      "rtol": 0.001,
+      "note": "u_C0 1.64e-6 mol/s, the purge of the reported run"
+    },
+    "reactor_conversion_alpha_over_spare": {
+      "kind": "value",
+      "value": 0.675724709692453,
+      "rtol": 0.0001,
+      "note": "alpha_H divided by Pi/Pi_crit"
     },
     "demo_outlet_half_n1600": {
       "kind": "value",
@@ -501,6 +570,30 @@
       "below 1e-9",
       "below 1e-9"
     ],
+    "reactor_alpha_divisor_drop_0p001": [
+      "7",
+      "6.6",
+      "7"
+    ],
+    "reactor_alpha_divisor_drop_0p01": [
+      "7.5"
+    ],
+    "reactor_conversion_alpha_over_spare": [
+      "0.68",
+      "0.68"
+    ],
+    "reactor_conversion_printed_alpha": [
+      "0.998",
+      "0.998"
+    ],
+    "reactor_margin_fig4_feed_0p80": [
+      "1.25",
+      "1.25"
+    ],
+    "reactor_margin_fig4_feed_1p64": [
+      "1.01",
+      "1.01"
+    ],
     "alpha_H_printed": [
       "4.47e-5"
     ],
@@ -560,6 +653,9 @@
     ],
     "y_H_both_sides_itoh_loaded_permeate": [
       "7.2e-3"
+    ],
+    "separator_inlet_mole_fraction": [
+      "0.37"
     ],
     "tail_cells_to_zero": [
       "9"
@@ -662,6 +758,18 @@
     "wall_grid_error_over_noise_n160": [
       "order fitted on 640 to 1280 cells, where the error meets round-off"
     ],
+    "layered_wall_root_p_rel": [
+      "arithmetic instead of harmonic mean at the joint of the layered wall"
+    ],
+    "layered_wall_D_only_gap_pct": [
+      "solubility of the outer layer 10x instead of 5x"
+    ],
+    "C_0_vs_holleck_H2_basis_pct": [
+      "Holleck's solubility taken 100 K too high"
+    ],
+    "holleck_H_basis_over_C_0": [
+      "Holleck's solubility taken 100 K too high"
+    ],
     "graded_D_uniform_gap_pct": [
       "graded D read as a tripling instead of a doubling"
     ],
@@ -685,6 +793,30 @@
     ],
     "Pi_crit": [
       "hydrogen per cyclohexane taken as 1 instead of 3"
+    ],
+    "separator_inlet_mole_fraction": [
+      "hydrogen per cyclohexane taken as 1 instead of 3"
+    ],
+    "reactor_conversion_printed_alpha": [
+      "cyclohexane feed of the reactor doubled"
+    ],
+    "reactor_conversion_shift_alpha_third": [
+      "cyclohexane feed of the reactor doubled"
+    ],
+    "reactor_alpha_divisor_drop_0p001": [
+      "cyclohexane feed of the reactor doubled"
+    ],
+    "reactor_alpha_divisor_drop_0p01": [
+      "cyclohexane feed of the reactor doubled"
+    ],
+    "reactor_conversion_alpha_over_spare": [
+      "cyclohexane feed of the reactor doubled"
+    ],
+    "reactor_margin_fig4_feed_0p80": [
+      "cyclohexane feed of the reactor halved"
+    ],
+    "reactor_margin_fig4_feed_1p64": [
+      "cyclohexane feed of the reactor halved"
     ],
     "spare_capacity_50x_square": [
       "linear law (n = 1) in the spare-capacity argument"

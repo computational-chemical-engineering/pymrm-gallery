@@ -1,0 +1,44 @@
+dataset_id: geisselbrecht2024-table1
+title: 'Table 1: residence time and axial mixing of the cuboid reactor'
+status: complete
+source:
+  authors:
+  - Geißelbrecht, M.
+  - Benker, R.
+  - Seidel, A.
+  - Preuster, P.
+  year: 2024
+  title: Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor
+  container: Energy Technology 12, 2300813
+  doi: 10.1002/ente.202300813
+  access: Publisher PDF held outside the repository, lawful access (open access). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY-NC-ND 4.0 for the article (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: Table 1, p. 5
+  tool: page image
+  resolution: 300 ppi
+  procedure: Typed from the image and read a second time.
+  estimated_error: printed digits
+  completeness: both rows
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+conditions: 2 bar, 10 mL/min feed, tracer runs after several hours on stream
+columns:
+- name: T_C
+  unit: C
+  description: reactor temperature
+- name: tau_min
+  unit: min
+  description: average residence time
+- name: Pe
+  unit: '-'
+  description: Peclet number u L/Dax
+- name: N_CSTR
+  unit: '-'
+  description: number of stirred tanks
+- name: H2_flow_Nl_min
+  unit: Nl/min
+  description: hydrogen flow during the tracer run
+redistribution_basis: Numerical facts extracted from a published article, re-tabulated; see docs/data-strategy.md.

@@ -60,8 +60,8 @@ def graded(lo, hi, n, q=1.0):
 class Pellet:
     """Normalised concentration ``chi`` in a pellet: ``div(-grad chi) + lambda^2 chi = 0``.
 
-    Each axis runs from a sealed or symmetry face at its low end to a face
-    exposed to the bulk (``chi = 1``) at its high end. Axis 0 carries the
+    By default each axis runs from a sealed or symmetry face at its low end to a
+    face exposed to the bulk (``chi = 1``) at its high end. Axis 0 carries the
     geometry factor ``nu`` (0 Cartesian, 1 cylindrical radial, 2 spherical
     radial); every other axis is Cartesian.
 
@@ -79,8 +79,12 @@ class Pellet:
         Grading exponent of every axis, see :func:`graded`.
     bc_low : dict, optional
         Boundary dictionary of the low end of every axis. Default
-        :data:`SEALED`. Exists for the page's break table (a shell whose inner
-        face is exposed by mistake).
+        :data:`SEALED`. :data:`EXPOSED` makes a layer that is supplied from its
+        inner face, or a shell whose inner face is exposed by mistake.
+    bc_high : dict, optional
+        Boundary dictionary of the high end of every axis. Default
+        :data:`EXPOSED`. With another choice use :meth:`eta`; :meth:`eta_flux`
+        integrates over the high-end faces only.
 
     Attributes
     ----------
@@ -96,8 +100,9 @@ class Pellet:
         Cell volumes (per unit angle and unit length of the omitted axes).
     """
 
-    def __init__(self, n, extent, nu, origin=0.0, q=1.0, bc_low=SEALED):
-        self.shape, self.nu, self.bc = tuple(n), tuple(nu), (bc_low, EXPOSED)
+    def __init__(self, n, extent, nu, origin=0.0, q=1.0, bc_low=SEALED,
+                 bc_high=EXPOSED):
+        self.shape, self.nu, self.bc = tuple(n), tuple(nu), (bc_low, bc_high)
         self.x_f, self.x_c = [], []
         jac_diff, g_diff, measures = 0, 0, []
         for ax, (n_ax, ext_ax, nu_ax) in enumerate(zip(n, extent, nu)):
@@ -105,7 +110,7 @@ class Pellet:
             x_c = 0.5 * (x_f[:-1] + x_f[1:])
             self.x_f.append(x_f)
             self.x_c.append(x_c)
-            # low end: dchi/dn = 0 (SEALED); high end: chi = 1 (EXPOSED)
+            # default: low end dchi/dn = 0 (SEALED), high end chi = 1 (EXPOSED)
             grad_mat, grad_bc = construct_grad(self.shape, x_f, x_c, self.bc, axis=ax)
             # nu_ax = 0 Cartesian, 1 cylindrical radial, 2 spherical radial
             div_mat = construct_div(self.shape, x_f, nu=nu_ax, axis=ax)

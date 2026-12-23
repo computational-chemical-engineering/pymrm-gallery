@@ -30,7 +30,15 @@ acquisition:
     Row pa_max_length_357 added 2026-10-30 (Claude Opus, staged for
     maintainer review): the p. 25 sentence and its p. 24 neighbour quoted in
     full, re-read from 200 ppi renders of the two pages, so that the 357 degC
-    attribution of the 3 m statement is visibly the paper's.
+    attribution of the 3 m statement is visibly the paper's. The word
+    "sufficient" in that row is transcribed as printed and is a misprint for
+    "insufficient" (2026-12-22, read on a 200 ppi render of p. 25): the next
+    sentence raises the temperature "to overcome this", and lower in the same
+    column the paper says "with 44 gram moles/cu. meter, an inlet temperature of
+    357 deg C. is insufficient to realize the desired conversion in the given
+    length of 2.5 to 3 meters, while an inlet temperature of 360 deg C. causes
+    runaway". The author's 2011 textbook, p. 576, has "insufficient". This second
+    p. 25 statement has no row of its own.
   estimated_error: >
     The two hot-spot values carry the paper's own "about"; the runaway limits
     are integer-degree statements produced by probing whole degrees (Figure 12

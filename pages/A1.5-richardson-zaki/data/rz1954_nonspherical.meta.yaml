@@ -73,9 +73,8 @@ acquisition:
 
     NO PAGE MAY REST A HEADLINE NUMBER ON THIS COLUMN, and the gallery page does
     not: it is used for one internal check, recomputing K from the printed d_s,
-    d_p and the printed definition, and the result of that check is reported as
-    "eq. (42)'s abscissa cannot be reconstructed from the paper for three of its
-    seven points" rather than as a claim about which cell is wrong.
+    d_p and the printed definition. The page's finding about K rests on the
+    nominal dimensions in the Shape column and on the d_p column instead.
 
     d_p, S, K, the two velocity columns, the two log columns, the intercepts, the
     slopes and the d_p/D columns of Table V all render legibly, as do all six

@@ -1,0 +1,43 @@
+dataset_id: bischoff1965-figure3-reading
+title: "Bischoff (1965) Figure 3 - pixel rows of the axis lines and the two lowest curves at m = 1"
+status: complete
+
+source:
+  authors:
+    - "Bischoff, K. B."
+  year: 1965
+  container: "AIChE Journal 11(2) 351-355"
+  doi: 10.1002/aic.690110229
+  access: "closed access; scan on maintainer disk, CCITT-G4 bilevel at 300 ppi native"
+  licence: "short factual reading taken for scholarly comparison"
+
+acquisition:
+  method: digitised
+  procedure: >
+    Journal page 355 rendered at its native 300 ppi. The centre rows of the
+    dark runs were taken in the pixel columns 661 and 674, either side of the
+    printed m = 1 gridline (column 666.5), and interpolated linearly to it.
+    Rows increase downwards. The page turns rows into eta on a logarithmic
+    axis between the lines eta = 1.0 and eta = 0.1; the straight printed
+    asymptote eta = 1/m from (1, 1.0) to (10, 0.1) supports that axis.
+  tool: "pdftoppm -r 300 + PIL + numpy"
+  operator: "Claude (Opus 5.6, assisted), gallery maintenance agent"
+  date: 2026-12-22
+  estimated_error: >
+    about 1 pixel in a row, 0.6 % in eta. The printed 0.5 gridline does not lie
+    where a logarithmic axis puts it; using it for the scale instead lowers the
+    lowest curve by about 0.03.
+
+provenance_tier: 6
+
+not_experimental: >
+  THIS IS NOT MEASURED DATA. Figure 3 is Bischoff's redrawing of the curves
+  Chu and Hougen (1962) computed.
+
+columns:
+  - {name: mark,   unit: "-",  description: "axis line or curve read at the m = 1 gridline"}
+  - {name: row_px, unit: "px", description: "pixel row at 300 ppi, counted downwards"}
+
+redistribution_basis: >
+  Five pixel positions read from one journal figure; factual data, no part of
+  the figure is reproduced.

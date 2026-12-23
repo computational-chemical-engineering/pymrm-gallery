@@ -1,0 +1,45 @@
+# Krishna & Ellenberger (1996), AIChE J 42(9) 2627-2634, Figure 11.
+# Gas read by eye from the marker shape, 0.05 <= U - U_df < 0.09 m/s only, by two
+# readers who did not see each other's labels. Reading A labels the positions of
+# krishna-ellenberger-1996-fig11.csv and adds the triangle drawn inside a square;
+# it does not separate air from argon. Reading B has its own positions.
+# certainty: `likely` where part of the outline is hidden by other markers.
+reading,gas,U_minus_Udf,eps_b,certainty
+A,helium,0.0514,0.0539,clear
+A,helium,0.0570,0.0590,clear
+A,helium,0.0673,0.0614,clear
+A,helium,0.0754,0.0645,clear
+A,helium,0.0886,0.0813,clear
+A,air or argon,0.0508,0.0763,clear
+A,air or argon,0.0532,0.0688,clear
+A,air or argon,0.0537,0.0640,clear
+A,air or argon,0.0588,0.0598,clear
+A,air or argon,0.0626,0.0858,clear
+A,air or argon,0.0689,0.0784,clear
+A,air or argon,0.0689,0.0839,clear
+A,air or argon,0.0729,0.0935,clear
+A,air or argon,0.0774,0.0777,clear
+A,air or argon,0.0824,0.0982,clear
+A,air or argon,0.0867,0.1075,clear
+A,air or argon,0.0883,0.0973,clear
+B,helium,0.0514,0.0541,clear
+B,helium,0.0570,0.0600,clear
+B,helium,0.0673,0.0609,clear
+B,helium,0.0754,0.0642,clear
+B,helium,0.0886,0.0809,clear
+B,air,0.0514,0.0534,clear
+B,air,0.0586,0.0595,clear
+B,air,0.0536,0.0687,clear
+B,air,0.0679,0.0780,clear
+B,air,0.0665,0.0846,clear
+B,air,0.0731,0.0910,likely
+B,air,0.0798,0.0935,likely
+B,air,0.0798,0.0889,likely
+B,air,0.0870,0.0969,clear
+B,argon,0.0508,0.0759,clear
+B,argon,0.0536,0.0634,clear
+B,argon,0.0626,0.0854,clear
+B,argon,0.0774,0.0780,clear
+B,argon,0.0754,0.0873,likely
+B,argon,0.0817,0.0935,likely
+B,argon,0.0870,0.1018,likely

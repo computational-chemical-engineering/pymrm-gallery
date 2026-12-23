@@ -16,7 +16,7 @@ provenance_tier:
   tier: 6
   note: >
     THESE ARE NOT MEASUREMENTS. They are the authors' own computed values -
-    partly closed-form extrapolations, partly fourth-order Runge-Kutta
+    partly closed-form extrapolations, partly Runge-Kutta
     integrations of their Eqs. 3-4. The page is therefore validated against a
     published reference solution, in the same sense as B1.1 and F3.1, and must
     not be described as validated against experiment. The paper contains no
@@ -43,10 +43,14 @@ acquisition:
 
 completeness:
   note: >
-    Every numerical value printed in Section 6 is here, including the
+    30 of the numbers printed in Section 6 are here, including the
     intermediate steps of Example 1(b), so that a reimplementation can be
-    checked at each stage rather than only at the answer. Nothing was omitted
-    for being inconvenient.
+    checked at each stage rather than only at the answer. Section 6 prints a few
+    more that are not in the file: the temperature differences of Example 1
+    (31.6 and 29.6 K), the critical temperature quoted in Example 2 (printed as
+    T_M = 654.6 K, which is the value of the second criterion; T_M is 656.6 K in
+    Examples 1(a) and 4), the wall temperature and inlet pressure of the critical
+    case in Example 3 (641 K, 0.01095 atm), and a coefficient in Example 4 (15.49).
 
 columns:
   - {name: example,    unit: "-",    description: "1a, 1b, 2, 3 or 4"}

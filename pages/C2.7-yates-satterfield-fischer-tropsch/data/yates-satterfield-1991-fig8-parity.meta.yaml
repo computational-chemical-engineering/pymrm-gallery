@@ -12,7 +12,7 @@ source:
 
 conditions:
   temperature_C: [220, 240]
-  note: "inverted triangles 240 C, squares 220 C; the open 230 C circles are not extracted"
+  note: "inverted triangles 240 C, squares 220 C; the open 230 C circles are in yates-satterfield-1991-fig8-reads.csv"
 
 provenance_tier:
   tier: 4
@@ -42,7 +42,7 @@ acquisition:
     the opening, calibration 0.0026); pair and clump rows carry no individual reading.
 
 missing:
-  - "The 230 C open circles (no Table V parameters exist for 230 C)."
+  - "The 230 C open circles: in yates-satterfield-1991-fig8-reads.csv."
   - "Individual markers inside the four pairs and the clump below 0.3 mmol/(min g)."
 
 columns:

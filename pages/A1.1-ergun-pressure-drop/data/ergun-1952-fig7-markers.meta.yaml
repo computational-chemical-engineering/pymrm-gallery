@@ -75,8 +75,8 @@ acquisition:
     them. Where markers overlap so heavily that their outlines merge into a solid
     blob - most of the low-Re half of the "Present investigation" panel - the
     interior disappears and the marker is not detected. Ergun states his
-    constants were fitted to 640 experiments across more sources than these three
-    panels, so the file was never going to be complete. Missing points cost
+    constants were fitted to 640 experiments, his own and those he presented earlier;
+    of these three panels only the first belongs to them by our reading, so the file was never going to be complete. Missing points cost
     precision, not accuracy: they are lost from the middle of dense clusters,
     symmetrically about the trend.
 
@@ -122,8 +122,8 @@ limitations:
     were missed. The mechanism is the detection rule itself: a marker is found
     by the enclosed white region inside its ring, so where two or more markers
     overlap into a solid blob there is no interior left to find. Ergun's own
-    total is 640 experiments across more figures than these three panels, so
-    the file was never a census.
+    total is 640 experiments, his own and those he presented earlier (by our reading
+    only the first panel is among them), so the file was never a census.
 
     What the missed markers DO affect: the precision of anything fitted to this
     file, and any count. The refit constants and the per-panel constants carry

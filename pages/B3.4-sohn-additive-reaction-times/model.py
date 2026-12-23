@@ -7,7 +7,7 @@ kinetics and Erofeev solid kinetics [24]-[36] (Sh* = inf, constant D_e).
 Contents
 --------
 Pellet (route P1)
-    The exposure BVP of the page's derivation D1, ``lap(z) = 2 F s^2 W(z)``,
+    The exposure BVP D1 (Problem 4.2 of Froment, De Wilde and Bischoff 2011), ``lap(z) = 2 F s^2 W(z)``,
     ``z'(0) = 0``, ``z(1) = t``, on a stretched grid by ``construct_grad`` and
     ``construct_div`` and solved by ``newton``. X is read twice: the volume sum
     of W and the face flux ``F z'(1) / (2 F s^2)``.
@@ -49,18 +49,20 @@ from pymrm import (BlockLayout, compute_boundary_values, construct_coefficient_m
 from pymrm.checks import find_roots
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # closed_form.py sits next to this file
-from closed_form import W, X_law, dW, df_kin, dg_F, dp_F, g_F, p_F, t_law
+from closed_form import W, X_law, dW, df_kin, dg_F, dp_F, g_F, p_F, t_law, unknown_kinetics
 
 __all__ = ["stretched_faces", "Pellet", "gap_extreme_P1", "crossing_P1", "March", "law_history",
            "ramp_P2", "shell_dtdX", "departure_P1", "departure_core"]
 
 
 def d2W(z, kin):
-    """Second derivative of W for the Erofeev kinetics ("n1", "n3")."""
+    """Second derivative of W for the Erofeev kinetics ("n1", "n3"); any other name raises ValueError."""
     z = np.asarray(z, float)
     if kin == "n1":
         return -np.exp(-z)
-    return (6.0 * z - 9.0 * z**4) * np.exp(-z**3)
+    if kin == "n3":
+        return (6.0 * z - 9.0 * z**4) * np.exp(-z**3)
+    raise unknown_kinetics(kin)
 
 
 def stretched_faces(n, beta=4.0):
@@ -365,10 +367,12 @@ def law_history(kin, s, Z=lambda t: 1.0, Y=lambda t: 1.0, t_end=1.0, x_stop=None
     return sol
 
 
-def ramp_P2(case_Z, s, n, dt, kin="n1", x_stop=0.9995, t_sigma3=None, theta=0.5, law_shape=None, **defects):
-    """R5 metrics of one march: the signed largest gap over (0, t_0.999], its time, t_0.999.
+def ramp_P2(case_Z, s, n, dt, kin="n1", x_stop=0.9995, t_sigma3=None, theta=0.5, law_shape=None, strict_roots=True,
+             **defects):
+    """R5 metrics of one march: the signed largest gap over (0, t_0.999], its time, t_0.999,
+    and the law's relative time error at X = 0.9 and 0.3 (``relt90``, ``relt30``).
 
-    Step values are joined by a cubic spline; t_0.999 is its root (find_roots) and the
+    Step values are joined by a cubic spline; t_0.999 and t_0.9 are its roots (find_roots) and the
     extreme a bounded maximisation refined from the step values in the window.
     """
     m = March(n, s, kin, Z=case_Z, theta=theta, **defects)
@@ -389,6 +393,15 @@ def ramp_P2(case_Z, s, n, dt, kin="n1", x_stop=0.9995, t_sigma3=None, theta=0.5,
     r = minimize_scalar(lambda x: -sg * float(gap(x)), bounds=(lo, hi), method="bounded",
                         options={"xatol": 1e-13})
     out = dict(gap=float(gap(r.x)), t_gap=float(r.x), t999=float(t999), hist=(t, X, law.sol(t)[0]))
+    for level, key in ((0.9, "relt90"), (0.3, "relt30")):
+        tl = [find_roots(lambda x: f(x) - level, t[1], t[-1], n_scan=64, xtol=1e-14)["roots"]
+              for f in (Xs, lambda x: law.sol(x)[0])]
+        if [len(r_) for r_ in tl] != [1, 1]:
+            if strict_roots:
+                raise RuntimeError(f"no single root of X = {level:g}")
+            out[key] = float("nan")       # a break row whose march never reaches the level records nothing
+            continue
+        out[key] = float(tl[1][0] / tl[0][0] - 1.0)
     if t_sigma3 is not None:
         out["X_sigma3"] = float(Xs(t_sigma3))
     return out

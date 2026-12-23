@@ -1,0 +1,43 @@
+dataset_id: maretto-krishna-1999-fig6-reads
+title: Syngas conversion against inlet superficial gas velocity at four slurry concentrations (Figure 6, the authors' simulation)
+status: complete
+
+source:
+  authors: ["Maretto, C.", "Krishna, R."]
+  year: 1999
+  container: "Catalysis Today 52(2-3) 279-289"
+  doi: 10.1016/S0920-5861(99)00082-6
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+
+conditions:
+  series: "solids volume fraction eps_s = 0.20, 0.25, 0.30, 0.35; labels printed beside the curves"
+  note: >
+    Results of the authors' reactor model, not measurements. The curves are drawn as
+    straight segments between seven velocities; those are the velocities read. The
+    eps_s = 0.20 curve starts at 0.16 m/s.
+
+acquisition:
+  method: digitised
+  figure: "Figure 6, journal page 286"
+  tool: "poppler pdftoppm at 600 dpi + numpy"
+  procedure: >
+    Axes calibrated by a straight line through the 7 printed ticks in U and the 9 in
+    conversion (largest misfit 0.6 px and 0.0007). Each curve is followed column by
+    column at the centre of its stroke, and the value at a velocity is the mean of two
+    straight fits, one to each side.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "+/- 0.003 in conversion"
+
+columns:
+  - {name: eps_s, unit: "-", description: "solids volume fraction of the slurry, printed beside the curve"}
+  - {name: U_m_s, unit: m/s, description: "inlet superficial gas velocity"}
+  - {name: conversion, unit: "-", description: "syngas conversion read from the curve"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by a
+  research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). The figure image is NOT
+  reproduced.

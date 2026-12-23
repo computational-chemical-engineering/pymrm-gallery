@@ -41,8 +41,8 @@ provenance_of_the_measurements: >
   evaluation of Equation (15) from the Table 4 parameters. Comparing this page's
   Eq. (15) against them is REPRODUCTION of the authors' computed output, never
   validation against experiment. The measured points scattered around those curves are
-  the paper's only measurement of its own; they are not recorded here and the page
-  continues to scope them out.
+  the paper's only measurement of its own; they are not recorded here. Those of Figure 13
+  are in yagi-kunii-1957-figure13-markers.csv; those of Figures 14 to 17 are not read.
 
 validation:
   internal_consistency: >
@@ -65,7 +65,7 @@ known_issues:
      from Table 4's ks/kg column instead and argues that is what the authors used."
 
 not_transcribed:
-  - "Every measured point in Figures 13 to 17. They are the authors' own experimental
+  - "The measured points of Figures 14 to 17. They are the authors' own experimental
      data, they exist only as plotted markers, and extracting them is a digitisation
      needing a maintainer review that is not available."
 

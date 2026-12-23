@@ -2,7 +2,7 @@
   "page": "B1.3",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -244,6 +244,16 @@
       "kind": "exact",
       "value": true
     },
+    "fig3_printed_lowest_eta_at_m1": {
+      "kind": "value",
+      "value": 0.695561870040865,
+      "rtol": 0.01
+    },
+    "fig3_printed_lowest_eta_at_m1_half_gridline": {
+      "kind": "value",
+      "value": 0.6622760478387141,
+      "rtol": 0.01
+    },
     "volchange_dev_from_n1_curve": {
       "kind": "value",
       "value": 0.03180422188890142,
@@ -406,6 +416,11 @@
       "value": 0.09889293697336266,
       "rtol": 0.001
     },
+    "slab_curve_estimate_cyl_n2_max_rel": {
+      "kind": "value",
+      "value": 0.17785661710885728,
+      "rtol": 0.001
+    },
     "aris_bischoff_combined_cyl_n2_max_abs": {
       "kind": "value",
       "value": 0.030426150020783638,
@@ -432,6 +447,52 @@
       "max": 0.0001,
       "basis": "chosen",
       "note": "|eta(200 x 200) - eta(100 x 100)| at the three maxima; the deviations it judges are 0.03 and above"
+    },
+    "audit_polynomial_smaller_worst_error_cases": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.09410846387332028,
+      "min_margin": 0.05,
+      "note": "worst error of Pan & Zhu over that of the cylinder's first-order curve"
+    },
+    "audit_first_order_curve_orders_worst_abs": {
+      "kind": "value",
+      "value": 0.04359273908792283,
+      "rtol": 0.005
+    },
+    "audit_first_order_curve_lhhw_worst_abs": {
+      "kind": "value",
+      "value": 0.14591251078954948,
+      "rtol": 0.005
+    },
+    "audit_polynomial_lhhw_worst_abs": {
+      "kind": "value",
+      "value": 0.06933448353316896,
+      "rtol": 0.005
+    },
+    "audit_n2_ranking_changes_at_phi": {
+      "kind": "value",
+      "value": 1.466561294220077,
+      "rtol": 0.01
+    },
+    "audit_n2_row_vs_root_found": {
+      "kind": "bound",
+      "value": 8.865151965314899e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "50 x 50 cells and a 24-node spline against the 100 x 100 solves; the table prints three decimals"
+    },
+    "page_rate_forms_m_monotone": {
+      "kind": "exact",
+      "value": true
+    },
+    "inhibited_steady_states_at_m035": {
+      "kind": "exact",
+      "value": 3
+    },
+    "inhibited_curve_returns_state_number": {
+      "kind": "exact",
+      "value": 2
     },
     "b11_slab_reconciliation_worst_rel": {
       "kind": "value",
@@ -470,6 +531,9 @@
     "band_asprinted_nhalf_would_give": [
       "41%"
     ],
+    "band_nhalf_to_3_frac_of_upper": [
+      "12.7%"
+    ],
     "band_nhalf_to_3_max_relspread": [
       "14.6%"
     ],
@@ -478,6 +542,24 @@
     ],
     "band_incl_n0_frac_of_upper": [
       "28.9%"
+    ],
+    "audit_first_order_curve_orders_worst_abs": [
+      "0.044"
+    ],
+    "audit_first_order_curve_lhhw_worst_abs": [
+      "0.146"
+    ],
+    "audit_polynomial_lhhw_worst_abs": [
+      "0.069"
+    ],
+    "pan_zhu_n2_out_of_sample_max_abs": [
+      "0.090"
+    ],
+    "slab_curve_estimate_cyl_n2_max_abs": [
+      "0.099"
+    ],
+    "aris_bischoff_combined_cyl_n2_max_abs": [
+      "0.030"
     ]
   },
   "breaks": {
@@ -704,6 +786,42 @@
     ],
     "aris_bischoff_combined_cyl_n2_max_rel": [
       "cylinder's first-order curve read at the standard modulus, sampled on 14 moduli"
+    ],
+    "slab_curve_estimate_cyl_n2_max_rel": [
+      "cylinder's first-order curve read at the standard modulus, sampled on 14 moduli"
+    ],
+    "audit_first_order_curve_orders_worst_abs": [
+      "rate-law table read at the standard modulus (standard_modulus=True)"
+    ],
+    "audit_first_order_curve_lhhw_worst_abs": [
+      "rate-law table read at the standard modulus (standard_modulus=True)"
+    ],
+    "audit_n2_ranking_changes_at_phi": [
+      "rate-law table read at the standard modulus (standard_modulus=True)"
+    ],
+    "audit_polynomial_smaller_worst_error_cases": [
+      "rate-law table with Pan & Zhu's first-order Q1 = Q2 = 1 (first_order_q=True)"
+    ],
+    "audit_polynomial_lhhw_worst_abs": [
+      "rate-law table with Pan & Zhu's first-order Q1 = Q2 = 1 (first_order_q=True)"
+    ],
+    "audit_n2_row_vs_root_found": [
+      "rate-law table on 10 x 20 cells"
+    ],
+    "inhibited_steady_states_at_m035": [
+      "weak inhibition, K = 1 for 20"
+    ],
+    "inhibited_curve_returns_state_number": [
+      "weak inhibition, K = 1 for 20"
+    ],
+    "page_rate_forms_m_monotone": [
+      "the inhibited rate, K = 20, added to the page's rate forms"
+    ],
+    "fig3_printed_lowest_eta_at_m1": [
+      "Figure 3 scaled by its printed 0.5 gridline instead of the 0.1 line"
+    ],
+    "fig3_printed_lowest_eta_at_m1_half_gridline": [
+      "Figure 3 scaled by its 0.1 line instead of the printed 0.5 gridline"
     ],
     "b11_slab_reconciliation_worst_rel": [
       "B1.1's phi read on the full thickness (m = 2 phi)"
