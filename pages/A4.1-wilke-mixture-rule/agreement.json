@@ -2,10 +2,10 @@
   "page": "A4.1",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -58,8 +58,8 @@
     },
     "table1_m1_cells_within_print": {
       "kind": "exact",
-      "value": 3,
-      "margin": 0.33312312606577166,
+      "value": 5,
+      "margin": 0.26513392438032213,
       "min_margin": 0.0001
     },
     "table1_m2_cells_within_print": {
@@ -175,6 +175,13 @@
       "value": 0.22238009963004368,
       "rtol": 1e-06
     },
+    "arithmetic_null_worse_fluxes": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.5633332103855908,
+      "min_margin": 0.01,
+      "note": "fluxes on which the arithmetic mean errs more than Wilke's rule"
+    },
     "examples_dominant_phi_near_1": {
       "kind": "exact",
       "value": 5,
@@ -248,12 +255,12 @@
     "eq23_pairs_inside_1pct": {
       "kind": "exact",
       "value": 8,
-      "margin": 0.5874599777799574,
+      "margin": 0.5520106528869686,
       "min_margin": 0.01
     },
     "eq23_pairs_inside_round_bound": {
       "kind": "exact",
-      "value": 4,
+      "value": 5,
       "margin": 0.1532603413930268,
       "min_margin": 0.01
     },
@@ -265,7 +272,7 @@
     },
     "eq23_max_resid_consistent_rows": {
       "kind": "value",
-      "value": 0.004125400222200426,
+      "value": 0.004479893471130314,
       "rtol": 1e-06
     },
     "eq23_exI_set3_resid": {
@@ -288,6 +295,16 @@
       "value": 0.0038287242932134604,
       "rtol": 1e-06
     },
+    "eq23_exIII_resid_alt_reading": {
+      "kind": "value",
+      "value": 0.07260133371632538,
+      "rtol": 1e-06
+    },
+    "eq23_exIII_best_one_digit_resid": {
+      "kind": "value",
+      "value": 0.005358897459654788,
+      "rtol": 1e-06
+    },
     "eq23_exI_set3_NB_required": {
       "kind": "value",
       "value": -3.7231382956740866,
@@ -302,6 +319,37 @@
       "kind": "exact",
       "value": "D_BC",
       "note": "symbolic: readings of eq. (22)'s first bracket for which (21) + (22) give eq. (23)"
+    },
+    "rule_local_composition_max_err": {
+      "kind": "value",
+      "value": 0.791735549116906,
+      "rtol": 0.0001,
+      "note": "Wilke's rule at the local composition, 160-cell film"
+    },
+    "rule_local_composition_median_err": {
+      "kind": "value",
+      "value": 0.19592908638798034,
+      "rtol": 0.0001,
+      "note": "Wilke's rule at the local composition, 160-cell film"
+    },
+    "method2_stefan_maxwell_gap": {
+      "kind": "bound",
+      "value": 2.6645352591003757e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "eq. (26) before the clip against the Stefan-Maxwell effective diffusivity, 16 cells"
+    },
+    "minority_fluxes_out_of_reach": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.09763718472710559,
+      "min_margin": 0.01,
+      "note": "minority fluxes whose exact value needs a D_i outside the range of D'_i in the film"
+    },
+    "flux_ratio_substitution_max_err": {
+      "kind": "value",
+      "value": 0.1214813566930455,
+      "rtol": 1e-06
     },
     "sample_calc_max_reldev": {
       "kind": "value",
@@ -400,7 +448,23 @@
       "note": "Examples II and III: near-linear exact profiles, grid error at the round-off floor"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "wilke_rule_min_err_minority_flux": [
+      "24.2 %"
+    ],
+    "wilke_rule_max_err_minority_flux": [
+      "86.6 %"
+    ],
+    "wilke_rule_max_err_dominant_phi_near_1": [
+      "2.31 %"
+    ],
+    "rule_local_composition_max_err": [
+      "79.2 %"
+    ],
+    "method2_max_err_vs_exact": [
+      "12.1 %"
+    ]
+  },
   "breaks": {
     "pp_sum_resid": [
       "Example V p1_C 89.56 read as 89.570"
@@ -589,6 +653,12 @@
       "D_AC and D_BC swapped",
       "D_AB x 1.5"
     ],
+    "arithmetic_null_worse_fluxes": [
+      "harmonic rule replaced by the arithmetic mean",
+      "rule frozen at terminal 1 instead of the mean",
+      "D_AB x 1.5",
+      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
+    ],
     "examples_dominant_phi_near_1": [
       "D_AC and D_BC swapped",
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
@@ -692,6 +762,18 @@
       "R = 82.06 read as 83.0",
       "film thickness 0.1 cm read as 0.11 cm"
     ],
+    "eq23_exIII_resid_alt_reading": [
+      "D_AC and D_BC swapped",
+      "R = 82.06 read as 83.0",
+      "film thickness 0.1 cm read as 0.11 cm",
+      "Example III m3_NB -0.0528 read as -0.05808"
+    ],
+    "eq23_exIII_best_one_digit_resid": [
+      "D_AC and D_BC swapped",
+      "R = 82.06 read as 83.0",
+      "film thickness 0.1 cm read as 0.11 cm",
+      "Example III m3_NB -0.0528 read as -0.05808"
+    ],
     "eq23_exI_set3_NB_required": [
       "D_AC and D_BC swapped",
       "R = 82.06 read as 83.0",
@@ -746,6 +828,24 @@
     "exact_two_routes_reldiff": [
       "matrix-exponential route run with D_AC and D_BC swapped"
     ],
+    "rule_local_composition_max_err": [
+      "other species' flux weighed with its own binary D_AB in the local rule",
+      "D_AB x 1.5 in the tests of the cause"
+    ],
+    "rule_local_composition_median_err": [
+      "other species' flux weighed with its own binary D_AB in the local rule",
+      "D_AB x 1.5 in the tests of the cause"
+    ],
+    "method2_stefan_maxwell_gap": [
+      "factor y_i dropped before the N_j (eq. (6.1.7) of Taylor and Krishna as printed)"
+    ],
+    "minority_fluxes_out_of_reach": [
+      "range of D'_i taken from the arithmetic mean"
+    ],
+    "flux_ratio_substitution_max_err": [
+      "D_AB x 1.5 in the tests of the cause",
+      "flux-ratio substitution stopped after its first pass"
+    ],
     "pymrm_vs_closed_form_reldiff_n320": [
       "film divergence with nu = 1 (cylinder) instead of 0",
       "interior face composition from the left cell (first order)"
@@ -774,8 +874,20 @@
     ]
   },
   "rows_nan": {
+    "eq23_max_resid_consistent_rows": [
+      "D_AC and D_BC swapped",
+      "film thickness 0.1 cm read as 0.11 cm"
+    ],
     "table1_method2_repro_max_reldev": [
       "Method 2 negative-p_f clip disabled"
+    ],
+    "method2_max_err_vs_exact": [
+      "Method 2 negative-p_f clip disabled",
+      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
+    ],
+    "method2_median_err_vs_exact": [
+      "Method 2 negative-p_f clip disabled",
+      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
     ],
     "table1_method3_repro_max_reldev": [
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
@@ -804,14 +916,6 @@
     "wilke_rule_err_VII_B": [
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
     ],
-    "method2_max_err_vs_exact": [
-      "Method 2 negative-p_f clip disabled",
-      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
-    ],
-    "method2_median_err_vs_exact": [
-      "Method 2 negative-p_f clip disabled",
-      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
-    ],
     "arithmetic_null_max_err_vs_exact": [
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
     ],
@@ -829,10 +933,6 @@
     ],
     "path_average_DppB_exampleIV_half_units": [
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
-    ],
-    "eq23_max_resid_consistent_rows": [
-      "D_AC and D_BC swapped",
-      "film thickness 0.1 cm read as 0.11 cm"
     ],
     "pymrm_err_near_linear_examples": [
       "Examples II and III kept in the order study"

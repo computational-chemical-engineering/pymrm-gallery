@@ -16,7 +16,8 @@ source:
     "DIFFUSIONAL PROPERTIES OF MULTICOMPONENT GASES / C. R. WILKE / University of
     California, Berkeley, California", the running feet print "Vol. 46, No. 2",
     "CHEMICAL ENGINEERING PROGRESS", "February, 1950" and pages 95-104, and the
-    article ends with a 30-item Literature Cited and a signed Discussion.
+    article ends with a Literature Cited that runs to no. 33 (plus 4a) and a signed
+    Discussion.
   licence: "numerical facts extracted; no page image reproduced anywhere"
 
 acquisition:
@@ -82,7 +83,7 @@ self_consistency:
     Every Method-3 pair must satisfy the paper's own eq. (23),
     N_A/D_AC + N_B/D_BC = (P/RTx) ln(p_C2/p_C1), which is an exact integral of
     the equations Method 3 solves. EIGHT of the ten printed pairs satisfy it
-    inside 1 %, the worst of those being 0.41 %; four of those eight sit inside
+    inside 1 %, the worst of those being 0.45 %; five of those eight sit inside
     their own print-rounding bound, and the rest of the spread is Wilke's own
     hand-solution error on a transcendental pair, not a reading error. TWO miss
     grossly: Example I's third set by -13.2 % against a 0.73 % rounding bound
@@ -92,6 +93,10 @@ self_consistency:
     Wilke's Method-3 column.
 
 known_issues:
+  double_dagger: >
+    Example I's preferred Method-3 set is printed 4.86 and -4.65, each followed by
+    the double dagger of the "Preferred Solution" footnote. The dagger is easily
+    taken for a third decimal; the other two sets have two decimals.
   minus_signs: >
     m1_NB for Examples I and II is printed with NO minus sign while the
     structurally identical Example III prints one. Recomputing Method 1 gives
@@ -114,7 +119,9 @@ known_issues:
     it therefore sets.
   example_III: >
     (0.0668, -0.0528) misses eq. (23) by +9.4 % against a 0.38 % print-rounding
-    bound, and no single-digit repair reconciles it: holding N_A the equation
+    bound. The last digit of N_A is ambiguous on the scan: read as 8, it may be 3
+    (0.0663), and the miss is then +7.3 %. No change of one digit brings the pair
+    inside its rounding bound under either reading. Holding N_A the equation
     wants N_B = -0.0556 and holding N_B it wants N_A = 0.0646, with the page's
     exact solution (0.0655, -0.0539) sitting between the two. Example III is the
     most ill-conditioned row in the table - its p_C moves by 0.056 mm out of 150
