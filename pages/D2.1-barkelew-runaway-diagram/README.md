@@ -1,14 +1,14 @@
 # D2.1: Barkelew's runaway diagram
 
 A cooled tubular reactor runs away when the heat it makes outruns the heat the
-wall can take. For plug flow, one first-order reaction, a feed at the constant
-wall temperature and a rate that rises exponentially with temperature, the
-balances contain only two dimensionless groups, *N* (cooling) and *S* (adiabatic
+wall can take. For plug flow with constant properties, one irreversible first-order
+reaction, a feed at the constant wall temperature and a rate that rises exponentially
+with temperature, the balances contain only two dimensionless groups, *N* (cooling) and *S* (adiabatic
 temperature rise). **Under these conditions one chart holds the runaway boundary
 of every tube, and for the base case computed here, at wall temperatures of 600
-to 700 K, its critical inlet pressure is within
+to 700 K, its critical inlet partial pressure of the reactant is within
 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> % of a criterion that keeps
-the Arrhenius law.** The chart is Barkelew's (1959); this page rebuilds it from a
+the Arrhenius law, the net of two larger differences that partly cancel.** The chart is Barkelew's (1959); this page rebuilds it from a
 paper that reprints it, Van Welsenaere and Froment (1970), which also supplies the
 base case and the criterion.
 
@@ -107,7 +107,7 @@ Opposite signs at all 21 <!-- claim: decomposition_opposite_sign_count --> wall
 temperatures, and the total smaller in magnitude than both components at all
 21 <!-- claim: decomposition_total_smaller_count --> of them. The two errors partly cancel, so for
 this tube the methods agree better than either approximation does alone. Section 5
-states both directions; the page adds the sizes and the partial cancellation.
+states both directions; Froment (1967, Fig. 2) shows the rate-law part as hot spot against inlet temperature for a similar tube; the page adds both sizes in the critical inlet partial pressure and the partial cancellation.
 
 **pymrm against an independent route.** The finite-volume reactor and an
 adaptive phase-plane quadrature that never forms a grid, and that transcribes
@@ -151,8 +151,9 @@ and 1.275 is a good summary of the four curves of Fig. 9 and a less good one at
 larger S. Froment (1967, Fig. 1) reprints the diagram with S = 2 and 64 as well; the
 page covers S = 3 to 200. The page also separates the two approximations §5's
 comparison mixes, the tangency criterion and the exponential rate law. Section 5
-states the direction of each; the page adds their sizes and shows that they partly
-cancel for the base case.
+states the direction of each, and Froment (1967, Fig. 2) shows the rate-law part as hot
+spot against inlet temperature for a similar tube; the page adds both sizes in the
+critical inlet partial pressure and shows that they partly cancel for the base case.
 
 ## What the checks cannot see: measured, not asserted
 

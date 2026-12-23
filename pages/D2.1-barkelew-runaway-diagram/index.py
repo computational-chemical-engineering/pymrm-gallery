@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Barkelew's runaway diagram"
-# description: "Barkelew's 1959 chart puts the runaway boundary of a cooled tubular reactor on two dimensionless groups. The page rebuilds it from a paper that reprints it, computes the critical point on each curve, and compares the critical inlet pressure with a criterion that keeps the Arrhenius law."
+# description: "Barkelew's 1959 chart puts the runaway boundary of a cooled tubular reactor on two dimensionless groups. The page rebuilds it from a paper that reprints it, computes the critical point on each curve, and compares the critical inlet partial pressure of the reactant with a criterion that keeps the Arrhenius law."
 # categories: [sec:D, struct:S2, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-01
 # ---
@@ -27,13 +27,14 @@
 # **Catalog ID:** `D2.1` · **Structures:** `S2` (plug flow with reaction) · **Tier:** T0
 #
 # A cooled tubular reactor runs away when the heat it makes outruns the heat the
-# wall can take. For plug flow, one first-order reaction, a feed at the constant
-# wall temperature and a rate that rises exponentially with temperature, the
-# balances contain only two dimensionless groups, $N$ (cooling) and $S$ (adiabatic
-# temperature rise). **Under these conditions one chart holds the runaway boundary
-# of every tube, and for the base case computed here, at wall temperatures of 600
-# to 700 K, its critical inlet pressure is within 4.1 % of a criterion that keeps
-# the Arrhenius law.** The chart is Barkelew's (1959); this page rebuilds it from a
+# wall can take. For plug flow with constant properties, one irreversible first-order
+# reaction, a feed at the constant wall temperature and a rate that rises
+# exponentially with temperature, the balances contain only two dimensionless groups,
+# $N$ (cooling) and $S$ (adiabatic temperature rise). **Under these conditions one
+# chart holds the runaway boundary of every tube, and for the base case computed
+# here, at wall temperatures of 600 to 700 K, its critical inlet partial pressure of
+# the reactant is within 4.1 % of a criterion that keeps the Arrhenius law, the net
+# of two larger differences that partly cancel.** The chart is Barkelew's (1959); this page rebuilds it from a
 # paper that reprints it, Van Welsenaere and Froment (1970), which also supplies the
 # base case and the criterion.
 
@@ -916,8 +917,9 @@ plt.show()
 # component at all of them. So for this tube the *"agree extremely well"* of the
 # paper is better than either approximation taken alone. Section 5 states both
 # directions: the modified rate equation runs away earlier, and the paper's first
-# criterion is *"slightly more conservative than Barkelew's"*. The page adds their
-# sizes and shows that they partly cancel here.
+# criterion is *"slightly more conservative than Barkelew's"*. Froment (1967, Fig. 2) shows the
+# rate-law part as hot spot against inlet temperature for a similar tube. The page adds
+# both sizes in the critical inlet partial pressure and shows that they partly cancel here.
 #
 # ### How much earlier the simplified rate law runs away
 #
@@ -1865,8 +1867,10 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # in Fig. 8, and mixes rate laws: Barkelew's values use his exponential, theirs
 # use the true Arrhenius factor. Computing the intermediate case (their criterion,
 # his rate law) factorises the difference exactly into a rate-law part and a
-# criterion part. Section 5 states the direction of each; the page adds their sizes
-# and shows that they partly cancel for this tube.
+# criterion part. Section 5 states the direction of each, and Froment (1967, Fig. 2)
+# shows the rate-law part as hot spot against inlet temperature for a similar tube; the
+# page adds both sizes in the critical inlet partial pressure and shows that they partly
+# cancel for this tube.
 #
 # **The range is wider than that of Fig. 9.** Their reprint shows four curves,
 # $S = 4$ to 32. Froment (1967, Fig. 1) reprints Barkelew's diagram with $S = 2$ and
@@ -1892,9 +1896,10 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # wall temperature. For such a tube compute $N = C/(A k_w)$ and
 # $S = a(\Delta T)_{ad}/T_w^2$ (`n_group`, `s_group` in `model.py`) and read the
 # critical $S$ off the tangency locus. Nothing in `BarkelewTube` or `tau_max_phase`
-# is specific to this chemistry. A feed hotter than the wall needs more cooling than
-# the chart gives; Morbidelli and Varma (1982, Fig. 3) give critical curves for other
-# feed temperatures.
+# is specific to this chemistry. At the same $N$ and $S$ a feed hotter than the
+# wall gives a higher hot spot than the chart, the unsafe side, and a colder feed a
+# lower one; Morbidelli and Varma (1982, Fig. 3) give critical curves for other feed
+# temperatures.
 #
 # Three ways to extend it:
 #
@@ -1905,14 +1910,19 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #   ($N/S$) than the first-order chart gives, still 8.5 % more at $S = 32$, and a
 #   second-order reaction needs 39 % less at $S = 4$. For order one half the
 #   first-order chart is therefore on the unsafe side, so compute the tangency locus
-#   for the order in hand, with the inlet rate in both groups: for order $n$,
-#   $N = C/[A k_w (p^0)^{n-1}]$, which then depends on the inlet pressure. Morbidelli
+#   for the order in hand, with the inlet rate in $N$: for order $n$,
+#   $N = C/[A k_w (p^0)^{n-1}]$, which then depends on the inlet partial pressure,
+#   while $S$ keeps its definition. Morbidelli
 #   and Varma (1982, Fig. 2) give critical curves for orders 0 to 3. To cross-check
 #   with pymrm, change `BarkelewTube.reaction` to $\max(y,0)^n \mathrm{e}^{\tau}$. For
 #   $n < 1$ the reactant runs out at a finite length and Newton can fail on a domain
-#   that reaches beyond it: solve `BarkelewTube` directly with `zeta_end` at 1.1 to 1.5
-#   times the hot-spot position instead of calling `tau_max_pymrm`, whose locating
-#   solve starts on a domain of 1.
+#   that reaches beyond it: solve `BarkelewTube` directly on a domain
+#   that ends between the hot spot and that point, instead of calling `tau_max_pymrm`,
+#   whose locating solve starts on a domain of 1. For order one half, start with a short
+#   domain (0.02), lengthen it by 20 % at a time until the largest $\tau$ is no longer
+#   in the last cells, and solve again on 1.1 to 1.3 times that position. For lower
+#   orders at small $S$ the reactant can run out at the hot spot itself; use the
+#   quadrature there.
 # - **Keep the true Arrhenius factor.** Replace $\mathrm{e}^{\tau}$ by
 #   $\exp[\tau/(1+\tau/\gamma)]$ with $\gamma = a/T_w$ in both routes and the
 #   family gains a third parameter. The two groups are then enough only in the limit

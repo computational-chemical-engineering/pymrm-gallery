@@ -23,7 +23,7 @@ datasets:
 validation:
   - the tangency hot spot against the 1.275 their Section 5 states for all S, at a step size Richardson-extrapolated to zero and confirmed by a second pair
   - the ordering claim of Section 5, that tau_m/S = 1/S lies right of the tangency, over 13 values of S
-  - Barkelew's critical inlet pressure against the criterion-1 back-integration with the true rate law, 600-700 K, decomposed exactly into a rate-law part and a criterion part
+  - Barkelew's critical inlet partial pressure against the criterion-1 back-integration with the true rate law, 600-700 K, decomposed exactly into a rate-law part and a criterion part
   - the critical N/S read at tau_m = 1.275 for every S against the tangency, at 25 values of S from 3 to 200
   - the pymrm reduced tube against an adaptive phase-plane quadrature that transcribes the reduced model separately, with the observed order of convergence
   - the pymrm dimensional tube against the marched profiles of their Fig. 3, refined to 16000 cells with a Richardson estimate
@@ -45,8 +45,9 @@ adds: >
   needed because the truncation bias grows with S in the same direction as the
   drift: a fixed step of 0.04 would inflate it by 5 %. The page also separates
   the two approximations Section 5's comparison mixes, the tangency criterion and
-  the exponential rate law. Section 5 states the direction of each; the page adds
-  their sizes and shows that they partly cancel for the base case.
+  the exponential rate law. Section 5 states the direction of each, and Froment
+  (1967, Fig. 2) shows the rate-law part for a similar tube; the page adds both sizes in
+  the critical inlet partial pressure and shows that they partly cancel for the base case.
 
 agreement: >
   The tangency hot spot deviates from their stated 1.275 by 1.575 % on average

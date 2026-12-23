@@ -5065,8 +5065,8 @@ models:
       Barkelew's 1959 chart puts the runaway boundary of a cooled tubular
       reactor on two dimensionless groups. The page rebuilds it from a paper
       that reprints it, computes the critical point on each curve, and compares
-      the critical inlet pressure with a criterion that keeps the Arrhenius
-      law.
+      the critical inlet partial pressure of the reactant with a criterion that
+      keeps the Arrhenius law.
     section: D
     status: published
     tier: T0
