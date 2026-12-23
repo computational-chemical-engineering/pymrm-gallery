@@ -40,7 +40,7 @@ origin_not_consulted:
     note: "Not on disk; the paper cites it for the reaction scheme and the kinetics, which are taken here from Tables 1, 4 and 5 of part 2."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 195
+runtime_seconds: 206
 datasets:
   - deshmukh2005-fig5-measured.csv
   - deshmukh2005-fig8-model.csv
@@ -55,13 +55,14 @@ validation:
   - "the coupled solve against the same tanks solved one after the other, without pymrm"
   - "first-order convergence to the plug-flow limit computed with solve_ivp, on a stretched grid"
   - "physical bounds and carbon and oxygen balances in the standard coupled-bed solves"
-  - "the main result under sixteen readings of the unprinted steps, with the total feed velocity in the diameter formula, with other gas properties, and without bubbles"
+  - "the main result under sixteen readings of the unprinted steps, with the overall velocity in the diameter formula alone and in the diameter and rise formulas, with other gas properties, and without bubbles"
   - "each claim has a break row that moves it"
 
 adds: >
   The paper solves this model already. pymrm supplies the solver and the checks: the tanks as a first-order upwind operator,
   both phases and many operating conditions in one Newton system. The sweep over the oxygen fraction of the membrane gas, the
-  removal of single causes, the runs with the total feed velocity in the diameter formula, the one-phase comparison and the plug-flow limit are additions of the page.
+  removal of single causes, the runs with the local and the overall velocity in the closures, the one-phase comparison
+  for different membrane gases (the paper draws plug-flow curves without bubbles at 0 and 40 % permeation in Fig. 10) and the plug-flow limit of the two-phase model are additions of the page.
 
 agreement: >
   The two-phase figure scores use the inputs specified for each reading. The computed conversions differ from the paper's drawn curves by a few points, and no reading comes within the
@@ -69,7 +70,8 @@ agreement: >
   printed on the page and checked by CI.
 
 caveats: >
-  A statement about the printed model, not about the reactor: no experiment in the paper separates staging the gas from
+  A statement about the model, not about the reactor: no experiment in the paper separates staging the gas from
   staging the oxygen. The main result holds the overall feed fixed; with the distributor oxygen fraction held instead of the overall oxygen fraction, the order of nitrogen
-  and air reverses. The oxygen fraction of the membrane gas, the gas properties and the representative particle diameter used in the model are unreported. The
-  velocity is inferred from Fig. 10. Comparisons with figures rest on digitised points.
+  and air reverses at the paper's feed. The baseline uses the local gas velocity in the closures, which is the page's choice; the paper defines it as
+  the velocity to the reactor, and the main result is also given with that one. The oxygen fraction of the membrane gas, the gas properties and the representative particle diameter used in the model are unreported. The
+  velocity is inferred from Fig. 10 and is about twice the flow that Fig. 1 prints at the after burner. Comparisons with figures rest on digitised points.
