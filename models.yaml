@@ -8405,8 +8405,8 @@ models:
       status: partial
       note: "Figs. 11.6-11.8 digitised by the planner; they are simulated curves, not measurements"
     note: >
-      The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed; the similarity
-      and the floor need none of them.
+      The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed. The floor needs
+      none of them; the scaling with b(Td)/b(Ta) holds for the printed linear rate and fails under film control.
     related: [J1.11, J1.9, J1.5, J1.1, I1.7]
 
   - id: J1.13
