@@ -26,13 +26,22 @@
 #
 # **Catalog ID:** `J3.48` · **Structures:** `S4` · **Tier:** T3
 #
-# **With the paper's Table I graphite at 298 K, zero stress and one constant lithium-vacancy coefficient $D_0$ (Eq. 29), the Fick
-# diffusivity varies by a factor of 71 between 0.05 and 0.25 V: this is the printed isotherm rewritten, not a measurement. A simulated 10 mV
-# potential step on a sphere with its surface at equilibrium, read at half uptake, reports a mean of that varying factor over the step,
-# weighted towards the surface composition, so a step and its reverse disagree by up to a factor of 2.9. Dividing a single step by the mean
-# weighted in proportion to the distance from the starting composition returns $D_0$ within 5 % at every step of four staircases; a
-# long-time slope is not corrected this way. The spread and the asymmetry do not show that $D_0$ is constant, because a slow surface
-# reaction without any diffusion resistance gives both; what supports it is a corrected value that stays the same over all steps.**
+# **Suppose lithium and vacancies in graphite exchange places with one constant diffusion coefficient $D_0$, driven by the gradient of the
+# chemical potential. With the open-circuit potential that Verbrugge and co-workers fitted to graphite, the diffusivity in Fick's law then
+# still varies by a factor of 71 between 0.05 and 0.25 V at room temperature. A simulated 10 mV potential step on a sphere, read with the
+# constant-diffusivity formula when half of its charge has passed, therefore gives a value that depends on the potential and, by up to a
+# factor of 2.9, on the direction of the step. Dividing the reading by a weighted mean of the thermodynamic factor over the step returns
+# $D_0$ within 5 % at each such step computed here, but only with the surface at equilibrium and the occupancy known exactly as a function
+# of potential; an error of 1 mV in potential already breaks this. Neither a diffusivity that varies nor one that depends on direction
+# shows a constant $D_0$, because a slow surface reaction gives both; a corrected value that stays the same over all steps agrees with a
+# constant $D_0$ but does not prove it.**
+#
+# The open-circuit potential is Table I of the paper, $D_0$ is the constant lithium-vacancy coefficient of its Eq. 29, the temperature is
+# 298 K and the stress is zero. The factor 71 is the printed curve rewritten, not a measurement. The weight of the mean is proportional to
+# the distance from the starting composition and was chosen on these simulations; on four staircases the corrected single steps lie
+# between 0.96 and 1.03 $D_0$. A reading from the long-time slope is not corrected this way. The surface reaction alone, with a rate
+# coefficient that does not depend on composition, gives a raw spread of 124 or more and a largest direction ratio of 2.38 or more on
+# each of the four staircases.
 #
 # Verbrugge and co-workers write the open-circuit potential as a sum of galleries (multi-species, multi-reaction, MSMR) and derive the
 # chemical-potential gradient that a diffusion equation needs. This page rebuilds the model from the printed table, computes the
@@ -96,7 +105,7 @@ def say(text, **v):
 # ## Background
 #
 # Lithium in an insertion electrode is often described by Fick's law with one diffusivity per electrode, as in `J3.5` and `J3.17`. Measured
-# apparent diffusivities vary with composition; Chen et al. (2020), the source of `J3.17`, print averages of such values in their Table V.
+# apparent diffusivities vary with composition; Chen et al. (2020), the source of `J3.17`, print averages of such values in their Table V (p. 14).
 # Part of such a variation can be thermodynamic: the driving force is the gradient of the chemical potential, and on a potential plateau a
 # large change in composition goes with a small change in chemical potential.
 #
@@ -105,7 +114,7 @@ def say(text, **v):
 # single diffusion equation can be employed" (p. E3252). It also reports that potential-step (PITT) data on graphite "could be well
 # described using a Darken factor with only one fit diffusion constant" in its Ref. 7 (p. E3247), and it warns that the galleries may leave
 # equilibrium at high current (p. E3247). It gives no value or plot of the factor for the total occupancy and says nothing on
-# finite steps. This page adds the numbers. It corrects nothing in that argument.
+# finite steps. This page adds the numbers and uses Eq. 29 as printed.
 #
 # **The question.** Suppose lithium in graphite has one constant coefficient $D_0$. What diffusivity does an experimenter read from
 # potential steps, and what returns the constant? That $D_0$ is constant is the hypothesis; the page does not show that graphite has such
@@ -140,8 +149,9 @@ def say(text, **v):
 # $$\frac{\partial x(u)}{\partial\tau} = -\frac{1}{r^2}\frac{\partial(r^2n)}{\partial r}, \qquad n = x(1-x)\,\frac{\partial u}{\partial r}, \qquad
 #   \left.\frac{\partial u}{\partial r}\right|_{0} = 0, \quad u(1,\tau) = u_{end}, \quad u(r,0) = u_{start}.$$
 #
-# This equation is not new. The documentation of the battery package PyBaMM prints this flux law and the balance with the potential as the
-# unknown, after Baker and Verbrugge (2018, doi 10.1149/2.0771816jes). That paper and the 2012 paper of the same authors (Ref. 7) were not read for this page.
+# This equation is not new. The MSMR example in the documentation of the battery package PyBaMM (read 2026-12-23) prints this flux law,
+# takes the potential as the unknown, and uses gallery parameters from the same paper; it cites Baker and Verbrugge (2018,
+# doi 10.1149/2.0771816jes) for the model. That paper and the 2012 paper of the same authors (Ref. 7) were not read for this page.
 #
 # **Reading a step.** $q$ is the fraction of the step's charge that has passed. A sphere with a constant diffusivity reaches $q$ at the Fourier number
 # $\theta(q)$ (Crank's series), so the experimenter reads $D_{app}/D_0 = \theta(q)/\tau(q)$. The page corrects one step with
@@ -190,8 +200,9 @@ print(f"\nT = {C0.T:g} K; steps {C0.step:g} mV; offsets {C0.offsets} mV; {C0.lo:
 # Fig. 3, and Fig. 10 (iron phosphate). They support the reading of the table; the message above rests on none of them. The check values come from
 # an independent script, not from the page.
 #
-# **Left out:** Fig. 4 shows the same graphite data as Fig. 3 with other filters; Figs. 2, 5 and 6 are model curves without data; Figs. 7, 8 and 11 to 13 (spinel
-# and NMC622) are curves only and were not digitised; the silicon rows of Table I are values of the paper's Ref. 12, with hysteresis.
+# **Left out:** Fig. 4 shows the same graphite data as Fig. 3 with other filters; Figs. 2, 5 and 6 are model curves without data; Fig. 9 shows the iron
+# phosphate curves on a wider scale than Fig. 10; Figs. 7, 8 and 11 to 13 (spinel and NMC622) show measured curves, in Figs. 8 and 13 with
+# the model, and were not digitised; the silicon rows of Table I are values of the paper's Ref. 12, with hysteresis.
 
 # %%
 FILES = {"fig1": "verbrugge-2017-fig1-solid-lines.csv", "fig3": "verbrugge-2017-fig3-inset.csv",
@@ -298,6 +309,7 @@ for s in ST:
     for y, mk in ((s["one_plain"][:n], "v"), (s["one_plain"][n:], "^")):
         ax[1].plot(mm, y, mk, color="0.6", ms=4, mfc="none", label="over the plain mean" if s is s0 and mk == "v" else None)
 ax[1].axhspan(0.95, 1.05, color="C2", alpha=0.15, label="within 5 %")
+ax[1].set_ylim(0.3, 1.5)
 ax[1].set(xlabel="potential against Li, V", ylabel="one step, corrected / $D_0$", title="10 mV steps, four offsets, both directions")
 ax[1].legend(fontsize=8)
 fig.tight_layout()
@@ -311,7 +323,7 @@ for i in range(_n):
     print(f"{s0['A'][i]:5.2f} {s0['B'][i]:7.2f} {s0['down'][i]:11.4f} {s0['back'][i]:10.4f} {s0['ratio'][i]:8.3f} {s0['one'][i]:12.4f} "
           f"{s0['one'][_n + i]:14.4f} {s0['average'][i]:14.4f}")
 say("**The raw reading.** Over a staircase the diffusivity that is read varies <<a:.1f>>- to <<b:.1f>>-fold (four offsets, two directions). A step and the same step back disagree by "
-    "up to a factor of <<c:.2f>> to <<d:.2f>>, depending on the offset. Both follow from one constant $D_0$. The step from <<u1:.2f>> to <<u2:.2f>> V has the largest ratio of all.",
+    "up to a factor of <<c:.2f>> to <<d:.2f>>, depending on the offset. Both follow from one constant $D_0$. The step from <<u1:.4f>> to <<u2:.4f>> V has the largest ratio of all.",
     a=B["raw_span_min"], b=B["raw_span_max"], c=B["ratio_least"], d=B["ratio_most"], u1=B["ratio_most_step"][0], u2=B["ratio_most_step"][1])
 say("**One step returns $D_0$.** Divided by the mean of $\\chi$ weighted with the distance from the starting composition, <<n:d>> of <<N:d>> readings lie within 5 % of $D_0$ "
     "(<<a:.2f>> to <<b:.2f>>). The plain mean does not do this for a single direction: <<p:.2f>> to <<r:.2f>>, with <<o:d>> of <<N:d>> readings outside 0.8 to 1.25. The average of both "
@@ -320,7 +332,7 @@ say("**One step returns $D_0$.** Divided by the mean of $\\chi$ weighted with th
     mg=B["one_inside_margin"], gg=100 * B["grid_gap"] + 0.005,
     n=B["one_inside"], N=B["n_readings"], a=B["one_min"], b=B["one_max"], p=B["one_plain_min"], r=B["one_plain_max"], o=B["one_plain_outside"],
     v=B["average_min"], w=B["average_max"], sa=B["one_spare_min"], sb=B["one_spare_max"])
-say("**Conditions.** The 5 % holds for 10 mV steps, read at half uptake, with the surface at equilibrium.\n\n"
+say("**Conditions.** The 5 % holds for 10 mV steps, read at half uptake, with the surface at equilibrium and $x(U)$ known exactly.\n\n"
     "| case | one step / weighted mean | average / plain mean |\n|---|---|---|\n"
     "| 10 mV, 298 K, four offsets | <<a0:.2f>> to <<a1:.2f>> | <<b0:.2f>> to <<b1:.2f>> |\n"
     "| 10 mV, 288 and 308 K | <<c0:.2f>> to <<c1:.2f>> | <<d0:.2f>> to <<d1:.2f>> |\n"
@@ -351,7 +363,7 @@ say("**Each law passes its own test.** With one of the two other laws in both th
     a=B["component_one_min"], b=B["component_one_max"], c=B["gallery_one_min"], d=B["gallery_one_max"], e=B["component_raw_span"], f=B["gallery_raw_span"], g=B["component_mismatch_max"])
 
 # %% [markdown]
-# ### The same spread without any diffusion resistance
+# ### A spread and an asymmetry without any diffusion resistance
 #
 # Take the opposite case: composition uniform in the sphere, and a slow surface reaction, linear in the overpotential,
 # $\frac13\,dx/d\tau = k\,|u - u_{end}|$. No diffusion coefficient and no Darken factor enter, only the isotherm $x(U)$. The time to half uptake is a quadrature. Read as if diffusion
@@ -374,10 +386,12 @@ ax[0].legend(fontsize=8)
 fig.tight_layout()
 plt.show()
 say("The reaction alone gives a raw spread of <<a:.0f>>- to <<b:.0f>>-fold and a largest direction ratio of <<c:.2f>> to <<d:.2f>> over the four offsets, against <<e:.1f>> to <<f:.1f>> and <<g:.2f>> to <<h:.2f>> for the constant "
-    "$D_0$. **So a spread or an asymmetry of measured diffusivities does not show a Darken factor.** The corrected value does separate the two: it varies <<i:.0f>>- to <<j:.0f>>-fold for the reaction (one step over the weighted mean; "
-    "<<k:.0f>> to <<l:.0f>> for the average over the plain mean), and for the constant $D_0$ it stays between <<m:.2f>> and <<n:.2f>> $D_0$. A real electrode can have both resistances; the page does not compute that case.",
+    "$D_0$. These values are for a rate coefficient $k$ that does not depend on composition. With $k \\propto \\sqrt{x(1-x)}$ the raw spread is <<o:.0f>> to <<p:.0f>> and the corrected value varies <<q:.1f>>- to <<r:.1f>>-fold. "
+    "**So a spread or an asymmetry of measured diffusivities does not show a Darken factor, nor that $D_0$ is constant.** The corrected value separates these two cases: it varies <<i:.0f>>- to <<j:.0f>>-fold for the reaction with constant $k$ (one step over the weighted mean; "
+    "<<k:.0f>> to <<l:.0f>> for the average over the plain mean), and for the constant $D_0$ it stays between <<m:.2f>> and <<n:.2f>> $D_0$. A real electrode can have both resistances; the page does not compute that case. A corrected value that stays the same agrees with a constant $D_0$ in the law used for the correction. It is not a proof: the only alternative computed here is the surface reaction alone, with two rate coefficients.",
     a=B["rival_span_min"], b=B["rival_span_max"], c=B["rival_ratio_least"], d=B["rival_ratio_most"], e=B["raw_span_min"], f=B["raw_span_max"], g=B["ratio_least"], h=B["ratio_most"],
-    i=B["rival_one_varies_least"], j=B["rival_one_varies_most"], k=B["rival_varies_least"], l=B["rival_varies_most"], m=B["one_min"] - 0.005, n=B["one_max"] + 0.005)
+    i=B["rival_one_varies_least"], j=B["rival_one_varies_most"], k=B["rival_varies_least"], l=B["rival_varies_most"], m=B["one_min"], n=B["one_max"],
+    o=B["rivalk_span_min"], p=B["rivalk_span_max"], q=B["rivalk_varies_least"], r=B["rivalk_varies_most"])
 
 # %% [markdown]
 # ### Reading the printed table
@@ -423,7 +437,7 @@ say("**Four places where the text or a definition differs from Table I or from E
     "accessible occupancy, where Fig. 11 prints 3.10 for the data.\n"
     "- Eqs. 26 and 28 (p. E3247) do not define the same $\\mu$. With $\\mu = \\sum\\mu_j\\,dx_j/dx$ (Eq. 26) and the whole of $U_j^0$ assigned to the filled sites, $d\\mu$ at 0.100 V is <<j:.0f>> times the $-F(1-x)\\,dU$ of Eq. 29. "
     "Eq. 29 follows from Gibbs-Duhem (Eq. 28) and Eq. 27, and the page uses only these.\n\n"
-    "Small slips: $d\\mu_j = \\omega_jRT/x_j$ (p. E3246) lacks $dx_j$; the caption of Fig. 4 (p. E3248) refers to Fig. 1 for Fig. 3; p. E3250 has Li$_x$PO$_4$ for Li$_x$FePO$_4$.",
+    "Small slips: $d\\mu_j = \\omega_jRT/x_j$ (p. E3246) lacks $dx_j$; the caption of Fig. 4 (p. E3248) refers to Fig. 1 for Fig. 3; pp. E3250 and E3251 have Li$_x$PO$_4$ for Li$_x$FePO$_4$.",
     a=B["lfp_plateau_mV"], b=_v["U_oxidation_V"], c=_v["U_reduction_V"], d=_v["U_model_and_average_V"], e=B["fig10_dev_mV"], f=B["nmc_omega1"], g=B["nmc_x_43"], h=B["nmc_U_x0"], i=B["nmc_peak_accessible"], j=B["eq26_ratio"])
 say("**The other materials.** Extremes of $\\chi$, closed forms only (no steps were computed for these):\n\n| material | range, V | smallest $\\chi$ | largest $\\chi$ |\n|---|---|---|---|\n"
     "| LiFePO$_4$ | 3.38 to 3.48 | <<a:.4f>> | <<b:.4f>> |\n| LiMn$_2$O$_4$, three galleries | 3.8 to 4.25 | <<c:.3f>> | <<d:.3f>> |\n| LiMn$_2$O$_4$, two galleries | 3.8 to 4.25 | <<e:.3f>> | <<f:.3f>> |\n"
@@ -444,7 +458,7 @@ for (v, s, e), lab in zip(B["peaks"], DATA["peaks"].label_mV):
     print(f"  peak near {lab:3d} mV: measured {e:5.1f}, Table I {s:6.2f} at {v:.5f} V, ratio {e / s:.2f}")
 say("The paper calls the comparison quantitative on $U(x)$ (p. E3248), and the page has no quarrel with that. $\\chi$ needs the derivative, which is a harder test. At equal $x$, $\\chi$ is inversely proportional to $-dx/dU$. The measured value is <<a:.2f>> to <<b:.2f>> times "
     "Table I at the valley near 0.105 V, where $\\chi$ is largest, and <<c:.2f>> to <<d:.2f>> times at the three peaks. Between 0.145 and 0.205 V, where the paper leaves two small measured peaks out of the model (p. E3248), it is <<e:.2f>> to <<f:.2f>> times, and at 0.0675 to 0.075 V <<g:.1f>> to <<h:.1f>> times. "
-    "The filter is part of these measured values: in Fig. 4 shorter filters move the valley near 0.105 V to a lower $-dx/dU$. The 5 % of this page is the error of the correction when $x(U)$ is known exactly; it does not hold for a measured electrode described by Table I.",
+    "The filter is part of these measured values: in Fig. 4 shorter filters move the valley near 0.105 V to a lower $-dx/dU$. The 5 % of this page is the error of the correction when the surface is at equilibrium and $x(U)$ is known exactly; it does not hold for a measured electrode described by Table I.",
     a=B["dxdU_valley_min"], b=B["dxdU_valley_max"], c=B["peak_ratio_min"], d=B["peak_ratio_max"], e=B["dxdU_shoulder_min"], f=B["dxdU_shoulder_max"], g=B["dxdU_low_min"], h=B["dxdU_low_max"])
 
 # %% [markdown]
@@ -533,15 +547,20 @@ SPEC += [
 ] + [(n, "value", V(1e-3)) for n in (
     "one_plain_min", "one_plain_max", "one_spare_min", "one_spare_max", "one_T_min", "one_T_max", "one_5mV_min", "one_5mV_max", "one_20mV_min", "one_20mV_max",
     "average_5mV_min", "average_5mV_max", "one_q0.1_min", "one_q0.1_max", "one_q0.9_min", "one_q0.9_max", "average_q0.1_min", "average_q0.1_max",
-    "average_q0.9_min", "average_q0.9_max", "best_e_q0.1", "best_e_q0.5", "best_e_q0.9", "component_one_min", "component_one_max", "gallery_one_min",
+    "average_q0.9_min", "average_q0.9_max", "component_one_min", "component_one_max", "gallery_one_min",
     "gallery_one_max", "component_raw_span", "gallery_raw_span", "component_mismatch_max", "rival_span_max", "rival_ratio_most", "rival_varies_most",
-    "rival_one_varies_least", "rival_one_varies_most")]
+    "rival_one_varies_least", "rival_one_varies_most", "rivalk_span_min", "rivalk_span_max", "rivalk_varies_least",
+    "rivalk_varies_most", "shift_one_min", "shift_one_max", "shift_charge_min", "shift_charge_max")]
+SPEC += [(f"best_e_q{q}", "value", dict(rtol=1e-3, note="weak: its break row fails it only because every exponent is equal there"))
+         for q in M.QS]
 for name, kind, opt in SPEC:
     if kind == "exact":
         claims.exact(name, int(B[name]), **opt)
     else:
         getattr(claims, kind)(name, float(B[name]), **opt)
-for lit, name in (("71", "chi_span"), ("2.9", "ratio_most"), ("2", "width1_mV")):   # the opening paragraph and Reuse
+for lit, name in (("71", "chi_span"), ("2.9", "ratio_most"), ("0.96", "one_min"), ("1.03", "one_max"), ("124", "rival_span_min"),
+                  ("2.38", "rival_ratio_least"), ("0.70", "shift_one_min"), ("1.33", "shift_one_max"), ("0.81", "shift_charge_min"),
+                  ("1.29", "shift_charge_max")):   # the opening paragraphs and Reuse
     claims.says(lit, name)
 assert B["one_inside"] == B["n_readings"], "'at every step' in the opening paragraph"
 
@@ -552,11 +571,12 @@ _sw[[0, 2], 2] = g_[[2, 0], 2]
 _x5 = M.with_entry(C0, "graphite", 4, 1, value=0.06474)
 _nx = M.with_entry(M.with_entry(C0, "nmc", 0, 2, value=1.09671), "lfp", 0, 2, factor=1.1)
 AV = ("average_min", "average_max", "one_min", "one_max", "average_q0.1_max")
+ONE_NAMES = tuple(n for n, _, _ in SPEC if n != "one_inside")   # its count depends on the number of staircases
 ROWS = [  # (label, configuration, studies rerun, claims recorded or None for all)
     ("Fig. 1 read with omega as in Eq. 3", replace(C0, fig1_power=1), ("figures",), None),
     ("omega replaced by 1/omega in Table I", replace(C0, power=-1), ("isotherm", "printed", "figures", "half"), None),
     ("omega_1 and omega_3 of graphite exchanged", replace(C0, table={**C0.table, "graphite": _sw}), ("isotherm", "figures"), None),
-    ("omega_1 of graphite ten times too large", M.with_entry(C0, "graphite", 0, 2, 10.0), ("isotherm", "half"), None),
+    ("omega_1 of graphite ten times too large", M.with_entry(C0, "graphite", 0, 2, 10.0), ("isotherm", "rounding", "half"), None),
     ("omega_2 of graphite ten times too large", M.with_entry(C0, "graphite", 1, 2, 10.0), ("isotherm",), None),
     ("X_5 of graphite 0.06474 (digits exchanged)", _x5, ("isotherm",), None),
     ("omega_3 of the spinel ten times too large", M.with_entry(C0, "lmo3", 2, 2, 10.0), ("isotherm", "printed"), None),
@@ -569,12 +589,14 @@ ROWS = [  # (label, configuration, studies rerun, claims recorded or None for al
     ("mobility of the inner cell instead of the face", replace(C0, inner=True), ("ladder",), None),
     ("small steps divided by chi at the end of the step", replace(C0, end_chi=True), ("small",), None),
     ("small steps back shifted by 0.5 mV", replace(C0, back_shift=0.5), ("small",), None),
-    ("one ideal gallery instead of Table I", replace(C0, stairs_model="one", richardson=False), ("stairs", "uptakes"), None),
+    ("one ideal gallery instead of Table I (offset 0)", replace(C0, stairs_model="one", richardson=False, offsets=(0.0,)), ("stairs", "uptakes"), ONE_NAMES),
     ("chi at mid-potential instead of the plain mean", replace(C0, plain_at_mid=True), ("stairs", "uptakes", "range", "laws"), None),
     ("plain mean instead of the weighted mean", replace(C0, weight=0.0), ("stairs", "uptakes", "range", "laws", "interface"), None),
     ("readings at q = 0.9 judged as readings at 0.5", replace(C0, q=2), ("stairs", "range", "laws"), None),
     ("solver on the component law, correction on Eq. 29 (offset 0)", replace(C0, solver_law="component", offsets=(0.0,)), ("stairs", "uptakes"), AV),
     ("surface reaction with a linear x(U)", replace(C0, rival="linear"), ("interface",), None),
+    ("second rate coefficient x(1-x) instead of its square root (sensitivity)", replace(C0, rival_k=1.0), ("interface",), None),
+    ("error of x(U) 2 mV instead of 1 mV (sensitivity)", replace(C0, shift_mV=2.0), ("shift",), None),
     ("Gauss route only: surface over volume of a slab", replace(C0, rival_area=1.0), ("interface",), None),
 ]
 claims.define_rows([r[0] for r in ROWS])
@@ -603,7 +625,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # The row on the component law runs the staircase at offset 0 only and is recorded for the corrected values, which lie inside the 5 % window at offset 0 without the defect (table above).
 #
 # **What the page does not claim.** That $D_0$ is constant in graphite: it is the hypothesis. That a spread or an asymmetry of measured diffusivities shows a Darken factor. That the diffusion equation in
-# $U$, its use with this table, or the averaging of two directions is new. That the 5 % holds for a measured electrode, for a surface reaction in series, or for another way of reading the step. That the
+# $U$, its use with this table, the averaging of two directions, or the correction of a single step is new. That a finite step on a
+# composition-dependent diffusivity gives a reading that depends on the size and the direction of the step: Ruthven (1984, pp. 170 to 173)
+# shows this for adsorption. That the 5 % holds for a measured electrode, for a surface reaction in series, or for another way of reading the step. That the
 # paper's fits are wrong. No statement here is about a measured diffusivity or a reaction rate.
 
 # %% [markdown]
@@ -611,19 +635,24 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # The nonlinear sphere: `construct_grad`, `construct_div` and `newton` solve all steps of a staircase as columns of one system, with the potential as the unknown and an exact sparse
 # Jacobian; `checks.check_jacobian`, `checks.observed_orders` and `checks.find_roots` do the checks. The isotherm, the factor $\chi$, the means and the surface-reaction case are numpy and
-# scipy. The check values show that scipy alone can solve the same problem; pymrm makes it short. The paper solves no diffusion problem, so the steps and their correction are the page's own addition to it.
+# scipy. The check values show that scipy alone can solve the same problem; pymrm makes it short. The paper solves no diffusion problem; the steps and their correction are this page's application of Eq. 29. Whether others have published them was not checked.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Correct one step.** `chi_mean(iso, U_start, U_end, 1.0)` is the weighted mean for a reading at half uptake. It needs $x(U)$ over the step, not a derivative. Use steps of 10 mV or less on a material with plateaus as
-#   flat as these. The computed cases are 5, 10 and 20 mV and 288, 298 and 308 K; at 20 mV the error is larger than 5 %.
-# - **Take the charge of the step from the measurement.** The reference electrode of the paper is stable to 1 to 2 mV over a week (p. E3244), and the width of the main plateau is about 2 mV, so $\Delta x$ from the potentials alone is
-#   unreliable there.
-# - **Look at the corrected value over many steps.** If it varies, the surface may not be at equilibrium, or the constant may belong to another law.
+#   flat as these. The computed cases are 5, 10 and 20 mV and 288, 298 and 308 K; at 20 mV the error is larger than 5 %. The 5 % needs the surface at equilibrium and an exact $x(U)$.
+# - **Check the error of $x(U)$ first.** The 5 % is the error of the formula when $x(U)$ is exact. With Table I shifted by 1 mV either way
+#   along the potential axis (10 mV steps, offset 0, half uptake) the corrected value runs from 0.70 to 1.33 $D_0$; with $\Delta x$ from
+#   the unshifted curve, as a measured charge would give it, and the shifted table for the rest, from 0.81 to 1.29 $D_0$. The paper reports
+#   a reference electrode that is stable to 1 to 2 mV over a week (p. E3244). `chi_mean` takes $\Delta x$ from the isotherm.
+# - **Look at the corrected value over many steps.** A spread or a direction dependence alone does not show that $D_0$ is constant. If the
+#   corrected value varies, the surface may not be at equilibrium, the constant may belong to another law, or $x(U)$ may be wrong. If it
+#   stays the same, that agrees with a constant $D_0$ in the law used for the correction; it does not prove it, because the page computes
+#   one mechanism besides diffusion, the surface reaction alone, with two rate coefficients.
 # - **Other settings:** `staircase(replace(C0, hi=..., lo=...), step=..., off=..., T=...)`. For the other materials of Table I only $\chi$ was computed here, not the steps.
-# - **Related pages:** `A4.7` makes the same separation of mobility and thermodynamic factor for two adsorption sites and shows the asymmetry of uptake and release; new here are the printed galleries of an electrode, the size of the
-#   effect for potential steps, and what a single step averages. `J3.5`, `J3.17` and `J3.4` use one Fick diffusivity per electrode. `J1.7` has diffusion in a sphere with a linear isotherm, and `J1.1` the ideal gallery ($\omega = 1$).
+# - **Related pages:** `A4.7` makes the same separation of mobility and thermodynamic factor for two adsorption sites and shows the asymmetry of uptake and release; here the isotherm is the printed table of an electrode,
+#   the experiment is a potential step, and the question is what a single step averages. `J3.5`, `J3.17` and `J3.4` use one Fick diffusivity per electrode. `J1.7` has diffusion in a sphere with a linear isotherm, and `J1.1` the ideal gallery ($\omega = 1$).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

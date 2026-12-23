@@ -8631,8 +8631,8 @@ models:
       potential steps on a sphere of Table I graphite with pymrm for one constant lithium-vacancy coefficient. Read
       as Fick's law, 10 mV steps give a diffusivity that varies about fifty-fold with composition and depends on the
       direction of the step; dividing a single step, read at half uptake with the surface at equilibrium, by a
-      weighted mean of the thermodynamic factor returns the constant within 5 %. A slow surface reaction without any
-      such factor gives the same spread and asymmetry. No measured diffusivity is compared.
+      weighted mean of the thermodynamic factor returns the constant within 5 %, with x(U) known exactly. A slow surface
+      reaction without any such factor also gives a spread and an asymmetry. No measured diffusivity is compared.
     section: J
     status: planned
     tier: T3
@@ -8653,8 +8653,8 @@ models:
     origin_not_consulted: >
       Baker and Verbrugge (2012, J. Electrochem. Soc. 159, A1341; ref. 7 of the paper), who described potential-step data
       on graphite with a Darken factor and one diffusion constant, as the paper reports. Baker and Verbrugge
-      (2018, J. Electrochem. Soc. 165(16), doi 10.1149/2.0771816jes), who use the diffusion equation with the
-      potential as unknown. Neither is on disk and neither was consulted.
+      (2018, J. Electrochem. Soc. 165(16), doi 10.1149/2.0771816jes), cited in the documentation of PyBaMM for the
+      diffusion equation in the particle. Neither is on disk and neither was consulted.
     related: [J3.5, J3.17, J3.4, A4.7, J1.7, J1.1]
 
   - id: J4.1

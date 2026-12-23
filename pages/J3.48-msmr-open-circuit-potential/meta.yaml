@@ -34,10 +34,10 @@ origin_not_consulted:
   - authors: ["Baker, D. R.", "Verbrugge, M. W."]
     year: 2018
     container: "Journal of The Electrochemical Society 165(16), doi 10.1149/2.0771816jes"
-    note: "The diffusion equation with the potential as unknown, as cited in the documentation of PyBaMM. Not on disk."
+    note: "Cited in the documentation of PyBaMM for the diffusion equation in the particle. Not on disk."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 100
+runtime_seconds: 84
 datasets:
   - verbrugge-2017-table1.csv
   - verbrugge-2017-fig1-solid-lines.csv
@@ -65,6 +65,6 @@ agreement: >
 caveats: >
   One constant lithium-vacancy coefficient is the hypothesis, not a result. The correction of a single step was tested
   for steps of 5, 10 and 20 mV read at half uptake with the surface at equilibrium, on Table I graphite, where x(U) is
-  known exactly; its weight was chosen after a scan. A slow surface reaction alone gives the same spread and
-  asymmetry. The derivative of Table I differs from the measured one between the plateaus, and the temperature of the
+  known exactly; its weight was chosen after a scan. A slow surface reaction alone also gives a spread and
+  an asymmetry. The derivative of Table I differs from the measured one between the plateaus, and the temperature of the
   fits is not printed.

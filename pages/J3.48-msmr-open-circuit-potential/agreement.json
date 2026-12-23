@@ -661,21 +661,6 @@
       "value": 1.1050128817417084,
       "rtol": 0.001
     },
-    "best_e_q0.1": {
-      "kind": "value",
-      "value": 0.8,
-      "rtol": 0.001
-    },
-    "best_e_q0.5": {
-      "kind": "value",
-      "value": 1.0,
-      "rtol": 0.001
-    },
-    "best_e_q0.9": {
-      "kind": "value",
-      "value": 2.0,
-      "rtol": 0.001
-    },
     "component_one_min": {
       "kind": "value",
       "value": 0.9571991706910905,
@@ -735,6 +720,64 @@
       "kind": "value",
       "value": 18.87553762683715,
       "rtol": 0.001
+    },
+    "rivalk_span_min": {
+      "kind": "value",
+      "value": 47.77130106504151,
+      "rtol": 0.001
+    },
+    "rivalk_span_max": {
+      "kind": "value",
+      "value": 120.59923580833009,
+      "rtol": 0.001
+    },
+    "rivalk_varies_least": {
+      "kind": "value",
+      "value": 4.892341198374493,
+      "rtol": 0.001
+    },
+    "rivalk_varies_most": {
+      "kind": "value",
+      "value": 5.065688322372758,
+      "rtol": 0.001
+    },
+    "shift_one_min": {
+      "kind": "value",
+      "value": 0.7032572705811764,
+      "rtol": 0.001
+    },
+    "shift_one_max": {
+      "kind": "value",
+      "value": 1.3327934015701364,
+      "rtol": 0.001
+    },
+    "shift_charge_min": {
+      "kind": "value",
+      "value": 0.8101746066402867,
+      "rtol": 0.001
+    },
+    "shift_charge_max": {
+      "kind": "value",
+      "value": 1.2919476332139013,
+      "rtol": 0.001
+    },
+    "best_e_q0.1": {
+      "kind": "value",
+      "value": 0.8,
+      "rtol": 0.001,
+      "note": "weak: its break row fails it only because every exponent is equal there"
+    },
+    "best_e_q0.5": {
+      "kind": "value",
+      "value": 1.0,
+      "rtol": 0.001,
+      "note": "weak: its break row fails it only because every exponent is equal there"
+    },
+    "best_e_q0.9": {
+      "kind": "value",
+      "value": 2.0,
+      "rtol": 0.001,
+      "note": "weak: its break row fails it only because every exponent is equal there"
     }
   },
   "quoted": {
@@ -744,8 +787,29 @@
     "ratio_most": [
       "2.9"
     ],
-    "width1_mV": [
-      "2"
+    "one_min": [
+      "0.96"
+    ],
+    "one_max": [
+      "1.03"
+    ],
+    "rival_span_min": [
+      "124"
+    ],
+    "rival_ratio_least": [
+      "2.38"
+    ],
+    "shift_one_min": [
+      "0.70"
+    ],
+    "shift_one_max": [
+      "1.33"
+    ],
+    "shift_charge_min": [
+      "0.81"
+    ],
+    "shift_charge_max": [
+      "1.29"
     ]
   },
   "breaks": {
@@ -1112,17 +1176,12 @@
       "omega replaced by 1/omega in Table I",
       "omega_1 of graphite ten times too large"
     ],
-    "span_rounding": [
-      "omega replaced by 1/omega in Table I",
-      "omega_1 and omega_3 of graphite exchanged",
-      "omega_1 of graphite ten times too large",
-      "omega_2 of graphite ten times too large",
-      "X_5 of graphite 0.06474 (digits exchanged)",
-      "310 K instead of 298 K in the closed forms"
-    ],
     "nmc_omega_below1": [
       "omega replaced by 1/omega in Table I",
       "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high"
+    ],
+    "span_rounding": [
+      "omega_1 of graphite ten times too large"
     ],
     "one_gap": [
       "cylinder divergence (nu = 1)",
@@ -1158,32 +1217,32 @@
       "small steps back shifted by 0.5 mV"
     ],
     "slope_ratio_max": [
-      "one ideal gallery instead of Table I"
+      "one ideal gallery instead of Table I (offset 0)"
     ],
     "slope_average_min": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean"
     ],
     "slope_average_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean"
     ],
     "grid_gap": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "readings at q = 0.9 judged as readings at 0.5"
     ],
     "raw_span_min": [
-      "one ideal gallery instead of Table I"
+      "one ideal gallery instead of Table I (offset 0)"
     ],
     "raw_span_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "readings at q = 0.9 judged as readings at 0.5"
     ],
     "ratio_least": [
-      "one ideal gallery instead of Table I"
+      "one ideal gallery instead of Table I (offset 0)"
     ],
     "ratio_most": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "readings at q = 0.9 judged as readings at 0.5"
     ],
     "one_min": [
@@ -1195,12 +1254,8 @@
       "readings at q = 0.9 judged as readings at 0.5",
       "solver on the component law, correction on Eq. 29 (offset 0)"
     ],
-    "one_inside": [
-      "plain mean instead of the weighted mean",
-      "readings at q = 0.9 judged as readings at 0.5"
-    ],
     "one_plain_outside": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean",
       "readings at q = 0.9 judged as readings at 0.5"
     ],
@@ -1214,56 +1269,60 @@
       "solver on the component law, correction on Eq. 29 (offset 0)"
     ],
     "one_plain_min": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean",
       "readings at q = 0.9 judged as readings at 0.5"
     ],
     "one_plain_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean",
       "readings at q = 0.9 judged as readings at 0.5"
     ],
     "one_q0.1_min": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "plain mean instead of the weighted mean"
     ],
     "one_q0.1_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "plain mean instead of the weighted mean"
     ],
     "one_q0.9_min": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "plain mean instead of the weighted mean"
     ],
     "one_q0.9_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "plain mean instead of the weighted mean"
     ],
     "average_q0.1_min": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean"
     ],
     "average_q0.1_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean",
       "solver on the component law, correction on Eq. 29 (offset 0)"
     ],
     "average_q0.9_min": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean"
     ],
     "average_q0.9_max": [
-      "one ideal gallery instead of Table I",
+      "one ideal gallery instead of Table I (offset 0)",
       "chi at mid-potential instead of the plain mean"
     ],
     "best_e_q0.1": [
-      "one ideal gallery instead of Table I"
+      "one ideal gallery instead of Table I (offset 0)"
     ],
     "best_e_q0.5": [
-      "one ideal gallery instead of Table I"
+      "one ideal gallery instead of Table I (offset 0)"
     ],
     "best_e_q0.9": [
-      "one ideal gallery instead of Table I"
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "one_inside": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
     ],
     "average_T_min": [
       "chi at mid-potential instead of the plain mean"
@@ -1372,10 +1431,40 @@
     "rival_one_varies_most": [
       "plain mean instead of the weighted mean",
       "surface reaction with a linear x(U)"
+    ],
+    "rivalk_span_min": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_span_max": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_varies_least": [
+      "plain mean instead of the weighted mean",
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_varies_most": [
+      "plain mean instead of the weighted mean",
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "shift_one_min": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "shift_one_max": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "shift_charge_min": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "shift_charge_max": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 25,
+    "recorded": 25
   }
 }

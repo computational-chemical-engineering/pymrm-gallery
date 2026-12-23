@@ -302,11 +302,11 @@ def halfspace(iso, A, B):
     return float(np.pi * (roots[0] * ref / dx) ** 2)
 
 
-def interface_only(iso, A, B, route="gauss", area=3.0):
+def interface_only(iso, A, B, route="gauss", area=3.0, power=0.0):
     """Reading ``theta(1/2) / tau(1/2)`` of a sphere of uniform composition behind a surface reaction.
 
-    ``(1/3) dx/dtau = k |u - u_end|`` with ``k = 1``: only ratios between steps are used. The half time is
-    ``int g / (3 |u - u_end|) du`` from the start to the potential of half uptake, a quadrature. ``area`` is the
+    ``(1/3) dx/dtau = k |u - u_end|`` with ``k = (x (1 - x))**power``: only ratios between steps are used. The half time is
+    ``int g / (3 k |u - u_end|) du`` from the start to the potential of half uptake, a quadrature. ``area`` is the
     surface over volume of the sphere, used by the Gauss route only when a break row changes it.
     """
     out = []
@@ -316,10 +316,13 @@ def interface_only(iso, A, B, route="gauss", area=3.0):
         if route == "gauss":                                # d ln|u - u_end| as the variable
             l0, l1 = np.log(abs(uh - b)), np.log(abs(a - b))
             d = np.exp((l0 + l1) / 2 + GL_Z * (l1 - l0) / 2)
-            t = (GL_W * iso.state(b + np.sign(a - b) * d)[1]).sum() * (l1 - l0) / (2 * area)
+            x, g = iso.state(b + np.sign(a - b) * d)[:2]
+            t = (GL_W * g / (x * (1 - x))**power).sum() * (l1 - l0) / (2 * area)
         else:
-            t = abs(quad(lambda v: float(iso.state(v)[1]) / (3 * abs(v - b)), a, uh, epsabs=1e-13, epsrel=1e-10,
-                         limit=400)[0])
+            def rate(v):
+                x, g = iso.state(v)[:2]
+                return float(g / (x * (1 - x))**power) / (3 * abs(v - b))
+            t = abs(quad(rate, a, uh, epsabs=1e-13, epsrel=1e-10, limit=400)[0])
         out.append(fourier(0.5) / t)
     return np.array(out)
 
@@ -351,6 +354,8 @@ class Config:
     stairs_model: str = "table"              # 'table' or 'one' (one ideal gallery)
     rival: str = "table"                     # 'table' or 'linear'
     rival_area: float = 3.0                  # defect in the Gauss route of the interface-only case
+    rival_k: float = 0.5                     # second rate coefficient of the surface reaction, (x (1 - x))**rival_k
+    shift_mV: float = 1.0                    # error of x(U) along the potential axis, both signs, CHOSEN
     solver_law: str = "vacancy"              # law of the solver when the correction keeps 'vacancy'
     richardson: bool = True
 
@@ -400,18 +405,8 @@ def study_isotherm(c, data):
         o[f"span_omega1_{k:g}"] = b / a
     (a, _), (b, _) = c.iso(power=-c.power).chi_range(c.lo, c.hi)
     o["span_reciprocal"] = b / a
-    # half a unit of the last printed digit in each entry, all moves added up
     one = Isotherm([[0.1, 1.0, c.table["graphite"][0][2]]], c.T)
     o["id_one_gallery"] = float(np.abs(one.chi(np.linspace(0.08, 0.12, 41) * one.f) / one.w[0] - 1).max())
-    move, par = 0.0, np.array(c.table["graphite"], float)
-    for j in range(par.shape[0]):
-        for k in range(3):
-            d = []
-            for s in (-1, 1):
-                (a, _), (b, _) = with_entry(c, "graphite", j, k, value=par[j, k] + s * 5e-6).iso().chi_range(c.lo, c.hi)
-                d.append(abs(b / a - o["chi_span"]))
-            move += max(d)
-    o["span_rounding"] = move
     o["width1_mV"] = 1e3 * m.w[0] / f
     o["delta_10mV"] = 0.010 * f / m.w[0]
     # total chemical potential by Eq. 26 against Eq. 29 at 0.100 V, with mu_Hj^0 = 0
@@ -425,6 +420,18 @@ def study_isotherm(c, data):
         (v0, _), (v1, _) = c.iso(name).chi_range(a, b)
         o[f"{name}_chi_min"], o[f"{name}_chi_max"] = v0, v1
     return o
+
+
+def study_rounding(c, data):
+    """Half a unit of the last printed digit in each graphite entry, all moves of the span added up."""
+    def span(cfg):
+        (a, _), (b, _) = cfg.iso().chi_range(c.lo, c.hi)
+        return b / a
+    s0, move, par = span(c), 0.0, np.array(c.table["graphite"], float)
+    for j in range(par.shape[0]):
+        for k in range(3):
+            move += max(abs(span(with_entry(c, "graphite", j, k, value=par[j, k] + s * 5e-6)) - s0) for s in (-1, 1))
+    return {"span_rounding": move}
 
 
 def study_printed(c, data):
@@ -679,6 +686,7 @@ def study_interface(c, data):
     """C15: surface reaction only, no diffusion resistance and no equation in space."""
     iso = c.iso() if c.rival == "table" else LinearIsotherm(F / (R * c.T))
     o, spans, ratios, varies, wvar, gap = {"rival": []}, [], [], [], [], 0.0
+    kspans, kvar = [], []
     for v in c.offsets:
         A, B = edges(c, c.step, v)
         d, b = interface_only(iso, A, B, area=c.rival_area), interface_only(iso, B, A, area=c.rival_area)
@@ -691,13 +699,38 @@ def study_interface(c, data):
         varies.append(av.max() / av.min())
         wvar.append(one.max() / one.min())
         o["rival"].append(dict(A=A, B=B, down=d, back=b, average=av, one=one, ratio=r))
+        dk, bk = (interface_only(iso, P, Q, area=c.rival_area, power=c.rival_k) for P, Q in ((A, B), (B, A)))
+        kspans += [dk.max() / dk.min(), bk.max() / bk.min()]
+        onek = np.r_[dk / chi_mean(iso, A, B, c.weight), bk / chi_mean(iso, B, A, c.weight)]
+        kvar.append(onek.max() / onek.min())
     o.update(rival_span_min=min(spans), rival_span_max=max(spans), rival_ratio_least=min(ratios), rival_ratio_most=max(ratios),
              rival_varies_least=min(varies), rival_varies_most=max(varies), rival_one_varies_least=min(wvar),
-             rival_one_varies_most=max(wvar), rival_quad_gap=float(gap))
+             rival_one_varies_most=max(wvar), rival_quad_gap=float(gap),
+             rivalk_span_min=min(kspans), rivalk_span_max=max(kspans), rivalk_varies_least=min(kvar), rivalk_varies_most=max(kvar))
     return o
 
 
-STUDIES = dict(isotherm=study_isotherm, printed=study_printed, figures=study_figures, ladder=study_ladder,
+def study_shift(c, data):
+    """One-step correction with an x(U) that is shifted along the potential axis, offset 0, both signs.
+
+    ``one``: the weighted mean of the shifted curve. ``charge``: the same integral over the charge of the step
+    taken from the unshifted curve, which stands for a measured charge.
+    """
+    s, one, charge = staircase(c), [], []
+    iso = s["iso"]
+    for sign in (1, -1):
+        h = sign * c.shift_mV * 1e-3
+        for A, B, D in ((s["A"], s["B"], s["down"]), (s["B"], s["A"], s["back"])):
+            w = chi_mean(iso, A + h, B + h, c.weight)
+            ratio = np.abs(iso.x((B + h) * iso.f) - iso.x((A + h) * iso.f)) / np.abs(iso.x(B * iso.f) - iso.x(A * iso.f))
+            one.append(D / w)
+            charge.append(D / (w * ratio))
+    one, charge = np.concatenate(one), np.concatenate(charge)
+    return dict(shift_one_min=float(one.min()), shift_one_max=float(one.max()),
+                shift_charge_min=float(charge.min()), shift_charge_max=float(charge.max()))
+
+
+STUDIES = dict(rounding=study_rounding, shift=study_shift, isotherm=study_isotherm, printed=study_printed, figures=study_figures, ladder=study_ladder,
                half=study_half,                small=study_small, stairs=study_stairs, uptakes=study_uptakes, range=study_range, laws=study_laws,
                interface=study_interface)
 
