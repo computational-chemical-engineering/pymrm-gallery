@@ -26,14 +26,16 @@
 #
 # **Catalog ID:** `A3.4` · **Structures:** `S3` (steady 1-D convection-diffusion-reaction) · **Tier:** T1
 #
-# **Wakao and Funazkri's $\mathrm{Sh} = 2 + 1.1\,\mathrm{Sc}^{1/3}\,\mathrm{Re}^{0.6}$ is published packed-bed data
-# inverted again with a larger axial dispersion coefficient and an assumed limit $\mathrm{Sh} = 2$. For gases at low
-# $\mathrm{Re}$ the larger coefficient raises $\mathrm{Sh}$ several times over the plug-flow value; for water-like
-# liquids at $\mathrm{Re} \ge 3$ it changes $\mathrm{Sh}$ by little more than one per cent. The older gas correlation of
-# Petrovic and Thodos, corrected in the same way with a bed voidage fitted to the paper's Figure 2, agrees with it for
-# $\mathrm{Re}$ from 100 to 900, where it was already close, and overshoots it at $\mathrm{Re} = 10$. Refitting the
-# digitised liquid data returns the printed constant 1.1 when the exponent is held at 0.6. Use the correlation with the
-# paper's dispersion coefficient, not with plug flow.** The numbers are computed in the Results.
+# **Wakao and Funazkri's `Sh = 2 + 1.1 Sc^(1/3) Re^0.6` is published packed-bed data analysed
+# again with a larger axial dispersion coefficient and an assumed limit `Sh = 2`. For a gas at low
+# `Re` this raises `Sh` several times over the plug-flow value; for a water-like liquid at
+# `Re >= 3` it changes `Sh` by at most 1.39 %. The
+# older gas correlation of Petrovic and Thodos, corrected in the same way, comes within
+# 1.67 % of it on average for
+# `100 <= Re <= 900` (ten particle layers, voidage fitted to the paper's Figure 2), but goes from too
+# low to too high at `Re = 10`. The digitised liquid data return the printed 1.1 when the exponent is
+# held at 0.6. Use the correlation with the paper's dispersion coefficient, not with plug flow or a
+# tracer's.** The numbers are computed in the Results.
 #
 # Wakao and Funazkri did not measure anything. They took thirty-five years of
 # published mass-transfer data, most of it inverted with a bed model without axial
@@ -280,8 +282,8 @@ CAL2 = dict(col0=P["col0_fig2"], pxdec_x=P["pxdec_x_fig2"],
             row0=P["row0_fig2"], pxdec_y=P["pxdec_y_fig2"])
 BAND_SHIPPED = 5           # erasure-band half-width (px) of the shipped Figure 3 set
 SC_LIQ = 1000.0            # a water-like liquid Schmidt number for results 1 and 2
-SC_ACETONE = 160.0         # Table 2, Gaffney and Drew's acetone runs (Sc 160 to 180), the lowest
-                           # Schmidt number of the liquid data near Re = 3
+SC_ACETONE = 160.0         # Table 2, Gaffney and Drew's acetone runs (Sc 160 to 180); their own
+                           # range of Re is not printed
 
 for k, m in META.items():
     print(f"{k:>10}: {cite_data(m)}")
@@ -1018,7 +1020,8 @@ print(f"liquid at Re = 3, L/d_p = 5: Sh/Sh' - 1 = {100 * A0['liquid_correction_R
 # $\mathrm{Sh}/\mathrm{Sh}'$ is the correction the paper makes; at a given
 # $\mathrm{Sc}$ and $\mathrm{Re}$ it depends on the bed height and the bed voidage. The
 # liquids of the paper's Table 2 are not all water-like, so the largest correction is
-# computed for the lowest Schmidt number it has near $\mathrm{Re} = 3$ as well.
+# computed for acetone as well, down to $\mathrm{Re} = 3$. That is an upper bound: the table prints one
+# range of $\mathrm{Re}$ for acetone, n-butyl alcohol and benzene together.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.3))
@@ -1104,13 +1107,14 @@ print(f"the same re-analysis with the forward solve and the inversion both on th
       f"{100 * A0['reanalysis_route_gap']:.3f} percentage points at the five tabulated Re >= 100")
 
 # %% [markdown]
-# **The agreement holds only for $\mathrm{Re} \ge 100$, where eq. (11) without any
-# correction is already close to eq. (12).** Below that the corrected eq. (11)
-# overshoots eq. (12), and the more so the longer the bed; over the whole stated range
-# of eq. (11) the correction at $L/d_p = 10$ increases the mean deviation. Where the
-# correction is large, the two correlations are not reconciled by eq. (2). Nor does the
-# agreement above $\mathrm{Re} = 100$ test the stagnant term: a larger $E^0$ does
-# slightly better.
+# **The correction accounts for most of the difference between the two correlations from
+# $\mathrm{Re} = 50$ to 300, at every bed height in the table, and overcorrects at low
+# $\mathrm{Re}$.** At $\mathrm{Re} = 10$ the untouched eq. (11) lies well below eq. (12) and the
+# corrected one above it, the more so the longer the bed. Above $\mathrm{Re} = 100$ eq. (11) is
+# close to eq. (12) even without the correction. Over the whole stated range of eq. (11) the
+# correction increases the mean deviation at $L/d_p = 10$; the paper does not tabulate the bed
+# heights. The agreement above $\mathrm{Re} = 100$ does not single out $E^0/D_v = 20$: a
+# somewhat larger value does slightly better.
 #
 # The second route shares the correlations, the dispersion laws and the root
 # finder with the first; it differs only in solving eq. (4) on the grid rather
@@ -1127,7 +1131,7 @@ print(f"the same re-analysis with the forward solve and the inversion both on th
 # $\mathrm{Sh} = 2$: a power law without the 2 fits them equally well (last lines of the
 # cell).
 #
-# The paper's Figure 1 is not used. Its ordinate reads, by eye, about ten times
+# The paper's Figure 1 is not used. Its ordinate reads, by eye, eight to ten times
 # Figure 2's for the same Petrovic-Thodos points near $\mathrm{Re} = 5$, probably because
 # its decade labels are misprinted.
 
@@ -1339,11 +1343,14 @@ print(f"   the erasure band alone spans a half-width of "
 # %% [markdown]
 # **So what survives?**
 #
-# **Whether the figure rejects the printed pair depends on the error model.** The
-# bin-bootstrap interval of $\alpha$ contains the printed value; that of $\beta$ stops
-# just below it, by less than a tenth of a bootstrap standard error. Jointly the pair
-# passes with the bin bootstrap and fails with independent errors (the cell above
-# prints both). The extraction band alone moves $\alpha$ by more than the iid standard
+# **Whether the figure rejects the printed pair depends on the error model, and neither
+# model settles it.** The bin-bootstrap interval of $\alpha$ contains the printed value; that
+# of $\beta$ stops just below it, by less than a tenth of a bootstrap standard error. Jointly the
+# pair is rejected with independent errors and not, at the 5 % level, with the bin bootstrap (the
+# cell above prints both). The bootstrap is the better of the two: markers of one laboratory share
+# an offset and the quadratic term is significant, so the errors about a straight line are not
+# independent. But it resamples only a few bins and its p value depends on how wide they are, so
+# it does not confirm the pair. The extraction band alone moves $\alpha$ by more than the iid standard
 # error and by about half the bootstrap one.
 #
 # **With $\beta$ held at the printed value the figure returns the printed $\alpha$**,
@@ -1859,7 +1866,7 @@ print(f"\npage computed (here {time.time() - T_START:.0f} s)")
 # - It does not claim the printed $\alpha$ and $\beta$ are wrong: the estimator,
 #   the axis calibration, the erasure band and the error model each move the free
 #   fit by about as much as its distance from the printed pair (result 5). It does not
-#   claim they are confirmed either: with independent errors the pair is rejected.
+#   claim they are confirmed either: the joint test depends on the error model.
 # - It does not claim a marker count. Figure 2's recall in the dense band at high
 #   $\mathrm{Re}$ is short; Figure 3's markers merge into chains along the drawn
 #   correlation, and markers lying *on* that line are the ones most likely to be
@@ -1894,8 +1901,8 @@ print(f"\npage computed (here {time.time() - T_START:.0f} s)")
 # $E^0/D_v = 20$, is its value for transfer controlled at the particle surface
 # (evaporation, dissolution, a very fast reaction). For a slower reaction in a porous
 # pellet take $E^0$ from the chart of Wakao et al. (ref. 1 of the paper), which this
-# page does not reproduce. Pairing eq. (12) with $D_{ax} = 0$ for a surface-controlled
-# system puts back the error it was built to remove. The conditioning cell prints the
+# page does not reproduce. Pairing eq. (12) with $D_{ax} = 0$, or with the inert-tracer coefficient of eq. (3), for a
+# surface-controlled system puts back the error it was built to remove. The conditioning cell prints the
 # outlet of one gas bed for three values of $E^0$.
 #
 # **Range.** $3 \lesssim \mathrm{Re} \le 10^4$, all particles active, more than two

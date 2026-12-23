@@ -46,7 +46,7 @@ agreement: >
   Deviation is (model - measured)/measured throughout. Eq. (11) re-analysed with
   eq. (2) returns eq. (12) to
   1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> on average over
-  100 <= Re <= 900 with the voidage fitted to Figure 2
+  100 <= Re <= 900 at L/d_p = 10 with the voidage fitted to Figure 2
   (5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> without the correction); at Re = 10 it
   overshoots by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> at L/d_p = 5, and more in
   a longer bed. The correction of a water-like liquid at Re >= 3 is at most
@@ -65,7 +65,7 @@ agreement: >
   1.6 % <!-- claim: eq12_vs_fig3_bias_se -->.
 
   With beta held at the printed value the Figure 3 markers return
-  alpha = 1.1000 <!-- claim: refit_liquid_alpha_beta_fixed -->, and between
+  alpha = 1.10 <!-- claim: refit_liquid_alpha_beta_fixed -->, and between
   1.007 <!-- claim: refit_liquid_alpha_beta_fixed_grid_lo --> and
   1.118 <!-- claim: refit_liquid_alpha_beta_fixed_grid_hi --> over every erasure
   band, both calibrations and three estimators (stability that is no evidence for
@@ -79,8 +79,8 @@ agreement: >
   1.53 <!-- claim: refit_liquid_alpha_cluster_ci_hi -->, contains the printed
   value, that of beta, 0.508 <!-- claim: refit_liquid_beta_cluster_ci_lo --> to
   0.599 <!-- claim: refit_liquid_beta_cluster_ci_hi -->, stops just short of the printed 0.6;
-  jointly the pair passes with the bin bootstrap
-  (p = 0.08 <!-- claim: refit_liquid_joint_p_cluster -->) and fails with independent errors.
+  jointly the pair is not rejected with the bin bootstrap (p = 0.08 <!-- claim: refit_liquid_joint_p_cluster -->,
+  which depends on the bin width) and is rejected with independent errors.
   The page does not claim the printed constants are wrong.
 
 caveats: >

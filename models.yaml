@@ -2815,7 +2815,7 @@ models:
       be its solution. The older gas correlation, eq. (11), re-analysed with eq. (2)
       returns eq. (12) to
       1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> on average over
-      100 <= Re <= 900 with the voidage fitted to Figure 2
+      100 <= Re <= 900 at L/d_p = 10 with the voidage fitted to Figure 2
       (5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> without the correction); at Re = 10 it
       overshoots by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> for L/d_p = 5. With beta
       held at the printed value the digitised liquid-phase Figure 3 returns

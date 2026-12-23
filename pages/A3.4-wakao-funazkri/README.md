@@ -4,19 +4,16 @@
 Engineering Science* **33**(10) 1375-1384 (1978),
 [doi:10.1016/0009-2509(78)85120-3](https://doi.org/10.1016/0009-2509(78)85120-3).
 
-**Wakao and Funazkri's correlation is published packed-bed data inverted again with a
-larger axial dispersion coefficient and an assumed limit `Sh = 2`. For a gas at `Re = 3`
-in a bed of five particle layers the larger coefficient raises `Sh` by a factor
-6.92 <!-- claim: gas_correction_Re3_Ldp5 --> over the plug-flow value; for a water-like liquid at
-`Re >= 3` it changes `Sh` by at most 1.39 % <!-- claim: liquid_correction_max_all_Ldp -->. The older
-gas correlation of Petrovic and Thodos, corrected in the same way with a bed voidage
-fitted to the paper's Figure 2, agrees with it to
-1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> on average over
-`100 <= Re <= 900`, where it was within 5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> without the
-correction, and overshoots it by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> at `Re = 10` in the
-same bed of five layers. Refitting the digitised liquid data returns alpha =
-1.10 <!-- claim: refit_liquid_alpha_beta_fixed --> when beta is held at the printed `0.6`. Use the
-correlation with the paper's dispersion coefficient, not with plug flow.**
+**Wakao and Funazkri's `Sh = 2 + 1.1 Sc^(1/3) Re^0.6` is published packed-bed data analysed
+again with a larger axial dispersion coefficient and an assumed limit `Sh = 2`. For a gas at low
+`Re` this raises `Sh` several times over the plug-flow value; for a water-like liquid at
+`Re >= 3` it changes `Sh` by at most 1.39 % <!-- claim: liquid_correction_max_all_Ldp -->. The
+older gas correlation of Petrovic and Thodos, corrected in the same way, comes within
+1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> of it on average for
+`100 <= Re <= 900` (ten particle layers, voidage fitted to the paper's Figure 2), but goes from too
+low to too high at `Re = 10`. The digitised liquid data return the printed 1.1 when the exponent is
+held at 0.6. Use the correlation with the paper's dispersion coefficient, not with plug flow or a
+tracer's.**
 
 The paper measures nothing: it takes thirty-five years of published packed-bed
 mass-transfer data, most of it inverted without axial dispersion, and inverts it again
@@ -70,9 +67,9 @@ which direction the recall loss biases a refit.
    (`Sc = 1000`) the largest `Sh/Sh'` correction over `3 <= Re <= 10^4` is
    1.33 % <!-- claim: liquid_correction_max --> at `L/d_p = 10` and
    1.39 % <!-- claim: liquid_correction_max_all_Ldp --> at most for `L/d_p` up
-   to `100`, both at the low end of the range. For acetone (`Sc = 160`), the lowest
-   Schmidt number of the paper's liquid data near `Re = 3`, it is up to
-   5.2 % <!-- claim: liquid_correction_max_acetone -->. For a gas at `Re = 3` and
+   to `100`, both at the low end of the range. For acetone (`Sc = 160`, the low end of its range in the paper's Table 2) it would be up to
+   5.2 % <!-- claim: liquid_correction_max_acetone --> if those runs reach `Re = 3`; the table prints
+   one range of `Re` for acetone, n-butyl alcohol and benzene together. For a gas at `Re = 3` and
    `L/d_p = 5` it is a factor 6.92 <!-- claim: gas_correction_Re3_Ldp5 -->.
 3. **The paper's own recalculation, redone from printed algebra.** Pushing
    Petrovic and Thodos' eq. (11) through eq. (7) twice (at their `Pe = 2`, then
@@ -84,18 +81,18 @@ which direction the recall loss biases a refit.
    97 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp40 --> for `L/d_p = 40`, at `Re = 30` by
    11 % <!-- claim: eq11_reanalysed_dev_Re30_Ldp5 --> and 22 % <!-- claim: eq11_reanalysed_dev_Re30_Ldp40 -->.
    Over the whole stated range of eq. (11), `3 <= Re <= 900`, the mean deviation at
-   `L/d_p = 10` is 43 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900 -->, against
+   `L/d_p = 10` is 44 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900 -->, against
    24 % <!-- claim: eq11_vs_eq12_mean_abs_dev_Re3_900 --> without the correction. The
    agreement above `Re = 100` depends on the fitted voidage `0.40`:
    2.9 % <!-- claim: eq11_reanalysed_mean_abs_dev_eps_lo --> at `0.39` and
-   4.8 % <!-- claim: eq11_reanalysed_mean_abs_dev_eps_hi --> at `0.42`. It does not test
+   4.8 % <!-- claim: eq11_reanalysed_mean_abs_dev_eps_hi --> at `0.42`; at each of these voidages the correction still lowers the deviation. It does not single out
    `E0/D_v = 20`: `E0/D_v = 25` gives 1.4 % <!-- claim: eq11_reanalysed_mean_abs_dev_E0_hi -->.
    Changing the bed height from
    `L/d_p = 10` to `40` moves the mean deviation over `100 <= Re <= 900` by
    0.24 % <!-- claim: eq11_reanalysis_Ldp_effect_mean --> of eq. (12).
 4. **The constants against the data they were fitted on.** Hold beta at the
    printed value and the 182 <!-- claim: n_fig3_markers --> Figure 3 markers
-   return alpha = 1.1000 <!-- claim: refit_liquid_alpha_beta_fixed --> with a standard error of
+   return alpha = 1.10 <!-- claim: refit_liquid_alpha_beta_fixed --> with an independent-error standard error of
    0.02 <!-- claim: refit_liquid_alpha_beta_fixed_se -->, so the digits beyond the second carry no
    information; across
    every erasure band and both axis calibrations it stays between
@@ -127,7 +124,7 @@ which direction the recall loss biases a refit.
 | the trend the paper claims for Figure 2, which separates the two | from `Re < 30` to `Re > 300` eq. (11)'s bias changes 39 points <!-- claim: fig2_span_difference --> more than eq. (12)'s, marker-bootstrap `95 %` interval 30 points <!-- claim: fig2_span_difference_ci_lo --> to 51 points <!-- claim: fig2_span_difference_ci_hi -->; the ratio, 3.5 <!-- claim: fig2_span_ratio_eq11_over_eq12 -->, is not resolved, since eq. (12)'s own change may be zero |
 | Figure 3's drawn line, refitted from its own ink | 1.107 <!-- claim: fig3_drawn_line_alpha_skew --> / 0.598 <!-- claim: fig3_drawn_line_beta_skew --> with the skew-corrected calibration, 1.126 <!-- claim: fig3_drawn_line_alpha_flat --> / 0.595 <!-- claim: fig3_drawn_line_beta_flat --> without |
 | free log-log fit of Figure 3 | alpha 1.344 <!-- claim: refit_liquid_alpha -->, beta 0.5496 <!-- claim: refit_liquid_beta -->; bin-bootstrap `95 %` interval of alpha 1.04 <!-- claim: refit_liquid_alpha_cluster_ci_lo --> to 1.53 <!-- claim: refit_liquid_alpha_cluster_ci_hi -->, which contains the printed value; that of beta, 0.508 <!-- claim: refit_liquid_beta_cluster_ci_lo --> to 0.599 <!-- claim: refit_liquid_beta_cluster_ci_hi -->, stops just short of `0.6` |
-| the printed pair tested jointly | passes with the bin bootstrap (p = 0.08 <!-- claim: refit_liquid_joint_p_cluster -->), fails with independent errors (F = 15.7 <!-- claim: refit_liquid_joint_F_iid --> on `(2, 180)` degrees of freedom) |
+| the printed pair tested jointly | not rejected at the 5 % level with the bin bootstrap (p = 0.08 <!-- claim: refit_liquid_joint_p_cluster -->), rejected with independent errors (F = 15.7 <!-- claim: refit_liquid_joint_F_iid --> on `(2, 180)` degrees of freedom); the bootstrap is the better model, since markers of one laboratory share an offset, but its p value depends on the bin width, so it does not confirm the pair |
 | its error model | quadratic term at ordinary t = 5.0 <!-- claim: refit_liquid_quadratic_term_z --> on 179 <!-- claim: refit_liquid_quadratic_dof --> degrees of freedom; bin-bootstrap standard error 2.5 <!-- claim: refit_liquid_cluster_se_inflation_alpha --> times the ordinary one |
 
 Deviations are `(model - measured)/measured`.
@@ -160,7 +157,7 @@ for eq. (1), in which the stagnant term E0 depends on the intraparticle diffusiv
 the Juttner (Thiele) modulus. Eq. (2), `E0/D_v = 20`, is its value for transfer
 controlled at the particle surface (evaporation, dissolution, a very fast reaction). For
 a slower reaction in a porous pellet take E0 from the chart of Wakao et al. (ref. 1 of
-the paper), which this page does not reproduce. Pairing eq. (12) with `D_ax = 0` for a
+the paper), which this page does not reproduce. Pairing eq. (12) with `D_ax = 0`, or with the inert-tracer coefficient of eq. (3), for a
 surface-controlled system puts back the error it was built to remove.
 
 ## Corrections
@@ -191,12 +188,19 @@ surface-controlled system puts back the error it was built to remove.
 - 2026-12-22: said eq. (11) re-analysed returns eq. (12) "over `100 <= Re <= 900`, nothing
   fitted", and that this is where "both correlations are inside their stated ranges". The
   bed voidage is fitted to a line of Figure 2, and both correlations are stated from
-  `Re = 3`. The agreement holds only from `Re = 100`, where eq. (11) is within
-  5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> without the correction; at `Re = 10` the corrected
-  eq. (11) overshoots by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> at `L/d_p = 5`.
+  `Re = 3`. The corrected eq. (11) is closer to eq. (12) than the uncorrected one from `Re = 30`
+  to `300` and overshoots it at low `Re`, at `Re = 10` by
+  55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> for `L/d_p = 5`; over `100 <= Re <= 900`
+  eq. (11) is within 5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> of it on average without the
+  correction.
 - 2026-12-22: said "The whole paper is one ratio" and "That predicts both halves of the
   paper's first conclusion". The ratio compares eq. (2) with `Pe = 2`; the conclusion
   compares it with `D_ax = 0`, where the convective term counts as well.
+- 2026-12-22: said that the printed pair is not rejected by Figure 3, and gave the stability of
+  alpha at fixed beta as the result. The verdict depends on the error model, and the stability is
+  no evidence for `0.6`: it is higher at `0.55`.
+- 2026-12-22: said that the liquid correction is small everywhere in the range. That was computed
+  for `Sc = 1000` only.
 - 2026-12-22: said "Use eq. (12) with eq. (2), never on its own" and gave it as conclusion 3 of
   the paper. That conclusion asks for eq. (1), whose stagnant term depends on the
   intraparticle diffusivity and the Juttner modulus; eq. (2) is its value for transfer
