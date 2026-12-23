@@ -19,10 +19,11 @@ READ_THIS_FIRST: >
   bilevel image enlarged 3x by Lanczos, in two column-halves per table half;
   the crop procedure is under `acquisition` and the enlargement quoted there is
   the same one.
-  THE PAPER TABULATES THE pH 6.0 RUN AND NO OTHER.  Its six pH levels are
-  compared only in figures (Figs. 4-11) and in Table III's fitted constants; the
-  raw (time, N) and (time, P) data for the other five pH levels are NOT PRINTED
-  ANYWHERE IN THE PAPER.  The search behind that claim is recorded under
+  THE PAPER TABULATES THE pH 6.0 RUN AND NO OTHER.  The other runs
+  appear in figures (Figs. 4 to 6: curves at pH 5.4 and 4.5; Fig. 7: points at all
+  but pH 5.6; Figs. 8, 9 and 11: points at all six levels) and in Table III's fitted
+  constants; the other five pH levels have NO TABLE.
+  The search behind that claim is recorded under
   negative_claims_and_how_they_were_checked.  Nothing here is digitised from a
   curve and no curve anywhere in this paper was traced.  (One figure READING is
   declared on the page and in the Table III sidecar: Fig. 10's lower panel was
@@ -124,9 +125,9 @@ negative_claims_and_how_they_were_checked:
     cross-reference on book p. 409, "can be seen from Table I11 and from
     Fig. 10".  The sixth case-insensitive hit is the word "unsuitable" on book
     p. 398 and is not a table.  All twenty rendered pages were then looked at
-    for ruled blocks; the only ones are on PDF pages 9, 10 and 18.  The raw data for pH 5.6, 5.4,
-    5.2, 4.8 and 4.5 appear only as plotted curves in Figs. 4-11, and the page
-    scopes them out on that basis rather than digitising them.
+    for ruled blocks; the only ones are on PDF pages 9, 10 and 18.  The runs at pH 5.6, 5.4,
+    5.2, 4.8 and 4.5 appear as curves and plotted points in the figures (Fig. 11
+    has the points behind alpha and beta), which the page does not digitise.
 
 license: >
   Transcription of a table of experimental measurements from a 1959 journal

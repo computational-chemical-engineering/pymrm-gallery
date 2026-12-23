@@ -2,10 +2,10 @@
   "page": "J4.4",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -37,6 +37,16 @@
     "beta_se_eq3": {
       "kind": "value",
       "value": 0.049837307446260894,
+      "rtol": 0.05
+    },
+    "alpha_refit_eq3_without_2p5h": {
+      "kind": "value",
+      "value": 2.230895771819696,
+      "rtol": 0.05
+    },
+    "beta_refit_eq3_without_2p5h": {
+      "kind": "value",
+      "value": 0.5233237042384085,
       "rtol": 0.05
     },
     "alpha_beta_corr_eq3": {
@@ -312,6 +322,13 @@
       "min_margin": 0.3,
       "note": "the printed pH 6.0 alpha and beta each within one standard error of the refit"
     },
+    "printed_pair_inside_one_se_without_2p5h": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.14603932270545983,
+      "min_margin": 0.1,
+      "note": "the same with the 2.5 h row left out of the fit"
+    },
     "crossover_two_routes_rel": {
       "kind": "bound",
       "value": 2.450389121788632e-05,
@@ -411,6 +428,12 @@
     ],
     "printed_beta_in_se": [
       "0.43"
+    ],
+    "alpha_refit_eq3_without_2p5h": [
+      "2.231"
+    ],
+    "beta_refit_eq3_without_2p5h": [
+      "0.523"
     ],
     "alpha_beta_corr_eq3": [
       "-0.89"
@@ -520,6 +543,12 @@
     ],
     "beta_se_eq3": [
       "Table II: the one-significant-figure t = 2.50 h row dropped",
+      "eqs. (2) and (3) fitted on the logarithmic plateau only (k >= 0.45)"
+    ],
+    "alpha_refit_eq3_without_2p5h": [
+      "eqs. (2) and (3) fitted on the logarithmic plateau only (k >= 0.45)"
+    ],
+    "beta_refit_eq3_without_2p5h": [
       "eqs. (2) and (3) fitted on the logarithmic plateau only (k >= 0.45)"
     ],
     "alpha_beta_corr_eq3": [
@@ -788,6 +817,10 @@
       "linear interpolation of k(t) and N(t) instead of monotone cubic"
     ],
     "printed_pair_inside_one_se": [
+      "Table III: alpha at pH 6.0 read 2.7 instead of 2.2",
+      "Table III: beta at pH 6.0 read 0.35 instead of 0.55"
+    ],
+    "printed_pair_inside_one_se_without_2p5h": [
       "Table III: alpha at pH 6.0 read 2.7 instead of 2.2",
       "Table III: beta at pH 6.0 read 0.35 instead of 0.55"
     ],
