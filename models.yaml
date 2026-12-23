@@ -8899,16 +8899,16 @@ models:
     slug: springer-zawodzinski-gottesfeld
     title: "Springer, Zawodzinski and Gottesfeld (1991): water balance and resistance of a PEM fuel cell membrane"
     description: >
-      Springer, Zawodzinski and Gottesfeld's PEM fuel cell membrane model: whether the
-      membrane results of Table I, alpha = 0.4 and R_mem = 0.285 Ohm cm2, follow from the
-      printed membrane equations with the printed interface water fractions. Only with
-      the drag counted once in Eqs. 23 and 24 and with the unprinted rho_dry/M_m root-found
-      (0.0016942 <!-- claim: r4_cf_star --> mol/cm3); read literally, Eq. 24 needs alpha
-      below 0.2262 <!-- claim: r5_literal_bound -->. At that root Eq. 26 on the
-      dry thickness gives R_mem = 0.27875 <!-- claim: r4_R_star --> Ohm cm2,
-      -2.19 <!-- claim: r4_R_gap_pct --> % against the printed 0.285, and the swollen
-      conduction path over the same dry extent gives 0.30470 <!-- claim: r6_R_swollen_star -->; the paper does not say
-      which it used.
+      Springer, Zawodzinski and Gottesfeld's PEM fuel cell membrane model, solved from the printed
+      equations with the printed interface water fractions of Table I. With the drag counted once in
+      Eqs. 23 and 24, the printed alpha = 0.4 fixes the unprinted rho_dry/M_m at
+      0.0016942 <!-- claim: r4_cf_star --> mol/cm3; read literally, Eq. 24 needs alpha
+      below 0.2262 <!-- claim: r5_literal_bound -->. The membrane resistance is then
+      0.27875 <!-- claim: r4_R_star --> Ohm cm2, -2.19 <!-- claim: r4_R_gap_pct --> % against the
+      printed 0.285; the cause of this gap is not established, and the paper's resistance at full hydration
+      (0.13, p. 2339) favours the dry coordinate over a current path stretched by the swelling. With the same
+      constant the membrane gives the water flux that the printed anode humidity of the paper's second operating
+      case implies with a deviation of 0.42 <!-- claim: r8_gap_xw1_pct --> %.
     section: J
     status: published
     page: pages/J3.6-springer-zawodzinski-gottesfeld/
