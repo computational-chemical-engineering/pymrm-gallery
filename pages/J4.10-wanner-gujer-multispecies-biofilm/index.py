@@ -1027,7 +1027,10 @@ TRY = D["steady_try"]
 print("lambda, 1/(m d); start: relax to, d; result of film.steady: autotrophs and inerts at the support, or the error")
 for lam_, runs_ in TRY.items():
     for t1_, q in runs_.items():
-        print(f"  {lam_:5.0f}  {t1_:5.0f}   " + (q["error"] if "error" in q else f"{q['f'][1]:.3f}, {q['f'][2]:.3f}; meets Eq. 33 within {100 * q['misfit']:.1f} % of the mean rate"))
+        err_ = q.get("error", "")
+        if err_ and "rejected" not in err_:  # which solver message appears depends on round-off
+            err_ = "no steady film: the solver stops (here " + err_.replace("(", "").replace(")", "") + ")"
+        print(f"  {lam_:5.0f}  {t1_:5.0f}   " + (err_ if err_ else f"{q['f'][1]:.3f}, {q['f'][2]:.3f}; meets Eq. 33 within {100 * q['misfit']:.1f} % of the mean rate"))
 assert all("error" in q[3000.0] and q[3000.0]["start"] > M.EQ33_MAX and any("error" not in r for r in q.values()) for q in TRY.values())
 say("At both coefficients the march to 3000 d ends on a film that `steady` rejects, while at least one earlier state leads to a film that passes. "
     "Where `steady` raises, start it from another state of `relax`. Do not take the end of the march instead: at 3000 d it fails the same check "
