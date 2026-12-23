@@ -63,6 +63,12 @@
       "rtol": 1e-06,
       "note": "closed-form arithmetic on appendix B"
     },
+    "ub_minus_u0_B": {
+      "kind": "value",
+      "value": 5.738655914658022,
+      "rtol": 1e-06,
+      "note": "closed-form arithmetic on appendix B"
+    },
     "grid_order_observed": {
       "kind": "bound",
       "value": 1.9999511757242392,
@@ -253,6 +259,9 @@
     "u0_fast_B": [
       "44.3"
     ],
+    "ub_minus_u0_B": [
+      "5.74"
+    ],
     "Vc_over_Vb_2d_C": [
       "0.218"
     ],
@@ -280,6 +289,9 @@
       "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
     ],
     "u0_fast_B": [
+      "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
+    ],
+    "ub_minus_u0_B": [
       "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
     ],
     "grid_order_observed": [
