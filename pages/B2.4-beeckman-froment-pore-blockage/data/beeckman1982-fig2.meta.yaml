@@ -1,0 +1,29 @@
+dataset_id: beeckman1982-fig2
+title: "Fig. 2: local coverage along the pore at five times, coke from A (a) and from B (b)"
+status: complete
+source:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1982
+  title: "Deactivation of Catalysts by Coke Formation in the Presence of Internal Diffusional Limitation"
+  container: "Industrial & Engineering Chemistry Fundamentals 21(3), 243-250"
+  doi: 10.1021/i100007a009
+  access: "institutional subscription (lawful access)"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+acquisition:
+  method: digitised
+  resolution: "600 ppi page image"
+  tool: "script digitise_1982.py (build notes, not in the repository): axes fitted to 18 printed ticks per panel, centre of each dark run in a pixel column; no model value enters"
+  figure: Figure 2, p. 245 (PDF p. 3)
+  operator: "Claude Opus 5.6 (assisted), build agent"
+  date: 2026-12-23
+  estimated_error: "0.006 in either axis; error on the axis ticks: panel a rms 0.0025, largest 0.0057; panel b rms 0.0010, largest 0.0018"
+columns:
+  - {name: panel, unit: "-", description: "a: coke from A; b: coke from B"}
+  - {name: curve, unit: "-", description: "1 to 5 in the order of the printed times: a .0366, .0848, .1649, .3372, .8711 h; b .0127, .0356, .0931, .4453, 8.420 h"}
+  - {name: z_over_L, unit: "-", description: "distance from the mouth over the pore length"}
+  - {name: coverage, unit: "-", description: "local coverage"}
+redistribution_basis: >
+  Numerical values are facts; extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The original figure or table image is not reproduced.
+notes: >
+  DIGITISED calculated curves, not measurements. Columns where two curves merge are left out (panel b: 0.7 to 0.9). The curves are assigned by their order, which does not cross.
