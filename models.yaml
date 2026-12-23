@@ -10248,12 +10248,12 @@ models:
       The multigrain model of olefin polymerisation on a solid catalyst: diffusion through the pores of a
       growing polymer particle and through the polymer shell round each catalyst fragment. The page tests the
       paper's criteria and regime maps against its own equations and Table I, computes the temperature rise at
-      its typical operating points, and follows a particle whose shells grow at their own rates. Whether growth
-      reduces the diffusion resistance from the start depends on how the particle grows: at the lowest pore
-      diffusivity of Table I a 60 um propylene slurry particle whose shells grow at their own rates first loses
-      between a quarter and three eighths of its rate if it shows about 1000 g/(g cat h), and about two
-      thirds if it shows 4000 (both by Eq. 42, without the film), the range covering the transport terms kept (quasi-steady, storage, film, an estimated monomer flow). The growth
-      balance is the page's own.
+      its typical operating points, and follows a particle whose shells grow at their own rates, the idea of the
+      multigrain model (Yermakov et al. 1970, as cited by the paper). A strongly diffusion-limited particle first
+      loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
+      the lowest pore diffusivity of Table I a 60 um propylene slurry particle, with monomer storage and an external
+      film, loses 30 % if it starts near 900 g/(g cat h) and 69 % if it starts near 2700, without storage and film
+      (starts of 1000 and 4000) 37 and 79 %. The rate falls for about 10 s. The growth balance was derived for the page.
     section: J
     status: published
     page: pages/J5.4-floyd-multigrain-model/
@@ -10270,7 +10270,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 4-12 digitised for this page; model curves of the paper, not measurements"}
     note: >
       Read in full from the page images (300 ppi). The catalyst density is not printed (2.0 g/cm3 chosen, inside the
-      window the drawn lines imply), and the paper prints no growth equation: the growing-shell balance is the page's own.
+      window the drawn lines imply), and the paper prints no growth equation: the growing-shell balance was derived for the page.
     related: [J5.1, J5.3, J5.6, B1.1, B1.4, B1.6, B3.2]
   - id: J5.6
     slug: smith-ewart-emulsion-polymerisation
