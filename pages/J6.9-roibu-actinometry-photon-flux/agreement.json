@@ -1,0 +1,1104 @@
+{
+  "page": "J6.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_gap": {
+      "kind": "bound",
+      "value": 0.009359320623024026,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "Table 3 from Table 2, 1e-8 Einstein/s; half units propagate to 0.0095 to 0.0098"
+    },
+    "c1_inside": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0003372813187235476,
+      "min_margin": 0.0001,
+      "note": "of 6 entries inside the propagated half units"
+    },
+    "c2_worst": {
+      "kind": "bound",
+      "value": 0.0002999999999999947,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "cm, eight readings of the norm against the printed 0.0882"
+    },
+    "c2_path": {
+      "kind": "value",
+      "value": 0.08822052018860302,
+      "rtol": 1e-05
+    },
+    "c2_flux": {
+      "kind": "value",
+      "value": 7.83534236792457,
+      "rtol": 1e-05
+    },
+    "c3_ratio": {
+      "kind": "bound",
+      "value": 1.049829664102499,
+      "min": 1.04,
+      "max": 1.06,
+      "basis": "chosen",
+      "note": "flux with chords over flux with one path, both fitted"
+    },
+    "c3_min": {
+      "kind": "bound",
+      "value": 1.0471010890032089,
+      "min": 1.04,
+      "max": 1.06,
+      "basis": "chosen",
+      "note": "lowest over base, equal weights and each row left out"
+    },
+    "c3_max": {
+      "kind": "bound",
+      "value": 1.0533164445276062,
+      "min": 1.04,
+      "max": 1.06,
+      "basis": "chosen",
+      "note": "highest of the same"
+    },
+    "c3_gain_pct": {
+      "kind": "value",
+      "value": 4.982966410249889,
+      "rtol": 0.001
+    },
+    "c3_path": {
+      "kind": "value",
+      "value": 0.08470380030874677,
+      "rtol": 1e-05
+    },
+    "c3_flux": {
+      "kind": "value",
+      "value": 8.22577484624633,
+      "rtol": 1e-05
+    },
+    "c3_corner_lo": {
+      "kind": "value",
+      "value": 1.0497525846377822,
+      "rtol": 0.0001
+    },
+    "c3_corner_hi": {
+      "kind": "value",
+      "value": 1.049906730114018,
+      "rtol": 0.0001
+    },
+    "c3_eps_move": {
+      "kind": "bound",
+      "value": 7.781972674014703e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "move of the ratio over the window of eps_avg"
+    },
+    "pattern_far": {
+      "kind": "bound",
+      "value": 0.00033669420774806724,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "ratio against 1.0498 with DIGITISED residence-time patterns, origin and intercept"
+    },
+    "c4_q_single": {
+      "kind": "bound",
+      "value": 0.3705107974746216,
+      "max": 3.6330885114190794,
+      "basis": "theory",
+      "note": "F(0.95; 4, 9)"
+    },
+    "c4_q_chords": {
+      "kind": "bound",
+      "value": 0.21411192704011114,
+      "max": 3.6330885114190794,
+      "basis": "theory",
+      "note": "F(0.95; 4, 9)"
+    },
+    "c4_q_cosm": {
+      "kind": "bound",
+      "value": 0.18957938075154296,
+      "max": 3.6330885114190794,
+      "basis": "theory",
+      "note": "F(0.95; 4, 9)"
+    },
+    "c4_q_normal": {
+      "kind": "bound",
+      "value": 2.4176508916054686,
+      "max": 3.4816586539015226,
+      "basis": "theory",
+      "note": "F(0.95; 5, 9), nothing fitted but the flux"
+    },
+    "c4_gap": {
+      "kind": "bound",
+      "value": 0.19188880291527433,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "percent, two fitted models, 3.04 to 11.74e-4 M"
+    },
+    "c5_half": {
+      "kind": "bound",
+      "value": 0.0483451405976934,
+      "min": 0.03,
+      "max": 0.07,
+      "basis": "chosen",
+      "note": "half width of the 95 % interval over the path"
+    },
+    "c5_lo": {
+      "kind": "value",
+      "value": 0.0840122368046604,
+      "rtol": 0.0001
+    },
+    "c5_hi": {
+      "kind": "value",
+      "value": 0.09254230370889972,
+      "rtol": 0.0001
+    },
+    "c5_chords_lo": {
+      "kind": "value",
+      "value": 0.08051352040242621,
+      "rtol": 0.0001
+    },
+    "c5_chords_hi": {
+      "kind": "value",
+      "value": 0.0890238210550157,
+      "rtol": 0.0001
+    },
+    "c5_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.0036423037088997162,
+      "min_margin": 0.0005,
+      "note": "0.0889 cm inside; margin in cm"
+    },
+    "c5_excluded": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.0055122368046603976,
+      "min_margin": 0.0005,
+      "note": "of 0.0785 and 0.1 cm; margin in cm"
+    },
+    "c6_p": {
+      "kind": "bound",
+      "value": 0.008504747292735607,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "normal beam against a fitted mean path, no light returned"
+    },
+    "c6_p_return": {
+      "kind": "bound",
+      "value": 0.17924167042489678,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the same with 4 % of the transmitted light returned"
+    },
+    "c6_p_value": {
+      "kind": "value",
+      "value": 0.008504747292735607,
+      "rtol": 0.001
+    },
+    "c6_p_return_value": {
+      "kind": "value",
+      "value": 0.17924167042489678,
+      "rtol": 0.001
+    },
+    "c6_drop_single": {
+      "kind": "bound",
+      "value": 0.05256723716381484,
+      "min": 0.0525,
+      "max": 0.0527,
+      "basis": "identity",
+      "note": "ratio of two printed entries of Table 2"
+    },
+    "c6_drop_chords": {
+      "kind": "value",
+      "value": 0.032846664017847305,
+      "rtol": 0.0001
+    },
+    "c6_flip_return": {
+      "kind": "value",
+      "value": 0.023124713400486108,
+      "rtol": 0.0001
+    },
+    "normal_gain_pct": {
+      "kind": "value",
+      "value": 9.223900684967724,
+      "rtol": 0.001
+    },
+    "normal_p": {
+      "kind": "value",
+      "value": 0.11817105460633846,
+      "rtol": 0.001
+    },
+    "excess_single_pct": {
+      "kind": "value",
+      "value": 12.32585496123615,
+      "rtol": 0.001
+    },
+    "excess_chords_pct": {
+      "kind": "value",
+      "value": 7.848228142446878,
+      "rtol": 0.001
+    },
+    "gamma_mu_flux": {
+      "kind": "value",
+      "value": 9.203474650393039,
+      "rtol": 0.0001
+    },
+    "exponential_flux": {
+      "kind": "value",
+      "value": 11.397393323789787,
+      "rtol": 0.0001
+    },
+    "gamma_same_flux": {
+      "kind": "value",
+      "value": 8.101878099674892,
+      "rtol": 0.0001
+    },
+    "return_flux": {
+      "kind": "value",
+      "value": 8.451110839051488,
+      "rtol": 0.0001
+    },
+    "cell_chords_pct": {
+      "kind": "value",
+      "value": 2.5077055327282736,
+      "rtol": 0.0001
+    },
+    "cell_single_pct": {
+      "kind": "value",
+      "value": 4.085872242638445,
+      "rtol": 0.0001
+    },
+    "cell_chords_flux": {
+      "kind": "value",
+      "value": 8.764198909938903,
+      "rtol": 0.0001
+    },
+    "cal_pct": {
+      "kind": "value",
+      "value": 1.7469075505048133,
+      "rtol": 0.001
+    },
+    "cal_se_pct": {
+      "kind": "value",
+      "value": 0.8870701750422239,
+      "rtol": 0.001
+    },
+    "s2_low_1": {
+      "kind": "value",
+      "value": 7.1553876092791295,
+      "rtol": 0.001
+    },
+    "s2_low_2": {
+      "kind": "value",
+      "value": 17.426823310325325,
+      "rtol": 0.001
+    },
+    "c7_ratio": {
+      "kind": "bound",
+      "value": 1.0491918025026756,
+      "min": 1.04,
+      "max": 1.06,
+      "basis": "chosen",
+      "note": "numerical column, DIGITISED spectrum"
+    },
+    "c7_path": {
+      "kind": "bound",
+      "value": 0.0002136481698376269,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "cm, against the printed 0.0889"
+    },
+    "c7_spread_pct": {
+      "kind": "value",
+      "value": 4.919180250267563,
+      "rtol": 0.001
+    },
+    "t3n_gap": {
+      "kind": "bound",
+      "value": 0.004139153166970999,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "numerical Table 3 from Table 2; the bound of c1_gap"
+    },
+    "eps_dig": {
+      "kind": "bound",
+      "value": 8779.006850274012,
+      "min": 8750.520864337162,
+      "max": 8780.284540746472,
+      "basis": "theory",
+      "note": "window of the printed products; DIGITISED spectrum"
+    },
+    "fig5_gap": {
+      "kind": "value",
+      "value": 0.014392994777947976,
+      "rtol": 0.01
+    },
+    "da_low": {
+      "kind": "value",
+      "value": 1.649841265114733,
+      "rtol": 0.0001
+    },
+    "da_high": {
+      "kind": "value",
+      "value": 7.02430562489518,
+      "rtol": 0.0001
+    },
+    "c8_A": {
+      "kind": "bound",
+      "value": 2.7924215515430615,
+      "min": 2.6,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "absorbance over the diameter, one-run gap 2 %"
+    },
+    "c8_A_value": {
+      "kind": "value",
+      "value": 2.7924215515430615,
+      "rtol": 0.0001
+    },
+    "c8_A_long": {
+      "kind": "value",
+      "value": 3.142593556913944,
+      "rtol": 0.0001
+    },
+    "c8_mM": {
+      "kind": "value",
+      "value": 3.6508841985168283,
+      "rtol": 0.0001
+    },
+    "c8_cell": {
+      "kind": "value",
+      "value": 2.880182544209926,
+      "rtol": 0.0001
+    },
+    "c8_A_run": {
+      "kind": "value",
+      "value": 3.2,
+      "rtol": 1e-06
+    },
+    "x_run_pct": {
+      "kind": "value",
+      "value": 27.577714592603954,
+      "rtol": 0.0001
+    },
+    "A_d_low": {
+      "kind": "value",
+      "value": 0.266456,
+      "rtol": 0.0001
+    },
+    "A_d_high": {
+      "kind": "value",
+      "value": 1.0290110000000001,
+      "rtol": 0.0001
+    },
+    "tilt_air_deg": {
+      "kind": "value",
+      "value": 30.992812812858055,
+      "rtol": 0.001
+    },
+    "noise_short_out": {
+      "kind": "value",
+      "value": 2.4447425408978196,
+      "rtol": 0.01,
+      "note": "percent, random error of the outlets, 3 to 33 s"
+    },
+    "noise_short_in": {
+      "kind": "value",
+      "value": 5.0332805096042765,
+      "rtol": 0.01,
+      "note": "percent, systematic error of the inlet, 3 to 33 s"
+    },
+    "noise_long_out": {
+      "kind": "value",
+      "value": 0.29300655358551286,
+      "rtol": 0.01,
+      "note": "percent, random error of the outlets, 33 to 330 s"
+    },
+    "noise_long_in": {
+      "kind": "value",
+      "value": 0.523921407050687,
+      "rtol": 0.01,
+      "note": "percent, systematic error of the inlet, 33 to 330 s"
+    },
+    "c8_dQ": {
+      "kind": "bound",
+      "value": 4.754504244976788,
+      "max": 5.117355029199225,
+      "basis": "theory",
+      "note": "rise of Q at 3.22 mM after the refit, F(0.95; 1, 9)"
+    },
+    "mM_even": {
+      "kind": "value",
+      "value": 3.358643191505779,
+      "rtol": 0.001
+    },
+    "mM_80": {
+      "kind": "value",
+      "value": 6.719303309299885,
+      "rtol": 0.001
+    },
+    "c9_flux": {
+      "kind": "bound",
+      "value": 0.0595183641565189,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "percent, refitted flux, worst of four diffusivities"
+    },
+    "c9_base_pct": {
+      "kind": "value",
+      "value": -0.030522346598638173,
+      "rtol": 0.02,
+      "atol": 0.001
+    },
+    "c10_laminar": {
+      "kind": "bound",
+      "value": -1.3286790870183696,
+      "min": -1.8,
+      "max": -0.9,
+      "basis": "chosen",
+      "note": "percent, path shift, D = 1e-5"
+    },
+    "c10_laminar_value": {
+      "kind": "value",
+      "value": -1.3286790870183696,
+      "rtol": 0.001
+    },
+    "c10_plug": {
+      "kind": "bound",
+      "value": 0.11116326058746573,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "percent, size of the path shift in plug flow"
+    },
+    "app_first": {
+      "kind": "value",
+      "value": -1.050107581935067,
+      "rtol": 0.001
+    },
+    "app_last": {
+      "kind": "value",
+      "value": -0.4669625178503334,
+      "rtol": 0.001
+    },
+    "r2_runs": {
+      "kind": "bound",
+      "value": 0.9999958842043505,
+      "min": 0.9999,
+      "basis": "chosen",
+      "note": "S against t, six runs, four diffusivities"
+    },
+    "c11_order": {
+      "kind": "bound",
+      "value": 1.8191159346118124,
+      "min": 1.6,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "self-convergence, 8, 16, 32 cells"
+    },
+    "c11_limit": {
+      "kind": "bound",
+      "value": 6.570258757898628e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "extrapolated value against the Galerkin route"
+    },
+    "closure": {
+      "kind": "bound",
+      "value": 1.8318679906315083e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "mole balance of the march"
+    },
+    "c12_low": {
+      "kind": "bound",
+      "value": 0.05370545843415653,
+      "min": 0.03360139289973159,
+      "basis": "chosen",
+      "note": "printed long/short ratio minus model, D = 1e-6; 2 s sqrt(1.25)"
+    },
+    "c12_base": {
+      "kind": "bound",
+      "value": 0.008882723058095454,
+      "max": 0.03360139289973159,
+      "basis": "chosen",
+      "note": "the same at D = 1e-5"
+    },
+    "long_base": {
+      "kind": "value",
+      "value": 1.007009697479802,
+      "rtol": 0.0001
+    },
+    "long_low": {
+      "kind": "value",
+      "value": 0.9621869621037409,
+      "rtol": 0.0001
+    },
+    "c12_edge": {
+      "kind": "value",
+      "value": 2.0907987162781034,
+      "rtol": 0.01
+    },
+    "c13_hi": {
+      "kind": "bound",
+      "value": 32.23761635684394,
+      "min": 30.8,
+      "max": 32.8,
+      "basis": "chosen",
+      "note": "percent, within 1 point of the printed 31.8"
+    },
+    "c13_lo": {
+      "kind": "bound",
+      "value": 3.692980441451532,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "percent, with the exponent as printed"
+    },
+    "I_4c": {
+      "kind": "value",
+      "value": 8.317981069819272,
+      "rtol": 0.0001
+    },
+    "I_4d": {
+      "kind": "value",
+      "value": 23.43815280242148,
+      "rtol": 0.0001
+    },
+    "X_4c": {
+      "kind": "value",
+      "value": 0.6186094733102103,
+      "rtol": 0.0001
+    },
+    "X330": {
+      "kind": "value",
+      "value": 0.6165310877393901,
+      "rtol": 1e-05
+    },
+    "fig2d_gap": {
+      "kind": "bound",
+      "value": 0.29817676150890904,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "points of conversion, 14 DIGITISED markers"
+    },
+    "c14_jac": {
+      "kind": "bound",
+      "value": 1.1091230785836675e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "largest relative error of checks.check_jacobian"
+    },
+    "c15_low": {
+      "kind": "bound",
+      "value": -2.916623361564641,
+      "max": -2.0,
+      "basis": "chosen",
+      "note": "percent, flux of the 8.1 mA run against mixed"
+    },
+    "c15_low_value": {
+      "kind": "value",
+      "value": -2.916623361564641,
+      "rtol": 0.001
+    },
+    "c15_r2": {
+      "kind": "bound",
+      "value": 0.9999902580106069,
+      "min": 0.9997,
+      "basis": "chosen",
+      "note": "R2 of S against t; the value printed for the 330 s run"
+    },
+    "rise_304": {
+      "kind": "value",
+      "value": 0.894709419265427,
+      "rtol": 0.001
+    },
+    "rise_834": {
+      "kind": "value",
+      "value": 0.5316612753220706,
+      "rtol": 0.001
+    },
+    "flow_short_2.8": {
+      "kind": "value",
+      "value": -0.06606686839827347,
+      "rtol": 0.01,
+      "atol": 0.0001
+    },
+    "flow_long_2.8": {
+      "kind": "value",
+      "value": -0.1595750581802169,
+      "rtol": 0.01,
+      "atol": 0.0001
+    },
+    "rise_s7c_pct": {
+      "kind": "bound",
+      "value": 5.396641574985539,
+      "min": 5.35,
+      "max": 5.45,
+      "basis": "chosen",
+      "note": "two DIGITISED markers of SI Fig. S7c; 5.4 printed on SI p. 7"
+    },
+    "fall_s8_pct": {
+      "kind": "bound",
+      "value": -8.201817312290782,
+      "min": -8.3,
+      "max": -8.1,
+      "basis": "chosen",
+      "note": "two DIGITISED markers of SI Fig. S8"
+    },
+    "id_scaling": {
+      "kind": "bound",
+      "value": 2.631228568361621e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "eps_avg enters only as a product with the path"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_gap": [
+      "Table 3 read at 0.0889 instead of 0.0882 cm"
+    ],
+    "c1_inside": [
+      "Table 3 read at 0.0889 instead of 0.0882 cm"
+    ],
+    "c2_worst": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c2_path": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c2_flux": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c3_ratio": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm"
+    ],
+    "c3_min": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm"
+    ],
+    "c3_max": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm"
+    ],
+    "c3_gain_pct": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c3_path": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c3_flux": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c3_eps_move": [
+      "window of eps_avg taken as 5 % either way"
+    ],
+    "c4_q_single": [
+      "no free path: every model held at 0.1 cm"
+    ],
+    "c4_q_chords": [
+      "no free path: every model held at 0.1 cm"
+    ],
+    "c4_q_normal": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "normal beam read as one path 0.0785 cm",
+      "replicate scatter 0.5 % instead of 1.5 %"
+    ],
+    "c4_gap": [
+      "chords uniform in angle instead of in offset",
+      "no free path: every model held at 0.1 cm",
+      "gap of the two models taken up to 3.22 mM"
+    ],
+    "c5_half": [
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled"
+    ],
+    "c5_lo": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c5_hi": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c5_chords_lo": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c5_chords_hi": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c5_holds": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "c5_excluded": [
+      "replicate scatter tripled"
+    ],
+    "c6_p": [
+      "no free path: every model held at 0.1 cm",
+      "replicate scatter doubled",
+      "replicate scatter tripled"
+    ],
+    "c6_p_return": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "no light returned where 4 % is assumed"
+    ],
+    "c6_p_value": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "normal beam read as one path 0.0785 cm",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c6_p_return_value": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "no light returned where 4 % is assumed",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c6_drop_single": [
+      "trend of Table 2 read at 0.0882, not 0.0785 cm"
+    ],
+    "c6_drop_chords": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "normal_gain_pct": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "no free path: every model held at 0.1 cm",
+      "normal beam read as one path 0.0785 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "normal_p": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "normal beam read as one path 0.0785 cm",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "replicate scatter doubled",
+      "replicate scatter tripled",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "excess_single_pct": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "excess_chords_pct": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c7_ratio": [
+      "half of the light on one path, half on chords"
+    ],
+    "c7_path": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "c7_spread_pct": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "half of the light on one path, half on chords",
+      "photon weights instead of energy weights"
+    ],
+    "t3n_gap": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "eps_dig": [
+      "photon weights instead of energy weights"
+    ],
+    "fig5_gap": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "photon weights instead of energy weights"
+    ],
+    "da_low": [
+      "photon weights instead of energy weights",
+      "channel 77 cm long"
+    ],
+    "da_high": [
+      "photon weights instead of energy weights",
+      "channel 77 cm long"
+    ],
+    "A_d_low": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "A_d_high": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "tilt_air_deg": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products",
+      "sensitivity: index 1.45 in place of the CHOSEN 1.375"
+    ],
+    "c13_hi": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "last on-line run taken at 0.5 ml/min",
+      "8.1 mA run at 11.7e-4 M (caption of Fig. 4d)"
+    ],
+    "c13_lo": [
+      "last on-line run taken at 0.5 ml/min"
+    ],
+    "I_4c": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "I_4d": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "X_4c": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "X330": [
+      "Table 2 taken as evaluated at 0.1 cm"
+    ],
+    "fig2d_gap": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "last on-line run taken at 0.5 ml/min"
+    ],
+    "c3_corner_lo": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords"
+    ],
+    "c3_corner_hi": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords"
+    ],
+    "pattern_far": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords"
+    ],
+    "c6_flip_return": [
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "replicate scatter 0.5 % instead of 1.5 %",
+      "eps_avg 9200, outside the printed products"
+    ],
+    "c8_A": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "c8_A_value": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "c8_A_long": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "c8_mM": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "c8_cell": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "c8_A_run": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "x_run_pct": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "noise_short_out": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "noise_short_in": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "noise_long_out": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "noise_long_in": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "c8_dQ": [
+      "chords uniform in angle instead of in offset",
+      "added run at 5.0 instead of 3.22 mM"
+    ],
+    "rise_s7c_pct": [
+      "SI Figs. S7c, S8 read from the second marker"
+    ],
+    "fall_s8_pct": [
+      "SI Figs. S7c, S8 read from the second marker"
+    ],
+    "c4_q_cosm": [
+      "no free path: every model held at 0.1 cm"
+    ],
+    "gamma_mu_flux": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "exponential_flux": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "gamma_same_flux": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "return_flux": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "cell_chords_pct": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "cell_single_pct": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "cell_chords_flux": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "cal_pct": [
+      "first three points of SI Fig. S3 left out"
+    ],
+    "cal_se_pct": [
+      "first three points of SI Fig. S3 left out"
+    ],
+    "s2_low_1": [
+      "SI Fig. S2 against 28381 x 0.073 per M"
+    ],
+    "s2_low_2": [
+      "SI Fig. S2 against 28381 x 0.073 per M"
+    ],
+    "id_scaling": [
+      "concentrations, not eps_avg, 10 % off in the fit"
+    ],
+    "c11_order": [
+      "own cell counted fully in the ray"
+    ],
+    "c11_limit": [
+      "outlet taken as the area mean, not the flow mean",
+      "own cell counted fully in the ray"
+    ],
+    "closure": [
+      "outlet taken as the area mean, not the flow mean"
+    ],
+    "mM_even": [
+      "added run with 8 replicates"
+    ],
+    "mM_80": [
+      "added run with 8 replicates"
+    ],
+    "c14_jac": [
+      "ray matrix transposed in the Jacobian"
+    ],
+    "c9_flux": [
+      "channel runs read with the path held"
+    ],
+    "c9_base_pct": [
+      "plug and laminar profiles exchanged",
+      "channel runs read with the path held"
+    ],
+    "c10_laminar": [
+      "plug and laminar profiles exchanged",
+      "channel runs read with the path held"
+    ],
+    "c10_laminar_value": [
+      "plug and laminar profiles exchanged",
+      "channel runs read with the path held"
+    ],
+    "c10_plug": [
+      "plug and laminar profiles exchanged"
+    ],
+    "app_first": [
+      "plug and laminar profiles exchanged"
+    ],
+    "app_last": [
+      "plug and laminar profiles exchanged"
+    ],
+    "r2_runs": [
+      "conversion instead of S against time"
+    ],
+    "rise_304": [
+      "plug and laminar profiles exchanged"
+    ],
+    "rise_834": [
+      "plug and laminar profiles exchanged"
+    ],
+    "flow_short_2.8": [
+      "plug and laminar profiles exchanged"
+    ],
+    "flow_long_2.8": [
+      "plug and laminar profiles exchanged"
+    ],
+    "c12_low": [
+      "330 s run: D = 5e-6 for 1e-6, 1e-6 for 1e-5"
+    ],
+    "c12_base": [
+      "330 s run: D = 5e-6 for 1e-6, 1e-6 for 1e-5"
+    ],
+    "long_base": [
+      "330 s run: D = 5e-6 for 1e-6, 1e-6 for 1e-5"
+    ],
+    "long_low": [
+      "330 s run: D = 5e-6 for 1e-6, 1e-6 for 1e-5"
+    ],
+    "c12_edge": [
+      "limit of D with half the scatter"
+    ],
+    "c15_low": [
+      "8.1 mA run with D = 5e-5 cm2/s"
+    ],
+    "c15_low_value": [
+      "8.1 mA run with D = 5e-5 cm2/s"
+    ],
+    "c15_r2": [
+      "conversion instead of S against time"
+    ]
+  },
+  "rows": {
+    "defined": 35,
+    "recorded": 35
+  }
+}

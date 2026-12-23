@@ -1,0 +1,75 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J6.9
+slug: roibu-actinometry-photon-flux
+title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
+section: J
+status: planned
+tier: T2
+priority: P1
+structures: [S2, S6]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Roibu, A.", "Fransen, S.", "Leblebici, M. E.", "Meir, G.", "Van Gerven, T.", "Kuhn, S."]
+  year: 2018
+  title: "An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow photo microreactors"
+  container: "Scientific Reports 8, 5421"
+  doi: "10.1038/s41598-018-23735-2"
+  note: >
+    Read from the page images (page = PDF page), with its supplement (13 pages, cited as SI p. n): Eqs. 1-8
+    (p. 5), Eqs. 9-13 and Table 2 (p. 6), Fig. 4 (p. 7), the 330 s run, the 8.1 mA run and the fit of the path
+    (p. 8), Table 3 and the geometry (p. 9); SI pp. 3, 7, 8, 12 and 13. The light models with chords, the
+    intervals, the design rule and the resolved channel are the page's own. No PDF and no page image is stored
+    in the repository.
+
+origin_not_consulted:
+  - authors: ["Sumi, T.", "Takagi, Y.", "Yagi, A.", "Morimoto, M.", "Irie, M."]
+    year: 2014
+    container: "as cited by Roibu et al. (2018), reference 18"
+    note: "Source of the quantum yield (Eq. 7) and of the absorption coefficient at 562 nm; read second hand."
+  - authors: ["Aillet, T.", "Loubière, K.", "Prat, L.", "Dechy-Cabaret, O."]
+    year: 2015
+    container: "AIChE Journal 61, 1284, as cited by Roibu et al. (2018), reference 1 of the supplement"
+    note: "Source of the Fo and Damköhler criteria and of the statement on one absorbing species (SI pp. 12 and 13); read second hand."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 95
+datasets:
+  - roibu-2018-tables-2-3.csv
+  - roibu-2018-fig2b.csv
+  - roibu-2018-fig2d.csv
+  - roibu-2018-fig4c.csv
+  - roibu-2018-fig4d.csv
+  - roibu-2018-fig5.csv
+  - roibu-2018-si-figs2-s3.csv
+  - roibu-2018-si-figs7c-s8.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the channel rows come from a Galerkin method with another time integrator"
+  - "the resolved channel at large diffusivity against the mixed equation"
+  - "the closed form of the chord integral against quadrature"
+  - "Table 3 of the paper from its Table 2; digitised figures against printed numbers"
+  - "each claim has a break row that moves it, the identities included"
+
+adds: >
+  To the headline nothing: the light models, fits and statistics are NumPy and SciPy. pymrm supplies
+  construct_grad, construct_div and newton for the channel cross-section with laminar flow, diffusion and light
+  absorbed along each ray, which the paper does not have, and checks.check_jacobian, checks.observed_orders and
+  checks.find_roots.
+
+agreement: >
+  Table 3 follows from Table 2 inside the rounding of both, and the fitted path is the printed one. The values
+  are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no average absorption coefficient, no average quantum yield, no error of the path and no
+  norm of its fit: each is CHOSEN or scored as a reading. The flux depends on the light model, and the table
+  alone gives no upper limit. The recommended run has an absorbance over the diameter of at least 3.2 <!-- claim: c8_A_run -->
+  and a conversion of 28 % or less, which is 33 to 330 s with the light of Table 2. The channel is straight; bends are not modelled. The diffusivity is an assumption
+  of the supplement. Points read from figures are digitised and carry no headline.
