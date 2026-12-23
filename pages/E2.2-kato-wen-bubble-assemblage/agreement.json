@@ -1134,6 +1134,97 @@
       "value": 0.9956017994983299,
       "rtol": 1e-09
     },
+    "prof_rms_A_fig4_12p7": {
+      "kind": "value",
+      "value": 0.22060926890645818,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig4_12p7": {
+      "kind": "value",
+      "value": 0.044259518188985145,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_A_fig4_19p3": {
+      "kind": "value",
+      "value": 0.15976291957844585,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig4_19p3": {
+      "kind": "value",
+      "value": 0.054831145575711435,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_A_fig4_35p3": {
+      "kind": "value",
+      "value": 0.13488729833817364,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig4_35p3": {
+      "kind": "value",
+      "value": 0.08528798230974614,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_A_fig5_8p6": {
+      "kind": "value",
+      "value": 0.04291396812535464,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig5_8p6": {
+      "kind": "value",
+      "value": 0.017975017241961107,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_A_fig5_5p9": {
+      "kind": "value",
+      "value": 0.06536927003580416,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig5_5p9": {
+      "kind": "value",
+      "value": 0.022292241022415997,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_A_fig5_4p4": {
+      "kind": "value",
+      "value": 0.08161346527255221,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig5_4p4": {
+      "kind": "value",
+      "value": 0.014144449675238384,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_A_fig5_3p1": {
+      "kind": "value",
+      "value": 0.09722813040957959,
+      "rtol": 1e-06,
+      "note": "rms distance of reading A at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_rms_E_fig5_3p1": {
+      "kind": "value",
+      "value": 0.00785347587220977,
+      "rtol": 1e-06,
+      "note": "rms distance of reading E at 1.0 cm from the digitised bubble-phase curve"
+    },
+    "prof_n_nearer_E": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.024938950883393533,
+      "min_margin": 0.01,
+      "note": "curves of Figs 4 and 5 nearer to reading E than to A, of 7 (u_mf of Fig. 5 taken as 2.1 cm/s); margin = smallest difference of the two rms distances"
+    },
     "u_dx_plus_lewis_6p15": {
       "kind": "value",
       "value": 0.0035235788319335493,
@@ -3264,6 +3355,145 @@
       "compartments twice the bubble diameter (s = 0.5)",
       "plug-flow compartments, exp(-R_n)"
     ],
+    "prof_rms_A_fig4_12p7": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm"
+    ],
+    "prof_rms_E_fig4_12p7": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm"
+    ],
+    "prof_rms_A_fig4_19p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm"
+    ],
+    "prof_rms_E_fig4_19p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm"
+    ],
+    "prof_rms_A_fig4_35p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm"
+    ],
+    "prof_rms_E_fig4_35p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm"
+    ],
+    "prof_rms_A_fig5_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_E_fig5_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_A_fig5_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_E_fig5_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_A_fig5_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_E_fig5_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_A_fig5_3p1": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_rms_E_fig5_3p1": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Figs 4 and 5: first compartment 2 cm",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
+    "prof_n_nearer_E": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "Fig. 5: u_mf 1.5 cm/s in place of 2.1"
+    ],
     "u_dx_plus_lewis_6p15": [
       "eq 14: F_0 = 110/D_B (interchange x 10)",
       "eq 7: coefficient 1.4 read 2.8",
@@ -3924,7 +4154,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 24,
+    "recorded": 24
   }
 }

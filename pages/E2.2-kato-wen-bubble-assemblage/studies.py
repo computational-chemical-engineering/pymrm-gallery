@@ -45,6 +45,8 @@ class Cfg:
     tvd: bool = False              # linear-upwind (second-order) bubble fluxes in the pymrm route
     freeze_first: bool = False     # first cell kept at its 100-cell width on every level (pymrm route)
     lp_half_scale: float = 1.0     # half unit of D_B cal in the LP route only
+    fig5_umf: float = None         # Fig. 5's u_mf [cm/s] (None: Fig. 3's lower panel; not printed with Fig. 5)
+    prof_dh1: float = None         # first compartment of the Figs 4 and 5 profiles [cm] (None: printed 1.0)
     t4_u_half: float = 0.5         # uncertainty of the Table 4 velocities [cm/s] in the slope-window overlap
 
 
@@ -56,6 +58,7 @@ FIELDS = {
     "r3_first_compartment": _MODEL + ("cloud_exp",),
     "r4_staging": _MODEL,
     "r5_emulsion": _MODEL + ("ue_range", "exchange_scale", "exchange_asym", "tvd", "freeze_first"),
+    "r6_profiles": _MODEL + ("fig5_umf", "prof_dh1"),
 }
 
 
@@ -376,6 +379,50 @@ def r3_first_compartment(PR, cfg=C0):
     out["rC_margin"] = min(abs(v - SPREAD_MIN) for v in out["_rC_values"])
     out["_xsA"], out["_xsC"], out["_xsE"], out["_sQ"] = xsA, xsC, xsE, sQ
     return out
+
+
+# --- Figs 4 and 5: the drawn bubble-phase profiles ------------------------------------------------------------------
+def profile(p, cfg, reading, middle=False):
+    """Heights over L_mf and bubble-phase concentrations of one cascade, from the feed (0, 1) to the bed top.
+
+    Each compartment's concentration is placed at its upper end, or at its middle when ``middle`` is set.
+    """
+    rows = casc(p, cfg, reading=reading, keep=True)["rows"]
+    dh = np.array([t["dh"] for t in rows])
+    h = np.cumsum(dh) - (dh / 2.0 if middle else 0.0)
+    R = np.array([t["R"] for t in rows])
+    c = np.cumprod(np.exp(-R) if cfg.plug else 1.0 / (1.0 + R))
+    return np.concatenate([[0.0], h / p["Lmf"]]), np.concatenate([[1.0], c])
+
+
+def r6_profiles(PR, cfg=C0, middle=False):
+    """Rms distance of readings A and E from the bubble-phase curves of Figs 4 and 5 (``PR["fig45"]``)."""
+    out, curves, rms = {}, {}, []
+    for (fig, r), g in PR["fig45"].groupby(["figure", "u_over_umf"], sort=False):
+        name = "lewis" if fig == "Fig 4" else "koba"
+        c = dict(PR["cond"][name]["val"], Lmf=float(g.L_mf_cm.iloc[0]), k=float(g.k_per_s.iloc[0]))
+        if fig == "Fig 5" and cfg.fig5_umf is not None:
+            c["umf"] = cfg.fig5_umf
+        t = f"{fig.replace(' ', '').lower()}_{r:.1f}".replace(".", "p")
+        e = {}
+        for rd in ("A", "E"):
+            h, cb = profile(state(PR, cfg, name, r, c=c, dh1=cfg.prof_dh1, first_only=rd == "E"), cfg, rd, middle)
+            e[rd] = float(np.sqrt(np.mean((np.interp(g.h_over_Lmf, h, cb) - g.Cb_over_C0) ** 2)))
+            out[f"prof_rms_{rd}_{t}"] = e[rd]
+            curves[(fig, r, rd)] = (h, cb)
+        rms.append(e["A"] - e["E"])
+    out["prof_n_nearer_E"] = sum(1 for d in rms if d > 0.0)
+    out["prof_margin"] = min(abs(d) for d in rms)
+    out["_n_fig5"] = sum(1 for d, k_ in zip(rms, list(curves)[::2]) if k_[0] == "Fig 5" and d > 0.0)
+    out["_curves"] = curves
+    return out
+
+
+def eq13_ue(PR, name, r, alpha, cfg=C0):
+    """Eq 13 (p. 1358): u_e/u_mf for the wake fraction ``alpha``, bed state of reading A, u_b at the mean bubble size."""
+    p = state(PR, cfg, name, r)
+    ub = M.rise_velocity(p["Dbar"], p["c_ub"], p["g"])
+    return 1.0 - cfg.eps * alpha * p["d0"] * ub / (p["umf"] * (1.0 - p["d0"] - alpha * p["d0"]))
 
 
 # --- R4 staging --------------------------------------------------------------------------------------------------
