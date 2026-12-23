@@ -18,8 +18,8 @@ $kc_0\tau$ = 10 <!-- claim: bracket_gap_peak_K_n2 --> (rate constant times feed 
 mean residence time). At $kc_0\tau = 50$ it is only
 4.0 <!-- claim: bracket_gap_K50_points_n2 --> points, but the unconverted fraction differs by a
 factor 2.1 <!-- claim: bracket_max_ratio_hi_over_lo -->. For a rate law whose curvature changes
-sign, such as one with strong inhibition by the reactant, the two are not bounds: two
-well-mixed tanks with the same RTD can convert more than both.**
+sign, such as one with strong inhibition by the reactant, the two need not be bounds: in one
+computed case two well-mixed tanks with the same RTD convert more than both.**
 
 The page uses the two states as bounds only for a rate whose curvature keeps one sign
 over the concentrations that occur. That is a condition of use, not a theorem of the
@@ -95,10 +95,11 @@ closed discrete balance, the whole profile as one Newton system, and the operato
 stack that extends to problems a backward march cannot do, such as axial dispersion or
 a countercurrent second phase. Side feeds and a measured RTD do not need it:
 Zwietering recommends the march for a tracer curve (his p. 9). `MaxMixedness` takes
-another RTD as a function `w(x)`; its domain must end where the record ends, and its
-source is taken from the face values of `w`, because $E$ at the cell centres costs
+another RTD as a function `w(x)`; its domain must end where `w` first reaches
+zero, at the latest where the record ends, and its source is taken from the face values of `w`, because $E$ at the cell centres costs
 8.0e-3 <!-- claim: laminar_error_source_at_centres --> in $c_e/c_0$ for an RTD with a jump
-(laminar tube, $K = 1$, 800 cells to $X = 20$).
+(laminar tube, $K = 1$, 800 cells to $X = 20$; the error depends on where the jump
+falls in its cell).
 
 The dashes in Zwietering's maximum-mixedness rows are filled in. He integrated
 eq. (31) only for $K = 5, 10, 20, 30$.
@@ -135,6 +136,8 @@ insensitivity belongs to the domain length rather than to the check.
 
 ## Corrections
 
+- 2026-12-23: called the conservative form of eq. (31) this page's reformulation. It is
+  Zwietering's own balance over a slice (p. 9), from which he derives eq. (31).
 - 2026-12-23: stated that the page reproduces all 44 conversions and all 8 degrees of
   segregation. 40 <!-- claim: tables_within_0p001_interchanged --> conversions agree within 0.001 and
   7 <!-- claim: J_reproduced_within_1e-4 --> degrees of segregation within 1e-4, two of which are 1

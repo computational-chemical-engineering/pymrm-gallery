@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Zwietering's micromixing bounds: what a residence-time distribution cannot tell you"
-# description: "For a power-law rate of order other than one, complete segregation and maximum mixedness bracket the conversion for a given RTD. For second order and two equal tanks the gap is at most 5.4 points of conversion, near kc0*tau = 10; the ratio of the exit concentrations keeps growing, to 2.1 at kc0*tau = 50."
+# description: "For a power-law rate of order other than one Zwietering gives two limits on the conversion for a given RTD, complete segregation and maximum mixedness. For second order and two equal tanks the gap is at most 5.4 points of conversion, near kc0*tau = 10; the ratio of the exit concentrations keeps growing, to 2.1 at kc0*tau = 50."
 # categories: [sec:A, struct:S1, struct:S3, struct:S5, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-05
 # ---
@@ -35,8 +35,8 @@
 # $kc_0\tau = 10$ (rate constant times feed concentration times mean residence time).
 # At $kc_0\tau = 50$ it is only 4.0 points, but the unconverted fraction differs by a
 # factor 2.1. For a rate law whose curvature changes sign, such as one with strong
-# inhibition by the reactant, the two are not bounds: two well-mixed tanks with the
-# same RTD can convert more than both.**
+# inhibition by the reactant, the two need not be bounds: in one computed case two
+# well-mixed tanks with the same RTD convert more than both.**
 #
 # Four gallery pages treat the residence-time distribution as the answer.
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) asks what boundary conditions
@@ -1249,7 +1249,9 @@ display(Markdown(
     f"$\\gamma = {2 / A_INH:.2f}$. With $A = 2$, where the curvature keeps one sign, "
     f"the same tanks lie {-INH_MILD['outside']:.2f} points inside the pair. One "
     f"counterexample shows that the condition cannot be dropped; it does not prove that "
-    f"the pair bounds every reactor when the condition holds."))
+    f"the pair bounds every reactor when the condition holds. The distance depends on "
+    f"$K$: with $A = {A_INH:g}$ the same tanks lie {inhibited(A_INH, K=20.0)['outside']:.1f} points "
+    f"outside the pair at $K = 20$ and {-inhibited(A_INH, K=40.0)['outside']:.1f} points inside at $K = 40$."))
 
 # %% [markdown]
 # ### 8. Another residence-time distribution
@@ -1861,8 +1863,8 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # So it matters most when the residual reactant has a specification.
 #
 # For a rate whose curvature changes sign (strong inhibition by the
-# reactant), compute the two states with `rate_states`, but do not call them
-# bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
+# reactant), compute the two states (`rate_states` does it for any rate law, but only
+# for the RTD of $n$ equal tanks), but do not call them bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
 # 66.6 % while the two states give 49.5 % and 62.3 %.
 #
 # **How to reuse the solver.** The Erlang pair here is only the example Zwietering
@@ -1871,12 +1873,17 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # the operators and the solver do not change. Complete segregation is the integral of
 # $E(x)$ times `batch(x, K, p)`. The conditions and habits to carry over:
 #
-# - **End the domain where the record ends.** Beyond it $w = 0$ and the Jacobian is
-#   singular; validation section 8 shows Newton stopping on it.
+# - **End the domain where $w$ first reaches zero**, at the latest where the record
+#   ends: cut off a tail of zeros. Beyond that point the Jacobian is singular;
+#   validation section 8 shows Newton stopping on it.
+# - **Interpolate a sampled $w$ with a monotone cubic**
+#   (`scipy.interpolate.PchipInterpolator`), not linearly, and check the answer on
+#   every second sample: refining the cells does not show the error of the sampling.
 # - **Take the cell source from the face values of $w$**, the default when `w` is given:
 #   `-np.diff(w_f)/np.diff(x_f)`. With $E$ at the cell centres an RTD with a jump costs
-#   8.0e-3 in $c_e/c_0$ (laminar tube, $K = 1$, 800 cells to $X = 20$), and on
-#   finer grids that error does not fall at second order.
+#   8.0e-3 in $c_e/c_0$ (laminar tube, $K = 1$, 800 cells to $X = 20$);
+#   the error depends on where the jump falls in its cell, so it does not fall steadily
+#   with the grid.
 # - **Integrate backwards.** Forward integration of eq. (31) blows up; the break
 #   table shows the adaptive solver stopping. In the conservative formulation this
 #   is automatic: it is just the sign of the face velocity.
