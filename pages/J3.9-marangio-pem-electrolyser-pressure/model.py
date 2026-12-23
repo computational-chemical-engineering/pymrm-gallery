@@ -75,6 +75,7 @@ class Config:
     flat_pe: tuple = (3.0, 1.0)    # (Peo, Ppe) of the flat-state test
     cathode: str = "leave only"    # or "wet": liquid at the cathode face, water may enter
     wet_run: str = "wet"           # cathode row of the test with liquid at the cathode face
+    bar_factor: float = 1.0        # half bar of Fig. 19 used, over the drawn one
     open_tol: float = 1e-3         # V rms, how closely a curve must be redrawn for its i0cat to count
     face: str = "central"          # or "upwind": face value in the drag and Darcy terms
     T_fv: float = 313.15           # K, finite-volume route of the membrane resistance only
@@ -473,6 +474,10 @@ def study_curves(cfg, data):
     pts = measured(cfg, data, "B")
     gap = float(np.interp(cfg.i_read, pts[0], pts[1]) - np.interp(cfg.i_read, *drawn(data, "19", 40, 70)))
     out |= {"gap_measured_B_mV": 1e3 * gap, "ratio_measured_40": (dict(cfg.printed_step)[40] + gap) / nernst(cfg, 313.15, 7.0)}
+    # the same with the 7 MPa end moved to the lower and upper end of the drawn bar, linear between points
+    bar = cfg.bar_factor * float(np.interp(cfg.i_read, pts[0], pts[2]))
+    span = bar / nernst(cfg, 313.15, 7.0)
+    out |= {"half_bar_B_mV": 1e3 * bar, "ratio_bar_low_40": out["ratio_measured_40"] - span, "ratio_bar_high_40": out["ratio_measured_40"] + span}
     # reading of Carmo et al. (2013), Table 6
     T, (ia, ic) = 313.15, cfg.carmo
     ic = 0.0604 if cfg.carmo_an_only else ic
@@ -749,7 +754,7 @@ def study_conductivity(cfg, data):
 def study_water(cfg, data):
     """R6: flat state, current of zero net flux."""
     i_max = float(measured(cfg, data, "B")[0].max())
-    out = {"i_c": current_zero_flux(cfg, cfg.dP_ic), "i_max_B": i_max}
+    out = {"i_c": current_zero_flux(cfg, cfg.dP_ic), "i_c_1MPa": current_zero_flux(cfg, cfg.dP_low), "i_max_B": i_max}
     out |= {"c15_ratio": out["i_c"] / i_max, "K_flip": cfg.K_darcy * i_max / out["i_c"], "nd_flip": cfg.nd * out["i_c"] / i_max}
     w = []
     for pair in PAIRS:
