@@ -16,29 +16,30 @@
 
 # %% [markdown]
 # ---
-# title: "Maxwell–Stefan diffusion in zeolite micropores: with a Langmuir isotherm, confinement decides which diffusivity is constant"
-# description: "The Fick diffusivity in a zeolite is the Maxwell–Stefan one times a thermodynamic factor read off the isotherm. With a Langmuir isotherm that factor carries the whole loading dependence for weakly confined molecules; for strongly confined ones it cancels against a mobility that falls with loading, and the Fick diffusivity is the constant one."
+# title: "Maxwell–Stefan diffusion in zeolite micropores: which diffusivity is constant under weak and under strong confinement"
+# description: "The Fick diffusivity in a zeolite is the Maxwell–Stefan one times a thermodynamic factor read off the isotherm. With a Langmuir isotherm that factor carries the whole loading dependence in the review's weak-confinement scenario; in its strong-confinement scenario it cancels against a mobility that falls with loading, and the Fick diffusivity is the constant one."
 # categories: [sec:A, struct:S4, struct:S9, tier:T1, data:tier6, phase:gas-solid]
 # date: 2026-08-02
 # ---
 #
-# # Maxwell–Stefan diffusion in zeolite micropores: with a Langmuir isotherm, confinement decides which diffusivity is constant
+# # Maxwell–Stefan diffusion in zeolite micropores: which diffusivity is constant under weak and under strong confinement
 #
 # **Catalog ID:** `A4.7` · **Structures:** `S9` (multicomponent transport), `S4`
 # (1-D transient PDE) · **Tier:** T1
 #
-# A Fick diffusivity measured in a zeolite is a Maxwell–Stefan (M–S) diffusivity
-# times a thermodynamic factor Γ read off the adsorption isotherm, and dividing Γ
-# out is meant to leave a coefficient that hardly changes with loading. **For a
-# Langmuir isotherm that works in the weak-confinement scenario of Krishna & Baur's
-# review (2003) and fails in its strong-confinement scenario: up to 90 % occupancy
-# one of the two diffusivities changes by a factor of 10 and the other is constant,
-# and the confinement decides which.** The review states both scenarios itself; the
-# factor is 1/(1 − θ) at the end of that range of occupancies θ. With the inflected
-# isotherm of 3-methylpentane the strong-confinement scenario leaves neither
-# constant: over the loadings of the review's desorption example the Fick
-# diffusivity changes by a factor of 11.4 and the M–S one by 8.8. All of this is
-# computed from the review's equations, and no measurement is used.
+# A Fick diffusivity measured in a zeolite is a Maxwell–Stefan (M–S) diffusivity times
+# a thermodynamic factor Γ read off the adsorption isotherm. **Krishna & Baur's review
+# (2003) gives two scenarios, and with a Langmuir isotherm they are opposite: under
+# weak confinement (methane in the zeolite MFI) the M–S diffusivity is constant and
+# the Fick one rises, by a factor of 10 up to 90 % occupancy; under strong confinement
+# (CF₄) the Fick one is constant and the M–S one falls by the same factor.** The
+# scenarios are idealised: the review adds that interactions between the adsorbed
+# molecules matter too, and the simulated CF₄ it cites rises above the constant beyond
+# about 6 molecules per unit cell, of a saturation of 15. With an inflected isotherm
+# neither needs to be constant: if the strong scenario is assumed for 3-methylpentane,
+# the Fick diffusivity changes by a factor of 11.4 and the M–S one by 8.8 over the
+# loadings of the review's desorption example. These factors are computed from the
+# review's equations, and no measurement is used.
 #
 # The page implements the separation of mobility and thermodynamics, reproduces
 # results the review prints as numbers, and solves uptake and release in a
@@ -536,7 +537,9 @@ print(f"\nThe review's own statement of where eq. (23) fails for CH4 (it sits in
       f"interiors as well): eq. (23) over KMC, {PRINTED['karger_CH4_eq23'] / PRINTED['karger_CH4_kmc']:.1f}.")
 
 # %% [markdown]
-# **Which of the two is right: Table 3.** The geometry of the channels fixes $D_z$.
+# **Which of the two is right: Table 3.** The geometry of the channels fixes $D_z$:
+# in MFI (space group $Pnma$) neighbouring straight channels lie $a/2$ and $c/2$ apart,
+# and the zig-zag channels at $y=b/4$ and $y=3b/4$ bend in opposite directions.
 # A jump along a zig-zag channel moves the molecule by $c/2$ along $z$, and every
 # jump, along either channel, ends at an intersection where the zig-zag channel
 # bends the other way. Let $p=\nu_{zz}/(\nu_{zz}+\nu_{\mathrm{str}})$ be the
@@ -553,7 +556,8 @@ print(f"\nThe review's own statement of where eq. (23) fails for CH4 (it sits in
 # That is eq. (23c) with the repaired denominator and without a further factor of
 # one half; the halved value breaks the identity on the right (a row of the break
 # table). So for 2MH use the average of Table 3, not that of the running text,
-# although the review says that the values in its text agree with KMC simulations.
+# although the review says that its directional values, the halved $D_z$ included, and
+# their average agree with KMC simulations; that comparison could not be checked here.
 # Kärger's paper (1991) was not read for this page, so whether it prints the factor
 # is not known here.
 
@@ -1759,12 +1763,13 @@ of {SW['_theta_max']:g}.
 #
 # **When the correction factor matters and when it does not.** Divide the measured
 # $D$ by $\Gamma$ from your isotherm, as the review does for CH₄ (eq. 14). If the
-# result is flat with loading, the system is weakly confined (eq. 17); if it falls as
-# $1-\theta$, strongly confined (eq. 19); if it does neither, use the measured
+# result is flat with loading, the system follows the weak-confinement scenario (eq. 17);
+# if it falls as $1-\theta$, the strong-confinement one (eq. 19); if it does neither, use the measured
 # dependence in `D`. The measured $D$ alone tells the two apart only for a single-site
 # Langmuir isotherm. In that case strong confinement gives a constant $D$, eq. (30) is
-# exact, and you can skip the non-linear solve. The review calls the linear driving
-# force a good approximation there; with $\mathrm{Sh}=10$ it is up to 0.17 low in $F$
+# exact, and you can skip the non-linear solve. The review advises
+# against the linear driving force for zeolites in general and calls it a good
+# approximation in this case; with $\mathrm{Sh}=10$ it is up to 0.17 low in $F$
 # early in the uptake (at $F=0.33$) and within 0.04 from $F=0.7$ on. With an inflected
 # isotherm this does not hold: for 3MP under eq. (19) $D$ still varies by a factor of
 # 11.4 over the loadings of section 6. Under weak confinement with a Langmuir isotherm

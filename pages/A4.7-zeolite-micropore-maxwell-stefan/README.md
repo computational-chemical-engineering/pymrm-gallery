@@ -1,17 +1,20 @@
-# A4.7: Maxwell–Stefan diffusion in zeolite micropores: with a Langmuir isotherm, confinement decides which diffusivity is constant
+# A4.7: Maxwell–Stefan diffusion in zeolite micropores: which diffusivity is constant under weak and under strong confinement
 
-A Fick diffusivity measured in a zeolite is a Maxwell–Stefan (M–S) diffusivity
-times a thermodynamic factor Γ read off the adsorption isotherm, and dividing Γ
-out is meant to leave a coefficient that hardly changes with loading. **For a
-Langmuir isotherm that works in the weak-confinement scenario of Krishna & Baur's
-review (2003) and fails in its strong-confinement scenario: up to 90 % occupancy
-one of the two diffusivities changes by a factor of 10 <!-- claim: swing_weak_advantage --> and the other is constant,
-and the confinement decides which.** The review states both scenarios itself; the
-factor is 1/(1 − θ) at the end of that range of occupancies θ. With the inflected
-isotherm of 3-methylpentane the strong-confinement scenario leaves neither
-constant: over the loadings of the review's desorption example the Fick
-diffusivity changes by a factor of 11.4 <!-- claim: mp3_fick_swing_strong --> and the M–S one by 8.8 <!-- claim: mp3_ms_swing_strong_range -->. All of this is
-computed from the review's equations, and no measurement is used.
+A Fick diffusivity measured in a zeolite is a Maxwell–Stefan (M–S) diffusivity times
+a thermodynamic factor Γ read off the adsorption isotherm. **Krishna & Baur's review
+(2003) gives two scenarios, and with a Langmuir isotherm they are opposite: under
+weak confinement (methane in the zeolite MFI) the M–S diffusivity is constant and
+the Fick one rises, by a factor of 10 <!-- claim: swing_weak_advantage --> up to 90
+% occupancy; under strong confinement (CF₄) the Fick one is constant and the M–S one
+falls by the same factor.** The scenarios are idealised: the review adds that
+interactions between the adsorbed molecules matter too, and the simulated CF₄ it
+cites rises above the constant beyond about 6 molecules per unit cell, of a
+saturation of 15. With an inflected isotherm neither needs to be constant: if the
+strong scenario is assumed for 3-methylpentane, the Fick diffusivity changes by a
+factor of 11.4 <!-- claim: mp3_fick_swing_strong --> and the M–S one by 8.8
+<!-- claim: mp3_ms_swing_strong_range --> over the loadings of the review's
+desorption example. These factors are computed from the review's equations, and no
+measurement is used.
 
 Reproduces the single-component core of Krishna, R. & Baur, R. (2003),
 *Modelling issues in zeolite based separation processes*, Separation and
@@ -83,8 +86,9 @@ and the repaired relation without the halving misses by
 So both worked examples in the running text use a halved D_z, and Table 3 does not.
 Table 3 is right: the halved value breaks the resistance identity
 c²/D_z = a²/D_x + b²/D_y, which follows from the channel geometry. For 2MH use the
-average of Table 3, not that of the running text, although the review says its
-values agree with KMC simulations. Whether Kärger's paper (1991, not read) prints
+average of Table 3, not that of the running text, although the review says that
+these values, the halved D_z included, agree with KMC simulations; that comparison could
+not be checked here. Whether Kärger's paper (1991, not read) prints
 the factor is not known here.
 
 **The question of the page.** Is the M–S diffusivity the less loading-dependent
@@ -190,6 +194,7 @@ image is stored.
 - 2026-12-23: said Table 3 agrees with eq. (23) "as printed" (0.070 % <!-- claim: karger_table3_rel_dev -->) and that the relation as printed misses the CH₄ average by +5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->. Both numbers belong to eq. (23) with its misprinted denominator repaired; as printed it is 7.3 % <!-- claim: karger_as_printed_table3_dev --> from Table 3.
 - 2026-12-23: called the catalyst pellet of `B1.1` the steady version of the crystallite. The crystallite has no reaction, and its steady state is the uniform surface loading.
 - 2026-12-23: called Table 3's average the odd one out and left open which D_z is right. Table 3 is right; the halved D_z breaks c²/D_z = a²/D_x + b²/D_y.
+- 2026-12-23: said that every single-component measurement in the review is in a figure. The text prints one: a pure-component nC₆/3MP permeation selectivity of `1.3` (Funke et al.).
 
 ## Rebuilding
 
