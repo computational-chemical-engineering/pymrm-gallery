@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Bischoff's generalised modulus: measuring how narrow the narrow band is"
-# description: "One modulus built from the rate integral brings the effectiveness-factor curves of a slab pellet close together: within 14.6% for orders one-half to three (Bischoff said 'about 15%'), and within 28.9% of the upper curve with zero order (he said 'about 30%'). The page measures both spreads, finds that the printed n = 1/2 solution is a misprint, and tests two shortcuts on a finite cylinder. At second order a 1998 'arbitrary kinetics, < 1.5%' polynomial misses by 0.090 and Bischoff's slab curve by 0.099, the cylinder's own first-order curve at the generalised modulus by 0.030; below first order and for adsorption kinetics the polynomial has the smaller worst error."
+# description: "One modulus built from the rate integral brings the effectiveness-factor curves of a slab pellet close together: within 12.7% of the upper curve for orders one-half to three (Bischoff said 'about 15%'), and within 28.9% with zero order (he said 'about 30%'). The page measures both spreads, finds that the printed n = 1/2 solution is a misprint, and tests two shortcuts on a finite cylinder. At second order a 1998 'arbitrary kinetics, < 1.5%' polynomial misses by 0.090 and Bischoff's slab curve by 0.099, the cylinder's own first-order curve at the generalised modulus by 0.030; for orders one-half and three-quarters and for the six adsorption rate laws tried the polynomial has the smaller worst error."
 # categories: [sec:B, struct:S3, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-08
 # ---
@@ -28,16 +28,18 @@
 #
 # **Bischoff's generalised modulus $m$ puts the effectiveness factor $\eta$ of an
 # isothermal slab pellet on nearly one curve: at equal $m$, reaction orders from
-# one-half to three differ by up to 14.6%, and with zero order included by at
-# most 28.9% of the highest value. The first-order curve $\tanh m/m$ is
+# one-half to three differ by up to 12.7% of the highest value, and by up to
+# 28.9% with zero order included. The first-order curve $\tanh m/m$ is
 # therefore a usable estimate for such rates, best at small and at large $m$.
 # For another shape, use that shape's own first-order curve at the same modulus:
 # on a cylinder as long as it is wide it errs by at most 0.044 in $\eta$ for
-# orders one-half to three, but by up to 0.146 for adsorption kinetics close to
-# zero order. The polynomial of Pan & Zhu (1998) has the smaller worst error for
-# adsorption kinetics (up to 0.069) and below first order, and the larger one
-# above first order (0.090 against 0.030 at second order). None of this covers a
-# rate with a maximum, where one modulus can have three steady states.**
+# orders one-half to three, but by up to 0.146 for the six adsorption rate laws
+# tried (adsorption constants 0.01 to 10), most for the one closest to zero order.
+# The polynomial of Pan & Zhu (1998) has the smaller worst error for those six
+# (up to 0.069) and for orders one-half and three-quarters, and the larger one
+# above first order (0.090 against 0.030 at second order); outside the range
+# tried, for rate laws closer to first order, the ranking reverses. None of this
+# covers a rate with a maximum, where one modulus can have three steady states.**
 #
 # Thiele's modulus makes the effectiveness factor of a first-order pellet a
 # single curve. Every other rate form gets its own curve, and
@@ -783,7 +785,7 @@ plt.show()
 
 # %%
 display(Markdown(
-    f"No single reading gives both figures closely. As a fraction of the upper curve the "
+    f"Neither of the two natural readings gives both figures closely. As a fraction of the upper curve the "
     f"spreads are {BAND_15_FRAC:.1%} and {BAND_30_FRAC:.1%}; as "
     f"$\\eta_{{\\max}}/\\eta_{{\\min}}-1$ they are {BAND_15:.1%} and {BAND_30:.1%}. The first "
     f"pair fits \"about 15%\" and \"about 30%\" best. In detail: **{BAND_15:.2%} at "
@@ -910,12 +912,13 @@ def fig3_eta(mark, ref="eta 0.1 line", eta_ref=0.1):
 FIG3_LOW = fig3_eta("curve 6 (lowest)")
 FIG3_LOW_HALF = fig3_eta("curve 6 (lowest)", "eta 0.5 gridline", 0.5)
 claims.value("fig3_printed_lowest_eta_at_m1", FIG3_LOW, rtol=0.01)
+claims.value("fig3_printed_lowest_eta_at_m1_half_gridline", FIG3_LOW_HALF, rtol=0.01)
 display(Markdown(
     f"The lowest printed curve reads about {FIG3_LOW:.2f} at $m = 1$ ({FIG3_LOW_HALF:.2f} when "
     f"the printed 0.5 gridline, which is not where a logarithmic axis puts it, sets the "
     f"scale), below the exact floor $\\tanh 1 = {np.tanh(1.0):.3f}$; the next curve reads "
-    f"{fig3_eta('curve 5 (second lowest)'):.2f}. The printed band at $m = 1$ is therefore about "
-    f"{1 - FIG3_LOW:.0%} of the upper curve, against {spread_lhhw(1.0, frac=True):.1%} for the "
+    f"{fig3_eta('curve 5 (second lowest)'):.2f}. The lowest printed curve is therefore about "
+    f"{1 - FIG3_LOW:.0%} below 1, the height of the topmost line at $m = 1$, against {spread_lhhw(1.0, frac=True):.1%} for the "
     f"exact family there. Bischoff's \"again about the same\" describes the redrawn curves, "
     f"and for them it holds beside his \"about 30%\"; the exact family is narrower."))
 
@@ -1372,8 +1375,8 @@ display(Markdown(
     f"$q_3 = {Q_N2[2]:.2f}$) between them. **Reading Bischoff's Figure 1 literally errs "
     f"on the shape**: the slab curve at $m(v_p/s_x)$ errs by up to {DEV_BI:.3f} "
     f"({REL_BI:.1%} relative) for $n = 2$, more than the polynomial, and {BI1:.3f} for first order, which is the shape band `B1.2` measured, "
-    f"not a kinetics error. **The combination both papers point to, the shape's own "
-    f"first-order curve read at Bischoff's generalised modulus, does best at second "
+    f"not a kinetics error. **The shape's own first-order curve read at Bischoff's "
+    f"generalised modulus, a combination of Aris's and Bischoff's ideas, does best at second "
     f"order**: {DEV_AB:.3f} absolute, {REL_AB:.1%} relative, with no fitted constant. "
     f"That ranking belongs to $n = 2$; the next section shows how it changes with the "
     f"rate law.\n\n"
@@ -1479,7 +1482,9 @@ display(Markdown(
     "and the part of the curve on which the polynomial is closer than the cylinder's "
     "first-order curve:\n\n" + "\n".join(_md) + "\n\n"
     f"The polynomial has the smaller worst error in {N_PZ} of the {len(AUDIT)} cases: every "
-    f"LHHW case and both orders below one. Above first order the cylinder's first-order "
+    f"LHHW case and both orders below one. It does not hold for every such rate law: as "
+    f"the rate approaches first order the first-order curve becomes exact, while the "
+    f"polynomial keeps its first-order error. Above first order the cylinder's first-order "
     f"curve does better. The ranking also changes along the curve: at small $\\phi$ the "
     f"polynomial, exact to first order in $\\phi^2$, is closer for every rate law, up to "
     f"$\\phi = {AUD['cross_n2']:.2f}$ at second order. The slab curve, the only one of the "
@@ -1884,6 +1889,8 @@ brk("the inhibited rate, K = 20, added to the page's rate forms", "page_rate_for
     tables_monotone(PAGE_CURVES + [Curve(Inhibited(K_INH))]))
 brk("Figure 3 scaled by its printed 0.5 gridline instead of the 0.1 line",
     "fig3_printed_lowest_eta_at_m1", fig3_eta("curve 6 (lowest)", "eta 0.5 gridline", 0.5))
+brk("Figure 3 scaled by its 0.1 line instead of the printed 0.5 gridline",
+    "fig3_printed_lowest_eta_at_m1_half_gridline", fig3_eta("curve 6 (lowest)"))
 
 # ---- B1.1 and the export
 _lab = "B1.1's phi read on the full thickness (m = 2 phi)"
@@ -2012,8 +2019,9 @@ print("rows that do not fail their claim: "
 # **Pellet shapes:** combine this page's modulus with `B1.2`'s length
 # ($L = v_p/s_x$), but read the **shape's own** first-order curve, not
 # Figure 1's slab curves. On a finite cylinder that is the better shortcut above
-# first order; for adsorption kinetics and orders below one Pan & Zhu's
-# polynomial has the smaller worst error (the rate-law table). `Cyl2D` in
+# first order; for the adsorption rate laws and the two orders below one in the
+# rate-law table Pan & Zhu's polynomial has the smaller worst error. Close to first
+# order both errors are small. `Cyl2D` in
 # `model.py` gives the reference with your rate form dropped in. It has no
 # regularisation: for $n = 1/2$ it raises from a $\phi$ just above 4, where
 # the dead zone has grown.
@@ -2047,10 +2055,11 @@ display(Markdown(
     f"finite cylinder the shape's first-order curve at the generalised modulus is within "
     f"{DEV_AB:.3f} absolute ({REL_AB:.1%} relative); the slab curve misses by up to "
     f"{DEV_BI:.3f}, the shape band `B1.2` measured; Pan & Zhu's eq. (32) by {DEV_PZ:.3f}, "
-    f"{DEV_PZ / 0.015:.0f} times their claimed bound. For adsorption kinetics on the same "
+    f"{DEV_PZ / 0.015:.0f} times their claimed bound. For the six adsorption rate laws of the table (zeta* = 0.01 to 10) on the same "
     f"cylinder the first-order curve errs by up to {AUD['ab_lhhw']:.3f} and the polynomial by "
     f"up to {AUD['pz_lhhw']:.3f}."))
-for lit, name in (("14.6%", "band_nhalf_to_3_max_relspread"),
+for lit, name in (("12.7%", "band_nhalf_to_3_frac_of_upper"),
+                  ("14.6%", "band_nhalf_to_3_max_relspread"),
                   ("40.6%", "band_incl_n0_at_kink_relspread"),
                   ("28.9%", "band_incl_n0_frac_of_upper"),
                   ("0.044", "audit_first_order_curve_orders_worst_abs"),

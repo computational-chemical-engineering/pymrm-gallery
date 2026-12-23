@@ -2937,15 +2937,16 @@ models:
     title: "Bischoff's generalised modulus: measuring how narrow the narrow band is"
     description: >
       One modulus built from the rate integral brings the effectiveness-factor
-      curves of a slab pellet close together: within 14.6% for orders one-half to
-      three (Bischoff said about 15%), and within 28.9% of the upper curve with
-      zero order (he said about 30%). The page measures both spreads and those of
+      curves of a slab pellet close together: within 12.7% of the upper curve for orders
+      one-half to three (Bischoff said about 15%), and within 28.9% with zero
+      order (he said about 30%). The page measures both spreads and those of
       the LHHW and volume-change families, finds that the printed n = 1/2 solution
       is a misprint, and audits a 1998 "arbitrary kinetics, < 1.5%" polynomial on
       a finite cylinder: at second order it misses by 0.090, about as much as
       Bischoff's slab curve (0.099), while the cylinder's own first-order curve at
-      the generalised modulus is within 0.030; for orders below one and for
-      adsorption kinetics the polynomial has the smaller worst error.
+      the generalised modulus is within 0.030; for orders one-half and three-quarters
+      and for the six adsorption rate laws tried the polynomial has the smaller
+      worst error.
     section: B
     status: published
     page: pages/B1.3-bischoff-generalised-modulus/

@@ -249,6 +249,11 @@
       "value": 0.695561870040865,
       "rtol": 0.01
     },
+    "fig3_printed_lowest_eta_at_m1_half_gridline": {
+      "kind": "value",
+      "value": 0.6622760478387141,
+      "rtol": 0.01
+    },
     "volchange_dev_from_n1_curve": {
       "kind": "value",
       "value": 0.03180422188890142,
@@ -525,6 +530,9 @@
     ],
     "band_asprinted_nhalf_would_give": [
       "41%"
+    ],
+    "band_nhalf_to_3_frac_of_upper": [
+      "12.7%"
     ],
     "band_nhalf_to_3_max_relspread": [
       "14.6%"
@@ -811,6 +819,9 @@
     ],
     "fig3_printed_lowest_eta_at_m1": [
       "Figure 3 scaled by its printed 0.5 gridline instead of the 0.1 line"
+    ],
+    "fig3_printed_lowest_eta_at_m1_half_gridline": [
+      "Figure 3 scaled by its 0.1 line instead of the printed 0.5 gridline"
     ],
     "b11_slab_reconciliation_worst_rel": [
       "B1.1's phi read on the full thickness (m = 2 phi)"

@@ -79,7 +79,7 @@ validation:
 adds: >
   Nothing to the modulus itself: eq. (13) is one line and is used exactly as
   printed. What is added is the measurement the 1965 claims never got: both
-  headline spreads root-found on exact curves. No single reading gives both
+  headline spreads root-found on exact curves. Neither of the two natural readings gives both
   figures closely: as a fraction of the upper curve they are 12.7% and 28.9%, as
   eta_max/eta_min - 1 they are 14.6% (at m = 1.270) and 40.6% (at the zero-order
   kink m = 1 exactly); the first pair fits "about 15%" and "about 30%" best.
@@ -90,7 +90,7 @@ adds: >
   two simple-order bands in either reading and nearer the one with zero order;
   on Chu & Hougen's modulus the family never coincides (a factor of about 23
   at large modulus). Bischoff's printed Figure 3 is wider than the exact family:
-  its lowest curve reads about 0.70 at m = 1, below tanh(1) = 0.762. The volume-change family stays within 3.18% of the
+  its lowest curve reads about 0.70 at m = 1 (0.66 if the printed 0.5 gridline sets the scale), below tanh(1) = 0.762. The volume-change family stays within 3.18% of the
   first-order curve and inside the Figure-1 envelope, and Table 1's
   correction factors are recomputed exactly. Two things the paper does not
   contain: a dead-zone onset formula, m* = (n+1)/(1-n), its eq. (14)
@@ -100,9 +100,10 @@ adds: >
   pymrm solution to 0.030 absolute (4.4% relative), reading Figure 1's slab
   curve costs 0.099 (17.8% relative, the B1.2 shape band), and Pan & Zhu's 1998
   "arbitrary kinetics, < 1.5%" polynomial misses by 0.090, six times its claimed
-  bound. For adsorption kinetics and for orders below one the ranking of the
-  first and the last reverses: the polynomial errs by at most 0.069 over six
-  LHHW constants, the first-order curve by up to 0.146.
+  bound. For the six adsorption rate laws tried (zeta* = 0.01 to 10) and for
+  orders one-half and three-quarters the ranking of the first and the last
+  reverses: over the six the polynomial errs by up to 0.069, the first-order
+  curve by up to 0.146; closer to first order the ranking flips back.
 
 agreement: >
   Not applicable in the experimental sense: tier 6. The checks with resolving

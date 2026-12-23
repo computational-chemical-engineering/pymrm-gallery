@@ -2,19 +2,21 @@
 
 **Bischoff's generalised modulus m puts the effectiveness factor of an
 isothermal slab pellet on nearly one curve: at equal m, reaction orders from
-one-half to three differ by up to 14.6 % <!-- claim: band_nhalf_to_3_max_relspread -->,
-and with zero order included by at most
-28.9 % <!-- claim: band_incl_n0_frac_of_upper --> of the highest value. The first-order
+one-half to three differ by up to 12.7 % <!-- claim: band_nhalf_to_3_frac_of_upper -->
+of the highest value, and by up to
+28.9 % <!-- claim: band_incl_n0_frac_of_upper --> with zero order included. The first-order
 curve tanh(m)/m is therefore a usable estimate for such rates, best at small
 and at large m. For another shape, use that shape's own first-order curve at
 the same modulus: on a cylinder as long as it is wide it errs by at most
 0.044 <!-- claim: audit_first_order_curve_orders_worst_abs --> in eta for orders one-half
 to three, but by up to 0.146 <!-- claim: audit_first_order_curve_lhhw_worst_abs --> for
-adsorption kinetics close to zero order. The polynomial of Pan & Zhu (1998) has
-the smaller worst error for adsorption kinetics (up to
-0.069 <!-- claim: audit_polynomial_lhhw_worst_abs -->) and below first order, and the
-larger one above first order (0.090 <!-- claim: pan_zhu_n2_out_of_sample_max_abs -->
-against 0.030 <!-- claim: aris_bischoff_combined_cyl_n2_max_abs --> at second order).
+the six adsorption rate laws tried (adsorption constants 0.01 to 10), most for the
+one closest to zero order. The polynomial of Pan & Zhu (1998) has the smaller worst
+error for those six (up to 0.069 <!-- claim: audit_polynomial_lhhw_worst_abs -->) and
+for orders one-half and three-quarters, and the larger one above first order
+(0.090 <!-- claim: pan_zhu_n2_out_of_sample_max_abs -->
+against 0.030 <!-- claim: aris_bischoff_combined_cyl_n2_max_abs --> at second order);
+outside the range tried, for rate laws closer to first order, the ranking reverses.
 None of this covers a rate with a maximum, where one modulus can have three
 steady states.**
 
@@ -37,7 +39,7 @@ all in 1965.
 
 ## Results
 
-No single reading gives both of Bischoff's figures closely: as a fraction of the
+Neither of the two natural readings gives both of Bischoff's figures closely: as a fraction of the
 upper curve the spreads are 12.7 % <!-- claim: band_nhalf_to_3_frac_of_upper --> and
 28.9 % <!-- claim: band_incl_n0_frac_of_upper -->, as max/min - 1 they are
 14.6 % <!-- claim: band_nhalf_to_3_max_relspread --> and
@@ -58,7 +60,8 @@ The LHHW family's band is 30.16 % <!-- claim: lhhw_band_max_relspread --> as
 max/min and 23.17 % <!-- claim: lhhw_band_frac_of_upper --> as a fraction of the
 upper curve, between the two simple-order bands in either reading. Bischoff's
 printed Figure 3 is wider: its lowest curve reads about
-0.70 <!-- claim: fig3_printed_lowest_eta_at_m1 --> at m = 1, below the first-order curve
+0.70 <!-- claim: fig3_printed_lowest_eta_at_m1 --> at m = 1
+(0.66 <!-- claim: fig3_printed_lowest_eta_at_m1_half_gridline --> if the printed 0.5 gridline sets the scale), below the first-order curve
 that bounds the exact family. The
 volume-change family stays within
 3.18 % <!-- claim: volchange_dev_from_n1_curve --> of the first-order curve.
@@ -90,7 +93,7 @@ Pan & Zhu's 1998 "arbitrary kinetics, < 1.5%" polynomial misses by
 ranking depends on the rate law: over six orders and six LHHW constants the
 polynomial has the smaller worst error in
 8 <!-- claim: audit_polynomial_smaller_worst_error_cases --> cases, every LHHW case and
-both orders below one. At second order it is also the closer one at small
+both orders below one (adsorption constants 0.01 to 10; the ranking reverses closer to first order). At second order it is also the closer one at small
 modulus, up to phi = 1.47 <!-- claim: audit_n2_ranking_changes_at_phi -->.
 
 A rate with a maximum is outside all of this: for c (1 + K)^2/(1 + K c)^2 with
@@ -133,23 +136,30 @@ and `Curve` returns the middle one without a warning.
 
 ## Data
 
-**Provenance tier 6: nothing here is a measurement.** A fourth file holds pixel
-positions read from Bischoff's printed Figure 3. All three transcribed
+**Provenance tier 6: nothing here is a measurement.** All three transcribed
 tables are the source authors' own computed values, read from digit-scale
 crops of native-resolution renders (300 ppi Bischoff, 600 ppi Pan & Zhu).
 The exact eta(m) curves computed by the page are exported as
-`eta-generalised-modulus.csv`.
+`eta-generalised-modulus.csv`. A fourth file holds pixel positions read from
+Bischoff's printed Figure 3.
 
 ## Corrections
 
+- 2026-12-23: said that both of Bischoff's figures hold, each under one reading.
+  The two readings were different; as a fraction of the upper curve the spreads
+  are 12.7 % <!-- claim: band_nhalf_to_3_frac_of_upper --> and
+  28.9 % <!-- claim: band_incl_n0_frac_of_upper -->, as max/min - 1 they are
+  14.6 % <!-- claim: band_nhalf_to_3_max_relspread --> and
+  40.6 % <!-- claim: band_incl_n0_at_kink_relspread -->.
 - 2026-12-22: said that the 1998 polynomial "fails 6-fold while Bischoff's 1965
   estimate delivers what it advertises" (gallery description). At second order
   Bischoff's own estimate, the slab curve, errs by
   0.099 <!-- claim: slab_curve_estimate_cyl_n2_max_abs -->, more than the polynomial's
   0.090 <!-- claim: pan_zhu_n2_out_of_sample_max_abs -->; the estimate that does well there
   is the cylinder's own first-order curve at the generalised modulus,
-  0.030 <!-- claim: aris_bischoff_combined_cyl_n2_max_abs -->. Below first order and for
-  adsorption kinetics the polynomial has the smaller worst error.
+  0.030 <!-- claim: aris_bischoff_combined_cyl_n2_max_abs -->. For orders one-half and
+  three-quarters and for the six adsorption rate laws tried the polynomial has the
+  smaller worst error.
 - 2026-12-22: said that "`Curve` in `model.py` gives the exact answer for
   arbitrary $r(C)$ and $D(C)$". That holds only where m(C_L) is monotone, as for
   every rate form of Bischoff's family on this page. A rate with a maximum can
