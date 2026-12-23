@@ -10,9 +10,13 @@ instant and its end fluxes change the bulb compositions.
   the face fluxes, the steady capillary solve by ``newton`` on
   ``NumJac((n_z, n_c - 1))``, a backward-Euler (or theta) march of the bulbs
   and the same bulb equations integrated by ``solve_ivp`` with dense output;
-- the two closed-form approximations the page compares with: Fick with Wilke
-  effective diffusivities (:func:`fick_difference`) and Toor's linearisation
-  with ``[B]`` frozen at the mean composition (:func:`toor_difference`).
+- the same cell with a scalar law whose fluxes sum to zero
+  (:class:`WilkeCell`): Wilke diffusivities at the local composition, closed by
+  taking one species by difference or by a correction flux;
+- the two closed-form approximations the page compares with: a separate Fick law
+  for every species with Wilke effective diffusivities (:func:`fick_difference`)
+  and the linearised Maxwell-Stefan solution with ``[B]`` frozen at the mean
+  composition (:func:`toor_difference`).
 
 Every defect the page's break table injects enters through an argument of
 these functions or of the class constructor.
@@ -63,19 +67,20 @@ def wilke_deff(x, d_ms):
 
     Parameters
     ----------
-    x : ndarray, shape (n_c,)
+    x : ndarray, shape (..., n_c)
         Mole fractions.
     d_ms : ndarray, shape (n_c, n_c)
         Maxwell-Stefan pair diffusivities [m2/s].
 
     Returns
     -------
-    ndarray, shape (n_c,)
+    ndarray, shape (..., n_c)
         ``(1 - x_i) / sum_{j != i} x_j / D_ij`` [m2/s].
     """
-    n_c = len(x)
-    return np.array([(1.0 - x[i]) / sum(x[j] / d_ms[i, j] for j in range(n_c) if j != i)
-                     for i in range(n_c)])
+    n_c = x.shape[-1]
+    return np.stack([(1.0 - x[..., i])
+                     / sum(x[..., j] / d_ms[i, j] for j in range(n_c) if j != i)
+                     for i in range(n_c)], axis=-1)
 
 
 class TwoBulbCell:
@@ -149,8 +154,8 @@ class TwoBulbCell:
         s = (self.z_c / self.length)[:, None]
         return xb1[:self.n_i] + s * (xb2[:self.n_i] - xb1[:self.n_i])
 
-    def flux(self, x, xb1, xb2):
-        """Molar fluxes at all capillary faces [mol/(m2 s)], shape (n_z + 1, n_c - 1).
+    def face_values(self, x, xb1, xb2):
+        """Compositions and gradients [1/m] at all faces, two arrays (n_z + 1, n_c - 1).
 
         Parameters
         ----------
@@ -166,6 +171,14 @@ class TwoBulbCell:
         x_face = np.empty((n_z + 1, n_i))
         x_face[1:-1] = 0.5 * (x[:-1] + x[1:]) if self.face == "mean" else x[:-1]
         x_face[0], x_face[-1] = xb1[:n_i], xb2[:n_i]
+        return x_face, grad_x
+
+    def flux(self, x, xb1, xb2):
+        """Molar fluxes at all capillary faces [mol/(m2 s)], shape (n_z + 1, n_c - 1).
+
+        ``(N) = -c_t [B]^-1 (grad x)``; the arguments are those of :meth:`face_values`.
+        """
+        x_face, grad_x = self.face_values(x, xb1, xb2)
         return -self.c_t * np.linalg.solve(ms_b_matrix(x_face, self.d_ms),
                                            grad_x[..., None])[..., 0]
 
@@ -307,11 +320,50 @@ class TwoBulbCell:
         return sol
 
 
+class WilkeCell(TwoBulbCell):
+    """The two-bulb cell with a scalar Wilke law whose fluxes sum to zero.
+
+    Every species gets ``J_i = -c_t D_i grad x_i`` with the Wilke diffusivity
+    ``D_i`` at the local face composition. These fluxes do not sum to zero, so
+    one closure is applied.
+
+    Parameters
+    ----------
+    closure : int or "correction"
+        Index of the species whose flux is minus the sum of the others, or the
+        correction flux ``N_i = J_i - x_i sum_k J_k`` added to all species.
+    d_eff : ndarray, shape (n_c,), optional
+        Constant scalar diffusivities [m2/s] in place of the Wilke values.
+    **cell
+        Arguments of :class:`TwoBulbCell`.
+    """
+
+    def __init__(self, closure, d_eff=None, **cell):
+        super().__init__(**cell)
+        self.closure, self.d_eff = closure, d_eff
+
+    def flux(self, x, xb1, xb2):
+        """Molar fluxes at all capillary faces [mol/(m2 s)], shape (n_z + 1, n_c - 1)."""
+        x_face, grad_x = self.face_values(x, xb1, xb2)
+        x_all = np.concatenate([x_face, 1.0 - x_face.sum(axis=1, keepdims=True)], axis=1)
+        grad_all = np.concatenate([grad_x, -grad_x.sum(axis=1, keepdims=True)], axis=1)
+        d_eff = wilke_deff(x_all, self.d_ms) if self.d_eff is None else self.d_eff
+        flux = -self.c_t * d_eff * grad_all
+        excess = flux.sum(axis=1, keepdims=True)
+        if self.closure == "correction":
+            flux = flux - x_all * excess
+        else:
+            flux[:, self.closure] -= excess[:, 0]
+        return flux[:, :self.n_i]
+
+
 def fick_difference(t, x1_0, x2_0, d_ms, area, length, vol_1, vol_2):
-    """Bulb difference ``x1 - x2`` of every species under Fick with Wilke diffusivities.
+    """Bulb difference ``x1 - x2`` when every species has its own Fick law.
 
     Each species relaxes on its own, with the Wilke effective diffusivity at the
-    mean initial composition, so every difference decays exponentially.
+    mean initial composition, so every difference decays exponentially. The
+    fluxes do not sum to zero and the mole fractions of a bulb not to one;
+    :class:`WilkeCell` closes the sum.
 
     Parameters
     ----------
@@ -336,8 +388,8 @@ def fick_difference(t, x1_0, x2_0, d_ms, area, length, vol_1, vol_2):
 def toor_difference(t, x1_0, x2_0, d_ms, area, length, vol_1, vol_2):
     """Bulb difference of the independent species with ``[B]`` frozen at the mean.
 
-    Toor's linearisation: a matrix exponential of the constant
-    ``(A/L)(1/V1 + 1/V2)[B]^-1``.
+    The linearised solution (Toor 1957; Taylor and Krishna 1993, Eq. 5.4.14): a
+    matrix exponential of the constant ``(A/L)(1/V1 + 1/V2)[B]^-1``.
 
     Returns
     -------

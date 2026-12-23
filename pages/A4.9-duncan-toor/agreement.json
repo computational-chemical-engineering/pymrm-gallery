@@ -2,7 +2,7 @@
   "page": "A4.9",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -14,6 +14,18 @@
       "value": 28,
       "structural": true,
       "note": "rows of the CSV"
+    },
+    "n_points_after_t0": {
+      "kind": "exact",
+      "value": 22,
+      "structural": true,
+      "note": "rows of the CSV with t > 0"
+    },
+    "paper_dev_these_runs": {
+      "kind": "exact",
+      "value": 0.006999999999999999,
+      "structural": true,
+      "note": "transcribed from p. 41: average deviation of the paper's predictions, runs of Fig. 2"
     },
     "n2_diff_initial": {
       "kind": "exact",
@@ -69,6 +81,12 @@
       "value": 0.00807082568721596,
       "rtol": 1e-06,
       "note": "root-mean-square |model - measured| over the CSV rows"
+    },
+    "mean_abs_dev_after_t0": {
+      "kind": "value",
+      "value": 0.0074507175395051965,
+      "rtol": 1e-06,
+      "note": "mean, t > 0 only, |model - measured| over the CSV rows"
     },
     "grid_observed_order": {
       "kind": "bound",
@@ -151,10 +169,35 @@
     },
     "n_injections_flux_within_bound": {
       "kind": "exact",
-      "value": 5,
+      "value": 6,
       "margin": 0.999698041618935,
       "min_margin": 0.5,
       "note": "constant rows whose flux non-uniformity stays below 1e-10"
+    },
+    "n_wrong_readings_fit_better": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.02053403430395584,
+      "min_margin": 0.01,
+      "note": "wrong readings whose mean deviation is below that of the paper's values"
+    },
+    "wilke_n2_by_difference_dev": {
+      "kind": "value",
+      "value": 0.03442073155964422,
+      "rtol": 1e-05,
+      "note": "mean |dx_N2 - measured| over the measured times, local Wilke diffusivities"
+    },
+    "wilke_correction_flux_dev": {
+      "kind": "value",
+      "value": 0.026548296141705542,
+      "rtol": 1e-05,
+      "note": "mean |dx_N2 - measured| over the measured times, local Wilke diffusivities"
+    },
+    "fitted_scalar_mean_dev": {
+      "kind": "value",
+      "value": 0.0038739082391628433,
+      "rtol": 1e-05,
+      "note": "mean |model - measured| over the CSV rows, correction flux, three fitted constants"
     },
     "ms_n2_dev": {
       "kind": "value",
@@ -178,7 +221,7 @@
       "kind": "value",
       "value": 0.006196041296081173,
       "rtol": 1e-05,
-      "note": "max over t of |Toor - solve_ivp| in dx_N2, refined maximisation"
+      "note": "max over t of |linearised - solve_ivp| in dx_N2, refined maximisation"
     },
     "toor_dev_frac": {
       "kind": "value",
@@ -191,7 +234,7 @@
       "value": 4.2575318270898777e-13,
       "max": 1e-10,
       "basis": "tolerance",
-      "note": "max over 401 times of |Toor - solve_ivp| in dx_N2, all D_ij equal: [B] constant"
+      "note": "max over 401 times of |linearised - solve_ivp| in dx_N2, all D_ij equal: [B] constant"
     }
   },
   "quoted": {
@@ -216,6 +259,27 @@
     "n_points": [
       "28"
     ],
+    "n_points_after_t0": [
+      "22"
+    ],
+    "mean_abs_dev_after_t0": [
+      "0.75 %"
+    ],
+    "paper_dev_these_runs": [
+      "0.7 %"
+    ],
+    "wilke_n2_by_difference_dev": [
+      "3.4 %"
+    ],
+    "wilke_correction_flux_dev": [
+      "2.7 %"
+    ],
+    "n_wrong_readings_fit_better": [
+      "3"
+    ],
+    "fitted_scalar_mean_dev": [
+      "0.39 %"
+    ],
     "fick_n2_dev": [
       "9.1 %"
     ],
@@ -232,7 +296,7 @@
       "between 2.2 and 2.3"
     ],
     "n_injections_flux_within_bound": [
-      "5"
+      "6"
     ],
     "grid_observed_order": [
       "between 1.8 and 2.2"
@@ -265,27 +329,39 @@
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
       "D(H2-N2) 83.3 -> 8.33 (lost decade)",
       "LA_EFF 258.1 -> 285.1 (digit swap)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "max_abs_deviation": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
       "D(H2-N2) 83.3 -> 8.33 (lost decade)",
       "LA_EFF 258.1 -> 285.1 (digit swap)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
+    ],
+    "mean_abs_dev_after_t0": [
+      "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
+      "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
+      "D(H2-N2) 83.3 -> 8.33 (lost decade)",
+      "LA_EFF 258.1 -> 285.1 (digit swap)",
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "rmse": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
       "D(H2-N2) 83.3 -> 8.33 (lost decade)",
       "LA_EFF 258.1 -> 285.1 (digit swap)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "point_o_time_h": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
       "LA_EFF 258.1 -> 285.1 (digit swap)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "barrier_time_h": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
@@ -305,7 +381,8 @@
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
       "D(H2-N2) 83.3 -> 8.33 (lost decade)",
       "LA_EFF 258.1 -> 285.1 (digit swap)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "fick_n2_dev": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
@@ -319,12 +396,14 @@
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
       "D(H2-N2) 83.3 -> 8.33 (lost decade)",
       "LA_EFF 258.1 -> 285.1 (digit swap)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "toor_max_dev": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
       "D(N2-CO2) 16.8 -> 1.68 (lost decade)",
-      "vol_2 78.63 -> 87.63 (digit swap)"
+      "vol_2 78.63 -> 87.63 (digit swap)",
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ],
     "toor_dev_frac": [
       "D(N2-CO2) 16.8 -> 61.8 (digit swap)",
@@ -339,6 +418,18 @@
       "construct_div(nu=1), cylindrical geometry"
     ],
     "capillary_volume_fraction": [
+      "LA_EFF 258.1 -> 285.1 (digit swap)"
+    ],
+    "n_wrong_readings_fit_better": [
+      "LA_EFF 258.1 -> 285.1 (digit swap)"
+    ],
+    "fitted_scalar_mean_dev": [
+      "LA_EFF 258.1 -> 285.1 (digit swap)"
+    ],
+    "wilke_n2_by_difference_dev": [
+      "LA_EFF 258.1 -> 285.1 (digit swap)"
+    ],
+    "wilke_correction_flux_dev": [
       "LA_EFF 258.1 -> 285.1 (digit swap)"
     ],
     "n_injections_flux_within_bound": [
@@ -376,12 +467,12 @@
       "solve_ivp rtol 1e-6 in the grid study and the second route"
     ],
     "toor_gap_equal_d": [
-      "vol_2 78.63 -> 87.63 in Toor's closed form only (all D_ij equal)"
+      "vol_2 78.63 -> 87.63 in the linearised closed form only (all D_ij equal)"
     ]
   },
   "rows": {
-    "defined": 12,
-    "recorded": 12
+    "defined": 13,
+    "recorded": 13
   },
   "rows_nan": {
     "point_o_time_h": [
@@ -391,7 +482,14 @@
       "D(H2-N2) 83.3 -> 8.33 (lost decade)"
     ],
     "toor_dev_frac": [
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)",
       "D(H2-N2) 83.3 -> 8.33 (lost decade)"
+    ],
+    "barrier_time_h": [
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
+    ],
+    "n2_extreme_ratio": [
+      "D(H2-CO2) 68.0 -> 6.80 (lost decade)"
     ]
   }
 }

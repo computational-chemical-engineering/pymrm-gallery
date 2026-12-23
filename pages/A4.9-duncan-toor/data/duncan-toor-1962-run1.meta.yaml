@@ -35,7 +35,7 @@ acquisition:
 
 validation:
   closure: "max |sum(x) - 1| = 0.0073, mean 0.0031 over all complete bulb/time pairs"
-  monotonicity: "all six series monotonic in the physically required direction"
+  monotonicity: "all six series monotonic; for N2 this is an observation, not a requirement"
   exchange_balance: "V1*dx1 = -V2*dx2 satisfied to 0.19% (H2), 0.82% (CO2), 3.13% (N2)"
   note: >
     Closure alone cannot identify which bulb is which (swapping the bulbs
