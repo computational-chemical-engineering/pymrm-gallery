@@ -10,7 +10,9 @@ composition imposed at both ends (no reaction) and a dimensionless pellet
 
 Two routes that use no pymrm operator: ``isobaric_flux_closed_form`` (eq. 109
 with Graham's flux ratio integrated across the slab) and ``eta_classical`` (the
-first-order effectiveness factor at constant diffusivity).
+first-order effectiveness factor at constant diffusivity). A third,
+``eta_error_thick_pellet``, is Bischoff's (1965) eq. (33) for a first-order
+reaction with volume change, the limit of a large Thiele modulus.
 """
 import numpy as np
 import scipy.sparse as sps
@@ -97,29 +99,45 @@ class Cell:
         Flux closure: the 2 x 2 matrix of eq. (87), eq. (109) with flux ratio
         ``rho``, or eq. (110).
     rho : float, optional
-        Flux ratio ``-N_B/N_A`` handed to eq. (109); ``nu_b`` by default.
+        Flux ratio ``-N_B/N_A`` handed to eq. (109); ``nu_b`` by default when a
+        reaction is on. Only ``eq109`` takes it: ``dgm`` finds the ratio itself
+        and ``bosanquet`` sets it to 1, so both refuse it, and ``eq109`` without a
+        reaction refuses to run without it.
     b_offdiag : float
         Factor on the off-diagonals of eq. (87); the printed value is 1.
     nu_swap : bool
         Read eq. (109)'s stoichiometric ratio upside down (``x_A/rho`` in place
-        of ``rho x_A``), the transcription error the OCR invites.
+        of ``rho x_A``), the misreading the misprinted subscript invites.
     L : float
         Domain length.
     face_rule : {"mean", "left"}
         Interior face composition: arithmetic mean of the neighbours, or the
         left cell (first order).
+    ca_s : float
+        Surface concentration of A that ``eta`` refers the rate to.
+    dab_local : bool
+        Eq. (83)'s pair diffusivity inversely proportional to the pressure (K&W
+        p. 887): ``dab`` is its value at total concentration 1 and the local value
+        is ``dab / c_t``. Off by default (``dab`` constant); ``dgm`` only.
     """
 
     def __init__(self, n=200, geom=0, bc=(None, None), dam=1.0, dbm=1.0, dab=1.0,
                  phi=0.0, nu_b=1.0, model="dgm", rho=None, b_offdiag=1.0, nu_swap=False,
-                 L=1.0, face_rule="mean"):
+                 L=1.0, face_rule="mean", ca_s=1.0, dab_local=False):
         if model not in ("dgm", "eq109", "bosanquet"):
             raise ValueError(f"model {model!r}")
+        if rho is not None and model != "eq109":
+            raise ValueError(f"model {model!r} takes no flux ratio; use model='eq109' with rho")
+        if model == "eq109" and rho is None and not phi:
+            raise ValueError("model 'eq109' without a reaction needs rho = -N_B/N_A")
+        if dab_local and model != "dgm":
+            raise ValueError(f"dab_local is implemented for model 'dgm', not {model!r}")
         self.n, self.geom, self.shape = n, geom, (n, 2)
+        self.dab_local = dab_local
         self.dam, self.dbm, self.dab = dam, dbm, dab
         self.phi, self.nu_b, self.model = phi, nu_b, model
         self.rho = nu_b if rho is None else rho
-        self.b_offdiag, self.nu_swap = b_offdiag, nu_swap
+        self.b_offdiag, self.nu_swap, self.ca_s = b_offdiag, nu_swap, ca_s
         self.x_f = np.linspace(0.0, L, n + 1)
         self.x_c = 0.5 * (self.x_f[:-1] + self.x_f[1:])
         # constant operators, assembled once
@@ -149,14 +167,19 @@ class Cell:
         g = (self.grad @ cc + self.grad_bc).reshape(self.n + 1, 2)
         return cf, g
 
-    def b_matrix(self, xf):
-        """Eq. (87) for two species: ``B_ii = 1/D_iM + x_k/D_ik``, ``B_ij = -x_i/D_ij``."""
+    def b_matrix(self, xf, ct=None):
+        """Eq. (87) for two species: ``B_ii = 1/D_iM + x_k/D_ik``, ``B_ij = -x_i/D_ij``.
+
+        With ``dab_local`` the pair diffusivity is ``dab / c_t``, so ``D_AB`` is
+        ``dab / ct`` with ``ct`` the total concentration at each face.
+        """
         xa, xb = xf[:, 0], xf[:, 1]
+        dab = self.dab if ct is None else self.dab / ct         # D_AB, per face
         b = np.empty(xf.shape[:-1] + (2, 2))
-        b[..., 0, 0] = 1.0 / self.dam + xb / self.dab
-        b[..., 0, 1] = -self.b_offdiag * xa / self.dab
-        b[..., 1, 0] = -self.b_offdiag * xb / self.dab
-        b[..., 1, 1] = 1.0 / self.dbm + xa / self.dab
+        b[..., 0, 0] = 1.0 / self.dam + xb / dab
+        b[..., 0, 1] = -self.b_offdiag * xa / dab
+        b[..., 1, 0] = -self.b_offdiag * xb / dab
+        b[..., 1, 1] = 1.0 / self.dbm + xa / dab
         return b
 
     def d_scalar(self, xf, bosanquet=False):
@@ -185,9 +208,11 @@ class Cell:
     def flux(self, c):
         """Face fluxes ``(n + 1, 2)`` from the chosen closure (ideal gas, grad p_i = RT grad c_i)."""
         cf, g = self.faces(c)
-        xf = cf / cf.sum(axis=1, keepdims=True)
+        ct = cf.sum(axis=1, keepdims=True)
+        xf = cf / ct
         if self.model == "dgm":       # eq. (86): (N) = -[B^e]^-1 (grad c)
-            return -np.linalg.solve(self.b_matrix(xf), g[..., None])[..., 0]
+            b = self.b_matrix(xf, ct[:, 0] if self.dab_local else None)
+            return -np.linalg.solve(b, g[..., None])[..., 0]
         return -self.d_scalar(xf, self.model == "bosanquet") * g
 
     def _f(self, c):
@@ -231,17 +256,18 @@ class Cell:
         return float(self.faces(c)[0][0].sum())
 
     def eta(self, c):
-        """Effectiveness factor ``(nu + 1) (-N_A at the surface face) / phi**2``."""
-        return float((self.geom + 1.0) * (-self.flux(c)[-1, 0]) / self.phi ** 2)
+        """Effectiveness factor ``(nu + 1) (-N_A at the surface face) / (phi**2 ca_s)``."""
+        return float((self.geom + 1.0) * (-self.flux(c)[-1, 0]) / self.phi ** 2 / self.ca_s)
 
 
 def pellet(kn, nu_b, phi, n=600, geom=2, model="dgm", mass_exp=-0.5, nu_src=None,
-           b_offdiag=1.0, nu_swap=False, face_rule="mean", tol=1e-12):
-    """Dimensionless pellet, pure A outside, ``A -> nu_B B`` first order in A.
+           b_offdiag=1.0, nu_swap=False, face_rule="mean", tol=1e-12, xs=1.0,
+           dab_local=False):
+    """Dimensionless pellet, ``A -> nu_B B`` first order in A, pure A outside by default.
 
     Mass conservation fixes ``M_B = M_A/nu_B``, so eq. (85) gives
     ``D^e_BM/D^e_AM = (M_B/M_A)**mass_exp``. Concentrations are scaled by the
-    surface value of A; diffusivities by ``D_Bos`` of A (``d_groups``).
+    total at the surface; diffusivities by ``D_Bos`` of A (``d_groups``).
 
     Parameters
     ----------
@@ -255,6 +281,11 @@ def pellet(kn, nu_b, phi, n=600, geom=2, model="dgm", mass_exp=-0.5, nu_src=None
         Coefficient of B in the source term; ``nu_b`` by default.
     b_offdiag, nu_swap, face_rule, tol : optional
         Passed to ``Cell`` and ``Cell.solve``.
+    xs : float
+        Mole fraction of A at the surface; the rest is B.
+    dab_local : bool
+        Pair diffusivity inversely proportional to the local total concentration
+        (see ``Cell``), with ``dab`` its value at the surface; ``dgm`` only.
 
     Returns
     -------
@@ -263,12 +294,13 @@ def pellet(kn, nu_b, phi, n=600, geom=2, model="dgm", mass_exp=-0.5, nu_src=None
     """
     dam, dab = d_groups(kn)
     p = Cell(n=n, geom=geom, dam=dam, dbm=dam * (1.0 / nu_b) ** mass_exp, dab=dab,
-             phi=phi, nu_b=nu_b if nu_src is None else nu_src, model=model, rho=nu_b,
-             b_offdiag=b_offdiag, nu_swap=nu_swap, face_rule=face_rule,
+             phi=phi, nu_b=nu_b if nu_src is None else nu_src, model=model,
+             rho=nu_b if model == "eq109" else None, ca_s=xs,
+             b_offdiag=b_offdiag, nu_swap=nu_swap, face_rule=face_rule, dab_local=dab_local,
              bc=(SYMMETRY,                  # centre: dc/dr = 0
-                 dirichlet(1.0, 0.0)))       # surface: c_A = 1, c_B = 0
+                 dirichlet(xs, 1.0 - xs)))   # surface: c_A = xs, c_B = 1 - xs
     c0 = np.zeros(p.shape)
-    c0[:, 0] = 1.0
+    c0[:, 0], c0[:, 1] = xs, 1.0 - xs
     return p, p.solve(c0, tol=tol)
 
 
@@ -286,7 +318,8 @@ def isobaric_slab(kn, mass_ratio, xa=(0.9, 0.1), model="dgm", n=200, mass_exp=-0
     xa : tuple of float
         Mole fraction of A at ``z = 0`` and ``z = L``.
     model, n, rho, b_offdiag : optional
-        Closure, cells, flux ratio for eq. (109), eq. (87) off-diagonal factor.
+        Closure, cells, flux ratio (needed by ``eq109``, refused by the other two
+        closures), eq. (87) off-diagonal factor.
     mass_exp : float
         Eq. (85)'s mass exponent.
     ct, dab, dam, L : optional
@@ -314,7 +347,7 @@ def isobaric_flux_closed_form(dam, dab, rho, x1, x2, ct=1.0, L=1.0):
 
     At uniform total concentration ``N_A L = ct * int_{x2}^{x1} D_A(x) dx`` with
     ``1/D_A = a + b x``, ``a = 1/D_AM + 1/D_AB``, ``b = (rho - 1)/D_AB``. Uses no
-    pymrm operator and no grid.
+    pymrm operator and no grid. It is eq. (8) of Wakao and Smith (1962).
 
     Returns
     -------
@@ -325,6 +358,26 @@ def isobaric_flux_closed_form(dam, dab, rho, x1, x2, ct=1.0, L=1.0):
     if b == 0.0:
         return ct * (x1 - x2) / (a * L)
     return ct * np.log((a + b * x1) / (a + b * x2)) / (b * L)
+
+
+def eta_error_thick_pellet(omega_c0):
+    """Relative excess of the constant-diffusivity effectiveness factor as phi -> infinity.
+
+    First-order reaction with ``D(C) = D/(omega C + 1)`` (Bischoff 1965, eqs. 32
+    and 33). In the bulk limit eq. (109) has this form with ``omega C_0 =
+    (rho - 1) x_A`` at the surface, and ``D`` is the Bosanquet diffusivity.
+
+    Parameters
+    ----------
+    omega_c0 : float
+        ``omega C_0`` at the surface, above -1 and not 0.
+
+    Returns
+    -------
+    float
+        ``|omega C_0| / sqrt(2 (omega C_0 - ln(1 + omega C_0))) - 1``.
+    """
+    return abs(omega_c0) / np.sqrt(2.0 * (omega_c0 - np.log1p(omega_c0))) - 1.0
 
 
 def eta_classical(geom, phi):

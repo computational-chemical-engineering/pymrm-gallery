@@ -308,16 +308,20 @@ models:
     slug: knudsen-bosanquet
     title: "Knudsen diffusion and the Bosanquet relation"
     description: >
-      The Bosanquet interpolation 1/D = 1/D_K + 1/D_AB is an approximation, not
-      an identity, and its error is worst in the bulk-diffusion limit and
-      vanishes under Knudsen control, the opposite of the usual instinct.
-      Quantified against the dusty gas model across the whole transition: for a
-      spherical pellet running A -> 2B at a Thiele modulus of 30 it overestimates
-      the effectiveness factor by 26.96 % <!-- claim: bosanquet_eta_error_bulk -->
-      at Kn = 1e-3 (25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at
+      The Bosanquet formula 1/D = 1/D_K + 1/D_AB is exact at every pore size only
+      when the two gases cross in equal and opposite fluxes. Otherwise its error is
+      largest under bulk control and, at a given composition, fades only when the pore
+      wall carries nearly all of the resistance. Against the dusty gas model with the
+      pair diffusivity held at its surface value, for a spherical pellet in
+      pure A running A -> 2B at a Thiele modulus of 30, it overestimates the
+      effectiveness factor by 26.96 % <!-- claim: bosanquet_eta_error_bulk --> at
+      Kn = 1e-3, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> at Kn = 1 (equal
+      resistances) and 2.67 % <!-- claim: bosanquet_eta_error_kn10 --> at Kn = 10.
+      With x_A = 0.1 at the surface, the rest B, the first number becomes
+      3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->; the Thiele modulus
+      matters much less (25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at
       phi = 10, 27.43 % <!-- claim: bosanquet_eta_error_bulk_phi100 --> at
-      phi = 100) and by 2.97e-7 <!-- claim: bosanquet_eta_error_knudsen -->
-      (relative) at Kn = 1e6, all extrapolated to zero cell size.
+      phi = 100). All are extrapolated to zero cell size.
     section: A
     status: published
     page: pages/A4.4-knudsen-bosanquet/
@@ -345,7 +349,7 @@ models:
     predicts: [Knudsen diffusivity, effective diffusivity in the transition regime, Bosanquet error vs Knudsen number, internal pellet pressure, effectiveness factor, Graham's law flux ratio]
     pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, NumJac, newton, observed_orders]
     data: {tier: 6, method: table, status: complete}
-    related: [A4.2, A4.3, A4.5, A4.6, B1.1, B1.9]
+    related: [A4.2, A4.3, A4.5, A4.6, B1.1, B1.3, B1.9]
 
   - id: A4.3
     slug: dusty-gas-model
