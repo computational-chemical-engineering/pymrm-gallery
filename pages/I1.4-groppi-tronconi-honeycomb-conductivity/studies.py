@@ -9,6 +9,7 @@ for the length of one run (one process), keyed by everything that enters them.
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
 from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize_scalar
 
@@ -27,8 +28,9 @@ C3_POINTS = ((0.7, 5.4), (0.7, 1000.0), (0.5, 1000.0), (0.9, 1000.0))
 CELL_LADDER = (2, 4, 8, 16)
 CONT_LEVELS = (1, 2, 4, 8)
 RING_NZ = (400, 800, 1600)
-FIG3_KS = (50.0, 100.0, 200.0, 500.0, 965.0)
-FIG2_READ_ERROR = 0.011                            # the sidecar's estimated reading error of Fig. 2, relative
+FIG3_KS = (50.0, 100.0, 200.0, 500.0, 650.0)
+FIG2_READ_ERROR = 3 / 430.5 * np.log(10.0)         # 2 px per read and 1 px for the frame corners (sidecar), relative
+FIG3_READ_ERROR = 0.1                              # 1 px per read and 1 px for the corners (sidecar), points
 FIG2_LINE_WIDTH = 6 / 430.5 * np.log(10.0)         # the drawn line, about 6 px at 430.5 px per decade (sidecar), relative
 LAYER = 0.01                                       # 1 % of T*_ext - 1 (CHOSEN level for Q24)
 STUDIES = ("eq12", "cell", "cell_ladder", "sup", "continuum", "ring", "scan", "crossover", "layer", "collocation",
@@ -40,6 +42,7 @@ class Config:
     """CHOSEN values and injected defects (defaults: the page's baseline)."""
 
     r2_div: float = 2.0             # Eq. 11: R2/2 in parallel with R3
+    fig_level: bool = False         # Figs. 2-3 read with a horizontal axis, the tilt of the scan ignored (a defect)
     kg_term: float = 1.0            # Eq. 11: the gas resistance R3 present
     cell_p: float = 3.0             # cell grading power toward the interface
     cell_wall: str = "sqrt"         # half wall (1 - sqrt(eps))/2 (Fig. 1a)
@@ -97,6 +100,57 @@ def one_root(cfg, roots):
     return np.nan
 
 
+# ---------------------------------------------------------------------------------------------- Figs. 2 and 3
+def through_frame(x, y, corners, level=False):
+    """Pixels to fractions (u from the left, v from the top) of a tilted plot frame, bilinear in its four corners.
+
+    Parameters
+    ----------
+    x, y : ndarray
+        Pixel columns and rows in the crop.
+    corners : dict
+        ``top_left``, ``top_right``, ``bottom_left`` and ``bottom_right`` as [x, y] in the same crop.
+    level : bool
+        Put the right corners at the height of the left ones (the tilt ignored, a defect).
+
+    Returns
+    -------
+    u, v : ndarray
+        Fractions of the frame width and height.
+    """
+    tl, tr, bl, br = (np.array(corners[k], float) for k in ("top_left", "top_right", "bottom_left", "bottom_right"))
+    if level:
+        tr[1], br[1] = tl[1], bl[1]
+    u, v = np.full(len(x), 0.5), np.full(len(x), 0.5)
+    for _ in range(20):    # Newton on the bilinear map; the frame is nearly a rectangle
+        ub, vb = u[:, None], v[:, None]
+        r = (1 - ub) * (1 - vb) * tl + ub * (1 - vb) * tr + (1 - ub) * vb * bl + ub * vb * br - np.column_stack([x, y])
+        J = np.stack([(1 - vb) * (tr - tl) + vb * (br - bl), (1 - ub) * (bl - tl) + ub * (br - tr)], axis=-1)
+        d = np.linalg.solve(J, r[..., None])[..., 0]
+        u, v = u - d[:, 0], v - d[:, 1]
+    return u, v
+
+
+def fig2_reads(data, level=False):
+    """Fig. 2, eps = 0.9: the stored pixels through the frame (log axes, k_s* 1 to 1000, f 1 to 0.03)."""
+    d = data["fig2"]
+    u, v = through_frame(d["x_px"].to_numpy(), d["y_px"].to_numpy(), data["fig2_corners"], level)
+    return pd.DataFrame({"ks_star": 1000.0 ** u, "f": 0.03 ** v})
+
+
+def fig3_reads(data):
+    """Fig. 3: the stored pixels through the frame (linear axes, k_s* 0 to 1000, gap 30 to 0 %).
+
+    Only the columns left of the first one whose ink run touches the last row of the stored window are kept:
+    right of it the window cuts the drawn line, which runs into the lower frame line.
+    """
+    d = data["fig3"]
+    u, v = through_frame(d["x_px"].to_numpy(), d["y_px"].to_numpy(), data["fig3_corners"])
+    cut = d["y_px"].to_numpy() + 0.5 * (d["run_px"].to_numpy() - 1) >= data["fig3_last_row"]
+    n = int(np.argmax(cut)) if cut.any() else len(d)
+    return pd.DataFrame({"ks_star": 1000.0 * u, "gap_percent": 30.0 * (1.0 - v)}).iloc[:n]
+
+
 # ---------------------------------------------------------------------------------------------- R1: Eq. 12
 def eq12_study(cfg, data):
     out = {}
@@ -134,13 +188,14 @@ def eq12_study(cfg, data):
     out["eps_where_f12_inf_equals_0.035"] = root(lambda e: f12(cfg, e, np.inf) - 0.035, 0.5, 0.999)
     out["eps_where_f12_inf_equals_0.055"] = root(lambda e: f12(cfg, e, np.inf) - 0.055, 0.5, 0.999)
     # DIGITISED Fig. 2, eps = 0.9 (supporting count beside the closed-form verdict)
-    d = data["fig2"]
-    fr = d["f_digitised"].to_numpy()
+    d = fig2_reads(data, cfg.fig_level)
+    fr = d["f"].to_numpy()
     inside = (fr >= 0.03) & (fr <= 1.0) & (d["ks_star"].to_numpy() >= 1.0) & (d["ks_star"].to_numpy() <= 1000.0)
     out["fig2_n"] = int(len(d))
     out["fig2_n_outside_frame"] = int(np.sum(~inside))
     out["fig2_n_above_0.0355"] = int(np.sum(fr > 0.0355))
     out["fig2_min_read"] = float(fr.min())
+    out["fig2_ks_range"] = (float(d["ks_star"].min()), float(d["ks_star"].max()))
     out["fig2_n_within_read_error"] = int(np.sum(np.abs(fr / f12(cfg, 0.9, d["ks_star"].to_numpy()) - 1.0)
                                                  <= FIG2_READ_ERROR))
     out["fig2_n_within_line_width"] = int(np.sum(np.abs(fr / f12(cfg, 0.9, d["ks_star"].to_numpy()) - 1.0)
@@ -366,7 +421,8 @@ def scan_study(cfg, data):
             n_flip += len(find_roots(g, np.log(0.3), np.log(30.0), n_scan=24)["roots"])
     out["c10_n_nu_flips"] = n_flip
     # Fig. 3, DIGITISED, scale only: printed ratios, not claimed
-    d = data["fig3"]
+    d = fig3_reads(data)
+    out["fig3_ks_last"] = float(d["ks_star"].iloc[-1])
     rat = []
     for ks in FIG3_KS:
         g_dig = float(np.interp(ks, d["ks_star"], d["gap_percent"])) / 100.0

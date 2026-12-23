@@ -7474,7 +7474,7 @@ models:
       paper's open frontal area range at k_s* = 1000 is 16.93 % <!-- claim: c5_bias_max_1000 -->. The text's "0.35 to 0.035"
       is inconsistent with Eq. 12 at the stated open frontal areas for any positive conductivity ratio. The digitised
       eps = 0.9 reads of Fig. 2 agree with Eq. 12 to within the full drawn line width. In the two-phase (z, r)
-      continuum model, solved with pymrm and checked against Bessel modes, the bias moves the heat taken up by the gas by
+      continuum model with constant properties, solved with pymrm and checked against Bessel modes, the bias moves the heat taken up by the gas by
       1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 4.19 % <!-- claim: eq12_effect_on_Q_sup_50 --> across
       k_s* = 5.4, 50 and 1000 in the Nu search using Table 1's bounds. The largest gaps Q/Q20 - 1 found for a radial
       grid of one cell per channel ring are 10.62 % <!-- claim: ring_gap_quadratic_sup_5p4 --> at
