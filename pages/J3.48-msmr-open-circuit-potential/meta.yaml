@@ -24,7 +24,8 @@ reference:
     Read from the page images (journal page = PDF page + 3241): Eq. 3 and Table I (p. E3244), Fig. 1 (p. E3245),
     Eqs. 9 to 22 (p. E3246), Eqs. 25 to 29 (p. E3247), Figs. 3 and 4 (p. E3248), the statements on pp. E3250, E3252 and
     E3253, and Fig. 10 (p. E3251). The flux law, the Fick diffusivity and the sphere are from the two papers
-    of Baker and Verbrugge below; the reading of a finite step and its correction are the page's own. No PDF and no page image is stored in the repository.
+    of Baker and Verbrugge below; the weighted mean that corrects a finite step is of the type of Crank (1956, The Mathematics of Diffusion, section 11.7, p. 256),
+    applied here to potential steps. No PDF and no page image is stored in the repository.
 
 reference_secondary:
   authors: ["Baker, D. R.", "Verbrugge, M. W."]
@@ -43,7 +44,7 @@ reference_tertiary:
   note: "The diffusion equation in the sphere with a constant coefficient, Eqs. 17 to 21 (p. A3954). No data are taken from it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 84
+runtime_seconds: 86
 datasets:
   - verbrugge-2017-table1.csv
   - verbrugge-2017-fig1-solid-lines.csv
