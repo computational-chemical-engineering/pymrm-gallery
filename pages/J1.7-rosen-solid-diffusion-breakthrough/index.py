@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Rosen (1952): fixed-bed breakthrough with solid diffusion into spheres"
-# description: "Rosen's exact breakthrough curve for a linear fixed bed with a liquid film and solid diffusion in spherical particles, computed by two independent inversions, and his long-bed error-function form tested against his own statement that it is within 1 percent for gamma x >= 50 and nu <= 0.01, under two readings of that percent."
+# description: "Rosen's exact breakthrough curve for a linear fixed bed with a liquid film and solid diffusion in spherical particles, computed by two independent inversions, and his error-function form for long beds, which he calls accurate to 1 percent for gamma x >= 50 and nu <= 0.01. Over that range the time to reach a breakthrough between 5 and 95 percent is within 0.73 percent, but the concentration at a given time only within 0.014 of the feed."
 # categories: [sec:J, struct:S4, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-11-24
 # ---
@@ -26,13 +26,17 @@
 #
 # **Catalog ID:** `J1.7` · **Structures:** `S4` (1-D convection with exchange) · **Tier:** T0
 #
-# Rosen (1952) solved the step response of a fixed bed with a linear isotherm, a liquid film
-# around each particle and diffusion inside homogeneous spheres exactly, as a real integral
-# (eq. 25), and gave an error-function form for long beds (eq. 37). He states on p. 393 that eq. 37 is accurate "to 1 percent" for $\gamma x \ge 50$
-# and $\nu \le 0.01$, without saying what the percent is of. This page computes the exact curve
-# by two inversions that share only the transform, reproduces the paper's Tables II and IV,
-# and tests the statement under two readings set in the plan before the page was built: the
-# error in concentration, and the error in throughput at fixed concentration.
+# Rosen (1952) solved exactly how a step in the feed concentration breaks through a fixed bed
+# with a linear isotherm, a liquid film around each particle and diffusion inside homogeneous
+# spheres, and gave an error-function form for long beds that he calls "accurate to 1 percent",
+# without saying what the percent is of. This page computes the exact curve by two inversions
+# that share only the transform, and compares the error-function form with it at conditions that
+# span his stated range, a bed length group $\gamma x \ge 50$ and a film group $\nu \le 0.01$.
+# **Over that range the form gives the time to reach a breakthrough between 5 and 95 percent,
+# counted from the arrival of the liquid, within 0.73 %, but the concentration at a given
+# time only within 0.014 of the feed.** Both largest errors occur in the shortest bed with the
+# largest film. The error in concentration comes mostly from the skewness of the exact curve,
+# which the symmetric form cannot carry.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -81,11 +85,13 @@ T_START = time.perf_counter()
 # isotherm the effluent curve is a function of three groups only (p. 391): the bed length
 # $\gamma x$, the time $\sigma\theta$ and the film group $\nu$. The paper's model is
 # solid (homogeneous particle) diffusion, "the rate of adsorption is determined by the
-# combined effect of a liquid film and solid diffusion into spherical particles" (p. 387);
-# the gallery catalogue lists the case as pore diffusion, which the paper does not treat.
+# combined effect of a liquid film and solid diffusion into spherical particles" (p. 387).
+# The paper names earlier solutions (p. 388): Lowan (1934) and Wicke (1939) for a similar
+# problem, and Thomas (1951) for the same problem with internal diffusion only.
 #
-# The exact solution is an infinite integral that Rosen evaluated by hand quadrature for one
-# bed length ($\gamma x = 1$, Table IV). For long beds he gave eq. 37, a symmetric error
+# The exact solution is an infinite integral, evaluated numerically in the paper for one bed
+# length ($\gamma x = 1$, Table IV); the computing for Tables II and IV was done by
+# Mrs. Theresa Ames and Miss Anna Potter (p. 393). For long beds he gave eq. 37, a symmetric error
 # function, with the range "For γx≧50 and ν≦0.01, the following expression, accurate to 1
 # percent, can be obtained directly from the integral (25)" (p. 393). The page asks whether
 # that holds over the stated range, from which $\gamma x$ on it holds, and why.
@@ -100,7 +106,14 @@ T_START = time.perf_counter()
 #
 # Rosen's balances (eqs. 1 to 6, pp. 388): plug flow without axial dispersion, a film flux
 # $(3h/b)(c - q_s/K)$, Fick's law in the sphere with $q_s = Kc$ at the surface, a clean bed
-# and a unit step at the inlet. With $x = z/(mv)$, $\theta = t - z/v$, $\gamma = 3DK/b^2$,
+# and a unit step at the inlet. Here $b$ is the particle radius, $D$ the effective coefficient
+# of solid diffusion, $K = q_s/c$ the equilibrium constant with $q$ per volume of adsorbent,
+# $h$ the film coefficient, $z$ the distance from the inlet, $t$ the time from the step, $v$ the
+# linear flow velocity and $m$ the void volume per volume of adsorbent (pp. 387, 388 and 394).
+# So $m$ is not the void fraction: at bed void fraction $\epsilon$ it is
+# $\epsilon/(1 - \epsilon)$. By eq. 1, $v\,\partial c/\partial z + \partial c/\partial t =
+# -(\partial q/\partial t)/m$, $v$ is the velocity in the voids, not the superficial velocity.
+# With $x = z/(mv)$, $\theta = t - z/v$, $\gamma = 3DK/b^2$,
 # $\sigma = 2D/b^2$ and $\nu = DK/(bh)$ the Laplace transform of the effluent is
 # (eqs. 20, 21, 24)
 #
@@ -118,6 +131,15 @@ T_START = time.perf_counter()
 #
 # $$u = \frac12 + \frac{2}{\pi}\int_0^\infty e^{-\gamma x H_1}
 #   \sin\!\left[\sigma\theta\lambda^2 - \gamma x H_2\right]\frac{d\lambda}{\lambda}.$$
+#
+# The paper does not treat pore diffusion, but with a linear isotherm the equations are the
+# same; this is a derivation of this page, not a test. Let a particle have porosity
+# $\epsilon_p$, pore liquid $c_p$ in local equilibrium with $K_s c_p$ adsorbed per volume of its
+# solid part, and a diffusive flux $-\epsilon_p D_p\,\partial c_p/\partial r$. The amount per volume of
+# particle is $q_i = K c_p$ with $K = \epsilon_p + (1 - \epsilon_p)K_s$, so the balance
+# $\partial q_i/\partial t = \epsilon_p D_p\nabla^2 c_p$ is Rosen's eq. 4 with $D = \epsilon_p D_p/K$, and
+# $q_s = Kc$ and the film condition keep their form. The volume of adsorbent then includes the
+# pores, and $m$ counts only the voids between the particles.
 #
 # The saddle-point approximation (eqs. 27 to 35, Table III) gives $u_0$ and its leading
 # correction $\delta_0$ from the root $\lambda_0$ of eq. 32; there $\lambda$ means
@@ -154,11 +176,15 @@ T_START = time.perf_counter()
 #   (5 nodes), every node of the stated range evaluated.
 #
 # **The two readings of "1 percent"**, set in the plan before the page was built. The sentence attaches the
-# percent to the expression for $u$, so (a) is the direct reading. A relative error in
-# concentration is unbounded in the leading tail at every $\gamma x$, so it cannot be meant.
+# percent to the expression for $u$, so (a) is the direct reading.
 # (a) Concentration: $\max_\tau |u - u_{37}| \le 0.01$, a fraction of the feed concentration.
 # (b) Throughput: $\max |\tau_{37}(u)/\tau(u) - 1| \le 0.01$ over 37 levels
 # $0.05 \le u \le 0.95$, with the band $0.01$ to $0.99$ as a sensitivity.
+#
+# A relative error in concentration, $|u_{37}/u - 1|$, is a third possible reading. It is not
+# used as a test here: it grows very large in the leading tail, and on the band 0.05 to 0.95 it is
+# already 12 percent at $\gamma x = 50$ without a film and 4.2 percent with $\nu = 0.01$ (R3), so
+# in that reading the statement does not hold there.
 
 # %%
 # Published constants of the formulas, in one dictionary that every function takes
@@ -230,7 +256,8 @@ def half_unit(s):
 #   $\sigma\theta$ up to a maximum: every panel at most 0.05 wide, the phase
 #   $\sigma\theta_{\max}\lambda^2 + \gamma x H_2$ changing by at most $\pi$ across it, 20 nodes,
 #   the upper end $L$ where $\gamma x H_1(L) = 40$ (found by `find_roots`; the neglected tail is
-#   below $e^{-40}/(\gamma x L)$). `dudst` is the impulse response
+#   below $e^{-40}/(\gamma x L)$). With a film $H_1$ stays below $1/\nu$, so this $L$ exists only
+#   for $\gamma x/\nu > 40$. `dudst` is the impulse response
 #   $(2/\pi)\int e^{-\gamma x H_1}\cos[\ldots]\lambda\,d\lambda$, used for derivative roots.
 # - `talbot`: the same transform inverted on a Talbot contour (mpmath, 50 digits), from
 #   $U(s)$ directly. The two routes share $U(s)$ only: not Table I's reduction to the real
@@ -287,7 +314,9 @@ class Exact:
             f = lambda x: gx * self.H(np.array([x]))[0][0] - Lcut
             r = find_roots(f, 1e-3, 1e4, n_scan=200, log=True)["roots"]
             if len(r) != 1:
-                raise RuntimeError(f"cut-off of eq. 25: {len(r)} roots")
+                raise RuntimeError(f"cut-off of eq. 25: {len(r)} roots of gx H1(L) = {Lcut:g} (gx {gx:g}, nu {nu:g}); "
+                                   f"one needs gx/nu > {Lcut:g}, else use talbot(gx, nu, st); "
+                                   f"form ldf needs gx > {Lcut / 5:g} (1 + 5 nu), else pass L")
             L = r[0]
         self.L = L
         fine = np.linspace(0.0, L, 20001)
@@ -377,16 +406,16 @@ def du_filmvar(tau, gx, nu):
     return norm.pdf((tau - k1) / np.sqrt(k2)) / np.sqrt(k2)
 
 
-def u_edgeworth(tau, gx, nu):
-    """Normal curve plus the third-cumulant (Edgeworth) term."""
+def u_edgeworth(tau, gx, nu, k3_scale=1.0):
+    """Normal curve plus the third-cumulant (Edgeworth) term; k3_scale is for a break row."""
     k1, k2, k3 = cumulants(gx, nu)
-    xi, g1 = (tau - k1) / np.sqrt(k2), k3 / k2 ** 1.5
+    xi, g1 = (tau - k1) / np.sqrt(k2), k3_scale * k3 / k2 ** 1.5
     return norm.cdf(xi) - norm.pdf(xi) * g1 / 6 * (xi ** 2 - 1)
 
 
-def du_edgeworth(tau, gx, nu):
+def du_edgeworth(tau, gx, nu, k3_scale=1.0):
     k1, k2, k3 = cumulants(gx, nu)
-    xi, g1 = (tau - k1) / np.sqrt(k2), k3 / k2 ** 1.5
+    xi, g1 = (tau - k1) / np.sqrt(k2), k3_scale * k3 / k2 ** 1.5
     return norm.pdf(xi) * (1 + g1 / 6 * (xi ** 3 - 3 * xi)) / np.sqrt(k2)
 
 
@@ -501,7 +530,8 @@ def node(gx, nu, K=K0, nu_exact=None, band=BAND, extra=False, talbot_value=False
     lo, hi = window(gx, nu)
     tex = tau_of_u(E, lev, lo, hi)
     rel = tau37(lev, gx, K) / tex - 1
-    out = {"a": ea, "a_loc": loc, "b": np.max(np.abs(rel)), "rel": rel, "tau": tex}
+    out = {"a": ea, "a_loc": loc, "b": np.max(np.abs(rel)), "rel": rel, "tau": tex,
+           "c": np.max(np.abs(u37(tex, gx, K) / lev - 1))}      # relative error in u on the band
     if extra:
         levs = np.linspace(*BAND_SENS, N_LEVELS)
         out["b_sens"] = np.max(np.abs(tau37(levs, gx, K) / tau_of_u(E, levs, lo, hi) - 1))
@@ -740,12 +770,12 @@ def band_edge(nu, K=K0, nu_exact=None):
 
 def study_r3(K=K0, nu_exact=None, band=BAND, roots=True, show=False):
     A = np.zeros((len(GX_LADDER), len(NU_LADDER)))
-    Bm, Loc = np.zeros_like(A), np.zeros_like(A)
+    Bm, Loc, Cm = np.zeros_like(A), np.zeros_like(A), np.zeros_like(A)
     for i, g in enumerate(GX_LADDER):
         for j, n in enumerate(NU_LADDER):
             ne = nu_exact if (nu_exact is not None and n == NU_T) else None
             o = node(g, n, K, ne, band)
-            A[i, j], Bm[i, j], Loc[i, j] = o["a"], o["b"], o["a_loc"]
+            A[i, j], Bm[i, j], Loc[i, j], Cm[i, j] = o["a"], o["b"], o["a_loc"], o["c"]
     T = node(GX_T, NU_T, K, nu_exact, band, extra=True)
     sens50 = node(50.0, 0.0, K, None, BAND_SENS)["b"]
     big = np.array(GX_LADDER) >= 50
@@ -765,6 +795,10 @@ def study_r3(K=K0, nu_exact=None, band=BAND, roots=True, show=False):
                                 note="largest throughput error of eq. 37 at gx 50, nu 0.01")),
         "r3_b_gx50_nu0": (Bm[GX_LADDER.index(50), 0], dict(kind="value", rtol=1e-6,
                                                            note="the same at nu 0")),
+        "r3_rel_gx50_nu0": (Cm[GX_LADDER.index(50), 0], dict(
+            kind="value", rtol=1e-6,
+            note="largest relative error |u37/u - 1| on the band 0.05 to 0.95 at gx 50, nu 0")),
+        "r3_rel_T": (T["c"], dict(kind="value", rtol=1e-6, note="the same at nu 0.01")),
         "r3_b_sens_T": (T["b_sens"], dict(kind="value", rtol=1e-6,
                                           note="reading (b) at T on the band 0.01 to 0.99")),
         "r3_b_sens_gx50_nu0": (sens50, dict(kind="value", rtol=1e-6,
@@ -827,6 +861,8 @@ print(f"The largest (b) error sits at an end of the band. At gx 50 it is 0.01 wh
       f"is {R3['r3_band_edge_nu0'][0]:.4f} (nu 0) or {R3['r3_band_edge_nu0p01'][0]:.4f} (nu 0.01), the band "
       f"being [u, 1 - u]. On {R3['r3_band_sens_lo'][0]} to {R3['r3_band_sens_hi'][0]} the error at gx 50, nu 0 "
       f"is {100 * R3['r3_b_sens_gx50_nu0'][0]:.2f} % (at nu 0.01, gx 50: {100 * R3['r3_b_sens_T'][0]:.2f} %).")
+print(f"Relative error in concentration on {R3['r3_band_lo'][0]} to {R3['r3_band_hi'][0]} (not used as a test): "
+      f"at gx 50 at most {100 * R3['r3_rel_gx50_nu0'][0]:.1f} % at nu 0 and {100 * R3['r3_rel_T'][0]:.1f} % at nu 0.01.")
 
 # %% [markdown]
 # ### R4. The cause, one term at a time
@@ -838,7 +874,8 @@ print(f"The largest (b) error sits at an end of the band. At gx 50 it is 0.01 wh
 # remove the missing terms one at a time, at T: (i) eq. 26 fed with those forms (the row where
 # eq. 37 is exact by construction); (ii) a normal curve with the film's share of the variance,
 # $k_2 = \gamma x(2/5 + 2\nu)$; (iii) the same plus the third cumulant
-# $k_3 = \gamma x(12/35 + 12\nu/5 + 6\nu^2)$ (Edgeworth).
+# $k_3 = \gamma x(12/35 + 12\nu/5 + 6\nu^2)$ (Edgeworth). Row (ii) may not be this page's own:
+# Rosen's later paper (Ind. Eng. Chem. 46, 1590, 1954) was not read and may contain it.
 
 # %%
 def study_r4(K=K0, show=False):
@@ -875,6 +912,35 @@ print(f"\nnu 0.01, gx >= 50: eq. 37 " + " ".join(f"{v:.4f}" for v in R3X["A"][5:
 # carry, removes most of it (the factor is printed above). The skewness falls only as
 # $(\gamma x)^{-1/2}$, which is why reading (a) needs beds well beyond $\gamma x = 50$; at
 # $\nu > 0$ the missing film variance leaves a floor that no bed length removes.
+#
+# The Edgeworth form is a cheap replacement for eq. 37 as long as the bed is not too short. The
+# next cell gives its largest error for $\gamma x \ge 5$ and $\nu \le 0.1$, and how far it falls
+# below zero in the leading tail.
+
+# %%
+def study_ew(k3_scale=1.0, show=False):
+    """Largest |u - Edgeworth| on a grid of gx >= 5, nu <= 0.1, and the lowest Edgeworth value."""
+    gxs, nus = [5, 10, 20, 50, 200, 1000], [0.0, 0.01, 0.03, 0.06, 0.1]
+    err, low = np.zeros((len(gxs), len(nus))), np.zeros((len(gxs), len(nus)))
+    for i, g in enumerate(gxs):
+        for j, n in enumerate(nus):
+            err[i, j] = max_abs_gap(g, n, exact_for(g, n), lambda t: u_edgeworth(t, g, n, k3_scale),
+                                    lambda t: du_edgeworth(t, g, n, k3_scale))[0]
+            low[i, j] = np.min(u_edgeworth(np.linspace(*window(g, n), 4001), g, n, k3_scale))
+    if show:
+        print(f"{'gx':>6s} | largest error of the Edgeworth form, nu = " + " ".join(f"{n:<8g}" for n in nus))
+        for g, row in zip(gxs, err):
+            print(f"{g:6g} | {'':41s}" + " ".join(f"{v:8.5f}" for v in row))
+        print(f"Largest over the grid {err.max():.4f}; lowest value of the form {low.min():.4f}.")
+    return {
+        "ew_worst": (err.max(), dict(kind="value", rtol=1e-6,
+                                     note="largest |u - Edgeworth| over gx 5 to 1000, nu 0 to 0.1")),
+        "ew_lowest": (low.min(), dict(kind="value", rtol=1e-6,
+                                      note="lowest value of the Edgeworth form over the same grid")),
+    }
+
+
+EW = study_ew(show=True)
 
 # %%
 # Figure: the curves at T, the error against tau, and both readings against gx.
@@ -1152,8 +1218,9 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # from the skewness of the exact curve, which eq. 37, symmetric by construction, cannot
 # carry; the film variance it also omits leaves a floor at $\nu > 0$. Nothing here concerns
 # eq. 36 ("accurate to 0.5 percent", quoted only), the film criterion
-# $\gamma x/\nu > 5$ (p. 391), elution (eq. 7), axial dispersion, or later corrected forms of
-# eq. 37, which the page has not read.
+# $\gamma x/\nu > 5$ (p. 391), elution (eq. 7) or axial dispersion. Rosen's later paper (Ind. Eng.
+# Chem. 46, 1590, 1954) was not read; it may contain eq. 37 with the film's variance, row (ii)
+# of R4, or other corrected forms.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1168,15 +1235,26 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # %% [markdown]
 # ## Reuse
 #
+# - Form the three groups with Rosen's definitions: $\gamma x = 3DKz/(mvb^2)$,
+#   $\sigma\theta = 2D(t - z/v)/b^2$ and $\nu = DK/(bh)$ (p. 394), with $b$ the particle radius, $K$ per
+#   volume of adsorbent, $v$ the velocity in the voids and $m = \epsilon/(1 - \epsilon)$, not the void
+#   fraction $\epsilon$. With the superficial velocity for $v$, $\gamma x$ comes out too large by a
+#   factor $1/\epsilon$.
 # - For a linear bed with film and solid diffusion in spheres, `Exact(gx, nu, st_max)` gives
-#   the breakthrough curve below 1e-12 where checked for $\sigma\theta \le$ `st_max`; `talbot` is the
-#   independent check. Both need only the three groups.
-# - Use eq. 37 for throughput (the time to reach a given breakthrough fraction) in the stated
+#   the breakthrough curve for $\sigma\theta \le$ `st_max`, below 1e-12 where checked, when
+#   $\gamma x/\nu > 40$ (always at $\nu = 0$). At $\gamma x/\nu \le 40$ its cut-off
+#   $\gamma x H_1(L) = 40$ has no root and the constructor stops with an error, and just above 40 it is
+#   slow. Use `talbot(gx, nu, st)` there, one $\sigma\theta$ per call.
+# - Use eq. 37 for throughput (the time to reach a given breakthrough fraction, as
+#   $\tau = 3\sigma\theta/2$, so counted from the arrival of the liquid at $t = z/v$ and not from the start of the feed) in the stated
 #   range for fractions inside the band tested above; outside it its error at $\gamma x = 50$
-#   passes 1 percent (band ends printed above); for concentrations within 0.01 of the feed use the exact curve, or the Edgeworth
-#   form with the film included, which is much closer at the same cost.
+#   passes 1 percent (band ends printed above); for concentrations within 0.01 of the feed use the exact curve or, for
+#   $\gamma x \ge 5$ and $\nu \le 0.1$, the Edgeworth form `u_edgeworth`, whose largest error there is
+#   0.008 (0.0006 at $\gamma x = 50$, $\nu = 0.01$). It is slightly negative in the leading tail.
 # - Another particle model changes only $y_D(s)$: the `ldf` form of `Exact` is the
 #   linear-driving-force particle of [`J1.5`](../J1.5-ldf-breakthrough/) in the same inversion.
+#   Without a cut-off of your own it needs $\gamma x > 8(1 + 5\nu)$; for a shorter bed pass one, for
+#   example `L=30` at $\gamma x = 5$.
 #
 # **Related pages.** [`J1.5`](../J1.5-ldf-breakthrough/) (the single sphere and the LDF
 # constant), `J1.6` (planned) (Thomas and Bohart-Adams),
@@ -1195,7 +1273,7 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # whether each claim's own check catches the change.
 
 # %%
-BASE = {"R1": R1, "R2": R2, "R3": R3, "R4": R4, "V": V, "V4": V4, "V5": V5}
+BASE = {"R1": R1, "R2": R2, "R3": R3, "R4": R4, "EW": EW, "V": V, "V4": V4, "V5": V5}
 for study in BASE.values():
     for name, (val, spec) in study.items():
         spec = dict(spec)
@@ -1208,7 +1286,7 @@ for study in BASE.values():
             getattr(claims, kind)(name, val, **spec)
 
 STUDY_FN = {"R1": lambda **k: study_r1(**k)[0], "R2": lambda **k: study_r2(**k)[0],
-            "R3": lambda **k: study_r3(**k)[0], "R4": study_r4, "V": study_v,
+            "R3": lambda **k: study_r3(**k)[0], "R4": study_r4, "EW": study_ew, "V": study_v,
             "V4": study_v4, "V5": study_v5}
 K_SWAP = dict(K0, swap_hd=True)
 K_SIN = dict(K0, hd1_sin_sign=-1.0)
@@ -1241,6 +1319,7 @@ ROWS = [
     ("2 nodes per panel in production", {"R2": dict(npp=2), "V": dict(npp=2),
                                          "V5": dict(npp_prod=2)}),
     ("band 0.10 to 0.90 for reading (b)", {"R3": dict(band=(0.10, 0.90))}),
+    ("third cumulant halved in the Edgeworth form", {"EW": dict(k3_scale=0.5)}),
 ]
 claims.define_rows([lab for lab, _ in ROWS])
 TABLE, CRASHED, NO_NUMBER = [], [], []
@@ -1260,6 +1339,12 @@ for label, studies in ROWS:
                 NO_NUMBER.append((label, name))
                 continue
             TABLE.append((label, name, claims[name], val, claims.breaks(label, name, val)))
+# The numbers written in the prose, checked against their claims
+for lit, name in (("0.73 %", "r3_b_worst_big"), ("0.014", "r3_a_worst_big"),   # description, opening
+                  ("0.05", "r3_band_lo"), ("0.95", "r3_band_hi"),
+                  ("12 %", "r3_rel_gx50_nu0"), ("4.2 %", "r3_rel_T"),            # Parameters
+                  ("0.008", "ew_worst"), ("0.0006", "r4_edgeworth_T")):         # Reuse
+    claims.says(lit, name)
 print(f"{len(CRASHED)} study crash(es); {len(NO_NUMBER)} claim(s) came back without a number "
       "in a broken run and are not counted: "
       + "; ".join(f"{lab} / {nm}" for lab, nm in NO_NUMBER) + ".")

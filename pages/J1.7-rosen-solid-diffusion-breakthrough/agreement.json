@@ -209,6 +209,18 @@
       "rtol": 1e-06,
       "note": "the same at nu 0"
     },
+    "r3_rel_gx50_nu0": {
+      "kind": "value",
+      "value": 0.12148737485091798,
+      "rtol": 1e-06,
+      "note": "largest relative error |u37/u - 1| on the band 0.05 to 0.95 at gx 50, nu 0"
+    },
+    "r3_rel_T": {
+      "kind": "value",
+      "value": 0.04216418460150617,
+      "rtol": 1e-06,
+      "note": "the same at nu 0.01"
+    },
     "r3_b_sens_T": {
       "kind": "value",
       "value": 0.01455388046024464,
@@ -351,6 +363,18 @@
       "rtol": 1e-06,
       "note": "factor removed by the third cumulant at T"
     },
+    "ew_worst": {
+      "kind": "value",
+      "value": 0.007752217338950929,
+      "rtol": 1e-06,
+      "note": "largest |u - Edgeworth| over gx 5 to 1000, nu 0 to 0.1"
+    },
+    "ew_lowest": {
+      "kind": "value",
+      "value": -0.003405223667224372,
+      "rtol": 1e-06,
+      "note": "lowest value of the Edgeworth form over the same grid"
+    },
     "v1_gap_T": {
       "kind": "bound",
       "value": 5.520215361209946e-16,
@@ -469,7 +493,32 @@
       "note": "production rule against all four knobs refined together"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r3_b_worst_big": [
+      "0.73 %"
+    ],
+    "r3_a_worst_big": [
+      "0.014"
+    ],
+    "r3_band_lo": [
+      "0.05"
+    ],
+    "r3_band_hi": [
+      "0.95"
+    ],
+    "r3_rel_gx50_nu0": [
+      "12 %"
+    ],
+    "r3_rel_T": [
+      "4.2 %"
+    ],
+    "ew_worst": [
+      "0.008"
+    ],
+    "r4_edgeworth_T": [
+      "0.0006"
+    ]
+  },
   "breaks": {
     "r1_cells_off_print": [
       "H_D1 and H_D2 swapped",
@@ -657,6 +706,17 @@
       "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
       "band 0.10 to 0.90 for reading (b)"
     ],
+    "r3_rel_gx50_nu0": [
+      "eq. 25 prefactor 1 % high",
+      "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
+      "band 0.10 to 0.90 for reading (b)"
+    ],
+    "r3_rel_T": [
+      "eq. 25 prefactor 1 % high",
+      "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
+      "nu = 0 inside the exact route at nu = 0.01",
+      "band 0.10 to 0.90 for reading (b)"
+    ],
     "r3_b_sens_T": [
       "eq. 25 prefactor 1 % high",
       "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
@@ -733,10 +793,16 @@
     ],
     "r4_skew_factor": [
       "eq. 25 prefactor 1 % high"
+    ],
+    "ew_worst": [
+      "third cumulant halved in the Edgeworth form"
+    ],
+    "ew_lowest": [
+      "third cumulant halved in the Edgeworth form"
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 19,
+    "recorded": 19
   }
 }

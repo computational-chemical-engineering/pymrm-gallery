@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 605
+runtime_seconds: 926
 reference:
   authors: ["Rosen, J. B."]
   year: 1952
@@ -73,5 +73,6 @@ agreement: >
 caveats: >
   Linear isotherm, step input into a clean bed, no axial dispersion, uniform spheres, as in
   the paper; the verdict covers film groups up to the paper's 0.01. The paper never says
-  what its percent is of; the two readings are the page's. Eq. 36, elution (eq. 7) and
-  later corrected forms of eq. 37 are not tested.
+  what its percent is of; the two readings are the page's. Eq. 36 and
+  elution (eq. 7) are not tested. Rosen's later paper (Ind. Eng. Chem. 46, 1590, 1954) was not
+  read; it may contain eq. 37 with the film's variance, which the page tests, or other corrected forms.
