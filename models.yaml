@@ -8551,6 +8551,32 @@ models:
       and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
     related: [J3.1, J3.4, J3.6, J3.17]
 
+  - id: J3.11
+    slug: weng-bell-weber-gas-diffusion-electrode
+    title: "Weng, Bell and Weber (2018): what turns the CO current in planar and gas-diffusion electrodes for CO2 reduction"
+    description: >
+      The one-dimensional gas-diffusion electrode of Weng, Bell and Weber for CO2 reduction to CO on silver, with six dissolved species, carbonate kinetics,
+      migration and a gas phase, for a flooded and a wetted catalyst layer, and their planar electrode with one boundary layer. Switches test the cause
+      of two features: without the reaction of CO2 with hydroxide the planar current has no maximum, but the reversal of the half-loading figure stays; it
+      disappears when the pH in the overpotentials is held at the bulk value or when the bicarbonate buffer is switched off.
+    section: J
+    status: planned
+    tier: T3
+    priority: P2
+    structures: [S3, S10, S7]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Weng, L.-C.", "Bell, A. T.", "Weber, A. Z."]
+      year: 2018
+      container: "Physical Chemistry Chemical Physics 20, 16973-16984"
+      doi: 10.1039/c8cp01319e
+    pymrm_api: [construct_grad, construct_div, NumJac, BlockLayout, newton, checks.check_jacobian, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: complete, note: "Figs. 4 to 6 and 9 to 11 are the authors' simulated curves, digitised by the planner"}
+    note: >
+      Read in full from the page images (300 ppi). The electronic supplement was not available. Henry's constant, the water dissociation rate,
+      the saturation curve and the planar electrolyte and layer are not printed; the saturation-curve case is not built.
+    related: [J3.1, J3.4, J3.6, B1.1]
+
   - id: J3.17
     slug: chen-lgm50-dfn
     title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"

@@ -94,7 +94,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.8 | SOFC electrochemical model | Achenbach (1994); Costamagna | Polarisation, thermal coupling | S6+S10 | T1 | P2 |
 | J3.9 | Water electrolyser (PEM/alkaline) | Marangio et al.; Carmo review | Polarisation curve, efficiency | S3+S10 | T2 | P1 |
 | J3.10 | Redox flow battery | Shah et al., *Electrochim. Acta* 53 (2008) | Cell + tank dynamics | S4+S6+S7+S10 | T2 | P2 |
-| J3.11 | CO2 electroreduction cell | Weng, Bell & Weber, *PCCP* 20 (2018) | Selectivity, local pH, boundary layer | S3+S10 | T3 | **P1** |
+| J3.11 | CO2 electroreduction to CO in a gas-diffusion electrode | Weng, Bell & Weber, *PCCP* 20 (2018) | CO current against potential, local pH, buffer supply | S3+S10+S7 | T3 | P2 |
 | J3.12 | Electrodialysis / capacitive deionisation | Biesheuvel et al., *Journal of Colloid and Interface Science* 360 (2011) | Desalination performance | S10 | T3 | P3 |
 | J3.13 | Alkaline electrolyser model (Ulleberg) | Ulleberg, *International Journal of Hydrogen Energy* 28 (2003) | Polarisation, Faraday efficiency and stack temperature | S1 | T1 | P1 |
 | J3.14 | PEM electrolyser model with validation (Garcia-Valverde) | Garcia-Valverde et al., *International Journal of Hydrogen Energy* 37 (2012) | U-I curves and stack temperature | S1+S10 | T1 | P1 |
