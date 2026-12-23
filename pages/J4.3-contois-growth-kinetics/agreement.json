@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -67,6 +67,36 @@
     "sep_rev_dev_maxabs": {
       "kind": "value",
       "value": 0.12766290760426768,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "fieller_hi_pair2_fig2b": {
+      "kind": "value",
+      "value": 1.872056983566131,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois9_pair2_fig2b": {
+      "kind": "value",
+      "value": 0.0167063975297818,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "w_fieller_hi_pair2_fig2b": {
+      "kind": "value",
+      "value": 2.0000334283064336,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_pair3_blank": {
+      "kind": "value",
+      "value": 0.8014917065925878,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_monod_pair3_blank": {
+      "kind": "value",
+      "value": 0.4044095275897149,
       "rtol": 1e-06,
       "note": "least squares on the printed tables"
     },
@@ -1214,6 +1244,15 @@
     "p_monod_free_Rm_pair3_fig2c": [
       "0.11"
     ],
+    "fieller_hi_pair2_fig2b": [
+      "1.87"
+    ],
+    "A_ratio_pair3_blank": [
+      "0.80"
+    ],
+    "p_monod_pair3_blank": [
+      "0.40"
+    ],
     "cover_unweighted_min": [
       "66 %"
     ],
@@ -1953,6 +1992,28 @@
     ],
     "loo_below_rho_count_pair3": [
       "Table 3: Se from eq. (2) instead of the chemical analysis"
+    ],
+    "fieller_hi_pair2_fig2b": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "p_contois9_pair2_fig2b": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "w_fieller_hi_pair2_fig2b": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "A_ratio_pair3_blank": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "p_monod_pair3_blank": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
     ],
     "fieller_hi_pair3_fig2c": [
       "Table 3: R of 3B row 6 read 10 % high",

@@ -54,7 +54,8 @@ transcription_checks:
   what_it_cannot_check: >
     R has no companion column; Figs. 2, 4 and 5 plot it again. 3B row 4 is 0.37 in
     the table and in Fig. 5c, but 0.35 in Fig. 2c and 0.36 in Fig. 4b (read by eye,
-    about 0.005). The file keeps the table's value.
+    about 0.005). 2A row 2 is 0.22 in the table and in Figs. 4a and 5b,
+    but 0.21 in Fig. 2b. The file keeps the table's values.
 
 estimated_error: >
   Half a unit of the last printed digit (0.005) in every cell. The paper states a

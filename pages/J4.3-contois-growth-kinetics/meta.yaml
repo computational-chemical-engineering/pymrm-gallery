@@ -47,11 +47,11 @@ data:
     running text, transcribed. No curve is digitised. Read by eye from the
     figures: three densities of Fig. 1 (1.76 before the step, 1.15 at 3.5 h, 0.54
     at 4.3 h; two independent readings, about 0.01 in P and 0.02 h), and R of 3B
-    row 4 in Figs. 2c and 4b (0.35 and 0.36, about 0.005).
+    row 4 in Figs. 2c and 4b (0.35 and 0.36) and of 2A row 2 in Fig. 2b (0.21), about 0.005.
 
 validation:
   - "Every row of an independent check-value table (explicit normal equations, Cramer's rule, incomplete beta, closed forms checked against solve_ivp) reproduced by the page's functions"
-  - "The tables check themselves: column identity and eq. (2) within rounding, no misprint found in the columns they cover (R and Table 3's S_e have no companion column; Figs. 2c and 4b plot one R, 3B row 4, at 0.35 and 0.36 against 0.37 in the table)"
+  - "The tables check themselves: column identity and eq. (2) within rounding, no misprint found in the columns they cover (R and Table 3's S_e have no companion column; Figs. 2c and 4b plot 3B row 4 at 0.35 and 0.36 against 0.37 in the table, Fig. 2b plots 2A row 2 at 0.21 against 0.22)"
   - "Symbolic identities (sympy): eq. (9) to eq. (10), eq. (12) equal to Monod within one culture, washout independent of S0 under eq. (8), Novick's algebra"
   - "Batch and chemostat marches against closed forms, orders between 0.9 and 1.1 <!-- claim: chem_march_order --> on five levels, invariant s + p = 1 kept to round-off"
   - "A break table; every non-structural claim fails at least one row"
@@ -63,14 +63,14 @@ adds: >
   pymrm.checks.observed_orders, and finds event times, steady
   densities and a verdict-flipping data sensitivity as unique roots with
   pymrm.checks.find_roots. The chemostat march illustrates the paper's dynamic
-  claim; the one measured transient (Fig. 1) falls faster than eq. (12) allows.
+  claim; the one transient it prints (Fig. 1) falls faster than eq. (12) with eq. (2) allows.
 
 agreement: >
   Doubling the feed raised A by a factor of 1.587 <!-- claim: A_ratio_pair2 --> and
   1.563 <!-- claim: A_ratio_pair3 --> in Contois's two pairs, between 1 and 2 (pair 2's 95 % interval, 1.198 <!-- claim: A_ratio_fieller_lo_pair2 --> to 2.020 <!-- claim: A_ratio_fieller_hi_pair2 -->, contains 2; pair 3's reaches 1.860 <!-- claim: A_ratio_fieller_hi_pair3 -->, or
   2.07 <!-- claim: w_fieller_hi_pair3 --> when the fit is weighted for a relative error in R); constant A is
   rejected at 5 % in 6 <!-- claim: monod_rejected_count --> of 6 tests with R_m common
-  to the pair (1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs with one R_m per culture)
+  to the pair (1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs with one R_m per culture, without weights)
   and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6. The common-R_m fit reproduces the four
   printed slopes within 1.8 % <!-- claim: m3_dev_maxabs -->, not exactly.
 
@@ -78,7 +78,7 @@ caveats: >
   Fits use the printed averages as independent points with errors in R only;
   the individual determinations are not printed. Pair 3's verdict on
   proportionality depends on the weights of the fit, on which Se column is used
-  (measured or eq. 2) and on one R that the paper prints twice. The catalogue line names Moser
+  (measured or eq. 2), and both pairs' verdicts depend on an R that a figure plots differently from its table. The catalogue line names Moser
   and Tessier, whose papers are not on disk; nothing here is about their laws.
 
 related: [J4.1, J4.2, J4.4, J4.6]

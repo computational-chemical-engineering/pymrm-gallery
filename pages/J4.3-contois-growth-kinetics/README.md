@@ -36,15 +36,18 @@ printed slopes within 1.8 % <!-- claim: m3_dev_maxabs -->, not exactly: only
 1.344 <!-- claim: A_ratio_fieller_lo_pair3 --> to
 1.860 <!-- claim: A_ratio_fieller_hi_pair3 -->): between 1 and 2, clear of 2 only in
 pair 3 and there only without weights (1.25 <!-- claim: w_fieller_lo_pair3 --> to 2.07 <!-- claim: w_fieller_hi_pair3 --> when
-weighted for a relative error in R, the error the paper states). In synthetic pairs with such an error the
+weighted for a relative error in R, the error the paper states). In synthetic pairs with such an error and six
+steady states per culture, spread from 0.95 to 0.2 of washout, the
 weighted interval held the true ratio in 95 % <!-- claim: cover_weighted_min --> to 96 % <!-- claim: cover_weighted_max --> of the
 sets, the unweighted one in 66 % <!-- claim: cover_unweighted_min -->. With R_m common to the pair, constant A is rejected at the five per cent level in
 6 <!-- claim: monod_rejected_count --> of 6 tests (two pairs, three error treatments); with
-one R_m per culture in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs (pair 2 p
+one R_m per culture in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs without weights (pair 2 p
 0.56 <!-- claim: p_monod_free_Rm_pair2 -->, pair 3 p 0.034 <!-- claim: p_monod_free_Rm_pair3 -->),
 where A = b S0 is rejected in 0 <!-- claim: contois8_free_Rm_rejected_count --> of 2. One printed R of pair 3 (3B row 4, 0.37)
 is plotted at 0.35 in Fig. 2c and 0.36 in Fig. 4b; with 0.35 the unweighted interval reaches
 2.03 <!-- claim: fieller_hi_pair3_fig2c --> and that pair 3 p is 0.11 <!-- claim: p_monod_free_Rm_pair3_fig2c -->.
+One of pair 2 (2A row 2, 0.22) is plotted at 0.21 in Fig. 2b; with 0.21 the unweighted interval of pair 2
+stops at 1.87 <!-- claim: fieller_hi_pair2_fig2b -->.
 A = b S0 is rejected in 1 <!-- claim: contois9_rejected_count --> of 6 in the form of
 eq. (9) (pair 3) and in 1 <!-- claim: contois10_rejected_count --> of 2 in the form of
 eq. (10) that Fig. 5 draws (pair 2, p 0.041 <!-- claim: p_contois10_pooled_pair2 -->, and half a unit of one
@@ -61,17 +64,19 @@ point estimate, confidence ranges -0.02 <!-- claim: novick_lo_pair2 --> to
 1.90 <!-- claim: novick_hi_pair3 -->: not shown to be small and, with weights for a
 relative error in R, not shown to be real in either pair (the paper, p. 47, says its precision cannot decide whether a is real). With eq. (2)'s
 Se in place of Table 3's measured column, pair 3 gives
-3.76 <!-- claim: A_ratio_pair3_eq2_Se -->. The batch example of p. 49 takes
+3.76 <!-- claim: A_ratio_pair3_eq2_Se -->; with the 0.10 mM that 3B's analysis reads at R = 0 subtracted
+as a background it gives 0.80 <!-- claim: A_ratio_pair3_blank -->, and constant A is not rejected (p
+0.40 <!-- claim: p_monod_pair3_blank -->). The batch example of p. 49 takes
 10.141 <!-- claim: batch_t_1e6_to_1e8_h --> h by the closed form ("c. 10 hr.").
-The one transient the paper measures (Fig. 1, a step from D = 0.50 to 1.05 1/h) ends at a constant
-density, as the paper claims, but falls faster than eq. (12) allows: the points at 3.5 and 4.3 h read
+The one transient the paper prints (Fig. 1, a step from D = 0.50 to 1.05 1/h) ends at a constant
+density, as the paper claims, but falls faster than eq. (12) with eq. (2) allows: the points at 3.5 and 4.3 h read
 1.15 and 0.54, by eye, where the lowest densities allowed are 1.34 <!-- claim: fig1_lowest_P_first --> and 0.86 <!-- claim: fig1_lowest_P_second -->. The
 cause is not established.
 
 ## Corrections
 
-- 2026-12-23: said of the chemostat march that "no data test it". Fig. 1 measures a step in dilution rate of a glucose-limited culture, and its
-  density falls faster than eq. (12) allows at 2 <!-- claim: fig1_points_below_limit --> of the 2 points read.
+- 2026-12-23: said of the chemostat march that "no data test it". Fig. 1 prints a measured step in dilution rate of a glucose-limited culture, and its
+  density falls faster than eq. (12) with eq. (2) allows at 2 <!-- claim: fig1_points_below_limit --> of the 2 points read.
 - 2026-12-23: advised to report the A ratio with the interval of the unweighted fit of 1/R. For a constant
-  relative error in R that 95 % interval holds the true ratio in only 66 % <!-- claim: cover_unweighted_max --> of synthetic
-  pairs; the fit needs the weights R^2.
+  relative error in R that 95 % interval holds the true ratio in only 66 % <!-- claim: cover_unweighted_max --> of the
+  synthetic pairs of R4 (the share depends on where the points lie); the fit needs the weights R^2.

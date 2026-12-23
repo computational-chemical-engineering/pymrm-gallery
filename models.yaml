@@ -9500,7 +9500,7 @@ models:
       fit is weighted for a relative error in R (to 2.07 <!-- claim: w_fieller_hi_pair3 -->) but not
       without weights (to 1.860 <!-- claim: A_ratio_fieller_hi_pair3 -->). Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
       of 6 tests with R_m common to the pair (in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs
-      with one R_m per culture) and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
+      with one R_m per culture, without weights) and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
       proportionality is not established by these tables; Novick's intercept is
       not shown to be small and, with those weights, not shown to be real in either pair. pymrm marches eqs. (11) and (12) in batch and
       in a chemostat against closed forms and finds thresholds as unique roots.
