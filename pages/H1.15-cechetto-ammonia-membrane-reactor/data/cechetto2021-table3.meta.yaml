@@ -30,7 +30,7 @@ conditions: 450 C, 0.5 L_N/min, permeate atmospheric, double-sealed membrane (19
 columns:
 - name: P_bar
   unit: bar
-  description: retentate pressure, absolute
+  description: retentate pressure, printed as "bar", read as absolute
 - name: X_NH3_pct
   unit: '%'
   description: ammonia conversion

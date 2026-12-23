@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -459,7 +459,7 @@
     },
     "c8_support": {
       "kind": "value",
-      "value": 3.291456755536904,
+      "value": 3.2914567555358487,
       "rtol": 0.005
     },
     "c11_share": {
@@ -603,17 +603,17 @@
     },
     "error_support_V_P1_q05": {
       "kind": "value",
-      "value": 3.6873254975451886,
+      "value": 3.6873254975480165,
       "rtol": 0.005
     },
     "error_support_V_P1_q10": {
       "kind": "value",
-      "value": -0.1773667239810095,
+      "value": -0.1773667239049388,
       "rtol": 0.01
     },
     "error_support_V_P3_q05": {
       "kind": "value",
-      "value": 1.132054153731687,
+      "value": 1.1320541537305076,
       "rtol": 0.005
     },
     "xeq_dyson_400": {
@@ -776,7 +776,7 @@
     },
     "rms_support": {
       "kind": "value",
-      "value": 0.5363954385904471,
+      "value": 0.5363954385904824,
       "rtol": 0.01
     },
     "c9_press_10_max": {
@@ -809,6 +809,26 @@
     "permeance_linear_1e6": {
       "kind": "value",
       "value": 1.3262784853262966,
+      "rtol": 0.005
+    },
+    "c9_press_high_16_min": {
+      "kind": "value",
+      "value": 0.027013459293970143,
+      "rtol": 0.01
+    },
+    "c9_press_high_16_max": {
+      "kind": "value",
+      "value": 1.5690884343750149,
+      "rtol": 0.005
+    },
+    "c9_press_high_33_min": {
+      "kind": "value",
+      "value": 0.8616593166021111,
+      "rtol": 0.01
+    },
+    "c9_press_high_33_max": {
+      "kind": "value",
+      "value": 2.375009475674103,
       "rtol": 0.005
     },
     "id_hydrogen": {
@@ -1226,7 +1246,19 @@
     "c9_high_16": [
       "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
     ],
+    "c9_press_high_16_min": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_16_max": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
     "c9_high_33": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_33_min": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_33_max": [
       "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
     ],
     "c9_count": [

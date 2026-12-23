@@ -30,12 +30,13 @@
 # hydrogen out. Which change would recover more hydrogen: a better membrane, a better catalyst, or another pressure?
 #
 # **Hydrogen stops passing a palladium membrane when its pressure in the gas has fallen to the pressure behind it,
-# so for a feed of pure ammonia without sweep the two pressures alone set a highest possible recovery. At 450 °C
+# so for a feed of pure ammonia without sweep the feed pressure and the pressure behind the membrane alone set a
+# highest possible recovery. At 450 °C
 # and the lowest feed flow tested, doubling the feed pressure recovered more hydrogen than any better membrane or
 # catalyst could have: from 3 to 6 bar, with 1 bar behind the membrane, the measured recovery rose by 13.8 points,
 # while at 3 bar it was only 4.7 points below that limit. This is arithmetic on the printed measurements; the paper
-# has no reactor model. At 5 bar and twice the feed flow this advantage is gone: in this page's fitted reactor models
-# twice the feed pressure then gains about as much as twice the membrane and catalyst.**
+# has no reactor model. At 5 bar and twice the feed flow little or nothing of this advantage is left: in this
+# page's fitted reactor models twice the feed pressure then gains about as much as twice the membrane and catalyst.**
 #
 # The other measured doubling, 2 to 4 bar, gained 36.8 points where 16.9 were open. At 2 to 6 bar and 0.5 L_N/min
 # the gas leaves with 1.07 to 1.19 bar of hydrogen. At 400 °C and 4 bar the reactor ends 37.3 points below its limit,
@@ -187,8 +188,9 @@ def clock(name, t0):
 # equilibrium conversions, and the conversion of the bed without membrane (Table 5, p. 7).
 #
 # **Pressures are read as absolute and the atmospheric permeate as 1 bar.** The captions of Figs. 2, 3, 5, 6, 8 and 9
-# print bar(a). Table 3 and Fig. 4, which carry the headline, print only "bar"; their 5 bar run has the same conversion
-# and recovery as the 0.5 L_N/min run of Table 4, which Fig. 5 prints as 5 bar(a). Page 7 calls the permeate of these
+# print bar(a). Table 3 and Fig. 4, which carry the headline, print only "bar". The paper uses both for the same runs:
+# the note of Table 4 says 5 bar where Fig. 5 says 5 bar(a), and p. 6 says 3 bar where Fig. 6 says 3 bar(a). The 5 bar run
+# of Table 3 has the conversion and recovery of the 0.5 L_N/min run of Table 4 (their purities differ, 99.980 and 99.978 %). Page 7 calls the permeate of these
 # runs "at ambient conditions" and the 1 bar(a) runs "atmospheric conditions"; Figs. 2 and 3 (p. 4) print the permeate
 # as 1 bar.
 #
@@ -523,7 +525,17 @@ def high_margins(s):
     return [v["halve"] - v["double"] for v in M.lever_table(rx, D, {a: FIT[a] for a in DESCRIBE}, ["T4_q10"], shift=-s).values()]
 
 
+def press_high(s):
+    """The same for twice the feed pressure minus twice the reactor."""
+    tab = M.lever_table(rx, D, {a: FIT[a] for a in DESCRIBE}, ["T4_q10"], shift=-s)
+    P, q, _, R = RUNS["T4_q10"][:4]
+    return [rx.recovery_pt(FIT[a], 2 * P, q, area=v["scale"], tag="press") - 100 * R - s - v["double"] for (a, _), v in tab.items()]
+
+
 HIGH = {s: high_margins(s) for s in M.SHIFTS}
+PHIGH = {s: press_high(s) for s in M.SHIFTS}
+PLOW = {s: press_high(-s) for s in M.SHIFTS}
+assert min(map(min, PHIGH.values())) > 0 > max(map(max, PLOW.values())), "the text says: positive in all closures when raised, negative in all when lowered"
 clock("feed pressure and raised recovery", t0)
 print("\nhalf the permeate pressure minus the WHOLE room (any enlargement of the reactor), smallest over "
       f"{len(FIT)} closures: " + ", ".join(f"{a} {v:.2f}" for a, v in LEAST.items()))
@@ -567,7 +579,10 @@ say("**At 1.0 L_N/min the advantage of half the permeate pressure is gone.** <<n
     k=len(_pos), kn="; ".join(_pos) or "none")
 say("Doubling the feed pressure instead of halving the permeate pressure is worth <<p0:+.1f>> to <<p1:+.1f>> points against twice the reactor at 1.0 L_N/min and <<p2:.1f>> to <<p3:.1f>> at 0.6. "
     "These are margins at the printed recoveries. With the recovery at 1.0 L_N/min <<s1:.1f>> or <<s2:.1f>> points higher, the largest margin of half the permeate pressure over twice the reactor "
-    "becomes <<h1:.1f>> or <<h2:.1f>> points, above the CHOSEN 1 point. The closures with a positive margin then number <<m1:d>> and <<m2:d>> of <<n:d>>.",
+    "becomes <<h1:.1f>> or <<h2:.1f>> points, above the CHOSEN 1 point. The closures with a positive margin then number <<m1:d>> and <<m2:d>> of <<n:d>>. "
+    "Twice the feed pressure is more sensitive: with the recovery <<s1:.1f>> or <<s2:.1f>> points higher it gains <<a0:+.2f>> to <<a1:+.2f>> or <<b0:+.2f>> to <<b1:+.2f>> points more than twice the reactor, "
+    "positive in all <<n:d>> closures; with the recovery as much lower it gains less in all <<n:d>>. **At 1.0 L_N/min the repeatability of the runs, not the choice of closure, decides between these two.**",
+    a0=min(PHIGH[M.SHIFTS[0]]), a1=max(PHIGH[M.SHIFTS[0]]), b0=min(PHIGH[M.SHIFTS[1]]), b1=max(PHIGH[M.SHIFTS[1]]),
     p0=min(PRESS10), p1=max(PRESS10), p2=min(PRESS06), p3=max(PRESS06), s1=M.SHIFTS[0], s2=M.SHIFTS[1], h1=max(HIGH[M.SHIFTS[0]]), h2=max(HIGH[M.SHIFTS[1]]),
     m1=sum(v > 0 for v in HIGH[M.SHIFTS[0]]), m2=sum(v > 0 for v in HIGH[M.SHIFTS[1]]), n=len(DESCRIBE))
 _sign = {a: next((f"{q0:g} and {q1:g}" for (r0, q0), (r1, q1) in zip(QS, QS[1:]) if MARGIN[a, r0] > 0 >= MARGIN[a, r1]), "none") for a in DESCRIBE}
@@ -654,8 +669,8 @@ say("**The film coefficient is not a measured property.** It is <<a:.3f>> mol/m�
     a=A.kc, b=FIT["tk50_both"].kc, r=KC_RATIO, p1=A.Pi, p2=FIT["tk50_both"].Pi, s=RMS["complete_both"], l=RMS["linear_both"], w=M.rms(READ["(p - p_p)^0.5, with film"][1]),
     wn=M.rms(READ["(p - p_p)^0.5, no film"][1]), x0=min(BARE[a] for a in ("first_free", "tk25_free", "tk50_free")), kf=min(RMS[a] for a in ("first_free", "tk25_free", "tk50_free")))
 PERM = {"sieverts": A.Pi / 2 / 1e5 * 1e6, "linear": FIT["linear_both"].Pi / 1e5 * 1e6}     # 1e-6 mol/s/m2/Pa
-say("**The fitted membrane is weaker than the printed one.** With 1 bar behind the membrane, the constant of the complete closure is a hydrogen permeance of at most <<a:.2f>>·10⁻⁶ mol/s/m²/Pa, "
-    "and the linear law gives <<b:.2f>>·10⁻⁶; the paper prints more than 1.5·10⁻⁶ (p. 4). The cause is not established.", a=up(PERM["sieverts"], 2), b=PERM["linear"])
+say("**In the complete closure the fitted membrane is weaker than the printed one.** With 1 bar behind the membrane, the constant of the complete closure is a hydrogen permeance of at most <<a:.2f>>·10⁻⁶ mol/s/m²/Pa, "
+    "and the linear law gives <<b:.2f>>·10⁻⁶; the paper prints more than 1.5·10⁻⁶ (p. 4). The cause is not established. The first-order closure with $k$ free allows up to <<c:.2f>>·10⁻⁶.", a=up(PERM["sieverts"], 2), b=PERM["linear"], c=up(FIT["first_free"].Pi / 2 / 1e5 * 1e6, 2))
 say("**Two runs no fit used.** The complete closure with both resistances is <<a:+.1f>> points off on the repeat at 3 bar (80.2 %) and <<b:+.1f>> points on the dead-end membrane at 4 bar (85.4 %, Table 5); both exceed the "
     "<<g:.1f>> points between the printed repeats.", a=REP["F6_P3"], b=REP["T5_450_dead_end"], g=gap_repeat)
 
@@ -823,7 +838,9 @@ B0.update(c9_values(DESCRIBE))
 B0.update({f"margin10_{a}": MARGIN[a, "T4_q10"] for a in DESCRIBE})
 B0.update(score_values())
 B0.update(c9_press_10_max=max(PRESS10), c9_press_10_min=min(PRESS10), c9_high_16=max(HIGH[M.SHIFTS[0]]), c9_high_33=max(HIGH[M.SHIFTS[1]]),
-          permeance_sieverts_1e6=PERM["sieverts"], permeance_linear_1e6=PERM["linear"])
+          permeance_sieverts_1e6=PERM["sieverts"], permeance_linear_1e6=PERM["linear"],
+          c9_press_high_16_min=min(PHIGH[M.SHIFTS[0]]), c9_press_high_16_max=max(PHIGH[M.SHIFTS[0]]),
+          c9_press_high_33_min=min(PHIGH[M.SHIFTS[1]]), c9_press_high_33_max=max(PHIGH[M.SHIFTS[1]]))
 CH = "chosen"
 BOUNDS = {  # name: (min, max, basis, note)
     "c1_pexit_min": (1.0, None, CH, "bar, 5 runs of Table 3, rounding corners"),
@@ -988,7 +1005,8 @@ ROWS = [  # (label, study that returns the claim values with the defect)
     ("1.0 L_N/min counted among the runs near the ceiling", row_high_feed),
     ("b = 0.25, membrane only, counted among the closures that fit", lambda: c9_values(DESCRIBE + ["tk25_membrane"])),
     ("feed pressure doubled at 0.6 instead of 1.0 L_N/min (sensitivity)", lambda: {"c9_press_10_max": max(PRESS06), "c9_press_10_min": min(PRESS06)}),
-    ("recovery at 1.0 L_N/min lowered instead of raised (sensitivity)", lambda: {f"c9_high_{n}": max(high_margins(-s)) for n, s in zip((16, 33), M.SHIFTS)}),
+    ("recovery at 1.0 L_N/min lowered instead of raised (sensitivity)", lambda: {k: x for n, s in zip((16, 33), M.SHIFTS) for k, x in
+        ((f"c9_high_{n}", max(high_margins(-s))), (f"c9_press_high_{n}_min", min(PLOW[s])), (f"c9_press_high_{n}_max", max(PLOW[s])))}),
     ("0.6 L_N/min statement evaluated at 1.0 L_N/min", lambda: {"c9_margin_06_min": c9_values(DESCRIBE, "T4_q10")["c9_margin_06_min"]}),
     ("cut at 1.0 instead of 1.2 points", lambda: {"c9_count": len(CUT1)}),
     ("factor 1.5 instead of 2 in both remedies", row_factor),
@@ -1051,10 +1069,13 @@ for text, name in (("13.8", "gain_3to6"), ("4.7", "room_T3_P3"), ("36.8", "gain_
 #   pure hydrogen without sweep. If it is smaller than the gain you need, change the pressure ratio.
 # - **Know where the ceiling ends.** It falls to zero at $p_p/P$ = 3/4, the hydrogen fraction of cracked ammonia; above that no hydrogen can be recovered. The next cell runs the formula and the
 #   reactor up to that edge.
-# - **Do not take `Pi`, `kc` or `k` from this page.** Fit them to your own runs, with more than one rate law, and see which
-#   conclusion survives. `fit` assumes a permeate at 1 bar and the membrane of this paper: for other runs pass `pp` (bar)
-#   and `area` (your membrane area over 83.57 cm²) to `fit`. The catalyst mass and the equilibrium constant at 450 °C are
-#   constants of `model.py` as well.
+# - **Do not take `Pi`, `kc` or `k` from this page.** Fit them to your own runs, with more than one rate law, and include runs
+#   well below their ceiling: near it wrong constants fit as well. `fit` assumes a permeate at 1 bar and the membrane of
+#   this paper: for other runs pass `pp` (bar) and `area` (your membrane area over 83.57 cm²). With a finite rate pass also
+#   `free=("Pi", "kc", "k")` and a start for `k` from `rate_constant`; otherwise `k` is held. `calibrate`, `levers`,
+#   `lever_table` and `left_out` keep the permeate at 1 bar: for another one compare the remedies with
+#   `rx.recovery_pt(cl, P, q, pp=..., area=..., cat=...)`. For another temperature give `Closure` its `K`; the catalyst mass
+#   is `W_CAT` in `model.py`.
 # - **A sweep gas, or a pressure that varies along the permeate side,** needs a second domain for the permeate: see `H1.4`.
 # - **Related pages:** `H1.1` (Sieverts' law), `H1.3` (concentration polarisation), `H1.4` (a membrane reactor with sweep), `H1.6` (film limitation of a membrane module, the same ceiling),
 #   `C2.3` (the kinetics of Dyson and Simon).

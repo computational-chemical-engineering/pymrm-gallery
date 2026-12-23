@@ -6912,7 +6912,7 @@ models:
       container: "AIChE Journal 33(9) 1576–1578"
       doi: 10.1002/aic.690330921
     data: {tier: 2, method: stated in text, status: complete}
-    related: [H1.1, H1.5, H1.7, F2.3, D2.2]
+    related: [H1.1, H1.5, H1.7, H1.15, F2.3, D2.2]
 
   - id: H1.5
     slug: tsotsis-packed-bed-membrane-reactor
@@ -6971,7 +6971,7 @@ models:
       container: "Chemical Engineering Science 92, 40-66"
       doi: 10.1016/j.ces.2013.01.008
     data: {tier: 4, method: digitised, status: complete}
-    related: [H1.1, H1.3, H1.4, H1.7, D1.1]
+    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1]
 
   - id: H1.7
     slug: solution-diffusion
@@ -7219,8 +7219,8 @@ models:
       Measured conversions and recoveries of an ammonia-cracking membrane reactor, turned into the hydrogen
       pressure of the leaving gas and compared with the recovery at which that pressure meets the permeate.
       At 450 C and the lowest feed flow, doubling the feed pressure gained more than any better membrane or
-      catalyst could have added at the lower pressure. At 5 bar and twice the feed flow this advantage of
-      doubling the feed pressure is gone in the page's own packed-bed models, fitted to ten runs with several
+      catalyst could have added at the lower pressure. At 5 bar and twice the feed flow little or nothing of
+      this advantage is left in the page's own packed-bed models, fitted to ten runs with several
       rate and permeation laws; the paper has no reactor model.
     section: H
     status: planned
