@@ -57,6 +57,18 @@
       "rtol": 1e-06,
       "note": "closed-form arithmetic on appendix B"
     },
+    "u0_fast_B": {
+      "kind": "value",
+      "value": 44.261344085341975,
+      "rtol": 1e-06,
+      "note": "closed-form arithmetic on appendix B"
+    },
+    "ub_minus_u0_B": {
+      "kind": "value",
+      "value": 5.738655914658022,
+      "rtol": 1e-06,
+      "note": "closed-form arithmetic on appendix B"
+    },
     "grid_order_observed": {
       "kind": "bound",
       "value": 1.9999511757242392,
@@ -171,6 +183,18 @@
       "value": 1.1034214359751842,
       "rtol": 1e-06
     },
+    "Vc_over_Vb_2d_C": {
+      "kind": "value",
+      "value": 0.21753886536953737,
+      "rtol": 1e-05,
+      "note": "(R_c/R)^2 - 1 of the solved field; closed form 2 u_f/(u_br - u_f)"
+    },
+    "Vc_over_Vb_3d_C": {
+      "kind": "value",
+      "value": 0.32630817868435846,
+      "rtol": 1e-05,
+      "note": "(R_c/R)^3 - 1 of the solved field; closed form 3 u_f/(u_br - u_f)"
+    },
     "cloud_2d_rel_error": {
       "kind": "value",
       "value": 3.8985260923521245e-08,
@@ -199,7 +223,8 @@
       "1.099"
     ],
     "ubr_over_uf_B": [
-      "0.787"
+      "0.787",
+      "0.79"
     ],
     "Vc_over_Vb_eq9_B": [
       "-14.1"
@@ -230,6 +255,18 @@
     ],
     "Rc_over_R_x1001": [
       "14.4"
+    ],
+    "u0_fast_B": [
+      "44.3"
+    ],
+    "ub_minus_u0_B": [
+      "5.74"
+    ],
+    "Vc_over_Vb_2d_C": [
+      "0.218"
+    ],
+    "Vc_over_Vb_3d_C": [
+      "0.326"
     ]
   },
   "breaks": {
@@ -249,6 +286,12 @@
       "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
     ],
     "emf_needed_B": [
+      "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
+    ],
+    "u0_fast_B": [
+      "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
+    ],
+    "ub_minus_u0_B": [
       "rise-velocity coefficient 0.72 for 0.711 (c_ubr=0.72)"
     ],
     "grid_order_observed": [
@@ -287,6 +330,9 @@
     "throughflow_2d_coefficient": [
       "2-D model with the 3-D sink coefficient (nu=1, sink_coeff=2)"
     ],
+    "Vc_over_Vb_2d_C": [
+      "2-D model with the 3-D sink coefficient (nu=1, sink_coeff=2)"
+    ],
     "throughflow_coefficient_rel": [
       "far-field factor nu for nu + 1 (far_factor=2)",
       "geometry index 1 in construct_div only (nu_div=1)",
@@ -302,6 +348,9 @@
       "sink coefficient 1 (sink_coeff=1)",
       "sink coefficient 6, the l = 2 harmonic (sink_coeff=6)",
       "2-D operator in the 3-D model (nu_div=1, sink_coeff=1)"
+    ],
+    "Vc_over_Vb_3d_C": [
+      "sink coefficient 1 (sink_coeff=1)"
     ],
     "f_field_rel_error_n1600": [
       "far-field factor nu for nu + 1 (far_factor=2)"

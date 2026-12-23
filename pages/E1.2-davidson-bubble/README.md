@@ -1,9 +1,17 @@
 # E1.2: The Davidson bubble
 
-A single bubble in an incipiently fluidised bed is a Laplace problem with a
-uniform-pressure hole in it. Solve it once and you get the cloud, the
-through-flow, and, because both come from the same field, the reason two
-constants that look unrelated in the reactor literature are not.
+**For a spherical bubble in Davidson's picture, the cloud around it and the gas
+that flows through it follow from one flow field, so the `3` in Kunii and
+Levenspiel's equation 9 and the `4.5` that opens their equation 10 are not
+independent constants.** Kunii and Levenspiel's bubbling bed model takes one
+bubble size and computes from it, for a given bed, how fast a bubble rises, how
+thick a layer of emulsion its own gas circulates through (the **cloud**), and how
+much gas percolates **through** it. This page solves the pressure field around the
+bubble once with pymrm and gets the last two from it; the rise velocity is taken
+as given. The `4.5` holds at every rise velocity, but the cloud exists only if the
+bubble rises faster than the gas in the emulsion, both measured relative to the
+particles, which the bubble of the paper's appendix B does not (ratio
+0.79 <!-- claim: ubr_over_uf_B -->). Nothing here is compared with a measurement.
 
 - **Structures:** `S3` (1D steady BVP)
 - **Runtime:** about 10 s
@@ -13,8 +21,10 @@ constants that look unrelated in the reactor literature are not.
 
 **Kunii, D. & Levenspiel, O.**, *Bubbling bed model for kinetic processes in
 fluidized beds*, Ind. Eng. Chem. Process Des. Dev. **7**(4) 481–492 (1968),
-[doi:10.1021/i260028a001](https://doi.org/10.1021/i260028a001), **the only text
-read.** It prints the results as its equations 3, 9, 10, 11 and 17 and, what makes
+[doi:10.1021/i260028a001](https://doi.org/10.1021/i260028a001), **the source of
+every equation and number the page computes with.** Two more papers are cited for
+comparison only: Kato and Wen (1969, journal page 1355) and Sit and Grace (1981,
+journal page 333). Kunii and Levenspiel's paper prints the results as its equations 3, 9, 10, 11 and 17 and, what makes
 the reprint carry the case, *evaluates* each of them with the arithmetic shown and
 the answer printed in three worked appendices.
 
@@ -118,11 +128,16 @@ is no cloud at all and equation 9 returns a negative number.
 
 **Appendix B of the source paper is on the wrong side of that threshold.** Its
 printed `d_b`, `u_mf` and `eps_mf` give `u_br/u_f` = 0.787 <!-- claim: ubr_over_uf_B -->
-and `V_c/V_b` = -14.1 <!-- claim: Vc_over_Vb_eq9_B -->. Nothing in the paper is
-wrong (appendix B is a heat-transfer example that needs `gamma_b` and `H_bc` and
-never evaluates equation 9), but the bubble there would have to exceed
-0.81 <!-- claim: db_threshold_B --> cm for a cloud to exist, and the paper says
-equation 9 is for "beds with fast rising bubbles" without saying how fast is fast.
+and `V_c/V_b` = -14.1 <!-- claim: Vc_over_Vb_eq9_B -->. Appendix B is a
+heat-transfer example that needs `gamma_b` and `H_bc` and never evaluates
+equation 9, so its printed numbers do not change. The bubble there would have to
+exceed 0.81 <!-- claim: db_threshold_B --> cm for a cloud to exist. The paper's own
+number for a fast bubble, `u_b > 5 u_mf` (journal page 482), does not protect
+equation 9: `u_b` contains `u_0 - u_mf`, equation 9 only `u_br`. The condition for equation 9
+is `u_br > u_mf/eps_mf`. With appendix B's `u_b = u_0 + 5.74` <!-- claim: ub_minus_u0_B -->
+(equation 3; appendix B prints `u_0 + 5.8`, journal page 491) the paper's criterion
+is met from `u_0` = 44.3 <!-- claim: u0_fast_B --> cm/s, and equation 9 stays
+negative.
 The verdict is robust to the one appendix-B number in doubt: `E2.1` records that
 its printed `(1-eps_f)(u_0 + 5.8)` implies `eps_mf` = 0.447 <!-- claim: emf_implied_B -->
 rather than the stated value, which moves `u_br/u_f` down to
@@ -130,7 +145,15 @@ rather than the stated value, which moves `u_br/u_f` down to
 0.635 <!-- claim: emf_needed_B --> gives that bed a cloud.
 
 The through-flow has no such threshold: `u_br` never enters the gas potential, so
-the `4.5` holds on both sides of it while the `3` does not.
+in this model the `4.5` holds on both sides of it while the `3` does not. The
+threshold is not new: Kato and Wen (1969, eq. 3, journal page 1355; page `E2.2`)
+print the cloud radius as Davidson's with `u_b >= u_mf/eps_mf` (their `u_b` is this
+page's `u_br`, without `u_0 - u_mf`) and say their model does not apply below it.
+The `4.5` belongs to Davidson's picture, a sphere at uniform pressure. Sit and
+Grace (1981, eq. 2, journal page 333; page `E1.4`) take `U_mf/4` per unit bubble
+surface from Murray's analysis. This page's through-flow per unit surface is the
+`4.5` times `V_b/S = d_b/6`, that is `4.5/6 = 3/4` of `u_mf`, three times as
+large.
 
 ## The reusable trick
 
@@ -176,3 +199,53 @@ field. This page is the `S3` hydrodynamic result those inputs come from.
   that catches every defect". The field error against the closed form also moved
   on every defect of the table; the coefficient is the one that needs no closed
   form.
+
+- 2026-12-23: said the paper says equation 9 is for beds with fast rising bubbles
+  "without saying how fast is fast". The paper prints a number for a fast bubble,
+  `u_b > 5 u_mf` (journal page 482). It does not protect equation 9, because `u_b`
+  contains `u_0 - u_mf` and equation 9 only `u_br`: with appendix B's
+  `u_b = u_0 + 5.74` <!-- claim: ub_minus_u0_B --> (equation 3; appendix B prints
+  `u_0 + 5.8`) it is met from `u_0` = 44.3 <!-- claim: u0_fast_B --> cm/s, and
+  equation 9 stays negative.
+- 2026-12-23: titled the right panel of the cloud-size figure "and it is the most
+  $d_b$-sensitive thing in the model". The page computes no such comparison, and an
+  independent calculation of the `d_b` exponents of `V_c/V_b`, `K_bc` and `K_ce`
+  for beds A and C finds the cloud volume the least sensitive of the three.
+- 2026-12-23: said the two-dimensional bubble has "so a larger cloud at the same
+  velocity ratio". The cloud radius is larger, but the cloud volume per bubble
+  volume is smaller: 0.218 <!-- claim: Vc_over_Vb_2d_C --> against
+  0.326 <!-- claim: Vc_over_Vb_3d_C --> for appendix C's bed.
+- 2026-12-23: gave the operator as the shape of problems such as "flow past a drop"
+  and said its two conditions "are the two limiting cases those problems
+  interpolate between". Creeping flow past a drop or a solid sphere does not obey
+  Laplace's equation and is not covered; the class serves Laplace problems such as
+  a conducting sphere or an inclusion in a uniform field.
+- 2026-12-23: described the cloud as "how much emulsion it drags round with it as a
+  cloud". In this model the solids stream through the cloud; the cloud is the
+  emulsion that bubble gas flows through, and what a bubble drags is the wake.
+- 2026-12-23: said the cloud "is the only place fresh bubble gas meets catalyst
+  before it has to diffuse into the emulsion". In Kunii and Levenspiel's reactor
+  model that gas also meets the solids of the wake and a few dispersed in the
+  bubble (their equations 16 and 17).
+- 2026-12-23: called the cloud volume and the interchange coefficient "two
+  consecutive equations that are stated, never derived, and turn out to be one
+  flow field read twice". The paper refers the derivations to a companion paper;
+  only the convective term of the interchange coefficient is the same field as the
+  cloud, the rest of it is the penetration-theory term.
+- 2026-12-23: said the model's solution "is the whole of the single-bubble
+  theory". It is Davidson's picture of the bubble; the `4.5` belongs to
+  Davidson's picture, and Sit and Grace (1981) take a smaller
+  through-flow from Murray's analysis.
+- 2026-12-23: said "Nothing in the paper is wrong" about appendix B. Appendix B
+  never evaluates equation 9, so its printed numbers do not change; the page
+  separately records one printed value of appendix B that it doubts.
+- 2026-12-23: said "A boundary-sign error is the kind of mistake the identity is
+  built to catch". A sign error in the outer boundary condition leaves the
+  identity at round-off.
+- 2026-12-23: said "Every bubbling fluidised-bed reactor model starts from three
+  numbers about one bubble". Kunii and Levenspiel's model starts from one, the
+  bubble size, and computes these three from it (journal page 482); other
+  bubbling-bed models were not checked.
+- 2026-12-23: said the two constants are "usually quoted together as though they
+  had the same standing" and that "Photographs of bubbles and clouds mostly come
+  from two-dimensional beds". Neither is supported by a source read for the page.

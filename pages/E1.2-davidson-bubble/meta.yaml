@@ -73,9 +73,9 @@ adds: >
   on the page.
 
   One flow field, read twice. The cloud volume (equation 9) and the convective
-  part of the interchange coefficient (the 4.5 in equations 10 and 11) appear in
-  the reactor literature as separate correlations. The derivation on the page
-  shows they are the same field evaluated in two ways. What the pymrm solve adds
+  part of the interchange coefficient (the 4.5 in equations 10 and 11) are printed
+  as separate equations, with the derivation left to a companion paper. The
+  derivation on the page gets both from one field. What the pymrm solve adds
   beyond it is a check of that derivation: the discrete operator, given only the
   boundary-value problem, reproduces the cloud radius and the 4.5 at its
   discretisation error, and the break table shows which output catches which
@@ -83,18 +83,25 @@ adds: >
 
   A threshold rather than a limit. V_c/V_b = 3/(u_br/u_f - 1) has a pole at
   u_br = u_f. Applied to the paper's own appendix beds it puts appendix B on the
-  wrong side, at u_br/u_f = 0.787 <!-- claim: ubr_over_uf_B -->; nothing in the
-  paper is wrong, because appendix B never evaluates equation 9, but the paper
-  never says how fast a bubble must be for equation 9 to apply. The verdict is
-  robust to the eps_mf that appendix B's printed (1 - eps_f)(u_0 + 5.8) implies.
+  wrong side, at u_br/u_f = 0.787 <!-- claim: ubr_over_uf_B -->. Appendix B never
+  evaluates equation 9, so its printed numbers do not change. The paper's own
+  number for a fast bubble, u_b > 5 u_mf (journal page 482), does not protect
+  equation 9: u_b contains u_0 - u_mf, equation 9 only u_br. The condition for
+  equation 9 is u_br > u_mf/eps_mf. The verdict is robust to the eps_mf that
+  appendix B's printed (1 - eps_f)(u_0 + 5.8) implies.
 
   The asymmetry between the two constants. u_br never enters the gas potential,
-  so the through-flow, and therefore the 4.5, holds on both sides of that
-  threshold while the 3 in equation 9 does not.
+  so in this model the through-flow, and therefore the 4.5, holds on both sides of
+  that threshold while the 3 in equation 9 does not. The threshold is not new:
+  Kato and Wen (1969, eq. 3, page 1355) print it, with their u_b equal to this
+  page's u_br. The 4.5 belongs to Davidson's picture: Sit and Grace (1981, eq. 2,
+  page 333) take a smaller through-flow from Murray's analysis.
 
   The two-dimensional bubble from one argument. nu = 1 instead of 2 gives
-  R_c/R = [(u_br+u_f)/(u_br-u_f)]^(1/2), a larger cloud at the same velocity
-  ratio, and a through-flow of 8 u_mf/(pi d_b). Kunii and Levenspiel print only
+  R_c/R = [(u_br+u_f)/(u_br-u_f)]^(1/2), a larger cloud radius but a smaller
+  cloud volume per bubble volume at the same velocity ratio (0.218
+  <!-- claim: Vc_over_Vb_2d_C --> against 0.326 <!-- claim: Vc_over_Vb_3d_C -->
+  for appendix C's bed), and a through-flow of 8 u_mf/(pi d_b). Kunii and Levenspiel print only
   the 3-D form.
 
 agreement: >
@@ -111,8 +118,10 @@ caveats: >
   never observations of a single bubble. Everything here is either the authors'
   own arithmetic or this page's own derivation.
 
-  Every equation and number was read from Kunii & Levenspiel (1968) on 600 dpi
-  renders of journal pages 482, 490, 491 and 492. Their attribution for the
+  Every equation and number the page computes with was read from Kunii &
+  Levenspiel (1968) on 600 dpi renders of journal pages 482, 490, 491 and 492; Kato
+  and Wen (1969, page 1355) and Sit and Grace (1981, page 333) are cited for
+  comparison only. Kunii and Levenspiel's attribution for the
   underlying object is one parenthesis: the name Davidson appears in the body of
   the paper exactly once, on journal page 490, inside a list of the model's
   simplifying assumptions - "many simplifying assumptions were made in developing
