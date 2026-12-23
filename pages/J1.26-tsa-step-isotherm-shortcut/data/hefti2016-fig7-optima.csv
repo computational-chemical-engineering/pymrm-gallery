@@ -1,0 +1,5 @@
+material,quantity,printed_label,unit,T_ads_K,T_des_K
+MOF-Mn,max_productivity,91,kg_CO2/(m3 h),334,387
+MOF-Mn,min_energy,2.4,MJ/kg_CO2,345,387
+MOF-Fe,max_productivity,72,kg_CO2/(m3 h),305,351
+MOF-Fe,min_energy,2.6,MJ/kg_CO2,301,348

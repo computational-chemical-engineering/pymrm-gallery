@@ -1,0 +1,870 @@
+{
+  "page": "J1.26",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c4_mn_max": {
+      "kind": "bound",
+      "value": 0.04198400562609095,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "K, DIGITISED contours at 410 K"
+    },
+    "c13_gap_Mn": {
+      "kind": "bound",
+      "value": 0.010751399975329257,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "recovery, isothermal cycle against shortcut"
+    },
+    "c12_drop_Mn": {
+      "kind": "bound",
+      "value": 0.13378196007961718,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "recovery lost at the shortcut's step times"
+    },
+    "c14_gap_Mn": {
+      "kind": "bound",
+      "value": 0.00035868740022138024,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "f at 60 cells against the BDF limit"
+    },
+    "c7_share_Mn": {
+      "kind": "bound",
+      "value": 0.9897423066177822,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "share of heat in the shortfall"
+    },
+    "c8_gap_Mn": {
+      "kind": "bound",
+      "value": 4.351245258141489,
+      "min": 0.0,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "K, step temperature minus highest temperature"
+    },
+    "c4_fe_max": {
+      "kind": "bound",
+      "value": 0.52352267408952,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "K, DIGITISED contours at 410 K"
+    },
+    "c13_gap_Fe": {
+      "kind": "bound",
+      "value": 0.008112098997020922,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "recovery, isothermal cycle against shortcut"
+    },
+    "c12_drop_Fe": {
+      "kind": "bound",
+      "value": 0.24618364669135212,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "recovery lost at the shortcut's step times"
+    },
+    "c14_gap_Fe": {
+      "kind": "bound",
+      "value": 0.001132943976941192,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "f at 60 cells against the BDF limit"
+    },
+    "c7_share_Fe": {
+      "kind": "bound",
+      "value": 0.9991909281079665,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "share of heat in the shortfall"
+    },
+    "c8_gap_Fe": {
+      "kind": "bound",
+      "value": 1.2438898412460162,
+      "min": 0.0,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "K, step temperature minus highest temperature"
+    },
+    "c1_max_dev": {
+      "kind": "bound",
+      "value": 1.0772781596244982,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "kJ/mol, 7 mean heats against print"
+    },
+    "c2_dev_max": {
+      "kind": "bound",
+      "value": 1.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "K, four optima, both coordinates, DIGITISED positions"
+    },
+    "c3_Pr_dev": {
+      "kind": "bound",
+      "value": 0.0629309461753124,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "two productivity labels"
+    },
+    "c3_e_dev": {
+      "kind": "bound",
+      "value": 0.06108373858747429,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "MJ/kg, two energy labels"
+    },
+    "c5_f_iso_min": {
+      "kind": "bound",
+      "value": 0.9943758749605082,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "isothermal f, printed uptake rate, 120 cells"
+    },
+    "c6_gap_min": {
+      "kind": "bound",
+      "value": 0.03769913288671478,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "isothermal f minus f, worst of 17 readings, both materials"
+    },
+    "c6_order_min": {
+      "kind": "bound",
+      "value": 0.32743992904513675,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "f(MOF-Mn) minus f(MOF-Fe), worst reading"
+    },
+    "c9_margin": {
+      "kind": "bound",
+      "value": 45.38588925366833,
+      "min": 35.0,
+      "max": 60.0,
+      "basis": "chosen",
+      "note": "K, for f = 0.80"
+    },
+    "c10_min": {
+      "kind": "bound",
+      "value": 0.15486384798749653,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "H - f, the 5 nodes with H < 1 and T below T_F"
+    },
+    "c11_max": {
+      "kind": "bound",
+      "value": 0.027752591726245945,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "slice estimate against column, six nodes"
+    },
+    "c15_f334": {
+      "kind": "bound",
+      "value": 0.9301848108270471,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "MOF-Mn 334/387 K, f = 1 is the shortcut"
+    },
+    "c15_f345": {
+      "kind": "bound",
+      "value": 1.1152351443501225,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "MOF-Mn 345/387 K, f = 1 is the shortcut"
+    },
+    "rule_err": {
+      "kind": "bound",
+      "value": 3.242432308367711,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "K, margin fit at dT* 28, 56, 112 K"
+    },
+    "rule_group": {
+      "kind": "bound",
+      "value": 0.0006997412565483696,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "f, flow or length changed instead of U"
+    },
+    "front_max": {
+      "kind": "bound",
+      "value": 0.005488679929402718,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "front time against Eq. 18"
+    },
+    "balance_max": {
+      "kind": "bound",
+      "value": 6.867397199794567e-07,
+      "max": 1e-05,
+      "basis": "identity",
+      "note": "recovery + outlet loss = 1 at the cyclic state"
+    },
+    "jac_err": {
+      "kind": "bound",
+      "value": 0.0003263435170209867,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "finite difference against assembled Jacobian"
+    },
+    "spec_nodes_Fe": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.18082574686661856,
+      "min_margin": 0.01,
+      "note": "nodes with recovery 0.90 at purity 0.96"
+    },
+    "f_Mn": {
+      "kind": "value",
+      "value": 0.8820464372637786,
+      "rtol": 0.0001
+    },
+    "f_Fe": {
+      "kind": "value",
+      "value": 0.5001272380299412,
+      "rtol": 0.0001
+    },
+    "f_iso_Mn": {
+      "kind": "value",
+      "value": 0.9955120766009675,
+      "rtol": 0.0001
+    },
+    "f_iso_Fe": {
+      "kind": "value",
+      "value": 0.9943758749605082,
+      "rtol": 0.0001
+    },
+    "f_iso_eq_Mn": {
+      "kind": "value",
+      "value": 0.9992089272184453,
+      "rtol": 0.0001
+    },
+    "f_iso_eq_Fe": {
+      "kind": "value",
+      "value": 0.9975410530579244,
+      "rtol": 0.0001
+    },
+    "f_heq_Mn": {
+      "kind": "value",
+      "value": 0.883256368743667,
+      "rtol": 0.0001
+    },
+    "f_heq_Fe": {
+      "kind": "value",
+      "value": 0.5005316710312443,
+      "rtol": 0.0001
+    },
+    "T_max_Mn": {
+      "kind": "value",
+      "value": 349.61464293948495,
+      "rtol": 0.0001
+    },
+    "T_max_Fe": {
+      "kind": "value",
+      "value": 312.1607142094996,
+      "rtol": 0.0001
+    },
+    "lost_Mn": {
+      "kind": "value",
+      "value": 0.20435441442081578,
+      "rtol": 0.0001
+    },
+    "lost_Fe": {
+      "kind": "value",
+      "value": 0.7536885073588855,
+      "rtol": 0.0001
+    },
+    "var_local_Mn": {
+      "kind": "value",
+      "value": 0.8047941491690822,
+      "rtol": 0.0001
+    },
+    "var_local_Fe": {
+      "kind": "value",
+      "value": 0.47735422012394546,
+      "rtol": 0.0001
+    },
+    "var_wall_Mn": {
+      "kind": "value",
+      "value": 0.6354072895472067,
+      "rtol": 0.0001
+    },
+    "var_wall_Fe": {
+      "kind": "value",
+      "value": 0.36463656154960733,
+      "rtol": 0.0001
+    },
+    "var_U4_Mn": {
+      "kind": "value",
+      "value": 1.0224651792617305,
+      "rtol": 0.0001
+    },
+    "var_U4_Fe": {
+      "kind": "value",
+      "value": 0.9524341610190703,
+      "rtol": 0.0001
+    },
+    "read_min_Mn": {
+      "kind": "value",
+      "value": 0.8047941491690822,
+      "rtol": 0.0001
+    },
+    "read_max_Mn": {
+      "kind": "value",
+      "value": 0.955678930873198,
+      "rtol": 0.0001
+    },
+    "read_min_Fe": {
+      "kind": "value",
+      "value": 0.47635240954667685,
+      "rtol": 0.0001
+    },
+    "read_max_Fe": {
+      "kind": "value",
+      "value": 0.5917293959555084,
+      "rtol": 0.0001
+    },
+    "t1_Mn": {
+      "kind": "value",
+      "value": 1.339866604023778,
+      "rtol": 0.0001
+    },
+    "t1_Fe": {
+      "kind": "value",
+      "value": 2.6914087710172354,
+      "rtol": 0.0001
+    },
+    "lost1_Mn": {
+      "kind": "value",
+      "value": 0.32667400336221125,
+      "rtol": 0.0001
+    },
+    "lost1_Fe": {
+      "kind": "value",
+      "value": 0.8171839391209461,
+      "rtol": 0.0001
+    },
+    "t5_Mn": {
+      "kind": "value",
+      "value": 0.49344372173588813,
+      "rtol": 0.0001
+    },
+    "t5_Fe": {
+      "kind": "value",
+      "value": 0.0979106458476303,
+      "rtol": 0.0001
+    },
+    "map_f_min_Mn": {
+      "kind": "value",
+      "value": 0.8551230537601501,
+      "rtol": 0.0001
+    },
+    "map_f_max_Mn": {
+      "kind": "value",
+      "value": 0.9301848108270471,
+      "rtol": 0.0001
+    },
+    "map_f_min_Fe": {
+      "kind": "value",
+      "value": 0.4126230170800468,
+      "rtol": 0.0001
+    },
+    "map_f_max_Fe": {
+      "kind": "value",
+      "value": 0.7213203205361893,
+      "rtol": 0.0001
+    },
+    "margin_U2": {
+      "kind": "value",
+      "value": 28.263777598164403,
+      "rtol": 0.0001
+    },
+    "margin_Uhalf": {
+      "kind": "value",
+      "value": 64.9648131846002,
+      "rtol": 0.0001
+    },
+    "margin_dH2": {
+      "kind": "value",
+      "value": 25.726539309769695,
+      "rtol": 0.0001
+    },
+    "margin_local": {
+      "kind": "value",
+      "value": 54.616164976111214,
+      "rtol": 0.0001
+    },
+    "margin_combo": {
+      "kind": "value",
+      "value": 36.39943208627978,
+      "rtol": 0.0001
+    },
+    "top_f": {
+      "kind": "value",
+      "value": 0.9071816478570556,
+      "rtol": 0.0001
+    },
+    "mat_f_Zn": {
+      "kind": "value",
+      "value": 0.6004699907265184,
+      "rtol": 0.0001
+    },
+    "mat_f_A": {
+      "kind": "value",
+      "value": 0.8664117646290015,
+      "rtol": 0.0001
+    },
+    "mat_f_B": {
+      "kind": "value",
+      "value": 0.8861940500146565,
+      "rtol": 0.0001
+    },
+    "mat_f_Mg": {
+      "kind": "value",
+      "value": 0.9318719530234686,
+      "rtol": 0.0001
+    },
+    "sc_Mn_r": {
+      "kind": "value",
+      "value": 0.9024633184473595,
+      "rtol": 0.0001
+    },
+    "sc_Fe_r": {
+      "kind": "value",
+      "value": 0.49301236178447944,
+      "rtol": 0.0001
+    },
+    "sc_Mn_Pr": {
+      "kind": "value",
+      "value": 83.80953565042815,
+      "rtol": 0.0001
+    },
+    "sc_Fe_Pr": {
+      "kind": "value",
+      "value": 69.69129290363007,
+      "rtol": 0.0001
+    },
+    "cyc_Mn_r": {
+      "kind": "value",
+      "value": 0.7686813583677423,
+      "rtol": 0.0001
+    },
+    "cyc_Fe_r": {
+      "kind": "value",
+      "value": 0.24682871509312732,
+      "rtol": 0.0001
+    },
+    "cyc_Mn_Pr": {
+      "kind": "value",
+      "value": 71.38386322301804,
+      "rtol": 0.0001
+    },
+    "cyc_Fe_Pr": {
+      "kind": "value",
+      "value": 34.89188336031534,
+      "rtol": 0.0001
+    },
+    "cyc_Mn_Phi": {
+      "kind": "value",
+      "value": 0.9777444083419391,
+      "rtol": 0.0001
+    },
+    "long_r": {
+      "kind": "value",
+      "value": 0.8985340389240422,
+      "rtol": 0.0001
+    },
+    "long_Pr": {
+      "kind": "value",
+      "value": 58.01274043579213,
+      "rtol": 0.0001
+    },
+    "long_Phi": {
+      "kind": "value",
+      "value": 0.9737417343308542,
+      "rtol": 0.0001
+    },
+    "r345": {
+      "kind": "value",
+      "value": 0.46660712249194125,
+      "rtol": 0.0001
+    },
+    "c3_Pr_Mn": {
+      "kind": "value",
+      "value": 85.27328389804657,
+      "rtol": 0.0001
+    },
+    "c3_Pr_Fe": {
+      "kind": "value",
+      "value": 70.06947951466621,
+      "rtol": 0.0001
+    },
+    "c3_e_Mn": {
+      "kind": "value",
+      "value": 2.461083738587474,
+      "rtol": 0.0001
+    },
+    "c3_e_Fe": {
+      "kind": "value",
+      "value": 2.5742028056278508,
+      "rtol": 0.0001
+    },
+    "spec_r_max_Fe": {
+      "kind": "value",
+      "value": 0.7191742531333815,
+      "rtol": 0.0001
+    }
+  },
+  "quoted": {
+    "f_Mn": [
+      "88 %"
+    ],
+    "f_Fe": [
+      "50 %"
+    ],
+    "read_min_Mn": [
+      "80 %"
+    ],
+    "read_max_Mn": [
+      "96 %"
+    ],
+    "read_min_Fe": [
+      "47 %"
+    ],
+    "read_max_Fe": [
+      "60 %"
+    ],
+    "sc_Mn_r": [
+      "0.90"
+    ],
+    "cyc_Mn_r": [
+      "0.77"
+    ],
+    "long_r": [
+      "0.90"
+    ],
+    "long_Pr": [
+      "58."
+    ],
+    "sc_Mn_Pr": [
+      "84."
+    ],
+    "c9_margin": [
+      "45."
+    ],
+    "margin_combo": [
+      "36."
+    ],
+    "margin_local": [
+      "55."
+    ],
+    "t1_Mn": [
+      "1.3"
+    ],
+    "t1_Fe": [
+      "2.7"
+    ]
+  },
+  "breaks": {
+    "c1_max_dev": [
+      "mean heats with T0 = 300 K"
+    ],
+    "c4_mn_max": [
+      "bed at 1.1 bar",
+      "isotherm with T0 = 313.15 K"
+    ],
+    "c4_fe_max": [
+      "MOF-Fe with b_L = 1.1e-8 instead of 1.0e-8 1/bar"
+    ],
+    "c2_dev_max": [
+      "bed at 1.1 bar",
+      "shortcut with twice the heat transfer coefficient"
+    ],
+    "c3_Pr_dev": [
+      "shortcut with twice the heat transfer coefficient"
+    ],
+    "c3_e_dev": [
+      "wall left out of the heat demand"
+    ],
+    "spec_nodes_Fe": [
+      "recovery specification 0.70 instead of 0.90"
+    ],
+    "c3_Pr_Mn": [
+      "bed at 1.1 bar",
+      "shortcut with twice the heat transfer coefficient"
+    ],
+    "c3_Pr_Fe": [
+      "bed at 1.1 bar",
+      "shortcut with twice the heat transfer coefficient"
+    ],
+    "c3_e_Mn": [
+      "bed at 1.1 bar",
+      "wall left out of the heat demand"
+    ],
+    "c3_e_Fe": [
+      "bed at 1.1 bar",
+      "wall left out of the heat demand"
+    ],
+    "spec_r_max_Fe": [
+      "bed at 1.1 bar"
+    ],
+    "c5_f_iso_min": [
+      "isothermal rows with k = 0.005 1/s, 60 cells"
+    ],
+    "f_iso_Mn": [
+      "isothermal rows with k = 0.005 1/s, 60 cells"
+    ],
+    "f_iso_Fe": [
+      "isothermal rows with k = 0.005 1/s, 60 cells"
+    ],
+    "f_iso_eq_Mn": [
+      "isothermal rows with k = 0.005 1/s, 60 cells",
+      "reference case reported for each changed input"
+    ],
+    "f_iso_eq_Fe": [
+      "isothermal rows with k = 0.005 1/s, 60 cells",
+      "reference case reported for each changed input"
+    ],
+    "c6_gap_min": [
+      "4 times the heat transfer coefficient"
+    ],
+    "c6_order_min": [
+      "4 times the heat transfer coefficient"
+    ],
+    "read_min_Mn": [
+      "4 times the heat transfer coefficient"
+    ],
+    "read_max_Mn": [
+      "4 times the heat transfer coefficient"
+    ],
+    "read_min_Fe": [
+      "4 times the heat transfer coefficient"
+    ],
+    "read_max_Fe": [
+      "4 times the heat transfer coefficient"
+    ],
+    "c7_share_Mn": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)"
+    ],
+    "c8_gap_Mn": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "c7_share_Fe": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)"
+    ],
+    "c8_gap_Fe": [
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "f_Mn": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "f_Fe": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "f_heq_Mn": [
+      "heat of adsorption 1 % of the printed one",
+      "reference case reported for each changed input"
+    ],
+    "f_heq_Fe": [
+      "heat of adsorption 1 % of the printed one",
+      "reference case reported for each changed input"
+    ],
+    "T_max_Mn": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "T_max_Fe": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "lost_Mn": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "lost_Fe": [
+      "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
+      "heat of adsorption 1 % of the printed one"
+    ],
+    "c14_gap_Mn": [
+      "gas heat convection left out"
+    ],
+    "c14_gap_Fe": [
+      "gas heat convection left out"
+    ],
+    "t1_Mn": [
+      "U = 20 W/(m2 K)"
+    ],
+    "t1_Fe": [
+      "U = 20 W/(m2 K)"
+    ],
+    "lost1_Mn": [
+      "U = 20 W/(m2 K)"
+    ],
+    "lost1_Fe": [
+      "U = 20 W/(m2 K)"
+    ],
+    "t5_Mn": [
+      "U = 20 W/(m2 K)"
+    ],
+    "t5_Fe": [
+      "U = 20 W/(m2 K)"
+    ],
+    "c10_min": [
+      "wall term left out of the ceiling H"
+    ],
+    "c11_max": [
+      "coolant at T_ads in the adsorption step",
+      "slice estimate without the CO2 supply"
+    ],
+    "c15_f334": [
+      "MOF-Mn at 334 K with 4 times the coefficient"
+    ],
+    "c15_f345": [
+      "coolant at T_ads in the adsorption step"
+    ],
+    "map_f_min_Mn": [
+      "coolant at T_ads in the adsorption step"
+    ],
+    "map_f_max_Mn": [
+      "coolant at T_ads in the adsorption step"
+    ],
+    "map_f_min_Fe": [
+      "coolant at T_ads in the adsorption step"
+    ],
+    "map_f_max_Fe": [
+      "coolant at T_ads in the adsorption step"
+    ],
+    "var_local_Mn": [
+      "reference case reported for each changed input"
+    ],
+    "var_local_Fe": [
+      "reference case reported for each changed input"
+    ],
+    "var_wall_Mn": [
+      "reference case reported for each changed input"
+    ],
+    "var_wall_Fe": [
+      "reference case reported for each changed input"
+    ],
+    "var_U4_Mn": [
+      "reference case reported for each changed input"
+    ],
+    "var_U4_Fe": [
+      "reference case reported for each changed input"
+    ],
+    "margin_U2": [
+      "reference case reported for each changed input"
+    ],
+    "margin_Uhalf": [
+      "reference case reported for each changed input"
+    ],
+    "margin_dH2": [
+      "reference case reported for each changed input"
+    ],
+    "margin_local": [
+      "reference case reported for each changed input"
+    ],
+    "margin_combo": [
+      "reference case reported for each changed input"
+    ],
+    "top_f": [
+      "reference case reported for each changed input"
+    ],
+    "mat_f_Zn": [
+      "reference case reported for each changed input"
+    ],
+    "mat_f_A": [
+      "reference case reported for each changed input"
+    ],
+    "mat_f_B": [
+      "reference case reported for each changed input"
+    ],
+    "mat_f_Mg": [
+      "reference case reported for each changed input"
+    ],
+    "c9_margin": [
+      "margin with twice the heat transfer coefficient"
+    ],
+    "rule_err": [
+      "margin proportional to dT*"
+    ],
+    "rule_group": [
+      "U left at its value when flow and length change"
+    ],
+    "c12_drop_Mn": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "c12_drop_Fe": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "cyc_Mn_r": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "cyc_Fe_r": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "cyc_Mn_Pr": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "cyc_Fe_Pr": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "cyc_Mn_Phi": [
+      "feed steps of the cycle held at T_ads"
+    ],
+    "c13_gap_Mn": [
+      "real wall in the isothermal limit"
+    ],
+    "c13_gap_Fe": [
+      "real wall in the isothermal limit"
+    ],
+    "long_r": [
+      "the shortcut's step times reported for longer cooling"
+    ],
+    "long_Pr": [
+      "the shortcut's step times reported for longer cooling"
+    ],
+    "long_Phi": [
+      "the shortcut's step times reported for longer cooling"
+    ],
+    "sc_Mn_r": [
+      "resolved and shortcut recovery exchanged"
+    ],
+    "sc_Fe_r": [
+      "resolved and shortcut recovery exchanged"
+    ],
+    "sc_Mn_Pr": [
+      "resolved and shortcut recovery exchanged"
+    ],
+    "sc_Fe_Pr": [
+      "resolved and shortcut recovery exchanged"
+    ],
+    "r345": [
+      "resolved and shortcut recovery exchanged"
+    ],
+    "front_max": [
+      "Eq. 18 without the factor 1/(1 - y_F)"
+    ],
+    "balance_max": [
+      "feed of the pressurisation not counted"
+    ],
+    "jac_err": [
+      "Jacobian with twice the time step"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}
