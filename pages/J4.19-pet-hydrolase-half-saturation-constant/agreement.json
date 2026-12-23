@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -499,27 +499,17 @@
       "kind": "value",
       "value": 24.64394075177337,
       "rtol": 0.001
-    },
-    "K20_min": {
-      "kind": "value",
-      "value": 14.469095671195898,
-      "rtol": 0.001
-    },
-    "K20_max": {
-      "kind": "value",
-      "value": 43.602643254732,
-      "rtol": 0.001
     }
   },
   "quoted": {
     "tight_nM": [
       "89."
     ],
-    "K20_min": [
+    "K20_lo": [
       "14."
     ],
-    "K20_max": [
-      "44."
+    "K20_hi": [
+      "39."
     ],
     "lcc_tight_nM": [
       "431."
@@ -831,14 +821,6 @@
     ],
     "noise_K20_hi": [
       "bound enzyme not subtracted"
-    ],
-    "K20_min": [
-      "bound enzyme not subtracted",
-      "doses of the inverse series halved"
-    ],
-    "K20_max": [
-      "bound enzyme not subtracted",
-      "doses of the inverse series halved"
     ],
     "K0_upper_nM": [
       "doses of the inverse series halved"
