@@ -492,7 +492,7 @@ structural and now supports nothing.
 | `A3.7` van 't Riet | Eqs. 8/9 **originate** in this review; one exponent of four is unsupported | the fixer's diameter-for-height bug became the page's best break row |
 | `A3.8` Onda | A structural ceiling (2/3, 0.800) that two of his own six exponents violate | fourteen constants verified across two separate typesettings in the same PDF |
 | `A3.12` Yagi–Kunii | "Two independent tabulations" were one reading — 0.000000 % thrice | γ is identifiable after all; figure review still owed (see decisions page) |
-| `A3.15` Graetz 1882 | His 3-constant calibration cannot fail; computing the constants breaks it | 15.6 % spread, 20σ→8σ range stated; holds out of sample on 48 unfitted runs |
+| `A3.15` Graetz 1882 | His 3-constant calibration cannot fail; computing the constants breaks it | the three fitted runs then differ by 15.6 % between the lowest and the highest flow, 6.5σ on the widest error budget; among the runs never fitted the spread rests on the lowest head, with two consistent runs. The cause is open |
 | `A4.5` Fuller–Schettler–Giddings | The held-out test the authors said was impossible: LOO +31 % | text layer silently altered 24 of 340 digits; φ′ impossible as printed |
 | `A4.6` Chapman–Enskog | 3.65 % is a joint statement about theory *and* parameter provenance | same theory: 4.13 % (viscosity-fit constants) vs 10.23 % (virial) |
 | `B1.7` Mears criteria | Passing three criteria at once still admits **11.15 %** | every extremum root-found after two rounds of grid-limited numbers |
