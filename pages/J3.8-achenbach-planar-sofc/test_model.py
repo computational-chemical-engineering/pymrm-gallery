@@ -1,6 +1,7 @@
 """Fast checks of model.py for page J3.8 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -33,6 +34,17 @@ def test_one_dimensional_cell():
     ref, _ = _check("nofr_co_U")
     assert abs(run.limit(M.BASE, "co", 2, dims=1)["U"] / ref - 1) < 1e-4
     assert abs(run.solution(M.BASE, "co", 2, dims=1).energy_gap()) < 1e-10
+
+
+def test_size_scaling():
+    """Lengths times 2, flows and conduction number times 4: the same dimensionless cell, the same voltages."""
+    b = M.BASE
+    big = replace(b, side=2 * b.side, frame_width=2 * b.frame_width, n_fuel=4 * b.n_fuel, n_air=4 * b.n_air, ld=4 * b.ld)
+    run = M.Runner(TH)
+    for flow in M.FLOWS:
+        assert abs(run.solution(big, flow).U / run.solution(b, flow).U - 1) < 1e-9
+    # the fuel flow counts: with 10 % more fuel the voltage differs
+    assert abs(run.solution(replace(big, n_fuel=1.1 * big.n_fuel), "co").U - run.solution(b, "co").U) > 1e-3
 
 
 def test_stored_claim():

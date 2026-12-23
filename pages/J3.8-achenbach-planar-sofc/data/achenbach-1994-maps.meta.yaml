@@ -20,7 +20,8 @@ acquisition:
   tool: pdftoppm 300 ppi (native scan 300 ppi) + digitise_achenbach.py (numpy, Pillow)
   procedure: The four sides of the active area (1.5 to 11.5 cm in both directions) are fitted by straight lines; the map
     from (x, y) to pixels is bilinear in its corners (skew removed). A crossing is the centre of a dark run along
-    y = const. Contour values are counted from the printed labels; contours hidden by a label are left out. Lines were
+    y = const. Contour values are counted from the printed labels; contours hidden by a label are left out.
+    So is the outermost contour of Fig. 2(a), at x near 3.75 cm downstream of .01, which carries no label. Lines were
     chosen where labels hide the fewest contours.
   operator: Claude Opus 5.6 (assisted)
   date: '2026-12-22'
