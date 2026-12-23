@@ -29,4 +29,4 @@ Marangio, Santarelli and Cali tested a 12-cell PEM electrolyser stack with up to
 
 ## Corrections
 
-- 2026-12-23: the description said that the membrane stays fully wet only as long as water leaves at the cathode, "which the printed permeability does not support". That holds for the 7 MPa test at `40 °C`; at 1 MPa the printed constants let water leave above 0.390 <!-- claim: i_c_1MPa --> A/cm2.
+- 2026-12-23: the description said that the membrane stays fully wet only as long as water leaves at the cathode, "which the printed permeability does not support". That holds for the 7 MPa test at `40 °C`; at 1 MPa the printed constants let water leave from 0.390 <!-- claim: i_c_1MPa --> A/cm2 upward.
