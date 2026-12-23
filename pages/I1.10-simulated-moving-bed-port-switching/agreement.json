@@ -1,0 +1,954 @@
+{
+  "page": "I1.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_count": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 8 printed bounds and optimum values, at the printed digits"
+    },
+    "c2_count": {
+      "kind": "exact",
+      "value": 1024,
+      "margin": 0.010696585360520316,
+      "min_margin": 0.001,
+      "note": "of 1024 rounding corners of run X with the feed ratio above 1 and m4 above its bound"
+    },
+    "c2_ratio_min": {
+      "kind": "bound",
+      "value": 1.0106965853605203,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "least feed ratio of run X over the corners"
+    },
+    "c2_m1_max": {
+      "kind": "bound",
+      "value": -0.005000000000002558,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "m1 minus its lower bound, largest over the corners"
+    },
+    "c2_m4_min": {
+      "kind": "bound",
+      "value": 0.05062117103480546,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "m4 minus its upper bound, least over the corners"
+    },
+    "c2_flow3_percent": {
+      "kind": "value",
+      "value": 0.6827317778675956,
+      "rtol": 0.001
+    },
+    "c2_flow4_percent": {
+      "kind": "value",
+      "value": 0.8679018270550065,
+      "rtol": 0.001
+    },
+    "c3_run2_min": {
+      "kind": "bound",
+      "value": 1.8258466623780971,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "least feed ratio over 512 corners"
+    },
+    "c3_run3_min": {
+      "kind": "bound",
+      "value": 1.2172311082520648,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "least feed ratio over 512 corners"
+    },
+    "c3_run1_min": {
+      "kind": "bound",
+      "value": 0.972590375459381,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "run 1 undecided: least ratio below 1"
+    },
+    "c3_run1_max": {
+      "kind": "bound",
+      "value": 1.115332634230509,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "run 1 undecided: largest ratio above 1"
+    },
+    "eq_PE_run1": {
+      "kind": "value",
+      "value": 99.74662927203241,
+      "rtol": 1e-06
+    },
+    "eq_PR_run1": {
+      "kind": "value",
+      "value": 99.54893208497795,
+      "rtol": 1e-06
+    },
+    "eq_PR_run2": {
+      "kind": "value",
+      "value": 63.23320955165515,
+      "rtol": 1e-06
+    },
+    "eq_PE_run3": {
+      "kind": "value",
+      "value": 98.96172947928248,
+      "rtol": 1e-06
+    },
+    "eq_PR_run3": {
+      "kind": "value",
+      "value": 88.13734957162328,
+      "rtol": 1e-06
+    },
+    "eq_PR_run1_low": {
+      "kind": "value",
+      "value": 93.8827068388299,
+      "rtol": 1e-06
+    },
+    "eq_pure_corners_run1": {
+      "kind": "exact",
+      "value": 256,
+      "note": "of 512 corners of run 1 with no A in the raffinate"
+    },
+    "alt_min_NP20": {
+      "kind": "value",
+      "value": 83.99806556353833,
+      "rtol": 0.005
+    },
+    "alt_max_NP20": {
+      "kind": "value",
+      "value": 89.28589861991792,
+      "rtol": 0.005
+    },
+    "share_min_NP5": {
+      "kind": "value",
+      "value": 91.11235447370738,
+      "rtol": 0.005
+    },
+    "share_max_NP5": {
+      "kind": "value",
+      "value": 94.64809122864882,
+      "rtol": 0.005
+    },
+    "share_min_NP10": {
+      "kind": "value",
+      "value": 85.61150943710408,
+      "rtol": 0.005
+    },
+    "share_max_NP10": {
+      "kind": "value",
+      "value": 90.88204604943252,
+      "rtol": 0.005
+    },
+    "share_min_NP15": {
+      "kind": "value",
+      "value": 82.88721301166854,
+      "rtol": 0.005
+    },
+    "share_max_NP15": {
+      "kind": "value",
+      "value": 88.1503662454832,
+      "rtol": 0.005
+    },
+    "share_min_NP20": {
+      "kind": "value",
+      "value": 81.11398818441555,
+      "rtol": 0.005
+    },
+    "share_max_NP20": {
+      "kind": "value",
+      "value": 86.8248327926112,
+      "rtol": 0.005
+    },
+    "share_min_NP40": {
+      "kind": "value",
+      "value": 79.55420878771196,
+      "rtol": 0.005
+    },
+    "share_max_NP40": {
+      "kind": "value",
+      "value": 83.60504235449187,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PE_S1": {
+      "kind": "value",
+      "value": 22.997943155972383,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PE_S2": {
+      "kind": "value",
+      "value": 45.11729160269026,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PE_S3": {
+      "kind": "value",
+      "value": 51.7102020402708,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PE_S5": {
+      "kind": "value",
+      "value": 56.277398438919356,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PE_S10": {
+      "kind": "value",
+      "value": 58.889870273701,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PR_S1": {
+      "kind": "value",
+      "value": 23.784805860418153,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PR_S2": {
+      "kind": "value",
+      "value": 45.509932204096195,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PR_S3": {
+      "kind": "value",
+      "value": 51.779225942083166,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PR_S5": {
+      "kind": "value",
+      "value": 56.15808237713169,
+      "rtol": 0.005
+    },
+    "c7_tanks_run1_PR_S10": {
+      "kind": "value",
+      "value": 58.75243226991483,
+      "rtol": 0.005
+    },
+    "c7_tanks_run3_PE_S1": {
+      "kind": "value",
+      "value": 21.37736382349212,
+      "rtol": 0.005
+    },
+    "c7_tanks_run3_PE_S2": {
+      "kind": "value",
+      "value": 43.96234939659181,
+      "rtol": 0.005
+    },
+    "c7_tanks_run3_PE_S3": {
+      "kind": "value",
+      "value": 50.95173679658067,
+      "rtol": 0.005
+    },
+    "c7_tanks_run3_PE_S5": {
+      "kind": "value",
+      "value": 55.866306188655784,
+      "rtol": 0.005
+    },
+    "c7_tanks_run3_PE_S10": {
+      "kind": "value",
+      "value": 58.74182943671241,
+      "rtol": 0.005
+    },
+    "c6_min": {
+      "kind": "bound",
+      "value": 82.88721301166854,
+      "min": 81.0,
+      "basis": "chosen",
+      "note": "% of the tanks, least of the seven shares that exist at 15 tanks per column"
+    },
+    "c6_max": {
+      "kind": "bound",
+      "value": 88.1503662454832,
+      "max": 91.0,
+      "basis": "chosen",
+      "note": "% of the tanks, largest of the seven"
+    },
+    "c6_inside": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.0036560122047859522,
+      "min_margin": 0.001,
+      "note": "of 8 shares inside 81 to 91 %; the rule asked for 8, so it is missed; margin: points by which run 3's raffinate exceeds the reference's maximum"
+    },
+    "c6_peak_excess": {
+      "kind": "bound",
+      "value": 0.0036560122047859522,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "points; above 0 no equivalent exists for the raffinate of run 3"
+    },
+    "c7_S1_most": {
+      "kind": "bound",
+      "value": 39.64134310069692,
+      "max": 50.0,
+      "basis": "chosen",
+      "note": "% of 60 tanks kept with one column per section"
+    },
+    "c7_S5_least": {
+      "kind": "bound",
+      "value": 93.1105103144263,
+      "min": 90.0,
+      "basis": "chosen",
+      "note": "% of 60 tanks kept with five columns per section"
+    },
+    "c8_order_least": {
+      "kind": "bound",
+      "value": 1.6990685785347897,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "self-convergence orders in 1/S on S = 15, 30, 60; runs 1 and 3, both products"
+    },
+    "c7_min_rise": {
+      "kind": "bound",
+      "value": 0.09966120082329155,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "points, least rise between successive S; the reference is monotone, so the tanks rise too"
+    },
+    "c4_gap960": {
+      "kind": "bound",
+      "value": 0.029004986497994878,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "points, closed form against the moving bed at 960 tanks, runs 1 and 3, extract"
+    },
+    "c4_least_factor": {
+      "kind": "bound",
+      "value": 2.77068968571034,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "least division of that gap per doubling from 120 tanks"
+    },
+    "c5_gap_NP20": {
+      "kind": "bound",
+      "value": 0.03027866533947332,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "points, ring against the closed raffinate purity, run 2"
+    },
+    "c5_gap_NP40": {
+      "kind": "bound",
+      "value": 0.0014463668299100618,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "points, the same at 40 tanks per column"
+    },
+    "c9_PE_low": {
+      "kind": "bound",
+      "value": 95.60976094580703,
+      "max": 97.0,
+      "basis": "chosen",
+      "note": "%, run X over its rounding corners; the range must contain 97 and stay below 99"
+    },
+    "c9_PE_high": {
+      "kind": "bound",
+      "value": 97.72739235624961,
+      "min": 97.0,
+      "max": 99.0,
+      "basis": "chosen",
+      "note": "%, run X over its rounding corners; the range must contain 97 and stay below 99"
+    },
+    "c9_PR_low": {
+      "kind": "bound",
+      "value": 96.06653583755534,
+      "max": 97.0,
+      "basis": "chosen",
+      "note": "%, run X over its rounding corners; the range must contain 97 and stay below 99"
+    },
+    "c9_PR_high": {
+      "kind": "bound",
+      "value": 98.51539118939844,
+      "min": 97.0,
+      "max": 99.0,
+      "basis": "chosen",
+      "note": "%, run X over its rounding corners; the range must contain 97 and stay below 99"
+    },
+    "c10_PE_lifted": {
+      "kind": "bound",
+      "value": 99.75264481449473,
+      "min": 99.5,
+      "basis": "chosen",
+      "note": "%, extract of run X with m4 at the printed optimum"
+    },
+    "c10_PR_lifted": {
+      "kind": "bound",
+      "value": 99.98665057554612,
+      "min": 99.5,
+      "basis": "chosen",
+      "note": "%, raffinate of run X with m3 at the printed optimum"
+    },
+    "c10_cross": {
+      "kind": "bound",
+      "value": 0.5257439658055603,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "points, movement of the other product"
+    },
+    "x_PE": {
+      "kind": "value",
+      "value": 96.6634682865993,
+      "rtol": 1e-05
+    },
+    "x_PR": {
+      "kind": "value",
+      "value": 97.27768801246806,
+      "rtol": 1e-05
+    },
+    "x_one_percent_PE": {
+      "kind": "value",
+      "value": 3.305287705781126,
+      "rtol": 0.01
+    },
+    "x_one_percent_PR": {
+      "kind": "value",
+      "value": 4.04128482455684,
+      "rtol": 0.01
+    },
+    "c11_ratio": {
+      "kind": "bound",
+      "value": 0.013480064959122497,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "cost over theory minus print, raffinate of runs 2 and 3, 10 and 20 tanks per column"
+    },
+    "c11_run1_least": {
+      "kind": "value",
+      "value": 0.18289761085196032,
+      "rtol": 0.01
+    },
+    "c11_run1_most": {
+      "kind": "value",
+      "value": 0.44050971976970327,
+      "rtol": 0.01
+    },
+    "c11_run3_NP5": {
+      "kind": "value",
+      "value": 0.08301857283899386,
+      "rtol": 0.01
+    },
+    "cost_least_NP20": {
+      "kind": "value",
+      "value": 0.012203769246134755,
+      "rtol": 0.02
+    },
+    "cost_most_NP20": {
+      "kind": "value",
+      "value": 0.5576423939923529,
+      "rtol": 0.02
+    },
+    "ref_gap_NP5": {
+      "kind": "value",
+      "value": 0.8423376454606739,
+      "rtol": 0.01
+    },
+    "ref_gap_NP10": {
+      "kind": "value",
+      "value": 0.19787638184513412,
+      "rtol": 0.01
+    },
+    "ref_gap_NP20": {
+      "kind": "value",
+      "value": 0.047788045614069574,
+      "rtol": 0.01
+    },
+    "c12_least_share_A": {
+      "kind": "bound",
+      "value": 0.5695,
+      "min": 0.5,
+      "basis": "theory",
+      "note": "arithmetic on the printed pair of run 2 at the rounding edge; a racemate has 0.5"
+    },
+    "c12_printed": {
+      "kind": "value",
+      "value": 0.57,
+      "rtol": 1e-06
+    },
+    "c13_worst": {
+      "kind": "bound",
+      "value": 0.8472201431699355,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "mean, largest and least product concentrations against the explicit march, in units of each row's tolerance"
+    },
+    "c13_swing_run1": {
+      "kind": "value",
+      "value": 0.9222335986683531,
+      "rtol": 0.005
+    },
+    "c13_swing_run2": {
+      "kind": "value",
+      "value": 1.3194750776276127,
+      "rtol": 0.005
+    },
+    "c13_swing_run3": {
+      "kind": "value",
+      "value": 1.2751881636670686,
+      "rtol": 0.005
+    },
+    "c13_swing_runX": {
+      "kind": "value",
+      "value": 1.5570800201986874,
+      "rtol": 0.005
+    },
+    "c14_least_miss": {
+      "kind": "bound",
+      "value": 3.0908641342166163,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "points; best common shift of m for runs 1 and 3 on the grid of shifts and tanks"
+    },
+    "c14_run3_PR_low": {
+      "kind": "value",
+      "value": 94.94778077790966,
+      "rtol": 0.001
+    },
+    "c14_run3_PR_high": {
+      "kind": "value",
+      "value": 95.40839249489265,
+      "rtol": 0.001
+    },
+    "c14_run1_PE_low": {
+      "kind": "value",
+      "value": 90.37580886178158,
+      "rtol": 0.001
+    },
+    "c14_run1_PE_high": {
+      "kind": "value",
+      "value": 94.9831201155283,
+      "rtol": 0.001
+    },
+    "read_miss_run1": {
+      "kind": "value",
+      "value": 1.5599919541530483,
+      "rtol": 0.001
+    },
+    "read_miss_run2": {
+      "kind": "value",
+      "value": 19.71852991690193,
+      "rtol": 0.001
+    },
+    "read_miss_run3": {
+      "kind": "value",
+      "value": 6.458744913047397,
+      "rtol": 0.001
+    },
+    "read_miss_runX": {
+      "kind": "value",
+      "value": 0.47354938592614815,
+      "rtol": 0.001
+    },
+    "c16_balance": {
+      "kind": "bound",
+      "value": 2.1049828546892968e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "A and B, all undefected rings and moving beds; an identity of the scheme at the cyclic state"
+    },
+    "c17_order_least": {
+      "kind": "bound",
+      "value": 1.9827685851678742,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "self-convergence order in time, 10, 20, 40 steps, run 1"
+    },
+    "c17_order_most": {
+      "kind": "bound",
+      "value": 2.0071534642558175,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "the larger of the two"
+    },
+    "c17_limit_gap": {
+      "kind": "bound",
+      "value": 1.2048513269746763e-05,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "points, extrapolated purities against the explicit march"
+    },
+    "c19_jacobian": {
+      "kind": "bound",
+      "value": 2.667891155157358e-07,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "relative, stage and moving-bed Jacobians against central differences"
+    }
+  },
+  "quoted": {
+    "share_min_NP20": [
+      "81"
+    ],
+    "share_max_NP20": [
+      "87"
+    ],
+    "share_min_NP5": [
+      "91"
+    ],
+    "share_max_NP5": [
+      "95"
+    ],
+    "share_min_NP40": [
+      "80"
+    ],
+    "alt_min_NP20": [
+      "84"
+    ],
+    "alt_max_NP20": [
+      "89"
+    ],
+    "share_max_NP40": [
+      "84"
+    ],
+    "c7_tanks_run3_PE_S1": [
+      "21"
+    ],
+    "c7_tanks_run1_PR_S1": [
+      "24"
+    ],
+    "c7_tanks_run3_PE_S2": [
+      "44"
+    ],
+    "c7_tanks_run1_PR_S2": [
+      "46"
+    ],
+    "c7_tanks_run3_PE_S3": [
+      "51"
+    ],
+    "c7_tanks_run1_PR_S3": [
+      "52"
+    ],
+    "c7_tanks_run3_PE_S5": [
+      "56"
+    ],
+    "c7_tanks_run1_PE_S5": [
+      "56"
+    ],
+    "cost_least_NP20": [
+      "0.01"
+    ],
+    "cost_most_NP20": [
+      "0.56"
+    ],
+    "c11_run1_least": [
+      "0.18"
+    ],
+    "c11_run1_most": [
+      "0.44"
+    ],
+    "c11_ratio": [
+      "below 0.1"
+    ]
+  },
+  "breaks": {
+    "c1_count": [
+      "feed read as c_i = c_T instead of c_T/2",
+      "run 1 with the ratios of run 3, run 2 with m3 = 4.00"
+    ],
+    "c3_run1_min": [
+      "run 1 at twice its feed concentration"
+    ],
+    "c3_run1_max": [
+      "run 1 with the ratios of run 3, run 2 with m3 = 4.00"
+    ],
+    "c3_run2_min": [
+      "run 1 with the ratios of run 3, run 2 with m3 = 4.00"
+    ],
+    "c3_run3_min": [
+      "m3 of run 3 read as 3.77"
+    ],
+    "c2_count": [
+      "the printed optimum row in place of run X"
+    ],
+    "c2_ratio_min": [
+      "the printed optimum row in place of run X"
+    ],
+    "c2_m4_min": [
+      "the printed optimum row in place of run X"
+    ],
+    "c2_m1_max": [
+      "the printed optimum row in place of run X"
+    ],
+    "c2_flow3_percent": [
+      "the printed optimum row in place of run X"
+    ],
+    "c2_flow4_percent": [
+      "the printed optimum row in place of run X"
+    ],
+    "eq_PE_run1": [
+      "feed read as c_i = c_T instead of c_T/2"
+    ],
+    "eq_PR_run1": [
+      "feed read as c_i = c_T instead of c_T/2"
+    ],
+    "eq_PE_run3": [
+      "feed read as c_i = c_T instead of c_T/2"
+    ],
+    "eq_PR_run3": [
+      "feed read as c_i = c_T instead of c_T/2"
+    ],
+    "eq_PR_run2": [
+      "feed read as c_i = c_T instead of c_T/2"
+    ],
+    "c9_PE_low": [
+      "the printed optimum row in place of run X"
+    ],
+    "c9_PE_high": [
+      "the printed optimum row in place of run X"
+    ],
+    "c9_PR_low": [
+      "the printed optimum row in place of run X"
+    ],
+    "c9_PR_high": [
+      "the printed optimum row in place of run X"
+    ],
+    "x_PE": [
+      "the printed optimum row in place of run X"
+    ],
+    "x_PR": [
+      "the printed optimum row in place of run X"
+    ],
+    "eq_PR_run1_low": [
+      "run 1 with the ratios of run 3, run 2 with m3 = 4.00"
+    ],
+    "eq_pure_corners_run1": [
+      "run 1 with the ratios of run 3, run 2 with m3 = 4.00"
+    ],
+    "c4_gap960": [
+      "closed form with w1 = gamma_B"
+    ],
+    "c4_least_factor": [
+      "closed form with w1 = gamma_B"
+    ],
+    "c12_least_share_A": [
+      "printed pair of run 1 in place of run 2's"
+    ],
+    "c12_printed": [
+      "printed pair of run 1 in place of run 2's"
+    ],
+    "c5_gap_NP20": [
+      "flow formed from m with void fraction 0.40"
+    ],
+    "c5_gap_NP40": [
+      "flow formed from m with void fraction 0.40"
+    ],
+    "c6_min": [
+      "one column of 45 tanks per section (run 3)"
+    ],
+    "c6_max": [
+      "5 tanks per column in place of 15"
+    ],
+    "c6_inside": [
+      "one column of 45 tanks per section (run 3)",
+      "5 tanks per column in place of 15"
+    ],
+    "c6_peak_excess": [
+      "one column of 45 tanks per section (run 3)",
+      "5 tanks per column in place of 15"
+    ],
+    "c7_S1_most": [
+      "12 tanks per column at every S, in place of 60 per section"
+    ],
+    "c7_S5_least": [
+      "backward Euler, five columns of 12 tanks (run 1)"
+    ],
+    "c7_tanks_run3_PE_S10": [
+      "backward Euler, ten columns of 6 tanks (run 3)"
+    ],
+    "read_miss_run1": [
+      "printed extract and raffinate purities exchanged"
+    ],
+    "read_miss_run2": [
+      "printed extract and raffinate purities exchanged",
+      "Fickian moving bed as the reference"
+    ],
+    "read_miss_run3": [
+      "printed extract and raffinate purities exchanged",
+      "Fickian moving bed as the reference"
+    ],
+    "c8_order_least": [
+      "feed port one column late"
+    ],
+    "c7_min_rise": [
+      "feed port one column late"
+    ],
+    "c11_ratio": [
+      "one column of 10 tanks per section for run 3's cost"
+    ],
+    "c13_worst": [
+      "one tank per jump in place of one column"
+    ],
+    "c13_swing_run1": [
+      "one tank per jump in place of one column"
+    ],
+    "c13_swing_run2": [
+      "one tank per jump in place of one column"
+    ],
+    "c13_swing_run3": [
+      "one tank per jump in place of one column"
+    ],
+    "c13_swing_runX": [
+      "one tank per jump in place of one column"
+    ],
+    "c16_balance": [
+      "product means from the second stage only"
+    ],
+    "c17_order_least": [
+      "backward Euler"
+    ],
+    "c17_order_most": [
+      "backward Euler"
+    ],
+    "c17_limit_gap": [
+      "backward Euler"
+    ],
+    "c19_jacobian": [
+      "isotherm derivative without its denominator term"
+    ],
+    "share_min_NP5": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_max_NP5": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_min_NP10": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_max_NP10": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_min_NP15": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_max_NP15": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_min_NP20": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_max_NP20": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_min_NP40": [
+      "Fickian moving bed as the reference"
+    ],
+    "share_max_NP40": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PE_S1": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PE_S2": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PE_S3": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PE_S5": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PE_S10": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PR_S1": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PR_S2": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PR_S3": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PR_S5": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run1_PR_S10": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run3_PE_S1": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run3_PE_S2": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run3_PE_S3": [
+      "Fickian moving bed as the reference"
+    ],
+    "c7_tanks_run3_PE_S5": [
+      "Fickian moving bed as the reference"
+    ],
+    "c11_run1_least": [
+      "Fickian moving bed as the reference"
+    ],
+    "c11_run1_most": [
+      "Fickian moving bed as the reference"
+    ],
+    "c11_run3_NP5": [
+      "Fickian moving bed as the reference"
+    ],
+    "cost_least_NP20": [
+      "Fickian moving bed as the reference"
+    ],
+    "cost_most_NP20": [
+      "Fickian moving bed as the reference"
+    ],
+    "read_miss_runX": [
+      "Fickian moving bed as the reference"
+    ],
+    "alt_min_NP20": [
+      "finest port motion in place of the Fickian moving bed"
+    ],
+    "alt_max_NP20": [
+      "finest port motion in place of the Fickian moving bed"
+    ],
+    "ref_gap_NP5": [
+      "moving bed with twice the dispersion"
+    ],
+    "ref_gap_NP10": [
+      "moving bed with twice the dispersion"
+    ],
+    "ref_gap_NP20": [
+      "moving bed with twice the dispersion"
+    ],
+    "c10_PE_lifted": [
+      "run X: m1 at 20.1 in place of m3 or m4 at the optimum"
+    ],
+    "c10_PR_lifted": [
+      "run X: m1 at 20.1 in place of m3 or m4 at the optimum"
+    ],
+    "c10_cross": [
+      "run X: m3 and m4 moved together"
+    ],
+    "x_one_percent_PE": [
+      "inputs moved by 0.5 % in place of 1 %"
+    ],
+    "x_one_percent_PR": [
+      "inputs moved by 0.5 % in place of 1 %"
+    ],
+    "c14_least_miss": [
+      "purities made by the model itself with shift -0.06"
+    ],
+    "c14_run3_PR_low": [
+      "common shift -0.10 in place of -0.12"
+    ],
+    "c14_run3_PR_high": [
+      "common shift -0.10 in place of -0.12"
+    ],
+    "c14_run1_PE_low": [
+      "common shift -0.10 in place of -0.12"
+    ],
+    "c14_run1_PE_high": [
+      "common shift -0.10 in place of -0.12"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  },
+  "rows_nan": {
+    "c7_tanks_run3_PE_S10": [
+      "Fickian moving bed as the reference"
+    ]
+  }
+}
