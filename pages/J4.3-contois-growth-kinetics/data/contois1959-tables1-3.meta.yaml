@@ -52,8 +52,9 @@ transcription_checks:
     within the propagated half units of its four printed entries; Table 3's Se is
     a measurement and differs from eq. (2) by up to 0.55 mM.
   what_it_cannot_check: >
-    R has no companion column; a misread R is checked only by its row's position
-    in the monotone R column of each culture.
+    R has no companion column; Figs. 2, 4 and 5 plot it again. 3B row 4 is 0.37 in
+    the table and in Fig. 5c, but 0.35 in Fig. 2c and 0.36 in Fig. 4b (read by eye,
+    about 0.005). The file keeps the table's value.
 
 estimated_error: >
   Half a unit of the last printed digit (0.005) in every cell. The paper states a
