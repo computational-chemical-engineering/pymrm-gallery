@@ -21,11 +21,10 @@ reference:
   container: "Aerosol Science and Technology 27(2), 255-265"
   doi: "10.1080/02786829708965471"
   note: >
-    Read from the page images (journal page = PDF page + 253; PDF page 1 is a cover): Eqs. 10 and 11 and
+    Read from the page images (journal page = PDF page + 253; PDF page 1 is a cover): Eq. 3 (p. 256), Eqs. 10 and 11 and
     the parameters (p. 259), Fig. 1, Eqs. 12-14 and the text on the weights and the mu1 error (p. 260),
-    Fig. 3 and its caption (p. 262), Eqs. A5-A10 and Table 1 (p. 264). The closed form of N-node QMOM for
-    pure growth and the gamma reading of the Laguerre higher moments are the page's own derivations,
-    verified on the page. No PDF and no page image is stored in the repository.
+    Fig. 2 and its caption (p. 261), Fig. 3 and its caption (p. 262), Eqs. A5-A10 and Table 1 (p. 264).
+    The gamma reading of the Laguerre higher moments is McGraw's p. 259. No PDF and no page image is stored in the repository.
 
 reference_secondary:
   authors: ["Marchisio, D. L.", "Fox, R. O."]
@@ -35,7 +34,8 @@ reference_secondary:
   doi: "10.1016/j.jaerosci.2004.07.009"
   note: >
     Read from the page images (journal page = PDF page + 42): the conditioning remark (p. 45), the accuracy
-    with N (p. 49), Eqs. 18-26 and Section 4.1 (p. 51), Fig. 1 (p. 52), the three-node
+    with N (p. 49), Eqs. 18-26 and Section 4.1 (p. 51; the closed form of N-node QMOM integrates Eqs. 25
+    and 26 and is verified on the page), Fig. 1 (p. 52), the three-node
     abscissas of a uniform distribution quoted in the nucleation discussion (p. 54). Used for the DQMOM
     form and the power-law test only.
 
@@ -43,7 +43,7 @@ origin_not_consulted:
   - authors: ["Gordon, R. G."]
     year: 1968
     container: "as cited by McGraw (1997), reference list"
-    note: "Not on disk; the page uses McGraw's PD algorithm (Eqs. A1-A10) with the denominator index in Eq. A5 corrected."
+    note: "Not on disk; the origin of the PD algorithm, which the page takes as McGraw prints it (Eqs. A1-A10), with the denominator index in Eq. A5 corrected."
   - authors: ["Pruppacher, H. R.", "Klett, J. D."]
     year: 1980
     container: "as cited by McGraw (1997), reference list"
@@ -58,7 +58,7 @@ origin_not_consulted:
     note: "Not on disk; cited by Marchisio and Fox for the minimum-norm solution, not used."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 52
+runtime_seconds: 59
 datasets:
   - mcgraw-1997-table1.csv
   - mcgraw-1997-fig3.csv
@@ -82,11 +82,15 @@ adds: >
 agreement: >
   Table 1 is reproduced entry by entry from its printed moments once Eq. A5 is corrected. McGraw's maximum
   mu1 error of "two parts per thousand" within "the first 5 s" is reproduced; his "decreasing error" holds
-  until the mu1 error changes sign shortly before 20 s. The values are printed on the page and checked by CI.
+  until the mu1 error changes sign shortly before 20 s. On mu3 and mu5 his QMOM errors are more than a
+  hundred times smaller than those of the Laguerre closure from 0.05 s to 20 s if that closure reads the two
+  moments from its gamma density, as the curves of his Fig. 2 do; if it integrates them from their own moment
+  equations, the Laguerre error is the smaller one for about the first 2 s, and about ten and six times the
+  QMOM error at 20 s. The values are printed on the page and checked by CI.
 
 caveats: >
-  McGraw does not print his integrator, the start of his QMOM run or how the Laguerre higher moments were
-  obtained. The page chooses an integrator and scores alternative QMOM starts and Laguerre reconstructions
-  on digitised points of Figs. 3 and 2, respectively. For Section 4.1, Marchisio and Fox present d32 in
+  McGraw does not print his integrator or whether his QMOM run starts from rounded or exact moments, and he
+  describes the Laguerre higher moments in two ways (p. 259 and the caption of Fig. 2). The page chooses an
+  integrator and scores both QMOM starts and both Laguerre descriptions on digitised points of Figs. 3 and 2, respectively. For Section 4.1, Marchisio and Fox present d32 in
   Fig. 1 and give no numerical d32 values or QMOM-DQMOM differences in the text. Pure growth in one internal coordinate only: no aggregation, breakage or nucleation. The
   sectional comparison is with first-order upwind on this case only.

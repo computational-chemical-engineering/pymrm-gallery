@@ -8562,9 +8562,12 @@ models:
       McGraw's three-node quadrature closure for droplets growing as dr/dt = k2/r from a gamma start,
       rebuilt from the paper (Table 1 reproduced from its printed moments, the product-difference
       algorithm with its Eq. A5 corrected), with Marchisio and Fox's direct form (DQMOM) as a second
-      route. The page tests McGraw's two-parts-per-thousand claim and the comparison with the Laguerre
-      closure, shows that for pure growth the weights stay fixed and the nodes follow the characteristics,
-      and measures how the error falls with the number of nodes and how many first-order upwind cells
+      route. The page checks numerically what the papers print for pure growth, that the weights stay fixed
+      and the nodes follow the characteristics, and confirms McGraw's two parts per thousand on the mean
+      radius. On the third and fifth moments QMOM is more than a hundred times closer than the Laguerre
+      closure from 0.05 to 20 s if that closure reads them from its gamma density; if it integrates their
+      own moment equations, the Laguerre error is the smaller one for about the first 2 s and about ten and
+      six times the QMOM error at 20 s. The page also measures how the error falls with the number of nodes and how many first-order upwind cells
       match three nodes.
     section: J
     status: published
@@ -8590,9 +8593,10 @@ models:
     data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 (computed curves, not experiment) digitised for reading scores only (C10, C11, C17)"}
     note: >
       Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
-      follows from the printed six-digit moments. The integrator, the start of the QMOM run and the
-      method for the Laguerre higher moments are not printed. The page chooses an integrator and scores the
-      readings of the QMOM start and the Laguerre higher moments against Figs. 3 and 2, respectively.
+      follows from the printed six-digit moments. McGraw does not print his integrator or whether
+      his QMOM run starts from rounded or exact moments, and describes the Laguerre higher moments in two
+      ways (p. 259 and the caption of Fig. 2). The page chooses an integrator and scores both QMOM starts
+      against Fig. 3 and both Laguerre descriptions against Fig. 2, whose curves follow p. 259.
     related: [J2.1, J2.4, J2.6, J2.7]
 
   - id: J2.6

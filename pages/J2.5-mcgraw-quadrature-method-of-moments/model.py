@@ -2,8 +2,8 @@
 
 The functions rebuild, for droplets growing as dr/dt = phi(r) from the Khrgian-Mazin start
 f0(r) = a r^2 exp(-b r) (McGraw Eq. 11), the exact moments along the characteristics
-(McGraw Eqs. B1-B3), the product-difference (PD) algorithm (McGraw Eqs. A1-A10, Eq. A5 with
-P(1, n-1) in its denominator), the quadrature closure as a moment ODE (McGraw Eqs. 5-6), its
+(McGraw Eqs. B1-B3), the product-difference (PD) algorithm of Gordon (1968) as McGraw prints it
+(Eqs. A1-A10, Eq. A5 with P(1, n-1) in its denominator), the quadrature closure as a moment ODE (McGraw Eqs. 5-6), its
 closed form for pure growth, the direct form DQMOM (Marchisio and Fox 2005, Eqs. 11, 18-26),
 the Laguerre closure (McGraw Eq. 10), Marchisio and Fox's power-law test (Section 4.1) and a
 first-order upwind sectional solution built on pymrm operators.
@@ -93,7 +93,8 @@ def phi(law, r, k2):
     """Growth rate dr/dt of ``law`` at radius ``r``.
 
     ``("diff",)``: k2/r (McGraw Eq. 8). ``("lin", c0, c1[, c2])``: c0 + c1 r (+ c2 r^2).
-    ``("cube", kp)``: kp/r^2.
+    ``("cube", kp)``: kp/r^2. For another law add a branch here, and one to ``characteristic``
+    for the closed form.
     """
     if law[0] == "diff":
         return k2 / r
@@ -115,6 +116,8 @@ def characteristic(law, r0, t, k2):
     if law[0] == "lin":
         c0, c1 = law[1], law[2]
         c2 = law[3] if len(law) > 3 else 0.0
+        if c1 == 0.0 and c2 == 0.0:   # constant rate (free-molecular growth)
+            return r0 + c0 * t
         if c2 == 0.0:
             return (r0 + c0 / c1) * np.exp(c1 * t) - c0 / c1
         if c2 > 0.0:
@@ -532,7 +535,7 @@ def _table1_inputs(cfg, mom_printed, exact):
 
 
 def _score_reading(m, cfg, printed, a5=None, scale=False, p10=1.0):
-    """McGraw's PD (no mean scaling unless ``scale``) on the moments ``m``, scored against Table 1.
+    """PD as McGraw prints it (no mean scaling unless ``scale``) on the moments ``m``, scored against Table 1.
 
     Returns (hits, margins, entries); when PD gives no nodes only a_n and b_n are scored.
     """
@@ -671,6 +674,24 @@ def _start(cfg, B, which):
     return gauss_f0(cfg.N, cfg.b)
 
 
+def _compare_reading_b(cfg, E, solB, B):
+    """R4: QMOM against the Laguerre closure with mu3 and mu5 integrated from Eqs. 9 (reading B)."""
+    T = cfg.t_end
+
+    def eB(t, k):   # solB holds mu1, mu3, mu5
+        return float(solB.sol(t)[(k - 1) // 2]) / E.ex(t)[k + 1] - 1.0
+
+    for k in (3, 5):
+        B[f"cmpB_e{k}_min_ratio_t"], B[f"cmpB_e{k}_min_ratio"], _ = bounded_extreme(
+            lambda t: abs(eB(t, k)) / abs(E.e(t, k)), 0.05, T, sense="min", unique=False)
+        cr = find_roots(lambda t: abs(eB(t, k)) - abs(E.e(t, k)), 0.05, T, n_scan=400,
+                        xtol=1e-13)["roots"]
+        B[f"cmpB_e{k}_n_cross"] = len(cr)
+        B[f"cmpB_e{k}_cross_t"] = float(cr[0]) if cr else None
+        B[f"cmpB_e{k}_ratio_t20"] = abs(eB(T, k)) / abs(E.e(T, k))
+    B["lag_B_obj"] = eB
+
+
 def study_qmom(cfg, B, CV):
     """R3, R4: QMOM (exact start) against the exact moments; Laguerre closure; comparison."""
     T = cfg.t_end
@@ -756,6 +777,7 @@ def study_qmom(cfg, B, CV):
                                          sense="min")
         B[f"cmp_e{k}_min_ratio"], B[f"cmp_e{k}_min_ratio_t"] = rr, tr
         B[f"cmp_e{k}_at_end"] = at_end
+    _compare_reading_b(cfg, E, solB, B)
     B["lag_obj"], B["E_obj"] = (lag, eL), E
     if cfg.N == 3 and not cfg.lag_frozen_mu2:
         CV.update(lag_gamma_peak_r_t20=B["lag_peak_r"], lag_gamma_peak_f_t20=B["lag_peak_f"],
