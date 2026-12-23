@@ -13,6 +13,8 @@ variables the problem has no parameter left:
     (1 - s^2) dtheta/dx = (1/s) d/ds(s dtheta/ds) + (1/Pe^2) d2theta/dx2,
 
 ``theta(0, s) = 1``, ``theta(x, 1) = 0``; ``1/Pe^2 = 0`` is Graetz's equation.
+A wall film or a first-order wall reaction replaces the wall condition by
+``dtheta/ds / Bi + theta = 0``; ``1/Bi = 0`` is Graetz's wall.
 
 Contents
 --------
@@ -24,6 +26,8 @@ decay
     ``(mu_1, p_1)`` from the far-field slope and intercept of a mean of theta.
 V_profile, V_end, eigen, amplitudes
     The eigenfunction route: radial ODE, eigenvalues, cup and area amplitudes.
+film_modes
+    Eigenvalues and cup amplitudes with a film resistance ``1/Bi`` at the wall.
 series_coeffs
     The power series of ``V(mu) = 0`` in exact rational arithmetic, with the
     Graetz weight or with it dropped (Bessel).
@@ -45,7 +49,7 @@ from pymrm import (ConvFluxTVD, compute_boundary_values, construct_convflux_upwi
                    construct_div, construct_grad, interp_cntr_to_stagg_tvd, newton, vanleer)
 
 __all__ = ["GraetzTube", "decay", "V_profile", "V_end", "eigen", "amplitudes",
-           "series_coeffs", "theta_series", "invert"]
+           "film_modes", "series_coeffs", "theta_series", "invert"]
 
 
 class GraetzTube:
@@ -62,9 +66,15 @@ class GraetzTube:
     n_z, n_r : int, optional
         Number of axial and radial cells.
     nu_r : int, optional
-        Geometry of the radial divergence: 1 cylindrical (the tube), 0 a slab.
+        Geometry of the radial axis: 1 cylindrical (the tube, ``R`` its radius),
+        0 a slab (``R`` its half-width). The divergence and the weights of the
+        two cross-section means follow it.
     inv_pe2 : float, optional
         ``1/Pe^2``, the axial conduction term; 0 is Graetz's equation.
+    inv_bi : float, optional
+        ``1/Bi``, the wall resistance over the liquid's: ``k/(h R)`` for an
+        outside film, ``D/(k_w R)`` for a first-order wall reaction; 0 puts the
+        wall at ``theta = 0``.
     plug : bool, optional
         Uniform velocity instead of Poiseuille (Graetz's first model).
     z_grade, r_grade : float, optional
@@ -75,8 +85,8 @@ class GraetzTube:
         first-order upwind (one linear solve).
     """
 
-    def __init__(self, X=1.0, n_z=600, n_r=128, nu_r=1, inv_pe2=0.0, plug=False,
-                 z_grade=3.0, r_grade=2.0, limiter=vanleer):
+    def __init__(self, X=1.0, n_z=600, n_r=128, nu_r=1, inv_pe2=0.0, inv_bi=0.0,
+                 plug=False, z_grade=3.0, r_grade=2.0, limiter=vanleer):
         self.X, self.shape, self.limiter = X, (n_z, n_r), limiter
         t = np.linspace(0.0, 1.0, n_z + 1)
         self.x_f = X * t ** z_grade
@@ -97,16 +107,17 @@ class GraetzTube:
                      {"a": 1.0, "b": 0.0, "d": 0.0})
         #   axis   s = 0: dtheta/ds = 0, symmetry (n = -s; zero flux either way)
         #                                                     -> a = 1, b = 0, d = 0
-        #   wall   s = 1: theta = 0, the wall at T_0          -> a = 0, b = 1, d = 0
+        #   wall   s = 1: (1/Bi) dtheta/ds + theta = 0 (n = +s); 1/Bi = 0 is the
+        #     wall at T_0                                     -> a = 1/Bi, b = 1, d = 0
         self.bc_r = ({"a": 1.0, "b": 0.0, "d": 0.0},
-                     {"a": 0.0, "b": 1.0, "d": 0.0})
+                     {"a": inv_bi, "b": 1.0, "d": 0.0})
 
         conv, conv_bc = construct_convflux_upwind(self.shape, self.x_f, self.x_c, self.bc_z,
                                                   v=self.v, axis=0)
         grad_z, grad_z_bc = construct_grad(self.shape, self.x_f, self.x_c, self.bc_z, axis=0)
         self.div_z = construct_div(self.shape, self.x_f, nu=0, axis=0)    # nu=0: Cartesian
         grad_r, grad_r_bc = construct_grad(self.shape, self.s_f, self.s_c, self.bc_r, axis=1)
-        div_r = construct_div(self.shape, self.s_f, nu=nu_r, axis=1)     # nu=1: cylindrical
+        div_r = construct_div(self.shape, self.s_f, nu=nu_r, axis=1)     # nu=1: cylindrical, 0: slab
         # conduction (radial, and axial when 1/Pe^2 > 0): linear, constant
         self.jac_cond = -(div_r @ grad_r) - inv_pe2 * (self.div_z @ grad_z)
         self.g_cond = np.asarray((-(div_r @ grad_r_bc) - inv_pe2 * (self.div_z @ grad_z_bc))
@@ -117,7 +128,8 @@ class GraetzTube:
         self.tvd = (None if limiter is None else
                     ConvFluxTVD(self.shape, self.x_f, self.x_c, self.bc_z,
                                 tvd_limiter=limiter, axis=0))
-        area = 2.0 * self.s_c * np.diff(self.s_f)                # area weights, sum 1
+        # area weights, sum 1: 2 s ds in the tube, ds in the slab
+        area = (nu_r + 1.0) * self.s_c ** nu_r * np.diff(self.s_f)
         self.area_w = area
         self.cup_w = area * self.w / np.sum(area * self.w)       # flow weights, sum 1
 
@@ -229,9 +241,12 @@ class GraetzTube:
         return dict(theta=th, nit=nit, x=self.x_c, cup=th @ self.cup_w, area=th @ self.area_w)
 
     def nusselt(self, theta):
-        """Local Nusselt number ``-2 (dtheta/ds)|_wall / theta_cup`` along ``x``.
+        """Local Nusselt number ``-2 (dtheta/ds)|_wall / (theta_cup - theta_wall)``.
 
-        The wall gradient is the one the radial operator uses, read with
+        The length in it is ``2 R``: the diameter of the tube, the full width of
+        the slab. Multiply the slab's value by 2 for the hydraulic diameter. The
+        wall value is subtracted, so it is the liquid-side number also with
+        ``1/Bi > 0``. The wall gradient is the one the radial operator uses, read with
         ``compute_boundary_values`` (pitfalls P8).
 
         Parameters
@@ -244,9 +259,9 @@ class GraetzTube:
         tuple of numpy.ndarray
             ``(x, Nu)`` at the axial cell centres.
         """
-        _, grad_wall = compute_boundary_values(theta, self.s_f, self.s_c, self.bc_r[1],
+        wall, grad_wall = compute_boundary_values(theta, self.s_f, self.s_c, self.bc_r[1],
                                                axis=1, bound_id=1)
-        return self.x_c, -2.0 * np.ravel(grad_wall) / (theta @ self.cup_w)
+        return self.x_c, -2.0 * np.ravel(grad_wall) / (theta @ self.cup_w - np.ravel(wall))
 
 
 def decay(x, mean, xmin=0.35, xmax=None):
@@ -380,6 +395,68 @@ def amplitudes(mus, n=40001):
         p_area.append(2 * (N / D) * M)       # 2 = 1 / int s ds
         ident.append(abs(N / (-dV[-1] / mu ** 2) - 1))
     return np.array(p_cup), np.array(p_area), np.array(ident)
+
+
+def film_modes(mus0, inv_bis, tol=1e-11, maxit=20):
+    """Eigenvalues and cup amplitudes with a wall resistance ``1/Bi``.
+
+    The wall condition is ``V(1) + V'(1)/Bi = 0``. Its roots are followed by
+    Newton from the roots ``mus0`` at ``1/Bi = 0`` through ``inv_bis``. The
+    derivative ``U = dV/dmu`` is integrated with ``V``, and it also gives the
+    norm of an eigenfunction,
+    ``int (1 - s^2) V^2 s ds = (V'(1) U(1) - V(1) U'(1)) / (2 mu)``, so no
+    quadrature is needed.
+
+    Parameters
+    ----------
+    mus0 : array_like
+        Eigenvalues at ``1/Bi = 0``, from :func:`eigen`.
+    inv_bis : array_like
+        Increasing values of ``1/Bi``, in steps small enough for Newton.
+    tol : float, optional
+        Newton step tolerance in ``mu``.
+    maxit : int, optional
+        Newton iteration limit per value of ``1/Bi``.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        ``(mus, ps)``, each of shape ``(len(inv_bis), len(mus0))``.
+
+    Raises
+    ------
+    RuntimeError
+        When Newton does not converge at a value of ``1/Bi``.
+    """
+    mu = np.array(mus0, dtype=float)
+    n, s0 = mu.size, 1e-10
+
+    def wall(mu):
+        """``V, V', U, U'`` at ``s = 1`` for every ``mu`` at once."""
+        def rhs(s, y):
+            V, dV, U, dU = y.reshape(4, n)
+            w = 1.0 - s * s
+            return np.concatenate([dV, -dV / s - mu ** 2 * w * V,
+                                   dU, -dU / s - mu ** 2 * w * U - 2.0 * mu * w * V])
+        y0 = np.concatenate([1 - (mu * s0) ** 2 / 4, -mu ** 2 * s0 / 2,
+                             -mu * s0 ** 2 / 2, -mu * s0])
+        return solve_ivp(rhs, [s0, 1.0], y0, method="DOP853", rtol=1e-11,
+                         atol=1e-13).y[:, -1].reshape(4, n)
+
+    mus, ps = [], []
+    for e in inv_bis:
+        for _ in range(maxit):
+            V, dV, U, dU = wall(mu)
+            step = (V + e * dV) / (U + e * dU)
+            mu = mu - step
+            if np.max(np.abs(step)) < tol:
+                break
+        else:
+            raise RuntimeError(f"film_modes: no convergence at 1/Bi = {e:g}")
+        norm = (dV * U - V * dU) / (2.0 * mu)
+        mus.append(mu)
+        ps.append(4.0 * (dV / mu ** 2) ** 2 / norm)
+    return np.array(mus), np.array(ps)
 
 
 def series_coeffs(N=60, weight_term=True):

@@ -2739,31 +2739,27 @@ models:
     slug: graetz-nusselt
     title: "Graetz–Nusselt problem"
     description: >
-      The developing thermal boundary layer in a tube, and the two constants
-      Graetz could not compute. He solved the eigenvalue problem in 1882 and then
-      wrote that expressing the amplitudes in closed form "requires an exhaustive
-      investigation of the function V(r,beta,R), which is probably not simple",
-      so he fitted p_1, p_2 and k/c to three runs of copper sulfate at three
-      pressure heads instead. This page computes them (p_1 = 0.819050,
-      p_2 = 0.097527) by an eigenfunction projection, confirms p_1 and the
-      summed series independently with a 2-D finite-volume solve, and supplies the two limits his
-      series cannot: the Levêque entrance law and Nu_inf = mu_1^2/2 = 3.65679,
-      the 3.657 every heat-transfer text prints.
-      What that establishes is not what the framing suggests. His calibration has
-      three constants and three observations, so its exact fit is guaranteed and
-      is not evidence; with the computed amplitudes and nothing fitted, those same
-      three runs spread by 15.6 % in k/c, monotonically with flow rate, against
-      0.77 % propagated from the 1/10-degree thermometers he describes: twenty
-      sigma on his stated thermometry, eight on the widest budget the paper
-      supports. Removing the fit moves every conductivity down by 16.6–24.5 % and
-      destroys the agreement he had with Lorberg's recomputation of Weber. The
-      empirical calibration was absorbing a real systematic effect his own method
-      could not see, and the page says so rather than claiming an improvement.
-      Along the way: two of his six series coefficients are arithmetically wrong,
-      his second eigenvalue 6.50 is 2.7 % low and his 10-term series cannot place
-      it at all, and the exponent printed in his working formula for k is 2.4013
-      where it should be 2.7043, settled by his own 51 observations, 0.71 %
-      against 26.3 %.
+      In 1882 Graetz measured the thermal conductivity of liquids from the cooling of
+      a laminar stream in a tube, and fitted two constants of his temperature series
+      (and k/c) to three of his own runs because he had not calculated them. This page
+      calculates them (p_1 = 0.819050, p_2 = 0.097527), for a developed laminar
+      profile, constant properties and a wall at bath temperature, by an eigenfunction
+      projection; a 2-D finite-volume solve confirms p_1 and the summed series. The
+      constants are the classical Graetz-Nusselt ones; new is putting them back into
+      his own data. With nothing left to fit, the three runs spread by 15.6 % in k/c,
+      highest at the lowest flow, against 0.77 % from the reading error of his
+      thermometers (20 to 6.5 sigma in reading error, depending on the budget), and
+      every conductivity falls by 16.6 to 24.5 %. The runs that were not fitted show the
+      same excess at the lowest head, which has four runs, three of them never fitted.
+      So the apparatus did not behave as the model says, and the fitted constants hid
+      it. A warm water layer on the outside of the tube, which Graetz saw, would bring
+      the water runs from 17.0 to 2.8 % but leaves alcohol at 15 %: a candidate, not a
+      diagnosis. The page also adds the Levêque entrance law, which his series cannot
+      give, and Nu_inf = mu_1^2/2 = 3.65679, which follows from his first root.
+      Two of his five series coefficients are slightly wrong (0.58 % and 2.4 %), his
+      second eigenvalue 6.50 is 2.7 % low, and the exponent printed in his working
+      formula for k is 2.4013 where it should be 2.7043, settled by his own 51
+      observations, 0.71 % against 26.3 %.
     section: A
     status: published
     tier: T0

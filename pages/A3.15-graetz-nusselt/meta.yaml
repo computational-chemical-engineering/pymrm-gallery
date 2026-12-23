@@ -22,14 +22,14 @@ datasets:
 
 validation:
   # PRIMARY: against what the paper prints
-  - "the power series Graetz prints for V(mu) = 0, reproduced with exact rational arithmetic. Three of his five non-trivial coefficients are right to every digit printed; mu^8 is 0.58 % out and mu^10 is a factor of 2.65 out"
-  - "his eigenvalues: mu_1 = 2.7043 recovered to 2.4e-5, the four J_0 zeros of his plug-flow case to 4.3e-5. His mu_2 = 6.50 is 2.7 % below the true 6.679031, and neither his own truncated polynomial nor the corrected one has a root there: the 10-term series can place mu_1 and cannot place mu_2"
+  - "the power series Graetz prints for V(mu) = 0, reproduced with exact rational arithmetic. Three of his five non-trivial coefficients are right to every digit printed; mu^8 is 0.58 % out and mu^10 is 2.4 % out. One digit of the mu^10 coefficient is damaged on the scan and is read as a 9: only then does his polynomial have the first root he prints"
+  - "his eigenvalues: mu_1 = 2.7043 recovered to 2.4e-5, the four J_0 zeros of his plug-flow case to 4.3e-5. His mu_2 = 6.50 is 2.7 % below the true 6.679031, and neither his own truncated polynomial nor the corrected one has a second root at all: his series, cut off at mu^10, can place mu_1 and cannot place mu_2"
   - "his calibration re-solved from the three starred copper-sulfate rows: log p_1 recovered to 2.3e-5, p_2 to 0.8 %. This checks the transcription and his arithmetic and NOTHING ELSE: three constants fitted to three observations"
   - "the exponent printed in his working formula for k is 2.4013 where p. 87 derives 2.7043. Inverting the formula for all 51 runs settles it: 0.71 % mean deviation from his own k/c column with 2.7043, 26.3 % with 2.4013"
   - "his claim that dropping axial conduction affects beta_1 'erst in der sechsten Stelle': tested at the WORST of his water runs, the slowest, where the effect is largest: 5.9e-6, the 6th significant figure, exactly what he claims"
-  # PRIMARY: limits the series does not give
+  # PRIMARY: limits he did not write down
   - "the Leveque entrance limit, with its constant 2/(Gamma(4/3) 9^(1/3)) = 1.076732 derived rather than quoted, recovered to 2.9e-4 at 400 x 160 cells on its own four-rung ladder (observed orders about 2.0 from successive differences); the Richardson limits of the last two pairs lie 3e-5 to 4e-5 from the constant, a remainder not converged on the ladder and not attributed"
-  - "the asymptotic Nusselt number 3.65679 = mu_1^2/2, the textbook 3.657 for a tube at constant wall temperature"
+  - "the asymptotic Nusselt number 3.65679 = mu_1^2/2, the textbook 3.657 for a tube at constant wall temperature; his own printed first root gives 3.6566"
   # REFINEMENT: both axes, separately, plus the inlet region separately
   - "the 2-D solve (van Leer by Newton with the exact ConvFluxTVD Jacobian) against the eigenfunction route (no shared code), refined on each axis independently: observed order 1.94 in n_z and 2.00 in n_r for mu_1 from successive differences, which cancel the other axis's fixed error. mu_1 reads 5.5e-6 and p_1 4.2e-4 at n_z = 600, n_r = 128, but the 5.5e-6 is a cancellation: the axial error there is +5.9e-5 and the radial -5.3e-5, each measured on its own ladder without the published grid, and their sum reproduces the error of two grids outside the ladders to below 2e-6"
   - "van Leer deferred correction on one LU of the upwind operator reaches the Newton field to below 1e-10, but only under-relaxed: at omega = 1 it settles into a period-two cycle (a change of 1.5e-4 per sweep after 120 sweeps, returned to within 1e-3 of that over two sweeps)"
@@ -39,11 +39,15 @@ validation:
   - "N_i = -V'(1)/mu_i^2 holds below 1e-6: it follows from the ODE, so it checks the quadrature and not the physics"
   - "the k/c spread across his three pressure heads using his fitted constants is zero BY CONSTRUCTION and is reported as the structural row it is, not as agreement"
   # OUT OF SAMPLE: the test Graetz proposes for himself on p. 89
-  - "the 15.6 % spread is derived on his three starred rows, which are also the three rows he fitted. It is then re-run OUT OF SAMPLE on every liquid he measured at more than one pressure head; 48 of the 51 runs were never fitted to anything. With his fitted constants his own consistency test passes, as he says it does (water 3.6 %, cuso4 4.8 %, alcohol 7.2 %); with the computed constants it fails on all three liquids that span three heads (water 17.0 %, cuso4 20.9 %, alcohol 17.8 %), and in all five multi-head liquids the lowest head gives the highest k/c"
+  - "the 15.6 % spread is derived on his three starred rows, which are also the three rows he fitted. The test is then run on every liquid he measured at more than one pressure head. With his fitted constants it passes, as he says it does (water 3.6 %, cuso4 4.8 %, alcohol 7.2 %); with the computed constants it fails on all three liquids that span three heads (water 17.0 %, cuso4 20.9 %, alcohol 17.8 %). That rests on the lowest head, with four runs, three of them never fitted; between the upper and middle heads alone the difference is 1 to 7 % and for alcohol it has the opposite sign"
+  # A CANDIDATE CAUSE
+  - "one outside film resistance for the whole apparatus, fitted to the three starred rows, brings them to 2.3 % and the water runs, not used in the fit, from 17.0 to 2.8 %; cuso4 goes to 8.6 %, alcohol stays at 14.9 %, nacl worsens to 4.0 %, and k of water ends 15 % above his value"
+  # THE REUSES
+  - "a wall resistance (1/Bi = 0.1) and a slab (nu_r = 0): the far-field Nusselt number of the 2-D solve against a closed form and against a balance over the cross-section, both to below 2e-3 on 300 x 64 cells"
   - "the spread does not come from truncating at 10 modes (20 modes give the same three k/c to below 1e-12) and it does not come from the eigenfunction route at all: inverting the same three rows through the 2-D solve's own theta_cup(x), with no eigenfunction anywhere, gives the same 15.6 %"
   # DEFECT INJECTION
   - "every claim is registered with its check and failed by at least one injected defect, re-run through the same functions: nu_r = 0, plug flow, first-order upwind and n_r = 8 in the 2-D solve; upwind and a wall-coarsened radial grid in the order ladders; plug flow, a uniform radial mesh and upwind for the Leveque constant; the Bessel weight for the series; a wrong mu_2 for the calibration refit; a coarser thermometer scale for the uncertainty; his fitted constants for the out-of-sample spreads. The nu_r row in the Leveque table does NOT move and the page says why: at x = 1e-8 the wall is locally flat"
-  - "WHAT THE THERMOMETRY ROWS CANNOT DO, stated on the page: they only make an ASSUMED error source coarser, so no row of that shape can reveal an OMITTED source. The narrow budget carries E1 and E2 only and gives 0.77 %, 20.4 sigma; adding E3 gives 17.9 sigma, a 1 % weighing/timing error 9.4 sigma, and dropping the sqrt(5) averaging 8.0 sigma. The honest headline is that RANGE"
+  - "WHAT THE THERMOMETRY ROWS CANNOT DO, stated on the page: they only make an ASSUMED error source coarser, so no row of that shape can reveal an OMITTED source. The narrow budget carries E1 and E2 only and gives 0.77 %, 20.4 sigma; adding E3 gives 17.9 sigma, a 1 % weighing/timing error 9.4 sigma, dropping the sqrt(5) averaging instead 8.0 sigma, and all of them together 6.5 sigma. All of it is reading error; repeat runs at one head scatter by up to 5.7 %"
 
 adds: >
   Graetz wrote that expressing the amplitudes p_i in closed form "requires an
@@ -54,40 +58,39 @@ adds: >
   whole set to ten modes. p_1 (cup and area) is confirmed independently by the
   far-field decay of a 2-D finite-volume solve that never forms an
   eigenfunction, and the summed series by inverting the calibration runs through
-  that solve's own cup-mean curve (the same 15.6 % spread). It also supplies the
-  two limits his series cannot: the Leveque entrance law at one end and
-  Nu = mu_1^2/2 = 3.65679 at the other.
-  The result of substituting them is not the expected one. His calibration has
-  three constants and three observations, so its exact fit is guaranteed and
-  proves nothing; with the computed amplitudes and no fit at all, those same three
-  runs no longer agree on a single k/c: they spread by 15.6 %, monotonically with
-  flow rate, against 0.77 % propagated from the half-division reading error of
-  the 1/10-degree thermometers he describes. That is 20 sigma on his stated
-  thermometry and 8 sigma on the widest budget the paper supports; the page
-  reports the range and names what the narrow budget excludes. Stronger than
-  either, the same failure reproduces OUT OF SAMPLE: his own p. 89 consistency
-  test, run on 48 runs that were never fitted, passes with his constants and
-  fails with the computed ones on every liquid measured at three heads. His
-  fitted p_2 is
-  7.8x smaller than the computed one. Removing the fit moves every conductivity down
-  by 16.6 to 24.5 %, destroying the agreement he had with Lorberg's recomputation of
-  Weber (the constants file rows k_water_graetz_30C and
-  k_water_lorberg_carried_30C). So the empirical calibration was
-  absorbing a real systematic effect in the apparatus that his own method could
-  not see, and the honest verdict runs against the framing: computing the
-  constants makes his numbers worse, and what it establishes is that the
-  apparatus does not obey the model.
+  that solve's own cup-mean curve (the same 15.6 % spread). The constants are not
+  new: the problem carries Nusselt's name too, and textbooks tabulate its
+  eigenvalues (Bird, Stewart and Lightfoot 2002, p. 382 and Table 12D.2). New here
+  is putting them back into Graetz's own data. The page also adds the Leveque
+  entrance law, which his series cannot give, and Nu = mu_1^2/2 = 3.65679, which
+  follows from his first root.
+  His calibration has three constants and three observations, so its exact fit is
+  guaranteed and proves nothing. With the computed amplitudes and no fit at all,
+  those same three runs no longer agree on a single k/c: they spread by 15.6 %,
+  highest at the lowest flow, against 0.77 % propagated from the half-division
+  reading error of the 1/10-degree thermometers he describes. That is 20 sigma in
+  reading error on his stated thermometry and 6.5 sigma on the widest budget the page
+  builds; repeat runs at one head scatter by up to 5.7 %. Runs that were never
+  fitted show the same excess at the lowest head: his own p. 89 consistency test
+  passes with his constants and fails with the computed ones on every liquid
+  measured at three heads. That rests on four runs, three of them never fitted. His
+  fitted p_2 is 7.8x smaller than the computed one. Removing the fit moves every
+  conductivity down by 16.6 to 24.5 %, destroying the agreement he had with
+  Lorberg's recomputation of Weber (the constants file rows k_water_graetz_30C and
+  k_water_lorberg_carried_30C). So the empirical calibration absorbed a systematic
+  effect in the apparatus that his own method could not see, and computing the
+  constants makes his numbers worse.
   Separately, the page settles a printed defect his own data decide (2.4013 for
-  2.7043 in the working formula), finds two wrong coefficients in his series, and
+  2.7043 in the working formula), finds two slightly wrong coefficients in his series, and
   shows his stated preference for the highest pressure head is a trade-off he
-  does not state: the inversion amplifies a temperature error 3.1x more there
-  than at the lowest head.
+  does not state: the same thermometer error costs 2.1 times more in k/c there than
+  at the lowest head, by his own fitted formula as well.
 
 agreement: >
   Against what the paper prints: three of five non-trivial series coefficients exact to every
   digit, mu_1 to 2.4e-5, the four plug-flow Bessel zeros to 4.3e-5, log p_1 from
   his own calibration to 2.3e-5, and his working formula reproduces his k/c column
-  to 0.71 % over all 51 runs. Against limits he did not have: the Leveque constant
+  to 0.71 % over all 51 runs. Against limits he did not write down: the Leveque constant
   to 2.9e-4 and Nu_inf = 3.65679. The 2-D solve agrees with the eigenfunction
   route at observed order 1.94 (axial) and 2.00 (radial), from successive
   differences. It reads 5.5e-6 in mu_1 and 4.2e-4 in p_1 at the published grid,
@@ -103,24 +106,29 @@ caveats: >
   against his own two fitted constants. The page inverts the four raw
   temperature-and-mass columns instead and says so.
   The central result is a DISAGREEMENT, and the page does not diagnose it. The
-  15.6 % spread is monotone in flow rate, reproduces out of sample on 48 runs
-  that were never fitted, and sits at 20 sigma on his stated thermometry, or at
-  8 sigma on the widest error budget that can be built from the paper, which is
-  the range the page reports rather than the single number. So it is a real
-  systematic effect, but WHICH effect is not established here. Three candidates
-  are noted and none is demonstrated:
-  (1) a velocity profile that is not fully developed. His printed heads and
-  measured flows put the volumetric rate all but exactly proportional to head, so
-  the flow is laminar and Poiseuille is the right family; whether it is DEVELOPED
-  over the tube turns on the entrance length, which needs a viscosity the paper
-  never prints, so this page can neither establish nor exclude it. Note also that
-  the other extreme, plug flow, moves the inferred k/c further DOWN, so a flatter
-  profile does not on its own close the gap.
-  (2) heat exchanged outside the cooled length, in the corks or the glass tubes
+  15.6 % spread of the three starred runs is 20 sigma in reading error on his stated
+  thermometry, or 6.5 sigma on the widest error budget the page builds. The runs that
+  were not fitted show the same excess, but only at the lowest head, which has four
+  runs; between the upper and middle heads alone the difference is 1 to 7 % and for
+  alcohol it is reversed. WHICH effect it is stays open. Four candidates are noted:
+  (1) a warm water layer on the outside of the tube, which Graetz saw and swept
+  with a brush (p. 82). One film resistance for the apparatus, fitted to the three
+  starred rows, brings the water runs from 17.0 to 2.8 %, but leaves alcohol at
+  15 % and puts k of water 15 % above his value: a candidate, not a diagnosis.
+  (2) a velocity profile that is not fully developed. The flow is laminar (the
+  rate is roughly proportional to head, exponents 0.83 to 1.15). With 0.8 mPa s for
+  water, a value that is not in the paper, the entrance length is 4.6 cm of the
+  9.8 cm tube at the upper head and 1.1 cm at the lower, so the profile is
+  developing in part of the tube. That does not explain the spread: a flatter
+  profile raises the inferred k/c most at the upper head, and correcting for it
+  would widen the spread (plug flow gives 49.8 %).
+  (3) heat exchanged outside the cooled length, in the corks or the glass tubes
   carrying the thermometers. Any flow-independent loss weighs more at low flow,
-  which is the right direction, but the paper gives no dimensions for it.
-  (3) the area-versus-cup mean, below, which goes the wrong way.
-  Testing (1) needs a momentum solve and an external viscosity; (2) needs
+  which is the right direction, but the paper gives no dimensions for it, and
+  removing it would lower the inferred k/c further, which is already 22 % below his
+  references for water.
+  (4) the area-versus-cup mean, below, which goes the wrong way.
+  The film test uses constant properties and a developed profile; testing (3) needs
   apparatus detail the paper does not give.
   Graetz's own page-88 mean is the AREA mean, while a collected sample gives the
   cup mean. Using the area amplitudes makes the spread 119 %, so the distinction
