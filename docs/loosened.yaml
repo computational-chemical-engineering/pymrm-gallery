@@ -1907,3 +1907,7 @@
   metric: r4_c23rule_fail_total
   date: 2026-12-23
   reason: "renamed r4_loose_fail_total: the count (2 % and 10 % on the bed volume) was called page C2.3's rule, which is set on the effectiveness factor at a point and also fails Eq 39 above 1; the number is unchanged"
+- page: J4.1
+  metric: blackman_Nstar_shortfall
+  date: 2026-12-23
+  reason: "claim and its break entry removed: it supported the statement that one run is within 30 % of enough for Blackman, which rested on reading N* as a half-power point. The computed powers (power_at_Nstar, power_one_run_*, Nhalf_*) replace it; Nstar_blackman stays, with the same break row."
