@@ -6941,15 +6941,14 @@ models:
     slug: trickle-bed-partial-wetting
     title: "Trickle-bed reactor with partial catalyst wetting"
     description: >
-      In a trickle bed part of every pellet is dry, and a volatile reactant reaches
-      the dry part straight from the gas - so partial wetting is a shortcut, not a
-      penalty, and the gain grows with the Thiele modulus. This page reproduces
-      Herskowitz & Smith's Figure 6 from their own Table 1 and Eqs. 19-21, and
-      reports two printed defects found in doing so: a cross-reference to the wrong
-      table, and a legend whose rows are offset by one against the curves they
-      label. As printed the chain is right for one curve out of four; with the
-      offset corrected it closes all four with nothing fitted. One residual, a
-      log-log slope 1.077 against a measured 1.111, is reported as unexplained.
+      A partly dry catalyst pellet can work better than a fully wetted one, when the gas
+      brings the reactant to the dry part more easily than the liquid brings it to the
+      wetted part. Herskowitz & Smith's Figure 6 calculates the gain; this page
+      reproduces it from their Table 1 and Eqs. 19-21. From the second row down, the
+      legend and the drawn curves disagree by one row: as printed the equations are right
+      for one curve out of four; moved by one row they meet three curves at printed L_m
+      values with nothing fitted, and the fourth at an L_m of about 10 that is read back
+      from the curve itself.
     section: G
     status: published
     page: pages/G1.8-trickle-bed-partial-wetting/
