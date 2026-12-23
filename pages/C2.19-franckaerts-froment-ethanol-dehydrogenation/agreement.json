@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -582,6 +582,11 @@
       "value": 1.108573030809848,
       "rtol": 0.001
     },
+    "diss_66": {
+      "kind": "value",
+      "value": 1.971542218521921,
+      "rtol": 0.001
+    },
     "diss_66_Kfree": {
       "kind": "value",
       "value": 1.2636635960995377,
@@ -1123,6 +1128,10 @@
       "refits without the reverse reaction"
     ],
     "set_29": [
+      "refits without the reverse reaction"
+    ],
+    "diss_66": [
+      "initial rates at 10 atm 20 % higher",
       "refits without the reverse reaction"
     ],
     "diss_66_Kfree": [

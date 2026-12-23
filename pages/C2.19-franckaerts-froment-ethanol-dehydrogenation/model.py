@@ -898,7 +898,7 @@ def _claims_rivals(R, cfg):
 def _claims_sets(R, cfg):
     t, diss = R["rival_table"], "two sites, H2 dissociated"
     return {"set_fig4": t["66 conversions + Fig. 4 rates"]["three sites"][0], "set_conv": t["66 conversions alone"]["three sites"][0],
-            "set_29": R["one_T"]["three sites"], "diss_66_Kfree": t["the same, K(T) refitted"][diss][0],
+            "set_29": R["one_T"]["three sites"], "diss_66": next(iter(t.values()))[diss][0], "diss_66_Kfree": t["the same, K(T) refitted"][diss][0],
             "diss_43_Kfree": t["the same, K(T) refitted "][diss][0]}
 
 

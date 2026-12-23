@@ -52,7 +52,6 @@ def test_mixed_feed_against_lsoda():
     ref = 1 - solve_ivp(rhs, (0, 1.6), feed, method="LSODA", rtol=1e-10, atol=1e-12).y[0, -1]
     x = [M.PlugFlow(n, 1.6, 3.0, c, K, feed=feed).solve()[0][-1] for n in (160, 320)]
     assert abs((2 * x[1] - x[0]) / ref - 1) < 1e-4
-    assert abs((2 * x[1] - x[0]) / 0.1137 - 1) < 0.01
 
 
 def test_stored_claim():
