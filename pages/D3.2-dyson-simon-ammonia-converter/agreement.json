@@ -372,6 +372,12 @@
       "kind": "exact",
       "value": 0
     },
+    "r4_xi39_above1_beds": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.04844320930982782,
+      "min_margin": 1e-09
+    },
     "r4_I39_below_fine": {
       "kind": "exact",
       "value": 2,
@@ -938,6 +944,9 @@
     ],
     "r4_below_Tstar_agree": [
       "0"
+    ],
+    "r4_xi39_above1_beds": [
+      "2"
     ]
   },
   "breaks": {
@@ -1161,6 +1170,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "AGREE threshold 0.03 instead of 0.01",
       "band of the single printed reading A2b/A3a"
     ],
@@ -1169,6 +1179,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "AGREE threshold 0.03 instead of 0.01",
       "FAIL threshold 0.10 instead of 0.05",
       "band of the single printed reading A2b/A3a"
@@ -1178,19 +1189,22 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "FAIL threshold 0.10 instead of 0.05"
     ],
     "r4p_within4_total": [
       "pellet rate times (1 - eps) instead of divided by it",
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
-      "Eq 39 constant b0 lowered by 0.04"
+      "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06"
     ],
     "r4p_dist_I150_b3": [
       "pellet rate times (1 - eps) instead of divided by it",
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the single printed reading A2b/A3a"
     ],
     "r4p_dist_I150_b4": [
@@ -1198,6 +1212,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the single printed reading A2b/A3a"
     ],
     "r4p_dist_I225_b3": [
@@ -1205,6 +1220,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "pellet on 10 and 20 cells",
       "band of the single printed reading A2b/A3a"
     ],
@@ -1213,6 +1229,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the single printed reading A2b/A3a"
     ],
     "r4p_under_I150_b4": [
@@ -1220,6 +1237,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the single printed reading A2b/A3a"
     ],
     "r4p_under_I225_b4": [
@@ -1227,6 +1245,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the single printed reading A2b/A3a"
     ],
     "r4_agree_total": [
@@ -1234,12 +1253,14 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "AGREE threshold 0.03 instead of 0.01",
       "band of the highest reading only"
     ],
     "r4_marginal_total": [
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "AGREE threshold 0.03 instead of 0.01",
       "FAIL threshold 0.10 instead of 0.05",
       "band of the highest reading only"
@@ -1248,6 +1269,7 @@
       "pellet rate times (1 - eps) instead of divided by it",
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 raised by 0.06",
       "FAIL threshold 0.10 instead of 0.05",
       "band of the highest reading only"
     ],
@@ -1256,6 +1278,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the highest reading only"
     ],
     "r4_agree_intercooled": [
@@ -1263,6 +1286,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "AGREE threshold 0.03 instead of 0.01",
       "band of the highest reading only"
     ],
@@ -1270,6 +1294,7 @@
       "pellet rate times (1 - eps) instead of divided by it",
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 raised by 0.06",
       "FAIL threshold 0.10 instead of 0.05",
       "band of the highest reading only"
     ],
@@ -1278,6 +1303,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the highest reading only",
       "pellet on 10 and 20 cells"
     ],
@@ -1286,6 +1312,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the highest reading only"
     ],
     "r4_dist_I150_b4": [
@@ -1293,6 +1320,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the highest reading only"
     ],
     "r4_dist_I225_b3": [
@@ -1300,6 +1328,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the highest reading only",
       "pellet on 10 and 20 cells"
     ],
@@ -1308,23 +1337,31 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "band of the highest reading only"
     ],
     "r4_xi39_min_I150_b4": [
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
-      "Eq 39 constant b0 lowered by 0.04"
+      "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06"
     ],
     "r4_xi39_min_I225_b4": [
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
-      "Eq 39 constant b0 lowered by 0.04"
+      "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06"
     ],
     "r4_xi39_roots_in_last_beds": [
       "Eq 39 constant b0 lowered by 0.04"
     ],
+    "r4_xi39_above1_beds": [
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 raised by 0.06"
+    ],
     "r4_I39_below_fine": [
-      "Eq 39 constant b0 lowered by 0.1"
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 raised by 0.06"
     ],
     "r4_below_Tstar_beds": [
       "T* read 10 K high"
@@ -1345,6 +1382,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "T* of the neighbouring pressure",
       "T* read 10 K high",
       "band of the highest reading only"
@@ -1354,6 +1392,7 @@
       "Table I row of the neighbouring pressure",
       "Eq 39 constant b0 lowered by 0.1",
       "Eq 39 constant b0 lowered by 0.04",
+      "Eq 39 constant b0 raised by 0.06",
       "T* of the neighbouring pressure",
       "band of the highest reading only",
       "pellet on 10 and 20 cells"
@@ -1512,7 +1551,7 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 38,
+    "recorded": 38
   }
 }

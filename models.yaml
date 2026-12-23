@@ -5534,8 +5534,8 @@ models:
     description: >
       Dyson and Simon print a rate law, a pellet model and a polynomial effectiveness factor (Eq 39) for
       ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no bed volumes, feed rate, heat of reaction or heat capacity. Two chosen four-bed
-      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 sizes the beds
-      within the paper's own pellet model (Eq 37 as printed), solved with pymrm at every quadrature node of every bed.
+      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 gives the same bed volumes as
+      the paper's own pellet model (Eq 37 as printed), solved with pymrm at every quadrature node of every bed.
     section: D
     status: published
     page: pages/D3.2-dyson-simon-ammonia-converter/

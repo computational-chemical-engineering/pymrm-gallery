@@ -10,7 +10,7 @@ fugacity coefficients, ``Ka`` and the effectiveness factor are passed in as call
 dictionary ``const`` (C2.3's ``CONSTANTS``; every function takes it so that a break row is one call; the optional keys ``ln10``, ``lr_sign`` and ``dlngamma_h2_term`` exist only so
 that a break row can move D3 and D4). The generic
 part (``adiabatic_line``, ``bed_exit``, ``bed_nodes``, ``bed_integral``, ``quench_step``, ``intercool_step``,
-``flow_fractions``) knows nothing of ammonia and can be reused by another converter page; ``converter`` is for
+``flow_fractions``) knows nothing of ammonia, except for the default ``factor=2.0`` of ``bed_integral`` (Eq 15, two NH3 per N2; pass your own), and can be reused by another converter page; ``converter`` is for
 ammonia only, because it takes the temperature rise from ``adiabatic_rise``, the ammonia heat of Eqs 2 and 6 to 8
 (for another reaction, compute your own ``dtad`` and loop over the beds with the generic functions). The
 ammonia-specific part (``dlnka_dT``, ``dh0_half_cal``, ``dlngamma_dT``, ``dh_real_full_cal``, ``adiabatic_rise``,
@@ -27,7 +27,7 @@ from pymrm.checks import find_roots
 __all__ = ["DESIGN", "R_CAL", "eta_from_x3", "dlnka_dT", "dh0_half_cal", "dlngamma_dT", "dh_real_full_cal",
            "adiabatic_rise", "adiabatic_line", "bed_exit", "bed_nodes", "bed_integral", "quench_step",
            "intercool_step", "converter", "flow_fractions", "max_rate_ratio", "max_rate_temperature", "locus_nose", "locus_target",
-           "table_row", "band_distance", "xi39_along_line", "xi39_line_min", "xi39_line_roots"]
+           "table_row", "band_distance", "xi39_along_line", "xi39_line_min", "xi39_line_max", "xi39_line_roots"]
 
 R_CAL = 1.987                                   # cal/(mol K): the R of Eq 18 (const["eq18_R"] is used where a const is given)
 
@@ -330,3 +330,10 @@ def xi39_line_min(eta_in, eta_out, T_in, dtad, b):
     out = find_roots(lambda e: float(_dxi39_deta(e, eta_in, T_in, dtad, b)), eta_in, eta_out, n_scan=200, xtol=1e-14)
     cand = [eta_in, eta_out] + list(out["roots"])
     return float(np.min(xi39_along_line(np.array(cand), eta_in, T_in, dtad, b)))
+
+
+def xi39_line_max(eta_in, eta_out, T_in, dtad, b):
+    """Largest ``xi39`` over the bed: the bed ends and the roots of the analytic derivative (``find_roots``)."""
+    out = find_roots(lambda e: float(_dxi39_deta(e, eta_in, T_in, dtad, b)), eta_in, eta_out, n_scan=200, xtol=1e-14)
+    cand = [eta_in, eta_out] + list(out["roots"])
+    return float(np.max(xi39_along_line(np.array(cand), eta_in, T_in, dtad, b)))

@@ -27,7 +27,7 @@
 # **Catalog ID:** `D3.2` · **Structures:** `S2` (adiabatic plug-flow bed), `S8` (a pellet solve nested in every quadrature node of every bed) · **Tier:** T0
 #
 # **For the two ammonia converters designed on this page, with the heat capacity and bed inlet temperature chosen here, the shortcut that Dyson and Simon (1968) print, the rate times a polynomial for the effectiveness factor (Eqs 40 and 39), gives the bed volume within 4% of their own pellet model for 19 of 21 beds; the last intercooled bed at 150 and 225 atm comes out 9% and 13% too small.**
-# Those two beds end close to equilibrium, where the polynomial is above 1 over the whole bed: there, solve the pellet. The pellet model is Eq 37 as printed, with the compressibility that the paper leaves without a value taken in two ways.
+# In those two beds, and in none of the others, the polynomial is above 1. So evaluate it along your bed first, and where it comes near or above 1, solve the pellet. The pellet model is Eq 37 as printed, with the compressibility that the paper leaves without a value taken in two ways.
 # The converters are designs of this page, and nothing is compared with plant data.
 
 # %%
@@ -134,8 +134,8 @@ def say(text, **v):
 # - Figure 4 (p. 608): calculated minus measured exit ammonia for Nielsen's experimental converter, again without the run conditions (the integration is
 #   named on p. 607: the Kutta-Merson algorithm).
 #
-# **What it does not print:** bed volumes, a feed rate, the heat of reaction, a heat capacity, or the conditions of the trajectory in Figure 2 (its four beds can only be read from the drawing).
-# The Figure 2 trajectory is shown for orientation only. The paper says that the inlet mixture of both figures is inert-free and stoichiometric (p. 607) and does not say which gas composition the trajectory was calculated for.
+# **What it does not print:** bed volumes, a feed rate, the heat of reaction, a heat capacity, or the conditions of the trajectory in Figure 2 other than its inlet gas (its four beds can only be read from the drawing).
+# The Figure 2 trajectory is shown for orientation only. The paper says that "in both figures the inlet mixture to the reactor is considered to be an inert-free, stoichiometric mixture of hydrogen and nitrogen" (p. 607); this page's beds carry the reference mixture with 12.7 % inerts (p. 609).
 # The paper omits inputs needed to reproduce its converter computations from the paper alone, and this page does not attempt that reproduction. From the printed
 # kinetics the page derives the condition for maximum rate and solves it numerically; it checks five digitised Figure 2 contour maxima against the resulting locus. With a design of its own
 # choosing it can decide the question above.
@@ -725,6 +725,10 @@ def verdict_claims(run=None, conv=None, table=TABLE, tstar=None, last_labels=LAS
         ximin[lab] = D.xi39_line_min(b["eta_in"], b["eta_out"], b["T_in"], b["dtad"], row)
         out[f"r4_xi39_min_{lab}"] = ximin[lab]
     out["r4_xi39_roots_in_last_beds"] = n_roots
+    ximax = {lab: D.xi39_line_max(run[lab]["bed"]["eta_in"], run[lab]["bed"]["eta_out"], run[lab]["bed"]["T_in"], run[lab]["bed"]["dtad"],
+                                  D.table_row(table, run[lab]["P"])) for lab in run}
+    out["r4_xi39_above1_beds"] = sum(v_ > 1.0 for v_ in ximax.values())
+    out["r4_xi39_above1_beds__margin"] = min(abs(v_ - 1.0) for v_ in ximax.values())
     ratio = {lab: v["I39"] / v["fine"] for lab, v in ver.items()}
     out["r4_I39_below_fine"] = int(sum(r_ < 1.0 for r_ in ratio.values()))
     out["r4_I39_below_fine__margin"] = min(abs(r_ - 1.0) for r_ in ratio.values())
@@ -774,6 +778,10 @@ def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7"), tstar=None):
         if tag == "7p7":                                # the upper variant, where the third FAIL appears
             out[f"r4_cp{tag}_nonlast_fail"] = len(set(fl) - set(LAST_I))
             out[f"r4_cp{tag}_third_fail_is_I225_b3"] = bool(sorted(set(fl) - set(LAST_I)) == ["I225_b3"])
+            bb = run["I225_b3"]["bed"]
+            row_ = D.table_row(TABLE, run["I225_b3"]["P"])
+            out["r4_cp7p7_I225_b3_xi39_range"] = (D.xi39_line_min(bb["eta_in"], bb["eta_out"], bb["T_in"], bb["dtad"], row_),
+                                                  D.xi39_line_max(bb["eta_in"], bb["eta_out"], bb["T_in"], bb["dtad"], row_))
     out["r4_cp_low"], out["r4_cp_high"] = cps
     return out
 
@@ -875,7 +883,7 @@ _traj_K = (TRAJ["T_F"] - 32) / 1.8 + 273.15
 _bf = CONV[("intercooled", 150)][3]
 assert _bf["eta_in"] > float(TRAJ["eta"].max())
 say("**Figure 2's trajectory and the failing bed.** As read on this page the trajectory runs from <<t0:.0f>> to <<t1:.0f>> K and from $\\eta$ = <<e0:.3f>> to <<e1:.3f>>. The bed that fails at 150 atm runs from $\\eta$ = <<b0:.3f>> to <<b1:.3f>>, "
-    "<<g:.3f>> above the largest conversion of the trajectory. Page C2.3 finds Eq 39 within <<at:.2f>> of its band at <<ag:d>> of <<np:d>> points on the trajectory and failing at <<fl:d>>.",
+    "<<g:.3f>> above the largest conversion of the trajectory (read by eye, within about 0.01, and drawn for an inert-free gas; the bed carries 12.7 % inerts). Page C2.3 finds Eq 39 within <<at:.2f>> of its band at <<ag:d>> of <<np:d>> points on the trajectory and failing at <<fl:d>>.",
     t0=float(_traj_K.min()), t1=float(_traj_K.max()), e0=float(TRAJ["eta"].min()), e1=float(TRAJ["eta"].max()), b0=_bf["eta_in"], b1=_bf["eta_out"], g=_bf["eta_in"] - float(TRAJ["eta"].max()),
     at=C23_CLAIMS["r3_agree_tolerance"], ag=C23_CLAIMS["r3_traj_agree"], np=C23_CLAIMS["r3_traj_points"], fl=C23_CLAIMS["r3_traj_fail"])
 
@@ -1115,7 +1123,7 @@ print(f"V3/V4 (here {time.time() - T0_:.0f} s)")
 M0 = {}
 for d_ in (R1, R2, nose_claims(), R3, R4, V):
     M0.update(d_)
-M0.update({k: v for k, v in CPS.items() if not k.endswith("_labels") and not k.endswith("_last_intercooled_fail")})
+M0.update({k: v for k, v in CPS.items() if not k.endswith("_labels") and not k.endswith("_last_intercooled_fail") and not k.endswith("_range")})
 M0.update(TINS)
 M0.update(loose_claims())
 M0["r1_dH_real_TC"] = R1["r1_dH_real_TC"]
@@ -1206,6 +1214,7 @@ def rotated(table):
 TAB_ROT = rotated(TABLE)
 TAB_B0 = TABLE.assign(b0=TABLE["b0"] - 0.1)
 TAB_B0S = TABLE.assign(b0=TABLE["b0"] - 0.04)
+TAB_B0UP = TABLE.assign(b0=TABLE["b0"] + 0.06)
 TSTAR_ROT = {150: TSTAR[225], 225: TSTAR[300], 300: TSTAR[150]}
 with_c = lambda **kw: dict(CONST, **kw)
 with_d = lambda **kw: dict(DV, **kw)
@@ -1270,6 +1279,7 @@ DEFECTS = [
     ("Table I row of the neighbouring pressure", [(part_verdict, dict(table=TAB_ROT))]),
     ("Eq 39 constant b0 lowered by 0.1", [(part_verdict, dict(table=TAB_B0))]),
     ("Eq 39 constant b0 lowered by 0.04", [(part_verdict, dict(table=TAB_B0S))]),
+    ("Eq 39 constant b0 raised by 0.06", [(part_verdict, dict(table=TAB_B0UP))]),
     ("T* of the neighbouring pressure", [(part_verdict, dict(tstar=TSTAR_ROT))]),
     ("T* read 10 K high", [(part_verdict, dict(tstar={P: v_ + 10.0 for P, v_ in TSTAR.items()}))]),
     ("AGREE threshold 0.03 instead of 0.01", [(part_verdict, dict(agree=0.03))]),
@@ -1358,7 +1368,7 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # **What the page does not claim.** That it reproduces the paper's converter computations (Figure 4, the Figure 2 trajectory) or agrees with Nielsen's data; anything about
 # Temkin and Pyzhev or Nielsen's converter work, which were not consulted; that the chosen converters are a design, an optimum or a real plant, or that $c_p$ = 7.0 cal/(mol K)
 # is a measured value; a general rule linking $T^*$ to the failure of a bed, or a cause for Eq 39's failure; anything at an ammonia-free inlet; that the paper prints a
-# heat of reaction (it is derived from Eq 2). The Figure 2 trajectory is shown for orientation only. The paper says that the inlet mixture of both figures is inert-free and stoichiometric (p. 607) and does not say which gas composition the trajectory was calculated for.
+# heat of reaction (it is derived from Eq 2). The Figure 2 trajectory is shown for orientation only. The paper says that "in both figures the inlet mixture to the reactor is considered to be an inert-free, stoichiometric mixture of hydrogen and nitrogen" (p. 607); this page's beds carry the reference mixture with 12.7 % inerts (p. 609).
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1372,19 +1382,27 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # %% [markdown]
 # ## Reuse
 #
-# `model.py` holds bed and mixing functions that know nothing of ammonia: `adiabatic_line`, `bed_exit(eta_in, T_in, dtad, eta_eq, exit_frac, T_cap)`, `bed_nodes`, `bed_integral(v3, xi, ...)` (the rate and the
-# effectiveness factor are callables of $(T, \eta)$), `quench_step`, `intercool_step` and `flow_fractions`. `converter` is for ammonia only: it takes the temperature rise from `adiabatic_rise`, the ammonia heat of Eqs 2 and 6 to 8.
+# `model.py` holds bed and mixing functions that know nothing of ammonia: `adiabatic_line`, `bed_exit(eta_in, T_in, dtad, eta_eq, exit_frac, T_cap)`, `bed_nodes`, `bed_integral(v3, xi, ..., factor=2.0)` (the rate and the
+# effectiveness factor are callables of $(T, \eta)$; the default factor 2 is Eq 15, two NH$_3$ per N$_2$: pass `factor=1.0` when your rate is the consumption of the reactant that $\eta$ counts), `quench_step`, `intercool_step` and `flow_fractions`. `converter` is for ammonia only: it takes the temperature rise from `adiabatic_rise`, the ammonia heat of Eqs 2 and 6 to 8.
 # For another reaction, compute your own `dtad` and write the loop over the beds from the functions above. The ammonia-specific part (`dh0_half_cal`, `dh_real_full_cal`, `dlngamma_dT`,
 # `adiabatic_rise`, `converter`, `max_rate_ratio`, `max_rate_temperature`) reads the printed constants of C2.3's `CONSTANTS`.
 
 # %%
-say("In the base runs the last intercooled beds at 150 and 225 atm failed, and every bed ending above its pressure-specific $T^*$ met the agreement tolerance (a count in the chosen family, not a rule); "
-    "at the higher heat capacity intercooled bed 3 at 225 atm also failed. At the lower heat capacity <<n3:d>> of the <<na:d>> beds that end above $T^*$ miss the <<at:.0%>> tolerance (by up to <<mx:.1%>> of the volume), so $T^*$ is not a safe test.",
-    n3=CPS["r4_cp6p3_above_Tstar_notagree"], na=CPS["r4_cp6p3_above_Tstar_beds"], at=AGREE_TOL, mx=CPS["r4_cp6p3_above_Tstar_max_dist"])
+_above1 = sorted(lab for lab in RUN if D.xi39_line_max(RUN[lab]["bed"]["eta_in"], RUN[lab]["bed"]["eta_out"], RUN[lab]["bed"]["T_in"], RUN[lab]["bed"]["dtad"],
+                                                      D.table_row(TABLE, RUN[lab]["P"])) > 1.0)
+assert _above1 == sorted(LAST_I) and len(_above1) == R4["r4_xi39_above1_beds"]
+assert R4["r4_above_Tstar_agree"] == R4["r4_above_Tstar_beds"] and CPS["r4_cp7p7_third_fail_is_I225_b3"]
+_abv = [lab for lab in RUN if TSTAR_GAP[lab] >= 0.0]
+_xlo, _xhi = CPS["r4_cp7p7_I225_b3_xi39_range"]
+say("Before you use Eq 39 for a bed, evaluate it along the bed (`C2.effectiveness_eq39`). In the base runs it is above 1 only in the two beds that fail, the last intercooled beds at 150 and 225 atm; "
+    "at the higher heat capacity intercooled bed 3 at 225 atm fails too, with Eq 39 between <<xlo:.2f>> and <<xhi:.2f>>. Where it comes near or above 1, solve the pellet (`C2.effectiveness_pellet`) at the quadrature nodes and compare. "
+    "An exit temperature above $T^*$ is not a safe test: with the band of all four readings every such bed of the base runs met the <<at:.0%>> tolerance, but with Eq 37 as printed only <<na:d>> of <<nb:d>> did "
+    "(largest distance <<mx:.1%>>), and at the lower heat capacity <<n3:d>> of <<n19:d>> miss it with all four readings too (by up to <<m3:.1%>> of the volume).",
+    xlo=_xlo, xhi=_xhi, at=AGREE_TOL, na=sum(VERP[lab]["cls"] == 0 for lab in _abv), nb=len(_abv), mx=max(abs(VERP[lab]["dist"]) for lab in _abv),
+    n3=CPS["r4_cp6p3_above_Tstar_notagree"], n19=CPS["r4_cp6p3_above_Tstar_beds"], m3=CPS["r4_cp6p3_above_Tstar_max_dist"])
 
 # %% [markdown]
-# Where Eq 39 matters for a bed, solve the pellet
-# (`C2.effectiveness_pellet`) at the quadrature nodes and compare. To adapt: change `DESIGN` (the
+# To adapt: change `DESIGN` (the
 # paper gives no heat capacity: repeat the verdict at two values), the pressures need a Table I row. Related pages: `C2.3` (the rate law, Eq 39 and the pellet), `B1.1` (`Pellet`),
 # `D3.1` (a nested pellet in a reformer tube, S8 as here), `C2.5` (adiabatic PFR on printed kinetics).
 #
@@ -1410,6 +1428,7 @@ SAYS = {
     "r4p_tin703_fail_total": ["0"], "r4p_tin734_nonagree_total": ["2"], "r4_tin703_fail_total": ["0"], "r4_tin734_nonagree_total": ["0"], "r4_tin_beds_total": ["8"],
     "r4_loose_fail_total": ["1"], "r4_loose_agree_tol": ["2%"], "r4_loose_fail_tol": ["10%"],
     "r4_above_Tstar_beds": ["17"], "r4_above_Tstar_agree": ["17"], "r4_below_Tstar_agree": ["0"],
+    "r4_xi39_above1_beds": ["2"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:
