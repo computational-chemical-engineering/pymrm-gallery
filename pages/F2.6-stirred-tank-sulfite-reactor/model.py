@@ -11,8 +11,8 @@ dimensionless form, xi = x / delta and u = c / C*::
 with Ha^2 = k_m C*^(m-1) D / k_L^2 and Al = k_L^2 / (D k_L A), the Hinterland
 ratio. phi = -u'(0) is the absorption rate relative to k_L A C*: what the
 sulfite method reports as its k_L A when it takes the bulk as nil. None of this
-is printed in van 't Riet (1979); it is the page's model of the reactor the
-review describes.
+is printed in van 't Riet (1979); it is a textbook model (Bird, Stewart and
+Lightfoot 2002, Example 18.4-1), here for any order.
 
 Two routes. :func:`closed_m1` is the exact solution for m = 1. :class:`FilmTank`
 solves any order with pymrm: a bordered Newton system whose last unknown is the
