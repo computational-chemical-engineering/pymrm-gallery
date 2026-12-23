@@ -72,13 +72,10 @@ known_issues:
   - "Dp is printed as an em dash for all six rows of refs 13 and 24, so Eq. (15) cannot
      be evaluated on them at all; only the radiation-free Eq. (16) can."
   - "phi, the one remaining input Eq. (15)/(16) needs, is NOT in this table. It comes
-     from Figures 9 and 10, which this page does not digitise. Every use of this table
-     therefore either inverts for phi or takes phi from the printed Table 4 line."
+     from the lines of Figures 9 and 10, read into yagi-kunii-1957-figures9-10-lines.csv."
 
 not_transcribed:
-  - "Figures 9 and 10, which carry phi(eps) for air and phi/phi_air(kg/kair) for other
-     fluids. Digitising them needs a maintainer review that is not available, and the
-     four (eps, phi) pairs printed in Table 4 give a usable substitute for the air case."
+  - "The plotted points of Figures 9 and 10; only the authors' lines are read."
 
 columns:
   - {name: reference, unit: "-", description: "Yagi & Kunii's literature-cited number for the observer"}

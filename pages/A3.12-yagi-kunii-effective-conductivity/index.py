@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Yagi and Kunii's effective conductivity: a sum of five mechanisms, and the one the data never switch on"
-# description: "The 1957 packed-bed conductivity model, separated into the three kinds of result the paper contains - theory, other people's data re-analysed, and the authors' own measurements - with a measurement of how much of it the tabulated data can actually test."
+# title: "Yagi and Kunii's effective conductivity: a sum of five mechanisms, and the one Table 3 cannot test"
+# description: "The 1957 packed-bed conductivity model: its Table 3 recomputed from the authors' own figures, the one radiation term that table cannot test, and the bias of the authors' data reduction for the mean bed temperature they define."
 # categories: [sec:A, struct:S6, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-08-05
 # ---
@@ -26,13 +26,24 @@
 #
 # **Catalog ID:** `A3.12` · **Structures:** `S6` · **Tier:** T0
 #
+# **Equation (15) of Yagi and Kunii predicts the stagnant conductivity $k_e^0$ of a packed
+# bed as a sum of mechanisms. With the film thickness $\varphi$ read from the authors' own
+# Figures 9 and 10 it returns the calculated column of their Table 3 to a mean of
+# 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. Table 3 cannot test the term for radiation
+# from solid to solid, which carries at most 5.3 <!-- claim: table3_hrs_share_max_pct --> % of $k_e^0$
+# on its rows with a measurement and a particle diameter. The iron spheres of Figure 13 do
+# need that term, provided $\beta$ stays at or below 1, the paper's own bound. The authors'
+# data reduction plots a bed of iron spheres that obeys Equation (15) exactly
+# 6.2 <!-- claim: reduction_bias_min_pct --> to 7.6 <!-- claim: reduction_bias_max_pct --> % too high at the
+# temperature drops of Figure 12.**
+#
 # A packed bed conducts heat by several routes at once, and Yagi & Kunii's
 # contribution was to write them down as a sum instead of a fitted lump. Their
 # Equation (15) adds conduction through the solid, conduction through the thin film
 # of gas at the contact points, radiation from solid surface to solid surface,
 # radiation from void to void, and, once gas flows, lateral mixing. Each term
-# carries its own geometric factor, and the whole thing is still the skeleton of
-# every stagnant-conductivity correlation used today.
+# carries its own geometric factor. The additive form is one of the two common starting
+# points for a stagnant bed; `A3.13` treats the other, a unit cell.
 #
 # That structure sets the honest question for this page. **A sum of mechanisms is
 # only as good as the range over which each term has been exercised.** If every
@@ -40,7 +51,7 @@
 # the coefficient in front of that term is not evidence-backed, and a reader has no
 # way to tell from the printed comparison. Section
 # [Which mechanisms the data actually exercise](#which-mechanisms-the-data-actually-exercise)
-# measures exactly that, and the answer is sharper than expected.
+# measures exactly that.
 #
 # ## Three kinds of result, kept apart
 #
@@ -52,21 +63,21 @@
 # |---|---|---|---|
 # | **Theory** | Equations (1)–(19), derived from a seven-mechanism picture plus Ranz's lateral mixing | journal pages 374–376 | *reproduced*, re-derived and cross-checked against its own printed limits |
 # | **Other people's data, re-analysed** | Table 1 ($\alpha\beta$ from flow experiments) and Table 3 (20 rows of $k_e^0/k_g$, measured elsewhere, beside Yagi & Kunii's calculated value) | pages 373, 377 | *third-party measurement + the authors' reduction of it* |
-# | **The authors' own measurements** | air over iron spheres, porcelain, cement clinker, insulating firebrick, Raschig rings, 0–1000 °C | **Figures 13–17 only**, as plotted points | *scoped out*, see below |
+# | **The authors' own measurements** | air over iron spheres, porcelain, cement clinker, insulating firebrick, Raschig rings, 0–1000 °C | **Figures 13–17 only**, as plotted points | Figure 13 *read*, Figures 14–17 *not read*, see below |
 #
-# The third row is the one that costs this page something. Yagi & Kunii's own
-# measurements exist **only as plotted points**; a footnote says the complete
-# tabular material was deposited as document 5305 with the American Documentation
-# Institute, and that deposit is not in hand. Extracting them would need a
-# figure digitisation and its maintainer review, and no maintainer is available, so
-# **the measured points in Figures 13–17 are not digitised and this page makes no
-# claim about them.**
+# Yagi & Kunii's own measurements exist **only as plotted points**; a footnote says the
+# complete tabular material was deposited as document 5305 with the American
+# Documentation Institute, and that deposit is not in hand. The page reads the points of
+# one figure, the iron spheres of Figure 13, because they decide whether the
+# solid-to-solid radiation term is needed. Two readings of them agree within the stated
+# error, but no maintainer has reviewed the digitisation. **The measured points of Figures
+# 14 to 17 are not read, and this page makes no claim about them.**
 #
 # What *is* printed for those beds is Table 4, every parameter Equation (15)
 # needs, so the paper's own **calculated** curves can be reproduced, and several of
 # the conclusions the authors draw from those figures are stated in the text as
-# numbers and can be checked. That is what section [Results](#results) does. Two
-# things are read off the figures themselves, and both are deliberately narrow:
+# numbers and can be checked. That is what section [Results](#results) does. Besides
+# the points of Figure 13, three things are read off the figures, all deliberately narrow:
 #
 # - the **ends of the smooth lines each of Figures 13–17 labels "THEORETICAL" or
 #   "CALCD."**, the authors' own computed output, not their data. Section
@@ -76,9 +87,11 @@
 # - the **two endpoints of each of Figure 12's five temperature profiles**, which fix
 #   the temperature drop the apparatus actually ran. Nothing on this page uses that
 #   figure's interior markers or its unlabelled abscissa.
+# - the **straight lines of Figures 9 and 10**, which give the film thickness $\varphi$ as a
+#   function of the voidage and of the fluid. With them Table 3 can be recomputed.
 #
 # Reading a curve's ordinate off a labelled tick ladder is not the same act as
-# extracting a scatter of measured points, and the two datasets say so in their
+# extracting a scatter of measured points, and the datasets say so in their
 # sidecars.
 #
 # **Ranz is cited, not consulted.** Equation (1), the lateral-mixing mechanism,
@@ -127,7 +140,8 @@ from model import (SIG4, L_BED, D0_M, DI_M, R_I, R_O, set_air_table, set_iron_sp
                    h_rs, h_rv, eq15, eq16, eq14, eq6, kg_air, solve_annulus,
                    annulus_operators, one_root,
                    invert_phi, forward, phi_needed, can_match, sweep, eq15_row,
-                   beta_of, eq13_from_network, ke0_iron, reduction_row)
+                   beta_of, eq13_from_network, ke0_iron, reduction_row, loglog_line,
+                   straight_mean_fraction, reduction_bias_pct, fit_beta_phi)
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", 40)
@@ -229,8 +243,11 @@ print("pymrm", pymrm.__version__)
 #
 # Notice what is **not** in Eq. (15): there is no term for plain conduction through
 # the open void. The gas phase contributes only through the contact film (inside
-# $\varphi$) and through void-to-void radiation. That is a real modelling choice and
-# it is why $k_e^0/k_g$ can fall below unity, Table 3 has a row where it does.
+# $\varphi$) and through void-to-void radiation. That limits its range. A bed whose solid
+# conducts at least as well as its gas cannot conduct less than the gas alone, yet
+# Eq. (16) gives 0.58 <!-- claim: ks_equals_kg_ratio_eps040 --> at $\epsilon = 0.40$ when $k_s = k_g$, and
+# Table 3's calculated value for diphenylamine in hydrogen is below unity while the
+# measured one is not.
 #
 # ### Reading the equations from the page image
 #
@@ -249,7 +266,8 @@ print("pymrm", pymrm.__version__)
 #
 # The implementation below is a direct transcription. `h_rs`, `h_rv`, `eq15`,
 # `eq16` and `eq14` are the paper's Equations (7), (8), (15), (16) and (14); nothing
-# is fitted anywhere on this page.
+# in it is fitted. The only fits on this page are the two of
+# [What Figure 13 adds](#what-figure-13-adds), which test a term.
 
 # %%
 # SIG4 = 0.1952   # = 4*sigma in the paper's units: kcal/(m2 hr degC) per (T/100 K)^3 (in model.py)
@@ -271,7 +289,7 @@ print(f"  {eq15(0.40, 1.0, 1.0, 0.034, 11.0e-3, 45.0, 0.0447, h_rs(400.0), h_rv(
 # | $k_g$ | gas conductivity | **the paper's own printed table**, from Cowling, 0–1200 °C, linearly interpolated |
 # | $\beta$ | $l_p/D_p$, centre-to-centre spacing over diameter | 1 for ordinary packings; derived per case for Raschig rings |
 # | $\gamma$ | $l_s/D_p$, effective conduction length over diameter | 1 for ordinary packings; $1.2/9$ for the rings |
-# | $\varphi$ | $l_v/D_p$, effective film thickness over diameter | **Figures 9 and 10**, the one input that is not printed as a number, except through Table 4 |
+# | $\varphi$ | $l_v/D_p$, effective film thickness over diameter | **Figures 9 and 10**, as a function of $\epsilon$ and of the fluid; four values are printed in Table 4 |
 # | $p$ | emissivity | **never printed**; $p=1$ assumed, sensitivity measured |
 # | $\delta$ | perfect-contact area fraction | $<10^{-5}$ by the authors' own vacuum analysis; set to 0 |
 #
@@ -288,27 +306,28 @@ print(f"  {eq15(0.40, 1.0, 1.0, 0.034, 11.0e-3, 45.0, 0.0447, h_rs(400.0), h_rv(
 # print would make the reproduction of their numbers depend on data they never had.
 # The page interpolates linearly between their printed points and nowhere else.
 #
-# **$\varphi$ is the model's one free geometric parameter, and it lives in a
-# figure.** The text gives exactly one anchor, "according to curve B for cylinders
-# or spheres in Figure 9, the value of $\varphi$ is 0.034 for the fraction void
-# $\epsilon = 0.4$", and Table 4 prints four $(\epsilon,\varphi)$ pairs its own
-# footnote attributes to that same line B. Those four pairs are used here as a
-# printed stand-in for the figure. Figure 9 itself is **not** digitised. This
-# matters more than it looks, and [Which mechanisms the data actually exercise](#which-mechanisms-the-data-actually-exercise)
-# is where it bites.
+# **$\varphi$ lives in two figures, and it is not free.** The authors computed it with
+# Eq. (15) or (16) from beds of steel, lead, Carborundum and quartz (their Table 2), and
+# drew it against the voidage in Figure 9, for air, and against the gas conductivity in
+# Figure 10. Figure 9 has two lines: the text gives "curve B for cylinders or spheres",
+# with 0.034 at $\epsilon = 0.4$, and Table 4 prints four $(\epsilon,\varphi)$ pairs its own
+# footnote attributes to that line B. Line A lies higher; the paper does not say in words
+# what it is for. For Table 3 the paper takes "the values of $\varphi$ being obtained from
+# Figures 9 and 10 for the given values of fraction void $\epsilon$", so its calculated
+# column is a prediction from other beds, not a fit.
+# [Which mechanisms the data actually exercise](#which-mechanisms-the-data-actually-exercise)
+# recomputes it.
 
 # %% [markdown]
 # ## The data
 #
-# Four printed tables and two narrow readings off figures. None came from the text
+# Four printed tables and four readings off figures. None came from the text
 # layer, which interleaves the two-column body text with the tables and shuffles rows.
 #
 # **On resolution.** `pdfimages -list` reports every page of this scan as a
-# 2400 × 3299 CCITT-G4 bilevel image at **300 ppi native**. Rendering at 600 dpi,
-# which the first pass of this page did, is interpolation: it enlarges the image
-# without adding information. Every numeric quoted here has since been cropped and
-# re-read at the native 300 ppi, which is how the $\delta < 10^{-5}$ of the
-# [Background](#background) was corrected from a first reading of $10^{-6}$.
+# 2400 × 3299 CCITT-G4 bilevel image at **300 ppi native**. Rendering at a higher
+# resolution is interpolation: it enlarges the image without adding information. Every
+# numeric quoted here is read at the native 300 ppi.
 #
 # - **`yagi-kunii-1957-table1.csv`**, Table 1, page 373. Twenty rows of flow data
 #   from nine sources, eight of them other laboratories, the ninth the authors' own
@@ -327,11 +346,14 @@ print(f"  {eq15(0.40, 1.0, 1.0, 0.034, 11.0e-3, 45.0, 0.0447, h_rs(400.0), h_rv(
 #   their data.
 # - **`yagi-kunii-1957-figure12-endpoints.csv`**, the outside and inside temperature of
 #   each of Figure 12's five profiles, and nothing else from that figure.
+# - **`yagi-kunii-1957-figures9-10-lines.csv`**, the ends of the authors' lines for
+#   $\varphi$ in Figures 9 and 10, and the gas positions Figure 10 marks.
+# - **`yagi-kunii-1957-figure13-markers.csv`**, the measured points of Figure 13.
 #
 # No dataset from another gallery page is loaded, so the cross-page rule does not
 # apply here.
 #
-# Three properties of these rows have to be carried into everything below, because
+# Four properties of these rows have to be carried into everything below, because
 # they are load-bearing:
 #
 # 1. **Three rows of Table 3 carry no printed `Exp.` value** (reference 4 at
@@ -343,9 +365,8 @@ print(f"  {eq15(0.40, 1.0, 1.0, 0.034, 11.0e-3, 45.0, 0.0447, h_rs(400.0), h_rv(
 #    Eq. (15) only through the group $D_p h_r / k_g$, so those rows cannot have been
 #    computed with Eq. (15) at all, they must be Eq. (16), which is exactly what the
 #    text says was used ("by means of Equation (15) or (16)").
-# 3. **$\varphi$ is in neither table.** Every use of Table 3 below therefore either
-#    solves for the $\varphi$ each printed value implies, or takes $\varphi$ from
-#    Table 4's printed line.
+# 3. **$\varphi$ is not in Table 3.** Every use of Table 3 below therefore takes $\varphi$
+#    from the authors' lines, or solves for the $\varphi$ each printed value implies.
 # 4. **Table 3's `Exp.` column is footnoted.** Journal page 377 prints, under the
 #    table, *"\*Estimated values. †Extrapolated values, $N_{ReM} \to 0$."* Seven of
 #    the twenty rows carry the dagger and the CSV records them in `exp_extrapolated`.
@@ -361,6 +382,8 @@ t4 = load_data("yagi-kunii-1957-table4.csv", page=PAGE)
 kgt = load_data("yagi-kunii-1957-air-conductivity.csv", page=PAGE)
 fcurves = load_data("yagi-kunii-1957-figures13to17-curve-ends.csv", page=PAGE)
 f12 = load_data("yagi-kunii-1957-figure12-endpoints.csv", page=PAGE)
+fphi = load_data("yagi-kunii-1957-figures9-10-lines.csv", page=PAGE)
+f13 = load_data("yagi-kunii-1957-figure13-markers.csv", page=PAGE)
 set_air_table(kgt)
 # the curve-end sidecar states its reading error as "About +-0.15 in ke0/kg"; parse it
 CURVE_READ_ERR = float(re.search(r"\+-([0-9.]+) in ke0/kg", load_meta(
@@ -369,7 +392,9 @@ CURVE_READ_ERR = float(re.search(r"\+-([0-9.]+) in ke0/kg", load_meta(
 for n in ("yagi-kunii-1957-table1", "yagi-kunii-1957-table3",
           "yagi-kunii-1957-table4", "yagi-kunii-1957-air-conductivity",
           "yagi-kunii-1957-figures13to17-curve-ends",
-          "yagi-kunii-1957-figure12-endpoints"):
+          "yagi-kunii-1957-figure12-endpoints",
+          "yagi-kunii-1957-figures9-10-lines",
+          "yagi-kunii-1957-figure13-markers"):
     print(cite_data(load_meta(n + ".csv", page=PAGE)))
 
 
@@ -409,15 +434,14 @@ print(t3.to_string(index=False))
 # 2. the **shape** of the radial profile when $k_e^0$ depends on temperature, which
 #    the paper comments on ("the distribution seems nearly straight") and uses;
 # 3. the **bias in the reduction itself**, because Eq. (19) assumes a constant
-#    $k_e^0$ over a bed whose conductivity can triple across its own thickness.
+#    $k_e^0$ over a bed whose conductivity changes across its own thickness.
 #
 # The solver is deliberately plain: `construct_grad` for the gradient with the two
 # Dirichlet boundary conditions, `construct_div(nu=1)` for the divergence, and
 # `construct_coefficient_matrix` for the face conductivities. Constant coefficients
-# are assembled once per call; the temperature-dependent case is a fixed-point
-# iteration on the face values with a convergence assertion, because an unconverged
-# solve that still returns a smooth profile is exactly the failure this repository
-# keeps finding.
+# are assembled once per call; the temperature-dependent case is solved with
+# `pymrm.newton`, and the convergence of every solve is checked, because an unconverged
+# solve can still return a smooth profile.
 
 # %%
 # L_BED, D0_M, DI_M = 0.25, 0.146, 0.0375   # Eq. (19)'s printed geometry, metres (in model.py)
@@ -675,10 +699,10 @@ print(f"  standard error of the bias: {METRICS['paper_calcd_vs_exp_bias_se_pct']
       f"standard errors from zero")
 
 # %% [markdown]
-# **This is a validation against measurement, but a weak one, and
-# the reason is structural rather than statistical.** $\varphi$ is not printed
-# per row; it was read off Figure 9 or 10 for each row separately. A per-row free
-# parameter can absorb a great deal. The next section measures how much.
+# **This is a validation against measurement of other people's beds.** The $\varphi$ behind
+# the calculated column comes from Figures 9 and 10, that is from still other beds, so
+# nothing in it was adjusted to the measured column. How strongly it tests each *term* of
+# Eq. (15) is a separate question, and the next section measures it.
 
 # %% [markdown]
 # ## Which mechanisms the data actually exercise
@@ -688,8 +712,7 @@ print(f"  standard error of the bias: {METRICS['paper_calcd_vs_exp_bias_se_pct']
 #
 # Take the printed `Calcd.` column at face value and solve Eq. (15), or Eq. (16)
 # where no $D_p$ is printed, for the $\varphi$ that reproduces it. That recovers the
-# one input the paper does not tabulate, and it is the only way to read the table
-# without digitising Figure 9.
+# one input Table 3 does not print. The recomputation from the authors' own lines follows.
 
 # %%
 air = t3.fluid == "Air"
@@ -705,12 +728,11 @@ print(wa[["reference", "solid", "Dp_mm", "temp_C", "eps",
 at40 = wa[np.isclose(wa.eps, 0.40)].phi_implied.dropna()
 print(f"\nAt eps = 0.40 alone, {len(at40)} rows imply phi from {at40.min():.4f} to {at40.max():.4f} "
       f"-- a factor of {at40.max() / at40.min():.1f}.")
-# The floor of that spread is ONE row: reference 5's 12.7 mm Celite bed, which section 4
-# has already shown to be the paper's worst calculation. Report the spread without it too.
+# The floor of that spread is ONE row, reference 5's 12.7 mm Celite bed. Report it without too.
 at40_no5 = wa[np.isclose(wa.eps, 0.40) & (wa.reference != 5)].phi_implied.dropna()
 print(f"That factor rests on a single row -- reference 5's 12.7 mm Celite bed at phi = "
-      f"{at40.min():.4f}, the row\nsection 4 shows to be the paper's worst calculation. "
-      f"Drop it and the eps = 0.40 spread is {at40_no5.max() / at40_no5.min():.1f}, still real.")
+      f"{at40.min():.4f}. Drop it and the "
+      f"eps = 0.40 spread is {at40_no5.max() / at40_no5.min():.1f}.")
 print(f"Table 4 assigns the single value 0.034 to eps = 0.40, and the text calls it "
       f"'curve B for cylinders or spheres'.")
 METRICS["phi_implied_spread_at_eps040"] = float(at40.max() / at40.min())
@@ -718,15 +740,11 @@ METRICS["phi_implied_spread_at_eps040_no_celite"] = float(at40_no5.max() / at40_
 METRICS["phi_implied_median_at_eps040"] = float(at40.median())
 
 # %% [markdown]
-# So Table 3's calculated column **cannot be reproduced from
-# printed material**: at one voidage it implies effective film thicknesses spanning a
-# factor printed above, and a much smaller one with the one pathological row removed;
-# both belong on the page because the two findings interact. Table 4 assigns that voidage
-# a single value. Figure 9 does
-# carry per-study scatter, so this is not an inconsistency in the paper, it is a
-# statement about what a reader can check. Any forward calculation from the printed
-# $\varphi(\epsilon)$ line will therefore miss, and the size of the miss is worth
-# knowing rather than hiding:
+# That spread is not a spread of the $\varphi$ the authors used. For a poor conductor
+# $k_g/k_s$ dominates the series resistance, so a small rounding or input difference in
+# the calculated value becomes a large one in the $\varphi$ inferred from it. The test that
+# means something runs forward. First with one line for every row, the fit through the
+# four pairs Table 4 prints for line B:
 
 # %%
 pairs = t4[["eps", "phi"]].drop_duplicates()
@@ -755,6 +773,101 @@ METRICS["forward_from_phi_line_vs_calcd_mean_abs_pct"] = float(wa.fwd_vs_calcd_p
 METRICS["forward_from_phi_line_vs_exp_mean_abs_pct"] = float(wa.loc[he, "fwd_vs_exp_pct"].abs().mean())
 
 # %% [markdown]
+# One line for every row overshoots the granular solids. Figure 9 has a second line, A,
+# and Figure 10 a correction for the fluid. The cell below takes line B for spheres
+# and cylinders, as the paper says, and for pellets, and line A for the granular solids (glass
+# and diphenylamine powder, coal, sand, broken solid). **That assignment of line A is
+# this page's, not the paper's.** For helium and hydrogen the gas conductivity is the
+# abscissa Figure 10 marks for the gas, times that of air.
+
+# %%
+def phi_lines(swap=False, flat_gas=False):
+    """The authors' lines of Figures 9 and 10: {line: phi(eps)}, the gas factor and its exponent."""
+    ends = lambda item: fphi[(fphi["item"] == item) & (fphi.kind == "line_end")][["x", "y"]].values.ravel()
+    A, B = loglog_line(*ends("A"))[0], loglog_line(*ends("B"))[0]
+    gas, m = loglog_line(*ends("fluid"))
+    if flat_gas:
+        gas, m = (lambda x: np.ones_like(np.asarray(x, float))), 0.0
+    return ({"A": B, "B": A} if swap else {"A": A, "B": B}), gas, m
+
+
+GAS_RATIO = {r["item"]: float(r.x) for _, r in fphi[fphi.kind == "gas"].iterrows()} | {"Air": 1.0}
+GRANULAR = t3.solid.str.contains("^Glass$|Diphenylamine|Coal|Sand|Broken")     # line A
+
+
+def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=False):
+    """Table 3 recomputed with phi from the authors' lines, with and without h_rs."""
+    lines, gas, m = phi_lines(swap, flat_gas)
+    out = []
+    for (_, r), gran in zip(t3.iterrows(), GRANULAR):
+        ratio = GAS_RATIO[r.fluid]
+        kg = float(kgf(r.temp_C)) * ratio
+        line = "A" if gran else "B"
+        phi = float(lines[line](r.eps) * gas(ratio))
+        Dp = 0.0 if np.isnan(r.Dp_mm) else r.Dp_mm * 1e-3       # no Dp: Eq. (16)
+        hv = float(HV(r.temp_C, r.eps))
+        val, no_hrs = (float(e15(r.eps, 1.0, 1.0, phi, Dp, r.ks_kcal_m_hr_C, kg, h, hv))
+                       for h in (float(HS(r.temp_C)), 0.0))
+        out.append(dict(solid=r.solid, fluid=r.fluid, Dp_mm=r.Dp_mm, line=line, phi=phi,
+                        exp=r.exp_ke0_over_kg, calcd=r.calcd_ke0_over_kg, eq15=val,
+                        dev_pct=100 * (val / r.calcd_ke0_over_kg - 1), no_hrs=no_hrs,
+                        hrs_share_pct=100 * (1 - no_hrs / val)))
+    d = pd.DataFrame(out)
+    both = d[d.exp.notna() & d.Dp_mm.notna()]
+    kg_h2 = float(kgf(20.0)) * GAS_RATIO["H2"]                 # steel spheres in hydrogen
+    steel = lambda phi: float(e15(0.40, 1.0, 1.0, phi, 0.0, iron_ks, kg_h2, 0.0, 0.0))
+    iron_ks = float(t4[t4.solid == "Iron sphere"].ks_kcal_m_hr_C.iloc[0])
+    M = {"table3_lines_vs_calcd_mean_abs_pct": d.dev_pct.abs().mean(),
+         "table3_lines_vs_calcd_median_abs_pct": d.dev_pct.abs().median(),
+         "table3_lines_vs_calcd_worst_abs_pct": d.dev_pct.abs().max(),
+         "table3_lines_vs_exp_mean_abs_pct": (100 * (both.eq15 / both.exp - 1)).abs().mean(),
+         "table3_lines_no_hrs_vs_exp_mean_abs_pct": (100 * (both.no_hrs / both.exp - 1)).abs().mean(),
+         "table3_hrs_share_min_pct": both.hrs_share_pct.min(),
+         "table3_hrs_share_max_pct": both.hrs_share_pct.max(),
+         "table3_hrs_share_no_exp_max_pct": d[d.exp.isna()].hrs_share_pct.max(),
+         "fig9_line_b_vs_table4_worst_pct": float(np.max(np.abs(
+             100 * (lines["B"](pairs.eps.values) / pairs.phi.values - 1)))),
+         "fig10_exponent": m,
+         "fig10_factor_H2": float(gas(GAS_RATIO["H2"])),
+         "fig10_factor_water": float(gas(GAS_RATIO["H2O liquid"])),
+         "steel_H2_air_phi_over_fig10_phi": steel(0.034) / steel(0.034 * float(gas(GAS_RATIO["H2"])))}
+    return d, {k: float(v) for k, v in M.items()}
+
+
+tab3, T3M = table3_study()
+METRICS.update(T3M)
+print(tab3.to_string(index=False, float_format=lambda v: f"{v:.3f}"))
+print(f"\nall {len(tab3)} rows against the paper's Calcd.: mean |dev| "
+      f"{T3M['table3_lines_vs_calcd_mean_abs_pct']:.1f} %, median "
+      f"{T3M['table3_lines_vs_calcd_median_abs_pct']:.1f} %, worst "
+      f"{T3M['table3_lines_vs_calcd_worst_abs_pct']:.1f} % "
+      f"({tab3.solid[tab3.dev_pct.abs().idxmax()]}, Dp = {tab3.Dp_mm[tab3.dev_pct.abs().idxmax()]:g} mm)")
+print(f"line B as read here against the four values the authors read from it: worst "
+      f"{T3M['fig9_line_b_vs_table4_worst_pct']:.1f} %")
+print(f"\nrows with a measurement and a Dp: h_rs carries {T3M['table3_hrs_share_min_pct']:.2f} to "
+      f"{T3M['table3_hrs_share_max_pct']:.1f} % of ke0; mean |dev| from the measurement "
+      f"{T3M['table3_lines_vs_exp_mean_abs_pct']:.1f} % with it and "
+      f"{T3M['table3_lines_no_hrs_vs_exp_mean_abs_pct']:.1f} % without it")
+print(f"rows without a measurement: up to {T3M['table3_hrs_share_no_exp_max_pct']:.1f} %")
+print(f"\nFigure 10: phi/phi_air = (kg/k_air)^{T3M['fig10_exponent']:.2f}; "
+      f"hydrogen {T3M['fig10_factor_H2']:.1f}, water {T3M['fig10_factor_water']:.1f}")
+print(f"steel spheres in hydrogen at 20 degC, no radiation: the phi for air gives ke0 a factor "
+      f"{T3M['steel_H2_air_phi_over_fig10_phi']:.1f} too high")
+METRICS["ks_equals_kg_ratio_eps040"] = float(eq16(0.40, 1.0, 0.034, 1.0, 1.0))
+print(f"limit ks = kg at eps = 0.40: Eq. (16) gives ke0/kg = {METRICS['ks_equals_kg_ratio_eps040']:.2f}")
+
+# %% [markdown]
+# With the authors' own two lines and their gas correction, Eq. (15) and (16) return the
+# whole calculated column, helium and hydrogen included, close to the reading error of the
+# lines. The exception is the larger Celite bed. **Table 3 is therefore a prediction with
+# $\varphi$ taken from other beds, and it can be recomputed.**
+#
+# The same table settles what it can say about $h_{rs}$. With $\varphi$ fixed, the
+# solid-to-solid term is a few per cent of $k_e^0$ or less on every row that has both a
+# measurement and a diameter, and leaving it out does not change the agreement with the
+# measurements by anything the scatter would show. The one row where it is large, the
+# 16.5 mm broken solid, has no printed measurement.
+#
 # ### The decomposition
 #
 # With the per-row $\varphi$ in hand, Eq. (15) can be split into its four
@@ -787,13 +900,13 @@ METRICS["table3_max_hrs_share_of_contact_pct"] = float(mech.pct_hrs_of_contact.m
 # %% [markdown]
 # ### The deletion test
 #
-# Sharing a resistance is not the same as being identifiable. In Eq. (15) the
-# solid-to-solid radiation coefficient enters **only** as the sum
-# $1/\varphi + D_p h_{rs}/k_g$. If $\varphi$ is free per row, and on Table 3 it is,
-# because it was read off a figure separately for each study, then $h_{rs}$ and
-# $\varphi$ are algebraically indistinguishable at a single temperature.
+# The shares above hold $\varphi$ at the value the authors read. A second question is
+# whether the table could show a missing term to a reader who fits $\varphi$ row by row. In
+# Eq. (15) the solid-to-solid radiation coefficient enters **only** as the sum
+# $1/\varphi + D_p h_{rs}/k_g$, so with a free $\varphi$ the two are algebraically
+# indistinguishable at a single temperature.
 #
-# Test it: delete a radiation term outright, re-solve for $\varphi$, and see whether
+# Test it: delete a term outright, re-solve for $\varphi$, and see whether
 # the printed `Calcd.` value can still be matched with $\varphi$ anywhere in a
 # physical range.
 #
@@ -847,6 +960,16 @@ print(f"\nDeleting h_rs entirely and re-solving for phi reproduces every printed
       f"{np.nanmax(phi_needed_by['gamma(kg/ks)']):.4f}: a 'film'\n"
       f"{100 * np.nanmax(phi_needed_by['gamma(kg/ks)']):.0f} % of the particle diameter, on a page "
       f"whose own words are that the film 'seems much smaller\nthan the nominal length of the void'.")
+need_hrs, need_all = phi_needed_by["h_rs"], dec.phi_implied.values
+print(f"\nphi without h_rs {np.nanmin(need_hrs):.4f} to {np.nanmax(need_hrs):.4f}, with it "
+      f"{need_all.min():.4f} to {need_all.max():.4f}; rows below Table 4's lowest value "
+      f"{PHI_PRINTED_LO}: {int((need_hrs < PHI_PRINTED_LO).sum())} and "
+      f"{int((need_all < PHI_PRINTED_LO).sum())} of {len(need_all)}")
+METRICS["delete_hrs_min_phi_needed"] = float(np.nanmin(need_hrs))
+METRICS["delete_hrs_rows_phi_below_printed"] = float((need_hrs < PHI_PRINTED_LO).sum())
+METRICS["phi_implied_dp_rows_min"] = float(need_all.min())
+METRICS["phi_implied_dp_rows_max"] = float(need_all.max())
+METRICS["phi_implied_rows_below_printed"] = float((need_all < PHI_PRINTED_LO).sum())
 METRICS["delete_hrs_rows_unmatched"] = float((delete_results["h_rs"] > 1e-9).sum())
 METRICS["delete_hrs_max_phi_shift_pct"] = float(np.nanmax(np.abs(shift)))
 METRICS["delete_hrs_max_phi_needed"] = float(np.nanmax(phi_needed_by["h_rs"]))
@@ -867,16 +990,16 @@ METRICS["delete_control_beta_half_worst_shortfall_pct"] = float(
 METRICS["delete_hrs_exact_reproduction_resid"] = resid
 
 # %% [markdown]
-# **That is the finding, and the three columns separate it from
-# its near-miss.**
+# **The three columns separate the terms.**
 #
-# - **The solid-to-solid radiation coefficient $h_{rs}$ is untestable on Table 3.**
-#   Every row can be reproduced *exactly* with it deleted, by moving $\varphi$, which
-#   is not a measured quantity but a curve read off a figure. And the compensation is
-#   cheap: the compensating $\varphi$ stays inside **the span the baseline inversion
-#   already occupies** and inside Figure 9's axis on every row (both printed above). So this is not an artefact of a generous search, a reader with only
-#   the paper's own numbers has no way to tell that Eq. (7) is in the model. Setting
-#   $0.1952 \to 0$ in Eq. (7) would change nothing they could detect.
+# - **The solid-to-solid radiation coefficient $h_{rs}$ cannot be found from Table 3.**
+#   With $\varphi$ from the authors' lines it is too small to see; with $\varphi$ free every
+#   row can be reproduced *exactly* without it. The $\varphi$ that absorbs the deletion runs
+#   from 0.0075 <!-- claim: delete_hrs_min_phi_needed --> to 0.054 <!-- claim: delete_hrs_max_phi_needed -->, the
+#   span the undeleted equation needs as well (0.0077 <!-- claim: phi_implied_dp_rows_min --> to
+#   0.058 <!-- claim: phi_implied_dp_rows_max -->). No row needs more than Table 4's highest value, and
+#   7 <!-- claim: delete_hrs_rows_phi_below_printed --> rows lie below its lowest, as
+#   7 <!-- claim: phi_implied_rows_below_printed --> do with the term in place.
 # - **The void-to-void coefficient $h_{rv}$ is barely better.** It resists deletion on
 #   only the printed count of rows, with the printed worst shortfall.
 # - **$\gamma$ is a different case.** Deleting the whole $\gamma(k_g/k_s)$ term is
@@ -887,36 +1010,90 @@ METRICS["delete_hrs_exact_reproduction_resid"] = resid
 #   film, and it
 #   contradicts the paper's own sentence that "the effective thickness of fluid film in
 #   voids seems much smaller than the nominal length of the void". **$\gamma$ is
-#   identifiable from this table; $h_{rs}$ is not.** One of the model's five
-#   ingredients is invisible here, not three.
+#   identifiable from this table; $h_{rs}$ is not.**
 # - **The test is not blind.** The last row is a control: halving the numerator
 #   $\beta(1-\epsilon)$ caps what Eq. (15) can produce however small $\varphi$ gets,
 #   and the test flags the printed count of rows with a large worst shortfall. So when
 #   it flags no row for $h_{rs}$, that is a statement about $h_{rs}$, not about the
 #   test.
-# - The paper's central conclusion, "the radiant heat transfer mechanism was found
-#   to be most effective when the temperature of the bed was higher than 400 °C",
-#   concerns a regime **no row of Table 3 reaches**. The hottest is 300 °C, and most
+# - The paper concludes that "the radiant heat transfer mechanism was found
+#   to be most effective when the temperature of the bed was higher than 400 °C". **No row
+#   of Table 3 reaches that regime.** The hottest is 300 °C, and most
 #   are between 10 and 140 °C.
 #
 # This is the same shape as the defect found on `A1.8`, where every check sat on the
 # dense branch of a branched correlation so two printed constants could be deleted
-# outright. Here the term is not on a dead branch; it is *degenerate with a free
-# parameter*, which is harder to see and has the same consequence.
+# outright. Here the term is not on a dead branch; it is small where the numbers are.
 #
-# **What would break the degeneracy is temperature.** $\varphi$ is a geometric ratio
-# with no temperature dependence, while $h_{rs}$ and $h_{rv}$ both scale as $T^3$. A
-# series of measurements on *one* packing across a temperature range separates them
-# completely. Yagi & Kunii ran exactly that experiment, it is Figures 13 to 17, and
-# Figure 8 from their collaborators, and it is the one part of the paper this page
-# cannot reach, because it is a figure. Section [Reuse](#reuse) says what would
-# change if it became available.
+# ### What Figure 13 adds
+#
+# The authors measured one packing over a wide temperature range, the iron spheres of
+# Figure 13. It is tempting to say that this separates the terms, because $\varphi$ is a
+# geometric ratio and $h_{rs}$ grows as $T^3$. **A temperature sweep alone does not.** At
+# $p = 1$ both coefficients are equal, and for a well conducting solid Eq. (15) tends to
+#
+# $$ \frac{k_e^0}{k_g} \to \frac{\beta(1-\epsilon)}{\varphi}
+#    + \beta(1-\epsilon)\frac{D_p h_{rs}}{k_g} + \beta\epsilon\frac{D_p h_{rv}}{k_g}, $$
+#
+# so leaving out $h_{rs}$ gives the same curve at every temperature when $\beta$ and
+# $\varphi$ are both divided by $\epsilon$. What decides is the size of $\beta$, which the
+# paper bounds: "in practical packed beds $\beta$ takes a limited value between 0.82 and
+# 1.0". The cell fits $\beta$ and $\varphi$ to the points of Figure 13, with and without the
+# term, and without it once more with $\beta$ held to at most 1.
+
+# %%
+BETA_MAX = 1.0          # the paper's upper bound for practical beds, page 374
+
+
+def fig13_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air):
+    """beta and phi of the iron-sphere bed fitted to Figure 13, with and without h_rs."""
+    row = t4[t4.solid == "Iron sphere"].iloc[0]
+
+    def shape(T, on):
+        kg = kgf(T)
+        return lambda phi: e15(row.eps, 1.0, row.gamma, phi, row.Dp_mm * 1e-3,
+                               row.ks_kcal_m_hr_C, kg, on * HS(T), HV(T, row.eps))
+
+    T, y = f13.t_C.values, f13.ke0_over_kg.values
+    names = ("beta", "phi", "rms_pct")
+    M = {}
+    for tag, on, cap in (("hrs", 1.0, np.inf), ("no_hrs", 0.0, np.inf),
+                         ("no_hrs_beta_capped", 0.0, BETA_MAX)):
+        M.update({f"fig13_{tag}_{n}": v
+                  for n, v in zip(names, fit_beta_phi(shape(T, on), y, cap))})
+    del M["fig13_no_hrs_beta_capped_beta"], M["fig13_no_hrs_beta_capped_phi"]
+    # the same fit without h_rs to Eq. (15)'s OWN curve, beta = 0.9, on the same temperatures
+    M["eq15_curve_no_hrs_rms_pct"] = fit_beta_phi(
+        shape(T, 0.0), 0.9 * shape(T, 1.0)(row.phi))[2]
+    return M
+
+
+F13 = fig13_study()
+METRICS.update(F13)
+print(f"Figure 13: {len(f13)} markers, {f13.t_C.min():.0f} to {f13.t_C.max():.0f} degC, iron spheres")
+print(f"  with h_rs                 : beta {F13['fig13_hrs_beta']:.2f}, phi {F13['fig13_hrs_phi']:.3f}, "
+      f"rms {F13['fig13_hrs_rms_pct']:.1f} %")
+print(f"  without h_rs              : beta {F13['fig13_no_hrs_beta']:.2f}, phi {F13['fig13_no_hrs_phi']:.3f}, "
+      f"rms {F13['fig13_no_hrs_rms_pct']:.1f} %")
+print(f"  without h_rs, beta <= {BETA_MAX:g}   : rms {F13['fig13_no_hrs_beta_capped_rms_pct']:.1f} %")
+print(f"without h_rs the equation follows its own complete curve to "
+      f"{F13['eq15_curve_no_hrs_rms_pct']:.2f} % rms when beta and phi are free")
+
+# %% [markdown]
+# **Figure 13 needs $h_{rs}$, and it is the bound on $\beta$ that says so.** With both
+# parameters free the two fits are equally good, but without the term $\beta$ comes out at
+# 1.88 <!-- claim: fig13_no_hrs_beta -->, about twice the largest value the paper allows. With $\beta$
+# at most 1 the scatter rises from 5.5 <!-- claim: fig13_hrs_rms_pct --> % to
+# 14.0 <!-- claim: fig13_no_hrs_beta_capped_rms_pct --> %. A reader who does not accept the bound on
+# $\beta$ cannot draw this conclusion. The fit also takes $p = 1$ and a $\varphi$ that does
+# not change with temperature. It includes the term with $\beta$ =
+# 0.82 <!-- claim: fig13_hrs_beta -->, at the lower end of the paper's range and lower than the 1.0
+# and 0.9 the authors drew.
 #
 # ### What the model does once the terms are switched on
 #
 # Table 4 prints every parameter for the authors' own beds, so Eq. (15) can be
-# evaluated over the full temperature range even though the measurements it was
-# compared with cannot be read. This is **reproduction of the calculated curves**, not
+# evaluated over the full temperature range. This is **reproduction of the calculated curves**, not
 # validation.
 
 # %%
@@ -955,6 +1132,10 @@ print(f"Fine clinker (0.18 mm): radiation is {METRICS['radiation_share_fine_clin
 # > case of poorly conductive solids when the mean temperature of the packed bed is
 # > higher than 400 °C"
 #
+# This sentence is about $h_{rv}$, not $h_{rs}$. The paper names solid-to-solid radiation
+# for the iron spheres only: it "seriously affects the total heat flow in the case of
+# iron spheres". The next cell measures both shares.
+#
 # For the insulating-firebrick spheres, the poorly conductive case, Figure 16,
 # radiation passes half of $k_e^0$ well below 400 °C; for the iron spheres it crosses
 # above it (both crossings printed above). The stated 400 °C sits between the two.
@@ -966,6 +1147,35 @@ print(f"Fine clinker (0.18 mm): radiation is {METRICS['radiation_share_fine_clin
 # $D_p = 0.18$ mm the radiation share stays below half of $k_e^0$ within the air table (the share at its end is printed above):
 
 # %%
+def shares_800(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, T=800.0):
+    """Per cent of ke0 lost at T when h_rs, or h_rv, is left out; packings of 2.6 mm and more."""
+    out = []
+    for _, r in t4[t4.Dp_mm >= 2.6].iterrows():
+        kg = float(kgf(T))
+        ks = r.ks_over_kg_printed * kg if np.isfinite(r.ks_over_kg_printed) else r.ks_kcal_m_hr_C
+        f = lambda a, b: float(e15(r.eps, r.beta, r.gamma, r.phi, r.Dp_mm * 1e-3, ks, kg,
+                                   a * HS(T), b * HV(T, r.eps)))
+        full = f(1, 1)
+        out.append(dict(solid=r.solid, Dp_mm=r.Dp_mm, hrs_pct=100 * (1 - f(0, 1) / full),
+                        hrv_pct=100 * (1 - f(1, 0) / full)))
+    d = pd.DataFrame(out)
+    fe, rest = d[d.solid == "Iron sphere"].iloc[0], d[d.solid != "Iron sphere"]
+    return d, {"iron_hrs_share_800C_pct": float(fe.hrs_pct), "iron_hrv_share_800C_pct": float(fe.hrv_pct),
+               "others_hrs_share_800C_min_pct": float(rest.hrs_pct.min()),
+               "others_hrs_share_800C_max_pct": float(rest.hrs_pct.max()),
+               "others_hrv_share_800C_min_pct": float(rest.hrv_pct.min()),
+               "others_hrv_share_800C_max_pct": float(rest.hrv_pct.max())}
+
+
+sh800, SHM = shares_800()
+METRICS.update(SHM)
+print("per cent of ke0 lost at 800 degC when one radiation term is left out:")
+print(sh800.to_string(index=False, float_format=lambda v: f"{v:.1f}"))
+print(f"iron: h_rs {SHM['iron_hrs_share_800C_pct']:.0f} %, h_rv {SHM['iron_hrv_share_800C_pct']:.0f} %; "
+      f"all others: h_rs {SHM['others_hrs_share_800C_min_pct']:.0f} to "
+      f"{SHM['others_hrs_share_800C_max_pct']:.0f} %, h_rv {SHM['others_hrv_share_800C_min_pct']:.0f} to "
+      f"{SHM['others_hrv_share_800C_max_pct']:.0f} %\n")
+
 fine = t4[(t4.solid == "Cement clinker") & np.isclose(t4.Dp_mm, 0.18)].iloc[0]
 coarse = t4[(t4.solid == "Cement clinker") & np.isclose(t4.Dp_mm, 5.00)].iloc[0]
 iron = t4[t4.solid == "Iron sphere"].iloc[0]
@@ -1005,7 +1215,7 @@ fig.tight_layout(); plt.show()
 # printed maxima, both well short of half. Where the paper's conclusions live, 400 °C
 # and above, the same packings run far higher (the table above).
 #
-# ### The Raschig rings: a prediction with no free parameter
+# ### The Raschig rings: a ratio from geometry
 #
 # Yagi & Kunii treat the rings by *arguing* $\beta$ from geometry rather than fitting
 # it. For a regular stack, radiation crosses three voids to get from A to B, so
@@ -1015,8 +1225,9 @@ fig.tight_layout(); plt.show()
 # for both. The only other difference is the measured voidage, 0.67 against 0.72.
 #
 # The paper then states, of Figure 17, that the randomly packed data lie **about 20 %
-# above** the regularly packed data. Nothing in the two $\beta$ arguments was fitted
-# to that, so it is a genuine prediction.
+# above** the regularly packed data. No parameter was fitted by regression, but the
+# authors write that these factors are "more difficult to select" for rings and that the
+# value of $l_p$ "is assumed", and they chose $\beta$ with the data in hand.
 
 # %%
 reg = t4[t4.solid == "Raschig ring, regularly packed"].iloc[0]
@@ -1029,7 +1240,7 @@ for T in (200.0, 400, 600, 800, 1000):
     print(f"  t = {T:6.0f} degC   regular {a_:6.2f}   random {b_:6.2f}   "
           f"random/regular {b_ / a_:.4f}  ({100 * (b_ / a_ - 1):+.1f} %)")
 rr = sweep(ran, Tp)[0] / sweep(reg, Tp)[0]
-print(f"\nOver 200-1000 degC the model predicts random/regular = "
+print(f"\nOver 200-1000 degC the model gives random/regular = "
       f"{100 * (rr.min() - 1):.1f} to {100 * (rr.max() - 1):.1f} %; the paper says 'about 20% greater'.")
 METRICS["raschig_random_over_regular_at_600C"] = float(sweep(ran, 600.0)[0] / sweep(reg, 600.0)[0])
 METRICS["raschig_random_over_regular_min_pct"] = float(100 * (rr.min() - 1))
@@ -1067,7 +1278,7 @@ METRICS["gamma_printed_decimal_cost_at_400C_pct"] = float(
 # example: three identical deviations looked like confirmation and were identity.
 #
 # So one quantity on this page is computed a second, independent way. Figures 13 to 17
-# each carry, besides the measured scatter this page does not read, a smooth line the
+# each carry, besides the measured points, a smooth line the
 # figure itself labels **"THEORETICAL"** or **"CALCD."**, Yagi & Kunii's own
 # evaluation of Equation (15) from the Table 4 parameters. Reading the ends of those
 # lines off their labelled tick ladders gives 17 numbers that come from the paper and
@@ -1210,8 +1421,6 @@ METRICS["radiation_half_temp_firebrick_sphere_C_ks_over_kg_const"] = T_half_rati
 # So the low-temperature end of Figure 16 says the authors held
 # $k_s/k_g$ fixed at the printed 4.48 for the insulating firebrick, not $k_s$ at 0.20,
 # which is presumably why that is the only row where Table 4 prints the ratio at all.
-# Insulating firebrick really does conduct roughly twice as well at 400 °C as at room
-# temperature, so the choice is physical as well as arithmetic.
 #
 # This page keeps $k_s = 0.20$ as its base case, because that is the column Table 4
 # labels $k_s$ and it is what every other packing uses, and reports the firebrick
@@ -1459,7 +1668,8 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
               rings_ordinary=False, exp_shift=False, t1_shift=False, nu=1, eq15_kind="ok",
               eq13_kind="ok", drop_phi_pair=None, phi_beta=1.0, phi_gamma=1.0,
               swap_hr=False, hrs_kind="ok", hrv_kind="ok", t1_ref15_raschig=False,
-              f12_pad=0.0, method="newton", tol=1e-8, read_err=None):
+              f12_pad=0.0, method="newton", tol=1e-8, read_err=None,
+              tm_solved=False, swap_lines=False, flat_gas=False):
     """Recompute EVERY published metric under an optional injected defect.
 
     Called once with no arguments for the baseline, then once per row of the break
@@ -1591,7 +1801,19 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
     M["forward_from_phi_line_vs_exp_mean_abs_pct"] = float(
         np.mean(np.abs(100*(fwv[hem]/wa_.exp_ke0_over_kg.values[hem] - 1))))
 
+    M.update(table3_study(e15, HS, HV, kgf, swap_lines, flat_gas)[1])
+    M["ks_equals_kg_ratio_eps040"] = float(e15(0.40, 1.0, 1.0, 0.034, 0.0, 1.0, 1.0, 0.0, 0.0))
+    for _f, _names in ((lambda: fig13_study(e15, HS, HV, kgf), F13),
+                       (lambda: shares_800(e15, HS, HV, kgf)[1], SHM)):
+        try:
+            M.update(_f())
+        except ValueError:                      # the best phi lies on the end of its range
+            M.update({k: np.nan for k in _names})
+
     dd2 = wa_[wa_.Dp_mm.notna()]
+    M["phi_implied_dp_rows_min"] = float(dd2.phi_implied.min())
+    M["phi_implied_dp_rows_max"] = float(dd2.phi_implied.max())
+    M["phi_implied_rows_below_printed"] = float((dd2.phi_implied < PHI_PRINTED_LO).sum())
     vr, hr_c = [], []
     for _, r in dd2.iterrows():
         kg, ks, eps, Dp = r.kg, r.ks_kcal_m_hr_C, r.eps, r.Dp_mm*1e-3
@@ -1627,6 +1849,10 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
             nd_ = np.array([pn(r, **kw) for _, r in dd2.iterrows()])
             M[f"delete_{key}_max_phi_needed"] = (float(np.nanmax(nd_)) if np.isfinite(nd_).any()
                                                  else np.nan)
+            if key == "hrs":
+                M["delete_hrs_min_phi_needed"] = (float(np.nanmin(nd_)) if np.isfinite(nd_).any()
+                                                  else np.nan)
+                M["delete_hrs_rows_phi_below_printed"] = float(np.nansum(nd_ < PHI_PRINTED_LO))
             M[f"delete_{key}_rows_phi_above_printed"] = float(np.nansum(nd_ > PHI_PRINTED_HI))
             if key == "gamma":
                 M["delete_gamma_rows_off_fig9_axis"] = float(np.nansum(nd_ > PHI_FIG9_TOP))
@@ -1785,32 +2011,18 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
         return kg*e15(iron.eps, iron.beta, iron.gamma, iron.phi, iron.Dp_mm*1e-3,
                       iron.ks_kcal_m_hr_C, kg, HS(T),
                       HV(T, iron.eps))
-    T_MID = 500.0
-    bi, ns_, kid = [], [], []
-    for dT in (50.0, 100.0, 200.0, 400.0, 600.0, 800.0):
-        Ti_, To_ = T_MID + dT/2, T_MID - dT/2
-        rf_, rc_, T_, Q_ = solve_annulus(400, Ti_, To_, kfun=ke0_i, nu=nu, method=method, tol=tol)
-        vol = 2*np.pi*rc_*np.diff(rf_)
-        vol /= vol.sum()
-        tm_ = float(np.sum(vol*T_))
-        ka = float(Q_[0]/(2*np.pi)*np.log(R_O/R_I)/dT)
-        Tg_ = np.linspace(To_, Ti_, 20001)
-        kid.append(abs(ka/float(np.trapezoid(ke0_i(Tg_), Tg_)/dT) - 1))
-        bi.append(100*(ka/ke0_i(tm_) - 1))
-        ns_.append(float(np.max(np.abs(T_ - np.polyval(np.polyfit(rc_, T_, 1), rc_)))/dT))
-    _, rcc, Tcc, _ = solve_annulus(400, T_MID + 400, T_MID - 400, k_const=1.0, nu=nu)
+    frac = straight_mean_fraction(Di / 2, R_O, nu)
+    M["tm_fraction_straight"] = frac
+    _, rcc, Tcc, _ = solve_annulus(400, 900.0, 100.0, k_const=1.0, nu=nu)
     volc = 2*np.pi*rcc*np.diff(np.linspace(R_I, R_O, 401))
     volc /= volc.sum()
-    M["reduction_bias_swept_min_pct"] = float(np.min(bi))
-    M["reduction_bias_swept_max_pct"] = float(np.max(bi))
-    M["k_app_vs_closed_form_identity"] = float(np.max(kid))
-    M["tm_fraction_of_dT_constant_k"] = float((T_MID + 400 - np.sum(volc*Tcc))/800.0)
+    M["tm_fraction_of_dT_constant_k"] = float((900.0 - np.sum(volc*Tcc))/800.0)
     M["nonstraightness_constant_k"] = float(
         np.max(np.abs(Tcc - np.polyval(np.polyfit(rcc, Tcc, 1), rcc)))/800.0)
-    M["nonstraightness_varK_swept_min"] = float(np.min(ns_))
+    M.update(packing_bias(e15, HS, HV, kgf, frac)[1])
 
-    # --- H2. the same, at the FIVE temperature drops Figure 12 actually shows -----
-    bi12, ns12, dT12, sp12 = [], [], [], []
+    # --- H2. at the FIVE temperature drops Figure 12 actually shows -----
+    bi12, bs12, ns12, dT12, sp12, kid = [], [], [], [], [], []
     for _, q in f12.iterrows():
         Ti_, To_ = float(q.t_inside_C) + f12_pad, float(q.t_outside_C) - f12_pad
         dT = Ti_ - To_
@@ -1820,17 +2032,44 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
         vol = 2*np.pi*rc_*np.diff(rf_)
         vol /= vol.sum()
         ka = float(Q_[0]/(2*np.pi)*np.log(R_O/R_I)/dT)
-        bi12.append(100*(ka/ke0_i(float(np.sum(vol*T_))) - 1))
+        tm_v = float(np.sum(vol*T_))
+        bs12.append(100*(ka/ke0_i(tm_v) - 1))
+        bi12.append(100*(ka/ke0_i(tm_v if tm_solved else Ti_ - frac*dT) - 1))
+        Tg_ = np.linspace(To_, Ti_, 20001)
+        kid.append(abs(ka/float(np.trapezoid(ke0_i(Tg_), Tg_)/dT) - 1))
         ns12.append(float(np.max(np.abs(T_ - np.polyval(np.polyfit(rc_, T_, 1), rc_)))/dT))
     M["fig12_dT_min_C"] = float(np.min(dT12))
     M["fig12_dT_max_C"] = float(np.max(dT12))
     M["reduction_bias_min_pct"] = float(np.min(bi12))
     M["reduction_bias_max_pct"] = float(np.max(bi12))
+    M["reduction_bias_solved_tm_min_pct"] = float(np.min(bs12))
+    M["reduction_bias_solved_tm_max_pct"] = float(np.max(bs12))
+    M["k_app_vs_closed_form_identity"] = float(np.max(kid))
     M["nonstraightness_varK_at_fig12_max"] = float(np.max(ns12))
     M["straightness_factor_at_fig12_min"] = float(
         M["nonstraightness_constant_k"]/np.max(ns12))
     M["annulus_varK_face_spread_max"] = float(np.max(sp12))
     return M
+
+
+def packing_bias(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, frac=None):
+    """The reduction bias of every Table 4 packing at Figure 12's five drops, authors' t_m."""
+    frac = straight_mean_fraction() if frac is None else frac
+    out = []
+    for _, r in t4.iterrows():
+        def k0(T, r=r):
+            kg = kgf(T)
+            ks = r.ks_over_kg_printed * kg if np.isfinite(r.ks_over_kg_printed) else r.ks_kcal_m_hr_C
+            return kg * e15(r.eps, r.beta, r.gamma, r.phi, r.Dp_mm * 1e-3, ks, kg, HS(T), HV(T, r.eps))
+        v = [reduction_bias_pct(k0, float(q.t_inside_C), float(q.t_outside_C), frac)
+             for _, q in f12.iterrows()]
+        out.append(dict(solid=r.solid, Dp_mm=r.Dp_mm, bias_min=min(v), bias_max=max(v)))
+    d = pd.DataFrame(out)
+    fine_, fb_ = d[d.Dp_mm == 0.18], d[d.solid.str.startswith("Insulating")]
+    return d, {"reduction_bias_fine_clinker_min_pct": float(fine_.bias_min.min()),
+               "reduction_bias_fine_clinker_max_pct": float(fine_.bias_max.max()),
+               "reduction_bias_firebrick_min_pct": float(fb_.bias_min.min()),
+               "reduction_bias_firebrick_max_pct": float(fb_.bias_max.max())}
 
 
 BASE = recompute()
@@ -1875,6 +2114,9 @@ INJECTIONS = [
     ("Figure 12's endpoints each read 3 degC out (its stated error)", dict(f12_pad=3.0)),
     ("annulus fixed point stopped at a 0.1 degC step",      dict(method="picard", tol=0.1)),
     ("curve-end reading error +-0.15 read as +-0.015",       dict(read_err=0.015)),
+    ("t_m taken as the volume mean of the solved profile",   dict(tm_solved=True)),
+    ("Figure 9's lines A and B exchanged",                   dict(swap_lines=True)),
+    ("Figure 10's correction for the gas left out",          dict(flat_gas=True)),
 ]
 
 # Each row reruns the whole computation with one defect; the claims each row fails
@@ -1912,10 +2154,10 @@ print(f"{len(INJECTIONS)} defects injected, each a full recompute() of {len(BASE
 #    $p = 1$ evaluation is blind to them; the three $p$-structure rows and the
 #    $p \ne 1$ evaluations exist for that. A branched model evaluated at one point is
 #    guarded at one point.
-# 3. **Whether $\varphi$ is right.** It is inverted from the answer on Table 3 and taken
-#    from Table 4 elsewhere; no injection can distinguish a wrong $\varphi$ from a wrong
-#    $h_{rs}$, and that is the page's headline finding rather than a gap in the table.
-# 4. **Anything about the measured points of Figures 13 to 17**, which are not read here.
+# 3. **Whether $\varphi$ is right.** In the deletion test it is inverted from the answer on Table 3 and it is taken
+#    from Table 4 for the authors' beds; no injection can distinguish a wrong $\varphi$ from a wrong
+#    $h_{rs}$. On Table 3 the check is the recomputation from Figures 9 and 10.
+# 4. **Anything about the measured points of Figures 14 to 17**, which are not read here.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1923,12 +2165,13 @@ print(f"{len(INJECTIONS)} defects injected, each a full recompute() of {len(BASE
 # Most of this page is reproduction. Two things are not, and both come from putting
 # the correlation back inside the measurement it came out of.
 #
-# ### The reduction formula assumes a constant conductivity over a bed whose conductivity triples
+# ### The reduction formula assumes a constant conductivity over a bed whose conductivity varies
 #
 # Equation (19) inverts the *constant-coefficient* cylindrical solution. But $k_e^0$
 # depends on temperature, that is the paper's whole point, and the annulus spans
-# several hundred degrees. Two questions follow, and neither can be answered without
-# solving the variable-coefficient problem.
+# several hundred degrees. Two questions follow: how far the
+# reduction is off, and what profile the bed has. The second needs the
+# variable-coefficient solve.
 #
 # First, a closed-form fact worth stating because it makes the numerical answer
 # checkable: for steady radial conduction, $r\,k\,dT/dr$ is constant, so
@@ -1939,17 +2182,22 @@ print(f"{len(INJECTIONS)} defects injected, each a full recompute() of {len(BASE
 #
 # the average of $k_e^0$ **uniform in temperature**. The abscissa the paper plots it
 # against, however, is $t_m$, "the mean temperature of the packed bed, based on the
-# volume of the solids", a **volume**-weighted average, which for a logarithmic
-# profile sits nowhere near the mid-temperature. The two averages are different
-# functionals of the same profile, and the gap between them is a bias in every point
-# of Figures 13 to 17.
+# volume of the solids". The authors obtain it from a profile they take as straight
+# (page 377: "the distribution seems nearly straight; therefore, the mean temperature of
+# the packed bed $t_m$, based on the volume of the solids, can be obtained easily"). The
+# volume mean of a straight profile is, with $\kappa = D_i/D_0$,
 #
-# **How large a bias depends entirely on $\Delta t$, so $\Delta t$ has to come from the
-# paper and not from a convenient sweep.** Figure 12 prints five radial profiles on a
+# $$ t_m = T_i - \frac{\tfrac23\,\frac{1-\kappa^3}{1-\kappa^2} - \kappa}{1-\kappa}\,\Delta t , $$
+#
+# which lies 0.599 <!-- claim: tm_fraction_straight --> of the drop from the hot face, not halfway,
+# because the outer part of an annulus holds more of the bed. The two averages differ,
+# and the gap between them is a bias in every point the authors plot.
+#
+# **The size of the bias depends on the bed and on $\Delta t$, so $\Delta t$ has to come from
+# the paper.** Figure 12 prints five radial profiles on a
 # labelled 0–900 °C ordinate; their endpoints give the temperature drops the apparatus
-# actually ran. Those are the conditions the headline number below is quoted at. A
-# sweep to $\Delta t = 800$ °C is reported afterwards, and labelled for what it is: an
-# **extrapolation about three times past anything in Figure 12**.
+# actually ran. Those are the conditions used below. The caption of Figure 12 does not
+# name the packing.
 
 # %%
 iron_sphere_row = t4[t4.solid == "Iron sphere"].iloc[0]
@@ -1960,11 +2208,19 @@ set_iron_sphere_row(iron_sphere_row)
 red12 = pd.DataFrame([reduction_row(float(q.t_inside_C), float(q.t_outside_C))
                       for _, q in f12.iterrows()])
 print("The apparatus as Figure 12 shows it running -- endpoints read off its labelled ordinate:")
-print(red12[["t_out", "t_in", "dT", "tm_varK", "k_app", "k_at_tm", "bias_pct",
-             "nonstraight_varK"]].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+print(red12[["t_out", "t_in", "dT", "tm_straight", "tm_varK", "k_app", "k_at_tm", "bias_pct",
+             "bias_solved_pct", "nonstraight_varK"]].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 print(f"\ntemperature drop across the bed: {red12.dT.min():.0f} to {red12.dT.max():.0f} degC")
-print(f"reported point bias k_app / ke0(t_m) - 1: {red12.bias_pct.min():+.1f} % to "
-      f"{red12.bias_pct.max():+.1f} % -- nearly CONSTANT over the whole 0-1000 degC range")
+print(f"bias k_app / ke0(t_m) - 1 with the authors' t_m (volume mean of a straight profile, "
+      f"{straight_mean_fraction():.4f} of the drop from the hot face): "
+      f"{red12.bias_pct.min():+.1f} % to {red12.bias_pct.max():+.1f} %")
+print(f"with the volume mean of the solved profile instead ("
+      f"{((red12.t_in - red12.tm_varK) / red12.dT).min():.3f} to "
+      f"{((red12.t_in - red12.tm_varK) / red12.dT).max():.3f} of the drop): "
+      f"{red12.bias_solved_pct.min():+.1f} % to {red12.bias_solved_pct.max():+.1f} %")
+METRICS["tm_fraction_straight"] = straight_mean_fraction()
+METRICS["reduction_bias_solved_tm_min_pct"] = float(red12.bias_solved_pct.min())
+METRICS["reduction_bias_solved_tm_max_pct"] = float(red12.bias_solved_pct.max())
 METRICS["fig12_dT_min_C"] = float(red12.dT.min())
 METRICS["fig12_dT_max_C"] = float(red12.dT.max())
 METRICS["reduction_bias_min_pct"] = float(red12.bias_pct.min())
@@ -1973,51 +2229,38 @@ METRICS["annulus_varK_face_spread_max"] = float(red12.face_spread.max())
 print(f"heat rate through every face of each run: largest spread "
       f"{METRICS['annulus_varK_face_spread_max']:.1e} of the rate (energy balance of the Newton solve)")
 
-# --- 2. the same swept far past it, as a sensitivity, NOT as a reported condition ---
-T_MID = 500.0    # an arbitrary mid-point; the sweep below is an extrapolation, see the text
-red = pd.DataFrame([reduction_row(T_MID + dT / 2, T_MID - dT / 2)
-                    for dT in (50.0, 100, 200, 400, 600, 800)])
-print(f"\nSwept over dt = 50 to 800 degC about t_m = {T_MID:.0f} degC. Only the first three rows "
-      f"are inside\nFigure 12's range; the last is about 3x the largest drop the paper shows.")
-print(red[["dT", "tm_varK", "tm_constK", "k_app", "k_app_closed", "k_at_tm", "bias_pct",
-           "nonstraight_varK", "nonstraight_constK"]].to_string(
-    index=False, float_format=lambda v: f"{v:.4f}"))
-print(f"\npymrm k_app vs the closed-form T-average identity: max rel dev "
-      f"{np.max(np.abs(red.k_app / red.k_app_closed - 1)):.2e}")
-print(f"volume-weighted t_m for CONSTANT k sits at "
-      f"{(T_MID + red.dT / 2 - red.tm_constK).div(red.dT).iloc[0]:.4f} of dT below the hot face, "
-      f"independently of dT")
-i_lo, i_hi = int(red.bias_pct.argmin()), int(red.bias_pct.argmax())   # rows of the named dT sweep
-print(f"EXTRAPOLATED bias over that sweep: {red.bias_pct.min():+.1f} % at dT = "
-      f"{red.dT.iloc[i_lo]:.0f} to {red.bias_pct.max():+.1f} % at dT = "
-      f"{red.dT.iloc[i_hi]:.0f} degC")
-METRICS["reduction_bias_swept_min_pct"] = float(red.bias_pct.min())
-METRICS["reduction_bias_swept_max_pct"] = float(red.bias_pct.max())
-METRICS["k_app_vs_closed_form_identity"] = float(np.max(np.abs(red.k_app / red.k_app_closed - 1)))
-METRICS["tm_fraction_of_dT_constant_k"] = float((T_MID + red.dT / 2 - red.tm_constK).div(red.dT).iloc[0])
+METRICS["k_app_vs_closed_form_identity"] = float(np.max(np.abs(red12.k_app / red12.k_app_closed - 1)))
+print(f"pymrm k_app vs the closed-form T-average: max rel dev "
+      f"{METRICS['k_app_vs_closed_form_identity']:.2e}")
+_c = red12.iloc[0]
+METRICS["tm_fraction_of_dT_constant_k"] = float((_c.t_in - _c.tm_constK) / _c.dT)
+print(f"a CONSTANT k (logarithmic profile) would put the volume mean at "
+      f"{METRICS['tm_fraction_of_dT_constant_k']:.4f} of the drop")
+
+# --- 2. the other packings, at the same five drops, from the closed form of k_app -----
+bias_by_packing, PBM = packing_bias()
+METRICS.update(PBM)
+print("\nthe same bias for every packing of Table 4, authors' t_m, per cent over the five drops:")
+print(bias_by_packing.to_string(index=False, float_format=lambda v: f"{v:.2f}"))
 
 # %% [markdown]
-# So a bed that obeys Equation (15) *exactly*, measured in Yagi &
-# Kunii's own apparatus and reduced with their own Equation (19), plots **above** the
-# Equation (15) curve, by a nearly constant offset (the printed range) over every
-# condition Figure 12 shows. That is a more useful result than a range, and a
-# better-behaved one: a uniform offset applies to every
-# point of Figures 13 to 17 rather than growing with the abscissa.
+# So a bed of iron spheres that obeys Equation (15) *exactly*, measured in Yagi &
+# Kunii's own apparatus, reduced with their own Equation (19) and plotted at their own
+# mean temperature, lies **above** the Equation (15) curve by the printed range at every
+# drop Figure 12 shows. The volume mean of the *solved* profile lies lower than that of a
+# straight one, so with it the offset would be larger; that is not the abscissa the
+# authors describe.
 #
-# The offset is entirely in the data reduction: the ordinate is a temperature-weighted
-# mean of $k_e^0$ and the abscissa is a volume-weighted mean temperature, and for a
-# logarithmic profile the volume-weighted mean sits 0.703 of the way from the hot face
-# to the cold one, well below the mid-temperature.
+# **The offset depends on the packing.** At the same five drops it is
+# 1.5 <!-- claim: reduction_bias_fine_clinker_min_pct --> to 3.1 <!-- claim: reduction_bias_fine_clinker_max_pct --> %
+# for the 0.18 mm clinker and 8.3 <!-- claim: reduction_bias_firebrick_min_pct --> to
+# 11.5 <!-- claim: reduction_bias_firebrick_max_pct --> % for the insulating firebrick, because it
+# follows the curvature and slope of $k_e^0(T)$. The drops of the beds behind Figures 14 to
+# 17 are not printed, so no single number can be subtracted from those figures.
 #
-# **The swept range printed above is the same calculation taken from
-# $\Delta t = 50$ to 800 °C.** It is kept as a sensitivity, because it
-# shows the mechanism, but 800 °C is roughly three times the largest drop in the
-# paper's own Figure 12 and $t_m = 500$ °C was an arbitrary choice. No number quoted as
-# a property of this apparatus should come from that end of the sweep.
-#
-# None of this says the paper is wrong. It says that agreement in Figures 13 to 17 at
-# the few-per-cent level would be surprising rather than reassuring, and that anyone
-# re-using those figures as data should subtract that offset.
+# The offset is entirely in the data reduction. It does not say the paper is wrong. It
+# says that agreement within a few per cent in Figures 13 to 17 is not evidence at that
+# level.
 #
 # ### The straightness the authors noticed is itself a measurement
 #
@@ -2034,26 +2277,18 @@ METRICS["tm_fraction_of_dT_constant_k"] = float((T_MID + red.dT / 2 - red.tm_con
 
 # %%
 print(f"maximum departure from a straight line, as a fraction of dt:")
-print(f"  constant k_e0 (any dt)                     : {red.nonstraight_constK.iloc[0]:.4f}")
+print(f"  constant k_e0 (any dt)                     : {red12.nonstraight_constK.iloc[0]:.4f}")
 for _, r in red12.iterrows():
     print(f"  Eq.(15) k_e0(T), dt = {r.dT:5.0f}  [Figure 12] : {r.nonstraight_varK:.4f}")
-for _, r in red.iterrows():
-    tag = "" if r.dT <= red12.dT.max() else "  <- beyond Figure 12"
-    print(f"  Eq.(15) k_e0(T), dt = {r.dT:5.0f}  [swept]     : {r.nonstraight_varK:.4f}{tag}")
 f12_worst = float(red12.nonstraight_varK.max())
 print(f"\nAt the drops Figure 12 shows ({red12.dT.min():.0f}-{red12.dT.max():.0f} degC), Eq. (15) "
       f"gives {red12.nonstraight_varK.min():.4f} to {f12_worst:.4f} of dt against\n"
-      f"{red.nonstraight_constK.iloc[0]:.4f} for a constant-conductivity bed -- a factor of "
-      f"{red.nonstraight_constK.iloc[0] / f12_worst:.1f} to "
-      f"{red.nonstraight_constK.iloc[0] / red12.nonstraight_varK.min():.1f} straighter.")
-best = red.loc[red.nonstraight_varK.idxmin()]
-print(f"The swept minimum is {best.nonstraight_varK:.4f} at dt = {best.dT:.0f} degC -- a factor of "
-      f"{red.nonstraight_constK.iloc[0] / best.nonstraight_varK:.1f}, but at a\ncondition Figure 12 "
-      f"does not contain. Quoting that factor for this apparatus would be extrapolation.")
-METRICS["nonstraightness_constant_k"] = float(red.nonstraight_constK.iloc[0])
-METRICS["nonstraightness_varK_swept_min"] = float(red.nonstraight_varK.min())
+      f"{red12.nonstraight_constK.iloc[0]:.4f} for a constant-conductivity bed -- a factor of "
+      f"{red12.nonstraight_constK.iloc[0] / f12_worst:.1f} to "
+      f"{red12.nonstraight_constK.iloc[0] / red12.nonstraight_varK.min():.1f} straighter.")
+METRICS["nonstraightness_constant_k"] = float(red12.nonstraight_constK.iloc[0])
 METRICS["nonstraightness_varK_at_fig12_max"] = f12_worst
-METRICS["straightness_factor_at_fig12_min"] = float(red.nonstraight_constK.iloc[0] / f12_worst)
+METRICS["straightness_factor_at_fig12_min"] = float(red12.nonstraight_constK.iloc[0] / f12_worst)
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.0))
 for k, c in zip((0, 2, 4), ("C0", "C1", "C2")):
@@ -2068,14 +2303,13 @@ for k, c in zip((0, 2, 4), ("C0", "C1", "C2")):
 ax[0].plot([0, 1], [1, 0], "k:", lw=1.0, label="straight")
 ax[0].set_xlabel("$(r-r_i)/(r_o-r_i)$"); ax[0].set_ylabel(r"$(T-T_o)/\Delta t$")
 ax[0].set_title("dashed = constant $k_e^0$ (logarithmic)"); ax[0].legend(fontsize=7)
-ax[1].plot(red.dT, red.bias_pct, "o-", color="0.5", label="swept about $t_m$ = 500 °C")
-ax[1].plot(red12.dT, red12.bias_pct, "s", color="C3", ms=7,
-           label="Figure 12's own five runs")
-ax[1].axvspan(red12.dT.min(), red12.dT.max(), color="0.88", zorder=0)
-ax[1].text(red12.dT.mean(), 3, "Figure 12", fontsize=8, ha="center")
-ax[1].set_xlabel(r"$\Delta t$ across the bed, °C")
-ax[1].set_ylabel(r"$k_{\rm app}/k_e^0(t_m) - 1$, %")
-ax[1].set_title("bias built into Eq. (19)'s reduction"); ax[1].legend(fontsize=7)
+yb = np.arange(len(bias_by_packing))
+ax[1].barh(yb, bias_by_packing.bias_max - bias_by_packing.bias_min, left=bias_by_packing.bias_min,
+           height=0.6, color="C0")
+ax[1].set_yticks(yb, [f"{q.solid}, {q.Dp_mm:g} mm" for q in bias_by_packing.itertuples()], fontsize=7)
+ax[1].invert_yaxis(); ax[1].set_xlim(0, None)
+ax[1].set_xlabel(r"$k_{\rm app}/k_e^0(t_m) - 1$, %, over Figure 12's five drops")
+ax[1].set_title("bias of the reduction, authors' $t_m$")
 for a in ax:
     a.grid(alpha=0.3)
 fig.tight_layout(); plt.show()
@@ -2085,22 +2319,19 @@ fig.tight_layout(); plt.show()
 #
 # - **Against a constant conductivity: strong.** A constant-$k_e^0$ annulus at this
 #   bore ratio departs from a straight line by the printed fraction of the
-#   temperature drop, at every $\Delta t$. Figure 12's profiles do not look like that,
-#   and no reading of the figure's abscissa changes it.
+#   temperature drop, at every $\Delta t$. Figure 12's profiles do not look like that.
+#   This assumes that the unlabelled abscissa is the radius, as the authors' use of it for
+#   $t_m$ implies; on a logarithmic axis a constant conductivity would be straight.
 # - **For Equation (15) specifically: partial.** At the drops Figure 12 shows, Eq. (15)
-#   brings the departure down only by the printed factor, well short of the factor the
-#   swept minimum would suggest. Eq. (15)'s profile is still visibly bowed. Something
-#   makes the real bed straighter than Eq. (15) predicts, and this page does not know
-#   what.
-#
-# Quoting the swept factor for this apparatus would be taking the best point of a
-# sweep and attaching it to a condition the paper never ran.
+#   brings the departure down only by the printed factor. Eq. (15)'s profile is still
+#   visibly bowed. Something makes the real bed straighter than Eq. (15) predicts, and this
+#   page does not know what.
 #
 # ### Closing the assertion gap
 #
 # `recompute()` runs before these last cells, so its first assertion covers only the
 # numbers defined up to that point. The ones defined here are checked against it now,
-# at the same tolerance. Without this cell a change to `n=400` or to the sweep above
+# at the same tolerance. Without this cell a change to `n=400`
 # would leave the break rows testing a different computation from the published one.
 
 # %%
@@ -2138,9 +2369,8 @@ def bias_ladder(ns=(100, 200, 400, 800), n_pub=400, nu=1, kfun=None, row=RUN_LAS
 
     def bias(n):
         _, r_c, T, Qp = solve_annulus(n, Ti, To, kfun=kfun, nu=nu)
-        vol = 2 * np.pi * r_c * (R_O - R_I) / n
         k_app = Qp[0] / (2 * np.pi) * np.log(R_O / R_I) / (Ti - To)
-        return float(100 * (k_app / kfun(np.sum(vol * T) / vol.sum()) - 1))
+        return float(100 * (k_app / kfun(Ti - straight_mean_fraction(nu=nu) * (Ti - To)) - 1))
 
     vals = {n: bias(n) for n in sorted(set(ns) | {n_pub})}
     study = observed_orders(lambda n: vals[n], ns)
@@ -2216,9 +2446,11 @@ METRICS.update(STUDY)
 # ### Honestly, what is not added
 #
 # Everything else on this page is reproduction or bookkeeping. The correlation is
-# not improved, no constant is re-fitted, and no new data are brought to it. The
+# not improved. The two parameters fitted to Figure 13 test a term and are not a
+# recommendation, and with the authors' $t_m$ the bias itself follows from the closed form
+# of $k_{\rm app}$ without a solver. The
 # model is algebra and pymrm is not needed to evaluate it, `nu=1` earns its place
-# only in the apparatus, which is where the two results above live.
+# only in the apparatus: it confirms $k_{\rm app}$ and gives the profile and its volume mean.
 
 # %% [markdown]
 # ## Claims
@@ -2291,6 +2523,12 @@ _need = {k: v[np.isfinite(v)] for k, v in phi_needed_by.items()}
 cnt["delete_hrs_rows_phi_above_printed"] = claims.count(
     "delete_hrs_rows_phi_above_printed", _need["h_rs"], PHI_PRINTED_HI, min_margin=0.02,
     note="phi needed above Table 4's largest printed phi")
+cnt["delete_hrs_rows_phi_below_printed"] = claims.count(
+    "delete_hrs_rows_phi_below_printed", _need["h_rs"], PHI_PRINTED_LO, above=False,
+    min_margin=0.002, note="phi needed below Table 4's smallest printed phi")
+cnt["phi_implied_rows_below_printed"] = claims.count(
+    "phi_implied_rows_below_printed", dec.phi_implied.values, PHI_PRINTED_LO, above=False,
+    min_margin=0.002, note="phi of the full equation below Table 4's smallest printed phi")
 cnt["delete_gamma_rows_phi_above_printed"] = claims.count(
     "delete_gamma_rows_phi_above_printed", _need["gamma(kg/ks)"], PHI_PRINTED_HI, min_margin=0.01,
     note="phi needed above Table 4's largest printed phi")
@@ -2362,7 +2600,7 @@ study_row("bias published from 50 cells", bias_ladder(n_pub=50))
 study_row("Cartesian bed with a constant k, where the scheme is exact",
           bias_ladder(nu=0, kfun=_flat))
 study_row("fixed point stopped at a 1e-3 degC step", picard_study(tol=1e-3))
-study_row("fixed point run on the swept 800 degC drop",
+study_row("fixed point run on an 800 degC drop",
           picard_study(row=pd.Series(dict(t_inside_C=900.0, t_outside_C=100.0))))
 study_row("fixed point stall measured at 400 cells", picard_study(n_stall=400))
 
@@ -2391,34 +2629,35 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # additive, cheap, and its temperature dependence is physically motivated rather than
 # fitted.
 #
-# **Before you trust the radiation terms, know what is behind them.** On the only
-# table of numbers in the paper, the solid-to-solid coefficient $h_{rs}$ is
-# degenerate with $\varphi$ and can be deleted without changing a single reproduced
-# value, and the $\varphi$ that absorbs it never leaves Table 4's own printed band,
-# so the degeneracy is real and not an artefact of a wide search. The void-to-void
-# coefficient $h_{rv}$ resists deletion on 2 rows of 14. $\gamma$, by contrast, *is*
-# identifiable: deleting it demands $\varphi$ up to 0.42, twelve of the fourteen rows
-# above every printed value and two off the top of Figure 9's axis. The
-# evidence for the radiation mechanism is in Figures 13–17, a temperature sweep on
-# one packing at a time, which is exactly what separates a $T^3$ term from a constant
-# geometric ratio, and this page does not read them. Treat the radiation terms as
-# *supported by evidence this page has not examined*, not as validated here.
+# **Do not use it when $k_s$ is close to $k_g$.** It has no conduction through the open
+# void, so for $k_s = k_g$ it gives 0.58 <!-- claim: ks_equals_kg_ratio_eps040 --> at $\epsilon = 0.40$
+# instead of 1. The omitted path is of the order of $\epsilon k_g$, which stops mattering
+# once $k_e^0$ is many times $k_g$.
 #
-# **$\varphi$ is the parameter that will bite you.** It is not measurable
-# independently, the paper supplies it only as a figure, and at $\epsilon = 0.40$ the
-# paper's own calculated column implies values spanning the factor printed in the
-# Validation section, a much smaller one once the one pathological row (reference 5's 12.7 mm Celite bed, the paper's worst
-# calculation) is dropped. If you need a number, Table 4's printed pairs, 0.034 at
-# $\epsilon = 0.40$, 0.040 at 0.43, 0.050 at 0.50, 0.060 at 0.54, are the defensible
-# source, and the exponential fit through them reproduces all four within the residual
-# it prints.
+# **Know what is behind the radiation terms.** Table 3 cannot test the solid-to-solid
+# coefficient $h_{rs}$, which is too small there. The iron spheres of Figure 13 need it as
+# long as $\beta$ is held at or below 1. At 800 °C it carries
+# 40 <!-- claim: iron_hrs_share_800C_pct --> % of $k_e^0$ for those spheres. For the other packings of
+# 2.6 mm and more it carries 1.0 <!-- claim: others_hrs_share_800C_min_pct --> to
+# 19 <!-- claim: others_hrs_share_800C_max_pct --> %, and void-to-void radiation $h_{rv}$ carries
+# 42 <!-- claim: others_hrv_share_800C_min_pct --> to 86 <!-- claim: others_hrv_share_800C_max_pct --> %. The
+# evidence for $h_{rv}$ in those beds is in Figures 14 to 17, whose points this page does
+# not read.
+#
+# **Take $\varphi$ from the authors' lines, and correct it for the gas.** For spheres and
+# cylinders in air Table 4 prints 0.034 at $\epsilon = 0.40$, 0.040 at 0.43, 0.050 at 0.50
+# and 0.060 at 0.54. For granular solids line A of Figure 9 reproduces the authors' own
+# calculations better. **These values are for air.** Figure 10 gives
+# the correction for another fluid, about $k_g/k_{air}$ to the power 0.35 <!-- claim: fig10_exponent -->: a factor
+# 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel
+# spheres in hydrogen, without radiation, come out a factor
+# 1.9 <!-- claim: steel_H2_air_phi_over_fig10_phi --> too high with the value for air.
 #
 # **For insulating firebrick, use the printed $k_s/k_g$, not the printed $k_s$.**
 # Table 4 gives that ratio for the firebrick rows and an em dash for every other
 # packing, and the low-temperature end of Figure 16 shows why: holding $k_s = 0.20$
 # misses the authors' own curve badly there, while holding $k_s/k_g = 4.48$
-# matches it to a few per cent (both printed in that section). Insulating firebrick's conductivity really does climb
-# with temperature.
+# matches it to a few per cent (both printed in that section).
 #
 # **Two printed defects to carry.** Equation (17) is a factor of two low, it prints
 # $\pi l$ where the cylindrical solution requires $2\pi l$, and the paper's own
@@ -2427,11 +2666,15 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ratio, so the paper's own calculations are unaffected, but using the decimal shifts
 # $k_e^0/k_g$ by the printed amount at 400 °C.
 #
-# **Equation (19)'s reduction carries a bias, about ten per cent for this apparatus.**
-# The combination of a temperature-averaged ordinate and a volume-averaged abscissa
-# means a bed obeying Eq. (15) exactly plots high by the printed range at *every*
-# condition Figure 12 shows. It grows much larger only if $\Delta t$ is pushed far past
-# anything the paper ran. If you re-use Figures 13 to 17 as data, subtract that offset; if you run a bed
+# **Equation (19)'s reduction carries a bias that depends on the bed.** Its ordinate is a
+# temperature average and its abscissa the volume mean of a straight profile, so a bed
+# obeying Eq. (15) exactly plots high at *every* drop Figure 12 shows: by
+# 6.2 <!-- claim: reduction_bias_min_pct --> to 7.6 <!-- claim: reduction_bias_max_pct --> % for iron spheres,
+# 1.5 <!-- claim: reduction_bias_fine_clinker_min_pct --> to 3.1 <!-- claim: reduction_bias_fine_clinker_max_pct --> %
+# for the 0.18 mm clinker and 8.3 <!-- claim: reduction_bias_firebrick_min_pct --> to
+# 11.5 <!-- claim: reduction_bias_firebrick_max_pct --> % for the insulating firebrick. Compute it for the
+# bed and the drop in question with `reduction_bias_pct(kfun, Ti, To,
+# straight_mean_fraction())`; do not subtract one number from Figures 13 to 17. If you run a bed
 # with a much larger drop, solve the variable-coefficient problem instead: it is the
 # `solve_annulus` above, a Newton solve whose bias is on a cell ladder in the section
 # on the variable-conductivity solve. Its fixed-point route stops falling at the
@@ -2444,12 +2687,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # flow term of Eq. (6) is the same lateral-mixing physics `A2.5` treats as axial
 # dispersion.
 #
-# **What would unblock the rest of this case.** The *measured points* of Figures 13 to
-# 17, digitised with a maintainer review, would turn the radiation terms from
-# *unexamined* into *tested*, they are single-packing temperature sweeps, which is
-# exactly the experiment that breaks the $\varphi$/$h_{rs}$ degeneracy. The theoretical
-# curves this page does read cannot do that job: they are the model's own output, so
-# comparing against them tests the transcription, not the physics. Adding the deposited
+# **What would extend this case.** The *measured points* of Figures 14 to 17, digitised with
+# a maintainer review, would test the void-to-void term on poor conductors. The
+# theoretical curves this page reads cannot do that job: they are the model's own output,
+# so comparing against them tests the transcription, not the physics. The deposited
 # tabular material
 # (American Documentation Institute document 5305) would do the same without any
 # figure work. Ranz's 1952 paper would let Equation (1) be checked against its own

@@ -1,0 +1,44 @@
+dataset_id: yagi-kunii-1957-figures9-10-lines
+title: "Figures 9 and 10 - the authors' lines for the film thickness phi"
+status: complete
+
+source:
+  authors:
+    - "Yagi, Sakae"
+    - "Kunii, Daizo"
+  year: 1957
+  container: "AIChE Journal 3(3) 373-381"
+  doi: 10.1002/aic.690030317
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+acquisition:
+  method: figure-lines
+  figure: "Figures 9 and 10, journal page 376"
+  tool: "poppler pdfimages (native 300 ppi bilevel image) and numpy"
+  procedure: >
+    Both axes calibrated by an affine fit through the frame and grid lines, largest
+    residual 0.003 decades. For every pixel column of a line the centroid of the ink run
+    was taken, columns covered by markers rejected, and a straight line fitted (scatter
+    0.3 px). The two ends of the traced part are recorded.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: >
+    About 4 % in y and 1 % in x. A second reading by eye gives lines A and B 2 % higher
+    at a fraction void of 0.40, with the same slope to 1 %; the four values the authors
+    took from line B for their Table 4 differ from this trace by at most 4 %.
+
+provenance_of_the_measurements: >
+  NOT measurements. The lines are the authors' correlation of phi values they computed
+  with Eq. (15) or (16) from the beds of Table 2 (steel, lead, Carborundum, quartz).
+
+known_issues:
+  - "The paper assigns line B to spheres and cylinders (page 376). It does not say in
+     words what line A is for; the markers on it are mostly the granular solids."
+
+columns:
+  - {name: figure, unit: "-", description: "journal figure number"}
+  - {name: kind, unit: "-", description: "line_end or gas"}
+  - {name: item, unit: "-", description: "line label, or the fluid of a vertical line in Figure 10"}
+  - {name: x, unit: "-", description: "fraction void (Figure 9) or kg/kair (Figure 10)"}
+  - {name: y, unit: "-", description: "phi (Figure 9) or phi/phi_air (Figure 10); blank for kind gas"}
