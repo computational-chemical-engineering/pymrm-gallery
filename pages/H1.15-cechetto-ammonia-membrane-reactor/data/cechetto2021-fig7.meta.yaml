@@ -1,0 +1,47 @@
+dataset_id: cechetto2021-fig7
+title: 'Fig. 7 of Cechetto et al. (2021): vacuum runs against pressure'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Cechetto, V.
+  - Di Felice, L.
+  - Medrano, J. A.
+  - Makhloufi, C.
+  - Zuniga, J.
+  - Gallucci, F.
+  year: 2021
+  title: H2 production via ammonia decomposition in a catalytic membrane reactor
+  container: Fuel Processing Technology 216, 106772
+  doi: 10.1016/j.fuproc.2021.106772
+  access: Open access. The PDF is held outside the repository; no PDF and no page image is stored here.
+  licence: CC BY 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi (native figure image)
+  figure: Fig. 7, p. 6
+  tool: poppler pdfimages + the script digitise_cechetto.py (numpy, PIL), kept in the build notes (gallery-p-notes/h115_data/),
+    not in the repository
+  procedure: marker centroids of one colour, linear axes between the frame lines
+  operator: planner (Claude Opus 5.6, assisted)
+  date: '2026-12-22'
+  estimated_error: recovery 0.02 points, conversion 0.0005 points, purity 0.0001 points, NH3 0.1 ppm (about 1 px)
+conditions: 450 C, 0.5 L_N/min, vacuum on the permeate side (pressure not printed), double-sealed membrane.
+columns:
+- name: P_bar
+  unit: bar
+  description: retentate pressure, absolute
+- name: X_NH3_pct
+  unit: '%'
+  description: ammonia conversion
+- name: H2_recovery_pct
+  unit: '%'
+  description: hydrogen recovery, permeated over hydrogen fed as ammonia
+- name: H2_purity_pct
+  unit: '%'
+  description: hydrogen purity of the permeate
+- name: NH3_permeate_ppm
+  unit: ppm
+  description: ammonia in the permeate

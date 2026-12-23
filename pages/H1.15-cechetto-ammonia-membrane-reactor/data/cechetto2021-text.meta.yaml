@@ -1,0 +1,49 @@
+dataset_id: cechetto2021-text
+title: Values printed in the text of Cechetto et al. (2021)
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed table or text values
+source:
+  authors:
+  - Cechetto, V.
+  - Di Felice, L.
+  - Medrano, J. A.
+  - Makhloufi, C.
+  - Zuniga, J.
+  - Gallucci, F.
+  year: 2021
+  title: H2 production via ammonia decomposition in a catalytic membrane reactor
+  container: Fuel Processing Technology 216, 106772
+  doi: 10.1016/j.fuproc.2021.106772
+  access: Open access. The PDF is held outside the repository; no PDF and no page image is stored here.
+  licence: CC BY 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: as printed
+  figure: text on Figs. 5 and 6 (p. 6) and on Fig. 8 (p. 7)
+  procedure: typed from the 300 ppi page image, then compared with the page image again
+  operator: planner (Claude Opus 5.6, assisted); compared with the page image again by the builder
+  date: '2026-12-23'
+  estimated_error: rounding of the printed digits; the paper prints no measurement uncertainty
+conditions: '450 C. Recoveries: double-sealed membrane. Purities at 1 L_N/min: double-sealed and dead-end; the sentence
+  gives no pressure.'
+columns:
+- name: quantity
+  unit: '-'
+  description: what the value is
+- name: P_bar
+  unit: bar
+  description: retentate pressure, absolute
+- name: feed_LN_min
+  unit: L_N/min
+  description: ammonia feed
+- name: permeate
+  unit: '-'
+  description: 'permeate side: atmospheric or vacuum (pressure of the vacuum runs not printed)'
+- name: value_pct
+  unit: '%'
+  description: printed value
+- name: page
+  unit: '-'
+  description: printed page

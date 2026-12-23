@@ -1,0 +1,52 @@
+dataset_id: cechetto2021-table5
+title: 'Table 5 of Cechetto et al. (2021): the columns "This work"'
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed table or text values
+source:
+  authors:
+  - Cechetto, V.
+  - Di Felice, L.
+  - Medrano, J. A.
+  - Makhloufi, C.
+  - Zuniga, J.
+  - Gallucci, F.
+  year: 2021
+  title: H2 production via ammonia decomposition in a catalytic membrane reactor
+  container: Fuel Processing Technology 216, 106772
+  doi: 10.1016/j.fuproc.2021.106772
+  access: Open access. The PDF is held outside the repository; no PDF and no page image is stored here.
+  licence: CC BY 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: 0.1 point in conversion and recovery, 0.001 point in purity, as printed
+  figure: Table 5, p. 7
+  procedure: typed from the 300 ppi page image, then compared with the page image again
+  operator: planner (Claude Opus 5.6, assisted); compared with the page image again by the builder
+  date: '2026-12-23'
+  estimated_error: rounding of the printed digits; the paper prints no measurement uncertainty
+conditions: 4 bar(a), 0.5 L_N/min, dead-end membrane (202 mm).
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: X_equilibrium_pct
+  unit: '%'
+  description: equilibrium conversion without membrane
+- name: X_no_membrane_pct
+  unit: '%'
+  description: conversion of the bed without membrane
+- name: X_atmospheric_pct
+  unit: '%'
+  description: conversion, permeate atmospheric
+- name: X_vacuum_pct
+  unit: '%'
+  description: conversion, permeate under vacuum
+- name: R_atmospheric_pct
+  unit: '%'
+  description: hydrogen recovery, permeate atmospheric
+- name: R_vacuum_pct
+  unit: '%'
+  description: hydrogen recovery, permeate under vacuum
+notes: Fig. 2 shows the same runs. The permeate pressure under vacuum is not printed.

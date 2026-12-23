@@ -1,0 +1,43 @@
+dataset_id: cechetto2021-table3
+title: 'Table 3 of Cechetto et al. (2021): conversion, recovery and purity against pressure'
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed table or text values
+source:
+  authors:
+  - Cechetto, V.
+  - Di Felice, L.
+  - Medrano, J. A.
+  - Makhloufi, C.
+  - Zuniga, J.
+  - Gallucci, F.
+  year: 2021
+  title: H2 production via ammonia decomposition in a catalytic membrane reactor
+  container: Fuel Processing Technology 216, 106772
+  doi: 10.1016/j.fuproc.2021.106772
+  access: Open access. The PDF is held outside the repository; no PDF and no page image is stored here.
+  licence: CC BY 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: 0.1 point in conversion and recovery, 0.001 point in purity, as printed
+  figure: Table 3, p. 5
+  procedure: typed from the 300 ppi page image, then compared with the page image again
+  operator: planner (Claude Opus 5.6, assisted); compared with the page image again by the builder
+  date: '2026-12-23'
+  estimated_error: rounding of the printed digits; the paper prints no measurement uncertainty
+conditions: 450 C, 0.5 L_N/min, permeate atmospheric, double-sealed membrane (190 mm).
+columns:
+- name: P_bar
+  unit: bar
+  description: retentate pressure, absolute
+- name: X_NH3_pct
+  unit: '%'
+  description: ammonia conversion
+- name: H2_recovery_pct
+  unit: '%'
+  description: hydrogen recovery, permeated over hydrogen fed as ammonia
+- name: H2_purity_pct
+  unit: '%'
+  description: hydrogen purity of the permeate
+notes: Fig. 4 shows the same runs.
