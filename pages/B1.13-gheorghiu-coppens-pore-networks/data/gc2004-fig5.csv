@@ -1,0 +1,12 @@
+network,phi_star,eta
+uniform,3.1623,0.81388
+uniform,10,0.66279
+uniform,31.623,0.43359
+uniform,100,0.1998
+uniform,316.23,0.062262
+fractal,3.1623,0.84315
+fractal,10,0.72217
+fractal,31.623,0.52989
+fractal,100,0.30012
+fractal,316.23,0.073065
+overall optimum,100.63,0.29525

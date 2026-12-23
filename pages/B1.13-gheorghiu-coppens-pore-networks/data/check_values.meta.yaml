@@ -1,0 +1,41 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (geometry, limits, points of Figs. 4 and 6, best networks at
+  phi* = 100, orders of the pores)
+status: complete
+source:
+  authors:
+  - Gheorghiu, S.
+  - Coppens, M.-O.
+  year: 2004
+  title: Optimal Bimodal Pore Networks for Heterogeneous Catalysis
+  container: AIChE Journal 50(4), 812-820
+  doi: 10.1002/aic.10076
+  access: The equations are Eqs. 1-4 and the Notation of the paper (pp. 813-819). The self-similar network with equal
+    blocks, the Richardson limits and the series for the solid square are the page's own. The values are computed from
+    these equations by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script b113_check_values.py (numpy and scipy: Galerkin finite
+    elements of order 3 to 5 with a mesh line on every pore wall, energy gradient, L-BFGS-B, brentq; no pymrm, no page
+    code), 2026-12-23'
+  date: '2026-12-23'
+  estimated_error: rows at rtol 1e-11 and 1e-7 are closed forms; finite-element yields lie above the exact value, order
+    4 against order 5 below 1e-4; the effectiveness factor of an optimised network is not fixed by its yield to better
+    than some per cent
+conditions: 'Code units: side 1, De = 1, C0 = 1. phi* and the pore width of Eq. 4 on half the side, except the fig6 rows
+  (phi* on the side). Laws: mol D0/De 100; mix D0/De 200, DK/De 2000; kn DK/De 1000. opt best network found, fra best
+  self-similar, uni best uniform network, 15 x 15 pores, phi* = 100.'
+notes: 97 rows; the script's output, unchanged. The geometry rows (rtol 1e-11) test the transcription only. The pore
+  geometry, the crossing rule and the 8-fold symmetry are shared with the page.
+columns:
+- name: name
+  unit: '-'
+  description: quantity, as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
