@@ -511,7 +511,7 @@ structural and now supports nothing.
 | `A1.6` Wen & Yu u_mf | Where 33.7 and 0.0408 come from, and what they cost | Held out against Geldart's 21 velocities: −17.4 %; at *his* voidage the reference balance is +58 % — worse than what it judges |
 | `A2.5` Edwards–Richardson | How much of a fitted dispersion coefficient is the grid | **experimental** — 55 points digitised by computing and *erasing* the printed curve; null baseline 30.3 % |
 | `A1.8` Gas–solid drag closures | Two closures agreeing in both limits and not in between | Factor **1.73** at Re_m = 4.09 where the limits are 1.192 and 0.957 |
-| `A4.7` Zeolite micropore M–S | The M–S form removes a *divergence*, not a dependence | 8 printed targets, worst 0.78 %; the factor-of-two confirmed out-of-sample on CH₄ |
+| `A4.7` Zeolite micropore M–S | Which diffusivity is constant under weak and under strong confinement | 8 printed targets, worst 0.78 %; the factor-of-two confirmed out-of-sample on CH₄ |
 | `B1.2` Aris (repair) | No rescaled modulus explains Table 1's two cells | 0.197 needs Λ×0.961, 0.100 needs ×0.974 — two slips, and the page says it is an inference |
 
 ### Added 2026-07-31 to 08-02 — twenty pages
