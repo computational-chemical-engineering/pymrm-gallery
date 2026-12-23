@@ -1,0 +1,82 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B1.13
+slug: gheorghiu-coppens-pore-networks
+title: "Gheorghiu and Coppens (2004): optimal pore networks in a catalyst pellet, and what an equal effectiveness factor means"
+section: B
+status: planned
+tier: T2
+priority: P2
+structures: [S6]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Gheorghiu, S.", "Coppens, M.-O."]
+  year: 2004
+  title: "Optimal Bimodal Pore Networks for Heterogeneous Catalysis"
+  container: "AIChE Journal 50(4), 812-820"
+  doi: "10.1002/aic.10076"
+  note: >
+    Read from the page images (journal page = PDF page + 811): Eqs. 1 and 2 (p. 813), Eq. 3 and Fig. 1 (p. 814),
+    Eq. 4 (p. 815), Fig. 4 (p. 816), the comparison with the best networks (p. 817), Figs. 5 and 6 (p. 818),
+    Notation (p. 819). No PDF and no page image is stored in the repository.
+
+also_read:
+  - authors: ["Johannessen, E.", "Wang, G.", "Coppens, M.-O."]
+    year: 2007
+    title: "Optimal Distributor Networks in Porous Catalyst Pellets. I. Molecular Diffusion"
+    container: "Industrial & Engineering Chemistry Research 46(12), 4245-4256"
+    doi: "10.1021/ie061444s"
+    note: >
+      Read from the page images (journal page = PDF page + 4244), for the comparison with later work. Its
+      effectiveness factor divides by the volume of the whole pellet (Eq. 1, p. 4246), not by that of the catalyst.
+
+origin_not_consulted:
+  - authors: ["Wang, G.", "Johannessen, E.", "Kleijn, C. R.", "de Leeuw, S. W.", "Coppens, M.-O."]
+    year: 2007
+    title: "Optimizing Transport in Nanostructured Catalysts: A Computational Study"
+    container: "Chemical Engineering Science, as cited by Johannessen et al. (2007), reference 20"
+    doi: "10.1016/j.ces.2007.01.046"
+    note: "Continuum model of the network on a square. Not read; named only through Johannessen et al."
+  - authors: ["Gavrilov, C.", "Sheintuch, M."]
+    year: 1997
+    container: "AIChE Journal 43, 1691, as cited by Gheorghiu and Coppens (2004)"
+    note: "Not read; nothing on the page is taken from it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 150
+datasets:
+  - gc2004-fig1.csv
+  - gc2004-fig4.csv
+  - gc2004-fig5.csv
+  - gc2004-fig6.csv
+  - gc2004-insets.csv
+  - check_values.csv
+  - check_values_front.csv
+
+validation:
+  - "every row of two check tables (finite elements with their own optimiser, not the page's code) agrees within its rtol before the first result"
+  - "homogeneous square and infinitely fast pores against the closed series"
+  - "observed order of the yield on three grids, and the Richardson limit against the finite elements"
+  - "adjoint gradient against central differences of the full solve; flux through the sides equals the reaction (identity)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  How much catalyst the shallow optimum of the paper is worth, the yield against the catalyst content, and the
+  comparison of networks at equal catalyst content. pymrm supplies the gradient and divergence matrices on a grid
+  with a face on every pore wall, checks.find_roots and checks.observed_orders; the series face diffusivity, the
+  adjoint and the optimiser are NumPy and SciPy.
+
+agreement: >
+  With half the pellet side as length the model redraws Figs. 4 and 5 up to a modulus of 100; Fig. 6 follows with half
+  the side in Eq. 4 only. The printed gains come out as printed. The self-similar point of Fig. 5 at a modulus of 316
+  is missed. The values are printed on the page and checked by CI.
+
+caveats: >
+  The length, the similarity ratio, the diffusivity where pores cross and the pore number of Fig. 5 are not printed;
+  each is CHOSEN and scored on digitised curves. "Best network" is the best of the starts that were run. All
+  comparisons hold at a fixed number of pores, in two dimensions, for a first-order isothermal reaction.

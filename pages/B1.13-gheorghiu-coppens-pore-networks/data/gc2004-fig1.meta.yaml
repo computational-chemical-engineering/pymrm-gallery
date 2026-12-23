@@ -1,0 +1,53 @@
+dataset_id: gheorghiu-coppens-2004-fig1
+title: 'Fig. 1 of Gheorghiu and Coppens (2004): pore positions of nine drawn optimal 7 x 7 networks'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves or drawings of the paper, not measurements.
+source:
+  authors:
+  - Gheorghiu, S.
+  - Coppens, M.-O.
+  year: 2004
+  title: Optimal Bimodal Pore Networks for Heterogeneous Catalysis
+  container: AIChE Journal 50(4), 812-820
+  doi: 10.1002/aic.10076
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 1, journal page 814 (PDF page 3)
+  tool: poppler pdfimages + the planner's script digitise_gc.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/b113_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Ink runs along rows and columns of the drawn squares; pore
+    edges as fractions of the square side, x and y runs averaged. Fractions count between the centres of the first and
+    last line of the outline. The ink runs include about one pixel of line width: subtract one pixel from end - start
+    for a pore width.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: '+-0.5 px per edge; 1 px = 0.0053 of the side (column pixel). The thinnest Knudsen pores are 1 to
+    3 px wide: their widths are pixel-limited.'
+  completeness: all 7 pores of all 9 panels
+  resolution: 300 ppi 1-bit figure bitmap
+conditions: Computed optima of the paper (genetic algorithm), not measurements. (a) D0/De = 100; (b) DK/De = 1000; (c)
+  D0/De = 200 and DK/De = 2000; phi* = 10, 31.6, 100.
+columns:
+- name: panel
+  unit: '-'
+  description: a molecular, b Knudsen, c both
+- name: phi_star
+  unit: '-'
+  description: printed Thiele modulus of the panel
+- name: pore
+  unit: '-'
+  description: pore number from the left side, 1 to 7
+- name: start
+  unit: fraction of L
+  description: left edge of the ink run
+- name: end
+  unit: fraction of L
+  description: right edge of the ink run
+- name: pixel
+  unit: fraction of L
+  description: size of one pixel

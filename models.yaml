@@ -3204,6 +3204,35 @@ models:
       demonstration of S13.
     related: [B1.1, B1.2]
 
+  - id: B1.13
+    slug: gheorghiu-coppens-pore-networks
+    title: "Gheorghiu and Coppens (2004): optimal pore networks in a catalyst pellet, and what an equal effectiveness factor means"
+    description: >
+      First-order reaction and diffusion in a square nanoporous pellet crossed by a network of straight large
+      pores, rebuilt from the paper with uniform, self-similar and optimised pore widths. The paper finds that
+      the best fractal-like network has virtually the effectiveness factor of the optimum. The page shows that
+      near the best yield the catalyst content is almost free, so that an equal effectiveness factor does not
+      show an equally good network, and compares the networks at equal catalyst content.
+    section: B
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Gheorghiu, S.", "Coppens, M.-O."]
+      year: 2004
+      container: "AIChE Journal 50(4), 812-820"
+      doi: 10.1002/aic.10076
+    predicts: [effectiveness factor of a pellet with a pore network, yield per pellet volume, optimal pore widths, yield against catalyst content]
+    pymrm_api: [construct_grad, construct_div, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: partial, note: "computed curves and drawings of the paper (Figs. 1, 4, 5, 6), digitised by the planner"}
+    note: >
+      Read in full from the page images (300 ppi). The similarity ratio, the diffusivity where pores cross and the
+      pore number of Fig. 5 are not printed; every reading is scored against Figs. 4 to 6. The drawn curves follow
+      with half the pellet side as the length in the pore diffusivity.
+    related: [B1.1, B1.4, B1.9, A3.13, A4.4]
+
   - id: B2.1
     slug: voorhies-coking-law
     title: "Voorhies' coking law: carbon on catalyst keeps time, not throughput"
