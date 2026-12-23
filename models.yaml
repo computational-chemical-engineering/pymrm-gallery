@@ -5441,7 +5441,7 @@ models:
     description: >
       lambda_ax = lambda_0 + mdot^2 c^2/(h a): the one-phase axial conductivity equivalent to
       the two-phase gas-solid heat model. Eq. 15 matches the variance of that model exactly in an
-      unbounded adiabatic bed (Cresswell and Dixon 1982); in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
+      unbounded adiabatic bed (derived on the page; Cresswell and Dixon 1982 matched the second moments with the conduction in the gas); in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
       their largest solid temperature difference is -0.00997 <!-- claim: maxdiff_signed_t005 --> at
       tau = 0.05, near the first curve of Fig. 4; at half temperature that difference displaces the
       one-phase curve by 0.28 <!-- claim: offset_over_line_width -->
@@ -5469,8 +5469,8 @@ models:
       note: >
         The digitised Fig. 4 curves are the authors' computed solutions, not measurements;
         Figs. 1 and 2 compare two correlations and are recomputed, not digitised. Vortmeyer and
-        Berninger (1982, Table 1) print the properties of one bed, read from the page image; they do not say
-        that Fig. 4 used them.
+        Berninger (1982, Table 1) print one set of gas, solid and bed properties, used for their own calculations at
+        Re = 5 to 1000 in beds of 0.1 to 1.0 m, read from the page image; they do not say that Fig. 4 used them.
     page: pages/D2.5-vortmeyer-schaefer-equivalence/
     related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1, A3.14]
   - id: D2.6

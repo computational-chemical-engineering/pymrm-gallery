@@ -244,6 +244,11 @@
       "value": 0.06012289946712112,
       "rtol": 1e-06
     },
+    "gas_onephase_max_t005": {
+      "kind": "value",
+      "value": 0.05040031419009072,
+      "rtol": 1e-06
+    },
     "theta2_z0_t015": {
       "kind": "value",
       "value": 0.9989191394378154,
@@ -322,6 +327,11 @@
     "gas_solid_max_t015": {
       "kind": "value",
       "value": 0.03391496790531012,
+      "rtol": 1e-06
+    },
+    "gas_onephase_max_t015": {
+      "kind": "value",
+      "value": 0.027494731426210645,
       "rtol": 1e-06
     },
     "lead_over_invSt_t005": {
@@ -814,6 +824,13 @@
       "first-order upwind convection",
       "space ladder with 2000 cells for 2430"
     ],
+    "gas_onephase_max_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
     "theta2_z0_t015": [
       "Nu from Eq. 18 for Eq. 19",
       "first-order upwind convection"
@@ -905,6 +922,13 @@
     ],
     "gas_solid_max_t015": [
       "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "gas_onephase_max_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
       "first-order upwind convection",
       "space ladder with 2000 cells for 2430"
     ],

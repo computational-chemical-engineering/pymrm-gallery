@@ -59,7 +59,7 @@ agreement: >
 caveats: >
   lambda_s/lambda_f, rho_s c_s and the gas properties of Fig. 4 are not printed in the paper: the times are
   fitted and the conductivity ratio is a fit to a digitised figure, not a property of the
-  authors' glass. Vortmeyer and Berninger (1982, Table 1) print the properties of one bed; they do not say
-  that Fig. 4 used them. The one-phase model is tested for an adiabatic bed without reaction and a gas of
+  authors' glass. Vortmeyer and Berninger (1982, Table 1) print one set of gas, solid and bed properties, used for their
+  own calculations at Re = 5 to 1000 in beds of 0.1 to 1.0 m; they do not say that Fig. 4 used them. The one-phase model is tested for an adiabatic bed without reaction and a gas of
   negligible heat capacity only. Pr = 0.71 for Fig. 4 is taken from the legends of Figs. 1 and 2. Figs. 1 and 2
   compare two correlations and carry no data.
