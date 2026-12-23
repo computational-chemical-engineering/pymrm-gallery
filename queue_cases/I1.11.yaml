@@ -1,16 +1,36 @@
 id: I1.11
 section: I
-title: Electrified (Joule-heated) reforming
-catalog_reference: Wismann et al., Science 364 (2019)
 priority: P2
-tier: T3
-structures: S6
 status: unclaimed
-reference: {}
+title: "Electrically heated reformer tube: how much of the exit temperature is gas diffusion?"
+catalog_reference: Wismann et al., Science 364 (2019)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (SCIENCE 364(6442) 756-759, PAGE = PDF + 755).
+  PRINTED: TUBE, COAT, LENGTHS, FEED, PRESSURE, FLOWS; FIG 3 READ FROM ITS VECTOR PATHS. NOT PRINTED: KINETICS, DE, POWER, HEAT FLUX, CARBON CRITERION
+  (SUPPLEMENT, NOT ON DISK, NOT NEEDED). ALSO READ: THESIS OF S. T. WISMANN (DTU 2019), FIG. 6.2 WITH THE SAME DATA.'
+tier: T1
+structures: [S6, S10]
+reference:
+  authors:
+  - Wismann, S. T.
+  - Engbæk, J. S.
+  - Vendelbo, S. B.
+  - Bendixen, F. B.
+  - Eriksen, W. L.
+  - Aasberg-Petersen, K.
+  - Frandsen, C.
+  - Chorkendorff, I.
+  - Mortensen, P. M.
+  year: 2019
+  title: 'Electrified methane reforming: A compact approach to greener industrial hydrogen production'
+  container: Science 364(6442) 756-759
+  doi: 10.1126/science.aaw8775
 paper:
-  on_disk: /home/eajfpeters/papers/pymrm-gallery/Wismann2019-electrified-methane-reforming-Science364-756.pdf
+  on_disk:
+  - /home/eajfpeters/papers/pymrm-gallery/Wismann2019-electrified-methane-reforming-Science364-756.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Wismann2019-electrically-heated-steam-methane-reforming-PhD-thesis-DTU.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Wismann2019-electrified-methane-reforming-dynamic-interplay-IECR58-23380-repository-copy.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-23'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Catalogue structure S6 kept, S10 added (equilibrium at the wall). Tier T3 to T1 (model page with a second route). The supplement (figs. S1-S12, Table S1) was not consulted; the thesis of the first author (DTU 2019, pp. 47-48, 67-69) and the follow-up paper (doi 10.1021/acs.iecr.9b04182) were.'
+updated: '2026-12-24'
