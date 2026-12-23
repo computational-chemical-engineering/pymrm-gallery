@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: C2.19
 slug: franckaerts-froment-ethanol-dehydrogenation
-title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant behind a printed deviation of 15.8 %"
+title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
 section: C
 status: planned
 tier: T2
@@ -23,8 +23,9 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 806): Eqs. 2 to 7 (pp. 809-812), Eq. 11 and Table 1 (p. 813),
     Tables 2 and 3 (p. 814), Tables 4 and 5 and Eq. 16 (p. 815), Figs. 6 and 7 (p. 816), Table 6 (p. 817). The paper prints no
-    value of the gas constant. The test of the lines, the readings of Table 6, the rival rate laws and the reactor grids
-    are the page's own. No PDF and no page image is stored in the repository.
+    value of the gas constant. The test of the lines, the readings of Table 6, the three-site, single-site and dissociated-hydrogen
+    laws and the reactor grids are the page's own; the book (pp. 133-136) already rejects adsorption and desorption control
+    on these conversions. No PDF and no page image is stored in the repository.
 
 reference_second:
   authors: ["Froment, G. F.", "De Wilde, J.", "Bischoff, K. B."]
@@ -71,11 +72,11 @@ adds: >
   single reaction a closed form does the same. The test of the Arrhenius lines is arithmetic; the regressions and refits are scipy.
 
 agreement: >
-  The printed Arrhenius lines are reproduced with 2.00 cal/(mol K), and Table 6 is matched with a smaller constant. The values
-  are printed on the page and checked by CI.
+  The printed Arrhenius lines are reproduced with 2.00 cal/(mol K). Table 6 is matched with a smaller constant if it holds
+  the azeotropic feed only, and about as well with a lower rate constant. The values are printed on the page and checked by CI.
 
 caveats: >
   The measured initial rates and most conversions are only plotted, so three sets of rates stand for them. The averaging rule and
-  the feeds of Table 6 are not printed; pure feeds are CHOSEN, and with mixed feeds added no constant matches the table well. The
+  the feeds of Table 6 are not printed; pure feeds are CHOSEN, and with mixed feeds added no constant matches the table as well. The
   conversions do not identify the gas constant. The second column of Table 6 cannot be tested. The equilibrium constant
   is an empirical line for 225 to 285 C.

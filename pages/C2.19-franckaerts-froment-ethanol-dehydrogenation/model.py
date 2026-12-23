@@ -200,14 +200,17 @@ class PlugFlow:
         Mol water per mol ethanol in the feed.
     nu_R : float
         Mol acetaldehyde formed per mol ethanol converted.
+    feed : array_like, optional
+        Molar flows of A, R, S, W at the inlet per mol ethanol fed (first entry 1, so that the
+        conversion is ``1 - F_A``). Default: ``(1, 0, 0, water)``; when given, ``water`` is not used.
     """
 
-    def __init__(self, n, length, P, c, K, water=WATER, nu_R=1.0):  # codehealth: allow params -- the physical inputs of one reactor
+    def __init__(self, n, length, P, c, K, water=WATER, nu_R=1.0, feed=None):  # codehealth: allow params -- the physical inputs of one reactor
         self.nu = np.array([-1.0, nu_R, 1.0, 0.0])
         self.n, self.length, self.P, self.c, self.K = n, length, P, c, K
         self.shape = (n, 4)
         self.w_f = np.linspace(0.0, length, n + 1)
-        self.feed = np.array([[1.0, 0.0, 0.0, water]])
+        self.feed = np.array([[1.0, 0.0, 0.0, water]]) if feed is None else np.array(feed, dtype=float).reshape(1, 4)
         # inlet: F = F_feed; outlet: pure outflow, the face carries the upstream cell value
         self.bc = ({"a": 0, "b": 1, "d": self.feed}, {"outflow": True})
         conv, conv_bc = construct_convflux_upwind(self.shape, self.w_f, bc=self.bc, v=1.0)
@@ -229,14 +232,14 @@ class PlugFlow:
         return self.A @ y + self.b - g.ravel(), self.A - jac
 
     def solve(self):
-        """Return conversions on all faces, the Newton result and the worst error of ``F_A + F_R = 1``."""
+        """Return conversions on all faces, the Newton result and the worst change of ``F_A + F_R`` from the inlet."""
         sol = newton(self.residual, np.tile(self.feed, (self.n, 1)).ravel(), tol=1e-10)
         if not sol.success:
             raise RuntimeError(sol.message)
         F = sol.x.reshape(self.shape)
         _, _, F_out, _ = compute_boundary_values(F, self.w_f, bc=self.bc)
         faces = np.r_[self.feed, F[:-1], F_out.reshape(1, 4)]
-        return 1 - faces[:, 0], sol, float(np.abs(faces[:, 0] + faces[:, 1] - 1).max())
+        return 1 - faces[:, 0], sol, float(np.abs(faces[:, 0] + faces[:, 1] - self.feed[0, 0] - self.feed[0, 1]).max())
 
     def jacobian_check(self):
         """``checks.check_jacobian`` at a state with every species present."""
@@ -431,9 +434,11 @@ def study_readings6(cfg, data):
             for a in AVERAGES:
                 kw = dict(rates=s, norm=n, average=a)
                 R, g = T.best(**kw)
-                rows.append(dict(rates=s, norm=n, average=a, R=R, gap=g, **{f"g{int(1000 * q)}": T.gap(T.column(q, **kw)) for q in (1.98, 1.987, 2.0)}))
+                rows.append(dict(rates=s, norm=n, average=a, R=R, gap=g, mean2000=float(T.column(2.0, **kw).mean()),
+                                 **{f"g{int(1000 * q)}": T.gap(T.column(q, **kw)) for q in (1.98, 1.987, 2.0)}))
     R = np.array([r["R"] for r in rows])
-    return {"readings": rows, "c17_max_R": float(R.max()), "c17_min_R": float(R.min()), "c17_min_gap_200": min(r["g2000"] for r in rows)}
+    return {"readings": rows, "c17_max_R": float(R.max()), "c17_min_R": float(R.min()), "c17_min_gap_200": min(r["g2000"] for r in rows),
+            "c17_mean_200_lo": min(r["mean2000"] for r in rows), "c17_mean_200_hi": max(r["mean2000"] for r in rows)}
 
 
 def study_rivals6(cfg, data):
@@ -468,7 +473,8 @@ def _mixed_feeds(cfg, data, T):
     for s in ("Fig. 5", "Fig. 4"):
         for n in ("measured", "calculated"):
             R, g = bounded_min(lambda q: T.gap(column(q, s, n)), 1.95, 2.05, 201)   # noqa: B023
-            out.append(dict(rates=s, norm=n, R=R, gap=g, g1987=T.gap(column(cfg.R_usual, s, n)), g2000=T.gap(column(cfg.R_line, s, n))))
+            out.append(dict(rates=s, norm=n, R=R, gap=g, g1987=T.gap(column(cfg.R_usual, s, n)), g2000=T.gap(column(cfg.R_line, s, n)),
+                            m2000=float(column(cfg.R_line, s, n).mean())))
     return out
 
 
@@ -859,6 +865,7 @@ def _claims_rivals6(R, cfg):
         D[tag + "_gap"] = max(q[1] for q in v)
     D.update(_span("mixed_R", [m["R"] for m in R["mixed"]]))
     D.update(_span("mixed_gap", [m["gap"] for m in R["mixed"]]))
+    D.update(_span("mixed_mean", [m["m2000"] for m in R["mixed"]]))
     D.update(_span("scatter", R["scatter"].values()))
     return D
 

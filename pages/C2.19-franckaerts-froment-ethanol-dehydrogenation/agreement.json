@@ -246,6 +246,26 @@
       "value": -5.201405231024606,
       "rtol": 0.001
     },
+    "mixed_mean_lo": {
+      "kind": "value",
+      "value": 11.899837647201045,
+      "rtol": 0.001
+    },
+    "mixed_mean_hi": {
+      "kind": "value",
+      "value": 14.029051072824975,
+      "rtol": 0.001
+    },
+    "c17_mean_200_lo": {
+      "kind": "value",
+      "value": 7.0990208875785825,
+      "rtol": 0.001
+    },
+    "c17_mean_200_hi": {
+      "kind": "value",
+      "value": 9.011349097936717,
+      "rtol": 0.001
+    },
     "mixed_R_lo": {
       "kind": "value",
       "value": 1.9893773219979418,
@@ -671,6 +691,24 @@
     "c16_line_hi": [
       "8.1"
     ],
+    "k_low_min": [
+      "9 %"
+    ],
+    "k_low_max": [
+      "10 %"
+    ],
+    "c17_mean_200_lo": [
+      "7.1"
+    ],
+    "c17_mean_200_hi": [
+      "9.0"
+    ],
+    "mixed_mean_lo": [
+      "11.9"
+    ],
+    "mixed_mean_hi": [
+      "14.0"
+    ],
     "low29_usual": [
       "7.8 %"
     ],
@@ -852,6 +890,22 @@
     "rival_shift_hi": [
       "intercept of k 16.35 instead of 16.25, Table 6",
       "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_mean_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_mean_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c17_mean_200_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "c17_mean_200_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40"
     ],
     "mixed_R_lo": [
       "intercept of k 16.35 instead of 16.25, Table 6",

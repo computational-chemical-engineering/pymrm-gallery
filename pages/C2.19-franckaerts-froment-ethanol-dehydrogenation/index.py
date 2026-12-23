@@ -16,28 +16,31 @@
 
 # %% [markdown]
 # ---
-# title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant behind a printed deviation of 15.8 %"
-# description: "The dual-site rate equation for ethanol dehydrogenation over a copper-cobalt-chromia catalyst: about half of the 15.8 % mean deviation printed for it is the gas constant, which the paper does not state. A plug-flow reactor recalculates 29 printed conversions, and the constants are restated as E over the gas constant."
+# title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
+# description: "The dual-site rate equation for ethanol dehydrogenation over a copper-cobalt-chromia catalyst: its printed Arrhenius lines agree with a gas constant of 2.00 cal/(mol K), which the paper does not state. A plug-flow reactor recalculates 29 printed conversions, and the constants are restated as E over the gas constant."
 # categories: [sec:C, struct:S2, tier:T2, data:tier2]
 # date: 2026-12-23
 # ---
 #
-# # Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant behind a printed deviation of 15.8 %
+# # Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print
 #
 # **Catalog ID:** `C2.19` · **Structures:** `S2` · **Tier:** T2
 #
-# **Franckaerts and Froment print a mean deviation of 15.8 % between their final rate equation, eq. (16), and the
-# measured initial rates (Table 6), and about half of it is the gas constant, which the paper does not state. With
-# 1.987 cal/(mol K) all 11 printed Arrhenius lines miss their own tables by more than rounding allows and with 2.00
-# only 3 do, while Table 6 is matched with a constant below 1.99 and not with 2.00 (closest: 1.98 for eq. (16) as
-# printed). With 2.00 in both places the mean deviation is 7.1 to 8.1 %, for three sets of rates that stand for the
-# measured ones, which the paper only plots. The 29 conversions at 275 °C and 1 to 10 atm that Froment's textbook
-# prints then come out 2.6 % low on average, against 7.8 % low with 1.987. If you take Arrhenius constants from this
-# paper, use $E/R_g$ = 8155, 2945, 5535 and 3425 K for $k$, $K_A$, $K_R$ and $K_S$, which needs no gas constant.**
+# **Franckaerts and Froment (1964) summarise the kinetics of ethanol dehydrogenation over a copper-cobalt-chromia
+# catalyst in Arrhenius equations with energies in cal/mol, but do not print the gas constant. The equations agree with
+# 2.00 cal/(mol K): all 11 printed lines lie closer to their own tables with it than with the usual 1.987, which
+# makes the rate constant 9 % to 10 % too low. If you use these constants, take $E/R_g$ from the section "The constants
+# without a gas constant". With 2.00 the mean deviation from the initial rates, read from the paper's tables and
+# figures, is 7.1 to 8.1 % for the azeotropic feed, against the 15.8 % that the paper prints without naming the feeds; a
+# smaller constant in that one calculation would explain the difference, and so would other causes.**
 #
-# The rest of the deviation is scatter and fit. Table 6 has a second column, for all rates (mean 21.8 %), which this
-# page cannot test: those rates are not printed. What the page chose, and what else would match Table 6, stands beside
-# the results.
+# For pure (azeotropic) feed the deviation with 2.00 is 7.1 to 9.0 % over the averaging rules tried, and the printed
+# column is matched best with a constant below 1.99 (1.98 for eq. (16) as printed). If the column also holds mixed
+# feeds, for which only model values exist, the deviation with 2.00 is 11.9 to 14.0 % and no constant matches as well.
+# The 29 conversions at 275 °C and 1 to 10 atm that Froment's textbook prints come out 2.6 % low on average when
+# recalculated with 2.00, and 7.8 % low with 1.987. With 2.00, 3 of the lines still miss their tables by more than
+# rounding allows. The paper also prints a deviation for all rates (mean 21.8 %). This page does not test it: the paper
+# does not print those rates.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -148,7 +151,8 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# From the paper: feeds, pressures, rate equation, tables and lines; no pellet diffusion limitation ("negligible",
+# From the paper: feeds, pressures, rate equation, tables and lines; $W$ is the mass of unreduced catalyst (p. 818),
+# so $k$ is per gram of unreduced catalyst; no pellet diffusion limitation ("negligible",
 # p. 809); fouling neglected (p. 809). From the textbook of Froment, De Wilde and Bischoff (2011): 29 conversions
 # and $K$ = 0.589 atm at 275 °C (pp. 146-147).
 #
@@ -316,7 +320,7 @@ RR = np.linspace(1.95, 2.02, 141)
 for s, c in (("Table 1", "k"), ("Fig. 5", "C1"), ("Fig. 4", "C4")):
     ax[1].plot(RR, [T6.gap(T6.column(R, s)) for R in RR], color=c, label=f"rates from {s}")
 for v in (1.987, 2.0):
-    ax[1].axvline(v, color="0.6", lw=1, ls=":")
+    ax[1].axvline(v, color="0.6", lw=1, ls=":", label="$R_g$ = 1.987 and 2.00" if v == 1.987 else None)
 ax[1].set(xlabel="$R_g$ in eq. (16), cal/(mol K)", ylabel="rms gap to Table 6, points", ylim=(0, 25))
 ax[1].legend(fontsize=8)
 plt.tight_layout()
@@ -325,12 +329,13 @@ plt.show()
 # %%
 _g = {(q["rates"], q["norm"], q["average"]): q for q in B["readings"]}
 _near = [p for p in B["pairs"] if p[0] < 2 and (p[2], p[3]) != ("5", "5") and p[1] > 1.983]
-say("**Table 6 is matched with a constant below 1.99 and not with 2.00.** From printed numbers alone the closest value for eq. (16) as "
+say("**For pure feeds, Table 6 is matched with a constant below 1.99 and not with 2.00.** From printed numbers alone the closest value for eq. (16) as "
     "printed is <<c15_best:.4f>>. With 1.98 the six entries come back with a root mean square gap of <<c15_gap_198:.1f>> points (1.987: "
     "<<c15_gap_1987:.1f>>; 2.00: <<c15_gap_200:.1f>>), and leaving out one temperature moves the closest value only between <<loo_lo:.4f>> and "
     "<<loo_hi:.4f>>. With the rates of Fig. 5 the mean deviation is <<c16_mean_198:.1f>> % at 1.98, against the printed <<t6:.1f>> %.")
-say("**With 2.00 in both places** the mean deviation is <<c15_mean_200:.1f>> % (Table 1), <<c16_mean_200:.1f>> % (Fig. 5) and <<fig4_mean_200:.1f>> % (Fig. 4): "
-    "<<sa:.0f>> to <<sb:.0f>> % of the printed <<t6:.1f>> %. The rest is scatter of the rates and misfit of the equation. The paper compares its "
+say("**With 2.00 in eq. (16)** the mean deviation for pure feeds is <<c15_mean_200:.1f>> % (Table 1), <<c16_mean_200:.1f>> % (Fig. 5) and <<fig4_mean_200:.1f>> % (Fig. 4): "
+    "<<sa:.0f>> to <<sb:.0f>> % of the printed <<t6:.1f>> %. What remains is scatter of the rates and misfit of the equation. With the mixed feeds added at half weight "
+    "the mean deviation at 2.00 is <<mixed_mean_lo:.1f>> to <<mixed_mean_hi:.1f>> %. The paper compares its "
     "<<t6:.1f>> and <<t6all:.1f>> % with 19.4 % for codimer hydrogenation and 31.4 % for ethyl chloride (p. 817).",
     sa=100 * D0["c16_share_lo"], sb=100 * D0["c16_share_hi"])
 say("**Counter-evidence: the averaging rule.** It is not printed. Over 18 readings (three sets of rates; divided by the measured rate, the calculated rate or "
@@ -338,17 +343,19 @@ say("**Counter-evidence: the averaging rule.** It is not printed. Over 18 readin
     "points or more. Divided by the calculated rate, 1.987 matches better than 1.98 (Table 1: <<a:.1f>> against <<b:.1f>> points). So 1.98 is not singled out.",
     a=_g["Table 1", "calculated", "mean absolute"]["g1987"], b=_g["Table 1", "calculated", "mean absolute"]["g1980"],
     gl=np.floor(10 * D0["c17_min_gap_200"]) / 10)
+assert _near
 say("**Counter-evidence: other pairs of lines.** For all 16 pairs of the paper's own $k$ and $K_A$ lines, divided by either rate, 2.00 misses by "
-    "<<gl:.1f>> points or more, and the closest constant stays at or under <<c17_pairs_max_R:.4f>>. But other pairs match Table 6 about as well as eq. (16) does at "
-    "1.98: " + "; ".join(f"$k$ of Table {k} with $K_A$ of Table {a} and {R:.3f} (gap {g:.2f}, divided by the {n} rate)" for g, R, k, a, n in _near) + ".",
+    "<<gl:.1f>> points or more, and the closest constant stays at or under <<c17_pairs_max_R:.4f>>. But some other pairs match Table 6 about as well as eq. (16) does at "
+    "1.98.",
     gl=np.floor(10 * D0["c17_pairs_min"]) / 10)
 say("**Counter-evidence: other causes.** Table 6 shows a $k$ about 15 % under the lines at 2.00, not why. At 2.00, a factor <<rival_fk_lo:.2f>> to "
     "<<rival_fk_hi:.2f>> on $k$ (gap up to <<gk:.1f>> points) or a temperature shift of <<rival_shift_lo:.1f>> to <<rival_shift_hi:.1f>> K (gap up to "
     "<<gs:.1f>>) matches Table 6 about as well as a gas constant of 1.98.",
     gk=np.ceil(10 * D0["rival_fk_gap"]) / 10, gs=np.ceil(10 * D0["rival_shift_gap"]) / 10)
-say("**Counter-evidence: pure feeds are CHOSEN.** With the mixed feeds added at half weight (their rates rebuilt from the cells of Table 4, so model values) "
-    "no constant matches well: the closest is <<mixed_R_lo:.3f>> to <<mixed_R_hi:.3f>> with gaps of <<mixed_gap_lo:.1f>> to <<mixed_gap_hi:.1f>> points. Then 1.987 is ahead of 2.00 if the "
-    "deviation is divided by the measured rate (<<a:.1f>> against <<b:.1f>>) and behind it if divided by the calculated rate (<<c:.1f>> against <<d:.1f>>; Fig. 5 rates).",
+say("**Counter-evidence: pure feeds are CHOSEN.** The paper's own set of initial rates in Table 4 has 10 points per temperature, mixed feeds included (p. 815), where the pure-feed set of Table 1 has 5, so the column may "
+    "hold mixed feeds too. With the mixed feeds added at half weight (rates rebuilt from the cells of Table 4, so model values) the mean deviation with 2.00 is <<mixed_mean_lo:.1f>> to <<mixed_mean_hi:.1f>> %, "
+    "not about 8 %, and no constant matches as well: the closest is <<mixed_R_lo:.3f>> to <<mixed_R_hi:.3f>> with gaps of <<mixed_gap_lo:.1f>> to <<mixed_gap_hi:.1f>> points. "
+    "Then 1.987 is ahead of 2.00 if the deviation is divided by the measured rate (<<a:.1f>> against <<b:.1f>>) and behind it if divided by the calculated rate (<<c:.1f>> against <<d:.1f>>; Fig. 5 rates).",
     a=B["mixed"][0]["g1987"], b=B["mixed"][0]["g2000"], c=B["mixed"][1]["g1987"], d=B["mixed"][1]["g2000"])
 say("**The second column (<<t6all:.1f>> %) cannot be tested here.** It needs rates along the conversion curves. Rates differentiated from the 29 printed "
     "conversions in three ways give mean deviations of <<scatter_lo:.0f>> to <<scatter_hi:.0f>> % at 275 °C, depending on the way and the constant.")
@@ -390,7 +397,7 @@ for name, q in B["conv_table"]:
 say("**With 1.987 the 29 conversions come out <<a:.1f>> % low on average, with 2.00 <<b:.1f>> % low** (root mean square <<ra:.1f>> and <<rb:.1f>> %, a ratio of "
     "<<c5_ratio:.2f>>). <<closer29:d>> of 29 runs lie closer with 2.00. The 37 plotted runs at the other temperatures give the same picture: <<c:.1f>> and <<d:.1f>> % low; "
     "over all 66 runs <<closer66:d>> lie closer with 2.00. The table above scores each choice about the data; in each row the mean with 2.00 is nearer zero, "
-    "except when $K$ is doubled.",
+    "except for the 29 runs with $K$ doubled.",
     a=100 * D0["low29_usual"], b=100 * D0["low29_line"], ra=100 * D0["c4_rms_usual"], rb=100 * D0["c4_rms_line"],
     c=-100 * D0["conv37_usual"], d=-100 * D0["conv37_line"])
 _rows = dict(B["conv_table"])
@@ -398,7 +405,8 @@ assert [n for n, q in B["conv_table"] if abs(q[1][0]) >= abs(q[0][0])] == ["K x 
 say("**The conversions do not identify $R_g$.** With $k$ free as well, 1.987 with $k$ times <<free66_usual:.3f>> fits all 66 runs with a root mean square of "
     "<<a:.1f>> %, and 2.00 with $k$ times <<free66_line:.3f>> with <<b:.1f>> %. On the 29 runs alone 1.987 is ahead (<<c:.1f>> against <<d:.1f>> %, with factors "
     "<<free29_usual:.3f>> and <<free29_line:.3f>>). The order of the two constants on the 29 runs reverses when $K$ is <<flip_K:.2f>> times the printed value, or when $k$ is "
-    "raised by <<e:.0f>> %. A refit moves $k$ by more than that: the book reports 2.00 from integral data where the paper has 1.66 at 250 °C (its p. 110). The lines "
+    "raised by <<e:.0f>> %. A refit moves $k$ by more than that: the book quotes 2.00 from a nonlinear fit of the integral data by Peterson and Lapidus (1965), where the paper has 1.66 at 250 °C "
+    "(p. 110 of the book, whose table is headed 285 °C). The lines "
     "and Fig. 6 fix the constant; the conversions show its consequence.",
     a=100 * D0["free66_usual_rms"], b=100 * D0["free66_line_rms"], c=100 * D0["free29_usual_rms"], d=100 * D0["free29_line_rms"], e=100 * (D0["flip_k"] - 1))
 say("**A bias remains with 2.00.** The <<n:d>> series (one temperature, one pressure) average <<a:.1f>> %, standard error <<b:.1f>> %. The lowest is the one at 285 °C, <<c:.1f>> %.",
@@ -416,9 +424,15 @@ print("k with 1.987 against k with 2.00, and K_A, K_R, K_S likewise, %:")
 for t, v in B["ratio"].items():
     print(f"  {t} C: " + " ".join(f"{100 * q:6.1f}" for q in v))
 _w = M.space_time(C0.x40, 1.0, M.eq16(DATA, 275, C0.R_usual), DATA.k_line(275)) / M.space_time(C0.x40, 1.0, M.eq16(DATA, 275, C0.R_line), DATA.k_line(275)) - 1
+_p1 = DATA.conv29[DATA.conv29[:, 1] == 1]
+_p1 = _p1[np.argsort(_p1[:, 2])]
+assert np.all(np.diff(_p1[:, 3]) > 0)
+_w_runs = float(np.interp(C0.x40, _p1[:, 3], _p1[:, 2]))
+assert _w_runs < min(B["WF"].values())
 say("Using the lines with 1.987 instead of 2.00 lowers $k$ by <<a:.1f>> to <<b:.1f>> % and raises the adsorption constants by <<c:.1f>> to <<d:.1f>> % between 285 and 225 °C. "
     "$E/R_gT$ of $k$ is <<sens_min:.1f>> to <<sens_max:.1f>> here, so 1 % in $R_g$ is about as many per cent in $k$. For $x$ = <<x:.2f>> at 275 °C and 1 atm (CHOSEN) a designer who uses 1.987 "
-    "installs <<e:.1f>> % more catalyst (<<w1:.3f>> against <<w2:.3f>> g h/mol, $K$ = 0.589 atm; <<f:.1f>> % with $K$ from the line of Fig. 2).",
+    "installs <<e:.1f>> % more catalyst (<<w1:.3f>> against <<w2:.3f>> g h/mol, $K$ = 0.589 atm; <<f:.1f>> % with $K$ from the line of Fig. 2). "
+    "The printed 1 atm runs at 275 °C reach $x$ = <<x:.2f>> near <<wr:.2f>> g h/mol (linear interpolation), so both constants give too much catalyst.", wr=_w_runs,
     a=100 * D0["k_low_min"], b=100 * D0["k_low_max"], c=100 * D0["ads_high_min"], d=100 * D0["ads_high_max"], x=C0.x40,
     e=100 * D0["catalyst"], w1=B["WF"][C0.R_usual], w2=B["WF"][C0.R_line], f=100 * _w)
 
@@ -438,15 +452,19 @@ print("Table 3, max(t)^2/3 for three regressors against the printed F: "
       + ", ".join(f"{a:.2f} and {b:g}" for a, b in zip(B["F_floor"], DATA.t3[:, 5])))
 say("<<c10_overlap:d>> of 24 rows have equal relative limits within rounding. Fig. 5 returns Table 1's $k$ within <<a:.1f>> % and $K_A$ within <<b:.1f>> %. The printed limit of $k$ is "
     "closer to the value without covariance at <<c11_closer:d>> of 6 temperatures. So the printed limits follow without the covariance. With it, the limits of $k$ in Table 1 are "
-    "<<cov_k_lo:.2f>> to <<cov_k_hi:.2f>> times the printed ones and those of $K_A$ <<cov_KA_lo:.2f>> to <<cov_KA_hi:.2f>> times: $k$ is known better and $K_A$ less well than printed. The limits of $K_A$ do not decide: "
-    "at 250 °C rounding favours the covariance. The F values of Table 3 (1.126, 2.247, 4.840) are read as thousands: at <<c12_count:d>> of 3 temperatures the printed t values alone require a larger F than the decimal reading.",
+    "<<cov_k_lo:.2f>> to <<cov_k_hi:.2f>> times the printed ones and those of $K_A$ <<cov_KA_lo:.2f>> to <<cov_KA_hi:.2f>> times: the limits of $k$ would be narrower and those of $K_A$ wider than printed. The limits of $K_A$ do not decide: "
+    "at 250 °C rounding favours the covariance. The F values of Table 3 (1.126, 2.247, 4.840) are read as thousands: Fig. 6 prints \"16.310\" for 16310 cal/mol, the same point as thousands separator, "
+    "and at <<c12_count:d>> of 3 temperatures the printed t values alone require a larger F than the decimal reading.",
     a=np.ceil(1000 * D0["fig5_k_dev"]) / 10, b=np.ceil(1000 * D0["fig5_KA_dev"]) / 10)
 
 # %% [markdown]
 # ### Supporting result: two sites or three
 #
-# The paper says that the initial rates reveal "unambiguously" the rate-controlling step (p. 811). Here every rival law
-# gets all its constants refitted, on 66 conversions (29 PRINTED, 37 DIGITISED) and the 30 initial rates of Fig. 5
+# The paper says that the initial rates reveal "unambiguously" the rate-controlling step (p. 811), and concludes for
+# "surface reaction on dual sites, without dissociation" (p. 817). For the product hydrogen, initial rates of a feed
+# without hydrogen cannot show the last part: at $p_S = 0$ its adsorption term vanishes, dissociated or not. The
+# textbook rejects adsorption and desorption control on conversions of this set at 275 °C (pp. 133 to 136). Here every
+# rival law gets all its constants refitted, on 66 conversions (29 PRINTED, 37 DIGITISED) and the 30 initial rates of Fig. 5
 # (DIGITISED), with equal weights on $\ln$(model/measured). $K$ stays at its values unless the row says otherwise.
 
 # %%
@@ -463,9 +481,11 @@ say("**Two sites are ahead of three, but the margin depends on the data and the 
     "out at <<c13_n:.2f>> ± <<c13_half:.2f>> (linearised 95 %, constant scatter). On the 66 conversions alone the ratio is <<set_conv:.2f>>, on the 29 printed ones <<set_29:.2f>>: these do not exclude three sites. "
     "From the initial rates alone, in the paper's own ordinate $y$ the two laws fit about equally (ratio <<c14_fig5:.2f>> on Fig. 5, <<c14_fig4:.2f>> on Fig. 4), while in $\\ln r$ two sites are ahead (<<ln_fig5:.2f>> and <<ln_fig4:.2f>>). "
     "Adsorption control, desorption control and a single site have at least <<ol:.1f>> times the sum of squares.", ol=np.floor(10 * D0["other_laws_min"]) / 10)
-say("**Dissociated hydrogen is not excluded.** With $K(T)$ refitted too, two sites with dissociated hydrogen have <<diss_66_Kfree:.2f>> times the sum of squares on the full set, and "
-    "<<diss_43_Kfree:.2f>> times on the 43 plotted conversions with the Fig. 5 rates. The paper found $K_S$ not significant (p. 815). The rates are slopes of the same conversion curves, so the "
-    "two kinds of data are not independent.")
+_d = [q["two sites, H2 dissociated"][0] for q in B["rival_table"].values()] + [B["one_T"]["two sites, H2 dissociated"]]
+assert sum(v < 1 for v in _d) == 1
+say("**Dissociated hydrogen fits worse on all sets but one.** With $K$ at its values, two sites with dissociated hydrogen have <<a:.2f>> times the sum of squares on the full set and <<b:.2f>> times on the "
+    "29 printed conversions. With $K(T)$ refitted too the ratio is <<diss_66_Kfree:.2f>> on the full set and <<diss_43_Kfree:.2f>> on the 43 plotted conversions with the Fig. 5 rates. The answer depends on "
+    "$K(T)$, which the paper only plots. The paper found $K_S$ not significant (p. 815). The rates are slopes of the same conversion curves, so the two kinds of data are not independent.", a=_d[0], b=_d[-1])
 
 # %% [markdown]
 # ## Validation
@@ -540,6 +560,7 @@ SPEC = [  # (name, kind, options)
     ("c17_pairs_min", "bound", dict(min=5.0, basis=CH, note="points, smallest gap with 2.00 over 16 pairs of lines, two divisors")),
     ("c17_pairs_max_R", "value", V(1e-4)), ("loo_lo", "value", V(1e-4)), ("loo_hi", "value", V(1e-4)),
     ("rival_fk_lo", "value", V(1e-3)), ("rival_fk_hi", "value", V(1e-3)), ("rival_shift_lo", "value", V(1e-3)), ("rival_shift_hi", "value", V(1e-3)),
+    ("mixed_mean_lo", "value", V(1e-3)), ("mixed_mean_hi", "value", V(1e-3)), ("c17_mean_200_lo", "value", V(1e-3)), ("c17_mean_200_hi", "value", V(1e-3)),
     ("mixed_R_lo", "value", V(1e-4)), ("mixed_R_hi", "value", V(1e-4)), ("mixed_gap_lo", "value", V(1e-3)), ("mixed_gap_hi", "value", V(1e-3)),
     ("scatter_lo", "value", V(1e-3)), ("scatter_hi", "value", V(1e-3)),
     ("c4_mean_usual", "bound", dict(max=-0.06, basis=CH, note="29 PRINTED conversions, 1.987")),
@@ -583,6 +604,8 @@ for name, kind, opt in SPEC:
     else:
         getattr(claims, kind)(name, float(D0[name]), **opt)
 for lit, name in (("11", "c1_closer"), ("3", "c1_outside_line"), ("1.98", "c15_best"), ("7.1", "c16_line_lo"), ("8.1", "c16_line_hi"),
+                  ("9 %", "k_low_min"), ("10 %", "k_low_max"), ("7.1", "c17_mean_200_lo"), ("9.0", "c17_mean_200_hi"),
+                  ("11.9", "mixed_mean_lo"), ("14.0", "mixed_mean_hi"),
                   ("7.8 %", "low29_usual"), ("2.6 %", "low29_line"), ("8155", "r6_k"), ("2945", "r6_K_A"), ("5535", "r6_K_R"), ("3425", "r6_K_S")):
     claims.says(lit, name)      # numbers written in the opening
 
@@ -635,14 +658,15 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # **What the page does not claim.** That the authors made an error, or which constant they used: the lines are reproduced
-# with 2.00 and Table 6 is matched with less than 1.99, and that is all the printed numbers can show. That the
+# with 2.00 and, for pure feeds, Table 6 is matched with less than 1.99, and that is all the printed numbers can show. That the
 # conversions prove a gas constant. That $K_S$ is known, or that hydrogen does not dissociate. That the printed limits
 # are wrong by an error: they follow without the covariance. Anything about pellets or diffusion, for which the paper prints no data, or
-# about how $K(T)$ compares with present thermochemistry.
+# about how $K(T)$ compares with present thermochemistry beyond the textbook's value quoted under Reuse.
 #
 # **Small conflicts in print.** Two mixed feeds sum to 99.0 and 99.4 mole % (p. 810); the head of Table 2 prints
 # $(K_R \pm K_S)$ (p. 814); the text on Fig. 7 prints "1·4 and 10 atm" for 1, 4 and 10 (p. 817); the azeotrope's 13.5 mole %
-# water (p. 807) gives 0.156, not 0.155. The book's Table 2.6.2-1 is headed 285 °C, but its first row is the paper's Table 5 at 250 °C.
+# water (p. 807) gives 0.156, not 0.155. The book's Table 2.6.2-1 is headed 285 °C, but its first row is the paper's Table 5 at 250 °C. The paper says it determined
+# $K$ experimentally (p. 809); the book says "from thermodynamic data" (p. 108).
 
 # %% [markdown]
 # ## What pymrm adds
@@ -670,17 +694,27 @@ for t, k5 in zip(M.TEMPS, DATA.cells("5", "k")):
     runs = DATA.conv66[(DATA.conv66[:, 0] == t) & (DATA.conv66[:, 1] == 1)]
     x = np.array([M.conversion(W, P, tuple(restated(t)), DATA.k_eq(t)) for _, P, W, _ in runs])
     print(f"  {t}   {restated(t)[0]:7.3f}   {k5:7.2f}   {restated(t)[0] / k5:6.3f}   {M.eq16(DATA, t, 1.987)[0] / k5:12.3f}   {100 * M.stats(x, runs)[0]:30.1f} %")
+_KR = np.array([restated(t)[2] for t in M.TEMPS]) / DATA.cells("5", "K_R") - 1
+_i = int(np.argmax(np.abs(_KR)))
+_all66 = 100 * dict(B["conv_table"])["all 66 runs"][1][1]
 _sl = -np.diff(DATA.k2[:, 1])[0] / np.diff(DATA.k2[:, 0])[0] * 1e3
 say("- **Use $E/R_g$** = 8155 ($k$), 2945 ($K_A$), 5535 ($K_R$) and 3425 K ($K_S$) with the printed intercepts. From 225 to 285 °C this returns $k$ of Table 5 within <<a:.1f>> %; "
-    "with 1.987 the largest deviation is <<b:.1f>> %. At 285 °C the conversions come out lowest (table above).\n"
+    "with 1.987 the largest deviation is <<b:.1f>> %. $K_R$ differs from its cells by up to <<kr:.0f>> % (<<krt:d>> °C). At 285 °C the conversions come out lowest (table above).\n"
     "- **For any old paper with $E$ in cal/mol:** put the printed line through the printed constants at the mean of $1/T$ before you use it. Tables need to be printed next to the line. "
-    "The test needs a line that passes through the mean of its points.\n"
+    "The test needs a line that passes through the mean of its points. The intercept must be dimensionless (divide an intercept printed as an entropy by $R_g$ first), "
+    "and the offset is to be compared with what rounding allows.\n"
     "- **When you publish,** print $E/R_g$ or the constant itself, and the value at a reference temperature.\n"
-    "- **Do not extrapolate $K(T)$.** The line of Fig. 2 has a slope of <<s:.0f>> K (<<h:.0f>> kJ/mol) and is empirical for 225 to 285 °C.\n"
-    "- **Do not judge eq. (16) by the 15.8 %** without saying which gas constant is behind it.\n"
-    "- **Another feed or a second reaction:** `PlugFlow` in `model.py` takes the feed, the constants and $K$; add a column to the stoichiometry.\n"
+    "- **The temperature is that of the gas.** The paper found film mass transfer negligible (p. 809). For one run at 275 °C and 1 bar, with a tube of 3.5 cm (the paper prints 3.3 cm) and a pellet size "
+    "that the paper does not print, the textbook estimates a film temperature difference of 10.6 K \"that has to be accounted for\" (pp. 165 to 172); the reaction takes up heat, so the catalyst would be the colder side. "
+    "The constants include such an effect if it was there.\n"
+    "- **Do not extrapolate $K(T)$.** The line of Fig. 2 has a slope of <<s:.0f>> K (<<h:.0f>> kJ/mol) and is empirical for 225 to 285 °C; the textbook uses 70 kJ/mol for the heat of this reaction (p. 172).\n"
+    "- **Do not quote 15.8 % as the error of these equations with the $E/R_g$ above.** For the azeotropic feed the initial rates deviate by <<lo:.1f>> to <<hi:.1f>> % on average, "
+    "and the 66 conversions by <<c66:.1f>> % (root mean square).\n"
+    "- **Another feed or a second reaction:** `PlugFlow` in `model.py` takes the feed (mol per mol ethanol), the constants and $K$. A second reaction needs its own rate in `source`, a row in `nu`, "
+    "and one more flow (the 4 in the shapes) if it makes a new species.\n"
     "- **Related pages:** `C1.1` (choosing between mechanisms), `C2.1`, `C2.5` and `C2.9` (printed kinetics tested against their own data), `C2.10`.",
-    a=np.ceil(1000 * D0["reuse_k_dev"]) / 10, b=100 * B["reuse_k_dev_usual"], s=round(_sl, -2), h=_sl * M.R_SI / 1e3)
+    a=np.ceil(1000 * D0["reuse_k_dev"]) / 10, b=100 * B["reuse_k_dev_usual"], s=round(_sl, -2), h=_sl * M.R_SI / 1e3,
+    kr=100 * abs(_KR[_i]), krt=M.TEMPS[_i], lo=D0["c16_line_lo"], hi=D0["c16_line_hi"], c66=_all66)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
