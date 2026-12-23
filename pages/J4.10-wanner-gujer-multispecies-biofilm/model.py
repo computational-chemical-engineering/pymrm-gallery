@@ -362,8 +362,8 @@ class Film:
     def steady(self, u):
         """Steady state (``u_L = 0``) from a nearby state.
 
-        Raises `RuntimeError` on a negative fraction, and when a species that is present at the support does not
-        meet Eq. 33 there (`support_misfit` above ``EQ33_MAX``). Newton can end on such a film, because on a grid
+        Raises `RuntimeError` on a negative fraction, and when a species that is present in the first cell at
+        the support does not grow near the mean rate there (Eq. 33; `support_misfit` above ``EQ33_MAX``). Newton can end on such a film, because on a grid
         the balance of the first cell also closes with a steep fraction profile.
         """
         with np.errstate(over="ignore", invalid="ignore"):             # exp(ln L) of a trial step that newton rejects
@@ -372,7 +372,7 @@ class Film:
             raise RuntimeError("steady film with a negative fraction")
         misfit = self.support_misfit(u)
         if misfit > EQ33_MAX:
-            raise RuntimeError(f"steady film does not meet Eq. 33 at the support: the net growth rate of a species present there "
+            raise RuntimeError("steady film rejected: in the first cell at the support the net growth rate of a species present "
                                f"differs from the mean rate by {misfit:.2f} times the mean rate")
         return u
 
@@ -817,7 +817,7 @@ def study_steady(p, u, n):
     return dict(film=film, u=u, look=film.look(u), mo=(q["mo1"][0], q["mo2"][0]), S0=q["S"][0], f0=q["f"][0], f1=q["f"][-1])
 
 
-def steady_from(p, starts=(3000.0, 100.0), n=112):
+def steady_from(p, starts=(100.0, 300.0, 1000.0, 3000.0), n=112):
     """`Film.steady` from the state of `relax` at each of ``starts`` (d): the misfit of that state, and the misfit and
     support fractions of the steady film, or the message of the error."""
     u10, out = study_shear(p, n)["u"], {}
@@ -827,7 +827,7 @@ def steady_from(p, starts=(3000.0, 100.0), n=112):
         try:
             v = film.steady(u)
             out[t1].update(misfit=film.support_misfit(v), f=film.look(v)["f0"][0])
-        except RuntimeError as err:
+        except (RuntimeError, np.linalg.LinAlgError) as err:          # newton raises a LinAlgError when it breaks down
             out[t1]["error"] = str(err)
     return out
 

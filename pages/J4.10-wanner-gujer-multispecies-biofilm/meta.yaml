@@ -42,7 +42,7 @@ validation:
   - "second order in space against the collocation and in time by self-convergence"
   - "the long-time rate of thickening against a travelling-wave solution, and against a run without autotrophs"
   - "the organics at the support of the steady film against the closed form of equal net growth rates"
-  - "the steady film against Eq. 33 at the support: every species present grows at the mean rate; `steady` raises an error otherwise"
+  - "the steady film against Eq. 33: every species present in the first cell at the support grows near the mean rate; `steady` raises an error otherwise"
   - "each claim has a finite break row that moves it"
 
 adds: >

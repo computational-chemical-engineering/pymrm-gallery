@@ -35,9 +35,9 @@
 # **The printed program output of Wanner and Gujer follows from their printed model: every row of the printed table comes
 # back within 1 % of its largest entry. Two sentences on the freely growing film do not follow, as worded, from the
 # converged model. The relative growth rate drops below that of exponential growth well before the "first three
-# days" are over, and the autotroph turnover is largest 433 µm below the surface, not "about 350 µm". The sheared film has its final thickness
-# within 1 % after 10 days while its composition lags, as the paper says: at the support the inerts make up 49.6 % of the
-# biomass then, 92.4 % at 30 days and 99.9 % in the steady film.**
+# days" are over, and at 6 d the autotroph turnover is largest 433 µm below the surface, not "about 350 µm". The sheared film has its final thickness
+# within 1 % after 10 days while its composition lags, as the paper says. In the converged model the inerts make up
+# 49.6 % of the biomass at the support then, 92.4 % at 30 days and 99.9 % in the steady film.**
 #
 # **The paper contains no measurement.** Every comparison on this page is computation against computation. The
 # authors say the kinetics "are not meant to be a precise description of this particular microbiological
@@ -302,7 +302,7 @@ say("- **Printed output.** Both blocks of Table VI come back with every row with
     "10-day fluxes of the sheared film in every printed digit, and the printed 56 % of the mixed reactor as <<s:.2f>> %. The table's surface flux of organics, "
     "2.412 g/(m² d) against a converged <<j:.3f>>, is what five-point formulas on its 15 nodes give.\n"
     "- **Exponential growth.** At 3 d the relative growth rate is <<r:.0f>> % of that of a film without gradients.\n"
-    "- **Autotroph turnover.** It is largest <<d:.0f>> µm below the surface, and the nine 15-node readings have their largest node value at <<n1:.0f>> to <<n2:.0f>> µm, on nodes "
+    "- **Autotroph turnover.** At 6 d it is largest <<d:.0f>> µm below the surface, and the nine 15-node readings have their largest node value at <<n1:.0f>> to <<n2:.0f>> µm, on nodes "
     "<<nd:.0f>> µm apart. The paper's table, with positions <<g:.0f>> µm apart, only brackets it between <<bl:.0f>> and <<bh:.0f>> µm, which contains 350.\n"
     "- **Constant rate.** The \"finally constant\" rate does follow, and it is <<u:.1f>> µm/d. The ten days shown end at <<e:.1f>> µm/d, <<q:.1f>> times that, "
     "and the approach is slow because autotrophs survive inside the film.\n"
@@ -613,10 +613,10 @@ say("Largest deviation from the digitised curves: <<a:.4f>>, <<b:.4f>>, <<c:.4f>
     "with a reading error of 0.04 g/m³.\n\n"
     "**Two figures of the paper disagree.** The balance over the reactor turns the bulk organics into an uptake $Q(S_{I1}-S_{L1})/A_L$ (Eq. 37; in the model the terms left out are "
     "below 0.001 g/(m² d)). At 9.5 d the curve of Fig. 8 gives <<k8:.2f>> g/(m² d), with an error of 0.02 from the reading. Fig. 6k (DIGITISED) shows <<k6:.2f>>, with a reading error of 0.03, "
-    "and the model has <<km:.2f>>, nearer to Fig. 6k. At 5.5 d the three are <<h8:.2f>>, <<h6:.2f>> and <<hm:.2f>>. Why the two figures differ is not known.\n\n"
+    "and the model has <<km:.2f>>, between the two. At 5.5 d the three are <<h8:.2f>>, <<h6:.2f>> and <<hm:.2f>>; the text gives 56 % of 1.5 g/(m² d), which is <<tx:.2f>>, and refers to Fig. 6k (p. 324). Why the two figures differ is not established here.\n\n"
     "Figs. 6 and 8 are the only tests of cases 2 and 5 over time, and no other result rests on the digitised points.",
     a=F6[1], b=F6[2], c=F6[3], d=F6[4], e=F6[5], w=np.abs(DEV8).max(), tw=FIG8.t_d.iloc[int(np.abs(DEV8).argmax())],
-    k8=UP8[9.5], k6=UP6K[9.5], km=UPM[9.5], h8=UP8[5.5], h6=UP6K[5.5], hm=UPM[5.5])
+    k8=UP8[9.5], k6=UP6K[9.5], km=UPM[9.5], h8=UP8[5.5], h6=UP6K[5.5], hm=UPM[5.5], tx=0.56 * uptake(M.CASE5.Q, 0.0))
 assert all(abs(uptake(M.CASE5.Q, float(_h5.spline("SL", 0)(t_))) - UPM[t_]) < 1e-3 for t_ in UPM)
 assert _late5.min() > 0 and max(F6, key=F6.get) == 5
 
@@ -1014,8 +1014,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #   derivatives, and run `check_jacobian` before anything else.
 # - **Detachment:** `Params.lam` is the shear law of Eq. 34. For a sloughing pulse, stop the march at both ends of the pulse; an
 #   adaptive integrator can step over it.
-# - **Steady film for another shear coefficient:** `film.steady(u)` raises an error when the film it finds does not meet Eq. 33 at the
-#   support, so start it from more than one state of `relax`. The cell below tries two coefficients.
+# - **Steady film for another shear coefficient:** `film.steady(u)` raises an error when the rate of a species present in the first cell at the
+#   support is not near the mean rate (Eq. 33), so start it from more than one state of `relax`. The cell below tries two coefficients.
 # - **Long times:** use `scheme="vanleer"` and faces crowded towards the surface, as in `late_growth`.
 # - **Do not read a thickness that has settled as a film that has settled.** Compare the volume fractions at two times. At the support
 #   the net growth rate of every species present must equal the mean rate (Eq. 33); that the rates equal each other is not enough (R5).
@@ -1028,10 +1028,11 @@ print("lambda, 1/(m d); start: relax to, d; result of film.steady: autotrophs an
 for lam_, runs_ in TRY.items():
     for t1_, q in runs_.items():
         print(f"  {lam_:5.0f}  {t1_:5.0f}   " + (q["error"] if "error" in q else f"{q['f'][1]:.3f}, {q['f'][2]:.3f}; meets Eq. 33 within {100 * q['misfit']:.1f} % of the mean rate"))
-assert "error" in TRY[1500.0][3000.0] and "error" not in TRY[1500.0][100.0] and all("error" in q for q in TRY[1300.0].values())
-say("At $\\lambda$ = 1500 the march to 3000 d ends on a film that does not meet Eq. 33, and the one to 100 d leads to a film that does. At $\\lambda$ = 1300 neither start gives one. "
-    "Why the long march leaves the film with both species at the support is not established. "
-    "Where `steady` raises, follow the march of `relax` instead, and compare its fractions at two times and on two grids.")
+assert all("error" in q[3000.0] and q[3000.0]["start"] > M.EQ33_MAX and any("error" not in r for r in q.values()) for q in TRY.values())
+say("At both coefficients the march to 3000 d ends on a film that `steady` rejects, while at least one earlier state leads to a film that passes. "
+    "Where `steady` raises, start it from another state of `relax`. Do not take the end of the march instead: at 3000 d it fails the same check "
+    "(<<a:.2f>> and <<b:.2f>> times the mean rate). Why the march moves away from the film with both species at the support is not established.",
+    a=TRY[1500.0][3000.0]["start"], b=TRY[1300.0][3000.0]["start"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
