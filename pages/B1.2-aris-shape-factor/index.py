@@ -1653,8 +1653,8 @@ display(Markdown(
 # To put kinetics other than first order on it, replace the
 # `lambda**2 * jac_react` term with a `NumJac((*shape, 1))` Jacobian of the rate
 # and a Newton solve; the diffusion operator is unchanged. That is the step `B1.3`
-# takes, and Bischoff's generalised modulus is built on this same $v_p/s_x$
-# length.
+# takes: `B1.3` puts this same $v_p/s_x$ in Bischoff's generalised modulus, which
+# he derived for a slab.
 #
 # **The trap, and it is silent.** The low end of every axis carries
 # `{"a": 1, "b": 0, "d": 0}`, which with the **outward** normal means
