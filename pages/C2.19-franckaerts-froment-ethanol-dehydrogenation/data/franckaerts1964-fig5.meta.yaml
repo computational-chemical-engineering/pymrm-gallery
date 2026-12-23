@@ -1,0 +1,47 @@
+dataset_id: franckaerts1964-fig5
+title: 'Fig. 5 of Franckaerts and Froment (1964): sqrt(p_A0/r_A0) against ethanol pressure, pure feed'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi (native bilevel scan)
+  figure: Fig. 5, journal page 812
+  tool: poppler pdftoppm + the planner's script digitise_franckaerts.py (numpy, Pillow), kept in the build notes
+    (gallery-p-notes/c219_data/), not in the repository
+  procedure: Native 300 ppi bilevel scan rendered at 300 ppi. Symbol centres read by hand on 8x to 9x enlargements
+    with a 5 px grid; frame skew removed bilinearly; positions along the abscissa set to the printed conditions.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.01 (1 px = 0.0107); regressing it gives the k of Table 1 within 1.4 % and K_A within 4.1
+    %
+  completeness: all 30 symbols
+conditions: Cu-Co-Cr2O3 catalyst on asbestos, 225 to 285 C, 1 to 10 atm; pure feed is ethanol with 13.5 mole % water.
+columns:
+- name: T_C
+  unit: deg C
+  description: temperature
+- name: p_t_atm
+  unit: atm
+  description: total pressure
+- name: p_A0_atm
+  unit: atm
+  description: ethanol pressure at the inlet, p_t/1.155 (computed, not read)
+- name: sqrt_pA0_over_rA0
+  unit: (atm h g/mol)^0.5
+  description: ordinate as plotted
+use: 'DIGITISED. Initial rates: Table 6 test, Table 1 with its limits, refits.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

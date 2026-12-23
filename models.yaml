@@ -4708,6 +4708,35 @@ models:
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
     related: [C2.1, C2.10, C1.1]
 
+  - id: C2.19
+    slug: franckaerts-froment-ethanol-dehydrogenation
+    title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant behind a printed deviation of 15.8 %"
+    description: >
+      The dual-site rate equation of Franckaerts and Froment for ethanol dehydrogenation to acetaldehyde over a
+      copper-cobalt-chromia catalyst, with its Arrhenius equations tested against the paper's own tables and Fig. 6.
+      The printed lines need a gas constant of 2.00 cal/(mol K), which the paper does not state, while its table of
+      deviations is matched only with a smaller one; used consistently, the mean deviation falls from 15.8 to about 8 %.
+      A plug-flow reactor recalculates 29 printed conversions, and the constants are restated free of the gas constant.
+    section: C
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    predicts: [reaction rate, conversion, approach to equilibrium]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Franckaerts, J.", "Froment, G. F."]
+      year: 1964
+      container: "Chemical Engineering Science 19, 807-818"
+      doi: 10.1016/0009-2509(64)85092-2
+    data: {tier: 2, method: digitised, status: partial, note: "Tables 1, 2, 4, 5, 6, the Arrhenius lines and 29 conversions are printed; Figs. 2 to 7 digitised by the planner"}
+    note: >
+      Read in full from the page images. The initial rates and most conversions are only plotted;
+      29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
+      pymrm marches the plug-flow reactor. No pellet data (see B1.11).
+    related: [C1.1, C2.1, C2.5, C2.9, C2.10]
+
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
     title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
