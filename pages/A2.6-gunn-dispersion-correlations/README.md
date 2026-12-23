@@ -7,7 +7,7 @@ own correlations that limit holds for spheres only: his constants give 2 for
 spheres, 1.70 <!-- claim: pe_limit_solid_cylinders --> for solid cylinders and 1.17 <!-- claim: pe_limit_hollow_cylinders --> for hollow
 cylinders.** This is a result of his constants, not a rule for every bed of rings:
 Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
-around Raschig rings at Reynolds numbers from 6 to 200. Gunn does not say which
+around Raschig rings at Reynolds numbers from 6 to 200. Gunn's paper does not say which
 diameter he uses for a cylinder, and that must be known before a value for a
 cylinder is used or compared with 2. The page derives the three limits, compares
 the sphere correlation with measurements, and uses the axial and radial
@@ -30,14 +30,15 @@ and 43). Eq. (3) gives `p∞ = 0.17 + 0.33 = 0.50` for spheres, which agrees wit
 limit `p = 0.5`, hence Pe = 2, that Gunn had already proposed in 1969 (as quoted on
 p. 333 of the 1993 note). Eqs (4) and (5), based on cylinder measurements, give
 1.7037 <!-- claim: pe_limit_solid_cylinders --> and
-1.1746 <!-- claim: pe_limit_hollow_cylinders -->. The points in his Figures 2 and 3
-support the lower values. De Maria and White's 1.94 ± 0.07 for Raschig rings, quoted
+1.1746 <!-- claim: pe_limit_hollow_cylinders -->. The points in his Figure 2 and
+those for 6 mm rings in his Figure 3 support the lower values; the 2 mm rings in Figure 3
+lie far below both, possibly because of poor packing (p. 366). De Maria and White's 1.94 ± 0.07 for Raschig rings, quoted
 by Edwards and Richardson, does not: it is
 1.60 <!-- claim: rings_measured_over_gunn_at_Re_200 --> times what eqs (1) and (5) give
 at Re = 200, the upper end of its range (argon in air, ε = `0.37`). The page does not
 explain the difference.
 
-Gunn does not say which diameter he uses for cylinders. For a ring the outer diameter
+Gunn's paper does not say which diameter he uses for cylinders. For a ring the outer diameter
 and `6V/S` can differ by a factor of two, so the values for cylinders need that
 definition before they are used or compared with 2.
 
@@ -100,9 +101,10 @@ it is not called a validation. What the markers resolve, measured:
   the voidage of the five bead sizes behind the markers:
   0.361 <!-- claim: er_voidage_min --> to 0.383 <!-- claim: er_voidage_max -->, mean
   0.3716 <!-- claim: er_voidage_mean -->. Over that range eq. (1) lies
-  18.1 % <!-- claim: eq1_vs_fig9_bias_voidage_min --> to
-  12.6 % <!-- claim: eq1_vs_fig9_bias_voidage_max --> above the markers, at least
-  3.9 <!-- claim: eq1_vs_fig9_bias_over_se_voidage_max --> standard errors. The curve in
+  on average 18.1 % <!-- claim: eq1_vs_fig9_bias_voidage_min --> to
+  12.6 % <!-- claim: eq1_vs_fig9_bias_voidage_max --> above the markers.
+  The standard errors on this page count the markers as independent; neighbouring markers
+  deviate together, so these standard errors are too small. The curve in
   Gunn's 1993 Figure 1 agrees with ε = `0.40`, which gives
   8.6 % <!-- claim: eq1_vs_fig9_bias_eps_040 -->.
 - **The porosity moves the deviation more than either**, over ε = `0.34` to `0.40`, and

@@ -1406,8 +1406,8 @@ models:
       sphere limit only to 4.1 % <!-- claim: pe_limit_rounding_width -->; the order
       of the shapes survives the rounding. It is not a rule for every bed of rings:
       Edwards and Richardson (1968, p. 116) quote 1.94 +/- 0.07, measured with air
-      through Raschig rings at Re = 6 to 200, and Gunn does not say which diameter he
-      uses for a cylinder.
+      through Raschig rings at Re = 6 to 200, and Gunn's paper does not say which
+      diameter he uses for a cylinder.
 
       Against the markers A2.5 digitised eq. (1) gives a mean absolute deviation of
       20.30 % <!-- claim: eq1_vs_fig9_mean_abs_dev --> with a bias of
@@ -1417,8 +1417,9 @@ models:
       them lie below ReSc = 10), so the comparison is probably out of sample. At
       eps = 0.37 they do not distinguish p(Re) from a free constant p
       (0.89 <!-- claim: p_cost_vs_free_constant_over_se --> standard errors of the
-      paired difference); at each model's preferred porosity they do
-      (2.59 <!-- claim: p_cost_at_preferred_eps_over_se -->). The measured voidage of
+      paired difference); at each model's preferred porosity the difference is
+      2.59 <!-- claim: p_cost_at_preferred_eps_over_se --> of them, counted as if the
+      markers were independent. The measured voidage of
       these beds, 0.361 <!-- claim: er_voidage_min --> to
       0.383 <!-- claim: er_voidage_max --> in Edwards and Richardson's Table 1, decides
       for the first comparison: not resolved.

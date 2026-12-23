@@ -34,7 +34,7 @@
 # spheres, 1.70 for solid cylinders and 1.17 for hollow
 # cylinders.** This is a result of his constants, not a rule for every bed of rings:
 # Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
-# around Raschig rings at Reynolds numbers from 6 to 200. Gunn does not say which
+# around Raschig rings at Reynolds numbers from 6 to 200. Gunn's paper does not say which
 # diameter he uses for a cylinder, and that must be known before a value for a
 # cylinder is used or compared with 2. The page derives the three limits, compares
 # the sphere correlation with measurements, and uses the axial and radial
@@ -230,9 +230,9 @@ def dev(model, reference):
 # Danckwerts' $\partial c/\partial x = 0$ at $x=L$ for diffusion-dominated dispersion
 # and prefers $c\to c_{eq}$ as $x\to\infty$ when dispersion is convection-dominated
 # ($\mathrm{Re\,Sc}>1$); eq. (18) is that statement in a form "that may be used in a
-# numerical scheme". The two conditions describe different beds: eq. (18) a bed in
-# which the same reaction continues beyond $L$, the zero gradient a bed that ends at
-# $L$ with nothing reacting behind it (V7). The pymrm section implements both and
+# numerical scheme". This page chooses by another criterion, what follows the bed:
+# eq. (18) is exact for a bed in which the same reaction continues beyond $L$, the zero
+# gradient for a bed that ends at $L$ with nothing reacting behind it (V7). The pymrm section implements both and
 # measures the difference.
 #
 # ### Where the wall comes in: eqs (7), (8)
@@ -772,7 +772,9 @@ cylinders up to about {FIG2_LAST_RE['hollow cylinders']:.0f}. Above Re = 90 the
 points lie near 1.7 and 1.1. At the last points $\exp(-24/\mathrm{{Re}})$ is
 {REACH['solid cylinders']:.2f} and {REACH['hollow cylinders']:.2f}, so the limits are a
 short extrapolation. For hollow cylinders Figure 3 adds liquid-phase points for 6 mm
-rings up to Re of about 1100, where they lie close to 1.1.
+rings up to Re of about 1100, where they lie close to 1.1. The 2 mm rings in the
+same figure lie at about 0.2 to 0.4, which Gunn ascribes to excessive mixing, possibly
+due to poor packing.
 
 **A measurement quoted by Edwards and Richardson does not.** On p. 116 they report
 that De Maria and White found {RINGS['pe']} ± {RINGS['pm']} with air flowing around
@@ -792,8 +794,8 @@ packing unit". For a ring as long as its outer diameter, with a bore of
 values for cylinders need that definition before they are used or compared with 2.
 
 For spheres in liquids the limit is not reached by all data: in Figure 1 of the 1993
-note Ebach and White's points stay well below the drawn curve up to their highest
-Reynolds number.
+note Ebach and White's points lie well below the drawn curve from Re of about 20
+up to their highest value, about 160.
 """))
 
 # %%
@@ -1476,8 +1478,8 @@ ax.legend(fontsize=8, loc="lower right")
 fig.tight_layout()
 plt.show()
 
-PREF_TXT = (r", so there the markers do prefer $p(\mathrm{Re})$; but these are not the"
-            " porosities of these beds (below)"
+PREF_TXT = (r", more than two if the markers are counted as independent; but these are not"
+            " the porosities of these beds (below)"
             if DS["p_cost_at_preferred_eps_over_se"] > 2 else ": not resolved either")
 display(Markdown(rf"""
 **Gunn's correlation sits {BIAS_G:+.1%} high on Edwards and Richardson's points,
@@ -1541,7 +1543,9 @@ the lowest and the highest measured voidage the bias runs from
 ({DS['eq1_vs_fig9_bias_over_se_voidage_min']:.1f} to
 {DS['eq1_vs_fig9_bias_over_se_voidage_max']:.1f} standard errors), and $p(\mathrm{{Re}})$
 stays within {max(DS['p_cost_over_se_voidage_min'], DS['p_cost_over_se_voidage_max']):.2f}
-standard errors of a free constant. The curve in Figure 1 of Gunn's 1993 note agrees
+standard errors of a free constant. These standard errors count the markers as
+independent. Neighbouring markers deviate together, so the standard errors are too
+small and a count of two to four of them is not firm evidence. The curve in Figure 1 of Gunn's 1993 note agrees
 with $\varepsilon$ = 0.40; with that value eq. (1) lies
 {DS['eq1_vs_fig9_bias_eps_040']:.1%} above the markers
 ({DS['eq1_vs_fig9_bias_over_se_eps_040']:.1f} standard errors) instead of {BIAS_G:.1%}.
@@ -1791,10 +1795,11 @@ print(f"one radial cell against twenty, flat feed: outlet difference changes by 
       f"relative (here {ONE_VS_TWENTY:.1e})\n")
 
 print("(a) bed length swept, everything else fixed - k L/U therefore varies")
+SHOWN = dict(outlet_error="outlet_difference", error_over_lam_D_U="difference_over_lam_D_U")
 LODS = (5.0, 10.0, 20.0, 50.0, 100.0, 200.0)
 ta = pd.DataFrame([dict(L_over_d=Lod, **outlet_pair(Lod, K_OP)) for Lod in LODS])
-print(ta.drop(columns="error_at_probe").to_string(index=False, float_format=lambda v: f"{v:.4g}"))
-print("  error at the probe z = 4:")
+print(ta.drop(columns="error_at_probe").rename(columns=SHOWN).to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+print("  difference at the probe z = 4:")
 for Lod, v in zip(ta.L_over_d, ta.error_at_probe):
     if Lod <= 10:
         print(f"    L/d = {Lod:5.0f}   {v:+.4g}")
@@ -1805,7 +1810,7 @@ print("\n(b) reaction rate swept at a fixed 100-diameter bed")
 DAS = (0.05, 0.2, 1.0, 2.0, 5.0, 20.0)
 tb = pd.DataFrame([dict(k_L_over_U=Da, **outlet_pair(L_OP, Da / L_OP)) for Da in DAS])
 tb["error_over_lam_D_U"] = tb.outlet_error / tb.lam_D_over_U
-print(tb.drop(columns="error_at_probe").to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+print(tb.drop(columns="error_at_probe").rename(columns=SHOWN).to_string(index=False, float_format=lambda v: f"{v:.4g}"))
 
 BC_ERR_SHORT, BC_ERR_LONG = float(ta.outlet_error.iloc[0]), float(ta.outlet_error.iloc[-1])
 BC_LEN_SPREAD = float(np.max(np.abs(ta.outlet_error / ta.outlet_error.iloc[-1] - 1)))
@@ -2520,9 +2525,10 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 #   dispersion dataset.
 # - **It does not identify $p(\mathrm{Re})$ from the markers.** At the voidage measured
 #   for these beds they do not distinguish it from a free constant; at each model's
-#   preferred porosity they do, but those are not the porosities of these beds.
-# - **It does not explain the bias.** Eq. (1) lies above the markers over the whole
-#   range of measured voidages. The cause is not established.
+#   preferred porosity the difference is more than two standard errors of independent
+#   markers, but those are not the porosities of these beds.
+# - **It does not explain the bias.** Eq. (1) lies above the markers on average over
+#   the whole range of measured voidages. The cause is not established.
 # - **It does not test a reaction on the particles near the wall.** The bed has one
 #   rate constant per volume of fluid at every radius.
 # - **It does not test the reactor operating point.** The paper has none; the
@@ -2588,7 +2594,8 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # **Do not take $\mathrm{Pe}=2$ for a bed of rings without a check.** Gunn's eq. (5)
 # gives 1.17 at high Reynolds number; De Maria and White's measurement, quoted by
 # Edwards and Richardson, is 1.94 ± 0.07 (Results, section 1). Check which particle
-# diameter a value is based on before you use it: Gunn does not say it for cylinders.
+# diameter a value is based on before you use it: Gunn's paper does not say it for
+# cylinders.
 #
 # **Use the axial tortuosity for axial and the radial one for radial.** They differ
 # in the same paper for the same beds (1.4 in eq. 3, 1.2 in eq. 10), and the
@@ -2605,7 +2612,9 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # a transient). If $L$ is only the end of your grid and the same reacting bed continues,
 # use eq. (18). The two outlet values differ by a factor of about $1 + \lambda D/U$ when
 # that group is small, and a longer bed at the same rate constant does not reduce the
-# factor. Gunn prefers eq. (18) for $\mathrm{Re\,Sc} > 1$. Read the
+# factor. This departs from Gunn, who gives eq. (18) for $\mathrm{Re\,Sc} > 1$ whatever
+# follows the bed, because in convection-dominated dispersion no material diffuses
+# against the flow. Read the
 # outlet on the face with `compute_boundary_values` under the same boundary dict; V8
 # shows what reading the last cell centre instead costs.
 #
