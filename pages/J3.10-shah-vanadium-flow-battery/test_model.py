@@ -4,6 +4,8 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -25,6 +27,24 @@ def test_closed_forms():
     for name in ("t_dis_closed_base_s", "t_dis_closed_w2_s", "kappa_eff_neg_start_dh14", "rest_voltage_ln_V"):
         ref, rtol = _check(name)
         assert abs(rows[name] / ref - 1) <= rtol
+
+
+def test_impossible_charge():
+    """The closed form refuses a charge that needs more V(III) than the outlet can supply."""
+    p = M.Case()
+    limit = M.charge_limit(p) * p.t_charge / M.soc_faraday(p)
+    assert M.discharge_time(replace(p, t_charge=0.999 * limit)) > 0
+    for q in (replace(p, t_charge=1.001 * limit), replace(p, V_T=100e-6), replace(p, current=20.0)):
+        with pytest.raises(ValueError, match="V\\(III\\)"):
+            M.discharge_time(q)
+
+
+def test_short_charge():
+    """The closed form refuses a charge that is too short for a quasi-steady balance."""
+    assert M.discharge_time(replace(M.Case(), t_charge=300.0)) > 0
+    for q in (replace(M.Case(), t_charge=100.0), replace(M.Case(), flow=0.3e-6, t_charge=500.0)):
+        with pytest.raises(ValueError, match="too short for a quasi-steady balance"):
+            M.discharge_time(q)
 
 
 def test_start_against_solve_bvp():
