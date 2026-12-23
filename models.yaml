@@ -6922,10 +6922,10 @@ models:
     description: >
       Two saturation-only relative permeabilities in the two-fluid momentum
       balances give liquid holdup and pressure drop in trickle flow together. The
-      derivation and the printed mean deviations hold, but the printed surfactant
-      effect of Table 5 does not follow from the model: with a missing factor
-      restored, the model gives a smaller effect than all eight measurements. The
-      page also solves the coupled pair over a flow sweep and counts the digitised
+      derivation holds and the printed mean deviations agree with one another, but
+      the printed surfactant effect of Table 5 does not follow from the model: with a
+      missing factor restored, the model gives a smaller effect than all eight
+      measurements. The page also solves the coupled pair over a flow sweep and counts the digitised
       Figure 8 markers against the band the text says holds them.
     section: G
     status: published

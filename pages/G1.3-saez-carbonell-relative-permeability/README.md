@@ -4,8 +4,8 @@ Sáez and Carbonell predict liquid holdup and pressure drop in trickle flow thro
 packed beds from two fitted relative permeabilities, one for each phase. The
 derivation holds when it is redone, and the printed mean deviations agree with one another, but
 the calculated effect of a surfactant on the dynamic liquid holdup (Table 5, no gas
-flow) does not follow from the model, because the printed Eq. 35 lacks a factor, the
-Eötvös number of water. **With that factor restored, the largest factor by which
+flow) does not follow from the model. The printed Eq. 35, which probably gave those values,
+lacks a factor, the Eötvös number of water. **With that factor restored, the largest factor by which
 the two surfactant solutions can raise the model's dynamic holdup in any bed of
 porosity 0.26 <!-- claim: t5_eps_dense --> or more is 1.051 <!-- claim: t5_corrected_max_sol2_dense -->, less than all eight measured factors, 1.07 <!-- claim: t5_exp_min --> to
 1.48 <!-- claim: t5_exp_max -->.** The paper prints 1.81 <!-- claim: t5_calc1 --> and 2.12 <!-- claim: t5_calc2 --> and concludes that its correlation tends to
@@ -74,7 +74,9 @@ paper's sentence is too strong for its figure, not reversed.
 
 Table 7 splits the points at a column-to-particle ratio of 20. Those below it were by the paper's
 account (p. 58) not used in the fit of the gas exponent, and their mean deviations are no larger than
-those of the fitted points, for holdup and for pressure drop.
+those of the fitted points, for holdup and for pressure drop (the paper notes this too, p. 59, and
+draws no conclusion from it). The split cannot be checked: the plot of the fitted points (Figure 5)
+contains symbols that Table 6 places below 20.
 Fitted constants are
 not refitted, and nothing on the page says whether saturation-only relative
 permeability is right for trickle beds.
@@ -95,5 +97,14 @@ exponent) are not digitised on this page, so it does not check these comparisons
   laws in `pair_residual`. Another functional form also needs new Jacobian entries, or newton
   can fail to converge, and a new `eliminated`, or the second route returns the holdup of the old law.
 - 2026-12-23: counted the Ergun constants `150` and `1.75` as a third approximation of the paper's
-  derivation. The paper uses `180` and `1.8` throughout; the shift is a sensitivity. The third
+  derivation. The paper sets `180` and `1.8` in Eqs. 19 to 34 and recommends them for
+  two-phase flow when a bed has no single-phase data (p. 60); the shift is a sensitivity. The third
   approximation is the neglected capillary-pressure gradient, which the page does not test.
+- 2026-12-23: gave the bound on the surfactant ratio for any packed bed. It is computed for the
+  densest packing of equal spheres and more open beds; beds of mixed sizes can be denser.
+- 2026-12-23: said that the deviations of Table 7 are not out-of-sample. That holds for the totals;
+  the points below a column-to-particle ratio of `20` were by the paper's account not fitted.
+- 2026-12-23: the reuse advice said that `M.solve_pair` returns holdup and pressure drop. It returns
+  δ and ψ_G; `M.state` turns them into both.
+- 2026-12-23: called the coupling term the share of the liquid balance taken by the gas drag. It is
+  the gas drag relative to the weight of the liquid.

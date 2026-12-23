@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Sáez and Carbonell (1985): trickle-flow holdup and pressure drop from relative permeabilities"
-# description: "Two fitted relative permeabilities give liquid holdup and pressure drop in trickle flow. The derivation and the printed means hold, but the printed surfactant effect of Table 5 does not follow from the model: with a missing factor restored, the model gives a smaller effect than all eight measurements."
+# description: "Two fitted relative permeabilities give liquid holdup and pressure drop in trickle flow. The derivation holds and the printed mean deviations agree with one another, but the printed surfactant effect of Table 5 does not follow from the model: with a missing factor restored, the model gives a smaller effect than all eight measurements."
 # categories: [sec:G, struct:S3, tier:T1, data:tier4]
 # date: 2026-11-28
 # ---
@@ -30,10 +30,11 @@
 # packed beds from two fitted relative permeabilities, one for each phase. The
 # derivation holds when it is redone, and the printed mean deviations agree with one another, but
 # the calculated effect of a surfactant on the dynamic liquid holdup (Table 5, no gas
-# flow) does not follow from the model, because the printed Eq. 35 lacks a factor, the
-# Eötvös number of water. **With that factor restored, the largest factor by which
-# the two surfactant solutions can raise the model's dynamic holdup in any bed of
-# porosity 0.26 or more is 1.051, less than all eight measured factors, 1.07 to 1.48.** The paper prints 1.81 and 2.12 and concludes that its correlation tends to
+# flow) does not follow from the model. The printed Eq. 35, which probably gave those values,
+# lacks a factor, the Eötvös number of water. **With that factor restored, the largest
+# factor by which the two surfactant solutions can raise the model's dynamic holdup in
+# any bed of porosity 0.26 or more is 1.051, less than all eight measured factors, 1.07
+# to 1.48.** The paper prints 1.81 and 2.12 and concludes that its correlation tends to
 # overestimate the effect.
 
 # %%
@@ -464,7 +465,8 @@ print(f"{len(DEV)} check values reproduced; largest relative deviation"
 # $\rho_L g$); the page checks that identity at T below. The chain therefore holds
 # with two approximations measured at T below, the dropped gas weight and the rounded
 # exponent; a third, $dP_c/dz$ negligible, is not tested here. The Ergun line below is
-# a sensitivity, not an approximation of the paper, which uses 180 and 1.8:
+# a sensitivity, not an approximation of the paper, which takes 180 and 1.8
+# when a bed has no single-phase data (p. 60):
 
 # %%
 def block_T(P, o):
@@ -555,7 +557,7 @@ display(Markdown(
     f"- **0.41 for 1/2.43** in Eq. 34: the stagnant-gas $\\delta$ moves by"
     f" {100 * R1['T_delta_shift_041_vs_inv_a']:+.2f} %; 0.41 sits"
     f" {CV['exp34_halfunits_from_0p41']:.2f} half-units of its last digit from 1/2.43 = {CV['exp34_inv_a']:.5f}.\n"
-    f"- **Sensitivity to the Ergun constants**, 150 and 1.75 in place of the paper's 180 and 1.8: holdup"
+    f"- **Sensitivity to the Ergun constants**, 150 and 1.75 in place of the paper's default 180 and 1.8: holdup"
     f" {R1['T_eps_L']:.4f} becomes {R1['T_eps_L_ergun150']:.4f}, $\\psi_G$ {R1['T_psi_G']:.1f} becomes"
     f" {R1['T_psi_G_ergun150']:.1f}.\n"
     f"- **Identity:** the liquid-balance residual at the Eq. 51 solution plus $\\rho_G/\\rho_L$ is"
@@ -695,9 +697,9 @@ display(Markdown(
     f" \"only 3.4%\" of p. 56. \n\n"
     f"**Fitted and unfitted points.** Table 7 splits both sets at $d_c/d_p$ = 20. By the paper's account (p. 58) the"
     f" {PRN['t7_n_eps_gt20']} points above it fixed the exponent 4.8, so the two totals are partly deviations from fitted data."
-    f" The other {PRN['t7_n_eps_lt20']} holdup and {PRN['t7_n_psi_lt20']} pressure-drop points were not used in a fit, and their"
+    f" The other {PRN['t7_n_eps_lt20']} holdup and {PRN['t7_n_psi_lt20']} pressure-drop points were by that account not used in a fit, and their"
     f" mean deviations, {PRN['t7_e_eps_lt20']} % and {PRN['t7_e_psi_lt20']} %, are no larger than those of the fitted"
-    f" {PRN['t7_n_eps_gt20']} ({PRN['t7_e_eps_gt20']} % and {PRN['t7_e_psi_gt20']} %). With stagnant gas, the"
+    f" {PRN['t7_n_eps_gt20']} ({PRN['t7_e_eps_gt20']} % and {PRN['t7_e_psi_gt20']} %), which the paper notes too (p. 59) without drawing a conclusion. The plot of the fitted points (Figure 5) contains filled circles, which Table 6 places below 20, so the split cannot be checked. With stagnant gas, the"
     f" {PRN['p57_jesser_n']} points of Jesser and Elgin were not used in the fit either: {PRN['p57_jesser_e_pct']} %, against"
     f" {PRN['t4_this_work_pct']} % on the fitted points (p. 57).\n\n"
     f"**Other liquids.** With stagnant gas the mean deviation is {PRN['p57_other_e_pct']} % on {PRN['p57_other_n']} points with"
@@ -795,7 +797,7 @@ display(Markdown(
     f" approximations at T: gas weight {R1['T_eps_L_shift_eq51_vs_eq21']:.2e} in holdup; 0.41 for 1/2.43"
     f" {100 * R1['T_delta_shift_041_vs_inv_a']:+.2f} % in the stagnant-gas $\\delta$ (0.41 is"
     f" {CV['exp34_halfunits_from_0p41']:.2f} half-units of its last digit from 1/2.43, a fair rounding)."
-    f" The neglect of $dP_c/dz$ is not tested. As a sensitivity, 150 and 1.75 in place of the paper's Ergun constants"
+    f" The neglect of $dP_c/dz$ is not tested. As a sensitivity, 150 and 1.75 in place of the paper's default Ergun constants"
     f" 180 and 1.8 would move $\\psi_G$ by {100 * (R1['T_psi_G_ergun150'] / R1['T_psi_G'] - 1):+.1f} %.\n"
     f"2. **Table 5.** The paper says the ratio \"tends to be overestimated by our correlation\" (p. 58). That is"
     f" true of the printed Calc. ({T5['t5_n_calc_above_exp']} of 8 above Exp.), but Calc. does not follow from"
