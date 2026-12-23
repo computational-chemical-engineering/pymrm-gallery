@@ -23,7 +23,7 @@ acquisition:
   estimated_error: "none beyond the printed precision; strings as printed"
 
 conditions: >
-  Feed 7 (Table 5) at 499.3 K; pressure and phi_v/W of each row not printed. Q2 = f_CO f_H2O/(f_CO2 f_H2) with SRK fugacities (p. 3188). Percent columns are 100 y_H2O/y_CH3OH and its complement (recomputed: 55.96, 60.66, 60.91).
+  Feed 7 (Table 5) at 499.3 K; pressure not in the table; from the arrows of Fig. 3 (p. 3190): 15, 30, 30 bar. phi_v/W not in the table. Q2 = f_CO f_H2O/(f_CO2 f_H2) with SRK fugacities (p. 3188). Percent columns are 100 y_H2O/y_CH3OH and its complement (recomputed: 55.96, 60.66, 60.91).
 
 columns:
   - {name: row, unit: "-", description: "row order as printed"}

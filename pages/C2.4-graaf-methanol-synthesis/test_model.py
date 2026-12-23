@@ -61,6 +61,16 @@ def test_each_rate_vanishes_at_equilibrium():
         assert np.allclose(kin.approach(f, 499.3), 1.0, rtol=1e-10, atol=0.0)
 
 
+def test_equilibrium_with_an_inert_through_the_extents():
+    kin = M.GraafKinetics()
+    y_in = np.array([0.08, 0.08, 0.64, 0.0, 0.0])      # 20 % inert
+    y5, x = M.equilibrium_composition(y_in, 500.0, 50.0, kin)
+    y = (y_in + M.NU[:, :2] @ x) / (1 - 2 * x[0])
+    assert np.isclose(y5.sum(), 1.0, rtol=1e-14) and y.sum() < 0.8
+    assert np.allclose(kin.approach(M.fugacities_ideal(y, 50.0), 500.0), 1.0, rtol=1e-10, atol=0.0)
+    assert kin.approach(M.fugacities_ideal(y5, 50.0), 500.0)[0] < 0.7     # y5 is not the composition with the inert
+
+
 def test_edited_changes_one_constant_only():
     kin = M.GraafKinetics()
     k2 = kin.edited("k_C3", A=0.0)
