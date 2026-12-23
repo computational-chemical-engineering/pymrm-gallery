@@ -23,8 +23,8 @@
 # **Catalog ID:** `D3.7` · **Structures:** `S6` (steady 2-D tube, radial conduction and a
 # wall in series), `S2` (1-D tube as an initial-value problem) · **Tier:** T1
 #
-# **For the Fischer-Tropsch tube of Jess and Kern (2009), a one-dimensional model puts the
-# runaway limit only about 3 K higher than a two-dimensional one, not the 8 K that the paper
+# **For the Fischer-Tropsch tube of Jess and Kern (2009), the one-dimensional model puts the
+# runaway limit only about 3 K higher than the two-dimensional one, not the 8 K that the paper
 # prints.** Rebuilt from the paper's equations, the limits of the cooling temperature are 249 °C
 # (2-D) and 252 °C (1-D), taken where the axial maximum reaches 450 °C; the paper's own Fig. 8,
 # read in the same way, gives the same difference. Its text gives 247 and 255 °C. The operating
@@ -676,6 +676,8 @@ def part_r4m(cfg, M):
     M["r4_TC1D_caseIII_C"] = tc_march(cfg, CEIL, 300.0 + TK, 345.0 + TK, U=cf.u_wall(p)) - TK
     M["r4_TC1D_Ubi_C"] = tc_march(cfg, CEIL, 246.0 + TK, 254.0 + TK, U=cf.u_bi_corrected(p)) - TK
     M["r4_gap_from_lumping_K"] = M.get("r3_TC1D_450_C", BASE.get("r3_TC1D_450_C")) - M["r4_TC1D_Ubi_C"]
+    M["r4_TC1D_Ubw_C"] = tc_march(cfg, CEIL, 246.0 + TK, 254.0 + TK, U=cf.u_bi_corrected(p, "wall")) - TK
+    M["r4_gap_from_lumping_Ubw_K"] = M.get("r3_TC1D_450_C", BASE.get("r3_TC1D_450_C")) - M["r4_TC1D_Ubw_C"]
 
 
 def part_r4u(cfg, M):
@@ -811,6 +813,7 @@ def part_r5(cfg, M):
     M["r5_pellet_margin_K"] = E[CEIL] - tx
     base = M["r5_base_margin_K"] if "r5_base_margin_K" in M else BASE["r5_base_margin_K"]
     M["r5_pellet_margin_shift_K"] = M["r5_pellet_margin_K"] - base
+    M["r5_pellet_limit_shift_K"] = E[CEIL] - (M["r3_TC2D_450_C"] if "r3_TC2D_450_C" in M else BASE["r3_TC2D_450_C"])
 
 
 def part_v(cfg, M):
@@ -1097,10 +1100,18 @@ say("Central differences of the 2-D limit, with each parameter varied by $\\pm$5
     "well, $U = U_{wall}$: <<c3:.2f>> C (case III). The 1-D coefficient that reproduces the 2-D limit is "
     "<<U:.2f>> W/(m2 K), <<Ur:.4f>> of eq 27's value.\n\n"
     "Most of the gap is the lumping in eq 27. With the Biot-corrected coefficient of "
-    "`closed_forms.u_bi_corrected`, <<Ub:.1f>> W/(m2 K), in place of eq 27's <<Uo:.1f>> W/(m2 K), the 1-D "
-    "limit is <<tb:.2f>> C, <<gu:.1f>> K lower, against a gap of <<g:.1f>> K. A 1-D model with that "
-    "coefficient is therefore closer to the 2-D limit of this tube.",
+    "`closed_forms.u_bi_corrected` (Biot number $\\alpha_{W,int}R/\\lambda_{rad}$ of the inner wall coefficient alone), "
+    "<<Ub:.1f>> W/(m2 K), in place of eq 27's <<Uo:.1f>> W/(m2 K), the 1-D "
+    "limit is <<tb:.2f>> C, <<gu:.1f>> K lower, against a gap of <<g:.1f>> K. The 2-D bed loses its heat through "
+    "$h_w$, so its own Biot number is $h_wR/\\lambda_{rad}$ = <<bw:.2f>> (printed above), not <<bi:.2f>>; "
+    "with it the coefficient is <<Ubw:.1f>> W/(m2 K), the 1-D limit <<tbw:.2f>> C and the "
+    "drop <<guw:.1f>> K. The lumping accounts for <<fa:.0f>> to <<fb:.0f>> % of the gap, depending on the "
+    "Biot number; no constant is fitted in either variant. A 1-D model with either coefficient is "
+    "closer to the 2-D limit of this tube.",
     Ub=cf.u_bi_corrected(PAR), Uo=BASE["c_Uoverall"], tb=BASE["r4_TC1D_Ubi_C"],
+    bw=cf.biot_wall(PAR), bi=PAR["a_int"] * 0.5 * PAR["d_in"] / PAR["lam_rad"],
+    Ubw=cf.u_bi_corrected(PAR, "wall"), tbw=BASE["r4_TC1D_Ubw_C"], guw=BASE["r4_gap_from_lumping_Ubw_K"],
+    fa=100 * BASE["r4_gap_from_lumping_Ubw_K"] / BASE["r3_gap_K"], fb=100 * BASE["r4_gap_from_lumping_K"] / BASE["r3_gap_K"],
     gu=BASE["r4_gap_from_lumping_K"], g=BASE["r3_gap_K"], sl=BASE["r4_S_lam_K_per_10pct"], sa=BASE["r4_S_aint_K_per_10pct"], gl=BASE["r4_gap_in_lam_pct"],
     c2=BASE["r4_TC1D_caseII_C"], c3=BASE["r4_TC1D_caseIII_C"], U=BASE["r4_U1D_equal_2D"],
     Ur=BASE["r4_U1D_equal_2D_over_Uoverall"])
@@ -1120,8 +1131,8 @@ say("**Post's Table 4 recomputed.** $\\phi = R\\sqrt{k^0/D}$ with $D$ = 1.2e-9 m
     d1=BASE["r5_D_eq9_tau2"], d2=BASE["r5_D_eq9_tau1"])
 D_LO, D_HI = _num(PP.D_eq9_low), _num(PP.D_eq9_high)
 assert all(D_LO < BASE[f"c_DJK_bed_500K_rho{t}"] < D_HI for t in RHO_T), "outside Post's eq 9 range"
-say("**Jess and Kern's pellet against Post's.** Post et al. give rate constants, porosity and $D$ per "
-    "volume of catalyst bed (p. 1113); Jess and Kern's eq 11 is per volume of pellet. Their apparent "
+say("**Jess and Kern's pellet against Post's.** Post et al. define the reaction rate and the porosity per "
+    "volume of catalyst bed (p. 1113), so their $D$ is on that basis too; Jess and Kern's eq 11 is per volume of pellet. Their apparent "
     "diffusivity, $D_{eff}RT/H$ = <<dp:.2e>> m2/s at 500 K, must be multiplied by $\\rho_b/\\rho_p$ before the two are "
     "compared. No value of $\\rho_p$ was found in the paper, so the page infers one: eq 13 divided by "
     "eq 5 is an effectiveness factor, and eqs 8 and 11 with the printed $V_p/A_{p,ex}$ = 0.5 mm turn it "
@@ -1132,13 +1143,16 @@ say("**Jess and Kern's pellet against Post's.** Post et al. give rate constants,
     r1=BASE["c_rho_p_230C"], r2=BASE["c_rho_p_240C"], r3=BASE["c_rho_p_250C"],
     d1=BASE["c_DJK_bed_500K_rho230"], d2=BASE["c_DJK_bed_500K_rho240"], d3=BASE["c_DJK_bed_500K_rho250"],
     D=PAR["D_post"], q=BASE["c_DJK_bed_over_DPost"], lo=D_LO, hi=D_HI)
-say("The remaining difference hardly moves the runaway limit. With strong pore diffusion the effective constants scale "
-    "with $\\sqrt{D}$, so Post's value, with the density at 240 C, multiplies eqs 13-15 by <<s:.3f>> (a "
-    "constant, taken at 224 C; eqs 9 and 11 contain the same factor $RT$). The 2-D tube then reaches the base "
-    "conversion at <<tx:.2f>> C and the 450 C ceiling at <<tc:.2f>> C, a margin of <<mp:.2f>> K against "
-    "<<mb:.2f>> K, a shift of <<dm:.1f>> K. This is a sensitivity: Post et al. inferred $D$ from runs on cobalt "
-    "catalysts, Jess and Kern's pellet is iron.", s=BASE["c_scale_pellet_224"], tx=BASE["r5_pellet_Tx_C"],
-    tc=BASE["r5_pellet_TC2D_C"], mp=BASE["r5_pellet_margin_K"], mb=BASE["r5_base_margin_K"],
+say("The remaining difference moves the runaway limit and the operating temperature together. With strong pore diffusion "
+    "the effective constants scale with $\\sqrt{D}$, so Post's value, with the density at 240 C, multiplies eqs 13-15 by "
+    "<<s:.3f>> (a constant, taken at 224 C; Post's eq 9 and Jess and Kern's eq 11 contain the same factor $RT$). The 2-D "
+    "limit at the 450 C ceiling is then <<tc:.2f>> C, <<dl:.1f>> K higher, and the base conversion is reached at "
+    "<<tx:.2f>> C instead of 224 C. The margin, the limit minus the cooling temperature that gives the base conversion, "
+    "is <<mp:.2f>> K against <<mb:.2f>> K, a shift of <<dm:.1f>> K. The choice between the two diffusivities therefore "
+    "moves the runaway limit (<<dl:.1f>> K) by about as much as the choice between a 1-D and a 2-D model (<<g:.1f>> K). "
+    "This is a sensitivity: Post et al. inferred $D$ from runs on cobalt catalysts, Jess and Kern's pellet is iron.",
+    s=BASE["c_scale_pellet_224"], tx=BASE["r5_pellet_Tx_C"], tc=BASE["r5_pellet_TC2D_C"],
+    dl=BASE["r5_pellet_limit_shift_K"], g=BASE["r3_gap_K"], mp=BASE["r5_pellet_margin_K"], mb=BASE["r5_base_margin_K"],
     dm=BASE["r5_pellet_margin_shift_K"])
 
 # %% [markdown]
@@ -1411,9 +1425,10 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 #   (R4). Froment, De Wilde and Bischoff (Chemical Reactor Analysis and Design, 3rd ed., p. 578)
 #   give the bed term of eq 27 and name Crider and Foss (1965) among those with "slightly different
 #   but analogous relationships"; the page did not trace the formula to its first source.
-# - `scale_post` rescales effective rate constants to another pellet diffusivity in the
-#   strong-diffusion limit; give `D` per volume of pellet (Post et al.'s value is per volume of
-#   bed: divide it by the solid fraction $\rho_b/\rho_p$).
+# - `scale_post(T, par, D)` rescales effective rate constants to another pellet diffusivity in the
+#   strong-diffusion limit; `D` is required and per volume of pellet (Post et al.'s value is per
+#   volume of bed: divide it by the solid fraction $\rho_b/\rho_p$). `Kinetics(post=True)` likewise
+#   needs `D_post`.
 # - Related pages: `D1.1` (Froment's fixed-bed ladder), `D2.2`, `D2.3` (runaway criteria),
 #   `D3.5` (ethylene oxide multitubular), `C2.7` (Fischer-Tropsch rate laws), `F2.3`.
 

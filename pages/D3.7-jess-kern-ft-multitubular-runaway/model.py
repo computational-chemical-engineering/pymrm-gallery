@@ -55,10 +55,10 @@ class Kinetics:
     shift_sign : float
         +1: the shift of eq 15 forms H2 and CO2 (eq 3); -1 runs it backwards.
     post : bool
-        Multiply eqs 13-15 by ``closed_forms.scale_post(T)`` (E16).
-    D_post : float, optional
-        Diffusivity for ``post`` (m2/s), per volume of pellet. The default ``par["D_post"]`` is
-        Post's printed value per volume of bed: give it divided by rho_b/rho_p.
+        Multiply eqs 13-15 by ``closed_forms.scale_post(T, par, D_post)`` (E16).
+    D_post : float
+        Required with ``post``: the diffusivity (m2/s) per volume of pellet. Post et al.'s printed
+        value ``par["D_post"]`` is per volume of bed: give it divided by rho_b/rho_p.
     post_power : float
         Exponent on the factor's temperature dependence; 0 keeps only its value at
         ``T_ref`` (the constant part of the factor).
@@ -82,6 +82,8 @@ class Kinetics:
         """Factor on all three rate constants (1 unless ``post``)."""
         if not self.post:
             return 1.0
+        if self.D_post is None:
+            raise ValueError("post=True needs D_post, per volume of pellet")
         s_ref = scale_post(self.T_ref, self.par, self.D_post)
         return s_ref * (scale_post(T, self.par, self.D_post) / s_ref) ** self.post_power
 

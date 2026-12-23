@@ -426,6 +426,16 @@
       "value": 2.565054102733143,
       "rtol": 0.0001
     },
+    "r4_TC1D_Ubw_C": {
+      "kind": "value",
+      "value": 250.28596226089485,
+      "rtol": 1e-07
+    },
+    "r4_gap_from_lumping_Ubw_K": {
+      "kind": "value",
+      "value": 1.9029981355232621,
+      "rtol": 0.0001
+    },
     "r4_U1D_equal_2D": {
       "kind": "value",
       "value": 342.08067909763463,
@@ -608,6 +618,11 @@
       "kind": "value",
       "value": 0.721418408996584,
       "rtol": 0.001
+    },
+    "r5_pellet_limit_shift_K": {
+      "kind": "value",
+      "value": 2.9394108399960714,
+      "rtol": 0.0001
     },
     "v1_iso_gap_over_err": {
       "kind": "bound",
@@ -1011,6 +1026,13 @@
       "U_wall dropped from the series",
       "wall thickness d_ex - d_in (A7 alternative)"
     ],
+    "r4_TC1D_Ubw_C": [
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "r4_gap_from_lumping_Ubw_K": [
+      "U_wall dropped from the series",
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
     "r3_U255_over_Uoverall": [
       "U_wall dropped from the series",
       "d_R/(4 lambda) in eq 27"
@@ -1030,6 +1052,9 @@
       "pellet factor 1 in R5"
     ],
     "r5_pellet_margin_shift_K": [
+      "pellet factor 1 in R5"
+    ],
+    "r5_pellet_limit_shift_K": [
       "pellet factor 1 in R5"
     ],
     "r4_S_lam_K_per_10pct": [

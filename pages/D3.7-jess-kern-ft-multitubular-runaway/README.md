@@ -4,8 +4,8 @@ Jess, A. and Kern, C. (2009), *Chem. Eng. Technol.* 32(8), 1164-1175, doi:10.100
 Pellet diffusivity: Post, M. F. M., van 't Hoog, A. C., Minderhoud, J. K. and Sie, S. T. (1989),
 *AIChE J.* 35(7), 1107-1114, doi:10.1002/aic.690350706.
 
-**For the Fischer-Tropsch tube of Jess and Kern (2009), a one-dimensional model puts the runaway
-limit only about 3 <!-- claim: r3_gap_K --> K higher than a two-dimensional one, not the 8 K that the paper prints.**
+**For the Fischer-Tropsch tube of Jess and Kern (2009), the one-dimensional model puts the runaway
+limit only about 3 <!-- claim: r3_gap_K --> K higher than the two-dimensional one, not the 8 K that the paper prints.**
 Rebuilt from the paper's equations, the limits of the cooling temperature are
 249 <!-- claim: r3_TC2D_450_C --> °C (2-D) and 252 <!-- claim: r3_TC1D_450_C --> °C (1-D), taken where the
 axial maximum reaches 450 °C; the paper's own Fig. 8, read in the same way, gives the same
@@ -33,8 +33,10 @@ prints the two limits) and finds:
   (2-D), a gap of 3.5 <!-- claim: r3_gap_tangent_K --> K. The printed 247 C lies below the model's 2-D limit
   on both definitions;
 - the printed 255 C needs a 1-D coefficient 1.0542 <!-- claim: r3_U255_over_Uoverall --> times eq 27's value;
-- most of the gap is the lumping in eq 27: with a Biot-corrected coefficient the 1-D limit is
-  249.62 <!-- claim: r4_TC1D_Ubi_C --> C, 2.6 <!-- claim: r4_gap_from_lumping_K --> K lower;
+- most of the gap is the lumping in eq 27: with a Biot-corrected coefficient (Biot number of the inner
+  wall coefficient alone) the 1-D limit is 249.62 <!-- claim: r4_TC1D_Ubi_C --> C, 2.6 <!-- claim: r4_gap_from_lumping_K --> K
+  lower; with the Biot number of the wall coefficient $h_w$, through which the 2-D bed loses its heat, it is
+  250.29 <!-- claim: r4_TC1D_Ubw_C --> C, 1.9 <!-- claim: r4_gap_from_lumping_Ubw_K --> K lower;
 - the 2-D limit moves by 2.167 <!-- claim: r4_S_lam_K_per_10pct --> K per 10 <!-- claim: r4_sens_unit_pct --> % in
   the radial conductivity and 1.855 <!-- claim: r4_S_aint_K_per_10pct --> K per 10 <!-- claim: r4_sens_unit_pct --> %
   in the inner wall coefficient; divided by the first slope the gap is
@@ -42,8 +44,12 @@ prints the two limits) and finds:
 - Post et al.'s pellet diffusivity is per volume of catalyst bed and Jess and Kern's per volume of
   pellet. On one basis, with the pellet density implied by eqs 5, 8, 11 and 13
   (1460 <!-- claim: c_rho_p_240C --> kg/m3 at 240 C, inferred, not printed), the two agree within the range
-  Post et al. estimate. The remaining difference, as a constant factor, moves the margin to runaway by
-  0.7 <!-- claim: r5_pellet_margin_shift_K --> K.
+  Post et al. estimate. The remaining difference, as a constant factor on the rates, raises the 2-D limit to
+  251.89 <!-- claim: r5_pellet_TC2D_C --> C, by 2.9 <!-- claim: r5_pellet_limit_shift_K --> K, and the cooling
+  temperature for the same conversion to 226.22 <!-- claim: r5_pellet_Tx_C --> C; the margin between the two
+  (the limit minus that cooling temperature) changes by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K. The choice
+  between the two diffusivities moves the runaway limit by about as much as the choice between a 1-D and a
+  2-D model (3.24 <!-- claim: r3_gap_K --> K above).
 
 pymrm computes the 2-D tube (`construct_convflux_upwind` in z, `construct_grad` and `construct_div`
 in r with the wall in series as a Robin condition, `NumJac`, `newton` on the whole grid) and its
@@ -71,7 +77,9 @@ a provenance sidecar).
 - 2026-12-23: the page divided Jess and Kern's pellet diffusivity (per volume of pellet) by that of Post
   et al. (per volume of catalyst bed) and stated that the first is about twice the second, and a margin to runaway of "35.22"
   K instead of "24.95" K, a gain of "3.17" times the 1-D/2-D gap. On one basis the ratio is
-  1.12 <!-- claim: c_DJK_bed_over_DPost --> and the margin moves by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K.
+  1.12 <!-- claim: c_DJK_bed_over_DPost --> and the 2-D limit moves by 2.9 <!-- claim: r5_pellet_limit_shift_K --> K,
+  close to the 1-D/2-D gap, while the margin (the limit minus the cooling temperature for the same conversion)
+  moves by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K.
 - 2026-12-23: the tangent construction on the model's 2-D curve was stated to give "246.56" C, a gap of
   "4.82" K, with the printed 247 C "0.44" K above it. The steep line used was a chord across the bend. A line
   of Fig. 8's slope that touches the curve gives 248.01 <!-- claim: r3_TC2D_tangent_C --> C, a gap of

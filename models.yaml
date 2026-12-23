@@ -5607,7 +5607,8 @@ models:
       operating point. On one definition of the runaway limit the 1-D/2-D gap is the size of
       the paper's own Fig. 8 read at the same ceiling, not the printed 8 K; the page sets it
       against the radial conductivity and the wall coefficient, and compares the pellet
-      diffusivity with that of Post et al. (1989).
+      diffusivity with that of Post et al. (1989): the choice between the two diffusivities moves the
+      2-D limit by about as much as the choice between a 1-D and a 2-D model.
     section: D
     status: published
     tier: T1

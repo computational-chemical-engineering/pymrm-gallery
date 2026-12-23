@@ -28,7 +28,7 @@ reference:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_forms.py]
-runtime_seconds: 202
+runtime_seconds: 254
 datasets:
   - jess-kern-2009-table1.csv
   - jess-kern-2009-printed.csv
@@ -62,7 +62,11 @@ agreement: >
   3.26 <!-- claim: r3_fig8_gap_K --> K. Fig. 8 crossings: both limits lie about
   0.45 <!-- claim: r3_TC2D_minus_fig8_K --> K above the digitised curves, outside the 0.2 K
   reading error; 0 <!-- claim: r2_fig8_cross_n_within --> of 6 crossings within it. Post's
-  Table 4: 27 <!-- claim: r5_phi_n_within --> of 29 Thiele moduli within half a unit.
+  Table 4: 27 <!-- claim: r5_phi_n_within --> of 29 Thiele moduli within half a unit. Replacing Jess and
+  Kern's pellet diffusivity by Post's (both per volume of pellet) raises the 2-D limit by
+  2.9 <!-- claim: r5_pellet_limit_shift_K --> K and the margin (limit minus the cooling temperature
+  for the same conversion) by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K: the choice between the two
+  diffusivities moves the limit by about as much as the choice between a 1-D and a 2-D model.
 
 caveats: >
   The paper states no runaway criterion in its text; Fig. 8 marks T_ignition by a dotted tangent

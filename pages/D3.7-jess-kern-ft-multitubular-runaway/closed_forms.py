@@ -99,14 +99,17 @@ def biot_wall(par=PAR):
     return h_wall(par) * 0.5 * par["d_in"] / par["lam_rad"]
 
 
-def u_bi_corrected(par=PAR):
+def u_bi_corrected(par=PAR, biot="inner"):
     """A Biot-corrected lumped coefficient, 1/U = 1/a_int + R/(3 lam) (Bi+3)/(Bi+4) + 1/U_wall.
 
     A lumped coefficient of the same kind as eq 27, with a bed resistance that depends on
-    the Biot number a_int R / lam. The page has not traced it to its first source.
+    a Biot number. ``biot="inner"`` takes Bi = a_int R / lam (the inner wall coefficient
+    alone); ``biot="wall"`` takes Bi = h_w R / lam (``biot_wall``), the Biot number of the
+    coefficient through which the 2-D bed loses its heat. The page has not traced the
+    formula to its first source.
     """
     R_t = 0.5 * par["d_in"]
-    bi = par["a_int"] * R_t / par["lam_rad"]
+    bi = biot_wall(par) if biot == "wall" else par["a_int"] * R_t / par["lam_rad"]
     return 1.0 / (1.0 / par["a_int"] + R_t / (3.0 * par["lam_rad"]) * (bi + 3.0) / (bi + 4.0)
                   + 1.0 / u_wall(par))
 
@@ -208,13 +211,12 @@ def rho_p_implied(T, par=PAR):
     return phi**2 * D_app_jk(T, par) / (par["Vp_A"]**2 * float(k_hw(T, par)))
 
 
-def scale_post(T, par=PAR, D=None):
+def scale_post(T, par, D):
     """Factor on eqs 13-15 for a pellet with diffusivity ``D``, sqrt(D / D_app,JK(T)) (E16).
 
-    ``D`` is per volume of pellet, on gas-phase concentrations; the default is Post's
-    printed value, which is per volume of bed and must be divided by rho_b/rho_p first.
+    ``D`` is required: per volume of pellet, on gas-phase concentrations. Post et al.'s
+    printed value ``par["D_post"]`` is per volume of bed: divide it by rho_b/rho_p first.
     """
-    D = par["D_post"] if D is None else D
     return np.sqrt(D / D_app_jk(T, par))
 
 
