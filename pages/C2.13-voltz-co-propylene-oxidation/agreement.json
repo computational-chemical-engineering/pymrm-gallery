@@ -102,6 +102,18 @@
       "value": 0.5857273840539492,
       "rtol": 0.05
     },
+    "a_spread_pct": {
+      "kind": "value",
+      "value": 11.485674141443125,
+      "rtol": 0.05,
+      "unit": "% in space velocity"
+    },
+    "conv_at_largest_dev_pct": {
+      "kind": "value",
+      "value": 33.44772243930908,
+      "rtol": 0.05,
+      "unit": "%"
+    },
     "a_spread_no_o2_dex": {
       "kind": "value",
       "value": 0.04093867252989742,
@@ -198,7 +210,23 @@
       "note": "at least 1e3 times round-off of a percentage"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "a_spread_dex": [
+      "0.047"
+    ],
+    "a_spread_other_basis_dex": [
+      "0.143"
+    ],
+    "a_spread_pct": [
+      "11"
+    ],
+    "rms_fig19_pp": [
+      "6.3"
+    ],
+    "rms_fig20_pp": [
+      "13.3"
+    ]
+  },
   "breaks": {
     "kr1_550F": [
       "Table I k0_r1 10 % high"
@@ -262,6 +290,21 @@
     ],
     "largest_dev_point": [
       "Table I E_a1 with its sign lost"
+    ],
+    "a_spread_pct": [
+      "Table I k0_r1 10 % high",
+      "Table I k0_r2 10 % high",
+      "Table I k0_a1 10 % high",
+      "Table I E_a2 read as -560",
+      "Table I k0_a3 read as 3.98e-15",
+      "Table I E_a1 with its sign lost",
+      "propylene in plain ppm in the rates",
+      "O2 not consumed"
+    ],
+    "conv_at_largest_dev_pct": [
+      "Table I k0_a3 read as 3.98e-15",
+      "Table I E_a1 with its sign lost",
+      "propylene in plain ppm in the rates"
     ],
     "a_fit_over_a_0C": [
       "Table I k0_r1 10 % high",

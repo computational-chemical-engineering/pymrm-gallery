@@ -1,0 +1,7 @@
+# Voltz, Morgan, Liederman & Jacob (1973), Ind. Eng. Chem. Prod. Res.
+# Dev. 12, 294-301, Figure 13 (journal p. 297), curve C, 750 F: measured CO
+# conversion, 0.7 % CO, 100 ppm C3H6, 3 % O2, 100 ppm NO. Read by eye.
+figure,species,curve,temperature_F,space_velocity,conversion_pct
+13,CO,C,750,10.0,82.5
+13,CO,C,750,13.0,74.5
+13,CO,C,750,16.0,67.0
