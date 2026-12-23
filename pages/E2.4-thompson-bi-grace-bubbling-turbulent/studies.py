@@ -26,6 +26,7 @@ N_TABLE = 2000               # cells for the 36 Table 1 values (V4)
 N_R7 = (500, 1000)           # cells for the second-order Richardson pair
 C1_MIN, C2_HELD, C2_PRINTED, C6_T = 0.5, 0.5, 1.0, 2.0     # thresholds fixed before the run (CHOSEN)
 C5_MIN = 0.01
+DB_ALT = 0.0755              # bubble size inside Table 2's half unit (0.08 +- 0.005 m) at which eq 34 meets the drawn voidage
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class Cfg:
     fv_single: bool = False       # pymrm route only: the linear solve in single precision
     eig_kh: float = 1.0           # eigen route only: K_H factor
     fv_ladder_offset: int = 0     # pymrm route only: ladder cells n + offset while the study assumes ratio 2
+    db: float = 0.0               # bubble size [m] of the d_b study (0: DB_ALT, inside the half unit of Table 2's 0.08 m)
 
 
 C0 = Cfg()
@@ -55,6 +57,7 @@ READS = {  # study: configuration fields it reads
     "ident": {"pe_mult", "dp", "pt_form", "pt_mean", "eig_kh"},
     "r2": {"pe_mult", "dp", "adpfr_shift"},
     "r3": {"pe_mult", "dp", "sc_flip_refit", "data_shift"},
+    "dbs": {"db", "pe_mult", "dp", "adpfr_shift", "g2pb_shift", "data_shift", "pt_form", "pt_mean", "eig_kh"},
     "split": {"pe_mult", "dp", "adpfr_shift", "g2pb_shift", "pt_form", "pt_mean", "gbt_pt0", "eig_kh"},
     "r4": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "gbt_pt0", "g2pb_shift", "data_shift", "eig_kh"},
     "r5": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "blend", "g2pb_shift", "eig_kh"},
@@ -333,8 +336,8 @@ def m_window_box(PR, p, T1, levels=(0.0, 0.25, 0.5, 1.0)):
     return min(lo_all) * s[1], max(hi_all) * s[0]
 
 
-def sc10_fraction(PR, p, T1, e):
-    """Smallest fraction t of their half units by which M_s0 falls and f_c and D_t rise until the factor 10^-0.2317
+def sc10_fraction(PR, p, T1, e, upper=False):
+    """Smallest fraction t (largest with ``upper``: the shifts reproduce the entries only between the two) of their half units by which M_s0 falls and f_c and D_t rise until the factor 10^-0.2317
     reproduces all twelve ADPFR entries at eps_mf = e (nan when it does not for t up to 1)."""
     def worst(t):
         q = dict(p, Ms0=p["Ms0"] - t * PR["half"]["Ms0"], fc=p["fc"] + t * PR["half"]["fc"],
@@ -348,7 +351,7 @@ def sc10_fraction(PR, p, T1, e):
     if worst(0.0) <= 0.0:
         return 0.0
     r = find_roots(worst, 0.0, 1.0, n_scan=41)
-    return r["roots"][0] if r["roots"] else np.nan
+    return r["roots"][-1 if upper else 0] if r["roots"] else np.nan
 
 
 def r2(PR, cfg=C0):
@@ -394,6 +397,7 @@ def r2(PR, cfg=C0):
     out["m_sc10_in_window"] = min(out["m_sc10"] - out["w_union_lo"], out["w_union_hi"] - out["m_sc10"])
     out["w_box_lo"], out["w_box_hi"] = m_window_box(PR, p, T1)
     out["sc10_frac_eps048"], out["sc10_frac_eps0513"] = (sc10_fraction(PR, p, T1, e) for e in (EPS_FIG, 0.513))
+    out["sc10_frac_hi_eps048"], out["sc10_frac_hi_eps0513"] = (sc10_fraction(PR, p, T1, e, True) for e in (EPS_FIG, 0.513))
     # break-plan value: mean excess at m = 0.58, eps_mf 0.50
     exc, n = [], 0
     for kr in PR["KR"]:
@@ -470,10 +474,11 @@ def fit(PR, cfg=C0):
 
 
 # codehealth: allow params -- the scored column, the fit point, P_T and two documented reading switches
-def col_score(PR, cfg, col, m, e, ptf=None, rate="A", split="eq34"):
+def col_score(PR, cfg, col, m, e, ptf=None, rate="A", split="eq34", p=None):
     """Count within the printed half unit, rms [points] and the count's margin (smallest distance of an entry's
-    |deviation| from the half unit, points) of one Table 1 model column."""
-    p = params(PR, cfg)
+    |deviation| from the half unit, points) of one Table 1 model column. ``p`` replaces the constants of the
+    configuration."""
+    p = params(PR, cfg) if p is None else p
     T1 = table(PR, cfg)
     d, n, mg = [], 0, np.inf
     for kr in PR["KR"]:
@@ -524,9 +529,10 @@ SPLITS = ("eq34", "Umf")
 FIG4_U = (0.10, 0.30, 0.50, 0.70)       # velocities at which Fig. 4's gas split is scored
 
 
-def split_fit(PR, cfg, split):
-    """The joint fit of ``fit`` for one gas split: free (m, eps_mf), and m alone at eps_mf = EPS_FIG."""
-    p, T1 = params(PR, cfg), table(PR, cfg)
+def split_fit(PR, cfg, split, p=None):
+    """The joint fit of ``fit`` for one gas split: free (m, eps_mf), and m alone at eps_mf = EPS_FIG. ``p`` replaces
+    the constants of the configuration."""
+    p, T1 = (params(PR, cfg) if p is None else p), table(PR, cfg)
 
     def sse(m, e):
         s = 0.0
@@ -551,8 +557,9 @@ def split_study(PR, cfg=C0):
     the H-phase gas flow of Fig. 4 (``PR["fig4"]``, per cent) under the logistic P_T."""
     p, T1 = params(PR, cfg), table(PR, cfg)
     PTR = pt_readings(PR, cfg)
-    fg, fl = ((lambda U: 0.0,) * 2) if cfg.gbt_pt0 else (PTR["gamma485"], PTR["logistic485"])
-    cols = (("G2PB", "G2PB", None), ("GBTg", "GBT", fg), ("GBTl", "GBT", fl))
+    fg, fl, fa, fc = ((lambda U: 0.0,) * 4) if cfg.gbt_pt0 else (
+        PTR["gamma485"], PTR["logistic485"], PTR["gamma49"], PTR["gammaUc31"])
+    cols = (("G2PB", "G2PB", None), ("GBTg", "GBT", fg), ("GBTl", "GBT", fl), ("GBTa", "GBT", fa), ("GBTc", "GBT", fc))
     out = {}
     lo, hi = m_window(PR, p, EPS_FIG, T1)
     mw = 0.5 * (lo + hi) if lo <= hi else np.nan
@@ -571,6 +578,25 @@ def split_study(PR, cfg=C0):
             q = M.phases(p, 2.41, U, EPS_FIG, float(PTR["logistic485"](U)), split=sp)["qH"]
             out[f"sp_{sp}_qH_U{U:.3f}"] = 100.0 * float(q)
         out[f"sp_{sp}_fig4_dev"] = max(abs(out[f"sp_{sp}_qH_U{U:.3f}"] - PR["fig4"][U]) for U in FIG4_U)
+    return out
+
+
+def db_study(PR, cfg=C0):
+    """Eq 34 with the bubble size changed inside the half unit of Table 2's 0.08 m (``cfg.db``, default DB_ALT).
+
+    Everything else is as printed: the joint fit of (m, eps_mf) to the ADPFR and G2PB columns, and, at the drawn
+    voidage EPS_FIG with m refitted, the entries of the G2PB and GBT (gamma P_T) columns within their half unit."""
+    p = dict(params(PR, cfg), db=cfg.db or DB_ALT)
+    f = split_fit(PR, cfg, "eq34", p)
+    ptf = pt_readings(PR, cfg)["gamma485"]
+    out = dict(db_m=f["m_free"], db_eps_free=f["eps_free"], db_rms_free=f["rms_free"], db_m048=f["m_joint048"],
+               db_rms048=f["rms_joint048"], db_used=p["db"])
+    pl = pt_readings(PR, cfg)["logistic485"]
+    out["db_fig4_dev"] = max(abs(100.0 * float(M.phases(p, 2.41, U, EPS_FIG, float(pl(U)), split="eq34")["qH"])
+                                 - PR["fig4"][U]) for U in FIG4_U)
+    for lab, col, g in (("G2PB", "G2PB", None), ("GBT", "GBT", ptf)):
+        out[f"db_{lab}_count"], out[f"db_{lab}_rms"], out[f"db_{lab}_margin"] = col_score(
+            PR, cfg, col, f["m_joint048"], EPS_FIG, g, p=p)
     return out
 
 

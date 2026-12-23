@@ -610,6 +610,16 @@
       "value": 0.23913643710805485,
       "rtol": 1e-06
     },
+    "sc10_frac_hi_eps048": {
+      "kind": "value",
+      "value": 0.15347645028520604,
+      "rtol": 1e-06
+    },
+    "sc10_frac_hi_eps0513": {
+      "kind": "value",
+      "value": 0.27536106692042384,
+      "rtol": 1e-06
+    },
     "f_ls_hi_inputs": {
       "kind": "value",
       "value": 0.20145894349595106,
@@ -643,6 +653,31 @@
     "sp_ADPFR_rms": {
       "kind": "value",
       "value": 0.3018161906519564,
+      "rtol": 1e-06
+    },
+    "db_used": {
+      "kind": "value",
+      "value": 0.0755,
+      "rtol": 1e-06
+    },
+    "db_eps_free": {
+      "kind": "value",
+      "value": 0.47846061637891846,
+      "rtol": 1e-06
+    },
+    "db_m048": {
+      "kind": "value",
+      "value": 0.5853268372987145,
+      "rtol": 1e-06
+    },
+    "db_rms048": {
+      "kind": "value",
+      "value": 0.31792809664688276,
+      "rtol": 1e-06
+    },
+    "db_fig4_dev": {
+      "kind": "value",
+      "value": 6.814932132181274,
       "rtol": 1e-06
     },
     "sp_eq34_048_G2PB_rms": {
@@ -990,6 +1025,34 @@
       "kind": "exact",
       "value": 11,
       "margin": 0.0033384171771615456,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_048_GBTa_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.022639288087574982,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "sp_Umf_048_GBTc_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.008183435770646952,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "db_G2PB_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.014639931789389493,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "db_GBT_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.006952740973062532,
       "min_margin": 1e-06,
       "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
     },
@@ -1902,6 +1965,14 @@
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
       "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
+    "sc10_frac_hi_eps048": [
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "sc10_frac_hi_eps0513": [
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
     "f_ls_hi_inputs": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
@@ -1947,6 +2018,37 @@
     ],
     "sp_ADPFR_rms": [
       "d_p = 75 um everywhere"
+    ],
+    "db_used": [
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
+    ],
+    "db_eps_free": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01",
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
+    ],
+    "db_m048": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01",
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
+    ],
+    "db_rms048": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01",
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
+    ],
+    "db_fig4_dev": [
+      "d_p = 75 um everywhere",
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
     ],
     "sp_eq34_048_G2PB_rms": [
       "d_p = 75 um everywhere",
@@ -2234,6 +2336,27 @@
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
     ],
+    "sp_Umf_048_GBTa_count": [
+      "GBT column scored with P_T = 0"
+    ],
+    "sp_Umf_048_GBTc_count": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "eigen route only: K_H x 1.01"
+    ],
+    "db_G2PB_count": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01",
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
+    ],
+    "db_GBT_count": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "d_b = 0.080 m (Table 2 as exact) in the d_b study"
+    ],
     "c1_n_corners": [],
     "sp_ADPFR_count": [],
     "v3_n_missed": [
@@ -2340,7 +2463,7 @@
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 19,
+    "recorded": 19
   }
 }

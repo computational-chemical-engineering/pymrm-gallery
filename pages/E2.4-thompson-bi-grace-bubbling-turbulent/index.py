@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a smaller Péclet number than the printed correlation gives"
-# description: "Works out what the printed numbers of Thompson, Bi and Grace's generalized bubbling/turbulent fluidized-bed model decide. The single-phase limit has an exact solution. With the printed Péclet correlation its mean excess over the eleven ADPFR entries below 100 is at least 0.8 percentage point over the tested rounding corners and voidages. With the printed inputs taken as exact, a Péclet number 0.53 to 0.60 times as large reproduces all twelve entries, each at a compatible voidage; within the rounding of the inputs the range is about 0.5 to 0.8. With the bubble velocity as printed, one factor (0.58) and a fitted voidage of 0.51 let the two-phase model, solved in pymrm and by eigenmodes, reproduce the bubbling and the blended column; at the voidage of 0.48 that the paper's figures draw, it does not. With the dense-phase gas at the minimum fluidization velocity in the bubbling limit, which the paper does not print, it does so at 0.48, and the gas split follows the paper's figure from 0.1 m/s up. An unweighted least-squares refit of the Péclet coefficient to the printed data at the paper's two fit velocities gives about 0.14. With first-order kinetics the blended model leaves the band of its two end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model."
+# description: "Works out what the printed numbers of Thompson, Bi and Grace's generalized bubbling/turbulent fluidized-bed model decide. The single-phase limit has an exact solution. With the printed Péclet correlation its mean excess over the eleven ADPFR entries below 100 is at least 0.8 percentage point over the tested rounding corners and voidages. With the printed inputs taken as exact, a Péclet number 0.53 to 0.60 times as large reproduces all twelve entries, each at a compatible voidage; within the rounding of the inputs the range is about 0.5 to 0.8. With the bubble velocity and the inputs as printed, one factor (0.58) and a fitted voidage of 0.51 let the two-phase model, solved in pymrm and by eigenmodes, reproduce the bubbling and the blended column; at the drawn voidage of 0.48 it does so only with a bubble size near 75 mm, which the 0.08 m of the paper's Table 2 admits and the 80 mm of its text does not. With the dense-phase gas at the minimum fluidization velocity in the bubbling limit, in place of the printed bubble velocity, it does so at 0.48 with the inputs as printed, and the gas split follows the paper's figure from 0.1 m/s up. An unweighted least-squares refit of the Péclet coefficient to the printed data at the paper's two fit velocities gives about 0.14. With first-order kinetics the blended model leaves the band of its two end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model."
 # categories: [sec:E, struct:S3, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-17
 # ---
@@ -26,14 +26,13 @@
 #
 # **Catalog ID:** `E2.4` · **Structures:** `S3`, `S7` · **Tier:** T1
 #
-# **The conversions that Thompson, Bi and Grace (1999) print for their fluidized-bed model do not follow from the
-# axial dispersion they print: they need a Péclet number about 0.6 times as large (0.5 to 0.8 within the rounding of
-# the inputs).** The model joins a two-phase bubbling bed and a single-phase turbulent bed. With one such factor, and
-# the dense-phase gas of the bubbling bed at the minimum fluidization velocity, the page also reproduces most of the
-# printed bubbling and blended conversions, the voidage of 0.48 drawn in the paper's figures and, from 0.1 m/s up, the
-# drawn gas split. The paper does not print that second reading: it is a reconstruction, not a proof of what its
-# program did. From 0.75 m/s up, the correlation as printed gives conversions on average 2 points above the
-# measurements.
+# **Thompson, Bi and Grace (1999) print conversions for a turbulent fluidized bed that their correlation for axial gas
+# mixing does not give: the Péclet number (gas flow over axial mixing) must be about 0.6 times as large, 0.5 to 0.8
+# within the rounding of the inputs.** With that one factor and a fitted voidage of 0.51, their equations also give
+# most conversions printed for the bubbling and blended beds. Putting the dense phase at the minimum fluidization
+# velocity, in place of their printed bubble velocity, also matches the gas split they draw from 0.1 m/s up; this is a
+# reconstruction. With the printed correlation, the blended conversions lie on average 2 points above the measurements
+# from 0.75 m/s up.
 #
 # Thompson, Bi and Grace (1999) write one model for a fluidized bed from the bubbling to the turbulent regime. A
 # two-phase bubbling model (G2PB: a low-density L phase and a high-density H phase, both axially dispersed, with
@@ -191,7 +190,8 @@ def say(text, **v):
 #   The scans use the window [0.40, 0.60]; reading E1 fits it jointly with a Péclet multiplier
 #   $m$ (Nelder-Mead from (0.6, 0.5), xatol 1e-10, fatol 1e-11, at most 1000 iterations, over the 11 ADPFR entries below 100 and the 12 G2PB entries;
 #   "100" read as at least 99.5).
-# - **Bubbling limit of $u_L$ in eq 27:** eq 34 as printed. A second reading that the paper does not print has the dense
+# - **Bubbling limit of $u_L$ in eq 27:** eq 34 as printed, the bubble rise velocity that the paper assigns (p. 2179). A second reading, which the paper does
+#   not print, has the dense
 #   phase at $U_{mf}$, so that the gas balance gives $u_L = (U - \psi_HU_{mf})/\psi_L$ (`split="Umf"` in `phases`; eq 34
 #   stays in eq 35). It is used only in the section on the gas split, beside eq 34.
 # - **$P_T$:** the gamma CDF with mean 0.485 m/s and standard deviation 0.2 m/s (Fig. 2 caption). Readings: mean 0.49
@@ -268,7 +268,7 @@ PR["fig4"] = {float(u): float(v) for u, v in FR[FR.quantity == "% of gas flow in
 _t = time.time()
 F0 = S.fit(PR)
 STUDIES = {"r1": S.r1, "ident": S.ident, "r2": S.r2, "r3": S.r3,
-           "split": S.split_study, "r4": lambda PR_, c_, F_: S.r4(PR_, c_, F_), "r5": lambda PR_, c_, F_: S.r5(PR_, c_, F_),
+           "split": S.split_study, "dbs": S.db_study, "r4": lambda PR_, c_, F_: S.r4(PR_, c_, F_), "r5": lambda PR_, c_, F_: S.r5(PR_, c_, F_),
            "r6": lambda PR_, c_, F_: S.r6(PR_, c_, F_), "rd": lambda PR_, c_, F_: S.rd(PR_, c_, F_),
            "fv": lambda PR_, c_, F_: S.fv_study(PR_, c_, F_)}
 NEEDS_FIT = {"r4", "r5", "r6", "rd", "fv"}
@@ -376,14 +376,16 @@ for e, lo, hi in _w:
     print(f"eps_mf {e:.2f}: all 12 entries within their half unit for m in [{lo:.5f}, {hi:.5f}]")
 say("With the printed inputs taken as exact, all twelve entries are reproduced by a Péclet multiplier $m$ in "
     "[<<lo:.4f>>, <<hi:.4f>>] (each $m$ at its own $\\varepsilon_{mf}$ in [0.40, 0.60]); $m$ = 1 lies <<d:.3f>> above the "
-    "window. Over the rounding corners of C1, with $U$ at 0, 1/4, 1/2 and all of its half unit, the range of $m$ widens "
+    "window. Over the rounding corners of C1, with $U$ shifted by one common amount (0, 1/4, 1/2 or all of its half unit) for the "
+    "six velocities, the range of $m$ widens "
     "to <<bl:.2f>> to <<bh:.2f>>; $m$ = 1 stays outside. An observation, no cause: "
     "$10^{-0.2317}$ = <<sc:.4f>>, the factor a Schmidt number ten times $\\mu_G/(\\rho_GD_m)$ would give, lies "
     "inside the window (<<inw:.4f>> from its nearer edge). With the inputs exact it reproduces all twelve entries for "
-    "$\\varepsilon_{mf}$ from <<el:.4f>> to <<eh:.4f>>; it also does so at $\\varepsilon_{mf}$ = 0.48 and at 0.513 once "
-    "$M_{s0}$ is lower and $f_c$ and $D_t$ are higher by <<t1:.2f>> and <<t2:.2f>> of their half units. This does not show "
+    "$\\varepsilon_{mf}$ from <<el:.4f>> to <<eh:.4f>>; it also does so at $\\varepsilon_{mf}$ = 0.48 and at 0.513 when "
+    "$M_{s0}$ is lower and $f_c$ and $D_t$ are higher by <<t1:.2f>> to <<u1:.2f>> (at 0.48) and <<t2:.2f>> to <<u2:.2f>> "
+    "(at 0.513) of their half units. This does not show "
     "that it is the cause.",
-    bl=r2["w_box_lo"], bh=r2["w_box_hi"], t1=r2["sc10_frac_eps048"], t2=r2["sc10_frac_eps0513"],
+    bl=r2["w_box_lo"], bh=r2["w_box_hi"], t1=r2["sc10_frac_eps048"], t2=r2["sc10_frac_eps0513"], u1=r2["sc10_frac_hi_eps048"], u2=r2["sc10_frac_hi_eps0513"],
     lo=r2["w_union_lo"], hi=r2["w_union_hi"], d=1.0 - r2["w_union_hi"], sc=r2["m_sc10"], inw=r2["m_sc10_in_window"],
     el=r2["sc10_eps_lo"], eh=r2["sc10_eps_hi"])
 
@@ -465,8 +467,14 @@ for col in ("ADPFR", "G2PB"):
                                   for lab in ("mstar", "m1", "eps048")))
 say("Under reading E2 ($\\varepsilon_{mf}$ = 0.48, the voidage that Figs. 3 and 5 draw, with eq 34, $m$ refitted to <<m48:.4f>>, rms <<r48:.3f>> "
     "point over the 23 fitted entries) the held-out GBT rms is <<g48:.3f>> point: **a miss of the 0.5 bound under that "
-    "reading**, recorded, not re-windowed. With eq 34 the printed columns and the drawn voidage do not go together; the "
-    "section on the gas split gives a reading with which they do.", m48=F["m_eps048"], r48=F["rms_eps048"], g48=F["GBT_eps048_gamma485_rms"])
+    "reading**, recorded, not re-windowed. With eq 34 and the inputs as printed, the columns and the drawn voidage do not "
+    "go together. The fitted voidage follows the bubble size: with $d_b$ = <<db:.4f>> m, inside the half unit of Table 2's "
+    "0.08 m but not of the 80 mm in the text (p. 2179), the joint fit gives <<ef:.3f>>, and eq 34 at 0.48 (with $m$ "
+    "refitted to <<md:.3f>>) puts <<ng:d>> of the 12 entries of the G2PB and <<nb:d>> of the GBT column within their half "
+    "unit. The misfit with Fig. 4 stays: the gas flow in the H phase is <<d4:.1f>> points from the drawn curve at "
+    "0.10 to 0.70 m/s (section on the gas split).", m48=F["m_eps048"], r48=F["rms_eps048"], g48=F["GBT_eps048_gamma485_rms"],
+    db=RES["dbs"]["db_used"], ef=RES["dbs"]["db_eps_free"], md=RES["dbs"]["db_m048"], ng=RES["dbs"]["db_G2PB_count"],
+    nb=RES["dbs"]["db_GBT_count"], d4=RES["dbs"]["db_fig4_dev"])
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(11, 4))
@@ -508,10 +516,11 @@ say("Reported (a property of eqs 27, 30, 32 and 34 with $\\phi_{L0} > 0$, not a 
 # %% [markdown]
 # ### The gas split: a reading that fits the drawn voidage and Fig. 4
 #
-# With eq 34 as the bubbling limit of $u_L$ in eq 27, Table 1 asks for a voidage of 0.51 while Figs. 3 and 5 draw 0.48,
+# With eq 34 as the bubbling limit of $u_L$ in eq 27 and the inputs as printed, Table 1 asks for a voidage of 0.51 while Figs. 3 and 5 draw 0.48,
 # and at $U$ = 0.10 and 0.30 m/s the gas flow in the H phase is smaller than Fig. 4 draws. The second reading puts the
 # dense phase at $U_{mf}$ in that limit, $u_L = (U - \psi_HU_{mf})/\psi_L$ in place of eq 34. The paper does not print
-# it. Both readings get the same freedom here: (a) $\varepsilon_{mf}$ = 0.48 with $m$ taken from the ADPFR column alone
+# it: it assigns the bubble rise velocity instead (p. 2179), and its words that "excess gas in the bubbling bed mostly
+# passes through the bed as bubbles" (p. 2181) fit both. Both readings get the same freedom here: (a) $\varepsilon_{mf}$ = 0.48 with $m$ taken from the ADPFR column alone
 # (the middle of the window that reproduces its twelve entries; the ADPFR does not depend on the split), so that nothing
 # is fitted to the G2PB or GBT column; (b) the joint fit of $m$ with $\varepsilon_{mf}$ kept at 0.48; (c) the free joint
 # fit of $m$ and $\varepsilon_{mf}$.
@@ -538,7 +547,8 @@ say("**With the dense phase at $U_{mf}$ in the bubbling limit, $\\varepsilon_{mf
     "(rms <<ra:.3f>>, <<rg:.3f>> and <<rb:.3f>> point; GBT with the logistic $P_T$: <<nl:d>>, <<rl:.3f>>).** Eq 34 "
     "with the same two numbers gives <<n34:d>> and <<b34:d>> for the G2PB and the GBT (rms <<r34:.3f>> and <<s34:.3f>>). "
     "Left free, the joint fit returns $\\varepsilon_{mf}$ = <<ef:.3f>> with the second reading (rms <<rf:.3f>> over 23 entries) "
-    "and <<e34:.3f>> with eq 34 (<<rf34:.3f>>): Table 1 alone does not choose between them. The gas flow in the H phase stays within "
+    "and <<e34:.3f>> with eq 34 (<<rf34:.3f>>): Table 1 alone does not choose between them, and the drawn voidage does so only for $d_b$ = 80 mm; "
+    "Fig. 4 is where they differ. The gas flow in the H phase stays within "
     "<<du:.1f>> points of Fig. 4 at $U$ = 0.10, 0.30, 0.50 and 0.70 m/s (logistic $P_T$), against <<d34:.1f>> with eq 34. At the start of the "
     "drawn curve, 0.005 m/s, it is the other way round: Fig. 4 has about 64 %, eq 34 gives <<q34:.0f>> % and the second reading "
     "<<qu:.0f>> %. What the paper's program did is not known.",
@@ -749,8 +759,9 @@ V6 = (["c1_flip_eps_Hmf", "w_union_lo", "w_union_hi", "sc10_eps_lo", "sc10_eps_h
       + ["rateB_ADPFR_rms", "rateB_G2PB_rms", "rateD_ADPFR_rms", "rateD_G2PB_rms", "da_fit", "da_rms",
          "rhoH_epsstar", "rhoH_eps048", "rho_bed_epsstar", "rho_bed_eps048",
          "r7_X_ADPFR", "r7_X_GBT", "r7_X_G2PB", "r7_band_max"])
-V6 += (["w_box_lo", "w_box_hi", "sc10_frac_eps048", "sc10_frac_eps0513", "f_ls_hi_inputs", "bias_m1_highU",
-        "bias_mstar_highU", "blend_gamma485_rms", "blend_logistic485_rms", "sp_m048", "sp_ADPFR_rms"]
+V6 += (["w_box_lo", "w_box_hi", "sc10_frac_eps048", "sc10_frac_eps0513", "sc10_frac_hi_eps048", "sc10_frac_hi_eps0513", "f_ls_hi_inputs", "bias_m1_highU",
+        "bias_mstar_highU", "blend_gamma485_rms", "blend_logistic485_rms", "sp_m048", "sp_ADPFR_rms",
+        "db_used", "db_eps_free", "db_m048", "db_rms048", "db_fig4_dev"]
        + [f"sp_{s_}_048_{c_}_rms" for s_ in S.SPLITS for c_ in ("G2PB", "GBTg", "GBTl")]
        + [f"sp_Umf_free_{c_}_rms" for c_ in ("G2PB", "GBTg", "GBTl")]
        + [f"sp_Umf_{k_}" for k_ in ("m_free", "eps_free", "rms_free", "m_joint048", "rms_joint048")]
@@ -767,7 +778,9 @@ COUNTS = [("a_count_m1_eps0.40", "a_margin_m1_eps0.40"), ("a_count_m1_eps0.60", 
                                                      "mstar_logistic485", "m1_gamma485", "eps048_gamma485")] + [
     ("da_count", "da_margin"), ("dt010_count", "dt010_margin")] + [
     (f"blend_{l}_count", f"blend_{l}_margin") for l in ("gamma485", "logistic485")] + [
-    (f"sp_{l}_{c}_count", f"sp_{l}_{c}_margin") for l in ("eq34_048", "Umf_048", "Umf_free") for c in ("G2PB", "GBTg", "GBTl")]
+    (f"sp_{l}_{c}_count", f"sp_{l}_{c}_margin") for l in ("eq34_048", "Umf_048", "Umf_free") for c in ("G2PB", "GBTg", "GBTl")] + [
+    (f"sp_Umf_048_{c}_count", f"sp_Umf_048_{c}_margin") for c in ("GBTa", "GBTc")] + [
+    (f"db_{c}_count", f"db_{c}_margin") for c in ("G2PB", "GBT")]
 for n_, mg_ in COUNTS:
     claims.exact(n_, BASE[n_], margin=BASE[mg_], min_margin=1e-6,
                  note="entries within the printed half unit, of 12; margin = smallest distance from the half unit")
@@ -833,6 +846,7 @@ ROWS = [  # (label, configuration)
     ("pymrm route only: second-order rate x 1.001", replace(C0, fv_rate2=1.001)),
     ("pymrm route only: linear solve in single precision", replace(C0, fv_single=True)),
     ("eigen route only: K_H x 1.01", replace(C0, eig_kh=1.01)),
+    ("d_b = 0.080 m (Table 2 as exact) in the d_b study", replace(C0, db=0.080)),
 ]
 _t = time.time()
 claims.define_rows([r_ for r_, _ in ROWS])

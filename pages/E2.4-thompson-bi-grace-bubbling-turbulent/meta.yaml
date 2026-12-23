@@ -71,8 +71,10 @@ agreement: >
 caveats: >
   The voidage at minimum fluidization is only drawn (0.48 in Figs. 3 and 5); the sigmoid used for P_T, the objective of
   the f_Pe fit and the basis of k_r are not printed; the page's readings of them are CHOSEN and the alternatives rerun.
-  With eq 34 as printed the fitted voidage is 0.513 <!-- claim: eps_star -->, not the drawn 0.48, at which the
-  held-out GBT rms is 0.922 <!-- claim: GBT_eps048_gamma485_rms --> point, a miss of the 0.5 bound. The page does not
+  With eq 34 and the inputs as printed the fitted voidage is 0.513 <!-- claim: eps_star -->, not the drawn 0.48, at which the
+  held-out GBT rms is 0.922 <!-- claim: GBT_eps048_gamma485_rms --> point, a miss of the 0.5 bound. With a bubble size of
+  0.0755 <!-- claim: db_used --> m, inside the half unit of Table 2's 0.08 m but not of the 80 mm in the text, eq 34 at 0.48
+  reproduces 11 <!-- claim: db_G2PB_count --> of 12 entries of the G2PB column and 11 <!-- claim: db_GBT_count --> of 12 of the GBT column. The page does not
   name the cause of the Péclet factor and does not say what the paper's program did; the second reading of the gas split
   is a reconstruction, and at 0.005 m/s it is farther from Fig. 4 than eq 34. The planned discrete-balance
   bound of 1e-12 is missed on the finer levels of the pymrm ladder: the gap grows about as the square of the cell count
