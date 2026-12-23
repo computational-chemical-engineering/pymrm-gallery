@@ -62,8 +62,8 @@ layer on the wall of a hole, reached only from inside the hole, lies above it.**
   has the lowest eta of the five shapes compared, at all
   28 <!-- claim: equal_volume_points_sphere_lowest --> swept moduli. Aris states
   this for all particles; Luss and Amundson, "On a conjecture of Aris: Proof and
-  remarks" (AIChE J. 13, 759-763, 1967, doi:10.1002/aic.690130431), prove it
-  according to their abstract (paper not read).
+  remarks" (AIChE J. 13, 759-763, 1967, doi:10.1002/aic.690130431), prove it for a
+  first-order reaction in an isothermal body without holes.
 - **For round extrudates the sphere curve is nearly a floor.** At equal Lambda a
   circular cylinder with all faces exposed lies up to
   2.6 <!-- claim: cyl_LD1_below_sphere_max_pct --> % below it at length/diameter
