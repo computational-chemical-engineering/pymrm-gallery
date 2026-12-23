@@ -2308,24 +2308,29 @@ models:
     description: >
       Two numbers predict volumetric oxygen transfer in a stirred vessel: power
       per unit volume and superficial gas velocity. van 't Riet's 1979 review
-      correlates the whole published body of data with them, and insists the
+      correlates compiled literature data with them, and insists the
       constants be BRANCHED, one set for water and one for strong ionic
-      solutions. The page implements both branches and asks what the review's own
-      printed numbers can and cannot decide. Reproduction, not validation: eqs. 8
-      and 9 were fitted to the data compiled in Figures 1-5, which are not
+      solutions. The page implements both branches and asks from the review's own
+      printed numbers what each term is worth. Reproduction, not validation: eqs. 8
+      and 9 were fitted to the data compiled in Figures 1-4, which are not
       digitised. Figure 5's crossing topology reproduces from the printed
       constants (one crossing, at P/V = 826.5 <!-- claim: fig5_crossing_pv --> W/m3).
       With the prefactor re-fitted, the ionic v_s exponent 0.2 can be deleted for
       26.4 % <!-- claim: null_ion_beta0_cost --> over Figure 4's drawn lines,
-      inside the review's own 20-40 % accuracy, while the other three exponents
-      are load-bearing. The ion enhancement implied by the two fits falls to
+      inside the review's own 20-40 % accuracy, while deleting any of the other three
+      terms costs more than 40 %. The ion enhancement implied by the two fits falls to
       1.30 <!-- claim: ion_ratio_min --> times in one corner, short of the 2x the
-      review argues for. With pymrm, a plug-flow gas column exchanging with a
-      well-mixed liquid, solved as the full gassing-out transient on separate step
-      and cell ladders and checked against a closed form and an operator-free
-      Lagrangian route, shows eq. 2 under-reporting k_L*A by 19.1 % <!-- claim: bias_pure_transient --> on the pure-water branch and 45.4 % <!-- claim: bias_ionic_transient --> on the ionic one at the centre of the
-      printed window in a 2600 L vessel, and gives the governing group
-      N_G = (1-eps) k H_t/(v_s H), not the review's tau_G k_L*A.
+      review expects, a gap that its 20-40 % accuracy can close. With pymrm, a plug-flow
+      gas column exchanging with a well-mixed liquid, solved as the full gassing-out
+      transient on separate step and cell ladders and checked against a closed form and
+      an operator-free Lagrangian route, shows what eq. 2 costs when the gas is depleted
+      and C_G is held at the inlet value: k_L*A comes out 19.1 % <!-- claim: bias_pure_transient --> low on the pure-water branch and 45.4 % <!-- claim: bias_ionic_transient --> low on the ionic one, at the centre of the
+      printed window in a 2600 L vessel at 0.5 cm/s, with an assumed holdup of 0.10 and
+      Henry constant of 30. The gas starts at the inlet composition, which isolates the
+      depletion; with nitrogen still in the bubbles, as after gassing out, the figures
+      are 24.4 % <!-- claim: bias_pure_inert_start --> and 71.6 % <!-- claim: bias_ionic_inert_start -->. A perfectly mixed gas gives larger errors than
+      plug flow. The review warns of the effect and refers to Dunn and Einsele (1975) and
+      Dang et al. (1977) for corrections; neither was read for the page.
     section: A
     status: published
     page: pages/A3.7-vant-riet-kla/
@@ -2339,7 +2344,7 @@ models:
       - the non-coalescing (strong ionic) branch, eq. 9
       - gas-phase residence time in a sparged stirred vessel, eq. 3
       - the dynamic gassing-out liquid response and what eq. 2 returns from it
-      - the bias a plug-flow gas phase puts into a k_L*A measured with eq. 2
+      - the error in a k_L*A evaluated with eq. 2 at the inlet gas composition when the gas is depleted
     pymrm_api:
       - construct_convflux_upwind
       - construct_div
@@ -2370,11 +2375,21 @@ models:
         year: 1970
         container: "cited by the review as the source of the v_s^0.2 dependence"
         note: >
-          Eq. 9's beta = 0.2 is Zlokarnik's, not a fit: the review says "When the
-          v_s^0.2 is taken into account, one obtains from Figure 4 [eq. 9]", so
-          the exponent was imposed and K and alpha fitted with it held. The page
-          shows that the review's own data window cannot resolve it. The original
-          is not on disk and was not consulted.
+          The review reports that Zlokarnik "has found a slightly better correlation
+          with v_s^0.2 than with v_s^0" and introduces eq. 9 with "When the v_s^0.2 is
+          taken into account, one obtains from Figure 4"; we read that as the exponent
+          being taken over, with K and alpha obtained from Figure 4. The original is
+          not on disk and was not consulted.
+      - authors: ["Dunn, I. J.", "Einsele, A."]
+        year: 1975
+        container: "J. Appl. Chem. Biotechnol. 25, 707; cited by the review for the effect of the gas residence time"
+        note: >
+          "an extensive analysis with correction graphs". Not on disk, not consulted.
+      - authors: ["Dang, N. D. P.", "Karrer, D. A.", "Dunn, I. J."]
+        year: 1977
+        container: "Biotechnol. Bioeng. 19, 853; cited by the review for the effect of the gas residence time"
+        note: >
+          "A further elaborated model". Not on disk, not consulted.
       - authors: ["Van de Sande, E."]
         year: 1974
         container: "cited by the review, via Van 't Riet (1975), for the probe-response error bound"
@@ -2392,11 +2407,11 @@ models:
       - authors: ["Calderbank, P. H.", "Valentin, F. H. H.", "Kawecki, W.",
                   "Reith, T.", "Smith, J. M.", "Robinson, C. W.",
                   "Hassan, I. T. M.", "Topiwala, H. H.", "Lee, J. C.",
-                  "Machon, V.", "Westerterp, K. R."]
+                  "Machon, V.", "Westerterp, K. R.", "van 't Riet, K."]
         year: 1958
-        container: "the data sets compiled in Figures 1-5 of the review, 1958-1977"
+        container: "the data sets compiled in Figures 1-4 of the review, 1958-1977"
         note: >
-          Every measurement in the review belongs to one of these. NONE of the
+          Van 't Riet's own set is of 1975 (his thesis). NONE of the
           originals is on disk and none was consulted. Their vessel volumes,
           superficial gas velocities, salt contents and measuring methods are
           read from the printed figure legends and shipped in

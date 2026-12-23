@@ -41,7 +41,7 @@ conditions: >
   THE CORRELATIONS ARE FITTED TO THE DATA THE REVIEW TABULATES IN ITS FIGURES,
   so any agreement between them and those data is a goodness of fit, not a
   validation, and this page does not compute one - the underlying points live
-  only in Figures 1-5 and are not digitised.
+  only in Figures 1-4 and are not digitised.
 
   Eq. 8's validity statement prints no lower volume bound ("volume measured up
   to 2600 L"), so the `V_min_L` cell is empty rather than guessed. The RUNNING

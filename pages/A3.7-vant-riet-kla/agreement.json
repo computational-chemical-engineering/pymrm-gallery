@@ -2,7 +2,7 @@
   "page": "A3.7",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -87,6 +87,11 @@
       "value": 0.8326466718391208,
       "rtol": 1e-06
     },
+    "null_single_branch_refit_cost": {
+      "kind": "value",
+      "value": 1.141006557202629,
+      "rtol": 1e-06
+    },
     "load_bearing_terms": {
       "kind": "exact",
       "value": 3,
@@ -121,6 +126,11 @@
     "ion_ratio_frac_in_2_10": {
       "kind": "value",
       "value": 0.8365934181431981,
+      "rtol": 1e-06
+    },
+    "error_each_to_reach_floor": {
+      "kind": "value",
+      "value": 0.21081651113600264,
       "rtol": 1e-06
     },
     "ratio_rises_with_pv": {
@@ -303,6 +313,31 @@
       "value": 0.3798561604671151,
       "rtol": 1e-06
     },
+    "bias_pure_mixed_quasisteady": {
+      "kind": "value",
+      "value": 0.2644350939138378,
+      "rtol": 1e-06
+    },
+    "bias_ionic_mixed_quasisteady": {
+      "kind": "value",
+      "value": 0.5781650283293174,
+      "rtol": 1e-06
+    },
+    "criterion_eps_threshold": {
+      "kind": "value",
+      "value": 0.03225806451612903,
+      "rtol": 1e-06
+    },
+    "bias_ionic_4400L_lo": {
+      "kind": "value",
+      "value": 0.046959347994031564,
+      "rtol": 1e-06
+    },
+    "bias_ionic_4400L_hi": {
+      "kind": "value",
+      "value": 0.15093213528730087,
+      "rtol": 1e-06
+    },
     "eq3_forms_gap": {
       "kind": "bound",
       "value": 2.220446049250313e-16,
@@ -398,6 +433,11 @@
       "value": 0.19108620673160304,
       "rtol": 0.0001
     },
+    "bias_pure_inert_start": {
+      "kind": "value",
+      "value": 0.244374172986896,
+      "rtol": 0.0001
+    },
     "kapp_over_k_pure_inert_start": {
       "kind": "value",
       "value": 0.755625827013104,
@@ -480,6 +520,11 @@
     "bias_ionic_transient": {
       "kind": "value",
       "value": 0.4537383519032663,
+      "rtol": 0.0001
+    },
+    "bias_ionic_inert_start": {
+      "kind": "value",
+      "value": 0.7158150694205889,
       "rtol": 0.0001
     },
     "kapp_over_k_ionic_inert_start": {
@@ -601,6 +646,63 @@
       "min_margin": 0.05,
       "note": "quasi-steady phi between the end windows' k_app/k; margin relative"
     },
+    "bias_pure_mixed_transient": {
+      "kind": "value",
+      "value": 0.273462286225326,
+      "rtol": 0.0001
+    },
+    "bias_ionic_mixed_transient": {
+      "kind": "value",
+      "value": 0.48438823561910793,
+      "rtol": 0.0001
+    },
+    "bias_ionic_eps05": {
+      "kind": "value",
+      "value": 0.5318529995702175,
+      "rtol": 0.0001
+    },
+    "bias_ionic_eps20": {
+      "kind": "value",
+      "value": 0.22626028954708566,
+      "rtol": 0.0001
+    },
+    "bias_ionic_H20_transient": {
+      "kind": "value",
+      "value": 0.6185247121535463,
+      "rtol": 0.0001
+    },
+    "bias_ionic_H40_transient": {
+      "kind": "value",
+      "value": 0.34192890778926255,
+      "rtol": 0.0001
+    },
+    "demo_bias_nitrogen_start": {
+      "kind": "value",
+      "value": 0.36171213072458175,
+      "rtol": 0.0001
+    },
+    "demo_N_G": {
+      "kind": "value",
+      "value": 0.25000000000000006,
+      "rtol": 1e-06
+    },
+    "demo_tauG_kLA": {
+      "kind": "value",
+      "value": 2.5,
+      "rtol": 1e-06
+    },
+    "demo_bias_quasisteady": {
+      "kind": "value",
+      "value": 0.11520313228561974,
+      "rtol": 1e-06
+    },
+    "side_headline_gap": {
+      "kind": "bound",
+      "value": 1.751738657507218e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the two-level ladders of the changed-condition cases, at the headline's conditions"
+    },
     "ladder_finest_over_roundoff": {
       "kind": "bound",
       "value": 47561.67635217086,
@@ -698,6 +800,10 @@
       "eq. 9 alpha mis-read 0.7 -> 0.1",
       "branching deleted: eq. 8 used for both"
     ],
+    "null_single_branch_refit_cost": [
+      "eq. 9 beta mis-read 0.2 -> 0.7",
+      "branching deleted: eq. 8 used for both"
+    ],
     "load_bearing_terms": [
       "betas swapped, 0.5 <-> 0.2",
       "eq. 9 alpha mis-read 0.7 -> 0.1",
@@ -733,6 +839,16 @@
       "branching deleted: eq. 8 used for both"
     ],
     "ion_ratio_frac_in_2_10": [
+      "prefactors swapped, 2.6e-2 <-> 2.0e-3",
+      "alphas swapped, 0.4 <-> 0.7",
+      "betas swapped, 0.5 <-> 0.2",
+      "eq. 8 prefactor mis-read 2.6e-2 -> 2.6e-3",
+      "eq. 9 beta mis-read 0.2 -> 0.7",
+      "eq. 9 alpha mis-read 0.7 -> 0.1",
+      "branching deleted: eq. 8 used for both",
+      "ion enhancement floor 2 read as 1.2"
+    ],
+    "error_each_to_reach_floor": [
       "prefactors swapped, 2.6e-2 <-> 2.0e-3",
       "alphas swapped, 0.4 <-> 0.7",
       "betas swapped, 0.5 <-> 0.2",
@@ -1048,6 +1164,55 @@
       "holdup eps = 0.20 instead of 0.10",
       "tank diameter written where the height belongs, T/H = 0.5"
     ],
+    "bias_pure_mixed_quasisteady": [
+      "prefactors swapped, 2.6e-2 <-> 2.0e-3",
+      "alphas swapped, 0.4 <-> 0.7",
+      "betas swapped, 0.5 <-> 0.2",
+      "eq. 8 prefactor mis-read 2.6e-2 -> 2.6e-3",
+      "Henry constant halved, H = 15",
+      "holdup eps = 0.20 instead of 0.10",
+      "vessel at T/H = 0.5 instead of 1.0",
+      "tank diameter written where the height belongs, T/H = 0.5"
+    ],
+    "bias_ionic_mixed_quasisteady": [
+      "prefactors swapped, 2.6e-2 <-> 2.0e-3",
+      "alphas swapped, 0.4 <-> 0.7",
+      "betas swapped, 0.5 <-> 0.2",
+      "eq. 9 beta mis-read 0.2 -> 0.7",
+      "eq. 9 alpha mis-read 0.7 -> 0.1",
+      "branching deleted: eq. 8 used for both",
+      "Henry constant halved, H = 15",
+      "holdup eps = 0.20 instead of 0.10",
+      "vessel at T/H = 0.5 instead of 1.0",
+      "tank diameter written where the height belongs, T/H = 0.5"
+    ],
+    "criterion_eps_threshold": [
+      "Henry constant halved, H = 15"
+    ],
+    "bias_ionic_4400L_lo": [
+      "prefactors swapped, 2.6e-2 <-> 2.0e-3",
+      "alphas swapped, 0.4 <-> 0.7",
+      "betas swapped, 0.5 <-> 0.2",
+      "eq. 9 beta mis-read 0.2 -> 0.7",
+      "eq. 9 alpha mis-read 0.7 -> 0.1",
+      "branching deleted: eq. 8 used for both",
+      "Henry constant halved, H = 15",
+      "holdup eps = 0.20 instead of 0.10",
+      "vessel at T/H = 0.5 instead of 1.0",
+      "tank diameter written where the height belongs, T/H = 0.5"
+    ],
+    "bias_ionic_4400L_hi": [
+      "prefactors swapped, 2.6e-2 <-> 2.0e-3",
+      "alphas swapped, 0.4 <-> 0.7",
+      "betas swapped, 0.5 <-> 0.2",
+      "eq. 9 beta mis-read 0.2 -> 0.7",
+      "eq. 9 alpha mis-read 0.7 -> 0.1",
+      "branching deleted: eq. 8 used for both",
+      "Henry constant halved, H = 15",
+      "holdup eps = 0.20 instead of 0.10",
+      "vessel at T/H = 0.5 instead of 1.0",
+      "tank diameter written where the height belongs, T/H = 0.5"
+    ],
     "eq3_forms_gap": [
       "tank diameter written where the height belongs, T/H = 0.5"
     ],
@@ -1119,6 +1284,14 @@
       "transient: cell ladder 2 to 16 cells"
     ],
     "bias_pure_transient": [
+      "transient: transfer sign flipped",
+      "transient: eps written where (1-eps) belongs",
+      "transient: time ladder 8 to 64 steps",
+      "transient: cell ladder 2 to 16 cells",
+      "transient: steps refined by 3, read as refined by 2",
+      "transient: cells refined by 3, read as refined by 2"
+    ],
+    "bias_pure_inert_start": [
       "transient: transfer sign flipped",
       "transient: eps written where (1-eps) belongs",
       "transient: time ladder 8 to 64 steps",
@@ -1211,6 +1384,13 @@
       "transient: ionic fit window (0.2, 0.9)",
       "transient: steps refined by 3, read as refined by 2"
     ],
+    "bias_ionic_inert_start": [
+      "transient: transfer sign flipped",
+      "transient: eps written where (1-eps) belongs",
+      "transient: time ladder 8 to 64 steps",
+      "transient: ionic fit window (0.2, 0.9)",
+      "transient: steps refined by 3, read as refined by 2"
+    ],
     "kapp_over_k_ionic_inert_start": [
       "transient: transfer sign flipped",
       "transient: eps written where (1-eps) belongs",
@@ -1293,12 +1473,48 @@
     "phi_ionic_inside_window_range": [
       "transient: transfer sign flipped",
       "transient: eps written where (1-eps) belongs"
+    ],
+    "bias_pure_mixed_transient": [
+      "changed conditions: eps written where (1-eps) belongs",
+      "mixed gas: two cells instead of one"
+    ],
+    "bias_ionic_mixed_transient": [
+      "changed conditions: eps written where (1-eps) belongs",
+      "mixed gas: two cells instead of one"
+    ],
+    "bias_ionic_eps05": [
+      "changed conditions: eps written where (1-eps) belongs"
+    ],
+    "bias_ionic_eps20": [
+      "changed conditions: eps written where (1-eps) belongs"
+    ],
+    "bias_ionic_H20_transient": [
+      "changed conditions: eps written where (1-eps) belongs"
+    ],
+    "bias_ionic_H40_transient": [
+      "changed conditions: eps written where (1-eps) belongs"
+    ],
+    "demo_bias_nitrogen_start": [
+      "changed conditions: eps written where (1-eps) belongs",
+      "small-N_G case: velocity 0.015 read as 0.15"
+    ],
+    "demo_N_G": [
+      "small-N_G case: velocity 0.015 read as 0.15"
+    ],
+    "demo_tauG_kLA": [
+      "small-N_G case: velocity 0.015 read as 0.15"
+    ],
+    "demo_bias_quasisteady": [
+      "small-N_G case: velocity 0.015 read as 0.15"
+    ],
+    "side_headline_gap": [
+      "changed conditions: eps written where (1-eps) belongs"
     ]
   },
+  "rows_missing_only": [
+    "transient: nu = 1 (cylindrical) instead of 0"
+  ],
   "rows_nan": {
-    "fig5_crossing_pv": [
-      "branching deleted: eq. 8 used for both"
-    ],
     "fig5_next_crossing_pv": [
       "alphas swapped, 0.4 <-> 0.7",
       "betas swapped, 0.5 <-> 0.2",
@@ -1307,6 +1523,9 @@
       "eq. 9 alpha mis-read 0.7 -> 0.1",
       "eq. 9 beta mis-read 0.2 -> 0.7",
       "prefactors swapped, 2.6e-2 <-> 2.0e-3"
+    ],
+    "fig5_crossing_pv": [
+      "branching deleted: eq. 8 used for both"
     ],
     "kapp_over_k_pure": [
       "transient: nu = 1 (cylindrical) instead of 0"
@@ -1318,6 +1537,9 @@
       "transient: nu = 1 (cylindrical) instead of 0"
     ],
     "bias_pure_transient": [
+      "transient: nu = 1 (cylindrical) instead of 0"
+    ],
+    "bias_pure_inert_start": [
       "transient: nu = 1 (cylindrical) instead of 0"
     ],
     "kapp_over_k_pure_inert_start": [
@@ -1369,6 +1591,10 @@
       "transient: nu = 1 (cylindrical) instead of 0"
     ],
     "bias_ionic_transient": [
+      "transient: cell ladder 2 to 16 cells",
+      "transient: nu = 1 (cylindrical) instead of 0"
+    ],
+    "bias_ionic_inert_start": [
       "transient: cell ladder 2 to 16 cells",
       "transient: nu = 1 (cylindrical) instead of 0"
     ],
