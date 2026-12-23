@@ -554,8 +554,8 @@ U_PRINTED_R_UPPER = 1.0 / (1.0 / (ALPHA_W + HALF_AW)
                            + (D_T_PRINTED / 2.0) / (4.0 * (LAM_ER + HALF_LAM)))
 print(f"\neq. (11.7.4-1) at R_t = {R_T} m, alpha_w = {ALPHA_W}, lambda_er = {LAM_ER}:"
       f"\n  alpha_i = {ALPHA_I:.6f} kJ/(m2 s K)   against the printed"
-      f" {bk('overall_U','as_printed')}, equal to round-off (within"
-      f" 1e-12; here {ALPHA_I/bk('overall_U')-1:+.1e})"
+      f" {bk('overall_U','as_printed')}, equal to round-off, within"
+      f" 1e-12 (here {ALPHA_I/bk('overall_U')-1:+.1e})"
       f"\n  Van Welsenaere & Froment's U = {P['U']} kcal/(m2 h K) ="
       f" {U_VWF_SI:.6f} kJ/(m2 s K)  -> {U_VWF_SI/ALPHA_I-1:+.3e}"
       f"\nAt R_t = {D_T_PRINTED/2} m (the printed 2.54 cm diameter) it would be"
@@ -1326,7 +1326,7 @@ _T5_COARSE = T_max_safe(Ladder(RX, rung=5, n_z=600, n_r=10), P0_BOOK)
 assert np.isfinite(_T5_COARSE) and _T5_COARSE - 273.15 > 900.0, (
     "rung 5 at 0.018 atm on (600, 10) does not end above 900 C as the text says")
 print(f"\nAnd rung 5 at p_A0 = {P0_BOOK} atm, past its own threshold: on the coarser (600, 10)"
-      f"\ngrid the cold-started solve ends above 900 C (asserted; here {_T5_COARSE-273.15:.0f} C)."
+      f"\ngrid the cold-started solve ends above 900 C, which is asserted (here {_T5_COARSE-273.15:.0f} C)."
       f" Its temperature is not\nrefined on the grid and is not a result,"
       f" and on the (1200, 20) grid round-off decides"
       f" whether the solve converges at all.")
