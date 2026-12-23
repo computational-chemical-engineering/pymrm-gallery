@@ -10303,8 +10303,8 @@ models:
       equation with the absorption and scattering coefficients that Cassano and Alfano (2000) report
       for three TiO2 powders. Discrete ordinates in pymrm give the local rate of photon absorption
       and the plateau of the absorbed fraction, which depends on the absorption share of the
-      extinction and on the phase function and not on the loading; a transmission line does not
-      see that share. The coefficients, and so the plateaus, are digitised.
+      extinction and on the phase function and not on the loading; a transmission line measured
+      with a narrow beam gives the extinction coefficient and does not see that share. The coefficients, and so the plateaus, are digitised.
     section: J
     status: published
     page: pages/J6.1-zero-reflectance-radiative-transfer/

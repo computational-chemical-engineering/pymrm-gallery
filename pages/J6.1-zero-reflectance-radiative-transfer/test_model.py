@@ -42,6 +42,13 @@ def test_no_scattering_is_the_zero_reflectance_model():
     assert abs(M.slab(2.0, 1.0, "col").A - -np.expm1(-2.0)) < 1e-12
 
 
+def test_omega_as_a_function_of_depth():
+    """A constant function gives the number's answer; a more absorbing rear half lies between the two uniform slabs."""
+    a = {k: M.SlabRTE(4.0, w, 100, n_dir=4, inlet="col").solve()["A"]
+         for k, w in (("0.9", 0.9), ("f", lambda t: 0.9 + 0 * t), ("0.7", 0.7), ("step", lambda t: np.where(t < 2, 0.9, 0.7)))}
+    assert a["f"] == a["0.9"] < a["step"] < a["0.7"]
+
+
 def test_stored_claim():
     """A stored claim: the plateau of P25 at marker 9 for diffuse light."""
     assert abs(M.plateau(SHARE) / load_claims(PAGE)["p25_m9_diff"] - 1) < 1e-6

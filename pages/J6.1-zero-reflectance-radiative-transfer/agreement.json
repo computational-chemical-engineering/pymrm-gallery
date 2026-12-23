@@ -274,6 +274,20 @@
       "min_margin": 0.02,
       "note": "of 9 verdicts, forward-peaked, CHOSEN"
     },
+    "det_slope_max": {
+      "kind": "bound",
+      "value": 0.4713812426861607,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "slope seen by a hemisphere detector over beta, markers 8 and 9; rests on DIGITISED Fig. 9"
+    },
+    "loading_gap": {
+      "kind": "bound",
+      "value": 8.786073879551992e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "loading that rises with depth: finite volumes in x against modes in t"
+    },
     "c18_points": {
       "kind": "exact",
       "value": 15,
@@ -634,15 +648,65 @@
       "value": 0.11616030415718517,
       "rtol": 1e-05
     },
+    "det_r2_min": {
+      "kind": "value",
+      "value": 0.9985900370933583,
+      "rtol": 1e-06
+    },
+    "det_slope_hg_max": {
+      "kind": "value",
+      "value": 0.2955299290331117,
+      "rtol": 1e-06
+    },
+    "det_slope_hg_min": {
+      "kind": "value",
+      "value": 0.2521035299200957,
+      "rtol": 1e-06
+    },
+    "det_slope_iso_max": {
+      "kind": "value",
+      "value": 0.4713812426861607,
+      "rtol": 1e-06
+    },
+    "det_slope_iso_min": {
+      "kind": "value",
+      "value": 0.41899275313540435,
+      "rtol": 1e-06
+    },
     "fig27_ratio": {
       "kind": "value",
       "value": 0.8517823639774859,
+      "rtol": 1e-06
+    },
+    "fit_beta": {
+      "kind": "value",
+      "value": 9375.424157529773,
+      "rtol": 0.0001
+    },
+    "fit_ca_hg": {
+      "kind": "value",
+      "value": 0.08272487266503321,
+      "rtol": 1e-06
+    },
+    "fit_ca_iso": {
+      "kind": "value",
+      "value": 0.22483093576898686,
+      "rtol": 1e-06
+    },
+    "fit_narrow": {
+      "kind": "value",
+      "value": 0.10495373126350808,
       "rtol": 1e-06
     },
     "fit_ph7": {
       "kind": "value",
       "value": 34.88124552875002,
       "rtol": 0.001
+    },
+    "fit_wide": {
+      "kind": "value",
+      "value": 0.06474042525057076,
+      "rtol": 1e-06
     },
     "fwd_c10_max": {
       "kind": "value",
@@ -812,6 +876,16 @@
     "p1_A": {
       "kind": "value",
       "value": 0.3294304285581869,
+      "rtol": 1e-06
+    },
+    "p1_beam_max": {
+      "kind": "value",
+      "value": -0.04667959433004765,
+      "rtol": 1e-06
+    },
+    "p1_beam_min": {
+      "kind": "value",
+      "value": -0.18131195749295437,
       "rtol": 1e-06
     },
     "p1_black": {
@@ -1181,6 +1255,10 @@
     "phase_gap": [
       "0.1 % of the scattering lost, finite volumes only"
     ],
+    "loading_gap": [
+      "0.1 % of the scattering lost, finite volumes only",
+      "loading that varies: modes at t0 x/L instead of the integral of beta"
+    ],
     "T_A_col_high": [
       "slab of 1.0 cm instead of 1.2 cm",
       "every sigma* divided by 4"
@@ -1303,6 +1381,14 @@
     ],
     "p1_A": [
       "slab of 1.0 cm instead of 1.2 cm",
+      "no scattering",
+      "P1 face coefficient 1/3 instead of 1/6"
+    ],
+    "p1_beam_max": [
+      "no scattering",
+      "P1 face coefficient 1/3 instead of 1/6"
+    ],
+    "p1_beam_min": [
       "no scattering",
       "P1 face coefficient 1/3 instead of 1/6"
     ],
@@ -1894,6 +1980,46 @@
     "wall_flip": [
       "kappa* of P25 10 % high"
     ],
+    "det_slope_max": [
+      "absorption share 0.9"
+    ],
+    "det_r2_min": [
+      "absorption share 0.9"
+    ],
+    "det_slope_hg_max": [
+      "absorption share 0.9",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "det_slope_hg_min": [
+      "absorption share 0.9",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "det_slope_iso_max": [
+      "absorption share 0.9"
+    ],
+    "det_slope_iso_min": [
+      "absorption share 0.9"
+    ],
+    "fit_beta": [
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
+    "fit_ca_hg": [
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
+    "fit_ca_iso": [
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
+    "fit_narrow": [
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
+    "fit_wide": [
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
     "c13_share_over_k": [
       "every sigma* divided by 1000 in the decay constant"
     ],
@@ -1933,7 +2059,7 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 38,
+    "recorded": 38
   }
 }
