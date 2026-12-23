@@ -16,16 +16,26 @@
 
 # %% [markdown]
 # ---
-# title: "Aris's shape factor, and the shapes he could not test"
-# description: "Dividing volume by external surface area makes the effectiveness factor almost shape-independent. Aris measured 'almost' on the three shapes that have closed-form answers. Eleven more shapes widen the band by about a quarter, and the sphere, which his table makes look like the extreme case, is not the floor."
+# title: "Aris's shape factor: fourteen pellet shapes on nearly one curve"
+# description: "With particle volume over external surface area as the length, the effectiveness factors of fourteen pellet shapes lie on or just below the flat-plate curve (first-order, isothermal, no film resistance). The cube, not the sphere, is the lowest of them. It is not a bound for every pellet: a particle with thick and thin parts can fall further below."
 # categories: [sec:B, struct:S3, struct:S13, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-31
 # ---
 #
-# # Aris's shape factor, and the shapes he could not test
+# # Aris's shape factor: fourteen pellet shapes on nearly one curve
 #
 # **Catalog ID:** `B1.2` · **Structures:** `S3` (1D steady BVP), `S13`
 # (multi-dimensional / non-standard geometry) · **Tier:** T0
+#
+# **For a first-order, isothermal reaction in a pellet without external film
+# resistance, take particle volume over external surface area as the length and
+# read the effectiveness factor off the flat-plate curve. For the fourteen shapes
+# computed here the result is never too low and up to 0.1165 too high, worst near
+# a modulus of 1. The lowest of the fourteen is the cube, not the sphere: at the
+# same modulus it lies up to 3.9 % below the sphere, while a circular cylinder two
+# diameters long lies up to 0.95 % below it. This is not a bound for every pellet:
+# five plates of very different thickness, joined into one particle, fall 0.164
+# below the plate curve.**
 #
 # Thiele solved the catalyst pellet for a slab and for a sphere and got two
 # different curves. Aris (1957) showed that they are nearly the same curve drawn
@@ -72,10 +82,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.optimize import minimize_scalar
-from scipy.special import iv, jn_zeros
+from scipy.special import iv, jn_zeros, kv
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
-from model import (EXPOSED, Pellet, slab, long_cylinder, sphere,  # this page's model.py
+from model import (EXPOSED, SEALED, Pellet, slab, long_cylinder, sphere,  # this page's model.py
                    spherical_shell, finite_cylinder, square_rod, cube)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -130,6 +140,15 @@ def eta_both(pel, lam, key=None):
 # three curves that all have closed forms. The question here is the one Aris
 # declined: what happens for shapes that have no closed form. Corners, edges,
 # hollow interiors, finite aspect ratios.
+#
+# **Later work on the same question, not consulted here.** Luss and Amundson,
+# "On a conjecture of Aris: Proof and remarks" (*AIChE J.* **13**, 759-763, 1967,
+# doi:10.1002/aic.690130431), take up his statement on the sphere at given volume.
+# Rester and Aris (*Chem. Eng. Sci.* **24**, 793-795, 1969,
+# doi:10.1016/0009-2509(69)80070-9) treat the effect of shape on the effectiveness
+# factor. This page computes its shapes independently, has not been compared with
+# either paper, and does not claim that its results for the cube and the cylinders
+# are new.
 
 # %% [markdown]
 # ## The published model
@@ -630,6 +649,15 @@ lam20 = 20.0 / CUBE_VA
 cube24, _ = cube(24)
 eta20 = {24: cube24.eta(lam20), 32: CUBE_SOL[32][0].eta(lam20)}
 claims.value("cube_n24_n32_gap_Lambda20", abs(rel(eta20[24], eta20[32])))
+cube_ref20 = eta_box_series(20.0, (1, 1, 1), CUBE_VA, 200)
+
+
+def cube_err20(n, q=2.0):
+    """3-D solve at Lambda = 20 against the cube series, percent (grid graded with q)."""
+    return 100 * abs(rel(cube(n, q=q)[0].eta(lam20), cube_ref20))
+
+
+claims.value("cube_graded_n20_vs_series_Lambda20_pct", cube_err20(20))
 
 print(f"square rod, 2-D pymrm (n = 200) vs its series : {claims['square_rod_vs_series']:.1e}")
 print("cube, 3-D pymrm at Lambda = 1 against its series:")
@@ -640,6 +668,9 @@ print(f"   order from successive differences {cube_lad['orders'][-1]:.2f}; "
 print(f"cube at Lambda = 20: n = 24 and n = 32 differ by "
       f"{claims['cube_n24_n32_gap_Lambda20']:.0%}: the O(1/lambda) reacting layer "
       "is not resolved on these uniform 3-D grids")
+print(f"   on grids graded toward the exposed faces (q = 2) the 3-D solve is off the series by "
+      f"{cube_err20(10):.1f} % on 10^3 and {claims['cube_graded_n20_vs_series_Lambda20_pct']:.1f} % "
+      "on 20^3 cells")
 
 eq_cyl, eq_va = finite_cylinder(1.0, n_r=200)     # length 2a, the 'equilateral' cylinder
 eta_eq_cyl = eta_both(eq_cyl, 1.0 / eq_va, key="cylinder l=2a L=1")[0]
@@ -664,8 +695,9 @@ print(f"  ordering: {_lab}  (smallest gap {_gap:.4f})")
 # **Where the cube's curve comes from.** The reacting layer thins as
 # $1/\lambda$, and the $24^3$ and $32^3$ uniform grids disagree badly at
 # $\Lambda = 20$, as printed above. So the sweep below takes the cube from its
-# eigenfunction series at every $\Lambda$; the 3-D pymrm ladder checks that series
-# at $\Lambda = 1$ only. The flat plate, long cylinder, sphere and the four shells come
+# eigenfunction series at every $\Lambda$. The 3-D pymrm ladder checks that series
+# at $\Lambda = 1$ and, more coarsely, graded 3-D grids check it at $\Lambda = 20$
+# (printed above). The flat plate, long cylinder, sphere and the four shells come
 # from their closed forms; the square rod and the five finite cylinders are pymrm
 # solves on grids graded toward the exposed faces, each compared with its series
 # at every swept $\Lambda$.
@@ -841,9 +873,10 @@ display(Markdown(
 # Aris ends section 3 with: "of all catalyst particles of given volume, diffusion
 # limitation is most severe in a spherical one." That is a statement about the
 # Leva shape factor $\phi = (36\pi v_p^2)^{1/3}/s_x \le 1$: at **given volume**
-# the sphere has the largest $v_p/s_x$, hence the largest $\Lambda$, hence the
-# lowest $\eta$. It is correct, and it is a different comparison from the one
-# Table 1 invites.
+# the sphere has the largest $v_p/s_x$, hence the largest $\Lambda$, which
+# suggests the lowest $\eta$. That is an argument and not a proof, because the
+# curves differ at equal $\Lambda$, so the cell below computes $\eta$ at equal
+# volume. It is also a different comparison from the one Table 1 invites.
 
 # %%
 SHAPES = {                                    # (v_p, s_x) in units of a
@@ -859,24 +892,132 @@ print(f"{'shape':22s}{'v_p/s_x':>10}{'Leva phi':>10}{'Lambda at equal volume':>2
 for nm, (v, s) in SHAPES.items():
     phi = (36 * np.pi * v**2) ** (1 / 3) / s
     print(f"{nm:22s}{v / s:10.4f}{phi:10.4f}{phi * LAM_STAR:25.3f}")
-print("\nAt equal PARTICLE VOLUME every non-spherical particle sits at a smaller")
-print("Lambda than the equal-volume sphere, hence a HIGHER eta: Aris's claim.")
+SHAPE_ETA = {"cube": eta_cube_series,
+             "cylinder, length 2a": lambda L: eta_fincyl_axial(L, 0.5, 1.0),
+             "cylinder, length 4a": lambda L: eta_fincyl_axial(L, 0.25, 2.0),
+             "cylinder, length a": lambda L: eta_fincyl_axial(L, 1.0, 0.5)}
+
+
+def equal_volume_margins(equal_volume=True):
+    """Lowest eta of the four other shapes minus the sphere's, at the swept Lambda of the
+    sphere; each shape at its own Lambda = phi Lambda(sphere). False: all at equal Lambda."""
+    out = np.full(len(Lams), np.inf)
+    for nm, fn in SHAPE_ETA.items():
+        v, s = SHAPES[nm]
+        phi = (36 * np.pi * v**2) ** (1 / 3) / s if equal_volume else 1.0
+        out = np.minimum(out, np.array([fn(phi * L) - eta_sphere(L) for L in Lams]))
+    return out
+
+
+N_EQ_VOL = claims.count("equal_volume_points_sphere_lowest", equal_volume_margins(), 0.0,
+                        min_margin=1e-5)
+print(f"\nAt equal PARTICLE VOLUME every other shape sits at a smaller Lambda, and the sphere "
+      f"has the lowest\neta of the five at {N_EQ_VOL} of the {len(Lams)} swept moduli.")
 print(f"\nAt equal v_p/s_x = a/3 and Lambda = 1: {claims['order_at_va_a3_Lambda1']}")
 
 # %% [markdown]
 # Both statements hold and they are not in conflict:
 #
-# - **At equal volume** the sphere is the worst case, because it has the least
-#   surface per unit volume and therefore the largest $\Lambda$. This is Aris's
-#   claim, and the Leva shape factor proves it.
+# - **At equal volume** the sphere is the worst case of the five shapes computed
+#   above. It has the least surface per unit volume and therefore the largest
+#   $\Lambda$. Aris states this for all particles; the Leva shape factor alone does
+#   not prove it (the title of Luss and Amundson, 1967, announces a proof; that
+#   paper was not consulted).
 # - **At equal $\Lambda$**, that is after the collapse has already been applied,
 #   the sphere is the *best* of the three shapes that share $v_p/s_x = a/3$. The
 #   cube has corners and edges, the finite cylinder edges only, the sphere neither,
-#   and $\eta$ falls in that order: near an edge or a corner reactant arrives
-#   from two or three faces at once.
+#   and $\eta$ is lower the more of them there are: near an edge or a corner two or
+#   three faces supply the same catalyst, so each unit of surface there delivers
+#   less.
 #
 # The second is the one that matters when you use the shortcut, and it is the one
 # Table 1 cannot show, because all three of its shapes are smooth.
+
+# %% [markdown]
+# ### Is the sphere curve a floor for extrudates?
+#
+# An extrudate cut to length has edges but, when its section is round, no corners.
+# Circular cylinders with every face exposed, from as long as wide to six diameters
+# long, are compared with the sphere curve at equal $\Lambda$, on the closed-form
+# axial sum of case (iv).
+
+# %%
+LD_RATIOS = (1.0, 1.5, 2.0, 3.0, 4.0, 6.0)          # length / diameter = half-length / radius
+
+
+def cyl_rel_sphere(L, ld):
+    """eta of a circular cylinder over eta of the sphere at the same Lambda, minus 1."""
+    return rel(eta_fincyl_axial(L, 1 / (2 * ld), ld), eta_sphere(L))
+
+
+def cyl_deepest_below_sphere(ld):
+    """Largest relative depth below the sphere curve on the swept range, and its Lambda."""
+    v = np.array([cyl_rel_sphere(L, ld) for L in Lams])
+    i = int(np.clip(v.argmin(), 1, len(Lams) - 2))
+    r = minimize_scalar(lambda L: cyl_rel_sphere(L, ld), bounds=(Lams[i - 1], Lams[i + 1]),
+                        method="bounded", options={"xatol": 1e-6})
+    return (-r.fun, r.x) if r.fun <= v.min() else (-v.min(), Lams[v.argmin()])
+
+
+print(f"circular cylinder against the sphere at equal Lambda, Lambda = {Lams[0]:g} to {Lams[-1]:g}")
+for ld in LD_RATIOS:
+    _d, _L = cyl_deepest_below_sphere(ld)
+    if ld <= 3.0:
+        print(f"  length/diameter {ld:3g}: at most {100 * _d:.2f} % below, at Lambda = {_L:.2f}")
+    if ld in (1.0, 2.0, 3.0):
+        claims.value(f"cyl_LD{ld:g}_below_sphere_max_pct", 100 * _d)
+
+
+def long_cyl_margins(lds=LD_RATIOS[-2:]):
+    """cylinder / sphere - 1 at every swept Lambda, for the long cylinders."""
+    return np.concatenate([[cyl_rel_sphere(L, ld) for L in Lams] for ld in lds])
+
+
+N_LONG = claims.count("cyl_LD4_LD6_points_above_sphere", long_cyl_margins(), 0.0, min_margin=1e-6)
+print(f"  length/diameter {LD_RATIOS[-2]:g} and {LD_RATIOS[-1]:g}: above the sphere at {N_LONG} "
+      f"of {2 * len(Lams)} points")
+
+# %% [markdown]
+# ### Two pellets outside the band
+#
+# The fourteen shapes are compact or evenly thick, with the reactant arriving from
+# outside. Two others show that the band is not a general bound. A catalyst layer
+# on the wall of a hole, exposed on its concave side only, lies *above* the plate
+# curve; the mixture example below, read as one particle with thick and thin parts,
+# lies far below it.
+
+# %%
+RING_R = 1.5                                         # outer / inner radius, illustrative
+
+
+def eta_ring(Lam, R=RING_R):
+    """Cylindrical layer between radii 1 and R, exposed at r = 1 only: s_x is the hole wall."""
+    va = (R**2 - 1) / 2
+    lam = Lam / va
+    return ((iv(1, lam * R) * kv(1, lam) - kv(1, lam * R) * iv(1, lam))
+            / (iv(0, lam) * kv(1, lam * R) + kv(0, lam) * iv(1, lam * R)) / (lam * va))
+
+
+ring_above, L_ring = widest(eta_ring, eta_plate)
+claims.value("hole_wall_layer_above_plate_max", ring_above)
+
+
+RING_L = (0.5, 2.0, 5.0)
+
+
+def ring_pymrm_gap(nu=1):
+    """Worst relative gap of the pymrm solve to the closed form over RING_L."""
+    va = (RING_R**2 - 1) / 2
+    pel = Pellet((400,), (RING_R,), (nu,), origin=1.0, bc_low=EXPOSED, bc_high=SEALED)
+    return max(abs(rel(pel.eta(L / va), eta_ring(L))) for L in RING_L)
+
+
+claims.value("hole_wall_layer_pymrm_vs_closed_form", ring_pymrm_gap())
+print(f"layer on the wall of a hole, outer/inner radius {RING_R:g}: up to {ring_above:.4f} above the "
+      f"plate curve ({ring_above / eta_plate(L_ring):.1%}), at Lambda = {L_ring:.2f}")
+print(f"   pymrm (nu = 1, inner face exposed, outer sealed, n = 400) against the closed form at Lambda = "
+      f"{', '.join(f'{L:g}' for L in RING_L)}: worst "
+      f"{claims['hole_wall_layer_pymrm_vs_closed_form']:.1e}")
 
 # %% [markdown]
 # ### Eq. 18: the asymptote that makes the collapse work
@@ -995,18 +1136,47 @@ Lam_bar, eta_from_mean, eta_correct = mixture()
 claims.value("mixture_mean_modulus_dev", abs(Lam_bar - PRINTED["mean_modulus"][0, 0]))
 claims.value("mixture_eta_at_mean_dev", abs(eta_from_mean - PRINTED["eta_at_mean_modulus"][0, 0]))
 claims.value("mixture_eta_eq19", eta_correct)
+
+
+def stepped_plate_gap(mean=lambda f, L: 1.0 / np.sum(f / L)):
+    """The five plates, equal volumes, side by side as one wide particle. Its v_p/s_x is
+    the harmonic mean, so its Lambda is eq. 20 and its eta eq. 19: depth below the plate."""
+    _, at_mean, true = mixture(mean=mean)
+    return at_mean - true
+
+
+def eta_without(i, curve=eta_plate):
+    """Eq. 19 with term i left out of the sum (the fractions are not renormalised)."""
+    return float(np.sum(np.delete(f_i * curve(Lam_i), i)))
+
+
+claims.value("stepped_plate_below_plate_curve", stepped_plate_gap())
+I_OMIT = int(np.flatnonzero(Lam_i == 2.0)[0])
+claims.value("mixture_eta_eq19_without_Lambda2", eta_without(I_OMIT), rtol=1e-3)
 print(f"eq. 20, mean modulus  : {Lam_bar:.4f}   (printed {PRINTED['mean_modulus'][0, 0]})")
 print(f"eta at that mean      : {eta_from_mean:.4f}   (printed {PRINTED['eta_at_mean_modulus'][0, 0]})")
 print(f"eq. 19, averaging eta : {eta_correct:.4f}   (printed "
       + ", ".join(f"{v} in the {pr} printing" for v, pr in PRINTED["eta_mixture"]) + ")")
+print("eq. 19 with one term left out: "
+      + ", ".join(f"without Lambda = {L:g}: {eta_without(i):.4f}" for i, L in enumerate(Lam_i)))
+print(f"the five plates as one stepped particle: eta {eta_correct:.4f} at Lambda = {Lam_bar:.4f}, "
+      f"{claims['stepped_plate_below_plate_curve']:.4f} below the plate curve")
 
 # %% [markdown]
 # The first two reproduce the printed values to their last digit, which pins down
 # both the formula and the fact that the example uses the flat-plate curve. The
-# third does not, and the two printings disagree with each other as well as with
-# eq. 19, so no reading of it can be established; it is left as printed. The point
-# of the example, that taking the mean size first overstates $\eta$, holds against
-# eq. 19 whatever the third printed number is.
+# third does not. The 1995 reading is what eq. 19 gives when the $\Lambda = 2$ term
+# is left out of the sum, as the line above shows, so it is probably the printed
+# number and a slip; the reading of the 1957 text layer is not obtained by leaving
+# out any one term. The page image has not been seen, so both readings stay as they
+# are in the data. The point of the example, that taking the mean size first
+# overstates $\eta$, holds against eq. 19 whatever the third printed number is.
+#
+# **The same numbers are a counterexample to the collapse.** Join the five plates,
+# equal volumes side by side, into one plate that is wide compared with its steps.
+# Volume over surface is then exactly the harmonic mean of eq. 20 and the
+# effectiveness factor exactly eq. 19, so this single particle lies as far below the
+# plate curve as the mixture does, further than the widest point of the band.
 
 # %% [markdown]
 # ## Validation
@@ -1017,9 +1187,9 @@ print(f"eq. 19, averaging eta : {eta_correct:.4f}   (printed "
 # |---|---|
 # | 1 | eqs. 15-17 against Aris's Table 1 (above) |
 # | 2 | the shell expression against his five printed values and its two stated limits (above) |
-# | 3 | pymrm 1-D against eqs. 15-17 and the shell expression, with a grid ladder |
-# | 4 | pymrm 2-D finite cylinder against the printed double series, both readings of $p$, with a grid ladder on the worst case |
-# | 5 | pymrm 2-D rod and 3-D cube against eigenfunction expansions, with a 3-D grid ladder (above) |
+# | 3 | 1-D pymrm solves against eqs. 15-17 and the shell expression, with a grid ladder |
+# | 4 | 2-D pymrm finite cylinder against the printed double series, both readings of $p$, with a grid ladder on the worst case |
+# | 5 | 2-D pymrm rod and 3-D cube against eigenfunction expansions, with a 3-D grid ladder at $\Lambda = 1$ and graded 3-D grids at $\Lambda = 20$ (above) |
 # | 6 | the truncation of every series, by doubling its terms |
 # | 7 | eq. 18, $\eta\Lambda \to 1$, on five shapes including two with edges (above) |
 # | 8 | eqs. 19-20 against his worked mixture example (above) |
@@ -1053,7 +1223,7 @@ def pymrm_1d(nu_sphere=2):
 P1D = pymrm_1d()
 claims.value("pymrm_1d_worst_rel", max(P1D.values()))
 for nm, v in P1D.items():
-    print(f"  pymrm 1-D {nm:14s} worst relative error {v:.1e}  (n = 400)")
+    print(f"  1-D pymrm {nm:14s} worst relative error {v:.1e}  (n = 400)")
 
 # a grid ladder on the sphere, both eta routes from the same solves
 SPH_NS, SPH_L = (100, 200, 400, 800, 1600), 1.0
@@ -1224,8 +1394,8 @@ display(Markdown(
 #
 # And the cube is the numerically weakest shape on the page: its curve in the
 # sweep is the eigenfunction series at every $\Lambda$, not a pymrm solve. The
-# series is checked against the 3-D solve at $\Lambda = 1$, one modulus, not
-# across the sweep.
+# series is checked against the 3-D solve at two moduli, closely at
+# $\Lambda = 1$ and to a few percent at $\Lambda = 20$, not across the sweep.
 
 # %% [markdown]
 # ### The break table
@@ -1300,6 +1470,8 @@ _lam_bad = 20.0 / 1.0        # modulus taken on the half-width: v_p/s_x = a inst
 brk("cube at Lambda = 20 with the modulus on the half-width (lambda a = 20, not 60)",
     "cube_n24_n32_gap_Lambda20", abs(rel(cube24.eta(_lam_bad), CUBE_SOL[32][0].eta(_lam_bad))))
 _cube_a2 = CUBE_SOL[32][0].eta(1.0 / 0.5)
+brk("cube grid at Lambda = 20 uniform (q = 1) instead of graded",
+    "cube_graded_n20_vs_series_Lambda20_pct", cube_err20(20, q=1.0))
 brk("cube taken at v_p/s_x = a/2 instead of a/3", "order_at_va_a3_Lambda1",
     order_label({**EQ_A3, "cube": _cube_a2})[0])
 
@@ -1338,6 +1510,17 @@ brk(_lab, "rod_series_truncation_worst",
         for L in ROD_L))
 brk(_lab, "sweep_series_truncation_Lambda20", trunc_sweep(scale=2))
 
+brk("shapes compared at equal Lambda instead of equal volume", "equal_volume_points_sphere_lowest",
+    int(np.sum(equal_volume_margins(equal_volume=False) > 0)))
+_lab = "cylinder built with half its length/diameter"
+for ld in (1.0, 2.0, 3.0):
+    brk(_lab, f"cyl_LD{ld:g}_below_sphere_max_pct", 100 * cyl_deepest_below_sphere(ld / 2)[0])
+brk(_lab, "cyl_LD4_LD6_points_above_sphere", int(np.sum(long_cyl_margins((2.0, 3.0)) > 0)))
+brk("layer on the wall of a hole with outer/inner radius 1.1 instead of 1.5",
+    "hole_wall_layer_above_plate_max", widest(lambda L: eta_ring(L, 1.1), eta_plate)[0])
+brk("layer on the wall of a hole assembled with nu = 0", "hole_wall_layer_pymrm_vs_closed_form",
+    ring_pymrm_gap(nu=0))
+
 # ---- eq. 18 and the mixture
 brk("series with half the terms", "eq18_cyl_reference_truncation_Lambda50",
     abs(rel(eta_fincyl_axial(50.0, 0.5, 1.0, 3200), eta_fincyl_axial(50.0, 0.5, 1.0))))
@@ -1353,7 +1536,18 @@ brk("mean modulus as the arithmetic mean of the sizes", "mixture_mean_modulus_de
     abs(_m[0] - PRINTED["mean_modulus"][0, 0]))
 brk("mean modulus as the arithmetic mean of the sizes", "mixture_eta_at_mean_dev",
     abs(_m[1] - PRINTED["eta_at_mean_modulus"][0, 0]))
+brk("mean modulus as the arithmetic mean of the sizes", "stepped_plate_below_plate_curve",
+    stepped_plate_gap(mean=lambda f, L: float(np.sum(f * L))))
 brk("eq. 19 averaged on the sphere curve", "mixture_eta_eq19", mixture(curve=eta_sphere)[2])
+brk("eq. 19 averaged on the sphere curve", "mixture_eta_eq19_without_Lambda2",
+    eta_without(I_OMIT, curve=eta_sphere))
+
+# %%
+# the numbers of the opening paragraph
+claims.says("0.1165", "band_all_shapes")
+claims.says("3.9", "cube_below_sphere_max_pct")
+claims.says("0.95", "cyl_LD2_below_sphere_max_pct")
+claims.says("0.164", "stepped_plate_below_plate_curve");
 
 # %%
 print(f"{'injected defect':<74} {'claim':<40} {'clean':>11} {'broken':>11}  caught")
@@ -1422,16 +1616,25 @@ print("rows that do not fail their claim: "
 #
 # **What it does not do here.** The band's edges are the plate's closed form and
 # the cube's eigenfunction series, at every swept $\Lambda$; the 3-D solve's part is
-# the check of that series at $\Lambda = 1$. The rod and the five finite cylinders
+# the check of that series at $\Lambda = 1$ and 20. The rod and the five finite cylinders
 # in the sweep are pymrm solves, and they lie inside the band; for each of them a
 # series also exists, which is what their accuracy is measured against.
-#
-# **The practical consequence.** Use $v_p/s_x$ and read $\eta$ off the plate
-# curve, and your error is bounded by the band width, worst near $\Lambda = 1$,
-# and one-sided for every shape here: the true $\eta$ is lower. Read it off the
-# *sphere* curve believing that to be the conservative choice, and you can still
-# be several percent optimistic for a pellet with corners, which is most
-# extrudates.
+
+# %%
+display(Markdown(
+    f"**The practical consequence.** Use $v_p/s_x$ and read $\\eta$ off the plate curve. For "
+    f"the fourteen shapes here the error stays inside the band ({band_all:.4f} at most), is worst "
+    f"near $\\Lambda = 1$ and is one-sided: the true $\\eta$ is lower. That is not a bound for "
+    f"every pellet. One with thick and thin parts can fall further: the five plates of the mixture "
+    f"example, joined into one wide stepped plate, have $\\Lambda$ = {Lam_bar:.3f} and $\\eta$ = "
+    f"{eta_correct:.3f} where the plate curve gives {eta_from_mean:.3f}. A layer exposed only on a "
+    f"concave side, such as a coating on the wall of a hole, lies above the plate curve.\n\n"
+    f"The *sphere* curve is not a floor either: a cube lies up to {below_rel:.1%} below it and a "
+    f"circular cylinder as long as it is wide up to {claims['cyl_LD1_below_sphere_max_pct']:.1f} %. "
+    f"For a round extrudate it is nearly one: at a length of two diameters $\\eta$ is at most "
+    f"{claims['cyl_LD2_below_sphere_max_pct']:.2f} % below the sphere curve, at three diameters at "
+    f"most {claims['cyl_LD3_below_sphere_max_pct']:.2f} %, and at four and six diameters it is "
+    f"above it at every swept $\\Lambda$."))
 
 # %% [markdown]
 # ## Reuse

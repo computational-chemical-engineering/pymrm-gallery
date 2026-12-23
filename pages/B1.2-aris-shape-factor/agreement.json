@@ -2,7 +2,7 @@
   "page": "B1.2",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -133,6 +133,11 @@
       "value": 0.10939188361518848,
       "rtol": 0.05
     },
+    "cube_graded_n20_vs_series_Lambda20_pct": {
+      "kind": "value",
+      "value": 3.350131303593129,
+      "rtol": 0.05
+    },
     "order_at_va_a3_Lambda1": {
       "kind": "exact",
       "value": "sphere > cylinder l=2a > cube",
@@ -213,6 +218,43 @@
       "value": 1.2066833771181158,
       "rtol": 0.05
     },
+    "equal_volume_points_sphere_lowest": {
+      "kind": "exact",
+      "value": 28,
+      "margin": 0.000208354188825699,
+      "min_margin": 1e-05
+    },
+    "cyl_LD1_below_sphere_max_pct": {
+      "kind": "value",
+      "value": 2.56934211095885,
+      "rtol": 0.05
+    },
+    "cyl_LD2_below_sphere_max_pct": {
+      "kind": "value",
+      "value": 0.9501298959442961,
+      "rtol": 0.05
+    },
+    "cyl_LD3_below_sphere_max_pct": {
+      "kind": "value",
+      "value": 0.05459173922831573,
+      "rtol": 0.05
+    },
+    "cyl_LD4_LD6_points_above_sphere": {
+      "kind": "exact",
+      "value": 56,
+      "margin": 7.786460376424387e-05,
+      "min_margin": 1e-06
+    },
+    "hole_wall_layer_above_plate_max": {
+      "kind": "value",
+      "value": 0.04580689278886063,
+      "rtol": 0.05
+    },
+    "hole_wall_layer_pymrm_vs_closed_form": {
+      "kind": "value",
+      "value": 6.855064476063433e-07,
+      "rtol": 0.05
+    },
     "eq18_cyl_reference_truncation_Lambda50": {
       "kind": "value",
       "value": 5.179646023201201e-08,
@@ -254,6 +296,16 @@
       "kind": "value",
       "value": 0.49356482019079617,
       "rtol": 0.05
+    },
+    "stepped_plate_below_plate_curve": {
+      "kind": "value",
+      "value": 0.16439226150463915,
+      "rtol": 0.05
+    },
+    "mixture_eta_eq19_without_Lambda2": {
+      "kind": "value",
+      "value": 0.3971620621832145,
+      "rtol": 0.001
     },
     "pymrm_1d_worst_rel": {
       "kind": "value",
@@ -342,6 +394,18 @@
   "quoted": {
     "shell_formula_p075": [
       "0.7227"
+    ],
+    "band_all_shapes": [
+      "0.1165"
+    ],
+    "cube_below_sphere_max_pct": [
+      "3.9"
+    ],
+    "cyl_LD2_below_sphere_max_pct": [
+      "0.95"
+    ],
+    "stepped_plate_below_plate_curve": [
+      "0.164"
     ]
   },
   "breaks": {
@@ -442,6 +506,9 @@
     "cube_n24_n32_gap_Lambda20": [
       "cube at Lambda = 20 with the modulus on the half-width (lambda a = 20, not 60)"
     ],
+    "cube_graded_n20_vs_series_Lambda20_pct": [
+      "cube grid at Lambda = 20 uniform (q = 1) instead of graded"
+    ],
     "order_at_va_a3_Lambda1": [
       "cube taken at v_p/s_x = a/2 instead of a/3"
     ],
@@ -499,6 +566,27 @@
     "sweep_series_truncation_Lambda20": [
       "series with half the terms"
     ],
+    "equal_volume_points_sphere_lowest": [
+      "shapes compared at equal Lambda instead of equal volume"
+    ],
+    "cyl_LD1_below_sphere_max_pct": [
+      "cylinder built with half its length/diameter"
+    ],
+    "cyl_LD2_below_sphere_max_pct": [
+      "cylinder built with half its length/diameter"
+    ],
+    "cyl_LD3_below_sphere_max_pct": [
+      "cylinder built with half its length/diameter"
+    ],
+    "cyl_LD4_LD6_points_above_sphere": [
+      "cylinder built with half its length/diameter"
+    ],
+    "hole_wall_layer_above_plate_max": [
+      "layer on the wall of a hole with outer/inner radius 1.1 instead of 1.5"
+    ],
+    "hole_wall_layer_pymrm_vs_closed_form": [
+      "layer on the wall of a hole assembled with nu = 0"
+    ],
     "eq18_cyl_reference_truncation_Lambda50": [
       "series with half the terms"
     ],
@@ -520,7 +608,13 @@
     "mixture_eta_at_mean_dev": [
       "mean modulus as the arithmetic mean of the sizes"
     ],
+    "stepped_plate_below_plate_curve": [
+      "mean modulus as the arithmetic mean of the sizes"
+    ],
     "mixture_eta_eq19": [
+      "eq. 19 averaged on the sphere curve"
+    ],
+    "mixture_eta_eq19_without_Lambda2": [
       "eq. 19 averaged on the sphere curve"
     ]
   }

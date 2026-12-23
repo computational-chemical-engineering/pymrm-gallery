@@ -2888,11 +2888,12 @@ models:
     slug: aris-shape-factor
     title: "Aris generalised shape modulus"
     description: >
-      One length scale, volume over external surface, collapses the
-      effectiveness factor of any pellet shape onto nearly one curve. Aris
-      quantified that on the three shapes with closed-form answers and called the
-      general case "an excessively difficult task"; this page does it over
-      fourteen, and finds the sphere is not the floor.
+      One length scale, volume over external surface, brings the effectiveness
+      factors of compact pellets of many shapes onto nearly one curve (first-order,
+      isothermal, no film resistance). Aris quantified that on the three shapes with
+      closed-form answers; this page computes fourteen. All lie on or below the
+      flat-plate curve, and the cube, not the sphere, is the lowest. It is not a
+      bound for every pellet: one with thick and thin parts can fall further.
     section: B
     status: published
     page: pages/B1.2-aris-shape-factor/

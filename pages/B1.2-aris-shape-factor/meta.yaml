@@ -35,13 +35,15 @@ also:
 validation:
   - eqs. 15-17 reproduce 19 of the 21 entries of Aris's Table 1 to 0.00078, within one unit of the printed third decimal (17 round to the printed digits); the two that do not are both in the cylinder column at Lambda = 5 and 10, printed high by 3.8% and 2.6%, while the plate and sphere columns are right at those moduli to 0.0003 and no single rescaling of Lambda fits both cells (0.961x and 0.974x, each the only root found), so the column is eq. 16 and the two cells are slips in it
   - the spherical-shell expression, transcribed from a mangled scan, reproduces all five printed values to 0.00041 and approaches eq. 17 as p^3 and eq. 15 linearly in 1 - p
-  - pymrm 1-D reproduces eqs. 15-17 and the shell expression to 2.4e-4 worst case at n = 400 (Lambda up to 20); the sphere ladder at Lambda = 1 is second order from successive differences (pymrm.checks.observed_orders)
+  - the 1-D pymrm solve reproduces eqs. 15-17 and the shell expression to 2.4e-4 worst case at n = 400 (Lambda up to 20); the sphere ladder at Lambda = 1 is second order from successive differences (pymrm.checks.observed_orders)
   - the 2-D axisymmetric solve reproduces Aris's unevaluated double series to 4.2e-4 when p is read as radius:length (his nomenclature), a gap that is grid error (over all 16 cases the Richardson limits on 80/160/320 radial cells lie below 1e-5 from the series), and the series is off by 47% of the solved value when p is read as in his running text
-  - the 2-D square rod and the 3-D cube reproduce independent eigenfunction expansions to 8.2e-6 and 7.5e-5; the cube's 8/16/32 ladder converges at an order between 2 and 3 (pre-asymptotic) to within 2e-5 of its series; the sweep's cube curve is that series at every Lambda
+  - the 2-D square rod and the 3-D cube reproduce independent eigenfunction expansions to 8.2e-6 and 7.5e-5; the cube's 8/16/32 ladder converges at an order between 2 and 3 (pre-asymptotic) to within 2e-5 of its series; at Lambda = 20 a 20^3 grid graded toward the exposed faces is 3.4% off that series; the sweep's cube curve is that series at every Lambda
   - every series is truncated far below the gaps it judges (measured by doubling the terms)
   - eq. 18, eta*Lambda -> 1, extrapolates to 1 within 1.2e-4 on the references (the line fit; the cylinder reference is a closed-form axial sum, truncated by 5e-8 at Lambda = 50) and within 0.0011 on pymrm solves for five shapes including two with edges
   - eqs. 19-20 reproduce his worked mixture example (mean modulus and eta at the mean)
   - eta from the surface flux (compute_boundary_values) equals the volume average to the solve residual; it is the same sum, not a second route
+  - circular cylinders with all faces exposed, on the closed-form axial sum of case (iv), lie at most 2.6% (length/diameter 1), 0.95% (2) and 0.055% (3) below the sphere curve at equal Lambda, and above it at 4 and 6
+  - two pellets outside the band, a stepped plate built from the mixture example (0.164 below the plate curve, eqs. 19-20) and a layer on the wall of a hole (0.046 above it, closed form, pymrm to 6.9e-7)
   - every claim is failed by at least one row of a break table that injects one defect
 
 adds: >
@@ -56,9 +58,14 @@ adds: >
   their curves and the closed forms over fourteen shapes, the band is 0.1165
   wide at its widest, 27% wider than his plate-to-sphere 0.0918; its edges are
   the plate (closed form) and the cube (eigenfunction series, checked by the 3-D
-  solve at Lambda = 1). The sphere, which Table 1 makes look like the extreme
+  solve at Lambda = 1 and 20). That band holds for these fourteen shapes and is no
+  bound for every pellet: a stepped plate of very uneven thickness falls 0.164
+  below the plate curve. The sphere, which Table 1 makes look like the extreme
   case, is not the floor: at the same v_p/s_x = a/3 the cube lies up to 0.026
-  below it, with the cylinder of length 2a between them. The 2-D solve also
+  below it, with the cylinder of length 2a between them. For round extrudates of
+  two to six diameters the sphere curve is a floor to within 0.95%. Rester and
+  Aris (1969, doi:10.1016/0009-2509(69)80070-9, not consulted) treat the same
+  question; no claim of novelty is made for the shapes computed here. The 2-D solve also
   settles the factor-of-two ambiguity in his case (iv) series, which the paper
   cannot settle because it never evaluates it.
 
@@ -80,12 +87,14 @@ caveats: >
   the paper's own algebra. The two cylinder-column entries at Lambda >= 5 are
   reported as a discrepancy rather than corrected; they cannot be a different
   definition of Lambda, since no single factor fits both rows. The third number
-  in the section 4 mixture example cannot be established: the two printings give
-  0.397 and 0.897 and eq. 19 gives 0.4936; it is left as printed. The cube's
+  in the section 4 mixture example is left as printed: the two printings give
+  0.397 and 0.897 and eq. 19 gives 0.4936. Leaving the Lambda = 2 term out of eq.
+  19 gives 0.3972, so 0.397 is probably the printed number and a slip; no single
+  omission gives 0.897. The cube's
   curve in the sweep is its eigenfunction series at every Lambda, not a pymrm
   solve; the O(1/lambda) reacting layer is not resolved by uniform 24^3 or 32^3
   grids (they differ by 11% at Lambda = 20), and the series is checked against
-  the 3-D solve at Lambda = 1 only. The widened band is a statement
+  the 3-D solve at Lambda = 1 and, to 3.4% on a graded grid, at Lambda = 20. The widened band is a statement
   about the idealised isothermal first-order problem with no film resistance.
 
 blocker:
@@ -97,7 +106,8 @@ blocker:
     the full PDF should confirm (a) Table 1's cylinder column at Lambda = 5 and
     10, printed 0.197 and 0.100 against 0.1897 and 0.0975 from eq. 16, and
     (b) the section 4 mixture example's third number, printed 0.397 in the 1995
-    reprint and 0.897 in the 1957 scan against 0.4936 recomputed.
+    reprint and 0.897 in the 1957 scan against 0.4936 recomputed (0.3972 with
+    the Lambda = 2 term left out, which points to 0.397 as the printed number).
   retried: >
     2026-08-02. The 1957 PDF at ~/papers/pymrm-gallery/Aris1957-shape-generalised-modulus-CES6-262-PREVIEW1P.pdf
     is the same one-page preview (page 262, 1 page, 91905 bytes, identical in
