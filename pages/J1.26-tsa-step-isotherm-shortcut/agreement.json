@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -537,6 +537,11 @@
       "value": 0.9566913171491012,
       "rtol": 0.0001
     },
+    "ads_short_e": {
+      "kind": "value",
+      "value": 5.31615802408154,
+      "rtol": 0.0001
+    },
     "f_iso_slow_Mn": {
       "kind": "value",
       "value": 0.9597180497162461,
@@ -837,6 +842,10 @@
       "label swap: adsorption step of 509 s reported for that of 300 s"
     ],
     "ads_short_Phi": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: adsorption step of 509 s reported for that of 300 s"
+    ],
+    "ads_short_e": [
       "changed step times on 10 cells instead of 30",
       "label swap: adsorption step of 509 s reported for that of 300 s"
     ],

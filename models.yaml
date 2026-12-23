@@ -8419,8 +8419,8 @@ models:
       non-isothermal pymrm column with the gas flow as an unknown and changes one assumption at a time. It separates the uptake
       lost to the heat of adsorption from that lost to mass transfer at the uptake rate the source assumes, finds how far the
       step must lie above the coolant temperature, and shows in the full cycle that the recovery of one material falls at the
-      shortcut's own step times and returns with a shorter adsorption step at a lower productivity, of which longer cooling
-      as well keeps more.
+      shortcut's own step times and returns with a shorter adsorption step, at about half the shortcut's productivity, or about
+      30 % below it when the heating and cooling times are changed as well.
     section: J
     status: published
     page: pages/J1.26-tsa-step-isotherm-shortcut/
