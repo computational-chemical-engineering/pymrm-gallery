@@ -48,8 +48,8 @@ acquisition:
     divided by five. The result 13.2 is the value used in every subsequent step
     of the appendix and is confirmed independently by u_b = 13.2 - 2.1 + 42.8 =
     53.9, so the value is not in doubt; a term was dropped in typesetting. The
-    figure 9 legend lists five velocities, and the missing term is consistent with
-    16.5, but that is inference and is not recorded in this file.
+    figure 9 legend lists five velocities, and with the fifth, 16.5, the mean is
+    13.24. That 16.5 is the missing term is an inference.
 
     (2) Appendix B prints (1 - eps_f)(u_0 + 5.8) = 8.70 where its own stated
     eps_mf = 0.50 and u_br = 15.7 cm/s give 7.87. The printed final answer

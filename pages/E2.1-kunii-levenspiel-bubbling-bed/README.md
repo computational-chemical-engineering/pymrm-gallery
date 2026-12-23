@@ -138,6 +138,8 @@ appendix C bed that is 99.13 % <!-- claim: ceiling_conversion_db37 --> conversio
 With `γ_b > 0` there is no limit, because `γ_b K_r` keeps growing: the same bed
 passes that value at `K_m` = 372 <!-- claim: limit_passed_Km_gb001 --> for
 `γ_b` = 0.001 and at 109 <!-- claim: limit_passed_Km_gb01 --> for `γ_b` = 0.01.
+The paper ignores `γ_b` only for reactions that are slow enough, and says of equation 55 that it
+"rarely applies" (p. 488).
 
 ## Corrections
 
@@ -166,8 +168,8 @@ passes that value at `K_m` = 372 <!-- claim: limit_passed_Km_gb001 --> for
   downflow, which the paper takes as comparatively small (equation 47c).
 - 2026-12-23: said every coefficient follows from `d_b` and that the same `d_b` has to
   explain mass transfer, heat transfer and conversion. `γ_b` is an experimental
-  estimate, `γ_c` and `γ_e` also need the wake ratio, and `d_b` was fitted to each
-  set of data.
+  estimate, `γ_c` and `γ_e` also need the wake ratio, and `d_b` was fitted to the
+  data, with the same sizes for heat and mass transfer only for Kettenring's bed.
 - 2026-12-23: said `u_br` is derived on `E1.2`. That page takes it as given.
 - 2026-11-03: said the global mass balance of the distributed model closes to
   "8e-6" and that this residual "is first-order upwind truncation (observed order

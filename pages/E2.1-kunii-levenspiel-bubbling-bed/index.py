@@ -439,9 +439,11 @@ fig.tight_layout(); plt.show()
 # The three blue curves are the ones printed on the paper's figure 9, at the
 # bubble sizes the authors fitted. Two features are worth naming.
 #
-# **The bed falls below backmix flow.** Not asymptotically: it crosses. Beyond a
-# finite $\mathcal{K}_m$ a bubbling bed converts less than a perfectly stirred
-# tank of the same catalyst, which no dispersion model can reproduce at all.
+# **The bed falls below backmix flow.** Not asymptotically: it crosses. With no
+# solids in the bubbles ($\gamma_b = 0$), beyond a finite $\mathcal{K}_m$ the bed
+# converts less than a perfectly stirred tank of the same catalyst, which no
+# dispersion model can reproduce at all. With solids in the bubbles it converts more
+# than the tank again once $\mathcal{K}_m$ is large enough.
 #
 # **And it flattens.** With no solids in the bubbles ($\gamma_b = 0$, the paper's
 # equation 56, used for all three curves) the bracket of equation 49 tends to
@@ -449,7 +451,9 @@ fig.tight_layout(); plt.show()
 # limit without the rate constant: bubble-to-cloud interchange controls. With
 # $\gamma_b > 0$ there is no limit, because $\gamma_b K_r$ keeps growing. For this bed
 # 99.13 % is passed at $\mathcal{K}_m$ = 372 for $\gamma_b$ = 0.001 and at 109 for
-# $\gamma_b$ = 0.01, the ends of the paper's range (equation 16).
+# $\gamma_b$ = 0.01, the ends of the paper's range (equation 16). The paper ignores
+# $\gamma_b$ only for reactions that are slow enough, and says of equation 55 that it
+# "rarely applies" (p. 488).
 #
 # With $\gamma_b = 0$ the limit is finite and $1/(1+\mathcal{K}_m)$ falls without
 # bound, so every bed crosses backmix flow somewhere, though for the smaller bubbles
@@ -1286,7 +1290,9 @@ print("rows that do not fail their claim: "
 # above $u_0 \approx$ 56 cm/s. Give it `gamma_b` when the reaction is fast. For mass
 # transfer use equation 26a: $B_d$ for $K_r$, and
 # $\gamma_b B_d (\mathrm{Sh}^*)_t/(\mathrm{Sh}^*)_{mf}$ for the bubble term. For heat
-# transfer $H_{bc}$ replaces $K_{bc}$, not $K_r$ (equation 38).
+# transfer $H_{bc}/(\rho_g C_{pg})$ takes the place of $K_{bc}$ (equations 11 and 37);
+# `hydrodynamics` returns it as `Kbc` when `D` is the thermal diffusivity
+# $k_g/(\rho_g C_{pg})$.
 # `BubblingBed` is the pattern for any set of streams that move in opposite
 # directions and are joined at the ends: one upwind operator per stream with its
 # own inlet and `{"outflow": True}` outlet, the end mixing as extra unknowns through
