@@ -30,7 +30,8 @@ acquisition:
     render of page 2738, not from the OCR. Single-valued rows are printed
     centred across the DEA/HDA columns and apply to both amines; K_p, K_c and
     k_2 carry separate values per amine. Cross-checks applied: K_w = 3.33e-7
-    mol2/m6 corresponds to pKw = 12.48 at 90 C (literature value); K_c2
+    mol2/m6 corresponds to pKw = 12.48, within about 0.1 of literature values
+    at 90 C; K_c2
     corresponds to pKa2 = 10.14; k_OH agrees with the 25 C literature value
     extrapolated to 363 K with a ~55 kJ/mol activation energy plus the ionic
     strength correction the paper cites from Savage et al. (1980); k_2(HDA)

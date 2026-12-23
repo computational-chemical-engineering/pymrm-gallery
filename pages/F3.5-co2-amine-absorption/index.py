@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "CO2 absorption into amine-promoted carbonate solutions"
-# description: "Seven species, two kinetic reactions and two acid-base equilibria decide how fast CO2 enters hot potash with an amine promoter. This page rebuilds the film model that settled the shuttle-versus-catalysis debate."
+# description: "Seven species, two kinetic reactions and two acid-base equilibria decide how fast CO2 enters hot potash with an amine promoter. This page rebuilds the film model with which Bosch, Versteeg and van Swaaij argued that the shuttle and homogeneous catalysis both oversimplify the promotion. With the paper's printed constants its enhancement factors come out up to 21.4% high; one fitted factor on K3 = Kw/Kc2 removes most of that difference."
 # categories: [sec:F, struct:S3, struct:S10, tier:T1, data:tier6, phase:gas-liquid]
 # date: 2026-08-02
 # ---
@@ -27,25 +27,26 @@
 # **Catalog ID:** `F3.5` · **Structures:** `S3` (1D steady BVP) + `S10`
 # (instantaneous-equilibrium constraints) · **Tier:** T1
 #
-# Add a few mol% of an amine to a hot potassium carbonate solution and CO2
-# absorbs several times faster. For twenty years the field argued about *why*:
-# a "shuttle" carrying CO2 into the bulk as carbamate, or homogeneous catalysis
-# of the hydration reaction, each argued with an approximate model that
-# captured one mechanism and excluded the other. Bosch, Versteeg and van Swaaij
-# ended the argument by refusing to approximate: solve the diffusion-reaction
-# film with **every** reaction in it, reversible, simultaneously, and ask the
-# solution what it is doing.
+# A little amine, 0.6 mol per litre, makes CO2 dissolve several times faster in
+# a hot potassium carbonate solution. Bosch, Versteeg and van Swaaij (1989)
+# computed this with a film model that keeps every reversible reaction, and
+# concluded that the two usual explanations, a carbamate shuttle and catalysis
+# of the hydration, both oversimplify. This page rebuilds that model. **With the
+# constants printed in the paper, all twelve enhancement factors of its Table 2
+# come out high, by up to 21.4%, and the fluxes by more; dividing one equilibrium constant,
+# K3 = Kw/Kc2, by 1.4585, a number fitted to the results without amine in that
+# table, brings the fluxes without amine within 3.8% and the enhancement factors
+# with amine within 7.6%.** Where the factor belongs stays open:
+# on Kc2 it fits the promotion factors for absorption better, on Kw the paper's
+# desorption case, which the constants as printed fit too.
 #
-# That model is a seven-species boundary-value problem with two kinetic
+# The model is a seven-species boundary-value problem with two kinetic
 # reactions and two acid-base equilibria, the shape of problem pymrm's
-# operators are built for. This page reproduces their Table 2 (twelve
-# enhancement factors, twelve fluxes, eight promotion factors), their desorption
-# promotion factor and their concentration profiles, and in doing so finds an
-# inconsistency between the printed equilibrium constants and the ones their
-# code must have used. One rescaled constant, fitted to the paper's own numbers,
-# accounts for it; the page states exactly what that fit consumes, where the
-# alternatives fail, and where the paper's own record argues *against* the
-# reconstruction.
+# operators are built for. The page reproduces the paper's Table 2 (twelve
+# enhancement factors, twelve fluxes, eight promotion factors), its desorption
+# promotion factor and its concentration profiles. It states what the fit of
+# the one constant consumes, where the alternatives fail, and which numbers of
+# the paper it does not reach.
 
 # %% [markdown]
 # ## Background
@@ -56,7 +57,7 @@
 # small amounts of amine are added as **rate promoters**. By 1984 the
 # experiments of Savage, Sartori and Astarita (Exxon) had shown that
 # diethanolamine (DEA) raises the absorption flux about four-fold and a
-# sterically hindered diamine ("HDA", structure never disclosed) about six-fold,
+# sterically hindered diamine ("HDA"; the structural formula is not given) about six-fold,
 # and two mechanistic pictures competed:
 #
 # - **Shuttle** (Danckwerts & McNeil 1967; Astarita et al. 1981): the amine
@@ -65,15 +66,21 @@
 # - **Homogeneous catalysis** (Savage et al. 1984): the amine merely catalyses
 #   CO2 hydration, spent and regenerated at the same place.
 #
-# Each camp had an analytical model built on its own limiting assumptions.
+# The two are limits of one general mechanism that Astarita et al. (1981)
+# proposed; Savage et al. (1984) derived an analytical maximum for each limit.
 # Bosch, Versteeg and van Swaaij applied the rigorous numerical method of
 # Versteeg, Kuipers, van Beckum and van Swaaij (1989) to the full reversible
-# network and found that **neither picture survives**: the computed profiles
-# show shuttle transport *and* an elevated free-CO2 level that accelerates
-# hydration, mechanisms that only coexist in a model that keeps all reactions.
-# Their simulations bracket the measured promotion factors using independently
-# determined parameters only, and explain why tertiary amines do not promote
-# (no carbamate, so neither mechanism is available to them).
+# network and found **both pictures too simple**. For HDA the computed profiles
+# show carbamate transport to the bulk *and* a raised free-CO2 level that speeds
+# up hydration. For DEA, whose carbamate is more stable, they found the shuttle
+# but no raised CO2 level at the condition of their Figure 3. They did not settle
+# the matter: with Astarita et al. (1981) they regard the two mechanisms as extremes
+# of the same process, and call a discussion about the extreme models "of little
+# value for the understanding of the real process".
+# Their simulations bracket the measured promotion factors using, in their
+# words, "independently determined and estimated parameters only", and support
+# the explanation of Mahajani and Danckwerts (1983) why tertiary amines do not
+# promote (no carbamate, so neither mechanism is available to them).
 #
 # **The reference.** The gallery catalogue cited this case as "Versteeg & van
 # Swaaij (1988)", which is the same group's *kinetics* paper, the source of the
@@ -128,12 +135,13 @@
 # \qquad
 # F = \frac{J_\text{promoted}}{J_\text{unpromoted}}.$$
 #
-# The paper argues (its section 5.3) that the approximate promotion-factor
-# expressions, the shuttle ceiling (their eq. 14) and the
-# instantaneous-equilibrium result of Bosch et al. 1989b (their eq. 15),
-# $F = \sqrt{1 + [\mathrm{Am}]^2 K_{eq}/[\mathrm{AmH^+}]}$, both fail against
-# the full solution; eq. (15) "gives much too high values". That claim is
-# checked below.
+# The paper's section 5.3 rejects one approximate expression for the promotion
+# factor, that of Bosch et al. (1989b), its eq. (15),
+# $F = \sqrt{1 + [\mathrm{Am}]^2 K_{eq}/[\mathrm{AmH^+}]}$. It takes reaction (1)
+# as fast pseudo-first-order and irreversible and reaction (2) as instantaneous
+# and reversible, and the paper finds its values much too high. This is checked
+# below. (The paper's eq. (14), the maximum promotion factor of a shuttle
+# derived by Savage et al. (1984), is not tested here.)
 #
 # **What is simplified here, and why it is safe.** H3O⁺ is eliminated
 # analytically: at the bulk pH of these solutions it is about ten orders below
@@ -149,7 +157,7 @@
 #
 # All parameters are Table 1 of the paper, read from a 600 dpi page render
 # because the scan's OCR text layer mangles exponents. The transcription is
-# cross-checked in the data sidecar: $K_w$, $K_{c2}$ and $k_{OH}$ agree with
+# cross-checked in the data sidecar: $K_w$, $K_{c2}$ and $k_{OH}$ are close to
 # independent literature values at the paper's temperature, and $k_2$(HDA) is
 # consistent with the paper's own correlation (11).
 #
@@ -180,8 +188,9 @@
 # under Validation at the largest $E$ of the reconstructed run
 # (`gas_side_fraction`); and H3O⁺ is eliminated as described above. The paper
 # itself flags its softest inputs: the concentrations $c_{Am}$ and $c_{carb}$
-# "had to be guessed", and everything about HDA's equilibrium behaviour is
-# uncertain because its structural formula was never published.
+# "had to be guessed" (section 5.3; section 4.1 adds that the authors of the
+# experiments confirmed them), and HDA's equilibrium behaviour is
+# uncertain because its structural formula is not given.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -258,10 +267,8 @@ print(f"\nderived: delta = {DELTA*1e6:.2f} um   K3 = {K3:.3f} mol/m3   "
 # almost certainly "≈4" and "≈6"; they are used only in that weak sense
 # throughout. The text adds two statements that are **not** in Table 2, the
 # desorption promotion factor at the conditions of its Figure 4 and that the
-# amine lowers the desorption driving force "by about one third", and those two
-# are the only out-of-sample tests available. They are run, both ways, in the
-# desorption section, where they turn out to argue *against* the
-# reconstruction. Reproducing Table 2 tests this implementation against their
+# amine lowers the desorption driving force "by about one third", and the fit
+# uses neither. They are run in the desorption section. Reproducing Table 2 tests this implementation against their
 # numerics; the comparison with experiment is inherited from the paper and is
 # only as sharp as "about 4" and "about 6".
 #
@@ -342,7 +349,7 @@ print(f"two-row consistency at alpha=0.4 (no definition of E used): c_b = {CB_TW
 # is the right Jacobian structure. The steady state is found with
 # `pymrm.newton(..., bounds=...)` (positivity), with `success` checked. The
 # instantaneous equilibria make the system stiff: from the flat bulk start
-# Newton does not reach the solution at the model's $k_{inst}$ directly, so the
+# Newton does not always reach the solution at the model's $k_{inst}$ directly, so the
 # solve is continued along a fixed ladder of $k_{inst}$ (`model.K_LADDER`),
 # each rung starting from the converged profile of the one below. The flux is
 # read from the face-flux operator on the interface face, boundary term
@@ -423,7 +430,7 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 # below prints both). The paper's own Figure 4 corroborates the higher value
 # independently (its dashed, unpromoted CO2 profile, read in the figure section).
 #
-# A single equilibrium constant can carry the whole discrepancy. The bulk CO2
+# A single equilibrium constant can carry most of the discrepancy. The bulk CO2
 # at fixed loading scales as $c_b \propto 1/(K_{c1} K_3) = K_{c2}/(K_{c1}
 # K_w)$; if the offending factor sits in $K_3 = K_w/K_{c2}$, the *same*
 # rescaling also lowers the bulk OH⁻ (through $[\mathrm{OH^-}] =
@@ -439,10 +446,14 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 # only through the amine equilibria, since $K_w$ also enters $K_B = K_w/K_p$
 # and $K_{eq} = K_c K_{c1} K_w/K_p$. **The code implements the $K_{c2}$
 # branch** ($K_B$ and $K_{eq}$ untouched); the $K_w$ branch is run below for
-# comparison, and the data barely separate them. So: the *magnitude* of the
+# comparison. So: the *magnitude* of the
 # correction is well determined; the *$K_3$-versus-$K_{c1}$* choice is decided
 # by the sign and size of the E offset; the *$K_{c2}$-versus-$K_w$* split
-# inside $K_3$ is essentially undetermined by these data.
+# inside $K_3$ is not settled: the promotion factors of Table 2 prefer $K_{c2}$,
+# the desorption case prefers $K_w$. This holds for a change of one constant.
+# Dividing $K_{c1}$ *and* $k_{OH}$ by the same scalar gives nearly the $K_w$
+# numbers, because only the trace OH⁻ then differs, so neither Table 2 nor the
+# desorption case singles out $K_3$ (printed with the branches below).
 #
 # **Why $K_3$ differs from its printed parts is not determined by anything on
 # this page.** An ionic-strength effect has the right sign (the ionic strength
@@ -450,9 +461,9 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 # such a correction to $k_{OH}$), but the magnitude is not derived: the scalar
 # is a small shift in $pK_{c2}$ for that ionic strength (the fit cell prints
 # it), and the paper itself says non-idealities "were not taken into account".
-# A competing clerical explanation fits at least as well: on the $K_w$ branch
-# the required $pK_w$ (also printed) corresponds to a reference temperature
-# some kelvin off on the standard $pK_w(T)$ curve. Both are candidate
+# A clerical explanation is possible too: on the $K_w$ branch the required
+# $pK_w$ (also printed) is higher than the printed one, and so belongs to water
+# at a lower temperature than the paper's 363 K. Both are candidate
 # explanations; neither is established here.
 #
 # ### What the scalar is fitted to, stated exactly
@@ -537,7 +548,8 @@ print(f"fitted scale s = {S_FIT:.4f} (root of the mean log residual, which is "
       f"{_res:.1e} there)\n  K3_eff = {K3/S_FIT:.3f} mol/m3, equivalently "
       f"K_c2_eff = {P['KC2']*S_FIT:.2e} mol/m3 at fixed K_w;"
       f"\n  a shift of {np.log10(S_FIT):.3f} in pK_c2, or pK_w "
-      f"{-np.log10(P['KW']):.2f} -> {-np.log10(P['KW']/S_FIT):.2f} on the K_w branch")
+      f"{6 - np.log10(P['KW']):.2f} -> {6 - np.log10(P['KW']/S_FIT):.2f} (molar units) on the "
+      "K_w branch")
 _per = FIT["_per"]
 print("\nper-condition scalars the c_b identity demands:", np.round(_per, 4))
 print(f"  span {_per.min():.3f}-{_per.max():.3f}, i.e. "
@@ -604,6 +616,9 @@ print("  The E_u figures are one offset repeated, because the fitted c_b sits in
 print("  E's denominator and cancels most of the residual.")
 print(f"\npromoted E: max |dev| = {RC['E_promoted_maxdev_reconstructed']:.1%}   "
       f"F: max |dev| = {RC['F_maxdev_reconstructed']:.1%}")
+print("  a pattern remains: " + "; ".join(
+    f"E_{am} is off by {dev_rec[f'E_{am}'].min():+.1%} to {dev_rec[f'E_{am}'].max():+.1%}"
+    for am in ("DEA", "HDA")))
 print(f"\nthe paper's own Table 2 gives F(DEA) down to {t2.F_DEA.min():.2f} and F(HDA) "
       f"to {t2.F_HDA.min():.2f}; its Table 3\nquotes the numerical ranges and the "
       "experimental '+-4' and '+-6' (read as ~4 and ~6).")
@@ -675,8 +690,15 @@ print("\nK_c1 fixes the bulk CO2 and nothing else: it leaves the bulk OH- at its
 print("printed value, so the hydration Hatta number, and E_u, stay high. It is")
 print("rejected. K_c2 and K_w are the same change on every unpromoted quantity and")
 print("nearly so on the promoted enhancement factors; only the promotion factors")
-print("prefer the K_c2 branch, at the level of the residual scatter. The page uses")
-print("K_c2 and does not claim the split is resolved.")
+print("prefer the K_c2 branch, at the level of the residual scatter. The desorption")
+print("case below prefers K_w, so the split stays open; the page uses K_c2.")
+# a second repair, of two constants: it differs from the K_w branch only in the trace OH-
+_, _dev2, _ = table2_comparison(
+    dict(P, KC1=P["KC1"] / S_FIT, KOH=P["KOH"] / S_FIT), 1.0)
+_two = summarise(_dev2)
+print(f"\nK_c1 and k_OH both divided by the scalar: J_u max {_two['Ju_max']:.1%}, E_u max "
+      f"{_two['Eu_max']:.1%}, E_p max {_two['Ep_max']:.1%},\nF max {_two['F_max']:.1%}. This is nearly the "
+      "K_w row: the two differ only in the trace OH-, so Table 2\ndoes not single out K_3.")
 # scaling c_carb instead is algebraically the same change as K_c1: OH- =
 # K_3 [CO3]/[HCO3] is invariant under a uniform scaling of the carbonate
 # concentrations, so it fails identically and is not run separately.
@@ -691,10 +713,11 @@ print("K_c2 and does not claim the split is resolved.")
 # constants give returns the scalar with no Table 2 in the calculation at all.
 #
 # **Review status: a reconstruction cross-check, pending maintainer visual
-# review.** These readings are not a dataset, no CSV is shipped, and nothing
-# on this page depends on them. The extraction script and its numbered
-# overlays are in `queue_cases/F3.5/review/`; the overlays are drawn on the
-# copyrighted page images and are git-ignored. The reading identifies two
+# review.** These readings are not a dataset and no CSV is shipped. The fit
+# does not use them; the scalar of this section, the statement on the loadings
+# of Figures 2 and 3 and the bulk CO2 of Figure 4 in the desorption section
+# rest on them. The extraction script and its overlays are not published. The
+# reading identifies two
 # curves that are easy to confuse: Figure 2's *promoted* CO3²⁻ is the solid
 # rule that leaves the plot box through the top at the right-hand edge, and
 # Figure 3's two carbonate curves converge to within one line width at the
@@ -714,7 +737,7 @@ print("K_c2 and does not claim the split is resolved.")
 # promoted carbonates do not enter it.
 
 # %%
-# ---- figure readings (see queue_cases/F3.5/review/extract_figs.py) --------
+# ---- figure readings -------------------------------------------------------
 # 600 dpi renders; axes calibrated on the printed ticks; curve centres tracked
 # through the dashes and extrapolated to x/delta = 1. Hand reads made by this
 # page, pending maintainer visual review: a cross-check, not data.
@@ -725,7 +748,7 @@ FIG_READ = {   # figure -> bulk (x/delta = 1) readings, mol/m3;
             Am_p_interface=369.0),
     3: dict(alpha=0.2, inset=0.4, CO2_u=0.1160, HCO3_u=803.8, CO3_u=1598.2,
             HCO3_p=579.8, CO3_p=1591.9, AmCOO_p=228.3, AmH_p=0.0, Am_p=375.9),
-    4: dict(alpha=0.6, inset=0.6, CO2_u=2.1810, HCO3_u=2390.9, CO3_u=802.3,
+    4: dict(alpha=0.6, inset=0.6, CO2_u=2.1810, CO2_p=1.40, HCO3_u=2390.9, CO3_u=802.3,
             HCO3_p=2086.5, CO3_p=966.3, AmCOO_p=133.7, AmH_p=145.0, Am_p=314.6),
 }
 
@@ -830,35 +853,46 @@ print("bulk, so carbamate carries CO2 into the bulk (the shuttle mechanism),")
 print(f"while free HDA is depleted at the interface by {AM_DEPLETION:.0%}. The promoted")
 print(f"CO2 flux at the interface is {GRAD_RATIO:.1f}x the unpromoted one, and HCO3-")
 print("production in the film is enhanced (solid vs dashed): the hydration route")
-print("is accelerated too. Both mechanisms operate at once, the paper's central")
-print("point against the either-or models.")
+print("is accelerated too. For HDA both mechanisms operate at once; for DEA the")
+print("paper (its Figure 3) finds only the shuttle.")
+
+
+def hydration(film):
+    """Reaction (1) integrated over the film, mol/(m2 s)."""
+    return float(film.rates(film.c)[:, M.R1] @ np.diff(film.x_f)) * film.L
+
+
+print("\nhydration integrated over the film, promoted over unpromoted (this page):")
+for (_a, _p), _f in RC["_films"].items():
+    print(f"  alpha = {_a}, p = {_p:>3.0f} kPa:  " + "   ".join(
+        f"{am} {hydration(_f[am]) / hydration(_f[None]):.2f}" for am in ("DEA", "HDA")))
+print("The first row is the state of the paper's Figures 2 and 3. At the higher")
+print("loadings DEA raises the hydration as well.")
 print(f"\nAgainst Figure 2 itself: free HDA runs {fh.c[0, fh.idx['Am']]:.0f} at the "
       f"interface to {fh.cb_dict['Am']:.0f} mol/m3 in the bulk;\nthe figure reads "
       f"{FIG_READ[2]['Am_p_interface']:.0f} -> {FIG_READ[2]['Am_p']:.0f} (same review "
       "caveat as above).")
 
 # %% [markdown]
-# ### The one out-of-sample test in the paper, and it prefers the printed constants
+# ### The desorption case, which Table 2 does not contain
 #
-# Everything compared so far is in Table 2, which the reconstruction was fitted
-# against. The paper states exactly two numbers that are **not** in Table 2,
-# both about the desorption case of its Figure 4: the promotion factor, and that
-# adding the amine "lowers the driving force for desorption by about one
-# third". A reconstruction fitted to Table 2 cannot have absorbed either.
+# The paper states two numbers for the desorption case of its Figure 4: a
+# promotion factor of 3.81, and that the amine "lowers the driving force for
+# desorption by about one third". The fit used neither.
 #
-# **Run both ways, the printed constants win on both counts.** The numbers are
-# in the cell below. This is evidence *against* the reconstruction, and it is
-# the only out-of-sample evidence the paper offers. The page does not explain
-# it away.
+# | constants | promotion factor, deviation | cut of the driving force |
+# |---|---|---|
+# | as printed | -2.3% | 34.7% |
+# | scalar on $K_{c2}$ | -12.0% | 39.1% |
+# | same scalar on $K_w$ | -4.8% | 34.6% |
 #
-# What can be said on the other side, and no more: the reconstruction is
-# supported at the *same* loading by Figure 4's own bulk CO2 (on the very state
-# this desorption case starts from; the cell below prints by how much each set
-# of constants misses it), and by the twelve Table 2 numbers, which the printed
-# constants miss systematically. So the paper's own record is internally
-# inconsistent here: its Figure 4 argues one way and its section 4.2 text the
-# other. A reader weighing this page should weigh that, rather than take either
-# half alone.
+# The paper's Figure 4 and its Table 2 give the same cut, a little over one
+# third (printed below). So this case argues against placing the scalar on
+# $K_{c2}$, not against the scalar on $K_w$. It does not call for the scalar
+# either: the printed constants meet both numbers. What they miss is the bulk
+# CO2 itself, with and without amine, which Figure 4 shows well above them. The
+# promotion factors of Table 2 prefer $K_{c2}$ (largest deviation 5.6% against
+# 8.6%), so the place of the scalar remains open.
 
 # %%
 # ---- desorption: the promotion factor stated in section 4.2 (Fig. 4) ------
@@ -867,32 +901,42 @@ DESORB_ALPHA, DESORB_P = 0.6, 0.030      # Fig. 4: alpha = 0.6, p = 30 Pa (kPa h
 
 
 def study_desorption(P=P, s=None):
-    """F and the driving-force cut, with the printed constants and with the scalar."""
+    """F and the driving-force cut: printed constants, scalar on K_c2, scalar on K_w."""
     s = S_FIT if s is None else s
     out = {}
     ci = c_interface(P, DESORB_P)
-    for suffix, sc in (("_printed_constants", 1.0), ("", s)):
-        fu_d = run_case(P, DESORB_ALPHA, DESORB_P, None, sc)
-        fh_d = run_case(P, DESORB_ALPHA, DESORB_P, "HDA", sc)
+    for suffix, Q, sc in (("_printed_constants", P, 1.0), ("", P, s),
+                          ("_Kw", dict(P, KW=P["KW"] / s), 1.0)):
+        fu_d = run_case(Q, DESORB_ALPHA, DESORB_P, None, sc)
+        fh_d = run_case(Q, DESORB_ALPHA, DESORB_P, "HDA", sc)
         F = fh_d.J_co2() / fu_d.J_co2()
         out[f"desorption_F_dev{suffix}"] = float(F / F_DESORB_PAPER - 1)
         out[f"desorption_drive_cut{suffix}"] = float(
             1 - (fh_d.cb_dict["CO2"] - ci) / (fu_d.cb_dict["CO2"] - ci))
         out[f"_F{suffix}"] = F
+        out[f"_cb{suffix}"] = (fu_d.cb_dict["CO2"], fh_d.cb_dict["CO2"])
     return out
 
 
 DS = study_desorption()
-for tag, suf in (("printed constants", "_printed_constants"), ("reconstructed", "")):
+for tag, suf in (("printed constants", "_printed_constants"),
+                 ("scalar on K_c2", ""), ("scalar on K_w", "_Kw")):
     print(f"{tag:18s}: F = {DS['_F' + suf]:5.2f} (paper {F_DESORB_PAPER}, dev "
           f"{DS['desorption_F_dev' + suf]:+5.1%});   driving force cut by "
           f"{DS['desorption_drive_cut' + suf]:4.1%} (paper: 'about one third')")
-print("\nBOTH out-of-sample numbers come out better with the constants exactly as")
-print("printed. This is reported as what it is: evidence against the reconstruction.")
-_cb_fig4 = FIG_READ[4]["CO2_u"]
-print(f"Its Figure 4, at this same alpha, shows a bulk CO2 of {_cb_fig4:.2f} mol/m3, "
-      f"which the printed\nconstants miss by {bulk(P, 0.6)['CO2']/_cb_fig4 - 1:+.0%} "
-      f"and the reconstruction by {bulk(P, 0.6, None, S_FIT)['CO2']/_cb_fig4 - 1:+.0%}.")
+print("The scalar on K_c2 misses both numbers; on K_w it meets the cut and comes "
+      "within 5 % of F.")
+
+# the bulk CO2 behind the cut: the model against Figure 4 and Table 2
+_i06 = [a for a, _ in CONDITIONS].index(DESORB_ALPHA)
+_ci_d = c_interface(P, DESORB_P)
+print("\nbulk CO2 at alpha = 0.6, mol/m3:   unpromoted      HDA   cut of the driving force")
+for tag, (_u, _h) in {
+        "Figure 4 (read)": (FIG_READ[4]["CO2_u"], FIG_READ[4]["CO2_p"]),
+        "Table 2 (implied)": (CB_IMPL["u"][_i06], CB_IMPL["HDA"][_i06]),
+        "printed constants": DS["_cb_printed_constants"],
+        "scalar on K_c2": DS["_cb"], "scalar on K_w": DS["_cb_Kw"]}.items():
+    print(f"  {tag:30s} {_u:12.3f} {_h:8.3f}   {1 - (_h - _ci_d) / (_u - _ci_d):8.1%}")
 
 # the approximate eq. (15) the paper rejects, F = sqrt(1 + Am^2 Keq / AmH):
 print("\ntheir eq. (15) vs the full model (absorption cases, reconstructed run):")
@@ -905,9 +949,9 @@ for (alpha, p) in CONDITIONS:
         eq15_ratio.append(f15 / fnum)
         print(f"  alpha={alpha} p={p:>5.0f} {am}: eq.(15) F = {f15:7.1f}   "
               f"full model F = {fnum:5.2f}   ratio {f15/fnum:5.1f}x")
-print(f"eq. (15) overshoots by {min(eq15_ratio):.1f}x to {max(eq15_ratio):.0f}x, as the "
-      "paper states ('much too\nhigh values'): the promoter is not at equilibrium near "
-      "the interface.")
+print(f"eq. (15) overshoots by {min(eq15_ratio):.1f}x to {max(eq15_ratio):.0f}x. The paper "
+      "finds the same and gives as the main\nreason that the promoter reaction is not at "
+      "equilibrium very close to the interface.")
 
 # %% [markdown]
 # ## Validation
@@ -967,7 +1011,8 @@ print(f"eq. (15) overshoots by {min(eq15_ratio):.1f}x to {max(eq15_ratio):.0f}x,
 # 7. **Physical bound and discretisation.** Every E below the
 #    instantaneous-reaction ceiling from the total transportable base capacity
 #    (a count with its margin); grid doubling and a further decade of $k_{inst}$
-#    must leave E unchanged well below the reproduction tolerance.
+#    must leave E unchanged well below the reproduction tolerance. The $k_{inst}$
+#    step is also measured over all eight cases with amine.
 # 8. **Transport-model sensitivity.** The same network solved as a Higbie
 #    *penetration* model (a transient problem with the same operators plus an
 #    accumulation term, `Penetration`) shows how much of the comparison depends
@@ -1063,6 +1108,19 @@ def study_film_checks(P=P, s=None, n_x=400, k_top=M.K_LADDER[-1], nu_set=None):
             "kinst_delta": abs(kup.enhancement() / e0 - 1), "_E": e0}
 
 
+def study_kinst(P=P, s=None, k_top=M.K_LADDER[-1]):
+    """Largest change of E over the eight promoted cases on one more decade of k_inst."""
+    s = S_FIT if s is None else s
+    ladder = tuple(k for k in M.K_LADDER if k <= k_top)
+    d = {}
+    for alpha, p in CONDITIONS:
+        for am in ("DEA", "HDA"):
+            e = [run_case(P, alpha, p, am, s, solve_kw=dict(k_ladder=lad)).enhancement()
+                 for lad in (ladder, ladder + (10 * ladder[-1],))]
+            d[(alpha, p, am)] = abs(e[1] / e[0] - 1)
+    return {"kinst_delta_promoted_max": max(d.values()), "_at": max(d, key=d.get)}
+
+
 def study_gas(P=P, films=None):
     """Gas-side share of the total resistance at the largest E of the run."""
     films = RC["_films"] if films is None else films
@@ -1079,7 +1137,7 @@ def study_ceiling(films=None, with_carbonate=True):
     return {"cases_below_ceiling": int(np.sum(r < 1.0)), "_ratio": r}
 
 
-FC, GS, CE = study_film_checks(), study_gas(), study_ceiling()
+FC, KI, GS, CE = study_film_checks(), study_kinst(), study_gas(), study_ceiling()
 print(f"(6) carbon-flux uniformity (here {FC['carbon_flux_closure']:.1e}), amine flux/J "
       f"(here {FC['amine_flux_closure']:.1e}): tests of the stoichiometry matrix")
 print(f"    charge flux/J (here {FC['charge_flux']:.1e}), stoichiometry again; "
@@ -1088,6 +1146,9 @@ print(f"(7) {CE['cases_below_ceiling']} of {CE['_ratio'].size} cases below their
       f"instantaneous ceiling (largest E/ceiling {CE['_ratio'].max():.3f})")
 print(f"    E change on grid doubling 400 -> 800: {FC['grid_delta']:.1e}; on k_inst "
       f"{M.K_LADDER[-1]:.0e} -> {10*M.K_LADDER[-1]:.0e}: {FC['kinst_delta']:.1e}")
+print(f"    the same k_inst step over the eight cases with amine: at most "
+      f"{KI['kinst_delta_promoted_max']:.1e}, at alpha = {KI['_at'][0]}, "
+      f"p = {KI['_at'][1]:.0f} kPa, {KI['_at'][2]}")
 print(f"    gas-side share of the total resistance at the largest E of the run "
       f"(E = {GS['_E_max']:.0f}):\n    m E k_L / k_g = {GS['gas_side_fraction']:.1e}, "
       "so the Dirichlet interface stands.")
@@ -1209,7 +1270,7 @@ print("     section 4.2 names, is the one that matches Table 2.")
 BASE = {study_transcription: TR, study_fit: FIT, study_printed: PR, study_recon: RC,
         study_branch_kw: BKW, study_branch_kc1: BKC1, study_figures: FG,
         study_desorption: DS, study_physical: PHY, study_pfo: PFO,
-        study_second_order: SO, study_film_checks: FC, study_gas: GS,
+        study_second_order: SO, study_film_checks: FC, study_kinst: KI, study_gas: GS,
         study_ceiling: CE, study_pen: PEN, study_pen_ladder: LAD}
 ALL = {k: v for s in BASE.values() for k, v in s.items() if not k.startswith("_")}
 BOUNDS = {
@@ -1233,6 +1294,9 @@ BOUNDS = {
     "kinst_delta": dict(max=1e-4, basis="chosen",
         note="E of HDA at alpha = 0.2 with one more decade of k_inst, held two "
              "decades below the reproduction deviations"),
+    "kinst_delta_promoted_max": dict(max=1e-3, basis="chosen",
+        note="the largest change of E over the eight promoted cases with one more decade "
+             "of k_inst; the smallest promoted deviation it supports is of order 1e-2"),
     "pen_time_order": dict(min=0.9, max=1.1, basis="theory",
         note="backward Euler; the order farthest from 1 over the two triples of the "
              "n_t ladder 160 to 1280"),
@@ -1326,7 +1390,8 @@ ROWS = [
     ("the K_eq scan stopped at 1e2 instead of 1e6",
      [(study_second_order, dict(keq_top=1e2))]),
     ("the film 10 % thicker than D_CO2/k_L", [(study_physical, dict(length_factor=1.1))]),
-    ("the k_inst ladder stopped at 1e4", [(study_film_checks, dict(k_top=1e4))]),
+    ("the k_inst ladder stopped at 1e4",
+     [(study_film_checks, dict(k_top=1e4)), (study_kinst, dict(k_top=1e4))]),
     ("k_g read as 1 m/s (Table 1)", [(study_gas, dict(P=P_KG))]),
     ("the instantaneous ceiling without the carbonate's capacity",
      [(study_ceiling, dict(with_carbonate=False))]),
@@ -1378,24 +1443,25 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # - **A forensic reading of the paper's parameter set.** The printed
 #   equilibrium constants are inconsistent with the paper's own Table 2 and its
-#   three concentration-profile figures, and the structure of the model
-#   localises the inconsistency to one constant, $K_3 = K_w/K_{c2}$. With a
+#   three concentration-profile figures. One rescaled constant suffices to
+#   remove most of the difference, $K_3 = K_w/K_{c2}$: with a
 #   single scalar on it, fitted to the paper's bulk-CO2 identity, the
 #   unpromoted fluxes and the full Table 2 land within the deviations printed
-#   above. It is a **reconstruction, not a closure**: the $K_{c2}$-versus-$K_w$
-#   split is undetermined by the data, *why* the constant differs is not
-#   established, and the paper's two out-of-sample numbers (the desorption
-#   promotion factor and its driving-force statement) come out better with the
-#   constants exactly as printed, reported above rather than set aside.
+#   above. It is a **reconstruction, not a closure**: *why* the constant differs
+#   is not established, and the promotion factors of Table 2 prefer $K_{c2}$
+#   while the desorption case prefers $K_w$, so its place stays
+#   open.
 # - **The machinery, reusable.** In 1989 this calculation was a dedicated
 #   research code. Here it is `model.py` on pymrm operators: `construct_grad`
 #   with per-species boundary conditions on a graded grid, `construct_div`,
 #   `NumJac` on the pointwise reaction network and `newton` with bounds,
 #   continued in $k_{inst}$. The same `Film` class runs absorption and
-#   desorption, any amine, any loading, reversible or not, and reduces to the
-#   classical limits (`F3.1`'s Hatta and Van Krevelen-Hoftijzer results) on
-#   demand; the flux is read from the face-flux operator.
-# - **Model-form sensitivity the paper could not cheaply report.** The same
+#   desorption, another amine, the loadings of Table 2 and beyond, reversible or
+#   not, and reduces to the classical limits (`F3.1`'s Hatta and Van
+#   Krevelen-Hoftijzer results) on demand. At very low loading and high pressure
+#   the $k_{inst}$ ladder can fail (HDA at a loading of 0.05 and 120 kPa), and
+#   `Film.solve` then raises; the flux is read from the face-flux operator.
+# - **Model-form sensitivity, which the paper does not report.** The same
 #   network solved as a Higbie penetration model, the same operators with an
 #   accumulation term and `newton` per backward-Euler step, gives enhancement
 #   factors larger than the film model's, by the extrapolated gap printed in
@@ -1409,14 +1475,20 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # %% [markdown]
 # ## Reuse
 #
-# - **Different amine:** add a row per constant to the Table 1 CSV ($K_p$,
-#   $K_c$, $k_2$); nothing else changes. Tertiary amines: set $K_c = 0$ and
-#   reaction (2) off; the model then predicts no promotion, the paper's
-#   explanation of the Laddha-Danckwerts observation.
-# - **Different solvent chemistry:** the `Film` class is generic in its
-#   stoichiometry matrix and rate function; swap the network, keep the
-#   operators, boundary conditions and the $k_{inst}$ continuation for any
-#   instantaneous acid-base equilibria.
+# - **Different amine:** add its three constants to the dictionary under a new
+#   name, `P['KP']['MEA']`, `P['KCC']['MEA']` and `P['K2']['MEA']` ($K_p$, $K_c$,
+#   $k_2$), and pass `'MEA'` to `run_case`. Without a fifth argument it
+#   uses the constants as printed; `S_FIT` as fifth argument puts the scalar on
+#   $K_{c2}$. The promotion factor depends on this choice, so run both. The diffusivity `P['D']['Am']` stays
+#   that of Table 1 unless you change it.
+# - **Tertiary amine:** `bulk` takes the logarithm of $K_c$, so it cannot be
+#   zero; use $K_c = 10^{-10}$ m³/mol and $k_2 = 0$. The amine then acts only as a
+#   base. The cell below does this: with the $K_p$ of DEA there is almost no
+#   promotion, but a base as strong as HDA still promotes in this model.
+# - **Different solvent chemistry:** the species list `SP`, the stoichiometry in
+#   `Film.__init__` and the rates in `Film.rates` hold this network, and `bulk`
+#   its equilibria; rewrite those four and keep the operators, the boundary
+#   conditions and the $k_{inst}$ continuation.
 # - **The transient variant:** `Penetration.solve_transient` is backward Euler
 #   on a geometric time grid, first order in `n_t`; refine `n_t` at the
 #   condition the result is reported at, as (8b) does.
@@ -1427,11 +1499,22 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # **Numerical points worth carrying away:** assemble the reaction source with
 # the sign matched to `div(-grad)` (a wrong sign makes the coupled system
-# anti-diffusive and Newton diverges); impose a numerically negligible
-# gas-side resistance as a Dirichlet condition rather than a stiff Robin row
-# (the ratio $k_g/(m\,k_L)$ is large and poisons the Jacobian conditioning);
+# anti-diffusive and Newton diverges); a gas-side resistance this small can be
+# imposed as a Dirichlet condition (the Robin condition with $k_g = 100$ m/s
+# converges as well, and changes the flux by about the gas-side share printed
+# under Validation), so use the Robin condition when the gas side matters;
 # and continue the instantaneous-equilibrium rate constant up from a modest
-# value rather than starting stiff.
+# value: a direct start at the final value often converges, but not always.
+
+# %%
+# Reuse: an amine that forms no carbamate, with the K_p of DEA and with that of HDA
+print("promotion factor F of an amine without carbamate (scalar on K_c2):")
+for _kp in ("DEA", "HDA"):
+    P_T = dict(P, KP=dict(P["KP"], tertiary=P["KP"][_kp]),
+               KCC=dict(P["KCC"], tertiary=1e-10), K2=dict(P["K2"], tertiary=0.0))
+    print(f"  K_p of {_kp}: " + ", ".join(
+        f"{run_case(P_T, a, p, 'tertiary', S_FIT).J_co2() / fs[None].J_co2():.2f} "
+        f"(alpha = {a}, {p:.0f} kPa)" for (a, p), fs in RC["_films"].items()))
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
@@ -1457,6 +1540,9 @@ SAYS = {
     'desorption_F_dev': ['-12.0%'],
     'desorption_drive_cut_printed_constants': ['34.7%'],
     'desorption_drive_cut': ['39.1%'],
+    'desorption_F_dev_Kw': ['-4.8%'],
+    'desorption_drive_cut_Kw': ['34.6%'],
+    'kinst_delta_promoted_max': ['at most 1e-3'],
     'pfo_max_rel_err': ['at most 1e-4'],
     'grid_delta': ['at most 1e-4'],
     'kinst_delta': ['at most 1e-4'],

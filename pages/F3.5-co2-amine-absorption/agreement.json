@@ -2,10 +2,10 @@
   "page": "F3.5",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -110,6 +110,16 @@
       "value": 0.39122745114773816,
       "rtol": 0.05
     },
+    "desorption_F_dev_Kw": {
+      "kind": "value",
+      "value": -0.047760051123017844,
+      "rtol": 0.05
+    },
+    "desorption_drive_cut_Kw": {
+      "kind": "value",
+      "value": 0.34619100444431494,
+      "rtol": 0.05
+    },
     "physical_E1": {
       "kind": "bound",
       "value": 5.366218580604709e-11,
@@ -186,6 +196,13 @@
       "max": 0.0001,
       "basis": "chosen",
       "note": "E of HDA at alpha = 0.2 with one more decade of k_inst, held two decades below the reproduction deviations"
+    },
+    "kinst_delta_promoted_max": {
+      "kind": "bound",
+      "value": 0.000861057641962093,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the largest change of E over the eight promoted cases with one more decade of k_inst; the smallest promoted deviation it supports is of order 1e-2"
     },
     "gas_side_fraction": {
       "kind": "bound",
@@ -287,6 +304,15 @@
     "desorption_drive_cut": [
       "39.1%"
     ],
+    "desorption_F_dev_Kw": [
+      "-4.8%"
+    ],
+    "desorption_drive_cut_Kw": [
+      "34.6%"
+    ],
+    "kinst_delta_promoted_max": [
+      "at most 1e-3"
+    ],
     "pfo_max_rel_err": [
       "at most 1e-4"
     ],
@@ -363,6 +389,14 @@
     ],
     "desorption_drive_cut": [
       "the reconstruction scalar left at s = 1",
+      "c_Am read 20 % high (Table 1)"
+    ],
+    "desorption_F_dev_Kw": [
+      "K_w transcribed 10 % low (Table 1)",
+      "the reconstruction scalar left at s = 1",
+      "c_Am read 20 % high (Table 1)"
+    ],
+    "desorption_drive_cut_Kw": [
       "c_Am read 20 % high (Table 1)"
     ],
     "k3_scale_fitted": [
@@ -447,6 +481,9 @@
     ],
     "physical_E1": [
       "the film 10 % thicker than D_CO2/k_L"
+    ],
+    "kinst_delta_promoted_max": [
+      "the k_inst ladder stopped at 1e4"
     ],
     "gas_side_fraction": [
       "k_g read as 1 m/s (Table 1)"

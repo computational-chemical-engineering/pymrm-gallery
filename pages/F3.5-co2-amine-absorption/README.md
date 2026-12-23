@@ -1,8 +1,17 @@
 # F3.5: CO2 absorption into amine-promoted carbonate solutions
 
-Why adding a little amine to hot potash multiplies the CO2 absorption flux,
-answered by solving the film with every reversible reaction in it: the model
-that ended the shuttle-versus-homogeneous-catalysis argument.
+A little amine, 0.6 mol per litre, makes CO2 dissolve several times faster in
+a hot potassium carbonate solution. Bosch, Versteeg and van Swaaij (1989)
+computed this with a film model that keeps every reversible reaction, and
+concluded that the two usual explanations, a carbamate shuttle and catalysis
+of the hydration, both oversimplify. This page rebuilds that model. **With the
+constants printed in the paper, all twelve enhancement factors of its Table 2
+come out high, by up to 21.4% <!-- claim: E_maxdev_printed -->, and the fluxes by more; dividing one equilibrium constant,
+K3 = Kw/Kc2, by 1.4585 <!-- claim: k3_scale_fitted -->, a number fitted to the results without amine in that
+table, brings the fluxes without amine within 3.8% <!-- claim: Ju_maxdev_reconstructed --> and the enhancement factors
+with amine within 7.6% <!-- claim: E_promoted_maxdev_reconstructed -->.** Where the factor belongs stays open:
+on Kc2 it fits the promotion factors for absorption better, on Kw the paper's
+desorption case, which the constants as printed fit too.
 
 - **Structure:** `S3` (1D steady BVP) + `S10` (instantaneous-equilibrium
   constraints)
@@ -16,8 +25,8 @@ that ended the shuttle-versus-homogeneous-catalysis argument.
 With Table 1 exactly as printed, every one of the twelve enhancement factors
 comes out high, by up to 21.4% <!-- claim: E_maxdev_printed -->, systematically.
 The paper's own identity J = E kL (ci − cb) implies a bulk dissolved CO2 above
-what the printed constants give, and the model's structure localises the
-discrepancy to the single constant K3 = Kw/Kc2 (whose rescaling fixes the bulk
+what the printed constants give, and one rescaled constant suffices to remove
+most of the difference: K3 = Kw/Kc2 (whose rescaling moves the bulk
 CO2 and, through the bulk OH−, the Hatta number at once). One scalar, the root
 of the mean log residual of that identity, s = 1.4585 <!-- claim: k3_scale_fitted -->,
 gives:
@@ -43,9 +52,12 @@ flux is the metric to read.
 OH−, and E_u stays 19.8% <!-- claim: Eu_max_branch_Kc1 --> high: rejected. On
 K_w instead of K_c2 every unpromoted quantity is identical, and the promotion
 factors miss by 8.6% <!-- claim: Fmax_branch_Kw --> against
-5.6% <!-- claim: Fmax_branch_Kc2 --> on K_c2: the split is not resolved.
+5.6% <!-- claim: Fmax_branch_Kc2 --> on K_c2, while the desorption case below prefers
+K_w: the split is not resolved. This is for a change of one constant; dividing
+K_c1 and k_OH both by the scalar gives nearly the same numbers as K_w, for Table 2
+and for the desorption case, so the paper does not single out K3.
 
-**Evidence for, using no enhancement factor at all:** the unpromoted bulk CO2
+**A route that uses no enhancement factor at all:** the unpromoted bulk CO2
 read off Figures 2, 3 and 4 implies a mean scalar of
 1.445 <!-- claim: s_from_figures_mean -->. The figure readings are a
 cross-check *pending maintainer visual review*; no dataset is shipped. They
@@ -53,15 +65,21 @@ pass two charge balances, each to at most 5e-3 <!-- claim: fig_charge_dev_unprom
 (unpromoted) and at most 5e-3 <!-- claim: fig_charge_dev_promoted_max -->
 (promoted).
 
-**Evidence against, stated plainly on the page:** the paper's only two
-out-of-sample numbers both prefer the constants exactly as printed. The
-desorption promotion factor misses by -2.3% <!-- claim: desorption_F_dev_printed_constants -->
-with the printed constants against -12.0% <!-- claim: desorption_F_dev -->
-reconstructed, and the amine cuts the driving force by
-34.7% <!-- claim: desorption_drive_cut_printed_constants --> against
-39.1% <!-- claim: desorption_drive_cut --> for the paper's "about one third".
-The paper's own record is internally inconsistent here, since its Figure 4
-supports the reconstruction at the same condition.
+**The desorption case.** The paper states two numbers for the desorption case
+of its Figure 4: a promotion factor of 3.81, and that the amine "lowers the
+driving force for desorption by about one third". The fit used neither.
+
+| constants | promotion factor, deviation | cut of the driving force |
+|---|---|---|
+| as printed | -2.3% <!-- claim: desorption_F_dev_printed_constants --> | 34.7% <!-- claim: desorption_drive_cut_printed_constants --> |
+| scalar on K_c2 | -12.0% <!-- claim: desorption_F_dev --> | 39.1% <!-- claim: desorption_drive_cut --> |
+| same scalar on K_w | -4.8% <!-- claim: desorption_F_dev_Kw --> | 34.6% <!-- claim: desorption_drive_cut_Kw --> |
+
+The paper's Figure 4 and its Table 2 give the same cut, a little over one
+third (printed on the page). So this case argues against placing the scalar on
+K_c2, not against the scalar on K_w. It does not call for the scalar either:
+the printed constants meet both numbers. What they miss is the bulk CO2 itself,
+with and without amine, which Figure 4 shows well above them.
 
 ## Validation
 
@@ -72,7 +90,8 @@ break table that fails it.
   from a reaction layer ten times the film to a small fraction of it, at most 1e-4 <!-- claim: pfo_max_rel_err --> relative; the check that
   resolves the reaction layer. Grid doubling moves E of the stiffest case by at
   most 1e-4 <!-- claim: grid_delta -->, a further decade of k_inst by at most
-  1e-4 <!-- claim: kinst_delta -->.
+  1e-4 <!-- claim: kinst_delta -->, and the E of all eight cases with amine by at most
+  1e-3 <!-- claim: kinst_delta_promoted_max -->.
 - **Van Krevelen-Hoftijzer**, an external approximation, within at most
   1e-3 <!-- claim: vkh_dev --> at the DEA Hatta number, nothing tuned to it.
 - **Penetration instead of film.** The same network as a Higbie penetration
@@ -111,7 +130,8 @@ penetration variant (`newton` per backward-Euler step), and reduce to the
 classical limits on demand; `pymrm.checks` supplies the roots of both fits and
 the time-refinement orders. The model itself is the paper's: no improvement
 is claimed. What the reimplementation adds is the forensic reading of the
-parameter set above, with the evidence against it reported alongside.
+parameter set above, with the numbers it does not reach, and the penetration
+variant.
 
 ## Data
 
@@ -127,6 +147,11 @@ exponents) with the transcription checks described in the sidecars.
 - 2026-08-05: the carbon- and amine-flux closures were described as "genuine" because "they mix the three different diffusivities". Every reaction conserves carbon and the amine count, so the closures hold for any set of diffusivities; they test the stoichiometry matrix.
 - 2026-11-17: stated that physical_E1, second_order_cross, collapse_residual, charge_flux and electroneutrality "have no break row and none is constructible". Each now has one: the film made thicker than D_CO2/k_L, one amine per CO2 in reaction (2), the K_eq scan stopped early, the stoichiometry rows and a halved D(HCO3−).
 - 2026-11-17: stated "Electroneutrality (2.8e-11) and charge flux (1.1e-9) are algebraically guaranteed by the equal ion diffusivities". The charge flux vanishes for any diffusivities, because every reaction conserves charge and only neutral CO2 crosses the interface; only electroneutrality needs the equal ion diffusivities.
+- 2026-12-23: stated that the paper "ended" or "settled" the argument between shuttle and homogeneous catalysis. The paper does not say so: it finds a discussion about the two extreme models of little use for understanding the real process, and concludes that both mechanisms oversimplify.
+- 2026-12-23: stated, without naming the amine, that both mechanisms operate at once. The paper finds this for HDA; for DEA, at the condition of its Figure 3, it finds the shuttle and no increase of the hydration.
+- 2026-12-23: stated that the desorption case is evidence against the reconstruction and that the paper contradicts itself there. It argues against the scalar on K_c2: on K_w the cut of the driving force is met and the promotion factor is off by -4.8% <!-- claim: desorption_F_dev_Kw -->, against -2.3% <!-- claim: desorption_F_dev_printed_constants --> with the constants as printed. The paper's text, Figure 4 and Table 2 agree on the cut.
+- 2026-12-23: stated that the paper rejects its eq. (14) as well as its eq. (15). Its section 5.3 rejects eq. (15) only; eq. (14) is the maximum shuttle factor of Savage et al. (1984).
+- 2026-12-23: the reuse advice was to add another amine as a row of the Table 1 CSV, and to set K_c = 0 for a tertiary amine, which would then not promote. Neither runs: the constants go into the parameter dictionary, and K_c must be small but not zero. A tertiary amine that is a strong base still promotes in the model.
 
 ## Files
 
