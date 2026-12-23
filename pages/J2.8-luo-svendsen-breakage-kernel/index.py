@@ -429,7 +429,7 @@ say("**The law of the deficit.** The rate removed by a limit $\\xi_{min}$ follow
     th=17 / 6, o1=B["c8_orders"][0], o2=B["c8_orders"][1], o3=B["c8_orders"][2], s1=B["c8_self_orders"][0], s2=B["c8_self_orders"][1])
 say("**A larger open choice.** The paper also prints a measured $\\tilde\\beta$ of 2.0 beside its 2.41. At 3 mm and "
     "0.5 m²/s³ it changes the rate by <<a:.1f>> % when $c_3$ keeps its value from the Gamma-function form of Eq. 16, and by <<b:.1f>> % when $c_3$ is "
-    "recomputed from $\\alpha = 1.5$. The smaller of the two is <<r:.1f>> times the largest effect of the eddy limit above.",
+    "recomputed from $\\alpha = 1.5$. The smaller of the two is <<r:.1f>> times the largest effect of the eddy limit at the six conditions.",
     a=100 * B["c10_change_c3_kept"], b=100 * B["c10_change_alpha"], r=B["c10_over_limit"])
 
 # %% [markdown]
@@ -872,7 +872,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # Little. The kernel, its gamma form, the quadratures and the fixed pivot are NumPy and SciPy; pymrm has no
 # breakage operator. It supplies `newton` for the steady balance, where one linear step with the exact
 # Jacobian is enough, and the checks: `check_jacobian`, `observed_orders` and `find_roots`. The paper solves
-# no population balance; that part, the limits and the scores of the readings are the page's own additions.
+# no population balance; that part, the limits and the scores of the readings are worked out on this page.
 
 # %% [markdown]
 # ## Reuse
