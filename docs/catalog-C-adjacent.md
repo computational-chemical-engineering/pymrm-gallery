@@ -131,7 +131,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.45 | CO2 GDE flow cell at high single-pass conversion | Kas et al., *ACS Sustainable Chemistry & Engineering* 9 (2021) | Local current and conversion along the channel | S2+S8+S10 | T3 | P2 |
 | J3.46 | Bipolar membrane water dissociation | Bui et al., *ACS Applied Materials & Interfaces* 12 (2020) | Current-voltage curve with field-enhanced dissociation | S3+S10 | T3 | P2 |
 | J3.47 | Pulsed CO2 electrolysis on copper | Bui et al., *ACS Energy Letters* 6 (2021) | Local pH and product currents under pulses | S4+S10 | T3 | P2 |
-| J3.48 | MSMR open-circuit potential model | Verbrugge et al., *Journal of The Electrochemical Society* 164 (2017) | Electrode OCV versus lithiation | S1+S10 | T3 | P2 |
+| J3.48 | MSMR open-circuit potential model | Verbrugge et al., *Journal of The Electrochemical Society* 164 (2017) | Fick diffusivity from the OCV curve, and what a potential step averages | S4 | T3 | P2 |
 | J3.49 | Silicon/graphite composite negative electrode DFN | Ai et al., *Journal of Power Sources* 527 (2022) | Voltage and per-material lithiation | S8+S10 | T3 | P2 |
 | J3.50 | Coupled degradation mechanisms in one cell model | O'Kane et al., *Physical Chemistry Chemical Physics* 24 (2022) | Capacity and resistance versus cycles | S8+S10+S1 | T2 | P3 |
 | J3.51 | 2-D flow-between capacitive deionization cell | Hemmatifar et al., *The Journal of Physical Chemistry C* 119 (2015) | Effluent concentration versus time | S6+S10+S4 | T2 | P3 |
