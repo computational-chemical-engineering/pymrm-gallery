@@ -67,7 +67,7 @@ agreement: >
   the [B] route to at most 1e-10 <!-- claim: ms_independent_equivalence --> over
   the transient. Against the cross-page A4.9 measurements:
   0.59 % <!-- claim: mean_abs_dev_ms --> mean absolute deviation (mole %,
-  Maxwell-Stefan) with nothing fitted; this is the same computation A4.9
+  Maxwell-Stefan) with nothing fitted to these runs; this is the same computation A4.9
   publishes, on the same data with the same solver, so it reproduces A4.9's
   figure and confirms the port rather than corroborating it independently.
 

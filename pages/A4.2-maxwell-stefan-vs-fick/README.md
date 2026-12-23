@@ -5,8 +5,8 @@ and 1 atm, the Maxwell–Stefan equations and Fick's law with a full matrix of
 diffusivities that follows the composition are the same model. One effective
 diffusivity per species, from Wilke's formula, is another model, and it is further from
 the measurements.** The mean error in the nitrogen difference between the two bulbs,
-over the five sampled times of Duncan and Toor's runs, is 1.4 % <!-- claim: n2_diff_err_ms --> (mole %) for
-Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted. With
+over the start and the four later sampling times of Duncan and Toor's runs, is 1.4 % <!-- claim: n2_diff_err_ms --> (mole %) for
+Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted to these runs. With
 Wilke's formula and the same pair diffusivities it is 9.1 % <!-- claim: n2_diff_err_wilke --> when nitrogen has its own
 Fick law and carbon dioxide is taken by difference, 3.4 % <!-- claim: n2_diff_err_wilke_elim_n2 --> with nitrogen by difference,
 and 2.7 % <!-- claim: n2_diff_err_wilke_correction --> when a correction flux makes the fluxes sum to zero. In the first of these
@@ -107,9 +107,10 @@ elimination test, three forms of the scalar law side by side, the B12 sign).
 Without a net flux, a scalar law with a positive diffusivity cannot move a species at
 zero gradient or against its own gradient. This holds for a species that carries the law
 itself. It does not hold for a species taken by difference, nor when a correction flux is
-added to all species. Duncan and Toor (1962, p. 38) make a similar distinction between
-two methods of Wilke, and state how the effective diffusivity of nitrogen behaves at the
-three phenomena.
+added to all species. Duncan and Toor (1962, p. 38) state that the effective diffusivity of a component is zero,
+singular or negative at the three phenomena, and note that Wilke's method 2, as modified
+by Toor, shows them and his method 1 does not. Method 2 puts the flux ratios into the
+diffusivity; it is neither of the two repairs run here.
 
 ## Files
 
@@ -144,8 +145,9 @@ three phenomena.
   Duncan and Toor (p. 38) state the behaviour, and the review's Fig. 18 plots the flux and
   the difference against time.
 - 2026-12-23: the digitisation error was given as the only yardstick for the deviations. Duncan
-  and Toor expect a larger experimental error, and the Wilke law with nitrogen by difference
-  lies inside it.
+  and Toor expect a larger experimental error, 2.6 mole % (p. 41). The mean deviation of the Wilke law
+  with nitrogen by difference, 1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->, lies inside it, but single
+  points do not.
 - 2026-12-23: reuse advice to judge a scalar diffusivity from the off-diagonal elements at the feed
   composition. These depend on the eliminated species: compare the fluxes.
 - 2026-12-23: the review was said to list three situations in which a scalar diffusivity is

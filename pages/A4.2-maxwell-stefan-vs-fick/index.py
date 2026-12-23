@@ -32,8 +32,8 @@
 # diffusivities that follows the composition are the same model. One effective
 # diffusivity per species, from Wilke's formula, is another model, and it is further from
 # the measurements.** The mean error in the nitrogen difference between the two bulbs,
-# over the five sampled times of Duncan and Toor's runs, is 1.4 % (mole %) for
-# Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted. With
+# over the start and the four later sampling times of Duncan and Toor's runs, is 1.4 % (mole %) for
+# Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted to these runs. With
 # Wilke's formula and the same pair diffusivities it is 9.1 % when nitrogen has its own
 # Fick law and carbon dioxide is taken by difference, 3.4 % with nitrogen by difference,
 # and 2.7 % when a correction flux makes the fluxes sum to zero. In the first of these
@@ -277,7 +277,7 @@ length = 85.9e-3       # m       capillary length, 8.59 cm
 # Toor (bulb 1 = the H2 + N2 charge), which is also the labelling of the A4.9
 # dataset plotted below. The review's eq. (3) numbers the bulbs the other way
 # round; the one cell that uses them names its variables by CHARGE
-# (x_h2n2 / x_n2co2) instead of by number, and no volume enters that cell.
+# (x_h2n2 / x_n2co2) instead of by number. `review_run_study` marches that run with the H2 + N2 charge in vol_1.
 vol_1  = 77.99e-6      # m3      bulb 1 = H2 + N2 charge  (Duncan & Toor)
 vol_2  = 78.63e-6      # m3      bulb 2 = N2 + CO2 charge (Duncan & Toor)
 LA_EFF = 258.1e2       # 1/m     effective L/A measured from seven binary runs
@@ -610,7 +610,7 @@ for label, dev in [(f"as printed, B12 = {b_liq_print[0,1]/1e9:+.3f}e9", EX2["ex2
 print(f"\nOnly the corrected sign closes the printed triple, to "
       f"{EX2['ex2_identity_maxdev']:.2%} per element, i.e. [D] = [B]^-1 [Gamma] holds")
 print("between the paper's own printed matrices. The residual is print rounding:")
-print("[Gamma] and some off-diagonal elements carry only one or two significant figures.\n"
+print("Three elements of [Gamma] and the elements B12, D12 and D21 carry only one or two significant figures.\n"
       "The back-solved D23 excludes the printed 1.7, so the authors used unrounded diffusivities.")
 
 # %% [markdown]
@@ -852,10 +852,10 @@ print(f"Wilke closure with the scalar law imposed on H2 and N2 (CO2 taking the "
       f"closure):\n   from {dx_wk[0]:+.4f} to {dx_wk[-1]:+.4f}, "
       f"{CL['wilke_n2_dx_above_zero']} of {len(dx_wk)} step values above zero "
       f"(closest approach to zero {CL['_wilke_n2_margin']:.4f}): no crossing, no barrier.")
-print("Structural reason: a positive scalar diffusivity moves species i strictly "
-      "down\nits OWN gradient, so the bulb difference of any species CARRYING the "
-      "scalar law can\nonly decay towards zero. Which species carry it is a "
-      "bookkeeping choice: next cell.")
+print("Structural reason: without a net or correction flux, a positive scalar "
+      "diffusivity moves species i strictly down\nits OWN gradient, so the bulb "
+      "difference of a species that carries the law here can\nonly decay towards "
+      "zero. Which species carry it is a choice: next cell.")
 
 # %% [markdown]
 # ### Which species carries the scalar law, and why it matters
@@ -1031,7 +1031,8 @@ print(f"D1_eff (H2) range: {d1_eff.min()*1e5:.2f}e-5 ... {d1_eff.max()*1e5:.2f}e
 # bookkeeping cancels) for the review's own eq. (3) run measures what the
 # frozen-matrix shortcut costs. The size of $J_2$ is printed beside the review's
 # estimate, and the same run is marched to its barrier, to compare with the review's
-# Fig. 18. The same steady capillary carries the
+# Fig. 18 (for the time of the barrier only: the flux axis of that figure starts at about
+# the review's estimate, so at about half the flux computed here). The same steady capillary carries the
 # flux-uniformity check, the Wilke closure test and the grid ladder of the
 # Validation section, so `steady_study` computes them together.
 
@@ -1474,9 +1475,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   and never forming $[B]$: it reproduces $[D](x)$ over the composition
 #   triangle and the entire two-bulb transient to round-off. What
 #   differs from Maxwell–Stefan is the *scalar* form of Fick's law, not the matrix form.
-# - **What the scalar law can and cannot do, form by form.** The comparison with this
-#   experiment is also on `A4.9`; here each form is run beside Maxwell–Stefan on one
-#   skeleton. (i) Without a net flux, a scalar law with a positive diffusivity cannot move
+# - **What the scalar law can and cannot do, form by form.** Taylor and Krishna (1993,
+#   Example 6.4.1) tested Wilke's diffusivities on this experiment, with a law for
+#   nitrogen itself; the comparison is also on `A4.9`. Here each form is run beside
+#   Maxwell–Stefan on one skeleton. (i) Without a net flux, a scalar law with a positive diffusivity cannot move
 #   a species at zero gradient or against its own gradient. This holds for a species that
 #   carries the law itself, so its bulb difference only decays. It does not hold for a
 #   species taken by difference, nor when a correction flux is added to all species: both
@@ -1484,9 +1486,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   once the scalar fluxes violate the closed-cell constraint $\sum_i J_i = 0$ by a large
 #   fraction of the largest flux, so one of these two repairs is needed. (iii) With a
 #   species by difference the answer *depends on which one*, while Maxwell–Stefan is
-#   invariant to round-off. Duncan and Toor (1962, p. 38) make a similar distinction:
-#   Wilke's method 2, as modified by Toor, shows the three phenomena, and his method 1
-#   does not.
+#   invariant to round-off. Duncan and Toor (1962, p. 38) note that Wilke's method 2, as
+#   modified by Toor, shows the three phenomena and that his method 1 does not. Method 1
+#   is the formula above at a mean composition; method 2 puts the flux ratios into the
+#   diffusivity (Wilke 1950, pp. 98 and 100), which is neither of the two repairs run here.
 # - **The effective-diffusivity trace.** Duncan and Toor (1962, p. 38) state that the
 #   effective coefficient is singular, negative and zero at the three phenomena, and the
 #   review plots $J_2$ and $\Delta x_2$ against time (its Fig. 18, for a run with
