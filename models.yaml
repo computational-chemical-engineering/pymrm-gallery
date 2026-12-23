@@ -8621,6 +8621,42 @@ models:
     data: {tier: 6, method: digitised, status: complete}
     related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
 
+  - id: J3.48
+    slug: msmr-open-circuit-potential
+    title: "MSMR open-circuit potential (Verbrugge et al. 2017): what one diffusion coefficient looks like in a potential-step experiment"
+    description: >
+      Verbrugge and co-workers write the open-circuit potential of an insertion electrode as a sum of galleries and
+      derive the chemical-potential gradient that a diffusion equation needs. This page rebuilds the model from its
+      parameter table, finds that one figure and the appendix use the reciprocal of the width parameter, and solves
+      potential steps on a sphere of Table I graphite with pymrm for one constant lithium-vacancy coefficient. Read
+      as Fick's law, 10 mV steps give a diffusivity that varies about fifty-fold with composition and depends on the
+      direction of the step; dividing a single step, read at half uptake with the surface at equilibrium, by a
+      weighted mean of the thermodynamic factor returns the constant within 5 %. A slow surface reaction without any
+      such factor gives the same spread and asymmetry. No measured diffusivity is compared.
+    section: J
+    status: planned
+    tier: T3
+    priority: P2
+    structures: [S4]
+    phases: [liquid-solid]
+    predicts:
+      - open-circuit potential and differential capacity of graphite, LiFePO4, LiMn2O4 and NMC622 from the printed galleries
+      - the thermodynamic factor between a constant lithium diffusion coefficient and the Fick diffusivity, against composition
+      - the apparent diffusivity of finite potential steps on a sphere, down and up, and its correction
+    pymrm_api: [construct_grad, construct_div, newton, checks.observed_orders]
+    reference:
+      authors: ["Verbrugge, M.", "Baker, D.", "Koch, B.", "Xiao, X.", "Gu, W."]
+      year: 2017
+      container: "Journal of The Electrochemical Society 164(11), E3243-E3253"
+      doi: 10.1149/2.0341708jes
+    data: {tier: 2, method: table}
+    origin_not_consulted: >
+      Baker and Verbrugge (2012, J. Electrochem. Soc. 159, A1341; ref. 7 of the paper), who described potential-step data
+      on graphite with a Darken factor and one diffusion constant, as the paper reports. Baker and Verbrugge
+      (2018, J. Electrochem. Soc. 165(16), doi 10.1149/2.0771816jes), who use the diffusion equation with the
+      potential as unknown. Neither is on disk and neither was consulted.
+    related: [J3.5, J3.17, J3.4, A4.7, J1.7, J1.1]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"
