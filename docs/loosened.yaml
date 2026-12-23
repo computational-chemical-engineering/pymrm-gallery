@@ -1439,3 +1439,19 @@
   metric: fig2_min_read
   date: 2026-12-23
   reason: "was an exact structural entry, the smallest f of the stored column (0.0557942, horizontal axis); the page now computes the read from the stored pixels and the four frame corners (0.054255), so it is a value with rtol 1e-6, moved by the break row 'Fig. 2 read with a horizontal axis'"
+- page: C2.8
+  metric: R1_n_two_point_pairs
+  date: 2026-12-23
+  reason: "6 -> 9: the iso-butane lines of k8, k12 and k15 also rest on two estimates only (part II p. 611), so three more pairs pass by construction; the check is unchanged"
+- page: C2.8
+  metric: R1_n_testable
+  date: 2026-12-23
+  reason: "16 -> 13: the iso-butane lines of k8, k12 and k15 also rest on two estimates only (part II p. 611), so three more pairs pass by construction; the check is unchanged"
+- page: C2.8
+  metric: R1_n_within_z95_testable_count
+  date: 2026-12-23
+  reason: "15 -> 12: the iso-butane lines of k8, k12 and k15 also rest on two estimates only (part II p. 611), so three more pairs pass by construction; the check is unchanged"
+- page: C2.8
+  metric: R1_expected_misses
+  date: 2026-12-23
+  reason: "0.80 -> 0.65: the iso-butane lines of k8, k12 and k15 also rest on two estimates only (part II p. 611), so three more pairs pass by construction; the check is unchanged"
