@@ -4312,7 +4312,7 @@ models:
       European thousands separators (G = "4.684", dH3 = "-1.090"), resolved from
       the paper's own numbers on the page.
     page: pages/C2.10-o-xylene-phthalic-anhydride/
-    related: [D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
+    related: [D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1, C2.19]
 
   - id: C1.5
     slug: power-law-arrhenius
@@ -4387,7 +4387,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4]
+    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -4640,7 +4640,7 @@ models:
       ratios are scipy; pymrm marches the plug-flow check of the differential
       method. No reactor design (see D3.9).
     page: pages/C2.9-broderick-gates-dbt-hds/
-    related: [C2.1, C2.11, C2.7, C2.10, D3.9]
+    related: [C2.1, C2.11, C2.7, C2.10, D3.9, C2.19]
   - id: C2.4
     slug: graaf-methanol-synthesis
     title: "Methanol synthesis"
@@ -4706,7 +4706,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1]
+    related: [C2.1, C2.10, C1.1, C2.19]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
