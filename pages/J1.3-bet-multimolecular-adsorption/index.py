@@ -145,7 +145,7 @@
 #
 # ### What is on this page and what is not
 #
-# `J1.5` owns adsorption *breakthrough*; this page owns the *equilibrium relation*
+# Adsorption *breakthrough* is `J1.7`; this page owns the *equilibrium relation*
 # and, above all, the discrimination between it and the theory it displaced.
 # **No curve is digitised anywhere and no figure is reproduced.** The paper's
 # isotherms exist in it only as drawn curves, and everything used here is either a
@@ -2317,9 +2317,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #    the four figures a printed $c$ suggests, as the size of the doubt.
 #
 # **Do not use this page for** anything dynamic. Adsorption *breakthrough* is
-# `J1.5`; the linear-driving-force rate law and the column mass balance live there,
-# and a BET equilibrium can be dropped into that page's isotherm slot. Nothing here
-# is a rate.
+# `J1.7`, for a linear isotherm, and the linear-driving-force constant is `J1.5`.
+# Neither contains a BET isotherm. Nothing here is a rate.
 #
 # **Do not use this page as a source on the polarization theory.** De Boer and
 # Zwicker (1929), de Boer (1931, 1932), and Bradley (1936) are all read *through*

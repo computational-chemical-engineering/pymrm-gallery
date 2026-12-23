@@ -1,0 +1,33 @@
+dataset_id: bunimovich-1995-cyclic-readings
+title: "Coverages in the middle of the bed and outlet SO3 in the cyclic state, Bunimovich et al. (1995), Figs. 3(a), 5(e) to (h) and 6(f), digitised"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Figs. 3(a), 5(e) to (h) and 6(f), pp. 569-572"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figures not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "page renders at 600 dpi (Fig. 5) and 150 to 300 dpi (Figs. 3 and 6), read against the axis ticks by hand"
+  figure: "Fig. 5(e) to (h), flat part of the lines at position 0.45 to 0.60; Fig. 3(a), maximum of line 3; Fig. 6(f), line 4 at the outlet"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "column reading_error; two readings of Fig. 5(e) to (h) at different resolution differ by up to 0.003, and the four coverages add up to 1.001"
+
+columns:
+  - {name: quantity, unit: "-", description: "coverage in the middle of the bed, or SO3 mole fraction at the outlet"}
+  - {name: value, unit: "-", description: "digitised value"}
+  - {name: reading_error, unit: "-", description: "estimated reading error"}
+  - {name: figure, unit: "-", description: "panel"}
+
+notes: >
+  Comparison only; no result uses these points as input. Base case, 6 % SO2 and a 40 min cycle, cyclic state.
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). The original figure images are NOT reproduced.

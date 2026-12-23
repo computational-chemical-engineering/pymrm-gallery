@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J1.5
 slug: ldf-breakthrough
-title: "Linear driving force and adsorption breakthrough"
+title: "The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step"
 section: J
 status: published
 tier: T0
@@ -43,15 +43,23 @@ validation:
   - >-
     the LDF error is located by root-finding: its two extrema and its one crossing,
     tau = 0.094 <!-- claim: ldf_crossing_tau -->
+  - >-
+    for a linearly rising surface the pymrm sphere gives the coefficient of the series to
+    below 1e-3 <!-- claim: k_eff_ramp_pymrm_gap --> relative, and the parabolic profile to
+    below 1e-3 <!-- claim: ramp_parabola_gap --> of the difference between surface and mean
 
 adds: >
   Nothing to the answer: the coefficient the LDF would need at each instant,
-  k_eff(tau), is computed from the closed-form series (no pymrm). It diverges as
-  3/sqrt(pi tau) at short time, passes through Glueckauf's 15 at tau = 0.0217
+  k_eff(tau), is computed from the closed-form series (no pymrm). For a surface loading
+  that rises linearly it settles at Glueckauf's 15 (15.00 <!-- claim: k_eff_ramp -->) and
+  the profile becomes a parabola; a rise that takes r^2/D leaves the LDF wrong by at most
+  0.0082 <!-- claim: ramp_worst_err_T1 --> of the rise. After a step, where the LDF is wrong by up to
+  0.170 <!-- claim: ldf_worst_abs_err -->, it diverges as
+  3/sqrt(pi tau) at short time, passes through 15 at tau = 0.0217
   <!-- claim: k_eff_equals_15_tau --> with the particle 43 %
   <!-- claim: uptake_at_k_eff_15 --> loaded, and settles onto pi^2 = 9.87
-  <!-- claim: long_time_decay_constant -->. 15 is the coefficient the particle needs at one
-  instant because the surface gradient equals that of the same-mean parabola there; the
+  <!-- claim: long_time_decay_constant -->. After a step, 15 is the coefficient the particle needs at one
+  instant only, because the surface gradient equals that of the same-mean parabola there; the
   profile itself is not parabolic at that instant (the largest gap to the parabola, at the centre, is 0.42
   <!-- claim: profile_gap_at_k_eff_15 -->). What the pymrm solve is for is the inner
   problem of a coupled column, which has no closed form once the isotherm is nonlinear or the diffusivity
@@ -71,9 +79,8 @@ agreement: >
 
 caveats: >
   Provenance tier 6: the reference is the analytic series, not measurement.
-  Glueckauf's Tables 3-5 are not transcribed - this 1955 scan drops decimal
-  points wholesale, rendering 0.8647 as "8647" - and nothing is lost by that,
-  since the exact series is a stronger reference than his tabulated
-  approximation to it. The page treats a step in surface concentration with a
-  linear isotherm; the coupled case, where the surface value tracks a bulk the
+  Glueckauf's Tables 3 to 5 give the exact rate and four approximations for a surface
+  concentration that approaches its final value as 1 - exp(-kt), not for the step solved here, so they are not
+  used. The page treats a prescribed surface concentration, a step or a linear rise; it
+  solves no column and gives no break-through curve. The coupled case, where the surface value tracks a bulk the
   particle is itself depleting, is the S8 problem of D1.4 and is not solved here.

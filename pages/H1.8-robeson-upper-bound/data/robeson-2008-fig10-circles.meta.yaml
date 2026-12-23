@@ -1,0 +1,28 @@
+dataset_id: robeson-2008-fig10-circles
+title: "Five films at low H2 permeability in Fig. 10 (H2/CO2), read by eye"
+source:
+  authors: ["Robeson, L. M."]
+  year: 2008
+  container: "Journal of Membrane Science 320(1-2) 390-400"
+  doi: "10.1016/j.memsci.2008.04.030"
+  location: "Fig. 10, p. 396"
+  caption_as_printed: "Upper bound correlation for H2/CO2 separation."
+acquisition:
+  method: >
+    circle centres read by eye on a 600 dpi render of the figure (embedded raster 200 ppi) against
+    the axis ticks at 0.01, 0.1 and 1 barrer and at alpha 10, 100 and 1000. Check on the reading:
+    the topmost circle is the first row of Table 10 (0.0545 barrer, alpha 100.9) and was read as
+    0.056 and 100. The two circles near alpha 50 overlap; each edge was read separately.
+  date: "2026-12-22"
+  digitised: true
+columns:
+  P_H2_barrer: "H2 permeability, barrer, eye reading, about 5 %."
+  alpha: "H2/CO2 separation factor, eye reading, about 5 %."
+notes: >
+  Used only to count how many plotted films lie above the selectivity at which the two H2/CO2 bounds
+  cross. The nearest circles to that selectivity are 27 and 47, far outside the reading error. A
+  circle hidden under another cannot be seen, so the count is a lower limit. Only the first circle is
+  also in Table 10. The figure draws both bounds, labelled "Prior Upper Bound" and "Present Upper
+  Bound", and they cross. Fig. 3 (H2/N2) shows three circles at P(H2) near 0.065, so the
+  overlapping pair may be three.
+status: complete

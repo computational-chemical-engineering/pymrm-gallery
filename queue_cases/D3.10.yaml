@@ -1,24 +1,28 @@
 id: D3.10
 section: D
-title: Reverse-flow SO2/VOC oxidation reactor
 catalog_reference: Matros & Bunimovich, Catal. Rev. 38 (1996)
 priority: P2
 tier: T1
-structures: ''
 status: unclaimed
-reference:
-  doi: 10.1080/01614949608006453
-paper:
-  on_disk: [/home/eajfpeters/papers/pymrm-gallery/Bunimovich1995-SO2-oxidation-reverse-flow-reactor-CES50-565.pdf, Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1.pdf]
-  open_access: null
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
 blocker: null
-notes: '2026-11-19: arrived and on disk: bunimovich1995so2. Still needed (Zotero "Needed
-  for planned pages", see needed-remaining.bib): matros1996reverse. DOI corrected
-  2026-11-19: Matros & Bunimovich, Catal. Rev. 38 (1996), the review the catalogue
-  names. The previous DOI was Bunimovich et al. 1995 (Chem. Eng. Sci. 50, 565), a
-  related paper that is now on disk.'
-updated: '2026-12-13'
-doi_source: crossref-auto
+title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). BUILD FROM BUNIMOVICH ET AL. 1995 (CES 50, 565-580, ON
+  DISK, PAGE = PDF + 564): COMPLETE MODEL, TABLES 1 AND 2. THE 1996 REVIEW PRINTS NO SO2 MODEL WITH PARAMETERS. TABLE 1 REVERSE RATE
+  CONSTANTS GIVE KP 4.9 TIMES THERMODYNAMICS; REPAIRED FROM THE PAPER''S OWN FIGS 5 AND 6 (FOUR DIGITISED READINGS, LABELLED).'
+structures: [S4, S10, S5]
+reference:
+  authors:
+  - Bunimovich, G. A.
+  - Vernikovskaya, N. V.
+  - Strots, V. O.
+  - Balzhinimaev, B. S.
+  - Matros, Yu. Sh.
+  year: 1995
+  container: "Chemical Engineering Science 50(4), 565-580"
+  doi: 10.1016/0009-2509(94)00443-U
+paper:
+  on_disk: [Bunimovich1995-SO2-oxidation-reverse-flow-reactor-CES50-565.pdf, Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1.pdf,
+    BOOK-FromentDeWildeBischoff-2011-chemical-reactor-analysis-and-design-3ed.pdf]
+notes: 'The title page prints item number 0009-2509(94)00443-9; the registered DOI ends in -U (Crossref record: same title, authors, pages).
+  docs/papers-inventory.yaml lists an author Kuzmin who is not on the title page. The review is on disk, no longer needed from Zotero.'
+updated: '2026-12-22'

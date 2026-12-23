@@ -2,11 +2,11 @@
   "page": "A3.5",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
-    "threads": "default"
+    "openblas_coretype": "Haswell",
+    "threads": "1"
   },
   "metrics": {
     "pr_air_implied_by_eq24": {
@@ -117,6 +117,91 @@
     "t1_heat_null_best_rms_pct": {
       "kind": "value",
       "value": 39.80614413088246,
+      "rtol": 1e-06
+    },
+    "t1_heat_intercept_ci95": {
+      "kind": "value",
+      "value": 0.1140260332113987,
+      "rtol": 1e-06
+    },
+    "t1_mass_intercept_ci95": {
+      "kind": "value",
+      "value": 0.1879766603931394,
+      "rtol": 1e-06
+    },
+    "t4_benzene_intercept_ci95": {
+      "kind": "value",
+      "value": 0.27401698682492637,
+      "rtol": 1e-06
+    },
+    "t2_heat_eq24_rms_pct": {
+      "kind": "value",
+      "value": 7.800055555178631,
+      "rtol": 1e-06
+    },
+    "t2_heat_eq24_bias_pct": {
+      "kind": "value",
+      "value": 6.846995985512688,
+      "rtol": 1e-06
+    },
+    "t2_heat_eq24_bias_se_pct": {
+      "kind": "value",
+      "value": 1.320961422517996,
+      "rtol": 1e-06
+    },
+    "t2_heat_intercept_free": {
+      "kind": "value",
+      "value": 1.4092186281697003,
+      "rtol": 1e-06
+    },
+    "t2_heat_intercept_se": {
+      "kind": "value",
+      "value": 0.2753798309651827,
+      "rtol": 1e-06
+    },
+    "t2_mass_intercept_free": {
+      "kind": "value",
+      "value": 1.5694821252971567,
+      "rtol": 1e-06
+    },
+    "t2_mass_intercept_se": {
+      "kind": "value",
+      "value": 0.32746977370678143,
+      "rtol": 1e-06
+    },
+    "sc_water_from_tables": {
+      "kind": "value",
+      "value": 0.6659296076793595,
+      "rtol": 1e-06
+    },
+    "mass_eq22_rms_pct": {
+      "kind": "value",
+      "value": 2.39298354217882,
+      "rtol": 1e-06
+    },
+    "mass_eq22_rms_scaled_dv_pct": {
+      "kind": "value",
+      "value": 11.584803640808795,
+      "rtol": 1e-06
+    },
+    "mass_eq22_fast_bias_scaled_dv_pct": {
+      "kind": "value",
+      "value": 13.186650402434555,
+      "rtol": 1e-06
+    },
+    "heat_mass_ratio_fast": {
+      "kind": "value",
+      "value": 1.0418929199491935,
+      "rtol": 1e-06
+    },
+    "heat_mass_ratio_slow": {
+      "kind": "value",
+      "value": 1.1020190378622956,
+      "rtol": 1e-06
+    },
+    "stefan_excess_at_y001_pct": {
+      "kind": "value",
+      "value": 0.5033585350144199,
       "rtol": 1e-06
     },
     "t1_mass_intercept_free": {
@@ -314,6 +399,121 @@
       "value": 0.0004219030520647649,
       "rtol": 1e-06
     },
+    "t1_mass_intercept_fast": {
+      "kind": "value",
+      "value": 1.7243616637663217,
+      "rtol": 1e-06
+    },
+    "t1_mass_intercept_fast_ci95": {
+      "kind": "value",
+      "value": 0.29172602876160986,
+      "rtol": 1e-06
+    },
+    "t2_bias_half_corr_pct": {
+      "kind": "value",
+      "value": 1.8493388209941637,
+      "rtol": 1e-06
+    },
+    "t2_bias_half_corr_se_pct": {
+      "kind": "value",
+      "value": 1.2483016412454522,
+      "rtol": 1e-06
+    },
+    "t2_mass_eq22_bias_pct": {
+      "kind": "value",
+      "value": 6.746514330753959,
+      "rtol": 1e-06
+    },
+    "t2_mass_eq22_bias_se_pct": {
+      "kind": "value",
+      "value": 1.5564243120159977,
+      "rtol": 1e-06
+    },
+    "t1_surface_vapour_max_pct": {
+      "kind": "value",
+      "value": 1.163156940696557,
+      "rtol": 1e-06
+    },
+    "t3_surface_vapour_min_pct": {
+      "kind": "value",
+      "value": 4.126886875461223,
+      "rtol": 1e-06
+    },
+    "t3_surface_vapour_max_pct": {
+      "kind": "value",
+      "value": 13.708763792979283,
+      "rtol": 1e-06
+    },
+    "t3_drop_temp_min_C": {
+      "kind": "value",
+      "value": 29.4,
+      "rtol": 1e-06
+    },
+    "t3_drop_temp_max_C": {
+      "kind": "value",
+      "value": 52.0,
+      "rtol": 1e-06
+    },
+    "t1_heat_intercept_freeexp": {
+      "kind": "value",
+      "value": 2.1279060868457043,
+      "rtol": 0.0001
+    },
+    "t1_heat_intercept_freeexp_ci95": {
+      "kind": "value",
+      "value": 0.32787840228763815,
+      "rtol": 0.0001
+    },
+    "t1_mass_intercept_freeexp": {
+      "kind": "value",
+      "value": 1.6808368905076851,
+      "rtol": 0.0001
+    },
+    "t1_mass_intercept_freeexp_ci95": {
+      "kind": "value",
+      "value": 0.8628853942114745,
+      "rtol": 0.0001
+    },
+    "t4_benzene_intercept_freeexp": {
+      "kind": "value",
+      "value": 0.7271254903056178,
+      "rtol": 0.0001
+    },
+    "t4_benzene_intercept_freeexp_ci95": {
+      "kind": "value",
+      "value": 0.747487827865696,
+      "rtol": 0.0001
+    },
+    "t4_benzene_Re_exponent_free": {
+      "kind": "value",
+      "value": 0.39163592471825726,
+      "rtol": 0.0001
+    },
+    "t4_benzene_Re_exponent_free_se": {
+      "kind": "value",
+      "value": 0.020986071495721043,
+      "rtol": 0.0001
+    },
+    "t1_mass_Re_exponent_at_A2": {
+      "kind": "value",
+      "value": 0.5310686210817328,
+      "rtol": 0.0001
+    },
+    "t1_mass_Re_exponent_at_A2_se": {
+      "kind": "value",
+      "value": 0.011070958442971367,
+      "rtol": 0.0001
+    },
+    "t1_mass_ssr_A2_over_line": {
+      "kind": "value",
+      "value": 1.0603784775877994,
+      "rtol": 0.0001
+    },
+    "nu_cell_b10_excess_pct": {
+      "kind": "value",
+      "value": 21.559158131977863,
+      "rtol": 0.0001
+    },
     "t1_heat_Re_exponent_fitted": {
       "kind": "value",
       "value": 0.4933356164687358,
@@ -394,6 +594,20 @@
       "max": 2.1199052992212546,
       "basis": "chosen",
       "note": "released exponent against 1/2 inside the two-sided 5 % points, 16 dof"
+    },
+    "t4_benzene_curvature_F": {
+      "kind": "bound",
+      "value": 26.43241340617747,
+      "min": 21.03959527100386,
+      "basis": "chosen",
+      "note": "free exponent against the straight line in Re^(1/2), beyond the 0.1 % point of F(1, 10)"
+    },
+    "nu_cell_vs_closed_rel": {
+      "kind": "bound",
+      "value": 5.559661544474181e-07,
+      "max": 1e-05,
+      "basis": "theory",
+      "note": "second order: (ln 10 / 1600)^2 = 2e-6 times a constant of order one"
     },
     "re_band_holds_045_and_055": {
       "kind": "exact",
@@ -541,33 +755,109 @@
   },
   "quoted": {
     "t1_heat_intercept_free": [
+      "2.06",
       "2.0582"
+    ],
+    "t1_heat_intercept_ci95": [
+      "0.11"
+    ],
+    "t1_mass_intercept_free": [
+      "1.73",
+      "1.7322"
+    ],
+    "t1_mass_intercept_ci95": [
+      "0.19"
+    ],
+    "t4_benzene_intercept_free": [
+      "2.05",
+      "2.0523"
+    ],
+    "t4_benzene_intercept_ci95": [
+      "0.27"
+    ],
+    "t1_heat_intercept_freeexp": [
+      "2.13"
+    ],
+    "t1_heat_intercept_freeexp_ci95": [
+      "0.33"
+    ],
+    "t1_mass_intercept_freeexp": [
+      "1.68"
+    ],
+    "t1_mass_intercept_freeexp_ci95": [
+      "0.86"
+    ],
+    "t4_benzene_intercept_freeexp": [
+      "0.73"
+    ],
+    "t4_benzene_intercept_freeexp_ci95": [
+      "0.75"
+    ],
+    "t4_benzene_Re_exponent_free": [
+      "0.392"
+    ],
+    "t4_benzene_Re_exponent_free_se": [
+      "0.021"
+    ],
+    "t4_benzene_curvature_F": [
+      "26.4"
+    ],
+    "t1_mass_Re_exponent_at_A2": [
+      "0.531"
+    ],
+    "t1_mass_Re_exponent_at_A2_se": [
+      "0.011"
+    ],
+    "t1_mass_ssr_A2_over_line": [
+      "1.06"
+    ],
+    "t2_heat_eq24_rms_pct": [
+      "7.8"
+    ],
+    "t2_heat_eq24_bias_pct": [
+      "6.8"
+    ],
+    "t2_heat_eq24_bias_se_pct": [
+      "1.3"
+    ],
+    "t2_heat_intercept_free": [
+      "1.41"
+    ],
+    "t2_heat_intercept_se": [
+      "0.28"
+    ],
+    "t2_mass_intercept_free": [
+      "1.57"
+    ],
+    "t2_mass_intercept_se": [
+      "0.33"
+    ],
+    "heat_mass_ratio_fast": [
+      "1.042"
+    ],
+    "heat_mass_ratio_slow": [
+      "1.102"
+    ],
+    "mass_eq22_rms_pct": [
+      "2.4"
+    ],
+    "mass_eq22_rms_scaled_dv_pct": [
+      "11.6"
+    ],
+    "mass_eq22_fast_bias_scaled_dv_pct": [
+      "13.2"
+    ],
+    "stefan_excess_at_y001_pct": [
+      "0.50"
+    ],
+    "nu_cell_b10_excess_pct": [
+      "21.6"
     ],
     "t1_heat_intercept_se": [
       "0.0538"
     ],
-    "heat_intercept_dev_pct": [
-      "+2.9"
-    ],
-    "heat_intercept_t": [
-      "1.1",
-      "+1.08"
-    ],
-    "t4_benzene_intercept_free": [
-      "2.0523"
-    ],
     "t4_benzene_intercept_se": [
       "0.1245"
-    ],
-    "mass_intercept_dev_benzene_pct": [
-      "+2.6"
-    ],
-    "mass_intercept_t_benzene": [
-      "0.4",
-      "+0.42"
-    ],
-    "t1_mass_intercept_free": [
-      "1.7322"
     ],
     "t1_mass_intercept_se": [
       "0.0870"
@@ -663,6 +953,12 @@
     "t1_heat_null_best_rms_pct": [
       "39.8"
     ],
+    "heat_intercept_t": [
+      "+1.08"
+    ],
+    "mass_intercept_t_benzene": [
+      "+0.42"
+    ],
     "t4_run11_Nuprime_lower_bound": [
       "9.73"
     ],
@@ -753,6 +1049,36 @@
     "t1_heat_K_recovered_dev_pct": [
       "+0.34",
       "0.34"
+    ],
+    "t2_bias_half_corr_pct": [
+      "1.8"
+    ],
+    "t2_bias_half_corr_se_pct": [
+      "1.2"
+    ],
+    "t2_mass_eq22_bias_pct": [
+      "6.7"
+    ],
+    "t2_mass_eq22_bias_se_pct": [
+      "1.6"
+    ],
+    "t1_mass_intercept_fast": [
+      "1.72"
+    ],
+    "t1_mass_intercept_fast_ci95": [
+      "0.29"
+    ],
+    "t3_drop_temp_min_C": [
+      "29"
+    ],
+    "t3_drop_temp_max_C": [
+      "52"
+    ],
+    "t3_surface_vapour_min_pct": [
+      "4"
+    ],
+    "t3_surface_vapour_max_pct": [
+      "14"
     ]
   },
   "breaks": {
@@ -913,6 +1239,125 @@
       "Reynolds exponent 1/2 read as 1/3",
       "eq. (24) coefficient 0.54 read as 0.60"
     ],
+    "t1_heat_intercept_ci95": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 apparent N_Nu used for the corrected column",
+      "still-air row swept into the heat regression",
+      "Table 1 run 18 N_Nu read 6.56 instead of 9.56",
+      "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "t1_mass_intercept_ci95": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "t4_benzene_intercept_ci95": [
+      "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
+      "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
+      "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "t2_heat_eq24_rms_pct": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "eq. (24) coefficient 0.54 read as 0.60"
+    ],
+    "t2_heat_eq24_bias_pct": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "eq. (24) coefficient 0.54 read as 0.60"
+    ],
+    "t2_heat_eq24_bias_se_pct": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "eq. (24) coefficient 0.54 read as 0.60"
+    ],
+    "t2_heat_intercept_free": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "t2_heat_intercept_se": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "t2_mass_intercept_free": [
+      "Table 2 run 9 N_Nu' read 8.5 instead of 3.5",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Table 2 N_Nu' column replaced by its corrected N_Nu column"
+    ],
+    "t2_mass_intercept_se": [
+      "Table 2 run 9 N_Nu' read 8.5 instead of 3.5",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Table 2 N_Nu' column replaced by its corrected N_Nu column"
+    ],
+    "sc_water_from_tables": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "still-air N_Nu' read 1.19 instead of 1.79",
+      "still-air back-out D_v 0.204 read as 0.240",
+      "theoretical intercept 2.0 read as 1.7",
+      "still-air reference temperature 290 K read as 280 K"
+    ],
+    "mass_eq22_rms_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "still-air N_Nu' read 1.19 instead of 1.79",
+      "still-air back-out D_v 0.204 read as 0.240",
+      "theoretical intercept 2.0 read as 1.7",
+      "fitted coefficient 0.60 read as 6.0",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Prandtl exponent 1/3 read as 1/2",
+      "still-air reference temperature 290 K read as 280 K"
+    ],
+    "mass_eq22_rms_scaled_dv_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "still-air N_Nu' read 1.19 instead of 1.79",
+      "still-air back-out D_v 0.204 read as 0.240",
+      "theoretical intercept 2.0 read as 1.7",
+      "fitted coefficient 0.60 read as 6.0",
+      "Prandtl exponent 1/3 read as 1/2",
+      "still-air reference temperature 290 K read as 280 K"
+    ],
+    "mass_eq22_fast_bias_scaled_dv_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "still-air N_Nu' read 1.19 instead of 1.79",
+      "still-air back-out D_v 0.204 read as 0.240",
+      "theoretical intercept 2.0 read as 1.7",
+      "fitted coefficient 0.60 read as 6.0",
+      "Prandtl exponent 1/3 read as 1/2",
+      "still-air reference temperature 290 K read as 280 K"
+    ],
+    "heat_mass_ratio_fast": [
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48"
+    ],
+    "heat_mass_ratio_slow": [
+      "the three ink-damaged N_Nu' cells filled in by guesswork"
+    ],
     "t1_mass_intercept_free": [
       "Table 1 run 1 N_Re read 195.1 instead of 159.1",
       "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
@@ -941,18 +1386,21 @@
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "Reynolds exponent 1/2 read as 1/3"
     ],
     "t4_benzene_intercept_se": [
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "Reynolds exponent 1/2 read as 1/3"
     ],
     "t4_benzene_slope_free": [
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "Reynolds exponent 1/2 read as 1/3"
     ],
     "mass_intercept_dev_water_pct": [
@@ -966,6 +1414,7 @@
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "theoretical intercept 2.0 read as 1.7",
       "Reynolds exponent 1/2 read as 1/3"
     ],
@@ -984,6 +1433,7 @@
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "theoretical intercept 2.0 read as 1.7",
       "Reynolds exponent 1/2 read as 1/3",
       "Prandtl exponent 1/3 read as 1/2"
@@ -1004,12 +1454,14 @@
     "t4_run11_alt_intercept": [
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "Reynolds exponent 1/2 read as 1/3"
     ],
     "t4_run11_alt_intercept_drift_pct": [
       "Table 4 N_Nu' column replaced by its N_Nu column",
       "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
       "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "Reynolds exponent 1/2 read as 1/3"
     ],
     "t4_run11_alt_ratio_spread_pct": [
@@ -1048,7 +1500,9 @@
     ],
     "replicate_mean_pct": [
       "Table 1 apparent N_Nu used for the corrected column",
-      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4"
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "Table 2 apparent N_Nu column replaced by its corrected column",
+      "Table 2 N_Nu' column replaced by its corrected N_Nu column"
     ],
     "t3_eq21_rms_pct": [
       "Table 3 run 1 N_Nu read 4.0 instead of 7.0",
@@ -1104,6 +1558,149 @@
     ],
     "test80_printed_vs_recomputed_rel": [
       "test No. 80 capillary correction 0.011 read as 0.001"
+    ],
+    "t1_mass_intercept_fast": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "Reynolds exponent 1/2 read as 1/3",
+      "slow-run limit read as N_Re = 100 instead of 20"
+    ],
+    "t1_mass_intercept_fast_ci95": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "Reynolds exponent 1/2 read as 1/3",
+      "slow-run limit read as N_Re = 100 instead of 20"
+    ],
+    "t2_bias_half_corr_pct": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "eq. (24) coefficient 0.54 read as 0.60",
+      "Table 2 apparent N_Nu column replaced by its corrected column"
+    ],
+    "t2_bias_half_corr_se_pct": [
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "eq. (24) coefficient 0.54 read as 0.60",
+      "Table 2 apparent N_Nu column replaced by its corrected column"
+    ],
+    "t2_mass_eq22_bias_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "still-air N_Nu' read 1.19 instead of 1.79",
+      "Table 2 run 9 N_Nu' read 8.5 instead of 3.5",
+      "still-air back-out D_v 0.204 read as 0.240",
+      "theoretical intercept 2.0 read as 1.7",
+      "fitted coefficient 0.60 read as 6.0",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Prandtl exponent 1/3 read as 1/2",
+      "still-air reference temperature 290 K read as 280 K",
+      "Table 2 N_Nu' column replaced by its corrected N_Nu column"
+    ],
+    "t2_mass_eq22_bias_se_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "still-air N_Nu' read 1.19 instead of 1.79",
+      "Table 2 run 9 N_Nu' read 8.5 instead of 3.5",
+      "still-air back-out D_v 0.204 read as 0.240",
+      "theoretical intercept 2.0 read as 1.7",
+      "fitted coefficient 0.60 read as 6.0",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Prandtl exponent 1/3 read as 1/2",
+      "still-air reference temperature 290 K read as 280 K",
+      "Table 2 N_Nu' column replaced by its corrected N_Nu column"
+    ],
+    "t1_surface_vapour_max_pct": [
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Antoine constant B of water read 1370.63 instead of 1730.63"
+    ],
+    "t3_surface_vapour_min_pct": [
+      "Table 3 drop temperatures replaced by its air temperatures",
+      "Antoine constant B of water read 1370.63 instead of 1730.63",
+      "Table 3 pressure 743 mm Hg read as 473"
+    ],
+    "t3_surface_vapour_max_pct": [
+      "Table 3 drop temperatures replaced by its air temperatures",
+      "Antoine constant B of water read 1370.63 instead of 1730.63",
+      "Table 3 pressure 743 mm Hg read as 473"
+    ],
+    "t3_drop_temp_min_C": [
+      "Table 3 drop temperatures replaced by its air temperatures"
+    ],
+    "t3_drop_temp_max_C": [
+      "Table 3 drop temperatures replaced by its air temperatures"
+    ],
+    "t1_heat_intercept_freeexp": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 apparent N_Nu used for the corrected column",
+      "still-air row swept into the heat regression",
+      "Table 1 run 18 N_Nu read 6.56 instead of 9.56"
+    ],
+    "t1_heat_intercept_freeexp_ci95": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 apparent N_Nu used for the corrected column",
+      "still-air row swept into the heat regression",
+      "Table 1 run 18 N_Nu read 6.56 instead of 9.56"
+    ],
+    "t1_mass_intercept_freeexp": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork"
+    ],
+    "t1_mass_intercept_freeexp_ci95": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork"
+    ],
+    "t4_benzene_intercept_freeexp": [
+      "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
+      "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6"
+    ],
+    "t4_benzene_intercept_freeexp_ci95": [
+      "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
+      "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6"
+    ],
+    "t4_benzene_Re_exponent_free": [
+      "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
+      "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6"
+    ],
+    "t4_benzene_Re_exponent_free_se": [
+      "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
+      "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6"
+    ],
+    "t1_mass_Re_exponent_at_A2": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "theoretical intercept 2.0 read as 1.7"
+    ],
+    "t1_mass_Re_exponent_at_A2_se": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "theoretical intercept 2.0 read as 1.7"
+    ],
+    "t1_mass_ssr_A2_over_line": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 18 N_Nu' read 4.48 instead of 9.48",
+      "the three ink-damaged N_Nu' cells filled in by guesswork",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3"
     ],
     "t1_heat_Re_exponent_fitted": [
       "Table 1 run 1 N_Re read 195.1 instead of 159.1",
@@ -1197,12 +1794,19 @@
     ],
     "mass_intercept_t_benzene": [
       "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6",
       "theoretical intercept 2.0 read as 1.7",
       "Reynolds exponent 1/2 read as 1/3"
     ],
     "t1_heat_Re_exponent_t": [
       "theoretical intercept 2.0 read as 1.7",
       "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "t4_benzene_curvature_F": [
+      "Table 4 N_Nu' column replaced by its N_Nu column",
+      "Table 4 run 11 N_Nu' read 10.6 instead of 10.0",
+      "Table 4 run 12 N_Nu' read 10.0 instead of 10.9",
+      "Table 4 run 13 N_Nu' read 13.6 instead of 12.6"
     ],
     "re_band_holds_045_and_055": [
       "Table 1 run 1 N_Re read 195.1 instead of 159.1",
@@ -1275,6 +1879,13 @@
     "ladder_finest_over_roundoff": [
       "sphere solved with nu = 1 (cylinder)"
     ],
+    "nu_cell_b10_excess_pct": [
+      "no-flux cell of five radii instead of ten",
+      "no-flux cell solved with nu = 1 (cylinder)"
+    ],
+    "nu_cell_vs_closed_rel": [
+      "no-flux cell solved with nu = 1 (cylinder)"
+    ],
     "stefan_pymrm_vs_closed_rel": [
       "radial convection switched off in the Stefan solve"
     ],
@@ -1291,6 +1902,9 @@
     "pf_arith_dev_at_y020_pct": [
       "p_f arithmetic mean taken as 1 - y"
     ],
+    "stefan_excess_at_y001_pct": [
+      "water vapour at two per cent of the gas instead of one"
+    ],
     "stefan_y_for_01pct": [
       "thresholds solved for 2, 7 and 15 % instead of 1, 5 and 10 %"
     ],
@@ -1305,16 +1919,16 @@
     ]
   },
   "rows_nan": {
+    "re_reference_weight_band": [
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "reference temperature fixed at the free stream (w = 0)"
+    ],
     "re_law_T_exponent_se": [
       "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
     ],
     "re_law_resid_rms_pct": [
       "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
-    ],
-    "re_reference_weight_band": [
-      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
-      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
-      "reference temperature fixed at the free stream (w = 0)"
     ],
     "t3_extrapolation_K": [
       "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
@@ -1346,6 +1960,12 @@
       "Table 3 pressure 743 mm Hg read as 473",
       "eq. (24) coefficient 0.54 read as 0.60",
       "fitted coefficient 0.60 read as 6.0"
+    ],
+    "mass_eq22_rms_scaled_dv_pct": [
+      "Reynolds exponent 1/2 read as 1/3"
+    ],
+    "mass_eq22_fast_bias_scaled_dv_pct": [
+      "Reynolds exponent 1/2 read as 1/3"
     ],
     "pymrm_conduction_shell_gap": [
       "sphere outer boundary closed (no flux)"

@@ -10,8 +10,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import (PAR, OptimumCurve, OptimumProfileConverter, alpha_eq, conversion,  # noqa: E402
-                   f14, split_quad)
+from model import (PAR, BoreskovReversible, OptimumCurve, OptimumProfileConverter,  # noqa: E402
+                   alpha_eq, conversion, f14, split_quad)
 
 PAGE = HERE.name
 
@@ -31,6 +31,19 @@ def test_alpha_eq_satisfies_eq8():
     x = alpha_eq(T, s, w)
     K = 10.0 ** (PAR["slope"] / T - PAR["intercept"])
     assert abs((x / (1 - x)) ** 2 * (1 - s * x / 2) / (w - s * x / 2) / K - 1.0) < 1e-10
+
+
+def test_boreskov_reversible_solves_its_rate_law():
+    """The inverted integral has the rate as its slope and ends at alpha_eq."""
+    T, s, w = 773.15, 0.0639, 0.209 * (1 - 0.0639)
+    aeq = alpha_eq(T, s, w)
+    law = BoreskovReversible(aeq, T, s, w)
+    y, h = np.array([0.05, 0.5, 2.0, 5.0]), 1e-5
+    al, slope = law(y)
+    assert np.allclose((law(y + h)[0] - law(y - h)[0]) / (2 * h), slope, rtol=1e-5, atol=1e-7)
+    assert np.all(np.diff(al) > 0) and abs(law(1e3)[0] - aeq) < 1e-12
+    plain, _ = conversion(y, aeq, "boreskov")
+    assert np.all(al <= plain + 1e-12)      # the equilibrium term only slows the rate
 
 
 def test_split_routes_and_stored_claim():

@@ -1,0 +1,35 @@
+dataset_id: bunimovich-1995-fig11
+title: "Fig. 11 of Bunimovich et al. (1995): conversion and maximum temperature against the cycle period, digitised"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Fig. 11, p. 575"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figures not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "dark-pixel runs on 600 dpi page renders (native scan 300 dpi), axes calibrated on the tick marks (own script digitise_bunimovich.py, not stored here)"
+  figure: "Fig. 11(a) and (b), lines 1 to 3 (dynamic) and 1prime to 3prime (quasi-steady) at 20, 40, 80 and 120 min"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "about 0.1 % and 0.5 C, 0.3 % and 2 C for the dashed (quasi-steady) lines"
+
+columns:
+  - {name: x1_in, unit: "-", description: "SO2 mole fraction in the feed"}
+  - {name: model, unit: "-", description: "dynamic or quasi-steady catalyst"}
+  - {name: cycle_min, unit: "min", description: "cycle period"}
+  - {name: conversion_pct, unit: "%", description: "cycle-average SO2 conversion"}
+  - {name: tmax_C, unit: "C", description: "maximum temperature of the bed"}
+
+notes: >
+  Model curves of the paper, not measurements. Dashed lines are read at the nearest dash within 4 min. The empty
+  cell could not be read. At 3 % SO2 the lines end before 120 min. Comparison only.
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). The original figure images are NOT reproduced.

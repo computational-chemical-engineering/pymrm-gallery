@@ -2,7 +2,7 @@
   "page": "J1.5",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -89,6 +89,50 @@
       "kind": "value",
       "value": 9.869607154613405,
       "rtol": 0.001,
+      "unit": "-"
+    },
+    "k_eff_ramp": {
+      "kind": "value",
+      "value": 15.000245188387831,
+      "rtol": 0.001,
+      "unit": "-"
+    },
+    "k_eff_ramp_pymrm_gap": {
+      "kind": "bound",
+      "value": 2.5226513864162747e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "relative gap between the pymrm sphere and the series, q* = tau at tau = 1"
+    },
+    "ramp_parabola_gap": {
+      "kind": "bound",
+      "value": 0.00010473002675673707,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "profile against the same-mean parabola, over q* - qbar, q* = tau at tau = 1"
+    },
+    "ramp_worst_err_T1": {
+      "kind": "value",
+      "value": 0.0081759082080946,
+      "rtol": 0.05,
+      "unit": "-"
+    },
+    "pulse_length": {
+      "kind": "value",
+      "value": 0.16575721904875604,
+      "rtol": 0.05,
+      "unit": "-"
+    },
+    "pulse_worst_err": {
+      "kind": "value",
+      "value": 0.2059102230642137,
+      "rtol": 0.05,
+      "unit": "-"
+    },
+    "half_uptake_D_ratio": {
+      "kind": "value",
+      "value": 1.5127682477540705,
+      "rtol": 0.05,
       "unit": "-"
     },
     "series_tail_bound": {
@@ -221,6 +265,21 @@
     ],
     "time_error_share_tau1e3": [
       "97 %"
+    ],
+    "ramp_worst_err_T1": [
+      "0.0082"
+    ],
+    "k_eff_ramp": [
+      "15.00"
+    ],
+    "pulse_length": [
+      "0.166"
+    ],
+    "pulse_worst_err": [
+      "0.206"
+    ],
+    "half_uptake_D_ratio": [
+      "1.51"
     ]
   },
   "breaks": {
@@ -262,6 +321,27 @@
     ],
     "long_time_decay_constant": [
       "decay constant read early, at tau = 0.05"
+    ],
+    "k_eff_ramp": [
+      "a step instead of a linear rise"
+    ],
+    "k_eff_ramp_pymrm_gap": [
+      "geometry index 1 in construct_div for a sphere (nu_div=1)"
+    ],
+    "ramp_parabola_gap": [
+      "linear rise read early, at tau = 0.05"
+    ],
+    "ramp_worst_err_T1": [
+      "LDF constant 12 instead of 15"
+    ],
+    "pulse_length": [
+      "LDF constant 12 instead of 15"
+    ],
+    "pulse_worst_err": [
+      "pulse of length 1 (the particle is full when it ends)"
+    ],
+    "half_uptake_D_ratio": [
+      "LDF constant 12 instead of 15"
     ],
     "series_tail_bound": [
       "series cut at 20 terms"

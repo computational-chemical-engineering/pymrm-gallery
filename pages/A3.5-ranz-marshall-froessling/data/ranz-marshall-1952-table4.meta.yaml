@@ -1,5 +1,5 @@
 dataset_id: ranz-marshall-1952-table4
-title: "Table 4 - evaporation of benzene drops, the only second species in either part"
+title: "Table 4 - evaporation of benzene drops, the only second species in the tables"
 status: complete
 
 source:
@@ -56,12 +56,12 @@ validation:
     residual. Run 13 is the largest single residual in the whole 40-row set and is
     reported rather than adjusted.
   what_it_tests: >
-    THE ONLY THING IN EITHER PART THAT EXERCISES THE SCHMIDT EXPONENT. Every other
-    transfer measurement in both parts is water vapour in air at one Schmidt number,
+    THE ONLY TABLE IN EITHER PART THAT EXERCISES THE SCHMIDT EXPONENT. Every other
+    tabulated transfer measurement is water vapour in air at about one Schmidt number,
     so the 1/3 is a constant absorbed into the 0.60. Benzene gives a second Schmidt
-    number, and it also gives a second and independent test of the theoretical
-    intercept 2.0 - one whose diffusivity came from Hirschfelder, Bird and Spotz
-    rather than from the authors' own Figure 5.
+    number, but the papers print no diffusivity for benzene, so the 1/3 itself stays
+    untested. The table was compared with eq. (22) after the fit. Its intercept at
+    N_Re = 0 depends on the fitted form, because the rows are curved in N_Re^(1/2).
 
 printed_defects: []
 

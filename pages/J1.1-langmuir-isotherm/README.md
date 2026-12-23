@@ -290,8 +290,9 @@ cu. cm.) is printed. The other four are **recovered** by inverting the printed
 - **`J1.3` is read but not loaded.** No dataset of `J1.3` is loaded and no number
   of `J1.3` is retyped; the Case VI identity is verified against Langmuir's own
   eq. (30).
-- **This page is not a rate.** Adsorption breakthrough and the linear-driving-force
-  law are `J1.5`; a Langmuir equilibrium drops into that page's isotherm slot.
+- **This page is not a rate.** The linear-driving-force constant is `J1.5`,
+  breakthrough with a linear isotherm `J1.7`, and a column with Langmuir mixtures
+  at local equilibrium `J1.9`.
 
 ## One thing this page checked for somebody else
 

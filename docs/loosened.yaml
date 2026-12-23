@@ -975,3 +975,19 @@
   metric: rms_fig20_pp
   date: 2026-12-17
   reason: "second review 2026-12-17: with the Figure 20 marker re-filed from E to D, the row 'propylene in plain ppm in the rates' no longer moves the rms past tolerance; still caught by k0_a2, k0_a3, E_a1 and 'O2 not consumed'"
+- page: G1.7
+  metric: fig7_n_re_g_in_range
+  date: 2026-12-22
+  reason: "the range is now read on the paper's own Reynolds number (hydraulic diameter eps/a_s); the count no longer moves with the porosity defect, and the row 'range 200 to 5000 applied to the group inside Eq. 8' tests it directly"
+- page: G1.7
+  metric: fig6_n_re_g_in_range
+  date: 2026-12-22
+  reason: "as for fig7_n_re_g_in_range: the sphere-diameter defect no longer moves the count; the row 'range 200 to 5000 applied to the group inside Eq. 8' tests it directly"
+- page: A3.5
+  metric: mass_intercept_dev_benzene_pct
+  date: 2026-12-22
+  reason: "the benzene intercept's per-cent deviation from 2.0 without an interval suggested support for 2.0 that depends on the fitted form (curved on this axis); replaced by the intercept with its 95 % interval, for the exponent fixed and free (t4_benzene_intercept_ci95, t4_benzene_intercept_freeexp_ci95)"
+- page: A3.5
+  metric: heat_intercept_dev_pct
+  date: 2026-12-22
+  reason: "the heat intercept's per-cent deviation from 2.0 without an interval was replaced by the intercept with its 95 % interval, 2.06 +- 0.11 at exponent 1/2 and 2.13 +- 0.33 free (t1_heat_intercept_ci95, t1_heat_intercept_freeexp_ci95); the metric stays computed and checked"
