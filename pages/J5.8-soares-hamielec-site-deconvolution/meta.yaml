@@ -22,7 +22,8 @@ reference:
   doi: 10.1016/0032-3861(95)95305-K
   note: >
     Read in full from the page images (journal page = PDF page + 2256); the DOI is not printed on the pages. The closed-form
-    two-site start, the convex certificate, the detection bound, the noise study and the spacing study are the page's own.
+    two-site start, the convex certificate, the detection bound, the noise study and the spacing study are not in the paper; they
+    were worked out for this page and are not claimed as new.
     No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -46,9 +47,15 @@ origin_not_consulted:
     year: 1953
     container: "Principles of Polymer Chemistry, Cornell University Press"
     note: "Cited by the paper for the most probable distribution."
+  - authors: ["Soares, J. B. P."]
+    year: 2023
+    title: "Polyolefin microstructural deconvolution methods: The good, the bad, and the ugly"
+    container: "Can. J. Chem. Eng. 101(9), 4955-4978"
+    doi: 10.1002/cjce.24833
+    note: "Later work by the first author, not consulted."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 98
+runtime_seconds: 97
 datasets:
   - soares1995-table1.csv
   - soares1995-tables2-4.csv
@@ -71,6 +78,7 @@ validation:
   - "both optimisers against each other, and against MINPACK from the three three-site starts of R4"
   - "the sum of squares that one site leaves on two close sites against its limit in closed form"
   - "the simulated detection rate against the closed-form bound"
+  - "the function for a reader's own curve on two three-site curves far from the test case"
   - "each claim has a break row that moves it"
 
 adds: >

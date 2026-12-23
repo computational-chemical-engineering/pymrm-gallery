@@ -10300,11 +10300,12 @@ models:
     slug: soares-hamielec-site-deconvolution
     title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
     description: >
-      The deconvolution of a chain-length distribution into most probable distributions, one per
-      catalyst site type, rebuilt from the paper with both of its optimisers and its rules for adding
-      sites. The page recovers the printed sums of squares for two to five sites after correcting two printed masses, shows
-      that the sixth site of the test case is found because the test data carry almost no error, and
-      measures the noise and the spacing between sites at which one more site can be told apart.
+      Some polymerisation catalysts hold several kinds of active site, and the chain-length
+      distribution is a sum of one simple curve per kind. Soares and Hamielec (1995) find all
+      six kinds in a computed test because its data are almost free of error; with random errors
+      as large as those left in their polypropylene fit, the best possible test finds the sixth
+      in about 13 % of cases (71 independent points with errors of equal
+      size, 5 % false alarms).
     section: J
     status: published
     page: pages/J5.8-soares-hamielec-site-deconvolution/
