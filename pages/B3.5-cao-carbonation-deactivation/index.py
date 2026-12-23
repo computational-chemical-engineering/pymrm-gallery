@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "CaO carbonation deactivation: one temperature law against the measured points"
-# description: "Criado, Arias and Abanades (2018) give one law with three constants (eq 6) for the conversion of CaO at the end of the fast carbonation stage, for N = 1 to 10 cycles at 450 to 725 °C. The page reads their 50 plotted points and compares eq 6, their separate fits per temperature and refits. Eq 6 describes the points nearly as well as the separate fits, although the two sets of constants disagree; neither set gives the capacity after many cycles."
+# description: "Criado, Arias and Abanades (2018) give one law with three constants (eq 6) for the conversion of CaO at the end of the fast carbonation stage, for N = 1 to 10 cycles at 450 to 725 °C. The page reads their 50 plotted points and compares eq 6, their separate fits per temperature and refits. Eq 6 describes the points nearly as well as the constants printed per temperature, although the two sets disagree; a refit of either form does better. Neither set gives the capacity after many cycles."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -26,9 +26,9 @@
 #
 # **Catalog ID:** `B3.5` · **Structures:** `S1` (eq 5 as an initial-value problem in the cycle number $N$) · **Tier:** T1
 #
-# **The law of Criado, Arias and Abanades (2018) for the capacity of a CaO sorbent after repeated use, three constants for 450 to 725 °C, describes their points nearly as well as their separate fits per temperature (rms error 0.022 against 0.020), although the two sets of constants disagree.**
-# The law fixes k X_r (deactivation constant times residual conversion) at 0.0265; the fits give 0.0255 to 0.0438.
-# Random scatter of 5 % in the points can cause this spread.
+# **The law of Criado, Arias and Abanades (2018) for the capacity of a CaO sorbent after repeated use, three constants for 450 to 725 °C, describes their points nearly as well as the constants they print for each temperature (rms error in conversion 0.022 against 0.020), although the two sets of constants disagree.**
+# Neither set is the best fit to these points: refitted here, one law of this form reaches 0.014 and separate constants per temperature reach 0.011.
+# The law fixes k X_r (deactivation constant times residual conversion) at 0.0265; the printed constants give 0.0255 to 0.0438, a spread that random scatter of 5 % in the points can cause.
 # Both sets are for the end of the fast carbonation stage and at most ten cycles, where their curves lie within 12 % of each other.
 # Neither gives the capacity after many cycles, which depends on X_r: at 650 °C their X_r differ by 35 %.
 #
@@ -99,7 +99,7 @@ def say(text, **v):
 # doi 10.1021/acs.iecr.8b02111 (the standard ACS form, not resolved against Crossref), read in full from 300 ppi page images (5 pages; journal page = PDF page + 12594). **What it prints:** the decay curve as its eq 1
 # (p. 12597), attributed as "the equation proposed by Grasa et al."; the product-layer model, eqs 2 to 5 (p. 12597); eq 6 and its three constants in the body text below Figure 3 (p. 12598); the table inside the Figure 2 image, $k$ and $X_r$ of eq 1
 # fitted at 725, 650, 550, 500 and 450 °C (p. 12596); the 650 °C fit of the 5 min capacity $X_N$ and the two values it quotes from the literature (p. 12597). **What it does not print:** the value of $R$, the fit method, weights or
-# uncertainties of the table and of eq 6, the initial value from which eq 5 is integrated, the $(X_{K\text{-}D})_N$ points as numbers (Figures 2 and 3 show them as markers), and $X_N$ at any temperature but 650 °C.
+# uncertainties of the table and of eq 6, the initial value from which eq 5 is integrated, the $(X_{K\text{-}D})_N$ points as numbers (Figures 2 and 3 show them as markers, Figure 1a those of $N$ = 2), and fitted constants of $X_N$ at any temperature but 650 °C (Figure 1a plots the conversion of cycle 2 up to 300 s at all five, and this page does not read it).
 #
 # **Origin, checked.** G. S. Grasa, J. C. Abanades, *CO2 capture capacity of CaO in long series of carbonation/calcination cycles*, Ind. Eng. Chem. Res. **45**(26), 8846-8851 (2006), doi 10.1021/ie0606946: reference 15 of the note, read for this check from the page images (6 pages, 8846 to 8851): eq 5 on p. 8850 is the form of the note's eq 1, and the first row of Table 1 (p. 8850; a compilation of several limestones, 0.1 to 1 mm, calcination below 950 °C for at most 20 min, carbonation at 650 °C) prints $k$ = 0.52, $X_r$ = 0.075, the two values the note quotes. Its eq 3 (p. 8850) prints the surface decay with a minus sign, and its eq 4 integrates it from $X$ = 1 at $N$ = 0: the sign and the start under which the note's eq 5 gives eq 6.
 # The page takes from it only these: the form of eq 1, the two values, the sign and start of its eqs 3 and 4, and the residual conversion measured over long series (p. 8850, quoted under Reuse).
@@ -565,15 +565,15 @@ for k_, lab_, nc_ in (("eq6", "(a) eq 6 as printed", 3), ("table", "(b) the note
 print("k, X_r per temperature: " + "; ".join(f"{T} degC: table {TAB0[T]['k']:.2f}, {TAB0[T]['xr']:.3f}, refit {R5['_sets_abs']['each'][T][0]:.2f}, {R5['_sets_abs']['each'][T][1]:.3f}" for T in T_EVAL))
 say("Eq 6 as printed has an rms error of <<a:.3f>> in conversion, the note's separate fits <<b:.3f>>; relative to the points <<ar:.0f>> % and <<br:.0f>> %. So the ten constants of the table describe the points somewhat better than the three of eq 6, clearly so only with relative weights. "
     "One law of the same form, tie included, with refitted constants ($\\alpha_k$ = <<la:.4f>>, $\\beta_r$ = <<lb:.2f>>, $E_h$ = <<le:.1f>> kJ/mol, equal weights) has <<c:.3f>> (relative <<cr:.0f>> %), less than the table: the tie of eq 6 does not stop it from describing the points as well as the table does. "
-    "Separate refits reach <<d:.3f>> (<<dr:.0f>> %); their seven extra constants give $F$ = <<F:.1f>> and <<Fr:.1f>> ($p$ = <<p:.3f>> and <<pr:.3f>>, equal and relative weights, independent scatter assumed), so the points do speak against one law of this form, but the evidence is in the points and not in the table. "
+    "Separate refits reach <<d:.3f>> (<<dr:.0f>> %); their seven extra constants give $F$ = <<F:.1f>> and <<Fr:.1f>> ($p$ = <<p:.3f>> and <<pr:.3f>>, equal and relative weights). These $p$ values hold only for independent errors. The ten points of one temperature are one series of cycles, so they may share an error, which would make $p$ larger: this is a hint against one law of this form, not a proof. The evidence is in the points and not in the table. "
     "The largest relative miss of eq 6 is <<m:.0f>> %, at <<mT:d>> °C and $N$ = <<mN:d>> (too high); on the low side it is <<lo:.0f>> %, at <<lT:d>> °C and $N$ = <<lN:d>>. "
     "The residual conversion stays open: at 650 °C $X_r$ is <<x6:.3f>> in eq 6, <<xt:.3f>> in the table and <<xl:.3f>> in the refitted law.",
     a=R5["r5_rms_abs_eq6"], b=R5["r5_rms_abs_table"], c=R5["r5_rms_abs_law"], d=R5["r5_rms_abs_each"], ar=100 * R5["r5_rms_rel_eq6"], br=100 * R5["r5_rms_rel_table"], cr=100 * R5["r5_rms_rel_law"], dr=100 * R5["r5_rms_rel_each"],
     la=R5["r5_law_abs_alpha_k"], lb=R5["r5_law_abs_beta_r"], le=R5["r5_law_abs_E_h"] / 1e3, F=R5["r5_F_abs"], Fr=R5["r5_F_rel"], p=R5["r5_p_abs"], pr=R5["r5_p_rel"], m=100 * R5["r5_eq6_maxdev"], mT=R5["_worst"][0], mN=R5["_worst"][1],
     lo=-100 * R5["r5_eq6_mindev"], lT=R5["_mindev_at"][0], lN=R5["_mindev_at"][1], x6=R1["r1_xr6_T650"], xt=TAB0[650]["xr"], xl=R5["r5_law_abs_xr_T650"])
 say("**Scatter test.** Points on eq 6 with <<s:.0f>> % scatter give, after the refit per temperature, a table that breaks the tie beyond its rounding ($\\rho > 1$ and $\\lambda^* > 1$) in <<n:d>> of <<nt:d>> trials, and a $\\rho$ at least as large as the <<rho:.3f>> of the note's table in <<sh:.0f>> % of them; $\\lambda^*$ has a median of <<lm:.1f>> and reaches the table's value in <<sl:.0f>> %. "
-    "The mismatch between the table and eq 6 is therefore by itself no evidence against eq 6.",
-    s=100 * C0["scatter"], n=SCAT["r5_scatter_count_broken"], nt=C0["n_trials"], rho=R2["r2_rho"], sh=100 * SCAT["r5_scatter_share_rho"], lm=SCAT["r5_scatter_lambda_median"], sl=100 * SCAT["r5_scatter_share_lambda"])
+    "The mismatch between the table and eq 6 is therefore by itself no evidence against eq 6. The points lie <<dr:.0f>> % (rms) from their own separate refits, so <<s:.0f>> % is a modest assumption.",
+    dr=100 * R5["r5_rms_rel_each"], s=100 * C0["scatter"], n=SCAT["r5_scatter_count_broken"], nt=C0["n_trials"], rho=R2["r2_rho"], sh=100 * SCAT["r5_scatter_share_rho"], lm=SCAT["r5_scatter_lambda_median"], sl=100 * SCAT["r5_scatter_share_lambda"])
 
 fig, axs = plt.subplots(1, 2, figsize=(10.5, 4), width_ratios=[1.25, 1])
 Nf = np.linspace(1, 10, 181)
@@ -784,9 +784,10 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.1f} s)")
 # ## What the numbers say
 
 # %%
-say("**Eq 6 of the note, one law with three constants, describes the 50 measured points nearly as well as the note's separate fits with ten (rms error <<a:.3f>> against <<b:.3f>> in conversion, <<ar:.0f>> % against <<br:.0f>> % relative), although the two sets of constants disagree.** "
+say("**Eq 6 of the note, one law with three constants, describes the 50 measured points nearly as well as the constants the note prints per temperature (rms error <<a:.3f>> against <<b:.3f>> in conversion, <<ar:.0f>> % against <<br:.0f>> % relative), although the two sets of constants disagree.** "
+    "Neither set is the best fit to the points: one refitted law of this form reaches <<c:.3f>>, separate refits per temperature <<d:.3f>> (R5). "
     "Eq 6 fixes $k X_r$ = $\\alpha_k\\beta_r$ = <<ab:.4f>> at every $T$; the separate fits give <<lo:.4f>> (550 °C) to <<hi:.4f>> (650 °C), more than the rounding of their digits allows. This mismatch alone is no evidence against eq 6: points that follow eq 6 exactly, with <<s:.0f>> % random scatter, give one too when they are refitted per temperature (R5).",
-    a=R5["r5_rms_abs_eq6"], b=R5["r5_rms_abs_table"], ar=100 * R5["r5_rms_rel_eq6"], br=100 * R5["r5_rms_rel_table"], ab=R1["r1_ak_br"], lo=R2["r2_kxr_T550"], hi=R2["r2_kxr_T650"], s=100 * C0["scatter"])
+    a=R5["r5_rms_abs_eq6"], b=R5["r5_rms_abs_table"], c=R5["r5_rms_abs_law"], d=R5["r5_rms_abs_each"], ar=100 * R5["r5_rms_rel_eq6"], br=100 * R5["r5_rms_rel_table"], ab=R1["r1_ak_br"], lo=R2["r2_kxr_T550"], hi=R2["r2_kxr_T650"], s=100 * C0["scatter"])
 say("Over $N$ = 1 to 10 the two sets give curves within <<gm:.0f>> % of each other. At 650 °C a gap of <<gi:.0f>> % in $X_r$ alone would shift the curve by at most <<gx650:.0f>> % within ten cycles, because the decaying term is still the larger one ($N^*$ > <<nmin:.0f>> at every $T$); eq 6's lower $k$ offsets part of that, which leaves <<g650:.0f>> %. "
     "At 550 and 450 °C the gap within ten cycles comes mainly from $k$ (<<gk550:.0f>> and <<gk450:.0f>> % from $k$ alone, <<gx550:.0f>> and <<gx450:.0f>> % from $X_r$ alone), although at 450 °C $X_r$ differs too, by <<gi450:.0f>> %. The ten cycles end before the decaying term has fallen to $X_r$, so neither set gives the capacity after many cycles.",
     gm=100 * R3["r3_gapwin_max"], gi=100 * R3["r3_gapinf_T650"], gx650=100 * R3["r3_gapwin_xr_T650"], nmin=np.floor(R3["r3_nstar_min"]), g650=100 * R3["r3_gapwin_T650"],
@@ -815,9 +816,9 @@ print(f"run times: R1 (here {T_R1:.1f} s), R5 (here {T_R5:.1f} s), ladder (here 
 # with one constants dictionary `CONST` and a `table` dictionary; `model.py` holds the theta march of eq 5 with `pymrm.newton` (`theta_step`, `march`, `ladder`, the switches `sign`, `theta`, `x0`, `form`). 
 # To adapt: build a table dictionary with `cf.table_from_frame` (columns `T_degC`, `k`, `X_r` as strings) and call `cf.lambda_lp(cf.CONST, table)` and `cf.rho_product(table)` on it; the notebook itself stops on other numbers, because its check values and R3 rows belong to this note.
 # A $\lambda^*$ of at most 1 means that one set of three constants gives the table to within the rounding of its digits; a $\rho$ above 1 means that no single product $k X_r$ does. Values above 1 do not mean that the law fails for that sorbent: scatter in the measured points alone makes the fits per temperature break the tie.
-# To judge the law, fit its three constants to the measured points themselves (`cf.points_from_frame` with the columns `T_degC`, `N`, `X_KD`, then `cf.fit_law`) and compare the residuals with those of the fits per temperature (`cf.fit_each`, `cf.sum_squares`, `cf.f_test`).
+# To judge the law, fit its three constants to the measured points themselves (`cf.points_from_frame` with the columns `T_degC`, `N`, `X_KD`, then `cf.fit_law`) and compare the residuals with those of the fits per temperature (`cf.fit_each`, `cf.sum_squares`, `cf.f_test`; `cf.f_test` needs the number of constants, 3 and 2 per temperature, and the number of points, and its $p$ value assumes independent errors).
 #
-# **What this page hands to the looping cluster** (`B3.10` and `I1.8`):
+# **What this page offers a calcium-looping model** (not `B3.10` and `I1.8`, whose oxygen carriers are metal oxides):
 # eq 6 as the conversion at the end of the fast stage, for $N$ = 1 to 10 at 450 to 725 °C and for the note's conditions: one natural limestone (63 to 100 µm), calcined for 5 min at 900 °C in air, carbonated in 15 vol % CO2 (p. 12596). The 12 % of R3 is the distance to the note's fits, not to its measurements:
 # against the points eq 6 is up to 39 % too high (450 °C, $N$ = 2: near 0.14 where about 0.10 was measured), with an rms error of 15 % (R5). For a reactor where the sorbent sees many cycles use neither $X_r$. For the 5 min capacity at 650 °C Grasa and Abanades (2006, p. 8850) measured a residual conversion of 0.075 to 0.08, almost constant from 50 to 500 cycles;
 # for the fast stage and for other temperatures the two papers print no such value;
@@ -838,7 +839,7 @@ SAYS = {
     "r3_gapwin_k_T550": ["6 %"], "r3_gapwin_k_T450": ["10 %"], "r3_gapwin_xr_T550": ["1 %"], "r3_gapwin_xr_T450": ["3 %"], "r3_gapinf_T450": ["14 %"], "r1_ratio_h": ["0.26"], "r1_ratio_eq6_N1": ["0.43"], "r1_ratio_eq6_N10": ["0.28"],
     "r2_rho": ["1.625"], "r2_count_consistent": ["3"], "r2_E_k": ["30238"], "r2_E_xr": ["39272"], "r4_gap_max": ["3.2 %"],
     "r4_ratio_tab": ["2.14"], "r4_ratio_eq6": ["3.28"],
-    "r5_rms_abs_eq6": ["0.022"], "r5_rms_abs_table": ["0.020"], "r5_rms_rel_eq6": ["15 %"], "r5_rms_rel_table": ["12 %"], "r5_rms_abs_law": ["0.014"], "r5_eq6_maxdev": ["39 %"],
+    "r5_rms_abs_eq6": ["0.022"], "r5_rms_abs_table": ["0.020"], "r5_rms_rel_eq6": ["15 %"], "r5_rms_rel_table": ["12 %"], "r5_rms_abs_law": ["0.014"], "r5_rms_abs_each": ["0.011"], "r5_eq6_maxdev": ["39 %"],
     "r5_ss_abs_eq6": ["0.0236"], "r5_ss_abs_table": ["0.0199"], "r5_ss_abs_law": ["0.0100"], "r5_ss_abs_each": ["0.0065"],
     "r5_scatter_count_broken": ["100"], "r5_scatter_share_rho": ["82 %"],
 }

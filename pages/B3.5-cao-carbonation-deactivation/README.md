@@ -1,8 +1,8 @@
 # B3.5 CaO carbonation deactivation: one temperature law against the measured points
 
-**The law of Criado, Arias and Abanades (2018) for the capacity of a CaO sorbent after repeated use, three constants for 450 to 725 °C, describes their points nearly as well as their separate fits per temperature (rms error 0.022 <!-- claim: r5_rms_abs_eq6 --> against 0.020 <!-- claim: r5_rms_abs_table -->), although the two sets of constants disagree.**
-The law fixes k X_r (deactivation constant times residual conversion) at 0.0265 <!-- claim: r1_ak_br -->; the fits give 0.0255 <!-- claim: r2_kxr_T550 --> to 0.0438 <!-- claim: r2_kxr_T650 -->.
-Random scatter of 5 % in the points can cause this spread.
+**The law of Criado, Arias and Abanades (2018) for the capacity of a CaO sorbent after repeated use, three constants for 450 to 725 °C, describes their points nearly as well as the constants they print for each temperature (rms error in conversion 0.022 <!-- claim: r5_rms_abs_eq6 --> against 0.020 <!-- claim: r5_rms_abs_table -->), although the two sets of constants disagree.**
+Neither set is the best fit to these points: refitted here, one law of this form reaches 0.014 <!-- claim: r5_rms_abs_law --> and separate constants per temperature reach 0.011 <!-- claim: r5_rms_abs_each -->.
+The law fixes k X_r (deactivation constant times residual conversion) at 0.0265 <!-- claim: r1_ak_br -->; the printed constants give 0.0255 <!-- claim: r2_kxr_T550 --> to 0.0438 <!-- claim: r2_kxr_T650 -->, a spread that random scatter of 5 % in the points can cause.
 Both sets are for the end of the fast carbonation stage and at most ten cycles, where their curves lie within 12 % <!-- claim: r3_gapwin_max --> of each other.
 Neither gives the capacity after many cycles, which depends on X_r: at 650 °C their X_r differ by 35 % <!-- claim: r3_gapinf_T650 -->.
 
@@ -67,11 +67,15 @@ the points and the second routes), `model.py` (the theta march of eq 5 with `pym
   by itself no evidence against eq 6: scatter in the points alone gives such a mismatch.
 - 2026-12-23: the page said that it cannot test eq 6 against the data because the points are not printed. They are plotted in
   Figures 2 and 3 and can be read to about 0.002.
-- 2026-12-23: the opening named eq 6 a law for the CO2 carrying capacity per cycle. It is for the conversion at the end of the
-  fast carbonation stage, which is smaller than the 5 min capacity.
-- 2026-12-23: the advice for a looping reactor gave eq 6 with 12 % as its only error and no conditions. The 12 % is the
-  distance to the note's fits; against the measured points eq 6 is up to 39 % off. It holds for one limestone, calcined at
-  900 °C in air.
+- 2026-12-23: the opening did not say which capacity eq 6 gives, and models.yaml called it the CO2 carrying capacity per cycle.
+  It is the conversion at the end of the fast carbonation stage, which is smaller than the 5 min capacity.
+- 2026-12-23: the advice for a looping reactor gave the temperature and cycle range of eq 6, but not the sorbent, the
+  calcination or the error against the measured points (up to 39 % <!-- claim: r5_eq6_maxdev -->). The 12 % <!-- claim: r3_gapwin_max --> on the page is the distance to the note's
+  fits. The constants are for one limestone, calcined at 900 °C in air.
+- 2026-12-23: the page handed eq 6 to the pages `B3.10` and `I1.8`. Both are chemical looping with metal-oxide oxygen
+  carriers, so a law for CaO is of no use there; it is for a calcium-looping model.
+- 2026-12-23: the page said that the note prints no X_N at any temperature but 650 °C. Figure 1a plots the conversion of
+  cycle 2 up to 300 s at all five temperatures; this page does not read it.
 - 2026-12-23: the page answered "does eq 6 follow from eqs 2 to 5" with a minus sign and a chosen start X(0) = 1. The start
   is that of eq 6 itself, and it conflicts with eqs 2 and 3, which make the conversion proportional to h(T).
 - 2026-12-23: the page said that at 550 and 450 °C the two sets differ in k. The gap within ten cycles comes mainly from k,
