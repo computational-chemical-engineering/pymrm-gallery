@@ -1,0 +1,39 @@
+dataset_id: ruckenstein-pulvermacher-1973-fig3
+title: 'Fig. 3: (S0/S)^(p-1) against tau_2, markers of cases 1 and 3'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves of the paper, not measurements.
+source:
+  authors:
+  - Ruckenstein, E.
+  - Pulvermacher, B.
+  year: 1973
+  title: Kinetics of crystallite sintering during heat treatment of supported metal catalysts
+  container: AIChE Journal 19(2), 356-364
+  doi: 10.1002/aic.690190222
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 3, p. 361 (PDF p. 6)
+  tool: the planner's script digitise_ruckenstein.py (numpy), kept in the build notes (gallery-p-notes/b25_data/), not in
+    the repository
+  procedure: Centroid of the white area enclosed by each open marker; frame corners as axes.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: 0.05 (case 3, left axis 0 to 15) and 0.1 (case 1, right axis 0 to 30); 0.03 in tau
+  resolution: 300 ppi 1-bit scan of the page
+columns:
+- name: case
+  unit: '-'
+  description: case of Table 3
+- name: tau2
+  unit: '-'
+  description: dimensionless time, diffusion control
+- name: S0_over_S_pow_p_minus_1
+  unit: '-'
+  description: (S0/S)^5 for case 1, (S0/S)^3 for case 3
+notes: Markers of the paper's numerical solution, not measurements. The centroid of a triangle lies up to one pixel (0.03)
+  from the plotted value, so the point at tau = 0 reads 0.84 and is left out of the scores.

@@ -3714,6 +3714,36 @@ models:
       a few. Whole page: about 660 s (the central-difference Jacobian
       and the identifiability profiles doubled it from 310 s).
 
+  - id: B2.5
+    slug: ruckenstein-pulvermacher-sintering
+    title: "Ruckenstein and Pulvermacher (1973): what the order of metal area loss tells about sintering"
+    description: >
+      Crystallites that migrate over a support and merge lose metal area as dS/dt = -K S^n, and the paper
+      reads the mechanism from n. The page solves its population balance for unisized, log-normal and
+      two-mode fresh catalysts. Over a 2.5-fold loss of area, a single log-normal mode with a geometric
+      standard deviation up to 2 keeps the two limits of control apart, but a catalyst that starts under
+      merging control and grows into diffusion control reads order 4 as well, and the order does not fix how
+      the diffusion coefficient falls with size.
+      The capture rate behind the rate constants is solved as cylindrical surface diffusion.
+    section: B
+    status: planned
+    tier: T2
+    priority: P3
+    structures: [S11, S4]
+    phases: [gas-solid]
+    predicts: [metal area against time, apparent order of area loss, size distribution of crystallites]
+    reference:
+      authors: ["Ruckenstein, E.", "Pulvermacher, B."]
+      year: 1973
+      container: "AIChE Journal 19(2), 356-364"
+      doi: 10.1002/aic.690190222
+    pymrm_api: [construct_grad, construct_div, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: complete, note: "Figs. 1-4 are computed curves of the paper, digitised by the planner; no measured data"}
+    note: >
+      Read in full from the page images (300 ppi). The paper prints no measured data and no fresh size
+      distribution; the log-normal and two-mode starts, the fit protocol and the loss range are the page's own choices.
+    related: [B2.1, B2.3, J2.4, J2.6]
+
   - id: B2.6
     slug: poison-front-catalyst-pellet
     title: "A poison front in a catalyst pellet: can it replace a second type of site?"
