@@ -23,11 +23,14 @@ validation:
   - eq. (40) is self-checking - the salt permeability B recovered independently from each of the four salt points agrees to 2.7 %, with a trend of 2.4 % across the range (standard error 0.8 %) where a salt leak carried by the water would make it rise 2.22-fold
   - rejection predicted from A and B alone, neither fitted to the rejection data, against the four rejection markers, with the figure's resolving power measured in printed pixels
   - the pymrm concentration-polarisation film solve, wall value read on the membrane face, against its closed form, refined to show first-order convergence above the round-off floor
-  - concentration polarisation tested as an explanation for the intercept gap, with the unknown true permeability matched to the measured slope - possible on the water flux alone, excluded by the flat salt permeability
+  - concentration polarisation tested as an explanation for the intercept gap, with the unknown true permeability matched to the measured slope - possible on the water flux alone, excluded by the nearly constant salt permeability
+  - the standard error of the zero-flux intercept, with the slope covariance, against 200 000 simulated data sets with the same scatter
 
 adds: >
   The rejection panel of Figure 5 looks like a validation of the model and is
-  not one. Closing the model - A from the water flux, B from the salt flux,
+  not one. Its four markers all sit on the 100 % line, and its drawn curve is
+  not Eq. 42 with the constants of the other panels - at 400 psi it reads about
+  89 %, where they give 97.8 %. Closing the model - A from the water flux, B from the salt flux,
   rejection then fixed - predicts a rise of 0.31 percentage points across the
   measured pressure range, which is 4 px on a printed figure whose line is
   about 6 px (0.46 percentage points) thick. The markers sit 0.30 to 0.54
@@ -43,13 +46,13 @@ adds: >
   B computed from bulk would then rise 29 % across the range against a measured
   2.4 %, 35 standard errors (p below 0.001, two degrees of freedom), and the
   measured trend allows a film of at most 13 um, which moves the intercept by
-  0.3 psi. The curvature of the four water-flux points points the same way but
+  0.3 psi (two standard errors; 19 um and 0.7 psi at 95 %). The curvature of the four water-flux points points the same way but
   weakly (p = 0.09 on one degree of freedom).
 
 agreement: >
   Eq. 37 fits the four water-flux points with r^2 = 0.99981, giving
-  A = 0.0482 L/(m2 h psi) and a zero-flux intercept of 322 +/- 7 psi against the
-  ~350 psi the caption states. Eq. 40 gives B = 0.0857 L/(m2 h) with a 2.7 %
+  A = 0.0482 L/(m2 h psi) and a zero-flux intercept of 322 +/- 4 psi against the
+  ~350 psi the caption states for sea water. Eq. 40 gives B = 0.0857 L/(m2 h) with a 2.7 %
   spread across a 1.56-fold pressure range. Rejection predicted from those two
   constants is 99.39 to 99.70 % at the rejection markers' pressures; the markers
   sit 0.30 to 0.54 percentage points higher, which is agreement only in the weak
@@ -60,11 +63,13 @@ caveats: >
   One figure of a review article, four points per series, and a commercial
   membrane whose A and B are not independently known, so the fitted constants
   cannot be checked against anything external. The fitted osmotic pressure sits
-  28 psi - 3.8 standard errors with two degrees of freedom - below the caption's
-  stated value, and it is an extrapolation 279 psi beyond the nearest point.
+  28 psi - 6.6 standard errors, p = 0.02 with two degrees of freedom - below the caption's
+  stated value for sea water, and further below the osmotic pressure of the sodium
+  chloride feed, which is higher at the same salt mass; it is an extrapolation 279 psi beyond the nearest point.
   Polarisation does not explain it unless the intrinsic B falls by 25 % across
-  the range in exact step with the wall; nothing is ruled in, and the
-  discrepancy is left open rather than explained away. The film thickness is a
+  the range in exact step with the wall. The exponential of Eq. 35 and the osmotic
+  pressure of the permeate, left out of the straight line, explain about 7 psi;
+  the rest is left open. The film thickness is a
   free parameter, and the 98 um film implies a mass-transfer coefficient of
   1.5e-5 m/s, plausible only in a poorly mixed cell; the page has no apparatus
   details. The sidecar reads the three series as the same four experiments,

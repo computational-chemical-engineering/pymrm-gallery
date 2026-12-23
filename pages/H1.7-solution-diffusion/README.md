@@ -4,6 +4,22 @@ From Wijmans, J. G. & Baker, R. W., *The solution-diffusion model: a review*,
 *J. Membr. Sci.* **107**(1–2) 1–21 (1995),
 [doi:10.1016/0376-7388(95)00102-I](https://doi.org/10.1016/0376-7388(95)00102-I).
 
+**Figure 5 of Wijmans and Baker (1995) supports the solution-diffusion model
+through its two flux panels, not through its rejection panel. For one commercial
+reverse osmosis membrane fed with 3.5 % sodium chloride, over a
+1.56 <!-- claim: salt_pressure_ratio -->-fold range of pressure, the water flux is a
+straight line in pressure and the salt permeability rises by only
+2.4 % <!-- claim: B_trend_frac -->, where a salt leak carried by the water would
+make it 2.22 <!-- claim: B_convective_ratio --> times larger. The rejection follows
+from the two fluxes by a mass balance and rises by only
+0.31 <!-- claim: rejection_rise_pp --> percentage points between the markers, about
+4 <!-- claim: rejection_rise_px --> pixels on the printed figure, so its markers test
+nothing further. The water-flux line meets the pressure axis at
+322 <!-- claim: delta_pi_psi --> ± 4 <!-- claim: delta_pi_se_psi --> psi,
+28 <!-- claim: intercept_gap_psi --> psi below the osmotic pressure in the caption,
+and a salt film on the feed side does not explain that, because the salt flux would
+have shown it.**
+
 ## Contents
 
 | file | what it is |
@@ -20,7 +36,9 @@ From Wijmans, J. G. & Baker, R. W., *The solution-diffusion model: a review*,
 `A` is fitted to the water flux alone (Eq. 37) and `B` to the salt flux alone
 (Eq. 40). Rejection is then not free: the permeate concentration is fixed by
 the ratio of the two fluxes, so the third panel of Figure 5 is a **prediction**
-from the first two, and that is what makes the figure worth reproducing.
+from the first two. It is a mass balance that any membrane model obeys, not an
+independent test of the mechanism; what tests solution-diffusion is that the salt
+flux does not depend on pressure.
 
 Two results:
 
@@ -29,7 +47,11 @@ is a rise of 0.31 <!-- claim: rejection_rise_pp --> percentage points across the
 measured range: about 4 <!-- claim: rejection_rise_px --> px on a figure whose
 printed line is 6 px thick. The markers sit
 0.30 <!-- claim: marker_gap_min_pp --> to 0.54 <!-- claim: marker_gap_max_pp -->
-percentage points above the prediction, about one line width.
+percentage points above the prediction, about one line width. The curve drawn
+through that panel is not Eq. 42 with the constants of the other two: at 400 psi it
+is drawn 8.5 <!-- claim: curve_gap_400_pp --> percentage points lower than the
+97.8 <!-- claim: curve_model_400_pct --> % those constants give, and no marker
+supports it there.
 
 **Concentration polarisation, assumed away in the derivation as transcribed
 here, is quantified and excluded as the cause of the intercept gap.** The pymrm
@@ -42,7 +64,8 @@ against the stated ~350). But the salt flux would follow the wall: B computed
 from bulk would rise 29 % <!-- claim: pol_B_trend_pred --> across the range,
 against a measured 2.4 % <!-- claim: B_trend_frac -->, 35
 <!-- claim: pol_B_trend_gap_se --> standard errors. The measured trend allows a
-film of at most 13 <!-- claim: salt_delta_max_um --> µm, which moves the
+film of at most 13 <!-- claim: salt_delta_max_um --> µm (two standard
+errors; 19 <!-- claim: salt_delta_95_um --> µm at 95 %), which moves the
 intercept by 0.3 <!-- claim: salt_dpi_shift_psi --> psi. The curvature of the
 water flux points the same way only weakly (p = 0.09
 <!-- claim: curvature_gap_p --> on one degree of freedom).
@@ -57,11 +80,14 @@ depleting against a membrane it cannot cross.
 ## Open
 
 The fitted osmotic pressure sits 28 <!-- claim: intercept_gap_psi --> psi below
-the caption's stated value, 3.8 <!-- claim: intercept_gap_se --> standard errors
-of the fit with two degrees of freedom. Polarisation does not explain it unless
+the caption's stated value, 6.6 <!-- claim: intercept_gap_se --> standard errors
+of the fit (p = 0.02 <!-- claim: intercept_gap_p --> with two degrees of freedom).
+The caption's value is for sea water; the sodium chloride feed has a higher osmotic
+pressure at the same salt mass, so the gap against the feed is larger. Polarisation does not explain it unless
 the intrinsic B falls by 25 % <!-- claim: pol_B_fall_needed --> across the range
-in exact step with the wall; nothing is ruled in. The page says so rather
-than explaining it away.
+in exact step with the wall. The exponential of Eq. 35 and the osmotic pressure of
+the permeate, which the straight line leaves out, explain about
+7 <!-- claim: intercept_drop_psi --> psi; the rest stays open.
 
 ## Rebuilding the page
 
@@ -74,6 +100,31 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/H1.7-solution-diff
 
 ## Corrections
 
+- 2026-12-22: stated the zero-flux intercept as "322 +/- 7 psi" and its gap to the
+  caption as "3.8 standard errors"; that standard error left out the covariance of
+  the slope and the ordinate. It is 4 <!-- claim: delta_pi_se_psi --> psi, confirmed
+  by simulated data sets (4.3 <!-- claim: delta_pi_se_mc_psi --> psi), and the gap is
+  6.6 <!-- claim: intercept_gap_se --> standard errors.
+- 2026-12-22: stated of the rejection panel "rejection climbs with pressure and
+  flattens near 100 %, exactly as the theory says"; only the drawn curve climbs, the
+  markers do not, and at 400 psi the curve lies
+  8.5 <!-- claim: curve_gap_400_pp --> percentage points lower than Eq. 42 with the
+  constants of the flux panels.
+- 2026-12-22: stated "At pervaporation conditions, where the permeate pressure
+  approaches vacuum, the exponential must be kept."; the paper drops the exponential
+  there too (Eq. 56), and the flux follows the difference of the partial vapour
+  pressures (Eq. 61).
+- 2026-12-22: stated that "a flux measurement alone cannot separate them", of pore
+  flow and solution diffusion; that holds for the water flux at reverse osmosis
+  pressures. At high pressure the solution-diffusion flux levels off, which the paper
+  uses as evidence (its Figure 11).
+- 2026-12-22: gave the permeate-side interface condition (Eq. 30) without the
+  sorption coefficient; the right-hand side carries the factor K_i.
+- 2026-12-22: stated in the reuse advice "Nothing else on the page is specific to
+  seawater."; the intrinsic rejection 0.994 of the film model belongs to this membrane.
+  With an intrinsic rejection of 0.5 a 50 µm film gives a wall enrichment of
+  13 <!-- claim: film_wall_leaky_pct --> %, not
+  29 <!-- claim: film_wall_50um_pct --> %.
 - 2026-10-30: stated that concentration polarisation is ruled out as the cause
   of the intercept gap, because a film thick enough would halve the apparent
   permeability "which the data does not show"; that test held the true
@@ -83,7 +134,8 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/H1.7-solution-diff
   film reproduces slope and intercept. What excludes it is the salt flux: B
   computed from bulk would rise 29 % <!-- claim: pol_B_trend_pred --> across the
   range, against a measured 2.4 % <!-- claim: B_trend_frac -->, and the measured
-  trend allows at most 13 <!-- claim: salt_delta_max_um --> µm, worth
+  trend allows at most 13 <!-- claim: salt_delta_max_um --> µm (two standard errors;
+  19 <!-- claim: salt_delta_95_um --> µm at 95 %), worth
   0.3 <!-- claim: salt_dpi_shift_psi --> psi.
 - 2026-10-30: stated the wall enrichment at the highest measured flux as 25 % and
   76 % (notebook) and 23 % and 70 % (README, `meta.yaml`) for 50 and 200 µm

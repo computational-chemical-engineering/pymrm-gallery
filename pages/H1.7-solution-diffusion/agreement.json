@@ -2,7 +2,7 @@
   "page": "H1.7",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -23,9 +23,24 @@
     },
     "delta_pi_se_psi": {
       "kind": "value",
-      "value": 7.352362320761463,
+      "value": 4.291848025852849,
       "rtol": 1e-06,
       "unit": "psi"
+    },
+    "delta_pi_se_mc_psi": {
+      "kind": "value",
+      "value": 4.292305932346491,
+      "rtol": 0.005,
+      "unit": "psi",
+      "note": "standard deviation over 200 000 simulated data sets, seed 0"
+    },
+    "delta_pi_se_mc_ratio": {
+      "kind": "bound",
+      "value": 1.0001066921500679,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "Monte Carlo against the formula with the slope covariance"
     },
     "water_flux_r2": {
       "kind": "value",
@@ -138,6 +153,18 @@
       "value": 0.4580152671755725,
       "rtol": 1e-09
     },
+    "curve_model_400_pct": {
+      "kind": "value",
+      "value": 97.77430059865918,
+      "rtol": 1e-06,
+      "note": "Eq. 42 with A and B of the flux panels at 400 psi"
+    },
+    "curve_gap_400_pp": {
+      "kind": "value",
+      "value": 8.474300598659184,
+      "rtol": 1e-06,
+      "note": "the same minus the drawn rejection curve"
+    },
     "film_err_n400": {
       "kind": "value",
       "value": 8.096704118495487e-05,
@@ -186,6 +213,12 @@
       "kind": "value",
       "value": 174.90826016107297,
       "rtol": 0.0001
+    },
+    "film_wall_leaky_pct": {
+      "kind": "value",
+      "value": 12.71651572202115,
+      "rtol": 0.0001,
+      "note": "50 um film at the highest flux, intrinsic rejection 0.5"
     },
     "pol_delta_star_um": {
       "kind": "value",
@@ -240,6 +273,17 @@
       "value": 0.34299038503081647,
       "rtol": 0.001
     },
+    "salt_delta_95_um": {
+      "kind": "value",
+      "value": 18.84532118736309,
+      "rtol": 0.0001,
+      "note": "the same with the two-sided 95 % point of t on two degrees of freedom"
+    },
+    "salt_dpi_shift_95_psi": {
+      "kind": "value",
+      "value": 0.7360985752203533,
+      "rtol": 0.001
+    },
     "pol_curvature": {
       "kind": "value",
       "value": -9.065580382957101e-06,
@@ -289,8 +333,19 @@
     },
     "intercept_gap_se": {
       "kind": "value",
-      "value": 3.8348404445085515,
+      "value": 6.569462902809579,
       "rtol": 1e-06
+    },
+    "intercept_gap_p": {
+      "kind": "value",
+      "value": 0.022395322840504384,
+      "rtol": 1e-06
+    },
+    "intercept_drop_psi": {
+      "kind": "value",
+      "value": 7.182464611815533,
+      "rtol": 1e-05,
+      "note": "exponential of Eq. 35 and permeate osmotic pressure, 25 C assumed"
     },
     "intercept_extrapolation_psi": {
       "kind": "value",
@@ -414,7 +469,28 @@
       "28"
     ],
     "intercept_gap_se": [
-      "3.8"
+      "6.6"
+    ],
+    "intercept_gap_p": [
+      "0.02"
+    ],
+    "intercept_drop_psi": [
+      "7"
+    ],
+    "curve_model_400_pct": [
+      "97.8"
+    ],
+    "curve_gap_400_pp": [
+      "8.5"
+    ],
+    "film_wall_leaky_pct": [
+      "13"
+    ],
+    "salt_delta_95_um": [
+      "19"
+    ],
+    "salt_dpi_shift_95_psi": [
+      "0.7"
     ],
     "intercept_extrapolation_psi": [
       "279"
@@ -426,7 +502,10 @@
       "322"
     ],
     "delta_pi_se_psi": [
-      "7"
+      "4"
+    ],
+    "delta_pi_se_mc_psi": [
+      "4.3"
     ],
     "water_flux_r2": [
       "0.99981"
@@ -472,6 +551,33 @@
     "marker_gap_max_pp": [
       "feed 3.5 g/L (the percentage read as g/L)"
     ],
+    "curve_model_400_pct": [
+      "feed 3.5 g/L (the percentage read as g/L)",
+      "water-flux pressures read 12 psi high"
+    ],
+    "curve_gap_400_pp": [
+      "feed 3.5 g/L (the percentage read as g/L)",
+      "water-flux pressures read 12 psi high"
+    ],
+    "intercept_drop_psi": [
+      "feed 3.5 g/L (the percentage read as g/L)",
+      "molar volume of water 36 cm3/mol"
+    ],
+    "delta_pi_se_psi": [
+      "intercept standard error without the slope covariance",
+      "highest water-flux marker read 0.5 L/(m2 h) low"
+    ],
+    "intercept_gap_se": [
+      "intercept standard error without the slope covariance",
+      "water-flux pressures read 12 psi high"
+    ],
+    "intercept_gap_p": [
+      "intercept standard error without the slope covariance",
+      "water-flux pressures read 12 psi high"
+    ],
+    "delta_pi_se_mc_ratio": [
+      "intercept standard error without the slope covariance"
+    ],
     "delta_pi_psi": [
       "water-flux pressures read 12 psi high"
     ],
@@ -480,9 +586,6 @@
       "fourth salt triangle placed at the fourth circle's pressure"
     ],
     "intercept_gap_psi": [
-      "water-flux pressures read 12 psi high"
-    ],
-    "intercept_gap_se": [
       "water-flux pressures read 12 psi high"
     ],
     "intercept_extrapolation_psi": [
@@ -497,7 +600,7 @@
     "A_L_m2_h_psi": [
       "highest water-flux marker read 0.5 L/(m2 h) low"
     ],
-    "delta_pi_se_psi": [
+    "delta_pi_se_mc_psi": [
       "highest water-flux marker read 0.5 L/(m2 h) low"
     ],
     "water_flux_r2": [
@@ -581,6 +684,12 @@
     "pressure_spread_fourth_psi": [
       "fourth salt triangle placed at the fourth circle's pressure"
     ],
+    "salt_delta_95_um": [
+      "fourth salt triangle placed at the fourth circle's pressure"
+    ],
+    "salt_dpi_shift_95_psi": [
+      "fourth salt triangle placed at the fourth circle's pressure"
+    ],
     "rejection_markers_above_100": [
       "rejection axis calibrated 1 px high"
     ],
@@ -613,6 +722,9 @@
     ],
     "film_wall_200um_pct": [
       "wall condition with the rejection sign flipped (R_int = -0.994)"
+    ],
+    "film_wall_leaky_pct": [
+      "leaky membrane given R_int = 0.994"
     ],
     "film_first_order_ratio": [
       "finest grid 600 cells, read as a doubling"
