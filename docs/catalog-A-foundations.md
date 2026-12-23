@@ -76,7 +76,7 @@ constant quoted from the paper.
 | A2.4 | Tanks-in-series | Levenspiel | RTD from N stirred tanks | S1 | T0 | P1 |
 | A2.5 | Edwards–Richardson axial dispersion | *Chem. Eng. Sci.* 23 (1968) | Pe_ax in packed beds vs Re | S4 | T1 | P1 |
 | A2.6 | Gunn dispersion correlations | *Chem. Eng. Sci.* 42 (1987) | Axial + radial Pe, wide Re range | S6 | T1 | P1 |
-| A2.7 | Westerterp wave model | Westerterp, Dil'man & Kronberg, *AIChE J*/*Chem. Eng. Sci.* (1995) | Hyperbolic alternative to parabolic dispersion; no upstream signalling | S4 | T2 | P2 |
+| A2.7 | Westerterp wave model | Westerterp, Dil'man & Kronberg, *AIChE J* 41, 2013 (1995) | Hyperbolic alternative to parabolic dispersion; no upstream signalling | S5, S6 | T2 | P2 |
 | A2.8 | Zwietering segregation | *Chem. Eng. Sci.* 11 (1959) | Micromixing bounds on conversion | S1 | T0 | P2 |
 | A2.9 | Baldyga–Bourne engulfment | *Chem. Eng. Sci.* (1989) | Micromixing-limited selectivity | S1 | T1 | P2 |
 | A2.10 | Compartment models from CFD | Bezzo & Macchietto (2004) | Reduced-order mixing from CFD fields | S7 | T2 | P3 |

@@ -1019,7 +1019,7 @@ models:
       - describe_bc
       - interp_cntr_to_stagg_tvd
     data: {tier: 6, method: analytical, status: complete}
-    related: [A2.2, A2.3, A2.4, A2.5, A2.6, D1.2]
+    related: [A2.2, A2.3, A2.4, A2.5, A2.6, A2.7, D1.2]
     note: >
       Covers A2.2. Wehner & Wilhelm's eq. (20) for the reaction section is
       algebraically identical to Danckwerts' eq. (33) and they say so on p. 91,
@@ -1312,6 +1312,7 @@ models:
     - A2.1
     - A2.3
     - A2.6
+    - A2.7
     - A2.2
     - D1.2
     note: >
@@ -1398,6 +1399,7 @@ models:
       - A2.5
       - A2.1
       - A2.3
+      - A2.7
       - A3.4
     note: >
       The headline is structural and comes from printed constants only: eq. (3) gives
@@ -1673,7 +1675,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5]
+    related: [A2.1, A2.5, A2.7]
 
   - id: A3.1
     slug: whitman-two-film
