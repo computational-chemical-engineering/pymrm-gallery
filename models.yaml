@@ -6681,15 +6681,15 @@ models:
     slug: stirred-tank-sulfite-reactor
     title: "Van 't Riet (1979): the sulfite method as a stirred-tank gas-liquid reactor"
     description: >
-      A stirred gas-liquid tank with absorption followed by liquid reaction: where van 't Riet's
-      sulfite method reads eq. 9's kLa without its kinetics, from a film coupled to the tank
-      (pymrm). Inside the review's own window the band of rate constants that reads eq. 9 to
-      within its tighter accuracy bound is W = 54.548 <!-- claim: m1_tol20_W_T --> wide for a first-order
-      reaction and 20.429 <!-- claim: m2_tol20_W_T --> for the second order at the test condition;
-      the one printed shift of k_R fits over the whole window in 2 <!-- claim: fits_whole_box_count -->
-      of four cases. At a bulk of 1 % of saturation the film carries most of the reaction only for
-      the second order; for the first order the bulk must fall below 0.0013211 <!-- claim: m1_film50_ub_T --> of
-      saturation. The second-order 20 % verdict at the test condition reverses for a diffusivity
+      A stirred gas-liquid tank with absorption followed by liquid reaction: the sulfite method for
+      measuring kLa, as reviewed by van 't Riet, computed with a film coupled to the tank (pymrm). At the
+      test condition the band of rate constants in which the method reads eq. 9's kLa to within 20 %
+      without its kinetics is W = 54.548 <!-- claim: m1_tol20_W_T --> wide for a first-order reaction and
+      20.429 <!-- claim: m2_tol20_W_T --> for the second order; it is at least as wide as the one printed
+      shift of k_R, a factor 25, over the whole window in 2 <!-- claim: fits_whole_box_count --> of four
+      cases (two orders, 20 and 40 %). At the test condition and a bulk of 1 % of saturation the film
+      carries most of the reaction for the second order only; for the first order the bulk must fall
+      below 0.0013211 <!-- claim: m1_film50_ub_T --> of saturation there. The second-order 20 % verdict at the test condition reverses for a diffusivity
       below 1.5518e-09 <!-- claim: m2_tol20_D_flip_T --> m2/s.
     section: F
     status: published

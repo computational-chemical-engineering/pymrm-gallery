@@ -27,19 +27,21 @@
 # **Catalog ID:** `F2.6` · **Structures:** `S1` (well-mixed tank), `S7` (gas-liquid
 # exchange through a film) · **Tier:** T1
 #
-# The sulfite method measures $k_\mathrm{L}A$ in a stirred tank by letting the
-# absorbed oxygen react with sodium sulfite in the liquid. The tank is then a
-# gas-liquid reactor, and what it reports depends on where the reaction happens:
-# in the bulk, in the film at the interface, or in both. Van 't Riet's 1979 review
-# judges the method "even more restricted" than the others because the apparent
-# $k_\mathrm{L}A$ must be converted with a rate constant and an order that are
-# hard to know. This page builds the reactor (a film coupled to the tank bulk)
-# and asks a narrower question with numbers: inside the review's own window of
-# power input and gas velocity, is there a band of rate constants in which the
-# method reads eq. 9's $k_\mathrm{L}A$ within the review's 20-40 % accuracy
-# without any conversion, how wide is that band, and does the one printed shift
-# of the rate constant fit inside it? For a first-order reaction the reactor has
-# a closed form; for the second order the review names, pymrm solves it.
+# The sulfite method measures the mass transfer coefficient $k_\mathrm{L}A$ of a stirred, gassed
+# tank by letting the absorbed oxygen react with dissolved sodium sulfite. Van 't Riet's 1979 review
+# calls it "even more restricted" than the other methods; its conclusions are that the reaction
+# kinetics must be established for each experiment and that the liquid represents only strong ionic
+# solutions. This page tests the first point with a textbook model, a liquid film coupled to a
+# well-mixed tank. **When the reaction is neither too slow nor too fast, the reading needs no
+# conversion with a rate constant: at the test condition the model reads $k_\mathrm{L}A$ to within
+# 20 % for rate constants that span a factor of 55 if the reaction is first order in oxygen, and a
+# factor of 20 if it is second order.** Both widths rest on an assumed oxygen diffusivity (2.0e-9
+# m²/s) and on the review's film coefficient of 4e-4 m/s, and the review prints no rate constant, so
+# the page cannot say which published measurements were inside this band.
+#
+# The test condition T is the middle of the review's range of power input (eq. 9, its correlation
+# for $k_\mathrm{L}A$) at the gas velocity of its Figure 4 sulfite line. For a first-order reaction
+# the reactor has a closed form; for the second order pymrm solves it.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -110,9 +112,9 @@ def brk(row, metric, broken):
 # places for the reaction. A slow reaction runs in the bulk, the bulk is not
 # empty and the method under-reads. A fast reaction runs in the film, the
 # absorption is enhanced and the method over-reads. In between there is a band of
-# rate constants where neither matters to within a stated accuracy. The page
-# computes that band from a film model coupled to the tank (not in the review)
-# using only numbers the review prints, plus one assumed diffusivity, and tests
+# rate constants where their sum stays within a stated accuracy. The page
+# computes that band from a film model coupled to the tank (a textbook
+# model, not in the review) using only numbers the review prints, plus one assumed diffusivity, and tests
 # three things against the review's own window: the band's width
 # $W = k_\mathrm{hi}/k_\mathrm{lo}$, whether the printed 25-fold shift fits in
 # it, and whether a nil bulk does imply a reaction in the boundary layer.
@@ -143,7 +145,15 @@ def brk(row, metric, broken):
 # writes the oxygen diffusivity $D_m$ (code `D`). $A$ is the specific contact area
 # per unit liquid volume; $k_R$ is printed without a unit.
 #
-# ### The page's reactor model (not in the review)
+# ### The reactor model (from a textbook, not in the review)
+#
+# A film coupled to a well-mixed tank is a textbook model. For a first-order reaction Bird, Stewart
+# and Lightfoot (*Transport Phenomena*, 2nd ed., 2002, Example 18.4-1, pp. 555-557) give the closed
+# form used here, their eqs. 18.4-17 and 18.4-18 with $V/(S\delta) = \mathrm{Al} - 1$. Their Example
+# 22.5-2 (pp. 695-696) applies it to the sulfite method and notes "a substantial region of parameter
+# space" in which the oxygen is absorbed as fast as by physical absorption into an oxygen-free tank.
+# Computed here in addition: the width of that region inside the review's window, the second-order
+# reaction, and the film's share of the reaction.
 #
 # Well-mixed liquid (S1); gas uniform at $C^{\ast}$; exchange through a stagnant film
 # of thickness $\delta = D_m/k_\mathrm{L}$ (S7); steady; sulfite in excess so the
@@ -167,7 +177,7 @@ def brk(row, metric, broken):
 # $W = \mathrm{Ha}^2_\mathrm{hi}/\mathrm{Ha}^2_\mathrm{lo} = k_\mathrm{hi}/k_\mathrm{lo}$
 # needs no value of $k_R$, $C^{\ast}$ or the catalyst level, and does not depend on how
 # $\mathrm{Ha}$ is normalised (the factor $2/(m+1)$ of the Hikita-Asai form cancels).
-# The one group that sets $W$ is $\mathrm{Al}$, from eq. 9, $k_\mathrm{L}$ and $D_m$.
+# For a given order and tolerance the one group that sets $W$ is $\mathrm{Al}$, from eq. 9, $k_\mathrm{L}$ and $D_m$.
 #
 # | symbol | code | meaning |
 # | --- | --- | --- |
@@ -192,7 +202,10 @@ def brk(row, metric, broken):
 #
 # - $D_m$ (not printed): it enters only through $\mathrm{Al}$, so instead of
 #   sweeping an invented range the page prints the $D_m$ at which each box verdict
-#   flips (R4);
+#   flips (R4).
+#   The assumed value is close to that in water. Kloeckner et al. (2013, *J. Biol. Eng.* 7, 28, Table 1) list 
+#   1.90e-9 in 0.5 M and 1.69e-9 m²/s in 1 M sodium sulfite at 25 °C, about 1.8e-9 at Figure 4's 0.79 M; the flips
+#   at 1.55e-9 and 1.62e-9 m²/s lie not far below that;
 # - $A$ per unit liquid volume (per dispersion volume multiplies $\mathrm{Al}$ by
 #   $1 - \varepsilon$, which is the same as $D_m/(1-\varepsilon)$: the same flip
 #   table applies, and no holdup value is invented);
@@ -247,7 +260,7 @@ for k, v in {**P0, "tol": TOLS, "orders": ORD, "kL_floor": KL_FLOOR}.items():
 # ## The data
 #
 # Nothing on this page is measured: there is no figure to digitise for the sulfite
-# reactor (the review's Figure 4 shows Reith and Beek's areas converted with
+# reactor (the review's Figure 4 shows Reith and Beek's results converted with
 # $k_\mathrm{L}$, not reactor readings). The page uses two kinds of rows.
 #
 # | file | page | what it is |
@@ -589,7 +602,10 @@ FIT_BOX = [VAL[f"box_{tg(m, t)}_kL{KT}_margin_Almin_over_Al25"] for m in ORD for
 display(Markdown(
     "\n".join(rows) + "\n\n"
     f"At T the printed shift of {P0['F']:.0f} fits inside the band in "
-    f"{sum(w >= P0['F'] for w in FIT_T)} of {len(FIT_T)} cases; over the whole box, in "
+    f"{sum(w >= P0['F'] for w in FIT_T)} of {len(FIT_T)} cases. Fits means only that $W$ is at least {P0['F']:.0f}: the reading stays in the band through a "
+    f"{P0['F']:.0f}-fold fall of $k_R$ only if $k_R$ starts within a factor $W$/{P0['F']:.0f} of the upper edge, which at T is "
+    f"{VAL[f'{tg(1, TOLS[0])}_W_T'] / P0['F']:.1f} ($m = 1$, {TOLS[0]:.0%}), {VAL[f'{tg(1, TOLS[1])}_W_T'] / P0['F']:.1f} ($m = 1$, {TOLS[1]:.0%}) and "
+    f"{VAL[f'{tg(2, TOLS[1])}_W_T'] / P0['F']:.1f} ($m = 2$, {TOLS[1]:.0%}). Over the whole box the shift fits in "
     f"{sum(x >= 1 for x in FIT_BOX)} of {len(FIT_BOX)} (both at {TOLS[1]:.0%}, where "
     f"$\\mathrm{{Al}}_{{\\min}}/\\mathrm{{Al}}_{{25}}$ = "
     f"{VAL[f'box_{tg(1, TOLS[1])}_kL{KT}_margin_Almin_over_Al25']:.2f} and "
@@ -641,7 +657,7 @@ display(Markdown(
     f"{VAL['m2_nil05_film_share_T']:.3f} (first order {VAL['m1_nil05_film_share_T']:.3f}). "
     f"Where the film does carry "
     f"half, the method reads {VAL['m1_film50_phi_T']:.2f} and {VAL['m2_film50_phi_T']:.2f} "
-    f"times the true $k_\\mathrm{{L}}A$: beyond the {TOLS[1]:.0%} band for both orders.\n\n"
+    f"times the true $k_\\mathrm{{L}}A$: beyond the {TOLS[1]:.0%} band at T for both orders.\n\n"
     "What flips these verdicts is $\\mathrm{Al}$ (the film share at the nil point falls as "
     "$\\mathrm{Al}$ grows; the flip points are roots). For $m = 1$ the film carries more than "
     f"half only below $\\mathrm{{Al}}$ = {VAL['nil_flip_Al_m1']:.1f}, which the box's "
@@ -1139,11 +1155,15 @@ display(Markdown(
 # %% [markdown]
 # ## Reuse
 #
-# - Another reactor with absorption and a liquid reaction in a stirred tank: change
-#   the rate in `FilmTank.solve` (the residual and its derivative in `_power`) and
-#   the bulk balance; the bordered structure with `shapes_d` carries over unchanged.
-# - Another $k_\mathrm{L}A$ correlation or window: change `P0` (`K`, `alpha`, `beta`,
-#   `pv_box`, `vs_box`); the box share assumes a power law.
+# - Another reactor with absorption and a liquid reaction in a stirred tank: change the
+#   rate and its derivative in `_power`, which `FilmTank.solve` uses in the film and in
+#   the bulk, and the bulk balance if the tank differs. `SulfiteTank` takes the closed
+#   first-order solution for `m = 1`: pass `m1_route="pymrm"` there, or the new rate is
+#   not used.
+# - Another $k_\mathrm{L}A$ power law or window: give `SulfiteTank` a copy of `P0` with
+#   `K`, `alpha`, `beta`, `pv_T`, `vs_T`, `pv_box` and `vs_box` changed, and call
+#   `conditions`, `band` and `box`. Do not change `P0` in the notebook: its check values
+#   and several of its sentences belong to eq. 9.
 # - Another diffusivity or contact-area basis: the flip table of R4 already gives
 #   the verdicts as functions of $D_m$ (or $D_m/(1-\varepsilon)$).
 # - Related pages: `A3.7` (eqs. 8 and 9, the gassing-out column), `F3.1` to `F3.3`
