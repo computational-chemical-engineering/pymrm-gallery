@@ -26,12 +26,12 @@
 #
 # **Catalog ID:** `E2.7` · **Structures:** `S2`, `S7`, `S10` · **Tier:** T1
 #
-# **For the Fig. 7 riser of Pugsley and Berruti (1996), the printed annulus velocity "0.33 m/s" comes out, among the
-# readings tried, only when the core solids flux is averaged over the core area, where the mass balance needs it per
-# unit riser area.** With the flux per unit riser area the model gives at most 0.075 m/s, across all roundings and
-# readings tried. What the authors' program did is not known. Exact continuity gives acceleration lengths of 1.95 and
-# 2.64 m, respectively; a search tolerance of a thousandth of a metre per second, not printed in the paper, stops at
-# 87 and 72 % of these. The page compares with numbers printed in the paper, not measurements.
+# **For the Fig. 7 riser of Pugsley and Berruti (1996), the printed mean velocity of the particles falling at the
+# wall, "0.33 m/s", comes out, among the readings tried, only when the core solids flux is averaged over the core
+# area, as the paper's text describes.** The mass balance needs that flux per unit riser area, which gives at most
+# 0.075 m/s. The acceleration length depends on an unprinted search tolerance: a thousandth of a metre per second
+# gives 87 % of 1.95 m (core-area flux) or 72 % of 2.64 m (riser-area flux), the lengths at zero tolerance. The page
+# compares with printed numbers, not measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -194,8 +194,8 @@ def say(text, **v):
 # - Eq 6 as printed, $U_{g,c} = U_o/\phi_s$; the other readings are scored.
 # - tol2 = 1e-3 m/s for the headline length, with 1e-2 and 1e-4 beside it (the paper prints no value).
 # - B89: $\varepsilon_{avg}$ from P96 eq 3 (B89 needs a measured one, none printed), $U_t = V_t$, and
-#   $\varepsilon_{mf}$ in [0.40, 0.50] (B89 prints no number for it; the annulus of its Fig. 2 is drawn at a higher voidage,
-#   so the R2 bounds hold for this window).
+#   $\varepsilon_{mf}$ in [0.40, 0.50] (B89 prints no number for it; the annulus of its Fig. 2 (p. 1012) is drawn at a higher voidage,
+#   and the R2 bounds are not run there).
 # - The pymrm grid clusters cells at the inlet (below); the verdict thresholds and validation bounds were fixed in the plan
 #   before the run, the grid after it (see V1, V2).
 
@@ -313,7 +313,7 @@ _v0d = float(F7.loc[F7["quantity"].str.contains("maximum"), "value"].iloc[0])
 say("The drawn Fig. 7 model curve (digitised, centreline about <<v0d:.2f>> m/s, read error about <<ferr>> m/s; no "
     "claim rests on it) does not agree with the text under any reading in the table: eq 6 as printed puts the "
     "centreline at <<v0:.3f>> m/s; in Fig. 7 only $U_{g,c} = U_o\\phi_s$ comes near the drawing, and under it the literal "
-    "annulus velocity is at least <<mm:.3f>> m/s. Fig. 8 (p. 65), which the page does not use, speaks for eq 6 as printed: its drawn "
+    "annulus velocity is at least <<mm:.3f>> m/s. Fig. 8 (p. 65), whose curves the page does not digitise, speaks for eq 6 as printed: its drawn "
     "centreline velocities rise with the solids flux, while the text says the core radius decreases with the flux. That is what "
     "$U_o/\\phi_s$ gives, whereas $U_o\\phi_s$ would fall with $\\phi_s$. The page uses eq 6 as printed (CHOSEN) and uses the "
     "drawing only to compare the centreline velocities. At $V_t$ = 0.3 and 0.9 m/s (not a corner) the literal value is <<a:.4f>> and <<b:.4f>> m/s.",
@@ -681,8 +681,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - Another riser: call `model.developed` with its $U_o$, $G_s$, $\rho_s$, $D_t$, $V_t$ and core radius, and choose the
-#   slip factor. The default, eq 1b, is the paper's proposal for risers wider than 0.25 m at $U_o$ below 5 m/s (p. 59);
+# - Another riser: call `model.developed` with its $U_o$, $G_s$, $\rho_s$, $D_t$, $V_t$ and the ratio $r_c/R$ (not the core
+#   radius in metres), pass `basis="consistent"` (the default is the core-area average), and choose the slip factor. The default, eq 1b, is the paper's proposal for risers wider than 0.25 m at $U_o$ below 5 m/s (p. 59);
 #   outside that range pass `eq="1a"`. Check that `epsa` is below `epsc`: outside that range the default can return an
 #   annulus more dilute than the core. The model takes $r_c/R$ as an input; solving
 #   it from eq 17 needs a solids-wall friction factor.

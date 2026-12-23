@@ -55,6 +55,8 @@ def developed(U, Gs, rhos, Dt, Vt, x, eq="1b", basis="literal", ugc="div", m=M_E
     basis : {'literal', 'consistent'}
         G_c in eqs 24-26: 'literal' the core-area average of eq 8 ("in the same way" as eq 22), 'consistent' the
         core flux per unit riser area, the basis on which eq 25 is a mass balance.
+        Only 'consistent' closes the mass balance; the default 'literal' is the basis that reproduces the printed
+        0.33 m/s and, in a model of your own, overstates the annulus velocity and the downflow.
     ugc : {'div', 'mul', 'none', 'x'}
         Reading of eq 6 (see :func:`ugc_of`).
     m : float
