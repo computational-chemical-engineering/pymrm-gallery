@@ -2,7 +2,7 @@
   "page": "A2.5",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -178,6 +178,29 @@
       "value": 0.019257314518971697,
       "rtol": 0.0001
     },
+    "eq15_refit_mean_abs_dev": {
+      "kind": "value",
+      "value": 0.1965490962170908,
+      "rtol": 0.001,
+      "note": "gamma and eddy coefficient refitted"
+    },
+    "eq15_refit_eddy_coefficient": {
+      "kind": "value",
+      "value": 0.31588985876096687,
+      "rtol": 0.001
+    },
+    "eq18_over_sinclair_potter_low_end": {
+      "kind": "value",
+      "value": 3.2527988158869015,
+      "rtol": 0.0001,
+      "note": "Re = 1.12, Figure 10"
+    },
+    "eq18_over_sinclair_potter_re35": {
+      "kind": "value",
+      "value": 2.135740486352977,
+      "rtol": 0.0001,
+      "note": "Re = 3.5, Figure 10"
+    },
     "beta_refit_gamma_fixed": {
       "kind": "value",
       "value": 8.98005941788986,
@@ -303,6 +326,19 @@
       "kind": "value",
       "value": 4.495739173638581,
       "rtol": 0.0001
+    },
+    "appendix_b_D_ratio": {
+      "kind": "value",
+      "value": 0.7500000000000493,
+      "rtol": 0.0001,
+      "note": "their Eqs. 20 to 23 at u dt/dx = 0.5, n = 400"
+    },
+    "appendix_b_prediction_gap": {
+      "kind": "bound",
+      "value": 4.929390229335695e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "D_hat/D_L against 1 - (u dt/dx)^2: a linear scheme with exact second moments"
     },
     "moment_recovery_rel_err_n3200": {
       "kind": "value",
@@ -437,6 +473,68 @@
       "kind": "value",
       "value": 3.357537233699346,
       "rtol": 0.0001
+    },
+    "fig8_departure_over_umf_diakon": {
+      "kind": "value",
+      "value": 0.2827667143733387,
+      "rtol": 0.0001,
+      "note": "first Figure 8 marker above 1.2 times the plateau"
+    },
+    "fig8_departure_over_umf_sand": {
+      "kind": "value",
+      "value": 0.3427232716650438,
+      "rtol": 0.0001,
+      "note": "first Figure 8 marker above 1.2 times the plateau"
+    },
+    "fig8_departure_over_umf_glass": {
+      "kind": "value",
+      "value": 0.5519999999999999,
+      "rtol": 0.0001,
+      "note": "first Figure 8 marker above 1.2 times the plateau"
+    },
+    "fig8_max_over_eq17": {
+      "kind": "value",
+      "value": 3.96823794495304,
+      "rtol": 0.0001,
+      "note": "largest over the three fine materials"
+    },
+    "fig15_lag_over_width": {
+      "kind": "value",
+      "value": 0.21052805763722252,
+      "rtol": 0.001,
+      "note": "read from Figure 15, reading error 0.02"
+    },
+    "fig15_height_ratio": {
+      "kind": "value",
+      "value": 0.8237875048368921,
+      "rtol": 0.001,
+      "note": "read from Figure 15, reading error 0.00"
+    },
+    "fig15_resid": {
+      "kind": "value",
+      "value": 0.4189039548379683,
+      "rtol": 0.001,
+      "note": "read from Figure 15, reading error 0.02"
+    },
+    "slow_case_lag_over_width": {
+      "kind": "value",
+      "value": 0.01511795561747952,
+      "rtol": 0.05
+    },
+    "split_scan_lag_over_width_max": {
+      "kind": "value",
+      "value": 0.08485464021524558,
+      "rtol": 0.05
+    },
+    "split_scan_height_at_lag_max": {
+      "kind": "value",
+      "value": 0.9277928400757063,
+      "rtol": 0.01
+    },
+    "fig15_lag_over_scan_max": {
+      "kind": "value",
+      "value": 2.4810435481570465,
+      "rtol": 0.05
     },
     "flux_scan_sign_ok": {
       "kind": "exact",
@@ -649,7 +747,32 @@
       "rtol": 0.0001
     }
   },
-  "quoted": {},
+  "quoted": {
+    "eq18_vs_fig9_mean_abs_dev": [
+      "11.75 %"
+    ],
+    "n_fig9_markers": [
+      "55"
+    ],
+    "eq18_pe_max": [
+      "3.19"
+    ],
+    "eq18_re_at_pe_max": [
+      "3.2"
+    ],
+    "eq18_over_sinclair_potter_low_end": [
+      "3.3"
+    ],
+    "eq18_over_sinclair_potter_re35": [
+      "2.1"
+    ],
+    "fig8_max_over_eq17": [
+      "4.0"
+    ],
+    "upwind_n400_over_true": [
+      "4.5"
+    ]
+  },
   "breaks": {
     "n_fig9_markers": [
       "the fused marker at Re = 1.79 included"
@@ -743,6 +866,18 @@
     ],
     "null_molecular_mean_abs_dev": [
       "Eq. (18) 1st coefficient read as 0.3"
+    ],
+    "eq15_refit_eddy_coefficient": [
+      "every marker 5 px higher (ink centroid vs box)"
+    ],
+    "eq15_refit_mean_abs_dev": [
+      "the fused marker at Re = 1.79 included"
+    ],
+    "eq18_over_sinclair_potter_low_end": [
+      "the Sinclair and Potter line read 4 px higher"
+    ],
+    "eq18_over_sinclair_potter_re35": [
+      "the Sinclair and Potter line read 4 px higher"
     ],
     "shift_mad_largest_move": [
       "ordinate calibration read as 60.456 px per decade"
@@ -898,6 +1033,33 @@
     "sigma_over_tbar_short": [
       "the sand row's voidage (0.42) for the 0.0097 cm beads"
     ],
+    "fig8_departure_over_umf_diakon": [
+      "departure taken at twice the plateau"
+    ],
+    "fig8_departure_over_umf_sand": [
+      "departure taken at twice the plateau"
+    ],
+    "fig8_departure_over_umf_glass": [
+      "departure taken at twice the plateau"
+    ],
+    "fig8_max_over_eq17": [
+      "gamma read as 0.63"
+    ],
+    "fig15_lag_over_width": [
+      "computed points of Figure 15 5 px later"
+    ],
+    "fig15_resid": [
+      "computed points of Figure 15 5 px later"
+    ],
+    "fig15_height_ratio": [
+      "computed points of Figure 15 5 px higher"
+    ],
+    "appendix_b_D_ratio": [
+      "Appendix B scheme, record cut off at 65 % of its length"
+    ],
+    "appendix_b_prediction_gap": [
+      "Appendix B scheme, record cut off at 65 % of its length"
+    ],
     "flux_scan_sign_ok": [
       "exchange coefficient doubled in the bed after kappa is tuned"
     ],
@@ -917,6 +1079,18 @@
       "exchange coefficient doubled in the bed after kappa is tuned"
     ],
     "fast_case_resid": [
+      "exchange coefficient doubled in the bed after kappa is tuned"
+    ],
+    "slow_case_lag_over_width": [
+      "exchange coefficient doubled in the bed after kappa is tuned"
+    ],
+    "split_scan_lag_over_width_max": [
+      "exchange coefficient doubled in the bed after kappa is tuned"
+    ],
+    "split_scan_height_at_lag_max": [
+      "exchange coefficient doubled in the bed after kappa is tuned"
+    ],
+    "fig15_lag_over_scan_max": [
       "exchange coefficient doubled in the bed after kappa is tuned"
     ],
     "symmetric_pulse_slow_lag": [
