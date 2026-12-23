@@ -1094,6 +1094,85 @@
       "structural": true,
       "note": "number of printed entries compared"
     },
+    "t7_B_beyond_eq19": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.09507193903538491,
+      "min_margin": 0.0001
+    },
+    "t7_B_below_eq21": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.11015853694465727,
+      "min_margin": 0.0001
+    },
+    "t7_D_beyond_eq21": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.09832166401496023,
+      "min_margin": 0.0001
+    },
+    "t7_B_eq19_lo_um": {
+      "kind": "value",
+      "value": 458.281210190579,
+      "rtol": 1e-06
+    },
+    "t7_B_eq19_hi_um": {
+      "kind": "value",
+      "value": 475.76782988242104,
+      "rtol": 1e-06
+    },
+    "t7_B_eq21_lo_um": {
+      "kind": "value",
+      "value": 1168.7475164722891,
+      "rtol": 1e-06
+    },
+    "t7_B_eq21_hi_um": {
+      "kind": "value",
+      "value": 1188.595643894373,
+      "rtol": 1e-06
+    },
+    "t7_B_size_lo_mm": {
+      "kind": "value",
+      "value": 0.521,
+      "rtol": 1e-06
+    },
+    "t7_B_size_hi_mm": {
+      "kind": "value",
+      "value": 1.04,
+      "rtol": 1e-06
+    },
+    "bd19_um_rho2650": {
+      "kind": "value",
+      "value": 457.0019826006948,
+      "rtol": 1e-06
+    },
+    "bd21_um_rho2650": {
+      "kind": "value",
+      "value": 1167.2748818047191,
+      "rtol": 1e-06
+    },
+    "t7_mcgaw_rho": {
+      "kind": "value",
+      "value": 2650.0,
+      "rtol": 1e-06
+    },
+    "bd19_mm_rho2650": {
+      "kind": "value",
+      "value": 0.4570019826006948,
+      "rtol": 1e-06
+    },
+    "bd21_mm_rho2650": {
+      "kind": "value",
+      "value": 1.1672748818047192,
+      "rtol": 1e-06
+    },
+    "boundary_numbers_undecided": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.0019447909892420512,
+      "min_margin": 0.0001
+    },
     "eq15_within": {
       "kind": "exact",
       "value": 4,
@@ -1311,6 +1390,7 @@
       "t6_wenyu_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "t6_wenyu_C1 33.7 -> 25.7 (Richardson's C1 read into Wen and Yu's row)"
     ],
     "t6_richardson_half_ratio": [
@@ -1324,7 +1404,8 @@
       "t6_richardson_C1 25.7 -> 28.27",
       "t6_richardson_C2 0.0365 -> 0.04015",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "t6_saxenavogel_half_ratio": [
       "t6_saxenavogel_C1 25.28 -> 27.808",
@@ -1337,7 +1418,8 @@
       "t6_saxenavogel_C1 25.28 -> 27.808",
       "t6_saxenavogel_C2 0.0571 -> 0.06281",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "t6_babu_half_ratio": [
       "t6_babu_C1 25.25 -> 27.775",
@@ -1350,7 +1432,8 @@
       "t6_babu_C1 25.25 -> 27.775",
       "t6_babu_C2 0.0651 -> 0.07161",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "t6_grace_half_ratio": [
       "t6_grace_C1 27.2 -> 29.92",
@@ -1363,7 +1446,8 @@
       "t6_grace_C1 27.2 -> 29.92",
       "t6_grace_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "t6_chitester_half_ratio": [
       "t6_chitester_C1 28.7 -> 31.57",
@@ -1376,7 +1460,8 @@
       "t6_chitester_C1 28.7 -> 31.57",
       "t6_chitester_C2 0.0494 -> 0.05434",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "ArBD_grace": [
       "t6_grace_C1 27.2 -> 29.92",
@@ -1398,25 +1483,29 @@
       "t6_richardson_C1 25.7 -> 28.27",
       "t6_richardson_C2 0.0365 -> 0.04015",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "dBD_richardson_hi": [
       "t6_richardson_C1 25.7 -> 28.27",
       "t6_richardson_C2 0.0365 -> 0.04015",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "dBD_grace_lo": [
       "t6_grace_C1 27.2 -> 29.92",
       "t6_grace_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "dBD_grace_hi": [
       "t6_grace_C1 27.2 -> 29.92",
       "t6_grace_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "eq21_intervals_straddle": [
       "t6_richardson_C1 25.7 -> 28.27",
@@ -1425,7 +1514,8 @@
       "t6_grace_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
       "eq21_dstar 53 -> 58.3",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "dstar_of_Ar_20000": [
       "chenpei_Ar 20,000 -> 22000"
@@ -1540,6 +1630,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -1550,6 +1641,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45"
     ],
     "eq19_exact_500": [
@@ -1561,6 +1653,7 @@
       "eq19_x_lo 500 -> 550",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -1578,6 +1671,7 @@
       "eq19_x_hi 1e4 -> 11000",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -1591,6 +1685,7 @@
       "eq18_eps_mf 0.42 -> 0.462",
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45"
     ],
     "eq19_b_one_over_sqrt2_halfunits": [
@@ -1599,6 +1694,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq19_b 219 -> 240.9",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45"
     ],
     "eq19_b_eps_multiplying": [
@@ -1608,6 +1704,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45"
     ],
     "eq19_dstar_T": [
@@ -1620,6 +1717,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
       "eq15_T_K 298 -> 293 (air temperature)",
@@ -1638,6 +1736,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
       "air viscosity -> 18.0 uPa s",
@@ -1655,7 +1754,8 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "x_cross_19_21_exact": [
       "eq18_ub_coef 0.711 -> 0.7821",
@@ -1665,8 +1765,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "x_cross_closed_gap": [],
     "x_cross_19_21_printed": [
@@ -1682,8 +1784,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "x_cross_19_21_C_hi": [
       "eq18_ub_coef 0.711 -> 0.7821",
@@ -1693,13 +1797,16 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "x_cross_minus_2b_gap": [],
     "x_cross_n_below_500": [
       "eq18_ub_coef 0.711 -> 0.7821",
       "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
     ],
@@ -1712,8 +1819,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "eps_mf_for_cross_500": [
       "eq18_ub_coef 0.711 -> 0.7821",
@@ -1723,7 +1832,9 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq18_db_over_dp 100 -> 200",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "db_over_dp_for_cross_500": [
       "eq18_ub_coef 0.711 -> 0.7821",
@@ -1733,7 +1844,8 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "x_cross_19_chenpei27": [
       "eq18_ub_coef 0.711 -> 0.7821",
@@ -1744,6 +1856,7 @@
       "chenpei_dstar 27 -> 29.7",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -1756,6 +1869,7 @@
       "bg_dstar 46 -> 50.6",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -1768,8 +1882,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "ratio_21_over_19_1e4": [
       "eq18_ub_coef 0.711 -> 0.7821",
@@ -1780,8 +1896,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "ratio_21_over_19_T": [
       "eq15_T_K 298 -> 327.8",
@@ -1793,8 +1911,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "eq15_T_K 298 -> 293 (air temperature)",
       "A_rho_p 2500 -> 2600",
       "A_M_air 0.0289647 -> 0.029",
@@ -1810,8 +1930,10 @@
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "eq15_T_K 298 -> 293 (air temperature)",
       "A_rho_p 2500 -> 2600",
       "A_M_air 0.0289647 -> 0.029",
@@ -1820,7 +1942,8 @@
     "eq20_root_gap": [
       "eq20_Remf_over_C1 2 -> 2.2",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "eq16_Ar_coef": [
       "eq16_coef 101 -> 111.1"
@@ -1904,6 +2027,7 @@
       "eq20_prefactor 2 -> 2.2",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "eq16_exp -0.425 -> -0.43"
     ],
     "x_min_ratio_19_16": [
@@ -1914,6 +2038,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "eq16_exp -0.425 -> -0.43"
     ],
@@ -1928,6 +2053,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
       "eq16_exp -0.425 -> -0.43"
@@ -2338,6 +2464,7 @@
       "t6_wenyu_dBD 61 -> 67.1",
       "eq20_prefactor 2 -> 2.2",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "t6_wenyu_C1 33.7 -> 25.7 (Richardson's C1 read into Wen and Yu's row)"
     ],
     "hu_t6_richardson_half_ratio": [
@@ -2354,7 +2481,8 @@
       "t6_richardson_C2 0.0365 -> 0.04015",
       "t6_richardson_dBD 53 -> 58.3",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_t6_saxenavogel_half_ratio": [
       "t6_saxenavogel_C1 25.28 -> 27.808",
@@ -2370,7 +2498,8 @@
       "t6_saxenavogel_C2 0.0571 -> 0.06281",
       "t6_saxenavogel_dBD 45 -> 49.5",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_t6_babu_half_ratio": [
       "t6_babu_C1 25.25 -> 27.775",
@@ -2386,7 +2515,8 @@
       "t6_babu_C2 0.0651 -> 0.07161",
       "t6_babu_dBD 43 -> 47.3",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_t6_grace_half_ratio": [
       "t6_grace_C1 27.2 -> 29.92",
@@ -2402,7 +2532,8 @@
       "t6_grace_C2 0.0408 -> 0.04488",
       "t6_grace_dBD 53 -> 58.3",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_t6_chitester_half_ratio": [
       "t6_chitester_C1 28.7 -> 31.57",
@@ -2418,21 +2549,24 @@
       "t6_chitester_C2 0.0494 -> 0.05434",
       "t6_chitester_dBD 51 -> 56.1",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_eq21_dstar_grace": [
       "t6_grace_C1 27.2 -> 29.92",
       "t6_grace_C2 0.0408 -> 0.04488",
       "eq20_prefactor 2 -> 2.2",
       "eq21_dstar 53 -> 58.3",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_eq21_dstar_richardson": [
       "t6_richardson_C1 25.7 -> 28.27",
       "t6_richardson_C2 0.0365 -> 0.04015",
       "eq20_prefactor 2 -> 2.2",
       "eq21_dstar 53 -> 58.3",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "hu_eq21_Ar_grace": [
       "t6_grace_C1 27.2 -> 29.92",
@@ -2459,6 +2593,7 @@
       "eq20_prefactor 2 -> 2.2",
       "wenyu_dstar_BD 61 -> 67.1",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "t6_wenyu_C1 33.7 -> 25.7 (Richardson's C1 read into Wen and Yu's row)"
     ],
     "hu_chenpei_dstar": [
@@ -2478,6 +2613,7 @@
       "eq19_coef 251 -> 276.1",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -2489,6 +2625,7 @@
       "eq19_b 219 -> 240.9",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45"
     ],
     "hu_eq19_limit_500": [
@@ -2501,6 +2638,7 @@
       "eq19_dstar_x_lo 46 -> 50.6",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -2514,6 +2652,7 @@
       "eq19_dstar_x_hi 12 -> 13.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21"
     ],
@@ -2716,6 +2855,7 @@
       "t6_chitester_dBD 51 -> 56.1",
       "eq20_prefactor 2 -> 2.2",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "t6_wenyu_C1 33.7 -> 25.7 (Richardson's C1 read into Wen and Yu's row)"
     ],
     "t6_cells_rounding_to_print_of": [],
@@ -2787,9 +2927,11 @@
       "bg_dstar 46 -> 50.6",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "eq16_exp -0.425 -> -0.43",
       "air viscosity -> 18.0 uPa s",
       "eq14_K 1e-2 -> 0.1",
@@ -2797,6 +2939,172 @@
       "t6_wenyu_C1 33.7 -> 25.7 (Richardson's C1 read into Wen and Yu's row)"
     ],
     "boundary_numbers_within_of": [],
+    "t7_B_beyond_eq19": [
+      "eq18_db_over_dp 100 -> 200",
+      "Wen-Yu C1, C2 in eq 19 and eq 21"
+    ],
+    "t7_B_below_eq21": [
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+    ],
+    "t7_D_beyond_eq21": [
+      "eq20_prefactor 2 -> 2.2",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
+    ],
+    "t7_B_eq19_lo_um": [
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_db_over_dp 100 -> 110",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_C1 27.2 -> 29.92",
+      "eq18_C2 0.0408 -> 0.04488",
+      "t7_hatate_rho 2510 -> 2761",
+      "t7_litka_rho_lo 2530 -> 2783",
+      "t7_litka_rho_hi 2630 -> 2893",
+      "t7_gm_rho 2640 -> 2904",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "Wen-Yu C1, C2 in eq 19 and eq 21",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "t7_B_eq19_hi_um": [
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_db_over_dp 100 -> 110",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_C1 27.2 -> 29.92",
+      "eq18_C2 0.0408 -> 0.04488",
+      "t7_hatate_rho 2510 -> 2761",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "Wen-Yu C1, C2 in eq 19 and eq 21",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "t7_B_eq21_lo_um": [
+      "t6_grace_C1 27.2 -> 29.92",
+      "t6_grace_C2 0.0408 -> 0.04488",
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq20_prefactor 2 -> 2.2",
+      "t7_hatate_rho 2510 -> 2761",
+      "t7_litka_rho_lo 2530 -> 2783",
+      "t7_litka_rho_hi 2630 -> 2893",
+      "t7_gm_rho 2640 -> 2904",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "t7_B_eq21_hi_um": [
+      "t6_grace_C1 27.2 -> 29.92",
+      "t6_grace_C2 0.0408 -> 0.04488",
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq20_prefactor 2 -> 2.2",
+      "t7_hatate_rho 2510 -> 2761",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "t7_B_size_lo_mm": [
+      "t7_hatate_dp_max_um 521 -> 573.1"
+    ],
+    "t7_B_size_hi_mm": [
+      "t7_gm_dp_um 1040 -> 1144"
+    ],
+    "bd19_um_rho2650": [
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_db_over_dp 100 -> 110",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_C1 27.2 -> 29.92",
+      "eq18_C2 0.0408 -> 0.04488",
+      "t7_mcgaw_rho 2650 -> 2915",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "Wen-Yu C1, C2 in eq 19 and eq 21",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "bd21_um_rho2650": [
+      "t6_grace_C1 27.2 -> 29.92",
+      "t6_grace_C2 0.0408 -> 0.04488",
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq20_prefactor 2 -> 2.2",
+      "t7_mcgaw_rho 2650 -> 2915",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "t7_mcgaw_rho": [
+      "t7_mcgaw_rho 2650 -> 2915"
+    ],
+    "bd19_mm_rho2650": [
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_db_over_dp 100 -> 110",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_C1 27.2 -> 29.92",
+      "eq18_C2 0.0408 -> 0.04488",
+      "t7_mcgaw_rho 2650 -> 2915",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "Wen-Yu C1, C2 in eq 19 and eq 21",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "bd21_mm_rho2650": [
+      "t6_grace_C1 27.2 -> 29.92",
+      "t6_grace_C2 0.0408 -> 0.04488",
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq20_prefactor 2 -> 2.2",
+      "t7_mcgaw_rho 2650 -> 2915",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
     "eq15_within": [
       "eq14_coef 0.1 -> 0.11",
       "eq14_K 1e-2 -> 0.011",
@@ -2873,6 +3181,7 @@
       "eq15_P_kPa 101.3 -> 111.43",
       "eq20_prefactor 2 -> 2.2",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)",
       "air viscosity -> 18.0 uPa s",
       "eq15_T_K 298 -> 293 (air temperature)",
       "A_g 9.80665 -> 9.81",
@@ -2900,6 +3209,7 @@
       "eq18_C2 0.0408 -> 0.04488",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
       "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "Wen-Yu C1, C2 in eq 19 and eq 21",
       "air viscosity -> 18.0 uPa s",
@@ -2914,7 +3224,8 @@
       "t6_richardson_C1 25.7 -> 28.27",
       "t6_richardson_C2 0.0365 -> 0.04015",
       "eq20_prefactor 2 -> 2.2",
-      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)"
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "mu_A1_window_margin": [
       "eq14_coef 0.1 -> 0.11",
@@ -2932,10 +3243,13 @@
       "eq15_T_K 298 -> 293 (air temperature)",
       "A_M_air 0.0289647 -> 0.029",
       "A_S 110.4 -> 120"
+    ],
+    "boundary_numbers_undecided": [
+      "t6_grace_C2 0.0408 -> 0.04488"
     ]
   },
   "rows": {
-    "defined": 132,
-    "recorded": 132
+    "defined": 146,
+    "recorded": 146
   }
 }

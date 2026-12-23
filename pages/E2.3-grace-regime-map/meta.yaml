@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: E2.3
 slug: grace-regime-map
-title: "Grace's regime map: Geldart's boundaries for any gas, and where his two B/D criteria part"
+title: "Grace's regime map: Geldart's boundaries in dimensionless form, and where his two B/D criteria part"
 section: E
 status: published
 tier: T1
@@ -43,18 +43,21 @@ adds: >
   Nothing to the correlations; the page is algebra on printed equations, nothing is
   discretised, and pymrm contributes only pymrm.checks.find_roots for eq 18, the
   crossings, the minimum of eq 19 over eq 16 and the Table 2 inversions. What the page
-  adds to the paper is each printed boundary number tested in half-units of its last
-  digit, the measured gap between the two B/D criteria, and the air-viscosity window
-  that eq 15 implies.
+  adds to the paper is each printed derived number tested in half-units of its last
+  digit, the value of the gap between the two B/D criteria (Grace plots both for ambient
+  air in his Fig 4 without giving the crossing), the comparison of the two criteria with
+  his Table 7, and the air-viscosity window that eq 15 implies.
 
 agreement: >
   36 <!-- claim: boundary_numbers_within --> of the 36
-  <!-- claim: boundary_numbers_within_of --> comparisons with a number Grace prints lie
+  <!-- claim: boundary_numbers_within_of --> comparisons with a number Grace derives lie
   within a half-unit of the last printed digit when recomputed from the constants he
   states, taking them as exact (eq 15's four with the page's air viscosity); the closest
   is Richardson's 53, computed 52.507 <!-- claim: t6_richardson_dBD -->, at 0.985
-  <!-- claim: boundary_numbers_max_halfunits --> of a half-unit, and the rounding of his
-  $C_1$, $C_2$ carries it across the rounding edge, so that 53 cannot be decided; eq 15 needs an air viscosity between 18.19
+  <!-- claim: boundary_numbers_max_halfunits --> of a half-unit, and over the rounding of
+  the printed $C_1$, $C_2$, 11 <!-- claim: boundary_numbers_undecided --> of the 36 could
+  also round to a neighbouring number; eq 16 (A/B) is a fit to data, so its constants are
+  taken as given; eq 15 needs an air viscosity between 18.19
   <!-- claim: mu_window_lo_uPas_at_rhoT --> and 18.41
   <!-- claim: mu_window_hi_uPas_at_rhoT --> µPa s, which the paper does not print. In
   the supporting tables, 6 <!-- claim: t2_range_cells_within_half_unit --> of 7 Table 2
@@ -67,7 +70,9 @@ agreement: >
   eps_mf = 0.449 <!-- claim: eps_mf_for_cross_500 --> instead of the value he assumes, or d_b =
   114 <!-- claim: db_over_dp_for_cross_500 --> d_p instead of 100. The criteria differ by a factor 1.13
   <!-- claim: ratio_21_over_19_500 --> to 4.44 <!-- claim: ratio_21_over_19_1e4 --> in
-  d* over that range.
+  d* over that range. In his Table 7 the group B materials of 0.52 <!-- claim: t7_B_size_lo_mm --> to
+  1.04 <!-- claim: t7_B_size_hi_mm --> mm lie below eq 21 (4 <!-- claim: t7_B_below_eq21 --> of 4) and beyond
+  eq 19 (4 <!-- claim: t7_B_beyond_eq19 --> of 4).
 
 caveats: >
   This is a correlation page, not a discretised model, and it tests the paper against
@@ -75,6 +80,7 @@ caveats: >
   that the boundaries are right. Grace prints no gas properties; the test condition
   (air at 298 K and 101.3 kPa, Sutherland viscosity, glass of 2500 kg/m3) is the page's
   assumption, and A1's viscosity sits only 0.24 % <!-- claim: mu_A1_window_margin -->
-  inside the eq 15 window. The page measures the gap between eq 19 and eq 21 and does
-  not decide which is right. Fig 3 is not digitised, and Geldart's measured powders are not
+  inside the eq 15 window. Grace recommends eq 21 and his Table 7 agrees with it; the
+  page compares the two criteria with each other and with the groups printed in Table 7, not
+  with measurements. C/A (eq 15) is given for ambient air only. Fig 3 is not digitised, and Geldart's measured powders are not
   placed on the map.
