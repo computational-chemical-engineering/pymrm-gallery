@@ -23,18 +23,15 @@
 # **Catalog ID:** `D2.3` · **Structures:** `S2` (initial-value problem along the tube, with
 # sensitivity equations) · **Tier:** T1
 #
-# A cooled plug-flow tube with an exothermic reaction runs away when small changes of its
-# inputs move the hot spot strongly. Morbidelli and Varma (1988), following Lacey (1983) and
-# Boddington et al. (1983), put the boundary at the Semenov number $\psi_c$ (the ratio of the
-# heat of reaction to the heat transfer) at which the hot spot is most sensitive, and state
-# that when the dimensionless heat of reaction $B$ and the dimensionless activation energy
-# $1/\varepsilon$ are large enough it does not matter which of the five inputs
-# ($\psi$, $B$, the feed temperature, $\varepsilon$, the reaction order) is perturbed.
-# **Recomputed here for a first-order reaction with the feed at coolant temperature, the five
-# inputs agree on $\psi_c$ within 1 % above $B$ = 10.7 at $\varepsilon$ = 0, 15.2 at
-# $\varepsilon$ = 0.05 and 24.2 at $\varepsilon$ = 0.1.** Below that they differ, by almost a
-# factor of three at $B$ = 7, $\varepsilon$ = 0.1. The model is pseudo-homogeneous, and neither
-# paper reports measurements on a reactor.
+# **In a cooled tube with a large heat of reaction and activation energy, the runaway boundary
+# hardly depends on which input is disturbed.** Morbidelli and Varma (1988), building on Lacey
+# (1983) and Boddington et al. (1983), put it at the ratio of heat release to cooling (Semenov
+# number $\psi$) where the normalised relative sensitivity of the hot spot peaks. Recomputed for a
+# first-order reaction fed at coolant temperature $T_a$, the boundaries for $\psi$, $B$, feed
+# temperature, $\varepsilon$ and reaction order agree within 1 % above a dimensionless adiabatic
+# rise $B$ of 10.7, 15.2 and 24.2 at $\varepsilon = RT_a/E$ = 0, 0.05 and 0.1. At $B$ = 7,
+# $\varepsilon$ = 0.1 they differ almost threefold. The model is pseudo-homogeneous; neither
+# paper reports reactor measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -120,8 +117,8 @@ def say(text, **v):
 # $B$ = 10) the normalised criterion (1) runs from 1.08 to 1.57 and the unnormalised
 # criterion (2) from 1.03 to 15.0. This page computes how large $B$ must be for the five
 # inputs to agree within 1 % and within 0.1 %. The 1982 paper (Morbidelli and Varma, AIChE J.
-# 28, 705) gives the Adler-Enig boundary for every positive reaction order with a single
-# numerical integration (p. 705); this page codes that construction for $n$ = 1.
+# 28, 705) gives the Adler-Enig boundary for every positive reaction order, one critical point per
+# numerical integration (pp. 705, 708); this page codes that construction for $n$ = 1.
 #
 # The model is pseudo-homogeneous; the 1988 paper itself notes that "the homogeneous model
 # becomes unreliable in the sensitive region" (p. 92). Nothing here describes a real
@@ -956,7 +953,7 @@ for _tab, _B in ((2, 5), (2, 7), (3, 7), (3, 10)):
                f"{_c.max():.3g}, below it for {_nb} of 5 inputs")
 say("At smaller $B$ the order changes. " + "; ".join(_sm) + ". The Adler-Enig value lies above <<nb:d>> of the "
     "<<nt:d>> critical values of criterion (1) in these four rows, so at small $B$ it is not on the safe side of "
-    "the sensitivity boundary.", nb=_below, nt=_tot)
+    "the sensitivity boundary: a tube designed just below it can already be past that boundary.", nb=_below, nt=_tot)
 
 # %% [markdown]
 # ### R4: how parameter-free is the boundary?
@@ -973,10 +970,17 @@ ax.set(xlabel="B", ylabel="(max - min)/mean of criterion (1) over five phi")
 ax.legend(fontsize=8)
 plt.tight_layout()
 plt.show()
-say("For $n$ = 1 and $\\theta^i$ = 0, the spread of criterion (1) over the five $\\phi$ crosses 1 % at "
+_sp2 = []                                 # criterion (2) spread at the criterion (1) 1 % thresholds
+for _eps, _en in ((0.0, "eps0"), (0.05, "eps0p05"), (0.1, "eps0p1")):
+    _c2 = crit_row(M[f"r4_B_spread_1pct_{_en}"], _eps, window=WINDOW, cols=range(5, 10),
+                   find_roots=find_roots, n_scan=24, rtol=1e-11)["crit"][5:10]
+    _sp2.append((np.max(_c2) - np.min(_c2)) / np.mean(_c2))
+say("For $n$ = 1 and $\\theta^i$ = 0, the spread (largest minus smallest critical value, over the mean) of criterion (1) over the five $\\phi$ crosses 1 % at "
     "$B$ = <<a1:.3f>> ($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and 0.1 % at $B$ = "
     "<<a2:.3f>>, <<b2:.3f>> and <<c2:.3f>>, with one root found per tolerance in each search bracket ($B$ = <<r0a:g>> to <<r0b:g>> at $\\varepsilon$ = 0, <<r1a:g>> to <<r1b:g>> at 0.05, <<r2a:g>> to <<r2b:g>> at 0.1). At T it is <<sT:.2%>> (<<sT10:.2%>> over "
-    "all ten columns), at F4 <<sF:.3%>>. The paper gives no tolerance. It says that for \"even moderate values of B and ε^-1\" the values are \"virtually indistinguishable\" (p. 99), that a region common to all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria \"are not reliable\" (pp. 100-101). Inside that range the inputs can still differ: at $B$ = 8 the spread is <<s80:.2%>> at $\\varepsilon$ = 0 and <<s85:.2%>> at $\\varepsilon$ = 0.05. "
+    "all ten columns), at F4 <<sF:.3%>>. The paper gives no tolerance. It says that for \"even moderate values of B and ε^-1\" the values are \"virtually indistinguishable\" (p. 99), that a region common to all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria \"are not reliable\" (pp. 100-101). Inside the range $B$ > 7 and $\\varepsilon$ < 0.1 the inputs can still differ: at $B$ = 8 the spread is <<s80:.2%>> at $\\varepsilon$ = 0 and <<s85:.2%>> at $\\varepsilon$ = 0.05. "
+    "The 1 % holds for the normalised criterion (1) only: at those three $B$ the unnormalised criterion (2) "
+    "spreads by <<u0:.2%>>, <<u1:.2%>> and <<u2:.2%>> (same definition). "
     "The printed criterion (1) values in Table 3 show "
     "a spread at the test condition ($B$ = 20, $\\varepsilon$ = 0.1). The computed spread is <<sT:.4%>>. At T, "
     "the $\\psi^o$ critical value moves by <<eb:.1e>> relative when the ODE tolerance, difference step and "
@@ -987,18 +991,18 @@ say("For $n$ = 1 and $\\theta^i$ = 0, the spread of criterion (1) over the five 
     a2=M["r4_B_spread_01pct_eps0"], b2=M["r4_B_spread_01pct_eps0p05"], c2=M["r4_B_spread_01pct_eps0p1"],
     sT=M["r4_spread_T"], sT10=M["r4_spread10_T"], sF=M["r4_spread_F4"],
     eb=M["r5_psic_budget"], gp=M["r5_psic_extrap_gap_over_err"], bb=M["r4_B_root_budget"],
-    dm=M["r2_miss_deficit_max"], s80=M["r4_spread_B8_eps0"], r0a=SPREAD_RANGE[0.0][0], r0b=SPREAD_RANGE[0.0][1], r1a=SPREAD_RANGE[0.05][0], r1b=SPREAD_RANGE[0.05][1], r2a=SPREAD_RANGE[0.1][0], r2b=SPREAD_RANGE[0.1][1], s85=M["r4_spread_B8_eps0p05"])
+    dm=M["r2_miss_deficit_max"], s80=M["r4_spread_B8_eps0"], r0a=SPREAD_RANGE[0.0][0], r0b=SPREAD_RANGE[0.0][1], r1a=SPREAD_RANGE[0.05][0], r1b=SPREAD_RANGE[0.05][1], r2a=SPREAD_RANGE[0.1][0], r2b=SPREAD_RANGE[0.1][1], s85=M["r4_spread_B8_eps0p05"], u0=_sp2[0], u1=_sp2[1], u2=_sp2[2])
 _lst4 = []
 for _lab, _B, _p, _x, _nm in M["_t4_found"]:
     _i = PHI.index(_p)
     _s4, _S4, _h4 = t_sens(float(_B), _x, T4_ROWS[_lab])
     _lst4.append(f"{_p}({_lab}) at $B$ = {_B}: $\\psi$ = {_x:.3g}, $S^*$ = {_S4[_i]:.3g}, $\\theta^*$ = {_h4['theta']:.2f}, "
-                 f"{_nm} maximum")
+                 f"{_nm} local maximum")
 _lst4 = "; ".join(_lst4)
 _oth = [M["_t4"][(_l, _B)][0][j] for _l, _B, _p, _x, _nm in M["_t4_found"] for j in range(5)
         if PHI[j] != _p and cell(C0, 4, _B, PHI[j], _l) != "none" and np.isfinite(M["_t4"][(_l, _B)][0][j])]
 say("**Table 4** (maximum over $B$ at fixed $\\psi$, read at $T^i$ = 1): <<w:d>> of <<n:d>> numeric cells within "
-    "one half-unit. For the <<nt:d>> cells printed \"No solution\" the search finds one maximum over $B$ in each, at a $\\psi$ far from the critical $\\psi$ of the other inputs in its row (<<lo4:.2g>> to <<hi4:.2g>>): <<lst4>>. The maxima are weak (small $S^*$ or a small hot spot $\\theta^*$), so these are not runaway points. Table 4's $\\psi^o$ column and the "
+    "one half-unit. For the <<nt:d>> cells printed \"No solution\" the search finds one $\\psi$ in each at which $S^*$ has a weak local maximum over $B$, far from the critical $\\psi$ of the other inputs in its row (<<lo4:.2g>> to <<hi4:.2g>>): <<lst4>>. The maxima are weak (small $S^*$ or a small hot spot $\\theta^*$), so these are not runaway points. Table 4's $\\psi^o$ column and the "
     "$B^o$ criterion (1) columns of Tables 2 and 3 share the mixed-partial stationarity condition; the selected model peaks agree to <<g:.0e>> at F4. At $B$ = 7 the model gives "
     "<<v:.5f>>, <<h4:.2f>> half-units from Table 4's 3.85 and <<h3:.2f>> from Table 3's 3.84.",
     w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], nt=M["r4_t4_n_dagger"], lst4=_lst4, lo4=min(_oth), hi4=max(_oth), g=max(M["r4_e16_gap"], 1e-12),
@@ -1324,8 +1328,9 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 #   back-integration.
 # - State which input the criterion was computed for, or give the measured spread over the
 #   five inputs as in R4.
-# - At small $B$ the Adler-Enig value can lie above the critical values of criterion (1), so
-#   it is not on the safe side of the sensitivity boundary there (R3).
+# - At small $B$ (here 5 and 7 at $\varepsilon$ = 0, 7 and 10 at $\varepsilon$ = 0.1) the Adler-Enig
+#   $\psi$ lies above the smallest critical value of criterion (1): a tube designed just below it
+#   can already be past the sensitivity boundary (R3).
 # - `model.GeneralTube` implements its pointwise rate in `source`, and `sensitivities` gives
 #   the hot-spot sensitivities for the five model parameters using one column of
 #   $\partial G/\partial p$ per parameter.

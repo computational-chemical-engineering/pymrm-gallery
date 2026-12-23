@@ -1,17 +1,15 @@
 # D2.3: Morbidelli and Varma (1982, 1988), generalised parametric sensitivity and runaway
 
-A cooled plug-flow tube with an exothermic reaction runs away when small changes of its
-inputs move the hot spot strongly. Morbidelli and Varma (1988), following Lacey (1983) and
-Boddington et al. (1983), put the boundary at the Semenov number psi_c (the ratio of the
-heat of reaction to the heat transfer) at which the hot spot is most sensitive, and state
-that when the dimensionless heat of reaction B and the dimensionless activation energy
-1/eps are large enough it does not matter which of the five inputs
-(psi, B, the feed temperature, eps, the reaction order) is perturbed.
-**Recomputed here for a first-order reaction with the feed at coolant temperature, the five
-inputs agree on psi_c within 1 % above B = 10.7 <!-- claim: r4_B_spread_1pct_eps0 --> at eps = 0, 15.2 <!-- claim: r4_B_spread_1pct_eps0p05 --> at
-eps = 0.05 and 24.2 <!-- claim: r4_B_spread_1pct_eps0p1 --> at eps = 0.1.** Below that they differ, by almost a
-factor of three <!-- claim: r4_spread_ratio_B7_eps0p1 --> at B = 7, eps = 0.1. The model is pseudo-homogeneous, and neither
-paper reports measurements on a reactor.
+**In a cooled tube with a large heat of reaction and activation energy, the runaway boundary
+hardly depends on which input is disturbed.** Morbidelli and Varma (1988), building on Lacey
+(1983) and Boddington et al. (1983), put it at the ratio of heat release to cooling (Semenov
+number psi) where the normalised relative sensitivity of the hot spot peaks. Recomputed for a
+first-order reaction fed at coolant temperature T_a, the boundaries for psi, B, feed
+temperature, eps and reaction order agree within 1 % above a dimensionless adiabatic rise B of
+10.7 <!-- claim: r4_B_spread_1pct_eps0 -->, 15.2 <!-- claim: r4_B_spread_1pct_eps0p05 --> and
+24.2 <!-- claim: r4_B_spread_1pct_eps0p1 --> at eps = R T_a/E = 0, 0.05 and 0.1. At B = 7, eps = 0.1
+they differ almost threefold <!-- claim: r4_spread_ratio_B7_eps0p1 -->. The model is
+pseudo-homogeneous; neither paper reports reactor measurements.
 
 M. Morbidelli and A. Varma, "A generalized criterion for parametric sensitivity: application to
 thermal explosion theory", *Chem. Eng. Sci.* **43**, 91-102 (1988), doi:10.1016/0009-2509(88)87129-X;
@@ -31,7 +29,7 @@ groups.
   printed psi_c is within 3.9e-4 <!-- claim: r2_miss_deficit_max15 --> of its maximum. The remaining miss
   (Table 3, B = 30, B0(2)) is within 1.1e-3 <!-- claim: r2_miss_deficit_max --> and is the only
   miss at B of 20 or more, 1.022 <!-- claim: r2_miss_Bge20_hu --> half-units from the printed digit.
-- For criterion (1) at n = 1 and inlet temperature T^i = 1, the spread over the five inputs crosses
+- For criterion (1) at n = 1 and inlet temperature T^i = 1, the spread (largest minus smallest critical value, over the mean) over the five inputs crosses
   `1 %` at B = 10.661 <!-- claim: r4_B_spread_1pct_eps0 --> (`eps = 0`),
   15.202 <!-- claim: r4_B_spread_1pct_eps0p05 --> (`eps = 0.05`) and
   24.158 <!-- claim: r4_B_spread_1pct_eps0p1 --> (`eps = 0.1`), and crosses `0.1 %` at
@@ -40,7 +38,7 @@ groups.
   values of B and ε^-1" the values are "virtually indistinguishable" (p. 99), that a region common to
   all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for
   B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria "are not reliable"
-  (pp. 100-101). Inside that range the inputs can still differ: at B = 8 the spread is
+  (pp. 100-101). Inside the range B > 7 and eps < 0.1 the inputs can still differ: at B = 8 the spread is
   7.4 % <!-- claim: r4_spread_B8_eps0 --> at ε = 0 and 28 % <!-- claim: r4_spread_B8_eps0p05 --> at
   ε = 0.05. The printed criterion (1) values in Table 3 show a spread at the test condition (B = 20,
   `eps = 0.1`). The computed spread is 2.7555 % <!-- claim: r4_spread_T -->.
@@ -62,7 +60,7 @@ groups.
   which rounds to the printed alpha_c.
 - Table 4, read at T^i = 1 (the caption prints 0), has 28 <!-- claim: r4_t4_n_within --> of
   36 <!-- claim: r4_t4_n_numeric --> numeric cells within one half-unit. For the 4 <!-- claim: r4_t4_n_dagger --> cells
-  printed "No solution", the search finds one maximum over B in each, at a psi far from the critical
+  printed "No solution", the search finds one psi in each at which S* has a weak local maximum over B, far from the critical
   psi of the other inputs in its row: at psi = 0.38 <!-- claim: r4_t4_dag_psi_B0_min --> to 0.43 <!-- claim: r4_t4_dag_psi_B0_max --> for the
   three B^o cells, where the hot spot is still small, and at psi = 9635 <!-- claim: r4_t4_dag_psi_eps --> for the eps cell, where S* is
   small. These are not runaway points.
@@ -95,9 +93,7 @@ groups.
 - 2026-12-23: stated that Table 3 spreads the critical psi "over a factor of ten across its
   columns". That compares criterion (2) for two different inputs; within criterion (1), which the
   paper recommends (p. 100), the columns differ far less.
-- 2026-12-23: stated "Their 1982 paper gives that boundary by one back-integration per". The 1982
-  paper gives it with a single numerical integration for every positive reaction order (p. 705);
-  the page codes the construction for n = 1.
+- 2026-12-23: stated "Their 1982 paper gives that boundary by one back-integration per" beta for n = 1. The paper does this for every positive reaction order (p. 705), one critical point per integration (p. 708); the page codes the construction for n = 1.
 - 2026-12-23: Reuse advised calling "`model.ae_psi_c` the Adler-Enig boundary in one back-integration
   per" beta. `model.crit_row` and `model.ae_psi_c` need `find_roots` passed in, `ae_psi_c` searches
   over beta, and `model.ae_alpha_c` is the single back-integration.
