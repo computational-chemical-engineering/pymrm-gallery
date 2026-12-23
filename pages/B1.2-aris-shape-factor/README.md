@@ -11,6 +11,20 @@ problem. Diffusion and reaction*, Chemical Engineering Science **6**(6) 262-268
 
 One review blocker is open; see below and `meta.yaml`'s `blocker` block.
 
+**For a first-order, isothermal reaction in a pellet without external film
+resistance, take particle volume over external surface area as the length in the
+Thiele modulus and read the effectiveness factor off the flat-plate curve. For the fourteen shapes computed
+here the result is never too low and up to
+0.1165 <!-- claim: band_all_shapes --> too high, worst near a modulus of
+1. The lowest of the fourteen is the cube, not the sphere: at the same modulus it
+lies up to 3.9 <!-- claim: cube_below_sphere_max_pct --> % below the sphere, while
+a circular cylinder two diameters long lies up to
+0.95 <!-- claim: cyl_LD2_below_sphere_max_pct --> % below it. This is not a
+bound for every pellet: five plates of very different thickness, joined into one
+wide particle, fall 0.164 <!-- claim: stepped_plate_below_plate_curve --> below
+the plate curve at a modulus of 1.32 <!-- claim: stepped_plate_modulus -->, and a
+layer on the wall of a hole, reached only from inside the hole, lies above it.**
+
 ## Results
 
 - Eqs. 15-17 reproduce 19 of the 21 Table 1 entries to
@@ -45,7 +59,26 @@ One review blocker is open; see below and `meta.yaml`'s `blocker` block.
   there), and up to 3.9 <!-- claim: cube_below_sphere_max_pct --> % in relative
   terms; the cylinder of length 2a lies between them at all
   28 <!-- claim: sweep_points_cyl2a_between_sphere_cube --> swept moduli. At equal volume the sphere
-  is still the worst case (Aris's Leva argument); both hold.
+  has the lowest eta of the five shapes compared, at all
+  28 <!-- claim: equal_volume_points_sphere_lowest --> swept moduli. Aris states
+  this for all particles; Luss and Amundson, "On a conjecture of Aris: Proof and
+  remarks" (AIChE J. 13, 759-763, 1967, doi:10.1002/aic.690130431), prove it
+  according to their abstract (paper not read).
+- **For round extrudates the sphere curve is nearly a floor.** At equal Lambda a
+  circular cylinder with all faces exposed lies up to
+  2.6 <!-- claim: cyl_LD1_below_sphere_max_pct --> % below it at length/diameter
+  1, 0.95 <!-- claim: cyl_LD2_below_sphere_max_pct --> % at 2 and
+  0.055 <!-- claim: cyl_LD3_below_sphere_max_pct --> % at 3; at 4 and 6 it is
+  above it at all 56 <!-- claim: cyl_LD4_LD6_points_above_sphere --> points.
+- **The band is not a general bound.** The five plates of Aris's mixture example,
+  joined into one wide stepped plate, lie
+  0.164 <!-- claim: stepped_plate_below_plate_curve --> below the plate curve at
+  a modulus of 1.32 <!-- claim: stepped_plate_modulus --> (their harmonic mean, eq. 20). A
+  layer on the wall of a hole (outer/inner radius 1.5), exposed on the inside only,
+  lies up to 0.046 <!-- claim: hole_wall_layer_above_plate_max --> above it, and a
+  thicker layer further; the
+  pymrm solve matches its closed form to
+  6.9e-7 <!-- claim: hole_wall_layer_pymrm_vs_closed_form -->.
 - Eq. 18, eta Lambda -> 1, holds for five shapes including two with edges: the
   references extrapolate to 1 within
   1.2e-4 <!-- claim: eq18_reference_extrapolated_worst_dev --> (the line fit; the
@@ -55,7 +88,11 @@ One review blocker is open; see below and `meta.yaml`'s `blocker` block.
   mostly their grid error at Lambda = 50.
 - Eqs. 19-20 reproduce his worked mixture example (mean modulus and eta at it);
   eq. 19 gives 0.4936 <!-- claim: mixture_eta_eq19 --> for the third number,
-  printed 0.397 in the 1995 reprint and 0.897 in the 1957 scan.
+  which the text layer of the 1995 reprint reads as 0.397 and that of the 1957 scan
+  as 0.897. The 1957 layer reads 3 as 8 elsewhere (0.432 as 482), so the printed
+  number is probably 0.397; neither page image has been seen. A possible cause is a
+  term left out: without Lambda = 2 the sum gives
+  0.3972 <!-- claim: mixture_eta_eq19_without_Lambda2 -->.
 
 pymrm against the references: 1-D to
 2.4e-4 <!-- claim: pymrm_1d_worst_rel --> (n = 400, Lambda up to 20), square rod
@@ -63,9 +100,15 @@ pymrm against the references: 1-D to
 7.5e-5 <!-- claim: cube_vs_series_n32 -->, the sweep's rod and finite cylinders
 (graded grids) within 3.9e-3 <!-- claim: sweep_pymrm_vs_series_worst --> up to
 Lambda = 20. The cube's curve in the sweep is its eigenfunction series at every
-Lambda, checked against the 3-D solve at Lambda = 1 only: on 24^3 and 32^3
-uniform grids the 3-D solve differs by 11 % <!-- claim: cube_n24_n32_gap_Lambda20 -->
-at Lambda = 20.
+Lambda. The 3-D solve checks it closely at Lambda = 1; at Lambda = 20 the uniform
+24^3 and 32^3 grids differ by 11 % <!-- claim: cube_n24_n32_gap_Lambda20 -->, and a
+20^3 grid graded toward the exposed faces is off the series by
+3.4 <!-- claim: cube_graded_n20_vs_series_Lambda20_pct --> %.
+
+Rester and Aris (Chem. Eng. Sci. 24, 793-795, 1969,
+doi:10.1016/0009-2509(69)80070-9) treat the effect of shape on the effectiveness
+factor (not consulted). The page's results have not been compared with that paper and
+are not claimed to be new.
 
 ## Data
 
@@ -132,14 +175,34 @@ restating it.
   (2.8 <!-- claim: cube_order_8_16_32 -->), the grids being pre-asymptotic.
 - 2026-11-01: said that beyond Lambda of about 5 the cube's curve is its
   eigenfunction series rather than a pymrm solve. The sweep takes the cube from
-  its series at every Lambda; the 3-D solve checks that series at Lambda = 1
-  only.
+  its series at every Lambda; the 3-D solve only checks that series.
 - 2026-11-01: said the p -> 0 and p -> 1 limits are what catch a shell whose
   inner face is exposed by mistake. Those limits were checked on the formula,
   not on the solver, and p -> 0 cannot catch it: the exposed shell also tends to
   the sphere as p -> 0. The page's check is the solve against the shell
   expression at the printed p, which the exposed inner face moves by
   0.16 <!-- claim: shell_exposed_inner_face_dev --> (break table).
+
+- 2026-12-22: said that reading eta off the sphere curve can "still be several
+  percent optimistic for a pellet with corners, which is most extrudates". A round
+  extrudate has edges and no corners, and the sphere curve is nearly a floor for it:
+  at equal Lambda eta is up to
+  0.95 <!-- claim: cyl_LD2_below_sphere_max_pct --> % below that curve at a length
+  of two diameters and above it at four and six; only short pellets fall further, by
+  2.6 <!-- claim: cyl_LD1_below_sphere_max_pct --> % as long as wide and
+  3.9 <!-- claim: cube_below_sphere_max_pct --> % for a cube.
+
+- 2026-12-22: said "This is Aris's claim, and the Leva shape factor proves it" of
+  the sphere having the lowest eta at equal volume. The shape factor shows only that
+  the sphere has the largest Lambda; the curves differ at equal Lambda, so that is no
+  proof. The page now computes eta at equal volume for five shapes, and the sphere is
+  the lowest at all 28 <!-- claim: equal_volume_points_sphere_lowest --> swept moduli.
+- 2026-12-22: said that with the plate curve "your error is bounded by the band
+  width". That holds for the fourteen shapes computed, not for every pellet: a
+  stepped plate of very uneven thickness lies
+  0.164 <!-- claim: stepped_plate_below_plate_curve --> below the plate curve at
+  a modulus of 1.32 <!-- claim: stepped_plate_modulus -->, outside the band of
+  0.1165 <!-- claim: band_all_shapes -->.
 
 ## Files
 
