@@ -5269,8 +5269,9 @@ models:
     description: >
       Xu and Froment's Part II model of an industrial steam reformer tube (Part I kinetics,
       slab pellet, 1-D heterogeneous tube), rebuilt and probed: the exit conversion responds
-      far more to heat than to catalyst activity, under imposed flux and imposed wall
-      temperature, and the printed inputs and figures are audited.
+      about 122 <!-- claim: R4_flux_heat_over_activity --> times more to heat than to catalyst activity under an imposed wall flux and
+      about 42 <!-- claim: R4_Tw_heat_over_activity --> times more under an imposed wall temperature, with the activity and the
+      equilibrium constants chosen by the page. The printed inputs and figures are audited.
     section: D
     status: published
     tier: T1

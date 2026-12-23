@@ -121,22 +121,22 @@
     },
     "F3_K1_factor_fig3comp_4m": {
       "kind": "value",
-      "value": 1.1928168334171352,
+      "value": 0.7263189706404444,
       "rtol": 1e-09
     },
     "F3_K2_factor_fig3comp_4m": {
       "kind": "value",
-      "value": 1.3007343978360189,
+      "value": 0.8535374142675434,
       "rtol": 1e-09
     },
     "F3_K1_factor_fig3comp_1112m": {
       "kind": "value",
-      "value": 0.7977003091107948,
+      "value": 0.672513447948308,
       "rtol": 1e-09
     },
     "F3_K2_factor_fig3comp_1112m": {
       "kind": "value",
-      "value": 1.1754255651618104,
+      "value": 0.9284994725673329,
       "rtol": 1e-09
     },
     "F3_duty_W_axis_as_x": {
@@ -149,25 +149,120 @@
       "value": 247211.44410789292,
       "rtol": 1e-09
     },
+    "F3_duty_W": {
+      "kind": "value",
+      "value": 231808.15129703225,
+      "rtol": 1e-09
+    },
+    "F3_duty_kW": {
+      "kind": "value",
+      "value": 231.80815129703225,
+      "rtol": 1e-09
+    },
+    "F3_x_exit": {
+      "kind": "value",
+      "value": 0.5310303999999999,
+      "rtol": 1e-09
+    },
+    "F3_y_exit": {
+      "kind": "value",
+      "value": 0.29290240000000006,
+      "rtol": 1e-09
+    },
+    "F3_x_4m": {
+      "kind": "value",
+      "value": 0.2113792,
+      "rtol": 1e-09
+    },
     "F3_excess_kW_0.25": {
       "kind": "value",
-      "value": 10.83576254113124,
+      "value": -2.6395664338039553,
       "rtol": 1e-09
     },
     "F3_excess_kW_0.75": {
       "kind": "value",
-      "value": 11.91963088079714,
+      "value": -0.7912665128134904,
       "rtol": 1e-09
     },
     "F3_excess_kW_6": {
       "kind": "value",
-      "value": -0.42063985163116013,
+      "value": -6.687569373811042,
       "rtol": 1e-09
     },
     "F3_lambda_st_implied": {
       "kind": "value",
-      "value": 36.164604006548146,
+      "value": 35.220148963086444,
       "rtol": 1e-09
+    },
+    "F3_K1_min": {
+      "kind": "value",
+      "value": 0.6586379440323036,
+      "rtol": 1e-09
+    },
+    "F3_K1_max": {
+      "kind": "value",
+      "value": 0.7625700858477419,
+      "rtol": 1e-09
+    },
+    "F3_K2_min": {
+      "kind": "value",
+      "value": 0.8479913304565236,
+      "rtol": 1e-09
+    },
+    "F3_K2_max": {
+      "kind": "value",
+      "value": 0.9438395502340496,
+      "rtol": 1e-09
+    },
+    "T2_closed_CO2_CH4": {
+      "kind": "value",
+      "value": 0.05589344452728997,
+      "rtol": 1e-09
+    },
+    "T2_closed_H2O_CH4": {
+      "kind": "value",
+      "value": 3.3575279548026837,
+      "rtol": 1e-09
+    },
+    "T2_closed_H2_CH4": {
+      "kind": "value",
+      "value": 0.1221800367472677,
+      "rtol": 1e-09
+    },
+    "T2_closed_CO2_CH4_815": {
+      "kind": "value",
+      "value": 0.05705888983030003,
+      "rtol": 1e-09
+    },
+    "T2_closed_H2O_CH4_815": {
+      "kind": "value",
+      "value": 3.355197064196663,
+      "rtol": 1e-09
+    },
+    "T2_closed_H2_CH4_815": {
+      "kind": "value",
+      "value": 0.12684181795930796,
+      "rtol": 1e-09
+    },
+    "ring_active_fraction": {
+      "kind": "value",
+      "value": 0.898876404494382,
+      "rtol": 1e-09
+    },
+    "F3_axis_offset": {
+      "kind": "value",
+      "value": 0.05618266049526981,
+      "rtol": 0.0001
+    },
+    "F3_axis_offset_lo": {
+      "kind": "value",
+      "value": 0.046663318463956056,
+      "rtol": 0.0001
+    },
+    "F3_axis_offset_hi": {
+      "kind": "value",
+      "value": 0.06346819600101765,
+      "rtol": 0.0001
     },
     "ring_av_lateral_identity_gap": {
       "kind": "bound",
@@ -284,27 +379,27 @@
     },
     "R3_x_minus_fig3_1112": {
       "kind": "value",
-      "value": 0.003604252543874198,
+      "value": 0.01487983820390626,
       "rtol": 0.0001
     },
     "R3_T_minus_fig3_1112": {
       "kind": "value",
-      "value": -5.373220433803226,
+      "value": -10.965852020697866,
       "rtol": 0.0001
     },
     "R3_V1_1112": {
       "kind": "value",
-      "value": 0.7614207907842188,
+      "value": 0.7641255543090657,
       "rtol": 0.0001
     },
     "R3_V1_minus_fig5": {
       "kind": "value",
-      "value": -0.01607920921578121,
+      "value": -0.013374445690934267,
       "rtol": 0.0001
     },
     "R3_r2_zero_m": {
       "kind": "value",
-      "value": 3.016847943785194,
+      "value": 3.074044025485046,
       "rtol": 0.0001
     },
     "R3_CH4_axis_outside_le4": {
@@ -319,7 +414,7 @@
     },
     "R3_CH4_axis_outside_gt4": {
       "kind": "exact",
-      "value": 12
+      "value": 16
     },
     "R3_CH4_axis_n_gt4": {
       "kind": "exact",
@@ -329,7 +424,7 @@
     },
     "R3_T_K_outside_le4": {
       "kind": "exact",
-      "value": 5
+      "value": 1
     },
     "R3_T_K_n_le4": {
       "kind": "exact",
@@ -339,7 +434,7 @@
     },
     "R3_T_K_outside_gt4": {
       "kind": "exact",
-      "value": 13
+      "value": 10
     },
     "R3_T_K_n_gt4": {
       "kind": "exact",
@@ -349,100 +444,116 @@
     },
     "R4_flux_e_a": {
       "kind": "value",
-      "value": 0.007594442519792566,
+      "value": 0.0076052496191539865,
       "rtol": 0.001
     },
     "R4_flux_e_Q": {
       "kind": "value",
-      "value": 0.9285818137411856,
+      "value": 0.9291565516795828,
       "rtol": 0.001
     },
     "R4_flux_ratio": {
       "kind": "value",
-      "value": 0.00817853893691406,
+      "value": 0.00818511111545887,
       "rtol": 0.001
     },
     "R4_flux_dx_inf": {
       "kind": "value",
-      "value": 0.00820232600900983,
+      "value": 0.008019441297542285,
       "rtol": 0.001
     },
     "R4_flux_heat_equiv_pct": {
       "kind": "value",
-      "value": 1.5796364004881935,
+      "value": 1.5818891002375324,
       "rtol": 0.001
     },
     "R4_Tw_e_a": {
       "kind": "value",
-      "value": 0.02212794968470046,
+      "value": 0.02202754155634613,
       "rtol": 0.001
     },
     "R4_Tw_e_Q": {
       "kind": "value",
-      "value": 0.9327481536745893,
+      "value": 0.9327726215845534,
       "rtol": 0.001
     },
     "R4_Tw_ratio": {
       "kind": "value",
-      "value": 0.023723391568803154,
+      "value": 0.023615124465088504,
       "rtol": 0.001
     },
     "R4_Tw_duty_double_change_pct": {
       "kind": "value",
-      "value": 0.8970291880056713,
+      "value": 0.8859571871751459,
       "rtol": 0.001
     },
     "R4_flux_low_ratio": {
       "kind": "value",
-      "value": 0.11368417821357238,
+      "value": 0.1119868800861131,
       "rtol": 0.001
     },
     "R4_Tw_low_ratio": {
       "kind": "value",
-      "value": 0.17452161970269822,
+      "value": 0.17299789595911594,
       "rtol": 0.001
     },
     "R4_Tw_low_duty_change_pct": {
       "kind": "value",
-      "value": -17.67855180608231,
+      "value": -17.347845051094712,
       "rtol": 0.001
     },
     "R4_sweep_max_ratio": {
       "kind": "value",
-      "value": 0.013447147767245413,
+      "value": 0.013442862536053523,
       "rtol": 0.001
     },
     "R4_Tw_sweep_max_ratio": {
       "kind": "value",
-      "value": 0.038285366628656656,
+      "value": 0.03830945117297892,
       "rtol": 0.001
     },
     "R4_flux_ratio_n100_gap": {
       "kind": "value",
-      "value": 0.005305914625454822,
+      "value": 0.005309427122223598,
+      "rtol": 0.001
+    },
+    "R4_flux_heat_over_activity": {
+      "kind": "value",
+      "value": 122.17305127493539,
+      "rtol": 0.001
+    },
+    "R4_Tw_heat_over_activity": {
+      "kind": "value",
+      "value": 42.34574335944548,
       "rtol": 0.001
     },
     "R4_flux_low_T": {
       "kind": "value",
-      "value": 1099.5102861336966,
+      "value": 1091.7982788987447,
       "rtol": 1e-05
+    },
+    "R4_low_T_max": {
+      "kind": "value",
+      "value": 1122.2528791921711,
+      "rtol": 1e-05,
+      "unit": "K"
     },
     "U_TW": {
       "kind": "value",
-      "value": 367.2333907928795,
+      "value": 349.2679468617561,
       "rtol": 1e-06,
       "unit": "W/(m2 K)"
     },
     "R4_sweep_n_below": {
       "kind": "exact",
-      "value": 12,
-      "margin": 0.8655285223275458,
+      "value": 13,
+      "margin": 0.8655713746394648,
       "min_margin": 0.1
     },
     "R4_Tw_sweep_n_below": {
       "kind": "exact",
-      "value": 10,
-      "margin": 0.6171463337134334,
+      "value": 11,
+      "margin": 0.6169054882702109,
       "min_margin": 0.1
     },
     "V1_energy_invariant": {
@@ -520,7 +631,17 @@
       "basis": "identity"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "F3_duty_kW": [
+      "232"
+    ],
+    "R4_flux_heat_over_activity": [
+      "122"
+    ],
+    "R4_Tw_heat_over_activity": [
+      "42"
+    ]
+  },
   "breaks": {
     "ng_hydrocarbon_carbon_kmol_h": [
       "normal volume at 20 \u00b0C (24.055 m3/kmol)",
@@ -534,6 +655,30 @@
     ],
     "co2_ratio_from_Nm3": [
       "normal volume at 20 \u00b0C (24.055 m3/kmol)"
+    ],
+    "T2_closed_CO2_CH4": [
+      "normal volume at 20 \u00b0C (24.055 m3/kmol)"
+    ],
+    "T2_closed_H2O_CH4": [
+      "normal volume at 20 \u00b0C (24.055 m3/kmol)"
+    ],
+    "T2_closed_H2_CH4": [
+      "normal volume at 20 \u00b0C (24.055 m3/kmol)"
+    ],
+    "T2_closed_CO2_CH4_815": [
+      "normal volume at 20 \u00b0C (24.055 m3/kmol)",
+      "CH4 entry of Table 2 read as 81.4"
+    ],
+    "T2_closed_H2O_CH4_815": [
+      "normal volume at 20 \u00b0C (24.055 m3/kmol)",
+      "CH4 entry of Table 2 read as 81.4"
+    ],
+    "T2_closed_H2_CH4_815": [
+      "normal volume at 20 \u00b0C (24.055 m3/kmol)",
+      "CH4 entry of Table 2 read as 81.4"
+    ],
+    "ring_active_fraction": [
+      "active layer 3 mm"
     ],
     "T2_comp_sum_pct": [
       "CH4 entry of Table 2 read as 81.4"
@@ -626,37 +771,41 @@
       "zones split at 2 m instead of 4 m"
     ],
     "R3_CH4_axis_outside_gt4": [
-      "eps_B = 0.40",
-      "activity 1.225 in the base tube",
+      "Fig. 3's conversion axis read as x",
       "zones split at 2 m instead of 4 m"
     ],
     "R3_T_K_outside_le4": [
       "eps_B = 0.40",
-      "activity 1.225 in the base tube",
-      "zones split at 2 m instead of 4 m"
+      "Fig. 3's conversion axis read as x",
+      "activity 1.225 in the base tube"
     ],
     "R3_T_K_outside_gt4": [
-      "eps_B = 0.40",
-      "zones split at 2 m instead of 4 m"
+      "Fig. 3's conversion axis read as x",
+      "activity 1.225 in the base tube"
     ],
     "R3_x_minus_fig3_1112": [
       "eps_B = 0.40",
+      "Fig. 3's conversion axis read as x",
       "activity 1.225 in the base tube"
     ],
     "R3_T_minus_fig3_1112": [
       "eps_B = 0.40",
+      "Fig. 3's conversion axis read as x",
       "activity 1.225 in the base tube"
     ],
     "R3_V1_1112": [
       "eps_B = 0.40",
+      "Fig. 3's conversion axis read as x",
       "activity 1.225 in the base tube"
     ],
     "R3_V1_minus_fig5": [
       "eps_B = 0.40",
+      "Fig. 3's conversion axis read as x",
       "activity 1.225 in the base tube"
     ],
     "R3_r2_zero_m": [
       "eps_B = 0.40",
+      "Fig. 3's conversion axis read as x",
       "activity 1.225 in the base tube"
     ],
     "F7_x_from_surface": [
@@ -706,16 +855,48 @@
       "T(4 m) read on the inner-skin curve"
     ],
     "F3_K1_factor_fig3comp_4m": [
-      "T(4 m) read on the inner-skin curve"
+      "T(4 m) read on the inner-skin curve",
+      "Fig. 3's conversion axis read as x"
     ],
     "F3_K2_factor_fig3comp_4m": [
-      "T(4 m) read on the inner-skin curve"
+      "T(4 m) read on the inner-skin curve",
+      "Fig. 3's conversion axis read as x"
     ],
     "F3_K1_factor_fig3comp_1112m": [
+      "Fig. 3's conversion axis read as x",
       "Fig. 5 read at 10 m for 11.1 m"
     ],
     "F3_K2_factor_fig3comp_1112m": [
+      "Fig. 3's conversion axis read as x",
       "Fig. 5 read at 10 m for 11.1 m"
+    ],
+    "F3_x_4m": [
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_K1_min": [
+      "T(4 m) read on the inner-skin curve",
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_K1_max": [
+      "T(4 m) read on the inner-skin curve",
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_K2_min": [
+      "T(4 m) read on the inner-skin curve",
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_K2_max": [
+      "T(4 m) read on the inner-skin curve",
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_axis_offset": [
+      "T(4 m) read on the inner-skin curve"
+    ],
+    "F3_axis_offset_lo": [
+      "T(4 m) read on the inner-skin curve"
+    ],
+    "F3_axis_offset_hi": [
+      "T(4 m) read on the inner-skin curve"
     ],
     "F3_duty_W_axis_as_x": [
       "enthalpy without formation (reaction heat dropped)"
@@ -723,16 +904,34 @@
     "F3_duty_W_axis_times_1pz": [
       "enthalpy without formation (reaction heat dropped)"
     ],
+    "F3_x_exit": [
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_y_exit": [
+      "Fig. 3's conversion axis read as x"
+    ],
+    "F3_duty_W": [
+      "Fig. 3's conversion axis read as x",
+      "enthalpy without formation (reaction heat dropped)"
+    ],
+    "F3_duty_kW": [
+      "Fig. 3's conversion axis read as x",
+      "enthalpy without formation (reaction heat dropped)"
+    ],
     "F3_excess_kW_0.25": [
+      "Fig. 3's conversion axis read as x",
       "enthalpy without formation (reaction heat dropped)"
     ],
     "F3_excess_kW_0.75": [
+      "Fig. 3's conversion axis read as x",
       "enthalpy without formation (reaction heat dropped)"
     ],
     "F3_excess_kW_6": [
+      "Fig. 3's conversion axis read as x",
       "enthalpy without formation (reaction heat dropped)"
     ],
     "F3_lambda_st_implied": [
+      "Fig. 3's conversion axis read as x",
       "enthalpy without formation (reaction heat dropped)"
     ],
     "C_robs_CH4_cut_over_full": [
@@ -785,6 +984,9 @@
     "R4_flux_heat_equiv_pct": [
       "message at a = 0.01"
     ],
+    "R4_flux_heat_over_activity": [
+      "message at a = 0.01"
+    ],
     "R4_flux_ratio_n100_gap": [
       "message at a = 0.01"
     ],
@@ -800,6 +1002,9 @@
     "R4_Tw_duty_double_change_pct": [
       "message at a = 0.01"
     ],
+    "R4_Tw_heat_over_activity": [
+      "message at a = 0.01"
+    ],
     "R4_flux_low_ratio": [
       "low-activity case at a = 0.1"
     ],
@@ -807,6 +1012,9 @@
       "low-activity case at a = 0.1"
     ],
     "R4_flux_low_T": [
+      "low-activity case at a = 0.1"
+    ],
+    "R4_low_T_max": [
       "low-activity case at a = 0.1"
     ],
     "R4_Tw_low_duty_change_pct": [
@@ -859,7 +1067,7 @@
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 33,
+    "recorded": 33
   }
 }
