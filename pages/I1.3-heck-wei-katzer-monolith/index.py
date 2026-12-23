@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Heck, Wei & Katzer 1976: what the one-dimensional monolith model is adequate for"
-# description: "The paper's two claims, tested: Table 1's asymptotic Nusselt numbers derived from scratch, the Nusselt singularity root-found downstream of the cause the text gives it, and the 1-D/2-D adequacy claim re-measured with root-found thresholds."
+# description: "The paper's two claims, tested: Table 1's asymptotic Nusselt numbers derived from scratch, the Nusselt singularity root-found 8.7 % downstream of the flux zero, and the 'less than 2 degC' adequacy claim re-measured: 2.4 to 2.9 degC with the round-tube Nusselt correlation and 5.0 to 5.7 degC with a constant Nusselt number, at a 316 degC inlet."
 # categories: [sec:I, struct:S6, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-15
 # ---
@@ -25,6 +25,20 @@
 # # Heck, Wei & Katzer 1976: what the one-dimensional monolith model is adequate for
 #
 # **Catalog ID:** `I1.3` · **Structure:** `S6` (2-D PDE) · **Tier:** T0
+#
+# **To predict where a catalytic monolith channel lights off, a one-dimensional model is
+# close to a two-dimensional one only if its Nusselt number follows the round-tube
+# entrance correlation instead of staying constant.** At the paper's 316 °C
+# inlet the two then differ by as much as a 2.4 to
+# 2.9 °C change of inlet temperature would cause,
+# slightly more than the "less than a 2 °C difference" the paper states; with a constant
+# Nusselt number, as in its parametric figures, it is 5.0 to
+# 5.7 °C. Each range spans two sets of gas
+# properties, one estimated and one read from the paper's Figs. 2 and 3, and both
+# differences grow with the inlet temperature. The infinite
+# Nusselt number the paper reports under a rapidly rising wall heat flux is real, but it
+# lies 8.7 % downstream of the point of zero flux, where the wall and the mean gas
+# temperature are equal and the Nusselt number itself is zero.
 #
 # The abstract makes two claims and the page tests both:
 #
@@ -102,8 +116,9 @@ def show(styler):
 # expensive 2-D model was necessary. Heck, Wei and Katzer confirm the strange
 # behaviour and then argue the 1-D model is good enough anyway.
 #
-# Both halves are checkable **without touching a figure**, because the paper
-# states the numbers that matter in running text.
+# The paper states most of the numbers that matter in running text. The two property
+# groups of its reacting model it does not state, but its Figs. 1 to 3 draw what
+# they do, and the page reads them there.
 #
 # `I1.2` (Oh & Cavendish 1982) is the neighbouring page: the same reactor, the
 # same Voltz kinetics family, transient rather than steady, and reproduced against
@@ -183,11 +198,12 @@ def show(styler):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Everything the paper prints is in `data/heck-1976-printed-values.csv`, with the
+# The numbers used on this page are in `data/heck-1976-printed-values.csv`, with the
 # journal page and the location for each row: running text, a displayed equation, a
 # figure caption, or a character printed **inside** a figure's frame (an annotation
-# box, an abscissa tick label, a curve label or a case label). **No curve was
-# digitised anywhere on this page.**
+# box, an abscissa tick label, a curve label or a case label). The few points read
+# off *drawn curves* are in a second file, `data/heck-1976-figure-reads.csv`, each
+# with its reading error.
 #
 # ### What the paper does not print
 #
@@ -198,23 +214,30 @@ def show(styler):
 # * $\beta \equiv \rho_G k_m/M_G = (P/R_g T)\,Sh\,\mathcal{D}/D$: $Sh$ and $D$
 #   are printed, the molar density and the diffusivity are not.
 #
-# Neither can be recovered from the paper without circularity, so both are
-# **reconstructed from ordinary gas properties** (an exhaust gas taken as air, the
-# CO-air diffusivity scaled with temperature, atmospheric pressure, properties at
-# the inlet temperature of Fig. 1; the values are printed below). The 1-D and the 2-D model use *the same two numbers*, so the comparison
+# The paper prints neither in words, but its Figs. 2 and 3 fix both: the lit plateau
+# lies above the inlet temperature by $\Delta T_{\mathrm{AD}}$, and the light-off
+# positions of the constant-$Nu$ model fix $\beta$. The page therefore carries
+# **two sets**:
+#
+# * the **base set**, which does not depend on a figure: both groups are
+#   **reconstructed from ordinary gas properties** (an exhaust gas taken as air, the
+#   CO-air diffusivity scaled with temperature, atmospheric pressure, properties at
+#   the inlet temperature of Fig. 1; the values are printed below);
+# * the **figure set**, read from Figs. 2 and 3, used for the comparison with the
+#   paper's 2 °C claim.
+#
+# The 1-D and the 2-D model use *the same two numbers*, so the comparison
 # between them, which is what the page is about, is far less sensitive to the
-# reconstruction than either model alone; the Validation section measures how much
-# less.
+# groups than either model alone; the Validation section measures how much less.
 #
-# ### Scope: figures are out
+# ### Scope: what is read from the figures
 #
-# Figures 1 to 13 carry the paper's profiles. Comparing against them would need
-# digitisation, which needs a maintainer review that is not available, so **it is
-# scoped out**: nothing is taken from a figure except characters *printed* in it,
-# and every such row is listed and counted below. The page cannot check any profile
-# shape, any light-off *position* against the paper's own, or the conversion curves
-# of Figs. 4 to 6 and 12. What it can do instead is check every number the paper
-# states in words.
+# From the drawn curves the page takes the plateaus and jumps of Figs. 2 and 3, the
+# peak and the mass-transfer line of Fig. 1, the landmarks of Fig. 8's case 2, the
+# wall ends of Fig. 9 and the three breaks of Fig. 12, all by pixel position on the
+# 300 ppi page image. The profile shapes, and the conversion curves of Figs. 4 to 6
+# and 12 beyond their breaks, are not compared. For the rest it checks
+# numbers the paper states in words.
 
 # %%
 T1 = load_data("heck-1976-table1-nusselt.csv", page=PAGE)
@@ -269,15 +292,91 @@ claims.exact("sweep_L_margin", 0.30, structural=True, note="chosen sweep end pas
 claims.value("dTad_reconstructed", DTAD, rtol=1e-9)
 claims.value("beta_reconstructed", BETA, rtol=1e-9)
 
+# %%
+FR = load_data("heck-1976-figure-reads.csv", page=PAGE)       # points read off the drawn curves
+JUMPS, PLATEAUS = FR[FR.quantity == "jump"], FR[FR.quantity == "plateau"]
+
+
+def fr(name, T=None, col="value"):
+    """One figure reading by name (and inlet temperature)."""
+    sel = FR[(FR.quantity == name) & (True if T is None else FR.T_inlet_C == T)]
+    return float(sel[col].iloc[0])
+
+
+def figure_groups(ch, unit=1.0, above_inlet=True):
+    """dT_AD from the lit plateaus of Fig. 2, beta factors from the jumps of Figs. 2 and 3.
+
+    ``unit`` multiplies the abscissa readings (0.25 reads them as the Notation's
+    ``4x/(D Re Pr)``); ``above_inlet=False`` takes the plateau itself for the rise.
+    """
+    dT = float((PLATEAUS.value - PLATEAUS.T_inlet_C * above_inlet).mean())
+
+    def factor(G, T, Nu):
+        f = lambda k: min(replace(ch, dTad=dT, b0=k * ch.b0).lightoff_quad(T, Nu), 9.0) - G  # noqa: E731
+        return brentq(f, 0.3, 4.0, xtol=1e-10)
+    foot = [factor(unit * r.value, r.T_inlet_C, r.Nu) for r in JUMPS.itertuples()]
+    head = [factor(unit * r.value_2, r.T_inlet_C, r.Nu) for r in JUMPS.itertuples()]
+    at_in = [f for f, T in zip(foot, JUMPS.T_inlet_C) if T == T_IN]
+    k = float(np.mean(at_in))
+    out = {"fig_dTad_K": dT, "fig_beta_factor": k, "fig_beta": k * ch.b0 * NU_SQ,
+           "fig_beta_factor_min": min(foot + head), "fig_beta_factor_max": max(foot + head),
+           "fig_beta_factor_at320": foot[list(JUMPS.T_inlet_C).index(320)],
+           "fig_beta_factor_at316_min": min(at_in), "fig_beta_factor_at316_max": max(at_in),
+           "fig1_beta_over_fig_beta": BETA_F1 / (k * ch.b0 * NU_SQ)}
+    return out, foot, head
+
+
+def fig1_slope(CG=CG0):
+    """Slope of Fig. 1's mass-transfer line 1, which meets zero rate at C_w = CG."""
+    return fr("line_at_zero_Cw") / CG
+
+
+BETA_F1 = fig1_slope()
+FG, FOOT, HEAD = figure_groups(CH)
+show(FR.style.set_uuid("i13_fr").hide(axis="index").format(
+    "{:g}", subset=["T_inlet_C", "Nu", "value", "value_2", "error"], na_rep=""))
+for r in FR.itertuples():                        # every reading is registered as read
+    tag = "_".join([r.quantity] + [f"{v:g}" for v in (r.T_inlet_C, r.Nu) if pd.notna(v)])
+    if r.quantity in ("jump", "plateau"):
+        tag = r.figure.replace("Fig. ", "fig") + "_" + tag
+    tag = re.sub(r"[^0-9A-Za-z_]", "p", tag)
+    for col, end in (("value", ""), ("value_2", "_second")):
+        if pd.notna(getattr(r, col)):
+            claims.exact(f"read_{tag}{end}", float(getattr(r, col)), structural=True,
+                         note="read from heck-1976-figure-reads.csv")
+rises = (PLATEAUS.value - PLATEAUS.T_inlet_C).tolist()
+print(f"""dT_AD from the three lit plateaus of Fig. 2: {', '.join(f'{r:.0f}' for r in rises)} K, mean {FG['fig_dTad_K']:.1f} K, against
+{DTAD:.1f} K in the base set: the figure confirms the reconstruction.
+
+beta that puts the constant-Nu light-off at the foot of each drawn jump, over the base value:""")
+for r, f0, f1 in zip(JUMPS.itertuples(), FOOT, HEAD):
+    print(f"  {r.figure}, {r.T_inlet_C:.0f} C, Nu = {r.Nu:.3f}: foot at {r.value:.4f}, beta x {f0:.3f}"
+          f"   (head at {r.value_2:.4f}, beta x {f1:.3f})")
+print(f"""The five jumps at {T_IN:.0f} C agree on one beta: factor {FG['fig_beta_factor_at316_min']:.3f} to {FG['fig_beta_factor_at316_max']:.3f}, mean {FG['fig_beta_factor']:.3f}, so
+beta = {FG['fig_beta']:.3e} kmol/m2 s, the figure set. The 320 C jump alone asks {FG['fig_beta_factor_at320']:.3f}. The model's
+jump is vertical and the drawn one slants, so foot and head bound the reading: with
+the 320 C case the factor lies in {FG['fig_beta_factor_min']:.2f} to {FG['fig_beta_factor_max']:.2f}.
+
+Fig. 1 contradicts this. Its mass-transfer line has slope {BETA_F1:.2f} kmol/m2 s, which eq. (11)
+calls beta: {FG['fig1_beta_over_fig_beta']:.0f} times the beta of Figs. 2 and 3 and {BETA_F1 / BETA:.0f} times the base value.
+The rate section below shows what each choice implies.""")
+for k, v in FG.items():
+    claims.value(k, v, rtol=1e-6)
+claims.value("fig1_beta", BETA_F1, rtol=1e-6)
+claims.value("fig1_beta_over_base_beta", BETA_F1 / BETA, rtol=1e-6)
+
 # %% [markdown]
 # ## The data
 #
-# Two files, both tier 6 (the paper's own printed values, no measurement).
+# Three files, none of them a measurement: two of tier 6 (the paper's own printed
+# values) and one of points read off its drawn curves (tier 7).
 #
 # * `heck-1976-table1-nusselt.csv`: Table 1, all eight cells, the paper's **only**
 #   printed table.
-# * `heck-1976-printed-values.csv`: every constant and every stated numerical
-#   result, with its journal page.
+# * `heck-1976-printed-values.csv`: the printed constants and stated numerical
+#   results the page uses, with their journal page.
+# * `heck-1976-figure-reads.csv`: the drawn points shown above, with two
+#   operating points from p. 478 and Fig. 12's third case label, 314 °C.
 #
 # Table 1 is not the authors' computation: its footnote attributes it to Shah and
 # London (1971), which was **not consulted**. Two of its cells have exact closed
@@ -285,9 +384,8 @@ claims.value("beta_reconstructed", BETA, rtol=1e-9)
 # all: the geometry column prints only a glyph, and the paper states no aspect
 # ratio or wall profile.
 #
-# The cell below lists every row that names a figure and **counts them from the
-# CSV itself**, so the scope statement above can be audited without diffing the
-# file.
+# The cell below lists every row of the printed-values file that names a figure and
+# **counts them from the CSV itself**.
 
 # %%
 show(T1.style.set_uuid("i13_t1").hide(axis="index"))
@@ -518,13 +616,12 @@ claims.value("nu_t_square_spectral_above_interval", SPEC[-1][1] - (t1("square", 
 # paper**: the geometry column prints a glyph and no aspect ratio or wall profile
 # anywhere, so there is no problem to solve.
 #
-# ### 2. The unusual Nusselt number, and what actually causes it
+# ### 2. The unusual Nusselt number, located
 #
 # The paper demonstrates the anomaly on the *non-reacting* Graetz problem with an
 # imposed wall flux that rises through zero, and it prints both the flux functions
 # and the landmark positions, in running text, in Fig. 8's curve labels and in
-# Fig. 9's caption (printed characters, no curve read; the two functions are read
-# from the CSV below):
+# Fig. 9's caption (the two functions are read from the CSV below):
 #
 # * "the wall flux rises rapidly from a negative value and passes through zero near
 #   $X^{\ast}=0.029$. As the wall flux passes through zero, infinite negative and
@@ -534,8 +631,8 @@ claims.value("nu_t_square_spectral_above_interval", SPEC[-1][1] - (t1("square", 
 #   $(\partial T_G^{\ast}/\partial R)_w$ and $(T_w^{\ast}-\bar T_G^{\ast})$ are both
 #   positive."
 #
-# So the paper states one location for the singularity in the first quotation and
-# brackets a different one in the second. That is decidable by computation.
+# The first quotation places the singularity at the flux zero, the second between two
+# later positions. The computation gives both landmarks.
 
 # %%
 QW = {"Fig. 8": parse_flux(P["Qw_fig8"]), "Fig. 9": parse_flux(P["Qw_fig9"])}
@@ -647,19 +744,49 @@ this solve puts it {ANC['nu_pole_below_bracket_centre_pct']:.1f} % below the cen
 {G10['n_r']} radial points the same solver gives X* = {pole_10r:.6f}, {ANC['pole_n_r10_dev_pct']:.2f} % from the converged
 value and still {ANC['pole_n_r10_short_of_0p032_pct']:.1f} % short of {X_SIGN[0]}.""")
 
+
+def fig9_label_claims(s):
+    """Where this solve has the wall temperature drawn for Fig. 9's curve labelled 0.032."""
+    k = int(np.argmin(s["Tw"]))                    # T_w falls, then rises with the flux
+    return {"fig9_X_of_curve_labelled_0p032": float(np.interp(fr("wall_T_label_0.032"),
+                                                              s["Tw"][k:], s["x"][k:])),
+            "fig9_Tw_at_X_0p032": float(np.interp(X_SIGN[0], s["x"], s["Tw"]))}
+
+
+F9 = fig9_label_claims(s)
+for k, v in F9.items():
+    claims.value(k, v, rtol=1e-6)
+f9w = {x: float(np.interp(x, s["x"], s["Tw"])) for x in (0.025, X_SIGN[1])}
+s8 = AN["Fig. 8"]["s"]
+past = s8["x"] > AN["Fig. 8"]["pole"]
+x23 = cross(s8["x"][past], local_nusselt(s8)[past] - fr("nu_branch_top_Nu"))
+print(f"""
+Fig. 9 draws the wall temperature at {fr('wall_T_label_0.025'):+.2f} (labelled 0.025), {fr('wall_T_label_0.032'):+.2f} (labelled 0.032) and
+{fr('wall_T_label_0.033'):+.2f} (labelled 0.033). This solve gives {f9w[0.025]:+.2f} at 0.025, {F9['fig9_Tw_at_X_0p032']:+.2f} at 0.032 and {f9w[X_SIGN[1]]:+.2f} at 0.033,
+and reaches the {fr('wall_T_label_0.032'):+.2f} of the middle curve at X* = {F9['fig9_X_of_curve_labelled_0p032']:.4f}.
+
+Fig. 8 draws case 2 through Nu = 0 at {fr('nu_zero_case2'):.4f} (here {AN['Fig. 8']['zero_nu']:.4f}) and starts the positive branch at
+Nu = {fr('nu_branch_top_Nu'):.0f}, X* = {fr('nu_branch_top_X'):.4f} (here Nu = {fr('nu_branch_top_Nu'):.0f} at {x23:.4f}, after a pole at {AN['Fig. 8']['pole']:.4f}).""")
+
 # %% [markdown]
-# **The cause the text gives is not the cause.** At the zero of the wall flux the
-# Nusselt number of eq. (19) has a vanishing *numerator*, so it passes through
-# **zero**, not infinity, which is what the computation shows. The pole is the zero
+# **The zero of the flux and the pole are two points.** At the zero of the wall flux
+# the Nusselt number of eq. (19) has a vanishing *numerator*, so it passes through
+# **zero**, not infinity. The pole is the zero
 # of the *denominator* $T_w-\bar T_G$, and it lies **8.7 %** further downstream in
 # both of the paper's flux functions. The two are close but distinct, and they must
 # be: the bulk temperature integrates the flux history, so it keeps falling for a
 # while after the flux turns positive.
 #
-# This is not an effect the authors missed. The very next paragraph, the Fig. 9
-# discussion quoted above, gives the correct mechanism in terms of the signs of
-# the gradient and of $(T_w^{\ast}-\bar T_G^{\ast})$. What is wrong is the one-sentence
-# summary, and the bracket that paragraph implies for the pole.
+# The authors knew this. The next sentences of the same paragraph give the mechanism
+# in terms of the signs of the gradient and of $(T_w^{\ast}-\bar T_G^{\ast})$, and
+# Fig. 8 draws it: the Nusselt number passes through zero near 0.0286 and returns
+# from large positive values at 0.0319. The sentence quoted first merges the
+# two points; this page locates them.
+#
+# Fig. 9's curve labelled 0.032 is the profile of this solve at 0.030. The label is
+# probably a misprint, because the wall temperature cannot rise from $-0.93$ to
+# $+0.47$ within 0.001 of $X^{\ast}$ under this flux, and because at 0.030, between the
+# flux zero and the pole, the paper's sign statement is correct.
 #
 # **The anomaly itself is real and reproduces.** It is also
 # *normalisation-invariant*: the problem is linear in $T$, so scaling $Q_w$ scales
@@ -669,10 +796,12 @@ value and still {ANC['pole_n_r10_short_of_0p032_pct']:.1f} % short of {X_SIGN[0]
 #
 # ### 3. "A simpler one-dimensional model is adequate": for what, and until where
 #
-# The reacting comparison needs the two reconstructed groups. **Nothing below is
-# fitted to any result of the paper.** The paper prints one fact that touches the
-# reconstruction, the position of the rate maximum on the adiabatic locus, and
-# the next cell measures how little it constrains.
+# The reacting comparison needs the two groups. In the base set **nothing is fitted
+# to any result of the paper**; the figure set enters only where it is named. The
+# paper prints three facts in words that touch the groups: the rate maximum, and
+# on p. 478 the operating points B at $C_w\cong0.01$ and C at $C_w\cong0.001$ for this
+# inlet. The next cell shows how little the first constrains; the one after it
+# shows that the other two belong to Fig. 1 alone.
 
 # %%
 def rate_claims(ch, scan=True):
@@ -716,14 +845,50 @@ of the kinetics: at dT_AD = 0 the maximum is at {RC['rate_max_at_dTad0']:.5f} = 
 and k_a0 and E_a/R are printed. beta does not enter it at all.
 
 The same dT_AD puts a fully lit wall at T_G0 + dT_AD = {RC['lit_wall_T_C']:.0f} C. The paper prints no
-adiabatic flame temperature in words anywhere in pp. 477-483 (the plateau exists
-only as a plotted curve), so this is a consequence of the
-reconstruction, not a test of it.""")
+adiabatic flame temperature in words, but Fig. 2 draws this plateau at {fr('plateau', T_IN):.0f} C.""")
 for k, v in RC.items():
     if k == "rate_max_half_unit":
         claims.exact(k, v, structural=True, note="half the last printed place of 0.003")
     else:
         claims.value(k, v, rtol=1e-5 if k != "rate_max_min_clearance" else 1e-3)
+
+# %%
+def fig1_claims(ch):
+    """Operating points B and C at 316 C and C_G = 0.04, on the base set and on Fig. 1's own groups."""
+    def peak(d):
+        c = replace(ch, dTad=d)
+        return -float(minimize_scalar(lambda x: -c.r_of(x, T_IN), bounds=(1e-6, c.cg0),
+                                      method="bounded", options=dict(xatol=1e-12)).fun)
+    d1 = brentq(lambda d: peak(d) - fr("rate_peak"), 50.0, ch.dTad, xtol=1e-9)
+    base = ch.operating_points(ch.cg0, T_IN, ch.b0 * NU_SQ)
+    f1 = replace(ch, dTad=d1).operating_points(ch.cg0, T_IN, BETA_F1)
+    return {"fig1_rate_peak_base_set": peak(ch.dTad), "fig1_dTad_needed_K": d1,
+            "point_C_base_set": base[0], "point_B_base_set": base[1],
+            "point_C_fig1_groups": f1[0], "point_B_fig1_groups": f1[1],
+            "G_lightoff_1d_fig1_slope": replace(ch, b0=BETA_F1 / NU_SQ).lightoff_quad(T_IN, NU_SQ)}
+
+
+F1 = fig1_claims(CH)
+for k, v in F1.items():
+    claims.value(k, v, rtol=1e-6)
+print(f"""Operating points at {T_IN:.0f} C and C_G = {CG0} (A is the cold solution, B unstable, C lit):
+
+                                        B           C
+  p. 478, in words                   ~{fr('point_B_stated'):.2f}       ~{fr('point_C_stated'):.3f}
+  base set                          {F1['point_B_base_set']:.4f}      {F1['point_C_base_set']:.1e}
+  groups that reproduce Fig. 1      {F1['point_B_fig1_groups']:.4f}      {F1['point_C_fig1_groups']:.1e}
+
+Fig. 1's groups are its drawn slope, {BETA_F1:.2f} kmol/m2 s, and the dT_AD that gives its drawn
+peak rate of {fr('rate_peak'):.4f} kmol/m2 s, {F1['fig1_dTad_needed_K']:.0f} K (the base set peaks at {F1['fig1_rate_peak_base_set']:.4f}). They do not fit the
+paper's other figures: Fig. 2's plateaus need {FG['fig_dTad_K']:.0f} K, and with Fig. 1's slope the
+{T_IN:.0f} C case of Fig. 2 would light off at G* = {F1['G_lightoff_1d_fig1_slope']:.0f} instead of the drawn {fr('jump', T_IN):.3f}.""")
+
+# %% [markdown]
+# **Fig. 1 and Figs. 2 and 3 cannot both hold.** The stated points B and C belong to
+# the mass-transfer line and the rate curve drawn in Fig. 1. The light-off positions
+# of the paper's own Figs. 2 and 3 need a $\beta$ about sixty times smaller; the two
+# factors are printed above. The paper does not say which is meant. The page follows
+# Figs. 2 and 3, because light-off is what the models are compared on.
 
 # %% [markdown]
 # #### What "light-off threshold" has to mean
@@ -748,8 +913,8 @@ for k, v in RC.items():
 # characters). A longer channel lights off at a lower inlet temperature, so a
 # window read off the longer channel sits lower for that reason alone. The
 # computation below runs each statement at the length of the figure it is made
-# about, then decomposes the gap between the two windows into a length term and a
-# model term.
+# about, then decomposes the gap between the page's own two thresholds into a length
+# term and a model term.
 #
 # Both thresholds are root-found, and both are defined without reference to any
 # figure:
@@ -830,7 +995,6 @@ def reacting(ch, dG1=DG, dG2=DG, nu_r=1, nu_scale=1.0):
     t1f11 = root(lambda T: g1q(T) - L_F11)
     m.update(T_low_1d_at_fig2_length=t1f2, T_low_2d_at_fig11_length=t2f11,
              T_low_1d_at_fig11_length=t1f11, T_windows_length_artefact_C=t2f11 - t1f2,
-             T_windows_vs_paper_gap_C=abs((t2f11 - t1f2) - (T_F11 - T_F2)),
              T_windows_length_term_C=t1f11 - t1f2, T_windows_model_term_C=t2f11 - t1f11)
     # upper thresholds
     for tag, nu in (("square", nu_sq), ("circle", nu_ci)):
@@ -960,6 +1124,43 @@ def register_reacting(m):
 register_reacting(R)
 
 # %%
+def figure_set(ch, fg, dG=DG):
+    """The 1-D/2-D shift at 316 C and over the range, on the groups read from Figs. 2 and 3."""
+    def shifts(c, T2):
+        g = _fin(c.march_2d(T2, dG, GMAX))
+        lo = lambda F: brentq(F, T2 - 25.0, T2 + 5.0, xtol=1e-6)                 # noqa: E731
+        return (g, T2 - lo(lambda T: _fin(c.march_1d(T, NUF_GT, dG, GMAX)) - g),
+                T2 - lo(lambda T: _fin(c.lightoff_quad(T, NU_SQ)) - g))
+
+    def at(factor):
+        return replace(ch, dTad=fg["fig_dTad_K"], b0=factor * ch.b0)
+    c = at(fg["fig_beta_factor"])
+    g, sg, sc = shifts(c, T_IN)
+    m = {"fig_G2d_at316": g, "fig_shift_GT_at316": sg, "fig_shift_const_at316": sc,
+         "fig_G1d_GT_at316": c.march_1d(T_IN, NUF_GT, dG, GMAX),
+         "fig_G1d_GT_at314": c.march_1d(T_314, NUF_GT, dG, GMAX)}
+    for T2 in (T_EQ[0], T_EQ[-1]):
+        _, a, b = shifts(c, T2)
+        m.update({f"fig_shift_GT_at{T2:.0f}": a, f"fig_shift_const_at{T2:.0f}": b})
+    for end in ("min", "max"):
+        _, a, b = shifts(at(fg[f"fig_beta_factor_{end}"]), T_IN)
+        m.update({f"fig_shift_GT_beta_{end}": a, f"fig_shift_const_beta_{end}": b})
+    for kind in ("GT", "const"):
+        for where in ("at310", "at316", "at340"):
+            m[f"fig_shift_{kind}_over_claim_{where}"] = m[f"fig_shift_{kind}_{where}"] / CLAIM_C
+    m["fig12_max_absdiff"] = max(abs(m["fig_G1d_GT_at316"] - fr("fig12_1D", T_IN)),
+                                 abs(m["fig_G2d_at316"] - fr("fig12_2D", T_IN)),
+                                 abs(m["fig_G1d_GT_at314"] - fr("fig12_1D", T_314)))
+    return m
+
+
+T_314 = float(FR[FR.quantity == "fig12_1D"].T_inlet_C.min())   # the third case label of Fig. 12
+FS = figure_set(CH, FG)
+claims.exact("sampled_T_fig12_third", T_314, structural=True, note="case label of Fig. 12")
+for k, v in FS.items():
+    claims.value(k, v, rtol=1e-3 if k == "fig12_max_absdiff" else 1e-4)
+
+# %%
 print(f"""Fig. 2  (1-D) runs to L* = {L_F2:.2f}. The paper: below {T_F2:.0f} C 'the monolith temperature does
         not rise significantly'. This model puts that case's light-off at G* = {R['G_lightoff_1d_at_window_low']:.4f},
         {'beyond' if R['G_lightoff_1d_at_window_low'] > L_F2 else 'inside'} the figure, so the statement holds.
@@ -971,14 +1172,16 @@ Root-found at each figure's own length:
   2-D, round tube, L* = {L_F11:.2f} (Fig. 11)   {R['T_low_2d_at_fig11_length']:7.2f} C
 
 The page's two models, on identical parameters, put the 2-D threshold {R['T_windows_length_artefact_C']:+.2f} C from
-the 1-D one when each is read at its own figure's length; the paper's two windows
-differ by {T_F11 - T_F2:+.0f} C, reproduced to {R['T_windows_vs_paper_gap_C']:.2f} C. Taking the same 1-D model out to Fig. 11's
-length separates the two effects:
+the 1-D one when each is read at its own figure's length. The paper's {T_F2:.0f} and {T_F11:.0f} C are
+the highest sampled inlet temperatures that did not light off, and {T_IN:.0f} C is the lowest
+that did in both figures, so they allow any gap between {T_F11 - T_IN:+.0f} and {T_IN - T_F2:+.0f} C: the paper does
+not test this number. Taking the same 1-D model out to Fig. 11's length separates the
+two effects:
 
   length alone, 1-D from L* = {L_F2:.2f} to {L_F11:.2f}  {R['T_windows_length_term_C']:+8.2f} C
   model difference at the common L* = {L_F11:.2f}   {R['T_windows_model_term_C']:+8.2f} C
   ------------------------------------------------------
-  the gap between the two windows           {R['T_windows_length_artefact_C']:+8.2f} C
+  the gap between the page's thresholds     {R['T_windows_length_artefact_C']:+8.2f} C
 
 The length term dominates and fixes the sign. Both of the paper's statements are
 correct about their own figures and consistent with each other once the lengths are
@@ -1010,7 +1213,9 @@ print(f"""
 
 Fig. 11's case 4 ({T_CASE4:.0f} C, 'light-off at the tube inlet') lights off at G* = {R['G_lightoff_2d_at_case4']:.5f} here:
 nonzero, {R['G_lightoff_2d_at_case4'] / L_F11:.3f} of the abscissa of its figure, so the paper's 'at the inlet' is
-visual, not a threshold.""")
+visual, not a threshold. The paper makes the same point for its Fig. 12 procedure: with a
+Nusselt number that varies along the tube, the multiple solutions at the tube inlet 'are
+eliminated by this procedure' (p. 482).""")
 
 # %%
 low = pd.DataFrame([(L, R[f"T_low_1d_const_L{round(100 * L):03d}"],
@@ -1041,14 +1246,15 @@ groups, are claimed.""")
 # %% [markdown]
 # #### Shape or dimensionality, split like-for-like on one threshold
 #
-# The paper's 1-D runs use the *square*-channel Nusselt number of its own Table 1,
-# while its 2-D model is a *round* tube. Two different things are therefore bundled
-# into "the 1-D/2-D difference", and they separate by running the 1-D model at the
+# The constant-$Nu$ 1-D model above uses the *square*-channel Nusselt number of Fig. 2,
+# while the 2-D model is a *round* tube. Two different things are therefore bundled
+# into this page's constant-$Nu$ gap, and they separate by running the 1-D model at the
 # round-tube Nusselt number, on the same threshold and the same length.
 
 # %%
+J3 = {r.Nu: r.value for r in JUMPS.itertuples() if r.figure == "Fig. 3"}
 print(f"""at L* = {L_F3:.2f}, all three on identical parameters:
-  1-D, Nu = {NU_SQ} (square, what the paper's 1-D uses)  {R['T_low_1d_const_L025']:7.2f} C
+  1-D, Nu = {NU_SQ} (square, as in the paper's Fig. 2)   {R['T_low_1d_const_L025']:7.2f} C
   1-D, Nu = {NU_CI} (round tube, shape matched to 2-D)   {R['T_low_1d_circle_L025']:7.2f} C
   2-D  (round tube, entrance region resolved)        {R['T_low_2d_L025']:7.2f} C
 
@@ -1057,9 +1263,10 @@ print(f"""at L* = {L_F3:.2f}, all three on identical parameters:
   -------------------------------------------
   the whole gap                     {R['T_low_2d_minus_1d_const_L025']:+.2f} C
 
-{R['T_low_shape_share_pct']:.0f} % of the "1-D/2-D difference" here is the Nusselt number of a square channel
-compared with a round one. The paper's own runs carry the same mismatch: its Figs. 2
-to 6 use {NU_SQ} and its Fig. 11 is a cylinder.""")
+{R['T_low_shape_share_pct']:.0f} % of the difference at this length is the Nusselt number of a square channel compared
+with a round one. The paper shows this effect in its Fig. 3 (light-off drawn at {J3[NU_SQ]:.3f} for
+Nu = {NU_SQ} and at {J3[NU_CI]:.3f} for {NU_CI}). Its own 1-D/2-D comparison, Fig. 12, is free of it: there
+both models are round.""")
 
 # %%
 eq = pd.DataFrame([(T2, R["equiv_G2d_at316" if T2 == T_IN else f"equiv_G2d_at{T2:.0f}"],
@@ -1071,37 +1278,64 @@ eq = pd.DataFrame([(T2, R["equiv_G2d_at316" if T2 == T_IN else f"equiv_G2d_at{T2
 show(eq.style.set_uuid("i13_equiv").hide(axis="index").format(
     {"2-D inlet T (C)": "{:.0f}", "2-D light-off G*": "{:.5f}",
      "shift, const-Nu 1-D (C)": "{:+.2f}", "shift, Grigull-Tratz 1-D (C)": "{:+.2f}"}))
+
+
+def drawn_shift(col="value_2"):
+    """Fig. 12's own shift: where its 2-D curve lies between its two 1-D curves (at C = 0.035)."""
+    x = [fr("fig12_1D", T_IN, col), fr("fig12_2D", T_IN, col), fr("fig12_1D", T_314, col)]
+    return (T_IN - T_314) * (x[1] - x[0]) / (x[2] - x[0]), x
+
+
+DRAWN_SHIFT, drawn = drawn_shift()
+claims.value("fig12_drawn_shift_C", DRAWN_SHIFT, rtol=1e-3)
 print(f"""The paper: the 1-D/2-D difference is 'equivalent to less than a {CLAIM_C:.0f} C difference in inlet
-gas temperature', said of the Grigull-Tratz 1-D model of its Fig. 12. Measured:
+gas temperature'. That is its Fig. 12: a 2-D run at {T_IN:.0f} C that falls between runs of the
+Grigull-Tratz 1-D model at {T_IN:.0f} and {T_314:.0f} C. At C = 0.035 the drawn curves lie at {drawn[0]:.3f}, {drawn[1]:.3f} and
+{drawn[2]:.3f}, so the drawn shift is {DRAWN_SHIFT:.1f} C. This page's shift, base set:
 
                      shift at {T_IN:.0f} C   / claim at {T_IN:.0f} C   / claim over {T_EQ[0]:.0f} to {T_EQ[-1]:.0f} C
   Grigull-Tratz 1-D: {R['equiv_shift_GT_at316']:+6.2f} C       {R['equiv_shift_GT_over_claim_at316']:5.2f}             {R['equiv_shift_GT_over_claim_min']:.2f} to {R['equiv_shift_GT_over_claim_max']:.2f}
   constant-Nu 1-D:   {R['equiv_shift_const_Nu_at316']:+6.2f} C       {R['equiv_shift_const_over_claim_at316']:5.2f}             {R['equiv_shift_const_over_claim_min']:.2f} to {R['equiv_shift_const_over_claim_max']:.2f}
 
-The Grigull-Tratz model is {R['equiv_shift_GT_minus_claim_at316']:+.2f} C over the claim at {T_IN:.0f} C; the constant-Nu model,
-which produced most of the paper's figures, is {R['equiv_shift_const_over_claim_at316']:.1f} times the claim at {T_IN:.0f} C and
-{R['equiv_shift_const_over_claim_min']:.1f} to {R['equiv_shift_const_over_claim_max']:.1f} times over the range. 'Adequate' is a property of the Fig. 12 procedure,
-not of one-dimensionality.""")
+and with the groups read from Figs. 2 and 3:
+
+  Grigull-Tratz 1-D: {FS['fig_shift_GT_at316']:+6.2f} C       {FS['fig_shift_GT_over_claim_at316']:5.2f}             {FS['fig_shift_GT_over_claim_at310']:.2f} to {FS['fig_shift_GT_over_claim_at340']:.2f}
+  constant-Nu 1-D:   {FS['fig_shift_const_at316']:+6.2f} C       {FS['fig_shift_const_over_claim_at316']:5.2f}             {FS['fig_shift_const_over_claim_at310']:.2f} to {FS['fig_shift_const_over_claim_at340']:.2f}
+
+Over the reading error of beta (factor {FG['fig_beta_factor_max']:.2f} down to {FG['fig_beta_factor_min']:.2f}) the Grigull-Tratz shift is
+{FS['fig_shift_GT_beta_max']:.2f} to {FS['fig_shift_GT_beta_min']:.2f} C and the constant-Nu shift {FS['fig_shift_const_beta_max']:.2f} to {FS['fig_shift_const_beta_min']:.2f} C.
+
+The paper makes its claim at {T_IN:.0f} C. There the Grigull-Tratz 1-D model needs an inlet shift
+of {FS['fig_shift_GT_at316']:.1f} to {R['equiv_shift_GT_at316']:.1f} C, depending on the mass-transfer group, which is close to the claim but
+above it; the constant-Nu model of the parametric figures needs {FS['fig_shift_const_at316']:.1f} to {R['equiv_shift_const_Nu_at316']:.1f} C. The other
+inlet temperatures are this page's extension: the shift grows with the inlet
+temperature, and at {T_EQ[0]:.0f} C the Grigull-Tratz shift of the figure set, {FS['fig_shift_GT_at310']:.2f} C, is
+within the {CLAIM_C:.0f} C.
+
+On the figure set the three light-off positions of Fig. 12 come out at {FS['fig_G1d_GT_at316']:.3f} (1-D, {T_IN:.0f} C),
+{FS['fig_G2d_at316']:.3f} (2-D, {T_IN:.0f} C) and {FS['fig_G1d_GT_at314']:.3f} (1-D, {T_314:.0f} C), against drawn breaks at {fr('fig12_1D', T_IN):.3f}, {fr('fig12_2D', T_IN):.3f} and {fr('fig12_1D', T_314):.3f}:
+within {FS['fig12_max_absdiff']:.3f}, the largest difference being the 2-D one. Interpolated between this page's own
+1-D positions, the drawn 2-D break would give a shift of {(T_IN - T_314) * (fr('fig12_2D', T_IN) - FS['fig_G1d_GT_at316']) / (FS['fig_G1d_GT_at314'] - FS['fig_G1d_GT_at316']):.1f} C.""")
 
 # %% [markdown]
 # #### Where the difference comes from
 #
 # The three sources are separable, and two of them are not about dimensionality:
 #
-# 1. **Channel shape.** The paper's 1-D runs use the square-channel Nusselt
-#    number; the 2-D model is a round tube, whose asymptote is higher. The split
-#    above measures it on the same threshold and length as the gap itself.
+# 1. **Channel shape.** A 1-D run at the square-channel Nusselt number is compared
+#    with a round 2-D tube, whose asymptote is higher. The split above measures it on
+#    the same threshold and length as the gap itself. The paper's Fig. 12 does not
+#    have this mismatch.
 # 2. **The thermal entrance region.** The 2-D model starts with an infinite local
 #    Nusselt number and relaxes towards the asymptote. A constant-$Nu$ 1-D model
 #    never has that, which is why the paper's Fig. 12 procedure (the
 #    Grigull-Tratz correlation before light-off) closes most of the gap.
 # 3. **Dimensionality proper**, what is left once 1 and 2 are matched.
 #
-# With the entrance region put back in, the two models differ by a few degrees of
-# inlet temperature, close to the paper's conclusion. What does not survive is the
-# way the conclusion is stated, as a property of *one-dimensional models*, when the
-# model that carries the paper's own parametric study (Figs. 2 to 6, constant
-# $Nu$) is several times further off than the claim allows.
+# The paper's Conclusions (p. 483) make the same distinction. With a constant Nusselt
+# number the 1-D model is "quantitatively similar" to the 2-D one; with the analytical
+# Nusselt numbers its predictions are "in very good agreement". The 2 °C is said of the
+# second. The page adds the size of the first.
 
 # %% [markdown]
 # ## Validation
@@ -1364,7 +1598,7 @@ Every 2-D result on this page is the value at dG = {DG:.0e}.""")
 # %% [markdown]
 # ### What the reconstruction moves
 #
-# Two groups were reconstructed. The thresholds depend on them strongly; the
+# The base set reconstructs two groups. The thresholds depend on them strongly; the
 # difference between the two models, which is what the page concludes about, much
 # less. The table re-runs the comparison at the paper's Fig. 1 inlet temperature
 # with each group varied.
@@ -1386,6 +1620,7 @@ Against the paper's {CLAIM_C:.0f} C: the constant-Nu 1-D shift exceeds it in {R[
 (smallest {R['recon_min_equiv_shift_const']:+.2f} C); the Grigull-Tratz 1-D shift exceeds it in {R['recon_rows_GT_shift_above_claim']} of {len(RECON)}
 (smallest {R['recon_min_equiv_shift_GT']:+.2f} C). So the statement that the constant-Nu model misses the claim does
 not depend on the reconstruction, while whether the Grigull-Tratz model meets it does.
+The beta read from Figs. 2 and 3, a factor {FG['fig_beta_factor']:.2f}, lies inside this range and gives {FS['fig_shift_GT_at316']:+.2f} C.
 
 What no perturbation of this kind can test is whether the model structure is the
 paper's: constant oxygen, Le = 1 and Sh = Nu are the paper's assumptions, and the
@@ -1575,9 +1810,17 @@ brk(row, {"dTad_reconstructed": dT_m, "G_lightoff_1d_at_window_low": g_m1,
           "G_lightoff_2d_at_window_low": g_m2, "window_1d_case_beyond_fig2": bool(g_m1 > L_F2),
           "window_2d_case_beyond_fig11": bool(g_m2 > L_F11), "lit_wall_T_C": T_IN + dT_m})
 brk("diffusivity left at 300 K", {"beta_reconstructed": beta_n})
+brk("diffusivity left at 300 K", {"fig1_beta_over_base_beta": BETA_F1 / beta_n})
+brk("Fig. 1's line 1 taken for the one of C_G = 0.023", {"fig1_beta": fig1_slope(0.023)})
+brk("Fig. 12 read at the kinks instead of at C = 0.035", {"fig12_drawn_shift_C": drawn_shift("value")[0]})
+row = "figure abscissae read as 4x/(D Re Pr)"
+FG_4 = figure_groups(CH, unit=0.25)[0]
+brk(row, {k: v for k, v in FG_4.items() if k != "fig_dTad_K"} | figure_set(CH, FG_4))
+brk("lit plateau of Fig. 2 taken for the rise", figure_groups(CH, above_inlet=False)[0])
+brk("the paper's own 10 radial points", fig9_label_claims(AN10["Fig. 9"]["s"]))
 brk("E_a sign flipped (+961)", rate_claims(replace(CH, kin=replace(KIN, ear=-KIN.ear)), scan=False))
 CH_O2 = replace(CH, kin=replace(KIN, o2="depleted"))
-brk("oxygen depleted stoichiometrically", rate_claims(CH_O2))
+brk("oxygen depleted stoichiometrically", rate_claims(CH_O2) | fig1_claims(CH_O2))
 
 
 def low_count(m):
@@ -1663,39 +1906,42 @@ print(f"{len(claims.metrics)} claims, {n_struct} structural")
 #   temperature) disagrees with two converged routes by more than its printed
 #   digits allow; the page does not attribute it, because the cited 1971 source was
 #   not consulted.
-# * **The Nusselt singularity is root-found and its cause corrected.** At the flux
-#   zero the Nusselt number passes through zero; the pole is the zero of
-#   $T_w - \bar T_G$, downstream of it in both printed flux functions. The paper's
-#   next paragraph gives the correct mechanism, so this is a wrong summary rather
-#   than a missed effect.
+# * **The Nusselt singularity is root-found.** At the flux zero the Nusselt number
+#   passes through zero; the pole is the zero of $T_w - \bar T_G$, downstream of it in
+#   both printed flux functions. The paper gives this mechanism and draws it in
+#   Fig. 8; the page locates the two points.
+# * **The two property groups are read from Figs. 2 and 3**, which agree with each
+#   other and confirm the reconstructed $\Delta T_{\mathrm{AD}}$. The operating points of
+#   Fig. 1 need a mass-transfer coefficient about sixty times larger, so the paper's
+#   figures do not share one set of groups.
 # * **The 1-D/2-D thresholds are root-found instead of sampled, and on a common
-#   length.** The paper's two windows are quoted at different channel lengths; run
-#   at each figure's own length, the models reproduce both, and the gap between
-#   them decomposes into a dominant length term and a model term of the sign the
-#   paper's mechanism requires. About half of the remaining 1-D/2-D difference on a
-#   common length is channel shape, not dimensionality.
-# * **"Adequate" is given a number and a scope.** The "less than 2 °C" claim is
-#   measured as an equivalent inlet shift for both 1-D models, at the inlet
-#   temperature of Fig. 1 and over the range of the paper's cases, and printed as
-#   a ratio to the claim in the Results.
+#   length.** Run at each figure's own length, the models reproduce both of the
+#   paper's statements, and the gap between the page's two thresholds decomposes into
+#   a dominant length term and a model term of the sign the paper's mechanism
+#   requires. About half of the constant-$Nu$ 1-D/2-D difference on a common length is
+#   channel shape, a mismatch the paper's own Fig. 12 does not have.
+# * **"Adequate" is given a number and a scope.** The "less than a 2 °C difference" claim is
+#   measured as an equivalent inlet shift for both 1-D models and both sets of
+#   groups, at the 316 °C of the claim, and extended to other inlet temperatures.
 # * **Three meanings of $X^{\ast}$ are separated**, each against a computation, and
 #   the printed check value that settles one of them measures the paper's own
 #   radial grid.
 #
 # ### What this page cannot conclude
 #
-# * **Nothing about any figure.** Figures are used only for characters printed
-#   inside their frames, each listed and counted in *The data*. No profile shape,
-#   no light-off position against the paper's own, and none of the conversion
-#   curves of Figs. 4 to 6 and 12 is checked.
+# * **Nothing about the profile shapes.** From the drawn curves only the points listed
+#   in *Parameters and assumptions* are read; the conversion curves of Figs. 4 to 6
+#   are not compared.
 # * **The channel length is not printed.** The lower threshold needs one, so it is
 #   swept and every conclusion is checked over the sweep; no single "the" lower
 #   threshold is claimed.
 # * **There is no 2-D inlet light-off threshold**; the number reported for it is
 #   the value at its axial step and diverges as the step shrinks.
-# * **Two dimensional groups are reconstructions**, so no absolute threshold here
-#   should be read as the paper's number; only differences between models on the
-#   same parameters are claimed.
+# * **The absolute thresholds are not the paper's numbers.** They use the base set, a
+#   reconstruction; only differences between models on the same parameters are
+#   claimed.
+# * **Which mass-transfer coefficient the authors meant**: Fig. 1 and Figs. 2 and 3
+#   disagree, and the paper does not say.
 # * **The square-duct $Nu_T$ discrepancy is not attributed**, and three of Table
 #   1's cells are not reproduced (one cannot be).
 # * **The transient model (eqs. 1 to 4, Fig. 7) is not built.** Its only
@@ -1757,7 +2003,15 @@ for lit, name in [
     ("0.20", "paper_fig2_abscissa_end"), ("0.50", "paper_fig11_abscissa_end"),
     ("0.25", "paper_fig3_abscissa_end"), ("0.0224", "paper_Tbar_at_X_0p25"),
     ("2.976", "paper_table1_square_Nu_T"), ("2.9775", "nu_t_square_pymrm"),
-    ("2", "paper_adequacy_claim_degC"),
+    ("2", "paper_adequacy_claim_degC"), ("0.030", "fig9_X_of_curve_labelled_0p032"),
+    ("0.0286", "read_nu_zero_case2"),
+    ("0.0319", "read_nu_branch_top_X"), ("-0.93", "read_wall_T_label_0p032"),
+    ("0.47", "read_wall_T_label_0p033"), ("0.01", "read_point_B_stated_316"),
+    ("0.001", "read_point_C_stated_316"), ("314", "sampled_T_fig12_third"), ("316", "paper_TG_inlet_fig1"),
+    ("2.4", "fig_shift_GT_at316"), ("2.9", "equiv_shift_GT_at316"),
+    ("5.0", "fig_shift_const_at316"), ("5.7", "equiv_shift_const_Nu_at316"),
+    ("6.3", "fig_shift_GT_at340"), ("6.8", "equiv_shift_GT_max"),
+    ("13.1", "fig_shift_const_at340"), ("15.5", "equiv_shift_const_max"),
 ]:
     claims.says(lit, name)
 claims.says("8.7 %", "nu_pole_downstream_fig9")
@@ -1782,9 +2036,10 @@ for lit, name in [
     ("-13.42", "T_windows_length_term_C"), ("+2.59", "T_windows_model_term_C"),
     ("+4.13", "T_low_2d_minus_1d_const_L025"), ("0.25", "paper_fig3_abscissa_end"),
     ("+2.85", "equiv_shift_GT_at316"), ("316", "paper_TG_inlet_fig1"),
-    ("2.86", "equiv_shift_const_over_claim_at316"), ("2.26", "equiv_shift_const_over_claim_min"),
-    ("7.74", "equiv_shift_const_over_claim_max"), ("1.43", "equiv_shift_GT_over_claim_at316"),
-    ("1.09", "equiv_shift_GT_over_claim_min"), ("3.41", "equiv_shift_GT_over_claim_max"),
+    ("+2.42", "fig_shift_GT_at316"), ("+4.97", "fig_shift_const_at316"), ("2.4", "fig_shift_GT_at316"),
+    ("2.9", "equiv_shift_GT_at316"), ("5.0", "fig_shift_const_at316"), ("5.7", "equiv_shift_const_Nu_at316"),
+    ("314", "sampled_T_fig12_third"), ("424", "fig_dTad_K"), ("1.10", "fig_beta_factor_min"),
+    ("1.19", "fig_beta_factor_max"), ("0.24", "fig1_beta"), ("1.5", "fig12_drawn_shift_C"),
     ("0.028680", "fluxzero_X_fig9"), ("0.028789", "fluxzero_X_fig8"),
     ("0.029", "paper_Qw_zero_stated"), ("0.003", "paper_Cw_at_rate_maximum"),
     ("0.00261", "rate_max_Cw"), ("+5.72", "equiv_shift_const_Nu_at316"),

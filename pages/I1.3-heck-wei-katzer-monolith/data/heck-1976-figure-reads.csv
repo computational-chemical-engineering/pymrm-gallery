@@ -1,0 +1,26 @@
+# Points read off the drawn curves of Heck, Wei & Katzer, AIChE J 22(3) 477-484 (1976), Figs. 1, 2, 3, 8, 9
+# and 12, plus two operating points and one case label printed there. `value_2` is a second reading of
+# the same item (the head of a jump whose foot is `value`); `error` is the reading error of one value.
+quantity,figure,T_inlet_C,Nu,value,value_2,error,unit,where
+line_at_zero_Cw,Fig. 1,316,,0.0097,,0.00015,kmol/m2 s,"p. 478, mass-transfer line 1 (C_G = 0.04) at C_w = 0; the line meets zero rate at C_w = 0.040"
+rate_peak,Fig. 1,316,,0.0150,,0.00015,kmol/m2 s,"p. 478, maximum of the drawn reaction-rate curve"
+point_B_stated,text,316,,0.01,,,mole fraction,"p. 478 col. 2 running text, printed with an approximately-equal sign"
+point_C_stated,text,316,,0.001,,,mole fraction,"p. 478 col. 2 running text, printed with an approximately-equal sign"
+plateau,Fig. 2,316,3.608,739,,3,degC,"p. 479, lit wall temperature"
+plateau,Fig. 2,320,3.608,746,,3,degC,"p. 479, lit wall temperature"
+plateau,Fig. 2,343,3.608,767,,3,degC,"p. 479, lit wall temperature"
+jump,Fig. 2,316,3.608,0.1257,0.1299,0.001,Graetz units,"p. 479, foot and head of the drawn jump"
+jump,Fig. 2,320,3.608,0.0706,0.0744,0.001,Graetz units,"p. 479, foot and head of the drawn jump"
+jump,Fig. 3,316,2.617,0.0641,0.0693,0.001,Graetz units,"p. 479, foot and head of the drawn jump"
+jump,Fig. 3,316,3.111,0.0995,0.1046,0.001,Graetz units,"p. 479, foot and head of the drawn jump"
+jump,Fig. 3,316,3.608,0.1238,0.1290,0.001,Graetz units,"p. 479, foot and head of the drawn jump"
+jump,Fig. 3,316,4.364,0.1535,0.1594,0.001,Graetz units,"p. 479, foot and head of the drawn jump"
+nu_zero_case2,Fig. 8,,,0.0286,,0.0002,Graetz units,"p. 481, case 2 crosses Nu = 0"
+nu_branch_top_X,Fig. 8,,,0.0319,,0.0002,Graetz units,"p. 481, upper end of the positive branch of case 2"
+nu_branch_top_Nu,Fig. 8,,,23,,0.5,dimensionless,"p. 481, upper end of the positive branch of case 2"
+wall_T_label_0.025,Fig. 9,,,-1.60,,0.02,dimensionless,"p. 481, wall end of the curve labelled 0.025"
+wall_T_label_0.032,Fig. 9,,,-0.93,,0.02,dimensionless,"p. 481, wall end of the curve labelled 0.032"
+wall_T_label_0.033,Fig. 9,,,0.47,,0.02,dimensionless,"p. 481, wall end of the curve labelled 0.033"
+fig12_1D,Fig. 12,316,,0.158,0.1626,0.005,Graetz units,"p. 482, 1-D model: kink of the curve, and its position at C = 0.035"
+fig12_2D,Fig. 12,316,,0.180,0.1831,0.005,Graetz units,"p. 482, 2-D model: kink of the curve, and its position at C = 0.035"
+fig12_1D,Fig. 12,314,,0.187,0.1906,0.005,Graetz units,"p. 482, 1-D model: kink of the curve, and its position at C = 0.035; 314 is the case label printed in the frame"

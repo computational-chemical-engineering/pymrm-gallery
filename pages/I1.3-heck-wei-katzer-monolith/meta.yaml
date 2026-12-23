@@ -15,10 +15,11 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 600
+runtime_seconds: 650
 datasets:
   - heck-1976-table1-nusselt.csv
   - heck-1976-printed-values.csv
+  - heck-1976-figure-reads.csv
 
 validation:
   - "two of Table 1's eight cells in closed form from exact polynomial solutions of the cross-section problem, Nu_H1 = 48/11 (circle) and 28/9 (equilateral triangle), both reproducing the printed digits"
@@ -32,6 +33,7 @@ validation:
   - "light-off thresholds root-found on a common channel length, with light-off positions root-found inside the crossing axial step; the 2-D light-off position over four axial steps (observed order 0.96, first order expected)"
   - "the 1-D light-off position by an explicit march and by a Gauss-Legendre quadrature in C_w, within 0.93 axial steps; the same integral in C_G with adaptive quad is up to 0.97 % out"
   - "wall values from compute_boundary_values; for a Dirichlet wall the read value equals the boundary condition"
+  - "the two property groups against the paper's own figures: the lit plateaus of Fig. 2 give dT_AD = 424 K against the reconstructed 425 K, and the light-off jumps of Figs. 2 and 3 need 1.10 to 1.19 times the reconstructed beta"
   - "a defect-injection table in which every claim that is not structural fails at least one row"
 
 adds: >
@@ -42,16 +44,17 @@ adds: >
   independent Graetz solver. The analysis is the page's own on top of scipy and
   sympy. Five of Table 1's eight cells are derived, two in closed form, and one
   printed cell disagrees with two converged routes. The Nusselt pole is root-found
-  8.7 % downstream of the flux zero the text attributes it to; the paper's next
-  paragraph gives the correct mechanism. The paper's light-off windows are sampled
-  and quoted at two channel lengths; root-found at each figure's length the models
-  reproduce both, and the -10.83 degC between them decomposes into -13.42 degC of
-  length and +2.59 degC of model. On a common length the 2-D model needs a higher
-  inlet temperature than either 1-D model (+4.13 degC over the constant-Nu 1-D at
-  L* = 0.25), half of it channel shape. As a ratio of the equivalent inlet shift
-  to the "less than 2 degC" claim: the Grigull-Tratz 1-D model of Fig. 12 gives
-  1.43 at a 316 degC inlet and 1.09 to 3.41 over 310 to 340 degC; the constant-Nu
-  model of the parametric figures gives 2.86 at 316 degC and 2.26 to 7.74.
+  8.7 % downstream of the flux zero, as the paper's own Fig. 8 draws it. The paper's
+  light-off windows are sampled and quoted at two channel lengths; root-found at each
+  figure's length the models reproduce both, and the -10.83 degC between the page's two
+  thresholds decomposes into -13.42 degC of length and +2.59 degC of model. On a common
+  length the 2-D model needs a higher inlet temperature than either 1-D model
+  (+4.13 degC over the constant-Nu 1-D at L* = 0.25), half of it channel shape, a
+  mismatch the paper's own Fig. 12 comparison does not have. The "less than 2 degC"
+  claim is that figure: a 2-D run at 316 degC that falls between 1-D runs at 316 and
+  314 degC. The page's Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC
+  at 316 degC, depending on the mass-transfer group, which is close to the claim but
+  above it; the constant-Nu model of the parametric figures needs 5.0 to 5.7 degC.
 
 agreement: >
   Against what the paper prints: four of the five reproducible Table 1 cells agree
@@ -61,30 +64,28 @@ agreement: >
   both light-off statements hold at the length of the figure each is made about.
   Against limits the paper did not have: the pole 8.7 % downstream of the flux
   zero, the 1-D/2-D light-off difference on a common length, and the equivalent
-  inlet shift of +2.85 degC (Grigull-Tratz 1-D) and +5.72 degC (constant-Nu 1-D)
-  at a 316 degC inlet, against the paper's 2 degC.
+  inlet shift at a 316 degC inlet against the paper's 2 degC: +2.85 degC
+  (Grigull-Tratz 1-D) and +5.72 degC (constant-Nu 1-D) on groups from ordinary gas
+  properties, +2.42 and +4.97 degC on groups read from Figs. 2 and 3. The drawn curves
+  of Fig. 12 give 1.5 degC.
 
 caveats: >
   Data tier 6 - these are the paper's own printed values, not measurements, so
   nothing here is validation against experiment and the page never says otherwise.
-  FIGURES ARE SCOPED OUT. Digitisation needs a maintainer review that is not
-  available, so Figs. 1-13 are used only for PRINTED CHARACTERS inside their
-  frames. The notebook ENUMERATES AND COUNTS every such row from the CSV itself
-  rather than restating a number in prose, because that list is what the scope
-  promise is audited against: 15 of the 33 rows name a figure, 11 of them were read
-  inside a figure's frame (annotation boxes 6, abscissa tick labels 3, one curve
-  label, one case label) and 9 of those 11 appear nowhere else in the paper. The
-  three abscissa rows are Fig. 2 (0.20), Figs. 3-5 (0.25) and Fig. 11 (0.50): the
-  first and third because the paper's two light-off windows are quoted for those
-  two figures and they are not the same length, the second because it is the other
-  length the paper fixes for its one-dimensional model, and the two together set
-  the swept range. No curve is traced, no profile shape is checked, no light-off POSITION is
-  compared against the paper's own, and none of the conversion curves of Figs. 4-6
-  and 12 is checked. Every comparison is against a statement the paper makes in
-  words.
-  TWO DIMENSIONAL GROUPS ARE RECONSTRUCTED, not read: the paper prints neither the
-  molar heat capacity nor the diffusivity, so dT_AD and beta come from ordinary
-  gas properties. The Validation section measures what that costs: +/-10 % in
+  FIGURE READINGS ARE FEW AND LISTED. The printed-values file holds characters only:
+  15 of its 33 rows name a figure and 11 of them were read inside a figure's frame;
+  the notebook lists and counts them from the CSV. The points read off drawn curves
+  (plateaus and jumps of Figs. 2 and 3, peak and line of Fig. 1, landmarks of Figs. 8,
+  9 and 12) are in heck-1976-figure-reads.csv with their reading errors. No profile
+  shape is compared, and none of the conversion curves of Figs. 4-6.
+  FIG. 1 CONTRADICTS FIGS. 2 AND 3. Its mass-transfer line has a slope of
+  0.24 kmol/m2 s, about sixty times the beta that the light-off positions of Figs. 2
+  and 3 need, and the operating points stated on p. 478 belong to that line. The page
+  follows Figs. 2 and 3.
+  TWO DIMENSIONAL GROUPS ARE RECONSTRUCTED in the base set: the paper prints neither
+  the molar heat capacity nor the diffusivity, so dT_AD and beta come from ordinary
+  gas properties. A second set is read from Figs. 2 and 3 and used only for the
+  2 degC comparison. The Validation section measures what that costs: +/-10 % in
   dT_AD and a factor 1.5 in beta move the absolute upper threshold over 22.3 degC
   and the constant-Nu equivalent shift over 4.55 degC, so NO ABSOLUTE THRESHOLD ON THIS PAGE SHOULD BE READ AS THE
   PAPER'S NUMBER. The 303.5 degC that lands within a degree of the printed 304 is

@@ -2,7 +2,7 @@
   "page": "I1.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -288,6 +288,247 @@
       "kind": "value",
       "value": 0.0033267268504981605,
       "rtol": 1e-09
+    },
+    "read_line_at_zero_Cw_316": {
+      "kind": "exact",
+      "value": 0.0097,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_rate_peak_316": {
+      "kind": "exact",
+      "value": 0.015,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_point_B_stated_316": {
+      "kind": "exact",
+      "value": 0.01,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_point_C_stated_316": {
+      "kind": "exact",
+      "value": 0.001,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_plateau_316_3p608": {
+      "kind": "exact",
+      "value": 739.0,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_plateau_320_3p608": {
+      "kind": "exact",
+      "value": 746.0,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_plateau_343_3p608": {
+      "kind": "exact",
+      "value": 767.0,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_jump_316_3p608": {
+      "kind": "exact",
+      "value": 0.1257,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_jump_316_3p608_second": {
+      "kind": "exact",
+      "value": 0.1299,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_jump_320_3p608": {
+      "kind": "exact",
+      "value": 0.0706,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig2_jump_320_3p608_second": {
+      "kind": "exact",
+      "value": 0.0744,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_2p617": {
+      "kind": "exact",
+      "value": 0.0641,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_2p617_second": {
+      "kind": "exact",
+      "value": 0.0693,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_3p111": {
+      "kind": "exact",
+      "value": 0.0995,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_3p111_second": {
+      "kind": "exact",
+      "value": 0.1046,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_3p608": {
+      "kind": "exact",
+      "value": 0.1238,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_3p608_second": {
+      "kind": "exact",
+      "value": 0.129,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_4p364": {
+      "kind": "exact",
+      "value": 0.1535,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig3_jump_316_4p364_second": {
+      "kind": "exact",
+      "value": 0.1594,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_nu_zero_case2": {
+      "kind": "exact",
+      "value": 0.0286,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_nu_branch_top_X": {
+      "kind": "exact",
+      "value": 0.0319,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_nu_branch_top_Nu": {
+      "kind": "exact",
+      "value": 23.0,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_wall_T_label_0p025": {
+      "kind": "exact",
+      "value": -1.6,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_wall_T_label_0p032": {
+      "kind": "exact",
+      "value": -0.93,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_wall_T_label_0p033": {
+      "kind": "exact",
+      "value": 0.47,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_1D_316": {
+      "kind": "exact",
+      "value": 0.158,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_1D_316_second": {
+      "kind": "exact",
+      "value": 0.1626,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_2D_316": {
+      "kind": "exact",
+      "value": 0.18,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_2D_316_second": {
+      "kind": "exact",
+      "value": 0.1831,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_1D_314": {
+      "kind": "exact",
+      "value": 0.187,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "read_fig12_1D_314_second": {
+      "kind": "exact",
+      "value": 0.1906,
+      "structural": true,
+      "note": "read from heck-1976-figure-reads.csv"
+    },
+    "fig_dTad_K": {
+      "kind": "value",
+      "value": 424.3333333333333,
+      "rtol": 1e-06
+    },
+    "fig_beta_factor": {
+      "kind": "value",
+      "value": 1.1610916266382723,
+      "rtol": 1e-06
+    },
+    "fig_beta": {
+      "kind": "value",
+      "value": 0.003862634690226125,
+      "rtol": 1e-06
+    },
+    "fig_beta_factor_min": {
+      "kind": "value",
+      "value": 1.0992849635293733,
+      "rtol": 1e-06
+    },
+    "fig_beta_factor_max": {
+      "kind": "value",
+      "value": 1.1898469309421806,
+      "rtol": 1e-06
+    },
+    "fig_beta_factor_at320": {
+      "kind": "value",
+      "value": 1.0992849635293733,
+      "rtol": 1e-06
+    },
+    "fig_beta_factor_at316_min": {
+      "kind": "value",
+      "value": 1.1521407676440985,
+      "rtol": 1e-06
+    },
+    "fig_beta_factor_at316_max": {
+      "kind": "value",
+      "value": 1.1690132974602183,
+      "rtol": 1e-06
+    },
+    "fig1_beta_over_fig_beta": {
+      "kind": "value",
+      "value": 62.78098226933379,
+      "rtol": 1e-06
+    },
+    "fig1_beta": {
+      "kind": "value",
+      "value": 0.2425,
+      "rtol": 1e-06
+    },
+    "fig1_beta_over_base_beta": {
+      "kind": "value",
+      "value": 72.89447282504929,
+      "rtol": 1e-06
     },
     "data_rows": {
       "kind": "exact",
@@ -604,6 +845,16 @@
       "min_margin": 0.01,
       "note": "margin: |Tw - Tbar| at that cell"
     },
+    "fig9_X_of_curve_labelled_0p032": {
+      "kind": "value",
+      "value": 0.030047229213047585,
+      "rtol": 1e-06
+    },
+    "fig9_Tw_at_X_0p032": {
+      "kind": "value",
+      "value": -0.26783014970523944,
+      "rtol": 1e-06
+    },
     "rate_max_Cw": {
       "kind": "value",
       "value": 0.0026107781759882715,
@@ -655,6 +906,41 @@
       "value": 8.968315996596768e-06,
       "rtol": 0.001
     },
+    "fig1_rate_peak_base_set": {
+      "kind": "value",
+      "value": 0.05804091493673929,
+      "rtol": 1e-06
+    },
+    "fig1_dTad_needed_K": {
+      "kind": "value",
+      "value": 328.3620730983931,
+      "rtol": 1e-06
+    },
+    "point_C_base_set": {
+      "kind": "value",
+      "value": 2.0005932361892496e-06,
+      "rtol": 1e-06
+    },
+    "point_B_base_set": {
+      "kind": "value",
+      "value": 0.034087783877107876,
+      "rtol": 1e-06
+    },
+    "point_C_fig1_groups": {
+      "kind": "value",
+      "value": 0.0007613058240012603,
+      "rtol": 1e-06
+    },
+    "point_B_fig1_groups": {
+      "kind": "value",
+      "value": 0.007560752051387972,
+      "rtol": 1e-06
+    },
+    "G_lightoff_1d_fig1_slope": {
+      "kind": "value",
+      "value": 23.427575138745226,
+      "rtol": 1e-06
+    },
     "axial_step_dG": {
       "kind": "exact",
       "value": 0.0001,
@@ -690,11 +976,6 @@
       "kind": "value",
       "value": -10.82898110482023,
       "rtol": 0.0001
-    },
-    "T_windows_vs_paper_gap_C": {
-      "kind": "value",
-      "value": 0.17101889517977042,
-      "rtol": 0.001
     },
     "T_windows_length_term_C": {
       "kind": "value",
@@ -1249,6 +1530,112 @@
       "structural": true,
       "note": "scipy quad warnings, counted"
     },
+    "sampled_T_fig12_third": {
+      "kind": "exact",
+      "value": 314.0,
+      "structural": true,
+      "note": "case label of Fig. 12"
+    },
+    "fig_G2d_at316": {
+      "kind": "value",
+      "value": 0.18899800701961778,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_at316": {
+      "kind": "value",
+      "value": 2.4198490796522947,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_at316": {
+      "kind": "value",
+      "value": 4.973278379336648,
+      "rtol": 0.0001
+    },
+    "fig_G1d_GT_at316": {
+      "kind": "value",
+      "value": 0.15842550694020477,
+      "rtol": 0.0001
+    },
+    "fig_G1d_GT_at314": {
+      "kind": "value",
+      "value": 0.183414375882013,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_at310": {
+      "kind": "value",
+      "value": 1.8523857711277287,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_at310": {
+      "kind": "value",
+      "value": 3.9590789383481138,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_at340": {
+      "kind": "value",
+      "value": 6.268011089866491,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_at340": {
+      "kind": "value",
+      "value": 13.120649103305766,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_beta_min": {
+      "kind": "value",
+      "value": 2.5679880064701024,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_beta_min": {
+      "kind": "value",
+      "value": 5.228195826986962,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_beta_max": {
+      "kind": "value",
+      "value": 2.3595413996379193,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_beta_max": {
+      "kind": "value",
+      "value": 4.866589849727518,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_over_claim_at310": {
+      "kind": "value",
+      "value": 0.9261928855638644,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_over_claim_at316": {
+      "kind": "value",
+      "value": 1.2099245398261473,
+      "rtol": 0.0001
+    },
+    "fig_shift_GT_over_claim_at340": {
+      "kind": "value",
+      "value": 3.1340055449332453,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_over_claim_at310": {
+      "kind": "value",
+      "value": 1.9795394691740569,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_over_claim_at316": {
+      "kind": "value",
+      "value": 2.486639189668324,
+      "rtol": 0.0001
+    },
+    "fig_shift_const_over_claim_at340": {
+      "kind": "value",
+      "value": 6.560324551652883,
+      "rtol": 0.0001
+    },
+    "fig12_max_absdiff": {
+      "kind": "value",
+      "value": 0.008998007019617782,
+      "rtol": 0.001
+    },
     "window_1d_case_beyond_fig2": {
       "kind": "exact",
       "value": true,
@@ -1267,6 +1654,11 @@
       "margin": 1.6979947319039752,
       "min_margin": 0.5,
       "note": "margin in degC"
+    },
+    "fig12_drawn_shift_C": {
+      "kind": "value",
+      "value": 1.4642857142857157,
+      "rtol": 0.001
     },
     "Tbar_X025_eq15": {
       "kind": "value",
@@ -1560,6 +1952,67 @@
       "2",
       "2"
     ],
+    "fig9_X_of_curve_labelled_0p032": [
+      "0.030"
+    ],
+    "read_nu_zero_case2": [
+      "0.0286"
+    ],
+    "read_nu_branch_top_X": [
+      "0.0319"
+    ],
+    "read_wall_T_label_0p032": [
+      "-0.93"
+    ],
+    "read_wall_T_label_0p033": [
+      "0.47"
+    ],
+    "read_point_B_stated_316": [
+      "0.01"
+    ],
+    "read_point_C_stated_316": [
+      "0.001"
+    ],
+    "sampled_T_fig12_third": [
+      "314",
+      "314"
+    ],
+    "paper_TG_inlet_fig1": [
+      "316",
+      "316"
+    ],
+    "fig_shift_GT_at316": [
+      "2.4",
+      "+2.42",
+      "2.4"
+    ],
+    "equiv_shift_GT_at316": [
+      "2.9",
+      "+2.85",
+      "2.9"
+    ],
+    "fig_shift_const_at316": [
+      "5.0",
+      "+4.97",
+      "5.0"
+    ],
+    "equiv_shift_const_Nu_at316": [
+      "5.7",
+      "5.7",
+      "+5.72"
+    ],
+    "fig_shift_GT_at340": [
+      "6.3"
+    ],
+    "equiv_shift_GT_max": [
+      "6.8"
+    ],
+    "fig_shift_const_at340": [
+      "13.1"
+    ],
+    "equiv_shift_const_max": [
+      "15.5"
+    ],
     "nu_pole_downstream_fig9": [
       "8.7 %",
       "8.7 %"
@@ -1629,29 +2082,20 @@
     "T_low_2d_minus_1d_const_L025": [
       "+4.13"
     ],
-    "equiv_shift_GT_at316": [
-      "+2.85"
+    "fig_dTad_K": [
+      "424"
     ],
-    "paper_TG_inlet_fig1": [
-      "316"
+    "fig_beta_factor_min": [
+      "1.10"
     ],
-    "equiv_shift_const_over_claim_at316": [
-      "2.86"
+    "fig_beta_factor_max": [
+      "1.19"
     ],
-    "equiv_shift_const_over_claim_min": [
-      "2.26"
+    "fig1_beta": [
+      "0.24"
     ],
-    "equiv_shift_const_over_claim_max": [
-      "7.74"
-    ],
-    "equiv_shift_GT_over_claim_at316": [
-      "1.43"
-    ],
-    "equiv_shift_GT_over_claim_min": [
-      "1.09"
-    ],
-    "equiv_shift_GT_over_claim_max": [
-      "3.41"
+    "fig12_drawn_shift_C": [
+      "1.5"
     ],
     "fluxzero_X_fig9": [
       "0.028680"
@@ -1664,9 +2108,6 @@
     ],
     "rate_max_Cw": [
       "0.00261"
-    ],
-    "equiv_shift_const_Nu_at316": [
-      "+5.72"
     ],
     "recon_spread_upper_threshold_C": [
       "22.3"
@@ -2014,6 +2455,116 @@
     "beta_reconstructed": [
       "diffusivity left at 300 K"
     ],
+    "fig1_beta_over_base_beta": [
+      "diffusivity left at 300 K"
+    ],
+    "fig1_beta": [
+      "Fig. 1's line 1 taken for the one of C_G = 0.023"
+    ],
+    "fig12_drawn_shift_C": [
+      "Fig. 12 read at the kinks instead of at C = 0.035"
+    ],
+    "fig_beta_factor": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_beta": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_beta_factor_min": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_beta_factor_max": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_beta_factor_at320": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_beta_factor_at316_min": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_beta_factor_at316_max": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig1_beta_over_fig_beta": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig_G2d_at316": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_at316": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_at316": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_G1d_GT_at316": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_G1d_GT_at314": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_at310": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_at310": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_at340": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_at340": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_beta_min": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_beta_min": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_beta_max": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_beta_max": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_over_claim_at310": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_over_claim_at316": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_GT_over_claim_at340": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_over_claim_at310": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_over_claim_at316": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_shift_const_over_claim_at340": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig12_max_absdiff": [
+      "figure abscissae read as 4x/(D Re Pr)"
+    ],
+    "fig_dTad_K": [
+      "lit plateau of Fig. 2 taken for the rise"
+    ],
+    "fig9_X_of_curve_labelled_0p032": [
+      "the paper's own 10 radial points"
+    ],
+    "fig9_Tw_at_X_0p032": [
+      "the paper's own 10 radial points"
+    ],
     "rate_max_Cw": [
       "E_a sign flipped (+961)",
       "oxygen depleted stoichiometrically"
@@ -2042,6 +2593,27 @@
     "rate_max_min_clearance": [
       "oxygen depleted stoichiometrically"
     ],
+    "fig1_rate_peak_base_set": [
+      "oxygen depleted stoichiometrically"
+    ],
+    "fig1_dTad_needed_K": [
+      "oxygen depleted stoichiometrically"
+    ],
+    "point_C_base_set": [
+      "oxygen depleted stoichiometrically"
+    ],
+    "point_B_base_set": [
+      "oxygen depleted stoichiometrically"
+    ],
+    "point_C_fig1_groups": [
+      "oxygen depleted stoichiometrically"
+    ],
+    "point_B_fig1_groups": [
+      "oxygen depleted stoichiometrically"
+    ],
+    "G_lightoff_1d_fig1_slope": [
+      "oxygen depleted stoichiometrically"
+    ],
     "T_low_1d_at_fig2_length": [
       "oxygen depleted stoichiometrically",
       "1-D Nusselt number on the radius (x 2)"
@@ -2055,11 +2627,6 @@
       "1-D Nusselt number on the radius (x 2)"
     ],
     "T_windows_length_artefact_C": [
-      "oxygen depleted stoichiometrically",
-      "nu=0 (Cartesian) in the 2-D radial div",
-      "1-D Nusselt number on the radius (x 2)"
-    ],
-    "T_windows_vs_paper_gap_C": [
       "oxygen depleted stoichiometrically",
       "nu=0 (Cartesian) in the 2-D radial div",
       "1-D Nusselt number on the radius (x 2)"

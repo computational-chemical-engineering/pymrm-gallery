@@ -1,0 +1,58 @@
+dataset_id: heck-1976-figure-reads
+title: "Points read off the drawn curves of Heck, Wei & Katzer (1976), Figs. 1, 2, 3, 8, 9 and 12"
+status: complete
+
+source:
+  authors:
+    - "Heck, R. H."
+    - "Wei, J."
+    - "Katzer, J. R."
+  year: 1976
+  container: "AIChE Journal 22(3) 477-484"
+  doi: 10.1002/aic.690220310
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (points extracted; no figure image reproduced)"
+
+provenance_tier:
+  tier: 7
+  note: >
+    Points of the paper's own computed curves, not measurements. They give a second
+    set of the two property groups the paper does not print, and the positions the
+    page's results are compared with.
+
+acquisition:
+  method: digitised
+  figure: "Figs. 1, 2, 3, 8, 9 and 12, journal pages 478, 479, 481 and 482"
+  date: 2026-12-22
+  tool: "pdfimages, native 300 ppi bilevel page images; dark-pixel runs along single rows and columns"
+  procedure: >
+    Each axis was calibrated on its own tick marks, with linear interpolation between
+    the two ticks on either side of the point, because the hand-drawn tick spacing
+    is not uniform. A curve position is the centre of a dark-pixel run. A jump of
+    Figs. 2 and 3 is drawn slightly slanted: `value` is its foot, where the cold
+    branch ends, and `value_2` its head. The kinks of Fig. 12 are where each curve
+    leaves the common branch; `value_2` is the position at a CO mole fraction of 0.035.
+    Three items are printed characters rather than drawn points: the operating points
+    B and C are stated in the running text of p. 478, and 314 is a case label in
+    Fig. 12's frame. Fig. 3 prints no inlet temperature; 316 degC is inferred from
+    its curve for Nu = 3.608, which repeats the 316 degC case of Fig. 2.
+  operator: "Claude Opus 5.6 (assisted)"
+  estimated_error: >
+    The column `error`, about 2 to 4 pixels. For the jumps the distance from foot to
+    head, 0.004 to 0.006, is the larger uncertainty and the page carries it.
+
+columns:
+  quantity: "identifier used on the page"
+  figure: "figure read, or 'text'"
+  T_inlet_C: "inlet gas temperature of the case, degC"
+  Nu: "Nusselt number of the case"
+  value: "value read"
+  value_2: "second reading of the same item, see procedure"
+  error: "reading error of one value"
+  unit: "unit of value, value_2 and error"
+  where: "journal page and what was read"
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for
+  scientific research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure image is
+  reproduced.

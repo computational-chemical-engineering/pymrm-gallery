@@ -1,8 +1,18 @@
 # I1.3: Heck, Wei & Katzer 1976: what the 1-D monolith model is adequate for
 
-The paper's two claims, tested: Table 1's asymptotic Nusselt numbers derived from
-scratch, the Nusselt singularity root-found downstream of the cause the text gives
-it, and the 1-D/2-D adequacy claim re-measured with root-found thresholds.
+**To predict where a catalytic monolith channel lights off, a one-dimensional model is
+close to a two-dimensional one only if its Nusselt number follows the round-tube
+entrance correlation instead of staying constant.** At the paper's 316 <!-- claim: paper_TG_inlet_fig1 --> °C
+inlet the two then differ by as much as a 2.4 <!-- claim: fig_shift_GT_at316 --> to
+2.9 <!-- claim: equiv_shift_GT_at316 --> °C change of inlet temperature would cause,
+slightly more than the "less than a 2 °C difference" the paper states; with a constant
+Nusselt number, as in its parametric figures, it is 5.0 <!-- claim: fig_shift_const_at316 --> to
+5.7 <!-- claim: equiv_shift_const_Nu_at316 --> °C. Each range spans two sets of gas
+properties, one estimated and one read from the paper's Figs. 2 and 3, and both
+differences grow with the inlet temperature. The infinite
+Nusselt number the paper reports under a rapidly rising wall heat flux is real, but it
+lies 8.7 % <!-- claim: nu_pole_downstream_fig9 --> downstream of the point of zero flux, where the wall and the mean gas
+temperature are equal and the Nusselt number itself is zero.
 
 - **Structure:** `S6` (2-D PDE)
 - **Reference:** Heck, R. H., Wei, J. & Katzer, J. R., *Mathematical Modeling of
@@ -13,19 +23,31 @@ it, and the 1-D/2-D adequacy claim re-measured with root-found thresholds.
   tube problem with a deferred-correction and a `ConvFluxTVD`/`newton` solver,
   `Voltz` and `Channel` for the reacting 1-D and 2-D channel with light-off
   root-found inside its axial step), tested by `test_model.py`.
-- **Data:** tier 6, the paper's own printed values: Table 1 and every number stated
-  in running text, read off the 300 ppi page bitmaps, each file with its
-  `.meta.yaml` sidecar.
+- **Data:** tier 6, the paper's own printed values (Table 1 and the constants and
+  results it states), and tier 7, points read off its drawn curves, all from the
+  300 ppi page bitmaps, each file with its `.meta.yaml` sidecar.
 - **Runtime:** about 10 minutes, half of it the defect-injection table, which
   re-runs the reacting model four times with one defect each.
 
-## Scope: figures are out
+## What is read from the figures
 
-Figures are used only for characters printed inside their frames (annotation
-boxes, abscissa tick labels, one curve label, one case label). The notebook lists
-and counts every such row from the CSV. No curve is traced, no profile shape or
-light-off position is compared with the paper's own, and none of the conversion
-curves of Figs. 4 to 6 and 12 is checked.
+Characters printed inside a figure's frame (annotation boxes, tick labels, curve and
+case labels) are in the printed-values file; the notebook lists and counts them. Points
+read off drawn curves are in `data/heck-1976-figure-reads.csv` with their reading error:
+
+- Fig. 2's lit plateaus give an adiabatic rise of
+  424 <!-- claim: fig_dTad_K --> K, which confirms the 425 <!-- claim: dTad_reconstructed --> K
+  reconstructed from gas properties. The light-off jumps of Figs. 2 and 3 need a
+  mass-transfer group $\beta$ that is 1.10 <!-- claim: fig_beta_factor_min --> to
+  1.19 <!-- claim: fig_beta_factor_max --> times the reconstructed one.
+- Fig. 1 contradicts them. Its mass-transfer line has a slope of
+  0.24 <!-- claim: fig1_beta --> kmol/(m2 s), 63 <!-- claim: fig1_beta_over_fig_beta --> times
+  the $\beta$ of Figs. 2 and 3, and the operating points B and C stated on p. 478 belong
+  to that line. The page follows Figs. 2 and 3.
+- Fig. 12 draws the paper's 2 degC comparison itself: a 2-D run at 316 <!-- claim: paper_TG_inlet_fig1 --> degC
+  between 1-D runs at that temperature and at 314 <!-- claim: sampled_T_fig12_third --> degC.
+
+Profile shapes and the conversion curves of Figs. 4 to 6 are not compared.
 
 ## Table 1, derived rather than quoted
 
@@ -41,16 +63,20 @@ Four agree with every printed digit. The fifth does not: `2.976` implies
 [2.9755, 2.9765], which excludes the computed value, and the page does not
 attribute it, because Table 1's source (Shah and London 1971) was not consulted.
 
-## Claim 1: the singularity is real, the stated cause is not
+## Claim 1: the singularity is real, and lies downstream of the flux zero
 
 At the zero of the imposed wall flux the Nusselt number of eq. (19) has a
 vanishing numerator, so it passes through zero. The pole is the zero of
 $T_w - \bar T_G$, 8.7 % <!-- claim: nu_pole_downstream_fig9 --> further
-downstream in both printed flux functions. The paper's next paragraph gives the
-correct mechanism, so this is a wrong one-sentence summary, not a missed effect.
-Its sign statements bracket the pole in (0.032, 0.033); the solve puts it
+downstream in both printed flux functions. The paper knows this: the next sentences of
+the same paragraph give the mechanism, and Fig. 8 draws the zero and the pole apart. Its
+sign statements put the pole between 0.032 <!-- claim: paper_X_sign_negative_Nu --> and
+0.033 <!-- claim: paper_X_sign_positive_Nu -->, and the solve puts it
 4.1 <!-- claim: nu_pole_below_bracket_centre_pct --> % below the centre of that
-bracket, and the paper's own stated discretisation does not reach the bracket.
+bracket. The lower position is probably a misprint, because the wall temperature cannot
+rise as fast as Fig. 9 draws between the two labels: the curve labelled with it is the
+profile of this solve at 0.030 <!-- claim: fig9_X_of_curve_labelled_0p032 -->, where the
+paper's sign statement is correct.
 
 ## Three meanings of $X^{*}$
 
@@ -64,28 +90,31 @@ value: it measures the paper's ten-point radial grid.
 
 The paper's two light-off windows are quoted from sampled cases at two different
 channel lengths (Fig. 2 to 0.20, Fig. 11 to 0.50). Root-found at each figure's
-length the models reproduce both statements, and the gap between them,
+length the models reproduce both statements. The gap between the page's two thresholds,
 -10.83 <!-- claim: T_windows_length_artefact_C --> degC, is
 -13.42 <!-- claim: T_windows_length_term_C --> degC of length and
-+2.59 <!-- claim: T_windows_model_term_C --> degC of model. On a common length the
++2.59 <!-- claim: T_windows_model_term_C --> degC of model; the paper's sampled cases are too far
+apart to test it. On a common length the
 2-D model needs a higher inlet temperature than either 1-D model,
 +4.13 <!-- claim: T_low_2d_minus_1d_const_L025 --> degC over the constant-Nu 1-D
 at $L^{*} = 0.25$, of which +2.07 <!-- claim: T_low_shape_effect_L025 --> degC is
-channel shape (square-channel Nu against a round tube).
+channel shape (square-channel Nu against a round tube, a mismatch the paper's own
+Fig. 12 comparison does not have).
 
-The "less than a 2 degC difference in inlet gas temperature", as the ratio of the
-equivalent inlet shift to the claim: for the Grigull-Tratz 1-D model of Fig. 12,
-1.43 <!-- claim: equiv_shift_GT_over_claim_at316 --> at a 316 degC inlet and
-1.09 <!-- claim: equiv_shift_GT_over_claim_min --> to
-3.41 <!-- claim: equiv_shift_GT_over_claim_max --> over 310 to 340 degC; for the
-constant-Nu model of the paper's parametric figures,
-2.86 <!-- claim: equiv_shift_const_over_claim_at316 --> at 316 degC and
-2.26 <!-- claim: equiv_shift_const_over_claim_min --> to
-7.74 <!-- claim: equiv_shift_const_over_claim_max --> over 310 to 340 degC.
+The "less than a 2 degC difference in inlet gas temperature" is the paper's Fig. 12, at a
+316 degC inlet; its drawn curves give 1.5 <!-- claim: fig12_drawn_shift_C --> degC. The
+equivalent inlet shift of the page's models, as a ratio to the claim:
 
-Two dimensional groups ($\Delta T_{AD}$ and $\beta$) are reconstructed from
-ordinary gas properties, so no absolute threshold on the page is the paper's
-number; only differences between models on the same parameters are claimed.
+| 1-D model | groups | at 316 degC | 310 degC | 340 degC |
+|---|---|---|---|---|
+| Grigull-Tratz (Fig. 12) | from gas properties | 1.43 <!-- claim: equiv_shift_GT_over_claim_at316 --> | 1.09 <!-- claim: equiv_shift_GT_over_claim_min --> | 3.41 <!-- claim: equiv_shift_GT_over_claim_max --> |
+| Grigull-Tratz (Fig. 12) | from Figs. 2 and 3 | 1.21 <!-- claim: fig_shift_GT_over_claim_at316 --> | 0.93 <!-- claim: fig_shift_GT_over_claim_at310 --> | 3.13 <!-- claim: fig_shift_GT_over_claim_at340 --> |
+| constant Nu (Figs. 2 to 5) | from gas properties | 2.86 <!-- claim: equiv_shift_const_over_claim_at316 --> | 2.26 <!-- claim: equiv_shift_const_over_claim_min --> | 7.74 <!-- claim: equiv_shift_const_over_claim_max --> |
+| constant Nu (Figs. 2 to 5) | from Figs. 2 and 3 | 2.49 <!-- claim: fig_shift_const_over_claim_at316 --> | 1.98 <!-- claim: fig_shift_const_over_claim_at310 --> | 6.56 <!-- claim: fig_shift_const_over_claim_at340 --> |
+
+The 310 and 340 degC columns are the page's extension; the paper makes its claim at 316.
+Absolute thresholds on the page use the gas-property groups and are not the paper's
+numbers; only differences between models on the same parameters are claimed.
 
 ## Corrections
 
@@ -104,6 +133,15 @@ number; only differences between models on the same parameters are claimed.
   shift spans 4.55 <!-- claim: recon_spread_equiv_shift_C --> degC
   (3.96 <!-- claim: recon_min_equiv_shift_const --> to
   8.52 <!-- claim: recon_beta_over_1_5_shift_const -->).
+
+- 2026-12-22: stated that neither of the two groups can be recovered from the paper and
+  that it prints one fact touching them. Its Figs. 2 and 3 fix both
+  (424 <!-- claim: fig_dTad_K --> K and $\beta$ times
+  1.16 <!-- claim: fig_beta_factor -->), p. 478 states two more operating points, and Fig. 1
+  contradicts Figs. 2 and 3 by a factor 63 <!-- claim: fig1_beta_over_fig_beta --> in $\beta$.
+- 2026-12-22: stated that the paper's own runs carry the square-against-round mismatch,
+  with Nu = 3.608 <!-- claim: paper_Nu_used_1D --> in Figs. 2 to 6. Figs. 3 to 5 run other
+  Nusselt numbers too, and its only 1-D/2-D comparison, Fig. 12, is round against round.
 
 ## Cite the source, not this page
 
