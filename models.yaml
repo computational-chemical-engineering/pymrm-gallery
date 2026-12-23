@@ -3658,8 +3658,8 @@ models:
     slug: beeckman-froment-pore-blockage
     title: "Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends"
     description: >
-      Coke covers active sites and blocks pores, after Beeckman and Froment (1979). When the pore sizes are not known, a curve of
-      activity against coke content with an error of 0.02 in the activity usually does not tell whether the pores that the coke
+      Coke covers active sites and blocks pores, after Beeckman and Froment (1979). When the pore sizes are not known, 16 evenly
+      spaced points of activity against coke content with an error of 0.02 in the activity usually do not tell whether the pores that the coke
       blocks have one open end or two, shown for the pores that the paper prints for a chromia-alumina catalyst. In the dead-end
       pore of their 1982 paper, with coke formed from the product, slow diffusion at a Thiele modulus of about 2 bends the start
       as much as a second open end does; the constants printed there give 1.45. All of this is calculated; the papers print no
@@ -3687,7 +3687,7 @@ models:
         title: "Catalyst deactivation by site coverage and pore blockage: finite rate of growth of the carbonaceous deposit"
         container: "Chemical Engineering Science 35(4), 805-815"
         doi: 10.1016/0009-2509(80)85064-0
-        note: "Read in full from the page images; cited for the delay before blockage (p. 806) and for the similar curves of pores with one and two open ends (p. 809). No number of the page comes from it."
+        note: "Read in full from the page images; cited for the delay before blockage (p. 806), for the similar curves of pores with one and two open ends (p. 809) and for the convex curves of Fig. 9 (pp. 812 to 814). No number of the page comes from it."
     pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, NumJac, newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: digitised, status: partial, note: "Tables I and II of 1979 as printed; calculated curves of Figs. 5 and 6 (1979) and Figs. 2 and 3 (1982) and the Monte Carlo points of Fig. 6 digitised; no measurement"}
     related: [B1.1, B2.1, B2.2, B2.3, B2.6]

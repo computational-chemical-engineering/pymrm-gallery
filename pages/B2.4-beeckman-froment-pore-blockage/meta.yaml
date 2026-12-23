@@ -37,7 +37,7 @@ reference_read_from:
     title: "Catalyst deactivation by site coverage and pore blockage: finite rate of growth of the carbonaceous deposit"
     container: "Chemical Engineering Science 35(4), 805-815"
     doi: 10.1016/0009-2509(80)85064-0
-    note: "Read in full from the page images; cited for the delay before blockage (p. 806) and for the similar curves of pores with one and two open ends (p. 809). No number of the page comes from it."
+    note: "Read in full from the page images; cited for the delay before blockage (p. 806), for the similar curves of pores with one and two open ends (p. 809) and for the convex curves of Fig. 9 (pp. 812 to 814). No number of the page comes from it."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 130

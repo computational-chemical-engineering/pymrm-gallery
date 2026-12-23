@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends"
-# description: "Coke covers active sites and blocks pores. When the pore sizes are not known, a curve of activity against coke content with an error of 0.02 in the activity usually does not tell one open end from two, and in a dead-end pore slow diffusion at a Thiele modulus of about 2 bends the start as much as a second open end does."
+# description: "Coke covers active sites and blocks pores. When the pore sizes are not known, 16 evenly spaced points of activity against coke content with an error of 0.02 in the activity usually do not tell one open end from two, and in a dead-end pore slow diffusion at a Thiele modulus of about 2 bends the start as much as a second open end does."
 # categories: [sec:B, struct:S3, struct:S1, tier:T2, data:tier6, phase:gas-solid]
 # date: 2026-12-23
 # ---
@@ -26,16 +26,16 @@
 #
 # **Catalog ID:** `B2.4` · **Structures:** `S3`, `S1` · **Tier:** T2
 #
-# **When the pore sizes are not known, a curve of catalyst activity against coke content with an error of 0.02 in
-# the activity usually does not tell whether the pores that the coke blocks have one open end or two.** In the
+# **When the pore sizes are not known, 16 evenly spaced points of catalyst activity against coke content with an error
+# of 0.02 in the activity usually do not tell whether the pores that the coke blocks have one open end or two.** In the
 # model of Beeckman and Froment (1979) a covered site closes a narrow pore at once, but in a pore with two open
 # ends the sites behind it can still be reached from the other side. For the pores that the paper prints for a
-# chromia-alumina catalyst, the curves for one and two open ends of those same pores differ by 0.07 to 0.10 in
-# activity even with a free coke scale, but dead-end pores of other sizes, with their own coke scale, follow the curve for two open ends
-# within about 0.013 to 0.029. A start that bends downwards is no proof either: in the dead-end pore of their
-# 1982 paper, with coke formed from the product, slow diffusion at a Thiele modulus of about 2 (the constants
-# printed there give 1.45, where the bend is below 0.001) bends it as much as the second open end does in the
-# printed pores. All of this is calculated; the papers print no measured activity to compare with.
+# chromia-alumina catalyst and coke of the same size, the curves for one and two open ends differ by 0.07 to 0.10 in
+# activity, also with the scale of the coke content free, but dead-end pores of other sizes, with their own scale, follow
+# the curve for two open ends within about 0.013 to 0.029. A start that bends downwards is no proof either: in the
+# dead-end pore of their 1982 paper, with coke formed from the product, slow diffusion at a Thiele modulus of about 2,
+# higher than the constants printed there give, bends it as much as the second open end does in the printed pores.
+# All of this is calculated; the papers print no measured activity to compare with.
 #
 # The table of these numbers, what a reader can conclude from a measured curve, and what the papers already say
 # about it follow at the start of the Results.
@@ -265,6 +265,9 @@ say("""**What a reader can conclude from a measured curve**
 - **A convex or straight start within the error** tells nothing about open ends or blockage: coverage of two sites without any blockage,
   $(1-C/C_m)^2$, is convex as well. The whole curve tells more: this law stays <<a:.3f>>, <<b:.3f>> and <<c:.3f>> away from the printed set with
   dead-end pores (50, 75 and 100 angstrom, coke scale free).
+- **If the pore sizes are not known**, dead-end pores of other sizes come within <<r1:.3f>>, <<r2:.3f>> and <<r3:.3f>> of the curve for two
+  open ends (50, 75 and 100 angstrom). A fit of such pores to 16 evenly spaced points is rejected in <<f1:.0f>>, <<f2:.0f>> and <<f3:.0f>> % of
+  simulated experiments at an error of 0.02 and in <<g1:.0f>>, <<g2:.0f>> and <<g3:.0f>> % at 0.01 (result 2).
 - **If the pore sizes are known but the coke size is not**, one and two open ends differ by at most <<k1:.3f>>, <<k2:.3f>> and <<k3:.3f>>. A systematic
   error of half that size can hide the difference; a random error of that size in 16 points need not.
 - **What else to measure:** the coke profile inside the pore or particle, and along an integral reactor. For pores open on both sides the 1982 paper
@@ -274,9 +277,11 @@ say("""**What a reader can conclude from a measured curve**
 
 **What the papers already say.** 1979, p. 250: one against two open ends asks for an accuracy "which is not likely to be reached". 1980, p. 809: with
 slowly growing coke, the curves for pores open at both ends "are very similar in shape to those obtained for single ended pores". 1982, p. 246: with
-diffusion and coke from the product (their Fig. 3b) the observed activity "has a much more linear behavior than when there are no concentration gradients" (their Fig. 3). This page adds the numbers: the size of
+diffusion and coke from the product (their Fig. 3b) the observed activity "has a much more linear behavior than when there are no concentration gradients". This page adds the numbers: the size of
 the bend, the best dead-end imitation, the tests on 16 points below, and the Thiele modulus at which diffusion gives the same bend.""",
-    a=B["square_1_50"], b=B["square_1_75"], c=B["square_1_100"], k1=B["known_50"], k2=B["known_75"], k3=B["known_100"])
+    a=B["square_1_50"], b=B["square_1_75"], c=B["square_1_100"], k1=B["known_50"], k2=B["known_75"], k3=B["known_100"],
+    **{f"r{i}": B[f"rival_{d}"] for i, d in enumerate(M.SIZES, 1)},
+    **{f"{c}{i}": 100 * B[f"power_fit_{d}_{e}"] for c, e in (("f", 2), ("g", 1)) for i, d in enumerate(M.SIZES, 1)})
 
 # %% [markdown]
 # ### 1. One pore: when does the curve start convex, and when concave?
@@ -284,7 +289,7 @@ the bend, the best dead-end imitation, the tests on 16 points below, and the Thi
 # With $d\Omega = \Phi\,du$ the slope of the curve is $d\Phi/d\Omega = \Phi'/\Phi$ (a dash is $d/du$).
 #
 # **Conditions of both rules.** Every site has the same activity, the same covering rate and, once covered, the same mass
-# of coke; coke forms on active sites only; a covered site blocks its pore at once; there is no diffusion
+# of coke; sites are covered at random, independently of one another; coke forms on active sites only; a covered site blocks its pore at once; there is no diffusion
 # limitation. The rule for two open ends also needs every blockable pore of the set to be open at both ends.
 #
 # **One way out: convex.** A site in a dead-end pore works while all $n$ sites on its only path, itself included, are
@@ -466,8 +471,8 @@ say("""The rule, fixed before the comparison: every digitised point within 0.006
 last curve (8.42 h) near its maximum, where the drawn coverage is higher; the first four times stay within <<f:.4f>>. Calculated for <<t:g>> h instead
 of the printed 8.42 h, the last curve is within <<l:.4f>>; the cause is not established; with twice the cells and twice the time steps the calculated
 coverage at these points changes by less than 0.002 (here <<gr:.4f>>). In Fig. 3b the drawn coking rate lies up to <<v3:.3f>> above the calculated
-one, which the steep curve turns into <<c:.4f>>. Fig. 2b also supports $D_B = D_A$: with half or twice that value its first four curves miss
-by <<db:.3f>> in coverage or more.
+one, which the steep curve turns into <<c:.4f>>. Fig. 2b also supports $D_B = D_A$: with half or twice that value the largest miss of its
+first four curves is <<db:.3f>> in coverage or more.
 
 The pore has a Thiele modulus of <<phi:.2f>> and a fresh effectiveness factor of <<eta:.3f>>. The paper prints neither number.""",
     p=B["figures_passed"], a=B["fig2a"], b=B["fig3a"], c=B["fig3b"], d=B["fig2b"], o=B["fig2b_outside"], n=B["fig2b_points"],
@@ -704,7 +709,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   `RivalSearch(*set_axis_curve(s, 2)).linear_steps()[0]` and `.pairs()[0]` is the distance of a good dead-end imitation; neither is
 #   always the lower one, and a better imitation may exist.
 # - **Before planning an experiment**, take the coke contents `x` and the calculated activities `y` of your points: `best_power(y - nearest_convex(x, y), sd)` is an upper bound on the chance to see the bend
-#   with an error `sd`. A real test can do much worse (`fit_power` simulates one). Put points inside the bend: with long pores it is so close to the fresh state that evenly spaced points miss it.
+#   with an error `sd`. `fit_power(y, pair_library(x), sd, np.random.default_rng(1))`, with `x` as coverage, simulates another question: whether dead-end pores of free
+#   sizes are rejected. That chance can be higher than this bound, because not every convex curve belongs to dead-end pores. Put points inside the bend: with long pores it is so close to the fresh state that evenly spaced points miss it.
 # - **Before reading open ends from a curve, check diffusion.** For a first-order reaction, dead-end pores with 2 to 200 equally spaced sites start
 #   convex at a Thiele modulus of 0.9 for all three coking laws; at 1.5 some do not. For other kinetics compute it: `Pore82(...)` with `slice_table` and `Chain(...).start()`.
 # - **For coke whose rate depends on the concentration in the pore, use `Chain`** (run here with 12 sites, tried with 40 and 60) rather than an averaged covering rate.
