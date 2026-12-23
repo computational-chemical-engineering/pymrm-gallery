@@ -1379,3 +1379,31 @@
   metric: series_coeff_mu10_printed_err
   date: 2026-12-23
   reason: "0.623 -> 0.0245, a correction: a damaged 9 in the printed mu^10 coefficient had been read as a 3; the paper's own first root decides for the 9 (README Corrections)"
+- page: I1.3
+  metric: T_windows_vs_paper_gap_C
+  date: 2026-12-23
+  reason: "claim removed: it compared the gap between the page's two root-found light-off thresholds with the difference of the paper's sampled inlet temperatures, which are too far apart to test it; the length and model terms of the gap stay claims (T_windows_length_term_C, T_windows_model_term_C)"
+- page: I1.3
+  metric: equiv_shift_GT_over_claim_at316
+  date: 2026-12-23
+  reason: "the claim and its value stay; the literal '1.43' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
+- page: I1.3
+  metric: equiv_shift_GT_over_claim_min
+  date: 2026-12-23
+  reason: "the claim and its value stay; the literal '1.09' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
+- page: I1.3
+  metric: equiv_shift_GT_over_claim_max
+  date: 2026-12-23
+  reason: "the claim and its value stay; the literal '3.41' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
+- page: I1.3
+  metric: equiv_shift_const_over_claim_at316
+  date: 2026-12-23
+  reason: "the claim and its value stay; the literal '2.86' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
+- page: I1.3
+  metric: equiv_shift_const_over_claim_min
+  date: 2026-12-23
+  reason: "the claim and its value stay; the literal '2.26' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
+- page: I1.3
+  metric: equiv_shift_const_over_claim_max
+  date: 2026-12-23
+  reason: "the claim and its value stay; the literal '7.74' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
