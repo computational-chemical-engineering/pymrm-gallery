@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Lun et al. kinetic theory of granular shear flow: the printed curve fits miss the collision integrals by up to 7 %"
-# description: "Works out what the printed fits, numbers and closures of Lun, Savage, Jeffrey and Chepurniy (1984) withstand. The curve fits for the shear stress and the dissipation reproduce the exact small-R series through R^3 and match the large-R limits to the precision of the printed fit constants, but for R from 0.01 to 100 they miss the integrals by up to 6.7 % and 1.7 %, beyond three significant figures, read as a relative deviation of at most half a percent (CHOSEN); R at zero restitution is 2.78 from the fits and 2.96 from the integrals, neither the printed 2.73. The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off, and the sampled slopes of tan phi_D above nu = 0.3 at four restitution values are positive, consistent with the rise the paper reports and attributes to a failure of the model at large nu. pymrm solves a sheared granular layer between walls held at a chosen temperature, a case the paper does not pose."
+# description: "Works out what the printed fits, numbers and closures of Lun, Savage, Jeffrey and Chepurniy (1984) withstand. The curve fits for the shear stress and the dissipation reproduce the exact small-R series through R^3 and match the large-R limits to the precision of the printed fit constants, but for R from 0.01 to 100 they miss the integrals by up to 6.7 % and 1.7 %, beyond three significant figures, read as a relative deviation of at most half a percent (CHOSEN); R at zero restitution is 2.78 from the fits and 2.96 from the integrals, neither the printed 2.73. Both maxima lie where eq 3.17 gives e < 0; for 0 <= e <= 1 (R up to 2.96) the largest deviations are 5.5 % for the dissipation and 0.4 % for the shear stress. The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off, and the sampled slopes of tan phi_D above nu = 0.3 at four restitution values are positive, consistent with the rise the paper reports and attributes to a failure of the model at large nu. pymrm solves a sheared granular layer between walls held at a chosen temperature, a case the paper does not pose."
 # categories: [sec:E, struct:S3, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -109,7 +109,9 @@ def say(text, **v):
 # $$R = \frac{\sigma\,|du/dy|}{\langle v^2 \rangle^{1/2}} = \frac{\sigma\,|du/dy|}{(3T)^{1/2}},$$
 #
 # with $\sigma$ the particle diameter. The stresses and the dissipation are exact integrals over the collision sphere
-# of an assumed pair distribution; the paper states that its curve fits "predict the numerical results to within 3
+# of a pair distribution that Savage and Jeffrey (1981) proposed. By the paper's account the stress differs from theirs
+# only by the factor (1+e)/2, the numerical evaluation of the stress integral is unchanged and that of the dissipation is
+# similar (p. 229); the paper states that its curve fits "predict the numerical results to within 3
 # significant figures for all values of R" (p. 229), and that "it is only for R > 2.73 that physically possible values
 # of e are obtained" (p. 230). Section 4 derives, for slightly inelastic particles in a general flow, the stress
 # tensor, the flux of fluctuation energy and the dissipation rate, and evaluates them in simple shear. Of its comparison
@@ -183,7 +185,8 @@ def say(text, **v):
 #   misprints, see the readings);
 # - the scan $R \in [0.01, 100]$, 161 points equally spaced in $\log R$, each maximum refined by a bounded maximisation
 #   between the neighbours of the largest scan value;
-# - "3 significant figures" read as a relative deviation of at most 5e-3, the loosest reading (leading digit 1);
+# - "3 significant figures" read as a relative deviation of at most 5e-3, half a unit of the third digit at leading digit 1; with a
+#   full unit (1e-2) both fits still fail (C1b, C2b);
 # - the comparison condition of section 3.3, $\nu$ = 0.5 with $\nu^*$ = 0.64 and 0.74, as the paper takes it;
 #   $\nu$ = 0.3 and 0.5 for the Chapman-Enskog ratio beside the paper's 0.2, and 0.6 for $g_0/\chi_0$;
 # - section 4 at $e$ = 0.9 (one of the four $e$ of Fig. 17) and $\nu$ = 0.5 (the $\nu$ of the section 3.3 comparison); the minima for $e$ = 0.95, 0.9, 0.8 and 0.6 (Figs 13-17);
@@ -286,15 +289,30 @@ plt.show()
 
 # %%
 B = BASE
-say("**The curve fits (3.15)-(3.16) for the shear stress and the dissipation reproduce the exact small-R series through R^3 "
-    "and match the large-R limits to the precision of the printed fit constants, but for R from 0.01 to 100 they miss the integrals by up to <<g:.1%>> "
-    "(dissipation, R = <<gR:.2f>>) and <<p:.1%>> (shear stress, R = <<pR:.2f>>), beyond three significant figures, read as a relative deviation of at most half a percent (CHOSEN); R at "
-    "e = 0 is <<rf:.2f>> from the fits and <<re:.2f>> from the integrals, neither the printed <<p273>>.** To five decimal places, the "
-    "largest deviations found are <<g:.5f>> for eq 3.16 (up to 7 %, the title's bound) and <<p:.5f>> for eq 3.15. Against the "
-    "CHOSEN threshold 5e-3 the margins are <<gm:.4f>> and <<pm:.4f>> (C1, C2). Stricter readings of \"3 significant "
-    "figures\" fail by more.",
-    g=B["maxrel_gam"], gR=B["maxrel_gam_atR"], p=B["maxrel_pxy"], pR=B["maxrel_pxy_atR"], rf=B["R_e0_fit"],
-    re=B["R_e0_exact"], gm=B["c1_gam_margin"], pm=B["c2_pxy_margin"], p273=PR["R_e0"])
+say("**The curve fits that Lun, Savage, Jeffrey and Chepurniy (1984) give for the shear stress and the energy dissipation of a "
+    "granular flow do not hold to the three significant figures that the paper states for all R, the ratio of shear to random motion "
+    "of the particles.** Where the theory's own restitution coefficient e lies between 0 and 1, the dissipation fit is off by up to "
+    "<<g1:.1f>> % and the stress fit by at most <<p1:.1f>> %; both hold to half a percent for e of <<el:.2f>> or more. The largest errors "
+    "between R = 0.01 and 100 are <<g:.1f>> % and <<p:.1f>> %, where that e is negative. Half a percent is this page's reading of three "
+    "significant figures (CHOSEN), and a full unit of the third digit, 1 %, does not rescue the fits. The page compares them with its own "
+    "integration of the paper's integrals, not with measurements.",
+    g1=100 * B["maxrel_gam_e01"], p1=100 * B["maxrel_pxy_e01"], el=B["e_half_gam_up"],
+    g=100 * B["maxrel_gam"], p=100 * B["maxrel_pxy"])
+say("- The paper states that its curve fits \"predict the numerical results to within 3 significant figures for all values of R\" "
+    "(p. 229) and that \"it is only for R > 2.73 that physically possible values of e are obtained\" (p. 230).\n"
+    "- The fits reproduce the exact small-R series through R^3 and match the large-R limits to the precision of the printed fit constants.\n"
+    "- Over R from 0.01 to 100 the largest deviations are <<g:.5f>> for eq 3.16 (dissipation, at R = <<gR:.2f>>) and <<p:.5f>> for "
+    "eq 3.15 (shear stress, at R = <<pR:.2f>>); against the CHOSEN threshold 5e-3 the margins are <<gm:.4f>> and <<pm:.4f>> (C1, C2), "
+    "against a full unit, 1e-2, they are <<gu:.4f>> and <<pu:.4f>> (C1b, C2b).\n"
+    "- Eq 3.17 with the integrals gives e = <<eg:.2f>> and <<ep:.2f>> at those two R, both negative. For 0 <= e <= 1, that is R up to "
+    "<<re:.2f>>, the largest deviations are <<g1:.5f>> (eq 3.16) and <<p1:.5f>> (eq 3.15), both at that end; the dissipation fit "
+    "stays within 5e-3 for R up to <<rh:.2f>>, where e = <<eh:.4f>>.\n"
+    "- R at e = 0 is <<rf:.2f>> from the fits and <<re:.2f>> from the integrals, neither the printed <<p273>>.\n"
+    "- The page does not say why the fits miss or why the paper prints its bound.",
+    g=B["maxrel_gam"], gR=B["maxrel_gam_atR"], p=B["maxrel_pxy"], pR=B["maxrel_pxy_atR"], gm=B["c1_gam_margin"],
+    pm=B["c2_pxy_margin"], gu=B["c1b_gam_unit_margin"], pu=B["c2b_pxy_unit_margin"], eg=B["e_at_max_gam"],
+    ep=B["e_at_max_pxy"], g1=B["maxrel_gam_e01"], p1=B["maxrel_pxy_e01"], re=B["R_e0_exact"], rh=B["R_half_gam"],
+    eh=B["e_half_gam"], rf=B["R_e0_fit"], p273=PR["R_e0"])
 
 # %% [markdown]
 # The paper prints only curves of $p^*_{yy}$ and $p^*_{zz}$ (Figs 3 and 5 have a logarithmic stress axis), and eqs 3.13-3.14 admit
@@ -477,20 +495,22 @@ V9 = ["d3_root", "d4_root_small", "d4_root_large", "c8_c2", "e_printed_273", "ga
       "peak18_03", "peak18_js", "Sp", "ell", "pi_ell"]
 for n_ in V9:
     claims.value(n_, B[n_], rtol=1e-9)
-V6 = (["maxrel_gam", "maxrel_pxy", "maxrel_gam_d4large"] + [f"maxrel_{k}_{r}" for r in M.READINGS
+V6 = (["maxrel_gam", "maxrel_pxy", "maxrel_gam_d4large", "maxrel_gam_e01", "maxrel_pxy_e01", "R_half_gam", "e_half_gam", "e_half_gam_up"] + [f"maxrel_{k}_{r}" for r in M.READINGS
                                                             for k in ("pyy", "pzz")]
       + [f"R_{t}_{r}" for t in ("e0", "e09", "em05", "em08") for r in ("exact", "fit")]
       + [f"argmin_tanphi_e{e:g}" for e in S.E_FIG]
       + ["nu_c", "nubar", "U_over_Uh", "q0", "c14_ratio", "lin_gap09", "lin_gap099"])
 for n_ in V6:
     claims.value(n_, B[n_], rtol=1e-6)
-for n_ in ("maxrel_gam_atR", "maxrel_pxy_atR", "maxrel_gam_d4large_atR"):
+for n_ in ("maxrel_gam_atR", "maxrel_pxy_atR", "maxrel_gam_d4large_atR", "e_at_max_gam", "e_at_max_pxy"):
     claims.value(n_, B[n_], rtol=1e-4, note="location of a maximum")
 claims.value("tanphi_mean_minus_tau", B["tanphi_mean_minus_tau"], rtol=1e-4, note="a difference at n = 1600")
 CH = "threshold fixed before the run (CHOSEN)"
 BOUNDS = [  # name, min, max, basis, note
     ("c1_gam_margin", 0.0, None, "chosen", "largest deviation of eq 3.16 minus 5e-3; " + CH),
     ("c2_pxy_margin", 0.0, None, "chosen", "largest deviation of eq 3.15 minus 5e-3; " + CH),
+    ("c1b_gam_unit_margin", 0.0, None, "chosen", "largest deviation of eq 3.16 minus 1e-2, a full unit of the third digit; " + CH),
+    ("c2b_pxy_unit_margin", 0.0, None, "chosen", "largest deviation of eq 3.15 minus 1e-2, a full unit of the third digit; " + CH),
     ("c3_d3_margin", 0.0, None, "chosen", "half unit of the printed d3 minus |root - printed|"),
     ("c3_d4_margin", 0.0, None, "chosen", "half unit of the printed d4 minus |root - printed|"),
     ("c4_series_gap", None, 1e-12, "identity", "fit series against the exact series through R^3, any d (transcription check)"),
@@ -643,12 +663,20 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - The section 4 closures are in `model.Closures` (one class, the constants of eqs 4.21 and 4.28 as arguments, $g_0$
-#   exchangeable); `Couette` and `CouetteFV` take $e$, $\nu_h$, gap and wall temperature as parameters.
-#   A prescribed fluctuation-energy flux can be set on the two end faces of `CouetteFV.face_flux`.
+# - The section 4 closures are in `model.Closures` (one class, the constants of eqs 4.21 and 4.28 as arguments). To
+#   exchange $g_0$, pass the function and its derivative, `Closures(e, g0=f, dg0=df)`: the derivative of eq 3.3 enters the
+#   energy flux and the response length, so `g0` alone raises a `ValueError`. `Couette` and `CouetteFV` take $e$, $\nu_h$, gap
+#   and wall temperature as parameters. A prescribed fluctuation-energy flux, counted into the layer at both walls, is
+#   set with `CouetteFV(prob, n, wall_flux=q)`.
+# - The paper limits the closures to nearly elastic particles and small gradients (p. 245), to a flow without interstitial fluid
+#   (pp. 245, 255) and without enduring contacts between particles (p. 255). It calls the rise of the friction ratio at large $\nu$ a
+#   failure of its model (p. 254) and the stresses that grow without limit as $\nu \to 0$ at constant $e$ a defect (p. 251).
 # - Near the homogeneous state the response length is $\ell = (k_{eff}/S')^{1/2}$; where $\tan\phi_D$ rises with $\nu$
-#   ($S' > 0$) the linear response to equal nonzero wall deviations is singular at $H = \pi\ell$, so check $H/\ell$ before solving.
-# - The quadrature of eqs 3.10-3.11 implements the pair distribution of eq 3.2, with $\mathrm{erfc}(\Phi)$ times a Maxwellian; a
+#   ($S' > 0$) the linear response to equal nonzero wall deviations is singular at $H = \pi\ell$. The nonlinear problem has several steady
+#   states before that gap is reached, for the walls of R6 already at gaps a little below $\pi\ell$. There Newton from the wall state can
+#   stop, or return another state than the branch of R6 (tried at two gaps a little below $\pi\ell$). To stay on that branch, raise $H$ in
+#   steps, start each solve from the previous profile (`solve(x0)`), and check $T(H/2)$.
+# - The quadrature of eqs 3.10-3.11 implements the pair distribution of Savage and Jeffrey (1981) as eq 3.2 prints it, with $\mathrm{erfc}(\Phi)$ times a Maxwellian; a
 #   curve fit printed beside an integral is worth checking against it, over the whole range, before it is used.
 # - Related pages: E2.1 (Kunii and Levenspiel bubbling bed), E2.2 (Kato and Wen bubble assemblage), E2.3 (Grace regime
 #   map), E2.4 (Thompson, Bi and Grace bubbling to turbulent model), E2.7 (Pugsley and Berruti core-annulus riser),

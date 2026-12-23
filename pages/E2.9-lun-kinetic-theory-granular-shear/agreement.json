@@ -174,6 +174,31 @@
       "value": 0.013343787390715178,
       "rtol": 1e-06
     },
+    "maxrel_gam_e01": {
+      "kind": "value",
+      "value": 0.05455534572119802,
+      "rtol": 1e-06
+    },
+    "maxrel_pxy_e01": {
+      "kind": "value",
+      "value": 0.0035910402236911665,
+      "rtol": 1e-06
+    },
+    "R_half_gam": {
+      "kind": "value",
+      "value": 1.219320646960077,
+      "rtol": 1e-06
+    },
+    "e_half_gam": {
+      "kind": "value",
+      "value": 0.6592212227958874,
+      "rtol": 1e-06
+    },
+    "e_half_gam_up": {
+      "kind": "value",
+      "value": 0.66,
+      "rtol": 1e-06
+    },
     "maxrel_pyy_RA": {
       "kind": "value",
       "value": 0.011055024107628486,
@@ -337,6 +362,18 @@
       "rtol": 0.0001,
       "note": "location of a maximum"
     },
+    "e_at_max_gam": {
+      "kind": "value",
+      "value": -0.30683672069962853,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "e_at_max_pxy": {
+      "kind": "value",
+      "value": -0.650364043381531,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
     "tanphi_mean_minus_tau": {
       "kind": "value",
       "value": 0.0009910809132181453,
@@ -356,6 +393,20 @@
       "min": 0.0,
       "basis": "chosen",
       "note": "largest deviation of eq 3.15 minus 5e-3; threshold fixed before the run (CHOSEN)"
+    },
+    "c1b_gam_unit_margin": {
+      "kind": "bound",
+      "value": 0.05669909440968946,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "largest deviation of eq 3.16 minus 1e-2, a full unit of the third digit; threshold fixed before the run (CHOSEN)"
+    },
+    "c2b_pxy_unit_margin": {
+      "kind": "bound",
+      "value": 0.007196373469251291,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "largest deviation of eq 3.15 minus 1e-2, a full unit of the third digit; threshold fixed before the run (CHOSEN)"
     },
     "c3_d3_margin": {
       "kind": "bound",
@@ -725,6 +776,29 @@
       "eq 3.16: 9/208 for 9/280",
       "eq 3.11: 3^(1/3) as printed"
     ],
+    "maxrel_gam_e01": [
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "eq 3.11: 3^(1/3) as printed",
+      "e(R) from the first terms (3.47)-(3.49) in both routes",
+      "d4 = the other root of its condition"
+    ],
+    "maxrel_pxy_e01": [
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.11: 3^(1/3) as printed",
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "R_half_gam": [
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280"
+    ],
+    "e_half_gam": [
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280"
+    ],
+    "e_half_gam_up": [
+      "eq 3.16: 9/208 for 9/280"
+    ],
     "maxrel_pyy_RA": [
       "scan only R <= 0.5 and R >= 40",
       "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
@@ -881,6 +955,17 @@
       "eq 3.16: 9/208 for 9/280",
       "eq 3.11: 3^(1/3) as printed"
     ],
+    "e_at_max_gam": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.16: 9/208 for 9/280",
+      "eq 3.11: 3^(1/3) as printed",
+      "d4 = the other root of its condition"
+    ],
+    "e_at_max_pxy": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.11: 3^(1/3) as printed"
+    ],
     "tanphi_mean_minus_tau": [
       "g0 = 1 in sections 3.3 and 4 and in R6",
       "eq 4.21: 64/25 for 64/(25 pi)",
@@ -892,6 +977,12 @@
       "scan only R <= 0.5 and R >= 40"
     ],
     "c2_pxy_margin": [
+      "scan only R <= 0.5 and R >= 40"
+    ],
+    "c1b_gam_unit_margin": [
+      "scan only R <= 0.5 and R >= 40"
+    ],
+    "c2b_pxy_unit_margin": [
       "scan only R <= 0.5 and R >= 40"
     ],
     "c3_d3_margin": [

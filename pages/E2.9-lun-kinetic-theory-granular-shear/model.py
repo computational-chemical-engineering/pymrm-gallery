@@ -275,9 +275,17 @@ class Closures:
 
     ``c64`` is the constant 64/(25 pi) of eq 4.21, ``c768`` the 768/(25 pi) of eq 4.28; ``drop768_source`` removes
     the latter from the shear viscosity inside the energy source only.
+
+    ``g0`` and ``dg0`` are the pair-distribution function at contact and its derivative with respect to the solids
+    fraction (default: Carnahan and Starling, eq 3.3). The derivative enters the energy flux (eq 4.21) and the isobar
+    through ``d_nu2g0``, so a different ``g0`` needs its own ``dg0``: giving one without the other raises ValueError.
     """
 
-    def __init__(self, e, g0=g0_cs, dg0=dg0_cs, c64=64 / (25 * PI), c768=768 / (25 * PI), drop768_source=False):
+    def __init__(self, e, g0=None, dg0=None, c64=64 / (25 * PI), c768=768 / (25 * PI), drop768_source=False):
+        if (g0 is None) != (dg0 is None):
+            raise ValueError("g0 and dg0 go together: pass both, or neither for Carnahan and Starling")
+        if g0 is None:
+            g0, dg0 = g0_cs, dg0_cs
         self.e, self.eta = e, (1 + e) / 2
         self.g0, self.dg0, self.c64, self.c768 = g0, dg0, c64, c768
         self.drop768_source = drop768_source

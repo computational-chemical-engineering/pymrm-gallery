@@ -56,7 +56,7 @@ agreement: >
   For R from 0.01 to 100, the curve fits (3.15) and (3.16) miss the collision integrals they mimic by up to
   1.72 % <!-- claim: maxrel_pxy --> and 6.67 % <!-- claim: maxrel_gam -->, beyond three significant figures, read as a
   relative deviation of at most half a percent (CHOSEN); R at e = 0 is 2.782 <!-- claim: R_e0_fit --> from the fits and 2.959 <!-- claim: R_e0_exact --> from the
-  integrals, against the printed bound. The printed d3, d4, small-R coefficient, Ogawa et al. coefficients and Jenkins
+  integrals, against the printed bound. Both maxima lie where eq 3.17 gives e < 0 <!-- claim: e_at_max_gam -->; for 0 <= e <= 1 (R up to 2.96 <!-- claim: R_e0_exact -->) the largest deviations are 5.5 % <!-- claim: maxrel_gam_e01 --> for the dissipation and 0.4 % <!-- claim: maxrel_pxy_e01 --> for the shear stress. The printed d3, d4, small-R coefficient, Ogawa et al. coefficients and Jenkins
   and Savage bound are each reproduced within half a unit of their last digit, and the sampled section 4 slopes of tan phi_D above nu = 0.3 at the four tested restitution values agree in sign with the
   rise the paper attributes to a failure of the model at large nu.
 
