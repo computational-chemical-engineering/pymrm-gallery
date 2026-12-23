@@ -1,6 +1,6 @@
 # E2.3: Grace's regime map: Geldart's boundaries in dimensionless form, and where his two B/D criteria part
 
-**Grace (1986) prints two criteria for the size at which a powder becomes a group D powder, and they are not interchangeable: for sand or glass of 2650 <!-- claim: t7_mcgaw_rho --> kg/m³ in ambient air the one based on bubble clouds ends group B at about 0.46 <!-- claim: bd19_mm_rho2650 --> mm, the one based on the Ergun equation at about 1.17 <!-- claim: bd21_mm_rho2650 --> mm.** His own Table 7 lists group B materials of 0.52 <!-- claim: t7_B_size_lo_mm --> to 1.04 <!-- claim: t7_B_size_hi_mm --> mm, and for these only the second criterion gives the printed group; he recommends it. The two agree where the density difference between particle and gas is 437 <!-- claim: x_cross_19_21_exact --> times the gas density; above that ratio the Ergun criterion gives the larger size, below it the cloud criterion does, until it ends at 219 <!-- claim: eq19_b_derived --> and gives no boundary. The page recomputes the numbers that Grace derives from the constants he states, and all 36 <!-- claim: boundary_numbers_within --> follow within their printed rounding, but 11 <!-- claim: boundary_numbers_undecided --> of them would round differently within the rounding of those constants; the boundary between groups A and B is a fit to data, so its two constants are taken as given. The boundary between groups C and A is given for ambient air only, and Grace writes that it is not known how well it performs for other gases.
+**Grace (1986) prints two criteria for the size at which a powder passes from group B to the coarse group D, and they are not interchangeable: for particles of 2650 <!-- claim: t7_mcgaw_rho --> kg/m³ in ambient air the bubble-cloud criterion gives about 0.46 <!-- claim: bd19_mm_rho2650 --> mm, the Ergun criterion about 1.17 <!-- claim: bd21_mm_rho2650 --> mm.** They agree only where the density difference between particle and gas is 437 <!-- claim: x_cross_19_21_exact --> times the gas density. Grace recommends the Ergun criterion; by the other, four group B materials of his Table 7, of 0.52 <!-- claim: t7_B_size_lo_mm --> to 1.04 <!-- claim: t7_B_size_hi_mm --> mm, would be group D. Some of Geldart's group D powders, which Grace sets aside, lie below the Ergun size. He found no data on this boundary for gases other than air.
 
 The classification paper is Grace, *Can. J. Chem. Eng.* **64**(3) 353-363 (1986),
 [doi:10.1002/cjce.5450640301](https://doi.org/10.1002/cjce.5450640301). It writes Geldart's
@@ -49,10 +49,14 @@ from another page.
   477 <!-- claim: eq19_dp_um_T --> µm by eq 19 and 1190 <!-- claim: dpBD21_um_T --> µm by
   eq 21. Grace recommends eq 21, and his Table 7 agrees with it at the densities of its
   entries: eq 19 ends group B at 458 <!-- claim: t7_B_eq19_lo_um --> to
-  476 <!-- claim: t7_B_eq19_hi_um --> µm for the group B entries (0.52 <!-- claim: t7_B_size_lo_mm --> to
+  476 <!-- claim: t7_B_eq19_hi_um --> µm for the four group B materials (0.52 <!-- claim: t7_B_size_lo_mm --> to
   1.04 <!-- claim: t7_B_size_hi_mm --> mm) and would call all 4 <!-- claim: t7_B_beyond_eq19 --> of them
   D; eq 21, at 1169 <!-- claim: t7_B_eq21_lo_um --> to 1189 <!-- claim: t7_B_eq21_hi_um --> µm, calls
-  all 4 <!-- claim: t7_B_below_eq21 --> B. State which one you use.
+  all 4 <!-- claim: t7_B_below_eq21 --> B. This holds for the bubble size that Grace takes as an example, a multiple of the particle size, not
+  for every multiple; the notebook (R5) gives the count for a larger one. Table 7 does not contain Geldart's (1973) group D powders. Grace
+  writes that the eq 21 line passes to the right of some of them, and leaves them out of his Fig 4 because they
+  were classed by their ability to spout (p. 361). Tung and Kwauk's materials (groups A and B) are not used: the
+  table does not say which density goes with which size. State which one you use.
 - Eq 17 is eq 16 over $\Delta\rho/\rho$ = 1000 to 2000 only; use eq 16 elsewhere.
 - C/A (eq 15) is given for air at 298 K and atmospheric pressure; Grace writes that it is not known how
   well it performs for other gases. For B/D he found no data that show the influence of the
@@ -66,18 +70,19 @@ from another page.
 
 - 2026-12-23: the title, opening and entry described the boundaries as holding "for any gas". C/A
   (eq 15) is given for air at 298 K and atmospheric pressure, and Grace writes that it is not known how
-  well it performs for other gases; A/B and B/D are written without gas properties, and for B/D he
-  found no data on the influence of the gas.
+  well it performs for other gases; A/B and B/D are written in $d_p^*$ and $\Delta\rho/\rho$, with no gas specified; for B/D he found
+  no data on the influence of the gas.
 - 2026-12-23: "His boundaries are dimensional, so they say nothing about another gas, temperature
-  or pressure" (Geldart 1973). His lines have the properties of ambient air put in, but his A/B
-  criterion contains the gas viscosity, and he expects a higher pressure or viscosity to move A/B
-  to larger sizes; he had too few results to correlate the effect of pressure.
-- 2026-12-23: "the page measures the gap and does not choose". Grace's Table 7 separates the
-  criteria: eq 21 puts all 4 <!-- claim: t7_B_below_eq21 --> group B entries in group B, eq 19 puts all
-  4 <!-- claim: t7_B_beyond_eq19 --> in group D.
+  or pressure" (Geldart 1973). His A/B and B/D lines have the properties of ambient air put in. His A/B
+  criterion still contains the gas viscosity. He expects a higher viscosity, and from measurements of
+  others a higher pressure, to move A/B to larger sizes, but he had too few results to correlate the effect
+  of pressure, and knew of no study of viscosity alone.
+- 2026-12-23: "the page measures the gap and does not choose". Grace's Table 7 has four group B
+  materials with a stated group, size and density range: eq 21 puts all
+  4 <!-- claim: t7_B_below_eq21 --> in group B, eq 19 puts all 4 <!-- claim: t7_B_beyond_eq19 --> in group D.
+  Geldart's group D powders, which Grace leaves out, do not all lie beyond eq 21.
 - 2026-12-23: the measured gap between the two B/D criteria was listed as an addition to the paper.
-  Grace plots both criteria for ambient air in his Fig 4; the page adds the value of the gap and the
-  crossing, which he does not give.
+  Grace draws both criteria and their crossing for ambient air in his Fig 4; the page adds the values.
 - 2026-12-23: eq 17 was called a boundary "for any gas". It holds for $\Delta\rho/\rho$ = 1000 to 2000.
 - 2026-12-23: "whether every boundary number he prints follows". The numbers he derives follow; the
   A/B line (eq 16) is a fit to data and its constants are taken as given.

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Grace's regime map: Geldart's boundaries in dimensionless form, and where his two B/D criteria part"
-# description: "Grace (1986) writes Geldart's powder boundaries in the dimensionless size d* and the density ratio: A/B and B/D for any gas, C/A for ambient air; the page recomputes the numbers he derives from the constants he states and measures where his two B/D criteria part."
+# description: "Grace (1986) writes Geldart's powder boundaries in the dimensionless size d* and the density ratio: A/B for any gas, B/D in principle for any gas, C/A for ambient air; the page recomputes the numbers he derives from the constants he states and measures where his two B/D criteria part."
 # categories: [sec:E, tier:T1, data:tier0, phase:gas-solid]
 # date: 2026-11-27
 # ---
@@ -26,19 +26,14 @@
 #
 # **Catalog ID:** `E2.3` · **Structures:** none (algebra on printed correlations) · **Tier:** T1
 #
-# **Grace (1986) prints two criteria for the size at which a powder becomes a group D
-# powder, and they are not interchangeable: for sand or glass of 2650 kg/m³ in ambient air
-# the one based on bubble clouds ends group B at about 0.46 mm, the one based on the Ergun
-# equation at about 1.17 mm.** His own Table 7 lists group B materials of 0.52 to 1.04 mm,
-# and for these only the second criterion gives the printed group; he recommends it. The
-# two agree where the density difference between particle and gas is 437 times the gas
-# density; above that ratio the Ergun criterion gives the larger size, below it the cloud
-# criterion does, until it ends at 219 and gives no boundary. The page recomputes the
-# numbers that Grace derives from the constants he states, and all 36 follow within their
-# printed rounding, but 11 of them would round differently within the rounding of those
-# constants; the boundary between groups A and B is a fit to data, so its two constants
-# are taken as given. The boundary between groups C and A is given for ambient air only,
-# and Grace writes that it is not known how well it performs for other gases.
+# **Grace (1986) prints two criteria for the size at which a powder passes from group B to
+# the coarse group D, and they are not interchangeable: for particles of 2650 kg/m³ in
+# ambient air the bubble-cloud criterion gives about 0.46 mm, the Ergun criterion about
+# 1.17 mm.** They agree only where the density difference between particle and gas is 437
+# times the gas density. Grace recommends the Ergun criterion; by the other, four group B
+# materials of his Table 7, of 0.52 to 1.04 mm, would be group D. Some of Geldart's group D
+# powders, which Grace sets aside, lie below the Ergun size. He found no data on this
+# boundary for gases other than air.
 #
 # Grace's paper (*Canadian Journal of Chemical Engineering*, 1986, headed "1983 ERCO
 # Award Lecture (Updated)") puts gas-solid contactors on one map: the dimensionless
@@ -122,11 +117,11 @@ def say(text, **v):
 #
 # Geldart (1973) sorted powders fluidised by air at ambient conditions into four
 # groups by mean size and density difference: cohesive C, aeratable A, bubbling B and
-# spoutable D. The lines he draws have the properties of ambient air put in. His
-# criterion for A/B still contains the gas viscosity, and from it he expects a higher
-# pressure or viscosity to move A/B to larger sizes, but he had too few results to
-# correlate the effect of pressure, and the effect of viscosity alone had not been
-# studied. Grace (1986) writes the state of a uniform suspension as a function of
+# spoutable D. His A/B and B/D lines have the properties of ambient air put in. His
+# A/B criterion still contains the gas viscosity. He expects a higher viscosity, and from
+# measurements of others a higher pressure, to move A/B to larger sizes, but he had too
+# few results to correlate the effect of pressure, and knew of no study of viscosity
+# alone. Grace (1986) writes the state of a uniform suspension as a function of
 # $d_p^*$, $U^*$ and $\Delta\rho/\rho$ only, and places A/B and B/D in $d_p^*$ as a
 # function of $\Delta\rho/\rho$ at most. C/A depends on the gas through $\rho/\mu^2$
 # (eq 14), so eq 15's 0.68 to 1.1 is for ambient air. The question the paper answers is
@@ -156,7 +151,7 @@ def say(text, **v):
 # | 14, 15 | C/A (Molerus): $g\Delta\rho d_p^3 = 0.1KF_H$; for air at 298 K and 101.3 kPa, $(d_p^*)_{CA} \approx$ 0.68 to 1.1, $Ar_{CA}$ = 0.31 to 1.3; Goosens (1974) suggests $d_p^*$ = 0.22 | 359 (7) |
 # | 16, 17 | A/B: $(d_p^*)_{AB} = 101x^{-0.425}$ or $Ar_{AB} = 1.03\times10^6x^{-1.275}$; for $x \approx$ 1000-2000, $(d_p^*)_{AB} \approx 5$ or $Ar_{AB} \approx 125$; Goosens (1974) proposes $(d_p^*)_{AB}$ = 4.6 | 359 (7) |
 # | 18, 19 | B/D (cloud, after Geldart): $0.711\sqrt{gd_b} = \mu\{\sqrt{C_1^2 + C_2 d_p^{*3}} - C_1\}/\rho d_p\epsilon_{mf}$; with $d_b = 100d_p$, $\epsilon_{mf} = 0.42$, $C_1 = 27.2$, $C_2 = 0.0408$: $(d_p^*)_{BD} = 251\{(\rho/\Delta\rho)/(1 - 219\rho/\Delta\rho)^2\}^{1/3}$ | 360-361 (8-9) |
-# | Table 7 | sources of data for air at atmospheric temperature and pressure, with the group, size range and density range of each material | 358 (6) |
+# | Table 7 | sources of data for air at atmospheric temperature and pressure, with the group, size range and density range for each source | 358 (6) |
 # | 20, 21 | B/D (Ergun terms equal at $Re_{mf} = 2C_1$): $(d_p^*)_{BD} = 2(C_1^2/C_2)^{1/3}$; with Richardson or Grace $C_1, C_2$: $(d_p^*)_{BD} = 53$ or $Ar_{BD} = 1.45\times10^5$ | 361 (9) |
 #
 # Eq 18 is typeset over two lines; the division is by the product $\rho d_p\epsilon_{mf}$
@@ -244,8 +239,7 @@ NAMES = {"wenyu": "Wen and Yu (1966)", "richardson": "Richardson (1971)", "saxen
 # are not digitised: in Figures 4 and 5 many letters overlap along C/A and A/B, and the
 # reactor regions of Figure 3 are drawn from Reh (1971) and practice, with no equation
 # behind them. Table 7 (p. 358), which prints the group, size and density of each
-# material in air at atmospheric temperature and pressure, is transcribed for the B and D
-# entries that decide between the two B/D criteria. `data/check_values.csv` holds the page's quantities at
+# material in air at atmospheric temperature and pressure, is transcribed for the largest B and the D entries. `data/check_values.csv` holds the page's quantities at
 # the test condition, computed by a second route (a separate script in plain Python,
 # no pymrm and no page code). No other page's dataset is loaded.
 
@@ -927,10 +921,13 @@ say("C/A <<c1:.1f>> to <<c2:.1f>> µm (eq 15); A/B <<ab:.1f>> µm (eq 16); B/D <
 
 # %% [markdown]
 # Grace's Table 7 (p. 358) lists materials of groups B and D in air at atmospheric
-# temperature and pressure, beyond the data Geldart used. The B entries of largest size
-# and the D entries of smallest size separate the two B/D criteria. Eq 19 and eq 21 are
+# temperature and pressure, beyond the data Geldart used. Four group B materials above
+# 0.5 mm separate the two B/D criteria: they lie between eq 19 and eq 21. The two group D
+# entries lie beyond both and do not separate them. Eq 19 and eq 21 are
 # evaluated below in the air of A1 at each listed density; a size listed with a density
-# range is tested at the density that favours the criterion least.
+# range is tested at the density that favours the criterion least. Tung and Kwauk's
+# materials (groups A and B, up to 772 µm) are not used: the table does not say which
+# density goes with which size.
 
 # %%
 T7ROWS = (("Hatate et al., largest of 4", "B", "hatate_dp_max_um", "hatate_rho", "hatate_rho"),
@@ -956,14 +953,18 @@ def t7_table(K):
 
 display(t7_table(K))
 say("Eq 19, with $d_b$ = <<db:.0f>> $d_p$ and $\\epsilon_{mf}$ = <<em:.2f>>, ends group B at <<l19:.0f>> to <<h19:.0f>> µm for the densities of "
-    "the four group B entries of <<s1:.2f>> to <<s2:.2f>> mm, and would call all <<n19:d>> of them group D; eq 21, at <<l21:.0f>> to "
-    "<<h21:.0f>> µm, gives group B for <<n21:d>> of 4. The two group D entries lie beyond eq 21 (<<nd:d>> of 2). Grace "
-    "recommends eq 21. For sand or glass of <<rh:.0f>> kg/m³ (the density of the McGaw entry), B/D is <<a:.0f>> µm by eq 19 and "
+    "the four group B materials of <<s1:.2f>> to <<s2:.2f>> mm, and would call all <<n19:d>> of them group D; eq 21, at <<l21:.0f>> to "
+    "<<h21:.0f>> µm, gives group B for <<n21:d>> of 4. This holds for the $d_b$ = <<db:.0f>> $d_p$ that Grace takes as an example; "
+    "for <<db2:.0f>> $d_p$ eq 19 calls <<n19b:d>> of the four group D. The two group D entries lie beyond eq 21 (<<nd:d>> of 2), "
+    "and so beyond eq 19 as well. Grace recommends eq 21. Table 7 does not contain Geldart's (1973) group D powders. Grace writes "
+    "that the eq 21 line passes to the right of some of them, and leaves them out of his Fig 4 because they were classed by their "
+    "ability to spout (p. 361). For particles of <<rh:.0f>> kg/m³ (the density of the McGaw entry), B/D is <<a:.0f>> µm by eq 19 and "
     "<<b:.0f>> µm by eq 21.",
     l19=M["t7_B_eq19_lo_um"], h19=M["t7_B_eq19_hi_um"], l21=M["t7_B_eq21_lo_um"], h21=M["t7_B_eq21_hi_um"],
     s1=M["t7_B_size_lo_mm"], s2=M["t7_B_size_hi_mm"], n19=M["t7_B_beyond_eq19"], n21=M["t7_B_below_eq21"],
     nd=M["t7_D_beyond_eq21"], a=M["bd19_um_rho2650"], b=M["bd21_um_rho2650"], db=K["eq18_db_over_dp"],
-    em=K["eq18_eps_mf"], rh=K["t7_mcgaw_rho"])
+    em=K["eq18_eps_mf"], rh=K["t7_mcgaw_rho"], db2=200.0,
+    n19b=table7(K | {"eq18_db_over_dp": 200.0})["t7_B_beyond_eq19"])
 
 # %% [markdown]
 # ### R6. The A/B boundary
@@ -1105,7 +1106,9 @@ say("**The derived numbers follow from the printed equations.** <<n:d>> of the <
     "$d_b$ = <<dd:.0f>> $d_p$ instead of 100. Over 500 to $10^4$ the criteria differ by a factor <<r5:.2f>> to <<r4:.2f>> in $d_p^*$; for glass in air at A1, <<b19:.0f>> µm "
     "against <<b21:.0f>> µm. Grace recommends eq 21, and his Table 7 agrees with it at the densities of its entries: "
     "the group B materials of <<s1:.2f>> to <<s2:.2f>> mm lie below eq 21 (<<n21:d>> of 4) and beyond eq 19 (<<n19:d>> of 4); "
-    "see the end of R5. Grace plots both criteria for ambient air in his Fig 4 without giving their crossing.",
+    "see the end of R5. Table 7 does not contain Geldart's (1973) group D powders. Grace writes that the eq 21 line passes to the "
+    "right of some of them, and leaves them out of his Fig 4 because they were classed by their ability to spout (p. 361). "
+    "Grace's Fig 4 draws both criteria for ambient air, crossing; he prints no value for the crossing.",
     n=M["boundary_numbers_within"], t=M["boundary_numbers_within_of"], m=M["boundary_numbers_max_halfunits"],
     u=M["boundary_numbers_undecided"], lo=M["mu_window_lo_uPas_at_rhoT"], hi=M["mu_window_hi_uPas_at_rhoT"], b2=M["eq19_b_one_over_sqrt2"],
     t2=M["t2_range_cells_within_half_unit"], e13=M["eq13_pair_ends_within_half_unit"],
@@ -1116,7 +1119,7 @@ say("**The derived numbers follow from the printed equations.** <<n:d>> of the <
     r5=M["ratio_21_over_19_500"], r4=M["ratio_21_over_19_1e4"], b19=M["eq19_dp_um_T"], b21=M["dpBD21_um_T"])
 
 # %%
-# The bold opening of this page quotes these numbers; a change in them fails here.
+# The opening and the text quote these numbers; a change in them fails here.
 assert (round(M["bd19_um_rho2650"] / 1e3, 2), round(M["bd21_um_rho2650"] / 1e3, 2), K["t7_mcgaw_rho"],
         round(M["t7_B_size_lo_mm"], 2), round(M["t7_B_size_hi_mm"], 2), round(M["x_cross_19_21_exact"]),
         round(M["eq19_b_derived"]), M["boundary_numbers_within"], M["boundary_numbers_within_of"],
@@ -1132,9 +1135,10 @@ assert (round(M["bd19_um_rho2650"] / 1e3, 2), round(M["bd21_um_rho2650"] / 1e3, 
 # crossings of eq 19 with eq 21 and with the constant B/D values, the crossing of eq 16
 # with eq 21, the minimum of eq 19 over eq 16 as a root of its derivative, and inverts
 # Table 2, each time raising unless exactly one root is found. What the page adds to the
-# paper is the test of each printed number in half-units, the value of the gap between the
-# two B/D criteria, which Grace plots for ambient air in his Fig 4 without giving the crossing,
-# the comparison of the two criteria with his Table 7, and the viscosity window that eq 15 implies.
+# paper is the test of each printed number in half-units, the size of the gap between the
+# two B/D criteria and the density ratio at which they cross (Grace's Fig 4 draws both curves
+# and the Table 7 points for ambient air, but he prints no value for either), the sizes at which
+# each criterion ends group B for four Table 7 materials, and the viscosity window that eq 15 implies.
 
 # %% [markdown]
 # ## Reuse
@@ -1150,7 +1154,10 @@ assert (round(M["bd19_um_rho2650"] / 1e3, 2), round(M["bd21_um_rho2650"] / 1e3, 
 #   number (for that N2 case one close to eq 21's): check $\Delta\rho/\rho > b$ first, or
 #   use `eq18_dstar`, which raises there.
 # - Eq 19 and eq 21 differ by the factor in R5. Grace recommends eq 21, and his Table 7
-#   agrees with it at the densities of its entries; state which one is used. The constant
+#   agrees with it at the densities of its entries; state which one is used. Table 7 does
+#   not contain Geldart's (1973) group D powders: Grace writes that the eq 21 line passes to
+#   the right of some of them, and leaves them out of his Fig 4 because they were classed by
+#   their ability to spout (p. 361). The constant
 #   B/D values of Chen and Pei and of Baeyens and Geldart each equal eq 19 at one density
 #   ratio only (R5).
 # - `vt` is Table 2: beyond its last row it extrapolates the last piece without warning

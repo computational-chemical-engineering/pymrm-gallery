@@ -5994,8 +5994,8 @@ models:
     title: "Grace's regime map: Geldart's boundaries in dimensionless form, and where his two B/D criteria part"
     description: >
       Grace (1986) writes Geldart's powder groups as boundaries in the dimensionless
-      particle size d* against the density ratio: A/B and B/D for any gas, C/A for ambient
-      air. The page tests whether the numbers he derives follow, within their printed
+      particle size d* against the density ratio: A/B for any gas, B/D in principle for any
+      gas, C/A for ambient air. The page tests whether the numbers he derives follow, within their printed
       rounding, from the correlations and constants he states for them (36 <!-- claim: boundary_numbers_within --> of the 36
       <!-- claim: boundary_numbers_within_of --> comparisons do, taking his printed constants
       as exact; 11 <!-- claim: boundary_numbers_undecided --> of them could also round to a neighbouring number over the
@@ -6008,9 +6008,11 @@ models:
       114 <!-- claim: db_over_dp_for_cross_500 --> d_p instead of 100), and differ by a
       factor 1.13 <!-- claim: ratio_21_over_19_500 --> to
       4.44 <!-- claim: ratio_21_over_19_1e4 --> in d* over 500 to 1e4. His Table 7 agrees with
-      eq 21, which he recommends: all 4 <!-- claim: t7_B_below_eq21 --> group B entries of
+      eq 21, which he recommends: all 4 <!-- claim: t7_B_below_eq21 --> group B materials of
       0.52 <!-- claim: t7_B_size_lo_mm --> to 1.04 <!-- claim: t7_B_size_hi_mm --> mm lie below it, and
-      eq 19 would call all 4 <!-- claim: t7_B_beyond_eq19 --> group D. A correlation page; pymrm contributes
+      eq 19 would call all 4 <!-- claim: t7_B_beyond_eq19 --> group D. Table 7 does not contain
+      Geldart's (1973) group D powders, which Grace leaves out of his Fig 4 because they were
+      classed by their ability to spout (p. 361). A correlation page; pymrm contributes
       only pymrm.checks.find_roots.
     section: E
     status: published
@@ -6022,7 +6024,7 @@ models:
     predicts:
       - minimum fluidisation velocity (eq 11)
       - terminal velocity (Table 2)
-      - A/B and B/D boundaries in d* for any gas; C/A for ambient air
+      - A/B boundary in d* for any gas, B/D in principle for any gas; C/A for ambient air
     pymrm_api: [find_roots]
     reference:
       authors: ["Grace, J. R."]
