@@ -7015,8 +7015,8 @@ models:
     title: "Wijmans–Baker solution–diffusion model"
     description: >
       Two constants fitted to two curves predict the third. The prediction sits
-      within a printed line width of the markers, and the figure it is checked
-      against has no power to test it.
+      about one printed line width from the markers, and the markers it is checked
+      against have no power to test it.
     section: H
     status: published
     page: pages/H1.7-solution-diffusion/
@@ -7031,7 +7031,7 @@ models:
       container: "Journal of Membrane Science 107(1-2) 1–21"
       doi: 10.1016/0376-7388(95)00102-I
     data: {tier: 4, method: digitised}
-    related: [H1.8, H1.13, A2.3, J3.9]
+    related: [H1.8, A2.3, J3.9, H1.3, H1.6]
 
   - id: H1.8
     slug: robeson-upper-bound
