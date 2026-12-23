@@ -180,6 +180,100 @@
       "value": 0.13058050064608234,
       "rtol": 0.001
     },
+    "co_830": {
+      "kind": "value",
+      "value": 0.2055852417436768,
+      "rtol": 0.001
+    },
+    "co2_830": {
+      "kind": "value",
+      "value": 0.20276731784303104,
+      "rtol": 0.001
+    },
+    "xo2_700_1": {
+      "kind": "value",
+      "value": 0.8067733302880815,
+      "rtol": 0.001
+    },
+    "xo2_700_2": {
+      "kind": "value",
+      "value": 0.7706690537909099,
+      "rtol": 0.001
+    },
+    "xo2_700_4": {
+      "kind": "value",
+      "value": 1.1472497141947844,
+      "rtol": 0.001
+    },
+    "xo2_700_6": {
+      "kind": "value",
+      "value": 1.4813416723694974,
+      "rtol": 0.001
+    },
+    "fig2_over_fig6": {
+      "kind": "value",
+      "value": 3.8823080723001078,
+      "rtol": 1e-06
+    },
+    "conv_c2h6": {
+      "kind": "value",
+      "value": 5.325050782299574,
+      "rtol": 1e-06
+    },
+    "conv_c2h4": {
+      "kind": "value",
+      "value": 5.359061350525007,
+      "rtol": 1e-06
+    },
+    "refit_printed": {
+      "kind": "value",
+      "value": 0.09329710000854385,
+      "rtol": 0.005
+    },
+    "refit_slow": {
+      "kind": "value",
+      "value": 0.09753118503183404,
+      "rtol": 0.005
+    },
+    "refit_off": {
+      "kind": "value",
+      "value": 0.1053432892003541,
+      "rtol": 0.005
+    },
+    "refit_spread": {
+      "kind": "bound",
+      "value": 0.012046189191810247,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "largest minus smallest mean error of the three refitted sets"
+    },
+    "refit_T_printed": {
+      "kind": "value",
+      "value": 767.4119638956487,
+      "rtol": 0.0001
+    },
+    "refit_T_slow": {
+      "kind": "value",
+      "value": 840.0957269947554,
+      "rtol": 0.0001
+    },
+    "refit_off_margin": {
+      "kind": "bound",
+      "value": 2.9869559136800987,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "points; as noswitch_margin, steps 1 to 5 refitted"
+    },
+    "order_gain_a": {
+      "kind": "value",
+      "value": 2.718354558868173,
+      "rtol": 0.0001
+    },
+    "order_gain_b": {
+      "kind": "value",
+      "value": 0.08665062679568969,
+      "rtol": 0.0001
+    },
     "c13_c2": {
       "kind": "bound",
       "value": 2.670215870649023,
@@ -297,6 +391,21 @@
       "value": 1.0142458368935579,
       "rtol": 0.0001
     },
+    "gain_4_750": {
+      "kind": "value",
+      "value": 0.4217889746946124,
+      "rtol": 0.0001
+    },
+    "gain_4_830": {
+      "kind": "value",
+      "value": -0.13005697932761962,
+      "rtol": 0.0001
+    },
+    "T_co": {
+      "kind": "value",
+      "value": 760.9239456544766,
+      "rtol": 0.0001
+    },
     "c2_830": {
       "kind": "value",
       "value": 11.159733848563842,
@@ -354,7 +463,7 @@
     },
     "c19_high": {
       "kind": "bound",
-      "value": 842.6105047625415,
+      "value": 841.5956085785095,
       "min": 780.0,
       "max": 850.0,
       "basis": "chosen",
@@ -367,7 +476,7 @@
     },
     "T_high": {
       "kind": "value",
-      "value": 866.2894551618282,
+      "value": 865.2528519461763,
       "rtol": 0.0001
     },
     "T_6alone": {
@@ -457,8 +566,8 @@
     "gain_b_900": [
       "3.9"
     ],
-    "fit6_factor": [
-      "0.19"
+    "refit_T_slow": [
+      "840"
     ],
     "r5_r2": [
       "0.49"
@@ -505,6 +614,15 @@
     ],
     "c7_ethylene": [
       "k0 of steps 5, 6, 8 set to give the printed ratios"
+    ],
+    "conv_c2h6": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "k0 of step 5 typed as 1.7",
+      "exponent 1 in Eq. 13"
+    ],
+    "conv_c2h4": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "exponent 1 in Eq. 13"
     ],
     "c4_single": [
       "only steps 6 and 8 set to give the ratios"
@@ -563,6 +681,42 @@
     "fit6_error": [
       "exponent 1 in Eq. 13"
     ],
+    "co_830": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "co2_830": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "xo2_700_1": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "xo2_700_2": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "xo2_700_4": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "xo2_700_6": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
     "c18_low": [
       "exponent 1 in Eq. 13",
       "all three ratios, step 2 kept",
@@ -614,6 +768,18 @@
       "steps 1 and 3 x 1.35"
     ],
     "gain_6_830": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_4_750": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_4_830": [
       "exponent 1 in Eq. 13",
       "all three ratios, step 2 kept",
       "steps 1 and 3 x 0.3",
@@ -714,6 +880,9 @@
     "fv_gain_gap": [
       "pymrm route only: step 5 uses 1 O2"
     ],
+    "T_co": [
+      "steps 1 and 3 x 1.35"
+    ],
     "T_cross": [
       "steps 1 and 3 x 0.3",
       "steps 1 and 3 x 1.35"
@@ -740,8 +909,40 @@
       "steps 1 and 3 x 0.3",
       "steps 1 and 3 x 1.35"
     ],
+    "refit_printed": [
+      "joint refit left out: steps 1 to 5 as printed"
+    ],
+    "refit_slow": [
+      "joint refit left out: steps 1 to 5 as printed"
+    ],
+    "refit_off": [
+      "sensitivity: step 6 as in Table 3, not off",
+      "joint refit left out: steps 1 to 5 as printed"
+    ],
+    "refit_spread": [
+      "sensitivity: step 6 as in Table 3, not off",
+      "joint refit left out: steps 1 to 5 as printed"
+    ],
+    "refit_T_printed": [
+      "joint refit left out: steps 1 to 5 as printed"
+    ],
+    "refit_T_slow": [
+      "joint refit left out: steps 1 to 5 as printed"
+    ],
+    "refit_off_margin": [
+      "sensitivity: step 6 as in Table 3, not off"
+    ],
     "noswitch_margin": [
       "sensitivity: step 6 as in Table 3, not off"
+    ],
+    "order_gain_a": [
+      "order 0.40 kept in step 2 at 750 C"
+    ],
+    "order_gain_b": [
+      "order 0.40 kept in step 2 at 750 C"
+    ],
+    "fig2_over_fig6": [
+      "C2 rate of Fig. 2 counted in carbon"
     ],
     "c23_ethane": [
       "runs computed with Table 3, not with the slips"
@@ -751,7 +952,12 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 25,
+    "recorded": 25
+  },
+  "rows_nan": {
+    "T_co": [
+      "steps 1 and 3 x 0.3"
+    ]
   }
 }
