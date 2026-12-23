@@ -6432,10 +6432,12 @@ models:
     slug: vandu-krishna-churn-kla
     title: "Vandu and Krishna: kLa per unit gas holdup in the churn-turbulent regime"
     description: >
-      Vandu and Krishna's rule kLa = eps_G P, with P independent of the gas velocity in
-      the churn-turbulent regime and following a power of the Schmidt number, tested
-      against the paper's own exact vector plateaus, its digitised points and its
-      printed probe constants. A correlation-and-data page; it calls no pymrm operator.
+      Vandu and Krishna estimate kLa as the gas holdup times P, with P practically
+      independent of the gas velocity above 0.08 m/s and, for pure liquids, proportional
+      to Sc^-1/3. In six measured series a line fitted to P changes by at
+      most 20 % of the mean while the velocity rises 3.6 to 4.9 times; the Sc^-1/3 line misses the four liquids by -27 to +30 %,
+      and silica particles lower P by up to a factor 2.7. A correlation-and-data page;
+      it calls no pymrm operator.
     section: F
     status: published
     page: pages/F1.5-vandu-krishna-churn-kla/
