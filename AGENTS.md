@@ -312,6 +312,11 @@ entry:
 
 ## Honesty requirements
 
+Nine questions decide what a page may say (is it what the source prints, is "not
+stated" true, is the conclusion as narrow as its evidence, was the reuse advice run,
+who said it first, ...): `.claude/skills/gallery-refresh/references/message-checks.md`.
+Answer them from the source before you hand over a new, refreshed or corrected page.
+
 The "What pymrm adds" section must be truthful. If the page merely reproduces
 the original with no extension, write that. Do not manufacture an improvement,
 and do not describe agreement as good when the metric says otherwise — the
