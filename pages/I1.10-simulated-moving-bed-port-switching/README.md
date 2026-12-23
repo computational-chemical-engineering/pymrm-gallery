@@ -5,7 +5,7 @@ Mazzotti, Storti and Morbidelli (1997) design simulated moving beds as the equiv
 - **Structures:** `S4` (periodic transient), `S5` (convection-dominated fronts), `S7` (four sections coupled at the ports)
 - **Reference:** M. Mazzotti, G. Storti and M. Morbidelli, J. Chromatogr. A 769, 3-24 (1997), doi `10.1016/S0021-9673(97)00048-4` (journal page = PDF page + 2). Quoted: D. B. Broughton and C. G. Gerhold, US Patent 2,985,589 (1961); D. M. Ruthven, Principles of Adsorption and Adsorption Processes (1984), p. 400. The runs come from Küsters et al. (1995) and Charton and Nicoud (1995), cited by the paper, not consulted.
 - **Data:** Tables 1 and 2 as printed (tier 2); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

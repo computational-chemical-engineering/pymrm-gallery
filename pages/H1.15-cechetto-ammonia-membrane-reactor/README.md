@@ -5,7 +5,7 @@ Cechetto et al. (2021) crack ammonia over a ruthenium catalyst with a palladium-
 - **Structures:** `S2` (packed bed), `S3` (membrane)
 - **Reference:** V. Cechetto, L. Di Felice, J. A. Medrano, C. Makhloufi, J. Zuniga and F. Gallucci, Fuel Processing Technology 216, 106772 (2021), doi `10.1016/j.fuproc.2021.106772`. The paper is experimental; the reactor model is the page's own.
 - **Data:** Tables 3 to 5 and values printed in the text (tier 2); Figs. 3 and 6 to 9, DIGITISED; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

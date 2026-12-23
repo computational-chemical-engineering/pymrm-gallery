@@ -7369,7 +7369,8 @@ models:
       this advantage is left in the page's own packed-bed models, fitted to ten runs with several
       rate and permeation laws; the paper has no reactor model.
     section: H
-    status: planned
+    status: published
+    page: pages/H1.15-cechetto-ammonia-membrane-reactor/
     tier: T3
     priority: P1
     structures: [S2, S3]
@@ -8109,7 +8110,7 @@ models:
           Separation Science and Technology 27, 1889 (1992)"
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
-    related: [J1.9, J1.11, J1.10, A2.4, J1.1]
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10]
 
   - id: J2.1
     slug: hulburt-katz-population-balance
@@ -9915,7 +9916,8 @@ models:
       beside the distance between the equilibrium theory and the printed purities, and says what the four runs can and
       cannot decide.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.10-simulated-moving-bed-port-switching/
     tier: T1
     priority: P2
     structures: [S4, S5, S7]
