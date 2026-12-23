@@ -977,9 +977,76 @@
       "value": 2,
       "margin": 0.013239352830248935,
       "min_margin": 0.005
+    },
+    "r6_factor": {
+      "kind": "value",
+      "value": 1.8,
+      "rtol": 1e-06
+    },
+    "r6_printed_total": {
+      "kind": "value",
+      "value": 3.16,
+      "rtol": 1e-06
+    },
+    "r6_span_s": {
+      "kind": "value",
+      "value": 0.8,
+      "rtol": 1e-06
+    },
+    "r6_with_min": {
+      "kind": "value",
+      "value": 3.0726869917621378,
+      "rtol": 1e-06
+    },
+    "r6_with_max": {
+      "kind": "value",
+      "value": 3.434530682350723,
+      "rtol": 1e-06
+    },
+    "r6_without_min": {
+      "kind": "value",
+      "value": 2.158922855318188,
+      "rtol": 1e-06
+    },
+    "r6_without_max": {
+      "kind": "value",
+      "value": 2.552986454346806,
+      "rtol": 1e-06
+    },
+    "r6_ED_min": {
+      "kind": "value",
+      "value": 3.046516766938933,
+      "rtol": 1e-06
+    },
+    "r6_ED_max": {
+      "kind": "value",
+      "value": 7.145308422848425,
+      "rtol": 1e-06
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r6_with_min": [
+      "3.07"
+    ],
+    "r6_with_max": [
+      "3.43"
+    ],
+    "r6_without_min": [
+      "2.16"
+    ],
+    "r6_without_max": [
+      "2.55"
+    ],
+    "r6_printed_total": [
+      "3.16"
+    ],
+    "r6_span_s": [
+      "0.8"
+    ],
+    "r6_factor": [
+      "1.8"
+    ]
+  },
   "breaks": {
     "r1_md_2d": [
       "Davidson throughflow in place of Murray's (2 U_mf/pi, 3 U_mf/4)",
@@ -2131,10 +2198,80 @@
     ],
     "r5_inside": [
       "printed eqn3_const 0.4 read 0.5"
+    ],
+    "r6_factor": [
+      "the paper's factor on the pair left out of the transfer march",
+      "printed enh_throughflow 1.8 read 1.6"
+    ],
+    "r6_printed_total": [
+      "Table 1 1.1 s resultant cum_transfer_cm3 3.16 read 3.10"
+    ],
+    "r6_span_s": [
+      "Table 1 last time 1.1 read 1.0"
+    ],
+    "r6_with_min": [
+      "Davidson throughflow in place of Murray's (2 U_mf/pi, 3 U_mf/4)",
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
+      "enhancement on the whole coefficient",
+      "enhancement on the diffusive term",
+      "the paper's factor on the pair left out of the transfer march",
+      "eqn (2) for the 2-d rows",
+      "bubble thickness 9 cm for 9 mm",
+      "printed enh_throughflow 1.8 read 1.6",
+      "Table 1 0.6 s rear V_B_cm3 340 read 366",
+      "Table 2 390 um umf_cm_s 11.2 read 1.12"
+    ],
+    "r6_with_max": [
+      "Davidson throughflow in place of Murray's (2 U_mf/pi, 3 U_mf/4)",
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
+      "enhancement on the whole coefficient",
+      "enhancement on the diffusive term",
+      "the paper's factor on the pair left out of the transfer march",
+      "eqn (2) for the 2-d rows",
+      "bubble thickness 9 cm for 9 mm",
+      "printed enh_throughflow 1.8 read 1.6",
+      "Table 1 0.6 s rear V_B_cm3 340 read 366",
+      "Table 2 390 um umf_cm_s 11.2 read 1.12"
+    ],
+    "r6_without_min": [
+      "Davidson throughflow in place of Murray's (2 U_mf/pi, 3 U_mf/4)",
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
+      "eqn (2) for the 2-d rows",
+      "bubble thickness 9 cm for 9 mm",
+      "Table 1 0.6 s rear V_B_cm3 340 read 366",
+      "Table 2 390 um umf_cm_s 11.2 read 1.12"
+    ],
+    "r6_without_max": [
+      "Davidson throughflow in place of Murray's (2 U_mf/pi, 3 U_mf/4)",
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
+      "eqn (2) for the 2-d rows",
+      "bubble thickness 9 cm for 9 mm",
+      "Table 1 0.6 s rear V_B_cm3 340 read 366",
+      "Table 2 390 um umf_cm_s 11.2 read 1.12"
+    ],
+    "r6_ED_min": [
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
+      "eqn (2) for the 2-d rows",
+      "Table 1 0.6 s rear V_B_cm3 340 read 366",
+      "Table 1 1.1 s resultant cum_transfer_cm3 3.16 read 3.10",
+      "Table 2 390 um umf_cm_s 11.2 read 1.12"
+    ],
+    "r6_ED_max": [
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
+      "eqn (2) for the 2-d rows",
+      "Table 1 0.6 s rear V_B_cm3 340 read 366",
+      "Table 1 1.1 s resultant cum_transfer_cm3 3.16 read 3.10",
+      "Table 2 390 um umf_cm_s 11.2 read 1.12"
     ]
   },
   "rows": {
-    "defined": 50,
-    "recorded": 50
+    "defined": 52,
+    "recorded": 52
   }
 }

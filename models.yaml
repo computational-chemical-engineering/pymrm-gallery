@@ -5976,7 +5976,7 @@ models:
         bubble-to-dense-phase coefficient of single bubbles (eqns 1, 2) and the
         throughflow-only enhancement postulate, tested against the paper's printed
         coefficients and Tables 1 and 2; the constants of eqns (3), (4) checked against
-        their stated inputs only
+        their stated inputs, and the paper's factor on the throughflow term against the transfer printed in Table 1
     reference:
       authors: ["Sit, S. P.", "Grace, J. R."]
       year: 1981
@@ -5985,7 +5985,7 @@ models:
       doi: 10.1016/0009-2509(81)85012-9
     pymrm_api: [construct_grad, construct_div, compute_boundary_values, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [E1.2, E1.1, E2.1, E1.3]
+    related: [E1.2, E1.1, E2.1]
   - id: E1.6
     slug: wen-chen-elutriation-tdh
     title: "Elutriation and TDH (Wen & Chen): the TDH is a convention, the correlation vanishes for the finest fines, and Table 2 is not what it gives"
