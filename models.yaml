@@ -6834,11 +6834,11 @@ models:
       formula is derived here instead - a pymrm radial solve of the wall lands on
       his 4.47e-5 mol/s - and the half-power law is then given the two consequences
       it is usually quoted without: a permeator empties in a FINITE length (on a
-      clean permeate side), where an exponent of 1 never does, and spare membrane
-      capacity is worth its square. Those numbers put Itoh's own membrane 18x from
-      being the limiting resistance, which is the condition that puts the reactor of
-      H1.4 on its fast-permeation ceiling and leaves the permeance no observable to
-      move.
+      clean permeate side), where an exponent of 1 never does, and with a well-mixed
+      feed side spare membrane capacity is worth its square. Those numbers give
+      Itoh's tube, at the feed of his reported run, 18x the capacity it would need on a clean
+      permeate; in the purged reactor of H1.4 the margin at that run is about 7x, so
+      the reported conversion does not depend on the permeance.
     section: H
     status: published
     page: pages/H1.1-sieverts-permeation/
@@ -6850,8 +6850,8 @@ models:
       - the permeation rate constant of a cylindrical Pd tube from D, C_0 and the radii
       - the dissolved-hydrogen profile through the wall (logarithmic in r)
       - axial hydrogen depletion in a membrane channel, and the finite length at which it ends
-      - the capacity ratio at which permeation stops being the limiting resistance
-      - the apparent pressure exponent produced by a finite surface step in series with the wall
+      - the capacity ratio at which permeation stops being the limiting resistance on a clean permeate
+      - the apparent pressure exponent produced by a finite step on a nearly empty surface in series with the wall
     pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, construct_convflux_upwind, NumJac, newton, compute_boundary_values, continuation]
     reference:
       authors: ["Itoh, N."]
