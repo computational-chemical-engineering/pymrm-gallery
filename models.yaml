@@ -6458,11 +6458,11 @@ models:
     slug: zahradnik-regime-transition
     title: "Zahradnik regime transition in a bubble column"
     description: >
-      The homogeneous to heterogeneous transition of Zahradnik et al. tested against
-      the paper's own two fitted models: neither the flux maximum of the
-      slip-velocity branch nor a meeting with the Zuber-Findlay branch fixes the
-      printed pair, which is where the plotted data leave the fitted homogeneous
-      line. A correlation page; it calls no pymrm operator.
+      Zahradnik et al. describe the homogeneous and the heterogeneous regime of a
+      bubble column by two separate models. With the paper's constants neither model,
+      nor the two together, marks the printed onset of the transition (0.04 m/s, holdup
+      0.210): that point is where the measurements leave the homogeneous curve. A
+      correlation page; it calls no pymrm operator.
     section: F
     status: published
     page: pages/F1.9-zahradnik-regime-transition/
@@ -6470,7 +6470,7 @@ models:
     priority: P1
     structures: [S1]
     phases: [gas-liquid]
-    predicts: [transition gas holdup and gas velocity between the homogeneous and the heterogeneous regime, homogeneous holdup from six hindrance functions, heterogeneous holdup by Zuber-Findlay]
+    predicts: [homogeneous holdup from six hindrance functions, largest gas velocity of the homogeneous branch, heterogeneous holdup by Zuber-Findlay]
     pymrm_api: [find_roots]
     reference:
       authors: ["Zahradnik, J.", "Fialova, M.", "Ruzicka, M.", "Drahos, J.", "Kastanek, F.", "Thomas, N. H."]

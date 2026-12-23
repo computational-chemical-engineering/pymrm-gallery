@@ -28,8 +28,8 @@ R2_ucrit_over_uGmax_griffith_wallis,0.68085106383,1e-11
 R2_ucrit_over_uGmax_richardson_zaki,0.864116981617,1e-11
 R2_epscrit_over_epsmax_griffith_wallis,0.42,1e-11
 R2_epscrit_over_epsmax_richardson_zaki,0.5019,1e-11
-R2_kinematic_wave_speed_gw_at_0.210,0.1363,1e-11
-R2_kinematic_wave_speed_gw_at_eps_ucrit,0.132759180474,1e-11
+R2_djh_deps_gw_at_0.210,0.1363,1e-11
+R2_djh_deps_gw_at_eps_ucrit,0.132759180474,1e-11
 R3_eps_eq10_at_0.04,0.118413262285,1e-11
 R3_eps_eq10_at_0.125,0.245338567223,1e-11
 R3_eps_gw_over_eps_eq10_at_0.04,1.8370717466,1e-11
