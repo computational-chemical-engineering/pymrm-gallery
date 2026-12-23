@@ -39,6 +39,14 @@ def test_impossible_charge():
             M.discharge_time(q)
 
 
+def test_short_charge():
+    """The closed form refuses a charge that is too short for a quasi-steady balance."""
+    assert M.discharge_time(replace(M.Case(), t_charge=300.0)) > 0
+    for q in (replace(M.Case(), t_charge=100.0), replace(M.Case(), flow=0.3e-6, t_charge=500.0)):
+        with pytest.raises(ValueError, match="too short for a quasi-steady balance"):
+            M.discharge_time(q)
+
+
 def test_start_against_solve_bvp():
     """One fast solve: the cell at t = 0+ on 48 cells against solve_bvp."""
     cell = M.FlowCell(nx=48, ny=2, growth=1 + 2.88 / 48)

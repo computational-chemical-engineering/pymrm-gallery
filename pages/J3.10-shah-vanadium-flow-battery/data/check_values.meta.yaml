@@ -19,13 +19,13 @@ acquisition:
   method: computed by a second route, not by the page
   resolution: 12 significant digits; each row's rtol is the agreement the page must reach
   operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j310_check_values.py (numpy and scipy: solve_bvp,
-    minimize_scalar, and the planner''s own finite-volume cell j310_fv_cell.py; no pymrm, no page code), 2026-12-22'
-  date: '2026-12-22'
+    minimize_scalar, and the planner''s own finite-volume cell j310_fv_cell.py; no pymrm, no page code), 2026-12-23'
+  date: '2026-12-23'
   estimated_error: none beyond floating point for the closed forms; 1e-9 for solve_bvp; 1e-3 to 1e-2 for fits, rms
     values and discharge times
 conditions: Tables 2 to 5 with a proton diffusivity in the electrolyte of 1.4e-9 m2/s (CHOSEN) unless the row name
   says dh0, dh93 or dhinf.
-notes: '271 rows; the script''s output, unchanged. The cycle_ rows and swap_max_abs_dE_mV come from a finite-volume
+notes: '271 rows; the script''s output, unchanged, run on the event times of 2026-12-23 (last point of the 2 mL/s curve of Fig. 8). The cycle_ rows and swap_max_abs_dE_mV come from a finite-volume
   cell of the same kind as the page''s: they guard the transcription only. The E_start_ and eta_ rows (solve_bvp)
   are independent of any grid of the page; the page reproduces them with its own solve_bvp and compares its pymrm
   cell with them. The map_rms_ and eta_x61_ rows come from solve_bvp and are reproduced by the page''s pymrm electrode.'

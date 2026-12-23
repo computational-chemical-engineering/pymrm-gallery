@@ -23,11 +23,12 @@ acquisition:
   tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
     not in the repository
   procedure: Native 200 ppi images. The centre of the dark run in one pixel column, for a list of times in the script;
-    the run nearest to an approximate value read by eye is taken.
+    the run nearest to an approximate value read by eye is taken. The last point of the 2 mL/s curve (70.74 min) is the short
+    dash at its end, read on a 600 dpi image of the page.
   operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
-  date: '2026-12-22'
+  date: '2026-12-22; the last point of the 2 mL/s curve 2026-12-23'
   estimated_error: +-0.004 V where the curve is flat; +-0.2 min on the steep end
-  completeness: 65 points; the porosity 0.6 curve is drawn only down to 1.016 V at 71.6 min.
+  completeness: 66 points; the porosity 0.6 curve is drawn only down to 1.016 V at 71.6 min.
 conditions: Model curves of the paper, not measurements. They contain the 131 mV shift.
 columns:
 - name: figure

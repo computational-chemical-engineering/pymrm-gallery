@@ -154,8 +154,8 @@ drawn_t_charge_w1_s,1997.4,1e-06
 drawn_t_dis_w1_s,1911,1e-06
 c2_start_needed_w1,51.5227246543,1e-06
 drawn_t_charge_w2_s,2042.4,1e-06
-drawn_t_dis_w2_s,2071.2,1e-06
-c2_start_needed_w2,55.6104589382,1e-06
+drawn_t_dis_w2_s,2082,1e-06
+c2_start_needed_w2,60.0878234299,1e-06
 drawn_t_charge_w3_s,2073,1e-06
 drawn_t_dis_w3_s,2114.4,1e-06
 c2_start_needed_w3,46.2771107472,1e-06
@@ -259,7 +259,7 @@ cycle_soc5_w2_Edis60,1.21325321191,0.004
 cycle_soc5_w2_t_dis08_s,2044.2525177,0.015
 cycle_soc5_w2_t_dis06_s,2078.27313718,0.01
 cycle_soc5_w2_E_corner_minus_inlet_end,0.040707433242,0.05
-cycle_soc5_w2_t_dis_at_drawn_voltage_s,2059.29469443,0.01
+cycle_soc5_w2_t_dis_at_drawn_voltage_s,2069.42475844,0.01
 cycle_soc5_w3_E60,1.50536875131,0.004
 cycle_soc5_w3_E1000,1.59334868987,0.004
 cycle_soc5_w3_Eend,1.72862106291,0.004

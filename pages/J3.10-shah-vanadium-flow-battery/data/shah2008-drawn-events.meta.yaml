@@ -23,9 +23,11 @@ acquisition:
   tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
     not in the repository
   procedure: 'Native 200 ppi images. Steps: darkness-weighted mean pixel column of the vertical line between two
-    voltages. Last point: centre of the dark run in the last clear column of the curve.'
+    voltages. Last point: centre of the dark run in the last clear column of the curve. The last point of the 2 mL/s curve
+    was read again on a 600 dpi image of the page against the frame and the ticks at 60 and 70 min (70.70 to 70.74 min, 0.70 V):
+    the curve ends in a short dash that the first reading (70.56 min, 0.748 V) had left out.'
   operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
-  date: '2026-12-22'
+  date: '2026-12-22; the last point of the 2 mL/s curve 2026-12-23'
   estimated_error: +-0.05 min for the steps, +-0.1 min and +-0.02 V for the last point
   completeness: 6 curves; the porosity 0.6 curve stops at 1.016 V
 conditions: Model curves of the paper, not measurements. The drawn end of charge is 33.36 min in the 1 mL/s case

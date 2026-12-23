@@ -62,7 +62,7 @@
     },
     "c4_max_start": {
       "kind": "bound",
-      "value": 5.374440397030881,
+      "value": 5.563687354618603,
       "min": 3.75,
       "max": 6.25,
       "basis": "chosen",
@@ -113,7 +113,7 @@
     },
     "c5_gap_2": {
       "kind": "value",
-      "value": -0.7341300701901865,
+      "value": -0.7796019460041825,
       "rtol": 0.02,
       "atol": 0.05,
       "note": "DIGITISED; %, start at 5 %"
@@ -133,7 +133,7 @@
     },
     "c4_cell_2": {
       "kind": "value",
-      "value": 5.6822307099477385,
+      "value": 5.732462506182439,
       "rtol": 0.02,
       "note": "DIGITISED; % of the V(III), cell to the last voltage read"
     },
@@ -151,28 +151,28 @@
     },
     "c6_drawn_12": {
       "kind": "value",
-      "value": 160.20000000000027,
+      "value": 170.99999999999955,
       "rtol": 0.02,
       "unit": "s",
       "note": "DIGITISED"
     },
     "c6_drawn_23": {
       "kind": "value",
-      "value": 43.20000000000027,
+      "value": 32.400000000001,
       "rtol": 0.02,
       "unit": "s",
       "note": "DIGITISED"
     },
     "c6_cell_12": {
       "kind": "value",
-      "value": 123.99672989274518,
+      "value": 133.77071939071652,
       "rtol": 0.02,
       "unit": "s",
       "note": "DIGITISED"
     },
     "c6_cell_23": {
       "kind": "value",
-      "value": 31.96859815949483,
+      "value": 22.19460866152349,
       "rtol": 0.02,
       "unit": "s",
       "note": "DIGITISED"
@@ -338,6 +338,92 @@
       "value": 1.0154171700193615,
       "rtol": 0.02,
       "note": "%, cell over balance minus 1, to 0.6 V"
+    },
+    "c23_gap_20A_04V": {
+      "kind": "value",
+      "value": -2.286756053897565,
+      "rtol": 0.02,
+      "note": "%, cell over balance minus 1, to the voltage in the name"
+    },
+    "c23_gap_20A_02V": {
+      "kind": "value",
+      "value": 0.9277603823808489,
+      "rtol": 0.02,
+      "note": "%, cell over balance minus 1, to the voltage in the name"
+    },
+    "c26_short_300s": {
+      "kind": "value",
+      "value": 6.8961441596832485,
+      "rtol": 0.02,
+      "note": "%, balance shorter than the cell after 300 s of charge"
+    },
+    "c27_charge_only_1": {
+      "kind": "value",
+      "value": 4.521193092621667,
+      "rtol": 0.02,
+      "note": "DIGITISED; %, charge time over discharge time minus 1"
+    },
+    "c27_charge_only_2": {
+      "kind": "value",
+      "value": -1.9020172910662603,
+      "rtol": 0.02,
+      "note": "DIGITISED; %, charge time over discharge time minus 1"
+    },
+    "c27_charge_only_3": {
+      "kind": "value",
+      "value": -1.9580022701475852,
+      "rtol": 0.02,
+      "note": "DIGITISED; %, charge time over discharge time minus 1"
+    },
+    "c22_step_12": {
+      "kind": "value",
+      "value": 150.3398400000001,
+      "rtol": 0.02,
+      "unit": "s",
+      "note": "DIGITISED charge times; steps of the balance"
+    },
+    "c22_step_23": {
+      "kind": "value",
+      "value": 65.71327999999994,
+      "rtol": 0.02,
+      "unit": "s",
+      "note": "DIGITISED charge times; steps of the balance"
+    },
+    "c28_cell_06_1016": {
+      "kind": "value",
+      "value": 0.7482020711665698,
+      "rtol": 0.002,
+      "note": "DIGITISED charge times; cell, discharge over charge time"
+    },
+    "c28_cell_068_1016": {
+      "kind": "value",
+      "value": 0.7533036834927308,
+      "rtol": 0.002,
+      "note": "DIGITISED charge times; cell, discharge over charge time"
+    },
+    "c28_cell_08_1016": {
+      "kind": "value",
+      "value": 0.7449588041235088,
+      "rtol": 0.002,
+      "note": "DIGITISED charge times; cell, discharge over charge time"
+    },
+    "c28_cell_06_06V": {
+      "kind": "value",
+      "value": 0.9376776558298611,
+      "rtol": 0.002,
+      "note": "DIGITISED charge times; cell, discharge over charge time"
+    },
+    "c28_cell_068_06V": {
+      "kind": "value",
+      "value": 0.9328229119455164,
+      "rtol": 0.002,
+      "note": "DIGITISED charge times; cell, discharge over charge time"
+    },
+    "c28_cell_08_06V": {
+      "kind": "value",
+      "value": 0.9313699014325005,
+      "rtol": 0.002,
+      "note": "DIGITISED charge times; cell, discharge over charge time"
     },
     "c24_measured_min": {
       "kind": "value",
@@ -692,7 +778,7 @@
     },
     "c4_cell_2_dh0": {
       "kind": "value",
-      "value": 6.876690010884754,
+      "value": 6.631637288421146,
       "rtol": 0.02
     },
     "c4_cell_3_dh0": {
@@ -707,7 +793,7 @@
     },
     "c4_cell_2_dh93": {
       "kind": "value",
-      "value": 4.953813252586506,
+      "value": 5.305936464367456,
       "rtol": 0.02
     },
     "c4_cell_3_dh93": {
@@ -717,22 +803,22 @@
     },
     "c6_cell_12_dh0": {
       "kind": "value",
-      "value": 102.04063629338293,
+      "value": 119.9713331633966,
       "rtol": 0.02
     },
     "c6_cell_23_dh0": {
       "kind": "value",
-      "value": 24.573755308523687,
+      "value": 6.643058438510025,
       "rtol": 0.02
     },
     "c6_cell_12_dh93": {
       "kind": "value",
-      "value": 134.56721570378477,
+      "value": 136.1933563360858,
       "rtol": 0.02
     },
     "c6_cell_23_dh93": {
       "kind": "value",
-      "value": 56.167261544139365,
+      "value": 54.541120911838334,
       "rtol": 0.02
     },
     "c7_total_08V": {
@@ -782,11 +868,15 @@
     },
     "c22_table_max": {
       "kind": "value",
-      "value": 3.3319930870509995,
+      "value": 3.833440961527357,
       "rtol": 0.02
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c26_short_300s": [
+      "7"
+    ]
+  },
   "breaks": {
     "c1_soc_gap": [
       "tank at eps omega, electrode at omega",
@@ -842,6 +932,16 @@
     "c4_max_start": [
       "closed form without the outlet limit (Delta = 0)"
     ],
+    "c22_step_12": [
+      "closed form without the outlet limit (Delta = 0)"
+    ],
+    "c22_step_23": [
+      "closed form without the outlet limit (Delta = 0)"
+    ],
+    "c22_balance_max_gap": [
+      "closed form without the outlet limit (Delta = 0)",
+      "balance started at the 2.5 % of Table 2"
+    ],
     "c5_gap_1": [
       "drawn curves started at the 2.5 % of Table 2",
       "drawn discharge counted from the start of the charge"
@@ -870,6 +970,7 @@
       "cell run to 0.6 V instead of the last voltage read"
     ],
     "c6_cell_23": [
+      "drawn curves started at the 2.5 % of Table 2",
       "cell run to 0.6 V instead of the last voltage read"
     ],
     "c5_max_gap_dh0": [
@@ -877,9 +978,6 @@
     ],
     "c5_max_gap_dh93": [
       "drawn curves started at the 2.5 % of Table 2"
-    ],
-    "c22_balance_max_gap": [
-      "balance started at the 2.5 % of Table 2"
     ],
     "c23_gap_20A": [
       "10 A where 20 A is meant"
@@ -889,6 +987,47 @@
     ],
     "c23_gap_20A_dh93": [
       "10 A where 20 A is meant"
+    ],
+    "c23_gap_20A_04V": [
+      "10 A where 20 A is meant"
+    ],
+    "c23_gap_20A_02V": [
+      "10 A where 20 A is meant"
+    ],
+    "c26_short_300s": [
+      "charge of 600 s where 300 s is meant"
+    ],
+    "c27_charge_only_1": [
+      "rest counted as charge in the drawn charge times"
+    ],
+    "c27_charge_only_2": [
+      "rest counted as charge in the drawn charge times"
+    ],
+    "c27_charge_only_3": [
+      "rest counted as charge in the drawn charge times"
+    ],
+    "c28_cell_06_1016": [
+      "one charge of 2017 s for all porosities",
+      "cell run to 0.8 V where 1.016 V or 0.6 V is meant, drawn charge times"
+    ],
+    "c28_cell_06_06V": [
+      "one charge of 2017 s for all porosities",
+      "cell run to 0.8 V where 1.016 V or 0.6 V is meant, drawn charge times"
+    ],
+    "c28_cell_068_1016": [
+      "one charge of 2017 s for all porosities",
+      "cell run to 0.8 V where 1.016 V or 0.6 V is meant, drawn charge times"
+    ],
+    "c28_cell_068_06V": [
+      "cell run to 0.8 V where 1.016 V or 0.6 V is meant, drawn charge times"
+    ],
+    "c28_cell_08_1016": [
+      "one charge of 2017 s for all porosities",
+      "cell run to 0.8 V where 1.016 V or 0.6 V is meant, drawn charge times"
+    ],
+    "c28_cell_08_06V": [
+      "one charge of 2017 s for all porosities",
+      "cell run to 0.8 V where 1.016 V or 0.6 V is meant, drawn charge times"
     ],
     "c24_measured_min": [
       "measured discharge read to 0.9 V instead of 0.6 V"
@@ -956,13 +1095,13 @@
     "c5_gap_1_2017s_table": [
       "drawn charge time of 1 mL/s where the printed 2017 s is meant"
     ],
+    "c6_cell_12_dh93": [
+      "printed 2017 s where the drawn charge time of 1 mL/s is meant"
+    ],
     "c6_cell_12_dh0": [
       "cell run to 0.6 V instead of the last voltage read"
     ],
     "c6_cell_23_dh0": [
-      "cell run to 0.6 V instead of the last voltage read"
-    ],
-    "c6_cell_12_dh93": [
       "cell run to 0.6 V instead of the last voltage read"
     ],
     "c6_cell_23_dh93": [
@@ -1181,7 +1320,7 @@
     ]
   },
   "rows": {
-    "defined": 44,
-    "recorded": 44
+    "defined": 49,
+    "recorded": 49
   }
 }
