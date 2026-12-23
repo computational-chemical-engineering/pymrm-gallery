@@ -2,7 +2,7 @@
   "page": "A3.12",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -43,6 +43,20 @@
       "margin": 0.09717749249614725,
       "min_margin": 0.02,
       "note": "phi needed above Table 4's largest printed phi"
+    },
+    "delete_hrs_rows_phi_below_printed": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.0032274566118200955,
+      "min_margin": 0.002,
+      "note": "phi needed below Table 4's smallest printed phi"
+    },
+    "phi_implied_rows_below_printed": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.018335855930114817,
+      "min_margin": 0.002,
+      "note": "phi of the full equation below Table 4's smallest printed phi"
     },
     "delete_gamma_rows_phi_above_printed": {
       "kind": "exact",
@@ -127,7 +141,7 @@
     },
     "k_app_vs_closed_form_identity": {
       "kind": "bound",
-      "value": 1.4613279317732264e-06,
+      "value": 1.4151908382942224e-06,
       "max": 1e-05,
       "basis": "theory",
       "note": "400 cells, second order, against the T-average of ke0"
@@ -192,7 +206,7 @@
     },
     "reduction_bias_order_min": {
       "kind": "bound",
-      "value": 1.9094050571668497,
+      "value": 1.9221246560919034,
       "min": 1.85,
       "max": 2.05,
       "basis": "theory",
@@ -200,7 +214,7 @@
     },
     "reduction_bias_order_max": {
       "kind": "bound",
-      "value": 1.9679924647346012,
+      "value": 1.9713096238196015,
       "min": 1.85,
       "max": 2.05,
       "basis": "theory",
@@ -208,14 +222,14 @@
     },
     "reduction_bias_grid_error_n400": {
       "kind": "bound",
-      "value": 0.00011413914264579716,
+      "value": 0.00015117117338192543,
       "max": 0.001,
       "basis": "chosen",
       "note": "percentage points; keeps the printed decimal"
     },
     "reduction_bias_roundoff_margin": {
       "kind": "bound",
-      "value": 12016.507194737473,
+      "value": 15927.77037803786,
       "min": 1000.0,
       "basis": "theory",
       "note": "finest difference over 100 cond(A) eps, the round-off of the bias in per cent"
@@ -357,6 +371,106 @@
       "value": 20.946771588636313,
       "rtol": 1e-06
     },
+    "table3_lines_vs_calcd_mean_abs_pct": {
+      "kind": "value",
+      "value": 3.4707768353966713,
+      "rtol": 1e-06
+    },
+    "table3_lines_vs_calcd_median_abs_pct": {
+      "kind": "value",
+      "value": 2.2877764081248033,
+      "rtol": 1e-06
+    },
+    "table3_lines_vs_calcd_worst_abs_pct": {
+      "kind": "value",
+      "value": 15.199167401726621,
+      "rtol": 1e-06
+    },
+    "table3_lines_vs_exp_mean_abs_pct": {
+      "kind": "value",
+      "value": 11.810356703228335,
+      "rtol": 1e-06
+    },
+    "table3_lines_no_hrs_vs_exp_mean_abs_pct": {
+      "kind": "value",
+      "value": 12.001601326864318,
+      "rtol": 1e-06
+    },
+    "table3_hrs_share_min_pct": {
+      "kind": "value",
+      "value": 0.1614969818618639,
+      "rtol": 1e-06
+    },
+    "table3_hrs_share_max_pct": {
+      "kind": "value",
+      "value": 5.258016629339468,
+      "rtol": 1e-06
+    },
+    "table3_hrs_share_no_exp_max_pct": {
+      "kind": "value",
+      "value": 18.3588519216239,
+      "rtol": 1e-06
+    },
+    "fig9_line_b_vs_table4_worst_pct": {
+      "kind": "value",
+      "value": 3.8611131542153343,
+      "rtol": 1e-06
+    },
+    "fig10_exponent": {
+      "kind": "value",
+      "value": 0.34797721822948213,
+      "rtol": 1e-06
+    },
+    "fig10_factor_H2": {
+      "kind": "value",
+      "value": 1.9985764504667825,
+      "rtol": 1e-06
+    },
+    "fig10_factor_water": {
+      "kind": "value",
+      "value": 2.9627178933191867,
+      "rtol": 1e-06
+    },
+    "steel_H2_air_phi_over_fig10_phi": {
+      "kind": "value",
+      "value": 1.9008461801700516,
+      "rtol": 1e-06
+    },
+    "table3_granular_line_a_mean_abs_pct": {
+      "kind": "value",
+      "value": 1.9121873350342327,
+      "rtol": 1e-06
+    },
+    "table3_granular_line_b_mean_abs_pct": {
+      "kind": "value",
+      "value": 13.778121407796517,
+      "rtol": 1e-06
+    },
+    "table3_line_b_all_rows_mean_abs_pct": {
+      "kind": "value",
+      "value": 9.997040575415927,
+      "rtol": 1e-06
+    },
+    "table3_rows_within_5pct": {
+      "kind": "value",
+      "value": 17.0,
+      "rtol": 1e-06
+    },
+    "table3_off_rows_phi_shift_max_pct": {
+      "kind": "value",
+      "value": 2.4812923203586523,
+      "rtol": 1e-06
+    },
+    "table3_ks_estimated_rows": {
+      "kind": "value",
+      "value": 15.0,
+      "rtol": 1e-06
+    },
+    "ks_equals_kg_ratio_eps040": {
+      "kind": "value",
+      "value": 0.5802707930367504,
+      "rtol": 1e-06
+    },
     "table3_max_void_radiation_share_pct": {
       "kind": "value",
       "value": 30.465682170941932,
@@ -365,6 +479,21 @@
     "table3_max_hrs_share_of_contact_pct": {
       "kind": "value",
       "value": 29.713908292693333,
+      "rtol": 1e-06
+    },
+    "delete_hrs_min_phi_needed": {
+      "kind": "value",
+      "value": 0.007461523898307535,
+      "rtol": 1e-06
+    },
+    "phi_implied_dp_rows_min": {
+      "kind": "value",
+      "value": 0.007700858042118452,
+      "rtol": 1e-06
+    },
+    "phi_implied_dp_rows_max": {
+      "kind": "value",
+      "value": 0.058295930040202046,
       "rtol": 1e-06
     },
     "delete_hrs_max_phi_shift_pct": {
@@ -392,6 +521,46 @@
       "value": 46.664379384843855,
       "rtol": 1e-06
     },
+    "fig13_hrs_beta": {
+      "kind": "value",
+      "value": 0.8202769798599314,
+      "rtol": 1e-06
+    },
+    "fig13_hrs_phi": {
+      "kind": "value",
+      "value": 0.03155516080553392,
+      "rtol": 1e-06
+    },
+    "fig13_hrs_rms_pct": {
+      "kind": "value",
+      "value": 5.499447792321032,
+      "rtol": 1e-06
+    },
+    "fig13_no_hrs_beta": {
+      "kind": "value",
+      "value": 1.8768148542742624,
+      "rtol": 1e-06
+    },
+    "fig13_no_hrs_phi": {
+      "kind": "value",
+      "value": 0.07150074053141674,
+      "rtol": 1e-06
+    },
+    "fig13_no_hrs_rms_pct": {
+      "kind": "value",
+      "value": 5.499763816826309,
+      "rtol": 1e-06
+    },
+    "fig13_no_hrs_beta_capped_rms_pct": {
+      "kind": "value",
+      "value": 14.004560298348112,
+      "rtol": 1e-06
+    },
+    "eq15_curve_no_hrs_rms_pct": {
+      "kind": "value",
+      "value": 0.3404975999043255,
+      "rtol": 1e-06
+    },
     "radiation_half_temp_iron_sphere_C": {
       "kind": "value",
       "value": 461.0808761626698,
@@ -400,6 +569,36 @@
     "radiation_half_temp_firebrick_sphere_C": {
       "kind": "value",
       "value": 264.9115602435561,
+      "rtol": 1e-06
+    },
+    "iron_hrs_share_800C_pct": {
+      "kind": "value",
+      "value": 40.09452370471899,
+      "rtol": 1e-06
+    },
+    "iron_hrv_share_800C_pct": {
+      "kind": "value",
+      "value": 30.512118094816664,
+      "rtol": 1e-06
+    },
+    "others_hrs_share_800C_min_pct": {
+      "kind": "value",
+      "value": 1.0376787113210995,
+      "rtol": 1e-06
+    },
+    "others_hrs_share_800C_max_pct": {
+      "kind": "value",
+      "value": 18.56938905884856,
+      "rtol": 1e-06
+    },
+    "others_hrv_share_800C_min_pct": {
+      "kind": "value",
+      "value": 41.562793767246085,
+      "rtol": 1e-06
+    },
+    "others_hrv_share_800C_max_pct": {
+      "kind": "value",
+      "value": 86.38591338285838,
       "rtol": 1e-06
     },
     "fine_clinker_spread_pct_200_1000C": {
@@ -537,29 +736,39 @@
       "value": -30.28569698670672,
       "rtol": 1e-06
     },
-    "reduction_bias_swept_min_pct": {
+    "tm_fraction_straight": {
       "kind": "value",
-      "value": 2.425595916719847,
-      "rtol": 1e-06
-    },
-    "reduction_bias_swept_max_pct": {
-      "kind": "value",
-      "value": 21.69868644619022,
+      "value": 0.5985467756584923,
       "rtol": 1e-06
     },
     "tm_fraction_of_dT_constant_k": {
       "kind": "value",
-      "value": 0.7027850107119025,
+      "value": 0.7027850107117649,
       "rtol": 1e-06
     },
     "nonstraightness_constant_k": {
       "kind": "value",
-      "value": 0.13733298195484395,
+      "value": 0.13733298195463325,
       "rtol": 1e-06
     },
-    "nonstraightness_varK_swept_min": {
+    "reduction_bias_fine_clinker_min_pct": {
       "kind": "value",
-      "value": 0.03023349227335018,
+      "value": 1.4598085322222953,
+      "rtol": 1e-06
+    },
+    "reduction_bias_fine_clinker_max_pct": {
+      "kind": "value",
+      "value": 3.1211248245913037,
+      "rtol": 1e-06
+    },
+    "reduction_bias_firebrick_min_pct": {
+      "kind": "value",
+      "value": 8.285451867608051,
+      "rtol": 1e-06
+    },
+    "reduction_bias_firebrick_max_pct": {
+      "kind": "value",
+      "value": 11.54347658819679,
       "rtol": 1e-06
     },
     "fig12_dT_min_C": {
@@ -574,10 +783,20 @@
     },
     "reduction_bias_min_pct": {
       "kind": "value",
-      "value": 9.834837792114959,
+      "value": 6.242200694765354,
       "rtol": 1e-06
     },
     "reduction_bias_max_pct": {
+      "kind": "value",
+      "value": 7.596067408549234,
+      "rtol": 1e-06
+    },
+    "reduction_bias_solved_tm_min_pct": {
+      "kind": "value",
+      "value": 9.834837792114959,
+      "rtol": 1e-06
+    },
+    "reduction_bias_solved_tm_max_pct": {
       "kind": "value",
       "value": 11.462386144766889,
       "rtol": 1e-06
@@ -589,7 +808,7 @@
     },
     "straightness_factor_at_fig12_min": {
       "kind": "value",
-      "value": 1.6628157709666378,
+      "value": 1.6628157709640867,
       "rtol": 1e-06
     },
     "picard_contraction_max": {
@@ -633,6 +852,9 @@
     ],
     "static_dynamic_crossover_PeM_median": [
       "Table 1's ke0/kg intercept column shifted by one row"
+    ],
+    "table3_ks_estimated_rows": [
+      "the stars on ks read from the temperature column"
     ],
     "paper_calcd_vs_exp_mean_abs_pct": [
       "deviation taken as measured/model (reciprocal)",
@@ -711,6 +933,273 @@
       "beta = 1 taken as 0.85 throughout the phi inversion",
       "gamma = 1 taken as 0.5 throughout the phi inversion"
     ],
+    "table3_lines_vs_calcd_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_lines_vs_calcd_median_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_lines_vs_calcd_worst_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_lines_vs_exp_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_lines_no_hrs_vs_exp_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_hrs_share_min_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_hrs_share_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_hrs_share_no_exp_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "fig9_line_b_vs_table4_worst_pct": [
+      "Figure 9's lines A and B exchanged"
+    ],
+    "fig10_exponent": [
+      "Figure 10's correction for the gas left out"
+    ],
+    "fig10_factor_H2": [
+      "Figure 10's correction for the gas left out"
+    ],
+    "fig10_factor_water": [
+      "Figure 10's correction for the gas left out"
+    ],
+    "steel_H2_air_phi_over_fig10_phi": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_granular_line_a_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_granular_line_b_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_line_b_all_rows_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_rows_within_5pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "table3_off_rows_phi_shift_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "ks_equals_kg_ratio_eps040": [
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_hrs_beta": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_hrs_phi": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_hrs_rms_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_no_hrs_beta": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_no_hrs_phi": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_no_hrs_rms_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "fig13_no_hrs_beta_capped_rms_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "eq15_curve_no_hrs_rms_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "iron_hrs_share_800C_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "iron_hrv_share_800C_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "others_hrs_share_800C_min_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "others_hrs_share_800C_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "others_hrv_share_800C_min_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "others_hrv_share_800C_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "phi_implied_dp_rows_min": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "gamma = 1 taken as 0.5 throughout the phi inversion"
+    ],
+    "phi_implied_dp_rows_max": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "gamma = 1 taken as 0.5 throughout the phi inversion"
+    ],
+    "phi_implied_rows_below_printed": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "gamma = 1 taken as 0.5 throughout the phi inversion"
+    ],
     "table3_max_void_radiation_share_pct": [
       "kg frozen at its 0 degC value, not the printed kg(t)",
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
@@ -731,6 +1220,25 @@
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
       "emissivity p = 0.8 instead of the assumed 1.0",
       "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "beta = 1 taken as 0.85 throughout the phi inversion",
+      "gamma = 1 taken as 0.5 throughout the phi inversion"
+    ],
+    "delete_hrs_min_phi_needed": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "beta = 1 taken as 0.85 throughout the phi inversion",
+      "gamma = 1 taken as 0.5 throughout the phi inversion"
+    ],
+    "delete_hrs_rows_phi_below_printed": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
       "gamma(kg/ks) dropped from Eq. (15)'s denominator",
       "beta = 1 taken as 0.85 throughout the phi inversion",
       "gamma = 1 taken as 0.5 throughout the phi inversion"
@@ -1094,29 +1602,9 @@
       "D_i read as 0.0357 instead of 0.0375",
       "construct_div(nu=1) -> nu=0 (Cartesian)"
     ],
-    "reduction_bias_swept_min_pct": [
-      "kg frozen at its 0 degC value, not the printed kg(t)",
-      "0.1952 in Eqs. (7)-(8) read as 0.01952",
-      "emissivity p = 0.8 instead of the assumed 1.0",
-      "construct_div(nu=1) -> nu=0 (Cartesian)",
-      "sign flip on the contact term in Eq. (15)",
-      "1/phi in Eq. (15) read as phi",
-      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
-      "annulus fixed point stopped at a 0.1 degC step"
-    ],
-    "reduction_bias_swept_max_pct": [
-      "kg frozen at its 0 degC value, not the printed kg(t)",
-      "0.1952 in Eqs. (7)-(8) read as 0.01952",
-      "emissivity p = 0.8 instead of the assumed 1.0",
-      "construct_div(nu=1) -> nu=0 (Cartesian)",
-      "sign flip on the contact term in Eq. (15)",
-      "1/phi in Eq. (15) read as phi",
-      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
-      "annulus fixed point stopped at a 0.1 degC step"
-    ],
-    "k_app_vs_closed_form_identity": [
-      "construct_div(nu=1) -> nu=0 (Cartesian)",
-      "annulus fixed point stopped at a 0.1 degC step"
+    "tm_fraction_straight": [
+      "D_i read as 0.0357 instead of 0.0375",
+      "construct_div(nu=1) -> nu=0 (Cartesian)"
     ],
     "tm_fraction_of_dT_constant_k": [
       "construct_div(nu=1) -> nu=0 (Cartesian)"
@@ -1124,15 +1612,45 @@
     "nonstraightness_constant_k": [
       "construct_div(nu=1) -> nu=0 (Cartesian)"
     ],
-    "nonstraightness_varK_swept_min": [
+    "reduction_bias_fine_clinker_min_pct": [
+      "D_i read as 0.0357 instead of 0.0375",
       "kg frozen at its 0 degC value, not the printed kg(t)",
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
       "emissivity p = 0.8 instead of the assumed 1.0",
       "construct_div(nu=1) -> nu=0 (Cartesian)",
       "sign flip on the contact term in Eq. (15)",
       "1/phi in Eq. (15) read as phi",
-      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
-      "annulus fixed point stopped at a 0.1 degC step"
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "reduction_bias_fine_clinker_max_pct": [
+      "D_i read as 0.0357 instead of 0.0375",
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "construct_div(nu=1) -> nu=0 (Cartesian)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "reduction_bias_firebrick_min_pct": [
+      "D_i read as 0.0357 instead of 0.0375",
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "construct_div(nu=1) -> nu=0 (Cartesian)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "reduction_bias_firebrick_max_pct": [
+      "D_i read as 0.0357 instead of 0.0375",
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "construct_div(nu=1) -> nu=0 (Cartesian)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
     ],
     "fig12_dT_min_C": [
       "Figure 12's endpoints each read 3 degC out (its stated error)"
@@ -1141,6 +1659,32 @@
       "Figure 12's endpoints each read 3 degC out (its stated error)"
     ],
     "reduction_bias_min_pct": [
+      "D_i read as 0.0357 instead of 0.0375",
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "construct_div(nu=1) -> nu=0 (Cartesian)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 12's endpoints each read 3 degC out (its stated error)",
+      "annulus fixed point stopped at a 0.1 degC step",
+      "t_m taken as the volume mean of the solved profile"
+    ],
+    "reduction_bias_max_pct": [
+      "D_i read as 0.0357 instead of 0.0375",
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "construct_div(nu=1) -> nu=0 (Cartesian)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 12's endpoints each read 3 degC out (its stated error)",
+      "annulus fixed point stopped at a 0.1 degC step",
+      "t_m taken as the volume mean of the solved profile"
+    ],
+    "reduction_bias_solved_tm_min_pct": [
       "kg frozen at its 0 degC value, not the printed kg(t)",
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
       "emissivity p = 0.8 instead of the assumed 1.0",
@@ -1151,7 +1695,7 @@
       "Figure 12's endpoints each read 3 degC out (its stated error)",
       "annulus fixed point stopped at a 0.1 degC step"
     ],
-    "reduction_bias_max_pct": [
+    "reduction_bias_solved_tm_max_pct": [
       "kg frozen at its 0 degC value, not the printed kg(t)",
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
       "emissivity p = 0.8 instead of the assumed 1.0",
@@ -1161,6 +1705,9 @@
       "gamma(kg/ks) dropped from Eq. (15)'s denominator",
       "Figure 12's endpoints each read 3 degC out (its stated error)",
       "annulus fixed point stopped at a 0.1 degC step"
+    ],
+    "k_app_vs_closed_form_identity": [
+      "construct_div(nu=1) -> nu=0 (Cartesian)"
     ],
     "nonstraightness_varK_at_fig12_max": [
       "kg frozen at its 0 degC value, not the printed kg(t)",
@@ -1205,17 +1752,17 @@
     ],
     "picard_contraction_max": [
       "fixed point stopped at a 1e-3 degC step",
-      "fixed point run on the swept 800 degC drop"
+      "fixed point run on an 800 degC drop"
     ],
     "picard_n1200_contraction_max": [
-      "fixed point run on the swept 800 degC drop",
+      "fixed point run on an 800 degC drop",
       "fixed point stall measured at 400 cells"
     ],
     "picard_vs_newton_max_dT": [
       "fixed point stopped at a 1e-3 degC step"
     ],
     "picard_n1200_sweeps": [
-      "fixed point run on the swept 800 degC drop"
+      "fixed point run on an 800 degC drop"
     ],
     "picard_n1200_vs_newton_max_dT": [
       "fixed point stopped at a 1e-3 degC step"
@@ -1225,24 +1772,6 @@
     ]
   },
   "rows_nan": {
-    "table3_max_hrs_share_of_contact_pct": [
-      "0.1952 in Eqs. (7)-(8) read as 0.01952"
-    ],
-    "delete_hrs_max_phi_needed": [
-      "1/phi in Eq. (15) read as phi"
-    ],
-    "delete_gamma_max_phi_needed": [
-      "sign flip on the contact term in Eq. (15)"
-    ],
-    "delete_hrs_exact_reproduction_resid": [
-      "0.1952 in Eqs. (7)-(8) read as 0.01952"
-    ],
-    "radiation_half_temp_iron_sphere_C": [
-      "1/phi in Eq. (15) read as phi"
-    ],
-    "radiation_half_temp_firebrick_sphere_C": [
-      "1/phi in Eq. (15) read as phi"
-    ],
     "fig13to17_p_zero_mean_dev": [
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
       "1/phi in Eq. (15) read as phi",
@@ -1263,6 +1792,59 @@
       "gamma(kg/ks) dropped from Eq. (15)'s denominator",
       "kg frozen at its 0 degC value, not the printed kg(t)",
       "sign flip on the contact term in Eq. (15)"
+    ],
+    "fig13_hrs_beta": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "fig13_hrs_phi": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "fig13_hrs_rms_pct": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "fig13_no_hrs_beta": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "fig13_no_hrs_phi": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "fig13_no_hrs_rms_pct": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "fig13_no_hrs_beta_capped_rms_pct": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "eq15_curve_no_hrs_rms_pct": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "table3_max_hrs_share_of_contact_pct": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952"
+    ],
+    "delete_hrs_exact_reproduction_resid": [
+      "0.1952 in Eqs. (7)-(8) read as 0.01952"
+    ],
+    "delete_gamma_max_phi_needed": [
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "delete_hrs_max_phi_needed": [
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "delete_hrs_min_phi_needed": [
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "radiation_half_temp_iron_sphere_C": [
+      "1/phi in Eq. (15) read as phi"
+    ],
+    "radiation_half_temp_firebrick_sphere_C": [
+      "1/phi in Eq. (15) read as phi"
     ],
     "radiation_half_temp_firebrick_sphere_C_ks_over_kg_const": [
       "1/phi in Eq. (15) read as phi"

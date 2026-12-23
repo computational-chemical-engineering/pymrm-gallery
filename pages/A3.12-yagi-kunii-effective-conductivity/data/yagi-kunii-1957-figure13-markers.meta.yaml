@@ -1,0 +1,37 @@
+dataset_id: yagi-kunii-1957-figure13-markers
+title: "Figure 13 - measured ke0/kg of the iron-sphere bed"
+status: provisional          # two readings agree; maintainer review not done
+
+source:
+  authors:
+    - "Yagi, Sakae"
+    - "Kunii, Daizo"
+  year: 1957
+  container: "AIChE Journal 3(3) 373-381"
+  doi: 10.1002/aic.690030317
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Figure 13, journal page 378"
+  tool: "poppler pdfimages (native 300 ppi bilevel image), numpy and scipy.ndimage"
+  procedure: >
+    Axes calibrated on the ordinate ticks (10 to 60, 35.8 px per unit) and the abscissa
+    ticks (0 to 1000 degC, 71.4 px per 100 degC), with the 3 px lean of the frame taken
+    out. Lines and letters removed by an opening with a disc; markers located by covering
+    the remaining ink with discs of the marker's radius, 10 px, largest new cover first.
+    The result was checked by eye on an overlay.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: >
+    About 5 degC in t and 0.2 in ke0/kg. A second reading by eye, 54 of the 79 markers,
+    lies within 5.2 degC and 0.18 of this one on every marker.
+
+known_issues:
+  - "Overlapping markers cannot always be counted, so the number of rows is not the
+     number of runs."
+
+columns:
+  - {name: t_C, unit: degC, description: "mean bed temperature tm as the authors define it"}
+  - {name: ke0_over_kg, unit: "-", description: "measured ke0/kg"}

@@ -5,7 +5,7 @@
 # tabular; every entry below is a value printed in the RUNNING TEXT or in a
 # FIGURE-FRAME CAPTION as typeset text. NO CURVE, NO AXIS COORDINATE AND NO
 # DATA POINT IS READ FROM ANY FIGURE ANYWHERE ON THIS PAGE. In particular
-# Figure 8 - the only comparison with experiment in the paper - is NOT
+# Figure 8 - the only plotted comparison with experiment in the paper - is NOT
 # digitised; the two numbers this page uses from that comparison (S_o and the
 # two psi values) are printed in prose on p. 385.
 # Every value was read off a crop of a 300 ppi native render (pdfimages -list:

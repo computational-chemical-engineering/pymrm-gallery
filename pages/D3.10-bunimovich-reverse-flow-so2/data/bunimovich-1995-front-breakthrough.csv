@@ -1,0 +1,8 @@
+quantity,time_min,value,reading_error,figure
+front_325C_xi,1,0.022,0.004,4b
+front_325C_xi,6.6,0.108,0.004,4b
+front_325C_xi,13.3,0.203,0.004,4b
+front_325C_xi,20,0.298,0.004,4b
+so3_outlet_0.03_tau_theta500,,0.183,0.004,3a
+so3_outlet_0.03_tau_theta400,,0.355,0.004,3a
+so3_outlet_0.03_tau_none,,0.467,0.004,3a

@@ -23,6 +23,8 @@ datasets:
   - yagi-kunii-1957-air-conductivity.csv
   - yagi-kunii-1957-figures13to17-curve-ends.csv
   - yagi-kunii-1957-figure12-endpoints.csv
+  - yagi-kunii-1957-figures9-10-lines.csv
+  - yagi-kunii-1957-figure13-markers.csv
 
 validation:
   # PRIMARY: printed identities the paper must satisfy, and printed results it states
@@ -32,11 +34,13 @@ validation:
   - "THE SECOND, INDEPENDENT COMPUTATION: Eq. (15) from Table 4's parameters against the ends of the paper's own printed THEORETICAL curves in Figures 13 to 17: mean 2.4 <!-- claim: fig13to17_curve_ends_mean_abs_pct --> %, worst 4.2 <!-- claim: fig13to17_curve_ends_worst_abs_pct --> %, every deviation positive at p = 1, and the mean deviation zero at p = 0.935 <!-- claim: fig13to17_p_zero_mean_dev -->"
   - "three stated conclusions reproduced from Table 4's printed parameters: radiation passes half of ke0 at 461 degC <!-- claim: radiation_half_temp_iron_sphere_C --> for iron spheres and 265 degC <!-- claim: radiation_half_temp_firebrick_sphere_C --> for insulating firebrick; fine cement clinker varies 9.5 <!-- claim: fine_clinker_spread_pct_200_1000C --> % over 200 to 1000 degC; random Raschig rings run 12.9 <!-- claim: raschig_random_over_regular_min_pct --> % to 24.4 <!-- claim: raschig_random_over_regular_max_pct --> % above regular"
   # AGAINST MEASUREMENT: other authors', as re-tabulated by Yagi & Kunii
-  - "Table 3's rows with a printed measurement, against the paper's own calculated column: mean |deviation| 15.3 <!-- claim: paper_calcd_vs_exp_mean_abs_pct --> %, mean deviation -3.5 <!-- claim: paper_calcd_vs_exp_bias_pct --> % with a standard error of 5.5 <!-- claim: paper_calcd_vs_exp_bias_se_pct --> %, worst 52.0 <!-- claim: paper_calcd_vs_exp_worst_abs_pct --> %. Weak by construction, see the caveats"
+  - "Table 3's rows with a printed measurement, against the paper's own calculated column: mean |deviation| 15.3 <!-- claim: paper_calcd_vs_exp_mean_abs_pct --> %, mean deviation -3.5 <!-- claim: paper_calcd_vs_exp_bias_pct --> % with a standard error of 5.5 <!-- claim: paper_calcd_vs_exp_bias_se_pct --> %, worst 52.0 <!-- claim: paper_calcd_vs_exp_worst_abs_pct --> %. phi was taken from other beds; ks is an estimated value on 15 <!-- claim: table3_ks_estimated_rows --> of the rows"
+  - "Table 3's calculated column recomputed with phi from the authors' lines in Figures 9 and 10 (line A for granular solids is this page's assignment): mean |deviation| 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %, worst 15.2 <!-- claim: table3_lines_vs_calcd_worst_abs_pct --> %"
+  - "the measured points of Figure 13, iron spheres, fitted with beta and phi: rms 5.5 <!-- claim: fig13_hrs_rms_pct --> % with solid-to-solid radiation, 14.0 <!-- claim: fig13_no_hrs_beta_capped_rms_pct --> % without it when beta is at most 1"
   # AN INTERNAL-CONSISTENCY CHECK, NOT A CROSS-CHECK BETWEEN TWO MEASUREMENTS
   - "Table 1's Eq. (6) intercept against Table 3's Exp. column on the shared references: 8.8 <!-- claim: table1_vs_table3_exp_max_abs_pct --> % at worst and identical on 3 <!-- claim: table1_vs_table3_identical_rows -->; Table 3 daggers them as extrapolated to zero flow, so this is one number printed twice"
   # THE PAGE'S OWN RESULT
-  - "the reduction bias: Eq. (19) reports a temperature-averaged conductivity against a volume-averaged abscissa, so a bed obeying Eq. (15) exactly plots +9.8 <!-- claim: reduction_bias_min_pct --> % to +11.5 <!-- claim: reduction_bias_max_pct --> % above the Eq. (15) curve at the drops Figure 12 shows; the 400-cell value is within 1e-3 <!-- claim: reduction_bias_grid_error_n400 --> percentage points of its Richardson limit"
+  - "the reduction bias: Eq. (19) reports a temperature-averaged conductivity, plotted at the volume mean of a profile taken as straight, so a bed of iron spheres obeying Eq. (15) exactly plots 6.2 <!-- claim: reduction_bias_min_pct --> % to 7.6 <!-- claim: reduction_bias_max_pct --> % above the Eq. (15) curve at the drops Figure 12 shows; the 400-cell value is within 1e-3 <!-- claim: reduction_bias_grid_error_n400 --> percentage points of its Richardson limit"
   - "the constant-k annulus is linear: one sparse solve per grid, the heat rate second order on a 100 to 800 cell ladder, its Richardson limit below 1e-7 <!-- claim: V4_annulus_extrapolated_vs_closed_form --> from the closed form; the k(T) annulus is solved with pymrm.newton, and a fixed point on the face conductivities agrees with it to 1e-11 <!-- claim: picard_vs_newton_max_dT --> of the temperature drop"
   # DEFECT INJECTION
   - "a single recompute() rebuilds the numbers of the page under each injected defect, and the ladder, fixed-point and round-off claims have rows of their own; every claim fails at least one row"
@@ -47,19 +51,18 @@ adds: >
   temperature-dependent conductivity by pymrm.newton, wall values from
   compute_boundary_values). First, the paper's own reduction formula is biased
   against its own model: the conductivity Eq. (19) returns is the average of ke0
-  taken uniformly in TEMPERATURE, while the abscissa is the VOLUME-weighted mean
-  temperature, which sits 0.703 <!-- claim: tm_fraction_of_dT_constant_k --> of the
-  drop below the hot face. At the drops Figure 12 shows, a bed obeying Eq. (15)
-  exactly plots +9.8 <!-- claim: reduction_bias_min_pct --> % to
-  +11.5 <!-- claim: reduction_bias_max_pct --> % above the Eq. (15) curve. Second,
+  taken uniformly in TEMPERATURE, and the authors plot it at the VOLUME mean of a
+  profile they take as straight, which sits 0.599 <!-- claim: tm_fraction_straight --> of the
+  drop below the hot face. At the drops Figure 12 shows, a bed of iron spheres obeying
+  Eq. (15) exactly plots 6.2 <!-- claim: reduction_bias_min_pct --> % to 7.6 <!-- claim: reduction_bias_max_pct --> % above the Eq. (15) curve; the offset is 1.5 <!-- claim: reduction_bias_fine_clinker_min_pct --> % to 3.1 <!-- claim: reduction_bias_fine_clinker_max_pct --> % for the
+  0.18 mm clinker and 8.3 <!-- claim: reduction_bias_firebrick_min_pct --> % to 11.5 <!-- claim: reduction_bias_firebrick_max_pct --> % for the insulating firebrick. Second,
   the authors' remark that their radial profiles "seem nearly straight" is evidence
   AGAINST a constant conductivity, which departs from a straight line by
   0.137 <!-- claim: nonstraightness_constant_k --> of the drop, but only PARTIAL
   evidence for Eq. (15), straighter by a factor of only
   1.66 <!-- claim: straightness_factor_at_fig12_min --> at the worst Figure 12 drop.
   The rest of the page is reproduction: Eq. (15) is algebra, nothing about the
-  correlation is improved, no constant is re-fitted, and no new data are brought to
-  it.
+  correlation is improved, and the two parameters fitted to Figure 13 only test a term.
 
 agreement: >
   The three printed identities close to round-off. Eq. (19)'s constant is recovered
@@ -75,16 +78,15 @@ agreement: >
 
 caveats: >
   Data tier 2: all four printed tables are facts in numeric form, and Table 3's Exp.
-  column is third-party measurement, but the validation against that measurement is
-  WEAK, for a structural reason the page measures rather than hides. Eq. (15) needs
-  phi, which the paper supplies only as Figures 9 and 10, not digitised here. With
-  phi free per row, the solid-to-solid radiation coefficient h_rs is algebraically
-  degenerate with it: deleting Eq. (7) and re-solving for phi reproduces every
-  printed calculated value to round-off, while deleting gamma(kg/ks) needs phi up to
-  0.42 <!-- claim: delete_gamma_max_phi_needed -->. What would break the degeneracy is
-  a temperature sweep on one packing, which is what the measured points of Figures 13
-  to 17 are; they are not read here. The emissivity p is never printed; p = 1 is
-  assumed, and the curve-end comparison excludes only a large deficit. Table 3's
-  calculated column implies phi spanning a factor of
-  7.56 <!-- claim: phi_implied_spread_at_eps040 --> at eps = 0.40. Ranz (1952), the
+  column is third-party measurement. That table cannot test the solid-to-solid radiation
+  coefficient h_rs: with phi from the authors' Figures 9 and 10 it carries at most
+  5.3 <!-- claim: table3_hrs_share_max_pct --> % of ke0 on the rows with a measurement and a diameter, and with
+  phi fitted row by row it is degenerate with phi. Deleting gamma(kg/ks) instead needs phi up to
+  0.42 <!-- claim: delete_gamma_max_phi_needed -->. The iron spheres of Figure 13 need h_rs
+  only because the paper bounds beta at 1; without h_rs they need beta =
+  1.88 <!-- claim: fig13_no_hrs_beta -->. The points of Figure 13 were read twice here and not reviewed by a
+  maintainer; those of Figures 14 to 17 are not read. Line A of Figure 9 is assigned to
+  granular solids by this page, not by the paper. The emissivity p is never printed; p = 1 is
+  assumed, and the curve-end comparison excludes only a large deficit. Eq. (15) is not for a solid that conducts about as well as the gas.
+  Ranz (1952), the
   source of Eq. (1), is cited but not consulted.

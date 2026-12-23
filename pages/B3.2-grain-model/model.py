@@ -14,8 +14,16 @@ G_of_xi, xi_of_zeta, X_of_theta, E_exact
     penetration ``E = sqrt(6 X(theta))``.
 lag, profile_exact, zone_width, departure_thetas
     The late-time lag ``1/4 + g/30``, the exact profiles at any set of depths,
-    the width of the reaction zone, and where the kinetic and the
-    diffusion-limited laws stop being within a given fraction of E.
+    the width of the reaction zone, and where the early law ``3 theta`` and the
+    parabolic law (with or without the lag) are within a given fraction of E.
+combined_core_fit
+    A flat shrinking core with diffusion and reaction in series, its one rate
+    constant fitted to the exact curve over a time window.
+apparent_order
+    The order in ``k`` or in ``D'`` that an E.P. curve shows at a fixed time.
+complete_zone_gap, C0_from_onset
+    E.P. minus the zone of complete reaction, and the gas concentration that
+    puts the start of that zone at a given ``t/rho``.
 yagi_kunii_eq6
     Eq. 6 of Yagi and Kunii (page B3.1), the shrinking core with a film.
 scales
@@ -42,7 +50,8 @@ from pymrm import (BlockLayout, NumJac, compute_boundary_values, construct_coeff
                    construct_div, construct_grad, newton)
 
 __all__ = ["G_of_xi", "xi_of_zeta", "X_of_theta", "E_exact", "lag", "profile_exact",
-           "zone_width", "departure_thetas", "yagi_kunii_eq6", "scales", "GrainModel"]
+           "zone_width", "departure_thetas", "combined_core_fit", "apparent_order",
+           "complete_zone_gap", "C0_from_onset", "yagi_kunii_eq6", "scales", "GrainModel"]
 
 
 # ------------------------------------------------------------------ exact route
@@ -237,27 +246,146 @@ def zone_width(g, x_lo=0.05, x_hi=0.95, xi_exponent=3):
     return quad(f, u_lo, u_hi, epsabs=0.0, epsrel=1e-13, limit=200)[0]
 
 
-def departure_thetas(g, frac=0.95):
-    """Times at which the two classical laws leave a band around the exact E.
+def departure_thetas(g, frac=0.95, with_lag=True):
+    """Times at which the early and the parabolic law leave a band around the exact E.
 
     Parameters
     ----------
     g : float
         ``k R_g / D``.
     frac : float, optional
-        ``E_kinetic`` within ``E/frac`` and ``E_diffusion >= frac E``.
+        The smaller of law and exact E is at least ``frac`` times the larger.
+    with_lag : bool, optional
+        True: the parabolic law with the lag of the grain model,
+        ``sqrt(6 (theta - Delta))``. False: the textbook law ``sqrt(6 theta)``.
 
     Returns
     -------
     theta_early, theta_late : float
-        The kinetic law ``3 theta`` holds to ``frac`` for ``theta < theta_early``,
-        the diffusion law ``sqrt(6 (theta - Delta))`` for ``theta > theta_late``.
+        The early law ``3 theta`` holds to ``frac`` for ``theta < theta_early``,
+        the parabolic law for ``theta > theta_late``.
     """
     D = lag(g)
     t_e = brentq(lambda t: float(E_exact(t, g)) / (3.0 * t) - frac, 1e-6, 1e5, xtol=1e-14, rtol=1e-14)
+    if not with_lag:
+        # E^2 / (6 theta) = X / theta rises with theta and is 1 - Delta/theta beyond theta*
+        t_l = D / (1.0 - frac**2)
+        if t_l < 1.0 + g / 6.0:
+            raise ValueError("the band edge lies before the surface burnout; the closed form does not hold")
+        return t_e, t_l
     t_l = brentq(lambda t: np.sqrt(6.0 * (t - D)) / float(E_exact(t, g)) - frac,
                  D * (1.0 + 1e-12), 1.0 + g / 6.0, xtol=1e-14, rtol=1e-14)
     return t_e, t_l
+
+
+def combined_core_fit(g, lo, hi, with_reaction=True, coeff=6.0, n=200):
+    """Fit a flat shrinking core with two resistances in series to the exact curve.
+
+    The core obeys ``theta = E^2/coeff + a E``: diffusion through the reacted
+    layer plus a surface reaction whose rate constant is proportional to ``1/a``.
+    The single constant ``a`` minimises the largest relative error on ``n``
+    log-spaced times. The error falls with ``a`` at every time, so the optimum is
+    the root of (largest error) + (smallest error) = 0.
+
+    Parameters
+    ----------
+    g : float
+        ``k R_g / D``.
+    lo, hi : float
+        Time window in ``theta``.
+    with_reaction : bool, optional
+        False sets ``a = 0``, diffusion only (a defect).
+    coeff : float, optional
+        6 is the diffusion coefficient of the grain model; another value is a defect.
+    n : int, optional
+        Number of times.
+
+    Returns
+    -------
+    a, err : float
+        The fitted constant and the largest relative error of the fitted curve.
+    """
+    t = np.geomspace(lo, hi, n)
+    Ee = E_exact(t, g)
+
+    def dev(a):
+        h = 0.5 * coeff * a
+        return coeff * t / (h + np.sqrt(h**2 + coeff * t)) / Ee - 1.0
+
+    def balance(a):
+        d = dev(a)
+        return d.max() + d.min()
+
+    a = brentq(balance, 0.0, 1e3, xtol=1e-14, rtol=1e-14) if with_reaction else 0.0
+    return float(a), float(np.abs(dev(a)).max())
+
+
+def apparent_order(name, theta, freeze_depth=False, rel=1e-4, **base):
+    """Order in one parameter that E.P. shows at a fixed time, ``d ln E.P. / d ln p``.
+
+    Parameters
+    ----------
+    name : {"k", "Dp"}
+        The parameter: rate constant or pore diffusivity (proportional to ``D'``).
+    theta : float
+        The fixed time, in units of the base case's ``tau``.
+    freeze_depth : bool, optional
+        Hold ``ell``, the depth the gas reaches, at its base value (a defect).
+    rel : float, optional
+        Relative step of the central difference.
+    **base
+        Arguments of `scales`.
+
+    Returns
+    -------
+    float
+    """
+    sc0 = scales(**base)
+
+    def log_ep(f):
+        sc = scales(**{**base, name: base[name] * f})
+        depth = sc0["ell"] if freeze_depth else sc["ell"]
+        return np.log(depth * float(E_exact(theta * sc0["tau"] / sc["tau"], sc["g"])))
+
+    return float((log_ep(1.0 + rel) - log_ep(1.0 - rel)) / np.log((1.0 + rel) / (1.0 - rel)))
+
+
+def complete_zone_gap(g, theta=None):
+    """E.P. minus the depth of the zone of complete reaction, in units of ``ell``.
+
+    Parameters
+    ----------
+    g : float
+        ``k R_g / D``.
+    theta : float, optional
+        Time at which E is read; default the surface burnout ``1 + g/6``, from
+        which moment the gap is constant. An earlier time is a defect.
+
+    Returns
+    -------
+    float
+    """
+    return float(E_exact(1.0 + g / 6.0 if theta is None else theta, g))
+
+
+def C0_from_onset(onset, k, Rg, g, shell=True):
+    """Gas concentration that puts the start of the complete zone at ``t/rho = onset``.
+
+    Parameters
+    ----------
+    onset : float
+        ``t/rho`` at which the surface grains are consumed.
+    k, Rg, g : float
+        Rate constant, grain radius and ``k R_g / D``.
+    shell : bool, optional
+        False ignores the product-shell resistance, ``theta* = 1`` (a defect).
+
+    Returns
+    -------
+    float
+        ``C_0 = theta* R_g / (k onset)`` with ``theta* = 1 + g/6``.
+    """
+    return (1.0 + g / 6.0 if shell else 1.0) * Rg / (k * onset)
 
 
 def yagi_kunii_eq6(x, omega, gamma, cubic="printed"):
@@ -326,7 +454,9 @@ class GrainModel:
     diff, sink_pref, rate_pref, c_surf : float, optional
         As above.
     nu : int, optional
-        Geometry index of ``construct_div``: 0, the slab, is the model.
+        Geometry index of ``construct_div``: 0, the slab, is the model. The gas
+        enters at ``x = 0`` whatever ``nu`` is, so 2 alone is not a pellet: it puts
+        the exposed face at the centre of the sphere, where the area is zero.
     far_bc : {"dirichlet", "neumann"}, optional
         ``psi = 0`` (the model) or zero flux at ``L``.
     area_exponent : int, optional

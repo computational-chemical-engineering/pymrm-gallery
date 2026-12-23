@@ -1,0 +1,50 @@
+dataset_id: roibu-2018-si-figs2-s3
+title: 'Supplementary Figs. S2 and S3 of Roibu et al. (2018): absorbance in the flow cell against concentration'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow
+    photo microreactors (Supplementary Information, 13 pages)
+  container: Scientific Reports 8, 5421
+  doi: 10.1038/s41598-018-23735-2
+  access: Open access; PDF held outside the repository. No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.0029 (S2) and 0.0015 (S3) in absorbance
+  figure: Supplementary Figs. S2 and S3, SI p. 3
+  tool: poppler pdftoppm at 300 ppi + the builder's script j69_digitise_si.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-p-notes/), not in the repository
+  procedure: Axes from the four frame lines. Marker = connected dark region left by a 6 px opening; centre of its bounding
+    box. Legend markers removed. A second reading of the same panels agrees within 0.0035 in absorbance and 0.003e-8
+    Einstein/s in flux.
+  estimated_error: +-0.003 (S2) and +-0.0015 (S3) in absorbance
+  completeness: all markers; the straight lines printed in the panels are y = 2049.3x (S2) and y = 788.9 (S3) per M
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+conditions: 'Flow cell with an optical path of 0.073 cm, hexane. S2: open form at 268-269 nm. S3: closed form at 565.2-566.2
+  nm.'
+columns:
+- name: figure
+  unit: '-'
+  description: S2 or S3
+- name: concentration_mM
+  unit: mmol/L
+  description: concentration
+- name: absorbance
+  unit: '-'
+  description: decadic absorbance
+use: 'DIGITISED: how far the flow cell reads low at high absorbance (R4, R5).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). The article is CC BY 4.0. No figure, table image or page image
+  is reproduced.

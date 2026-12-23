@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "The lithium-ion battery model everything else is built on"
-# description: "Doyle, Fuller and Newman's pseudo-two-dimensional cell, rebuilt from the 1993 paper, including the one transport property the paper never prints, recovered from its own dimensionless groups."
+# title: "Doyle, Fuller and Newman (1993): the lithium battery cell rebuilt, and a deviation without an identified cause"
+# description: "The 1993 porous-electrode cell rebuilt from the paper, with the conductivity it does not print recovered from its own dimensionless groups. The model follows the paper's simulated discharge curves but is over-polarised, most on charge; different changes close the discharge gap equally well, so its cause is not identified."
 # categories: [sec:J, struct:S8, struct:S10, tier:T1, data:tier6, phase:liquid-solid]
 # date: 2026-07-31
 # ---
 #
-# # The lithium-ion battery model everything else is built on
+# # Doyle, Fuller and Newman (1993): the lithium battery cell rebuilt, and a deviation without an identified cause
 #
 # **Catalog ID:** `J3.4` · **Structures:** `S8` (coupled multi-phase transport with
 # electroneutrality), `S10` (porous electrode with a distributed interfacial
@@ -35,6 +35,18 @@
 # unknown alongside the concentrations. This page rebuilds it in pymrm from the
 # paper, recovers the electrolyte conductivity the paper does not print, and tests
 # the result against the paper's own simulated curves and stated numbers.
+#
+# **Solved with a constant conductivity recovered from the paper's own dimensionless
+# groups, with twice the printed concentration term in the potential equation (Eq. 5),
+# which thermodynamics requires for this salt, and with the porosity exponent that the
+# paper's own figures select, the model follows the paper's four discharge curves with a
+# mean absolute deviation of 25.5 mV; no parameter value is fitted. It loses too much voltage on
+# discharge and on charge, and at the same current density about 3 times as much on charge.
+# The cause is not identified: a doubled conductivity (8.5 mV) and a tenfold exchange
+# current density at the lithium (7.7 mV) fit the discharge curves about equally well, and the paper's
+# printed values exclude both. Eq. 5 as printed comes closer on discharge and on charge, so
+# the published curves may have been computed with it. Those curves are simulations, so
+# none of this is a test against experiment.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -96,7 +108,9 @@ def brk(row, metric, broken):
 # Doyle, Fuller and Newman put concentrated-solution theory in the electrolyte,
 # Butler–Volmer kinetics at the pore wall, diffusion inside the active particles,
 # and Ohm's law in the matrix into one 1-D model of a complete cell: lithium
-# foil, polymer separator, composite insertion cathode. The structure is the same
+# foil, polymer separator, composite insertion cathode. They extend the
+# porous-electrode model of West et al. (their Ref. 8), which left out the separator
+# and used dilute-solution theory. The structure is the same
 # as a catalyst pellet in a packed bed ([`B1.1`](../B1.1-thiele-weisz-hicks/)),
 # with two differences that make it harder: the "reaction rate" depends on a
 # potential that is itself an unknown field, and the two phases have separate
@@ -128,7 +142,7 @@ def brk(row, metric, broken):
 #
 # $$
 # \epsilon\frac{\partial c}{\partial t}
-# = \nabla\cdot\big(\epsilon D_{\rm eff}\nabla c\big)
+# = \nabla\cdot\big(D_{\rm eff}\nabla c\big)
 # - \frac{\mathbf{i}_2\cdot\nabla t^0_+}{z_+\nu_+F}
 # + \frac{a j_n (1-t^0_+)}{\nu_+}.
 # $$
@@ -138,8 +152,11 @@ def brk(row, metric, broken):
 #
 # $$
 # \epsilon\frac{\partial c}{\partial t} = -\nabla\cdot\mathbf{N}, \qquad
-# \mathbf{N} = -\epsilon D_{\rm eff}\nabla c - \frac{(1-t^0_+)\,\mathbf{i}_2}{F}.
+# \mathbf{N} = -D_{\rm eff}\nabla c - \frac{(1-t^0_+)\,\mathbf{i}_2}{F},
 # $$
+#
+# with $D_{\rm eff}=D\epsilon^{0.5}$ ($D$ in the separator). Table I prints the
+# coefficient as $\epsilon D$; *Validation* 4 tests the readings.
 #
 # At $x=0$ the anion cannot enter the lithium and at $x=\delta_s+\delta_c$
 # nothing crosses the current collector, so $\mathbf{N}=0$ at **both** ends and the
@@ -246,8 +263,8 @@ def brk(row, metric, broken):
 # $\sigma/\kappa$ is of order $10^5$.
 #
 # What the page therefore cannot do is carry the *concentration dependence* of
-# $\kappa$, which the paper is explicit about mattering. That limitation is
-# quantified in *Results*, not hidden.
+# $\kappa$, which the paper is explicit about mattering. *Results* says in which
+# direction it would act.
 
 # %% [markdown]
 # ## The data
@@ -403,7 +420,8 @@ print(f"Using the Eq. 28 value as the bulk one instead would give "
 # Setting $\Phi_1\equiv0$ makes $\eta=-\Phi_2$, and the charge equation with
 # $\mathbf{i}_2=I$ at one end and $0$ at the other is still well posed, because
 # the reaction term is nonlinear in $\Phi_2$ and fixes the level itself. The
-# matrix ohmic drop $I\delta_c/2\sigma$ is added back to the cell potential.
+# matrix ohmic drop to the collector, $I\delta_c/3\sigma$ for a uniform reaction,
+# averaged over the electrode, is added back to the cell potential.
 #
 # *The salt concentration is carried as $\ln(c/c_0)$.* At the highest currents the
 # electrolyte at the back of the cathode is driven towards zero; in $\ln c$ the
@@ -459,9 +477,10 @@ print(f"face fluxes from the operators: i2 = {_i2[0]:.12g}, {_i2[-1]:.3g} A/m2;"
 #
 # Four discharge currents and one charge, from the same initial state the caption
 # specifies: the solid at 1 % of its maximum concentration for discharge, and a
-# uniform utilisation for charge. Nothing here is fitted: the only input that did
+# uniform utilisation for charge. No parameter value is fitted: the only one that did
 # not come off the printed page is $\kappa$, and that came from the paper's own
-# Eq. 28. A discharge march ends below 1.55 V, at $u$ = 0.9995, or where the
+# Eq. 28. The factor in Eq. 5 and the porosity exponent in the salt flux are the
+# choices that *Validation* 4 and 4b test. A discharge march ends below 1.55 V, at $u$ = 0.9995, or where the
 # electrolyte is exhausted: there the potential falls faster than steps 64 times
 # shorter can follow, and the march records the failed solve and the smallest salt
 # concentration instead of raising.
@@ -529,9 +548,13 @@ def curve_metrics(runs):
     out["_du19"] = du
     out["u_at_cutoff_I10"] = safe_crossing(runs["I=10"]["u"], runs["I=10"]["V"], P["V_cutoff"])
     out["u19_I20"] = safe_crossing(runs["I=20"]["u"], runs["I=20"]["V"], 1.9)
+    # the 1.7 V crossing, for the curves drawn down to it
+    out["_du17"] = np.array([safe_crossing(runs[k]["u"], runs[k]["V"], 1.7) - FIG_X[k][1.7]
+                             for k in CURVES if np.isfinite(FIG_X[k][1.7])])
     if CHARGE in runs:
         e = compare(CHARGE, runs[CHARGE])
         out["mad_charge_mV"], out["charge_bias_mV"] = 1e3 * np.abs(e).mean(), 1e3 * e.mean()
+        out["charge_to_discharge_bias_I10"] = -e.mean() / errs["I=10"].mean()
         errs[CHARGE] = e
     out["_errs"] = errs
     return out
@@ -573,6 +596,10 @@ print(f"newton solves that failed in these marches: {sum(r['failures'] for r in 
 N_BELOW = claims.count("u19_below_figure_count", -CM["_du19"], 0.0, min_margin=5e-3,
                        note="discharge curves whose 1.9 V crossing comes before the figure's; "
                             "margin = smallest shortfall in u")
+N_LATE17 = claims.count("u17_beyond_figure_count", CM["_du17"], 0.0, min_margin=2e-3,
+                        note="discharge curves drawn down to 1.7 V whose 1.7 V crossing comes "
+                             "after the figure's; margin = smallest distance in u")
+claims.value("charge_to_discharge_bias_I10", CM["charge_to_discharge_bias_I10"])
 for k in ("mad_I5_mV", "mad_I10_mV", "mad_I13_mV", "mad_I20_mV", "mad_charge_mV",
           "discharge_pooled_mad_mV", "discharge_pooled_bias_mV", "charge_bias_mV"):
     claims.value(k, CM[k], unit="mV")
@@ -582,7 +609,8 @@ for k in ("u19_shortfall_mean", "u19_shortfall_min", "u19_shortfall_max",
 # data crossings: a root of the digitised polyline, no solver in it
 claims.value("u19_I20_digitised", FIG_X["I=20"][1.9], rtol=0.005)
 claims.value("u17_I10_digitised", FIG_X["I=10"][1.7], rtol=0.005)
-print(f"{N_BELOW} of the {len(CURVES)} discharge crossings at 1.9 V come before the figure's")
+print(f"{N_BELOW} of the {len(CURVES)} discharge crossings at 1.9 V come before the figure's;"
+      f" at 1.7 V {N_LATE17} of {len(CM['_du17'])} come after it")
 
 # %%
 fig, ax = plt.subplots(figsize=(7.4, 5.2))
@@ -608,26 +636,53 @@ plt.show()
 print(cite_data(fig2_meta))
 
 # %%
+def alternative_metrics(P=P, kappa=KAPPA, f_kappa=2.0, f_i01=10.0):
+    """The five curves with one input changed: the conductivity, or the lithium's i_0,1."""
+    out = {}
+    for tag, P_, k_ in (("alt_kappa_x2", P, f_kappa * kappa),
+                        ("alt_i01_x10", dict(P, i_0_1=f_i01 * P["i_0_1"]), kappa)):
+        m = curve_metrics(discharge_runs(P_, k_, charge=True))
+        out[f"{tag}_mad_mV"] = m["discharge_pooled_mad_mV"]
+        out[f"{tag}_charge_bias_mV"] = m["charge_bias_mV"]
+    return out
+
+
+ALT = alternative_metrics()
+for k, v in ALT.items():
+    claims.value(k, v, unit="mV")
+print(f"{'one input changed':>34}{'pooled MAD/mV':>15}{'charge bias/mV':>16}")
+for label, a, b in (("none", CM["discharge_pooled_mad_mV"], CM["charge_bias_mV"]),
+                    ("conductivity x 2", ALT["alt_kappa_x2_mad_mV"], ALT["alt_kappa_x2_charge_bias_mV"]),
+                    ("i_0,1 at the lithium x 10", ALT["alt_i01_x10_mad_mV"],
+                     ALT["alt_i01_x10_charge_bias_mV"])):
+    print(f"{label:>34}{a:>15.1f}{b:>+16.1f}")
+
+# %%
+_low = min(100 * np.mean(CM["_errs"][k] < 0) for k in CURVES)
 display(Markdown(
-    f"**What the numbers say.** The model is slightly too polarised, everywhere, by an "
-    f"amount that barely changes with utilisation: the pooled bias is "
-    f"{CM['discharge_pooled_bias_mV']:.1f} mV against a mean absolute deviation of "
-    f"{CM['discharge_pooled_mad_mV']:.1f} mV, so almost all of the deviation *is* the bias. "
-    f"Seen from the other side, every transport-limited crossing of 1.9 V arrives early, "
-    f"by {100 * CM['u19_shortfall_min']:.1f} to {100 * CM['u19_shortfall_max']:.1f} percentage "
-    f"points of utilisation. Those are the same defect twice.\n\n"
-    f"The charge curve says what it is. Reverse the current and the model is "
-    f"over-polarised by {CM['charge_bias_mV']:.1f} mV in the *opposite* direction: the "
-    f"deviation follows the sign of $I$, which is the signature of a series resistance "
-    f"rather than of the kinetics, the open-circuit potential or the diffusivity. That "
-    f"points at $\\kappa$, the one input that had to be reconstructed, and whose two "
-    f"routes differ by {KAP['kappa_route_spread_pct']:.0f} %.\n\n"
-    f"What the page cannot do is carry the *concentration dependence* of $\\kappa$. The "
-    f"paper is explicit that it matters, and by the end of a discharge much of the "
-    f"cathode electrolyte is far from its initial concentration. A constant is a "
-    f"stand-in, and it is the most likely reason the remaining deviation does not "
-    f"shrink to the digitisation error; that is not measured here, because the "
-    f"polynomial is not in the paper."))
+    f"**What the numbers say.** On discharge the model is too polarised over most of each curve "
+    f"(at {_low:.0f} % or more of the digitised points of every curve it lies below the figure): "
+    f"the pooled bias is {CM['discharge_pooled_bias_mV']:.1f} mV against a mean absolute "
+    f"deviation of {CM['discharge_pooled_mad_mV']:.1f} mV, and {N_BELOW} of the {len(CURVES)} "
+    f"crossings of 1.9 V arrive early, by {100 * CM['u19_shortfall_min']:.1f} to "
+    f"{100 * CM['u19_shortfall_max']:.1f} percentage points of utilisation. Near the end the sign "
+    f"reverses at $I$ = 10 and 13 A/m², where the model crosses 1.7 V later than the figure. On "
+    f"charge the model is over-polarised by {CM['charge_bias_mV']:.1f} mV, "
+    f"{CM['charge_to_discharge_bias_I10']:.1f} times the discharge bias at the same current "
+    f"density, so one missing series resistance does not describe both.\n\n"
+    f"**The cause is not identified.** That the deviation follows the sign of $I$ excludes only "
+    f"the open-circuit potential: ohmic, kinetic and concentration overpotentials all do. "
+    f"Doubling $\\kappa$ brings the discharge curves to {ALT['alt_kappa_x2_mad_mV']:.1f} mV, a "
+    f"tenfold exchange current density at the lithium to {ALT['alt_i01_x10_mad_mV']:.1f} mV. The "
+    f"curves do not separate the two, the charge bias stays at "
+    f"{ALT['alt_kappa_x2_charge_bias_mV']:.1f} and {ALT['alt_i01_x10_charge_bias_mV']:.1f} mV, "
+    f"and the paper's printed values exclude both: its two routes to $\\kappa$ differ by only "
+    f"{KAP['kappa_route_spread_pct']:.0f} %, and Table II prints $i_{{0,1}}$.\n\n"
+    f"The missing $\\kappa(c)$ does not explain the deviation either. The paper places the "
+    f"conductivity maximum near the initial concentration, where $\\kappa$ was recovered, so its "
+    f"$\\kappa(c)$ is lower elsewhere and, with the factor 2 in Eq. 5, would raise the ohmic loss "
+    f"of a model that is already too polarised. With the printed factor, whose crossings come late "
+    f"(*Validation* 4b), it would act in the right direction. Neither is computed here."))
 
 # %% [markdown]
 # ### The porosity optimisation the paper reports as one sentence
@@ -661,7 +716,8 @@ def porosity_metrics(P=P, kappa=KAPPA, refine=1, distances=(0.05, 0.10, 0.15), *
     res = minimize_scalar(lambda e: -u_cut(e, P, kappa, refine, **kw), bounds=(POR[i - 1], POR[i + 1]),
                           method="bounded", options={"xatol": 1e-4})
     e_opt, u_opt = float(res.x), float(-res.fun)
-    out = {"porosity_optimum": e_opt, "u_at_optimum": u_opt, "_scan": scan, "_nfev": res.nfev}
+    out = {"porosity_optimum": e_opt, "u_at_optimum": u_opt, "_scan": scan, "_nfev": res.nfev,
+           "u_at_porosity_060": float(scan[np.flatnonzero(POR == 0.60)[0]])}
     for d in distances:
         out[f"loss_below_{round(100 * d):03d}"] = u_opt - u_cut(e_opt - d, P, kappa, refine, **kw)
         out[f"loss_above_{round(100 * d):03d}"] = u_opt - u_cut(e_opt + d, P, kappa, refine, **kw)
@@ -688,6 +744,7 @@ for d in (0.05, 0.10, 0.15):
           f"{OPT[f'loss_above_{round(100 * d):03d}']:>10.4f}")
 claims.value("porosity_optimum", OPT["porosity_optimum"], rtol=0.01)
 claims.value("u_at_optimum", OPT["u_at_optimum"])
+claims.value("u_at_porosity_060", OPT["u_at_porosity_060"])
 for d in (0.05, 0.10, 0.15):
     for side in ("below", "above"):
         claims.value(f"loss_{side}_{round(100 * d):03d}", OPT[f"loss_{side}_{round(100 * d):03d}"])
@@ -714,8 +771,10 @@ display(Markdown(
     f"The model's optimum is at a porosity of {OPT['porosity_optimum']:.3f}, "
     f"{abs(OPT['porosity_optimum'] - tgt[('porosity_optimum', OPT_COND)]):.3f} below the "
     f"paper's {tgt[('porosity_optimum', OPT_COND)]:.2f}; the scan's largest value is at the "
-    f"{POR[np.argmax(OPT['_scan'])]:.2f} node, and the maximum is flat: the utilisation there "
-    f"is {OPT['u_at_optimum']:.3f}, against the paper's {tgt[('u_at_cutoff', OPT_CUT)]:.2f}. "
+    f"{POR[np.argmax(OPT['_scan'])]:.2f} node, and the maximum is so flat that the utilisation "
+    f"there is only {OPT['u_at_optimum'] - OPT['u_at_porosity_060']:.5f} lower. The optimum equals the "
+    f"paper's within that flatness. The utilisation at the optimum is {OPT['u_at_optimum']:.3f}, "
+    f"against the paper's {tgt[('u_at_cutoff', OPT_CUT)]:.2f}. "
     f"The curve is not steeper below the optimum than above it: at equal distances the loss "
     f"above is the larger at {N_ABOVE} of the three distances tabulated, "
     f"{OPT['loss_above_015']:.4f} against {OPT['loss_below_015']:.4f} at 0.15. It only looks "
@@ -803,12 +862,15 @@ claims.bound("wall_flux_identity_gap", WG, max=1e-10, basis="identity",
 # $t^0_+$ held at its initial value, where the analytical solution is exact apart
 # from the finite separator, shows what is left.
 #
-# The Fig. 4 column is this page's reading of the paper's Figure 4, by eye, to the
-# nearest 5 mol/m³; no CSV holds it.
+# The Fig. 4 column is this page's reading of the paper's Figure 4 at 600 ppi, each
+# curve extended over the width of the axis line, to about 2 mol/m³; no CSV holds it.
+# The model counts as different beyond 5 mol/m³. That count is fragile, so the output
+# also gives it for the readings rounded to the nearest 5 mol/m³ and for all of them
+# shifted by their 2 mol/m³ error.
 
 # %%
 TIMES = [1.0, 2.0, 5.0, 10.0, 20.0]
-FIG4_READ = {1.0: 1020, 2.0: 1045, 5.0: 1075, 10.0: 1100, 20.0: 1150}   # by eye, +-5 mol/m3
+FIG4_READ = {1.0: 1023.5, 2.0: 1044, 5.0: 1074, 10.0: 1113, 20.0: 1155}   # +-2 mol/m3; the test uses 5
 
 
 def short_time(P=P, kappa=KAPPA, refine=16, n_s=48, n_c=96, **kw):
@@ -842,7 +904,7 @@ print(f"{'t/s':>6}{'face':>10}{'1st cell':>10}{'analytic':>10}{'face-ana':>10}"
 for k, t in enumerate(TIMES):
     print(f"{t:>6.0f}{SH['_face'][k]:>10.1f}{SH['_first'][k]:>10.1f}{SH['_ana'][k]:>10.1f}"
           f"{SH['_face'][k] - SH['_ana'][k]:>10.2f}{CTRL['_face'][k] - CTRL['_ana'][k]:>10.2f}"
-          f"{SH['_fig4'][k]:>8d}")
+          f"{SH['_fig4'][k]:>8.0f}")
 print(f"\nmean |face - analytic| over the five times: {SH['short_time_face_dev_mean']:.2f} mol/m3"
       f" (production steps: {SH1['short_time_face_dev_mean']:.2f})")
 print(f"the first cell centre sits {SH['short_time_first_cell_offset_mean']:.1f} mol/m3 below the face"
@@ -853,9 +915,13 @@ print(f"control with constant t0+: largest |face - analytic| up to 10 s "
       f"{abs(CTRL['short_time_face_dev_20s']):.2f}")
 n_fig4 = claims.count("fig4_beyond_reading_count", np.abs(SH["_face"] - SH["_fig4"]), 5.0,
                       min_margin=0.05, note="times at which the model differs from the Fig. 4 "
-                                            "read by more than its 5 mol/m3 resolution")
+                                            "read by more than 5 mol/m3")
 print(f"model against the Fig. 4 read: largest difference {SH['fig4_dev_max']:.1f} mol/m3, "
-      f"beyond the 5 mol/m3 reading at {n_fig4} of {len(TIMES)} times")
+      f"more than 5 mol/m3 at {n_fig4} of {len(TIMES)} times")
+_beyond = lambda read: int(np.sum(np.abs(SH["_face"] - read) > 5.0))
+print(f"that count is {_beyond(5 * np.round(SH['_fig4'] / 5))} with the readings rounded to the nearest 5, and "
+      f"{_beyond(SH['_fig4'] + 2)} or {_beyond(SH['_fig4'] - 2)} with all of them 2 mol/m3 higher or lower; "
+      f"at 1 s the difference is {abs(SH['_face'][0] - SH['_fig4'][0]):.1f}")
 for k in ("short_time_face_dev_mean", "short_time_face_dev_20s",
           "short_time_first_cell_offset_mean", "fig4_dev_max"):
     claims.value(k, SH[k], unit="mol/m3")
@@ -1054,7 +1120,8 @@ def sweep(P=P, kappa=KAPPA, **kw):
             "bias": float(np.mean(u19 - U19_PUB)), "mad": m["discharge_pooled_mad_mV"],
             "ratio_min": float(np.min(u19 / U19_PUB)), "ratio_max": float(np.max(u19 / U19_PUB)),
             "u_salt_out_I10": float(dead), "ends": [runs[k]["end"] for k in CURVES],
-            "c_end": [runs[k]["c_min"][-1] for k in CURVES]}
+            "c_end": [runs[k]["c_min"][-1] for k in CURVES], "u17_I10": m["u_at_cutoff_I10"],
+            "mad_charge": m.get("mad_charge_mV", np.nan), "bias_charge": m.get("charge_bias_mV", np.nan)}
 
 
 def show(label, s):
@@ -1100,13 +1167,20 @@ claims.count("brug_newton_ends_salt_exhausted", -np.log10(np.maximum(ends_newton
 #
 # Eq. 5 as printed gives $-\frac{RT}{F}(1-t^0_+)$ for the coefficient of
 # $\nabla\ln c$; a 1:1 salt requires twice that, as argued under *Parameters*.
-# Figure 2 does **not** decide this one, and the page says so: the printed version
-# gives a *smaller* mean deviation but overshoots every transport-limited
-# crossing, while the corrected version undershoots them. What decides it is the
-# thermodynamic identity, not the fit.
+# The table runs both on the discharge curves, the charge curve and the porosity the
+# paper finds best.
 
 # %%
-NU1 = sweep(nu_factor=1.0)
+def nu1_metrics(P=P, kappa=KAPPA):
+    """Eq. 5 as printed (nu_factor = 1): the five curves and the porosity 0.60."""
+    s = sweep(P, kappa, nu_factor=1.0, charge=True)
+    return s, {"nu1_mad_mV": s["mad"], "nu1_u19_bias": s["bias"],
+               "nu1_mad_charge_mV": s["mad_charge"], "nu1_charge_bias_mV": s["bias_charge"],
+               "nu1_u_at_cutoff_I10": s["u17_I10"],
+               "nu1_u_at_porosity_060": u_cut(0.60, P, kappa, nu_factor=1.0)}
+
+
+NU1, NU1M = nu1_metrics()
 print(f"{'nu factor':>16}" + "".join(f"{k:>9}" for k in CURVES)
       + f"{'mean |du|':>11}{'MAD/mV':>9}")
 for label, s in (("2 (used here)", BASE_SWEEP), ("1 (as printed)", NU1)):
@@ -1121,8 +1195,32 @@ N_BRACKET = claims.count("nu_bracket_count", (NU1["u19"] - U19_PUB) * (U19_PUB -
                               "on opposite sides of the figure's; margin = smallest product of "
                               "the two distances")
 print(f"the two readings bracket the published crossing at {N_BRACKET} of {len(CURVES)} currents")
-claims.value("nu1_mad_mV", NU1["mad"], unit="mV")
-claims.value("nu1_u19_bias", NU1["bias"])
+U97 = tgt[("u_at_cutoff", OPT_CUT)]
+U84_TXT = tgt[("u_at_cutoff", "I = 10 A/m2 porosity 0.30 separator 50 um cutoff 1.7 V")]
+print(f"\n{'':>32}{'nu = 2':>9}{'nu = 1':>9}{'paper':>9}")
+for label, a, b, ref in (
+        ("charge, MAD / mV", f"{CM['mad_charge_mV']:.1f}", f"{NU1M['nu1_mad_charge_mV']:.1f}", ""),
+        ("charge, bias / mV", f"{CM['charge_bias_mV']:+.1f}", f"{NU1M['nu1_charge_bias_mV']:+.1f}", ""),
+        ("u at 1.7 V, I = 10", f"{CM['u_at_cutoff_I10']:.3f}", f"{NU1M['nu1_u_at_cutoff_I10']:.3f}",
+         f"{U84_TXT:.2f}"),
+        ("u at 1.7 V, porosity 0.60", f"{OPT['u_at_porosity_060']:.3f}",
+         f"{NU1M['nu1_u_at_porosity_060']:.3f}", f"{U97:.2f}")):
+    print(f"{label:>32}{a:>9}{b:>9}{ref:>9}")
+for k, v in NU1M.items():
+    claims.value(k, v, unit="mV" if k.endswith("_mV") else None)
+
+# %%
+display(Markdown(
+    f"**Figure 2 leans towards the printed factor.** The printed version gives the *smaller* "
+    f"deviation on discharge ({NU1M['nu1_mad_mV']:.1f} against {CM['discharge_pooled_mad_mV']:.1f} mV) "
+    f"and on charge ({NU1M['nu1_mad_charge_mV']:.1f} against {CM['mad_charge_mV']:.1f} mV), and a "
+    f"utilisation at a porosity of 0.60 closer to the paper's {U97:.2f} "
+    f"({NU1M['nu1_u_at_porosity_060']:.3f} against {OPT['u_at_porosity_060']:.3f}). But it overshoots "
+    f"the 1.9 V crossings, which the two versions bracket at {N_BRACKET} of {len(CURVES)} currents, and "
+    f"the 1.7 V cutoff ({NU1M['nu1_u_at_cutoff_I10']:.3f} against the stated {U84_TXT:.2f}, where the "
+    f"factor 2 gives {CM['u_at_cutoff_I10']:.3f}). The published curves may therefore have been "
+    f"computed with Eq. 5 as printed; that is an inference, the paper does not say it. The page uses "
+    f"the factor 2 because the thermodynamic identity requires it, not because the figure does."))
 
 # %% [markdown]
 # ### 5. The utilisation the paper states
@@ -1133,7 +1231,6 @@ claims.value("nu1_u19_bias", NU1["bias"])
 # "drops sharply when about 30 % of the cathode material is utilized".
 
 # %%
-U84_TXT = tgt[("u_at_cutoff", "I = 10 A/m2 porosity 0.30 separator 50 um cutoff 1.7 V")]
 u84, u84_fig = CM["u_at_cutoff_I10"], FIG_X["I=10"][1.7]
 print("u at the 1.7 V cutoff, I = 10 A/m2, porosity 0.30")
 print(f"   pymrm                 {u84:.3f}")
@@ -1193,6 +1290,7 @@ def curve_row(P=P, delta=DELTA, charge=False, **kw):
     runs = discharge_runs(P, kappa_for(P, delta), charge=charge, **kw)
     m = curve_metrics(runs)
     m["u19_below_figure_count"] = int(np.sum(-m["_du19"] > 0))
+    m["u17_beyond_figure_count"] = int(np.sum(m["_du17"] > 0))
     m.update(identity_metrics(runs["I=10"]))
     lo, hi = sorted((FIG_X["I=10"][1.7], U84_TXT))
     m["u_cutoff_between_figure_and_text"] = bool(lo < m["u_at_cutoff_I10"] < hi)
@@ -1212,9 +1310,9 @@ def short_row(P=P, delta=DELTA, **kw):
 def sweep_row(P=P, delta=DELTA, base=None):
     kap = kappa_for(P, delta)
     b = bruggeman_metrics(P, kap, base=base)
-    n1 = sweep(P, kap, nu_factor=1.0)
+    n1, n1m = nu1_metrics(P, kap)
     ends = [c for p in b for e, c in zip(b[p]["ends"], b[p]["c_end"]) if e == "newton"]
-    out = {"nu1_mad_mV": n1["mad"], "nu1_u19_bias": n1["bias"],
+    out = {**n1m,
            "nu_bracket_count": int(np.sum((n1["u19"] - U19_PUB) * (U19_PUB - b[0.5]["u19"]) > 0)),
            "brug_newton_ends_salt_exhausted": int(np.sum(np.array(ends) < 1e-2)),
            "brug_eps15_ratio_min": b[1.5]["ratio_min"], "brug_eps15_ratio_max": b[1.5]["ratio_max"],
@@ -1257,6 +1355,7 @@ m_D, runs_D = curve_row(P_D)
 run_row(row, m_D)
 run_row(row, short_row(P_D))
 run_row(row, sweep_row(P_D, base=sweep_from_runs(runs_D)))
+run_row(row, alternative_metrics(P_D, kappa_for(P_D)))
 OPT_D = porosity_metrics(P_D, kappa_for(P_D))
 run_row(row, OPT_D)
 brk(row, "loss_above_exceeds_below_count", int(np.sum(OPT_D["_gap"] > 0)) if "_gap" in OPT_D else -1)
@@ -1369,18 +1468,17 @@ display(Markdown(
 # in the article. Recovering a value from Eqs. 28 and 29, two independent
 # inversions printed above, both consistent with the paper's own order of
 # magnitude for $\sigma/\kappa$, is what makes the rest of the page possible at
-# all. It does not recover the concentration *dependence*, and the results show
-# where that costs.
+# all. It does not recover the concentration *dependence*.
 #
 # **It confronts two ambiguities in the printed model** with the paper's own
 # figures: the Bruggeman exponent in the salt flux, which Figure 2 decides, and
-# the factor in Eq. 5, which it does not; thermodynamics decides that one.
+# the factor in Eq. 5, where the printed form comes closer to the discharge and
+# charge curves and thermodynamics requires twice it.
 #
-# **It sweeps the optimisation the paper could only sample.** The paper's most
-# useful claim is a single sentence about a maximum of utilisation over cathode
-# porosity at constant capacity. Swept and refined, the model's maximum lies just
-# below the paper's porosity, and it is flat: the loss is close to symmetric about
-# it.
+# **It sweeps the optimisation the paper reports in one sentence**, a maximum of
+# utilisation over cathode porosity at constant capacity. Swept and refined, the
+# model's maximum equals the paper's porosity within the flatness of the maximum,
+# and the loss is close to symmetric about it.
 #
 # **The cell as one Newton system per step.** Three fields on one grid with the
 # porosity jump on a face, operators assembled once, flux boundary conditions as
@@ -1422,8 +1520,9 @@ display(Markdown(
 #
 # **What to lift from elsewhere.** If the solid-phase reduction is ever relaxed (a
 # smaller $D_s$, a larger particle, a higher rate), the spherical-diffusion series
-# of their Appendix B is Eq. B-5, implemented and validated on
-# [`J1.5`](../J1.5-ldf-breakthrough/). `J3.5` is the single-particle reduction of
+# $a$ of their Appendix B (Eq. B-5) follows from `crank_series` in the `model.py` of
+# [`J1.5`](../J1.5-ldf-breakthrough/), which returns the deficit of the uptake:
+# $a = (1 - \mathrm{deficit})/3$. `J3.5` is the single-particle reduction of
 # this cell, and `J3.1` the Butler–Volmer law it uses.
 #
 # **What not to reuse.** The constant conductivity. It is a reconstruction, not a
@@ -1438,4 +1537,7 @@ display(Markdown(
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
+for _lit, _name in (("25.5", "discharge_pooled_mad_mV"), ("3", "charge_to_discharge_bias_I10"),
+                    ("8.5", "alt_kappa_x2_mad_mV"), ("7.7", "alt_i01_x10_mad_mV")):
+    claims.says(_lit, _name)          # the numbers written in the opening
 claims.report();   # the semicolon keeps the notebook from echoing the payload

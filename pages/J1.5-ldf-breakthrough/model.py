@@ -1,11 +1,12 @@
 """Diffusion into a sphere, the Crank series and the linear driving force (LDF).
 
 Dimensionless throughout: radius 1, diffusivity 1, so time is ``tau = D t / r^2``,
-the surface value is held at 1 and the particle starts empty. ``q`` is the local
-loading over its surface value and ``qbar`` its volume mean.
+and the particle starts empty. ``q`` is the local loading over the final surface
+value and ``qbar`` its volume mean. The surface value is held at 1 (a step) unless a
+function names another history: a linear ramp, or a pulse.
 
     dq/dtau = (1/rho^nu) d/drho( rho^nu dq/drho ),
-    dq/drho = 0 at rho = 0,  q = 1 at rho = 1,  q = 0 at tau = 0,
+    dq/drho = 0 at rho = 0,  q = 1 (step) at rho = 1,  q = 0 at tau = 0,
 
 with ``nu = 2`` for a sphere (``1`` a long cylinder, ``0`` a slab). The problem is
 linear with constant coefficients, so every implicit step is one linear solve with
@@ -19,6 +20,11 @@ crank_series
 crank_uptake, ldf_uptake, k_effective, ldf_constant
     Mean loading from the series, from the LDF, the coefficient the LDF would
     need at each instant, and the parabolic-profile constant of a geometry.
+ramp_series, ramp_k_effective, ramp_worst_error
+    The same comparison for a surface value that rises linearly in time.
+pulse_error, half_uptake_diffusivity_ratio
+    The LDF error after a pulse, and the error of a diffusivity read from a step
+    uptake at half loading with the LDF.
 Particle
     The finite-volume particle: operators from ``construct_grad`` and
     ``construct_div`` assembled once, a backward-Euler march, the same problem
@@ -38,7 +44,8 @@ from pymrm.checks import find_roots
 
 __all__ = ["crank_tail", "crank_series", "crank_uptake", "crank_profile", "ldf_uptake",
            "k_effective", "ldf_constant", "ldf_error_extremes", "ldf_crossing",
-           "k_effective_crossing", "Particle"]
+           "k_effective_crossing", "ramp_series", "ramp_k_effective", "ramp_worst_error",
+           "pulse_error", "half_uptake_diffusivity_ratio", "Particle"]
 
 
 def crank_tail(tau, n_terms):
@@ -198,6 +205,62 @@ def k_effective_crossing(target=15.0, tau_lo=1e-4, tau_hi=3.0):
                      "k_effective equal to the target")
 
 
+def ramp_series(tau, n_terms=None):
+    """Deficit and rate of a sphere whose surface value rises as ``q*(tau) = tau``.
+
+    The time integral of the step response:
+    ``q* - qbar = 1/15 - (6/pi^4) sum_n exp(-n^2 pi^2 tau)/n^4`` and
+    ``d qbar/d tau = 1 - (6/pi^2) sum_n exp(-n^2 pi^2 tau)/n^2``. The number of
+    terms is the one ``crank_series`` needs at the smallest ``tau``.
+
+    Returns
+    -------
+    dict
+        ``deficit`` and ``rate`` at every ``tau``.
+    """
+    tau = np.atleast_1d(np.asarray(tau, dtype=float))
+    s = crank_series(tau, n_terms=n_terms)
+    n = np.arange(1, s["n_terms"] + 1)[:, None]
+    tail = 6.0 / np.pi**4 * np.sum(np.exp(-n**2 * np.pi**2 * tau) / n**4, axis=0)
+    return {"deficit": 1.0 / 15.0 - tail, "rate": 1.0 - s["deficit"]}
+
+
+def ramp_k_effective(tau):
+    """Coefficient the LDF would need at ``tau`` on a surface that rises linearly."""
+    s = ramp_series(tau)
+    return s["rate"] / s["deficit"]
+
+
+def ramp_worst_error(duration, k=15.0):
+    """Largest LDF error in ``qbar`` while the surface rises linearly from 0 to 1.
+
+    During the ramp the error is ``[deficit - (1 - exp(-k tau))/k] / duration``, whose
+    derivative is the LDF error of the step. Its extremum is therefore at
+    ``ldf_crossing(k)``; a shorter ramp raises. With ``k = 15`` the unscaled error has
+    one sign and decays to zero, so the error after the end of the ramp, a difference of
+    two of its values, is never larger.
+    """
+    t = ldf_crossing(k)
+    if duration < t:
+        raise ValueError("the ramp ends before the extremum of the error")
+    return float(abs(ramp_series(t)["deficit"][0] - (1.0 - np.exp(-k * t)) / k) / duration)
+
+
+def pulse_error(tau, length, k=15.0):
+    """LDF error in ``qbar`` at ``tau`` when the surface is 1 up to ``length``, then 0."""
+    def err(t):
+        return float(ldf_uptake(t, k) - crank_uptake(t)[0])
+
+    return err(tau) - err(tau - length)
+
+
+def half_uptake_diffusivity_ratio(k=15.0):
+    """Diffusivity read with the LDF from the half-uptake time of a step, over the true one."""
+    n = crank_series(1e-4)["n_terms"]
+    half = _one_root(lambda t: crank_uptake(t, n_terms=n)[0] - 0.5, 1e-4, 3.0, "half uptake")
+    return float(np.log(2.0) / k / half)
+
+
 class Particle:
     """Transient diffusion into a sphere (or cylinder, or slab) on ``n_r`` cells.
 
@@ -269,11 +332,11 @@ class Particle:
             self._lu[dt] = splu(eye_array(self.n_r, format="csc") / dt + self.jac)
         return self._lu[dt]
 
-    def step(self, q, dt):
-        """One backward-Euler step ``(I/dt + J) q_new = q/dt + g``."""
-        return self._factor(dt).solve(q / dt + self.g)
+    def step(self, q, dt, surface=1.0):
+        """One backward-Euler step ``(I/dt + J) q_new = q/dt + g surface``."""
+        return self._factor(dt).solve(q / dt + self.g * surface)
 
-    def march(self, taus, dt, keep=False):
+    def march(self, taus, dt, keep=False, surface=None):
         """March from the empty particle, reading the mean at each of ``taus``.
 
         Parameters
@@ -284,6 +347,9 @@ class Particle:
             Step length.
         keep : bool, optional
             Also return every state, shape ``(n_r, n_steps)``, for flux balances.
+        surface : callable, optional
+            Surface value as a function of ``tau``; 1 (a step at ``tau = 0``) if
+            omitted. ``surface_flux`` reads the flux for a surface value of 1 only.
 
         Returns
         -------
@@ -299,10 +365,10 @@ class Particle:
         out, states, k = [], [], 0
         for target in steps:
             while k < target:
-                q = self.step(q, dt)
+                k += 1
+                q = self.step(q, dt, 1.0 if surface is None else surface(k * dt))
                 if keep:
                     states.append(q)
-                k += 1
             out.append(q.copy())
         prof = np.array(out).T
         res = {"mean": self.mean(prof), "profiles": prof}

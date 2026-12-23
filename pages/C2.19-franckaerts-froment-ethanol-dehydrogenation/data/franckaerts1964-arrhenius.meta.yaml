@@ -1,0 +1,43 @@
+dataset_id: franckaerts1964-arrhenius
+title: The eleven printed Arrhenius lines
+status: complete
+provenance_tier:
+  tier: 2
+  note: PRINTED numbers of the paper.
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: journal pages 813 (Tables 1 and 2) and 815 (Table 4 and eq. 16, Table 5)
+  tool: poppler pdftoppm
+  procedure: Read digit by digit on 600 ppi renders.
+  operator: planner (Claude Opus 5.6, assisted); read again digit by digit on 300 ppi page images by the builder
+  date: '2026-12-22'
+  estimated_error: as printed
+  completeness: complete
+conditions: Cu-Co-Cr2O3 catalyst on asbestos, 225 to 285 C, 1 to 10 atm; pure feed is ethanol with 13.5 mole % water.
+columns:
+- name: table
+  unit: '-'
+  description: table the line was fitted to
+- name: constant
+  unit: '-'
+  description: k, K_A, K_R or K_S
+- name: E_cal_mol
+  unit: cal/mol
+  description: coefficient of 1/(R T) in ln(constant), sign included; R is not printed
+- name: intercept
+  unit: '-'
+  description: constant term of ln(constant)
+use: PRINTED. The eleven printed Arrhenius lines.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

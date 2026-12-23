@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Danckwerts boundary conditions, and Wehner & Wilhelm's proof of them"
-# description: "Two conditions close the axial-dispersion reactor: a flux balance at the inlet that makes the concentration jump, and a zero gradient at the outlet. Both against the closed form, both broken on purpose, and the naive inlet's error measured across four decades of Peclet number."
+# description: "Two conditions close the axial-dispersion reactor: a flux balance at the inlet that makes the concentration jump, and a zero gradient at the outlet. Both against the closed form, both broken on purpose, and the naive inlet's error in the outlet concentration, set in a long bed by kD/u^2 and not by the bed length, measured across four decades of Peclet number."
 # categories: [sec:A, struct:S4, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-02
 # ---
@@ -26,12 +26,18 @@
 #
 # **Catalog ID:** `A2.1` (covers `A2.2`) · **Structure:** `S4` (1-D convection, dispersion and reaction) · **Tier:** T0
 #
-# A tubular reactor with axial dispersion is a second-order equation, so it needs
-# two boundary conditions, and the obvious pair is wrong. Setting
-# $c(0) = c_{\mathrm{in}}$ over-predicts the outlet concentration by 50 % at the
-# Peclet number Wehner and Wilhelm chose for their own figure, and by 179 % at
-# $\mathrm{Pe} = 0.1$; as $\mathrm{Pe} \to 0$ it predicts **no conversion at all**,
-# in a limit that has to be a stirred tank.
+# **A steady tubular reactor with axial dispersion and a first-order reaction needs a
+# flux balance at its inlet and a zero concentration gradient at its outlet, the
+# Danckwerts conditions. Setting the inlet concentration equal to the feed,
+# $c(0) = c_{\mathrm{in}}$, instead over-predicts the outlet concentration by 50 % at a
+# Peclet number $\mathrm{Pe} = uL/D = 2.667$ and a rate group $R = kL/u = 2$, the values
+# of Wehner and Wilhelm's own figure, and by 179 % at $\mathrm{Pe} = 0.1$ and the same
+# $R$ (velocity $u$, bed length $L$, axial dispersion coefficient $D$, rate constant
+# $k$). Once $\mathrm{Pe}$ is large this error depends only on $kD/u^{2}$ and not on the
+# bed length: a bed ten times longer than that of the figure, at the same $u$, $D$ and
+# $k$, keeps an error of 50 %, so in such a long bed the naive inlet is nearly harmless
+# for the outlet concentration only when $kD/u^{2} \ll 1$. As $\mathrm{Pe} \to 0$ at
+# fixed $R$ it predicts no conversion at all, in a limit that has to be a stirred tank.**
 #
 # The right pair is Danckwerts' (1953): a **flux** balance at the inlet, which
 # makes the concentration drop across the bed entrance (discontinuously in the
@@ -42,6 +48,11 @@
 # an outlet pipe and letting each run to infinity. Their fuller picture keeps $f$
 # continuous at $z=0$; the section on their three-section model measures the
 # difference and reconciles the two.
+#
+# The conditions carry Danckwerts' name, but Rawlings & Ekerdt (*Chemical Reactor
+# Analysis and Design Fundamentals*, 2nd ed., p. 443) record that Langmuir derived
+# them at least 45 years earlier (J. Am. Chem. Soc. 30, 1742, 1908; not consulted
+# here).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -730,6 +741,14 @@ def limit_checks(lead=4.0, power=2.0):
 
 LIM = limit_checks()
 
+
+def dispersion_excess(Pe, R=R_REF, lead=4.0):
+    """How far dispersion raises f(exit) above plug flow: eq. 34 / eq. 35 - 1."""
+    return float(f_exit_D34(Pe, R, lead) / np.exp(-R) - 1)
+
+
+PE_CRIT = (R_REF ** 2, 10 * R_REF ** 2, 100 * R_REF ** 2)   # R^2/Pe = 1, 0.1, 0.01
+
 fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.0))
 ax = axes[0]
 ax.semilogx(PE_SWEEP, f_exit_D34(PE_SWEEP, R_REF), "k-", lw=1.6, label="eq. 34")
@@ -770,13 +789,16 @@ print("  correction, with the next one down at 1/Pe^2.  Fitting the whole plotte
 print(f"  range instead returns {LIM['order_all']:.2f}, which is not a second exponent but the")
 print("  pre-asymptotic bottom end leaking in, where R^2/Pe is not small.")
 print(f"At Pe = 100 the approximation is {100 * LIM['dev100']:.3f} % high.")
-print("His own criterion k^2 D L/u^3 = R^2/Pe < 1 is met once Pe exceeds R^2.")
+print(f"His own criterion k^2 D L/u^3 = R^2/Pe << 1 needs Pe far above R^2 = {R_REF ** 2:g}:")
+for p in PE_CRIT:
+    print(f"  Pe = {p:4g}, R^2/Pe = {R_REF ** 2 / p:4g}: dispersion raises f(exit) by "
+          f"{100 * dispersion_excess(p):.1f} % over plug flow")
 
 # %% [markdown]
 # **What check 2 cannot see.** The two limits are limits of the *closed form*, so
-# they test the transcription, not the modelling choice; and both limits are
-# reached by *any* reasonable pair of boundary conditions at
-# $\mathrm{Pe}\to\infty$ (convection swamps everything). Only the
+# they test the transcription, not the modelling choice; and the plug-flow limit,
+# $\mathrm{Pe}\to\infty$ at fixed $R$, is reached by *any* reasonable pair of
+# boundary conditions (convection swamps everything). Only the
 # $\mathrm{Pe}\to 0$ limit discriminates between inlet conditions, which is
 # precisely Wehner & Wilhelm's objection to Hulburt, and check 5 turns it into a
 # number.
@@ -793,8 +815,8 @@ print("His own criterion k^2 D L/u^3 = R^2/Pe < 1 is met once Pe exceeds R^2.")
 # the three-section bed exit carries $c_N$ (measured in the gradient cell below).
 # What it genuinely establishes is that Danckwerts' closure is
 # the right reduction of the three-section problem (it separates his solution from
-# Hulburt's by 50 % at the reference point) and that the reaction section is
-# invariant to both end sections.
+# Hulburt's by 50 % at the reference point) and that, at steady state, the reaction
+# section is invariant to both end sections.
 #
 # `ThreeSection` in `model.py` runs the domain from far upstream to far
 # downstream in **one** grid, with a piecewise diffusivity ($1/\mathrm{Pe}_a$,
@@ -845,8 +867,9 @@ print(f"\nworst deviation from the closed vessel, over all {len(TS_CASES)} runs:
 print(f"spread of f(exit) across them:                              {TS_SPREAD:.2e}")
 print("Newton against deferred correction on the same grids, largest cell difference:")
 print(f"  below 1e-9 (here {TS_GAP:.1e})")
-print("The reaction section is blind to both end sections, as they claim, and the")
-print("Danckwerts conditions are what a solve that never mentions them produces.")
+print("At steady state the reaction section is blind to both end sections, as they")
+print("claim, and the Danckwerts conditions are what a solve that never mentions them")
+print("produces.")
 
 # %%
 # the full three-section profile, on uniform grids, against eqs. 19 to 22
@@ -1276,13 +1299,13 @@ PES = np.logspace(-1.5, 2.7, 43)
 TABLE_PE = (0.1, 0.5, 1.0, PE_B, 10.0, 50.0, 200.0)
 
 
-def naive_error(Pe, a_in_exp=True, normalise=True):
+def naive_error(Pe, a_in_exp=True, normalise=True, R=R_REF):
     """Relative error of the naive inlet in f and in the conversion, from the closed forms.
 
     ``normalise=False`` drops Hulburt's division by f(0); it exists for the break table.
     """
-    ft = f_exit_D34(Pe, R_REF)
-    fn = ft / f0_W22(Pe, R_REF, a_in_exp) if normalise else ft
+    ft = f_exit_D34(Pe, R)
+    fn = ft / f0_W22(Pe, R, a_in_exp) if normalise else ft
     return fn / ft - 1, (1 - fn) / (1 - ft) - 1, ft, fn
 
 
@@ -1308,7 +1331,7 @@ ax.semilogx(PES, F_DAN, "s", ms=3.5, mfc="none", color="k", label="pymrm, Danckw
 ax.axhline(1 / (1 + R_REF), color="tab:blue", lw=1.0, ls=":")
 ax.text(0.06, 1 / (1 + R_REF) + 0.02, "stirred-tank limit", fontsize=8, color="tab:blue")
 ax.set(xlabel="Pe", ylabel="$f$ at the exit", ylim=(0, 1.05),
-       title="the naive inlet loses the stirred-tank limit")
+       title=f"the naive inlet loses the stirred-tank limit, R = {R_REF:g}")
 ax.legend(fontsize=8, loc="upper right")
 
 ax = axes[1]
@@ -1316,7 +1339,7 @@ ax.loglog(PES, 100 * ERR_F, color="tab:red", lw=1.8, label="error in $f$")
 ax.loglog(PES, 100 * np.abs(ERR_X), color="tab:blue", lw=1.8, label="error in conversion $1-f$")
 ax.axvline(PE_B, color="0.5", lw=1.0, ls=":")
 ax.text(PE_B * 1.1, 0.6, "W&W Fig. 4", fontsize=8, color="0.4", rotation=90)
-ax.set(xlabel="Pe", ylabel="relative error, %", title="what $c(0)=c^*$ costs")
+ax.set(xlabel="Pe", ylabel="relative error, %", title=f"what $c(0)=c^*$ costs, R = {R_REF:g}")
 ax.legend(fontsize=8)
 fig.tight_layout()
 plt.show()
@@ -1324,6 +1347,7 @@ plt.show()
 print(f"pymrm Dirichlet-inlet solve vs the Hulburt closed form: worst "
       f"{HULBURT_DEV:.2e} over Pe = {PES[0]:.3g} to {PES[-1]:.3g}, n = 1200")
 print()
+print(f"at R = kL/u = {R_REF:g}:")
 print(f"{'Pe':>9} {'f true':>9} {'f naive':>9} {'err in f':>10} {'X true':>8}"
       f" {'X naive':>8} {'err in X':>10}")
 for p in TABLE_PE:
@@ -1336,12 +1360,31 @@ print(f"As Pe -> 0 the naive inlet gives f -> {NAIVE_LIMIT:.4f}, i.e. NO convers
 print("where the stirred-tank answer is 1/(1+R).")
 print("That is Wehner & Wilhelm's objection, as a number.")
 
+STRETCH = 10     # the bed of the opening paragraph: ten times longer
+print()
+print("The bed of W&W's Fig. 4 made longer at fixed u, D and k (Pe and R both grow with L):")
+print(f"{'length':>9} {'Pe':>9} {'R':>6} {'kD/u^2':>8} {'err in f':>10} {'err in X':>12}")
+for m in (1, 3, STRETCH):
+    e_f, e_x, _, _ = naive_error(m * PE_B, R=m * R_REF)
+    print(f"{f'x {m}':>9} {m * PE_B:9.2f} {m * R_REF:6g} {R_REF / PE_B:8.3f} "
+          f"{100 * e_f:8.2f} % {100 * e_x:10.1e} %")
+print(f"large-Pe limit of the error in f, (a - 1)/2: {50 * (a_group(PE_B, R_REF) - 1):.2f} %")
+print()
+print("A large Pe alone does not make the error small. At Pe = 200:")
+for r in (0.5, R_REF, 5.0, 10.0, 50.0):
+    print(f"  R = {r:4g}, kD/u^2 = {r / 200.0:6.4f}: error in f "
+          f"{100 * naive_error(200.0, R=r)[0]:5.2f} %")
+
 # %% [markdown]
 # **What check 5 cannot see.** It compares two boundary conditions inside one
 # model; it says nothing about whether the axial-dispersion model itself describes
-# a real bed. And the error it reports shrinks with $\mathrm{Pe}$, so on a long,
-# weakly dispersed reactor the naive inlet is nearly harmless: the last row of the
-# table is the honest counterweight to the first.
+# a real bed. The error in $f$ is $1/f(0)-1$; once $\mathrm{Pe}$ is large it is
+# $(a-1)/2$ with $a=\sqrt{1+4R/\mathrm{Pe}}$, about $R/\mathrm{Pe}=kD/u^{2}$ when that
+# is small. It does not contain the bed length: a longer bed at the same $u$, $D$ and
+# $k$ keeps the same relative error in the outlet concentration, although the error
+# in conversion vanishes. At large $\mathrm{Pe}$ the naive inlet is nearly harmless for
+# the outlet concentration only when $kD/u^{2} \ll 1$, as in the last row of the first
+# table.
 #
 # ### Claims: what each number is, and how it is checked
 #
@@ -1486,12 +1529,17 @@ bound("outlet_sign_system_change", OUTLET_CHANGE, max=0.0, basis="identity",
 value("inlet_sign_system_change", INLET_CHANGE[0])
 value("outlet_flux_exit_a_plus", OUT_D[1.0], rtol=1e-3)
 value("outlet_flux_exit_a_minus", OUT_D[-1.0], rtol=1e-3)
+# --- check 2: what Danckwerts' criterion R^2/Pe << 1 asks for ----------------------
+for _p in PE_CRIT:
+    value(f"dispersion_excess_pe{_p:g}", dispersion_excess(_p), note="closed form, R = 2")
 # --- check 5: the naive inlet ------------------------------------------------------
 value("dirichlet_vs_hulburt_closed_form", HULBURT_DEV, note="outlet face, n = 1200")
 value("dirichlet_inlet_error_at_ww_fig4", naive_error(PE_B)[0], note="closed form")
 value("naive_f_error_pe0p1", naive_error(0.1)[0], note="closed form")
 value("naive_f_error_pe200", naive_error(200.0)[0], note="closed form")
 value("naive_conversion_error_at_ww_fig4", abs(naive_error(PE_B)[1]), note="closed form")
+value("naive_f_error_long_bed", naive_error(STRETCH * PE_B, R=STRETCH * R_REF)[0],
+      note="closed form, W&W Fig. 4 bed ten times longer at fixed u, D, k")
 value("naive_f_limit_pe_to_zero", NAIVE_LIMIT, rtol=1e-4, note="at Pe = 1e-6")
 print(f"{len(claims.metrics)} claims: "
       + ", ".join(f"{sum(c['kind'] == k for c in claims.metrics.values())} {k}"
@@ -1665,6 +1713,11 @@ brk("eq. 22 exponents a Pe/2 read as Pe/2", "naive_f_error_pe0p1", naive_error(0
 brk("eq. 22 exponents a Pe/2 read as Pe/2", "naive_f_error_pe200", naive_error(200.0, False)[0])
 brk("eq. 22 exponents a Pe/2 read as Pe/2", "naive_conversion_error_at_ww_fig4",
     abs(naive_error(PE_B, False)[1]))
+brk("only Pe scaled with the bed length, R kept at 2", "naive_f_error_long_bed",
+    naive_error(STRETCH * PE_B)[0])
+for _p in PE_CRIT:
+    brk("eq. 34 numerator 4a read as 2a", f"dispersion_excess_pe{_p:g}",
+        dispersion_excess(_p, lead=2.0))
 brk("Hulburt's division by f(0) dropped", "naive_f_limit_pe_to_zero",
     naive_error(1e-6, normalise=False)[3])
 
@@ -1696,12 +1749,13 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # **What the page measures that neither paper states**, using pymrm as the solver
 # (the measurements are the page's, not features of the library):
 #
-# 1. **The naive inlet's error, as a function of Peclet number.** Wehner & Wilhelm
-#    say Hulburt's solution *"is not consistent with the limit of a stirred
-#    reactor"*. Check 5 turns that into a curve, from a large error in $f$ at
-#    $\mathrm{Pe} = 0.1$ to a small one by $\mathrm{Pe} = 200$, and complete loss
-#    of conversion as $\mathrm{Pe}\to0$. Both papers had the algebra; neither
-#    plotted it.
+# 1. **The naive inlet's error, as a function of Peclet number and bed length.**
+#    Wehner & Wilhelm say Hulburt's solution *"is not consistent with the limit of a stirred
+#    reactor"*. Check 5 turns that into a curve at $R = 2$, from a large error in
+#    $f$ at $\mathrm{Pe} = 0.1$ to a small one by $\mathrm{Pe} = 200$, and complete
+#    loss of conversion as $\mathrm{Pe}\to0$. At a given $\mathrm{Pe}$ the error
+#    grows with $R$, and lengthening the bed does not remove it. Both papers had the
+#    algebra; neither plotted it.
 # 2. **The outward-normal trap is asymmetric, and the safe-looking end is the
 #    dangerous one.** At the inlet a flipped sign is a large error. At the outlet
 #    it is *undetectable by any test whatsoever*: with $b = d = 0$ the assembled
@@ -1733,15 +1787,19 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # problem. Nothing on this page tests whether a real packed bed obeys the
 # axial-dispersion model at all, only what the model means once you have adopted
 # it. And the residence-time half of Danckwerts 1953 (the $F$- and $C$-diagrams,
-# hold-back, segregation, the laminar-pipe distribution) is not built here;
-# `A2.4` is the catalog entry for that material.
+# hold-back, segregation, the laminar-pipe distribution) is not built here.
+# [`A2.4`](../A2.4-tanks-in-series/) treats the $F$ curve of tanks in series and
+# [`A2.8`](../A2.8-zwietering-segregation/) the degree of segregation; neither covers
+# hold-back or the laminar pipe.
 
 # %%
 print("The numbers behind the three points above, from the cells that computed them:")
-print(f"  1. naive inlet, error in f: {100 * claims['naive_f_error_pe0p1']:.0f} % at Pe = 0.1, "
+print(f"  1. naive inlet, error in f at R = {R_REF:g}: {100 * claims['naive_f_error_pe0p1']:.0f} % at Pe = 0.1, "
       f"{100 * claims['dirichlet_inlet_error_at_ww_fig4']:.0f} % at Pe = {PE_B}, "
       f"{100 * claims['naive_f_error_pe200']:.1f} % at Pe = 200; "
       f"f -> {claims['naive_f_limit_pe_to_zero']:.4f} as Pe -> 0")
+print(f"     bed of Fig. 4 made {STRETCH} times longer at fixed u, D, k: "
+      f"{100 * claims['naive_f_error_long_bed']:.0f} %")
 print(f"  2. inlet sign flipped: {100 * claims['defect_inlet_sign_flip']:.0f} % in f(exit); "
       f"outlet sign flipped: system change {claims['outlet_sign_system_change']:.1f}")
 print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
@@ -1752,8 +1810,14 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 # %% [markdown]
 # ## Reuse
 #
-# **Copy `ClosedVessel` from `model.py` for any `S4` model.** The two `bc` dicts
-# are the reusable part, and the comment above each one is the point:
+# **Copy `ClosedVessel` from `model.py` for a steady `S4` model.** In a transient
+# (tracer, start-up, breakthrough) the pair holds only when the pipes before and
+# after the bed do not disperse: Wehner & Wilhelm's Appendix (p. 93) says the zero
+# outlet gradient *"is valid only for $\mathrm{Pe}_c = \infty$ in the non-steady
+# state, but for all values of $\mathrm{Pe}_c$ in the steady state"*. With dispersing
+# pipes, model the three sections, as `ThreeSection` does at steady state, and add the
+# accumulation term. The two `bc` dicts are the reusable part, and the comment above
+# each one is the point:
 #
 # ```python
 # D, u = 1.0 / Pe, 1.0
@@ -1774,7 +1838,9 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 #
 # **With a variable velocity** (gas contraction, temperature change) discretise
 # $\mathrm{d}(uc)/\mathrm{d}z$ as the divergence of the flux, and set $a = D/u$
-# using the *inlet* velocity. `F2.3` records what happens when this is got wrong.
+# using the *inlet* velocity. [`F2.3`](../F2.3-slurry-bubble-column-ft/) writes a
+# contracting gas as a molar flux, but in plug flow: without axial dispersion its
+# inlet is a prescribed value, not this condition.
 #
 # **Traps this page measures.**
 #
@@ -1786,8 +1852,8 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 #   cells" doubles it) and dominates the error.
 # - At a jump in diffusivity, average $D$ **harmonically** at the face. The
 #   arithmetic mean is silently wrong there (the profile stays smooth and the
-#   exit value barely moves), and what it costs is an **order**: first instead of
-#   second at the jump, so the penalty grows in proportion to $n$. The page
+#   exit value barely moves here, because the jump borders an inert section), and what
+#   it costs is an **order**: first instead of second at the jump, so the penalty grows in proportion to $n$. The page
 #   measures both rates; do not copy a single "$N\times$ worse" figure out of it.
 #   Where the cells on the two sides of the jump differ in width, weight the
 #   harmonic mean by the half-cell distances (pitfall P2); `ThreeSection` keeps
@@ -1818,5 +1884,6 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 # registered number printed, agreement.json written for CI, and an exception
 # raised when a claim fails its own check or has no break row.
 claims.says("50 %", "dirichlet_inlet_error_at_ww_fig4")   # title cell and check 3
+claims.says("50 %", "naive_f_error_long_bed")             # title cell
 claims.says("179 %", "naive_f_error_pe0p1")               # title cell
 claims.report();   # the semicolon keeps the notebook from echoing the payload

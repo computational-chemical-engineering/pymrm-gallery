@@ -141,9 +141,9 @@
 #
 # The pure-component isotherms IAST consumes are the subject of `J1.1`
 # (Langmuir 1918) and `J1.3` (BET 1938); either drops into this page's
-# $F_i(P_i^{\circ})$ slot. Adsorption *dynamics*, breakthrough, the
-# linear-driving-force law, is `J1.5`, and an IAST equilibrium can serve as
-# that page's mixture isotherm. This page is equilibrium only.
+# $F_i(P_i^{\circ})$ slot. Adsorption *dynamics* is on other pages:
+# the linear-driving-force constant is `J1.5`, breakthrough with a linear isotherm
+# `J1.7`, and a column with a Langmuir mixture `J1.9`. This page is equilibrium only.
 
 # %% [markdown]
 # ## The published model
@@ -1401,8 +1401,7 @@ print(f"claims no row fails: {missing or 'none'}")
 # external data, out of scope here), and every agreement on it is structural.
 # The empirical literature on IAST is enormous; this page is about what the
 # 1965 paper actually established on its own printed content. **Do not use it
-# for dynamics**: breakthrough is `J1.5`, and this page's `iast` can serve as
-# that page's mixture-equilibrium closure. **Do not read pairs L, U, S as any
+# for dynamics**: breakthrough is `J1.7`, and a column with a mixture is `J1.9`. **Do not read pairs L, U, S as any
 # physical system**; they are illustrative parameter sets and nothing more.
 
 # %% [markdown]

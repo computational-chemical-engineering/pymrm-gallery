@@ -307,13 +307,18 @@ class Cell:
         return c_b, self.face_value(phi2, g_p)
 
     def cell_potential(self, y, I):
-        """Phi_1(collector) - Phi_1(lithium), Eq. 22, from the face values at x = 0."""
+        """Phi_1(collector) - Phi_1(lithium), Eq. 22, from the face values at x = 0.
+
+        The gauge Phi_1 = 0 stands for the electrode average. For a uniform
+        reaction the matrix drop from x to the collector, averaged over the
+        electrode, is I delta_c / (3 sigma).
+        """
         P = self.P
         c_b, phi2_b = self.boundary(y, I)
         i01 = P["i_0_1"] * np.sqrt((P["c_max"] - c_b) * c_b
                                    / ((P["c_max"] - P["c_0"]) * P["c_0"]))   # Eq. 8
         eta_s1 = 2 * self.rtf * np.arcsinh(I / (2 * i01))     # Eq. 6, alpha_a1 = alpha_c1
-        return -phi2_b - eta_s1 - I * self.dc / (2 * P["sigma"])
+        return -phi2_b - eta_s1 - I * self.dc / (3 * P["sigma"])
 
     def utilisation(self, y):
         """Eq. 25: mean solid concentration over c_T."""

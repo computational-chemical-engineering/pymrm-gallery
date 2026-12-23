@@ -1,0 +1,37 @@
+dataset_id: srinivasan2004-figa1
+title: "Fig. A1 of Srinivasan and Newman (2004): concentration profiles in one particle"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 0.0002 in theta and 0.0011 in xi"
+  figure: "Fig. A1, p. A1528 (PDF page 13)"
+  tool: "the planner's script digitise_srinivasan.py (300 ppi render, numpy), kept with the build notes, not in the repository"
+  procedure: >
+    Dark pixel runs followed by column; axes from the frame lines; labels skipped. The front radius is
+    extrapolated to theta = 0.90.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "0.0004 in theta, 0.003 in the front radius (0.002 at 0.3 and 0.321)"
+  completeness: "all five lines"
+conditions: >
+  MODEL lines of the paper at Istar 0.03 and delta 0.9; no measurement.
+columns:
+  - {name: tau_Istar, unit: "-", description: "label on the line"}
+  - {name: xi, unit: "-", description: "r/r_o, or the word front"}
+  - {name: theta_or_front_radius, unit: "-", description: "c/c_max, or the front radius"}
+use: "scores the resolved particle (C2)"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

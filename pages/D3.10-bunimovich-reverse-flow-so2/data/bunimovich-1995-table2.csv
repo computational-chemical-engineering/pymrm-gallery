@@ -1,0 +1,8 @@
+variant,intermediates,dissolved_so3,step_iv,dissolution_heat,conversion_pct,tmax_C
+1,non-steady,non-steady,yes,yes,86.9,598
+2,quasi-steady,quasi-steady,yes,yes,87.5,625
+3,non-steady,quasi-steady,yes,yes,86.1,599
+4,quasi-steady,non-steady,yes,yes,89.1,617
+5,non-steady,quasi-steady,no,yes,89.7,587
+6,quasi-steady,quasi-steady,no,yes,91.2,593
+7,quasi-steady,non-steady,yes,no,87.0,608

@@ -1,0 +1,38 @@
+dataset_id: mazzotti-1997-table2
+title: "Mazzotti et al. (1997), Table 2, run X on EMD 53986 and the calculated optimum, as printed"
+status: complete
+source:
+  authors: ["Mazzotti, M.", "Storti, G.", "Morbidelli, M."]
+  year: 1997
+  title: "Optimal operation of simulated moving bed units for nonlinear chromatographic separations"
+  container: "Journal of Chromatography A 769, 3-24"
+  doi: 10.1016/S0021-9673(97)00048-4
+  pages: "Table 2, p. 22 (journal page = PDF page + 2)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: >
+    Printed table. The paper takes run X from its ref. [10] (Charton and Nicoud, 1995), which was not consulted; the second row is the paper's own optimum, for which it assumes complete separation (p. 22).
+acquisition:
+  method: table
+  date: 2026-12-22
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every entry read on the image. Every column is kept as printed
+    text, so that the half unit of the last digit is known.
+  operator: "Claude Opus 5.6 (builder), 2026-12-22, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit: 0.005 in m_j, 0.05 g/l in the feed concentration; the purities are printed as ~97"
+use: "Run X and the optimum of the page (R1, R6)."
+columns:
+- {name: run, unit: "-", description: "run X, or the optimum the paper calculated"}
+- {name: cT, unit: "g/l", description: "feed racemate concentration c_A + c_B"}
+- {name: m1, unit: "-", description: "flow-rate ratio of section 1, Eq. 7"}
+- {name: m2, unit: "-", description: "flow-rate ratio of section 2, Eq. 7"}
+- {name: m3, unit: "-", description: "flow-rate ratio of section 3, Eq. 7"}
+- {name: m4, unit: "-", description: "flow-rate ratio of section 4, Eq. 7"}
+- {name: PE, unit: "%", description: "extract purity (text; ~97 as printed)"}
+- {name: PR, unit: "%", description: "raffinate purity (text; ~97 as printed)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Bischoff's generalised modulus: measuring how narrow the narrow band is"
-# description: "One modulus built from the rate integral collapses the effectiveness-factor curves of every reaction order onto nearly one curve. Bischoff said the spread is 'about 15%' for orders one-half to three and 'about 30%' with zero order; this page root-finds both numbers (14.6% and 40.6% max/min, 28.9% as a fraction of the upper curve), finds the printed n = 1/2 reduction is a misprint his own 15% figure shows Figure 1 never used, and audits the construction out of sample on a finite cylinder, where a 1998 'arbitrary kinetics, < 1.5%' competitor misses six-fold while the 1965 collapse, combined with the shape's own curve, stays inside its advertised band."
+# description: "One modulus built from the rate integral brings the effectiveness-factor curves of a slab pellet close together: within 12.7% of the upper curve for orders one-half to three (Bischoff said 'about 15%'), and within 28.9% with zero order (he said 'about 30%'). The page measures both spreads, finds that the printed n = 1/2 solution is a misprint, and tests two shortcuts on a finite cylinder. At second order a 1998 'arbitrary kinetics, < 1.5%' polynomial misses by 0.090 and Bischoff's slab curve by 0.099, the cylinder's own first-order curve at the generalised modulus by 0.030; for orders one-half and three-quarters and for the six adsorption rate laws tried the polynomial has the smaller worst error."
 # categories: [sec:B, struct:S3, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-08
 # ---
@@ -25,6 +25,21 @@
 # # Bischoff's generalised modulus: measuring how narrow the narrow band is
 #
 # **Catalog ID:** `B1.3` · **Structure:** `S3` (1D steady BVP) · **Tier:** T0
+#
+# **Bischoff's generalised modulus $m$ puts the effectiveness factor $\eta$ of an
+# isothermal slab pellet on nearly one curve: at equal $m$, reaction orders from
+# one-half to three differ by up to 12.7% of the highest value, and by up to
+# 28.9% with zero order included. The first-order curve $\tanh m/m$ is
+# therefore a usable estimate for such rates, best at small and at large $m$.
+# For another shape, use that shape's own first-order curve at the same modulus:
+# on a cylinder as long as it is wide it errs by at most 0.044 in $\eta$ for
+# orders one-half to three, but by up to 0.146 for the six adsorption rate laws
+# tried (adsorption constants 0.01 to 10), most for the one closest to zero order.
+# The polynomial of Pan & Zhu (1998) has the smaller worst error for those six
+# (up to 0.069) and for orders one-half and three-quarters, and the larger one
+# above first order (0.090 against 0.030 at second order); outside the range
+# tried, for rate laws closer to first order, the ranking reverses. None of this
+# covers a rate with a maximum, where one modulus can have three steady states.**
 #
 # Thiele's modulus makes the effectiveness factor of a first-order pellet a
 # single curve. Every other rate form gets its own curve, and
@@ -36,9 +51,11 @@
 # intermediate range, about which the paper makes a quantitative claim: "the
 # spread is only about 15% for the most interesting cases of one-half- to
 # third-order reactions and is about 30% when zero-order reactions are
-# included." This page measures that claim (the collapse, its width, where the
-# width peaks) and what the same modulus does for adsorption kinetics, variable
-# diffusivity, and a shape it was never fitted to.
+# included." Aris and Petersen introduced a generalised modulus in the same
+# year: the textbook of Froment, De Wilde and Bischoff (3rd ed., 2011, Section
+# 3.6.2, p. 197) credits all three. This page measures the claim (the collapse,
+# its width, where the width peaks) and what the same modulus does for
+# adsorption kinetics, variable diffusivity, and a shape it was never fitted to.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -73,12 +90,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.integrate import IntegrationWarning, quad
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, minimize_scalar
-from pymrm.checks import observed_orders
+from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (Power, LHHW, VolChange, mb_eta, Curve, ZeroOrder,  # this page's model.py
                    mstar_power, K45SQ, m_eta_n1, m_eta_n2, m_eta_n3, m_eta_nhalf, m_eq20,
-                   Slab, Cyl2D, mu1_series, mu2_eq30, eta_series_1st, pz_coeffs, eta_pz,
+                   Inhibited, Slab, Cyl2D, mu1_series, mu2_eq30, eta_series_1st, pz_coeffs, eta_pz,
                    eq33, eq34)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -148,9 +166,9 @@ def maximise(fun, lo, hi, ngrid=40, refine=True, edge_ok=False):
 # other geometries, "Aris (8) has shown that by choosing appropriate
 # characteristic lengths, other geometrical shapes give approximately similar
 # results." The final section combines the two collapses on a shape and a rate
-# form neither paper computed, and audits a 1998 competitor, Pan & Zhu's
-# approximate effectiveness factor for arbitrary kinetics in a cylinder, on the
-# same problem.
+# form neither paper computed, and tests Pan & Zhu's 1998 approximate
+# effectiveness factor for arbitrary kinetics in a cylinder on the same
+# problem.
 
 # %% [markdown]
 # ## The published model
@@ -272,6 +290,9 @@ N_CYL = 100                         # radial cells of the 2-D cylinder (Z = 1: 1
 #   coefficients and its first-order accuracy test (columns $Z$ = 1 and 2),
 #   as printed.
 #
+# A fourth file, `bischoff-figure3-reading.csv`, holds pixel positions read from
+# his printed Figure 3 at $m = 1$.
+#
 # One table is borrowed: [`B1.1`](../B1.1-thiele-weisz-hicks/)'s
 # `isothermal-exact.csv`, whose slab rows are $\tanh\phi/\phi$. That page flags
 # nothing about those rows (its caveats concern the non-isothermal continuation,
@@ -286,6 +307,7 @@ N_CYL = 100                         # radial cells of the 2-D cylinder (Z = 1: 1
 tab1 = load_data("bischoff-table1.csv", page=PAGE)
 pan5 = load_data("pan-zhu-table5.csv", page=PAGE)
 pan6 = load_data("pan-zhu-table6.csv", page=PAGE)
+fig3 = load_data("bischoff-figure3-reading.csv", page=PAGE)
 print(cite_data(load_meta("bischoff-table1.csv", page=PAGE)))
 print(cite_data(load_meta("pan-zhu-table6.csv", page=PAGE)))
 print(f"{len(tab1)} Table 1 rows; {len(pan5)} Table 5 Z-values; {len(pan6)} Table 6 rows "
@@ -763,15 +785,16 @@ plt.show()
 
 # %%
 display(Markdown(
-    f"Both printed claims hold, each under one of the two natural readings, and the "
-    f"page pins which: **{BAND_15:.2%} at $m = {M_15:.3f}$** for orders one-half to three "
-    f"as $\\eta_{{\\max}}/\\eta_{{\\min}}-1$ (his \"about 15%\"; the same band is "
-    f"{BAND_15_FRAC:.2%} as a fraction of the upper curve), and with zero order included "
+    f"Neither of the two natural readings gives both figures closely. As a fraction of the upper curve the "
+    f"spreads are {BAND_15_FRAC:.1%} and {BAND_30_FRAC:.1%}; as "
+    f"$\\eta_{{\\max}}/\\eta_{{\\min}}-1$ they are {BAND_15:.1%} and {BAND_30:.1%}. The first "
+    f"pair fits \"about 15%\" and \"about 30%\" best. In detail: **{BAND_15:.2%} at "
+    f"$m = {M_15:.3f}$** for orders one-half to three "
+    f"as $\\eta_{{\\max}}/\\eta_{{\\min}}-1$, and with zero order included "
     f"the maximum sits at the kink of eq. (22), $m = 1$ **exactly**, where the band is "
     f"$1-\\eta_{{n=3}}(1)$: **{BAND_30:.2%}** relative to the lowest curve but "
-    f"**{BAND_30_FRAC:.2%}** of the upper one, so his \"about 30%\" is the "
-    f"fraction-of-upper reading. The claims are numbers read off log-log figures; "
-    f"both round to the printed values under the reading just stated.\n\n"
+    f"**{BAND_30_FRAC:.2%}** of the upper one. The claims are numbers read off "
+    f"log-log figures, and the paper does not define the spread.\n\n"
     f"The contrast that justifies the construction: on the **standard** modulus the "
     f"same five curves never collapse. With zero order included the spread tends to "
     f"{std_asymptote(KEYS_30):.0%} at large $M$ (the ratio of the asymptotes, "
@@ -865,11 +888,39 @@ display(Markdown(
     f"{BAND_LF:.1%} against {BAND_15_FRAC:.1%} and {BAND_30_FRAC:.1%} as a fraction of the upper "
     f"curve, and in both nearer the band that includes zero order. That is expected: "
     f"$\\zeta^* \\to 0$ is zero order over most of the pellet and $\\zeta^*\\to\\infty$ is "
-    f"first order, so the family fills the $n\\in[0,1]$ part of Figure 1. \"Again about "
-    f"the same\" holds against the zero-order-included figure, read the same way as the "
-    f"family, not against the 15% one. On the standard modulus the family never "
+    f"first order, so the family fills the $n\\in[0,1]$ part of Figure 1. On the standard modulus the family never "
     f"coincides: a factor of {max(_r) / min(_r):.0f} separates the outermost curves at "
     f"large $M$, which is what eq. (31) removes."))
+
+# %% [markdown]
+# **The printed Figure 3 is wider than the exact family.** No LHHW curve can lie
+# below the first-order one, $\tanh m/m$, which the family approaches as
+# $\zeta^*\to\infty$. The lowest curve of the printed figure does. Its height at
+# $m = 1$ is read from pixel rows of the 300 ppi scan, on the logarithmic axis
+# between the lines $\mathcal E = 1$ and $\mathcal E = 0.1$.
+
+# %%
+FIG3 = dict(zip(fig3["mark"], fig3["row_px"].astype(float)))
+
+
+def fig3_eta(mark, ref="eta 0.1 line", eta_ref=0.1):
+    """eta of a printed curve at m = 1, log axis between eta = 1 and a second line."""
+    top = FIG3["eta 1.0 line"]
+    return eta_ref ** ((FIG3[mark] - top) / (FIG3[ref] - top))
+
+
+FIG3_LOW = fig3_eta("curve 6 (lowest)")
+FIG3_LOW_HALF = fig3_eta("curve 6 (lowest)", "eta 0.5 gridline", 0.5)
+claims.value("fig3_printed_lowest_eta_at_m1", FIG3_LOW, rtol=0.01)
+claims.value("fig3_printed_lowest_eta_at_m1_half_gridline", FIG3_LOW_HALF, rtol=0.01)
+display(Markdown(
+    f"The lowest printed curve reads about {FIG3_LOW:.2f} at $m = 1$ ({FIG3_LOW_HALF:.2f} when "
+    f"the printed 0.5 gridline, which is not where a logarithmic axis puts it, sets the "
+    f"scale), below the exact floor $\\tanh 1 = {np.tanh(1.0):.3f}$; the next curve reads "
+    f"{fig3_eta('curve 5 (second lowest)'):.2f}. The lowest printed curve is therefore about "
+    f"{1 - FIG3_LOW:.0%} below 1, the height of the topmost line at $m = 1$, against {spread_lhhw(1.0, frac=True):.1%} for the "
+    f"exact family there. Bischoff's \"again about the same\" describes the redrawn curves, "
+    f"and for them it holds beside his \"about 30%\"; the exact family is narrower."))
 
 # %% [markdown]
 # ### Volume change, Table 1, and a cell that fails its own equation
@@ -1071,8 +1122,9 @@ print(f"(it tends to sqrt(2) - 1 = {np.sqrt(2) - 1:.1%} as m -> 0), against {BAN
 # what shows that Bischoff's own Figure 1 did not use the printed formula: the
 # as-printed curve tops out at $\eta = 1/\sqrt2$ instead of 1, so the
 # half-to-third band it implies is already about 41% at the kinetic end, where
-# the true band closes to zero, irreconcilable with any reading of 15%. The
-# amendment is an inference, labelled as such; the band numbers above use
+# the true band closes to zero, irreconcilable with any reading of 15%. The printed
+# Figure 1 shows it directly: its $n = 1/2$ curve starts at 1, like the others.
+# The two amended places are an inference, labelled as such; the band numbers above use
 # Route B, not eq. (27).
 
 # %%
@@ -1093,7 +1145,9 @@ claims.says("41%", "band_asprinted_nhalf_would_give")
 # the equation is dimensionally inconsistent ($m$ would carry the units of
 # $D\,r\,C$) and, in this page's normalised variables, low by exactly the
 # factor $I_0 = \int_0^1\tilde r\,\mathrm{d}c = 1/(n+1)$ for order $n$. The
-# paper's own eq. (21) is the witness.
+# paper itself has the right exponent one step later: eq. (18), which is
+# eq. (14) written for order $n$, prints the same bracket with $+1/2$. Its
+# eq. (21) is a second witness.
 
 # %%
 def eq14_devs(denominator_exponent=-0.5, u=0.5):
@@ -1114,18 +1168,18 @@ print("Route B implements the +1/2 reading; its agreement with the printed close
 print("(first Results cell) is the proof that reading is right for every order.")
 
 # %% [markdown]
-# ### Out of sample: a finite cylinder, and a 1998 competitor
+# ### Out of sample: a finite cylinder, and a 1998 polynomial
 #
 # Bischoff's collapse plus Aris's length ($L = v_p/s_x$, page
 # [`B1.2`](../B1.2-aris-shape-factor/)) yields a zero-cost estimate for *any*
 # shape and *any* kinetics: compute $m$ with eq. (13), read $\eta$ off the
-# Figure-1 band. The audit takes a case neither 1965 source computed: a
+# Figure-1 band. The audit takes a case neither source computed: a
 # finite cylinder ($Z = H/2R_p = 1$, every face active), first- and
 # second-order kinetics, solved here as a 2-D pymrm problem (`Cyl2D`: `nu=1`
 # radial axis times a Cartesian axial axis, the `B1.2` operators with a Newton
 # solve on the reaction).
 #
-# The competitor: Pan & Zhu (1998) propose, for **arbitrary kinetics** in
+# The other shortcut: Pan & Zhu (1998) propose, for **arbitrary kinetics** in
 # exactly this geometry, the polynomial
 # $\eta_a = q_1\eta_{sp} + q_2\eta_{sp}^2 + q_3\eta_{sp}^3$ in the basis
 # $\eta_{sp} = (\coth\phi - 1/\phi)/\phi$, with the $q_i$ fixed by matching
@@ -1221,7 +1275,7 @@ CYL = Cyl2D(N_CYL, 1.0)
 PHIS = np.array([0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0])
 claims.value("pymrm_cyl2d_vs_series_worst_rel",
              max(abs(CYL.eta(Power(1), p) / eta_series_1st(p) - 1) for p in PHIS))
-print(f"pymrm 2-D cylinder ({N_CYL} x {N_CYL}) against the exact first-order series over "
+print(f"2-D pymrm cylinder ({N_CYL} x {N_CYL}) against the exact first-order series over "
       f"phi = 0.5 to 8: worst relative {claims['pymrm_cyl2d_vs_series_worst_rel']:.1e}")
 
 MU2 = mu2_eq30(1.0)            # v_p/s_x = R_p/mu2 at Z = 1 (Aris's length, page B1.2)
@@ -1262,11 +1316,13 @@ PHI_PZ, DEV_PZ = max_dev("pz")
 PHI_BI, DEV_BI = max_dev("slab")
 PHI_AB, DEV_AB = max_dev("ab")
 _, REL_AB = max_dev("ab", relative=True)
+_, REL_BI = max_dev("slab", relative=True)
 PHI_BI1, BI1 = max_dev("slab", n=1)
 PHI_PZ1, PZ1 = max_dev("pz", n=1)
 claims.value("pan_zhu_n2_out_of_sample_max_abs", DEV_PZ, rtol=1e-3)
 claims.value("pan_zhu_n2_over_claimed_bound", DEV_PZ / 0.015, rtol=1e-3)
 claims.value("slab_curve_estimate_cyl_n2_max_abs", DEV_BI, rtol=1e-3)
+claims.value("slab_curve_estimate_cyl_n2_max_rel", REL_BI, rtol=1e-3)
 claims.value("aris_bischoff_combined_cyl_n2_max_abs", DEV_AB, rtol=1e-3)
 claims.value("aris_bischoff_combined_cyl_n2_max_rel", REL_AB, rtol=1e-3)
 claims.value("slab_curve_estimate_cyl_1st_max_abs", BI1, rtol=1e-3)
@@ -1279,11 +1335,12 @@ claims.bound("cyl2d_n2_reference_grid_change", _ref_change, max=1e-4, basis="cho
 Q_N2 = pz_coeffs(1.0, 2.0, np.sqrt(2.0 / 3.0))
 print("second order (r = c^2), Z = 1, against the 2-D pymrm solve; absolute deviations in eta:")
 print(f"  Pan & Zhu eq. (32) ('arbitrary kinetics, < 1.5%'):  {DEV_PZ:.3f} at phi = {PHI_PZ:.2f}")
-print(f"  slab Fig.-1 curve at m(v_p/s_x) (shape ignored):    {DEV_BI:.3f} at phi = {PHI_BI:.2f}")
+print(f"  slab Fig.-1 curve at m(v_p/s_x) (shape ignored):    {DEV_BI:.3f} at phi = {PHI_BI:.2f} "
+      f"({REL_BI:.1%} relative at its own maximum)")
 print(f"  cylinder 1st-order curve at equal m (Aris+Bischoff): {DEV_AB:.3f} at phi = {PHI_AB:.2f} "
       f"({REL_AB:.1%} relative at its own maximum)")
 print(f"first order, against the exact series: the slab reading errs {BI1:.3f} at phi = "
-      f"{PHI_BI1:.2f} (the B1.2 shape band), Pan & Zhu {PZ1:.4f} at phi = {PHI_PZ1:.2f} "
+      f"{PHI_BI1:.2f} (inside the B1.2 shape band), Pan & Zhu {PZ1:.4f} at phi = {PHI_PZ1:.2f} "
       f"(their tested case)")
 print(f"Pan & Zhu's matched coefficients at Q1 = 2, Q2 = sqrt(2/3): q1 = {Q_N2[0]:.2f}, "
       f"q2 = {Q_N2[1]:.2f}, q3 = {Q_N2[2]:.2f}")
@@ -1307,29 +1364,177 @@ plt.show()
 
 # %%
 display(Markdown(
-    f"The audit separates along the two error axes. **Pan & Zhu's polynomial handles "
-    f"the shape and fails on the kinetics**: advertised for arbitrary kinetics with "
+    f"At second order the two shortcuts fail for different reasons. **Pan & Zhu's polynomial handles "
+    f"the shape and errs on the kinetics**: advertised for arbitrary kinetics with "
     f"\"maximum deviation of less than 1.5%\", it does well where they tested it (first "
     f"order: {PZ1:.4f} worst here, as in their Table 6), but for a second-order reaction "
     f"its midrange deviation reaches {DEV_PZ:.3f} absolute in $\\eta$, "
     f"{DEV_PZ / 0.015:.0f} times their claimed bound even read as an absolute deviation, "
     f"because the cubic in $\\eta_{{sp}}$ is controlled only at its two ends, and "
     f"$Q_1 = 2$ puts large coefficients of opposite sign ($q_2 = {Q_N2[1]:.2f}$, "
-    f"$q_3 = {Q_N2[2]:.2f}$) between them. **Reading Bischoff's Figure 1 literally fails "
-    f"on the shape**: the slab curve at $m(v_p/s_x)$ errs by up to {DEV_BI:.3f} for "
-    f"$n = 2$ and {BI1:.3f} for first order, which is the shape band `B1.2` measured, "
-    f"not a kinetics error. **The combination both 1965 papers point to, the shape's own "
-    f"first-order curve read at Bischoff's generalised modulus, does best**: "
-    f"{DEV_AB:.3f} absolute, {REL_AB:.1%} relative, inside the advertised 15% band, "
-    f"with no fitted constant. The approximation with the 10 times tighter claim is the "
-    f"one that breaks; the page states this only for the kinetics tested here "
-    f"($n = 2$, $Z = 1$).\n\n"
+    f"$q_3 = {Q_N2[2]:.2f}$) between them. **Reading Bischoff's Figure 1 literally errs "
+    f"on the shape**: the slab curve at $m(v_p/s_x)$ errs by up to {DEV_BI:.3f} "
+    f"({REL_BI:.1%} relative) for $n = 2$, more than the polynomial, and {BI1:.3f} for first order, inside the band that `B1.2` measured over fourteen shapes, "
+    f"not a kinetics error. **The shape's own first-order curve read at Bischoff's "
+    f"generalised modulus, a combination of Aris's and Bischoff's ideas, does best at second "
+    f"order**: {DEV_AB:.3f} absolute, {REL_AB:.1%} relative, with no fitted constant. "
+    f"That ranking belongs to $n = 2$; the next section shows how it changes with the "
+    f"rate law.\n\n"
     f"Two further printed defects surfaced in the secondary source, both shown from "
     f"the paper's own numbers above: Table 5's $\\mu_2$ at $Z = 2.5$ (prints "
     f"{_mu2_row['mu2_printed']:.2f}; their eq. 30 gives {mu2_eq30(2.5):.2f}), and eq. (36)'s "
     f"$-405\\mu_1Q_1$ (the matching conditions they state force $+405$; the printed sign "
     f"makes their own Table 6 column negative). Reported, not repaired: the amended "
     f"sign is used, labelled as an inference forced by their stated construction."))
+
+# %% [markdown]
+# ### Which shortcut is closer depends on the rate law
+#
+# The same three estimates on the same cylinder ($Z = 1$) for six orders and six
+# LHHW constants. The reference is the 2-D pymrm solve on a coarser grid at 24
+# values of $\phi$ from 0.3 to 8, joined by a cubic spline in $\ln\phi$; the
+# table's second-order row is checked against the values above. For
+# $n = 1/2$ and $n = 3/4$ the unregularised solve stops converging where the
+# dead zone grows, so those rows end at a smaller $\phi$; the polynomial's error
+# for $n = 1/2$ is still rising there.
+
+# %%
+AUDIT = ([(f"$n = {n:g}$", Power(n), n) for n in (0.5, 0.75, 1.25, 1.5, 2.0, 3.0)]
+         + [(rf"LHHW, $\zeta^* = {z:g}$", LHHW(z), z / (1.0 + z))     # Q1 = r'(1)
+            for z in (0.01, 0.1, 0.3, 1.0, 3.0, 10.0)])
+MU1 = mu1_series(1.0)
+_g = np.geomspace(0.05, 16.0, 80)
+ETA_1ST = CubicSpline(np.log(_g), [eta_series_1st(x) for x in _g])   # cylinder, first order
+
+
+def audit_reference(rf, n_cells=50, nodes=20):
+    """Spline of the exact eta(ln phi) of the cylinder, and the largest phi solved."""
+    cyl, etas = Cyl2D(n_cells, 1.0), []
+    phis = np.concatenate([np.geomspace(0.3, 1.0, 5)[:-1], np.geomspace(1.0, 8.0, nodes)])
+    for p in phis:
+        try:
+            etas.append(cyl.eta(rf, p))
+        except RuntimeError:      # the solve did not converge: the row ends here
+            break
+    return CubicSpline(np.log(phis[:len(etas)]), etas), float(phis[len(etas) - 1])
+
+
+def audit_case(rf, Q1, ref, standard_modulus=False, first_order_q=False):
+    """Worst errors of the three estimates over the solved phi, and the phi up to
+    which the polynomial is the closer one (nan where it is closer throughout)."""
+    exact, hi = ref
+    Q2 = np.sqrt(2.0 * rf.Rint(0.0, 1.0))       # phi/Q2 is eq. (13) with L = R_p
+    q_pz = (1.0, 1.0) if first_order_q else (Q1, Q2)
+    curve, scale = Curve(rf), 1.0 if standard_modulus else Q2
+    est = {"pz": lambda p: eta_pz(p, 1.0, *q_pz, mu1=MU1),
+           "slab": lambda p: curve.eta(p / scale / MU2),
+           "ab": lambda p: float(ETA_1ST(np.log(p / scale)))}
+    err = {k: (lambda p, f=f: abs(f(p) - float(exact(np.log(p))))) for k, f in est.items()}
+    out = {k: maximise(e, 0.3, hi, edge_ok=True)[1] for k, e in err.items()}
+    roots = find_roots(lambda p: err["pz"](p) - err["ab"](p), 0.35, hi, log=True)["roots"]
+    return {**out, "hi": hi, "cross": roots[-1] if roots else np.nan, "changes": len(roots)}
+
+
+AUDIT_REF = [audit_reference(rf) for _, rf, _ in AUDIT]
+
+
+def audit_table(**defect):
+    return [audit_case(rf, Q1, ref, **defect) for (_, rf, Q1), ref in zip(AUDIT, AUDIT_REF)]
+
+
+def audit_summary(rows):
+    """The numbers the text states, from one table."""
+    power = [r for r, a in zip(rows, AUDIT) if isinstance(a[1], Power)]
+    lhhw = [r for r, a in zip(rows, AUDIT) if isinstance(a[1], LHHW)]
+    n2 = next(r for r, a in zip(rows, AUDIT) if a[1].label == Power(2).label)
+    return {"ab_orders": max(r["ab"] for r in power), "ab_lhhw": max(r["ab"] for r in lhhw),
+            "pz_lhhw": max(r["pz"] for r in lhhw), "cross_n2": n2["cross"],
+            "ratio": [r["pz"] / r["ab"] for r in rows], "n2": n2}
+
+
+def audit_n2_gap(n2):
+    """Largest gap between the n = 2 row and the root-found errors above."""
+    return max(abs(n2["pz"] - DEV_PZ), abs(n2["slab"] - DEV_BI), abs(n2["ab"] - DEV_AB))
+
+
+AUDIT_ROWS = audit_table()
+assert all(r["changes"] <= 1 for r in AUDIT_ROWS), "more than one change of ranking"
+AUD = audit_summary(AUDIT_ROWS)
+N_PZ = claims.count("audit_polynomial_smaller_worst_error_cases", AUD["ratio"], 1.0,
+                    min_margin=0.05, above=False,
+                    note="worst error of Pan & Zhu over that of the cylinder's first-order curve")
+claims.value("audit_first_order_curve_orders_worst_abs", AUD["ab_orders"], rtol=5e-3)
+claims.value("audit_first_order_curve_lhhw_worst_abs", AUD["ab_lhhw"], rtol=5e-3)
+claims.value("audit_polynomial_lhhw_worst_abs", AUD["pz_lhhw"], rtol=5e-3)
+claims.value("audit_n2_ranking_changes_at_phi", AUD["cross_n2"], rtol=1e-2)
+claims.bound("audit_n2_row_vs_root_found", audit_n2_gap(AUD["n2"]), max=1e-3, basis="chosen",
+             note="50 x 50 cells and a 24-node spline against the 100 x 100 solves; the "
+                  "table prints three decimals")
+_md = ["| rate law | $\\phi$ up to | Pan & Zhu | slab curve | cylinder's first-order curve | "
+       "polynomial closer |", "|---|---|---|---|---|---|"]
+for (lab, _, _), r in zip(AUDIT, AUDIT_ROWS):
+    b = {k: f"**{r[k]:.3f}**" if r[k] == min(r["pz"], r["slab"], r["ab"]) else f"{r[k]:.3f}"
+         for k in ("pz", "slab", "ab")}
+    part = "throughout" if np.isnan(r["cross"]) else f"for $\\phi < {r['cross']:.1f}$"
+    _md.append(f"| {lab} | {r['hi']:.1f} | {b['pz']} | {b['slab']} | {b['ab']} | {part} |")
+display(Markdown(
+    "Largest absolute error in $\\eta$ of each estimate, the smallest of the three in bold, "
+    "and the part of the curve on which the polynomial is closer than the cylinder's "
+    "first-order curve:\n\n" + "\n".join(_md) + "\n\n"
+    f"The polynomial has the smaller worst error in {N_PZ} of the {len(AUDIT)} cases: every "
+    f"LHHW case and both orders below one. It does not hold for every such rate law: as "
+    f"the rate approaches first order the first-order curve becomes exact, while the "
+    f"polynomial keeps its first-order error. Above first order the cylinder's first-order "
+    f"curve does better. The ranking also changes along the curve: at small $\\phi$ the "
+    f"polynomial, exact to first order in $\\phi^2$, is closer for every rate law, up to "
+    f"$\\phi = {AUD['cross_n2']:.2f}$ at second order. The slab curve, the only one of the "
+    f"three in Bischoff's paper, is never the best."))
+
+# %% [markdown]
+# ### A rate with a maximum: one modulus, three steady states
+#
+# Every rate form above rises with concentration, and its $m(C_L)$ falls steadily
+# as $C_L$ rises. Strong inhibition is different. For
+# $\tilde r = c\,(1+K)^2/(1+Kc)^2$ with $K = 20$ the modulus of eq. (14) is not
+# monotone in $C_L$, so eqs. (14)-(15) give several steady states at one $m$.
+
+# %%
+K_INH = 20.0
+
+
+def steady_states(K, m):
+    """Every eta that eqs. (14)-(15) give at modulus m, highest first."""
+    rf = Inhibited(K)
+    roots = find_roots(lambda v: mb_eta(rf, 1.0 / (1.0 + np.exp(-v)))[0] - m, -16.0, 8.0,
+                       n_scan=160)["roots"]
+    return sorted((mb_eta(rf, 1.0 / (1.0 + np.exp(-v)))[1] for v in roots), reverse=True)
+
+
+def curve_rank(K, m):
+    """1, 2, ...: which steady state, highest first, Curve returns."""
+    e, st = Curve(Inhibited(K)).eta(m), steady_states(K, m)
+    return int(np.argmin([abs(s - e) for s in st])) + 1
+
+
+def tables_monotone(curves):
+    """Whether C_L falls along the whole m-sorted table of every curve."""
+    return bool(all(np.all(np.diff(c._u_tab) < 0) for c in curves))
+
+
+PAGE_CURVES = ([CURVES[n] for n in KEYS_15] + list(LCURVES.values()) + list(VCURVES.values()))
+claims.exact("page_rate_forms_m_monotone", tables_monotone(PAGE_CURVES))
+claims.exact("inhibited_steady_states_at_m035", len(steady_states(K_INH, 0.35)))
+claims.exact("inhibited_curve_returns_state_number", curve_rank(K_INH, 0.35))
+_cinh, _md = Curve(Inhibited(K_INH)), ["| $m$ | steady states $\\eta$ | `Curve` returns |",
+                                       "|---|---|---|"]
+for m in (0.30, 0.34, 0.35, 0.36, 0.37, 0.42):
+    _md.append(f"| {m:.2f} | " + ", ".join(f"{e:.2f}" for e in steady_states(K_INH, m))
+               + f" | {_cinh.eta(m):.2f} |")
+display(Markdown(
+    f"Inhibited rate, $K = {K_INH:g}$:\n\n" + "\n".join(_md) + "\n\n"
+    f"At $m = 0.35$ there are {claims['inhibited_steady_states_at_m035']} steady states, and "
+    f"`Curve` returns the middle one, without a warning. For all {len(PAGE_CURVES)} tabulated "
+    f"rate forms of the sections above $m(C_L)$ is monotone and `Curve` is exact."))
 
 # %% [markdown]
 # ### Cross-check against `B1.1`, and the exported curves
@@ -1468,7 +1673,7 @@ display(Markdown(
     f"$m$ low by the factor $1/(n+1)$ |\n"
     f"| 9 | Pan & Zhu Table 5 ($\\mu_1$ series, $\\mu_2$ closed form) and Table 6 (both "
     f"columns) | rounding, 2 defects |\n"
-    f"| 10 | pymrm 2-D cylinder against the exact first-order series | "
+    f"| 10 | 2-D pymrm cylinder against the exact first-order series | "
     f"{claims['pymrm_cyl2d_vs_series_worst_rel']:.1e} |\n"
     f"| 11 | `B1.1`'s slab table against this page's $n = 1$ curve | "
     f"{claims['b11_slab_reconciliation_worst_rel']:.1e}, the stored digits |\n"))
@@ -1659,6 +1864,34 @@ brk(_lab, "aris_bischoff_combined_cyl_n2_max_abs",
 brk(_lab, "aris_bischoff_combined_cyl_n2_max_rel",
     maximise(lambda p: dev("ab_std", p, relative=True), 0.3, 8.0, ngrid=14, refine=False)[1])
 
+brk(_lab, "slab_curve_estimate_cyl_n2_max_rel",
+    maximise(lambda p: dev("slab_Rp", p, relative=True), 0.3, 8.0, ngrid=14, edge_ok=True)[1])
+
+# ---- the rate-law table
+_lab = "rate-law table read at the standard modulus (standard_modulus=True)"
+_as = audit_summary(audit_table(standard_modulus=True))
+brk(_lab, "audit_first_order_curve_orders_worst_abs", _as["ab_orders"])
+brk(_lab, "audit_first_order_curve_lhhw_worst_abs", _as["ab_lhhw"])
+brk(_lab, "audit_n2_ranking_changes_at_phi", _as["cross_n2"])
+_lab = "rate-law table with Pan & Zhu's first-order Q1 = Q2 = 1 (first_order_q=True)"
+_aq = audit_summary(audit_table(first_order_q=True))
+brk(_lab, "audit_polynomial_smaller_worst_error_cases", sum(x < 1 for x in _aq["ratio"]))
+brk(_lab, "audit_polynomial_lhhw_worst_abs", _aq["pz_lhhw"])
+brk("rate-law table on 10 x 20 cells", "audit_n2_row_vs_root_found",
+    audit_n2_gap(audit_case(Power(2), 2.0, audit_reference(Power(2), n_cells=10))))
+
+# ---- the rate with a maximum, and the printed Figure 3
+brk("weak inhibition, K = 1 for 20", "inhibited_steady_states_at_m035",
+    len(steady_states(1.0, 0.35)))
+brk("weak inhibition, K = 1 for 20", "inhibited_curve_returns_state_number",
+    curve_rank(1.0, 0.35))
+brk("the inhibited rate, K = 20, added to the page's rate forms", "page_rate_forms_m_monotone",
+    tables_monotone(PAGE_CURVES + [Curve(Inhibited(K_INH))]))
+brk("Figure 3 scaled by its printed 0.5 gridline instead of the 0.1 line",
+    "fig3_printed_lowest_eta_at_m1", fig3_eta("curve 6 (lowest)", "eta 0.5 gridline", 0.5))
+brk("Figure 3 scaled by its 0.1 line instead of the printed 0.5 gridline",
+    "fig3_printed_lowest_eta_at_m1_half_gridline", fig3_eta("curve 6 (lowest)"))
+
 # ---- B1.1 and the export
 _lab = "B1.1's phi read on the full thickness (m = 2 phi)"
 _bb = b11_check(phi_factor=2.0)
@@ -1708,12 +1941,11 @@ print("rows that do not fail their claim: "
 # stated family (power laws $n \in \{0, 1/2, 1, 2, 3\}$ plus the LHHW and
 # volume-change forms) on a slab; a rate form outside it (negative order,
 # inhibition maxima, multiple reactions) can leave the band, and `B1.7`'s
-# Hudgins/LHHW cells show related criteria failing there. The claim "the
-# calculation behind Figure 1 used the correct $n=1/2$ reduction" is an
-# inference from the printed 15% figure, not a reading of the figure itself.
-# The Pan & Zhu out-of-sample failure is established for $n = 2$ at $Z = 1$
-# only; their method may do better for kinetics closer to first order (their
-# steam-shift test evidently did). And nothing here validates the *physics*
+# Hudgins/LHHW cells show related criteria failing there. That Figure 1 used
+# a correct $n=1/2$ reduction is read from the figure (its curve starts at 1)
+# and from the printed 15%; which two places of eq. (27) are misprinted is an
+# inference. The comparison of the shortcuts on a cylinder is for $Z = 1$ and
+# the rate laws in its table; for $n = 1/2$ it stops where the solve does. And nothing here validates the *physics*
 # against nature: every route is the same isothermal model.
 
 # %% [markdown]
@@ -1734,10 +1966,9 @@ print("rows that do not fail their claim: "
 # section), so a reported success there is not a converged solution.
 #
 # **What needed a solver:** the second-order reference of the out-of-sample
-# audit. The exact finite-cylinder solution for $n = 2$, the case that breaks
-# Pan & Zhu's 1.5% claim and shows the Aris + Bischoff combination inside its
-# advertised band, is a 2-D nonlinear pymrm solve (`nu=1` radial times
-# Cartesian axial, `NumJac`, $10^4$ unknowns). Bischoff worked with
+# audit and of the rate-law table. No closed form exists for a finite cylinder
+# with a nonlinear rate; each value is a 2-D pymrm solve (`nu=1` radial times
+# Cartesian axial, `NumJac`, $10^4$ unknowns at second order). Bischoff worked with
 # elliptic-integral tables, and Pan & Zhu used finite elements for their one
 # nonlinear test. It is the same operator assembly as `B1.2`'s finite
 # cylinder with a Newton solve added.
@@ -1757,8 +1988,11 @@ print("rows that do not fail their claim: "
 # integral), and read the first-order curve $\eta = \tanh m/m$. For any rate
 # form inside Bischoff's family your error is bounded by the measured band
 # (printed below) and vanishes in both limits. `Curve` in `model.py` gives the
-# exact answer for arbitrary $r(C)$ and $D(C)$ at the cost of two quadratures;
-# `Slab` solves the BVP when you need the profile too.
+# exact answer for a rate form whose $m(C_L)$ is monotone (all of Bischoff's
+# family on this page), once you write its rate integral `Rint` in closed form.
+# A rate with a maximum (strong inhibition) can have three steady states at one
+# $m$; `Curve` then returns one of them without a warning. `Slab` solves the BVP
+# when you need the profile too.
 #
 # **Three traps, all live on this page:**
 #
@@ -1776,16 +2010,21 @@ print("rows that do not fail their claim: "
 #
 # **A dead-zone onset formula the paper does not print:** for $r = k_vC^n$,
 # $n<1$, the centre concentration reaches zero at exactly
-# $m^* = (n+1)/(1-n)$, derived here from eq. (14), reducing to Wheeler's
-# $m^*=1$ at $n=0$. Beyond it, $\eta = 1/m$ exactly. To solve such a case with
+# $m^* = (n+1)/(1-n)$, which is eq. (14) with $C_L = 0$ and reduces to
+# Wheeler's $m^*=1$ at $n=0$. Beyond it, $\eta = 1/m$ exactly. To solve such a case with
 # pymrm, regularise the rate and give newton its exact Jacobian, as `Slab` does
 # with `eps`; with the `NumJac` Jacobian most of the regularised solves stop on
 # the bound (break table).
 #
 # **Pellet shapes:** combine this page's modulus with `B1.2`'s length
 # ($L = v_p/s_x$), but read the **shape's own** first-order curve, not
-# Figure 1's slab curves; `Cyl2D` in `model.py` is the same operator calls
-# with your rate form dropped in.
+# Figure 1's slab curves. On a finite cylinder that is the better shortcut above
+# first order; for the adsorption rate laws and the two orders below one in the
+# rate-law table Pan & Zhu's polynomial has the smaller worst error. Close to first
+# order both errors are small. `Cyl2D` in
+# `model.py` gives the reference with your rate form dropped in. It has no
+# regularisation: for $n = 1/2$ it raises from a $\phi$ just above 4, where
+# the dead zone has grown.
 #
 # **Secondary source caution:** if you use Pan & Zhu's eq. (32), re-derive
 # $q_2, q_3$ from the matching conditions: their printed eq. (36) has the sign
@@ -1802,7 +2041,9 @@ print("rows that do not fail their claim: "
 # doi:10.1002/aic.690110229. The secondary comparison: Pan, T. & Zhu, B.,
 # *Study on diffusion-reaction process inside a cylindrical catalyst pellet*,
 # Chemical Engineering Science **53**(5) 933-946 (1998),
-# doi:10.1016/S0009-2509(97)00385-0.
+# doi:10.1016/S0009-2509(97)00385-0. For the 1965 credits: Froment, G. F.,
+# De Wilde, J. & Bischoff, K. B., *Chemical Reactor Analysis and Design*, 3rd
+# ed., Wiley (2011), Section 3.6.2.
 
 # %%
 display(Markdown(
@@ -1813,11 +2054,20 @@ display(Markdown(
     f"{std_asymptote(KEYS_15):.1%} for orders one-half to three. On the second-order "
     f"finite cylinder the shape's first-order curve at the generalised modulus is within "
     f"{DEV_AB:.3f} absolute ({REL_AB:.1%} relative); the slab curve misses by up to "
-    f"{DEV_BI:.3f}, the shape band `B1.2` measured; Pan & Zhu's eq. (32) by {DEV_PZ:.3f}, "
-    f"{DEV_PZ / 0.015:.0f} times their claimed bound."))
-for lit, name in (("14.6%", "band_nhalf_to_3_max_relspread"),
+    f"{DEV_BI:.3f}, mostly the effect of shape; Pan & Zhu's eq. (32) by {DEV_PZ:.3f}, "
+    f"{DEV_PZ / 0.015:.0f} times their claimed bound. For the six adsorption rate laws of the table (zeta* = 0.01 to 10) on the same "
+    f"cylinder the first-order curve errs by up to {AUD['ab_lhhw']:.3f} and the polynomial by "
+    f"up to {AUD['pz_lhhw']:.3f}."))
+for lit, name in (("12.7%", "band_nhalf_to_3_frac_of_upper"),
+                  ("14.6%", "band_nhalf_to_3_max_relspread"),
                   ("40.6%", "band_incl_n0_at_kink_relspread"),
-                  ("28.9%", "band_incl_n0_frac_of_upper")):
+                  ("28.9%", "band_incl_n0_frac_of_upper"),
+                  ("0.044", "audit_first_order_curve_orders_worst_abs"),
+                  ("0.146", "audit_first_order_curve_lhhw_worst_abs"),
+                  ("0.069", "audit_polynomial_lhhw_worst_abs"),
+                  ("0.090", "pan_zhu_n2_out_of_sample_max_abs"),
+                  ("0.099", "slab_curve_estimate_cyl_n2_max_abs"),
+                  ("0.030", "aris_bischoff_combined_cyl_n2_max_abs")):
     claims.says(lit, name)
 
 # %%

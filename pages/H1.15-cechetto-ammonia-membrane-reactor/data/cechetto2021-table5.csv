@@ -1,0 +1,4 @@
+T_C,X_equilibrium_pct,X_no_membrane_pct,X_atmospheric_pct,X_vacuum_pct,R_atmospheric_pct,R_vacuum_pct
+400,96.7,65.4,72.2,99.3,51.6,93.5
+425,97.6,86.2,98.0,99.6,79.8,96.7
+450,98.2,96.8,99.5,99.8,85.4,96.5

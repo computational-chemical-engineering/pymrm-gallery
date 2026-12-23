@@ -37,6 +37,18 @@ def test_dfn_part_is_j34_unchanged():
     assert mine == body.rstrip("\n")
 
 
+def test_matrix_drop_is_the_electrode_average(params):
+    """I delta_c / (3 sigma) is the matrix drop to the collector averaged over the cathode."""
+    P, _ = params
+    poor = dict(P, sigma=0.1)                         # a conductivity at which the term is visible
+    drop = v_spm(0.4, 1.0, dict(P, sigma=1e30)) - v_spm(0.4, 1.0, poor)
+    n = 2000
+    s = (np.arange(n) + 0.5) / n                      # reaction points, uniform over the cathode
+    i1 = s                                            # matrix current over I, linear for them
+    to_collector = np.cumsum(i1[::-1])[::-1] / n - 0.5 * i1 / n    # from each point to s = 1
+    assert abs(drop / (P["delta_c"] / poor["sigma"] * to_collector.mean()) - 1) < 1e-5
+
+
 def test_spme_operator_and_salt(params):
     """Zero total flux at both ends, salt conserved, steady profile near the closed form."""
     P, kappa = params

@@ -153,7 +153,7 @@ def rel(a, b):
 #
 # **Where the sibling pages leave the question.** `A3.1` establishes that Whitman's
 # three runs cannot see the diffusivity exponent. `A3.3` proves *why* its own
-# source cannot settle it: Danckwerts' one physical number, $s \approx 5\ {\rm
+# source cannot settle it: Danckwerts' one estimate of the renewal rate, $s \approx 5\ {\rm
 # s^{-1}}$, is obtained by inverting $k_L=\sqrt{\mathscr{D}s}$, and film theory
 # fits the same single datum exactly as well by inverting $k_L=\mathscr{D}/\delta$:
 # **one free constant each, one datum, zero residual each**. That argument is

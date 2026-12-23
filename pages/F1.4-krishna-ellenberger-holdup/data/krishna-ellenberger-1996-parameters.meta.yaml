@@ -14,7 +14,7 @@ source:
 
 acquisition:
   method: table
-  figure: "Table 2 (page 2629), the Figure 11 legend (page 2633), Table 3 (page 2634), and the Reilly constant from the text on page 2630"
+  figure: "Table 2 (page 2629), the Figure 11 legend (page 2633), Table 3 (page 2634), the Reilly constant from the text on page 2630, and the measured dense-phase velocities of Figure 6(b) (page 2631)"
   tool: "poppler pdftoppm at 600 dpi; values read from the rendered page images"
   procedure: >
     Read from renders rather than the text layer, which mangles subscripts in
@@ -22,11 +22,14 @@ acquisition:
     0.001-0.249 into `0.00 1-0.249`. The constant B = 3.85 in the Reilly
     transition correlation appears only in the running text on page 2630, not in
     the notation list, and is easy to miss.
+    The three `U_df_*` rows are read by eye against the printed axis ticks of
+    Figure 6(b), the same read as page F1.3; they are not printed values.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-07-28
   estimated_error: >
-    None beyond the paper's own rounding. Table 2 notes that the surface
-    tensions are estimated rather than measured.
+    None beyond the paper's own rounding for the printed values. Table 2 notes that the surface
+    tensions are estimated rather than measured. The Figure 6(b) reads are good to
+    about 0.001 m/s.
 
 validation:
   table_1_self_check: >

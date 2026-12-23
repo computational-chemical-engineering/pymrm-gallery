@@ -10,7 +10,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import Element, TwoSpeciesElement, age_average, eq15, rate, rate_second_order  # noqa: E402
+from model import (Element, TwoSpeciesElement, age_average, e21_decoursey, eq15,  # noqa: E402
+                   rate, rate_second_order)
 
 PAGE = HERE.name
 
@@ -35,6 +36,13 @@ def test_second_order_frozen_reagent_is_pseudo_first_order():
     assert abs(r["extrapolated"] / np.sqrt(2) - 1) < 2e-3
     out = TwoSpeciesElement(rp=1 / 50.0, n_x=40).march(n_t=10)
     assert max(out["nit"]) <= 4
+
+
+def test_e21_solves_decoursey_eq20():
+    """Eq. 21 is the positive root of his Eq. 20, E^2 = 1 + M (Ea - E)/(Ea - 1)."""
+    for M, Ea in ((1.0, 51.0), (10.0, 3.0)):
+        E = e21_decoursey(M, Ea)
+        assert abs(E**2 - 1 - M * (Ea - E) / (Ea - 1)) < 1e-12
 
 
 def test_stored_claims_reproduced():

@@ -8,6 +8,9 @@ files under `~/Code/pymrm_suite/pymrm/plugins/pymrm/skills/`: `pitfalls.md` (P1 
 P10), `numerics.md` and `style-guide.md` in `conventions/references/`, and
 `verify-model/references/attack-list.md`.
 
+Writers and fixers also read `message-checks.md` (what the page says). `gallery-reviewer`
+skips it: `gallery-source-reviewer` does that part, separately.
+
 ## Claims and numbers
 
 1. Every number in README, meta.yaml and models.yaml text carries

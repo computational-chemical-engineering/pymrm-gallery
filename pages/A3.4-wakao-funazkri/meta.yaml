@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A3.4
 slug: wakao-funazkri
-title: "Wakao–Funazkri particle–fluid mass and heat transfer"
+title: "Wakao-Funazkri particle-fluid mass transfer in packed beds"
 section: A
 status: published
 tier: T1
@@ -25,9 +25,9 @@ datasets:
 validation:
   - "THE BED MODEL AGAINST THE PAPER'S CLOSED FORM: eq. (4) with Danckwerts conditions, one sparse solve per grid, on a ladder of 200 to 3200 cells; observed orders 1.00 <!-- claim: pymrm_order_min --> to 1.03 <!-- claim: pymrm_order_max --> from successive differences, the extrapolated value below 1e-5 <!-- claim: pymrm_vs_eq7_richardson --> from eq. (7), the finest difference far above the solve residual."
   - "EQ. (7) COLLAPSES ONTO EQ. (8): ln(theta_7/theta_8) Pe_L/N^2 = 0.99995 <!-- claim: eq7_eq8_rate --> at `Pe_L = 1e5`, against the limit `1`; this is why the liquid data survive the re-analysis."
-  - "THE LIQUID CORRECTION OVER THE WHOLE ACCEPTED RANGE: at most 1.33 % <!-- claim: liquid_correction_max --> at L/d_p = 10 and 1.39 % <!-- claim: liquid_correction_max_all_Ldp --> for L/d_p up to 100, against conclusion 1's 'not appreciably different'."
-  - "THE STAGNANT-SPHERE LIMIT: eqs. (9) and (12) tend to 2 for any constants, an identity of the form; eq. (11) crosses Sh = 2 at Re = 4.59 <!-- claim: eq11_crosses_sh2_Re -->, a root over 1e-6 <= Re <= 1e6."
-  - "PETROVIC AND THODOS' EQ. (11) RE-ANALYSED with eq. (2) returns eq. (12) to 1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> mean and 4.48 % <!-- claim: eq11_reanalysed_vs_eq12_worst --> worst over 100 <= Re <= 900, nothing fitted; the same re-analysis on the pymrm solve agrees below 1e-3 <!-- claim: reanalysis_route_gap -->."
+  - "THE LIQUID CORRECTION OVER 3 <= Re <= 10^4: for a water-like liquid (Sc = 1000) at most 1.33 % <!-- claim: liquid_correction_max --> at L/d_p = 10 and 1.39 % <!-- claim: liquid_correction_max_all_Ldp --> for L/d_p up to 100, for acetone (Sc = 160) at most 5.2 % <!-- claim: liquid_correction_max_acetone -->, against conclusion 1's 'not appreciably different'."
+  - "THE STAGNANT-SPHERE LIMIT: eqs. (9) and (12) tend to 2 for any constants, an identity of the assumed form; eq. (11) crosses Sh = 2 at Re = 4.59 <!-- claim: eq11_crosses_sh2_Re -->, a root over 1e-6 <= Re <= 1e6."
+  - "PETROVIC AND THODOS' EQ. (11) RE-ANALYSED with eq. (2) returns eq. (12) to 1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> mean and 4.48 % <!-- claim: eq11_reanalysed_vs_eq12_worst --> worst over 100 <= Re <= 900 at L/d_p = 10 with the voidage fitted to Figure 2 (5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> mean without the correction); at Re = 10 it overshoots by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> at L/d_p = 5 and 97 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp40 --> at L/d_p = 40; the same re-analysis on the pymrm solve agrees below 1e-3 <!-- claim: reanalysis_route_gap -->."
   - "THE CALIBRATION CONTROL: Figure 3's drawn correlation refitted from its own ink returns 1.107 <!-- claim: fig3_drawn_line_alpha_skew --> / 0.598 <!-- claim: fig3_drawn_line_beta_skew --> against the printed `1.1` / `0.6` with the column-dependent ordinate origin that corrects a 5.64 <!-- claim: fig3_tick_skew_px --> px decade-tick skew."
   - "THE ERASURE BAND SWEPT as the dominant systematic on the Figure 3 refit: free alpha 1.296 <!-- claim: refit_liquid_alpha_band_lo --> to 1.440 <!-- claim: refit_liquid_alpha_band_hi -->, alpha at the printed beta 1.098 <!-- claim: refit_liquid_alpha_beta_fixed_logmetric_lo --> to 1.118 <!-- claim: refit_liquid_alpha_beta_fixed_logmetric_hi --> over both calibrations."
   - "THE FREE REFIT'S ERROR MODEL TESTED: a quadratic term at t = 5.0 <!-- claim: refit_liquid_quadratic_term_z -->, Newey-West standard errors 1.4 <!-- claim: hac_inflation_alpha_min --> to 1.9 <!-- claim: hac_inflation_alpha_max --> times the ordinary ones, and a bootstrap of whole Re bins 2.5 <!-- claim: refit_liquid_cluster_se_inflation_alpha --> times."
@@ -43,25 +43,33 @@ adds: >
   correlation and the figure statistics owe pymrm nothing.
 
 agreement: >
-  Deviation is (model - measured)/measured throughout. The data-free results are
-  the strong ones: eq. (11) re-analysed with eq. (2) returns eq. (12) to
-  1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> on average
-  over 100 <= Re <= 900 with nothing fitted, and the liquid correction stays
-  below 1.39 % <!-- claim: liquid_correction_max_all_Ldp -->. Against the
+  Deviation is (model - measured)/measured throughout. Eq. (11) re-analysed with
+  eq. (2) returns eq. (12) to
+  1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> on average over
+  100 <= Re <= 900 at L/d_p = 10 with the voidage fitted to Figure 2
+  (5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> without the correction); at Re = 10 it
+  overshoots by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> at L/d_p = 5, and more in
+  a longer bed. The correction of a water-like liquid at Re >= 3 is at most
+  1.39 % <!-- claim: liquid_correction_max_all_Ldp -->. Against the
   79 <!-- claim: n_fig2_markers --> Figure 2 markers eq. (12) has a mean absolute
   deviation of 27.2 % <!-- claim: eq12_vs_fig2_mean_abs_dev --> and a bias of
   +9.7 % <!-- claim: eq12_vs_fig2_bias -->, standard error
-  3.6 % <!-- claim: eq12_vs_fig2_bias_se -->; against the
+  3.6 % <!-- claim: eq12_vs_fig2_bias_se -->; eq. (11) has
+  28.7 % <!-- claim: eq11_vs_fig2_mean_abs_dev --> and
+  -3.1 % <!-- claim: eq11_vs_fig2_bias --> on the same markers, and what separates the two is
+  the trend: eq. (11)'s bias changes 39 points <!-- claim: fig2_span_difference --> more from
+  Re < 30 to Re > 300. Against the
   182 <!-- claim: n_fig3_markers --> Figure 3 markers it was fitted on,
   17.6 % <!-- claim: eq12_vs_fig3_mean_abs_dev --> and
   +2.3 % <!-- claim: eq12_vs_fig3_bias -->, standard error
   1.6 % <!-- claim: eq12_vs_fig3_bias_se -->.
 
   With beta held at the printed value the Figure 3 markers return
-  alpha = 1.1000 <!-- claim: refit_liquid_alpha_beta_fixed -->, and between
+  alpha = 1.10 <!-- claim: refit_liquid_alpha_beta_fixed -->, and between
   1.007 <!-- claim: refit_liquid_alpha_beta_fixed_grid_lo --> and
   1.118 <!-- claim: refit_liquid_alpha_beta_fixed_grid_hi --> over every erasure
-  band, both calibrations and three estimators; the free alpha over the same
+  band, both calibrations and three estimators (stability that is no evidence for
+  the printed beta: it is higher still at beta = 0.55); the free alpha over the same
   choices runs from 1.05 <!-- claim: refit_liquid_alpha_free_grid_lo --> to
   1.46 <!-- claim: refit_liquid_alpha_free_grid_hi -->. The free log-log fit gives
   1.344 <!-- claim: refit_liquid_alpha --> / 0.5496 <!-- claim: refit_liquid_beta -->,
@@ -69,7 +77,11 @@ agreement: >
   / 0.584 <!-- claim: refit_liquid_beta_linear_metric -->; the bin-bootstrap 95 %
   interval of alpha, 1.04 <!-- claim: refit_liquid_alpha_cluster_ci_lo --> to
   1.53 <!-- claim: refit_liquid_alpha_cluster_ci_hi -->, contains the printed
-  value. The page does not claim the printed constants are wrong.
+  value, that of beta, 0.508 <!-- claim: refit_liquid_beta_cluster_ci_lo --> to
+  0.599 <!-- claim: refit_liquid_beta_cluster_ci_hi -->, stops just short of the printed 0.6;
+  jointly the pair is not rejected with the bin bootstrap (p = 0.08 <!-- claim: refit_liquid_joint_p_cluster -->,
+  which depends on the bin width) and is rejected with independent errors.
+  The page does not claim the printed constants are wrong.
 
 caveats: >
   NEITHER figure extraction has been confirmed by a maintainer beyond Figure 2's
@@ -88,8 +100,8 @@ caveats: >
   Series identity is not carried on either figure; the fitted marker shape is
   advisory and nothing on the page reads it.
 
-  The bed voidage is inferred from the eq. (11) line drawn in Figure 2, not
-  stated in the paper. L/d_p is swept rather than known. Where a gas bed
+  The bed voidage is fitted to the eq. (11) line drawn in Figure 2, not
+  stated in the paper, and the agreement of eq. (11) with eq. (12) depends on it. L/d_p is swept rather than known. Where a gas bed
   saturates depends on its length: with an outlet resolution of `1e-3`, below
   Re = 85.0 <!-- claim: gas_saturation_Re_Ldp10 --> at L/d_p = 10, nowhere in the
   range at L/d_p = 5.

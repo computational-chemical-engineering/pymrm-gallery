@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Butler–Volmer kinetics, and where its two limits stop being safe"
-# description: "The interfacial charge-transfer law in the form a reactor model uses it, read off Doyle, Fuller and Newman (1993), the exchange current density derived from their own equations, and the overpotential at which the Tafel and linear approximations go wrong by 1, 5 and 10 %."
+# description: "The interfacial charge-transfer law in the form a reactor model uses it, read off Doyle, Fuller and Newman (1993), and the overpotentials at which its linear and Tafel approximations go wrong by 1, 5 and 10 %. The Tafel limit depends only on the sum of the transfer coefficients, the linear one also on their split; in the 1993 cell the porous cathode is deep in the linear range and the lithium foil at its edge."
 # categories: [sec:J, struct:S1, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-07-31
 # ---
@@ -26,6 +26,18 @@
 #
 # **Catalog ID:** `J3.1` · **Structures:** `S1` (algebraic constitutive law) ·
 # **Tier:** T0
+#
+# **The Butler–Volmer law can be replaced by a linear resistance only at small
+# overpotentials and by one exponential (Tafel) only at large ones. With both transfer
+# coefficients 0.5, at the 100 °C of the cell of Doyle, Fuller and Newman, the current is
+# right to 1 % up to 15.8 mV with the linear form and from 148.4 mV with the Tafel form.
+# The Tafel limit depends on the transfer coefficients only through their sum; the linear
+# limit also depends on how that sum is split. In a simulation of that cell at 10 A/m²
+# the lithium foil runs at 24.8 mV, inside the 5 % range of the linear form but not the
+# 1 % range, and this place rests on coefficients of 0.5 for which the paper has no data.
+# The porous cathode averages at most 0.032 mV, and even its local peak at the separator
+# at start-up, 2.01 to 2.19 mV for the two conductivities that the paper's printed numbers
+# give, is at least 7.2 times inside the 1 % range.**
 #
 # Almost every electrochemical reactor model contains one nonlinear algebraic
 # equation that turns a potential difference into a current density. Almost every
@@ -77,13 +89,10 @@
 #
 # Two honest qualifications, neither of which changes that.
 #
-# * **Part of the algebra is already in the repository, unremarked.** `J3.5`'s
-#   `bv_invert` is a closed-form inversion of Eq. 17 whose structure silently
-#   *contains* the reduction derived below: at zero current its root is Eq. 16
-#   exactly, and its exchange prefactor is Eq. 30's. `J3.5` never says so, never
-#   states the $\alpha_a+\alpha_c=1$ condition it depends on, and never uses it as
-#   a check, but a reader who knows that page should know the algebra is not new
-#   to the gallery, only unexamined in it.
+# * **Part of the algebra is already in the repository.** `J3.5`'s `bv_invert`
+#   inverts Eq. 17 in closed form for $\alpha_a=\alpha_c$. At
+#   $\alpha_a=\alpha_c=\tfrac12$ its zero-current root is Eq. 16. `J3.5` does not
+#   derive Eq. 30 from it.
 # * **One number here already exists elsewhere on a different scale.** `J3.5`'s
 #   `C_r_doyle` is the same interfacial-versus-superficial ratio this page uses to
 #   classify the cathode, and reports it as $\sim10^{-4}$ against the $1.0\times
@@ -155,7 +164,7 @@
 # \tag{30}
 # $$
 #
-# Eqs. 16, 17 and 30 are printed in three different places, eleven journal pages
+# Eqs. 16, 17 and 30 are printed in three different places, two journal pages
 # apart in the case of the last two, and are **not** derived from one another in
 # the paper. They therefore constitute an internal identity, and it is the
 # strongest check available here.
@@ -207,9 +216,10 @@
 #    \left(\frac{1}{\alpha_a+\alpha_c}-1\right)$. This is a real constraint on the
 #    model, not an accident of notation, and it is why $\alpha_a+\alpha_c$ appears
 #    rather than $\alpha_a$ alone in the paper's own Eq. 29.
-# 2. **An exchange current density exists only under the same condition.** For
-#    $\alpha_a+\alpha_c\ne1$ the two branches have different prefactors and no
-#    single $i_0$ can be factored out: Eq. 30 would then not be well defined.
+# 2. **Eq. 30 is the exchange current density only under the same condition.** For
+#    $\alpha_a+\alpha_c=n\ne1$ an $i_0$ still exists, about the zero-current potential
+#    of Eq. 17 itself, with $c_s^{\alpha_c/n}(c_T-c_s)^{\alpha_a/n}$ in place of
+#    Eq. 30's factors (`i0_general` in `model.py`). That potential is then not Eq. 16.
 # 3. Doyle's Table II has $\alpha_a=\alpha_c=0.5$, so the condition holds for the
 #    published cell and Eq. 30 is what the paper says it is.
 #
@@ -245,9 +255,10 @@
 # \eta_s = \frac{RT}{\alpha F}\,\operatorname{arcsinh}\!\frac{i}{2i_0}.
 # $$
 #
-# Marquis et al. print both of these (their **Eqs. 1g–1h** for the hyperbolic-sine
-# law and its exchange current density, and their **Eq. 18** for the inversion, in
-# dimensionless form with $\alpha=\tfrac12$), and the `J3.4` page already uses the
+# Marquis et al. print the same law and inversion (their **Eqs. 1g–1h** and
+# **Eq. 18**, the latter in dimensionless form, $\alpha=\tfrac12$) with the factor 2
+# inside the exchange current density: their $j_0$ is $2i_0$ here, so their $j_0$ used
+# as $i_0$ would halve the linear overpotential. The `J3.4` page already uses the
 # inversion for its lithium foil. It is checked below by feeding the closed form
 # forward through the printed Eq. 17.
 
@@ -257,8 +268,8 @@
 # **Assumptions built into the law itself**, all of them stated by Doyle et al.:
 # a single elementary charge-transfer step; potential-independent transfer
 # coefficients; concentrations at the reacting interface, not in the bulk (any
-# mass-transfer resistance is outside the law); an ideal solution, "because
-# activity coefficient data have not been reported"; isothermal operation; and no
+# mass-transfer resistance is outside the law); an ideal solution, because
+# "Activity coefficient data have not been reported" (Appendix A); isothermal operation; and no
 # surface film. The insertion form additionally assumes site-limited kinetics on
 # both sides of the interface, which is where the $(c_{\max}-c)$ and $(c_T-c_s)$
 # factors come from.
@@ -271,13 +282,13 @@
 # at 100 °C, so $RT/F=32.15$ mV rather than the 25.69 mV of room temperature, and
 # every threshold below scales with it. Both are reported.
 #
-# **One thing this page deliberately does not decide.** `J3.4` records an open
-# question about the factor $\nu=2$ in the concentration term of Doyle's Eq. 5:
-# thermodynamics requires it for a 1:1 salt, the printed equation omits it, and the
-# paper's Figure 2 cannot separate the two. That question is about the electrolyte
-# potential, not about the kinetics. Where the cell is solved below it is solved
-# **both ways**, and the kinetic conclusions are reported for both, so nothing here
-# depends on the answer.
+# **One thing this page takes over from `J3.4`: the factor $\nu=2$** in the
+# concentration term of Doyle's Eq. 5. Thermodynamics requires it for a 1:1 salt and
+# the printed equation omits it, so `J3.4` uses it, and so does this page. The
+# published curves may have been computed without it; that is an inference on `J3.4`,
+# not a statement of the paper. The factor is about the electrolyte potential, not the
+# kinetics. The cell is run with the factor 2, and at $I=10$ and $20$ A/m² also with 1:
+# the overpotentials keep their place, the utilisation at the cutoff does not.
 #
 # **Provenance tier 6.** Nothing on this page is compared with a measurement.
 # Doyle's Figure 2 contains no experimental points at all, confirmed by the
@@ -321,7 +332,7 @@ from scipy.sparse.linalg import MatrixRankWarning
 from pymrm.checks import observed_orders
 from gallery_utils import load_data, load_meta, cite_data, load_claims, Claims
 from model import (R_GAS, F_CONST, Kinetics, Cell, kappa_from_delta, first_lobe_peak,
-                   one_root, u_at_level)
+                   one_root, start_front, u_at_level)
 
 warnings.filterwarnings("ignore", category=MatrixRankWarning)
 PAGE_J34 = "J3.4-doyle-fuller-newman"
@@ -356,8 +367,9 @@ J34 = load_claims(PAGE_J34)          # J3.4's committed claims, quoted beside th
 # * **The Bruggeman exponent of the salt flux** is read as $D\varepsilon^{0.5}$
 #   on `J3.4`, which this page's cell inherits; it enters the cell's transport,
 #   not the kinetics.
-# * **The factor $\nu=2$ in Eq. 5** is left open on `J3.4`. The cell is run both
-#   ways below and the kinetic conclusions do not depend on it.
+# * **The factor $\nu=2$ in Eq. 5** is used on `J3.4` because thermodynamics requires
+#   it; the printed equation has 1. The cell is run both ways below: the regime of each
+#   electrode does not depend on it, the utilisation at the cutoff does.
 
 # %%
 par = load_data("doyle-fuller-newman-1993-parameters.csv", page=PAGE_J34)
@@ -967,8 +979,9 @@ print(f"1/kappa + 1/sigma is absent from the ratio; sigma alone would contribute
 # = \frac{RT}{(\alpha_a+\alpha_c)F}\,\ln\!\Big(1+\frac1\varepsilon\Big)\;}
 # $$
 #
-# Two things follow that are worth stating, because they are not what is usually
-# assumed.
+# Two things follow. The first is the usual criterion, that the back reaction is
+# below a stated fraction of the current, made exact: the ratio of the cathodic to the
+# anodic term is $e^{-(\alpha_a+\alpha_c)f\eta_s}$, which does not contain the split.
 #
 # **The threshold does not depend on $\alpha_a$ and $\alpha_c$ separately, only on
 # their sum.** A strongly asymmetric electrode with $\alpha_a=0.15$ reaches the
@@ -1051,7 +1064,7 @@ print("-> the threshold is genuinely independent of how alpha is split.")
 # One trap in computing it, which the code below is explicit about. For
 # $\alpha_a\ne\alpha_c$ the deviation is **not monotonic** in $\eta_s$: the linear
 # form first overshoots the exact law, then crosses back through it, then falls
-# away. So $|\varepsilon_L|-\varepsilon$ has up to four roots, and a bracketing
+# away. So $|\varepsilon_L|-\varepsilon$ has up to three roots, and a bracketing
 # solver handed the whole interval returns one of the later ones. At
 # $\alpha_a=0.3$ taking the last crossing reports the 5 % boundary more than an
 # order of magnitude too far out (both are printed below), in the *unsafe*
@@ -1115,6 +1128,16 @@ print(asym_tab.to_string(index=False, float_format=lambda v: f"{v:10.2f}"))
 LIN_5 = {aa: 1e3 * eta_linear_threshold(0.05, aa, 1 - aa, +1) for aa in (0.5, 0.42, 0.3)}
 claims.value("linear_5pct_alpha0p42_mV", LIN_5[0.42], rtol=1e-6, unit="mV")
 claims.value("linear_5pct_alpha0p3_mV", LIN_5[0.3], rtol=1e-6, unit="mV")
+
+
+def lin5_split(rtf=RTF, aa=0.3):
+    """The 5 % linear threshold at alpha_a = aa, the smaller of the two signs, mV."""
+    return 1e3 * min(eta_linear_threshold(0.05, aa, 1 - aa, s, rtf) for s in (+1, -1))
+
+
+LIN_5_SPLIT = lin5_split()
+claims.value("linear_5pct_alpha0p3_both_signs_mV", LIN_5_SPLIT, rtol=1e-6, unit="mV",
+             note="the smaller of the anodic and the cathodic threshold")
 LIN_NAIVE_MV = 1e3 * eta_linear_threshold(0.05, 0.3, 0.7, crossing="last")
 claims.value("break_linear_threshold_last_crossing_mV", LIN_NAIVE_MV, rtol=1e-6, unit="mV",
              note="the 5 % threshold at alpha_a = 0.3 taken as the last crossing: the trap")
@@ -1231,12 +1254,13 @@ much as on the algebra.
 
 Between the linear threshold and the Tafel threshold lies a band where *neither*
 approximation is within the stated tolerance and the full law is required. At the
-5 % level and $\\alpha_a+\\alpha_c=1$ that band runs from
+5 % level and $\\alpha_a=\\alpha_c=\\tfrac12$ that band runs from
 {GAP[RTF][0]/(1e3*RTF):.1f} $RT/F$ to {GAP[RTF][1]/(1e3*RTF):.1f} $RT/F$: from
 {GAP[RTF][0]:.0f} to {GAP[RTF][1]:.0f} mV at 100 °C, {GAP[RTF_298][0]:.0f} to
-{GAP[RTF_298][1]:.0f} mV at 25 °C. Nothing about that band depends on the electrode,
-the reaction, or the exchange current density: it is a property of the functional
-form and scales only with $RT/F$ and $1/(\\alpha_a+\\alpha_c)$.
+{GAP[RTF_298][1]:.0f} mV at 25 °C. The band does not depend on the exchange current
+density, and it scales with $RT/F$. Its upper edge depends on the electrode only
+through $\\alpha_a+\\alpha_c$; its lower edge also depends on the split, and moves down to
+{LIN_5_SPLIT:.2f} mV at $\\alpha_a=0.3$ and 100 °C, the smaller of the two signs of $\\eta_s$.
 """))
 
 # %%
@@ -1334,13 +1358,16 @@ print("Cell and run() ready.")
 # halts at `v_stop = 1.55` V, below the cutoff $V_{\text{cutoff}}$ the paper
 # states and the parameter file carries; that margin exists so the stepper has
 # somewhere to go, not because the cell is meant to be operated there.
-# Every envelope number below is therefore read at $V_{\text{cutoff}}$, which is
+# Every envelope number below is therefore the largest value of the run up to
+# $V_{\text{cutoff}}$ or $u=0.80$, whichever comes first (the maxima are the same
+# when the run is read to the cutoff), which is
 # what `J3.4` does with the same runs, and the march endpoint is printed beside it
 # and labelled as the stepper artefact it is.
 
 # %%
 # Read at the paper's own cutoff, which is a loaded parameter, not a typed one.
 V_CUT = P["V_cutoff"]
+LATE = 10.0          # s: the start-up transient of the cathode peak is over by then
 
 
 def envelope(I, par=None, level=V_CUT, **kw):
@@ -1350,8 +1377,12 @@ def envelope(I, par=None, level=V_CUT, **kw):
     r = run(I, par, **kw)[0]
     u_cut = u_at_level(r[:, 0], r[:, 1], level)
     m = r[:, 0] <= min(0.80, u_cut)
+    k = int(np.flatnonzero(m)[np.argmax(r[m, 4])])      # the row of the largest peak
     return {"u_cut": u_cut, "mean": float(r[m, 7].max()), "peak": float(r[m, 4].max()),
-            "anode": float(r[m, 6].max()), "peak_full": float(r[:, 4].max()),
+            "t_peak": float(r[k, 2]), "peak_late": float(r[m & (r[:, 2] > LATE), 4].max()),
+            "peak_cut": float(np.interp(u_cut, r[:, 0], r[:, 4])),
+            "t_cut": float(np.interp(u_cut, r[:, 0], r[:, 2])),
+            "anode": float(r[m, 6].max()), "peak_past": float(r[r[:, 0] > u_cut, 4].max()),
             "u_end": float(r[-1, 0]), "v_end": float(r[-1, 1]),
             "u19": u_at_level(r[:, 0], r[:, 1], 1.9) if r[:, 1].min() < 1.9 else np.nan}
 
@@ -1367,20 +1398,36 @@ env_tab = pd.DataFrame([{
     "I / A m-2": I, "i_loc/i_0 if uniform": (I / (a_spec * dc)) / i0_init,
     f"u at {V_CUT} V cutoff": e["u_cut"], "cathode mean |eta_s| / mV": 1e3 * e["mean"],
     "cathode peak |eta_s| / mV": 1e3 * e["peak"], "anode eta_s1 / mV": 1e3 * e["anode"],
-    "cathode peak PAST the cutoff / mV": 1e3 * e["peak_full"],
+    "at t / s": e["t_peak"], "cathode peak AT the cutoff / mV": 1e3 * e["peak_cut"],
+    "cathode peak PAST the cutoff / mV": 1e3 * e["peak_past"],
     "march endpoint u (v_stop=1.55)": e["u_end"]} for I, e in ENV.items()])
 print()
 print(env_tab.to_string(index=False, float_format=lambda v: f"{v:12.4g}"))
 
 ETA_CATH_10, ETA_CATH_MEAN_10, ETA_AN_10 = ENV[10.0]["peak"], ENV[10.0]["mean"], ENV[10.0]["anode"]
 ETA_AN_20, ETA_CATH_20 = ENV[20.0]["anode"], ENV[20.0]["peak"]
-ETA_CATH_20_FULL, U_END_20, V_END_20 = ENV[20.0]["peak_full"], ENV[20.0]["u_end"], ENV[20.0]["v_end"]
+ETA_CATH_20_PAST, U_END_20, V_END_20 = ENV[20.0]["peak_past"], ENV[20.0]["u_end"], ENV[20.0]["v_end"]
 U19_20 = ENV[20.0]["u19"]
 claims.value("cell_cathode_mean_eta_s_mV", 1e3 * ETA_CATH_MEAN_10, rtol=1e-3, unit="mV")
 claims.value("cell_cathode_peak_eta_s_mV", 1e3 * ETA_CATH_10, rtol=1e-3, unit="mV")
 claims.value("cell_anode_eta_s_I10_mV", 1e3 * ETA_AN_10, rtol=1e-3, unit="mV")
 claims.value("cell_anode_eta_s_I20_mV", 1e3 * ETA_AN_20, rtol=1e-3, unit="mV")
-claims.value("cell_cathode_peak_I20_cutoff_mV", 1e3 * ETA_CATH_20, rtol=1e-3, unit="mV")
+claims.value("cell_cathode_peak_I20_cutoff_mV", 1e3 * ETA_CATH_20, rtol=1e-3, unit="mV",
+             note="largest value up to the cutoff: the first time step, not the cutoff")
+claims.value("peak_I20_time_s", ENV[20.0]["t_peak"], rtol=1e-6, unit="s")
+claims.value("cathode_peak_at_cutoff_I20_mV", 1e3 * ENV[20.0]["peak_cut"], rtol=1e-2, unit="mV")
+
+
+# the start-up value at the separator for t -> 0 has a closed form (model.start_front)
+def start(I, par=None, law="linear"):
+    """model.start_front at current I (par: parameter overrides)."""
+    return start_front(kin if not par else Kinetics({**P, **par}), KAPPA, I, law)
+
+
+START = {I: start(I) for I in runs}
+claims.value("eta_front_start_I10_mV", 1e3 * START[10.0]["eta"], rtol=1e-6, unit="mV")
+claims.value("eta_front_start_I20_mV", 1e3 * START[20.0]["eta"], rtol=1e-6, unit="mV")
+claims.value("start_local_over_mean", START[10.0]["crowding"], rtol=1e-6)
 claims.value("u_cutoff_I20", U_CUT[20.0], rtol=1e-3)
 claims.value("u_cutoff_I10", U_CUT[10.0], rtol=1e-3)
 claims.value("u_1p9V_I20", U19_20, rtol=1e-3)
@@ -1388,10 +1435,12 @@ claims.bound("u_cutoff_I10_vs_J34_abs", abs(U_CUT[10.0] - J34["u_at_cutoff_I10"]
              basis="chosen", note="the same cell and cutoff on J3.4; its run and readout differ")
 print()
 print("The cathode PEAK sits in the first cell next to the separator, where the "
-      "reaction crowds,\nand in the first TIME STEP. It is a boundary layer in both, "
-      "it is converged in\nneither, and Validation quantifies each - together with "
-      "the sustained value that\nthe cathode runs at once the initial transient has "
-      "decayed, which is stable.\nThe cell-averaged value is not grid-sensitive, and "
+      "reaction crowds,\nand in the first TIME STEP. Its limit for t -> 0 is "
+      f"(RT/F) I/(a delta_c i_0) nu coth(nu)\n= {1e3*START[10.0]['eta']:.2f} mV at I = 10 and "
+      f"{1e3*START[20.0]['eta']:.2f} mV at I = 20 (nu = {START[10.0]['nu']:.1f}, Doyle's Eq. 29 "
+      "with this page's\nconductivity). Validation shows how slowly the cell approaches it, "
+      "together with the\nsustained value after the transient, which is stable. "
+      "The cell-averaged value is not grid-sensitive, and "
       "all of them are reported.")
 
 # Reconcile against the stated results loaded from J3.4, rather than restating
@@ -1429,12 +1478,18 @@ print(f"  I = 10 A/m2 at the same cutoff     : u = {U_CUT[10.0]:.4f}   "
 # uniform (Doyle's own $\nu$ says the ohmic drop dominates, so it crowds towards
 # the separator), and the solve measures the real peak rather than assuming
 # uniformity, but even the peak leaves $|\eta_s| \ll RT/F$. Doyle says as much in
-# words, $k_2$ was "set equal to a value corresponding to a nearly reversible
+# words, $k_2$ was set equal to "a value corresponding to a nearly reversible
 # situation", and this puts a number on it.
 #
 # **The lithium foil is at the edge of it.** It is flat, so its current density is
 # the cell's, $I$, against $i_{o1}$. At $I=20$ it is past the 5 % linear threshold
-# and heading for the 10 % one.
+# and heading for the 10 % one. **That place depends on
+# $\alpha_a=\alpha_c=0.5$**, which Table II marks as having no data, as it does $k_2$.
+# The cell below prints the range of $\alpha_a$ for which the foil is inside the 5 %
+# window at each current. The cathode's place hangs much less on the split: at the same
+# exchange current density and $I=10$ it is inside the 5 % window for every split, also
+# at start-up; at $I=20$ the start-up value leaves it for $\alpha_a$ below
+# the lower limit or above the upper limit printed below.
 #
 # The cell after next substitutes each limit law in turn: linearising the cathode
 # kinetics leaves the cell potential unchanged to within the solver tolerance,
@@ -1442,10 +1497,9 @@ print(f"  I = 10 A/m2 at the same cutoff     : u = {U_CUT[10.0]:.4f}   "
 # catastrophically at the cathode, where $i\ll i_0$ is exactly the regime Tafel is
 # not for.
 #
-# At $I=20$ the cell is transport-limited and collapses, and the cathode peak
-# overpotential rises as the electrolyte depletes and $i_0$ falls with it. That
-# collapse is read at Doyle's own cutoff; the cell below prints where it lands and
-# what the peak is there.
+# At $I=20$ the cell is transport-limited and collapses. The cathode peak falls after
+# the first seconds and rises again as the electrolyte depletes and $i_0$ falls with
+# it; the cell below prints it at start-up and at the cutoff.
 
 # %%
 print("Cathode, at the peak |eta_s| the solve finds (I = 10 A/m2):")
@@ -1468,6 +1522,22 @@ for I in (5.0, 10.0, 20.0):
                "linear / mV": 1e3 * li, "linear error / mV": 1e3 * (li - ex),
                "Tafel / mV": 1e3 * ta, "Tafel error / mV": 1e3 * (ta - ex)})
 an_tab = pd.DataFrame(an)
+
+
+def foil_alpha(I, dev, i01=None):
+    """alpha_a (alpha_c = 1 - alpha_a) at which the linear current on the foil is off by
+    dev: e^(aa x) - e^(-ac x) = I/i_o1 at x = (1 + dev) I/i_o1, solved for aa."""
+    r_ = I / (P["i_0_1"] if i01 is None else i01)
+    x = (1.0 + dev) * r_
+    return float(np.log(r_ / -np.expm1(-x)) / x)
+
+
+def split_err(eta):
+    """Largest linear-limit error at overpotential eta over all splits, alpha_a in [0, 1]:
+    the deviation is monotonic in alpha_a, so it is the larger of the two ends."""
+    x = eta / RTF
+    return float(max(x / -np.expm1(-x) - 1.0, 1.0 - x / np.expm1(x)))
+
 print(an_tab.to_string(index=False, float_format=lambda v: f"{v:10.3f}"))
 LIN_ANODE_20 = float(an_tab.loc[an_tab["I / A m-2"] == 20.0,
                                 "linear error / mV"].iloc[0])
@@ -1496,6 +1566,35 @@ def separation(an10=None, cath_mean10=None):
                           / (ETA_CATH_MEAN_10 if cath_mean10 is None else cath_mean10)))
 
 
+FOIL_ALPHA = {I: (foil_alpha(I, 0.05), foil_alpha(I, -0.05)) for I in (10.0, 20.0)}
+
+
+def split_limits(eta, tol=0.05):
+    """alpha_a range in which the linear current at eta is within tol of the exact law:
+    x / (e^(aa x) - e^(-(1-aa) x)) - 1 = +-tol, x = F eta / RT, solved for aa in (0, 1).
+    Returns (0, 1) when the whole range is inside."""
+    from scipy.optimize import brentq
+    x = eta / RTF
+    err = lambda aa: x / (np.exp(aa * x) - np.exp(-(1.0 - aa) * x)) - 1.0   # noqa: E731
+    if max(abs(err(0.0)), abs(err(1.0))) <= tol:
+        return 0.0, 1.0
+    return (brentq(lambda aa: err(aa) - tol, 0.0, 1.0), brentq(lambda aa: err(aa) + tol, 0.0, 1.0))
+
+
+SPLIT_LIM = {I: split_limits(START[I]["eta"]) for I in (10.0, 20.0)}
+SPLIT_ERR = split_err(START[10.0]["eta"])
+claims.value("foil_alpha_lo_5pct", FOIL_ALPHA[10.0][0], rtol=1e-6)
+claims.value("foil_alpha_hi_5pct", FOIL_ALPHA[10.0][1], rtol=1e-6)
+claims.value("cathode_start_err_any_split", SPLIT_ERR, rtol=1e-6)
+print("  with alpha_a + alpha_c = 1 the foil is inside the 5 % window only for alpha_a "
+      "between\n    " + ", ".join(f"{lo_:.2f} and {hi_:.2f} at I = {I:.0f}"
+                                 for I, (lo_, hi_) in FOIL_ALPHA.items())
+      + " (Table II marks both coefficients as having no data)")
+print(f"  the cathode at its start-up value, {1e3*START[10.0]['eta']:.2f} mV, with the same "
+      f"i_0: linear error at most {100*SPLIT_ERR:.1f} % for any split at I = 10")
+print(f"  at I = 20 the start-up value is {1e3*START[20.0]['eta']:.2f} mV and the cathode is inside "
+      f"the 5 % window only for alpha_a between {SPLIT_LIM[20.0][0]:.2f} and {SPLIT_LIM[20.0][1]:.2f} "
+      f"(at I = 10: {SPLIT_LIM[10.0][0]:.2f} to {SPLIT_LIM[10.0][1]:.2f}, every split)")
 ETA_SEP_DECADES = separation()
 ETA_SEP_DECADES_PEAK = float(np.log10(ETA_AN_10 / ETA_CATH_10))
 claims.value("eta_separation_decades", ETA_SEP_DECADES, rtol=1e-3)
@@ -1507,19 +1606,45 @@ print(f"  separation between the two electrodes at I = 10: "
       f"{ETA_SEP_DECADES:.2f} decades on the cell-averaged cathode value, "
       f"{ETA_SEP_DECADES_PEAK:.2f} on its peak")
 
+# The paper prints nu = 68 (p. 1530); the page's own nu is the one of Eq. 29 with the
+# conductivity of the Eq. 28 route. The limit and its margin are given for both.
+def start_printed_nu(par=None, I=10.0):
+    """Start-up limit (V) of the cathode overpotential at I with nu = the printed value:
+    (RT/F) I nu / (a delta_c i_0), with i_0 of Eq. 30 at the initial state."""
+    k = kin if not par else Kinetics({**P, **par})
+    i0_ = float(k.i0_eq30(P["c_0"], P["u_0"] * P["c_T"]))
+    return k.rtf * I / (a_spec * dc * i0_) * S["nu"]
+
+
+ETA_START_NU68 = 1e3 * start_printed_nu()
+THR_1PCT = thr[0.01]                  # V; `thr` is rebound further down
+MARGIN_START_NU68 = 1e3 * THR_1PCT / ETA_START_NU68
+claims.value("eta_front_start_nu_printed_mV", ETA_START_NU68, rtol=1e-6, unit="mV")
+claims.value("margin_start_nu_printed", MARGIN_START_NU68, rtol=1e-6)
+print(f"start-up limit at I = 10 with the printed nu = {S['nu']:.0f}: {ETA_START_NU68:.2f} mV, "
+      f"{MARGIN_START_NU68:.1f} times inside the 1 % threshold (this page's nu = "
+      f"{START[10.0]['nu']:.1f}: {1e3*START[10.0]['eta']:.2f} mV, "
+      f"{thr[0.01]/START[10.0]['eta']:.1f} times)")
+
+FINE_20 = envelope(20.0, n_s=48, n_c=96, dt_scale=0.5)   # twice the grid, half the step
 display(Markdown(f"""
 **The $I=20$ collapse, read at the cutoff.** The cell reaches
 $V={V_CUT}$ V, Doyle's stated cutoff, loaded from the `J3.4` parameter file, at
 $u={U_CUT[20.0]:.4f}$, and crosses 1.9 V at $u={U19_20:.4f}$. Doyle p. 1529 says
 the potential "drops sharply when about 30 % of the cathode material is utilized",
 and `u_at_sharp_drop = {S['u_at_sharp_drop']:.2f}` sits in the stated-results file
-loaded at the top of this page. Inside that envelope the cathode peak
-overpotential reaches **{1e3*ETA_CATH_20:.3f} mV**, still
-{thr[0.01]/ETA_CATH_20:.1f} times inside the 1 % linear window and
-{thr[0.05]/ETA_CATH_20:.1f} times inside the 5 % one. The march itself runs on to
+loaded at the top of this page. Inside that envelope the largest cathode
+overpotential is again the start-up value: {1e3*ETA_CATH_20:.3f} mV at
+{ENV[20.0]["t_peak"]:.2f} s on this grid and step, and **{1e3*START[20.0]["eta"]:.2f} mV** in
+the closed form for $t\\to0$, {thr[0.01]/START[20.0]["eta"]:.1f} times inside the 1 %
+linear window and {thr[0.05]/START[20.0]["eta"]:.1f} times inside the 5 % one. After
+{LATE:.0f} s it stays at or below {1e3*ENV[20.0]["peak_late"]:.2f} mV, and at the cutoff, at
+{ENV[20.0]["t_cut"]:.0f} s, it is **{1e3*ENV[20.0]["peak_cut"]:.3f} mV**
+({1e3*FINE_20["peak_cut"]:.3f} mV at half the step on twice the grid). The march itself runs on to
 $u={U_END_20:.4f}$ at $V={V_END_20:.3f}$ V, where `v_stop` stops the stepper,
 {1e3*(V_CUT-V_END_20):.0f} mV past the published cutoff and outside the operating
-envelope; the cathode peak over that whole run is {1e3*ETA_CATH_20_FULL:.1f} mV.
+envelope; past the cutoff the cathode peak rises to {1e3*ETA_CATH_20_PAST:.2f} mV
+({1e3*FINE_20["peak_past"]:.2f} mV on the finer grid and step, so not converged).
 The largest kinetic overpotential in these runs is the lithium foil's at $I=20$,
 {1e3*ETA_AN_20:.1f} mV.
 """))
@@ -1527,7 +1652,7 @@ The largest kinetic overpotential in these runs is the lithium foil's at $I=20$,
 # %% [markdown]
 # ### Superficial or interfacial? The factor that decides the regime
 #
-# The classification above uses the **interfacial** current density,
+# The classification above uses the **interfacial** current density, on average
 # $I/(a\delta_c)$, and that is the physically correct one. It is worth putting a
 # number on what the distinction is worth here, because the dramatic version of the
 # warning, that ignoring $a\delta_c$ would put this cathode in the Tafel regime,
@@ -1564,12 +1689,20 @@ print(f"  linear error, superficial reading  = "
 e_int = RTF / alpha * np.arcsinh(i_int / (2 * i0_init))
 print(f"  linear error, interfacial reading  = "
       f"{100*abs(alpha*f_RT*e_int/np.sinh(alpha*f_RT*e_int)-1):.3g} %")
+FRONT_T5 = start(i_taf5, law="full")["eta"]
 print("Both are inside every tolerance on this page. The factor would decide the "
       "verdict only")
 print(f"at about {i_taf5/i_sup:.0f} x this current, where the superficial reading "
       "reaches the Tafel boundary")
-print("while the interface is still linear - which is exactly when getting it "
-      "wrong costs something.")
+print("while the average over the interface is still linear.")
+print(f"The average is not enough either. At start-up the reaction crowds against the "
+      f"separator, where\nthe local value is nu coth(nu) = {START[10.0]['crowding']:.0f} times "
+      f"the one at I/(a delta_c). At {i_taf5/i_sup:.0f} x this current that\nis "
+      f"{1e3*FRONT_T5:.1f} mV for t -> 0 with the full law, past the 5 % linear threshold "
+      f"({1e3*thr[0.05]:.1f} mV), while\nthe average is "
+      f"{1e3*2*RTF*np.arcsinh(i_taf5/(a_spec*dc)/(2*i0_init)):.2f} mV.")
+claims.value("front_start_at_headroom_mV", 1e3 * FRONT_T5, rtol=1e-6, unit="mV",
+             note="t -> 0 at the current where the superficial reading is 5 % from Tafel")
 A_DELTA_C = float(a_spec * dc)
 
 
@@ -1808,7 +1941,8 @@ plt.show()
 # the separator, and **in the very first time step**: the cell prints the step
 # index and the time. It is therefore a boundary layer in $t$ as much as in $x$, it
 # grows under *both* refinements, and a grid ladder at fixed `dt` cannot bound it.
-# So the margin argument is made at the corner where **both** knobs are refined
+# So the margin argument is made on its limit for $t\to0$, which has a closed form,
+# and the cell is shown to approach that limit when **both** knobs are refined
 # together. And the *sustained* peak, the largest $|\eta_s|$ once that initial
 # transient has decayed, is printed beside it, because that one is stable across
 # the whole refinement box and is the number a reader should carry away.
@@ -1876,7 +2010,7 @@ print()
 print("ALL THREE of these spreads are SPATIAL ONLY. march() sets dt and dt_max from")
 print("the current alone, so every row above was computed at the same temporal")
 print("error, and none of the three says anything about it. The next cell measures")
-print("it, and the margin quoted here is re-made there under both knobs at once.")
+print("it, and the margin of the peak is made after that, on its limit for t -> 0.")
 
 # %%
 # ---- the knob the ladder above holds fixed ----------------------------------
@@ -1954,7 +2088,7 @@ print(f"So on the cell potential the temporal error is {DT_V_ERR/GRID_V:.1f}x th
 print(f"overpotential it is {DT_ETA_MEAN/GRID_ETA_MEAN:.1f}x. On both quantities that "
       "converge, the larger of")
 print("the two numerical errors is the temporal one. The peak is the exception and is")
-print("not converged in either knob; it is taken apart below.")
+print("not converged in either knob; it is taken apart below, with its limit for t -> 0.")
 print(f"J3.4, the same cell and schedule, commits a dt spread of {J34['dt_spread_mV']:.3f} mV "
       f"(its dt_spread_mV).")
 print()
@@ -1992,7 +2126,8 @@ claims.exact("peak_eta_at_first_step", kpk == 0)
 claims.value("peak_eta_time_s", prod[kpk, 2], rtol=1e-6, unit="s")
 claims.value("discharge_time_s", prod[-1, 2], rtol=1e-3, unit="s")
 print("  -> it is the FIRST time step. The peak is the initial transient at the")
-print("     separator face, and it is resolved by dt as much as by dx. That is why")
+print("     separator face (the paper credits Pollard and Newman with showing this spike in")
+print("     the limit of fast kinetics), and it is resolved by dt as much as by dx. That is why")
 print("     it moves under both knobs and is converged under neither.")
 print()
 
@@ -2014,6 +2149,7 @@ CORNER_PEAK = corner()
 PROD_PEAK = float(1e3 * prod[mprod, 4].max())
 claims.value("corner_peak_eta_mV", CORNER_PEAK, rtol=1e-3, unit="mV")
 claims.value("corner_peak_margin_factor", corner_margin(), rtol=1e-3)
+claims.value("corner_peak_time_s", CORNER[0, 2], rtol=1e-6, unit="s")
 claims.value("grid_peak_finest_mV", max(ep), rtol=1e-3, unit="mV")
 claims.value("dt_peak_finest_mV", dp_[-1], rtol=1e-3, unit="mV")
 print(f"{'peak |eta_s| / mV':38}{'value':>10}{'margin to the 1 % threshold':>30}")
@@ -2027,11 +2163,40 @@ print(f"  (1 % linear-limit threshold = {THR_1PCT:.3f} mV)")
 print()
 print(f"Refining both knobs together moves the peak by a factor "
       f"{CORNER_PEAK/PROD_PEAK:.2f} from the")
-print(f"published value and takes the margin from {THR_1PCT/PROD_PEAK:.1f}x to "
-      f"{CORNER_MARGIN:.1f}x. It is still an order of")
-print("magnitude, so the classification of the cathode as deep inside the linear")
-print("window survives, but the honest margin is the smaller one, and it is the")
-print("number the caveats quote.")
+print(f"production value ({prod[kpk, 2]:.2f} s after the start) to the one at "
+      f"{CORNER[0, 2]:.3f} s. The start-up value still")
+print("rises as the step shrinks, so neither is the margin; the limit for t -> 0 is.")
+print()
+
+
+# the first step alone, on a fine grid, at two step sizes, against the closed form
+def start_ratio(I=I_REF, dts=1e-3, n_s=400, n_c=1600):
+    """Peak |eta_s| after one implicit-Euler step over the closed form for t -> 0, and
+    the time of that step in s."""
+    r_ = run(I, n_s=n_s, n_c=n_c, dt_scale=dts, max_steps=1)[0]
+    return float(r_[0, 4] / start(I)["eta"]), float(r_[0, 2])
+
+
+def start_margin(par=None):
+    """Margin of the t -> 0 value at I_REF to the 1 % linear threshold."""
+    return THR_1PCT / (1e3 * start(I_REF, par)["eta"])
+
+
+print("First step alone on fine grids, against (RT/F) I/(a delta_c i_0) nu coth(nu):")
+print(f"{'I / A m-2':>10}{'cells':>11}{'t / s':>11}{'peak / mV':>12}{'closed form / mV':>18}{'ratio':>8}")
+for I in (10.0, 20.0):
+    for n_s, n_c, dts in ((200, 800, 1e-2), (200, 800, 1e-3), (400, 1600, 1e-3)):
+        q_, t_ = start_ratio(I, dts, n_s, n_c)
+        print(f"{I:10.0f}{f'{n_s}+{n_c}':>11}{t_:11.2e}{1e3*q_*START[I]['eta']:12.4f}{1e3*START[I]['eta']:18.4f}{q_:8.4f}")
+claims.value("start_cell_over_closed_form", start_ratio()[0], rtol=1e-3)
+START_MARGIN = start_margin()
+claims.value("margin_start_1pct", START_MARGIN, rtol=1e-6)
+NU_ = START[10.0]["nu"]
+print(f"The cell approaches the closed form from below as grid and step are refined. What is left "
+      f"on the\nlast line is the half cell between the separator face and the first cell centre, "
+      f"where the\nclosed form has {np.cosh(NU_*(1 - 0.5/1600))/np.cosh(NU_):.4f} of its value "
+      f"at the face. At I = 10 the limit is\n{1e3*START[10.0]['eta']:.2f} mV, a margin of {START_MARGIN:.1f}x to the 1 % "
+      f"threshold; at I = 20 it is {1e3*START[20.0]['eta']:.2f} mV, {THR_1PCT/(1e3*START[20.0]['eta']):.1f}x.")
 print()
 
 # the sustained value: what the cathode runs at once the initial spike has gone
@@ -2103,7 +2268,7 @@ print("measured above, so this is an error class worth being able to see.")
 # %% [markdown]
 # #### What `Cell` does not carry
 #
-# Three differences from `J3.4`'s cell, all latent: nothing on this page depends
+# Four differences from `J3.4`'s cell, all latent: nothing on this page depends
 # on any of them.
 #
 # * **`march` has no `record` / `t_stop` snapshot machinery.** On `J3.4` that
@@ -2117,15 +2282,17 @@ print("measured above, so this is an error class worth being able to see.")
 # * **`eps` and `delta_c` come from the parameter dictionary, not constructor
 #   arguments.** `J3.4` exposes them; this page passes a modified parameter
 #   dictionary instead. *Reuse* below sends a reader to `J3.4` for the reactor.
+# * **The foil's salt concentration is read at the first cell centre** (`c[0]`),
+#   where `J3.4` takes it at the face; the cutoff utilisations agree to 1.1e-5.
 
 # %% [markdown]
-# ### The `J3.4` open question does not touch any of this
+# ### The factor in Eq. 5 moves the cutoff, not the regimes
 #
-# `J3.4` records an unresolved question about the factor $\nu=2$ in the
-# concentration term of Doyle's Eq. 5, and deliberately does not take a side. That
-# term is in the electrolyte potential equation, not in the kinetics, so it should
-# not move the overpotentials. "Should not" is not a check, so the cell is run both
-# ways.
+# The page uses $\nu=2$ in the concentration term of Doyle's Eq. 5, as `J3.4` does,
+# because thermodynamics requires it; the printed equation has 1, and the published
+# curves may have been computed with that. The term is in the electrolyte potential
+# equation, not in the kinetics, so it should not move the overpotentials much. "Should not" is not a check, so the cell is run
+# both ways, at $I=10$ and at $I=20$ A/m².
 
 # %%
 def nu_sens(nu_alt=1.0):
@@ -2146,8 +2313,24 @@ claims.value("nu_factor_eta_sensitivity_frac", NU_ETA, rtol=1e-3)
 claims.value("nu_factor_V_shift_mV", 1e3 * NU_V, rtol=1e-3, unit="mV")
 print(f"\nthe nu = 2 question moves the cell potential by {1e3*NU_V:.1f} mV "
       f"and the peak overpotential by {100*NU_ETA:.2f} %.")
-print("The regime classification of both electrodes is unchanged either way, so "
-      "nothing on this page depends on how that question is settled.")
+
+
+def nu_cutoff(I, nu_alt=1.0):
+    """Utilisation at the cutoff with nu_factor nu_alt, and its shift from factor 2."""
+    u_alt = envelope(I, **({} if nu_alt == 2.0 else {"nu_factor": nu_alt}))["u_cut"]
+    return u_alt, float(u_alt - U_CUT[I])
+
+
+NU_CUT = {I: nu_cutoff(I) for I in (10.0, 20.0)}
+for I, (u_alt, du_) in NU_CUT.items():
+    claims.value(f"nu_factor_u_cutoff_shift_I{I:.0f}", du_, rtol=1e-2)
+    print(f"cutoff utilisation at I = {I:.0f} A/m2: {U_CUT[I]:.4f} with the factor 2, "
+          f"{u_alt:.4f} with 1;\n  with 1 the cathode mean |eta_s| reaches "
+          f"{1e3*envelope(I, nu_factor=1.0)['mean']:.3f} mV and the foil "
+          f"{1e3*envelope(I, nu_factor=1.0)['anode']:.2f} mV, with 2 {1e3*ENV[I]['mean']:.3f} "
+          f"and {1e3*ENV[I]['anode']:.2f} mV")
+print("The regime of both electrodes is unchanged either way. The cutoff utilisations "
+      "printed\nabove are for the factor 2.")
 
 # %% [markdown]
 # ### The defect-injection table
@@ -2222,7 +2405,8 @@ ROWS = [
         "eta_tafel_1pct_mV": lambda: thresholds(RTF_298)["tafel1"],
         "eta_linear_5pct_mV": lambda: thresholds(RTF_298)["lin5"],
         "eta_linear_1pct_mV": lambda: thresholds(RTF_298)["lin1"],
-        "linear_5pct_alpha0p42_mV": lambda: 1e3 * eta_linear_threshold(0.05, 0.42, 0.58, +1, RTF_298)}),
+        "linear_5pct_alpha0p42_mV": lambda: 1e3 * eta_linear_threshold(0.05, 0.42, 0.58, +1, RTF_298),
+        "linear_5pct_alpha0p3_both_signs_mV": lambda: lin5_split(RTF_298)}),
     ("sqrt(24 eps) written as sqrt(12 eps)", {"linear_sym_asymptote_rel": lambda: sym_asymptote(12.0)}),
     ("asymmetric asymptote applied at alpha_a = 0.42", {
         "linear_asym_asymptote_rel": lambda: asym_asymptote((0.1, 0.2, 0.3, 0.42))}),
@@ -2256,7 +2440,14 @@ ROWS = [
             pick("k2s", i0_k2, "i0") / (I_REF / (a_spec * dc))),
         "cell_cathode_mean_eta_s_mV": lambda: 1e3 * pick("k2e", env_k2, "mean"),
         "cell_cathode_peak_eta_s_mV": lambda: 1e3 * pick("k2e", env_k2, "peak"),
-        "eta_separation_decades": lambda: separation(cath_mean10=pick("k2e", env_k2, "mean"))}),
+        "eta_separation_decades": lambda: separation(cath_mean10=pick("k2e", env_k2, "mean")),
+        "eta_front_start_I10_mV": lambda: 1e3 * start(10.0, K2_HALF)["eta"],
+        "eta_front_start_I20_mV": lambda: 1e3 * start(20.0, K2_HALF)["eta"],
+        "start_local_over_mean": lambda: start(10.0, K2_HALF)["crowding"],
+        "margin_start_1pct": lambda: start_margin(K2_HALF),
+        "cathode_start_err_any_split": lambda: split_err(start(10.0, K2_HALF)["eta"]),
+        "front_start_at_headroom_mV": lambda: 1e3 * start(
+            I_REF * pick("k2s", i0_k2, "headroom"), K2_HALF, "full")["eta"]}),
     ("i_o1 of the foil halved", {
         "cell_anode_eta_s_I10_mV": lambda: 1e3 * pick("i10", env_i01[10.0], "anode"),
         "cell_anode_eta_s_I20_mV": lambda: 1e3 * pick("i20", env_i01[20.0], "anode"),
@@ -2266,11 +2457,14 @@ ROWS = [
         "foil_I20_over_linear_1pct": lambda: 1e3 * pick("i20", env_i01[20.0], "anode") / thr_i01(0.01),
         "linear_anode_dV_I20_mV": lambda: 1e3 * abs(anode_shift(20.0, "linear", i01=P["i_0_1"] / 2)),
         "linear_anode_dV_I10_mV": lambda: 1e3 * abs(anode_shift(10.0, "linear", i01=P["i_0_1"] / 2)),
-        "eta_separation_decades": lambda: separation(an10=pick("i10", env_i01[10.0], "anode"))}),
+        "eta_separation_decades": lambda: separation(an10=pick("i10", env_i01[10.0], "anode")),
+        "foil_alpha_lo_5pct": lambda: foil_alpha(10.0, 0.05, P["i_0_1"] / 2),
+        "foil_alpha_hi_5pct": lambda: foil_alpha(10.0, -0.05, P["i_0_1"] / 2)}),
     ("electrolyte diffusivity halved", {
         "u_cutoff_I20": lambda: pick("D20", env_D[20.0], "u_cut"),
         "u_1p9V_I20": lambda: pick("D20", env_D[20.0], "u19"),
         "cell_cathode_peak_I20_cutoff_mV": lambda: 1e3 * pick("D20", env_D[20.0], "peak"),
+        "cathode_peak_at_cutoff_I20_mV": lambda: 1e3 * pick("D20", env_D[20.0], "peak_cut"),
         "u_cutoff_I10": lambda: pick("D10", env_D[10.0], "u_cut"),
         "u_cutoff_I10_vs_J34_abs": lambda: abs(pick("D10", env_D[10.0], "u_cut")
                                                - J34["u_at_cutoff_I10"]),
@@ -2314,13 +2508,23 @@ ROWS = [
         "dt_V_spread_mV": lambda: 1e3 * pick("dk2", lambda: dt_study(K2_HALF), "V")}),
     ("newton tolerance 1e-4 in the dt ladder", {
         "dt_finest_over_roundoff": lambda: pick("dnt", lambda: dt_study(newton_tol=1e-4), "margin")}),
-    ("corner taken at 4x instead of 8x", {"corner_peak_eta_mV": lambda: corner(48, 96, 0.25)}),
+    ("corner taken at 4x instead of 8x", {
+        "corner_peak_eta_mV": lambda: corner(48, 96, 0.25),
+        "corner_peak_time_s": lambda: run(I_REF, n_s=48, n_c=96, dt_scale=0.25,
+                                          max_steps=5000)[0][0, 2]}),
+    ("start-up step left at the production size", {
+        "start_cell_over_closed_form": lambda: start_ratio(dts=1.0)[0]}),
+    ("k_2 halved in the start-up limit at the printed nu", {
+        "eta_front_start_nu_printed_mV": lambda: 1e3 * start_printed_nu(K2_HALF),
+        "margin_start_nu_printed": lambda: THR_1PCT / start_printed_nu(K2_HALF)}),
     ("margin taken to the 5 % threshold", {"corner_peak_margin_factor": lambda: corner_margin(0.05)}),
     ("first-step transient kept in the sustained peak", {
         "sustained_peak_eta_mV": lambda: sustained_study(0.0)["peak"],
         "sustained_peak_box_spread_frac": lambda: sustained_study(0.0)["spread"],
         "peak_eta_at_first_step": lambda: peak_step(SUS_CUT) == 0}),
-    ("production time step halved", {"peak_eta_time_s": lambda: dt_run(0.5)[0][kpk, 2]}),
+    ("production time step halved", {
+        "peak_eta_time_s": lambda: dt_run(0.5)[0][kpk, 2],
+        "peak_I20_time_s": lambda: run(20.0, dt_scale=0.5, max_steps=1)[0][0, 2]}),
     ("injected defects removed", {
         "defect_eq30_tail_swap_eq17_vs_eq30": lambda: DEFECT_FREE["e30_tail"],
         "defect_eq17_prefactor_swap_eq17_vs_eq30": lambda: DEFECT_FREE["e17_pre"],
@@ -2329,6 +2533,8 @@ ROWS = [
         "break_salt_collector_leak": lambda: salt_drift(run(I_REF, leak=0.0)[0]),
         "leak_cell_potential_shift_mV": lambda: 1e3 * abs(v_at(run(I_REF, leak=0.0)) - leak_v[0.0]),
         "nu_factor_eta_sensitivity_frac": lambda: nu_sens(2.0),
+        "nu_factor_u_cutoff_shift_I10": lambda: nu_cutoff(10.0, 2.0)[1],
+        "nu_factor_u_cutoff_shift_I20": lambda: nu_cutoff(20.0, 2.0)[1],
         "nu_factor_V_shift_mV": lambda: 1e3 * abs(v_at(run(I_REF)) - v_at(run(I_REF, nu_factor=2.0)))}),
 ]
 
@@ -2397,8 +2603,6 @@ print(f"claims no row fails: {missing or 'none'}")
 # * Eq. 30 is *derived* from Eq. 17 rather than used alongside it, which turns two
 #   separately-transcribed equations into a check on both, and shows that Doyle's
 #   Eqs. 16, 17 and 30 are mutually consistent only under $\alpha_a+\alpha_c=1$.
-#   (`J3.5`'s `bv_invert` already *contains* this algebra without saying so; what is
-#   new is stating it, testing it, and stating the condition it needs.)
 # * the $\nu^2/\delta$ ratio, which tests the exchange current density with the
 #   unprinted conductivity divided out. This is **not** a second, independent
 #   disagreement: it is arithmetically identical to the spread between `J3.4`'s two
@@ -2412,12 +2616,13 @@ print(f"claims no row fails: {missing or 'none'}")
 # **The thresholds transfer; the exchange current density does not.** Everything in
 # the validity table is a property of the functional form: scale by $RT/F$ at your
 # temperature, divide by $\alpha_a+\alpha_c$, and the Tafel numbers are exact. The
-# linear ones need the root-find, which is three lines. No electrode property enters
-# either.
+# linear ones hold for $\alpha_a=\alpha_c$; for another split run the root-find
+# (`Kinetics.eta_linear_threshold`) with your own coefficients, for both signs of
+# $\eta_s$. The exchange current density enters neither.
 
 # %%
 display(Markdown(f"""
-**What decides your regime is $i/i_0$, and $i$ means the *interfacial* current
+**What decides your regime is $i/i_0$, and $i$ means the *local interfacial* current
 density.** The single most common way to get this wrong is to use the superficial
 current density of a porous electrode. This cell's factor between the two is
 $a\\delta_c={A_DELTA_C:.0f}$, and it is worth being precise about what that factor
@@ -2433,10 +2638,14 @@ computed in *Results*, under "Superficial or interfacial?".
 
 The rule still matters, just not for the reason a dramatic version of it would
 give. It matters at high rate: at {SUP_TAFEL_HEADROOM:.0f} times this current the
-superficial reading would put the electrode at the Tafel boundary while its
-interface was still deep in the linear window, and the two readings would then
-disagree about which law to use. Compute $a$ before deciding anything; and if the
-factor turns out not to change your verdict, say so rather than dressing it up.
+superficial reading would put the electrode at the Tafel boundary while the average
+over the interface is still linear. The average is not enough either: at start-up the
+reaction crowds against the separator and, in the linear law, the local value is
+$\\nu\\coth\\nu$ times the one at $I/(a\\delta_c)$, here {START[10.0]['crowding']:.0f}
+times with this page's conductivity (the paper prints $\\nu=68$), with $\\nu$ of
+Doyle's Eq. 29. Compute $a$ and $\\nu$ before deciding anything
+(`start_front` in `model.py` does both for $\\alpha_a=\\alpha_c=\\tfrac12$); and if the
+factors turn out not to change your verdict, say so rather than dressing it up.
 """))
 
 # %% [markdown]
@@ -2444,7 +2653,8 @@ factor turns out not to change your verdict, say so rather than dressing it up.
 # $(c_{\max}-c)^{\alpha_c}c^{\alpha_a}(c_T-c_s)^{\alpha_a}c_s^{\alpha_c}$ is what
 # site-limited kinetics gives on both sides of the interface. Marquis et al. print
 # the same structure for a liquid electrolyte with the $(c_{\max}-c)$ factor
-# dropped, which is exactly the modification Doyle describes in words. The value of
+# dropped, which is exactly the modification Doyle describes in words. Their $m_k$ stands
+# for $2Fk_2(c_{\max}-c)^{1/2}$ at $\alpha=\tfrac12$. The value of
 # $k_2$ is not transferable at all: Doyle set it, in his own words, to "a value
 # corresponding to a nearly reversible situation", because no exchange current
 # density for TiS₂ had been reported. That choice is *why* this cathode is in the
@@ -2454,8 +2664,8 @@ factor turns out not to change your verdict, say so rather than dressing it up.
 # this page is a port with one switch added, and `J3.4` carries the provenance, the
 # conductivity reconstruction and the digitised comparison. `J3.5` shows how the
 # same cell reduces asymptotically, and its `bv_invert` is a ready-made closed-form
-# inversion of Eq. 17, worth knowing about, but note that it is exact only under
-# the $\alpha_a+\alpha_c=1$ condition derived here, which that page does not state.
+# inversion of Eq. 17. It needs $\alpha_a=\alpha_c$, whatever their sum, and raises
+# otherwise; for $\alpha_a\ne\alpha_c$ use a root-find.
 # This page is the constitutive layer underneath both.
 #
 # **Two numbers in the gallery for one idea.** If you compare the interfacial and
@@ -2501,6 +2711,14 @@ SAYS = {
     "foil_I10_over_linear_5pct": ["0.69"], "foil_I10_over_linear_1pct": ["1.57"],
     "foil_I20_over_linear_5pct": ["1.30"], "foil_I20_over_linear_1pct": ["2.95"],
     "corner_peak_eta_mV": ["1.519"], "corner_peak_margin_factor": ["10.4"],
+    "corner_peak_time_s": ["0.049"], "peak_I20_time_s": ["0.20"],
+    "eta_front_start_I10_mV": ["2.01"], "eta_front_start_I20_mV": ["4.02"],
+    "margin_start_1pct": ["7.9"], "start_local_over_mean": ["62"],
+    "eta_front_start_nu_printed_mV": ["2.19"], "margin_start_nu_printed": ["at least 7.2"],
+    "cathode_peak_at_cutoff_I20_mV": ["0.246"], "front_start_at_headroom_mV": ["41.0"],
+    "foil_alpha_lo_5pct": ["0.41"], "foil_alpha_hi_5pct": ["0.54"],
+    "cathode_start_err_any_split": ["3.2 %"], "linear_5pct_alpha0p3_both_signs_mV": ["7.85"],
+    "nu_factor_u_cutoff_shift_I10": ["0.060"], "nu_factor_u_cutoff_shift_I20": ["0.031"],
     "sustained_peak_eta_mV": ["0.146"], "sustained_peak_box_spread_frac": ["10.6 %"],
     "interfacial_i_over_i0": ["0.0010"], "eta_separation_decades": ["2.9"],
     "tafel_cathode_dV_mV": ["519"], "u_cutoff_I20": ["0.3707"], "u_1p9V_I20": ["0.2638"],

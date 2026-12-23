@@ -1,0 +1,1024 @@
+{
+  "page": "J3.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "table1_V": {
+      "kind": "value",
+      "value": 0.22579980968298066,
+      "rtol": 1e-06
+    },
+    "nernst_40_mV": {
+      "kind": "value",
+      "value": 26.253996471217523,
+      "rtol": 1e-06
+    },
+    "nernst_55_mV": {
+      "kind": "value",
+      "value": 27.5115725436054,
+      "rtol": 1e-06
+    },
+    "c1_ratio_low_40": {
+      "kind": "bound",
+      "value": 4.761179888823348,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "printed step minus 5 mV over the Nernst term"
+    },
+    "c1_ratio_low_55": {
+      "kind": "bound",
+      "value": 3.4530923250361836,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "the same at 55 C"
+    },
+    "c1_ratio_40": {
+      "kind": "value",
+      "value": 4.951627084376281,
+      "rtol": 1e-06
+    },
+    "c1_ratio_55": {
+      "kind": "value",
+      "value": 3.634834026353878,
+      "rtol": 1e-06
+    },
+    "both_sides_40_mV": {
+      "kind": "value",
+      "value": 39.38099470682628,
+      "rtol": 1e-06
+    },
+    "both_sides_55_mV": {
+      "kind": "value",
+      "value": 41.2673588154081,
+      "rtol": 1e-06
+    },
+    "both_sides_share_55": {
+      "kind": "bound",
+      "value": 0.41267358815408095,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "Nernst share if both sides rose, the larger of 40 and 55 C; threshold set with the value known"
+    },
+    "diluted_share_40": {
+      "kind": "value",
+      "value": 0.4830053775549527,
+      "rtol": 1e-06
+    },
+    "diluted_share_55": {
+      "kind": "value",
+      "value": 0.6579839662719306,
+      "rtol": 1e-06
+    },
+    "gap_measured_B_mV": {
+      "kind": "value",
+      "value": -16.566524753182765,
+      "rtol": 0.0001
+    },
+    "ratio_measured_40": {
+      "kind": "value",
+      "value": 4.320617448515898,
+      "rtol": 0.0001
+    },
+    "i_equal_40": {
+      "kind": "value",
+      "value": 0.15659940081109475,
+      "rtol": 0.001
+    },
+    "i_equal_55": {
+      "kind": "value",
+      "value": 0.2118994445501607,
+      "rtol": 0.001
+    },
+    "id_energy": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "2F dE = RT ln 7 by construction"
+    },
+    "c2_worst_mV": {
+      "kind": "bound",
+      "value": 2.195053624464732,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "DIGITISED; largest gap to the four printed steps"
+    },
+    "c2_step_p40_mV": {
+      "kind": "value",
+      "value": 130.7574443842623,
+      "rtol": 0.001
+    },
+    "c2_step_p55_mV": {
+      "kind": "value",
+      "value": 100.75990446063754,
+      "rtol": 0.001
+    },
+    "c2_step_T10_mV": {
+      "kind": "value",
+      "value": 67.80740645191052,
+      "rtol": 0.001
+    },
+    "c2_step_T70_mV": {
+      "kind": "value",
+      "value": 97.80494637553528,
+      "rtol": 0.001
+    },
+    "c3_rms_max_mV": {
+      "kind": "bound",
+      "value": 0.2964422188632897,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; Eq. 65 on 8 drawn curves"
+    },
+    "c4_mln_min": {
+      "kind": "bound",
+      "value": 22.52426613512698,
+      "min": 22.4,
+      "max": 22.8,
+      "basis": "chosen",
+      "note": "DIGITISED; 7 curves"
+    },
+    "c4_mln_max": {
+      "kind": "bound",
+      "value": 22.653596020853172,
+      "min": 22.4,
+      "max": 22.8,
+      "basis": "chosen",
+      "note": "DIGITISED; 7 curves"
+    },
+    "c4_dm_min_um": {
+      "kind": "bound",
+      "value": 254.96024157950927,
+      "min": 250.0,
+      "max": 260.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 6 curves"
+    },
+    "c4_dm_max_um": {
+      "kind": "bound",
+      "value": 257.18050407044876,
+      "min": 250.0,
+      "max": 260.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 6 curves"
+    },
+    "c5_shift_mV": {
+      "kind": "bound",
+      "value": 133.39638546152105,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "Carmo et al. pair against the drawn curve"
+    },
+    "c5_shift_value_mV": {
+      "kind": "value",
+      "value": 133.39638546152105,
+      "rtol": 1e-06
+    },
+    "c6_ohmic_share_40": {
+      "kind": "bound",
+      "value": 0.8764931871379557,
+      "min": 0.8,
+      "basis": "chosen",
+      "note": "DIGITISED; of the step 1 to 7 MPa, 1 A/cm2"
+    },
+    "c6_share_value": {
+      "kind": "value",
+      "value": 0.8764931871379557,
+      "rtol": 0.0001
+    },
+    "c7_cathode_lead_1MPa_mV": {
+      "kind": "bound",
+      "value": 95.20416751740386,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 55 C, cathode minus ohmic"
+    },
+    "c7_ohmic_lead_2MPa_mV": {
+      "kind": "bound",
+      "value": 61.3193594069384,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 55 C, ohmic minus cathode"
+    },
+    "c7_open_lead_mV": {
+      "kind": "bound",
+      "value": 39.315583360713504,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED; at the smallest i0cat the 55 C, 1 MPa curve allows; threshold set after the planning run"
+    },
+    "split_10_40_K1_mV": {
+      "kind": "value",
+      "value": -13.299999999999867,
+      "rtol": 0.001
+    },
+    "split_10_40_cathode_mV": {
+      "kind": "value",
+      "value": 28.99632009355301,
+      "rtol": 0.001
+    },
+    "split_10_40_ohmic_mV": {
+      "kind": "value",
+      "value": 114.60800917037605,
+      "rtol": 0.001
+    },
+    "split_10_55_K1_mV": {
+      "kind": "value",
+      "value": -14.700000000000157,
+      "rtol": 0.001
+    },
+    "split_10_55_cathode_mV": {
+      "kind": "value",
+      "value": 106.31497857496359,
+      "rtol": 0.001
+    },
+    "split_10_55_ohmic_mV": {
+      "kind": "value",
+      "value": 11.110811057559733,
+      "rtol": 0.001
+    },
+    "split_20_40_K1_mV": {
+      "kind": "value",
+      "value": 14.399999999999968,
+      "rtol": 0.001
+    },
+    "split_20_40_cathode_mV": {
+      "kind": "value",
+      "value": -2.05275139785374,
+      "rtol": 0.001
+    },
+    "split_20_40_ohmic_mV": {
+      "kind": "value",
+      "value": 105.74596652283307,
+      "rtol": 0.001
+    },
+    "split_20_55_K1_mV": {
+      "kind": "value",
+      "value": 7.599999999999829,
+      "rtol": 0.001
+    },
+    "split_20_55_cathode_mV": {
+      "kind": "value",
+      "value": 14.428642144400797,
+      "rtol": 0.001
+    },
+    "split_20_55_ohmic_mV": {
+      "kind": "value",
+      "value": 75.7480015513392,
+      "rtol": 0.001
+    },
+    "c8_ratio_A": {
+      "kind": "bound",
+      "value": 0.5519035358495243,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "DIGITISED; K1 of the Fig. 19 curve; depends on that reading"
+    },
+    "c8_ratio_B": {
+      "kind": "bound",
+      "value": 0.6631744061866784,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "DIGITISED; refit against refit"
+    },
+    "c8_wins_A": {
+      "kind": "exact",
+      "value": 17,
+      "structural": true,
+      "note": "of 17; the free K1 cannot lose, the paper's form has no cathode loss here"
+    },
+    "c8_wins_B": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.24654021028081619,
+      "min_margin": 0.05,
+      "note": "of 17 leave-one-out sets, both forms refitted"
+    },
+    "c8_held_ratio_B": {
+      "kind": "bound",
+      "value": 0.6736486228710241,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; leave-one-out errors; threshold set after the planning run"
+    },
+    "c8_ratio_cut_max_B": {
+      "kind": "bound",
+      "value": 0.9374838074368395,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 7 lower cuts, 0.03 to 0.35 A/cm2; threshold set after the run"
+    },
+    "c8_ratio_all_B": {
+      "kind": "value",
+      "value": 1.1730079210676605,
+      "rtol": 1e-05
+    },
+    "rms_cat_A_mV": {
+      "kind": "value",
+      "value": 3.005745081124347,
+      "rtol": 0.0001
+    },
+    "rms_noc_A_mV": {
+      "kind": "value",
+      "value": 1.6588813381348424,
+      "rtol": 0.0001
+    },
+    "rms_cat_B_mV": {
+      "kind": "value",
+      "value": 20.291731391627753,
+      "rtol": 0.0001
+    },
+    "rms_noc_B_mV": {
+      "kind": "value",
+      "value": 13.456956916142316,
+      "rtol": 0.0001
+    },
+    "held_cat_B_mV": {
+      "kind": "value",
+      "value": 23.710851822715494,
+      "rtol": 0.0001
+    },
+    "held_noc_B_mV": {
+      "kind": "value",
+      "value": 15.972782677471205,
+      "rtol": 0.0001
+    },
+    "c8_anode_gap": {
+      "kind": "bound",
+      "value": 3.064215547965432e-14,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "free K1 against free i0an; same logarithm above 0.03 A/cm2"
+    },
+    "ln_i0an_A": {
+      "kind": "value",
+      "value": -22.29875181401606,
+      "rtol": 1e-05
+    },
+    "ln_i0an_B": {
+      "kind": "value",
+      "value": -26.769651486105015,
+      "rtol": 1e-05
+    },
+    "low_noc_B_mV": {
+      "kind": "bound",
+      "value": 2.1776299371879713,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 4 points below 0.25 A/cm2"
+    },
+    "low_noc_value_B_mV": {
+      "kind": "value",
+      "value": 2.1776299371879713,
+      "rtol": 0.0001
+    },
+    "low_cat_B_mV": {
+      "kind": "value",
+      "value": 24.06892158076963,
+      "rtol": 0.0001
+    },
+    "c10_rms_mV": {
+      "kind": "bound",
+      "value": 15.698140201979273,
+      "max": 20.29,
+      "basis": "chosen",
+      "note": "DIGITISED; one free constant, against the paper's form with two"
+    },
+    "c10_rms_value_mV": {
+      "kind": "value",
+      "value": 15.698140201979273,
+      "rtol": 0.0001
+    },
+    "K1_carried": {
+      "kind": "value",
+      "value": 1.2687966860724744,
+      "rtol": 1e-06
+    },
+    "c11_i0cat_low": {
+      "kind": "bound",
+      "value": 0.2542202450863597,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "DIGITISED; A/cm2, misfit within 1.1 times the best, K1 free, all 17 points"
+    },
+    "i0cat_low_A": {
+      "kind": "value",
+      "value": 1.0943782769545287,
+      "rtol": 0.001
+    },
+    "i0cat_low_B": {
+      "kind": "value",
+      "value": 0.2542202450863597,
+      "rtol": 0.001
+    },
+    "c11_scan_min_mV": {
+      "kind": "bound",
+      "value": 1.27029721030264e-05,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED; misfit with any cathode loss minus misfit without, K1 free, all 17 points; threshold set after the planning run"
+    },
+    "set_nolast_gain_mV": {
+      "kind": "bound",
+      "value": 0.965693861206967,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "DIGITISED; test B without its last two points: gain by a cathode loss, K1 free; threshold set with the value known"
+    },
+    "set_both_ratio": {
+      "kind": "bound",
+      "value": 1.3960851568070634,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; without the last two, with the point near zero current; threshold set with the value known"
+    },
+    "set_nolast_cat_mV": {
+      "kind": "value",
+      "value": 12.857634108535354,
+      "rtol": 0.0001
+    },
+    "set_nolast_noc_mV": {
+      "kind": "value",
+      "value": 7.2396488507127765,
+      "rtol": 0.0001
+    },
+    "set_nolast_free_mV": {
+      "kind": "value",
+      "value": 6.2739549895058095,
+      "rtol": 0.0001
+    },
+    "set_nolast_i0cat": {
+      "kind": "value",
+      "value": 0.24648584446671634,
+      "rtol": 0.001
+    },
+    "set_nolast_i0cat_low": {
+      "kind": "value",
+      "value": 0.15418885501212415,
+      "rtol": 0.001
+    },
+    "set_nolast_i0cat_high": {
+      "kind": "value",
+      "value": 0.5706109624123701,
+      "rtol": 0.001
+    },
+    "set_both_cat_mV": {
+      "kind": "value",
+      "value": 23.69704103766446,
+      "rtol": 0.0001
+    },
+    "set_both_noc_mV": {
+      "kind": "value",
+      "value": 33.0830872529312,
+      "rtol": 0.0001
+    },
+    "set_both_free_mV": {
+      "kind": "value",
+      "value": 15.316989936655535,
+      "rtol": 0.0001
+    },
+    "c12_lambda_max": {
+      "kind": "bound",
+      "value": 9.005574147044971,
+      "max": 14.0,
+      "basis": "chosen",
+      "note": "DIGITISED; 20 values of D_H+"
+    },
+    "c12_lambda_max_value": {
+      "kind": "value",
+      "value": 9.005574147044971,
+      "rtol": 1e-05
+    },
+    "c12_lambda_min": {
+      "kind": "value",
+      "value": 6.925222196208468,
+      "rtol": 1e-05
+    },
+    "c13_excess_40_mV": {
+      "kind": "bound",
+      "value": 39.87065999905234,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED; growth of the dropped term minus the printed penalty"
+    },
+    "c13_excess_55_mV": {
+      "kind": "bound",
+      "value": 56.40582811191225,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED; the same at 55 C, D_H+ of 2 MPa for 1 MPa"
+    },
+    "c13_growth_40_mV": {
+      "kind": "value",
+      "value": 169.87065999905235,
+      "rtol": 1e-05
+    },
+    "c13_growth_55_mV": {
+      "kind": "value",
+      "value": 156.40582811191226,
+      "rtol": 1e-05
+    },
+    "fig12_ratio": {
+      "kind": "value",
+      "value": 1.078153514739394,
+      "rtol": 1e-06
+    },
+    "fig12_dP_MPa": {
+      "kind": "value",
+      "value": 0.9465220990396145,
+      "rtol": 0.0001
+    },
+    "c14_flat": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "largest |w - 1|, four law pairs, Pe 3 and 1"
+    },
+    "c14_wet": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "liquid at the cathode face, R_m over the flat value minus 1; threshold set after the planning run"
+    },
+    "starved_11": {
+      "kind": "value",
+      "value": 1.470460730339683,
+      "rtol": 1e-06
+    },
+    "c15_ratio": {
+      "kind": "bound",
+      "value": 2.4074776076112196,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "current of zero net flux at 7 MPa over the largest current of test B"
+    },
+    "i_c": {
+      "kind": "value",
+      "value": 2.987920458806285,
+      "rtol": 1e-06
+    },
+    "K_flip": {
+      "kind": "value",
+      "value": 6.562885548778704e-19,
+      "rtol": 1e-05
+    },
+    "nd_flip": {
+      "kind": "value",
+      "value": 16.852343253278537,
+      "rtol": 1e-05
+    },
+    "perm_ratio_min": {
+      "kind": "value",
+      "value": 2.8972775940795645,
+      "rtol": 1e-05
+    },
+    "perm_ratio_max": {
+      "kind": "value",
+      "value": 40.788366163499646,
+      "rtol": 1e-05
+    },
+    "c16_order_dev": {
+      "kind": "bound",
+      "value": 0.008143420386073075,
+      "max": 0.1,
+      "basis": "theory",
+      "note": "last self-convergence order minus 2, largest of four pairs"
+    },
+    "c16_limit_gap": {
+      "kind": "bound",
+      "value": 1.071664357255031e-07,
+      "max": 5e-07,
+      "basis": "chosen",
+      "note": "extrapolated R_m against the closed form"
+    },
+    "c16_step_over_tol": {
+      "kind": "bound",
+      "value": 3587.932656534676,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "finest grid step over the Newton tolerance; threshold set after the planning run"
+    },
+    "c17_gap": {
+      "kind": "bound",
+      "value": 5.63917845752826e-09,
+      "max": 5e-07,
+      "basis": "chosen",
+      "note": "dry-out permeability against the closed form, three pairs"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "table1_V": [
+      "Table 1 evaluated at 330 K"
+    ],
+    "nernst_40_mV": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "nernst_55_mV": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "c1_ratio_low_40": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "c1_ratio_low_55": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "c1_ratio_40": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "c1_ratio_55": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "both_sides_40_mV": [
+      "one electron per H2 in the Nernst term",
+      "one O2 per H2 in the term with both sides at pressure"
+    ],
+    "both_sides_55_mV": [
+      "one electron per H2 in the Nernst term",
+      "one O2 per H2 in the term with both sides at pressure"
+    ],
+    "both_sides_share_55": [
+      "one electron per H2 in the Nernst term",
+      "one O2 per H2 in the term with both sides at pressure"
+    ],
+    "diluted_share_40": [
+      "one electron per H2 in the Nernst term",
+      "n_d = 2.5"
+    ],
+    "diluted_share_55": [
+      "one electron per H2 in the Nernst term",
+      "n_d = 2.5"
+    ],
+    "gap_measured_B_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "ratio_measured_40": [
+      "one electron per H2 in the Nernst term",
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "i_equal_40": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "i_equal_55": [
+      "one electron per H2 in the Nernst term"
+    ],
+    "c2_worst_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "c2_step_p40_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "c2_step_p55_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "c2_step_T10_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "c2_step_T70_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "c3_rms_max_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves"
+    ],
+    "c4_mln_min": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves"
+    ],
+    "c4_mln_max": [
+      "alpha_an = 1 in the drawn curves"
+    ],
+    "c4_dm_min_um": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "C_H+ = 1200 mol/m3 in the drawn curves"
+    ],
+    "c4_dm_max_um": [
+      "alpha_cat = 1 in the drawn curves",
+      "C_H+ = 1200 mol/m3 in the drawn curves"
+    ],
+    "c5_shift_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "Carmo et al.: anode value only"
+    ],
+    "c5_shift_value_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "Carmo et al.: anode value only"
+    ],
+    "c6_ohmic_share_40": [
+      "40 C: resistance of 4 MPa in place of 7 MPa"
+    ],
+    "c6_share_value": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "40 C: resistance of 4 MPa in place of 7 MPa",
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "c7_cathode_lead_1MPa_mV": [
+      "55 C, 1 MPa: i0cat of 2 MPa forced on the curve"
+    ],
+    "c7_ohmic_lead_2MPa_mV": [
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "c7_open_lead_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "55 C, 1 MPa: misfit up to 12 mV accepted"
+    ],
+    "split_10_40_K1_mV": [
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "split_10_40_cathode_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "split_10_40_ohmic_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "40 C: resistance of 4 MPa in place of 7 MPa",
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "split_10_55_K1_mV": [
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "split_10_55_cathode_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "55 C, 1 MPa: i0cat of 2 MPa forced on the curve",
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "split_10_55_ohmic_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "55 C, 1 MPa: i0cat of 2 MPa forced on the curve",
+      "1 MPa curves of Fig. 22 in place of Fig. 23"
+    ],
+    "split_20_40_K1_mV": [
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "split_20_40_cathode_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "split_20_40_ohmic_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "split_20_55_K1_mV": [
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "split_20_55_cathode_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "split_20_55_ohmic_mV": [
+      "alpha_cat = 1 in the drawn curves",
+      "alpha_an = 1 in the drawn curves",
+      "55 C: 1 MPa in place of 2 MPa as second reference"
+    ],
+    "c8_ratio_A": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "c8_ratio_B": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "c8_wins_B": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "c8_held_ratio_B": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "c8_ratio_cut_max_B": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "c8_ratio_all_B": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "i0an = 1.0e-10 A/cm2 in the refits"
+    ],
+    "rms_cat_A_mV": [
+      "i0an = 1.0e-10 A/cm2 in the refits"
+    ],
+    "rms_noc_A_mV": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "rms_cat_B_mV": [
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "rms_noc_B_mV": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "held_cat_B_mV": [
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "held_noc_B_mV": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "c8_anode_gap": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "alpha_an = 1 in the fit with a free i0an only"
+    ],
+    "ln_i0an_A": [
+      "alpha_an = 1 in the fit with a free i0an only"
+    ],
+    "ln_i0an_B": [
+      "alpha_an = 1 in the fit with a free i0an only",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "low_noc_B_mV": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "low_noc_value_B_mV": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "low_cat_B_mV": [
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "c10_rms_mV": [
+      "K1 carried from A to B without the Nernst term",
+      "K1 carried from A to B, Nernst term with the wrong sign"
+    ],
+    "c10_rms_value_mV": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "K1 carried from A to B without the Nernst term",
+      "K1 carried from A to B, Nernst term with the wrong sign",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "K1_carried": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "K1 carried from A to B without the Nernst term",
+      "K1 carried from A to B, Nernst term with the wrong sign"
+    ],
+    "c11_i0cat_low": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "i0cat_low_A": [
+      "paper's K1 kept in the fit without a cathode loss"
+    ],
+    "i0cat_low_B": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "c11_scan_min_mV": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "set_nolast_gain_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_ratio": [
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_cat_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_noc_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_free_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_i0cat": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_i0cat_low": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_i0cat_high": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_cat_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_noc_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_free_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "c12_lambda_max": [
+      "D_H+ = 4.5e-9 m2/s (read from Fig. 13) for all tests"
+    ],
+    "c12_lambda_max_value": [
+      "D_H+ = 4.5e-9 m2/s (read from Fig. 13) for all tests"
+    ],
+    "c12_lambda_min": [
+      "D_H+ = 4.5e-9 m2/s (read from Fig. 13) for all tests"
+    ],
+    "c13_excess_40_mV": [
+      "K_e in place of K_darcy in the pressure term",
+      "K_texte read as K_darcy in Eq. 60"
+    ],
+    "c13_excess_55_mV": [
+      "K_e in place of K_darcy in the pressure term",
+      "K_texte read as K_darcy in Eq. 60"
+    ],
+    "c13_growth_40_mV": [
+      "K_e in place of K_darcy in the pressure term",
+      "K_texte read as K_darcy in Eq. 60"
+    ],
+    "c13_growth_55_mV": [
+      "K_e in place of K_darcy in the pressure term",
+      "K_texte read as K_darcy in Eq. 60"
+    ],
+    "fig12_ratio": [
+      "K_texte read as K_darcy in Eq. 60"
+    ],
+    "fig12_dP_MPa": [
+      "K_texte read as K_darcy in Eq. 60"
+    ],
+    "c14_flat": [
+      "flat-state test with back flow larger than drag"
+    ],
+    "c14_wet": [
+      "wet-face test without liquid at the cathode face"
+    ],
+    "starved_11": [
+      "lambda0 = 14"
+    ],
+    "c15_ratio": [
+      "1 MPa in place of 7 MPa in the zero-flux current"
+    ],
+    "i_c": [
+      "1 MPa in place of 7 MPa in the zero-flux current",
+      "n_d = 2.5"
+    ],
+    "K_flip": [
+      "1 MPa in place of 7 MPa in the zero-flux current",
+      "n_d = 2.5"
+    ],
+    "nd_flip": [
+      "1 MPa in place of 7 MPa in the zero-flux current"
+    ],
+    "perm_ratio_min": [
+      "lambda0 = 14",
+      "n_d = 2.5"
+    ],
+    "perm_ratio_max": [
+      "lambda0 = 14",
+      "n_d = 2.5"
+    ],
+    "c16_order_dev": [
+      "upwind face values in the drag and Darcy terms"
+    ],
+    "c16_limit_gap": [
+      "upwind face values in the drag and Darcy terms",
+      "55 C in the finite-volume resistance only"
+    ],
+    "c16_step_over_tol": [
+      "Newton tolerance 1e-6"
+    ],
+    "c17_gap": [
+      "upwind face values in the drag and Darcy terms",
+      "n_d = 2.5 in the finite-volume dry-out only"
+    ]
+  },
+  "rows": {
+    "defined": 35,
+    "recorded": 35
+  }
+}

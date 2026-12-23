@@ -1,0 +1,40 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (Nernst term, Eqs. 60 to 65, resolved membrane, refits)
+status: complete
+source:
+  authors:
+  - Marangio, F.
+  - Santarelli, M.
+  - Cali, M.
+  year: 2009
+  title: Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production
+  container: International Journal of Hydrogen Energy 34, 1143-1158
+  doi: 10.1016/j.ijhydene.2008.11.083
+  access: The equations are those of the paper (Eqs. 2, 4, 11, 12, 19 to 24, 60 to 63, 65); the local membrane balance,
+    its closed forms and the refits are the page's own. The values are computed from them by a second route, not
+    read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j39_check_values.py (numpy and scipy: closed forms,
+    DOP853 integration of the membrane balance, brentq brackets, linear least squares with a bounded search in ln
+    i0cat; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: none beyond floating point for the closed forms. The Rm_* and Kdry_* rows (rtol 5e-7) and the
+    four Kmax_1e-20_drag*_darcy* limits were checked against an ODE integration; the fit_* rows use the digitised
+    points of Fig. 19.
+conditions: 'Reference state: test B of Fig. 19, 40 C, 70 bar, 6.9 MPa across the membrane, 1 A/cm2, 254 um, lambda0
+  22, D_H+ 1.1322e-9 m2/s, i0cat 0.0604 and i0an 1.5e-10 A/cm2. Other states are named in the row.'
+notes: 90 rows; the script's output, unchanged. The one-line closed forms (Nernst, conductivities, activation losses,
+  i_c, Fig. 12) and the refits use the same formulas as the page and guard the transcription.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

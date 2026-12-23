@@ -1,0 +1,38 @@
+dataset_id: srinivasan2004-figa2
+title: "Fig. A2 of Srinivasan and Newman (2004): utilisation and core radius, delta = 0.99"
+status: partial
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 1.7 % in Istar, 0.8 % in utilisation, 0.002 in core radius"
+  figure: "Fig. A2, p. A1528 (PDF page 13), solid lines"
+  tool: "the planner's script digitise_srinivasan.py (300 ppi render, numpy), kept with the build notes, not in the repository"
+  procedure: >
+    Steep parts followed by row, three points at Istar 0.0101 to 0.0206 read by hand on a twofold
+    enlargement, three by column; logarithmic axes from the frame corners.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "4 % in utilisation at given Istar; the drawn line has kinks, it joins few computed points"
+  completeness: "the solid lines"
+conditions: >
+  MODEL lines of the paper; no measurement.
+columns:
+  - {name: delta, unit: "-", description: "phase boundary c_eq/c_max"}
+  - {name: quantity, unit: "-", description: "utilisation (left axis, logarithmic) or core (right axis, linear)"}
+  - {name: Istar, unit: "-", description: "dimensionless current, logarithmic axis"}
+  - {name: value, unit: "-", description: "utilisation or core radius at the end of discharge"}
+use: "scores the closed form (C3) and the resolved front"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

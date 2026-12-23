@@ -1,0 +1,5 @@
+# The experimental coefficient that Danckwerts (1951) quotes in the running text of
+# "Significance of Liquid-Film Coefficients in Gas Absorption", p. 1463, from its
+# reference (7), Higbie (1935). See the .meta.yaml sidecar.
+id,journal_page,quantity,printed_value,units,relation,printed_text,kind
+k_S_CO2_water,1463,apparent surface-resistance coefficient for carbon dioxide and water,0.05,cm/s,Eq. 10,"The apparent value (ca. 0.05 cm. per second) is in this case of the same order of magnitude as normal values of kL, but this requires confirmation",quoted_experiment

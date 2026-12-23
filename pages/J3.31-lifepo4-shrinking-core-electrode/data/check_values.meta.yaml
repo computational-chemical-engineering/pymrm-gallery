@@ -1,0 +1,34 @@
+dataset_id: check-values
+title: "Independent check values for the page's particle model, closed forms, solid solution and Table I groups"
+status: complete
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    The equations are Eqs. 2-11 and A-1 to A-4 of the paper; the closed form for the pseudo-steady shell is that of
+    Subramanian, Ploehn and White (2000), its first correction is the page's own. The values are
+    computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: "computed by a second route, not by the page"
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j331_check_values.py (numpy and scipy: Chebyshev collocation of the shell in x with Radau in time, eigenfunction series for the solid solution, brentq; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed forms and the series; the collocation rows carry rtol 1e-6 to 2e-2"
+conditions: >
+  delta 0.99, 0.9525 and 0.9 with J from 0.15 to 100; Fig. A1 (Istar 0.03, delta 0.9); solid solution at five currents;
+  Table I at 298.15 K (CHOSEN by the page).
+notes: >
+  101 rows: the script's output with one row replaced by the builder. The script gave A1_surface_0.33 = 0.996039410; the
+  charge balance after the core is gone (mean = charge, plus 0.2 Istar and a decaying eigenfunction series started from the
+  profile at that moment) converges to 0.996026 to 0.996027 on 40, 80 and 160 cells, and a separate fixed-grid enthalpy
+  method of the coordinating agent gives 0.996030 on 40 and 0.996027 on 80 cells. The row holds 0.996026 with rtol 1e-5. The
+  profile that starts the series comes from the page's finite volumes, so the series is a second route for this row's last
+  stage only; the enthalpy method shares nothing with the page.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
