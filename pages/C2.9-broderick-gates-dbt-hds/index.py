@@ -27,14 +27,13 @@
 # **Catalog ID:** `C2.9` · **Structures:** `S2` · **Tier:** T1
 #
 # **The rate equations that Broderick and Gates (1981) recommend for dibenzothiophene
-# (eqs 3 and 7) overstate the selectivity to hydrogenation at high H2S: at the highest H2S
-# concentration tested they give 2.6 to 3.2 times the measured value.** These are the
-# paper's constants, from an unweighted fit; with the paper's eq 5 for hydrogenolysis, which
-# fits better, the factor is 1.29 to 1.45. At the standard H2S concentration the recommended
-# equations follow the measured effect of temperature. The selectivity still rises between
-# the two highest H2S concentrations, and the data neither show nor exclude the constant
-# maximum that the paper expects. The page rebuilds the fits from the rates printed in the
-# paper.
+# (eqs 3 and 7) overstate the selectivity, hydrogenation over hydrogenolysis, at high H2S: at the
+# highest H2S concentration tested (about 0.07 kmol/m3) they give 2.6 (598 K) to 3.2 (548 K)
+# times the measured value.** With the paper's eq 5 for hydrogenolysis the factor is 1.29 to
+# 1.45. At 0.02 kmol/m3 H2S the equations follow the measured temperature effect to within 9 %
+# over each step of 25 K. The selectivity still rises between the two highest H2S
+# concentrations; the data neither show nor exclude the constant maximum that the paper reads
+# from its Figure 9. The page rebuilds the fits from the printed rates.
 #
 # Broderick and Gates measured the rates of dibenzothiophene (DBT) hydrogenolysis and
 # hydrogenation over a sulfided CoO-MoO3/gamma-Al2O3 catalyst at 548, 573 and 598 K and
@@ -627,6 +626,9 @@ def part_r3_series(M, c, T, d, Sm, S37, sig):
     for key, mx in (("max", True), ("nomax", False)):
         f = h2s_series_fit(C, S, sig[k], mx)
         M[f"R3_chi2_{key}_{t}"], M[f"_fit_{key}_{t}"] = f["chi2"], f["p"]
+        # the same fit with the paper's +-10 % per rate (p. 666) as the 95 % bound of each rate
+        s10 = np.hypot(0.10, 0.10) / c["pct_div"]
+        M[f"R3_chi2_{key}_10pct_{t}"] = h2s_series_fit(C, S, np.full(len(C), s10), mx)["chi2"]
 
 
 # codehealth: allow params -- one temperature of part_r3
@@ -661,6 +663,7 @@ def part_r3_levels(M, c, p3, p5, p7):
 def part_r3(M, c, D):
     """R3: S against H2S, measured and from eqs 3/7 and 5/7 with the printed constants."""
     allz37, allz57, all10_37, all10_57 = [], [], [], []
+    ser3, ser5 = [], []
     M["_r3"] = {}
     for T in T_LIST:
         d = D[T]
@@ -696,9 +699,15 @@ def part_r3(M, c, D):
         # measured rate behind S: calculated over measured hydrogenolysis rate
         M[f"R3_r3_over_rHDS_top_{t}"] = r3m[top] / d["r_HDS"][top]
         M[f"R3_r5_over_rHDS_top_{t}"] = r5m[top] / d["r_HDS"][top]
+        ks = series_rows(T, d)
+        ser3.append(r3m[ks] / d["r_HDS"][ks])
+        ser5.append(r5m[ks] / d["r_HDS"][ks])
         part_r3_series(M, c, T, d, Sm, S37, sig)
         part_r3_relative(M, c, T, d, Sm, r7m)
         M["_r3"][T] = dict(d=d, Sm=Sm, S37=S37, S57=S57, sig=sig, top=top, low=low, p3=p3, p5=p5, p7=p7)
+    for key, ser in (("r3", ser3), ("r5", ser5)):
+        M[f"R3_{key}_over_rHDS_series_min"] = np.concatenate(ser).min()
+        M[f"R3_{key}_over_rHDS_series_max"] = np.concatenate(ser).max()
     M["_z37"], M["_z57"] = np.concatenate(allz37), np.concatenate(allz57)
     M["_l37"], M["_l57"] = np.concatenate(all10_37), np.concatenate(all10_57)
     M["R3_n_rows"] = len(M["_z37"])
@@ -736,6 +745,9 @@ def part_r4(M, c, tab, s):
     M["R4_Smeas_548_over_598"] = Sm[0] / Sm[2]
     b, _, sb, _, _ = line_fit(1.0 / np.array(T_LIST), np.log(Sm))
     M["R4_dEapp_meas_Jkmol"], M["R4_dEapp_meas_se_Jkmol"] = R * b, R * sb
+    # eqs 3/7 against the measured ratio over each step of 25 K: below (548/573), above (573/598)
+    M["R4_S37_step_548_573_below_meas"] = 1 - (Sx[3][0] / Sx[3][1]) / (Sm[0] / Sm[1])
+    M["R4_S37_step_573_598_above_meas"] = (Sx[3][1] / Sx[3][2]) / (Sm[1] / Sm[2]) - 1
     M["R4_S17_548_over_598"] = Sx[1][0] / Sx[1][2]
     M["R4_S37_548_over_598"] = Sx[3][0] / Sx[3][2]
     M["R4_S57_548_over_598"] = Sx[5][0] / Sx[5][2]
@@ -995,7 +1007,12 @@ def study(**options):
     part_t0(M, c, s)
     part_r3(M, c, D)
     part_r4(M, c, tab, s)
-    part_r5(M, c, D)
+    try:
+        part_r5(M, c, D)
+    except ValueError as err:             # a feed with too little H2 for the conversion: no march
+        if "hydrogen" not in str(err):
+            raise
+        M.setdefault("_refused", []).append(f"R5 march: {err}")
     part_r6(M, c, tab, s)
     part_v(M, c, s)
     return M
@@ -1182,7 +1199,8 @@ say("The size and place of the misfit belong to the constants of Table 5, from a
     "printed) gives <<a:.2f>>, <<b:.2f>> and <<cc:.2f>> times the measured S at the highest H2S "
     "(548, 573, 598 K), but <<d:.1f>>, <<e:.1f>> and <<f:.1f>> times at the lowest; S then rises over the "
     "series by <<g:.2f>>, <<h:.2f>> and <<i:.2f>>, less than measured. With neither weighting does eq 3 "
-    "follow the H2S series.",
+    "follow the H2S series. The paper found at least 0.02 kmol/m3 H2S necessary to stabilise the "
+    "catalyst (p. 665); the two lowest-H2S rows of each table lie below that.",
     a=M["R3_rel_S37_over_Smeas_top_548"], b=M["R3_rel_S37_over_Smeas_top_573"],
     cc=M["R3_rel_S37_over_Smeas_top_598"], d=M["R3_rel_S37_over_Smeas_low_548"],
     e=M["R3_rel_S37_over_Smeas_low_573"], f=M["R3_rel_S37_over_Smeas_low_598"],
@@ -1270,8 +1288,9 @@ say("The agreement at the standard rows does not hold at every H2S level (table 
 #
 # Each tabulated rate is the slope of conversion against 1/WHSV, with conversions "normally
 # <=14%". If the bed is a piston-flow reactor with eqs 3 and 7, conversion over space time is
-# the secant Q/s over the bed, not the inlet rate. The page takes the largest case, one
-# conversion of 14 %; the slope through points at lower conversions is less biased.
+# the secant Q/s over the bed, not the inlet rate. The page takes one conversion of 14 %. For
+# a line through the origin, as drawn in Figure 2, the slope through points at lower
+# conversions is less biased; for a line with a free intercept it can be more biased.
 # The march below gives secant over inlet at X = 0.14 at every row, for the two bounds on
 # the hydrogenation stoichiometry (case a: 2 H2, no H2S per HYD event; case b: 5 H2 and one
 # H2S). Richardson extrapolation of 64 and 128 trapezoidal steps.
@@ -1417,7 +1436,7 @@ say("M4: Table 1's printed formula gives K_X(548 K) = <<k:.3e>> against the prin
 
 def cv_worst(Mx):
     """Largest |page/check - 1| over rtol across the check-value rows."""
-    return max(abs(float(Mx[r.name]) / r.value - 1) / r.rtol for r in CV_TABLE.itertuples())
+    return max(abs(float(Mx[r.name]) / r.value - 1) / r.rtol for r in CV_TABLE.itertuples() if r.name in Mx)
 
 
 M["check_values_worst_dev_over_rtol"] = cv_worst(M)
@@ -1493,10 +1512,17 @@ for T in ("548", "573", "598"):
     for q in ("max", "nomax"):
         cl.value(f"R3_chi2_{q}_{T}", M[f"R3_chi2_{q}_{T}"], rtol=1e-3,
                  note="printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom")
+        cl.value(f"R3_chi2_{q}_10pct_{T}", M[f"R3_chi2_{q}_10pct_{T}"], rtol=1e-3,
+                 note="the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom")
 for lev in LEVELS:
     for q in ("Smeas", "S37"):
         cl.value(f"R3_{q}_548_over_598_{lev}", M[f"R3_{q}_548_over_598_{lev}"], rtol=V4)
 cl.value("R3_corner_r5_over_r3_573", M["R3_corner_r5_over_r3_573"], rtol=V4)
+for q in ("r3", "r5"):
+    for ext in ("min", "max"):
+        cl.value(f"R3_{q}_over_rHDS_series_{ext}", M[f"R3_{q}_over_rHDS_series_{ext}"], rtol=V4)
+for q in ("R4_S37_step_548_573_below_meas", "R4_S37_step_573_598_above_meas"):
+    cl.value(q, M[q], rtol=V4)
 cl.count("R3_count_outside_band_S37_of50", M["_z37"], 1.0, min_margin=0.01)
 cl.count("R3_count_outside_band_S57_of50", M["_z57"], 1.0, min_margin=0.01)
 cl.count("R3_count_outside_10pct_S37", M["_l37"], M["_L10"], min_margin=0.01)
@@ -1570,7 +1596,7 @@ ROWS = [
     ("Table 6 phi_min heading read as 1e16", dict(phi6_scale=16)),
     ("refits weighted by 1/ci^2 of the printed rate bounds", dict(weights="ci")),
     ("s^2 = SSR/N instead of SSR/(N - p)", dict(s2_dof=False)),
-    ("S as defined on p. 664, r_HDS/r_HYD", dict(sel="HDS/HYD")),
+    ("S as in the abstract, r_HDS/r_HYD", dict(sel="HDS/HYD")),
     ("eq 3 adsorption group to the power 1", dict(power3=1.0)),
     ("eq 5 with the first power on K_H2S C_H2S", dict(half5=False)),
     ("no H2S released in the bed", dict(h2s_bed=False)),
@@ -1633,12 +1659,13 @@ say("The regression chain is intact: the printed constants give the printed phi_
     "corrected, which phi_min itself decides. At the standard H2S concentration (0.02 kmol/m3) eqs 3/7 follow "
     "the temperature effect: S(548)/S(598) is "
     "<<tm:.2f>> measured against <<tq:.2f>> from eqs 3/7 (<<g3:.2f>> standard deviations from the "
+    "measured ratio; over the two steps of 25 K eqs 3/7 are <<d1:.0%>> below and <<d2:.0%>> above the "
     "measured ratio) and <<tsm:.2f>> from the Summary (<<gs:.2f>> standard deviations); at the two highest H2S "
     "levels they overstate it (<<q4:.2f>> against <<m4:.2f>> near 0.04, <<q7:.2f>> against <<m7:.2f>> near "
     "0.07 kmol/m3). The recommended eqs 3 and 7 overstate S at high H2S: at the highest H2S of "
-    "each table they give <<a:.2f>>, <<b:.2f>> and <<cc:.2f>> times the measured S. This belongs to the "
-    "constants of Table 5, from an unweighted fit in which the large rates count most. Refitted "
-    "with equal relative errors, eq 3 comes within <<rx:.0%>> of S at the highest H2S and is a "
+    "each table they give <<a:.2f>>, <<b:.2f>> and <<cc:.2f>> times the measured S. The size and place of "
+    "the misfit belong to the constants of Table 5, from an unweighted fit in which the large rates "
+    "count most. Refitted with equal relative errors, eq 3 comes within <<rx:.0%>> of S at the highest H2S and is a "
     "factor of <<l1:.1f>> to <<l2:.1f>> too high at the lowest: it does not follow the H2S series with "
     "either weighting. With the printed constants eqs 3/7 lie outside the 95 % band "
     "of the measured S at <<c37:d>> of <<n50:d>> rows (<<t37:d>> of <<n50:d>> against the paper's "
@@ -1646,7 +1673,8 @@ say("The regression chain is intact: the printed constants give the printed phi_
     "slope <<sl:.2f>> at 573 K, standard deviation <<ss:.2f>> from the printed rate bounds, "
     "<<s10:.2f>> from the paper's reproducibility per rate). The data neither show nor exclude a "
     "constant maximum, because curves with and without one both fit the H2S series at 573 and "
-    "598 K; no printed pair of forms can have one. The differential method biases the low-H2S rows "
+    "598 K (at 548 K neither fits within the printed bounds; within the paper's +-10 % per rate both "
+    "do, chi-square <<x1:.2f>> and <<x2:.2f>>); no printed pair of forms can have one. The differential method biases the low-H2S rows "
     "(up to <<bm:.0%>> at 14 % conversion with eqs 3/7, <<b5:.0%>> with eqs 5/7), not the top rows, so "
     "it does not explain the misfit (a smallest factor of <<rt:.2f>> after mapping back to the inlet). "
     "The data fit eqs 5 and 6 better than eq 3 with the same number of constants, as the paper "
@@ -1659,6 +1687,8 @@ say("The regression chain is intact: the printed constants give the printed phi_
     l2=max(M[f"R3_rel_S37_over_Smeas_low_{T:.0f}"] for T in T_LIST), b5=M["R5_low_S_bias_max_eq5"],
     mx=M["R1_max_abs_ratio_minus_1_all30"], n=M["R1_n_fits"], tm=M["R4_Smeas_548_over_598"],
     tq=M["R4_S37_548_over_598"], tsm=M["R4_Ssummary_548_over_598"],
+    d1=M["R4_S37_step_548_573_below_meas"], d2=M["R4_S37_step_573_598_above_meas"],
+    x1=M["R3_chi2_max_10pct_548"], x2=M["R3_chi2_nomax_10pct_548"],
     gs=M["R4_Ssummary_ratio_gap_sigmas"],
     a=M["R3_S37_over_Smeas_top_548"], b=M["R3_S37_over_Smeas_top_573"],
     cc=M["R3_S37_over_Smeas_top_598"], c37=M["R3_count_outside_band_S37_of50"],
@@ -1681,23 +1711,40 @@ say("The regression chain is intact: the printed constants give the printed phi_
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Rates.** The paper offers its equations for preliminary estimates (p. 664). They hold for
-#   DBT in n-hexadecane on catalyst crushed to 149-178 um, and the paper warns that other feed
-#   components, such as quinoline, may alter rates and selectivity (p. 672). At the highest H2S
-#   eq 3 gives only 0.30 to 0.37 of the measured hydrogenolysis rate and eq 5 0.67 to 0.72;
-#   use eq 5 with eq 7 there, and compare with Tables 2-4. The tables vary one concentration at
-#   a time: where two of them differ from the standard values nothing was measured, and the
-#   equations can differ much (at 573 K, C_DBT 0.12, C_H2 0.29 and C_H2S 0.068 kmol/m3, eq 5
-#   gives 1.90 times the hydrogenolysis rate of eq 3). Do not use Figure 10 or the Summary
-#   outside the data domain (R6): the corner of Figure 10 lies outside the data in every stated
-#   coordinate.
+
+# %%
+say("- **Rates.** The paper offers its equations for preliminary estimates (p. 664). They were "
+    "fitted to DBT in n-hexadecane on catalyst crushed to 149-178 um, and the paper warns that "
+    "other feed components, such as quinoline, may alter rates and selectivity (p. 672). Use "
+    "eq 5 with eq 7: over the H2S series eq 5 gives <<a5:.2f>> to <<b5:.2f>> of the measured "
+    "hydrogenolysis rate, eq 3 <<a3:.2f>> to <<b3:.2f>> (at the highest H2S <<t5a:.2f>> to "
+    "<<t5b:.2f>> and <<t3a:.2f>> to <<t3b:.2f>>). The paper prints constants of eq 5 at 548, 573 "
+    "and 598 K, but a temperature function only for eqs 3 and 7. The sum of the two measured "
+    "rates is on average <<g:.0%>> below the measured DBT disappearance rate (R6). Compare with "
+    "Tables 2-4. The tables vary one concentration at a time: where two of them differ from the "
+    "standard values the paper prints no rate (the full set of data is in Broderick's thesis, "
+    "p. 665), and the equations can differ much (at 573 K, C_DBT <<c1>>, C_H2 <<c2>> and C_H2S "
+    "<<c3>> kmol/m3, eq 5 gives <<k:.2f>> times the hydrogenolysis rate of eq 3). Do not use "
+    "Figure 10 or the Summary outside the data domain (R6): the corner of Figure 10 lies outside "
+    "the data in every stated coordinate.",
+    a5=M["R3_r5_over_rHDS_series_min"], b5=M["R3_r5_over_rHDS_series_max"],
+    a3=M["R3_r3_over_rHDS_series_min"], b3=M["R3_r3_over_rHDS_series_max"],
+    t5a=min(M[f"R3_r5_over_rHDS_top_{T:.0f}"] for T in T_LIST),
+    t5b=max(M[f"R3_r5_over_rHDS_top_{T:.0f}"] for T in T_LIST),
+    t3a=min(M[f"R3_r3_over_rHDS_top_{T:.0f}"] for T in T_LIST),
+    t3b=max(M[f"R3_r3_over_rHDS_top_{T:.0f}"] for T in T_LIST),
+    g=M["R6_carbon_gap_mean"], c1=CORNER[0], c2=CORNER[1], c3=CORNER[2],
+    k=M["R3_corner_r5_over_r3_573"])
+
+# %% [markdown]
 # - **Selectivity definition.** Figs 9 and 10 use r_HYD/r_HDS; the "Conclusions and
 #   Significance" on p. 664 use the inverse.
 # - **Intervals.** The printed bounds of Tables 5-6 match neither the marginal nor the conditional
 #   linearised 95 % intervals; recompute your own from the data (the refit table above).
 # - **Structure.** `PlugFlowCheck` in `model.py` marches eqs 3 and 7 with the DBT
-#   stoichiometry, for any constants and any feed with H2S in it. For another rate law rewrite
+#   stoichiometry, for a feed that contains H2S and more H2 than the conversion X uses: C_H2 above
+#   2 X C_DBT in case a and above 5 X C_DBT in case b. With less H2 it raises a `ValueError`
+#   that names the hydrogen. For another rate law rewrite
 #   `_rates`, as `PlugFlowCheckEq5` does for eq 5; for another network also `_rhs`. Constants of
 #   another equation passed as `p3` are marched in eq 3 without a warning.
 # - Related pages: `C2.1` (parity and refit of a fitted kinetics), `C2.11` (does a selectivity

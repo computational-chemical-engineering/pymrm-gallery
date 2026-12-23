@@ -21,7 +21,7 @@ reference:
   doi: 10.1002/aic.690270419
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 130
+runtime_seconds: 158
 datasets:
   - broderick-gates-1981-rates.csv
   - broderick-gates-1981-fits.csv
@@ -61,7 +61,9 @@ agreement: >
   H2S concentration (0.02 kmol/m3) eqs 3/7 follow the temperature effect: S(548)/S(598) is
   2.737 <!-- claim: R4_Smeas_548_over_598 --> measured against
   2.665 <!-- claim: R4_S37_548_over_598 --> from eqs 3/7
-  (1.04 <!-- claim: R4_S37_ratio_gap_sigmas --> standard deviations of the measured ratio, from the printed rate bounds, apart) and
+  (1.04 <!-- claim: R4_S37_ratio_gap_sigmas --> standard deviations of the measured ratio, from the printed rate bounds, apart;
+  over the two steps of 25 K eqs 3/7 are 9 % <!-- claim: R4_S37_step_548_573_below_meas --> below and
+  7 % <!-- claim: R4_S37_step_573_598_above_meas --> above the measured ratio) and
   2.580 <!-- claim: R4_Ssummary_548_over_598 --> from the Summary
   (2.29 <!-- claim: R4_Ssummary_ratio_gap_sigmas --> standard deviations of the measured ratio, from the printed rate bounds, apart).
   At the two highest H2S levels they overstate it (2.95 <!-- claim: R3_S37_548_over_598_0p04 --> against
@@ -79,7 +81,9 @@ agreement: >
   0.199 <!-- claim: R3_local_logslope_sigma10_573 --> from the paper's reproducibility per rate): the data neither
   show nor exclude a constant maximum, because curves with and without one both fit the H2S series
   at 573 and 598 K (chi-square 1.7 <!-- claim: R3_chi2_max_573 --> and
-  0.6 <!-- claim: R3_chi2_nomax_573 --> at 573 K, 2 degrees of freedom).
+  0.6 <!-- claim: R3_chi2_nomax_573 --> at 573 K, 2 degrees of freedom; at 548 K neither fits within the
+  printed bounds, but within the paper's +-10 % per rate both do, chi-square
+  2.58 <!-- claim: R3_chi2_max_10pct_548 --> and 2.49 <!-- claim: R3_chi2_nomax_10pct_548 -->).
 
 caveats: >
   The printed rate bounds are read as 95 % normal half-widths (their degrees of freedom are

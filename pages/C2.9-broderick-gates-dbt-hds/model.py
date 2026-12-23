@@ -294,6 +294,11 @@ class PlugFlowCheck:
         """March from X = 0 to ``X_end`` in ``N`` equal steps; returns secant over inlet
         ratios ``HDS``, ``HYD``, ``S`` (arrays over rows) and the Newton iteration count."""
         n, nf = self.n, self.NF
+        h2_use = np.maximum(2.0 * self.hds, self.nH) * X_end * self.CD0
+        if np.any(self.CH0 <= h2_use):
+            raise ValueError(
+                "hydrogen runs out: the feed C_H2 must exceed max(2, nH) X C_DBT,0 "
+                f"= {np.max(h2_use / self.CH0):.3g} times the feed C_H2 for the largest row")
         sref = self.CD0 * X_end / (self.r3in + self.r7in)
         h = X_end / N
         theta = 0.5 if scheme == "trapezoid" else 1.0
