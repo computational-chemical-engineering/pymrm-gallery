@@ -1,0 +1,46 @@
+dataset_id: fig4_planar
+title: 'Fig. 4(a) and (b) of Weng, Bell and Weber (2018): CO partial current density and CO Faradaic efficiency of the
+  planar case at the vertices of the drawn line, every 0.05 V from -0.60 V'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED points of the authors' simulated curves, not measurements.
+source:
+  authors:
+  - Weng, L.-C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2018
+  title: Modeling gas-diffusion electrodes for CO2 reduction
+  container: Physical Chemistry Chemical Physics 20, 16973-16984
+  doi: 10.1039/c8cp01319e
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 4(a) and (b), journal p. 16979, red lines (planar)
+  resolution: embedded 300 ppi image
+  tool: poppler pdfimages + the planner's scripts digitise_*.py (numpy), kept in the build notes (gallery-p-notes/j311_data/),
+    not in the repository
+  procedure: embedded 300 ppi image (pdfimages); red pixels, measured dots masked out; vertex value = mean of the straight
+    fits to the segments left and right; reading error about 0.02 in log10 J and 0.3 points in FE; empty where a segment
+    is too steep or is hidden by a dot
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: about 0.02 in log10 J_CO and 0.3 points in Faradaic efficiency
+  completeness: 21 points
+conditions: 'Simulation of the paper for the planar electrode; its electrolyte and boundary layer are not printed in
+  the article. Axis: V vs RHE as printed.'
+columns:
+- name: E_axis_V_RHE
+  unit: V vs RHE
+  description: potential as read on the axis of the figure
+- name: j_co_mA_cm2
+  unit: mA/cm2
+  description: CO partial current density
+- name: fe_co_pct
+  unit: '%'
+  description: CO Faradaic efficiency
+use: 'DIGITISED READING of simulated curves: scores the rebuilt model.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

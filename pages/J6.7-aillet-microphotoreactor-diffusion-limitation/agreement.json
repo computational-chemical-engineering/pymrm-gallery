@@ -1,0 +1,853 @@
+{
+  "page": "J6.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "x_both_pct": {
+      "kind": "value",
+      "value": 88.67971517846307,
+      "rtol": 0.0001
+    },
+    "loss_both": {
+      "kind": "value",
+      "value": 6.320284821536926,
+      "rtol": 0.002
+    },
+    "loss_light": {
+      "kind": "value",
+      "value": 2.0644860647110574,
+      "rtol": 0.002
+    },
+    "loss_velocity": {
+      "kind": "value",
+      "value": 1.1205894792578053,
+      "rtol": 0.002
+    },
+    "joint_share": {
+      "kind": "value",
+      "value": 0.4960550617726217,
+      "rtol": 0.002
+    },
+    "joint_share_window": {
+      "kind": "bound",
+      "value": 0.4960550617726217,
+      "min": 0.45,
+      "max": 0.55,
+      "basis": "chosen",
+      "note": "about half; set with the planning value known"
+    },
+    "removed_by_flat_flow": {
+      "kind": "value",
+      "value": 0.673355533333539,
+      "rtol": 0.002
+    },
+    "removed_by_even_light": {
+      "kind": "value",
+      "value": 0.8226995284390827,
+      "rtol": 0.002
+    },
+    "joint_points": {
+      "kind": "value",
+      "value": 3.135209277568063,
+      "rtol": 0.002
+    },
+    "joint_points_one": {
+      "kind": "value",
+      "value": 0.6870134896202913,
+      "rtol": 0.005
+    },
+    "removed_flat_far": {
+      "kind": "value",
+      "value": 0.4663665941821873,
+      "rtol": 0.002
+    },
+    "removed_even_light_b1": {
+      "kind": "value",
+      "value": 0.2539533649750878,
+      "rtol": 0.005
+    },
+    "loss_reversed": {
+      "kind": "value",
+      "value": 0.2499156391805868,
+      "rtol": 0.005
+    },
+    "device_margin": {
+      "kind": "bound",
+      "value": 1.8145704255304707,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "reversed profile loses less than the even one, points"
+    },
+    "light_D1": {
+      "kind": "value",
+      "value": 0.23340430447643667,
+      "rtol": 0.002
+    },
+    "velocity_D1": {
+      "kind": "value",
+      "value": 0.13856130250019527,
+      "rtol": 0.002
+    },
+    "both_D1": {
+      "kind": "value",
+      "value": 0.7399246399564019,
+      "rtol": 0.002
+    },
+    "light_D100": {
+      "kind": "value",
+      "value": 5.977349245106267,
+      "rtol": 0.002
+    },
+    "velocity_D100": {
+      "kind": "value",
+      "value": 3.1704434414045246,
+      "rtol": 0.002
+    },
+    "both_D100": {
+      "kind": "value",
+      "value": 16.43208622026092,
+      "rtol": 0.002
+    },
+    "light_Dinf": {
+      "kind": "value",
+      "value": 7.098770343818539,
+      "rtol": 0.002
+    },
+    "velocity_Dinf": {
+      "kind": "value",
+      "value": 3.86277168792154,
+      "rtol": 0.002
+    },
+    "both_Dinf": {
+      "kind": "value",
+      "value": 18.954793151824024,
+      "rtol": 0.002
+    },
+    "dose_light": {
+      "kind": "value",
+      "value": 13.324582137081876,
+      "rtol": 0.002
+    },
+    "dose_velocity": {
+      "kind": "value",
+      "value": 7.293608311717148,
+      "rtol": 0.002
+    },
+    "dose_both": {
+      "kind": "value",
+      "value": 38.62937094768053,
+      "rtol": 0.002
+    },
+    "dose_joint_share": {
+      "kind": "value",
+      "value": 0.46625611696539865,
+      "rtol": 0.002
+    },
+    "middle_light": {
+      "kind": "value",
+      "value": 0.41320917463773527,
+      "rtol": 1e-06
+    },
+    "middle_dose": {
+      "kind": "value",
+      "value": 0.2754727830918235,
+      "rtol": 1e-06
+    },
+    "light_b025": {
+      "kind": "value",
+      "value": 2.656831606227039,
+      "rtol": 0.005
+    },
+    "velocity_b025": {
+      "kind": "value",
+      "value": 1.0172290905597015,
+      "rtol": 0.005
+    },
+    "both_b025": {
+      "kind": "value",
+      "value": 7.005182540900212,
+      "rtol": 0.005
+    },
+    "joint_b025": {
+      "kind": "value",
+      "value": 0.4755224899086498,
+      "rtol": 0.005
+    },
+    "light_b09": {
+      "kind": "value",
+      "value": 0.6270680952616403,
+      "rtol": 0.005
+    },
+    "velocity_b09": {
+      "kind": "value",
+      "value": 1.1481226619373786,
+      "rtol": 0.005
+    },
+    "both_b09": {
+      "kind": "value",
+      "value": 3.0961922671723263,
+      "rtol": 0.005
+    },
+    "joint_b09": {
+      "kind": "value",
+      "value": 0.42665357832565887,
+      "rtol": 0.005
+    },
+    "velocity_b1": {
+      "kind": "value",
+      "value": 0.9308455820056127,
+      "rtol": 0.005
+    },
+    "both_b1": {
+      "kind": "value",
+      "value": 1.247704283224238,
+      "rtol": 0.005
+    },
+    "joint_b1": {
+      "kind": "value",
+      "value": 0.254021782805869,
+      "rtol": 0.005
+    },
+    "light_one": {
+      "kind": "value",
+      "value": 21.224178813578465,
+      "rtol": 0.005
+    },
+    "velocity_one": {
+      "kind": "value",
+      "value": 1.1205761505956535,
+      "rtol": 0.005
+    },
+    "both_one": {
+      "kind": "value",
+      "value": 23.03176845379441,
+      "rtol": 0.005
+    },
+    "joint_one": {
+      "kind": "value",
+      "value": 0.029828950868386644,
+      "rtol": 0.005
+    },
+    "b09_velocity_minus_light": {
+      "kind": "bound",
+      "value": 0.5210545666757382,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the velocity is the larger cause at b = 0.9, points"
+    },
+    "removed_min": {
+      "kind": "value",
+      "value": 0.5442178417993029,
+      "rtol": 0.002
+    },
+    "removed_over_half": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.08843568359860576,
+      "min_margin": 0.02
+    },
+    "joint_min": {
+      "kind": "bound",
+      "value": 0.0066825294713690475,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "part that needs both causes, smallest over the scan, points"
+    },
+    "equal_gap": {
+      "kind": "bound",
+      "value": 1.2548289740621499e-06,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "points, at the absorbance of the check table; set with the planning value known"
+    },
+    "equal_loss": {
+      "kind": "value",
+      "value": 3.86277168792154,
+      "rtol": 0.002
+    },
+    "A_equal_Dinf": {
+      "kind": "value",
+      "value": 8.058795070469056,
+      "rtol": 1e-05
+    },
+    "A_equal_D10": {
+      "kind": "value",
+      "value": 8.058136645431201,
+      "rtol": 1e-05
+    },
+    "fig7_gap_max": {
+      "kind": "bound",
+      "value": 0.0065535505611054035,
+      "max": 0.008,
+      "basis": "chosen",
+      "note": "1.2 times the gap known when it was set"
+    },
+    "fig7_rms": {
+      "kind": "value",
+      "value": 0.002805774304957811,
+      "rtol": 0.02
+    },
+    "fig7_a_not_above": {
+      "kind": "exact",
+      "value": 1
+    },
+    "fig5_gap": {
+      "kind": "value",
+      "value": 0.006622885107294918,
+      "rtol": 0.02
+    },
+    "fig5_gap_inf": {
+      "kind": "value",
+      "value": 0.0031415036758272175,
+      "rtol": 0.02
+    },
+    "fig5_gap_1000": {
+      "kind": "value",
+      "value": 0.0003879980277574635,
+      "rtol": 0.05
+    },
+    "t5_dose": {
+      "kind": "bound",
+      "value": 1.4874534308745258,
+      "min": 1.45,
+      "max": 1.55,
+      "basis": "chosen",
+      "note": "doses that round to the printed 1.5"
+    },
+    "t5_worst": {
+      "kind": "value",
+      "value": 0.6365829844220343,
+      "rtol": 0.01
+    },
+    "t5_stated_gap": {
+      "kind": "value",
+      "value": 3.4721718388204295,
+      "rtol": 0.01
+    },
+    "t5_within": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.3634170155779657,
+      "min_margin": 0.1,
+      "note": "rows of Table 5 within one unit"
+    },
+    "fig6_gap": {
+      "kind": "bound",
+      "value": 0.0003207874817962031,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "two pixels of Fig. 6; set with the planning value known"
+    },
+    "extra_b1_A1": {
+      "kind": "value",
+      "value": 0.2192508764281218,
+      "rtol": 0.001
+    },
+    "extra_b1_A3": {
+      "kind": "value",
+      "value": 0.16560310006023915,
+      "rtol": 0.001
+    },
+    "extra_b1_A5": {
+      "kind": "value",
+      "value": 0.12759548824969946,
+      "rtol": 0.001
+    },
+    "extra_b1_A10": {
+      "kind": "value",
+      "value": 0.07125766115164156,
+      "rtol": 0.001
+    },
+    "extra_above": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.2759548824969946,
+      "min_margin": 0.05,
+      "note": "of absorbance 1, 3, 5, 10: extra light above 10 %"
+    },
+    "A_ten_percent": {
+      "kind": "value",
+      "value": 6.984578897626785,
+      "rtol": 0.0001
+    },
+    "fig8a_flux_off": {
+      "kind": "value",
+      "value": 0.010692381623243152,
+      "rtol": 0.05
+    },
+    "fig8a_depth_off": {
+      "kind": "value",
+      "value": 0.2633744978340984,
+      "rtol": 0.02
+    },
+    "fig8b_flux_off": {
+      "kind": "value",
+      "value": 0.0896369254781042,
+      "rtol": 0.02
+    },
+    "fig8b_depth_off": {
+      "kind": "value",
+      "value": 0.009459788707347982,
+      "rtol": 0.05
+    },
+    "rule_max_A10": {
+      "kind": "bound",
+      "value": 0.811254778718451,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points at DaII = 1, absorbance 10, six values of b"
+    },
+    "rule_A30_b05": {
+      "kind": "value",
+      "value": 2.384196004341732,
+      "rtol": 0.002
+    },
+    "rule_A30_above_one": {
+      "kind": "bound",
+      "value": 2.384196004341732,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "points at DaII = 1, absorbance 30, b = 0.5"
+    },
+    "daii_one_point_A10": {
+      "kind": "value",
+      "value": 1.3537117491516328,
+      "rtol": 0.0001
+    },
+    "daii_one_point_A30": {
+      "kind": "value",
+      "value": 0.43373817321004743,
+      "rtol": 0.0001
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 2.0001911052891486,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order, three grids"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 2.0129419659960712,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order, three grids"
+    },
+    "limit_gap": {
+      "kind": "bound",
+      "value": 1.8848013016992127e-07,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "extrapolated conversion against the second route"
+    },
+    "companion": {
+      "kind": "bound",
+      "value": 1.9945632027116216e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "round-off over the finest difference"
+    },
+    "check_worst": {
+      "kind": "bound",
+      "value": 0.4865970180789602,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "largest gap over rtol of the pymrm check rows"
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 1.801609329499243e-07,
+      "max": 3e-06,
+      "basis": "chosen",
+      "note": "pymrm against Spectral, b = 0.25 and 0.9"
+    },
+    "identity_gap": {
+      "kind": "bound",
+      "value": 1.1254393468940194e-05,
+      "max": 5e-05,
+      "basis": "identity",
+      "note": "b = 1, even velocity; discretisation error only"
+    },
+    "identity_spread": {
+      "kind": "bound",
+      "value": 2.349231920106831e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "over DaII on 80 cells"
+    },
+    "photon_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "light in - out - absorbed"
+    },
+    "mole_gap": {
+      "kind": "bound",
+      "value": 5.909717160079708e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "converted along the channel against the exit flux"
+    }
+  },
+  "quoted": {
+    "x_both_pct": [
+      "88.7"
+    ],
+    "loss_light": [
+      "2.1"
+    ],
+    "loss_velocity": [
+      "1.1"
+    ]
+  },
+  "breaks": {
+    "x_both_pct": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10"
+    ],
+    "loss_both": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10"
+    ],
+    "loss_light": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "light-only run made with the laminar profile"
+    ],
+    "loss_velocity": [
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "velocity-only run made with an even velocity"
+    ],
+    "joint_share": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile"
+    ],
+    "joint_share_window": [
+      "one wall lit instead of two",
+      "DaII = 100 instead of 10",
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile"
+    ],
+    "removed_by_flat_flow": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "light-only run made with the laminar profile"
+    ],
+    "removed_by_even_light": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "velocity-only run made with an even velocity"
+    ],
+    "joint_points": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile"
+    ],
+    "loss_reversed": [
+      "one wall lit instead of two",
+      "b = 0.25 instead of 0.5",
+      "DaII = 100 instead of 10",
+      "reversed run made with the laminar profile"
+    ],
+    "device_margin": [
+      "reversed run made with the laminar profile"
+    ],
+    "light_D1": [
+      "one wall lit instead of two"
+    ],
+    "velocity_D1": [
+      "velocity-only run made with an even velocity"
+    ],
+    "both_D1": [
+      "one wall lit instead of two"
+    ],
+    "light_D100": [
+      "one wall lit instead of two"
+    ],
+    "velocity_D100": [
+      "velocity-only run made with an even velocity"
+    ],
+    "both_D100": [
+      "one wall lit instead of two"
+    ],
+    "light_Dinf": [
+      "one wall lit instead of two"
+    ],
+    "velocity_Dinf": [
+      "velocity-only run made with an even velocity"
+    ],
+    "both_Dinf": [
+      "one wall lit instead of two"
+    ],
+    "dose_light": [
+      "one wall lit instead of two"
+    ],
+    "dose_velocity": [
+      "velocity-only run made with an even velocity"
+    ],
+    "dose_both": [
+      "one wall lit instead of two"
+    ],
+    "dose_joint_share": [
+      "one wall lit instead of two",
+      "velocity-only run made with an even velocity"
+    ],
+    "middle_light": [
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "middle_dose": [
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "removed_min": [
+      "one wall lit instead of two"
+    ],
+    "removed_over_half": [
+      "one wall lit instead of two"
+    ],
+    "joint_points_one": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "removed_even_light_b1": [
+      "velocity-only run made with an even velocity",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "light_b025": [
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "velocity_b025": [
+      "velocity-only run made with an even velocity",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "both_b025": [
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "joint_b025": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "light_b09": [
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10",
+      "b = 0.5 instead of 0.9 in the second case"
+    ],
+    "velocity_b09": [
+      "velocity-only run made with an even velocity",
+      "(sensitivity) absorbance 5 instead of 10",
+      "b = 0.5 instead of 0.9 in the second case"
+    ],
+    "both_b09": [
+      "(sensitivity) absorbance 5 instead of 10",
+      "b = 0.5 instead of 0.9 in the second case"
+    ],
+    "joint_b09": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10",
+      "b = 0.5 instead of 0.9 in the second case"
+    ],
+    "velocity_b1": [
+      "velocity-only run made with an even velocity",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "both_b1": [
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "joint_b1": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "light_one": [
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "velocity_one": [
+      "velocity-only run made with an even velocity",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "both_one": [
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "joint_one": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 5 instead of 10"
+    ],
+    "b09_velocity_minus_light": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "b = 0.5 instead of 0.9 in the second case"
+    ],
+    "equal_gap": [
+      "velocity-only run made with an even velocity",
+      "light-only run made with the laminar profile",
+      "equal causes sought at absorbance 10"
+    ],
+    "equal_loss": [
+      "velocity-only run made with an even velocity"
+    ],
+    "removed_flat_far": [
+      "light-only run made with the laminar profile",
+      "(sensitivity) absorbance 15 instead of 20 for the higher one"
+    ],
+    "joint_min": [
+      "scan of b = 1 with one wall lit"
+    ],
+    "A_equal_Dinf": [
+      "(sensitivity) roots and footnote dose at a mixed conversion of 0.90"
+    ],
+    "A_equal_D10": [
+      "(sensitivity) roots and footnote dose at a mixed conversion of 0.90"
+    ],
+    "t5_dose": [
+      "even velocity instead of laminar",
+      "Table 5 at dose 1.6"
+    ],
+    "t5_worst": [
+      "even velocity instead of laminar",
+      "Table 5 at the printed dose 1.500",
+      "Table 5 at dose 1.6"
+    ],
+    "t5_stated_gap": [
+      "(sensitivity) roots and footnote dose at a mixed conversion of 0.90",
+      "even velocity instead of laminar"
+    ],
+    "t5_within": [
+      "even velocity instead of laminar",
+      "Table 5 at the printed dose 1.500",
+      "Table 5 at dose 1.6"
+    ],
+    "fig6_gap": [
+      "even velocity instead of laminar",
+      "Table 5 at the printed dose 1.500",
+      "Table 5 at dose 1.6"
+    ],
+    "daii_one_point_A10": [
+      "(sensitivity) roots and footnote dose at a mixed conversion of 0.90"
+    ],
+    "daii_one_point_A30": [
+      "(sensitivity) roots and footnote dose at a mixed conversion of 0.90"
+    ],
+    "fig7_gap_max": [
+      "even velocity instead of laminar"
+    ],
+    "fig7_rms": [
+      "even velocity instead of laminar"
+    ],
+    "fig7_a_not_above": [
+      "even velocity instead of laminar"
+    ],
+    "fig5_gap": [
+      "even velocity instead of laminar"
+    ],
+    "fig5_gap_inf": [
+      "even velocity instead of laminar"
+    ],
+    "fig5_gap_1000": [
+      "even velocity instead of laminar"
+    ],
+    "fig8a_flux_off": [
+      "even velocity instead of laminar"
+    ],
+    "fig8a_depth_off": [
+      "even velocity instead of laminar"
+    ],
+    "fig8b_flux_off": [
+      "even velocity instead of laminar"
+    ],
+    "fig8b_depth_off": [
+      "even velocity instead of laminar"
+    ],
+    "identity_gap": [
+      "identity with b = 0.9",
+      "identity with the laminar profile"
+    ],
+    "identity_spread": [
+      "identity with b = 0.9",
+      "identity with the laminar profile"
+    ],
+    "extra_b1_A1": [
+      "depth mean instead of flux mean at b = 1"
+    ],
+    "extra_b1_A3": [
+      "depth mean instead of flux mean at b = 1"
+    ],
+    "extra_b1_A5": [
+      "depth mean instead of flux mean at b = 1"
+    ],
+    "extra_b1_A10": [
+      "depth mean instead of flux mean at b = 1"
+    ],
+    "extra_above": [
+      "depth mean instead of flux mean at b = 1"
+    ],
+    "A_ten_percent": [
+      "10 % taken of the larger dose"
+    ],
+    "rule_max_A10": [
+      "rule read as DaII = 10"
+    ],
+    "rule_A30_b05": [
+      "rule read as DaII = 10",
+      "rule read as DaII = 0.1"
+    ],
+    "rule_A30_above_one": [
+      "rule read as DaII = 0.1"
+    ],
+    "order_min": [
+      "implicit Euler along the channel",
+      "speed at the cell centre"
+    ],
+    "order_max": [
+      "implicit Euler along the channel",
+      "speed at the cell centre"
+    ],
+    "limit_gap": [
+      "implicit Euler along the channel",
+      "no light leaves through the far wall"
+    ],
+    "companion": [
+      "round-off companion made with implicit Euler"
+    ],
+    "photon_gap": [
+      "no light leaves through the far wall"
+    ],
+    "mole_gap": [
+      "speed at the cell centre"
+    ],
+    "route_gap": [
+      "no light leaves through the far wall"
+    ],
+    "check_worst": [
+      "rate from the light leaving the cell"
+    ]
+  },
+  "rows": {
+    "defined": 26,
+    "recorded": 26
+  }
+}

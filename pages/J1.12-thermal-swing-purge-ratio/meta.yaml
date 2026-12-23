@@ -1,0 +1,66 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.12
+slug: thermal-swing-purge-ratio
+title: "Purge of a thermal-swing adsorber: what the temperature does in Ruthven's two-bed model"
+section: J
+status: published
+tier: T1
+priority: P2
+structures: [S4, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ruthven, D. M."]
+  year: 1984
+  title: "Principles of Adsorption and Adsorption Processes"
+  container: "Principles of Adsorption and Adsorption Processes, Wiley-Interscience, New York, section 11.2,
+    pp. 342-352, ISBN 0-471-86606-7"
+  doi: null
+  note: >
+    Read from the page images (book page = PDF page - 30): Eqs. 11.1-11.4 and the groups (pp. 347-348), Figs. 11.6-11.8
+    (pp. 349-351), Eq. 8.15 (p. 228), the remarks on purge volume (pp. 343, 353, 387, 388), Eq. 12.24 (p. 389), and
+    Fig. 11.12b with the heat balance (pp. 355-357). A book of 1984 without a DOI. No PDF
+    and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Chao, J."]
+    year: 1981
+    container: "Ph.D. thesis, University of New Brunswick, Fredericton, N. B., Canada"
+    note: >
+      Not on disk. The book prints "the modified version of Chao's analysis" with a linearized rate expression and draws
+      Figs. 11.6-11.8 from Chao or from data presented by Chao.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 127
+datasets:
+  - ruthven-1984-fig11-6.csv
+  - ruthven-1984-fig11-7.csv
+  - ruthven-1984-fig11-8.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (scripts that share no code with the page) agrees within its rtol before the first result; the box rows come from the same scheme as route 2"
+  - "one periodic space-time Newton solve in pymrm against a second-order march along the characteristics, repeated to the cyclic steady state"
+  - "the closed equilibrium limit against the integral of the book's Eq. 8.15, a bounded search and the finite-rate model at 4 and 16 times the rate constant"
+  - "each claim has a break row that moves it; the cycle mass balance is an identity and labelled so"
+
+adds: >
+  pymrm returns the repeating cycle and the purge ratio at a set breakthrough from one newton solve with an exact Jacobian and
+  bounds. The scaling of the purge with b(Td)/b(Ta) and the floor are pencil and paper. The book prints the same ratio, in mole fractions, as the limit of a
+  countercurrent unit with straight equilibrium lines (Eq. 12.24); the page carries it over to the cyclic bed with a Langmuir isotherm and adds
+  the leak.
+
+agreement: >
+  The printed equations and the drawn curves do not agree. The three thermal-swing curves go below the mass-balance floor of the printed
+  equations, also at their best bed length (one of them within the rounding of its labels), and the isothermal curves are not redrawn either. The best bed length hardly moves with temperature in both. The
+  values are printed on the page and checked by CI.
+
+caveats: >
+  The breakthrough concentration (phi = 0.01) is CHOSEN; the book prints none. The verdicts on the figures rest on digitised points of
+  calculated curves. The model has isothermal steps, no heating or cooling time, no heat balance, one capacity at both temperatures and negligible gas hold-up, so its numbers are
+  not design numbers. The cause of the disagreement is not established.

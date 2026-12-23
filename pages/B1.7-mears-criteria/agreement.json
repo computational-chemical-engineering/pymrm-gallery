@@ -2,7 +2,7 @@
   "page": "B1.7",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -261,79 +261,121 @@
     },
     "eq9_dev_at_bound_gbm2": {
       "kind": "value",
-      "value": 0.06234789113951189,
+      "value": 0.06234789118573447,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gbm1": {
       "kind": "value",
-      "value": 0.06268675741866536,
+      "value": 0.06268675743411711,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gbm05": {
       "kind": "value",
-      "value": 0.06319245073006907,
+      "value": 0.06319245089019732,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gbm02": {
       "kind": "value",
-      "value": 0.06386949320278668,
+      "value": 0.06386949310306089,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gb02": {
       "kind": "value",
-      "value": 0.06633896472008127,
+      "value": 0.06633896495128433,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gb05": {
       "kind": "value",
-      "value": 0.07372041838187182,
+      "value": 0.07372041847942568,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gb08": {
       "kind": "value",
-      "value": 0.14041507721873547,
+      "value": 0.14041507737610404,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gb12": {
       "kind": "value",
-      "value": 0.04858181436310005,
+      "value": 0.04858181429091313,
       "rtol": 1e-05
     },
     "eq9_dev_at_bound_gb2": {
       "kind": "value",
-      "value": 0.06686663327717723,
+      "value": 0.06686663324543574,
       "rtol": 1e-05
     },
     "eq12_dev_endo_gb_m1": {
       "kind": "value",
-      "value": 0.2763055868241703,
+      "value": 0.27630558685300155,
       "rtol": 1e-05
     },
     "eq12_exo_conservative_cases": {
       "kind": "exact",
       "value": 6,
-      "margin": 0.12057283109222905,
+      "margin": 0.12057283088463622,
       "min_margin": 0.01
     },
     "eq9_unrounded_holds_endothermic": {
       "kind": "exact",
       "value": 4,
-      "margin": 0.03166761955270575,
+      "margin": 0.03166762439010068,
       "min_margin": 0.01
+    },
+    "eq12_safe_from_gb": {
+      "kind": "value",
+      "value": 0.13374253932287394,
+      "rtol": 1e-05
     },
     "eq9_nopower_window_lo": {
       "kind": "value",
-      "value": 0.22221146509902057,
+      "value": 0.22221156480955623,
       "rtol": 2e-05
     },
     "eq9_nopower_window_hi": {
       "kind": "value",
-      "value": 1.1585973156048,
+      "value": 1.158597315826456,
       "rtol": 2e-05
     },
     "eq9_window_inside_dev_gb095": {
       "kind": "value",
-      "value": 0.4391394098040504,
+      "value": 0.4391394098587095,
+      "rtol": 1e-05
+    },
+    "eq9_10pc_window_lo": {
+      "kind": "value",
+      "value": 0.8118583565844363,
+      "rtol": 2e-05
+    },
+    "eq9_10pc_window_hi": {
+      "kind": "value",
+      "value": 1.126637073773708,
+      "rtol": 2e-05
+    },
+    "eq9_unsafe_window_n2_lo": {
+      "kind": "value",
+      "value": 0.8997819569107143,
+      "rtol": 2e-05
+    },
+    "eq9_unsafe_window_n2_hi": {
+      "kind": "value",
+      "value": 2.215590379348988,
+      "rtol": 2e-05
+    },
+    "eq9_window_shift_gamma_10_40": {
+      "kind": "bound",
+      "value": 0.006674367706078099,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "largest move of either window edge at n = 1 when gamma is 10 or 40 instead of 30"
+    },
+    "eq9_capped_worst_n1": {
+      "kind": "value",
+      "value": 0.0521887644384289,
+      "rtol": 1e-05
+    },
+    "eq9_capped_worst": {
+      "kind": "value",
+      "value": 0.05262256810655552,
       "rtol": 1e-05
     },
     "petersen13_dev_gamma20": {
@@ -381,12 +423,12 @@
     },
     "eq9_Phi5_gb2_kinetic": {
       "kind": "value",
-      "value": 0.7462348539406826,
+      "value": 0.7462348536608159,
       "rtol": 1e-05
     },
     "eq9_Phi5_gb2_deep": {
       "kind": "value",
-      "value": 11.308887973131517,
+      "value": 11.308887972752375,
       "rtol": 1e-05
     },
     "eq9_three_crossing_onset": {
@@ -396,27 +438,32 @@
     },
     "eq9_second_regime_onset": {
       "kind": "value",
-      "value": 1.9544080734060698,
+      "value": 1.9544080708259803,
       "rtol": 1e-05
     },
     "eq9_outside_window_dev_gb2": {
       "kind": "value",
-      "value": 0.0502515533916581,
+      "value": 0.050251553363902524,
       "rtol": 1e-05
     },
     "eq9_outside_window_dev_gb25": {
       "kind": "value",
-      "value": 0.05168209396852075,
+      "value": 0.0516820939788889,
       "rtol": 1e-05
     },
     "eq9_outside_window_dev_gb3": {
       "kind": "value",
-      "value": 0.05218876435979758,
+      "value": 0.05218876436380837,
       "rtol": 1e-05
     },
     "eq6_worst_devT": {
       "kind": "value",
       "value": 0.06112571510450637,
+      "rtol": 1e-05
+    },
+    "eq6_devT_corner": {
+      "kind": "value",
+      "value": 0.06917731885724665,
       "rtol": 1e-05
     },
     "eq9_fold_worst_certified_dev": {
@@ -451,6 +498,63 @@
       "value": 0.36836632693217775,
       "rtol": 1e-06
     },
+    "fold_stable_dev_below_ignition": {
+      "kind": "value",
+      "value": 0.8545198187514551,
+      "rtol": 0.0001
+    },
+    "fold_ignition_Phi": {
+      "kind": "value",
+      "value": 0.27685231560541806,
+      "rtol": 0.0001
+    },
+    "fold_ignited_start_Phi": {
+      "kind": "value",
+      "value": 2.608248262788029,
+      "rtol": 0.0001
+    },
+    "fold_eigenvalue_at_turning_points": {
+      "kind": "bound",
+      "value": 0.0004850193785519683,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the leading eigenvalue on 800 cells vanishes at the outer turns of phi: the stability change by a second route"
+    },
+    "eq1_fold_state_eigenvalue": {
+      "kind": "value",
+      "value": 13.648249551615747,
+      "rtol": 0.001
+    },
+    "fold_edge_states_unstable": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 13.648249551615747,
+      "min_margin": 1.0
+    },
+    "eq9_fold_unstable_eta_g60": {
+      "kind": "value",
+      "value": 183.29961557822003,
+      "rtol": 1e-05
+    },
+    "eq9_fold_unstable_eta_b1": {
+      "kind": "value",
+      "value": 18.86171675176129,
+      "rtol": 1e-05
+    },
+    "fold_stability_mismatches": {
+      "kind": "exact",
+      "value": 0
+    },
+    "eq21_dev_surface_min": {
+      "kind": "value",
+      "value": 0.05807499696827567,
+      "rtol": 1e-05
+    },
+    "eq21_dev_surface_max": {
+      "kind": "value",
+      "value": 0.06956012486911112,
+      "rtol": 1e-05
+    },
     "eq21_ratio_Bim100": {
       "kind": "value",
       "value": 0.7307611777920865,
@@ -459,6 +563,11 @@
     "eq21_ratio_Bim03": {
       "kind": "value",
       "value": 0.044438645733459355,
+      "rtol": 1e-05
+    },
+    "eq21_dev_surface_Bim03": {
+      "kind": "value",
+      "value": 0.1145369596127529,
       "rtol": 1e-05
     },
     "joint_pass_worst_dev": {
@@ -543,6 +652,16 @@
     "eq32_dev_n2_worst": {
       "kind": "value",
       "value": 0.04812043374582253,
+      "rtol": 0.0001
+    },
+    "eq32_dev_n3_X05": {
+      "kind": "value",
+      "value": 0.048208153154522426,
+      "rtol": 0.0001
+    },
+    "eq32_dev_worst_n15_n3": {
+      "kind": "value",
+      "value": 0.04893581681838022,
       "rtol": 0.0001
     },
     "eq28_petersen_dev_X0393": {
@@ -648,7 +767,14 @@
       "note": "newton tol 1e-12 against sweeps to a change below 1e-13; three conversions on 200 to 1600 cells, and second order at two conversions on 800 cells"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "joint_pass_worst_dev": [
+      "11.1 %"
+    ],
+    "eq9_window_inside_dev_gb095": [
+      "44 %"
+    ]
+  },
   "breaks": {
     "perturbation_slope_rel_err": [
       "pellet traced as a slab (nu = 0)"
@@ -810,6 +936,9 @@
     "eq9_unrounded_holds_endothermic": [
       "printed constant 1 in place of the unrounded 0.75"
     ],
+    "eq12_safe_from_gb": [
+      "pellet traced as a cylinder (nu = 1)"
+    ],
     "eq9_nopower_window_lo": [
       "window edge read off the 10-point scan (no Brent refinement)"
     ],
@@ -818,6 +947,27 @@
     ],
     "eq9_window_inside_dev_gb095": [
       "pellet traced as a cylinder (nu = 1)"
+    ],
+    "eq9_10pc_window_lo": [
+      "window edge read off the 3-point scan (no Brent refinement)"
+    ],
+    "eq9_10pc_window_hi": [
+      "window edge read off the 3-point scan (no Brent refinement)"
+    ],
+    "eq9_unsafe_window_n2_lo": [
+      "window edge read off the 3-point scan (no Brent refinement)"
+    ],
+    "eq9_unsafe_window_n2_hi": [
+      "window edge read off the 3-point scan (no Brent refinement)"
+    ],
+    "eq9_window_shift_gamma_10_40": [
+      "order 2 in place of gamma 10 and 40"
+    ],
+    "eq9_capped_worst_n1": [
+      "the bound left uncapped"
+    ],
+    "eq9_capped_worst": [
+      "the bound left uncapped"
     ],
     "petersen13_dev_gamma20": [
       "sign of beta flipped (gamma beta = -1)"
@@ -867,6 +1017,9 @@
     "eq6_worst_devT": [
       "pellet traced as a cylinder (nu = 1)"
     ],
+    "eq6_devT_corner": [
+      "pellet traced as a cylinder (nu = 1)"
+    ],
     "eq9_fold_worst_certified_dev": [
       "band maximum read off the 400-state trace (edges not root-found)"
     ],
@@ -885,11 +1038,47 @@
     "fold_Phi_turning_max": [
       "turning point read off the 400-state trace"
     ],
+    "fold_stable_dev_below_ignition": [
+      "turning point of phi read off the 400-state trace"
+    ],
+    "fold_ignition_Phi": [
+      "turning point of phi read off the 400-state trace"
+    ],
+    "fold_ignited_start_Phi": [
+      "turning point of phi read off the 400-state trace"
+    ],
+    "fold_eigenvalue_at_turning_points": [
+      "eigenvalue on a cylinder's Laplacian (nu = 1)"
+    ],
+    "eq1_fold_state_eigenvalue": [
+      "eigenvalue on a cylinder's Laplacian (nu = 1)"
+    ],
+    "fold_edge_states_unstable": [
+      "kinetic-side state at the same bound selected"
+    ],
+    "eq9_fold_unstable_eta_g60": [
+      "kinetic-side state at the same bound selected"
+    ],
+    "eq9_fold_unstable_eta_b1": [
+      "kinetic-side state at the same bound selected"
+    ],
+    "fold_stability_mismatches": [
+      "branches divided at the turning points of Phi instead of phi"
+    ],
+    "eq21_dev_surface_min": [
+      "pellet traced as a slab (nu = 0)"
+    ],
+    "eq21_dev_surface_max": [
+      "pellet traced as a slab (nu = 0)"
+    ],
     "eq21_ratio_Bim100": [
       "pellet traced as a slab (nu = 0)"
     ],
     "eq21_ratio_Bim03": [
       "pellet traced as a slab (nu = 0)"
+    ],
+    "eq21_dev_surface_Bim03": [
+      "deviation taken against the rate at bulk conditions"
     ],
     "joint_pass_worst_dev": [
       "worst read off a coarse Bi_m x t grid (edges not root-found)"
@@ -934,6 +1123,12 @@
       "Dirichlet inlet instead of Danckwerts"
     ],
     "eq32_dev_n2_worst": [
+      "Dirichlet inlet instead of Danckwerts"
+    ],
+    "eq32_dev_n3_X05": [
+      "Dirichlet inlet instead of Danckwerts"
+    ],
+    "eq32_dev_worst_n15_n3": [
       "Dirichlet inlet instead of Danckwerts"
     ],
     "eq28_petersen_dev_X0393": [

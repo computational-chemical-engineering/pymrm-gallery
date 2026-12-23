@@ -1651,7 +1651,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5, J6.9]
+    related: [A2.1, A2.5, J6.9, J6.7]
 
   - id: A3.1
     slug: whitman-two-film
@@ -2827,7 +2827,7 @@ models:
       constants, and the page inverts the raw temperature and mass columns
       instead. Every reference value used for comparison is one the paper itself
       prints; no modern conductivity is quoted anywhere.
-    related: [A2.3, A2.1, A3.4, I1.3, A3.14]
+    related: [A2.3, A2.1, A3.4, I1.3, A3.14, J6.8]
 
   - id: A3.4
     slug: wakao-funazkri
@@ -2917,7 +2917,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, continuation]
     data: {tier: 6, method: analytical, status: complete}
     page: pages/B1.1-thiele-weisz-hicks/
-    related: [B1.2, B1.4, B1.5, D1.4, J4.7, A4.9, B1.9, C2.2, B1.6]
+    related: [B1.2, B1.4, B1.5, D1.4, J4.7, A4.9, B1.9, C2.2, B1.6, J3.11]
 
   - id: B1.2
     slug: aris-shape-factor
@@ -3015,13 +3015,15 @@ models:
       Mears' 1971 review collects the diagnostic inequalities in observables
       (intraparticle, interphase, interparticle) that decide whether a measured
       rate is chemistry or transport, almost all claiming a 5 % tolerance. This
-      page solves the pellet, film and dispersion problems exactly at every
-      criterion's own boundary and reports what each actually admits: eq. 17 is
-      exact at first order, the intraparticle family is liberal by its
-      admitted 0.75-to-1 rounding, eq. 9 has a measured window of no power
-      around the compensation point, the combined criterion fails structurally
-      at low Biot number and tolerances stack to 11 %, and Mears' own axial
-      criterion is the one that holds its claim everywhere.
+      page solves the pellet, film and dispersion problems exactly at the
+      boundary of the pellet, film and axial criteria and reports what each
+      actually admits: eq. 17 is exact at first order, the isothermal
+      intraparticle family is liberal by its admitted 0.75-to-1 rounding, eq. 9
+      is unsafe in a measured window around the compensation point (a capped bound
+      of this page's own is tested as a repair), the combined criterion covers the pellet effect only and
+      must be paired with eq. 17, tolerances stack to 11 % for an isothermal
+      first-order reaction, and Mears' own axial criterion holds its claim at
+      all conversions computed for orders 1 to 3.
     section: B
     status: published
     tier: T0
@@ -3031,7 +3033,7 @@ models:
     predicts:
       - deviation admitted at each criterion's boundary
       - exact 5 % thresholds across kinetics
-      - eq. 9 compensation window of no power
+      - eq. 9 unsafe window around compensation
       - stacked-tolerance worst case for combined criteria
       - axial-dispersion length penalty at the eq. 30 boundary
     pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, ConvFluxTVD, interp_cntr_to_stagg_tvd, construct_coefficient_matrix, compute_boundary_values, NumJac, newton, find_roots, observed_orders]
@@ -3042,15 +3044,15 @@ models:
       doi: 10.1021/i260040a020
     data: {tier: 6, method: analytical, status: complete}
     note: >
-      The paper is a review; its three "derived by the author" criteria come
-      from two companion papers (Mears 1971a Chem. Eng. Sci. in press; Mears
-      1971b J. Catal. 20, 127), neither consulted; the page audits the criteria
-      as the review states them, which is how the literature cites them. The
+      The paper is a review; its axial criterion (eqs. 29-32) and its heat
+      criteria eqs. 14 and 23 come from two companion papers (Mears 1971a Chem.
+      Eng. Sci. in press; Mears 1971b J. Catal. 20, 127), neither consulted; the
+      page audits the criteria as the review states them, which is how the literature cites them. The
       scan's text layer destroys the criteria's symbols; everything was read
       from 300 dpi native renders, and the PDF opens with the tail of the
       preceding article.
     page: pages/B1.7-mears-criteria/
-    related: [B1.4, B1.1, B1.5, B1.6, B1.2, B1.3, A2.1, D2.2, F3.1]
+    related: [B1.4, B1.1, B1.5, B1.6, B1.2, B1.3, A2.1, D2.2, F3.1, J6.8]
 
   - id: B1.4
     slug: weisz-prater-criterion
@@ -3060,9 +3062,10 @@ models:
       decides whether a rate is kinetics or transport. What its threshold
       actually guarantees, computed exactly for five kinetics and three shapes;
       a false-negative map of the isothermal form against Weisz and Hicks'
-      non-isothermal extension; and the corner of the authors' own parameter
-      range where their claim that the observable removes the multiplicity
-      stops holding.
+      non-isothermal extension. With a heat effect a rate that passes can still
+      be about half or about twice the intrinsic one. The page also shows that
+      the observable is still multivalued in a corner of the authors' parameter
+      range, but only on the unstable states they excluded.
     section: B
     status: published
     page: pages/B1.4-weisz-prater-criterion/
@@ -7460,7 +7463,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -8066,7 +8069,49 @@ models:
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
         worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
         prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
-    related: [J1.9, J1.10, J1.5]
+    related: [J1.9, J1.10, J1.5, J1.12]
+
+  - id: J1.12
+    slug: thermal-swing-purge-ratio
+    title: "Purge of a thermal-swing adsorber: what the temperature does in Ruthven's two-bed model"
+    description: >
+      The two-bed thermal-swing cycle of Ruthven's 1984 book (Langmuir isotherm, linear rate, clean countercurrent
+      purge; after Chao's 1981 thesis), solved in pymrm as one periodic space-time problem that returns the cyclic
+      steady state and the purge ratio together. In the printed model a temperature swing multiplies the purge ratio by
+      b(Td)/b(Ta) and leaves the best bed length where it was. With that isotherm (one capacity at both temperatures)
+      the same ratio, times the fraction of the feed held back, is a floor for any rate law, set by the mass balance. The three
+      thermal-swing curves that the book draws from Chao's data go below this floor, one of them within the rounding of its labels;
+      the cause is not established.
+    section: J
+    status: published
+    page: pages/J1.12-thermal-swing-purge-ratio/
+    tier: T1
+    priority: P2
+    structures: [S4, S7]
+    phases: [gas-solid]
+    reference:
+      authors: ["Ruthven, D. M."]
+      year: 1984
+      container: "Principles of Adsorption and Adsorption Processes, Wiley-Interscience, New York, section 11.2,
+        pp. 342-352, ISBN 0-471-86606-7"
+      doi: null
+    origin_not_consulted:
+      - authors: ["Chao, J."]
+        year: 1981
+        container: "Ph.D. thesis, University of New Brunswick, Fredericton, N. B., Canada"
+        note: >
+          Not on disk. The book prints "the modified version of Chao's analysis" with a linearized rate expression (eqs. 11.1-11.4,
+          pp. 347-348) and draws Figs. 11.6-11.8 from data presented by Chao.
+    pymrm_api: [newton, construct_convflux_upwind, construct_div, checks.check_jacobian, checks.observed_orders]
+    data:
+      tier: 6
+      method: digitised
+      status: partial
+      note: "Figs. 11.6-11.8 digitised by the planner; they are simulated curves, not measurements"
+    note: >
+      The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed; the similarity
+      and the floor need none of them.
+    related: [J1.11, J1.9, J1.5, J1.1, I1.7]
 
   - id: J1.13
     slug: smb-triangle-theory
@@ -8111,7 +8156,7 @@ models:
           Separation Science and Technology 27, 1889 (1992)"
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
-    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10]
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12]
 
   - id: J2.1
     slug: hulburt-katz-population-balance
@@ -8404,7 +8449,7 @@ models:
       it reaches a large audience outside classical reaction engineering.
       Figure 2 contains no measurements - every curve is the authors' own
       simulation - so this is a reference-solution page, not an experimental one.
-    related: [J3.3, J3.5, D1.4, J1.5, J3.10]
+    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11]
 
   - id: J3.1
     slug: butler-volmer-tafel
@@ -8524,7 +8569,7 @@ models:
     predicts: [membrane water content profile, net water flux per proton, membrane resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [J3.4, J3.5, J3.2, J3.7, B1.1, J3.9, J3.27]
+    related: [J3.4, J3.5, J3.2, J3.7, B1.1, J3.9, J3.27, J3.11]
 
   - id: J3.7
     slug: bernardi-verbrugge-water-flux
@@ -8655,6 +8700,34 @@ models:
       flow rate of Fig. 11 and the end criterion of a discharge are not printed; the readings with competing values are scored. The 131 mV shift
       and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
     related: [J3.1, J3.4, J3.6, J3.17]
+
+  - id: J3.11
+    slug: weng-bell-weber-gas-diffusion-electrode
+    title: "Weng, Bell and Weber (2018): loss of CO2 to hydroxide, or local pH, in planar and gas-diffusion electrodes for CO2 reduction"
+    description: >
+      The one-dimensional gas-diffusion electrode of Weng, Bell and Weber for CO2 reduction to CO on silver, with six dissolved species, carbonate kinetics,
+      migration and a gas phase, for a flooded and a wetted catalyst layer, and their planar electrode with one boundary layer. Switches test the cause
+      of two features: without the reaction of CO2 with hydroxide the planar current has no maximum, but the reversal of the half-loading figure stays; it
+      disappears when the pH in the overpotentials is held at the bulk value or when the bicarbonate buffer is switched off.
+    section: J
+    status: published
+    page: pages/J3.11-weng-bell-weber-gas-diffusion-electrode/
+    tier: T3
+    priority: P2
+    structures: [S3, S10, S7]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Weng, L.-C.", "Bell, A. T.", "Weber, A. Z."]
+      year: 2018
+      container: "Physical Chemistry Chemical Physics 20, 16973-16984"
+      doi: 10.1039/c8cp01319e
+    pymrm_api: [construct_grad, construct_div, NumJac, BlockLayout, newton, checks.check_jacobian, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: complete, note: "Figs. 4 to 6 and 9 to 11 are the authors' simulated curves, digitised by the planner"}
+    note: >
+      Read in full from the page images (300 ppi). The electronic supplement was not available. Henry's constant, the water dissociation rate,
+      the saturation curve and the planar boundary layer are not printed, and the article does not say whether the planar case uses its 0.5 M KHCO3;
+      the saturation-curve case is not built.
+    related: [J3.1, J3.4, J3.6, B1.1]
 
   - id: J3.17
     slug: chen-lgm50-dfn
@@ -9846,7 +9919,7 @@ models:
       marker or hold under every reading. The plateaus are for isotropic scattering; the
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
-    related: [B1.1, B1.6, H1.1, J6.9]
+    related: [B1.1, B1.6, H1.1, J6.7, J6.9, J6.8]
   - id: J6.9
     slug: roibu-actinometry-photon-flux
     title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
@@ -9877,7 +9950,63 @@ models:
       Read from the page images (300 ppi). The average absorption coefficient, the error of the path length
       and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
       the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
-    related: [J6.1, A2.3]
+    related: [J6.1, A2.3, J6.7]
+  - id: J6.8
+    slug: visan-photocatalytic-film-light-order
+    title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
+    description: >
+      Light absorption, diffusion and laminar flow in a wall-coated photocatalytic channel, built from the
+      equations of a review by Visan et al. The page repairs the printed effectiveness factor for light and
+      diffusion, and computes the apparent order of the rate in light intensity. Diffusion lowers an
+      intrinsic order of 1; in a 100 µm liquid channel, for a rate of first order in the reactant, the order passes
+      one half and falls from about 3/4 to below 1/3 within one decade of light. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
+      also shows for which recombination laws an order between 1/2 and 1 needs no transport at all.
+      Nothing here is measured.
+    section: J
+    status: published
+    page: pages/J6.8-visan-photocatalytic-film-light-order/
+    tier: T2
+    priority: P1
+    structures: [S3, S6, S7]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Visan, A.", "van Ommen, J. R.", "Kreutzer, M. T.", "Lammertink, R. G. H."]
+      year: 2019
+      container: "Industrial & Engineering Chemistry Research 58(14), 5349-5357"
+      doi: 10.1021/acs.iecr.9b00381
+    pymrm_api: [construct_grad, construct_div, construct_interface_matrices, NumJac, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: analytical, status: complete}
+    note: >
+      Read from the page images (300 ppi). The review prints no kinetic data; the tortuosity, the size of the
+      channel and the mass transfer coefficient are not printed. Eq. 17 holds for light from the liquid and is used
+      with two misprints repaired. The review describes the laminar microreactor with a porous film on its wall
+      (p. 5355); its numbers, the light through the support and the width of the half-order range are the page's
+      own.
+    related: [J6.1, B1.1, B1.7, A3.15, I1.3]
+  - id: J6.7
+    slug: aillet-microphotoreactor-diffusion-limitation
+    title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
+    description: >
+      The two-dimensional model of Aillet et al. for a photoreaction in a thin channel: light that fades with
+      depth, laminar flow and diffusion over the depth. In the paper's example at ten times the advised light
+      flux 6.3 points of conversion are lost: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
+      and the rest only because the slow liquid lies at the lit walls. If only the reactant absorbs and the
+      velocity is even, nothing is lost in this model.
+    section: J
+    status: published
+    page: pages/J6.7-aillet-microphotoreactor-diffusion-limitation/
+    tier: T2
+    priority: P1
+    structures: [S6, S5]
+    phases: [liquid]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, NumJac, newton]
+    reference:
+      authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+      year: 2015
+      container: "AIChE Journal 61(4), 1284-1299"
+      doi: 10.1002/aic.14718
+    data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
+    related: [J6.1, J6.9, A2.3, H1.3, J6.8]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"

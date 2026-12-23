@@ -4,14 +4,15 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import (AxialVessel, Pellet, Power, cross, eta_iso1, film_heat_dev,  # noqa: E402
-                   frac_unconverted)
+from model import (AxialVessel, Pellet, Power, axial_dev, cross, eta_iso1,  # noqa: E402
+                   film_heat_dev, frac_unconverted, leading_eigenvalue)
 
 PAGE = HERE.name
 
@@ -34,6 +35,19 @@ def test_axial_vessel_against_closed_form():
     c, sol = v.solve(1.05)
     assert sol.success
     assert abs(v.outlet(c) / frac_unconverted(1.05, 20.0) - 1) < 1e-4
+
+def test_axial_dev_general_order():
+    """Eq. 32's boundary holds 5 % at orders other than 1 and 2; orders below 1 are refused."""
+    for n in (1.5, 3):
+        assert 0.04 < axial_dev(0.5, n_react=n, n_z=200) < 0.05
+    with pytest.raises(ValueError, match="n >= 1"):
+        axial_dev(0.5, n_react=0.5, n_z=200)
+
+
+def test_leading_eigenvalue_first_order():
+    """First order at phi = 1: the leading eigenvalue is -(pi^2 + phi^2)."""
+    t = cross(Power(1.0), lambda p, e, P, o, ys: p - 1.0, lo=1e-3)[0]
+    assert abs(leading_eigenvalue(Power(1.0), t, n_u=200) + np.pi ** 2 + 1.0) < 1e-3
 
 
 def test_stored_claims_reproduced():

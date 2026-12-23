@@ -1,0 +1,36 @@
+dataset_id: aillet-2015-fig8a-dose
+title: "Fig. 8A of Aillet et al. (2015): DaI for 95 % conversion, beta_A = 0.5"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+  year: 2015
+  title: "Impact of the diffusion limitation in microphotoreactors"
+  container: "AIChE Journal 61(4), 1284-1299"
+  doi: 10.1002/aic.14718
+  access: >
+    Repository copy hal-01910077v1 (page = PDF page + 1282), held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "1 px = about 1 % of DaI"
+  figure: "Fig. 8A, journal page 1294"
+  tool: "poppler pdfimages + the planner's script digitise_8a.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/j67_data/), not in the repository"
+  procedure: >
+    The figure is a bitmap embedded in the PDF, extracted without rendering loss, inverted to dark on white and
+    enlarged four times (bicubic). Axes calibrated on the frame lines. At each absorbance the two drawn curves are the dark segments of the pixel column (centroid).
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-23
+  estimated_error: "+-1 % of DaI"
+  completeness: "14 absorbances; the lower curve is not read above 12"
+conditions: "beta_A 0.5, collimated light, both walls lit. MODEL curves of the paper, not measurements."
+columns:
+  - {name: A, unit: "-", description: "Napierian absorbance"}
+  - {name: DaI_mixed, unit: "-", description: "lower curve, DaII = 0"}
+  - {name: DaI_no_diffusion, unit: "-", description: "upper curve, DaII = infinity"}
+use: "DIGITISED READING: checks that the page's model is the model of the paper. No headline rests on it."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

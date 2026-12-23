@@ -1,11 +1,24 @@
 id: J6.7
 section: J
-title: Microphotoreactor with light absorption and diffusion
 catalog_reference: Aillet et al., AIChE Journal 61 (2015)
 priority: P1
 tier: T2
-structures: S6+S5
 status: unclaimed
+paper:
+  on_disk: Aillet2015-impact-diffusion-limitation-microphotoreactors-AIChEJ61-1284-repository-copy.pdf
+  open_access: true
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+blocker: null
+title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
+source_decision: 'BUILD FROM THE REPOSITORY COPY (HAL-01910077V1, 17 PDF PAGES, PAGE = PDF + 1282). PRINTED IN FULL: THE MODEL
+  (EQS 1-16, TABLES 2-3), THE MIXED-CHANNEL LIMIT (EQS 31-35), TABLE 5 (11 ROWS), THE EXAMPLE OF EQ 44. ONLY AS FIGURES: FIGS
+  3-11 (5, 6, 7, 8 DIGITISED BY THE PLANNER). NOT PRINTED: BOUNDARY CONDITIONS (SUPPORTING INFORMATION, NOT ON DISK; THEY FOLLOW
+  FROM EQS 30-31 AND FIG 6), THE DOSES OF FIG 7, WHAT DAII -> INFINITY MEANS NUMERICALLY. NO EXPERIMENT. SECOND SOURCE LOUBIERE ET AL.
+  2016 (RESTATES THE RESULT). AILLET 2014 IS NOT A SOURCE (ACTINOMETRY, NO DIFFUSION). CITED, NOT ON DISK, NOT CONSULTED: AILLET ET
+  AL., IMRET13 (2014), NAGY ET AL. [44].'
+structures: [S6, S5]
 reference:
   authors:
   - Aillet, T.
@@ -14,15 +27,8 @@ reference:
   - Dechy-Cabaret, O.
   year: 2015
   title: Impact of the diffusion limitation in microphotoreactors
-  container: AIChE Journal 61 1284-1299
+  container: AIChE Journal 61(4) 1284-1299
   doi: 10.1002/aic.14718
-paper:
-  on_disk: Aillet2015-impact-diffusion-limitation-microphotoreactors-AIChEJ61-1284-repository-copy.pdf
-  open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
-blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Read on 300 ppi images. The catalogue line has the author order wrong (Prat comes before Dechy-Cabaret) and says "data: figures";
+  Table 5 is printed numbers. Misprints M1-M13 in the private ledger. Equations and data still to be checked against the journal version.'
+updated: '2026-12-23'

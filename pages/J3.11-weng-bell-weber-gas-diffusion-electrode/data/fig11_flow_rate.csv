@@ -1,0 +1,11 @@
+case,q_ml_min,j_co_mA_cm2
+flooded,0.05,174.9
+flooded,0.25,218.1
+flooded,0.5,250.9
+flooded,0.75,272.4
+flooded,5.0,361.9
+wetted,0.05,331.7
+wetted,0.25,369.8
+wetted,0.5,401.5
+wetted,0.75,427.2
+wetted,5.0,654.4

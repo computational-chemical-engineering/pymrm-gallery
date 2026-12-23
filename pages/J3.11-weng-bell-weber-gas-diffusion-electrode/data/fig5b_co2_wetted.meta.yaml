@@ -1,0 +1,49 @@
+dataset_id: fig5b_co2_wetted
+title: 'Fig. 5(b) of Weng, Bell and Weber (2018): profiles in the catalyst layer; position 0 = electrolyte side, 1 =
+  DM side; label_V_RHE as printed on the curve'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED points of the authors' simulated curves, not measurements.
+source:
+  authors:
+  - Weng, L.-C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2018
+  title: Modeling gas-diffusion electrodes for CO2 reduction
+  container: Physical Chemistry Chemical Physics 20, 16973-16984
+  doi: 10.1039/c8cp01319e
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5(b), journal p. 16980
+  resolution: embedded 300 ppi image
+  tool: poppler pdfimages + the planner's scripts digitise_*.py (numpy), kept in the build notes (gallery-p-notes/j311_data/),
+    not in the repository
+  procedure: embedded 300 ppi image (pdfimages); axes calibrated by a straight line through the tick marks (residual
+    at most 0.4 % of a decade or 0.02 mM); curve = median row of the coloured pixels per column, sampled at the listed
+    positions; reading error about one pixel
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: about one pixel of the 300 ppi image
+  completeness: 64 points
+conditions: 'Simulation of the paper with 0.5 M KHCO3 and the parameters of its Table 1 (p. 16977). Axis: V vs RHE as
+  printed.'
+columns:
+- name: case
+  unit: '-'
+  description: flooded or wetted catalyst layer
+- name: label_V_RHE
+  unit: V vs RHE
+  description: potential as printed on the curve
+- name: position
+  unit: '-'
+  description: dimensionless position in the catalyst layer, 0 = electrolyte side, 1 = diffusion-medium side
+- name: c_co2_mM
+  unit: mol/m3
+  description: dissolved CO2
+use: 'DIGITISED READING of simulated curves: scores the rebuilt model.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

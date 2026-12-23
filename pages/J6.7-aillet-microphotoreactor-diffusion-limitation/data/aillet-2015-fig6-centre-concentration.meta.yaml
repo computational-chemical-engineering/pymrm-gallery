@@ -1,0 +1,35 @@
+dataset_id: aillet-2015-fig6-centre-concentration
+title: "Fig. 6 of Aillet et al. (2015): exit concentration at mid-depth"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+  year: 2015
+  title: "Impact of the diffusion limitation in microphotoreactors"
+  container: "AIChE Journal 61(4), 1284-1299"
+  doi: 10.1002/aic.14718
+  access: >
+    Repository copy hal-01910077v1 (page = PDF page + 1282), held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "447 px per 0.5 of concentration"
+  figure: "Fig. 6, journal page 1292"
+  tool: "poppler pdfimages + the planner's script digitise_56.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/j67_data/), not in the repository"
+  procedure: >
+    The figure is a bitmap embedded in the PDF, extracted without rendering loss, inverted to dark on white and
+    enlarged four times (bicubic). Axes calibrated on the frame lines. Pixel column at mid-depth; the centroid of each drawn curve is the read; curves assigned by order.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-23
+  estimated_error: "+-0.001 (1 pixel)"
+  completeness: "all nine curves at mid-depth; the rest of the profiles is not read"
+conditions: "DaI 1.5 as printed, absorbance 10, beta_A 0.5, collimated light, both walls lit. MODEL curves of the paper, not measurements."
+columns:
+  - {name: DaII, unit: "-", description: "Damkohler II number of the curve"}
+  - {name: C_centre, unit: "-", description: "concentration of A over the inlet value at mid-depth"}
+use: "DIGITISED READING: checks that the page's model is the model of the paper. No headline rests on it."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
