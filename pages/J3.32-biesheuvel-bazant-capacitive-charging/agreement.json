@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -351,6 +351,41 @@
       "basis": "chosen",
       "note": "charge error at t = 1"
     },
+    "early_t001": {
+      "kind": "value",
+      "value": 0.022708660576089335,
+      "rtol": 0.01
+    },
+    "early_t01": {
+      "kind": "value",
+      "value": 0.17948139923701723,
+      "rtol": 0.01
+    },
+    "early_10pct": {
+      "kind": "value",
+      "value": 0.050996093620767,
+      "rtol": 0.01
+    },
+    "early_10pct_wall": {
+      "kind": "value",
+      "value": 0.091844189908508,
+      "rtol": 0.01
+    },
+    "eq22_e121": {
+      "kind": "value",
+      "value": 0.5406436715614459,
+      "rtol": 1e-06
+    },
+    "eq22_e0121": {
+      "kind": "value",
+      "value": 1.709665404690171,
+      "rtol": 1e-06
+    },
+    "eq22_e00121": {
+      "kind": "value",
+      "value": 5.406436715614459,
+      "rtol": 1e-06
+    },
     "m_wall_ratio": {
       "kind": "value",
       "value": 18.2844015043325,
@@ -506,6 +541,10 @@
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
+    "early_10pct": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
     "m_wall_ratio": [
       "salt storage of the double layers halved",
       "no salt storage in the full model"
@@ -519,6 +558,14 @@
       "no salt storage in the full model"
     ],
     "c9_sides": [
+      "no salt storage in the full model"
+    ],
+    "early_t001": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "early_t01": [
+      "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
     "c8_early": [
@@ -542,6 +589,10 @@
       "no salt storage in the full model"
     ],
     "m_cmin_wall": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "early_10pct_wall": [
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
@@ -570,6 +621,15 @@
       "double layers want all of the salt, not a third (Bi 2)"
     ],
     "ion_ratio_small": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "eq22_e121": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "eq22_e0121": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "eq22_e00121": [
       "double layers want all of the salt, not a third (Bi 2)"
     ],
     "a_rule": [

@@ -52,7 +52,7 @@ also_read:
     note: "Conclusions: volume-averaged models against two-dimensional pore models."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 140
+runtime_seconds: 132
 datasets:
   - biesheuvel2010-fig4-profiles.csv
   - biesheuvel2010-fig5a-solid.csv
@@ -79,7 +79,8 @@ agreement: >
   transport rate of Fig. 5b follow without a fit. The values are printed on the page and checked by CI.
 
 caveats: >
-  A model study without measurements. The paper's own case lies outside the assumptions of its model. The rule holds for a
-  voltage step, the charge, and the pore ratios and diffusion layers that were run; ion crowding is not included. The wall
+  A model study without measurements. The paper's own case breaks its condition that the pore walls conduct much
+  less than the solution (p. 3). The rule holds for a voltage step, the charge, and the pore ratios and diffusion layers
+  that were run; it allows voltages that the paper's own condition, Eq. 22, excludes. Ion crowding is not included. The wall
   terms assume continuous walls along the pore. The ion currents of Figs. 5a and 5b are stored but not scored;
   at the front of the electrode they differ from the model, see the notebook.

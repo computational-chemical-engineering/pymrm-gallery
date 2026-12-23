@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Biesheuvel and Bazant (2010): when a charging porous electrode runs short of salt"
-# description: "Capacitive charging of a porous electrode whose double layers take salt out of the pores, against two transmission lines in which the salt stays constant, with and without conduction along the pore walls."
+# description: "Capacitive charging of a porous electrode whose double layers take salt out of the pores, against two transmission lines in which the salt stays constant. The model is also run with conduction along the pore walls."
 # categories: [sec:J, struct:S4, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-23
 # ---
@@ -26,28 +26,36 @@
 #
 # **Catalog ID:** `J3.32` · **Structures:** `S4`, `S10` · **Tier:** T1
 #
-# **While it charges, a porous electrode takes salt out of its own pores, but it is often modelled as if the salt
-# stayed at its initial concentration. Against the model of Biesheuvel and Bazant (2010), which follows the salt, a
-# constant-salt model whose capacity grows with voltage overestimates the charge at any moment by about 12 %
-# <!-- claim: a_rule_all --> at most in the cases run here (the final charge is the same), as long as the charged
-# pore walls hold in the end less than a third as much salt as the pores did at the start. In their example with
-# `10 mM` salt that means less than about 0.08 <!-- claim: rule_v --> V between the electrode and the solution. At
-# the `0.26 V` of that example this constant-salt model gives twice the charge after one diffusion time, the time
-# salt needs to diffuse through the electrode, and the classical one with a fixed capacity gives half of it. These
-# are results of a model without ion crowding and without conduction along the pore walls, which both matter at
-# `0.26 V`, and not predictions for a real electrode.**
+# A porous electrode stores charge as ions that gather at its pore walls, and with the charge it takes salt out of
+# the water in its pores; often it is modelled as if that salt stayed at its initial concentration. **Against the
+# model of Biesheuvel and Bazant (2010), which follows the salt, a constant-salt model whose capacity grows with
+# voltage overestimates the charge after a voltage step by about 12 % <!-- claim: a_rule_all --> at most in the
+# cases run here, as long as the charged pore walls hold in the end less than a third as much salt as the pores
+# did at the start.** The authors expect constant salt at small voltages or early times: in their example with
+# `10 mM` salt the rule means less than about 0.08 <!-- claim: rule_v --> V between the electrode and the
+# solution. At the `0.26 V` of that example the constant-salt model is within `10 %` for the first 0.05
+# <!-- claim: early_10pct --> diffusion times but gives twice the charge after one, the time salt needs to diffuse
+# through the electrode. These are results of a model and not predictions for a real electrode: at `0.26 V` two
+# effects that the authors name and leave out, conduction along the pore walls and crowding of the ions, matter as
+# well.
 #
-# The `0.26 V` of the paper lies outside the assumptions of its model: the wall conductance that is left out
-# grows to 18 <!-- claim: m_wall_ratio --> times that of the pore solution, and where the salt is lowest the
-# Debye length is 0.58 <!-- claim: m_debye --> of the pore thickness. The rule can also end outside them: for
-# `100 mM` salt in the same `25 nm` pores it allows 121 <!-- claim: rule_mv100 --> mV, where the formula puts
-# 11 <!-- claim: rule_wall_molar100 --> M of counter-ions at the wall. The rule is for the capacity that grows
-# with voltage; the classical line with a fixed capacity gives half of the charge at `0.26 V` after one
-# diffusion time and misses `10 %` of the final charge from 41 <!-- claim: fixed_10pct_mv --> mV on. With
-# conduction along the pore walls in the model the largest error in the cases run is
-# 11.6 % <!-- claim: b_rule_all -->, and at `0.26 V` after one diffusion time constant salt is
-# 66 % <!-- claim: d_growing_wall --> too high and the classical line -60 % <!-- claim: d_fixed_wall --> off. The
-# group behind the rule is the Dukhin number, printed by Bazant, Thornton and Ajdari (2004).
+# The `0.26 V` of the paper breaks a condition that the paper sets itself, that the pore walls conduct much less
+# than the pore solution (p. 3): the wall conductance that is left out grows to 18 <!-- claim: m_wall_ratio -->
+# times that of the solution. Where the salt is lowest the Debye length is 0.58 <!-- claim: m_debye --> of the
+# pore thickness. The paper expects its thin-layer approximation to remain accurate "even approaching the pore
+# thickness" (p. 3), but in that run the co-ion content averaged over the pore comes out slightly negative, which
+# is impossible. The rule can also end outside the model: for `100 mM` salt in the same `25 nm` pores it allows
+# 121 <!-- claim: rule_mv100 --> mV, where the formula puts 11 <!-- claim: rule_wall_molar100 --> M of
+# counter-ions at the wall. And it is wider than the paper's own condition, Eq. 22, by which a similar group must
+# be much smaller than 1 at the scale of one pore: at the limit of the rule that group is 0.54
+# <!-- claim: eq22_e121 --> in the paper's example and 5.4 <!-- claim: eq22_e00121 --> for double layers a hundred
+# times thinner. The rule is for the capacity that grows with voltage; the final charge is then the same as in the
+# full model. The classical line with a fixed capacity gives half of the charge at `0.26 V` after one diffusion
+# time and, without a Stern layer, misses `10 %` of the final charge from 41 <!-- claim: fixed_10pct_mv --> mV on.
+# With conduction along the pore walls in the model the largest error in the cases run is 11.6 %
+# <!-- claim: b_rule_all -->, and at `0.26 V` after one diffusion time constant salt is 66 %
+# <!-- claim: d_growing_wall --> too high and the classical line -60 % <!-- claim: d_fixed_wall --> off. The group
+# behind the rule is the Dukhin number, printed by Bazant, Thornton and Ajdari (2004).
 #
 # Four terms, in words. The **double layer** is the thin film of ions that gathers at a charged pore wall and
 # balances the charge of the solid. It attracts more ions of one sign than it repels of the other, so it also
@@ -128,19 +136,24 @@ def say(text, **v):
 # In words the paper says that Eq. 21 "breaks down when counterion adsorption into the double layers starts to
 # exceed coion expulsion, leading on the macroscopic scale to a much larger counterion transport into the
 # electrode (from bulk solution) than the transport of coions outward" (p. 7). This names the cause, a net uptake
-# of salt, and here the page agrees. **It is not the rule of this page.** In the double-layer model of the paper the
-# counter-ions taken up over the co-ions expelled are $e^{D/2}$, with $D$ the voltage over the diffuse layer in
-# units of $k_BT/e$. This ratio depends on the voltage alone, is above one at any voltage, and does not say how
+# of salt, and here the page agrees. **It is not the rule of this page.** In the double-layer model of the paper
+# the counter-ions taken up over the co-ions expelled are $e^{D/2}$, with $D$ the voltage over the diffuse layer
+# in units of $k_BT/e$. This ratio depends on the voltage alone, is above one at any voltage, and does not say how
 # much salt the pores have to give. The rule compares the uptake with the salt in the pores, so its voltage limit
-# rises with pore size and salt concentration. The paper points the same way: from the scalings in Eq. 22 it calls
-# the supercapacitor regime, where the salt stays constant, "valid for highly concentrated electrolytes (very thin double layers)
-# and/or small voltages" (p. 7). The condition that the uptake be small against the salt in the solution is
-# that of Bazant, Thornton and Ajdari (2004, Eq. 127), for flat electrodes.
+# rises with pore size and salt concentration.
+#
+# The paper itself names two conditions for constant salt: "small voltages and/or early times" (p. 1, also pp. 6
+# and 9) and, from the scalings in Eq. 22, "highly concentrated electrolytes (very thin double layers) and/or
+# small voltages" (p. 7). The runs show the effect of time: at `0.26 V` Eq. 21 is 2 % <!-- claim: early_t001 -->
+# too high after `0.01` diffusion times, `10 %` after 0.05 <!-- claim: early_10pct --> (with wall conduction after
+# 0.09 <!-- claim: early_10pct_wall -->) and 18 % <!-- claim: early_t01 --> after `0.1`. The condition that the
+# uptake be small against the salt in the solution is that of Bazant, Thornton and Ajdari (2004, Eq. 127), for
+# flat electrodes.
 #
 # The sources also speak of voltages. For flat electrodes and particles the paper puts the transition "around
 # 10 kT/e" (p. 3), and for the porous electrode it expects depletion before the voltage "much exceeds the thermal
 # voltage" (p. 7). Bazant, Thornton and Ajdari bound the weakly nonlinear regime of a flat cell at
-# an applied voltage of about $(1+\delta)\ln(L/\lambda_D)$ thermal voltages (Eq. 132, $\delta$ the Stern-layer thickness
+# a voltage per electrode (half of that between the two) of about $(1+\delta)\ln(L/\lambda_D)$ thermal voltages (Eq. 132, $\delta$ the Stern-layer thickness
 # over the Debye length), and say that the applied voltage can be twice as large before the steady-state bulk
 # concentration is significantly affected.
 
@@ -186,9 +199,12 @@ def say(text, **v):
 # it as Eq. 127 (p. 19), $\alpha_s=(4\lambda_D/L)\sinh^2(ze\zeta_0/4kT)\ll1$, and note that it is the Dukhin number
 # of their Eq. 8 without electro-osmosis: the conductivity of the double layers over that of the solution. Their $L$
 # is half the gap between two flat electrodes, the solution volume per electrode area; $h_p$ is the same quantity
-# for a pore. The criterion that Biesheuvel and Bazant print, Eq. 22, is the companion for the short depletion at
-# the wall of one flat electrode (Eq. 131 there), which the paper asks to hold "at the scale of a single pore" (p.
-# 7). Eq. 15 averages over the pore, so the runs here cannot test a condition at pore scale.
+# for a pore. The criterion that Biesheuvel and Bazant print, Eq. 22, is
+#
+# $$\alpha_d = 4\sqrt{\epsilon/\pi}\,\sinh^2(D/4) = \alpha_s/\sqrt{\pi\epsilon} \ll 1,$$
+#
+# the companion for the short depletion at the wall of one flat electrode (Eq. 131 there), which the paper asks to
+# hold "at the scale of a single pore" (p. 7). Eq. 15 averages over the pore, so the runs here cannot test a condition at pore scale.
 #
 # ### Conduction along the pore walls (not in the paper)
 #
@@ -413,6 +429,8 @@ say("**Without wall conduction the line is at most <<a:.1f>> % too high** in the
     aa=100 * ALL_MAX, bb=100 * ALL_MAX_W, rt=np.ceil(1000 * ROUTE) / 10,
     a=np.ceil(1000 * A_MAX) / 10, n=len(CASES), b=np.ceil(1000 * B_MAX) / 10, l=100 * B_LOW, s=int(np.sum(np.array(SAFER) > 0)),
     g=int(np.sum(np.array(GROW) > 0)), gn=len(GROW), v=V3, mv=V3 * V_T)
+EQ22 = lambda e, D: M.salt_group(e, D) / np.sqrt(np.pi * e)   # group of Eq. 22 at c = 1   # noqa: E731
+V3_EPS = {e: -M.step_case(THIRD, e).phi1 for e in EPS}
 IONS = {e: ion_ratio(-M.step_case(THIRD, e).phi1) for e in EPS}
 say("**The rule is not the sentence of the paper** that Eq. 21 fails when the uptake of counter-ions \"starts to exceed\" the expulsion of co-ions (p. 7). "
     "At one third of the salt the double layers take up <<a:.1f>> counter-ions for every co-ion they expel in the paper's example, and <<b:.0f>> at $\\epsilon$ = 0.00121, "
@@ -464,12 +482,25 @@ say("After one diffusion time the constant-salt line with variable capacity hold
     "classical line <<b:.2f>> times. The two err to opposite sides at all <<n:d>> times checked from 0.00125 to 10. With wall conduction in the model the factors are <<c:.2f>> and <<d:.2f>>. "
     "Over time the factor of Eq. 21 peaks at <<pk:.2f>> near $t$ = <<tp:.1f>> (<<pkw:.2f>> near <<tpw:.1f>> with wall conduction).",
     pk=1 + PEAK[0], tp=PEAK[1], pkw=1 + PEAK_W[0], tpw=PEAK_W[1], a=1 + ERR["grow"][1], b=1 + ERR["fix"][1], n=len(T5), c=1 + ERR["grow_w"][1], d=1 + ERR["fix_w"][1])
+
+
+def early_time(h, target=0.10):
+    """First time at which Eq. 21 is ``target`` too high for the paper's case, against run ``h``; its last time if never."""
+    z = np.log(h["t"][1:])
+    e = np.exp(M.CubicSpline(np.log(LINE["t"][1:]), np.log(LINE["q"][1:]))(z)) / h["q"][1:] - 1
+    j = int(np.argmax(e > target))
+    return float(np.exp(np.interp(target, e[j - 1:j + 1], z[j - 1:j + 1]))) if j else float(h["t"][-1])
+
+
+EARLY, EARLY_W = early_time(FULL), early_time(WALL)
+say("**Early times.** At this voltage Eq. 21 is <<a:.1f>> % too high at $t$ = 0.01 and <<b:.0f>> % at 0.1; it passes 10 % at <<c:.3f>>, and with wall conduction at <<d:.3f>>.",
+    a=100 * E_GROW[1], b=100 * E_GROW[2], c=EARLY, d=EARLY_W)
 CMIN = 1 - M.extreme(FULL["t"][1:], 1 - FULL["cmin"][1:])[0]
 WR, COION, CMW = FULL["wall_ratio"].max(), FULL["coion"].min(), CHECK_W["wall_cmin"]
 DEB = 0.121 / np.sqrt(CMIN)
-say("**This case lies outside the assumptions of the model, so its numbers are results of the model.** In the run the wall conductance that is left out grows to <<wr:.0f>> times "
-    "that of the pore solution (mean over the electrode at $t$ = 1: <<wm:.0f>>). The lowest concentration is <<c:.3f>>; there the Debye length is <<d:.2f>> of the pore thickness, not much "
-    "smaller than it, and the co-ion content averaged over the pore, which cannot be negative, comes out as <<n:.4f>>. At the end the concentration at the wall would be <<cw:.0f>> M, "
+say("**This case breaks a condition of the paper, that the walls conduct much less than the pore solution (p. 3), so its numbers are results of the model.** In the run the wall conductance that is left out grows to <<wr:.0f>> times "
+    "that of the pore solution (mean over the electrode at $t$ = 1: <<wm:.0f>>). The lowest concentration is <<c:.3f>>; there the Debye length is <<d:.2f>> of the pore thickness, a range in which "
+    "the paper still expects its approximation to be accurate (p. 3), but the co-ion content averaged over the pore, which cannot be negative, comes out as <<n:.4f>>. At the end the concentration at the wall would be <<cw:.0f>> M, "
     "far above what fits. At the voltage where the error is 10 % the same formula gives <<cx:.2f>> M. With wall conduction the salt falls less, to <<x:.3f>>, above the "
     "value of <<f:.3f>> at which the page would stop the run.",
     wr=WR, wm=M.at(FULL["t"], FULL["wall_mean"], 1.0)[0], c=CMIN, d=DEB, n=COION, cw=0.01 * np.exp(10), cx=0.01 * np.exp(TH[0.121]["V"]), x=CMW, f=M.wall_floor(0.121))
@@ -751,6 +782,12 @@ claims.bound("d_fixed", ERR["fix"][1], min=-0.513, max=-0.503, basis=CH, note="c
 claims.bound("d_growing", ERR["grow"][1], min=1.042, max=1.052, basis=CH, note="charge error at t = 1")
 claims.bound("d_fixed_wall", ERR["fix_w"][1], min=-0.605, max=-0.595, basis=CH, note="charge error at t = 1")
 claims.bound("d_growing_wall", ERR["grow_w"][1], min=0.659, max=0.669, basis=CH, note="charge error at t = 1")
+claims.value("early_t001", E_GROW[1], **V(0.01))
+claims.value("early_t01", E_GROW[2], **V(0.01))
+claims.value("early_10pct", EARLY, **V(0.01))
+claims.value("early_10pct_wall", EARLY_W, **V(0.01))
+for e in EPS:
+    claims.value(f"eq22_{_tag[e]}", EQ22(e, V3_EPS[e]), **V(1e-6))
 claims.value("m_wall_ratio", WR, **V(0.01))
 claims.value("m_cmin", CMIN, **V(0.005))
 claims.value("m_debye", DEB, **V(0.005))
@@ -773,12 +810,14 @@ def case_values(kw, cells=80):
     for w, s in ((False, ""), (True, "_wall")):
         h = M.ladder(replace(C0, wall=w, **kw), MARKS, t_end=20.0, cells=(cells,))[0]
         q = M.at(h["t"], h["q"], 1.0)[0]
-        out |= {"d_fixed" + s: q_fix[1] / q - 1, "d_growing" + s: q_grow[1] / q - 1, "m_cmin" + s: h["cmin"].min()}
+        out |= {"d_fixed" + s: q_fix[1] / q - 1, "d_growing" + s: q_grow[1] / q - 1, "m_cmin" + s: h["cmin"].min(),
+                "early_10pct" + s: early_time(h)}
         if not w:
             out |= {"m_wall_ratio": h["wall_ratio"].max(), "m_coion": h["coion"].min(), "m_debye": 0.121 / np.sqrt(h["cmin"].min())}
             a = M.at(h["t"], h["q"], T5)
             out["c9_sides"] = signs(M.linear_line(T5, [0.0], C0)[0] / a - 1, M.at(LINE["t"], LINE["q"], T5) / a - 1)
             out["c7_rate_rms"] = float(np.sqrt(np.mean(JS80(h) ** 2)))
+            out["early_t001"], out["early_t01"] = (M.at(LINE["t"], LINE["q"], T5) / a - 1)[1:3]
             out |= current_gap(h)
     return out
 
@@ -813,6 +852,7 @@ def group_one():
     mv = M.voltage_limit(100.0, 25.0, group=1.0)[1]
     return {"rule_mv100": mv, "rule_wall_molar100": 0.1 * np.exp(mv / V_T),
             "ion_ratio_paper": ion_ratio(-M.step_case(1.0).phi1), "ion_ratio_small": ion_ratio(-M.step_case(1.0, 0.00121).phi1),
+            **{f"eq22_{_tag[e]}": EQ22(e, -M.step_case(1.0, e).phi1) for e in EPS},
             "a_rule": top, "a_rule_max": top, "a_rule_paper": r[0]["max"], "a_rule_least": min(map(size, r)),
             "a_rule_all": top, "b_rule_all": max(size(EXTRA[e, True]) for e in EPS)}
 
@@ -926,27 +966,36 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # %%
 print("limit of the diffuse-layer voltage (mV, water at room temperature, 1:1 salt)")
 PORES = (10.0, 25.0, 100.0)
-print("  salt (mM)  " + "".join(f"h_p = {h:g} nm".rjust(26) for h in PORES))
+print("  salt (mM)  " + "".join(f"h_p = {h:g} nm".rjust(32) for h in PORES))
 for C_ in (10.0, 100.0, 500.0):
     cells_ = []
     for h_ in PORES:
         e_, mv_ = M.voltage_limit(C_, h_)
         wall_M = 1e-3 * C_ * np.exp(mv_ / V_T)      # counter-ions at the wall at that voltage
-        cells_.append(f"{mv_:.0f} ({e_:.3f}, {wall_M:.2g} M)" if EPS[-1] <= e_ <= 0.1212 else f"- ({e_:.3f})")
-    print(f"  {C_:9g}  " + "".join(c.rjust(26) for c in cells_))
-print("in brackets: eps, and the concentration of counter-ions at the wall that the formula gives at the limit")
+        cells_.append(f"{mv_:.0f} ({e_:.3f}, {wall_M:.2g} M, {EQ22(e_, mv_ / V_T):.2g})" if EPS[-1] <= e_ <= 0.1212 else f"- ({e_:.3f})")
+    print(f"  {C_:9g}  " + "".join(c.rjust(32) for c in cells_))
+print("in brackets: eps, the concentration of counter-ions at the wall that the formula gives at the limit,")
+print("and the group of Eq. 22 of the paper, which the paper asks to be much smaller than 1")
 print("- : eps outside the range computed here, 0.00121 to 0.121")
 
 # %% [markdown]
 # - **Look at the concentration at the wall as well.** Where it comes out at several mol per litre or more, ions no longer fit as the
 #   dilute theory assumes, and the voltage in the table is a limit of the model and not of the electrode.
+# - **Compare with the paper's own condition, Eq. 22.** It asks that
+#   $4\sqrt{\epsilon/\pi}\,\sinh^2(D/4)=\alpha_s/\sqrt{\pi\epsilon}$ be much smaller than 1 at the scale of one pore. At
+#   the limit of the rule it is 0.54 <!-- claim: eq22_e121 --> at $\epsilon$ = 0.121, 1.7 <!-- claim: eq22_e0121 --> at
+#   0.0121 and 5.4 <!-- claim: eq22_e00121 --> at 0.00121: the rule allows voltages that this condition excludes, most
+#   of all for thin double layers. The model here averages over the pore and cannot tell which of the two holds in a real pore.
+# - **`voltage_limit` does not check the range.** For pores about as narrow as the Debye length use another double-layer
+#   model, as Shocron and Suss (2017, p. 4) do for micropores.
 # - **The rule is for a voltage step, blocking electrodes and the charge.** The range of the runs is printed below.
 # - **At higher voltage** use `Electrode(Case(...))`, and run it with `wall=True` as well: if the two answers differ,
 #   wall conduction decides, and this model does not settle it. There is an upper end: at a strongly charged wall the
 #   equations of the paper cannot be marched below $c\approx\epsilon^2$ (salt at fixed charge then falls when $c$ rises),
 #   and `newton` stops with an error. With `wall=True` the run ends without an error at $c<4\epsilon^2$: check
 #   `complete` in the result. The paper's electrode is tried below.
-# - **Do not use the classical line with a fixed capacity above about 40 mV** if the final charge matters to 10 %.
+# - **Do not use the classical line with a fixed capacity above about 40 mV** (without a Stern layer) if the final
+#   charge matters to 10 %.
 # - **Another electrode:** change `eps`, `phi1`, `p`, `d`, `L` and `delta` in `Case`.
 # - **Related pages:** `J3.4` and `J3.5` (porous battery electrodes, where a reaction stores the charge), `J3.1` (the
 #   kinetics of such a reaction).
