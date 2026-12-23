@@ -1147,3 +1147,19 @@
   metric: r4_rz_undecided_holds
   date: 2026-12-23
   reason: "the verdict changed from UNDECIDED (1) to not undecided (0) with Turton and Levenspiel's drag in place of eq. 17 at phi = 0; the rule's outcome is now r4_rz_same_rule with a break row, and r4_rz_same_eq17phi0 keeps the old three-law count"
+- page: F1.3
+  metric: rho_G_where_reilly_reaches_0p32
+  date: 2026-12-22
+  reason: "the opening no longer states a density up to which Reilly's Eq. 8 and Eq. 19 are inside their data (Eq. 19 was fitted above 0.1 m/s only, where the data end at argon, 1.83 kg/m3); the value is still computed and printed in the pressure sweep"
+- page: F2.3
+  metric: gap_implied_U012
+  date: 2026-12-22
+  reason: "prose literal '3.0 %' dropped: the text compares with the paper's Figure 6 (27 readings, fig6_* claims) instead of the 96 % of its text, which that figure contradicts; the claim keeps its tolerance"
+- page: F2.3
+  metric: gap_implied_U040
+  date: 2026-12-22
+  reason: "prose literal '2.2 %' dropped for the same reason; the claim keeps its tolerance"
+- page: F2.3
+  metric: kla_tenfold_change
+  date: 2026-12-22
+  reason: "rtol 1e-4 -> 1e-3 because the value fell tenfold (1.2e-3 to -1.2e-4) with the corrected diffusivities; the absolute tolerance, 1.2e-7, is unchanged"
