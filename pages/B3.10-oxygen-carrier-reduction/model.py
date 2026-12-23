@@ -38,6 +38,9 @@ TEXT = {
     "ni_added": "36",                                   # p. 1852
     "ni_switch": "4",                                   # p. 1851, printed with "approximately equal"
 }
+# Hand read of Fig. 8a (p. 1852), nickel panel, 600 ppi render: the CO line leaves its inlet value of 45 % and the H2 line bends, at
+# this mass of carrier in kg/MW, with the reading error (centre, half width).
+FIG8A_SWITCH = (2.8, 0.3)
 Y0 = {"H2": 0.30, "CO": 0.45}                           # pattern syngas (p. 1851)
 TOTAL = {"H2": 0.30 + 0.15, "CO": 0.45 + 0.10}          # H2 + H2O and CO + CO2
 DH_SYNGAS = 200.0                                       # kJ/mol, p. 1851
@@ -156,6 +159,7 @@ class Source:
         self.carrier = {o: {k: float(p1.loc[k, COLUMN[o]]) for k in ("porosity", "S_BET", "solid_density", "R_OC")}
                         for o in CARRIERS}
         self.h_sbet = {o: half_unit(p1.loc["S_BET", COLUMN[o]]) for o in CARRIERS}
+        self.h_roc = {o: half_unit(p1.loc["R_OC", COLUMN[o]]) for o in CARRIERS}
         self.kin, self.h_kin, self.react, self.h_react, self.react_text = {}, {}, {}, {}, {}
         for o, g in PAIRS:
             s = {k: p3.loc[r, f"{o}_{g}"] for k, r in
@@ -198,8 +202,14 @@ def rate_from_constants(k, y, pressure, temp=T_REF, use_q=True):
     return kp * c ** k["n"] / (k["rho"] * k["l"])                        # b = 1
 
 
-def rate_at_unity(react, o, n):
-    """1/tau in pure fuel from a printed reactivity (20 % fuel, Xr = 0.3) and the order n."""
+def rate_at_unity(react, o, n, ye=0.0):
+    """1/tau in pure fuel from a printed reactivity (20 % fuel, Xr = 0.3) and the order n.
+
+    With ``ye`` > 0 the printed reactivity is taken to contain the equilibrium term of Eq. 5, so it is scaled with
+    ``y**n - ye**n`` instead of ``y**n``.
+    """
+    if ye > 0:
+        return react / shape_factor(o) / (Y_REF**n - ye**n)
     return react / shape_factor(o) * (1 / Y_REF) ** n
 
 
@@ -555,6 +565,11 @@ def overlap(window, text):
     return (min(window[1], p + h) - max(window[0], p - h)) / h
 
 
+def window_overlap(window, centre, half):
+    """Overlap of a window with centre +- half, in units of half (negative: gap)."""
+    return (min(window[1], centre + half) - max(window[0], centre - half)) / half
+
+
 def corners(f, centre, half):
     """(min, max, number) of f over all corners centre +- half."""
     v = [f(*(c + s * h for c, s, h in zip(centre, signs, half))) for signs in product((-1, 1), repeat=len(centre))]
@@ -652,14 +667,17 @@ def study_mean(cfg, src):
     return r
 
 
-def _single(cfg, src, o, g, i, x_gas, ye, shifted=False):
-    """Value and corner window of one single-gas inventory; ``ye`` is (value, half unit) of the equilibrium."""
+def _single(cfg, src, o, g, i, x_gas, ye, shifted=False, react_eq=False):
+    """Value and corner window of one single-gas inventory; ``ye`` is (value, half unit) of the equilibrium.
+
+    ``react_eq`` puts the equilibrium term also into the reactivity of Table 3 (20 % fuel), not only into the bed.
+    """
     dh, roc = {"H2": cfg.dh_h2, "CO": cfg.dh_co}[g], src.carrier[o]["R_OC"]
     n = src.order(o, g)
     phi, h_phi = phi_of(cfg, o)
 
     def m(react, p, y):
-        return inventory(rate_at_unity(react, o, n), n, x_gas, roc, p, dh, y, cfg.two_d, shifted)
+        return inventory(rate_at_unity(react, o, n, y if react_eq else 0.0), n, x_gas, roc, p, dh, y, cfg.two_d, shifted)
     c, h = (src.react[o, g][i], phi, ye[0]), (src.h_react[o, g][i], h_phi, ye[1])
     return m(*c), corners(m, c, h)
 
@@ -712,8 +730,9 @@ def _nickel_rows(cfg, src):
         ye = (1 - x, half_unit(TEXT[f"xmax_{g}"]) if cfg.x_max is None else 0.0)
         for i in (0, 1):
             text = src.inventory["Ni", g, i]
-            for label, e, shifted in (("with", ye, False), ("without", (0.0, 0.0), False), ("with_pow", ye, True)):
-                v, w = _single(cfg, src, "Ni", g, i, 0.98, e, shifted)
+            for label, e, shifted, both in (("with", ye, False, False), ("without", (0.0, 0.0), False, False),
+                                            ("with_pow", ye, True, False), ("both", ye, False, True)):
+                v, w = _single(cfg, src, "Ni", g, i, 0.98, e, shifted, both)
                 rows.append(dict(g=g, i=i, label=label, printed=text, value=v, lo=w[0], hi=w[1],
                                  dev=v / float(text) - 1, overlap=overlap(w, text)))
     return rows
@@ -729,10 +748,21 @@ def study_nickel(cfg, src):
             r[f"c7_{g}_{label}"], r[f"c7_{g}_{label}_margin"] = tally([s["overlap"] for s in q])
             r[f"c7_{g}_{label}_dev"] = max((s["dev"] for s in q), key=abs)
     r["c7_pow_count"], r["c7_pow_margin"] = tally([s["overlap"] for s in rows if s["label"] == "with_pow"])
+    r["c7_both_count"], r["c7_both_margin"] = tally([s["overlap"] for s in rows if s["label"] == "both"])
+    for s in rows:
+        if s["label"] == "both":
+            r[f"nib_{s['g']}_{('0.1', '2.0')[s['i']]}"] = s["value"]
+    # the reactivity of Table 3 at 20 % fuel that the printed k0, E and n give, without and with the equilibrium term
+    for g in GASES:
+        k = src.kin["Ni", g]
+        ye = 1 - (float(TEXT[f"xmax_{g}"]) if cfg.x_max is None else cfg.x_max)
+        free = shape_factor("Ni") * rate_from_constants(k, Y_REF, PRESSURES[0], cfg.t_kinetics, cfg.use_q)
+        r[f"c7_react_{g}_free"] = free
+        r[f"c7_react_{g}_both"] = free * (1 - (ye / Y_REF) ** k["n"])
     return r
 
 
-def syngas_case(cfg, src, o, react=None, phi=None, xmax=None, eq=None):
+def syngas_case(cfg, src, o, react=None, phi=None, xmax=None, eq=None, react_eq=False):
     """The :class:`Syngas` numbers of a carrier at 2.0 MPa from the printed reactivities (or given ones)."""
     react = react or tuple(src.react[o, g][1] for g in GASES)
     xmax = xmax or tuple(float(TEXT[f"xmax_{g}"]) for g in GASES)
@@ -741,17 +771,19 @@ def syngas_case(cfg, src, o, react=None, phi=None, xmax=None, eq=None):
     ye = tuple((1 - x) * TOTAL[g] if o == "Ni" and g in eq else 0.0 for g, x in zip(GASES, xmax))
     # CO + H2O = CO2 + H2, from the two maximum conversions on nickel
     k_wgs = (xmax[1] / (1 - xmax[1]) / (xmax[0] / (1 - xmax[0]))) ** cfg.k_wgs_power
-    return Syngas(tuple(rate_at_unity(a, o, m) for a, m in zip(react, n)), n, ye, phi or phi_of(cfg, o)[0],
+    # the reactivities of Table 3 are for one gas, whose equilibrium fraction is 1 - xmax
+    ye_single = tuple(1 - x for x in xmax)
+    return Syngas(tuple(rate_at_unity(a, o, m, y if react_eq else 0.0) for a, m, y in zip(react, n, ye_single)), n, ye, phi or phi_of(cfg, o)[0],
                   src.carrier[o]["R_OC"], 0.98 if o == "Ni" else 0.995, k_wgs, cfg.two_d)
 
 
-def syngas_window(cfg, src, o, rule, shift, eq=None):
+def syngas_window(cfg, src, o, rule, shift, eq=None, react_eq=False):
     """Corner window of a syngas inventory: two reactivities, Phi and the two maximum conversions."""
     centre = [src.react[o, g][1] for g in GASES] + [phi_of(cfg, o)[0]] + [float(TEXT[f"xmax_{g}"]) for g in GASES]
     half = [src.h_react[o, g][1] for g in GASES] + [phi_of(cfg, o)[1]] + [half_unit(TEXT[f"xmax_{g}"]) for g in GASES]
 
     def m(a, b, phi, xh, xc):
-        return syngas_case(cfg, src, o, (a, b), phi, (xh, xc), eq).solve(rule, shift)
+        return syngas_case(cfg, src, o, (a, b), phi, (xh, xc), eq, react_eq).solve(rule, shift)
     return corners(m, centre, half)
 
 
@@ -782,33 +814,43 @@ def study_syngas(cfg, src):
     return r
 
 
-def _switch_window(cfg, src, eq):
+def _switch_window(cfg, src, eq, react_eq=False):
     """Corner window of the inventory from which H2 and CO react equally fast on nickel."""
     centre = [src.react["Ni", g][1] for g in GASES] + [phi_of(cfg, "Ni")[0]] + [float(TEXT[f"xmax_{g}"]) for g in GASES]
     half = [src.h_react["Ni", g][1] for g in GASES] + [phi_of(cfg, "Ni")[1]] + [half_unit(TEXT[f"xmax_{g}"]) for g in GASES]
 
     def m(a, b, phi, xh, xc):
-        return syngas_case(cfg, src, "Ni", (a, b), phi, (xh, xc), eq).with_faster()[1]
+        return syngas_case(cfg, src, "Ni", (a, b), phi, (xh, xc), eq, react_eq).with_faster()[1]
     return corners(m, centre, half)
 
 
 def study_nickel_readings(cfg, src):
-    """R5: the five printed nickel syngas numbers under four readings of the equilibrium term."""
+    """R5: the five printed nickel syngas numbers under five readings of the equilibrium term."""
     r, rows = {}, []
-    for name, eq in (("both", GASES), ("CO only", ("CO",)), ("H2 only", ("H2",)), ("none", ())):
-        c = syngas_case(cfg, src, "Ni", eq=eq)
+    for name, eq, both in (("both", GASES, False), ("CO only", ("CO",), False), ("H2 only", ("H2",), False), ("none", (), False),
+                           ("both, also at 20 % fuel", GASES, True)):
+        c = syngas_case(cfg, src, "Ni", eq=eq, react_eq=both)
         total, switch = c.with_faster()
         xmax = 1 - sum(c.ye) / (Y0["H2"] + Y0["CO"])
-        w = [syngas_window(cfg, src, "Ni", rule, shift, eq) for rule, shift in (("max", False), ("sum", False), ("max", True))]
+        w = [syngas_window(cfg, src, "Ni", rule, shift, eq, both) for rule, shift in (("max", False), ("sum", False), ("max", True))]
         texts = (src.syngas["Ni", False], TEXT["ni_added"], src.syngas["Ni", True])
         hits = sum(overlap(a, t) >= 0 for a, t in zip(w, texts)) + (f"{xmax:.3f}" == TEXT["xmax_syngas"])
-        ws = _switch_window(cfg, src, eq)
+        ws = _switch_window(cfg, src, eq, both)
         rows.append(dict(name=name, total=total, lo=w[0][0], hi=w[0][1], switch=switch, added=c.with_sum(), wgs=c.with_shift("max"), xmax=xmax,
-                         hits=int(hits), switch_lo=ws[0], switch_hi=ws[1],
+                         wgs_lo=w[2][0], wgs_hi=w[2][1], added_lo=w[1][0], added_hi=w[1][1],
+                         hits=int(hits), switch_lo=ws[0], switch_hi=ws[1], fig8a=window_overlap(ws, *FIG8A_SWITCH),
                          hits_switch=int(hits + (overlap(ws, TEXT["ni_switch"]) >= 0))))
     r["reading_rows"] = rows
-    for q, key in zip(rows, ("both", "co", "h2", "none")):
+    for q, key in zip(rows, ("both", "co", "h2", "none", "both20")):
         r[f"read_{key}_hits"] = q["hits"]
+    r["fig8a_both"], r["fig8a_both_margin"] = tally([rows[0]["fig8a"]])
+    r["fig8a_co"], r["fig8a_co_margin"] = tally([rows[1]["fig8a"]])
+    q = rows[4]
+    r["nib_syn_faster"], r["nib_syn_added"], r["nib_syn_wgs"] = q["total"], q["added"], q["wgs"]
+    r["nib_syn_faster_lo"], r["nib_syn_faster_hi"] = q["lo"], q["hi"]
+    r["nib_syn_wgs_lo"], r["nib_syn_wgs_hi"] = q["wgs_lo"], q["wgs_hi"]
+    r["nib_syn_faster_ok"], r["nib_syn_faster_margin"] = tally([overlap((q["lo"], q["hi"]), src.syngas["Ni", False])])
+    r["nib_syn_wgs_ok"], r["nib_syn_wgs_margin"] = tally([overlap((q["wgs_lo"], q["wgs_hi"]), src.syngas["Ni", True])])
     return r
 
 
@@ -955,6 +997,10 @@ def study_particle(cfg, src):
     r["c16_effect_max"] = max(q["effect"] for q in rows)
     r["r6_series_FeCO"] = next(q["series"] for q in rows if (q["o"], q["g"]) == ("Fe", "CO"))
     r["r6_lowest"] = min(q["lowest"] for q in rows)
+    # the critical tortuosity goes as 1/R_OC: the printed capacity rounded up by its half unit is the unfavourable end
+    shrink = {o: 1 / (1 + src.h_roc[o] / src.carrier[o]["R_OC"]) for o in CARRIERS}
+    r["r6_round_FeCO"] = t[("Fe", "CO")] * shrink["Fe"]
+    r["r6_lowest_all"] = min(q["lowest"] * shrink[q["o"]] for q in rows)
     r["r6_storage"] = max(q["storage"] for q in rows)
     return r
 

@@ -267,6 +267,81 @@
       "value": -0.15870409708962074,
       "rtol": 0.0001
     },
+    "c7_both_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.36629486900329056,
+      "min_margin": 0.05,
+      "note": "of 4 nickel entries that return with Ceq also in the reactivity at 20 % fuel; margin in half units"
+    },
+    "nib_H2_0.1": {
+      "kind": "value",
+      "value": 16.047447616967588,
+      "rtol": 0.0001
+    },
+    "nib_H2_2.0": {
+      "kind": "value",
+      "value": 14.588588742697809,
+      "rtol": 0.0001
+    },
+    "nib_CO_0.1": {
+      "kind": "value",
+      "value": 20.67284654335027,
+      "rtol": 0.0001
+    },
+    "nib_CO_2.0": {
+      "kind": "value",
+      "value": 30.465247537568825,
+      "rtol": 0.0001
+    },
+    "nib_syn_faster": {
+      "kind": "value",
+      "value": 47.62703934412796,
+      "rtol": 1e-06
+    },
+    "nib_syn_wgs": {
+      "kind": "value",
+      "value": 28.334457494493872,
+      "rtol": 1e-06
+    },
+    "nib_syn_faster_ok": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 2.0,
+      "min_margin": 0.05,
+      "note": "1 if the nickel syngas number 49 returns with Ceq also at 20 % fuel; margin in half units"
+    },
+    "nib_syn_wgs_ok": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 6.130291922155699,
+      "min_margin": 0.05,
+      "note": "1 if the nickel syngas number 34 returns with Ceq also at 20 % fuel; margin in half units"
+    },
+    "c7_react_H2_free": {
+      "kind": "value",
+      "value": 0.03906260355387771,
+      "rtol": 0.0001
+    },
+    "c7_react_H2_both": {
+      "kind": "value",
+      "value": 0.03175465959717828,
+      "rtol": 0.0001
+    },
+    "fig8a_both": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 1.5400657884510254,
+      "min_margin": 0.05,
+      "note": "1 if the equal-rate window with the term for both gases contains the hand read of Fig. 8a; margin in reading errors"
+    },
+    "fig8a_co": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 1.2255422903554984,
+      "min_margin": 0.05,
+      "note": "1 if the equal-rate window with the term for CO only contains the hand read of Fig. 8a; margin in reading errors"
+    },
     "syn_Cu": {
       "kind": "value",
       "value": 43.13326171434264,
@@ -546,6 +621,16 @@
       "value": 3.2788913937651483,
       "rtol": 1e-05
     },
+    "r6_round_FeCO": {
+      "kind": "value",
+      "value": 3.5666346395889126,
+      "rtol": 1e-05
+    },
+    "r6_lowest_all": {
+      "kind": "value",
+      "value": 2.623113115012119,
+      "rtol": 1e-05
+    },
     "r6_storage": {
       "kind": "value",
       "value": 0.0004990150268823365,
@@ -602,6 +687,76 @@
     ],
     "c11_c4_Ni": [
       "no pressure factor (q = 0)"
+    ],
+    "c7_H2_with": [
+      "nickel: maximum conversion 0.9999"
+    ],
+    "c7_H2_without": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_with": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_without": [
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_pow_count": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_H2_with_dev": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_H2_without_dev": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_with_dev": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_without_dev": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_both_count": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "nib_H2_0.1": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "nib_H2_2.0": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "nib_CO_0.1": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "nib_CO_2.0": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_react_H2_free": [
+      "reactivities of Table 3 at 1123 K"
+    ],
+    "c7_react_H2_both": [
+      "reactivities of Table 3 at 1123 K",
+      "nickel: maximum conversion 0.9999"
     ],
     "m_Cu_H2_0.1": [
       "heat of combustion of H2 with liquid water",
@@ -716,43 +871,29 @@
     "c5_count": [
       "text ranges at 0.998 instead of 0.999"
     ],
-    "c7_H2_with": [
-      "nickel: maximum conversion 0.9999"
-    ],
-    "c7_H2_without": [
+    "nib_syn_faster": [
       "d = 1 instead of 1/2",
-      "Phi = 2.0 for spherical grains"
+      "Phi = 2.0 for spherical grains",
+      "Phi = 3.0 for spherical grains"
     ],
-    "c7_CO_with": [
+    "nib_syn_wgs": [
       "d = 1 instead of 1/2",
-      "nickel: maximum conversion 0.9999",
-      "Phi = 2.0 for spherical grains"
+      "Phi = 2.0 for spherical grains",
+      "Phi = 3.0 for spherical grains"
     ],
-    "c7_CO_without": [
-      "Phi = 2.0 for spherical grains"
-    ],
-    "c7_pow_count": [
+    "nib_syn_faster_ok": [
       "d = 1 instead of 1/2",
-      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains",
+      "Phi = 3.0 for spherical grains"
+    ],
+    "nib_syn_wgs_ok": [
       "Phi = 2.0 for spherical grains"
     ],
-    "c7_H2_with_dev": [
-      "d = 1 instead of 1/2",
-      "nickel: maximum conversion 0.9999",
-      "Phi = 2.0 for spherical grains"
+    "fig8a_both": [
+      "d = 1 instead of 1/2"
     ],
-    "c7_H2_without_dev": [
-      "d = 1 instead of 1/2",
-      "Phi = 2.0 for spherical grains"
-    ],
-    "c7_CO_with_dev": [
-      "d = 1 instead of 1/2",
-      "nickel: maximum conversion 0.9999",
-      "Phi = 2.0 for spherical grains"
-    ],
-    "c7_CO_without_dev": [
-      "d = 1 instead of 1/2",
-      "Phi = 2.0 for spherical grains"
+    "fig8a_co": [
+      "Phi = 3.0 for spherical grains"
     ],
     "syn_Cu": [
       "d = 1 instead of 1/2",
@@ -814,14 +955,17 @@
     ],
     "read_both_hits": [
       "d = 1 instead of 1/2",
-      "Phi = 2.0 for spherical grains"
+      "Phi = 2.0 for spherical grains",
+      "Phi = 3.0 for spherical grains"
     ],
     "read_co_hits": [
       "d = 1 instead of 1/2",
-      "Phi = 2.0 for spherical grains"
+      "Phi = 2.0 for spherical grains",
+      "Phi = 3.0 for spherical grains"
     ],
     "read_h2_hits": [
-      "d = 1 instead of 1/2"
+      "d = 1 instead of 1/2",
+      "Phi = 3.0 for spherical grains"
     ],
     "read_none_hits": [
       "Phi = 2.0 for spherical grains"
@@ -913,12 +1057,19 @@
       "particle: divergence of a slab",
       "particle: pure fuel at the surface"
     ],
+    "r6_round_FeCO": [
+      "particle: divergence of a slab"
+    ],
+    "r6_lowest_all": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
     "r6_storage": [
       "particle: pure fuel at the surface"
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }
