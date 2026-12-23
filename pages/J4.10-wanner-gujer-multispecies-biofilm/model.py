@@ -22,6 +22,7 @@ from pymrm import (BlockLayout, ConvFluxTVD, construct_boundary_value_matrices, 
 from pymrm.checks import find_roots, observed_orders
 
 T_SLOUGH, T_END_SLOUGH, T_TABLE = 5.984, 5.994, 6.0   # d, p. 322
+EQ33_MAX = 0.5   # CHOSEN: largest relative departure from Eq. 33 that `Film.steady` accepts (0.06 in case 3 on 112 cells)
 
 
 @dataclass(frozen=True)
@@ -359,12 +360,27 @@ class Film:
         return sol.x
 
     def steady(self, u):
-        """Steady state (``u_L = 0``) from a nearby state; raises on a negative fraction."""
+        """Steady state (``u_L = 0``) from a nearby state.
+
+        Raises `RuntimeError` on a negative fraction, and when a species that is present in the first cell at
+        the support does not grow near the mean rate there (Eq. 33; `support_misfit` above ``EQ33_MAX``). Newton can end on such a film, because on a grid
+        the balance of the first cell also closes with a steep fraction profile.
+        """
         with np.errstate(over="ignore", invalid="ignore"):             # exp(ln L) of a trial step that newton rejects
             u = self.solve(u, 0.0, 0.0, np.zeros(self.N), tol=1e-9)
         if u[self.i_f].min() <= 0:
             raise RuntimeError("steady film with a negative fraction")
+        misfit = self.support_misfit(u)
+        if misfit > EQ33_MAX:
+            raise RuntimeError("steady film rejected: in the first cell at the support the net growth rate of a species present "
+                               f"differs from the mean rate by {misfit:.2f} times the mean rate")
         return u
+
+    def support_misfit(self, u, present=1e-6):
+        """Eq. 33 in the first cell: largest ``|mu_oi - mean| / |mean|`` over the growing species with ``f_i > present``."""
+        g, f = self.growth(u), u[self.i_f][0]
+        rates, mean = (g["G1"][0] - self.p.k[0], g["G2"][0] - self.p.k[1]), g["mob"][0]
+        return float(max((abs(m - mean) / abs(mean) for m, f_ in zip(rates, f) if f_ > present), default=0.0))
 
     # ---------------------------------------------------------------- output
     def look(self, u):
@@ -506,6 +522,7 @@ def remove_organics(p, u, h, n=112, dt=0.02, to=10.0):
 def relax(p, u, n=112, t0=10.0, t1=3000.0, cap=50.0):
     """Implicit Euler with van Leer fluxes from ``t0`` to ``t1``, steps growing by 1.3 up to ``cap``.
 
+    The state at ``t1`` is a point of the march, not a steady film: `Film.steady` solves for that and checks it.
     Returns the film, the state at ``t1``, the look at 1000 d, the largest departure of sum f from 1 and
     ``(L, t)`` at the largest thickness of the steps.
     """
@@ -521,6 +538,29 @@ def relax(p, u, n=112, t0=10.0, t1=3000.0, cap=50.0):
         if abs(t - 1000.0) < 1e-9:
             at = film.look(u)
     return film, u, at, worst, peak
+
+
+def settle(p, u, n=112, t0=10.0, t1=100.0, dt=0.02, growth=1.1, cap=0.5):
+    """BDF2 with van Leer fluxes from ``t0`` to ``t1``, steps growing by ``growth`` up to ``cap``; returns the history."""
+    hs = [dt]
+    while np.sum(hs) < t1 - t0:
+        hs.append(min(growth * hs[-1], cap))
+    h = History()
+    march(Film(p, n, "vanleer"), u, t0, np.array(hs) * (t1 - t0) / np.sum(hs), h)
+    return h
+
+
+def support_history(p, h, times):
+    """Inerts and organics at the support at ``times``, and how far the organics are below their closed form (Eq. 33)."""
+    f3, S = CubicSpline(h.t, h.get("f0")[:, 0, 2])(times), CubicSpline(h.t, h.get("S0"))(times)
+    return dict(inerts=f3, S1=S[:, 0], S1_low=1 - S[:, 0] / support_S1(p, S[:, 1]))
+
+
+def support_rates(film, u):
+    """Net growth rates of the two species and the mean rate (Eq. 7) at the support, 1/d."""
+    q, p = film.profile(u), film.p
+    m, f = (float(q["mo1"][0]), float(q["mo2"][0])), q["f"][0]
+    return *m, float((m[0] + p.k[0]) * f[0] + (m[1] + p.k[1]) * f[1])
 
 
 def _long_steps(t0, t1, dt, growth, cap):
@@ -612,6 +652,7 @@ def exponential_phase(p, h):
     falls = np.flatnonzero((np.diff(uL) < 0) & (t[:-1] > 0.5))          # first time the thickening rate falls
     return dict(at3=share(3.0), rate3=float(s(3.0)), share=share, uL3=float(h.spline("uL")(3.0)),
                 t_rise=float(t[falls[0]] if len(falls) else t[-1]),
+                uL_lo=float(uL[(t >= 3.25) & (t <= 5.0)].min()), uL_hi=float(uL[(t >= 3.25) & (t <= 5.0)].max()),
                 **{f"t{q}": one_root(lambda t: share(t) - q / 100, 0.5, 6.0) for q in (95, 90, 80)})
 
 
@@ -776,6 +817,21 @@ def study_steady(p, u, n):
     return dict(film=film, u=u, look=film.look(u), mo=(q["mo1"][0], q["mo2"][0]), S0=q["S"][0], f0=q["f"][0], f1=q["f"][-1])
 
 
+def steady_from(p, starts=(100.0, 300.0, 1000.0, 3000.0), n=112):
+    """`Film.steady` from the state of `relax` at each of ``starts`` (d): the misfit of that state, and the misfit and
+    support fractions of the steady film, or the message of the error."""
+    u10, out = study_shear(p, n)["u"], {}
+    for t1 in starts:
+        film, u = relax(p, u10, n, t1=t1)[:2]
+        out[t1] = dict(start=film.support_misfit(u), f_start=film.look(u)["f0"][0])
+        try:
+            v = film.steady(u)
+            out[t1].update(misfit=film.support_misfit(v), f=film.look(v)["f0"][0])
+        except (RuntimeError, np.linalg.LinAlgError) as err:          # newton raises a LinAlgError when it breaks down
+            out[t1]["error"] = str(err)
+    return out
+
+
 def misplaced(film, a, b):
     """Half the sum of the absolute differences of the fractions: depth mean, and at the surface."""
     df = np.abs(a[film.i_f] - b[film.i_f])
@@ -835,6 +891,7 @@ def baseline(printed, fig6):
         f, u, at, worst, peak = relax(CASE3, s3["u"], n)
         return dict(study_steady(CASE3, u, n), at1000=at, worst=worst, peak=peak)
     run("steady", steady)
+    run("settle", settle, CASE3, s3["u"], n)
     run("case5", study_reactor, CASE5)
     run("wave", terminal_wave, CASE1)
     run("late", late_growth, CASE1, n=336)
@@ -903,6 +960,10 @@ def defects(printed, fig6, u_steady, n=56, dt=0.04):
     q.table()
     D["nodes_O2_5"] = q.peak_um
     D["lam_700_peak"] = relax(replace(CASE3, lam=700.0), D["lam_700"]["u"], n, t1=30.0)[4]
+    p = replace(CASE3, k=(0.05, 0.05))
+    D["k_005"] = q = study_shear(p, n, dt)
+    D["k_005_settle"] = settle(p, q["u"], n)
+    D["steady_try"] = {lam: steady_from(replace(CASE3, lam=lam)) for lam in (1500.0, 1300.0)}
     D["Ll_100"] = study_reactor(replace(CASE5, Ll=1e-4), n, dt)
     D["late_even"] = late_growth(CASE1, n=56, power=1.0)
     D["central_vanleer"] = march_stops(CASE1, "vanleer", t_end=120.0)

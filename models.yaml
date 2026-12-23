@@ -9908,7 +9908,7 @@ models:
       space, rebuilt from the printed equations and program listing on a grid that moves with the film surface.
       The page returns the printed output of the program with every row within one per cent of its largest entry,
       traces its surface organics flux error to the 15 nodes, and tests the paper's sentences on the relative growth rate, the depth of the autotrophs, the
-      final rate of thickening and the sheared film against converged solutions.
+      final rate of thickening and the sheared film, whose composition settles much later than its thickness, against converged solutions.
     section: J
     status: published
     page: pages/J4.10-wanner-gujer-multispecies-biofilm/
@@ -9923,7 +9923,7 @@ models:
       container: "Biotechnology and Bioengineering 28, 314-328"
       doi: 10.1002/bit.260280304
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, construct_convflux_upwind, ConvFluxTVD, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
-    data: {tier: 6, method: table, status: partial, note: "Table VI is the output of the paper's program, not a measurement; Fig. 6a-e digitised by the planner, the organics curve of Fig. 8 digitised"}
+    data: {tier: 6, method: table, status: partial, note: "Table VI is the output of the paper's program, not a measurement; Fig. 6a-e digitised by the planner, the organics curves of Fig. 6k and Fig. 8 digitised"}
     note: >
       Read in full from the page images. Every equation, constant and initial value is printed. The difference
       formula of the original program is not; the readings of it differ in the last digits of the printed table.

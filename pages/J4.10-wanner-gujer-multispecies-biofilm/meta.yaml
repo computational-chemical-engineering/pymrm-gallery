@@ -23,14 +23,16 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 313): the balances (Eqs. 20 to 28), the exchange velocity
     (Eq. 34), the reactor (Eqs. 36 to 39), Tables II to VI (pp. 324 to 327), the program listing (pp. 325 and 326) and
-    Fig. 6 (p. 321). The closed forms, the terminal wave, the time scale at the support and the 15-node readings are
+    Figs. 6 to 8 (pp. 321 to 323). The closed forms, the terminal wave, the slowest time constant at the support and the 15-node
+    readings are
     the page's own. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 140
+runtime_seconds: 160
 datasets:
   - wanner-gujer-1986-table-vi.csv
   - wanner-gujer-1986-fig6-thickness.csv
+  - wanner-gujer-1986-fig6k-organics.csv
   - wanner-gujer-1986-fig8-organics.csv
   - check_values.csv
 
@@ -40,20 +42,24 @@ validation:
   - "second order in space against the collocation and in time by self-convergence"
   - "the long-time rate of thickening against a travelling-wave solution, and against a run without autotrophs"
   - "the organics at the support of the steady film against the closed form of equal net growth rates"
+  - "the steady film against Eq. 33: every species present in the first cell at the support grows near the mean rate; `steady` raises an error otherwise"
   - "each claim has a finite break row that moves it"
 
 adds: >
   The paper already solved this model. pymrm supplies the operators, the van Leer flux with its derivatives,
   BlockLayout, newton and the checks. It has no moving-boundary tool and no time integrator: the moving-grid terms,
   the hand-written Jacobian and the BDF2 march are the page's own. The page adds the converged numbers, the terminal
-  rate and, for the steady sheared film, the closed form of its support condition and its time scale.
+  rate and, for the steady sheared film, the closed form of its support condition, its slowest time constant and the
+  march towards it.
 
 agreement: >
   Computation against computation: the paper contains no measurement. Table VI comes back with every row within
   1 % of its largest entry and the three printed 10-day fluxes in every digit. Two sentences on the growing film do not
-  follow, as worded, from the converged model. The values are printed on the page and checked by CI.
+  follow, as worded, from the converged model. The sheared film reaches its final thickness long before its final composition, as
+  the paper says. The values are printed on the page and checked by CI.
 
 caveats: >
-  The words "exponentially" and "about" have no printed tolerance: the measures are CHOSEN and printed. The remainders of
-  Table VI in cases 1 and 4 and of Fig. 6e and Fig. 8 (digitised) in case 5 are not explained. The slow approach to the terminal
+  The words "exponentially" and "about" have no printed tolerance: the measures are CHOSEN and printed. The last-digit
+  deviations from Table VI in cases 1 and 4 and the thickness curve of case 5 (Fig. 6e, digitised) are not explained; the organics curve of
+  Fig. 8 differs from the model, and also from the paper's own Fig. 6k (both digitised). The slow approach to the terminal
   rate comes from autotrophs that survive in the film, shown by a run without them. The steady film is not shown to be unique.
