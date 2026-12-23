@@ -181,7 +181,8 @@ print(f"{'membrane fraction of a layer':<34}{100 * P.eps_m:.0f} %")
 # Four small files hold readings of **the paper's own model curves**, not measurements: Fig. 3 (the model line between the
 # dots), Fig. 4 (edges of the loss bands), Fig. 8 (pressure at the faces of the layers) and Fig. 9 (nine velocity levels).
 # They are DIGITISED, each with its reading error in the sidecar. The measured dots in Fig. 3 are not used: the authors
-# adjusted a parameter to them. Fig. 10 (water per proton in the membrane at four pressure differences, p. 2486) is not used. A fifth file holds check values computed from the paper's equations by a second route
+# adjusted a parameter to them. Fig. 10 (water per proton in the membrane at four pressure differences, p. 2486) is not used in the claims; read by eye, its line for 2 atm crosses zero at
+# about 440 mA/cm², where the formula does (439) and the model with its layers does not (341). A fifth file holds check values computed from the paper's equations by a second route
 # (collocation, no pymrm and no code of this page).
 
 # %%
@@ -501,7 +502,7 @@ The paper says of its explicit expressions that they are "independent of the ele
 the full model with its layers. At the {len(M.J_PLAN)} currents solved between 0.05 and 1 A/cm², a change of the rate constants by factors of 10 and 100 or of the oxygen order leaves the water flux
 unchanged to {B['c13_change']:.1e}. The reason is the moment identity above, and its hypothesis is that both gases are used up inside their layers: at these currents the
 larger of the two gas concentrations at the membrane is below 1e-3 of saturation (here {B['c13_left']:.0e}). At 2 mA/cm² the hypothesis fails and so does the independence (see the break table).
-Fig. 7 (p. 2485) draws, at that current, more hydrogen at the membrane than the page's full model gives, which is {M.full(0.002)['H'][M.cell().na - 1]:.3f} of saturation; the cause is not established.
+At that current Fig. 7 (p. 2485) draws hydrogen at about 0.27 of saturation at the membrane (own reading, ±0.01), where the page's full model gives {M.full(0.002)['H'][M.cell().na - 1]:.3f}; the cause is not established.
 The kinetics do move the voltage: a hundredfold cathode rate constant gives {1e3 * B['c14_dV']:.2f} mV, which is $(RT/2F)\\ln 100$. That is an identity of the
 Tafel limit, not a test.
 
@@ -514,7 +515,7 @@ $k_P$, $k_\\Phi$ and $k^d_{{P,s}}$ one at a time moves $V$ at 1 A/cm² by at mos
 Table II (p. 2482) prints {K_PRINTED:.1e} atm cm³/mol for oxygen in Nafion 117 at 95 °C. The paper's own Eq. 30 on the same page, $\\ln K=-666/T+14.1$, gives
 {B['n95_K_O']:.3g} at 368 K. At 80 °C the two agree: {M.henry_oxygen(P.T):.2g} from Eq. 30 against the printed {P.K_O:.1e}. The table contradicts Eq. 30 at 95 °C, and the page uses Eq. 30.
 For the Nafion 117 cell on pure oxygen with {M.nafion_95().p_minus:.0f} atm at the anode (the conditions of Fig. 12) the full model gives {B['n95_V']:.3f} V at 0.4 A/cm² with Eq. 30 and
-{N95_PRINTED['n95_V']:.3f} V with the printed constant.
+{N95_PRINTED['n95_V']:.3f} V with the printed constant. The paper's own model line for this cell (Fig. 12a, 7 mil) reads 0.78 V there (own reading, ±0.01): it fits Eq. 30, not the printed constant.
 
 ### Why this page does not rest on the 1991 half cell
 
@@ -729,8 +730,10 @@ display(Markdown(f"""
 - **Other membranes or layers:** change `Params`. The paper's Table II also lists a Nafion 117 and a Dow membrane at 95 °C.
   `nafion_95()` returns the first on pure oxygen (`n2_o2=0`) with 4 atm at the anode, as in Fig. 12. For both, take the oxygen Henry constant from Eq. 30
   (`henry_oxygen(T)`), not from the table (see R7): with the printed value the Nafion cell on oxygen loses {B['n95_V'] - N95_PRINTED['n95_V']:.2f} V at 0.4 A/cm²,
-  and on air the solver stops with an error at 0.4 and 1 A/cm². Set `T`, `U` (Eq. 27, `open_circuit`), `p_w` and `mu` for the temperature as well. If $c_f$ is not
-  {P.c_f:.1e} mol/cm³, as for the Dow membrane, multiply `ai0_c` by $(c_f/0.0012)^{{1/2}}$ and `ai0_a` by $(c_f/0.0012)^2$ (proton orders of Table III), and set `l_m` to its wet thickness.
+  and on air the solver stops with an error at 0.4 and 1 A/cm². Set `T`, `U` (Eq. 27, `open_circuit`), `p_w` and `mu` for the temperature as well (`mu` in g/(cm s) is ten times the number of Table II). If $c_f$ is not
+  {P.c_f:.1e} mol/cm³, multiply `ai0_c` by $(c_f/0.0012)^{{1/2}}$ and `ai0_a` by $(c_f/0.0012)^2$ (proton orders of Table III). For the Dow membrane, start from
+  `nafion_95(...)` with `kappa`, `c_f`, `k_phi` and `eps_w` of its column in Table II, multiply both `ai0_c` and `ai0_a` by a further 1.41 (its larger catalyst area, Eq. 34, p. 2488),
+  and set `l_m = 0.023*5/7` cm: the ratio of wet to dry thickness that the paper takes as constant for Nafion (p. 2487), applied to 5 mil.
 - **If the layers have a tortuosity,** replace $\\epsilon_m$ in the flux laws; the range above for $\\epsilon_m^{{1.5}}$ shows how sensitive the result is.
 - **Do not use this model for a membrane that dries out.** It assumes full saturation; `J3.6` treats the water content instead.
 - **Related pages:** `J3.6` (membrane hydration without pressure-driven flow), `J3.4`, `J3.1` and `J3.17` (porous electrodes with two

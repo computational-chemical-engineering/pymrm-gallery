@@ -10,8 +10,8 @@ source:
   access: >
     The equations are those of the paper: Fig. 2 (p. 2479), Eqs. 1-23 (pp. 2480-2481), Tables I to III
     (pp. 2481-2483) and Appendices A and B (p. 2489). The two half1991 rows use Tables 2 and 3 of the 1991 half
-    cell (AIChE Journal 37(8), p. 1157). The closed form with layers, the gas moments and the cell-potential sum
-    are the page's own, not the paper's. The values are computed from these equations by a second route, not
+    cell (AIChE Journal 37(8), p. 1157). The closed form with layers and the gas moments are the page's own, not
+    the paper's; the cell-potential sum extends Eqs. 63 and 64 of the 1991 paper (pp. 1158 and 1159). The values are computed from these equations by a second route, not
     read from the paper.
   licence: "computed values (no text, figure or page image reproduced)"
 acquisition:
