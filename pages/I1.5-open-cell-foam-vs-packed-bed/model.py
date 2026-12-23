@@ -200,12 +200,13 @@ def units_at_pe(eta, Pe, slip=slip_closed):
 
 # ---------------------------------------------------------------- equal gas, flow, area and pressure drop
 # codehealth: allow params -- the duty is one dataclass already
-def compare(Re, line, dispersed=False, duty=Duty(), slip=slip_closed, n_scan=12):
+def compare(Re, line, dispersed=False, duty=Duty(), slip=slip_closed, n_scan=12, dp_ratio=None):
     """Bed of spheres that does the foam's duty with the foam's pressure drop.
 
     Same gas, volumetric flow, area per volume, conversion and pressure drop. The foam is in plug
     flow (Eq. 17). The unknown is ``x = u_bed/u_foam``; for a dispersed bed the depth is a second,
-    nested root, because ``Pe`` grows with the depth.
+    nested root, because ``Pe`` grows with the depth. ``dp_ratio`` is ``dp/dS``; ``None`` takes the
+    value that gives the bed the foam's area per volume, a number drops that condition.
 
     Returns
     -------
@@ -215,7 +216,8 @@ def compare(Re, line, dispersed=False, duty=Duty(), slip=slip_closed, n_scan=12)
     """
     line = "T2area" if line == "T2" and duty.t2_on_area else line
     Nf = -np.log(1 - duty.eta)
-    dp_dS = 6 * (1 - duty.eps_b) / (4 * (1 - duty.eps_f))                  # equal SV
+    equal_sv = 6 * (1 - duty.eps_b) / (4 * (1 - duty.eps_f))               # dp/dS at equal SV
+    dp_dS = equal_sv if dp_ratio is None else dp_ratio
     drop_f = Nf / index_foam(Re, duty)                                    # dP/(rho u_foam^2)
 
     def bed(x):
@@ -234,7 +236,7 @@ def compare(Re, line, dispersed=False, duty=Duty(), slip=slip_closed, n_scan=12)
 
     x = one_root(gap, 0.05, 2.0, n_scan)
     Rb, sh, depth_per_N, N, Pe = bed(x)
-    km_ratio = duty.foam_sh * sh_foam(Re, duty.Sc) * dp_dS / sh           # km_foam/km_bed
+    km_ratio = duty.foam_sh * sh_foam(Re, duty.Sc) * dp_dS * (dp_dS / equal_sv) / sh   # (km SV) foam/bed
     return {"volume": N / Nf * km_ratio, "frontal": 1 / x, "N": N, "depth": depth_per_N * N,
             "Re": Rb, "Pe": Pe}
 
@@ -350,8 +352,10 @@ class Config:
 
 
 STANDARD = ("FB", "BSL", "WF_disp")
+RE_STEP = 10.65           # foam Re just past the step of the Table 2 row (bed Re 50 at eps 0.95 and 0.40)
 PE_CASES = tuple((eta, Pe) for Pe in (0.5, 2.0, 7.0, 20.0, 100.0) for eta in (0.96, 0.80))
-RE_SCAN = np.unique(np.r_[np.geomspace(10, 76, 41), RES])
+RE_SCAN = np.unique(np.r_[np.geomspace(10, 76, 41), RES, RE_STEP])
+RE_DATA = 20.0            # foam Re from which the paper shows friction points (Fig. 13, read by eye)
 
 
 # codehealth: allow params -- a thin loop over compare
@@ -380,13 +384,14 @@ def study_geometry(cfg, data):
 def study_volume(cfg, data):
     """Bed over foam at equal duty: the main table, the shares and the scan over foam Re 10 to 76."""
     d = cfg.duty
-    slip = slip_closed if cfg.route == "closed" else (lambda N, Pe: slip_richardson(N, Pe, 400, cfg.inlet))
+    slip = slip_closed if cfg.route == "closed" else (lambda N, Pe: slip_richardson(N, Pe, 800, cfg.inlet))
     tab = table(d, [v for v in VARIANTS if v[0] != "WF_disp"])
     tab.update(table(d, VARIANTS[-1:], slip=slip, n_scan=12 if cfg.route == "closed" else 6))
     out = {"table": tab}
     if cfg.route == "pymrm":
         ref = table(d, VARIANTS[-1:])["WF_disp"]
         out["c5_V_gap"] = max(abs(a["volume"] / b["volume"] - 1) for a, b in zip(tab["WF_disp"], ref))
+        out["c5_V_tab"] = max(abs(a["volume"] / v - 1) for a, v in zip(tab["WF_disp"], data["check_V_WF"]))
     for t, rows in tab.items():
         for Re, r in zip(RES, rows):
             out[f"V_{t}_{Re:g}"] = r["volume"]
@@ -407,32 +412,72 @@ def study_volume(cfg, data):
     out["share_T2area_min"] = min(a["volume"] / b["volume"] for a, b in zip(tab["T2area"], tab["T2"]))
     out["n2_V_min"] = min(r["volume"] for t in STANDARD for r in tab[t])
     out["n4_N_ratio"] = out["N_ratio_10"]
-    # the same over the whole range, closed form
-    sc = table(d, [v for v in VARIANTS if v[0] in main], RE_SCAN)
-    out["scan"] = sc
+    out.update(scan_ranges(d))
+    return out
+
+
+def scan_ranges(duty):
+    """Extremes of the four main rows over ``RE_SCAN``, closed form."""
+    main = ("T2",) + STANDARD
+    sc = table(duty, [v for v in VARIANTS if v[0] in main], RE_SCAN)
     V = {t: np.array([r["volume"] for r in sc[t]]) for t in main}
     A = {t: np.array([r["frontal"] for r in sc[t]]) for t in main}
-    out["scan_T2_min"], out["scan_T2_max"] = V["T2"].min(), V["T2"].max()
-    out["scan_std_min"] = min(V[t].min() for t in STANDARD)
-    out["scan_std_max"] = max(V[t].max() for t in STANDARD)
-    out["scan_share_min"] = min((V[t] / V["T2"]).min() for t in STANDARD)
-    out["scan_share_max"] = max((V[t] / V["T2"]).max() for t in STANDARD)
-    out["front_T2_min"], out["front_T2_max"] = A["T2"].min(), A["T2"].max()
-    out["front_std_min"] = min(A[t].min() for t in STANDARD)
-    out["front_std_max"] = max(A[t].max() for t in STANDARD)
+    return {"scan": sc, "scan_T2_min": V["T2"].min(), "scan_T2_max": V["T2"].max(),
+            "scan_std_min": min(V[t].min() for t in STANDARD), "scan_std_max": max(V[t].max() for t in STANDARD),
+            "scan_share_min": min((V[t] / V["T2"]).min() for t in STANDARD),
+            "scan_share_max": max((V[t] / V["T2"]).max() for t in STANDARD),
+            "front_T2_min": A["T2"].min(), "front_T2_max": A["T2"].max(),
+            "front_std_min": min(A[t].min() for t in STANDARD), "front_std_max": max(A[t].max() for t in STANDARD)}
+
+
+def study_foams(cfg, data):
+    """The paper's foams A to E and the foam of Fig. 14, foam Re 20 to 76, and the shares of A to E at Re 10."""
+    d0, main = cfg.duty, ("T2",) + STANDARD
+    foams = {s: data["table1"][s][1] for s in "ABCDE"}
+    Re = RE_SCAN[RE_SCAN >= RE_DATA]
+    V, A, ratio, low = [], [], [], {}
+    for name, eps in [*foams.items(), ("Fig. 14", d0.eps_f)]:
+        d = Duty(**{**d0.__dict__, "eps_f": eps})
+        t = table(d, [v for v in VARIANTS if v[0] in main], Re)
+        for k in STANDARD:
+            V += [r["volume"] for r in t[k]]
+            A += [r["frontal"] for r in t[k]]
+            ratio += [b["volume"] / r["volume"] for r, b in zip(t[k], t["T2"])]
+        if name in foams:
+            t10 = table(d, [v for v in VARIANTS if v[0] in ("T2", "WF_disp")], RES[:1])
+            low[name] = t10["WF_disp"][0]["volume"] / t10["T2"][0]["volume"]
+    std10 = [r["volume"] for k in STANDARD for r in table(d0, [v for v in VARIANTS if v[0] == k], RES[:1])[k]]
+    out = {"foams_V_min": min(V), "foams_V_max": max(V), "foams_front_min": min(A), "foams_front_max": max(A),
+           "foams_ratio_min": min(ratio), "foams_ratio_max": max(ratio),
+           "foams_share_min": 1 / max(ratio), "foams_share_max": 1 / min(ratio),
+           "share10": low, "share10_min": min(low.values()), "share10_max": max(low.values()),
+           "std10_min": min(std10), "std10_max": max(std10)}
+    out.update({f"share10_{k}": v for k, v in low.items()})
     return out
+
+
+def study_spheres(cfg, data):
+    """Sphere size (``dp/dS``) at which the FB and BSL beds have the foam's volume, without equal area."""
+    d, size, front = cfg.duty, [], []
+    for line in ("FB", "BSL"):
+        for Re in RES[1:]:
+            r = one_root(lambda q: np.log(compare(Re, line, False, d, dp_ratio=q)["volume"]), 3.0, 30.0, 8)
+            size.append(r)
+            front.append(compare(Re, line, False, d, dp_ratio=r)["frontal"])
+    return {"equal_dp_min": min(size), "equal_dp_max": max(size), "equal_front_min": min(front),
+            "equal_front_max": max(front), "dp_equal_sv": 6 * (1 - d.eps_b) / (4 * (1 - d.eps_f))}
 
 
 def study_pairing(cfg, data):
     """The plug-flow lines run with a dispersed bed, and Table 2's line with the same dispersion."""
     out = {}
-    for E0 in (20.0, 0.7):
+    for E0 in (20.0, 0.28):
         d = Duty(**{**cfg.duty.__dict__, "E0": None if cfg.duty.E0 is None else E0})
         t = table(d, (("T2", True, "T2"), ("FB", True, "FB"), ("BSL", True, "BSL"), ("WF", True, "WF")))
         out[f"pair_{E0:g}"] = {k: [r["volume"] for r in v] for k, v in t.items()}
     out["pair_FB_max"] = max(out["pair_20"]["FB"])
     # Wakao and Funazkri's line goes with its own dispersion only
-    same = [(p, k) for p in ("pair_20", "pair_0.7") for k in ("FB", "BSL")] + [("pair_20", "WF")]
+    same = [(p, k) for p in ("pair_20", "pair_0.28") for k in ("FB", "BSL")] + [("pair_20", "WF")]
     s = [a / b for p, k in same for a, b in zip(out[p][k], out[p]["T2"])]
     out["pair_share_min"], out["pair_share_max"] = min(s), max(s)
     return out
@@ -469,6 +514,9 @@ def study_flip(cfg, data):
     for eta in (0.90, 0.999):
         v = [r["volume"] for r in table(Duty(**{**d0.__dict__, "eta": eta}), VARIANTS[-1:])["WF_disp"]]
         out[f"V_WF_eta{eta:g}_10"], out[f"V_WF_eta{eta:g}_76"] = v[0], v[-1]
+    for tag, factor in (("low", 0.7), ("high", 1.35)):       # friction on either side of Eq. 16, foam Re 10
+        d = Duty(**{**d0.__dict__, "foam_friction": factor * d0.foam_friction})
+        out[f"V_WF_10_ff_{tag}"] = table(d, VARIANTS[-1:], RES[:1])["WF_disp"][0]["volume"]
     return out
 
 
@@ -483,9 +531,11 @@ def study_routes(cfg, data):
         rows.append((N, Pe, ex, 2 * v[2] - v[1] - ex, np.log2(e[0] / e[1]), np.log2(e[1] / e[2]),
                      np.log2(abs((v[0] - v[1]) / (v[1] - v[2])))))
     gap = max(abs(r[3]) for r in rows)
+    V = {n: max(abs(compare(b_re, "WF", True, cfg.duty, lambda N, Pe: slip_richardson(N, Pe, n, cfg.inlet), 6)["volume"]
+                    / b["volume"] - 1) for b_re, b in zip(RES, beds)) for n in (400, 800)} if beds else {400: np.nan, 800: np.nan}
     return {"routes": rows, "c5_gap": gap, "c5_rel_gap": max(abs(r[3] / r[2]) for r in rows),
             "c6_order_min": min(min(r[4:6]) for r in rows), "c6_order_max": max(max(r[4:6]) for r in rows),
-            "c6_self_min": min(r[6] for r in rows), "c6_self_max": max(r[6] for r in rows)}
+            "c6_self_min": min(r[6] for r in rows), "c6_self_max": max(r[6] for r in rows), "V_gap_factor": V[400] / V[800]}
 
 
 def study_data(cfg, data):
@@ -501,10 +551,18 @@ def study_data(cfg, data):
     out.update(score=score, n_points=len(Re), n3_ratios=q, n3_above=int((q > 1).sum()), n3_mean=score["T2"][0],
                n3_least=float(q.min()), above_T2area=score["T2area"][2], rms_T2_scaled=score["T2"][3])
     hi = Re >= 50
-    back = []
+    gm = lambda v: float(np.exp(np.log(v).mean()))      # noqa: E731
+    back, by_line = [], {k: [] for k in ("FB", "BSL", "T2area", "low")}
     for L in cfg.data_depths:
-        z = Sh * plug_flow_factor(Re, Sh, 0.6, L, E0=20.0) / sh_bed(Re, 0.6, first)
-        back.append((L, float(np.exp(np.log(z[hi]).mean())), int((z[hi] > 1).sum()), int((z > 1).sum())))
+        z0 = Sh * plug_flow_factor(Re, Sh, 0.6, L, E0=20.0)
+        z = z0 / sh_bed(Re, 0.6, first)
+        back.append((L, gm(z[hi]), int((z[hi] > 1).sum()), int((z > 1).sum())))
+        for k in ("FB", "BSL", "T2area"):
+            by_line[k].append(gm((z0 / sh_bed(Re, 0.6, k))[hi]))
+        by_line["low"].append(gm(z[~hi]))
+    for k, v in by_line.items():
+        out[f"back_{k}_min"], out[f"back_{k}_max"] = min(v), max(v)
+    out["back_low_n"] = int((~hi).sum())
     out.update(back=back, back_n=int(hi.sum()), back_mean_min=min(b[1] for b in back), back_mean_max=max(b[1] for b in back),
                back_above_min=min(b[2] for b in back), back_above_max=max(b[2] for b in back),
                back_all_min=min(b[3] for b in back), back_all_max=max(b[3] for b in back))
@@ -512,6 +570,8 @@ def study_data(cfg, data):
                                     10.0, 1000.0, 64) if first == "T2" else np.nan
     m = 6 * (1 - 0.37) if not cfg.duty.t2_on_area else 1.0
     out.update(conv_low=0.91 * m**0.51, conv_high=0.61 * m**0.41, conv_switch=50 * m)
+    dev = (100 * (out["conv_low"] / 1.66 - 1), 100 * (out["conv_high"] / 0.983 - 1))      # against Froment et al.
+    out.update(conv_dev_lo=min(dev), conv_dev_hi=max(dev), conv_dev_switch=100 * abs(out["conv_switch"] / 190 - 1))
     return out
 
 
@@ -526,6 +586,7 @@ def study_index(cfg, data):
             v = f(R, line, s)
             out[f"idx_{tag}_{line}_min"], out[f"idx_{tag}_{line}_max"] = v.min(), v.max()
     out["c16_min"] = min(v for n, v in out.items() if n.endswith("_min"))
+    out["c16_three"] = min(v for n, v in out.items() if n.endswith("_min") and "_WF_" not in n and n.startswith("idx_"))
     r = data["fig14"][1] / index_bed(data["fig14"][0], cfg.fig14_line, d)
     out.update(c15_spread=r.max() / r.min(), c15_lo=r.min(), c15_hi=r.max(), c15_n=len(r))
     return out
@@ -560,6 +621,7 @@ def study_fig10(cfg, data):
         Q = density(273.0) / density(T) * flow * 1e-6 / 60
         out[f"N_eq10_{flow}"] = km_sv(Q, T, dS * 1e-3, SV, cfg.d_factor) * bed / Q
         out[f"N_fig8_{flow}"] = data["fig8"]["E"][1][k] * SV * bed / (data["fig8"]["E"][0][k] * 1e-5)
+        out[f"conv_fig8_{flow}"] = 100 * (1 - np.exp(-out[f"N_fig8_{flow}"]))
     return out
 
 
@@ -571,10 +633,12 @@ def study_foam(cfg, data):
            "adiabatic_K": 0.03 * cfg.dH / 30.5}
     for Q, m in data["fig7"].items():
         out[f"fig7_{Q}"] = m + cfg.fig7_shift
+        out[f"N_fig7_{Q}"] = -np.log(1 - out[f"fig7_{Q}"] / 100)
+    out["b_fig7"] = 1 + np.log2(out["N_fig7_6000"] / out["N_fig7_3000"])      # N ~ u^(b - 1), u doubled
     return out
 
 
-STUDIES = {"geometry": study_geometry, "volume": study_volume, "pairing": study_pairing, "corners": study_corners, "flip": study_flip,
+STUDIES = {"geometry": study_geometry, "volume": study_volume, "foams": study_foams, "spheres": study_spheres, "pairing": study_pairing, "corners": study_corners, "flip": study_flip,
            "routes": study_routes, "data": study_data, "index": study_index, "fig10": study_fig10,
            "foam": study_foam}
 
@@ -596,7 +660,9 @@ def load_page_data(load, page, bed_page="A3.4-wakao-funazkri"):
     b = load("wakao-funazkri-1978-fig2.csv", page=bed_page).drop_duplicates("marker_id")
     q, k = "Q_inlet_1e-5_m3_s", "km_SV_1_s"
     s = f14[f14.support == "spheres_eps0.4"]
+    check = load("check_values.csv", page=page).set_index("name")["value"]
     return {
+        "check_V_WF": [float(check[f"V_bed_over_foam_WF_disp_{Re:g}"]) for Re in RES],
         "table1": {r.sample_: (r.a_mm, r.eps_pct / 100, r.dS_mm, r.SV_m2_m3)
                    for r in t1.rename(columns={"sample": "sample_"}).itertuples()},
         "fig8": {n: (g[q].to_numpy(), g.km_m_s.to_numpy()) for n, g in f8.groupby("sample")},

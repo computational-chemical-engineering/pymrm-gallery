@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Not read; the origin of the packed-bed constants 0.91 and 0.61 in Table 2."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 20
+runtime_seconds: 23
 datasets:
   - giani-2005-table1.csv
   - giani-2005-fig7-plateaus.csv
@@ -54,11 +54,14 @@ adds: >
   (construct_grad, construct_div, construct_convflux_upwind, compute_boundary_values) and checks.find_roots finds velocity and depth.
 
 agreement: >
-  The authors' conclusion that the foam is the better support holds with every packed-bed line tested. The size of the advantage does not carry over:
-  three standard correlations give about half the bed-to-foam volume ratio of the paper's Table 2. The values are printed on the page and checked by CI.
+  The authors' conclusion that the foam is the better support holds with every packed-bed line tested. Their "1 order of magnitude" on the index also
+  holds with the line of Froment et al. at equal velocity and area per volume (factor 9.7 <!-- claim: idx_sameu_FB_min --> to 12.1 <!-- claim: idx_sameu_FB_max -->).
+  The paper gives no volume ratio for a packed bed; the one that follows from its Table 2 is 1.6 <!-- claim: foams_ratio_min --> to
+  2.5 <!-- claim: foams_ratio_max --> times that of three standard correlations at equal pressure drop (foams A to E and the foam of Fig. 14, spheres at
+  void fraction 0.40, foam Re 20 to 76). The values are printed on the page and checked by CI.
 
 caveats: >
   Plug flow for the paper's Table 2 and for two of the standard correlations is CHOSEN, because their reduction model is not stated on the pages
   read. The measured points include the dispersion correction of Wakao and Funazkri, and their extraction on page A3.4 is provisional.
-  The comparison holds for the void fractions 0.95 and 0.40; at foam Re 10 the Wakao-Funazkri row is sensitive to the first.
+  The ranges hold for foams A to E and the void fraction 0.95, spheres at 0.40, and foam Re 20 to 76; at foam Re 10 the friction factor is extrapolated.
   That Table 2's lines belong to a Reynolds number on the area per volume is likely, not established.

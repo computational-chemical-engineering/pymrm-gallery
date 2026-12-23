@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Open-cell foam against a bed of spheres at the same pressure drop"
-# description: "How much larger is a bed of spheres than the metal foam it replaces, at equal gas, flow, pressure drop, area per volume and conversion? The answer depends on the packed-bed correlation: Giani, Groppi and Tronconi's Table 2 gives about twice the ratio of three standard correlations, and these shallow beds need axial dispersion."
+# description: "How much larger is a bed of spheres than the metal foam it replaces, at equal gas, flow, pressure drop, area per volume and conversion? The foam is better with every correlation, as Giani, Groppi and Tronconi conclude; the packed-bed expressions of their Table 2 give a larger volume ratio than three standard correlations."
 # categories: [sec:I, struct:S3, tier:T2, data:tier2]
 # date: 2026-12-23
 # ---
@@ -114,13 +114,14 @@ def say(text, **v):
 # $2f = \frac{1-\varepsilon}{\varepsilon^3}\left[1.75 + 150\frac{1-\varepsilon}{Re}\right]$ (Ergun, page `A1.1`) and
 # $Sh = a\,Re^b Sc^{1/3}$ with $a, b$ = 0.91, 0.49 for $0.01 < Re < 50$ and 0.61, 0.59 for $50 < Re < 1000$. The paper takes these two
 # lines from Perry's handbook (ref 33, 7th edition), which was not read for this page. Table 2 gives $d_p$ as the
-# characteristic dimension; the paper prints no separate Reynolds number for the two lines.
+# characteristic dimension; the paper prints no separate Reynolds number for the two lines. It has a separate symbol, $Re_S$, for
+# the Reynolds number on the area (Eq. 12, p. 4998) and does not use it in Table 2.
 #
 # **Three standard packed-bed lines, for comparison.** All are written here on $d_p$ and the superficial velocity.
 #
 # | tag | source | line |
 # |---|---|---|
-# | FB | Froment, De Wilde and Bischoff (2011), Eqs. 3.2.1-6a and 6b, p. 158 | $j_D = 1.66Re^{-0.51}$ ($Re<190$), $0.983Re^{-0.41}$ above, for $\varepsilon = 0.37$ |
+# | FB | Froment, De Wilde and Bischoff (2011), Eqs. 3.2.1-6a and 6b, p. 158 | $j_D = 1.66Re^{-0.51}$ ($Re<190$), $0.983Re^{-0.41}$ above, for $\varepsilon = 0.37$ (used here at 0.40) |
 # | BSL | Bird, Stewart and Lightfoot (2002), Eqs. 14.5-2 to 14.5-4, p. 441, "shallow packed beds" | $j = 2.19\,Re_a^{-2/3} + 0.78\,Re_a^{-0.381}$, $Re_a = Re/(1-\varepsilon)$ |
 # | WF | Wakao and Funazkri (1978), page `A3.4` | $Sh = 2 + 1.1\,Sc^{1/3}Re^{0.6}$ |
 #
@@ -161,8 +162,9 @@ def say(text, **v):
 # %% [markdown]
 # ## The data
 #
-# Table 1 of the paper is typed; Figs. 7, 8, 9, 10 and 14 are DIGITISED (each file has a sidecar). Fig. 11 and 13 (pressure drop) are not
-# used: the page takes Eq. 16 as printed. Fig. 15 has no packed bed.
+# Table 1 of the paper is typed; Figs. 7, 8, 9, 10 and 14 are DIGITISED (each file has a sidecar). Figs. 11 and 13 (pressure drop) are
+# not digitised: the page takes Eq. 16 as printed. The points of Fig. 13 start at a foam Re of about 20 (read by eye), so every value at foam
+# Re 10 uses an extrapolated friction factor; the foam curve of Fig. 14 starts near Re 10 too. Fig. 15 has no packed bed.
 #
 # The packed-bed points are borrowed from page `A3.4`: Fig. 2 of Wakao and Funazkri, water evaporating into a gas, $Sc = 0.6$, $Re$ on $d_p$ and
 # the superficial velocity. What that page states about them, and what it means here:
@@ -177,6 +179,8 @@ def say(text, **v):
 
 # %%
 DATA = M.load_page_data(load_data, PAGE)
+_missing = str(load_meta("wakao-funazkri-1978-fig2.csv", page="A3.4-wakao-funazkri")["missing"])
+DRAWN = [int(x) for x in re.search(r"estimated (\d+)-(\d+) drawn", " ".join(_missing.split())).groups()]   # A3.4's estimate
 for f in ("giani-2005-table1.csv", "giani-2005-fig8-km.csv", "giani-2005-fig10-lines.csv"):
     print(cite_data(load_meta(f, page=PAGE)).replace("\u2014", "|"))
 print(cite_data(load_meta("wakao-funazkri-1978-fig2.csv", page="A3.4-wakao-funazkri")).replace("\u2014", "|"))
@@ -189,7 +193,8 @@ print(f"packed-bed symbols: {len(DATA['beds'][0])}, of which {DATA['beds_low_fit
 # `slip_pymrm` solves the dispersed bed on a uniform grid with `construct_grad`, `construct_convflux_upwind` and `construct_div`, one linear solve
 # per bed, and reads the outlet from `compute_boundary_values`. The boundary conditions use the outward normal: at the inlet
 # `{"a": 1/Pe, "b": 1, "d": 1}` is the flux balance, at the outlet `{"a": 1, "b": 0, "d": 0}`. Upwind convection is first order, so
-# the outlet value is extrapolated from 400 and 800 cells.
+# the outlet value is extrapolated from two grids (400 and 800 cells in the
+# checks, 800 and 1600 in the volume table).
 #
 # `compare` finds the bed. The unknown is the velocity ratio $u_{bed}/u_{foam}$ that gives equal pressure drop. In a dispersed bed the depth is a second
 # root inside the first, because $Pe$ grows with the depth. Both use `checks.find_roots` and stop unless there is exactly one root.
@@ -212,18 +217,24 @@ COL = {"T2": "#D55E00", "FB": "#0072B2", "BSL": "#009E73", "WF_disp": "#CC79A7",
 # ### The message
 
 # %%
-say("**As a support for a fast reaction, an open-cell foam needs less volume than a bed of spheres that has the same gas, flow, pressure drop, "
-    "area per volume and 99 % conversion, but the volume ratio is about half (<<a:.2f>> to <<b:.2f>>) of what Table 2 of Giani, Groppi and Tronconi gives. "
-    "With their expressions the bed is <<c:.1f>> to <<d:.1f>> times as large as the foam (foam Re 10 to 76, void fractions 0.95 and 0.40); "
-    "with three standard packed-bed correlations it is <<e:.1f>> to <<f:.1f>> times as large (two in plug flow, Wakao and Funazkri's with its own axial dispersion). "
-    "Table 2's packed-bed line lies below all <<n:d>> gas-phase points of Wakao and Funazkri's Figure 2, which include their dispersion correction. "
-    "The beds are only <<i:.1f>> to <<j:.1f>> particles deep, so axial dispersion counts: with Wakao and Funazkri's coefficient the bed needs "
-    "<<g:.2f>> times the transfer units of plug flow at foam Re 10 and <<h:.2f>> times at Re 76.**",
-    a=B["n1_share_min"], b=B["n1_share_max"], c=B["scan_T2_min"], d=B["scan_T2_max"], e=B["scan_std_min"], f=B["scan_std_max"],
-    n=B["n3_above"], g=B["N_ratio_10"], h=B["N_ratio_76"], i=B["depth_min"], j=B["depth_max"])
-say("The authors' conclusion that the foam is the better support holds with every line tested. The range <<a:.2f>> to <<b:.2f>> belongs to void fractions 0.95 and "
-    "0.40. One case is sensitive: at foam Re 10 the Wakao-Funazkri bed exceeds 0.75 of the Table 2 ratio when the foam's void fraction is below "
-    "<<e:.3f>>. Of the paper's foams A to E, which have 0.927 to 0.945, foams B (0.927) and E (0.932) lie below it.", a=B["n1_share_min"], b=B["n1_share_max"], e=B["flip_eps_f"])
+say("**Giani, Groppi and Tronconi (2005) conclude that a metal foam carries a fast reaction better than a bed of spheres, because the foam is "
+    "so open, and that holds here with every packed-bed correlation tried. This page computes how much larger the bed must be when it gets the "
+    "same gas, flow, pressure drop, conversion (99 %) and surface area per volume as the foam. With three standard packed-bed correlations (two "
+    "used in plug flow, one with the axial dispersion it was derived with) the bed needs <<a:.1f>> to <<b:.1f>> times the foam's volume, and its "
+    "frontal area must be <<c:.1f>> to <<d:.1f>> times the foam's, so it does not fit in the foam's tube. With the packed-bed expressions of the "
+    "paper's Table 2 the volume ratio is <<e:.1f>> to <<f:.1f>> times as high as with the standard ones. The ranges hold for the paper's foams A "
+    "to E and for the void fraction of its Figure 14, with a bed void fraction of 0.40, at foam Reynolds numbers (on the strut diameter) of 20 "
+    "to 76, where the paper has data on both mass transfer and pressure drop.**",
+    a=B["foams_V_min"], b=B["foams_V_max"], c=B["foams_front_min"], d=B["foams_front_max"], e=B["foams_ratio_min"], f=B["foams_ratio_max"])
+say("At foam Re 10 the foam's friction factor is extrapolated (Fig. 13 starts at a Re of about 20). At the void fraction 0.95 of Fig. 14 the bed "
+    "there is <<a:.1f>> to <<b:.1f>> times the foam with the standard lines and <<c:.1f>> times with Table 2. For foams A to E the Wakao-Funazkri "
+    "bed there has <<A:.2f>>, <<B:.2f>>, <<C:.2f>>, <<D:.2f>> and <<E:.2f>> of the Table 2 volume. Axial dispersion matters in such shallow beds: "
+    "at void fraction 0.95, with Wakao and Funazkri's coefficient the bed needs <<g:.2f>> times the transfer units of plug flow at foam Re 20 and "
+    "<<h:.2f>> times at Re 76. Table 2's packed-bed line lies below all <<n:d>> points read from Wakao and Funazkri's Figure 2 (<<lo:d>> to "
+    "<<hi:d>> are drawn, by the estimate of page `A3.4`), which include their dispersion correction; put back to plug flow the points are on "
+    "average <<k:.1f>> to <<l:.1f>> times that line (bed Re 50 and more).",
+    a=B["std10_min"], b=B["std10_max"], c=B["V_T2_10"], g=B["N_ratio_20"], h=B["N_ratio_76"], n=B["n3_above"], lo=DRAWN[0], hi=DRAWN[1],
+    k=B["back_mean_min"], l=B["back_mean_max"], **B["share10"])
 
 # %% [markdown]
 # ### R1. The foams
@@ -258,9 +269,15 @@ for t in ("T2", "FB", "BSL", "WF_disp", "WF", "T2area"):
     s = [a / b["volume"] for a, b in zip(v, T["T2"])]
     rows.append(f"| {NAME[t]} | " + " | ".join(f"{x:.2f}" for x in v) + (" | 1 |" if t == "T2" else f" | {min(s):.2f} to {max(s):.2f} |"))
 say("**Bed volume over foam volume**\n\n" + hdr + "\n".join(rows)
-    + "\n\nThe three standard rows stay above <<m:.1f>>: the foam wins with each of them. A scan of 41 Reynolds numbers from 10 to 76 gives "
+    + "\n\nThe three standard rows stay above <<m:.1f>>: the foam wins with each of them. A scan of <<ns:d>> Reynolds numbers from 10 to 76 gives "
     "<<a:.2f>> to <<b:.2f>> for Table 2, <<c:.2f>> to <<d:.2f>> for the three standard rows, and shares from <<e:.3f>> to <<f:.3f>>. "
-    "The frontal area of the bed is <<g:.1f>> to <<h:.1f>> times that of the foam with Table 2 and <<i:.1f>> to <<j:.1f>> times with the standard rows.",
+    "The frontal area of the bed is <<g:.1f>> to <<h:.1f>> times that of the foam with Table 2 and <<i:.1f>> to <<j:.1f>> times with the standard rows. The two lines of Table 2 differ by "
+    "<<st:.1f>> % at bed Re 50, so its curve has a small step just below foam Re <<rs:.2f>>, a point that the scan includes.\n\n"
+    "Equal area per volume is the page's choice and means spheres of <<eq:.0f>> strut diameters at the void fractions of Fig. 14. Finer spheres "
+    "shrink the bed: with spheres of <<p:.1f>> to <<q:.1f>> strut diameters the FB and BSL beds have the foam's volume at the same pressure drop, "
+    "with <<u:.1f>> to <<v:.1f>> times its front (foam void fraction 0.95, foam Re 20 to 76).",
+    ns=len(M.RE_SCAN), st=100 * (M.sh_table2(50 * (1 - 1e-12), 1.0) / M.sh_table2(50.0, 1.0) - 1), rs=M.RE_STEP,
+    eq=B["dp_equal_sv"], p=B["equal_dp_min"], q=B["equal_dp_max"], u=B["equal_front_min"], v=B["equal_front_max"],
     m=np.floor(10 * B["n2_V_min"]) / 10, a=B["scan_T2_min"], b=B["scan_T2_max"], c=B["scan_std_min"], d=B["scan_std_max"],
     e=B["scan_share_min"], f=B["scan_share_max"], g=B["front_T2_min"], h=B["front_T2_max"], i=B["front_std_min"], j=B["front_std_max"])
 
@@ -283,23 +300,27 @@ plt.show()
 P20 = B["pair_20"]
 say("**The pairing matters.** Plug flow for FB and BSL is the page's choice. With Wakao and Funazkri's dispersion added to the bed, FB gives "
     + ", ".join(f"{v:.2f}" for v in P20["FB"]) + " instead of the row above, so up to <<a:.1f>> at foam Re 10. If Table 2's bed gets the same dispersion too "
-    "($\\varepsilon D_{ax}/D$ = 20 + 0.5 Sc Re, or 0.7 + 0.5 Sc Re for an inert tracer, page `A3.4`), the shares are <<b:.2f>> to <<c:.2f>>.\n\n"
+    "($\\varepsilon D_{ax}/D$ = 20 + 0.5 Sc Re; for an inert tracer the stagnant term is (0.6 to 0.8) $\\varepsilon_b$, page `A3.4`, and the page "
+    "takes 0.28, which is 0.7 $\\varepsilon_b$), the shares are <<b:.2f>> to <<c:.2f>>.\n\n"
     "**The CHOSEN inputs matter less, with one exception.** The table was recomputed at the <<n:d>> corners of Sc 0.7 to 0.9, bed void fraction 0.37 to 0.43, foam void fraction 0.93 "
     "to 0.95, foam friction times 0.8 to 1.35 and foam Sherwood number times 0.9 to 1.3. Without the WF bed at foam Re 10 the shares are <<d:.2f>> to <<e:.2f>>. That "
     "one bed, the shallowest with dispersion, runs from <<f:.2f>> to <<g:.2f>>. With only the foam void fraction changed it reaches 0.75 at <<h:.3f>>. "
     "The smallest standard volume ratio at any corner is <<i:.2f>>.\n\n"
-    "**Conversion.** The plug-flow rows do not depend on it. The WF row at foam Re 10 is <<j:.2f>> at 90 % and <<k:.2f>> at 99.9 %.",
+    "**Conversion.** The plug-flow rows do not depend on it. The WF row at foam Re 10 is <<j:.2f>> at 90 % and <<k:.2f>> at 99.9 %.\n\n"
+    "**Friction at foam Re 10.** With 0.7 or 1.35 times the friction of Eq. 16 the WF volume ratio there is <<l:.1f>> or <<m:.1f>> instead of "
+    "<<o:.1f>>.",
     a=np.ceil(10 * B["pair_FB_max"]) / 10, b=B["pair_share_min"], c=B["pair_share_max"], n=B["corner_n"], d=B["corner_rest_min"], e=B["corner_rest_max"],
-    f=B["corner_low_min"], g=B["corner_low_max"], h=B["flip_eps_f"], i=B["corner_V_min"], j=B["V_WF_eta0.9_10"], k=B["V_WF_eta0.999_10"])
+    f=B["corner_low_min"], g=B["corner_low_max"], h=B["flip_eps_f"], i=B["corner_V_min"], j=B["V_WF_eta0.9_10"], k=B["V_WF_eta0.999_10"], l=B["V_WF_10_ff_low"], m=B["V_WF_10_ff_high"], o=B["V_WF_disp_10"])
 
 # %%
 say("**Against the paper's own measure.** Table 2's bed index is lower than the foam's by a factor <<a:.1f>> to <<b:.1f>> at equal Re (10 to 76), in line with "
     "\"1 order of magnitude\". With FB it is <<c:.1f>> to <<d:.1f>> at equal Re. At equal velocity and area per volume (foam Re 10 to 55, where the bed Re reaches the "
     "end of Table 2's range, 1000) FB gives <<e:.1f>> to <<f:.1f>>. So the order of magnitude holds with FB on that basis; at equal Re it is reached only near Re 10. "
-    "The smallest factor over all four bed lines and both bases is <<g:.2f>>. The index is not a volume ratio: it compares "
+    "The smallest factor over both bases is <<g:.2f>> with the three lines used in plug flow, and <<h:.2f>> "
+    "if the WF line is put into Eq. 19, which has no dispersion. The index is not a volume ratio: it compares "
     "pressure drops at a given velocity, while the table above lets the bed take a larger front.",
     a=B["idx_sameRe_T2_min"], b=B["idx_sameRe_T2_max"], c=B["idx_sameRe_FB_min"], d=B["idx_sameRe_FB_max"], e=B["idx_sameu_FB_min"],
-    f=B["idx_sameu_FB_max"], g=B["c16_min"])
+    f=B["idx_sameu_FB_max"], g=B["c16_three"], h=B["c16_min"])
 
 # %% [markdown]
 # ### R3. The bed lines against measured points
@@ -325,17 +346,25 @@ say("| line | measured / line, geometric mean | rms of ln(measured / line) | poi
     + "\n\nTable 2's line, read on $d_p$ as the paper uses it, lies below all <<n:d>> points; the closest is <<m:.3f>> times the line. If all $Sh$ were read 2.7 % too high, it "
     "would still be <<m2:.3f>> times. WF and these points come from the same paper, so its score is no independent test.",
     n=B["n_points"], m=B["n3_least"], m2=B["n3_least"] / 1.027)
-say("**The points carry a correction.** Put back to plug flow, for beds of 1, 2, 5 and 10 particles (the depths are not known), the <<n:d>> points with Re of 50 and more lie on average "
-    "<<a:.2f>> to <<b:.2f>> times above Table 2, and <<c:d>> to <<d:d>> of them above it. Over all <<nn:d>> points it is <<e:d>> to <<f:d>>. So part of the gap is the correction, and the word "
-    "\"all\" holds for the points as Wakao and Funazkri give them.",
-    n=B["back_n"], a=B["back_mean_min"], b=B["back_mean_max"], c=B["back_above_min"], d=B["back_above_max"], e=B["back_all_min"], f=B["back_all_max"], nn=B["n_points"])
+say("**The points carry a correction.** Put back to plug flow, for beds of 1, 2, 5 and 10 particles (the depths are not known), the <<n:d>> points with Re of 50 and more are on average "
+    "above Table 2, <<c:d>> to <<d:d>> of them one by one. Over all <<nn:d>> points it is <<e:d>> to <<f:d>>. So part of the gap is the correction, and the word "
+    "\"all\" holds for the points as Wakao and Funazkri give them.\n\n"
+    "The lines used in plug flow here (Table 2, FB, BSL) should be compared with the points put back to plug flow. Re 50 is taken because the "
+    "beds of this page run at a bed Re of about 50 and more (<<r0:.0f>> to <<r1:.0f>>). On average the points from Re 50 up are then <<a:.2f>> to "
+    "<<b:.2f>> times Table 2, <<p:.2f>> to <<q:.2f>> times FB and <<r:.2f>> to <<s:.2f>> times BSL (<<t:.2f>> to <<u:.2f>> times Table 2 with Re on "
+    "the area). For the <<nl:d>> points below Re 50 the factor on Table 2 is <<v:.2f>> to <<w:.2f>>, so those do not decide.",
+    n=B["back_n"], a=B["back_mean_min"], b=B["back_mean_max"], c=B["back_above_min"], d=B["back_above_max"], e=B["back_all_min"], f=B["back_all_max"], nn=B["n_points"], r0=B["bed_re_min"], r1=B["bed_re_max"], p=B["back_FB_min"], q=B["back_FB_max"],
+    r=B["back_BSL_min"], s=B["back_BSL_max"], t=B["back_T2area_min"], u=B["back_T2area_max"], nl=B["back_low_n"], v=B["back_low_min"],
+    w=B["back_low_max"])
 say("**A check without bed data.** Below Re = <<r:.1f>> (Sc 0.75) Table 2 gives a sphere in the bed a lower $Sh$ than the same sphere alone at the same superficial velocity (page `A3.5`).",
     r=B["one_sphere_Re"])
 say("**The likely cause is the Reynolds number.** If the two lines of Table 2 were written for $Re = G/(S_V\\mu)$ and a $Sh$ on the length $1/S_V$, then on $d_p$ at $\\varepsilon$ = 0.37 the constants 0.91 and 0.61 "
-    "become <<a:.2f>> and <<b:.2f>> and the switch 50 becomes <<c:.0f>>. Froment et al. print 1.66, 0.983 and 190. The one factor $6(1-\\varepsilon)$ explains two constants and the switch, "
-    "and Table 2 read this way gives <<lo:.3f>> to <<hi:.3f>> times the volume ratios of FB. This is not established: the handbook was not read, and the points alone "
-    "do not single it out. Table 2's line times one constant (<<k:.2f>>) scores <<s1:.3f>> on them, the area reading <<s2:.3f>>.",
-    a=B["conv_low"], b=B["conv_high"], c=B["conv_switch"], k=S["T2"][0], s1=B["rms_T2_scaled"], s2=S["T2area"][1],
+    "become <<a:.2f>> and <<b:.2f>> and the switch 50 becomes <<c:.0f>>. Froment et al. print 1.66, 0.983 and 190. The one factor $6(1-\\varepsilon)$ brings the two constants to within "
+    "about <<d1:.0f>> % and the switch within <<d2:.0f>> % of theirs. The exponents are the same too (in $j_D$, -0.51 and -0.41); the converted constants "
+    "lie <<d3:.0f>> to <<d1:.0f>> % above the printed ones. Froment et al. relate their lines to Hougen (1961) and Yoshida et al. (1962), which "
+    "were not read. Table 2 read this way gives <<lo:.3f>> to <<hi:.3f>> times the volume ratios of FB. This is not established: the handbook was not read, and the points alone "
+    "do not single it out. Table 2's line times one constant fitted to these points (<<k:.2f>>) scores <<s1:.3f>> on them, the area reading <<s2:.3f>>.",
+    a=B["conv_low"], b=B["conv_high"], c=B["conv_switch"], d1=B["conv_dev_hi"], d2=np.ceil(B["conv_dev_switch"]), d3=B["conv_dev_lo"], k=S["T2"][0], s1=B["rms_T2_scaled"], s2=S["T2area"][1],
     lo=min(p["volume"] / q["volume"] for p, q in zip(T["T2area"], T["FB"])), hi=max(p["volume"] / q["volume"] for p, q in zip(T["T2area"], T["FB"])))
 say("**What the paper draws.** The bed curve of Fig. 14 (DIGITISED, <<n:d>> reads) is <<a:.3f>> to <<b:.3f>> times Table 2 with Re on $d_p$, a constant factor to within <<s:.1f>> %. So the figure "
     "uses the $d_p$ reading. The offset of about 10 % is not explained here.",
@@ -346,7 +375,7 @@ say("**What the paper draws.** The bed curve of Fig. 14 (DIGITISED, <<n:d>> read
 
 # %%
 W = T["WF_disp"]
-say("WF bed at 99 % conversion, solved with pymrm (400 and 800 cells, extrapolated):\n\n| foam Re | bed Re | depth / $d_p$ | Pe | transfer units $N$ | $N$ / plug flow | bed / foam volume |\n|---|---|---|---|---|---|---|\n"
+say("WF bed at 99 % conversion, solved with pymrm (800 and 1600 cells, extrapolated):\n\n| foam Re | bed Re | depth / $d_p$ | Pe | transfer units $N$ | $N$ / plug flow | bed / foam volume |\n|---|---|---|---|---|---|---|\n"
     + "\n".join(f"| {r:g} | {w['Re']:.0f} | {w['depth']:.1f} | {w['Pe']:.1f} | {w['N']:.2f} | {B[f'N_ratio_{r:g}']:.2f} | {w['volume']:.2f} |" for r, w in zip(M.RES, W))
     + "\n\nOver the four rows Table 2, FB, BSL and WF the beds are <<a:.1f>> to <<b:.1f>> particles deep, at bed Re <<c:.0f>> to <<d:.0f>>. "
     "The WF line used in plug flow, against its own derivation, would give <<e:.2f>> instead of <<f:.2f>> at foam Re 10.",
@@ -382,7 +411,7 @@ fig.tight_layout()
 plt.show()
 
 # %%
-say("The line that the paper draws as Eq. 10 in Fig. 10 lies <<a:.2f>> to <<b:.2f>> times above the paper's points for the same foam and abscissa (Fig. 8, <<n:d>> points, foams D and E). With the velocity from the "
+say("The line that the paper draws as Eq. 10 in Fig. 10 lies <<a:.2f>> to <<b:.2f>> times the paper's points for the same foam and abscissa (Fig. 8, <<n:d>> points, foams D and E). With the velocity from the "
     "abscissa and the page's air laws, Eq. 10 gives the drawn lines at gas properties of <<c:.0f>> to <<d:.0f>> K, inside the 300 to 450 °C of the plateaus, although the abscissa is a flow at inlet conditions. The points correspond to "
     "properties at <<e:.0f>> to <<f:.0f>> K. Mixing an inlet velocity with foam-temperature properties, as the drawn line appears to do, gives a $k_m$ above the paper's own points.\n\n"
     "With velocity and properties at one temperature, 350 °C, Eq. 10 gives foam E (6 mm) <<g:.2f>> and <<h:.2f>> transfer units at 3000 and 6000 cm³/min (STP). The points of Fig. 8 give <<i:.2f>> and <<j:.2f>> "
@@ -391,10 +420,15 @@ say("The line that the paper draws as Eq. 10 in Fig. 10 lies <<a:.2f>> to <<b:.2
     g=B["N_eq10_3000"], h=B["N_eq10_6000"], i=B["N_fig8_3000"], j=B["N_fig8_6000"])
 say("**Range.** The text gives 10 < Re < 200 for the mass-transfer data (pp. 5000 and 5001). The largest Re in Fig. 9 is <<a:.1f>> (DIGITISED). The largest stated flow over the thickest strut of foams A to E "
     "gives <<b:.0f>> at 300 °C and <<c:.0f>> even at 0 °C, so this page stops at Re 76.\n\n"
-    "**Two conversions in the text.** The 96 and 80 % quoted for foam E (p. 4997) do not match the plotted plateaus, about <<d:.1f>> and <<e:.1f>> % (Fig. 7, DIGITISED): do not refit "
-    "the exponent from them.\n\n"
-    "**Isothermal is an assumption.** With rounded values for air and CO (283 kJ/mol, 30.5 J/mol/K, CHOSEN), burning 3 % CO heats the gas by about <<f:.0f>> K if no heat is lost.",
-    a=B["c13_fig9"], b=B["c13_300C"], c=B["c13_cold"], d=B["fig7_3000"], e=B["fig7_6000"], f=B["adiabatic_K"])
+    "**Two conversions in the text.** The 96 and 80 % quoted for foam E (p. 4997) are not the plateaus of Fig. 7, about <<d:.1f>> and <<e:.1f>> % "
+    "(DIGITISED). Those plateaus are <<n1:.2f>> and <<n2:.2f>> transfer units, while Fig. 8 gives <<i:.2f>> and <<j:.2f>> for the same foam and flows "
+    "(<<c1:.0f>> and <<c2:.0f>> %, taking the flows as above). A different flow temperature in Eq. 9 scales both alike and cannot remove this, because "
+    "the two ratios differ. Do not refit its exponent from either pair of conversions: the plotted "
+    "pair gives <<bx:.2f>> and the quoted pair zero (4 % is the square of 20 %), against 0.43.\n\n"
+    "**Isothermal is an assumption.** With rounded values for air and CO (283 kJ/mol, 30.5 J/mol/K, CHOSEN), burning 3 % CO heats the gas by about <<f:.0f>> K if no heat is lost. The paper reports that the temperatures of the thermocouples in the "
+    "inlet and outlet section of the foam never differed by more than 25 °C (p. 4997).",
+    a=B["c13_fig9"], b=B["c13_300C"], c=B["c13_cold"], d=B["fig7_3000"], e=B["fig7_6000"], f=B["adiabatic_K"], n1=B["N_fig7_3000"], n2=B["N_fig7_6000"], i=B["N_fig8_3000"], j=B["N_fig8_6000"], c1=B["conv_fig8_3000"],
+    c2=B["conv_fig8_6000"], bx=B["b_fig7"])
 
 # %% [markdown]
 # ## Validation
@@ -409,8 +443,9 @@ say("**pymrm against the closed form.** Danckwerts' closed form solves the same 
 _o = observed_orders(lambda n: M.slip_pymrm(W[0]["N"], W[0]["Pe"], n), (200, 400, 800, 1600))
 say("On the bed at foam Re 10 `checks.observed_orders` gives " + " and ".join(f"{x:.4f}" for x in _o["orders"]) + " up to 1600 cells.\n\n"
     "**The volume ratio by two routes.** The WF row found with pymrm and with the closed form agrees to below 3e-5 (here <<g:.1e>>). The check table has a third route: dimensions and `solve_bvp`. "
-    "The closed-form route agrees with its ten bed rows to below 1e-5 (here <<h:.1e>>); the pymrm route differs from them by its grid error, which is slightly above that 1e-5 on this pair of grids.",
-    g=B["c5_V_gap"], h=max(abs(v) for k, v in CHECK.items() if k.startswith(("V_bed_over_foam_WF_disp", "frontal_bed_over_foam_WF_disp"))))
+    "The closed-form route agrees with its ten bed rows to below 1e-5 (here <<h:.1e>>), and the pymrm route (800 and 1600 cells) agrees with "
+    "its five volume rows to below 1e-5 as well (here <<p:.1e>>); its gap to the closed form falls by a factor <<q:.1f>> when the cells are halved in size.",
+    g=B["c5_V_gap"], p=B["c5_V_tab"], q=B["V_gap_factor"], h=max(abs(v) for k, v in CHECK.items() if k.startswith(("V_bed_over_foam_WF_disp", "frontal_bed_over_foam_WF_disp"))))
 _c = [M.slip_pymrm(w["N"], w["Pe"], 400, profile=True) for w in W]
 _bal = max(abs(1 - q[3] - w["N"] * q[1].mean()) for q, w in zip(_c, W))
 say("**Balance.** CO in minus CO out equals the uptake to below 1e-10 (here <<b:.0e>>). This is an identity of the finite-volume scheme and tests the coding only.", b=_bal)
@@ -437,12 +472,15 @@ SPEC = [("c5_gap", "bound", dict(max=3e-5, basis=CH, note="1 - eta, Richardson(4
         ("c15_spread", "bound", dict(max=1.03, basis=CH, note="DIGITISED Fig. 14 over Table 2, max/min; transcription or data check")),
         ("c15_lo", "value", V(1e-3)), ("c15_hi", "value", V(1e-3)),
         ("c16_min", "bound", dict(min=3.0, basis=CH, note="foam index over bed index, four lines, two bases")),
-        ("n1_share_min", "bound", dict(min=0.35, max=0.75, basis=CH, note="standard over Table 2 volume ratio, 5 Re, 3 lines")),
+        ("n1_share_min", "bound", dict(min=0.35, max=0.75, basis=CH, note="standard over Table 2 volume ratio, 5 Re, 3 lines, at the void fractions of Fig. 14")),
         ("n1_share_max", "bound", dict(min=0.35, max=0.75, basis=CH, note="the same, largest")),
         ("n2_V_min", "bound", dict(min=2.5, basis=CH, note="smallest standard volume ratio")),
         ("n3_mean", "bound", dict(min=1.7, basis=CH, note="DIGITISED points over Table 2, geometric mean")),
         ("n4_N_ratio", "bound", dict(min=1.4, max=1.8, basis=CH, note="transfer units over plug flow, foam Re 10")),
         ("n5_min", "bound", dict(min=1.2, basis=CH, note="DIGITISED Fig. 10 line over Fig. 8 points")),
+        ("foams_share_min", "bound", dict(min=0.35, max=0.75, basis=CH, note="standard over Table 2 volume ratio, foams A to E and Fig. 14, foam Re 20 to 76")),
+        ("foams_share_max", "bound", dict(min=0.35, max=0.75, basis=CH, note="the same, largest")),
+        ("c5_V_tab", "bound", dict(max=1e-5, basis=CH, note="pymrm volume ratios against the check table, 5 beds")),
         ("back_above_min", "exact", {}), ("back_above_max", "exact", {}), ("back_all_min", "exact", {}), ("back_all_max", "exact", {}),
         ("above_T2area", "exact", {})]
 SPEC += [(n, "value", V(1e-3)) for n in
@@ -456,7 +494,13 @@ SPEC += [(n, "value", V(1e-3)) for n in
             "n3_least", "mean_FB", "mean_BSL", "mean_WF", "mean_T2area", "rms_T2", "rms_FB", "rms_BSL", "rms_WF", "rms_T2area",
             "back_mean_min", "back_mean_max", "one_sphere_Re", "conv_low", "conv_high", "conv_switch", "n5_lo", "n5_max",
             "line_T_min", "line_T_max", "point_T_min", "point_T_max", "N_eq10_3000", "N_eq10_6000", "N_fig8_3000", "N_fig8_6000",
-            "Re_fig9", "Re_cold", "fig7_3000", "fig7_6000", "adiabatic_K"]]
+            "Re_fig9", "Re_cold", "fig7_3000", "fig7_6000", "adiabatic_K",
+            "foams_V_min", "foams_V_max", "foams_front_min", "foams_front_max", "foams_ratio_min", "foams_ratio_max",
+            "share10_A", "share10_B", "share10_C", "share10_D", "share10_E", "share10_min", "share10_max", "std10_min", "std10_max",
+            "equal_dp_min", "equal_dp_max", "equal_front_min", "equal_front_max", "dp_equal_sv", "V_WF_10_ff_low", "V_WF_10_ff_high",
+            "V_gap_factor", "back_FB_min", "back_FB_max", "back_BSL_min", "back_BSL_max", "back_T2area_min", "back_T2area_max",
+            "back_low_min", "back_low_max", "c16_three", "conv_dev_lo", "conv_dev_hi", "conv_dev_switch",
+            "N_fig7_3000", "N_fig7_6000", "conv_fig8_3000", "conv_fig8_6000", "b_fig7"]]
 ALIAS = {"share_low": "n1_share_min", "share_high": "n1_share_max", "c16_least": "c16_min", "n3_ratio_mean": "n3_mean",
          "n5_lo": "n5_min", "Re_fig9": "c13_fig9", "Re_cold": "c13_cold"}
 
@@ -472,20 +516,20 @@ for name, kind, opt in SPEC:
         claims.exact(name, int(D0[name]), **opt)
     else:
         getattr(claims, kind)(name, float(D0[name]), **opt)
-claims.count("n3_above", B["n3_ratios"], 1.0, min_margin=0.05, note="DIGITISED points above Table 2, of 79; transcription or data check")
+claims.count("n3_above", B["n3_ratios"], 1.0, min_margin=0.05, note="DIGITISED points above Table 2, of 79; transcription or data check");
 
 # %%
 D = C0.duty
 CL = replace(C0, route="closed")
 ROWS = [  # (label, configuration, studies rerun)
-    ("Table 2's bed Re read on the area, G/(SV mu)", replace(CL, duty=replace(D, t2_on_area=True)), ("volume", "pairing", "data", "index", "corners")),
-    ("bed friction without (1 - eps)/eps^3", replace(CL, duty=replace(D, ergun_eps=False)), ("volume", "pairing", "index", "corners")),
-    ("no dispersion in the WF bed", replace(CL, duty=replace(D, E0=None)), ("volume",)),
-    ("stagnant dispersion term 0.7 instead of 20 (sensitivity)", replace(CL, duty=replace(D, E0=0.7)), ("volume",)),
-    ("Sc 0.9 instead of 0.75", replace(CL, duty=replace(D, Sc=0.9)), ("volume", "pairing", "index", "flip")),
-    ("bed void fraction 0.37 instead of 0.40", replace(CL, duty=replace(D, eps_b=0.37)), ("volume", "pairing", "index")),
-    ("foam friction doubled", replace(CL, duty=replace(D, foam_friction=2.0)), ("volume", "pairing", "index")),
-    ("stagnant dispersion term 40 in the corner scan", replace(CL, duty=replace(D, E0=40.0)), ("corners",)),
+    ("Table 2's bed Re read on the area, G/(SV mu)", replace(CL, duty=replace(D, t2_on_area=True)), ("volume", "foams", "pairing", "data", "index", "corners")),
+    ("bed friction without (1 - eps)/eps^3", replace(CL, duty=replace(D, ergun_eps=False)), ("volume", "foams", "spheres", "pairing", "index", "corners")),
+    ("no dispersion in the WF bed", replace(CL, duty=replace(D, E0=None)), ("volume", "foams")),
+    ("stagnant dispersion term 0.28 instead of 20 (sensitivity)", replace(CL, duty=replace(D, E0=0.28)), ("volume",)),
+    ("Sc 0.9 instead of 0.75 (sensitivity)", replace(CL, duty=replace(D, Sc=0.9)), ("volume", "foams", "spheres", "pairing", "index", "flip")),
+    ("bed void fraction 0.37 instead of 0.40 (sensitivity)", replace(CL, duty=replace(D, eps_b=0.37)), ("volume", "foams", "spheres", "pairing", "index")),
+    ("foam friction doubled (changed input)", replace(CL, duty=replace(D, foam_friction=2.0)), ("volume", "foams", "spheres", "pairing", "index", "flip")),
+    ("stagnant dispersion term 40 in the corner scan (changed input)", replace(CL, duty=replace(D, E0=40.0)), ("corners",)),
     ("inlet concentration set to the feed, pymrm route only", replace(C0, inlet="value"), ("volume", "routes")),
     ("numerical diffusion subtracted, pymrm route only", replace(C0, compensate=True), ("routes",)),
     ("area by the packed-bed model, Eq. 8", replace(C0, sv_eq8=True), ("geometry",)),
@@ -493,13 +537,13 @@ ROWS = [  # (label, configuration, studies rerun)
     ("foam Re on the pore size", replace(C0, re_on_pore=True), ("foam",)),
     ("Fig. 14 compared with the FB line", replace(C0, fig14_line="FB"), ("index",)),
     ("measured Sh 10 % lower", replace(C0, data_factor=0.9), ("data",)),
-    ("plug-flow reading with beds of 0.2 and 40 particles", replace(C0, data_depths=(0.2, 40)), ("data",)),
+    ("plug-flow reading with beds of 0.2 and 40 particles (changed input)", replace(C0, data_depths=(0.2, 40)), ("data",)),
     ("sphere comparison at Sc 0.6", replace(C0, sphere_sc=0.6), ("data",)),
-    ("Fig. 10 lines recomputed with properties at 465 K", replace(C0, line_T=465.0), ("fig10",)),
-    ("CO diffusivity 20 % higher", replace(C0, d_factor=1.2), ("fig10",)),
-    ("foam E 7 mm deep instead of 6", replace(C0, depth=7e-3), ("fig10",)),
-    ("Fig. 7 read 1 point low", replace(C0, fig7_shift=-1.0), ("foam",)),
-    ("heat of combustion 242 kJ/mol", replace(C0, dH=242e3), ("foam",)),
+    ("Fig. 10 lines recomputed with properties at 465 K (changed input)", replace(C0, line_T=465.0), ("fig10",)),
+    ("CO diffusivity 20 % higher (changed input)", replace(C0, d_factor=1.2), ("fig10",)),
+    ("foam E 7 mm deep instead of 6 (changed input)", replace(C0, depth=7e-3), ("fig10",)),
+    ("Fig. 7 read 1 point low (changed input)", replace(C0, fig7_shift=-1.0), ("foam",)),
+    ("heat of combustion 242 kJ/mol (changed input)", replace(C0, dH=242e3), ("foam",)),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
 BREAK, NAMES = [], [s[0] for s in SPEC] + ["n3_above"]
@@ -539,7 +583,8 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 #   diameter. Do not carry the factors of this page to other void fractions.
 # - **Use a correlation with its reactor model.** Pair `"WF"` with `dispersed=True`.
 # - **Look at the returned bed `Re` and `depth`.** Table 2's range ends at bed Re 1000. A bed a few particles deep is at the edge of any continuum model.
-# - **Use Eq. 10 with velocity and properties at one temperature,** and inside Re 10 to 76, where the paper shows points.
+# - **Use Eq. 10 with velocity and properties at one temperature,** and inside Re 10 to 76, where the paper shows
+#   points for it; `compare` also needs Eq. 16, which has points from a Re of about 20.
 # - **Related pages:** `A3.4` (the WF line and why it needs its dispersion), `A3.5` (one sphere), `A1.1` (Ergun), `A2.1` (the closed vessel), `I1.3` and `I1.4` (honeycombs).
 
 # %%

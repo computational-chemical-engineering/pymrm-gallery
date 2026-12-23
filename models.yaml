@@ -2963,7 +2963,7 @@ models:
         sweep, plus the drawn correlation traced as a calibration control) is not
         yet reviewed. The re-analysis (results 1 to 3) uses no digitised marker; its
         bed voidage is fitted to a line drawn in Figure 2.
-    related: [A3.5, D1.3, B1.1, A2.3]
+    related: [A3.5, D1.3, B1.1, A2.3, I1.5]
 
   - id: B1.1
     slug: thiele-weisz-hicks
@@ -7799,7 +7799,7 @@ models:
       container: "AIChE Journal 42(8) 2382-2387"
       doi: 10.1002/aic.690420829
     data: {tier: 2, method: table}
-    related: [I1.3, I1.2, A3.12, A3.15]
+    related: [I1.3, I1.2, A3.12, A3.15, I1.5]
 
   - id: I1.5
     slug: open-cell-foam-vs-packed-bed
@@ -7827,8 +7827,9 @@ models:
       doi: 10.1021/ie0490886
     data: {tier: 2, method: table, status: complete, note: "Tables 1 and 2 are printed; Figs. 7, 8, 9, 10 and 14 digitised"}
     note: >
-      Read in full from the page images (300 ppi). Axial dispersion, gas properties and the temperature of the flow in Eq. 9 are not
-      printed; the dispersion model and the air properties are the page's own choice.
+      Read in full from the page images (300 ppi). Axial dispersion, gas property values and the temperature of the flow in Eq. 9 are not
+      printed (properties were taken at the mean of the two thermocouples, p. 4997); the dispersion model and the air properties are the
+      page's own choice.
     related: [A3.4, A3.5, I1.3, I1.4, A2.1, A1.1]
 
   - id: I1.7

@@ -245,7 +245,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | I1.2 | Catalytic converter transient | Oh & Cavendish, *IEC Prod. Res. Dev.* 21 (1982) | Light-off, cold start | S4+S7 | T0 | **P1** |
 | I1.3 | Heck–Wei–Katzer monolith | *AIChE J* 22 (1976) | Monolith reactor performance | S6 | T0 | P1 |
 | I1.4 | Groppi–Tronconi heat transfer in honeycombs | *AIChE J* / *Chem. Eng. Sci.* (1996–2000) | Conductive monolith thermal behaviour | S6 | T1 | P2 |
-| I1.5 | Open-cell foam reactor | Boger & Heibel; Giani, Groppi & Tronconi (2005) | Δp, transfer in foams | S6 | T2 | P2 |
+| I1.5 | Open-cell foam against a bed of spheres | Giani, Groppi & Tronconi (2005) | Bed volume and frontal area at equal pressure drop, conversion and area per volume | S3 | T2 | P2 |
 | I1.6 | Microreactor / Graetz with reaction | Hessel, Löwe | Isothermality, short contact time | S6 | T1 | P1 |
 | I1.7 | Reverse-flow reactor | Matros & Bunimovich, *Catal. Rev.* 38 (1996) | Heat trapping, autothermal VOC oxidation | S4 | T1 | **P1** |
 | I1.8 | Chemical looping combustion reactor | Adánez et al., *PECS* 38 (2012); Lyngfelt | Fuel/air reactor coupling | S7+S12 | T1 | P2 |
