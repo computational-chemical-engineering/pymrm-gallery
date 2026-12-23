@@ -278,11 +278,16 @@ class Monolith:
         system in physical units.
     dh : numpy.ndarray, optional
         Heats of combustion of CO, C3H6, CH4, H2, J/mol; :data:`DH` by default.
+    m_gas : float, optional
+        Mean molar mass of the exhaust, g/mol; :data:`M_GAS` by default. It sets
+        the molar flux ``W_g / (A M)``, so the fuel fed per gram of gas.
     """
 
+    # codehealth: allow params -- the case, its grid, and one switch per alternative or defect the page runs
     def __init__(self, params, feed, n_x=80, nu_nusselt=3.608, sh=None,
                  enthalpy_form=True, transfer_length=None, tol=1e-9, maxfev=60,
-                 damping="monotone", outlet="outflow", scaled=True, dh=None):
+                 damping="monotone", outlet="outflow", scaled=True, dh=None,
+                 m_gas=M_GAS):
         self.p, self.feed = params, feed
         self.n_x, self.n_c = n_x, N_FIELD
         self.nu_nusselt = nu_nusselt
@@ -296,7 +301,8 @@ class Monolith:
         self.y_in = np.asarray(feed.y_in, float)
         self.s_geo = params.s_geo
         self.g_mass = params.g_mass                 # g/(cm2 s), constant
-        self.g_mol = self.g_mass / M_GAS            # mol/(cm2 s), constant
+        self.m_gas = m_gas
+        self.g_mol = self.g_mass / m_gas            # mol/(cm2 s), constant
         self.dt = 1.0
         self._build_grid()
         self._init_state()

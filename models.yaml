@@ -7687,9 +7687,13 @@ models:
     slug: catalytic-converter-lightoff
     title: "Monolith catalytic converter light-off"
     description: >
-      A transient monolith channel that reproduces all six numbers of the
-      paper's Table III with nothing fitted, and four of the quantities it
-      needs are never printed.
+      A transient monolith channel: an ignition front, and the wrong-way temperature
+      rise when a hot converter suddenly receives cold exhaust rich in unburned fuel.
+      The wall gets 236 K hotter (241 in the paper); with the leaner exhaust of the
+      cold start the same cooling raises it by less than 10 K. The six numbers of the
+      paper's Table III come out within 0.9 % and 1.25 grid cells. No parameter was
+      adjusted; one of three tabulated Nusselt numbers was chosen with that table, and
+      five of the quantities the model needs are never printed.
     section: I
     status: published
     page: pages/I1.2-catalytic-converter-lightoff/

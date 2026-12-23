@@ -1,0 +1,9 @@
+# Oh & Cavendish (1982): times read by eye and pixel count from their Figures 2 and 4
+# (case 1, step increase in feed temperature). Computed curves of the authors, not
+# measurements - see the sidecar. read_error is the estimated error of the reading.
+quantity,condition,value,read_error,unit,source
+t_50pct_CO,1 % CO,29.5,0.3,s,Figure 4
+t_50pct_CO,2 % CO (standard),47.1,0.3,s,Figure 4
+t_50pct_CO,2.5 % CO,60.4,0.3,s,Figure 4
+t_hotspot_at_outlet,curve B (standard conductivity),47.6,1.0,s,Figure 2
+t_hotspot_back_at_inlet,curve B (standard conductivity),174.8,1.0,s,Figure 2

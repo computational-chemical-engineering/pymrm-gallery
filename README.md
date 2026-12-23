@@ -25,7 +25,7 @@ parallel.
 | `F2.3` Maretto–Krishna FT slurry column | **experimental** — holdup to 5–6 % over 79 digitised points |
 | `E2.1` Kunii–Levenspiel bubbling bed | three worked appendices reproduced to 0.46 % / 0.57 % / 1.8 % (tier 6) |
 | `J4.8` ASM1 activated sludge | with dinitrogen added, continuity closes as exact symbolic identities apart from two rounded factors; 104-cell matrix (tier 2) |
-| `I1.2` Oh–Cavendish converter light-off | all six numbers of the paper's Table III, 0.63 % mean, nothing fitted (tier 6) |
+| `I1.2` Oh–Cavendish converter light-off | all six numbers of the paper's Table III within 0.9 % and 1.25 grid cells, no parameter adjusted (tier 6) |
 | `J3.4` Doyle–Fuller–Newman P2D battery | open-circuit expression agrees with the figure's own dashed curve to 3.3 mV (tier 6) |
 
 ```bash
