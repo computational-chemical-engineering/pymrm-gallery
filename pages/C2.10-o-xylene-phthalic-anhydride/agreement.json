@@ -2,7 +2,7 @@
   "page": "C2.10",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -80,6 +80,22 @@
       "kind": "value",
       "value": 0.007051943584451364,
       "rtol": 0.05
+    },
+    "book_gas_constant": {
+      "kind": "value",
+      "value": 1.9869836325111638,
+      "rtol": 0.001,
+      "note": "mean over the three reactions of E (paper) over E/R (textbook)"
+    },
+    "book_lnA_identical": {
+      "kind": "exact",
+      "value": true
+    },
+    "paper_variation_pct": {
+      "kind": "value",
+      "value": 11.940298507462677,
+      "rtol": 0.001,
+      "note": "lambda_R 0.67 to 0.75; alpha_w 134 to 150 is the same ratio"
     },
     "hx_series_rel_z50": {
       "kind": "value",
@@ -194,6 +210,21 @@
       "value": 0.02017508588468725,
       "rtol": 0.05
     },
+    "inlet_offset_rise40_C": {
+      "kind": "value",
+      "value": 0.414196460038454,
+      "rtol": 0.05
+    },
+    "inlet_offset_rise48_C": {
+      "kind": "value",
+      "value": 0.35044658040226295,
+      "rtol": 0.05
+    },
+    "tm2d_357_book_constants_C": {
+      "kind": "value",
+      "value": 43.51746403636735,
+      "rtol": 0.05
+    },
     "stated_mean_dev_pct": {
       "kind": "value",
       "value": 4.010827753392986,
@@ -222,6 +253,11 @@
     "runaway_gap_C": {
       "kind": "value",
       "value": 3.9273681640625,
+      "rtol": 0.001
+    },
+    "runaway_gap_same_u_C": {
+      "kind": "value",
+      "value": 3.8323974609375,
       "rtol": 0.001
     },
     "t0crit_2d_printed_pehr_C": {
@@ -311,6 +347,11 @@
     "z_pa_max_360_m": {
       "kind": "value",
       "value": 3.194444444444445,
+      "rtol": 0.05
+    },
+    "z_pa_max_360_printed_pehr_m": {
+      "kind": "value",
+      "value": 0.81,
       "rtol": 0.05
     },
     "pa_max_within_3m_357": {
@@ -409,10 +450,27 @@
       "value": 0.3008456387362575,
       "rtol": 0.02
     },
+    "heat_transfer_slope_nominal_C_per_pct": {
+      "kind": "value",
+      "value": 0.32617187500000044,
+      "rtol": 0.02
+    },
     "ten_percent_limit_shift_C": {
       "kind": "value",
       "value": 3.008456387362575,
       "rtol": 0.02
+    },
+    "ten_percent_lam_only_shift_C": {
+      "kind": "value",
+      "value": 1.459692651098909,
+      "rtol": 0.02
+    },
+    "pe8_peak_360_C": {
+      "kind": "bound",
+      "value": 1013.7966103628024,
+      "min": 150.0,
+      "basis": "chosen",
+      "note": "peak radial-mean rise at 360 degC with Pe_mR = 8: past the runaway cap"
     },
     "pe8_shift_over_one_pct": {
       "kind": "value",
@@ -454,7 +512,9 @@
       "17.36"
     ],
     "t0crit_2d_C": [
-      "360.006"
+      "360.006",
+      "360.0",
+      "360"
     ],
     "t0crit_2d_minus_360_C": [
       "0.006"
@@ -479,6 +539,32 @@
     ],
     "ten_percent_limit_shift_C": [
       "3"
+    ],
+    "ten_percent_lam_only_shift_C": [
+      "1.5"
+    ],
+    "tm2d_hotspot_357_C": [
+      "30",
+      "29.5"
+    ],
+    "t0crit_1d_C": [
+      "363.9",
+      "364"
+    ],
+    "runaway_gap_C": [
+      "4"
+    ],
+    "paper_variation_pct": [
+      "12"
+    ],
+    "book_gas_constant": [
+      "1.987"
+    ],
+    "z_pa_max_360_printed_pehr_m": [
+      "0.8"
+    ],
+    "tm2d_357_book_constants_C": [
+      "43.5"
     ],
     "t0crit_1d_kelvin273_shift_C": [
       "0.15"
@@ -532,6 +618,15 @@
     ],
     "d22_gcp_rel": [
       "G*cp against D2.2's u without its c_p"
+    ],
+    "book_gas_constant": [
+      "E of the paper's k1, k3, k2 over the book's k1, k2, k3"
+    ],
+    "book_lnA_identical": [
+      "ln A of k2 and k3 swapped in the transcription"
+    ],
+    "paper_variation_pct": [
+      "variation read from U (82.7 to 86) instead of lambda_R"
     ],
     "hx_series_rel_z50": [
       "nu = 0 (Cartesian radial operator)",
@@ -588,6 +683,15 @@
     "rise1d_363_vs_paper_rel": [
       "k2 <-> k3 swapped (1-D)"
     ],
+    "inlet_offset_rise40_C": [
+      "Kelvin offset 273 instead of 273.15"
+    ],
+    "inlet_offset_rise48_C": [
+      "Kelvin offset 273 instead of 273.15"
+    ],
+    "tm2d_357_book_constants_C": [
+      "the paper's E/1.98 in place of the textbook's E/1.987"
+    ],
     "tm2d_360_lam075_C": [
       "lam_e = 0.75 put in a2 only (alpha kept)"
     ],
@@ -632,6 +736,9 @@
     ],
     "runaway_gap_C": [
       "Kelvin offset 273 in the 1-D model only"
+    ],
+    "runaway_gap_same_u_C": [
+      "the printed U = 82.7 in the 1-D model"
     ],
     "runs_away_2d_at_360": [
       "alpha_w 1 % low"
@@ -679,6 +786,9 @@
     "z_pa_max_360_m": [
       "Kelvin offset 273 instead of 273.15"
     ],
+    "z_pa_max_360_printed_pehr_m": [
+      "the recomputed Pe_hR in place of the printed 5.25"
+    ],
     "route2_tm357_rel": [
       "independent route on n_r = 20"
     ],
@@ -712,11 +822,20 @@
     "pe8_t0crit_shift_C": [
       "Pe_mR = 8 limit on n_r = 48, against the baseline on n_r = 80"
     ],
+    "pe8_peak_360_C": [
+      "Pe_mR = 10 kept"
+    ],
     "heat_transfer_slope_C_per_pct": [
+      "only lam_R scaled (alpha_w fixed)"
+    ],
+    "heat_transfer_slope_nominal_C_per_pct": [
       "only lam_R scaled (alpha_w fixed)"
     ],
     "ten_percent_limit_shift_C": [
       "only lam_R scaled (alpha_w fixed)"
+    ],
+    "ten_percent_lam_only_shift_C": [
+      "both parameters scaled"
     ],
     "pe8_shift_over_one_pct": [
       "only lam_R scaled (alpha_w fixed)"

@@ -1,10 +1,16 @@
 # C2.10: o-Xylene to phthalic anhydride, the classic hot spot
 
-Froment's 1967 demonstration that effective kinetics inside a two-dimensional
-pseudo-homogeneous model reproduces fixed-bed hot spots, the paper every
-reactor textbook cites for it, rebuilt from the printed constants: both
-models, every stated number, and the disagreement between their runaway limits
-measured continuously.
+A cooled tube that oxidises *o*-xylene to phthalic anhydride shows a mild hot
+spot, 30 <!-- claim: tm2d_hotspot_357_C --> °C above the inlet, at an inlet of
+357 °C and is at the edge of runaway three degrees higher. Rebuilt from the
+constants printed by Froment (1967), with nothing fitted, the model with radial
+gradients runs away above 360.0 <!-- claim: t0crit_2d_C --> °C and the
+one-dimensional model above 363.9 <!-- claim: t0crit_1d_C --> °C. At 357 °C the
+3 m bed is too short to reach the maximum phthalic anhydride conversion, as the
+author also concluded. The limit moves by about
+0.3 <!-- claim: heat_transfer_slope_C_per_pct --> °C for every percent by which
+both heat-transfer parameters change together. All comparisons are with the
+author's own computations, not with measurements.
 
 - **Structures:** `S2` (1-D plug flow), `S6` (2-D radial dispersion, marched)
 - **Reference:** Froment (1967), Ind. Eng. Chem. 59(2) 18–27,
@@ -18,12 +24,15 @@ measured continuously.
   plug flow, no axial dispersion, constant dispersion and wall coefficients
   and a coolant constant along the tube; the o-xylene chemistry is
   `froment_source`), tested by `test_model.py`
+- **Related:** `D1.1`, the author's 2011 textbook chapter, which restates this
+  case; its transcribed rate constants are loaded here
 
 ## Agreement
 
 Five stated model results reproduce to **4.0 <!-- claim: stated_mean_dev_pct --> % mean,
-worst 8.6 <!-- claim: stated_worst_dev_pct --> %** (the 363 °C hot-spot rise, a
-quantity that doubles every ~2 °C of inlet temperature there). The 2-D hot
+worst 8.6 <!-- claim: stated_worst_dev_pct --> %** (the 363 °C hot-spot rise; the
+computed rise is 48 °C at an inlet 0.35 <!-- claim: inlet_offset_rise48_C --> °C
+lower). The 2-D hot
 spot at 357 °C comes out 29.53 <!-- claim: tm2d_hotspot_357_C --> °C against the
 paper's "about 30". The 1-D runaway limit, 363.93 <!-- claim: t0crit_1d_C --> °C,
 lands inside the paper's integer-probing bracket (363, 365]; the 2-D limit,
@@ -36,17 +45,33 @@ between the models is 3.93 <!-- claim: runaway_gap_C --> °C against the paper's
 for three λ_R/α_w combinations) close to 0.29 % or better. **Nothing is
 fitted anywhere.**
 
-The paper's "a length of 3 meters is sufficient to reach the maximum in
-phthalic anhydride concentration" at 357 °C (p. 25, quoted in full in the
-stated-results CSV) is not reproduced: the maximum is at
-6.6 <!-- claim: z_pa_max_357_m --> m, and at 3 m the conversion is
-10 % <!-- claim: pa_shortfall_at_3m_357 --> below it. At 360 °C it almost holds: the
-maximum is at 3.2 <!-- claim: z_pa_max_360_m --> m, still past the exit.
+The paper prints that at 357 °C "a length of 3 meters is sufficient to reach the
+maximum in phthalic anhydride concentration" (p. 25), a misprint for
+*insufficient*: the next sentence raises the inlet temperature "to overcome
+this"; lower in the same column 357 °C "is insufficient to realize the desired
+conversion in the given length of 2.5 to 3 meters"; and the author's textbook
+(2011, p. 576) has "a length of 3 m is insufficient". The rebuild agrees: the
+maximum is at 6.6 <!-- claim: z_pa_max_357_m --> m, and at 3 m the conversion is
+10 % <!-- claim: pa_shortfall_at_3m_357 --> below it. At 360 °C the place of the
+maximum depends on how Pe_hR is read: 3.2 <!-- claim: z_pa_max_360_m --> m with
+the recomputed value, 0.8 <!-- claim: z_pa_max_360_printed_pehr_m --> m, in a
+runaway, with the printed 5.25.
 
 Bisected to 1e-4 °C, the 2-D limit sits 0.006 <!-- claim: t0crit_2d_minus_360_C --> °C
 above 360. The paper's "completely negligible" influence of Pe_mR = 8 against 10
 holds for the runaway limit too: on equal grids and tolerances it moves
-0.043 <!-- claim: pe8_t0crit_shift_C --> °C.
+0.043 <!-- claim: pe8_t0crit_shift_C --> °C. It does not hold for the 360 °C
+profile of this rebuild, which lies so close below the limit that Pe_mR = 8
+turns it into a runaway.
+
+The limit moves by 3.0 <!-- claim: ten_percent_limit_shift_C --> °C for 10 % in
+λ_R and α_w together and by 1.5 <!-- claim: ten_percent_lam_only_shift_C --> °C
+for 10 % in λ_R alone.
+
+Froment's textbook prints the same ln A values with E/1.987 where the paper has
+E/1.98. With the textbook's constants the 2-D hot spot at 357 °C is
+43.5 <!-- claim: tm2d_357_book_constants_C --> °C, not the "about 30" that both
+texts state: a second set of constants, not a validation.
 
 ## Provenance: tier 6, reproduction not validation
 
@@ -90,6 +115,28 @@ No PDF is needed to rebuild: both datasets are committed CSVs.
 
 ## Corrections
 
+- 2026-12-22: "not reproduced" was said of the 3 m bed length at 357 °C. The
+  "sufficient" printed on p. 25 is a misprint for *insufficient*, and the model
+  agrees with what the author concluded.
+- 2026-12-22: "k2 and k3 have no independent witness anywhere on disk" was wrong:
+  the author's 2011 textbook prints both again (p. 573), as loaded by `D1.1`.
+- 2026-12-22: "treatment; a separate `D3.4` page against those sources would be
+  validation" was wrong for the textbook. It restates this same case, without
+  measurements, and with E/1.987 in place of E/1.98.
+- 2026-12-22: "Yagi–Kunii, the very correlation Froment used" was wrong: the paper
+  takes λ_R from Kunii & Smith (1960), ref. 23.
+- 2026-12-22: the wall term of the 1-D energy equation was printed as in the
+  paper, without d_p. In the coordinate z = z'/d_p it is 4 U d_p/(G c_p d_t),
+  which is what the code computes.
+- 2026-12-22: "the paper's own 10 % parameter uncertainty is worth about 3 °C"
+  holds for λ_R and α_w together; for λ_R alone it is
+  1.5 <!-- claim: ten_percent_lam_only_shift_C --> °C.
+- 2026-12-22: "a quantity that doubles every ~2 °C of inlet temperature" was
+  wrong: from 362 to 363 °C the computed rise goes from
+  42.6 <!-- claim: rise1d_362_C --> to 52.1 <!-- claim: rise1d_363_C --> °C.
+- 2026-12-22: "every stated number" and "first made" were too strong: the table
+  holds eleven of the stated numbers, and the paper itself cites earlier
+  two-dimensional calculations.
 - 2026-10-30: the runaway limits were stated as 360.0078 and 363.9297 °C,
   midpoints of 0.02 °C brackets; bisected to 1e-4 °C they are 360.0060 and
   363.9333 °C (gap 3.9274 °C).
