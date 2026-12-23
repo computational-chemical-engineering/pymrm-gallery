@@ -59,9 +59,9 @@ agreement: >
   has less than twice the misfit, and point 5 of Table 2 is not reproduced. The values are printed on the page and checked by CI.
 
 caveats: >
-  Vapour pressures, equilibrium correlation, density and the residence-time rule are not printed in the paper;
+  Vapour pressures, equilibrium correlation and density are not printed in the paper, and it does not say whether the residence time of Eq. 6 is computed again from tank to tank;
   the constants are fitted within one model family. Table 2 and Fig. 10 are model output; the only measured
-  releases used are the five flows of Fig. 9, without printed errors, and they are not decisive alone. The limit
+  releases used are the five flows of Fig. 9, with no measurement uncertainty printed, and they are not decisive alone. The limit
   of the release holds for plug flow with the vapour removed, equal volatility and the equilibrium taken at the
   total pressure. Fig. 10 is digitised from a raster, reading error 0.01 to 0.02 Nl/min. Dissolved hydrogen is
   left out.

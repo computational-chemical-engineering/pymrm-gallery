@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Geisselbrecht et al. (2024): carrier evaporation, liquid residence time and hydrogen release from perhydro-dibenzyltoluene"
-# description: "A fixed bed releases hydrogen from a liquid carrier that evaporates with the hydrogen. One unprinted line, whether the residence time of a tank follows the liquid that is left, changes the release by 13 % at 280 °C and 1 bar and moves the best pressure; it can explain why two model outputs of the paper differ there, but not uniquely."
+# description: "A fixed bed releases hydrogen from a liquid carrier that evaporates with the hydrogen. Whether the residence time of a tank follows the liquid that is left, which the paper does not state, changes the release by 13 % at 280 °C and 1 bar and moves the best pressure; it can explain why two model outputs of the paper differ there, but not uniquely."
 # categories: [sec:D, struct:S2, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-23
 # ---
@@ -30,17 +30,16 @@
 # H₂ per molecule, and some of the liquid evaporates into that hydrogen. Geißelbrecht et al. model the
 # bed as ten stirred tanks in series.
 #
-# **The printed model leaves one line open: is the residence time of a tank (Eq. 6) fixed by the feed, or computed
-# again from the liquid that evaporation leaves? The choice matters: with the same constants the second rule releases 13 % more hydrogen
-# at 280 °C and 1 bar, and its best pressure is 1.0 bar, the edge of the range, instead of 1.4 bar. The paper prints two model values for that
-# condition, 2.05 Nl/min in Fig. 9 and about 2.34 in Fig. 10, and the two rules can explain the difference: with one set of constants the first
-# fits points 1 to 4 of Table 2 and the second fits Fig. 10. That is not the only explanation, because a fixed time in both outputs with half the
-# vapour pressure at 280 °C behind Fig. 10 fits nearly as well. Evaporation also limits the release: in plug flow with equally volatile carriers
-# it cannot pass 0.52 to 0.55 at 306 °C and 2 bar if the vapour leaves the liquid for good, against 0.80 to 0.84 if the vapour stays in contact
-# with the liquid.**
+# **One modelling choice changes the hydrogen that the bed of Geißelbrecht et al. (2024) releases by 13 % at 280 °C and 1 bar: whether
+# the residence time is fixed by the feed or grows as liquid evaporates.** The paper prints it with the feed flow, not whether it is recomputed from tank to tank. With one set of constants, Table 2 (points 1 to 4) goes with the first choice and Fig. 10 with the second, which can
+# explain why they differ, but not uniquely. In plug flow, with equally volatile carriers and the vapour removed, evaporation caps the release at 0.52 to 0.55 of the complete release at 306 °C and 2 bar; mixing can pass that.
 #
-# So a design calculation for such a bed has to say which rule it uses. Point 5 of Table 2 fits neither rule: with it included, and with separate
-# rate constants for Fig. 10, the pairing leads the next best one by a factor of only 1.03 in misfit.
+# - With the second choice the best pressure at 280 °C is 1.02 bar, just inside the range, instead of 1.40 bar, and the next best of the four pairings of the two
+#   choices has 7.97 times the misfit of this one.
+# - A fixed time in both outputs, with a second vapour pressure curve behind Fig. 10 (0.50 times the first at 280 °C), has 1.82 times the misfit.
+# - Point 5 of Table 2 fits neither choice: with it included, and with separate rate constants for Fig. 10, the pairing leads the next best one by a factor of only 1.03 in misfit.
+#
+# A design calculation for such a bed has to say which choice it uses.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -124,8 +123,8 @@ def say(text):
 # released hydrogen and the evaporated Hx–DBT leave the catalyst bed, only the liquid molar flow of the previous CSTR
 # enters the next CSTR" (p. 5).
 #
-# **The open line.** Eq. 6 prints the flow with the subscript H18-DBT, which the paper also uses for the feed. Eq. 8 gives $\tau$ and the liquid
-# flow the index $i$ of the tank. The text does not say whether $\tau_i$ is computed again as the liquid flow falls. The two rules are
+# **The open line.** Eq. 6 prints the flow with the subscript H18-DBT, which the paper also uses for the feed; Eqs. 7 and 8 write the liquid flow of a tank with another subscript, Hx-DBT. Read literally, Eq. 6 is the first rule below. But Eq. 8 gives $\tau$ and the liquid
+# flow the index $i$ of the tank, and the text does not say whether $\tau_i$ is computed again as the liquid flow falls. The two rules are
 #
 # - **time fixed by the feed:** every tank has the same $\tau$, so a gram of catalyst releases less hydrogen when less liquid passes it;
 # - **constant liquid hold-up:** $\tau_i = \varphi V_i/\dot V_i$ grows as the liquid flow falls, so the release per gram depends on composition alone.
@@ -161,8 +160,8 @@ def say(text):
 #
 # **Printed:** the constants of the next cell, Table 1, Table 2 and the figures.
 #
-# **Cited, not printed:** vapour pressures, activity coefficients, the equilibrium correlation, the liquid density, and
-# the residence-time rule. The page therefore fits them where it needs them (Result 2) and reads the vapour pressure from Table 2
+# **Cited, not printed:** vapour pressures, activity coefficients, the equilibrium correlation and the liquid density. **Not stated:** whether the residence time of Eq. 6 is computed again from tank to tank.
+# The page therefore fits what it needs (Result 2) and reads the vapour pressure from Table 2
 # where that is enough (Result 5).
 #
 # **Assumptions of the paper that matter here:** uniform temperature and pressure; one lumped reaction; released gas and vapour leave
@@ -185,8 +184,7 @@ print(f"void volume (Eq. 5) {P.void_volume():.1f} cm3, of which pores {P.v_pore 
 # ## The data
 #
 # - **Table 2** (transcribed) with the operation points from the legend of Fig. 9. The liquid and overall DoDH are **output of the paper's model**, not measurements.
-# - **Fig. 9** (VECTOR READ): measured and modelled hydrogen flow at the same five points. The measured flows are the only measurements of the release used here. The paper prints
-#   no uncertainty for them.
+# - **Fig. 9** (VECTOR READ): measured and modelled hydrogen flow at the same five points. The measured flows are the only measurements of the release used here. The paper prints no measurement uncertainty; the dashed lines in Fig. 9, "error +/- 15 %", are the deviation of the model from the measurement, which the text gives as less than 15 % (p. 6).
 # - **Fig. 10** (DIGITISED from a raster): the modelled flow against temperature and pressure, 81 vertices of its mesh, reading error 0.01 to 0.02 Nl/min, and the grey levels of its legend.
 # - **Figs. 4 and 5** (VECTOR READ): the Arrhenius line, and calculated batch curves at 310 °C.
 # - **Table 1** (transcribed): tracer results at 280 and 310 °C.
@@ -289,12 +287,12 @@ say(f"**No fitted number.** With the line drawn in Fig. 4, the 15.5 min of Table
     + ", ".join(f"{v:.3f}" for v in B["nofit"][:4]) + f" for points 1 to 4, within {B['c8_max']:.4f} of the table. This is not proof, since the rounding of the printed bed data alone lets $S$ be anything from {M.bed_factor_range()[0]:.2f} to {M.bed_factor_range()[1]:.2f}, and the printed $k_0$ and $E_a$, "
     f"which are {100 * (1 - 1 / CV['k_280C_line_over_printed']) * -1:.0f} % faster at 280 °C than the drawn line, miss by up to {np.abs(M.no_fit(D, True) - D.liquid)[:4].max():.3f}.")
 say(f"**Point 5 is a miss.** At 306 °C it needs {B['c6_S5']:.2f} times the $S$ of the others, and the calculation without a fitted number gives {B['nofit'][4]:.3f} instead of {D.liquid[4]:.3f}. If all five points are fitted, the smaller rms of outlet and inlet rate is "
-    f"{B['five_time']:.4f} (fixed time) against {B['five_holdup']:.4f} (hold-up). The page has no explanation.")
+    f"{B['five_time']:.4f} (fixed time) against {B['five_holdup']:.4f} (hold-up). The page has no explanation. The paper's text adds one statement on this point: equilibrium \"is almost reached in the liquid phase\" at 70 % of the reactor volume (p. 6), while Table 2 ends at {D.liquid[4]:.3f} of a possible {D.equilibrium[4]:.3f}; the page does not test whether the two come from one run.")
 say(f"**A third reading of Table 2.** If the time is fixed by the feed and the concentrations are also taken per volume of feed, points 1 to 4 are fitted to {B['feed_volume_rms']:.4f}, almost as well. "
     "So the table speaks against a constant hold-up more clearly than it speaks for one other rule.")
 
 # %% [markdown]
-# **Table 2 and Fig. 10 together.** Ten constants describe everything that is not printed: $S$, a correction to $E_a$, the vapour pressure of H18-DBT at 280 °C and its slope,
+# **Table 2 and Fig. 10 together.** Ten constants describe everything unprinted that this model keeps: $S$, a correction to $E_a$, the vapour pressure of H18-DBT at 280 °C and its slope,
 # $P_0/P_{18}$, and five for $\ln K_{eq}$. They are fitted to 94 numbers: 81 vertices of Fig. 10, 8 conversions of points 1 to 4, and the 5 printed equilibria. Each output
 # may follow either rule, which gives four pairings. The misfit is half the sum of squares over the weights. In a second set, Fig. 10 may have its own $S$ and activation energy (12 constants).
 
@@ -323,9 +321,10 @@ for _n in M.VARIANTS:
 say(f"**How far this carries.** The ranking holds in {B['variant_wins']} of {len(B['variant_leads'])} variants, and in {B['variant_three']} of them the lead is more than a factor of three. It is weak in the others. With $P_0/P_{{18}}$ = 1 and "
     f"own constants for Fig. 10 it is {B['variant_leads']['P0/P18 = 1', True]:.1f}. With point 5 added and own constants for Fig. 10 it is {B['variant_leads']['point 5 added, 306 C', True]:.2f}: no pairing fits point 5, and a constant hold-up in both outputs is then as good. "
     f"The third reading of Table 2 above, paired with a constant hold-up for Fig. 10 on its own constants, gives a misfit of {B['feed_volume']:.0f} against {B['n2_cost_own']:.0f}.")
+assert B["pv_tt_a"] > 1     # the sentence below says H0-DBT is the more volatile carrier in that fit
 say(f"Fig. 10 on its own is less decisive than the pair. With all ten constants free for it, the rms is {B['alone_holdup']:.4f} Nl/min for the hold-up rule and {B['alone_time']:.4f} for the fixed time, and the reading error is 0.01 to 0.02. "
     f"**This is not the only explanation.** If Fig. 10 may have its own vapour pressure (two constants), a fixed time in both outputs has a misfit of {B['n2_cost_pv_tt']:.0f} against {B['n2_cost_pv']:.0f} for the pairing, {B['n2_lead_pv']:.1f} times as much, with rms {B['pv_tt_fig']:.4f} Nl/min on Fig. 10 and {B['pv_tt_tab']:.4f} on Table 2. It needs {B['pv_tt_ratio']:.2f} times the vapour pressure of Table 2 at 280 °C, and its best mesh pressure for Fig. 10 at 280 °C is {B['pv_tt_mesh']:.1f} bar. "
-    f"With one set of constants, the third reading of Table 2 has a misfit of {B['feed_volume_shared']:.0f}, {B['feed_volume_shared'] / B['n2_cost']:.1f} times that of the pairing. The pairing is the only one of these that needs no second value of any constant. Dissolved hydrogen was not tested. "
+    f"With one set of constants, the third reading of Table 2 has a misfit of {B['feed_volume_shared']:.0f}, {B['feed_volume_shared'] / B['n2_cost']:.1f} times that of the pairing. With one set of constants the pairing has the smallest misfit of the readings tried here ({B['n2_cost']:.0f}, against {B['feed_volume_shared']:.0f} for the third reading and {B['n2_lead_shared'] * B['n2_cost']:.0f} or more for the other pairings). That fit makes H0-DBT the more volatile carrier ($P_0/P_{{18}}$ = {B['pv_tt_a']:.2f}), which the paper says it is not (p. 6). Dissolved hydrogen was not tested. "
     "The page can say that the two rules can explain the difference; it cannot say what the authors' program did.")
 
 # %% [markdown]
@@ -398,10 +397,10 @@ _t1 = M.run(replace(M.C0, table1_flow=True), ("flows",), D, RAW["fig10-greys"])[
 assert _t1 < 1
 say(f"**The hold-up rule lies closer to the measurements:** rms {100 * B['n5_holdup_0']:.1f} % against {100 * B['n5_time_0']:.1f} % with the same constants (the paper's own model values: {100 * B['n5_paper']:.1f} %). The lead is a factor of {B['n5_ratio_0']:.2f}, "
     f"{B['n5_ratio_1']:.2f} with $S$ free and {B['n5_ratio_2']:.2f} with $S$ and $E_a$ free (threshold 1.5), and with the joint constants it survives the deletion of any one point ({B['n5_deletions']} of 5, smallest factor {B['n5_deletion_least']:.2f}). "
-    f"**This is not decisive alone:** there are five points and no printed error, and with the flow of Table 1 for point 3 (same condition, after several hours on stream) the factor is {_t1:.2f}, so the order reverses.")
+    f"**This is not decisive alone:** there are five points and no printed measurement uncertainty, and with the flow of Table 1 for point 3 (same condition, after several hours on stream) the factor is {_t1:.2f}, so the order reverses.")
 _hr = M.liquid_in_bed(_q, _u, 310 + M.T0, 2.0) / M.liquid_in_bed(_q, _u, 280 + M.T0, 2.0)
 say(f"**Physics points both ways.** Of the {P.phi * P.void_volume():.0f} cm³ of liquid, up to {P.v_pore * P.m_cat * 1e3:.0f} cm³ can sit in the catalyst pores, which need not drain when the flow falls; that favours a constant hold-up, and then the rate of a gram of catalyst does not depend on the liquid flow. "
-    f"But the tracer time of Table 1 falls from {D.table1[0, 1]:.1f} min at 280 °C to {D.table1[1, 1]:.1f} min at 310 °C, and a constant liquid volume with a smaller liquid flow should make it longer. The paper names two causes, entrainment by the gas and evaporation, and calls evaporation the more likely one, because "
+    f"But the tracer time of Table 1 falls from {D.table1[0, 1]:.1f} min at 280 °C to {D.table1[1, 1]:.1f} min at 310 °C, and a constant liquid volume with a smaller liquid flow should make it longer. A time fixed by the feed does not give the fall either: it is the same at both temperatures. The paper names two causes, entrainment by the gas and evaporation, and calls evaporation the more likely one, because "
     "vapour passes the bed much faster than liquid (p. 5). Its tracer boils at a lower temperature than H18-DBT (335 against 370 °C, p. 4), so the tracer time is not a pure liquid time. "
     f"A measurement of the liquid hold-up at 280 and 310 °C would show which rule the bed follows better: with the joint constants the fixed time makes the hold-up at 310 °C and 2 bar {_hr:.2f} times that at 280 °C, the other rule leaves it equal. It would not show which rule either output used.")
 
@@ -439,11 +438,13 @@ plt.show()
 
 # %%
 _K5 = B["K5"]
+assert B["meas_release"] > B["c9_limit_ten"] and B["fig10_release"] > B["c9_limit_ten"]     # the sentence below says so
 say(f"**The limit at 306 °C and 2 bar.** Point 5 has $\\epsilon$ = {B['c9_eps']:.3f}. If the vapour leaves for good, plug flow cannot release more than {B['c9_limit']:.3f} of the hydrogen, {B['c9_ratio']:.3f} of the equilibrium {D.equilibrium[4]:.3f}; Table 2 has {D.overall[4]:.3f}. "
     f"This $\\epsilon$ reads Table 2 as plug flow. The table is output of ten tanks, and read that way it gives $\\epsilon$ = {B['eps_ten']:.3f} and a limit of {B['c9_limit_ten']:.3f}. So the limit lies between {B['c9_limit_ten']:.2f} (read as ten tanks) and {B['c9_limit']:.2f} (read as plug flow). "
+    f"The measured flow of point 5 is {B['meas_release']:.3f} of the complete release ({D.measured[4]:.3f} of {D.full_flow:.3f} Nl/min) and Fig. 10 has {B['fig10_release']:.3f} there, both above {B['c9_limit_ten']:.3f}. So these plug-flow values are not an upper bound for the bed of the paper. "
     f"A march with Da = 50 reaches the limit within 1e-9 under both rules (here {B['c9_gap']:.0e}). With the pressure of H18-DBT held, $P_0/P_{{18}}$ from 0 to 2 moves it between {B['a_least']:.3f} and {B['a_most']:.3f}.")
 say(f"**Conditions.** (1) *The vapour leaves.* If it stays in contact with the liquid, the limit is the equilibrium, {D.equilibrium[4]:.3f}, as long as $\\epsilon x_e < 1$. Here $\\epsilon x_e$ is {B['c9_eps'] * D.equilibrium[4]:.2f}, so {100 * B['c9_eps'] * D.equilibrium[4]:.0f} % of the carrier is vapour at that limit; with the $\\epsilon$ of ten tanks the last liquid is gone at $1/\\epsilon$ = {B['dry_ten']:.3f}. At the $\\epsilon$ of plug flow, the catalyst of point 5 would release {B['contact_time']:.3f} (fixed time) or {B['contact_holdup']:.3f} (hold-up) in plug flow, {100 * B['contact_gain_time']:.0f} to {100 * B['contact_gain_holdup']:.0f} % more. "
-    f"Doubling the catalyst of the ten tanks gives {100 * (B['double_ten'] / D.overall[4] - 1):.0f} % more. The paper suggests condensing the vapour between beds (pp. 7 and 8), without a number. "
+    f"Doubling the catalyst of the ten tanks gives {100 * (B['double_ten'] / D.overall[4] - 1):.0f} % more. The paper suggests condensing the vapour between beds, or filling the space with catalyst without a free gas space so that the vapour can react (pp. 7 and 8), both without a number. "
     f"(2) *Plug flow.* Ten tanks with twice the catalyst release {B['double_ten']:.3f}, above the plug-flow limit, because a mixed tank has $X = x$. (3) *Equilibrium at the total pressure*, as in the paper. With the hydrogen partial pressure $p - P_v$ instead, and the pressure exponent of the printed pair at 280 °C, the equilibrium "
     f"rises to {B['partial_Xe']:.3f} and the limit to {B['partial_limit']:.3f}. (4) Equal volatility and activity, no dissolved hydrogen, one lumped reaction, uniform temperature and pressure.")
 
@@ -557,6 +558,7 @@ SPEC = [  # (name, kind, options)
     ("a_least", "value", V(1e-6)), ("a_most", "value", V(1e-6)),
     ("n6_gap", "bound", dict(max=1e-9, basis="identity", note="X = x when all vapour stays with the liquid, equal volatility")),
     ("n6_limit_gap", "bound", dict(max=1e-9, basis="tolerance", note="its limit against the equilibrium, march with Da = 50, hold-up rule")),
+    ("meas_release", "value", V(1e-6)), ("fig10_release", "value", V(1e-6)),
     ("contact_time", "value", V(1e-6)), ("contact_holdup", "value", V(1e-6)), ("double_ten", "value", V(1e-6)),
     ("partial_Xe", "value", V(1e-6)), ("partial_limit", "value", V(1e-6)),
     ("c12_gap", "bound", dict(max=1e-10, basis="tolerance", note="ten outflow cells against ten tanks, x and X, both rules")),
@@ -653,7 +655,7 @@ say(f"**The least supported inputs switched off.** Without the vertices at 1 bar
 #
 # - **Compute $\epsilon = 9P_v/(p-P_v)$ first**, with the vapour pressure of the hydrogen-rich carrier at the bed temperature (replace 9 by the H₂ per molecule of another carrier, `NU` in `model.py`).
 # - **State the residence-time rule.** `tanks(Group(Da, K, Xe, a), N, hold)` takes both; run both if the liquid hold-up was not measured.
-# - **Ask where the vapour goes.** With a free gas space use the limit $(1-e^{-\epsilon x_e})/\epsilon$. If gas and liquid stay together and in equilibrium, the limit is $x_e$, or $1/\epsilon$ if that is smaller, because then the last liquid evaporates first.
+# - **Ask where the vapour goes.** If it leaves for good, the carriers are equally volatile and the bed is in plug flow, the release cannot pass $(1-e^{-\epsilon x_e})/\epsilon$. A bed with axial mixing can pass it (first bullet below). Compute such a bed with `tanks`. The paper itself proposes filling the space with catalyst so that the vapour can react (p. 8). If gas and liquid stay together and in equilibrium, the limit for equally volatile carriers is $x_e$, or $1/\epsilon$ if that is smaller, because then the last liquid evaporates first.
 # - **Related pages:** `D3.9` (film resistances of a trickle bed), `D3.11` (a converter with several beds), `D1.1` (fixed-bed models compared), `D3.8`, `H1.4`.
 #
 # The advice was run before it was written, also at the edges:
@@ -662,9 +664,13 @@ say(f"**The least supported inputs switched off.** Without the vertices at 1 bar
 _y = 0.1
 _low = 1 - M.released(1.0, _y) / 1.0
 _err = {y: M.formula_error(y) for y in (0.5, 1.0, 2.0)}
-say(f"- If $\\epsilon x$ is below {_y}, evaporation costs less than {np.ceil(1000 * _low) / 10:.1f} % of the release at equal liquid DoDH.\n"
+_xl = 0.4
+_err_low = {y: M.formula_error(y, Xe=_xl) for y in (0.5, 1.0, 2.0)}
+_worst = max(_err_low, key=lambda y: max(map(abs, _err_low[y])))
+say(f"- At the $\\epsilon$ = {B['eps_ten']:.3f} and $x_e$ = {D.equilibrium[4]:.3f} of point 5 the formula for plug flow gives {B['c9_limit_ten']:.3f}, and ten tanks with twice the catalyst release {B['double_ten']:.3f}.\n"
+    f"- If $\\epsilon x$ is below {_y}, evaporation costs less than {np.ceil(1000 * _low) / 10:.1f} % of the release at equal liquid DoDH.\n"
     f"- With $P_0/P_{{18}}$ between 0.5 and 1.5 and $x_e$ = 0.85, the formula for the limit is off by " + ", ".join(f"{100 * max(map(abs, e)):.1f} % at $\\epsilon x_e$ = {y:g}" for y, e in _err.items())
-    + ". Beyond 2 integrate the two flows with the real ratio (`released_any`).")
+    + f". At $x_e$ = {_xl:g} it is off by up to {100 * max(map(abs, _err_low[_worst])):.1f} % (at $\\epsilon x_e$ = {_worst:g}). For other cases, and beyond 2, integrate the two flows with the real ratio (`released_any`).")
 _dry = M.tanks(M.Group(6.0, 0.26, 0.937), 10, "holdup")
 print(f"near dryness (Da 6, K 0.26, hold-up rule): X = {float(_dry[1]):.4f} = 1/eps = {1 / M.eps_of(0.26):.4f}, liquid left {float(_dry[2]):.1f}")
 for _label, _call in (("pressure below the vapour pressure", lambda: M.tanks(M.Group(0.6, 1.05, 0.7))),
