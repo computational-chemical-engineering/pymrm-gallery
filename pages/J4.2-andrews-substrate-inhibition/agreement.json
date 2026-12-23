@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -174,6 +174,17 @@
       "kind": "value",
       "value": 114.67071680842866,
       "rtol": 0.05
+    },
+    "batch_near_start_rate_fraction": {
+      "kind": "value",
+      "value": 0.7585159842076998,
+      "rtol": 0.05
+    },
+    "batch_start_growth_rate_per_h": {
+      "kind": "value",
+      "value": 0.16658337497917708,
+      "rtol": 0.05,
+      "unit": "1/h"
     },
     "branch_switch_Ki_g_per_l": {
       "kind": "value",
@@ -413,6 +424,38 @@
       "value": 0.14670114878331142,
       "rtol": 0.05
     },
+    "chemostat_same_feed_X_g_per_l": {
+      "kind": "value",
+      "value": 2.592901906763603,
+      "rtol": 0.05,
+      "unit": "g/l"
+    },
+    "chemostat_same_feed_states_at_2h": {
+      "kind": "exact",
+      "value": 3
+    },
+    "feed_seed_at_S0_10_g_per_l": {
+      "kind": "value",
+      "value": 0.7521459863198952,
+      "rtol": 0.05,
+      "unit": "g/l"
+    },
+    "feed_seed_share_at_S0_10": {
+      "kind": "value",
+      "value": 0.15065603517295623,
+      "rtol": 0.05
+    },
+    "feed_seed_at_S0_20_g_per_l": {
+      "kind": "value",
+      "value": 5.336668114431667,
+      "rtol": 0.05,
+      "unit": "g/l"
+    },
+    "feed_seed_share_at_S0_20": {
+      "kind": "value",
+      "value": 0.5340688765415392,
+      "rtol": 0.05
+    },
     "feed_seed_fold_S_g_per_l": {
       "kind": "value",
       "value": 4.492568064568628,
@@ -498,10 +541,18 @@
   },
   "quoted": {
     "batch_time_ratio_vs_no_inhibition": [
-      "5.2564"
+      "5.2564",
+      "5.26"
     ],
     "lag_share_of_delay_Ki2": [
       "94.40 %"
+    ],
+    "batch_near_start_rate_fraction": [
+      "75.9 %",
+      "76 %"
+    ],
+    "batch_start_growth_rate_per_h": [
+      "0.1666"
     ],
     "lag_expo_share_Ki2": [
       "5.65 %"
@@ -582,13 +633,16 @@
       "+0.660702"
     ],
     "theta_washout_h": [
-      "1.244949"
+      "1.244949",
+      "1.24"
     ],
     "theta_transcritical_h": [
-      "3.506000"
+      "3.506000",
+      "3.51"
     ],
     "critical_inoculum_g_per_l": [
-      "0.1842466"
+      "0.1842466",
+      "0.184"
     ],
     "critical_inoculum_S1_init_sensitivity_rel": [
       "5.2120 %"
@@ -612,13 +666,36 @@
       "below 1e-9"
     ],
     "feed_seed_removing_hysteresis_g_per_l": [
-      "0.0213935"
+      "0.0213935",
+      "0.0214"
     ],
     "feed_seed_share_of_operating_biomass": [
-      "0.8583 %"
+      "0.8583 %",
+      "0.86 %"
     ],
     "feed_seed_fold_two_routes_rel": [
       "1.2e-9"
+    ],
+    "feed_seed_at_S0_10_g_per_l": [
+      "0.752"
+    ],
+    "feed_seed_share_at_S0_10": [
+      "15 %"
+    ],
+    "feed_seed_at_S0_20_g_per_l": [
+      "5.34"
+    ],
+    "feed_seed_share_at_S0_20": [
+      "53 %"
+    ],
+    "chemostat_same_feed_X_g_per_l": [
+      "2.593"
+    ],
+    "chemostat_same_feed_states_at_2h": [
+      "3"
+    ],
+    "pfr_outlet_X_at_tau3_ncell800_g_per_l": [
+      "0.239"
     ],
     "pymrm_march_time_step_order": [
       "at least 0.95",
@@ -769,6 +846,15 @@
       "K_i 2 -> 1e12 g/l (Monod)",
       "K_s 0.03 -> 0.015 g/l"
     ],
+    "batch_start_growth_rate_per_h": [
+      "K_i 2 -> 1e12 g/l (Monod)"
+    ],
+    "batch_near_start_rate_fraction": [
+      "K_i 2 -> 1e12 g/l (Monod)"
+    ],
+    "chemostat_same_feed_states_at_2h": [
+      "K_i 2 -> 1e12 g/l (Monod)"
+    ],
     "steady_S_lower_g_per_l": [
       "K_s 0.03 -> 0.015 g/l",
       "operate at eq. (9)'s printed root",
@@ -875,12 +961,27 @@
     "above_half_peak_fraction": [
       "K_s 0.03 -> 0.015 g/l"
     ],
+    "chemostat_same_feed_X_g_per_l": [
+      "Y 0.5 -> 0.4"
+    ],
     "batch_closedform_vs_lsoda_rel": [
       "closed form with the (S_f - S_i)/K_i term dropped"
     ],
     "fig8_direction_ok": [
       "theta 3 -> 4 h (above 1/mu(S_0))",
       "theta 3 -> 1.2 h (below theta_w)"
+    ],
+    "feed_seed_at_S0_10_g_per_l": [
+      "theta 3 -> 4 h (above 1/mu(S_0))"
+    ],
+    "feed_seed_share_at_S0_10": [
+      "theta 3 -> 4 h (above 1/mu(S_0))"
+    ],
+    "feed_seed_at_S0_20_g_per_l": [
+      "theta 3 -> 4 h (above 1/mu(S_0))"
+    ],
+    "feed_seed_share_at_S0_20": [
+      "theta 3 -> 4 h (above 1/mu(S_0))"
     ],
     "critical_step_S0_g_per_l": [
       "S_0 5 -> 7 g/l (still bistable)",

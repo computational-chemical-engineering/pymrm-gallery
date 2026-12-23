@@ -9429,13 +9429,12 @@ models:
       about a lag his kinetics manufacture and can be measured against a
       no-inhibition control. The page tests both with his own printed constants,
       read off his typeset figure legends, and digitises nothing.
-      THE BATCH CLAIM SURVIVES QUANTITATIVELY: going from no inhibition to his K_i
+      THE BATCH CLAIM SURVIVES AS A DELAY: going from no inhibition to his K_i
       multiplies the time to his target biomass by 5.2564 <!-- claim: batch_time_ratio_vs_no_inhibition -->,
-      and 94.40 % <!-- claim: lag_share_of_delay_Ki2 --> of the increase is lag. The
-      page also states what that does not say: the run reaches its peak growth rate
-      at 99.904 % <!-- claim: peak_time_fraction --> of its duration, the realised
-      mean rate changes by -80.98 % <!-- claim: batch_realised_mean_growth_drop_rel -->,
-      and the lag share is a partition only near his own target.
+      and 94.40 % <!-- claim: lag_share_of_delay_Ki2 --> of the increase is lag if the
+      lag is the tangent at the peak specific growth rate; by the tangent at the start none is,
+      and the specific growth rate stays within 10 % of its initial value for
+      75.9 % <!-- claim: batch_near_start_rate_fraction --> of the run.
       BOTH OF HIS STATED NUMERICAL RESULTS COME BACK FROM A CLOSED FORM for the batch
       time, derived by partial fractions: 36.527476 h <!-- claim: batch_time_direct_h -->
       against his 36 and 12.371597 h <!-- claim: batch_time_seeded_h --> against his
@@ -9443,21 +9442,22 @@ models:
       Fig. 7 annotation prints.
       THE CONTINUOUS CLAIM IS PROVED, NOT ILLUSTRATED: at his theta and S_0 the
       chemostat has three steady states, the upper one a saddle (the root eq. (9) as
-      printed returns) and washout locally stable, from the sign of det J =
-      mu'(S*) X_1/(Y theta). Under Monod the same operating point barely moves and
+      printed returns), from the sign of det J = mu'(S*) X_1/(Y theta), a textbook
+      argument (Rawlings & Ekerdt, Exercise 10.9), and washout is locally stable
+      because mu(S_0) < 1/theta. Under Monod the same operating point barely moves and
       washout turns unstable. The exact bistable window runs from the fold of
       eq. (11) to the transcritical crossing mu(S_0) = 1/theta he does not print, and
-      he operates inside it. All six of his stated continuous-culture outcomes
+      he operates inside it. The six outcomes of his Figs. 8 to 10
       reproduce, and the thresholds he does not print are root-found: the critical
       inoculum 0.1842466 <!-- claim: critical_inoculum_g_per_l --> g/l, computed two
       independent ways, the critical step and the critical ramp, which his 1 hr ramp
       clears by only 14.67 % <!-- claim: andrews_ramp_margin_rel -->.
-      Seven printed defects are reported and none repaired. And two results Andrews
-      did not have: seeding the feed with
-      0.0213935 <!-- claim: feed_seed_removing_hysteresis_g_per_l --> g/l of biomass
-      removes the fold and the instability with it, and a pymrm plug-flow fermenter,
-      the infinite-stage limit of his proposed multistage operation, has no
-      bistability at all.
+      Seven printed defects are reported and none repaired. Two extensions: seeding the
+      feed with 0.0213935 <!-- claim: feed_seed_removing_hysteresis_g_per_l --> g/l of
+      biomass removes the fold at his feed and residence time, but at 20 g/l of
+      substrate it takes 5.34 <!-- claim: feed_seed_at_S0_20_g_per_l --> g/l; and a
+      pymrm plug-flow fermenter with a seeded feed has one steady state at each
+      residence time.
     section: J
     status: published
     page: pages/J4.2-andrews-substrate-inhibition/
@@ -9473,16 +9473,18 @@ models:
         S_m = sqrt(K_s K_i) at which that maximum sits
       - the batch trajectory under eqs. (4)-(5), in closed form - the time from any
         inoculum to any biomass, exactly, with no solver
-      - how much of the delay inhibition causes in a batch culture is LAG rather
-        than a slower exponential phase, against a no-inhibition control
+      - how much of the delay inhibition causes in a batch culture is lag by the
+        peak-rate tangent, against a no-inhibition control
       - all three chemostat steady states and the local stability of each, from the
-        sign of det J = mu'(S*) X_1/(Y theta)
+        Jacobian
       - the exact bistable window in residence time, from the fold (eq. 11) and
         from the transcritical crossing mu(S_0) = 1/theta that Andrews omits
       - the critical inoculum, critical step in feed concentration and critical
         ramp duration separating recovery from washout
-      - the feed biomass X_0 at which the hysteresis disappears entirely
-      - the plug-flow limit of multistage operation, which has no bistability
+      - the feed biomass X_0 at which the hysteresis disappears, for a given feed
+        substrate and residence time
+      - the outlet of a plug-flow fermenter with a seeded feed, unique at each
+        residence time
       - the order of the pymrm chemostat marcher and plug-flow solve, from
         successive differences of refinement ladders, with an outflow outlet read
         through compute_boundary_values
@@ -9526,9 +9528,10 @@ models:
         (1936), Contois (1959), Koga & Humphrey (1967) and Brennan's PACTOLUS
         report (1964).
         ONE BORROWED CSV: pages/J4.1-monod/data/printed-growth-laws.csv, six rows,
-        loaded not retyped. Froment, Rawlings & Ekerdt and Levenspiel were NOT
-        opened for this page; everything from them arrives through J4.1's
-        transcription.
+        loaded not retyped. Everything from Froment, Rawlings & Ekerdt and
+        Levenspiel arrives through J4.1's transcription, except Rawlings &
+        Ekerdt's Exercise 10.9 (pp. 615-616), read for the credit of the
+        stability argument.
     data:
       tier: 1
       method: transcription
@@ -9542,8 +9545,8 @@ models:
       goodness of fit. No curve on any of the ten figures is traced, so the page does
       not establish empirical adequacy against Andrews' plotted results. Two initial
       conditions he never prints (Fig. 9's S_1(0) and Fig. 10's initial state) are
-      this page's assumptions, stated as such, with the sensitivity reported over
-      the whole sampled range; S_1(0) = 0 is corroborated by Fig. 9, where both S_1
+      this page's assumptions, stated as such, with the sensitivity to the first
+      reported over the whole sampled range; S_1(0) = 0 is corroborated by Fig. 9, where both S_1
       curves emanate from the origin. X_0 = 0 is likewise this page's reading.
       J4.1 left this case the inhibition form, and the page proves Andrews eq. (1),
       Froment eq. (1.5.2-4) and Rawlings & Ekerdt's form one function in sympy,
