@@ -52,8 +52,8 @@ acquisition:
     11.5.3.A-1 and 11.5.3.A-2 are tabulated.
     ONE ROW COMES FROM A FIGURE AND IT IS A UNIT, NOT A DATUM:
     `fig1152_1_ordinate_unit` is the ordinate LABEL of Fig. 11.5.2-1, read on a
-    300 ppi crop of book page 512 as "p0, atm". No curve, tick or point is read
-    from that figure or from any other; nothing is digitised or traced.
+    300 ppi crop of book page 512 as "p0, atm". No row of this file is
+    a curve, tick or point of that figure or of any other; nothing is digitised or traced.
   tool: "pymupdf 1.28.2 page renders at 300-450 ppi; digits cropped and read at digit scale"
   procedure: >
     THE TEXT LAYER WAS NOT TRUSTED FOR ANY ROW. docs/papers-inventory.yaml records

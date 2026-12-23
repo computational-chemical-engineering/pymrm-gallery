@@ -2,7 +2,7 @@
   "page": "D1.1",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -18,6 +18,11 @@
       "kind": "value",
       "value": 627.2612337461263,
       "rtol": 0.05
+    },
+    "U_at_printed_radius_upper": {
+      "kind": "value",
+      "value": 0.09583719320143148,
+      "rtol": 0.01
     },
     "U_from_2d_dev": {
       "kind": "bound",
@@ -57,11 +62,6 @@
       "value": 2.2664489746093748e-05,
       "rtol": 0.05
     },
-    "crossover_R_t": {
-      "kind": "value",
-      "value": 0.010029296875,
-      "rtol": 0.01
-    },
     "crossover_film_scale": {
       "kind": "value",
       "value": 4.93035888671875,
@@ -96,6 +96,21 @@
       "value": 0.0014888901946201738,
       "rtol": 0.05
     },
+    "extra_root_coolest_C": {
+      "kind": "value",
+      "value": 828.1523063657518,
+      "rtol": 0.05
+    },
+    "extra_root_hottest_C": {
+      "kind": "value",
+      "value": 1041.6257220149337,
+      "rtol": 0.05
+    },
+    "fig_inlet_offset_pct": {
+      "kind": "value",
+      "value": -0.3877981735316949,
+      "rtol": 0.05
+    },
     "film_dT_at_hotspot_K": {
       "kind": "value",
       "value": 3.3083317389374542,
@@ -109,6 +124,11 @@
     "film_dT_over_pellet_dT": {
       "kind": "value",
       "value": 9.063840607206581,
+      "rtol": 0.05
+    },
+    "film_rate_excess_at_threshold_pct": {
+      "kind": "value",
+      "value": 7.259981212185007,
       "rtol": 0.05
     },
     "group_A_printed_dev": {
@@ -131,6 +151,21 @@
       "value": 3.792511665713521,
       "rtol": 0.05
     },
+    "mears_margin_at_threshold": {
+      "kind": "value",
+      "value": 1.0976736987381812,
+      "rtol": 0.05
+    },
+    "mears_margin_particle_volume": {
+      "kind": "value",
+      "value": 1.9129989406544416,
+      "rtol": 0.05
+    },
+    "mears_margin_particle_volume_at_threshold": {
+      "kind": "value",
+      "value": 0.553682838171394,
+      "rtol": 0.05
+    },
     "ode_vs_pymrm_T": {
       "kind": "bound",
       "value": 3.336764017181082e-05,
@@ -145,6 +180,11 @@
       "basis": "chosen",
       "note": "two routes to rung 1's threshold: Richardson limit of the 150-4800 chain against grid-free Radau (rtol 1e-12); the limit's own error, measured 4.0e-7; the bound is 25x that, and the finest grid alone is off by 2.6e-4"
     },
+    "p0_star_all_in_bar": {
+      "kind": "value",
+      "value": 0.018178257732048543,
+      "rtol": 0.001
+    },
     "p0_star_bar_reading_dev": {
       "kind": "value",
       "value": -0.011053661479156651,
@@ -158,6 +198,11 @@
     "re_implied_spread": {
       "kind": "value",
       "value": 0.4533983223924736,
+      "rtol": 0.05
+    },
+    "rung1_T_hot_0182_K": {
+      "kind": "value",
+      "value": 908.0852821498784,
       "rtol": 0.05
     },
     "rung1_finest_err_over_start_floor": {
@@ -188,6 +233,11 @@
       "value": 0.01800507931085399,
       "rtol": 0.001
     },
+    "rung5_axis_T_C": {
+      "kind": "value",
+      "value": 451.7250472088914,
+      "rtol": 0.05
+    },
     "shift_rung2_pct": {
       "kind": "value",
       "value": 0.1656968705642914,
@@ -198,9 +248,49 @@
       "value": -4.744252080847389,
       "rtol": 0.05
     },
+    "shift_rung4_high_De_pct": {
+      "kind": "value",
+      "value": -2.588256945464129,
+      "rtol": 0.05
+    },
+    "shift_rung4_high_De_vs_rung3_pct": {
+      "kind": "value",
+      "value": 2.263375368395759,
+      "rtol": 0.05
+    },
     "shift_rung4_pct": {
       "kind": "value",
       "value": 15.688352588550103,
+      "rtol": 0.05
+    },
+    "shift_rung4_vs_rung3_pct": {
+      "kind": "value",
+      "value": 21.45025902976423,
+      "rtol": 0.05
+    },
+    "shift_rung5_R10mm_pct": {
+      "kind": "value",
+      "value": -6.970581053120794,
+      "rtol": 0.05
+    },
+    "shift_rung5_R7p5mm_pct": {
+      "kind": "value",
+      "value": -5.018086255391152,
+      "rtol": 0.05
+    },
+    "shift_rung5_axis_pct": {
+      "kind": "value",
+      "value": -10.540415683289982,
+      "rtol": 0.05
+    },
+    "shift_rung5_fine_pct": {
+      "kind": "value",
+      "value": -8.835176552881341,
+      "rtol": 0.05
+    },
+    "shift_rung5_matched_wall_pct": {
+      "kind": "value",
+      "value": -8.01891854187755,
       "rtol": 0.05
     },
     "shift_rung5_pct": {
@@ -247,7 +337,7 @@
       "value": 0,
       "margin": 0.00599992823674711,
       "min_margin": 1e-06,
-      "note": "thresholds rejected in the four crossover scans (sweep points and refinement probes) and the 9-point fine Pe_a grid; margin in K over the four scans"
+      "note": "thresholds rejected in the three crossover scans (sweep points and refinement probes) and the 9-point fine Pe_a grid; margin in K over the three scans"
     }
   },
   "quoted": {
@@ -256,6 +346,30 @@
     ],
     "scan_points_rejected": [
       "0"
+    ],
+    "shift_rung3_pct": [
+      "-4.7"
+    ],
+    "shift_rung5_fine_pct": [
+      "-8.8"
+    ],
+    "shift_rung2_pct": [
+      "0.17"
+    ],
+    "rung1_p0_star_extrapolated": [
+      "0.0180"
+    ],
+    "shift_rung4_pct": [
+      "16"
+    ],
+    "shift_rung4_high_De_pct": [
+      "-2.6"
+    ],
+    "extra_root_hottest_C": [
+      "1042"
+    ],
+    "extra_root_coolest_C": [
+      "828"
     ]
   },
   "breaks": {
@@ -305,8 +419,38 @@
     "thresholds_rejected": [
       "crossing control's jump allowance read as 0.005 K"
     ],
-    "crossover_R_t": [
-      "tube-radius crossover read as 2 %, not 1 %"
+    "shift_rung5_fine_pct": [
+      "rung 1 given the wall coefficient of rung 5's own pair"
+    ],
+    "shift_rung5_matched_wall_pct": [
+      "rung 1's U held at 82.7 at every tube radius"
+    ],
+    "shift_rung5_R10mm_pct": [
+      "rung 1's U held at 82.7 at every tube radius"
+    ],
+    "shift_rung5_R7p5mm_pct": [
+      "rung 1's U held at 82.7 at every tube radius"
+    ],
+    "rung5_axis_T_C": [
+      "rung 5's axis read as the radial mean"
+    ],
+    "shift_rung5_axis_pct": [
+      "rung 5's axis read as the radial mean"
+    ],
+    "p0_star_all_in_bar": [
+      "bar pressures with the rate constant not converted"
+    ],
+    "fig_inlet_offset_pct": [
+      "Fig. 11.5.2-2 compared at R_t = 0.0127 m"
+    ],
+    "rung1_T_hot_0182_K": [
+      "Fig. 11.5.2-2 compared at R_t = 0.0127 m"
+    ],
+    "extra_root_hottest_C": [
+      "rung 1's root search from the flat inlet state"
+    ],
+    "extra_root_coolest_C": [
+      "rung 1's root search from the flat inlet state"
     ],
     "table2_upper_ratio": [
       "Table 11.5.3.A-2: dT read 31.9 K"
@@ -373,6 +517,10 @@
       "lambda_er raised 5 %",
       "alpha_w raised 5 %"
     ],
+    "U_at_printed_radius_upper": [
+      "lambda_er raised 5 %",
+      "alpha_w raised 5 %"
+    ],
     "shift_rung2_pct": [
       "Pe_ma = Pe_ha = 0.5 (2x the chapter's lower limit)"
     ],
@@ -381,6 +529,19 @@
     ],
     "shift_rung4_pct": [
       "film coefficients halved",
+      "D_e raised to 1e-5 m2/s",
+      "rung 4 with eq. (11.9.1-11) switched off"
+    ],
+    "shift_rung4_vs_rung3_pct": [
+      "D_e raised to 1e-5 m2/s",
+      "rung 4 with eq. (11.9.1-11) switched off"
+    ],
+    "shift_rung4_high_De_pct": [
+      "film coefficients halved",
+      "D_e raised to 1e-5 m2/s",
+      "rung 4 with eq. (11.9.1-11) switched off"
+    ],
+    "shift_rung4_high_De_vs_rung3_pct": [
       "D_e raised to 1e-5 m2/s",
       "rung 4 with eq. (11.9.1-11) switched off"
     ],
@@ -405,6 +566,18 @@
       "film coefficients halved"
     ],
     "mears_margin": [
+      "film coefficients halved"
+    ],
+    "mears_margin_particle_volume": [
+      "film coefficients halved"
+    ],
+    "mears_margin_at_threshold": [
+      "film coefficients halved"
+    ],
+    "mears_margin_particle_volume_at_threshold": [
+      "film coefficients halved"
+    ],
+    "film_rate_excess_at_threshold_pct": [
       "film coefficients halved"
     ],
     "E_over_R_internal_dev": [

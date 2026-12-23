@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: D1.1
 slug: froment-fixed-bed-ladder
-title: "Five fixed-bed models on one reactor: what each rung of Froment's ladder buys"
+title: "Five fixed-bed models on one reactor: how much each transport step shifts the feed limit"
 section: D
 status: published
 tier: T0
@@ -16,7 +16,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 1120   # measured 2026-10-31: 1116 s per execution, single-threaded BLAS
+runtime_seconds: 1270   # measured 2026-12-23: 1267 s per execution, single-threaded BLAS, on a loaded machine
 datasets:
   - froment-2011-ch11-printed.csv
 
@@ -124,8 +124,8 @@ data:
 what_the_page_reproduces_and_what_it_cannot:
   reproduced:
     - "Example 11.5.1.A's three friction factors and three pressure drops, from the printed inputs."
-    - "Section 11.5.2's parametric-sensitivity sentence, as a root-found threshold against the chapter's own 415 C operating ceiling - to +0.028 % IN ATM, which is the unit the model is in and which the section itself does not print (see units, below)."
-    - "The printed U = 0.096 kJ/(m2 s K) from eq. (11.7.4-1) and section 11.7.3's alpha_w and lambda_er, to both of the digits it prints. Reported as a consistency check on the tube radius and NOT as evidence that the book derived it that way: VWF's own U = 82.7 kcal/(m2 h K) = 0.09618 rounds to the same two figures."
+    - "Section 11.5.2's parametric-sensitivity sentence, as a root-found threshold against the chapter's own 415 C operating ceiling - the threshold, 0.018005 atm, lies between the 0.018 the book calls safe and the 0.0182 it does not (units: see below)."
+    - "The printed U = 0.096 kJ/(m2 s K) from eq. (11.7.4-1) and section 11.7.3's alpha_w and lambda_er, to both of the digits it prints. Reported as a consistency check, which does not exclude a radius of 0.0127 m, and NOT as evidence that the book derived it that way: VWF's own U = 82.7 kcal/(m2 h K) = 0.09618 rounds to the same two figures."
     - "Group B = 257e6 of Example 11.5.3.A from the chapter's own (-dH), rho_b, p_B0 and volumetric c_p."
     - "Section 11.8.2's 'of the order of 1 C' gas-to-solid temperature difference, at its own printed startup temperature (362 C) but with an inlet composition and film coefficients it does not print - the 0.00924 of section 11.7.3 and A3.4's correlation. Two imported inputs, stated on the page."
     - "Section 11.9.1's claim that the particle is practically isothermal and that the film carries the temperature resistance."
@@ -133,7 +133,7 @@ what_the_page_reproduces_and_what_it_cannot:
   out_of_scope:
     - "Section 11.10, the two-dimensional heterogeneous model - the sixth cell of Table 11.4-1."
     - "Sections 11.5.4, 11.5.5, 11.5.6, 11.7.5, 11.7.6, and Examples 11.9.1.A/B/C (the steam reformer, the butene reactor and the reforming case)."
-    - "Every figure in Chapter 11. No curve, tick or point is digitised, traced or read off any plot, and no page image exists in the directory. ONE EXCEPTION, and it is a unit rather than a datum: the ORDINATE LABEL of Fig. 11.5.2-1, read on a 300 ppi crop as 'p0, atm', which is what decides the unit the whole page is in."
+    - "Every figure in Chapter 11, with two exceptions: the ORDINATE LABEL of Fig. 11.5.2-1, read on a 300 ppi crop as 'p0, atm', and the maxima of four curves of Fig. 11.5.2-2 (book page 512), read by eye to about 1 K and compared with rung 1. No other curve, tick or point is digitised, traced or read off any plot, and no page image exists in the directory."
     - "Van Welsenaere & Froment's runaway criteria themselves (D2.2) and Froment (1967)'s o-xylene case (C2.10)."
     - "Absolute advice about a real o-xylene reactor: the base case is section 11.5.2's own single-rate simplification, shown in the notebook to be k_1 alone used as the total consumption rate."
 
@@ -146,31 +146,25 @@ units_the_page_is_in:
   why: >
     (1) ln k = 19.837 - 13,636/T is Van Welsenaere & Froment's, printed by them for
     pressures in atm, and section 11.5.2 restates it unchanged while relabelling
-    the pressures bar - a partial conversion, so the self-consistent model is the
-    unconverted one. (2) Fig. 11.5.2-1's own ordinate label reads "p0, atm" (read
-    on a 300 ppi crop of book page 512; that unit word is the only thing this page
-    takes from any figure in the chapter, and no curve, tick or point is read from
-    any of them). (3) Example 11.5.3.A's group A, in the same chapter, uses
+    the pressures bar - a partial conversion. (2) Fig. 11.5.2-1's own ordinate label reads "p0, atm" (read
+    on a 300 ppi crop of book page 512). (3) Example 11.5.3.A's group A, in the same chapter, uses
     p_B0 = 0.208 where 11.5.2 prints 0.211 bar, and the notebook's audit shows
-    0.211 IS 0.208 converted. (4) MEASURED, both readings by the same grid-free
-    Radau solve with one constant changed: in atm the sensitivity sentence
-    reproduces to +0.028 % and the hot spot at 0.018 is 414.5 C, 0.5 K inside the
-    ceiling the facing page states; read in the printed bar it is off by -1.105 %
-    and the hot spot at 0.018 is 627.3 C, 212 K ABOVE that ceiling. Both are
-    agreement.json metrics (p0_star_bar_reading_dev, T_hot_0018_bar_reading_C).
+    0.211 IS 0.208 converted.
   what_this_decides: >
-    Labels, not numbers. The ladder runs on D2.2's CSV of Van Welsenaere &
-    Froment's atm parameter set, so the +0.028 % is a reproduction of their
-    0.018 atm, not of section 11.5.2's own arithmetic in bar.
+    The sensitivity sentence does not decide the unit. In atm the threshold is
+    0.018005 atm; with all pressures and the rate constant in bar it is 0.01818 bar
+    (claim p0_star_all_in_bar); in both, 0.018 is safe and 0.0182 is not. Bar
+    pressures put into the unconverted rate constant put the hot spot at 0.018 at
+    627.3 C, 212 K above the ceiling (claims p0_star_bar_reading_dev and
+    T_hot_0018_bar_reading_C).
 
-printed_defects_reported_not_repaired:   # fifteen, none repaired anywhere
+printed_defects_reported_not_repaired:   # sixteen, none repaired anywhere
   - >
     Section 11.5.2's pressures are labelled bar throughout while its own
     Fig. 11.5.2-1 labels the ordinate "p0, atm" and its rate constant is Van
-    Welsenaere & Froment's atm one, restated unchanged. Read in the printed bar,
-    the section's own sensitivity sentence is out by -1.105 % and its own design
-    point 0.018 gives a 627.3 C hot spot, 212 K above the 415 C ceiling the facing
-    page states. Read in atm it reproduces to +0.028 %.
+    Welsenaere & Froment's atm one, restated unchanged. Bar pressures put into that
+    rate constant give a 627.3 C hot spot at the design point 0.018, 212 K above the
+    415 C ceiling the facing page states.
   - >
     Table 11.5.3.A-2's two columns disagree by up to 37 %. dT_ad = (B/A) p0 with
     the example's own printed A = 6150 and B = 257e6 requires 565.4 / 825.7 /
@@ -264,6 +258,10 @@ printed_defects_reported_not_repaired:   # fifteen, none repaired anywhere
   - >
     Section 11.5.2 sends the reader to "Section 11.7.5" for the fuller kinetics
     of this reaction; they are in section 11.7.3.
+  - >
+    Book page 588 prints Mears' interphase criterion with the bulk density rho_B,
+    where Mears (1971, p. 542) defines the rate per unit particle volume. The book's
+    form is 1/(1 - eps) = 1.98 times more lenient. The notebook evaluates both.
 
 repairs_by_inference_labelled_as_such:
   - >
@@ -284,16 +282,14 @@ negative_claims_and_the_search_behind_each:
       Pe_a = u_i d_p/D_ea and Pe_a' = u_i L/D_ea.
   - claim: "Section 11.5.2 nowhere states that its own model fails near the threshold."
     search: >
-      FALSE - IT DOES, in the sentence immediately after the one this page uses
-      as its anchor. Book p. 513: "Note that for the upper part of the curves with
+      It limits the model for the upper part of the curves, not at the threshold. Book p. 513: "Note that for the upper part of the curves with
       pA0 = 0.0181, 0.0182, and 0.019 ... the model used here is no longer entirely
       adequate: heat and mass transfer effects would have to be taken into
-      account." That is the qualitative form of the page's rung-3 finding, printed
-      in the chapter, and the notebook prints it beside that finding. What
-      survives as the contribution is the SIZE and SIGN (-4.74 % in the threshold,
-      4.3x the margin the sensitivity sentence hangs on) and the observation that
-      the chapter's own yardsticks are RATE criteria while its own warning is about
-      the THRESHOLD.
+      account." It continues: "There is no doubt, however, as to the validity of the
+      lower part, indicating excessive sensitivity in this region." On this page the
+      film also moves the point where that sensitivity sets in, by -4.74 %. Critical
+      inlet partial pressures with film and particle gradients were derived by
+      McGreavy and Adderley and by Rajadhyaksha et al. (book p. 603).
   - claim: "The chapter prints no D_e for the V2O5-on-silica catalyst."
     search: >
       Section 11.9.1 (p. 598) sends the reader to Satterfield [1970] and Weisz &
@@ -342,8 +338,14 @@ validation:
       from a different document.
     - >
       U = 0.096 kJ/(m2 s K) reproduced from eq. (11.7.4-1) - i.e. rung 1's wall
-      group recovered from rung 5's two radial parameters - which also fixes
-      R_t = 0.0125 m independently of the printed tube diameter.
+      group recovered from rung 5's two radial parameters. It is consistent with
+      R_t = 0.0125 m and does not exclude 0.0127 m.
+    - >
+      Rung 1 against the maxima of four curves of Fig. 11.5.2-2 (0.017, 0.018, 0.0181
+      and 0.0182 atm): it runs hotter, by 1 K at 0.017 and by about 190 K at 0.0182
+      atm, which an inlet 0.35 to 0.39 % lower would remove. The cause is the wall
+      temperature: the 1970 paper prints 625 K and 352 C is 625.15 K. At 625 K all four
+      maxima agree within 2 K (claims rung1_T_hot_0182_625K_K, fig_peaks_625K_worst_dev_K).
     - >
       Group B = 257e6 reproduced from four other printed constants.
   root_found_never_swept: >
@@ -392,9 +394,11 @@ validation:
     kernels, and the 0.001 grid in Pe_a validates 9 of 9.
     WHAT THE RUNG-2 SWEEP REACHES: every one of its 15 points validates, and the
     shift reaches 2.52 % at Pe_a = 0.10, so the break row that moves the target
-    moves it to 2 %. All four crossover rows are roots and the ranking is decidable: rung 5
-    at 1.25, rung 2 at 4.02, rung 3 at 4.93, rung 4 at 22.7. Rungs 2 and 3 are
-    23 % apart, which is the honest caveat on that pair.
+    moves it to 2 %. The three crossover rows are roots and are not a ranking: the
+    dispersion shift grows to 1 % at 4.02 times the chapter's strongest dispersion, the
+    film shift falls to 1 % at 4.93 times the correlated coefficients, and the
+    intraparticle shift falls to 1 % at a D_e the chapter does not print. Rung 5 has no
+    1 % point between 12.5 and 7.5 mm once rung 1 has the wall coefficient of each radius.
     ONE SHIFT DEFINITION, and it is the same-grid one. Mixing two - some rows
     against the Richardson-extrapolated rung-1 threshold and others against a
     same-grid one - is worth 4.08 against 4.93 on the film row,
@@ -408,8 +412,9 @@ validation:
     experienced ... will probably be extremely narrow": multiplicity, not absence -
     and 11.6 warns that which profile a steady-state computation finds "depends on
     the initial guesses", i.e. that a computation may MISS a state that exists,
-    which is what a cold-started bisection does (see above). A bounded state does exist above the threshold - the grid-free
-    Radau route returns one at every p0 in the bracket, at 800-1000 C - so where a
+    which is what a cold-started bisection does (see above). For rung 1 the grid-free Radau route returns one bounded state at every p0 in the
+    bracket, while its upwind cells have further roots that are not steady states
+    (claims extra_root_hottest_C and extra_root_coolest_C). So where a
     fixed-inlet Newton solve above the threshold fails, the page says so and rests
     nothing on it.
   refinement: >
@@ -426,12 +431,7 @@ validation:
     values differ by 0.107 percentage points, which is printed in a table beside the
     displayed values, but no observed order or Richardson limit is offered for it.
     The two rung-5 refinements are of the hot spot at a fixed inlet, not of the
-    threshold. That gap is CONVERTED INTO AN ERROR BAR on the one number that
-    depends on it: the tube-radius crossover. The (600, 10)-vs-(1200, 20) gap in the
-    rung-5 shift, divided by the local slope of the swept shift-versus-radius curve,
-    gives R_t* = 0.010029 m <!-- claim: crossover_R_t --> (+/- 0.030 mm), d_t/d_p = 6.69 +/- 0.02, factor 1.246 +/- 0.004 -
-    three figures on R_t*, not the six the BISECTION TOLERANCE would suggest,
-    which is not an accuracy. Like for like, axis against axis, the radial discretisation error at
+    threshold. Like for like, axis against axis, the radial discretisation error at
     (1200, 20) is -0.003 K and the axial one at (1200, 40) is -0.029 K - both below
     0.03 K on a 366 C hot spot. The -4.295 K is the axis-minus-bulk radial
     temperature difference, i.e. the physics the 2-D model exists to capture, and
@@ -456,8 +456,8 @@ validation:
     through to_html() with pinned uuids and stdout's flush interval is disabled, so
     two executions give identical stream output and agreement.json.
   break_table: >
-    34 injected defects against 43 helper-computed metrics; agreement.json (format
-    2) registers them as 43 claims - 32 values, 8 bounds, 3 exact counts, none
+    39 injected defects against 63 helper-computed metrics; agreement.json (format
+    2) registers them as 63 claims - 51 values, 9 bounds, 3 exact counts, none
     structural - and every break row is fed to the claims it touches. Every claim
     has a row that fails its own check, including rung1_finest_err_over_start_floor,
     the guard that the rung-1 order fit is not fitted to the thresholds' 1e-8
@@ -481,7 +481,7 @@ validation:
     the (600, 10) values - and both, with the gap (at most 0.107 percentage points),
     are printed in a table rather than left to be discovered. The coverage map is
     GENERATED from the measured moves, not written.
-    The three film/pellet temperature differences, Mears' margin and the two
+    The three film/pellet temperature differences, Mears' margins and the two
     chapter-against-itself numbers are computed by two helpers (h_film_dt,
     h_chapter_internal) and moved by the film-scale and coarse-pellet rows and a
     row swapping 11.5.2's E/R with 11.7.3's E_1/R, and the assertion is that
@@ -528,9 +528,10 @@ validation:
 
 honesty:
   what_pymrm_adds: >
-    Not accuracy. Every rung is a system Froment solved with a Crank-Nicolson code
-    in the 1960s, and section 11.7.4 says outright that present-day computers
-    remove any reason not to use the two-dimensional model. What pymrm adds is
+    Not accuracy. Every rung is a published model; Froment integrated the
+    two-dimensional one by Crank-Nicolson in 1961, and section 11.7.4 says that
+    present-day computers remove any reason not to use it for steady-state calculations,
+    provided that the parameters are sufficiently accurate. What pymrm adds is
     that the five models are five ARGUMENTS to one assembly rather than five
     programs - rung 2 adds a grad/div pair on the same axis, rung 5 a second pair
     on a second axis with nu = 1, rungs 3 and 4 two algebraic fields masked out of
@@ -542,14 +543,14 @@ honesty:
   is_this_a_fit: >
     NO. Nothing is fitted anywhere on this page. Every constant is either printed
     in Chapter 11, loaded from D2.2's or C2.10's CSV of a printed original, or - in
-    the three cases the chapter does not print (lambda_ea, k_g/h_f, D_e) - varied
-    over decades with the crossover root-found and the gap stated as a gap.
+    the three cases the chapter does not print (lambda_ea, k_g/h_f, D_e) - varied,
+    with the crossover root-found and the gap stated as a gap.
   caveats:
     - "Tier 6. No experimental comparison exists anywhere in Chapter 11."
-    - "The rung-4 magnitude is not decidable from the chapter: D_e is not printed for this catalyst. Its SIGN and its crossover are established; its size is not."
+    - "The rung-4 magnitude is not decidable from the chapter: D_e is not printed for this catalyst. Its sign against rung 3 and its crossover are established; its size, and its sign against plug flow, are not. Every rung-4 number is printed with its assumed D_e."
     - "The rung-2 magnitude (+0.1665 % extrapolated; agreement.json's coarse-grid value is +0.1657 %) depends on lambda_ea, of which the chapter says 'little information is available'; Pe_ma and Pe_ha are varied together."
     - "The film coefficients come from A3.4's correlation, not from the chapter, and the root-found crossover is at 4.93x the correlated coefficients - so that rung's size depends on which correlation is chosen. (4.08x against the Richardson-extrapolated rung-1 baseline; the table uses the same-grid baseline in every row and prints both readings.)"
     - "Rung 2's 1 % point is a ROOT: Pe_a* = 0.2488 +/- 0.0002, factor 4.02, located between two validated sweep points and itself carrying the control's certificate (414.98 C below, 415.02 C above). The +/- is the grid, measured same-grid on 600/900/1200 cells, not the refinement tolerance. The value is 0.24883179."
-    - "Rung 5's signed shift passes through zero between R_t = 0.0098 m (-0.169 %) and 0.00975 m (+0.015 %), so the two-dimensional correction is negative on this tube and positive on a narrower one. |shift| stays under 1 % from R_t* = 0.01003 m down to 0.0096 m (+0.572 %) and is past 1 % again, positive, by 0.0094 m (+1.327 %); at 0.0090 m it is +2.879 %. All of these thresholds pass the control."
+    - "Rung 5's 415 C is the radial mean. On the axis the bed is then at 452 C, and holding the axis at 415 C gives a shift of -10.5 % instead of -8.8 %. With the wall resistances of rungs 1 and 5 matched exactly the shift is -8.0 %."
     - "No stored output carries a machine path."
-    - "The magnitudes of all four shifts belong to section 11.5.2's pseudo-first-order simplification, which the notebook shows is k_1 alone used as the total o-xylene consumption rate. Only the ordering and the signs transfer."
+    - "The magnitudes of all four shifts belong to section 11.5.2's pseudo-first-order simplification, which the notebook shows is k_1 alone used as the total o-xylene consumption rate. Only the sign of each correction against the model it corrects transfers."
