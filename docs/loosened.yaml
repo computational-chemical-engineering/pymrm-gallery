@@ -1163,3 +1163,31 @@
   metric: kla_tenfold_change
   date: 2026-12-22
   reason: "rtol 1e-4 -> 1e-3 because the value fell tenfold (1.2e-3 to -1.2e-4) with the corrected diffusivities; the absolute tolerance, 1.2e-7, is unchanged"
+- page: A3.12
+  metric: picard_contraction_max
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'fixed point run on the swept 800 degC drop' is now 'fixed point run on an 800 degC drop' (the sweep left the page)"
+- page: A3.12
+  metric: picard_n1200_contraction_max
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'fixed point run on the swept 800 degC drop' is now 'fixed point run on an 800 degC drop' (the sweep left the page)"
+- page: A3.12
+  metric: picard_n1200_sweeps
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'fixed point run on the swept 800 degC drop' is now 'fixed point run on an 800 degC drop' (the sweep left the page)"
+- page: A3.12
+  metric: k_app_vs_closed_form_identity
+  date: 2026-12-23
+  reason: "now evaluated at the five drops of Figure 12 (195 to 260 degC) instead of a sweep to 800 degC, where a fixed point stopped at 0.1 degC stays inside the bound of 1e-5; that row is still caught by annulus_varK_face_spread_max and the reduction_bias claims, and nu = 0 still moves this one"
+- page: A3.12
+  metric: reduction_bias_swept_min_pct
+  date: 2026-12-23
+  reason: "the sweep of 50 to 800 degC about 500 degC was no condition of the paper and used the volume mean of the solved profile, not the authors' t_m; the bias is now given at Figure 12's drops for every packing (reduction_bias_*), and no text uses the swept value"
+- page: A3.12
+  metric: reduction_bias_swept_max_pct
+  date: 2026-12-23
+  reason: "the sweep of 50 to 800 degC about 500 degC was no condition of the paper and used the volume mean of the solved profile, not the authors' t_m; the bias is now given at Figure 12's drops for every packing (reduction_bias_*), and no text uses the swept value"
+- page: A3.12
+  metric: nonstraightness_varK_swept_min
+  date: 2026-12-23
+  reason: "the minimum over a sweep to 800 degC, about three times the largest drop of Figure 12; the page now states the departure only at Figure 12's drops (nonstraightness_varK_at_fig12_max, kept)"
