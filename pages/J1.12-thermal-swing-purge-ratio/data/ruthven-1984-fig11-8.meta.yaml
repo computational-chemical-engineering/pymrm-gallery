@@ -1,0 +1,50 @@
+dataset_id: ruthven-1984-fig11-8
+title: 'Fig. 11.8 of Ruthven (1984): objective function against bed length'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED curves of a model calculation, not measurements.
+source:
+  authors:
+  - Ruthven, D. M.
+  year: 1984
+  title: Principles of Adsorption and Adsorption Processes
+  container: Wiley-Interscience (John Wiley & Sons), New York, section 11.2, ISBN 0-471-86606-7
+  doi: null
+  original: J. Chao, Ph.D. thesis, University of New Brunswick, Fredericton, N. B., Canada, 1981 (Ruthven ref. 13; not on
+    disk, not read)
+  access: Scan held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in
+    this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 11.8, book page 351 (PDF page 381)
+  tool: pdftoppm -r 600 -gray + the planner's script digitise_ruthven_ch11.py (numpy, Pillow), kept in the build notes (gallery-sweep-notes/j112_data/),
+    not in the repository
+  procedure: Piecewise linear axis maps through the measured centres of all printed ticks; the centre of the dark run nearest
+    to a hand-read guide polyline, along columns, and along rows on the steep parts.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.0006 (lower scale), +-0.01 (gamma 0.5, lambda 0.8 panel) in the objective; same xi_a errors as Fig.
+    11.7
+  completeness: all seven curves; broken and chain-dotted curves have gaps
+  resolution: 600 ppi scan render
+conditions: MODEL curves "calculated from data presented by Chao". The caption of Fig. 11.8 prints lambda_d = 0.2 where the
+  panel prints lambda_a = 0.2.
+columns:
+- name: lambda_a
+  unit: '-'
+  description: q0a/qs of the panel
+- name: tau_c
+  unit: '-'
+  description: k times the duration of each step
+- name: gamma
+  unit: '-'
+  description: lambda_d/lambda_a
+- name: xi_a
+  unit: '-'
+  description: dimensionless bed length k L q0a (1-eps)/(va c0 eps)
+- name: objective
+  unit: '-'
+  description: mean loading swing times va over tau_c times vd, which equals va/(xi_a vd)
+use: 'DIGITISED: floor test, gain at the best bed length, exponents and the isothermal comparison.'

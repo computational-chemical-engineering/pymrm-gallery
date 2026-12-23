@@ -27,6 +27,8 @@ eta_iso1
     Closed-form isothermal first-order effectiveness factor.
 Pellet
     ``nabla^2 y = phi^2 R(y)`` by pymrm, exact Jacobian.
+leading_eigenvalue
+    Stability of a branch state at Lewis number 1.
 film_mass_dev, film_heat_dev
     The interphase deviations, closed functions of the observables.
 AxialVessel, frac_unconverted, axial_dev, axial_dev_covary, petersen_dev
@@ -42,6 +44,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.linalg import eigh_tridiagonal
 from scipy.optimize import brentq
 from scipy.sparse import eye_array
 from scipy.sparse.linalg import splu
@@ -52,8 +55,8 @@ from pymrm import (ConvFluxTVD, NumJac, compute_boundary_values, construct_coeff
 from pymrm.checks import find_roots
 
 __all__ = ["Power", "WeiszHicks", "InhibitedLH", "shoot", "cross", "eta_iso1", "SolveFailed",
-           "Pellet", "film_mass_dev", "film_heat_dev", "AxialVessel", "frac_unconverted",
-           "axial_dev", "axial_dev_covary", "petersen_dev", "joint_worst"]
+           "Pellet", "leading_eigenvalue", "film_mass_dev", "film_heat_dev", "AxialVessel",
+           "frac_unconverted", "axial_dev", "axial_dev_covary", "petersen_dev", "joint_worst"]
 
 
 # ------------------------------------------------------------------ rate laws
@@ -509,6 +512,47 @@ class Pellet:
         return self.Phi(y, read) / phi ** 2
 
 
+def leading_eigenvalue(rate, t, n_u=800, nu=2, k=1):
+    """Largest eigenvalue of the pellet balance linearised at one branch state.
+
+    A small disturbance ``w`` of the steady profile obeys ``dw/dtau = nabla^2 w
+    - phi^2 R'(y) w`` with ``w = 0`` at the surface and ``tau`` the time over
+    ``r_p^2/D_e``. This is the transient of the full mass and heat balances at
+    Lewis number 1 (equal time constants for heat and mass), where the
+    temperature follows the concentration. Positive means the state is
+    unstable. A state with exactly one positive eigenvalue is unstable at every Lewis
+    number: the product of all eigenvalues changes sign only where one of them
+    is zero, and the condition for that is a steady one without time constants.
+
+    Parameters
+    ----------
+    rate : Power, WeiszHicks or InhibitedLH
+        Rate law; ``R'(y)`` is taken along the Prater relation.
+    t : float
+        Branch parameter of :func:`shoot`.
+    n_u : int, optional
+        Cells of the pymrm Laplacian the profile is put on.
+    nu : int, optional
+        Geometry index.
+    k : int, optional
+        1 is the largest eigenvalue, 2 the second largest.
+
+    Returns
+    -------
+    float
+        The eigenvalue, in units of ``D_e/r_p^2``.
+    """
+    phi, *_, sol = shoot(rate, t, nu=nu, dense=True)
+    p = Pellet(n_u, nu=nu)
+    y = np.clip(sol.sol(np.clip(p.u_c * phi, sol.t[0], phi))[0], 0.0, 1.0)
+    # the tridiagonal finite-volume Laplacian is similar to a symmetric matrix
+    # with the geometric mean of its two off-diagonals
+    off = np.sqrt(p.lap.diagonal(1) * p.lap.diagonal(-1))
+    diag = p.lap.diagonal() - phi ** 2 * rate.dr(y)
+    return float(eigh_tridiagonal(diag, off, select="i", select_range=(n_u - k, n_u - k),
+                                  eigvals_only=True)[0])
+
+
 # ------------------------------------------------------------------- the film
 def film_mass_dev(omega, n, area=3.0):
     """Rate deviation at bulk conditions across a lumped mass film.
@@ -757,7 +801,7 @@ def axial_dev(X, n_react=1, n_z=None, route="newton", inlet="danckwerts", read="
     X : float
         Conversion.
     n_react : float, optional
-        Reaction order.
+        Reaction order, 1 or higher.
     n_z : int or None, optional
         None uses the closed form (first order only); otherwise the pymrm
         vessel on ``n_z`` cells.
@@ -776,10 +820,19 @@ def axial_dev(X, n_react=1, n_z=None, route="newton", inlet="danckwerts", read="
     -------
     float
         ``ktau/ktau_plug - 1``.
+
+    Raises
+    ------
+    ValueError
+        For ``n_react < 1``, and for ``n_z=None`` with an order other than 1.
     """
+    if n_react < 1:
+        raise ValueError(f"reaction order {n_react:g}: axial_dev covers orders n >= 1 only (below "
+                         "first order the rate slope is unbounded where the reactant runs out)")
     lnr = np.log(1.0 / (1.0 - X))
     Pe_L = 20.0 * n_react * lnr
-    ktau_plug = lnr if n_react == 1 else X / (1.0 - X)        # plug flow, c* = 1
+    # plug flow with c* = 1: ktau = integral of dc/c^n from 1 - X to 1
+    ktau_plug = lnr if n_react == 1 else ((1.0 - X) ** (1.0 - n_react) - 1.0) / (n_react - 1.0)
     if n_z is None:
         if n_react != 1:
             raise ValueError("the closed form is first order only")

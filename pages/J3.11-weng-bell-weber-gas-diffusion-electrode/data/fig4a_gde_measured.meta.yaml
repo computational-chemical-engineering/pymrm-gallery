@@ -1,0 +1,41 @@
+dataset_id: fig4a_gde_measured
+title: 'Fig. 4(a) of Weng, Bell and Weber (2018): measured GDE points (triangles) attributed by the paper to Verma et
+  al.; the point at -0.62 V was read by eye because it touches the curves'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED measured points as drawn by the authors, second hand.
+source:
+  authors:
+  - Weng, L.-C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2018
+  title: Modeling gas-diffusion electrodes for CO2 reduction
+  container: Physical Chemistry Chemical Physics 20, 16973-16984
+  doi: 10.1039/c8cp01319e
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 4(a), journal p. 16979
+  resolution: embedded 300 ppi image
+  tool: poppler pdfimages + the planner's scripts digitise_*.py (numpy), kept in the build notes (gallery-p-notes/j311_data/),
+    not in the repository
+  procedure: embedded 300 ppi image; axes calibrated on the tick marks; centre of mass of each symbol
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: about one pixel; the point at -0.62 V touches the curves and was read by eye
+  completeness: 5 points
+conditions: 'Measurements attributed by the paper to Verma et al.; the paper does not print their conditions. Axis: V
+  vs RHE as printed.'
+columns:
+- name: E_V_RHE
+  unit: V vs RHE
+  description: potential as read on the axis of the figure
+- name: j_co_mA_cm2
+  unit: mA/cm2
+  description: CO partial current density
+use: Shown in the figure, without a verdict.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
