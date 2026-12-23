@@ -164,7 +164,7 @@ def say(text, **v):
 # | 39, 40, 41 | $dy_p/d\theta$ along $\theta$ | integrated as cross-checks of 35 and 34 |
 # | 45, 46 | $G(y) = \mathrm{Ei}(\gamma/y) - e^{\gamma/(1+\beta)}\mathrm{Ei}[\gamma(1/y - 1/(1+\beta))]$; $G(y(T)) = \zeta e^\gamma + G(y_-(\tau))$ | 46 corrected: printed with minus signs on both $E_1$ terms (M3) |
 # | 48 | $x(T) = x_n(\tau)\,[y(T) - 1 - \beta]/[y_-(\tau) - 1 - \beta]$ | |
-# | 59 | $J(y_-) - J(1) = J(y_n(z)) - J(\theta)$ | corrected: printed with $\theta e^{\gamma/\theta}$ not divided by $\gamma$, at T the printed equation's sole positive root lies below $\\theta$ (M2) |
+# | 59 | $J(y_-) - J(1) = J(y_n(z)) - J(\theta)$ | corrected: printed with $\theta e^{\gamma/\theta}$ not divided by $\gamma$, at T the printed equation's sole positive root lies below $\theta$ (M2) |
 #
 # Here $(\zeta, \tau)$ are the characteristic coordinates of eq 25 ($z = \zeta + \tau$,
 # $t = \zeta/v_c + \tau$), OE is the cold front $t = z$, and $y_-(z)$ is the temperature

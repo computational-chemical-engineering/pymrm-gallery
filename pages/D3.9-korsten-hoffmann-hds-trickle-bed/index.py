@@ -121,7 +121,8 @@ def say(text, **v):
 # Satterfield's criterion (Eq. 38) are of the same order of magnitude. Consequently, the assumption
 # that mass transfer in pilot plant reactors could be neglected is very doubtful."
 #
-# The paper shows its measured conversions as figure symbols (Figs 2, 3, 6-12), so the page
+# The paper shows its measured sulfur contents as figure symbols (Figs 2, 3, 6 to 9, 11 and 12; Fig. 4a
+# has symbols at the inlet and outlet that it does not explain), so the page
 # judges no measurement. It tests the printed numbers and the model's consequences.
 
 # %% [markdown]
@@ -838,7 +839,7 @@ say("**The Table 2 transfer-coefficient checks are consistent with the exponents
 # run): change the coefficients, the kinetics in `model.rate`, or remove a resistance with
 # `q["inf"] = ("gl4",)`. A product that inhibits can be limited by its own escape from the liquid:
 # test the gas-liquid transfer of the inhibitor, not only of the reactants (Satterfield's criterion
-# cannot see it). Nothing here should be imported into C2.9, whose H2S inhibition is a different rate
+# cannot see it). The rate law and its constants should not be imported into C2.9, whose H2S inhibition is a different rate
 # form; eq 41 is empirical and is not G1.5's or G1.8's wetting model. Related: G1.9 (this page), C2.9,
 # G1.8, G1.5, G1.7, G1.1.
 
