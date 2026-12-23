@@ -178,10 +178,10 @@ because none is reported.
   the spent catalyst reads that off. The profile singles out series, and a flat
   one independent decay; parallel and side-by-side have the same inlet activity
   and, at $n = n' = d = 1$, the same profile (below
-  1e-8 <!-- claim: bed_profile_sbs_vs_parallel_twin -->). This is `B2.2`'s "the coke profile names the fouling
-  mechanism", reached from the opposite direction, with `B2.2`'s own numbers
+  1e-8 <!-- claim: bed_profile_sbs_vs_parallel_twin -->). This is `B2.2`'s result that parallel coke descends
+  along the bed and consecutive coke ascends, reached from the opposite direction, with `B2.2`'s own numbers
   carried (loaded from its claims): its *within-bed* parallel coke contrast at
-  its operating point needs assays better than 10 %, a different quantity from
+  its operating point needs assays better than 10 % with two half-bed samples, a different quantity from
   the inlet activity used here, and the page says so.
 - **The mixed-reactor degeneracy has an analytic boundary, and the measurement
   shows what it is worth.** The parallel-to-series relabelling needs

@@ -41,8 +41,8 @@ validation:
     Omega x10 and gets aL = 19.9).
   what_it_tests: >
     FIT/TEST LABEL - these are the paper's own inputs and order-of-magnitude
-    estimates, not measurements. k1_0 is the authors' preliminary fit to their
-    (unpublished) ethylbenzene data; k2_0, alpha and K are order-of-magnitude
+    estimates, not measurements. k1_0 is the authors' preliminary fit to
+    ethylbenzene-dehydrogenation data whose origin the paper does not give; k2_0, alpha and K are order-of-magnitude
     values the authors chose by comparing Figs. 1-4 with those data. Nothing on
     the page fits anything to them; they only fix the ranges az <= 2,
     alpha*b*eta <= 5, K*b*eta <= 10 in which the computations are run, exactly
