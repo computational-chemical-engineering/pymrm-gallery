@@ -8,7 +8,8 @@ in one variable or a march of one ordinary differential equation:
   (:func:`q_freundlich`);
 - Case I and Case VI in BET variables, ``x = sigma_2 mu``, ``c = sigma_1/sigma_2``
   (:func:`theta_caseI`, :func:`theta_caseVI`, :func:`departure`), and the
-  occupancy ladder of eqs. (22)/(23) summed term by term (:func:`caseVI_series`);
+  occupancy ladder of eqs. (22)/(23) summed term by term (:func:`caseVI_series`,
+  :func:`share_above_first`);
 - least squares with the linear amplitude profiled out: the stationarity condition
   root-found by ``newton`` and by Brent (:func:`profile_fit`, :func:`fit_langmuir`,
   :func:`fit_freundlich`), and a derivative-free scan plus Brent refinement
@@ -194,6 +195,30 @@ def caseVI_series(x, c, n_layers, bare=True):
     inv = sum(th) if bare else sum(th[1:])
     tot = sum(k * th[k] for k in range(1, n_layers + 1))
     return tot / inv
+
+
+def share_above_first(x, n_layers):
+    """Share of the adsorbed molecules above the first layer in Case VI.
+
+    The ladder of :func:`caseVI_series`, ``theta_k = theta_1 x^(k-1)``, summed to
+    ``n_layers``: every occupied space holds one first-layer molecule. The bare
+    fraction, and with it ``c``, cancels.
+
+    Parameters
+    ----------
+    x : float
+        Relative pressure ``sigma_2 mu``.
+    n_layers : int
+        Number of layers kept.
+
+    Returns
+    -------
+    float
+        ``1 - sum(theta_k) / sum(k theta_k)``, which tends to ``x``.
+    """
+    k = np.arange(1, n_layers + 1)
+    th = float(x) ** (k - 1)
+    return 1.0 - th.sum() / (k * th).sum()
 
 
 # ---------------------------------------------------------------- the fits

@@ -7770,23 +7770,25 @@ models:
   # ---------------------------------------------------------------- section J
   - id: J1.1
     slug: langmuir-isotherm
-    title: "Langmuir 1918: the isotherm that could not have proved its own conclusion"
+    title: "Langmuir 1918: the monolayer isotherm, and a multilayer equation that coincides with it at his pressures"
     description: >
-      Langmuir fitted his isotherm by drawing a straight line through the p/q-versus-p
-      plot, so the q_cal columns of Tables II-XVII are a two-parameter fit judged
-      against its own training data; the page labels that a goodness of fit and never
-      reports it as evidence. What can fail is elsewhere. Langmuir's own contest against
-      Freundlich is a fair one, and with both forms refitted on q Freundlich loses by a
-      factor 3.82 <!-- claim: t7_F_over_L --> in RMS on Table VII. The monomolecular
-      conclusion rests on beta, whose worst row leaves a headroom 1/beta of only
-      1.1667 <!-- claim: beta_headroom -->. The page's own result explains why it had
-      to: Langmuir's Case VI, eqs. (29) and (30), is shown symbolically to be the BET
-      isotherm, and every pressure he reached lies below p/p0 =
-      1.6e-3 <!-- claim: x_max_anywhere -->, where his monolayer and multilayer
-      equations differ by at most 0.160 <!-- claim: departure_max_pct --> %, against
-      observational scatter at least 12.2 <!-- claim: scatter_over_sep_min --> times
-      larger. Printed defects are reported and none repaired, among them eq. (15),
-      disproved by marching eq. (14).
+      At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his own
+      multilayer equation coincide, because with the second layer held as in the liquid both
+      describe a single layer. The multilayer equation then puts at most about 0.15
+      <!-- claim: share_above_first_max_pct --> % of the molecules above the first layer, and
+      in the tightest isotherm the RMS scatter of the data is
+      12.2 <!-- claim: scatter_over_sep_min --> times the largest separation of the two curves, so
+      the isotherm cannot choose between them.
+      Langmuir does not use it for that; he argues from the amounts, which stay below one
+      monomolecular layer: the largest fitted saturation amount is 0.857
+      <!-- claim: beta_max --> of a layer of cubes with the volume per molecule of the liquid.
+      The data do separate his isotherm from Freundlich's power law: with two refitted
+      constants each, Freundlich's RMS error is 3.82 <!-- claim: t7_F_over_L --> times
+      Langmuir's for nitrogen on mica at 90 K (Table VII), and it is the larger one on 13
+      <!-- claim: disc_n_langmuir_wins --> of the 14 isotherms with at least four points. Case
+      VI, the multilayer equation, is the BET equation, which is known from later literature
+      and is checked here symbolically. Four printed defects are reported and none repaired,
+      among them eq. (15), disproved by marching eq. (14).
     section: J
     status: published
     tier: T0
@@ -7829,9 +7831,11 @@ models:
       read on a 300 ppi crop of journal page 311.
     data: {tier: 5, method: table, status: complete}
     note: >
-      Tier 5, and only one column of it is measurement: q_obs is measured, and a, b,
-      b', sigma, N0, beta and Tables XXI, XXII and XXV are constants Langmuir derived
-      from it, so reproducing one is reproduction, never validation. The eq. (31),
+      Tier 5, and only one column of it is measurement: q_obs is measured. a, b, b',
+      sigma, N0, beta and Tables XXII and XXV are derived by Langmuir from his
+      measurements (Table XXII with Table XXI); Table XXI is calculated from vapour
+      pressures of the liquefied gases that he does not print. Reproducing one is
+      reproduction, never validation. The eq. (31),
       (33) and (19) curves at the printed constants reproduce the printed q_cal cells
       to 0.434 <!-- claim: qcal_max_abs_cu_mm --> cu.mm, reported as a transcription
       check. The mica numbers are uncorrected (the paper: "10 to 30% too high") and no

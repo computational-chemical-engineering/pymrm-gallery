@@ -16,67 +16,68 @@
 
 # %% [markdown]
 # ---
-# title: "Langmuir 1918: the isotherm that could not have proved its own conclusion"
-# description: "Langmuir's isotherm is fitted to his own data by a hand-drawn straight line, so the agreement in Tables II-XVII is a goodness of fit and this page labels it as one everywhere. What can be tested is elsewhere, and there are two of them. Langmuir's own contest against Freundlich is a fair one - two parameters each, the same eleven points - and Freundlich loses by a factor 3.82 in RMS on Table VII and on 13 of the 14 tables that can host the comparison, the single exception being the table Langmuir himself excludes. And the monomolecular conclusion does not rest on the isotherm at all: it rests on beta, the saturation amount against a monolayer count computed from the liquid density, whose worst row leaves only 17 % of headroom. The page's own result is why that had to be so. Langmuir's Case VI, eqs. (29) and (30) of the same paper, is shown by symbolic algebra to be EXACTLY the BET isotherm twenty years early; and every pressure he reached lies below p/p0 = 1.6e-3, where his monolayer and multilayer equations differ by at most 0.16 %, against observational scatter 12 to 1100 times larger. Four printed defects are reported and none repaired, including eq. (15)'s logarithm, which contradicts eq. (16) two lines below it; a fifth pattern, the sigma column running low, is reported separately because it is a truncation convention and not an error."
+# title: "Langmuir 1918: the monolayer isotherm, and a multilayer equation that coincides with it at his pressures"
+# description: "At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his own multilayer equation coincide, because with the second layer held as in the liquid both describe a single layer. The multilayer equation then puts at most about 0.15 % of the molecules above the first layer, and in the tightest isotherm the RMS scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm cannot choose between them. Langmuir does not use it for that; he argues from the amounts, which stay below one monomolecular layer: the largest fitted saturation amount is 0.857 of a layer of cubes with the volume per molecule of the liquid. The data do separate his isotherm from Freundlich's power law: with two refitted constants each, Freundlich's RMS error is 3.82 times Langmuir's for nitrogen on mica at 90 K (Table VII), and it is the larger one on 13 of the 14 isotherms with at least four points."
 # categories: [sec:J, struct:S1, tier:T0, data:tier5, phase:gas-solid]
 # date: 2026-08-07
 # ---
 #
-# # Langmuir 1918: the isotherm that could not have proved its own conclusion
+# # Langmuir 1918: the monolayer isotherm, and a multilayer equation that coincides with it at his pressures
 #
 # **Catalog ID:** `J1.1` · **Structures:** `S1` (pointwise algebra) · **Tier:** T0
 #
-# Everybody meets this paper as one equation,
+# **At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his
+# own multilayer equation coincide, because with the second layer held as in the
+# liquid both describe a single layer.** The multilayer equation then puts at most
+# about 0.15 % of the molecules above the first layer, and in the tightest isotherm the RMS
+# scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm
+# cannot choose between them. Langmuir does not use it for that; he argues from the
+# amounts, which stay below one monomolecular layer: the largest fitted saturation
+# amount is 0.857 of a layer of cubes with the volume per molecule of the liquid.
+# The data do separate his isotherm from Freundlich's power law: with two refitted
+# constants each, Freundlich's RMS error is 3.82 times Langmuir's for nitrogen on
+# mica at 90 K (Table VII), and it is the larger one on 13 of the 14 isotherms with
+# at least four points.
+#
+# The monolayer equation, Case I of the paper, is
 #
 # $$\theta_1 \;=\; \frac{\sigma_1\mu}{1+\sigma_1\mu},
 # \qquad\text{equivalently}\qquad
 # q \;=\; \frac{ab\,p}{1+ap},
 # \tag{9, 31}$$
 #
-# and as the linear plot that fits it,
+# and the linear plot that fits it is
 #
 # $$\frac{p}{q} \;=\; \frac{1}{ab} \;+\; \frac{p}{b}.
 # \tag{32}$$
 #
-# Langmuir obtained $a$ and $b$ by **drawing a straight line as nearly as possible
-# through the points** of that plot. So the $q_\mathrm{cal}$ columns of Tables II
-# to XVII are a **two-parameter fit compared against the two-parameter fit's own
-# training data**. That is a goodness of fit. It is labelled one in every section
-# of this page, it is never reported as an agreement metric, and a null baseline
-# is printed beside it every time.
+# The page computes four things.
 #
-# The paper's real evidence is somewhere else, and this page is organised around
-# finding it.
-#
-# 1. **Langmuir stages a fair contest and wins it.** Table VII carries two extra
-#    columns: Freundlich's $q_F = 8.4\,p^{0.417}$, fitted to the *same* eleven
-#    points with the *same* number of parameters. That is a discrimination, not a
-#    fit, because it can fail. Refitting **both** forms optimally, Langmuir's
-#    drawn line is not the least-squares optimum, and neither is his Freundlich , 
-#    the best two-parameter Freundlich is **3.82 times worse in RMS** than the
-#    best two-parameter Langmuir on Table VII, and worse on **13 of the 14** tables
-#    with enough points to host the comparison. The one exception is Table XIII,
-#    which is the table Langmuir himself says does not satisfy eq. (31).
-# 2. **The monomolecular conclusion never rested on the isotherm.** It rests on
-#    $\beta$: the fitted saturation amount $b$ converted to molecules per square
-#    centimetre through eq. (37), divided by the number in a close-packed layer
-#    computed from the **liquid density**, a conversion with no adsorption in it
-#    and nothing adjusted to make it come out below one. It comes out below one on
-#    all twenty entries, and the page reports the honest margin: the tightest row
-#    leaves **17 %** of headroom.
-# 3. **And it could not have rested on the isotherm.** This is the page's own
-#    result and it is not in the paper. Langmuir's **Case VI**, his *multilayer*
-#    theory, eqs. (26), (29) and (30), printed in the same paper, is shown here by
-#    symbolic algebra to be, with his own stated assumption $\sigma_3=\sigma_4=
-#    \dots=\sigma_2$, **exactly the BET isotherm**, twenty years before
-#    Brunauer, Emmett and Teller wrote it down. Inverting the paper's own Table XXI
-#    through eq. (3) recovers the saturation pressures Langmuir never prints, and
-#    **every pressure in the entire paper lies below $p/p_0 = 1.5\times10^{-3}$**
-#   , §6.9 computes that over *every* printed pressure, both bulbs and both
-#    isotherm forms, not only over the entries that can host a fit , 
-#    where his monolayer and multilayer equations differ by at most **0.16 %** , 
-#    against observational scatter **12 to 1100 times larger**. The isotherm shape
-#    was blind to the question the paper is about.
+# 1. **The multilayer equation at his pressures (§6.8, §6.9).** Langmuir's Case VI,
+#    eqs. (26), (29) and (30), with his own assumption
+#    $\sigma_3=\sigma_4=\dots=\sigma_2$, is the BET equation. That is known from
+#    later literature and is checked here against his printed coefficients. His
+#    Table XXI, inverted through eq. (3), gives the saturation pressures behind it,
+#    and every pressure in his isotherm tables lies below
+#    $p/p_0 = 1.6\times10^{-3}$. The largest
+#    difference between the two equations there is 0.160 %.
+# 2. **The contest with Freundlich (§6.6).** Table VII carries two extra columns:
+#    Freundlich's $q_F = 8.4\,p^{0.417}$, fitted to the *same* eleven points with
+#    the *same* number of constants. Neither of Langmuir's two drawn lines is a
+#    least-squares optimum, so both forms are refitted here. The one isotherm that
+#    Freundlich fits better is Table XIII, which Langmuir himself says does not
+#    satisfy eq. (31).
+# 3. **The amounts (§6.5).** $\beta$ is the fitted saturation amount $b$, converted
+#    to molecules per square centimetre through eq. (37) and divided by the number
+#    in a layer of cubes with the volume per molecule of the liquid. It is below one
+#    on all twenty entries. The tightest leaves **17 %** of headroom (6.9 % if the
+#    molecules are close-packed spheres instead of cubes).
+# 4. **The printed numbers (§6.1 to §6.4, §6.7, §6.10).** Langmuir obtained $a$ and
+#    $b$ by drawing a straight line as nearly as possible through the points of the
+#    $p/q$ plot. So most $q_\mathrm{cal}$ columns are a two-parameter fit (three
+#    constants in Tables XIII and XVI, four in the last columns of Table IX)
+#    compared with the data it was fitted to. That is a goodness of fit; this page
+#    labels it as one and prints null baselines beside the contest of item 2.
 #
 # Four printed defects are reported and none repaired. The sharpest is eq. (15),
 # whose logarithm contradicts eq. (16) two lines below it. A fifth pattern, the
@@ -146,16 +147,17 @@
 # | V | dissociative adsorption, two sites per molecule | eq. (28), $\eta \propto \sqrt{p}$ |
 # | VI | **films more than one molecule thick** | eqs. (26), (29), (30) |
 #
-# Case VI is the one this page is going to press on. Langmuir writes: *"The problem
+# Case VI is the multilayer equation of the opening. Langmuir writes: *"The problem
 # is then identical with that considered under Case IV. Equations 22, 23 and 24 are
 # applicable without alteration and the solution of the problem is thus given by
 # Equation 26."*, and then, because both series become infinite, he transforms
 # eq. (26) into eq. (29), whose coefficients are eq. (30).
 #
 # He also derives a **rate**: eq. (14) is the ODE for the approach to equilibrium,
-# eq. (15) its integral, and eq. (16) the half-period. The paper never measures a
-# rate, so this is theory only, but it is checkable against itself, and it does
-# not survive the check.
+# eq. (15) its integral, and eq. (16) the half-period. The paper does not
+# test eqs. (14) to (16): the uptake curve it prints for nitrogen on mica (journal
+# page 1381) is ascribed to slow diffusion between the mica strips. The equations
+# are checkable against each other, and eq. (15) does not survive the check.
 #
 # ### The other thing in the paper: what Langmuir is arguing against
 #
@@ -301,7 +303,7 @@ import sympy as sp
 
 from gallery_utils import Claims, load_data
 from pymrm.checks import observed_orders
-from model import (caseVI_series, departure, fit_freundlich, fit_langmuir, freu_basis,
+from model import (caseVI_series, departure, share_above_first, fit_freundlich, fit_langmuir, freu_basis,
                    lang_basis, march_eq14, profile_fit, profile_rms, q_eq19, q_eq31,
                    q_eq33, q_freundlich, rms, sos_at_p0_factor, t_eq15_corrected,
                    t_eq15_printed, t_half_of_march, unique_root)
@@ -358,12 +360,13 @@ def keep(k, v):
 # - *The mica area applies to every mica table.* Verified rather than assumed:
 #   §6.3 recovers $s$ independently from each row.
 #
-# **What is external.** Exactly one thing: the monolayer counts of journal page
-# 1391 ($0.66,\,0.63,\,0.66,\,0.77,\,0.77,\,0.61 \times 10^{15}$ per sq. cm.) come
-# from the **liquid densities**, and only nitrogen's molecular volume (35.5 cu. cm.)
-# is printed. The other four are **recovered** in §6.5 by inverting the printed
-# counts, and are labelled recoveries wherever they appear. That external input is
-# precisely what makes $\beta$ a test and not a fit.
+# **What is external.** Two things. The vapour pressures behind Table XXI, which
+# Langmuir does not print, give every $p/p_0$ on this page. The monolayer counts of
+# journal page 1391 ($0.66,\,0.63,\,0.66,\,0.77,\,0.77,\,0.61 \times 10^{15}$ per
+# sq. cm.) come from the **liquid densities**, and only nitrogen's molecular volume
+# (35.5 cu. cm.) is printed. Those of the five other gases are **recovered** in §6.5
+# by inverting the printed counts, and are labelled recoveries wherever they appear.
+# The counts are what makes $\beta$ a test and not a fit.
 #
 
 # %%
@@ -420,10 +423,11 @@ print(f"\n100 bars = {RES['hundred_bars_in_mmHg']:.4f} mm Hg, printed as "
 #
 # **Tier 5, not 6, and the distinction matters here.** The $q_\mathrm{obs}$ column
 # *is* a measurement, pressures read on a McLeod gauge and gas volumes obtained by
-# difference. Everything else in the paper ($a$, $b$, $b'$, $\sigma$, $N_0$,
-# $\beta$, Tables XXI, XXII, XXV) is a constant Langmuir *derived* from those
-# measurements, so reproducing one of those is reproduction, never validation, and
-# the page says so at every such comparison.
+# difference. The constants $a$, $b$, $b'$, $\sigma$, $N_0$ and $\beta$
+# and Tables XXII and XXV are derived by Langmuir from his measurements (Table XXII
+# with Table XXI); Table XXI is calculated from vapour pressures of the liquefied
+# gases that he does not print. Reproducing one of those is reproduction, never
+# validation, and the page says so at every such comparison.
 #
 # **Three things the source page says about its own rows, all of which affect us.**
 #
@@ -436,8 +440,8 @@ print(f"\n100 bars = {RES['hundred_bars_in_mmHg']:.4f} mm Hg, printed as "
 #    "is undoubtedly in error, as it cannot be made to fit into a smooth curve".
 #    It is kept in the CSV, flagged here, and §6.6 reports the discrimination with
 #    and without it.
-# 3. *The blank bulb went negative.* The largest negative "adsorption" recorded is
-#    $-0.7$ cu. mm. (Table XVII), which is the paper's own scale for its
+# 3. *The blank bulb went negative.* The largest negative "adsorption" recorded on
+#    glass is $-0.7$ cu. mm. (Table XVII), which is the paper's own scale for its
 #    measurement error and is used as such below.
 #
 # **A completeness check before anything else.** Tables XVIII–XX carry a "Number of
@@ -492,8 +496,10 @@ print(f"largest negative blank reading in the GLASS series {RES['blank_largest_n
 #
 # 1. **A route to the fitted constants that shares no algebra with the paper's.**
 #    Langmuir got $a$ and $b$ by drawing a line on the $p/q$-versus-$p$ plot, which
-#    is a *linear* least squares on a *transformed* variable, and that transform
-#    reweights the residuals, hard, towards the low-pressure points. Fitting on $q$
+#    is a *linear* least squares on a *transformed* variable, and the
+#    transform changes the weights: a residual in $q$ counts in proportion to
+#    $p/q^2$, which is smallest at $ap = 1$ and grows on both sides. On Table VII the
+#    highest pressures count most (§6.2 prints the weights). Fitting on $q$
 #    itself is a different computation with a different answer, and the difference
 #    is a measurement of what his graphical method cost. In both eq. (31) and
 #    Freundlich's law the amplitude enters *linearly*, so it is eliminated exactly
@@ -590,8 +596,10 @@ print(f"\nGOODNESS OF FIT, NOT AGREEMENT: eq. (31)/(33)/(19) at the printed cons
 #
 # On Tables IV, V and XVII there are exactly **two** observations, so a straight
 # line through the $p/q$ plot is not fitted at all, it is *determined*. Those three
-# tables let the printed constants be checked against the data with no freedom left,
-# and one of them fails.
+# tables let the printed constants be checked against the data with no freedom left.
+# What decides is the rounding of the data: half a unit in the last printed digit of
+# each pressure and amount gives a range for $b$, and the printed $b$ lies inside it
+# or not. Table IV's does not.
 #
 
 # %%
@@ -626,8 +634,35 @@ print(f"\nTable IV: the two observations give b = {RES['t4_b_exact']:.4f}; the p
       f"b' = 100.0 requires b = {RES['t4_b_from_bprime']:.4f}. Those two independent routes "
       f"agree to {RES['t4_two_route_b_rel_pct']:.4f} %. The PRINTED b = 58.3 is "
       f"{RES['t4_b_printed_dev_pct']:+.2f} % away from both.")
-print(f"Tables V and XVII, the same test: printed b is within "
+print(f"Tables V and XVII: printed b is within "
       f"{RES['t5_t17_max_b_dev_pct']:.2f} % of the two-point solution.")
+
+
+def b_outside_rounding(half=0.05):
+    """Tables whose printed b, with its own rounding, misses every b that the two
+    observations allow when each p and q moves by ``half`` a printed unit (all of
+    them are printed to 0.1). Returns the table names, the ranges and the smallest
+    distance of a printed b to an edge of its range, in cu. mm."""
+    names, ranges, gaps = [], {}, []
+    for t in ("IV", "V", "XVII"):
+        d = A[A.table == t]
+        (pa, pb), (qa, qb) = d.p_bars.values, d.q_obs_cu_mm.values
+        bs = [(pa + i * half - pb - j * half)
+              / ((pa + i * half) / (qa + k * half) - (pb + j * half) / (qb + m * half))
+              for i in (-1, 1) for j in (-1, 1) for k in (-1, 1) for m in (-1, 1)]
+        printed = tw[tw.table == t].b_printed.iloc[0]
+        gap = max(min(bs) - (printed + 0.05), (printed - 0.05) - max(bs))
+        ranges[t] = (min(bs), max(bs), printed)
+        gaps.append(abs(gap))
+        if gap > 0:
+            names.append(t)
+    return names, ranges, min(gaps)
+
+
+B_OUT, B_RANGE, B_GAP = b_outside_rounding()
+for t, (blo, bhi, bpr) in B_RANGE.items():
+    print(f"  Table {t:<4s} rounding of the two observations allows b = {blo:.1f} to {bhi:.1f}; "
+          f"printed {bpr:.1f}, {'OUTSIDE' if t in B_OUT else 'inside'}")
 
 # how much the graphical fit cost, on the best-populated table
 d7 = A[A.table == "VII"]; p7, q7 = d7.p_bars.values, d7.q_obs_cu_mm.values
@@ -643,6 +678,12 @@ print(f"\nTable VII: Langmuir's drawn line (a={k7.a_header}, b={k7.b_cu_mm}) giv
       f"(a={RES['t7_a_optimal']:.5f}, b={RES['t7_b_optimal']:.4f}) gives "
       f"{RES['t7_rms_optimal']:.4f}. His graphical method cost "
       f"{(RES['t7_graphical_penalty']-1)*100:.2f} % in RMS.")
+
+# what the p/q plot does to the weights: a residual dq enters p/q as p/q^2 dq
+w7 = p7 / q_eq31(p7, zLa, zLb) ** 2
+w7 = (w7 / w7.min()) ** 2
+print("Squared weight of a residual in q on the p/q plot of Table VII, smallest = 1: "
+      + ", ".join(f"{wi:.1f} at {pi:g} bars" for pi, wi in zip(p7, w7)))
 
 # %% [markdown]
 # ### 6.3 The identity web: $a$ and $b$ to $b'$, $N_0$, $\sigma$ and $\beta$
@@ -807,20 +848,32 @@ print(f"and the platinum area itself: 2 x 15.3 x 10.2 = {RES['pt_foil_area']:.2f
 # %% [markdown]
 # ### 6.5 The test that is not a fit: $\beta < 1$
 #
-# This is the paper's actual evidence, and it is a genuine out-of-sample bound.
-# Nothing in the chain $b \to b' \to N_0 \to \beta$ is adjustable: $b$ came from the
+# This is what Langmuir argues from, and it is an out-of-sample bound. Nothing in
+# the chain $b \to b' \to N_0 \to \beta$ is adjustable: $b$ came from the
 # isotherm, $s$ from a ruler, eq. (37) from Avogadro's number, and the denominator
-# from **liquid densities**, which contain no adsorption at all. Journal page 1391
-# states the conclusion:
+# from **liquid densities**, which contain no adsorption at all: one molecule per
+# $d^2$, with $d$ the cube root of the volume per molecule, a square array of cubes.
+# Journal page 1391 states the result and the conclusion:
 #
 # > "The observed values of $N_0$ are all less than these calculated results."
+#
+# > "These experiments therefore prove that even with saturated surfaces of mica and
+# > glass the amounts of gas adsorbed are always less than the amounts needed to form
+# > a monomolecular layer."
 #
 # It could have failed on any of twenty entries and did not. But the honest question
 # is *by how much*, and the answer is not comfortable.
 #
+# $\beta$ is an average over the whole area. Langmuir reads the low and variable
+# values as adsorption on part of the surface only (journal page 1391), so $\beta$
+# below one shows that there is less gas than one full layer, not that every patch is
+# one molecule thick. And $b$ is the fitted asymptote of eq. (31), not a measured
+# amount; the cell prints how far it lies above the largest measured one in the
+# tightest row.
+#
 # Only nitrogen's molecular volume (35.5 cu. cm.) is printed, so the chain
 # $35.5 \to 3.88\times10^{-8}\ \mathrm{cm} \to 0.66\times10^{15}$ can be checked
-# end to end, and the other four molecular volumes are **recovered** by inverting
+# end to end, and the molecular volumes of the five other gases are **recovered** by inverting
 # the printed counts. They are recoveries and are labelled as such; nothing on this
 # page depends on them being right, because $\beta$ uses the printed counts.
 #
@@ -834,8 +887,10 @@ keep("mono_d_rel_pct", (d_calc / float(clm.loc["N2_molecular_diameter", "value"]
 keep("mono_n_rel_pct", (n_calc / float(clm.loc["monolayer_N2", "value"]) - 1) * 100)
 print(f"35.5 cu.cm -> d = {d_calc:.4e} cm (printed 3.88e-8, {RES['mono_d_rel_pct']:+.3f} %) "
       f"-> {n_calc:.4e} per sq.cm (printed 0.66e15, {RES['mono_n_rel_pct']:+.3f} %)")
-print("\nRECOVERED (not printed) molecular volumes behind the other four counts:")
+print("\nRECOVERED (not printed) molecular volumes behind the counts of the five other gases:")
 for g, n in MONO.items():
+    if g == "N2":
+        continue
     print(f"  {g:<4s} {(1/np.sqrt(n*1e15))**3 * NAV:6.2f} cu.cm per gram molecule")
 
 # the bound itself, summed WITHIN a table only (two-term fits are one surface)
@@ -851,6 +906,34 @@ tight = g.loc[g.beta_recomputed.idxmax()]
 print(f"\nTHE TEST: {int(RES['beta_n_above_one'])} of {int(RES['beta_entries'])} entries exceed "
       f"unity. Worst is {tight.gas} on {tight.adsorbent}, Table {tight.table}, at "
       f"beta = {RES['beta_max']:.4f}, only {(RES['beta_headroom']-1)*100:.1f} % of headroom.")
+q_top = A[(A.table == tight.table) & (A.gas == tight.gas)].q_obs_cu_mm.max()
+b_top = con[(con.table == tight.table) & (con.gas == tight.gas)].b_cu_mm.iloc[0]
+print(f"That beta uses the fitted asymptote b = {b_top:g} cu.mm, {(b_top / q_top - 1) * 100:.0f} % above "
+      f"the largest amount measured in that table, {q_top:g} cu.mm; with the measured amount "
+      f"it would be {RES['beta_max'] * q_top / b_top:.2f}.")
+
+
+# the count itself: Langmuir's cubes against close-packed spheres of the same liquid
+def layer_area_factor(lattice="fcc"):
+    """Area per molecule in a layer, over V^(2/3) with V the volume per molecule.
+    "fcc": spheres of diameter d touching, V = d^3/sqrt(2), and sqrt(3)/2 d^2 in the
+    layer; "cubic": Langmuir's square array, V = d^3 and d^2."""
+    vol, area = {"fcc": (1 / np.sqrt(2), np.sqrt(3) / 2), "cubic": (1.0, 1.0)}[lattice]
+    return area / vol ** (2 / 3)
+
+
+def close_packed(lattice="fcc"):
+    f_ = layer_area_factor(lattice)
+    return {"beta_max_close_packed": RES["beta_max"] * f_,
+            "headroom_close_packed_pct": (1 / (RES["beta_max"] * f_) - 1) * 100,
+            "close_packed_count_drop_pct": (1 - 1 / f_) * 100}
+
+
+for k_, v_ in close_packed().items():
+    keep(k_, v_)
+print(f"Close-packed spheres that fill the same liquid volume give a count "
+      f"{RES['close_packed_count_drop_pct']:.1f} % lower than Langmuir's cubes; that beta is then "
+      f"{RES['beta_max_close_packed']:.3f} and the headroom {RES['headroom_close_packed_pct']:.1f} %.")
 # the text-layer trap of section 3, COUNTED here rather than asserted there
 def textlayer_count(factor):
     """Entries above the monolayer bound when eq. (37)'s coefficient is read ``factor``
@@ -871,8 +954,8 @@ print(f"\nTHE TEXT-LAYER TRAP OF SECTION 3, COUNTED: reading eq. (37) as 25.2e16
       + f". The nearest of those is still a factor {RES['beta_textlayer_min_margin']:.1f} below unity, "
         f"so no rounding convention can move the count.")
 lo, hi = [float(clm.loc[k, "value"]) for k in ("mica_blank_low_pct", "mica_blank_high_pct")]
-keep("beta_max_corrected_hi", RES["beta_max"] * (1 - hi / 100))
-keep("beta_max_corrected_lo", RES["beta_max"] * (1 - lo / 100))
+keep("beta_max_corrected_hi", RES["beta_max"] / (1 + hi / 100))
+keep("beta_max_corrected_lo", RES["beta_max"] / (1 + lo / 100))
 print(f"AND THE CORRECTION GOES THE RIGHT WAY: the paper says the mica figures are "
       f"{lo:.0f} to {hi:.0f} % too high, which puts that worst beta between "
       f"{RES['beta_max_corrected_hi']:.3f} and {RES['beta_max_corrected_lo']:.3f}. "
@@ -903,9 +986,9 @@ print(f"\nThe order agrees with b' and N0 in all three sets. Using beta AS PRINT
 # %% [markdown]
 # ### 6.6 The discrimination: Langmuir against Freundlich, refitted at their best
 #
-# This is the only place in the paper where two theories are made to disagree about
-# something measurable, and it is a **fair** contest: two parameters each, the same
-# eleven points, both fitted to the data they are judged on.
+# Here Langmuir sets his isotherm against someone else's on the same data, and it is
+# a **fair** contest: two parameters each, the same eleven points, both fitted to
+# the data they are judged on.
 #
 # Langmuir's own version is not quite fair, in his favour and against it at once:
 # his Langmuir line is not the least-squares optimum (§6.2) and neither is his
@@ -978,11 +1061,11 @@ keep("disc_min_null_kp", dsc.null_kp.min())
 worst = dsc.loc[dsc.F_over_L.idxmin()]
 keep("disc_worst_ratio", worst.F_over_L)
 print(f"\nDISCRIMINATION, NOT FIT: Langmuir beats the best two-parameter Freundlich on "
-      f"{int(RES['disc_n_langmuir_wins'])} of {int(RES['disc_tables'])} tables; median ratio "
+      f"{int(RES['disc_n_langmuir_wins'])} of {int(RES['disc_tables'])} isotherms (from {dsc.table.nunique()} tables); median ratio "
       f"{RES['disc_median_ratio']:.3f}; on Table VII, the best-populated, "
       f"{RES['t7_F_over_L']:.4f}.")
 print(f"NULL BASELINES on Table VII: a constant is {RES['t7_null_mean']:.1f} x worse than "
-      f"Langmuir and a proportional law {RES['t7_null_kp']:.1f} x; across all tables the "
+      f"Langmuir and a proportional law {RES['t7_null_kp']:.1f} x; across all isotherms the "
       f"WEAKEST nulls are {RES['disc_min_null_mean']:.1f} x and {RES['disc_min_null_kp']:.1f} x.")
 print(f"THE ONE EXCEPTION is Table {worst.table} ({worst.gas} on glass), where Freundlich is "
       f"{1/RES['disc_worst_ratio']:.2f} x BETTER, and that is exactly the table journal "
@@ -1193,13 +1276,18 @@ print(f"  printed    vs eq. (16): eq. (15) as printed gives EXACTLY ZERO, which 
 print("\nREPORTED, NOT REPAIRED. The paper's eq. (15) is quoted verbatim in section 2. The "
       "substitution theta' -> theta_1 in the numerator is an INFERENCE, and it is the unique "
       "one-character change that makes eq. (14), eq. (15) and eq. (16) mutually consistent.")
-print("Note what is NOT claimed: eq. (16) is right, so nothing the paper concludes is affected. "
-      "The paper never measures a rate, and no number anywhere in it depends on eq. (15).")
+print("Eq. (16) is right. "
+      "Nothing the paper concludes depends on eq. (15): the uptake it times on journal "
+      "page 1381 is ascribed to diffusion between the mica strips.")
 
 # %% [markdown]
 # ### 6.8 Case VI is the BET isotherm, twenty years early
 #
-# This is the page's own result and it is not in the paper.
+# The 1918 paper does not say this, of course; the identity is known from later
+# literature and is checked here against his printed coefficients. Swenson and Stadie
+# (*Langmuir* **35**, 5409, 2019, Supporting Information) list BET adsorption as the
+# special case of Case VI in which the first layer is distinguished from all higher
+# layers by a different binding energy.
 #
 # **The collapse $\sigma_3=\sigma_4=\dots=\sigma_2$ is Langmuir's, not this page's,
 # and so is its consequence.** He prints both immediately under eq. (30), journal
@@ -1216,8 +1304,7 @@ print("Note what is NOT claimed: eq. (16) is right, so nothing the paper conclud
 # That is the whole licence, in his own words: he states the assumption **and** he
 # states that under it the series *terminates at b*, which is exactly what makes
 # truncating eq. (29) at $b$ legitimate rather than convenient. He also states
-# where the resulting isotherm diverges. The page's contribution is not the
-# assumption; it is noticing what the terminated series *is*.
+# where the resulting isotherm diverges.
 #
 # (Journal page 1374 carries the physical motivation for the same collapse, *"There
 # may be a small difference between $\sigma_2$ and $\sigma_3$, but as the number of
@@ -1234,7 +1321,7 @@ print("Note what is NOT claimed: eq. (16) is right, so nothing the paper conclud
 # \;=\; \frac{\sigma_1}{1/\mu + a + b\mu}
 # \;=\; \frac{c\,x}{(1-x)\,\bigl(1+(c-1)x\bigr)}.$$
 #
-# That is the BET equation. `J1.3` (published today, `pages/J1.3-bet-multimolecular-adsorption/`)
+# That is the BET equation. `J1.3` (`pages/J1.3-bet-multimolecular-adsorption/`)
 # carries the 1938 paper and reports the same form as its eqs. (26)/(28); the
 # identity below is verified against *Langmuir's* coefficients, symbolically, and
 # `J1.3`'s data are not loaded and none of its numbers is retyped.
@@ -1368,11 +1455,13 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
       "and moves on.")
 
 # %% [markdown]
-# ### 6.9 And therefore: the isotherm could not have decided the question
+# ### 6.9 The isotherm cannot tell Case I from Case VI at these pressures
 #
-# If Langmuir's monolayer isotherm and Langmuir's multilayer isotherm are the two
-# candidate explanations, then the interesting question is **where they disagree**,
-# and by how much, at the pressures he actually reached.
+# Langmuir takes Case I because his gases are "far below saturation" (journal page
+# 1384), and he states beforehand that at pressures much below saturation the surface
+# tends to become covered with a single layer (page 1374). This section computes how
+# far below saturation he was, how much of the film Case VI then puts above the first
+# layer, and how far the two equations are apart.
 #
 # Eq. (39) makes that computable from the paper alone: $\sigma\mu = 1$ at
 # saturation, so Table XXI's liquefied-gas lives invert through eq. (3) to
@@ -1380,13 +1469,20 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 #
 # $$p_0 \;=\; \frac{\sqrt{MT}}{43.75\times10^{-6}\;\sigma_\mathrm{liq}}.$$
 #
-# Two of these recoveries deserve a sceptic's attention before the conclusion is
-# drawn, and §6.9's cell gives them one: some of the 155 K entries invert to
-# saturation pressures of tens of atmospheres, and Langmuir does not print the
-# vapour pressures he used. **The conclusion does not depend on them.** The
+# This $\sigma_2$ is an input, not a finding: the second and higher layers are held
+# as in the liquid, with the life of Table XXI. Langmuir does not print the vapour
+# pressures he used. At 155 K nitrogen, carbon monoxide, argon and oxygen are above
+# their critical temperature, so their four values are extrapolated vapour pressures
+# and not saturation pressures. **The conclusion does not depend on them.** The
 # headline maximum comes from carbon dioxide, whose recovered $p_0$ is the
 # *smallest* in the set, and dropping every 155 K row outright only *lowers* the
 # maximum relative pressure and *raises* the scatter-to-separation ratio.
+#
+# **Molecules above the first layer.** With $\sigma_3=\dots=\sigma_2$ the occupancies
+# of eqs. (22) and (23) are $\theta_k=\theta_1x^{k-1}$, so the share of the adsorbed
+# molecules that lies above the first layer is
+# $1-\sum\theta_k/\sum k\theta_k = x$, whatever $c$ is. The cell sums the ladder term by
+# term.
 #
 # **The paper prints no saturation pressure and no relative pressure anywhere.**
 # That claim was checked, not assumed, and the search is stated so it can be
@@ -1416,9 +1512,9 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 # the 18 eq. (31) entries of Bulb A, and it excludes Tables XIII and XVI (the
 # eq. 33 tables) and the blank bulb $A'$, which ran to *higher* pressures than
 # $A$ on six tables. The relative pressure $p/p_0$ needs no fit and no bulb, only
-# a pressure and Table XXI, so the cell computes it over **every pressure printed
-# in the paper**, both bulbs, all tables, and the "anywhere" claim is reported
-# from that wider set. The two are printed side by side below so the difference is
+# a pressure and Table XXI, so the cell computes it over **every pressure in the
+# isotherm tables** (II to XI and XIII to XVII), both bulbs, and the maximum is
+# reported from that wider set. The two are printed side by side below so the difference is
 # visible rather than asserted; widening the scope does not move the maximum,
 # because the headline entry (Table XI, CO₂ at 155 K) already sits in the narrower
 # one.
@@ -1448,12 +1544,12 @@ rp = pd.DataFrame(rows, columns=["table", "gas", "T_K", "p_max_bars", "p0_bars",
 print(rp.to_string(index=False, float_format=lambda v: f"{v:.5g}"))
 keep("rp_entries", len(rp))
 
-# ---- and now ANYWHERE really does mean anywhere -----------------------------
+# ---- and now every pressure of the isotherm tables ---------------------------
 # The table above needs an eq. (31) fit, so it covers 18 of the 20 gas/table entries
 # and Bulb A only: Tables XIII and XVI are the eq. (33) tables and have no single a,
 # and the blank bulb A' ran to HIGHER pressures than A on six tables. p/p0 needs
 # neither a fit nor a bulb, only a pressure and Table XXI, so it is computed over
-# EVERY pressure in the paper, both bulbs, all tables, and reported from that set.
+# EVERY pressure in the isotherm tables, both bulbs, and reported from that set.
 allx = []
 for (t, gname, T, bulb), grp in iso.groupby(["table", "gas", "T_K", "bulb"]):
     sl = liv.loc[gname, f"sigma_liq_{int(T)}K_s"]
@@ -1469,7 +1565,7 @@ keep("x_max_eq31_bulbA_only", rp.x_max.max())
 keep("x_max_eq33_tables", float(xall[xall.table.isin(["XIII", "XVI"])].x_max.max()))
 keep("x_max_blank_bulb", float(xall[xall.bulb == "Aprime"].x_max.max()))
 top = xall.loc[xall.x_max.idxmax()]
-print(f"\nEVERY PRESSURE IN THE PAPER, both bulbs and both isotherm forms: "
+print(f"\nEVERY PRESSURE IN THE ISOTHERM TABLES, both bulbs and both isotherm forms: "
       f"{int(RES['x_entries_all'])} table/gas/bulb entries covering "
       f"{int(RES['x_rows_all'])} printed pressures.")
 print(xall.sort_values("x_max", ascending=False).head(6)
@@ -1484,6 +1580,21 @@ print(f"  => the maximum over EVERYTHING is {RES['x_max_anywhere']:.4g}, Table {
       f"{top.gas} at {top.T_K} K, bulb {top.bulb}. Widening the scope does not move it: the "
       f"headline entry is already in the separation table.")
 
+LAYERS = 50              # the ladder's terms fall as x^k, so this is far past round-off here
+
+
+def share_max_pct(co2_life=None):
+    """Largest share (per cent) of molecules above the first layer over every entry of
+    the isotherm tables, from the ladder; co2_life replaces Table XXI's CO2 value."""
+    x_ = xall.x_max.where((xall.gas != "CO2") | (co2_life is None),
+                          xall.x_max * (co2_life or 1.0) / liv.loc["CO2", "sigma_liq_155K_s"])
+    return max(share_above_first(v, LAYERS) for v in x_) * 100
+
+
+keep("share_above_first_max_pct", share_max_pct())
+print(f"\nMOLECULES ABOVE THE FIRST LAYER in Case VI, second layer held as in the liquid: at most "
+      f"{RES['share_above_first_max_pct']:.3f} % of all adsorbed molecules, at the same entry.")
+
 keep("departure_max_pct", rp.departure_pct.max())
 keep("scatter_over_sep_min", rp.scatter_over_separation.min())
 keep("scatter_over_sep_t7", rp[rp.table == "VII"].scatter_over_separation.iloc[0])
@@ -1493,15 +1604,16 @@ keep("c_t7", rp[rp.table == "VII"].c.iloc[0])
 best = rp.loc[rp.scatter_over_separation.idxmin()]
 print(f"\nRecovered from Table XXI: p0(N2, 90 K) = {RES['p0_N2_90K_bars']:.4g} bars = "
       f"{RES['p0_N2_90K_atm']:.4g} atm, and c = sigma_1/sigma_2 = {RES['c_t7']:.4g} on Table VII.")
-print(f"HIGHEST relative pressure reached ANYWHERE in the paper: p/p0 = "
-      f"{RES['x_max_anywhere']:.4g} (that count is over every pressure printed, both bulbs). "
+print(f"HIGHEST relative pressure in the isotherm tables: p/p0 = "
+      f"{RES['x_max_anywhere']:.4g} (over every pressure in them, both bulbs). "
       f"At that point Case VI and Case I differ by {RES['departure_max_pct']:.4g} %.")
 print(f"THE POINT: the smallest ratio of observational scatter to theory separation, over the "
       f"{int(RES['rp_entries'])} entries that can host the comparison, is "
       f"{RES['scatter_over_sep_min']:.1f} (Table {best.table}, "
       f"{best.gas}); on Table VII, the paper's best nitrogen set, it is "
-      f"{RES['scatter_over_sep_t7']:.0f}. The monolayer and multilayer isotherms are NOT "
-      f"distinguishable by these data, anywhere, by one to three orders of magnitude.")
+      f"{RES['scatter_over_sep_t7']:.0f}, and the largest is "
+      f"{rp.scatter_over_separation.max():.0f}. With the second layer held as in the liquid, the "
+      f"two equations describe the same single layer here, and these data cannot tell them apart.")
 
 # where they WOULD separate: root-find, two routes
 cpar7 = RES["c_t7"]
@@ -1525,8 +1637,8 @@ print(f"Reading it off a 40-point log grid instead would give "
       f"the break row in section 7.")
 
 # --- and the row of that table that a sceptic should attack first ------------
-# Some of the recovered p0 are large (tens of atmospheres), and Langmuir does not print
-# the vapour pressures he used, so those entries of Table XXI are the least secure part
+# Four recovered p0 at 155 K are extrapolations above the critical temperature, and
+# Langmuir does not print the vapour pressures he used, so those entries of Table XXI are the least secure part
 # of this argument. The conclusion must not depend on them, and it does not:
 warm = rp[rp.T_K == 155]
 cool = rp[rp.T_K == 90]
@@ -1536,17 +1648,20 @@ keep("scatter_over_sep_min_90K_only", cool.scatter_over_separation.min())
 keep("x_max_155K_permanent_gases",
      float(warm[warm.gas.isin(["N2", "O2", "Ar", "CO"])].x_max.max()))
 print(f"\nSENSITIVITY, because the 155 K entries of Table XXI are the least secure input here "
-      f"-- Langmuir does not print the vapour pressures behind them, and their inversion gives "
-      f"p0 of tens of atmospheres for the permanent gases:")
+      f"-- Langmuir does not print the vapour pressures behind them. At 155 K nitrogen, carbon "
+      f"monoxide, argon and oxygen are above their critical temperature, so these four values, "
+      + ", ".join(f"{r_.gas} {r_.p0_atm:.0f}" for r_ in
+                  warm[warm.gas.isin(["N2", "O2", "Ar", "CO"])].itertuples())
+      + " atm, are extrapolated vapour pressures and not saturation pressures:")
 print(f"  the headline maximum p/p0 = {RES['x_max_anywhere']:.4g} comes from Table XI, carbon "
       f"dioxide at 155 K, whose recovered p0 is the SMALLEST in the set ({rp[rp.table=='XI'].p0_atm.iloc[0]:.4g} atm) "
       f"and whose Table XXI life (16.5 s) is the largest.")
 print(f"  DISCARDING EVERY 155 K ROW ENTIRELY: max p/p0 falls to {RES['x_max_90K_only']:.4g}, "
       f"the largest departure to {RES['departure_max_90K_only']:.4g} % and the smallest "
       f"scatter-to-separation ratio RISES to {RES['scatter_over_sep_min_90K_only']:.1f}. "
-      f"The conclusion is unchanged and in fact strengthened.")
+      f"The conclusion is unchanged.")
 print(f"  and the four 155 K permanent-gas rows, the ones with the largest recovered p0, carry "
-      f"the SMALLEST relative pressures in the whole paper (max "
+      f"the SMALLEST values of p/p0 in the table (max "
       f"{RES['x_max_155K_permanent_gases']:.3g}), so discarding them can only lower the maximum.")
 
 # --- the direction that WEAKENS the result, which the test above does not probe ---
@@ -1588,15 +1703,15 @@ print(f"  BE CLEAR ABOUT WHAT THIS NUMBER IS. At x this small the separation is 
 
 
 # %% [markdown]
-# **The sharper version of the same test: give Case VI both parameters and let
-# it try.** Everything above compares the two isotherms *at Langmuir's own
-# constants*. A sceptic can answer that the comparison was never fair, that Case VI
-# was never allowed to fit. So the cell below refits **both** models to Table VII
-# from scratch, each with two free parameters and each with its linear amplitude
-# profiled out exactly, and puts the best Case VI (BET) against the best Case I:
+# **The same comparison with refitted constants.** Everything above compares the two
+# isotherms *at Langmuir's own constants*. The cell below refits **both** models to
+# Table VII from scratch, each with two free parameters and each with its linear
+# amplitude profiled out exactly, and puts the best Case VI (BET) against the best
+# Case I. Case VI has a third constant, $\sigma_2$, which stays at Table XXI's value
+# through $p_0$; what the data would allow with it free as well is not computed here.
 #
 # - Case I: $q = ab\,p/(1+ap)$, free $a$ and $ab$;
-# - Case VI: $q = v_m\,cx/[(1-x)(1+(c-1)x)]$ with $x = p/p_0$ from Table XXI, free
+# - Case VI: $q = v_m\,cx/[(1-x)(1+(c-1)x)]$ with $x = p/p_0$ fixed by Table XXI, free
 #   $c$ and $v_m$.
 #
 # Both are found on a 4000-point log grid followed by a Brent refinement, so neither
@@ -1628,17 +1743,15 @@ print(f"CASE I  refitted, both parameters free: a = {a_L7:.6f}, b = {ab_L7 / a_L
 print(f"        the SAME optimum by the independent route of section 6.6: relative difference "
       f"below {SECOND_ROUTE_MAX:.0e} (here {RES['t7_L_second_route_rel']:.1e}): two searches, two objectives, "
       f"one answer.")
-print(f"CASE VI refitted, both parameters free: c = {c_B7:.6g}, v_m = {vm_B7:.5f}, "
+print(f"CASE VI refitted, p0 fixed by Table XXI, c and v_m free: c = {c_B7:.6g}, v_m = {vm_B7:.5f}, "
       f"RMS = {rB7:.10f}")
 print(f"        (grid minima before refinement: {gridL:.8f} and {gridB:.8f}, so neither number "
       f"above is a sampled optimum)")
 print(f"\nRATIO RMS(Case VI, free) / RMS(Case I, free) = {RES['t7_BET_free_over_L']:.10f}")
-print(f"GIVEN COMPLETE FREEDOM THE MULTILAYER MODEL IMPROVES THE FIT BY "
-      f"{(1 - RES['t7_BET_free_over_L']) * 1e5:.2f} PARTS IN 100000. And look where it goes: "
-      f"a p0 = {a_L7 * p0_7:.6g} against the fitted c = {c_B7:.6g}, and b = {ab_L7 / a_L7:.5f} "
-      f"against the fitted v_m = {vm_B7:.5f}. Case VI, free to be anything, RETURNS Case I, "
-      f"which is what x < 1e-5 forces it to do. This confirms section 6.9's conclusion by a "
-      f"route that never mentions p/p0 separations at all.")
+print(f"With p0 fixed by Table XXI and c and v_m free, the multilayer equation returns the "
+      f"Case I constants: c = {c_B7:.6g} against a p0 = {a_L7 * p0_7:.6g}, and v_m = {vm_B7:.5f} "
+      f"against b = {ab_L7 / a_L7:.5f}. Its RMS is lower by "
+      f"{(1 - RES['t7_BET_free_over_L']) * 1e5:.2f} parts in 100000.")
 
 # does the test have any power? give it data that ARE multilayer.
 p0_syn = p7.max() / 0.3                       # same pressures, but reaching x = 0.3
@@ -1658,8 +1771,8 @@ print(f"\nPOWER CHECK (this is the section 7 break row): feed the same eleven pr
       f"curve that Case VI generated at p/p0 up to 0.3, and the ratio collapses from "
       f"{RES['t7_BET_free_over_L']:.6f} to below {OWN_CURVE_MAX:.0e} (here "
       f"{RES['t7_BET_free_over_L_multilayer']:.1e}): Case VI fits its own curve to round-off. The "
-      f"comparison CAN see multilayer adsorption. It does not see it in Langmuir's data "
-      f"because it is not there to be seen at his pressures.")
+      f"comparison can see multilayer adsorption when p/p0 is large enough. At Langmuir's "
+      f"pressures, with p0 from Table XXI, Case VI itself has almost none.")
 
 # %%
 fig, ax = plt.subplots(figsize=(7.2, 4.3))
@@ -1673,7 +1786,7 @@ for tab, col in (("VII", "#1f6feb"), ("XI", "#d1242f")):
 ax.axvspan(1e-7, rp.x_max.max(), color="0.88", zorder=0)
 ax.axhline(1.0, color="k", lw=0.8, ls=":")
 ax.plot([RES["x_1pct_rootfind"]], [1.0], "k*", ms=11, zorder=5)
-ax.annotate("every pressure in the paper\nlies in here", xy=(3e-5, 3e-3), fontsize=8.5)
+ax.annotate("every pressure in the\nisotherm tables lies in here", xy=(2e-5, 6e-5), fontsize=8.5)
 ax.annotate("1 % separation\n(root-found)", xy=(RES["x_1pct_rootfind"], 1.0),
             xytext=(2.5e-3, 6.0), fontsize=8.5,
             arrowprops=dict(arrowstyle="->", lw=0.8))
@@ -1748,7 +1861,7 @@ print("\nREPORTED, NOT REPAIRED. Pin what is NOT free: a = 0.156 is printed and 
 # | **$\beta < 1$ on every entry** | **out-of-sample bound** | **yes** |
 # | eq. (26), eq. (30), the collapse claims, Case VI = BET | symbolic identity | yes: a mistyped coefficient moves them |
 # | eq. (14) marched against eq. (15) and eq. (16) | two routes | yes |
-# | the separation of Case VI from Case I over the data | **the page's own result** | yes |
+# | the separation of Case VI from Case I over the data | computed from Table XXI | yes |
 #
 # ### 7.2 Claims
 #
@@ -1796,6 +1909,9 @@ value("mono_n_rel_pct", unit="%")
 value("t4_two_route_b_rel_pct", unit="%",
       note="two routes through printed, rounded constants; the gap is set by the printed digits")
 value("t4_b_printed_dev_pct", unit="%")
+claims.exact("two_point_b_outside_rounding", len(B_OUT), margin=B_GAP, min_margin=0.05,
+             note="tables with two observations (IV, V, XVII) whose printed b lies outside the range "
+                  "that rounding of the observations allows; the margin is in cu. mm.")
 # fit against test: the discrimination and its nulls
 value("disc_median_ratio")
 value("t7_F_over_L")
@@ -1821,6 +1937,11 @@ value("beta_headroom")
 claims.exact("beta_n_above_one", int(RES["beta_n_above_one"]),
              margin=float((1.0 - g.beta_recomputed).abs().min()), min_margin=0.05,
              note="entries with recomputed beta >= 1; the margin is the smallest |beta - 1|")
+value("beta_max_close_packed", note="the largest beta with a count for close-packed spheres that "
+                                    "fill the same liquid volume")
+value("headroom_close_packed_pct", unit="%")
+value("close_packed_count_drop_pct", unit="%",
+      note="how far the count for close-packed spheres lies below that for Langmuir's cubes")
 claims.count("beta_n_above_one_textlayer", g.beta_recomputed * RES["eq37_textlayer_factor"], 1.0,
              min_margin=0.05,
              note="entries above the monolayer bound if eq. (37) were read 25.2e16; the margin is "
@@ -1875,8 +1996,8 @@ claims.bound("t_half_closed_form_vs_eq16_rel", RES["t_half_closed_form_vs_eq16_r
              max=1e-14, basis="tolerance",
              note="eq. (14)'s closed form inverted at half coverage against eq. (16), an "
                   "algebraic identity; the gap is the root finder's tolerance")
-# the page's own result
-for k in ("x_max_anywhere", "departure_max_pct", "scatter_over_sep_min",
+# Case VI against Case I at his pressures
+for k in ("x_max_anywhere", "share_above_first_max_pct", "departure_max_pct", "scatter_over_sep_min",
           "scatter_over_sep_t7", "p0_N2_90K_atm", "x_1pct_rootfind"):
     value(k)
 value("x_1pct_two_route_rel", note="the finite-c correction to the c -> infinity limit 1/101")
@@ -2161,6 +2282,14 @@ ROWS = [
         "t7_L_second_route_rel": lambda: abs(
             profile_rms(lang_basis, p7, q7, 1e-6, 50.0, **dict(SCAN, refine=False))[0]
             / dsc[dsc.table == "VII"].rms_Langmuir.iloc[0] - 1)}),
+    ("Table XXI's life of CO2 read 165 s instead of 16.5 s", {
+        "share_above_first_max_pct": lambda: share_max_pct(co2_life=165.0)}),
+    ("close-packed spheres counted as a square array", {
+        k_: (lambda k_=k_: close_packed("cubic")[k_])
+        for k_ in ("beta_max_close_packed", "headroom_close_packed_pct",
+                   "close_packed_count_drop_pct")}),
+    ("Tables IV, V and XVII judged without the rounding of the observations", {
+        "two_point_b_outside_rounding": lambda: len(b_outside_rounding(half=0.0)[0])}),
     ("p0 margin computed on the 90 K entries only", {
         "p0_shrink_factor_for_parity": p0_margin_90K}),
     ("newton tol and backward_tol loosened to 1e-3 on one fit", {
@@ -2219,6 +2348,8 @@ SAYS = {
     "t7_null_mean": ["19.4"], "t7_null_kp": ["26.8"], "x_max_90K_only": ["7.7e-4"],
     "departure_max_90K_only": ["0.082"], "scatter_over_sep_min_90K_only": ["31.1"],
     "x_max_155K_permanent_gases": ["1.2e-6"],
+    "share_above_first_max_pct": ["0.15"], "beta_max_close_packed": ["0.935"],
+    "headroom_close_packed_pct": ["6.9"], "close_packed_count_drop_pct": ["8.4"],
     "beta_n_above_one_textlayer": ["17"], "disc_n_langmuir_wins": ["13"], "beta_n_exact": ["22"],
     "sigma_n_below": ["18"], "sigma_trunc_reproduces": ["15"], "sigma_round_reproduces": ["11"],
 }
@@ -2264,8 +2395,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # **(1) A fit that shares no algebra with the paper's fit.** Langmuir drew a line
 # through $p/q$ against $p$. That is linear least squares on a transformed
-# variable, and the transform is not innocent: it reweights the residuals towards
-# the low-pressure points, where $q$ is small and $p/q$ is most sensitive. Profiling
+# variable, and the transform changes the weights: a residual in $q$ counts in
+# proportion to $p/q^2$, which is smallest at $ap = 1$ and grows on both sides. On
+# Table VII the highest pressures count most. Profiling
 # the amplitude out and root-finding the remaining stationarity condition on $q$
 # itself is a different computation, and the break table carries the row that shows
 # it matters, fitting
@@ -2289,20 +2421,21 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # the number it is compared with. The pressures corresponding to the printed log-log
 # exponents are root-found for the same reason.
 #
-# **(4) And the thing that is not pymrm at all, and is the most useful output on
-# the page.** Langmuir's Case VI, eqs. (29) and (30), is the BET isotherm. That
-# needed `sympy` and a change of variables the paper itself supplies through
-# eq. (39), and it converts the paper's central conclusion from "the isotherm shows
-# the film is one molecule thick" into "the isotherm could not have shown anything
-# of the kind, and the film being one molecule thick is what $\beta$ shows". The
-# separation between his two theories, over his entire data set, is at most
-# **0.16 %**, against scatter **12 to 1100 times** larger.
+# **(4) A comparison that is not pymrm at all.** That Langmuir's Case VI contains the
+# BET equation is known (§6.8). It is checked here with `sympy` and a change of
+# variables the paper itself supplies through eq. (39), and it shows why the isotherm
+# cannot choose between his two equations: with the second layer held as in the
+# liquid, both describe a single layer at his pressures, with at most about 0.15 % of
+# the molecules above the first. Langmuir does not argue from the shape of the
+# isotherm; he argues from the amounts, which stay below one monomolecular layer
+# (journal page 1391). The largest difference between the two equations over his
+# isotherms is **0.160 %**, and in the tightest isotherm the scatter is **12.2 times**
+# their largest separation.
 #
-# **What this page does not do that a reader might want.** It does not fit eq. (29)
-# to Langmuir's data. That would be meaningless: below $p/p_0 = 1.6\times10^{-3}$, where
-# every pressure he reached lies, the parameter
-# $c$ is not identifiable, and any fit would return the Case I answer with an
-# arbitrary $c$. Saying so is the finding.
+# **What the refit of eq. (29) says.** Fitting eq. (29) to Table VII with $p_0$ taken
+# from Table XXI returns the Case I constants: $c$ equals $a p_0$ and $v_m$ equals $b$
+# (§6.9 prints them). The data say nothing new about the upper layers there; $p_0$ is
+# an input from Table XXI.
 #
 
 # %% [markdown]
@@ -2317,9 +2450,11 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   linear-driving-force constant for uptake by one particle.
 # - **The identity chain** $b \to b' \to N_0 \to \beta$. It is the cheapest
 #   self-check that exists for any adsorption dataset reported as a monolayer
-#   capacity: convert to molecules per unit area and divide by a close-packing
-#   count from the liquid density. If $\beta > 1$ your surface area is wrong, your
-#   isotherm is not Langmuir, or both.
+#   capacity: convert to molecules per unit area and divide by
+#   $(N/V)^{2/3}$, with $N$ Avogadro's number and $V$ the molar volume of the liquid
+#   (Langmuir's cubes; the count is 8.4 % lower for close-packed spheres). If
+#   $\beta > 1$, check the surface area, the isotherm and the count: a liquid-density
+#   count does not hold for chemisorbed atoms.
 # - **The discrimination protocol.** Refit *both* rivals, count the parameters,
 #   print a zero-parameter and a one-parameter null beside the ratio, and check
 #   whether the residuals *sweep*. A power law forced through a saturating curve
@@ -2327,8 +2462,11 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   tells you.
 # - **The relative-pressure check, which is the transferable lesson.** Before
 #   claiming that data support a monolayer model over a multilayer one, compute
-#   $p/p_0$ and evaluate how far apart the two models actually are there. On this
-#   paper the answer is 0.16 % at best, against 1–3 % scatter.
+#   $p/p_0$ and evaluate how far apart the two models actually are there. If
+#   $p/p_0$ is small and the second layer is held as in the liquid, both describe a
+#   single layer and the fit cannot choose. On this
+#   paper the largest difference is 0.160 %, and in the tightest isotherm the scatter is
+#   12.2 times the separation.
 #
 # ### What you must not take from here
 #
@@ -2337,9 +2475,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   case yaml. It is never reported as an agreement metric. If you see it quoted as
 #   evidence for the Langmuir model, that is this page being misread.
 # - **Tier 5, and only one column of it is measurement.** $q_\mathrm{obs}$ is
-#   measured; $a$, $b$, $b'$, $\sigma$, $N_0$, $\beta$ and Tables XXI, XXII, XXV are
-#   all derived by Langmuir from those measurements. Reproducing them is
-#   reproduction, never validation.
+#   measured. $a$, $b$, $b'$, $\sigma$, $N_0$, $\beta$ and Tables XXII and XXV are
+#   derived by Langmuir from his measurements (Table XXII with Table XXI); Table XXI
+#   is calculated from vapour pressures of the liquefied gases that he does not
+#   print. Reproducing them is reproduction, never validation.
 # - **The mica numbers are uncorrected.** The paper says 10–30 % too high, and no
 #   correction is applied anywhere on this page.
 # - **Four printed defects, reported and none repaired**, §6.7 eq. (15)'s
@@ -2374,11 +2513,15 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # documents as its eqs. (26)/(28); **no dataset of `J1.3` is loaded and no number
 # of `J1.3` is retyped**, and the identity of §6.8 is verified against Langmuir's
 # eq. (30) rather than against anything BET print. That the two theories are
-# related is not this page's discovery and the 1938 paper says so itself, its
+# related the 1938 paper says itself: its
 # Section II is headed *"Generalization of Langmuir's Theory to Multimolecular
-# Adsorption"*, read here on a 300 ppi crop of journal page 311. What is new is
-# that Langmuir's *own* Case VI closed form already **is** that generalisation,
-# and that his data lie where it cannot be told apart from Case I.
+# Adsorption"*, read here on a 300 ppi crop of journal page 311. That Langmuir's own
+# Case VI contains the BET equation is also known: Swenson and Stadie (*Langmuir*
+# **35**, 5409, 2019, Supporting Information) list BET as the special case of Case VI
+# in which only the first layer differs. This page checks it symbolically against his
+# printed eqs. (29) and (30), and computes how far apart the two equations are at his
+# pressures. Everett, "The case for Langmuir's case VI", *Langmuir* **6**, 1729 (1990),
+# is on the same equation by its title and was not read.
 #
 # ### And one thing this page checked for somebody else
 #
