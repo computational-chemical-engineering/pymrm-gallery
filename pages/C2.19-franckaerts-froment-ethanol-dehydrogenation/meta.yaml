@@ -23,8 +23,8 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 806): Eqs. 2 to 7 (pp. 809-812), Eq. 11 and Table 1 (p. 813),
     Tables 2 and 3 (p. 814), Tables 4 and 5 and Eq. 16 (p. 815), Figs. 6 and 7 (p. 816), Table 6 (p. 817). The paper prints no
-    value of the gas constant. The test of the lines, the readings of Table 6, the three-site, single-site and dissociated-hydrogen
-    laws and the reactor grids are the page's own; the book (pp. 133-136) already rejects adsorption and desorption control
+    value of the gas constant. The test of the lines, the readings of Table 6, the fits of three-site, single-site and dissociated-hydrogen
+    laws (one of them with no adsorption term for acetaldehyde) and the reactor grids are the page's own; the book (pp. 133-136) already rejects adsorption and desorption control
     on these conversions. No PDF and no page image is stored in the repository.
 
 reference_second:
@@ -43,7 +43,7 @@ origin_not_consulted:
     note: "Not on disk; the paper refers to it for its tables of data."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 32
+runtime_seconds: 42
 datasets:
   - franckaerts1964-arrhenius.csv
   - franckaerts1964-tables-1-2-4-5.csv

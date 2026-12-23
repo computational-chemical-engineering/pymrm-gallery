@@ -56,6 +56,7 @@ class Config:
     points: int = 5                 # pressures used in the regression behind Table 1
     reverse: bool = True            # keep the reverse reaction in the refits
     rk_steps: int = 12              # steps of the march used in the refits
+    kr_diss: float = 1.0            # factor on K_R in the law with both adsorption terms and dissociated hydrogen
     x40: float = 0.40               # conversion of the sizing example (CHOSEN)
 
 
@@ -332,13 +333,18 @@ def study_lines(cfg, data):
         allow = 5 * X / 2 + 0.005 + cell
         lo, hi = sorted((abs(E) + s * 5) * X / (abs(m - intercept) - s * (0.005 + cell)) for s in (-1, 1))
         slope = float(np.polyfit(invT, np.log(v), 1)[0])
-        rows.append(dict(table=table, c=c, E=E, m=m, allow=allow, R=E * X / (m - intercept), lo=lo, hi=hi, slope=slope,
+        w = (invT - X) / ((invT - X)**2).sum()      # slope = sum(w ln v), so each cell moves it in the direction of its weight
+        edge = [abs(float(w @ np.log(v + s * cfg.half_cell * np.sign(w)))) for s in (-1, 1)]
+        slo, shi = (abs(E) - 5) / max(edge), (abs(E) + 5) / min(edge)   # R the slope allows, rounding of E' and of the cells
+        rows.append(dict(table=table, c=c, E=E, m=m, allow=allow, R=E * X / (m - intercept), lo=lo, hi=hi, slope=slope, s_lo=slo, s_hi=shi,
                          usual=E * X / cfg.R_usual + intercept - m, line=E * X / cfg.R_line + intercept - m))
     g = lambda k: np.array([r[k] for r in rows])   # noqa: E731
     au, al, allow, R = np.abs(g("usual")), np.abs(g("line")), g("allow"), g("R")
     is_k = np.array([r["c"] == "k" for r in rows])
     ls = np.array([r["table"] in "15" for r in rows])
     es = g("E") / g("slope")
+    allowed = lambda R_g: (g("s_lo") <= R_g) & (R_g <= g("s_hi"))   # noqa: E731
+    edge = lambda R_g: np.minimum(np.abs(R_g / g("s_lo") - 1), np.abs(R_g / g("s_hi") - 1)).min()   # noqa: E731
     return {"rows": rows, "X": X, "c1_closer": int((al < au).sum()), "c1_closer_margin": float(np.abs(al - au).min()),
             "c1_inside_usual": int((au <= allow).sum()), "c1_usual_margin": float(np.abs(au / allow - 1).min()),
             "c1_inside_line": int((al <= allow).sum()), "c1_line_margin": float(np.abs(al / allow - 1).min()),
@@ -346,6 +352,8 @@ def study_lines(cfg, data):
             "R_mean": float(R.mean()), "R_se": float(R.std(ddof=1) / math.sqrt(len(R))), "R_min": float(R.min()),
             "R_max": float(R.max()), "R_corner_lo": float(g("lo").min()),
             "R_ls_mean": float(R[ls].mean()), "R_ls_se": float(R[ls].std(ddof=1) / math.sqrt(ls.sum())),
+            "slope_ok_usual": int(allowed(cfg.R_usual).sum()), "slope_ok_line": int(allowed(cfg.R_line).sum()),
+            "slope_ok_margin": float(min(edge(cfg.R_usual), edge(cfg.R_line))),
             "slope_min": float(es.min()), "slope_max": float(es.max()),
             "slope_rms_usual": float(np.sqrt(((g("E") - cfg.R_usual * g("slope"))**2).mean())),
             "slope_rms_line": float(np.sqrt(((g("E") - cfg.R_line * g("slope"))**2).mean()))}
@@ -637,25 +645,30 @@ def study_table1(cfg, data):
 # Study 5: rival rate laws, all constants refitted
 # ----------------------------------------------------------------------------------------------
 
+BOTH = "two sites, K_R and H2 diss."   # K_R p_R + sqrt(K_S p_S), both adsorption terms
 LAWS = {  # name: (kind, exponent)
-    "two sites": ("sites", 2), "three sites": ("sites", 3), "two sites, H2 dissociated": ("diss", 2),
-    "three sites, H2 dissociated": ("diss", 3), "single site": ("sites", 1), "desorption": ("des", 1), "adsorption": ("ads", 1)}
+    "two sites": ("sites", 2), "three sites": ("sites", 3), "two sites, K_R=0, H2 diss.": ("diss", 2),
+    "three sites, K_R=0, H2 diss.": ("diss", 3), "two sites, K_R and H2 diss.": ("dissK", 2), "single site": ("sites", 1), "desorption": ("des", 1), "adsorption": ("ads", 1)}
 START = {  # ln and slope of k, K_A, K_R + K_S at 250 C
     "sites2": (0.67, 8.1, -0.76, -1.8, 1.2, -4.8), "sites3": (1.2, 8.0, -1.6, -1.4, 0.3, -4.4),
     "sites1": (-0.9, 8.4, 6.3, -7.3, 8.0, -8.4), "diss2": (0.7, 8.0, -0.7, -1.9, 0.6, -6.0),
     "diss3": (1.3, 8.0, -1.5, -1.5, -1.1, -5.6), "des1": (-0.5, -4.8, -0.9, 4.9, 0.4, -13.0), "ads1": (-1.6, 7.5, 0.5, 2.4, -8.0, -20.0)}
 
 
-def rival_constants(q, z):
-    """``k, K_A, K_R + K_S`` at ``z = 1000/T - 1000/523.16`` from ln and slope of each."""
-    return tuple(np.exp(q[2 * i] - q[2 * i + 1] * z) for i in range(3))
+def rival_constants(q, z, nc=3):
+    """``k, K_A, K_R + K_S`` (``nc = 3``) or ``k, K_A, K_R, K_S`` (``nc = 4``) at ``z = 1000/T - 1000/523.16`` from ln and slope of each."""
+    return tuple(np.exp(q[2 * i] - q[2 * i + 1] * z) for i in range(nc))
 
 
 def rival_rate(kind, n, c, P, x, K):  # codehealth: allow params -- one rate law, its constants and one state
     """Rival rate laws (CHOSEN by the page) for pure feed with constants ``c``."""
-    k, KA, KB = c
+    k, KA, *KB = c
     N = 1 + WATER + x
     pA, pR = (1 - x) * P / N, x * P / N
+    if kind == "dissK":   # K_R p_R + sqrt(K_S p_S) with p_S = p_R: every run is a pure feed
+        ads = KA * pA + KB[0] * pR + np.sqrt(KB[1] * pR)
+        return k * KA * (pA - pR**2 / K) / (1 + ads)**n
+    KB = KB[0]
     if kind == "des":
         g = K * pA / np.maximum(pR, 1e-9)
         return k * (g - pR) / (1 + KA * pA + KB * g)
@@ -678,7 +691,8 @@ class Refit:
         Equilibrium constant per run; ``free_K`` refits ``ln K`` and its slope instead.
     """
 
-    def __init__(self, runs, r0, K, T0=273.16, free_K=False):  # codehealth: allow params -- the data and settings of one fit
+    def __init__(self, runs, r0, K, T0=273.16, free_K=False, kr=1.0):  # codehealth: allow params -- the data and settings of one fit
+        self.kr = kr
         self.T, self.P, self.W, self.x = runs.T
         self.z = 1e3 * (1 / (self.T + T0) - 1 / (250 + T0))
         self.K, self.free_K = K, free_K
@@ -686,9 +700,14 @@ class Refit:
         self.z0 = np.repeat([1e3 * (1 / (t + T0) - 1 / (250 + T0)) for t in TEMPS], 5)
         self.P0 = np.tile(P_TOTAL, 6)
 
+    def consts(self, kind, q, z):
+        """Constants at ``z``; ``kr`` scales K_R of the law with both adsorption terms."""
+        c = rival_constants(q, z, 4 if kind == "dissK" else 3)
+        return (c[0], c[1], c[2] * self.kr, c[3]) if kind == "dissK" else c
+
     def march(self, kind, n, q, K, steps=12):  # codehealth: allow params -- one rate law and its constants
         """Conversions by fixed-step RK4 in ``sqrt(W/F_A0)``; a tuple ``q`` holds the constants of each run."""
-        x, h, c3 = np.full_like(self.W, 1e-8), 1 / steps, q if isinstance(q, tuple) else rival_constants(q, self.z)
+        x, h, c3 = np.full_like(self.W, 1e-8), 1 / steps, q if isinstance(q, tuple) else self.consts(kind, q, self.z)
         f = lambda x, u: 2 * u * self.W * rival_rate(kind, n, c3, self.P, np.minimum(np.maximum(x, 0), 0.95), K)   # noqa: E731
         for u in np.arange(steps) * h:
             a = f(x, u)
@@ -700,17 +719,18 @@ class Refit:
     def residual(self, q, kind, n):
         """Logarithmic residuals; the exponent is the last unknown when ``n`` is None."""
         n = q[-1] if n is None else n
-        K = np.exp(q[6] - q[7] * self.z) if self.free_K else self.K
+        j = 8 if kind == "dissK" else 6
+        K = np.exp(q[j] - q[j + 1] * self.z) if self.free_K else self.K
         out = [np.log(np.maximum(self.march(kind, n, q, K), 1e-9) / self.x)]
         if self.r0 is not None:
-            r = rival_rate(kind, n, rival_constants(q, self.z0), self.P0, np.full(30, 1e-8), 1e9)
+            r = rival_rate(kind, n, self.consts(kind, q, self.z0), self.P0, np.full(30, 1e-8), 1e9)
             out.append(np.log(np.maximum(r, 1e-12) / self.r0))
         return np.clip(np.nan_to_num(np.concatenate(out), nan=5.0), -5, 5)
 
     def fit(self, kind, n, start=None):
         """Fit all constants; returns SSE, constants and, with a free exponent, its linearised 95 % half range."""
         q0 = list(start if start is not None else START[f"{kind}{n or 2}"])
-        scale = [0.3, 3.0] * 3
+        scale = [0.3, 3.0] * (4 if kind == "dissK" else 3)
         if self.free_K:
             q0, scale = q0 + [-1.8, 14.0], scale + [0.3, 3.0]
         if n is None:
@@ -750,32 +770,46 @@ def study_rival_sets(cfg, data):
     K_of = lambda runs: off * np.array([data.k_eq(t) for t in runs[:, 0]])   # noqa: E731
     r5, r4 = _rates(cfg, data, "Fig. 5"), _rates(cfg, data, "Fig. 4")
     K43 = np.array([data.k_line(t) for t in data.conv43[:, 0]])
-    sets = [("66 conversions + Fig. 5 rates", Refit(data.conv66, r5, K_of(data.conv66), cfg.T0)),
-            ("the same, K(T) refitted", Refit(data.conv66, r5, K_of(data.conv66), cfg.T0, True)),
-            ("66 conversions + Fig. 4 rates", Refit(data.conv66, r4, K_of(data.conv66), cfg.T0)),
-            ("66 conversions alone", Refit(data.conv66, None, K_of(data.conv66), cfg.T0)),
-            ("43 plotted conversions + Fig. 5 rates", Refit(data.conv43, r5, K43, cfg.T0)),
-            ("the same, K(T) refitted ", Refit(data.conv43, r5, K43, cfg.T0, True))]
+    sets = [("66 conversions + Fig. 5 rates", Refit(data.conv66, r5, K_of(data.conv66), cfg.T0, kr=cfg.kr_diss)),
+            ("the same, K(T) refitted", Refit(data.conv66, r5, K_of(data.conv66), cfg.T0, True, cfg.kr_diss)),
+            ("66 conversions + Fig. 4 rates", Refit(data.conv66, r4, K_of(data.conv66), cfg.T0, kr=cfg.kr_diss)),
+            ("66 conversions alone", Refit(data.conv66, None, K_of(data.conv66), cfg.T0, kr=cfg.kr_diss)),
+            ("43 plotted conversions + Fig. 5 rates", Refit(data.conv43, r5, K43, cfg.T0, kr=cfg.kr_diss)),
+            ("the same, K(T) refitted ", Refit(data.conv43, r5, K43, cfg.T0, True, cfg.kr_diss))]
     table = {}
     for name, f in sets:
         ref = f.fit("sites", 2)
         row = {"two sites": (1.0, ref)}
-        for law in ("three sites", "two sites, H2 dissociated", "three sites, H2 dissociated"):
+        for law in ("three sites", "two sites, K_R=0, H2 diss.", "three sites, K_R=0, H2 diss."):
             q = f.fit(*LAWS[law])
             row[law] = (q["sse"] / ref["sse"], q)
+        q = f.fit(*LAWS[BOTH], start=list(ref["q"][:6]) + [-4.0, 0.0])   # the two-site fit with K_S small
+        row[BOTH] = (q["sse"] / ref["sse"], q)
         row["free"] = f.fit("sites", None)
         table[name] = row
     # one temperature: slopes have no meaning, so only the three constants are free
     b = data.conv29
-    f = Refit(b, None, np.full(len(b), off * K_BOOK), cfg.T0)
+    f = Refit(b, None, np.full(len(b), off * K_BOOK), cfg.T0, kr=cfg.kr_diss)
     f.z = np.zeros(len(b))
     one = {}
-    for law in ("two sites", "three sites", "two sites, H2 dissociated", "three sites, H2 dissociated"):
+    for law in ("two sites", "three sites", "two sites, K_R=0, H2 diss.", "three sites, K_R=0, H2 diss.", BOTH):
         kind, n = LAWS[law]
-        s = least_squares(lambda u: f.residual(np.array([u[0], 0, u[1], 0, u[2], 0]), kind, n),   # noqa: B023
-                          [1.5, -1.0, 1.0], ftol=1e-12, xtol=1e-12, gtol=1e-12, max_nfev=400)
+        u0 = [1.5, -1.0, 1.0] + ([-4.0] if kind == "dissK" else [])
+        s = least_squares(lambda u: f.residual(np.insert(u, np.arange(1, len(u) + 1), 0), kind, n),   # noqa: B023
+                          u0, ftol=1e-12, xtol=1e-12, gtol=1e-12, max_nfev=400)
         one[law] = float(2 * s.cost)
     return {"rival_table": table, "one_T": {k: v / one["two sites"] for k, v in one.items()}}
+
+
+def study_kr_law(cfg, data):
+    """The law with both adsorption terms against two sites on the full set and on the 66 conversions alone (the two claims only)."""
+    K66 = np.array([data.k_eq(t) for t in data.conv66[:, 0]])
+    out = {}
+    for tag, rates in (("kr_diss_66", _rates(cfg, data, "Fig. 5")), ("kr_diss_conv", None)):
+        f = Refit(data.conv66, rates, K66, cfg.T0, kr=cfg.kr_diss)
+        ref = f.fit("sites", 2)
+        out[tag] = f.fit(*LAWS[BOTH], start=list(ref["q"][:6]) + [-4.0, 0.0])["sse"] / ref["sse"]
+    return out
 
 
 def study_rival_laws(cfg, data):
@@ -840,7 +874,7 @@ def study_restated(cfg, data):
 STUDIES = {"lines": study_lines, "fig6": study_fig6, "table6": study_table6, "readings6": study_readings6,
            "rivals6": study_rivals6, "conversions": study_conversions, "numerics": study_numerics, "fig7": study_fig7,
            "conv_readings": study_conv_readings, "table1": study_table1, "rivals": study_rivals,
-           "rival_sets": study_rival_sets, "rival_laws": study_rival_laws,
+           "rival_sets": study_rival_sets, "kr_law": study_kr_law, "rival_laws": study_rival_laws,
            "initial": study_initial, "restated": study_restated}
 
 
@@ -896,10 +930,11 @@ def _claims_rivals(R, cfg):
 
 
 def _claims_sets(R, cfg):
-    t, diss = R["rival_table"], "two sites, H2 dissociated"
+    t, diss = R["rival_table"], "two sites, K_R=0, H2 diss."
     return {"set_fig4": t["66 conversions + Fig. 4 rates"]["three sites"][0], "set_conv": t["66 conversions alone"]["three sites"][0],
             "set_29": R["one_T"]["three sites"], "diss_66": next(iter(t.values()))[diss][0], "diss_66_Kfree": t["the same, K(T) refitted"][diss][0],
-            "diss_43_Kfree": t["the same, K(T) refitted "][diss][0]}
+            "diss_43_Kfree": t["the same, K(T) refitted "][diss][0],
+            "kr_diss_66": next(iter(t.values()))[BOTH][0], "kr_diss_conv": t["66 conversions alone"][BOTH][0]}
 
 
 def _claims_restated(R, cfg):
