@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `D3.10` · **Structures:** `S4`, `S10`, `S5` · **Tier:** T1
 #
-# A packed bed that is fed with cold gas can keep itself hot when the flow direction is reversed every few minutes: the
+# A packed bed that is fed with cold gas can keep itself hot when the flow direction is reversed every 10 to 60 minutes: the
 # solid stores the reaction heat and hands it to the next cold feed. Bunimovich and co-workers modelled SO2 oxidation in
 # such a bed with a vanadium catalyst whose surface state and dissolved SO3 change as slowly as the flow is reversed. This
 # page rebuilds their model from the printed equations and Tables 1 and 2, checks the printed rate constants against
@@ -88,7 +88,7 @@ def say(text, **v):
 # The usual design model takes the catalyst in steady state with the local gas at every moment. Two things in a vanadium
 # melt are slow. The melt dissolves much SO3, with a time scale that the paper estimates as 10 to 200 min (p. 567), and the
 # vanadium complexes change within "several minutes" (p. 567). Both are comparable to the time between reversals. The
-# paper compares a dynamic catalyst with a quasi-steady one, in Table 2 for seven combinations of assumptions, and finds
+# paper compares a dynamic catalyst with a quasi-steady one, in Table 2 for seven combinations of assumptions and in Fig. 11 for three feeds, and finds
 # that catalyst dynamics cause "a conversion decrease at short cycles in the entire concentration range, and at low (3%)
 # sulphur dioxide concentrations in the entire range of cycle periods" (p. 575).
 
@@ -134,7 +134,7 @@ def say(text, **v):
 # - Table 1 lists ε twice, 0.23 in group 4 and 0.4 in group 5; the first is the melt fraction $\varepsilon_L$ (p. 569).
 # - The notation gives "s$^{-1}$ for $k_{-3}$" (p. 579); by the rate law it is $k_{-2}$. It defines $Q_i = E_i - E_{-i}$,
 #   which is negative for a step that releases heat; the page uses $E_{-i}-E_i$.
-# - The factor 120 in $\tau$, $\gamma_D$ and $\gamma_\Theta$ (p. 580) fits no unit of $t_c$; the page uses physical time.
+# - The factor 120 in $\tau$, $\gamma_D$ and $\gamma_\Theta$ (p. 580) holds for $t$ and $\tau_c$ in hours and $t_c$ in minutes, not for $t$ in seconds as the notation has it (p. 579); the page uses physical time.
 # - (6) is written with melt concentrations, but Table 1 has $k$ in (s atm)$^{-1}$: the page uses partial pressures. The
 #   Henry constants of SO2 and O2 are not printed and are then not needed.
 # - Table 2 defines variant 6 as variant 2 without step IV; the text (p. 574) compares it with variant 4. The page follows the table.
@@ -180,6 +180,8 @@ def say(text, **v):
 # the bed in Figs. 5(e) to (h) and the outlet SO3 in Fig. 6(f). Not scored: the rest of the cyclic profiles in Figs. 4(d), 5(e) to (h) and 6(d) to (f); Figs. 7 to 10 (Fig. 7 states a half-cycle of 10 min); Fig. 12 at longer space
 # times and Fig. 13 at other $\kappa$; Fig. 14 (a feed with 0.9 % SO2). Lines 1 and 2 of Fig. 3 (no $\Theta^*$ rule, and
 # $\Theta^*$ = 400 °C) are not reproduced here.
+#
+# The paper also has measurements, which this page does not use: temperature profiles and outlet gases of an experimental reactor (Figs. 1 and 2) and experiment and simulation for 13 reactor cases (Table 3). In the experiments the outlet SO3 rose to no more than 0.07 on the scale of Fig. 3(a), where the feed has 0.06 SO2 (p. 569).
 
 # %%
 FILES = ["bunimovich-1995-table2", "bunimovich-1995-steady-exit", "bunimovich-1995-fig11", "bunimovich-1995-shared-runs",
@@ -342,15 +344,18 @@ for j, q in F11.iterrows():
 _dx, _dt = F11.page_X - F11.conversion_pct, F11.page_T - F11.tmax_C
 F11_ALL = dict(n=len(F11), mean=float(_dx.mean()), X=float(np.sqrt((_dx ** 2).mean())), T=float(np.sqrt((_dt ** 2).mean())), nT=int(_dt.notna().sum()),
                low=float(_dx.min()))
-say("**Compute the equilibrium constant that rate constants imply before you use them: those printed for this model, a packed SO2 converter whose flow direction is "
-    "reversed periodically and whose catalyst has its own dynamic states, give a $K_p$ <<r:.2f>> times the thermodynamic one at 497 °C. With them the model misses the paper's Table 2 "
-    "(the full model and six simplified versions) by <<px:.1f>> conversion points and <<pt:.0f>> K (rms; 6 % SO2, 40 min cycle). Reverse constants <<lo:.1f>> to <<hi:.1f>> times larger, "
-    "read from one steady-state profile of the paper, give <<rx:.1f>> points and <<rt:.0f>> K, but conversion stays <<m:.1f>> points above the paper's Fig. 11 on average (all feeds and periods). "
-    "This repair is not unique, and the wrong input is not identified. With it, the dynamics of catalyst and dissolved SO3 cost <<d3:.1f>> points of conversion at 3 % SO2 and gain <<d9:.1f>> at 9 % "
-    "(40 min cycle): the paper's signs, not its long-cycle gain at 6 %.**\n\n"
-    "These conversions and temperatures come from states on 200 cells that are stored with the page (`variant_sets.py`). One of them is solved again here and compared (Validation).",
+say("**The rate constants that Bunimovich et al. (1995) print for SO2 oxidation with periodic flow reversal do not agree with the equilibrium constant: at 497 °C they imply one "
+    "about <<r:.0f>> times too large.** With them the model misses the paper's Table 2 (6 % SO2, 40 min cycle) by <<px:.1f>> conversion points and <<pt:.0f>> K. "
+    "Reverse constants <<lo:.1f>> to <<hi:.1f>> times larger, read from one of the paper's profiles, bring it to <<rx:.1f>> points and about <<tc:.0f>> K; "
+    "this repair is not unique, and which input is wrong is not known. With it, the slow states of the catalyst cost <<d3:.0f>> points of conversion at 3 % SO2 and gain about <<d9:.0f>> at 9 %, "
+    "the signs of the paper. Compute the implied equilibrium constant before you use a printed set.\n\n"
+    "- On average over all feeds and periods the repaired set's conversion stays <<m:.1f>> points above the paper's Fig. 11.\n"
+    "- The paper's gain of the dynamic catalyst at 6 % SO2 for cycles longer than about 40 min is not reproduced.\n\n"
+    "These conversions and temperatures come from states on 200 cells that are stored with the page (`variant_sets.py`). One of them is solved again here and compared (Validation). "
+    "The independent program of the Validation section gives <<xc:.1f>> points and <<tc:.1f>> K for the same repaired set on 201 nodes, against <<rx:.1f>> points and <<rt:.1f>> K here.",
     r=KP_RATIO[770.0], px=SCORE["printed"][0], pt=SCORE["printed"][1], lo=RATIO.min(), hi=RATIO.max(),
-    rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], m=F11_ALL["mean"], d3=-DX3, d9=DX9)
+    rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], m=F11_ALL["mean"], d3=-DX3, d9=DX9,
+    xc=CHECK.loc["cyc_plateau_rms_X_points", "value"], tc=CHECK.loc["cyc_plateau_rms_T_K", "value"])
 
 # %% [markdown]
 # ### R1. The equilibrium constant in Table 1
@@ -359,18 +364,20 @@ say("**Compute the equilibrium constant that rate constants imply before you use
 #
 # $$K_p = \frac{p_3}{p_1\sqrt{p_2}} = \sqrt{\frac{k_1k_2k_3}{k_{-1}k_{-2}k_{-3}}}$$
 #
-# The reference is $K_p = \exp(11300/T - 10.68)$ atm$^{-1/2}$ (Froment, Bischoff and De Wilde 2011, p. 523).
+# The reference is $K_p = \exp(11300/T - 10.68)$ atm$^{-1/2}$ (Froment, Bischoff and De Wilde 2011, p. 523). Page 523 prints no pressure unit for it; atm is a reading.
 
 # %%
 REFIT = D["refit-scores"]
 T420 = REFIT[REFIT.input == "all constants at 420 C"].iloc[0]
 SCALE_X = max(abs(PX[0] - fig11(0.06, "dynamic", 40)[0]), abs(PX[1] - fig11(0.06, "quasi-steady", 40)[0]))
 SCALE_T = max(abs(PT[0] - fig11(0.06, "dynamic", 40)[1]), abs(PT[1] - fig11(0.06, "quasi-steady", 40)[1]))
+_gap = lambda col, i: PX[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[0] if col == 0 else PT[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[1]     # noqa: E731
+SCALE_X_RMS, SCALE_T_RMS = (float(np.sqrt(np.mean([_gap(c, i) ** 2 for i in (0, 1)]))) for c in (0, 1))
 say("| temperature | Table 1 | Froment et al. | ratio | repaired (R2) over Froment |\n|---|---|---|---|---|\n"
     + "\n".join(f"| {T - M.KELVIN:.0f} °C | {M.kp_rates(M.K_PRINTED, T):.1f} | {M.kp_froment(T):.1f} | {KP_RATIO[T]:.2f} | "
                 f"{M.kp_rates(K_REP, T) / M.kp_froment(T):.2f} |" for T in KP_RATIO)
     + "\n\nThe ratio hardly depends on temperature, because the activation energies are consistent: they give <<q:.0f>> kcal per mol SO2, and the "
-    "reference <<h:.1f>>. So the constants at 770 K do not fit together, not the energies. The page cannot tell which of them is misprinted.\n\n"
+    "reference <<h:.1f>>. So the constants at 770 K do not fit together, not the energies. The page cannot tell which of them is wrong.\n\n"
     "What it means for one adiabatic bed fed at 420 °C, long enough to reach equilibrium: <<xp:.1f>> % conversion and <<tp:.1f>> °C with Table 1, "
     "<<xb:.1f>> % and <<tb:.1f>> °C with $K_p$ of Froment. The paper's own steady state at this inlet (line 1 of Figs. 4 and 6, DIGITISED) ends at "
     "<<xf:.1f>> % and <<tf:.0f>> °C. Its figures therefore belong to other constants than its table.\n\n"
@@ -443,10 +450,10 @@ plt.show()
 # %%
 SO3_PEAK = 6 * float(RUN["fine"]["outs"][:, 3].max())
 say("The outlet SO3 is not steady: the cool outlet end first absorbs it, and when the heat arrives it is released, so that the outlet carries up to "
-    "<<m:.1f>> % SO3 with 6 % SO2 in the feed. The paper draws a lower peak: <<p3:.1f>> % in Fig. 3(a), line 3, and about <<p6:.1f>> % at the outlet in Fig. 6(f) (DIGITISED).\n\n**Table 2 (6 % SO2, 40 min).** The yardstick is the paper itself: Table 2 and Fig. 11 show the same two runs "
-    "(variants 1 and 2) and differ by up to <<sx:.2f>> points and <<st:.0f>> K. The rules below use 1.9 points and 11 K; they were set when "
+    "<<m:.1f>> % SO3 with 6 % SO2 in the feed. The paper draws a lower peak: <<p3:.1f>> % in Fig. 3(a), line 3, and about <<p6:.1f>> % at the outlet in Fig. 6(f) (DIGITISED). The paper's experiments reached no more than 0.07 on the scale of Fig. 3(a) (p. 569).\n\n**Table 2 (6 % SO2, 40 min).** The yardstick is the paper itself: Table 2 and Fig. 11 show the same two runs "
+    "(variants 1 and 2) and differ by up to <<sx:.2f>> points and <<st:.0f>> K (rms <<rxs:.1f>> points and <<rts:.0f>> K). The rules below use 1.9 points and 11 K; they were set when "
     "approximate results of an independent program were known. They are statements about this table, not blind predictions.",
-    m=SO3_PEAK, p3=100 * CYC["so3_outlet_peak"], p6=100 * CYC["so3_outlet_end_profile"], sx=SCALE_X, st=SCALE_T)
+    m=SO3_PEAK, p3=100 * CYC["so3_outlet_peak"], p6=100 * CYC["so3_outlet_end_profile"], sx=SCALE_X, st=SCALE_T, rxs=SCALE_X_RMS, rts=SCALE_T_RMS)
 lines = ["| variant | 1 | 2 | 3 | 4 | 5 | 6 | 7 | rms gap |", "|---|---|---|---|---|---|---|---|---|"]
 for lab, a in (("Table 2, conversion %", PX), ("repaired, 200 cells", FINE["repaired"][0]), ("repaired, 120 cells", XT["plateau"][0]),
                ("printed, 200 cells", FINE["printed"][0]), ("Table 2, $T_{max}$ °C", PT), ("repaired, 200 cells", FINE["repaired"][1]),
@@ -461,7 +468,7 @@ F11_X = np.array([fig11(0.06, m, 40)[0] for m in ("dynamic", "quasi-steady")])
 F11_T = np.array([fig11(0.06, m, 40)[1] for m in ("dynamic", "quasi-steady")])
 FIG11_SCORE = M.rms(FINE["repaired"][0, :2], FINE["repaired"][1, :2], F11_X, F11_T)
 say("Grid error of these levels: on 200 cells the repaired set differs from the independent program by up to <<gx:.1f>> points and <<gt:.0f>> K; from 120 to 200 cells it "
-    "moves by up to <<mx:.1f>> points and <<mt:.0f>> K.\n\nThe repaired set is inside the yardstick (<<a:.1f>> points and <<b:.1f>> K), the printed set is not (<<c:.1f>> and <<d:.0f>>). "
+    "moves by up to <<mx:.1f>> points and <<mt:.0f>> K.\n\nThe repaired set is inside the yardstick (<<a:.1f>> points and <<b:.1f>> K on 200 cells; the independent program gives <<xc:.1f>> points and <<tc:.1f>> K), the printed set is not (<<c:.1f>> and <<d:.0f>>). "
     "**Against the same two runs as drawn in Fig. 11 the repaired set scores <<e:.1f>> points and <<f:.0f>> K, <<v>>**: Fig. 11 has lower conversions than Table 2. "
     "Over all <<n:d>> points of Fig. 11 (3, 6 and 9 % SO2, cycles of 20 to 120 min) the rms gap is <<ax:.1f>> points and <<at:.0f>> K (<<nt:d>> temperatures), and the page's conversion is "
     "<<am:.1f>> points higher on average<<hi>>.\n\n"
@@ -469,7 +476,7 @@ say("Grid error of these levels: on 200 cells the repaired set differs from the 
     "No number of Table 2 entered the readings. But both come from one model, and Table 2 served to choose between moving the reverse and the forward constants.",
     n=F11_ALL["n"], ax=F11_ALL["X"], at=F11_ALL["T"], nt=F11_ALL["nT"], am=F11_ALL["mean"], hi=" and higher at every point" if F11_ALL["low"] > 0 else "",
     gx=GRID_X, gt=GRID_T, mx=np.abs(FINE["repaired"][0] - XT["plateau"][0]).max(), mt=np.abs(FINE["repaired"][1] - XT["plateau"][1]).max(),
-    a=SCORE["repaired"][0], b=SCORE["repaired"][1], c=SCORE["printed"][0], d=SCORE["printed"][1], e=FIG11_SCORE[0], f=FIG11_SCORE[1],
+    a=SCORE["repaired"][0], b=SCORE["repaired"][1], c=SCORE["printed"][0], d=SCORE["printed"][1], e=FIG11_SCORE[0], f=FIG11_SCORE[1], xc=CHECK.loc["cyc_plateau_rms_X_points", "value"], tc=CHECK.loc["cyc_plateau_rms_T_K", "value"],
     v="outside the yardstick for both" if FIG11_SCORE[0] > 1.9 and FIG11_SCORE[1] > 11 else "outside the yardstick for conversion" if FIG11_SCORE[0] > 1.9
     else "outside it for $T_{max}$" if FIG11_SCORE[1] > 11 else "inside it")
 
@@ -500,16 +507,20 @@ def scan_edges(first_only):
 EDGE1, EDGE2 = scan_edges(True), scan_edges(False)
 READINGS = D["reading-scores"].set_index("reading")
 MOVED = READINGS[READINGS.index.str.match(r"plateau (x1|th1|th3|th4) [+-]")]
+F401 = lambda f: REFIT[(REFIT.input == "k-1..k-4 common 401 nodes") & (REFIT.factor == f)].iloc[0][["rms_X_points", "rms_T_K"]].astype(float).to_numpy()     # noqa: E731
+F121 = REFIT[REFIT.input == "k-1..k-4 common"].iloc[0][["rms_X_points", "rms_T_K"]].astype(float).to_numpy()
 _v = lambda s: "yes" if s[0] <= 1.9 and s[1] <= 11 else "conversion only" if s[0] <= 1.9 else "no"     # noqa: E731
 say("| constants, this page's model | 200 cells: conversion, points | $T_{max}$, K | within 1.9 points and 11 K | 120 cells: conversion, points | $T_{max}$, K |\n|---|---|---|---|---|---|\n"
-    + "\n".join(f"| {l} | {SCORE[n][0]:.1f} | {SCORE[n][1]:.1f} | {_v(SCORE[n])} | {SCORE120[n][0]:.1f} | {SCORE120[n][1]:.1f} |" for l, n in (
+    + "\n".join(f"| {l} | {SCORE[n][0]:.1f} | {SCORE[n][1]:.1f} | {_v(SCORE[n])}{', not on finer grids' if n == 'factor3.6' and F401(3.6)[1] > 11 else ''} | {SCORE120[n][0]:.1f} | {SCORE120[n][1]:.1f} |" for l, n in (
         ("Table 1 as printed", "printed"), ("four readings, reverse constants moved (used)", "repaired"),
         ("four readings, forward constants moved", "forward"),
         (f"$k_{{-1}}..k_{{-3}}$ times {F_BAL:.2f}, from $K_p$ of Froment", "balanced"),
         (f"$k_{{-1}}..k_{{-4}}$ times {F_BAL:.2f}", "balanced4"), ("$k_{-1}..k_{-4}$ times 3.6, fitted to Table 2", "factor3.6"),
         (f"$k_{{-1}}$ alone times {V.KM1}, fitted to Table 2", "k-1 x32")))
     + "\n\n- **Thermodynamics alone**, without any reading, does not give both: on $k_{-1}..k_{-3}$ it repairs the conversions but leaves $T_{max}$ too high, on all four reverse constants the reverse happens.\n"
-    "- **One factor of 3.6** on all four reverse constants does as well as four readings by this yardstick. It is a fit to Table 2.\n"
+    "- **One common factor** on all four reverse constants can stay inside this yardstick too, but not the factor that fits the conversions best: 3.6 gives <<x36:.1f>> points and <<t36:.1f>> K on 200 cells, "
+    "and its $T_{max}$ gap to Table 2 grows on finer grids, from <<t121:.1f>> K on 121 nodes to <<t401:.1f>> K on 401 nodes (independent program). A factor of 3.2 gives <<xf32:.1f>> points and <<tf32:.1f>> K on 401 nodes. "
+    "Both are fits to Table 2.\n"
     "- **One constant alone.** Restoring $K_p$ with one reverse constant takes a factor of <<kb:.1f>>. The independent program (121 nodes) gives, for $k_{-1}$ alone at that factor, <<x24:.1f>> points and <<t24:.1f>> K. "
     "**$k_{-1}$ alone, <<f0:.0f>> to <<f1:.0f>> times larger, repairs the conversions too (<<x32:.1f>> points) and misses $T_{max}$ by <<ta:.0f>> to <<tb:.0f>> K** (independent program, 121 nodes), against <<tr:.1f>> K for the four readings on this page's 200 cells. This page's model gives <<kx:.1f>> points and <<kt:.0f>> K for a factor <<kf:d>> on 200 cells. On 120 cells $T_{max}$ is too high, "
     "which hides the failure (<<kt120:.1f>> K, inside the yardstick): the maximum temperature has to be judged on the finer grid. "
@@ -521,7 +532,7 @@ say("| constants, this page's model | 200 cells: conversion, points | $T_{max}$,
     "Pairs of inputs were not tried, so this does not show that only the reverse constants can be wrong.\n"
     "- **The readings** moved one at a time by their reading error give <<x0:.1f>> to <<x1:.1f>> points and <<t0:.1f>> to <<t1:.1f>> K (same program).",
     n=len(BEST1), best=f"$k_{{{BEST1.input.iloc[0][1:]}}}$", bf=BEST1.factor.iloc[0], e=float(BEST1.excess.iloc[0]), x0=MOVED.rms_X_points.min(),
-    x1=MOVED.rms_X_points.max(), t0=MOVED.rms_T_K.min(), t1=MOVED.rms_T_K.max(), kx=SCORE["k-1 x32"][0], kt=SCORE["k-1 x32"][1], kt120=SCORE120["k-1 x32"][1], kf=V.KM1, kb=KB, x24=_kb.rms_X_points, t24=_kb.rms_T_K,
+    x36=SCORE["factor3.6"][0], t36=SCORE["factor3.6"][1], t121=F121[1], t401=F401(3.6)[1], xf32=F401(3.2)[0], tf32=F401(3.2)[1], x1=MOVED.rms_X_points.max(), t0=MOVED.rms_T_K.min(), t1=MOVED.rms_T_K.max(), kx=SCORE["k-1 x32"][0], kt=SCORE["k-1 x32"][1], kt120=SCORE120["k-1 x32"][1], kf=V.KM1, kb=KB, x24=_kb.rms_X_points, t24=_kb.rms_T_K,
     f0=KM_OK.index.min(), f1=KM_OK.index.max(), x32=KM_OK.rms_X_points.max(), ta=KM_OK.rms_T_K.min(), tb=KM_OK.rms_T_K.max(), tr=SCORE["repaired"][1],
     e1=", ".join(EDGE1), e2=", ".join(EDGE2) or "none", fmax=SINGLE.factor.max(), fmin=1 / SINGLE.factor.min())
 
@@ -566,7 +577,7 @@ say("| difference in conversion, points | both dynamic (1-2) | catalyst dynamic 
     "- **Grid error.** The contrasts of the repaired set change by up to <<e:.1f>> points between the two grids and the independent program. <<ins>>\n"
     "- **The signs do not tell the repaired set from the printed one; the levels do.** The repaired constants give all five signs of Table 2 on both grids, but so do the printed constants (<<p:d>> of 5) and the balanced ones "
     "(<<q:d>> of 5), whose levels miss the table. So the signs are no support for the repair. Moving the forward constants gives <<f:d>> of 5.\n"
-    "- **The paper's explanation of the loss:** vanadium that was reduced to V(4+) while its end of the bed was the inlet is slow to reoxidise when that end becomes the outlet (p. 574).",
+    "- **The paper explains the loss in two ways.** V(4+) formed while an end of the bed was the inlet is slow to reoxidise when that end becomes the outlet (variants 2 and 3, p. 574); and sulfite complex collected there decomposes by the reverse of step II and gives SO2 back (variants 5 and 6, pp. 574-575). In this table the catalyst states cost conversion without step IV as well (variants 5 and 6), so V(4+) is not needed for a loss.",
     e=CON_ERR.max(), ins="All five are larger than that error where it applies to them, so their signs are resolved and their sizes are not exact." if CON_INSIDE == 0
     else f"{CON_INSIDE} of the five are smaller than their error and are undecided.", q=SIGNS["balanced ($k_{-1}..k_{-3}$), 120 cells"], f=M.signs_as(stored("forward")[0], PX),
     p=SIGNS["printed, 200 cells"])
@@ -825,8 +836,12 @@ for n in ("printed", "plateau", "balance"):
     claims.value(f"exit420_T_{n}", EXIT[n][1] - M.KELVIN, rtol=1e-6, unit="C")
 claims.value("scale_X", SCALE_X, rtol=1e-6, unit="points", note="Table 2 against Fig. 11, DIGITISED")
 claims.value("scale_T", SCALE_T, rtol=1e-6, unit="K", note="Table 2 against Fig. 11, DIGITISED")
-claims.bound("c2_rms_X", SCORE["repaired"][0], max=1.9, basis=CH, note="C2: repaired set, 200 cells; the paper's own scatter")
-claims.bound("c2_rms_T", SCORE["repaired"][1], max=11.0, basis=CH, note="C2: repaired set, 200 cells; the paper's own scatter")
+claims.value("scale_X_rms", SCALE_X_RMS, rtol=0.02, unit="points", note="rms of the two gaps between Table 2 and Fig. 11, DIGITISED")
+claims.value("scale_T_rms", SCALE_T_RMS, rtol=0.02, unit="K", note="rms of the two gaps between Table 2 and Fig. 11, DIGITISED")
+claims.value("c2_rms_X_check", CHECK.loc["cyc_plateau_rms_X_points", "value"], rtol=0.02, unit="points", note="repaired set, independent program, 201 nodes")
+claims.value("c2_rms_T_check", CHECK.loc["cyc_plateau_rms_T_K", "value"], rtol=0.02, unit="K", note="repaired set, independent program, 201 nodes")
+claims.bound("c2_rms_X", SCORE["repaired"][0], max=1.9, basis=CH, note="C2: repaired set, 200 cells; the largest gap between Table 2 and Fig. 11")
+claims.bound("c2_rms_T", SCORE["repaired"][1], max=11.0, basis=CH, note="C2: repaired set, 200 cells; the largest gap between Table 2 and Fig. 11")
 claims.bound("c2_rms_X_120", SCORE120["repaired"][0], max=1.9, basis=CH, note="C2 on 120 cells")
 claims.bound("c2_rms_T_120", SCORE120["repaired"][1], max=11.0, basis=CH, note="C2 on 120 cells")
 claims.value("c2_rms_X_value", SCORE["repaired"][0], rtol=0.02, unit="points")
@@ -844,6 +859,8 @@ claims.bound("c4_rms_X", SCORE120["balanced"][0], max=1.9, basis=CH, note="C4: k
 claims.bound("c4_rms_T", SCORE120["balanced"][1], min=11.0, basis=CH, note="C4: the same set misses Tmax")
 claims.bound("factor36_rms_X", SCORE120["factor3.6"][0], max=1.9, basis=CH, note="one fitted factor on k-1..k-4")
 claims.bound("factor36_rms_T", SCORE120["factor3.6"][1], max=11.0, basis=CH, note="one fitted factor on k-1..k-4")
+claims.bound("factor36_fine_T", F401(3.6)[1], min=11.0, basis=CH, note="the factor that fits the conversions best, 401 nodes: leaves the yardstick in Tmax")
+claims.bound("factor32_fine_excess", max(F401(3.2)[0] / 1.9, F401(3.2)[1] / 11.0), max=1.0, basis=CH, note="factor 3.2 on k-1..k-4, 401 nodes: larger of the two scores over its limit")
 claims.value("km1_restoring_factor", KB, rtol=1e-6, note="factor on one reverse constant that gives K_p of Froment")
 claims.bound("km1_rms_X", SCORE["k-1 x32"][0], max=1.9, basis=CH, note="k-1 alone times 32, 200 cells: conversions repaired; factor from the scan on Table 2")
 claims.bound("km1_rms_T", SCORE["k-1 x32"][1], min=11.0, basis=CH, note="k-1 alone times 32, 200 cells: misses Tmax")
@@ -902,6 +919,8 @@ def readings(**d):
 
 ROWS = {}
 R_KP = min(M.kp_rates(K_REP, T) / M.kp_froment(T) for T in KP_RATIO)
+ROWS["printed constants instead of the repaired ones, independent program"] = {
+    "c2_rms_X_check": CHECK.loc["cyc_printed_rms_X_points", "value"], "c2_rms_T_check": CHECK.loc["cyc_printed_rms_T_K", "value"]}
 ROWS["repaired constants instead of Table 1"] = {
     "km1_restoring_factor": (M.kp_rates(K_REP) / M.kp_froment(770.0)) ** 2, "kp_ratio_min": R_KP, "kp_ratio_420C": M.kp_rates(K_REP, 693.15) / M.kp_froment(693.15), "kp_ratio_770K": M.kp_rates(K_REP) / M.kp_froment(770.0),
     "kp_ratio_600C": M.kp_rates(K_REP, 873.15) / M.kp_froment(873.15), "exit420_X_printed": 100 * EXIT["plateau"][0],
@@ -914,13 +933,15 @@ ROWS["reading of x1 higher by its error, 0.0003"] = {
 _e4 = M.adiabatic_exit(M.scaled(M.K_PRINTED, F_BAL, (4, 5)))
 ROWS["thermodynamic factor on k-1 and k-2 only"] = {"exit420_X_balance": 100 * _e4[0], "exit420_T_balance": _e4[1] - M.KELVIN}
 ROWS["heat of step III left out"] = {"dT_adiabatic": (10 + 19) / 2 / (M.CP_GAS * M.V0)}
-ROWS["yardstick from variant 1 only"] = {"scale_X": abs(PX[0] - F11_X[0])}
-ROWS["yardstick from variant 2 only"] = {"scale_T": abs(PT[1] - F11_T[1])}
+ROWS["yardstick from variant 1 only"] = {"scale_X": abs(PX[0] - F11_X[0]), "scale_X_rms": abs(PX[0] - F11_X[0])}
+ROWS["yardstick from variant 2 only"] = {"scale_T": abs(PT[1] - F11_T[1]), "scale_T_rms": abs(PT[1] - F11_T[1])}
 _f, _p = SCORE120["forward"], SCORE["printed"]
 ROWS["forward constants moved (120 cells)"] = {
     "c2_rms_X": _f[0], "c2_rms_T": _f[1], "c2_rms_X_120": _f[0], "c2_rms_T_120": _f[1], "c2_rms_X_value": _f[0], "c2_rms_T_value": _f[1],
     "c7_gain": stored("forward")[0, 0] - 100 * EXIT["plateau"][0]}
 ROWS["thermodynamic factor on k-4 too"] = {"c4_rms_X": SCORE120["balanced4"][0], "c4_rms_T": SCORE120["balanced4"][1]}
+ROWS["factor 3.2 instead of 3.6 on 401 nodes"] = {"factor36_fine_T": F401(3.2)[1]}
+ROWS["factor 3.6 instead of 3.2 on 401 nodes"] = {"factor32_fine_excess": max(F401(3.6)[0] / 1.9, F401(3.6)[1] / 11.0)}
 ROWS["factor 1 instead of 3.6"] = {"factor36_rms_X": SCORE120["printed"][0], "factor36_rms_T": SCORE120["printed"][1]}
 _g = REFIT[REFIT.input == "k-1..k-4 common"].iloc[0]
 ROWS["Table 1 as printed instead of k-1 times 32"] = {"km1_rms_X": SCORE["printed"][0], "km1_rms_X_value": SCORE["printed"][0], "km1_rms_T_value": SCORE["printed"][1]}
@@ -991,14 +1012,15 @@ print("claims that a row was aimed at and did not move:", _missed or "none")
 # - **Another variant:** `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3, `Case.step_iv` and `Case.heat_D` switch terms.
 #   Tried on the repaired base case with 60 cells: `f_so3=0` and `heat_D=0` each reach a cyclic state. `f_theta=0` runs but does not settle to a repeating cycle, and
 #   the time step fails with both inertias 0 and with `step_iv=0` and `f_theta=0` together. So keep `f_theta` above 0, as the variants of this page do.
-# - **Limits:** no pellet diffusion, no axial conduction, constant gas properties. The paper itself does not expect "a wide application of the dynamic model for
-#   design" soon, because the parameters of a commercial catalyst are hard to determine (pp. 574-575).
 # - **Related pages:** `I1.7` (reverse flow with an irreversible, quasi-steady rate and the limit of fast reversal), `C1.3` (a redox rate law and a two-stage SO2 converter in steady plug flow),
 #   `D2.6` (what a moving front does after one change of the feed).
 
 # %%
-say("- **Grids:** 120 cells give the conversion to <<a:.1f>> or, for a quasi-steady catalyst, <<b:.0f>> points (see the grid table); use 200 or more for the maximum temperature. For a quasi-steady "
-    "catalyst, and for differences between variants, use `x3_linear=True` (`variant_sets.FINE`) and `Case.variant(i, inertia=0.01)` as well.", a=GRID120["dynamic"], b=GRID120["quasi-steady"])
+EPS_BED = 0.4    # Table 1, group 5: bed porosity
+say("- **Limits:** no pellet diffusion, no axial conduction, constant gas properties. The paper calls the first valid for particles below 1 mm (p. 568) and says that the equations therefore cannot be used "
+    "directly for industrial plants (p. 577); the surface of the base case, <<s:.0f>> 1/m, is that of spheres of about <<d:.0f>> mm. It adds that the parameters of a commercial catalyst are hard to determine (pp. 574-575).\n"
+    "- **Grids:** 120 cells give the conversion to <<a:.1f>> or, for a quasi-steady catalyst, <<b:.0f>> points (see the grid table); use 200 or more for the maximum temperature. For a quasi-steady "
+    "catalyst, and for differences between variants, use `x3_linear=True` (`variant_sets.FINE`) and `Case.variant(i, inertia=0.01)` as well.", a=GRID120["dynamic"], b=GRID120["quasi-steady"], s=BASE.S_sp, d=6 * (1 - EPS_BED) / BASE.S_sp * 1000)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
