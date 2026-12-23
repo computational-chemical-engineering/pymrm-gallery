@@ -1,0 +1,48 @@
+dataset_id: bos1995-table2
+title: 'Table 2 of Bos et al. (1995): rate constants and coke deactivation constants, 450 C'
+status: complete
+source:
+  authors:
+  - Bos, A. N. R.
+  - Tromp, P. J. J.
+  - Akse, H. N.
+  year: 1995
+  title: Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection
+  container: Industrial & Engineering Chemistry Research 34(11), 3808-3816
+  doi: 10.1021/ie00038a018
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  method: table
+  table: Table 2, journal page 3812
+  procedure: Read from the page image at 300 ppi, digit by digit. The numbering of reactions 10 and 11 follows Fig.
+    2, eq 23 and the table; the text of p. 3810 has them the other way round.
+  estimated_error: none (printed digits)
+  resolution: printed digits
+conditions: SAPO-34, 450 C; reactions 8 and 12 carry a factor methanol partial pressure
+columns:
+- name: reaction
+  unit: '-'
+  description: number as in Fig. 2 and Table 2
+- name: reactant
+  unit: '-'
+  description: lump consumed
+- name: product
+  unit: '-'
+  description: lump formed
+- name: k0
+  unit: 1/(h bar), reactions 8 and 12 1/(h bar2)
+  description: rate constant without coke
+- name: k0_sd
+  unit: same
+  description: printed standard deviation
+- name: alpha
+  unit: 1/wt%
+  description: deactivation constant of k = k0 exp(-alpha c)
+- name: alpha_sd
+  unit: 1/wt%
+  description: printed standard deviation; blank where the paper prints n.a.
+redistribution_basis: Numerical values are facts; extracted for scientific research. No figure or page image is
+  reproduced.

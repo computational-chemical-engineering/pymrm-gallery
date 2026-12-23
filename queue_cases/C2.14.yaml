@@ -1,23 +1,26 @@
 id: C2.14
 section: C
-title: Methanol-to-olefins / hydrocarbon pool
 catalog_reference: Gayubo, Bos et al.
 priority: P2
 tier: T2
-structures: ''
 status: unclaimed
+title: "Bos, Tromp and Akse (1995): what a second solids stage does in a methanol-to-olefins fluidised bed"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN BOS, TROMP AND AKSE 1995, ON DISK, READ IN
+  FULL (IECR 34(11) 3808-3816, PAGE = PDF + 3807). RATE LAWS, TABLES 1-2, EQS 1-38 PRINTED; REACTOR RESULTS ARE FIGURES 4-8 EXCEPT 7 MIN
+  AND 8.2 WT% (P. 3815). NOT PRINTED: P* OF THE BEDS, GAS PATH THROUGH TWO STAGES, RESIDENCE TIMES OF THE MARKERS OF FIG. 8 (LEDGER
+  X1-X9). DANCKWERTS 1953 EQ 5 FOR THE AGES. GAYUBO 2000 NOT USED (OTHER CATALYST AND SCHEME, NO COKE LAW).'
+structures: [S2, S7, S11]
 reference:
-  doi: 10.1021/ie990188z
+  authors: ["Bos, A. N. R.", "Tromp, P. J. J.", "Akse, H. N."]
+  year: 1995
+  title: 'Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection'
+  container: Industrial & Engineering Chemistry Research 34(11) 3808-3816
+  doi: 10.1021/ie00038a018
 paper:
-  on_disk: [Bos1995-methanol-to-lower-olefins-kinetics-reactor-IECR34-3808.pdf, Gayubo2000-methanol-to-olefins-SAPO-34-kinetics-IECR39-292.pdf]
+  on_disk: [Bos1995-methanol-to-lower-olefins-kinetics-reactor-IECR34-3808.pdf, Danckwerts1953-continuous-flow-systems-CES2-1.pdf]
   open_access: null
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-23'
 blocker: null
-notes: 'DOI corrected 2026-11-19: Gayubo et al. 2000, Ind. Eng. Chem. Res. (first
-  named in the catalogue); Bos et al. 1995 is 10.1021/ie00038a018. Both are candidate
-  matches by author and topic. The previous DOI was a supporting-information file
-  of an unrelated 2018 paper.'
-updated: '2026-12-13'
-doi_source: crossref-auto
+notes: 'The case file pointed to Gayubo et al. 2000 (10.1021/ie990188z); the model is Bos et al. 1995. Eq 32 omits factors that eq 23
+  prints; the text swaps the numbers of reactions 10 and 11. Eq 38 gives the whole two-stage bed the ages of the leaving catalyst.'
+updated: '2026-12-23'

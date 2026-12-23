@@ -1,0 +1,45 @@
+dataset_id: bos1995-fig8
+title: 'Fig. 8 of Bos et al. (1995): computed ethene selectivity against the average coke content, one and two stages
+  (DIGITISED)'
+status: complete
+source:
+  authors:
+  - Bos, A. N. R.
+  - Tromp, P. J. J.
+  - Akse, H. N.
+  year: 1995
+  title: Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection
+  container: Industrial & Engineering Chemistry Research 34(11), 3808-3816
+  doi: 10.1021/ie00038a018
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  method: digitised
+  figure: Fig. 8, journal page 3815
+  tool: poppler pdftoppm at 300 ppi with numpy and scipy.ndimage (the plan agent's digitising script, kept with
+    the notes outside the repository)
+  procedure: Axes from the frame lines and printed ticks (linear). Marker centres from the bounding box after a
+    morphological opening that removes the lines; curve points from the centres of dark runs along a pixel row or
+    column. No model value was used.
+  estimated_error: +-0.02 wt% in coke, +-0.05 points in selectivity (half a pixel to one pixel)
+  resolution: 300 ppi, the native resolution of the 1-bit scan
+conditions: DIGITISED markers of curves the paper computed, not measurements. 1.7 bar, 450 C, 99 % conversion
+columns:
+- name: stages
+  unit: '-'
+  description: number of solids stages
+- name: tau_cat_min
+  unit: min
+  description: 'total solids residence time, NOT printed in Fig. 8: assigned in the order of the markers, because
+    the one-stage ethene values are those of Fig. 6 at 1, 5, 15, 30 and 60 min; for two stages the same five values
+    are an assumption'
+- name: coke_wt_pct
+  unit: wt%
+  description: mean coke content, abscissa
+- name: S_C2H4
+  unit: wt%
+  description: ethene selectivity
+redistribution_basis: Numerical values are facts; extracted for scientific research. No figure or page image is
+  reproduced.
