@@ -45,3 +45,9 @@ def test_ladder_truncation_matches_stored_value():
     stored = load_claims(PAGE)["caseVI_ladder_20layer_rel"]
     assert abs(err - stored) <= 0.05 * stored
     assert abs(model.theta_caseVI(x, c) / bet - 1) < 1e-14
+
+
+def test_share_above_first_layer_is_the_relative_pressure():
+    """The ladder's share of molecules above the first layer sums to x."""
+    for x in (1.5e-3, 0.2):
+        assert abs(model.share_above_first(x, 200) / x - 1) < 1e-12

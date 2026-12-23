@@ -19,7 +19,8 @@ conditions: >
   line through p/q against p (eq. 32) - not by least squares - and everything to
   their right is computed from them by a printed equation: b' = b/s, N0 = 25.2e15 b/s
   (eq. 37), sigma = 22860 a sqrt(MT) (eq. 38), and beta = N0 divided by a
-  close-packed monolayer count taken from the LIQUID density. Reproducing any of
+  monolayer count taken from the LIQUID density (one molecule per d^2, with d the cube
+  root of the volume per molecule). Reproducing any of
   these columns is reproduction, never validation.
 
   THAT CHAIN IS ALSO WHAT MAKES THE TABLE SELF-CHECKING, and the page uses it that
@@ -60,7 +61,7 @@ columns:
   - {name: b_prime_cu_mm_per_m2, unit: "mm3 per m2", description: "b converted to unit adsorbent area, i.e. b/s"}
   - {name: sigma_s, unit: s, description: "the 'relative life' of an adsorbed molecule, eq. (38)"}
   - {name: N0_e15, unit: "1e15 molecules per cm2", description: "elementary spaces per sq. cm., eq. (37)"}
-  - {name: beta, unit: "-", description: "N0 divided by a close-packed monolayer count computed from the liquid density"}
+  - {name: beta, unit: "-", description: "N0 divided by the number in a layer of cubes with the volume per molecule of the liquid"}
 
 caveat: >
   ALL DERIVED, NONE MEASURED, and the a column in particular is unstable: journal
