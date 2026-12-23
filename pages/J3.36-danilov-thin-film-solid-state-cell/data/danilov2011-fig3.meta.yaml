@@ -1,0 +1,38 @@
+dataset_id: danilov2011-fig3
+title: 'Fig. 3 of Danilov et al. (2011): measured discharge curves and the extrapolated equilibrium voltage'
+status: complete
+source:
+  authors:
+  - Danilov, D.
+  - Niessen, R. A. H.
+  - Notten, P. H. L.
+  year: 2011
+  title: Modeling All-Solid-State Li-Ion Batteries
+  container: Journal of The Electrochemical Society 158(3), A215-A222
+  doi: 10.1149/1.3521414
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vertices of the vector path
+  figure: Fig. 3, journal page A219
+  tool: poppler pdftocairo -svg + digitise_danilov.py (numpy)
+  procedure: The figure is vector graphics. The curves were read from the drawn vector paths before any model was
+    run; every vertex of the drawn path is kept. Axes from a least-squares line through the printed tick marks. The
+    script digitise_danilov.py stays with the page's private build notes and is not in this repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: '+-0.005 uAh/cm2 and +-1 mV (axis fit); path vertices are rounded to about 2 mV and 0.005 to 0.01 uAh/cm2'
+  completeness: 'all vertices of the seven curves'
+conditions: '25 C. MEASURED discharges at 1.6 to 51.2 C (lines); the curve eq is the paper equilibrium voltage, extrapolated by the authors from the same discharges'
+columns:
+- name: c_rate
+  unit: 'C'
+  description: 'discharge rate; eq = equilibrium voltage (green line). Colours assigned by order: 1.6 C highest, 51.2 C lowest'
+- name: q_out_uAh_cm2
+  unit: 'uAh/cm2'
+  description: 'extracted charge'
+- name: voltage_V
+  unit: 'V'
+  description: 'battery voltage against Li'

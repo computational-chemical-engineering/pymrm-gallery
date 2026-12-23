@@ -9176,6 +9176,36 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
+  - id: J3.36
+    slug: danilov-thin-film-solid-state-cell
+    title: "Danilov et al. (2011): a thin-film solid-state Li-ion cell and its recombination constant"
+    description: >-
+      A lithium film, 1.5 um of Li3PO4 and 320 nm of LiCoO2: how much voltage the solid electrolyte costs, why the printed
+      recombination constant does not give the paper's own figures, and what that constant sets.
+    section: J
+    status: planned
+    page: null
+    tier: T2
+    priority: P2
+    structures: [S4, S10]
+    phases: [solid]
+    predicts:
+      - Li-ion concentration profiles in the solid electrolyte
+      - diffusion and migration overpotential of the electrolyte
+      - lithium profile and usable charge of the electrode film
+      - limiting current set by ion-pair dissociation
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Danilov, D.", "Niessen, R. A. H.", "Notten, P. H. L."]
+      year: 2011
+      container: "Journal of The Electrochemical Society 158(3) A215-A222"
+      doi: 10.1149/1.3521414
+    also:
+      - {authors: ["Fabre, S. D.", "Guy-Bouyssou, D.", "Bouillon, P.", "Le Cras, F.", "Delacourt, C."], year: 2012, container: "Journal of The Electrochemical Society 159(2) A104-A115", doi: 10.1149/2.041202jes}
+      - {authors: ["Kazemi, N.", "Danilov, D. L.", "Haverkate, L.", "Dudney, N. J.", "Unnikrishnan, S.", "Notten, P. H. L."], year: 2019, container: "Solid State Ionics 334, 111-116", doi: 10.1016/j.ssi.2019.02.003}
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 3, 8, 11 and 12 taken from the vector paths; Table II as printed."}
+    related: [J3.4, J3.5, J3.17, J3.1]
+
   - id: J3.31
     slug: lifepo4-shrinking-core-electrode
     title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
