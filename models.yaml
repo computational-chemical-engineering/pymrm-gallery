@@ -9283,11 +9283,11 @@ models:
       Verbrugge and co-workers write the open-circuit potential of an insertion electrode as a sum of galleries and
       derive the chemical-potential gradient that a diffusion equation needs. This page rebuilds the model from its
       parameter table, finds that one figure and the appendix use the reciprocal of the width parameter, and solves
-      potential steps on a sphere of Table I graphite with pymrm for one constant lithium-vacancy coefficient. Read
-      as Fick's law, 10 mV steps give a diffusivity that varies about fifty-fold with composition and depends on the
-      direction of the step; dividing a single step, read at half uptake with the surface at equilibrium, by a
+      potential steps on a sphere of Table I graphite with pymrm. Even with one constant lithium-vacancy coefficient,
+      the diffusivity read from 10 mV steps changes with the potential, 39- to 57-fold between 0.05 and 0.25 V, and
+      with the direction of the step. Dividing a single step, read at half uptake with the surface at equilibrium, by a
       weighted mean of the thermodynamic factor returns the constant within 5 %, with x(U) known exactly. A slow surface
-      reaction without any such factor also gives a spread and an asymmetry. No measured diffusivity is compared.
+      reaction without any diffusion resistance gives the same two effects. No measured diffusivity is compared.
     section: J
     status: published
     page: pages/J3.48-msmr-open-circuit-potential/
@@ -9305,12 +9305,16 @@ models:
       year: 2017
       container: "Journal of The Electrochemical Society 164(11), E3243-E3253"
       doi: 10.1149/2.0341708jes
+    reference_secondary:
+      authors: ["Baker, D. R.", "Verbrugge, M. W."]
+      year: 2012
+      container: "Journal of The Electrochemical Society 159(8), A1341-A1350"
+      doi: 10.1149/2.002208jes
+      note: >
+        Flux law and Fick diffusivity. The sphere is Eq. 21 of Baker and Verbrugge (2018, J. Electrochem. Soc. 165(16),
+        A3952-A3964, doi 10.1149/2.0771816jes). Both were read. The weighted mean that corrects a step is of the type
+        of Crank (1956, The Mathematics of Diffusion, section 11.7, p. 256).
     data: {tier: 2, method: table}
-    origin_not_consulted: >
-      Baker and Verbrugge (2012, J. Electrochem. Soc. 159, A1341; ref. 7 of the paper), who described potential-step data
-      on graphite with a Darken factor and one diffusion constant, as the paper reports. Baker and Verbrugge
-      (2018, J. Electrochem. Soc. 165(16), doi 10.1149/2.0771816jes), cited in the documentation of PyBaMM for the
-      diffusion equation in the particle. Neither is on disk and neither was consulted.
     related: [J3.5, J3.17, J3.4, A4.7, J1.7, J1.1]
 
   - id: J4.1

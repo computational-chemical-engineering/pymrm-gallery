@@ -356,6 +356,7 @@ class Config:
     rival_area: float = 3.0                  # defect in the Gauss route of the interface-only case
     rival_k: float = 0.5                     # second rate coefficient of the surface reaction, (x (1 - x))**rival_k
     shift_mV: float = 1.0                    # error of x(U) along the potential axis, both signs, CHOSEN
+    level_dx: float = 0.03                   # error of the occupancy at 0.175 V in the measured-slope study, both signs, CHOSEN
     solver_law: str = "vacancy"              # law of the solver when the correction keeps 'vacancy'
     richardson: bool = True
 
@@ -732,9 +733,57 @@ def study_shift(c, data):
                 shift_charge_min=float(charge.min()), shift_charge_max=float(charge.max()))
 
 
+def chi_mean_measured(U_s, slope, A, B, x_ref, U_ref, f, n=4001):
+    """Linearly weighted mean of chi over one step ``A -> B`` (V) and its ``|dx|``, from a measured slope.
+
+    Parameters
+    ----------
+    U_s, slope : array_like
+        Potentials (V, increasing) and measured ``-dx/dU`` (1/V), taken linear between the points.
+    x_ref, U_ref : float
+        Occupancy at one potential (V), which a slope alone does not give.
+    f : float
+        ``F / (R T)``, 1/V.
+    """
+    U = np.linspace(A, B, n)
+    V = np.linspace(U_s[0], U_s[-1], 20 * n)
+    charge = np.r_[0, np.cumsum(np.diff(V) * (np.interp(V, U_s, slope)[1:] + np.interp(V, U_s, slope)[:-1]) / 2)]
+    x = x_ref - np.interp(U, V, charge) + np.interp(U_ref, V, charge)
+    dx = abs(x[-1] - x[0])
+    y = x * (1 - x) * np.abs(x - x[0]) / dx
+    return 2 * f * abs(B - A) / (n - 1) * (y.sum() - (y[0] + y[-1]) / 2) / dx, dx
+
+
+def study_slope(c, data):
+    """Weighted mean with the measured slope of the Fig. 3 inset over that of Table I, 10 mV steps, 0.145 to 0.205 V.
+
+    ``slope_one``: the ratio itself. ``slope_charge``: the ratio left after ``chi_mean`` of Table I is multiplied by
+    ``dx`` of the isotherm over ``dx`` of the measured curve. The occupancy at 0.175 V is that of Table I;
+    ``slope_level``: the same as ``slope_charge`` with that occupancy ``level_dx`` higher and lower.
+    ``slope_shift``: change of ``chi_mean`` when both potentials move by ``shift_mV``, larger of the two signs.
+    """
+    iso, d = c.iso(), data["fig3"].dropna(subset=[c.fig3_curve])
+    d = d[(d.U_V > 0.145 - 1e-6) & (d.U_V < 0.205 + 1e-6)]
+    top = 0.205 - 0.01 * np.arange(6)
+    A, B = np.r_[top, top - 0.01], np.r_[top - 0.01, top]
+    h, w = c.shift_mV * 1e-3, chi_mean(iso, A, B, c.weight)
+
+    def ratios(level):
+        m, dx = np.array([chi_mean_measured(d.U_V.to_numpy(), d[c.fig3_curve].to_numpy(), a, b,
+                                            float(iso.x(0.175 * iso.f)) + level, 0.175, iso.f) for a, b in zip(A, B)]).T
+        return m / w, m / w * dx / np.abs(iso.x(A * iso.f) - iso.x(B * iso.f))
+    one, rest = ratios(0.0)
+    level = np.concatenate([ratios(v)[1] for v in (c.level_dx, -c.level_dx)])
+    move = np.max([np.abs(chi_mean(iso, A + s, B + s, c.weight) / w - 1) for s in (h, -h)], axis=0)
+    return dict(slope_steps=list(zip(A, B, move, one, rest)), slope_one_min=float(one.min()), slope_one_max=float(one.max()),
+                slope_charge_min=float(rest.min()), slope_charge_max=float(rest.max()),
+                slope_level_min=float(level.min()), slope_level_max=float(level.max()),
+                slope_shift_below3=int((move < 0.03).sum()), slope_shift_margin=float(np.abs(move - 0.03).min()))
+
+
 STUDIES = dict(rounding=study_rounding, shift=study_shift, isotherm=study_isotherm, printed=study_printed, figures=study_figures, ladder=study_ladder,
                half=study_half,                small=study_small, stairs=study_stairs, uptakes=study_uptakes, range=study_range, laws=study_laws,
-               interface=study_interface)
+               interface=study_interface, slope=study_slope)
 
 
 def run(c, names, data):
