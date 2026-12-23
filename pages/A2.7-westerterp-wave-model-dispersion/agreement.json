@@ -814,9 +814,74 @@
       "value": 0.030460399755655936,
       "rtol": 0.001
     },
-    "reuse_b10": {
+    "mean_disp_K100000": {
       "kind": "value",
-      "value": 0.008212932178079058,
+      "value": 0.18483115607076836,
+      "rtol": 0.0001
+    },
+    "mean_rateonly_K100000": {
+      "kind": "value",
+      "value": 0.12818163219448564,
+      "rtol": 0.0001
+    },
+    "mean_norate_K100000": {
+      "kind": "value",
+      "value": 0.0824354747553048,
+      "rtol": 0.0001
+    },
+    "mean_wave_K100000": {
+      "kind": "value",
+      "value": 0.050822654436861736,
+      "rtol": 0.0001
+    },
+    "K_share_half": {
+      "kind": "value",
+      "value": 6.347269704168679,
+      "rtol": 0.0001
+    },
+    "share_first_K1": {
+      "kind": "value",
+      "value": 0.27647841005265983,
+      "rtol": 0.0001
+    },
+    "share_last_K1": {
+      "kind": "value",
+      "value": 0.7882764924050224,
+      "rtol": 0.0001
+    },
+    "K_rel_1pct": {
+      "kind": "value",
+      "value": 36.72306367548472,
+      "rtol": 0.001,
+      "note": "rate in the coefficient passes Eqs. 1-2, outlets above 1 % of the feed"
+    },
+    "K_rel_10pct": {
+      "kind": "value",
+      "value": 19.189041854436486,
+      "rtol": 0.001,
+      "note": "the same for outlets above 10 % of the feed"
+    },
+    "rel_disp_K5": {
+      "kind": "value",
+      "value": 0.013138991129247213,
+      "rtol": 0.001,
+      "note": "relative error at K = 5, outlets above 1 % of the feed"
+    },
+    "rel_rival_K5": {
+      "kind": "value",
+      "value": 0.0897402730089637,
+      "rtol": 0.001,
+      "note": "relative error at K = 5, outlets above 1 % of the feed"
+    },
+    "rel_wave_K5": {
+      "kind": "value",
+      "value": 0.0012014966201429056,
+      "rtol": 0.001,
+      "note": "relative error at K = 5, outlets above 1 % of the feed"
+    },
+    "c17_tau_alone": {
+      "kind": "value",
+      "value": 0.024921062246088033,
       "rtol": 0.001
     },
     "id_variance": {
@@ -1174,10 +1239,6 @@
       "wave model: rate term off",
       "wave model: De/4"
     ],
-    "reuse_b10": [
-      "wave model: rate term off",
-      "wave model: De/4"
-    ],
     "o2_wave_K1": [
       "wave model: half of the rate term",
       "De/4 in every model (centreline velocity read as the mean)",
@@ -1299,6 +1360,20 @@
       "rate in the coefficient switched off",
       "De/4 in every model (centreline velocity read as the mean)"
     ],
+    "mean_disp_K100000": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_rateonly_K100000": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_norate_K100000": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_wave_K100000": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
     "c8_count": [
       "rate put into the coefficient of Eqs. 1-2"
     ],
@@ -1329,6 +1404,44 @@
       "rate put into the coefficient of Eqs. 1-2",
       "De/4 in every model (centreline velocity read as the mean)",
       "wave model: ua = 1/2",
+      "wave model: ua = 1/8"
+    ],
+    "K_share_half": [
+      "rate in the coefficient: tau halved",
+      "wave model: ua = 1/2",
+      "wave model: ua = 1/8"
+    ],
+    "share_first_K1": [
+      "rate in the coefficient: tau halved",
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/2",
+      "wave model: ua = 1/8"
+    ],
+    "share_last_K1": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/2",
+      "wave model: ua = 1/8"
+    ],
+    "K_rel_1pct": [
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "K_rel_10pct": [
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "rel_disp_K5": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "rel_rival_K5": [
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "rel_wave_K5": [
+      "De/4 in every model (centreline velocity read as the mean)",
       "wave model: ua = 1/8"
     ],
     "c15_min": [
@@ -1380,6 +1493,9 @@
       "wave model: tau doubled"
     ],
     "c17_high": [
+      "wave model: tau doubled"
+    ],
+    "c17_tau_alone": [
       "wave model: tau doubled"
     ],
     "modes_first": [

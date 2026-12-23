@@ -43,7 +43,7 @@ origin_not_consulted:
     note: "Not on disk; the paper credits it with Eqs. 21 and 22 for a source term independent of the concentration."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 120
+runtime_seconds: 125
 datasets:
   - check_values.csv
 

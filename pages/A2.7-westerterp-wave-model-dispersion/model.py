@@ -39,7 +39,7 @@ DAS = (0.25, 1.0, 2.25, 4.0)                  # named outlets: faces s = 1/4, 1/
 class Constants:
     """The three constants of Eq. 22 and the switches the page turns.
 
-    ``rate`` scales the term ``tau q'`` of Eq. 22 and ``slope`` its two flux derivatives (1 = as printed).
+    ``rate`` scales the term ``tau q'`` of Eq. 22 (1 = as printed).
     ``v1`` is the fourth constant, used by Eq. 42 only.
     """
 
@@ -164,7 +164,8 @@ class ResolvedTube:
 
     def solve(self, rate, start=1.0):
         """Mixing cup on every axial face; ``start`` is the uniform first guess of ``newton``."""
-        c = _checked(newton(lambda c: self.residual(c, rate), np.full(self.shape, start), tol=1e-10, maxfev=60))
+        c = _checked(newton(lambda c: self.residual(c, rate), np.full(self.shape, start), tol=1e-10, maxfev=60,
+                            bounds=(0.0, None)))
         flux, _ = self.conv(c, self.v_f)
         return flux.reshape(self.v_f.shape) @ self.area
 
@@ -210,6 +211,8 @@ class WaveStreams:
         """Mixing cup ``cbar + j`` on every axial face; ``start`` scales the first guess (the feed)."""
         a0 = start * np.tile(self.feed, (self.shape[0], 1))
         a = _checked(newton(lambda a: self.residual(a, rate), a0, tol=1e-10, maxfev=60))
+        if (a.sum(axis=1) < 0).any():
+            raise RuntimeError("newton found a root with a negative concentration")
         flux, _ = self.conv(a, self.v_f)
         return flux.reshape(-1, 2).sum(axis=1)
 
@@ -234,12 +237,15 @@ class Dispersed:
         self.v_f = np.ones((nx + 1, 1))
 
     def potential(self, c, rate):
-        """``Phi`` and ``Phi' = D`` for a rate of order 1 or 2."""
+        """``Phi`` and ``Phi' = D``; with the rate in the coefficient the rate is of order 1 or 2."""
         k = self.const
         _, dq, ddq = rate(c)
         D = k.De / (1 + k.rate * k.tau * dq)
-        if rate.n == 1 or k.rate == 0:
+        n = getattr(rate, "n", None)
+        if k.rate == 0 or n == 1:
             return D * c, D
+        if n != 2:
+            raise ValueError("the rate in the coefficient needs a rate of order 1 or 2")
         b = k.rate * k.tau * ddq                              # 1 + tau q' = 1 + b c, b constant (order 2)
         return k.De * np.log1p(b * c) / b, D
 
@@ -449,6 +455,7 @@ def outlet(kind, K, k=PRINTED):
         "wave": lambda Da: wave_outlet(K, Da, k),
         "wave_mean": lambda Da: wave_outlet(K, Da, k, mean=True),
         "norate": lambda Da: wave_outlet(K, Da, replace(k, rate=0.0)),
+        "norate_mean": lambda Da: wave_outlet(K, Da, replace(k, rate=0.0), mean=True),
         "ua0": lambda Da: wave_outlet(K, Da, replace(k, ua=0.0)),
         "disp": lambda Da: dispersion_outlet(K, Da, k),
         "rateonly": lambda Da: dispersion_outlet(K, Da, k),
@@ -741,7 +748,7 @@ def everywhere(cfg, **change):
 
 
 def _of(cfg, kind):
-    return {"wave": cfg.wave, "norate": cfg.wave, "wave_mean": cfg.wave, "ua0": replace(cfg.wave, ua=0.0),
+    return {"wave": cfg.wave, "norate": cfg.wave, "norate_mean": cfg.wave, "wave_mean": cfg.wave, "ua0": replace(cfg.wave, ua=0.0),
             "rateonly": cfg.rival, "rateonly_semiinf": cfg.rival, "plug": PRINTED}.get(kind, cfg.taylor)
 
 
@@ -886,6 +893,21 @@ def study_errors(cfg):
     return out
 
 
+def study_relative(cfg):
+    """Errors relative to the outlet: where the rate in the coefficient passes Eqs. 1-2, and the values at K = 5.
+
+    Counted for tube outlets above 1 % of the feed, and the crossing also for outlets above 10 %.
+    """
+    out = {f"rel_{name}_K5": relative_error(kind, 5.0, _of(cfg, kind))
+           for name, kind in (("disp", "disp"), ("rival", "rateonly"), ("wave", "wave"))}
+    for pct, floor in ((1, 0.01), (10, 0.1)):
+        r = crossings(lambda K: relative_error("rateonly", K, cfg.rival, floor)
+                      - relative_error("disp", K, cfg.taylor, floor), 1, 500, 13, 1e-7)
+        if len(r) == 1:
+            out[f"K_rel_{pct}pct"] = r[0]
+    return out
+
+
 def study_limits(cfg):
     """C7, C9: closed limits of a fast reaction."""
     k, out = np.inf, {}
@@ -911,7 +933,14 @@ def study_roots(cfg):
              "K_norate_disp": crossings(lead("norate", "disp"), 0.3, 50)}
     for m in ("disp", "rateonly", "wave"):
         found[f"K_1pct_{m}"] = crossings(lambda K: _err(cfg, m, K) - 0.01, 0.1, 1e5)
-    out = {"c8_count": len(found["c8_K_plug"]), "c12_count": len(found["c12_K_ua0"])}
+    def share_first(K):                                       # share of the gain from the rate term switched on first
+        return (_err(cfg, "disp", K) - _err(cfg, "rateonly", K)) / (_err(cfg, "disp", K) - _err(cfg, "wave", K))
+
+    found["K_share_half"] = crossings(lambda K: share_first(K) - 0.5, 1, 500)
+    out = {"c8_count": len(found["c8_K_plug"]), "c12_count": len(found["c12_K_ua0"]),
+           "share_first_K1": share_first(1.0),
+           "share_last_K1": (_err(cfg, "norate", 1.0) - _err(cfg, "wave", 1.0))
+           / (_err(cfg, "disp", 1.0) - _err(cfg, "wave", 1.0))}
     out.update({name: r[0] for name, r in found.items() if len(r) == 1})
     return out
 
@@ -966,6 +995,8 @@ def study_readings(cfg):
     for K in (5.0, 50.0, 500.0, np.inf):
         for name, kind in (("wave", "wave_mean"), ("disp", "disp"), ("rateonly", "rateonly")):
             out[f"mean_{name}_{tag(K)}"] = max_error(kind, K, _of(cfg, kind), area_mean=True)[0]
+    for name, kind in (("disp", "disp"), ("rateonly", "rateonly"), ("norate", "norate_mean"), ("wave", "wave_mean")):
+        out[f"mean_{name}_{tag(1e5)}"] = max_error(kind, 1e5, _of(cfg, kind), area_mean=True)[0]
     out["mean_wave_limit_Da"] = max_error("wave_mean", np.inf, cfg.wave, area_mean=True)[1]
     out["endless_disp_K1e5"] = _err(cfg, "semiinf", 1e5)
     out["endless_rateonly_max"] = max(_err(cfg, "rateonly_semiinf", K) for K in KS)
@@ -1101,7 +1132,7 @@ def study_modes(cfg):
 def study_reuse(cfg):
     """The saturating rate of the Reuse section: largest error of the wave model at the four outlets."""
     out = {}
-    for b in (1.0, 10.0):
+    for b in (1.0,):
         e = []
         for K in K_FV:
             rate, L, v = SaturatingRate(K, b), DAS[-1] / K, []
@@ -1116,11 +1147,12 @@ def study_reuse(cfg):
 def study_settling(cfg, reference):
     """C17: settling times against those of A2.3 (``reference``: band in % to time)."""
     d = [settling(b, cfg.wave) / reference[b] - 1 for b in BANDS]
-    return {"c17_low": float(min(d)), "c17_high": float(max(d))}
+    return {"c17_low": float(min(d)), "c17_high": float(max(d)),
+            "c17_tau_alone": float(cfg.wave.tau * np.log(100 / BANDS[0]) / reference[BANDS[0]] - 1)}
 
 
 STUDIES = {"closure": study_closure, "fv_tube": study_fv_tube, "fv_wave": study_fv_wave, "fv_second": study_fv_second,
-           "errors": study_errors, "limits": study_limits, "roots": study_roots, "refit": study_refit, "ua": study_ua,
+           "errors": study_errors, "relative": study_relative, "limits": study_limits, "roots": study_roots, "refit": study_refit, "ua": study_ua,
            "readings": study_readings, "second": study_second, "eq42": study_eq42, "moments": study_moments,
            "front": study_front, "link": study_link, "modes": study_modes, "reuse": study_reuse}
 

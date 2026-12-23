@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Westerterp, Dil'man and Kronberg (1995): the wave model for longitudinal dispersion, tested term by term on the laminar tube reactor"
-# description: "Two first-order equations replace the axial dispersion equation. Judged against the resolved laminar tube, the reaction rate in the flux equation carries most of the gain for a fast reaction; the flux derivatives pay at slow reaction and high conversion."
+# description: "Two first-order equations replace the axial dispersion equation. Judged against the resolved laminar tube, the reaction rate in the flux equation carries most of the gain in the mixing-cup outlet of a fast first-order reaction; the flux derivatives pay at slow reaction and high conversion."
 # categories: [sec:A, struct:S5, struct:S6, tier:T2, data:tier6]
 # date: 2026-12-23
 # ---
@@ -112,7 +112,8 @@ def down(x, digits=1):
 # equation with Danckwerts' boundary conditions (`A2.1`), the "SDM" of the paper, and use it for reactors.
 #
 # The paper lists what is wrong with that. The dispersion equation lets a signal travel at infinite speed and
-# upstream, needs a condition at the outlet, and "may be completely inadequate" (p. 2014). Its coefficient
+# upstream, needs a condition at the outlet, and "may provide a fair description in one situation, but may be completely
+# inadequate in another" (p. 2014). Its coefficient
 # comes to depend on the problem, "chemical reaction rates" included (p. 2014, with earlier work by
 # Carbonell and McCoy and by Nigam and Vasudeva). **That Taylor-Aris dispersion fails in a reactor with a fast
 # reaction was therefore known before 1995**: the paper's reference list also has Wissler (1969), "On the
@@ -187,7 +188,7 @@ print(f"lengths scanned for a largest error: Da from {M.LENGTHS[0]:g} to {M.LENG
 # ## The data
 #
 # The paper has no table, figure or measured value, so nothing is digitised. The reference is Eq. 3 itself,
-# solved by the page. One file is loaded: check values computed by an independent script (NumPy, SciPy and
+# solved by the page. One file is loaded: check values computed by a separate script (NumPy, SciPy and
 # SymPy, no pymrm). One set of numbers comes from `A2.3` through its stored claims: the times at which the growth
 # of the variance settles, for a slug with $u_0a/D$ = 50. `A2.3` includes axial molecular diffusion; the
 # comparison in R4 corrects for it.
@@ -244,27 +245,27 @@ assert B["c5_rising"] == len(M.KS) - 1 and (B["c8_count"], B["c12_count"], B["c1
 # ### The message
 
 # %%
-say("**In a laminar tube reactor with a fast first-order reaction, the wave model owes most of its gain over Taylor-Aris dispersion to one term: "
-    "the reaction rate in the flux equation. Taylor-Aris dispersion with Eq. 2 misses the mixing-cup outlet by less than 1 % of the "
-    "feed up to $K = ka^2/D$ = <<k1:.0f>>, but by up to <<d:.1f>> % for a fast reaction, which is outside its range; with the rate in its "
-    "coefficient, $D_e/(1 + ka^2/15D)$, the error is at most <<r:.1f>> %, with the complete wave model at most <<w:.1f>> %, and neither has a fitted number. "
-    "The two flux derivatives pay at slow reaction (<<s:.0f>> times smaller error at $K$ = 5) and at high conversion (relative error "
-    "at most <<hw:.0f>> % against <<hr:.0f>> % while the outlet is above 1 % of the feed), but for a second-order rate from $K$ = <<k2:.0f>> to 500 the "
-    "simpler model is closer (<<o2r:.1f>> % against <<o2w:.1f>> % at $K$ = 500). The price of two velocities is the front: a tracer "
-    "step arrives as two jumps, and from $t$ = <<t1:.3f>> to <<t2:.2f>> $a^2/D$ the Taylor-Aris curve is closer at its worst point.**",
-    k1=down(B["K_1pct_disp"], 0), d=up(100 * B["t_disp_limit"]), r=up(100 * B["t_rateonly_limit"]), w=up(100 * B["t_wave_limit"]),
-    s=down(B["t_rateonly_K5"] / B["t_wave_K5"], 0), hw=up(100 * B["c23_wave"], 0), hr=up(100 * B["c23_rival"], 0),
-    k2=up(B["c22_K"], 0), o2r=100 * B["o2_rival_K500"], o2w=100 * B["o2_wave_K500"], t1=up(B["c19_from"], 3), t2=down(B["c19_to"], 2))
+say("**In a laminar tube reactor with a fast first-order reaction, the wave model gives the mixing-cup outlet to within <<w:.1f>> % of the "
+    "feed, where Taylor-Aris dispersion is off by up to <<d:.0f>> %. Most of that gain comes from one term, the reaction rate in the flux "
+    "equation: Taylor-Aris dispersion with the rate put into its coefficient, $D_e/(1 + ka^2/15D)$, stays within <<r:.1f>> %, and none of the "
+    "three has a fitted number. For an error below 1 % of the feed, Taylor-Aris dispersion is good enough up to $K = ka^2/D$ = <<k1:.0f>>, "
+    "with the rate in its coefficient up to <<k3:.0f>>, and the wave model up to <<k4:.0f>>. The two flux derivatives are needed at high "
+    "conversion or when the area mean is read at the outlet, and they do harm for a fast second-order reaction. The price of two velocities is "
+    "a tracer front that arrives as two jumps.**",
+    w=up(100 * B["t_wave_limit"]), d=100 * B["t_disp_limit"], r=up(100 * B["t_rateonly_limit"]), k1=down(B["K_1pct_disp"], 0),
+    k3=down(B["K_1pct_rateonly"], 0), k4=down(B["K_1pct_wave"], 0))
 say("**Where it holds.** These are largest errors over all lengths, for <<n:d>> rate constants from $K$ = 0.1 to 1e5 and the closed limit of a fast "
     "reaction, with a uniform feed. They are a statement about Eq. 3, which has no axial molecular diffusion. A real tube needs more: it must be many radii "
     "long, $K \\ll Da\\,Pe$, and axial diffusion must be slow against the reaction, $K \\ll Pe^2$, with $Pe = \\bar u a/D$. At $Pe$ = 1000 and "
     "$Da$ = 1 a tube is <<l1:.0f>> radii long at $K$ = 50 and <<l2:.2f>> radii at $K$ = 1e5, so the fast limit is a bound of the equations, not a "
     "design case.\n\n"
     "**One printed constant does not help here.** With $u_a$ = 0 instead of the printed 1/4 the wave model's worst error is <<u0:.2f>> %, not "
-    "<<u4:.2f>> %. For $K \\to \\infty$ every fluid layer reacts on its own, and the exact outlet is an average over the velocity distribution. For "
+    "<<u4:.2f>> %. For $K \\to \\infty$ every fluid layer reacts on its own, and the exact outlet is a velocity-weighted average over the velocity distribution. For "
     "the parabola that distribution is uniform between 0 and $2\\bar u$, so it is symmetric; $u_a$ = 1/4 gives the two velocities a "
-    "skewness of <<sk:.3f>> that it does not have. The printed value earns its place at slow reaction and in the tracer response (R2, R4).",
+    "skewness of <<sk:.3f>> that it does not have. This explains the direction only: the best $u_a$ in this limit is not 0 but negative (R2). "
+    "The printed value gives the smaller error at slow reaction (R2).",
     n=len(M.KS), l1=1.0 * 1000 / 50, l2=1.0 * 1000 / 1e5, u0=100 * B["c7_ua0"], u4=100 * B["c7_wave"], sk=B["c16_wave_t0"])
+assert M.max_error("wave", np.inf, replace(P, ua=-0.1))[0] < B["c7_ua0"]  # the best ua of the fast limit is negative
 
 # %% [markdown]
 # ### R1. The outlet, term by term (first order)
@@ -280,12 +281,17 @@ display(Markdown("Largest outlet error over all lengths, % of the feed:\n\n" + _
 say("- **Fast reaction.** Switched on alone, the rate term takes the limit from <<a:.2f>> to <<b:.2f>> %. The flux derivatives alone make it worse, "
     "<<c:.0f>> %. Both together give <<d:.2f>> %.\n"
     "- **Slow reaction.** At $K$ = 1 each term alone changes the error by less than a third, and both together make it <<e:.0f>> times smaller.\n"
-    "- The gain of one term depends on what is already switched on, so the table is the result and no single share is quoted.\n"
+    "- The gain of one term depends on what is already switched on. For the mixing cup the rate term gives more than half of it in either order "
+    "above $K$ = <<kh:.2f>>; at $K$ = 1 it gives <<s1:.0f>> % when switched on first and <<s2:.0f>> % when switched on last.\n"
     "- Without the rate term the wave model leaves a quarter of the feed unreacted in the fast limit, however long the tube: "
     "$D_e/(\\tau(1+u_a))$ = <<q:.4f>>; at $K$ = 1e5 and $Da$ = 40 the outlet is <<q5:.5f>>. At every scanned $K$ above <<kn:.2f>> "
     "it is worse than Taylor-Aris dispersion.",
     a=100 * B["t_disp_limit"], b=100 * B["t_rateonly_limit"], c=100 * B["t_norate_limit"], d=100 * B["t_wave_limit"],
-    e=down(B["t_disp_K1"] / B["t_wave_K1"], 0), q=B["c9_unreacted"], q5=B["c9_K1e5_Da40"], kn=B["K_norate_disp"])
+    e=down(B["t_disp_K1"] / B["t_wave_K1"], 0), q=B["c9_unreacted"], q5=B["c9_K1e5_Da40"], kn=B["K_norate_disp"],
+    kh=B["K_share_half"], s1=100 * B["share_first_K1"], s2=100 * B["share_last_K1"])
+_gain = B["_scan"]["disp"] - B["_scan"]["wave"]
+assert all(min(B["_scan"]["disp"][i] - B["_scan"]["rateonly"][i], B["_scan"]["norate"][i] - B["_scan"]["wave"][i]) > 0.5 * _gain[i]
+           for i, K in enumerate(M.KS) if K > B["K_share_half"])
 assert all((a > b) == (K > B["K_norate_disp"]) for K, a, b in zip(M.KS, B["_scan"]["norate"], B["_scan"]["disp"]))
 assert max(B["_scan"]["ua0"]) < B["c7_ua0"] and abs(B["_c9_limit"] - B["c9_unreacted"]) < 1e-12
 assert max(1 - B["t_rateonly_K1"] / B["t_disp_K1"], 1 - B["t_norate_K1"] / B["t_disp_K1"]) < 1 / 3
@@ -310,7 +316,8 @@ say("**Reading the right panel.** An error of 1 % is passed at $K$ = <<a:.2f>> b
     "at <<c:.1f>> by the wave model. The first is a reaction time of <<rt:.3f>> $a^2/D$, close to the time that `A2.3` finds for the growth of the variance to come "
     "within 10 % of Taylor's value (<<s:.3f>>). The paper gives the same limit in words: Eq. 11 \"is applicable only for slow spatial variations in and "
     "slow temporal evolutions of the concentration\" (p. 2017). Above $K$ = <<kp:.1f>>, far outside that range, the largest error of Eqs. 1-2 exceeds that of plug "
-    "flow, because with Eq. 2 the model turns into a stirred tank, $1/(1+Da)$. The wave model's error rises with $K$ at every step of the scan, and over the scan "
+    "flow, because $D_ek/\\bar u^2$ grows without bound. With Eq. 2 the model then turns into a stirred tank, $1/(1+Da)$; in an endless tube it does "
+    "worse still (R2). The wave model's error rises with $K$ at every step of the scan, and over the scan "
     "Eqs. 1-2 have at least <<r:.1f>> times its error.",
     a=B["K_1pct_disp"], b=B["K_1pct_rateonly"], c=B["K_1pct_wave"], rt=1 / B["K_1pct_disp"], s=SETTLE[10], kp=B["c8_K_plug"], r=down(B["c6_ratio_min"]))
 
@@ -322,8 +329,14 @@ say("**Reading the right panel.** An error of 1 % is passed at $K$ = <<a:.2f>> b
 # %%
 say("| largest relative error while the outlet is above 1 % of the feed | |\n|---|---|\n| wave model | <<w:.1f>> % |\n"
     "| rate in the coefficient | <<r:.0f>> % |\n| Taylor-Aris, Eqs. 1-2 | <<d:.1f>> times the outlet |\n\n"
-    "Here the flux derivatives matter most. The maxima are over the <<n:d>> rate constants; all three lie at $K$ = 1e5.",
-    w=100 * B["c23_wave"], r=100 * B["c23_rival"], d=B["c23_disp"], n=len(M.KS))
+    "Here the flux derivatives matter most. The maxima are over the <<n:d>> rate constants; all three lie at $K$ = 1e5.\n\n"
+    "Relative to the outlet, for outlets above 1 % of the feed, the rate in the coefficient is worse than plain Eqs. 1-2 below $K$ = <<kr:.1f>>: "
+    "at $K$ = 5 it is off by <<rr:.1f>> %, Eqs. 1-2 by <<rd:.1f>> % and the wave model by <<rw:.2f>> %. The crossing depends on which outlets are "
+    "counted: it lies at $K$ = <<k10:.0f>> for outlets above 10 % of the feed and at <<kr:.1f>> for outlets above 1 %. For a decaying outlet, "
+    "$j \\propto e^{-kx/\\bar u}$, the rate term $\\tau kj$ and the flux derivative $-\\frac54\\tau kj$ nearly cancel, so one without the other "
+    "overshoots.",
+    w=100 * B["c23_wave"], r=100 * B["c23_rival"], d=B["c23_disp"], n=len(M.KS), kr=B["K_rel_1pct"], k10=B["K_rel_10pct"],
+    rr=100 * B["rel_rival_K5"], rd=100 * B["rel_disp_K5"], rw=100 * B["rel_wave_K5"])
 for _m in ("wave", "rateonly", "disp"):
     _v = [M.relative_error(_m, K, M._of(M.C0, _m)) for K in M.KS]
     assert max(_v) == _v[-1]
@@ -371,7 +384,8 @@ _r = "".join(f"| {K} | {B[f'c10_needed_K{K}']:.3f} | {1 / (1 + K / 15):.3f} | {B
 display(Markdown("| $K$ | $D_e$ that gives the outlet at $Da$ = 1, over the printed one | $1/(1+\\tau k)$ | $D_e$ with the smallest largest error | "
                  "its error, % of feed | wave model, not fitted | rate in the coefficient, not fitted |\n|---|---|---|---|---|---|---|\n" + _r))
 say("Refitted for each $K$, Eqs. 1-2 are better than the wave model at $K$ = 500 and about equal at $K$ = 50. The price is a coefficient that changes with the "
-    "rate constant, which is the paper's own objection (p. 2015). Eq. 22 predicts most of that change: the fitted ratio follows $1/(1+\\tau k)$. In an endless tube, "
+    "rate constant, which is the paper's own objection (p. 2015). The same objection applies to $D_e/(1+\\tau k)$, whose coefficient changes with the "
+    "rate constant too. Eq. 22 predicts most of that change: the fitted ratio follows $1/(1+\\tau k)$. In an endless tube, "
     "without the outlet condition, the ratios at $Da$ = 1 are <<a:.3f>>, <<b:.3f>> and <<c:.3f>>. One $D_e$ for all rates from $K$ = 0.5 to 50 (a CHOSEN range) is <<f:.3f>> "
     "times the printed value and leaves <<e:.2f>> %, <<x:.2f>> times the wave model's <<w:.2f>> % there. The rate in the coefficient, with nothing fitted, gives <<r:.2f>> %.",
     a=B["_c10_endless_K5"], b=B["_c10_endless_K50"], c=B["_c10_endless_K500"], f=B["c11_De"], e=100 * B["c11_best"], x=B["c11_ratio"],
@@ -386,13 +400,16 @@ _m = "".join(f"| {'limit' if np.isinf(K) else f'{K:g}'} | " + " | ".join(f"{100 
 display(Markdown("Largest error when the outlet is read as the **area mean** $\\bar c$, % of the feed:\n\n"
                  "| $K$ | wave model | rate in the coefficient | Eqs. 1-2 |\n|---|---|---|---|\n" + _m))
 say("- **Outlet quantity.** Read as the area mean, the wave model's bound becomes <<a:.1f>> % (near the inlet, $Da$ = <<ad:.2f>>). The order of the three models at "
-    "these rates stays the same.\n"
+    "these rates stays the same, but the headline does not hold for this reading: at $K$ = 1e5 the rate term alone takes the error from <<m0:.1f>> "
+    "to <<m1:.1f>> %, the flux derivatives alone to <<m2:.1f>> %, and both together to <<m3:.1f>> %. The paper does not say which quantity is read "
+    "at the outlet.\n"
     "- **Outlet condition of Eq. 1.** In an endless tube instead of Eq. 2, Taylor-Aris dispersion is worse, <<s:.0f>> % at $K$ = 1e5. The model with the rate in "
     "its coefficient has <<r:.2f>> % at worst, so its result does not hang on Eq. 2.\n"
     "- **$u_a$.** The printed 1/4 gives a smaller error than $u_a$ = 0 below $K$ = <<k:.2f>> and a larger one above. With $D_e$ and $\\tau$ kept, the $u_a$ with "
     "the smallest worst error over the scan is <<u:.2f>>, with <<ue:.2f>> %. That is a fit to this reactor, not a constant of the flow.",
     a=up(100 * B["mean_wave_limit"]), ad=B["mean_wave_limit_Da"], s=100 * B["endless_disp_K1e5"], r=100 * B["endless_rateonly_max"],
-    k=B["c12_K_ua0"], u=B["ua_best"], ue=100 * B["ua_best_error"])
+    k=B["c12_K_ua0"], u=B["ua_best"], ue=100 * B["ua_best_error"],
+    m0=100 * B["mean_disp_K100000"], m1=100 * B["mean_rateonly_K100000"], m2=100 * B["mean_norate_K100000"], m3=100 * B["mean_wave_K100000"])
 
 # %% [markdown]
 # ### R3. The constants, and one sign in Eqs. 41-42
@@ -447,16 +464,17 @@ ax[2].legend(fontsize=8)
 fig.tight_layout()
 plt.show()
 say("- **Worst point.** The wave model is the worse of the two from $t$ = <<a:.4f>> to <<b:.3f>> $a^2/D$ (two crossings between 0.0151 and 3). From <<s:.2f>> on, that includes times at which Taylor's "
-    "result already holds within 10 %. The paper expects this: two velocities \"may not appear particularly realistic\" (p. 2023).\n"
+    "result already holds within 10 %. The paper says of its two derivations that they \"may not appear particularly realistic since real particles "
+    "will obviously have a continuous distribution of their longitudinal velocity\" (p. 2023); it does not say that a front suffers from it.\n"
     "- **Area.** At all 12 times tested, from 0.03 to 3, the area between the wave curve and the tube curve is smaller, at most <<c:.3f>> times that of Eq. 1.\n"
     "- **Variance.** The wave model's variance is <<v0:.4f>> of the tube's at $t \\to 0$ (15/16), at least <<v:.3f>> of it at the 40 times scanned from 0.002 to 0.8, and below it at each. "
     "At $t$ = 0.1 Eq. 1 has <<vd:.2f>> times the tube's variance and puts <<u:.1f>> % of the step upstream of the feed point.\n"
     "- **Skewness.** A uniform release starts symmetric. The wave model starts at <<k0:.3f>>, and its skewness is above the tube's at all 60 times scanned from 0.002 to 20; the tube's "
     "largest value is <<k1:.4f>> at $t$ = <<kt:.4f>>.\n"
-    "- **Settling.** The growth of the wave model's variance settles as $\\exp(-t/\\tau)$. The five settling times of `A2.3` follow from $\\tau$ alone to within 2 %, "
-    "<<l:.1f>> to <<h:.1f>> %, all early.",
+    "- **Settling.** The growth of the wave model's variance settles as $\\exp(-t/\\tau)$. The five settling times of `A2.3` follow from $\\tau$ and the axial diffusion of that page's slug to within 2 %, "
+    "<<l:.1f>> to <<h:.1f>> %, all early (from $\\tau$ alone the 10 % time is <<ta:.1f>> % late).",
     a=B["c19_from"], b=B["c19_to"], s=SETTLE[10], c=up(B["c18_ratio_max"], 3), v0=15 / 16, v=down(B["c15_min"], 3), vd=CV["var_disp_over_tube_t0.1"], u=100 * B["upstream"],
-    k0=B["c16_wave_t0"], k1=B["c16_tube_max"], kt=B["c16_tube_max_t"], l=100 * B["c17_low"], h=100 * B["c17_high"])
+    k0=B["c16_wave_t0"], k1=B["c16_tube_max"], kt=B["c16_tube_max_t"], l=100 * B["c17_low"], h=100 * B["c17_high"], ta=100 * B["c17_tau_alone"])
 
 # %% [markdown]
 # ### R5. Why a poor front can give a good reactor
@@ -596,7 +614,14 @@ SPEC = [  # (name, kind, options)
     ("modes_first", "bound", lim("40 against 56 Legendre modes, first order", "tolerance", max=1e-7)),
     ("modes_second", "bound", lim("28 against 40, second order, K = 500", "tolerance", max=1e-8)),
     ("modes_front", "bound", lim("32 against 44, front at t = 0.06", "tolerance", max=1e-9)),
-    ("reuse_b1", "value", V(1e-3)), ("reuse_b10", "value", V(1e-3)),
+    ("reuse_b1", "value", V(1e-3)),
+    *[(f"mean_{m}_K100000", "value", V(1e-4)) for m in ("disp", "rateonly", "norate", "wave")],
+    ("K_share_half", "value", V()), ("share_first_K1", "value", V(1e-4)), ("share_last_K1", "value", V(1e-4)),
+    ("K_rel_1pct", "value", dict(rtol=1e-3, note="rate in the coefficient passes Eqs. 1-2, outlets above 1 % of the feed")),
+    ("K_rel_10pct", "value", dict(rtol=1e-3, note="the same for outlets above 10 % of the feed")),
+    *[(f"rel_{m}_K5", "value", dict(rtol=1e-3, note="relative error at K = 5, outlets above 1 % of the feed"))
+      for m in ("disp", "rival", "wave")],
+    ("c17_tau_alone", "value", V(1e-3)),
     ("id_variance", "bound", dict(max=1e-10, basis="identity", structural=True, note="tau De = mean g1^2 by Eq. 23")),
     ("id_third", "bound", dict(max=1e-9, basis="identity", structural=True, note="6 De tau ua by Eq. 23")),
 ]
@@ -640,14 +665,14 @@ ROWS = [  # (label, configuration, studies rerun)
     ("wave model: rate term off", wave(rate=0.0), ("fv_second", "errors", "limits", "refit", "link", "reuse")),
     ("wave model: half of the rate term", wave(rate=0.5), ("errors", "second")),
     ("rate in the coefficient switched off", replace(C0, rival=M.TAYLOR), ("fv_second", "errors", "limits", "second", "readings")),
-    ("rate in the coefficient: tau halved", replace(C0, rival=replace(P, tau=1 / 30)), ("errors", "roots")),
-    ("rate put into the coefficient of Eqs. 1-2", replace(C0, taylor=P), ("errors", "limits", "roots", "readings", "second")),
-    ("De/4 in every model (centreline velocity read as the mean)", EV(C0, De=1 / 192), ("errors", "limits", "roots", "refit", "readings", "second", "moments")),
+    ("rate in the coefficient: tau halved", replace(C0, rival=replace(P, tau=1 / 30)), ("errors", "roots", "relative")),
+    ("rate put into the coefficient of Eqs. 1-2", replace(C0, taylor=P), ("errors", "limits", "roots", "readings", "second", "relative")),
+    ("De/4 in every model (centreline velocity read as the mean)", EV(C0, De=1 / 192), ("errors", "limits", "roots", "refit", "readings", "second", "moments", "relative")),
     ("wave model: De/4", wave(De=1 / 192), ("reuse",)),
     ("wave model: De 20 % high", wave(De=1.2 / 48), ("ua",)),
     ("wave model: ua = -1/4", wave(ua=-0.25), ("errors", "front")),
     ("wave model: ua = 1/2", wave(ua=0.5), ("roots",)),
-    ("wave model: ua = 1/8", wave(ua=0.125), ("roots", "second", "front")),
+    ("wave model: ua = 1/8", wave(ua=0.125), ("roots", "second", "front", "relative")),
     ("wave model: ua = 0", wave(ua=0.0), ("moments",)),
     ("fast limits judged on the area mean", replace(C0, area_mean=True), ("limits",)),
     ("De fitted to Eqs. 1-2 instead of the tube", replace(C0, refit_truth="disp"), ("refit",)),
@@ -707,18 +732,18 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %%
 _c, _ = M.closure(200, nu=0)
 say("- **Which model for a laminar tube, first order, outlet as mixing cup.** For an error below 1 % of the feed: Eqs. 1-2 with the printed $D_e$ up to $K$ = <<a:.0f>>; "
-    "$D_e/(1+\\tau k)$ up to <<b:.0f>>, a one-line change to an existing dispersion model; the wave model up to <<c:.0f>>. Beyond that, or for a relative error at high conversion, "
+    "$D_e/(1+\\tau k)$ up to <<b:.0f>>, a one-line change to an existing dispersion model (not for a relative error: below $K$ = <<kr:.1f>> it is worse "
+    "there than Eqs. 1-2, for outlets above 1 % of the feed); the wave model up to <<c:.0f>>. Beyond that, or for a relative error at high conversion, "
     "solve the tube: `ResolvedTube` on its finest grid took under a second per case in the runs above.\n"
     "- **Another rate law.** Pass an object that returns $q, q', q''$ to `ResolvedTube(L).solve(rate)` and `WaveStreams(L).solve(rate)`. `Dispersed` with the rate in the coefficient takes "
     "`PowerRate` of order 1 or 2 only. Example, run here: $q = kc/(1 + bc)$ (`SaturatingRate`), $K$ = 5, 50, 500, four outlets up to $Kx$ = 4. The wave model's largest error is <<r1:.2f>> % of "
-    "the feed for $b$ = 1, above the bound for first order, and <<r2:.2f>> % for $b$ = 10. At $b$ = 10 it is <<r3:.2f>> % with the rate term off, so there the term does "
-    "not matter: check the rate law before relying on it.\n"
+    "the feed for $b$ = 1, above the bound for first order, so the bounds of this page do not carry over to another rate law: solve the tube "
+    "once before relying on the wave model.\n"
     "- **Another flow.** `closure(nr, nu=0)` gives the constants between parallel planes, $D_e$ = <<d:.6f>>, $\\tau$ = <<t:.5f>>, $u_a$ = <<u:.4f>> (half-width as length; exact 2/105, 1/10, -4/33). "
     "Another profile needs its cell means in `closure`. The comparison with a resolved channel was not made.\n"
     "- **A tracer front before about $a^2/2D$:** neither one-dimensional curve gives its shape. At $t$ = 0.1 the wave curve is off by <<fw:.2f>> of the step at its worst point and Eq. 1 by <<fd:.2f>>.\n"
     "- **Related pages:** `A2.1` (the boundary conditions of Eq. 2), `A2.3` (Taylor-Aris dispersion and when it starts to hold), `A2.5` and `A2.6` (dispersion in packed beds).",
-    a=down(B["K_1pct_disp"], 0), b=down(B["K_1pct_rateonly"], 0), c=down(B["K_1pct_wave"], 0), r1=100 * B["reuse_b1"], r2=100 * B["reuse_b10"],
-    r3=100 * M.study_reuse(replace(C0, wave=replace(P, rate=0.0)))["reuse_b10"], d=_c.De, t=_c.tau, u=_c.ua,
+    a=down(B["K_1pct_disp"], 0), b=down(B["K_1pct_rateonly"], 0), c=down(B["K_1pct_wave"], 0), r1=100 * B["reuse_b1"], kr=B["K_rel_1pct"], d=_c.De, t=_c.tau, u=_c.ua,
     fw=CV["front_sup_wave_t0.1"], fd=CV["front_sup_disp_t0.1"])
 assert max(abs(_c.De * 105 / 2 - 1), abs(_c.tau * 10 - 1), abs(_c.ua * 33 / 4 + 1)) < 1e-4
 
