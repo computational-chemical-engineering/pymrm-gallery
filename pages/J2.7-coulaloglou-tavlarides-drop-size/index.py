@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Coulaloglou and Tavlarides (1977): drop breakage and coalescence in a stirred vessel"
-# description: "The Coulaloglou-Tavlarides breakage and coalescence kernels in a steady population balance for a continuous-flow stirred vessel, asked whether the paper's N^(-6/5) scaling for the maximum stable drop size holds for d32 in its model, curves and data over its range of impeller speeds."
+# description: "The Coulaloglou-Tavlarides breakage and coalescence kernels in a steady population balance for a continuous-flow stirred vessel: the paper derives N^(-6/5) for the maximum stable drop size from breakage, and over its impeller speeds d32 follows a flatter power, in the rebuilt model and in the data of its Fig. 3; in the model coalescence flattens it."
 # categories: [sec:J, struct:S11, tier:T0, data:tier6, phase:liquid-liquid]
 # date: 2026-11-24
 # ---
@@ -22,19 +22,21 @@
 #
 # **Catalog ID:** `J2.7` · **Structures:** `S11` (population balance) · **Tier:** T0
 #
-# Coulaloglou and Tavlarides wrote down a breakage frequency, a daughter distribution, a
-# collision frequency and a film-drainage coalescence efficiency for drops in locally
-# isotropic turbulence, put them in a population balance for a continuous-flow stirred
-# vessel, and fitted four constants to drop sizes and coalescence frequencies measured in
-# a 12 l vessel. From the breakage frequency alone they derive, for the maximum stable drop
-# size where the exponential of eq. 14 dominates, $d_{max} \sim N^{\ast -6/5}$ (p. 1291), the
-# exponent of the classical $d_{32}/D \propto We^{-0.6}$; the paper does not name $d_{32}$,
-# but assumes this exponent for the drops available for coalescence (p. 1292). This page
-# rebuilds the model from the paper alone (it prints no physical properties, no feed and
-# no counting convention, and the page fixes each from the paper's own printed numbers),
-# solves the steady population balance, and asks whether $d_{32}$ in the model, its printed
-# curves and its data follows $N^{\ast -6/5}$ over the paper's own range of 190 to 310 rpm,
-# and if not, which process moves the exponent.
+# Coulaloglou and Tavlarides (1977) put breakage and coalescence rates for drops in a stirred
+# vessel in one population balance. From the exponential term of the breakage rate they derive
+# that the maximum stable drop size falls with impeller speed as $N^{\ast -6/5}$ (p. 1291).
+# **Over the speeds and the three holdups of their Fig. 3 the Sauter mean diameter $d_{32}$ falls
+# less steeply, with an exponent of $-1.16$ to $-1.08$ in the rebuilt model and $-1.11$ to $-1.06$
+# in the data.** In the rebuilt model breakage alone gives $-1.41$, steeper than $-6/5$, and
+# coalescence flattens it. The paper prints no physical properties, so the page sets two property
+# groups from the paper's printed numbers and chooses the size of the feed drops.
+#
+# The kernels are a breakage frequency, a daughter distribution, a collision frequency and
+# a film-drainage coalescence efficiency for drops in locally isotropic turbulence, with four
+# fitted constants. The exponent $-6/5$ is that of the classical
+# $d_{32}/D \propto We^{-0.6}$. The page solves the steady population balance of the
+# continuous-flow vessel, and compares the exponent in the model, in its printed curves and in
+# the data.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -109,18 +111,22 @@ def say(text, **v):
 # In a stirred liquid-liquid dispersion the drop size distribution is set by breakage in
 # the turbulent eddies, by coalescence of colliding drops, and, in a continuous-flow
 # vessel, by the residence time. Coulaloglou and Tavlarides (1977) gave each process a
-# kernel from inertial-subrange turbulence and a population balance that couples them; the
-# kernels are still the default in many population-balance codes. Their breakage
-# frequency gives, for the largest drops, the scaling they quote on p. 1291: "$d_{max}
-# \sim N^{-6/5}$ which is in accordance with the data reported in the literature", derived
-# for $d_{max}$ where the exponential of eq. 14 dominates. The page asks whether the
+# kernel from inertial-subrange turbulence and a population balance that couples them. Their
+# breakage frequency gives, for the largest drops, the scaling they quote on p. 1291:
+# "$d_{max} \sim N^{-6/5}$ which is in accordance with the data reported in the literature",
+# derived for $d_{max}$ where the exponential of eq. 14 dominates. They do not state it for
+# $d_{32}$, but assume the same exponent for the drops available for coalescence (p. 1292).
+# The page asks whether the
 # scaling holds for $d_{32}$ in the paper's own model, curves and data. It does not
 # repeat the aggregation kinetics of `J2.6` (Smoluchowski, constant kernel) or the fixed
 # pivot discretisation of `J2.4`, which it uses and cites.
 #
-# Not covered: spatial (two-region) models, Fig. 5 and the comparison with Ross and
-# with Mlynek and Resnick, the light-transmittance method, and the measured histograms
-# of Fig. 2.
+# Not covered: spatial (two-region) models, the comparison with Ross and with Mlynek and
+# Resnick (Fig. 5), the light-transmittance method, and the measured histograms of Fig. 2.
+# The paper's own points in Fig. 5 are not used either. It draws the data at $\phi$ = 0.10 again,
+# but the two at 280 and 310 rpm read about 0.02 mm lower than in Fig. 3, so that a slope
+# through its five points is steeper and does not exclude $-6/5$. The caption of Fig. 2 (0.255 mm at
+# 310 rpm) agrees with Fig. 3.
 
 # %% [markdown]
 # ## The published model
@@ -147,6 +153,7 @@ def say(text, **v):
 # | symbol | code | meaning |
 # |---|---|---|
 # | $N^{\ast}$ | `n` | impeller speed, rev/s |
+# | $\theta$ | `theta` | residence time, min; $g$, $\lambda h$ (per pair of drops) and $\omega_v$ in min$^{-1}$ (A2) |
 # | $\phi$ | `phi` | dispersed-phase holdup |
 # | $S = \sigma/\rho_d$ | `s` | group in $g$, cm$^3$/s$^2$ |
 # | $X = \mu_c\rho_c/\sigma^2$ | `x` | group in $\lambda$, s$^3$/cm$^4$ |
@@ -166,23 +173,27 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# The constants are read from the printed-numbers file (strings, as printed). The paper
-# prints no interfacial tension, densities or viscosity, no feed distribution and no
-# tank diameter; the page works with the groups $S$ and $X$ and states each choice:
+# The constants are read from the printed-numbers file (strings, as printed). The liquids
+# are water (continuous) and kerosene-dichlorobenzene (dispersed); for details the paper
+# points to its refs. 10 and 11, which were not available for this page. It prints no
+# interfacial tension, densities, viscosity or tank diameter, and not the mean and spread of
+# its Gaussian feed (eq. 32); the page works with the groups $S$ and $X$ and states each choice:
 #
-# - **A1 counts per vessel.** The notation gives $N$ as the "total number of drops" and
-#   $h$, $F$ in s$^{-1}$, and eq. 34 divides by $V_T\phi$: $C_3$ carries the vessel volume.
+# - **A1 counts per vessel.** Page 1290 defines $N$ as the total number of drops in the vessel,
+#   and eq. 34 divides by $V_T\phi$: $C_3$ carries the vessel volume.
 #   The reading per cm$^3$ ($C_3/V_T$) is computed beside it and is a break row.
-# - **A2 time unit.** $\theta$ = 10 in the time unit of eqs. 36 and 37 (s$^{-1}$ with $N^{\ast}$
-#   in rev/s, as the notation prints); only this reproduces Fig. 1 (R4). The steady state
-#   depends on $g\theta$ and $h\theta$ alone, so this equals $\theta$ = 10 s, or $C_1$ and $C_3$
-#   sixty times smaller at 10 min; the paper does not say which. $\theta$ = 600 (reading A)
-#   is carried beside it.
+# - **A2 time unit.** The paper gives the residence time as 10 min (p. 1294, caption of Fig. 1)
+#   and the axis of Fig. 4 in min$^{-1}$, but its notation list gives $\theta$ in s and every
+#   frequency in s$^{-1}$. The page takes $\theta$ = 10 min and reads the frequencies of eqs. 36
+#   and 37 in min$^{-1}$, with $N^{\ast}$ in rev/s. This meets the breakage peak of Fig. 1a, which
+#   $\theta$ = 600 misses by a factor of more than three (R4). $\theta$ = 600 s with the printed
+#   $C_1$ and $C_3$ in s$^{-1}$ (reading A) is carried beside it.
 # - **A3 $S$ calibrated** so that $d_{32}$ equals the printed calculated 0.250 mm of Fig. 2.
 # - **A4 $X$ from the printed 6 % efficiency** of p. 1295, with its one-digit rounding band.
-# - **A5 feed** Gaussian in volume, mean diameter 1 mm, standard deviation 0.1 of the mean
-#   volume; material under A2; R3 and R5 give its band.
-# - **A6 grid** pivots $x_k = x_1 2^{k/q}$, $x_1 = 10^{-8}$ cm$^3$ (27 µm), 17 doublings.
+# - **A5 feed** Gaussian in volume (eq. 32), mean diameter 1 mm, standard deviation 0.1 of the
+#   mean volume; material under A2; R3 and R5 give its band.
+# - **A6 grid** pivots $x_k = x_1 2^{k/q}$, $x_1 = 10^{-8}$ cm$^3$ (27 µm), 17 doublings (to
+#   1.36 mm; a feed above the last pivot enters at that pivot).
 # - **A7** the daughter distribution normalised on $[0, v']$ instead of the printed 2.4.
 
 # %%
@@ -221,7 +232,7 @@ class Cfg:
     pn: object = field(default_factory=lambda: PN)
     over: tuple = ()          # Params overrides ((field, value), ...)
     q: int = 8                # production grid
-    unit: float = 1.0         # model omega_v (1/s) times unit before a comparison with the paper
+    unit: float = 1.0         # model omega_v times unit before a comparison with the paper (1/min; reading A, in 1/s: 60)
     est: tuple = ()           # reading of the pp. 1295-1296 estimates
     lam6: float = None        # efficiency of p. 1295; None: the printed 6 %
     d0: float = 0.1           # feed mean diameter, cm
@@ -240,9 +251,11 @@ class Cfg:
     bdf_span: float = 60.0    # BDF horizon in residence times
     march_rtol: float = 1e-12  # convergence of the marching iteration: largest change per sweep over the largest entry
     march_inc: float = 1e-3   # the paper's stop rule of the marching iteration (p. 1293): relative change per increment
-    theta_unit: float = 1.0   # theta = theta_min times this, in the time unit of eqs. 36 and 37 (60: reading A)
+    theta_unit: float = 1.0   # theta = theta_min times this (60: reading A, theta in s)
     fig1: object = field(default_factory=lambda: FIG1)
-    feeds: tuple = (0.06, 0.2)   # feed mean diameters (cm) of the feed band, beside d0
+    feeds: tuple = (0.06, 0.2)   # feed mean diameters (cm) of the feed band, beside d0; above the last pivot: at that pivot
+    reuse_vol: float = 2.0    # vessel volume of the reuse check over V_T
+    reuse_c3: float = 1.0     # factor on the C3 of the reuse check
 
 
 def params(cfg):
@@ -255,12 +268,13 @@ def params(cfg):
 
 C0 = Cfg()
 P0 = params(C0)
-CA = replace(C0, theta_unit=60.0)   # reading A: theta = 10 min as 600 in the kernels' time unit
+CA = replace(C0, theta_unit=60.0)   # reading A: the printed C1 and C3 taken per second, theta = 600 s
 PT = params(CA)                     # the test condition T of the check values runs at reading A
 say("Printed constants: $C_1$ = <<C1:g>>, $C_2$ = <<C2:g>>, $C_3$ = <<C3:g>> cm$^{-3}$, "
     "$C_4$ = <<C4:g>> cm$^{-2}$; $D$ = <<D:g>> cm, $V_T$ = <<VT:g>> cm$^3$, "
-    "$\\theta$ = <<th:g>> in the time unit of eqs. 36 and 37 (reading A: <<tha:g>>).",
-    C1=P0.C1, C2=P0.C2, C3=P0.C3, C4=P0.C4, D=P0.D, VT=P0.VT, th=P0.theta, tha=PT.theta)
+    "$\\theta$ = <<th:g>> min (reading A: <<tha:g>> s). For a calculation in seconds: "
+    "$C_1/60$ = <<c1s:.2g>>, $C_3/60$ = <<c3s:.2g>> cm$^{-3}$, with $C_2$ and $C_4$ unchanged.",
+    c1s=P0.C1 / 60, c3s=P0.C3 / 60, C1=P0.C1, C2=P0.C2, C3=P0.C3, C4=P0.C4, D=P0.D, VT=P0.VT, th=P0.theta, tha=PT.theta)
 
 # %% [markdown]
 # ## The data
@@ -268,13 +282,15 @@ say("Printed constants: $C_1$ = <<C1:g>>, $C_2$ = <<C2:g>>, $C_3$ = <<C3:g>> cm$
 # Four files, each with a `.meta.yaml` sidecar: the printed numbers (constants, captions,
 # the vessel data and the estimates of pp. 1295 and 1296, kept as strings); the symbols
 # and model lines of Fig. 3 ($d_{32}$ against $N^{\ast}$, reading error ±0.0012 mm); those of
-# Fig. 4 ($\omega_v$ against $N^{\ast}$, log axis printed in mn$^{-1}$, reading error ±0.7 %);
+# Fig. 4 ($\omega_v$ against $N^{\ast}$, log axis in min$^{-1}$, reading error ±0.7 %);
 # and the theory curve of Fig. 2 to 0.495 mm. No dataset is borrowed from another page.
 # Two reading notes from the sidecars: the top frame line of Fig. 3 is labelled "0 50" but
 # sits one tick spacing above 0.48 on the ladder, and the tick ladder is used; one Fig. 4
 # symbol at 220 rpm has an undecidable shape and is kept as `unassigned`, outside every
 # series. The paper fitted $C_1$ to $C_4$ to these same Figs. 3 and 4 data at
-# $\phi$ = 0.05 (p. 1294), so agreement with them is not a validation of the model.
+# $\phi$ = 0.05 (p. 1294), so agreement with them is not a validation of the model. The factor
+# $(1+\phi)$ was added after a first attempt did not fit the data over the entire holdup range (p. 1294), so the
+# other holdups are not an independent test either.
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(10, 4))
@@ -288,7 +304,7 @@ for phi, mk in zip(("0.05", "0.10", "0.15"), ("^", "o", "s")):
     ax[1].semilogy(s4.N_nominal_rpm, s4.omega_axis_per_min, mk)
     ax[1].semilogy(l4.N_read_rpm, l4.omega_axis_per_min, "-", lw=0.8, color="gray")
 ax[0].set(xlabel="N* (rpm)", ylabel="d32 (mm)", title="Fig. 3 as read (gray: model lines)")
-ax[1].set(xlabel="N* (rpm)", ylabel="omega_v (axis unit)", title="Fig. 4 as read")
+ax[1].set(xlabel="N* (rpm)", ylabel="omega_v (1/min)", title="Fig. 4 as read")
 ax[0].legend()
 plt.tight_layout()
 plt.show()
@@ -357,7 +373,7 @@ def check_values():
     v = float(volume(0.025))
     cv["T_h_pair_d0.25mm"] = float(collision_frequency(v, v, NT, PHIT))
     cv["T_lambda_d0.25mm"] = float(efficiency(v, v, NT, PHIT, X6))
-    dm = d_max(NT, PHIT, ST)
+    dm = d_max(NT, PHIT, ST, PT)
     ystar = float(breakage_group(volume(dm), NT, PHIT, ST))
     cv["T_dmax_g_theta_1_cm"], cv["T_y_at_dmax"] = dm, ystar
     cv["T_contour_exponent_closed"] = contour_exponent(ystar)
@@ -721,6 +737,12 @@ def part_fig1(cfg, p, M):
                       octaves=cfg.octaves)
         M[f"r4_fig1a_brk_peak_v{suf}"], M[f"r4_fig1a_brk_peak_height{suf}"] = fig1_peak(m, m.breakage_only(), *FIG1_WINDOW)
         y, _ = m.solve()
+        if not suf:      # gamma(v) of eq. 4 against the reads of Fig. 1b, both per minute
+            gm = f1[(f1.panel == "1b") & (f1.kind == "gamma_curve")]
+            vg = gm.v_mm3.to_numpy(float)
+            rg = np.interp(vg * 1e-3, m.x, m.K @ y) / gm.value.to_numpy(float)
+            M["r4_fig1b_gamma_max_ratio"] = float(rg.max())
+            M["_gamma"] = (vg[0], rg[0], vg[rg.argmax()])
         M[f"r4_fig1a_coal_peak_v{suf}"], M[f"r4_fig1a_coal_peak_height{suf}"] = fig1_peak(m, y, *FIG1_WINDOW)
     rd = {k: f1[(f1.panel == "1a") & (f1.kind == k)].iloc[0] for k in ("breakage_peak", "coalescence_peak")}
     M["r4_fig1a_brk_peak_v_read"], M["r4_fig1a_brk_peak_height_read"] = float(rd["breakage_peak"].v_mm3), float(rd["breakage_peak"].value)
@@ -825,7 +847,20 @@ def part_ladder(cfg, p, M):
     M["v3_S_grid_shift"] = o["extrapolated"] / s - 1
 
 
-ALL = ("closed", "fig1", "cal", "r2", "sweep", "local", "fig2", "valid", "ladder")
+def part_reuse(cfg, p, M):
+    """Reuse: the Fig. 2 point in a similar vessel of another volume; N*^3 D^2, holdup and theta kept."""
+    s, x, V = M["_S"], M["r1_X"], cfg.reuse_vol * p.VT
+    f = cfg.reuse_vol ** (1 / 3)      # length ratio of the two vessels
+    n, phi = num(cfg.pn, "fig2_N_rpm") / 60, num(cfg.pn, "fig2_phi")
+
+    def d32(c3):
+        m, y, _ = pbe(cfg.q, n * f ** (-2 / 3), phi, s, x, p=replace(p, VT=V, D=p.D * f, C3=c3), x1=cfg.x1, d0=cfg.d0, octaves=cfg.octaves)
+        return m.stats(y)["d32"] * 10
+    M["reuse_24l_d32_mm"] = d32(p.C3 * p.VT / V * cfg.reuse_c3)
+    M["_reuse_kept"], M["_reuse_divided"] = d32(p.C3), d32(p.C3 / V)
+
+
+ALL = ("closed", "fig1", "cal", "r2", "sweep", "local", "fig2", "valid", "ladder", "reuse")
 
 
 def study(cfg, parts=ALL):
@@ -841,27 +876,31 @@ def study(cfg, parts=ALL):
     if "_S" not in M:
         return M
     for name, fn in (("r2", part_closed_r2), ("sweep", part_sweep), ("local", part_local),
-                     ("fig2", part_fig2), ("valid", part_valid), ("ladder", part_ladder)):
+                     ("fig2", part_fig2), ("valid", part_valid), ("ladder", part_ladder),
+                     ("reuse", part_reuse)):
         if name in parts:
             fn(cfg, p, M)
     return M
 
 
-READ_A = ("r3_S", "r3_omega_v_ratio", "r3_omega_v_band_lo", "r3_omega_v_band_hi", "r2_y_min", "r2_y_max",
+READ_A = ("r3_S", "r2_y_min", "r2_y_max",
           *(f"r2_slope_{f:.2f}" for f in PHIS), "r4_fig3_max_dev_mm", "r4_fig3_n_inside",
           "r4_fig2_frac_above_04_model", *(f"r5_m_full_{f:.2f}" for f in PHIS),
           *(f"r5_shift_coal_{f:.2f}" for f in PHIS))
 
 
 def study_page(cfg, parts=ALL + ("readA", "feeds")):
-    """study, plus reading A (theta sixty times longer) and the feed band (cfg.feeds)."""
+    """study, plus reading A (theta in s, frequencies in 1/s) and the feed band (cfg.feeds)."""
     M = study(cfg, parts)
     if "readA" in parts:
-        MA = study(replace(cfg, theta_unit=60.0 * cfg.theta_unit), ("closed", "cal", "r2", "sweep", "fig2"))
+        MA = study(replace(cfg, theta_unit=60.0 * cfg.theta_unit, unit=60.0 * cfg.unit),
+                   ("closed", "cal", "r2", "sweep", "fig2"))
         for k in READ_A:
             for k_ in (k, k + "__margin"):
                 if k_ in MA:
                     M[k_.replace(k, k + "_readA")] = MA[k_]
+        if "r3_omega_v_ratio" in MA:      # omega_v in 1/s times 60 over the printed value, per minute
+            M["r3_omega_v_per_min_ratio_readA"], M["_omA"] = MA["r3_omega_v_ratio"], MA["r3_omega_v"]
     if "feeds" in parts and "_S" in M:
         Mf = [M] + [study(replace(cfg, d0=d0), ("closed", "cal", "sweep")) for d0 in cfg.feeds]
         for k in ("r3_omega_v_ratio", *(f"r5_m_full_{f:.2f}" for f in PHIS)):
@@ -893,7 +932,10 @@ say("The paper's estimates (pp. 1295, 1296), reproduced: $C_4$ <<a:.4g>> cm$^{-2
     "without the Rotta factor the text names), <<c3r:.1f>> times the fitted $C_3$. "
     "$C_2/c_1$ is <<h2:.2f>> half-units and $C_1 c_5$ <<h1:.2f>> half-units from the printed "
     "0.15 and 2.65, so the fit implies $c_1$ = <<c1:.3f>> and $c_5$ = <<c5:.2f>>, against "
-    "the text's \"of the order one\".",
+    "the text's \"of the order one\". This follows the paper, which compares the constants as if "
+    "the frequencies were in s$^{-1}$; with frequencies in min$^{-1}$ (A2) $c_5$ is <<c5m:.0f>> "
+    "and the ratio for $C_3$ is <<c3m:.0f>>.",
+    c5m=60 * M["r1_c5_implied"], c3m=60 * M["r1_C3_est_over_fitted"],
     a=M["r1_C4_est_h1000"], b=M["r1_C4_est_h500"], n=M["r1_C4_est_n_reproduced"],
     br="yes" if M["r1_C4_bracket_holds"] else "no", c3=M["r1_C3_est"], c3h=M["r1_C3_est_half_units"],
     c3r=M["r1_C3_est_over_fitted"], h2=M["r1_C2_est_half_units"], h1=M["r1_C1_est_half_units"],
@@ -909,16 +951,16 @@ say("The printed 6 % efficiency of p. 1295 fixes $X = \\mu_c\\rho_c/\\sigma^2$ =
 # %%
 say("At 310 rpm and $\\phi$ = 0.10, $d_{32}(S)$ = 0.250 mm has <<n:d>> root on $S$ = 10 "
     "to 400 cm$^3$/s$^2$: $S$ = <<s:.4f>> on $q$ = 8 (grid shift of $S$ to the extrapolated "
-    "value <<gs:.1e>>). There the model gives $\\omega_v$ = <<om:.4f>> s$^{-1}$, "
+    "value <<gs:.1e>>). There the model gives $\\omega_v$ = <<om:.4f>> min$^{-1}$, "
     "<<r:.4f>> times the printed calc 1.026 (<<hu:.0f>> half-units); over the rounding band of "
     "the 6 % the ratio runs from <<lo:.4f>> to <<hi:.4f>>, so the printed value lies "
-    "<<inb>> the band. Recalibrated at feed mean diameters of <<f1:g>> and <<f2:g>> mm the ratio runs "
-    "from <<flo:.4f>> to <<fhi:.4f>>: the unprinted feed moves it. Counted per cm$^3$ "
+    "<<inb>> the band. Recalibrated at feed mean diameters of <<f1:g>> and <<f2:g>> mm (the latter enters at the last "
+    "pivot, <<xl:.2f>> mm) the ratio runs from <<flo:.4f>> to <<fhi:.4f>>: the unprinted feed moves it. Counted per cm$^3$ "
     "($C_3/V_T$), the calibration gives $S$ = <<spv:.2f>> and $\\omega_v$ = <<opv:.3e>>, "
-    "<<rpv:.3e>> times the printed value: counts per vessel is the only reading that reaches "
-    "it. Under reading A ($\\theta$ = <<tha:g>>) $S$ is <<sa:.4f>> and $\\omega_v$ "
-    "<<ra:.4f>> times the printed value, <<inba>> its band (<<loa:.4f>> to <<hia:.4f>>): the "
-    "one printed number that favours A. "
+    "<<rpv:.3e>> times the printed value: of the two, only counts per vessel, the paper's own definition, comes near it. "
+    "Under reading A ($\\theta$ = <<tha:g>> s, frequencies in s$^{-1}$) $S$ is <<sa:.4f>> and "
+    "$\\omega_v$ is <<oa:.3f>> s$^{-1}$, or <<oam:.1f>> min$^{-1}$: <<ra:.1f>> times the printed "
+    "value, which is per minute (Fig. 4 shows the same point on a min$^{-1}$ axis). "
     "Newton converged from the breakage-only state (residual below 1e-10 of the largest "
     "feed entry, here <<res:.0e>>).",
     n=M["r3_n_roots"], s=M["r3_S"], gs=M["v3_S_grid_shift"], om=M["r3_omega_v"],
@@ -926,15 +968,15 @@ say("At 310 rpm and $\\phi$ = 0.10, $d_{32}(S)$ = 0.250 mm has <<n:d>> root on $
     hi=M["r3_omega_v_band_hi"], inb="inside" if M["r3_printed_in_band"] else "outside",
     f1=C0.feeds[0] * 10, f2=C0.feeds[1] * 10, tha=PT.theta, flo=M["r3_omega_v_ratio_feed_lo"], fhi=M["r3_omega_v_ratio_feed_hi"],
     spv=M["r3_pv_S"], opv=M["r3_pv_omega_v"], rpv=M["r3_pv_omega_v_ratio"],
-    sa=M["r3_S_readA"], ra=M["r3_omega_v_ratio_readA"], loa=M["r3_omega_v_band_lo_readA"],
-    hia=M["r3_omega_v_band_hi_readA"],
-    inba="inside" if M["r3_omega_v_band_lo_readA"] <= 1 <= M["r3_omega_v_band_hi_readA"] else "outside",
+    sa=M["r3_S_readA"], ra=M["r3_omega_v_per_min_ratio_readA"], oa=M["_omA"], oam=60 * M["_omA"],
+    xl=float(diameter(C0.x1 * 2.0**C0.octaves)) * 10,
     res=max(M["_r3_newton_residual"], 1e-12))
 say("Breakage alone at the same $S$ gives $d_{32}$ = <<b:.4f>> mm: coalescence multiplies "
-    "$d_{32}$ by <<f:.3f>>. Moving the feed mean diameter to 0.6 or 2 mm, or its spread to "
+    "$d_{32}$ by <<f:.3f>>. Moving the feed mean diameter to 0.6 mm or to the last pivot (<<xl:.2f>> mm), or its spread to "
     "0.3, moves $d_{32}$ by at most <<fd:.1e>>; halving $x_1$ or doubling $x_n$ moves "
     "$d_{32}$ and $\\omega_v$ by at most <<dm:.1e>>.",
-    b=M["r3_d32_brk_mm"], f=M["r3_coal_factor"], fd=M["r3_feed_max_change"], dm=M["r3_domain_max_change"])
+    b=M["r3_d32_brk_mm"], f=M["r3_coal_factor"], fd=M["r3_feed_max_change"], dm=M["r3_domain_max_change"],
+    xl=float(diameter(C0.x1 * 2.0**C0.octaves)) * 10)
 
 # %% [markdown]
 # ### R2: breakage alone, the closed form
@@ -966,11 +1008,15 @@ say("Fig. 1 (caption constants, no $(1+\\phi)$ damping, $\\phi$ = <<phi:g>>, $N^
     "$S$ = <<s:.2f>> cm$^3$/s$^2$ when the plotted numbers are the kernel's own values. A free fit "
     "with an intercept puts the intercept <<t1:.1f>> standard errors from zero; read as $g$ in "
     "s$^{-1}$ shown per minute (times 60), <<t60:.1f>> standard errors. The line $f = 1/\\theta$ "
-    "lies at <<fl:g>> on the same axis. At this $S$ ($q$ = 16, the A5 feed) the breakage-only "
+    "with $\\theta$ = 10 min lies at <<fl:g>> on the same axis, so the axis is per minute (its label is printed as mm$^{-1}$). At this $S$ ($q$ = 16, the A5 feed) the breakage-only "
     "volume density peaks at <<bv:.4f>> mm$^3$ with <<bh:.1f>> mm$^{-3}$ under A2, at <<bva:.4f>> "
     "with <<bha:.1f>> under reading A; Fig. 1a reads <<rbh:.1f>> at <<rbv:.4f>>. With coalescence "
     "the peak is <<ch:.1f>> at <<cv:.4f>> under A2 and <<cha:.1f>> at <<cva:.4f>> under reading A, "
-    "against the read <<rch:.1f>> at <<rcv:.4f>>. Fig. 1 fixes the time unit: A2.",
+    "against the read <<rch:.1f>> at <<rcv:.4f>>. The breakage peak and $g(v)$ "
+    "decide for A2. The coalescence frequency $\\gamma(v)$ (eq. 4) of Fig. 1b, with $X$ from R1, is "
+    "met at <<g0v:.3f>> mm$^3$ (<<g0:.2f>> times the read) but overestimated at larger volumes, by a "
+    "factor <<gx:.2f>> at <<gxv:.3f>> mm$^3$; cause not established.",
+    g0v=M["_gamma"][0], g0=M["_gamma"][1], gx=M["r4_fig1b_gamma_max_ratio"], gxv=M["_gamma"][2],
     phi=num(PN, "fig1_phi"), n=num(PN, "fig1_N_rps"), ng=M["r4_fig1b_n_reads"], s=M["r4_fig1b_S"],
     t1=M["r4_fig1b_icpt_t_kernel"], t60=M["r4_fig1b_icpt_t_x60"], fl=M["r4_fig1b_f_line_read"],
     bv=M["r4_fig1a_brk_peak_v"], bh=M["r4_fig1a_brk_peak_height"],
@@ -985,7 +1031,7 @@ say("Fig. 3: the reconstruction ($S$ from R3, nothing else fitted, $q$ = 8 and 1
     "(reading A: <<da:.4f>>). At the Fig. 2 point the printed line itself reads <<l2:.4f>> mm "
     "against the calibration target <<t2:.3f>> mm, <<le:.1f>> reading errors apart. Fig. 4 (lines read from "
     "197 to 296 rpm, compared at 220, 250 and 280 rpm): relative deviations of the <<n49:d>> points from <<d4min:.4f>> to <<d4:.3f>> against the ±0.7 % reading error, mean "
-    "ratio model (s$^{-1}$) to line <<r4:.3f>>, largest deviation <<d4:.3f>>.",
+    "ratio model to line <<r4:.3f>>, largest deviation <<d4:.3f>>.",
     n=M["r4_fig3_n_inside"], n3=M["r4_fig3_n_points"], n49=M["r4_fig4_n_points"],
     d=M["r4_fig3_max_dev_mm"], d4min=M["r4_fig4_min_rel_dev"], na=M["r4_fig3_n_inside_readA"],
     da=M["r4_fig3_max_dev_mm_readA"], l2=M["r4_fig3_line_at_fig2_mm"], t2=M["r3_d32_target_mm"],
@@ -1011,7 +1057,7 @@ for phi, mk, c in zip(PHIS, ("^", "o", "s"), ("C0", "C1", "C2")):
     d4 = FIG4[(FIG4.phi == f"{phi:.2f}") & (FIG4.kind == "symbol")]
     ax[1].semilogy(d4.N_nominal_rpm, d4.omega_axis_per_min, mk, color=c)
 ax[0].set(xlabel="N* (rpm)", ylabel="d32 (mm)", title="Fig. 3: solid model, dotted printed lines")
-ax[1].set(xlabel="N* (rpm)", ylabel="omega_v (1/s; figure: axis unit)", title="Fig. 4")
+ax[1].set(xlabel="N* (rpm)", ylabel="omega_v (1/min)", title="Fig. 4")
 ax[0].legend(fontsize=7)
 ax[2].plot(*M["_fig2"], label="model, q = 32")
 ax[2].plot(FIG2.d_mm, FIG2.A_per_mm, ".", label="printed theory curve (read)")
@@ -1099,7 +1145,7 @@ say("**V3 refinement** ($q$ = 4 to 64 at the Fig. 2 point): orders of $d_{32}$ <
     "<<b:.3f>>, of $\\omega_v$ <<c:.3f>> to <<d:.3f>>, of $\\omega_n$ <<e:.3f>> to <<f:.3f>>, of the "
     "calibrated $S$ <<g:.3f>> to <<h:.3f>> (theory 2); the finest difference of $d_{32}$ is "
     "<<k:.1e>> times its round-off companion (the finest level re-solved with splu). "
-    "Extrapolated: $d_{32}$ = <<l:.8f>> cm, $\\omega_v$ = <<m:.6f>> s$^{-1}$, $S$ = <<n:.5f>>.",
+    "Extrapolated: $d_{32}$ = <<l:.8f>> cm, $\\omega_v$ = <<m:.6f>> min$^{-1}$, $S$ = <<n:.5f>>.",
     a=M["v3_d32_order_min"], b=M["v3_d32_order_max"], c=M["v3_omega_v_order_min"], d=M["v3_omega_v_order_max"],
     e=M["v3_omega_n_order_min"], f=M["v3_omega_n_order_max"], g=M["v3_S_order_min"], h=M["v3_S_order_max"],
     k=M["v3_finest_over_roundoff"], l=M["v3_d32_ext"], m=M["v3_omega_v_ext"], n=M["v3_S_ext"])
@@ -1205,11 +1251,12 @@ def data_row(label, fig, mask, col, factor, parts=("closed", "cal", "sweep")):
 NOLAD = tuple(p_ for p_ in ALL if p_ not in ("ladder", "local"))
 DEFECTS = [
     ("counts per cm3 (C3 / V_T)", replace(C0, over=(("per_volume", True),)), NOLAD),
-    ("omega_v read in 1/min", replace(C0, unit=60.0), ("closed", "cal", "sweep")),
+    ("omega_v taken as 1/s, times 60 for 1/min", replace(C0, unit=60.0), ("closed", "cal", "sweep")),
     ("constant of eq. 26 unity in the C4 estimate", replace(C0, est=(("contact", "unity"),)), ("closed",)),
     ("Rotta factor in the C3 estimate", replace(C0, est=(("rotta_in_c3", True),)), ("closed",)),
     ("c2 = 1/2 in eq. 9", replace(C0, est=(("c2", "1/2"),)), ("closed",)),
     ("eps = epsbar in the impeller region", replace(C0, est=(("cutter", 1.0),)), ("closed",)),
+    ("24 l vessel with C3 divided by its V_T", replace(C0, reuse_c3=1 / P0.VT), ("closed", "cal", "reuse")),
     ("eq. 25 exponent 2 for 4", replace(C0, over=(("shape_power", 2.0),)), NOLAD),
     ("beta with the printed 2.4", replace(C0, over=(("beta", "printed"),)), ("closed", "cal", "valid")),
     ("nearest-pivot coalescence products", replace(C0, over=(("assign", "nearest"),)), ("closed", "cal", "valid", "ladder")),
@@ -1258,6 +1305,7 @@ DEFECTS = [
     data_row("Fig. 3 line reads 2 % high", "fig3", lambda d: d.kind == "line", "d32_mm", 1.02,
              ("closed", "cal", "sweep", "readA")),
     data_row("Fig. 1b g(v) reads 3 % high", "fig1", lambda d: d.kind.isin(["g_curve", "f_line"]), "value", 1.03, ("closed", "fig1")),
+    data_row("Fig. 1b gamma(v) reads 3 % high", "fig1", lambda d: d.kind == "gamma_curve", "value", 1.03, ("closed", "fig1")),
     data_row("Fig. 1a peak heights read 3 % high", "fig1", lambda d: d.panel == "1a", "value", 1.03, ("closed", "fig1")),
     data_row("Fig. 1a peak positions read 3 % larger", "fig1", lambda d: d.panel == "1a", "v_mm3", 1.03, ("closed", "fig1")),
 ]
@@ -1311,24 +1359,39 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # where the local exponent would equal $-6/5$, the peak of the volume density);
 # `pymrm.checks.observed_orders` measures the grid orders and the extrapolated values. The
 # independent routes are plain numpy and scipy (a BDF time march and the check values).
-# What the page adds to the paper is a set of checks it does not print: the counting
-# convention, decided by the printed omega_v of Fig. 2, and the time unit, decided by the
-# printed curves of Fig. 1, the
-# exponent shift owed to coalescence, and the data slopes with their standard errors, which
-# carry the figure-reading error.
+# What the page adds to the paper: a test of the paper's counting convention against the
+# printed $\omega_v$ of Fig. 2, a test of its two time units against Fig. 1, the exponent shift
+# owed to coalescence, and the data slopes with their standard errors, which carry the
+# figure-reading error.
 
 # %% [markdown]
 # ## Reuse
 #
 # - The kernels are functions of $S$, $X$, $N^{\ast}$, $\phi$ and a `Params` object; another
-#   system changes $S$ and $X$ (and the vessel's $D$, $V_T$, $\theta$). $C_3$ is per vessel:
-#   for another vessel volume divide by its $V_T$ in the same way, which is a reading, not a
-#   tested scale-up rule.
+#   system changes $S$ and $X$ (and the vessel's $D$, $V_T$, $\theta$). Give $\theta$ in minutes;
+#   the frequencies that come out are per minute. To work in seconds, divide $C_1$ and $C_3$
+#   by 60 and give $\theta$ in seconds.
+# - $C_3$ belongs to the paper's 12 l vessel with its 10 cm impeller. For a vessel of the same
+#   proportions and volume $V$ in cm$^3$ set $V_T = V$ and $D = 10\,(V/12000)^{1/3}$ cm, and use
+#   $C_3 \times 12000/V$, which keeps the coalescence rate per unit volume. $d_{32}$ is then the
+#   same at the same $\theta$, holdup and $N^{\ast 3}D^2$ (power per unit volume). For other
+#   proportions the rule does not hold: the kernels take the dissipation as a fixed number times
+#   $N^{\ast 3}D^2$ (p. 1291), so they do not see that the same impeller spreads its power over
+#   more liquid. This follows from the equations and is not a tested scale-up rule.
+# - Choose `octaves` so that the last pivot lies above the feed drops: a feed above it is put
+#   at the last pivot without a warning.
 # - `SteadyPBE` takes any $q$; the fixed pivot converges at second order here, so two grids
 #   and one Richardson step give values to about the fifth digit.
 # - Related pages: `J2.1` (the general population balance), `J2.2` (MSMPR crystalliser),
 #   `J2.4` (the fixed pivot), `J2.5` (QMOM), `J2.6` (Smoluchowski aggregation kinetics),
 #   `J2.8` and `J2.9` (other kernels).
+
+# %%
+say("The volume rule, run at the Fig. 2 point with $V_T$ = <<V:g>> cm$^3$, the impeller scaled with the vessel and $N^{\\ast 3}D^2$ kept: $C_3 \\times 12000/V$ gives "
+    "$d_{32}$ = <<a:.4f>> mm, as in the 12 l vessel (<<b:.4f>> mm). The printed $C_3$ kept unchanged "
+    "gives <<c:.4f>> mm, and $C_3/V$ gives <<d:.4f>> mm, the value of breakage alone (<<e:.4f>> mm).",
+    V=C0.reuse_vol * P0.VT, a=M["reuse_24l_d32_mm"], b=M["_T"][0].stats(M["_T"][1])["d32"] * 10,
+    c=M["_reuse_kept"], d=M["_reuse_divided"], e=M["r3_d32_brk_mm"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -40,7 +40,7 @@ columns:
   - {name: panel, unit: "", description: "1a (volume density) or 1b (frequencies)"}
   - {name: kind, unit: "", description: "g_curve, gamma_curve, f_line, v_star_dashed, breakage_peak or coalescence_peak"}
   - {name: v_mm3, unit: "mm^3", description: "drop volume (peak: centre of the flat top)"}
-  - {name: value, unit: "axis unit", description: "ordinate as plotted: frequency on the mn^-1 axis (1b) or volume density in mm^-3 (1a)"}
+  - {name: value, unit: "axis unit", description: "ordinate as plotted: frequency in min^-1 (1b; the printed label reads mm^-1, taken as a misprint, since f = 1/theta with theta 10 min lies at 0.1) or volume density in mm^-3 (1a)"}
   - {name: v_lo_mm3, unit: "mm^3", description: "lower end of a flat top or a line"}
   - {name: v_hi_mm3, unit: "mm^3", description: "upper end of a flat top or a line"}
 
