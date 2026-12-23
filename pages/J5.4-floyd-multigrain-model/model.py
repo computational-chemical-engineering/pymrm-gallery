@@ -2,9 +2,10 @@
 
 Closed forms of the paper (micro and macro effectiveness factors, regime maps), the
 non-isothermal macroparticle by finite volumes and by shooting, both diffusion levels
-resolved together, and a particle whose shells grow at their own rates.  The growth
-balance and everything derived from it are the page's own: the paper prints no growth
-equation.  Units are the paper's: cm, s, mol, cal, K, g; monomer in mol/L.
+resolved together, and a particle whose shells grow at their own rates.  Such shells
+are the multigrain model itself (Yermakov et al. 1970, as cited on p. 2936); the growth
+balance here was derived for the page, because the paper prints none.  Units are the
+paper's: cm, s, mol, cal, K, g; monomer in mol/L.
 
 Notation: ``a02`` is alpha_0^2 = R_c^2 k_p C*/D_l of the original particle, ``a`` is
 alpha_s^2/3, ``W`` is the observable alpha_l^2 eta_l, ``g`` the volume of a shell over
@@ -338,8 +339,8 @@ class GrowingParticle:
     s : float
         Storage number ``kappa eps/(1 - eps)``; 0 is the quasi-steady state.
     phi_m : float
-        Volume fraction of liquid monomer, ``M MW/(1000 rho_m)``: the liquid drawn in to
-        replace the monomer consumed.  Needs ``s > 0`` in the march.
+        Volume fraction of monomer, ``M MW/(1000 rho_m)`` (in a gas its mole fraction): the
+        fluid drawn in to replace the monomer consumed.  Needs ``s > 0`` in the march.
     face : {"mean", "cell"}
         Growth factor on a face: width-weighted mean of the neighbours, or (a defect for
         the break table) the value of the inner cell.
@@ -860,39 +861,69 @@ def study_nested(a_closed=0.352, flux="face", ns=(20, 40, 80, 160)):
             "c12_product": exact, "table_nested": (r["values"], r["orders"], np.log2(e[:-1] / e[1:]))}
 
 
-def corner(sys, rho, dc_um=60.0, rc_um=0.1, Phi=1.0, D_l=None, D_s=1e-8, meq=1.0):
-    """(eta_s, eta_l) at the lower ends of D_s and D_l, high activity; M_eq = meq M_b."""
+def eta_s_bulk(sys, rho, rc_um=0.1, D_s=1e-8, meq=1.0):
+    """Eq. 28 at 4000 g/(g cat h) with ``M_eq = meq M_b``: no macro resistance, an upper bound of eta_s."""
     x = 4000.0 / (meq * sys.M * sys.MW)
-    es = 1.0 - x * rho * (rc_um * 1e-4) ** 2 / (10.8 * D_s)
-    return es, eta_l(x_of_W(observable(4000.0, dc_um, (D_l or sys.D_l[0]) * Phi, sys, rho)))
+    return 1.0 - x * rho * (rc_um * 1e-4) ** 2 / (10.8 * D_s)
+
+
+def corner(sys, rho, dc_um=60.0, rc_um=0.1, Phi=1.0, D_l=None, D_s=1e-8, meq=1.0, Rob=4000.0):
+    """Both levels at an observed rate ``Rob``: Eqs. 23 (thick shell), 40 and 42 solved together.
+
+    With ``b = 3 D_s/r_c^2`` Eq. 23 gives ``eta_s k_p C* = b (1 - eta_s) < b``: the crystallites take
+    up monomer no faster than ``b`` times the concentration round them, so the rate has a cap.
+
+    Returns
+    -------
+    dict
+        ``eta_l`` that the rate requires; ``eta_s`` and ``kC`` (k_p C*, 1/s), nan when no k_p C* gives
+        the rate; ``cap``, the largest rate in g/(g cat h).
+    """
+    D = (D_l or sys.D_l[0]) * Phi
+    b, m = 3.0 * D_s / (rc_um * 1e-4) ** 2, (dc_um * 0.5e-4) ** 2 * meq / D        # alpha_l^2 = m eta_s k_p C*
+    x = x_of_W(observable(Rob, dc_um, D, sys, rho))
+    es = 1.0 - x / (m * b)
+    ok = es > 0.0
+    return {"eta_l": eta_l(x), "eta_s": es if ok else np.nan, "kC": x / (m * es) if ok else np.nan,
+            "cap": meq * kinetic_activity(b, rho, sys) * eta_l(m * b)}
+
+
+def corner_at(kC, sys, rho, dc_um=60.0, rc_um=0.1, D_l=None, D_s=1e-8, meq=1.0):
+    """(eta_s, eta_l, observed rate) at a given ``k_p C*``: Eqs. 23 (thick shell), 42 and 40 in turn."""
+    es = eta_s(np.inf, (rc_um * 1e-4) ** 2 * kC / (3.0 * D_s))
+    el = eta_l((dc_um * 0.5e-4) ** 2 * es * kC * meq / (D_l or sys.D_l[0]))
+    return es, el, es * el * meq * kinetic_activity(kC, rho, sys)
 
 
 KC_TABLE_MAX = 400.0   # 1/s, upper end of k_p C* of Table I (transcribed)
 
 
-def study_corner(dc_um=60.0, rc_um=0.1, D_gas=1e-4):
-    """C13: ethylene gas (D) and slurry (C) at the worst corner of Table I."""
-    gas, slu, D, C = [], [], TABLE1["PEg"], TABLE1["PEs"]
-    for rho in RHOS:
-        for Phi in (1.0, 10.0):
-            es, el = corner(D, rho, dc_um, rc_um, Phi, D_gas, meq=0.5)
-            gas.append(el - es)
-            slu += list(corner(C, rho, dc_um, rc_um, Phi))
-    es, el = corner(D, 2.0, dc_um, rc_um, D_l=D_gas, meq=0.5)
-    cs, cl = corner(C, 2.0, dc_um, rc_um)
-    W = (lambda x: x * eta_l(x))(x_of_eta(es))
-    # k_p C* that the observed rate needs: alpha_l^2 = R_c^2 eta_s k_p C* (M_eq/M_b)/D_l
-    R2 = (dc_um * 0.5e-4) ** 2
-    kC = {lab: x_of_W(observable(4000.0, dc_um, D_l, sy, 2.0)) * D_l / (R2 * e * meq)
-          for lab, sy, D_l, meq, e in (("gas", D, D_gas, 0.5, es), ("slurry", C, C.D_l[0], 1.0, cs))}
-    # both factors at the upper end of Table I's k_p C*, with D_s at its lower end
-    e400 = eta_s(np.inf, (rc_um * 1e-4) ** 2 * KC_TABLE_MAX / (3.0 * 1e-8))
-    l400 = {lab: eta_l(R2 * e400 * KC_TABLE_MAX * meq / D_l)
-            for lab, D_l, meq in (("gas", D_gas, 0.5), ("slurry", C.D_l[0], 1.0))}
-    return {"c13_kC_gas": kC["gas"], "c13_kC_slurry": kC["slurry"], "c13_400_eta_s": e400,
-            "c13_400_gas_eta_l": l400["gas"], "c13_400_slurry_eta_l": l400["slurry"],
-            "c13_gas_margin": min(gas), "c13_slurry_max": max(slu), "c13_gas_eta_s": es, "c13_gas_eta_l": el, "c13_slurry_eta_s": cs,
-            "c13_slurry_eta_l": cl, "c13_flip_um": dc_um * np.sqrt(W / observable(4000.0, dc_um, D_gas, D, 2.0))}
+def study_corner(dc_um=60.0, rc_um=0.1, D_gas=1e-4, coupled=True):
+    """C13: ethylene gas (D) and slurry (C) at the worst corner of Table I.
+
+    ``coupled=False`` is a defect for the break table: eta_s from Eq. 28 at the bulk concentration.
+    """
+    D, C = TABLE1["PEg"], TABLE1["PEs"]
+    size = dict(dc_um=dc_um, rc_um=rc_um)
+    gas = dict(size, D_l=D_gas, meq=0.5)
+
+    def solve(sys, rho, **k):
+        r = corner(sys, rho, **k)
+        if not coupled:
+            e = eta_s_bulk(sys, rho, rc_um, meq=k.get("meq", 1.0))
+            r.update(eta_s=e, kC=r["kC"] * r["eta_s"] / e)
+        return r
+    g = solve(D, 2.0, **gas)
+    margin = [r["eta_l"] - r["eta_s"] for r in (solve(D, rho, Phi=Phi, **gas) for rho in RHOS for Phi in (1.0, 10.0))]
+    back = corner_at(g["kC"], D, 2.0, **gas)
+    e400, g400, r400 = corner_at(KC_TABLE_MAX, D, 2.0, **gas)
+    _, s400, q400 = corner_at(KC_TABLE_MAX, C, 2.0, **size)
+    return {"c13_both_gas_eta_s": g["eta_s"], "c13_gas_eta_l": g["eta_l"], "c13_both_gas_kC": g["kC"],
+            "c13_both_gas_margin": float(np.min(margin)), "c13_identity_eta_s": abs(back[0] / g["eta_s"] - 1),
+            "c13_identity_rate": abs(back[2] / 4000.0 - 1),
+            "c13_slurry_cap": corner(C, 2.0, **size)["cap"], "c13_slurry_cap_most": max(corner(C, rho, **size)["cap"] for rho in RHOS),
+            "c13_400_eta_s": e400, "c13_400_gas_eta_l": g400, "c13_400_slurry_eta_l": s400,
+            "c13_400_gas_rate": r400, "c13_400_slurry_rate": q400}
 
 
 def shells_reference(taus=(10.0, 100.0)):
@@ -960,11 +991,14 @@ def study_limits(s=None, Bi=80.0):
 
 
 def study_loss(tag, a02=A60, kC=13.2, s=0.0, Bi=None, q=0.0, phi_m=0.0, T=1000.0, start=None):
-    """C17, C21, C22, C25: depth and length of the loss of one particle, times in seconds."""
+    """C17, C21, C22, C25: depth and length of the loss of one propylene-slurry particle, times in seconds.
+
+    ``d_min`` is the diameter at the minimum over the original one.
+    """
     k = k_growth(kC)
     m, t, b = loss_of(T=T, start=start, a02=a02, s=s, Bi=Bi, q=q, phi_m=phi_m)
-    E0 = run(T, start, a02=a02, s=s, Bi=Bi, q=q, phi_m=phi_m)[0]
-    return {f"{tag}_min": m, f"{tag}_t_min": t / k, f"{tag}_back": b / k, f"{tag}_E0": E0,
+    E0, _, vol = run(T, start, a02=a02, s=s, Bi=Bi, q=q, phi_m=phi_m)
+    return {f"{tag}_min": m, f"{tag}_loss": 1 - m, f"{tag}_back_min": b / k / 60, f"{tag}_d_min": np.cbrt(vol(t)) if np.isfinite(t) else np.nan, f"{tag}_t_min": t / k, f"{tag}_back": b / k, f"{tag}_E0": E0,
             f"{tag}_obs": kinetic_activity(kC) * E0}                      # observed activity at the start
 
 
@@ -1129,8 +1163,9 @@ def check_values():
     o["point2_boundary_DlPhi"] = observable(4000.0, 60.0, 1.0, PEg, 2.0)
     for k, c, meq in (("C", T1["PEs"], 1.0), ("D", PEg, 0.5)):
         for Phi in (1, 10):
-            o[f"etas_min_{k}"], o[f"etal_min_{k}_Phi{Phi}"] = corner(c, 2.0, Phi=Phi, meq=meq)
-    o["dc_equal_resistance_D_um"] = study_corner()["c13_flip_um"]
+            o[f"etas_min_{k}"], o[f"etal_min_{k}_Phi{Phi}"] = eta_s_bulk(c, 2.0, meq=meq), corner(c, 2.0, Phi=Phi, meq=meq)["eta_l"]
+    # size at which eta_l equals the upper bound of eta_s (Eq. 28 at the bulk concentration)
+    o["dc_equal_resistance_D_um"] = 60.0 * np.sqrt(W_of(x_of_eta(eta_s_bulk(PEg, 2.0, meq=0.5))) / observable(4000.0, 60.0, 1e-4, PEg, 2.0))
     o["nested_eta_A60_phi2_a0352"] = nested_effectiveness(160, A60, 0.352, 2.0, 2.0)
     # slopes and limits at t = 0
     c16, c20 = study_critical(), study_micro()

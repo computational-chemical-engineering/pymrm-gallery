@@ -23,12 +23,18 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 2934): Eqs. 1-4 (p. 2938), 5-9 (p. 2939), Table I
     (p. 2941), Eqs. 19-21 (p. 2945), 22-25 (p. 2946), 26-28 (pp. 2947-2948), 30 and 31 (p. 2950), 32-36
-    (p. 2951), 37 (p. 2952), 38 and 39 (p. 2953), 40 and 41 (p. 2954), 42 (p. 2955), Figs. 4-12. The growth
-    balance, its slope at the start, the critical moduli, the monomer-flow term and the growing-particle form
-    of the storage (Eq. 1) and film (Eq. 3a) terms are the page's own: the paper prints no growth equation. No
+    (p. 2951), 37 (p. 2952), 38 and 39 (p. 2953), 40 and 41 (p. 2954), 42 (p. 2955), Figs. 4-12. That
+    shells grow at their own rates is the multigrain model itself, credited on p. 2936 to Yermakov et al.
+    (1970). The growth balance, its slope at the start, the critical moduli, the monomer-flow term and the
+    growing-particle form of the storage (Eq. 1) and film (Eq. 3a) terms were derived for this page: the paper
+    prints no growth equation. No
     PDF and no page image is stored in the repository.
 
 origin_not_consulted:
+  - authors: ["Yermakov, Yu. I.", "Mikhalchenko, V. G.", "Beskov, V. S.", "Grabovskii, Yu. P.", "Emirova, I. V."]
+    year: 1970
+    container: "as cited by Floyd et al. (1986), Ref. 13"
+    note: "Not on disk; the paper credits the multigrain model to it (p. 2936). It may contain a growth balance."
   - authors: ["Weisz, P. B.", "Hicks, J. S."]
     year: 1962
     container: "as cited by Floyd et al. (1986), Ref. 42"
@@ -63,7 +69,8 @@ validation:
 adds: >
   pymrm solves the macro level of the growing particle, the two resolved levels in one system and the
   non-isothermal particle with its modulus unknown; SciPy marches the shells. The growth balance, the slope
-  at the start and the limits of the loss are the page's own.
+  at the start and the limits of the loss were derived for this page; growing shells are the idea of the
+  multigrain model (Yermakov et al. 1970, as cited by the paper).
 
 agreement: >
   The paper's maps follow from its closed forms with one catalyst density near 2 g/cm3 (not printed) and two
@@ -73,8 +80,9 @@ agreement: >
 
 caveats: >
   No measurement is used: the digitised curves are the paper's own model curves. The loss of rate during
-  growth needs choices the paper does not print (porosity 0.4 in catalyst and product, a stagnant film,
-  C* 5e-3 mol/L per litre of original particle). At the lowest pore diffusivity of Table I a 60 um particle
+  growth is computed at porosity 0.4 in catalyst and product (the paper prints "0.4 or less" and "constant
+  porosity") and with choices that are not in the paper (a stagnant film, C* 5e-3 mol/L per litre of original
+  particle). The rate falls for seconds only, until the diameter has about doubled, and then rises. At the lowest pore diffusivity of Table I a 60 um particle
   with k_p C* above 1.6 1/s loses rate (storage and film), more deeply the higher its observed activity; for the
   particle with a kinetic activity of 4000 g/(g cat h), about 1000 observed without the film, the loss with storage
   and film is gone above about 4 to 5e-6 cm2/s. The flow that replaces

@@ -10,7 +10,7 @@ source:
   access: >
     The equations are those of the paper: Eqs. 19-28 (pp. 2945-2948), 30-36 (pp. 2950-2951), 37-39
     (pp. 2952-2953), 40-42 (pp. 2954-2955), with Table I (p. 2941). The growth balance, its slope at t = 0,
-    the critical moduli and the storage and film terms are the page's own, not the paper's. The values are
+    the critical moduli and the storage and film terms were derived for the page and are not printed in the paper. The values are
     computed from these equations by a second route, not read from the paper.
   licence: "computed values (no text, figure or page image reproduced)"
 acquisition:
@@ -23,7 +23,7 @@ conditions: >
   Test particle A60: propylene slurry, 343 K, 4 mol/L, 60 um, D_l 1e-6 cm2/s, k_p C* 13.2 1/s per litre of
   original particle, porosity 0.4 (CHOSEN); a60 with a tenth of k_p C*; film Bi 80 (Sh = 2, CHOSEN); catalyst
   density 2.0 g/cm3 (CHOSEN) in the rows built on an observed rate.
-notes: "254 rows; the script's output, unchanged."
+notes: "254 rows; the script's output, unchanged. The rows etas_min_C and etas_min_D are Eq. 28 at 4000 g/(g cat h) with the bulk concentration, an upper bound of eta_s because the drop over the macro level is left out; dc_equal_resistance_D_um is the size at which eta_l equals that bound. They check the closed forms only, no result of the page uses them."
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
   - {name: value, unit: "-", description: "value computed by the second route"}
