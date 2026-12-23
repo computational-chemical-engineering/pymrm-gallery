@@ -8931,12 +8931,13 @@ models:
     slug: marangio-pem-electrolyser-pressure
     title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
     description: >
-      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. Most of the
-      reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen and the anode stays
-      near atmospheric pressure, and the measured polarisation curves do not identify the loss that carries it. A resolved
-      membrane water balance (electro-osmotic drag, diffusion and Darcy back flow, with a cathode that water can leave but
-      not enter) keeps the membrane fully wet only as long as water leaves at the cathode, which the printed permeability
-      does not support.
+      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. At 1 A/cm2
+      most of the reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen
+      and the anode stays near atmospheric pressure, and the one measured polarisation curve at 7 MPa that the paper
+      shows does not identify the loss that carries it. A water balance over the membrane (electro-osmotic drag,
+      diffusion and Darcy back flow), with liquid water at the anode face and no water supply at the cathode, keeps
+      the membrane fully wet while water leaves at the cathode. With the printed permeability that is so at 1 MPa
+      above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C.
     section: J
     status: published
     page: pages/J3.9-marangio-pem-electrolyser-pressure/
@@ -8950,11 +8951,16 @@ models:
       container: "International Journal of Hydrogen Energy 34, 1143-1158"
       doi: 10.1016/j.ijhydene.2008.11.083
     also:
-      authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
-      year: 2013
-      container: "International Journal of Hydrogen Energy 38, 4901-4934"
-      doi: 10.1016/j.ijhydene.2013.01.151
-      note: "One row of its Table 6 only (exchange current densities it lists for Marangio et al.)."
+      - authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
+        year: 2013
+        container: "International Journal of Hydrogen Energy 38, 4901-4934"
+        doi: 10.1016/j.ijhydene.2013.01.151
+        note: "One row of its Table 6 only (exchange current densities it lists for Marangio et al.)."
+      - authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+        year: 1991
+        container: "AIChE Journal 37, 1151-1163"
+        doi: 10.1002/aic.690370805
+        note: "Table 3 only (source of the hydraulic permeability, Nafion 117 at 80 C, and the water viscosity)."
     predicts: [cell voltage against current density, share of each loss in the pressure penalty, membrane water profile and resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.check_jacobian]
     data: {tier: 4, method: digitised, status: complete}

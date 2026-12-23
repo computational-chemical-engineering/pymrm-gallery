@@ -26,12 +26,18 @@ reference:
     the voltage steps in the text of p. 1157. The local membrane balance, its closed forms and the refits of the
     measured points are the page's own. No PDF and no page image is stored in the repository.
 also:
-  authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
-  year: 2013
-  title: "A comprehensive review on PEM water electrolysis"
-  container: "International Journal of Hydrogen Energy 38, 4901-4934"
-  doi: "10.1016/j.ijhydene.2013.01.151"
-  note: "One row of its Table 6 (p. 4922) only: the exchange current densities it lists for Marangio et al."
+  - authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
+    year: 2013
+    title: "A comprehensive review on PEM water electrolysis"
+    container: "International Journal of Hydrogen Energy 38, 4901-4934"
+    doi: "10.1016/j.ijhydene.2013.01.151"
+    note: "One row of its Table 6 (p. 4922) only: the exchange current densities it lists for Marangio et al."
+  - authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+    year: 1991
+    title: "Mathematical model of a gas diffusion electrode bonded to a polymer electrolyte"
+    container: "AIChE Journal 37, 1151-1163"
+    doi: "10.1002/aic.690370805"
+    note: "Table 3 (p. 1157) only: the source of the hydraulic permeability that Marangio et al. use (Nafion 117, 80 C), and the water viscosity at 80 C."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 10
@@ -68,6 +74,7 @@ agreement: >
 caveats: >
   The curves and points are digitised (tier 4), and measured points exist for 2 of the 21 tests. The membrane thickness, the anode
   pressure, the water content of the wet membrane, liquid water at the anode face and the local transport laws are CHOSEN.
+  The printed permeability is a literature value for Nafion 117 at 80 C, not a measurement on this stack.
   That more than half of the penalty is not thermodynamic assumes hydrogen not diluted by water and an anode near atmospheric pressure. The page does not say
   which loss carries the penalty, does not estimate the permeability, and leaves out crossover, heat and
   transients.

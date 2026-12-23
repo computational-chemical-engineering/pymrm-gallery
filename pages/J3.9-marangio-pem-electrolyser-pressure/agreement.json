@@ -85,6 +85,21 @@
       "value": 4.320617448515898,
       "rtol": 0.0001
     },
+    "half_bar_B_mV": {
+      "kind": "value",
+      "value": 33.18860759987677,
+      "rtol": 0.0001
+    },
+    "ratio_bar_low_40": {
+      "kind": "value",
+      "value": 3.056482000175234,
+      "rtol": 0.0001
+    },
+    "ratio_bar_high_40": {
+      "kind": "value",
+      "value": 5.584752896856561,
+      "rtol": 0.0001
+    },
     "i_equal_40": {
       "kind": "value",
       "value": 0.15659940081109475,
@@ -566,6 +581,11 @@
       "value": 2.987920458806285,
       "rtol": 1e-06
     },
+    "i_c_1MPa": {
+      "kind": "value",
+      "value": 0.38972875549647207,
+      "rtol": 1e-06
+    },
     "K_flip": {
       "kind": "value",
       "value": 6.562885548778704e-19,
@@ -615,7 +635,17 @@
       "note": "dry-out permeability against the closed form, three pairs"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "nernst_40_mV": [
+      "26"
+    ],
+    "nernst_55_mV": [
+      "28"
+    ],
+    "i_c_1MPa": [
+      "0.39"
+    ]
+  },
   "breaks": {
     "table1_V": [
       "Table 1 evaluated at 330 K"
@@ -664,6 +694,20 @@
     "ratio_measured_40": [
       "one electron per H2 in the Nernst term",
       "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "half_bar_B_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2",
+      "half length of the bars of Fig. 19 taken for the full length"
+    ],
+    "ratio_bar_low_40": [
+      "one electron per H2 in the Nernst term",
+      "curves of Fig. 23 read at 0.9 A/cm2",
+      "half length of the bars of Fig. 19 taken for the full length"
+    ],
+    "ratio_bar_high_40": [
+      "one electron per H2 in the Nernst term",
+      "curves of Fig. 23 read at 0.9 A/cm2",
+      "half length of the bars of Fig. 19 taken for the full length"
     ],
     "i_equal_40": [
       "one electron per H2 in the Nernst term"
@@ -987,6 +1031,9 @@
       "1 MPa in place of 7 MPa in the zero-flux current",
       "n_d = 2.5"
     ],
+    "i_c_1MPa": [
+      "n_d = 2.5"
+    ],
     "K_flip": [
       "1 MPa in place of 7 MPa in the zero-flux current",
       "n_d = 2.5"
@@ -1018,7 +1065,7 @@
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 36,
+    "recorded": 36
   }
 }
