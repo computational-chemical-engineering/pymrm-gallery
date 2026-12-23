@@ -1,0 +1,49 @@
+dataset_id: froment-2011-problem-2-12
+title: 'Problem 2.12 of Froment, De Wilde and Bischoff (2011): 29 conversions of ethanol at 275 C'
+status: complete
+provenance_tier:
+  tier: 2
+  note: PRINTED numbers.
+source:
+  authors:
+  - Froment, G. F.
+  - De Wilde, J.
+  - Bischoff, K. B.
+  year: 2011
+  title: Chemical Reactor Analysis and Design
+  container: 3rd edition, Wiley, problem 2.12, pp. 146-147
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: table of problem 2.12, book page 147
+  tool: poppler pdftoppm
+  procedure: Read digit by digit on 300 ppi page images.
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-23'
+  estimated_error: as printed, two or three decimals
+  completeness: all 29 rows; no uncertainty is printed
+conditions: Integral reactor, 275 C, feed ethanol with 13.5 mole % water. The book prints K = 0.589 without a unit.
+  Row 3 is printed 0.292; book p. 136 (experiment 11) prints 0.262 for the same conditions and Fig. 3 of the 1964
+  paper reads 0.261. p_t is headed bar; the pressures are those that the 1964 paper gives in atm. The rows at W/F_A0
+  of 2.66, 4.22 and 4.54 lie outside the programme of the 1964 paper (p. 810).
+columns:
+- name: row
+  unit: '-'
+  description: order of the printed table
+- name: p_t
+  unit: bar (printed heading); read as atm
+  description: total pressure
+- name: W_FA0
+  unit: kg cat h/kmol = g h/mol
+  description: space time
+- name: x_printed
+  unit: '-'
+  description: conversion as printed
+- name: x_used
+  unit: '-'
+  description: 'the same, except row 3: 0.262 for the printed 0.292'
+use: PRINTED. The conversions that the reactor recalculates at 275 C, with the printed K = 0.589.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

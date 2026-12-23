@@ -1,6 +1,5 @@
 id: C2.19
 section: C
-title: Ethanol dehydrogenation
 catalog_reference: (in this suite's teacher exercises)
 catalog_reference_was_empty: >
   C2.19's reference column names no literature at all, only an internal teacher
@@ -10,39 +9,6 @@ catalog_reference_was_empty: >
 priority: P1
 tier: T2
 status: unclaimed
-reference:
-  authors: ["Franckaerts, J.", "Froment, G. F."]
-  year: 1964
-  title: Kinetic study of the dehydrogenation of ethanol
-  container: Chemical Engineering Science 19 (1964) 807-818
-  affiliation: Laboratorium voor Petrochemische Techniek, Rijksuniversiteit Gent, Belgium
-  companion:
-    authors: ["Tayrabekova, S.", "Mäki-Arvela, P.", "Peurla, M.", "Paturi, P.", "Eränen,
-        K.", "Ergazieva, G. E.", "Aho, A.", "Murzin, D. Yu.", "Dossumov, K."]
-    year: 2018
-    title: Catalytic dehydrogenation of ethanol into acetaldehyde and isobutanol using
-      mono- and multicomponent copper catalysts
-    container: Comptes Rendus Chimie 21 (2018) 194-209
-    doi: 10.1016/j.crci.2017.05.005
-    on_disk: Tayrabekova2018-ethanol-dehydrogenation-copper-CRChimie21-194.pdf
-    note: >
-      ALSO ON DISK. Only one filename can be the value in
-      docs/papers-on-disk.yaml (find_papers.py calls .is_file() on it), so the
-      map keys Franckaerts & Froment and names this one in its comment. Do not
-      request either.
-paper:
-  on_disk: Franckaerts1964-ethanol-dehydrogenation-kinetics-CES19-807.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Franckaerts & Froment read from the PDF's own first page: running head
-    "Chemical Engineering Science, 1964, Vol. 19, pp. 807-818. Pergamon Press
-    Ltd., Oxford. Printed in Great Britain.", title and the two-author Ghent
-    by-line. Tayrabekova et al. read from its own first page: "C. R. Chimie 21
-    (2018) 194e209", the Elsevier/ScienceDirect masthead, the full author list
-    and the Almaty/Åbo Akademi/Turku affiliations; born-digital, and its
-    embedded metadata (title, DOI, container) agrees with the printed page.
-blocker: null
 text_layer:
   quality: >
     Franckaerts & Froment: 1964 Pergamon scan, poor - even the by-line extracts
@@ -68,19 +34,28 @@ what_it_carries: >
 validation_route: >
   PRINTED TABLES in both. Confirm the exact inventory off the 1964 renders
   before promising a parity plot.
-notes: >
-  Franckaerts & Froment 1964 is ALSO the natural source for B1.11
-  (multicomponent pellet with MS/DGM, whose catalogue row literally names
-  "Ethanol dehydrogenation ... pellets"). B1.11 has NOT been flipped by this
-  pass, because whether the paper reports the pellet-scale information B1.11
-  needs has not been checked. Check that before dispatching B1.11, and do not
-  dispatch both cases onto the same transcription.
-  The 1964 + 2018 pairing is the "one reaction, two eras, one page" shape that
-  A1.1 and A4.9 use well.
-updated: '2026-08-05'
-doi_source: >
-  Franckaerts & Froment: no DOI resolved. The container above is read from the
-  document's own running head; the Elsevier PII is 0009250964850922. Treat any
-  auto-resolved DOI for it as unverified.
-  Tayrabekova et al.: DOI printed in the document and in its own metadata, read
-  there 2026-08-05.
+title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 AND 600 PPI). ORIGIN ON DISK, READ IN FULL
+  (CES 19 807-818, PAGE = PDF + 806). PRINTED: EQS 1-16, TABLES 1-6, ELEVEN ARRHENIUS LINES. ONLY AS FIGURES: K(T) (FIG. 2),
+  CONVERSIONS (FIGS. 3, 7), INITIAL RATES (FIGS. 4, 5), DIGITISED BY THE PLANNER. NOT PRINTED: THE GAS CONSTANT, K(T) AS
+  NUMBERS, THE COVARIANCE OF THE COEFFICIENTS, PELLET DATA. THE BOOK OF FROMENT, DE WILDE AND BISCHOFF (2011, PROBLEM 2.12,
+  PP. 146-147) PRINTS 29 CONVERSIONS AT 275 C AND K = 0.589. TAYRABEKOVA 2018 NOT USED (NO RATE LAW).'
+structures: [S2]
+reference:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: 'Kinetic study of the dehydrogenation of ethanol'
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Franckaerts1964-ethanol-dehydrogenation-kinetics-CES19-807.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+notes: 'DOI from the PII 0009-2509(64)85092-2 in the PDF title field (none is printed); docs/papers-inventory.yaml has the last
+  digit wrong (85092-8). Affiliation printed: Laboratorium voor Organische Technische Chemie (the old case file said
+  Petrochemische Techniek). The old case file promised printed integral data: the paper has none, the 2011 textbook of Froment has 29 at 275 C. No pellet size, porosity or
+  diffusivity (p. 809 says only "negligible"), so the paper cannot supply B1.11.'
+updated: '2026-12-23'

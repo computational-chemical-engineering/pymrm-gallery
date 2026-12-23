@@ -4344,7 +4344,7 @@ models:
       European thousands separators (G = "4.684", dH3 = "-1.090"), resolved from
       the paper's own numbers on the page.
     page: pages/C2.10-o-xylene-phthalic-anhydride/
-    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
+    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1, C2.19]
 
   - id: C1.5
     slug: power-law-arrhenius
@@ -4419,7 +4419,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4]
+    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -4702,7 +4702,7 @@ models:
       ratios are scipy; pymrm marches the plug-flow check of the differential
       method. No reactor design (see D3.9).
     page: pages/C2.9-broderick-gates-dbt-hds/
-    related: [C2.1, C2.11, C2.7, C2.10, D3.9]
+    related: [C2.1, C2.11, C2.7, C2.10, D3.9, C2.19]
   - id: C2.4
     slug: graaf-methanol-synthesis
     title: "Methanol synthesis"
@@ -4768,7 +4768,37 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1]
+    related: [C2.1, C2.10, C1.1, C2.19]
+
+  - id: C2.19
+    slug: franckaerts-froment-ethanol-dehydrogenation
+    title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
+    description: >
+      The dual-site rate equation of Franckaerts and Froment for ethanol dehydrogenation to acetaldehyde over a
+      copper-cobalt-chromia catalyst, with its Arrhenius equations tested against the paper's own tables and Fig. 6.
+      The printed lines agree with a gas constant of 2.00 cal/(mol K), which the paper does not state. With it the mean
+      deviation of the initial rates is 7.1 to 8.1 % for the azeotropic feed, against 15.8 % in print; the cause of the
+      difference is not established.
+      A plug-flow reactor recalculates 29 printed conversions, and the constants are restated free of the gas constant.
+    section: C
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    predicts: [reaction rate, conversion, approach to equilibrium]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Franckaerts, J.", "Froment, G. F."]
+      year: 1964
+      container: "Chemical Engineering Science 19, 807-818"
+      doi: 10.1016/0009-2509(64)85092-2
+    data: {tier: 2, method: table, status: partial, note: "Tables 1, 2, 4, 5, 6, the Arrhenius lines and 29 conversions are printed; Figs. 2 to 7 digitised by the planner"}
+    note: >
+      Read in full from the page images. The initial rates and most conversions are only plotted;
+      29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
+      pymrm marches the plug-flow reactor. No pellet data (see B1.11).
+    related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid

@@ -1,0 +1,41 @@
+dataset_id: franckaerts1964-fig2-line
+title: 'Fig. 2 of Franckaerts and Froment (1964): drawn line of ln K against 1/T, two points on the fit'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi (native bilevel scan)
+  figure: Fig. 2, journal page 809
+  tool: poppler pdftoppm + the planner's script digitise_franckaerts.py (numpy, Pillow), kept in the build notes
+    (gallery-p-notes/c219_data/), not in the repository
+  procedure: Native 300 ppi bilevel scan. The drawn line is traced column by column (intensity centroid within 5
+    px; symbols, gaps and crossings skipped) and fitted by a straight line; the two rows are points on that fit.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.01 in ln K (line sd 0.73 px, 1 px = 0.0043)
+  completeness: whole line
+conditions: Cu-Co-Cr2O3 catalyst on asbestos, 225 to 285 C, 1 to 10 atm; pure feed is ethanol with 13.5 mole % water.
+columns:
+- name: inv_T_1e3_K
+  unit: 1e3/K
+  description: 1000/T
+- name: ln_K_atm
+  unit: ln(atm)
+  description: ln of the equilibrium constant
+use: DIGITISED. K(T) for the digitised conversions (five temperatures) and for the refits; not for 275 C, where
+  the book prints K.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
