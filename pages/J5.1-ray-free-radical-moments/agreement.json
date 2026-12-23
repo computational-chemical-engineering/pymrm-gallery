@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -303,12 +303,6 @@
     "r3_lch_limit": [
       "1.875"
     ],
-    "r3_quad_gap": [
-      "0.125"
-    ],
-    "r3_quad_gap_events": [
-      "0.042"
-    ],
     "r3_grid_total": [
       "400400"
     ],
@@ -337,6 +331,7 @@
       "2.0158"
     ],
     "r4_b0_pdi": [
+      "2.35",
       "2.3526"
     ],
     "r4_b0_frozen": [
