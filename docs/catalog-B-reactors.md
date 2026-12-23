@@ -64,7 +64,7 @@ the original papers could only sketch with a handful of points.
 |---|---|---|---|---|
 | D3.1 | Steam methane reformer tube | Xu & Froment (1989) + Froment reformer papers | T1 | **P1** |
 | D3.2 | Ammonia synthesis converter (multi-bed, quench/intercooled) | Dyson & Simon (1968); Temkin | T0 | P1 |
-| D3.3 | Methanol synthesis reactor (Lurgi/quasi-isothermal) | Graaf; Vanden Bussche & Froment | T1 | P1 |
+| D3.3 | Methanol synthesis tube: does a cooled tube beat the best isothermal tube? | Graaf; Vanden Bussche & Froment | T1 | P1 |
 | D3.4 | o-Xylene → phthalic anhydride multitubular | Froment (1967) | T0 | **P1** |
 | D3.5 | Ethylene oxide multitubular | Borman & Westerterp (1995) | T1 | P1 |
 | D3.6 | SO2 oxidation multi-bed | Classic; abundant data | T0 | P1 |

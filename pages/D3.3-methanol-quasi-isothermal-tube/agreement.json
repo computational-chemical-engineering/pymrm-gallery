@@ -145,6 +145,11 @@
       "value": 540.5584693075687,
       "rtol": 1e-07
     },
+    "r3_T_max_C": {
+      "kind": "value",
+      "value": 267.4084693075687,
+      "rtol": 1e-06
+    },
     "r3_rise": {
       "kind": "value",
       "value": 45.97672083407434,
@@ -180,6 +185,98 @@
     "r4_margin_design": {
       "kind": "value",
       "value": 0.002260745323296477,
+      "rtol": 0.0001
+    },
+    "r4_more_pct": {
+      "kind": "value",
+      "value": 3.913620477094759,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "r3_U600_rise": {
+      "kind": "value",
+      "value": 14.981230372151856,
+      "rtol": 0.0001
+    },
+    "r3_U600_Delta": {
+      "kind": "value",
+      "value": 0.0013418848558242047,
+      "rtol": 0.0001
+    },
+    "r3_U600_more_pct": {
+      "kind": "value",
+      "value": 1.9069866686870718,
+      "rtol": 0.0001
+    },
+    "r3_Delta_10K_low": {
+      "kind": "value",
+      "value": -0.005525113216110859,
+      "rtol": 0.0001
+    },
+    "r3_Delta_10K_high": {
+      "kind": "value",
+      "value": 0.0011752418548777084,
+      "rtol": 0.0001
+    },
+    "r3_iso_10K_low": {
+      "kind": "value",
+      "value": -0.0069249635623961315,
+      "rtol": 0.0001
+    },
+    "r5_vbf_T_max_C": {
+      "kind": "value",
+      "value": 284.8619230054526,
+      "rtol": 0.0001,
+      "unit": "degC"
+    },
+    "r5_vbf_Delta_10K_low": {
+      "kind": "value",
+      "value": -0.001024989739383549,
+      "rtol": 0.001
+    },
+    "r5_vbf_Delta_10K_high": {
+      "kind": "value",
+      "value": -0.00089367361622907,
+      "rtol": 0.001
+    },
+    "r5_g90_Delta": {
+      "kind": "value",
+      "value": 0.0030520551052466796,
+      "rtol": 0.0001
+    },
+    "r5_vbf_Delta": {
+      "kind": "value",
+      "value": 0.0007457243487933585,
+      "rtol": 0.0001
+    },
+    "r5_g90_more_pct": {
+      "kind": "value",
+      "value": 4.275692563959987,
+      "rtol": 0.0001
+    },
+    "r5_vbf_more_pct": {
+      "kind": "value",
+      "value": 1.1613388513178613,
+      "rtol": 0.0001
+    },
+    "r5_g90_NTU_lo": {
+      "kind": "value",
+      "value": 4.103258315191829,
+      "rtol": 0.0001
+    },
+    "r5_vbf_NTU_lo": {
+      "kind": "value",
+      "value": 8.040692933784575,
+      "rtol": 0.0001
+    },
+    "r5_g90_NTU_hi": {
+      "kind": "value",
+      "value": 83.97767743334724,
+      "rtol": 0.0001
+    },
+    "r5_vbf_NTU_hi": {
+      "kind": "value",
+      "value": 54.991522787728876,
       "rtol": 0.0001
     },
     "r4_verdict_design": {
@@ -402,6 +499,59 @@
     "r4_corners_beats": [
       "8"
     ],
+    "r4_more_pct": [
+      "4",
+      "3.9"
+    ],
+    "r5_vbf_more_pct": [
+      "1",
+      "1.2"
+    ],
+    "r3_T_max_C": [
+      "267"
+    ],
+    "r3_U600_rise": [
+      "15.0"
+    ],
+    "r3_U600_Delta": [
+      "0.0013"
+    ],
+    "r3_U600_more_pct": [
+      "1.9"
+    ],
+    "r3_Delta_10K_low": [
+      "-0.0055"
+    ],
+    "r3_Delta_10K_high": [
+      "0.0012"
+    ],
+    "r5_vbf_T_max_C": [
+      "285"
+    ],
+    "r5_vbf_Delta_10K_low": [
+      "-0.0010"
+    ],
+    "r5_vbf_Delta_10K_high": [
+      "-0.0009"
+    ],
+    "r5_g90_Delta": [
+      "0.0031"
+    ],
+    "r5_g90_NTU_lo": [
+      "4.1"
+    ],
+    "r5_g90_NTU_hi": [
+      "84"
+    ],
+    "r5_vbf_Delta": [
+      "0.00075"
+    ],
+    "r5_vbf_NTU_lo": [
+      "8.0"
+    ],
+    "r5_vbf_NTU_hi": [
+      "55"
+    ],
     "r4_corner_min_margin": [
       "0.00180"
     ],
@@ -498,6 +648,12 @@
       "no heat of reaction (dH = 0)",
       "design tube at NTU 1.5"
     ],
+    "r4_more_pct": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "no heat of reaction (dH = 0)",
+      "design tube at NTU 1.5"
+    ],
     "r4_verdict_design": [
       "no heat of reaction (dH = 0)",
       "design tube at NTU 1.5"
@@ -514,6 +670,10 @@
       "wall coefficient times 3.84 (a = 64 W/(kg K))"
     ],
     "r3_T_max": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_T_max_C": [
       "shift heat dropped (dH_B = 0, dH_C = dH_A)",
       "wall coefficient times 3.84 (a = 64 W/(kg K))"
     ],
@@ -582,6 +742,59 @@
     "r2_T_opt_tau_min": [
       "minimum catalyst for the plant's 5.1 mol% instead of 5.0"
     ],
+    "r3_U600_rise": [
+      "wall coefficient 700 instead of 600 W/(m2 K)"
+    ],
+    "r3_U600_Delta": [
+      "wall coefficient 700 instead of 600 W/(m2 K)"
+    ],
+    "r3_U600_more_pct": [
+      "wall coefficient 700 instead of 600 W/(m2 K)"
+    ],
+    "r3_Delta_10K_low": [
+      "temperature offset 8 K instead of 10 K"
+    ],
+    "r3_Delta_10K_high": [
+      "temperature offset 8 K instead of 10 K"
+    ],
+    "r3_iso_10K_low": [
+      "temperature offset 8 K instead of 10 K"
+    ],
+    "r5_vbf_Delta_10K_low": [
+      "temperature offset 8 K instead of 10 K",
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_vbf_Delta_10K_high": [
+      "temperature offset 8 K instead of 10 K",
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_g90_Delta": [
+      "1990 constants with k_A3 of 1988"
+    ],
+    "r5_g90_more_pct": [
+      "1990 constants with k_A3 of 1988"
+    ],
+    "r5_g90_NTU_lo": [
+      "1990 constants with k_A3 of 1988"
+    ],
+    "r5_g90_NTU_hi": [
+      "1990 constants with k_A3 of 1988"
+    ],
+    "r5_vbf_T_max_C": [
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_vbf_Delta": [
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_vbf_more_pct": [
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_vbf_NTU_lo": [
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_vbf_NTU_hi": [
+      "C2.5 rate law without its water term over f_H2"
+    ],
     "r4_corners_beats": [
       "no heat of reaction in every corner"
     ],
@@ -628,14 +841,14 @@
       "isothermal reference 1 % longer"
     ],
     "r4_root_orders_inside": [
-      "R4 roots from the 250, 500, 1100 ladder"
+      "R4 roots from the 240, 500, 1000 ladder"
     ],
     "v8_taumin_gap": [
       "minimum-catalyst route 2 at 97.5 bar"
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 25,
+    "recorded": 25
   }
 }
