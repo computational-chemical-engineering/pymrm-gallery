@@ -1,7 +1,7 @@
 # J1.9: Rhee, Aris and Amundson (1970), equilibrium theory of multicomponent chromatography
 
 **By the wave formulas of Rhee, Aris and Amundson (1970) for an ideal column at local equilibrium, their three-solute pulse is completely separated at a dimensionless column length of 4.616 <!-- claim: r3_x_gamma -->,
-where the paper says that "about 4.7" is needed; 4.616 <!-- claim: r3_x_gamma --> rounded up to the next tenth is also 4.7 <!-- claim: r3_x_gamma_rounded_up -->, so the difference by itself does not show an error.**
+where the paper says that "about 4.7" is needed, which equals 4.616 rounded up to the next tenth <!-- claim: r3_x_gamma_rounded_up -->.**
 The pulse (their Example 5) is fed to a clean bed for a dimensionless time of 3, which is the sample volume divided by the volume of a bed of unit length, and is then eluted with pure solvent; the solutes follow
 a competitive Langmuir isotherm, without dispersion or a mass-transfer rate. The paper maps the concentrations onto the roots $\omega$ of one equation, which it calls generalized characteristic parameters
 (it remarks that this map "corresponds to the $h$-transformation of Helfferich (1968)", p. 428), builds the solutions from shocks and centred simple waves, and gives closed forms for the interactions of waves.
@@ -42,6 +42,6 @@ anything from Helfferich (1967, 1968), Rhee (1968) or Ruthven's chapter 9 (not c
 
 ## Corrections
 
-- 2026-12-23: the page said that Rhee, Aris and Amundson solve the problem "with an h-transformation onto roots omega", without naming Helfferich. The paper gives the h-transformation to Helfferich (1967, 1968; p. 420) and remarks that its own map onto omega corresponds to it (p. 428).
-- 2026-12-23: the page said that the paper does not state its method for the curved shocks of Fig. 16. The paper gives their equations, (9.21), (9.22), (9.8) and (9.9), on pp. 449 to 451; it does not say how the figure was drawn.
-- 2026-12-23: the page advised the rules (7.6) to (7.9) for the isothermal core of a cyclic process without a limit. They cover a step with a constant feed into a uniform bed, not a step that starts from a bed profile.
+- 2026-12-23: the page said that Rhee, Aris and Amundson solve the problem "with an h-transformation onto roots omega", and named Helfferich only as not consulted. The paper gives the h-transformation to Helfferich (1967, 1968; p. 420) and remarks that its own map onto omega corresponds to it (p. 428); a footnote on p. 420 says that the authors had completed their work when they learned of his.
+- 2026-12-23: the page said that the paper does not state its method for the curved shocks of Fig. 16. The paper prints their equations, (9.8) and (9.9) on p. 444 and (9.21) and (9.22) on p. 447, and says on pp. 449 to 451 which one holds for which shock; it does not say how the figure was drawn.
+- 2026-12-23: the page advised the rules (7.6) to (7.9) and the f to c march for the isothermal core of a cyclic process, with heat effects as the only limit. The rules cover a step with a constant feed into a uniform bed, not a step that starts from a bed profile, and `run` accepted only a uniform initial state; it now also accepts a profile.

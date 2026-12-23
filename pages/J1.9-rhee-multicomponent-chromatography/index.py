@@ -27,7 +27,7 @@
 # **Catalog ID:** `J1.9` · **Structures:** `S5` (a hyperbolic conservation system, convection only, sharp fronts) · **Tier:** T0
 #
 # **By the wave formulas of Rhee, Aris and Amundson (1970) for an ideal column at local equilibrium, their three-solute pulse is completely separated at a dimensionless column length of 4.616,
-# where the paper says that "about 4.7" is needed; 4.616 rounded up to the next tenth is also 4.7, so the difference by itself does not show an error.**
+# where the paper says that "about 4.7" is needed, which equals 4.616 rounded up to the next tenth.**
 # The pulse (their Example 5) is fed to a clean bed for a dimensionless time of 3, which is the sample volume divided by the volume of a bed of unit length, and is then eluted with pure solvent; the solutes follow
 # a competitive Langmuir isotherm, without dispersion or a mass-transfer rate. The paper maps the concentrations onto the roots $\omega$ of one equation, which it calls generalized characteristic parameters
 # (it remarks that this map "corresponds to the $h$-transformation of Helfferich (1968)", p. 428), builds the solutions from shocks and centred simple waves, and gives closed forms for the interactions of waves.
@@ -108,7 +108,7 @@ def say(text, **v):
 # tables of $\omega$ of Examples 1 to 5 (pp. 438-440, 452); the labels of Figs. 6, 8 and 16; and the sentence on p. 453 about "about 4.7". The paper presents the solutions "in the form of graphs with little further discussion" (p. 438) and
 # gives no independent numerical solve of Eq 1.1 for comparison and no experimental data for these examples. The paper does not say how 4.7 was obtained and the page does not guess.
 #
-# **What is not consulted.** Helfferich (1967, Ind. Engng Chem. Fund. 6, 362; 1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis, University of Minnesota), as listed in the paper's references, are not on disk. The name $h$-transformation and its credit to Helfferich are taken from the paper (pp. 420 and 428); nothing on this page is taken from these texts themselves.
+# **What is not consulted.** Helfferich (1967, Ind. Engng Chem. Fund. 6, 362; 1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis, University of Minnesota), as listed in the paper's references, are not on disk. The name $h$-transformation and its credit to Helfferich are taken from the paper (pp. 420 and 428); a footnote on p. 420 says that the present work "had been completed when we learned of Helfferich's discussions, but little overlap is observed"; nothing on this page is taken from these texts themselves.
 #
 # **What the page chooses** (each choice is labelled CHOSEN where it is made): Example 5 as the test condition (the paper's own), the column lengths of the finite-volume runs, the grids, the time step, the minmod limiter and the time integrator, the metrics (time-averaged L1, a half-height front locator, a spline window for the separation point, Richardson with first-order extrapolation), and every defect of the break table.
 
@@ -351,7 +351,7 @@ say("**Message.** By the paper's own transmission formula (9.21), applied as the
     "The closed form and the ODE route agree to <<gg:.0e>> (here). Also $x_\\alpha$ = <<xa:.4f>> ($\\tau_\\alpha$ = <<ta:.3f>>) and $x_\\beta$ = <<xb:.4f>> ($\\tau_\\beta$ = <<tb:.3f>>). The paper says \"By $\\tau$ = 10, $A_1$ has been separated from $A_2$ and $A_3$\" (p. 453): $\\tau_\\alpha$ and $\\tau_\\beta$ are both below 10 (the smaller margin is <<mc:.3f>>), "
     "and $x_\\beta < x_\\gamma$, so the separation of $A_2$ from $A_3$ is the last event. Because the solution is self-similar, $x_\\gamma$ = <<kk:.5f>> $\\tau_0$ and the sample-to-bed volume ratio $\\tau_0/x_\\gamma$ is <<sb:.3f>>; the paper prints 3/4.7 = <<sp:.3f>>. "
     "The page reports a difference from the printed 4.7 and its size; the paper does not say how 4.7 was obtained "
-    "(it gives the equations of the curved shock lines, (9.21), (9.22), (9.8) and (9.9), pp. 449 to 451, but not how Fig. 16 was drawn). It is a length that \"is needed\": $x_\\gamma$ rounded up to the next tenth is also <<ru:.1f>>, so the difference by itself does not show an error.",
+    "(it prints the equations of the curved shock lines, (9.8), (9.9), (9.21) and (9.22), pp. 444 and 447, and assigns them to the shocks on pp. 449 to 451, but does not say how Fig. 16 was drawn). It is a length that \"is needed\": $x_\\gamma$ rounded up to the next tenth is also <<ru:.1f>>, so the difference by itself does not show an error.",
     xg=F_R3C["r3_x_gamma"], tg=F_R3C["r3_tau_gamma"], d=abs(F_R3C["r3_x_gamma_minus_printed"]), hu=cf.half_units(F_R3C["r3_x_gamma"], "4.7"), gg=F_R3C["r3_gap_gamma"],
     xa=F_R3C["r3_x_alpha"], ta=F_R3C["r3_tau_alpha"], xb=F_R3C["r3_x_beta"], tb=F_R3C["r3_tau_beta"], mc=F_R3C["r3_verdict_c_margin"], kk=F_R3C["r3_x_gamma_per_tau0"], sb=F_R3C["r3_sample_to_bed"], sp=TAU0 / float(cf.PRINTED_LENGTH), ru=F_R3C["r3_x_gamma_rounded_up"])
 
@@ -592,9 +592,9 @@ say("The break table fails the separation-point order claims of the upwind slot 
 # %% [markdown]
 # ## Reuse
 #
-# `closed_form.Langmuir` gives the roots, the inverse map and the states for positive, strictly increasing $K_i$ and positive $N$; `Example5(tau0)` scales the Example 5 paths with the pulse length; `model.Chromatogram(n, L, K, scheme)` marches a compatible competitive-Langmuir feed and `studies.riemann_ladder` measures orders for Examples 2 and 3; for another isotherm with an exact inversion, replace `f_of_c` and `c_of_f` (the march calls `c_of_f` with `D0`, a warm start it may ignore, and `return_D=True`, and expects a pair with $c$ in front).
+# `closed_form.Langmuir` gives the roots, the inverse map and the states for positive, strictly increasing $K_i$ and positive $N$; `Example5(tau0)` scales the Example 5 paths with the pulse length; `model.Chromatogram(n, L, K, scheme)` marches a compatible competitive-Langmuir feed and `studies.riemann_ladder` measures orders for Examples 2 and 3; for another isotherm with an exact inversion, replace `f_of_c` and `c_of_f` (the march calls `c_of_f` in two ways: with `D0`, a warm start it may ignore, and `return_D=True` it expects a pair with $c$ in front; without these two it expects $c$ alone).
 # A model of breakthrough with a finite rate, such as `J1.7`, can use the equilibrium front speed (the reciprocal of the dimensionless slope in (5.2), corresponding to Ruthven's single-solute (8.13) after rescaling) as a reference for finite-rate breakthrough. For the isothermal core of a cyclic process, the rules (7.6) to (7.9)
-# and the map (3.13), (3.19) cover a step with a constant feed into a uniform bed. They do not cover a step that starts from a bed profile, which is what an earlier step in general leaves behind (for stepwise constant data the paper adds the wave interactions of its sections 8 and 9).
+# cover a step with a constant feed into a uniform bed. They do not cover a step that starts from a bed profile, which is what an earlier step in general leaves behind (for stepwise constant data the paper adds the wave interactions of its sections 8 and 9). The map (3.13), (3.19) holds for every state, so also cell by cell in a profile.
 # The f to c march can take such a step in the same flow direction: `run(cin, c, snaps)` accepts a profile `c` of shape `(n, M)`, such as the result of an earlier run, as well as one uniform state, and its time starts again at 0. Heat effects are in neither (section 11 of the paper, pp. 454-455, discusses them briefly). Related pages: `J1.1` (Langmuir isotherm), `J1.4` (mixture adsorption), `J1.5`, `J1.12`, `J1.13`.
 #
 # ## References
