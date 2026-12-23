@@ -1,0 +1,11 @@
+case,porosity,j_co_mA_cm2
+flooded,0.3,211.9
+flooded,0.4,236.1
+flooded,0.5,251.0
+flooded,0.6,259.8
+flooded,0.7,260.7
+wetted,0.3,348.4
+wetted,0.4,374.6
+wetted,0.5,401.2
+wetted,0.6,431.5
+wetted,0.7,469.3

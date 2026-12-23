@@ -525,7 +525,7 @@ structural and now supports nothing.
 | `E1.2` Davidson bubble | Eqs. 9 and 10 are one flow field read twice | The printed 4.5 recovered to 1.1e-6, never an input |
 | `B1.6` Prater relation | An identity, and the two ways it breaks | Defect-sensitivity table; film and Le ≠ 1 breakdowns |
 | `J3.1` Butler–Volmer | The law, and where each limit stops being safe | Eq. 17 collapses to the separately-printed Eq. 30, factor for factor |
-| `B1.4` Weisz–Prater criterion | The inverse problem: what an observed rate can tell you | Non-uniqueness *inside* the safe band — Φ = 0.32 admits η = 226 |
+| `B1.4` Weisz–Prater criterion | The inverse problem: what an observed rate can tell you | Non-uniqueness *inside* the safe band: one Φ below 1 can fit steady states whose η differ by a factor 100.7 |
 | `H1.1` Sieverts permeation | The half-power law in its own right | α_H derived, not quoted; Figure 1's printed bore breaks the circularity |
 | `A4.4` Knudsen / Bosanquet | Bosanquet is exact under Knudsen control, worst under bulk | `D_Bos/D₁ = 1 + (ρ−1)x₁/(1+Kn)`, re-derived independently |
 | `D2.1` Barkelew diagram | The collapse drifts | τ_m 1.2879→1.1622 over S = 4–200, Richardson-extrapolated |

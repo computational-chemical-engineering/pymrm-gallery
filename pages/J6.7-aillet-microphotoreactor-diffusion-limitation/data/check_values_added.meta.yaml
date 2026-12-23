@@ -1,0 +1,25 @@
+dataset_id: check-values-added
+title: "Independent check values added by the plan check"
+status: complete
+source:
+  authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+  year: 2015
+  title: "Impact of the diffusion limitation in microphotoreactors"
+  container: "AIChE Journal 61(4), 1284-1299"
+  doi: 10.1002/aic.14718
+  access: >
+    The equations are those of the paper: Eqs. 1, 16 and 24 (pp. 1286, 1287, 1290), Eqs. 31, 34, 35 (pp. 1290, 1291) and Eqs. 36 to 45 (pp. 1292 to 1297). The uniform and reversed velocity and the light spread evenly are not the paper's. The values are computed, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan checker's scripts pc4_more.py, pc5_newrows.py and pc6_second_route.py (finite volumes on three grids; b = 1/2 also by a spectral route; no page code), 2026-12-23"
+  date: 2026-12-23
+  estimated_error: "below each row's rtol"
+conditions: "Absorbance 10, DaII in the row name (D10 = 10), dose for 95 % in the depth-mixed channel; even = light spread evenly, one = one wall lit."
+notes: >
+  14 rows as listed by the plan check. The rows b025 and b09 have one route there; the page's run is their second. The checker gave rtol 1e-6 for the reversed row and none for the others: 3e-6 was set by the builder, the value of the like rows of check_values.csv, and 1e-5 for A_equal_b05.
+columns:
+  - {name: name, unit: "-", description: "quantity; x conversion, loss a difference of conversions, A absorbance, ratio a dose over the mixed-channel dose"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

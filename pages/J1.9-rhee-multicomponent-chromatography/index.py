@@ -589,8 +589,8 @@ say("The break table fails the separation-point order claims of the upwind slot 
 # ## Reuse
 #
 # `closed_form.Langmuir` gives the roots, the inverse map and the states for positive, strictly ordered $K_i$ and positive $N$; `Example5(tau0)` scales the Example 5 paths with the pulse length; `model.Chromatogram(n, L, K, scheme)` marches a compatible competitive-Langmuir feed and `studies.riemann_ladder` measures orders for Examples 2 and 3; replace `f_of_c` and `c_of_f` for another isotherm with an exact inversion.
-# A model of breakthrough with a finite rate, such as `J1.7`, can use the equilibrium shock speed (the reciprocal of the dimensionless slope in (5.2), corresponding to Ruthven's single-solute (8.13) after rescaling) as a reference for finite-rate breakthrough. `J1.12` and `J1.13` (not built) can use the isothermal rules (7.6) to (7.9),
-# the h-transformation for feed states and the conservative f to c march as the isothermal core; heat effects are theirs (section 11 of the paper discusses them briefly). Related pages: `J1.1` (Langmuir isotherm), `J1.4` (mixture adsorption), `J1.5`, `J1.12`, `J1.13`.
+# A model of breakthrough with a finite rate, such as `J1.7`, can use the equilibrium shock speed (the reciprocal of the dimensionless slope in (5.2), corresponding to Ruthven's single-solute (8.13) after rescaling) as a reference for finite-rate breakthrough. For the isothermal core of a cyclic process, the rules (7.6) to (7.9),
+# the h-transformation for feed states and the conservative f to c march can be reused; heat effects are not in them (section 11 of the paper discusses them briefly). Related pages: `J1.1` (Langmuir isotherm), `J1.4` (mixture adsorption), `J1.5`, `J1.12`, `J1.13`.
 #
 # ## References
 #

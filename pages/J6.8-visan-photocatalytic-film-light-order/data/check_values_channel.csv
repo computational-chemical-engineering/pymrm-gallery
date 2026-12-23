@@ -1,0 +1,9 @@
+name,value,rtol
+order_decade_low,0.74032,1e-3
+order_decade_high,0.29875,1e-3
+misfit_decade,0.06890,1e-3
+misfit_two_decades,0.26846,1e-3
+lines_low_K1,0.805804,1e-3
+lines_high_K1,0.269369,1e-3
+lines_low_K10,0.941275,1e-3
+lines_high_K10,0.236780,1e-3
