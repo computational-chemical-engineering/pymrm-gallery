@@ -16,25 +16,38 @@
 
 # %% [markdown]
 # ---
-# title: "Five fixed-bed models on one reactor: what each rung of Froment's ladder buys"
+# title: "Five fixed-bed models on one reactor: how much each transport step shifts the feed limit"
 # description: >
-#   Chapter 11 of Froment, De Wilde & Bischoff classifies fixed-bed reactor models in
-#   a 2x3 table and then works five of its six cells: basic one-dimensional plug flow
-#   (11.5, S2), plus axial dispersion with Danckwerts inlet conditions (11.6, S4),
-#   two-dimensional with radial dispersion and a wall coefficient (11.7, S6),
-#   heterogeneous with interfacial gradients (11.8, S7) and heterogeneous with
-#   intraparticle profiles as well (11.9, S8). This page builds all five on ONE
-#   reactor - the hydrocarbon-oxidation design case of section 11.5.2 - and measures
-#   what each rung buys, as the shift in the root-found inlet partial pressure at
-#   which the hot spot reaches the top of the book's own stated operating range.
+#   Five fixed-bed models on one cooled tube, the hydrocarbon-oxidation design case
+#   of chapter 11 of Froment, De Wilde & Bischoff (radius 12.5 mm, coolant 352 C),
+#   compared by the inlet partial pressure at which the hot spot reaches 415 C: plug
+#   flow (11.5, S2), plus axial dispersion with Danckwerts conditions (11.6, S4), a
+#   film around the particle (11.8, S7), intraparticle profiles (11.9, S8), and a
+#   radial coordinate with a wall coefficient (11.7, S6). The film changes the
+#   threshold by -4.7 %, the radial coordinate by -8.8 % and axial dispersion by
+#   +0.17 %; intraparticle diffusion raises it again, by an amount set by an effective
+#   diffusivity that the book does not print.
 # categories: [sec:D, struct:S2, struct:S4, struct:S6, struct:S7, struct:S8, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-17
 # ---
 #
-# # Five fixed-bed models on one reactor: what each rung of Froment's ladder buys
+# # Five fixed-bed models on one reactor: how much each transport step shifts the feed limit
 #
 # **Catalog ID:** `D1.1` (covering `D1.2`, `D1.3`, `D1.4`, `D1.5`) &middot;
 # **Structures:** `S2` `S4` `S6` `S7` `S8` &middot; **Tier:** T0
+#
+# **On one cooled tube (radius 12.5 mm, coolant at 352 °C), adding a film around the
+# catalyst particles to the plug-flow model changes the inlet partial pressure at which
+# the hot spot reaches 415 °C by -4.7 %, and adding a radial coordinate by -8.8 %, while
+# axial dispersion (Péclet number 1.5) changes it by only +0.17 %.** Plug flow puts this
+# threshold at 0.0180 atm of hydrocarbon for the oxidation reactor that Froment, De Wilde
+# & Bischoff (2011) design in chapter 11; the chapter reports no experiment, so all of
+# this is computed. The book prints neither the film coefficients, taken here from a
+# correlation, nor the effective diffusivity in the particle. Diffusion inside the
+# particles works against the film, and the assumed diffusivity decides whether the two
+# together raise or lower the threshold of plug flow. In the two-dimensional model the temperature compared with 415 °C is the
+# radial mean, and its wall coefficient is tied to that of the plug-flow model by the
+# book's Eq. (11.7.4-1).
 #
 # ## Background
 #
@@ -74,16 +87,15 @@
 # the book derived the 0.096 that way: Van Welsenaere & Froment's own
 # $U = 82.7$ kcal/(m$^2$ h K), converted to kJ/(m$^2$ s K), also rounds to 0.096
 # at the two significant figures actually printed, and section 11.5.2 is otherwise
-# their parameter set throughout. What the identity *does* decide, discriminatingly,
-# is the tube radius: (11.7.4-1) returns 0.096 at $R_t = 0.0125$ m and a value that
-# rounds to 0.095 at the 0.0127 m the printed 2.54 cm diameter implies (both computed
-# in *Parameters and assumptions*).
+# their parameter set throughout. The identity is consistent with $R_t = 0.0125$ m; it
+# cannot exclude the 0.0127 m of the printed 2.54 cm diameter within the rounding of its
+# two inputs (both computed in *Parameters and assumptions*).
 # Rung 1 and rung 5 are therefore entangled whichever way the number was obtained,
 # which is the reason for reading the table in this order rather than the book's.
 #
 # **The point of the page is the comparison.** Five restatements of five equation
 # sets would be five-sixths of a chapter retyped. What is worth measuring is
-# *where the simpler model already suffices and where it misleads*, and the
+# *how far each added transport step moves the same threshold*, and the
 # comparison is only meaningful if all five rungs run on the **same reactor with the
 # same chemistry**. Section 11.5.2's hydrocarbon-oxidation design case is the one
 # the book itself carries furthest: 11.5.2 designs it, 11.5.3 works its runaway
@@ -144,7 +156,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 from gallery_utils import load_data, load_meta, load_claims, Claims
-from model import (KCAL, Reactor, film, eta_sphere, phi_prime, Ladder, Pellet, hotspot,
+from model import (KCAL, Reactor, film, eta_sphere, phi_prime, Ladder, AxisLadder,
+                   Pellet, hotspot, ignited_guess,
                    solve_robust, T_max_safe, CTL_JUMP, CTL_STATS, NotACrossing,
                    crossing_control, p0_critical, cross_scan, ode_reference,
                    p0_critical_ode, richardson)
@@ -336,13 +349,13 @@ C210_U_WORST = max(abs(C210_C[k]) for k in ("u_ref_identity_rel", "u_lam075_iden
 # assumed - which is what the next cell does. Two of its findings decide numbers the
 # rest of the page depends on:
 #
-# * **the tube radius.** Section 11.5.2 says the internal diameter is 2.54 cm, but
-#   the printed $U = 0.096$ kJ/(m$^2$ s K) is eq. (11.7.4-1) evaluated at
-#   $R_t = 0.0125$ m, and Example 11.5.3.A uses $R_t = 0.0125$ m throughout. At
-#   0.0127 m the hot spot at the book's own $p_{A0} = 0.018$ is far outside the
-#   operating range the same page states; at 0.0125 m it is just inside. Both
-#   numbers are computed and printed in *Validation* below - none is typed here.
-#   Arithmetic decides the radius, not the printed diameter.
+# * **the tube radius.** Section 11.5.2 says the internal diameter is 2.54 cm. The
+#   page uses $R_t = 0.0125$ m, the value Van Welsenaere & Froment print (loaded from
+#   `D2.2`) and Example 11.5.3.A uses. In atm, 0.0127 m would put the hot spot at the
+#   book's own $p_{A0} = 0.018$ far outside the operating range the same page states
+#   (computed in *Validation*). Eq. (11.7.4-1) is consistent with 0.0125 m but does not
+#   decide between the two radii: within the rounding of its inputs it returns 0.096 at
+#   0.0127 m as well.
 # * **the specific heat.** 0.992 kJ/(kg K) is printed. Groups later in the same
 #   chapter require more. The page uses the volumetric
 #   $\rho_g c_p = 0.323$ kcal/(m$^3$ K) that they agree on, and reports the
@@ -352,30 +365,24 @@ C210_U_WORST = max(abs(C210_C[k]) for k in ("u_ref_identity_rel", "u_lam075_iden
 # **Which pressure unit this page is in, and why it is not the one printed.**
 # Section 11.5.2 prints *"the total pressure ... equal to 1 **bar**"* and
 # *"$p_B^0 = 0.211$ **bar**"*, and its design point as *"0.018 **bar**"*. The model
-# this page runs is in **atm**, and that is a deliberate reading with four reasons,
-# each of which the notebook either prints or transcribes:
+# this page runs is in **atm**, for three reasons:
 #
 # 1. the rate constant. $\ln k = 19.837 - 13{,}636/T$ is Van Welsenaere & Froment's,
 #    printed by them for $r_A = k\,p_B^0 p_A$ with the pressures in **atm**. Section
 #    11.5.2 restates it *unchanged* while relabelling the pressures bar. Converting
-#    the pressures without converting $k$ is a partial conversion, and the
-#    self-consistent model is the unconverted one;
+#    the pressures without converting $k$ is a partial conversion;
 # 2. the book's own figure. Fig. 11.5.2-1's ordinate label reads **"$p_0$, atm"**
-#    (read on a 300 ppi crop of book page 512; that unit word is the only thing this
-#    page takes from any figure, and no curve, tick or point is read from any of
-#    them). Page 513's own text ties the design pressures to that figure - it
+#    (read on a 300 ppi crop of book page 512). Page 513's own text ties the design pressures to that figure - it
 #    discusses $p_{A0}$ = 0.0181, 0.0182 and 0.019 as "the upper part of the curves
 #    ... (Figs. 11.5.2-1 and 11.5.2-2)";
 # 3. Example 11.5.3.A's group $A$, printed in the same chapter, uses **0.208** -
 #    the same oxygen pressure in atm, unconverted - where 11.5.2 prints 0.211 bar,
-#    and the audit cell below shows 0.211 is 0.208 converted;
-# 4. it is measurable, and the measurement is one-sided. Both readings are solved
-#    in *Validation* below by the same grid-free Radau integration with one constant
-#    changed: in atm the sensitivity sentence reproduces and its design point
-#    sits just inside the ceiling the facing page states, while in the printed bar
-#    the same sentence misses by tens of times more and its design point lands
-#    hundreds of kelvin **above** that ceiling. Every one of those numbers is printed
-#    by the code, none is typed here.
+#    and the audit cell below shows 0.211 is 0.208 converted.
+#
+# The sensitivity sentence itself does not decide the unit. With the printed
+# bar pressures (1 bar in total) and the rate constant converted, it holds just as it does
+# in atm; bar pressures put into the unconverted rate constant move the design point
+# hundreds of kelvin above the stated ceiling. *Validation* computes all three.
 #
 # So **every pressure this page reports is in atm**, including $p_{A0}^*$, the
 # figure axes and section 11.7.3's 0.00924 - which book page 574 prints as a
@@ -393,7 +400,7 @@ C210_U_WORST = max(abs(C210_C[k]) for k in ("u_ref_identity_rel", "u_lam075_iden
 # | 1 `S2` | $U$ | **yes**, 0.096 kJ/(m$^2$ s K) - and reproduced by eq. (11.7.4-1) from rung 5's pair |
 # | 2 `S4` | $D_{ea}$, $\lambda_{ea}$ | $\mathrm{Pe}_a$ "between 1 and 2"; of $\lambda_{ea}$, "little information is available", and $\mathrm{Pe}_{ha}$ is used in (11.6-3)/(11.6-4) without being defined anywhere in the book |
 # | 3 `S7` | $k_g$, $h_f$ | **no** - the reader is sent to Chapter 3's correlation charts |
-# | 4 `S8` | $D_e$, $\lambda_e$ | **no** - the reader is sent to Satterfield [1970] and Weisz & Hicks [1962], neither on disk |
+# | 4 `S8` | $D_e$, $\lambda_e$ | **no** - the reader is sent to Satterfield [1970] and Weisz & Hicks [1962], neither on disk; the page assumes $D_e = 10^{-6}$ m$^2$/s and also computes $10^{-5}$ |
 # | 5 `S6` | $\lambda_{er}$, $\alpha_w$ | **yes**, both, to two figures |
 #
 # So the two ends of the ladder are pinned by the book and the middle is not.
@@ -542,22 +549,44 @@ print(f"\nSame sentence, same defect class: 'a mean fluid density of"
 ALPHA_I = 1.0 / (1.0 / ALPHA_W + R_T / (4.0 * LAM_ER))
 U_VWF_SI = P["U"] * KCAL / 3600.0
 ALPHA_I_PRINTED_R = 1.0 / (1.0 / ALPHA_W + (D_T_PRINTED / 2.0) / (4.0 * LAM_ER))
+HALF_AW, HALF_LAM = 0.5e-3, 0.5e-5     # half a unit in the last printed digit of each
+U_PRINTED_R_UPPER = 1.0 / (1.0 / (ALPHA_W + HALF_AW)
+                           + (D_T_PRINTED / 2.0) / (4.0 * (LAM_ER + HALF_LAM)))
 print(f"\neq. (11.7.4-1) at R_t = {R_T} m, alpha_w = {ALPHA_W}, lambda_er = {LAM_ER}:"
       f"\n  alpha_i = {ALPHA_I:.6f} kJ/(m2 s K)   against the printed"
-      f" {bk('overall_U','as_printed')}, equal to round-off (within"
-      f" 1e-12; here {ALPHA_I/bk('overall_U')-1:+.1e})"
+      f" {bk('overall_U','as_printed')}, equal to round-off, within"
+      f" 1e-12 (here {ALPHA_I/bk('overall_U')-1:+.1e})"
       f"\n  Van Welsenaere & Froment's U = {P['U']} kcal/(m2 h K) ="
       f" {U_VWF_SI:.6f} kJ/(m2 s K)  -> {U_VWF_SI/ALPHA_I-1:+.3e}"
       f"\nAt R_t = {D_T_PRINTED/2} m (the printed 2.54 cm diameter) it would be"
       f" {ALPHA_I_PRINTED_R:.6f}, i.e. {ALPHA_I_PRINTED_R/bk('overall_U')-1:+.3e}"
-      f"\nfrom the printed 0.096 - and it ROUNDS TO {ALPHA_I_PRINTED_R:.3f}, not to"
-      f" {bk('overall_U'):.3f}.\nC2.10 recomputes U from this pair for the 1967 case, to"
-      f" {100*C210_U_WORST:.2f} % at worst (its own claims);"
-      f"\nthis is that check with the BOOK's SI values, and it is what fixes R_t = 0.0125 m."
-      f"\nWHAT IT IS NOT: proof that the book DERIVED 0.096 from (11.7.4-1). VWF's own"
-      f"\nU = {U_VWF_SI:.5f} rounds to the same 0.096 at the two significant figures printed,"
-      f"\nso the identity discriminates the RADIUS, which is what it is used for here, and"
-      f"\nnot the provenance of the number.")
+      f"\nfrom the printed 0.096. The two inputs are printed as 0.156 and 0.78e-3; anywhere"
+      f"\ninside their rounding it reaches up to {U_PRINTED_R_UPPER:.4f}, which rounds to"
+      f" {U_PRINTED_R_UPPER:.3f} as well. So\nthe identity is consistent with R_t = {R_T} m and"
+      f" does not exclude {D_T_PRINTED/2} m.\nThe radius used is the one Van Welsenaere &"
+      f" Froment print. C2.10 recomputes U from this\npair for the 1967 case, to"
+      f" {100*C210_U_WORST:.2f} % at worst (its own claims); this is that check with the"
+      f"\nbook's SI values. It is no proof that the book DERIVED 0.096 from (11.7.4-1): VWF's"
+      f" own\nU = {U_VWF_SI:.5f} rounds to the same 0.096 at the two significant figures"
+      f" printed.")
+# rung 5's conduction term is built on the printed Pe_hr, its wall term on the printed
+# ratio alpha_w / lambda_er, so the wall resistance it carries differs a little from U
+LAM_ER_MODEL = G_FLUX * CP_MASS * D_P / PE_HR                 # kJ/(m s K)
+ALPHA_W_MODEL = ALPHA_W / LAM_ER * LAM_ER_MODEL               # kJ/(m2 s K)
+
+
+def wall_U(R, alpha_w=ALPHA_W, lam_er=LAM_ER):
+    """Eq. (11.7.4-1): rung 1's wall coefficient at tube radius R, in kcal/(m2 h K),
+    from a two-dimensional pair in kJ, m, s."""
+    return 3600.0 / KCAL / (1.0 / alpha_w + R / (4.0 * lam_er))
+
+
+U_MODEL = wall_U(R_T, ALPHA_W_MODEL, LAM_ER_MODEL)
+print(f"\nRUNG 5 DOES NOT CARRY RUNG 1'S WALL RESISTANCE EXACTLY. The printed Pe_hr ="
+      f" {PE_HR} gives\nlambda_er = {LAM_ER_MODEL*1e3:.4f}e-3 rather than the printed"
+      f" {LAM_ER*1e3:.2f}e-3 kJ/(m s K), and with the printed\nratio alpha_w/lambda_er the"
+      f" equivalent U is {U_MODEL:.2f} kcal/(m2 h K), against rung 1's {P['U']}."
+      f"\nThe crossover cell measures what this rounding contributes to rung 5's shift.")
 U_FROM_2D_DEV = float(ALPHA_I / bk("overall_U") - 1.0)
 U_PRINTED_R_DEV = float(ALPHA_I_PRINTED_R / bk("overall_U") - 1.0)
 
@@ -572,9 +601,8 @@ print(f"\nUNITS. This page runs on Van Welsenaere & Froment's parameter set as D
       f" above shows the second\nIS the first converted - while restating k unchanged, which is"
       f" the partial\nconversion. Its own Fig. 11.5.2-1 labels the ordinate"
       f" '{bk('fig1152_1_ordinate_unit','as_printed')}' (book page"
-      f" {int(BK.loc['fig1152_1_ordinate_unit','book_page'])};\nthat unit word is the only thing"
-      f" this page takes from any figure in the chapter).\nEvery pressure reported below is"
-      f" therefore in ATM. What the other reading costs is\nmeasured in Validation.")
+      f" {int(BK.loc['fig1152_1_ordinate_unit','book_page'])}).\nEvery pressure reported below is"
+      f" therefore in ATM unless a line says bar.")
 print(f"\nAnd section 11.7.3's {Y_A0} is a MOLE FRACTION, not a pressure: page 574 prints it"
       f"\n'corresponding to {bk('y_A0_mass_1173','as_printed')} g/m3', which needs a molar mass of"
       f" {M_IMPLIED:.1f} kg/kmol - an aromatic C8,\nnot the {P['M']} kg/kmol mean. At p_t ="
@@ -662,13 +690,13 @@ print(f"\nderived: eps = {EPS:.6f} from (11.5.1-16) at d_t/d_p ="
 #   does not discuss the equivalent-diameter definition, so those parts of Example
 #   11.5.1.A are new here.
 #
-# No figure is digitised, no page image exists anywhere in this directory, and every
-# figure-only content of Chapter 11 - Figs. 11.5.2-1/2, 11.6-1, 11.7.1-1/2/3, all six
-# 11.7.3 figures, 11.8.1-1..4, 11.8.2-1 and the whole of Fig. 11.5.3-1's runaway band
-# - is **out of scope** and never traced or read off. The one exception, and it is a
-# unit rather than a datum: `fig1152_1_ordinate_unit` is the *label* on Fig. 11.5.2-1's
-# ordinate, read on a 300 ppi crop as "$p_0$, atm". It decides which unit the whole
-# page is in, so it is transcribed as a row like everything else and named here.
+# No page image exists anywhere in this directory, and two things are read from
+# figures: the ordinate label of Fig. 11.5.2-1, "$p_0$, atm" (the row
+# `fig1152_1_ordinate_unit`), and the maxima of four curves of Fig. 11.5.2-2 (book page
+# 512), read to about 1 K and used once, in *Validation*, to compare rung 1 with the
+# published profiles. Every other figure of Chapter 11 - Figs. 11.6-1, 11.7.1-1/2/3, all
+# six 11.7.3 figures, 11.8.1-1..4, 11.8.2-1 and Fig. 11.5.3-1's runaway band - is **out
+# of scope** and not read.
 
 # %%
 print("What the source pages establish about the rows used here, from their claims:")
@@ -782,53 +810,57 @@ def rung1_chain(R=None, ceiling=None, ns=NS_RUNG1):
     return out
 
 
-_CROSS_R_CACHE = {}
+R_NARROW = (0.0100, 0.0090, 2.5 * D_P)    # m; the last is d_t/d_p = 5, where section
+#                                         # 11.5.1 says Ergun's constants change
+_P0_CACHE = {}
 
 
-def shift_rung5(R, n_z=600, n_r=10):
-    """rung 5 against rung 1 AT THE SAME RADIUS - both thresholds move with R_t."""
-    return 100.0 * (p0_critical(Ladder(RX, rung=5, n_z=n_z, n_r=n_r, R=R), hi=0.09)
-                    / p0_critical(Ladder(RX, rung=1, n_z=n_z, R=R), hi=0.09) - 1.0)
+def p0_rung1(R, U):
+    """Rung 1's threshold at tube radius R and wall coefficient U, on the ladder's grid."""
+    if R == R_T and U == P["U"]:
+        return P0S[1]
+    if (R, U) not in _P0_CACHE:
+        _P0_CACHE[(R, U)] = p0_critical(Ladder(replace(RX, U=U), rung=1, n_z=N_Z, R=R),
+                                        hi=0.09)
+    return _P0_CACHE[(R, U)]
 
 
-R_SWEEP = (R_T, 0.0120, 0.0115, 0.0110, 0.0105, 0.0100, 0.0098, 0.0096, 0.0094,
-           0.0090, 0.0085, 2.5 * D_P)
-#          ^ from the chapter's own tube outward, down to d_t/d_p = 5, which is
-#            where section 11.5.1 says the Ergun constants "drastically change".
-#            The sweep runs until the target is straddled by two VALIDATED points
-#            and stops there - each evaluation is two threshold bisections, one of
-#            them two-dimensional, so the points past the bracket are not spent.
-#            What happens on narrower tubes is measured separately, below the
-#            crossover table, where it is the question being asked.
+def p0_rung5(R, axis=False):
+    """Rung 5's threshold at tube radius R, on the ladder's grid, judged by the radial
+    mean temperature or by the axis.  Memoised: this is the page's dearest search."""
+    if R == R_T and not axis:
+        return P0S[5]
+    if (R, axis) not in _P0_CACHE:
+        _P0_CACHE[(R, axis)] = p0_critical(
+            (AxisLadder if axis else Ladder)(RX, rung=5, n_z=N_Z, n_r=N_R, R=R), hi=0.09)
+    return _P0_CACHE[(R, axis)]
 
 
-def cross_R(target, n_z=600, n_r=10, iters=4):
-    """The tube radius at which rung 5's shift crosses `target`, from the same
-    controlled scan as every other row.  Memoised on its own arguments so that the
-    display cell and the break-table helper are ONE computation: each evaluation is
-    two full threshold bisections, one of them two-dimensional, so this is the most
-    expensive search on the page.
-
-    ITERS IS A BRACKET TOLERANCE AND NOT AN ACCURACY: four refinement levels of the 0.5 mm straddling pair
-    is about 2e-6 m, while the GRID moves the shift by about 0.1 percentage points,
-    which on the local slope of the sweep is some 3e-5 m of R_t*.  The display cell
-    computes that from the page's own two grids and prints R_t* with it."""
-    key = (target, n_z, n_r, iters)
-    if key not in _CROSS_R_CACHE:
-        _CROSS_R_CACHE[key] = cross_scan(
-            lambda R: shift_rung5(R, n_z=n_z, n_r=n_r), R_SWEEP, target,
-            levels=iters)
-    return _CROSS_R_CACHE[key]
+def shift_rung5(R, U, axis=False):
+    """Rung 5 against rung 1 at the same radius, rung 1 with the wall coefficient U.
+    Rung 5's own wall resistance falls with R, so U has to be the U of that radius
+    (`wall_U`); held fixed, two things would change at once."""
+    return 100.0 * (p0_rung5(R, axis) / p0_rung1(R, U) - 1.0)
 
 
 def unit_reading(p_B0, p_t, R=R_T, ceiling=T_PERM):
-    """Rung 1's threshold and its hot spot at the printed 0.018, on a stated
-    reading of section 11.5.2's pressure unit: the design case with p_B0 and p_t
-    replaced.  Grid-free (Radau) throughout, so the comparison between the two
-    readings carries no discretisation at all."""
+    """Rung 1's threshold and its hot spot at the printed 0.018, with p_B0 and p_t of
+    the design case replaced and the rate constant as printed, for atm.  Grid-free
+    (Radau) throughout, so a comparison carries no discretisation at all."""
     rx = replace(RX, p_B0=p_B0, p_t=p_t)
     return dict(p0_star=p0_critical_ode(rx, R=R, ceiling=ceiling),
                 T_at_book_p0=ode_reference(rx, P0_BOOK, R=R)[0])
+
+
+def bar_converted():
+    """Rung 1 with section 11.5.2's printed bar pressures AND the rate constant converted.
+    That is the same as converting the pressures back to atm for the solve; the
+    threshold is returned in bar, with the hot spots at 0.018 and 0.0182 bar (K)."""
+    rx = replace(RX, p_B0=bk("oxygen_pressure") / ATM, p_t=bk("total_pressure") / ATM)
+    return dict(p0_star=ATM * p0_critical_ode(rx),
+                T_at_book_p0=ode_reference(rx, P0_BOOK / ATM)[0],
+                T_above=ode_reference(
+                    rx, (P0_BOOK + bk("runaway_p0_increment")) / ATM)[0])
 
 
 G_FLUX = RX.mass_flux
@@ -847,7 +879,10 @@ print(f"   k_g = {FILM['k_g']:.6f} m/s      h_f = {FILM['h_f']:.6f} kJ/(m2 s K)"
 # reaches 415 $^\circ$C**, root-found on each rung. 415 $^\circ$C is not a choice:
 # section 11.5.2 states the operating temperature range of this catalyst as
 # "335$^\circ$ to 415$^\circ$C", so the ceiling is the book's own, and the quantity is
-# a threshold rather than a sampled maximum. Call it $p_{A0}^*$.
+# a threshold rather than a sampled maximum. Call it $p_{A0}^*$. For rung 5 the
+# temperature compared with 415 $^\circ$C is the **radial mean**, as in the
+# one-dimensional models; the axis is hotter, and the crossover cell also gives the
+# shift with the axis held at 415 $^\circ$C.
 #
 # Reported alongside are the hot spot and its location at the book's own
 # $p_{A0} = 0.018$ atm, so that both a fixed-input and a fixed-output comparison are
@@ -855,10 +890,11 @@ print(f"   k_g = {FILM['k_g']:.6f} m/s      h_f = {FILM['h_f']:.6f} kJ/(m2 s K)"
 
 # %%
 N_Z, N_R = 1200, 20
+DE_ASSUMED = 1.0e-6               # m2/s: ASSUMED, the chapter prints none (model.py default)
 RUNGS = [(1, "11.5", "S2", "basic 1-D plug flow"),
          (2, "11.6", "S4", "+ axial dispersion"),
          (3, "11.8", "S7", "+ film resistance"),
-         (4, "11.9", "S8", "+ intraparticle profiles"),
+         (4, "11.9", "S8", f"+ intraparticle profiles, D_e = {DE_ASSUMED:.0e} m2/s (assumed)"),
          (5, "11.7", "S6", "2-D radial dispersion")]
 HI = {1: 0.0200, 2: 0.0200, 3: 0.0200, 4: 0.0600, 5: 0.0200}
 # The profiles are compared at P0_REF rather than at 0.018 for a reason that is itself
@@ -871,6 +907,7 @@ SOL, LAD, ROWS = {}, {}, []
 for r, sec, st, what in RUNGS:
     lad = Ladder(RX, rung=r, n_z=N_Z, n_r=N_R)
     LAD[r] = lad
+    assert lad.D_e == DE_ASSUMED
     c = solve_robust(lad, P0_REF)
     SOL[r] = c
     Tm, zm, edge = hotspot(lad.z_c, lad.bulk_T(c))
@@ -899,7 +936,6 @@ show(LADDER.style.set_uuid("d11ladder").hide(axis="index").format(
 P0S = dict(zip(LADDER.rung, LADDER.p0_star))
 SHIFT = dict(zip(LADDER.rung, LADDER.vs_rung1_pct))
 R34_LIKE = 100.0 * (P0S[4] / P0S[3] - 1.0)      # rung 3 -> rung 4, against RUNG 3
-R34_RATIO = abs(R34_LIKE) / abs(SHIFT[3])
 N_SUPERCRIT = int((LADDER.p0_star < P0_BOOK).sum())
 print(f"\nAll pressures are in ATM (see Parameters). T_hot and z_hot are at"
       f" p_A0 = {P0_REF} atm\n(section 11.7.3's own mole fraction for this reactor, at"
@@ -913,21 +949,18 @@ print(f"\nAll pressures are in ATM (see Parameters). T_hot and z_hot are at"
       f" THRESHOLD - rungs"
       f" {', '.join(str(r) for r in LADDER.rung[LADDER.p0_star < P0_BOOK])} - which is why"
       f" the\nprofile comparison is made at {P0_REF} atm and not there.")
-print(f"\nEach rung, as a shift in the safe inlet partial pressure of the SAME reactor,"
-      f"\nmeasured against RUNG 1:")
+print(f"\nEach rung, as a shift in the threshold inlet partial pressure of the SAME reactor,"
+      f"\nmeasured against RUNG 1 (rung 5: of the radial mean temperature):")
 for r, sec, st, what in RUNGS[1:]:
-    print(f"   {what:<26s} (sec. {sec}, {st})   {SHIFT[r]:+7.2f} %")
+    print(f"   {what:<56s} (sec. {sec}, {st})   {SHIFT[r]:+7.2f} %")
 print(f"\nThe two heterogeneous rungs pull in OPPOSITE directions. Like for like - rung 4"
       f"\nagainst RUNG 3, which is the model it corrects, not against rung 1 -"
       f"\n   rung 1 -> rung 3 : {SHIFT[3]:+.2f} %   (of rung 1's threshold)"
       f"\n   rung 3 -> rung 4 : {R34_LIKE:+.2f} %   (of rung 3's threshold)"
-      f"\nso the second correction is {R34_RATIO:.1f} times the size of the first. Against the"
-      f" common\nrung-1 baseline the same pair reads {SHIFT[3]:+.2f} and {SHIFT[4]:+.2f} %, a"
-      f" difference of {SHIFT[4]-SHIFT[3]:+.2f}\nPERCENTAGE POINTS - a different quantity, and"
-      f" not a percentage of anything.\nEither way: stopping at rung 3 leaves you further from"
-      f" rung 4"
-      f" ({abs(P0S[4]-P0S[3]):.6f} atm)\nthan rung 1 was"
-      f" ({abs(P0S[4]-P0S[1]):.6f} atm).")
+      f"\nand against rung 1, rung 4 reads {SHIFT[4]:+.2f} %. THE LAST TWO BELONG TO THE ASSUMED"
+      f"\nD_e = {DE_ASSUMED:.0e} m2/s: the chapter prints no effective diffusivity for this"
+      f" catalyst. The\ncrossover cell gives both at other values of D_e; only the sign against"
+      f" rung 3 is\nthe same at all of them.")
 
 
 # %%
@@ -955,9 +988,9 @@ fig, ax = plt.subplots(figsize=(6.2, 3.6))
 ax.barh([f"{r}. sec. {s} ({t})" for r, s, t, _ in RUNGS], LADDER.vs_rung1_pct,
         color=[COL[r] for r, *_ in RUNGS], height=0.55)
 ax.axvline(0.0, color="0.3", lw=1.0)
-ax.set_xlabel("shift in the safe inlet partial pressure $p_{A0}^*$ [%] vs rung 1"
-              "\n($p_{A0}^*$ in atm; see Parameters)")
-ax.set_title("what each rung buys, on the same reactor")
+ax.set_xlabel("shift in the threshold inlet partial pressure $p_{A0}^*$ [%] vs rung 1"
+              f"\n(rung 4 at an assumed $D_e$ = {DE_ASSUMED:.0e} m$^2$/s; rung 5: radial mean)")
+ax.set_title("shift of the threshold by each added step, same reactor")
 ax.invert_yaxis(); fig.tight_layout(); plt.show()
 
 
@@ -973,7 +1006,8 @@ ax.invert_yaxis(); fig.tight_layout(); plt.show()
 #    contradiction with eq. (11.5.1-9) shows up.
 # 2. **Section 11.5.2's parametric-sensitivity sentence** is a root-findable
 #    threshold with a printed ceiling, and it tests the whole of rung 1 - equations,
-#    constants, wall group - in one number.
+#    constants, wall group - in one number. It is a window, not a value: 0.018 is
+#    called safe and 0.0182 is not.
 # 3. **Example 11.5.3.A** is Van Welsenaere & Froment's own worked example recopied,
 #    so the book's transcription can be checked against `D2.2`'s CSV of the
 #    originals. This checks the *transcription*, not the model - and, as the cell
@@ -987,8 +1021,8 @@ ax.invert_yaxis(); fig.tight_layout(); plt.show()
 #    figure or two, no better.
 # 6. **Grid convergence and a second solver family** are internal, not validation of
 #    the book - but they are what makes the rung-to-rung differences meaningful,
-#    because two of them are smaller than the discretisation error of a single
-#    1200-cell solve.
+#    because the smallest of them is of the size of the discretisation error of a
+#    single 1200-cell solve.
 #
 # **Locating a threshold.** `p0_critical` makes one cold solve at the bottom of the
 # bracket and starts every later solve from the converged state at the current lower
@@ -1155,47 +1189,87 @@ print(f"\nSo, on the book's own constants with R_t = {R_T} m, IN ATM:"
       f" {ode_reference(RX, _p0_plus)[0]-273.15:.1f} C, far above it"
       f"\n   the ceiling is crossed at p_A0 = {P0_ODE:.6f} atm,"
       f" {100*(P0_ODE/P0_BOOK-1):+.3f} % from the printed 0.018."
-      f"\nThe sentence is right, to one part in"
-      f" {1.0/abs(P0_ODE/P0_BOOK-1):.0f}.")
+      f"\nThe threshold lies between the {P0_BOOK} the book calls safe and the {_p0_plus:.4f} it"
+      f" does not, which\nis all the sentence says.")
 
-# ---- WHAT THE SENTENCE IS AN AGREEMENT *WITH*: the two unit readings, measured ----
+# ---- the sentence in atm, and with the bar pressures, k unconverted and converted ----
 UNIT_ATM = unit_reading(P["p_B0"], P["p_t"])
 UNIT_BAR = unit_reading(bk("oxygen_pressure"), bk("total_pressure"))
 P0_STAR_BAR_DEV = UNIT_BAR["p0_star"] / P0_BOOK - 1.0
 T_0018_BAR_C = UNIT_BAR["T_at_book_p0"] - 273.15
+UNIT_CONV = bar_converted()
 UNITS = pd.DataFrame([
-    dict(reading=f"VWF's set, p_B0 = {P['p_B0']} atm, p_t = {P['p_t']} atm  (THIS PAGE)",
+    dict(reading=f"all in atm: p_B0 = {P['p_B0']}, p_t = {P['p_t']}, k for atm  (THIS PAGE)",
          p0_star=UNIT_ATM["p0_star"], vs_printed_0018=UNIT_ATM["p0_star"] / P0_BOOK - 1.0,
          T_hot_at_0018_C=UNIT_ATM["T_at_book_p0"] - 273.15),
-    dict(reading=f"11.5.2 as printed, p_B0 = {bk('oxygen_pressure')} bar,"
-                 f" p_t = {bk('total_pressure'):.0f} bar",
+    dict(reading=f"bar pressures, p_B0 = {bk('oxygen_pressure')}, p_t ="
+                 f" {bk('total_pressure'):.0f}; rate constant not converted",
          p0_star=UNIT_BAR["p0_star"], vs_printed_0018=P0_STAR_BAR_DEV,
          T_hot_at_0018_C=T_0018_BAR_C),
+    dict(reading="bar pressures as printed, rate constant converted",
+         p0_star=UNIT_CONV["p0_star"], vs_printed_0018=UNIT_CONV["p0_star"] / P0_BOOK - 1.0,
+         T_hot_at_0018_C=UNIT_CONV["T_at_book_p0"] - 273.15),
 ])
 show(UNITS.style.set_uuid("d11units").hide(axis="index").format(
     {"p0_star": "{:.6f}", "vs_printed_0018": "{:+.5f}", "T_hot_at_0018_C": "{:.1f}"}))
-print(f"Both rows are the same grid-free Radau solve with one constant changed, so the"
-      f"\ndifference is a PARAMETER-SET difference and carries no discretisation at all."
-      f"\nThe +{100*UNIT_ATM['p0_star']/P0_BOOK-100:.3f} % reproduction of section 11.5.2's"
-      f" sensitivity sentence is an agreement with"
-      f"\nVan Welsenaere & Froment's 0.018 ATM, obtained with THEIR atm parameter set. Read"
-      f"\nin the bar that section 11.5.2 itself prints, the same sentence is out by"
-      f" {100*P0_STAR_BAR_DEV:.3f} %\nand its own design point sits at"
-      f" {T_0018_BAR_C:.0f} C -"
-      f" {T_0018_BAR_C-(T_PERM-273.15):.0f} K ABOVE the ceiling the facing page"
-      f"\nstates, which no reading of the chapter can be right about. That is why the atm"
-      f"\nreading is the one used, and it is stated rather than assumed:"
-      f" Fig. 11.5.2-1's own\nordinate label reads"
+print(f"All three rows are the same grid-free Radau solve, so the differences carry no"
+      f"\ndiscretisation. THE SENTENCE DOES NOT DECIDE THE UNIT: the threshold is"
+      f" {UNIT_ATM['p0_star']:.6f} atm with\neverything in atm and {UNIT_CONV['p0_star']:.5f} bar"
+      f" with the printed\nbar pressures and a converted rate constant, and in both cases {P0_BOOK} is\nsafe and"
+      f" {P0_BOOK + bk('runaway_p0_increment'):.4f} is not (in bar the hot spots are"
+      f" {UNIT_CONV['T_at_book_p0']-273.15:.0f} and {UNIT_CONV['T_above']-273.15:.0f} C)."
+      f"\nThe atm threshold itself is {1.01325 * UNIT_ATM['p0_star']:.5f} bar: the printed 1 bar"
+      f" is not 1 atm.\nBar pressures with the unconverted rate constant put the design point at"
+      f" {T_0018_BAR_C:.0f} C,\n{T_0018_BAR_C-(T_PERM-273.15):.0f} K above the ceiling."
+      f" This page is in atm because the\nrate constant is printed for atm"
+      f" and Fig. 11.5.2-1's ordinate label reads"
       f" '{bk('fig1152_1_ordinate_unit','as_printed')}'.")
 
-print(f"\nAt R_t = {D_T_PRINTED/2} m - the radius the printed 2.54 cm diameter implies -"
-      f" the same\ninlet pressure gives a hot spot of"
-      f" {ode_reference(RX, P0_BOOK, R=D_T_PRINTED/2)[0]-273.15:.0f} C, outside the operating range"
-      f" the same page\nstates, and p0* falls to"
-      f" {p0_critical_ode(RX, R=D_T_PRINTED/2):.6f} atm. The figures of section 11.5.2\ncannot have"
-      f" been computed at that radius; R_t = {R_T} m is what reproduces them, and\nit is also"
-      f" what eq. (11.7.4-1) needs to return the printed U. Two independent\nconstraints, same"
-      f" answer.")
+print(f"\nTHE TUBE RADIUS. {R_T} m is what Van Welsenaere & Froment print and what Example"
+      f" 11.5.3.A uses.\nAt {D_T_PRINTED/2} m, half the printed 2.54 cm, {P0_BOOK} atm gives a"
+      f" hot spot of"
+      f" {ode_reference(RX, P0_BOOK, R=D_T_PRINTED/2)[0]-273.15:.0f} C, outside the\noperating"
+      f" range the same page states, and p0* is"
+      f" {p0_critical_ode(RX, R=D_T_PRINTED/2):.6f} atm. Eq. (11.7.4-1) cannot\ndecide between"
+      f" the two (Parameters).")
+
+# ---- rung 1 against the published profiles --------------------------------------
+# Maxima of four curves of Fig. 11.5.2-2 (book page 512, from Van Welsenaere & Froment),
+# read by eye on a page image against the 25 K axis ticks, to about 1 K.
+FIG_PEAKS = {0.0170: 661.0, 0.0180: 683.0, 0.0181: 691.0, 0.0182: 718.0}     # atm: K
+
+
+T_W_FIG = 625.0      # K, printed in Van Welsenaere & Froment's Figs. 3 and 4 (p. 1505)
+
+
+def figure_check(R=R_T):
+    """Rung 1 (grid-free) at the four inlets of Fig. 11.5.2-2, at the page's 352 C and at
+    the 1970 paper's 625 K, and the inlet at which rung 1 at 352 C reaches the maximum
+    read there, as a deviation in %."""
+    return pd.DataFrame([
+        dict(p_A0=q, T_figure_K=Tf, T_rung1_K=ode_reference(RX, q, R=R)[0],
+             T_rung1_625K=ode_reference(RX, q, T_r=T_W_FIG, R=R)[0],
+             inlet_offset_pct=100.0 * (p0_critical_ode(RX, R=R, ceiling=Tf) / q - 1.0))
+        for q, Tf in FIG_PEAKS.items()])
+
+
+FIGC = figure_check()
+T_0182_K = float(FIGC.T_rung1_K.iloc[-1])
+FIG_OFFSET = float(FIGC.inlet_offset_pct.min())
+T_0182_625 = float(FIGC.T_rung1_625K.iloc[-1])
+FIG_DEV_625 = float((FIGC.T_rung1_625K - FIGC.T_figure_K).abs().max())
+show(FIGC.style.set_uuid("d11fig").hide(axis="index").format(
+    {"p_A0": "{:.4f}", "T_figure_K": "{:.0f}", "T_rung1_K": "{:.1f}", "T_rung1_625K": "{:.1f}",
+     "inlet_offset_pct": "{:+.2f}"}))
+print(f"AT 352 C RUNG 1 RUNS HOTTER THAN THE PUBLISHED PROFILES of Fig. 11.5.2-2, and near"
+      f" the threshold much\nhotter: {T_0182_K:.0f} K against about"
+      f" {FIG_PEAKS[0.0182]:.0f} K at 0.0182 atm. All four maxima are what this model\ngives at"
+      f" an inlet {abs(FIGC.inlet_offset_pct.max()):.2f} to {abs(FIG_OFFSET):.2f} % lower, so"
+      f" the large difference in temperature is a small\none in inlet pressure.\nThe cause is the wall temperature: Van Welsenaere & Froment print"
+      f" T_w = 625 K, and 352 C is 625.15 K.\nAt 625 K the same constants give {T_0182_625:.0f} K"
+      f" at 0.0182 atm, and all four maxima lie within {FIG_DEV_625:.1f} K\nof the curves,"
+      f" which were read to about 1 K. Near the threshold 0.15 K moves the hot spot by"
+      f"\n{T_0182_K - T_0182_625:.0f} K.")
 
 # ---- IS THE THRESHOLD A CEILING CROSSING OR A NEWTON-CONVERGENCE BOUNDARY? -------
 print(f"\n\nCONTROL: p0_critical bisects and treats a non-converged solve as"
@@ -1250,13 +1324,40 @@ print(f"Brentq raises on a NaN on at least one rung, and on every rung where it 
       f" it simply cannot be relied on.")
 _T5_COARSE = T_max_safe(Ladder(RX, rung=5, n_z=600, n_r=10), P0_BOOK)
 assert np.isfinite(_T5_COARSE) and _T5_COARSE - 273.15 > 900.0, (
-    "rung 5 at 0.018 atm on (600, 10) is not the bounded runaway state the text says")
+    "rung 5 at 0.018 atm on (600, 10) does not end above 900 C as the text says")
 print(f"\nAnd rung 5 at p_A0 = {P0_BOOK} atm, past its own threshold: on the coarser (600, 10)"
-      f"\ngrid the cold-started solve reaches a bounded runaway state above 900 C (asserted),"
-      f"\nmore than 480 K past the ceiling (here {_T5_COARSE-273.15:.0f} C), so the reactor HAS"
-      f" a steady\nstate there. Its exact temperature, and whether the (1200, 20) grid"
-      f" converges at all,\nis decided by round-off: this is a fixed-inlet solve above a"
-      f" threshold, started\ncold, which branch following does not cover.")
+      f"\ngrid the cold-started solve ends above 900 C, which is asserted (here {_T5_COARSE-273.15:.0f} C)."
+      f" Its temperature is not\nrefined on the grid and is not a result,"
+      f" and on the (1200, 20) grid round-off decides"
+      f" whether the solve converges at all.")
+
+# ---- MORE THAN ONE ROOT: rung 1 from guesses that have already ignited ------------
+P0_ROOTS = 0.0177                       # atm, below rung 1's threshold
+Z_IGNITED = (0.05, 0.2, 0.4, 0.6)       # m, where each guess has its front
+
+
+def discrete_roots(ignited=True, n_z=600):
+    """Hot spots (C) of the states Newton reaches for rung 1 at P0_ROOTS from the four
+    ignited guesses, or from the flat inlet state instead."""
+    lad, out = Ladder(RX, rung=1, n_z=n_z), []
+    for z0 in Z_IGNITED:
+        g = ignited_guess(lad, P0_ROOTS, z0) if ignited else None
+        c = lad.solve(P0_ROOTS, guess=g)
+        assert lad.last_residual < 1e-8
+        out.append(hotspot(lad.z_c, c[:, 1])[0] - 273.15)
+    return out
+
+
+ROOTS = discrete_roots()
+print(f"\nTHE DISCRETE EQUATIONS HAVE MORE THAN ONE ROOT. Rung 1 is an initial-value problem"
+      f" with one\nsolution, and at p_A0 = {P0_ROOTS} atm the ODE gives a hot spot of"
+      f" {ode_reference(RX, P0_ROOTS)[0]-273.15:.1f} C. Newton on 600 cells,\nstarted from"
+      f" profiles that ignite at z = {', '.join(str(z) for z in Z_IGNITED)} m, converges"
+      f" (residuals below 1e-8,\nasserted) to hot spots of"
+      f" {', '.join(f'{t:.0f}' for t in ROOTS)} C. These are roots of the implicit upwind"
+      f" cells,\nnot steady states of the plug-flow reactor, and a small residual does not"
+      f" detect them. The\nthresholds of this page follow the start-up branch, and rung 1's"
+      f" agrees with the ODE route\nabove.")
 
 
 # %%
@@ -1331,9 +1432,9 @@ show(D2.style.set_uuid("d11r2conv").hide(axis="index").format(
      "shift_pct": "{:+.4f}"}))
 ORD_S2, LIM_S2 = richardson(D2.shift_pct, D2.n_z)
 print(f"The shift itself converges (observed order {ORD_S2:.2f}) to {LIM_S2:+.4f} % as"
-      f" h -> 0.\nIt is smaller than the {100*abs(P0S[1]/LIM_P-1):.3f} % discretisation"
-      f" error of the rung-1 baseline at\nn_z = {N_Z}, so this rung is only resolvable if both"
-      f" models are extrapolated -\nwhich is exactly why the ladder table above reports"
+      f" h -> 0.\nIt is of the same size as the {100*abs(P0S[1]/LIM_P-1):.3f} % discretisation"
+      f" error of the rung-1 baseline at\nn_z = {N_Z}, so this rung is only resolvable against a"
+      f" baseline on the same grid or with both\nmodels extrapolated - which is why the ladder table above reports"
       f" root-found thresholds and\nthis cell reports their limit.")
 
 
@@ -1573,20 +1674,24 @@ print(f"   intraparticle rise, centre minus surface : {PELLET_DT:+.4f} K"
 
 # %%
 # ===== 5. the chapter's own criteria for deciding whether to climb a rung =====
-print("Section 11.6 offers three yardsticks for whether rung 2 is needed. Two of them"
-      "\ncannot be evaluated on the reactor section 11.5.2 designs.\n")
+print("Section 11.6 offers three yardsticks for whether rung 2 is needed: a rule of thumb,"
+      "\n(11.6-3) for a rate that falls along the bed, and (11.6-4) for a rate with a maximum"
+      "\ninside it, 'because of a hot spot for example'. This reactor has a hot spot, so"
+      "\n(11.6-4) is the one to use.\n")
 print("(i) the rule of thumb, book page 560:\n   " + bk("axial_50dp_claim", "as_printed"))
 L_OVER_DP = L_BED / D_P
 PE_L = L_OVER_DP * bk("pe_axial_low"), L_OVER_DP * bk("pe_axial_high")
 print(f"   L/d_p = {L_OVER_DP:.0f}, which is {L_OVER_DP/bk('axial_50dp_claim'):.0f}x the"
       f" rule's 50, and the length Peclet number\n   Pe_a' = Pe_a L/d_p ="
-      f" {PE_L[0]:.0f} to {PE_L[1]:.0f}. Page 563 says axial mixing would matter in"
+      f" {PE_L[0]:.0f} to {PE_L[1]:.0f}. Page 564 says axial mixing would matter in"
       f"\n   methanol synthesis below Pe_a' = {bk('pe_ma_methanol'):.0f} and in ethylene"
       f" oxidation below {bk('pe_ma_ethylene'):.0f}."
-      f"\n   MEASURED SHIFT, extrapolated: {LIM_S2:+.4f} % in p0*. The rule of thumb is"
-      f" right.\n")
+      f"\n   MEASURED SHIFT, extrapolated: {LIM_S2:+.4f} % in p0*. On this one reactor that"
+      f"\n   is consistent with the rule; the two Peclet thresholds are for other processes and"
+      f"\n   were not tested.\n")
 
-print("(ii) criterion (11.6-3), for a rate that decreases monotonically:")
+print("(ii) criterion (11.6-3), for a rate that decreases monotonically, so not for this"
+      "\n     reactor:")
 r_A0 = kexp(T_R0) * P["p_B0"] * P0_BOOK                      # kmol/(kg cat h)
 C0 = THETA * P0_BOOK
 CRIT_MASS = r_A0 * P["rho_b"] * D_P / (P["u"] * C0)
@@ -1597,8 +1702,7 @@ print(f"      (-dH) r_A0 rho_B d_p / [(T_0 - T_w) u_s rho_g c_p]  <<  Pe_ha")
 print(f"      T_0 - T_w = {T_R0 - T_R0:.1f} K on this reactor, BY CONSTRUCTION: section"
       f" 11.5.2 sets\n      T = T_0 = T_r at z = 0, and section 11.5.3 builds its whole"
       f" runaway diagram\n      for 'the common situation where T_r = T_0'. The heat"
-      f" criterion divides by\n      zero and cannot be evaluated for the chapter's own"
-      f" design case.\n")
+      f" criterion would\n      divide by zero here.\n")
 
 print("(iii) criterion (11.6-4), for a rate with an interior maximum, book page 561:")
 lad1 = Ladder(RX, rung=1, n_z=4800)
@@ -1619,9 +1723,8 @@ print(f"\n      the book asserts, on the same page:\n      \"" +
 print(f"      Taking the natural repair - dividing by the adiabatic temperature rise,"
       f"\n      LABELLED AS AN INFERENCE and not as the book's - gives"
       f" {dT_dzdp/(B_G/A_G*P0_BOOK):.3e}, satisfied\n      by"
-      f" {bk('pe_axial_low')/(dT_dzdp/(B_G/A_G*P0_BOOK)):.0f}x. So the assertion is"
-      f" correct on any reading; it is the criterion,\n      not the conclusion, that cannot"
-      f" be used.")
+      f" {bk('pe_axial_low')/(dT_dzdp/(B_G/A_G*P0_BOOK)):.0f}x. With that"
+      f" scale the assertion holds here.")
 print(f"\n(iv) THE CHAPTER IS NOT THE ONLY PLACE THE BOOK DISCUSSES THESE. Section 12.7.2,"
       f"\n     book page {int(BK.loc['ch12_yf_claim','book_page'])},"
       f" {int(BK.loc['ch12_yf_claim','book_page']) - 561} pages later, says of the very same"
@@ -1662,8 +1765,8 @@ print(f"\nAt the book's own startup conditions - T_0 = T_r ="
       f"\n   max partial-pressure drop across the film: {DP_FILM_1182:.3e} atm,"
       f" {100*DP_FILM_1182/bk('y_A0_1173'):.3f} % of the inlet"
       f"\nThe temperature claim holds; the chapter's other statement that 'the most likely"
-      f"\ninterfacial gradient to occur is the temperature gradient' (page 585) is"
-      f" confirmed\nby the same pair of numbers."
+      f"\ninterfacial gradient to occur is the temperature gradient' (page 585)"
+      f" agrees\nwith this pair of numbers."
       f"\n\nTWO OF THE THREE INPUTS ARE NOT SECTION 11.8.2'S. It prints"
       f" T_0 = T_r = {bk('startup_T0_1182','as_printed')} C and\nnothing else quantitative for"
       f" this case: the inlet composition is borrowed from\nsection 11.7.3 and k_g, h_f come"
@@ -1675,50 +1778,62 @@ print(f"\nAt the book's own startup conditions - T_0 = T_r ="
 
 # Mears' criterion for the onset of interphase temperature gradients, page 588.
 # The criterion family belongs to published B1.7; this is it evaluated here.
-i_hs = int(np.argmax(c3[:, 1]))
-r_obs = kexp(c3[i_hs, 3]) * P["p_B0"] * c3[i_hs, 2] / 3600.0          # kmol/(kg s)
-CHI = ((P["minus_dH"] * KCAL) * r_obs * P["rho_b"] * D_P
-       / (2.0 * FILM["h_f"] * c3[i_hs, 1]))
-MEARS_RHS = bk("mears_constant") / (P["a"] / c3[i_hs, 1])
-print(f"\nMears' interphase criterion, book page 588 (the criterion family is B1.7's;"
-      f"\nthis is B1.7's eq. 14 evaluated on this reactor):"
-      f"\n   |chi| = (-dH) r_A rho_B d_p / (2 h_f T) = {CHI:.5f}"
-      f"\n   0.15 R T / E                            = {MEARS_RHS:.5f}"
-      f"\n   -> {'SATISFIED' if CHI < MEARS_RHS else 'VIOLATED'}, by a factor"
-      f" {MEARS_RHS/CHI:.2f}")
-print(f"\nAND YET. At section 11.5.2's own design point the same {FILM_DT_HS:.2f} K film"
-      f" difference moves\nthe safe inlet partial pressure by {SHIFT[3]:+.2f} %"
-      f" - {abs(SHIFT[3])/(100*bk('runaway_p0_increment')/bk('runaway_p0_safe')):.1f} times"
-      f" the {100*bk('runaway_p0_increment')/bk('runaway_p0_safe'):.2f} % margin\nthat section"
-      f" 11.5.2's own sensitivity sentence hangs on. Mears' criterion asks whether\nthe"
-      f" OBSERVED RATE deviates by 5 % from the intrinsic one, and it correctly says no."
-      f"\nIt is not a statement about the runaway boundary, and near a runaway boundary a"
-      f"\nrate that is right to 5 % is not enough. That is the ladder's lesson in one"
-      f" line:\nthe criteria in the chapter test the RATE, and what a designer of this"
-      f" reactor\nneeds tested is the THRESHOLD.")
+def mears(c, h_f):
+    """Eq. of book page 588 at the hot spot of a rung-3 state c: the two sides, the
+    margin 0.15 R T / E over |chi|, and the rate's excess over the rate at gas
+    conditions in %."""
+    i = int(np.argmax(c[:, 1]))
+    T = c[i, 1]
+    r_obs = kexp(c[i, 3]) * P["p_B0"] * c[i, 2] / 3600.0                # kmol/(kg s)
+    chi = (P["minus_dH"] * KCAL) * r_obs * P["rho_b"] * D_P / (2.0 * h_f * T)
+    rhs = bk("mears_constant") / (P["a"] / T)
+    return dict(chi=chi, rhs=rhs, margin=rhs / chi, T=T,
+                rate_excess_pct=100.0 * (kexp(c[i, 3]) * c[i, 2] / (kexp(T) * c[i, 0]) - 1.0))
 
-print(f"\nAND THE CHAPTER SAYS SO ITSELF, in the sentence immediately after the one this"
-      f"\npage uses as its anchor. Book page"
-      f" {int(BK.loc['heat_mass_transfer_claim','book_page'])}, verbatim:\n   \""
+
+# Mears' R is the rate per unit PARTICLE volume; the book prints rho_B, per bed volume.
+PER_PARTICLE = 1.0 - EPS
+MEARS_START, MEARS_HOT = mears(c3, FILM["h_f"]), mears(_c3hs, FILM["h_f"])
+print(f"\nMEARS' INTERPHASE CRITERION, |chi| < 0.15 R T / E, is printed in the book (page 588)"
+      f" with the\nbulk density rho_B in chi = (-dH) r_A rho_B d_p / (2 h_f T). Mears (1971,"
+      f" p. 542; the family\nis B1.7's, eq. 14 there) defines the rate per unit PARTICLE"
+      f" volume, which makes chi\n1/(1 - eps) = {1/PER_PARTICLE:.2f} times larger. Both, at"
+      f" the hot spot of two feeds of this reactor:")
+show(pd.DataFrame([
+    dict(state=lab, T_gas_C=m["T"] - 273.15, chi_book=m["chi"], rhs=m["rhs"],
+         margin_book=m["margin"], margin_particle_volume=m["margin"] * PER_PARTICLE,
+         rate_above_gas_conditions_pct=m["rate_excess_pct"])
+    for lab, m in ((f"startup case, p_A0 = {bk('y_A0_1173')} atm", MEARS_START),
+                   (f"rung 3's own threshold, p_A0 = {P0S[3]:.4f} atm", MEARS_HOT))
+]).style.set_uuid("d11mears").hide(axis="index").format(
+    {"T_gas_C": "{:.1f}", "chi_book": "{:.5f}", "rhs": "{:.5f}", "margin_book": "{:.2f}",
+     "margin_particle_volume": "{:.2f}", "rate_above_gas_conditions_pct": "{:+.1f}"}))
+print(f"A margin above 1 passes. In Mears' own form the criterion passes at the startup case"
+      f" and FAILS\nat the threshold by a factor {1/(MEARS_HOT['margin']*PER_PARTICLE):.1f},"
+      f" where the rate is {MEARS_HOT['rate_excess_pct']:.1f} % above the rate at gas conditions"
+      f"\nagainst the 5 % the criterion allows. So it does flag the film near the threshold,"
+      f" where the\nfilm moves p0* by {SHIFT[3]:+.2f} %. Evaluate it at the hot spot of the"
+      f" highest feed intended.")
+
+print(f"\nTHE CHAPTER'S OWN WARNING, book page"
+      f" {int(BK.loc['heat_mass_transfer_claim','book_page'])}, is about something else:\n   \""
       + bk("heat_mass_transfer_claim", "as_printed") + "\"")
-print(f"That is section 11.5.2 stating, at exactly the operating points this page works"
-      f"\nat - {P0_BOOK}, and the curves just above it - that the pseudohomogeneous model is"
-      f"\nno longer adequate there and that interfacial transport has to be added. Which is"
-      f"\nrung 3, qualitatively, PRINTED IN THE CHAPTER. So the contribution here is not"
-      f"\nthe observation; it is the size and the sign - {SHIFT[3]:+.2f} % in the threshold,"
-      f" against a\nMears criterion that passes by a factor {MEARS_RHS/CHI:.2f} - and the"
-      f" point that the chapter's own\nyardsticks are rate criteria while its own warning is"
-      f" about the threshold. The\nchapter noticed; it did not quantify, and it did not"
-      f" reconcile the warning with\nthe criteria it prints three pages later.")
+print(f"It is written for the upper part of the curves at 0.0181, 0.0182 and 0.019, and the"
+      f" book\ncontinues: \"There is no doubt, however, as to the validity of the lower part,"
+      f" indicating\nexcessive sensitivity in this region.\" On this page the film also moves"
+      f" the point where that\nsensitivity sets in, by {SHIFT[3]:+.2f} %. Critical inlet"
+      f" partial pressures with film and particle\ngradients were derived by McGreavy and"
+      f" Adderley and by Rajadhyaksha et al. (book p. 603);\nthis page gives the values for"
+      f" section 11.5.2's reactor.")
 
 
 # %%
 # ======== 7. the crossovers, root-found rather than sampled ==================
-print("Where does each rung stop mattering? Every row of the table below is a CONTROLLED"
+print("At which value of its own coefficient does a rung shift the threshold by 1 %? Every row of the table below is a CONTROLLED"
       "\nSCAN: a sweep outward from the chapter's own value in which each threshold must"
       "\npass the crossing control before its shift is used for anything, run until two"
       "\nVALIDATED points straddle the target, then refined between them with every"
-      "\niterate controlled too. All four rows are ROOTS.\n"
+      "\niterate controlled too. All three rows are ROOTS.\n"
       "\nThe thresholds follow the start-up branch (see the note on locating thresholds"
       "\nat the top of Validation), and the scan meets no rejected point at all.\n")
 BASE600 = p0_critical(Ladder(RX, rung=1, n_z=600))
@@ -1747,7 +1862,7 @@ def _row(key, lbl, quantity, chapter, factor, res):
                   res["shift_pct"]))
 
 
-_MARGIN_BEFORE_SCANS = CTL_STATS["margin_K"]     # the four scans' own margin, below
+_MARGIN_BEFORE_SCANS = CTL_STATS["margin_K"]     # the three scans' own margin, below
 CTL_STATS["margin_K"] = np.inf
 # (a) rung 2: how small must Pe_ma = Pe_ha be before axial dispersion moves p0* 1 %?
 PE_SWEEP = (2.0, 1.5, 1.0, 0.6, 0.4, 0.32, 0.30, 0.25, 0.24, 0.23, 0.22, 0.21,
@@ -1768,7 +1883,7 @@ _row("film", "rung 3, sec. 11.8", "Wakao-Funazkri k_g and h_f, x",
 # (c) rung 4: how large must D_e be before intraparticle diffusion moves p0* 1 %?
 #     measured against RUNG 3, not rung 1: as D_e -> infinity rung 4 collapses onto
 #     rung 3 (eta -> 1), not onto rung 1, so rung 1 is the wrong baseline for THIS
-#     rung's own contribution.  The other three rows each sit one rung above their
+#     rung's own contribution.  The other two rows each sit one rung above their
 #     own baseline already.
 BASE3 = p0_critical(Ladder(RX, rung=3, n_z=600))
 DE_SWEEP = (1.0e-6, 3.0e-6, 1.0e-5, 3.0e-5, 1.0e-4, 1.0e-3, 1.0e-2)
@@ -1777,15 +1892,11 @@ S4 = cross_scan(lambda de: shift_pct(Ladder(RX, rung=4, n_z=600, D_e=de), base=B
 _row("De", "rung 4, sec. 11.9", "effective diffusivity D_e [m2/s], vs rung 3",
      "NOT PRINTED for this catalyst", S4["value"] / 1.0e-6, S4)
 
-# (d) rung 5: how small must the tube radius be before 2-D moves p0* 1 %?
-S5 = cross_R(TARGET)
 SCAN_MARGIN_K = CTL_STATS["margin_K"]
 CTL_STATS["margin_K"] = min(_MARGIN_BEFORE_SCANS, SCAN_MARGIN_K)
-_row("R", "rung 5, sec. 11.7", "tube radius R_t [m]", f"{R_T} (this reactor)",
-     R_T / S5["value"], S5)
 
 SWEEP_LABEL = {"pe": "Pe_ma = Pe_ha", "film": "film coefficients, x",
-               "De": "D_e [m2/s]", "R": "R_t [m]"}
+               "De": "D_e [m2/s]"}
 for _k, _res in SCANS.items():
     _t = _res["sweep"].rename(columns={"x": SWEEP_LABEL[_k]})
     print(f"\nthe {SWEEP_LABEL[_k]} sweep: {_res['n_evaluated']} points evaluated,"
@@ -1796,17 +1907,18 @@ for _k, _res in SCANS.items():
     show(_t.style.set_uuid("d11sweep" + _k).hide(axis="index").format(
         {SWEEP_LABEL[_k]: "{:.6g}", "shift_pct": "{:+.4f}"},
         na_rep="the control REJECTS this point"))
-PE_STAR, FILM_STAR, DE_STAR, R_STAR = (S2["value"], S3["value"], S4["value"],
-                                       S5["value"])
+PE_STAR, FILM_STAR, DE_STAR = S2["value"], S3["value"], S4["value"]
 CROSS = pd.DataFrame(cross, columns=["rung", "quantity", "kind", "crossover",
-                                     "the chapter's value", "factor away",
+                                     "the chapter's value", "factor",
                                      "shift there, %"])
-# NOT asserted that list(CROSS.kind) == ["root"] * 4: cross_scan has a single
+CROSS.loc[CROSS.rung.str.startswith("rung 4"), "factor"] = np.nan   # no printed D_e
+# NOT asserted that list(CROSS.kind) == ["root"] * 3: cross_scan has a single
 # `return`, always kind="root", so that assert could never fail - a toothless
 # check on the one page that audits toothless checks.  The "kind" column stays,
 # printed rather than guarded.
 show(CROSS.style.set_uuid("d11cross").hide(axis="index").format(
-    {"crossover": "{:.4g}", "factor away": "{:.3g}", "shift there, %": "{:+.4f}"}))
+    {"crossover": "{:.4g}", "factor": "{:.3g}", "shift there, %": "{:+.4f}"},
+    na_rep="-"))
 
 # the certificate the located rung-2 crossover itself carries, printed rather than
 # asserted - it is the whole of the case that this row is a root and not an artefact
@@ -1817,28 +1929,36 @@ assert _OK2, "the located rung-2 crossover does not pass the crossing control"
 SCAN_PROBED = sum(_r["probed"] for _r in SCANS.values())
 SCAN_REFUSED = (sum(_r["refused"] for _r in SCANS.values())
                 + sum(_r["n_evaluated"] - _r["n_controlled"] for _r in SCANS.values()))
-print(f"\nALL FOUR ROWS ARE ROOTS. At Pe_a = {PE_STAR:.4f} the rung-2 shift is"
+print(f"\nALL THREE ROWS ARE ROOTS. At Pe_a = {PE_STAR:.4f} the rung-2 shift is"
       f" {S2['shift_pct']:+.5f} %, and that\nthreshold carries the same certificate as the"
       f" five rungs of the ladder table -\np0* = {_P2S:.8f} atm with {_LO2-273.15:.2f} C just"
       f" below it and {_HI2-273.15:.2f} C just above, a\n{_HI2-_LO2:.3f} K jump against the"
       f" {CTL_JUMP:.0f} K the control allows. So axial dispersion has to be"
       f"\n{bk('pe_axial_low')/PE_STAR:.2f} times stronger than the chapter's own lower limit"
-      f" before it moves the\nthreshold {TARGET:.0f} %. The four refinements probed"
+      f" before it moves the\nthreshold {TARGET:.0f} %. The three refinements probed"
       f" {SCAN_PROBED} interior points between them and,\nwith the sweep points, the control"
-      f" rejected {SCAN_REFUSED} of all the thresholds the four scans used.")
+      f" rejected {SCAN_REFUSED} of all the thresholds the three scans used.")
 
-RANK = CROSS.sort_values("factor away")
-print(f"\nRead the 'factor away' column as a RANKING: it is how far each coefficient would"
-      f"\nhave to move from the chapter's own value before its rung shifted the threshold"
-      f"\n{TARGET:.0f} %, so SMALL means the rung is close to not mattering.")
-for _, _row_ in RANK.iterrows():
-    print(f"   {_row_['rung']:<20s} factor {_row_['factor away']:7.2f}"
-          f"   {_row_['quantity']}")
-print(f"\nThe ordering is DECIDABLE, all four of it: rung 5 is closest to irrelevance by a"
-      f"\nwide margin, then rung 2 at {bk('pe_axial_low')/PE_STAR:.2f}, then rung 3 at"
-      f" {FILM_STAR:.2f}, and rung 4 is furthest at\n{DE_STAR/1.0e-6:.2f}. Rungs 2 and 3 are"
-      f" only {100*abs(FILM_STAR/(bk('pe_axial_low')/PE_STAR)-1):.0f} % apart, which is the"
-      f" honest caveat on THAT pair.")
+print(f"\nTHE THREE ANSWERS ARE NOT ONE RANKING. Axial dispersion moves the threshold by"
+      f" {SHIFT[2]:+.2f} % here\nand would have to be {bk('pe_axial_low')/PE_STAR:.2f} times"
+      f" stronger than the chapter's lower limit to move it by\n{TARGET:.0f} %: this shift"
+      f" GROWS to the target. The film shift, {SHIFT[3]:+.2f} % here, FALLS to {TARGET:.0f} %"
+      f" when both\nfilm coefficients are {FILM_STAR:.2f} times the correlated ones. The"
+      f" intraparticle shift falls to\n{TARGET:.0f} % at D_e = {DE_STAR:.2e} m2/s; the chapter"
+      f" prints no D_e, so how far that is from the\nreal catalyst is not known.")
+
+# ---- rung 4 at several diffusivities: neither its size nor its sign against rung 1
+# ---- is fixed until D_e is
+DE_TABLE = (DE_ASSUMED, 3.0e-6, 5.0e-6, 1.0e-5)
+_b3 = p0_critical(Ladder(RX, rung=3, n_z=600), hi=0.02)
+R4 = pd.DataFrame([dict(D_e=d, vs_rung1_pct=100.0 * (q / BASE600 - 1.0),
+                        vs_rung3_pct=100.0 * (q / _b3 - 1.0))
+                   for d in DE_TABLE
+                   for q in [p0_critical(Ladder(RX, rung=4, n_z=600, D_e=d), hi=0.09)]])
+show(R4.style.set_uuid("d11de").hide(axis="index").format(
+    {"D_e": "{:.0e}", "vs_rung1_pct": "{:+.2f}", "vs_rung3_pct": "{:+.2f}"}))
+print("Resolving the particle raises rung 3's threshold at every one of these assumed"
+      "\ndiffusivities. Whether the result lies above or below plug flow depends on D_e.")
 
 # THE CONTROL'S VERDICT ALONG Pe_a, on a regular 0.001 grid from 0.316 to 0.308.
 _UNIFORM = []
@@ -1897,66 +2017,73 @@ print(f"\nAND THE DIGITS OF Pe_a* THAT MEAN ANYTHING. The refinement resolves th
       f" Pe_a* = {PE_STAR:.4f} +/- {PE_STAR_UNC:.4f},\nfactor"
       f" {bk('pe_axial_low')/PE_STAR:.3f} +/-"
       f" {bk('pe_axial_low')*PE_STAR_UNC/PE_STAR**2:.3f}. Three figures on Pe_a*, not the"
-      f" six its refinement\ntolerance would suggest - the same reading the tube radius gets"
-      f" below.")
-_sw5 = S5["sweep"]
-_brk5 = abs(S5["pair"][1] - S5["pair"][0])     # the straddling pair the root sits in
-_slope5 = abs(abs(S5["pair_shift"][1]) - abs(S5["pair_shift"][0])) / _brk5
-_gap5 = abs(_sw5.shift_pct[0] - SHIFT[5])     # (600, 10) against (1200, 20), R_t as built
-R_STAR_UNC = _gap5 / _slope5
-assert np.all(np.diff(_sw5.shift_pct[_sw5.controlled].values) > 0), (
-    "the rung-5 shift is not monotone over the validated sweep")
-print(f"\nRUNG 5, THE ONE ROW WHOSE CROSSOVER IS INSIDE THIS REACTOR'S OWN RANGE."
-      f" R_t* = {R_STAR:.6f} m,\nd_t/d_p = {2*R_STAR/D_P:.3f}, where |shift| ="
-      f" {abs(S5['shift_pct']):.4f} %: a tube only {R_T/R_STAR:.2f}x narrower than this"
-      f"\none - {R_STAR*1e3:.2f} mm rather than {R_T*1e3:.1f} mm - already brings the"
-      f" two-dimensional rung\ninside {TARGET:.0f} %. THE DIGITS THAT MEAN ANYTHING:"
-      f" the refinement resolves the bracket to\n{S5['bracket']*1e6:.1f}"
-      f" micrometres, but that is a TOLERANCE and not an accuracy. The accuracy is set"
-      f"\nby the grid: this page's own (600, 10) and ({N_Z}, {N_R}) values of the rung-5"
-      f" shift differ by\n{_gap5:.3f} pp, and the local slope of the sweep is"
-      f" {_slope5*1e-3:.1f} pp/mm, so R_t* = {R_STAR*1e3:.3f} +/- {R_STAR_UNC*1e3:.3f} mm,"
-      f"\nd_t/d_p = {2*R_STAR/D_P:.2f} +/- {2*R_STAR_UNC/D_P:.2f}, factor"
-      f" {R_T/R_STAR:.3f} +/- {R_T*R_STAR_UNC/R_STAR**2:.3f}. Three figures on R_t*, not six.")
+      f" six its refinement\ntolerance would suggest.")
 
-# NARROWER TUBES THAN THE CROSSOVER, measured HERE and not inside the crossover scan:
-# the scan stops as soon as the target is bracketed, and this is a different question.
-R_NARROW = (0.0098, 0.00975, 0.0097, 0.0096, 0.0094, 0.0090)
-_NARROW = [(R, *_shift_or_none(shift_rung5, R)) for R in R_NARROW]
-assert all(ok for _, _, ok in _NARROW), "the control rejects a radius below the crossover"
-_N_OK5 = [(R, v) for R, v, ok in _NARROW]
-assert np.all(np.diff([v for _, v in _N_OK5]) > 0), (
-    "the rung-5 shift is not monotone over the radii below the crossover")
-_SIGN5 = [(R, v) for R, v in _N_OK5 if v > 0.0][0]
-_NEG5 = [(R, v) for R, v in _N_OK5 if v < 0.0][-1]
-assert _SIGN5[0] < _NEG5[0], "the rung-5 sign change is not where this text says"
-_UNDER5 = [(R, v) for R, v in _N_OK5 if abs(v) < TARGET]
-_OVER5 = [(R, v) for R, v in _N_OK5 if v > TARGET]
-assert _OVER5 and min(R for R, _ in _UNDER5) > max(R for R, _ in _OVER5), (
-    "the second 1 % crossing on narrow tubes is not where this text says")
-print(f"\nAND ON TUBES NARROWER THAN THE CROSSOVER. On {len(R_NARROW)} radii below it the"
-      f" control validates\nevery threshold:\n   "
-      + "  ".join(f"{R*1e3:.2f} mm {v:+.4f} %" for R, v in _N_OK5)
-      + f"\nThe signed shift rises monotonically as the tube narrows (checked, not assumed)"
-      f" and\nCHANGES SIGN between {_NEG5[0]*1e3:.2f} mm ({_NEG5[1]:+.4f} %) and"
-      f" {_SIGN5[0]*1e3:.2f} mm ({_SIGN5[1]:+.4f} %): the\ntwo-dimensional correction is"
-      f" NEGATIVE on this tube and POSITIVE on a narrower one.\n|shift| stays under"
-      f" {TARGET:.0f} % from R_t* = {R_STAR*1e3:.2f} mm down to"
-      f" {min(R for R, _ in _UNDER5)*1e3:.2f} mm, and is past {TARGET:.0f} % again,"
-      f"\non the positive side, by {max(R for R, _ in _OVER5)*1e3:.2f} mm"
-      f" ({[v for R, v in _OVER5][0]:+.4f} %).")
-print(f"\nNone of that contradicts section 11.7.3's own sentence, which reads, verbatim:"
+# ---- rung 5: the tube radius, the wall data and the axis ------------------------
+RADII = (R_T, *R_NARROW)
+
+
+def radius_rows(U_fixed=None):
+    """Rung 5's shift at each radius of RADII, against rung 1 with the wall coefficient of
+    eq. (11.7.4-1) at that radius: `book_U` with the printed pair (and the printed U at
+    this reactor's own radius), `own_U` with the pair rung 5 actually runs on, whose wall
+    resistance it then matches.  `U_fixed` holds one U at every radius instead."""
+    out = []
+    for R in RADII:
+        if U_fixed is None:
+            Ub = P["U"] if R == R_T else wall_U(R)
+            Uo = wall_U(R, ALPHA_W_MODEL, LAM_ER_MODEL)
+        else:
+            Ub = Uo = U_fixed
+        out.append(dict(R_mm=1e3 * R, dt_dp=2.0 * R / D_P, U_book=Ub,
+                        shift_book_U=shift_rung5(R, Ub), U_own=Uo,
+                        shift_own_U=shift_rung5(R, Uo)))
+    return pd.DataFrame(out)
+
+
+RAD = radius_rows()
+show(RAD.style.set_uuid("d11rad").hide(axis="index").format(
+    {"R_mm": "{:.1f}", "dt_dp": "{:.2f}", "U_book": "{:.1f}", "shift_book_U": "{:+.2f}",
+     "U_own": "{:.1f}", "shift_own_U": "{:+.2f}"}))
+for _c in ("shift_book_U", "shift_own_U"):
+    assert np.all(np.diff(RAD[_c]) > 0) and np.all(RAD[_c] < -TARGET), (
+        "rung 5's shift does not shrink monotonically with one sign, as the text says")
+print(f"\nRUNG 5 HAS NO {TARGET:.0f} % CROSSOVER ON THESE RADII. A narrower tube has a smaller"
+      f" resistance to radial\nconduction, so rung 1 needs the wall coefficient of that radius,"
+      f" eq. (11.7.4-1): U = {RAD.U_book.iloc[0]:.1f}\nkcal/(m2 h K) at {RAD.R_mm.iloc[0]:.1f} mm"
+      f" and {RAD.U_book.iloc[-1]:.1f} at {RAD.R_mm.iloc[-1]:.1f} mm. The two-dimensional shift"
+      f" then goes from {RAD.shift_book_U.iloc[0]:+.1f} %\nto {RAD.shift_book_U.iloc[-1]:+.1f} %"
+      f" at d_t/d_p = {RAD.dt_dp.iloc[-1]:.0f}, with one sign throughout."
+      f"\nWITH THE WALL RESISTANCES MATCHED the shift on this tube is"
+      f" {RAD.shift_own_U.iloc[0]:+.2f} % instead of {RAD.shift_book_U.iloc[0]:+.2f} %:"
+      f"\n{abs(RAD.shift_book_U.iloc[0]-RAD.shift_own_U.iloc[0]):.1f} percentage points come from"
+      f" the rounding of the printed Pe_hr, alpha_w, lambda_er and U,\nnot from the radial"
+      f" coordinate.")
+
+
+def rung5_axis_T():
+    """Rung 5 at its own threshold: the hot spot (C) of the axis temperature."""
+    lad = LAD[5]
+    c = lad.branch[1]
+    assert abs(lad.branch[0] / P0S[5] - 1.0) < 1e-8
+    return hotspot(lad.z_c, lad.axis_T(c))[0] - 273.15
+
+
+AXIS_T = rung5_axis_T()
+SHIFT5_AXIS = shift_rung5(R_T, P["U"], axis=True)
+print(f"\nTHE TEMPERATURE COMPARED WITH {T_PERM-273.15:.0f} C IS THE RADIAL MEAN. At rung 5's"
+      f" threshold the axis is at {AXIS_T:.1f} C.\nWith the axis held at {T_PERM-273.15:.0f} C"
+      f" instead, the shift is {SHIFT5_AXIS:+.2f} %.")
+print(f"\nSection 11.7.3's own sentence on radial gradients reads, verbatim:"
       f"\n   \"" + bk("radial_gradient_claim", "as_printed") + "\"" + f"\nThat sentence is"
       f" about the radial temperature GRADIENT and this measure is about the"
       f"\nrunaway THRESHOLD: the gradient here is"
       f" {float(R5[(R5.n_z==N_Z)&(R5.n_r==N_R)].dT_radial.iloc[0]):.1f} K wall-to-axis while"
       f" the threshold moves {abs(SHIFT[5]):.1f} %. Severe\ngradients and a modest threshold"
       f" shift are the same reactor."
-      f"\nThe film sits a factor {FILM_STAR:.1f} away, which is why that rung's size depends"
-      f"\non which correlation you pick. The intraparticle rung is the one that is not"
-      f"\ndecidable from the chapter at all: the crossover D_e is {DE_STAR:.2e} m2/s,"
-      f"\nand the chapter prints no D_e for this catalyst - it sends the reader to two"
-      f"\ndocuments ({bk('De_source_claim','as_printed')[:52]}...).")
+      f"\nThe intraparticle shift is the one that is not decidable from the chapter: it"
+      f"\nprints no D_e for this catalyst and sends the reader to two documents"
+      f"\n({bk('De_source_claim','as_printed')[:52]}...).")
 
 # THE CONTROL ON A COARSE GRID: rung 4's anchor at n_z = 300, the grid of the
 # coarse-grid break row.
@@ -1993,7 +2120,7 @@ print(f"   Pe_mr = {PE_MR:.0f} as this page reads the group : p0* shift"
       f"\n   Pe_mr = {PE_MR/EPS:.1f}, the printed group read literally: p0* shift"
       f" {S_PEMR_LITERAL:+.3f} %  (delta"
       f" {S_PEMR_LITERAL-S_PEMR_AS_IS:+.3f} %)"
-      f"\n   lambda_er raised 5 %                          : p0* shift"
+      f"\n   lambda_er raised 5 %, Pe_hr with it           : p0* shift"
       f" {S_LAMER_5PCT:+.3f} %  (delta {S_LAMER_5PCT-S_PEMR_AS_IS:+.3f} %)"
       f"\nThe chapter's sensitivity claim is confirmed on the threshold as well as on the"
       f"\nprofiles, and it is WHY the epsilon in a_1 is invisible: a factor 1/eps ="
@@ -2027,8 +2154,8 @@ show(REC.style.set_uuid("d11rec").hide(axis="index").format(
 ER_INTERNAL = bk("rate_E_over_R") / bk("E1_over_R_1173") - 1.0
 print(f"C2.10 establishes that the 1967 paper's own gas constant is"
       f" {F67['R_gas']} cal/(mol K), and\n{F67['E1']:.0f}/{F67['R_gas']} ="
-      f" {F67['E1']/F67['R_gas']:.1f} is what section 11.5.2 prints. Section 11.7.3, fourteen"
-      f"\npages earlier in the same chapter and for the same reaction on the same catalyst,"
+      f" {F67['E1']/F67['R_gas']:.1f} is what section 11.5.2 prints. Section 11.7.3, in"
+      f"\nthe same chapter and for the same reaction on the same catalyst,"
       f"\nprints {bk('E1_over_R_1173','as_printed')}, which is {F67['E1']:.0f}/1.987."
       f" THE CHAPTER PRINTS THE SAME ACTIVATION\nENERGY TWO WAYS, {100*ER_INTERNAL:+.3f} %"
       f" apart, and neither section mentions the other's value.")
@@ -2142,12 +2269,15 @@ def h_equiv1d(R=None, alpha_w=None, lam_er=None):
     lam_er = LAM_ER if lam_er is None else lam_er
     ai = 1.0 / (1.0 / alpha_w + R / (4.0 * lam_er))
     ai_printed_R = 1.0 / (1.0 / alpha_w + (D_T_PRINTED / 2.0) / (4.0 * lam_er))
+    ai_upper = 1.0 / (1.0 / (alpha_w + HALF_AW)
+                      + (D_T_PRINTED / 2.0) / (4.0 * (lam_er + HALF_LAM)))
     # U_from_2d_dev lands at machine zero - the book's 0.096 IS eq. (11.7.4-1) at
     # R_t = 0.0125 m to every digit it prints - so it is registered as a bound.  The
     # companion is the same identity evaluated at the radius the printed tube
     # diameter implies, a value well away from zero.
     return dict(U_from_2d_dev=ai / bk("overall_U") - 1.0,
-                U_from_2d_dev_at_printed_radius=ai_printed_R / bk("overall_U") - 1.0)
+                U_from_2d_dev_at_printed_radius=ai_printed_R / bk("overall_U") - 1.0,
+                U_at_printed_radius_upper=ai_upper)
 
 
 def h_tables(Q=None, dT=None, Q1=None, TM1=None, A=None, B=None, atm=None):
@@ -2202,8 +2332,65 @@ def h_shifts(n_z=600, ceiling=None, **kw):
                        (4, "shift_rung4_pct", 0.09), (5, "shift_rung5_pct", 0.02)):
         allowed = {k: v for k, v in kw.items() if k in Ladder.__init__.__code__.co_varnames}
         lad = Ladder(RX, rung=r, n_z=n_z, n_r=10, **allowed)
-        out[key] = 100.0 * (p0_critical(lad, ceiling=ceiling, hi=hi) / base - 1.0)
+        q = p0_critical(lad, ceiling=ceiling, hi=hi)
+        out[key] = 100.0 * (q / base - 1.0)
+        if r == 3:
+            q3 = q
+        if r == 4:                      # also against rung 3, and at D_e a decade higher
+            out["shift_rung4_vs_rung3_pct"] = 100.0 * (q / q3 - 1.0)
+            q = p0_critical(Ladder(RX, rung=4, n_z=n_z, n_r=10,
+                                   **{**allowed, "D_e": 10.0 * lad.D_e}),
+                            ceiling=ceiling, hi=hi)
+            out["shift_rung4_high_De_pct"] = 100.0 * (q / base - 1.0)
+            out["shift_rung4_high_De_vs_rung3_pct"] = 100.0 * (q / q3 - 1.0)
     return out
+
+
+def h_radius(U_fixed=None):
+    """Rung 5's shifts on the displayed (1200, 20) grid: at this reactor's radius with
+    the printed U and with rung 5's own, and at two narrower tubes."""
+    t = radius_rows(U_fixed)
+    return dict(shift_rung5_fine_pct=t.shift_book_U.iloc[0],
+                shift_rung5_matched_wall_pct=t.shift_own_U.iloc[0],
+                shift_rung5_R10mm_pct=t.shift_book_U.iloc[1],
+                shift_rung5_R7p5mm_pct=t.shift_book_U.iloc[-1])
+
+
+def h_axis(axis=True):
+    """Rung 5's hot spot at its own threshold and its shift, read on the axis; with
+    `axis=False` both are read on the radial mean instead."""
+    if not axis:
+        lad = LAD[5]
+        return dict(rung5_axis_T_C=hotspot(lad.z_c, lad.bulk_T(lad.branch[1]))[0] - 273.15,
+                    shift_rung5_axis_pct=shift_rung5(R_T, P["U"]))
+    return dict(rung5_axis_T_C=rung5_axis_T(),
+                shift_rung5_axis_pct=shift_rung5(R_T, P["U"], axis=True))
+
+
+def h_bar(convert=True):
+    """Rung 1's threshold in bar on section 11.5.2's bar pressures, with the rate constant
+    converted or, for a break row, left as printed for atm."""
+    if convert:
+        return dict(p0_star_all_in_bar=bar_converted()["p0_star"])
+    return dict(p0_star_all_in_bar=unit_reading(bk("oxygen_pressure"),
+                                                bk("total_pressure"))["p0_star"])
+
+
+def h_figure(R=R_T):
+    """Rung 1 against the four maxima read from Fig. 11.5.2-2."""
+    t = figure_check(R)
+    return dict(fig_inlet_offset_pct=float(t.inlet_offset_pct.min()),
+                rung1_T_hot_0182_K=float(t.T_rung1_K.iloc[-1]),
+                rung1_T_hot_0182_625K_K=float(t.T_rung1_625K.iloc[-1]),
+                fig_peaks_625K_worst_dev_K=float(
+                    (t.T_rung1_625K - t.T_figure_K).abs().max()))
+
+
+def h_roots(ignited=True):
+    """The hottest and the coolest hot spot among the roots of rung 1's discrete
+    equations at P0_ROOTS; `ignited=False` starts from the flat inlet state."""
+    t = discrete_roots(ignited)
+    return dict(extra_root_hottest_C=max(t), extra_root_coolest_C=min(t))
 
 
 
@@ -2272,19 +2459,8 @@ def h_cross(target=None, n_z=600):
                 crossover_D_e=de["value"])
 
 
-def h_cross_R(target=None, n_z=600, n_r=10):
-    """The tube-radius crossover, on the same sweep and the same grids as the
-    display cell.  Memoised there, so a default call costs nothing twice; each
-    evaluation is two full threshold bisections, one of them two-dimensional, which
-    is what limits the refinement to four levels of the straddling pair - a
-    TOLERANCE of a couple of micrometres against a grid-set ACCURACY of some
-    3e-5 m, both printed above."""
-    target = TARGET if target is None else target
-    return dict(crossover_R_t=cross_R(target, n_z=n_z, n_r=n_r)["value"])
-
-
 def h_film_dt(film_scale=None, n_r_pellet=None):
-    """The three film/pellet temperature differences and Mears' margin, recomputed
+    """The three film/pellet temperature differences and Mears' margins, recomputed
     from the same solves the Validation cells displayed.
 
     They are covered by the film-scale and coarse-pellet rows."""
@@ -2301,13 +2477,15 @@ def h_film_dt(film_scale=None, n_r_pellet=None):
                                 film_scale=fs), P0_REF)
     dt_start = float(np.max(start[:, 3] - start[:, 1]))
     pdt = Pellet(RX, n_r=n_p, isothermal=False).solve(THETA * P_HS, T_HS)["T_centre"] - T_HS
-    i = int(np.argmax(start[:, 1]))
-    r_obs = kexp(start[i, 3]) * P["p_B0"] * start[i, 2] / 3600.0
-    chi = ((P["minus_dH"] * KCAL) * r_obs * P["rho_b"] * D_P
-           / (2.0 * film(RX, fs)["h_f"] * start[i, 1]))
+    h_f = film(RX, fs)["h_f"]
+    m0, m1 = mears(start, h_f), mears(hot, h_f)
     return dict(film_dT_at_hotspot_K=dt_hot, film_dT_at_startup_K=dt_start,
                 film_dT_over_pellet_dT=dt_hot / pdt,
-                mears_margin=(bk("mears_constant") / (P["a"] / start[i, 1])) / chi)
+                mears_margin=m0["margin"],
+                mears_margin_particle_volume=m0["margin"] * PER_PARTICLE,
+                mears_margin_at_threshold=m1["margin"],
+                mears_margin_particle_volume_at_threshold=m1["margin"] * PER_PARTICLE,
+                film_rate_excess_at_threshold_pct=m1["rate_excess_pct"])
 
 
 def h_control(p0s=None):
@@ -2362,7 +2540,9 @@ def h_chapter_internal(E_over_R=None, E1_1173=None):
 BASE_M = {}
 BASE_M.update(h_ex1151a()); BASE_M.update(h_units()); BASE_M.update(h_groups())
 BASE_M.update(h_equiv1d()); BASE_M.update(h_tables()); BASE_M.update(h_eta())
-BASE_M.update(h_rung1()); BASE_M.update(h_cross()); BASE_M.update(h_cross_R())
+BASE_M.update(h_rung1()); BASE_M.update(h_cross()); BASE_M.update(h_radius())
+BASE_M.update(h_axis()); BASE_M.update(h_bar()); BASE_M.update(h_figure())
+BASE_M.update(h_roots())
 BASE_M.update(h_units_model())
 BASE_M.update(h_film_dt()); BASE_M.update(h_chapter_internal()); BASE_M.update(h_control())
 BASE_M.update(h_rejections())
@@ -2410,7 +2590,23 @@ _ASSERTED = (("ex1151a_worst_dev", EX1151A_WORST),
                 ("crossover_pe_axial", PE_STAR),
                 ("crossover_film_scale", FILM_STAR),
                 ("crossover_D_e", DE_STAR),
-                ("crossover_R_t", R_STAR),
+                ("shift_rung5_fine_pct", SHIFT[5]),
+                ("shift_rung5_matched_wall_pct", RAD.shift_own_U.iloc[0]),
+                ("shift_rung5_R10mm_pct", RAD.shift_book_U.iloc[1]),
+                ("shift_rung5_R7p5mm_pct", RAD.shift_book_U.iloc[-1]),
+                ("rung5_axis_T_C", AXIS_T),
+                ("shift_rung5_axis_pct", SHIFT5_AXIS),
+                ("p0_star_all_in_bar", UNIT_CONV["p0_star"]),
+                ("U_at_printed_radius_upper", U_PRINTED_R_UPPER),
+                ("fig_inlet_offset_pct", FIG_OFFSET),
+                ("rung1_T_hot_0182_K", T_0182_K),
+                ("rung1_T_hot_0182_625K_K", T_0182_625),
+                ("fig_peaks_625K_worst_dev_K", FIG_DEV_625),
+                ("extra_root_hottest_C", max(ROOTS)),
+                ("extra_root_coolest_C", min(ROOTS)),
+                ("shift_rung4_vs_rung3_pct", R4.vs_rung3_pct.iloc[0]),
+                ("shift_rung4_high_De_pct", R4.vs_rung1_pct.iloc[-1]),
+                ("shift_rung4_high_De_vs_rung3_pct", R4.vs_rung3_pct.iloc[-1]),
                 ("p0_star_bar_reading_dev", P0_STAR_BAR_DEV),
                 ("T_hot_0018_bar_reading_C", T_0018_BAR_C),
                 ("rung1_p0_star_extrapolated", _R1M["rung1_p0_star_extrapolated"]),
@@ -2427,7 +2623,12 @@ _ASSERTED = (("ex1151a_worst_dev", EX1151A_WORST),
                 ("film_dT_at_hotspot_K", FILM_DT_HS),
                 ("film_dT_at_startup_K", DT_FILM_1182),
                 ("film_dT_over_pellet_dT", FILM_DT_HS / PELLET_DT),
-                ("mears_margin", MEARS_RHS / CHI),
+                ("mears_margin", MEARS_START["margin"]),
+                ("mears_margin_particle_volume", MEARS_START["margin"] * PER_PARTICLE),
+                ("mears_margin_at_threshold", MEARS_HOT["margin"]),
+                ("mears_margin_particle_volume_at_threshold",
+                 MEARS_HOT["margin"] * PER_PARTICLE),
+                ("film_rate_excess_at_threshold_pct", MEARS_HOT["rate_excess_pct"]),
                 ("E_over_R_internal_dev", ER_INTERNAL),
                 ("lump_deficit", LUMP_DEFICIT),
                 ("ladder_controls_rejected", int((~CTL.crossing).sum())),
@@ -2487,9 +2688,35 @@ def brk_unit_reading():
     return h_units_model(p_B0=P["p_B0"], p_t=P["p_t"])
 
 
-def brk_target_R_2pct():
-    """the tube-radius crossover defined as a 2 % shift instead of 1 %."""
-    return h_cross_R(target=2.0)
+def brk_U_fixed():
+    """rung 1's wall coefficient held at the printed 82.7 at every radius, although
+    rung 5's own wall resistance falls with the radius."""
+    return h_radius(U_fixed=P["U"])
+
+
+def brk_U_own():
+    """rung 1 on this tube given the wall coefficient of rung 5's own pair."""
+    return dict(shift_rung5_fine_pct=shift_rung5(R_T, U_MODEL))
+
+
+def brk_axis_mean():
+    """rung 5's axis read as the radial mean."""
+    return h_axis(axis=False)
+
+
+def brk_bar_rate():
+    """bar pressures put into the rate constant printed for atm."""
+    return h_bar(convert=False)
+
+
+def brk_figure_radius():
+    """Fig. 11.5.2-2 compared with rung 1 at R_t = 0.0127 m."""
+    return h_figure(R=D_T_PRINTED / 2.0)
+
+
+def brk_flat_guess():
+    """the root search started from the flat inlet state instead of ignited profiles."""
+    return h_roots(ignited=False)
 
 
 def brk_pB0_bar():
@@ -2661,7 +2888,12 @@ BREAK_FNS = [
     ("rung 1: orders fitted with the grid ratio read as 3", brk_richardson_ratio),
     ("ladder controls run at the neighbouring rung's threshold", brk_wrong_rung_threshold),
     ("crossing control's jump allowance read as 0.005 K", brk_jump_allowance),
-    ("tube-radius crossover read as 2 %, not 1 %", brk_target_R_2pct),
+    (f"rung 1's U held at {P['U']} at every tube radius", brk_U_fixed),
+    ("rung 1 given the wall coefficient of rung 5's own pair", brk_U_own),
+    ("rung 5's axis read as the radial mean", brk_axis_mean),
+    ("bar pressures with the rate constant not converted", brk_bar_rate),
+    (f"Fig. 11.5.2-2 compared at R_t = {D_T_PRINTED / 2.0} m", brk_figure_radius),
+    ("rung 1's root search from the flat inlet state", brk_flat_guess),
     (f"Table 11.5.3.A-2 cross-checked against A = {A_G:.0f}", brk_table_A),
     ("11.5.2's pressures read in atm, not the printed bar", brk_unit_reading),
     ("Ex 11.5.1.A: d_p from eq. (11.5.1-9), 6V/S = d", brk_dp_definition),
@@ -2714,7 +2946,7 @@ show(BREAKS.style.set_uuid("d11breaks").hide(axis="index").format(
     {"worst_rel_move": "{:.3e}"}))
 
 # ---- a break row's OWN cross_scan refinement is not announced above, unlike the ----
-# ---- four reported rows' (printed earlier, in the crossover cell) - so print it ----
+# ---- three reported rows' (printed earlier, in the crossover cell) - so print it ----
 _DIAG = [(t, n, k, d) for (t, n), dd in sorted(_H_CROSS_DIAG.items()) for k, d in dd.items()]
 print("\nTHE BREAK-ROW SCANS' OWN REFINEMENT, which the table above does not show:")
 for _t, _n, _k, _d in _DIAG:
@@ -3074,7 +3306,7 @@ for k, why in CAVEATS.items():
     print(f"\nCAVEAT - {k}:\n   {why}")
 print(f"\nTHE CROSSING CONTROL, COUNTED OVER THE WHOLE PAGE. Every threshold this"
       f" notebook\nhas computed up to this point - the ladder table, the six-grid rung-1"
-      f" chain, the\nrung-2 grid chain, the four crossover scans and all"
+      f" chain, the\nrung-2 grid chain, the three crossover scans and all"
       f" {len(BREAK_FNS)} break rows -"
       f" has been\nchecked: {CTL_STATS['checked']} bisected thresholds, of which"
       f" {CTL_STATS['rejected']} were REJECTED as not being ceiling\ncrossings. The"
@@ -3097,10 +3329,16 @@ RTOL = {
     "table2_dTad_worst_dev": 1e-3,       # printed-constant arithmetic; atm row moves 2.2 %
     "table2_Q_implied_by_p0": 1e-3,      # printed-constant arithmetic; atm row moves 0.7 %
     "rung1_p0_star_extrapolated": 1e-3,  # thresholds start-dependent at ~1e-8; R_t row moves 1.3 %
-    "crossover_R_t": 1e-2,               # refinement bracket 2e-4 relative; 2 % row moves 2.8 %
+    "U_at_printed_radius_upper": 1e-2,   # printed-constant arithmetic; lambda_er row moves 2 %
+    "p0_star_all_in_bar": 1e-3,          # grid-free; the unconverted rate constant moves 2 %
 }
 # BOUNDS: identities, two-route gaps and convergence orders.  Each states its basis.
 BOUNDS = {
+    "fig_peaks_625K_worst_dev_K": dict(
+        max=2.0, basis="chosen",
+        note="four maxima of Fig. 11.5.2-2 read by eye to about 1 K, against rung 1 at the "
+             "wall temperature of 625 K that the 1970 paper prints; the bound is twice the "
+             "reading error"),
     "U_from_2d_dev": dict(
         min=-1e-12, max=1e-12, basis="chosen",
         note="eq. (11.7.4-1) at R_t = 0.0125 m returns the printed U = 0.096 to "
@@ -3160,9 +3398,9 @@ claims.exact("thresholds_rejected", CTL_STATS["rejected"],
                   "margin in K as for ladder_controls_rejected")
 claims.exact("scan_points_rejected", SCAN_REFUSED + (len(_UNIFORM) - UNIFORM_OK),
              margin=SCAN_MARGIN_K, min_margin=1e-6,
-             note="thresholds rejected in the four crossover scans (sweep points and "
+             note="thresholds rejected in the three crossover scans (sweep points and "
                   "refinement probes) and the 9-point fine Pe_a grid; margin in K over "
-                  "the four scans")
+                  "the three scans")
 
 # every break row, measured above, is fed to the claims it touches
 for lbl, fn in BREAK_FNS:
@@ -3187,6 +3425,12 @@ print(f"Values tightened below rtol 0.05, each because a break row needs it: {RT
 SAYS = {
     "crossover_pe_axial": ["0.24883"],          # the note on locating thresholds
     "scan_points_rejected": ["0"],              # "every point of every scan passes"
+    "shift_rung3_pct": ["-4.7"],                # the opening
+    "shift_rung5_fine_pct": ["-8.8"],
+    "shift_rung2_pct": ["0.17"],
+    "rung1_p0_star_extrapolated": ["0.0180"],
+    "extra_root_hottest_C": ["1042"],           # Reuse
+    "extra_root_coolest_C": ["828"],
 }
 for k_, lits in SAYS.items():
     for lit in lits:
@@ -3196,10 +3440,11 @@ for k_, lits in SAYS.items():
 # %% [markdown]
 # ## What pymrm adds
 #
-# **Honestly: not accuracy.** Every rung of this ladder is a system Froment, De Wilde
-# & Bischoff solved in 1961-1967 with a Crank-Nicolson code, and section 11.7.4 says
-# in as many words that "the possibilities of present-day computers are such that
-# there is no longer any reason for not using the two-dimensional model". Nothing
+# **Honestly: not accuracy.** Every rung is a published model; Froment integrated the
+# two-dimensional one by Crank-Nicolson in 1961. Section 11.7.4 says that "the
+# possibilities of present-day computers are such that there is no longer any reason
+# for not using the two-dimensional model for steady-state calculations, provided that
+# the required physical and chemical parameters are sufficiently accurate". Nothing
 # here is a numerical advance over the book.
 #
 # What pymrm adds is that **the five models become five arguments to one assembly
@@ -3224,38 +3469,41 @@ for k_, lits in SAYS.items():
 #   Newton solve of the same shape as rung 1's, and the film balances are two extra
 #   rows rather than an inner iteration.
 #
-# Two things this page adds that the chapter does not have, both consequences of the
-# above rather than of pymrm:
+# Two things this page computes that chapter 11 does not print for this reactor, both
+# consequences of the above rather than of pymrm:
 #
-# * **the comparison is a threshold, not a profile.** The chapter compares its models
-#   by plotting them; every figure in sections 11.5.2, 11.7.3 and 11.7.4 is a profile
-#   or a sensitivity curve, and the one quantitative comparison it prints - "less
-#   than 360" against "365" - is read off two such plots. Root-finding the inlet
-#   partial pressure at which the hot spot reaches the chapter's own stated ceiling
-#   turns each rung into a single number with a sign, which is what "what does this
-#   rung buy" actually means to someone sizing a tube;
-# * **the crossovers are located rather than asserted, and the solver's own limits
-#   are located with them.** The chapter's yardsticks for climbing a rung are a rule
-#   of thumb (50 particle diameters), two criteria that cannot be evaluated on its
-#   own design case, and a sentence about sensitivity. Four root-found crossovers say
-#   how far each coefficient would have to move before its rung mattered, which is the
-#   same question with an answer - and they **rank** all four rungs, which is the part
-#   a rule of thumb cannot do. Each root is located between two points the crossing
-#   control validates, and each carries a grid-set error bar rather than its
-#   refinement tolerance.
+# * **one threshold per model, on one reactor.** The chapter compares its models by
+#   plotting profiles, and gives one pair of runaway temperatures, "less than 360"
+#   against "365", for another feed. Critical inlet partial pressures with film and
+#   particle gradients were derived by McGreavy and Adderley and by Rajadhyaksha et al.
+#   (book p. 603); this page gives the values for section 11.5.2's reactor, with the
+#   chapter's own temperature ceiling as the criterion;
+# * **the coefficients at which axial dispersion, the film and the particle each move
+#   that threshold by 1 %**, each located between two points the crossing control
+#   validates and set beside the chapter's yardsticks, one of which cannot be evaluated
+#   as printed.
 
 # %% [markdown]
 # ## Reuse
 #
 # **What to lift.**
 #
-# * `Ladder` is the whole ladder. Substituting a different reaction means replacing
-#   `source`; the five configurations, the boundary conditions and the diagnostics
-#   carry over unchanged. `p0_critical` is the reusable part of the comparison.
-# * **Locate a threshold by following the branch, not by cold starts.** Near a
-#   runaway threshold there are several steady states, and Newton's damping does not
-#   choose between them: which one a cold start reaches is decided by the guess, and
-#   when the guess is itself a runaway profile, by round-off. The remedy is one cold solve at a
+# * `Ladder` is the whole ladder. For a different reaction, replace its `_source`; the
+#   operators and boundary conditions of the five configurations stay. Three things do
+#   not follow by themselves. `film` keeps the Reynolds number of `Reactor.re_film`:
+#   scale `re_film` with `u` and `d_p`. `lam_er` alone changes only the wall term of
+#   rung 5: divide `pe_hr` by the factor by which you raise `lam_er`. Rung 4's
+#   effectiveness factor, eq. (11.9.1-11), holds for a first-order rate only. When you
+#   change the tube radius, give rung 1 the wall coefficient of that radius, `wall_U`.
+#   `p0_critical` is the reusable part of the comparison.
+# * **Locate a threshold by following the branch, not by cold starts.** Near a runaway
+#   threshold the discrete equations have more than one root. For the plug-flow rung the
+#   extra roots are not steady states: the ODE has one solution (hot spot below 401
+#   $^\circ$C at 0.0177 atm), while Newton started from an ignited profile converges on 600 cells
+#   to hot spots between 828 and 1042 $^\circ$C, depending on the guess. A small residual
+#   does not detect this: check a plug-flow state against `ode_reference`. Which root a
+#   cold start reaches is decided by the guess, and when the guess is itself a runaway
+#   profile, by round-off. The remedy is one cold solve at a
 #   safe parameter value, then every scan point and every bisection midpoint started
 #   from the converged state at the current lower end of the bracket. No state is
 #   carried from one search to the next, so the result still cannot depend on the
@@ -3316,8 +3564,8 @@ for k_, lits in SAYS.items():
 # * **The constants, without the audit.** Section 11.5.2's printed specific heat is
 #   several per cent from what its own downstream groups require, its printed mean
 #   density is out by $10^3$, group $A$ of Example 11.5.3.A misses its own printed
-#   formula, its tube radius is not the one its own figures were computed at, and its
-#   pressures are in a different unit from the one it prints. Every one of those was
+#   formula, its tube diameter is not twice the radius of the 1970 paper, and its rate
+#   constant is for another pressure unit than its pressures. Every one of those was
 #   found by *loading `D2.2`'s and `C2.10`'s CSVs and printing them beside the
 #   book's*, which took an afternoon and is the single highest-yield thing on this
 #   page. If you retype a constant from a textbook restatement of a paper, check the
@@ -3337,8 +3585,8 @@ for k_, lits in SAYS.items():
 # * **The shifts, as advice about a real o-xylene reactor.** The base case is section
 #   11.5.2's deliberate simplification, and the notebook shows it is $k_1$ alone used
 #   as the total consumption rate, with the combustion route's heat of reaction
-#   (printed in the reconciliation cell) absent. The rung-to-rung *ordering* is what transfers; the magnitudes are for
-#   this pseudo-first-order reactor.
+#   (printed in the reconciliation cell) absent. Only the sign of each correction against the model it corrects transfers to a
+#   real reactor; the magnitudes are for this pseudo-first-order one.
 # * **Any of it as validation.** Chapter 11 reports no experiment. Everything here is
 #   a reproduction of the book's own arithmetic, of its transcription of a 1970 paper,
 #   and of five claims it makes about its own models.
@@ -3347,8 +3595,8 @@ for k_, lits in SAYS.items():
 #
 # * Whether rung 4 is needed on the real catalyst. The crossover $D_e$ is computed,
 #   but the chapter prints no $D_e$ for V$_2$O$_5$ on silica and sends the reader to
-#   two documents that are not on disk, so the sign of the rung-4 correction is
-#   established and its size is not.
+#   two documents that are not on disk. So the sign of the correction against rung 3 is
+#   established; its size, and its sign against plug flow, are not.
 # * Whether $\lambda_{ea}$ makes rung 2 matter. The chapter says "little information
 #   is available" and never defines $\mathrm{Pe}_{ha}$; the page sweeps the two Péclet
 #   numbers together, so the crossover it root-finds is a crossover in *both* at once
@@ -3358,19 +3606,14 @@ for k_, lits in SAYS.items():
 # * Anything about section 11.10, the sixth cell of Table 11.4-1 - the
 #   two-dimensional heterogeneous model. It is out of scope, and the Papageorgiou &
 #   Froment [1995] kinetics it uses are a different reaction model.
-# * Anything read off a figure. Figures 11.5.2-1/2, 11.6-1/2, 11.7.1-1/2/3, all six
-#   11.7.3 figures, 11.7.4-1, 11.8.1-1..4, 11.8.2-1, 11.9.1.A-1..8 and the runaway
-#   band of Fig. 11.5.3-1 are not digitised, not traced and not read. The **one**
-#   thing taken from a figure anywhere on this page is the *unit word* on
-#   Fig. 11.5.2-1's ordinate label, "$p_0$, atm", read on a 300 ppi crop; no curve,
-#   tick or point is read from it or from any other.
-# * **How rung 5's threshold converges.** Its hot spot is refined on both axes, but
-#   the threshold - the quantity the ladder table actually reports for that rung - is
-#   refined on neither. The (600, 10)-versus-(1200, 20) gap is printed; no observed
-#   order and no Richardson limit is claimed for it, and the tube-radius crossover is
-#   located at (600, 10) with that gap, divided by the local slope of the sweep,
-#   as its error bar - three figures on $R_t^*$, not the six its bisection tolerance
-#   would suggest.
+# * Anything read off a figure, with two exceptions: the unit word on Fig. 11.5.2-1's
+#   ordinate label, "$p_0$, atm", and the maxima of four curves of Fig. 11.5.2-2, read
+#   to about 1 K. The other figures of the chapter are not digitised, not traced and
+#   not read.
+# * **How rung 5's threshold converges.** Its hot spot is refined on both axes, but the
+#   threshold - the quantity the ladder table reports for that rung - is computed on two
+#   grids only. The (600, 10)-versus-(1200, 20) gap is printed; no observed order and no
+#   Richardson limit is claimed for it.
 # * **Whether a state exists that the Newton cannot reach.** `p0_critical` counts a
 #   non-converged solve as supercritical. A control shows that every threshold this
 #   page reports - not only the five default rungs - is a genuine 415 $^\circ$C crossing rather than

@@ -80,8 +80,8 @@ pe_axial_high,top of the recommended axial Peclet range,2,2.0,-,11.6,560,paramet
 axial_50dp_claim,the bed-depth rule of thumb,"It has been shown several times that for the flow velocities used in industrial practice, the effect of axial dispersion of heat and mass on conversion is negligible when the bed depth exceeds about 50 particle diameters.",50.0,particle diameters,11.6,560,claim
 axial_steep_claim,the claim made for criterion (11.6-4),It takes very steep gradients not to satisfy (11.6-4).,,,11.6,561,claim
 ch12_yf_claim,what Chapter 12 says about the same criteria,"Mears [1976] pointed out that these criteria were not general, and he provided alternate ones for equal feed and wall temperatures.",,,12.7.2,709,claim
-pe_ma_methanol,axial length Peclet below which axial mixing matters in methanol synthesis,30,30.0,-,11.6,563,stated_result
-pe_ma_ethylene,axial length Peclet below which axial mixing matters in ethylene oxidation,200,200.0,-,11.6,563,stated_result
+pe_ma_methanol,axial length Peclet below which axial mixing matters in methanol synthesis,30,30.0,-,11.6,564,stated_result
+pe_ma_ethylene,axial length Peclet below which axial mixing matters in ethylene oxidation,200,200.0,-,11.6,564,stated_result
 lam_er,effective radial conductivity from Kunii and Smith's correlation,0.78 x 10-3,0.00078,kJ/(m s K),11.7.3,574,parameter
 alpha_w,wall heat transfer coefficient from Yagi and Kunii's equation,0.156,0.156,kJ/(m2 s K),11.7.3,574,parameter
 pe_hr,radial Peclet number for heat,5.25,5.25,-,11.7.3,574,parameter

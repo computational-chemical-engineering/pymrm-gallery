@@ -5065,40 +5065,31 @@ models:
     related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13]
   - id: D1.1
     slug: froment-fixed-bed-ladder
-    title: "Five fixed-bed models on one reactor: what each rung of Froment's ladder buys"
+    title: "Five fixed-bed models on one reactor: how much each transport step shifts the feed limit"
     description: >
-      Chapter 11 of Froment, De Wilde & Bischoff classifies fixed-bed reactor models in
-      a 2x3 table and works five of its six cells. All five are built here on ONE
-      reactor - the hydrocarbon-oxidation design case of section 11.5.2 - and compared
-      by the shift each produces in the root-found inlet partial pressure at which the
-      hot spot reaches the top of the book's own stated operating range. The two
-      heterogeneous rungs pull in opposite directions and, measured like for like
-      against the model each corrects, the second is about four and a half times the
-      first, so stopping at the film model leaves you further from the
-      particle-resolved one than plug flow was; axial dispersion moves the threshold by
-      less than the discretisation error of a single 1200-cell plug-flow solve. Rung
-      1's wall coefficient and rung 5's two radial parameters are the same measurement
-      through eq. (11.7.4-1), which is what fixes the tube radius at 0.0125 m against
-      the printed 2.54 cm diameter. Every pressure the page reports is in ATM, which is
-      a stated reading: section 11.5.2 labels its pressures bar while restating Van
-      Welsenaere & Froment's atm rate constant unchanged, and its own Fig. 11.5.2-1
-      labels the ordinate "p0, atm". In atm its parametric-sensitivity sentence is
-      reproduced to about one part in three thousand; read in the bar it prints, the
-      same sentence is out by 1.1 % and its own design point sits 212 K above the
-      ceiling the facing page states. Section 11.6's two printed criteria for
-      deciding whether the axial-dispersion rung is needed cannot be evaluated on the
-      reactor the chapter designs - one divides by a temperature difference that is zero
-      by construction there, the other is dimensionally inhomogeneous as printed - and
-      section 12.7.2, 148 pages later, says the criteria are not general and supplies
-      alternates for equal feed and wall temperatures - with no cross-reference in
-      either direction. That those alternates exist BECAUSE of the two problems above
-      is this page's inference from that sentence and is labelled as one. Mears' interphase criterion passes while the same film
-      temperature difference moves the runaway threshold by several times the margin
-      section 11.5.2's own sentence hangs on: the chapter's criteria test the rate, and
-      what this reactor needs tested is the threshold - though the chapter itself warns,
-      at that operating point, that "heat and mass transfer effects would have to be
-      taken into account", and the page prints that sentence beside the finding.
-      Fifteen printed defects reported and none repaired. The largest is that the two
+      Five fixed-bed models on one cooled tube, the hydrocarbon-oxidation design case of
+      chapter 11 of Froment, De Wilde & Bischoff (radius 12.5 mm, coolant 352 C), compared
+      by the inlet partial pressure at which the hot spot reaches 415 C, the top of the
+      book's stated operating range. Plug flow puts this threshold at 0.0180 atm. Axial
+      dispersion moves it by +0.17 % and a radial coordinate by -8.8 % (radial mean
+      temperature; -10.5 % with the axis at 415 C). The film lowers the threshold by 4.7 %
+      and the particle profiles raise it again, by 21 % at an assumed effective diffusivity
+      of 1e-6 m2/s and by 2 % at 1e-5 m2/s; the chapter prints none. Rung 1's wall
+      coefficient follows from rung 5's two radial parameters through eq. (11.7.4-1); the
+      tube radius is the 0.0125 m of the 1970 paper, not half the printed 2.54 cm. Every
+      pressure the page reports is in ATM, a stated reading: section 11.5.2 labels its
+      pressures bar while restating Van Welsenaere & Froment's atm rate constant unchanged,
+      and its own Fig. 11.5.2-1 labels the ordinate "p0, atm". The chapter's
+      sensitivity sentence holds in atm, and in bar with its printed total pressure of 1 bar
+      and a converted rate constant; bar pressures with the unconverted rate constant put the design point 212 K above the
+      ceiling. The heat criterion that section 11.6 prints for a reactor with a hot spot
+      cannot be evaluated as printed, because it is dimensionally inhomogeneous; section
+      12.7.2, 148 pages later, says the criteria are not general and supplies alternates
+      for equal feed and wall temperatures, with no cross-reference in either direction.
+      Mears' interphase criterion, with the rate per particle volume as he defines it,
+      passes at 0.00924 atm and fails at the threshold, where the film lowers the critical
+      inlet pressure by 4.7 %. The chapter reports no experiment, so all comparisons are
+      with computed numbers. Sixteen printed defects reported and none repaired. The largest is that the two
       columns of Table 11.5.3.A-2 disagree by up to 37 %, because its Q = 3.4675 is the
       value belonging to the critical radius 0.0175 m that the same example computes two
       paragraphs later, transplanted onto the 0.0125 m case tabulated; the book's own
@@ -5201,9 +5192,9 @@ models:
       and two algebraic fields on one pymrm state, reproduces section 11.8.2's "of the
       order of 1 C" gas-to-solid temperature difference at its own printed startup
       temperature but with an inlet composition and film coefficients that section does
-      not print, and shows that the same difference moves the runaway threshold by several times
-      the margin section 11.5.2's sensitivity sentence relies on while Mears'
-      interphase criterion correctly passes.
+      not print, and shows that the film lowers the runaway threshold by 4.7 %. Mears'
+      interphase criterion, with the rate per particle volume as he defines it, passes at
+      0.00924 atm and fails at the threshold.
     related: [D1.1, D1.4, B1.7, A3.4, A3.5]
 
   - id: D1.4
@@ -5252,10 +5243,9 @@ models:
       a (n_z, n_r, 2) pymrm state, refines BOTH axes separately - the radial converges
       at second order and the axial at first, both errors below 0.03 K - and reproduces
       section 11.5.2's printed U from eq. (11.7.4-1) and this section's alpha_w and
-      lambda_er, which is what ties rung 1 to this rung. It root-finds the tube radius
-      at which this rung stops mattering - 0.01003 m, a factor 1.25 narrower than this
-      reactor, which makes it the rung CLOSEST to irrelevance of the four measured, not
-      the one that can never be dropped. It also reports the inconsistency between
+      lambda_er, which is what ties rung 1 to this rung. With rung 1's
+      wall coefficient taken from eq. (11.7.4-1) at each radius, the shift between the two
+      models falls from -8.8 % at 12.5 mm to -5.0 % at 7.5 mm and does not reach 1 %. It also reports the inconsistency between
       the a_1 group printed on book p. 574 and the definition of (D_er)_s printed on
       p. 572, and measures what the literal reading costs. Froment (1967)'s own
       o-xylene 1-D/2-D comparison is owned by C2.10 and is reconciled, not re-run.
