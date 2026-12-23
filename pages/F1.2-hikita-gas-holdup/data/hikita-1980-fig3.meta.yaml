@@ -51,6 +51,7 @@ flagged_rows:
 
 missing:
   - "Markers hidden under others or not separable in the dense band: an estimated 7 to 12, not read."
+  - "One free filled down triangle (n-butanol) at about eps_cal 0.28, eps_obs 0.30: overlooked, not read."
 
 columns:
   - {name: kind, unit: "-", description: "marker or line"}

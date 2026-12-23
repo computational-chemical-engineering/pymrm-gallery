@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Hikita et al.: gas holdup with liquid and gas properties"
-# description: "Hikita's gas-holdup correlation (eq. 8) carries the gas density and viscosity. It differs from Akita-Yoshida by more than 10 % somewhere in the paper's velocity range for every system it was fitted to, and the paper's own points for hydrogen, a hydrogen-nitrogen mixture and aniline lie closer to it. For aqueous methanol the paper reports holdups up to 50 % higher."
+# description: "Hikita's gas-holdup correlation (eq. 8) carries the gas density and viscosity. It differs from Akita-Yoshida by more than 10 % somewhere in the paper's velocity range for every system it was fitted to, and the paper's own points for hydrogen, a hydrogen-nitrogen mixture and aniline, which are among the data it was fitted to, lie closer to it. For aqueous methanol the paper reports holdups up to 50 % above eq. 8."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-27
 # ---
@@ -22,17 +22,16 @@
 #
 # **Catalog ID:** `F1.2` · **Structures:** `S1` (algebraic closure) · **Tier:** T1
 #
-# **Over the gas velocities of the paper, 4.2 to 38.0 cm/s, the gas-holdup correlation of
-# Hikita and co-workers (1980, eq. 8), which carries the gas density and viscosity, and that
-# of Akita and Yoshida (1973), which does not, differ by more than the 10 % printed as the
-# maximum deviation of eq. 8 somewhere for each of the 12 systems to which
-# eq. 8 was fitted (for air-water only just); of the systems with three or more identified points
-# in the paper's Figure 3, the three whose properties matter most (hydrogen and a 5:1
-# hydrogen-nitrogen mixture in water, and air in aniline) lie closer to eq. 8.** These points
-# are part of the data that eq. 8 was fitted to, from one 10 cm column with one nozzle, so
-# this is no independent test. For aqueous methanol, which was not used in the fit, the paper
-# reports holdups up to 50 % above eq. 8, although the 53 wt % solution lies inside the
-# printed range of eq. 8. This is a correlation page: it calls no pymrm operator.
+# **The gas-holdup correlation of Hikita and co-workers (1980, eq. 8) carries the gas
+# density and viscosity; that of Akita and Yoshida (1973) does not. Between 4.2 and 38.0 cm/s,
+# the gas velocities of the paper, the two agree within 10 %, the maximum deviation printed for
+# eq. 8 from its own data, over on average about half of the range, and differ by more somewhere
+# for each of the 12 fitted systems; for three of them the excess is within the rounding of a
+# printed exponent.** The paper's points for hydrogen and a hydrogen-rich mixture in water, and
+# for air in aniline, lie closer to eq. 8, but eq. 8 was fitted to them and they come from one
+# narrow column with one nozzle, so this is no independent test. For aqueous methanol, not used
+# in the fit, the paper reports holdups up to 50 % above eq. 8, although such a solution can lie
+# inside its printed range. This is a correlation page: it calls no pymrm operator.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -830,6 +829,8 @@ say("Of the <<nf:d>> fitted systems, <<a:d>> lie inside the window of eq. 8 over
     "but the window does not vouch for them: the paper reports the holdups of aqueous methanol "
     "\"considerably higher than those estimated by eqn. (8), by a maximum of 50%\", and those of 7 % i-butanol "
     "\"slightly higher\" (pp. 63-64), and says that this may be due to hindered coalescence. "
+    "In Figure 4 the largest excess is that of the earlier 53 wt % data of Hikita and Kikukawa; the paper's own 53 wt % "
+    "points lie roughly 20 % above eq. 8 (read by eye). "
     "In half-units of each printed bound's last digit, positive inside, the fitted extremes sit at "
     "<<mlo:.2f>> ($Mo$ lower), <<mhi:.2f>> ($Mo$ upper), <<rlo:.2f>> ($\\rho_G/\\rho_L$ lower, H2-water), "
     "<<rhi:.2f>> ($\\rho_G/\\rho_L$ upper), <<chi:.2f>> ($Ca$ upper, 50 % sucrose at <<umax:.1f>> cm/s), "
@@ -1086,7 +1087,7 @@ say("**The gap.** Over the velocity range of the paper (<<umin:g>> to <<umax:.1f
     "several reading errors of a marker in size: the miss is in the ratio "
     "between gases. "
     "All of this is the fitting data of eq. 8: it shows how eq. 8 represents its own data, not that it holds "
-    "elsewhere. No n-butanol marker could be assigned in Figure 3, so this page puts no number on the "
+    "elsewhere. The n-butanol markers of Figure 3 were not assigned (one filled down triangle stands free at about (0.28, 0.30), above the line, and was overlooked in the reading), so this page puts no number on the "
     "smallest property factor. The paper's Figure 6, not digitised here, shows the n-butanol data above the Akita-Yoshida "
     "line, the side on which eq. 8 puts them.\n\n"
     "**The window.** The printed window (with the half-unit allowance) leaves out part of the fitted data in two groups: "

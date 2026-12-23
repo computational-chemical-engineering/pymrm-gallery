@@ -4,17 +4,16 @@ Hikita, Asai, Tanigawa, Segawa and Kitao, "Gas hold-up in
 bubble columns", *Chem. Eng. J.* **20** 59-67 (1980),
 [doi:10.1016/0300-9467(80)85006-4](https://doi.org/10.1016/0300-9467(80)85006-4).
 
-**Over the gas velocities of the paper, 4.2 to 38.0 cm/s, the gas-holdup correlation of
-Hikita and co-workers (1980, eq. 8), which carries the gas density and viscosity, and that
-of Akita and Yoshida (1973), which does not, differ by more than the 10 % printed as the
-maximum deviation of eq. 8 somewhere for each of the 12 <!-- claim: n_fitted_maxdev_gt_10 --> systems to which
-eq. 8 was fitted (for air-water only just); of the systems with three or more identified points
-in the paper's Figure 3, the three whose properties matter most (hydrogen and a 5:1
-hydrogen-nitrogen mixture in water, and air in aniline) lie closer to eq. 8.** These points
-are part of the data that eq. 8 was fitted to, from one 10 cm column with one nozzle, so
-this is no independent test. For aqueous methanol, which was not used in the fit, the paper
-reports holdups up to 50 % above eq. 8, although the 53 wt % solution lies inside the
-printed range of eq. 8. This is a correlation page: it calls no pymrm operator.
+**The gas-holdup correlation of Hikita and co-workers (1980, eq. 8) carries the gas
+density and viscosity; that of Akita and Yoshida (1973) does not. Between 4.2 and 38.0 cm/s,
+the gas velocities of the paper, the two agree within 10 %, the maximum deviation printed for
+eq. 8 from its own data, over on average about half of the range, and differ by more somewhere
+for each of the 12 <!-- claim: n_fitted_maxdev_gt_10 --> fitted systems; for three of them the excess is within the rounding of a
+printed exponent.** The paper's points for hydrogen and a hydrogen-rich mixture in water, and
+for air in aniline, lie closer to eq. 8, but eq. 8 was fitted to them and they come from one
+narrow column with one nozzle, so this is no independent test. For aqueous methanol, not used
+in the fit, the paper reports holdups up to 50 % above eq. 8, although such a solution can lie
+inside its printed range. This is a correlation page: it calls no pymrm operator.
 
 ## Contents
 
@@ -58,7 +57,7 @@ constants and water at 20 C are loaded from
   air-methanol is above the upper $\mu_G/\mu_L$ bound.
 - The window is no guarantee: `window_u` accepts 53 wt % methanol at every velocity of the paper, while the
   paper reports holdups up to 50 % above eq. 8 for aqueous methanol (p. 64).
-- `f10` takes the ionic strength in mol/L; the other functions take SI arguments.
+- `ionic_strength` and `f10` work in mol/L; the holdup functions take SI arguments.
 - In Figure 2, at matched velocity, H2 lies -0.158 <!-- claim: f2_H2_air --> ±
   0.011 <!-- claim: f2_H2_air_se --> in ln(holdup) from air, where Akita-Yoshida (no gas
   effect) gives 0. Eq. 8 puts H2 at 0.7892 <!-- claim: gasfactor_H2_water --> of air, so the markers show
@@ -75,7 +74,8 @@ constants and water at 20 C are loaded from
   Both figures are fitting data of eq. 8: this is how eq. 8 represents its own data, not
   validation.
 - Figures 4 (held-out alcohols), 6 (the same data against Akita-Yoshida), 12 and 13 (electrolytes) are not
-  digitised. No n-butanol marker of Figure 3 could be assigned, so the page puts no number on the smallest property
+  digitised. The n-butanol markers of Figure 3 were not assigned (one filled down triangle stands free at about (0.28, 0.30), above
+  the line, and was overlooked in the reading), so the page puts no number on the smallest property
   factor; Figure 6 shows the n-butanol data above the Akita-Yoshida line, the side on which eq. 8 puts them.
 - The data are from one 10 cm column with one nozzle. The paper reports no appreciable diameter effect for air-water
   between 10 and 550 cm (Fig. 1) and somewhat lower holdups than with multi-nozzle or porous-plate spargers at lower
@@ -83,7 +83,9 @@ constants and water at 20 C are loaded from
 
 ## Corrections
 
-- 2026-12-23: said that the printed window of eq. 8 is "narrower than the plotted fitting data at both ends", counting 2 H2 markers beyond the highest velocity of the experiments. The window does not bound the velocity, and those markers are inside it. It leaves out one CH4-water marker below the lower $Ca$ bound and air-methanol, above the upper $\mu_G/\mu_L$ bound.
+- 2026-12-23: said that the printed window of eq. 8 is "narrower than the plotted fitting data at both ends", counting 2 H2 markers beyond the highest velocity of the experiments. The upper bound of $Ca$ lies at 6.4 m/s for water, so the window does not cut those markers off. It leaves out one CH4-water marker below the lower $Ca$ bound and air-methanol, above the upper $\mu_G/\mu_L$ bound.
 - 2026-12-23: the metadata called the H2 misfit in Figure 2 "about one reading error". It is several, about five.
 - 2026-12-23: passed the held-out aqueous alcohols as inside the window and offered `window_u` for the choice, without saying that the paper reports holdups up to 50 % above eq. 8 for aqueous methanol (p. 64).
 - 2026-12-23: said that `f10` takes SI arguments. It takes the ionic strength in mol/L; with mol/m3 it gives a wrong factor without an error.
+- 2026-12-23: called the ratio's shape factor a "velocity-shape factor common to all systems". It is one function of the Akita-Yoshida holdup, so at one velocity it differs between liquids.
+- 2026-12-23: gave the H2 result of Figure 3 first as 0.1315 <!-- claim: f3_pair_H2_water --> ± 0.0231 <!-- claim: f3_pair_se_H2_water --> on 6 markers. Two of them are probably not H2; on the other four it is 0.1592 <!-- claim: f3_pair_H2_water_in_range --> ± 0.0181 <!-- claim: f3_pair_se_H2_water_in_range -->.

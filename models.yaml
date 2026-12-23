@@ -6192,9 +6192,10 @@ models:
       Hikita's gas-holdup correlation (eq. 8) carries the gas density and viscosity.
       It differs from Akita-Yoshida by more than 10 % somewhere in the paper's
       velocity range for every system it was fitted to, and the paper's own points
-      for hydrogen, a hydrogen-nitrogen mixture and aniline lie closer to it. For
-      aqueous methanol the paper reports holdups up to 50 % higher. A correlation
-      page; it calls no pymrm operator.
+      for hydrogen, a hydrogen-nitrogen mixture and aniline, which are among the
+      data it was fitted to, lie closer to it. For aqueous methanol the paper
+      reports holdups up to 50 % above eq. 8. A correlation page; it calls no
+      pymrm operator.
     section: F
     status: published
     page: pages/F1.2-hikita-gas-holdup/
