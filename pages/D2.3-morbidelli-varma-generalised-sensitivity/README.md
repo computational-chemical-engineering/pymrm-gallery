@@ -1,13 +1,24 @@
 # D2.3: Morbidelli and Varma (1982, 1988), generalised parametric sensitivity and runaway
 
+A cooled plug-flow tube with an exothermic reaction runs away when small changes of its
+inputs move the hot spot strongly. Morbidelli and Varma (1988), following Lacey (1983) and
+Boddington et al. (1983), put the boundary at the Semenov number psi_c (the ratio of the
+heat of reaction to the heat transfer) at which the hot spot is most sensitive, and state
+that when the dimensionless heat of reaction B and the dimensionless activation energy
+1/eps are large enough it does not matter which of the five inputs
+(psi, B, the feed temperature, eps, the reaction order) is perturbed.
+**Recomputed here for a first-order reaction with the feed at coolant temperature, the five
+inputs agree on psi_c within 1 % above B = 10.7 <!-- claim: r4_B_spread_1pct_eps0 --> at eps = 0, 15.2 <!-- claim: r4_B_spread_1pct_eps0p05 --> at
+eps = 0.05 and 24.2 <!-- claim: r4_B_spread_1pct_eps0p1 --> at eps = 0.1.** Below that they differ, by almost a
+factor of three <!-- claim: r4_spread_ratio_B7_eps0p1 --> at B = 7, eps = 0.1. The model is pseudo-homogeneous, and neither
+paper reports measurements on a reactor.
+
 M. Morbidelli and A. Varma, "A generalized criterion for parametric sensitivity: application to
 thermal explosion theory", *Chem. Eng. Sci.* **43**, 91-102 (1988), doi:10.1016/0009-2509(88)87129-X;
 and "Parametric sensitivity and runaway in tubular reactors", *AIChE J.* **28**, 705-713 (1982),
-doi:10.1002/aic.690280502. The page tests the 1988 claim that the runaway boundary of a cooled
-plug-flow tube (the Semenov number psi_c of the largest hot-spot sensitivity) is the same whichever
-input is perturbed in cases of practical interest, compares Tables 2 to 4 cell by cell, and
-compares the boundary with the Adler-Enig criterion used in the 1982 paper. Neither paper reports
-experimental data or physical reactor parameters; the page works in the papers' dimensionless groups.
+doi:10.1002/aic.690280502. The page compares Tables 2 to 4 cell by cell and compares the boundary
+with the Adler-Enig criterion used in the 1982 paper. The page works in the papers' dimensionless
+groups.
 
 ## Findings
 
@@ -25,9 +36,13 @@ experimental data or physical reactor parameters; the page works in the papers' 
   15.202 <!-- claim: r4_B_spread_1pct_eps0p05 --> (`eps = 0.05`) and
   24.158 <!-- claim: r4_B_spread_1pct_eps0p1 --> (`eps = 0.1`), and crosses `0.1 %` at
   13.592 <!-- claim: r4_B_spread_01pct_eps0 -->, 19.962 <!-- claim: r4_B_spread_01pct_eps0p05 --> and
-  33.350 <!-- claim: r4_B_spread_01pct_eps0p1 --> in the respective search brackets. For this general statement the paper names no tolerance: it calls the choices "virtually indistinguishable" for "even moderate
-  values of B and ε^-1" (p. 99), and its "B > 7 and ε < 0.1" (p. 98) marks very sharp maxima, not
-  agreement. The printed criterion (1) values in Table 3 show a spread at the test condition (B = 20,
+  33.350 <!-- claim: r4_B_spread_01pct_eps0p1 --> in the respective search brackets. The paper gives no tolerance. It says that for "even moderate
+  values of B and ε^-1" the values are "virtually indistinguishable" (p. 99), that a region common to
+  all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for
+  B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria "are not reliable"
+  (pp. 100-101). Inside that range the inputs can still differ: at B = 8 the spread is
+  7.4 % <!-- claim: r4_spread_B8_eps0 --> at ε = 0 and 28 % <!-- claim: r4_spread_B8_eps0p05 --> at
+  ε = 0.05. The printed criterion (1) values in Table 3 show a spread at the test condition (B = 20,
   `eps = 0.1`). The computed spread is 2.7555 % <!-- claim: r4_spread_T -->.
 - Figs. 3 and 4 (B = 20, `eps = 0.05`): all 5 <!-- claim: r1_n_round_a_0617 --> absolute-sensitivity maxima
   round to the boxed `0.617`, but only 1 <!-- claim: r1_n_round_S_0616 --> of the five normalised ones
@@ -38,20 +53,56 @@ experimental data or physical reactor parameters; the page works in the papers' 
 - The generalised psi_c lies above the Adler-Enig value by 1.4476 % <!-- claim: r3_gap_eps0p1_B20_min -->
   to 6.9788 % <!-- claim: r3_gap_eps0p1_B20_max --> at `eps = 0.1`, B = 20, and by
   0.47979 % <!-- claim: r3_gap_eps0p1_B40_min --> to 0.54688 % <!-- claim: r3_gap_eps0p1_B40_max -->
-  at B = 40. Adler-Enig column: 8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric -->
+  at B = 40. At smaller B the order changes: criterion (1) of the five inputs
+  differs from the Adler-Enig value by -28 % <!-- claim: r3_gap1_eps0p1_B10_min --> to +6.2 % <!-- claim: r3_gap1_eps0p1_B10_max --> at `eps = 0.1`,
+  B = 10, and by -88 % <!-- claim: r3_gap1_eps0p1_B7_min --> to -63 % <!-- claim: r3_gap1_eps0p1_B7_max --> at B = 7, so
+  there the Adler-Enig value is not on the safe side of the sensitivity boundary. Adler-Enig column: 8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric -->
   cells within one half-unit; the misses lie at -2.2607 <!-- claim: r3_ae_hu_t2_B20 -->, -1.6925 <!-- claim: r3_ae_hu_t3_B40 --> and -1.0055 <!-- claim: r3_ae_hu_t3_B50 --> half-units. The printed slope `4.55` of the 1982 tangent isocline is
   5.9204 <!-- claim: P82_thetax_halfunits_455 --> half-units from the slope at the recomputed alpha_c,
   which rounds to the printed alpha_c.
 - Table 4, read at T^i = 1 (the caption prints 0), has 28 <!-- claim: r4_t4_n_within --> of
-  36 <!-- claim: r4_t4_n_numeric --> numeric cells within one half-unit. The search finds a local
-  maximum over B at a psi in the search window for each of the 4 <!-- claim: r4_t4_n_dagger --> cells
-  printed "No solution" (0 <!-- claim: r4_t4_n_dagger_match --> of the 4 <!-- claim: r4_t4_n_dagger --> match).
+  36 <!-- claim: r4_t4_n_numeric --> numeric cells within one half-unit. For the 4 <!-- claim: r4_t4_n_dagger --> cells
+  printed "No solution", the search finds one maximum over B in each, at a psi far from the critical
+  psi of the other inputs in its row: at psi = 0.38 <!-- claim: r4_t4_dag_psi_B0_min --> to 0.43 <!-- claim: r4_t4_dag_psi_B0_max --> for the
+  three B^o cells, where the hot spot is still small, and at psi = 9635 <!-- claim: r4_t4_dag_psi_eps --> for the eps cell, where S* is
+  small. These are not runaway points.
 - At the test condition, criterion (1) psi_c for psi^o moves by 1.6e-10 <!-- claim: r5_psic_budget -->
   relative when the ODE tolerance, the difference step and the root tolerance change together, and
   the extrapolated pymrm tube result agrees within 0.019 <!-- claim: r5_psic_extrap_gap_over_err -->
   of its error estimate. The 1 % B crossing at eps = 0.1 moves by 1.03e-10 <!-- claim: r4_B_root_budget -->
   relative with a tighter root tolerance. At the flat peaks, a small objective deficit can accompany
   a difference of more than one half-unit in the critical value.
+
+## Corrections
+
+- 2026-12-23: stated that the paper's "B > 7 and ε < 0.1" (p. 98) "marks very sharp maxima, not
+  agreement". The paper ties the sharp maximum to the region common to all inputs (p. 100) and limits
+  its claim at small B (p. 99). Inside B > 7 the spread over the five inputs is still
+  7.4 % <!-- claim: r4_spread_B8_eps0 --> at B = 8, ε = 0.
+- 2026-12-23: stated "how far those values lie above the Adler-Enig boundary at the conditions tested".
+  At small B most critical values of criterion (1) lie below it: at `eps = 0.1`, B = 7 they differ from
+  it by -88 % <!-- claim: r3_gap1_eps0p1_B7_min --> to -63 % <!-- claim: r3_gap1_eps0p1_B7_max -->.
+- 2026-12-23: stated "The rule behind the dagger is not stated." The paper gives the reason on p. 98
+  (at small B and ε^-1 the maximum over psi may disappear); how many of the four cells have an interior maximum depends
+  on the psi window.
+- 2026-12-23: stated "The search finds a local maximum over B at a psi in the search window" for the
+  cells printed "No solution", as if it were a boundary value the paper missed. The maxima are weak
+  and lie far from the critical psi of the other inputs, so they are not runaway points.
+- 2026-12-23: stated "Morbidelli and Varma (1988) instead define criticality through the sensitivity
+  of the hot spot". Lacey (1983) and Boddington et al. (1983) already took the Semenov number of the
+  most sensitive hot spot (1988 paper, p. 92); the 1988 paper normalises that sensitivity and extends
+  it to every input.
+- 2026-12-23: stated that Table 3 spreads the critical psi "over a factor of ten across its
+  columns". That compares criterion (2) for two different inputs; within criterion (1), which the
+  paper recommends (p. 100), the columns differ far less.
+- 2026-12-23: stated "Their 1982 paper gives that boundary by one back-integration per". The 1982
+  paper gives it with a single numerical integration for every positive reaction order (p. 705);
+  the page codes the construction for n = 1.
+- 2026-12-23: Reuse advised calling "`model.ae_psi_c` the Adler-Enig boundary in one back-integration
+  per" beta. `model.crit_row` and `model.ae_psi_c` need `find_roots` passed in, `ae_psi_c` searches
+  over beta, and `model.ae_alpha_c` is the single back-integration.
+- 2026-12-23: the data note of eq. 7 gave the exponent 2/3 inside the bracket. The paper prints
+  it outside the bracket (p. 93); eq. 11 (p. 94) has it inside.
 
 ## Files
 
