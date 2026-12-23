@@ -103,8 +103,8 @@ def perturb(P, **defect):
             Q["chain"]["cel"]["nu"], Q["chain"]["lig"]["nu"] = P["chain"]["lig"]["nu"], P["chain"]["cel"]["nu"]
         elif key == "E3_cel":
             Q["chain"]["cel"]["k3"][1] = float(v)
-        elif key == "A1_lig":
-            Q["chain"]["lig"]["k1"][0] = float(v)
+        elif key in ("A1_lig", "A1_cel", "A1_hem"):
+            Q["chain"][key[3:]]["k1"][0] = float(v)
         elif key in ("overshoot_K", "halfunit_factor", "threshold"):
             Q[key] = float(v)
         else:
@@ -217,6 +217,25 @@ def heatup_paths(paths_, beta, P, TF=None, T0=None, only=None):
 
 def YC(P, s, beta, **kw):
     return heatup_paths(paths(P, s), beta, P, only="C", **kw)[0]["C"]
+
+
+def YC_glob(P, s, beta, TF=None):
+    """Heat-up char yield when the solid is consumed at the printed global ``k`` and char forms at the printed ``k_C``.
+
+    ``Y_C = int k_C/beta exp(-I_glob/beta) dT`` on the ramp plus ``k_C(TF)/k_glob(TF) exp(-I_glob(TF)/beta)`` in the hold.
+    """
+    R, T0 = P["R"], P["T0"]
+    TF = P["TF"] if TF is None else TF
+    kg, kc = P["sets"][s]["glob"], paths(P, s)["C"]
+    UF = ramp_integral(kg, TF, T0, R) / beta
+    f = lambda T: float(rate(kc, T, R) / beta * np.exp(-ramp_integral(kg, T, T0, R) / beta))
+    val = quad(f, T0, TF, epsabs=1e-15, epsrel=1e-13, limit=400)[0]
+    return val + float(rate(kc, TF, R) / rate(kg, TF, R)) * math.exp(-UF)
+
+
+def beta_star_glob(P, s, lo=1e-2, hi=1e4, n_scan=16):
+    """beta* of the global-k reading of ``YC_glob`` (exactly one root on [lo, hi])."""
+    return one_root(lambda b: YC_glob(P, s, b) - P["threshold"], lo, hi, f"beta* (global k) [{s}]", log=True, n_scan=n_scan)
 
 
 def beta_star(P, s, lo=1e-2, hi=1e4, n_scan=16):
