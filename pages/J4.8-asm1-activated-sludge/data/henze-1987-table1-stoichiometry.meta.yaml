@@ -28,10 +28,11 @@ acquisition:
     read correctly or not.  The reading is instead tested: see `verification`.
 
 verification: >
-  Ten of the thirty-four non-blank cells are recovered independently from the
+  Ten of the thirty non-blank cells are recovered independently from the
   three continuity relations (COD, nitrogen, ionic charge) that the component
-  definitions force on any stoichiometric matrix, and every recovered expression
-  is symbolically identical to the transcribed one.  All eight charge balances
+  definitions force on any stoichiometric matrix, and eight
+  are symbolically identical to the transcribed ones, while two differ by the
+  rounding of 2.86 and 4.57.  All eight charge balances
   and seven of the eight nitrogen balances close to exactly zero as symbolic
   identities in Y_H, Y_A, f_P, i_XB and i_XP.  A single mis-read coefficient
   anywhere in the alkalinity, oxygen, nitrate or X_ND columns would break this.
@@ -59,8 +60,9 @@ notes: >
   most of the matrix is algebra in the five stoichiometric parameters.  An empty
   field is a blank box in the paper, meaning the process does not touch that
   component.  The literals 2.86 and 4.57 are kept exactly as printed; the page
-  shows that they are rounded values of 20/7 and 32/7, and that this rounding is
-  the only thing standing between the printed matrix and exact COD continuity.
+  shows that they are rounded values of 20/7 and 32/7, and that, once a
+  dinitrogen component is added, this rounding is all that keeps the matrix from
+  exact COD continuity.
 
 redistribution_basis: >
   Stoichiometric coefficients are facts, not protected by copyright (Feist,

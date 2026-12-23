@@ -46,10 +46,10 @@ def test_lane_conserves_nitrogen_and_matches_stored_leak():
     nu_m = model.numeric_matrix(nu, p)
     ww = dict(S_I=30., S_S=70., X_I=50., X_S=200., X_BH=0., X_BA=0., X_P=0.,
               S_O=0., S_NO=0., S_NH=30., S_ND=5., X_ND=10., S_ALK=6., S_N2=0.)
-    ras = dict(S_I=30., S_S=3., X_I=1500., X_S=120., X_BH=3000., X_BA=160., X_P=1400.,
-               S_O=0., S_NO=8., S_NH=1., S_ND=1., X_ND=12., S_ALK=4., S_N2=18.)
-    feed = np.array([0.5 * (ww[c] + ras[c]) for c in comps])
-    s = model.Lane(nu_m, p, ix, feed, n=150).solve()
+    ras = dict(X_I=1500., X_S=120., X_BH=3000., X_BA=160., X_P=1400., X_ND=12.)
+    feed = np.array([0.5 * (ww[c] + ras.get(c, 0.0)) for c in comps])
+    returned = np.array([float(c.startswith("S_") and c != "S_O") for c in comps])
+    s = model.Lane(nu_m, p, ix, feed, ras=0.5 * returned, n=150).solve()
     import sympy as sp
     gamma = model.composition_vectors(comps)
     sub = {model.SYMS[k]: sp.Rational(str(p[k])) for k in model.STOICH_SYMBOLS}

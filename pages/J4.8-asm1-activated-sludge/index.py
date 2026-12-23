@@ -16,30 +16,28 @@
 
 # %% [markdown]
 # ---
-# title: "ASM1: a stoichiometric matrix that checks itself"
-# description: "The activated sludge model is eight processes and thirteen components arranged in a Petersen matrix. Read it off the 1987 page and the continuity relations that the component definitions force close exactly: charge and nitrogen identically, COD everywhere except two cells, where the residual is exactly the rounding of 20/7 to 2.86 and 32/7 to 4.57."
+# title: "ASM1: a stoichiometric matrix that checks itself once dinitrogen is added"
+# description: "The activated sludge model is eight processes and thirteen components arranged in a Petersen matrix. With dinitrogen added as a component, the matrix printed in 1987 conserves charge and nitrogen exactly in every process, and COD in all but two, where the residual is exactly the rounding of 20/7 to 2.86 and 32/7 to 4.57. In a plug-flow lane the alkalinity column gives the raw-water alkalinity needed against the unaerated fraction."
 # categories: [sec:J, struct:S1, tier:T1, data:tier2, phase:liquid]
 # date: 2026-07-30
 # ---
 #
-# # ASM1: a stoichiometric matrix that checks itself
+# # ASM1: a stoichiometric matrix that checks itself once dinitrogen is added
 #
 # **Catalog ID:** `J4.8` · **Structures:** `S1` (reaction network), `S4` · **Tier:** T1
 #
-# The IAWPRC Activated Sludge Model No. 1 is the most widely used model in
-# environmental engineering, and it is not a set of differential equations. It is
-# **one table**: eight biological processes down the side, thirteen components
-# across the top, and a stoichiometric coefficient in each box.
-#
-# That table has a property most published kinetic schemes do not: it is
-# **self-checking**. The components are declared in units of COD, of nitrogen, and
-# of ionic charge, and those declarations force three conservation relations on
-# every row. Reproducing the matrix and then testing whether continuity closes is a
-# much stronger validation than fitting any curve: it either holds as an exact
-# identity or it does not, and there is no tolerance to negotiate.
-#
-# It closes. And where it does not, the discrepancy turns out to be exactly the
-# two-decimal rounding of two conversion factors printed in the table.
+# The IAWPRC Activated Sludge Model No. 1 (Henze and others, 1987) is one table: 8
+# biological processes down the side, 13 components across the top, and a
+# stoichiometric coefficient in each box. **Once dinitrogen, which the table leaves out,
+# is added as a component, the printed table conserves charge and nitrogen exactly in
+# every process and COD in 6 of them; the other two miss by exactly the two-decimal
+# rounding of two printed conversion factors.** In a plug-flow lane at an operating
+# point chosen here, with the same return-sludge solids at every unaerated fraction, the
+# effluent holds least inorganic nitrogen, about 10.5 g N m⁻³, with half of the lane
+# unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
+# then needs 3.4 mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
+# against 6.5 mol m⁻³ with no unaerated zone; part of both comes from nitrogen those solids
+# release.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -73,7 +71,7 @@ import pandas as pd
 import sympy as sp
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize_scalar
-from pymrm.checks import find_roots, observed_orders
+from pymrm.checks import observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
 import model as asm      # the page's model.py, put on sys.path by setup()
 
@@ -100,6 +98,12 @@ claims = Claims(PAGE.split("-")[0])
 # which is the paper's equation (1). This is not a presentational convenience. The
 # matrix layout makes the stoichiometry inspectable in a way that a list of ODEs
 # never is, and it makes the conservation checks below possible at all.
+#
+# **The table can be checked against itself.** The components are declared in units of
+# COD, of nitrogen and of ionic charge, and those declarations force three conservation
+# relations on every row. Each relation either holds as an exact identity or it does
+# not, with no tolerance to negotiate. This tests the transcription and the
+# stoichiometry, not the rates.
 #
 # **Why the units matter more than they look.** The paper insists on three
 # conventions and then says why:
@@ -180,9 +184,9 @@ claims = Claims(PAGE.split("-")[0])
 # $S_{NO}$ but the nitrogen leaving as N₂ gas goes nowhere, so nitrogen continuity
 # cannot possibly close on process 2 as printed. This page therefore carries a
 # fourteenth component $S_{N_2}$ with $\nu_{2,N_2} = -\nu_{2,NO}$, which is the
-# only addition made to the published matrix anywhere on this page. It affects
-# nothing else (no rate expression reads it), and later models (ASM2, ASM3) add
-# it for exactly this reason.
+# only addition made to the published matrix anywhere on this page. It enters no
+# rate, but both the nitrogen and the COD balance of process 2 need it: N₂ carries
+# $-12/7$ g COD per g N. Later models (ASM2, ASM3) add it as well.
 #
 # **A defect in Table 4, reported rather than repaired.** The paper says the model
 # "contains 13 components and 19 parameters", and Table 1's own parameter lists
@@ -203,33 +207,42 @@ claims = Claims(PAGE.split("-")[0])
 #
 # **Assumptions inherited from the paper** (its own list, §"Assumptions and
 # restrictions"): constant temperature; constant, near-neutral pH; organic matter
-# of constant nature; no nutrient limitation other than nitrogen; fixed
+# of constant nature; sufficient nutrients for balanced growth; fixed
 # denitrification correction factors; nitrification coefficients unaffected by
 # other constituents; homogeneous heterotrophic biomass; instantaneous entrapment
 # of particulate organic matter; hydrolysis of organic matter and organic nitrogen
 # coupled at equal rates; and decay independent of electron acceptor.
 #
 # **The operating point of the lane is ours, not the paper's**: the paper contains
-# no worked example. An average municipal wastewater blended 1:1 with return
+# no worked example. An average municipal wastewater at 20 °C blended 1:1 with return
 # sludge, an 8 h lane residence time on that blended flow, internal recycle twice
-# the blended flow, and oxygen held at 2 g m⁻³ in the aerated section.
+# the blended flow, and oxygen supplied in the aerated section at
+# $k_La = 2000$ d⁻¹ towards 2 g m⁻³ (the level it reaches is printed with the lane).
+#
+# **The dissolved part of the return sludge comes from the lane itself.** The settler is a
+# separation point, as the paper allows (p. 514): it separates solids and nothing else. The dissolved
+# components of the return sludge, alkalinity and nitrate among them, are therefore
+# those of the lane outlet, solved together with the lane. Two things are chosen: the
+# particulates of the return sludge, and its oxygen, taken as used up in the settler.
 
 # %%
 # The lane's operating point (ours; the paper gives no example)
 TAU_LANE = 8.0 / 24.0     # lane volume / (influent + return sludge flow), d
 R_INT = 2.0               # internal mixed-liquor recycle ratio, -
-SO_SET = 2.0              # dissolved-oxygen setpoint in the aerated section, g m-3
-KLA = 2000.0              # d-1, large enough that the setpoint is held; OTR is the output
+SO_SET = 2.0              # oxygen the transfer drives the aerated section towards, g m-3
+KLA = 2000.0              # transfer coefficient in the aerated section, d-1; OTR is the output
 F_ANOX = 0.30             # unaerated fraction of the lane at the base case, -
 BLEND = 0.5               # wastewater fraction of the blend entering the lane (1:1), -
 ALK_LIMIT = 50.0          # the paper's pH-stability threshold, g CaCO3 m-3
 CACO3 = 50.0              # g CaCO3 per mol of alkalinity (equivalent mass)
 
-# raw wastewater and return sludge, g m-3 (alkalinity mol m-3)
+F_ADVISED = 0.50          # largest unaerated fraction the paper advises (p. 514), -
+
+# raw wastewater, g m-3 (alkalinity mol m-3), and the particulates of the return sludge;
+# its dissolved components are the lane outlet's, except oxygen, which is zero
 WW = dict(S_I=30., S_S=70., X_I=50., X_S=200., X_BH=0., X_BA=0., X_P=0.,
           S_O=0., S_NO=0., S_NH=30., S_ND=5., X_ND=10., S_ALK=6., S_N2=0.)
-RAS = dict(S_I=30., S_S=3., X_I=1500., X_S=120., X_BH=3000., X_BA=160., X_P=1400.,
-           S_O=0., S_NO=8., S_NH=1., S_ND=1., X_ND=12., S_ALK=4., S_N2=18.)
+RAS = dict(X_I=1500., X_S=120., X_BH=3000., X_BA=160., X_P=1400., X_ND=12.)
 print(f"one pass through the lane takes {24 * TAU_LANE / (1 + R_INT):.2f} h "
       f"(residence time over 1 + R)")
 
@@ -304,7 +317,8 @@ for k in ("Y_H", "Y_A", "f_P", "i_XB", "i_XP", "mu_hat_H", "K_S", "K_OH", "K_NO"
 # exists to produce "realistic space-time and real-time dependent electron acceptor
 # profiles", so a spatially resolved lane is the natural demonstration: a
 # pre-denitrification (Modified Ludzack-Ettinger) arrangement with an unaerated
-# head end and internal mixed-liquor recycle.
+# head end and internal mixed-liquor recycle (the paper draws a layout of this kind,
+# an unaerated tank ahead of an aerated one, as tanks in series in its Fig. 2).
 #
 # That is an `S1` reaction network riding on one-dimensional convection:
 #
@@ -320,19 +334,27 @@ for k in ("Y_H", "Y_A", "f_P", "i_XB", "i_XP", "mu_hat_H", "K_S", "K_OH", "K_NO"
 # boundary so the anoxic/aerobic step never falls inside a cell.
 #
 # **The inlet is not free.** The internal recycle takes mixed liquor from the lane
-# outlet back to the head, so $c_\text{in} = (c_\text{feed} + R\,c_\text{out})/(1+R)$.
+# outlet back to the head, and the return sludge brings back the dissolved components
+# of the same outlet. With $b$ the wastewater fraction of the blend,
+#
+# $$ c_{\text{in},i} = \frac{b\,c_{\text{raw},i} + (1-b)\,c_{\text{ras},i} + R\,c_{\text{out},i}}{1+R},
+#    \qquad c_{\text{ras},i} = c_{\text{out},i}\ \text{for the dissolved components.} $$
+#
 # The inlet condition is built with `shapes_d`, so the inlet value is an external
 # vector multiplying a constant matrix, and $c_\text{out}$ is the exit-face row of
-# the same convection operator. The recycle is then one more constant sparse
+# the same convection operator. Both returns are then one more constant sparse
 # matrix in the Newton system: one solve, every operator assembled once. The
 # nitrate arriving at the anoxic zone is *predicted* by the nitrification
-# downstream, not assumed. **The rate expressions clip negative concentrations**,
-# so Newton is bounded below by zero, `bounds=(0, None)`.
+# downstream, not assumed. **Oxygen decays to zero in the unaerated cells**, so the
+# rates are written smooth through zero and Newton gets a guard bound just below it,
+# `bounds=(-1e-3, None)`; a bound at zero would hold those cells and stop the iteration.
 #
-# **What is specified rather than predicted.** The mixed-liquor solids entering the
-# lane. In a real plant they are set by the sludge age, which is a plant-level
-# control loop outside a single lane; over one pass the biomass barely moves
-# (printed below).
+# **What is specified rather than predicted.** The solids of the return sludge, and
+# with them the mixed-liquor solids entering the lane. In a real plant they are set by
+# the sludge age, which is a plant-level control loop outside a single lane. Here
+# they are the same at every unaerated fraction, and they do not close: more heterotrophs are
+# returned than arrive at the settler. The difference releases nitrogen, so the water leaves
+# with more nitrogen than the raw water brings (both printed with the lane below).
 
 # %%
 gamma = asm.composition_vectors(COMPS)
@@ -340,19 +362,24 @@ STOICH = {k: P[k] for k in asm.STOICH_SYMBOLS}
 NU_M = asm.numeric_matrix(NU, STOICH)
 
 
+# 1 for the components the return sludge brings back at the lane outlet's value
+RETURNED = np.array([float(c.startswith("S_") and c != "S_O") for c in COMPS])
+
+
 def feed(alk=1.0, nh=1.0, blend=BLEND):
-    """Wastewater blended with return sludge; alk and nh scale the raw-water
-    alkalinity and ammonia."""
+    """What enters independently of the outlet: wastewater and the return sludge's
+    particulates; alk and nh scale the raw-water alkalinity and ammonia."""
     scale = {"S_ALK": alk, "S_NH": nh}
-    return np.array([blend * WW[c] * scale.get(c, 1.0) + (1 - blend) * RAS[c]
+    return np.array([blend * WW[c] * scale.get(c, 1.0) + (1 - blend) * RAS.get(c, 0.0)
                      for c in COMPS])
 
 
-def lane(n=150, f_anox=F_ANOX, nu_m=None, p=None, c_feed=None, R=R_INT, tol=1e-11, **kw):
-    """The steady lane at the page's operating point, recycle inside the Newton solve."""
+def lane(n=150, f_anox=F_ANOX, nu_m=None, p=None, c_feed=None, R=R_INT, tol=1e-11,
+         returned=RETURNED, **kw):
+    """The steady lane at the page's operating point, both returns inside the Newton solve."""
     L = asm.Lane(NU_M if nu_m is None else nu_m, P if p is None else p, IX,
-                 feed() if c_feed is None else c_feed, n=n, f_anox=f_anox, R=R,
-                 tau=TAU_LANE, so_set=SO_SET, kla=KLA, **kw)
+                 feed() if c_feed is None else c_feed, ras=(1 - BLEND) * returned, n=n,
+                 f_anox=f_anox, R=R, tau=TAU_LANE, so_set=SO_SET, kla=KLA, **kw)
     return L.solve(tol=tol)
 
 
@@ -361,7 +388,7 @@ def tn(c_out):
     return c_out[IX["S_NH"]] + c_out[IX["S_NO"]]
 
 
-print("lane: 14 components x n cells, one Newton solve with the recycle inside it")
+print("lane: 14 components x n cells, one Newton solve with both returns inside it")
 
 # %% [markdown]
 # ## Results
@@ -397,7 +424,7 @@ def continuity_all(nu=None, g=None):
 
 
 res = continuity_all()
-print("CONTINUITY OF THE PRINTED MATRIX, as symbolic identities\n")
+print("CONTINUITY OF THE PRINTED MATRIX WITH S_N2 ADDED, as symbolic identities\n")
 print(f"{'j':>2} {'process':<44}{'COD':>26}{'N':>26}{'charge':>10}")
 for j in sorted(NU):
     name = stoi.process[j - 1][:42]
@@ -419,8 +446,21 @@ def n_loss_range(yield_row="Y_H"):
     return sorted([float(f(row.value_min)), float(f(row.value_max))])
 
 
+def cod_gap_without_n2():
+    """COD residual of process 2 when the S_N2 cell is blank."""
+    return asm.continuity(asm.petersen_matrix(stoi, C13, add_n2=False), gamma["COD"])[2]
+
+
+def cod_gap_range(yield_row="Y_H"):
+    """That residual over Table 4's printed range of one yield row."""
+    row = pars[pars.symbol == yield_row].iloc[0]
+    f = sp.lambdify(Y_H, cod_gap_without_n2())
+    return sorted([float(f(row.value_min)), float(f(row.value_max))])
+
+
 loss_expr = n_loss_without_n2()
 loss_lo, loss_hi = n_loss_range()
+gap_lo, gap_hi = cod_gap_range()
 print(f"\n-> charge closes on all {len(NU)} processes, exactly, for ANY parameter values.")
 print(f"-> nitrogen closes on all {len(NU)} as well, but ONLY because S_N2 was added;")
 loss_form = (1 - Y_H) / (sp.Rational(286, 100) * Y_H)
@@ -430,17 +470,35 @@ print(f"   without it process 2 leaves {sp.sstr(loss_form)}"
 print(f"   anoxically unaccounted for: {loss_lo:.2f} to {loss_hi:.2f} over Table 4's Y_H range.")
 print(f"-> COD closes on {n_cod_closed} of {len(NU)}. The two residuals depend on no")
 print("   stoichiometric parameter except the yield they divide; see the validation below.")
+print(f"   This too needs S_N2: without it process 2 misses {sp.sstr(cod_gap_without_n2())},")
+print(f"   {gap_lo:.2f} to {gap_hi:.2f} g COD per g of biomass COD over the same Y_H range.")
 
 # %%
 S = lane()
 c, c_in = S["c"], S["c_in"]
-print("Newton with the recycle inside: converged")
-print(f"{'':6s}{'feed':>10s}{'lane inlet':>12s}{'lane outlet':>12s}")
+print("Newton with recycle and return sludge inside: converged")
+print(f"{'':6s}{'raw water':>10s}{'return sludge':>15s}{'lane inlet':>12s}{'lane outlet':>13s}")
 for k in COMPS:
-    print(f"{k:6s}{S['feed'][IX[k]]:10.3f}{c_in[IX[k]]:12.4f}{S['c_out'][IX[k]]:12.4f}")
-print(f"\noxygen transfer rate {S['otr']:.1f} g O2 per m3 of lane per day")
+    ras_k = S["c_out"][IX[k]] if RETURNED[IX[k]] else RAS.get(k, 0.0)
+    print(f"{k:6s}{WW[k]:10.3f}{ras_k:15.4f}{c_in[IX[k]]:12.4f}{S['c_out'][IX[k]]:13.4f}")
+so_aer = c[S["z"] > F_ANOX + 0.05, IX["S_O"]]
+print("\noxygen in the aerated section, from 0.05 of the lane length behind its start: "
+      f"{so_aer.min():.2f} to {so_aer.max():.2f} g m-3")
+print(f"oxygen transfer rate {S['otr']:.1f} g O2 per m3 of lane per day")
 xbh_change = S["c_out"][IX["X_BH"]] / c_in[IX["X_BH"]] - 1
 print(f"heterotroph biomass over one pass: {100 * xbh_change:+.1f} %")
+N_RAW = WW["S_NH"] + WW["S_ND"] + WW["X_ND"]
+
+
+def soluble_n(c_out):
+    """Nitrogen leaving in solution, dinitrogen included, g N per m3 of raw water."""
+    return float(sum(c_out[IX[k]] for k in ("S_NO", "S_NH", "S_ND", "S_N2")))
+
+
+print(f"per m3 of raw water, {(1 - BLEND) / BLEND * RAS['X_BH']:.0f} g of heterotrophs are returned and "
+      f"{S['c_out'][IX['X_BH']] / BLEND:.0f} g arrive at the settler;")
+print(f"{soluble_n(S['c_out']):.1f} g of nitrogen leave in solution (nitrogen gas included), "
+      f"the raw water brings {N_RAW:.0f} g")
 
 fig, ax = plt.subplots(1, 3, figsize=(13.6, 4.1))
 for k, col in (("S_O", "tab:blue"), ("S_NO", "tab:orange"), ("S_NH", "tab:green"),
@@ -465,7 +523,7 @@ ax[2].text(0.5, ALK_LIMIT + 6, "paper's pH-stability limit, 50 g CaCO$_3$ m$^{-3
            fontsize=8, color="tab:red", ha="center")
 ax[2].axvspan(0, F_ANOX, color="0.85", zorder=0)
 ax[2].set(xlabel="position along the lane", ylabel="alkalinity, g CaCO$_3$ m$^{-3}$",
-          ylim=(0, None), title="denitrification gives back half of it")
+          ylim=(0, None), title="up in the anoxic zone, down in the aerated one")
 fig.tight_layout(); plt.show()
 
 print("Denitrification consumes nitrate and releases oxygen demand in the unaerated")
@@ -496,9 +554,8 @@ for law in ("COD", "N", "charge"):
     vals = [res_exact[law][j] for j in sorted(NU)]
     print(f"      {law:7s} residuals on all {len(NU)} processes: "
           f"{'all exactly zero' if all(v == 0 for v in vals) else vals}")
-print("\n   So the printed matrix is continuous in COD, nitrogen and charge to the")
-print(f"   last digit the typesetting allows, and the only defect in all {n_boxes} boxes")
-print("   is that two repeating fractions were printed to two decimals.")
+print("\n   So, with the S_N2 cell added, the matrix is continuous in COD, nitrogen and")
+print("   charge apart from two repeating fractions printed to two decimals.")
 
 # %%
 print("2. PRINTED COEFFICIENTS RECOVERED FROM CONTINUITY ALONE\n")
@@ -710,13 +767,13 @@ print("   conservation checks above hold at every n, as they must: a conservativ
 print("   discretisation conserves on a coarse grid too, it is just less accurate.")
 
 # %%
-print("6. THE RECYCLE: ONE NEWTON SYSTEM, AND A FIXED-POINT ROUTE\n")
+print("6. THE RETURNS: ONE NEWTON SYSTEM, AND A FIXED-POINT ROUTE\n")
 
 
 def picard_study(tol=1e-9, R=R_INT, n=150):
     """The base lane by fixed-point iteration on the inlet value."""
-    L = asm.Lane(NU_M, P, IX, feed(), n=n, f_anox=F_ANOX, R=R, tau=TAU_LANE,
-                 so_set=SO_SET, kla=KLA)
+    L = asm.Lane(NU_M, P, IX, feed(), ras=(1 - BLEND) * RETURNED, n=n, f_anox=F_ANOX, R=R,
+                 tau=TAU_LANE, so_set=SO_SET, kla=KLA)
     pc = L.solve_picard(tol=tol)
     pc["gap"] = float(np.max(np.abs(pc["c"] - S["c"])))
     return pc
@@ -726,35 +783,37 @@ PC = picard_study()
 print("   The fixed-point route solves the lane for a fixed inlet, sets the inlet to")
 print("   the blend of feed and the new outlet, and repeats until the inlet moves less")
 print(f"   than 1e-9 g m-3. It takes {PC['outer']} lane solves; the inlet updates")
-print(f"   shrink by about {PC['contraction']:.2f} per iterate, close to R/(1+R) = "
-      f"{R_INT / (1 + R_INT):.3f} for a passive component.")
-print("   The Newton system with the recycle inside takes one solve.")
+print(f"   shrink by about {PC['contraction']:.2f} per iterate; for a passive dissolved component the")
+print(f"   factor is the returned share of the inlet, (R + 1 - b)/(1 + R) = "
+      f"{(R_INT + 1 - BLEND) / (1 + R_INT):.3f}.")
+print("   The Newton system with both returns inside takes one solve.")
 print(f"   The two routes agree to below 1e-8 g m-3 in every cell (here {PC['gap']:.0e}),")
 print("   the gap set by the fixed-point tolerance. They share the operators, the")
-print("   rates and the outlet face value; they differ in how the recycle is closed.")
+print("   rates and the outlet face value; they differ in how the returns are closed.")
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# Nothing to the matrix. The matrix is the paper's contribution and it is exact;
-# the page's job was to reproduce it and show that it closes, and that part runs
+# Nothing to the matrix. The matrix is the paper's contribution; the page's job was
+# to reproduce it and show that it closes once dinitrogen is added, and that part runs
 # on sympy alone.
 #
 # What pymrm contributes is the lane: a fourteen-component reaction network on a
-# conservative upwind grid, with the internal recycle placed inside one Newton
-# system through `shapes_d` and the exit-face row of the convection operator, so
-# the balances above close to round-off at every grid and the recycle needs no
+# conservative upwind grid, with the internal recycle and the return sludge placed
+# inside one Newton system through `shapes_d` and the exit-face row of the convection operator, so
+# the balances above close to round-off at every grid and the returns need no
 # outer iteration.
 #
-# What the reactor adds is the **use** of the one column the paper describes as
-# optional. It says of alkalinity that "although its inclusion is not essential, it is
-# desirable", gives a threshold (below about 50 g m⁻³ as CaCO₃ the pH goes
-# unstable) and then never computes where a plant sits relative to it. The column
-# is there; the design question it answers is not asked.
+# What the reactor adds is a worked number for the use the paper gives its alkalinity
+# column. The paper says of alkalinity that "although its inclusion is not essential, it is
+# desirable", gives a threshold (below about 50 g m⁻³ as CaCO₃ the pH becomes unstable)
+# and says what the column is for: a mass balance on it shows whether a configuration
+# "allows sufficient recovery of alkalinity during denitrification to maintain the pH in
+# the proper range", and if not, chemicals such as lime must be added (p. 510). It prints
+# no number for a plant. The lane below gives one for its own operating point.
 #
-# It can be asked directly, and charge continuity settles the arithmetic before any
-# solver runs. Rearranging $\sum_i \gamma^\text{charge}_i \nu_{ij}=0$ for the
-# alkalinity cell gives
+# Charge continuity settles the arithmetic before any solver runs. Rearranging
+# $\sum_i \gamma^\text{charge}_i \nu_{ij}=0$ for the alkalinity cell gives
 #
 # $$ \nu_{ALK,j} = \tfrac{1}{14}\left(\nu_{NH,j} - \nu_{NO,j}\right), $$
 #
@@ -766,7 +825,9 @@ print("   rates and the outlet face value; they differ in how the recycle is clo
 # is separate from the two above.)
 #
 # Everything below is that identity, put through a reactor with real switching
-# functions and a real recycle.
+# functions, an internal recycle and a return sludge. The lane also shows where the
+# optimum lies against a limit the paper sets for settling: "the unaerated fraction of
+# the reactor volume should not exceed 50%" (p. 514).
 
 # %%
 def alk_rule(g=None):
@@ -820,37 +881,45 @@ def tn_optimum(p=None, require_interior=True):
     return dict(f=float(r.x), tn=float(r.fun), tn0=float(TN[0]), out=out, TN=TN)
 
 
-def alk_need(c_out, blend=BLEND):
+def alk_need(c_out, raw=WW["S_ALK"]):
     """Raw-water alkalinity (mol m-3) that puts the outlet exactly at the paper's
-    limit, using that the outlet moves CACO3 * blend per mol m-3 of raw water."""
-    return WW["S_ALK"] - (c_out[ALK] * CACO3 - ALK_LIMIT) / (CACO3 * blend)
+    limit. The outlet moves one for one with the raw water, whose alkalinity was raw."""
+    return raw - (c_out[ALK] - ALK_LIMIT / CACO3)
 
 
 def alk_slope_dev(p=None):
-    """Outlet alkalinity per mol m-3 of raw-water alkalinity, relative to CACO3 * BLEND."""
-    a = [lane(n=N_SWEEP, p=p, c_feed=feed(alk=x))["c_out"][ALK] * CACO3 for x in (1.0, 0.5)]
-    return abs((a[0] - a[1]) / (0.5 * WW["S_ALK"]) / (CACO3 * BLEND) - 1)
+    """Outlet alkalinity per mol m-3 of raw-water alkalinity, relative to CACO3."""
+    a = [lane(n=N_SWEEP, p=p, c_feed=feed(alk=x))["c_out"][ALK] * CACO3 for x in (1.5, 1.0)]
+    return abs((a[0] - a[1]) / (0.5 * WW["S_ALK"]) / CACO3 - 1)
 
 
-def alk_need_at(f, p=None, c_feed=None):
-    """The requirement at one unaerated fraction."""
-    return alk_need(lane(n=N_SWEEP, f_anox=f, p=p, c_feed=c_feed)["c_out"])
+def alk_need_at(f, p=None, nh=1.0, alk=1.0):
+    """The requirement at one unaerated fraction; alk scales the raw-water alkalinity of
+    the run, which must keep the outlet above zero, and does not change the result."""
+    out = lane(n=N_SWEEP, f_anox=f, p=p, c_feed=feed(nh=nh, alk=alk))["c_out"]
+    return alk_need(out, raw=alk * WW["S_ALK"])
 
 
-def alk_need_zero(p=None):
-    """Unaerated fraction at which the alkalinity requirement reaches zero."""
-    fr = find_roots(lambda f: alk_need_at(f, p), 0.0, 0.95, n_scan=20, xtol=1e-6)
-    if len(fr["roots"]) != 1 or fr["failed"]:
-        raise RuntimeError(f"alkalinity need: {fr['message']}")
-    return fr["roots"][0]
+def alk_need_charge(c_out, g=None):
+    """The same requirement from the charge balance over lane and settler: what the water
+    loses in ammonium and gains in nitrate sets the alkalinity it loses."""
+    ch = {k: float(v) for k, v in (gamma if g is None else g)["charge"].items()}
+    return (ALK_LIMIT / CACO3 + ch["S_NH"] * (WW["S_NH"] - c_out[NH])
+            + ch["S_NO"] * (WW["S_NO"] - c_out[NO]))
+
+
+def alk_need_gap(g=None):
+    """Largest gap between the two routes to the requirement, mol m-3."""
+    return max(abs(alk_need(o) - alk_need_charge(o, g)) for o in OUT3.values())
 
 
 OPT = tn_optimum()
 TN_GRID = OPT["TN"]
-NEED = {f: alk_need_at(f) for f in (0.0, 0.30, 0.50)}
-F_ZERO = alk_need_zero()
+OUT3 = {f: lane(n=N_SWEEP, f_anox=f)["c_out"] for f in (0.0, 0.30, 0.50)}
+NEED = {f: alk_need(o) for f, o in OUT3.items()}
+NEED_GAP = alk_need_gap()
 ALK_DEV = alk_slope_dev()
-need_grid = np.maximum([alk_need(o) for o in OPT["out"]], 0.0)
+need_grid = np.array([alk_need(o) for o in OPT["out"]])
 
 fig, ax = plt.subplots(1, 2, figsize=(12.4, 4.3))
 ax[0].plot(F_GRID, OPT["out"][:, NH], "o-", lw=2, ms=4, label="effluent NH$_4^+$-N")
@@ -858,39 +927,55 @@ ax[0].plot(F_GRID, OPT["out"][:, NO], "s-", lw=2, ms=4, label="effluent NO$_3^-$
 ax[0].plot(F_GRID, TN_GRID, "-", lw=2.6, color="k", label="total inorganic N")
 ax[0].plot(OPT["f"], OPT["tn"], "*", ms=15, color="tab:red", zorder=5, label="refined minimum")
 ax[0].set(xlabel="unaerated fraction of the lane", ylabel="g N m$^{-3}$",
-          title="the nitrogen-removal optimum")
-ax[0].legend(fontsize=9)
+          title="least nitrogen at the edge of the advised range")
 
 ax[1].plot(F_GRID, need_grid, "-", lw=2.4, color="tab:brown")
 ax[1].fill_between(F_GRID, 0, need_grid, color="tab:brown", alpha=0.12)
-ax[1].axvline(F_ZERO, color="0.4", ls=":", lw=1.4)
+ax[1].axhline(WW["S_ALK"], color="0.4", ls=":", lw=1.4, label="raw water of this page")
 ax[1].set(xlabel="unaerated fraction of the lane",
           ylabel="raw-water alkalinity required, mol m$^{-3}$",
-          title="to hold the paper's 50 g CaCO$_3$ m$^{-3}$ limit", ylim=(0, None))
+          title="to hold the paper's 50 g CaCO$_3$ m$^{-3}$ limit", ylim=(0, 1.15 * need_grid.max()))
 for f, v in NEED.items():
     ax[1].annotate(f"{v:.2f}", (f, v), textcoords="offset points", xytext=(4, 6), fontsize=9)
+for a in ax:
+    a.axvspan(F_ADVISED, F_GRID[-1], color="tab:red", alpha=0.10, lw=0,
+              label="above the paper's advised 50 %")
+    a.legend(fontsize=9)
 fig.tight_layout(); plt.show()
 
-print(f"linearity check: outlet alkalinity per mol m-3 of raw-water alkalinity equals")
-print(f"{CACO3 * BLEND:.0f} g CaCO3 m-3 (the 1:1 blend) to below 1e-8 relative (here {ALK_DEV:.0e}):")
+print("linearity check: the outlet alkalinity moves one for one with that of the raw water,")
+print(f"to below 1e-8 relative (here {ALK_DEV:.0e}):")
 print("alkalinity is read by no rate, so it is a passive tracer of the nitrogen conversions.\n")
 print(f"On the {N_SWEEP}-cell lane, total inorganic nitrogen is lowest at an unaerated fraction")
 print(f"of {OPT['f']:.3f} (scan of {F_GRID[0]:.2f} to {F_GRID[-1]:.2f}, refined by bounded "
       f"minimisation), at {OPT['tn']:.2f} g N m-3,")
 print(f"against {OPT['tn0']:.2f} with no anoxic zone at all: a "
       f"{100 * (1 - OPT['tn'] / OPT['tn0']):.0f} % reduction.")
-print(f"Beyond that, nitrification runs out of aerated volume: effluent ammonia goes from")
-print(f"{lane(n=N_SWEEP, f_anox=0.50)['c_out'][NH]:.2f} at 0.50 to "
-      f"{OPT['out'][-1, NH]:.2f} g N m-3 at {F_GRID[-1]:.2f}.\n")
-print("And the alkalinity column earns its place. The raw-water alkalinity this lane")
-print("needs in order to stay above the paper's own pH-stability threshold is")
+TN_FINE = tn(lane(n=NS[-1], f_anox=OPT["f"])["c_out"])
+print(f"The same fraction on {NS[-1]} cells gives {TN_FINE:.2f}, and {N_SWEEP} cells with the outlet's oxygen left in")
+print("the return sludge give "
+      f"{tn(lane(n=N_SWEEP, f_anox=OPT['f'], returned=RETURNED + (np.arange(NC) == IX['S_O']))['c_out']):.2f}.")
+print(f"The paper advises at most {F_ADVISED:.2f}, because larger unaerated fractions may harm the")
+print("settling of the sludge: for these solids the optimum lies at that limit, and the sweep beyond it is")
+print("outside the paper's range.")
+print("Beyond the optimum, nitrification runs out of aerated volume: effluent ammonia goes from")
+print(f"{OUT3[0.50][NH]:.2f} at 0.50 to {OPT['out'][-1, NH]:.2f} g N m-3 at {F_GRID[-1]:.2f}.\n")
+print("The raw-water alkalinity this lane needs to keep its outlet at the paper's limit is")
 for f, v in NEED.items():
     print(f"   {100 * f:5.0f} % unaerated ->{v:6.2f} mol m-3 ({CACO3 * v:5.0f} g CaCO3 m-3)")
-print(f"\nThe lane's own influent carries {WW['S_ALK']:.0f} mol m-3, above all three.")
-print(f"The requirement reaches zero at an unaerated fraction of {F_ZERO:.3f}")
-print("(root-found over 0 to 0.95, one root), but only because nitrification is by then")
-print("incomplete: the alkalinity is spared because the ammonia is not removed, which")
-print("is not a design anyone wants.")
+print(f"\nThe raw water of this page carries {WW['S_ALK']:.0f} mol m-3. Its outlet alkalinity is")
+for f, o in OUT3.items():
+    print(f"   {100 * f:5.0f} % unaerated ->{CACO3 * o[ALK]:6.0f} g CaCO3 m-3, "
+          f"{'above' if CACO3 * o[ALK] > ALK_LIMIT else 'BELOW'} the limit of {ALK_LIMIT:.0f}")
+print("\nThe requirement follows from the nitrogen alone. Charge continuity over lane and settler")
+print("makes it the limit, plus 1/14 mol per g of ammonium N the water loses, plus 1/14 mol per g")
+print(f"of nitrate N it gains. The two routes agree to below 1e-8 mol m-3 (here {NEED_GAP:.0e}).")
+print(f"With no anoxic zone, {WW['S_NH'] - OUT3[0.0][NH]:.1f} g m-3 of ammonium N disappear and "
+      f"{OUT3[0.0][NO]:.1f} g m-3 of nitrate N")
+print("appear, more than the ammonium lost because organic nitrogen, of the raw water and of the")
+print("chosen return-sludge solids, is ammonified and nitrified as well. The raw water holds")
+print(f"{N_RAW:.0f} g m-3 of nitrogen in all; that alone could need at most 1 + {WW['S_NH']:.0f}/14 + "
+      f"{N_RAW:.0f}/14 = {1 + (WW['S_NH'] + N_RAW) / 14:.2f} mol m-3.")
 
 # %%
 def ka_study(values=None):
@@ -928,13 +1013,16 @@ print("   continuity at all: no kinetic parameter appears in any of the checks a
 # consistency**, not a prediction, and it says so rather than manufacturing a
 # comparison.
 #
-# The reactor inherits every one of the paper's own restrictions (constant
-# temperature, constant near-neutral pH, no inorganic suspended solids) and adds
-# some of its own: plug flow with no axial dispersion, a settler treated as a
-# perfect separation point, mixed-liquor solids imposed at the inlet rather than
-# set by a sludge age, and an operating point chosen by us. The trade-off curves
-# above are therefore a demonstration of what the matrix implies on one grid, not
-# a design calculation for any real plant.
+# For a test of the model itself the paper points to Dold and Marais (1986), which it says
+# "presented excellent verification of the model" (p. 508); that paper was not read here.
+#
+# The reactor inherits the paper's own assumptions (constant temperature, constant
+# near-neutral pH, organic matter of constant nature) and its settler, a separation
+# point. It adds restrictions of its own: plug flow with no axial dispersion, a return
+# sludge whose solids are imposed rather than set by a sludge age and whose oxygen is
+# zero, and an operating point chosen by us. The curves above are therefore a
+# demonstration of what the matrix implies for one lane, not a design calculation for any
+# real plant.
 #
 # And the continuity check has a boundary worth naming. It tests the matrix against
 # the component *definitions*. It cannot tell you whether $\rho_7$'s hydrolysis
@@ -954,36 +1042,41 @@ print("   continuity at all: no kinetic parameter appears in any of the checks a
 # wrong oxygen demand.
 #
 # **Solving continuity for a missing cell is how you should fill one in.** Check 2
-# above recovers printed coefficients from the balances (`model.recover_cell`). The
-# same call fills a genuinely unknown coefficient, which is the standard way to
-# extend one of these matrices with a new process: write the cells the process
-# definition fixes, then let the three balances supply the electron acceptor, the
-# ammonium and the alkalinity.
+# above recovers printed coefficients from the balances (`model.recover_cell`). The same
+# call fills an unknown coefficient, entered as zero, when each balance has one unknown:
+# a new aerobic process gets its oxygen, ammonium and alkalinity cells this way, from
+# COD, nitrogen and charge in that order. An anoxic process has a fourth unknown, the
+# nitrogen gas. Tie it first, $\nu_{N_2} = -\nu_{NO}$, and solve COD for the pair;
+# `recover_cell` does that only for process 2. Without the tie the row comes out as
+# nitrate reduction to ammonium, with all three balances closed and the nitrate cell
+# $-7(1-Y_H)/(32\,Y_H)$ in place of $-7(1-Y_H)/(20\,Y_H)$.
 #
-# **Add S_N2 whenever nitrate is reduced.** ASM1's nitrogen balance cannot close
-# without it, and the missing $(1-Y_H)/(2.86\,Y_H)$ (printed in the results over
+# **Add S_N2 whenever nitrate is reduced to nitrogen gas.** ASM1's nitrogen and COD
+# balances cannot close without it, and the missing $(1-Y_H)/(2.86\,Y_H)$ (printed in the results over
 # Table 4's yield range) is easy to mistake for a bug in your own code.
 #
-# **The pymrm piece is a reaction network on a 1-D convective grid**
-# (`model.Lane`): `construct_convflux_upwind` + `construct_div` for transport,
-# `NumJac((n, n_c))` + `newton` for the steady state. `NumJac` with no
-# `axes_diagonals` is right here because the source is pointwise; add
-# `axes_diagonals=[0]` the moment a source term reads a neighbouring cell (a
-# biofilm flux, a settling velocity). A recycle, or any inlet that depends on the
-# state, goes into the same Newton system through `shapes_d` and a constant
-# coupling matrix, as in `Lane.__init__`. Swapping ASM1 for any other network
-# means replacing `rates` and the matrix, and nothing else.
+# **The pymrm piece is a reaction network on a 1-D convective grid** (`model.Lane`):
+# `construct_convflux_upwind` + `construct_div` for transport, `NumJac((n, n_c))` +
+# `newton` for the steady state. `NumJac` with no `axes_diagonals` is right here
+# because the source is pointwise; add `axes_diagonals=[0]` the moment a source term
+# reads a neighbouring cell (a biofilm flux, a settling velocity). A recycle, a return
+# sludge, or any inlet that depends on the state, goes into the same Newton system
+# through `shapes_d` and a constant coupling matrix, as in `Lane.__init__`. Swapping
+# ASM1 for another network means replacing `rates`, the matrix, the parameters, the
+# index map and the feed; `Lane` also needs a component named `S_O`, a dummy if the
+# network has none.
 #
 # **Two traps met while building this**, both measured above. The recycle as a
-# fixed-point iteration on the inlet value contracts at about $R/(1+R)$ per
-# iterate, the slow, passive components setting the pace (check 6); placing the
-# recycle inside the Newton system removes the iteration. And take the boundary
+# fixed-point iteration on the inlet value contracts at about the returned share of the
+# inlet per iterate, the slow, passive components setting the pace (check 6); placing
+# the returns inside the Newton system removes the iteration. And take the boundary
 # fluxes from the convection operator (its exit face) rather than from a cell
 # value picked by hand: reading the outlet one cell upstream breaks the COD
-# balance, which has a source along the lane; nitrogen and charge do not notice it
-# (break table).
+# balance, which has a source along the lane (break table). Nitrogen and charge have no
+# such source, so their balances do not show the error.
 #
-# **Related pages.** `J4.7` (enzyme kinetics in a pellet), `I1.2` (a reaction
+# **Related pages.** [`J4.10`](../J4.10-wanner-gujer-multispecies-biofilm/)
+# (heterotrophs and autotrophs competing for oxygen in a biofilm), `I1.2` (a reaction
 # network with strong switching behaviour), [`C2.1`](../C2.1-xu-froment-smr/)
 # (a multi-reaction network validated against measurements rather than against
 # itself).
@@ -1019,6 +1112,8 @@ claims.exact("coefficients_recovered_up_to_rounding", n_rounding)
 claims.exact("eq3_cross_check", delta_eq3 == 0)
 claims.value("n_loss_no_n2_min", loss_lo, unit="g N per g COD")
 claims.value("n_loss_no_n2_max", loss_hi, unit="g N per g COD")
+claims.value("cod_gap_no_n2_min", gap_lo, unit="g COD per g COD")
+claims.value("cod_gap_no_n2_max", gap_hi, unit="g COD per g COD")
 claims.value("lane_otr", otr150, unit="g O2 m-3 d-1")
 claims.value("xbh_change_one_pass", xbh_change)
 claims.bound("reactor_charge_balance", study_max(RS, "charge"), max=1e-8, basis="identity",
@@ -1056,12 +1151,17 @@ claims.bound("alk_linearity_dev", ALK_DEV, max=1e-8, basis="identity",
              note="alkalinity is read by no rate: a passive tracer")
 claims.value("tn_optimum_fraction", OPT["f"])
 claims.value("tn_at_optimum", OPT["tn"], unit="g N m-3")
+claims.value("tn_at_optimum_fine", TN_FINE, unit="g N m-3",
+             note="the fraction of tn_optimum_fraction on 1600 cells")
+claims.value("n_out_soluble", soluble_n(S["c_out"]), unit="g N m-3",
+             note="base lane, 30 % unaerated, dinitrogen included; the raw water brings 45")
 claims.value("tn_no_anoxic", OPT["tn0"], unit="g N m-3")
 claims.value("tn_reduction_at_optimum", 1 - OPT["tn"] / OPT["tn0"])
 claims.value("alk_need_f0", NEED[0.0], unit="mol m-3")
 claims.value("alk_need_f30", NEED[0.30], unit="mol m-3")
 claims.value("alk_need_f50", NEED[0.50], unit="mol m-3")
-claims.value("alk_need_zero_fraction", F_ZERO)
+claims.bound("alk_need_charge_gap", NEED_GAP, max=1e-8, basis="identity", unit="mol m-3",
+             note="requirement from the lane against the charge balance over lane and settler")
 claims.value("ka_snd_rel_change", KA["snd"])
 claims.value("ka_tn_rel_change", KA["tn"])
 claims.value("ka_soluble_n_rel_change", KA["soln"])
@@ -1102,7 +1202,8 @@ ROWS = [
         "charge_residuals_all_zero": lambda: all(v == 0 for v in res_g(G_NH7, "charge").values()),
         "reactor_charge_balance": lambda: reactor_g(G_NH7, "charge"),
         "alk_nit_den_ratio": lambda: float(alk_rule(G_NH7)[0] / alk_rule(G_NH7)[1]),
-        "alk_matrix_matches_rule": lambda: bool(alk_matrix() == alk_rule(G_NH7))}),
+        "alk_matrix_matches_rule": lambda: bool(alk_matrix() == alk_rule(G_NH7)),
+        "alk_need_charge_gap": lambda: alk_need_gap(G_NH7)}),
     ("S_N2 cell left blank, as printed", {
         "nitrogen_residuals_all_zero": lambda: all(
             v == 0 for v in asm.continuity(NU_NO_N2, gamma["N"]).values()),
@@ -1132,7 +1233,9 @@ ROWS = [
         "reactor_cod_leak_exact_factors": lambda: study_max(reactor_study(nu_m=NU_M), "COD")}),
     ("Y_H range read from the Y_A row of Table 4", {
         "n_loss_no_n2_min": lambda: n_loss_range("Y_A")[0],
-        "n_loss_no_n2_max": lambda: n_loss_range("Y_A")[1]}),
+        "n_loss_no_n2_max": lambda: n_loss_range("Y_A")[1],
+        "cod_gap_no_n2_min": lambda: cod_gap_range("Y_A")[0],
+        "cod_gap_no_n2_max": lambda: cod_gap_range("Y_A")[1]}),
     ("heterotroph decay rate b_H doubled", {
         "lane_otr": lambda: lane(p=P_BH2)["otr"],
         "xbh_change_one_pass": lambda: (lambda s: s["c_out"][IX["X_BH"]] / s["c_in"][IX["X_BH"]] - 1)(
@@ -1155,15 +1258,16 @@ ROWS = [
     ("anoxic growth switched off (eta_g = 0)", {
         "tn_optimum_fraction": lambda: opt_or_nan("f", P_ETA0),
         "tn_at_optimum": lambda: opt_or_nan("tn", P_ETA0),
-        "tn_reduction_at_optimum": lambda: opt_or_nan("red", P_ETA0)}),
+        "tn_at_optimum_fine": lambda: tn(lane(n=NS[-1], f_anox=OPT["f"], p=P_ETA0)["c_out"]),
+        "tn_reduction_at_optimum": lambda: opt_or_nan("red", P_ETA0),
+        "alk_need_f30": lambda: alk_need_at(0.30, P_ETA0, alk=3.0),
+        "alk_need_f50": lambda: alk_need_at(0.50, P_ETA0, alk=3.0)}),
     ("influent ammonia doubled", {
-        "tn_no_anoxic": lambda: tn(lane(n=N_SWEEP, f_anox=0.0, c_feed=feed(nh=2.0))["c_out"]),
-        "alk_need_f0": lambda: alk_need_at(0.0, c_feed=feed(nh=2.0))}),
+        "n_out_soluble": lambda: soluble_n(lane(c_feed=feed(nh=2.0, alk=3.0))["c_out"]),
+        "tn_no_anoxic": lambda: tn(lane(n=N_SWEEP, f_anox=0.0, c_feed=feed(nh=2.0, alk=3.0))["c_out"]),
+        "alk_need_f0": lambda: alk_need_at(0.0, nh=2.0, alk=3.0)}),
     ("nitrification switched by alkalinity, K_ALK = 0.5 mol m-3 (not in ASM1)", {
-        "alk_linearity_dev": lambda: alk_slope_dev(P_KALK),
-        "alk_need_f30": lambda: alk_need_at(0.30, P_KALK),
-        "alk_need_f50": lambda: alk_need_at(0.50, P_KALK),
-        "alk_need_zero_fraction": lambda: alk_need_zero(P_KALK)}),
+        "alk_linearity_dev": lambda: alk_slope_dev(P_KALK)}),
     ("k_A row read as k_a (one ammonification value)", {
         "ka_snd_rel_change": lambda: ka_study((P["k_a"], P["k_a"]))["snd"],
         "ka_tn_rel_change": lambda: ka_study((P["k_a"], P["k_a"]))["tn"],
@@ -1208,38 +1312,42 @@ print(f"claims no row fails: {missing or 'none'}")
 SAYS = {
     "n_loss_no_n2_min": ["0.16"],
     "n_loss_no_n2_max": ["0.41"],
+    "cod_gap_no_n2_min": ["0.27"],
+    "cod_gap_no_n2_max": ["0.70"],
     "cod_closed_count": ["6"],
     "coefficients_recovered_identically": ["8"],
     "coefficients_recovered_up_to_rounding": ["2"],
-    "picard_iterations": ["57"],
-    "picard_contraction": ["0.65"],
+    "picard_iterations": ["123"],
+    "picard_contraction": ["0.83"],
     "recycle_routes_gap": ["below 1e-8"],
     "reactor_nitrogen_balance": ["below 1e-8"],
     "reactor_charge_balance": ["below 1e-8"],
-    "lane_otr": ["652"],
-    "reactor_cod_leak": ["0.2071"],
-    "reactor_cod_leak_grid_change": ["0.19 %"],
+    "lane_otr": ["667"],
+    "reactor_cod_leak": ["0.2127"],
+    "reactor_cod_leak_grid_change": ["0.17 %"],
     "reactor_cod_leak_vs_prediction": ["below 1e-8"],
     "reactor_cod_leak_exact_factors": ["below 1e-8"],
     "lane_order_min": ["at least 0.9"],
     "lane_order_max": ["at most 1.1"],
     "lane_order_preasymptotic_max": ["below 0.8"],
-    "tn_grid_change": ["0.6 %"],
+    "tn_grid_change": ["0.7 %"],
     "alk_nit_den_ratio": ["2"],
     "tn_optimum_fraction": ["0.50"],
-    "tn_at_optimum": ["8.73"],
-    "tn_no_anoxic": ["26.85"],
-    "tn_reduction_at_optimum": ["67 %"],
-    "alk_need_f0": ["3.37"],
-    "alk_need_f30": ["1.48"],
-    "alk_need_f50": ["0.26"],
-    "alk_need_zero_fraction": ["0.566"],
+    "tn_at_optimum": ["10.59"],
+    "tn_at_optimum_fine": ["10.5"],
+    "n_out_soluble": ["51.6"],
+    "tn_no_anoxic": ["47.21"],
+    "tn_reduction_at_optimum": ["78 %"],
+    "alk_need_f0": ["6.5", "6.46"],
+    "alk_need_f30": ["4.59"],
+    "alk_need_f50": ["3.4", "3.40"],
+    "alk_need_charge_gap": ["below 1e-8"],
     "ka_snd_rel_change": ["-79 %"],
-    "ka_tn_rel_change": ["21 %"],
-    "ka_soluble_n_rel_change": ["-0.5 %"],
+    "ka_tn_rel_change": ["14 %"],
+    "ka_soluble_n_rel_change": ["-0.4 %"],
     "reactor_cod_leak_fraction_of_otr": ["0.032 %"],
     "zg_last_cell_balance": ["below 1e-8"],
-    "zg_last_cell_cod_shift": ["0.51"],
+    "zg_last_cell_cod_shift": ["0.53"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:

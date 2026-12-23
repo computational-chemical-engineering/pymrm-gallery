@@ -9930,9 +9930,10 @@ models:
     slug: asm1-activated-sludge
     title: "ASM1 activated sludge model"
     description: >
-      The ASM1 stoichiometric matrix, whose continuity relations close as exact
-      symbolic identities and whose only imperfection is two rounded decimals,
-      put through a plug-flow lane with its recycle inside one Newton system.
+      The ASM1 stoichiometric matrix, whose charge, nitrogen and COD balances
+      close as exact symbolic identities once a dinitrogen component is added,
+      apart from two decimals rounded in print, put through a plug-flow lane with
+      its recycle and return sludge inside one Newton system.
     section: J
     status: published
     page: pages/J4.8-asm1-activated-sludge/
@@ -9950,7 +9951,7 @@ models:
       note: >
         The abbreviated report in Water Research, not the IWA Scientific and
         Technical Report No. 1 that the catalogue cites; the matrix is the same.
-    data: {tier: 6, method: table, status: complete}
+    data: {tier: 2, method: table, status: complete}
     related: [J4.9, J4.1, J4.10]
   - id: J4.10
     slug: wanner-gujer-multispecies-biofilm

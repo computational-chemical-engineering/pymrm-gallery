@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -67,20 +67,32 @@
       "rtol": 0.05,
       "unit": "g N per g COD"
     },
+    "cod_gap_no_n2_min": {
+      "kind": "value",
+      "value": 0.26884709493405157,
+      "rtol": 0.05,
+      "unit": "g COD per g COD"
+    },
+    "cod_gap_no_n2_max": {
+      "kind": "value",
+      "value": 0.7024714416018765,
+      "rtol": 0.05,
+      "unit": "g COD per g COD"
+    },
     "lane_otr": {
       "kind": "value",
-      "value": 652.2508254924331,
+      "value": 666.6722513267541,
       "rtol": 0.05,
       "unit": "g O2 m-3 d-1"
     },
     "xbh_change_one_pass": {
       "kind": "value",
-      "value": -0.022842866979738585,
+      "value": -0.022814428754697413,
       "rtol": 0.05
     },
     "reactor_charge_balance": {
       "kind": "bound",
-      "value": 4.263256414560601e-14,
+      "value": 1.4210854715202004e-14,
       "max": 1e-08,
       "basis": "identity",
       "unit": "g m-3 d-1",
@@ -96,19 +108,19 @@
     },
     "reactor_cod_leak": {
       "kind": "value",
-      "value": 0.2071371682541212,
+      "value": 0.21271651990900864,
       "rtol": 0.05,
       "unit": "g m-3 d-1"
     },
     "reactor_cod_leak_grid_change": {
       "kind": "value",
-      "value": 0.0018992443784136004,
+      "value": 0.001695886661842172,
       "rtol": 0.05,
       "note": "relative change of the COD leak from n = 75 to n = 300"
     },
     "reactor_cod_leak_vs_prediction": {
       "kind": "bound",
-      "value": 1.3701906635648768e-11,
+      "value": 6.586842838275452e-11,
       "max": 1e-08,
       "basis": "identity",
       "note": "identity of a conservative scheme at a converged solve: the leak is the matrix's two residuals times the rates, to round-off, max over grids"
@@ -123,12 +135,12 @@
     },
     "reactor_cod_leak_fraction_of_otr": {
       "kind": "value",
-      "value": 0.0003175728725183871,
+      "value": 0.0003190721069996215,
       "rtol": 0.05
     },
     "zg_last_cell_balance": {
       "kind": "bound",
-      "value": 2.2737367544323206e-13,
+      "value": 2.842170943040401e-14,
       "max": 1e-08,
       "basis": "identity",
       "unit": "g m-3 d-1",
@@ -136,56 +148,56 @@
     },
     "zg_last_cell_cod_shift": {
       "kind": "value",
-      "value": 0.5095196760739782,
+      "value": 0.5308724529932078,
       "rtol": 0.05,
       "unit": "g m-3 d-1"
     },
     "lane_order_min": {
       "kind": "bound",
-      "value": 0.9462567346272555,
+      "value": 0.9346941320487636,
       "min": 0.9,
       "basis": "theory",
       "note": "first-order upwind; outlet S_NH and S_ND, successive differences, n = 100 to 1600"
     },
     "lane_order_max": {
       "kind": "bound",
-      "value": 1.0134460155414677,
+      "value": 1.017124574337626,
       "max": 1.1,
       "basis": "theory",
       "note": "first-order upwind; outlet S_NH and S_ND, successive differences, n = 100 to 1600"
     },
     "lane_order_preasymptotic_max": {
       "kind": "bound",
-      "value": 0.7648602319506026,
+      "value": 0.7634242728883981,
       "max": 0.8,
       "basis": "chosen",
       "note": "the other outlet values are not in the asymptotic range on n = 100 to 1600"
     },
     "tn_grid_change": {
       "kind": "value",
-      "value": 0.005790369170487475,
+      "value": 0.007047342897831044,
       "rtol": 0.05
     },
     "lane_order_roundoff_margin": {
       "kind": "bound",
-      "value": 10030452.288267711,
+      "value": 9846201.445373738,
       "min": 1000.0,
       "basis": "tolerance",
       "note": "finest successive difference over max(newton tol, eps |q|)"
     },
     "picard_iterations": {
       "kind": "value",
-      "value": 57.0,
+      "value": 123.0,
       "rtol": 0.05
     },
     "picard_contraction": {
       "kind": "value",
-      "value": 0.6456149433075562,
+      "value": 0.8336890163030375,
       "rtol": 0.05
     },
     "recycle_routes_gap": {
       "kind": "bound",
-      "value": 2.1120740711921826e-09,
+      "value": 5.661149771185592e-09,
       "max": 1e-08,
       "basis": "tolerance",
       "unit": "g m-3",
@@ -201,69 +213,86 @@
     },
     "alk_linearity_dev": {
       "kind": "bound",
-      "value": 3.3306690738754696e-15,
+      "value": 6.994405055138486e-15,
       "max": 1e-08,
       "basis": "identity",
       "note": "alkalinity is read by no rate: a passive tracer"
     },
     "tn_optimum_fraction": {
       "kind": "value",
-      "value": 0.5022677120612477,
+      "value": 0.4992963269430424,
       "rtol": 0.05
     },
     "tn_at_optimum": {
       "kind": "value",
-      "value": 8.73172235921399,
+      "value": 10.590390466531716,
       "rtol": 0.05,
       "unit": "g N m-3"
     },
+    "tn_at_optimum_fine": {
+      "kind": "value",
+      "value": 10.466397496077846,
+      "rtol": 0.05,
+      "unit": "g N m-3",
+      "note": "the fraction of tn_optimum_fraction on 1600 cells"
+    },
+    "n_out_soluble": {
+      "kind": "value",
+      "value": 51.62625815987283,
+      "rtol": 0.05,
+      "unit": "g N m-3",
+      "note": "base lane, 30 % unaerated, dinitrogen included; the raw water brings 45"
+    },
     "tn_no_anoxic": {
       "kind": "value",
-      "value": 26.85410278495088,
+      "value": 47.20855290455564,
       "rtol": 0.05,
       "unit": "g N m-3"
     },
     "tn_reduction_at_optimum": {
       "kind": "value",
-      "value": 0.6748458725604016,
+      "value": 0.7756679708453902,
       "rtol": 0.05
     },
     "alk_need_f0": {
       "kind": "value",
-      "value": 3.374799687735758,
+      "value": 6.4599018877670185,
       "rtol": 0.05,
       "unit": "mol m-3"
     },
     "alk_need_f30": {
       "kind": "value",
-      "value": 1.475204907170876,
+      "value": 4.5860505704831915,
       "rtol": 0.05,
       "unit": "mol m-3"
     },
     "alk_need_f50": {
       "kind": "value",
-      "value": 0.26050628795892905,
+      "value": 3.3991489936555626,
       "rtol": 0.05,
       "unit": "mol m-3"
     },
-    "alk_need_zero_fraction": {
-      "kind": "value",
-      "value": 0.5655165346311735,
-      "rtol": 0.05
+    "alk_need_charge_gap": {
+      "kind": "bound",
+      "value": 7.993605777301127e-15,
+      "max": 1e-08,
+      "basis": "identity",
+      "unit": "mol m-3",
+      "note": "requirement from the lane against the charge balance over lane and settler"
     },
     "ka_snd_rel_change": {
       "kind": "value",
-      "value": -0.7895414351896863,
+      "value": -0.7918623958760375,
       "rtol": 0.05
     },
     "ka_tn_rel_change": {
       "kind": "value",
-      "value": 0.20854161115280956,
+      "value": 0.1368805728773217,
       "rtol": 0.05
     },
     "ka_soluble_n_rel_change": {
       "kind": "value",
-      "value": -0.00498297076646137,
+      "value": -0.003644294165677242,
       "rtol": 0.05
     }
   },
@@ -273,6 +302,12 @@
     ],
     "n_loss_no_n2_max": [
       "0.41"
+    ],
+    "cod_gap_no_n2_min": [
+      "0.27"
+    ],
+    "cod_gap_no_n2_max": [
+      "0.70"
     ],
     "cod_closed_count": [
       "6"
@@ -284,10 +319,10 @@
       "2"
     ],
     "picard_iterations": [
-      "57"
+      "123"
     ],
     "picard_contraction": [
-      "0.65"
+      "0.83"
     ],
     "recycle_routes_gap": [
       "below 1e-8"
@@ -299,13 +334,13 @@
       "below 1e-8"
     ],
     "lane_otr": [
-      "652"
+      "667"
     ],
     "reactor_cod_leak": [
-      "0.2071"
+      "0.2127"
     ],
     "reactor_cod_leak_grid_change": [
-      "0.19 %"
+      "0.17 %"
     ],
     "reactor_cod_leak_vs_prediction": [
       "below 1e-8"
@@ -323,7 +358,7 @@
       "below 0.8"
     ],
     "tn_grid_change": [
-      "0.6 %"
+      "0.7 %"
     ],
     "alk_nit_den_ratio": [
       "2"
@@ -332,34 +367,42 @@
       "0.50"
     ],
     "tn_at_optimum": [
-      "8.73"
+      "10.59"
+    ],
+    "tn_at_optimum_fine": [
+      "10.5"
+    ],
+    "n_out_soluble": [
+      "51.6"
     ],
     "tn_no_anoxic": [
-      "26.85"
+      "47.21"
     ],
     "tn_reduction_at_optimum": [
-      "67 %"
+      "78 %"
     ],
     "alk_need_f0": [
-      "3.37"
+      "6.5",
+      "6.46"
     ],
     "alk_need_f30": [
-      "1.48"
+      "4.59"
     ],
     "alk_need_f50": [
-      "0.26"
+      "3.4",
+      "3.40"
     ],
-    "alk_need_zero_fraction": [
-      "0.566"
+    "alk_need_charge_gap": [
+      "below 1e-8"
     ],
     "ka_snd_rel_change": [
       "-79 %"
     ],
     "ka_tn_rel_change": [
-      "21 %"
+      "14 %"
     ],
     "ka_soluble_n_rel_change": [
-      "-0.5 %"
+      "-0.4 %"
     ],
     "reactor_cod_leak_fraction_of_otr": [
       "0.032 %"
@@ -368,7 +411,7 @@
       "below 1e-8"
     ],
     "zg_last_cell_cod_shift": [
-      "0.51"
+      "0.53"
     ]
   },
   "breaks": {
@@ -382,6 +425,9 @@
       "NH4+ charge taken as +1/7 per g N"
     ],
     "alk_matrix_matches_rule": [
+      "NH4+ charge taken as +1/7 per g N"
+    ],
+    "alk_need_charge_gap": [
       "NH4+ charge taken as +1/7 per g N"
     ],
     "nitrogen_residuals_all_zero": [
@@ -438,6 +484,12 @@
     "n_loss_no_n2_max": [
       "Y_H range read from the Y_A row of Table 4"
     ],
+    "cod_gap_no_n2_min": [
+      "Y_H range read from the Y_A row of Table 4"
+    ],
+    "cod_gap_no_n2_max": [
+      "Y_H range read from the Y_A row of Table 4"
+    ],
     "lane_otr": [
       "heterotroph decay rate b_H doubled"
     ],
@@ -480,8 +532,20 @@
     "tn_at_optimum": [
       "anoxic growth switched off (eta_g = 0)"
     ],
+    "tn_at_optimum_fine": [
+      "anoxic growth switched off (eta_g = 0)"
+    ],
     "tn_reduction_at_optimum": [
       "anoxic growth switched off (eta_g = 0)"
+    ],
+    "alk_need_f30": [
+      "anoxic growth switched off (eta_g = 0)"
+    ],
+    "alk_need_f50": [
+      "anoxic growth switched off (eta_g = 0)"
+    ],
+    "n_out_soluble": [
+      "influent ammonia doubled"
     ],
     "tn_no_anoxic": [
       "influent ammonia doubled"
@@ -490,15 +554,6 @@
       "influent ammonia doubled"
     ],
     "alk_linearity_dev": [
-      "nitrification switched by alkalinity, K_ALK = 0.5 mol m-3 (not in ASM1)"
-    ],
-    "alk_need_f30": [
-      "nitrification switched by alkalinity, K_ALK = 0.5 mol m-3 (not in ASM1)"
-    ],
-    "alk_need_f50": [
-      "nitrification switched by alkalinity, K_ALK = 0.5 mol m-3 (not in ASM1)"
-    ],
-    "alk_need_zero_fraction": [
       "nitrification switched by alkalinity, K_ALK = 0.5 mol m-3 (not in ASM1)"
     ],
     "ka_snd_rel_change": [
