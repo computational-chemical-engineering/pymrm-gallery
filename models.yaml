@@ -4541,9 +4541,8 @@ models:
       Dyson and Simon print a Temkin-type rate law, the diffusion model of a spherical
       pellet and a polynomial for its effectiveness factor (Eq 39, Table I), without
       numerical temperature and conversion limits. A pymrm solve of the printed pellet
-      model under four readings of two unstated inputs finds agreement at nearly all
-      sampled points with eta/eta_eq from 0.2 to 0.4, with failures concentrated in two regions of
-      the map.
+      model under four readings of two inputs the paper leaves open finds agreement at nearly all
+      sampled points with eta/eta_eq from 0.2 to 0.4; 65 <!-- claim: r3_fail_near_eq_total --> of its 69 <!-- claim: r3_fail_total --> failures lie near equilibrium at 730 K or below.
     section: C
     status: published
     page: pages/C2.3-dyson-simon-ammonia/

@@ -459,6 +459,74 @@
       "margin": 0.011537820470141534,
       "min_margin": 1e-09
     },
+    "r3_agree_total": {
+      "kind": "exact",
+      "value": 342
+    },
+    "r3_fail_total": {
+      "kind": "exact",
+      "value": 69
+    },
+    "r3_fail_near_eq_total": {
+      "kind": "exact",
+      "value": 65
+    },
+    "r3_fail_by_distance_total": {
+      "kind": "exact",
+      "value": 57
+    },
+    "r3_hot_low_points": {
+      "kind": "exact",
+      "value": 36,
+      "structural": true,
+      "note": "the number of map points at 750 K or more and eta/eta_eq up to 0.1 (6 temperatures, 2 conversions, 3 pressures)"
+    },
+    "r3_hot_low_below25": {
+      "kind": "exact",
+      "value": 19,
+      "margin": 0.000390970796943238,
+      "min_margin": 1e-09
+    },
+    "r3_hot_low_below25_fail": {
+      "kind": "exact",
+      "value": 4
+    },
+    "r3_agree_P150_printed": {
+      "kind": "exact",
+      "value": 90,
+      "margin": 4.7244940765116955e-05,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P150_printed": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.008202496682812033,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P225_printed": {
+      "kind": "exact",
+      "value": 98,
+      "margin": 1.9114514782519326e-05,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P225_printed": {
+      "kind": "exact",
+      "value": 31,
+      "margin": 0.0009529429562703149,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P300_printed": {
+      "kind": "exact",
+      "value": 112,
+      "margin": 0.0003541833938793641,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P300_printed": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.002388788655005525,
+      "min_margin": 1e-09
+    },
     "r2_xi_uref_gap": {
       "kind": "bound",
       "value": 1.0815792705898275e-12,
@@ -503,6 +571,72 @@
     "v5_typed_constants_equal_printed": {
       "kind": "exact",
       "value": 39
+    },
+    "r3_map_T_lo": {
+      "kind": "exact",
+      "value": 650.0,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_map_T_hi": {
+      "kind": "exact",
+      "value": 800.0,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_map_points": {
+      "kind": "exact",
+      "value": 528,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_mid_pct_lo": {
+      "kind": "exact",
+      "value": 20,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_mid_pct_hi": {
+      "kind": "exact",
+      "value": 40,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_near_T_max": {
+      "kind": "exact",
+      "value": 730.0,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_near_pct_min": {
+      "kind": "exact",
+      "value": 60,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_hot_T_min": {
+      "kind": "exact",
+      "value": 750.0,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_hot_pct_max": {
+      "kind": "exact",
+      "value": 10,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_below_band_pct": {
+      "kind": "exact",
+      "value": 25,
+      "structural": true,
+      "note": "a definition of the map or of a region chosen by the page; no argument can move it"
+    },
+    "r3_pellet_radius_mm": {
+      "kind": "exact",
+      "value": 2.85,
+      "structural": true,
+      "note": "the printed radius of the equivalent sphere (p. 609), a constant of the page"
     },
     "r3_solve_mixed_difference_scale": {
       "kind": "value",
@@ -593,6 +727,60 @@
     ],
     "r2_band_high": [
       "0.695120"
+    ],
+    "r3_agree_total": [
+      "342"
+    ],
+    "r3_fail_total": [
+      "69"
+    ],
+    "r3_fail_near_eq_total": [
+      "65"
+    ],
+    "r3_fail_by_distance_total": [
+      "57"
+    ],
+    "r3_hot_low_below25": [
+      "19"
+    ],
+    "r3_hot_low_points": [
+      "36"
+    ],
+    "r3_hot_low_below25_fail": [
+      "4"
+    ],
+    "r3_map_points": [
+      "528"
+    ],
+    "r3_map_T_lo": [
+      "650"
+    ],
+    "r3_map_T_hi": [
+      "800"
+    ],
+    "r3_mid_pct_lo": [
+      "20"
+    ],
+    "r3_mid_pct_hi": [
+      "40"
+    ],
+    "r3_near_T_max": [
+      "730"
+    ],
+    "r3_near_pct_min": [
+      "60"
+    ],
+    "r3_hot_T_min": [
+      "750"
+    ],
+    "r3_hot_pct_max": [
+      "10"
+    ],
+    "r3_below_band_pct": [
+      "25"
+    ],
+    "r3_pellet_radius_mm": [
+      "2.85"
     ],
     "r3_Tstar_P150": [
       "717.1"
@@ -940,6 +1128,73 @@
     "r3_fail_P300": [
       "Table I row of the neighbouring pressure",
       "band of one reading (A2a/A3a) instead of four",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_total": [
+      "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_total": [
+      "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_fail_near_eq_total": [
+      "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_fail_by_distance_total": [
+      "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_hot_low_below25": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_hot_low_below25_fail": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P150_printed": [
+      "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P150_printed": [
+      "Table I row of the neighbouring pressure",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P225_printed": [
+      "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P225_printed": [
+      "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
+      "map solved on 50 and 100 cells",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P300_printed": [
+      "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P300_printed": [
+      "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
+      "map solved on 50 and 100 cells",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_largest_grid_estimate": [
