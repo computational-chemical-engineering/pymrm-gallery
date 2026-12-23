@@ -1,0 +1,23 @@
+# Taylor (1953), Proc. R. Soc. Lond. A 219 186-203.
+# Section 9, journal page 202: the two type B1 runs worked out in Eqs. 41 to 43,
+# both in the tube of radius 0.0252 cm printed in Eqs. 42 and 43 (the radius of
+# Eq. 36, taylor-1953-dispersion.csv). Section 10, page 203: the three values that
+# Taylor states for Fig. 9 without a calculation.
+# Read from a 300 dpi render of the pages, not from the text layer.
+# The curves are C = A exp(-beta (x - x0)^2). Distances are travelled by the mean
+# flow, so the centreline velocity is u0 = 2 distance / time.
+quantity,value,unit,source,note
+fig8_beta_II,3.72e-2,1/cm2,"Taylor p. 202","fitted curve II of Fig. 8"
+fig8_beta_III,2.30e-2,1/cm2,"Taylor p. 202","fitted curve III of Fig. 8"
+fig8_time,330,s,"Taylor Eq. 41","t2 - t1 between curves II and III"
+fig8_distance,28.5,cm,"Taylor p. 202","122.5 - 94, travelled in that time"
+eq42_k_printed,1.25e-2,cm2/s,"Taylor Eq. 41","k"
+eq42_D_printed,0.79e-5,cm2/s,"Taylor Eq. 42","D"
+fig7_inverse_beta,121,cm2,"Taylor Eq. 43","1/beta of the fitted curve of Fig. 7 (Eq. 34)"
+fig7_time,660,s,"Taylor Eq. 43","time of flow"
+fig7_distance,110,cm,"Taylor Eq. 34","position of the maximum; u0 = 2(110)/660 = 0.333 cm/s"
+eq43_k_printed,0.0459,cm2/s,"Taylor Eq. 43","k"
+eq43_D_printed,0.80e-5,cm2/s,"Taylor Eq. 43","D"
+fig9_D_a,1.15e-5,cm2/s,"Taylor p. 203","plotted in Fig. 9; type B1 run with less solute"
+fig9_D_b,1.20e-5,cm2/s,"Taylor p. 203","plotted in Fig. 9; type B1 run with less solute"
+fig9_D_c,1.30e-5,cm2/s,"Taylor p. 203","plotted in Fig. 9; type B1 run with less solute"

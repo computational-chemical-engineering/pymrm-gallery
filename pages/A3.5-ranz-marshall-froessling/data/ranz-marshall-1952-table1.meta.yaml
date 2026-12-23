@@ -63,11 +63,12 @@ validation:
     exponent and every residual. A transposed or misread digit in v, T, P or Re
     shows up there immediately.
   what_it_tests: >
-    This is the dataset the correlation's coefficient was fitted to (Figures 6 and
-    7), so agreement between eqs. (21)/(22) and these rows is a goodness of fit and
+    This is the dataset the correlation's coefficient was fitted to (Figure 6),
+    so agreement between eqs. (21)/(22) and these rows is a goodness of fit and
     is labelled as one everywhere it appears. What the rows CAN test is the
     intercept: the correlation's 2.0 is theoretical (Part I eq. 7), not fitted, so
-    extrapolating these forced-convection runs to N_Re = 0 is a genuine test of it.
+    extrapolating these forced-convection runs to N_Re = 0 tests it, on the condition
+    that the assumed exponent 1/2 holds down to rest.
 
 printed_defects: []
 

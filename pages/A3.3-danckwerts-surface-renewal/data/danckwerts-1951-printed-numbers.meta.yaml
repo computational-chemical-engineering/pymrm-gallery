@@ -1,5 +1,5 @@
 dataset_id: danckwerts-1951-printed-numbers
-title: Every numeric statement in the running text of Danckwerts (1951), and the targets this page is checked against
+title: Numeric statements in the running text of Danckwerts (1951), and the targets this page is checked against
 status: complete
 
 source:
@@ -33,21 +33,27 @@ acquisition:
 
 conditions:
   what_this_paper_contains: >
-    NOTHING MEASURED. The article is a theory paper with no figures and no
+    NOTHING MEASURED BY ITS AUTHOR. The article is a theory paper with no figures and no
     tables. Danckwerts states this himself: "No attempt has been made to compare
     the expressions derived here with published experimental measurements."
     Every row below is either an input he assumes, a definition, or a number he
     computed from his own equations. This CSV is therefore a set of
     REPRODUCTION targets, not data, and the page's data tier is 6.
-  the_one_row_that_touches_experiment: >
+  what_is_not_in_this_file: >
+    The file is not the complete list of numbers in the article. The apparent
+    surface-resistance coefficient of carbon dioxide and water (p. 1463), an
+    experimental value quoted from Higbie (1935), is in
+    danckwerts-1951-quoted-experiment.csv.
+  the_row_that_rests_on_published_kL: >
     `s_packed_tower` (s ~ 5 s^-1) is inferred from published kL values for CO2
     and water in packed towers, cited as Perry's Chemical Engineers' Handbook
     (1941), pp. 1179 and 1184. That handbook is NOT on disk and the kL values
     themselves are not printed in this article. The article says only "tentative
     values of s, calculated from published values of kL"; THAT THE CALCULATION IS
     THE INVERSION OF kL = sqrt(D s) - the very relation one would want to test -
-    IS AN INFERENCE, not something the paper states. It is a safe one (eq. 8 is
-    the only relation in the article joining s to kL, and the implied kL is the
+    IS AN INFERENCE, not something the paper states. It is a safe one (the
+    article identifies sqrt(D s) with kL at eqs. 5 and 8 and says on p. 1463 that s
+    "might be determined from measurements of kL", and the implied kL is the
     right order for a packed tower) but it is labelled an inference here and on
     the page, alongside the mu, rho and g of the falling-film check. The page
     uses the row only as the paper's own order of magnitude and says so.

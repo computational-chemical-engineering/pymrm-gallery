@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Thiele modulus and the Weisz–Hicks non-isothermal pellet"
-# description: "The effectiveness factor from Thiele's exact isothermal solution to Weisz and Hicks' non-isothermal pellet, where η exceeds 100 and three steady states coexist."
+# description: "The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks' non-isothermal one. With a heat release near the upper limit that Weisz and Hicks estimate, η exceeds 100 and three steady states coexist at one Thiele modulus; at the heat release estimated for gel-type oxide catalysts at 600 K, η stays at or below 1."
 # categories: [sec:B, struct:S3, struct:S10, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-25
 # ---
@@ -27,11 +27,19 @@
 # **Catalog ID:** `B1.1` + `B1.5` · **Structures:** `S3` (1D steady BVP),
 # `S10` (constrained/DAE continuation) · **Tier:** T0
 #
-# How much of a catalyst pellet actually works? Thiele answered it in 1939 for the
-# isothermal case with a formula still used daily. Weisz and Hicks showed in 1962
-# that once the pellet is allowed to heat up, the same question has up to *three*
-# answers at once, and the pellet can run more than a hundred times faster than its
-# own surface conditions suggest.
+# **The effectiveness factor η compares the rate of a catalyst pellet with the rate it
+# would have at surface conditions throughout; in an isothermal pellet with first-order
+# kinetics it never exceeds 1. When the reaction heats the pellet strongly, η can pass
+# 100, and the same pellet can have three steady states: cold, ignited, and an unstable
+# one between them. For a sphere without film resistance and with an activation energy of
+# $20\,R_g T_s$, the three states exist for Thiele moduli from 0.297 to 0.572 when complete
+# depletion would heat the centre by a fraction $\beta = 0.6$ of the surface temperature,
+# and η reaches 151 at $\beta = 0.8$. Such $\beta$ are of the order of the upper limit
+# that Weisz and Hicks estimate; at the largest value they give for gel-type oxide
+# catalysts at 600 K, about 0.02, η stays at or below 1.**
+#
+# Thiele solved the isothermal pellet in 1939 with a formula still used daily; Weisz and
+# Hicks added the heat of reaction in 1962.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -62,10 +70,12 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
+from scipy.optimize import minimize_scalar
 from scipy.special import iv
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (NU, Pellet, wh_rate, CentrePinned, trace_branch, trace_branch_own,
-                   wh_reference, locate_folds, reference_states)
+                   wh_reference, locate_folds, reference_states,
+                   reference_phi, max_states, count_states)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -87,10 +97,10 @@ claims = Claims(PAGE.split("-")[0])
 # Weisz and Hicks (1962) removed the isothermal assumption. An exothermic reaction
 # heats the pellet interior, the rate constant rises exponentially with
 # temperature, and the two effects fight: depletion lowers the rate, heating
-# raises it. Heating can win outright — $\eta$ can exceed 1 by orders of
-# magnitude. Worse, over a window of $\phi$ the steady-state equation has **three
-# solutions**: a cold, nearly-unused pellet; an ignited one running far above
-# surface temperature; and an unstable state in between.
+# raises it. When $\beta$ and $\gamma$ (defined below) are large, heating can win
+# outright: $\eta$ can exceed 1 by orders of magnitude. Worse, over a window of $\phi$ the steady-state equation has **three
+# solutions**: a cold pellet, whose interior stays close to surface conditions; an
+# ignited one running far above surface temperature; and an unstable state in between.
 #
 # That is not a numerical artefact. It is the pellet-scale version of the ignition
 # behaviour that makes fixed-bed reactors run away, and it is why the two papers
@@ -155,14 +165,15 @@ claims = Claims(PAGE.split("-")[0])
 # $D_{\mathrm{eff}}$ for the reactant in both balances.
 #
 # The problem is fully dimensionless, so there are no physical parameters to
-# verify — only $\phi$, $\beta$, $\gamma$ and the geometry. Weisz and Hicks
-# tabulated $\gamma = 20$, which is typical of real catalysis ($E \approx
-# 100\,\mathrm{kJ\,mol^{-1}}$ at 600 K), and $\beta$ from 0 to about 0.8.
+# verify, only $\phi$, $\beta$, $\gamma$ and the geometry. Weisz and Hicks plotted
+# $\gamma = 10$, 20, 30 and 40 (their Figs. 1 to 4). This page uses $\gamma = 20$, which
+# is typical of real catalysis ($E \approx 100\,\mathrm{kJ\,mol^{-1}}$ at 600 K), and
+# $\beta$ from 0 to 0.8. The next cell prints how large $\beta$ can be.
 #
 # **A note on what serves as "data" here.** Neither source paper reports
 # experimental measurements: Thiele (1939) is analytical and Weisz–Hicks (1962) is
 # computational. This page is therefore validated against *exact solutions*
-# rather than experiment — provenance tier 6 in
+# rather than experiment: provenance tier 6 in
 # [`docs/data-strategy.md`](https://github.com/computational-chemical-engineering/pymrm-gallery/blob/main/docs/data-strategy.md).
 # The isothermal comparison is against closed-form expressions; the non-isothermal
 # one is against an independent shooting solution of the same equation. Both are
@@ -176,6 +187,20 @@ N_ISO = 200                         # cells for the isothermal comparison [-]
 GAMMA = 20.0                        # Arrhenius number E/(R_g T_s) [-], Weisz and Hicks
 BETAS = [0.0, 0.2, 0.4, 0.6, 0.8]   # Prater numbers of the diagram [-]
 BETA_M, N_R = 0.6, 400              # the multiplicity case: Prater number [-], cells [-]
+# Weisz and Hicks (1962), estimates of what beta can be:
+WH_OXIDE_K = 14.0                   # largest beta * T_s of gel-type oxide catalysts [K], p. 271
+WH_GAMMA_BETA = 5.0                 # gamma * beta from which they report multiple solutions [-], p. 269
+T_OXIDE = 600.0                     # surface temperature of the oxide example [K]
+BETA_OXIDE = WH_OXIDE_K / T_OXIDE   # its Prater number [-]
+
+display(Markdown(
+    f"The largest $\\beta$ used here, {min(BETAS[-2:])} and {max(BETAS)}, are of the order of the upper limit for pellets. "
+    "Weisz and Hicks estimate order one as the uppermost limit, for a very exothermic gas "
+    "reaction in a poorly conducting, wide-pored solid. For gel-type oxide catalysts they find "
+    f"at most ${WH_OXIDE_K:.0f}/T_s$ ($T_s$ in K), about {BETA_OXIDE:.2f} at {T_OXIDE:.0f} K, and expect no "
+    "internal thermal effect. For wide-pored solids, which they call common in catalysis too, "
+    "the thermal conductivity decides, and internal thermal effects can matter. They find multiple solutions for $\\gamma\\beta$ above about "
+    f"{WH_GAMMA_BETA:.0f}; the oxide example has $\\gamma\\beta$ = {GAMMA * BETA_OXIDE:.2f}."))
 
 # %% [markdown]
 # ## The data
@@ -197,7 +222,7 @@ ref.head()
 #
 # The model code is in this page's `model.py`, which the first cell put on the
 # path. One class, `Pellet`, covers every case. The geometry is a single
-# argument — `nu=0, 1, 2` in `construct_div` for slab, cylinder and sphere — and
+# argument (`nu=0, 1, 2` in `construct_div` for slab, cylinder and sphere) and
 # the reaction is passed in, so the isothermal and Weisz–Hicks problems share all
 # the discretisation. The boundary conditions use pymrm's outward normal: at the
 # centre `{"a": 1, "b": 0, "d": 0}` is the symmetry condition $-\mathrm{d}y/\mathrm{d}u = 0$,
@@ -237,7 +262,7 @@ print(inspect.getsource(model.CentrePinned.__call__))
 # %% [markdown]
 # ## Results
 #
-# ### Isothermal — against Thiele's exact solution
+# ### Isothermal: against the exact solution
 
 # %%
 phi_grid = np.geomspace(0.05, 100.0, 60)
@@ -288,7 +313,8 @@ iso_err_lo = iso_errors(num, LO)
 print(f"worst relative error, phi <= 30   : {iso_err_lo:.3e}")
 print(f"worst relative error, all phi     : {iso_err:.3e}")
 print("\nThe error is concentrated at large phi, where the reactant is consumed")
-print("in a surface layer of thickness ~1/phi that a uniform grid cannot resolve.")
+print(f"in a surface layer of thickness ~1/phi: at phi = {phi_grid[-1]:.0f} it is only "
+      f"{N_ISO / phi_grid[-1]:.0f} cells thick on this uniform grid.")
 
 ETA_EX_100 = (3 / 100.0**2) * (100.0 / np.tanh(100.0) - 1)
 
@@ -311,10 +337,10 @@ iso_err_fine = ERR_100[1600]
 # %% [markdown]
 # ### The Aris collapse
 #
-# Thiele's three curves are really one. Using the generalised modulus
-# $\Lambda = (V_p/A_p)\sqrt{k/D_{\mathrm{eff}}}$ — Aris's characteristic length,
-# the volume-to-surface ratio — all geometries fall close to $\tanh\Lambda/\Lambda$. The collapse is exact in
-# both asymptotes and loosest in the transition region around $\Lambda \approx 1$,
+# The three curves are really one (Thiele gave the plate and the sphere). Using the generalised modulus
+# $\Lambda = (V_p/A_p)\sqrt{k/D_{\mathrm{eff}}}$, with Aris's characteristic length,
+# the volume-to-surface ratio, all geometries fall close to $\tanh\Lambda/\Lambda$. The collapse is exact in
+# both asymptotes and loosest in the transition region, at $\Lambda \approx 1.6$,
 # where the three geometries still differ by about 15%. That is the accuracy of the
 # "shape doesn't matter" shortcut, and it is worth knowing the number rather than
 # assuming it is negligible.
@@ -348,15 +374,38 @@ def aris_spread(va, curves=None):
 ARIS_SPREAD = aris_spread(VA)
 print(f"max spread between geometries at equal Lambda (0.3-3): {ARIS_SPREAD:.1%}")
 
+ETA_EXACT = {"slab": lambda p: np.tanh(p) / p,
+             "cylinder": lambda p: 2 * iv(1, p) / (p * iv(0, p)),
+             "sphere": lambda p: 3 / p**2 * (p / np.tanh(p) - 1)}
+
+
+def aris_peak(va):
+    """Lambda of the largest spread, from the closed forms, refined from a scan."""
+    def spread(lam):
+        vals = [ETA_EXACT[g](lam / va[g]) for g in GEOMS]
+        return (max(vals) - min(vals)) / np.mean(vals)
+    scan = np.geomspace(0.05, 50.0, 121)
+    k = int(np.argmax([spread(v) for v in scan]))
+    if k in (0, len(scan) - 1):
+        raise RuntimeError("the largest spread lies on the edge of the scan")
+    opt = minimize_scalar(lambda v: -spread(v), bounds=(scan[k - 1], scan[k + 1]),
+                          method="bounded", options={"xatol": 1e-9})
+    return float(opt.x)
+
+
+ARIS_PEAK = aris_peak(VA)
+print(f"it is largest at Lambda = {ARIS_PEAK:.2f} (closed forms)")
+
 # %% [markdown]
-# ### Non-isothermal — the Weisz–Hicks diagram
+# ### Non-isothermal: the Weisz–Hicks diagram
 #
 # Now switch on the heat. Each curve is one Prater number $\beta$ at
 # $\gamma = 20$. $\beta$ is the maximum relative temperature rise the pellet can
 # generate, so $\beta = 0.6$ means the centre can run 60% above surface
-# temperature in absolute terms — enough to swamp the depletion effect entirely.
+# temperature in absolute terms, enough to swamp the depletion effect entirely.
 #
-# The curves come from the independent shooting reference `wh_reference`: with
+# The curves come from the shooting reference `wh_reference`, Weisz and Hicks' own method
+# (their Section VI), which shares no operator with pymrm: with
 # $s = \phi u$ the equation no longer contains $\phi$, so integrating outward from
 # a chosen centre value until $y = 1$ *gives* $\phi$, and the curve is a
 # single-valued function of the centre value.
@@ -397,31 +446,50 @@ ETA_MAX = {beta: float(wh_curves[beta][:, 1].max()) for beta in BETAS}
 for beta in BETAS:
     print(f"beta={beta:.1f}:  eta_max = {ETA_MAX[beta]:8.2f}   "
           f"multivalued in phi: {FOLD_DEPTH[beta] > 1e-3}")
+ETA_MAX_OXIDE = float(wh_curve(BETA_OXIDE)[:, 1].max())
+print(f"beta={BETA_OXIDE:.3f} (gel-type oxide at {T_OXIDE:.0f} K):  largest eta on the curve "
+      f"{ETA_MAX_OXIDE:.4f}, not above 1")
 
 # %% [markdown]
 # Two things to notice. The $\beta = 0$ curve is Thiele's isothermal result. Every
-# other curve rises above $\eta = 1$ — the pellet outperforms its own surface
+# other curve drawn rises above $\eta = 1$: the pellet outperforms its own surface
 # conditions, because its interior is hotter; at $\beta = 0.8$ the effectiveness
-# factor reaches 151. And from $\beta = 0.4$ upward the curve **folds back on
-# itself**: it is no longer a function of $\phi$.
+# factor reaches 151. And of the curves drawn, those at $\beta = 0.4$ and higher **fold
+# back on themselves**: $\eta$ is no longer a function of $\phi$. At the $\beta$ of the
+# gel-type oxide example, printed last, neither effect is present.
 
 # %% [markdown]
 # ### Three steady states at one Thiele modulus
 #
-# Where the curve folds, a single $\phi$ admits three solutions. Continuation in
+# Where the curve folds, a single $\phi$ admits three solutions. At $\gamma = 20$ and these
+# $\beta$ there are at most three; for much steeper reactions a sphere can have five (at
+# $\gamma = 40$, $\beta = 0.6$, $\phi = 0.28$, for example). The next cell counts both, down
+# to centre values so small that the core is integrated in closed form. Continuation in
 # $\phi$ cannot pass a fold: the branch turns there, and the corrector either
-# fails or jumps to another branch. Newton at a fixed $\phi$ finds the middle,
-# unstable state only from a guess already close to it, and a pseudo-time march
-# never settles on it.
+# fails or jumps to another branch. Newton at a fixed $\phi$ can find the
+# middle, unstable state, but which state it finds depends on the guess, and the default
+# guess $y = 1$ finds the cold one (both are computed below). A pseudo-time march never
+# settles on the middle state.
 #
 # The fix costs four lines: make $\phi^2$ an **unknown**, and add one algebraic
 # equation pinning the centre concentration. Along the centre value the curve
 # *is* single valued, so continuation in that parameter traces the whole S-curve,
-# unstable branch included. This is structure `S10` — a constrained/DAE system —
+# unstable branch included. This is structure `S10`, a constrained/DAE system,
 # assembled with `scipy.sparse.bmat` around the same pymrm operators
 # (`CentrePinned` in `model.py`), and swept with `pymrm.continuation`, which
 # predicts each point from the previous two (a secant) and checks that the
 # corrector did not jump branches.
+
+# %%
+# How many states can there be? phi along the centre value, over its whole range.
+LN_YC = -np.geomspace(2000.0, 5e-4, 80)
+GAMMA_STEEP, BETA_STEEP, PHI_STEEP = 40.0, 0.6, 0.28   # the five-state example [-]
+PHI_CURVES = {b: np.array([reference_phi(b, GAMMA, v) for v in LN_YC]) for b in BETAS[1:]}
+PHI_CURVE_STEEP = np.array([reference_phi(BETA_STEEP, GAMMA_STEEP, v) for v in LN_YC])
+MAX_STATES = max(max_states(c) for c in PHI_CURVES.values())
+N_STEEP, STEEP_MARGIN = count_states(PHI_CURVE_STEEP, PHI_STEEP)
+print(f"gamma = {GAMMA:.0f}, beta = {BETAS[1]} to {BETAS[-1]}: at most {MAX_STATES} steady states at one phi")
+print(f"gamma = {GAMMA_STEEP:.0f}, beta = {BETA_STEEP}, phi = {PHI_STEEP}: {N_STEEP} steady states")
 
 # %%
 pellet = Pellet("sphere", n_r=N_R)
@@ -526,6 +594,18 @@ for (e_r, _), (e_p, _, ok, nit) in zip(roots, states):
 print(f"largest relative difference: {probe_dev:.1e}")
 print(f"\nratio of the ignited to the extinguished branch: "
       f"{eta_ignited/roots[0][0]:.0f}x")
+
+
+def eta_from_guess(y0):
+    """State that Newton at fixed phi* reaches from a uniform guess y0."""
+    _, eta, res = pellet.solve_nonlinear(phi_star, rate_m, y_init=np.full(N_R, y0))
+    return eta if res.success else float("nan")
+
+
+ETA_GUESS = {y0: eta_from_guess(y0) for y0 in (1.0, 0.7)}
+print("\nNewton at fixed phi* from a uniform guess:")
+for y0, e in ETA_GUESS.items():
+    print(f"   y = {y0}:  eta = {e:.3f}")
 
 # %% [markdown]
 # **Why the folds are refined and the states root-found.** The cell below reads
@@ -684,6 +764,7 @@ claims.value("isothermal_err_phi100_n400", ERR_100[400])
 claims.value("isothermal_err_phi100_n800", ERR_100[800])
 claims.value("isothermal_err_phi100_n1600", iso_err_fine)
 claims.value("aris_max_spread", ARIS_SPREAD)
+claims.value("aris_spread_peak_lambda", ARIS_PEAK)
 for g, lo_, hi_ in (("slab", 2.7, 3.1), ("cylinder", 1.9, 2.2), ("sphere", 1.9, 2.2)):
     claims.bound(f"convergence_order_{g}", ORDERS[g], min=lo_, max=hi_,
                  basis="theory" if g != "slab" else "chosen",
@@ -701,6 +782,12 @@ claims.bound("eta_max_beta0", ETA_MAX[0.0], min=0.99, max=1.0, basis="theory",
              note="isothermal first order: eta < 1, approached as phi -> 0")
 for beta in BETAS[1:]:
     claims.value(f"eta_max_beta{beta:.1f}".replace(".", ""), ETA_MAX[beta])
+claims.value("beta_max_oxide_600K", BETA_OXIDE)
+claims.bound("eta_max_beta_oxide", ETA_MAX_OXIDE, min=0.99, max=1.0, basis="theory",
+             note="eta < 1 near phi = 0 when gamma beta < 1; approached as phi -> 0")
+claims.exact("max_states_gamma20", MAX_STATES)
+claims.exact("n_states_steep", N_STEEP, margin=STEEP_MARGIN, min_margin=0.05,
+             note="gamma = 40, beta = 0.6, phi = 0.28; margin: distance to the nearest fold")
 claims.count("n_multivalued_curves", [FOLD_DEPTH[b] for b in BETAS], threshold=1e-3,
              min_margin=0.5, note="curves whose phi falls back by more than 0.1 %")
 # --- the fold and the three steady states -------------------------------------
@@ -715,6 +802,8 @@ for (e_r, _), (e_p, *_), name in zip(roots, states, ("extinguished", "unstable",
         claims.value(f"eta_{name}", e_r, rtol=1e-3)
     claims.value(f"eta_{name}_pymrm", e_p)
 claims.value("eta_ignited", eta_ignited, rtol=1e-3)
+claims.value("eta_newton_default_guess", ETA_GUESS[1.0])
+claims.value("eta_newton_guess_07", ETA_GUESS[0.7])
 claims.value("ignited_over_extinguished", eta_ignited / roots[0][0])
 claims.value("probe_pymrm_vs_reference_max_rel", probe_dev)
 claims.value("interpolated_states_max_rel_gap", interp_dev)
@@ -739,6 +828,10 @@ claims.bound("prater_rise_gap", BETA_M - dT_max, min=0.0, max=1e-5, basis="chose
 
 # --- numbers written in the Markdown above ------------------------------------
 claims.says("15%", "aris_max_spread")                    # "differ by about 15%"
+claims.says("1.6", "aris_spread_peak_lambda")            # "at Lambda about 1.6"
+claims.says("0.297", "phi_fold_lower")                   # opening
+claims.says("0.572", "phi_fold_upper")                   # opening
+claims.says("0.02", "beta_max_oxide_600K")               # opening
 claims.says("151", "eta_max_beta08")                     # "reaches 151"
 claims.says("above 100", "eta_max_beta08")               # description: "eta exceeds 100"
 claims.says("2.35", "convergence_order")                 # "the mean ..., 2.35"
@@ -789,6 +882,8 @@ brk("sphere assembled with nu = 1 at phi = 100", "isothermal_err_phi100_n1600",
 brk("cylinder V/A taken as R/3 (the sphere's)", "aris_max_spread",
     aris_spread(dict(VA, cylinder=1.0 / 3.0)))
 brk("cylinder curve from nu = 2", "aris_max_spread", aris_spread(VA, num_bad))
+brk("cylinder V/A taken as R/3 (the sphere's)", "aris_spread_peak_lambda",
+    aris_peak(dict(VA, cylinder=1.0 / 3.0)))
 
 # --- convergence orders ---------------------------------------------------------
 _wrong = {"slab": 1, "cylinder": 2, "sphere": 1}
@@ -813,6 +908,13 @@ _depth_bad = {**FOLD_DEPTH, 0.4: fold_depth(wh_curve(0.4, gamma=12.0))}
 brk("Arrhenius number 12 for the beta = 0.4 curve", "n_multivalued_curves",
     int(sum(d > 1e-3 for d in _depth_bad.values())), "gamma*beta = 4.8: unique")
 
+brk("oxide catalyst at 500 K instead of 600 K", "beta_max_oxide_600K", WH_OXIDE_K / 500.0)
+brk("Prater number 0.1 instead of the oxide's", "eta_max_beta_oxide",
+    float(wh_curve(0.1)[:, 1].max()))
+brk("Arrhenius number 40 at beta = 0.6", "max_states_gamma20", max_states(PHI_CURVE_STEEP))
+brk("Arrhenius number 20 instead of 40", "n_states_steep",
+    count_states(PHI_CURVES[BETA_STEEP], PHI_STEEP)[0])
+
 # --- the folds and the steady states ------------------------------------------------
 _f_bad = locate_folds(BETA_M * 1.02, GAMMA, Y_SCAN)
 brk("Prater number 2 % high", "phi_fold_lower", _f_bad[0][0])
@@ -835,6 +937,8 @@ _states_bad = pymrm_states(_pel_bad, rate_m, phi_star, branch, branch_x,
                            [r[1] for r in roots])
 for (e_b, *_), name in zip(_states_bad, ("extinguished", "unstable", "ignited")):
     brk("pymrm pellet assembled with nu = 1", f"eta_{name}_pymrm", e_b)
+brk("uniform guess y = 0.7 instead of 1", "eta_newton_default_guess", eta_from_guess(0.7))
+brk("uniform guess y = 1 instead of 0.7", "eta_newton_guess_07", eta_from_guess(1.0))
 brk("Newton at fixed phi with maxfev = 2", "n_pymrm_states_converged",
     sum(s[2] for s in pymrm_states(pellet, rate_m, phi_star, branch, branch_x,
                                    [r[1] for r in roots], maxfev=2)))
@@ -928,40 +1032,40 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # %% [markdown]
 # ## What pymrm adds
 #
-# **Nothing, for the isothermal case — and that is the point.** Thiele's formula is
+# **Nothing, for the isothermal case, and that is the point.** Thiele's formula is
 # exact; the value of reproducing it is that it pins the discretisation to
 # 2.2e-4 for $\phi \le 30$ and confirms second-order convergence. A page that
 # agrees with an exact solution has earned the right to be believed where no
 # exact solution exists.
 #
-# **For the non-isothermal case, the whole solution branch.** Weisz and Hicks
-# could report points; the fold between them had to be inferred. Making $\phi^2$ an
-# unknown and pinning the centre concentration turns the multivalued curve into a
-# single-valued one, and `pymrm.continuation` traces it in one sweep, unstable
-# branch included, using the same operators as the isothermal solve. Continuation
-# in $\phi$ cannot get past the folds, and a pseudo-time march never settles on
-# the unstable branch; Newton at fixed $\phi$ reaches it from a guess close to
-# it, here one taken off the traced branch, as the table above does.
+# **For the non-isothermal case, the same curves by another route.** Weisz and Hicks
+# already drew the complete S-curves, unstable branch included (their Fig. 2). They chose
+# the centre value, integrated outward until $y = 1$ and read off $\phi$, a transformation
+# they credit to J. Wei (their Section VI); `wh_reference` on this page is that method.
+# What pymrm adds is the same parametrisation in a finite-volume model: $\phi^2$ is an
+# unknown, the centre value is pinned, and `pymrm.continuation` traces the branch in one
+# sweep, with the same operators as the isothermal solve. That form carries over to
+# problems that cannot be integrated outward from the centre.
 #
 # **And geometry is a parameter, not a rewrite.** `nu=0,1,2` covers slab, cylinder
-# and sphere, and `nu` also accepts a callable for an arbitrary area profile —
+# and sphere, and `nu` also accepts a callable for an arbitrary area profile,
 # which is how non-standard pellet shapes are handled without leaving the 1D
-# formulation.
+# formulation (the effectiveness factor then needs its own geometry factor, see Reuse).
 
 # %% [markdown]
 # ## Reuse
 #
 # | Change | Where |
 # |---|---|
-# | Different geometry | `Pellet(geom=...)`, or pass a callable `nu` to `construct_div` for an arbitrary area profile |
+# | Different geometry | `Pellet(geom=...)`, or pass a callable `nu`, the area $A(u)$, for an arbitrary area profile; `eta_from` then needs the factor $A(1)/\int_0^1 A\,\mathrm{d}u$ in place of `NU[geom] + 1` |
 # | Non-first-order kinetics | replace `wh_rate`; keep the rate smooth and first order through zero (pymrm pitfall P9); `NumJac` picks up the new derivative automatically |
-# | External film resistance | change the surface boundary condition from `{"a":0,"b":1,"d":1}` to a Robin condition |
+# | External film resistance | isothermal: change the surface condition to `{"a": 1, "b": Bi_m, "d": Bi_m}`. Non-isothermal: `wh_rate` then holds only if the heat and mass Biot numbers are equal; otherwise solve the temperature as a second field with its own film condition (`B1.6`) |
 # | Multiple reactants | give the field shape `(n_r, n_c)`; `NumJac` couples the last (field) axis in full by default |
 # | Another multiplicity problem | pin a quantity along which the branch is single-valued, make the parameter an unknown (`CentrePinned`), and sweep with `pymrm.continuation` |
 # | Couple to a reactor | this is the inner problem of `D1.4`; export `eta` or the surface flux |
 #
 # **Related pages:** `B1.2` Aris generalised modulus · `B1.4` Weisz–Prater
-# criterion · `D1.4` fixed bed with resolved pellets · `J4.7` immobilised enzyme
+# criterion · `B1.6` Prater relation, and its failure under a film · `D1.4` fixed bed with resolved pellets · `J4.7` immobilised enzyme
 # particle (same equation, Michaelis–Menten kinetics) · `A4.9` Duncan–Toor
 # (shares `S3`).
 #

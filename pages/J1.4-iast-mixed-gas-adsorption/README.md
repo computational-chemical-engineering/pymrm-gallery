@@ -165,7 +165,7 @@ mixture model $n_i(P, y)$ with no IAST solve required.
 - **The equal-capacity closed form and the shape-translation result are this
   page's derivations** (standard results; no source was consulted for them),
   proved symbolically on the page.
-- **This page is not a rate.** Breakthrough is `J1.5`; this page's `iast`
-  drops into that page's mixture-equilibrium slot. `J1.1` (Langmuir) and
+- **This page is not a rate.** Breakthrough is `J1.7` (one component, linear
+  isotherm); a column with a mixture at local equilibrium is `J1.9`. `J1.1` (Langmuir) and
   `J1.3` (BET) supply pure isotherms for the $F_i$ slot; both were read,
   neither is loaded, and no number of theirs is retyped here.

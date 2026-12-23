@@ -4,8 +4,29 @@ Wammes, W. J. A. and Westerterp, K. R., *Hydrodynamics in a pressurized
 cocurrent gas–liquid trickle-bed reactor*, Chemical Engineering & Technology
 **14**(6) 406–413 (1991), doi:10.1002/ceat.270140608 (open access via the
 University of Twente repository). The atmospheric companion study is Wammes,
-Mechielsen and Westerterp, Chem. Eng. Sci. 46 (1991) 409–417; the CET paper is
-the one that derives the high-pressure correlations and is the one built here.
+Mechielsen and Westerterp, Chem. Eng. Sci. 46 (1991) 409–417. The paper takes the force
+balances behind the correlations from a manuscript "submitted to AIChE J.", which
+appeared as Wammes, Middelkamp, Huisman, de Baas and Westerterp, AIChE J. 37 (1991)
+1849–1862, doi:10.1002/aic.690371210 (abstract only consulted). The CET paper prints the correlations and is the one built here.
+
+## Finding
+
+**At elevated pressure the liquid hold-up and the pressure gradient of a trickle
+bed have to be predicted together, because each of the two correlations of Wammes
+and Westerterp contains the other quantity. Solved as a pair, with nothing
+fitted, they reproduce the dynamic hold-ups of Fig. 7 with a mean deviation of
+2.9 % <!-- claim: holdup_mean_abs_dev --> and the pressure gradients of Fig. 6
+with 10.4 % <!-- claim: pgrad_mean_abs_dev -->, almost all of it overprediction.
+When the gas density falls from `52.2` to `10.4 kg/m³` the measured hold-up rises
+by 9.2 <!-- claim: gas_density_shift_meas_pct --> % and the predicted one by
+13.1 <!-- claim: gas_density_shift_model_pct --> %; that is the size of the gas
+effect, not a test of density against pressure. The comparison covers trickle
+flow of water or ethanol over packings of about `3 mm` at up to
+6.3 <!-- claim: fig6_max_n2_pressure_mpa --> MPa, with points from the same experiments
+as the correlations, although 11 <!-- claim: fig6_n_re_g_below_200 --> of the 20 pressure
+gradients lie below the gas Reynolds number of `200` at which the printed fitting range
+of their correlation starts. It therefore checks the printed equations and constants, not
+how well they predict another bed.**
 
 The page closes the paper's two mutually dependent correlations, pressure
 gradient (Eq. 8, containing the hold-up) and dynamic hold-up (Eq. 9, containing
@@ -35,10 +56,21 @@ gradient 10.4 % <!-- claim: pgrad_mean_abs_dev --> (paper: 12 %), with a bias of
 +10.3 % <!-- claim: pgrad_bias --> that a porosity of
 0.3987 <!-- claim: eps_zero_bias --> instead of the printed 0.39 would remove, as
 would a sphere diameter of 3.18 <!-- claim: dp_zero_bias_mm --> mm inside the
-printed 3 ± 0.5 mm; neither is fitted.
-The matched-pair gas-density test: a 5× density change moves the measured
-hold-up by 9.2 <!-- claim: gas_density_shift_meas_pct --> %, Eq. (9) predicts
-13.1 <!-- claim: gas_density_shift_model_pct --> %.
+printed 3 ± 0.5 mm, or a prefactor of 135.4 <!-- claim: eq8_prefactor_zero_bias -->
+instead of `155` in Eq. (8); none is fitted, and Fig. 6 cannot tell them apart.
+
+The paper's range `200 < Re_g < 5000` for Eq. (8) is printed for a Reynolds number
+on the hydraulic diameter `eps/a_s`. On that definition
+11 <!-- claim: fig7_n_re_g_in_range --> of the 16 Fig. 7 points and
+9 <!-- claim: fig6_n_re_g_in_range --> of the 20 Fig. 6 points are in range, and
+the others lie on the low side. The pressure gradient deviates by
+8.6 % <!-- claim: pgrad_inrange_mean_abs_dev --> in range and by
+11.9 % <!-- claim: pgrad_below200_mean_abs_dev --> outside it.
+
+The hold-up ratio of the two densities is off by
+3.5 <!-- claim: gas_density_ratio_discrepancy_pct --> %, inside the `5 %`
+reproducibility the paper gives for a dynamic hold-up, so the pair gives no
+evidence for a density effect outside the pressure gradient.
 
 ## Rebuilding the page
 
@@ -68,3 +100,24 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.7-wammes-high-p
 - 2026-10-30: stated the deviations of the v_g = 0.24 m/s hold-up series as
   −7 to +1 %; they are -6.8 % <!-- claim: ser024_dev_min --> to
   +1.6 % <!-- claim: ser024_dev_max -->.
+- 2026-12-22: applied the range of Eq. (8) to the group inside Eq. (8) and stated
+  "8.9% over the 12 points inside Eq. 8's fitted Reynolds range" and "the four
+  above Re_g = 5000". The paper prints the range for a Reynolds number on the
+  hydraulic diameter `eps/a_s`, which is `6` times smaller: the points in range in
+  Fig. 6 number 9 <!-- claim: fig6_n_re_g_in_range --> and deviate by
+  8.6 % <!-- claim: pgrad_inrange_mean_abs_dev --> on average, and in Fig. 7
+  0 <!-- claim: fig7_n_re_g_above_5000 --> points exceed `5000` while
+  5 <!-- claim: fig7_n_re_g_below_200 --> have a Reynolds number short of `200`.
+- 2026-12-22: presented the pair of hold-up series at `52.2` and `10.4 kg/m³` as a
+  test of density against pressure, with "the gas-density-not-pressure claim
+  reduced to a matched-pair number", and as "evidence that the pressure gradient is
+  not quite the whole of the density effect". The pair shows the size of the gas
+  effect on the hold-up. It cannot show whether density or pressure causes it,
+  because the pressure changes with the density; that evidence is the paper's
+  Fig. 2, for the transition to pulse flow. The gap of 3.5 <!-- claim: gas_density_ratio_discrepancy_pct --> % on
+  the ratio is inside the reproducibility of the hold-ups and is no evidence for a
+  further density effect.
+- 2026-12-22: said of the measured points "These are the same experiments the
+  correlations were fitted to". They come from the same experiments, but
+  11 <!-- claim: fig6_n_re_g_below_200 --> of the 20 pressure gradients lie below the
+  printed fitting range of Eq. (8), and the paper does not say whether they were used.

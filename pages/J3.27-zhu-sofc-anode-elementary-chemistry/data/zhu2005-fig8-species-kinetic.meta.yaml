@@ -1,0 +1,45 @@
+dataset_id: zhu2005-fig8-species-kinetic
+title: 'Fig. 8 of Zhu et al. (2005): channel mole fractions, kinetic chemistry (solid lines)'
+status: complete
+source:
+  authors:
+  - Zhu, H.
+  - Kee, R. J.
+  - Janardhanan, V. M.
+  - Deutschmann, O.
+  - Goodwin, D. G.
+  year: 2005
+  title: Modeling Elementary Heterogeneous Chemistry and Electrochemistry in Solid-Oxide Fuel Cells
+  container: Journal of The Electrochemical Society 152(12), A2427-A2440
+  doi: 10.1149/1.2116607
+  access: Publisher PDF, lawful access, held outside the repository. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier:
+  tier: 6
+  note: DIGITISED model curves of the paper, not measurements.
+acquisition:
+  method: digitised
+  figure: Fig. 8, journal page A2437 (PDF p. 12)
+  tool: poppler pdfimages + dark runs per pixel column, curve identity assigned by hand
+  procedure: Embedded raster (1000 x 660). x px = 131 + 155.1 x_cm; mole fraction px = 553.7 - 666 v. Centre of each dark
+    run in the column of the station; runs that touch a label, a dash or another curve are left out.
+  operator: Claude Opus 5.6 (assisted)
+  date: 2026-12-22
+  estimated_error: +-0.003 (2 px; 1 px = 0.0015)
+  completeness: stations 0.2 to 4.9 cm; a species is missing where its line merges with another curve or a label
+conditions: 800 C, 1 atm, E_cell 0.5 V, channel 5 cm, 1 mm2, P_e 1.2 mm, inlet 66 % H2, 22 % CO, 12 % CH4 at 30 cm/s. MODEL
+  curves of the paper, not measurements.
+use: Compared with the page's kinetic channel (R3); no constant is fitted to it. The sticking reading was chosen because
+  these curves follow it.
+columns:
+- name: species
+  unit: '-'
+  description: gas species
+- name: x_cm
+  unit: cm
+  description: distance from the channel inlet
+- name: mole_fraction
+  unit: '-'
+  description: mole fraction in the channel
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

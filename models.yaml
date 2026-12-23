@@ -982,7 +982,8 @@ models:
       inlet that makes the concentration jump across the bed entrance, and a
       zero gradient at the outlet. Both checked against the closed form and
       against a three-section problem that never writes them, both broken on
-      purpose, and the naive c(0) = c_in inlet's error measured across four
+      purpose, and the naive c(0) = c_in inlet's error in the outlet concentration,
+      set in a long bed by kD/u^2 and not by the bed length, measured across four
       decades of Peclet number.
     section: A
     status: published
@@ -1616,9 +1617,12 @@ models:
     slug: taylor-aris-dispersion
     title: "Taylor–Aris dispersion"
     description: >
-      Shear plus molecular diffusion produces spreading that looks exactly like
-      diffusion but is thousands of times faster — and gets slower as the solute
-      diffuses faster.
+      In laminar tube flow a slug ends up spreading as if by diffusion, at high
+      Peclet number far faster than by molecular diffusion, and slower as the
+      solute diffuses faster. The growth rate of its variance settles on Taylor's
+      value early; the variance itself, which a lumped dispersion coefficient
+      predicts, needs tens of radial equilibration times to come within a few
+      per cent.
     section: A
     status: published
     tier: T0
@@ -1948,30 +1952,35 @@ models:
       forces the age distribution phi = s exp(-s theta), whose average over the
       penetration flux gives k_L = sqrt(Ds). Film theory gives k_L proportional
       to D, so the exponent on diffusivity is the falsifiable content, and this
-      page is built around what that exponent can and cannot settle. All six
+      page is built around what that exponent can and cannot settle. Six of the
       numerical statements in the paper reproduce, three of them loosely enough
       to be worth reporting rather than rounding away. A pymrm transient element,
       marched by backward Euler on an age grid uniform in sqrt(theta), extrapolated
       in the step and averaged by his own eq. 7, recovers eqs. 8, 10/30 and 12/34
       to about 4e-5, which is the grid error of 400 cells: with orders 1.00 in the
       step and 2.00 in the grid from successive differences, each deviation is the
-      grid error plus the extrapolated step error. The exponent is then mapped
-      across every system the paper treats: it is exactly 1/2 for ANY age
-      distribution, for a patchwork of renewal rates and for a first-order
-      reaction at fixed r, because sqrt(D) factors straight out of eqs. 21 and
-      22, and it collapses only when a resistance sits in SERIES with the liquid.
+      grid error plus the extrapolated step error. The exponent is then mapped:
+      it is exactly 1/2 for ANY age distribution, for a patchwork of renewal rates
+      and for a first-order reaction at fixed r, because sqrt(D) factors straight
+      out; a resistance in series with the liquid breaks it, and so do a thin
+      liquid layer and an instantaneous reaction with a reagent of fixed
+      diffusivity (0.21 at c0'/c* = 3 and equal diffusivities).
       Three things go beyond the paper. The second-order reaction Danckwerts
       states "no solution has so far been found" for is solved directly, with an
       analytic source Jacobian and newton per age step, extrapolated in the step
       and in the grid and checked against a case whose answer is known exactly:
-      his 10 % error bound holds, the substitution is in error by +0.210 % at his
-      own illustrative point, and the error reaches 10 % only at c0'/c* = 0.856,
-      so eq. 36's demand of 53 is conservative by a factor of 62. That solver,
+      at r'c0'/s = 1 his 10 % error bound holds, the substitution is in error by
+      +0.210 % at his own illustrative point, and the error reaches 10 % only at
+      c0'/c* = 0.856, so eq. 36's demand of 53 is conservative by a factor of 62
+      there; DeCoursey's explicit approximation for this model (1974, Eq. 21) puts
+      the 10 % point at 0.82, and F3.3 tests it against the exact model. That solver,
       which never forms beta, reaches eq. 15 with beta from eq. 16 to 0.48 % at
       r'c0'/s = 3000, a residue that shrinks as the rate grows (4.15 % at 300,
       0.146 % at 10000). And a layer of finite depth over a well-mixed bulk,
-      still renewed at rate s, gives k_L = sqrt(Ds) coth(d sqrt(s/D)), a closed
-      form the paper does not contain whose two limits are its own eq. 8 and the
+      still renewed at rate s, gives k_L = sqrt(Ds) coth(d sqrt(s/D)), which is
+      the film-penetration model of Toor and Marchello (1958), as given in Froment,
+      De Wilde and Bischoff (2011, p. 355-356; the k = 0 case of Eq. 6.4.3-1 there,
+      credited to Huang and Kuo), and whose two limits are Danckwerts' eq. 8 and the
       film eq. 1 with x_L = d: the exponent n = 1/2 + z/sinh(2z) interpolates,
       and Danckwerts' own depth-of-penetration rule reads as z > 3.6, where
       n = 0.5054. A printed defect in eq. 25 is proved from the paper's own
@@ -1980,10 +1989,12 @@ models:
       form reproduces eq. 9 to round-off and the printed form nowhere, closest
       4.2 % off); as printed the integral also diverges, but only where
       k^2(H-1) > sD. The page's main negative result is stated plainly: the paper
-      contains NOTHING that could test the sqrt(D) exponent, because its one
-      physical number, s ~ 5 per second, comes from inverting k_L = sqrt(Ds) (an
-      inference, flagged as one, since the paper says only "calculated from
-      published values of k_L"), which film theory fits exactly as well by
+      contains NOTHING that could test the sqrt(D) exponent. Of the two numbers in it
+      that rest on experiment, both for carbon dioxide and water, one is an apparent
+      surface-resistance coefficient of about 0.05 cm/s quoted from Higbie (1935),
+      and the other, s ~ 5 per second, comes from inverting k_L = sqrt(Ds) (an
+      inference, flagged as one: the paper says "calculated from published values of
+      k_L" and identifies sqrt(Ds) with k_L at eqs. 5 and 8), which film theory fits exactly as well by
       inverting k_L = D/x_L: one free constant each, zero residual each.
     section: A
     status: published
@@ -2018,9 +2029,8 @@ models:
         year: 1949
         container: "Research 2, 494 - cited by the 1951 paper as its reference (4)"
         note: >
-          The source of the interfacial-resistance hypothesis behind eq. 29 and
-          of the reported apparent k_S for carbon dioxide and water. Not on disk,
-          not consulted. The page transcribes eq. 29 from the 1951 text and
+          The source of the interfacial-resistance hypothesis behind eq. 29. Not on
+          disk, not consulted. The page transcribes eq. 29 from the 1951 text and
           attributes nothing to this paper beyond what the 1951 text prints.
       - authors: ["Danckwerts, P. V."]
         year: 1950
@@ -2032,6 +2042,13 @@ models:
           every one of those results is transcribed from the 1951 text, and the
           page's checks on them - the eq. 31 quadrature against the eq. 36 ratio,
           and the second-order solver against eq. 15 - use only what 1951 prints.
+      - authors: ["Higbie, R."]
+        year: 1935
+        container: "Transactions of the American Institute of Chemical Engineers 31, 365-389 - the 1951 paper's reference (7), printed there as 31, 65"
+        note: >
+          The source the 1951 paper credits for the apparent surface-resistance
+          coefficient of carbon dioxide and water, about 0.05 cm/s (p. 1463). Not on
+          disk, not consulted; the value is transcribed from the 1951 text.
       - authors: ["Sherwood, T. K."]
         year: 1937
         container: "Absorption and Extraction, McGraw-Hill - the 1951 paper's references (9), (10) and (11)"
@@ -2056,37 +2073,37 @@ models:
       method: table
       status: complete
       note: >
-        The paper is pure theory - no figures, no tables, no measurements, and it
-        says so. The shipped CSV is the sixteen numeric statements in its running
-        text, which are reproduction targets rather than data. No other page's
-        dataset is loaded.
-    related: [A3.1, A3.2, F3.1, F3.5, A2.3, J1.5, A2.1]
+        The paper is pure theory - no figures, no tables, no measurements of its own,
+        and it says so. The main CSV is sixteen numeric statements in its running
+        text, which are reproduction targets rather than data. A second file holds the
+        experimental surface-resistance coefficient the paper quotes. No other
+        page's dataset is loaded.
+    related: [A3.1, A3.2, F3.1, F3.3, F3.5, A2.1]
 
   - id: A3.5
     slug: ranz-marshall-froessling
-    title: "Ranz-Marshall: the only constant this paper tests is the 2.0, and the authors' own water data miss it"
+    title: "Ranz-Marshall: 0.60 comes from one table, and that table's mass-transfer runs extrapolate below the theoretical 2.0"
     description: >
       Nu = 2 + 0.6 Re^(1/2) Pr^(1/3) taken apart constant by constant. The 0.60 is
-      FITTED to the very tables any comparison would use, the 1/2 and 1/3 are
-      Froessling's assumptions and cannot be identified from the transcribed tables, and
-      the 2.0 is the one piece of theory, so it is the only constant these rows can
-      decide. Extrapolated to Re = 0, the paper's heat-transfer runs give
-      2.0582 <!-- claim: t1_heat_intercept_free --> and its benzene mass-transfer runs
-      2.0523 <!-- claim: t4_benzene_intercept_free -->, both consistent with 2.0, while
-      its water mass-transfer runs give 1.7322 <!-- claim: t1_mass_intercept_free -->,
-      -3.08 <!-- claim: mass_intercept_t_water --> standard errors from it. The authors
-      saw that gap and named its likeliest cause ("inaccurate values of diffusivity");
-      what this page adds is the size, per species, with its standard error, and the
-      tension with the two conclusions they drew from it: the abstract's claim to have
-      verified the zero-Reynolds Nusselt number, and the claim that their water vapour
-      diffusivity may be the most accurate in the literature. pymrm recomputes the 2.0
-      from the spherical BVP it comes from and measures the solve against the exact
-      answer, then confirms the closed form that sizes the radial-convection factor Ranz said in 1993 the
-      papers had underplayed. Along the way the Reynolds column, over-determined by the
-      columns printed beside it, gives up a convention neither part states for the
-      tables: the air properties were evaluated at the film temperature, confirmed
-      against the one reference temperature Part II does print and tested out of sample
-      on Table 3.
+      fitted to Table 1, water drops in room-temperature air; the 1/2 is Froessling's and
+      Table 1's heat-transfer runs support it (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released
+      with the intercept held at 2.0); the
+      1/3 is not tested by the transcribed tables; the 2.0 is theory. The hot-air runs of
+      Tables 2 and 3 were not in the fit, and the correlation is
+      6.8 <!-- claim: t2_heat_eq24_bias_pct --> % and 6.4 <!-- claim: t3_eq21_bias_pct --> % high on them
+      on average on the printed, corrected values. With the exponent held at 1/2, Table 1's heat-transfer runs extrapolate
+      to 2.06 <!-- claim: t1_heat_intercept_free --> at rest and its mass-transfer runs to
+      1.73 <!-- claim: t1_mass_intercept_free --> ± 0.19 <!-- claim: t1_mass_intercept_ci95 --> (95 %
+      interval); with the exponent free the mass-transfer runs no longer exclude 2.0. The
+      benzene runs of Table 4 are curved on this axis and are no evidence for 2.0. The
+      authors saw the low mass-transfer intercept and listed four possible causes; the page
+      shows that one factor on the diffusivity, the first of them, does not fit all runs with the coefficient 0.60 kept.
+      pymrm recomputes the 2.0 from the spherical BVP it comes from and measures the solve
+      against the exact answer, solves the closed cell a dense spray needs, then confirms
+      the closed form that sizes the radial-convection factor Ranz said in 1993 the papers
+      had underplayed. The Reynolds column, over-determined by the columns printed beside
+      it, confirms Part I's statement that the air properties were taken at the arithmetic
+      average temperature, and is tested out of sample on Table 3.
     section: A
     status: published
     page: pages/A3.5-ranz-marshall-froessling/
@@ -2858,9 +2875,11 @@ models:
     slug: thiele-weisz-hicks
     title: "Thiele modulus and the Weisz–Hicks non-isothermal pellet"
     description: >
-      The effectiveness factor from Thiele's exact isothermal solution to the
-      Weisz–Hicks non-isothermal pellet, where eta exceeds 100 and three steady
-      states coexist at one Thiele modulus.
+      The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks'
+      non-isothermal one. With a heat release near the upper limit that Weisz and
+      Hicks estimate, eta exceeds 100 and three steady states coexist at one Thiele
+      modulus; at the heat release estimated for gel-type oxide catalysts at 600 K,
+      eta stays at or below 1.
     section: B
     status: published
     tier: T0
@@ -2882,7 +2901,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, continuation]
     data: {tier: 6, method: analytical, status: complete}
     page: pages/B1.1-thiele-weisz-hicks/
-    related: [B1.2, B1.4, B1.5, D1.4, J4.7, A4.9, B1.9, C2.2]
+    related: [B1.2, B1.4, B1.5, D1.4, J4.7, A4.9, B1.9, C2.2, B1.6]
 
   - id: B1.2
     slug: aris-shape-factor
@@ -3180,7 +3199,9 @@ models:
       -0.116 <!-- claim: m_cat_tableI_worst_block --> to
       +0.034 <!-- claim: m_cat_group_max -->, closer to 0 than to the throughput
       hypothesis' +1 by a factor of 9.6 <!-- claim: m_cat_closer_to_zero_ratio_min -->
-      in the least favourable group, pooled to
+      in the least favourable group and closer to 0 than to the paper's own time
+      exponent (the value if the deposit followed the oil passed as a power) by
+      4.8 <!-- claim: m_cat_closer_to_zero_than_n_ratio_min -->, pooled to
       -0.042 <!-- claim: m_cat_tableII_pooled --> +-
       0.029 <!-- claim: m_cat_tableII_pooled_se --> on Table II and
       -0.050 <!-- claim: m_cat_tableI_pooled --> +-
@@ -3193,7 +3214,8 @@ models:
       (so the claim gets one test per table, not two; the linkage identity doubles
       as a per-row transcription guard and surfaces a cross-block drift of
       7.9 <!-- claim: WU_block_drift_natural_pct --> % and
-      8.7 <!-- claim: WU_block_drift_synthetic_pct --> %, reported not resolved),
+      8.7 <!-- claim: WU_block_drift_synthetic_pct --> %, for which a coked-catalyst basis
+      of the per cent is a candidate cause),
       re-derives the printed conversion-feed-rate-time equation exactly by a
       symbolic and a root-found route (95.7145 <!-- claim: eq5_coeff_symbolic --> /
       0.34130 <!-- claim: eq5_expU_symbolic --> /
@@ -3208,10 +3230,11 @@ models:
        standard errors from it on its four block means), settles a
       factor-2 defect in the printed nomenclature (K = A^2 where the paper's own
       eq. 8 requires A^2/2; consequence-free, reported not repaired), and
-      demonstrates from the paper's own two campaigns that A is local (factor
-      1.82 <!-- claim: A_campaign_gap_ratio --> between units at identical nominal
-      conditions) while n is the portable part (0.38 <!-- claim: n_printed_min -->-0.53 <!-- claim: n_printed_max -->
-      across modes and feeds - exactly the range Froment & Bischoff quote,
+      shows that the deposits of the paper's own two fixed-bed campaigns differ by a
+      factor 1.82 <!-- claim: A_campaign_gap_ratio --> at identical nominal conditions,
+      which one residence time cannot assign to A or n, so both constants must
+      be fitted on the unit in hand; the four printed exponents lie in 0.38 <!-- claim: n_printed_min -->-0.53 <!-- claim: n_printed_max -->
+      (exactly the range Froment & Bischoff quote,
       reconciled against B2.2's transcription). Deliberately scoped to printed
       tables and printed equations: no figure digitised, so the time exponent n is
       transcribed, never tested.
@@ -3671,8 +3694,9 @@ models:
     title: "Shrinking-core model for non-catalytic gas–solid reaction"
     description: >
       Yagi and Kunii's one equation contains all three classical regimes. The
-      page reads it off the 1955 page, derives it independently, and then maps
-      where the textbook simplifications may actually be used.
+      page reads it off the 1955 print, confirms it by integrating the moving
+      boundary, and maps where one textbook law gives the conversion time, and
+      where it gives only the shape of the curve.
     section: B
     status: published
     page: pages/B3.1-shrinking-core/
@@ -3688,26 +3712,30 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
     slug: random-pore-model
-    title: "The random pore model, 1980: eight figures, no table, and what the printed numbers still decide"
+    title: "The random pore model (Bhatia and Perlmutter, 1980): a solid speeds up first only if psi exceeds 2, and peaks before 40 % conversion"
     description: >
       Bhatia and Perlmutter stop describing the solid and describe its PORES: a set
       of cylindrical surfaces of arbitrary size distribution that grow at the
       chemical rate and overlap each other as they grow, with Avrami's
       dV = (1-V)dV_E doing the book-keeping. Growth adds surface, overlap destroys
-      it, and one group decides which wins, psi = 4 pi L_o (1-eps_o)/S_o^2. A
-      reaction-rate maximum exists if and only if psi >= 2, which is the first
-      model in the family that can represent both the gasification data that show
-      one and the data that do not.
+      it, and one group decides which wins, psi = 4 pi L_o (1-eps_o)/S_o^2. For
+      a particle much larger than its pores a reaction-rate maximum exists if and
+      only if psi > 2 (psi > 2 + 12/sigma + 12/sigma^2 at finite sigma), and it
+      always comes before 39.35 % conversion. So the model covers both the
+      gasification data that show a maximum and the data that do not, as
+      Petersen's (1957) uniform-pore model already could through eps_o alone.
 
       THE PAPER CONTAINS NO TABLE (eight figures, a NOTATION list and a reference
-      list), and its only comparison with experiment is Figure 8. That figure is
+      list), and its only plotted comparison with experiment is Figure 8. That figure is
       NOT digitised here and the page states that it therefore does not establish
-      empirical adequacy. What it does instead is hold the paper to what it
+      empirical adequacy. Of the three measured maxima the paper quotes in prose,
+      the one at about 40 to 50 % conversion (Kawahata and Walker 1962) lies
+      above the model's limit, at its lower end by 0.0065 in conversion. What the page does instead is hold the paper to what it
       prints. Fifteen symbolic identities close the derivation chain from
       eqs. (17)-(30) to (31)-(37), including that eq. (37)'s radical is a perfect
       square (so S/S_o IS dX/dtau) and that Petersen's surface maximum sits at
@@ -3716,25 +3744,26 @@ models:
       paper's own squared-deviation integral is 1.0000000 at psi = 0 and 0.4905224
       at psi = 2 against the printed 0.49 <= m <= 1, and 0.6638850 at psi = 1
       against the printed "very close to two-thirds"; the printed X_M < 0.393 is a
-      truncation of 1 - exp(-1/2) = 0.39347. Both special-case reductions the
-      abstract claims are checked: Bhatia's eq. (40) is B3.1's Yagi-Kunii
-      shrinking core at omega = 0 to round-off, and the approach to Petersen (1957)
-      is measured at 2.2 conversion points up to X = 0.75, the printed "about 75 %"
-      landing at X = 0.7423 under the convention p. 384 prints for curve B, with
+      truncation of 1 - exp(-1/2) = 0.39347. Two earlier models are
+      compared: the grain model's integral, eq. (40), is B3.1's Yagi-Kunii
+      shrinking core at omega = 0 to round-off, while the random pore model only
+      approximates it, at best to 0.0131 in X (psi = 1.03); and the approach to
+      Petersen (1957) is measured at 2.2 conversion points up to X = 0.75. The
+      curves part by 0.02, a threshold the page chooses, at X = 0.7423 (0.719 for
+      0.015, 0.783 for 0.03) under the convention p. 384 prints for curve B, with
       the over-determined triple's other two pairings at 0.7599 and 0.7687. The
       two models use different overlap laws, 1-exp(-V_E) against 3u^2-2u^3, which
       differ at order V_E^(3/2) and can never coincide.
 
-      Three printed defects, none repaired: "This match at m = 1" [sic] where the
+      Two printed defects, none repaired: "This match at m = 1" [sic] where the
       paper's own Figure 6, its preceding sentence and this page's least squares
-      give m = 0.664 at psi = 1 (m = 1 misfits 5.34 times worse); the
-      optimal-porosity worked example whose printed answer 0.1 is not a root of
-      the paper's own eq. (35), the root being 0.08529 (a defect of precision
-      only); and Park & Levenspiel dated 1976 in the text against 1975 in the
-      reference list. And one thing the paper's own numbers say that it does not:
+      give m = 0.664 at psi = 1 (m = 1 misfits 5.34 times worse); and
+      Park & Levenspiel dated 1976 in the text against 1975 in the reference list.
+      The optimal-porosity worked example is consistent with eq. (35) at its
+      printed precision. And one thing the paper's own numbers say that it does not:
       Figure 7's curve C is INFEASIBLE for Petersen's eq. (3), asking for 4.60
-      times the largest surface any structure of its length can have, which is
-      why a parameter had to be freed; the curve-D length the paper never prints
+      times the largest surface any structure of its length can have, so no
+      choice of porosity could have rescued it; the curve-D length the paper never prints
       is reconstructed, 7.747e7 cm/cm3. Every root and extremum on the page is
       located by a scan and refined (pymrm.checks.find_roots), and the scalar
       inversions are pymrm newton blocks with NumJac((K, 1)).
@@ -3747,7 +3776,7 @@ models:
     phases: [gas-solid]
     predicts:
       - conversion-time history of a porous solid under kinetic control, eq. (32), for any pore structure and particle size
-      - reaction surface area against conversion, eq. (31), including whether a maximum exists (psi >= 2) and where it sits (eq. 33)
+      - reaction surface area against conversion, eq. (31), including whether a maximum exists (psi > 2 for a large particle) and where it sits (eq. 33)
       - the grain shape factor / order of reaction equivalent to a given pore structure, and how badly that equivalence misfits
       - the initial porosity that maximises the surface at a specified final porosity, eq. (35), and when no such porosity exists, ineq. (36)
       - time to a given conversion against particle size, and where the external surface stops mattering
@@ -3764,7 +3793,7 @@ models:
       note: >
         Fitted: NOTHING to data. The page's only least-squares operation is the
         paper's own integral I, which fits one MODEL to another. The paper contains
-        no table; its single comparison with experiment is Figure 8 (the char data
+        no table; its single plotted comparison with experiment is Figure 8 (the char data
         of Hashimoto et al. 1979, not on disk here) and that figure is not
         digitised - no point, curve or axis coordinate is taken from it or from any
         of the paper's other seven figures. The three numbers used from that
@@ -3773,8 +3802,8 @@ models:
         evidence that the model describes any real solid. Validation is the printed
         equations against each other (fifteen symbolic identities; a Crank-Nicolson
         march of the rate law eq. 37 reproducing the closed form eq. 32 at observed
-        order 2.000), the printed claims against computation, and the reduction to
-        the published B3.1 - whose own published metric is reproduced and
+        order 2.000), the printed claims against computation, and the grain model's
+        integral against the published B3.1 - whose own published metric is reproduced and
         reconciled rather than retyped.
     related: [B3.1, B3.2, B3.4, B1.1]
 
@@ -4188,10 +4217,12 @@ models:
     slug: mars-van-krevelen-redox
     title: "Mars-van Krevelen: the redox rate law, read from the paper that derived it"
     description: >
-      The 1954 origin of redox (Mars-van Krevelen) kinetics prints no rate
-      constant for any aromatic oxidation (the famous constants live in figures
-      only), and the authors disclaim mechanistic proof in the printed
-      discussion. What the paper does print, this page reproduces end to end:
+      The 1954 paper behind redox (Mars-van Krevelen) kinetics gives the rate
+      constants of the aromatic oxidations in figures only; its tables are all in
+      the SO2 application. In the printed discussion the authors say that agreement
+      with data is no proof of the mechanism, though it "makes it superfluous to
+      consider other mechanisms and may be held to support the assumed mechanism".
+      The printed numbers this page recomputes are
       the two k' tables (Kuster's and Neumann's SO2 data with the authors'
       computed intermediates; held-out blocks at 3.80 % <!-- claim: neumann_test_mean_dev -->
       mean), the apparent activation energy (8.58 <!-- claim: Eapp_kcal_per_mol -->
@@ -4200,17 +4231,20 @@ models:
       kcal/mol), and the paper's one complete worked design, the two-stage SO2
       converter catalyst split along the optimum temperature curve: converter 1
       takes 23.6 <!-- claim: split_converter1_pct_quad --> per cent of the catalyst,
-      from printed inputs alone, against the printed 23 : 77, by quadrature and a
+      from printed inputs and an assumed feed (the paper states none),
+      against the printed 23 : 77, by quadrature and a
       pymrm plug-flow solve 0.08 <!-- claim: split_routes_gap_points --> split-points
       apart. Equal-parameter discrimination on the reprinted Neumann data puts
       the MvK integrated form at 1.01 <!-- claim: discrimination_rms_mvk -->
       conversion-points rms against 2.47 <!-- claim: discrimination_rms_boreskov -->
       (Boreskov's power law) and 2.85 <!-- claim: discrimination_rms_first_order -->
-      (first order to equilibrium): the retardation term measurably earns its
-      place. Four printed defects found and proved from the paper's own
-      neighbours: eq. (16)'s sign-inverted RHS, the alpha_eq-power mismatch
-      between (13a) and (14), the 425 C k'-average slip, and Table 4's unstated
-      stoichiometry settled as pyrite-roaster gas.
+      (first order to equilibrium). The paper starts from SO3 retardation, and the
+      fit confirms it on these data; it gives Boreskov's law for 45 to 60 per cent
+      conversion only, below most of the rows. Three printed defects found and
+      proved from the paper's own neighbours: eq. (16)'s sign-inverted RHS, the
+      alpha_eq-power mismatch between (13a) and (14), and the 425 C k'-average
+      slip. Separately, Table 4's gas pairs, for which the paper does not say
+      whether sulphur or pyrite was burnt, fit pyrite-roaster gas.
     section: C
     tier: T0
     priority: P1
@@ -4245,6 +4279,7 @@ models:
       - B1.4
       - B1.6
       - D2.2
+      - D3.10
 
   - id: C2.10
     slug: o-xylene-phthalic-anhydride
@@ -5145,7 +5180,7 @@ models:
     predicts: [Transient temperature excursion on cooling]
     pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [D1.1, D2.2, D2.3, I1.2, I1.7, D3.11]
+    related: [D1.1, D2.2, D2.3, I1.2, I1.7, D3.11, D3.10]
 
   - id: D3.1
     slug: xu-froment-reformer-tube
@@ -5351,7 +5386,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -5396,6 +5431,34 @@ models:
       were not consulted). scipy's solve_ivp is the second route; pymrm adds no capability beyond it for this
       co-current initial-value problem.
     related: [G1.9, C2.9, G1.8, G1.5, G1.7, G1.1]
+
+  - id: D3.10
+    slug: bunimovich-reverse-flow-so2
+    title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers"
+    description: >
+      Two-phase model of an SO2 oxidation bed with periodic flow reversal, in which the vanadium catalyst has its own dynamics: four
+      surface intermediates and SO3 dissolved in the melt. The page checks the printed rate constants against the equilibrium constant,
+      repairs them from the paper's own steady-state profiles (one of several possible repairs), and recomputes the paper's table of seven model variants
+      and the effect of inlet SO2 on the difference between dynamic and quasi-steady catalyst models.
+    section: D
+    status: published
+    page: pages/D3.10-bunimovich-reverse-flow-so2/
+    tier: T1
+    priority: P2
+    structures: [S4, S10, S5]
+    phases: [gas-solid]
+    predicts:
+      - cycle-average SO2 conversion and maximum temperature of a reverse-flow bed at the cyclic steady state
+      - the change of both when catalyst intermediates or dissolved SO3 are taken as quasi-steady
+      - the outlet SO3 pulse after each flow reversal
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton]
+    reference:
+      authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+      year: 1995
+      container: "Chemical Engineering Science 50(4), 565-580"
+      doi: 10.1016/0009-2509(94)00443-U
+    data: {tier: 6, method: digitised, status: complete}
+    related: [I1.7, C1.3, D2.6]
 
   - id: D3.11
     slug: morud-skogestad-converter-instability
@@ -6661,10 +6724,10 @@ models:
     description: >
       Trickle-bed hydrodynamics at up to 7.5 MPa: the pressure-gradient
       correlation contains the liquid hold-up and the hold-up correlation
-      contains the pressure gradient, so they only predict anything as a coupled
-      pair - closed here against the figures they were derived from, with the
-      gas-density-not-pressure claim reduced to a matched-pair number, plus the
-      plug-flow CO2-absorption model behind the paper's interfacial-area
+      contains the pressure gradient, so at high gas density they must be solved
+      as a pair - closed here against the paper's own figures, with
+      the size of the gas effect on the hold-up checked on one pair of series,
+      plus the plug-flow CO2-absorption model behind the paper's interfacial-area
       measurements as a pymrm S3 solve.
     section: G
     status: published
@@ -6959,34 +7022,34 @@ models:
       container: "Journal of Membrane Science 107(1-2) 1–21"
       doi: 10.1016/0376-7388(95)00102-I
     data: {tier: 4, method: digitised}
-    related: [H1.8, H1.13, A2.3]
+    related: [H1.8, H1.13, A2.3, J3.9]
 
   - id: H1.8
     slug: robeson-upper-bound
     title: "The Robeson upper bound, revisited: where the 2008 line moved, and what \"primarily the front factor\" can mean"
     description: >
-      Every polymer-membrane paper draws one diagonal on its selectivity-permeability plot:
-      P_i = k*alpha^n, the Robeson upper bound. Robeson's 2008 revisit prints k and n for
-      thirteen gas pairs, prior and present, but only 9 support a prior-versus-present
-      comparison (H2/O2 and He/O2 have no present bound, CO2/N2 and N2/CH4 no prior one), and
-      the paper's own Conclusions classify exactly those nine. On them the paper's central
-      claim, that the shift is "primarily due to a change in the front factor, k", is
-      decomposed and shown to depend on the reference selectivity: dlog k is the shift at
-      alpha = 1, where the membrane does not separate, and on Robeson's own Table 13 numbers
-      the front-factor share of the same two shifts runs 0.56 to 1.03 across four
-      selectivities. The reference-free version, that the two lines are near-parallel, holds
-      for 6 of the nine. Because |n| runs from 0.79 to 5.8, dlog k does not reproduce the
-      paper's own ranking of which bounds moved most, while the selectivity gain at fixed
-      permeability reproduces it (3 of 3 at every evaluation point inside the permeability
-      range all nine pairs share, with a third-to-fourth gap of 0.011 to 0.111 decades). The
-      two H2/CO2 bounds cross at alpha = 37.47, inside the paper's own tabulated range, which
-      rests on 1 tabulated point. 19 of the 117 points the paper tables as "close to the
-      present empirical upper bound" lie above it, by up to a factor 3.5. Tables 13a/13b
-      reproduce from Table 12 (median 0.017 %, one row outside even a generous printing
-      band). The one second route, a covering line re-estimated from the 117 points, agrees
-      on the size of the shift at a stated reference (0.086 decades on the well-levered
-      pairs at each pair's geometric-mean selectivity, up to 0.543 across references) and
-      does not reproduce the front-factor share.
+      Robeson's 2008 upper bound for homogeneous polymer membranes, P_i = k*alpha^n, can be
+      compared with his earlier one for nine gas pairs (H2/O2 and He/O2 have no present
+      bound, CO2/N2 and N2/CH4 no prior one). Most of the rise sits in the front factor k
+      (median share 0.98 at each pair's mean selectivity), but the share depends on where it
+      is read: for H2/CO2 it is 0.56 at one selectivity of his own Table 13 and 1.39 at the
+      pair's mean selectivity. The two lines are near-parallel for 6 of the nine pairs. The selectivity gain
+      at fixed permeability puts the paper's three "significant" pairs on top at every
+      evaluation point inside the permeability range all nine pairs share (third-to-fourth
+      gap 0.011 to 0.111 decades), and dlog k does not. It does not reproduce the rest:
+      H2/CO2, the only pair the Conclusions call "minor", comes between place 4 and place 9. The distance
+      between the lines at right angles in the log-log plot (equal scales on both axes) gives the same top three, so the
+      test does not show which measure Robeson used. The two H2/CO2 bounds, drawn crossing in
+      the paper's Fig. 10, cross at alpha = 37.47 on the Table 12 constants, inside the
+      paper's own data range, and at 17.9 when a covering line replaces the printed 2008
+      line. The bound is a dated reference drawn by eye, not a limit: 19 of the 117 points
+      the paper tables as "close to the present empirical upper bound" lie above it (16
+      whatever the rounding), by up to a factor 3.5. Tables 13a/13b reproduce from Table 12
+      (median 0.017 %, one row outside even a generous printing band). The one second route,
+      a covering line re-estimated from the 117 points (which Robeson chose for being close
+      to his line), agrees on the size of the shift at a stated reference (0.086 decades on
+      the well-levered pairs at each pair's geometric-mean selectivity, up to 0.543 across
+      references) and does not reproduce the front-factor share.
     section: H
     status: published
     page: pages/H1.8-robeson-upper-bound/
@@ -6996,9 +7059,9 @@ models:
     phases:
       - gas
     predicts:
-      - the empirical ceiling on fast-gas permeability at a given separation factor, for eleven gas pairs, from the 2008 bound
+      - the 2008 empirical upper bound on fast-gas permeability at a given separation factor, for eleven gas pairs
       - how far each 1991/1994 bound moved by 2008, decomposed into a front-factor part and a slope part at a stated selectivity
-      - the selectivity gain at fixed permeability, which is the measure that reproduces the paper's own ranking of the shifts
+      - the selectivity gain at fixed permeability and the permeability gain at fixed selectivity, which order the pairs differently
       - the selectivity at which a pair's two bounds cross, and whether that lies inside the range of the paper's own data
       - how far any claimed (permeability, selectivity) pair sits from the bound, as P/(k*alpha^n)
       - the transition permeability from solution-diffusion to Knudsen diffusion, reproduced from the bound and a solubility selectivity
@@ -7017,17 +7080,18 @@ models:
       doi: 10.1016/j.memsci.2008.04.030
       note: >
         The PRIOR bounds originate in Robeson (1991), J. Membr. Sci. 62, 165 and Robeson,
-        Burgoyne, Langsam, Savoca & Tien (1994), Polymer 35, 4970. Neither is on disk; neither
-        was consulted. Every prior value on the page is read from the 2008 paper's Table 12
-        block headed "Prior upper bound data (1,2)". The page cannot establish that the 2008
-        restatement is faithful to the originals, and says so wherever a prior value carries a
-        result.
+        Burgoyne, Langsam, Savoca & Tien (1994), Polymer 35, 4970. Every prior value on the page
+        is read from the 2008 paper's Table 12 block headed "Prior upper bound data (1,2)". The
+        digits of the 18 values the 1991 paper prints for nine pairs, in machine-read text, all
+        equal that block. The 1994 values (H2/CO2 and He/CO2) were not checked against their
+        source.
     data:
       tier: 2
       method: >
         Tables 1-13 and the tested prose claims transcribed from digit-scale crops of 300 dpi
         renders of the born-digital PDF, cross-checked against the text layer (382 numeric cells,
-        two readings, no disagreement). No figure digitised.
+        two readings, no disagreement). No figure digitised as a data set: five circles of
+        Fig. 10 were read by eye, and nine 1991 pairs of constants come from machine-read text.
       status: complete
     related: [H1.7, H1.1, H1.9, H1.4, B2.1]
 
@@ -7318,7 +7382,7 @@ models:
       review) and Matros, Catalytic Processes under Unsteady State Conditions, Elsevier (1989) (ref. 20 of the review).
       Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
       them, corrected where marked on the page.
-    related: [D2.6, I1.2, I1.9, J1.11]
+    related: [D2.6, I1.2, I1.9, J1.11, D3.10]
   - id: I1.8
     slug: chemical-looping-combustion-inventory
     title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
@@ -7628,11 +7692,15 @@ models:
 
   - id: J1.5
     slug: ldf-breakthrough
-    title: "Linear driving force and adsorption breakthrough"
+    title: "The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step"
     description: >
-      One number stands in for a whole diffusion equation in most adsorption
-      models. Solving the sphere it approximates shows what the shortcut costs,
-      and exactly when.
+      Many adsorption models replace diffusion inside a particle by one rate, 15 D/r^2
+      times the difference between the surface and the mean loading (Glueckauf 1955). Solving
+      the single sphere shows that the 15 holds when the surface loading changes gradually:
+      a linear rise over a time r^2/D leaves an error of at most
+      0.0082 <!-- claim: ramp_worst_err_T1 --> of the rise. After a sudden step, small or
+      large, the error reaches 0.170 <!-- claim: ldf_worst_abs_err --> of the step. No column
+      is solved.
     section: J
     status: published
     tier: T0
@@ -7648,8 +7716,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    note: "Build as a triptych with J1.6 (analytical) and J1.8 (general rate model)."
-    related: [J1.6, J1.8, J1.10]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -8229,7 +8296,7 @@ models:
       - the surface overpotential distribution in a porous electrode
     pymrm_api: [construct_grad, construct_div, NumJac, stencil_block_diagonals, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
-    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4]
+    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9, J3.27]
 
   - id: J3.5
     slug: single-particle-model
@@ -8271,7 +8338,7 @@ models:
       and no parameter of the shared set. Their own Table IV is context only: the
       property functions of their cell live in cited codes, not the printed
       paper.
-    related: [J3.4, J1.5, B1.1]
+    related: [J3.4, J1.5, B1.1, J3.31]
 
   - id: J3.6
     slug: springer-zawodzinski-gottesfeld
@@ -8302,7 +8369,7 @@ models:
     predicts: [membrane water content profile, net water flux per proton, membrane resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [J3.4, J3.5, J3.2, J3.7, B1.1]
+    related: [J3.4, J3.5, J3.2, J3.7, B1.1, J3.9, J3.27]
 
   - id: J3.7
     slug: bernardi-verbrugge-water-flux
@@ -8370,6 +8437,39 @@ models:
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
     related: [J3.1, J3.6, D3.1, D3.8, C2.1]
+
+  - id: J3.9
+    slug: marangio-pem-electrolyser-pressure
+    title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
+    description: >
+      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. Most of the
+      reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen and the anode stays
+      near atmospheric pressure, and the measured polarisation curves do not identify the loss that carries it. A resolved
+      membrane water balance (electro-osmotic drag, diffusion and Darcy back flow, with a cathode that water can leave but
+      not enter) keeps the membrane fully wet only as long as water leaves at the cathode, which the printed permeability
+      does not support.
+    section: J
+    status: published
+    page: pages/J3.9-marangio-pem-electrolyser-pressure/
+    tier: T2
+    priority: P1
+    structures: [S3, S10]
+    phases: [gas-liquid, liquid-solid]
+    reference:
+      authors: ["Marangio, F.", "Santarelli, M.", "Cali, M."]
+      year: 2009
+      container: "International Journal of Hydrogen Energy 34, 1143-1158"
+      doi: 10.1016/j.ijhydene.2008.11.083
+    also:
+      authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
+      year: 2013
+      container: "International Journal of Hydrogen Energy 38, 4901-4934"
+      doi: 10.1016/j.ijhydene.2013.01.151
+      note: "One row of its Table 6 only (exchange current densities it lists for Marangio et al.)."
+    predicts: [cell voltage against current density, share of each loss in the pressure penalty, membrane water profile and resistance]
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [J3.6, J3.1, H1.7]
 
   - id: J3.10
     slug: shah-vanadium-flow-battery
@@ -8488,6 +8588,66 @@ models:
         doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative point only, as provisional.
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
+
+  - id: J3.31
+    slug: lifepo4-shrinking-core-electrode
+    title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
+    description: >
+      The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
+      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
+      where the order reverses up to a 2.5 V cut-off (the paper says that removing the contact and matrix
+      resistances helps mainly at high power, p. A1525). It checks the known closed form for one particle with a
+      pseudo-steady shell against the
+      resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
+      solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
+      matrix conductivity from the paper's own figures.
+    section: J
+    status: published
+    page: pages/J3.31-lifepo4-shrinking-core-electrode/
+    tier: T1
+    priority: P2
+    structures: [S12, S8, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Srinivasan, V.", "Newman, J."]
+      year: 2004
+      container: "Journal of The Electrochemical Society 151(10) A1517-A1529"
+      doi: 10.1149/1.1785012
+    predicts:
+      - utilisation and core radius of a particle with a moving phase boundary at constant current
+      - discharge curves and capacity of the electrode at six currents, with the resolved front and the pseudo-steady shell
+      - capacity won back when the diffusivity is doubled or the ohmic resistances are halved
+    pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, BlockLayout, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 4, method: digitised, status: partial, note: "model lines of Figs. A1, A2, 4b, 5, 6, 7c and 8 and measured points of Fig. 5, digitised"}
+    note: >
+      The electrode equations are cited in the paper, not printed; the page uses the forms of J3.4. Temperature,
+      separator porosity and salt activity are not printed and are chosen by the page.
+    related: [J3.5, J3.4, J3.17, J3.18, B3.1]
+
+  - id: J3.27
+    slug: zhu-sofc-anode-elementary-chemistry
+    title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
+    description: >
+      The anode-supported solid-oxide cell of Zhu, Kee, Janardhanan, Deutschmann and Goodwin, rebuilt from the paper: 42
+      elementary steps on nickel, dusty-gas transport through the anode, Butler-Volmer charge transfer and a plug-flow
+      fuel channel. The page asks why elementary kinetics and equilibrated reforming give nearly the same total current
+      in the paper's 5 cm channel, and how far they differ before the fuel is used up.
+    section: J
+    status: published
+    page: pages/J3.27-zhu-sofc-anode-elementary-chemistry/
+    tier: T1
+    priority: P2
+    structures: [S2, S3, S9, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Zhu, H.", "Kee, R. J.", "Janardhanan, V. M.", "Deutschmann, O.", "Goodwin, D. G."]
+      year: 2005
+      container: "Journal of The Electrochemical Society 152(12) A2427-A2440"
+      doi: 10.1149/1.2116607
+    predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
+    pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
 
   - id: J4.1
     slug: monod

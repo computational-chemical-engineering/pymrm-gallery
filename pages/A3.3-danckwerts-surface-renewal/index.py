@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Danckwerts surface renewal: the age distribution, and what the √D exponent can and cannot settle"
-# description: "Replace the stagnant film with a surface that is continually torn up and replaced, and k_L becomes √(Ds). The exponent on diffusivity is the falsifiable part, and this paper contains no measurement that could test it."
+# description: "Replace the stagnant film with a surface that is continually torn up and replaced, and k_L becomes √(Ds). The square root survives any distribution of surface ages; a resistance in series, a reagent with its own diffusivity or a thin liquid layer changes it, and this paper contains no measurement that could test it."
 # categories: [sec:A, struct:S4, tier:T0, data:tier6, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -25,6 +25,17 @@
 # # Danckwerts surface renewal
 #
 # **Catalog ID:** `A3.3` · **Structure:** `S4` (1-D transient PDE) · **Tier:** T0
+#
+# **If the liquid at a gas-liquid surface is renewed at random, the absorption
+# coefficient grows as the square root of the gas's diffusivity, where a stagnant
+# film makes it proportional to the diffusivity itself. That square root holds for
+# any distribution of surface ages, and also with a first-order reaction, as long as
+# the liquid is deep and nothing else limits the uptake. A resistance in series, an
+# instantaneous reaction with a reagent that has its own diffusivity, or a liquid
+# layer too thin for the renewal gives another exponent. Danckwerts' paper contains no
+# measurement that could test the square root: his one estimate of the renewal rate
+# comes from absorption coefficients of a single gas in water, which a film of the
+# right thickness fits just as well.**
 #
 # The conventional picture of a gas dissolving into an agitated liquid puts a
 # stagnant film at the interface and lets the solute diffuse across it at steady
@@ -43,12 +54,12 @@
 # Film theory gives $k_L \propto D$; this gives $k_L \propto \sqrt{D}$. That is a
 # discriminating prediction, and it is the reason the page exists.
 #
-# **What this page does.** It reproduces the six numerical statements the paper
-# makes; it solves the transient element problem with pymrm and recovers the
+# **What this page does.** It reproduces six of the numerical statements the
+# paper makes; it solves the transient element problem with pymrm and recovers the
 # paper's closed forms by the paper's own first route; it maps where the
-# $\sqrt{D}$ exponent survives and where it does not; it solves the one case
-# Danckwerts says he could not; and it says plainly that the paper contains no
-# data capable of testing any of it.
+# $\sqrt{D}$ exponent survives and where it does not; it solves directly
+# the one case Danckwerts says he could not; and it says plainly that the paper
+# contains no data capable of testing the exponent.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -86,7 +97,7 @@ from pymrm import describe_bc
 from pymrm.checks import check_jacobian, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (Element, TwoSpeciesElement, age_average, rate,  # this page's model.py
-                   rate_second_order, eq15)
+                   rate_second_order, eq15, e21_decoursey)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 pd.set_option("display.width", 200, "display.max_columns", 20)
@@ -235,6 +246,7 @@ def rel(a, b):
 # | $g$ | gravitational acceleration | 981 cm/s² | **not printed** |
 # | $r, r'$ | first- and second-order rate constants | swept | |
 # | $k_S, k_G/H$ | surface and gas-film coefficients | swept | |
+# | $k_S$, CO₂ and water | apparent surface coefficient, from experiment | about 0.05 cm/s (illustration only) | quoted, p. 1463 |
 #
 # **The constants that are not in the paper.** The falling-film criterion
 # $L = lD\mu/(g\rho d^4)$ is stated with a worked value "about 0.05 (for water)",
@@ -272,9 +284,10 @@ def rel(a, b):
 # against the paper's own arithmetic and against exact solutions, and **nothing on
 # this page is validated against a measurement.**
 #
-# The dataset shipped with the page is the set of numeric statements in the
+# The main dataset shipped with the page is a set of numeric statements from the
 # running text (assumptions, inputs, definitions and computed results), each with
-# the sentence it comes from. It is a target list, not data.
+# the sentence it comes from. It is a target list, not data. A second file of one
+# row holds the experimental $k_S$ that the paper quotes.
 #
 # **Provenance of the transcription.** `pdfimages -list` reports every page of this
 # scan as CCITT-G4 bilevel at **300 ppi native**, so the renders were made at that
@@ -285,25 +298,32 @@ def rel(a, b):
 #
 # **No other page's dataset is loaded.** Nothing here is borrowed from `F3.1`,
 # `F3.5`, `A2.1` or anywhere else, so the cross-page reconciliation rule has
-# nothing to bite on. The only numbers on the page that are not computed by it are
-# the rows of this CSV.
+# nothing to bite on. The numbers on the page that are not computed by it are the
+# rows of these two files and the water properties named above.
 #
-# **The one row that touches an experiment, and why it cannot help.** The renewal
-# rate $s \sim 5$ s⁻¹ is inferred from published $k_L$ for CO₂ and water in packed
+# **Two rows touch an experiment, and neither can help.** The first is an apparent
+# surface-resistance coefficient $k_S$ for CO₂ and water, "ca. 0.05 cm. per second",
+# which Danckwerts quotes from Higbie (1935, not on disk) and says "requires
+# confirmation". It measures a resistance beside the liquid's own, not the exponent
+# of the liquid. The second is the renewal
+# rate $s \sim 5$ s⁻¹, inferred from published $k_L$ for CO₂ and water in packed
 # towers, cited to Perry's *Chemical Engineers' Handbook* (1941). Those $k_L$
 # values are not printed here and the handbook is not on disk. **That $s$ comes
 # from inverting $k_L = \sqrt{Ds}$, the very relation one would want to test, is
 # an inference, and is flagged as one here**, like $\mu$, $\rho$ and $g$ in the
 # falling-film check: the paper says only "tentative values of $s$, calculated from
-# published values of $k_L$", without writing the step down. Eq. 8 is the only
-# relation in the article connecting the two, and *What pymrm adds* runs the
-# inversion back to the $k_L$ it implies. It is still an inference.
+# published values of $k_L$", without writing the step down. It is a strong inference:
+# the paper identifies $\sqrt{Ds}$ with $k_L$ at eqs. 5 and 8, and says on p. 1463 that
+# $s$ "might be determined from measurements of $k_L$". *What pymrm adds* runs the
+# inversion back to the $k_L$ it implies.
 
 # %%
 printed = load_data("danckwerts-1951-printed-numbers.csv", page=PAGE).set_index("id")
 meta = load_meta("danckwerts-1951-printed-numbers.csv", page=PAGE)
 print(cite_data(meta))
 display(printed[["journal_page", "quantity", "printed_value", "units"]])
+quoted = load_data("danckwerts-1951-quoted-experiment.csv", page=PAGE).set_index("id")
+display(quoted[["journal_page", "quantity", "printed_value", "units"]])
 
 # The paper's own values, read from the CSV rather than retyped.
 P = {k: float(printed.loc[k, "printed_value"]) for k in printed.index}
@@ -312,6 +332,7 @@ th_1h = 3600.0                   # 1 hour, the exposure the paper quotes, s
 frac_pen = P["depth_fraction"]   # the 1/100 that defines "depth of penetration"
 print(f"D = {D_w:g} cm2/s, depth-of-penetration fraction = {frac_pen:g}, "
       f"{len(printed)} printed statements")
+kS_CO2 = float(quoted.loc["k_S_CO2_water", "printed_value"])   # cm/s, apparent, from experiment
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -472,6 +493,11 @@ def R_series(D_, kS, kS_exponent=0.0):
     return 1 / (1 / np.sqrt(D_ * s) + 1 / (kS * D_ ** kS_exponent))
 
 
+def n_instantaneous(c0p, Dp_exponent=0.0):
+    """Exponent of eq. 15 in D at D = D' = 1; D' is held fixed, or varied as D**Dp_exponent."""
+    return local_exponent(lambda D_: eq15(cstar, c0p, D_, D_ ** Dp_exponent, s)[0], 1.0)
+
+
 thc = 1.0                                   # uniform age distribution on (0, theta_c)
 a_w, s_a = np.array([0.6, 0.3, 0.1]), np.array([0.5, 3.0, 20.0])   # a patchwork
 R21_uniform = lambda D_: 2 * np.sqrt(D_ / (np.pi * thc))           # eq. 21, phi = 1/theta_c
@@ -484,7 +510,11 @@ exp_rows = [
     ("12", f"first-order reaction r/s = {RR:g}, at fixed r",
      local_exponent(lambda D_: np.sqrt(D_ * (RR + s)), 1.0)),
 ] + [("10, 11", f"series surface resistance k_S/sqrt(Ds) = {kk:g}",
-      local_exponent(lambda D_, kk=kk: R_series(D_, kk), 1.0)) for kk in (0.1, 1.0, 10.0)]
+      local_exponent(lambda D_, kk=kk: R_series(D_, kk), 1.0)) for kk in (0.1, 1.0, 10.0)
+] + [("6", f"eddy-diffusion resistance beneath, k_E/sqrt(Ds) = {kk:g}",   # eq. 6 has eq. 10's form
+      local_exponent(lambda D_, kk=kk: R_series(D_, kk), 1.0)) for kk in (0.1, 1.0)
+] + [("15, 16", f"instantaneous reaction, c_o'/c* = {q:g}, D varied at fixed D', at D = D'",
+      n_instantaneous(q)) for q in (1.0, 3.0, 10.0)]
 expo = pd.DataFrame(exp_rows, columns=["eq.", "system", "n"])
 print(expo.to_string(index=False, formatters={"n": "{:.5f}".format}))
 for _name, _i in (("n_eq8", 1), ("n_eq21_uniform_phi", 2), ("n_eq22_patchwork", 3)):
@@ -493,6 +523,11 @@ for _name, _i in (("n_eq8", 1), ("n_eq21_uniform_phi", 2), ("n_eq22_patchwork", 
                  "the centred difference is exact for a power law up to round-off")
 claims.bound("n_eq10_kS1", exp_rows[6][2], min=0.25 - 1e-9, max=0.25 + 1e-9, basis="theory",
              note="1/2 times the liquid share of the resistance, 1/2 at k_S = sqrt(Ds)")
+claims.value("n_eq6_kE0p1", exp_rows[8][2])
+claims.bound("n_eq6_kE1", exp_rows[9][2], min=0.25 - 1e-9, max=0.25 + 1e-9, basis="theory",
+             note="1/2 times the surface layer's share of the resistance, 1/2 at k_E = sqrt(Ds)")
+for _name, _i in (("n_eq15_c0p1", 10), ("n_eq15_c0p3", 11), ("n_eq15_c0p10", 12)):
+    claims.value(_name, exp_rows[_i][2], rtol=1e-3)
 print("Exponents of eqs. 8, 21 and 22 within 1e-9 of 1/2, and of eq. 10 at k_S = sqrt(Ds) "
       f"within 1e-9 of 1/4 (here {max(abs(exp_rows[i][2] - 0.5) for i in (1, 2, 3)):.0e} "
       f"and {abs(exp_rows[6][2] - 0.25):.0e})")
@@ -593,32 +628,55 @@ display(Markdown(
     f"{claims['n_eq25_uniform_phi_min']:.3f} to {claims['n_eq25_uniform_phi_max']:.3f} "
     f"across the sweep, never $\\tfrac12$ and never constant."))
 
+# %%
+display(Markdown(rf"""
+**So the exponent survives a change of the age distribution, and little else.** A
+different age distribution, a patchwork of renewal rates and a first-order reaction at
+fixed $r$ all leave $n = \tfrac12$, because $\sqrt{{D}}$ factors straight out. Three
+things break it.
+
+* A **resistance in series** that does not itself depend on $D$: a gas film, an
+  interfacial resistance, or the eddy-diffusion resistance beneath the surface of eq. 6.
+  The paper treats all three (eqs. 6, 9 to 11, 14, 18, 25, 26 and 37 to 39). They pull $n$
+  towards 0: with eq. 6 it is {claims['n_eq6_kE1']:.2f} at $k_E = \sqrt{{Ds}}$ and
+  {claims['n_eq6_kE0p1']:.3f} at a tenth of that. In eq. 25, where the age distribution is
+  not exponential, they destroy the power law entirely.
+* A **reagent with its own diffusivity**. In eqs. 15 and 16, with the gas's $D$ varied
+  at fixed $D'$ and fixed $s$, the exponent at $D = D'$ is
+  {claims['n_eq15_c0p1']:.3f}, {claims['n_eq15_c0p3']:.3f} and
+  {claims['n_eq15_c0p10']:.3f} at $c_o'/c^*$ = 1, 3 and 10, with no series resistance at
+  all. As the excess of reagent grows the rate tends to $c_o'\sqrt{{D's}}$, the supply
+  of reagent to a reaction plane close to the surface, in which $D$ does not appear. If
+  $D'$ varies together with $D$ the exponent is $\tfrac12$ again.
+* A **liquid layer over a well-mixed bulk, thin enough to reach steady state** (*What
+  pymrm adds 3*), which pulls $n$ up towards 1.
+"""))
+
 # %% [markdown]
-# **So the exponent is robust to the thing the paper worries about, and fragile
-# to the thing it does not dwell on.** Every complication *inside* the liquid (a
-# different age distribution, a patchwork of renewal rates, a first-order reaction
-# at fixed $r$) leaves $n = \tfrac12$ untouched, because $\sqrt{D}$ factors
-# straight out of eqs. 21 and 22. What breaks it is a **resistance in series** with
-# the liquid: a gas film, an interfacial resistance, or (below) a liquid layer thin
-# enough to reach steady state. Those pull $n$ down towards 0 or up towards 1, and
-# in eq. 25 they destroy the power law entirely.
-#
 # **The rows at exactly $\tfrac12$ are algebra**, registered as structural: they
 # cannot fail and are evidence for nothing about the numerics. The rows that move
 # carry the information, and what they say is that an exponent measurement is only
-# interpretable when the liquid-side resistance dominates.
+# interpretable when the resistance of the surface layer dominates and any reagent's
+# own diffusivity is known.
 
 # %% [markdown]
 # ## Validation
 #
-# Five things are checked: the six numerical statements the paper makes, the
+# Five things are checked: six of the numerical statements the paper makes, the
 # printed closed form of eq. 36 against a quadrature of eq. 31, the transcription
 # of eqs. 16 and 17, the convergence of the element in **both** axes with the
 # closed-form deviations decomposed into grid and step error, and the two readings
 # of the surface flux. Under *What pymrm adds* the second-order solver gets the
 # same treatment, plus a case whose answer is known exactly.
 #
-# ### 1. Every number the paper prints
+# ### 1. Six numbers the paper prints
+#
+# The CSV holds five more stated results. The threshold of eq. 36 is recomputed in
+# section 2, and the 10 % error bound that goes with it is tested in *What pymrm adds 1*.
+# The renewal rate $s \sim 5$ s⁻¹ rests on $k_L$ values the paper does not print, so it
+# cannot be recomputed. The two 5 % bounds (a falling film against a stagnant liquid for
+# $L < 0.1$, and $\psi_2$ against $\psi_1$ at $r'c^*\theta = 0.05$) are used as
+# printed and not recomputed here.
 
 # %%
 MU_W, RHO_W, G_CGS = 0.01, 1.0, 981.0     # water and g, CGS: NOT printed in the paper
@@ -665,7 +723,7 @@ print(pd.DataFrame([
     index=False, formatters={"recomputed": "{:.4f}".format}))
 
 display(Markdown(f"""
-All six reproduce, and three of them are looser than they look, which is worth
+These six reproduce, and three of them are looser than they look, which is worth
 stating rather than rounding away.
 
 * The **saturated layer** comes out at **{layer_mm():.3f} mm** against "about 2 mm",
@@ -1029,7 +1087,11 @@ display(Markdown(
 # result, and bounds the error with eq. 36.
 #
 # `TwoSpeciesElement` in `model.py` solves the coupled nonlinear pair directly, so
-# the bound can be measured instead of assumed. The state is `(n_x, 2)`, fields
+# the bound can be measured instead of assumed. The case was not left open in the
+# literature: DeCoursey (*Chem. Eng. Sci.* **29**, 1867, 1974) gave an explicit
+# approximation for exactly this model, his Eq. 21, which is compared with the solver
+# below, and [`F3.3`](../F3.3-decoursey-danckwerts-enhancement/) tests it against the
+# exact model over his grid. The state is `(n_x, 2)`, fields
 # last; the diffusion operator with one diffusivity per field
 # (`construct_coefficient_matrix` on the faces) is assembled once; each age step is
 # one `newton` solve with the analytic Jacobian of the pointwise source, a 2×2 block
@@ -1131,6 +1193,23 @@ def err_raw(c0p):
 C0P_10 = brentq(lambda c: err_full(c) - LEVEL, 0.7, 1.0, xtol=1e-4)
 claims.value("so_10pct_point_c0p_over_cstar", C0P_10, rtol=0.01)
 claims.value("eq36_conservative_factor", ratio_star / C0P_10, rtol=0.01)
+
+
+def err_dec(c0p, q_power=2):
+    """Error of eq. 12 in % at r'c_o'/s = 1, D' = D, with DeCoursey's Eq. 21 as the rate."""
+    return pct(np.sqrt(D * s) * e21_decoursey(1.0, 1.0 + c0p, q_power))
+
+
+def dec_10pct_point(q_power=2):
+    """c_o'/c* at which Eq. 21 puts the error at 10 %."""
+    return brentq(lambda c: err_dec(c, q_power) - LEVEL, 0.3, 3.0, xtol=1e-12)
+
+
+claims.value("dec21_err_at_50_pct", err_dec(50.0), rtol=0.01)
+claims.value("dec21_10pct_point", dec_10pct_point(), rtol=0.01)
+print(pd.DataFrame([(q, pct(SWEEP[q]["full"]), err_dec(q)) for q in SWEEP],
+                   columns=["c_o'/c*", "error of eq. 12, pymrm (%)", "same, DeCoursey Eq. 21 (%)"]
+                   ).to_string(index=False, float_format="{:+.4f}".format))
 display(Markdown(f"""
 **Danckwerts' 10 % bound holds and is conservative.** At his own illustrative point
 ($r'c_o'/s = 1$, $c_o'/c^* = 50$) the pseudo-first-order substitution is in error by
@@ -1148,7 +1227,12 @@ at {C0P_10:.3f}, a factor of **{claims['eq36_conservative_factor']:.0f}** in the
 ratio. Read the other way, at $r'c_o'/s = 1$, where "diffusion and reaction play
 roughly equal parts" (the regime he says interest centres on), the substitution he
 offers as a last resort is within 10 % for any reagent excess above {C0P_10:.2f} and
-within 1 % once the excess is a few tens.
+within 1 % once the excess is a few tens. The factor belongs to that one value of
+$r'c_o'/s$.
+
+DeCoursey's explicit Eq. 21 is an approximate second route to the same error: it gives
+{claims['dec21_err_at_50_pct']:+.3f} % at $c_o'/c^*$ = 50 and puts the 10 % point at
+{claims['dec21_10pct_point']:.2f}.
 """))
 
 # %% [markdown]
@@ -1218,7 +1302,12 @@ display(Markdown(
 # element solver can impose the other boundary: a layer of depth $d$ over a
 # well-mixed bulk held at $c_o$, with the surface still renewed at rate $s$.
 #
-# Solving that in Laplace space gives a closed form the paper does not contain,
+# This is the film-penetration model of Toor and Marchello (1958), as given in
+# Froment, De Wilde and Bischoff, *Chemical Reactor Analysis and Design* (2011,
+# p. 355), here with Danckwerts' age distribution. Solving it in Laplace space gives a
+# closed form that Danckwerts' paper does not contain. It is the case $k = 0$ of
+# Eq. 6.4.3-1 in that book (p. 356), which credits it to Huang and Kuo. (The papers
+# of Toor and Marchello and of Huang and Kuo were not read.)
 #
 # $$k_L = \sqrt{Ds}\,\coth\!\left(d\sqrt{s/D}\right)
 #  \;\Longrightarrow\;
@@ -1288,11 +1377,14 @@ the purpose he states it for.
 # The $\sqrt{D}$ exponent is falsifiable and the paper contains nothing that could
 # falsify it. It is worth being exact about why, because "no data" understates it.
 #
-# Danckwerts obtains his one physical number, $s \sim 5$ s⁻¹, from published $k_L$
-# for CO₂ in water. He writes only that they are "calculated from published values
+# The paper quotes two numbers that rest on experiment, both for CO₂ and water: an
+# apparent surface-resistance coefficient $k_S$ of about 0.05 cm/s (p. 1463, from
+# Higbie, 1935) and $s \sim 5$ s⁻¹. The second Danckwerts obtains from published
+# $k_L$. He writes only that they are "calculated from published values
 # of $k_L$"; that the calculation is **the inversion of $k_L = \sqrt{Ds}$** is an
-# inference (eq. 8 is the only relation in the paper joining the two, and the
-# number below is what it implies), and it is labelled one rather than asserted.
+# inference (the paper identifies $\sqrt{Ds}$ with $k_L$ at eqs. 5 and 8 and says on
+# p. 1463 that $s$ "might be determined from measurements of $k_L$"; the number below is
+# what that implies), and it is labelled one rather than asserted.
 # Film theory fits the same single measurement exactly as well, by inverting
 # $k_L = D/x_L$. Both models have one free parameter and one datum: **both
 # residuals are zero, for any $k_L$ whatever.** No amount of care with a single
@@ -1311,6 +1403,15 @@ xL_film_um = D_w / kL_implied * 1e4                 # micrometres
 claims.value("kL_implied_by_s5_cm_s", kL_implied)
 claims.value("xL_film_equivalent_um", xL_film_um)
 claims.value("D_ratio_needed_3sigma_5pct", ratio_needed(0.05))
+
+
+def n_with_kS(kS_exponent=0.0):
+    """Exponent of eq. 10 in D at the paper's D and s with the quoted k_S (cm/s)."""
+    f = lambda D_: 1 / (1 / np.sqrt(D_ * s_paper) + 1 / (kS_CO2 * (D_ / D_w) ** kS_exponent))
+    return local_exponent(f, D_w)
+
+
+claims.value("n_eq10_kS_CO2_water", n_with_kS())
 print(pd.DataFrame([(e, ratio_needed(e)) for e in (0.02, 0.05, 0.10, 0.20)],
                    columns=["1 sigma scatter on k_L", "D2/D1 needed for a 3 sigma separation"]
                    ).to_string(index=False, float_format="{:.2f}".format))
@@ -1318,7 +1419,10 @@ display(Markdown(f"""
 At $s$ = {s_paper:g} s⁻¹ and $D$ = {D_w:g} cm²/s the implied coefficient is
 $k_L$ = **{kL_implied:.3e} cm/s**, and the film thickness that reproduces the same number
 is $x_L$ = **{xL_film_um:.1f} µm**. Two models, two fitted constants, one measurement,
-zero residual each.
+zero residual each. With the quoted $k_S$ of about {kS_CO2:g} cm/s in series, and taken as
+independent of $D$, eq. 10 puts the exponent at **{claims['n_eq10_kS_CO2_water']:.2f}**
+instead of 0.50, so even the predicted value depends on a resistance that he says
+"requires confirmation".
 
 Separating them needs at least two solutes at the same hydrodynamics, which is precisely
 the comparison Danckwerts recommends ("$k_L$ should be proportional to $\\sqrt{{D}}$ for a
@@ -1433,6 +1537,13 @@ brk(_lab, "space_err_n400", abs(rel(_GLu["values"][GRID_LADDER.index(NX)], GL["e
 # ---- the exponents and eq. 25
 brk("k_S taken to scale as sqrt(D) (a surface resistance with the liquid's exponent)",
     "n_eq10_kS1", local_exponent(lambda D_: R_series(D_, 1.0, kS_exponent=0.5), 1.0))
+brk("quoted k_S taken to scale as sqrt(D)", "n_eq10_kS_CO2_water", n_with_kS(kS_exponent=0.5))
+_lab = "k_E taken to scale as sqrt(D) (eddy diffusion with the surface layer's exponent)"
+brk(_lab, "n_eq6_kE0p1", local_exponent(lambda D_: R_series(D_, 0.1, kS_exponent=0.5), 1.0))
+brk(_lab, "n_eq6_kE1", local_exponent(lambda D_: R_series(D_, 1.0, kS_exponent=0.5), 1.0))
+_lab = "eqs. 15 and 16 with the reagent's D' varied together with D"
+for _name, _q in (("n_eq15_c0p1", 1.0), ("n_eq15_c0p3", 3.0), ("n_eq15_c0p10", 10.0)):
+    brk(_lab, _name, n_instantaneous(_q, Dp_exponent=1.0))
 _lab = "eq. 25 exponent read as printed, k_G^2 theta/(H D)"
 brk(_lab, "eq25_collapse_to_eq9",
     abs(rel(eq25(1.0, H * kk, H, phi_exp, 200.0, H_squared=False), eq9(kk))))
@@ -1527,6 +1638,9 @@ _lab = f"10 % point root-found on the raw march ({NX2} cells, n_t = {NT2})"
 _c10_raw = brentq(lambda c: err_raw(c) - LEVEL, 0.7, 1.0, xtol=1e-4)
 brk(_lab, "so_10pct_point_c0p_over_cstar", _c10_raw)
 brk(_lab, "eq36_conservative_factor", ratio_star / _c10_raw)
+_lab = "DeCoursey's Eq. 21 with E_a - 1 not squared under M^2/4"
+brk(_lab, "dec21_err_at_50_pct", err_dec(50.0, q_power=1))
+brk(_lab, "dec21_10pct_point", dec_10pct_point(q_power=1))
 _lab = "eq. 16 with erf and erfc swapped, as the instantaneous-limit target"
 _sw = [abs(100 * rel(o["full"], eq15(cstar, c0p, 1.0, Dp, 1.0, swap=True)[0]))
        for (Dp, c0p), (o, _, _) in inst.items()]
@@ -1571,10 +1685,11 @@ print("rows that do not fail their claim: "
 # - eq. 36's closed form: a quadrature of eq. 31;
 # - eq. 25 with $H^2$: eq. 9.
 #
-# The error of the pseudo-first-order substitution at finite $c_o'/c^*$, its 10 %
-# point, and the instantaneous-limit residue at finite $r'c_o'/s$ have **no** second
-# route: they rest on the second-order solver, checked at the two limits above and
-# refined in both axes. The two readings of the surface flux are one solution read
+# The error of the pseudo-first-order substitution at finite $c_o'/c^*$ and its 10 %
+# point have an **approximate** second route, DeCoursey's Eq. 21, tabulated beside
+# the solver above; [`F3.3`](../F3.3-decoursey-danckwerts-enhancement/) solves the same
+# exact model over his grid. The instantaneous-limit residue at finite $r'c_o'/s$
+# rests on the second-order solver, refined in both axes. The two readings of the surface flux are one solution read
 # twice.
 #
 # **Which parts are pymrm.** The diffusion operators and their boundary terms
@@ -1601,7 +1716,7 @@ print("rows that do not fail their claim: "
 # **Things to carry across, and one not to.**
 #
 # 1. **Step in $w = \sqrt\theta$.** $\theta_j = (j\Delta w)^2$ has one knob and
-#    halving it halves every step, so a step ladder is a clean refinement.
+#    halving it halves the step at every age, so a step ladder is a clean refinement.
 # 2. **Integrate the transform by parts onto the cumulative uptake.** $R = s^2\int
 #    e^{-s\theta}Q\,d\theta$ with $Q(0) = 0$ removes the singularity at the origin
 #    and needs no small-age asymptote.
@@ -1616,15 +1731,15 @@ print("rows that do not fail their claim: "
 #    in the age step the grid error is what is left, here and in the second-order
 #    solver, whose sharp reaction zone needs the grid extrapolated too.
 # 6. **Do not reuse $s$.** It is not a property of the fluid. Danckwerts says it
-#    must be measured per system, and everything on this page that touches a
-#    physical number goes through it.
+#    must be measured per system, and the $k_L$ in cm/s on this page goes
+#    through it.
 #
 # **Related pages.** [`F3.1`](../F3.1-hatta-regimes/) solves the same
 # reaction-diffusion competition in a *steady film* and is the natural comparison
 # for the enhancement factors here; [`F3.5`](../F3.5-co2-amine-absorption/) does it
-# with a seven-species reversible network. [`A2.3`](../A2.3-taylor-aris-dispersion/)
-# and [`J1.5`](../J1.5-ldf-breakthrough/) are the other two pages built on a
-# transient-response-averaged-over-a-distribution structure.
+# with a seven-species reversible network.
+# [`F3.3`](../F3.3-decoursey-danckwerts-enhancement/) solves the second-order reaction
+# under this page's surface renewal and tests DeCoursey's explicit formula for it.
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) is the other Danckwerts page and
 # is unrelated to this one. [`A3.1`](../A3.1-whitman-two-film/) (Whitman) and
 # [`A3.2`](../A3.2-higbie-penetration/) (Higbie) are the two competitors named in

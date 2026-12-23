@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Voorhies' coking law: carbon on catalyst keeps time, not throughput"
-# description: "The 1945 origin of C_c = A·theta^n, its two printed tables quantified: over a fourfold feed-rate range carbon on catalyst moves with feed rate at an exponent near zero, with standard errors, while carbon on feed moves at about minus one; the printed algebra chain (2)+(3)+(4)->(5) reproduced by two routes; the printed temperature-doubling claim measured per catalyst; and the nomenclature K = A^2 shown inconsistent with the paper's own eq. (8)."
+# description: "The 1945 origin of C_c = A·theta^n, its two printed tables quantified: at a two-hour cracking period carbon on catalyst is nearly independent of feed rate, with standard errors and 95 % intervals, and far from the exponent expected if it followed the oil passed; the size of the deposit differs between the paper's own two fixed-bed studies, so both constants must be fitted on the unit in hand; the printed algebra chain (2)+(3)+(4)->(5) reproduced by two routes; the printed temperature-doubling claim measured per catalyst; and the nomenclature K = A^2 shown inconsistent with the paper's own eq. (8)."
 # categories: [sec:B, struct:S1, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-08-08
 # ---
@@ -25,6 +25,18 @@
 # # Voorhies' coking law: carbon on catalyst keeps time, not throughput
 #
 # **Catalog ID:** `B2.1` · **Structures:** `S1` · **Tier:** T0
+#
+# **In fixed-bed catalytic cracking, the carbon left on the catalyst after a given time is
+# nearly independent of how fast the oil is fed. In Voorhies' two tables, at a two-hour period,
+# the feed-rate exponent of carbon on catalyst is +0.022 ± 0.022
+# (one standard error, 32 runs) for a gas oil over a twofold range of feed rate, with temperature
+# allowed for, and -0.042 ± 0.029 (one standard error, 8 runs)
+# for two pure compounds over a fourfold range; a deposit that followed the oil passed, at the
+# paper's own time exponent, would give 0.44. With time the carbon grows as a power, with printed
+# exponents of 0.41 and 0.44 in fixed beds and 0.38 and 0.53 in fluid
+# cracking, that this page quotes and does not test. Two fixed-bed studies in the paper differ by
+# a factor 1.82 in the deposit at the same nominal conditions, and the paper does not say why.
+# Fit both constants to your own unit, over the times you need.**
 #
 # Every deactivation model that writes coke as a function of time-on-stream,
 # including the Froment–Bischoff reactor model of
@@ -40,13 +52,13 @@
 # itself: *"For all the data examined, the amount of carbon deposited on the
 # catalyst at given conditions is, within limits, independent of the hydrocarbon
 # feed rate."* Push twice the oil over the same catalyst for the same two hours
-# and you get the same carbon on the catalyst, the deposit keeps time, not
+# and you get nearly the same carbon on the catalyst: the deposit keeps time, not
 # throughput.
 #
 # That is the non-obvious claim, and the paper prints the tables that carry it.
 # This page quantifies what the printed word "independent" amounts to (a
-# feed-rate exponent with its standard error, against the competing hypothesis at
-# exponent $+1$), shows that the paper's two carbon columns are one measurement
+# feed-rate exponent with its standard error, against the competing hypothesis that
+# the deposit follows the oil passed), shows that the paper's two carbon columns are one measurement
 # seen twice (so the claim gets exactly one test per table, not two), reproduces
 # the printed conversion–feed-rate–time algebra by two routes, measures the
 # temperature-doubling claim per catalyst with its standard errors, and settles a
@@ -120,6 +132,9 @@ def say(text, V=None, **kw):
 # the printed constants of the paper, read once: every number the text states about them is filled from here
 pc = load_data("voorhies-1945-printed-constants.csv", page=PAGE)
 K = dict(zip(pc.item_id, pc.printed_value.astype(float)))
+# two later exponents, quoted from Froment, De Wilde and Bischoff (2011), Chemical Reactor Analysis
+# and Design, p. 552: cracking of a light East Texas gas oil, Eberly et al. (1966), falling with time
+K.update(eberly_n_early=0.77, eberly_n_late=0.55)
 
 # %% [markdown]
 # ## Background
@@ -133,16 +148,14 @@ K = dict(zip(pc.item_id, pc.printed_value.astype(float)))
 # prints **"ALEXIS VOORHIES, JR."**; the catalogue's "Voorhies, A." lacks the
 # Jr., and this page carries it. The scan is CCITT-G4 bilevel at 300 ppi native;
 # every numeral on this page was read from cropped native-resolution renders at
-# digit scale, never from the text layer. (The neighbouring `B1.7` Mears file on
-# disk opens with the tail of another paper discussing "the Voorhies (1945)
-# relationship", a standing reminder in this repository that a first-page
-# glance is not an identification.)
+# digit scale, never from the text layer.
 #
 # **What the paper does.** It observes that for fixed-bed and fluid catalytic
 # cracking alike, carbon-on-catalyst follows $C_c = A\theta^n$ with $n$ in a
 # narrow band and $A$ specific to catalyst, feed stock and temperature; that at a
-# fixed residence time the deposit is nearly independent of feed rate; and it
-# then chains its two fitted correlations into a working relation between
+# fixed residence time the deposit is nearly independent of feed rate, which it
+# ascribes to "a fortuitous balance between the carbonizing tendencies of the
+# unconverted feed and the total products of reaction" (p. 320); and it then chains its two fitted correlations into a working relation between
 # conversion, feed rate and cracking-period length (its eq. 5), the practical
 # payoff, "applied to the commercial-scale units". A closing hypothesis reads
 # the low temperature coefficient as diffusion control through the deposit
@@ -183,7 +196,7 @@ K = dict(zip(pc.item_id, pc.printed_value.astype(float)))
 # catalyst", $\theta$ = "catalyst residence time, minutes", $A$ = "constant,
 # depending on catalyst, feed stock, and temperature", and $n$ = "constant,
 # depending **only slightly** on catalyst, feed stock, temperature" (emphasis
-# added, that asymmetry is measured below). For fixed-bed cracking $\theta$ is
+# added; what the paper's own runs say about that asymmetry is in results section 5). For fixed-bed cracking $\theta$ is
 # the length of the process period since the last regeneration.
 #
 # **The four fitted instances**, as printed:
@@ -196,7 +209,9 @@ K = dict(zip(pc.item_id, pc.printed_value.astype(float)))
 # | (7) | $C_c = 0.24\,\theta^{0.53}$ | Tinsley gas oil, synthetic catalyst, 950 °F | fluid |
 #
 # (Eq. 2 prints its subscript with a filled counter, the ink reads "$C_.$",
-# but its restatements on pp. 321 and 322 print $C_c$ unambiguously.)
+# but its restatements on pp. 321 and 322 print $C_c$ unambiguously. The temperature
+# range of eq. 6 is the one printed with it on p. 322; p. 321 prints 900–925 °F for the
+# same study.)
 #
 # **The carbon-yield correlation** (p. 321), for the same runs as eq. (2):
 #
@@ -243,8 +258,11 @@ K = dict(zip(pc.item_id, pc.printed_value.astype(float)))
 # successive regeneration", carbon determined from the regeneration gases; and
 # (ii) the **Table I/II study**, a small-scale fixed-bed unit, a *fresh batch
 # of catalyst every run*, carbon by combustion of the discharged catalyst.
-# Same oil, same nominal temperature, different units and batches; the measured
-# gap between their $A$ values is one of the results below.
+# Both used an East Texas gas oil and a synthetic catalyst at 850 °F nominal; the
+# batches differ, and the paper does not say whether the oil or the unit was the same.
+# Study (i) varied the time (Fig. 1), so it fixes both constants of eq. (2); the
+# tables of study (ii) hold one time, so they fix a deposit and no exponent. The
+# measured gap between the two deposits is one of the results below.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -267,6 +285,13 @@ say(r"""| quantity | value | provenance |
 """, c3_mant=K["eq3_coeff"] * 1e5, **K)
 
 # %% [markdown]
+# **The per cent on catalyst.** The paper does not say whether its per cent is of the
+# clean or of the coked catalyst. This page reads it as printed in eq. (4), carbon per
+# unit weight of catalyst charged, which is the clean catalyst. The other reading is
+# computed beside it wherever it matters: results sections 2 (drift of the implied
+# ratio), 4 (doubling interval) and 5 (the two campaigns). It hardly moves the
+# feed-rate exponents of section 1.
+#
 # **Conventions.** Feed-rate exponents are $m \equiv d\ln C/d\ln U$ at fixed
 # $\theta$ (and nominally fixed $T$), by least squares of $\ln C$ on $\ln U$ on the
 # printed rows, with the standard error of $m$ from the scatter of those rows;
@@ -502,6 +527,12 @@ GLYPH_ALTERNATIVE = 1.0     # the other reading of the glyph that prints 1.1
 U_WIN, TH_WIN = (0.3, 1.2), (30.0, 240.0)
 # window in which the hypothesis' invariant is evaluated (a choice)
 TH_LO, TH_HI = 10.0, 300.0
+# the run flagged as a possibly faulty point: its feed rate (v/v/hr) and period (min) in Fig. 4
+FAULTY_U, FAULTY_TH = 1.2, 60.0
+FAULTY_CF_EYE = 1.8     # its carbon on feed, wt %, read by eye in Fig. 3; enters no calculation
+# times (min) of the fitted points, read by eye for the text only: the first of eq. (2) and the last of
+# eq. (1) in Fig. 1, and a time after the last point of the two fluid studies in Fig. 5
+FIG_EQ2_FIRST_MIN, FIG_EQ1_LAST_MIN, FIG_FLUID_BEFORE_MIN = 15.0, 20.0, 10.0
 V_MAX = 100.0   # volume per cent conversion cannot exceed 100
 N_U, N_TH = 7, 8   # grid of the numeric route of eq. (5)
 
@@ -539,6 +570,8 @@ def study(t1, t2, K, *, tsign=1.0, xtol=1e-12, ode_rtol=1e-10, refuse=False):
     R["m_cat_group_max"] = sl.m_cat.max()
     R["m_feed_group_min"], R["m_feed_group_max"] = sl.m_feed.min(), sl.m_feed.max()
     R["m_cat_closer_to_zero_ratio_min"] = ((1 - sl.m_cat).abs() / sl.m_cat.abs()).min()
+    # the same comparison with C_c ~ (U theta)^n: the deposit follows the oil passed at eq. (2)'s exponent
+    R["m_cat_closer_to_zero_than_n_ratio_min"] = ((K["eq2_n"] - sl.m_cat).abs() / sl.m_cat.abs()).min()
     R["m_feed_dev_from_minus_one_min_pct"] = 100 * (sl.m_feed + 1).abs().min()
     R["m_feed_dev_from_minus_one_max_pct"] = 100 * (sl.m_feed + 1).abs().max()
     R["m_feed_tableII_cetane"], R["m_cat_tableII_cetane"] = cet.m_feed, cet.m_cat
@@ -567,6 +600,17 @@ def study(t1, t2, K, *, tsign=1.0, xtol=1e-12, ode_rtol=1e-10, refuse=False):
     dists.append((1 - m) / se)
     R["m_cat_pooled_from_one_se_min"] = min(dists)
     X["pooled_dof_II"] = dof
+    # each pooled exponent: its 95 % interval, and its distance from m = n (deposit ~ (U theta)^n)
+    n_low = min(K[k] for k in ("eq1_n", "eq2_n", "eq6_n", "eq7_n"))
+    from_low = []
+    for tag, dof in (("tableI_pooled", X["pooled_dof_I"]), ("tableI_withT", X["withT_dof_I"]),
+                     ("tableII_pooled", X["pooled_dof_II"])):
+        m, se = R[f"m_cat_{tag}"], R[f"m_cat_{tag}_se"]
+        q = student_t.ppf(0.975, dof)
+        R[f"m_cat_{tag}_ci95_low"], R[f"m_cat_{tag}_ci95_high"] = m - q * se, m + q * se
+        R[f"m_cat_{tag}_from_n_se"] = (K["eq2_n"] - m) / se
+        from_low.append((n_low - m) / se)
+    R["m_cat_from_lowest_n_se_min"] = min(from_low)
 
     # ---- 2. the temperature confound, bounded with the paper's own doubling rule -------
     dt2 = {cat: dt2_fit(g.temp_F, g.C_cat_wtpct) for cat, g in t1.groupby("catalyst")}
@@ -592,16 +636,20 @@ def study(t1, t2, K, *, tsign=1.0, xtol=1e-12, ode_rtol=1e-10, refuse=False):
     R["WU_implied_cetane"], R["WU_implied_decalin"] = WU["cetane"].mean(), WU["decalin"].mean()
     R["WU_decalin_over_cetane"] = R["WU_implied_decalin"] / R["WU_implied_cetane"]
     R["WU_within_group_cv_max_pct"] = max(100 * v.std(ddof=0) / v.mean() for v in WU.values())
-    bm, bse = {}, {}
-    for (cat, blk), g in t1.groupby(["catalyst", "block"]):
-        r = WU[f"{cat}{blk}"]
-        bm[(cat, blk)], bse[(cat, blk)] = r.mean(), r.std(ddof=1) / np.sqrt(len(r))
+    # drift of the ratio across the temperature blocks, block 1 over block 4 minus one: as printed, and
+    # with C_cat read as per cent of the coked catalyst and converted to per cent of the clean catalyst
+    def block_drift(cat, coked_basis):
+        mean, sem = {}, {}
+        for blk, g in t1[t1.catalyst == cat].groupby("block"):
+            r = implied_WU(g) / ((1 - g.C_cat_wtpct / 100) if coked_basis else 1.0)
+            mean[blk], sem[blk] = r.mean(), r.std(ddof=1) / np.sqrt(len(r))
+        ratio = mean[1] / mean[4]
+        se = ratio * np.hypot(sem[1] / mean[1], sem[4] / mean[4])
+        return 100 * (ratio - 1), (ratio - 1) / se, (mean[1], mean[4])
+
     for cat in ("natural", "synthetic"):
-        ratio = bm[(cat, 1)] / bm[(cat, 4)]
-        se = ratio * np.hypot(bse[(cat, 1)] / bm[(cat, 1)], bse[(cat, 4)] / bm[(cat, 4)])
-        R[f"WU_block_drift_{cat}_pct"] = 100 * (ratio - 1)
-        R[f"WU_block_drift_{cat}_over_se"] = (ratio - 1) / se
-        X[f"bm_{cat}"] = (bm[(cat, 1)], bm[(cat, 4)])
+        R[f"WU_block_drift_{cat}_pct"], R[f"WU_block_drift_{cat}_over_se"], X[f"bm_{cat}"] = block_drift(cat, False)
+        R[f"WU_block_drift_{cat}_clean_basis_pct"], R[f"WU_block_drift_{cat}_clean_basis_over_se"], _ = block_drift(cat, True)
     # half-digit rounding of the printed cells, row by row, from their own decimals
     def allowance(df, hu_cat, hu_feed):
         uC, uF = hu_cat.loc[df.index], hu_feed.loc[df.index]
@@ -709,6 +757,8 @@ def study(t1, t2, K, *, tsign=1.0, xtol=1e-12, ode_rtol=1e-10, refuse=False):
     R["faulty_point_online_Cf_wtpct"] = K["eq3_coeff"] * V36 ** K["eq3_exp"]
     R["faulty_point_excess_ratio"] = R["faulty_point_implied_Cf_wtpct"] / R["faulty_point_online_Cf_wtpct"]
 
+    R["faulty_point_eq5_V_pct"] = pr[0] / (FAULTY_U ** pr[1] * FAULTY_TH ** pr[2])
+
     # ---- 5. the temperature coefficient ---------------------------------------------------
     for cat, key in (("natural", "natural"), ("synthetic", "synthetic")):
         g = t1[t1.catalyst == cat]
@@ -766,6 +816,7 @@ def study(t1, t2, K, *, tsign=1.0, xtol=1e-12, ode_rtol=1e-10, refuse=False):
     R["K_numeric_tolerance_shift"] = max(abs(ode_ratio(Kprinted, ode_rtol / 100) - R["K_printed_numeric_overshoot"]),
                                          abs(ode_ratio(Khalf, ode_rtol / 100) - ode_ratio(Khalf, ode_rtol)))
     npr = {k: K[k] for k in ("eq1_n", "eq2_n", "eq6_n", "eq7_n")}
+    R["n_eq1"], R["n_eq2"] = npr["eq1_n"], npr["eq2_n"]
     R["n_printed_min"], R["n_printed_max"] = min(npr.values()), max(npr.values())
     R["fb_range_matches_printed"] = bool(min(npr.values()) == fb_lo and max(npr.values()) == fb_hi)
     drift = {}
@@ -777,12 +828,33 @@ def study(t1, t2, K, *, tsign=1.0, xtol=1e-12, ode_rtol=1e-10, refuse=False):
     X["drift_best_eq"] = min(drift, key=drift.get)
     R["hypothesis_drift_worst_pct"] = max(drift.values())
     R["hypothesis_drift_best_pct"] = min(drift.values())
-    # A is local, n is portable: the two campaigns of the paper
+    # the deposits of the two campaigns of the paper at the one residence time they share
     R["eq2_prediction_at_120min_wtpct"] = K["eq2_A"] * theta ** K["eq2_n"]
     blk = t1[(t1.catalyst == "synthetic") & (t1.block == 2)]
     R["A_campaign_gap_ratio"] = blk.C_cat_wtpct.mean() / R["eq2_prediction_at_120min_wtpct"]
     As = [K[k] for k in ("eq1_A", "eq2_A", "eq6_A", "eq7_A")]
-    R["A_span_factor"] = max(As) / min(As)
+    R["n_campaign_if_A_kept"] = float(np.log(blk.C_cat_wtpct.mean() / K["eq2_A"]) / np.log(theta))
+    R["catalyst_density_ratio_campaigns"] = 1 / K["eq4_density_ratio"] / R["WU_implied_synthetic"]
+    # the other reading of the printed per cent: C_cat of the tables as per cent of the coked catalyst
+    clean = lambda df: df.assign(C_cat_wtpct=df.C_cat_wtpct / (1 - df.C_cat_wtpct / 100))
+    c1, c2 = clean(t1), clean(t2)
+    R["catalyst_density_ratio_clean_basis"] = 1 / K["eq4_density_ratio"] / implied_WU(c1[c1.catalyst == "synthetic"]).mean()
+    R["campaign_gap_clean_basis"] = c1.loc[blk.index].C_cat_wtpct.mean() / R["eq2_prediction_at_120min_wtpct"]
+    R["m_cat_clean_basis_shift_max"] = max(
+        abs(pooled_slope(c1, ["catalyst", "block"])[0] - R["m_cat_tableI_pooled"]),
+        abs(pooled_slope(c1, ["catalyst", "block"], with_T=True)[0] - R["m_cat_tableI_withT"]),
+        abs(pooled_slope(c2, "feed")[0] - R["m_cat_tableII_pooled"]))
+    for cat in ("natural", "synthetic"):
+        g = c1[c1.catalyst == cat]
+        R[f"doubling_dT_{cat}_clean_basis_F"] = dt2_fit(g.temp_F, g.C_cat_wtpct)[0]
+        bm = np.log(g.C_cat_wtpct).groupby(g.block).mean()
+        dT, se, _ = dt2_fit(g.groupby("block").temp_F.mean(), np.exp(bm))
+        R[f"doubling_{cat}_vs_band_blockmean_clean_basis_se"] = (
+            dT - (K["doubling_high_F"] if cat == "natural" else K["doubling_low_F"])) / se
+    R["A_span_factor"] = max(As) / min(As)      # the deposits at 1 min, where theta^n = 1
+    at = [K[f"eq{i}_A"] * theta ** K[f"eq{i}_n"] for i in (1, 2, 6, 7)]
+    R["correlation_span_120min"] = max(at) / min(at)
+    R["eberly_tenfold_time_factor"] = 10.0 ** (K["eberly_n_early"] - K["eq2_n"])
     R["n_span_half_range_pct"] = 100 * (max(npr.values()) - min(npr.values())) / (max(npr.values()) + min(npr.values()))
     R["typeset_constants_match_csv"] = bool(all(K[k] == v for k, v in TYPESET.items()))
     return {k: (v if isinstance(v, (bool, int)) else float(v)) for k, v in R.items()}, X
@@ -822,7 +894,7 @@ EXACT = dict(
         note="the number of misreadings tried, by construction of the list"),
     eq5_last_digit_alternatives_total=dict(structural=True,
         note="five inputs times two directions, by construction of the sweep"),
-    n_printed_min={}, n_printed_max={}, fb_range_matches_printed={},
+    n_eq1={}, n_eq2={}, n_printed_min={}, n_printed_max={}, fb_range_matches_printed={},
     typeset_constants_match_csv={},
     K_over_A2_required=dict(structural=True,
         note="the exact symbolic result of integrating dC/dtheta = K/C from a clean catalyst, 1/2 whatever number is printed; its numeric twin K_printed_numeric_overshoot carries the break rows"),
@@ -860,12 +932,16 @@ say(r"""**The fits `study` makes**, each stated once:
 #
 # For each temperature block of Table I and each pure compound of Table II, the
 # feed-rate exponent $m = d\ln C/d\ln U$ of **both** carbon columns, with its
-# standard error. The two competing bookkeepings sit an exponent apart:
+# standard error. The competing bookkeepings:
 #
 # - if carbon tracked **throughput**: every unit of feed depositing its share,
 #   $C_c$ at fixed $\theta$ would scale $\propto U$: $m_{cat} = +1$;
 # - if carbon keeps **time**, $m_{cat} = 0$, and the mass balance then forces
-#   $m_{feed} = -1$ (fewer per cent of a larger throughput).
+#   $m_{feed} = -1$ (fewer per cent of a larger throughput);
+# - if the deposit follows the oil passed with the paper's own time exponent,
+#   $C_c \propto (U\theta)^n$, then $m_{cat} = n$, 0.44 in eq. (2). This is the fairer
+#   test of the two, because plain proportionality to the oil passed would also
+#   require $n = 1$, which the time law already excludes.
 #
 # Two different uncertainties sit beside each slope, and they answer different
 # questions. The **standard error** is the scatter of the group's own rows about
@@ -895,7 +971,8 @@ print(f"\nm_cat in units of its own standard error from 0: smallest {z0.min():.2
 say(r"""**Reading, group by group.** Against the two hypotheses $m_{cat} = +1$ (throughput) and $0$
 (time), every one of the <<n_groups:d>> groups has $|m_{cat}| \le <<absmax:.2f>>$, closer to 0 than
 to $+1$ by a factor of at least <<ratio_floor:.1f>> (<<m_cat_closer_to_zero_ratio_min:.2f>> in the least
-favourable group), and its slope is
+favourable group; against $m_{cat} = n = <<eq2_n:g>>$ that factor is
+<<m_cat_closer_to_zero_than_n_ratio_min:.1f>>), and its slope is
 <<fromone_min:.0f>> to <<fromone_max:.0f>> of its own standard errors below $+1$. The same
 rows put $m_{feed}$ within <<m_feed_dev_from_minus_one_min_pct:.0f>> to
 <<m_feed_dev_from_minus_one_max_pct:.0f>> % of $-1$ (from <<m_feed_group_min:.2f>> to
@@ -924,11 +1001,11 @@ the blocks), so a second fit adds one common temperature coefficient inside the 
 standard error is larger because the two regressors are correlated.""", tspan_max=tspan.max(), rho_TU=rho_TU)
 
 # %%
-say(r"""| fit | $m_{cat}$ | standard error | degrees of freedom | distance from 0 | distance from $+1$ |
-|---|---|---|---|---|---|
-| Table I, group intercepts | <<m_cat_tableI_pooled:+.3f>> | <<m_cat_tableI_pooled_se:.3f>> | <<pooled_dof_I:d>> | <<z_I:.1f>> standard errors | <<m_cat_tableI_pooled_from_one_se:.0f>> standard errors |
-| Table I, with a common temperature coefficient inside the blocks | <<m_cat_tableI_withT:+.3f>> | <<m_cat_tableI_withT_se:.3f>> | <<withT_dof_I:d>> | <<z_IT:.1f>> standard errors | <<d1_IT:.0f>> standard errors |
-| Table II, group intercepts | <<m_cat_tableII_pooled:+.3f>> | <<m_cat_tableII_pooled_se:.3f>> | <<pooled_dof_II:d>> | <<z_II:.1f>> standard errors | <<d1_II:.0f>> standard errors |
+say(r"""| fit | $m_{cat}$ | standard error | degrees of freedom | 95 % interval | distance from 0 | distance from $n = <<eq2_n:g>>$ | distance from $+1$ |
+|---|---|---|---|---|---|---|---|
+| Table I, group intercepts | <<m_cat_tableI_pooled:+.3f>> | <<m_cat_tableI_pooled_se:.3f>> | <<pooled_dof_I:d>> | <<m_cat_tableI_pooled_ci95_low:+.3f>> to <<m_cat_tableI_pooled_ci95_high:+.3f>> | <<z_I:.1f>> standard errors | <<m_cat_tableI_pooled_from_n_se:.0f>> standard errors | <<m_cat_tableI_pooled_from_one_se:.0f>> standard errors |
+| Table I, with a common temperature coefficient inside the blocks | <<m_cat_tableI_withT:+.3f>> | <<m_cat_tableI_withT_se:.3f>> | <<withT_dof_I:d>> | <<m_cat_tableI_withT_ci95_low:+.3f>> to <<m_cat_tableI_withT_ci95_high:+.3f>> | <<z_IT:.1f>> standard errors | <<m_cat_tableI_withT_from_n_se:.0f>> standard errors | <<d1_IT:.0f>> standard errors |
+| Table II, group intercepts | <<m_cat_tableII_pooled:+.3f>> | <<m_cat_tableII_pooled_se:.3f>> | <<pooled_dof_II:d>> | <<m_cat_tableII_pooled_ci95_low:+.3f>> to <<m_cat_tableII_pooled_ci95_high:+.3f>> | <<z_II:.1f>> standard errors | <<m_cat_tableII_pooled_from_n_se:.0f>> standard errors | <<d1_II:.0f>> standard errors |
 """, z_I=abs(R["m_cat_tableI_pooled"]) / R["m_cat_tableI_pooled_se"],
     z_IT=abs(R["m_cat_tableI_withT"]) / R["m_cat_tableI_withT_se"],
     z_II=abs(R["m_cat_tableII_pooled"]) / R["m_cat_tableII_pooled_se"],
@@ -941,19 +1018,33 @@ say(r"""**What that says about "independent of feed rate".** The paper's claim i
 about carbon at a given residence time and temperature. Table II's fourfold range gives
 $m_{cat} = <<m_cat_tableII_pooled:+.3f>> \pm <<m_cat_tableII_pooled_se:.3f>>$: no feed-rate
 dependence is detectable ($<<z_II:.1f>>$ standard errors from 0), and the throughput
-hypothesis is excluded by about <<d1_II:.0f>> standard errors. Table I's raw pooled exponent,
+hypothesis is excluded by about <<d1_II:.0f>> standard errors. Table II prints one nominal
+temperature and no run temperatures, so it cannot be corrected for them. Table I's raw pooled exponent,
 $<<m_cat_tableI_pooled:+.3f>> \pm <<m_cat_tableI_pooled_se:.3f>>$, is <<z_I:.1f>> standard errors
 below 0, so it is **not** exactly zero; once a temperature coefficient inside the blocks is
-allowed for it is $<<m_cat_tableI_withT:+.3f>> \pm <<m_cat_tableI_withT_se:.3f>>$, <<z_IT:.1f>> standard errors from 0 and still <<d1_IT:.0f>> from $+1$. The honest summary is
-"a feed-rate exponent of a few hundredths at most, incompatible with $+1$ by more than
-<<d1_min:.0f>> standard errors on every fit, and indistinguishable from 0 once temperature is
-accounted for"; it is not "proved exactly zero", which is also what the paper's own
+allowed for it is $<<m_cat_tableI_withT:+.3f>> \pm <<m_cat_tableI_withT_se:.3f>>$, <<z_IT:.1f>> standard errors from 0 and still <<d1_IT:.0f>> from $+1$. The hotter runs of a block
+tend to be the slow ones, and allowing for this moves the exponent by <<dT_shift:+.2f>>.
+
+The fairer competitor, a deposit that follows the oil passed as $(U\theta)^n$ with $n = <<eq2_n:g>>$, is
+excluded as well: by <<m_cat_tableII_pooled_from_n_se:.0f>> standard errors on Table II and by
+<<m_cat_tableI_withT_from_n_se:.0f>> on Table I with temperature (<<m_cat_tableI_pooled_from_n_se:.0f>>
+without). That $n$ was printed for the gas oil on synthetic catalyst; with the lowest of the four
+printed exponents, <<n_printed_min:g>>, the smallest of these distances is still
+<<m_cat_from_lowest_n_se_min:.0f>> standard errors.
+
+The honest summary is "a feed-rate exponent at most about a tenth in size (95 % intervals:
+<<m_cat_tableII_pooled_ci95_low:+.2f>> to <<m_cat_tableII_pooled_ci95_high:+.2f>> on Table II,
+<<m_cat_tableI_withT_ci95_low:+.2f>> to <<m_cat_tableI_withT_ci95_high:+.2f>> on Table I with
+temperature), incompatible with $+1$ by more than <<d1_min:.0f>> standard errors on every fit, and
+indistinguishable from 0 once temperature is accounted for"; read as per cent of the coked catalyst, the carbon moves none of the three
+exponents by more than <<m_cat_clean_basis_shift_max:.3f>>. It is not "proved exactly zero", which is also what the paper's own
 "within limits" hedge says.""",
     z_I=abs(R["m_cat_tableI_pooled"]) / R["m_cat_tableI_pooled_se"],
     z_IT=abs(R["m_cat_tableI_withT"]) / R["m_cat_tableI_withT_se"],
     z_II=abs(R["m_cat_tableII_pooled"]) / R["m_cat_tableII_pooled_se"],
     d1_IT=(1 - R["m_cat_tableI_withT"]) / R["m_cat_tableI_withT_se"],
     d1_II=(1 - R["m_cat_tableII_pooled"]) / R["m_cat_tableII_pooled_se"],
+    dT_shift=R["m_cat_tableI_withT"] - R["m_cat_tableI_pooled"],
     d1_min=np.floor(R["m_cat_pooled_from_one_se_min"]), V=V)
 
 # %%
@@ -1024,7 +1115,8 @@ fig.tight_layout(); plt.show()
 # mis-read digit breaks its own row), and (c) recovers the number the paper
 # never prints for these units: the density ratio the eq.-(5) derivation would
 # have needed *here* (the only density ratio printed anywhere in the five pages
-# is the one on p. 321, inside the fluid-oriented eq.-(5) derivation; the
+# is the one on p. 321, inside the eq.-(5) derivation for the other fixed-bed study,
+# that of Figs. 1, 3 and 4; the
 # Nomenclature defines $D_o$, $D_c$ without values).
 #
 # The two columns also obey an exact identity that is worth knowing before
@@ -1064,15 +1156,20 @@ study and would be wrong here.""", row=X["allowance_row"], n_rows=len(t1) + len(
     inv=1 / K["eq4_density_ratio"], V=V)
 
 # %%
-say(r"""**One systematic residual, reported and not explained.** The implied ratio drifts *down*
+say(r"""**One systematic residual, with a candidate cause.** The implied ratio drifts *down*
 across the temperature blocks: natural <<bm_nat1:.3f>> to <<bm_nat4:.3f>>, synthetic
 <<bm_syn1:.3f>> to <<bm_syn4:.3f>> from the lowest to the highest block, a block-1 over block-4
 ratio minus one of <<WU_block_drift_natural_pct:+.1f>> % and <<WU_block_drift_synthetic_pct:+.1f>> %.
 Against the scatter of the four rows in each block (the standard error of the block mean, combined
 for the two blocks) the drift is <<WU_block_drift_natural_over_se:.1f>> and
 <<WU_block_drift_synthetic_over_se:.1f>> standard errors (each block mean rests on four rows, so about
-six degrees of freedom), so it is larger than the within-block scatter. A charging mass ratio has no business varying with temperature, and nothing in the paper
-explains it. It does not touch the feed-rate verdict, which lives within blocks.
+six degrees of freedom), so it is larger than the within-block scatter. A charging mass ratio has no reason to vary with temperature.
+One candidate is the basis of the per cent: the carbon was burned off the discharged catalyst, and if
+$C_c$ is per cent of the coked catalyst, division by $1 - C_c/100$ puts it on the clean catalyst and
+reduces the drift to <<WU_block_drift_synthetic_clean_basis_pct:.1f>> %
+(<<WU_block_drift_synthetic_clean_basis_over_se:.1f>> standard errors) for the synthetic and
+<<WU_block_drift_natural_clean_basis_pct:.1f>> % (<<WU_block_drift_natural_clean_basis_over_se:.1f>>) for
+the natural catalyst. The paper does not state the basis, so this stays a candidate. The drift does not touch the feed-rate verdict, which lives within blocks.
 
 **The row whose feed-rate glyph the sidecar discusses.** The synthetic 911 °F row prints
 $U = 1.1$. Read so, its implied ratio sits <<abs_asread:.1f>> % below the other three rows of its
@@ -1165,13 +1262,15 @@ V36, V41 = K["faulty_measured_pct"], K["faulty_predicted_pct"]
 say(r"""**The "faulty point" remark, made quantitative (labelled inference).** p. 321 twice flags
 'the point at about <<faulty_measured_pct:g>>% conversion' as a possibly faulty determination, 'in
 which case the predicted value would be <<faulty_predicted_pct:g>>%'. The point itself lives only in
-Fig. 3 (not digitised), but eq. (3) makes the remark quantitative without it: a predicted
-<<faulty_predicted_pct:g>> % implies that the run's measured carbon on feed was
+Figs. 3 and 4 (not digitised), but the printed equations make the remark quantitative without them. The
+predicted <<faulty_predicted_pct:g>> % is eq. (5) for this run (<<fu:g>> v/v/hr and <<fth:g>> min in Fig. 4), which gives
+<<faulty_point_eq5_V_pct:.1f>> %. Eq. (3) at <<faulty_predicted_pct:g>> %,
 $C_f = <<c3m:.2f>>\times10^{-5}\cdot <<faulty_predicted_pct:g>>^{<<eq3_exp:g>>} = <<faulty_point_implied_Cf_wtpct:.3f>>$ wt %,
-where the correlation at the measured <<faulty_measured_pct:g>> % gives <<faulty_point_online_Cf_wtpct:.3f>> wt %.
-The flagged point therefore sits a factor <<faulty_point_excess_ratio:.2f>> above the line in carbon yield.
-This is exact given eq. (3) and the two printed percentages, and it is not checkable further without
-the figure.""", c3m=K["eq3_coeff"] * 1e5, V=V)
+is therefore the carbon yield the correlations *predict* for it, a factor <<faulty_point_excess_ratio:.2f>> above
+eq. (3) at the measured <<faulty_measured_pct:g>> %, <<faulty_point_online_Cf_wtpct:.3f>> wt %. It is not the
+measured yield: that is the point plotted in Fig. 3, at about <<cf_eye:g>> wt % (read by eye), above the line and
+slightly below this value.""", c3m=K["eq3_coeff"] * 1e5, fu=FAULTY_U, fth=FAULTY_TH,
+    cf_eye=FAULTY_CF_EYE, V=V)
 
 # %% [markdown]
 # ### 4. The printed doubling interval: the paper's fit, measured per catalyst
@@ -1211,9 +1310,14 @@ errors from the band's lower end): on its four block means the synthetic catalys
 <<syn_bm_abs:.1f>> standard errors below the band, not <<syn_abs:.1f>>. The two catalysts differ by
 <<doubling_dT_split_F:.1f>> °F, <<doubling_dT_split_over_se:.1f>> standard errors of that difference on the
 row fits and <<doubling_dT_split_over_se_blockmean:.1f>> on the block means. As a pooled one-number summary
-of Fig. 2 the band is a fair reading. Goodness of fit, not validation: claim and data are the same paper's.""",
+of Fig. 2 the band is a fair reading. If the printed per cent is of the coked catalyst, conversion to the clean
+catalyst shortens the intervals to <<doubling_dT_natural_clean_basis_F:.1f>> °F (natural) and
+<<doubling_dT_synthetic_clean_basis_F:.1f>> °F (synthetic) on the rows; on the block means the natural catalyst is then
+<<doubling_natural_vs_band_blockmean_clean_basis_se:+.1f>> standard errors from the band's upper end and the synthetic one
+<<doubling_synthetic_vs_band_blockmean_clean_basis_se:+.1f>> from its lower end, where
+<<t_crit2:.1f>> is the 5 % limit at 2 degrees of freedom: on that reading Table I puts the synthetic catalyst below the band. Goodness of fit, not validation: claim and data are the same paper's.""",
     nat_abs=abs(R["doubling_natural_vs_band_high_se"]), syn_abs=abs(R["doubling_synthetic_vs_band_low_se"]),
-    syn_bm_abs=abs(R["doubling_synthetic_vs_band_low_blockmean_se"]), V=V)
+    syn_bm_abs=abs(R["doubling_synthetic_vs_band_low_blockmean_se"]), t_crit2=student_t.ppf(0.975, 2), V=V)
 
 # %%
 fig, ax = plt.subplots(figsize=(6.4, 4.0))
@@ -1289,25 +1393,40 @@ for eq, (ak, nk) in {"(1)": ("eq1_A", "eq1_n"), "(2)": ("eq2_A", "eq2_n"),
     print(f"{eq:>4s} {K[ak]:6.2f} {K[nk]:6.2f}   {ratio:22.3f}   {X['drift'][eq]:19.1f} %")
 say(r"""Under the hypothesis's own invariant the printed exponents are not uniformly 'close to 0.5': the
 worst is eq. <<worst>> with a drift of <<hypothesis_drift_worst_pct:.0f>> % over the window, the
-smallest eq. <<best>> with <<hypothesis_drift_best_pct:.0f>> %. The paper's qualitative suggestion
-survives; a quantitative $n = 0.5$ does not, and the paper itself never claims it does ('n = constant,
-depending only slightly on ...').""", worst=X["drift_worst_eq"], best=X["drift_best_eq"], V=V)
+smallest eq. <<best>> with <<hypothesis_drift_best_pct:.0f>> %. This is a property of the printed
+exponents, which carry no error bars, over a window that lies wholly beyond the fluid data of Fig. 5; it
+does not show that the data exclude $n = 0.5$.""", worst=X["drift_worst_eq"], best=X["drift_best_eq"], V=V)
 
 # %%
-say(r"""**$A$ is local, $n$ is portable: the paper's own two campaigns.** Eq. (2), from the Fig.-1 study
-(one repeatedly regenerated batch), predicts $C_c(<<theta_tables_min:g>>\ \mathrm{min}) =
-<<eq2_prediction_at_120min_wtpct:.2f>>$ wt %. Table I's synthetic block 2 (about <<tblk:.0f>> °F; a fresh
-batch every run) prints <<cblk_lo:.1f>> to <<cblk_hi:.1f>> wt %, a factor <<A_campaign_gap_ratio:.2f>> on
-the block mean. East Texas gas oil, synthetic catalyst, 850 °F and the same residence time in both; only the
-unit and the catalyst batch differ. That is the Nomenclature's asymmetry made concrete: $A$ moved by
-<<gap_pct:.0f>> % between campaigns of the same laboratory, while $n$ stays between
-<<n_printed_min:g>> and <<n_printed_max:g>> across two modes, three oils and two catalyst types. The four
-printed $A$ span a factor <<A_span_factor:.1f>>; the four exponents span
-<<n_printed_min:g>> to <<n_printed_max:g>>, $\pm<<n_span_half_range_pct:.0f>>$ % about their midpoint.""",
+say(r"""**The deposits of the two studies differ; one residence time cannot say which constant moved, and the paper does
+not say why.** Eq. (2), from
+the Fig.-1 study (one repeatedly regenerated batch, time varied), predicts
+$C_c(<<theta_tables_min:g>>\ \mathrm{min}) = <<eq2_prediction_at_120min_wtpct:.2f>>$ wt %. Table I's synthetic
+block 2 (about <<tblk:.0f>> °F; a fresh batch every run) prints <<cblk_lo:.1f>> to <<cblk_hi:.1f>> wt %, a factor
+<<A_campaign_gap_ratio:.2f>> on the block mean, for an East Texas gas oil in both, the same catalyst type, nominal
+temperature and residence time. Fig. 1 measures the time dependence of its own runs; Table I has one residence time and measures none, so for
+the Table I unit the gap can be put in either constant: with $n = <<eq2_n:g>>$ kept, its $A$ is
+<<A_campaign_gap_ratio:.2f>> times larger; with $A = <<eq2_A:g>>$ kept, its $n$ is <<n_campaign_if_A_kept:.2f>>.
+
+The carbon was also measured differently: by analysis of the regeneration gases for eq. (2), of which the paper
+says that "the accuracy of these determinations was not of a particularly high order" (p. 319), and by combustion of
+the discharged catalyst for Table I. More than that may differ: the implied $D_o/D_c$ is <<WU_implied_synthetic:.2f>>
+in Table I and <<inv:.2f>> for the runs of eq. (2), so if the oil had the same density the catalyst density in this
+bookkeeping differs by a factor <<catalyst_density_ratio_campaigns:.2f>>, with the per cent as printed. If Table I's
+per cent is of the coked catalyst and that of eq. (2) of the clean one, this factor becomes
+<<catalyst_density_ratio_clean_basis:.2f>> and the gap between the deposits <<campaign_gap_clean_basis:.2f>>.
+
+The four printed exponents lie between <<n_printed_min:g>> and <<n_printed_max:g>>,
+$\pm<<n_span_half_range_pct:.0f>>$ % about their midpoint. The four correlations span a factor
+<<A_span_factor:.1f>> at 1 min, which is the ratio of the printed $A$, and <<correlation_span_120min:.1f>> at
+<<theta_tables_min:g>> min (both by extrapolation: in Fig. 1 the points of eq. (2) start at <<t2_first:g>> min and those of eq. (1) end at
+<<t1_last:g>> min, and in Fig. 5 those of the two fluid ones end before <<tf_last:g>> min), so the spread of
+$A$ depends on the unit of time and is not a measure of how much the deposit differs between units.""",
     tblk=t1[(t1.catalyst == "synthetic") & (t1.block == 2)].temp_F.mean(),
     cblk_lo=t1[(t1.catalyst == "synthetic") & (t1.block == 2)].C_cat_wtpct.min(),
     cblk_hi=t1[(t1.catalyst == "synthetic") & (t1.block == 2)].C_cat_wtpct.max(),
-    gap_pct=100 * (R["A_campaign_gap_ratio"] - 1), V=V)
+    inv=1 / K["eq4_density_ratio"], t2_first=FIG_EQ2_FIRST_MIN, t1_last=FIG_EQ1_LAST_MIN,
+    tf_last=FIG_FLUID_BEFORE_MIN, V=V)
 
 # %% [markdown]
 # ## Validation
@@ -1431,7 +1550,7 @@ for lab, k_ in [misread("eq1_A", 0.88), misread("eq1_n", 0.47), misread("eq2_A",
                 misread("eq7_n", 0.58), misread("eq8_n", 0.60), misread("K_identification", 3.0),
                 misread("doubling_low_F", 180.0), misread("doubling_high_F", 210.0),
                 misread("faulty_measured_pct", 38.0), misread("faulty_predicted_pct", 47.0),
-                misread("theta_tables_min", 60.0)]:
+                misread("theta_tables_min", 60.0), misread("eberly_n_early", 0.71)]:
     ROWS.append((f"printed constant {lab}", dict(K_=k_)))
 CONTROLS = [("control: clean rerun", {}),
             ("control: the rows of both tables in reverse order",
@@ -1516,9 +1635,11 @@ say(r"""1. **The time exponent $n$ is never tested against data here.** Tables I
    else. It is reported because the case's whole content is the printed constants, and this is the one
    printed relation between constants that is wrong.
 7. **The temperature drift of the implied ratio, <<WU_block_drift_natural_pct:.1f>> and
-   <<WU_block_drift_synthetic_pct:.1f>> % across the blocks, is unexplained.** It is
+   <<WU_block_drift_synthetic_pct:.1f>> % across the blocks, has no established cause.** It is
    <<WU_block_drift_natural_over_se:.1f>> and <<WU_block_drift_synthetic_over_se:.1f>> standard errors of
-   the within-block scatter (block means of four rows each, about six degrees of freedom), so it is not noise, and no reading offered here accounts for it; it is recorded, not resolved.""",
+   the within-block scatter (block means of four rows each, about six degrees of freedom), so it is not noise.
+   Carbon stated as per cent of the coked catalyst would remove most of it for the synthetic catalyst and about
+   half for the natural one (section 2), but the paper does not state the basis.""",
     u_lo=min(t1.feed_rate_vvhr.min(), t2.feed_rate_vvhr.min()), u_hi=max(t1.feed_rate_vvhr.max(), t2.feed_rate_vvhr.max()), V=V)
 
 # %% [markdown]
@@ -1533,27 +1654,31 @@ integration are NumPy and SciPy, and the symbolic route is SymPy. What the reimp
 quantification a 1945 paper asserts in words:
 
 - **"Independent of feed rate" gets a number and an error bar.** The printed word becomes $m_{cat}$,
-  measured per group and pooled per table with its standard error against the two hypotheses an exponent
-  apart: <<m_cat_tableII_pooled:+.3f>> $\pm$ <<m_cat_tableII_pooled_se:.3f>> on Table II's widest range,
+  measured per group and pooled per table with its standard error against the competing hypotheses: <<m_cat_tableII_pooled:+.3f>> $\pm$ <<m_cat_tableII_pooled_se:.3f>> on Table II's widest range,
   <<m_cat_tableI_withT:+.3f>> $\pm$ <<m_cat_tableI_withT_se:.3f>> on Table I with temperature allowed for
   (<<m_cat_tableI_pooled:+.3f>> $\pm$ <<m_cat_tableI_pooled_se:.3f>> without), and every fit tens of standard
   errors from $+1$. That is stronger and more honest than "substantially constant".
 - **The tables' internal structure is made explicit.** The two carbon columns are linked by the run's mass
   ratio at the rounding floor, so the claim has one witness per table; the linkage constant is recovered (a
   number the paper never prints for these units), and one systematic residual, the temperature drift of that
-  constant, is surfaced that a reader of the printed table would not see.
+  constant, is surfaced, with a candidate cause, that a reader of the printed table would not see.
 - **The printed algebra is verified and the printed prose made exact.** The eq.-(5) triple is re-derived by a
   symbolic and a root-found route that differ in solver only; the "faulty point" remark and the doubling claim
-  become numbers with stated provenance, the doubling claim with standard errors that show it holds for the
-  natural catalyst and not for the synthetic one; and the derived correlation gains one small exact object the
+  become numbers with stated provenance, the doubling claim with standard errors: the natural catalyst agrees with
+  the printed band, and the synthetic one lies below it by <<syn_bm:.1f>> standard errors on its four block means, so
+  Table I, with the per cent as printed, contradicts the band for neither (read as per cent of the coked catalyst, it
+  does for the synthetic one, section 4); and the derived correlation gains one small exact object the
   paper does not print (instantaneous conversion = <<inst_over_avg_conversion:.3f>> times the period average,
   everywhere).
+- **The two campaigns are compared.** Their deposits differ by a factor <<A_campaign_gap_ratio:.2f>> at the same nominal
+  conditions, and one residence time cannot assign that to $A$ or to $n$.
 - **One printed defect is settled from two printed lines**: the Nomenclature's "$K$ = constant $(= A^2)$" is
   inconsistent with eq. (8) by exactly a factor of two, shown symbolically and by an ODE integration, and shown
   to be consequence-free within the paper.
 
 The reactor-scale story this law seeds, coke as a *profile* and activity as a function of local carbon, is where
-the operators live, and that is [`B2.2`](../B2.2-froment-bischoff-coking/).""", V=V)
+the operators live, and that is [`B2.2`](../B2.2-froment-bischoff-coking/).""",
+    syn_bm=abs(R["doubling_synthetic_vs_band_low_blockmean_se"]), V=V)
 
 # %% [markdown]
 # ## Reuse
@@ -1563,19 +1688,25 @@ say(r"""**Use $C_c = A\theta^n$ as a first-cut coke inventory** for regenerative
 catalyst as a function of catalyst residence time alone, with feed rate entering only through the carbon-*yield*
 bookkeeping ($C_f = C_c/(W\theta/60)$). Two warnings, both measured above:
 
-- **$n$ travels; $A$ does not.** Across this paper's own two fixed-bed campaigns on the *same oil, catalyst type
-  and temperature*, $A$ moved by a factor <<A_campaign_gap_ratio:.1f>>; across modes and feeds the four printed
-  $A$ span a factor <<A_span_factor:.1f>> while $n$ stays in <<n_printed_min:g>> to <<n_printed_max:g>>. Take an
-  exponent from the literature if you must; take $A$ only from your own unit.
-- **The feed-rate independence is bounded**: demonstrated over <<u_lo:g>> to <<u_hi:g>> v/v/hr at
-  $\theta = <<theta_tables_min:g>>$ min, with a residual exponent no larger than a few hundredths, and the paper
-  itself declines to claim it "for all feed stocks, all catalysts, or an extreme variation in feed rates".
+- **Fit both constants to your own unit, over the times you need.** Two fixed-bed studies in this paper differ by a
+  factor <<A_campaign_gap_ratio:.1f>> in the deposit at the same nominal conditions. The exponent is <<n_printed_min:g>>
+  to <<n_printed_max:g>> here, but Froment, De Wilde and Bischoff (*Chemical Reactor Analysis and Design*, 2011,
+  p. 552) quote <<eberly_n_early:g>> falling to <<eberly_n_late:g>> with process time, and dependent on the space
+  velocity, for a light East Texas gas oil (Eberly et al. 1966). Used in place of <<eq2_n:g>>, an exponent of
+  <<eberly_n_early:g>> changes a tenfold extrapolation in time by a factor <<eberly_tenfold_time_factor:.1f>>.
+- **The feed-rate independence is bounded.** The tables show it over <<u_lo:g>> to <<u_hi:g>> v/v/hr at
+  $\theta = <<theta_tables_min:g>>$ min, with a residual exponent at most about a tenth in size. Fig. 1 puts runs at
+  <<u0:g>> to <<u1:g>> v/v/hr on one line in time, which the paper calls an "implicit assumption" (p. 319), so it is
+  weak support (not digitised here). The paper adds a semiplant reactor with four beds in series, where about the
+  same amount of carbon was burned from each bed (p. 320). It explains the rule by a "fortuitous balance": the feed
+  turns into gasoline and gas, which coke less than it does, and into cycle gas oil, which cokes more. Expect the rule
+  to fail where these do not cancel; the paper itself declines to claim it "for all feed stocks, all catalysts, or an
+  extreme variation in feed rates".
 
 **If your deactivation model consumes this law downstream** (activity against time-on-stream), read
 [`B2.2`](../B2.2-froment-bischoff-coking/) first: once coke forms a profile along a bed, a time-only activity is
 ill-posed, and `B2.2` maps which coking mechanisms can and cannot reproduce the exponent band printed here.
-`B2.3` (Levenspiel) and `B2.4` (Beeckman–Froment) continue the ladder; `B1.7` (Mears) is the disk-neighbour whose
-first page quotes this paper, and mis-identifies itself to a careless reader.
+`B2.3` (Levenspiel) and `B2.4` (Beeckman–Froment) continue the ladder.
 
 **Transcription reuse:** the three CSVs under `data/` carry Tables I and II and every printed constant with
 per-cell provenance; the mass-balance identity of section 2 re-verifies the transcription automatically if you
@@ -1587,7 +1718,8 @@ Engineering Chemistry **37**(4) 318–322 (1945), [doi:10.1021/ie50424a010](http
 **Fit/test, one line:** nothing on this page is fitted by this page except the least-squares statistics named in
 the implementation section; every comparison is either reproduction of printed algebra or a consistency check of
 the paper's printed claims against the paper's own printed tables, and is labelled so wherever it appears.""",
-    u_lo=min(t1.feed_rate_vvhr.min(), t2.feed_rate_vvhr.min()), u_hi=max(t1.feed_rate_vvhr.max(), t2.feed_rate_vvhr.max()), V=V)
+    u_lo=min(t1.feed_rate_vvhr.min(), t2.feed_rate_vvhr.min()), u_hi=max(t1.feed_rate_vvhr.max(), t2.feed_rate_vvhr.max()),
+    u0=U_WIN[0], u1=U_WIN[1], V=V)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and raises when a claim

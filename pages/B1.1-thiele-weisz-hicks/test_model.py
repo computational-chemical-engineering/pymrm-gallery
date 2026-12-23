@@ -10,7 +10,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import CentrePinned, Pellet, trace_branch, wh_rate, wh_reference  # noqa: E402
+from model import (CentrePinned, Pellet, reference_phi, trace_branch, wh_rate,  # noqa: E402
+                   wh_reference)
 
 PAGE = HERE.name
 
@@ -29,6 +30,13 @@ def test_nonlinear_solve_matches_reference():
     y, eta, res = Pellet("sphere", n_r=200).solve_nonlinear(phi, wh_rate(0.2, 20.0))
     assert res.success
     assert abs(eta - eta_ref) / eta_ref < 1e-4
+
+
+def test_reference_phi_closed_core():
+    """The closed-form core changes nothing where the plain shooting still works."""
+    phi = wh_reference(0.6, 20.0, 1e-6)[0]
+    assert abs(reference_phi(0.6, 20.0, np.log(1e-6)) - phi) / phi < 1e-6
+    assert abs(reference_phi(0.6, 20.0, np.log(1e-6), y_core=1e-5) - phi) / phi < 1e-4
 
 
 def test_stored_claim_reproduced():

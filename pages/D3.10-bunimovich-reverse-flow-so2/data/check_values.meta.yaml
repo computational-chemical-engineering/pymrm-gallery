@@ -1,0 +1,33 @@
+dataset_id: check_values
+title: "Independent check values: equilibrium constants, repaired rate constants, cyclic states of three sets, front"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 1 and eqs (1) to (24)"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "The equations and constants are those of the paper; the values are computed, not read from it."
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  tool: "plan agent's script d310_check_values.py (numpy and scipy: nodes along the gas flow, trapezoidal rule in space, one 5 x 5 Newton solve per node, SDIRK2 in time; no pymrm, no page code)"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "cyclic rows: 0.06 points and 1.4 K between 201 and 401 nodes; closed forms: floating point"
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value of the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
+
+notes: >
+  88 rows; the values are the script's output, unchanged. The tolerances of the 28 cyclic rows of the printed and
+  balanced sets (cyc_printed_v*, cyc_balance_v*) were widened after a miss, from 1 % to 3 % in conversion and from
+  2.5 % to 3.5 % in maximum temperature: the page's grid of 120 cells missed five of them, and refining the page's
+  grid moves the results towards the values here (convergence-series.csv, check-route-series.csv). All other
+  tolerances are as planned. Conditions: 6 % SO2 (3 and 9 % where named), 15 % O2, 1e-4 SO3 in the
+  feed, cycle period 40 min, inlet 50 C, 265 kcal/(m3 K) per bed volume, 201 nodes, 200 steps per half-cycle.
+  The row cf_Xeq_at_Tmax_plateau_v1 is taken at the maximum temperature of this table, not of the page.

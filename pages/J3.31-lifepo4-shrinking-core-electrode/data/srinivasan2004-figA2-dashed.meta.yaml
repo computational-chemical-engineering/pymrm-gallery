@@ -1,0 +1,37 @@
+dataset_id: srinivasan2004-figa2-dashed
+title: "Fig. A2 of Srinivasan and Newman (2004): utilisation and core radius, delta = 0.9 and 0"
+status: partial
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "twofold enlargement of 300 ppi; 1 px = 0.8 % in Istar, 0.4 % in utilisation, 0.001 in core radius"
+  figure: "Fig. A2, p. A1528 (PDF page 13), broken lines"
+  tool: "by eye on a twofold enlargement of the 300 ppi render, axes from the printed ticks"
+  procedure: >
+    Ends of dashes and dots read by eye where the broken line can be followed.
+  operator: "builder (Claude Opus 5.6, assisted)"
+  date: 2026-12-22
+  estimated_error: "3 % in Istar and in utilisation; the drawn lines have kinks"
+  completeness: "nine points of the two lines at delta 0.9 and six of the line at delta 0"
+conditions: >
+  MODEL lines of the paper; no measurement.
+columns:
+  - {name: delta, unit: "-", description: "phase boundary c_eq/c_max"}
+  - {name: quantity, unit: "-", description: "utilisation (left axis, logarithmic) or core (right axis, linear)"}
+  - {name: Istar, unit: "-", description: "dimensionless current, logarithmic axis"}
+  - {name: value, unit: "-", description: "utilisation or core radius at the end of discharge"}
+use: "scores the resolved front at delta 0.9 and the solid solution on the lines that the first file leaves out"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

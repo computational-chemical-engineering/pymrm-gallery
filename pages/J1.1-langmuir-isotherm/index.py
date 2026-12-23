@@ -2311,9 +2311,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ### What you can take from here
 #
 # - **The isotherm itself**, in either parameterisation: $q = abp/(1+ap)$ with
-#   $a$ in reciprocal bars, or $\theta = Kp/(1+Kp)$. If you need it inside a
-#   reactor or a breakthrough model, `J1.5` (LDF breakthrough) is the page with the
-#   transport; this one has none.
+#   $a$ in reciprocal bars, or $\theta = Kp/(1+Kp)$. This
+#   page has no transport. `J1.9` has the column with Langmuir mixtures at local
+#   equilibrium, `J1.7` breakthrough with a linear isotherm, and `J1.5` the
+#   linear-driving-force constant for uptake by one particle.
 # - **The identity chain** $b \to b' \to N_0 \to \beta$. It is the cheapest
 #   self-check that exists for any adsorption dataset reported as a monolayer
 #   capacity: convert to molecules per unit area and divide by a close-packing

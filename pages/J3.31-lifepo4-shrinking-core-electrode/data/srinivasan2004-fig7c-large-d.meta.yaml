@@ -1,0 +1,36 @@
+dataset_id: srinivasan2004-fig7c-large-d
+title: "Fig. 7c of Srinivasan and Newman (2004): cell potential with a diffusivity 1000 times larger"
+status: partial
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "twofold enlargement of 300 ppi; 1 px = 0.08 mAh/g and 1.1 mV"
+  figure: "Fig. 7c, p. A1525 (PDF page 10): the solid line without the diffusion drop and its broken continuation"
+  tool: "by eye on a twofold enlargement of the 300 ppi render, axes from the printed ticks"
+  procedure: >
+    Ordinates read by eye at ten capacities; the last row is the end of the line.
+  operator: "builder (Claude Opus 5.6, assisted)"
+  date: 2026-12-22
+  estimated_error: "1 mAh/g and 6 mV"
+  completeness: "from 20 mAh/g to the end of the line"
+conditions: >
+  MODEL line at 2.6 mA/cm2, Table I with the diffusivity of the solid three orders of magnitude larger (p.
+  A1524).
+columns:
+  - {name: q_mAh_g, unit: "mAh/g", description: "capacity per gram of active material"}
+  - {name: V_model_line, unit: "V", description: "potential against Li"}
+use: "scores the run with the raised diffusivity"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

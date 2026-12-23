@@ -1,0 +1,38 @@
+dataset_id: srinivasan2004-fig6-later-curves
+title: "Fig. 6 of Srinivasan and Newman (2004): pore-wall flux at 20 to 80 mAh/g"
+status: partial
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "twofold enlargement of 300 ppi; 1 px = 0.0095 flux units"
+  figure: "Figs. 6a and 6b, p. A1524 (PDF page 9), broken lines"
+  tool: "by eye on a twofold enlargement of the 300 ppi render, axes from the printed ticks"
+  procedure: >
+    Ordinates read by eye at 0, 20, 40 and 60 um; a point that falls in a gap of the broken line is taken
+    between its neighbours.
+  operator: "builder (Claude Opus 5.6, assisted)"
+  date: 2026-12-22
+  estimated_error: "0.05 flux units"
+  completeness: "four abscissae on each of eight lines"
+conditions: >
+  MODEL lines at 2.6 mA/cm2.
+columns:
+  - {name: size, unit: "-", description: "large or small particles"}
+  - {name: q_mAh_g, unit: "mAh/g", description: "capacity per gram of active material"}
+  - {name: x_um, unit: "um", description: "distance from the separator"}
+  - {name: minus_flux_1e-7_mol_m2_s, unit: "1e-7 mol/(m2 s)", description: "pore-wall flux with its sign reversed; the figure plots negative values"}
+use: "scores the same readings on the lines that the first file leaves out"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

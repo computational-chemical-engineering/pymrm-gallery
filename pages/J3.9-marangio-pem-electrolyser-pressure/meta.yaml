@@ -1,0 +1,73 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.9
+slug: marangio-pem-electrolyser-pressure
+title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
+section: J
+status: published
+tier: T2
+priority: P1
+structures: [S3, S10]
+phases: [gas-liquid, liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Marangio, F.", "Santarelli, M.", "Cali, M."]
+  year: 2009
+  title: "Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production"
+  container: "International Journal of Hydrogen Energy 34, 1143-1158"
+  doi: "10.1016/j.ijhydene.2008.11.083"
+  note: >
+    Read from the page images: Eqs. 1-8 (p. 1145), 9-13 (p. 1146), 14-24 (p. 1147), Eqs. 33-37 (pp. 1148-1149),
+    Eqs. 60-63 (p. 1152), Eqs. 64-66 and the fitted constants (pp. 1155-1156), Figs. 12, 13 and 19 to 23,
+    the voltage steps in the text of p. 1157. The local membrane balance, its closed forms and the refits of the
+    measured points are the page's own. No PDF and no page image is stored in the repository.
+also:
+  authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
+  year: 2013
+  title: "A comprehensive review on PEM water electrolysis"
+  container: "International Journal of Hydrogen Energy 38, 4901-4934"
+  doi: "10.1016/j.ijhydene.2013.01.151"
+  note: "One row of its Table 6 (p. 4922) only: the exchange current densities it lists for Marangio et al."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 10
+datasets:
+  - marangio-2009-fig19.csv
+  - marangio-2009-fig19-model.csv
+  - marangio-2009-drawn-fits.csv
+  - marangio-2009-curve-ends.csv
+  - marangio-2009-fig22-23.csv
+  - marangio-2009-fig20-21.csv
+  - marangio-2009-fig13.csv
+  - marangio-2009-model-figs.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the membrane resistance and dry-out rows come from a second route, the one-line and refit rows guard the transcription"
+  - "the resolved membrane against closed forms for four pairs of transport laws, with second-order self-convergence"
+  - "the membrane stays uniform for all four pairs when water leaves at the cathode, and when liquid touches the cathode face"
+  - "the published voltage expression redraws the drawn fits, and the drawn steps match the four printed ones"
+  - "each claim that is not structural has a break row that moves it"
+
+adds: >
+  The water balance over the membrane, with a cathode condition that lets water leave but not enter, solved
+  in one Newton system (construct_grad with an external face value, construct_div, interp_cntr_to_stagg, NumJac with
+  neighbour coupling, newton). Closed forms exist for the four pairs of laws used, so pymrm adds no accuracy here. The Nernst
+  comparison and all curve fits are NumPy and SciPy.
+
+agreement: >
+  The published expression redraws the paper's fitted curves closely. On the measured points of the 40 C, 7 MPa test above
+  0.03 A/cm2 it fits worse than the same expression without a cathode loss and with a free constant voltage or anode constant, which is itself a poor
+  fit; with the point near zero current included the order reverses,
+  and without the last two points, which have the same voltage, a fit with three free constants finds a cathode loss (the two-constant comparison still favours none). The values are printed on the page and checked by CI.
+
+caveats: >
+  The curves and points are digitised (tier 4), and measured points exist for 2 of the 21 tests. The membrane thickness, the anode
+  pressure, the water content of the wet membrane, liquid water at the anode face and the local transport laws are CHOSEN.
+  That more than half of the penalty is not thermodynamic assumes hydrogen not diluted by water and an anode near atmospheric pressure. The page does not say
+  which loss carries the penalty, does not estimate the permeability, and leaves out crossover, heat and
+  transients.
