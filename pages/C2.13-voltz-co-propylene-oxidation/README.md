@@ -6,15 +6,15 @@ Voltz, Morgan, Liederman and Jacob (1973), *Ind. Eng. Chem. Prod. Res. Dev.*
 **The rate law of Voltz, Morgan, Liederman and Jacob (1973) for CO and
 propylene oxidation on platinum takes propylene in ppm as C6, which is half the
 propylene ppm; read as plain ppm, it no longer follows the authors' own
-calculated curves.** The authors measured both oxidations on a fresh pelleted
+calculated curves of Figures 19 and 20.** The authors measured both oxidations on a fresh pelleted
 platinum-alumina catalyst in a reactor close to isothermal, and in their rate
 equations CO, propylene and NO inhibit both reactions. This page rebuilds that
 reactor with pymrm and compares it with the calculated lines and the
-measurements of Figures 19 and 20 at 550 °F: with C6 the space-time factor
-inferred from the lines scatters by 0.047 <!-- claim: a_spread_dex --> dex (11 <!-- claim: a_spread_pct --> % in space
-velocity), with plain ppm by 0.143 <!-- claim: a_spread_other_basis_dex --> dex. The scatter that is left is about ten times the reading
-error, so the page comes close to the authors' calculation but does not
-reproduce it. Against the measurements the root-mean-square miss is 6.3 <!-- claim: rms_fig19_pp -->
+measurements of Figures 19 and 20 at 550 °F: space time times space
+velocity, which should be one number for all lines, scatters by 0.047 <!-- claim: a_spread_dex --> dex (11 <!-- claim: a_spread_pct --> % in space
+velocity) with C6 and by 0.143 <!-- claim: a_spread_other_basis_dex --> dex with plain ppm. The scatter that is left is about ten times the reading
+error, so the page comes close to these lines but does not
+reproduce them. Against the measurements the root-mean-square miss is 6.3 <!-- claim: rms_fig19_pp -->
 percentage points for CO and 13.3 <!-- claim: rms_fig20_pp --> for propylene.
 
 The page
@@ -34,7 +34,7 @@ The page
   in their monolith model) are Voltz's, unit-converted at face value; on the C6
   basis found here, K2 and K3 for propylene mole fractions are half and a
   quarter of theirs. These values do not go into Oh and Cavendish's set: they
-  fitted k1 and k2 with their own K2 and K3, and the page prints the factor by
+  fitted k1 and k2 with K2 and K3 as they print them, and the page prints the factor by
   which the CO rate changes if k1 is kept;
 - states where the rate law alone stops being applicable: above the paper's
   kinetic range, where mass transfer controls, it converts more CO than the paper
@@ -68,7 +68,7 @@ volume it used; a voidage would give this factor if V is the pellets alone.
   inferred from their lines scatters by 0.047 <!-- claim: a_spread_dex --> dex, 11 <!-- claim: a_spread_pct --> % in space
   velocity, about ten times the reading error of the lines; at the point of
   largest gap this reactor gives 33 <!-- claim: conv_at_largest_dev_pct --> % where their line reads half conversion. It
-  comes close to the authors' calculation and does not reproduce it.
+  comes close to the calculated lines of Figures 19 and 20 and does not reproduce them; curve A of Figures 21 and 22 (engine exhaust) is further off.
 - 2026-12-23: stated "a factor no stated basis explains". The paper calls V the volume of
   catalyst and gives neither the pellet density nor the temperature of the litre:
   the factor 0.59 <!-- claim: a_fit_over_a_0C --> is what a voidage of the bed would give if V is the pellets

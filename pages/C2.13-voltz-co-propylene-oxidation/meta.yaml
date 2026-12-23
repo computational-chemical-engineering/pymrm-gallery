@@ -38,8 +38,8 @@ validation:
     C6, against 0.143 <!-- claim: a_spread_other_basis_dex --> dex with
     propylene in plain ppm. The points were read to about one percent in
     space velocity and the scatter is 11 <!-- claim: a_spread_pct --> % in space
-    velocity, so the reactor comes close to the authors' calculation but does
-    not reproduce it. At the point of largest gap, curve A of Figure 19, the
+    velocity, so the reactor comes close to these lines but does
+    not reproduce them. At the point of largest gap, curve A of Figure 19, the
     authors' line reads half conversion where this reactor gives
     33 <!-- claim: conv_at_largest_dev_pct --> %.
   - >-
@@ -87,5 +87,6 @@ caveats: >
   The gas-volume basis of the space velocity and the catalyst volume per gram
   are not stated in the paper, so the absolute space-time scale is inferred,
   not predicted. Whether the authors depleted O2 along the bed is not stated;
-  the page depletes it by stoichiometry. Curve A of Figure 19 (4 % CO, 800 ppm
-  propylene) is the calculated line with the largest gap to this reactor.
+  the page depletes it by stoichiometry. Of the calculated lines of Figures 19 and 20, curve A
+  of Figure 19 (4 % CO, 800 ppm propylene) has the largest gap to this reactor; curve A of
+  Figures 21 and 22 (engine exhaust, 4 % CO with 110 ppm NO) is further off in space velocity.

@@ -29,15 +29,15 @@
 # **The rate law of Voltz, Morgan, Liederman and Jacob (1973) for CO and
 # propylene oxidation on platinum takes propylene in ppm as C6, which is half the
 # propylene ppm; read as plain ppm, it no longer follows the authors' own
-# calculated curves.** The authors measured both oxidations on a fresh pelleted
+# calculated curves of Figures 19 and 20.** The authors measured both oxidations on a fresh pelleted
 # platinum-alumina catalyst in a reactor close to isothermal, and in their rate
 # equations CO, propylene and NO inhibit both reactions. This page rebuilds that
 # reactor with pymrm and compares it with the calculated lines and the
-# measurements of Figures 19 and 20 at 550 °F: with C6 the space-time factor
-# inferred from the lines scatters by 0.047 dex (11 % in space velocity), with
-# plain ppm by 0.143 dex. The scatter that is left is about ten times the reading
-# error, so the page comes close to the authors' calculation but does not
-# reproduce it. Against the measurements the root-mean-square miss is 6.3
+# measurements of Figures 19 and 20 at 550 °F: space time times space
+# velocity, which should be one number for all lines, scatters by 0.047 dex (11 %
+# in space velocity) with C6 and by 0.143 dex with plain ppm. The scatter that is left is about ten times the reading
+# error, so the page comes close to these lines but does not
+# reproduce them. Against the measurements the root-mean-square miss is 6.3
 # percentage points for CO and 13.3 for propylene.
 
 # %%
@@ -493,11 +493,16 @@ display(Markdown(
     f"**Comparison with the authors' calculated lines:** on the C6 basis $a$ scatters by "
     f"{base['a_spread_dex']:.3f} dex over the 13 points, about {base['a_spread_pct']:.0f} % in "
     f"space velocity. The points were read to about {READ_ERR_PCT:.0f} % (sidecar of "
-    "`voltz-1973-calculated-lines.csv`), so this reactor comes close to the authors' "
-    "calculation but does not reproduce it. The largest gap is point "
+    "`voltz-1973-calculated-lines.csv`), so this reactor comes close to these "
+    "lines but does not reproduce them. The largest gap is point "
     f"{base['largest_dev_point']}: where the authors' line reads "
     f"{base['largest_dev_line_pct']:.0f} % conversion, this reactor gives "
-    f"{base['conv_at_largest_dev_pct']:.0f} %. The cause is not established."))
+    f"{base['conv_at_largest_dev_pct']:.0f} %. The cause is not established. "
+    "This holds for Figures 19 and 20. Curve A of Figures 21 and 22 (engine exhaust, 550 °F) "
+    "is further off: with 4 % CO, 4.5 % O$_2$, 250 ppm hydrocarbon and 110 ppm NO the "
+    "authors' CO line of Figure 21 reaches 50 % at a space velocity read as 0.25 L/(min g), where "
+    f"this reactor gives {march(PAR, T_FIG, (4.0, 250.0, 4.5, 110.0), base['a_fit'] / 0.25)[0]:.0f} %. "
+    "No feed of Figures 19 and 20 has both 4 % CO and NO."))
 display(Markdown(
     f"Oh and Cavendish's adsorption pre-exponentials agree with Voltz's converted ones "
     f"to a relative {base['oc_K_pre_max_relgap']:.1e} at worst, and their activation "
@@ -667,15 +672,18 @@ display(Markdown(
     "0 °C) does not reproduce them. The space velocities of the figures correspond to "
     f"{base['a_fit_over_a_0C']:.2f} times the $V/F$ of the bulk bed volume, which a voidage of "
     f"{1 - base['a_fit_over_a_0C']:.2f} would give if the paper's $V$ is the pellets alone. In a "
-    "packed-bed model with rates per bulk volume, multiply the Table I rates by "
-    f"{base['a_fit_over_a_0C']:.2f}, a factor inferred from the authors' curves and not stated "
-    f"in the paper; without it conversion is reached {1 / base['a_fit_over_a_0C']:.1f} times too fast.\n"
+    f"packed-bed model with rates per volume of bed, at the paper's bulk density of {RHO_BULK} g/cm³, "
+    f"multiply the Table I rates by {base['a_fit_over_a_0C']:.2f} "
+    f"({base['a_fit_over_a_0C'] * 273.15 / 298.15:.2f} if the paper's litre is at 25 °C), a factor "
+    "inferred from the authors' curves and not stated in the paper; without it conversion is "
+    f"reached {1 / base['a_fit_over_a_0C']:.1f} times too fast. If your balance already multiplies "
+    "the rates by 1 minus the voidage, leave the factor out.\n"
     "- **Rate constants per platinum area** for a monolith: `I1.2` (Oh and Cavendish), "
     "whose adsorption constants are these converted with propylene ppm at face value; on the "
     "C6 basis found here, $K_2$ and $K_3$ for propylene mole fractions are half and a quarter "
     "of theirs. Do not put these values into Oh and Cavendish's set: they fitted $k_1$ and "
-    "$k_2$ with their own $K_2$ and $K_3$ (their p. 30). With $k_1$ kept, the change raises the "
-    f"CO rate {mix1:.1f} times at the case 1 feed of `I1.2` at 600 K and {mix2:.1f} times at the "
+    "$k_2$ with $K_2$ and $K_3$ as they print them (their p. 30). With $k_1$ kept, the change raises the "
+    f"CO rate at 600 K {mix1:.1f} times for the case 1 feed of `I1.2` and {mix2:.1f} times for the "
     "case 2 feed. Use their set as printed, or refit $k_1$ and $k_2$.\n"
     "- **Range.** The paper reports kinetics between 400 and 700 °F (its Conclusions, p. 301) "
     "and says that mass transfer becomes rate controlling above 700 °F (p. 298). Do not use "
@@ -683,7 +691,7 @@ display(Markdown(
     f"{fig13.space_velocity.iloc[0]:.0f} L/(min g), with {inlet13[0]} % CO, {inlet13[1]:.0f} ppm "
     f"propylene, {inlet13[2]} % O$_2$ and {inlet13[3]:.0f} ppm NO, it gives {model13[0]:.0f} % CO "
     f"conversion where the paper measured {fig13.conversion_pct.iloc[0]:.1f} % (Figure 13, read "
-    f"to about 1 percentage point). This page compares the rate law with data at "
+    f"to about 1 percentage point). Between 400 and 700 °F this page compares the rate law with data at "
     f"{T_FIG:.0f} °F only."))
 
 # %% [markdown]

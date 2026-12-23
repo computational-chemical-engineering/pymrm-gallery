@@ -4636,7 +4636,7 @@ models:
       velocity corresponds to a V/F below that of the bulk bed volume, which a
       voidage would give if the paper's V is the pellets alone; the page infers
       the factor from the authors' curves. The reactor comes close to the
-      authors' calculated lines but does not reproduce them. The adsorption constants and
+      calculated lines of Figures 19 and 20 but does not reproduce them. The adsorption constants and
       activation energies of I1.2 (Oh and Cavendish) are checked to be these,
       unit-converted at face value.
     page: pages/C2.13-voltz-co-propylene-oxidation/
