@@ -5,7 +5,7 @@ Aillet, Loubiere, Prat and Dechy-Cabaret (2015) model a photoreaction in a thin 
 - **Structures:** `S6` (parabolic march along the channel), `S5` (light as transport over the depth)
 - **Reference:** T. Aillet, K. Loubiere, L. Prat and O. Dechy-Cabaret, AIChE J. 61(4), 1284-1299 (2015), doi `10.1002/aic.14718`. The Supporting Information (boundary conditions, limit cases) was not read. One sentence is quoted from a review by the same group (Loubiere et al., 2016, p. 128).
 - **Data:** Table 5 (printed); Figs. 5 to 8, DIGITISED (tier 4): model curves of the paper, not measurements; two tables of independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

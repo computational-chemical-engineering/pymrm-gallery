@@ -5,7 +5,7 @@ Ruthven's book (1984, section 11.2) prints a two-bed adsorption cycle with a hot
 - **Structures:** `S4` (transient bed), `S7` (cyclic steady state)
 - **Reference:** D. M. Ruthven, Principles of Adsorption and Adsorption Processes, Wiley-Interscience (1984), section 11.2, pp. 342-352. J. Chao, Ph.D. thesis, University of New Brunswick (1981), is cited by the book and was not consulted.
 - **Data:** Figs. 11.6 to 11.8, DIGITISED (tier 6): calculated curves, not measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

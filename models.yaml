@@ -8082,7 +8082,8 @@ models:
       thermal-swing curves that the book draws from Chao's data go below this floor, one of them within the rounding of its labels;
       the cause is not established.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.12-thermal-swing-purge-ratio/
     tier: T1
     priority: P2
     structures: [S4, S7]
@@ -9933,7 +9934,8 @@ models:
       also shows for which recombination laws an order between 1/2 and 1 needs no transport at all.
       Nothing here is measured.
     section: J
-    status: planned
+    status: published
+    page: pages/J6.8-visan-photocatalytic-film-light-order/
     tier: T2
     priority: P1
     structures: [S3, S6, S7]
@@ -9962,7 +9964,8 @@ models:
       and the rest only because the slow liquid lies at the lit walls. If only the reactant absorbs and the
       velocity is even, nothing is lost in this model.
     section: J
-    status: planned
+    status: published
+    page: pages/J6.7-aillet-microphotoreactor-diffusion-limitation/
     tier: T2
     priority: P1
     structures: [S6, S5]

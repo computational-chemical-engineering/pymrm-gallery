@@ -5,7 +5,7 @@ A porous photocatalytic layer on the wall of a laminar liquid channel: light dec
 - **Structures:** `S3` (steady layer), `S6` (laminar channel), `S7` (two domains, one operator)
 - **Reference:** A. Visan, J. R. van Ommen, M. T. Kreutzer and R. G. H. Lammertink, Ind. Eng. Chem. Res. 58(14), 5349-5357 (2019), doi `10.1021/acs.iecr.9b00381` (journal page = PDF page + 5347 in the repository copy). Visan et al. (2014) and Nielsen et al. (2012) are cited by the review, not consulted.
 - **Data:** none, measured or digitised: the review prints equations and no kinetic data. Two tables of check values (four rows from the page's own second route), each with a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
