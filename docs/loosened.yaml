@@ -1575,3 +1575,15 @@
   metric: s2_implied_VL_uG1p5
   date: 2026-12-23
   reason: "the liquid flow at which a gas free of oxygen (c* = 0) reproduces Fig. 11's NTU ratio; the real gas takes up oxygen and with the coupled outlet no flow in the paper's range gives that ratio, so the claim did not measure the flow of the paper's NTU runs"
+- page: D3.1
+  metric: R3_CH4_axis_outside_gt4
+  date: 2026-12-23
+  reason: "a count of Fig. 3 readings outside the reading error; with the figure's axis read as (x + zeta)/(1 + zeta) it is 16 (was 12), and the rows 'eps_B = 0.40' and 'activity 1.225 in the base tube' no longer change it; the rows 'Fig. 3's conversion axis read as x' and 'zones split at 2 m instead of 4 m' do"
+- page: D3.1
+  metric: R3_T_K_outside_le4
+  date: 2026-12-23
+  reason: "a count of Fig. 3 readings outside the reading error; at the duty of the new axis reading it is 1 (was 5), and the row 'zones split at 2 m instead of 4 m' no longer changes it; three other rows do"
+- page: D3.1
+  metric: R3_T_K_outside_gt4
+  date: 2026-12-23
+  reason: "a count of Fig. 3 readings outside the reading error; at the duty of the new axis reading it is 10 (was 13), and the rows 'eps_B = 0.40' and 'zones split at 2 m instead of 4 m' no longer change it; the rows 'Fig. 3's conversion axis read as x' and 'activity 1.225 in the base tube' do"
