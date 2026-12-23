@@ -21,6 +21,8 @@ species_residual, solve_species
     and Eqs. (3) and (4), also by ``pymrm.newton``.
 unique_root
     ``pymrm.checks.find_roots`` that raises unless exactly one root is found.
+f0_k_ranges
+    The equilibrium constants for which a printed f = 0 row holds in every cell at once.
 langmuir_theta, serp_closure
     Closed forms of printed numbers (p. 253, p. 254 to 255).
 """
@@ -36,7 +38,7 @@ from pymrm.checks import find_roots
 
 __all__ = ["KPA_PER_ATM", "psig_to_atm", "Case", "State", "extent_residual", "solve_extents",
            "species_residual", "solve_species", "unique_root", "langmuir_theta",
-           "serp_closure", "half_unit_interval", "with_om", "Branch"]
+           "serp_closure", "half_unit_interval", "cut_interval", "f0_k_ranges", "with_om", "Branch"]
 
 KPA_PER_ATM = 101.325
 
@@ -309,6 +311,65 @@ def half_unit_interval(printed):
     h = 0.5 * 10.0 ** (-dec)
     v = float(s)
     return v - h, v + h
+
+
+def cut_interval(printed):
+    """``(lo, hi)`` of the values that give the printed string when the last digit is cut."""
+    lo, hi = half_unit_interval(printed)
+    v = float(printed)
+    return v, v + (hi - lo)
+
+
+# numerator (1, b, d) of each f = 0 cell, and whether it is a dry fraction
+_F0_CELLS = {"H2": ((0, 3, 1), True), "CH4": ((1, -1, 0), True), "CO2": ((0, 0, 1), True),
+             "CO": ((0, 1, -1), True), "COx": ((0, 1, 0), True), "X": ((0, 1, 0), False),
+             "chi4": ((0, 0.75, 0.25), False)}
+
+
+def f0_k_ranges(intervals, alpha, P_atm, n_edge=201):
+    """Ranges of (K_SMR, K_WGS) for which every cell of an f = 0 row lies in its interval.
+
+    With b = beta (1 + alpha) and d = delta (1 + alpha) every dry fraction at f = 0 is a
+    ratio of linear forms over 1 + 3b + d, so the intervals cut out a convex polygon in
+    (b, d). Eqs. (8) and (9) give both K explicitly at each of its points; the extremes
+    are taken over its edges.
+
+    Parameters
+    ----------
+    intervals : dict
+        Cell name (``H2``, ``CH4``, ``CO2``, ``CO``, ``COx``, ``X``, ``chi4``) to
+        ``(lo, hi)`` as fractions.
+    alpha, P_atm : float
+        Feed H2O/CH4 and pressure (atm).
+    n_edge : int, optional
+        Points per polygon edge.
+
+    Returns
+    -------
+    tuple or None
+        ``((K_SMR lo, hi), (K_WGS lo, hi))``, or None when no state meets every cell.
+    """
+    half = []                                  # rows h with h . (1, b, d) >= 0
+    for name, (lo, hi) in intervals.items():
+        num, dry = np.array(_F0_CELLS[name][0], float), _F0_CELLS[name][1]
+        den = np.array([1.0, 3.0, 1.0] if dry else [1.0, 0.0, 0.0])
+        half += [num - lo * den, hi * den - num]
+    half = np.array(half)
+    i, j = np.triu_indices(len(half), 1)       # every pair of edges, crossed by Cramer's rule
+    (p0, p1, p2), (q0, q1, q2) = half[i].T, half[j].T
+    det = p1 * q2 - p2 * q1
+    ok = np.abs(det) > 1e-12
+    v = np.column_stack([p2 * q0 - p0 * q2, p0 * q1 - p1 * q0])[ok] / det[ok, None]
+    v = v[np.all(half[:, 0] + v @ half[:, 1:].T >= -1e-12, axis=1)]
+    if not len(v):
+        return None
+    v = v[np.argsort(np.arctan2(*(v - v.mean(axis=0)).T))]
+    s = np.linspace(0.0, 1.0, n_edge)[:, None, None]
+    b, d = (v + s * (np.roll(v, -1, axis=0) - v)).reshape(-1, 2).T
+    k_smr = P_atm ** 2 * (b - d) * (3 * b + d) ** 3 / (
+        (1 + alpha + 2 * b) ** 2 * (1 - b) * (alpha - b - d))
+    k_wgs = d * (3 * b + d) / ((b - d) * (alpha - b - d))
+    return (k_smr.min(), k_smr.max()), (k_wgs.min(), k_wgs.max())
 
 
 def with_om(case, om):

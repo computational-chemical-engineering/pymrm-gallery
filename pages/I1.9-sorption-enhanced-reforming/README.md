@@ -1,18 +1,31 @@
 # I1.9: Hufton, Mayorga and Sircar (1999), the equilibrium limit of sorption-enhanced reforming
 
-J. R. Hufton, S. Mayorga and S. Sircar, "Sorption-enhanced reaction process for hydrogen
-production", *AIChE J.* **45**, 248-256 (1999), doi:10.1002/aic.690450205. The paper's case
-for sorption-enhanced reforming rests on one batch equilibrium of steam reforming and the
-water-gas shift with a fraction f of the CO2 removed (Eqs. 3 to 10, p. 250), printed as
-numbers on p. 251 and in Table 1 (p. 255). This page re-solves that equilibrium and tests
-the printed numbers and the sentences built on them.
+**Sorption-enhanced reforming packs a steam-reforming catalyst with a CO2 sorbent, so that
+removing CO2 drives methane towards hydrogen at a lower temperature than a conventional
+reformer needs. Hufton, Mayorga and Sircar (1999) support it with sorbent tests, one
+bench-scale run and a batch equilibrium; this page re-solves the equilibrium. At its
+conditions (450 °C, 50 psig, 6 mol of steam per mol of methane), removing 99.9 % of the CO2
+made leaves 257 <!-- claim: r2_999_COx_ppm --> ppm of carbon oxides in the dry gas, so the paper's
+"< 100 ppm" needs about 99.96 <!-- claim: r2_removed_star_pct --> % removal, not the stated
+"99.9% or more". This holds whether 99.9 % is read as exact or as rounded, and with both
+equilibrium constants, which the paper shows only as curves, moved by up to 10 %. The
+finding is about that sentence, not about the process: the bench-scale run printed 96 %
+hydrogen with < 50 ppm of carbon oxides.**
 
-- **Structure:** `S10` (algebraic equilibrium system), tier T1, data tier 6 (nothing
-  measured). The catalogue line gives S4 + S12; the paper prints no sorbent capacity at
+J. R. Hufton, S. Mayorga and S. Sircar, "Sorption-enhanced reaction process for hydrogen
+production", *AIChE J.* **45**, 248-256 (1999), doi:10.1002/aic.690450205. The batch
+equilibrium is that of steam reforming and the water-gas shift with a fraction f of the CO2
+removed (Eqs. 3 to 10, p. 250), printed as numbers on p. 251 and in Table 1 (p. 255). This
+page tests its printed numbers and the sentences built on them.
+
+- **Structure:** `S10` (algebraic equilibrium system), tier T1, data tier 6 (the model is
+  tested against the paper's computed numbers; the measured SERP run and the fitted Langmuir
+  constant enter only R6 and R7). The catalogue line gives S4 + S12; the paper prints no sorbent capacity at
   450 C (its Figs. 4 and 5 are at 400 C), no void fraction and no mass-transfer coefficient,
   and the desorption model behind its Fig. 8 (p. 253) is cited, not printed; only the batch
-  equilibrium is a printed model.
-- **Equilibrium constants:** not printed in the paper; taken from page `C2.1`'s
+  equilibrium is a printed reactor model (the paper also prints the Langmuir isotherm of its
+  Fig. 6, at 400 C).
+- **Equilibrium constants:** shown only as curves in the paper (Fig. 2); taken from page `C2.1`'s
   correlations, with every verdict re-evaluated over an assumed band in both constants.
 
 ## Findings
@@ -21,14 +34,19 @@ the printed numbers and the sentences built on them.
   uncertainty.** Under an assumed ±10 % band in both K: the f = 0 state at 450 C and 50 psig,
   5 <!-- claim: r1_n_consistent --> of 5 printed cells, each tested alone; the four printed dry
   fractions sum to 99.84 <!-- claim: r1_printed_dry_sum --> %, 1.03 <!-- claim: r1_dry_sum_allowance -->
-  of their rounding allowance short of 100, so no K reproduces all at once, and Table 1's 645 C row,
+  of their rounding allowance short of 100, so no K gives all five by rounding to the nearest digit;
+  cutting the last digit instead, 5 <!-- claim: r1_n_cut_pair --> of 5 follow at 0.99 times page
+  `C2.1`'s K_SMR with its K_WGS, and which of the two the authors did is not known.
+  Table 1's 645 C row:
   4 <!-- claim: r5_n_consistent --> of 4; at the centre K
   1 <!-- claim: r1_n_round --> of 5 and 0 <!-- claim: r5_n_round --> of 4 round; at ±5 %
-  3 <!-- claim: r5_n_consistent_band5 --> of 4.
-- **Table 1's "CH4 Conversion" is the carbon-based conversion**, not the chi/4 the text
+  3 <!-- claim: r5_n_consistent_band5 --> of 4. Rounded, that row needs K_SMR between
+  0.86 <!-- claim: k_645_rounded_SMR_lo --> and 0.95 <!-- claim: k_645_rounded_SMR_hi --> times `C2.1`'s value.
+- **Table 1's 645 C row prints the carbon-based conversion**, not the chi/4 the text
   defines: the carbon-based conversion reaches the printed value at 641.12 <!-- claim: r3_Tstar_X --> C
   and chi/4 at 667.26 <!-- claim: r3_Tstar_chi4 --> C (55 psig, f = 0), so Table 1's 645 C matches
-  only the former. Both Table 1 readings (the carbon-based conversion, and the 50 psig row
+  only the former. The other two rows cannot tell the two definitions apart: at 450 C without
+  removal both round to 28, and with almost no carbon oxide in the product they coincide. Both Table 1 readings (the carbon-based conversion, and the 50 psig row
   below) are inferences from the printed cells.
 - **The 450 C row labelled 55 psig carries the 50 psig numbers:** 4 <!-- claim: r4_n_p50 -->
   of 4 cells match p. 251's 50 psig values, 1 <!-- claim: r4_n_p55 --> of 4 match them moved
@@ -45,6 +63,16 @@ the printed numbers and the sentences built on them.
   carbon oxides are 132.3 <!-- claim: r2_9995_COx_ppm --> ppm, above 100 ppm across the band.
   Clause (a), "> 80%" at 450 C, has no removal
   condition and holds: chi/4 reaches 80 % at 1 - f = 0.0010122 <!-- claim: r2_om_star_chi4 -->.
+  The paper's Fig. 3b agrees with the page: its markers at 0.1 % CO2 remaining read
+  0.98 <!-- claim: r2_fig3b_COx_ratio --> times the computed carbon oxides. The bench-scale run itself
+  printed 96 % H2 and < 50 ppm carbon oxides (Table 1): the finding is about the sentence on
+  the batch equilibrium, not about what the process reached.
+- **The run is not a point of the batch equilibrium.** At its 82 % conversion the batch at 450 C
+  and 55 psig gives 178 <!-- claim: r6_COx_at_82_450 --> ppm carbon oxides, and the run printed < 50 ppm.
+  With the batch's steam content, gases at equilibrium that average 50 ppm hold at most
+  2.35 <!-- claim: r6_CH4_at_50ppm_450 --> % CH4 at 450 C and 3.18 <!-- claim: r6_CH4_at_50ppm_440 --> % at 440 C, and
+  Table 1 prints 4 %; only at 440 C with both K 10 % lower,
+  3.61 <!-- claim: r6_CH4_at_50ppm_440_hi --> %, would it round to 4. The cause is not established.
 
 ## Files
 
@@ -52,4 +80,11 @@ the printed numbers and the sentences built on them.
 - `model.py`: the equilibrium (`Case`, `solve_extents`, `State`), the balance route
   (`solve_species`), `unique_root`, `Branch`; `test_model.py` tests it offline.
 - `data/hufton-1999-printed-numbers.csv`: the printed numbers, as strings.
+- `data/hufton-1999-fig3b-markers.csv`: three markers of Fig. 3b, digitised.
 - `data/check_values.csv`: independent values from a second route.
+
+## Corrections
+
+- 2026-12-23: said that the 0.5 power of y_H2O in the corrected Eq. (6) comes from
+  "eliminating $y_{H_2O}$ between (3) and (4)". It comes from eliminating y_H2; eliminating y_H2O leaves a form
+  without y_H2O. The verdict that the printed Eq. (6) has a misprint is unchanged.

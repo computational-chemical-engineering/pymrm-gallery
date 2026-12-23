@@ -22,9 +22,10 @@ reference:
     doi: 10.1002/aic.690450205
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 11
+runtime_seconds: 14
 datasets:
   - hufton-1999-printed-numbers.csv
+  - hufton-1999-fig3b-markers.csv
   - check_values.csv
 
 validation:
@@ -33,7 +34,7 @@ validation:
   - element balances, Eq. (5) and the corrected Eq. (6) as identities at every state; the printed Eq. (6) off by sqrt(y_H2O/y_H2)
   - limits f -> 1 (local slope of the dry CH4 approaching 1, chi/4 -> X), P -> 0
   - analytic Jacobian against central differences (pymrm.checks.check_jacobian); Newton tolerance ladder; every threshold the single root of pymrm.checks.find_roots on its range
-  - every verdict re-evaluated over a stated band in both equilibrium constants (an assumption, since the paper prints no K)
+  - every verdict re-evaluated over a stated band in both equilibrium constants (an assumption, since the paper shows K only as curves)
   - every number the page states is a registered claim; every non-structural claim has a break row that moves it (the structural ones are named in the break-table cell)
 
 adds: >
@@ -48,22 +49,26 @@ agreement: >
   not measured), the f = 0 state of p. 251 is consistent with 5 <!-- claim: r1_n_consistent -->
   of 5 printed cells, each tested alone (the four printed dry fractions sum to 99.84 <!-- claim: r1_printed_dry_sum -->
   %, 1.03 <!-- claim: r1_dry_sum_allowance --> of their rounding allowance short of 100, so no K
-  reproduces all at once), and Table 1's 645 C row with 4 <!-- claim: r5_n_consistent --> of 4; at
+  gives all five by rounding to the nearest digit; cutting the last digit instead,
+  5 <!-- claim: r1_n_cut_pair --> of 5 follow at 0.99 times C2.1's K_SMR, and which of the two the
+  authors did is not known), and Table 1's 645 C row with 4 <!-- claim: r5_n_consistent --> of 4; at
   ±5 % the 645 C row is consistent with 3 <!-- claim: r5_n_consistent_band5 --> of 4.
   "> 95%" H2 and "< 100 ppm" carbon oxides need more removal than the stated 99.9 %: the dry carbon oxides are 257.41 <!-- claim: r2_999_COx_ppm --> ppm, not under the stated
   100 ppm, and the dry H2 is 94.129 <!-- claim: r2_999_H2 --> %, missing 95 % only if 99.9 % is read as exact (read as rounded, 1 - f = 0.0005 gives
   95.954 <!-- claim: r2_9995_H2 --> %).
   Clause (a), "> 80%" at 450 C, has no removal condition and holds: chi/4 reaches 80 % at
   1 - f = 0.0010122 <!-- claim: r2_om_star_chi4 -->.
-  Table 1's conversion is the carbon-based one (82 % at 641.12 <!-- claim: r3_Tstar_X --> C;
+  The conversion in Table 1's 645 C row is the carbon-based one (82 % at 641.12 <!-- claim: r3_Tstar_X --> C;
   the defined chi/4 needs 667.26 <!-- claim: r3_Tstar_chi4 --> C), and its 450 C row labelled
   55 psig carries the 50 psig numbers.
 
 caveats: >
-  The paper prints no equilibrium constants; the page uses page C2.1's correlations and
+  The paper shows its equilibrium constants only as curves (Fig. 2); the page uses page C2.1's correlations and
   tests every verdict over an assumed band in them, reporting a verdict that changes inside
   the band as undecided (the "> 80%" conversion at exactly 99.9 % removal is). The paper
   prints no kinetics, no sorbent capacity at 450 C (its Figs. 4 and 5 are at 400 C), no void
   fraction and no mass-transfer coefficient, and the desorption model behind its Fig. 8 is
-  cited, not printed, so the SERP experiment is not modelled and not judged. The Langmuir constant is for
-  400 C and dry CO2/N2. Nothing is measured on this page (data tier 6).
+  cited, not printed, so the SERP experiment is not modelled; its printed composition is only
+  set beside the batch equilibrium, on the assumption of the batch's steam content. The Langmuir constant is for
+  400 C and dry CO2/N2. The model is tested against computed
+  numbers only (data tier 6); the measured SERP run and the fitted Langmuir constant enter only R6 and R7.

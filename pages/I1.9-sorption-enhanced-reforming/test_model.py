@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_data  # noqa: E402
-from model import Case, psig_to_atm, solve_extents, solve_species  # noqa: E402
+from model import Case, f0_k_ranges, psig_to_atm, solve_extents, solve_species  # noqa: E402
 
 PAGE = HERE.name
 C21 = "C2.1-xu-froment-smr"
@@ -47,6 +47,16 @@ def test_f0_state_and_routes():
     assert np.max(np.abs(st.element_gaps())) < 1e-14
     yb = solve_species(case, [0.1] * 5)
     assert max(abs(yb[k] / v - 1) for k, v in st.y.items()) < 1e-10
+
+
+def test_f0_k_ranges():
+    """Narrow intervals around a solved f = 0 state give back its K; a sum below 1 gives none."""
+    case = Case(450.0, psig_to_atm(50.0), 1.0, kfun())
+    d = solve_extents(case).ydry
+    out = f0_k_ranges({k: (v - 1e-7, v + 1e-7) for k, v in d.items()}, case.alpha, case.P_atm)
+    for (lo, hi), k in zip(out, case.K()):
+        assert lo < k < hi and hi / lo - 1 < 1e-3
+    assert f0_k_ranges({k: (v - 2e-3, v - 1e-3) for k, v in d.items()}, 6.0, case.P_atm) is None
 
 
 def test_deep_removal():
