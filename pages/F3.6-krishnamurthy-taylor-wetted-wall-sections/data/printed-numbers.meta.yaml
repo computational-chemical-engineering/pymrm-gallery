@@ -22,7 +22,7 @@ provenance_tier:
   tier: 6
   note: >
     Inputs and outputs of one worked example as printed, and printed constants and table entries. Example 8.8.1
-    reprints one section of Dribika and Sandall's (1979) wetted-wall experiment (the book spells the name
+    reprints one sample point of Dribika and Sandall's (1979) wetted-wall experiment (the book spells the name
     'Dribicka'); that source was not consulted. Table 2 averages are model-experiment discrepancies of the
     paper's simulations, used only as a scale for the page's thresholds.
 acquisition:

@@ -301,6 +301,24 @@
       "value": 0.3162954665998031,
       "rtol": 1e-06
     },
+    "c11_benzene_gap": {
+      "kind": "value",
+      "value": -0.0017364621116329193,
+      "rtol": 1e-06,
+      "note": "benzene at the top, equal-D minus Maxwell-Stefan"
+    },
+    "c11_benzene_rise": {
+      "kind": "value",
+      "value": 0.048853902330441956,
+      "rtol": 1e-06,
+      "note": "benzene, top minus start of the 0.6 m segment"
+    },
+    "c11_pair_spread": {
+      "kind": "value",
+      "value": 0.2161572052401748,
+      "rtol": 1e-06,
+      "note": "largest over smallest pair diffusivity, minus 1"
+    },
     "c11_eqD_geometric": {
       "kind": "bound",
       "value": 0.0018136340023582331,
@@ -372,6 +390,24 @@
       "rtol": 1e-06,
       "note": "C11 with both models started at z = 0.0 m; reported, not bound"
     },
+    "c11_eqD_R1_from0_D215": {
+      "kind": "value",
+      "value": 0.001119495169012663,
+      "rtol": 1e-06,
+      "note": "both models started at z = 0, single diffusivity 2.15e-6 m2/s; reported, not bound"
+    },
+    "c11_eqD_R4_from0_D215": {
+      "kind": "value",
+      "value": 0.0015347887554106043,
+      "rtol": 1e-06,
+      "note": "both models started at z = 0, single diffusivity 2.15e-6 m2/s; reported, not bound"
+    },
+    "c11_eqD_R9_from0_D215": {
+      "kind": "value",
+      "value": 0.0020201156966322686,
+      "rtol": 1e-06,
+      "note": "both models started at z = 0, single diffusivity 2.15e-6 m2/s; reported, not bound"
+    },
     "c11_flip_dbar": {
       "kind": "value",
       "value": 1.956827066955478e-06,
@@ -424,6 +460,19 @@
       "basis": "chosen",
       "note": "reading L, the same rule"
     },
+    "c12_pred_B_eqD": {
+      "kind": "bound",
+      "value": 0.003696029282670543,
+      "max": 0.003959797974644666,
+      "basis": "chosen",
+      "note": "reading B with the single diffusivity, the same rule"
+    },
+    "c12_dist_R1_toluene": {
+      "kind": "value",
+      "value": 0.002899999999999986,
+      "rtol": 1e-06,
+      "note": "|printed y20 - Fig. 3 read at 30 cm|, R1"
+    },
     "c12_pred_B_d0220": {
       "kind": "bound",
       "value": 0.0017799339349382493,
@@ -463,7 +512,17 @@
       "note": "model and KT predicted increments farther than the read error from the measured ones"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c11_pair_spread": [
+      "22 %"
+    ],
+    "c11_eqD": [
+      "0.0017"
+    ],
+    "c11_benzene_rise": [
+      "0.049"
+    ]
+  },
   "breaks": {
     "c1_n_within_corners": [
       "Example 8.8.1 at d = 0.0220 m (Part II Table 1)",
@@ -587,6 +646,15 @@
     "c11_eqD": [
       "single diffusivity = D23 for all pairs"
     ],
+    "c11_benzene_gap": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_pair_spread": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_benzene_rise": [
+      "equal diffusivity used as the KS coefficients"
+    ],
     "c11_ratio_to_top_avg": [
       "single diffusivity = D23 for all pairs"
     ],
@@ -617,10 +685,19 @@
     "c11_eqD_R1_from0": [
       "single diffusivity = D23 for all pairs"
     ],
+    "c11_eqD_R1_from0_D215": [
+      "single diffusivity = D23 for all pairs"
+    ],
     "c11_eqD_R4_from0": [
       "single diffusivity = D23 for all pairs"
     ],
+    "c11_eqD_R4_from0_D215": [
+      "single diffusivity = D23 for all pairs"
+    ],
     "c11_eqD_R9_from0": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R9_from0_D215": [
       "single diffusivity = D23 for all pairs"
     ],
     "c12_pred_B": [
@@ -646,6 +723,9 @@
     "c12_pred_B_d0220": [
       "sections only: perimeter d instead of pi d"
     ],
+    "c12_pred_B_eqD": [
+      "sections only: perimeter d instead of pi d"
+    ],
     "c12_dist_R1": [
       "Fig. 3: toluene read where benzene is meant"
     ],
@@ -653,6 +733,9 @@
       "Fig. 3: toluene read where benzene is meant"
     ],
     "c12_dist_R9": [
+      "Fig. 3: toluene read where benzene is meant"
+    ],
+    "c12_dist_R1_toluene": [
       "Fig. 3: toluene read where benzene is meant"
     ],
     "c12_kt_pred_minus_meas_benzene": [

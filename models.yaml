@@ -6911,10 +6911,11 @@ models:
     slug: krishnamurthy-taylor-wetted-wall-sections
     title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
     description: >
-      The nonequilibrium stage model without stage efficiencies: Maxwell-Stefan film fluxes by the
-      Krishna-Standart matrix solution, the linearized theory and a finite-volume film, at the printed
-      benzene-toluene-ethylbenzene wetted-wall sample point. It then uses those inputs to build a column of
-      rate-based sections and measures the convergence orders of the section rules.
+      Distillation of benzene, toluene and ethylbenzene in a wetted-wall column at total reflux: with
+      one average diffusivity for all pairs the computed benzene fraction at the top of a 0.6 m segment
+      is 0.0017 lower, where the segment raises it by 0.049. Maxwell-Stefan film fluxes by four routes
+      at the point printed by Taylor and Krishna (1993), and rate-based sections with measured
+      convergence orders.
     section: F
     status: published
     tier: T1
