@@ -15,41 +15,42 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 200
+runtime_seconds: 214
 datasets:
   - gunn-1987-stated
   - gunn-1987-table1
 borrowed_datasets:
   - edwards-richardson-1968-fig9   # from pages/A2.5-edwards-richardson-dispersion
   - edwards-richardson-1968-stated # from pages/A2.5-edwards-richardson-dispersion
+  - edwards-richardson-1968-table1 # from pages/A2.5-edwards-richardson-dispersion
 
 validation:
-  - "STRUCTURAL RESULT, from printed constants only: the high-Reynolds-number limit of eq. (1) is Ud/D -> 2p_inf/(1-p_inf), derived by expansion and confirmed against direct evaluation of eq. (1) at Re = 1e8 to below 1e-7 <!-- claim: pe_limit_vs_eq1_worst_rel_dev --> for all three shapes. Eq. (3)'s constants give p_inf = 0.50 exactly, hence Pe -> 2 for spheres; eqs (4) and (5) give 1.7037 <!-- claim: pe_limit_solid_cylinders --> and 1.1746 <!-- claim: pe_limit_hollow_cylinders -->. Two printed digits fix the sphere limit to 4.1 % <!-- claim: pe_limit_rounding_width -->; the order of the three shapes survives every constant pushed to the opposite end of its rounding interval"
+  - "STRUCTURAL RESULT about Gunn's correlations, from printed constants only: the high-Reynolds-number limit of eq. (1) is Ud/D -> 2p_inf/(1-p_inf), derived by expansion and confirmed against direct evaluation of eq. (1) at Re = 1e8 to below 1e-7 <!-- claim: pe_limit_vs_eq1_worst_rel_dev --> for all three shapes. Eq. (3)'s constants give p_inf = 0.50, hence Pe -> 2 for spheres, the limit Gunn proposed in 1969; eqs (4) and (5) give 1.7037 <!-- claim: pe_limit_solid_cylinders --> and 1.1746 <!-- claim: pe_limit_hollow_cylinders -->. Two printed digits fix the sphere limit to 4.1 % <!-- claim: pe_limit_rounding_width -->; the order of the three shapes survives every constant pushed to the opposite end of its rounding interval"
   - "a worked example with every input printed: eq. (8), 1.65 x 0.37 / 0.6 against the printed 1.02, -0.245 % <!-- claim: wall_velocity_ratio_rel_dev -->"
-  - "seven numbers the paper states in words: 5 <!-- claim: stated_numbers_within_half_unit --> of seven within half a unit of their last printed digit, worst deviation 11.43 % <!-- claim: stated_numbers_worst_rel_dev -->; p(1000) is -1.6 % <!-- claim: p_at_Re_1000_rel_dev --> from its plateau. Crossings and extrema are roots (find_roots on Re = 0.001 to 1e5 or 1e6, raising unless the expected number is found): the liquid/gas maximum 10.89 <!-- claim: liquid_gas_max_ratio --> at Re = 3.166 <!-- claim: liquid_gas_max_reynolds -->, the crossover at Re = 0.1771 <!-- claim: liquid_gas_crossover_reynolds -->, and a Peclet maximum 4.527 <!-- claim: eq1_peclet_maximum --> and minimum 1.889 <!-- claim: eq1_peclet_minimum --> of eq. (1) for argon in air at the assumed bulk voidage, roots of its analytic derivative (checked against mpmath)"
+  - "seven numbers the paper states in words: 5 <!-- claim: stated_numbers_within_half_unit --> of seven within half a unit of their last printed digit, worst deviation 11.43 % <!-- claim: stated_numbers_worst_rel_dev -->; p(1000) is -1.6 % <!-- claim: p_at_Re_1000_rel_dev --> from its plateau. Crossings and extrema are roots (find_roots on Re = 0.001 to 1e5 or 1e6, raising unless the expected number is found): the liquid/gas maximum 10.89 <!-- claim: liquid_gas_max_ratio --> at Re = 3.166 <!-- claim: liquid_gas_max_reynolds -->, the crossover at Re = 0.1771 <!-- claim: liquid_gas_crossover_reynolds -->, and a Peclet maximum 4.527 <!-- claim: eq1_peclet_maximum --> and minimum 1.889 <!-- claim: eq1_peclet_minimum --> of eq. (1) for argon in air at Gunn's bulk voidage, roots of its analytic derivative (checked against mpmath)"
   - "ONE STATED RANGE DOES NOT SURVIVE: the upper end of '0.2 < Re < 300' is not a crossing; the liquid/gas ratio has 1 <!-- claim: liquid_gas_crossings --> sign change up to Re = 1e6 and is still 1.084 <!-- claim: liquid_gas_ratio_at_Re_300 --> at Re = 300"
   - "eq. (1) of the 1987 paper against eq. (42) of the 1993 note, below 1e-9 <!-- claim: eq1_vs_eq42_identity --> over 2001 Reynolds numbers at two Schmidt groups: evidence about the two readings; written with exp(x) - 1 instead of expm1 the liquid branch loses more than 1e-7 <!-- claim: expm1_vs_naive_exp_worst -->"
   - "EXPERIMENTAL, through A2.5's markers: mean absolute deviation 20.30 % <!-- claim: eq1_vs_fig9_mean_abs_dev -->, bias 15.77 % <!-- claim: eq1_vs_fig9_bias --> (4.75 <!-- claim: eq1_vs_fig9_bias_over_se --> standard errors), against 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev_recomputed --> for E&R's own fit recomputed from the same file. The markers fail Gunn's stated fit criterion (ReSc >> 1): 47 <!-- claim: n_resc_below_10 --> of them are below ReSc = 10, so the comparison is probably out of sample, not provably held out"
-  - "what the markers resolve: p(Re) against a free constant p (22.96 % <!-- claim: null_free_constant_p_mean_abs_dev -->) is 0.89 <!-- claim: p_cost_vs_free_constant_over_se --> standard errors of the paired difference at eps = 0.37 and 2.59 <!-- claim: p_cost_at_preferred_eps_over_se --> with each model at its preferred porosity; the porosity moves the headline from 26.62 % <!-- claim: eq1_vs_fig9_mad_eps_034 --> at 0.34 to 17.55 % <!-- claim: eq1_vs_fig9_mad_eps_040 --> at 0.40, with an interior minimum at 0.4429 <!-- claim: eq1_vs_fig9_best_eps -->"
+  - "what the markers resolve: p(Re) against a free constant p (22.96 % <!-- claim: null_free_constant_p_mean_abs_dev -->) is 0.89 <!-- claim: p_cost_vs_free_constant_over_se --> standard errors of the paired difference at eps = 0.37 and 2.59 <!-- claim: p_cost_at_preferred_eps_over_se --> with each model at its preferred porosity; the porosity moves the headline from 26.62 % <!-- claim: eq1_vs_fig9_mad_eps_034 --> at 0.34 to 17.55 % <!-- claim: eq1_vs_fig9_mad_eps_040 --> at 0.40, with an interior minimum at 0.4429 <!-- claim: eq1_vs_fig9_best_eps -->. Edwards and Richardson's Table 1 prints the voidage of these beds, 0.361 <!-- claim: er_voidage_min --> to 0.383 <!-- claim: er_voidage_max -->, over which the bias is 18.1 % <!-- claim: eq1_vs_fig9_bias_voidage_min --> to 12.6 % <!-- claim: eq1_vs_fig9_bias_voidage_max -->: the porosity does not explain it"
   - "SOLVER, two closed forms: the 2-D bed with a flat inlet against Gunn's eq. (17), 7.454e-7 <!-- claim: eq17_flat_sup_error --> at n_z = 800; with a zero-flux Bessel-mode inlet against eq. (17) with k -> k + D_R (beta_1/R)^2, 2.896e-5 <!-- claim: bessel_mode_sup_error --> at (800, 80). Observed orders of the outlet amplitude from successive differences on four ladders, each axis alone and both together, all at least 1.9 <!-- claim: v5_order_min -->; ConvFluxTVD with newton and van Leer deferred correction agree below 1e-12 <!-- claim: newton_vs_deferred_gap -->"
   - "what the solver checks can see: nu = 0 moves the 2-D check by a factor 2646 <!-- claim: bessel_break_nu0_factor --> and eq. (17)'s not at all; a coefficient wrong consistently in operator and closed form moves them little (D_R: 6.3 % <!-- claim: bessel_consistent_DR_move -->), the same error in the operator alone by a factor 445 <!-- claim: bessel_break_DR_operator_only_factor -->"
-  - "REACTOR, wall channelling: reading Price's 1.65 as interstitial raises unconverted reactant leaving a 100-diameter bed by 5.461 % <!-- claim: wall_channel_cost_without_radial --> with no radial mixing and 1.142 % <!-- claim: wall_channel_cost_with_radial --> with eq. (9)'s radial coefficient (160 radial cells, observed order 2 in n_r, 0.088 % <!-- claim: wall_cost_grid_error --> from the Richardson estimate), so radial dispersion erodes 79.1 % <!-- claim: radial_erosion_fraction --> of the channel"
-  - "REACTOR, the outlet condition: the zero-gradient outlet reports 1.035 % <!-- claim: zerograd_outlet_error_long_bed --> too much unreacted material, the same from L/d = 5 to 200; 4 diameters in the error is 9.65e-8 <!-- claim: zerograd_error_interior_10d_bed --> in a 10-diameter bed and round-off beyond; over a 400-fold sweep in kL/U it is 0.912 <!-- claim: zerograd_error_over_lambda_D_U_min --> to 0.9997 <!-- claim: zerograd_error_over_lambda_D_U_max --> times lambda D/U"
-  - "a second, independent route: scipy solve_bvp collocation gives the outlet error as 1.0353 % <!-- claim: outlet_error_collocation -->, the finite-volume outlet face -3.5e-6 <!-- claim: outlet_error_fv_vs_collocation --> relative from it; read at the last cell centre it is -11.42 % <!-- claim: outlet_error_centre_vs_collocation_h8 --> from it at h = d/8. The wall-channel cost without radial mixing agrees to 1.5e-6 <!-- claim: wall_cost_fv_vs_collocation -->"
+  - "REACTOR, wall channelling, for a reaction in the fluid: reading Price's 1.65 as interstitial raises unconverted reactant leaving a 100-diameter bed by 5.461 % <!-- claim: wall_channel_cost_without_radial --> with no radial mixing and 1.142 % <!-- claim: wall_channel_cost_with_radial --> with eq. (9)'s radial coefficient (160 radial cells, observed order 2 in n_r, 0.088 % <!-- claim: wall_cost_grid_error --> from the Richardson estimate), so radial dispersion erodes 79.1 % <!-- claim: radial_erosion_fraction --> of the channel"
+  - "REACTOR, the outlet condition: the zero-gradient condition gives an outlet concentration 1.035 % <!-- claim: zerograd_outlet_error_long_bed --> above that of eq. (18), the same from L/d = 5 to 200; 4 diameters in the difference is 9.65e-8 <!-- claim: zerograd_error_interior_10d_bed --> in a 10-diameter bed and round-off beyond; over a 400-fold sweep in kL/U it is 0.912 <!-- claim: zerograd_error_over_lambda_D_U_min --> to 0.9997 <!-- claim: zerograd_error_over_lambda_D_U_max --> times lambda D/U. The zero gradient is exact for a bed that ends at L with nothing reacting behind it (checked to below 1e-8 <!-- claim: zero_gradient_vs_bed_that_ends -->), eq. (18) for a bed that continues"
+  - "a second, independent route: scipy solve_bvp collocation gives the outlet difference as 1.0353 % <!-- claim: outlet_error_collocation -->, the finite-volume outlet face -3.5e-6 <!-- claim: outlet_error_fv_vs_collocation --> relative from it; read at the last cell centre it is -11.42 % <!-- claim: outlet_error_centre_vs_collocation_h8 --> from it at h = d/8. The wall-channel cost without radial mixing agrees to 1.5e-6 <!-- claim: wall_cost_fv_vs_collocation -->"
   - "a defect-injection table: every correlation and data study rerun under each mis-read printed constant, eq. (1) argument, E&R constant and data defect, plus solver, wall, outlet and collocation rows through call arguments; every claim fails at least one row"
 
 adds: >
-  Four things the paper does not contain. A number on the wall argument: eqs
-  (7) and (8) conclude the interstitial velocity in the wall region is close to
-  the bulk; the 2-D bed puts the consequence at 0.0009 % <!-- claim: wall_cost_gunn_ratio_with_radial -->
+  Four things the paper does not contain. A number on the wall argument, for a
+  reaction in the fluid: eqs (7) and (8) conclude the interstitial velocity in the
+  wall region is close to the bulk; the 2-D bed puts the consequence at 0.0009 % <!-- claim: wall_cost_gunn_ratio_with_radial -->
   for Gunn's corrected ratio and 1.142 % <!-- claim: wall_channel_cost_with_radial -->
   for the uncorrected one, and separates how much radial dispersion erodes.
   A closed form for the 2-D problem, feeding the bed a zero-flux radial eigenmode,
-  which is the check that reads the radial operator. The cost of the wrong outlet
-  closure: a longer bed protects the interior profile and does nothing for the
-  outlet concentration, whose error is a length-independent bias of size
-  lambda D/U. And the high-Reynolds-number limit for all three of the paper's
-  particle shapes, which the paper never puts side by side. A second computation
+  which is the check that reads the radial operator. The difference between the
+  two outlet conditions, a factor of about 1 + lambda D/U in the outlet
+  concentration from L/d = 5 to 200, and which bed each condition is exact for. And
+  the high-Reynolds-number limit of his constants for all three particle shapes,
+  side by side, against a measurement for rings that does not agree with them. A second computation
   of two reactor numbers by collocation guards their accuracy. The correlations
   themselves are closed forms and pymrm adds nothing to them.
 
@@ -59,15 +60,17 @@ agreement: >
   (5 <!-- claim: stated_numbers_within_half_unit --> of seven within their printed
   precision). Against the markers A2.5 digitised eq. (1) sits 15.77 % <!-- claim: eq1_vs_fig9_bias -->
   high at 20.30 % <!-- claim: eq1_vs_fig9_mean_abs_dev --> mean absolute deviation,
-  probably out of sample; at the assumed porosity the markers do not distinguish
-  p(Re) from a free constant. On the solver side both closed forms converge at
+  probably out of sample; at the voidage measured for these beds the markers do not
+  distinguish p(Re) from a free constant. On the solver side both closed forms converge at
   second order, and two reactor numbers agree with an independent collocation
   route.
 
 caveats: >
-  The porosity is an assumption (0.37, from the bulk of a bed of spheres); the
-  paper prints none for any figure, and it is the largest lever on every
-  comparison with the markers. No liquid-phase data: the Schmidt-group
+  Gunn prints no porosity for his figures; the 0.37 used is his value for the bulk
+  of a bed of spheres and agrees with the voidages Edwards and Richardson measured
+  for the beds behind the markers. Gunn does not say which diameter he uses for
+  cylinders. The wall-channel numbers hold for a reaction in the fluid with one rate
+  constant per volume of fluid, not for a reaction on the particles. No liquid-phase data: the Schmidt-group
   dependence is untested. The borrowed markers carry A2.5's open questions (three
   fused glyphs, an ink-centroid systematic, a pending figure review). The reactor
   operating point is chosen, the wall annulus is a step, and the Danckwerts inlet

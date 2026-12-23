@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Gunn's dispersion correlations, and what the number 2 depends on"
-# description: "The stochastic fast/slow-stream model for axial and radial dispersion in fixed beds, its one empirical function p(Re), and a 2-D pymrm bed that uses both coefficients at once."
+# description: "In Gunn's correlations for dispersion in fixed beds the high-Reynolds-number limit Pe = 2 holds for spheres only; his constants for cylinders give lower values. With a 2-D pymrm bed that uses the axial and radial coefficients at once."
 # categories: [sec:A, struct:S6, tier:T1, data:tier2, phase:gas]
 # date: 2026-08-05
 # ---
@@ -27,19 +27,27 @@
 # **Catalog ID:** `A2.6` · **Structures:** `S6` (2-D axisymmetric dispersion–reaction) ·
 # **Tier:** T1
 #
-# Three gallery pages already touch the axial-dispersion coefficient.
-# [`A2.1`](../A2.1-danckwerts-boundary-conditions/) takes it as given and asks what
-# its boundary conditions mean; [`A2.3`](../A2.3-taylor-aris-dispersion/) derives
-# one for an empty tube; [`A2.5`](../A2.5-edwards-richardson-dispersion/) measures
-# one in a packed bed and fits a two-constant correlation to the measurement.
+# At high Reynolds number the axial Péclet number `Pe = Ud/D` of a packed bed
+# (interstitial velocity `U`, particle diameter `d`, axial dispersion coefficient
+# `D`) is often taken as 2, "the widely quoted value" (Gunn 1987, p. 366). **In Gunn's
+# own correlations that limit holds for spheres only: his constants give 2 for
+# spheres, 1.70 for solid cylinders and 1.17 for hollow
+# cylinders.** This is a result of his constants, not a rule for every bed of rings:
+# Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
+# around Raschig rings at Reynolds numbers from 6 to 200. Gunn does not say which
+# diameter he uses for a cylinder, and that must be known before a value for a
+# cylinder is used or compared with 2. The page derives the three limits, compares
+# the sphere correlation with measurements, and uses the axial and radial
+# coefficients together in a two-dimensional pymrm reactor.
 #
-# This page is the fourth question. Gunn's model is not a curve fit: it is a
-# stochastic argument about a molecule moving between a fast and a slow stream,
-# with **one** empirical function in it, and it covers axial *and* radial
-# dispersion, spheres *and* cylinders, gases *and* liquids, over a 2000-fold range
-# of Schmidt group. That breadth is what makes it testable, and it is what lets
-# the page ask a question `A2.5` cannot: **where does the "widely quoted value of
-# 2" come from, and is it a law or a coincidence?**
+# Related pages: [`A2.1`](../A2.1-danckwerts-boundary-conditions/) treats the
+# boundary conditions of a bed with axial dispersion,
+# [`A2.3`](../A2.3-taylor-aris-dispersion/) derives a dispersion coefficient for an
+# empty tube, and [`A2.5`](../A2.5-edwards-richardson-dispersion/) treats the
+# measurements used here and the two-constant correlation fitted to them. Gunn's
+# model is a stochastic argument about a molecule moving between a fast and a slow
+# stream, with **one** empirical function in it. He applies it to spheres and
+# cylinders, and to gases and liquids whose Schmidt groups differ 1000-fold.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -117,11 +125,13 @@ def dev(model, reference):
 # eqs (3), (4) and (5), one per particle shape, with the tortuosity beside each.
 # That is also what makes the central result of this page available:
 #
-# $$p(\mathrm{Re}) \longrightarrow 0.17 + 0.33 = 0.50 \quad\text{exactly, for spheres,}$$
+# $$p(\mathrm{Re}) \longrightarrow 0.17 + 0.33 = 0.50 \quad\text{for spheres,}$$
 #
-# while the high-Reynolds-number limit of the model is $Ud/D \to 2p/(1-p)$. Two
-# two-digit constants sum to exactly one half, and the famous $\mathrm{Pe}\to 2$
-# is what that sum produces. The paper's own constants for solid and hollow
+# while the high-Reynolds-number limit of the model is $Ud/D \to 2p/(1-p)$ (Gunn
+# 1993, eqs 14 and 43). That $p = 0.5$ gives $\mathrm{Pe} = 2$ is Gunn's own earlier
+# result: the 1993 note (p. 333) quotes Tsotsas and Schlünder on his 1969 paper,
+# "Gunn suggests that p should have a value of 0.5 for Re → ∞, giving PE_ax = 2".
+# The paper's own constants for solid and hollow
 # cylinders do **not** sum to a half, so for those shapes the limit is not 2. The
 # page puts numbers on all three.
 #
@@ -133,8 +143,10 @@ def dev(model, reference):
 # coefficient along $r$ (`nu=1`), and uses the closed form to check it. Then it
 # asks the question the correlations exist to answer: **how much does a fast wall
 # channel cost a fixed-bed reactor, and how much of that does radial dispersion put
-# back?** Gunn argues from continuity that there is no wall channel worth worrying
-# about. The 2-D bed says by how much.
+# back?** Gunn argues from continuity that the interstitial velocity near the wall
+# may not differ much from the bulk, and concludes that the dispersion coefficient
+# does not depend on the tube diameter. He does not discuss conversion; the 2-D bed
+# computes it, for a reaction in the fluid.
 
 # %% [markdown]
 # ## The published model
@@ -182,8 +194,7 @@ def dev(model, reference):
 # The offset 0.17 and the scale 24 are shared by all three; only the amplitude and
 # the tortuosity change with shape. Eqs (4) and (5) are, in the paper's own words on
 # journal page 366, "based upon the experimental results of England and Gunn (1970),
-# for the dispersion of argon in beds of solid and hollow cylinders", so they never
-# see a sphere. Eq. (3) is attributed to nothing; what the paper says about the set
+# for the dispersion of argon in beds of solid and hollow cylinders". Eq. (3) is attributed to nothing; what the paper says about the set
 # $p$ was estimated from is discussed in V4, because it decides what the comparison
 # against measurement there is worth.
 #
@@ -215,12 +226,14 @@ def dev(model, reference):
 # \qquad
 # \lambda = \sqrt{\frac{U^2}{4D^2}+\frac{k}{D}} - \frac{U}{2D},$$
 #
-# and the downstream condition $\partial c/\partial x = -\lambda c$. Gunn's point in
-# printing eq. (18) is that Danckwerts' $\partial c/\partial x = 0$ at $x=L$ is the
-# wrong closure when dispersion is convection-dominated ($\mathrm{Re\,Sc}>1$), where
-# the right statement is $c\to c_{eq}$ as $x\to\infty$, and that eq. (18) is that
-# statement in a form "that may be used in a numerical scheme". The pymrm section
-# implements both and measures the difference.
+# and the downstream condition $\partial c/\partial x = -\lambda c$. Gunn keeps
+# Danckwerts' $\partial c/\partial x = 0$ at $x=L$ for diffusion-dominated dispersion
+# and prefers $c\to c_{eq}$ as $x\to\infty$ when dispersion is convection-dominated
+# ($\mathrm{Re\,Sc}>1$); eq. (18) is that statement in a form "that may be used in a
+# numerical scheme". The two conditions describe different beds: eq. (18) a bed in
+# which the same reaction continues beyond $L$, the zero gradient a bed that ends at
+# $L$ with nothing reacting behind it (V7). The pymrm section implements both and
+# measures the difference.
 #
 # ### Where the wall comes in: eqs (7), (8)
 #
@@ -232,18 +245,23 @@ def dev(model, reference):
 # **interstitial** ratio is much smaller: with $e=0.37$ and $\bar e_w = 0.6$,
 # $U_w/U_b = 1.02$, "suggesting that there may be no significant differences between
 # interstitial velocities". That is a worked example with every input printed, and
-# it is the highest-ranked validation this paper offers.
+# it is the highest-ranked validation this paper offers. The 1.02 rests on the wall
+# porosity: the paper places $\bar e_w$ between 0.37 and 1.0, below their mean, and
+# takes "say 0.6".
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **The porosity is not printed for any figure.** Eq. (1) needs $\varepsilon$, and
+# **Gunn prints no porosity for his figures.** Eq. (1) needs $\varepsilon$, and
 # the paper never says which value drew the curves of Figures 1 to 4. What it does
 # print, on journal page 368, is that "the voidage in the bulk of a fixed bed of
-# spheres is about 0.37". This page uses that value, states that it is an
-# assumption, and reports how much the headline agreement moves when it changes.
-# It is also the value Edwards and Richardson use in their own eq. (18), so the two
-# correlations are compared on the same footing.
+# spheres is about 0.37". This page uses that value and reports how much the
+# agreement moves when it changes. For the comparison with measurements it is also
+# the measured value: Edwards and Richardson print the voidage of each packing in
+# their Table 1, and the mean over the five bead sizes behind the markers is the 0.37
+# they use in their own eq. (18) (V4). The curve in Figure 1 of Gunn's 1993 note was
+# drawn with about 0.40: its low end, $\mathrm{Pe} = \tau\mathrm{Re\,Sc}/\varepsilon$,
+# and its maximum both agree with that value within the reading error.
 #
 # **Which Reynolds and Péclet numbers: the paper answers this outright.** The
 # question matters, because Edwards and Richardson's abscissa is
@@ -295,7 +313,7 @@ def dev(model, reference):
 # %% [markdown]
 # ## The data
 #
-# Three files, from two papers, of two different kinds.
+# Five files, from two papers, of two different kinds.
 #
 # **Printed numbers, this paper.** `gunn-1987-stated.csv` carries every constant of
 # eqs (3) to (5), (10) to (12) and (13), the Schmidt groups of the figures, the
@@ -314,7 +332,9 @@ def dev(model, reference):
 # a published audit, so this page **loads that file rather than re-extracting it**.
 # No new digitisation was done and none is proposed: re-tracing a figure another
 # page has already traced would produce a second, unreviewed reading of the same
-# measurements.
+# measurements. Two transcribed files of `A2.5` are loaded with it: the constants
+# Edwards and Richardson print, and their Table 1, which gives the voidage of the
+# beds behind the markers.
 #
 # ### What `A2.5` already established about those rows
 #
@@ -349,6 +369,12 @@ def dev(model, reference):
 #    "maximum at Re ≈ 4" is for his Figure 1's combined gas-phase set, not for E&R's
 #    points alone. This page computes the maximum of eq. (1) and prints it beside
 #    `A2.5`'s.
+# 10. **Table 1's voidages** reproduce one minus bulk over material density, the
+#    voidage was measured in a separate 3 in. cylinder with a stated reproducibility of
+#    ±4 per cent (p. 111), and the mean over the five large bead sizes is `A2.5`'s
+#    claim `eps_mean_large_sizes`, which this page recomputes. Because the markers carry
+#    no size labels (finding 1), this page uses the range of the five voidages, not one
+#    voidage per marker.
 
 # %%
 stated = load_data("gunn-1987-stated.csv", page=PAGE)
@@ -359,6 +385,13 @@ G = dict(zip(stated.quantity, stated.value))     # every printed constant, one d
 fig9 = load_data("edwards-richardson-1968-fig9.csv", page=A25)
 er = load_data("edwards-richardson-1968-stated.csv", page=A25)
 E = dict(zip(er.quantity, er.value))
+er_beds = load_data("edwards-richardson-1968-table1.csv", page=A25)
+FIG9_BEADS_CM = [0.607, 0.300, 0.203, 0.0728, 0.0377]     # the legend of E&R's Figure 9
+VOID9 = er_beds[er_beds.d_p_cm.isin(FIG9_BEADS_CM)].voidage.to_numpy()   # their Table 1
+assert len(VOID9) == len(FIG9_BEADS_CM)
+# E&R (1968) p. 116, on De Maria and White: air through Raschig rings, "a Peclet
+# number of 1.94 +/- 0.07 for Reynolds numbers from 6 to 200"
+RINGS = dict(pe=1.94, pm=0.07, re_lo=6.0, re_hi=200.0)
 meta9 = load_meta("edwards-richardson-1968-fig9.csv", page=A25)
 metaG = load_meta("gunn-1987-stated.csv", page=PAGE)
 C25 = load_claims(A25)                           # A2.5's committed claims, never retyped
@@ -389,7 +422,10 @@ for m in gone:
           f"   ({m['leftover_ink_px']} px of unexplained ink)")
 print(f"  the sidecar's ring fit of the nearly resolvable one: Re {FUSED_RE}, Pe {FUSED_PE}")
 print(f"  Pe-axis calibration from the sidecar: {PX_PER_DECADE_PE} px per decade")
-print(f"  review status: {meta9['review']['status']}"
+print(f"\nE&R Table 1, voidage of the {len(VOID9)} bead sizes of Figure 9: "
+      f"{', '.join(f'{v:.3f}' for v in VOID9)}; mean {VOID9.mean():.4f} "
+      f"(A2.5's committed claim {C25['eps_mean_large_sizes']:.4f})")
+print(f"  review status of Figure 9: {meta9['review']['status']}"
       f" ({meta9['review']['reviewed_by']}) - non-blocking")
 
 # %% [markdown]
@@ -497,12 +533,12 @@ print(f"the isobaric counter-diffusion column is the largest of the three on "
 # through a call argument. The defaults are the model as published.
 
 # %%
-EPS = G["voidage_bulk_spheres"]          # 0.37, journal page 368 (an assumption, see above)
+EPS = G["voidage_bulk_spheres"]          # 0.37, journal page 368 (see above)
 SC = G["schmidt_argon_air"]              # 0.77, Gunn's value for argon in air
 SC_LIQ = G["schmidt_liquid_fig1"]        # 800, the liquid series of his Figure 1
 print(f"alpha_1 = first root of J_0 = {ALPHA1:.6f}   (the first root of J_1, the "
       f"zero-flux radial mode below and an injected defect for eq. (1), is {BETA1:.6f})")
-print(f"eps assumed {EPS} (page 368), Sc(argon-air) {SC}, Sc(liquid) {SC_LIQ:g} (page 365)")
+print(f"eps {EPS} (page 368), Sc(argon-air) {SC}, Sc(liquid) {SC_LIQ:g} (page 365)")
 
 # The operating point: chosen, not printed (the paper has no reactor example).
 RE_OP, DA_OP, L_OP, DT_OP = 50.0, 2.0, 100.0, 20.0
@@ -617,6 +653,14 @@ def correlation_study(G, eps=EPS, eq1=None, alpha1_1993=None, sc=None, sc_liq=No
     out["pe_limit_rounding_width"] = hi(sph) / lim["spheres"] - 1
     out["pe_limit_spheres_over_solid_worst_rounding"] = lo(sph) / hi(sol)
     out["pe_limit_solid_over_hollow_worst_rounding"] = lo(sol) / hi(hol)
+    # Gunn's hollow cylinders at the upper end of the range measured with rings
+    out["pe_hollow_at_Re_200"] = float(1.0 / D_over_Ud(RINGS["re_hi"], sc, G, eps,
+                                                       shape="hollow cylinders", **eq1))
+    out["rings_measured_over_gunn_at_Re_200"] = RINGS["pe"] / out["pe_hollow_at_Re_200"]
+    # solid per volume of fluid, bulk over wall region, at Gunn's porosities
+    solid = lambda e: (1 - e) / e
+    out["wall_solid_per_fluid_ratio"] = (solid(G["voidage_bulk_spheres"])
+                                         / solid(G["voidage_wall_region"]))
     # D_axial / D_radial: the closed-form high-Re limit Pe_f(inf) / Pe_ax(inf)
     out["D_axial_over_D_radial_high_Re"] = ((G["pef_asymptote_spheres"]
                                              - G["pef_amplitude_spheres"]) / lim["spheres"])
@@ -693,34 +737,63 @@ print(f"\neq. (1) evaluated directly at Re = {RE_BIG:g}: worst relative deviatio
 
 PE2 = G["peclet_high_re_asymptote"]
 PE_LIM = lim_tab.Pe_limit.to_numpy()
+# the last measured points of Gunn's Figure 2, read off the page image (about 3 %)
+FIG2_LAST_RE = {"solid cylinders": 140.0, "hollow cylinders": 200.0}
+REACH = {s: float(np.exp(-G["p_reynolds_scale"] / R)) for s, R in FIG2_LAST_RE.items()}
+RING_LO, RING_HI = (float(Pe_axial(R, SC, G, EPS, shape="hollow cylinders"))
+                    for R in (RINGS["re_lo"], RINGS["re_hi"]))
+RING_HI_06 = float(Pe_axial(RINGS["re_hi"], SC, G, 0.6, shape="hollow cylinders"))
+_bore = 0.6                      # a ring as long as its outer diameter: 6 V/S in outer diameters
+RING_6VS = 6 * (1 - _bore ** 2) / 4 / (1 + _bore + (1 - _bore ** 2) / 2)
 display(Markdown(rf"""
-**The "widely quoted value of {PE2:.0f}" is a property of spheres, not of packed
-beds.** Gunn's own constants give a high-Reynolds-number Péclet group of
-**{PE_LIM[0]:.4f}** for spheres, **{PE_LIM[1]:.4f}** for solid cylinders and
-**{PE_LIM[2]:.4f}** for hollow cylinders, the last {abs(dev(PE_LIM[2], PE2)):.0%}
-below 2. Eqs (4) and (5) were fitted to England and Gunn's cylinder measurements
-and never see a sphere, so nothing in the fitting was pushing $p_\infty$ towards a
-half; for spheres $0.17 + 0.33$ simply *is* {lim_tab.p_inf[0]:.2f}, to the two
-digits the paper prints.
+**In Gunn's correlations the limit Pe = {PE2:.0f} holds for spheres only.** His
+constants give a high-Reynolds-number Péclet group of **{PE_LIM[0]:.4f}** for
+spheres, **{PE_LIM[1]:.4f}** for solid cylinders and **{PE_LIM[2]:.4f}** for hollow
+cylinders, the last {abs(dev(PE_LIM[2], PE2)):.0%} below 2. The offset 0.17 and the
+scale 24 are common to the three shapes; the amplitude differs, and for cylinders it
+is based on England and Gunn's measurements. For spheres the sum
+$0.17 + 0.33$ = {lim_tab.p_inf[0]:.2f} agrees with the limit $p = 0.5$, hence
+$\mathrm{{Pe}} = 2$, that Gunn had already proposed in 1969 (as quoted on p. 333 of
+his 1993 note).
 
-Two digits is the whole width of the claim: each constant is good to half a unit
-of its second decimal, so $p_\infty$ is known to $\pm${2 * ROUND:.2f} and the
-sphere limit only to about $\pm${CS['pe_limit_rounding_width']:.0%}. What is *not*
-within rounding is the spread between shapes: **{CS['pe_limit_spread_spheres_over_hollow']:.2f}-fold**
+Each constant is good to half a unit of its second decimal, so $p_\infty$ is known
+to $\pm${2 * ROUND:.2f} and the sphere limit to about
+$\pm${CS['pe_limit_rounding_width']:.0%}. The spread between shapes is not within
+rounding: **{CS['pe_limit_spread_spheres_over_hollow']:.2f}-fold**
 from spheres to hollow cylinders, and even the closest pair keeps its order when
 both are pushed to the opposite ends of their rounding intervals (spheres over
 solid cylinders {CS['pe_limit_spheres_over_solid_worst_rounding']:.3f}, solid over
 hollow cylinders {CS['pe_limit_solid_over_hollow_worst_rounding']:.3f}).
 
-**And the paper's own Figure 2 supports it, independently of these constants.** It
-plots England and Gunn's measured gas-phase Péclet groups for solid and hollow
-cylinders over Re ≈ 1 to 400 with eqs (1,4) and (1,5) drawn through them; above
-Re = 100 both the drawn curves and the measurements sit visibly below the 2 the
-same paper quotes for spheres two pages before. So the shape spread is not an
-artefact of reading two fitted correlations past their range: eqs (4) and (5)
-were fitted over that very range, and
-$\exp(-24/400) = {np.exp(-G['p_reynolds_scale'] / 400):.3f}$, so $p_\infty$ is
-essentially interpolated rather than extrapolated.
+**The measurements in Gunn's paper support the lower values.** Figure 2 plots
+England and Gunn's gas-phase measurements with eqs (1,4) and (1,5) drawn through
+them: solid cylinders up to Re of about {FIG2_LAST_RE['solid cylinders']:.0f}, hollow
+cylinders up to about {FIG2_LAST_RE['hollow cylinders']:.0f}. Above Re = 90 the
+points lie near 1.7 and 1.1. At the last points $\exp(-24/\mathrm{{Re}})$ is
+{REACH['solid cylinders']:.2f} and {REACH['hollow cylinders']:.2f}, so the limits are a
+short extrapolation. For hollow cylinders Figure 3 adds liquid-phase points for 6 mm
+rings up to Re of about 1100, where they lie close to 1.1.
+
+**A measurement quoted by Edwards and Richardson does not.** On p. 116 they report
+that De Maria and White found {RINGS['pe']} ± {RINGS['pm']} with air flowing around
+Raschig rings, at Reynolds numbers from {RINGS['re_lo']:.0f} to
+{RINGS['re_hi']:.0f}. Over that range Gunn's eqs (1) and (5) fall from
+{RING_LO:.2f} to {RING_HI:.2f} (argon in air, $\varepsilon$ = {EPS}; at
+$\varepsilon$ = 0.6 the last value is {RING_HI_06:.2f}), so at
+Re = {RINGS['re_hi']:.0f} the quoted value is
+{CS['rings_measured_over_gunn_at_Re_200']:.2f} times Gunn's. The papers read for
+this page do not explain the difference.
+
+**The diameter of a cylinder is not defined in Gunn's paper.** Its Notation says
+"particle diameter", and the 1993 note says "characteristic dimension (diameter) of
+packing unit". For a ring as long as its outer diameter, with a bore of
+{_bore} times that diameter, the equivalent diameter $6V/S$ is
+{RING_6VS:.2f} of the outer one, and Pe is proportional to the diameter used. The
+values for cylinders need that definition before they are used or compared with 2.
+
+For spheres in liquids the limit is not reached by all data: in Figure 1 of the 1993
+note Ebach and White's points stay well below the drawn curve up to their highest
+Reynolds number.
 """))
 
 # %%
@@ -759,10 +832,9 @@ print("which the paper describes only as differing 'by small amounts'. Both are 
       "used here, each in its own direction; swapping them is a break-table row.")
 
 # %% [markdown]
-# The textbook ratio of axial to radial dispersion at high flow, "5 to 6", falls
-# out of two correlations fitted to different experiments, neither of which was
-# asked for that ratio: the closed-form limit above is the ratio of eq. (10)'s
-# high-Reynolds value to the sphere limit of eq. (1).
+# The ratio of axial to radial dispersion at high flow printed above is the ratio of
+# eq. (10)'s high-Reynolds value to the sphere limit of eq. (1), two correlations
+# fitted to different experiments.
 #
 # ### 2. What the wall channel costs, and what radial dispersion puts back
 #
@@ -778,7 +850,8 @@ print("which the paper describes only as differing 'by small amounts'. Both are 
 # ratio you get by reading Price's 1.65 as interstitial, which is the mistake his
 # eq. (8) exists to prevent. Each is run with the radial coefficient eq. (9) gives,
 # and again with radial dispersion switched off, so the two effects separate. The
-# measure is the mixing-cup concentration on the outlet face, weighted by the
+# reaction is in the fluid, with the same rate constant per volume of fluid at every
+# radius. The measure is the mixing-cup concentration on the outlet face, weighted by the
 # local flux. The annulus is resolved by the radial grid: its edge is a cell face
 # on every grid below, and the radial grid is refined until its effect on the
 # answer is measured.
@@ -846,9 +919,13 @@ leaving this bed by {NAIVE_WITHOUT:+.2%} with no radial mixing, and by
 {NAIVE_WITH:+.2%} once eq. (9)'s radial coefficient is switched on**, so radial
 dispersion erodes {HEAL:.0%} of the channel over this bed length. Gunn's corrected
 ratio, {U_RATIO_GUNN:.4f}, moves the outlet by {GUNN_WITH:+.4%} with radial
-dispersion and {GUNN_WITHOUT:+.4%} without it. **The whole of the effect is in the
-difference between 1.65 and 1.02**, which is what eq. (8) is for; at Gunn's
-corrected ratio the wall region is not worth putting in a model at all.
+dispersion and {GUNN_WITHOUT:+.4%} without it. **This holds for a reaction in the
+fluid, with the same rate constant per volume of fluid at every radius.** For a
+reaction on the particles it does not hold: with Gunn's porosities
+({G['voidage_bulk_spheres']} and {G['voidage_wall_region']}) the wall region has
+{CS['wall_solid_per_fluid_ratio']:.2f} times less solid per volume of fluid than the
+bulk, so it converts less at the same interstitial velocity. That case is not
+computed here.
 
 The radial grid matters here and is measured: refining $n_r$ from {WALL_NR[0]} to
 {WALL_NR[-1]} converges at observed orders {WALL_R_ORDERS.min():.2f} to
@@ -857,7 +934,7 @@ The radial grid matters here and is measured: refining $n_r$ from {WALL_NR[0]} t
 {WALL_NR[1]} radial cells the same number is {wall_lad['values'][1]:+.3%}, a grid
 value.
 
-Three honest limits on that number. It is **one operating point**: the erosion
+Three more limits on that number. It is **one operating point**: the erosion
 fraction depends on $L/d$, on $d_t/d$ and on the Damköhler group, and none of the
 three is printed anywhere in the paper. The wall annulus here is a *step*, not
 the smooth porosity profile a real bed has: the step is what the paper's own
@@ -869,7 +946,7 @@ instead of {NAIVE_WITH:+.3%} and {NAIVE_WITHOUT_LOCAL:+.3%} instead of
 {NAIVE_WITHOUT:+.3%}, so the erosion fraction moves from {HEAL:.1%} to
 {1 - NAIVE_WITH_LOCAL / NAIVE_WITHOUT_LOCAL:.1%}. The choice is a modelling
 convention the paper does not fix, it changes the answer by
-{LOCAL_MOVE:.1%} of itself, and no conclusion here depends on it.
+{LOCAL_MOVE:.1%} of itself.
 """))
 
 # %% [markdown]
@@ -1141,9 +1218,11 @@ print(f"  worst difference, in units of D/(Ud)/Re, below 1e-7 (here {DERIV_CHECK
 # to exactly these markers and nothing else. Nothing printed says these points
 # were held out either, so the page does not call the comparison a validation.
 #
-# **The porosity is not printed, and it is a large lever on the answer.** The
-# study below runs the comparison at $\varepsilon$ = 0.34, 0.37 and 0.40, and finds
-# the porosity the markers prefer.
+# **The porosity is a large lever on the answer, and it was measured.** Gunn prints
+# none for his figures, but Edwards and Richardson print the voidage of each of their
+# packings. The study below runs the comparison at $\varepsilon$ = 0.34, 0.37 and
+# 0.40, at the lowest and highest voidage of the five bead sizes of their Figure 9,
+# and finds the porosity the markers prefer.
 #
 # **One shape, one gas pair, and a Reynolds range that stops at 50** where
 # $p(\mathrm{Re})$ is still climbing. The study prints how much of $p$'s excursion
@@ -1177,7 +1256,7 @@ def _scan_min(f_vec, lo, hi, n):
 P_WINDOW, EPS_WINDOW = (0.001, 0.95), (0.28, 0.58)
 
 
-def data_study(G, eps=EPS, eq1=None, E=E, re=Re_d, pe=Pe_d, px_per_decade=None):
+def data_study(G, eps=EPS, eq1=None, E=E, re=Re_d, pe=Pe_d, px_per_decade=None, voids=VOID9):
     """Eq. (1) against the markers, the nulls, the porosity and the systematics."""
     eq1 = dict(eq1 or {})
     sc = G["schmidt_argon_air"]
@@ -1277,6 +1356,23 @@ def data_study(G, eps=EPS, eq1=None, E=E, re=Re_d, pe=Pe_d, px_per_decade=None):
         out[f"eq1_vs_fig9_mad_shift_{tag}5px"] = mad(ds)
     out["eq1_vs_fig9_mad_fused_included"] = mad(dev(
         model(eps, R=np.append(re, FUSED_RE)), np.append(pe, FUSED_PE)))
+    # the measured voidages of these beds (E&R Table 1), and the 0.40 of Gunn's 1993 curve
+    over_se = lambda x: float(x.mean() / (x.std(ddof=1) / np.sqrt(n)))
+    v_lo, v_hi = float(np.min(voids)), float(np.max(voids))
+    out["er_voidage_min"], out["er_voidage_max"] = v_lo, v_hi
+    out["er_voidage_mean"] = float(np.mean(voids))
+    for tag, e in (("voidage_min", v_lo), ("voidage_max", v_hi), ("eps_040", 0.40)):
+        d_e = dev(model(e), pe)
+        out[f"eq1_vs_fig9_bias_{tag}"] = float(d_e.mean())
+        out[f"eq1_vs_fig9_bias_over_se_{tag}"] = over_se(d_e)
+    for tag, e in (("voidage_min", v_lo), ("voidage_max", v_hi)):
+        try:
+            pf_e = _scan_min(lambda pp: mad_p(pp, e), *P_WINDOW, 951)[0]
+            out[f"p_cost_over_se_{tag}"] = over_se(
+                np.abs(dev(model(e, p=np.full(n, pf_e)), pe)) - np.abs(dev(model(e), pe)))
+        except ValueError as exc:
+            refused.append(f"free p at {tag}: {exc}")
+            out[f"p_cost_over_se_{tag}"] = np.nan
     out["_refused"] = refused
     return out
 
@@ -1319,7 +1415,7 @@ print(f"  the free constant is p = {DS['null_free_constant_p_value']:.4f} (scan 
 print(f"  p(Re) against it: {100 * DS['p_cost_vs_free_constant']:.1f} points, "
       f"{DS['p_cost_vs_free_constant_over_se']:.2f} standard errors of the paired difference")
 
-print("\nthe porosity, which the paper never prints:")
+print("\nthe porosity, which Gunn does not print for his figures:")
 print(f"  eps = 0.34: {DS['eq1_vs_fig9_mad_eps_034']:.2%}   eps = 0.40: "
       f"{DS['eq1_vs_fig9_mad_eps_040']:.2%}")
 print(f"  eq. (1) + eq. (3) is best at eps = {DS['eq1_vs_fig9_best_eps']:.4f}, MAD "
@@ -1331,6 +1427,12 @@ print(f"  a free constant p is best at eps = {DS['null_free_constant_p_best_eps'
 print(f"  each at its preferred porosity, p(Re) against the constant: "
       f"{100 * DS['p_cost_at_preferred_eps']:.1f} points, "
       f"{DS['p_cost_at_preferred_eps_over_se']:.2f} standard errors")
+print(f"  measured voidage of the {len(VOID9)} bead sizes of E&R's Figure 9: "
+      f"{DS['er_voidage_min']:.3f} to {DS['er_voidage_max']:.3f}, mean {DS['er_voidage_mean']:.4f}")
+for _tag, _e in (("voidage_min", DS["er_voidage_min"]), ("voidage_max", DS["er_voidage_max"])):
+    print(f"    eps = {_e:.3f}: bias {DS['eq1_vs_fig9_bias_' + _tag]:+.2%} "
+          f"({DS['eq1_vs_fig9_bias_over_se_' + _tag]:.2f} standard errors); p(Re) against a "
+          f"free constant {DS['p_cost_over_se_' + _tag]:.2f} standard errors")
 print(f"\nover Re = {Re_d.min():.5f} to {Re_d.max():.3g}, p moves through "
       f"{DS['fraction_of_p_excursion_sampled']:.1%} of its total excursion")
 print(f"every marker shifted {-SHIFT_PX:+.0f} px in Pe: MAD {DS['eq1_vs_fig9_mad_shift_minus5px']:.2%}; "
@@ -1374,8 +1476,8 @@ ax.legend(fontsize=8, loc="lower right")
 fig.tight_layout()
 plt.show()
 
-PREF_TXT = (r", so there the markers do prefer $p(\mathrm{Re})$; which of the two comparisons"
-            " applies is decided by a porosity the paper does not print"
+PREF_TXT = (r", so there the markers do prefer $p(\mathrm{Re})$; but these are not the"
+            " porosities of these beds (below)"
             if DS["p_cost_at_preferred_eps_over_se"] > 2 else ": not resolved either")
 display(Markdown(rf"""
 **Gunn's correlation sits {BIAS_G:+.1%} high on Edwards and Richardson's points,
@@ -1388,7 +1490,8 @@ $\mathrm{{Re\,Sc}}\gg1$, these points are unlikely to be in the set he estimated
 $p(\mathrm{{Re}})$ from at all ({DS['n_resc_below_10']} of these {len(Re_d)} markers
 are below $\mathrm{{Re\,Sc}} = 10$).
 
-What the comparison does establish is a ceiling, and a comparison it resolves only at a porosity of its own choosing.
+What the comparison does establish is a ceiling; it does not resolve $p(\mathrm{{Re}})$
+from a constant at the measured porosity.
 
 *The ceiling.* Something Reynolds-dependent has to be in the model, or a constant
 must be chosen with care. Freezing $p$ at 0.50, which is what the mixing-cell
@@ -1414,7 +1517,7 @@ $\varepsilon$ = {DS['null_free_constant_p_best_eps']:.3f}) the difference is
 {100 * DS['p_cost_at_preferred_eps']:.1f} points,
 {DS['p_cost_at_preferred_eps_over_se']:.2f} standard errors{PREF_TXT}.
 
-*And the unprinted porosity moves the headline more than either.* The comparison
+*The porosity moves the deviation more than either.* The comparison
 gives {DS['eq1_vs_fig9_mad_eps_034']:.1%} at $\varepsilon$ = 0.34 and
 {DS['eq1_vs_fig9_mad_eps_040']:.1%} at 0.40, a spread of
 {100 * abs(DS['eq1_vs_fig9_mad_eps_034'] - DS['eq1_vs_fig9_mad_eps_040']):.1f}
@@ -1425,9 +1528,23 @@ digitisation systematic ({DS['eq1_vs_fig9_mad_shift_minus5px']:.2%} to
 {DS['eq1_vs_fig9_mad_shift_plus5px']:.2%}). The residual does **not** fall
 monotonically: it has an interior minimum at $\varepsilon$ =
 {DS['eq1_vs_fig9_best_eps']:.3f} ({DS['eq1_vs_fig9_mad_at_best_eps']:.1%}), a looser
-bed than the {EPS} Gunn quotes for the bulk, and it rises again above that. With
-the porosity unprinted, nothing here can separate a porosity error from a model
-error, and the page does not try.
+bed than the {EPS} Gunn quotes for the bulk, and it rises again above that.
+
+*The porosity of these beds was measured, and it does not explain the bias.* Gunn
+prints no porosity for his figures, but Edwards and Richardson print the voidage of
+these beds in their Table 1: {DS['er_voidage_min']:.3f} to {DS['er_voidage_max']:.3f},
+mean {DS['er_voidage_mean']:.3f}, for the five bead sizes of their Figure 9, measured in
+a separate cylinder with a reproducibility of ±4 %. So {EPS} is the right value for this
+comparison, and {DS['eq1_vs_fig9_best_eps']:.3f} is outside the measured range. Between
+the lowest and the highest measured voidage the bias runs from
+{DS['eq1_vs_fig9_bias_voidage_min']:+.1%} to {DS['eq1_vs_fig9_bias_voidage_max']:+.1%}
+({DS['eq1_vs_fig9_bias_over_se_voidage_min']:.1f} to
+{DS['eq1_vs_fig9_bias_over_se_voidage_max']:.1f} standard errors), and $p(\mathrm{{Re}})$
+stays within {max(DS['p_cost_over_se_voidage_min'], DS['p_cost_over_se_voidage_max']):.2f}
+standard errors of a free constant. The curve in Figure 1 of Gunn's 1993 note agrees
+with $\varepsilon$ = 0.40; with that value eq. (1) lies
+{DS['eq1_vs_fig9_bias_eps_040']:.1%} above the markers
+({DS['eq1_vs_fig9_bias_over_se_eps_040']:.1f} standard errors) instead of {BIAS_G:.1%}.
 """))
 
 # %% [markdown]
@@ -1627,19 +1744,18 @@ physics and in the reference alike gets through.
 # %% [markdown]
 # ### V7. The outlet boundary condition, which is what eq. (18) is for
 #
-# Gunn prints eq. (18) because Danckwerts' $\partial c/\partial x = 0$ is not the
-# right downstream closure when dispersion is convection-dominated, and because the
-# right one, $c\to c_{eq}$ as $x\to\infty$, cannot be imposed on a finite grid.
-# Eq. (18) is the exact Robin condition the semi-infinite solution satisfies, so a
-# bed of *any* length carrying it reproduces eq. (17). The paper says conditions
-# (15) are "not easy to implement except where the reactor is long" and never says
-# how long. The obvious reading, that a long bed makes the outlet condition stop
-# mattering, turns out to be **half right**, and the half that is wrong is the half
-# a reactor modeller cares about.
+# Gunn prefers $c\to c_{eq}$ as $x\to\infty$ to Danckwerts'
+# $\partial c/\partial x = 0$ when dispersion is convection-dominated, and eq. (18)
+# imposes it on a finite grid. Eq. (18) is the exact Robin condition the semi-infinite
+# solution satisfies, so a bed of *any* length carrying it reproduces eq. (17): it is
+# exact when the same reacting bed continues beyond $L$. When the bed ends at $L$ and
+# nothing reacts behind it, the bounded steady solution behind the bed is constant, so
+# $\partial c/\partial x = 0$ at $L$ is exact, whatever the dispersion there. V8 checks
+# that statement, and `A2.1` is the page about it. This section measures how far apart
+# the two conditions are.
 #
-# To first order in $\lambda D/U$, imposing $\partial c/\partial x = 0$ instead of
-# $\partial c/\partial x = -\lambda c$ mis-states the outlet gradient by exactly
-# $\lambda c$, and the resulting error at the outlet is a **multiplicative** bias of
+# To first order in $\lambda D/U$, the two outlet gradients differ by
+# $\lambda c$, and the resulting difference at the outlet is a **multiplicative** one of
 # order $\lambda D/U$, a group containing the rate constant and the dispersion
 # coefficient and **not the bed length**. The tables below sweep both, on
 # 32 cells per particle diameter. With a flat feed and a uniform velocity the bed
@@ -1671,7 +1787,7 @@ def outlet_pair(L, k, per_d=CELLS_PER_D, n_r=1, lam_scale=1.0, probe_z=PROBE_Z, 
 
 ONE_VS_TWENTY = abs(outlet_pair(L_OP, K_OP, n_r=20)["outlet_error"]
                     / outlet_pair(L_OP, K_OP)["outlet_error"] - 1)
-print(f"one radial cell against twenty, flat feed: outlet error differs by below 1e-10 "
+print(f"one radial cell against twenty, flat feed: outlet difference changes by below 1e-10 "
       f"relative (here {ONE_VS_TWENTY:.1e})\n")
 
 print("(a) bed length swept, everything else fixed - k L/U therefore varies")
@@ -1698,35 +1814,35 @@ BC_PROBE_LONG = float(np.max(np.abs(ta.error_at_probe.iloc[2:])))
 BC_RATIO_LO, BC_RATIO_HI = float(tb.error_over_lam_D_U.min()), float(tb.error_over_lam_D_U.max())
 EQ18_VS_EQ17 = float(ta.gunn_vs_eq17.max())
 display(Markdown(rf"""
-**At the outlet the mistake does not shrink with bed length at all.** Table (a)
+**At the outlet the difference does not shrink with bed length.** Table (a)
 holds $k$, $D$ and $U$ fixed and grows the bed from {LODS[0]:.0f} to {LODS[-1]:.0f}
-particle diameters: the zero-gradient outlet reports {BC_ERR_SHORT:+.2%} too much
-unreacted material at the short end and {BC_ERR_LONG:+.2%} at the long end, the
-same to below 1e-5 relative across the table (here {BC_LEN_SPREAD:.0e}). A
-{LODS[-1] / LODS[0]:.0f}-fold longer bed buys nothing, because the error is a
-multiplicative bias set by the mismatch in the imposed gradient, not an entrance
-effect that has time to decay.
+particle diameters: the zero-gradient condition gives an outlet concentration
+{BC_ERR_SHORT:.2%} above that of eq. (18) at the short end and {BC_ERR_LONG:.2%} at
+the long end, the same to below 1e-5 relative across the table (here {BC_LEN_SPREAD:.0e}). A
+{LODS[-1] / LODS[0]:.0f}-fold longer bed changes nothing, because the difference is a
+multiplicative one set by the imposed gradient, not an entrance effect that has
+time to decay.
 
-**What the length does buy is the interior.** At a fixed station 4 diameters from
-the inlet the same error is {BC_PROBE_SHORT:+.2%} when that station is one diameter
+**What the length does change is the interior.** At a fixed station 4 diameters from
+the inlet the same difference is {BC_PROBE_SHORT:+.2%} when that station is one diameter
 from the end of a {LODS[0]:.0f}-diameter bed, {BC_PROBE_MID:.1e} in a
-{LODS[1]:.0f}-diameter bed, and at round-off from {LODS[2]:.0f} diameters on. **That**
-is what "except where the reactor is long" means: the perturbation is confined to
-a few dispersion lengths at the end, so a long bed protects the profile you are
-looking at and never the outlet itself.
+{LODS[1]:.0f}-diameter bed, and at round-off from {LODS[2]:.0f} diameters on. The
+perturbation is confined to a few dispersion lengths at the end. (Gunn's remark that
+conditions (15) are "not easy to implement except where the reactor or separation
+unit is long" is about another point: in a long unit $c$ reaches $c_{{eq}}$ inside the
+grid.)
 
 **And the size of it is $\lambda D/U$, with no fitted constant.** Table (b) sweeps
 $kL/U$ over {DAS[0]:g} to {DAS[-1]:g} at one bed length, a
-{DAS[-1] / DAS[0]:.0f}-fold range: the outlet error runs from
+{DAS[-1] / DAS[0]:.0f}-fold range: the outlet difference runs from
 {float(tb.outlet_error.iloc[0]):+.3%} to {float(tb.outlet_error.iloc[-1]):+.2%}, and
-the ratio of the measured error to $\lambda D/U$ stays between {BC_RATIO_LO:.3f} and
+the ratio of that difference to $\lambda D/U$ stays between {BC_RATIO_LO:.3f} and
 {BC_RATIO_HI:.3f} throughout. So the group predicts the scaling and bounds the
 magnitude to within {1 - BC_RATIO_LO:.0%}: a modeller who wants to know whether the
 outlet condition matters should compute it rather than count particle diameters.
 
-The zero-gradient condition is a **different physical problem**, not a worse
-approximation to the same one, and `A2.1` is the page about what that difference
-means. Meanwhile eq. (18) reproduces eq. (17) at the outlet to
+The two conditions are **two physical problems**, a bed that ends and a bed that
+continues, and neither is an approximation to the other. Eq. (18) reproduces eq. (17) at the outlet to
 {EQ18_VS_EQ17:.1e} at every length in table (a), which is what makes it usable on
 a short grid.
 """))
@@ -1746,7 +1862,7 @@ a short grid.
 # the comparison isolates the discretisation. The reference raises unless
 # `status == 0` and its rms residuals are printed.
 #
-# The first is the outlet-condition error of V7. It also shows why the outlet
+# The first is the outlet-condition difference of V7. It also shows why the outlet
 # value is read on the face: the last cell centre sits $h/2$ short of $z = L$, and
 # since eq. (18) and the zero-gradient outlet differ in their outlet gradient by
 # construction, that offset does not cancel in their ratio. The table reads the
@@ -1757,6 +1873,11 @@ a short grid.
 # collocation solve and the outlet is flux-weighted by hand. That route reads the
 # velocity profile, the area weights and `cup()`, **none of which V5a or V5b
 # touch, because both of them run a uniform profile.**
+#
+# The same collocation solver then answers which outlet condition belongs to which
+# bed. The bed is followed by an open section of ten particle diameters, with its own
+# dispersion coefficient and no reaction; the concentration and the flux are
+# continuous at $z=L$, and nothing is imposed on the gradient there.
 
 
 # %%
@@ -1790,6 +1911,46 @@ def collocation_outlet_error():
     return cd / cg - 1.0, max(rg, rd)
 
 
+def bvp_bed_with_section(D, k, L, U, D_after, k_after=0.0, L_after=10.0, tol=1e-10):
+    """c(L) of a bed followed by a section with its own D and k, by collocation.
+
+    The two parts are solved together on s = 0 to 1, y = (c, dc/dz) of each. The
+    far end of the section carries its own semi-infinite solution, which is
+    dc/dz = 0 when nothing reacts there.
+    """
+    lam_a = np.sqrt(U ** 2 / (4 * D_after ** 2) + k_after / D_after) - U / (2 * D_after)
+
+    def rhs(s, y):
+        return np.vstack([L * y[1], L * (U * y[1] + k * y[0]) / D,
+                          L_after * y[3], L_after * (U * y[3] + k_after * y[2]) / D_after])
+
+    def bcf(ya, yb):
+        return np.array([U * ya[0] - D * ya[1] - U,               # Danckwerts, c0 = 1
+                         yb[0] - ya[2],                           # c continuous at z = L
+                         D * yb[1] - D_after * ya[3],             # flux continuous at z = L
+                         yb[3] + lam_a * yb[2]])
+    s = np.linspace(0.0, 1.0, 400)
+    c = np.exp(-k * L / U * s)
+    r = solve_bvp(rhs, bcf, s, np.vstack([c, -k / U * c, c[-1] + 0 * s, 0 * s]), tol=tol,
+                  max_nodes=400_000)
+    if r.status != 0:
+        raise RuntimeError(f"collocation reference did not converge: {r.message}")
+    return float(r.y[0, -1])
+
+
+def outlet_when_bed_ends(k_after=0.0, ratios=(0.2, 1.0, 5.0)):
+    """Both outlet conditions against the bed followed by an open section."""
+    lam = bed(n_z=4, n_r=1).lam
+    c_g, c_z = (bvp_outlet(1.0, D_OP, K_OP, L_OP, 1.0, lam, o)[0] for o in ("gunn", "zero-gradient"))
+    c_e = np.array([bvp_bed_with_section(D_OP, K_OP, L_OP, 1.0, q * D_OP, k_after) for q in ratios])
+    return float(np.max(np.abs(c_z / c_e - 1))), float(c_g / c_e[1] - 1)
+
+
+ZEROGRAD_VS_ENDING, EQ18_VS_ENDING = outlet_when_bed_ends()
+print("a bed that ends at L, open section behind it with 0.2, 1 and 5 times the bed's D:")
+print(f"  dc/dz = 0 gives its outlet concentration to below 1e-8 (here {ZEROGRAD_VS_ENDING:.1e});"
+      f" eq. (18) is {EQ18_VS_ENDING:+.3%} from it\n")
+
 BC_ERR_BVP, RMS_BVP = collocation_outlet_error()
 ref = []
 for per_d in (8, 16, 32, 64):
@@ -1801,7 +1962,7 @@ for per_d in (8, 16, 32, 64):
 ref = pd.DataFrame(ref)
 ref["centre_vs_bvp"] = dev(ref.at_cell_centre, BC_ERR_BVP)
 ref["face_vs_bvp"] = dev(ref.on_face, BC_ERR_BVP)
-print(f"collocation reference (independent): outlet error = {BC_ERR_BVP:.8f}"
+print(f"collocation reference (independent): outlet difference = {BC_ERR_BVP:.8f}"
       f"   (status 0, worst rms residual below 1e-9, here {RMS_BVP:.1e})")
 print(ref.to_string(index=False, float_format=lambda v: f"{v:.6g}"))
 BC_FV_VS_BVP = float(ref.face_vs_bvp[ref.cells_per_d == CELLS_PER_D].iloc[0])
@@ -1845,7 +2006,12 @@ V5a and V5b cannot, because both are run with a uniform profile, and no break ro
 would have revealed it either, since a break row only asks whether a number
 *moves*.
 
-The outlet-condition error is {BC_ERR_BVP:.4%} by collocation. Read on the outlet
+**The zero gradient is exact for a bed that ends.** With an unreactive section behind
+the bed, whatever its dispersion, the outlet concentration is that of
+$\partial c/\partial z = 0$ to below 1e-8, and eq. (18) gives
+{abs(EQ18_VS_ENDING):.2%} less.
+
+The outlet-condition difference is {BC_ERR_BVP:.4%} by collocation. Read on the outlet
 **face** with `compute_boundary_values`, the finite-volume pair gives
 {BC_FV_VS_BVP:+.1e} of that at $h = 1/{CELLS_PER_D}$ particle diameters, falling
 with $h$ in the table. The same solves read at the last cell **centre** land
@@ -1914,7 +2080,9 @@ for k in ("pe_limit_spheres", "pe_limit_solid_cylinders", "pe_limit_hollow_cylin
           "liquid_gas_ratio_at_Re_300", "liquid_gas_ratio_at_Re_1000", "eq1_peclet_maximum",
           "eq1_peclet_maximum_reynolds", "eq1_peclet_minimum", "eq1_peclet_minimum_reynolds",
           "reynolds_pe_within_5e-4_of_2", "wall_velocity_ratio_rel_dev",
-          "tau_inverse_vs_er_gamma_rel_dev", "low_re_slope_gunn_over_er"):
+          "tau_inverse_vs_er_gamma_rel_dev", "low_re_slope_gunn_over_er",
+          "pe_hollow_at_Re_200", "rings_measured_over_gunn_at_Re_200",
+          "wall_solid_per_fluid_ratio"):
     value(k, CS[k])
 value("p_at_Re_1_rel_dev", CS["p_at_Re_1_rel_dev"], rtol=0.01,
       note="(0.33/0.17) exp(-24): the plateau below Re = 1")
@@ -1951,7 +2119,12 @@ for k in ("eq1_vs_fig9_mean_abs_dev", "eq1_vs_fig9_bias", "eq1_vs_fig9_bias_over
           "null_free_constant_p_best_eps_mean_abs_dev", "p_cost_at_preferred_eps",
           "p_cost_at_preferred_eps_over_se", "fraction_of_p_excursion_sampled",
           "eq1_vs_fig9_mad_shift_minus5px", "eq1_vs_fig9_mad_shift_plus5px",
-          "eq1_vs_fig9_mad_fused_included", "resc_min", "resc_max", "resc_median"):
+          "eq1_vs_fig9_mad_fused_included", "resc_min", "resc_max", "resc_median",
+          "er_voidage_min", "er_voidage_max", "er_voidage_mean",
+          "eq1_vs_fig9_bias_voidage_min", "eq1_vs_fig9_bias_voidage_max",
+          "eq1_vs_fig9_bias_over_se_voidage_min", "eq1_vs_fig9_bias_over_se_voidage_max",
+          "p_cost_over_se_voidage_min", "p_cost_over_se_voidage_max",
+          "eq1_vs_fig9_bias_eps_040", "eq1_vs_fig9_bias_over_se_eps_040"):
     value(k, DS[k])
 claims.exact("n_fig9_markers_used", len(Pe_d))
 claims.count("n_resc_below_1", Re_d * SC, 1.0, above=False, min_margin=0.01)
@@ -2036,6 +2209,9 @@ bound("one_vs_twenty_radial_cells", ONE_VS_TWENTY, max=1e-10, basis="identity",
       note="flat feed and uniform velocity: no radial gradient")
 # --- the independent route ---------------------------------------------------------------
 value("outlet_error_collocation", BC_ERR_BVP)
+bound("zero_gradient_vs_bed_that_ends", ZEROGRAD_VS_ENDING, max=1e-8, basis="tolerance",
+      note="bed followed by an unreactive section with 0.2, 1 and 5 times its D; solve_bvp tol 1e-10")
+value("eq18_vs_bed_that_ends", EQ18_VS_ENDING)
 value("outlet_error_fv_vs_collocation", BC_FV_VS_BVP, rtol=LOOSE)
 value("outlet_error_centre_vs_collocation_h8", BC_CENTRE_VS_BVP_H8, rtol=SOLV)
 value("outlet_error_centre_vs_collocation_h32", BC_CENTRE_VS_BVP, rtol=SOLV)
@@ -2072,10 +2248,10 @@ def brk(row, name, broken):
 
 
 def study_row(label, G=G, eps=EPS, eq1=None, alpha1_1993=None, E=E, re=Re_d, pe=Pe_d,
-              t1=tab1, px=None):
+              t1=tab1, px=None, voids=VOID9):
     """Rerun every closed-form and data study under one defect; register each claim."""
     cs = correlation_study(G, eps=eps, eq1=eq1, alpha1_1993=alpha1_1993, E=E)
-    ds = data_study(G, eps=eps, eq1=eq1, E=E, re=re, pe=pe, px_per_decade=px)
+    ds = data_study(G, eps=eps, eq1=eq1, E=E, re=re, pe=pe, px_per_decade=px, voids=voids)
     t1s = table1_study(t1, G)
     refused = cs["_refused"] + ds["_refused"]
     res = {**cs, **ds, **t1s, **op_point(G, eps, eq1)}
@@ -2138,6 +2314,7 @@ STUDY_ROWS = [
     ("E&R's eq. (18) 5.0 read as 0.5", dict(E={**E, "eq18_correction_coefficient": 0.5})),
     ("E&R's 0.38 read as 0.83", dict(E={**E, "eq18_molecular_coefficient": 0.83})),
     ("E&R's gamma 0.73 read as 0.78", dict(E={**E, "tortuosity_factor_gamma": 0.78})),
+    ("E&R's voidage 0.383 read as 0.338", dict(voids=np.where(VOID9 == 0.383, 0.338, VOID9))),
     (f"the fused glyph at Re = {FUSED_RE} included",
      dict(re=np.append(Re_d, FUSED_RE), pe=np.append(Pe_d, FUSED_PE))),
     (f"every marker {SHIFT_PX:g} px higher (ink centroid against box)",
@@ -2274,6 +2451,10 @@ brk(_row, "zerograd_error_over_lambda_D_U_min", min(_rat))
 brk(_row, "zerograd_error_over_lambda_D_U_max", max(_rat))
 brk(_row, "outlet_error_fv_vs_collocation",
     dev(outlet_pair(L_OP, K_OP, lam_scale=1.1)["outlet_error"], BC_ERR_BVP))
+_row = "the reaction continues behind the bed"
+for name, x in zip(("zero_gradient_vs_bed_that_ends", "eq18_vs_bed_that_ends"),
+                   outlet_when_bed_ends(k_after=K_OP)):
+    brk(_row, name, x)
 _row = "bed length swept at fixed kL/U instead of fixed k"
 _e = [outlet_pair(Lod, DA_OP / Lod)["outlet_error"] for Lod in LODS]
 brk(_row, "zerograd_outlet_error_length_spread", max(abs(x / _e[-1] - 1) for x in _e))
@@ -2329,7 +2510,7 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 #
 # **The collocation route is what guards accuracy.** No row of the table can tell
 # that the baseline is wrong rather than insensitive; V8's second computation of
-# the outlet-condition error and of the wall-channel cost can, and it is also what
+# the outlet-condition difference and of the wall-channel cost can, and it is also what
 # shows that reading the outlet at the last cell centre is a first-order error.
 #
 # ### Blind spots: claims this page does not make
@@ -2337,12 +2518,13 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # - **It does not test the Schmidt-group dependence.** Gunn's Figure 1 exists to
 #   show it, over a 1000-fold range, and the gallery has no liquid-phase
 #   dispersion dataset.
-# - **It does not identify $p(\mathrm{Re})$ from the markers.** At the assumed
-#   porosity they do not distinguish it from a free constant; at each model's
-#   preferred porosity they do, and the porosity is not printed.
-# - **It does not test the porosity.** Every comparison against measurement moves
-#   with it more than with anything else, and nothing on the page can separate a
-#   porosity error from a model error.
+# - **It does not identify $p(\mathrm{Re})$ from the markers.** At the voidage measured
+#   for these beds they do not distinguish it from a free constant; at each model's
+#   preferred porosity they do, but those are not the porosities of these beds.
+# - **It does not explain the bias.** Eq. (1) lies above the markers over the whole
+#   range of measured voidages. The cause is not established.
+# - **It does not test a reaction on the particles near the wall.** The bed has one
+#   rate constant per volume of fluid at every radius.
 # - **It does not test the reactor operating point.** The paper has none; the
 #   page's is chosen and printed.
 
@@ -2354,15 +2536,17 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # with the markers) is NumPy, SciPy and `pymrm.checks.find_roots`. What pymrm
 # contributes is the reactor the correlations are for.
 #
-# **A number on the wall argument.** Gunn's eqs (7) and (8) conclude that the
-# interstitial velocity in the wall region is within 2 % of the bulk, "suggesting
-# that there may be no significant differences". Suggesting is as far as algebra
-# can go: the consequence for a reactor depends on the bed length, the radial
+# **A number on the wall argument, for a reaction in the fluid.** Gunn's eqs (7) and
+# (8) give an interstitial velocity in the wall region within 2 % of the bulk for a
+# wall porosity of "say 0.6", "suggesting that there may be no significant
+# differences"; he draws the conclusion for the dispersion coefficient, not for
+# conversion. The consequence for a reactor depends on the bed length, the radial
 # coefficient and the reaction rate, none of which appears in eq. (8). The 2-D
 # pymrm bed (axial and radial dispersion on the operators, van Leer convection by
 # `ConvFluxTVD` and `newton`, outlet values from `compute_boundary_values`) puts
-# the consequence at a fraction of a per cent for his corrected ratio and several
-# per cent for the uncorrected one, and separates how much of the difference
+# the consequence, for a reaction with the same rate constant per volume of fluid at
+# every radius, at a fraction of a per cent for his corrected ratio and at one to
+# several per cent for the uncorrected one, and separates how much of the difference
 # radial dispersion erodes, with the radial grid's share measured.
 #
 # **A closed form for the 2-D problem**, derived on the page: feeding the bed a
@@ -2370,11 +2554,11 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # the check that reads the radial operator, and the reason the break table can
 # tell an axial defect from a radial one.
 #
-# **The cost of the wrong outlet condition, measured, and a correction to the
-# obvious reading of it.** Gunn offers eq. (18) because conditions (15) are "not
-# easy to implement except where the reactor is long". V7 shows that a longer bed
-# protects the *interior* profile and does nothing for the *outlet* concentration,
-# whose error is a length-independent multiplicative bias of size $\lambda D/U$.
+# **The difference between the two outlet conditions, measured.** Eq. (18) belongs to
+# a bed that continues beyond $L$, the zero gradient to a bed that ends there. V7
+# shows that the length of the bed decides how far into the *interior* the difference
+# reaches and does nothing to it at the *outlet*, where it is a factor of about
+# $1 + \lambda D/U$ from 5 to 200 particle diameters.
 #
 # **A second, independent computation of two reactor numbers** by collocation, the
 # one thing a defect-injection table cannot supply.
@@ -2382,8 +2566,7 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # **And what pymrm does not add.** Nothing here refits $p(\mathrm{Re})$ and nothing
 # here could: that would need the raw dispersion measurements Gunn used, which are
 # in papers this gallery does not have. The comparison against measurement is one
-# gas pair, one particle shape, and an assumed porosity that moves the answer
-# further than the model's one empirical function does.
+# gas pair and one particle shape.
 
 # %% [markdown]
 # ## Reuse
@@ -2396,16 +2579,16 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # geometry and operating point are not Gunn's, and the only printed constant it
 # carries, the wall region's extent, is passed in from the CSV.
 #
-# **Before you use eq. (1), pick a porosity and look at what it costs.** The paper
-# prints none for its figures. V4 prints how far the headline agreement moves
+# **Before you use eq. (1), measure the porosity of your bed, or vary it.** Gunn
+# prints none for his figures. V4 prints how far the headline agreement moves
 # between 0.34 and 0.40: further than the difference between Gunn's Schmidt group
 # for argon–air and Edwards and Richardson's, and further than the digitisation
 # systematic.
 #
-# **Do not use $\mathrm{Pe}=2$ for a bed of rings.** Gunn's eq. (5) gives a
-# high-Reynolds-number Péclet group well below the value that gets quoted, and
-# eq. (4) one below it for solid cylinders (Results, section 1). Writing
-# $D = ud_p/2$ at high flow is a sphere habit.
+# **Do not take $\mathrm{Pe}=2$ for a bed of rings without a check.** Gunn's eq. (5)
+# gives 1.17 at high Reynolds number; De Maria and White's measurement, quoted by
+# Edwards and Richardson, is 1.94 ± 0.07 (Results, section 1). Check which particle
+# diameter a value is based on before you use it: Gunn does not say it for cylinders.
 #
 # **Use the axial tortuosity for axial and the radial one for radial.** They differ
 # in the same paper for the same beds (1.4 in eq. 3, 1.2 in eq. 10), and the
@@ -2416,26 +2599,30 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # cancellation against the first term is exact in the limit. Written as
 # `exp(x) - 1` the liquid-phase branch loses digits; V2(c) prints how many.
 #
-# **If the number you want is the outlet concentration, use eq. (18) whatever the
-# bed length**, and read it on the outlet face with `compute_boundary_values`
-# under the same boundary dict. V7 measures the cost of the zero-gradient outlet as
-# a length-independent bias of size $\lambda D/U$, and V8 shows what reading the
-# last cell centre instead costs. `A2.1` is the page about what the difference
-# between the two closures means physically.
+# **Choose the outlet condition from what follows the bed.** If the bed ends at $L$
+# and nothing reacts behind it, use $\partial c/\partial x = 0$: at steady state it
+# gives the exact outlet concentration (V8, and `A2.1`, which also says when it fails in
+# a transient). If $L$ is only the end of your grid and the same reacting bed continues,
+# use eq. (18). The two outlet values differ by a factor of about $1 + \lambda D/U$ when
+# that group is small, and a longer bed at the same rate constant does not reduce the
+# factor. Gunn prefers eq. (18) for $\mathrm{Re\,Sc} > 1$. Read the
+# outlet on the face with `compute_boundary_values` under the same boundary dict; V8
+# shows what reading the last cell centre instead costs.
 #
 # **Report one solver number twice, by two methods that share no code.** V8 does
 # it with `solve_bvp`.
 #
 # **What this page does not license.** It does not license a claim that eq. (1)
-# is validated against measurement. It is compared against digitised markers, at
-# a porosity nobody printed, and at that porosity the markers do not distinguish
-# $p(\mathrm{Re})$ from a constant. The markers are probably *outside* the set Gunn
+# is validated against measurement. It is compared against digitised markers at
+# the voidage measured for those beds (about 0.37), and there the markers do not
+# distinguish $p(\mathrm{Re})$ from a constant. The markers are probably *outside* the set Gunn
 # estimated $p(\mathrm{Re})$ from (V4 gives the printed reasons), but "probably
 # outside" is not "held out". The Schmidt-group dependence is not tested here at
 # all, because the gallery has no liquid-phase dataset. That is the single most
 # valuable thing anyone could add: Jacques & Vermeulen (1957) or Miller & King
-# (1966) would test the one feature that makes this model more than a
-# correlation, on the phase Gunn says $p(\mathrm{Re})$ was estimated from.
+# (1966) would show the Schmidt-group dependence. Gunn (1993, p. 335) says that
+# $p(\mathrm{Re})$ was found from liquid-phase measurements and does not list them, so
+# these data may be in his fit set and the comparison may not be an independent test.
 #
 # **Related pages:** [`A2.1`](../A2.1-danckwerts-boundary-conditions/) (the
 # boundary conditions), [`A2.3`](../A2.3-taylor-aris-dispersion/) (a dispersion
