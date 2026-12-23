@@ -228,6 +228,10 @@
       "kind": "exact",
       "value": 7
     },
+    "c9_time": {
+      "kind": "exact",
+      "value": 7
+    },
     "c9_total": {
       "kind": "exact",
       "value": 10
@@ -758,6 +762,32 @@
       "value": 3.4931876271804705,
       "rtol": 0.01
     },
+    "c22_three": {
+      "kind": "bound",
+      "value": 3.809010389322972e-30,
+      "max": 1e-12,
+      "basis": "tolerance"
+    },
+    "c22_two": {
+      "kind": "bound",
+      "value": 1.9984014443252818e-15,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "c22_stuck_long": {
+      "kind": "value",
+      "value": 1.0634284490652748,
+      "rtol": 0.01
+    },
+    "c22_stuck_short": {
+      "kind": "value",
+      "value": 0.2999476961639418,
+      "rtol": 0.01
+    },
+    "c22_no_fit": {
+      "kind": "exact",
+      "value": 3
+    },
     "v_pp_averages": {
       "kind": "bound",
       "value": 0.004633174385288763,
@@ -772,7 +802,11 @@
       "basis": "identity"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c13_power": [
+      "13 %"
+    ]
+  },
   "breaks": {
     "c1_peak1": [
       "masses of Table 1 as printed"
@@ -917,6 +951,9 @@
       "seven sites on five-digit data, six on six-digit data"
     ],
     "c9_more": [
+      "iterations of the six-site rows only"
+    ],
+    "c9_time": [
       "iterations of the six-site rows only"
     ],
     "c9_total": [
@@ -1246,10 +1283,25 @@
     ],
     "c16_least_stop": [
       "least stop count taken with the F test at 50 % false alarms"
+    ],
+    "c22_three": [
+      "ladder far from the test case, with the starts of the test case"
+    ],
+    "c22_two": [
+      "ladder far from the test case, with the starts of the test case"
+    ],
+    "c22_stuck_long": [
+      "starts of the test case replaced by those of each curve"
+    ],
+    "c22_stuck_short": [
+      "starts of the test case replaced by those of each curve"
+    ],
+    "c22_no_fit": [
+      "Gaussian peak wider than the curve of one site"
     ]
   },
   "rows": {
-    "defined": 59,
-    "recorded": 59
+    "defined": 62,
+    "recorded": 62
   }
 }
