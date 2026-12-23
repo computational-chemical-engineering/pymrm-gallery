@@ -23,19 +23,25 @@ reference:
   note: >
     No DOI is printed. Read from the page images: the models and eqs. (1)-(38) (pp. 375-381), the reactor, the kinetics and
     Tables 1 and 2 (pp. 382-383), eqs. (44)-(52) (pp. 384-385), Table 3 (p. 386), Figs. 2 and 3 (pp. 387-388), Figs. 5 and 6
-    (p. 390). The resolved pellet, its reduction and the reactor integral are the page's own. No PDF and no page image is
-    stored in the repository.
+    (p. 390). The resolved pellet is not in the paper; its reduction is the published cumulative-concentration method (Froment,
+    De Wilde and Bischoff 2011, Problem 4.2, which refers to Del Borghi, Dunn and Bischoff 1976, not read); the reactor integral
+    was derived for this page. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Wheeler, A.", "Robell, A. J."]
     year: 1969
     container: "J. Catal. 13, 299, as cited by Markoš et al. (1987), reference 1"
     note: "Not on disk; cited by the paper for the two limit cases."
+  - authors: ["Del Borghi, M.", "Dunn, J. C.", "Bischoff, K. B."]
+    year: 1976
+    container: "Chem. Eng. Sci. 31, 1065, as cited by Froment, De Wilde and Bischoff (2011), Problem 4.2"
+    note: "Not on disk; cited there for the cumulative-concentration method."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 120
+runtime_seconds: 150
 datasets:
   - markos1987-fig2-benzene.csv
+  - markos1987-fig2-curve1.csv
   - markos1987-fig3-thiophene.csv
   - markos1987-fig4-activity.csv
   - markos1987-fig5-activity.csv
@@ -58,8 +64,9 @@ adds: >
 agreement: >
   With the printed rate law, one type of sites with a front fits the digitised exit curves less well than the two-type
   model, with a fresh pellet that benzene diffusion slows below the printed rate. At the fresh rate that Figs. 2 and 4 of
-  the paper imply, two types with one refitted pair of site constants for both runs fit better than one type, at 413 K in
-  one weighting only slightly better than a front with a slower fresh pellet. With the printed site constants one type
+  the paper imply, two types with one refitted pair of site constants for both runs fit better than one uniform type; at 413 K
+  in one weighting no better, within the reading error, than a front with a slower fresh pellet, but better than a front
+  with the same fresh rate. With the printed site constants one type
   fits better at 413 K and worse at 346 K. The ratios are printed on the page and checked by CI.
 
 caveats: >

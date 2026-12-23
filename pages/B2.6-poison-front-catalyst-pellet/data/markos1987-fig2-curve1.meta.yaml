@@ -1,0 +1,39 @@
+dataset_id: markos1987-fig2-curve1
+title: "Fig. 2 of Markoš et al. (1987): curve 1, the two-type model as the authors drew it"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Markoš, J.", "Brunovská, A.", "Ilavský, J."]
+  year: 1987
+  title: "Modelling of catalytic reactors with catalyst deactivation. IV. Parameter estimation of the rate equations of heterogeneous catalyst deactivation"
+  container: "Chemical Papers 41(3), 375-393"
+  doi: null
+  access: >
+    PDF held outside the repository (~/papers/pymrm-gallery/), lawful access; the paper prints no DOI. No PDF and no
+    page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 0.34 min and 0.0017"
+  figure: "Fig. 2a (413 K) and 2b (346 K), journal page 387"
+  tool: poppler pdftoppm + a Python script (numpy, Pillow), not in the repository
+  procedure: >
+    Page rendered at 300 ppi, thresholded at grey 128. At 12 chosen times per panel, away from the symbols, the centre of the dark run of
+    curve 1 in the pixel column, median of three neighbouring columns. Linear axes from the four frame lines, with their skew: 2a 0 to 340 min,
+    2b 0 to 240 min, ordinate 0 to 1.
+  operator: Claude Opus 5.6, assisted
+  date: '2026-12-23'
+  estimated_error: "+-0.5 min and +-0.004; +-0.01 in the ordinate where curve 1 is steep (245 to 295 min in 2a, 65 to 165 min in 2b)"
+  completeness: "12 reads per panel, 130 to 305 min (2a) and 5 to 195 min (2b); curves 2 and 3 are not read"
+conditions: "COMPUTED by the authors, not measured: the two-type model for runs 1 and 4. Which constants they used is not established."
+columns:
+  - {name: temperature_K, unit: "K", description: "temperature of the run (Table 2)"}
+  - {name: quantity, unit: "-", description: "cB_over_cB0"}
+  - {name: time_min, unit: "min", description: "time on stream"}
+  - {name: value, unit: "-", description: "exit benzene concentration over its inlet value, read on curve 1"}
+use: "Compared in R4 with the measured benzene and with the curve computed from Table 3; not used in any fit."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
