@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Sáez and Carbonell (1985): trickle-flow holdup and pressure drop from relative permeabilities"
-# description: "Do the paper's printed results follow from its printed relations? The derivation chain, the coupled solve, the surfactant ratios of Table 5, the printed statistics and the markers of Figure 8, each checked with numbers."
+# description: "Two fitted relative permeabilities give liquid holdup and pressure drop in trickle flow. The derivation and the printed means hold, but the printed surfactant effect of Table 5 does not follow from the model: with a missing factor restored, the model gives a smaller effect than all eight measurements."
 # categories: [sec:G, struct:S3, tier:T1, data:tier4]
 # date: 2026-11-28
 # ---
@@ -26,14 +26,15 @@
 #
 # **Catalog ID:** `G1.3` · **Structures:** `S3` · **Tier:** T1
 #
-# Sáez and Carbonell wrote the volume-averaged momentum balances of gas and liquid
-# in a packed bed with Ergun drag per phase divided by a relative permeability, and
-# fitted two one-exponent laws, $k_L = \delta^{2.43}$ for the liquid and
-# $k_G = S_G^{4.8}$ for the gas. One pair of laws then gives liquid holdup and
-# pressure drop together. This page asks whether the paper's printed results follow
-# from its printed relations: the derivation chain, the coupled model solved over a
-# flow sweep, the surfactant ratios of Table 5, the printed statistics, and the
-# markers of Figure 8 against the band the text says holds them.
+# Sáez and Carbonell predict liquid holdup and pressure drop in trickle flow through
+# packed beds from two fitted relative permeabilities, one for each phase. The
+# derivation holds when it is redone, and the printed mean deviations agree with one another, but
+# the calculated effect of a surfactant on the dynamic liquid holdup (Table 5, no gas
+# flow) does not follow from the model, because the printed Eq. 35 lacks a factor, the
+# Eötvös number of water. **With that factor restored, the largest factor by which
+# the two surfactant solutions can raise the model's dynamic holdup in any bed of
+# porosity 0.26 or more is 1.051, less than all eight measured factors, 1.07 to 1.48.** The paper prints 1.81 and 2.12 and concludes that its correlation tends to
+# overestimate the effect.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -90,12 +91,17 @@ claims = Claims(PAGE.split("-")[0])
 # states mean deviations of 12.7 % on 59 holdup points and 21.9 % on 49 pressure-drop
 # points (Table 7, p. 59) and shows the comparisons in Figures 7 and 8.
 #
-# The paper prints no table of operating conditions, so the model cannot be rerun on
-# its data points. What can be checked is every place where a printed number is
-# decided by printed relations: the derivation from the balances to Eqs. 34, 50 and
-# 51; the surfactant test of Table 5, the only comparison outside the fitted laws
-# whose inputs are printed; the statistics of Tables 3, 4 and 7 against one another;
-# and the plotted markers of Figure 8 against the printed band. The model itself is
+# The paper prints no table of operating conditions, so the coupled model cannot be
+# rerun on its two-phase points. The stagnant-gas law could be: Figure 4 (p. 57) plots
+# $\delta\,\mathrm{Ga}^{\ast 0.41}$ against $\mathrm{Re}^{\ast}$, all that Eq. 34 needs,
+# also for the data of Jesser and Elgin. Those points were not used in the fit, and the
+# paper finds their mean deviation close to that of the fitted points (p. 57; the
+# numbers are in R4). This page does not digitise Figure 4 and does not check them.
+# What it checks are places where a printed number is decided by printed relations: the
+# derivation from the balances to Eqs. 34, 50 and 51; the surfactant test of Table 5,
+# for which the surface tensions of the two solutions are printed, but not that of
+# water, nor the porosity and diameter of the bed; the statistics of Tables 3, 4 and 7
+# against one another; and the plotted markers of Figure 8 against the printed band. The model itself is
 # solved over a flow sweep to show what it predicts and how strongly the pressure drop
 # depends on the holdup.
 
@@ -142,9 +148,9 @@ claims = Claims(PAGE.split("-")[0])
 #   Eqs. 11, 14 and 19 carry $\mathrm{Re}^{\ast 2}$, read here.
 # - Eq. 35 drops $\mathrm{Eo}^{\ast}_o$; the nomenclature refers $\psi$ to Eq. 10 where Eq. 40
 #   defines it; p. 59 says the column-to-particle ratio "was always greater than 10"
-#   while Table 6 prints 9 for Charpentier et al.; Table 6 gives the filled circle to
-#   Specchia and Baldi cylinders ($d_c/d_p$ 15) while the fit set of $k_G$ is the
-#   $d_c/d_p > 20$ data. The page reports these and decides none of them.
+#   while Table 6 prints 9 for Charpentier et al.; Figure 6, the plot of the fitted $k_G$,
+#   shows filled circles, which Table 6 gives to Specchia and Baldi's cylinders
+#   ($d_c/d_p$ 15), while the text says that $k_G$ was fitted to data with $d_c/d_p > 20$. The page reports these and decides none of them.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -158,8 +164,9 @@ claims = Claims(PAGE.split("-")[0])
 # Assumptions: equal phase pressure gradients (the assumption stated after Eq. 20, p. 56: $dP_c/dz$ negligible in Eq. 19; untested here);
 # zero irreducible gas saturation ($\delta_G = S_G$, p. 58); water surface tension
 # 72.8 mN/m for Table 5 (the paper does not print it; 72.0 is shown as an
-# alternative); the densest sphere packing, $1 - \pi/(3\sqrt 2)$, as the smallest
-# porosity a packed bed can have.
+# alternative); the porosity of the densest packing of equal spheres,
+# $1 - \pi/(3\sqrt 2)$, as the lower end of the porosities considered for Table 5
+# (beds of mixed sizes can pack denser; R3 gives the porosity at which that would matter).
 
 # %%
 T = dict(d_e=3.0e-3,      # m, equivalent diameter (spheres: d_p)
@@ -174,7 +181,7 @@ T = dict(d_e=3.0e-3,      # m, equivalent diameter (spheres: d_p)
          g=9.81)          # m/s2
 SIGMA_WATER = 72.8            # mN/m, Table 5 reference liquid (not printed; 72.0 as alternative)
 SIGMA_WATER_ALT = 72.0
-EPS_DENSE = 1 - np.pi / (3 * np.sqrt(2))   # densest sphere packing, the porosity floor
+EPS_DENSE = 1 - np.pi / (3 * np.sqrt(2))   # densest packing of equal spheres, the porosity floor
 P0 = M.params()
 
 PN = load_data("saez-carbonell-1985-printed-numbers.csv", page=PAGE, dtype=str).set_index("name")
@@ -208,7 +215,7 @@ print(pd.DataFrame({k: [g_T[k], PRN[lo], PRN[hi]] for k, lo, hi in RANGES},
 #   Of the points the paper states, a few markers can be read one by one; the rest sit
 #   in blobs of touching markers, kept as cluster rows with the range of their
 #   pixels. Hidden markers are not invented. Figure 7 (pressure drop) is not digitised
-#   on this page, and neither is Figure 5.
+#   on this page, and neither are Figures 4 and 5.
 # - `check_values.csv`: 66 values computed from the paper's equations by an
 #   independent script (not the page), asserted before the first claim.
 #
@@ -395,6 +402,12 @@ def table5(P, o):
     out["t5_corrected_max_sol1_eps036"] = M.ratio_max(0.36, s1, P)[0]
     out["t5_corrected_max_sol2_eps036"] = M.ratio_max(0.36, s2, P)[0]
     out["t5_eps_needed_for_calc1_upper"] = M.eps_for_ratio(calc1, P)
+    out.update(t5_exp_min=min(exp1.min(), exp2.min()), t5_exp_max=max(exp1.max(), exp2.max()),
+               t5_calc1=calc1, t5_calc2=calc2)
+    # porosity below which the model maximum reaches the smallest measured ratio of a solution
+    meets = [find_roots(lambda e: M.ratio_max(e, s, P)[0] - x.min(), 0.07, 0.4, n_scan=8, xtol=1e-12)["roots"]
+             for s, x in ((s1, exp1), (s2, exp2))]
+    out["t5_eps_bound_meets_exp"] = max(r[0] for r in meets) if all(len(r) == 1 for r in meets) else np.nan
     inv = M.printed_inversion(calc1, calc2, s1, s2, P)
     out["t5_printed_n_roots"] = len(inv)
     e_p, E_p = inv[0] if inv else (np.nan, np.nan)
@@ -449,11 +462,13 @@ print(f"{len(DEV)} check values reproduced; largest relative deviation"
 # the gas weight dropped. Equivalently, Eqs. 50 and 51 satisfy the gas balance exactly
 # and leave a residual of exactly $-\rho_G/\rho_L$ in the liquid balance (over
 # $\rho_L g$); the page checks that identity at T below. The chain therefore holds
-# with three named approximations, each measured at T as a number:
+# with two approximations measured at T below, the dropped gas weight and the rounded
+# exponent; a third, $dP_c/dz$ negligible, is not tested here. The Ergun line below is
+# a sensitivity, not an approximation of the paper, which uses 180 and 1.8:
 
 # %%
 def block_T(P, o):
-    """R1 and R2 at T: the solved state, the named approximations, the sensitivity."""
+    """R1 and R2 at T: the solved state, two approximations of the paper, two sensitivities."""
     sq = lambda v: float(np.squeeze(v))  # noqa: E731
     g = M.groups(T, P)
     st = M.state(T, P)
@@ -540,7 +555,7 @@ display(Markdown(
     f"- **0.41 for 1/2.43** in Eq. 34: the stagnant-gas $\\delta$ moves by"
     f" {100 * R1['T_delta_shift_041_vs_inv_a']:+.2f} %; 0.41 sits"
     f" {CV['exp34_halfunits_from_0p41']:.2f} half-units of its last digit from 1/2.43 = {CV['exp34_inv_a']:.5f}.\n"
-    f"- **Ergun 150, 1.75 for 180, 1.8** (the constants are a bed property, p. 58): holdup"
+    f"- **Sensitivity to the Ergun constants**, 150 and 1.75 in place of the paper's 180 and 1.8: holdup"
     f" {R1['T_eps_L']:.4f} becomes {R1['T_eps_L_ergun150']:.4f}, $\\psi_G$ {R1['T_psi_G']:.1f} becomes"
     f" {R1['T_psi_G_ergun150']:.1f}.\n"
     f"- **Identity:** the liquid-balance residual at the Eq. 51 solution plus $\\rho_G/\\rho_L$ is"
@@ -551,13 +566,14 @@ display(Markdown(
 # ### R2. The coupled model over a flow sweep
 #
 # At T the model gives the state below. The coupling term $(\rho_G/\rho_L)\psi_G$ is
-# the share of the liquid balance that the gas drag takes: it lowers the holdup below
+# the gas drag relative to the weight of the liquid: it lowers the holdup below
 # the stagnant-gas value. The figure sweeps the gas flux over $\mathrm{Re}_G$ = 5 to
 # 500 at three liquid fluxes on T's packing; no regime boundary is drawn because the
 # paper gives none. The right panel is the model's own propagation factor from holdup
 # to pressure drop: at fixed flows, Eq. 50 moves $\psi_G$ by the shown fraction when
-# the holdup is 12.7 % higher or lower. It is a property of the model, not a
-# statement about the paper's 49 points.
+# the holdup is 12.7 % higher or lower. The paper itself notes "the high sensitivity"
+# of $\psi_G$ to the predicted holdup (p. 59); the page puts numbers on it. They are a
+# property of the model, not a statement about the paper's 49 points.
 
 # %%
 LIM = block_limits(P0, OPT)
@@ -602,8 +618,8 @@ plt.show()
 # Reynolds and Galileo numbers Eq. 34 gives the same $\delta$, so by Eq. 24 the dynamic
 # holdups differ only through the static holdup of Eq. 8:
 # $\varepsilon^D_i/\varepsilon^D_o = (\varepsilon - \varepsilon^0_i)/(\varepsilon - \varepsilon^0_o)$.
-# Because $\varepsilon^0 \le 1/20$ for every Eötvös number, this ratio is bounded for
-# any packed bed. The paper prints Calc. 1.81 and 2.12 at every liquid flux and says
+# Because $\varepsilon^0 \le 1/20$ for every Eötvös number, this ratio is bounded at
+# a given porosity. The paper prints Calc. 1.81 and 2.12 at every liquid flux and says
 # "From these results we can see that the ratio of dynamic holdups tends to be
 # overestimated by our correlation." (p. 58).
 
@@ -618,15 +634,21 @@ print(tab5.to_string(index=False))
 n_above = int(np.sum(T5["_bound_values"] > 1))
 display(Markdown(
     f"- **Bound.** Maximised over $\\mathrm{{Eo}}^{{\\ast}}_o$ (root of the analytic slope) at the densest packing"
-    f" $\\varepsilon$ = {EPS_DENSE:.4f}, the model's ratio is at most {T5['t5_corrected_max_sol1_dense']:.4f}"
+    f" of equal spheres, $\\varepsilon$ = {EPS_DENSE:.4f}, the model's ratio is at most {T5['t5_corrected_max_sol1_dense']:.4f}"
     f" (solution 1, at Eo* = {T5['t5_corrected_max_Eo_sol1_dense']:.2f}) and {T5['t5_corrected_max_sol2_dense']:.4f}"
     f" (solution 2, at Eo* = {T5['t5_corrected_max_Eo_sol2_dense']:.2f}); at $\\varepsilon$ = 0.36,"
     f" {T5['t5_corrected_max_sol1_eps036']:.4f} and {T5['t5_corrected_max_sol2_eps036']:.4f}."
-    f" Reaching Calc. 1.81 needs $\\varepsilon$ below {T5['t5_eps_needed_for_calc1_upper']:.4f}, which no packed bed has.\n"
+    f" Reaching Calc. 1.81 needs $\\varepsilon$ below {T5['t5_eps_needed_for_calc1_upper']:.4f}, far below that packing.\n"
     f"- **Measured against the bound.** {n_above} of {T5['_bound_values'].size} measured ratios lie above the"
-    f" largest ratio the model can give; the smallest margins are {T5['t5_exp_min_over_bound_sol1']:.4f}"
+    f" largest ratio the model can give in any bed of at least that porosity; the smallest margins are {T5['t5_exp_min_over_bound_sol1']:.4f}"
     f" and {T5['t5_exp_min_over_bound_sol2']:.4f} times the bound (counted in half-units of the printed last digit in The finding)."
-    f" Corrected, the model **under**-predicts every measured ratio.\n"
+    f" Corrected, the model **under**-predicts every measured ratio in such a bed. In a denser bed of mixed sizes its"
+    f" maximum would reach the smallest measured ratio of a solution only below $\\varepsilon$ = {T5['t5_eps_bound_meets_exp']:.4f}.\n"
+    f"- **The effect of the liquid flux.** The paper's \"most interesting observation\" from Table 5 does not depend on"
+    f" Eq. 35: from L = {num(PRN['t5_L100_1']) / 100:.1f} to {num(PRN['t5_L100_4']) / 100:.1f} kg/(m² s) the measured ratios fall"
+    f" from {T5['_exp1'][0]:.2f} to {T5['_exp1'][-1]:.2f} and from {T5['_exp2'][0]:.2f} to {T5['_exp2'][-1]:.2f}, while the"
+    f" model's ratio is the same at every flux. The authors take this as a sign that the relative permeability depends on the"
+    f" Weber number (p. 58).\n"
     f"- **Where the printed Eq. 35 gives Calc.** The printed form returns both 1.81 and 2.12 at"
     f" {T5['t5_printed_n_roots']} point in $\\varepsilon$ = 0.27 to 0.95: $\\varepsilon$ = {T5['t5_printed_eps']:.4f},"
     f" Eo*$_o$ = {T5['t5_printed_Eo_o']:.3f} (water 72.8 mN/m; with 72.0 mN/m: {T5['t5_printed_eps_sigma72']:.4f},"
@@ -647,7 +669,7 @@ for cval in (num(PRN["t5_calc1"]), num(PRN["t5_calc2"])):
 ax.plot([T5["t5_printed_eps"]] * 2, [num(PRN["t5_calc1"]), num(PRN["t5_calc2"])], "kx", label="printed Eq. 35 root")
 ax.axvline(EPS_DENSE, color="grey", lw=0.8)
 ax.set(xlabel="bed porosity $\\varepsilon$", ylabel="ratio of dynamic holdups", ylim=(0.95, 2.3),
-       title="Table 5: Exp. (circles at the densest packing), Calc. (dashed)")
+       title="Table 5: Exp. (circles, drawn at the densest\npacking of equal spheres), Calc. (dashed)")
 ax.legend(fontsize=8)
 plt.show()
 
@@ -670,9 +692,16 @@ display(Markdown(
     f"| all 98 points, 15.2 % | 70 x 14.9, 28 x 16 (p. 57) | {ST['stag98_recombined_pct']:.4f} | {ST['stag98_gap_over_allowance']:.4f} |\n\n"
     f"{int(np.sum(np.array(ST['_gaps']) < 1))} of 4 recombinations fall inside their allowance: the statistics"
     f" are consistent with rounding. Table 3's two rows differ by {ST['t3_two_param_gain_pct']:.1f} points, the"
-    f" \"only 3.4%\" of p. 56. Table 7 also shows that the 17 points with $d_c/d_p > 20$ that fixed the"
-    f" exponent 4.8 sit inside both the 49 and the 59, so the stated deviations are not out-of-sample: their"
-    f" pressure-drop deviation, 25.7 %, is the largest row of Table 7 (19.9 % on the other 32)."))
+    f" \"only 3.4%\" of p. 56. \n\n"
+    f"**Fitted and unfitted points.** Table 7 splits both sets at $d_c/d_p$ = 20. By the paper's account (p. 58) the"
+    f" {PRN['t7_n_eps_gt20']} points above it fixed the exponent 4.8, so the two totals are partly deviations from fitted data."
+    f" The other {PRN['t7_n_eps_lt20']} holdup and {PRN['t7_n_psi_lt20']} pressure-drop points were not used in a fit, and their"
+    f" mean deviations, {PRN['t7_e_eps_lt20']} % and {PRN['t7_e_psi_lt20']} %, are no larger than those of the fitted"
+    f" {PRN['t7_n_eps_gt20']} ({PRN['t7_e_eps_gt20']} % and {PRN['t7_e_psi_gt20']} %). With stagnant gas, the"
+    f" {PRN['p57_jesser_n']} points of Jesser and Elgin were not used in the fit either: {PRN['p57_jesser_e_pct']} %, against"
+    f" {PRN['t4_this_work_pct']} % on the fitted points (p. 57).\n\n"
+    f"**Other liquids.** With stagnant gas the mean deviation is {PRN['p57_other_e_pct']} % on {PRN['p57_other_n']} points with"
+    f" liquids other than water and {PRN['p57_airwater_e_pct']} % on {PRN['p57_airwater_n']} air-water points (p. 57)."))
 
 # %% [markdown]
 # ### R5. Figure 8 against the band the text states
@@ -681,10 +710,11 @@ display(Markdown(
 # region (Figure 7), whereas the liquid holdup data lie between the −20% and the +20%
 # lines (Figure 8)." (p. 59). Each readable marker of Figure 8 gives its own deviation
 # $\varepsilon_{cal}/\varepsilon_{exp} - 1$ from its coordinates, and its position
-# against the dashed lines as drawn. The readable markers are fewer than the 40
-# the plan requires for a mean, so the page counts markers outside the band and does not
-# compute a mean deviation. The blobs of touching markers are not counted; at least one
-# marker hidden in them sits on the lower line within its reading error.
+# against the dashed lines as drawn. The readable markers are too few for a mean, and they
+# are readable because they stand apart, so they are not a sample of all points. The page
+# therefore counts markers outside the band and does not compute a mean deviation. The
+# markers in blobs of touching markers are not counted one by one; at least one of them
+# sits on the lower line within its reading error.
 
 # %%
 def block_fig8(P, o):
@@ -702,6 +732,7 @@ def block_fig8(P, o):
     return {"fig8_n_readable": len(mk),
             "fig8_n_above_plus": int(np.sum(D - plus > E_D)), "fig8_n_below_minus": int(np.sum(minus - D > E_D)),
             "fig8_n_outside": int(np.sum(beyond > E_D)), "fig8_n_near": int(np.sum(np.abs(beyond) <= E_D)),
+            "fig8_n_blobs_beyond": int(np.sum(np.maximum(CL.offset_max_dec - plus, minus - CL.offset_min_dec) > E_D)),
             "fig8_dev_max_pct": 100 * dev.max(), "fig8_dev_min_pct": 100 * dev.min(),
             "fig8_plus_line_vs_log12_px": (plus - solid - np.log10(1.2)) * PXY,
             "fig8_minus_line_vs_log08_px": (minus - solid - np.log10(0.8)) * PXY,
@@ -721,10 +752,11 @@ display(Markdown(
     f" line, each by more than the reading error ({READ_PX:g} px per coordinate), so {F8['fig8_n_outside']} lie"
     f" outside the band; {F8['fig8_n_near']} more sits within one reading error of a line (it lies"
     f" {', '.join(f'{d:.2f}' for d in dist[np.abs(dist) <= 1])} reading errors beyond its line)."
-    f" The blobs of touching markers are not counted; at least one marker hidden in them sits on the lower line"
-    f" within its reading error. Readable deviations range from {F8['fig8_dev_min_pct']:+.1f} %"
-    f" to {F8['fig8_dev_max_pct']:+.1f} %. The statement that the holdup data \"lie between\" the lines does not hold"
-    f" for the figure as printed. The drawn lines themselves: the solid diagonal sits {F8['fig8_diagonal_offset_px']:.1f} px"
+    f" The markers in the {len(CL)} blobs are not counted one by one; at least one of them, an open triangle, sits on the lower"
+    f" line within its reading error. Apart from a corner of that triangle, {F8['fig8_n_blobs_beyond']} of the {len(CL)} blobs"
+    f" extend beyond a line by more than the reading error, so most of the {PRN['t7_n_eps_all']} points lie inside the band. Readable deviations range from {F8['fig8_dev_min_pct']:+.1f} %"
+    f" to {F8['fig8_dev_max_pct']:+.1f} %. The statement that the holdup data \"lie between\" the lines holds"
+    f" for most points of the figure as printed, not for all. The drawn lines themselves: the solid diagonal sits {F8['fig8_diagonal_offset_px']:.1f} px"
     f" above y = x from the ticks; the upper dashed line is {F8['fig8_plus_line_vs_log12_px']:+.1f} px from"
     f" cal/exp = 1.2, the lower {F8['fig8_minus_line_vs_log08_px']:+.1f} px from 0.8 (and"
     f" {F8['fig8_minus_line_vs_inv12_px']:+.1f} px from 1/1.2), so the band is drawn as 0.8 to 1.2; these offsets are"
@@ -759,31 +791,35 @@ plt.show()
 
 # %%
 display(Markdown(
-    f"1. **Derivation.** The chain from the balances to Eqs. 34, 50 and 51 re-derives. Its three"
+    f"1. **Derivation.** The chain from the balances to Eqs. 34, 50 and 51 re-derives. Its two measured"
     f" approximations at T: gas weight {R1['T_eps_L_shift_eq51_vs_eq21']:.2e} in holdup; 0.41 for 1/2.43"
     f" {100 * R1['T_delta_shift_041_vs_inv_a']:+.2f} % in the stagnant-gas $\\delta$ (0.41 is"
-    f" {CV['exp34_halfunits_from_0p41']:.2f} half-units of its last digit from 1/2.43, a fair rounding);"
-    f" Ergun 150, 1.75 instead of 180, 1.8 {100 * (R1['T_psi_G_ergun150'] / R1['T_psi_G'] - 1):+.1f} % in"
-    f" $\\psi_G$.\n"
+    f" {CV['exp34_halfunits_from_0p41']:.2f} half-units of its last digit from 1/2.43, a fair rounding)."
+    f" The neglect of $dP_c/dz$ is not tested. As a sensitivity, 150 and 1.75 in place of the paper's Ergun constants"
+    f" 180 and 1.8 would move $\\psi_G$ by {100 * (R1['T_psi_G_ergun150'] / R1['T_psi_G'] - 1):+.1f} %.\n"
     f"2. **Table 5.** The paper says the ratio \"tends to be overestimated by our correlation\" (p. 58). That is"
     f" true of the printed Calc. ({T5['t5_n_calc_above_exp']} of 8 above Exp.), but Calc. does not follow from"
-    f" Eqs. 8, 24 and 34: with Eq. 35 corrected, the largest ratio the model can give at any packed-bed porosity is"
+    f" Eqs. 8, 24 and 34: with Eq. 35 corrected, the largest ratio the model can give in any bed of porosity {EPS_DENSE:.2f} or more is"
     f" {T5['t5_corrected_max_sol1_dense']:.4f} and {T5['t5_corrected_max_sol2_dense']:.4f}, and"
     f" {int(np.sum(T5['_bound_values'] > 1))} of 8 measured ratios lie above it, the closest by"
     f" {T5['t5_margin_halfunits_sol1']:.1f} and {T5['t5_margin_halfunits_sol2']:.1f} half-units of their"
-    f" printed last digit. The corrected model under-predicts all eight. The printed Eq. 35 reproduces both"
+    f" printed last digit. The corrected model under-predicts all eight. The paper's main observation, that the measured"
+    f" ratios fall with the liquid flux while the model's does not, stands (R3). The printed Eq. 35 reproduces both"
     f" Calc. values at one bed ({T5['t5_printed_n_roots']} root in porosity 0.27 to 0.95), $\\varepsilon$ = {T5['t5_printed_eps']:.3f},"
     f" Eo*$_o$ = {T5['t5_printed_Eo_o']:.2f}; the paper prints no porosity for that bed, and over the rounding of the two"
     f" printed Calc. values the porosity ranges from {T5['t5_printed_eps_lo']:.2f} to {T5['t5_printed_eps_hi']:.2f}.\n"
     f"3. **Statistics.** {int(np.sum(np.array(ST['_gaps']) < 1))} of 4 recombined means fall inside their rounding"
-    f" allowance (largest {max(ST['_gaps']):.3f} of it): consistent with rounding.\n"
+    f" allowance (largest {max(ST['_gaps']):.3f} of it): consistent with rounding. The points that by the paper's account"
+    f" were not used in the fit of the gas exponent have mean deviations no larger than the fitted ones (R4).\n"
     f"4. **Figure 8.** The paper says the holdup data \"lie between the −20% and the +20% lines\" (p. 59)."
     f" Of the {len(MK)} readable markers, {F8['fig8_n_outside']} lie outside the lines as drawn"
     f" ({F8['fig8_n_above_plus']} above, {F8['fig8_n_below_minus']} below) by more than the reading error, the closest"
     f" {np.min(dist[dist > 1]):.1f} reading errors beyond its line, and {F8['fig8_n_near']} more sits within one reading"
-    f" error of a line. The rest of the {PRN['t7_n_eps_all']} points the paper states sit in blobs of touching markers, which are"
-    f" not counted; at least one marker hidden in them sits on the lower line within its reading error. So at least"
-    f" {F8['fig8_n_outside']} of the {PRN['t7_n_eps_all']} points the paper states lie outside the drawn band. No mean deviation is"
+    f" error of a line. The readable markers are the ones that stand apart, so they are not a sample of the"
+    f" {PRN['t7_n_eps_all']} points the paper states. The rest sit in blobs of touching markers; apart from a corner of one open"
+    f" triangle on the lower line, {F8['fig8_n_blobs_beyond']} of the {len(CL)} blobs extend beyond a line by more than the reading"
+    f" error. So at least {F8['fig8_n_outside']} of the {PRN['t7_n_eps_all']} points lie outside the drawn band and most lie"
+    f" inside it: the paper's sentence is too strong for its figure, not reversed. No mean deviation is"
     f" computed from {len(MK)} readable markers, so the stated 12.7 % is neither confirmed nor contradicted."))
 
 # %% [markdown]
@@ -859,6 +895,11 @@ for b, out in BASE.items():
                          note="thresholded at one reading error beyond the drawn line; margin in decades, the"
                               " smallest distance of any marker to that threshold (the circle crossed by the"
                               " lower line sits just inside it, so it is counted with the near markers)")
+        elif name == "fig8_n_blobs_beyond":
+            ext = np.maximum(CL.offset_max_dec - F8["_plus"], F8["_minus"] - CL.offset_min_dec)
+            claims.exact(name, x, margin=float(np.min(np.abs(ext - E_D))), min_margin=0.01 * E_D,
+                         note="blobs (cluster rows) whose recorded pixels reach more than one reading error beyond a"
+                              " drawn line; pixels close to a line are masked, which hides a corner of one open triangle")
         elif name == "t5_n_calc_above_exp":
             claims.exact(name, x, margin=float(np.min(np.abs(np.r_[num(PRN["t5_calc1"]) - T5["_exp1"],
                                                                 num(PRN["t5_calc2"]) - T5["_exp2"]]))),
@@ -876,7 +917,11 @@ for b, out in BASE.items():
 claims.count("t5_n_exp_above_bound", T5["_bound_values"], 1.0, min_margin=0.01,
              note="Exp./bound against 1; densest packing")
 claims.count("stats_n_within_allowance", ST["_gaps"], 1.0, above=False, min_margin=0.05)
-claims.says("13", "fig8_n_readable")   # The data and R5 state the count of readable markers
+# the numbers of the opening
+for lit, name in [("1.051", "t5_corrected_max_sol2_dense"), ("0.26", "t5_eps_dense"), ("1.07", "t5_exp_min"),
+                  ("1.48", "t5_exp_max"), ("1.81", "t5_calc1"), ("2.12", "t5_calc2")]:
+    claims.says(lit, name)
+claims.says("13", "fig8_n_readable")   # README states the count of readable markers
 print(f"{len(claims.metrics)} claims registered")
 
 # %%
@@ -901,6 +946,8 @@ ROWS = [
     ("Eq. 36 constant 25 for 20", dict(eo_a=25.0), ("t5",)),
     ("Calc. 1.81 read as 1.18", dict(printed_override={"t5_calc1": "1.18"}), ("t5",)),
     ("Calc. 2.12 read as 2.21", dict(printed_override={"t5_calc2": "2.21"}), ("t5",)),
+    ("Table 5 Exp. 1.07 read as 1.17 and 1.48 as 1.84",
+     dict(printed_override={"t5_exp1_4": "1.17", "t5_exp2_1": "1.84"}), ("t5",)),
     ("bounded search window ending at Eo* = 5", dict(search_hi=5.0), ("t5",)),
     ("printed Calc. values taken to +-0.05 for +-0.005", dict(calc_half=0.05), ("t5",)),
     ("Table 7 subset counts swapped", dict(t7_swap=True), ("stats",)),
@@ -968,14 +1015,22 @@ print(f"{len(caught_by)} of {len(claims.metrics)} claims caught by at least one 
 # %% [markdown]
 # ## Reuse
 #
-# - **Another packing or fluid:** change `T` (diameter, porosity, properties). Measure
+# - **Another packing:** change `T` (diameter, porosity). Measure
 #   single-phase pressure drop and fit `A`, `B` for the bed if possible; the paper
 #   reports that most single-phase data did not follow 180 and 1.8 (p. 58).
-# - **Another relative-permeability law:** replace `a` or `c` in `M.params`, or the
-#   power laws in `pair_residual`; the pair, its Jacobian and both routes stay.
-# - **Inside a reactor model:** call `M.solve_pair` for the holdup and pressure drop
-#   of every axial cell at once (the operating dictionary takes arrays).
-# - **Limits:** air-water, the Summary ranges of p. 60, low interaction; the surfactant
+# - **Another liquid:** change the properties in `T`, but only as an approximation, as the
+#   paper says (p. 60): with stagnant gas its mean deviation is larger for other liquids
+#   than for water (R4), and its two-phase data are all air-water (Table 6).
+# - **Another relative-permeability law:** other exponents go in `M.params(a=..., c=...)`
+#   and reach both routes. Another functional form must be entered in `pair_residual`, in
+#   the residual and in the Jacobian entries `j11`, `j21` and `j22`, and also in
+#   `eliminated`, or the second route keeps the old law without a warning.
+#   `dlnpsi_dlneps` in `state`, `psi_factor`, `momentum_residuals`, `stagnant_delta` and
+#   the line for `psi_b` in `block_routes` hold the power laws too.
+# - **Inside a reactor model:** call `M.solve_pair` for every axial cell at once (the
+#   operating dictionary takes arrays) and pass the $\delta$ and $\psi_G$ it returns to
+#   `M.state`, which gives the holdup `eps_L` and the pressure gradient `minus_dpdz`.
+# - **Limits:** the Summary ranges of p. 60, low interaction; the surfactant
 #   effect is under-predicted by the corrected model (R3), so do not use it for
 #   surface-tension effects.
 # - Related pages: `G1.1` (Larkins tables), `G1.7` (coupled correlations at pressure),
