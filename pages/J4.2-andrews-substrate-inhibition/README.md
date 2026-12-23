@@ -7,7 +7,7 @@ with 10 g/l of substrate takes 5.26 <!-- claim: batch_time_ratio_vs_no_inhibitio
 inhibition: it grows slowly from the start, which on a linear plot looks like a lag. A
 chemostat fed with 5 g/l of substrate has two stable states, operation and washout, at
 residence times between 1.24 <!-- claim: theta_washout_h --> and 3.51 <!-- claim: theta_transcritical_h --> h. At his 3 h, a start-up from a reactor without
-substrate washes out if it begins with less than 0.184 <!-- claim: critical_inoculum_g_per_l --> g/l of biomass.
+substrate needs 0.184 <!-- claim: critical_inoculum_g_per_l --> g/l of biomass at the start; with less it washes out.
 
 The page tests the sentence of his Summary (p. 707):
 
