@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -111,6 +111,13 @@
       "value": -0.3877981735316949,
       "rtol": 0.05
     },
+    "fig_peaks_625K_worst_dev_K": {
+      "kind": "bound",
+      "value": 0.9583022297451862,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "four maxima of Fig. 11.5.2-2 read by eye to about 1 K, against rung 1 at the wall temperature of 625 K that the 1970 paper prints; the bound is twice the reading error"
+    },
     "film_dT_at_hotspot_K": {
       "kind": "value",
       "value": 3.3083317389374542,
@@ -198,6 +205,11 @@
     "re_implied_spread": {
       "kind": "value",
       "value": 0.4533983223924736,
+      "rtol": 0.05
+    },
+    "rung1_T_hot_0182_625K_K": {
+      "kind": "value",
+      "value": 718.9583022297452,
       "rtol": 0.05
     },
     "rung1_T_hot_0182_K": {
@@ -359,12 +371,6 @@
     "rung1_p0_star_extrapolated": [
       "0.0180"
     ],
-    "shift_rung4_pct": [
-      "16"
-    ],
-    "shift_rung4_high_De_pct": [
-      "-2.6"
-    ],
     "extra_root_hottest_C": [
       "1042"
     ],
@@ -444,6 +450,12 @@
       "Fig. 11.5.2-2 compared at R_t = 0.0127 m"
     ],
     "rung1_T_hot_0182_K": [
+      "Fig. 11.5.2-2 compared at R_t = 0.0127 m"
+    ],
+    "rung1_T_hot_0182_625K_K": [
+      "Fig. 11.5.2-2 compared at R_t = 0.0127 m"
+    ],
+    "fig_peaks_625K_worst_dev_K": [
       "Fig. 11.5.2-2 compared at R_t = 0.0127 m"
     ],
     "extra_root_hottest_C": [
