@@ -32,11 +32,11 @@
 # reaction, first order in each reactant, and no dissolved gas left in the bulk liquid,
 # the formula of Van Krevelen and Hoftijzer is within 2.1 % of the numerical solution at
 # $E_i$ = 5, 20 and 100, while DeCoursey's formula is up to 8.7 % away from it.**
-# DeCoursey's largest error, at $\mathrm{Ha}$ = 1.43, is 0.991 of the largest difference
-# between the film model and the surface-renewal model his formula was derived for. With
-# $E_i$ varied continuously, the Van Krevelen-Hoftijzer error is largest at $E_i$ = 2.52,
-# where it is 2.80 %, in line with the maximum below 3 % that DeCoursey (1974) quotes
-# from de Santiago and Farina.
+# DeCoursey derived his formula for another picture of the liquid, the surface-renewal
+# model, and nearly all of his largest error here is the difference between the two
+# models. With $E_i$ varied continuously the Van Krevelen-Hoftijzer error is at most
+# 2.80 %, in line with the maximum below 3 % that DeCoursey (1974) quotes from de
+# Santiago and Farina.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -775,7 +775,7 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 # | Surface renewal instead of a film | a transient penetration solve (`S4`) averaged over the exponential age distribution, as on `F3.3` |
 # | Non-depleted bulk, $a(1) = a_b > 0$ | set the first entry of `d` in the right-hand boundary dictionary to $a_b$ and divide the result of `enhancement` by $1 - a_b$; both formulas on this page assume $a_b = 0$ |
 # | Gas-side resistance | in the left-hand boundary dictionary set the first entry of `a` to 1 and those of `b` and `d` to $\mathrm{Bi}$, the gas-side over the liquid-side coefficient on a liquid-concentration basis. `enhancement` then returns the overall flux $J$; the interface value is $a_0 = 1 - J/\mathrm{Bi}$, $E = J/a_0$, and the instantaneous factor at the interface is $1 + q/a_0$ |
-# | Couple to a column | where the bulk is depleted of dissolved gas, evaluate $E$ at the local $\mathrm{Ha}$ and $E_i$ and multiply $k_L$ by it in the column balance |
+# | Couple to a column | where the bulk is depleted of dissolved gas, evaluate $E$ at the local $\mathrm{Ha}$ and $E_i$ and multiply $k_L$ by it in the column balance. $E_i$ contains the interface concentration $A_i$: with a gas-side resistance solve $\mathrm{Bi}\,(1 - a_0) = E\,a_0$ in each cell, with $E$ taken at $1 + q/a_0$ |
 #
 # DeCoursey's relation belongs with a surface-renewal model; compared with a
 # film solution, most of its error at the slow-to-fast transition is that model
@@ -800,7 +800,8 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 # relation for the Danckwerts model.* Chemical Engineering Science **29**(9),
 # 1867–1872. [doi:10.1016/0009-2509(74)85003-7](https://doi.org/10.1016/0009-2509(74)85003-7)
 #
-# Danckwerts, P. V. (1970). *Gas-Liquid Reactions.* McGraw-Hill.
+# Danckwerts, P. V. (1970). *Gas-Liquid Reactions.* McGraw-Hill. Not consulted; the
+# first-order result is read from Froment et al. (2011), Table 6.4.2.1.
 #
 # Froment, G. F., De Wilde, J. and Bischoff, K. B. (2011). *Chemical Reactor Analysis
 # and Design*, 3rd edition. John Wiley & Sons. Sections 6.3.5 and 6.4.2.

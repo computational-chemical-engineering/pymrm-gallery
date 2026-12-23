@@ -9,11 +9,9 @@ the formula of Van Krevelen and Hoftijzer is within
 2.1 <!-- claim: vkh_max_error_pct --> % of the numerical solution at
 E_i = 5, 20 and 100, while DeCoursey's formula is up to
 8.7 <!-- claim: decoursey_max_error_pct --> % away from it.**
-DeCoursey's largest error, at Ha = 1.43 <!-- claim: decoursey_worst_ha -->, is
-0.991 <!-- claim: decoursey_worst_share_of_pfo_limit --> of the largest difference
-between the film model and the surface-renewal model his formula was derived for. With
-E_i varied continuously, the Van Krevelen-Hoftijzer error is largest at
-E_i = 2.52 <!-- claim: vkh_any_ei_worst_e_i -->, where it is
+DeCoursey derived his formula for another picture of the liquid, the surface-renewal
+model, and nearly all of his largest error here is the difference between the two
+models. With E_i varied continuously the Van Krevelen-Hoftijzer error is at most
 2.80 <!-- claim: vkh_any_ei_worst_error_pct --> %, in line with the maximum below 3 %
 that DeCoursey (1974) quotes from de Santiago and Farina.
 
