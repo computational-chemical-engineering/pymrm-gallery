@@ -27,7 +27,7 @@ class Case:
     Parameters
     ----------
     eps : float
-        Debye length over pore thickness, Eq. 15.
+        Debye length over pore thickness, Eq. 16.
     phi1 : float
         Electrode potential (negative).
     p, d, L : float
@@ -57,27 +57,27 @@ class Case:
 
     @property
     def Bi(self):
-        """Biot number, Eq. 17."""
+        """Biot number, Eq. 18."""
         return self.d / (self.p * self.L)
 
 
 # ---------------------------------------------------------------- closed forms
 
 def charge(c, D):
-    """Double-layer charge per wall area, Eq. A12 (positive for D > 0)."""
+    """Double-layer charge per wall area, Eq. 6 (positive for D > 0)."""
     return 2.0 * np.sqrt(c) * np.sinh(D / 2)
 
 
 def salt(c, D):
-    """Salt taken up by the double layer per wall area, Eq. A13."""
+    """Salt taken up by the double layer per wall area, Eq. 8."""
     return 4.0 * np.sqrt(c) * np.sinh(D / 4) ** 2
 
 
 def constants(lambda_B=0.72e-9, C=10.0, p=0.5, a=2e7):
-    """Debye length (m), pore thickness, eps and beta from the printed inputs (p. 8 and p. 13), SI units."""
+    """Debye length (m), pore thickness and eps from the printed inputs (p. 4 and p. 8), SI units."""
     lam = 1.0 / np.sqrt(8 * np.pi * lambda_B * N_AV * C)
     h = p / a
-    return {"lambda_D": lam, "h_p": h, "eps": lam / h, "beta": 2 * lam / lambda_B}
+    return {"lambda_D": lam, "h_p": h, "eps": lam / h}
 
 
 def salt_group(eps, D):
@@ -100,7 +100,7 @@ def wall_floor(eps):
 
 
 def voltage(D, delta=0.0):
-    """Total voltage at equilibrium: diffuse layer plus Stern layer (Eqs. 5 and 6)."""
+    """Total voltage at equilibrium: diffuse layer plus Stern layer (Eqs. 5 to 7)."""
     return D + 2.0 * delta * np.sinh(D / 2)
 
 
@@ -124,7 +124,7 @@ def final_charge_ratio(phi1, delta=0.0):
 
 
 def linear_line(t, x, case, n=400):
-    """Eq. 18: ``(charge, phi(x))`` of the line with a fixed capacity at the times ``t``."""
+    """Eq. 19: ``(charge, phi(x))`` of the line with a fixed capacity at the times ``t``."""
     lam = roots(case.Bi, n)
     f = 4 * np.sin(lam) / (2 * lam + np.sin(2 * lam))
     e = np.exp(-np.outer(np.atleast_1d(t) / case.eps, lam**2))
@@ -199,7 +199,7 @@ class _Blocks:
 # ---------------------------------------------------------------- the full model
 
 class Electrode:
-    """Diffusion layer and electrode with charge and salt balances (Eqs. 12 to 14), solved with pymrm.
+    """Diffusion layer and electrode with charge and salt balances (Eqs. 13 to 15), solved with pymrm.
 
     The unknowns are ``c`` and ``v`` in ``ns + n`` cells and at the interface x = 0 (last entry); ``v`` is
     the potential in the diffusion layer and ``D`` in the electrode and at the interface. The interface
@@ -381,9 +381,9 @@ class Electrode:
 
 
 class ConstantSaltLine:
-    """Eq. 20 with the resistance of the diffusion layer: the charge balance alone, salt at its initial value.
+    """Eq. 21 with the resistance of the diffusion layer: the charge balance alone, salt at its initial value.
 
-    The diffusion layer enters as the Robin condition of Eq. 16, ``dphi/dx = Bi phi`` at x = 0.
+    The diffusion layer enters as the Robin condition of Eq. 17, ``dphi/dx = Bi phi`` at x = 0.
     """
 
     def __init__(self, case, n=80):
@@ -535,7 +535,7 @@ def one_root(f, lo, hi):
 
 
 def curve_scores(case, fig, n=80, per_decade=40):  # codehealth: allow params -- grid settings, not physics
-    """Fit one time per curve of Fig. 3b (salt) and score Fig. 3a (potential) at the same times.
+    """Fit one time per curve of Fig. 4b (salt) and score Fig. 4a (potential) at the same times.
 
     ``fig`` is the digitised table with columns ``curve, x, phi, c``. Returns the times and the two rms
     differences over all nodes.
@@ -569,7 +569,7 @@ def ladder(case, marks=(), t_end=60.0, per_decade=20, cells=(40, 80, 160), **opt
 
 
 def low_voltage_errors(phi1=-0.01, cells=(40, 80, 160)):
-    """Largest relative charge error against Eq. 18 for 1e-3 < t <= 10 on three nested grids."""
+    """Largest relative charge error against Eq. 19 for 1e-3 < t <= 10 on three nested grids."""
     case, out = Case(phi1=phi1), []
     for h in ladder(case, marks=(1e-3,), t_end=10.0, cells=cells):
         use = h["t"] > 1e-3
@@ -602,7 +602,7 @@ def paper_events(full, line, case):
 def voltage_limit(salt_mM, pore_nm, group=1 / 3, lambda_B=0.72e-9, V_T=25.693):  # codehealth: allow params -- laboratory inputs with their constants
     """Reuse: ``(eps, limit in mV)`` of the diffuse-layer voltage for a salt concentration and pore thickness.
 
-    ``pore_nm`` is pore volume over pore area (half the radius of a cylindrical pore, p. 7).
+    ``pore_nm`` is pore volume over pore area (half the radius of a cylindrical pore, p. 4).
     """
     eps = constants(lambda_B, salt_mM, 1.0, 1.0 / (pore_nm * 1e-9))["eps"]
     return eps, V_T * drop_from_group(eps, group)

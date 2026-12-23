@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -14,15 +14,10 @@
       "value": 0.12117090793538103,
       "rtol": 1e-06
     },
-    "c1_beta": {
-      "kind": "value",
-      "value": 8.41464638440146,
-      "rtol": 1e-06
-    },
     "c1_printed": {
       "kind": "exact",
-      "value": 2,
-      "note": "of 2 printed constants (0.121, 8.41) reproduced"
+      "value": 3,
+      "note": "of 3 printed constants (3.03 nm, 25 nm, 0.121) reproduced"
     },
     "c2_roots": {
       "kind": "exact",
@@ -35,7 +30,7 @@
       "min": 1.8,
       "max": 2.2,
       "basis": "theory",
-      "note": "against Eq. 18, phi_1 = -0.01"
+      "note": "against Eq. 19, phi_1 = -0.01"
     },
     "c3_order_max": {
       "kind": "bound",
@@ -43,7 +38,7 @@
       "min": 1.8,
       "max": 2.2,
       "basis": "theory",
-      "note": "against Eq. 18, phi_1 = -0.01"
+      "note": "against Eq. 19, phi_1 = -0.01"
     },
     "c3_error": {
       "kind": "bound",
@@ -102,14 +97,14 @@
       "value": 0.0001964555008841059,
       "max": 0.001,
       "basis": "chosen",
-      "note": "DIGITISED Fig. 3b, 22 curves, one time each"
+      "note": "DIGITISED Fig. 4b, 22 curves, one time each"
     },
     "c6_phi_rms": {
       "kind": "bound",
       "value": 0.003381696559266201,
       "max": 0.01,
       "basis": "chosen",
-      "note": "DIGITISED Fig. 3a at the times of Fig. 3b"
+      "note": "DIGITISED Fig. 4a at the times of Fig. 4b"
     },
     "c6_t_first": {
       "kind": "value",
@@ -123,31 +118,48 @@
     },
     "c7_rate_rms": {
       "kind": "bound",
-      "value": 0.00269494300992913,
+      "value": 0.004569446187001634,
       "max": 0.005,
       "basis": "chosen",
-      "note": "DIGITISED Fig. 4b, salt transport rate, t > 0.02"
+      "note": "DIGITISED Fig. 5b, salt transport rate, t > 0.02"
+    },
+    "c8_early": {
+      "kind": "value",
+      "value": 0.03261869313581767,
+      "rtol": 0.05
+    },
+    "c8_middle": {
+      "kind": "value",
+      "value": 0.012854208904897326,
+      "rtol": 0.1
+    },
+    "c8_late": {
+      "kind": "bound",
+      "value": 0.0022046148003436183,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 5b, current, t from 1.7 to 10"
     },
     "c9_sides": {
       "kind": "exact",
       "value": 5,
       "margin": 0.0018177024351775262,
       "min_margin": 0.001,
-      "note": "of 5 times: Eq. 18 low and Eq. 20 high"
+      "note": "of 5 times: Eq. 19 low and Eq. 21 high"
     },
     "c9_no_storage": {
       "kind": "bound",
       "value": 5.262457136723242e-13,
       "max": 1e-10,
       "basis": "tolerance",
-      "note": "full model without salt storage against Eq. 20"
+      "note": "full model without salt storage against Eq. 21"
     },
     "a_rule": {
       "kind": "bound",
       "value": 0.10410224441376124,
       "max": 0.11,
       "basis": "chosen",
-      "note": "largest error of Eq. 20, 11 cases at group 0.05, 0.15 and 1/3"
+      "note": "largest error of Eq. 21, 11 cases at group 0.05, 0.15 and 1/3"
     },
     "a_rule_max": {
       "kind": "value",
@@ -159,7 +171,7 @@
       "value": 0.1200157434579996,
       "max": 0.121,
       "basis": "chosen",
-      "note": "largest error of Eq. 20 over all cases; bound set after the runs"
+      "note": "largest error of Eq. 21 over all cases; bound set after the runs"
     },
     "b_rule_all": {
       "kind": "bound",
@@ -224,6 +236,16 @@
       "kind": "value",
       "value": 0.08293602795874125,
       "rtol": 0.01
+    },
+    "ion_ratio_paper": {
+      "kind": "value",
+      "value": 4.534278692128198,
+      "rtol": 1e-06
+    },
+    "ion_ratio_small": {
+      "kind": "value",
+      "value": 277.4784897809537,
+      "rtol": 1e-06
     },
     "a_rule_least": {
       "kind": "value",
@@ -297,7 +319,7 @@
       "value": 0.07767846996815185,
       "rtol": 1e-06
     },
-    "d_e18": {
+    "d_fixed": {
       "kind": "bound",
       "value": -0.508088079162518,
       "min": -0.513,
@@ -305,7 +327,7 @@
       "basis": "chosen",
       "note": "charge error at t = 1"
     },
-    "d_e20": {
+    "d_growing": {
       "kind": "bound",
       "value": 1.0465056336452419,
       "min": 1.042,
@@ -313,7 +335,7 @@
       "basis": "chosen",
       "note": "charge error at t = 1"
     },
-    "d_e18_wall": {
+    "d_fixed_wall": {
       "kind": "bound",
       "value": -0.6000287894399984,
       "min": -0.605,
@@ -321,7 +343,7 @@
       "basis": "chosen",
       "note": "charge error at t = 1"
     },
-    "d_e20_wall": {
+    "d_growing_wall": {
       "kind": "bound",
       "value": 0.6640038613282175,
       "min": 0.659,
@@ -354,12 +376,12 @@
       "value": 0.16289174600840928,
       "rtol": 0.005
     },
-    "e18_10pct_mv": {
+    "fixed_10pct_mv": {
       "kind": "value",
       "value": 41.28536373504598,
       "rtol": 1e-06
     },
-    "e18_low_at_rule": {
+    "fixed_low_at_rule": {
       "kind": "value",
       "value": 0.2991384449568081,
       "rtol": 1e-06
@@ -405,9 +427,6 @@
   "quoted": {},
   "breaks": {
     "c1_eps": [
-      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
-    ],
-    "c1_beta": [
       "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
     ],
     "c1_printed": [
@@ -475,11 +494,11 @@
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
-    "d_e18": [
+    "d_fixed": [
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
-    "d_e20": [
+    "d_growing": [
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
@@ -502,11 +521,23 @@
     "c9_sides": [
       "no salt storage in the full model"
     ],
-    "d_e18_wall": [
+    "c8_early": [
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
-    "d_e20_wall": [
+    "c8_middle": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "c8_late": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "d_fixed_wall": [
+      "salt storage of the double layers halved",
+      "no salt storage in the full model"
+    ],
+    "d_growing_wall": [
       "salt storage of the double layers halved",
       "no salt storage in the full model"
     ],
@@ -533,7 +564,13 @@
       "salt storage of the double layers halved"
     ],
     "c9_no_storage": [
-      "1 % of the salt storage left in the comparison with Eq. 20"
+      "1 % of the salt storage left in the comparison with Eq. 21"
+    ],
+    "ion_ratio_paper": [
+      "double layers want all of the salt, not a third (Bi 2)"
+    ],
+    "ion_ratio_small": [
+      "double layers want all of the salt, not a third (Bi 2)"
     ],
     "a_rule": [
       "double layers want all of the salt, not a third (Bi 2)"
@@ -583,10 +620,10 @@
     "a_porosity_09": [
       "porosity of the two porosity cases left at 0.5"
     ],
-    "e18_10pct_mv": [
+    "fixed_10pct_mv": [
       "Stern layer of 0.1 Debye lengths in the closed forms"
     ],
-    "e18_low_at_rule": [
+    "fixed_low_at_rule": [
       "Stern layer of 0.1 Debye lengths in the closed forms"
     ],
     "rule_mv": [

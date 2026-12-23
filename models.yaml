@@ -8804,11 +8804,11 @@ models:
       - potential and salt profiles in the electrode and the diffusion layer
       - the voltage up to which constant-salt charging holds within a stated error
     pymrm_api: [construct_grad, construct_div, newton, compute_boundary_values, checks.check_jacobian, checks.find_roots]
-    data: {tier: 6, method: digitised, status: partial, note: "model curves of Figs. 3, 4a and 4b, read from the vector graphics"}
+    data: {tier: 6, method: digitised, status: partial, note: "model curves of Figs. 4, 5a and 5b, read from the vector graphics"}
     note: >
-      Read in full from the repository copy; the journal version is to be compared before publication. The figures are
-      model curves, and the paper has no measurements. Curve times are not printed and are fitted, one per curve. The
-      group in the rule is that of Bazant, Thornton and Ajdari (2004), read in the arXiv version.
+      Read in full in the journal article. The figures are model curves, and the paper has no measurements. Curve
+      times are not printed and are fitted, one per curve. The group in the rule is that of Bazant, Thornton and
+      Ajdari (2004).
     related: [J3.4, J3.5, J3.1]
 
   - id: J3.27

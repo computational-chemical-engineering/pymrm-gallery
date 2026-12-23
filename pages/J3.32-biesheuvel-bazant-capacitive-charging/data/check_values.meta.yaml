@@ -8,8 +8,8 @@ source: &src
   container: "Physical Review E 81, 031502"
   doi: 10.1103/PhysRevE.81.031502
   access: >
-    The equations are those of the paper, read from the repository copy (author manuscript): Eqs. 12-18 and 20,
-    21 (pp. 8-12), A10-A14 (pp. 19, 20), parameters p. 13. The values are computed from these equations by a second
+    The equations are those of the paper, read from the journal article: Eqs. 13-19 and 21,
+    22 (pp. 5-7), A10-A14 (pp. 10, 11), parameters p. 8. The values are computed from these equations by a second
     route, not read from the paper.
   licence: "computed values (no text, figure or page image reproduced)"
 acquisition:
@@ -21,9 +21,9 @@ acquisition:
 conditions: >
   phi_1 = -10, eps = 0.121, p = 0.5, d_sdl = 1, L_sdl = L_e (Bi = 2), no Stern layer, unless the row name says
   otherwise: e121, e0121, e00121 are eps 0.121, 0.0121, 0.00121; limit_e0000121 is 1.21e-5; Bi20 and Bi02 are Bi 20 and
-  0.2; stern is a Stern layer of 0.1 Debye lengths. V10, chi10, alphad10, t10, cmin10: voltage, salt group, Eq. 21
-  group, time and lowest concentration where the largest charge error of Eq. 20 is 10 %.
-notes: "131 rows of the script's output, values unchanged. The page compares the time rows with its 160-cell run and the limits with 40 cells."
+  0.2; stern is a Stern layer of 0.1 Debye lengths. V10, chi10, alphad10, t10, cmin10: voltage, salt group, Eq. 22
+  group, time and lowest concentration where the largest charge error of Eq. 21 is 10 %.
+notes: "130 rows of the script's output, values unchanged. The page compares the time rows with its 160-cell run and the limits with 40 cells."
 columns:
   - {name: name, unit: "-", description: "quantity, dimensionless unless the name carries a unit"}
   - {name: value, unit: "-", description: "value computed by the second route"}

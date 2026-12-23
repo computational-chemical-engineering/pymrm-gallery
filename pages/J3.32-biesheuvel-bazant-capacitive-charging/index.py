@@ -43,11 +43,11 @@
 # `100 mM` salt in the same `25 nm` pores it allows 121 <!-- claim: rule_mv100 --> mV, where the formula puts
 # 11 <!-- claim: rule_wall_molar100 --> M of counter-ions at the wall. The rule is for the capacity that grows
 # with voltage; the classical line with a fixed capacity gives half of the charge at `0.26 V` after one
-# diffusion time and misses `10 %` of the final charge from 41 <!-- claim: e18_10pct_mv --> mV on. With
+# diffusion time and misses `10 %` of the final charge from 41 <!-- claim: fixed_10pct_mv --> mV on. With
 # conduction along the pore walls in the model the largest error in the cases run is
 # 11.6 % <!-- claim: b_rule_all -->, and at `0.26 V` after one diffusion time constant salt is
-# 66 % <!-- claim: d_e20_wall --> too high and the classical line -60 % <!-- claim: d_e18_wall --> off. The
-# group behind the rule is the Dukhin number, printed by Bazant, Thornton and Ajdari (2004, arXiv version).
+# 66 % <!-- claim: d_growing_wall --> too high and the classical line -60 % <!-- claim: d_fixed_wall --> off. The
+# group behind the rule is the Dukhin number, printed by Bazant, Thornton and Ajdari (2004).
 #
 # Four terms, in words. The **double layer** is the thin film of ions that gathers at a charged pore wall and
 # balances the charge of the solid. It attracts more ions of one sign than it repels of the other, so it also
@@ -58,10 +58,10 @@
 # the electrode, its thickness squared over the diffusion coefficient in the pores. The paper gives no value for
 # that coefficient, so all times on this page are in these units and not in seconds.
 #
-# The equations and figures are read from the repository copy of the paper (the authors' manuscript); page
-# numbers are those of that copy. The two lines and the comparison in words are the paper's. The numbers behind
-# the rule are computed by this page, and so are the runs with conduction along the pore walls, whose terms are
-# those of Shocron and Suss (2017).
+# Page numbers of the paper are the last part of the article's own (p. 8 is 031502-8). The two lines are the
+# paper's. The group in the rule, and the condition that it be small, are those of Bazant, Thornton and Ajdari
+# (2004). The number in the rule is computed by this page, and so are the runs with conduction along the pore walls,
+# whose terms are those of Shocron and Suss (2017).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -103,7 +103,7 @@ import model as M
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
 T_START, TIMES = time.time(), {}
-V_T = 25.693          # mV, k_B T/e at 25 C (CHOSEN; the paper says "room temperature", p. 8)
+V_T = 25.693          # mV, k_B T/e at 25 C (CHOSEN; the paper says "room temperature", p. 4)
 THIRD = 1 / 3
 
 
@@ -121,15 +121,25 @@ def say(text, **v):
 # Porous carbon electrodes store charge in the double layers on their inner surface. The same process serves
 # two purposes: energy storage (supercapacitors) and the removal of salt from water (capacitive deionisation).
 # For low voltage the paper derives a linear diffusion equation for the potential, a transmission line "in
-# series with the SDL 'resistor'" (p. 10; SDL is the stagnant diffusion layer in front of the electrode). A second
-# line, Eq. 20, lets the capacity grow with voltage and still keeps the salt constant. In words the paper says when
-# that fails: Eq. 20 "breaks down when the double layers adsorb a significant amount of neutral salt compared
-# to that contained in the nearby bulk quasi-neutral solution" (p. 12). This page puts a number on "significant"
-# for the charge of the electrode, by solving both.
+# series with the SDL 'resistor'" (p. 6; SDL is the stagnant diffusion layer in front of the electrode). A second
+# line, Eq. 21, lets the capacity grow with voltage and still keeps the salt constant. This page
+# puts a number on the error that this makes in the charge of the electrode, by solving both.
+#
+# In words the paper says that Eq. 21 "breaks down when counterion adsorption into the double layers starts to
+# exceed coion expulsion, leading on the macroscopic scale to a much larger counterion transport into the
+# electrode (from bulk solution) than the transport of coions outward" (p. 7). This names the cause, a net uptake
+# of salt, and here the page agrees. **It is not the rule of this page.** In the double-layer model of the paper the
+# counter-ions taken up over the co-ions expelled are $e^{D/2}$, with $D$ the voltage over the diffuse layer in
+# units of $k_BT/e$. This ratio depends on the voltage alone, is above one at any voltage, and does not say how
+# much salt the pores have to give. The rule compares the uptake with the salt in the pores, so its voltage limit
+# rises with pore size and salt concentration. The paper points the same way: from the scalings in Eq. 22 it calls
+# the supercapacitor regime, where the salt stays constant, "valid for highly concentrated electrolytes (very thin double layers)
+# and/or small voltages" (p. 7). The condition that the uptake be small against the salt in the solution is
+# that of Bazant, Thornton and Ajdari (2004, Eq. 127), for flat electrodes.
 #
 # The sources also speak of voltages. For flat electrodes and particles the paper puts the transition "around
-# 10 kT/e" (p. 5), and for the porous electrode it expects depletion before the voltage "much exceeds the thermal
-# voltage" (p. 11). Bazant, Thornton and Ajdari bound the weakly nonlinear regime of a flat cell at
+# 10 kT/e" (p. 3), and for the porous electrode it expects depletion before the voltage "much exceeds the thermal
+# voltage" (p. 7). Bazant, Thornton and Ajdari bound the weakly nonlinear regime of a flat cell at
 # an applied voltage of about $(1+\delta)\ln(L/\lambda_D)$ thermal voltages (Eq. 132, $\delta$ the Stern-layer thickness
 # over the Debye length), and say that the applied voltage can be twice as large before the steady-state bulk
 # concentration is significantly affected.
@@ -137,58 +147,60 @@ def say(text, **v):
 # %% [markdown]
 # ## The published model
 #
-# Scales (pp. 6 to 9): $x$ over the electrode thickness $L_e$, $t$ over $L_e^2/D_e$, $c$ over the initial
+# Scales (p. 4): $x$ over the electrode thickness $L_e$, $t$ over $L_e^2/D_e$, $c$ over the initial
 # concentration, potential $\phi$ over $k_BT/e$; fluxes per open pore area. The electrode is held at $\phi_1<0$
 # from $t=0$, and $D=\phi-\phi_1\ge 0$ is the voltage over the diffuse part of the double layer.
 #
-# **Double layer (Eqs. A12, A13).** Charge and salt per wall area, in the scaling of the Appendix; the sign is
+# **Double layer (Eqs. 6 and 8, repeated as A12 and A13).** Charge and salt per wall area; the sign is
 # that of the counter-ions, positive here:
 #
 # $$q = 2\sqrt c\,\sinh(D/2),\qquad w = 4\sqrt c\,\sinh^2(D/4).$$
 #
-# **Electrode, $0<x<1$ (Eq. 14).** One number remains, $\epsilon=\lambda_D/h_p$: Debye length over pore
-# thickness, with $h_p$ the pore volume over the pore area (Eq. 15):
+# **Electrode, $0<x<1$ (Eq. 15).** One number remains, $\epsilon=\lambda_D/h_p$: Debye length over pore
+# thickness, with $h_p$ the pore volume over the pore area (Eq. 16):
 #
 # $$\epsilon\,\frac{\partial q}{\partial t} = \frac{\partial}{\partial x}\Big(c\,\frac{\partial\phi}{\partial x}\Big),
 # \qquad \frac{\partial}{\partial t}(c+\epsilon w) = \frac{\partial^2 c}{\partial x^2}.$$
 #
-# **Diffusion layer, $-L<x<0$ (Eqs. 12, 13).** $\partial_t c = d\,\partial_x^2 c$ and a uniform current
+# **Diffusion layer, $-L<x<0$ (Eqs. 13, 14).** $\partial_t c = d\,\partial_x^2 c$ and a uniform current
 # $-d\,c\,\partial_x\phi$. At $x=-L$: $c=1$, $\phi=0$. At $x=0$: $c$ and $\phi$ continuous, and the salt flux and
-# current in the layer are $p$ times those in the pores (p. 9). At $x=1$ both fluxes are zero.
+# current in the layer are $p$ times those in the pores (p. 5). At $x=1$ both fluxes are zero.
 #
-# **The two lines with constant salt.** Eq. 20 is the charge balance alone with $c=1$: capacity
-# $\cosh(D/2)$, which grows with voltage. Eq. 18 is its low-voltage form with a fixed capacity, a Fourier series
-# with $\lambda_n\tan\lambda_n = \mathrm{Bi}$, $\mathrm{Bi}=d/(pL)$ (Eq. 17).
+# **The two lines with constant salt.** Eq. 21 is the charge balance alone with $c=1$: capacity
+# $\cosh(D/2)$, which grows with voltage. Eq. 19 is its low-voltage form with a fixed capacity, a Fourier series
+# with $\lambda_n\tan\lambda_n = \mathrm{Bi}$, $\mathrm{Bi}=d/(pL)$ (Eq. 18).
 #
 # | Symbol | Meaning | In the code |
 # |---|---|---|
-# | $\epsilon$, $\phi_1$, $p$, $d$, $L$ | Eq. 15, voltage, porosity, $d_{sdl}$, layer thickness ratio | `Case(eps, phi1, p, d, L)` |
-# | $\delta$ | Stern-layer thickness over Debye length (Eq. 6) | `Case.delta` |
+# | $\epsilon$, $\phi_1$, $p$, $d$, $L$ | Eq. 16, voltage, porosity, $d_{sdl}$, layer thickness ratio | `Case(eps, phi1, p, d, L)` |
+# | $\delta$ | Stern-layer thickness over Debye length (Eq. 7) | `Case.delta` |
 # | $q$, $w$ | double-layer charge and salt | `charge`, `salt` |
-# | Eqs. 12 to 14 | the full model | `Electrode` |
-# | Eq. 20, Eq. 18 | the lines with variable and with fixed capacity | `ConstantSaltLine`, `linear_line` |
+# | Eqs. 13 to 15 | the full model | `Electrode` |
+# | Eq. 21, Eq. 19 | the lines with variable and with fixed capacity | `ConstantSaltLine`, `linear_line` |
 #
 # **The group in the rule.** The salt that the charged double layers want over the salt in the pores is
 #
 # $$\alpha_s = \epsilon\,w(c{=}1) = 4\,\epsilon\,\sinh^2(D/4),$$
 #
-# with $D$ the final voltage over the diffuse layer. The group is not new. Bazant, Thornton and Ajdari (2004, read in the arXiv
-# version cond-mat/0401118) print it as Eq. 127, $\alpha_s=(4\lambda_D/L)\sinh^2(ze\zeta_0/4kT)\ll1$, and note that it is
-# the Dukhin number of their Eq. 8 without electro-osmosis: the conductivity of the double layers over that of
-# the solution. Their $L$ is half the gap between two flat electrodes, the solution volume per electrode area;
-# $h_p$ is the same quantity for a pore. The
-# criterion that Biesheuvel and Bazant print, Eq. 21, is the companion for the short depletion at the wall of
-# one flat electrode (Eq. 131 there), which the paper asks to hold "at the scale of a single pore" (p. 12). Eq. 14 averages over the
-# pore, so the runs here cannot test a condition at pore scale.
+# with $D$ the final voltage over the diffuse layer. The group is not new. Bazant, Thornton and Ajdari (2004) print
+# it as Eq. 127 (p. 19), $\alpha_s=(4\lambda_D/L)\sinh^2(ze\zeta_0/4kT)\ll1$, and note that it is the Dukhin number
+# of their Eq. 8 without electro-osmosis: the conductivity of the double layers over that of the solution. Their $L$
+# is half the gap between two flat electrodes, the solution volume per electrode area; $h_p$ is the same quantity
+# for a pore. The criterion that Biesheuvel and Bazant print, Eq. 22, is the companion for the short depletion at
+# the wall of one flat electrode (Eq. 131 there), which the paper asks to hold "at the scale of a single pore" (p.
+# 7). Eq. 15 averages over the pore, so the runs here cannot test a condition at pore scale.
 #
 # ### Conduction along the pore walls (not in the paper)
 #
-# The paper neglects transport of ions inside the double layers along the wall, and says so (pp. 5, 13, 18).
-# When Eq. 21 is violated, "*surface conductivity* becomes comparable to the bulk conductivity" (p. 13).
+# The paper neglects transport of ions inside the double layers along the wall, and says so (pp. 3, 4, 8, 10).
+# When Eq. 22 is violated, "*surface conductivity* becomes comparable to the bulk conductivity" (p. 8).
 # The page adds it. The resulting terms are those of Shocron and Suss (2017, J. Phys.: Condens. Matter 29,
-# 084003, Eqs. 13 and 14, p. 3), who extended this model in the same way; they write that, to their knowledge,
-# only Mirzadeh, Gibou and Squires (2014) had treated this transport in porous electrodes before. The same terms
-# follow from:
+# 084003, Eqs. 13 and 14, p. 3), who extended this model in the same way. To their knowledge the earlier
+# literature on this transport in charging porous electrodes consisted of two works (pp. 1, 2): Mirzadeh, Gibou and Squires
+# (2014, Phys. Rev. Lett. 113, 097701), with theory and a numerical model, and Vol'fkovich et al., with
+# measurements of the surface conductivity of porous carbons (not read for this page). The model of Mirzadeh et al.
+# (their Eqs. 12 and 13) has other terms: according to Shocron and Suss (p. 4) it leaves out the conduction driven by
+# gradients in the excess potential. The terms used here also follow from:
 #
 # 1. Per pore volume the pores hold $n_\pm = c+\epsilon(w\pm q)$ cations and anions, the solution plus the
 #    excess in the diffuse layers.
@@ -200,7 +212,7 @@ def say(text, **v):
 #
 # Storage does not change. Assumptions: layers thin and in equilibrium across the wall, equal and unchanged
 # ion mobility, walls continuous along the pore, no flow. Real pores have walls in all directions, which the paper
-# says may weaken the effect (pp. 5, 6), so the two models without and with these terms are two cases, not bounds. The
+# says may weaken the effect (p. 4), so the two models without and with these terms are two cases, not bounds. The
 # co-ion content $c+\epsilon(w-q)$ turns negative for $c<4\epsilon^2$ at a strongly charged wall; a run with wall
 # conduction stops there.
 #
@@ -213,22 +225,22 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# The paper computes one case (p. 13); the first table is printed there, the roots on p. 10. Assumptions of the paper:
-# dilute solution without ion crowding (p. 3), equal ion diffusivities, thin double layers, concentration and
-# potential that vary little over one pore (p. 6), no Faradaic reaction.
+# The paper computes one case (p. 8); the first table is printed there, the roots on p. 6. Assumptions of the paper:
+# dilute solution without ion crowding (p. 2), equal ion diffusivities, thin double layers, concentration and
+# potential that vary little over one pore (p. 4), no Faradaic reaction.
 
 # %%
-C0 = M.Case()         # eps = 0.121, phi_1 = -10, p = 0.5, d_sdl = 1, L_sdl = L_e, no Stern layer: p. 13
+C0 = M.Case()         # eps = 0.121, phi_1 = -10, p = 0.5, d_sdl = 1, L_sdl = L_e, no Stern layer: p. 8
 CW = replace(C0, wall=True)
-K = M.constants(lambda_B=0.72e-9, C=10.0, p=0.5, a=2e7)   # 0.72 nm, 10 mM, porosity, m2/m3: p. 13
+K = M.constants(lambda_B=0.72e-9, C=10.0, p=0.5, a=2e7)   # 0.72 nm, 10 mM, porosity, m2/m3: p. 8
 ROOTS = M.roots(C0.Bi, 3)
 MARKS = (0.00125, 0.01, 0.1, 0.5, 1.0, 10.0)
 EPS = (0.121, 0.0121, 0.00121)                # printed; ten and a hundred times smaller: CHOSEN
 BIS = (20.0, 2.0, 0.2)                        # thin, printed and thick diffusion layer; 20 and 0.2 CHOSEN
-print("quantity                         printed          recomputed from the inputs of p. 13")
-print(f"Debye length (nm)                3.0              {K['lambda_D'] * 1e9:.4f}")
+print("quantity                         printed          recomputed from the inputs of p. 8")
+print(f"Debye length (nm)                3.03             {K['lambda_D'] * 1e9:.4f}")
+print(f"pore thickness h_p (nm)          25               {K['h_p'] * 1e9:.4f}")
 print(f"eps = lambda_D/h_p               0.121            {K['eps']:.5f}")
-print(f"beta = 2 lambda_D/lambda_B       8.41             {K['beta']:.4f}")
 print(f"roots of l tan l = Bi = {C0.Bi:g}        1.08 3.64 6.58   " + " ".join(f"{r:.4f}" for r in ROOTS))
 print(f"voltage |phi_1| = 10             -                {10 * V_T:.0f} mV at 25 C")
 
@@ -241,24 +253,25 @@ print(f"voltage |phi_1| = 10             -                {10 * V_T:.0f} mV at 2
 # %% [markdown]
 # ## The data
 #
-# The paper has no measurements and no result table. Its results are model curves in Figs. 3 and 4 (p. 14), which are vector
-# graphics; their points are DIGITISED from the path coordinates. The page scores Fig. 3a (potential) and Fig. 3b (salt), all 22
-# curves, and the salt transport rate of Fig. 4b. It does not score the ion currents of Figs. 4a and 4b, which show
-# the same run and agree less well; the differences are given below the figures. The digitised current profiles
-# and the current curve are stored with the data. The times of the curves are not printed except
-# for the first (about 0.00125, p. 14) and the range $0.001<t<0.5$. No statement in the opening uses a digitised number.
+# The paper has no measurements and no result table. Its results are model curves in Figs. 4 and 5 (pp. 8, 9), which
+# are vector graphics; their points are DIGITISED from the path coordinates. The page scores Fig. 4a (potential) and
+# Fig. 4b (salt), all 22 curves, and the salt transport rate of Fig. 5b. It does not score the ion currents of Figs.
+# 5a and 5b, which show the same run and agree less well; the differences are given below the figures. The digitised
+# current profiles and the current curve are stored with the data. The times of the curves are not printed except
+# for the first (about 0.00125, p. 8) and the range $0.001<t<0.5$. No statement in the opening uses a digitised
+# number.
 #
 # Two further files hold check values computed by routes that share no code with this page.
 
 # %%
-FIG3 = load_data("biesheuvel2010-fig3-profiles.csv", page=PAGE)
-FIG4B = load_data("biesheuvel2010-fig4b.csv", page=PAGE)
-FIG4A = load_data("biesheuvel2010-fig4a-solid.csv", page=PAGE)
-SALT = FIG4B[(FIG4B.series == "salt") & (FIG4B.t > 0.02)]
-for f_ in ("biesheuvel2010-fig3-profiles.csv", "biesheuvel2010-fig4b.csv"):
+FIG4 = load_data("biesheuvel2010-fig4-profiles.csv", page=PAGE)
+FIG5B = load_data("biesheuvel2010-fig5b.csv", page=PAGE)
+FIG5A = load_data("biesheuvel2010-fig5a-solid.csv", page=PAGE)
+SALT = FIG5B[(FIG5B.series == "salt") & (FIG5B.t > 0.02)]
+for f_ in ("biesheuvel2010-fig4-profiles.csv", "biesheuvel2010-fig5b.csv"):
     print(cite_data(load_meta(f_, page=PAGE)))
-print(f"scored: {FIG3.curve.nunique()} curves with {len(FIG3)} points of c and of phi, {len(SALT)} points of the salt rate; "
-      f"stored, not scored: {len(FIG4A)} points of Fig. 4a and {np.sum(FIG4B.series == 'current')} of the current in Fig. 4b")
+print(f"scored: {FIG4.curve.nunique()} curves with {len(FIG4)} points of c and of phi, {len(SALT)} points of the salt rate; "
+      f"stored, not scored: {len(FIG5A)} points of Fig. 5a and {np.sum(FIG5B.series == 'current')} of the current in Fig. 5b")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -275,7 +288,7 @@ print(f"scored: {FIG3.curve.nunique()} curves with {len(FIG3)} points of c and o
 #   written out, so both balances close to round-off.
 # - **Time.** pymrm has no time integrator. The page uses a two-stage implicit Runge-Kutta scheme (SDIRK2,
 #   second order, L-stable) with geometric steps; every stage is one `newton` solve with the exact Jacobian.
-# - **The line of Eq. 20** is a separate, scalar solver; the diffusion layer is the Robin condition of Eq. 16.
+# - **The line of Eq. 21** is a separate, scalar solver; the diffusion layer is the Robin condition of Eq. 17.
 #
 # Grids: 40 cells and 15 steps per decade for the rule, a nested ladder of 40, 80 and 160 cells for the paper's case.
 
@@ -309,15 +322,15 @@ TIMES["rule"] = time.time() - _s
 
 # %%
 # Every function against the check values before the first result.
-CHECK = {"lambda_D_nm": K["lambda_D"] * 1e9, "beta": K["beta"], "eps_from_inputs": K["eps"],
+CHECK = {"lambda_D_nm": K["lambda_D"] * 1e9, "eps_from_inputs": K["eps"],
          "t_first_scaled": 0.00125 / 0.121, "q_eq": M.charge(1, 10), "w_eq": M.salt(1, 10),
          "Lambda_eq": M.salt(1, 10) / M.charge(1, 10), "chi_paper": M.salt_group(0.121, 10),
          "alpha_d_paper": M.salt_group(0.121, 10) / np.sqrt(np.pi * 0.121),
          "phi1_linear_10pct": M.one_root(lambda v: M.final_charge_ratio(v) - 0.9, 0.1, 10.0),
          **{f"lambda_{k}": r for k, r in enumerate(ROOTS)}, **M.paper_events(FULL, LINE, C0)}
 for m in MARKS:
-    q18, p18 = M.linear_line(m, [0.0], C0)
-    CHECK |= {f"lin_q_t{m:g}": q18[0], f"lin_minus_phi0_t{m:g}": -p18[0, 0], f"const_q_t{m:g}": M.at(LINE["t"], LINE["q"], m)[0]}
+    q_fix, p_fix = M.linear_line(m, [0.0], C0)
+    CHECK |= {f"lin_q_t{m:g}": q_fix[0], f"lin_minus_phi0_t{m:g}": -p_fix[0, 0], f"const_q_t{m:g}": M.at(LINE["t"], LINE["q"], m)[0]}
     CHECK |= {f"full_{k}_t{m:g}": M.at(FULL["t"], FULL[k], m)[0] for k in ("q", "w", "c", "i", "js", "phi0", "phib", "c0", "cb")}
 for tag, th in {"e121": TH[0.121], "e0121": TH[0.0121], "e00121": TH[0.00121], "limit_e0000121": TH[1.21e-5],
                 "Bi20_e121": TH_B[0.121, 20.0], "Bi20_e00121": TH_B[0.00121, 20.0], "Bi02_e121": TH_B[0.121, 0.2],
@@ -353,11 +366,11 @@ DEV_W = assert_check_values(CHECK_W, "check_values_wall.csv", page=PAGE)
 # ### The rule: how much salt may the double layers want?
 #
 # For each case the voltage is set so that the double layers want exactly one third of the salt in the pores.
-# The table gives the largest error of the constant-salt line of Eq. 20 over all times, in the charge.
+# The table gives the largest error of the constant-salt line of Eq. 21 over all times, in the charge.
 
 # %%
 names = {20.0: "thin (Bi 20)", 2.0: "as the electrode (Bi 2)", 0.2: "thick (Bi 0.2)"}
-print("double layers want 1/3 of the salt: error of the charge of Eq. 20, largest and (if below -0.1 %) lowest over time")
+print("double layers want 1/3 of the salt: error of the charge of Eq. 21, largest and (if below -0.1 %) lowest over time")
 print(f"{'eps':>8} {'diffusion layer':<26}{'Stern':>6}{'|phi_1|':>9}{'mV':>6}{'without wall cond.':>20}{'with wall cond.':>20}")
 for e, b, d in CASES:
     c_ = M.step_case(THIRD, e, b, d)
@@ -372,6 +385,7 @@ for c_ in ADDED:
           + "".join(f"{100 * RULE_ADD[c_, w]['max']:+18.1f} %" for w in (False, True)))
 A_ALL = [RULE[g, e, b, d, False] for g in GROUPS for e, b, d in CASES]
 B_ALL = [RULE[g, e, b, d, True] for g in GROUPS for e, b, d in CASES]
+ion_ratio = lambda D: (M.charge(1, D) + M.salt(1, D)) / (M.charge(1, D) - M.salt(1, D))   # counter-ions in / co-ions out  # noqa: E731
 size = lambda r: max(r["max"], -r["min"])   # noqa: E731
 A_MAX, B_MAX = max(map(size, A_ALL)), max(map(size, B_ALL))
 B_LOW = min(r["min"] for r in B_ALL)
@@ -398,6 +412,11 @@ say("**Without wall conduction the line is at most <<a:.1f>> % too high** in the
     aa=100 * ALL_MAX, bb=100 * ALL_MAX_W, rt=np.ceil(1000 * ROUTE) / 10,
     a=np.ceil(1000 * A_MAX) / 10, n=len(CASES), b=np.ceil(1000 * B_MAX) / 10, l=100 * B_LOW, s=int(np.sum(np.array(SAFER) > 0)),
     g=int(np.sum(np.array(GROW) > 0)), gn=len(GROW), v=V3, mv=V3 * V_T)
+IONS = {e: ion_ratio(-M.step_case(THIRD, e).phi1) for e in EPS}
+say("**The rule is not the sentence of the paper** that Eq. 21 fails when the uptake of counter-ions \"starts to exceed\" the expulsion of co-ions (p. 7). "
+    "At one third of the salt the double layers take up <<a:.1f>> counter-ions for every co-ion they expel in the paper's example, and <<b:.0f>> at $\\epsilon$ = 0.00121, "
+    "while the largest error of the charge is <<c:.1f>> % and <<d:.1f>> % (Bi 2, no wall conduction). The uptake of salt is the cause in both, but the ratio of the ions alone does not tell how large the error is.",
+    a=IONS[0.121], b=IONS[0.00121], c=100 * RULE[THIRD, 0.121, 2.0, 0.0, False]["max"], d=100 * RULE[THIRD, 0.00121, 2.0, 0.0, False]["max"])
 say("Turned round: the error reaches 10 % at <<v0:.2f>> (<<m0:.0f>> mV) in the paper's example, and at <<v1:.2f>> (<<m1:.0f>> mV) with wall conduction. "
     "There the double layers want <<c0:.2f>> and <<c1:.2f>> times the salt of the pores.", v0=TH[0.121]["V"], m0=TH[0.121]["V"] * V_T,
     v1=TH_W[0.121]["V"], m1=TH_W[0.121]["V"] * V_T, c0=TH[0.121]["chi"], c1=TH_W[0.121]["chi"])
@@ -412,7 +431,7 @@ for e, col in zip(EPS, ("C0", "C1", "C2")):
         ax.loglog(gs, y, ls, color=col, marker="o" if not w else "s", ms=4, label=f"$\\epsilon$ = {e:g}, {'with' if w else 'no'} wall conduction")
 ax.axvline(THIRD, color="0.4", lw=1)
 ax.axhline(12, color="0.4", lw=1, ls=":")
-ax.set(xlabel="salt wanted by the double layers / salt in the pores", ylabel="largest error of the charge, Eq. 20 (%)",
+ax.set(xlabel="salt wanted by the double layers / salt in the pores", ylabel="largest error of the charge, Eq. 21 (%)",
        title="Error of the constant-salt line, Bi = 2")
 ax.legend(fontsize=7)
 plt.show()
@@ -426,24 +445,24 @@ plt.show()
 
 # %%
 T3 = (0.1, 1.0, 10.0)
-q18 = M.linear_line(T3, [0.0], C0)[0]
-qf, qw, q20 = (M.at(h["t"], h["q"], T3) for h in (FULL, WALL, LINE))
-ERR = {"18": q18 / qf - 1, "20": q20 / qf - 1, "18w": q18 / qw - 1, "20w": q20 / qw - 1}
-print("charge, in units of Eq. A12                         t = 0.1     t = 1    t = 10")
-for lab, v in (("model of the paper", qf), ("model with wall conduction", qw), ("Eq. 20, constant salt, variable capacity", q20), ("Eq. 18, constant salt, fixed capacity", q18)):
+q_fix = M.linear_line(T3, [0.0], C0)[0]
+qf, qw, q_grow = (M.at(h["t"], h["q"], T3) for h in (FULL, WALL, LINE))
+ERR = {"fix": q_fix / qf - 1, "grow": q_grow / qf - 1, "fix_w": q_fix / qw - 1, "grow_w": q_grow / qw - 1}
+print("charge, in units of Eq. 6                           t = 0.1     t = 1    t = 10")
+for lab, v in (("model of the paper", qf), ("model with wall conduction", qw), ("Eq. 21, constant salt, variable capacity", q_grow), ("Eq. 19, constant salt, fixed capacity", q_fix)):
     print(f"  {lab:<46}" + "".join(f"{x:10.2f}" for x in v))
 print("error of the lines (%)")
-for lab, k in (("Eq. 18 against the paper's model", "18"), ("Eq. 20 against the paper's model", "20"),
-               ("Eq. 18 against the model with wall conduction", "18w"), ("Eq. 20 against the model with wall conduction", "20w")):
+for lab, k in (("Eq. 19 against the paper's model", "fix"), ("Eq. 21 against the paper's model", "grow"),
+               ("Eq. 19 against the model with wall conduction", "fix_w"), ("Eq. 21 against the model with wall conduction", "grow_w")):
     print(f"  {lab:<46}" + "".join(f"{100 * x:+10.1f}" for x in ERR[k]))
 T5 = (0.00125, 0.01, 0.1, 1.0, 10.0)
-E18 = M.linear_line(T5, [0.0], C0)[0] / M.at(FULL["t"], FULL["q"], T5) - 1
-E20 = M.at(LINE["t"], LINE["q"], T5) / M.at(FULL["t"], FULL["q"], T5) - 1
+E_FIX = M.linear_line(T5, [0.0], C0)[0] / M.at(FULL["t"], FULL["q"], T5) - 1
+E_GROW = M.at(LINE["t"], LINE["q"], T5) / M.at(FULL["t"], FULL["q"], T5) - 1
 PEAK, PEAK_W = (M.extreme(FULL["t"][1:], LINE["q"][1:] / h["q"][1:] - 1) for h in (FULL, WALL))
 say("After one diffusion time the constant-salt line with variable capacity holds <<a:.2f>> times the charge of the paper's model, and the "
     "classical line <<b:.2f>> times. The two err to opposite sides at all <<n:d>> times checked from 0.00125 to 10. With wall conduction in the model the factors are <<c:.2f>> and <<d:.2f>>. "
-    "Over time the factor of Eq. 20 peaks at <<pk:.2f>> near $t$ = <<tp:.1f>> (<<pkw:.2f>> near <<tpw:.1f>> with wall conduction).",
-    pk=1 + PEAK[0], tp=PEAK[1], pkw=1 + PEAK_W[0], tpw=PEAK_W[1], a=1 + ERR["20"][1], b=1 + ERR["18"][1], n=len(T5), c=1 + ERR["20w"][1], d=1 + ERR["18w"][1])
+    "Over time the factor of Eq. 21 peaks at <<pk:.2f>> near $t$ = <<tp:.1f>> (<<pkw:.2f>> near <<tpw:.1f>> with wall conduction).",
+    pk=1 + PEAK[0], tp=PEAK[1], pkw=1 + PEAK_W[0], tpw=PEAK_W[1], a=1 + ERR["grow"][1], b=1 + ERR["fix"][1], n=len(T5), c=1 + ERR["grow_w"][1], d=1 + ERR["fix_w"][1])
 CMIN = 1 - M.extreme(FULL["t"][1:], 1 - FULL["cmin"][1:])[0]
 WR, COION, CMW = FULL["wall_ratio"].max(), FULL["coion"].min(), CHECK_W["wall_cmin"]
 DEB = 0.121 / np.sqrt(CMIN)
@@ -458,9 +477,9 @@ say("**This case lies outside the assumptions of the model, so its numbers are r
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 tt = FULL["t"][1:]
 u = (tt > 1e-3)
-for h, lab, st in ((FULL, "model of the paper", "k-"), (WALL, "with wall conduction", "k--"), (LINE, "Eq. 20: constant salt, variable capacity", "C3-")):
+for h, lab, st in ((FULL, "model of the paper", "k-"), (WALL, "with wall conduction", "k--"), (LINE, "Eq. 21: constant salt, variable capacity", "C3-")):
     ax[0].loglog(tt[u], h["q"][1:][u], st, label=lab)
-ax[0].loglog(tt[u], M.linear_line(tt[u], [0.0], C0)[0], "C0-", label="Eq. 18: constant salt, fixed capacity")
+ax[0].loglog(tt[u], M.linear_line(tt[u], [0.0], C0)[0], "C0-", label="Eq. 19: constant salt, fixed capacity")
 ax[0].set(xlabel="time / diffusion time", ylabel="charge $\\int q\\,dx$", title="Charge at 10 mM and 0.26 V")
 ax[0].legend(fontsize=7)
 ax[1].semilogx(tt[u], FULL["c"][1:][u], "k-", label="mean, model of the paper")
@@ -474,29 +493,29 @@ plt.show()
 # %% [markdown]
 # ### The figures of the paper, rebuilt
 #
-# The page finds the time of each curve of Fig. 3b (salt) by least squares, one number per curve. Fig. 3a
+# The page finds the time of each curve of Fig. 4b (salt) by least squares, one number per curve. Fig. 4a
 # (potential) is then drawn at the same times without a further fit.
 
 # %%
 _s = time.time()
-SCORE = M.curve_scores(C0, FIG3)
+SCORE = M.curve_scores(C0, FIG4)
 JS80 = lambda h: M.CubicSpline(np.log(h["t"][1:]), h["js"][1:])(np.log(SALT.t.to_numpy())) - SALT.rate.to_numpy()   # noqa: E731
 RATE_RMS = float(np.sqrt(np.mean(JS80(FULL80) ** 2)))
 TIMES["figures"] = time.time() - _s
 fig, ax = plt.subplots(1, 3, figsize=(12, 3.8))
-for k_, (tc, g) in enumerate(zip(SCORE["t"], (g for _, g in FIG3.groupby("curve")))):
+for k_, (tc, g) in enumerate(zip(SCORE["t"], (g for _, g in FIG4.groupby("curve")))):
     if k_ % 3 == 0:
         c_, p_ = SCORE["profiles"](tc)
         ax[0].plot(SCORE["x"], p_, "C0-", lw=1)
         ax[0].plot(g.x, g.phi, "k.", ms=3)
         ax[1].plot(SCORE["x"], c_, "C0-", lw=1)
         ax[1].plot(g.x, g.c, "k.", ms=3)
-ax[0].set(xlabel="position $x$", ylabel="potential $\\phi$", title="Fig. 3a, every third curve")
-ax[1].set(xlabel="position $x$", ylabel="concentration $c$", title="Fig. 3b, every third curve")
+ax[0].set(xlabel="position $x$", ylabel="potential $\\phi$", title="Fig. 4a, every third curve")
+ax[1].set(xlabel="position $x$", ylabel="concentration $c$", title="Fig. 4b, every third curve")
 s_ = FULL80["t"] > 0.02
 ax[2].plot(SALT.t, SALT.rate, "k.", ms=3, label="DIGITISED")
 ax[2].plot(FULL80["t"][s_], FULL80["js"][s_], "C0-", lw=1, label="this page")
-ax[2].set(xlabel="time $t$", ylabel="salt transport rate", title="Fig. 4b, salt transport rate", xlim=(0, 10))
+ax[2].set(xlabel="time $t$", ylabel="salt transport rate", title="Fig. 5b, salt transport rate", xlim=(0, 10))
 ax[2].legend(fontsize=8)
 plt.tight_layout()
 plt.show()
@@ -505,27 +524,35 @@ say("Points: DIGITISED. Over all <<n:d>> curves the rms difference is <<c:.5f>> 
     n=len(SCORE["t"]), c=SCORE["c_rms"], p=SCORE["phi_rms"], r=RATE_RMS, a=SCORE["t"][0], b=SCORE["t"][-1])
 
 # %%
-# The ion currents of Figs. 4a and 4b against this run (not scored).
+# The ion currents of Figs. 5a and 5b against this run (not a test of the model; the differences are registered as claims).
 I80 = M.CubicSpline(np.log(FULL80["t"][1:]), FULL80["i"][1:])
-CUR = FIG4B[FIG4B.series == "current"]
-REL = CUR.rate.to_numpy() / I80(np.log(CUR.t.to_numpy())) - 1
-FIRST = FIG4A[(FIG4A.curve == 0) & (FIG4A.x == 0)].i_e.iloc[0]
-say("In Fig. 4b the drawn current lies up to <<a:.1f>> % above the model for $0.3<t<1$ and within <<b:.1f>> % of it from $t=1.3$ on. In Fig. 4a "
+CUR = FIG5B[FIG5B.series == "current"]
+
+
+def current_gap(h):
+    """Drawn current of Fig. 5b over the current of run ``h``, minus 1: largest for 0.3 < t < 1, at 1.3, largest size from 1.7."""
+    t = CUR.t.to_numpy()
+    r = CUR.rate.to_numpy() / M.CubicSpline(np.log(h["t"][1:]), h["i"][1:])(np.log(t)) - 1
+    return {"c8_early": r[(t > 0.3) & (t < 1)].max(), "c8_middle": np.interp(1.3, t, r), "c8_late": np.abs(r[t >= 1.7]).max()}
+
+
+GAPS = current_gap(FULL80)
+FIRST = FIG5A[(FIG5A.curve == 0) & (FIG5A.x == 0)].i_e.iloc[0]
+say("In Fig. 5b the drawn current lies up to <<a:.1f>> % above the model for $0.3<t<1$ and <<m:.1f>> % above it at $t=1.3$; from $t=1.7$ on it is within <<b:.1f>> %. In Fig. 5a "
     "the first curve starts at $x=0$ with a scaled current of <<c:.1f>>, where the model gives <<d:.1f>> at the time fitted to that curve "
-    "from the salt profile: <<e:.0f>> % lower in the figure. The cause is not established, "
-    "and a comparison with the journal version is still to be made.",
-    a=100 * REL[(CUR.t > 0.3) & (CUR.t < 1)].max(), b=np.ceil(1000 * np.abs(REL[CUR.t >= 1.3]).max()) / 10,
+    "from the salt profile: <<e:.0f>> % lower in the figure. The cause is not established.",
+    a=100 * GAPS["c8_early"], m=100 * GAPS["c8_middle"], b=np.ceil(1000 * GAPS["c8_late"]) / 10,
     c=FIRST, d=float(I80(np.log(SCORE["t"][0]))), e=100 * (1 - FIRST / float(I80(np.log(SCORE["t"][0])))))
 
 # %% [markdown]
 # ### The classical line fails at a lower voltage
 
 # %%
-V18 = CHECK["phi1_linear_10pct"]
+V_FIX = CHECK["phi1_linear_10pct"]
 LOW3 = 1 - M.final_charge_ratio(V3)
 say("The rule is for the line with a variable capacity only. The classical line with a fixed capacity already misses 10 % of the final charge at "
     "$|\\phi_1|$ = <<v:.2f>>, or <<m:.0f>> mV, and <<l:.0f>> % at the <<w:.0f>> mV where the rule ends for the paper's example. This follows from the closed form "
-    "$|\\phi_1|/(2\\sinh(|\\phi_1|/2))$ and holds for any pore size, without a Stern layer.", v=V18, m=V18 * V_T, l=100 * LOW3, w=V3 * V_T)
+    "$|\\phi_1|/(2\\sinh(|\\phi_1|/2))$ and holds for any pore size, without a Stern layer.", v=V_FIX, m=V_FIX * V_T, l=100 * LOW3, w=V3 * V_T)
 
 # %% [markdown]
 # ### Scope: thickness of the diffusion layer, pore size and Stern layer
@@ -541,14 +568,14 @@ for lab, d_ in (("Bi 2", {(e,): TH[e] for e in TH}), ("Bi 20", {(e,): TH_B[e, 20
 
 SCALE = abs(TH[0.00121]["chi"] / TH[1.21e-5]["chi"] - 1)
 say("Of the three diffusion layers of the first table, the thick one (Bi 0.2, which holds 20 times the salt of the pores) gives the smallest error without wall conduction, and the highest limit at the two pore ratios where it was located. A Stern layer raises the limit in both cases run. "
-    "The scaling with pore size is no result of the runs: for thin layers $\\epsilon q$ and $\\epsilon w$ both tend to $\\alpha_s\\sqrt c\\,e^{\\phi/2}$, $\\epsilon$ leaves Eq. 14, and for a given porosity and diffusion layer "
+    "The scaling with pore size is no result of the runs: for thin layers $\\epsilon q$ and $\\epsilon w$ both tend to $\\alpha_s\\sqrt c\\,e^{\\phi/2}$, $\\epsilon$ leaves Eq. 15, and for a given porosity and diffusion layer "
     "the error depends on $\\alpha_s$ alone, which is **exact in the limit of thin layers** and the reason to use the group of Bazant, Thornton and Ajdari. Bi alone does not fix the error, because the diffusion layer "
     "stores salt too: at Bi 2, $\\epsilon$ = 0.00121 and one third it is <<pa:.1f>> % at a porosity of 0.3 and <<pb:.1f>> % at 0.9. The runs only show how fast the limit is reached: from "
     "$\\epsilon$ = 0.00121 to a hundred times less the limit moves by <<s:.2f>> %.", s=100 * SCALE, pa=100 * POR[0], pb=100 * POR[1])
 
 # %% [markdown]
 # The two small values of $\epsilon$ test this scaling, not a material: their limits lie at voltages where the
-# concentration at the wall would be far beyond that of a dilute solution, which the paper assumes (p. 3).
+# concentration at the wall would be far beyond that of a dilute solution, which the paper assumes (p. 2).
 
 # %% [markdown]
 # ## Validation
@@ -589,12 +616,12 @@ say("**Order.** From the three grids alone the orders of $q$, $w$ and $i$ run fr
 
 LOWV = M.low_voltage_errors()
 OLOW = np.log2(LOWV[:-1] / LOWV[1:])
-say("**Low voltage.** At $\\phi_1=-0.01$ the full model gives the charge of Eq. 18, an exact solution, with a largest relative difference of <<a:.1e>>, <<b:.1e>> and <<c:.1e>> on the three grids for $10^{-3}<t\\le10$ (orders <<o1:.2f>> and <<o2:.2f>>, window 1.8 to 2.2).",
+say("**Low voltage.** At $\\phi_1=-0.01$ the full model gives the charge of Eq. 19, an exact solution, with a largest relative difference of <<a:.1e>>, <<b:.1e>> and <<c:.1e>> on the three grids for $10^{-3}<t\\le10$ (orders <<o1:.2f>> and <<o2:.2f>>, window 1.8 to 2.2).",
     a=LOWV[0], b=LOWV[1], c=LOWV[2], o1=OLOW[0], o2=OLOW[1])
 
 
 def no_storage_gap(storage=0.0):
-    """Largest relative gap of the charge between the full model with scaled salt storage and Eq. 20."""
+    """Largest relative gap of the charge between the full model with scaled salt storage and Eq. 21."""
     h = M.Electrode(replace(C0, salt_storage=storage), 80).march(FULL80["t"])
     return float(np.max(np.abs(h["q"][1:] / LINE80["q"][1:] - 1)))
 
@@ -616,13 +643,13 @@ def jacobian_error(solve_wall=True):
 
 
 NOST, END, JAC = no_storage_gap(), end_state(), jacobian_error()
-say("**Limit of Eq. 20.** With the salt storage of the double layers set to zero the full model and the separate solver of Eq. 20 give the same charge to below 1e-10 (here <<a:.0e>>): "
+say("**Limit of Eq. 21.** With the salt storage of the double layers set to zero the full model and the separate solver of Eq. 21 give the same charge to below 1e-10 (here <<a:.0e>>): "
     "the salt uptake alone makes the difference between the two. **End state.** After 2000 diffusion times charge and salt equal <<q:.2f>> and <<w:.2f>>, the closed forms, to below 1e-6 (here <<b:.0e>>). "
     "**Jacobian** of the model with wall conduction and a Stern layer against central differences: error below 1e-6 (here <<c:.0e>>).",
     a=NOST, q=M.charge(1, 10), w=M.salt(1, 10), b=END, c=JAC)
 balance = lambda h: (np.max(np.abs(h["passed_q"][1:] / h["stored_q"][1:] - 1)), np.max(np.abs(h["passed_s"] - h["stored_s"])))   # noqa: E731
 BAL = np.max([balance(FULL), balance(WALL)], axis=0)
-say("**Balances (identities that hold by construction).** Charge that entered against charge stored (Eq. 10): below 1e-10 relative (here <<a:.0e>>). The same for the salt of the electrode (Eq. 11): below 1e-10 (here <<b:.0e>>). "
+say("**Balances (identities that hold by construction).** Charge that entered against charge stored (Eq. 11): below 1e-10 relative (here <<a:.0e>>). The same for the salt of the electrode (Eq. 12): below 1e-10 (here <<b:.0e>>). "
     "They test the coding and say nothing about accuracy.", a=BAL[0], b=BAL[1])
 TIMES["validation"] = time.time() - _s
 
@@ -660,15 +687,14 @@ for w, lab in ((True, "with wall transport"), (False, "without wall transport"))
 V = lambda r: dict(rtol=r)   # noqa: E731
 CH = "chosen"
 signs = lambda a, b: int(np.sum((a < -1e-4) & (b > 1e-4)))   # noqa: E731
-printed = lambda k: int(abs(k["eps"] - 0.121) < 0.0005) + int(abs(k["beta"] - 8.41) < 0.005)   # noqa: E731
+printed = lambda k: int(abs(k["eps"] - 0.121) < 0.0005) + int(abs(k["lambda_D"] * 1e9 - 3.03) < 0.005) + int(abs(k["h_p"] * 1e9 - 25) < 0.5)   # noqa: E731
 rooted = lambda r: int(np.sum(np.round(r, 2) == [1.08, 3.64, 6.58]))   # noqa: E731
 
 claims.value("c1_eps", K["eps"], **V(1e-6))
-claims.value("c1_beta", K["beta"], **V(1e-6))
-claims.exact("c1_printed", printed(K), note="of 2 printed constants (0.121, 8.41) reproduced")
+claims.exact("c1_printed", printed(K), note="of 3 printed constants (3.03 nm, 25 nm, 0.121) reproduced")
 claims.exact("c2_roots", rooted(ROOTS), note="of 3 printed roots reproduced")
-claims.bound("c3_order_min", OLOW.min(), min=1.8, max=2.2, basis="theory", note="against Eq. 18, phi_1 = -0.01")
-claims.bound("c3_order_max", OLOW.max(), min=1.8, max=2.2, basis="theory", note="against Eq. 18, phi_1 = -0.01")
+claims.bound("c3_order_min", OLOW.min(), min=1.8, max=2.2, basis="theory", note="against Eq. 19, phi_1 = -0.01")
+claims.bound("c3_order_max", OLOW.max(), min=1.8, max=2.2, basis="theory", note="against Eq. 19, phi_1 = -0.01")
 claims.bound("c3_error", LOWV[2], max=5e-5, basis=CH, note="largest relative charge error, 160 cells")
 claims.bound("c4_gap", GAP80, max=5e-4, basis=CH, note="q, w, i at t 0.1, 1, 10 against the spectral route, 80 cells")
 claims.bound("c5_order_min", OWN.min(), min=1.8, max=2.3, basis="theory", note="three grids, q, w, i at t 0.1, 1, 10")
@@ -676,16 +702,19 @@ claims.bound("c5_order_max", OWN.max(), min=1.8, max=2.3, basis="theory", note="
 claims.bound("c5_limit", LIMIT, max=5e-5, basis=CH, note="extrapolated value against the spectral route")
 claims.bound("c5_roundoff", FLOOR, max=1e-10, basis="tolerance", note="change of q, w, i with Newton tol 1e-11")
 claims.bound("c5_point_order", min(PT_ORDER), min=1.8, max=2.3, basis="theory", note="mean c, c(1) at t 0.5 and phi(0) at t 1, against the check values")
-claims.bound("c6_c_rms", SCORE["c_rms"], max=0.001, basis=CH, note="DIGITISED Fig. 3b, 22 curves, one time each")
-claims.bound("c6_phi_rms", SCORE["phi_rms"], max=0.01, basis=CH, note="DIGITISED Fig. 3a at the times of Fig. 3b")
+claims.bound("c6_c_rms", SCORE["c_rms"], max=0.001, basis=CH, note="DIGITISED Fig. 4b, 22 curves, one time each")
+claims.bound("c6_phi_rms", SCORE["phi_rms"], max=0.01, basis=CH, note="DIGITISED Fig. 4a at the times of Fig. 4b")
 claims.value("c6_t_first", SCORE["t"][0], **V(0.01))
 claims.value("c6_t_last", SCORE["t"][-1], **V(0.005))
-claims.bound("c7_rate_rms", RATE_RMS, max=0.005, basis=CH, note="DIGITISED Fig. 4b, salt transport rate, t > 0.02")
-claims.exact("c9_sides", signs(E18, E20), margin=float(min(np.min(-E18), np.min(E20)) - 1e-4), min_margin=1e-3, note="of 5 times: Eq. 18 low and Eq. 20 high")
-claims.bound("c9_no_storage", NOST, max=1e-10, basis="tolerance", note="full model without salt storage against Eq. 20")
-claims.bound("a_rule", A_MAX, max=0.11, basis=CH, note="largest error of Eq. 20, 11 cases at group 0.05, 0.15 and 1/3")
+claims.bound("c7_rate_rms", RATE_RMS, max=0.005, basis=CH, note="DIGITISED Fig. 5b, salt transport rate, t > 0.02")
+claims.value("c8_early", GAPS["c8_early"], **V(0.05))
+claims.value("c8_middle", GAPS["c8_middle"], **V(0.1))
+claims.bound("c8_late", GAPS["c8_late"], max=0.003, basis=CH, note="DIGITISED Fig. 5b, current, t from 1.7 to 10")
+claims.exact("c9_sides", signs(E_FIX, E_GROW), margin=float(min(np.min(-E_FIX), np.min(E_GROW)) - 1e-4), min_margin=1e-3, note="of 5 times: Eq. 19 low and Eq. 21 high")
+claims.bound("c9_no_storage", NOST, max=1e-10, basis="tolerance", note="full model without salt storage against Eq. 21")
+claims.bound("a_rule", A_MAX, max=0.11, basis=CH, note="largest error of Eq. 21, 11 cases at group 0.05, 0.15 and 1/3")
 claims.value("a_rule_max", A_MAX, **V(0.01))
-claims.bound("a_rule_all", ALL_MAX, max=0.121, basis=CH, note="largest error of Eq. 20 over all cases; bound set after the runs")
+claims.bound("a_rule_all", ALL_MAX, max=0.121, basis=CH, note="largest error of Eq. 21 over all cases; bound set after the runs")
 claims.bound("b_rule_all", ALL_MAX_W, max=0.121, basis=CH, note="the same with wall conduction; bound set after the runs")
 claims.value("a_porosity_03", POR[0], **V(0.01))
 claims.value("a_porosity_09", POR[1], **V(0.01))
@@ -697,6 +726,8 @@ MV100 = M.voltage_limit(100.0, 25.0)[1]
 claims.value("rule_mv100", MV100, **V(1e-6))
 claims.value("rule_wall_molar100", 0.1 * np.exp(MV100 / V_T), **V(1e-6))
 claims.value("a_rule_paper", RULE[THIRD, 0.121, 2.0, 0.0, False]["max"], **V(0.01))
+claims.value("ion_ratio_paper", IONS[0.121], **V(1e-6))
+claims.value("ion_ratio_small", IONS[0.00121], **V(1e-6))
 claims.value("a_rule_least", min(size(r) for r in A_THIRD), **V(0.01))
 claims.exact("a_grows", int(np.sum(np.array(GROW) > 0)), margin=float(min(GROW)), min_margin=5e-4, note="of 44 steps to a larger group: larger error")
 claims.bound("b_rule_wall", B_MAX, max=0.11, basis=CH, note="the same with wall conduction, largest size of either sign")
@@ -709,17 +740,17 @@ claims.value("c_chi10", TH[0.121]["chi"], **V(0.006))
 claims.value("c_chi10_wall", TH_W[0.121]["chi"], **V(0.006))
 claims.value("rule_mv", V3 * V_T, **V(1e-6))
 claims.value("rule_v", V3 * V_T / 1000, **V(1e-6))
-claims.bound("d_e18", ERR["18"][1], min=-0.513, max=-0.503, basis=CH, note="charge error at t = 1")
-claims.bound("d_e20", ERR["20"][1], min=1.042, max=1.052, basis=CH, note="charge error at t = 1")
-claims.bound("d_e18_wall", ERR["18w"][1], min=-0.605, max=-0.595, basis=CH, note="charge error at t = 1")
-claims.bound("d_e20_wall", ERR["20w"][1], min=0.659, max=0.669, basis=CH, note="charge error at t = 1")
+claims.bound("d_fixed", ERR["fix"][1], min=-0.513, max=-0.503, basis=CH, note="charge error at t = 1")
+claims.bound("d_growing", ERR["grow"][1], min=1.042, max=1.052, basis=CH, note="charge error at t = 1")
+claims.bound("d_fixed_wall", ERR["fix_w"][1], min=-0.605, max=-0.595, basis=CH, note="charge error at t = 1")
+claims.bound("d_growing_wall", ERR["grow_w"][1], min=0.659, max=0.669, basis=CH, note="charge error at t = 1")
 claims.value("m_wall_ratio", WR, **V(0.01))
 claims.value("m_cmin", CMIN, **V(0.005))
 claims.value("m_debye", DEB, **V(0.005))
 claims.value("m_coion", COION, **V(0.05))
 claims.value("m_cmin_wall", CMW, **V(0.005))
-claims.value("e18_10pct_mv", V18 * V_T, **V(1e-6))
-claims.value("e18_low_at_rule", LOW3, **V(1e-6))
+claims.value("fixed_10pct_mv", V_FIX * V_T, **V(1e-6))
+claims.value("fixed_low_at_rule", LOW3, **V(1e-6))
 claims.bound("e_scaling", SCALE, max=0.005, basis="theory", note="limit for eps 0.00121 against 1.21e-5: exact for thin layers")
 claims.bound("v_end", END, max=1e-6, basis="theory", note="charge and salt after 2000 diffusion times against A12, A13")
 claims.bound("v_jacobian", JAC, max=1e-6, basis=CH, note="check_jacobian, wall model with Stern layer")
@@ -735,17 +766,18 @@ def case_values(kw, cells=80):
     for w, s in ((False, ""), (True, "_wall")):
         h = M.ladder(replace(C0, wall=w, **kw), MARKS, t_end=20.0, cells=(cells,))[0]
         q = M.at(h["t"], h["q"], 1.0)[0]
-        out |= {"d_e18" + s: q18[1] / q - 1, "d_e20" + s: q20[1] / q - 1, "m_cmin" + s: h["cmin"].min()}
+        out |= {"d_fixed" + s: q_fix[1] / q - 1, "d_growing" + s: q_grow[1] / q - 1, "m_cmin" + s: h["cmin"].min()}
         if not w:
             out |= {"m_wall_ratio": h["wall_ratio"].max(), "m_coion": h["coion"].min(), "m_debye": 0.121 / np.sqrt(h["cmin"].min())}
             a = M.at(h["t"], h["q"], T5)
             out["c9_sides"] = signs(M.linear_line(T5, [0.0], C0)[0] / a - 1, M.at(LINE["t"], LINE["q"], T5) / a - 1)
             out["c7_rate_rms"] = float(np.sqrt(np.mean(JS80(h) ** 2)))
+            out |= current_gap(h)
     return out
 
 
 def figures(kw):
-    r = M.curve_scores(replace(C0, **kw), FIG3)
+    r = M.curve_scores(replace(C0, **kw), FIG4)
     return {"c6_c_rms": r["c_rms"], "c6_phi_rms": r["phi_rms"], "c6_t_first": r["t"][0], "c6_t_last": r["t"][-1]}
 
 
@@ -773,6 +805,7 @@ def group_one():
     top, _, _, r = rule_values([(e, 2.0, 0.0) for e in EPS], False, 1.0)
     mv = M.voltage_limit(100.0, 25.0, group=1.0)[1]
     return {"rule_mv100": mv, "rule_wall_molar100": 0.1 * np.exp(mv / V_T),
+            "ion_ratio_paper": ion_ratio(-M.step_case(1.0).phi1), "ion_ratio_small": ion_ratio(-M.step_case(1.0, 0.00121).phi1),
             "a_rule": top, "a_rule_max": top, "a_rule_paper": r[0]["max"], "a_rule_least": min(map(size, r)),
             "a_rule_all": top, "b_rule_all": max(size(EXTRA[e, True]) for e in EPS)}
 
@@ -802,13 +835,13 @@ def half_storage_limits():
 def bjerrum():
     k = M.constants(lambda_B=0.70e-9)
     mv = M.voltage_limit(100.0, 25.0, lambda_B=0.70e-9)[1]
-    return {"c1_eps": k["eps"], "c1_beta": k["beta"], "c1_printed": printed(k), "rule_mv100": mv,
+    return {"c1_eps": k["eps"], "c1_printed": printed(k), "rule_mv100": mv,
             "rule_wall_molar100": 0.1 * np.exp(mv / V_T)}
 
 
 def stern_closed():
     v = M.one_root(lambda s: M.final_charge_ratio(s, 0.1) - 0.9, 0.1, 9.0)
-    return {"e18_10pct_mv": v * V_T, "e18_low_at_rule": 1 - M.final_charge_ratio(V3, 0.1), "rule_mv": -M.step_case(THIRD, delta=0.1).phi1 * V_T,
+    return {"fixed_10pct_mv": v * V_T, "fixed_low_at_rule": 1 - M.final_charge_ratio(V3, 0.1), "rule_mv": -M.step_case(THIRD, delta=0.1).phi1 * V_T,
             "rule_v": -M.step_case(THIRD, delta=0.1).phi1 * V_T / 1000,
             "v_end": end_state(replace(C0, delta=0.1))}
 
@@ -825,7 +858,7 @@ ROWS = [
     ("salt storage of the double layers halved", lambda: figures({"salt_storage": 0.5}) | case_values({"salt_storage": 0.5}) | half_storage_limits()
      | dict(zip(("fig3c_nowall_1", "fig3c_nowall_10"), fig3c(False, salt_storage=0.5)))),
     ("no salt storage in the full model", lambda: case_values({"salt_storage": 0.0})),
-    ("1 % of the salt storage left in the comparison with Eq. 20", lambda: {"c9_no_storage": no_storage_gap(0.01)}),
+    ("1 % of the salt storage left in the comparison with Eq. 21", lambda: {"c9_no_storage": no_storage_gap(0.01)}),
     ("double layers want all of the salt, not a third (Bi 2)", group_one),
     ("sign of the charge reversed in the wall terms", wrong_sign),
     ("order of the last two groups reversed", reversed_groups),
@@ -854,7 +887,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 
 # %% [markdown]
 # **What the page does not claim.** That one third is a limit for a real electrode: the model has no ion crowding, no
-# flow, no reactions, and only one geometry of the pore space. That Eq. 21 is wrong: it belongs to a smooth
+# flow, no reactions, and only one geometry of the pore space. That Eq. 22 is wrong: it belongs to a smooth
 # electrode and to the scale of one pore. That the two models without and with wall conduction bracket a real
 # electrode. Anything about charging at constant current, or about measurements.
 #
@@ -862,7 +895,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # models: for most pore shapes the integrated quantities, such as the salt stored, deviate little at times well
 # above the pore diffusion time, but assuming a tortuosity of one can give significant errors when the pores are
 # not slits. Local quantities, such as the salt concentration, can deviate more. On this page the tortuosity is part
-# of the diffusion coefficient in the pores (p. 6 of the paper): it enters through the unit of time and through
+# of the diffusion coefficient in the pores (p. 4 of the paper): it enters through the unit of time and through
 # $d_{sdl}$, which the paper sets to 1.
 
 # %% [markdown]
@@ -872,14 +905,14 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # every implicit stage; face values at the current collector; and the checks `check_jacobian` and `find_roots`.
 # pymrm has no time integrator, no double-layer model and no operator for wall conduction: the page writes these.
 # Beyond the paper, the page adds the numerical limit of the constant-salt line, and runs with the wall terms of
-# Shocron and Suss (2017). The criterion in words is the paper's, and the group is that of Bazant, Thornton and Ajdari.
+# Shocron and Suss (2017). The group in the rule, and the condition that it be small, are those of Bazant, Thornton and Ajdari.
 
 # %% [markdown]
 # ## Reuse
 #
 # **May I keep the salt constant?** Take the pore thickness as pore volume over pore area (half the radius of a
-# cylindrical pore, p. 7) and find $\epsilon=\lambda_D/h_p$. In the runs of this page constant salt with the
-# capacity that grows with voltage (Eq. 20) overestimates the charge at any moment by about 12 % <!-- claim: a_rule_all --> at most for a diffuse-layer voltage below $4\,\mathrm{arcsinh}\sqrt{1/(12\epsilon)}$ in units
+# cylindrical pore, p. 4) and find $\epsilon=\lambda_D/h_p$. In the runs of this page constant salt with the
+# capacity that grows with voltage (Eq. 21) overestimates the charge at any moment by about 12 % <!-- claim: a_rule_all --> at most for a diffuse-layer voltage below $4\,\mathrm{arcsinh}\sqrt{1/(12\epsilon)}$ in units
 # of $k_BT/e$. This is the voltage between one electrode and the solution, not that of a cell with two electrodes;
 # with a Stern layer `voltage(D, delta)` gives the total. The cell below does this from laboratory units.
 

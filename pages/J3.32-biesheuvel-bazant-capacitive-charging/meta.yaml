@@ -21,8 +21,8 @@ reference:
   container: "Physical Review E 81, 031502"
   doi: "10.1103/PhysRevE.81.031502"
   note: >
-    Read in the repository copy (author manuscript, own page numbers): Eqs. 1-11 (pp. 6-8), 12-15 (pp. 8, 9),
-    16-18 (p. 10), 19, 20 (p. 11), 21 (p. 12), parameters (p. 13), Figs. 3 and 4 (p. 14), A10-A14 (pp. 19, 20). The
+    Read in the journal article (p. 8 is 031502-8): Eqs. 1-4 (p. 4), 5-15a (p. 5), 15b-20 (p. 6), 21, 22 (p. 7),
+    parameters and Fig. 4 (p. 8), Fig. 5 (p. 9), A10, A11 (p. 10), A12-A14 (p. 11). The
     numerical limit of the constant-salt line is the page's own; the wall-conduction terms are those of Shocron and
     Suss (2017). No PDF and no
     page image is stored in the repository.
@@ -31,12 +31,17 @@ also_read:
   - authors: ["Bazant, M. Z.", "Thornton, K.", "Ajdari, A."]
     year: 2004
     container: "Physical Review E 70, 021506"
-    note: "Read in the arXiv version cond-mat/0401118v1: Eq. 8 (PDF p. 6), Eq. 127 (p. 20), Eqs. 130 and 131 (p. 21). Its length L is half the gap between two flat electrodes."
+    note: "Journal article: Eq. 8 (p. 6), Eqs. 127, 130, 131 and 132 (p. 19). Its length L is half the gap between two flat electrodes."
   - authors: ["Shocron, A. N.", "Suss, M. E."]
     year: 2017
     container: "Journal of Physics: Condensed Matter 29, 084003"
     doi: "10.1088/1361-648X/29/8/084003"
-    note: "Journal version: Eqs. 13 and 14 (p. 3), the wall terms; Fig. 3 and its conditions (p. 5)."
+    note: "Journal article: Eqs. 13 and 14 (p. 3), the wall terms; earlier work (pp. 1, 2) and the comparison with Mirzadeh et al. (pp. 3, 4); Fig. 3 and its conditions (p. 5)."
+  - authors: ["Mirzadeh, M.", "Gibou, F.", "Squires, T. M."]
+    year: 2014
+    container: "Physical Review Letters 113, 097701"
+    doi: "10.1103/PhysRevLett.113.097701"
+    note: "Eqs. 12 and 13 (p. 4), an earlier model with conduction along the pore walls; not used on the page."
   - authors: ["Shocron, A. N.", "Suss, M. E."]
     year: 2020
     container: "EPL 130, 34003"
@@ -45,15 +50,15 @@ also_read:
 pymrm_min_version: "3.4.1"
 runtime_seconds: 140
 datasets:
-  - biesheuvel2010-fig3-profiles.csv
-  - biesheuvel2010-fig4a-solid.csv
-  - biesheuvel2010-fig4b.csv
+  - biesheuvel2010-fig4-profiles.csv
+  - biesheuvel2010-fig5a-solid.csv
+  - biesheuvel2010-fig5b.csv
   - check_values.csv
   - check_values_wall.csv
 
 validation:
   - "every row of the two check tables (spectral elements with Radau steps; finite volumes with BDF; neither uses the page's code) agrees within its rtol before the first result"
-  - "at low voltage the full model gives the Fourier series of Eq. 18, at second order"
+  - "at low voltage the full model gives the Fourier series of Eq. 19, at second order"
   - "second order in grid and time step together, and the extrapolated values against the spectral route"
   - "Fig. 3c of Shocron and Suss (2017), a published run with wall conduction, read by eye"
   - "without salt storage the full model gives the constant-salt line; after long times the closed forms of charge and salt"
@@ -66,11 +71,11 @@ adds: >
   the wall terms are written on the page.
 
 agreement: >
-  With one fitted time per curve the model redraws the DIGITISED model curves of Fig. 3b; Fig. 3a and the salt
-  transport rate of Fig. 4b follow without a fit. The values are printed on the page and checked by CI.
+  With one fitted time per curve the model redraws the DIGITISED model curves of Fig. 4b; Fig. 4a and the salt
+  transport rate of Fig. 5b follow without a fit. The values are printed on the page and checked by CI.
 
 caveats: >
   A model study without measurements. The paper's own case lies outside the assumptions of its model. The rule holds for a
   voltage step, the charge, and the pore ratios and diffusion layers that were run; ion crowding is not included. The wall
-  terms assume continuous walls along the pore. The ion currents of Figs. 4a and 4b are stored but not scored;
+  terms assume continuous walls along the pore. The ion currents of Figs. 5a and 5b are stored but not scored;
   they agree less well with the model, and the cause is not established.

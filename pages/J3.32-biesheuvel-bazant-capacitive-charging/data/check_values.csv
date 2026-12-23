@@ -1,6 +1,5 @@
 name,value,rtol
 lambda_D_nm,3.02927269838,1e-10
-beta,8.4146463844,1e-10
 eps_from_inputs,0.121170907935,1e-10
 t_first_scaled,0.0103305785124,1e-10
 q_eq,148.406421156,1e-10

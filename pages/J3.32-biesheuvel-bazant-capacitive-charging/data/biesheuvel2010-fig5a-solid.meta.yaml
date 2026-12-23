@@ -1,5 +1,5 @@
-dataset_id: biesheuvel2010-fig4a-solid
-title: Fig. 4a of Biesheuvel and Bazant (2010), first four ion-current profiles in the electrode
+dataset_id: biesheuvel2010-fig5a-solid
+title: Fig. 5a of Biesheuvel and Bazant (2010), first four ion-current profiles in the electrode
 status: complete
 provenance_tier:
   tier: 6
@@ -12,27 +12,30 @@ source:
   title: Nonlinear dynamics of capacitive charging and desalination by porous electrodes
   container: Physical Review E 81, 031502
   doi: 10.1103/PhysRevE.81.031502
-  access: Repository copy (author manuscript, 21 pages) held outside the repository (~/papers/pymrm-gallery/), lawful
-    access. No PDF and no page image is stored in this repository.
+  access: Journal article held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
   licence: all rights reserved (facts extracted; no figure or page image is reproduced)
 acquisition:
   method: digitised
   resolution: vector path coordinates, rounded in the PDF; see estimated_error
-  figure: Fig. 4a, page 14 of the copy
+  figure: Fig. 5a, p. 9 of the article (031502-9)
+  read_from: >
+    The coordinates were read from the same drawing in the authors' own version of the article. They were compared with
+    the vector paths of Fig. 5a in the journal article: every point lies on a drawn curve within 0.0041 in i_e.
   tool: poppler pdftocairo -svg + the planner's digitising script (path coordinates, numpy), kept in the build notes
     (gallery-p-notes/j332_data/), not in the repository
   procedure: 'The figure is vector graphics: the coordinates are those of the path nodes, scaled with straight lines
     through the drawn axis ticks. Polylines with 21 nodes, spacing 0.05.'
   operator: Claude Opus 5.6 (assisted)
   date: '2026-12-23'
-  estimated_error: +-0.001 in i_e
+  estimated_error: +-0.004 in i_e (coordinate rounding of the PDF, and the largest distance to the curves of the journal article)
   completeness: the four earliest (solid) curves; the later ones are not stored
 conditions: 'MODEL curves of the paper, not measurements: L_sdl = L_e = 100 um, d_sdl = 1, C_inf = 10 mM, p = 0.5, a
-  = 2e7 m2/m3, epsilon = 0.121, no Stern layer, phi_1 = -10 (p. 13). Not scored on the page.'
+  = 2e7 m2/m3, epsilon = 0.121, no Stern layer, phi_1 = -10 (p. 8). Not scored on the page.'
 columns:
 - name: curve
   unit: '-'
-  description: 0 to 3, the same times as curves 0 to 3 of fig3-profiles
+  description: 0 to 3, the same times as curves 0 to 3 of fig4-profiles
 - name: x
   unit: '-'
   description: X/L_e

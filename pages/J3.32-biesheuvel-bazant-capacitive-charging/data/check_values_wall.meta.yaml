@@ -8,8 +8,8 @@ source:
   container: "Physical Review E 81, 031502"
   doi: 10.1103/PhysRevE.81.031502
   access: >
-    The equations are those of the paper plus the wall-conduction terms derived on the page, read from the repository copy (author manuscript): Eqs. 12-18 and 20,
-    21 (pp. 8-12), A10-A14 (pp. 19, 20), parameters p. 13. The values are computed from these equations by a second
+    The equations are those of the paper plus the wall-conduction terms derived on the page, read from the journal article: Eqs. 13-19 and 21,
+    22 (pp. 5-7), A10-A14 (pp. 10, 11), parameters p. 8. The values are computed from these equations by a second
     route, not read from the paper.
   licence: "computed values (no text, figure or page image reproduced)"
 acquisition:
@@ -19,7 +19,7 @@ acquisition:
   date: 2026-12-23
   estimated_error: "Richardson extrapolation from 80 and 160 cells (order 2)"
 conditions: >
-  rule_*: largest (max) and lowest (min) relative charge error of Eq. 20 over time when the double layers want 1/3 of
+  rule_*: largest (max) and lowest (min) relative charge error of Eq. 21 over time when the double layers want 1/3 of
   the salt in the pores; nowall and wall are without and with conduction along the pore walls; Bi20, Bi2, Bi02 the Biot
   number, stern a Stern layer of 0.1 Debye lengths at Bi 2; e121, e0121, e00121 are eps 0.121, 0.0121, 0.00121. wall_q,
   wall_w, wall_i, wall_cmin: the paper's case (phi_1 = -10) with wall conduction. chi10 and V10: salt group and voltage

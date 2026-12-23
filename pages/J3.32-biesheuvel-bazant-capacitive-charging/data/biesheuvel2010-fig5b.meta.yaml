@@ -1,0 +1,45 @@
+dataset_id: biesheuvel2010-fig5b
+title: 'Fig. 5b of Biesheuvel and Bazant (2010): total current and salt transport rate'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED model curves (figure reads), not data tables and not measurements.
+source:
+  authors:
+  - Biesheuvel, P. M.
+  - Bazant, M. Z.
+  year: 2010
+  title: Nonlinear dynamics of capacitive charging and desalination by porous electrodes
+  container: Physical Review E 81, 031502
+  doi: 10.1103/PhysRevE.81.031502
+  access: Journal article held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector path coordinates, rounded in the PDF; see estimated_error
+  figure: Fig. 5b, p. 9 of the article (031502-9), both series
+  tool: poppler pdftocairo -svg + a short script (path coordinates, numpy), not in the repository
+  procedure: 'The figure is vector graphics: the coordinates are those of the path nodes of the two coloured curves,
+    scaled with straight lines fitted through the drawn axis ticks (residuals below 0.0015 in t and 0.0005 in rate).
+    Nodes outside the frame of the figure (t above 10 or rate above 3), which the figure clips, are left out: three
+    of the current and one of the salt rate.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: >
+    +-0.005 in t, +-0.001 in rate. Where a curve is steep (t below 0.5) the error in t dominates: there the salt curve
+    lies up to 0.0047 in t from the run of the page, which is up to 0.018 in rate.
+  completeness: both curves as drawn inside the frame, t up to 10 and rate up to 3
+conditions: 'MODEL curves of the paper, not measurements: L_sdl = L_e = 100 um, d_sdl = 1, C_inf = 10 mM, p = 0.5, a
+  = 2e7 m2/m3, epsilon = 0.121, no Stern layer, phi_1 = -10 (p. 8). The salt transport rate is taken at the outer edge
+  of the diffusion layer and divided by p (p. 9). The page scores the salt transport rate; for the current it gives the differences.'
+columns:
+- name: series
+  unit: '-'
+  description: current or salt
+- name: t
+  unit: '-'
+  description: tau/tau_d
+- name: rate
+  unit: '-'
+  description: over J_lim, per pore area
