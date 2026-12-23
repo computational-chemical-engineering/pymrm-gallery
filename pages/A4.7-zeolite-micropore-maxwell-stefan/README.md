@@ -1,4 +1,17 @@
-# A4.7: Maxwell–Stefan diffusion in zeolite micropores
+# A4.7: Maxwell–Stefan diffusion in zeolite micropores: with a Langmuir isotherm, confinement decides which diffusivity is constant
+
+A Fick diffusivity measured in a zeolite is a Maxwell–Stefan (M–S) diffusivity
+times a thermodynamic factor Γ read off the adsorption isotherm, and dividing Γ
+out is meant to leave a coefficient that hardly changes with loading. **For a
+Langmuir isotherm that works in the weak-confinement scenario of Krishna & Baur's
+review (2003) and fails in its strong-confinement scenario: up to 90 % occupancy
+one of the two diffusivities changes by a factor of 10 <!-- claim: swing_weak_advantage --> and the other is constant,
+and the confinement decides which.** The review states both scenarios itself; the
+factor is 1/(1 − θ) at the end of that range of occupancies θ. With the inflected
+isotherm of 3-methylpentane the strong-confinement scenario leaves neither
+constant: over the loadings of the review's desorption example the Fick
+diffusivity changes by a factor of 11.4 <!-- claim: mp3_fick_swing_strong --> and the M–S one by 8.8 <!-- claim: mp3_ms_swing_strong_range -->. All of this is
+computed from the review's equations, and no measurement is used.
 
 Reproduces the single-component core of Krishna, R. & Baur, R. (2003),
 *Modelling issues in zeolite based separation processes*, Separation and
@@ -31,10 +44,12 @@ crystallite.
 ## The result
 
 **Tier 6: reproduction, not validation.** Every target on this page is a number
-Krishna & Baur themselves computed; none is a measurement. Every experimental
-comparison inside this page's scope lives only in a figure (Garg & Ruthven's
-ethane uptake, Shah's benzene diffusivities, Millot's Arrhenius data), and
-nothing here rests on one.
+Krishna & Baur themselves computed; none is a measurement. The review's
+experimental comparisons for a single component are in figures (Garg & Ruthven's
+ethane uptake, Shah's benzene diffusivities, Millot's Arrhenius data), with one
+exception found in the text: a pure-component nC₆/3MP permeation selectivity of 1.3
+(Funke et al.), which page `H1.9` compares with the same flux law. Nothing here
+rests on a measurement.
 
 The printed targets reproduce to 0.78 % <!-- claim: targets_worst_rel_dev --> at
 worst (the review's LDF constant "corresponding to a 75% approach to
@@ -43,10 +58,12 @@ equilibrium", against a computed 75.59 % <!-- claim: F_at_Sh10 -->). The DSL iso
 0.41 <!-- claim: dsl_3MP_halfunits_max --> of it); the permeation flux ratio lies
 -0.17 % <!-- claim: flux_ratio_rel_dev --> from the printed fluxes' ratio, and
 dropping the thermodynamic factor moves it by a factor of
-3.73 <!-- claim: flux_ratio_gamma_lever -->. One further printed number, the
-running text's orientation-averaged diffusivity, is out by
-4.2 % <!-- claim: karger_eq23_vs_text_rel --> and is reported as a printed
-inconsistency rather than scored.
+3.73 <!-- claim: flux_ratio_gamma_lever -->. Three further printed numbers do not
+follow from eq. (23) and are reported as inconsistent, not scored as agreement: D_z
+of 2MH (a factor of two), the running text's average built on it
+(4.2 % <!-- claim: karger_eq23_vs_text_rel -->) and the CH₄ average
+(5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->; it agrees to
+-0.25 % <!-- claim: karger_CH4_halved_rel_dev --> only with D_z halved).
 
 **A factor of two in eq. (23).** The review prints two values of one
 orientation-averaged zero-loading diffusivity, 4.1 % <!-- claim: karger_table3_vs_text_rel -->
@@ -54,32 +71,49 @@ apart. Recomputing Kärger's eq. (23), x and y reproduce to
 0.29 % <!-- claim: karger_xy_max_rel_dev -->, and the printed D_z is
 0.50005 <!-- claim: karger_z_printed_over_computed --> of the computed one: half the
 computed value lies within half a unit of the printed last digit. Table 3 is
-the value consistent with eq. (23) as printed
-(0.070 % <!-- claim: karger_table3_rel_dev -->), the running text the one
-consistent with its own printed D_z (-0.013 % <!-- claim: karger_text_rel_dev -->).
+the value consistent with eq. (23) once the misprinted denominator is repaired
+(0.070 % <!-- claim: karger_table3_rel_dev -->; with the denominator as printed the
+average is 7.3 % <!-- claim: karger_as_printed_table3_dev --> too high), the running
+text the one consistent with its own printed D_z
+(-0.013 % <!-- claim: karger_text_rel_dev -->).
 The review applies eq. (23) a second time, to CH4, and prints only the average:
 the halved relation reproduces it to -0.25 % <!-- claim: karger_CH4_halved_rel_dev -->
-and the relation as printed misses by +5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->.
-So the review's practice is the halved relation in both worked examples and
-Table 3 is the odd one out. Where the factor originates, in Kärger's 1973
-original or in the review's arithmetic, the page does not say: Kärger is not on
-disk.
+and the repaired relation without the halving misses by
++5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->.
+So both worked examples in the running text use a halved D_z, and Table 3 does not.
+Table 3 is right: the halved value breaks the resistance identity
+c²/D_z = a²/D_x + b²/D_y, which follows from the channel geometry. For 2MH use the
+average of Table 3, not that of the running text, although the review says its
+values agree with KMC simulations. Whether Kärger's paper (1991, not read) prints
+the factor is not known here.
 
-**The claim under test.** "The M–S diffusivity is the loading-independent one"
-holds by a factor of 10 <!-- claim: swing_weak_advantage --> in one of the
-review's two scenarios and fails by the same factor in the other. The factor is
-algebraically forced (Γ = 1/(1−θ) and eth = 1−θ are reciprocals) and its size is
-set by the loading range chosen. The direction is the finding; what survives
-both scenarios is that the pole in D at saturation lives entirely in Γ.
+**The question of the page.** Is the M–S diffusivity the less loading-dependent
+one? With a Langmuir isotherm and occupancies up to 0.9: yes by a factor of
+10 <!-- claim: swing_weak_advantage --> in the review's weak-confinement scenario
+(eth constant, D rises as Γ), and no by the same factor in its strong-confinement
+scenario (eth = eth(0)(1−θ) cancels Γ, D constant). The factor is algebra
+(Γ = 1/(1−θ)) and its size is set by the loading range; the direction is the
+finding. The review states both scenarios itself, and reports that simulated CF₄
+rises above the constant of eq. (20) beyond about 6 molecules per unit cell, of a
+saturation of 15.
 
 **The uptake problem.** With the non-linear eq. (18) the time-averaged
 Sherwood number at three-quarters uptake runs from 12.82 <!-- claim: sh75_weak_03_ext --> at
 θ_s = 0.3 to 35.98 <!-- claim: sh75_weak_09_ext --> at θ_s = 0.9, extrapolated in step and cell
 size, against the series' 10.078 <!-- claim: sh75_series_exact -->; the production curves read
 them low by at most 0.5 <!-- claim: sh75_production_rel_err --> %.
-In the review's 3MP example adsorption is nearly complete at the Fourier number
-the review names while desorption is not, under both loading scenarios (smallest gap in F
-0.114 <!-- claim: mp3_asymmetry_gap_min -->).
+In the review's 3MP example desorption is slower than adsorption under both loading
+scenarios (smallest gap in F 0.114 <!-- claim: mp3_asymmetry_gap_min -->). Its
+statement that adsorption is nearly at equilibrium at Fo = 0.04 fits constant eth
+(F = 0.985 <!-- claim: mp3_F_ads_eq17 -->) and not eq. (19)
+(F = 0.785 <!-- claim: mp3_F_ads_eq19 -->).
+
+**The linear driving force** with Sh = 10 is up to
+0.17 <!-- claim: ldf_const_shortfall --> low in F at constant D, early in the uptake,
+and within 0.036 <!-- claim: ldf_const_late_dev --> from F = 0.7 on. Under weak
+confinement with a Langmuir isotherm, with D = eth(0), it falls behind by up to
+0.21 <!-- claim: ldf_weak_shortfall_03 --> at θ_s = 0.3 and
+0.43 <!-- claim: ldf_weak_shortfall_09 --> at θ_s = 0.9.
 
 ## Validation
 
@@ -89,7 +123,7 @@ the review names while desorption is not, under both loading scenarios (smallest
 - The crystal against the exact series eq. (30), cell size and step refined on
   separate ladders: observed order 0.99 <!-- claim: dt_observed_order --> in the
   step and 1.95 <!-- claim: space_observed_order --> in cell size; the spatial error
-  of the finest grid 8.6e-6 <!-- claim: space_refined_rel_err --> relative, a figure that
+  of the finest grid is about 1e-5 relative, a figure that
   depends on the order used to extrapolate; the
   production curves carry 1.54e-3 <!-- claim: production_rel_err --> of
   time-integration error, the resolution limit used for eq. (31).
@@ -124,8 +158,10 @@ another moves the 2MB minimum from 5.71 <!-- claim: extrema_2MB_thmin --> to
 **What the page does not reproduce.** The review's Fig. 10(a) reports an
 inflection in the 3MP desorption kinetics; under neither stated loading
 dependence does the desorption rate rise at any step
-(0 <!-- claim: mp3_desorption_rate_rises --> steps). The claim lives in an
-undigitised figure and the page does not resolve it.
+(0 <!-- claim: mp3_desorption_rate_rises --> steps). On a logarithmic time axis every
+curve has an inflection, one at constant D too, and the axis of the figure is not
+known here. The claim lives in an undigitised figure and the page does not resolve
+it.
 
 **Three printed defects are recorded, none silently fixed:** the sign of
 eq. (25); `nu_zz + nu_zz` in the denominator of eq. (23c); and the symbol
@@ -140,15 +176,20 @@ the membrane selectivities are case `H1.9`; the argument for cutting there rathe
 than at micropore/membrane is on the page.
 
 **Source text.** The Elsevier full-text API, PII `S138358660300008X`, with the
-authorised institutional key. The 2003 review is born-digital, so the
-"API text is unusable for numbers" warning in `docs/pdf-findings.md`, which is
-about pre-1980 scans, does not apply. No PDF or page image is stored.
+authorised institutional key. `docs/pdf-findings.md` lists this article as
+born-digital and usable for numbers; signs and subscripts were not compared with a
+page image, so what is called printed here is what that text has. No PDF or page
+image is stored.
 
-**The catalogue's other reference is not this paper.** `A4.7` was previously
-pointed at `10.1016/0009-2509(95)00102-B`, which is van den Broeke & Krishna
-(note the author order; the catalogue reverses it), a packed-bed breakthrough
-study on activated carbon and a carbon molecular sieve with no zeolite
-experiment in it. See `docs/source-sweep-2026-08-02.md`.
+## Corrections
+
+- 2026-12-23: said adsorption of 3MP is nearly complete at Fo = 0.04 under both loading scenarios. It is under eq. (17) (F = 0.985 <!-- claim: mp3_F_ads_eq17 -->) and not under eq. (19) (F = 0.785 <!-- claim: mp3_F_ads_eq19 -->).
+- 2026-12-23: said the correction factor "removes a divergence, not a dependence" and that the pole in D lives in Γ in both scenarios. With a Langmuir isotherm the factor carries the whole dependence in the weak scenario; in the strong one D is constant and has no pole.
+- 2026-12-23: advised that a strongly confined system has a constant Fick diffusivity and that the loading dependence of the measured D tells the scenarios apart. Both hold for a single-site Langmuir isotherm only; for 3MP under eq. (19) D varies by a factor of 11.4 <!-- claim: mp3_fick_swing_strong -->.
+- 2026-12-23: dated Kärger's relations 1973. The review's reference [24] is J. Phys. Chem. 95 (1991) 5558-5560.
+- 2026-12-23: said Table 3 agrees with eq. (23) "as printed" (0.070 % <!-- claim: karger_table3_rel_dev -->) and that the relation as printed misses the CH₄ average by +5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->. Both numbers belong to eq. (23) with its misprinted denominator repaired; as printed it is 7.3 % <!-- claim: karger_as_printed_table3_dev --> from Table 3.
+- 2026-12-23: called the catalyst pellet of `B1.1` the steady version of the crystallite. The crystallite has no reaction, and its steady state is the uniform surface loading.
+- 2026-12-23: called Table 3's average the odd one out and left open which D_z is right. Table 3 is right; the halved D_z breaks c²/D_z = a²/D_x + b²/D_y.
 
 ## Rebuilding
 
