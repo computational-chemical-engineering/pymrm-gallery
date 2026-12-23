@@ -48,7 +48,8 @@ acquisition:
     it would require K_p 338x the reconstruction, implying a membrane-free
     equilibrium conversion of 0.734 against the printed 0.187. Figure 4's
     hand-lettered abscissa exponent IS genuinely illegible on the scan; nothing
-    in this file or on the page depends on reading it.
+    in this file depends on reading it, and the page's comparison with the figure's
+    markers takes it as 10^5, consistent with the text.
 
     (2) The printed equilibrium-constant expression
     K_P = 4.89e35 exp(+3190/T) Pa^3 gives 4.2e38 Pa^3 at 473 K, which

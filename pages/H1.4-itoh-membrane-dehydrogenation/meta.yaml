@@ -21,8 +21,8 @@ datasets:
 
 validation:
   - the one stated measurement, 0.997 at u_C0 = 2.90e-7 and v_A0 = 11.8e-5 mol/s, is reproduced as 0.9983 with nothing fitted (deviation 0.13 %, convention (model - measured)/measured), reported together with the sensitivity sweep that shows how little it resolves, and with the -45 % deviation on the quantity that actually varies, 1 - X
-  - resolving power of that comparison, measured rather than asserted. alpha_H from 0.3 to 10 times and k*V_r from 0.1 to 10 times the printed values move the modelled conversion by below 1e-8; 0.1 times alpha_H gives 0.911, 0.04 times k*V_r gives 0.984; K_p / 10 deviates by -1.27 % and a millionfold K_p by at most 0.30 %
-  - four Figure 4 markers read by eye (about 0.01) at the two higher feeds and high purge, 0.03 to 0.09 below the model
+  - resolving power of that comparison, measured rather than asserted. alpha_H from 0.3 to 10 times and k*V_r from 0.1 to 10 times the printed values move the modelled conversion by below 1e-8; 0.1 times alpha_H gives 0.911, 0.04 times k*V_r gives 0.984; K_p / 10 deviates by -1.27 % and a millionfold K_p by 0.30 %
+  - five Figure 4 markers read by eye (about 0.01) at the two higher feeds and higher purge, 0.03 to 0.09 below the model
   - the printed permeation constant alpha_H = 4.47e-5 mol/s recomputed from Eq. 1's own inputs to -0.03 % (an internal identity; it propagates to no reported number)
   - K_p(473 K) reconstructed from the paper's stated equilibrium conversion (18.7 %) and checked against an independent van 't Hoff estimate from standard formation data (ratio 1.58) and against the expression printed in Itoh et al. (1988), 1.2 % lower
   - the co-current and counter-current model against the calculated curves of Itoh, Shindo and Haraya (1990), read by eye, within 0.01 at two parameter sets
@@ -69,7 +69,7 @@ agreement: >
   prove it was reached: alpha_H x 0.15 gives 0.9970. The comparison sets lower
   limits only, given as computed cases: alpha_H x 0.1 gives 0.911 and k*V_r x
   0.03 gives 0.75. K_p also gets a lower limit only (K_p / 10 deviates by
-  -1.27 %, a millionfold K_p by at most 0.30 %). On the unconverted fraction 1 - X the
+  -1.27 %, a millionfold K_p by 0.30 %). On the unconverted fraction 1 - X the
   model deviates by -45 % (0.00166 against 0.0030). At the highest feed and purge
   it gives 0.80 where Figure 4's marker, read by eye, is at 0.71. The
   printed alpha_H is recomputed from its own inputs to -0.03 %; the

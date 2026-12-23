@@ -14,22 +14,22 @@ Reproduces Itoh (1987), *A membrane reactor using palladium*, AIChE Journal
   (tier 2: numbers printed in the paper) with their provenance.
 
 **Taking hydrogen out through a palladium wall lets the dehydrogenation of
-cyclohexane at 473 K and 1 atm, which stops at 18.7 % <!-- claim: equilibrium_conversion_stated --> conversion in an ordinary
-tube, run to a measured 99.7 % <!-- claim: conversion_measured -->.** Itoh's two-channel plug-flow model, with nothing
+cyclohexane, diluted in argon at 473 K and 1 atm, which stops at 18.7 % <!-- claim: equilibrium_conversion_stated --> conversion in
+an ordinary tube, run to a measured 99.7 % <!-- claim: conversion_measured -->.** Itoh's two-channel plug-flow model, with nothing
 fitted and the equilibrium constant taken from that 18.7 %, gives 99.83 % <!-- claim: conversion_model --> at the
 same point (2.90e-7 mol/s of cyclohexane, 11.8e-5 mol/s of argon purge, both
 flowing the same way). At this point the wall and the catalyst are fast enough
 that only the equilibrium constant and the flows set the modelled conversion, so
 the match rules out much slower ones (0.1 times the printed permeance would give
 91 % <!-- claim: sens_alphaH_x0.1_X -->, 0.03 times the printed rate constant 75 % <!-- claim: sens_kVr_x0.03_X -->) and says nothing about faster ones.
-At the highest feed the model lies above the paper's own markers, 0.80 <!-- claim: fig4_model_top --> against
-0.71 <!-- claim: fig4_marker_top --> read by eye from its Figure 4. With the purge run against the feed, a
+At the highest feed of the paper's Figure 4 and the same purge the model gives 0.80 <!-- claim: fig4_model_top --> where the marker,
+read by eye, is at 0.71 <!-- claim: fig4_marker_top -->. With the purge run against the feed, a
 comparison Itoh, Shindo and Haraya published in 1990, the same model gives 0.93 <!-- claim: cc_X_8e-6_nz3200 -->
 instead of 0.61 <!-- claim: co_X_8e-6_nz3200 --> at 8e-6 mol/s of purge, and less than co-current flow at 0.5e-6 mol/s.
 
 ## Validation route
 
-Stated numerical results plus internal identities; seven markers of Figure 4 and
+Stated numerical results plus internal identities; eight markers of Figure 4 and
 four values of the 1990 paper are read by eye, no figure is digitised:
 
 1. the stated measured conversion at the stated flows, the one measurement
@@ -84,7 +84,7 @@ upsample: every marginal glyph was read on the native bitmap.
   orders out, and the exponent's sign is independently wrong for an endothermic
   reaction. Decision table in the notebook. `K_p(473) = 2.357e11 <!-- claim: Kp_473_reconstructed_Pa3 --> Pa³`
   is reconstructed from the stated equilibrium conversion, every input printed.
-  The author's next paper (Itoh, Shindo, Haraya and Hakuta, *J. Chem. Eng. Japan*
+  A 1988 paper by the same author and colleagues (Itoh, Shindo, Haraya and Hakuta, *J. Chem. Eng. Japan*
   21(4) 399, 1988, Eq. 8) prints the same prefactor with the argument -26490/T,
   which gives 2.33e11 <!-- claim: Kp_1988_473_Pa3 --> Pa³: the 1987 line is a
   misprint of the argument only.
@@ -96,7 +96,7 @@ upsample: every marginal glyph was read on the native bitmap.
   thermodynamic ceiling, infinite kinetics *and* infinite permeance, is
   X = 0.716 <!-- claim: ceiling_at_1e-6_reading -->, so the measured value would be
   impossible. Figure 4's hand-lettered abscissa exponent *is* illegible on the
-  scan; nothing here depends on reading it.
+  scan; the comparison with its markers takes it as 10⁵, which the text requires.
 
 Native-resolution verification crops are in `queue_cases/H1.4/review/`
 (git-ignored: they are page images).

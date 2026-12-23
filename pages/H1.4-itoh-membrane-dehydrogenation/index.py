@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Itoh Pd membrane reactor: shifting a dehydrogenation equilibrium"
-# description: "Hydrogen leaves through a palladium wall, so a reaction capped at 18.7 % conversion runs to a measured 99.7 %. The published model, nothing fitted, gives 99.83 % at that point, where only the equilibrium constant and the flows matter: the comparison sets lower limits on the kinetics and the permeance and no more."
+# description: "Hydrogen leaves through a palladium wall, so a reaction capped at 18.7 % conversion runs to a measured 99.7 %. The published model, nothing fitted, gives 99.83 % at that point, where only the equilibrium constant and the flows matter: the comparison sets lower limits on the kinetics, the permeance and the equilibrium constant, and no upper ones."
 # categories: [sec:H, struct:S7, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-07-31
 # ---
@@ -27,16 +27,16 @@
 # **Catalog ID:** `H1.4` · **Structures:** `S7` (two coupled 1-D domains) · **Tier:** T0
 #
 # **Taking hydrogen out through a palladium wall lets the dehydrogenation of
-# cyclohexane at 473 K and 1 atm, which stops at 18.7 % conversion in an ordinary
-# tube, run to a measured 99.7 %.** Itoh's two-channel plug-flow model, with nothing
+# cyclohexane, diluted in argon at 473 K and 1 atm, which stops at 18.7 % conversion in
+# an ordinary tube, run to a measured 99.7 %.** Itoh's two-channel plug-flow model, with nothing
 # fitted and the equilibrium constant taken from that 18.7 %, gives 99.83 % at the
 # same point (2.90e-7 mol/s of cyclohexane, 11.8e-5 mol/s of argon purge, both
 # flowing the same way). At this point the wall and the catalyst are fast enough
 # that only the equilibrium constant and the flows set the modelled conversion, so
 # the match rules out much slower ones (0.1 times the printed permeance would give
 # 91 %, 0.03 times the printed rate constant 75 %) and says nothing about faster ones.
-# At the highest feed the model lies above the paper's own markers, 0.80 against
-# 0.71 read by eye from its Figure 4. With the purge run against the feed, a
+# At the highest feed of the paper's Figure 4 and the same purge the model gives 0.80
+# where the marker, read by eye, is at 0.71. With the purge run against the feed, a
 # comparison Itoh, Shindo and Haraya published in 1990, the same model gives 0.93
 # instead of 0.61 at 8e-6 mol/s of purge, and less than co-current flow at 0.5e-6 mol/s.
 #
@@ -210,7 +210,7 @@ claims = Claims(PAGE.split("-")[0])
 # $K_p(473\,\mathrm{K})$ is **reconstructed from the stated equilibrium
 # conversion**: $x_{eq} = 0.187$ at $y_C^0 = 0.197$, 1 atm, all printed numbers.
 # The model runs at a single temperature, so the Arrhenius form is never needed.
-# The author's next paper on this reaction confirms the repair: Itoh, Shindo, Haraya
+# A 1988 paper by the same author and colleagues on this reaction confirms the repair: Itoh, Shindo, Haraya
 # and Hakuta (*J. Chem. Eng. Japan* **21**(4) 399, 1988, Eq. 8) print the same rate
 # law, the same $k$ and $K_B$ and the same prefactor with the argument $-26490/T$,
 # which gives $2.33\times10^{11}$ Pa³ at 473 K. The 1987 line is a misprint of the
@@ -229,8 +229,8 @@ claims = Claims(PAGE.split("-")[0])
 # much better), which is exactly why the three independent statements of
 # co-currency quoted above matter. What *is* illegible on the scan is Figure 4's
 # hand-lettered abscissa exponent ($v_A^0 \times 10^5$ or $10^6$); consistency
-# with the text makes it $\times 10^5$, and nothing on this page depends on
-# reading it.
+# with the text makes it $\times 10^5$, and the comparison with the figure's markers
+# below takes it so.
 #
 # **Deviation convention, used everywhere on this page:**
 # (model − measured)/measured.
@@ -301,9 +301,8 @@ def alpha_h(r_i=RI, r_o=RO):
 # any deviation from it can be quoted. The validation section works that through.
 #
 # Figure 4 also carries experimental markers at other purge rates. They are *not*
-# digitised here: the ranked-validation policy of this gallery takes a stated
-# numerical result over a digitised figure, and the stated result plus two
-# internal identities (below) close the model without any figure work.
+# digitised; some are read by eye (about 0.01) and set beside the model under
+# *Results*. No constant of the model comes from the figure.
 
 # %%
 vals = load_data("itoh-1987-stated-values.csv", page=PAGE)
@@ -356,8 +355,8 @@ X_BAND = (X_MEASURED - 0.0005, X_MEASURED + 0.0005)   # three printed digits
 # $-\Delta H^\circ/R = -24{,}814$ K. That is the most economical diagnosis: one
 # number was mangled in typesetting, and repairing only that number reproduces
 # both the paper's own equilibrium conversion and standard thermodynamics. The 1988
-# paper prints this expression with the argument $-26490$ K, 6 K from the repair; its
-# last table row gives $x_{eq}$ = 0.186. The page keeps the reconstruction from the
+# paper prints this expression with the argument $-26490$ K, 6 K from the repair; the
+# last row of the table below evaluates it and gives $x_{eq}$ = 0.186. The page keeps the reconstruction from the
 # 1987 paper's own $x_{eq}$, 1.2 % higher in $K_p$, which moves the headline
 # conversion by 2e-5.
 
@@ -549,7 +548,7 @@ print(f"  the van 't Hoff value, {K_P_VH / K_P:.2f} times, lies inside: {VH_IN_B
 # for the three feed rates whose curves Figure 4 draws (legend labels 0.29, 0.80,
 # 1.64 × 10⁻⁶ mol/s, printed numbers). The sweep is this page's own computation
 # of the paper's calculated curves: a reproduction, not a validation. The cell after
-# it sets seven of the figure's markers, read by eye, beside the model. Profiles are drawn at the faces, where
+# it sets eight of the figure's markers, read by eye, beside the model. Profiles are drawn at the faces, where
 # first-order upwinding defines them: each interior face carries the value of
 # the cell upstream of it.
 
@@ -620,9 +619,9 @@ print("purge-rate knob.")
 # %%
 # Figure 4 of the paper, READ BY EYE on the 300 dpi page image, about 0.01 in X and
 # 0.1e-5 mol/s in the purge: (u_C0, v_A0) -> (marker, calculated curve). The curve is
-# read at high purge only; at the three low-purge points it runs through the marker.
-FIG4_HIGH = {(0.80e-6, 9.1e-5): (0.89, 0.94), (0.80e-6, 11.8e-5): (0.94, 0.97),
-             (1.64e-6, 9.1e-5): (0.68, 0.72), (1.64e-6, 11.8e-5): (0.71, 0.78)}
+# read where it lies off the marker; at the three points of FIG4_LOW it runs through it.
+FIG4_HIGH = {(0.80e-6, 5.2e-5): (0.78, 0.83), (0.80e-6, 9.1e-5): (0.89, 0.94),
+             (0.80e-6, 11.8e-5): (0.94, 0.97), (1.64e-6, 9.1e-5): (0.68, 0.72), (1.64e-6, 11.8e-5): (0.71, 0.78)}
 FIG4_LOW = {(0.29e-6, 1.2e-5): 0.75, (0.80e-6, 3.2e-5): 0.70, (1.64e-6, 5.2e-5): 0.62}
 FIG4_TOP = (1.64e-6, 11.8e-5)            # highest feed, highest purge
 
@@ -634,7 +633,7 @@ def fig4_model(points, case=CASE, alpha=1.0):
 
 
 def fig4_study(case=CASE, alpha=1.0, alpha_low=0.15):
-    """Model against the readings: high purge, then low purge with alpha_H reduced."""
+    """Model against the readings: marker off the curve, then marker on it, there also with alpha_H reduced."""
     marker, curve = np.array(list(FIG4_HIGH.values())).T
     high = fig4_model(FIG4_HIGH, case, alpha)
     low, low_reduced = fig4_model(FIG4_LOW, case, alpha), fig4_model(FIG4_LOW, case, alpha_low)
@@ -653,10 +652,10 @@ for (u, v), (mk, cu), X in zip(FIG4_HIGH, FIG4_HIGH.values(), F4["high"]):
     tab.append(f"  {u:>9.2e}{v:>10.2e}{mk:>8.2f}{cu:>7.2f}{X:>8.3f}")
 for (u, v), mk, X, Xr in zip(FIG4_LOW, FIG4_LOW.values(), F4["low"], F4["low_reduced"]):
     tab.append(f"  {u:>9.2e}{v:>10.2e}{mk:>8.2f}{'':>7}{X:>8.3f}{Xr:>16.3f}")
-tab += [f"  At the two higher feeds and high purge the model follows the paper's curves to "
+tab += [f"  At the five points with a curve value the model follows the paper's curves to "
         f"{F4['curve_dev']:.2f}",
-        f"  and lies {F4['excess_min']:.2f} to {F4['excess_max']:.2f} above its markers. At low purge "
-        f"it is within {F4['low_dev']:.2f} of them;",
+        f"  and lies {F4['excess_min']:.2f} to {F4['excess_max']:.2f} above its markers. At the three "
+        f"low-purge points it is within {F4['low_dev']:.2f} of the marker;",
         f"  with alpha_H x 0.15 it would be {F4['short_min']:.2f} to {F4['short_max']:.2f} below."]
 print("\n".join(tab))
 
@@ -1110,7 +1109,7 @@ for tag, label in (("", "Eq. 1 as printed"), ("_smooth", f"sqrt(y) -> y/sqrt(y +
 # in the direction of a reconstructed $K_p$ that is too high (0.55 times it would give
 # 0.997), or of a permeance near 0.15 times the printed one. The measurement cannot
 # decide between them, because $1-X$ is a 0.3 % effect on a conversion quoted to three
-# digits. If the reactor is on its ceiling, those digits ask for 0.47 to 0.66 times the
+# digits. Figure 4 at low purge speaks against the second (table under *Results*). If the reactor is on its ceiling, those digits ask for 0.47 to 0.66 times the
 # reconstructed $K_p$, and the van 't Hoff value lies inside that band.
 #
 # At the two higher feeds Figure 4's own markers lie below its curves at high purge:
