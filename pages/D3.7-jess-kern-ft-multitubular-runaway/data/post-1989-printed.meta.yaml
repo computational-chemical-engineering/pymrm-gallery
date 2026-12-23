@@ -23,7 +23,8 @@ acquisition:
 
 conditions: >
   Post et al.'s values for D (gas basis), eq 9 inputs and the Wilke and Chang estimate of
-  Table 5; 'about' and 'of the order of' entries are marked in meaning.
+  Table 5; 'about' and 'of the order of' entries are marked in meaning. Porosity (text and
+  Notation, p. 1113) and rates (Notation) are per volume of catalyst bed, so D is on that basis too.
 
 columns:
   - {name: item, unit: "-", description: "short name"}
