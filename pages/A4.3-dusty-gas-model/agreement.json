@@ -2,7 +2,7 @@
   "page": "A4.3",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -55,7 +55,7 @@
       "value": 2.220446049250313e-16,
       "max": 1e-12,
       "basis": "identity",
-      "note": "zero flux and a finite positive D_C force a flat profile"
+      "note": "zero flux and a finite positive D_C without drift force a flat profile"
     },
     "inert_flux_ratio": {
       "kind": "bound",
@@ -373,6 +373,103 @@
       "kind": "value",
       "value": 0.02054478723282736,
       "rtol": 1e-05
+    },
+    "inert_drift_gap_equal_pairs": {
+      "kind": "bound",
+      "value": 1.965094753586527e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "with equal pair diffusivities eq. (82) is one diffusivity per species plus drift"
+    },
+    "p0_drift_gap_equal_pairs": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "the same identity, centre pressure of the pure-A pellet at Kn = 1"
+    },
+    "inert_unequal_pairs_matrix_kn1": {
+      "kind": "value",
+      "value": 0.8777630668070755,
+      "rtol": 1e-06
+    },
+    "inert_unequal_pairs_drift_kn1": {
+      "kind": "value",
+      "value": 1.1408160409604953,
+      "rtol": 1e-06
+    },
+    "inert_composition_route_gap": {
+      "kind": "bound",
+      "value": 0.002526303279673625,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "discretisation error of the 200-cell pellet at phi = 20 against the grid-free route at full conversion; largest at Kn = 0.1, 6e-5 there on 800 cells"
+    },
+    "uphill_drift_window_lower_10nm": {
+      "kind": "value",
+      "value": 0.5003923196655712,
+      "rtol": 1e-06
+    },
+    "uphill_drift_window_upper_10nm": {
+      "kind": "value",
+      "value": 0.5416185341828522,
+      "rtol": 1e-06
+    },
+    "jackson_general_nu_dev": {
+      "kind": "bound",
+      "value": 0.00036651591032443864,
+      "max": 0.001,
+      "basis": "theory",
+      "note": "Kn times the relative departure is -(nu_B - 1)/2 to first order in 1/Kn; Kn = 1e4"
+    },
+    "p0_scalar_closure_knudsen": {
+      "kind": "value",
+      "value": 1.4142146468370562,
+      "rtol": 1e-06
+    },
+    "p0_scalar_closure_kn1": {
+      "kind": "value",
+      "value": 1.4263794170855006,
+      "rtol": 1e-06
+    },
+    "p0_matrix_kn1": {
+      "kind": "value",
+      "value": 1.1616301107196847,
+      "rtol": 1e-06
+    },
+    "bundle_flux_dev": {
+      "kind": "bound",
+      "value": 5.895284260759581e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "eps/tau multiplies the Knudsen and the viscous term alike"
+    },
+    "viscous_share_of_rise_1um": {
+      "kind": "value",
+      "value": 0.18341539417897182,
+      "rtol": 1e-06
+    },
+    "viscous_share_of_rise_10um": {
+      "kind": "value",
+      "value": 0.6870479136311406,
+      "rtol": 1e-06
+    },
+    "viscous_share_of_rise_100um": {
+      "kind": "value",
+      "value": 0.9562836061495461,
+      "rtol": 1e-06
+    },
+    "viscous_relief_heavy_gas_max": {
+      "kind": "value",
+      "value": 0.020899425386074366,
+      "rtol": 1e-06
+    },
+    "viscous_composition_route_gap": {
+      "kind": "bound",
+      "value": 0.00024216878925653607,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated finite-volume change of p_0 at 1 um against the grid-free route"
     }
   },
   "quoted": {},
@@ -604,6 +701,59 @@
     "uphill_at_equal_end_compositions": [
       "scalar closure: equal end compositions"
     ],
+    "inert_drift_gap_equal_pairs": [
+      "closure without drift in place of the one with drift: inert and pure-A pellets",
+      "eq. (87) off-diagonals x 0.9: scalar form with drift against the matrix"
+    ],
+    "p0_drift_gap_equal_pairs": [
+      "closure without drift in place of the one with drift: inert and pure-A pellets",
+      "eq. (87) off-diagonals x 0.9: scalar form with drift against the matrix"
+    ],
+    "inert_unequal_pairs_matrix_kn1": [
+      "eq. (87) off-diagonals x 0.9: scalar form with drift against the matrix"
+    ],
+    "inert_unequal_pairs_drift_kn1": [
+      "closure without drift in place of the one with drift: inert and pure-A pellets"
+    ],
+    "inert_composition_route_gap": [
+      "eq. (87) off-diagonals x 0.9: scalar form with drift against the matrix"
+    ],
+    "uphill_drift_window_lower_10nm": [
+      "matrix in place of the scalar form with drift: uphill window at 10 nm"
+    ],
+    "uphill_drift_window_upper_10nm": [
+      "matrix in place of the scalar form with drift: uphill window at 10 nm"
+    ],
+    "p0_scalar_closure_knudsen": [
+      "matrix in place of the closure without drift: centre pressure"
+    ],
+    "p0_scalar_closure_kn1": [
+      "matrix in place of the closure without drift: centre pressure"
+    ],
+    "p0_matrix_kn1": [
+      "eq. (87) off-diagonals x 0.9: centre pressure at Kn = 1"
+    ],
+    "jackson_general_nu_dev": [
+      "M_B/M_A = 1 (mass not conserved): departure for nu_B = 2, 3, 4"
+    ],
+    "bundle_flux_dev": [
+      "B0 without the factor eps/tau: flux of a bundle"
+    ],
+    "viscous_share_of_rise_1um": [
+      "eq. (91) 32 -> 8: composition route"
+    ],
+    "viscous_share_of_rise_10um": [
+      "eq. (91) 32 -> 8: composition route"
+    ],
+    "viscous_share_of_rise_100um": [
+      "eq. (91) 32 -> 8: composition route"
+    ],
+    "viscous_relief_heavy_gas_max": [
+      "eq. (91) 32 -> 8: composition route"
+    ],
+    "viscous_composition_route_gap": [
+      "eq. (91) 32 -> 8: composition route"
+    ],
     "symbolic_nonzero_residuals": [
       "D_ji = 2 D_ij in the symbolic sum"
     ],
@@ -621,9 +771,12 @@
     ]
   },
   "rows": {
-    "defined": 41,
-    "recorded": 41
+    "defined": 49,
+    "recorded": 49
   },
+  "rows_missing_only": [
+    "wall term deleted: collocation and grid"
+  ],
   "rows_nan": {
     "collocation_worst_dev": [
       "wall term deleted: collocation and grid"
