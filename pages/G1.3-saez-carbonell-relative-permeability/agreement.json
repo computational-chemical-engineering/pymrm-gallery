@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -227,6 +227,31 @@
       "value": 0.1117283950617284,
       "rtol": 1e-06
     },
+    "t5_exp_min": {
+      "kind": "value",
+      "value": 1.07,
+      "rtol": 1e-06
+    },
+    "t5_exp_max": {
+      "kind": "value",
+      "value": 1.48,
+      "rtol": 1e-06
+    },
+    "t5_calc1": {
+      "kind": "value",
+      "value": 1.81,
+      "rtol": 1e-06
+    },
+    "t5_calc2": {
+      "kind": "value",
+      "value": 2.12,
+      "rtol": 1e-06
+    },
+    "t5_eps_bound_meets_exp": {
+      "kind": "value",
+      "value": 0.14869685956627232,
+      "rtol": 1e-06
+    },
     "t5_printed_n_roots": {
       "kind": "exact",
       "value": 1,
@@ -404,6 +429,13 @@
       "min_margin": 7.550149572247774e-05,
       "note": "thresholded at one reading error beyond the drawn line; margin in decades, the smallest distance of any marker to that threshold (the circle crossed by the lower line sits just inside it, so it is counted with the near markers)"
     },
+    "fig8_n_blobs_beyond": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.016230149572247766,
+      "min_margin": 7.550149572247774e-05,
+      "note": "blobs (cluster rows) whose recorded pixels reach more than one reading error beyond a drawn line; pixels close to a line are masked, which hides a corner of one open triangle"
+    },
     "fig8_dev_max_pct": {
       "kind": "value",
       "value": 54.262426681541974,
@@ -449,6 +481,24 @@
     }
   },
   "quoted": {
+    "t5_corrected_max_sol2_dense": [
+      "1.051"
+    ],
+    "t5_eps_dense": [
+      "0.26"
+    ],
+    "t5_exp_min": [
+      "1.07"
+    ],
+    "t5_exp_max": [
+      "1.48"
+    ],
+    "t5_calc1": [
+      "1.81"
+    ],
+    "t5_calc2": [
+      "2.12"
+    ],
     "fig8_n_readable": [
       "13"
     ]
@@ -672,7 +722,8 @@
     ],
     "t5_exp_min_over_bound_sol1": [
       "porosity floor 0.10 for the densest packing",
-      "Eq. 36 constant 25 for 20"
+      "Eq. 36 constant 25 for 20",
+      "Table 5 Exp. 1.07 read as 1.17 and 1.48 as 1.84"
     ],
     "t5_exp_min_over_bound_sol2": [
       "porosity floor 0.10 for the densest packing",
@@ -694,6 +745,22 @@
     "t5_eps_needed_for_calc1_upper": [
       "Eq. 36 constant 25 for 20",
       "Calc. 1.81 read as 1.18"
+    ],
+    "t5_exp_min": [
+      "Table 5 Exp. 1.07 read as 1.17 and 1.48 as 1.84"
+    ],
+    "t5_exp_max": [
+      "Table 5 Exp. 1.07 read as 1.17 and 1.48 as 1.84"
+    ],
+    "t5_calc1": [
+      "Calc. 1.81 read as 1.18"
+    ],
+    "t5_calc2": [
+      "Calc. 2.12 read as 2.21"
+    ],
+    "t5_eps_bound_meets_exp": [
+      "Eq. 36 constant 25 for 20",
+      "Table 5 Exp. 1.07 read as 1.17 and 1.48 as 1.84"
     ],
     "t5_printed_n_roots": [
       "Calc. 1.81 read as 1.18"
@@ -752,7 +819,8 @@
     ],
     "t5_margin_halfunits_sol1": [
       "porosity floor 0.10 for the densest packing",
-      "Eq. 36 constant 25 for 20"
+      "Eq. 36 constant 25 for 20",
+      "Table 5 Exp. 1.07 read as 1.17 and 1.48 as 1.84"
     ],
     "t5_margin_halfunits_sol2": [
       "porosity floor 0.10 for the densest packing",
@@ -787,6 +855,9 @@
       "Figure 8 band read at +-10 %",
       "Figure 8 marker centres 2 px low"
     ],
+    "fig8_n_blobs_beyond": [
+      "Figure 8 band read at +-10 %"
+    ],
     "fig8_dev_max_pct": [
       "Figure 8 marker centres 2 px low",
       "Figure 8 solid diagonal read 3 px low"
@@ -818,8 +889,8 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 34,
+    "recorded": 34
   },
   "rows_nan": {
     "t5_printed_eps": [

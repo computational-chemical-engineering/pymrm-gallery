@@ -7028,11 +7028,12 @@ models:
     title: "Sáez and Carbonell: trickle-flow holdup and pressure drop from relative permeabilities"
     description: >
       Two saturation-only relative permeabilities in the two-fluid momentum
-      balances give liquid holdup and pressure drop together. The page re-derives
-      the chain to the printed holdup and pressure-drop equations, solves the
-      coupled pair over a flow sweep, recomputes the surfactant ratios of Table 5
-      and the printed statistics, and counts the digitised Figure 8 markers
-      against the band the text says holds them.
+      balances give liquid holdup and pressure drop in trickle flow together. The
+      derivation holds and the printed mean deviations agree with one another, but
+      the printed surfactant effect of Table 5 does not follow from the model: with a
+      missing factor restored, the model gives a smaller effect than all eight
+      measurements. The page also solves the coupled pair over a flow sweep and counts the digitised
+      Figure 8 markers against the band the text says holds them.
     section: G
     status: published
     page: pages/G1.3-saez-carbonell-relative-permeability/
