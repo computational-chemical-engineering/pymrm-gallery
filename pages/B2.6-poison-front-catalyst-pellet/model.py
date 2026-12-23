@@ -14,7 +14,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 import numpy as np
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.linalg import solve_banded
 from scipy.optimize import brentq, minimize, minimize_scalar
 from scipy.sparse import eye_array, kron
@@ -75,6 +75,10 @@ class Config:
     fig5_exchanged: bool = False
     shared_refit: bool = True
     shared_at_low: bool = False
+    matched_rate: bool = True
+    reading_scale: float = 1.0
+    curve1_shift: float = 0.0
+    edge_factor: float = 1.0
 
 
 C0 = Config()
@@ -564,6 +568,8 @@ def study_source(cfg, data):
     out["c8_front_min"], out["c8_front_max"] = front.min(), front.max()
     bound = np.array([R_MAX * np.sqrt(k["kD"] * a * 8900.0 / k["DJ"]) for k, a in zip(q, AJ)])
     out["phi_bound"], out["c9_bound"] = bound, bound.max()
+    low = np.array([R_PELLET * np.sqrt(k["kD"] * a * cfg.rho * cfg.dj_cut / k["DJ"]) for k, a in zip(q, AJ)])
+    out["phi_low_dj_min"], out["phi_low_dj_max"] = low.min(), low.max()  # phi_J with D_J divided by dj_cut
     fig6 = data["fig6"]
     dev = {}
     for rho in (1000.0, 1500.0, 2500.0):
@@ -984,7 +990,7 @@ def fresh_from_figures(cfg, data):
     Returns
     -------
     dict
-        run to the array of factors; ``"t0"`` the factor from the symbol at t = 0 of run 4, where the activity is 1.
+        run to the array of factors and ``("time", run)`` to their times (min); ``"t0"`` the factor from the symbol at t = 0 of run 4, where the activity is 1.
     """
     out = {}
     for i in RUNS:
@@ -994,6 +1000,7 @@ def fresh_from_figures(cfg, data):
         act = np.interp(t, *data["fig4"][i, cfg.fig4_quantity], left=np.nan, right=np.nan)
         ok = (u > 0.03) & (act > 0.05)
         out[i] = fac(u[ok], act[ok])
+        out["time", i] = t[ok]
     out["t0"] = fac(U_FRESH_346, 1.0)  # q is that of run 4, the last of RUNS
     return out
 
@@ -1025,11 +1032,11 @@ def study_fresh(cfg, data):
     dict
         ``factors`` of :func:`fresh_from_figures`; ``at[i]`` the named factors (low, median, high and, for run 4, t0);
         ``ratio[i, name, w]`` the ratio of the scores; ``turned[w]`` how many points of run 4 give a rate at which
-        one type scores lower.
+        one type scores lower, ``below[w]`` which ones.
     """
     fac = fresh_from_figures(cfg, data)
     if cfg.fresh_as_printed:
-        fac = {k: np.ones_like(v) for k, v in fac.items()}
+        fac = {k: v if isinstance(k, tuple) else np.ones_like(v) for k, v in fac.items()}
 
     def ratio(i, kw, w):
         return refit_rate(i, 1.0, 1.0, kw, data["obs"][i], w) / refit_rate(i, cfg.gamma, cfg.f, kw, data["obs"][i], w)
@@ -1037,8 +1044,9 @@ def study_fresh(cfg, data):
     at = {i: dict(low=fac[i].min(), median=np.median(fac[i]), high=fac[i].max()) for i in RUNS}
     at[3]["t0"] = fac["t0"]
     out = {(i, k, w): ratio(i, x, w) for i in RUNS for k, x in at[i].items() for w in "ab"}
-    turned = {w: sum(ratio(3, x, w) < 1 for x in fac[3]) for w in "ab"}
-    return dict(factors=fac, at=at, ratio=out, turned=turned)
+    below = {w: np.array([ratio(3, x, w) < 1 for x in fac[3]]) for w in "ab"}
+    turned = {w: int(b.sum()) for w, b in below.items()}
+    return dict(factors=fac, at=at, ratio=out, turned=turned, below=below)
 
 
 def study_fresh_front(data, fresh):
@@ -1076,7 +1084,7 @@ def study_refit(cfg, data, fresh):
     return dict(two=two, fresh=at_fresh, sites=sites)
 
 
-def refit_shared(kw, obs, w, refit=True, gamma=C0.gamma, f=C0.f):
+def refit_shared(kw, obs, w, refit=True, gamma=C0.gamma, f=C0.f, starts=((0.25, 0.5), (0.8, 0.15))):
     """The two-type law with one gamma and one f for both runs and a poison rate per run: four constants for two runs.
 
     Minimises the sum over the runs of the score over the score with the printed gamma and f, at ``kw[i]`` times the
@@ -1098,7 +1106,7 @@ def refit_shared(kw, obs, w, refit=True, gamma=C0.gamma, f=C0.f):
 
     fun = lambda z: sum(v / base[i] for i, v in scores(z).items())
     runs = []
-    for g, x in ((0.25, 0.5), (0.8, 0.15)):
+    for g, x in starts:
         z = [np.log(g / (1 - g)), np.log(x), np.log(100.0), np.log(100.0)]
         for _ in range(2):  # a restart, because one simplex can stall in four dimensions
             r = minimize(fun, z, method="Nelder-Mead", options=dict(maxiter=6000, maxfev=6000, xatol=1e-7, fatol=1e-13))
@@ -1134,6 +1142,158 @@ def study_shared(cfg, data, fresh):
 def front_over_shared(profile, shared, i, w, deltas):
     """Lowest score of one type with a front (phi_J and Da refitted to the run) over the shared two-type score."""
     return min(z[1] for d in deltas for z in profile[i][d, w]) / shared["two"]["median", w, i]
+
+
+def matched_profile(i, obs, kw, phi, deltas=(0.3, 1.0), n_exp=384, n_solve=64, n_table=14, cfg=C0):
+    """One type of sites whose FRESH pellet has ``kw`` times the printed rate, whatever its diffusion resistance.
+
+    The intrinsic rate is raised for each value of ``Da delta`` until the fresh pellet gives the exit benzene of the
+    law (39) at ``kw`` times the printed constant. Values of ``Da delta`` with no such pellet, or with phi_B above
+    ``cfg.phi_b_max`` (wall layer thinner than 2 of the 400 cells), are left out of the scan. Benzene is solved at
+    ``n_solve`` exposures and interpolated (monotone cubic in ln u) to ``n_exp``, because at large Da the steep end of the
+    breakthrough lies between few exposures.
+
+    Returns
+    -------
+    dict
+        ``(delta, weight)`` to (lowest score over Da, that Da, label of :func:`refine`).
+    """
+    q, grid = constants(i), da_grid(phi)
+    target = exit_flat(1.0, q["kappa"], q["M"] * kw)
+    fresh, sharp = pellet(1, 400), np.isinf(phi)
+    if sharp:
+        x, at = sharp_radii(n_solve), 1 - sharp_radii(n_exp)
+        p, here = pellet(x.size, 400), 1 - x
+        f3 = p.x_f**3
+        s = np.clip((x[:, None] ** 3 - f3[:-1]) / np.diff(f3), 0, 1)
+    else:
+        p, here, _, _, s = poison_table(phi, n_solve, cells(phi))
+        at = exposures(phi, n_exp)
+    nodes, logs = [], []
+    for y in np.geomspace(grid[0] * min(deltas), grid[-1] * max(deltas), n_table):
+        b2 = lambda m: m * (3.0 if sharp else phi**2) / y
+        m_of = lambda z: q["M"] * np.exp(z)
+        gap = lambda z: fresh.benzene(np.ones((1, 400)), b2(m_of(z)), q["kappa"], m_of(z))["surface"][0] - target
+        if gap(12.0) > 0:
+            continue
+        m = m_of(brentq(gap, -3.0, 12.0, xtol=1e-6))
+        if np.sqrt(b2(m)) > cfg.phi_b_max:
+            continue
+        u = p.benzene(s, b2(m), q["kappa"], m)["surface"]
+        nodes.append(y)
+        if sharp:  # the used-up pellet closes the curve
+            logs.append(np.r_[PchipInterpolator(np.r_[here, 1.0], np.log(np.r_[u, 1.0]))(at), 0.0, 0.0])
+        else:
+            logs.append(PchipInterpolator(np.log(here), np.log(u))(np.log(at)))
+    spline = CubicSpline(np.log(nodes), np.array(logs))
+    out = {}
+    for d in deltas:
+        def scores(da):
+            t, c = poison_curve(i, da, phi, n_exp=n_exp)
+            j, b = misfit(np.c_[t, c, np.exp(spline(np.log(max(da * d, nodes[0]))))], obs)
+            return b + CJ0[i] / CB0[i] * j, b + j
+        g = grid[grid * d >= nodes[0] * (1 - 1e-12)]
+        v = np.array([scores(da) for da in g])
+        for k, w in enumerate("ab"):
+            out[d, w] = refine(lambda da: scores(da)[k], g, v[:, k], keep=4)
+    return out
+
+
+MATCHED_PHIS = (3.0, 8.0, np.inf)
+
+
+def study_matched(data, fresh):
+    """Lowest scores of one type with a front whose fresh pellet has the median rate of the figures: run, phi_J, delta, weight."""
+    return {(i, phi, *k): v for i in RUNS for phi in MATCHED_PHIS
+            for k, v in matched_profile(i, data["obs"][i], float(fresh["at"][i]["median"]), phi).items()}
+
+
+def matched_ratios(matched, shared, i, w):
+    """phi_J to the lowest score (delta 0.3 and 1) over that of two types with the shared site constants."""
+    return {phi: min(matched[i, phi, d, w][0] for d in (0.3, 1.0)) / shared["two"]["median", w, i] for phi in MATCHED_PHIS}
+
+
+READING = (0.7, 0.004)  # min and ordinate: the reading errors of the sidecars of Figs. 2 and 3
+
+
+def study_reading(data, fresh, scale=1.0, draws=16, seed=3):
+    """The front over the shared two-type fit at 413 K (weights a) when every point is moved by a random reading error.
+
+    Normal errors with the standard deviations ``READING`` times ``scale``; the fresh rate stays at the median of the
+    figures. Both models are refitted to each draw, the two-type law from one start near its fit to the points themselves.
+
+    Returns
+    -------
+    ndarray
+        One ratio per draw.
+    """
+    kw = {i: float(fresh["at"][i]["median"]) for i in RUNS}
+    cfg = replace(C0, kw_factor=kw[0])
+    family = [Family(0, phi, (0.3, 1.0), cfg) for phi in (8.0, 20.0, np.inf)]
+    rng = np.random.default_rng(seed)
+
+    def lowest(fam, d, obs):
+        g = da_grid(fam.phi, 150)
+        f = lambda da: fam.scores(da, d, obs)[0]
+        return refine(f, g, [f(da) for da in g], keep=3)[0]
+
+    out = []
+    for _ in range(draws):
+        obs = {i: tuple(o + scale * np.vstack([rng.normal(0, e, o.shape[1]) for e in READING]) for o in data["obs"][i]) for i in RUNS}
+        out.append(min(lowest(fam, d, obs[0]) for fam in family for d in (0.3, 1.0)) / refit_shared(kw, obs, "a", starts=((0.86, 0.05),))[2][0])
+    return np.array(out)
+
+
+def study_curve1(cfg, data):
+    """Curve 1 of Fig. 2, the authors' own two-type curve (DIGITISED), against the points and against Table 3.
+
+    Between the first and the last read of the curve; a monotone cubic runs through the 12 reads.
+
+    Returns
+    -------
+    dict
+        run to ``n`` points, ``drawn`` and ``table3`` (rms deviation of the measured benzene from the drawn curve and from the
+        two-type curve of Table 3), ``gap`` and ``above`` (rms and largest value of drawn minus Table 3 at the reads), ``factor`` on
+        k_w that brings the Table 3 curve closest to the drawn one and ``left``, the rms that remains.
+    """
+    out = {}
+    for i in RUNS:
+        t, u = data["curve1"][i]
+        t = t + cfg.curve1_shift
+        tm, um = data["obs"][i][1]
+        ok = (tm >= t[0]) & (tm <= t[-1])
+        rms = lambda y: float(np.sqrt(np.mean(y**2)))
+        table3 = lambda at, kw=1.0: np.interp(at, *curve_two_type(i, replace(cfg, kw_factor=kw)).T[[0, 2]])
+        r = minimize_scalar(lambda z: rms(table3(t, np.exp(z)) - u), bounds=(-1.0, 0.5), method="bounded", options=dict(xatol=1e-8))
+        out[i] = dict(n=int(ok.sum()), drawn=rms(PchipInterpolator(t, u)(tm[ok]) - um[ok]), table3=rms(table3(tm[ok]) - um[ok]),
+                      gap=rms(u - table3(t)), above=float((u - table3(t)).max()), factor=float(np.exp(r.x)), left=float(r.fun))
+    return out
+
+
+def study_edges(cfg):
+    """The activity (first-order reactant, fixed surface concentration) of the limit laws at the 5 % edges of the poisoned fraction.
+
+    Returns
+    -------
+    dict
+        ``shell[phi_B]`` the largest error of a sharp shell at equal exposure, phi_J = 33.1; ``uniform[phi_B]`` that of the
+        uniform law at phi_J = 1.8.
+    """
+    out = dict(shell={}, uniform={})
+    for kind, phi, moduli in (("shell", 33.1, (5.0, 20.0)), ("uniform", 1.8, (1.0, 5.0, 20.0, 50.0))):
+        phi *= cfg.edge_factor
+        th = exposures(phi, 40)
+        p, one = pellet(th.size, 800), pellet(1, 800)
+        s = p.poison(phi, th)["s"]
+        for pb in moduli:
+            fresh = one.benzene(np.ones((1, 800)), pb**2, 0.0)["rate"][0]
+            act = p.benzene(s, pb**2, 0.0)["rate"] / fresh
+            if kind == "shell":
+                law = sharp_front_activity(np.clip(core_radius(th, phi), 1e-6, 1 - 1e-9), pb)
+            else:
+                law = p.benzene(np.repeat(np.exp(-th)[:, None], 800, 1), pb**2, 0.0)["rate"] / fresh
+            out[kind][pb] = float(np.abs(act - law).max())
+    return out
 
 
 def sharp_front_activity(x, phi_b):
@@ -1207,7 +1367,7 @@ def claims_from(cfg, only, data, check, base):
     """Claim values of the studies in ``only`` under ``cfg``.
 
     ``base`` holds the results of the slow studies (``scan``, ``grid``, ``apparent``, ``hydrogen``, ``free``, ``fresh``,
-    ``fresh_front``, ``refit``, ``shared``), which break rows reuse: a defect of the two-type model or of the data treatment does not change them.
+    ``fresh_front``, ``refit``, ``shared``, ``matched``, ``reading``), which break rows reuse: a defect of the two-type model or of the data treatment does not change them.
     """
     D = {}
     pick = lambda r, *names: D.update({k: float(r[k]) for k in names if k in r})
@@ -1219,7 +1379,7 @@ def claims_from(cfg, only, data, check, base):
         pick(study_half(cfg), "c7_uniform", "c7_sharp", "c7_phi")
     if "source" in only:
         r = study_source(cfg, data)
-        pick(r, "c8_front_min", "c8_front_max", "c9_bound", "c10_dev", "c11_dev", "c15_change")
+        pick(r, "c8_front_min", "c8_front_max", "c9_bound", "c10_dev", "c11_dev", "c15_change", "phi_low_dj_min", "phi_low_dj_max")
         D |= {"c11_aj_413": r["ads"][0], "c11_aj_346": r["ads"][3]}
     if "models" in only:
         for (i, name), v in study_models(cfg, data).items():
@@ -1266,7 +1426,12 @@ def claims_from(cfg, only, data, check, base):
             prof = {i: {(d, w): v for (j, d, w), v in base["scan"]["profile"].items() if j == i} for i in RUNS}
         D |= {f"kwfig_front_{w}_{int(T[i])}": front_gain(prof, i, w) for i in RUNS for w in "ab"}
     if "shared" in only:
-        r = base["shared"] if cfg == C0 else study_shared(cfg, data, base["fresh"])
+        r = base["shared"] if cfg == replace(C0, matched_rate=cfg.matched_rate) else study_shared(cfg, data, base["fresh"])
+        table = base["matched"] if cfg.matched_rate else {(i, z[0], d, w): z[1:] for i in RUNS for (d, w), prof in base["fresh_front"][i].items() for z in prof}
+        for i in RUNS:
+            for w in "ab":
+                D[f"matched_{w}_{int(T[i])}"] = min(matched_ratios(table, r, i, w).values())
+        D["matched_sharp_a_413"] = matched_ratios(table, r, 0, "a")[np.inf]
         for w in "ab":
             for rate, tag in (("median", ""), ("top", "top_")):
                 D |= {f"shared_ratio_{tag}{w}_{int(T[i])}": r["ratio"][rate, w, i] for i in RUNS}
@@ -1276,6 +1441,18 @@ def claims_from(cfg, only, data, check, base):
             for i in RUNS:
                 D[f"shared_front_ratio_{w}_{int(T[i])}"] = front_over_shared(base["fresh_front"], r, i, w, (0.3, 1.0))
                 D[f"shared_front_stress_{w}_{int(T[i])}"] = front_over_shared(base["fresh_front"], r, i, w, (0.1,))
+    if "reading" in only:
+        r = base["reading"] if cfg == C0 else study_reading(data, base["fresh"], cfg.reading_scale, draws=4)
+        D |= {"reading_low_413": float(r.min()), "reading_high_413": float(r.max())}
+    if "curve1" in only:
+        for i, v in study_curve1(cfg, data).items():
+            t = int(T[i])
+            D |= {f"curve1_drawn_rms_{t}": v["drawn"], f"curve1_table3_rms_{t}": v["table3"], f"curve1_left_{t}": v["left"]}
+            if i == 3:
+                D |= {"curve1_above_346": v["above"], "curve1_factor_346": v["factor"]}
+    if "edges" in only:
+        r = study_edges(cfg)
+        D |= {"edge_shell_phiB5": r["shell"][5.0], "edge_shell_phiB20": r["shell"][20.0], "edge_uniform_max": max(r["uniform"].values())}
     if "refit" in only:
         r = base["refit"] if cfg == C0 else study_refit(cfg, data, base["fresh"])
         D |= {f"refit_two_{w}_{int(T[i])}": v for (i, w), v in r["two"].items()}

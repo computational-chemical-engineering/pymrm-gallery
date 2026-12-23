@@ -3868,7 +3868,7 @@ models:
       container: "Chemical Papers 41(3), 375-393"
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 4, method: digitised, status: complete}
-    related: [B1.1, B2.2, B2.3, B3.1, B2.4]
+    related: [B1.1, B2.2, B2.3, B3.1, B2.4, B3.2, B3.4]
 
   - id: B3.2
     slug: grain-model

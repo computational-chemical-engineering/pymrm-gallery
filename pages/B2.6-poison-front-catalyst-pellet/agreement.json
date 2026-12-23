@@ -669,6 +669,83 @@
       "basis": "chosen",
       "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
     },
+    "edge_uniform_max": {
+      "kind": "bound",
+      "value": 0.04879924371232708,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "activity error of the uniform law at phi_J = 1.8, phi_B 1 to 50, first order"
+    },
+    "phi_low_dj_min": {
+      "kind": "value",
+      "value": 2.210019499530443,
+      "rtol": 0.001
+    },
+    "phi_low_dj_max": {
+      "kind": "value",
+      "value": 2.9394895452707765,
+      "rtol": 0.001
+    },
+    "curve1_drawn_rms_413": {
+      "kind": "value",
+      "value": 0.0367558946289612,
+      "rtol": 0.001
+    },
+    "curve1_table3_rms_413": {
+      "kind": "value",
+      "value": 0.06445000973582113,
+      "rtol": 0.001
+    },
+    "curve1_left_413": {
+      "kind": "value",
+      "value": 0.026089260559753785,
+      "rtol": 0.001
+    },
+    "curve1_drawn_rms_346": {
+      "kind": "value",
+      "value": 0.05645790842851847,
+      "rtol": 0.001
+    },
+    "curve1_table3_rms_346": {
+      "kind": "value",
+      "value": 0.08623598707535686,
+      "rtol": 0.001
+    },
+    "curve1_left_346": {
+      "kind": "value",
+      "value": 0.00739309863618511,
+      "rtol": 0.001
+    },
+    "curve1_above_346": {
+      "kind": "value",
+      "value": 0.07787333285704451,
+      "rtol": 0.001
+    },
+    "curve1_factor_346": {
+      "kind": "value",
+      "value": 0.887863602520085,
+      "rtol": 0.001
+    },
+    "edge_shell_phiB5": {
+      "kind": "value",
+      "value": 0.1006459223174122,
+      "rtol": 0.001
+    },
+    "edge_shell_phiB20": {
+      "kind": "value",
+      "value": 0.26965117194342036,
+      "rtol": 0.001
+    },
+    "reading_low_413": {
+      "kind": "value",
+      "value": 0.6871574285399006,
+      "rtol": 0.01
+    },
+    "reading_high_413": {
+      "kind": "value",
+      "value": 1.3109945116179116,
+      "rtol": 0.01
+    },
     "kwfig_low_413": {
       "kind": "value",
       "value": 0.4700532914451392,
@@ -782,6 +859,31 @@
     "kwfig_front_a_346": {
       "kind": "value",
       "value": 1.0036379823253982,
+      "rtol": 0.002
+    },
+    "matched_a_413": {
+      "kind": "value",
+      "value": 1.3868435823330398,
+      "rtol": 0.002
+    },
+    "matched_b_413": {
+      "kind": "value",
+      "value": 3.4782984324748663,
+      "rtol": 0.002
+    },
+    "matched_a_346": {
+      "kind": "value",
+      "value": 5.197897137670807,
+      "rtol": 0.002
+    },
+    "matched_b_346": {
+      "kind": "value",
+      "value": 4.31287907079202,
+      "rtol": 0.002
+    },
+    "matched_sharp_a_413": {
+      "kind": "value",
+      "value": 1.4404633554449437,
       "rtol": 0.002
     },
     "shared_ratio_top_a_413": {
@@ -1110,6 +1212,16 @@
       "panels of Fig. 3 as captioned",
       "sensitivity: P_H = P in the main reaction"
     ],
+    "phi_low_dj_min": [
+      "D_J,inf 1000 times smaller",
+      "sensitivity: insensitivity tested with D_J/1000 instead of D_J/100",
+      "sensitivity: density 1000 instead of 1500 kg/m3"
+    ],
+    "phi_low_dj_max": [
+      "D_J,inf 1000 times smaller",
+      "sensitivity: insensitivity tested with D_J/1000 instead of D_J/100",
+      "sensitivity: density 1000 instead of 1500 kg/m3"
+    ],
     "fresh_exit_413": [
       "sensitivity: P_H = P in the main reaction"
     ],
@@ -1281,6 +1393,34 @@
     "fig5_front_wins_shared_b": [
       "axes of Fig. 5 exchanged",
       "poisoned instead of free fraction in Fig. 5"
+    ],
+    "curve1_drawn_rms_413": [
+      "curve 1 of Fig. 2 read 5 min late"
+    ],
+    "curve1_table3_rms_413": [
+      "two-type model with gamma = f = 1 (one type)"
+    ],
+    "curve1_left_413": [
+      "two-type model with gamma = f = 1 (one type)",
+      "curve 1 of Fig. 2 read 5 min late"
+    ],
+    "curve1_drawn_rms_346": [
+      "curve 1 of Fig. 2 read 5 min late"
+    ],
+    "curve1_table3_rms_346": [
+      "two-type model with gamma = f = 1 (one type)"
+    ],
+    "curve1_left_346": [
+      "two-type model with gamma = f = 1 (one type)",
+      "curve 1 of Fig. 2 read 5 min late"
+    ],
+    "curve1_above_346": [
+      "two-type model with gamma = f = 1 (one type)",
+      "curve 1 of Fig. 2 read 5 min late"
+    ],
+    "curve1_factor_346": [
+      "two-type model with gamma = f = 1 (one type)",
+      "curve 1 of Fig. 2 read 5 min late"
     ],
     "fig5_two_run1": [
       "two-type model with gamma = f = 1 (one type)",
@@ -1525,6 +1665,31 @@
     "shared_front_ratio_b_346": [
       "the same, and two types at the rate of the lowest point"
     ],
+    "matched_a_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point",
+      "intrinsic rate of the front not raised, so its fresh pellet is slower than the figures"
+    ],
+    "matched_b_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point",
+      "intrinsic rate of the front not raised, so its fresh pellet is slower than the figures"
+    ],
+    "matched_a_346": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point",
+      "intrinsic rate of the front not raised, so its fresh pellet is slower than the figures"
+    ],
+    "matched_b_346": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point",
+      "intrinsic rate of the front not raised, so its fresh pellet is slower than the figures"
+    ],
+    "matched_sharp_a_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point",
+      "intrinsic rate of the front not raised, so its fresh pellet is slower than the figures"
+    ],
     "shared_ratio_top_a_413": [
       "sensitivity: printed gamma and f kept instead of the shared refit",
       "the same, and two types at the rate of the lowest point"
@@ -1580,10 +1745,25 @@
     "shared_front_stress_b_346": [
       "sensitivity: printed gamma and f kept instead of the shared refit",
       "the same, and two types at the rate of the lowest point"
+    ],
+    "reading_low_413": [
+      "sensitivity: reading errors doubled, 4 draws"
+    ],
+    "reading_high_413": [
+      "sensitivity: reading errors doubled, 4 draws"
+    ],
+    "edge_uniform_max": [
+      "sensitivity: activity of the limit laws at twice the edge moduli"
+    ],
+    "edge_shell_phiB5": [
+      "sensitivity: activity of the limit laws at twice the edge moduli"
+    ],
+    "edge_shell_phiB20": [
+      "sensitivity: activity of the limit laws at twice the edge moduli"
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 31,
+    "recorded": 31
   }
 }
