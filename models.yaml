@@ -4753,12 +4753,14 @@ models:
     title: "Ethene epoxidation selectivity over silver (Borman and Westerterp)"
     description: >
       Do the selectivity conclusions of Borman and Westerterp (1995) follow from
-      their preferred model III with the printed Table 6? Not as printed: the
-      model gives 99.6 <!-- claim: sigma_T_F1_pct --> % selectivity where the
-      authors' own calculated curves lie far lower. One factor of
+      their preferred model III with the printed Table 6? At the composition of
+      their Figure 6 the directions do: CO2 raises the selectivity, ethene oxide
+      and temperature lower it. The level does not: the model gives
+      99.6 <!-- claim: sigma_T_F1_pct --> % where the authors' own calculated
+      curves lie at 66 <!-- claim: fig6_curves_min_pct --> to
+      75 <!-- claim: fig6_curves_max_pct --> %. One factor of
       112.8 <!-- claim: F_fig6 --> on the combustion rate constant reproduces all
-      three curves of their Figure 6; the trend signs and the fall of selectivity
-      with temperature hold for any factor.
+      three curves of that figure.
     section: C
     status: published
     tier: T1
