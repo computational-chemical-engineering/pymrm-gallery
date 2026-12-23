@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -379,6 +379,11 @@
       "kind": "value",
       "value": 3.2,
       "rtol": 1e-06
+    },
+    "x_run_pct": {
+      "kind": "value",
+      "value": 27.577714592603954,
+      "rtol": 0.0001
     },
     "A_d_low": {
       "kind": "value",
@@ -939,6 +944,9 @@
       "chords uniform in angle instead of in offset"
     ],
     "c8_A_run": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "x_run_pct": [
       "chords uniform in angle instead of in offset"
     ],
     "noise_short_out": [

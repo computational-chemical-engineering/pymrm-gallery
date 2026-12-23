@@ -1067,7 +1067,7 @@ def claim_values(R):
         "normal_gain_pct": lambda q: 100 * q["normal_flux_gain"], "normal_p": lambda q: q["normal_p5"],
         "excess_single_pct": lambda q: 100 * q["excess_single"], "excess_chords_pct": lambda q: 100 * q["excess_chords"],
         "c7_spread_pct": lambda q: 100 * (q["n_chords"].I / q["n_single"].I - 1), "c8_A": lambda q: q["A_level"],
-        "c8_A_value": lambda q: q["A_level"], "c8_A_run": lambda q: q["A_run"], "A_d_low": lambda q: q["A_d_lo"], "A_d_high": lambda q: q["A_d_hi"],
+        "c8_A_value": lambda q: q["A_level"], "c8_A_run": lambda q: q["A_run"], "x_run_pct": lambda q: 100 * q["X_long_last"], "A_d_low": lambda q: q["A_d_lo"], "A_d_high": lambda q: q["A_d_hi"],
         "tilt_air_deg": lambda q: q["tilt_air"], "c8_A_long": lambda q: q["A_long"], "c8_dQ": lambda q: q["dQ"],
         "c9_base_pct": lambda q: q["flux_base"], "c10_laminar_value": lambda q: q["c10_laminar"],
         "c13_hi": lambda q: q["c13_hi"], "c15_low_value": lambda q: q["c15_low"],

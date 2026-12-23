@@ -270,9 +270,9 @@ say("**An actinometer, a solution of known quantum yield, measures the light tha
     "equal at all their concentrations. Equal fluxes do not prove that flux. In their round channel every ray has its own length; with "
     "that spread kept and the mean length fitted, the same printed table fits as well and the flux is <<g:.1f>> % higher. The table cannot "
     "choose between the two models, because over its absorbances (<<a1:.2f>> to <<a2:.2f>> across the channel diameter) they predict the same "
-    "conversions within the scatter of the replicates. For one run at an absorbance of <<A:.1f>> or more and residence times of <<t0:.0f>> to <<t1:.0f>> s, "
-    "the fluxes from the two fitted models differ by less than <<gl:g>> %.**",
-    g=D0["c3_gain_pct"], A=B["A_run"], a1=B["A_d_lo"], a2=B["A_d_hi"], t0=C0.times_long[0], t1=C0.times_long[-1], gl=100 * C0.gap_level)
+    "conversions within the scatter of the replicates. For one run at an absorbance of <<A:.1f>> or more and a conversion of <<xr:.0f>> % or less (<<t0:.0f>> to <<t1:.0f>> s with the light of their table), "
+    "the fluxes from the two fitted models differ by about <<gl:g>> % or less.**",
+    g=D0["c3_gain_pct"], A=B["A_run"], xr=100 * B["X_long_last"], a1=B["A_d_lo"], a2=B["A_d_hi"], t0=C0.times_long[0], t1=C0.times_long[-1], gl=100 * C0.gap_level)
 
 # %% [markdown]
 # ### The paper's path recovered, with its interval
@@ -317,7 +317,7 @@ say("**5 % is the gap between one path and the chords, both fitted.** The ratio 
     "so these runs do not tell them apart. The numerical column with the DIGITISED spectrum gives the same verdict: <<np:.4f>> cm (print 0.0889) and a ratio of <<nr:.4f>>; "
     "there the chords with a normal beam give <<ng:.1f>> % more than one fitted path (p = <<n5:.2f>> on their own). "
     "The preference for the chords comes from the geometry and not from the fit: \"the distance travelled by each ray depends on its entry "
-    "point relative to the center of the circle\" (p. 5, Fig. 3a), and one average path is exact only at small absorbance.",
+    "point relative to the center of the circle\" (p. 5, Fig. 3a), and one average path gives the light absorbed over the chords only in the limits of small absorbance and of complete absorption.",
     r=B["c3_ratio"], u=B["c3_unweighted"], a=B["c3_drop"].min(), b=B["c3_drop"].max(), c=B["corner_ratio"][0], d=B["corner_ratio"][1],
     e1=DATA["c0"][0] * 1e4, e2=DATA["c0"][-1] * 1e4, g=np.ceil(B["c4_gap"] * 100) / 100, s=100 * B["s_rel"], np=B["n_single"].p, nr=B["c7_ratio"],
     ng=100 * (B["n_normal"][1] / B["n_single"].I - 1), n5=B["n_normal"][3])
@@ -409,6 +409,7 @@ _add = [B["added"](m) for m in _mM]
 say("**One run.** The flux of one run differs between the two fitted models by 3, 2 and 1 % at absorbances of <<a3:.2f>>, <<a2:.2f>> and <<a1:.2f>> over the diameter, and by less beyond (computed up to 20), for residence times of 3 to 33 s. "
     "The highest absorbance used in the paper is <<am:.2f>> over the diameter, where the difference is <<g0:.1f>> %. "
     "So: **measure one run at an absorbance of at least <<A:.1f>> over the diameter, with residence times of 33 to 330 s**, where the conversion reaches <<x3:.0f>> %. "
+    "These times belong to the light of Table 2. With another light source keep the conversion and not the times: a brighter one needs shorter times. "
     "At 3 to 33 s an absorbance of <<a2:.2f>> is enough for the same gap, but the conversion is then at most <<x:.1f>> %. "
     "In concentration the rule is <<mM:.2f>> mM, which contains the CHOSEN $\\varepsilon_{avg}$.",
     a3=B["A_levels"][0.03], a2=B["A_level"], a1=B["A_levels"][0.01], am=B["A_d_hi"], g0=100 * B["gap"](B["A_d_hi"]), A=B["A_run"],
@@ -441,7 +442,7 @@ say("**Use the long residence times.** At 3 to 33 s and an absorbance of <<as:.1
     "**What it costs.** The paper calls 25 × 10⁻⁴ M difficult to use because of the on-line detection (SI p. 13). In its 0.0730 cm flow cell <<mM:.2f>> mM reads an absorbance of about <<cell:.2f>> (788.9 per M, SI Fig. S3), "
     "and for the open form at 268 nm the same cell already reads <<l1:.0f>> and <<l2:.0f>> % low at absorbances of <<b1:.2f>> and <<b2:.2f>> (SI Fig. S2, DIGITISED, against the printed line). "
     "So use a shorter cell, or dilute the samples of the long run only: a random error of <<er3:.1f>> % in each diluted sample gives a standard deviation of the flux of "
-    "<<d3:.1f>> % for 33 to 330 s at <<mM:.2f>> mM, and of <<ds:.0f>> % for 3 to 33 s at <<mMs:.2f>> mM. The solubility at this concentration is not printed.",
+    "<<d3:.1f>> % for 33 to 330 s at <<mM:.2f>> mM, and of <<ds:.0f>> % for 3 to 33 s at <<mMs:.2f>> mM. The inlet sample is included. An error that all samples share, such as the dilution factor, goes into the flux almost one to one. The solubility at this concentration is not printed.",
     x0=100 * B["X_short_first"], x=100 * B["X_short_last"], p=0.08 * 100 * _X3s, er=100 * C0.noise, n1=B["noise_short_out"], n2=B["noise_short_in"],
     gl=100 * C0.gap_level, A=B["A_run"], x3=100 * B["X_long_last"], n3=B["noise_long_out"], n4=B["noise_long_in"], mM=B["c8_mM"], cell=B["c8_cell"],
     l1=D0["s2_low_1"], l2=D0["s2_low_2"], b1=DATA["s2"][-2, 1], b2=DATA["s2"][-1, 1], er3=300 * C0.noise, d3=_e3["long"], ds=_e3["short"],
@@ -455,7 +456,7 @@ ax[0].plot(_A, _g, "C0", label="3 to 33 s")
 ax[0].plot(_A, _gl, "C0--", label="33 to 330 s")
 ax[0].axhline(2, color="0.5", lw=0.8)
 ax[0].axvspan(C0.eps * C0.d * DATA["c0"][0], C0.eps * C0.d * DATA["c0"][-1], color="C1", alpha=0.2, label="range of the paper")
-ax[0].plot([B["A_level"]], [2], "ko", ms=5)
+ax[0].plot([B["A_long"]], [2], "ko", ms=5)
 ax[0].set(xlabel="absorbance over the diameter", ylabel="chords over one path, flux of one run (%)", xlim=(0, 15), ylim=(0, 6), title="Choice of light model against absorbance")
 ax[0].legend(fontsize=8)
 ax[1].plot(_mM, [r_["dQ"] for r_ in _add], "C0o-", label="one path refitted")
@@ -622,7 +623,7 @@ SPEC = [  # (name, kind, options)
     ("fig5_gap", "value", V(1e-2)), ("da_low", "value", V(1e-4)), ("da_high", "value", V(1e-4)),
     ("c8_A", "bound", dict(min=2.6, max=3.0, basis=CH, note="absorbance over the diameter, one-run gap 2 %")),
     ("c8_A_value", "value", V(1e-4)), ("c8_A_long", "value", V(1e-4)), ("c8_mM", "value", V(1e-4)), ("c8_cell", "value", V(1e-4)),
-    ("c8_A_run", "value", V(1e-6)), ("A_d_low", "value", V(1e-4)), ("A_d_high", "value", V(1e-4)), ("tilt_air_deg", "value", V(1e-3)),
+    ("c8_A_run", "value", V(1e-6)), ("x_run_pct", "value", V(1e-4)), ("A_d_low", "value", V(1e-4)), ("A_d_high", "value", V(1e-4)), ("tilt_air_deg", "value", V(1e-3)),
     ("noise_short_out", "value", dict(rtol=0.01, note="percent, random error of the outlets, 3 to 33 s")),
     ("noise_short_in", "value", dict(rtol=0.01, note="percent, systematic error of the inlet, 3 to 33 s")),
     ("noise_long_out", "value", dict(rtol=0.01, note="percent, random error of the outlets, 33 to 330 s")),
@@ -740,7 +741,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # ## Reuse
 #
 # - **Report the light model with the flux.** `fit(cfg, family, c0, y, n, s2)` reads outlet concentrations with any absorbed fraction $f(c)$; run it with one path and with chords and give both fluxes.
-# - **Plan one run at high absorbance** (the design rule above: at least the absorbance printed there, at residence times of 33 to 330 s). For another
+# - **Plan one run at high absorbance** (the design rule above: at least the absorbance printed there, at residence times that give a
+#   conversion of about 28 % in the last sample, which is 33 to 330 s with the light of Table 2). For another
 #   accuracy set `Config.gap_level` (0.005 to 0.04 tried) in `study_design`. Do not change `Config.d` there: the function keeps the paths fitted to
 #   Table 2 and raises an error. For another round channel with the same conversions the absorbance over the diameter stays the same, so the
 #   concentration goes with $1/d$. The rule covers the choice between these two models; at high absorbance the reading of the flow cell becomes the

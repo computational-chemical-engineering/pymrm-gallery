@@ -30,5 +30,5 @@ blocker: null
 notes: 'Tables 2 and 3 are one data set evaluated at two path lengths. Table 3 repeats the eps_avg c l column of Table 2. The flux at
   8.1 mA (p. 8) is 2.37e-7, not e-8; the caption of Fig. 4d has the wrong concentration. The catalogue asks for a fit to conversion
   data: conversions are in figures only, so the fit uses Table 2. The case file held structures as a string.
-  Recommended run on the page: absorbance over the diameter at least 3.2 at residence times of 33 to 330 s.'
+  Recommended run on the page: absorbance over the diameter at least 3.2 at a conversion of 28 % or less (33 to 330 s with the light of Table 2).'
 updated: '2026-12-23'

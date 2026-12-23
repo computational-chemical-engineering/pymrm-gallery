@@ -1641,7 +1641,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5]
+    related: [A2.1, A2.5, J6.9]
 
   - id: A3.1
     slug: whitman-two-film
@@ -9663,7 +9663,7 @@ models:
       marker or hold under every reading. The plateaus are for isotropic scattering; the
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
-    related: [B1.1, B1.6, H1.1]
+    related: [B1.1, B1.6, H1.1, J6.9]
   - id: J6.9
     slug: roibu-actinometry-photon-flux
     title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
@@ -9674,7 +9674,8 @@ models:
       the fit is as good and the flux is 5 % higher. A pymrm model of the channel cross-section, with laminar
       flow, diffusion and light absorbed along each ray, shows that slow mixing moves the path by about 1 %
       and the fitted flux hardly at all. For one run at an absorbance over the diameter of 3.2 <!-- claim: c8_A_run --> or more and
-      residence times of 33 to 330 s, the two fitted light models differ by less than 2 % in flux.
+      a conversion of 28 <!-- claim: x_run_pct --> % or less (33 to 330 s with the light of the paper's table), the two fitted light models
+      differ by about 2 % or less in flux.
     section: J
     status: planned
     tier: T2

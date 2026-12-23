@@ -70,6 +70,6 @@ agreement: >
 caveats: >
   The paper prints no average absorption coefficient, no average quantum yield, no error of the path and no
   norm of its fit: each is CHOSEN or scored as a reading. The flux depends on the light model, and the table
-  alone gives no upper limit. The recommended run has an absorbance over the diameter of at least 3.2 <!-- claim: c8_A_run --> at
-  residence times of 33 to 330 s. The channel is straight; bends are not modelled. The diffusivity is an assumption
+  alone gives no upper limit. The recommended run has an absorbance over the diameter of at least 3.2 <!-- claim: c8_A_run -->
+  and a conversion of 28 % or less, which is 33 to 330 s with the light of Table 2. The channel is straight; bends are not modelled. The diffusivity is an assumption
   of the supplement. Points read from figures are digitised and carry no headline.
