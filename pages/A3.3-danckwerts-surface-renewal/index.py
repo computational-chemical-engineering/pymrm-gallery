@@ -1302,12 +1302,15 @@ display(Markdown(
 # element solver can impose the other boundary: a layer of depth $d$ over a
 # well-mixed bulk held at $c_o$, with the surface still renewed at rate $s$.
 #
-# This is the film-penetration model of Toor and Marchello (1958), as given in
-# Froment, De Wilde and Bischoff, *Chemical Reactor Analysis and Design* (2011,
-# p. 355), here with Danckwerts' age distribution. Solving it in Laplace space gives a
-# closed form that Danckwerts' paper does not contain. It is the case $k = 0$ of
-# Eq. 6.4.3-1 in that book (p. 356), which credits it to Huang and Kuo. (The papers
-# of Toor and Marchello and of Huang and Kuo were not read.)
+# This is the film-penetration model of Toor and Marchello (*AIChE J.* **4**, 97-101,
+# 1958, doi:10.1002/aic.690040118). They solve it for Danckwerts' age distribution too:
+# their Eq. 13a is a series whose sum is the closed form below. They also give both
+# limits, and state that the rate goes with the first power of $D$ when old elements
+# predominate and with the one-half power when young ones do (p. 99). The formula for
+# the exponent $n$ between the limits follows from the closed form. With a first-order
+# reaction the model gives Eq. 6.4.3-1 of Froment, De Wilde and Bischoff, *Chemical
+# Reactor Analysis and Design* (2011, p. 356), credited there to Huang and Kuo (paper not
+# read); the closed form is its case $k = 0$.
 #
 # $$k_L = \sqrt{Ds}\,\coth\!\left(d\sqrt{s/D}\right)
 #  \;\Longrightarrow\;

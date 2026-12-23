@@ -138,9 +138,9 @@ adds: >
   (3) The film picture and surface renewal are two ends of ONE calculation. A
   layer of depth d over a well-mixed bulk, with the surface still renewed at
   rate s, gives kL = sqrt(Ds) coth(d sqrt(s/D)). This is the film-penetration
-  model of Toor and Marchello (1958), as given in Froment, De Wilde and Bischoff
-  (2011, p. 355), with Danckwerts' age distribution, and the k = 0 case of
-  Eq. 6.4.3-1 there, which that book credits to Huang and Kuo. Its
+  model of Toor and Marchello (1958) with Danckwerts' age distribution, the sum of
+  their series Eq. 13a, and the k = 0 case of Eq. 6.4.3-1 in Froment, De Wilde and
+  Bischoff (2011, p. 356), which that book credits to Huang and Kuo. Its
   limits are Danckwerts' eq. 8 (z to infinity) and eq. 1 with
   x_L = d (z to 0). The exponent n = dln kL/dln D = 1/2 + z/sinh(2z)
   interpolates: half-way between the theories at z = 1.089, within 10 % of 1/2

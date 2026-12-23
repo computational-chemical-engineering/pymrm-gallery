@@ -2051,9 +2051,9 @@ models:
       r'c0'/s = 3000, a residue that shrinks as the rate grows (4.15 % at 300,
       0.146 % at 10000). And a layer of finite depth over a well-mixed bulk,
       still renewed at rate s, gives k_L = sqrt(Ds) coth(d sqrt(s/D)), which is
-      the film-penetration model of Toor and Marchello (1958), as given in Froment,
-      De Wilde and Bischoff (2011, p. 355-356; the k = 0 case of Eq. 6.4.3-1 there,
-      credited to Huang and Kuo), and whose two limits are Danckwerts' eq. 8 and the
+      the film-penetration model of Toor and Marchello (1958; the sum of their series
+      Eq. 13a, and the k = 0 case of Eq. 6.4.3-1 in Froment, De Wilde and Bischoff, 2011,
+      credited there to Huang and Kuo), and whose two limits are Danckwerts' eq. 8 and the
       film eq. 1 with x_L = d: the exponent n = 1/2 + z/sinh(2z) interpolates,
       and Danckwerts' own depth-of-penetration rule reads as z > 3.6, where
       n = 0.5054. A printed defect in eq. 25 is proved from the paper's own

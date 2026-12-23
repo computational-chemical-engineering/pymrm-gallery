@@ -75,8 +75,10 @@ and the source Jacobian is checked with `pymrm.checks.check_jacobian`.
 - **Film theory and surface renewal as two ends of one calculation**:
   `k_L = sqrt(Ds) coth(d sqrt(s/D))`, whose exponent `n = 1/2 + z/sinh 2z` runs
   from 1 to 1/2 as the layer deepens. This is the film-penetration model of Toor and
-  Marchello (1958), as given in Froment, De Wilde and Bischoff (2011, p. 355-356),
-  whose Eq. 6.4.3-1, credited there to Huang and Kuo, it is for a zero reaction rate.
+  Marchello (AIChE J. 4, 97-101, 1958, doi:10.1002/aic.690040118): the closed form is the
+  sum of their series, Eq. 13a, and they state both limits of the exponent (p. 99). It is
+  also the case of zero reaction rate of Eq. 6.4.3-1 in Froment, De Wilde and Bischoff
+  (2011, p. 356), credited there to Huang and Kuo.
 - **Why the sqrt(D) exponent cannot be tested from this paper**, stated as the
   page's main negative result.
 
