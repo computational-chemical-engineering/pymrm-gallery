@@ -12,7 +12,11 @@ Routes to the same solutions:
 ``pe_exact``, ``ph_exact``
     the paper's closed forms (32)-(33) and (36)-(37);
 ``ce_exact``
-    an exact scalar-ODE reduction of the consecutive case (not in the paper);
+    the consecutive case as a scalar ODE in ``T``: the paper's eq. (29) under its
+    own substitution table (p. 196), which the paper uses only for the series (44);
+``pe2_exact``
+    the parallel/exponential case with the coking reaction deactivated as well,
+    an ODE in ``x`` (the option the paper names on p. 192 and does not solve);
 ``pe_gamma_ode``
     the paper's eq. (29), an ODE in ``x`` exact for any ``gamma``;
 ``Bed``
@@ -21,14 +25,16 @@ Routes to the same solutions:
 
 Contents
 --------
-pe_exact, ph_exact, ce_exact, pe_gamma_ode
+pe_exact, ph_exact, ce_exact, pe2_exact, pe_gamma_ode
     Exact references.
-ei, ce_patch
-    The paper's large-eta approximation (46)+(49) of the consecutive case.
+ei, ce_patch, patch_cbar
+    The paper's large-eta approximation (46)+(49) of the consecutive case, and
+    its bed average.
 cbar_slope
     Distance-averaged coke and its exact local Voorhies exponent.
-half_contrast, contrast_of_profile
-    The half-bed contrast of a coke profile (the profile diagnostic).
+half_contrast, contrast_of_profile, slope_assay_limit
+    The half-bed contrast of a coke profile and the assay error that still
+    resolves its slope (the profile diagnostic).
 Bed, err_vs_exact
     The pymrm bed and its maximum error against the exact references.
 
@@ -49,7 +55,8 @@ from pymrm import (ConvFluxTVD, compute_boundary_values, construct_coefficient_m
                    construct_convflux_upwind, construct_div, interp_cntr_to_stagg,
                    interp_cntr_to_stagg_tvd, newton, upwind, vanleer)
 
-__all__ = ["SolveFailed", "pe_exact", "ph_exact", "ce_exact", "pe_gamma_ode", "ei", "ce_patch",
+__all__ = ["SolveFailed", "pe_exact", "ph_exact", "ce_exact", "pe2_exact", "pe_gamma_ode", "ei", "ce_patch",
+           "patch_cbar", "slope_assay_limit",
            "cbar_slope", "contrast_of_profile", "half_contrast", "Bed", "err_vs_exact"]
 
 
@@ -101,8 +108,9 @@ def ph_exact(x, T):
 
 
 def ce_exact(x, T, rtol=1e-12, atol=1e-14):
-    """Consecutive mechanism, exponential activity, by an exact scalar reduction.
+    """Consecutive mechanism, exponential activity, as an exact scalar ODE.
 
+    The paper's eq. (29) under the substitution table of its p. 196.
     At fixed ``x``, ``Chat = -ln y`` obeys ``dChat/dT = 1 - Chat - exp(-Chat)``
     with ``Chat(0) = x``, and ``dC/dT = 1 - exp(-Chat)`` with ``C(0) = 0``
     (integrate ``d(Chat_T)/dx = (exp(-Chat) - 1) Chat_x`` from the inlet, where
@@ -135,6 +143,39 @@ def ce_exact(x, T, rtol=1e-12, atol=1e-14):
     if not sol.success:
         raise SolveFailed(f"consecutive-case reference: {sol.message}")
     return np.exp(-sol.y[:nx]), sol.y[nx:]
+
+
+def pe2_exact(x, T, rtol=1e-12, atol=1e-14):
+    """Parallel mechanism, exponential activity, both reactions deactivated.
+
+    ``y_x = -exp(-C) y`` and ``C_T = exp(-C) y`` (``gamma = 0``). With
+    ``u = exp(C)``, ``u_T = y`` and ``y_x = -(ln u)_T``; integrated over ``T`` from
+    the fresh bed this is ``u_x = -ln u``, or ``C_x = -C exp(-C)`` with
+    ``C(0, T) = ln(1 + T)``, and ``y = C/ln(1 + T)``. Integrated in ``x`` with
+    DOP853 for all ``T`` at once; no time marching.
+
+    Parameters
+    ----------
+    x : array_like
+        Ascending bed depths ``a z`` (at least one above 0).
+    T : array_like
+        Coking times ``alpha b eta``, above 0.
+    rtol, atol : float, optional
+        Integrator tolerances.
+
+    Returns
+    -------
+    y, C : numpy.ndarray
+        Shape ``(len(x), len(T))``.
+    """
+    x = np.atleast_1d(np.asarray(x, float))
+    C0 = np.log1p(np.atleast_1d(np.asarray(T, float)))
+    sol = solve_ivp(lambda _, C: -C * np.exp(-C), [0.0, x[-1]], C0, method="DOP853",
+                    t_eval=x, rtol=rtol, atol=atol)
+    if not sol.success:
+        raise SolveFailed(f"both-deactivated reference: {sol.message}")
+    C = sol.y.T
+    return C / C0, C
 
 
 def pe_gamma_ode(T_vals, gamma, x_eval, rtol=1e-12):
@@ -202,6 +243,26 @@ def ce_patch(x, T):
     return y, (1.0 - y) * T
 
 
+def patch_cbar(aL, T, nx=201, depth=lambda x: x):
+    """Distance-averaged coke of the large-eta approximation (46)+(49).
+
+    Parameters
+    ----------
+    aL, T : float
+        Bed length and coking time.
+    nx : int, optional
+        Simpson nodes (odd).
+    depth : callable, optional
+        Maps ``a z`` to the depth that enters eq. (49) (see :func:`ce_patch`).
+
+    Returns
+    -------
+    float
+    """
+    xg = np.linspace(0.0, aL, nx)
+    return float(simpson([ce_patch(depth(x), T)[1] for x in xg], x=xg) / aL)
+
+
 # ------------------------------------------------- averages and the exponent
 def _profiles(mech, xg, T):
     """``C`` and ``dC/dT`` on ``xg`` (rows) at the times ``T`` (columns)."""
@@ -212,6 +273,9 @@ def _profiles(mech, xg, T):
     if mech == "PH":
         y, W = ph_exact(xg[:, None], T[None, :])
         return W, y / (1.0 + W)
+    if mech == "PE2":
+        y, C = pe2_exact(xg, T)
+        return C, y * np.exp(-C)
     y, C = ce_exact(xg, T)
     return C, 1.0 - y
 
@@ -221,13 +285,13 @@ def cbar_slope(mech, aL, T, nx=801):
 
     ``cbar = (1/aL) int_0^aL C dx`` (eqs. 51-52) and the exponent
     ``d ln cbar/d ln T = T cbar'(T)/cbar``, where ``cbar'`` is the average of the
-    coke rate ``dC/dT`` (``y`` for PE, ``y/(1+W)`` for PH, ``1 - y`` for CE):
-    no difference quotient.
+    coke rate ``dC/dT`` (``y`` for PE, ``y exp(-C)`` for PE2, ``y/(1+W)`` for PH,
+    ``1 - y`` for CE): no difference quotient.
 
     Parameters
     ----------
-    mech : {"PE", "PH", "CE"}
-        Case.
+    mech : {"PE", "PE2", "PH", "CE"}
+        Case; ``"PE2"`` is PE with the coking reaction deactivated as well.
     aL : float
         Bed length ``a L``.
     T : array_like
@@ -278,7 +342,7 @@ def half_contrast(mech, aL, T, nx=801):
 
     Parameters
     ----------
-    mech : {"PE", "CE"}
+    mech : {"PE", "PE2", "PH", "CE"}
         Case (``"PE"`` in place of ``"CE"`` is the mechanism swap the break
         table injects).
     aL, T : float
@@ -293,6 +357,38 @@ def half_contrast(mech, aL, T, nx=801):
     xg = np.linspace(0.0, aL, nx)
     C, _ = _profiles(mech, xg, [T])
     return contrast_of_profile(C[:, 0], xg)
+
+
+def slope_assay_limit(mech, aL, T, sections, nx=241):
+    """Largest assay error that still resolves the slope of the coke profile.
+
+    The bed is cut into equal sections, each assayed once with an independent
+    standard error ``sigma cbar`` (relative to the bed average). A straight line
+    is fitted through the section means by least squares; its slope is resolved
+    when it exceeds two of its own standard errors. For two and for three
+    sections this is the last section against the first.
+
+    Parameters
+    ----------
+    mech : {"PE", "PE2", "PH", "CE"}
+    aL, T : float
+        Bed length and coking time.
+    sections : int
+        Number of equal sections.
+    nx : int, optional
+        Simpson nodes in each section (odd).
+
+    Returns
+    -------
+    float
+        ``sigma`` at which the slope equals two standard errors.
+    """
+    xg = np.linspace(0.0, aL, sections * (nx - 1) + 1)
+    C = _profiles(mech, xg, [T])[0][:, 0]
+    means = np.array([simpson(C[k * (nx - 1):(k + 1) * (nx - 1) + 1], dx=1.0) / (nx - 1)
+                      for k in range(sections)])
+    pos = np.arange(sections) - 0.5 * (sections - 1)
+    return float(abs(pos @ means) / np.sqrt(pos @ pos) / means.mean() / 2.0)
 
 
 # --------------------------------------------------------------- the pymrm bed
@@ -327,18 +423,23 @@ class Bed:
         Feed mole fraction.
     activity : callable, optional
         Replaces the activity ``phi(C)`` of the mechanism.
+    coking_deactivated : bool, optional
+        Whether the activity multiplies the coking rate as well. Default: the
+        paper's choice, True for PH and False otherwise.
     tol : float, optional
         Default tolerance of :meth:`solve_y`.
     """
 
     def __init__(self, mech, L=2.0, n=200, gamma=0.0, w_mix=0.0, limiter=vanleer,
-                 outlet="extrapolated", route="newton", y_in=1.0, activity=None, tol=1e-12):
+                 outlet="extrapolated", route="newton", y_in=1.0, activity=None, coking_deactivated=None,
+                 tol=1e-12):
         self.mech, self.L, self.n, self.tol = mech, float(L), int(n), float(tol)
         self.gamma, self.w_mix, self.route = float(gamma), float(w_mix), route
         self.shape = (self.n, 1)
         self.x_f = np.linspace(0.0, self.L, self.n + 1)
         self.x_c = 0.5 * (self.x_f[:-1] + self.x_f[1:])
         self._activity = activity
+        self.coking_deactivated = mech == "PH" if coking_deactivated is None else bool(coking_deactivated)
         # bc: a dy/dn + b y = d with n the OUTWARD normal
         # inlet x = 0: y = y_in (pure feed)                               -> a = 0, b = 1, d = y_in
         bc_in = {"a": 0.0, "b": 1.0, "d": float(y_in)}
@@ -385,12 +486,14 @@ class Bed:
         return g + self.gamma if self.mech == "PE" else g
 
     def coke_rate(self, C, y):
-        """``dC/dT``: ``y`` (PE), ``y/(1+W)`` (PH), ``1 - y`` (CE), mixed (MIX)."""
+        """``dC/dT``: ``y`` (PE, PH), ``1 - y`` (CE) or mixed (MIX), times the
+        activity when the coking reaction is deactivated (PH by default)."""
+        rate = y
         if self.mech == "CE":
-            return 1.0 - y
-        if self.mech == "MIX":
-            return (1.0 - self.w_mix) * y + self.w_mix * (1.0 - y)
-        return y * self.activity(C) if self.mech == "PH" else y
+            rate = 1.0 - y
+        elif self.mech == "MIX":
+            rate = (1.0 - self.w_mix) * y + self.w_mix * (1.0 - y)
+        return rate * self.activity(C) if self.coking_deactivated else rate
 
     # -- the gas phase ---------------------------------------------------------
     def residual(self, y, C, mass=0.0, y_old=None):

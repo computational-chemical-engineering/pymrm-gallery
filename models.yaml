@@ -3361,37 +3361,41 @@ models:
 
   - id: B2.2
     slug: froment-bischoff-coking
-    title: "Froment-Bischoff coke deactivation: the coke profile names the fouling mechanism"
+    title: "Froment-Bischoff coke deactivation: parallel coke descends along the bed, consecutive coke ascends"
     description: >
       Froment & Bischoff (1961) replaced time-on-stream deactivation bookkeeping
       with activity as a function of the carbon actually deposited, coupled the
-      coke's formation kinetics to the reactor continuity equation, and showed the
-      deposit forms a profile whose direction names the mechanism - descending for
-      coke from the reactant, ascending for coke from the product - with the locus
-      of maximum rate travelling down the bed as the catalyst ages. The page
-      re-derives all three printed solutions independently (including an exact
-      scalar-ODE reduction of the consecutive case the paper does not contain),
+      coke's formation kinetics to the reactor continuity equation, and showed for
+      each of two pure mechanisms that the deposit forms a profile - descending for
+      coke from the reactant, ascending for coke from the product - so the slope of
+      the deposit shows which route is the stronger; in the parallel case the locus
+      of maximum rate travels down the bed as the catalyst ages. The page
+      computes the exact solution of each of the three cases (the consecutive case
+      as a scalar ODE, the paper's eq. (29) under its own substitution table),
       meets them with one pymrm finite-volume bed (worst 1.7e-5 in y, 5.0e-5 in C
-      on 400 cells; second order for the parallel cases, orders rising towards 2
+      on 400 cells; second order for the parallel cases, orders 1.73 rising to 1.93
       for the consecutive one), and measures the paper's four hand-era
       approximations one by one: gamma = 0 costs 0.29 % at the paper's own gamma
-      and 5.9 % at its printed 0.02 bound; the four-term series is 22 % off at its
-      claimed corner; the large-eta patch under-counts carbon by an amount that
-      GROWS with time (1.16 in alpha*c by ab_eta = 10, so the printed Fig. 3(b) is
-      biased and the claim that the approximation improves with eta is false in
-      c); and eta ~= t costs 2.2e-5 for the paper's own reactor. A one-character
-      typo in eq. (49) (alpha*z for az, a factor ~200 here) is adjudicated from
-      the line above it. The Fig.-4 slope claims are recomputed exactly: the 1.0
+      and 5.9 % at its printed 0.02 bound; the series with four terms after -az is
+      22 % off at its claimed corner (68 % without the fourth; the paper does not
+      say which it counts); the large-eta patch under-counts carbon by an amount that
+      GROWS with time (1.16 in alpha*c by ab_eta = 10, so the printed Fig. 3(b) and
+      the consecutive curves of Fig. 4 are low and the claim that the approximation
+      improves with eta is false in c); and eta ~= t costs 2.2e-5 for the paper's
+      own reactor. A one-character typo in eq. (49) (alpha*z for az) is adjudicated
+      from the line above it. The Fig.-4 slope claims are recomputed exactly: the 1.0
       limits reproduce, the printed 0.5-onset values do not (CE crosses 0.5 near
       ab_eta = 13, not 4, with no plateau; 0.5 is PH's asymptote but unreached at
-      10), and the Voorhies comparison sharpens - every quoted experimental
-      exponent is reachable by the consecutive mechanism and none by
-      parallel-exponential. The profile diagnostic is then given an amplitude: the
-      ascending signature's half-bed contrast decays only logarithmically (below a
-      20 % assay floor from ab_eta = 7.8, though the inlet anchor is exact at every t), the descending
-      one is already invisible to 10 % assays at the paper's own operating point,
-      and equal-weight mixed mechanisms cancel the profile identically while
-      producing a perfectly smooth Voorhies curve.
+      10), and the Voorhies comparison depends on whether the coking reaction is
+      itself deactivated: parallel-exponential stays above 1 as solved in the paper
+      (it is not), and passes all five quoted exponents when it is. The profile
+      diagnostic is then given an amplitude (assay error relative to the bed
+      average, two sigma): with two half-bed samples the ascending profile needs
+      21 % assays at ab_eta = 5 and fades only logarithmically; the descending one
+      needs 8.6 % assays with two half-bed samples but only 11.5 % with three equal
+      sections, and fades as 1/t (exponential law) or 1/sqrt(t) (hyperbolic).
+      Equal-weight mixed mechanisms cancel the profile identically, while the
+      average coke grows linearly in time.
     section: B
     status: published
     page: pages/B2.2-froment-bischoff-coking/
@@ -3406,9 +3410,9 @@ models:
     predicts:
       - reactant mole fraction y(z, eta) as the bed ages, for parallel and consecutive coking with exponential or hyperbolic activity
       - the coke profile c(z, eta) - descending (parallel) vs ascending (consecutive) - and its distance average c_zav(eta)
-      - the instantaneous Voorhies exponent d ln c_zav / d ln eta for each mechanism/activity pair
+      - the instantaneous Voorhies exponent d ln c_zav / d ln eta for each mechanism/activity pair, and for the parallel-exponential case with the coking reaction deactivated as well
       - the travelling locus of maximum rate x* = ln(e^T - 1) and the rate on the ridge
-      - the detectability of the profile diagnostic as a function of assay precision, bed length group aL and time group ab_eta
+      - the assay error that still resolves the slope of the coke profile, as a function of the number of bed sections, bed length group aL and time group ab_eta
       - the cost of each of the paper's four approximations (gamma = 0, series window, large-eta patch, eta ~= t)
     pymrm_api:
       - ConvFluxTVD
@@ -3439,7 +3443,7 @@ models:
         received-date (the OCR renders the year as 1901).
     data:
       tier: 6
-      method: "transcribed from cropped 300 dpi (native) renders of Appendix 2 and Secs. 5-7; no figure digitised - the paper contains no data figure, and all six solution figures are recomputed from the printed equations"
+      method: "transcribed from cropped 300 dpi (native) renders of Appendix 2 and Secs. 5-7; no figure digitised - the paper contains no data figure, and all six solution figures are recomputed from the printed equations; end values and slopes of Fig. 4 quoted as readings (600 ppi)"
       status: complete
     related:
       - B2.1
@@ -3459,18 +3463,19 @@ models:
 
       HEADLINE SECOND ROUTE: the closed-form baselines are themselves computed a
       second, independent way (the paper's eq.-29 ODE route, below 1e-10; the CE
-      reduction cross-checked symbolically against the printed series (44)), so a
+      scalar ODE cross-checked symbolically against the printed series (44)), so a
       wrong baseline cannot hide behind a matching solver.
 
       THREE QUANTIFIED FINDINGS against printed claims, all stated on the page:
       (1) eq. (49) prints alpha*z where eq. (48) requires az - a one-character
       typo worth a factor alpha/a; (2) the large-eta patch does NOT improve as eta
       increases in carbon - its deficit grows logarithmically in eta, and the
-      printed Fig. 3(b), which the text says was computed from it, inherits the
-      bias; (3) the two printed slope-onset readings (CE 0.5
-      at ~4, PH 0.5 at ~10) are graphical-chord values that exact computation puts
-      at 0.710 and 0.726, with the CE slope crossing 0.5 once, near 13, and
-      possessing no plateau.
+      printed Fig. 3(b), which the text says was computed from it, is low too, as
+      are the CE curves of Fig. 4; (3) the printed slope 0.5 for CE from ~4 is that
+      of the approximation (46)+(49), on which Fig. 4 was built; exact computation
+      gives 0.710 at 4 and crosses 0.5 once, near 13, with no plateau. The printed
+      0.5 at ~10 for PH is not the slope of its own printed curve (0.7 to 0.8);
+      exact 0.726.
 
       OUTLET FACE (measured in the fresh-bed table and break table): with a
       physical gradient at the outlet, both {"outflow": True} (face = last cell

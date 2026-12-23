@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import Bed, ce_exact, ce_patch, pe_exact  # noqa: E402
+from model import Bed, cbar_slope, ce_exact, ce_patch, pe2_exact, pe_exact  # noqa: E402
 
 PAGE = HERE.name
 
@@ -34,6 +34,14 @@ def test_short_march_against_closed_form():
     y, C = rec[1.0]
     ye, Ce = pe_exact(bed.x_c, 1.0)
     assert np.abs(y - ye).max() < 1e-4 and np.abs(C - Ce).max() < 1e-4
+
+
+def test_coking_reaction_deactivated_too():
+    """Bed with coking_deactivated=True against the ODE in x, and the stored exponent at T = 1."""
+    bed = Bed("PE", n=100, coking_deactivated=True)
+    _, C = bed.march(1.0, 60, record_T=[1.0])[1.0]
+    assert np.abs(C - pe2_exact(bed.x_c, [1.0])[1][:, 0]).max() < 1e-4
+    assert abs(cbar_slope("PE2", 2, [1.0])[1][0] / load_claims(PAGE)["pe2_slope_T1"] - 1) <= 1e-6
 
 
 def test_stored_claims_reproduced():
