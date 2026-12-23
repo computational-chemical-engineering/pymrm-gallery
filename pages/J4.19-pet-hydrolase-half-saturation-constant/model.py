@@ -524,12 +524,6 @@ def noise_study(rates, cfg=Config(), draws=40, seed=1):
             "noise_K20_lo": lo[2], "noise_K20_hi": hi[2]}
 
 
-def opening_range(law, both):
-    """Lowest and highest binding constant at 20 uM CTAB (nM) over the data rules and the fits to both series."""
-    k = [law["K20_lo"], law["K20_hi"], law["K20_nM"]] + [both[n] for n in ("K20_both_nM", "K20_both_25", "K20_both_75")]
-    return {"K20_min": min(k), "K20_max": max(k)}
-
-
 def load_study(cfg=Config()):
     """Result C: enzyme for 90 % coverage from the balance, against nine times the printed constant."""
     sites = cfg.gamma * cfg.load / 1000
