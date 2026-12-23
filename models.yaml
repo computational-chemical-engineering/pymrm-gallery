@@ -10223,7 +10223,7 @@ models:
       loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
       the lowest pore diffusivity of Table I a 60 um propylene slurry particle, with monomer storage and an external
       film, loses 30 % if it starts near 900 g/(g cat h) and 69 % if it starts near 2700, without storage and film
-      37 and 79 %. The rate falls for about 10 s. The growth balance was derived for the page.
+      (starts of 1000 and 4000) 37 and 79 %. The rate falls for about 10 s. The growth balance was derived for the page.
     section: J
     status: published
     page: pages/J5.4-floyd-multigrain-model/

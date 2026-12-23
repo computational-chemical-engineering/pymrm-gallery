@@ -82,7 +82,7 @@ caveats: >
   No measurement is used: the digitised curves are the paper's own model curves. The loss of rate during
   growth is computed at porosity 0.4 in catalyst and product (the paper prints "0.4 or less" and "constant
   porosity") and with choices that are not in the paper (a stagnant film, C* 5e-3 mol/L per litre of original
-  particle). The rate falls for seconds only, until the diameter has about doubled, and then rises. At the lowest pore diffusivity of Table I a 60 um particle
+  particle). The rate falls for seconds only, for a strongly limited particle until its diameter has about doubled, and then rises. At the lowest pore diffusivity of Table I a 60 um particle
   with k_p C* above 1.6 1/s loses rate (storage and film), more deeply the higher its observed activity; for the
   particle with a kinetic activity of 4000 g/(g cat h), about 1000 observed without the film, the loss with storage
   and film is gone above about 4 to 5e-6 cm2/s. The flow that replaces

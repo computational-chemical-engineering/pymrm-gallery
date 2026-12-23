@@ -32,8 +32,8 @@
 # grain swells at its own local rate, a strongly diffusion-limited grain first does the opposite: the outer
 # layers swell fastest and lengthen the way in, so the rate falls for some seconds, until the diameter has about
 # doubled; from then on growth raises the rate, as the paper says.** In the example, a 60 µm grain in propylene
-# slurry with the slowest pore diffusion of the paper's Table I, the rate falls by 30 % in 7 s and is back after
-# about 2 minutes; a grain that starts three times as fast loses 69 % in 11 s and is back after 50 minutes. That
+# slurry with the slowest pore diffusion of the paper's Table I, the rate falls by 30 % and is back after
+# about 2 minutes; a grain that starts three times as fast loses 69 % and is back after 50 minutes. That
 # layers grow at their own rates is the idea of the multigrain model, which the paper credits to Yermakov and
 # co-workers (1970); the growth equations were derived for this page, and no measurement is used.
 #
@@ -333,8 +333,8 @@ say("**The loss and its conditions.** The paper writes that \"as the polymer par
     "and the rate rises from there on. With storage and film the loss is gone above $D_l$ = <<lim_Dl:.2f>>e-6 cm²/s (with the flow above <<lim_Dl_flow:.2f>>e-6), where Table I "
     "runs to 1e-5; below $k_pC_*$ = <<lim_kC:.2f>> 1/s at 60 µm and 1e-6 cm²/s; and when $D_l$ of a shell rises as $g^{<<lim_q_storage_film:.2f>>}$ or faster (checked on eleven points "
     "beyond these limits, up to $g^1$ and 1e-5 cm²/s and down to 0.66 1/s: smallest ratio <<beyond_min:.4f>>). Without storage and film <<lowp:.1f>> % remains at 1e-5 cm²/s, "
-    "which has the modulus of a60. If $C_*$ counts per litre of crystallite the loss is smaller (<<bsf_loss:.0f>> % with storage and film), back after <<bsf_back:.0f>> s. That reading also fits the density better: "
-    "2.0 g/cm³ per litre of porous particle at porosity 0.4 means a solid of <<solid:.1f>> g/cm³, heavier than MgCl₂ (2.3) or TiCl₃ (2.6; both handbook values). "
+    "which has the modulus of a60. If $C_*$ counts per litre of crystallite the loss is smaller (<<bsf_loss:.0f>> % with storage and film), back after <<bsf_back:.0f>> s. The density does not settle the basis: "
+    "the paper calls $\\rho_c$ the density of the catalyst particle (p. 2959), and 2.0 g/cm³ at porosity 0.4 then means a solid of <<solid:.1f>> g/cm³, heavier than MgCl₂ (2.3) or TiCl₃ (2.6; both handbook values); as a crystallite density 2.0 is below both. "
     "Porosity 0.2 instead of 0.4 gives <<por_min:.3f>> and <<por_back:.0f>> s, and a start from full pores <<full_min:.3f>> (storage, no film). A 100 µm particle falls to <<big_min:.3f>> and needs <<big_bm:.0f>> minutes. "
     "A film ten times thicker ($Bi$ = 8) leaves <<bi8:.3f>>, and with the monomer flow no loss (<<bi8f:.3f>>): this is a sensitivity only, since it means $Sh$ = <<sh8:.1f>>, "
     "below the minimum of 2 for a sphere.",
@@ -490,11 +490,13 @@ print("order from three grids: " + ", ".join(f"{x:.3f}" for x in o_self) + "; or
 say("The extrapolated value agrees with Eq. 40 (<<c12_product:.5f>>) to better than 5e-5 relative (here <<c12_gap:.1e>>).\n\n"
     "**Which level limits** at the lower ends of $D_s$ and $D_l$, 60 µm, $r_c$ = 0.1 µm and $\\rho_c$ = 2.0. Eqs. 23 (thick polymer shell), 40 and 42 are solved together, because "
     "the macro level lowers the concentration round the crystallites. Eq. 28 with the bulk concentration would make $\\eta_s$ too high; the paper gives the same warning (p. 2957).\n\n"
-    "In ethylene gas ($M_{eq} = M_b/2$, as in the caption of Fig. 6) an observed 4000 g/(g cat h) needs $k_pC_*$ = <<c13_both_gas_kC:.0f>> 1/s, above the <<kc_max:.0f>> 1/s at which Table I ends. "
-    "Then $\\eta_s$ = <<c13_both_gas_eta_s:.3f>> is below $\\eta_l$ = <<c13_gas_eta_l:.3f>>, so the micro level costs more, for the three densities and at $\\Phi_g$ = 1 and 10. "
-    "In ethylene slurry no $k_pC_*$ gives 4000 in the original particle ($\\Phi_g$ = 1; one grown to $\\Phi_g$ = 10 can show it, its cap is <<cap10:.0f>>): $\\eta_sk_pC_*$ stays below $3D_s/r_c^2$ = <<b:.0f>> 1/s, which caps the rate at <<c13_slurry_cap:.0f>> g/(g cat h) "
-    "(at most <<c13_slurry_cap_most:.0f>> over the three densities).\n\n"
-    "At <<kc_max:.0f>> 1/s $\\eta_s$ = <<c13_400_eta_s:.3f>>. In gas $\\eta_l$ = <<c13_400_gas_eta_l:.3f>> and the rate is <<c13_400_gas_rate:.0f>> g/(g cat h): again the micro level costs more. "
+    "These numbers are a bound: $\\phi_g \\to \\infty$ (p. 2947) together with $\\Phi_g$ = 1. With constant porosity $\\phi_g = \\Phi_g$, so no particle passes through this state; in the original "
+    "particle $\\eta_s$ = 1 (Eq. 23) and a large enough $k_pC_*$ gives any rate.\n\n"
+    "In this bound ethylene gas ($M_{eq} = M_b/2$, as in the caption of Fig. 6) needs $k_pC_*$ = <<c13_both_gas_kC:.0f>> 1/s for an observed 4000 g/(g cat h). "
+    "Then $\\eta_s$ = <<c13_both_gas_eta_s:.3f>> is below $\\eta_l$ = <<c13_gas_eta_l:.3f>>, so the micro level costs more, for the three densities and also at $\\Phi_g$ = 10. "
+    "In ethylene slurry $\\eta_sk_pC_*$ stays below $3D_s/r_c^2$ = <<b:.0f>> 1/s, which caps the rate at <<c13_slurry_cap:.0f>> g/(g cat h) "
+    "(at most <<c13_slurry_cap_most:.0f>> over the three densities; <<cap10:.0f>> at $\\Phi_g$ = 10).\n\n"
+    "In the same bound, at the <<kc_max:.0f>> 1/s at which Table I ends, $\\eta_s$ = <<c13_400_eta_s:.3f>>. In gas $\\eta_l$ = <<c13_400_gas_eta_l:.3f>> and the rate is <<c13_400_gas_rate:.0f>> g/(g cat h): again the micro level costs more. "
     "In slurry $\\eta_l$ = <<c13_400_slurry_eta_l:.3f>> and the rate is <<c13_400_slurry_rate:.0f>>: there the macro level costs more.\n\n"
     "Check: Eqs. 23, 42 and 40 in turn at the $k_pC_*$ found give back $\\eta_s$ and the 4000 to better than 1e-10 (here <<c13_identity_eta_s:.0e>> and <<c13_identity_rate:.0e>>).",
     kc_max=M.KC_TABLE_MAX, b=3 * 1e-8 / 1e-5**2, cap10=M.corner(M.TABLE1["PEs"], 2.0, Phi=10.0)["cap"])
@@ -644,7 +646,7 @@ SPEC = [  # (name, kind, options)
 ]
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, float(B[name]), **opt)
-for text, name in (("30 %", "c22_loss"), ("7", "c22_t_min"), ("2", "c22_back_min"), ("69 %", "o40_loss"), ("11", "o40_t_min"), ("50", "o40_back_min")):
+for text, name in (("30 %", "c22_loss"), ("2", "c22_back_min"), ("69 %", "o40_loss"), ("50", "o40_back_min")):
     claims.says(text, name)                       # the numbers of the opening
 
 # %%
@@ -766,9 +768,9 @@ say("**What the page does not claim.** That the paper's statement on growth is w
 # - **From an observed rate use $W$,** and solve for the modulus (`Pellet.reaction(W=...)`). Do not read Fig. 8 against $\alpha_l/3$.
 # - **For a 2 K limit use the $\delta$ computed above,** not $\delta = 1$. It holds at the temperatures of Table I (343 K for
 #   propylene, 353 K for ethylene); a hotter particle needs a smaller $\delta$.
-# - **A gas-phase particle:** the paper names two cases (p. 2950). In a one-component gas the monomer moves in mainly by
-#   convection and the pores give a negligible resistance: set `phi_m` to 1, its value for a gas of pure monomer (from the rounded
-#   entries of Table I `monomer_fraction` gives 1.002), and $E$ is 1. With an inert gas, a transfer agent or a comonomer, which the paper calls the usual case,
+# - **A gas-phase particle:** the paper names two cases (p. 2950). In a one-component gas it expects a substantial
+#   convective flow and assumes a negligible resistance of the pores: take $E$ = 1, no particle model is needed (`phi_m` = 1 says the same,
+#   but the starting iteration of `GrowingParticle` then fails above $\alpha_0^2$ of about 20). With an inert gas, a transfer agent or a comonomer, which the paper calls the usual case,
 #   counterdiffusion applies. With an inert that stays in the pores, set `phi_m` to the mole fraction of monomer in the
 #   gas. Zero is plain diffusion, which the paper uses for this case (Eq. 37); it is right for dilute monomer and overstates the
 #   resistance otherwise. Strong heating needs Eq. 37 in the growing particle, which is not done here.

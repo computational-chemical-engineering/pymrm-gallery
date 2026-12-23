@@ -872,6 +872,7 @@ def corner(sys, rho, dc_um=60.0, rc_um=0.1, Phi=1.0, D_l=None, D_s=1e-8, meq=1.0
 
     With ``b = 3 D_s/r_c^2`` Eq. 23 gives ``eta_s k_p C* = b (1 - eta_s) < b``: the crystallites take
     up monomer no faster than ``b`` times the concentration round them, so the rate has a cap.
+    A bound: with constant porosity a particle of original size (``Phi`` = 1) has no shells and eta_s = 1.
 
     Returns
     -------

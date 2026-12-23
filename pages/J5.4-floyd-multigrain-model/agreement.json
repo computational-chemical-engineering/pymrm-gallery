@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -921,17 +921,11 @@
     "c22_loss": [
       "30 %"
     ],
-    "c22_t_min": [
-      "7"
-    ],
     "c22_back_min": [
       "2"
     ],
     "o40_loss": [
       "69 %"
-    ],
-    "o40_t_min": [
-      "11"
     ],
     "o40_back_min": [
       "50"
