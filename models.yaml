@@ -4661,7 +4661,8 @@ models:
       the older catalyst first, little of the gain at equal solids residence time and about two points at equal
       mean coke in the bed; the other two gas paths lose at equal residence time.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.14-bos-methanol-olefins-solids-staging/
     tier: T1
     priority: P2
     structures: [S2, S7, S11]

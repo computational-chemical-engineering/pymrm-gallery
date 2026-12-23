@@ -532,7 +532,7 @@ structural and now supports nothing.
 | `A4.3` Dusty gas model | The n-component form and the viscous term | Wall term proved to make [B] invertible; viscous flow lowers the centre pressure by at most 0.64 % in pores of 1 nm to 100 µm (hydrogen at 1 atm) |
 | `A1.1` Ergun | Four correlations on the data in Ergun's Figure 7 | **experimental** — k₁ = 151.9, k₂ = 1.697 vs his 150 and 1.75 |
 | `G1.7` Wammes–Westerterp | High-pressure trickle-bed hydrodynamics | **experimental** — 2.9 % holdup vs the paper's own 8 % |
-| `F3.5` CO₂–amine absorption | A reconstruction, with the evidence against it reported too | J_u within 3.8 %; desorption *favours* the printed constants |
+| `F3.5` CO₂–amine absorption | A reconstruction, with the evidence against it reported too | J_u within 3.8 %; the desorption case argues against the scalar on K_c2 only: the printed constants meet both desorption numbers but miss the bulk CO₂ |
 | `G1.8` Trickle-bed partial wetting | The legend is offset one row against the curves | Separability forces the spacing; three curves land on printed values |
 | `A2.1` Danckwerts BCs (covers `A2.2`) | The canonical outward-normal case | Closed form at order 2.00; the outlet trap is *undetectable* |
 | `A1.7` Geldart classification | The boundaries, and what his own table says | **experimental** — but a null predictor scores 19/21, so 2-of-3 is the claim |

@@ -588,3 +588,5 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 561 | 2026-12-23 | `J1.26` | Search for a published correction of each source paper before planning, by title: the Crossref field `updated-by` was empty for a paper that has one (gallery-p-notes/sprint/find_corrections.py). |
 | 562 | 2026-12-23 | `A2.7` | Test the rate law that Reuse recommends at high conversion too: here the solver returned a negative outlet without a warning until the unknown was bounded. |
 | 563 | 2026-12-23 | `A2.7` | A headline on "the outlet" is computed for both readings (mixing cup and area mean) when the paper does not say which: here the ranking of the two terms reverses. |
+| 564 | 2026-12-23 | `C2.14` | A staging gain depends on what is held equal (time, mean coke, coke of the leaving catalyst): state the basis with every gain; here the sign changes with it. |
+| 565 | 2026-12-23 | `C2.14` | After inserting a sentence, reread the next ones: "they" and "the loss" had silently changed what they referred to. |

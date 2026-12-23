@@ -5,7 +5,7 @@ Bos, Tromp and Akse (1995) fitted twelve rate constants, each with its own loss 
 - **Structures:** `S2`, `S7`, `S11`
 - **Reference:** A. N. R. Bos, P. J. J. Tromp and H. N. Akse, Ind. Eng. Chem. Res. 34(11), 3808-3816 (1995), doi `10.1021/ie00038a018` (journal page = PDF page + 3807). Also consulted: Danckwerts, Chem. Eng. Sci. 2(1), 1-13 (1953), doi `10.1016/0009-2509(53)80001-1`, Eq. 5 (p. 3) for the ages in a vessel; Li, Yuan, Gao, Ye and Liu, AIChE J. 65(4), 1149-1161 (2019), doi `10.1002/aic.16518`, Eqs. 10, 11 (p. 1151) and 38 to 42 (p. 1155) for the population balance of coke.
 - **Data:** Table 1 (measured pulses) and Table 2 typed; Figs. 5, 6 and 8 DIGITISED (tier 4), which are curves the paper computed; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
