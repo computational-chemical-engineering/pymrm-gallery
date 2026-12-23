@@ -172,7 +172,7 @@ problem would fill that gap in the meantime.
 | B2.2 | Froment–Bischoff deactivation | *Chem. Eng. Sci.* 16 (1961), 17 (1962) | Coke-dependent activity, parallel/series | S4 | T0 | P1 |
 | B2.3 | Levenspiel deactivation kinetics | (1972) | Order-based decay laws | S1 | T0 | P1 |
 | B2.4 | Beeckman–Froment pore blockage | *IEC Fundam.* 18 (1979) | Percolation-type deactivation | S3 | T2 | P3 |
-| B2.5 | Sintering (Ruckenstein–Pulvermacher) | *AIChE J* 19 (1973) | Metal area loss | S1 | T2 | P3 |
+| B2.5 | Sintering (Ruckenstein–Pulvermacher) | *AIChE J* 19 (1973) | Metal area loss | S4, S11 | T2 | P3 |
 | B2.6 | Poisoning shell-progressive | Wheeler | Moving poison front in pellet | S12 | T1 | P2 |
 | B2.7 | Propane dehydrogenation with coke formation | Lobera et al., *Applied Catalysis A: General* 349 (2008) | Propene yield and activity loss versus time on stream | S2+S4 | T2 | P1 |
 | B2.8 | Methane cracking to filamentous carbon on Ni | Snoeck et al., *Journal of Catalysis* 169 (1997) | Carbon growth rate and catalyst deactivation | S1+S4 | T1 | P2 |

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -39,3 +40,11 @@ def test_stored_claim():
     """A stored claim: the order of the example with both resistances (one logarithm, T11 = 1e8)."""
     kernel = M.mixed_kernel(2, 0.0172, F=lambda T, H=None: 1 / (1 / M.capture_exact(1e8) + (0 if H is None else 2 / np.asarray(H))))
     assert abs(M.Discrete(kernel).order("t") / load_claims(PAGE)["c20_order_t"] - 1) < 2e-3
+
+
+def test_volumes_must_be_normalised():
+    """Fresh volumes that are not in mean fresh volumes stop a run with both resistances."""
+    kernel = M.mixed_kernel(2, 0.0172, F=lambda T, H=None: 1 / (20 + (0 if H is None else 2 / np.asarray(H))))
+    with pytest.raises(ValueError, match="number-mean fresh volume"):
+        M.Run(kernel, [(1.0, 4.19, 1.0)])
+    assert M.Run(kernel, [(1.0, 1.0, 1.0)], q=3).te > 0

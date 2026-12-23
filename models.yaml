@@ -3721,8 +3721,8 @@ models:
       Crystallites that migrate over a support and merge lose metal area as dS/dt = -K S^n, and the paper
       reads the mechanism from n. The page solves its population balance for unisized, log-normal and
       two-mode fresh catalysts. Over a 2.5-fold loss of area, a single log-normal mode with a geometric
-      standard deviation up to 2 keeps the two limits of control apart, but a catalyst that starts under
-      merging control and grows into diffusion control reads order 4 as well, and the order does not fix how
+      standard deviation up to 2 keeps the fitted orders of the two limits apart, but a catalyst that starts
+      under merging control and grows into diffusion control can read order 4 as well, and the order does not fix how
       the diffusion coefficient falls with size.
       The capture rate behind the rate constants is solved as cylindrical surface diffusion.
     section: B
@@ -3738,7 +3738,7 @@ models:
       container: "AIChE Journal 19(2), 356-364"
       doi: 10.1002/aic.690190222
     pymrm_api: [construct_grad, construct_div, checks.find_roots, checks.observed_orders]
-    data: {tier: 6, method: digitised, status: complete, note: "Figs. 1-4 are computed curves of the paper, digitised by the planner; no measured data"}
+    data: {tier: 6, method: digitised, status: complete, note: "Figs. 1-4 are computed curves of the paper, digitised for this page; no measured data"}
     note: >
       Read in full from the page images (300 ppi). The paper prints no measured data and no fresh size
       distribution; the log-normal and two-mode starts, the fit protocol and the loss range are the page's own choices.

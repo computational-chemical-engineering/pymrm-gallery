@@ -178,7 +178,8 @@ def mixed_kernel(a, H11, T_ref=T11, with_size=False, merging="constant", F=None)
     with_size : bool
         Let the logarithm depend on the sizes; the paper takes the value of the pair (1, 1) for all pairs (p. 360).
     merging : str or callable
-        "constant" (T3-4), "growing" (T3-5) or a function alpha(r_i, r_j)/alpha11.
+        "constant" (T3-4), "growing" (T3-5) or a function alpha(r_i, r_j)/alpha11 of the radii in mean fresh radii,
+        equal to 1 at (1, 1).
     F : callable, optional
         Capture rate F(T, H); default the page's table.
     """
@@ -194,6 +195,7 @@ def mixed_kernel(a, H11, T_ref=T11, with_size=False, merging="constant", F=None)
             return 2 * D * rate(T) / rate(T_ref)
         return 2 * D * rate(T, H11 * alpha(r, s) * R / D) / rate(T_ref, H11)
 
+    kernel.mean_volume_one = True  # H11 and T_ref belong to the mean fresh volume; Run checks it
     return kernel
 
 
@@ -201,6 +203,29 @@ def merging_share(H11, T_ref=T11, F=None):
     """Part of the resistance 1/K11 that is due to merging: 1 - F(T, H)/F(T, infinity)."""
     rate = F or rate_table()
     return float(1 - rate(T_ref, H11) / rate(T_ref))
+
+
+# codehealth: allow params -- the balance and its area, the two rate constants and the fresh share
+def area_weighted_share(balance, s, mixed, diffusion, share11):
+    """Merging share at S/S0 = ``s`` averaged over all pairs, each weighted by the area it loses per unit time.
+
+    Parameters
+    ----------
+    balance : Discrete
+        The balance, solved with ``mixed``.
+    s : float
+        Remaining area S/S0.
+    mixed, diffusion : callable
+        Rate constants with and without the merging resistance, both 2 for two mean fresh crystallites.
+    share11 : float
+        Merging share of two mean fresh crystallites.
+    """
+    c = balance.state(balance.t_of(s))
+    v = np.arange(1.0, len(c) + 1)[:, None]
+    w, K = v.T, mixed(v, v.T)
+    loss = K * np.outer(c, c) * (v ** (2 / 3) + w ** (2 / 3) - (v + w) ** (2 / 3))
+    share = 1 - (1 - share11) * K / diffusion(v, w)
+    return float(np.sum(loss * share) / np.sum(loss))
 
 
 # ---------------------------------------------------------------- the power law and its fit
@@ -344,6 +369,11 @@ class Run(Decay):
         Pivots per doubling of the volume.
     rtol : float
         Relative tolerance of the integrator.
+
+    Raises
+    ------
+    ValueError
+        For a rate constant of :func:`mixed_kernel` when the number-mean fresh volume is not 1.
     """
 
     # codehealth: allow params -- rate constant, fresh sizes, end of the run and two numerical settings
@@ -352,6 +382,8 @@ class Run(Decay):
         modes = fresh if isinstance(fresh, list) else [(1.0, 1.0, float(fresh))]
         total = sum(m[0] for m in modes)
         mean = sum(m[0] * m[1] for m in modes) / total
+        if getattr(kernel, "mean_volume_one", False) and abs(mean - 1) > 1e-6:
+            raise ValueError("divide the volumes by the number-mean fresh volume: H11 and T_ref belong to it")
         ends = [(np.log2(v) - 4.5 * np.log(g) ** 2 / np.log(2) + k * 18 * np.log(g) / np.log(2)) for _, v, g in modes for k in (-1, 1)]
         top = max(max(ends), np.log2(mean) - 3 * np.log2(Smin) + 7)  # room above the grown crystallites
         x = 2.0 ** (np.arange(int(np.floor(min(ends) * q)) - 1, int(np.ceil(top * q)) + 1) / q)
