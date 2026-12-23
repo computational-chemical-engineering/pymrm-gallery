@@ -6429,7 +6429,6 @@ cases:
     measurements (figures).'
   data: figures
   structures:
-  - S3
   - S4
   - S10
   tier: T2

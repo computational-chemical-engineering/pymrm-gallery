@@ -125,14 +125,14 @@
     },
     "fit_offset": {
       "kind": "value",
-      "value": 0.7802569506009487,
+      "value": 0.7360238112840456,
       "rtol": 0.05,
       "unit": "s",
-      "note": "time offset fitted on Figs. 11 and 12 with 0.90e-6"
+      "note": "time offset fitted on Figs. 11 and 12 with 0.90e-6, 120 cells"
     },
     "c7_kr_alone": {
       "kind": "bound",
-      "value": 1.008518553124654,
+      "value": 1.0059926120377873,
       "min": 0.95,
       "max": 1.05,
       "basis": "chosen",
@@ -206,6 +206,113 @@
       "basis": "chosen",
       "unit": "mV",
       "note": "as c9_rest_figure"
+    },
+    "c9_rest_no_offset_figure": {
+      "kind": "bound",
+      "value": 0.3053658718207757,
+      "max": 0.5,
+      "basis": "chosen",
+      "unit": "mV",
+      "note": "as c9_rest_figure, without the time offset"
+    },
+    "c9_rest_no_offset_printed": {
+      "kind": "bound",
+      "value": 17.114317328434264,
+      "min": 10.0,
+      "basis": "chosen",
+      "unit": "mV",
+      "note": "as c9_rest_printed, without the time offset"
+    },
+    "rms_no_offset_alt": {
+      "kind": "bound",
+      "value": 1.1500695845229125,
+      "min": 1.0,
+      "basis": "chosen",
+      "unit": "mV",
+      "note": "mV, Fig. 11 without offset with 51.2 C read as 5.0 A/m2: above the 1 mV rule"
+    },
+    "time_drawn_instant": {
+      "kind": "value",
+      "value": 1.2580740000000001,
+      "rtol": 0.02,
+      "unit": "s",
+      "note": "drawn migration line reaches the model's switch-on loss"
+    },
+    "measured_time": {
+      "kind": "value",
+      "value": 64.5294375,
+      "rtol": 0.001,
+      "unit": "s"
+    },
+    "current_from_fig12": {
+      "kind": "value",
+      "value": 5.11325805092641,
+      "rtol": 0.01,
+      "unit": "A/m2"
+    },
+    "time_full_kazemi": {
+      "kind": "value",
+      "value": 50.861312346813534,
+      "rtol": 0.001,
+      "unit": "s"
+    },
+    "kd_kazemi": {
+      "kind": "value",
+      "value": 9.015000000000001e-07,
+      "rtol": 0.001,
+      "unit": "1/s"
+    },
+    "rate_figure": {
+      "kind": "value",
+      "value": 2.160961463414634,
+      "rtol": 0.001,
+      "unit": "1e-2 1/s"
+    },
+    "rate_printed_max": {
+      "kind": "value",
+      "value": 3.5940494490553676,
+      "rtol": 0.001,
+      "unit": "1e-4 1/s"
+    },
+    "c14_near_worst_rms": {
+      "kind": "bound",
+      "value": 0.3010602395357822,
+      "max": 0.35,
+      "basis": "chosen",
+      "unit": "mV",
+      "note": "mV on Fig. 11, constant held at 0.5e-6, 0.7e-6 and 1.1e-6, four constants free"
+    },
+    "c14_near_limit_low": {
+      "kind": "value",
+      "value": 59.707638534160935,
+      "rtol": 0.005,
+      "unit": "C"
+    },
+    "c14_near_limit_high": {
+      "kind": "value",
+      "value": 62.44542651297324,
+      "rtol": 0.005,
+      "unit": "C"
+    },
+    "c14_near_rate_low": {
+      "kind": "value",
+      "value": 0.019815696625209135,
+      "rtol": 0.02,
+      "unit": "1/s"
+    },
+    "c14_near_rate_high": {
+      "kind": "value",
+      "value": 0.023814518689286027,
+      "rtol": 0.02,
+      "unit": "1/s"
+    },
+    "c8_rms_six": {
+      "kind": "bound",
+      "value": 2.30847202299339,
+      "min": 2.0,
+      "basis": "chosen",
+      "unit": "mV",
+      "note": "mV on Fig. 11, printed kr, six constants free, offset 0 to 1.5 s"
     },
     "c9_fig8b_no_offset_figure": {
       "kind": "value",
@@ -289,6 +396,13 @@
       "value": 22.49981494703497,
       "rtol": 0.001,
       "unit": "C"
+    },
+    "c11_rate_slow": {
+      "kind": "value",
+      "value": 21.984059920028265,
+      "rtol": 0.001,
+      "unit": "C",
+      "note": "constant 1e-12, the rest as printed"
     },
     "c11_kr_at_51C": {
       "kind": "value",
@@ -401,6 +515,27 @@
     ],
     "c13_time_full": [
       "50.6"
+    ],
+    "c11_rate_slow": [
+      "22.0"
+    ],
+    "c14_near_worst_rms": [
+      "0.3"
+    ],
+    "c14_near_limit_low": [
+      "60"
+    ],
+    "c14_near_limit_high": [
+      "62"
+    ],
+    "current_from_fig12": [
+      "5.11"
+    ],
+    "rms_no_offset_alt": [
+      "1.15"
+    ],
+    "time_full_kazemi": [
+      "50.9"
     ]
   },
   "breaks": {
@@ -497,6 +632,28 @@
       "recombination constant 0.45e-6 for both values",
       "recombination constant 0.60e-6 for both values"
     ],
+    "c9_rest_no_offset_figure": [
+      "recombination constant 0.45e-6 for both values",
+      "recombination constant 0.60e-6 for both values",
+      "mobile fraction 0.20"
+    ],
+    "c9_rest_no_offset_printed": [
+      "recombination constant 0.45e-6 for both values",
+      "recombination constant 0.60e-6 for both values"
+    ],
+    "time_drawn_instant": [
+      "D- = 3.6e-15 m2/s"
+    ],
+    "kd_kazemi": [
+      "mobile fraction 0.18 in the set of Kazemi et al."
+    ],
+    "rate_figure": [
+      "recombination constant 0.45e-6 for both values",
+      "mobile fraction 0.20"
+    ],
+    "rate_printed_max": [
+      "recombination constant 0.45e-6 for both values"
+    ],
     "c9_fig8b_no_offset_figure": [
       "recombination constant 0.45e-6 for both values",
       "recombination constant 0.60e-6 for both values",
@@ -536,18 +693,15 @@
       "mobile fraction 0.20",
       "limits compared with the two constants exchanged"
     ],
+    "c11_rate_slow": [
+      "mobile fraction 0.20"
+    ],
     "c11_kr_at_51C": [
       "mobile fraction 0.20"
     ],
     "c11_closed_gap": [
       "recombination constant 0.45e-6 for both values",
       "limits compared with the two constants exchanged"
-    ],
-    "time_40mV": [
-      "mobile fraction 0.20"
-    ],
-    "c11_roots": [
-      "D+ 30 % down in the limiting current"
     ],
     "instant_loss": [
       "mobile fraction 0.20",
@@ -556,8 +710,14 @@
     "instant_loss_kazemi": [
       "mobile fraction 0.18 in the set of Kazemi et al."
     ],
+    "time_40mV": [
+      "mobile fraction 0.20"
+    ],
     "reuse_worst": [
       "closed form used for a film of 3 reaction lengths"
+    ],
+    "c11_roots": [
+      "D+ 30 % down in the limiting current"
     ],
     "fit_offset": [
       "D+ 20 % up, then only the recombination constant and the offset fitted"
@@ -580,31 +740,67 @@
     "c8_single_best_rms": [
       "refits of the other constants at 0.90e-6"
     ],
+    "c8_rms_six": [
+      "refits of the other constants at 0.90e-6"
+    ],
+    "measured_time": [
+      "sensitivity: measured charge converted at 5.0 A/m2"
+    ],
+    "current_from_fig12": [
+      "electrode thickness 10 % up"
+    ],
+    "time_full_kazemi": [
+      "electrode diffusivity 20 % up",
+      "electrode diffusivity 3.55e-15 m2/s",
+      "electrode thickness 10 % up"
+    ],
     "c12_rms_20s": [
       "electrode diffusivity 20 % up",
-      "electrode diffusivity 3.55e-15 m2/s"
+      "electrode diffusivity 3.55e-15 m2/s",
+      "electrode thickness 10 % up"
     ],
     "c12_rms_50s": [
       "electrode diffusivity 20 % up",
-      "electrode diffusivity 3.55e-15 m2/s"
+      "electrode diffusivity 3.55e-15 m2/s",
+      "electrode thickness 10 % up"
     ],
     "c13_against_measured": [
       "electrode diffusivity 3.55e-15 m2/s"
     ],
     "c13_against_fig8b": [
       "electrode diffusivity 20 % up",
-      "electrode diffusivity 3.55e-15 m2/s"
+      "electrode diffusivity 3.55e-15 m2/s",
+      "electrode thickness 10 % up"
     ],
     "c13_time_full": [
       "electrode diffusivity 20 % up",
-      "electrode diffusivity 3.55e-15 m2/s"
+      "electrode diffusivity 3.55e-15 m2/s",
+      "electrode thickness 10 % up"
     ],
     "depletion_printed": [
       "D- = 3.6e-15 m2/s"
+    ],
+    "c14_near_worst_rms": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "c14_near_limit_low": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "c14_near_limit_high": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "c14_near_rate_low": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "c14_near_rate_high": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "rms_no_offset_alt": [
+      "sensitivity: 51.2 C read as 5.12 A/m2 in the alternative reading"
     ]
   },
   "rows": {
-    "defined": 16,
-    "recorded": 16
+    "defined": 20,
+    "recorded": 20
   }
 }

@@ -472,14 +472,15 @@ class Drawn:
         return np.interp(np.asarray(t) / 60, c.time_min, c.eta_mV)
 
 
-def fit_electrolyte(drawn, free, start, a0_min=None, n=60, nt=90):
+def fit_electrolyte(drawn, free, start, a0_min=None, n=60, nt=90, offset_range=None):
     """Least squares of Eq. 18 on Figs. 11 and 12 with the time offset and the constants in ``free``.
 
     The residuals are the diffusion and migration parts at ``T_ON`` (weight 1 mV) and the profiles at 20 and
     50 s at ``Y_FIG12`` (weight 0.1 kmol/m3). ``free`` holds field names of :class:`Film`, or ``"area"`` for
     the electrode area in units of the printed 1 cm2, which scales the current density. The constants are
     fitted as logarithms (``delta`` as the logarithm of delta/(1 - delta), so it stays below 1) relative to
-    ``start``, with ``a0`` at or above ``a0_min`` when that is given. Points that a large offset puts before
+    ``start``, with ``a0`` at or above ``a0_min`` when that is given, and the offset (s) inside
+    ``offset_range`` when that is given. Points that a large offset puts before
     the switch-on are taken at 1 ms.
 
     Returns
@@ -517,6 +518,8 @@ def fit_electrolyte(drawn, free, start, a0_min=None, n=60, nt=90):
 
     lo, hi = np.full(len(free) + 1, shift - 12), np.full(len(free) + 1, shift + 12)
     lo[0], hi[0] = shift - 20, shift + 19
+    if offset_range:
+        lo[0], hi[0] = shift + offset_range[0], shift + offset_range[1]
     if a0_min and "a0" in free:
         lo[free.index("a0") + 1] = shift + np.log(a0_min / start.a0)
     v0 = np.full(len(free) + 1, shift)
@@ -550,6 +553,10 @@ class Config:
     refit_kr: float = 0.90e-8                          # held in the refits of the other constants
     kazemi: Film = Film(delta=0.04, kr=9.0e-9, Dp=6.0e-15, Dn=6.0e-17)     # Kazemi et al. (2019), Table II
     reuse_ratio: float = 5.0                           # smallest thickness over reaction length
+    near_held: tuple = ((0.5e-6, 1.9e4, 0.57), (0.7e-6, 2.4e4, 0.45), (1.1e-6, 2.0e5, 0.054))  # kr, a0, delta
+    near_free: tuple = ("Dp", "Dn", "a0", "delta")     # fitted at each held constant
+    current: float = 5.12                              # 51.2 C, A/m2, for the measured discharge time
+    alt_current: float = 5.0                           # the other reading of a C-rate, A/m2
 
     @property
     def route(self):
@@ -651,7 +658,10 @@ def figure_scores(film, data, cfg, offset=T_OFFSET):
     t8 = np.arange(5.0, 51.0, 5.0)
     p12 = {o: max(np.abs(tr.profile(t - o, Y_FIG12) - d.profiles[t]).max() for t in (20, 50)) / 1e3
            for o in (0.0, offset)}
+    on0 = two_species(film, 5.12, T_OFF, **cfg.route)
+    rest0 = two_species(film, 0.0, 180.0 - T_OFF, start=on0, **cfg.route)
     out = dict(
+        rest_no_offset=rms([rest0.at(c, T_REST - T_OFF) - d.fig11(c, T_REST) for c in two]),
         rms11=rms(gap(two, T_ON, offset)), rms11_no_offset=rms(gap(two, T_ON, 0.0)),
         rms11_dense=rms(gap(three, T_DENSE, offset)), rms11_dense_no_offset=rms(gap(three, T_DENSE, 0.0)),
         max11_dense_no_offset=np.abs(gap(three, T_DENSE, 0.0)).max(),
@@ -667,7 +677,8 @@ def figure_scores(film, data, cfg, offset=T_OFFSET):
 def study_figures(cfg, data, keep=None):
     """C5, C6, C9 and C10: both films against Figs. 8a, 8b, 11 and 12."""
     names = dict(rms11="c5_rms", rms11_no_offset="c5_rms_no_offset", rms11_dense_no_offset="c5_dense_no_offset",
-                 max12="c6_max", low="c9_low_current", rest="c9_rest", total_65="c10_total_65s",
+                 max12="c6_max", low="c9_low_current", rest="c9_rest",
+                 rest_no_offset="c9_rest_no_offset", total_65="c10_total_65s",
                  rms8b_no_offset="c9_fig8b_no_offset")
     out = {}
     for lab, film in (("figure", cfg.figure), ("printed", cfg.printed)):
@@ -696,18 +707,38 @@ def study_refits(cfg, data, keep=None):
     free = [fit_electrolyte(d, joint, s) for s in (film, replace(film, a0=1.2e4, delta=0.9))]
     bound = [fit_electrolyte(d, joint, s, a0_min=top)
              for s in (film, replace(film, a0=2.0e4, delta=0.55), replace(film, a0=2.0e5, delta=0.054))]
-    best, held = min(free, key=lambda r: r["S"]), min(bound, key=lambda r: r["S"])
+    six = [fit_electrolyte(d, SINGLE, s, a0_min=top, offset_range=(0.0, 1.5))
+           for s in (film, replace(film, a0=2.0e4, delta=0.55))]
+    best, held, wide = (min(f, key=lambda r: r["S"]) for f in (free, bound, six))
     if keep is not None:
-        keep.update(single=single, free=free, bound=bound, best=best, held=held)
+        keep.update(single=single, free=free, bound=bound, best=best, held=held, wide=wide)
     return dict(c8_a0_over_drawn=best["film"].a0 / top, c8_a0_free=best["film"].a0 / 1e3,
                 c8_rms_bounded=held["rms11"], c8_rms_free=best["rms11"],
-                c8_single_best_rms=min(r["rms11"] for r in single.values()))
+                c8_single_best_rms=min(r["rms11"] for r in single.values()), c8_rms_six=wide["rms11"])
+
+
+def study_near(cfg, data, keep=None):
+    """C14: fits with the recombination constant held near the one of the drawn curves, and their limits."""
+    fits = {k: fit_electrolyte(data.drawn, cfg.near_free, replace(cfg.printed, kr=k, a0=a0, delta=delta),
+                               a0_min=data.top12) for k, a0, delta in cfg.near_held}
+    limits = [limiting_current(r["film"]) / A_PER_C for r in fits.values()]
+    if keep is not None:
+        keep.update(fits=fits, limits=dict(zip(fits, limits)))
+    rates = [r["film"].rate for r in fits.values()]
+    return dict(c14_near_rate_low=min(rates), c14_near_rate_high=max(rates), c14_near_worst_rms=max(r["rms11"] for r in fits.values()),
+                c14_near_limit_low=min(limits), c14_near_limit_high=max(limits))
+
+
+def study_alt(cfg, data):
+    """Gap to Fig. 11 without the time offset when 51.2 C is ``cfg.alt_current``."""
+    tr = two_species(cfg.figure, cfg.alt_current, T_OFF, **cfg.route)
+    return dict(rms_no_offset_alt=rms([tr.at(c, T_ON) - data.drawn.fig11(c, T_ON) for c in ("dif", "mig")]))
 
 
 def study_free_fit(cfg, data, keep=None):
     """C7: the recombination constant that the drawn curves return."""
     d, film = data.drawn, cfg.fit_start
-    offset, alone = fit_electrolyte(d, (), film), fit_electrolyte(d, ("kr",), film)
+    offset, alone = (fit_electrolyte(d, free, film, n=120, nt=240) for free in ((), ("kr",)))
     fits = [fit_electrolyte(d, cfg.fit_free, s) for s in (film, replace(film, kr=3e-7, a0=1.7e4, delta=0.6))]
     best = min(fits, key=lambda r: r["S"])
     if keep is not None:
@@ -722,6 +753,7 @@ def study_limit(cfg, data):
     r = find_roots(lambda k: limiting_current(replace(cfg.figure, kr=k)) - 5.12, 1e-7, 0.9e-6, n_scan=24,
                    log=True)["roots"]
     return dict(c11_limit_figure=a, c11_limit_printed=b, c11_rate_figure=a / A_PER_C, c11_rate_printed=b / A_PER_C,
+                c11_rate_slow=limiting_current(replace(cfg.printed, kr=1e-12)) / A_PER_C,
                 c11_closed_gap=1 - limit_long_film(cfg.figure) / a, c11_roots=len(r),
                 c11_kr_at_51C=r[0] * 1e6 if len(r) == 1 else np.nan)
 
@@ -735,7 +767,12 @@ def study_electrode(cfg, data):
         x = e.content(5.12, t - T_OFFSET, (c.y_um.to_numpy() - 1.5) * 1e-6)
         out[f"c12_rms_{t}s"] = rms(x * e.a_max / 1e3 - c.a_kmol_m3.to_numpy())
     q = e.full_charge(5.12)
-    return out | dict(c13_charge=q, c13_against_measured=q / data.q_measured - 1,
+    y20, y50 = (data.drawn.p12["electrode", t] for t in (20, 50))
+    means = [np.trapezoid(c.a_kmol_m3, c.y_um) / np.ptp(c.y_um) * 1e3 for c in (y20, y50)]
+    kazemi = replace(e, x0=11650.0 / e.a_max)          # their Table II, concentration at the start
+    return out | dict(current_from_fig12=F * e.M * (means[1] - means[0]) / 30.0,
+                      time_full_kazemi=kazemi.full_time(5.12),
+                      measured_time=data.q_measured * 36.0 / cfg.current, c13_charge=q, c13_against_measured=q / data.q_measured - 1,
                       c13_against_fig8b=q / data.q_fig8b - 1, c13_time_full=e.full_time(5.12))
 
 
@@ -753,14 +790,20 @@ def study_scales(cfg, data):
     """Loss at switch-on for two published sets of constants, and the range of the closed-form limit."""
     k = cfg.kazemi
     grid = [reuse_gap(d, cfg.reuse_ratio) for d in (0.001, 0.01, 0.04, 0.18, 0.5, 0.8, 0.95, 0.99)]
-    return dict(instant_loss=cfg.printed.instant_loss(5.12), instant_loss_kazemi=k.instant_loss(5.12),
+    start = data.drawn.p12["electrolyte", 0].a_kmol_m3.iloc[0] * 1e3       # mobile lithium drawn at t = 0
+    cap = replace(cfg.printed, a0=data.top12, delta=start / data.top12)     # the smallest total the curves allow
+    mig = data.drawn.t11["migration"]
+    reached = mig.time_min[np.abs(mig.eta_mV) >= np.abs(cfg.printed.instant_loss(5.12))]
+    return dict(rate_figure=100 * cfg.figure.rate, rate_printed_max=1e4 * cap.rate, kd_kazemi=k.kd,
+                time_drawn_instant=60 * reached.min() if reached.size else np.nan,
+                instant_loss=cfg.printed.instant_loss(5.12), instant_loss_kazemi=k.instant_loss(5.12),
                 length_figure=cfg.figure.length * 1e6, length_printed=cfg.printed.length * 1e6,
                 depletion_printed=depletion_time(cfg.printed, 5.12, 75.0),
                 reuse_worst=max(abs(g) for g in grid))
 
 
 STUDIES = dict(rows=study_rows, orders=study_orders, end=study_end, figures=study_figures, refits=study_refits,
-               free=study_free_fit, limit=study_limit, electrode=study_electrode, scales=study_scales)
+               free=study_free_fit, near=study_near, alt=study_alt, limit=study_limit, electrode=study_electrode, scales=study_scales)
 
 
 def run(cfg, only, data):

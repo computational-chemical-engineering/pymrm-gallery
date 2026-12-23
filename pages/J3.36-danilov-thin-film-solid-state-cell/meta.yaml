@@ -39,7 +39,7 @@ also:
     note: "Accepted version read, cited for Table II (its p. 14) and for the diffusivity that varies with the lithium content. Volume, pages and DOI from Crossref."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 110
+runtime_seconds: 135
 datasets:
   - danilov2011-table2.csv
   - danilov2011-fig3.csv

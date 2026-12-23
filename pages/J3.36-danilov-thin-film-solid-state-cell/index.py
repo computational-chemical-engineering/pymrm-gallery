@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Danilov et al. (2011): a thin-film solid-state Li-ion cell and its recombination constant"
-# description: "A lithium film, 1.5 um of Li3PO4 and 320 nm of LiCoO2: how much voltage the solid electrolyte costs, why the printed recombination constant does not give the paper's own figures, and what that constant sets."
+# description: "A lithium film, 1.5 um of Li3PO4 and 320 nm of LiCoO2: how much voltage the solid electrolyte costs, which recombination constant the paper's own electrolyte curves need, and how far that constant changes the largest steady current."
 # categories: [sec:J, struct:S4, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-23
 # ---
@@ -26,18 +26,18 @@
 #
 # **Catalog ID:** `J3.36` · **Structures:** `S4`, `S10` · **Tier:** T2
 #
-# **In the solid electrolyte of this model, mobile lithium ions form from bound lithium and recombine with the
-# negative charge they leave behind. Danilov et al. print a recombination constant of 0.90e-8 m3/(mol s), but
-# their own electrolyte curves follow from their table of constants only with a value of 0.90e-6: at 51.2 C the
-# electrolyte then loses 101 mV after 50 s and 110 mV at the end of the drawn curve (65.85 s), where the paper
-# gives 110 mV, and the printed value gives 148 and 238 mV. No other constant repairs this: with both
-# diffusivities, the total lithium and the mobile fraction refitted together, the printed value needs a total
-# lithium concentration (10.8 kmol/m3) below the mobile concentration that the paper draws (17.2 kmol/m3). In
-# the model the recombination constant sets the largest steady current of the film, 59.5 C against 22.5 C, but
-# that limit does not end this cell's discharge at 51.2 C, because its electrode surface is full after 50.6 s.**
+# **Most lithium in this model of a solid electrolyte is bound; only the part that has come loose crosses the
+# film, and a recombination constant sets how fast the two forms return to equilibrium. Danilov et al. (2011)
+# print 0.90e-8 m3/(mol s), but with the rest of their Table II the model follows their own electrolyte curves
+# only with about 0.90e-6: after 50 s at 51.2 C it then loses 101 mV, as they draw, against 148 mV with the
+# printed value. To reproduce that paper, use about 0.90e-6. The value also matters for the largest steady
+# current of the film: 59.5 C with the larger constant, against 22.5 C with the printed one, which is little more
+# than the 22.0 C that remains when dissociation is very slow. These are comparisons with curves that the paper
+# computed; which value holds for a real film stays open.**
 #
-# These are comparisons with the paper's model curves (digitised), not with a measurement of the electrolyte.
-# Which value is right for a real film stays open: neither is validated by a measurement here.
+# The constant is weakly fixed: held at 0.5e-6, 0.7e-6 or 1.1e-6, with both diffusivities, the total lithium and
+# the mobile fraction refitted, Fig. 11 is still met to about 0.3 mV rms, and the largest steady current of those
+# fits lies between 60 and 62 C. The curves are model curves of the paper (digitised), not measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -93,15 +93,17 @@ def say(text):
 #
 # A thin-film cell has no liquid and no porous electrode: a dense lithium film, a dense solid electrolyte and a
 # dense LiCoO2 film lie on top of each other. The cell of the paper holds 10 uAh on 1 cm2 and was discharged at
-# up to 51.2 C. The question of the paper is which layer costs the voltage. Its answer: the electrolyte gives
-# "at least half of the total overpotential" (p. A215), and diffusion in the LiCoO2 film ends the discharge
-# (p. A221). This page does not dispute that ranking. It asks whether the drawn electrolyte curves follow from
-# the printed constants, and what the one constant that does not fit controls.
+# up to 51.2 C. The paper models the whole cell and ranks the losses. At 51.2 C, from the second half of the
+# discharge on, the electrolyte gives "at least half of the total overpotential" (p. A220; the abstract omits the
+# condition), and diffusion in the LiCoO2 film ends the discharge (p. A221). This page does not dispute that
+# ranking. It asks whether the drawn electrolyte curves follow from the printed constants, and what changes with
+# the one constant that does not fit.
 #
 # **What later papers say.** Fabre et al. (2012, p. A104) call some of the fitted values "somewhat
 # questionable": the transference number of only 0.15, and a lithium diffusivity in LiCoO2 one to two orders of
-# magnitude below the usual values. Kazemi et al. (2019), with Danilov as corresponding author, fit the same
-# measured discharges again. Their Table II prints the recombination constant as 9.0e-9 m3/(mol s), the same
+# magnitude below the usual values. Danilov et al. state that their diffusivity in LiCoO2 agrees with reported
+# experimental results (p. A221). Kazemi et al. (2019), with Danilov as corresponding author, fit discharge curves
+# of the same cell again (three are shown). Their Table II prints the recombination constant as 9.0e-9 m3/(mol s), the same
 # number, with other values for the mobile fraction and for both diffusivities.
 
 # %% [markdown]
@@ -123,7 +125,8 @@ def say(text):
 # figures do. With the paper's own definitions the signs of Eqs. 16c and 16d are opposite to those of Eq. 18;
 # Eq. 18 agrees with the drawn profiles and is used here.
 #
-# **The paper's reduction (Eqs. 18 to 20).** Elimination of the potential leaves one diffusion equation with
+# **The paper's reduction (Eqs. 18 to 20).** For the derivation the paper refers to Danilov and Notten,
+# Electrochim. Acta 53, 5569 (2008), not read for this page. Elimination of the potential leaves one diffusion equation with
 # $D_a = 2D_+D_-/(D_++D_-)$ and the slope $-i/(2FD_+)$ at both walls. The loss over the film is
 #
 # $$\eta = \frac{RT}{F}\ln\frac{a(L)}{a(0)} + \varphi(L)-\varphi(0),$$
@@ -145,8 +148,8 @@ def say(text):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Table II (p. A220) prints the constants. The thicknesses are design values, the total lithium comes from
-# neutron depth profiling, and $k_r$, $\delta$, $D_+$, $D_-$ and $D_{Li}$ were fitted by the authors. The number
+# Table II (p. A220) prints the constants. Table II calls the thicknesses design parameters, the text says they
+# were determined by electron microscopy (p. A221); the total lithium comes from neutron depth profiling, and $k_r$, $\delta$, $D_+$, $D_-$ and $D_{Li}$ were fitted by the authors. The number
 # for $k_r$ is printed in the table and again in the text (p. A221).
 #
 # **Assumptions of the paper:** one dimension, activities equal to concentrations, constant diffusivities,
@@ -154,9 +157,11 @@ def say(text):
 #
 # **CHOSEN by this page:**
 #
-# - 1 C is 0.1 A/m2. The paper gives 10 uAh and 1 cm2, but prints no current for a C-rate; Figs. 3 and 4 agree
-#   with this scale.
-# - The lithium content of the electrode at the start is read from Fig. 12; it is not printed.
+# - 1 C is 0.1 A/m2. The paper gives 10 uAh and 1 cm2, but prints no current for a C-rate; the lithium content
+#   of the electrode in Fig. 12 rises between 20 and 50 s at a rate that is 5.11 A/m2. At 5.0 A/m2 the gap on
+#   Fig. 11 without the time offset is 1.15 mV, outside the 1 mV rule.
+# - The lithium content of the electrode at the start is read from Fig. 12; it is not printed there. Kazemi et al.
+#   print 11650 mol/m3 for this cell (x = 0.50), which gives 50.9 s for a full electrode surface in place of 50.6 s.
 # - One time offset of 0.74 s between the drawn 51.2 C curves of Figs. 11 and 12 and the model. Every verdict on
 #   Fig. 11 is also given without it.
 # - The comparison points, the fit weights (1 mV on Fig. 11, 0.1 kmol/m3 on Fig. 12) and every threshold.
@@ -228,10 +233,11 @@ CHECK = assert_check_values(ROWS_2S | M.closed_rows(CFG), page=PAGE)
 _pde = {k: v for k, v in ROWS_2S.items() if "3.2C" not in k}
 B = M.study_rows(CFG, DATA, _pde)
 print(f"{len(ROWS_2S)} rows of the two-species model, {len(CHECK) - len(ROWS_2S)} rows of scales, limits and the electrode")
-KEEP = {k: {} for k in ("figures", "refits", "free")}
+KEEP = {k: {} for k in ("figures", "refits", "free", "near")}
 B |= M.study_end(CFG, DATA) | M.study_figures(CFG, DATA, KEEP["figures"])
 B |= M.study_refits(CFG, DATA, KEEP["refits"]) | M.study_free_fit(CFG, DATA, KEEP["free"])
-for _n in ("orders", "limit", "electrode", "scales"):
+B |= M.study_near(CFG, DATA, KEEP["near"])
+for _n in ("orders", "limit", "electrode", "scales", "alt"):
     B |= M.STUDIES[_n](CFG, DATA)
 T_BASE = time.time() - _t
 
@@ -294,28 +300,30 @@ print(f"{'gap to the drawn curves':<68}{'no offset':>20}{'offset 0.74 s':>20}")
 print(f"{'':<68}{'0.90e-6':>10}{'0.90e-8':>10}{'0.90e-6':>10}{'0.90e-8':>10}")
 for lab, a, b in _tab:
     print(f"{lab:<68}{SF[a]:>10.2f}{SP[a]:>10.2f}{SF[b]:>10.2f}{SP[b]:>10.2f}")
-print(f"{'not used in any fit: Fig. 11 at rest, 7 times from 72 to 180 s, rms, mV':<68}{'':>16}{SF['rest']:>10.2f}{SP['rest']:>10.2f}")
+print(f"{'not used in any fit: Fig. 11 at rest, 7 times from 72 to 180 s, rms, mV':<68}{SF['rest_no_offset']:>6.2f}{SP['rest_no_offset']:>10.2f}{SF['rest']:>10.2f}{SP['rest']:>10.2f}")
 print(f"{'not used in any fit: Fig. 8a, 3.2 C loss at 1100 s, gap, mV':<68}{'':>16}{SF['low']:>10.2f}{SP['low']:>10.2f}")
 print(f"\n{'loss of the electrolyte at 51.2 C, no offset, mV':<68}{'0.90e-6':>10}{'0.90e-8':>10}")
 for t_, k_ in ((50, "c10_loss_50s"), (M.T_OFF, "c10_loss_end")):
     print(f"  after {t_:5.2f} s{'':<52}{B[k_ + '_figure']:>10.2f}{B[k_ + '_printed']:>10.2f}")
 say(f"""**The drawn curves follow from Table II with 0.90e-6, not with the printed value.** Without any fitted number
-the gap on Fig. 11 is {SF['rms11_no_offset']:.2f} mV rms against {SP['rms11_no_offset']:.1f} mV. The printed value also misses the two parts
-of the figures that no fit on this page uses, the rest period and the 3.2 C line.
+the gap on Fig. 11 is {SF['rms11_no_offset']:.2f} mV rms against {SP['rms11_no_offset']:.1f} mV. The printed value also misses the rest
+period and the 3.2 C line, which no fit on this page uses.
 
-*The offset.* The drawn 51.2 C curves lag the model by a fraction of a second. One offset of 0.74 s for Figs. 11
-and 12 lowers the gap on Fig. 11 to {SF['rms11']:.2f} mV; it does not help the printed value. It does not carry over to Fig. 8b, where
-0.90e-6 fits slightly better without it. The cause is not established. Without the offset the largest single gap on Fig. 11
-is {SF['max11_dense_no_offset']:.1f} mV, at {SF['time_of_max11']:.0f} s, the earliest point compared.
+*The offset.* The drawn 51.2 C curves lag the model slightly. One offset of 0.74 s lowers the gap on Fig. 11 to
+{SF['rms11']:.2f} mV; it does not help the printed value, nor carry over to Fig. 8b. The cause is not established: the text has
+the drop at switch-on form instantaneously (p. A221), but the drawn migration line reaches the model's switch-on loss,
+{-B['instant_loss']:.1f} mV, only after {B['time_drawn_instant']:.1f} s. Without the offset the largest gap on Fig. 11 is {SF['max11_dense_no_offset']:.1f} mV, at {SF['time_of_max11']:.0f} s, the
+earliest point compared.
 
 *The end of the curve.* The paper gives "110 mV at the end of discharging" (p. A221). The current of Fig. 11 lasts
-{M.T_OFF:.2f} s, and there the model loses {B['c10_loss_end_figure']:.1f} mV with 0.90e-6 and {B['c10_loss_end_printed']:.1f} mV with the printed value.
-The cell of Fig. 8b, however, ends after {T_END_8B:.1f} s. The last part of Fig. 11 is therefore the electrolyte
-driven past the end of the cell's own discharge. At 50 s, inside the discharge, the losses are {B['c10_loss_50s_figure']:.1f} and
-{B['c10_loss_50s_printed']:.1f} mV.
+{M.T_OFF:.2f} s; there the model loses {B['c10_loss_end_figure']:.1f} mV with 0.90e-6 and {B['c10_loss_end_printed']:.1f} mV with the printed value.
+The simulated cell of Fig. 8b ends after {T_END_8B:.1f} s, so the current of Fig. 11 lasts longer than the simulated discharge
+and about as long as the measured one ({B['measured_time']:.1f} s to 3.0 V, from the charge in Fig. 3). At 50 s the losses are
+{B['c10_loss_50s_figure']:.1f} and {B['c10_loss_50s_printed']:.1f} mV.
 
-*What this does not say.* The same number is printed in Table II, in the text of p. A221 and again by Kazemi et al.
-in 2019. This page cannot say why the curves and the number differ.""")
+*What this does not say.* This page cannot say why the curves and the printed number (also in Kazemi et al.) differ.
+Kazemi et al. fitted a different set (mobile fraction {CFG.kazemi.delta:.2f}), whose dissociation constant, 9.0e-7 1/s,
+belongs to 9.0e-9 by the equilibrium relation ({B['kd_kazemi']:.2e} 1/s): do not carry 0.90e-6 over to it.""")
 
 # %% [markdown]
 # ### 3. Can another constant do it?
@@ -344,23 +352,28 @@ _line(f"  the same, a0 at least {DATA.top12 / 1e3:.1f} kmol/m3", RF["held"])
 _line("0.90e-6: none", FR["offset"])
 _line("kr free", FR["alone"])
 _line("kr, D+, D-, a0, delta free", FR["best"])
-NEAR = {k_: M.fit_electrolyte(DRAWN, ("Dp", "Dn", "a0", "delta"), replace(FILM, kr=k_, a0=a_, delta=d_))
-        for k_, a_, d_ in ((0.7e-6, 2.4e4, 0.45), (1.1e-6, 2.0e5, 0.054))}
+_line("  six free, offset 0 to 1.5 s, a0 at least 17.2", RF["wide"])
+NEAR = KEEP["near"]["fits"]
 for k_, r_ in NEAR.items():
     _line(f"kr held at {k_:.1e}: D+, D-, a0, delta", r_)
+print("largest steady current of the three held fits, C: " + ", ".join(f"{v:.1f}" for v in KEEP["near"]["limits"].values()))
 say(f"""**One constant alone does not repair the printed value:** the best of the {len(RF['single'])} leaves {B['c8_single_best_rms']:.1f} mV rms on Fig. 11.
-Four together come close ({B['c8_rms_free']:.2f} mV rms), but only with a total lithium concentration of {B['c8_a0_free']:.1f} kmol/m3 and
-{100 * RF['best']['film'].delta:.1f} % of it mobile. The mobile part can never exceed the total, and Fig. 12 draws {DATA.top12 / 1e3:.1f} kmol/m3 of mobile
-lithium. With the total held at or above that value, the best fit found from {len(RF['bound'])} starting points leaves
-{B['c8_rms_bounded']:.1f} mV. The measured total in Table II is {FILM.a0 / 1e3:.1f} kmol/m3.
+Four together come close ({B['c8_rms_free']:.2f} mV), but only with a total lithium of {B['c8_a0_free']:.1f} kmol/m3 and
+{100 * RF['best']['film'].delta:.1f} % of it mobile, while Fig. 12 draws {DATA.top12 / 1e3:.1f} kmol/m3 of mobile lithium. With the total at or above
+that value the best fit leaves {B['c8_rms_bounded']:.1f} mV, and {B['c8_rms_six']:.1f} mV with thickness and area free too (offset 0 to 1.5 s).
+The measured total in Table II is {FILM.a0 / 1e3:.1f} kmol/m3.
 
-**With the recombination constant free, the curves return about 0.9e-6:** {FR['alone']['film'].kr * 1e6:.3f}e-6 when it is the only free
-constant and {FR['best']['film'].kr * 1e6:.3f}e-6 when the four others are free as well. In the second case they do not fix it sharply: held at
-0.7e-6 the fit still reaches {NEAR[0.7e-6]['rms11']:.2f} mV rms, with a total lithium of {NEAR[0.7e-6]['film'].a0 / 1e3:.0f} kmol/m3; held at 1.1e-6 it reaches
-{NEAR[1.1e-6]['rms11']:.2f} mV, with a total above 1000 kmol/m3. The curves were read to about 0.15 mV.""")
+**With the recombination constant free, the curves return about 0.9e-6:** {FR['alone']['film'].kr * 1e6:.3f}e-6 alone and
+{FR['best']['film'].kr * 1e6:.3f}e-6 with the four others free. Held at 0.5e-6, 0.7e-6 and 1.1e-6 the fits reach {B['c14_near_worst_rms']:.1f} mV rms at worst, with
+limits of {B['c14_near_limit_low']:.1f} to {B['c14_near_limit_high']:.1f} C. The curves were read to about 0.15 mV.
+
+**The rate of the reaction.** Near equilibrium it relaxes at $k_d+2k_ra_{{eq}}$, with $k_d=k_ra_{{eq}}^2/(a_0-a_{{eq}})$.
+Table II with 0.90e-6 gives {B['rate_figure']:.1f}e-2 1/s and the held fits {B['c14_near_rate_low']:.1e} to {B['c14_near_rate_high']:.1e} 1/s: the curves need about that. With the printed
+constant, the drawn $a_{{eq}}$ of Fig. 12 and a total of at least {DATA.top12 / 1e3:.1f} kmol/m3 it is at most {B['rate_printed_max']:.1f}e-4 1/s,
+whatever the diffusivities.""")
 
 # %% [markdown]
-# ### 4. What the constant sets: the largest steady current
+# ### 4. The largest steady current
 #
 # In a steady state the lithium wall supplies the ions and the LiCoO2 wall takes them. The current is largest when the
 # mobile concentration at the LiCoO2 wall is zero. Above that current this model has no steady state. The limit is computed by quadrature of the steady form of Eq. 18. For a film much thicker than
@@ -379,16 +392,18 @@ ax.axhline(51.2, color="0.5", lw=1, ls=":")
 ax.text(1.1e-9, 54, "51.2 C", fontsize=8)
 for f_, c_, l_ in ((CFG.figure, C1, "0.90e-6"), (CFG.printed, C2, "0.90e-8 (printed)")):
     ax.plot(f_.kr, M.limiting_current(f_) / M.A_PER_C, "o", color=c_, label=l_)
-ax.set(xlabel="recombination constant, m3/(mol s)", ylabel="largest steady current, C", title="Dissociation sets the limit")
+ax.set(xlabel="recombination constant, m3/(mol s)", ylabel="largest steady current, C", title="Largest steady current of the film")
 ax.legend(fontsize=8)
 plt.show()
 say(f"""The film can carry {B['c11_rate_figure']:.1f} C ({B['c11_limit_figure']:.2f} A/m2) with 0.90e-6 and {B['c11_rate_printed']:.1f} C
-({B['c11_limit_printed']:.2f} A/m2) with the printed value. A limit of exactly 51.2 C belongs to {B['c11_kr_at_51C']:.3f}e-6. At 0.90e-6
-the closed form is {100 * B['c11_closed_gap']:.1f} % low; the film is {FILM.L / CFG.figure.length:.1f} reaction lengths thick. At the printed value it is
-only {FILM.L / CFG.printed.length:.2f} reaction lengths and the closed form does not apply.
+({B['c11_limit_printed']:.2f} A/m2) with the printed value. A limit of 51.2 C belongs to {B['c11_kr_at_51C']:.3f}e-6. With a vanishing constant
+it is still {B['c11_rate_slow']:.1f} C: the profile is then a straight line down to zero at the LiCoO2 wall, its height set by
+dissociation balancing recombination over the film. At 0.90e-6 the closed form is {100 * B['c11_closed_gap']:.1f} % low
+({FILM.L / CFG.figure.length:.1f} reaction lengths); at the printed value ({FILM.L / CFG.printed.length:.2f}) it does not apply.
 
-At 51.2 C the film with the printed value would run out of mobile lithium after {B['depletion_printed']:.1f} s. The cell does not get
-there: its electrode surface is full after {B['c13_time_full']:.1f} s.""")
+At 51.2 C the film with the printed value would run out of mobile lithium after {B['depletion_printed']:.1f} s. The simulated
+electrode surface is full before that, after {B['c13_time_full']:.1f} s, and the measured cell reaches 3.0 V after
+{B['measured_time']:.1f} s.""")
 
 # %% [markdown]
 # ### 5. The electrode film and the charge
@@ -415,7 +430,7 @@ With that diffusivity the surface is full (x = 1) after {B['c13_charge']:.2f} uA
 {-100 * B['c13_against_measured']:.0f} % short. That a single constant diffusivity is the weak point is not a finding of this page: Fabre et al.
 question its value (p. A104), and Kazemi et al. let it vary with the lithium content to improve the fit at high rates.
 
-**The measured discharges do not settle the electrolyte.** Two published sets were fitted to the same measured discharges: Table II,
+**The measured discharges do not settle the electrolyte.** Two published sets were fitted to measured discharges of the same cell: Table II,
 with 15 % of the current carried by lithium and {-B['instant_loss']:.1f} mV lost at switch-on, and the set of Kazemi et al.
 (their Table II), with {100 * CFG.kazemi.Dp / (CFG.kazemi.Dp + CFG.kazemi.Dn):.0f} % and {-B['instant_loss_kazemi']:.0f} mV.""")
 
@@ -452,7 +467,7 @@ SPEC = [
     ("c5_dense_no_offset_printed", "bound", BD("as c5_dense_no_offset_figure", min=10.0, unit="mV")),
     ("c6_max_figure", "bound", BD("kmol/m3, Fig. 12, 62 points, offset 0.74 s", max=0.1)),
     ("c6_max_printed", "bound", BD("as c6_max_figure", min=1.0)),
-    ("fit_offset", "value", V(0.05, unit="s", note="time offset fitted on Figs. 11 and 12 with 0.90e-6")),
+    ("fit_offset", "value", V(0.05, unit="s", note="time offset fitted on Figs. 11 and 12 with 0.90e-6, 120 cells")),
     ("c7_kr_alone", "bound", BD("fitted constant over 0.90e-6, others as printed", min=0.95, max=1.05)),
     ("c7_kr_all_free", "bound", BD("fitted constant over 0.90e-6, D+, D-, a0 and delta free", min=0.9, max=1.1)),
     ("c8_a0_over_drawn", "bound", BD("printed kr, four constants free: fitted total lithium over the largest mobile concentration of Fig. 12; it cannot be below 1", max=1.0)),
@@ -463,6 +478,22 @@ SPEC = [
     ("c9_low_current_printed", "bound", BD("as c9_low_current_figure", min=5.0, unit="mV")),
     ("c9_rest_figure", "bound", BD("mV, Fig. 11 after switch-off, 7 times, two curves", max=0.5, unit="mV")),
     ("c9_rest_printed", "bound", BD("as c9_rest_figure", min=10.0, unit="mV")),
+    ("c9_rest_no_offset_figure", "bound", BD("as c9_rest_figure, without the time offset", max=0.5, unit="mV")),
+    ("c9_rest_no_offset_printed", "bound", BD("as c9_rest_printed, without the time offset", min=10.0, unit="mV")),
+    ("rms_no_offset_alt", "bound", BD("mV, Fig. 11 without offset with 51.2 C read as 5.0 A/m2: above the 1 mV rule", min=1.0, unit="mV")),
+    ("time_drawn_instant", "value", V(0.02, unit="s", note="drawn migration line reaches the model's switch-on loss")),
+    ("measured_time", "value", V(1e-3, unit="s")),
+    ("current_from_fig12", "value", V(1e-2, unit="A/m2")),
+    ("time_full_kazemi", "value", V(1e-3, unit="s")),
+    ("kd_kazemi", "value", V(1e-3, unit="1/s")),
+    ("rate_figure", "value", V(1e-3, unit="1e-2 1/s")),
+    ("rate_printed_max", "value", V(1e-3, unit="1e-4 1/s")),
+    ("c14_near_worst_rms", "bound", BD("mV on Fig. 11, constant held at 0.5e-6, 0.7e-6 and 1.1e-6, four constants free", max=0.35, unit="mV")),
+    ("c14_near_limit_low", "value", V(0.005, unit="C")),
+    ("c14_near_limit_high", "value", V(0.005, unit="C")),
+    ("c14_near_rate_low", "value", V(0.02, unit="1/s")),
+    ("c14_near_rate_high", "value", V(0.02, unit="1/s")),
+    ("c8_rms_six", "bound", BD("mV on Fig. 11, printed kr, six constants free, offset 0 to 1.5 s", min=2.0, unit="mV")),
     ("c9_fig8b_no_offset_figure", "value", V(0.02, unit="mV", note="rms on Fig. 8b, 10 times")),
     ("c9_fig8b_no_offset_printed", "value", V(0.01, unit="mV")),
     ("c10_total_65s_figure", "bound", BD("mV at 65.11 s, the end of Fig. 11 with the offset; the text gives 110 mV", min=-115.0, max=-105.0, unit="mV")),
@@ -475,6 +506,7 @@ SPEC = [
     ("c11_limit_printed", "bound", dict(max=5.12, basis=CH, unit="A/m2", note="below the 51.2 C current")),
     ("c11_rate_figure", "value", V(1e-3, unit="C")),
     ("c11_rate_printed", "value", V(1e-3, unit="C")),
+    ("c11_rate_slow", "value", V(1e-3, unit="C", note="constant 1e-12, the rest as printed")),
     ("c11_kr_at_51C", "value", V(1e-3, unit="1e-6 m3/(mol s)", note="the one root between 1e-7 and 9e-7")),
     ("c11_closed_gap", "bound", BD("closed form below the quadrature, 0.90e-6", min=0.0, max=0.01)),
     ("c12_rms_20s", "bound", BD("kmol/m3, electrode of Fig. 12", max=0.1)),
@@ -491,12 +523,14 @@ SPEC = [
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, float(B[name]), **opt)
 claims.exact("c11_roots", B["c11_roots"], note="crossings of the 51.2 C current between 1e-7 and 9e-7")
-assert NEAR[1.1e-6]["film"].a0 > 1e6                   # stated in section 3
 for text, name in (("101", "c10_loss_50s_figure"), ("110", "c10_loss_end_figure"), ("148", "c10_loss_50s_printed"),
                    ("238", "c10_loss_end_printed")):
     claims.says(text, name)
 claims.says("10.8", "c8_a0_free"); claims.says("59.5", "c11_rate_figure"); claims.says("22.5", "c11_rate_printed")
-claims.says("50.6", "c13_time_full")
+claims.says("50.6", "c13_time_full"); claims.says("22.0", "c11_rate_slow")
+claims.says("0.3", "c14_near_worst_rms"); claims.says("60", "c14_near_limit_low"); claims.says("62", "c14_near_limit_high")
+for text, name in (("5.11", "current_from_fig12"), ("1.15", "rms_no_offset_alt"), ("50.9", "time_full_kazemi")):
+    claims.says(text, name)
 assert f"{DATA.top12 / 1e3:.1f}" == "17.2"             # a value of the digitised table, quoted in the opening
 
 # %%
@@ -505,7 +539,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("wall value taken from the cell centre", replace(CFG, wall="cell"), ("orders",)),
     ("wall current 1 % short", replace(CFG, charge=0.99), ("end",)),
     ("Newton tolerance 0.1 in the companion run", replace(CFG, loose_tol=0.1), ("orders",)),
-    ("recombination constant 0.45e-6 for both values", replace(CFG, figure=replace(FILM, kr=0.45e-6), printed=replace(FILM, kr=0.45e-6)), ("figures", "limit")),
+    ("recombination constant 0.45e-6 for both values", replace(CFG, figure=replace(FILM, kr=0.45e-6), printed=replace(FILM, kr=0.45e-6)), ("figures", "limit", "scales")),
     ("recombination constant 0.60e-6 for both values", replace(CFG, figure=replace(FILM, kr=0.60e-6), printed=replace(FILM, kr=0.60e-6)), ("figures",)),
     ("mobile fraction 0.20", replace(CFG, figure=replace(CFG.figure, delta=0.20), printed=replace(FILM, delta=0.20)), ("figures", "limit", "scales")),
     ("limits compared with the two constants exchanged", replace(CFG, figure=CFG.printed, printed=CFG.figure), ("limit",)),
@@ -517,6 +551,10 @@ ROWS = [  # (label, configuration, studies rerun)
     ("D- = 3.6e-15 m2/s", replace(CFG, printed=replace(FILM, Dn=3.6e-15)), ("scales",)),
     ("mobile fraction 0.18 in the set of Kazemi et al.", replace(CFG, kazemi=replace(CFG.kazemi, delta=0.18)), ("scales",)),
     ("closed form used for a film of 3 reaction lengths", replace(CFG, reuse_ratio=3.0), ("scales",)),
+    ("only the two diffusivities fitted at the held constants", replace(CFG, near_free=("Dp", "Dn")), ("near",)),
+    ("electrode thickness 10 % up", replace(CFG, electrode=replace(ELECTRODE, M=1.1 * ELECTRODE.M)), ("electrode",)),
+    ("sensitivity: measured charge converted at 5.0 A/m2", replace(CFG, current=5.0), ("electrode",)),
+    ("sensitivity: 51.2 C read as 5.12 A/m2 in the alternative reading", replace(CFG, alt_current=5.12), ("alt",)),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
 _t = time.time()
@@ -567,8 +605,9 @@ print(f"set of Kazemi et al., 51.2 C, 50 s: two species {KZ['two']:.2f} mV, Eq. 
 # %% [markdown]
 # ## Reuse
 #
-# - **Check a printed constant against a printed curve before you use it.** For this cell, take the electrolyte loss at
-#   a stated time.
+# - **Check a printed constant against a printed curve before you use it.** To match the paper's curves, the
+#   electrolyte of this cell must lose 101 mV after 50 s at 51.2 C; a model that takes 0.90e-8 from Table II gives
+#   148 mV.
 # - **Estimate the largest steady current first.** Compute the reaction length (`Film.length`). When the film is at
 #   least five reaction lengths thick, the closed form (`limit_long_film`) is within 2 % for mobile fractions from 0.001
 #   to 0.99, and the limit then grows as the square root of the recombination constant and does not depend on the
@@ -576,7 +615,8 @@ print(f"set of Kazemi et al., 51.2 C, 50 s: two species {KZ['two']:.2f} mV, Eq. 
 #   use `limiting_current` for thinner films.
 # - **Another solid electrolyte with one mobile ion and an uncompensated charge:** change the constants in `Film` and call
 #   `two_species(film, i, t_end)`. The set of Kazemi et al. was run this way above and agrees with Eq. 18. Stay below
-#   the current or the time at which the wall runs out of mobile lithium; `depletion_time` gives that time.
+#   the current or the time at which the wall runs out of mobile lithium; `depletion_time` gives that time, and returns
+#   nan when the wall does not run out within `T_end`.
 # - **Related pages:** `J3.4`, `J3.5` and `J3.17` (cells with a liquid electrolyte in porous electrodes) and `J3.1`
 #   (charge-transfer kinetics, which this page leaves out).
 
