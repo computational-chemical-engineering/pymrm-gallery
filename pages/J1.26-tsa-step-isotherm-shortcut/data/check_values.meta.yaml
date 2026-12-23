@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (isotherms, mean heats, shortcut cycle, resolved column and cycle)"
+status: complete
+source:
+  authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]
+  year: 2016
+  title: "On the potential of phase-change adsorbents for CO2 capture by temperature swing adsorption"
+  container: "Faraday Discussions 192, 153-179"
+  doi: 10.1039/c6fd00040a
+  access: >
+    Isotherm and column numbers are those of the paper (Tables 1 to 5); the shortcut equations are those of Joss et al.
+    (2015), 10.1021/ie5048829. The resolved column is the page's own. The values are computed from these equations by
+    another script, not read from either paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j126_check_values.py (numpy and scipy: adaptive quadrature for the mean heats, Radau in time and a tangency root for the shortcut, method of lines with BDF for the column and the cycle; no pymrm, no page code), 2026-12-22. The two css_Fe rows were added by the plan check from the coarse grids of two routes."
+  date: 2026-12-22
+  estimated_error: "closed forms and quadratures: none beyond floating point; column rows extrapolated in the number of cells, 2e-3 to 5e-3; css_Fe rows 1e-2"
+conditions: >
+  Shortcut nodes: MOF-Mn at (326, 387), (334, 387), (345, 387) K and MOF-Fe at (305, 351), (301, 348), (301, 400) K,
+  adsorption and desorption temperature. Column and cycle: the first node of each material. Bed at 1.0 bar, gas heat
+  capacity 30 J/(mol K), feed flux at 1.1 bar and 303 K (CHOSEN).
+notes: "99 rows; the script's output, unchanged. Tstep, n, dTstar, margin and H rows repeat the page's closed forms and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,32 @@
+dataset_id: hefti2016-fig8-mofmn-pareto
+title: "Fig. 8 of Hefti et al. (2016): Pareto points of the detailed model for MOF-Mn"
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads of a model result, not measurements."}
+source:
+  authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]
+  year: 2016
+  title: "On the potential of phase-change adsorbents for CO2 capture by temperature swing adsorption"
+  container: "Faraday Discussions 192, 153-179"
+  doi: 10.1039/c6fd00040a
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "600 ppi render; 1 px is 0.076 kg/(m3 h) and 0.009 MJ/kg"
+  figure: "Fig. 8, right panel, MOF-Mn diamonds, journal page 171"
+  tool: "poppler pdftoppm and the plan agent's digitising script (numpy), kept in the build notes (gallery-p-notes/j126_data/), not in the repository"
+  operator: "Claude Opus 5.6 (assisted), plan agent; sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  procedure: >
+    Frame at pixel columns 173 and 1229 (0 and 80) and rows 36 and 900 (8 and 0); green pixels eroded by 4 px,
+    component centroids.
+  estimated_error: "0.3 kg/(m3 h) and 0.03 MJ/kg for single diamonds; larger for the points near 49 and 42.5, which are centroids of merged diamonds"
+  completeness: "Six components of the MOF-Mn set; crowded diamonds are merged, not separated."
+conditions: "Detailed column model of the paper at step times it does not print; the energy includes drying of the feed."
+columns:
+  - {name: productivity_kg_m3_h, unit: kg/(m3 h), description: "productivity"}
+  - {name: e_tot_MJ_kg, unit: MJ/kg, description: "specific thermal energy, drying included"}
+use: "DIGITISED: context for the cycle with changed step times (R6); not scored."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

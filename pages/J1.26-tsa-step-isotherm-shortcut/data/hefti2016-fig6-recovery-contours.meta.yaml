@@ -1,0 +1,37 @@
+dataset_id: hefti2016-fig6-recovery-contours
+title: "Fig. 6 of Hefti et al. (2016): CO2 recovery contours of the shortcut model, MOF-Mn and MOF-Fe"
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads of a model result, not measurements."}
+source:
+  authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]
+  year: 2016
+  title: "On the potential of phase-change adsorbents for CO2 capture by temperature swing adsorption"
+  container: "Faraday Discussions 192, 153-179"
+  doi: 10.1039/c6fd00040a
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "600 ppi render; about 0.03 K per pixel read as a line centroid"
+  figure: "Fig. 6, right column, MOF-Mn and MOF-Fe panels, journal page 168"
+  tool: "poppler pdftoppm and the plan agent's digitising script (numpy), kept in the build notes (gallery-p-notes/j126_data/), not in the repository"
+  operator: "Claude Opus 5.6 (assisted), plan agent; sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  procedure: >
+    Axis frame found as the dark columns and rows (300 K and 360 K; 420 K and 320 K), linear map; centroid of the dark
+    contour line along the pixel row of the stated desorption temperature. The dotted columns of the shock-free region
+    land on integer kelvin within 0.05 K and check the calibration.
+  estimated_error: "about 0.1 K in T_ads and 0.1 K in T_des"
+  completeness: >
+    Four MOF-Mn contours at 410 K, three MOF-Fe contours at 410 K and two at 390 K. The MOF-Fe contours at adsorption
+    temperatures lower than the step are drawn between dotted columns and were not read; the other materials were not read.
+conditions: "Shortcut model of the paper with the step isotherms of its Table 4, heating fluid 420 K, cooling fluid 300 K."
+columns:
+  - {name: material, unit: "-", description: "adsorbent"}
+  - {name: T_des_K, unit: K, description: "desorption temperature of the pixel row"}
+  - {name: recovery_label, unit: "-", description: "printed contour label"}
+  - {name: T_ads_K, unit: K, description: "adsorption temperature of the contour"}
+use: "DIGITISED: scores the shortcut's recovery (R2); decides between unprinted inputs."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

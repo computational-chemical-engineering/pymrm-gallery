@@ -7868,7 +7868,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -7927,7 +7927,7 @@ models:
     predicts: [roots omega and states of the h-transformation, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -8068,7 +8068,7 @@ models:
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
         worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
         prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
-    related: [J1.9, J1.10, J1.5, J1.12]
+    related: [J1.9, J1.10, J1.5, J1.12, J1.26]
 
   - id: J1.12
     slug: thermal-swing-purge-ratio
@@ -8155,7 +8155,43 @@ models:
           Separation Science and Technology 27, 1889 (1992)"
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
-    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12]
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
+
+  - id: J1.26
+    slug: tsa-step-isotherm-shortcut
+    title: "The TSA shortcut model with step isotherms: what an isothermal adsorption step leaves out"
+    description: >
+      Joss et al.'s equilibrium shortcut for a four-step temperature swing cycle, applied to the step-shaped CO2 isotherms that
+      Hefti et al. print for diamine-appended frameworks. The page rebuilds the shortcut's maps, then runs its adsorption step in a
+      non-isothermal pymrm column with the gas flow as an unknown and changes one assumption at a time. It separates the uptake
+      lost to the heat of adsorption from that lost to mass transfer, finds how far the step must lie above the coolant
+      temperature, and shows in the full cycle that the recovery of one material falls at the shortcut's own step times and
+      returns with a shorter adsorption step and longer cooling, at a lower productivity.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4, S5, S10]
+    phases: [gas-solid]
+    predicts:
+      - step temperatures and mean heats of adsorption from the printed isotherm parameters
+      - purity, recovery, productivity and heat demand of the shortcut cycle for two materials
+      - the share of the isothermal uptake that a wall-cooled column reaches, and an estimate of it from one slice of the bed
+      - recovery and productivity of the resolved cycle at the shortcut's step times
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, checks.check_jacobian, checks.observed_orders]
+    reference:
+      authors: ["Joss, L.", "Gazzani, M.", "Hefti, M.", "Marx, D.", "Mazzotti, M."]
+      year: 2015
+      container: "Industrial & Engineering Chemistry Research 54, 3027-3038"
+      doi: 10.1021/ie5048829
+    reference_read_from:
+      authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]
+      year: 2016
+      container: "Faraday Discussions 192, 153-179"
+      doi: 10.1039/c6fd00040a
+      note: "Supplies every isotherm and column number; both papers were read from the page images."
+    data: {tier: 2, method: table, note: "Tables 1 to 5 of Hefti et al.; the Fig. 6 contours and Fig. 8 points are digitised and used for comparison only"}
+    related: [J1.5, J1.9, J1.11, J1.13]
 
   - id: J2.1
     slug: hulburt-katz-population-balance

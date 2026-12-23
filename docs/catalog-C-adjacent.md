@@ -41,7 +41,7 @@ Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I
 | J1.23 | DAC on an amine resin column (Elfving-Sainio) | Elfving & Sainio, *Chemical Engineering Science* 246 (2021) | Breakthrough versus humidity | S4+S5 | T3 | P1 |
 | J1.24 | TVSA desorption for DAC on amine cellulose | Wurzbacher et al., *Chemical Engineering Journal* 283 (2016) | Desorbed CO2 and temperature in desorption | S4+S7 | T2 | P2 |
 | J1.25 | Ammonia synthesis loop with absorbent separation | Malmali et al., *Industrial & Engineering Chemistry Research* 55 (2016) | Production rate versus recycle and pressure | S1+S2 | T3 | P2 |
-| J1.26 | Equilibrium-theory TSA, step-isotherm adsorbents | Joss et al., *Industrial & Engineering Chemistry Research* 54 (2015) | Purity, recovery and duty versus regeneration T | S5+S7 | T3 | P2 |
+| J1.26 | Equilibrium-theory TSA, step-isotherm adsorbents | Joss et al., *Industrial & Engineering Chemistry Research* 54 (2015) | Purity, recovery and duty versus regeneration T | S4+S5+S10 | T2 | P2 |
 | J1.27 | Ligand-assisted displacement chromatography of rare earths | Ding et al., *Green Chemistry* 22 (2020) | Isotachic displacement train | S4+S5+S10 | T3 | P2 |
 | J1.28 | Continuous multi-column Protein A capture | Baur et al., *Biotechnology Journal* 11 (2016) | Productivity versus capacity utilisation | S4+S7 | T3 | P2 |
 | J1.29 | Lithium recovery from brine on Li-Al LDH columns | Paranthaman et al., *Environmental Science & Technology* 51 (2017) | Li loading and elution curves | S4 | T3 | P3 |

@@ -1,0 +1,36 @@
+dataset_id: hefti2016-fig7-optima
+title: "Fig. 7 of Hefti et al. (2016): printed optima of the shortcut model, MOF-Mn and MOF-Fe"
+status: complete
+provenance_tier: {tier: 4, note: "Labels are printed text; the positions of the circles are DIGITISED."}
+source:
+  authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]
+  year: 2016
+  title: "On the potential of phase-change adsorbents for CO2 capture by temperature swing adsorption"
+  container: "Faraday Discussions 192, 153-179"
+  doi: 10.1039/c6fd00040a
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "600 ppi render; positions given as the 1 K node they fall on"
+  figure: "Fig. 7, MOF-Mn and MOF-Fe panels, journal page 170"
+  tool: "poppler pdftoppm and the plan agent's digitising script (numpy), kept in the build notes (gallery-p-notes/j126_data/), not in the repository"
+  operator: "Claude Opus 5.6 (assisted), plan agent; sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  procedure: >
+    Circle centres read with the frame calibration of Fig. 6. They fall within 0.15 K of integer nodes: (334.02, 386.9),
+    (344.94, 386.9), (305.0, 350.97), (300.99, 348.1). The labels were read by eye from the page image.
+  estimated_error: "position: 1 K node; label: half a unit of the last printed digit"
+  completeness: "Both optima of the two materials the page treats; the panels of the other materials were not read."
+conditions: "Shortcut model of the paper, heating fluid 420 K, cooling fluid 300 K."
+columns:
+  - {name: material, unit: "-", description: "adsorbent"}
+  - {name: quantity, unit: "-", description: "max_productivity or min_energy"}
+  - {name: printed_label, unit: "see unit", description: "number printed beside the circle"}
+  - {name: unit, unit: "-", description: "unit of the label"}
+  - {name: T_ads_K, unit: K, description: "adsorption temperature of the circle"}
+  - {name: T_des_K, unit: K, description: "desorption temperature of the circle"}
+use: "DIGITISED positions, printed labels: score the shortcut's optima (R2)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
