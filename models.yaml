@@ -961,16 +961,16 @@ models:
         container: "Transactions of the Institution of Chemical Engineers 32, 35-53"
         doi: null
         note: "Eqs. 33-36 at d/D = 0, read from the verbatim 1997 reprint (Trans IChemE 75, S82-S100, page S94), as A1.5."
+      - authors: ["Koch, D. L.", "Sangani, A. S."]
+        year: 1999
+        container: "Journal of Fluid Mechanics 400, 229-263"
+        doi: 10.1017/S0022112099006485
+        note: "Eq. 26 and Table 3 (p. 239), read from the page image: the Stokes-flow drag of fixed random arrays below phi = 0.4. Times 1 - phi and with 16.14 for the printed 17.14 it is the Stokes term of the middle row of Table 2 there."
     origin_not_consulted:
       - authors: ["van der Hoef, M. A.", "Beetstra, R.", "Kuipers, J. A. M."]
         year: 2005
         container: "Journal of Fluid Mechanics 528, 233 (Beetstra ref. 12, 'reference I')"
         note: "Origin of the Stokes law eq. 6. Not on disk; eq. 6 is used as the 2007 paper prints it."
-      - authors: ["Koch, D. L.", "Sangani, A. S."]
-        year: 1999
-        container: "Journal of Fluid Mechanics 400, 229-263"
-        doi: 10.1017/S0022112099006485
-        note: "Not on disk. The paper to check for the Stokes-flow fit of Table 2's middle row below phi = 0.4, which the 2007 paper does not print."
       - authors: ["Wen, C. Y.", "Yu, Y. H."]
         year: 1966
         container: "Chem. Eng. Progr. Symposium Series 62, 100 (Beetstra ref. 11, misprinted as AIChE J.)"

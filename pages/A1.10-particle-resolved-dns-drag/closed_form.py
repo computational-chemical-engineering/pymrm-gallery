@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 
-__all__ = ["f_stokes", "alpha16", "f17", "f17_phi0_printed", "alpha_inf", "alpha7", "df8", "f_ergun", "f_sn", "f_white", "f_tl", "f_dallavalle",
+__all__ = ["f_stokes", "f_koch_sangani", "alpha16", "f17", "f17_phi0_printed", "alpha_inf", "alpha7", "df8", "f_ergun", "f_sn", "f_white", "f_tl", "f_dallavalle",
            "f_wenyu", "f21_tang", "f43_tenneti", "n_rz", "re_stokes_closed", "re_inertial_closed", "n0_stokes",
            "n_inf", "wy_index", "hkl_from_hill", "RZ_CONSTS"]
 
@@ -25,6 +25,20 @@ def f_stokes(phi, c=10.0):
         The 10 (= 180/18) of the first term.
     """
     return c * phi / (1 - phi) ** 2 + (1 - phi) ** 2 * (1 + 1.5 * np.sqrt(phi))
+
+
+def f_koch_sangani(phi, c1=17.14, d1=0.681):
+    """Koch and Sangani (1999) eq. 26, Stokes-flow drag of a fixed random array for ``phi < 0.4``, times ``1 - phi`` (this normalisation).
+
+    Parameters
+    ----------
+    phi : float or array
+        Solids volume fraction.
+    c1, d1 : float
+        The 17.14 of the numerator and the 0.681 of the denominator, as printed.
+    """
+    num = 1 + 3 * np.sqrt(phi / 2) + 135 / 64 * phi * np.log(phi) + c1 * phi
+    return (1 - phi) * num / (1 + d1 * phi - 8.48 * phi ** 2 + 8.16 * phi ** 3)
 
 
 def alpha16(phi, Re, a0=0.413, term3=3.0):
