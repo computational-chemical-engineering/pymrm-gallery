@@ -60,7 +60,9 @@ Light-off (compared with a reading of the paper's Fig. 4): 47.12 <!-- claim: lig
 to 50 % CO conversion against 47.1 <!-- claim: paper_fig4_lightoff_CO_s --> s, read with an error of
 0.3 <!-- claim: paper_fig4_read_error_s --> s. It is root-found on the step that crosses it and moves by
 0.45 <!-- claim: lightoff_grid_dt_spread_s --> s over a fourfold change in grid
-and a fourfold change in time step.
+and a fourfold change in time step. Extrapolated in both it is
+46.7 <!-- claim: lightoff_richardson_s --> s, 0.4 s before the reading: agreement within about 1 %, not within the
+reading error.
 
 **The Table III residual is a bias, not scatter, and it is not the grid.** All
 three temperatures are low by roughly the same fraction; the value changes by
@@ -68,14 +70,15 @@ three temperatures are low by roughly the same fraction; the value changes by
 the gap to the paper is 4.9 <!-- claim: table3_gap_to_paper_std_K --> K. Most of it
 goes with the assumed molar mass of the exhaust: nitrogen's 28.01 g/mol instead of
 air's 28.97 brings the mean deviation from 0.63 <!-- claim: table3_T_mean_abs_dev_pct --> % to
-0.14 <!-- claim: table3_N2_T_mean_abs_dev_pct --> %. The paper does not state its value, so this
-shows what the residual depends on, not what the authors used. The time of the peak
+0.14 <!-- claim: table3_N2_T_mean_abs_dev_pct --> %. The paper does not state its value (for the gas
+conductivity it takes nitrogen's), so this shows that a 3 % change in one input is enough to explain most of
+the residual, not what the authors used. The time of the peak
 does not improve; it stays 3.6 <!-- claim: table3_N2_t_peak_dev_pct --> % early at the same step.
 
 ## Provenance: tier 6, not experimental
 
 The paper reports **no measured converter response**: every temperature, conversion
-and light-off curve in it is computed. Two of its inputs rest on measurements: the
+and light-off curve in it is computed. Some of its inputs rest on measurements, among them the
 case-2 exhaust composition (engine-out concentrations of a decelerating car, Mondt
 1981) and the pre-exponential factors of the rates (recycle-reactor data, Schlatter
 and Chou 1978). The page is therefore checked against a published computed
@@ -181,15 +184,16 @@ No PDF is needed to rebuild: all four datasets are committed CSVs.
   reports no measured converter response, but the case-2 exhaust composition and
   the calibration of the rates rest on measurements.
 - 2026-12-23: stated that the light-off time has nothing in the paper to be compared
-  with. The paper's Figure 4 gives it, and the two agree within the reading error.
+  with. The paper's Figure 4 gives it: 47.1 <!-- claim: paper_fig4_lightoff_CO_s --> s as read,
+  47.1 <!-- claim: lightoff_CO_s --> s here on 80 cells and 46.7 <!-- claim: lightoff_richardson_s --> s extrapolated in grid and time step.
 - 2026-12-23: stated that the hot spot walks back to the inlet over four minutes. It
   takes a little over two.
 - 2026-12-23: stated that the second half of the paper asks why converters melt during
   a deceleration. It computes how hot the wall becomes, and finds the rise too small
   to melt the monolith.
 - 2026-12-23: the reuse advice was to change three things and nothing else. That list
-  left out the density of the substrate, the diffusivities, the molar mass and the
-  film-transfer inputs.
+  left out the density of the substrate, the diffusivities, the molar mass, the heat
+  capacity and conductivity of the gas, the pressure, and the film-transfer inputs.
 - 2026-10-30: stated that the species balance closes to 3.7e-8 and the energy
   balance to 1.3e-11 of the heat released; the run gives
   5.3e-9 <!-- claim: species_balance_closure --> and

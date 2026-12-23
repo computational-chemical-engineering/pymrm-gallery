@@ -26,7 +26,7 @@ acquisition:
   procedure: >
     Axis ticks and curve taken as the middle of the ink run in one pixel row.
     Figure 4: 11.76 px per second, 50 % conversion halfway between the 0 and 100 %
-    ticks (the 50 % minor tick agrees within 3 px); the page is tilted by 2.5 px
+    ticks (the 50 % minor tick agrees within 6 px); the page is tilted by 2.5 px
     over that height, which moves the time by 0.2 s and is inside the stated error.
     Figure 2: 5.62 px per second, the top of the curve for the outlet and the
     point where curve B meets the time axis for the inlet.

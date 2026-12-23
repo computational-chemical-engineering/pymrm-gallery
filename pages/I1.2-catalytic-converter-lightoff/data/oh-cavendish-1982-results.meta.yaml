@@ -19,7 +19,7 @@ provenance_tier:
     result, obtained with a Galerkin discretisation in space (81 grid points,
     piecewise linear basis) and the GEAR stiff integrator in time. The paper
     reports no measured converter response: every temperature, conversion and
-    light-off curve in it is computed. Two of its inputs rest on measurements:
+    light-off curve in it is computed. Some of its inputs rest on measurements, among them
     the case-2 exhaust composition (engine-out concentrations of a decelerating
     car, Mondt 1981) and the pre-exponential factors of the rates
     (recycle-reactor data, Schlatter and Chou 1978). This page is therefore validated against a published reference

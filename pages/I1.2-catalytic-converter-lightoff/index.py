@@ -274,8 +274,8 @@ print(cite_data(par_meta) + "\n\n"
 #   are not measurements.** They are the authors' own computed results, from a
 #   Galerkin discretisation on the 81 grid points the file records, integrated
 #   with GEAR. The paper reports no measured converter response: every
-#   temperature, conversion and light-off curve in it is computed. Two of its
-#   inputs rest on measurements: the case-2 exhaust composition (engine-out
+#   temperature, conversion and light-off curve in it is computed. Some of its
+#   inputs rest on measurements, among them the case-2 exhaust composition (engine-out
 #   concentrations of a decelerating car, Mondt 1981) and the pre-exponential
 #   factors of the rates (recycle-reactor data, Schlatter and Chou 1978). So this
 #   page is provenance tier 6, validated against a published reference solution in the
@@ -293,7 +293,8 @@ print(cite_data(par_meta) + "\n\n"
 # buried: **case 2 (the step decrease) has printed numbers to check against;
 # case 1 (light-off) is reported only as figures.** The figures can be read: the
 # standard curve of the paper's Figure 4 reaches 50 % CO conversion at 47.1 s
-# (reading error 0.3 s), and the light-off time below is compared with it.
+# (reading error 0.3 s), and the light-off time below is compared
+# with it, on the grid used and extrapolated (validation 5).
 
 # %%
 res = load_data("oh-cavendish-1982-results.csv", page=PAGE)
@@ -799,13 +800,13 @@ def wall_maximum(feed, n_x, dt, t_end):
 
 
 LEAN = wall_maximum(replace(FEED2, y_in=FEED1.y_in, y_no=FEED1.y_no), n_x=160, dt=0.1, t_end=26.0)
-WARM = wall_maximum(replace(FEED2, T_g_in=FEED1.T_g_in), n_x=80, dt=0.2, t_end=40.0)
+WARM = wall_maximum(replace(FEED2, T_g_in=FEED1.T_g_in), n_x=80, dt=0.4, t_end=200.0)
 lean_rise = LEAN["T_max"] - FEED2.T_s0
 print(f"wall at {FEED2.T_s0:.0f} K at the start, highest wall temperature reached:\n"
       f"  case 2's gas at {FEED2.T_g_in:.0f} K : {C2['T_max']:6.1f} K at x/L = {C2['x_max']:.2f}, "
       f"a rise of {rise:.0f} K\n"
       f"  case 1's gas at {FEED2.T_g_in:.0f} K : {LEAN['T_max']:6.1f} K at x/L = {LEAN['x']:.2f}, "
-      f"a rise of {lean_rise:.1f} K\n"
+      f"a rise below 10 K (here {lean_rise:.1f} K, it grows with refinement)\n"
       f"  case 2's gas at {FEED1.T_g_in:.0f} K : {WARM['T_max']:6.1f} K at x/L = {WARM['x']:.2f}")
 
 # %% [markdown]
@@ -813,8 +814,10 @@ print(f"wall at {FEED2.T_s0:.0f} K at the start, highest wall temperature reache
 # needs the fuel, the condition the paper's abstract states ("provided that the
 # reactant concentrations in the feedstream are sufficiently high"). And a colder
 # feed does not make the highest wall temperature higher: with case 2's gas fed at
-# 600 K the wall reaches 1109 K. What the cold feed does is move the hottest place
-# downstream, from $x/L$ = 0.38 to 0.67.
+# 600 K the reaction stays lit, the hot spot walks back to the inlet in about two
+# minutes, and the wall there stays at 1133 K. With the cold feed the wall gets less
+# hot, its hottest place is downstream ($x/L$ = 0.67), and the rise is temporary: the
+# paper's Figure 11 has the whole wall cold at 200 s.
 
 # %% [markdown]
 # ## Validation
@@ -980,8 +983,9 @@ print(show.round(4).to_string(index=False)
 # assumed molar mass: with nitrogen's 28.01 g/mol instead of air's 28.97 the three
 # peaks are 993.7, 990.3 and 973.9 K (next cell), a mean deviation of 0.14 %
 # instead of 0.63 %, and the worst location deviation falls to 0.75 cells. The
-# paper does not state its value, so this shows which input the residual depends
-# on, not what the authors used. The time of the peak does not improve: it still
+# paper does not state its value (for the gas conductivity it takes nitrogen's), so
+# this shows that a 3 % change in one input is enough to explain most of the
+# residual, not what the authors used. The time of the peak does not improve: it still
 # comes 3.6 % early.
 
 # %%
@@ -1081,7 +1085,9 @@ def spreads(T):
     l1, l2 = ladder1(T), ladder2(T)
     g, d = l2[l2.dt == 0.05], l2[l2.n_x == 160]
     lo = float(l1.t_lightoff.max() - l1.t_lightoff.min())
-    return dict(lo=lo, lo_pct=100 * lo / T["lad1"][(80, 0.1)],
+    t1 = T["lad1"]           # first order in both: extrapolated in the grid, then in the step
+    lo_rich = 2 * t1[(160, 0.1)] - t1[(80, 0.1)] + 2 * (t1[(80, 0.05)] - t1[(80, 0.1)])
+    return dict(lo=lo, lo_rich=lo_rich, lo_pct=100 * lo / T["lad1"][(80, 0.1)],
                 grid=float(g.T_max.max() - g.T_max.min()),
                 dt=float(d.T_max.max() - d.T_max.min()),
                 g80_320=float(abs(T["lad2"][(320, 0.05)]["T_max"] - T["lad2"][(80, 0.05)]["T_max"])),
@@ -1093,7 +1099,10 @@ conv1, conv2, SP = ladder1(TR), ladder2(TR), spreads(TR)
 print("CASE 1 - time to 50 % CO conversion (root-found)\n"
       + conv1.round(3).to_string(index=False)
       + f"\nspread over a 4x grid change and a 4x time-step change: {SP['lo']:.2f} s "
-      f"({SP['lo_pct']:.1f} % of {TR['lad1'][(80, 0.1)]:.1f} s)")
+      f"({SP['lo_pct']:.1f} % of {TR['lad1'][(80, 0.1)]:.1f} s)"
+      + f"\nextrapolated in grid and time step (first order in both): {SP['lo_rich']:.2f} s, "
+      f"{FIG['t50_CO'] - SP['lo_rich']:.1f} s before the {FIG['t50_CO']:.1f} s read from the paper's Fig. 4\n"
+      f"  (reading error {T50_ERR:.1f} s): the two agree within about 1 %, not within the reading error")
 
 # %%
 print("CASE 2 - peak wall temperature at the standard conductivity (refined in time)\n"
@@ -1166,7 +1175,7 @@ def flat(T):
     for (n, d), r in T["lad2"].items():
         for q in ("T_max", "x_max", "t_peak"):
             out[f"case2_{q}_n{n}_dt{d:g}"] = r[q]
-    out.update(lightoff_grid_dt_spread_s=sp["lo"], lightoff_grid_dt_spread_pct=sp["lo_pct"],
+    out.update(lightoff_richardson_s=sp["lo_rich"], lightoff_grid_dt_spread_s=sp["lo"], lightoff_grid_dt_spread_pct=sp["lo_pct"],
                case2_grid_spread_K=sp["grid"], case2_dt_spread_K=sp["dt"],
                case2_change_80_320_K=sp["g80_320"],
                t_peak_dt_richardson_s=sp["t_peak_rich"],
@@ -1213,7 +1222,7 @@ claims.count("table3_rows_below_paper", tab3.T_model - tab3.T_paper, 0.0, above=
 claims.bound("case2_case1_gas_rise_K", lean_rise, max=10.0, basis="chosen",
              note="grid-sensitive and small: only its size matters, against 236 K")
 claims.value("case2_feed600_T_max_K", WARM["T_max"], rtol=1e-4)
-claims.value("case2_feed600_x_max", WARM["x"], rtol=5e-2, note="a cell centre of 80")
+claims.value("case2_feed600_x_max", WARM["x"], rtol=5e-2, note="a cell centre of 80: the inlet cell")
 for name, v in N2_SUM.items():
     claims.value(f"table3_N2_{name}", v, rtol=1e-2 if "dev" in name else 1e-4)
 ALT_N2_ROW, ALT_AIR_ROW = alt.iloc[-1], alt.iloc[2]
@@ -1311,7 +1320,7 @@ print(f"peak at the standard conductivity: {T_LIQ:.0f} K with liquid product wat
 row = "no hydrogen in the case-1 feed"
 y_noh2 = list(FEED1.y_in)
 y_noh2[3] = 0.0
-c1_noh2 = run_case1(feed=replace(FEED1, y_in=tuple(y_noh2)))
+c1_noh2 = run_case1(feed=replace(FEED1, y_in=tuple(y_noh2)), dt=0.5)   # read at the steady end only
 for name, v in flat(dict(TR, c1=c1_noh2)).items():
     if name in ("overshoot_as_paper_states", "T_ad_K", "Ts_inlet_K", "Ts_outlet_K",
                 "overshoot_K", "hotspot_x_at_300s", "steady_dT_ad_K", "steady_dT_gas_K"):
@@ -1402,6 +1411,9 @@ brk(row, "wall_time_constant_s", GP_rh["tau_wall"])
 row = "C_ps derivative with the sign of its c2 term flipped"
 brk(row, "inertia_ratio_300K", inertia_ratio(FEED1.T_s0, cps=(PRM.cps[0], PRM.cps[1], -PRM.cps[2])))
 
+L1 = TR["lad1"]
+brk("light-off extrapolated as if second order", "lightoff_richardson_s",
+    L1[(160, 0.1)] + (L1[(160, 0.1)] - L1[(80, 0.1)]) / 3 + 4 / 3 * (L1[(80, 0.05)] - L1[(80, 0.1)]))
 row = "nitrogen's molar mass left at air's"
 for name, v in AIR_SUM.items():
     brk(row, f"table3_N2_{name}", v)
@@ -1536,6 +1548,9 @@ print(f"{int(tbl.caught.sum())} of {len(tbl)} pairs caught; {len(unc)} uncaught:
 #   (`m_gas=`), with the bounds in `Monolith._build_scaling` set to the range each
 #   new species can take. The code has five species and four heats; another number
 #   means editing the field layout, which was not tried here;
+# - **gas:** the heat capacity `OhCavendish.cp_g` and the conductivity `lamg`
+#   (nitrogen's here). `SB_COEF` holds at 1 atm and `Monolith.transport` does not
+#   correct it: at another `p_tot`, divide it by the pressure in atm;
 # - **flow and film:** `OhCavendish.w_g` and `area` set the two carrier fluxes,
 #   which are constant because mass flux is conserved and the mole change is
 #   neglected; `nu_nusselt`, `sh`, `r_h` and `eps` set the film transfer, here for
@@ -1591,7 +1606,7 @@ for lit, name in [
     # results
     ("below 1 %", "ch4_max_conversion"), ("47", "hot_spot_outlet_s"),
     ("184", "hot_spot_back_s"), ("175", "paper_fig2_hotspot_back_s"),
-    ("1109", "case2_feed600_T_max_K"), ("0.38", "case2_feed600_x_max"),
+    ("1133", "case2_feed600_T_max_K"),
     ("0.67", "table3_x_model_1.675e-02"),
     # validation
     ("3e-3", "zero_gradient_face_cell_gap"), ("0.8", "zero_gradient_species_closure_cell"),
@@ -1616,7 +1631,7 @@ for lit, name in [
     ("236", "temperature_rise_K"), ("241", "paper_temperature_rise_K"),
     ("9.73", "table3_t_peak_1.675e-02"), ("10.1", "paper_t_peak_s"),
     ("3.89", "lewis_H2"), ("4", "paper_lewis_H2"), ("47.12", "lightoff_CO_s"),
-    ("0.45", "lightoff_grid_dt_spread_s"), ("1.0", "lightoff_grid_dt_spread_pct"),
+    ("0.45", "lightoff_grid_dt_spread_s"), ("46.7", "lightoff_richardson_s"), ("1.0", "lightoff_grid_dt_spread_pct"),
     ("1.5", "case2_change_80_320_K"), ("4.9", "table3_gap_to_paper_std_K"),
     ("-0.5", "table3_dT_pct_1.675e-02"), ("-0.8", "table3_dT_pct_1.675e-01"),
     ("97.9", "overshoot_K"), ("3.70", "t_peak_dev_pct"),

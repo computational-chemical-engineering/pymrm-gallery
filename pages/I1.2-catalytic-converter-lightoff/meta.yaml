@@ -28,7 +28,7 @@ validation:
   - species balance closed below 1e-7 of the smallest species flux fed at every time level, and the energy balance below 1e-10 of the heat released, net and without cancellation, with the outlet on the outflow face
   - steady-state outlet gas temperature against the adiabatic rise the achieved conversion pays for, and the H2 overshoot of the wall above it (97.9 K on 80 cells; the inlet value is first order in the grid, and its Richardson estimate puts the overshoot at about 108 K)
   - all six numbers of Table III, three peak wall temperatures and three peak locations, with the molar mass of the exhaust as air's and as nitrogen's
-  - the light-off time against a reading of the paper's Figure 4, 47.12 s against 47.1 s with a reading error of 0.3 s
+  - the light-off time against a reading of the paper's Figure 4, 47.12 s on 80 cells and 46.7 s extrapolated, against 47.1 s with a reading error of 0.3 s
   - the cold step of case 2 with case 1's gas, which raises the wall by less than 10 K
   - the three tabulated square-duct Nusselt numbers and the two readings of eq 12 run against Table III, with what each gives printed
   - grid and time-step refinement of the light-off time and of the peak wall temperature, with the time of the peak extrapolated in the step
@@ -65,12 +65,13 @@ agreement: >
   number of H2 comes out 3.89 against the about 4 they state. The light-off
   time, 47.12 s to 50 % CO conversion against 47.1 s read from the paper's
   Figure 4 (reading error 0.3 s), moves by 0.45 s (1.0 %) over a fourfold
-  change in grid and a fourfold change in time step.
+  change in grid and a fourfold change in time step; extrapolated in both it is
+  46.7 s, 0.4 s before the reading.
 
 caveats: >
   Provenance tier 6. The paper reports no measured converter response: every
-  temperature, conversion and light-off curve in it is computed. Two of its
-  inputs rest on measurements, the case-2 exhaust composition (engine-out
+  temperature, conversion and light-off curve in it is computed. Some of its
+  inputs rest on measurements, among them the case-2 exhaust composition (engine-out
   concentrations of a decelerating car, Mondt 1981) and the pre-exponential
   factors of the rates (recycle-reactor data, Schlatter and Chou 1978). So this
   page is validated against a published reference solution in the same sense as

@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -508,6 +508,11 @@
       "value": 9.681013300913992,
       "rtol": 0.0001
     },
+    "lightoff_richardson_s": {
+      "kind": "value",
+      "value": 46.66684433047783,
+      "rtol": 0.0001
+    },
     "lightoff_grid_dt_spread_s": {
       "kind": "value",
       "value": 0.4500188556985165,
@@ -559,14 +564,14 @@
     },
     "case2_feed600_T_max_K": {
       "kind": "value",
-      "value": 1108.6130185754398,
+      "value": 1132.6854082453788,
       "rtol": 0.0001
     },
     "case2_feed600_x_max": {
       "kind": "value",
-      "value": 0.38125,
+      "value": 0.00625,
       "rtol": 0.05,
-      "note": "a cell centre of 80"
+      "note": "a cell centre of 80: the inlet cell"
     },
     "table3_N2_T_model_1.675e-03": {
       "kind": "value",
@@ -1021,10 +1026,7 @@
       "175"
     ],
     "case2_feed600_T_max_K": [
-      "1109"
-    ],
-    "case2_feed600_x_max": [
-      "0.38"
+      "1133"
     ],
     "table3_x_model_1.675e-02": [
       "0.67"
@@ -1114,6 +1116,9 @@
     ],
     "lightoff_grid_dt_spread_s": [
       "0.45"
+    ],
+    "lightoff_richardson_s": [
+      "46.7"
     ],
     "lightoff_grid_dt_spread_pct": [
       "1.0"
@@ -1431,6 +1436,10 @@
     ],
     "case2_t_peak_n320_dt0.05": [
       "heats of combustion with liquid water"
+    ],
+    "lightoff_richardson_s": [
+      "heats of combustion with liquid water",
+      "light-off extrapolated as if second order"
     ],
     "lightoff_grid_dt_spread_s": [
       "heats of combustion with liquid water"
