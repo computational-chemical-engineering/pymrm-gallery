@@ -1423,3 +1423,7 @@
   metric: decoursey_worst_ha_over_ei
   date: 2026-12-23
   reason: "the ratio Ha/E_i at the worst point is not a rule: the worst Ha hardly depends on E_i (1.30 to 1.43 at E_i = 5 to 100); replaced by decoursey_worst_ha_lowest beside decoursey_worst_ha"
+- page: F2.2
+  metric: dense_025_D010_eq4_miss
+  date: 2026-12-23
+  reason: "the distance of the 0.10 m, eps_s 0.25 group of Fig. 7 from eq. 4 was set beside the gap between the 0.10 m and 0.38 m columns as a scale, but it does not scale that gap: the interpolated 0.38 m mean lies inside the 0.10 m stack there; replaced by the claims dense_D038_interp_es025 and dense_D038_interp_inside_es025"
