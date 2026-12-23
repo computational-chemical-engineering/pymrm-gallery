@@ -42,7 +42,7 @@ columns:
   - {name: symbol, unit: "-", description: "triangle, circle, square or undecided; empty for line reads"}
   - {name: N_nominal_rpm, unit: "rpm", description: "nominal speed a symbol is assigned to; empty for line reads"}
   - {name: N_read_rpm, unit: "rpm", description: "abscissa as read"}
-  - {name: omega_axis_per_min, unit: "as printed on the axis (mn^-1)", description: "omega_v as plotted; the axis prints mn^-1, the notation gives every frequency in s^-1"}
+  - {name: omega_axis_per_min, unit: "min^-1", description: "omega_v as plotted; the axis is in min^-1, the notation list gives every frequency in s^-1"}
 
 redistribution_basis: >
   Numerical values are facts and are not protected by copyright (Feist Publications v.

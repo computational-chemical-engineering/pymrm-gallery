@@ -1139,6 +1139,18 @@
       "structural": true,
       "note": "the same rate written in two unit systems: an identity no argument of the page moves"
     },
+    "fig97_gap_550K_points": {
+      "kind": "bound",
+      "value": 0.17357816711094642,
+      "max": 0.5,
+      "basis": "tolerance",
+      "note": "the [97] lines of Figs. 3 and 4 at 550 K against the isothermal yields over the printed global k: half a point, the reading error of the sidecar"
+    },
+    "r4_react_above_Tx_min": {
+      "kind": "value",
+      "value": 0.9750659296010424,
+      "rtol": 1e-10
+    },
     "chosen_T0_K": {
       "kind": "exact",
       "value": 300.0,
@@ -1178,10 +1190,12 @@
   },
   "quoted": {
     "r3_bstar_99": [
-      "1.661"
+      "1.661",
+      "1.7"
     ],
     "r3_bstar_97": [
-      "6.159"
+      "6.159",
+      "6.2"
     ],
     "r3_bstar_99_corner_lo": [
       "0.66"
@@ -1190,10 +1204,12 @@
       "4.00"
     ],
     "r3_bstar_97_corner_lo": [
-      "2.23"
+      "2.23",
+      "2"
     ],
     "r3_bstar_97_corner_hi": [
-      "16.77"
+      "16.77",
+      "17"
     ],
     "r3_floor_14": [
       "22.42 %"
@@ -1245,6 +1261,15 @@
     ],
     "r4_Tx_hem_K": [
       "436.63"
+    ],
+    "chosen_threshold": [
+      "15 %"
+    ],
+    "r4_react_above_Tx_min": [
+      "97 %"
+    ],
+    "fig97_gap_550K_points": [
+      "0.17"
     ],
     "chosen_T0_K": [
       "300"
@@ -2046,12 +2071,19 @@
     "v2_companion_over_finest_cel_b100": [
       "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
+    "fig97_gap_550K_points": [
+      "[97] global E lowered [E_global_97=148.0]",
+      "[97] lines compared with the yields normalised by the sum of the paths [fig.norm='sum']"
+    ],
+    "r4_react_above_Tx_min": [
+      "cellulose k1 prefactor lowered fivefold [A1_cel=5.6e+18]"
+    ],
     "v1_iso_ratio_gap": [
       "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 19,
+    "recorded": 19
   }
 }

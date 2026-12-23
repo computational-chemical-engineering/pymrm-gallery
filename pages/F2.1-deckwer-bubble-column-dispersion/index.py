@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Axial dispersion and kLa in tall bubble columns (Deckwer, Burckhart and Zoll, 1974)"
-# description: "The liquid axial dispersion model Deckwer, Burckhart and Zoll fitted to oxygen profiles in two tall bubble columns, its three simplifications tested at the paper's own operating points, and the coupled liquid-dispersion and gas plug-flow model the paper set aside, solved with pymrm."
+# description: "Deckwer, Burckhart and Zoll fitted a liquid axial dispersion model to oxygen profiles in two tall bubble columns to obtain kLa. At their water run in the 15 cm column with low gas and high liquid flow, a constant gas composition gives a kLa 17 % low and one linear in height 6 % low, against a coupled liquid and gas model solved with pymrm. The page also recomputes the effect of the dispersion coefficient and of a plug-flow evaluation."
 # categories: [sec:F, struct:S7, struct:S4, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-23
 # ---
@@ -27,15 +27,16 @@
 # **Catalog ID:** `F2.1` · **Structures:** `S7` (gas-liquid coupling), `S4` (1-D convection,
 # dispersion and exchange) · **Tier:** T1
 #
-# Deckwer, Burckhart and Zoll (1974) measured oxygen profiles along two tall bubble
-# columns and read the volumetric mass-transfer coefficient $k_La$ from them by fitting a
-# liquid-only axial dispersion model, with the gas composition prescribed rather than
-# solved. They defended that evaluation with three statements: the dispersion coefficient
-# hardly matters, a plug-flow (NTU) evaluation is at most 20 per cent low, and a varying
-# gas composition matters by at most 20 per cent. This page tests each statement at the
-# paper's own operating points, against the scatter of the paper's own $k_La$
-# correlation, and solves with pymrm the coupled liquid-dispersion and gas plug-flow
-# model that the paper named and set aside.
+# **Deckwer, Burckhart and Zoll (1974) fitted the volumetric mass-transfer coefficient $k_La$ to
+# oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column with low gas
+# and high liquid flow, such a fit returns 0.831 of the $k_La$ put into a coupled liquid and gas model
+# when the gas composition is taken as constant, and 0.943 when it is linear in height.** The paper
+# itself concludes that neglecting the variation of the gas composition "is not justified" at such
+# flows, changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
+# page adds the error that each form leaves against the coupled model, which the paper does not solve.
+# At three water runs in the 20 cm column the constant composition gives 0.931 to 0.987, within the
+# scatter of the paper's $k_La$ correlation for that column. All profiles are computed at the paper's
+# operating points with its correlations; its measured profiles are not refitted.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -79,41 +80,40 @@ claims = Claims(PAGE.split("-")[0])
 # ## Background
 #
 # In a tall bubble column the liquid is neither plug flow nor well mixed: rising bubbles
-# drag liquid up in the core and let it fall at the wall, and the net effect along the
-# axis is described by an axial dispersion coefficient $D$. Deckwer, Burckhart and Zoll
-# measured $D$ (their eq. 1) and the gas holdup in two columns, BC I (20 cm diameter,
-# 723 cm long, cross of nozzles) and BC II (15 cm, 440 cm, sintered plate), and then
-# measured the dissolved-oxygen profile along the height in absorption from air (BC I)
-# and desorption into nitrogen (BC II). They obtained $k_La$ by fitting the liquid
-# dispersion model to each profile, and summarised the fits as $k_La = b_0 u_G^{b_1}$
-# (their Table 1).
+# drag liquid up in the core and let it fall at the wall, and the net effect along the axis
+# is described by an axial dispersion coefficient $D$. Deckwer, Burckhart and Zoll measured
+# $D$ (Fig. 5 for BC I; eq. 1 correlates it with other authors' data) and the gas holdup in
+# two columns, BC I (20 cm diameter, 723 cm long, cross of nozzles) and BC II (15 cm, 440
+# cm, sintered plate), and then measured the dissolved-oxygen profile along the height in
+# absorption from air (BC I) and desorption into nitrogen (BC II). They obtained $k_La$ by
+# fitting the liquid dispersion model to each profile, and summarised the fits as $k_La =
+# b_0 u_G^{b_1}$ (their Table 1).
 #
-# The paper does not solve a two-phase model. The gas composition enters only as a
-# prescribed equilibrium concentration $c^*$: constant mole fraction (eq. 6) or a mole
-# fraction linear in height (eq. 7). The coupled gas balance is named on p. 2183 and set
-# aside because it is nonlinear. The evaluation is defended by three statements, quoted
-# from the paper:
+# The gas composition enters only as a prescribed equilibrium concentration $c^*$: constant
+# mole fraction (eq. 6) or a mole fraction linear in height (eq. 7). The coupled gas balance
+# is named on p. 2183 and set aside: it needs a variable gas velocity and an iterative
+# solution of nonlinear equations, for which the paper refers to a thesis by Reuss (1970,
+# not read for this page). The paper gives three statements on the size of these effects,
+# quoted here:
 #
 # - **S1** (p. 2182): fitting $D$ instead of using the measured one changes it "up to
 #   100 per cent", while the Stanton numbers "do not differ more than 3 per cent", for
 #   "D > 100 cm²/sec".
 # - **S2** (p. 2184, Fig. 11): the plug-flow NTU evaluation gives $k_La$ lower, by an
-#   amount that "does not exceed more than 20 per cent"; a stirred-tank evaluation gives
-#   values that are too high (p. 2180).
-# - **S3** (p. 2183): the gas mole fraction changes by not more than 0.04, and with
-#   eq. 7 the $k_La$ is "increased up to 20 per cent" at low gas and high liquid flow.
+#   amount that "does not exceed more than 20 per cent", about the error that Watson and
+#   Cochran predicted; a stirred-tank evaluation, usual for transient measurements, gives
+#   values that are "too high" (p. 2180).
+# - **S3** (p. 2183): at high liquid and low gas flow "the neglect of the variation of the
+#   gas composition is not justified"; the gas mole fraction changes by not more than 0.04,
+#   and with eq. 7 the $k_La$ is "increased up to 20 per cent" in such extreme cases.
 #
-# **The question.** At the paper's own operating points, which simplification of the
-# evaluation moves the fitted $k_La$ by more than the scatter of the paper's own
-# correlation (Table 1: relative mean deviation 14.9 % for BC I water, 14.6 % for BC II
-# water): the liquid mixing input ($D$ by a factor 2, plug flow, stirred tank) or the gas
-# phase (constant $y$, eq. 7, against the coupled model the paper did not solve)?
+# **The question.** Which of these choices moves the fitted $k_La$ by more than the scatter of
+# the paper's own correlation (Table 1: relative mean deviation 14.9 % for BC I water, 14.6 %
+# for BC II water)?
 #
-# **Not covered here.** Gas holdup (Figs. 1 to 3 are inputs only), the mixing-time
-# method (Fig. 4), the salt and molasses effects on $k_L$ (Figs. 12, 13), axial variation
-# of $k_La$ and of the local gas velocity (both held constant, as the paper does), and
-# gas-phase dispersion (no gas dispersion coefficient is printed). The Danckwerts
-# conditions and the closed-vessel solution belong to [`A2.1`](../A2.1-danckwerts-boundary-conditions/);
+# **Not covered here.** Gas holdup (Figs. 1 to 3 are inputs only), the mixing-time method
+# (Fig. 4), salt and molasses effects on $k_L$ (Figs. 12, 13), and gas-phase dispersion. The
+# Danckwerts conditions belong to [`A2.1`](../A2.1-danckwerts-boundary-conditions/),
 # $k_La$ correlations to [`F1.1`](../F1.1-akita-yoshida-bubble-column/).
 
 # %% [markdown]
@@ -144,10 +144,6 @@ claims = Claims(PAGE.split("-")[0])
 #   $2\gamma/\mathrm{St}$.
 # - **M3.** A13 prints $b' = \rho g \varepsilon_L L / H$ without the minus sign of A3; with it,
 #   $c^*$ would rise with height.
-#
-# Two further notes: p. 2187 says "Eq. (7) is introduced in Eq. (5)" for Eq. (6), and
-# p. 2177 attributes the nozzle cross to BC II where it is BC I's sparger. Neither enters
-# a number.
 #
 # **The coupled model (the page's, not the paper's).** The gas is in plug flow, its
 # oxygen flux following the transfer with the inert gas conserved:
@@ -186,17 +182,20 @@ claims = Claims(PAGE.split("-")[0])
 # - $c^*_{\mathrm{sat}} = 9.86$ mg/l for water under air at 16 °C and 1 atm (Benson and
 #   Krause 1984), which sets $H = 0.21\,p_t / c^*_{\mathrm{sat}}$. $H$ is not printed; its
 #   effect on R4 is measured with $c^*_{\mathrm{sat}}$ 5 % up and down.
+# - $D$ is taken from eq. 1. At the low gas velocities of BC I that is well below the line of
+#   Fig. 5, which is drawn there without data; R2 prints S1 with that line.
 # - **Assumption (feed of BC I).** The feed $c_0 = 0.6$ mg/l for every BC I absorption point:
-#   Fig. 10 marks two feeds on its ordinate (about 0.66 and 1.05 mg/l, open circles) that
-#   cannot be assigned to one of the two BC I curves by marker shape. R2 depends on it only
-#   weakly and R4 through $\theta_0$; R2 prints the largest St changes and the counts with the
-#   other feed mark (1.05 mg/l).
+#   the ordinates carry open-circle feed marks at about 0.66 and 1.05 mg/l (Fig. 10) and 0.2
+#   and 1.4 mg/l (Fig. 9) that marker shape does not assign to one BC I curve. R4 depends on
+#   it through $\theta_0$; R2 prints S1 with the other marks.
 # - **Assumption (feed of BC II water).** $c_0 = 5.42$ mg/l, read at the square mark on
 #   Fig. 10's ordinate (the only mark with that shape).
 # - The 0.7 N Na₂SO₄ points use the water row of their column: Table 1 has no such row,
 #   and p. 2184 says those data are "about the same as those for water". They are
-#   flagged as proxies and counted separately.
-# - $k_La$ and $\varepsilon_G$ are constant along the column, as in the paper. The gas
+#   flagged as proxies. The Fig. 9 BC I water point lies just above the $u_G$ range of its
+#   Table 1 row (0.4 to 10 cm/s), so its $k_La$ is an extrapolation.
+# - $k_La$ and $\varepsilon_G$ are constant along the column, as in the paper; the molar gas
+#   flow of the coupled model changes with the oxygen transferred. The gas
 #   enters BC I as air ($y_0 = 0.21$) and BC II as nitrogen ($y_0 = 0$).
 
 # %%
@@ -225,6 +224,8 @@ K0 = dict(
 DIMS = {"BC I": (float(PN["d_BCI_cm"]), float(PN["L_BCI_cm"])),
         "BC II": (float(PN["d_BCII_cm"]), float(PN["L_BCII_cm"]))}
 OTHER = {"BC I": "BC II", "BC II": "BC I"}
+D_FIG5 = (250.0, 14.7)      # cm2/s and cm: the line of Fig. 5 (BC I), read at 600 ppi, +-2 cm2/s
+FEEDS_FIG9 = (0.2, 1.4)     # mg/l: the open circles on Fig. 9's ordinate, read at 600 ppi, +-0.03
 FEED_MARK = {"F10-BCII-H2O-2.5": "square", "F10-BCII-Na2SO4-2.0": "filled circle"}
 SCATTER = {c: float(T1[(T1.column == c) & (T1.liquid == "water")].rel_mean_dev_pct.iloc[0]) / 100
            for c in DIMS}
@@ -234,30 +235,22 @@ print("Table 1 scatter (relative mean deviation, water):",
 # %% [markdown]
 # ## The data
 #
-# Every dataset below was read from the page images at 300 dpi (the text layer of the
-# scan substitutes digits) and has a `data/*.meta.yaml` provenance sidecar with the
-# reading method and its error. No dataset is borrowed from another page.
+# Every dataset was read from the page images at 300 dpi (the text layer of the scan
+# substitutes digits) and has a `data/*.meta.yaml` sidecar with the reading method and its
+# error. No dataset is borrowed from another page. In `data/deckwer-1974-*.csv`:
 #
-# - `deckwer-1974-printed-numbers.csv`: eq. 1, column dimensions, temperature, the
-#   Fig. 5 liquid velocity, the gas entry mole fraction and the numbers of S1 to S3, as
-#   printed (read as strings).
-# - `deckwer-1974-table1.csv`: Table 1, every row.
-# - `deckwer-1974-operating-points.csv`: the ten profiles of Figs. 9 and 10 with their
-#   legends, the Table 1 row each uses, and the proxy flag.
-# - `deckwer-1974-holdup-reads.csv`: $\varepsilon_G$ at each operating point from Figs. 1
-#   to 3, and the drawn tap-water lines of Fig. 1 for the maps ($\pm 0.01$).
-# - `deckwer-1974-fig10-ports.csv`: the measuring-port positions of each column (fit
-#   design D1), read from the Fig. 10 markers ($\pm 0.003$).
-# - `deckwer-1974-fig10-feeds.csv`: the feed marks on Fig. 10's ordinate, with whether the
-#   marker shape assigns each to one curve.
-# - `deckwer-1974-fig11.csv`: Fig. 11's BC II correlation line and its dashed NTU line,
-#   read on six vertical lines (about 2 % per read).
-# - `check_values.csv`: values of the page's functions at one test condition, computed
-#   by a second route (a separate script), asserted below before any claim.
+# - `printed-numbers`, `table1`: the printed numbers (read as strings) and every row of Table 1.
+# - `operating-points`: the ten profiles of Figs. 9 and 10 with their legends, the Table 1 row
+#   each uses, and the proxy flag.
+# - `holdup-reads`: $\varepsilon_G$ at each point from Figs. 1 to 3 and the tap-water lines of
+#   Fig. 1 ($\pm 0.01$).
+# - `fig10-ports`, `fig10-feeds`: the measuring ports of each column (fit design D1, $\pm 0.003$)
+#   and the feed marks on the ordinate.
+# - `fig11`: the BC II correlation line and the dashed NTU line on six vertical lines (about
+#   2 % per read).
 #
-# The measured profiles of Figs. 9 and 10 are not digitised: every result here is a
-# self-consistency test of the evaluation at the paper's operating points, not a new
-# measurement.
+# `check_values.csv` holds values of the page's functions at one test condition from a second
+# route. The measured profiles of Figs. 9 and 10 are not digitised.
 
 # %%
 for name in ("deckwer-1974-table1.csv", "deckwer-1974-holdup-reads.csv",
@@ -285,13 +278,14 @@ def eps_point(pid):
 
 
 def point(pid, K=K0, VL=None, uG=None, eps=None, swap_table=False, drop_epsL=False,
-          swap_dims=False, gas_p="entry"):
+          swap_dims=False, gas_p="entry", D_fig5=False):
     """Dimensionless groups of one operating point (eqs. 1, 4 to 6, 8 and the gas capacity).
 
     The defects of the break table enter as arguments: ``swap_table`` uses the other
     column's Table 1 row, ``drop_epsL`` drops (1 - eps_G) from Pe, ``swap_dims`` takes the
     other column's diameter and length, ``gas_p="top"`` takes the gas flow n_G0 at the top
-    pressure p_t instead of the entry pressure p_t (1 + h).
+    pressure p_t instead of the entry pressure p_t (1 + h). ``D_fig5`` takes D of BC I from
+    the line of Fig. 5 instead of eq. 1.
     """
     op = OPS.loc[pid]
     col = op.column
@@ -305,6 +299,8 @@ def point(pid, K=K0, VL=None, uG=None, eps=None, swap_table=False, drop_epsL=Fal
     b0, b1 = table1(tcol, op.table1_row)
     uL = liquid_velocity(VL, d)
     D = dispersion_eq1(d, uG, K["D_coef"], K["D_exp_d"], K["D_exp_uG"])
+    if D_fig5 and col == "BC I":
+        D = D_FIG5[0] + D_FIG5[1] * uG
     kla = kla_eq8(uG, b0, b1)
     Pe = peclet(uL, L, D, 0.0 if drop_epsL else eps)
     St = stanton(kla, L, uL)
@@ -329,14 +325,12 @@ def point(pid, K=K0, VL=None, uG=None, eps=None, swap_table=False, drop_epsL=Fal
 # %% [markdown]
 # ### The functions against the check values
 #
-# `check_values.csv` holds 45 values at one test condition T (Fig. 10, BC I, tap water,
-# $V_L$ 3.0 m³/h, $u_{G0}$ 0.65 cm/s, $\varepsilon_G$ fixed at 0.023, $c_0$ 0.6 mg/l, fit design
-# D2), computed by a separate script: closed forms, the `solve_bvp` route of the coupled
-# model, and the fits as roots of the analytic gradient. The page's functions reproduce
-# them here, before any claim; the finite-volume rows (rtol 1e-7) are compared after a
-# Richardson extrapolation with the first- and second-order terms on $n$ = 640, 1280,
-# 2560, since the inlet face value $c(0)$ carries a strong second-order term that a
-# first-order extrapolation leaves in.
+# The 45 check values belong to one test condition T (Fig. 10, BC I, tap water, $V_L$
+# 3.0 m³/h, $u_{G0}$ 0.65 cm/s, $\varepsilon_G$ fixed at 0.023, $c_0$ 0.6 mg/l, fit design D2):
+# closed forms, the `solve_bvp` route of the coupled model, and the fits as roots of the
+# analytic gradient. The finite-volume rows (rtol 1e-7) are compared after a Richardson
+# extrapolation with the first- and second-order terms on $n$ = 640, 1280, 2560, since the
+# inlet face value $c(0)$ carries a strong second-order term.
 
 # %%
 XK = np.arange(1, 21) / 20          # fit design D2: x = k/20 (falls on faces of every grid used)
@@ -474,10 +468,9 @@ print(f"{len(DEV)} check values reproduced to their rtol; largest relative devia
 # on a uniform grid of $n$ finite volumes in the layout $(n, 2)$ = [θ, ψ]:
 #
 # - Each field has its own operators on an $(n, 1)$ shape, because the gas outlet is a
-#   convective outflow, which marks a whole boundary: `construct_grad`,
-#   `construct_convflux_upwind` (unit velocity, first-order upwind) and `construct_div`
-#   (`nu = 0`, constant cross-section), assembled once in `_build_operators` and placed
-#   into the $(n, 2)$ layout by a Kronecker product in CSC.
+#   convective outflow, which marks a whole boundary: gradient, first-order upwind convection
+#   and divergence (`nu = 0`, constant cross-section), assembled once in `_build_operators`
+#   and placed into the $(n, 2)$ layout by a Kronecker product.
 # - Liquid inlet, $x = 0$, outward normal $-x$: $\theta - \frac{1}{\mathrm{Pe}}\theta' = \theta_0$ is
 #   $\frac{1}{\mathrm{Pe}}\partial\theta/\partial n + \theta = \theta_0$, the dict
 #   `{"a": 1/Pe, "b": 1, "d": theta0}`. Liquid outlet, $x = 1$, normal $+x$:
@@ -489,9 +482,6 @@ print(f"{len(DEV)} check values reproduced to their rtol; largest relative devia
 #   `stagnation=True` and its `success` raises when false.
 # - $\theta(0)$, $\theta(1)$ and $\psi(1)$ are read on the faces with
 #   `compute_boundary_values` under the same boundary dicts.
-#
-# The independent route `coupled_bvp` solves the same equations by collocation
-# (`scipy.integrate.solve_bvp`) with the boundary conditions written directly.
 
 # %%
 _m = CoupledColumn(PT_T["Pe"], PT_T["St"], PT_T["Lam"], PT_T["theta0"], PT_T["psi0"], PT_T["y0"],
@@ -565,7 +555,7 @@ print(f"D above 100 cm2/s at {R1['r1_count_D_above_100'][0]} of {len(PIDS)} poin
 # measuring ports of each column read from Fig. 10, and D2, $x = k/20$. Printed: the St
 # ratio, the refit rms residual and the largest change of the profile at fixed St, both
 # as fractions of the driving difference $|\theta_0 - \bar\theta^*|$ (the feed is not
-# known at every point). The St ratio is the quantity of S1.
+# known at every point).
 
 # %%
 PORT_X = {c: PORTS[PORTS.column == c].x.to_numpy() for c in DIMS}
@@ -602,17 +592,18 @@ S1_OUT = [("F9-BCI-H2O", 0.5), ("F9-BCI-Na2SO4", 0.5), ("F10-BCI-H2O-0.8", 2.0)]
 
 
 def study_r2(K=K0, swap_table=False, drop_epsL=False, inlet_sign=1.0, bprime_sign=-1.0,
-             roots=True, sens=True, d_eps=0.0, show=False):
+             roots=True, sens=True, d_eps=0.0, D_fig5=False, show=False):
     """R2: St ratio, rms and change for D x 2 and x 1/2 at the ten points, designs D1 and D2.
 
-    ``d_eps`` adds to every gas holdup; ``sens`` adds the feed and holdup sensitivities.
+    ``d_eps`` adds to every gas holdup, ``D_fig5`` takes D of BC I from Fig. 5; ``sens`` adds
+    the feed, holdup and Fig. 5 sensitivities.
     """
     out, rows = {}, []
     for design in ("D1", "D2"):
         dev, scat, rmsl, chl = [], [], [], []
         for pid in PIDS:
             pt = point(pid, K, eps=eps_point(pid) + d_eps if d_eps else None,
-                       swap_table=swap_table, drop_epsL=drop_epsL)
+                       swap_table=swap_table, drop_epsL=drop_epsL, D_fig5=D_fig5)
             x = PORT_X[pt["column"]] if design == "D1" else XK
             al, be, _ = cstar_coefficients(pt["y0"], 0.0, K0["y_ref"], pt["h"], bprime_sign)
             scale = abs(pt["theta0"] - al - 0.5 * be)
@@ -670,6 +661,14 @@ def study_r2(K=K0, swap_table=False, drop_epsL=False, inlet_sign=1.0, bprime_sig
                 above=False, min_margin=1e-3, note="count within 3 % with every eps_G raised by 0.01"))
         out["s1_D1_nearest_dev_epsp01"] = (abs([r for r in r_e if r[0] == "D1"][near][4] - 1), dict(
             kind="value", rtol=1e-5, note="the nearest case of the baseline, eps_G raised by 0.01"))
+        variants = [(f"feed{c:g}".replace(".", "p"), dict(K=dict(K, c0_abs=c)),
+                     f"BC I feed {c:g} mg/l") for c in FEEDS_FIG9]
+        for tag, var, what in variants + [("Dfig5", dict(K=K, D_fig5=True), "D of BC I from Fig. 5")]:
+            o_v, _ = study_r2(**var, **kw)
+            val, spec = o_v["s1_D1_count_within_3pct"]
+            out[f"s1_D1_count_within_3pct_{tag}"] = (val, dict(spec, note=f"count within 3 %, {what}"))
+            out[f"s1_D1_worst_dev_{tag}"] = (o_v["s1_D1_worst_dev"][0], dict(
+                kind="value", rtol=1e-5, note=f"largest |St ratio - 1|, {what}"))
     if roots:
         for (col, VL, tag), rts in s1_root_sets(K, swap_table, drop_epsL, inlet_sign,
                                                 bprime_sign).items():
@@ -695,6 +694,10 @@ print(f"The other BC I feed mark ({FEED_ALT} mg/l): largest |St ratio - 1| "
       f"{100 * R2['s1_D2_worst_dev_feed1p05'][0]:.1f} % (D2), within 3 % in "
       f"{R2['s1_D1_count_within_3pct_feed1p05'][0]} and {R2['s1_D2_count_within_3pct_feed1p05'][0]} "
       f"cases of {R2['s1_D1_case_total'][0]}.")
+print("Largest |St ratio - 1| and count within 3 % (D1) with " + "; ".join(
+    f"{what}: {100 * R2[f's1_D1_worst_dev_{t}'][0]:.1f} %, {R2[f's1_D1_count_within_3pct_{t}'][0]}"
+    for t, what in (("feed0p2", "feed 0.2 mg/l"), ("feed1p4", "feed 1.4 mg/l"),
+                    ("Dfig5", "D of BC I from Fig. 5"))) + ".")
 _out = ", ".join(f"{p} x{f:g} {100 * R2[f's1_D1_dev_out{i}'][0]:.1f} %" for i, (p, f) in
                  enumerate(S1_OUT, 1))
 print(f"The three D1 cases outside 3 % (point, Pe factor, |St ratio - 1|): {_out}; "
@@ -742,14 +745,16 @@ plt.show()
 # %% [markdown]
 # ### R3. S2: plug flow (NTU) and stirred tank
 #
-# BC II, desorption into nitrogen, $c^* = 0$: the closed-vessel outlet $c(1)/c_0$ is then
-# free of $H$ and of the feed. The two-point NTU evaluation infers
-# $\mathrm{St}_{\mathrm{NTU}} = \ln(c_0/c(1))$; its ratio to the dispersion model's St is
-# what S2 bounds. The stirred-tank two-point evaluation infers
-# $\mathrm{St}_{\mathrm{CSTR}} = (c_0 - c(1))/c(1)$. Fig. 11 draws the BC II correlation and
-# a dashed NTU line; their ratio at six gas velocities is read from the figure, and the
-# liquid flow at which the dispersion model gives that ratio is the liquid flow the NTU
-# runs imply. The paper does not print that flow.
+# BC II, desorption into nitrogen. To isolate dispersion, the gas is taken to stay free of
+# oxygen ($c^* = 0$): the closed-vessel outlet $c(1)/c_0$ is then free of $H$ and of the
+# feed. The two-point NTU evaluation infers $\mathrm{St}_{\mathrm{NTU}} = \ln(c_0/c(1))$;
+# its ratio to the dispersion model's St is the error due to dispersion alone. In a real run the
+# gas takes up oxygen, and the formula, which takes $c^* = 0$, is further off (R4, for the water
+# run of Fig. 10). The
+# stirred-tank two-point evaluation infers $\mathrm{St}_{\mathrm{CSTR}} = (c_0 -
+# c(1))/c(1)$. Fig. 11 draws the BC II correlation and a dashed NTU line; their ratio is
+# read at six gas velocities. The paper prints neither the liquid flow of its NTU runs nor
+# the equilibrium concentration used for them.
 
 # %%
 F11_RATIO = (F11.kLa_NTU_line / F11.kLa_BCII_line).to_numpy()
@@ -781,7 +786,7 @@ def s2_ratios(VL, uG, K=K0, swap_table=False, drop_epsL=False, c0plus=False, inl
 
 def study_r3(K=K0, swap_table=False, drop_epsL=False, c0plus=False, inlet_sign=1.0,
              f11_invert=False, show=False):
-    """R3: NTU ratio at V_L 0.8 and 2.5, roots for ratio 0.8 and for Fig. 11's ratios.
+    """R3: NTU ratio at V_L 0.8 and 2.5, the V_L of ratio 0.8, Fig. 11's ratios.
 
     ``f11_invert`` reads Fig. 11's ratio the wrong way round (BC II line over NTU line).
     """
@@ -811,15 +816,11 @@ def study_r3(K=K0, swap_table=False, drop_epsL=False, c0plus=False, inlet_sign=1
         kind="count", values=cstr, threshold=1.0, min_margin=1e-3,
         note="stirred-tank St above the dispersion St (p. 2180: too high)"))
     out["s2_cstr_ratio_min"] = (cstr.min(), dict(kind="value", rtol=1e-9))
-    roots08, implied = [], []
-    for u, rf in zip(UG_F11, f11):
-        for target, store in ((0.8, roots08), (rf, implied)):
-            res = find_roots(lambda VL: s2_ratios(VL, u, **kw)[0] - target, 0.4, 6.0,
-                             n_scan=32, log=True, xtol=1e-12)
-            store.append(res["roots"][0] if len(res["roots"]) == 1 else np.nan)
-    for u, v in zip(UG_F11, implied):
-        out[f"s2_implied_VL_uG{str(u).replace('.', 'p')}"] = (v, dict(kind="value", rtol=1e-6,
-                                                                       unit="m3/h"))
+    roots08 = []
+    for u in UG_F11:
+        res = find_roots(lambda VL: s2_ratios(VL, u, **kw)[0] - 0.8, 0.4, 6.0,
+                         n_scan=32, log=True, xtol=1e-12)
+        roots08.append(res["roots"][0] if len(res["roots"]) == 1 else np.nan)
     for u, v in zip(UG_F11, roots08):
         out[f"s2_VL_ratio0p8_uG{str(u).replace('.', 'p')}"] = (v, dict(kind="value", rtol=1e-6,
                                                                         unit="m3/h"))
@@ -829,15 +830,15 @@ def study_r3(K=K0, swap_table=False, drop_epsL=False, c0plus=False, inlet_sign=1
         kind="value", rtol=1e-9, note="Fig. 11 BC II line read against Table 1, largest |rel dev|"))
     if show:
         print(f"{'uG0':>5s} {'Fig.11 ratio':>12s} {'NTU V_L 0.8':>11s} {'NTU V_L 2.5':>11s} "
-              f"{'implied V_L':>11s} {'V_L at 0.8':>10s} {'line/Table1-1':>13s}")
+              f"{'V_L at 0.8':>10s} {'line/Table1-1':>13s}")
         for i, u in enumerate(UG_F11):
             print(f"{u:5.2f} {F11_RATIO[i]:12.3f} {ntu[0.8][i]:11.3f} {ntu[2.5][i]:11.3f} "
-                  f"{implied[i]:11.3f} {roots08[i]:10.3f} {f11_dev[i]:13.4f}")
-    return out, ntu, implied
+                  f"{roots08[i]:10.3f} {f11_dev[i]:13.4f}")
+    return out
 
 
-R3, R3_NTU, R3_IMPLIED = study_r3(show=True)
-print(f"\nNTU St over dispersion St: {R3['s2_ntu_ratio_VL0p8_min'][0]:.3f} to "
+R3 = study_r3(show=True)
+print(f"\nc* = 0, dispersion alone: NTU St over dispersion St {R3['s2_ntu_ratio_VL0p8_min'][0]:.3f} to "
       f"{R3['s2_ntu_ratio_VL0p8_max'][0]:.3f} at V_L 0.8 m3/h, {R3['s2_ntu_ratio_VL2p5_min'][0]:.3f} "
       f"to {R3['s2_ntu_ratio_VL2p5_max'][0]:.3f} at 2.5; within S2's 20 % in "
       f"{R3['s2_count_ntu_within_20pct'][0]} of 12 cases.")
@@ -846,7 +847,7 @@ print(f"Stirred tank above the dispersion St in {R3['s2_count_cstr_too_high'][0]
 print(f"Fig. 11's NTU line lies at {R3['s2_fig11_ratio_min'][0]:.3f} to "
       f"{R3['s2_fig11_ratio_max'][0]:.3f} of its BC II line; the ratio reaches 0.8 at V_L "
       f"{R3['s2_VL_ratio0p8_uG0p6'][0]:.2f} (uG 0.6) to {R3['s2_VL_ratio0p8_uG1p5'][0]:.2f} "
-      f"(uG 1.5) m3/h, and the NTU St over the dispersion St at the printed BC II points is "
+      f"(uG 1.5) m3/h. At the printed BC II points it is "
       f"{R3['s2_ntu_ratio_printed_mol_min'][0]:.3f} to {R3['s2_ntu_ratio_printed_mol_max'][0]:.3f} "
       f"(molasses, Fig. 9) and {R3['s2_ntu_ratio_printed_H2O'][0]:.3f} (water, Fig. 10).")
 print(f"Fig. 11's BC II line against Table 1: largest deviation "
@@ -858,7 +859,6 @@ fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
 for u in UG_F11[::2]:
     axs[0].plot(VL_PLOT, [s2_ratios(v, u)[0] for v in VL_PLOT], label=f"uG0 {u:g} cm/s")
 axs[0].axhline(0.8, color="k", ls="--", lw=1, label="S2: 20 % low")
-axs[0].plot(R3_IMPLIED, F11_RATIO, "ko", mfc="none", label="Fig. 11 ratio at implied V_L")
 axs[0].set_xscale("log"); axs[0].set_xlabel("V_L (m3/h)"); axs[0].set_ylabel("St_NTU / St")
 axs[0].set_title("BC II, c* = 0: NTU against dispersion"); axs[0].legend(fontsize=8)
 ug = np.geomspace(0.5, 2.0, 50)
@@ -878,20 +878,24 @@ plt.tight_layout(); plt.show()
 # with the paper's two evaluation models: constant $y$ (eq. 6, $y = y_0$) and eq. 7 with
 # $\Delta y_t$ from the overall balance at the measured outlet. Salt and molasses points
 # are left out: their concentrations are relative (p. 2180), so the gas capacity is
-# unknown.
+# unknown. The bend of $y(x)$ away from eq. 7's line is sketched in the paper's Fig. 14.
 
 # %%
 VL_SCAN = np.geomspace(0.4, 6.0, 13)
+# The extreme case of S3: BC II water at the lowest uG of Table 1 and the highest V_L (p. 2184)
+CORNER = dict(VL=6.0, uG=float(T1[(T1.column == "BC II") & (T1.liquid == "water")].uG_lo.iloc[0]))
+CORNER["eps"] = eps_line("BC II", CORNER["uG"])
 R4_IDS = ["F9-BCI-H2O", "F10-BCI-H2O-0.8", "F10-BCI-H2O-3.0", "F10-BCII-H2O-2.5"]
 R4_TAG = {"F9-BCI-H2O": "F9BCI", "F10-BCI-H2O-0.8": "F10BCI0p8",
           "F10-BCI-H2O-3.0": "F10BCI3p0", "F10-BCII-H2O-2.5": "F10BCII"}
 
 
-def r4_point(pid, K=K0, swap_table=False, drop_epsL=False, VL=None, inlet_sign=1.0,
-             gas_outlet="outflow", outlet_read="face", bprime_sign=-1.0, b3_prefactor="St",
-             balance="inert", two_term=True, dy_sign=1.0, gas_p="entry"):
+def r4_point(pid, K=K0, swap_table=False, drop_epsL=False, VL=None, uG=None, eps=None,
+             inlet_sign=1.0, gas_outlet="outflow", outlet_read="face", bprime_sign=-1.0,
+             b3_prefactor="St", balance="inert", two_term=True, dy_sign=1.0, gas_p="entry"):
     """Coupled truth at one point and the two fits over it."""
-    pt = point(pid, K, VL=VL, swap_table=swap_table, drop_epsL=drop_epsL, gas_p=gas_p)
+    pt = point(pid, K, VL=VL, uG=uG, eps=eps, swap_table=swap_table, drop_epsL=drop_epsL,
+               gas_p=gas_p)
     q = unpack(coupled_extrapolated(pt, two_term, inlet_sign=inlet_sign, gas_outlet=gas_outlet,
                                     outlet_read=outlet_read, bprime_sign=bprime_sign), pt)
     r_cy, r_e7, dym = fit_cases(pt, q["data"], inlet_sign, bprime_sign, b3_prefactor, balance,
@@ -928,6 +932,11 @@ def study_r4(K=K0, swap_table=False, drop_epsL=False, inlet_sign=1.0, gas_outlet
                                                  note="constant-y St over the coupled St"))
         out[f"s3_fit_e7_{t}"] = (r["r_e7"], dict(kind="value", rtol=1e-5,
                                                  note="eq. 7 St over the coupled St"))
+    w = res[PRINTED_H2O]
+    out["s2_ntu_ratio_coupled_H2O"] = (
+        st_two_point_ntu(w["q"]["th1f"], w["pt"]["theta0"]) / w["pt"]["St"], dict(
+            kind="value", rtol=1e-5,
+            note="ln(c0/c(1)) over St with the coupled model's outlet, BC II water of Fig. 10"))
     dyt = np.abs([r["q"]["dyt"] for r in res.values()])
     out["s3_count_dyt_within_0p04"] = (int(np.sum(dyt < 0.04)), dict(
         kind="count", values=dyt, threshold=0.04, above=False, min_margin=1e-3))
@@ -977,6 +986,14 @@ def study_r4(K=K0, swap_table=False, drop_epsL=False, inlet_sign=1.0, gas_outlet
             kind="value", rtol=1e-4, note="constant-y ratio, BC II water, n_G0 at p_t"))
         out["s3_sens_ptop_gain_max"] = (max(r["r_e7"] / r["r_cy"] - 1 for r in top.values()), dict(
             kind="value", rtol=1e-4, note="largest eq. 7 gain over the four points, n_G0 at p_t"))
+        for gp, tag in (("entry", ""), ("top", "_ptop")):
+            c = r4_point(PRINTED_H2O, **CORNER, **dict(kw, gas_p=gp))
+            out[f"s3_eq7_gain_corner{tag}"] = (c["r_e7"] / c["r_cy"] - 1, dict(
+                kind="value", rtol=1e-4,
+                note=f"eq. 7 gain, BC II water, uG 0.25 cm/s, V_L 6 m3/h, n_G0 at the {gp} pressure"))
+            if gp == "entry":
+                out["s3_dyt_corner"] = (c["q"]["dyt"], dict(
+                    kind="value", rtol=1e-5, note="Delta y_t, BC II water, uG 0.25 cm/s, V_L 6 m3/h"))
         out["s3_sens_csat_max"] = (max(ch_csat), dict(
             kind="value", rtol=1e-3, note="largest change of the constant-y ratio, c*_sat +-5 %"))
         out["s3_sens_naive_balance_max"] = (max(ch_naive), dict(
@@ -990,6 +1007,13 @@ R4, R4_RES = study_r4(show=True)
 print(f"\n|Delta y_t| below S3's 0.04 at {R4['s3_count_dyt_within_0p04'][0]} of 4 points. Eq. 7 "
       f"raises St over constant y by at most {100 * R4['s3_eq7_gain_max'][0]:.1f} % at the four "
       "points.")
+print(f"The extreme case of the paper's ranges (BC II water, uG {CORNER['uG']:g} cm/s, V_L "
+      f"{CORNER['VL']:g} m3/h): Delta y_t {R4['s3_dyt_corner'][0]:.3f}, eq. 7 gain "
+      f"{100 * R4['s3_eq7_gain_corner'][0]:.1f} %; {100 * R4['s3_eq7_gain_corner_ptop'][0]:.1f} % "
+      "with n_G0 at the top pressure.")
+print(f"NTU formula for c* = 0 at the BC II water run of Fig. 10: with the coupled outlet it gives "
+      f"{R4['s2_ntu_ratio_coupled_H2O'][0]:.2f} of the St of the run, against "
+      f"{R3['s2_ntu_ratio_printed_H2O'][0]:.3f} from dispersion alone.")
 print(f"Constant-y bias beyond the Table 1 scatter at {R4['s3_count_cy_beyond_scatter'][0]} of 4 "
       f"points; eq. 7 bias beyond it at {R4['s3_count_e7_beyond_scatter'][0]}.")
 print(f"BC II, uG 0.53 cm/s: the constant-y bias crosses the 14.6 % scatter "
@@ -1029,6 +1053,9 @@ for j, (pid, r) in enumerate(R4_RES.items()):
     axs[1, j].plot(m.x_c, K0["y_ref"] * y_over_yref(m.c[:, 1], p["y0"], K0["y_ref"]), "g-",
                    label="coupled, n = 640")
     axs[1, j].set_xlabel("x = z/L")
+    if pid == "F9-BCI-H2O":
+        gap = np.interp([0.3, 0.5, 0.9], m.x_c, np.abs(m.theta_star(m.c[:, 1]) - m.c[:, 0]))
+        print(f"{pid}: |c* - c| at x = 0.3, 0.5 and 0.9 is at most {gap.max() * p['c_ref']:.2f} mg/l.")
 axs[0, 0].set_ylabel("c (mg/l)"); axs[1, 0].set_ylabel("y (O2 mole fraction)")
 axs[0, 0].legend(fontsize=7); axs[1, 0].legend(fontsize=7)
 plt.tight_layout(); plt.show()
@@ -1139,8 +1166,6 @@ print(f"Lambda = 0 against A6 to A11 (here {V['v1_lambda0_vs_A6_A11'][0]:.1e}); 
 #
 # Each misprint's effect on the outlet at T, and the two limits of the closed form:
 # $\mathrm{Pe} \to \infty$ against plug flow and $\mathrm{Pe} \to 0$ against the stirred tank.
-# Each misprint quantity is computed with the printed form and the corrected one; a row of
-# the break table that puts the printed form everywhere makes the difference vanish.
 
 
 # %%
@@ -1182,8 +1207,7 @@ MP = study_mp(show=True)
 # %% [markdown]
 # ### The finding
 #
-# Each simplification set against the scatter of the paper's own correlation, at the
-# paper's operating points (numbers from the cells above):
+# Each choice against the scatter of the paper's own correlation:
 
 # %%
 print(f"S1, D off by a factor 2 (design D1, the real ports): |St ratio - 1| up to "
@@ -1191,12 +1215,13 @@ print(f"S1, D off by a factor 2 (design D1, the real ports): |St ratio - 1| up t
       f"of {R2['s1_D1_case_total'][0]} cases ({R2['s1_D1_count_within_3pct_epsp01'][0]} with eps_G "
       f"raised by {EPS_STEP}), within the Table 1 scatter in "
       f"{R2['s1_D1_count_within_scatter'][0]}.")
-print(f"S2, plug flow (NTU), BC II: St ratio {R3['s2_ntu_ratio_VL0p8_min'][0]:.3f} to "
+print(f"S2, plug flow (NTU), BC II, c* = 0: St ratio {R3['s2_ntu_ratio_VL0p8_min'][0]:.3f} to "
       f"{R3['s2_ntu_ratio_VL0p8_max'][0]:.3f} at V_L 0.8 m3/h ({R3['s2_count_ntu_within_20pct'][0]} "
       f"of 12 cases within 20 %), {R3['s2_ntu_ratio_VL2p5_min'][0]:.3f} to "
       f"{R3['s2_ntu_ratio_VL2p5_max'][0]:.3f} at 2.5; Fig. 11's own ratio "
       f"{R3['s2_fig11_ratio_min'][0]:.3f} to {R3['s2_fig11_ratio_max'][0]:.3f}. "
-      f"Stirred tank: at least {R3['s2_cstr_ratio_min'][0]:.2f} times the dispersion St.")
+      f"Stirred tank: at least {R3['s2_cstr_ratio_min'][0]:.2f} times the dispersion St. The "
+      f"same formula on the coupled outlet of the Fig. 10 water run gives {R4['s2_ntu_ratio_coupled_H2O'][0]:.2f}.")
 print("S3, gas phase, against the coupled model: constant-y St ratios "
       + ", ".join(f"{R4[f's3_fit_cy_{t}'][0]:.3f}" for t in R4_TAG.values())
       + "; eq. 7 " + ", ".join(f"{R4[f's3_fit_e7_{t}'][0]:.3f}" for t in R4_TAG.values())
@@ -1204,40 +1229,38 @@ print("S3, gas phase, against the coupled model: constant-y St ratios "
       f"eq. 7 {R4['s3_count_e7_beyond_scatter'][0]} of 4.")
 
 # %% [markdown]
-# **Reading the numbers.** S1 holds at the measuring ports in most of the cases (counts
-# printed above) and fails at the Fig. 9 BC I points, where St is large and the profile is
-# flat after the first tenth of the column, and once at the Fig. 10 BC I point at the lower
-# liquid flow with D halved. D is above 100 cm²/s at those points, so S1's threshold is not
-# what decides it: the port positions and St are. S2 holds for Fig. 11 as drawn, where the
-# NTU line lies inside 20 per cent of the BC II line, and is not a general bound: the
-# dispersion model puts the NTU evaluation more than 20 per cent low, and beyond the Table 1
-# scatter, at the liquid flow of Fig. 9, and no single liquid flow reproduces Fig. 11's
-# ratios. A stirred-tank evaluation is far off everywhere, as p. 2180 says. S3 holds: eq. 7
-# raises St by less than the paper's 20 per cent at the four points. Against the coupled
-# model the constant-$y$ evaluation is low by more than the scatter at the BC II water point
-# of Fig. 10, and at every liquid flow scanned there for the saturation value used (the
-# margin at the top of the scan is smaller than a 5 % change of $c^*_{\mathrm{sat}}$ moves
-# it); eq. 7 brings it back within. At the BC I absorption points the constant-$y$
-# evaluation stays within the scatter.
+# **Reading the numbers.** S1: with $D$ wrong by a factor 2 at every point, a harder test than
+# the paper's statement about its own runs, St stays within 3 per cent in most of the cases.
+# It does not at the Fig. 9 BC I water and Na₂SO₄ points with $D$ doubled, where St is large and the liquid is close to
+# saturation over most of the column, and once at the Fig. 10 BC I point at the lower liquid
+# flow with $D$ halved. $D$ is above 100 cm²/s there, so S1's threshold is not what decides
+# it: the port positions and St are. S2 holds for Fig. 11 as drawn; at the liquid flow of
+# Fig. 9 dispersion alone puts the NTU evaluation more than 20 per cent low, and beyond the
+# Table 1 scatter. S3 is the paper's own conclusion, with its own size for the gain (up
+# to 20 per cent); new here is the error against the coupled model: the constant-$y$ evaluation is low by more than the scatter at the BC II water point of
+# Fig. 10 (at the highest liquid flows by a margin smaller than a 5 % change of
+# $c^*_{\mathrm{sat}}$ moves it), and eq. 7 brings it back within. At the BC I points the
+# constant-$y$ evaluation stays within the scatter. The scatter is a mean deviation of single
+# runs, and the BC II water row includes data of Chang from another column (p. 2185); a bias
+# below it still moves the fitted values in one direction.
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# The paper never solves the coupled liquid-gas model; it prescribes the gas composition
-# and says the coupled balance is nonlinear. pymrm solves it here as one Newton system,
-# two fields on finite-volume operators assembled once, the exchange Jacobian from
-# `NumJac` on the $(n, 2)$ layout, outlet values on the faces by
-# `compute_boundary_values`, a refinement study by `observed_orders` and every crossing
-# by `find_roots`. That solve is what turns S3 from a statement into a measured bias of
-# each evaluation model against a consistent truth. R1 to R3 are closed forms; pymrm
-# contributes only `find_roots` there.
+# The paper prescribes the gas composition instead of solving the coupled liquid-gas balance
+# that it names. pymrm solves it here as one Newton system, with the outlet values on the
+# faces (`compute_boundary_values`), a refinement study (`observed_orders`) and every
+# crossing by `find_roots`. That solve gives the error that the constant and the linear gas
+# composition leave at the paper's operating points. R1 to R3 are closed forms; pymrm contributes
+# only `find_roots` there.
 
 # %% [markdown]
 # ## Reuse
 #
-# - To evaluate $k_La$ from another column's liquid profile, use `adm_profile` with the
-#   column's Pe and the gas composition as a polynomial in $x$, and `fit_stanton`; the
-#   S1 map above shows where Pe matters.
+# - To evaluate $k_La$ from another column's liquid profile, use `fit_stanton` with
+#   `adm_profile`: give it the column's Pe, the known feed, and the coefficients of the
+#   equilibrium concentration $\theta^*$ from `cstar_coefficients` (mole fraction constant or
+#   linear in $x$, pressure linear in $x$); the S1 map above shows where Pe matters.
 # - Where the gas composition change matters, solve `CoupledColumn` (or `coupled_bvp`)
 #   instead of prescribing $y$; set $\Lambda$ by `capacity_ratio`. Read outlet values
 #   with `compute_boundary_values`, never from the last cell; the gas outlet is
@@ -1276,7 +1299,7 @@ for study in BASE.values():
             getattr(claims, kind)(name, val, **spec)
 
 STUDY_FN = {"R1": lambda **k: study_r1(**k)[0], "R2": lambda **k: study_r2(**k)[0],
-            "R3": lambda **k: study_r3(**k)[0], "R4": lambda **k: study_r4(**k)[0],
+            "R3": lambda **k: study_r3(**k), "R4": lambda **k: study_r4(**k)[0],
             "V": study_v, "MP": study_mp}
 K_EXP = dict(K0, D_exp_uG=0.5)
 K_MG = dict(K0, M=K0["M"] * 1e3)

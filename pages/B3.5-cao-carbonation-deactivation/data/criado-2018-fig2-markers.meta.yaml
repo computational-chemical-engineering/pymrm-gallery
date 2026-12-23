@@ -1,0 +1,42 @@
+dataset_id: criado-2018-fig2-markers
+title: "Criado, Arias & Abanades (2018) Fig. 2 markers - measured (X_K-D)_N against cycle number at five carbonation temperatures"
+status: complete
+
+source:
+  authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+  year: 2018
+  container: "Industrial & Engineering Chemistry Research 57(37), 12595-12599 (2018), Research Note"
+  doi: "10.1021/acs.iecr.8b02111"
+  access: "institutional subscription, TU Eindhoven (lawful access); PDF not redistributed"
+  licence: "not redistributable; only the 50 values read from the figure are stored"
+
+conditions: >
+  Conversion of CaO at the end of the fast, kinetically controlled carbonation stage (p. 12597), N = 1..10: Imeco limestone
+  (98.7 % CaCO3), 63-100 um, about 3 mg in a TG, 5 min carbonation in 15 vol % CO2 in air, 5 min calcination at 900 deg C in
+  air (p. 12596). At 725 deg C the note takes the point "at which the reaction rate starts to sharply decrease" (p. 12597).
+
+acquisition:
+  method: digitised
+  figure: "Figure 2 (p. 12596; PDF p. 2), the 50 markers"
+  tool: "poppler pdfimages (embedded 600 ppi greyscale image, 1765 x 1735 pixels); numpy template matching"
+  procedure: >
+    Axes from the frame lines: N = 0 and 10 at columns 237 and 1729, 0 and 0.7 at rows 1529 and 32.5 (2138 pixels per unit of
+    conversion); the ticks between fall within 0.0006 of their labels. Each marker is located by normalised correlation with a
+    free marker of its series and taken at the centre of its outline. Three 500 deg C markers (N = 6, 8, 10) are partly hidden
+    by 450 deg C markers and are read from their upper edge. Checks: the drawn curves, read at N = 1 to 10, agree with eq 1 and
+    the printed table within 0.0021; the markers of Figure 3 that stand free give the same measured values within 0.002, and the
+    calculated value of the 550 deg C, N = 1 triangle there equals eq 6 to 0.0004 when read at the centre of its outline.
+  operator: "Claude (assisted)"
+  date: 2026-12-23
+  estimated_error: "0.002 in conversion per marker (4 pixels); 0.004 for the three partly hidden markers; column err"
+
+columns:
+  - {name: T_degC, unit: "degC", description: "carbonation temperature"}
+  - {name: N, unit: "-", description: "cycle number"}
+  - {name: X_KD, unit: "mol CO2 / mol CaO (dimensionless)", description: "conversion at the end of the fast carbonation stage"}
+  - {name: err, unit: "mol CO2 / mol CaO (dimensionless)", description: "estimated reading error (absolute)"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991);
+  extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The figure image is NOT reproduced.

@@ -1,0 +1,38 @@
+dataset_id: ruckenstein-pulvermacher-1973-fig2
+title: 'Fig. 2: S/S0 against dimensionless time for cases 1 to 5, as drawn'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves of the paper, not measurements.
+source:
+  authors:
+  - Ruckenstein, E.
+  - Pulvermacher, B.
+  year: 1973
+  title: Kinetics of crystallite sintering during heat treatment of supported metal catalysts
+  container: AIChE Journal 19(2), 356-364
+  doi: 10.1002/aic.690190222
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 2, p. 361 (PDF p. 6)
+  tool: the planner's script digitise_ruckenstein.py (numpy), kept in the build notes (gallery-p-notes/b25_data/), not in
+    the repository
+  procedure: Middle of the dark run of each curve in 11 pixel columns; frame corners as axes.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: 0.003 in S/S0 (one pixel is 0.0012, the lines are 5 to 9 pixels thick)
+  resolution: 300 ppi 1-bit scan of the page
+columns:
+- name: case
+  unit: '-'
+  description: case of Table 3
+- name: tau
+  unit: '-'
+  description: tau_2 for cases 1 to 3, tau_1 for cases 4 and 5
+- name: S_over_S0
+  unit: '-'
+  description: exposed area over its fresh value
+notes: Computed curves of the paper, not measurements. Order of the curves from top to bottom is case 1 to 5, as labelled.

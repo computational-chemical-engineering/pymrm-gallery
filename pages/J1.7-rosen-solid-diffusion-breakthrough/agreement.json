@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -181,7 +181,7 @@
     },
     "r3_a_T": {
       "kind": "value",
-      "value": 0.014029896921666674,
+      "value": 0.014029896921666618,
       "rtol": 1e-06,
       "note": "largest |u - u37| at gx 50, nu 0.01"
     },
@@ -209,6 +209,18 @@
       "rtol": 1e-06,
       "note": "the same at nu 0"
     },
+    "r3_rel_gx50_nu0": {
+      "kind": "value",
+      "value": 0.12148737485091798,
+      "rtol": 1e-06,
+      "note": "largest relative error |u37/u - 1| on the band 0.05 to 0.95 at gx 50, nu 0"
+    },
+    "r3_rel_T": {
+      "kind": "value",
+      "value": 0.04216418460150617,
+      "rtol": 1e-06,
+      "note": "the same at nu 0.01"
+    },
     "r3_b_sens_T": {
       "kind": "value",
       "value": 0.01455388046024464,
@@ -217,7 +229,7 @@
     },
     "r3_b_sens_gx50_nu0": {
       "kind": "value",
-      "value": 0.015866056390524186,
+      "value": 0.015866056390524408,
       "rtol": 1e-06,
       "note": "reading (b) at gx 50, nu 0 on the band 0.01 to 0.99"
     },
@@ -248,14 +260,14 @@
     "r3_a_nodes_fail": {
       "kind": "exact",
       "value": 12,
-      "margin": 0.0014244367045288323,
+      "margin": 0.0014244367045343834,
       "min_margin": 0.001,
       "note": "nodes with gx >= 50 (of 40) where reading (a) exceeds 0.01"
     },
     "r3_a_nodes_round_fail": {
       "kind": "exact",
       "value": 0,
-      "margin": 0.06467353855555506,
+      "margin": 0.06467353855555877,
       "min_margin": 0.001,
       "note": "nodes with gx >= 50 (of 40) where reading (a) rounds to 0.02 or more, the failure at the one digit the paper prints"
     },
@@ -274,7 +286,7 @@
     },
     "r3_a_worst_big": {
       "kind": "value",
-      "value": 0.014029896921666674,
+      "value": 0.014029896921666618,
       "rtol": 1e-06,
       "note": "largest reading (a) over gx >= 50"
     },
@@ -298,7 +310,7 @@
     },
     "r3_band_edge_nu0": {
       "kind": "value",
-      "value": 0.024784171829316796,
+      "value": 0.024784171829315686,
       "rtol": 1e-06,
       "note": "lower end of the symmetric band at which reading (b) is 0.01 at gx 50, nu 0.0"
     },
@@ -310,13 +322,13 @@
     },
     "r3_gx_a_nu0p01": {
       "kind": "value",
-      "value": 121.92288208257051,
+      "value": 121.92288208256603,
       "rtol": 1e-06,
       "note": "gx at which reading (a) is 0.01, nu 0.01"
     },
     "r3_band_edge_nu0p01": {
       "kind": "value",
-      "value": 0.027817825246620482,
+      "value": 0.027817825246620506,
       "rtol": 1e-06,
       "note": "lower end of the symmetric band at which reading (b) is 0.01 at gx 50, nu 0.01"
     },
@@ -351,6 +363,18 @@
       "rtol": 1e-06,
       "note": "factor removed by the third cumulant at T"
     },
+    "ew_worst": {
+      "kind": "value",
+      "value": 0.007752217338950984,
+      "rtol": 1e-06,
+      "note": "largest |u - Edgeworth| over gx 5 to 1000, nu 0 to 0.1"
+    },
+    "ew_lowest": {
+      "kind": "value",
+      "value": -0.003405223667224372,
+      "rtol": 1e-06,
+      "note": "lowest value of the Edgeworth form over the same grid"
+    },
     "v1_gap_T": {
       "kind": "bound",
       "value": 5.520215361209946e-16,
@@ -367,14 +391,14 @@
     },
     "v2_m0_gap": {
       "kind": "bound",
-      "value": 7.771561172376096e-16,
+      "value": 6.661338147750939e-16,
       "max": 1e-10,
       "basis": "tolerance",
       "note": "relative gap of int (1 - u) dtau against gx"
     },
     "v2_m1_gap": {
       "kind": "bound",
-      "value": 1.1435297153639112e-14,
+      "value": 1.021405182655144e-14,
       "max": 1e-10,
       "basis": "tolerance",
       "note": "relative gap of int 2 tau (1 - u) dtau against k2 + gx^2"
@@ -469,7 +493,32 @@
       "note": "production rule against all four knobs refined together"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r3_b_worst_big": [
+      "0.73 %"
+    ],
+    "r3_a_worst_big": [
+      "0.014"
+    ],
+    "r3_band_lo": [
+      "0.05"
+    ],
+    "r3_band_hi": [
+      "0.95"
+    ],
+    "r3_rel_gx50_nu0": [
+      "12 %"
+    ],
+    "r3_rel_T": [
+      "4.2 %"
+    ],
+    "ew_worst": [
+      "0.008"
+    ],
+    "r4_edgeworth_T": [
+      "0.0006"
+    ]
+  },
   "breaks": {
     "r1_cells_off_print": [
       "H_D1 and H_D2 swapped",
@@ -657,6 +706,17 @@
       "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
       "band 0.10 to 0.90 for reading (b)"
     ],
+    "r3_rel_gx50_nu0": [
+      "eq. 25 prefactor 1 % high",
+      "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
+      "band 0.10 to 0.90 for reading (b)"
+    ],
+    "r3_rel_T": [
+      "eq. 25 prefactor 1 % high",
+      "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
+      "nu = 0 inside the exact route at nu = 0.01",
+      "band 0.10 to 0.90 for reading (b)"
+    ],
     "r3_b_sens_T": [
       "eq. 25 prefactor 1 % high",
       "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
@@ -733,10 +793,16 @@
     ],
     "r4_skew_factor": [
       "eq. 25 prefactor 1 % high"
+    ],
+    "ew_worst": [
+      "third cumulant halved in the Edgeworth form"
+    ],
+    "ew_lowest": [
+      "third cumulant halved in the Edgeworth form"
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 19,
+    "recorded": 19
   }
 }

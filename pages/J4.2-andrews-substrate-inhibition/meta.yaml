@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 90
+runtime_seconds: 81
 datasets:
   - andrews1968-printed-model
 
@@ -86,7 +86,7 @@ origin_not_consulted:
   - authors: ["Contois, D. E."]
     year: 1959
     container: "J. Gen. Microbiol. 21, 40 (1959)"
-    role: "Andrews' reference 4. Not on disk, not read, nothing attributed."
+    role: "Andrews' reference 4. Not consulted, nothing attributed."
   - authors: ["Brennan, R. D."]
     year: 1964
     container: "PACTOLUS - A digital analog simulator program for the IBM 1620, IBM Research RJ 297 (1964)"
@@ -110,9 +110,16 @@ other_sources_used:
       shares with J4.1 beside J4.1's own value. NOTHING THAT IS A ROW IN THAT
       CSV IS RETYPED. The findings J4.1 states about the rows used, and whether
       each affects this page, are tabulated in the page's own `The data`
-      section. Froment, Rawlings & Ekerdt and Levenspiel themselves were NOT
-      opened for this page; everything from them arrives through J4.1's
-      transcription, which J4.1 made on 300 and 600 ppi renders.
+      section. Everything from Froment, Rawlings & Ekerdt and Levenspiel
+      arrives through J4.1's transcription, except the exercise listed below.
+  - authors: ["Rawlings, J. B.", "Ekerdt, J. G."]
+    year: 2025
+    container: "Chemical Reactor Analysis and Design Fundamentals, 2nd ed., Exercise 10.9, pp. 615-616"
+    role: >
+      Read for the credit of the stability argument: the exercise takes this
+      growth law and this chemostat, gives the Jacobian at the nonwashout steady
+      state and asks which of the two states is stable. It refers to Yano and
+      Koga, Biotechnol. Bioeng. 11, 139 (1969), which was not consulted.
 
 data:
   tier: 1
@@ -139,32 +146,35 @@ data:
 
 what_the_page_reproduces_and_what_it_cannot:
   reproduced: >
-    Andrews' two stated batch times (36 hr and 12.5 hr, book p. 715) and all six
-    stated outcomes of his three continuous-culture experiments (book p. 719).
+    Andrews' two stated batch times (36 hr and 12.5 hr, book p. 715) and the six
+    outcomes of his Figs. 8 to 10 (stated on book p. 719).
     THESE ARE HIS OWN PACTOLUS OUTPUT, AND THE TWO TIMES ARE HIS OWN READINGS OF
     HIS OWN PLOT - "It can be seen that only 12.5 hr are required..." - so they
-    carry his reading precision, not his solver's. Matching them is
+    are his plotted output, rounded. His curve in Figs. 5 to 7 itself reaches
+    5 g/l at about 36 h, so most of the difference is in the curve, not in the
+    reading; its cause is not established. Matching them is
     REPRODUCTION, NOT VALIDATION: it says the equations were transcribed and
     integrated correctly and says nothing about whether microorganisms behave
     this way.
   out_of_scope: >
     THE FIGURE COMPARISON ITSELF. No curve on any of Andrews' ten figures is
     traced, so THIS PAGE DOES NOT ESTABLISH EMPIRICAL ADEQUACY AGAINST HIS
-    PLOTTED RESULTS. TWO THINGS READ INSIDE FIGURES ARE DECLARED WHERE THEY ARE
-    USED, and neither is a digitisation: Fig. 7's typeset annotation, which is
-    text and is transcribed into the CSV, and the fact that both of Fig. 9's S_1
-    curves start at the origin, which corroborates an unprinted initial
-    condition. No axis was calibrated, no point was extracted, and no number on
-    the page comes from either curve. Any claim that lives only in the shape of one of those
+    PLOTTED RESULTS. FOUR THINGS READ BY EYE INSIDE FIGURES ARE DECLARED WHERE THEY ARE
+    USED, and none is a digitisation: Fig. 7's typeset annotation, which is
+    text and is transcribed into the CSV; the hour at which the K_i = 2 g/l
+    curve of Figs. 5 to 7 reaches the top of the plot; and the starting points of
+    the curves of Figs. 9 and 10 with the course of those of Fig. 10, which corroborate
+    unprinted initial conditions and show that the step fails.
+    No axis was calibrated and none of the four enters a computation. Any claim that lives only in the shape of one of those
     curves is left there. Two initial conditions he does not print - Fig. 9's
     S_1(0) and Fig. 10's initial state - are assumptions of this page, stated as
-    such, with the sensitivity of the answer to each reported over the WHOLE
-    sampled interval rather than a flattering part of it: the critical inoculum
+    such. The start of Fig. 10 is not varied; his curves start at X = 2.5 g/l and
+    S close to 0, as assumed. For Fig. 9 the sensitivity is reported over the
+    whole sampled interval: the critical inoculum
     varies 5.2120 % <!-- claim: critical_inoculum_S1_init_sensitivity_rel -->
     over the sampled S_1(0), and only
     0.4071 % <!-- claim: critical_inoculum_S1_init_sensitivity_narrow_rel -->
-    with the largest sampled S_1(0) left out, which is the flattering window and
-    not the one reported.
+    with the largest sampled S_1(0) left out.
     S_1(0) = 0 IS CORROBORATED BY ANDREWS' OWN FIG. 9, where both S_1 curves
     emanate from the origin while the two X_1 curves start at 0.10 and 0.50 as
     labelled, read on a 300 ppi crop of the rotated landscape page.
@@ -190,7 +200,8 @@ printed_defects_reported_not_repaired:
     scale (upright 1, then dotted italic i). The eq. (10) finding stands - the
     quantity it defines is the effluent concentration whatever he calls the
     inoculum - but it rests on the symbol list and eq. (7), not on a convention
-    the paper observes without exception.
+    the paper observes without exception (Fig. 10 also labels its reactor curves
+    X_i and S_i).
   - >
     The legends of Figs. 4 (p. 714) and 7 (p. 718) print `Y = 0.5 GM/L`. Y is
     defined on p. 711 as "yield coefficient, mass organisms produced/mass
@@ -217,8 +228,7 @@ approximation_stated_as_an_identity_and_NOT_called_a_defect: >
   eq. (1) equal to muhat/2 gives S = K_i(1 -+ sqrt(1 - 4 K_s/K_i))/2, so both
   definitions are exact only as K_s/K_i -> 0 and NEITHER HAS A SOLUTION unless
   K_i >= 4 K_s - which is exactly the condition under which his own eq. (2)
-  gives muhat_m >= muhat/2. HOW FAR OUT THEY ARE DEPENDS ON WHICH OF HIS THREE
-  PRINTED K_i YOU TAKE, and the page prints all three rather than the mildest:
+  gives muhat_m >= muhat/2. HOW FAR OUT THEY ARE DEPENDS ON K_i:
   at K_i = 2.0 g/l (Figs. 6-10, this page's case) the exact roots are
   0.0304640 <!-- claim: half_rate_low_root_g_per_l --> and
   1.969536 <!-- claim: half_rate_high_root_g_per_l --> g/l,
@@ -229,9 +239,7 @@ approximation_stated_as_an_identity_and_NOT_called_a_defect: >
   -3.0958 % <!-- claim: Ki_definition_rel_error_Ki1 -->; and at the
   K_i = 0.50 g/l of his Fig. 1,
   +6.8502 % <!-- claim: Ks_definition_rel_error_Ki0p5 --> and
-  -6.4110 % <!-- claim: Ki_definition_rel_error_Ki0p5 -->. Quoting only the
-  K_i = 2.0 row would understate the approximation for a case he prints.
-  THIS IS NOT FILED AS A DEFECT: it is an
+  -6.4110 % <!-- claim: Ki_definition_rel_error_Ki0p5 -->. THIS IS NOT FILED AS A DEFECT: it is an
   approximation rather than a misprint, and the nearest thing in the paper to a
   qualification is on the same page, "even when K_s and K_i are well separated
   there is a considerable reduction in the maximum specific growth rate
@@ -255,7 +263,7 @@ validation:
   stated_results: >
     36.527476 h <!-- claim: batch_time_direct_h --> against Andrews' printed
     36 hr and 12.371597 h <!-- claim: batch_time_seeded_h --> against his
-    12.5 hr, both from the closed form; and all six stated outcomes of
+    12.5 hr, both from the closed form; and the six outcomes of
     Figs. 8, 9 and 10 reproduced, with the thresholds he does not print
     root-found on event-terminated integrations.
   one_sentence_with_three_readings_settled_by_a_figure_annotation: >
@@ -305,18 +313,15 @@ validation:
 
 honesty:
   what_pymrm_adds: >
-    Little to the 0-D physics and something real to the question Andrews leaves
-    open. The batch and chemostat balances are two ODEs; NumJac + newton solves
+    Little to the 0-D physics, and one spatial comparison. The batch and chemostat balances are two ODEs; NumJac + newton solves
     them at first order in the step and agrees with LSODA, which demonstrates
     the pymrm route is correct rather than improving on Andrews, and the
     batch-time closed form owes nothing to pymrm either. What pymrm does add is
     the SPATIAL comparison: construct_convflux_upwind + construct_div + NumJac +
-    newton solve the plug-flow limit of the "multistage operation with separate
-    substrate supply" that Andrews' Discussion lists as work in progress, and
-    that reactor has NO bistability at any residence time or seed. That confirms
-    his prediction IN THAT LIMIT ONLY - a finite cascade is not solved here and
-    his other two modifications, both recycle problems, are untouched. The
-    non-sterile-feed result is likewise this page's, not Andrews'.
+    newton solve a plug-flow fermenter with a seeded feed, which has one steady
+    state at each residence time. It does not test Andrews' prediction for
+    multistage operation, which has a separate substrate supply to each reactor.
+    The non-sterile-feed result is likewise this page's, not Andrews'.
   is_this_a_fit: >
     NO. Nothing is fitted anywhere on this page and there is nothing to fit to.
     Every constant is printed by Andrews in a typeset figure legend or in running

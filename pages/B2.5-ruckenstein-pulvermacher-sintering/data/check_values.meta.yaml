@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (capture rate, local orders, areas, fitted orders, one misfit)
+status: complete
+source:
+  authors:
+  - Ruckenstein, E.
+  - Pulvermacher, B.
+  year: 1973
+  title: Kinetics of crystallite sintering during heat treatment of supported metal catalysts
+  container: AIChE Journal 19(2), 356-364
+  doi: 10.1002/aic.690190222
+  access: The equations are Eqs. 3 to 32a and Table 3 of the paper (pp. 358-363). The values are computed from these equations
+    by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script b25_check_values.py (numpy and scipy: quadrature of Eq.
+    9a, closed forms, matrix form of Eq. 3 with LSODA, triple quadrature, density form of Eq. 19 on a logarithmic grid; no
+    pymrm, no page code), 2026-12-23'
+  date: '2026-12-23'
+  estimated_error: rows at rtol 1e-11 to 1e-7 are closed forms, quadratures or tight integrations; fitted orders agree between
+    the routes to 3e-5 relative (one mode) and 1.1e-4 (two modes), the misfit to 4e-4
+conditions: 'Units: mean fresh volume 1, fresh number 1, K = v^m + w^m. sg: geometric standard deviation of the diameter;
+  order_t and order_S: fitted order with 21 points in equal steps of time and of area, S/S0 from 1 to 0.4; t_end: time at
+  0.4; local0: local order at time zero; coarse20_share0.4: second mode 20 times larger with 40 % of the fresh area, both
+  modes sg 1.2.'
+notes: '58 rows; the script''s output, unchanged. The unisized_S rows of cases 1, 2, 4 and 5 solve the same equation as the
+  page and guard the transcription only. Shared by all routes: the fit formula, the laws of Table 3 and S ~ v^(2/3).'
+columns:
+- name: name
+  unit: '-'
+  description: quantity, as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

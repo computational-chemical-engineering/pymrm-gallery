@@ -1,0 +1,38 @@
+dataset_id: ruckenstein-pulvermacher-1973-fig4
+title: 'Fig. 4: (S0/S)^(p-1) against tau_1, markers of cases 4 and 5'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED computed curves of the paper, not measurements.
+source:
+  authors:
+  - Ruckenstein, E.
+  - Pulvermacher, B.
+  year: 1973
+  title: Kinetics of crystallite sintering during heat treatment of supported metal catalysts
+  container: AIChE Journal 19(2), 356-364
+  doi: 10.1002/aic.690190222
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 4, p. 362 (PDF p. 7)
+  tool: the planner's script digitise_ruckenstein.py (numpy), kept in the build notes (gallery-p-notes/b25_data/), not in
+    the repository
+  procedure: Centroid of the white area enclosed by each open marker; frame corners as axes.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: 0.02 (case 5, left axis 0 to 4.5) and 0.04 (case 4, right axis 0 to 9); 0.03 in tau
+  resolution: 300 ppi 1-bit scan of the page
+columns:
+- name: case
+  unit: '-'
+  description: case of Table 3
+- name: tau1
+  unit: '-'
+  description: dimensionless time, sintering control
+- name: S0_over_S_pow_p_minus_1
+  unit: '-'
+  description: (S0/S)^2 for case 4, S0/S for case 5
+notes: Markers of the paper's numerical solution, not measurements.

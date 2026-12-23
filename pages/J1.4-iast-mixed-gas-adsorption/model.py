@@ -454,7 +454,9 @@ def path_rhs_trap(n_nodes, Pt, ya, yb, pure1, pure2, rule="trapezoid", **iast_kw
 def circulation(model, ngauss=48, skip_edge4=False, Pa=0.2, Pb=1.0, ya=0.2, yb=0.8):
     """Loop integral of ``n_t d ln P + (n1/y1 - n2/y2) d y1`` around a rectangle.
 
-    Zero for any mixture model with a spreading pressure (a state function).
+    Zero for any mixture model with a spreading pressure (a state function). A
+    nonzero value proves that the model has none; a zero value proves nothing
+    alone, because errors of opposite sign inside the rectangle cancel.
 
     Parameters
     ----------

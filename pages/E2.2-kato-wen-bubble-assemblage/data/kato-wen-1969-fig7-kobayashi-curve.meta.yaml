@@ -1,0 +1,52 @@
+dataset_id: kato-wen-1969-fig7-kobayashi-curve
+title: Kato and Wen (1969), Fig. 7, the calculated conversion curve of Kobayashi et al.'s 20 cm bed at three gas velocities (digitised)
+status: complete
+source:
+  authors: ["Kato, K.", "Wen, C. Y."]
+  year: 1969
+  title: "Bubble assemblage model for fluidized bed catalytic reactors"
+  container: "Chemical Engineering Science 24, 1351-1369"
+  doi: 10.1016/0009-2509(69)85055-4
+  pages: "Fig. 7, p. 1364 (PDF page 14)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; figure not reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Model conversion drawn by Kato and Wen (solid line "Bubble assemblage model" of the bed with k = 0.7 1/sec,
+    L_mf = 67 cm, D_R = 20.0 cm, [21]). No measurement.
+acquisition:
+  method: digitised
+  date: 2026-12-23
+  tool: "pdftoppm -r 300, then numpy on the bitmap (threshold 128)"
+  figure: "Fig. 7, solid line that starts lowest at kL_mf/u near 3 and rises to about 0.97 near 40"
+  procedure: >
+    The abscissa k L_mf/u is logarithmic: ticks found on the x axis at columns 891.0 (1), 1004.5 (2), 1120.0 (4),
+    1269.5 (10), 1383.5 (20), 1497.0 (40), so that column = 891 + 378.5 log10(kL_mf/u). The ordinate ticks are at
+    rows 253.5 (1.0), 407.0, 565.0, 721.0, 874.0 and 1029.5 (0). The abscissa of each point is k L_mf/u with
+    k = 0.7 1/s, L_mf = 67 cm and u = (u/u_mf) 2.1 cm/s, the u_mf of the lower panel of Fig. 3 (the caption of
+    Fig. 7 does not print u_mf; the page's note on Fig. 5 gives the support for 2.1). At that column the centre of the
+    dark run of the solid line is read (the line is 8 to 11 px wide; a marker dot and a dashed line are crossed at
+    the third point and left out of the run). Reading error about 0.01 in x (line width, steepness of the line and
+    the abscissa uncertainty). The 8.6 line has no point: the drawn curve ends before it (x_level empty). The four
+    filled circles of Kobayashi et al.'s measurements are located only by their abscissa (centre of the filled
+    disc, found by erosion of the bitmap, column in meas_x_pixel; the circle of the third point lies on the curve and
+    its centre is placed by eye, +-3 px, 0.02 in log10 of the abscissa); the ordinates are not used.
+  operator: "Claude Sonnet 5.5, 2026-12-23"
+  estimated_error: "about 0.01 in x"
+use: >
+  Compared with reading A and reading E at the first compartment of 1.0 cm (the number of the three points that
+  lie nearer to reading A); the abscissae of the four measured circles give the u_mf that Fig. 7 implies for the bed
+  (u = k L_mf/(abscissa), u_mf = u/(u/u_mf)). No measured conversion is used.
+columns:
+- {name: u_over_umf, unit: "-", description: "the gas velocity of the point over u_mf (2.1 cm/s)"}
+- {name: kLmf_over_u, unit: "-", description: "abscissa k L_mf/u of the point, with u_mf = 2.1 cm/s"}
+- {name: x_level, unit: "-", description: "digitised conversion of the drawn calculated curve"}
+- {name: meas_kLmf_over_u, unit: "-", description: "abscissa k L_mf/u of the measured circle of that velocity (Kobayashi et al.); its ordinate is not read"}
+- {name: meas_x_pixel, unit: px, description: "column of the circle centre in the 300 dpi bitmap"}
+- {name: error, unit: "-", description: "estimated reading error of x_level"}
+- {name: x_pixel, unit: px, description: "column in the 300 dpi bitmap of the page"}
+- {name: y_pixel, unit: px, description: "line centre in the 300 dpi bitmap of the page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). The figure image is not reproduced.

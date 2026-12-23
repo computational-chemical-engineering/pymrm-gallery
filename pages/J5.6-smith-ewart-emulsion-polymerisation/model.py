@@ -2,12 +2,14 @@
 
 Part I of the paper: the steady distribution of radicals over latex particles (eq. 1) in
 the page groups ``alpha = rho' v/(N k_t)`` (entry), ``m = k_0 a/k_t`` (desorption), with
-the closed form in modified Bessel functions (later work: Stockmayer 1957 for m = 0,
-O'Toole 1965 in general, not Smith and Ewart's), the truncated recursion, the slope
+the closed form in modified Bessel functions (later work, credited to Stockmayer 1957 and
+O'Toole 1965, not Smith and Ewart's), the truncated recursion, the slope
 ``d ln nbar/d ln alpha``, the paper's Case 2 construction of Appendix I and exact power
 series. Part II: the Stage I particle number bounds (eqs. 21 to 30, 26a) through
 Mittag-Leffler series, and a population balance in particle volume solved with pymrm
-(upwind convection, implicit Euler, ``pymrm.newton``). No plotting, no data loading.
+(upwind convection, implicit Euler, ``pymrm.newton``), also with capture proportional to
+a power of the particle radius (``StageISizeCapture``) and with the radicals of each
+particle counted from its birth (``StageIRadicals``). No plotting, no data loading.
 """
 
 import math
@@ -16,7 +18,7 @@ from fractions import Fraction
 
 import numpy as np
 from scipy.special import gamma, ive, rgamma
-from scipy.sparse import csc_array, diags_array, eye_array, vstack
+from scipy.sparse import csc_array, diags_array, eye_array, kron, vstack
 from scipy.sparse.linalg import splu
 from pymrm import construct_convflux_upwind, construct_div, newton
 
@@ -53,7 +55,9 @@ def _ratio(m, a):
 def nbar_closed(alpha, m, law=LAW):
     """Mean radicals per particle from the closed form, (a/4) I_m(a)/I_(m-1)(a), a = sqrt(8 alpha).
 
-    A termination factor c is the same balance with alpha/c and m/c.
+    A termination factor c is the same balance with alpha/c and m/c. At m of 100 and more
+    the scaled Bessel functions underflow at small alpha and the result is nan; use
+    ``recursion`` there.
     """
     al, mm = alpha / law.term, m / law.term
     a = np.sqrt(8.0 * al)
@@ -311,7 +315,11 @@ def stage_closed(st=STAGE, find_roots=None, y_lo=-3.0):
 
     ``find_roots`` is ``pymrm.checks.find_roots`` (passed in so that model.py does not
     import the checks). Returns a dict; ``y1`` and what depends on it are nan when the
-    nucleation flux has no sign change on [y_lo, 0] (then ``noroot`` is True).
+    nucleation flux has no sign change on [y_lo, 0] (then ``noroot`` is True): for an
+    area exponent q above 1.2 lower ``y_lo`` (-12 for q = 2). The scaled values
+    ``ts1_upper``, ``ts1_lower``, ``Ns_lower``, the exponents of rho and a_s S and the
+    two ratios hold for any q. ``c_y``, ``k_upper``, ``k_lower``, ``t1_const`` and
+    ``exp_mu`` use the theta of eq. 23 and hold only for q = 2/3.
     """
     q, a = st.q, st.a
     th = theta_c(st)
@@ -387,7 +395,7 @@ class _RankOneLU:
 
 
 class StageIPBE:
-    """Stage I as a population balance in particle volume (scaled, E15 of the plan).
+    """Stage I as a population balance in particle volume (scaled).
 
     dn/dt + dn/dv = 0 on v in [0, v_max] (v in units of mu t*, t in t*), inflow
     n(t, 0) = g: g = 1 (upper bound, eq. 21) or g = 1 - A_p (lower bound, eq. 27), with
@@ -419,6 +427,8 @@ class StageIPBE:
         "rank_one": sparse LU of the bidiagonal part (COLAMD) and the Sherman-Morrison
         formula for the dense row (the round-off companion).
     """
+
+    occupied = None          # slice of the state with one radical (``StageIRadicals``)
 
     def __init__(self, n_c, bound="lower", q=2.0 / 3.0, v_max=2.0, weights="exact", lag=False,
                  capture="micelle", inflow_defect=0.0, factor="reversed", inflow_scale=1.0):
@@ -470,10 +480,11 @@ class StageIPBE:
         Returns dict of arrays t, Ap, N and the largest newton iteration count.
         """
         K = int(round(t_end / self.dt))
-        n = np.zeros(self.n_c)
+        n = np.zeros(self.b.size)
         t = np.arange(K + 1) * self.dt
         Ap = np.zeros(K + 1)
         N = np.zeros(K + 1)
+        N1 = np.zeros(K + 1)
         it = 0
         for k in range(1, K + 1):
             n_old = n
@@ -491,4 +502,122 @@ class StageIPBE:
             n = np.asarray(sol.x).ravel()
             Ap[k] = _dot(self.w, n)
             N[k] = self.dv * np.sum(n)
-        return {"t": t, "Ap": Ap, "N": N, "nit": it, "n": n}
+            if self.occupied is not None:
+                N1[k] = self.dv * np.sum(n[self.occupied])
+        return {"t": t, "Ap": Ap, "N": N, "N1": N1, "nit": it, "n": n}
+
+
+def _cell_integral(x_f, p):
+    """Exact integral of v^p over every cell."""
+    return (x_f[1:] ** (p + 1.0) - x_f[:-1] ** (p + 1.0)) / (p + 1.0)
+
+
+class StageISizeCapture(StageIPBE):
+    """Stage I with capture proportional to r^p for micelles and particles alike.
+
+    The micelles, (a_s S - A_p)/(4 pi r_m^2) in number, take the share
+    g = (1 - A_p)/((1 - A_p) + c X) of the radicals, with X = int v^(p/3) n dv and
+    c = (r_m/R*)^(2 - p), R* = (3 mu t*/(4 pi))^(1/3). p = 2 is the paper's area rule
+    (c = 1), p = 1 capture by diffusion, p = 0 capture by number. Only ``inflow`` differs
+    from ``StageIPBE``; the factorised Jacobian is that of the area rule, close enough
+    for ``newton`` to converge.
+
+    Parameters
+    ----------
+    n_c : int
+        Cells on [0, v_max]; v_max must exceed the stage end.
+    r_m : float
+        Micelle radius over R*.
+    p : float
+        Exponent of the capture rule.
+    """
+
+    def __init__(self, n_c, r_m, p=1.0, v_max=2.0, **kw):
+        super().__init__(n_c, "lower", v_max=v_max, **kw)
+        self.c = r_m ** (2.0 - p)
+        self.wx = _cell_integral(self.x_f, p / 3.0)
+
+    def inflow(self, n):
+        am = 1.0 - _dot(self.w, n)
+        return self.gfac * am / (am + self.c * _dot(self.wx, n))
+
+
+class StageIRadicals(StageIPBE):
+    """Stage I with the radicals of each particle counted from its birth (capture by area).
+
+    Two number densities on [0, v_max], n_0 (no radical) and n_1 (one radical), for
+    instant termination (beta -> infinity) and no desorption (m = 0):
+
+        dn_1/dt + s_1 dn_1/dv = -v^(2/3) (n_1 - n_0),   s_1 n_1(t, 0) = 1 - A_p,
+        dn_0/dt + s_0 dn_0/dv = +v^(2/3) (n_1 - n_0),   no inflow of n_0.
+
+    A particle is born with one radical, catches radicals in proportion to its area
+    (v^(2/3) per t*) and each catch switches it between one and none. ``growth`` =
+    (s_0, s_1) in units of mu: (0, 2) when mu is the growth rate at half a radical;
+    (1, 1) is the paper's constant dv/dt, whatever the particle holds.
+    """
+
+    def __init__(self, n_c, growth=(0.0, 2.0), v_max=3.5, weights="exact", inflow_defect=0.0):
+        self.bound, self.lag, self.capture = "lower", False, "micelle"
+        self.n_c, self.dv = n_c, v_max / n_c
+        self.dt = self.dv / 2.0
+        x_f = np.linspace(0.0, v_max, n_c + 1)
+        self.x_f = x_f
+        x_c = 0.5 * (x_f[1:] + x_f[:-1])
+        shape = (n_c, 2)                               # (volume cell, radicals held)
+        # left face: s_1 n_1 = g, the inflow of new particles (a = 0, b = s_1, external d);
+        # the external value of n_0 is zero. right face: pure outflow, never reached.
+        bc = ({"a": 0.0, "b": growth[1], "d": 1.0}, {"outflow": True})
+        conv, conv_bc_l, _ = construct_convflux_upwind(
+            shape, x_f, x_c, bc=bc, v=np.array([growth], dtype=float), shapes_d=((1, 2), None))
+        div = construct_div(shape, x_f, nu=0)          # Cartesian coordinate in volume
+        entry = _cell_integral(x_f, 2.0 / 3.0) / self.dv        # cell mean of v^(2/3)
+        swap = kron(diags_array(entry), np.array([[1.0, -1.0], [-1.0, 1.0]]))
+        self.A = csc_array(div @ conv + swap)
+        self.b = (div @ conv_bc_l).toarray()[:, 1]
+        w = entry * self.dv if weights == "exact" else x_c ** (2.0 / 3.0) * self.dv
+        self.w = np.repeat(w, 2)
+        self.occupied = np.s_[1::2]
+        self.gfac = 1.0 + inflow_defect * math.sqrt(self.dv)
+        J = (eye_array(2 * n_c, format="csc") / self.dt + self.A
+             - self.gfac * csc_array(self.b[:, None]) @ csc_array(self.w[None, :]))
+        self.lu = _ReversedLU(csc_array(J))
+
+
+def stage_size_capture(r_m, p=1.0, n=2000, t_end=2.0):
+    """Stage end t_1 and N(t_1) (scaled) with capture proportional to r^p, by quadrature.
+
+    A second route to ``StageISizeCapture`` without a volume grid: a particle born at tau
+    has v = t - tau, so A_p and X are convolutions of g with s^(2/3) and s^(p/3); g is
+    taken linear between times and the kernels are integrated exactly.
+    """
+    h = t_end / n
+    s = np.arange(n + 1) * h
+    c = r_m ** (2.0 - p)
+
+    def weights(e):
+        i0 = _cell_integral(s, e)                      # int s^e over each step
+        i1 = _cell_integral(s, e + 1.0) / h - np.arange(n) * i0      # and with (s - s_j)/h
+        return i0 - i1, i1                             # weight of g at age s_j, s_(j+1)
+
+    (a_new, a_old), (x_new, x_old) = weights(2.0 / 3.0), weights(p / 3.0)
+    g = np.ones(n + 1)
+    area, count = 0.0, 0.0
+    for i in range(1, n + 1):
+        past = g[i - 1::-1]                            # g at age s_1, s_2, ..., s_i
+        a0 = past @ a_old[:i] + past[:-1] @ a_new[1:i]
+        x0 = past @ x_old[:i] + past[:-1] @ x_new[1:i]
+        gi = g[i - 1]
+        for _ in range(50):
+            am = 1.0 - a0 - a_new[0] * gi
+            gi, last = am / (am + c * (x0 + x_new[0] * gi)), gi
+            if abs(gi - last) < 1e-15:
+                break
+        g[i] = gi
+        new_area = a0 + a_new[0] * gi
+        new_count = count + 0.5 * h * (g[i - 1] + gi)
+        if new_area >= 1.0:
+            f = (1.0 - area) / (new_area - area)
+            return s[i - 1] + f * h, count + 0.5 * f * h * g[i - 1]      # g is 0 there
+        area, count = new_area, new_count
+    raise ValueError("A_p does not reach a_s S before t_end")

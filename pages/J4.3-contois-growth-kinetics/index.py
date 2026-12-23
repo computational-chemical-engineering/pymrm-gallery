@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Contois: does doubling the feed double the half-saturation constant?"
-# description: "Contois (1959) proposed that Monod's half-saturation constant A is proportional to the feed concentration S0, which makes the specific growth rate depend on population density, R = u_m S/(B P + S). Within one chemostat culture this law is Monod exactly; only a change of feed separates the two. Contois ran that experiment twice. This page refits his own tables, measures how far the A ratio of each pair moves when the feed doubles, tests constant A and proportional A against it, and puts eq. (12) into a pymrm chemostat checked against its closed form."
+# description: "Not shown by Contois's own tables: Monod's half-saturation constant A rose by a factor of about 1.6 in both of his pairs of chemostat cultures. With one maximum rate per pair that is more than the factor 1 of Monod's law; whether it differs from the factor 2 of Contois's law R = u_m S/(B P + S) depends on the error model. This page refits the tables, tests constant A and proportional A against them, and puts eq. (12) into a pymrm chemostat checked against its closed form."
 # categories: [sec:J, struct:S1, tier:T2, data:tier1, phase:liquid]
 # date: 2026-11-29
 # ---
@@ -26,14 +26,18 @@
 #
 # **Catalog ID:** `J4.3` · **Structures:** `S1` · **Tier:** T2
 #
-# Contois (1959) grew *Aerobacter aerogenes* in six steady chemostat cultures and
-# concluded that Monod's half-saturation constant $A$ is not a constant but
-# proportional to the concentration of the limiting nutrient in the feed,
-# $A = bS_0$, eq. (8). Substituted back, that makes the specific growth rate a
-# function of population density as well as of nutrient, $R = u_m S/(BP + S)$,
-# eq. (12), the law now called Contois kinetics. This page refits his printed
-# tables and asks the question the tables can answer: when the feed doubles,
-# does $A$ double?
+# **Contois's tables do not show it: when the feed doubled, $A$ rose by a factor of
+# about 1.6 in both of his pairs of chemostat cultures.** Contois (1959) concluded
+# that Monod's half-saturation constant $A$ is proportional to the feed
+# concentration of the limiting nutrient, $A = bS_0$, which makes the specific
+# growth rate $R$ depend on population density $P$ as well as on nutrient $S$,
+# $R = u_m S/(BP + S)$, the law now called Contois kinetics. At the steady states of
+# one chemostat culture this law is Monod exactly, so they cannot separate the two;
+# a second feed concentration can. Refitted with one maximum rate per pair, both
+# pairs give more than the factor 1 of Monod's law. Whether the factor differs from
+# 2 depends on the error model: the 95 % intervals reach 2.15 and 2.07 when the fit
+# is weighted for a constant relative error in $R$, and without weights one of them
+# stops at 1.86.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -91,10 +95,17 @@ T_START = time.time()
 # nutrient, $cS + P = cS_0$, eq. (2). Along that line eq. (12) is Monod exactly,
 # with $R_m' = R_m$ and $A' = bS_0$ (shown symbolically in the Validation
 # section). Every steady state of one culture lies on its own line, so a Monod fit
-# to one culture and a Contois fit to it are the same curve. The laws differ only
+# to one culture and a Contois fit to it are the same curve. For such steady states the laws differ only
 # in what happens to $A$ when $S_0$ changes: constant under Monod, proportional
-# under Contois. J4.1 makes the same point for batch growth, where Contois
-# kinetics is a reparameterised Monod law at one initial condition.
+# under Contois. Contois says this himself for batch cultures followed over a whole growth cycle (p. 48):
+# *"with initial concentration of limiting nutrient constant in each instance,
+# equation (11) also reduces to equation (4)"*; J4.1 shows it for one batch run.
+#
+# **What $P$ stands for.** Contois writes that his data *"provide no insight into the
+# origin of or reason for this relationship"* (p. 49) and offers inhibition by
+# end-products: the appearance of $P$ in eq. (12) *"may be due to what is primarily an
+# effect of concentration of end-products"*. Crowding is not the mechanism it
+# proposes; p. 40 cites "cell space" (Bail, 1929) only as earlier evidence that growth rates depend on density.
 #
 # **The experiment that decides it** is two cultures that differ, by design, in $S_0$. The page treats
 # equal conditions apart from the feed as a premise (the yields $c = cS_0/S_0$ of the
@@ -147,7 +158,9 @@ T_START = time.time()
 # fits eq. (7) with $1/R_m$ common to the pair and one slope $A_i/R_m$ per culture,
 # so $r = A_2/A_1$ is the ratio of the two slopes. Two nested submodels are tested
 # against it by an F test: Monod ($A$ common) and eq. (9) ($A_i = bS_{0,i}$). The
-# common $R_m$ is a premise the paper's argument needs but does not state: its argument from eq. (6) to eq. (8),
+# common $R_m$ is a premise of the step from eq. (6) to eq. (8) that the paper does not name there; on p. 49 it
+# says of the growth parameters that *"under comparable conditions they were reproducible from culture to culture
+# independently of the concentration of the limiting nutrient in the inflowing medium"*. The step,
 # *"the ratio of the values of A for each of two such cultures is equal to the
 # ratio of their values of S₀"* (p. 46), holds only if $R_m$ is the same in both
 # (p. 46). In each panel of Fig. 4 the two dashed lines
@@ -186,7 +199,9 @@ T_START = time.time()
 #    errors are conditional on that and on rows being independent. The fits are
 #    ordinary least squares of 1/R, so the Fieller intervals and F tests assume
 #    independent, equal-variance Gaussian errors in 1/R; given that the stated error is in R
-#    and the scatter is several times larger, they are approximate. The residual scatter
+#    and the scatter is several times larger, they are approximate. A constant relative error
+#    in R makes the error in 1/R grow as 1/R; the unweighted interval is then too narrow, so
+#    R4 gives beside it the fit with every squared residual multiplied by $R^2$. The residual scatter
 #    of R about the fit is several times the stated 2 % (R4), so the F tests, which use
 #    the residual variance, weigh mostly something other than replicate error in R.
 # 3. **Rows used.** Rows with $R = 0$ (the $cS_0$ rows) are not growth points and are
@@ -195,7 +210,8 @@ T_START = time.time()
 #    by direct chemical analysis"*); Tables 1 and 2 compute $S_e$ by eq. (2). The
 #    eq. (2) alternative for Table 3 is reported beside it.
 # 5. **The chemostat march is an illustration.** It uses the batch example's
-#    constants and dilution rates chosen by this page; no data test it.
+#    constants and dilution rates chosen by this page; it is not compared point by point
+#    with the one transient the paper prints, Fig. 1 (see R8).
 
 # %%
 PN = load_data("contois1959-printed-numbers.csv", page=PAGE)
@@ -222,7 +238,19 @@ print(f"replicate standard error of R (p. 42): {100 * PV['replicate_se_R_rel']:.
 # %% [markdown]
 # ## The data
 #
-# Two transcriptions, each with a provenance sidecar; no figure is digitised.
+# Two transcriptions, each with a provenance sidecar. No curve is digitised. Points
+# of the figures are read by eye in three places, and none enters a fit of the tables as printed:
+#
+# - Fig. 1 (p. 43), for R8: a density of 1.76 before the step at 3 h, 1.15 at 3.5 h and
+#   0.54 at 4.3 h, from two independent readings that agree to 0.01 in $P$ and 0.02 h.
+# - Figs. 2c and 4b (pp. 46-47), for R4: they plot 3B row 4 at $R$ = 0.35 and 0.36, to about
+#   0.005, where Table 3 prints 0.37 and Fig. 5c plots 0.37. The paper disagrees with itself
+#   there; the fits use the table.
+# - Fig. 2b (p. 46), for R4: it plots 2A row 2 at $R$ = 0.21, to about 0.005 (two independent
+#   readings; the dot is merged with that of row 3), where Table 2 prints 0.22 and Figs. 4a and 5b
+#   agree with the table.
+#
+# The files:
 #
 # - `contois1959-tables1-3.csv`: Tables 1 to 3 (pp. 44-45), six cultures, every
 #   cell as printed (read with `dtype=str`, so the printed digits are kept). Each
@@ -254,6 +282,12 @@ for c, g in TAB.groupby("culture"):
           f" ({int((g.R > 0).sum())} growing), Se from {g.Se_route.iloc[0]}")
 
 # %%
+# Readings by eye from the figures (see the text above); R in 1/h, t in h, P in density units
+R_3B4_FIG = {"Fig. 2c": 0.35, "Fig. 4b": 0.36}
+R_2A2_FIG2B = 0.21
+FIG1 = {"P_start": 1.76, "t_step": 3.0, "t": (3.5, 4.3), "P": (1.15, 0.54), "P_end": 0.20,
+        "err_P": 0.01, "err_t": 0.02, "D_before": 0.50, "D_after": 1.05}   # the rates are printed
+
 T0 = time.time()
 DATA = M.analyse_tables(RAW, SLOPES)
 for _pr in M.PAIRS:                      # a bounded Fieller interval is required for the page's own data
@@ -262,13 +296,32 @@ for _pr in M.PAIRS:                      # a bounded Fieller interval is require
 
 
 def halfunit_p(raw):
-    """Half a unit of one printed R: pair 2's eq. (9) p with 2A row 2's 0.22 read as 0.215, its
-    eq. (10) p with that cell read as 0.225, and pair 3's eq. (10) p with 3A row 5's 0.27 read as 0.265."""
+    """One printed R read otherwise. Half a unit: pair 2's eq. (9) p with 2A row 2's 0.22 read as 0.215, its
+    eq. (10) p with that cell read as 0.225, and pair 3's eq. (10) p with 3A row 5's 0.27 read as 0.265.
+    And pair 3's interval, eq. (9) p and one-R_m-per-culture Monod p with 3B row 4 as Fig. 2c plots it;
+    pair 2's intervals and eq. (9) p with 2A row 2 as Fig. 2b plots it; and pair 3's ratio and Monod p
+    with the S_e that 3B's analysis reads at R = 0 subtracted from the whole 3B column."""
     def read(culture, row, value):
         r = raw.copy()
         r.loc[(r.culture == culture) & (r.row == row), "R_per_h"] = value
         return M.numeric_tables(r)
-    return {"p_contois9_pair2_halfunit":
+    fig = read("3B", "4", str(R_3B4_FIG["Fig. 2c"]))
+    t_fig = M.pair_test(fig, "3A", "3B")
+    fig2b = read("2A", "2", str(R_2A2_FIG2B))
+    t_2b = M.pair_test(fig2b, "2A", "2B")
+    blank = raw.copy()
+    in_3b = blank.culture == "3B"
+    zero = float(blank.loc[in_3b & (blank.R_per_h.astype(float) == 0), "Se_mM"].iloc[0])
+    blank.loc[in_3b, "Se_mM"] = [f"{float(v) - zero:.6g}" for v in blank.loc[in_3b, "Se_mM"]]
+    t_bl = M.pair_test(M.numeric_tables(blank), "3A", "3B")
+    return {"fieller_hi_pair2_fig2b": t_2b["A_ratio_fieller_hi"],
+            "p_contois9_pair2_fig2b": t_2b["p_contois9_vs_m3"],
+            "w_fieller_hi_pair2_fig2b": M.pair_test(fig2b, "2A", "2B", weighted=True)["A_ratio_fieller_hi"],
+            "A_ratio_pair3_blank": t_bl["A_ratio"], "p_monod_pair3_blank": t_bl["p_monod_vs_m3"],
+            "fieller_hi_pair3_fig2c": t_fig["A_ratio_fieller_hi"],
+            "p_contois9_pair3_fig2c": t_fig["p_contois9_vs_m3"],
+            "p_monod_free_Rm_pair3_fig2c": M.monod_free_Rm_p(fig, "3A", "3B"),
+            "p_contois9_pair2_halfunit":
             M.pair_test(read("2A", "2", "0.215"), "2A", "2B")["p_contois9_vs_m3"],
             "p_contois10_pair2_halfunit":
             M.pair_test(read("2A", "2", "0.225"), "2A", "2B")["p_contois10_pooled"],
@@ -416,7 +469,7 @@ def pair_md(pr, c1, c2):
         f"**Pair {c1}/{c2}**: $\\rho$ = {g('S0_ratio'):.4f}. Printed slope ratio "
         f"{g('printed_slope_ratio'):.3f}; common-$R_m$ fit **r = {g('A_ratio'):.3f} ± "
         f"{g('A_ratio_se'):.3f}** (standard error by the delta method); 95 % interval of r "
-        f"(Fieller, exact for a ratio of two fitted slopes) {g('A_ratio_fieller_lo'):.3f} to "
+        f"(Fieller; exact for equal, independent Gaussian errors in 1/R) {g('A_ratio_fieller_lo'):.3f} to "
         f"{g('A_ratio_fieller_hi'):.3f}. F test of Monod (A common) against the "
         f"common-$R_m$ fit: F = {g('F_monod_vs_m3'):.2f}, p = {g('p_monod_vs_m3'):.2g}; of "
         f"eq. (9) (A = b S₀): F = {g('F_contois9_vs_m3'):.2f}, p = {g('p_contois9_vs_m3'):.3g}.")
@@ -451,6 +504,8 @@ HALF = halfunit_p(RAW)
 P_HALF = HALF["p_contois9_pair2_halfunit"]
 P_FREE = DATA["p_monod_free_Rm_list"]
 N_FREE_REJ = int(np.sum(np.array(P_FREE) < 0.05))
+P_FREE8 = DATA["p_contois8_free_Rm_list"]
+N_FREE8_REJ = int(np.sum(np.array(P_FREE8) < 0.05))
 
 
 def loo_label(pr, i):
@@ -460,6 +515,9 @@ def loo_label(pr, i):
     return f"{labels[i][0]} row {labels[i][1]}"
 
 
+_t36 = RAW.copy()
+_t36.loc[(_t36.culture == "3B") & (_t36.row == "4"), "R_per_h"] = str(R_3B4_FIG["Fig. 4b"])
+_t36 = M.pair_test(M.numeric_tables(_t36), "3A", "3B")
 _lm2, _l93 = np.array(DATA["loo_p_monod_list_pair2"]), np.array(DATA["loo_p_contois9_list_pair3"])
 N_LOO_M2, N_LOO_C93 = int(np.sum(_lm2 < 0.05)), int(np.sum(_l93 < 0.05))
 display(Markdown(
@@ -483,7 +541,9 @@ display(Markdown(
     f"rejected at 5 % in {N_MONOD_REJ} of 6**, the largest p "
     f"{max(DATA['p_monod_list']):.3g}, with $R_m$ common to the pair in every test. With one $R_m$ per "
     f"culture (two separate lines against one common $A$, F(1, n - 4)) Monod is rejected in "
-    f"**{N_FREE_REJ} of 2** pairs: p = {P_FREE[0]:.2f} (pair 2) and {P_FREE[1]:.3f} (pair 3). **Eq. (9) is rejected in {N_C9_REJ} of 6**: only "
+    f"**{N_FREE_REJ} of 2** pairs: p = {P_FREE[0]:.2f} (pair 2) and {P_FREE[1]:.3f} (pair 3). "
+    f"Eq. (8) tested in the same way is rejected in **{N_FREE8_REJ} of 2**: p = {P_FREE8[0]:.2f} and "
+    f"{P_FREE8[1]:.3f}. **Eq. (9) is rejected in {N_C9_REJ} of 6**: only "
     f"pair 3 by 1/R least squares (p = {DATA['p_contois9_vs_m3_pair3']:.3g}); the p values "
     f"range from {min(DATA['p_contois9_list']):.3g} to {max(DATA['p_contois9_list']):.3g}, "
     f"and pair 2's {DATA['p_contois9_vs_m3_pair2']:.4f} is undecided by the printed "
@@ -502,13 +562,71 @@ display(Markdown(
     f"(pair 3), {DATA['resid_sd_rel_pair2'] / 0.02:.1f} and {DATA['resid_sd_rel_pair3'] / 0.02:.1f} "
     f"times that error; the F tests use the residual variance, so most of what they weigh is "
     f"not replicate error in R.\n\n"
-    f"**Two sensitivities that can change a verdict.** (i) Table 3's $S_e$ column: with "
+    f"**Three sensitivities that can change a verdict.** (i) Table 3's $S_e$ column: with "
     f"eq. (2)'s values in place of the chemical analysis, pair 3 gives "
     f"r = {DATA['A_ratio_pair3_eq2_Se']:.2f}, above $\\rho$. (ii) Tables 1-2 compute $S_e$ by "
     f"eq. (2), so an error in 2B's feed concentration scales 2B's whole $S_e$ column: pair 2's "
     f"Monod p reaches 0.05 when that column is multiplied by "
     f"{DATA['monod_p05_Se_scale_2B']:.3f} (a root of p(f) - 0.05 on f in [0.7, 1.5], unique), "
-    f"that is, {100 * (1 - DATA['monod_p05_Se_scale_2B']):.1f} % low."))
+    f"that is, {100 * (1 - DATA['monod_p05_Se_scale_2B']):.1f} % low. These two belong together: "
+    f"pair 2 rests wholly on the eq. (2) route that turns pair 3's r from {DATA['A_ratio_pair3']:.2f} "
+    f"into {DATA['A_ratio_pair3_eq2_Se']:.2f}. (iii) 3B's analysis reads 0.10 mM at R = 0. If that is a "
+    f"background and is subtracted from 3B's column, pair 3 gives r = {HALF['A_ratio_pair3_blank']:.2f} and "
+    f"constant A is not rejected (p = {HALF['p_monod_pair3_blank']:.2f}). 3A reads 0.00 at R = 0, so a "
+    f"background is not established.\n\n"
+    f"**Two R values plotted differently.** 3B row 4 is 0.37 in Table 3 and Fig. 5c, but Fig. 2c plots it at 0.35 "
+    f"and Fig. 4b at 0.36 (read by eye, about 0.005). With 0.35 pair 3's unweighted interval for r "
+    f"reaches {HALF['fieller_hi_pair3_fig2c']:.2f}, its eq. (9) p is {HALF['p_contois9_pair3_fig2c']:.3f} "
+    f"and Monod with one $R_m$ per culture is no longer rejected (p = "
+    f"{HALF['p_monod_free_Rm_pair3_fig2c']:.2f}). With 0.36 the interval stops at "
+    f"{_t36['A_ratio_fieller_hi']:.2f} and eq. (9) stays rejected (p = {_t36['p_contois9_vs_m3']:.3f}). "
+    f"2A row 2 pulls the other way: it is 0.22 in Table 2 and Figs. 4a and 5b, but Fig. 2b plots it at "
+    f"{R_2A2_FIG2B:.2f}. With that value pair 2's unweighted interval stops at {HALF['fieller_hi_pair2_fig2b']:.2f} and "
+    f"eq. (9) is rejected (p = {HALF['p_contois9_pair2_fig2b']:.3f}); its weighted interval ends at "
+    f"{HALF['w_fieller_hi_pair2_fig2b']:.2f}."))
+
+# %% [markdown]
+# **The same fit, weighted.** If the error in $R$ is a constant fraction of $R$, the only
+# kind of error the paper states, the error in $1/R$ grows as $1/R$. Multiplying each
+# squared residual of $1/R$ by $R^2$ makes the errors equal again. The cell repeats the
+# common-$R_m$ fit with these weights, and then asks how often each interval holds the
+# true ratio in synthetic pairs: six steady states per culture between 0.95 and 0.2 of
+# washout, 2 % relative error in $R$, 3000 pairs per case with a fixed seed. The third
+# line also computes $S_e$ by eq. (2) from densities with 0.5 % error, as Tables 1 and 2 do.
+
+# %%
+COVER_CASES = ((2.0, 2.0), (2.0, 1.0), (3.0, 1.0))        # feed ratio, true A ratio
+
+
+def coverage_study(weights=True, sd_P=0.005, **kw):
+    """Lowest and highest coverage over the cases: unweighted, weighted, weighted with eq. (2) S_e."""
+    runs = {"unweighted": dict(weighted=False), "weighted": dict(weighted=weights),
+            "weighted_eq2_Se": dict(weighted=weights, sd_P=sd_P)}
+    out = {}
+    for name, args in runs.items():
+        v = [M.interval_coverage(rho, r_, **args, **kw) for rho, r_ in COVER_CASES]
+        out[f"cover_{name}_min"], out[f"cover_{name}_max"] = min(v), max(v)
+    return out
+
+
+COVER = coverage_study()
+display(Markdown(
+    "| fit of 1/R, common $R_m$ | pair 2: r (95 % interval) | p Monod | p eq. (9) | pair 3: r (95 % interval) "
+    "| p Monod | p eq. (9) |\n|---|---|---|---|---|---|---|\n" + "\n".join(
+        f"| {lab} | " + " | ".join(
+            f"{DATA[f'{kr}_{pr}']:.2f} ({DATA[f'{kf}_lo_{pr}']:.2f} to {DATA[f'{kf}_hi_{pr}']:.2f}) | "
+            f"{DATA[f'{km}_{pr}']:.2g} | {DATA[f'{k9}_{pr}']:.2g}" for pr in M.PAIRS) + " |"
+        for lab, kr, kf, km, k9 in (
+            ("unweighted", "A_ratio", "A_ratio_fieller", "p_monod_vs_m3", "p_contois9_vs_m3"),
+            ("weighted, $R^2$", "w_A_ratio", "w_fieller", "w_p_monod", "w_p_contois9"))) +
+    f"\n\nWith the weights both intervals contain 2 and neither contains 1.\n\n"
+    f"| synthetic pairs, 2 % error in R | share of 95 % intervals that hold the true ratio |\n|---|---|\n"
+    f"| unweighted | {COVER['cover_unweighted_min']:.2f} to {COVER['cover_unweighted_max']:.2f} |\n"
+    f"| weighted | {COVER['cover_weighted_min']:.2f} to {COVER['cover_weighted_max']:.2f} |\n"
+    f"| weighted, $S_e$ by eq. (2) with 0.5 % error in density | {COVER['cover_weighted_eq2_Se_min']:.2f} to "
+    f"{COVER['cover_weighted_eq2_Se_max']:.2f} |\n\n"
+    f"For a constant relative error in R the weighted interval is the one to trust. No interval here "
+    f"includes an error in $S_e$."))
 
 # %% [markdown]
 # ### R5: Novick's intercept, and R6: the washout argument
@@ -521,8 +639,10 @@ display(Markdown(
     f"intercept $a$ is of the size of $b'S_0$ of the low-feed culture. Over the 95 % interval of r "
     f"the ratio runs from {DATA['novick_lo_pair2']:.2f} to {DATA['novick_hi_pair2']:.2f} (pair 2) "
     f"and {DATA['novick_lo_pair3']:.2f} to {DATA['novick_hi_pair3']:.2f} (pair 3): not shown to be "
-    f"small (the paper, p. 47, says $a$, if real, would be small), and in pair 2 not shown to be "
-    f"real (the paper says its precision cannot decide whether $a$ is real).\n\n"
+    f"small (the paper, p. 47, says $a$, if real, would be small). With the weights for a relative error "
+    f"in R the ranges are {DATA['w_novick_lo_pair2']:.2f} to {DATA['w_novick_hi_pair2']:.2f} and "
+    f"{DATA['w_novick_lo_pair3']:.2f} to {DATA['w_novick_hi_pair3']:.2f}: $a$ is not shown to be real in "
+    f"either pair, as the paper says (its precision cannot decide whether $a$ is real).\n\n"
     f"**Equal washout rates** (p. 46). The paper argues from *\"the estimates of R_c are the "
     f"same for each culture with the same nitrogen and carbon sources\"*. Each culture's own "
     f"line, eq. (6) at $S_e = S_0$, gives $R_c$ = " +
@@ -568,7 +688,7 @@ display(Markdown(
     f"$R$ = {CF['batch_R_at_1e8']:.6f} 1/h at 10⁸ organisms/ml, "
     f"{CF['batch_R_at_1e8_halfunits_from_printed']:.2f} half units from 0.452. **{N_HALF} of 2** "
     f"printed rates are within rounding; **{CF['batch_truncation_matches']} of 2** equal the "
-    f"value truncated to three decimals, so the printed digits are truncated, not rounded. "
+    f"value truncated to three decimals, which fits truncation, not rounding. "
     f"The closed-form time from 10⁶ to 10⁸ organisms/ml is "
     f"**{CF['batch_t_1e6_to_1e8_h']:.3f} h** (\"c. 10 hr.\"), against "
     f"{CF['batch_t_pure_exponential_h']:.3f} h for pure exponential growth at $R(P_0)$: "
@@ -595,8 +715,35 @@ display(Markdown(
     f"{ROOTS['pstar_D040_root']:.6f} at D = {D1} 1/h. After a step from D = {D0} to {D1} 1/h "
     f"the population reaches {TARGET} $p^*$ after {CF['chemostat_t_step_closed_h']:.3f} h by "
     f"the closed form; the pymrm march, extrapolated, differs from it by "
-    f"{LC['rich_gap']:.1e} (relative). This illustrates the claim; nothing in the paper measures a "
-    f"transient of a named culture (Fig. 1 is an unidentified one), so it is not a test."))
+    f"{LC['rich_gap']:.1e} (relative). This illustrates the claim."))
+
+# %% [markdown]
+# **The transient the paper prints.** Fig. 1 (p. 43) follows a glucose-limited culture,
+# whose feed is not printed, after a step from $D$ = 0.50 to 1.05 1/h. Its constants are
+# unknown, but eq. (12) sets a limit without them. On $cS + P = cS_0$, eq. (2), $R$ rises
+# when $P$ falls, so after the step $R$ stays at or above its old value of 0.50 1/h, and by
+# eq. (3) the density cannot fall faster than $\exp(-(1.05 - 0.50)\,t)$.
+
+# %%
+def fig1_study(D_after=FIG1["D_after"]):
+    """Lowest densities eq. (12) allows at the two readings, and reading over limit at twice the errors."""
+    t = np.array(FIG1["t"]) - FIG1["t_step"]
+    low = M.slowest_fall(FIG1["P_start"], FIG1["D_before"], D_after, t)
+    worst = M.slowest_fall(FIG1["P_start"] - 2 * FIG1["err_P"], FIG1["D_before"], D_after,
+                           t + 2 * FIG1["err_t"])
+    return {"fig1_lowest_P_first": float(low[0]), "fig1_lowest_P_second": float(low[1]),
+            "ratios": (np.array(FIG1["P"]) + 2 * FIG1["err_P"]) / worst}
+
+
+F1 = fig1_study()
+N_FIG1 = int(np.sum(F1["ratios"] < 1))
+display(Markdown(
+    f"The density falls from {FIG1['P_start']:.2f} to about {FIG1['P_end']:.2f} and stays there, as "
+    f"the claim says. But it falls faster than eq. (12) allows: at {FIG1['t'][0]} and {FIG1['t'][1]} h "
+    f"the points read {FIG1['P'][0]:.2f} and {FIG1['P'][1]:.2f}, and the lowest densities allowed are "
+    f"{F1['fig1_lowest_P_first']:.2f} and {F1['fig1_lowest_P_second']:.2f}. {N_FIG1} of 2 points stay below "
+    f"the limit with every reading shifted against it by twice its error. The cause is not established. "
+    f"Monod's law on the same line obeys the same limit, so this does not separate the two laws."))
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(12.6, 3.9))
@@ -622,13 +769,16 @@ for i, (p, vals, rho) in enumerate(_tab):
     _lo, _hi = DATA[f"A_ratio_fieller_lo_{pr}"], DATA[f"A_ratio_fieller_hi_{pr}"]
     ax[2].errorbar(xs[1], vals[1], yerr=[[vals[1] - _lo], [_hi - vals[1]]],
                    color=(C_BLUE, C_GREEN)[i], capsize=3, lw=1)
+    _r, _lo, _hi = (DATA[f"w_{k}_{pr}"] for k in ("A_ratio", "fieller_lo", "fieller_hi"))
+    ax[2].errorbar(xs[1] + 0.1, _r, yerr=[[_r - _lo], [_hi - _r]], fmt="os"[i], mfc="white", ms=5,
+                   color=(C_BLUE, C_GREEN)[i], capsize=3, lw=1, ls="none")
 ax[2].axhline(2.0, color=C_ORANGE, ls="--", lw=1.2, label="eq. (8): r = ρ")
 ax[2].axhline(1.0, color=C_GREY, ls=":", lw=1.2, label="Monod: r = 1")
 ax[2].set_xticks(range(len(ROUTES)), ["printed\nslopes", "common\n$R_m$", "separate\nlines",
                                        "R-space\nrelative", "R-space\nabsolute"], fontsize=7.5)
 ax[2].set_ylabel("A ratio r = A₂/A₁")
 ax[2].set_ylim(0.8, 2.3)
-ax[2].set_title("(c) r by route; bar: 95 % Fieller interval", fontsize=9.5)
+ax[2].set_title("(c) r by route; bars: 95 % interval, open: weighted", fontsize=9.5)
 ax[2].legend(fontsize=7.5, loc="lower right")
 fig.tight_layout()
 plt.show()
@@ -679,12 +829,14 @@ display(Markdown(
     f"{DATA['A_ratio_fieller_lo_pair2']:.2f} to {DATA['A_ratio_fieller_hi_pair2']:.2f}) and "
     f"{DATA['A_ratio_pair3']:.2f} ± {DATA['A_ratio_se_pair3']:.2f} (pair 3, "
     f"{DATA['A_ratio_fieller_lo_pair3']:.2f} to {DATA['A_ratio_fieller_hi_pair3']:.2f}); pair 2's "
-    f"interval contains $\\rho$, pair 3's does not. Constant A (Monod) is rejected at 5 % in {N_MONOD_REJ} "
-    f"of 6 tests with $R_m$ common to the pair, and in {N_FREE_REJ} of 2 pairs with one $R_m$ per culture. Proportional A (eq. 8) is rejected in only {N_C9_REJ} of 6: the tables do "
+    f"interval contains $\\rho$; pair 3's does not, but with the residuals weighted for a relative error in R, "
+    f"the error the paper states, it does ({DATA['w_fieller_lo_pair3']:.2f} to "
+    f"{DATA['w_fieller_hi_pair3']:.2f}). Constant A (Monod) is rejected at 5 % in {N_MONOD_REJ} "
+    f"of 6 tests with $R_m$ common to the pair, and in {N_FREE_REJ} of 2 pairs with one $R_m$ per culture and without weights (eq. 8 in the same form in {N_FREE8_REJ} of 2). Proportional A (eq. 8) is rejected in only {N_C9_REJ} of 6 with $R_m$ common: the tables do "
     f"not consistently reject it, but they do not establish it either, and Novick's $a$ is "
     f"{DATA['novick_a_over_bS0low_pair2']:.2f} and {DATA['novick_a_over_bS0low_pair3']:.2f} of "
-    f"$b'S_0$ of the low-feed culture at the point estimate, not shown to be small and in pair 2 "
-    f"not shown to be real. The errors behind these statements: the residual scatter of R is "
+    f"$b'S_0$ of the low-feed culture at the point estimate, not shown to be small and, with those weights, "
+    f"not shown to be real in either pair. The errors behind these statements: the residual scatter of R is "
     f"{DATA['resid_sd_rel_pair2']:.1%} and {DATA['resid_sd_rel_pair3']:.1%}, against the stated "
     f"2 %; one printed cell moves pair 2's eq. (9) p to {P_HALF:.3f}; Fig. 5's form rejects pair 2 "
     f"instead of pair 3 at the printed digits only; the standard errors assume R errors only, independent rows and the printed "
@@ -738,6 +890,9 @@ DATA_VALUES = (
     ["sumgap_max_over_allowance", "se_eq2_max_over_allowance", "t3_max_abs_Se_measured_minus_eq2",
      "sep_dev_maxabs", "m3_dev_maxabs", "sep_slope_3B_eq2_Se", "A_ratio_pair3_eq2_Se",
      "monod_p05_Se_scale_2B", "sep_rev_dev_maxabs", *HALF]
+    + [f"{k}_{pr}" for pr in M.PAIRS for k in (
+        "w_A_ratio", "w_fieller_lo", "w_fieller_hi", "w_p_monod", "w_p_contois9", "w_novick_lo",
+        "w_novick_hi", "p_contois8_free_Rm")]
     + [f"sep_slope_rev_{c}" for c in M.FIT_CULTURES]
     + [f"{k}_{c}" for c in M.FIT_CULTURES for k in ("sep_slope", "m3_slope")]
     + [f"{k}_dev" for k in (f"{p}_slope_{c}" for c in M.FIT_CULTURES for p in ("sep", "m3"))]
@@ -761,6 +916,7 @@ DATA_COUNTS = {
     "contois9_rejected_count": ("p_contois9_list", 0.05, 0.1),
     "contois10_rejected_count": ("p_contois10_list", 0.05, 0.1),
     "monod_free_Rm_rejected_count": ("p_monod_free_Rm_list", 0.05, 0.1),
+    "contois8_free_Rm_rejected_count": ("p_contois8_free_Rm_list", 0.05, 0.1),
     "loo_monod_rejected_count_pair2": ("loo_p_monod_list_pair2", 0.05, 0.1),
     "loo_contois9_rejected_count_pair3": ("loo_p_contois9_list_pair3", 0.05, 0.05),
     "routes_below_rho_count": ("r_over_rho_list", 1.0, 0.05),
@@ -834,6 +990,12 @@ claims.bound("chem_march_richardson_gap", MC["chem_march_richardson_gap"], max=5
              basis="chosen", note="first-order Richardson leaves O(dt^2); measured on the ladder")
 claims.bound("chem_invariant_max", MC["chem_invariant_max"], max=1e-13, basis="identity",
              note="d(s + p)/dt = D(1 - s - p) is linear, kept by backward Euler to round-off")
+for k, v in COVER.items():
+    claims.value(k, v, rtol=0.01, note="3000 synthetic pairs per case, fixed seed; standard error up to 0.01")
+for k in ("fig1_lowest_P_first", "fig1_lowest_P_second"):
+    claims.value(k, F1[k], rtol=1e-6, note="1.76 exp(-(1.05 - 0.50) t); 1.76 and t are read from Fig. 1")
+claims.count("fig1_points_below_limit", F1["ratios"], 1.0, above=False, min_margin=0.05,
+             note="reading over limit, every reading shifted by twice its error against the statement")
 for k, v in IDENT.items():
     claims.bound(k, 0.0 if v == 0 else 1.0, max=0.0, basis="identity", structural=True,
                  note="sympy simplifies the difference to 0; an identity of the printed equations")
@@ -883,6 +1045,12 @@ def marches(**kw):
     return march_claims(batch_ladder(**kb), chem_ladder(**kw))
 
 
+def fig1_claims(**kw):
+    """The Fig. 1 claims at a changed input."""
+    q = fig1_study(**kw)
+    return {"fig1_points_below_limit": int(np.sum(q.pop("ratios") < 1)), **q}
+
+
 ROWS = [
     ("Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
      lambda: tables(corrupt("2B", "Se_mM", lambda v: 0.8 * v))),
@@ -906,6 +1074,8 @@ ROWS = [
      lambda: tables(corrupt("1B", "R_per_h", lambda v: 1.07, row=1))),
     ("Table 3: S0 of 3A read 3.95 instead of 3.75",
      lambda: tables(corrupt("3A", "S0_mM", lambda v: 3.95))),
+    ("Table 3: S0 of 3B read 9.50 instead of 7.50",
+     lambda: tables(corrupt("3B", "S0_mM", lambda v: 9.50))),
     ("p. 47: printed slope of 2B read 5.30 instead of 5.90",
      lambda: tables(slopes={**SLOPES, "2B": 5.30})),
     ("p. 47: printed slope of 3A read 0.42 instead of 0.47",
@@ -914,6 +1084,12 @@ ROWS = [
      lambda: tables(direction="x_on_y")),
     ("each culture its own intercept in the pair fits",
      lambda: tables(common_intercept=False)),
+    ("weighted route without its weights, tables and synthetic pairs",
+     lambda: {**tables(weighted=False), **coverage_study(weights=False)}),
+    ("synthetic pairs with a constant error in 1/R instead of a relative one in R",
+     lambda: coverage_study(constant_in_inverse=True)),
+    ("Fig. 1: dilution rate after the step read 1.50 instead of 1.05 1/h",
+     lambda: fig1_claims(D_after=1.50)),
     ("p. 49: b = 0.11 instead of 0.1",
      lambda: closed(b=0.11)),
     ("chemostat roots and march with cB taken as b",
@@ -961,22 +1137,32 @@ print(f"claims no row fails: {_missing or 'none'}; structural (no row can move):
 #    times, the steady densities, and the $S_e$ scale at which the
 #    Monod verdict of pair 2 flips.
 #
-# The chemostat march illustrates the paper's dynamic claim; no measurement in the
-# paper tests it.
+# The chemostat march illustrates the paper's dynamic claim. The one transient the
+# paper prints (Fig. 1) ends at a constant density, as claimed, but falls faster
+# than eq. (12) with eq. (2) allows (R8).
 
 # %% [markdown]
 # ## Reuse
 #
-# - **To test Contois against Monod, change the feed.** One culture fits both laws
-#   equally; the information is in how $A$ moves between feeds. Fit the pair with a
-#   common $R_m$ and report $r = A_2/A_1$ with its Fieller interval against 1 and
-#   against $\rho$.
+# - **To test Contois against Monod in a chemostat, change the feed.** The steady states
+#   of one culture fit both laws equally; the information is in how $A$ moves between
+#   feeds. Fit the pair with a common $R_m$ and report $r = A_2/A_1$ with its Fieller
+#   interval against 1 and against $\rho$.
+# - **Weight that fit for your error.** For a constant relative error in $R$ multiply each
+#   squared residual of $1/R$ by $R^2$ (`pair_test(..., weighted=True)`). In the synthetic
+#   pairs of R4 the weighted 95 % interval held the true ratio in about 95 % of the sets,
+#   the unweighted one in about 66 %. The shares depend on where the points lie.
+# - **Measure $S_e$ directly, and check its zero.** With $S_e$ computed by eq. (2), an error of
+#   0.5 % in density cut the coverage of the weighted interval to about half in the same test. A
+#   direct analysis helps only if its own error is small at low $S_e$: in Table 3 it reads
+#   0.10 mM in culture 3B at $R = 0$, beside 0.18 mM in the slowest growing row.
 # - **Report the error model with the verdict.** The proportional-A verdict here
 #   changes with the error treatment and with which $S_e$ column is used; both are
 #   printed above.
 # - **Check a table against its own columns before fitting.** The column identity
 #   and eq. (2) caught no misprint in the columns they cover, and would have caught a 3/8
-#   confusion there; R has no companion column.
+#   confusion there. R has no companion column; its second print is the figures, and they
+#   differ from the tables in one row of each pair (R4).
 # - **To reuse the march**, pass another growth law as `rate(s, p)` in the scaled variables
 #   $s$, $p$ (for example Andrews' inhibition, J4.2; not run on this page). A model with a
 #   third field, such as the product of J4.4, needs a larger state. Related: J4.1 (Monod, and
@@ -986,14 +1172,14 @@ print(f"claims no row fails: {_missing or 'none'}; structural (no row can move):
 # Prose literals: every number the README, meta.yaml and models.yaml print, checked
 # against its claim at the precision written.
 SAYS = {
-    "A_ratio_pair2": ["1.587"], "A_ratio_pair3": ["1.563"],
+    "A_ratio_pair2": ["1.587", "1.6"], "A_ratio_pair3": ["1.563", "1.6"],
     "A_ratio_se_pair2": ["0.156"], "A_ratio_se_pair3": ["0.106"],
     "monod_rejected_count": ["6"], "contois9_rejected_count": ["1"],
     "novick_a_over_bS0low_pair2": ["0.705"], "novick_a_over_bS0low_pair3": ["0.776"],
     "m3_dev_maxabs": ["1.8 %"], "A_ratio_pair3_eq2_Se": ["3.76"],
     "batch_t_1e6_to_1e8_h": ["10.141"], "p_contois9_vs_m3_pair2": ["0.057"],
     "A_ratio_fieller_lo_pair2": ["1.198"], "A_ratio_fieller_hi_pair2": ["2.020"],
-    "A_ratio_fieller_lo_pair3": ["1.344"], "A_ratio_fieller_hi_pair3": ["1.860"],
+    "A_ratio_fieller_lo_pair3": ["1.344"], "A_ratio_fieller_hi_pair3": ["1.860", "1.86"],
     "p_contois10_pooled_pair2": ["0.041"], "p_contois9_pair2_halfunit": ["0.033"],
     "monod_free_Rm_rejected_count": ["1"], "p_monod_free_Rm_pair2": ["0.56"],
     "p_monod_free_Rm_pair3": ["0.034"], "p_contois10_pair2_halfunit": ["0.065"],
@@ -1003,6 +1189,16 @@ SAYS = {
     "contois10_rejected_count": ["1"],
     "novick_lo_pair2": ["-0.02"], "novick_hi_pair2": ["4.06"],
     "novick_lo_pair3": ["0.16"], "novick_hi_pair3": ["1.90"],
+    "w_fieller_hi_pair2": ["2.15"], "w_fieller_hi_pair3": ["2.07"], "w_fieller_lo_pair3": ["1.25"],
+    "w_p_monod_pair2": ["0.013"], "w_p_monod_pair3": ["0.0019"],
+    "contois8_free_Rm_rejected_count": ["0"], "fieller_hi_pair3_fig2c": ["2.03"],
+    "p_monod_free_Rm_pair3_fig2c": ["0.11"], "fieller_hi_pair2_fig2b": ["1.87"],
+    "A_ratio_pair3_blank": ["0.80"], "p_monod_pair3_blank": ["0.40"],
+    "cover_unweighted_min": ["66 %"], "cover_unweighted_max": ["66 %"],
+    "cover_weighted_min": ["95 %"], "cover_weighted_max": ["96 %"],
+    "cover_weighted_eq2_Se_min": ["48 %"], "cover_weighted_eq2_Se_max": ["52 %"],
+    "fig1_lowest_P_first": ["1.34"], "fig1_lowest_P_second": ["0.86"],
+    "fig1_points_below_limit": ["2"],
     "chem_march_order": ["between 0.9 and 1.1"], "batch_march_order": ["between 0.9 and 1.1"],
 }
 for _k, _lits in SAYS.items():

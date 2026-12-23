@@ -16,15 +16,30 @@
 
 # %% [markdown]
 # ---
-# title: "Luedeking-Piret: refitting alpha and beta from the one run whose raw data are printed"
-# description: "Luedeking and Piret (1959) relate lactic acid formation to growth and to biomass, dP/dt = alpha dN/dt + beta N, and print six (alpha, beta) pairs, one per pH. Only the pH 6.0 run has raw data in the paper, so this page refits that pair three ways, tests the two-term form against the two one-term laws the paper itself rejects, measures how well Table II checks itself, and puts the relation into a pymrm batch and plug-flow fermenter checked against its closed form. The refit is a consistency check on the authors' own graphical fit, not a validation of the model."
+# title: "Luedeking-Piret: refitting alpha and beta from the one run the paper tabulates"
+# description: "Luedeking and Piret (1959) relate lactic acid formation to growth and to bacterial density, dP/dt = alpha dN/dt + beta N, and print one (alpha, beta) pair for each of six pH levels. Over the one run the paper tabulates, at pH 6.0, the two-term law describes the rate of acid formation far better than growth alone or density alone, both of which the authors reject, and least squares returns their printed pair within one standard error. That checks the authors' own graphical fit, not the law. Their test of the form on all six runs, the points of Fig. 11, is not digitised or checked here. The relation is also put into a pymrm batch and plug-flow fermenter checked against its closed form."
 # categories: [sec:J, struct:S1, tier:T0, data:tier2, phase:liquid]
 # date: 2026-08-14
 # ---
 #
-# # Luedeking-Piret: refitting $\alpha$ and $\beta$ from the one run whose raw data are printed
+# # Luedeking-Piret: refitting $\alpha$ and $\beta$ from the one run the paper tabulates
 #
 # **Catalog ID:** `J4.4` · **Structures:** `S1` · **Tier:** T0
+#
+# Luedeking and Piret (1959) write the rate of lactic acid formation in a batch
+# fermentation as a growth term plus a term in the bacterial density,
+# $\mathrm{d}P/\mathrm{d}t = \alpha\,\mathrm{d}N/\mathrm{d}t + \beta N$, and print one
+# pair ($\alpha$, $\beta$) for each of six pH levels. **Over the one run the paper
+# tabulates, at pH 6.0, this law describes the rate of acid formation far better than
+# growth alone or density alone, both of which the authors reject: growth alone has
+# 5.55 times and density alone 4.92 times its rms error, each with its own best
+# constant.** Least
+# squares of $(1/N)\,\mathrm{d}P/\mathrm{d}t$ on $(1/N)\,\mathrm{d}N/\mathrm{d}t$, the variables the
+# authors plotted, gives $\alpha$ = 2.2666 and $\beta$ = 0.5287,
+# and the printed pair lies within one standard error of both. That checks the authors'
+# graphical fit on their own data; it does not validate the law. The authors tested the
+# form on all six runs in their Fig. 11, whose points this page does not digitise, so it
+# has not checked the other five.
 #
 # ## Background
 #
@@ -61,14 +76,16 @@
 # *"As an example, the rate information for the fermentation at pH 6·0 is tabulated
 # in Tables I and II"*.
 #
-# **So five of Table III's six rows have no printed raw data anywhere in the paper,
-# and that half of the case is out of scope.** The check: `pdftotext -layout` over
-# all twenty pages and a case-sensitive `grep "Table"` finds the three captions,
+# **So five of Table III's six rows have no tabulated data, and this page does not
+# refit them.** The check for tables: `pdftotext -layout` over all twenty pages and a
+# case-sensitive `grep "Table"` finds the three captions,
 # the sentence just quoted and the cross-reference on book p. 409, and nothing
 # else; the case-insensitive search adds only the word *"unsuitable"* on book
 # p. 398. The only ruled blocks among the rendered pages are on PDF pages 9, 10 and
-# 18. The other five fermentations appear as plotted curves in Figs. 4-11 and as
-# fitted constants in Table III. **No curve is digitised on this page.**
+# 18. The other five fermentations appear in the figures and as fitted constants in
+# Table III. The figures plot points as well as curves: Fig. 11 (book p. 409) has the
+# points of all six runs from which the authors took $\alpha$ and $\beta$. **This page
+# digitises none of them.**
 #
 # ### What this page does
 #
@@ -92,10 +109,14 @@
 #    plug-flow fermenter, checked against the closed form the model has.
 #
 # **The refit is a consistency check on the authors' own fit, not a validation of
-# their model.** Book p. 410: *"The constants $\alpha$ and $\beta$ are determined
+# their model.** Book p. 409: *"The constants $\alpha$ and $\beta$ are determined
 # from the plots of Fig. 11"*, and Fig. 11 plots $(1/N)(\mathrm{d}P/\mathrm{d}t)$
 # against $k$, which are Table II's last two columns. The data on both sides of the
-# comparison are the same measurements.
+# comparison are the same measurements. Fig. 11 does not show all 22 rows: the point at
+# 2.5 h lies above its axis, and the rows at 7.0, 11.5, 12.5 and 13.5 h have no marker
+# in it. Without the 2.5 h row the fit is $\alpha$ = 2.231 and
+# $\beta$ = 0.523, and the printed pair is still within one standard error (printed in
+# Results section 1).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -171,13 +192,14 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 #
 # the specific growth rate below which the fermentation is no longer
 # growth-dominated. It is computed for all six pH levels, and the time at which
-# the pH 6.0 run crosses it is root-found on Table II by two routes that share no
-# column.
+# the pH 6.0 run crosses it is root-found on Table II by two routes that read
+# different columns.
 #
 # ### Units
 #
-# Table III's footnotes are the only place that gives units: *"$\alpha$ has the
-# units mg lactic/U.O.D."* and *"$\beta$ has the units mg lactic/U.O.D./h"*. The
+# Table III's footnotes give the units: *"$\alpha$ has the units mg lactic/U.O.D."*
+# and *"$\beta$ has the units mg lactic/U.O.D./h"*. Fig. 10 (book p. 407) has the same
+# units on its axes, *"MG/U.O.D."* and *"MG/U.O.D. H"*. The
 # Nomenclature on book p. 411 lists *"$\alpha$, $\beta$ Constants"* with none.
 # $N$ is not a cell count: book p. 400 defines U.O.D. optically and says *"one
 # unit of optical density corresponded to between 150,000,000 and 450,000,000
@@ -243,10 +265,10 @@ print(f"N rises by a factor of {N_SPAN:.1f} down Table II")
 # interpolant is a break row, and the crossover is also reported on it.
 #
 # **Assumption 3: the one-significant-figure row at $t = 2{\cdot}50$ h is used at
-# face value.** Table II prints one figure in three of its cells, against two and
-# three everywhere else. A break row drops it.
+# face value.** Table II prints one figure in three of its cells, against two or
+# three in every other row of the fit. A break row drops it.
 #
-# **No growth law is assumed.** Luedeking and Piret propose none. Where a closed
+# **No growth law is assumed.** This paper proposes none. Where a closed
 # system is needed, $k$ is prescribed from the paper's own printed $k$ column,
 # which keeps the product-formation model separate from a growth model (J4.1,
 # J4.2).
@@ -334,8 +356,8 @@ print(f"\nInterpolating Table I onto Table II's {len(_n2)} overlapping times rep
 # It holds growth laws $\mu(S)$ and prose claims transcribed from three textbooks,
 # flagged and not repaired by J4.1 (its README). This page uses none of its rows:
 # the search for `luedeking`, `piret`, `lactic`, `product`, `alpha` and `beta` over
-# every cell is printed below, and its hit count is a claim. Luedeking and Piret
-# propose no growth law, and eq. (2) contains no substrate concentration, so there
+# every cell is printed below, and its hit count is a claim. The 1959 paper
+# proposes no growth law, and eq. (2) contains no substrate concentration, so there
 # is no number in that file this page could restate and none to reconcile.
 #
 # - **J4.1 and J4.2 model growth; this page models product formation given
@@ -392,8 +414,11 @@ print(f"  {J41_TOTAL_HITS} hits in total: the file is about mu(S), this page abo
 # first-order convection-only outlet whose face carries the last cell's value.
 #
 # This is the paper's stated motivation (Summary): *"Kinetic data are needed ... to
-# permit rational design of continuous fermentation processes."* It is not
-# something Luedeking and Piret did, and no measurement in the paper tests it.
+# permit rational design of continuous fermentation processes."* The authors
+# report the application of these rate data to continuous fermentation in a
+# companion paper (book pp. 394 and 407, their ref. 21: the same journal, 1 (1959),
+# 431), which was not read for this page. No measurement in the present paper tests
+# the plug-flow model.
 #
 # **The closed form.** With $k(t)$ prescribed, both models integrate exactly:
 #
@@ -448,6 +473,10 @@ print(f"\nroute A standard errors: alpha {R['alpha_refit_eq3']:.6f} +- {R['alpha
 print(f"  the printed alpha is {R['printed_alpha_in_se']:.4f} standard errors from the fit,"
       f" the printed beta {R['printed_beta_in_se']:.4f}")
 print(f"  corr(alpha, beta) = {R['alpha_beta_corr_eq3']:.6f}: the constants trade off")
+print(f"\nroute A without the 2.50 h row: alpha {R['alpha_refit_eq3_without_2p5h']:.6f},"
+      f" beta {R['beta_refit_eq3_without_2p5h']:.6f};"
+      f"\n  the printed alpha is {R['printed_alpha_in_se_without_2p5h']:.4f} standard errors from that fit,"
+      f" the printed beta {R['printed_beta_in_se_without_2p5h']:.4f}")
 
 # %% [markdown]
 # ### 2. The printed pair sits on the ridge
@@ -484,7 +513,7 @@ print("A consistency result about their fitting, not about their model.")
 # computed over all rows, over the logarithmic plateau, and over the rows outside
 # it. The split is at $k = 0{\cdot}45$, which is not tuned: the printed $k$ column
 # has a gap there, and every row above it lies on a narrow plateau whose spread is
-# printed below. That plateau is the paper's $k_c$.
+# printed below. That plateau is taken here as the paper's $k_c$.
 
 # %%
 _f2 = T2.dropna(subset=["N_UOD_per_ml", "dNdt_UOD_per_ml_h", "dPdt_mg_per_ml_h"])
@@ -510,7 +539,7 @@ K_GAP_LO = float(_kv[_kv < K_LOG].max())
 _early = int((_f2[_f2.k_per_h < K_LOG].time_h < _f2[_f2.k_per_h >= K_LOG].time_h.min()).sum())
 print(f"\nthe printed k column jumps from {K_GAP_LO} to {K_PLATEAU_LO} with nothing between;"
       f" every row above\nthe gap has k in [{K_PLATEAU_LO}, {K_PLATEAU_HI}], a spread of"
-      f" {K_PLATEAU_HI / K_PLATEAU_LO - 1:.4%}: the paper's k_c.")
+      f" {K_PLATEAU_HI / K_PLATEAU_LO - 1:.4%}: taken here as the paper's k_c.")
 print(f"\n{'rows':36s} {'n':>3s} {'two-term rms':>13s} {'x growth-only':>14s} {'x density-only':>15s}")
 for _lbl, _n, _r, _ga, _gb in (
         ("all rows", len(_f2), R["eq2_refit_rms"], R["eq2_null_growth_only_ratio"],
@@ -531,7 +560,8 @@ print(f"On the plateau dN/dt = k_c N, the two regressors are nearly proportional
 #
 # The constants were fitted in the differentiated variables, and Routes A and B do
 # not use the $P$ column. The authors' printed constants in the integrated eq. (2),
-# with $N$ from Table II's $N$ column, predict a curve no fit was tuned to.
+# with $N$ from Table II's $N$ column, predict a curve the printed constants were not
+# fitted to directly.
 #
 # **It is still not an independent dataset.** Table II's $\mathrm{d}P/\mathrm{d}t$
 # column is the $P$ column graphically differentiated (book p. 400), so this is a
@@ -548,11 +578,11 @@ print(f"integrated eq. (2) with the printed {ALPHA_PRINTED} and {BETA_PRINTED}, 
       f" printed P\n({P_OBS[0]} mg/ml at t = {TP[0]} h), against the {len(TP) - 1} later printed P"
       " values:")
 print(f"  rms relative error {R['P_curve_rms_rel']:.6f}, worst {R['P_curve_max_rel']:.6f}")
-print(f"  final acid: predicted {R['P_final_predicted']:.6f} against the printed {P_OBS[-1]}"
+print(f"  acid at t = {TP[-1]} h, the last row with a printed N: predicted"
+      f" {R['P_final_predicted']:.6f} against the printed {P_OBS[-1]}"
       f" mg/ml, {R['P_final_vs_printed']:+.4%}")
 print("\nFor scale, from the paper (book p. 400): the dilution and sampling corrections, \"if"
-      " neglected,\ncan be as high as 15-20 per cent\", and lactic recoveries \"ran consistently"
-      " above 96 per cent\".")
+      " neglected,\ncan be as high as 15-20 per cent\".")
 
 # %% [markdown]
 # ### 5. The crossover the paper describes in words
@@ -560,8 +590,8 @@ print("\nFor scale, from the paper (book p. 400): the dilution and sampling corr
 # The two terms are equal at $k^{*} = \beta/\alpha$. The time at which the pH 6·0
 # run crosses it is root-found twice, by `pymrm.checks.find_roots` on the whole
 # printed window with exactly one root required: once on the printed $k$ column,
-# and once on the separate printed $\mathrm{d}N/\mathrm{d}t$ and $N$ columns, where
-# the condition is $\alpha\,\mathrm{d}N/\mathrm{d}t = \beta N$.
+# and once on the printed $\mathrm{d}N/\mathrm{d}t$ and $N$ columns, from which the
+# authors computed $k$, where the condition is $\alpha\,\mathrm{d}N/\mathrm{d}t = \beta N$.
 
 # %%
 print(f"k* = beta/alpha at pH 6.0: printed pair {R['k_star_printed']:.6f} 1/h,"
@@ -586,8 +616,9 @@ print(f"  sum against int dP/dt: {R['integrated_closure_rel']:+.4%}")
 # %% [markdown]
 # ### 6. The six pH levels: what six pairs can and cannot say
 #
-# **Five of these six rows have no printed raw data, so five of them cannot be
-# refitted, residual-checked or tested here.** What six numbers allow is their
+# **Only the pH 6·0 row has tabulated data. The points of the other five runs are
+# plotted in Fig. 11 and are not digitised here, so this page does not refit them.** What
+# six numbers allow is their
 # trends, and a statement of what the trends do not establish.
 
 # %%
@@ -613,16 +644,17 @@ print(f"\nthe pH 5.6 mark read as a minus sign: beta_monotone_margin would be"
       f" {refit_all(T1, T2, _minus)['beta_monotone_margin']:+.4f}, not monotone")
 
 # %% [markdown]
-# As the pH falls, the non-growth route to acid is shut down while the
-# growth-associated yield rises much less, so the fermentation becomes almost
-# purely growth-associated: $k^*$ falls by the factor printed above.
+# As the pH falls, $\beta$ falls and $\alpha$ rises, so the growth rate $k^*$ at which
+# the two terms are equal falls by the factor printed above. That is not the share of
+# the acid each term makes, which also depends on how long the cells go on after
+# growth has stopped.
 #
 # **What six pairs do not establish**, and this page does not claim:
 #
-# - **That the form holds at the other five pH levels.** The form is tested by the
-#   linearity of $(1/N)(\mathrm{d}P/\mathrm{d}t)$ against $k$ (Fig. 11), and only
-#   the pH 6·0 run's points are printed. Six fitted pairs are six outputs of that
-#   test, not the test.
+# - **That the form holds at the other five pH levels.** The paper tests this in
+#   Fig. 11, which plots the points of all six runs, and finds that they *"fall close
+#   to a straight line"* (book p. 409). Only the pH 6·0 points are also tabulated. This
+#   page does not digitise the others, so it has not checked them.
 # - **A functional form for $\alpha(\mathrm{pH})$ or $\beta(\mathrm{pH})$.** Six
 #   points, no replicates, no stated uncertainty, and the paper itself only plots
 #   them (Fig. 10).
@@ -752,21 +784,22 @@ plt.show()
 # ## Validation
 #
 # **The strongest validation of a product-formation law would be a fermentation the
-# constants were not fitted to. This paper prints exactly one fermentation's raw
-# data, and it is the one the pH 6·0 constants were fitted to**, so that validation
-# is not available and is not manufactured. What the printed numbers support, in
+# constants were not fitted to. The paper reports one fermentation at each pH level,
+# and each pair of constants was fitted to its own run**, so that validation is not
+# available and is not manufactured. What the printed numbers support, in
 # descending order of what it proves:
 #
 # 1. **Internal identities of Table II** (transcription checks, by the paper's own
 #    definitions on book p. 400), with their reach measured.
-# 2. **A second, independent column path** for the crossover time, on the $k$
-#    column and on the separate $\mathrm{d}N/\mathrm{d}t$ and $N$ columns.
+# 2. **The crossover time from the $k$ column and from the $\mathrm{d}N/\mathrm{d}t$
+#    and $N$ columns.** The authors computed $k$ from those two, so this checks the
+#    transcription, not the time.
 # 3. **A third fitting route that touches no differentiated column**, the integral
 #    form.
 # 4. **Two solver discretisations against the closed form**, both refined, with
 #    observed orders and round-off companions.
 # 5. **Two null baselines**, each the paper's own rejected alternative.
-# 6. **Not: agreement with any plotted curve.** Figs. 4-11 are not digitised, so the
+# 6. **Not: agreement with any plotted curve or point.** Figs. 4-11 are not digitised, so the
 #    page does not establish empirical adequacy against anything that lives only in
 #    a figure, including all five other pH levels.
 #
@@ -774,7 +807,8 @@ plt.show()
 #
 # - **That the Luedeking-Piret relation is correct.** One run, and the constants
 #   were fitted on it; the refit tests the arithmetic of the authors' fit.
-# - **That the form holds across pH.** That needs the five other runs' raw data.
+# - **That the form holds across pH.** That needs the points of Fig. 11,
+#   which this page does not digitise.
 # - **Anything about $\alpha(\mathrm{pH})$ or $\beta(\mathrm{pH})$ as functions.**
 # - **That the plug-flow extension describes a real fermenter.** No experiment in
 #   this paper is continuous.
@@ -793,7 +827,8 @@ plt.show()
 # ---- claims: the table-derived results (fits to printed data, above round-off)
 VALUE_CLAIMS = [
     "alpha_refit_eq3", "beta_refit_eq3", "eq3_refit_rms", "eq3_R2", "alpha_se_eq3",
-    "beta_se_eq3", "alpha_beta_corr_eq3", "alpha_refit_eq3_vs_printed",
+    "beta_se_eq3", "alpha_refit_eq3_without_2p5h", "beta_refit_eq3_without_2p5h",
+    "alpha_beta_corr_eq3", "alpha_refit_eq3_vs_printed",
     "beta_refit_eq3_vs_printed", "printed_alpha_in_se", "printed_beta_in_se",
     "beta_given_printed_alpha", "alpha_given_printed_beta", "eq3_printed_pair_rms",
     "eq3_printed_pair_rms_penalty", "alpha_refit_eq2", "beta_refit_eq2", "eq2_refit_rms",
@@ -819,6 +854,9 @@ claims.exact("kstar_decreasing", R["kstar_decreasing"])
 claims.count("printed_pair_inside_one_se", [R["printed_alpha_in_se"], R["printed_beta_in_se"]],
              1.0, above=False, min_margin=0.3,
              note="the printed pH 6.0 alpha and beta each within one standard error of the refit")
+claims.count("printed_pair_inside_one_se_without_2p5h",
+             [R["printed_alpha_in_se_without_2p5h"], R["printed_beta_in_se_without_2p5h"]],
+             1.0, above=False, min_margin=0.1, note="the same with the 2.5 h row left out of the fit")
 claims.bound("crossover_two_routes_rel", R["crossover_two_routes_rel"], min=0.0, max=1e-3,
              basis="chosen", note="the two routes read different printed cells through their own"
              " interpolants; a gap beyond 1e-3 (0.6 min in 10 h) is a mis-transcribed cell")
@@ -846,7 +884,8 @@ print(f"{len(claims.metrics)} claims registered")
 
 # %%
 # ---- the break rows: each injects one defect through an argument of its study
-REFIT = [n for n in claims.metrics if n in R] + ["printed_pair_inside_one_se"]
+REFIT = [n for n in claims.metrics if n in R] + [
+    "printed_pair_inside_one_se", "printed_pair_inside_one_se_without_2p5h"]
 
 
 def corrupt(df, mask_col, mask_val, col, new):
@@ -861,6 +900,8 @@ def refit(**kw):
     t = {"t1": T1, "t2": T2, "t3": T3, "ph_text": PH_TEXT_P400}
     t.update(kw)
     out = refit_all(**t)
+    out["printed_pair_inside_one_se_without_2p5h"] = sum(
+        int(out[f"printed_{q}_in_se_without_2p5h"] < 1.0) for q in ("alpha", "beta"))
     out["printed_pair_inside_one_se"] = int(out["printed_alpha_in_se"] < 1.0) + int(
         out["printed_beta_in_se"] < 1.0)
     return out
@@ -993,9 +1034,9 @@ print(f"claims no row fails: {_missing or 'none'}")
 # 1. **The relation as a source term.** Eq. (2) written once as `source(c)` drops
 #    unchanged into a batch marcher (`newton` + `NumJac((1, 2))`) and a plug-flow
 #    fermenter (`construct_convflux_upwind` + `construct_div`, `nu=0`,
-#    `{"outflow": True}` outlet read with `compute_boundary_values`), the form the
-#    Summary's *"rational design of continuous fermentation processes"* needs and
-#    the paper never writes. Both residuals are linear in (N, P);
+#    `{"outflow": True}` outlet read with `compute_boundary_values`). The authors' own
+#    application to continuous fermentation is in their ref. 21, not read here. Both
+#    residuals are linear in (N, P);
 #    every solve checks `success`.
 # 2. **A closed form to check against.** With $k(t)$ prescribed from the printed $k$
 #    column, eq. (2) integrates exactly, and both discretisations come back first
@@ -1004,7 +1045,8 @@ print(f"claims no row fails: {_missing or 'none'}")
 #    printed window and the page raises unless each crossing is the only one.
 #
 # No new physics, no extension to unmeasured conditions, and nothing about the
-# five pH levels without raw data. The plug-flow model illustrates composability;
+# five pH levels whose points are not digitised here. The plug-flow model
+# illustrates composability;
 # nothing in this paper tests it.
 
 # %% [markdown]
@@ -1025,11 +1067,19 @@ print(f"claims no row fails: {_missing or 'none'}")
 #   one-term forms hold inside the logarithmic phase and fail outside it; the
 #   all-rows ratios alone hide that the constants are nearly unidentifiable exactly
 #   where the one-term forms work.
-# - **Fitted parameters at *n* conditions and raw data at one means one condition
-#   can be checked.** Check it properly and scope the rest out.
-# - **To reuse the models**, replace the prescribed $k(t)$ by a growth law (J4.1,
-#   J4.2) coupled through $N$; the source function and both reactor models are
-#   unchanged. Related: J4.1, J4.2, J4.6, J4.8, C1.1, J3.5.
+# - **Fitted parameters at *n* conditions and a table at one: the table checks one.**
+#   Look for plotted points of the others before leaving them out.
+# - **To use a growth law $\mu(S)$ (J4.1, J4.2)** instead of the prescribed $k(t)$, add
+#   the substrate $S$ as a third field with its own balance and a yield you supply, and
+#   compute $k = \mu(S)$ from the state inside the source: `cf.k` receives only the time.
+#   The operators, the types of boundary condition and the newton call stay; the field
+#   count becomes 3, and an ODE integrator replaces the closed form as the check. The
+#   term $\beta N$ does not stop at $S = 0$, so end the run before $S$ runs out. Close to
+#   that point, newton started from the feed in every cell can report success on a
+#   solution with negative $S$, because a Monod law is positive again below $S = -K_s$. A
+#   coarse batch march as the start does not always prevent this. Start from a batch march
+#   with as many steps as the tube has cells, which on a uniform grid solves the same
+#   discrete equations, and check the sign of $S$. Related: J4.1, J4.2, J4.6, J4.8, C1.1, J3.5.
 
 # %%
 # Prose literals: every number the README, meta.yaml and this notebook print, checked
@@ -1038,6 +1088,7 @@ SAYS = {
     "alpha_refit_eq3": ["2.2666"], "beta_refit_eq3": ["0.5287"],
     "alpha_refit_eq3_vs_printed": ["3.03 %"], "beta_refit_eq3_vs_printed": ["-3.88 %"],
     "printed_alpha_in_se": ["0.51"], "printed_beta_in_se": ["0.43"],
+    "alpha_refit_eq3_without_2p5h": ["2.231"], "beta_refit_eq3_without_2p5h": ["0.523"],
     "alpha_beta_corr_eq3": ["-0.89"], "beta_given_printed_alpha": ["0.5513"],
     "eq3_printed_pair_rms_penalty": ["0.65 %"], "n_rows_eq3": ["22"],
     "eq2_null_growth_only_ratio": ["5.55"], "eq2_null_density_only_ratio": ["4.92"],

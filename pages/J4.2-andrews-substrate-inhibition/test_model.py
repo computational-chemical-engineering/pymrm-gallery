@@ -30,6 +30,8 @@ def test_steady_states_and_plug_flow_solve():
     assert lo < np.sqrt(P["Ks"] * P["Ki"]) < hi < P["S0"]
     for s in (lo, hi):
         assert abs(float(model.mu(s, P)) * P["theta"] - 1) < 1e-12
+    # a dilute feed between the two washout conditions: both roots exceed the feed
+    assert model.steady_states(dict(P, S0=0.1, theta=1.3)) == []
     p = model.PlugFlowFermenter(5.0, 0.1, 3.0, P, ncell=50).solve()
     a = 5.0 + 0.1 / P["Y"]
     assert np.max(np.abs((p.c[:, 0] + p.c[:, 1] / P["Y"]) / a - 1)) < 1e-9

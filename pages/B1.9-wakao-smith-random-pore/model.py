@@ -33,6 +33,7 @@ class Config:
     D0: float = 0.697  # atm cm2/s, P times D_AB of N2-He (p. 830)
     Dki: float = 0.0072  # cm2/s, micropore Knudsen diffusivity (Eq. 16, p. 830)
     alpha: float | None = None  # None: 1 + N_B/N_A of each run
+    alpha_pair: float = 1 - (M_N2 / M_HE) ** 0.5  # 1 + N_B/N_A of helium-nitrogen counter-diffusion, compared with a reaction A -> B
     he_factor: float = 1.0  # multiplies the helium rates
     c1_total: float | None = None  # replaces the printed total of run C1
     d_eps_a: float = 0.185  # macroporosity of pellet D tried on its macro column
@@ -230,6 +231,14 @@ def cross_ten_percent(q, lo=1.0, hi=12.0):
     return one_root(lambda P: 1 - terms(q, P=P)[0] / sum(terms(q, P=P)) - 0.10, lo, hi)
 
 
+def cross_series_ten_percent(q, lo=1.0, hi=12.0):
+    """Pressure (atm) at which the series path alone is 10 % of the total, compositions of run ``q`` kept."""
+    share = lambda P: terms(q, P=P)[2] / sum(terms(q, P=P))  # noqa: E731
+    if max(share(P) for P in np.linspace(lo, hi, 111)) < 0.10:
+        return float("nan")  # the share stays below 10 % on the whole range: no crossing
+    return one_root(lambda P: share(P) - 0.10, lo, hi)
+
+
 def cross_macro_series(q, lo=1.0, hi=12.0):
     """Pressure (atm) at which the macropore and series contributions are equal."""
     return one_root(lambda P: terms(q, P=P)[0] - terms(q, P=P)[2], lo, hi)
@@ -423,7 +432,7 @@ def study_ten_percent(cfg, t):
     r = make_runs(t["t1"], t["t2"], cfg)
     b, tm = one(r, "B2"), terms(r)
     c = [cross_ten_percent(replace(b, ea=b.ea + 0.005 * i, ei=b.ei + 0.005 * j)) for i, j in product((-1, 1), repeat=2)]
-    return {"c9_P": cross_ten_percent(b), "c9_low": min(c), "c9_high": max(c), "shares": np.array(tm) / sum(tm)}
+    return {"c9_P": cross_ten_percent(b), "c9s_P": cross_series_ten_percent(b), "c9_low": min(c), "c9_high": max(c), "shares": np.array(tm) / sum(tm)}
 
 
 def study_macro_series(cfg, t):
@@ -434,6 +443,20 @@ def study_macro_series(cfg, t):
          for i, j, k in product((-1, 1), repeat=3)]
     runs = [cross_macro_series(one(r, k)) for k in ("E1", "E2", "E3", "E4", "E5")]
     return {"c10_P": cross_macro_series(e), "c10_low": min(c), "c10_high": max(c), "c10_runs": (min(runs), max(runs))}
+
+
+def study_reuse(cfg, t):
+    """Reuse: D_e of Eq. 18 over ``joint`` in the 22 runs; ``joint`` at the alpha of helium-nitrogen over its value at alpha = 0."""
+    r = make_runs(t["t1"], t["t2"], cfg)
+    F = joint(r.ea, *r.diffusivities(r.y_mean))
+    De = sum(terms(r)) / r.P * r.D0 * r.alpha * (r.y1 - r.y2) / np.log((1 - r.alpha * r.y2) / (1 - r.alpha * r.y1))
+    ratio = []
+    for p in "ABCDE":
+        q = one(r, next(k for k in r.run if k[0] == p))
+        for P in np.linspace(1.0, 12.0, 12):
+            f = lambda al: joint(q.ea, *replace(q, alpha=al, P=P).diffusivities(0.5, P))  # noqa: E731
+            ratio.append(f(cfg.alpha_pair) / f(0.0))
+    return {"reuse_de_min": (De / F).min(), "reuse_de_max": (De / F).max(), "reuse_pair_min": min(ratio), "reuse_pair_max": max(ratio)}
 
 
 def study_bulk(cfg, t):
@@ -677,13 +700,14 @@ def study_network(cfg, t):
         ub = np.array([[joint_mean(N, e, s, q) for s in range(n_s)] for e, q in zip(r.ea, rat)])
         ln = np.log(k.mean(1) / w * F / r.observed)
         rows[reading] = dict(rms=rms(ln), ratio=k.mean(1) / w, margin=(1 - k / ub).min(), over_obs=np.exp(ln),
-                             sd=k.std(axis=1) / k.mean(1), n=k.size)
+                             sd=k.std(axis=1) / k.mean(1), n=k.size, worse=int(np.sum(np.abs(ln) > np.abs(np.log(F / r.observed)))),
+                             worse_margin=np.abs(np.abs(ln) - np.abs(np.log(F / r.observed))).min())
     b = rows["base"]
     r = make_runs(t["t1"], t["t2"], cfg)
     emt = group(r, bruggeman) / sum(terms(r)) / (bruggeman(r.ea, 1.0, ratio_of(r)) / joint(r.ea, 1.0, ratio_of(r)))
     out.update(net=rows, net_rms=b["rms"], c13_rms_min=min(v["rms"] for v in rows.values()),
                c13_ratio_max=max(v["ratio"].max() for v in rows.values()), net_ratio_min=b["ratio"].min(),
-               net_ratio_max=b["ratio"].max(), c12_margin=min(v["margin"] for v in rows.values()),
+               net_ratio_max=b["ratio"].max(), net_worse=b["worse"], net_worse_margin=b["worse_margin"], c12_margin=min(v["margin"] for v in rows.values()),
                net_solves=sum(v["n"] for v in rows.values()), mean_y_error=np.abs(emt - 1).max())
     return out
 
@@ -750,6 +774,9 @@ def study_cubes(cfg, t):
             chain = [lo[m][cfg.seeds_fine.index(s) if m == finest else i] for m in sorted(cfg.m_fv)
                      if m < finest or s in cfg.seeds_fine] + [u[i] for u in upper]
             steps += [b / a - 1 for a, b in zip(chain[:-1], chain[1:])]
+        if {1, 3} <= set(cfg.m_fv):
+            k = min(len(lo[1]), len(lo[3]))
+            out["low3_over_network"] = float((lo[3][:k] / lo[1][:k]).min())  # one cell per grain edge is the network
         out.update(cubes_low=lo, low_mean=(lo[finest] / meas).mean(), c16_gap=min(steps))
     return out
 
@@ -792,7 +819,7 @@ def study_cube_fine(cfg, t):
     return out
 
 
-STUDIES = {"data": study_data, "score": study_score, "power": study_power, "series": study_series, "routes": study_routes, "ten percent": study_ten_percent, "macro series": study_macro_series, "bulk": study_bulk,
+STUDIES = {"data": study_data, "score": study_score, "power": study_power, "series": study_series, "routes": study_routes, "ten percent": study_ten_percent, "macro series": study_macro_series, "reuse": study_reuse, "bulk": study_bulk,
            "pellet": study_pellet, "network": study_network, "lateral": study_lateral, "span": study_span,
            "cubes": study_cubes, "cube runs": study_cube_runs, "cube fine": study_cube_fine, "netcheck": lambda cfg, t: study_netcheck(cfg, t)}
 

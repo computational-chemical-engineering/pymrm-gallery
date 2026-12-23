@@ -1,6 +1,8 @@
 """Fast checks of model.py for page E2.2 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+
+import pytest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,3 +46,10 @@ def test_stored_claim():
     """The page's stored reading-A spread minimum against the check table."""
     ref, _ = _check("a_spread_min")
     assert abs(load_claims(PAGE)["a_spread_min"] - ref) < 1e-9
+
+
+def test_slope_guard():
+    """A bed with m = 1.4 rho_p d_p u/u_mf at or above 2 is refused before any march, naming m."""
+    c = dict(_pr()["cond"][S.TEST[0]]["val"])
+    with pytest.raises(ValueError, match="m = 1.4 rho_p d_p u/u_mf"):
+        M.bed_state(c, 2.0 / (1.4 * c["rho"] * c["dp"]))

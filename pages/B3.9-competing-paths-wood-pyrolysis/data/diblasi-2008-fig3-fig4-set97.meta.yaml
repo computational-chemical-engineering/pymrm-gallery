@@ -1,0 +1,43 @@
+dataset_id: diblasi-2008-fig3-fig4-set97
+title: "Di Blasi (2008) Figs. 3 and 4: the predicted yields of the set of Ref. [97] at the two ends of the plotted line (550 and 725 K)"
+status: complete
+
+source:
+  authors: ["Di Blasi, C."]
+  year: 2008
+  title: "Modeling chemical and physical processes of wood and biomass pyrolysis"
+  container: "Progress in Energy and Combustion Science 34, 47-90"
+  doi: "10.1016/j.pecs.2006.12.001"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no
+    page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Fig. 3 (char, journal p. 53, PDF page 7) and Fig. 4 (liquid and gas, journal p. 54, PDF page 8); journal page = PDF page + 46"
+  procedure: >
+    The line of [97] (dash-dot-dot in both legends) read by eye at the left end of the plotted lines (550 K, the
+    first tick of Fig. 4's axis) and at the right axis (725 K) on crops enlarged to 900 to 1350 ppi, against the
+    axis ticks (10 wt% in Fig. 3, 20 wt% with minor ticks every 10 in Fig. 4). The [97] line is identified by the
+    legend's line style; at 550 K it is the highest of the char lines and the highest of the liquid lines.
+  resolution: "PDF pages rendered at 450 ppi; about 11.6 px per wt% in Fig. 3 and 9.1 px per wt% in Fig. 4"
+  operator: "Claude Sonnet 5.5 (assisted), by eye on the crops, 2026-12-23"
+  date: 2026-12-23
+  estimated_error: "half a point (0.5 wt%) per value, the reading error of a line against the ticks"
+
+conditions: >
+  One row per value: figure, reference number, temperature of the point read (K), product and yield in wt%. Yields
+  are as drawn by the review; no normalisation is implied. The [97] lines are drawn between 550 and 725 K.
+
+columns:
+  - {name: figure, unit: "-", description: "figure of the review the value is read from"}
+  - {name: ref, unit: "-", description: "reference number of the set in Di Blasi (2008)"}
+  - {name: T_K, unit: "K", description: "temperature of the point read"}
+  - {name: product, unit: "-", description: "char, liquid or gas"}
+  - {name: yield_wt_percent, unit: "wt%", description: "drawn yield"}
+
+redistribution_basis: >
+  Numerical values read from a figure are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered by
+  Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or page image is reproduced.

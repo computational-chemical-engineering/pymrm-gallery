@@ -2,10 +2,10 @@
   "page": "J1.1",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -93,6 +93,13 @@
       "rtol": 0.05,
       "unit": "%"
     },
+    "two_point_b_outside_rounding": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.23435845213850115,
+      "min_margin": 0.05,
+      "note": "tables with two observations (IV, V, XVII) whose printed b lies outside the range that rounding of the observations allows; the margin is in cu. mm."
+    },
     "disc_median_ratio": {
       "kind": "value",
       "value": 2.1210726188723967,
@@ -161,6 +168,25 @@
       "margin": 0.1428571428571428,
       "min_margin": 0.05,
       "note": "entries with recomputed beta >= 1; the margin is the smallest |beta - 1|"
+    },
+    "beta_max_close_packed": {
+      "kind": "value",
+      "value": 0.9352488308329041,
+      "rtol": 0.05,
+      "note": "the largest beta with a count for close-packed spheres that fill the same liquid volume"
+    },
+    "headroom_close_packed_pct": {
+      "kind": "value",
+      "value": 6.923416211002431,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "close_packed_count_drop_pct": {
+      "kind": "value",
+      "value": 8.351357533426484,
+      "rtol": 0.05,
+      "unit": "%",
+      "note": "how far the count for close-packed spheres lies below that for Langmuir's cubes"
     },
     "beta_n_above_one_textlayer": {
       "kind": "exact",
@@ -338,6 +364,11 @@
     "x_max_anywhere": {
       "kind": "value",
       "value": 0.0015034820974453636,
+      "rtol": 0.05
+    },
+    "share_above_first_max_pct": {
+      "kind": "value",
+      "value": 0.150348209744533,
       "rtol": 0.05
     },
     "departure_max_pct": {
@@ -561,6 +592,18 @@
     ],
     "x_max_155K_permanent_gases": [
       "1.2e-6"
+    ],
+    "share_above_first_max_pct": [
+      "0.15"
+    ],
+    "beta_max_close_packed": [
+      "0.935"
+    ],
+    "headroom_close_packed_pct": [
+      "6.9"
+    ],
+    "close_packed_count_drop_pct": [
+      "8.4"
     ],
     "beta_n_above_one_textlayer": [
       "17"
@@ -792,6 +835,21 @@
     "t7_L_second_route_rel": [
       "the derivative-free refit stopped at its grid minimum"
     ],
+    "share_above_first_max_pct": [
+      "Table XXI's life of CO2 read 165 s instead of 16.5 s"
+    ],
+    "beta_max_close_packed": [
+      "close-packed spheres counted as a square array"
+    ],
+    "headroom_close_packed_pct": [
+      "close-packed spheres counted as a square array"
+    ],
+    "close_packed_count_drop_pct": [
+      "close-packed spheres counted as a square array"
+    ],
+    "two_point_b_outside_rounding": [
+      "Tables IV, V and XVII judged without the rounding of the observations"
+    ],
     "p0_shrink_factor_for_parity": [
       "p0 margin computed on the 90 K entries only"
     ],
@@ -800,7 +858,7 @@
     ]
   },
   "rows": {
-    "defined": 57,
-    "recorded": 57
+    "defined": 60,
+    "recorded": 60
   }
 }

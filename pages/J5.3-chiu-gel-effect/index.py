@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The gel effect without a switch: Chiu, Carratt and Soong's diffusion-controlled termination"
-# description: "Chiu, Carratt & Soong (1983) build the gel effect from one unbranched constitutive equation for k_t and criticise switching diffusion control on at a critical conversion. The page reconstructs the paper's graphical onset construction, prices its definitional band, recomputes the paper's own correlations from its Table II, measures the quasi-steady-state assumption at every condition, and proves the derivation's identities; the comparison with experiment lives only in the paper's figures and is out of scope."
+# description: "Chiu, Carratt & Soong (1983) describe the gel effect with one equation for the termination constant, so that no critical conversion has to be chosen. With the printed tables for methyl methacrylate at the higher initiator loading the model gives onsets of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C, within 0.01 of the approximate values the paper reads on its own curves; this checks the transcription and the code, not the model against measurements."
 # categories: [sec:J, struct:S1, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-14
 # ---
@@ -25,6 +25,18 @@
 # # The gel effect without a switch
 #
 # **Catalog ID:** `J5.3` · **Structures:** `S1` · **Tier:** T0
+#
+# Chiu, Carratt and Soong (1983) describe the gel effect, the acceleration of a
+# radical polymerisation once diffusion slows termination, with one equation for the
+# termination constant: a reaction and a diffusion resistance in series, so that no
+# critical conversion has to be chosen. **Run with the printed tables for
+# methyl methacrylate at the higher of the two initiator loadings, the model gives
+# onsets of the gel effect at conversions of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C,
+# within 0.01 of the approximate values (*"around"*) that the paper reads on its own
+# curves; at the lower loading the same construction misses them by up to 0.03.** The authors call the construction *"a qualitative impression"* of
+# the onset, and seven ways to draw its line spread the answer by up to 0.09. This
+# checks the transcription and the code, not the model against measurements, which the
+# paper gives only in figures.
 #
 # ## Background
 #
@@ -35,37 +47,23 @@
 # > for the Gel Effect in Free-Radical Polymerization*, **Macromolecules 16**(3),
 # > 348-357 (1983), doi:`10.1021/ma00237a002`.
 #
-# Identity was confirmed from the document's own title block on a 300 ppi render -
-# the title, the by-line *"Wen Yen Chiu, Gregory M. Carratt, and David S. Soong"*,
-# the department line *"Department of Chemical Engineering, University of
-# California, Berkeley, California 94720"*, *"Received July 1, 1982"* and the
-# running head *"Macromolecules 1983, 16, 348-357"*. `pdfimages -list` reports
-# every page as CCITT-G4 bilevel at 300x300 ppi, so 300 ppi is native and
-# rendering higher would be interpolation.
+# Identity was confirmed from the document's own title block, by-line and running head
+# (*"Macromolecules 1983, 16, 348-357"*) on a 300 ppi render, the file's native
+# resolution.
 #
-# ### The file straddles three articles, at both ends
-#
-# **PDF page 1 opens with the References and Notes of the PRECEDING article** - a
-# Zambelli stereochemistry paper, references 1-28 - and Chiu et al. begin below
-# them, halfway down the page. **PDF page 10 opens the NEXT article**: the running
-# head there reads *"Macromolecules 1983, 16, 357-359"* and the title is
-# *"Radical Reactions of Highly Polar Molecules. Hydrocarbons as Chain-Transfer
-# Agents in Fluoro Olefin Telomerizations"* by Leonard O. Moore. That article has
-# a **Table I of its own**, about the chain length of normal alkanes, so a search
-# for "Table" over the whole file conflates two papers.
-#
-# Every numeral used on this page was therefore located twice: first on a page
-# whose running head reads *"Gel Effect in Free-Radical Polymerization"* or
-# *"Chiu, Carratt, and Soong"*, and then on a crop of that page enlarged to digit
-# scale. **Chiu's own tables are Table I on book p. 352 and Table II on book
-# p. 353**, both inside PDF pages 1-9.
+# **The file straddles three articles.** PDF page 1 opens with the References and Notes
+# of the preceding article, and PDF page 10 opens the next one (*Macromolecules* 1983,
+# 16, 357-359, Leonard O. Moore), which has a Table I of its own. Every numeral used
+# here was therefore located on a page whose running head names this article and then
+# read on an enlarged crop. **Chiu's own tables are Table I on book p. 352 and Table II
+# on book p. 353.**
 #
 # ### What the paper prints in numerals, and what it does not
 #
 # | | where | what |
 # |---|---|---|
 # | Table I | book p. 352 (PDF 5) | *"Numerical Values of Parameters Used in Model Calculation"* - eight lines of constants, attributed by its own heading to refs 6 and 7 |
-# | Table II | book p. 353 (PDF 6) | *"Model Parameters Used in Fitting Experimental Data"* - six rows of the four fitted parameters |
+# | Table II | book p. 353 (PDF 6) | *"Model Parameters Used in Fitting Experimental Data"* - six rows of the four parameters |
 # | running text | book pp. 354-356 | six stated numerical results about the model's own output |
 # | Figures 3-9 | book pp. 352-354 | the **experimental data**, Marten & Hamielec's, plotted against the model's curves |
 #
@@ -76,13 +74,13 @@
 # data, and none of it is tabulated here. The page therefore establishes nothing
 # about this model's empirical adequacy, and says so wherever that matters.
 #
-# **What is left is worth more than it sounds.** Table II's parameters were
-# *fitted* to those figures - the table says so in its title - so anything
+# **What is left can still be checked.** Table II's parameters were *fitted* to
+# experimental data - the table says so in its title - so anything
 # computed from them and compared with the paper is a **consistency check on the
 # authors' own fit and on this page's transcription, never a validation against
 # nature**. But the paper also states six numerical results about its own output,
-# prints two correlations that its own tables must satisfy, and makes two
-# structural claims about the model that are checkable without any data at all.
+# prints two correlations that its own tables must satisfy, and states an aim and a
+# criticism that are checkable without any data at all.
 # Those are what this page tests.
 #
 
@@ -109,13 +107,6 @@ sys.path.insert(0, str(_shared))
 sys.modules.pop("gallery_bootstrap", None)
 from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
-
-# %% [markdown]
-# ### What this page finds
-#
-# The findings are stated with their computed values at the end of the
-# Validation section, after every number on the page has been computed and
-# registered; each cell in between prints its own numbers where it computes them.
 
 # %% [markdown]
 # ## The published model
@@ -186,9 +177,9 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # conversion and no conditional of any kind.** That is the paper's central claim
 # and this page checks it as a claim, not as a slogan.
 #
-# ### The two claims of the paper's own framing, which this page tests
+# ### An aim and a criticism in the paper's own framing, which this page tests
 #
-# **On parameter count**, book p. 349:
+# **On parameter count**, among *"the objectives of this model development"*, book p. 349:
 #
 # > *"In order for the model to be useful in process simulation and design
 # > calculation, it must quantitatively predict experimental data obtained under
@@ -206,10 +197,9 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # > adjustable parameter to determine when the gel effect computation is switched
 # > on - in a somewhat ad hoc fashion."*
 #
-# Both are checkable. The first by counting the fitted numbers and then exercising
-# the paper's own compression of them; the second by asking what in *this* model
-# plays the part a critical conversion plays in the others, and measuring how
-# directly it sets the answer.
+# Both are checkable. The first by counting the numbers in Table II and then
+# exercising the paper's own compression of them; the second by asking which parameter
+# of *this* model sets where the gel effect appears, and measuring how strongly.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -270,7 +260,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # *"Model Parameters Used in Fitting Experimental Data"* and Figure 13's caption
 # repeats it - *"Model parameters theta_t and theta_p chosen for the best fit of
 # experimental data"*. So `theta_t`, `theta_p` and `A` were chosen to make the
-# model match Figures 3-9, and every number this page computes from them is a
+# model match measurements, and every number this page computes from them is a
 # **consistency check on that fit and on this transcription**. The stated results
 # are the model's own output, so reproducing them is **reproduction, not
 # validation**. Nothing on this page is a comparison with a measurement, because
@@ -280,8 +270,9 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # Table II's lower loading is `0.01548` mol/L, and so are the legends of
 # Figures 4, 5 and 8 and the captions of Figures 6 and 8. **The legend of
 # Figure 3 prints `0.01584`** - the last two digits transposed - read at 3x on the
-# 300 ppi bilevel image, where the glyphs are unambiguous. Five printings against
-# one make `0.01548` the value the CSV carries, and the odd one out is recorded
+# 300 ppi bilevel image, where the glyphs are unambiguous. The other printings (also
+# the legends of Figures 6 and 10 to 13) make `0.01548` the value the CSV carries, and
+# the odd one out is recorded
 # rather than corrected. Nothing on the page depends on which is right: Table II
 # is what the model is run from.
 #
@@ -476,12 +467,9 @@ print(f"             max rel change in mu_1 = {MW_MU1_MAXREL:.6f}"
 # (50 degC) stops at about 0.86, but FIGURE 11 (70 degC) RUNS TO ABOUT 0.93 AND
 # FIGURE 12 (90 degC) TO ABOUT 0.96.  0.86 is the shortest of the three and is
 # used at all three temperatures so that the curves are compared over the same
-# interval.  Every decade fit window lies well inside it - the counts are
-# printed with the onsets below - but one reading of the onset construction, the
-# steepest-slope tangent, has its tangent point AT this edge at all six
-# conditions, and that is why it is reported separately instead of entering the
-# definitional band.
+# interval.
 X_HI = 0.86            # the shortest of the three figures' conversion ranges
+X_HI_LONG = 0.98       # a longer window, for the steepest-slope tangent only
 X_LO_FIT = 0.02        # past the radical build-up transient; see Validation
 
 
@@ -569,28 +557,18 @@ plt.show()
 # flattest point are the FIRST upward and the first downward sign change of
 # L''' after it, each a find_roots root on the whole window; a reading whose
 # feature is not in the window raises instead of falling back to a grid end.
-# THE HEADLINE LOADING IS I_0 = 0.0258 mol/L AND THE CHOICE IS STATED, NOT
-# IMPLIED.  The paper quotes ONE onset per temperature, but Figures 10-12 plot
-# BOTH loadings and the sentence names neither; 0.0258 is the loading listed
-# first in all three legends and the one Figures 16-18 plot, and that is the
-# whole basis for the choice - the paper gives no other.  What the choice costs
-# is measured below and printed beside the headline rather than left in the
-# table: the SAME construction on the 0.01548 curve of the SAME figures misses
-# the printed onsets by up to ONSET_DEV_OTHER_MAX.
+# THE HEADLINE LOADING IS I_0 = 0.0258 mol/L.  The paper quotes ONE onset per
+# temperature, Figures 10-12 plot BOTH loadings and the sentence names neither;
+# 0.0258 is listed first in all three legends and is the one Figures 16-18 plot.
+# What the choice costs is printed beside the headline.
 I0_HEADLINE, I0_OTHER = 0.0258, 0.01548
 
 # THE SEVEN READINGS.  Six are readings of "the sloped region" - four decade
 # windows and two tangents - and the seventh reads "the initial value" the other
 # way, off the post-transient plateau instead of log10 k_t^0.  An eighth,
 # `steepest`, is computed and reported but deliberately NOT in the band; the
-# reason is measured in the printout below.
-# THE 4-6-DECADE WINDOW IS IN THE BAND BECAUSE THE PAGE'S OWN EXCLUSION TEST
-# ACQUITS IT.  It is the widest-swinging reading, so leaving it out would
-# flatter the band; the only ground on
-# which this page excludes anything is that the reading is set by X_HI rather
-# than by the curve, and that test is MEASURED below - the 4-6 window's fit mask
-# ends well inside X_HI at four of the six conditions, and the band's reported
-# maximum is attained at one of those four.
+# reason is measured in the printout below.  The 4-6-decade window is the
+# widest-swinging reading and stays in: leaving it out would narrow the band.
 ONSET_READINGS = ("window24", "window13", "window35", "window46", "flattest",
                   "decade3", "plateau_L0")
 ONSET = {}
@@ -603,19 +581,19 @@ for c, cv in CURVES.items():
     o["alt_window_1_3"] = onset_window(cv["x"], cv["Lt"], L0, 1.0, 3.0)[0]
     o["alt_window_3_5"] = onset_window(cv["x"], cv["Lt"], L0, 3.0, 5.0)[0]
     o["alt_window_4_6"] = onset_window(cv["x"], cv["Lt"], L0, 4.0, 6.0)[0]
-    # WHERE THE 4-6-DECADE WINDOW'S FIT MASK ENDS.  Measured, because "the
-    # reading is set by X_HI and not by the curve" is the only ground on which
-    # this page keeps any reading out of the band, and it has to be applied to
-    # this window as well as to the steepest tangent.
-    _m46 = (cv["Lt"] <= L0 - 4.0) & (cv["Lt"] >= L0 - 6.0)
-    o["x_window_4_6_hi"] = float(cv["x"][_m46].max())
-    o["window_4_6_interior"] = bool(o["x_window_4_6_hi"] < X_HI - 1e-9)
     # the seventh reading: the "initial value" taken as the post-transient plateau
     o["alt_plateau_L0"] = onset_window(cv["x"], cv["Lt"], float(cv["Lt"][0]))[0]
     _st_ = onset_from(cv["x"], cv["Lt"], L0, "steepest")
     o["alt_steepest"] = _st_["x_onset"]
     o["steepest_x_tangent"] = _st_["x_tangent"]
-    o["steepest_at_edge"] = bool(_st_["refined"] == "edge")
+    # k_p over its initial value at that tangent point, and at the far end of
+    # the 4-6-decade window: how deep each sits in the glass-effect region
+    _kp0 = MODELS[c].kp0
+    o["steepest_kp_ratio"] = float(cv["kp"][-1]/_kp0)
+    o["w46_kp_ratio"] = float(cv["kp"][cv["Lt"] >= L0 - 6.0][-1]/_kp0)
+    # the same tangent on a window that runs to x = X_HI_LONG
+    _cvl = curve(MODELS[c], x_hi=X_HI_LONG, t_end=4*T_END[c[0]])
+    o["steepest_long"] = onset_from(_cvl["x"], _cvl["Lt"], L0, "steepest")
     _alts = [o["x_onset"], o["alt_window_1_3"], o["alt_window_3_5"],
              o["alt_window_4_6"], o["alt_flattest"], o["alt_decade3"],
              o["alt_plateau_L0"]]
@@ -624,6 +602,10 @@ for c, cv in CURVES.items():
     _six = [o["x_onset"], o["alt_window_1_3"], o["alt_flattest"],
             o["alt_decade3"], o["alt_plateau_L0"], o["alt_window_3_5"]]
     o["band_six_readings"] = float(max(_six) - min(_six))
+    # the band with the steepest-slope tangent, on this window and the longer one
+    o["band_with_steepest"], o["band_with_steepest_long"] = (
+        float(max(_alts + [s]) - min(_alts + [s]))
+        for s in (o["alt_steepest"], o["steepest_long"]["x_onset"]))
     ONSET[c] = o
 
 _st = TS.set_index("key")
@@ -646,6 +628,7 @@ ONSET_MAX_ABS_DEV = float(max(abs(v) for v in ONSET_DEV.values()))
 ONSET_DEV_OTHER_MAX = float(max(abs(v) for v in ONSET_DEV_OTHER.values()))
 ONSET_MAX_BAND = float(max(ONSET[c]["band"] for c in CONDITIONS))
 ONSET_BAND_SIX = float(max(ONSET[c]["band_six_readings"] for c in CONDITIONS))
+ONSET_BAND_STEEPEST = float(max(ONSET[c]["band_with_steepest"] for c in CONDITIONS))
 ONSET_I0_SHIFT = {TC: abs(ONSET[(TC, I0_HEADLINE)]["x_onset"]
                           - ONSET[(TC, I0_OTHER)]["x_onset"])
                   for TC in (50, 70, 90)}
@@ -673,48 +656,30 @@ print(f"  ({', '.join(f'{TC} degC {ONSET_DEV_OTHER[TC]:+.5f}' for TC in (50, 70,
 print(f"\nwidest spread over the {len(ONSET_READINGS)} readings ="
       f" {ONSET_MAX_BAND:.5f}"
       f"  ({ONSET_MAX_BAND/ONSET_MAX_ABS_DEV:.2f}x the largest miss)")
-print(f"  THE BAND IS NOT CHOSEN TO FLATTER: nothing is kept out of it that this"
-      f" page cannot exclude on\n  a measurement.")
 print(f"largest shift between the two initiator loadings ="
       f" {ONSET_I0_MAX:.5f}   <- the paper: 'initiator loading has very little"
       f" effect on both curves'")
 # THE READING THE BAND DOES NOT COVER, NAMED AND PRICED RATHER THAN OMITTED.
-ONSET_STEEPEST_MAX = float(max(ONSET[c]["alt_steepest"] for c in CONDITIONS))
-N_STEEPEST_AT_EDGE = int(sum(ONSET[c]["steepest_at_edge"] for c in CONDITIONS))
-N_W46_INTERIOR = int(sum(ONSET[c]["window_4_6_interior"] for c in CONDITIONS))
-print(f"\nTHE SAME TEST, APPLIED TO THE READING THAT WAS ADMITTED RATHER THAN"
-      f" EXCLUDED.  The 4-6-decade\nwindow gives"
-      f" {', '.join(f'{ONSET[(TC, I0_HEADLINE)]['alt_window_4_6']:.5f}' for TC in (50, 70, 90))}"
-      f" at 50/70/90 degC and is the widest-swinging reading in the\nband, so"
-      f" leaving it out would be the flattering choice - and the exclusion test"
-      f" ACQUITS it: its fit\nmask ends at"
-      f" {', '.join(f'{ONSET[c]['x_window_4_6_hi']:.4f}' for c in CONDITIONS)},"
-      f" i.e. INSIDE x = {X_HI:g} at {N_W46_INTERIOR} of the"
-      f" {len(CONDITIONS)} conditions,\nand the band's reported maximum"
-      f" {ONSET_MAX_BAND:.5f} is attained at one of those"
-      f" {N_W46_INTERIOR} - so the number\nabove is not set by the truncation"
-      f" either.  It touches the edge only at 90 degC, where the\npaper's own"
-      f" Figure 12 runs to about 0.96 and would not truncate it at all.")
-check(N_W46_INTERIOR >= 4 and ONSET[max(
-    CONDITIONS, key=lambda c: ONSET[c]["band"])]["window_4_6_interior"],
-      "the 4-6-decade window's fit mask now reaches the window edge where the band"
-    " is widest, so the reason for admitting it rather than excluding it - the"
-    " same truncation test the steepest-slope tangent fails - no longer holds")
-print(f"\nAND THE BAND IS A SPREAD OVER {len(ONSET_READINGS)} READINGS, NOT A"
-      f" BOUND OVER EVERY"
-      f" READING OF THE SENTENCE.\nThe most literal reading - the tangent at the"
-      f" STEEPEST point of the descent - gives"
+STEEPEST_KP_MAX = float(max(ONSET[c]["steepest_kp_ratio"] for c in CONDITIONS))
+W46_KP = [ONSET[c]["w46_kp_ratio"] for c in CONDITIONS]
+_xl = [ONSET[c]["steepest_long"]["x_tangent"] for c in CONDITIONS]
+_ol = [ONSET[c]["steepest_long"]["x_onset"] for c in CONDITIONS]
+print(f"\nTHE BAND IS A SPREAD OVER {len(ONSET_READINGS)} READINGS, NOT A BOUND OVER"
+      f" EVERY READING OF THE SENTENCE.\nThe tangent at the steepest point of the"
+      f" descent gives"
       f"\n  {', '.join(f'{ONSET[(TC, I0_HEADLINE)]['alt_steepest']:.5f}' for TC in (50, 70, 90))}"
-      f" at 50/70/90 degC, outside the band at every condition.  IT IS EXCLUDED"
-      f"\n  FOR A MEASURED REASON: its tangent point sits at x = {X_HI:g}, the"
-      f" right edge of this page's\n  own window, at {N_STEEPEST_AT_EDGE} of the"
-      f" {len(CONDITIONS)} conditions - so that reading is set by where the"
-      f" curve is\n  TRUNCATED and not by the curve.  Figures 11 and 12 run"
-      f" further right than Figure 10 does,\n  so the paper's own plots would"
-      f" not place it there.")
-check(all(ONSET[c]["steepest_at_edge"] for c in CONDITIONS),
-      "the steepest-slope tangent no longer sits at the window edge, so the stated"
-    " reason for keeping it out of the definitional band no longer holds")
+      f" at 50/70/90 degC, above every reading in the band.  It is left out because"
+      f"\n  its tangent point, x = {X_HI:g}, lies in the glass-effect region, where k_p"
+      f" is at most {STEEPEST_KP_MAX:.4f} of\n  k_p0, and not on the slope behind the"
+      f" bend.  On a window up to x = {X_HI_LONG:g} the point moves to\n  x ="
+      f" {min(_xl):.2f} to {max(_xl):.2f} and gives {min(_ol):.2f} to {max(_ol):.2f}.")
+print(f"  The far end of the 4-6-decade window reaches that region too (k_p"
+      f" {min(W46_KP):.4f} to {max(W46_KP):.4f} of k_p0);\n  it stays in."
+      f"  The choice matters: without that window the band would be {ONSET_BAND_SIX:.5f},"
+      f"\n  and with the steepest-slope tangent {ONSET_BAND_STEEPEST:.5f}.")
+check(STEEPEST_KP_MAX < 0.05 and all(
+    ONSET[c]["steepest_long"]["refined"] == "root" for c in CONDITIONS),
+      "the stated reason for leaving the steepest-slope tangent out no longer holds")
 check(ONSET[(50, I0_HEADLINE)]["x_onset"] < ONSET[(70, I0_HEADLINE)]["x_onset"]
         < ONSET[(90, I0_HEADLINE)]["x_onset"],
       "the printed trend with T is not reproduced")
@@ -757,14 +722,10 @@ for c in CONDITIONS:
     print(f"  {c[0]:2d} degC, I0 = {c[1]:<8g}  t-route {ONSET[c]['x_onset']:.6f}"
           f"   x-route {ONSET_X_ROUTE[c]:.6f}   rel below 1e-10 (here {ONSET_TWO_ROUTE[c]:.1e})")
 
-# WHAT THAT RESIDUAL MEASURES, AND WHAT IT DOES NOT.  It is NOT the arithmetic
-# floor of the onset.  lambda_0(x) sits on a strongly attracting manifold, so
-# two integrations of the same equations converge onto the same log k_t(x)
-# whatever path they took to get there; the residual therefore prices the
-# ATTRACTOR - that both parametrisations land on the same constitutive curve -
-# and not the accuracy of either integration.  The floor that does limit the
-# printed digits is the RESAMPLING of that curve onto a uniform grid in x, and
-# it is measured here instead of assumed.
+# That residual is NOT the arithmetic floor of the onset.  lambda_0(x) sits on a
+# strongly attracting manifold, so it prices the ATTRACTOR and not the accuracy of
+# either integration.  The floor that limits the printed digits is the RESAMPLING of
+# the curve onto a uniform grid in x, measured here.
 ONSET_NX = [2001, 4001, 8001, 16001]
 ONSET_NX_VALS = {}
 for TC in (50, 70, 90):
@@ -892,12 +853,9 @@ T_GP_BAND_LO, T_GP_BAND_HI = float(_lo), float(_hi)
 Q_IMPLIED = implied_exponent(A3, T_GP)
 
 
-# WHAT THE 17.4x IS A FUNCTION OF, AND WHAT SURVIVES ITS BEING ONE.  The gain is
-# a strong function of T_gp, and this page has already shown that the three
-# printed A values cannot determine T_gp.  So the gain is evaluated at the two
-# ENDS of the admissible interval as well as at the printed 114 - four exact
-# evaluations, no extremum claimed - and beside two OTHER two-parameter,
-# non-nested regressors on the same three points.
+# The gain is a strong function of T_gp, which three A values cannot determine: it is
+# evaluated at the two ENDS of the admissible interval too, and beside two OTHER
+# two-parameter, non-nested regressors on the same three points.
 def _gain_at(Tg):
     u = (TC3 - Tg)**2
     Xg = np.vstack([np.ones_like(u), u]).T
@@ -1045,12 +1003,53 @@ for c in CONDITIONS:
           f" [{k['x_up_from']:.5f}, {k['x_up_to']:.5f}]"
           f"   onset {ONSET[c]['x_onset']:.5f} inside: "
           f"{k['x_up_from'] < ONSET[c]['x_onset'] < k['x_up_to']}")
+CONCAVE_50 = CONCAVE[(50, 0.0258)]["x_up_from"]
 CONCAVE_LOW_MAX = float(max(CONCAVE[c]["x_up_from"] for c in CONDITIONS))
 CONCAVE_ONSET_MARGIN = float(min(ONSET[c]["x_onset"] - CONCAVE[c]["x_up_from"]
                                  for c in CONDITIONS))
 
+# WHAT MAKES THE FIRST PART CONCAVE DOWN: one cause of a falling rate held constant
+# at a time, and the start of the concave-up part read again.
+def concave_from(c, held=None, fac=1.0):
+    """x > X_LO_FIT where d2x/dt2 turns positive; None when it is positive from there on.
+
+    held = "initiator" drops k_d I from eq. 10, "monomer" sets (1 - x) of eq. 11 to 1.
+    """
+    m = Chiu(*c, theta_t=fac*MODELS[c].theta_t)
+    rhs = m.rhs
+
+    def rhs_held(t, y):
+        d = rhs(t, y)
+        if held == "initiator":
+            d[0] += m.kd*y[0]
+        elif held == "monomer":
+            d[1] /= 1.0 - min(max(y[1], 0.0), 1.0 - 1e-12)
+        return d
+
+    m.rhs = rhs_held
+    s = m.solve(T_END[c[0]], x_stop=0.6)
+    tg = np.linspace(0.5, s.t[-1], 40001)
+    cs = CubicSpline(tg, s.sol(tg)[1])
+    up = [float(cs(t)) for t, sg in model_roots(cs.derivative(2), tg[0], tg[-1], 40001)
+          if sg > 0 and cs(t) > X_LO_FIT]
+    return up[0] if up else None
+
+
+print("\nstart of the concave-up part in x, I0 = 0.0258 mol/L:\n")
+print(f"{'T':>4} {'full model':>11} {'initiator held':>15} {'monomer held':>13}")
+HELD = {}
+for TC in (50, 70, 90):
+    HELD[TC] = [concave_from((TC, 0.0258), h) for h in ("initiator", "monomer")]
+    print(f"{TC:4d} {CONCAVE[(TC, 0.0258)]['x_up_from']:11.5f} "
+          + " ".join(f"{'from 0.02 on' if v is None else format(v, '.3g'):>14}"
+                     for v in HELD[TC]))
+print("  -> monomer consumption, the cause the paper names for a switched curve, makes most of it; initiator"
+      "\n     decay adds a smaller part, largest at 90 degC.")
+check(HELD[50][1] is None and HELD[70][1] is None
+      and HELD[90][1] < HELD[90][0] < CONCAVE[(90, 0.0258)]["x_up_from"])
+
 # THE COUNTERFACTUAL: the same model with the diffusion terms switched on only
-# at a critical conversion - what the paper says the alternatives do.
+# at a critical conversion, the case the paper describes on book p. 353.
 X_CRIT = 0.30
 _sw = Chiu(50, 0.0258, switch_xc=X_CRIT)
 _cs_sw, _tg_sw, _d2_sw, _ = concavity(_sw, T_END[50])
@@ -1060,7 +1059,22 @@ SWITCH_D2_MAX_PRE = float(np.max(_d2_sw[_pre]))
 SWITCH_FRAC_CONCAVE_DOWN = float(np.mean(_d2_sw[_pre] < 0))
 _post = (_xs_sw > X_CRIT + 0.01) & (_xs_sw < 0.6)
 SWITCH_D2_MIN_POST = float(np.min(_d2_sw[_post]))
-# the slope discontinuity the switch creates in log k_t at x_c.
+
+
+# The same at 90 degC, switched at the onset found above.
+def switch_90(x_c):
+    """Largest d2x/dt2 at 90 degC over 0.05 < x < x_c - 0.01: switched curve, published curve."""
+    out = []
+    for m in (Chiu(90, 0.0258, switch_xc=x_c), MODELS[(90, 0.0258)]):
+        cs, tg, d2, _ = concavity(m, T_END[90])
+        x = cs(tg)
+        out.append(float(np.max(d2[(x > 0.05) & (x < x_c - 0.01)])))
+    return out
+
+
+X_CRIT_90 = 0.44
+SWITCH90_D2_MAX_PRE, PUBLISHED90_D2_MAX_PRE = switch_90(X_CRIT_90)
+# the gap between k_t^0 and the published k_t at x_c.
 # BOTH FACTORS ARE EVALUATED AT x_c EXACTLY.  lambda_0 is taken from the dense
 # BDF solution at the ROOT of x(t) = x_c, not at the nearest point of the
 # resampling grid: on the 4001-point grid the nearest point to 0.30 is 0.29993,
@@ -1086,19 +1100,21 @@ print(f"  over 0.05 < x < {X_CRIT - 0.01:g} the largest d2x/dt2 is"
       f" samples are negative")
 print(f"  -> concave DOWN throughout the pre-switch portion, which is exactly"
       f" what the paper says")
-print(f"  and log10 k_t jumps by {SWITCH_LOGKT_JUMP:.6f} at the switch, a"
-      f" discontinuity the published\n     model does not have anywhere:"
-      f" eq. 31 and 32 carry no branch at all.")
+print(f"  the gap between k_t^0 and the published k_t at x = {X_CRIT:g} is"
+      f" {SWITCH_LOGKT_JUMP:.6f} of a decade")
 print(f"     (both factors at x_c = {X_CRIT:g} exactly: lambda_0 = {_P:.10e}"
       f" mol/L, root-found at t = {_T_AT_XC:.6f} min)")
 print(f"\nIN THE PUBLISHED MODEL the conversion curve is concave DOWN below"
-      f" x = {CONCAVE_LOW_MAX:.5f}\n(initiator depletion, before diffusion"
-      f" limitation takes over) and concave UP from there\nto the sharp rise."
-      f"  The paper's sentence is about the portion 'preceding the sharp rise'"
-      f"\nand every onset sits inside the concave-up window, by at least"
-      f" {CONCAVE_ONSET_MARGIN:.5f} in x - but the\nmodel's pre-gel curve is"
-      f" NOT concave upward everywhere, and the paper does not say it is.")
+      f" x = {CONCAVE_50:.5f}\nat 50 degC and below x = {CONCAVE_LOW_MAX:.5f} at"
+      f" 90 degC (monomer depletion, before diffusion limitation\ntakes over), and"
+      f" concave UP from there to the sharp rise.  Every onset sits inside the"
+      f"\nconcave-up window, by at least {CONCAVE_ONSET_MARGIN:.5f} in x.  At 90 degC"
+      f" the sign of the curvature thus does\nnot show a switch before x ="
+      f" {CONCAVE_LOW_MAX:.5f}.  It does show one at the onset, x_c = {X_CRIT_90:g}: the"
+      f" largest\nd2x/dt2 before the switch is {SWITCH90_D2_MAX_PRE:.3e} on the switched"
+      f" curve and {PUBLISHED90_D2_MAX_PRE:+.3e} on\nthe published one.")
 check(SWITCH_D2_MAX_PRE < 0 < CONCAVE_ONSET_MARGIN)
+check(SWITCH90_D2_MAX_PRE < 0 < PUBLISHED90_D2_MAX_PRE)
 
 # %%
 # ---- "only a small number of adjustable parameters" (book p. 349) -----------
@@ -1108,12 +1124,12 @@ N_DISTINCT = int(T2.theta_t_min.nunique() + T2.theta_p_min.nunique()
 N_NAMED = 4                      # theta_t, theta_p, A, B - the paper's own count
 print(f"the paper names {N_NAMED} adjustable parameters (book p. 352: 'the"
       f" remaining four model\nparameters, theta_t, theta_p, A, and B').  Table"
-      f" II fits {N_DISTINCT} DISTINCT NUMBERS across"
+      f" II holds {N_DISTINCT} DISTINCT NUMBERS across"
       f"\n{N_COND} experimental conditions:"
       f" {T2.theta_t_min.nunique()} theta_t (one per condition),"
       f" {T2.theta_p_min.nunique()} theta_p and {T2.A.nunique()} A (one per"
-      f" temperature),\n{T2.B.nunique()} B (global) -"
-      f" {N_DISTINCT/N_COND:.4f} fitted numbers per condition.")
+      f" temperature),\n{T2.B.nunique()} B, which the paper fixes"
+      f" at 0.03 for all temperatures (p. 355).")
 
 # THE PAPER'S OWN COMPRESSION: Figures 13 and 15 turn those 13 into a smaller
 # set.  "Figures 13 and 15 provide an effective means to estimate all the model
@@ -1181,9 +1197,7 @@ print(f"\n  AND ON THE ANSWER, WHICH IS WHERE THE CLAIM GETS ITS TEETH: the"
       f" two Arrhenius lines reproduce only to"
       f" {TH_T_SHARED_MAXREL:.4%}.")
 
-# HOW DIRECTLY DOES A KNOB SET THE ONSET?  A switched model's x_c IS the onset,
-# by construction: d(onset)/d(x_c) = 1.  Here the nearest thing to an onset knob
-# is theta_t, and its leverage is measured rather than argued.
+# WHICH PARAMETER SETS THE ONSET?  theta_t does, and its leverage is measured.
 _c0 = (50, 0.0258)
 _m0 = MODELS[_c0]
 _pert, _pert_flat = [], []
@@ -1195,16 +1209,9 @@ for fac in (0.5, 2.0):
                               "flattest"))
 check(_pert[1] < ONSET[_c0]["x_onset"] < _pert[0],
       "the onset is not monotone in theta_t")
-# THE GUARD THAT MATTERS IS THIS SECOND ONE.  The assertion above exercises
-# onset_window, which is derivative-free and has no curvature-feature
-# selection, so it cannot detect a construction that picks the glass-effect
-# feature.  The construction that can is onset_from, and it is asserted
-# monotone here, on the same three parameter sets.
-# THE SAME CONSTRUCTION AT THE PERTURBATION LADDER'S OWN RESOLUTION.  The
-# triples above are built at nx = 2001 while ONSET is built at nx = 4001, so the
-# tabulated-theta_t tangent is computed at BOTH resolutions here and the
-# monotonicity is asserted at both.  The 2e-5 between them is the resampling
-# floor this page measures elsewhere, not a disagreement between constructions.
+# onset_window is derivative-free and cannot pick the wrong curvature feature;
+# onset_from can, so its monotonicity is checked too, at the ladder's nx = 2001 and
+# at the page's nx = 4001.
 _cv0 = curve(_m0, nx=2001)
 FLAT_TABULATED_2001 = onset_x(_cv0["x"], _cv0["Lt"],
                               float(np.log10(_m0.kt0)), "flattest")
@@ -1218,23 +1225,13 @@ print(f"\n  MONOTONICITY IN theta_t, ASSERTED ON BOTH CONSTRUCTIONS at half, one
       f" {_pert[0]:.5f} > {ONSET[_c0]['x_onset']:.5f} > {_pert[1]:.5f};"
       f"\n  flattest-point tangent {_pert_flat[0]:.5f} >"
       f" {ONSET[_c0]['alt_flattest']:.5f} > {_pert_flat[1]:.5f}.")
-print(f"  READ THE MIDDLE ENTRIES AT THE SAME RESOLUTION BEFORE COMPARING THEM."
-      f"  The two outer\n  values above come from nx = 2001 curves and"
-      f" {ONSET[_c0]['alt_flattest']:.5f} from the nx = 4001 curve the rest of"
-      f" this\n  page uses; the SAME tangent construction at nx = 2001 gives"
-      f" {FLAT_TABULATED_2001:.5f}, and the\n"
-      f"  {abs(ONSET[_c0]['alt_flattest'] - FLAT_TABULATED_2001):.1e} between the"
-      f" two lines is this page's own\n  resampling floor and not a"
-      f" disagreement between the constructions.")
+print(f"  (The outer values come from nx = 2001 curves; there the middle tangent"
+      f" gives {FLAT_TABULATED_2001:.5f}.)")
 D_ONSET_D_DECADE = float((_pert[1] - _pert[0])/(np.log10(2.0) - np.log10(0.5)))
-print(f"\n  LEVERAGE OF THE NEAREST THING TO AN ONSET KNOB: halving and doubling"
-      f" theta_t at 50 degC\n  moves the onset from {_pert[0]:.5f} to"
-      f" {_pert[1]:.5f}, i.e. {D_ONSET_D_DECADE:+.5f} in conversion per DECADE"
-      f" of\n  theta_t.  A prescribed critical conversion moves the onset by"
-      f" 1.0 per unit of itself, by\n  construction.  That ratio -"
-      f" {abs(1.0/D_ONSET_D_DECADE):.4f} decades of theta_t per unit of onset -"
-      f" is the page's\n  quantitative answer to whether this model has merely"
-      f" renamed the switch.")
+print(f"\n  LEVERAGE OF theta_t: halving and doubling it at 50 degC moves the onset from"
+      f" {_pert[0]:.5f} to\n  {_pert[1]:.5f}, i.e. {D_ONSET_D_DECADE:+.5f} in"
+      f" conversion per DECADE of theta_t.  The model removes the switch,\n  not the"
+      f" fitted parameter that sets where the gel effect appears.")
 
 
 # %% [markdown]
@@ -1268,8 +1265,9 @@ print(f"\n  LEVERAGE OF THE NEAREST THING TO AN ONSET KNOB: halving and doubling
 # %%
 # ---- the moment equations, checked against the chain-length equations -------
 # eq. 12-17 are eq. 4a, 4b and 5 summed over n with weights n^0, n^1, n^2.  That
-# is an IDENTITY, and it is checked here on an explicit finite population rather
-# than argued: a seeded random P_1..P_N and M_1..M_N with a zero tail, so the
+# is an IDENTITY once eq. 5, printed for n >= 2, is extended to n = 1 (the paper
+# assumes long chains, book p. 350), and it is checked here on an explicit finite
+# population rather than argued: a seeded random P_1..P_N and M_1..M_N with a zero tail, so the
 # telescoping and convolution boundary terms vanish exactly.
 # moment_identity(N, ktc, seed, break_term, support) is in model.py.
 MOMENT_ID_KTC0, _lhs0, _rhs0 = moment_identity(ktc=0.0)
@@ -1296,16 +1294,9 @@ print(f"  convolution truncation violated    : {MOMENT_ID_TRUNC:.3e}"
       f"   <- the companion that DOES depend on")
 print(f"                                        the population, and moves"
       f" with it")
-print(f"\nWHAT IS INERT IN THE PAPER'S OWN CALCULATION: Table I sets k_tc = 0,"
-      f" so the combination\nterms of eq. 5, 15, 16 and 17 - every term"
-      f" carrying k_tc - are never exercised by any\ncondition the paper"
-      f" reports.  They are exercised HERE, with a k_tc that is not printed\n"
-      f"anywhere in the paper, purely so that the transcription of those terms"
-      f" is tested; no\nconversion, radical concentration or molecular weight"
-      f" on this page uses a non-zero k_tc.\nThe paper states the consequence"
-      f" itself (book p. 352): 'Note that termination by\nrecombination is"
-      f" ignored in the calculation, so the molecular weight predictions will"
-      f" be\nunderestimated.'")
+print(f"\nTable I sets k_tc = 0, so no condition the paper reports exercises the"
+      f" k_tc terms of\neq. 5, 15, 16 and 17.  They are exercised HERE only, with a"
+      f" k_tc printed nowhere, to test\ntheir transcription.")
 # both residuals are registered as bounds (identity, 1e-14) in the claims cell
 
 # %%
@@ -1343,6 +1334,10 @@ print(f"  1 - K_22/K_exact         = {EQ22_REL_SYM}   <- exactly r_m/r_D")
 print(f"  eq. 24 residual (symbolic {EQ24_RESID}), evaluated: {EQ24_RESID_F:.3e}")
 print(f"  eq. 26 residual (symbolic {EQ26_RESID}), evaluated: {EQ26_RESID_F:.3e}")
 check(sp.simplify(EQ22_REL_SYM - rm/rD) == 0)
+# the same chain with the exact K: eq. 26 keeps its form, theta_t -> (1 - r_m/r_D) theta_t
+_Cm_ex = sp.solve(sp.Eq(K_EXACT_SYM, sp.Rational(4, 3)*sp.pi*rm**3*kt0s*Cm*Cb), Cm)[0]
+check(sp.simplify(Cb/(kt0s*_Cm_ex) - (1/kt0s + (1 - rm/rD)*rm**2*Cb/(3*D))) == 0)
+print("  exact K in eq. 23-26    : 1/k_t = 1/k_t0 + (1 - r_m/r_D) r_m^2 C_b/(3 D)")
 check(EQ24_RESID == 0 and EQ26_RESID == 0)
 
 
@@ -1405,18 +1400,10 @@ print(f"\n  eq. 21 says 4 pi r^2 D dC/dr is the SAME CONSTANT at every radius;"
       f" {BVP_K_SPREAD_REL:.1e}) across all {BVP_N[-1] + 1} faces.")
 
 # ---- eq. 22 PRICED AGAINST THE FLUX THE DISCRETE SOLUTION CARRIES ------------
-# THE COMPARISON IS K_mid, NOT K_exact, AND THAT IS THE WHOLE POINT.  K_mid is
-# 4 pi r^2 D dC/dr read off the SOLVED profile at the middle face - it exists
-# only because construct_grad, construct_div(nu=2) and the solve produced it.
-# K_exact and K_approx are both closed-form scalars, so 1 - K_approx/K_exact is
-# the algebraic identity 1 - r_m(1/r_m - 1/r_D) = r_m/r_D evaluated in floating
-# point: it returns round-off with nu = 0, with two cells, and with no pymrm in
-# the room at all.  It is neither a pymrm BVP result nor a second route: the
-# identity is already proved symbolically in the cell above, and evaluating it
-# twice is one route, not two.  What the BVP can genuinely test is whether the
-# flux the OPERATORS compute agrees with the closed form well enough to price
-# eq. 22 - so that is what is measured, on a refinement ladder, with the
-# observed order reported.
+# K_mid is 4 pi r^2 D dC/dr read off the SOLVED profile at the middle face.  K_exact
+# and K_approx are closed-form scalars: 1 - K_approx/K_exact is the identity proved
+# in the cell above and would come out right with nu = 0 too.  What the BVP can test
+# is whether the flux the OPERATORS compute prices eq. 22, on a refinement ladder.
 RATIOS = [0.5, 0.2, 0.1, 0.05, 0.01]
 EQ22_N = [400, 800, 1600, 3200, 6400]
 
@@ -1469,14 +1456,9 @@ print(f"    WHERE THE MAXIMUM SITS: it is attained at r_m/r_D ="
       f" ladder, so this metric is\n    in effect the discretisation error of"
       f" ONE of the {len(RATIOS)} geometries.  The other four are"
       f" printed\n    beside it above and none of them is hidden by the max.")
-print(f"\n  THE PAPER PRINTS NO NUMBER FOR r_m OR r_D ANYWHERE, so the size of"
-      f" this correction\n  cannot be evaluated for PMMA from this paper.  The"
-      f" search behind that: the only\n  quantity in which r_m appears at all is"
-      f" theta_t = r_m^2/(3 D_0) (eq. 27), which is fitted as\n  a whole;"
-      f" `pdftotext` over PDF pages 1-9 - the pages whose running heads name this"
-      f"\n  article - returns r_m only in the derivation of eq. 21-27 on book"
-      f" pp. 351-352 and in the\n  caption of Figure 2, never beside a numeral,"
-      f" and every one of those nine pages was\n  also read as an image.")
+print(f"\n  THE PAPER PRINTS NO NUMBER FOR r_m OR r_D ANYWHERE (text search and page"
+      f" images of all its\n  pages), so the size of this correction cannot be"
+      f" evaluated for PMMA from this paper.")
 check(EQ22_MAXDEV < 1e-4 and EQ22_ORDER > 1.5,
       "the discrete flux no longer converges onto eq. 22's exact r_m/r_D error")
 
@@ -1709,6 +1691,8 @@ METRICS = {
     "onset_max_abs_dev": ONSET_MAX_ABS_DEV,
     "onset_dev_other_loading_max": ONSET_DEV_OTHER_MAX,
     "onset_definition_band_max": ONSET_MAX_BAND,
+    "steepest_kp_ratio_max": STEEPEST_KP_MAX,
+    "onset_band_with_steepest_max": ONSET_BAND_STEEPEST,
     "onset_two_route_max_rel": ONSET_TWO_ROUTE_MAX,
     "onset_resample_floor_max_rel": ONSET_RESAMPLE_FLOOR,
     "onset_i0_shift_max": ONSET_I0_MAX,
@@ -1735,9 +1719,13 @@ METRICS = {
     "qssa_lam0_ratio_other_max": QSSA_OTHER_MAX,
     "qssa_conv_max_dev_50C": QSSA[(50, 0.0258)]["max_dx"],
     # --- the switch
+    "concave_up_50C": CONCAVE_50,
     "concave_up_lower_x_max": CONCAVE_LOW_MAX,
+    "concave_up_90C_initiator_held": round(HELD[90][0], 4),   # the crossing is resolved to about 1e-5
+    "concave_up_90C_monomer_held": round(HELD[90][1], 4),
     "concave_onset_margin_min": CONCAVE_ONSET_MARGIN,
     "switch_d2x_max_pre": SWITCH_D2_MAX_PRE,
+    "switch_d2x_max_pre_90C": SWITCH90_D2_MAX_PRE,
     "switch_logkt_jump": SWITCH_LOGKT_JUMP,
     # --- parameter compression
     "compress_theta_t_max_rel": TH_T_SHARED_MAXREL,
@@ -1762,6 +1750,7 @@ METRICS = {
     "mw_approx_pre_onset_max": MW_PRE_MAX,
     "mw_approx_post_onset_max": MW_POST_MAX,
     "xlim_50C": XLIM_50,
+    "xlim_50C_time_min": XLIM[(50, 0.0258)][1],
     "xlim_monotone_margin": XLIM_MARGIN,
     "i0_dlogkt_max": I0_DLT_MAX,
     "ln10_onset_shift": LN10_ONSET_SHIFT,
@@ -1786,7 +1775,6 @@ DERIVED = {
                                           / g("onset_max_abs_dev")),
     "onset_compressed_over_max_dev": lambda g: (g("onset_compressed_shift_max")
                                                 / g("onset_max_abs_dev")),
-    "theta_t_decades_per_unit_onset": lambda g: abs(1.0/g("onset_per_decade_theta_t")),
     "dE_theta_t_mean_kcal": lambda g: 0.5*(g("dE_theta_t_0258_kcal")
                                            + g("dE_theta_t_01548_kcal")),
 }
@@ -1794,7 +1782,6 @@ DERIVED_INPUTS = {
     "onset_other_over_headline": ("onset_dev_other_loading_max", "onset_max_abs_dev"),
     "onset_band_over_max_dev": ("onset_definition_band_max", "onset_max_abs_dev"),
     "onset_compressed_over_max_dev": ("onset_compressed_shift_max", "onset_max_abs_dev"),
-    "theta_t_decades_per_unit_onset": ("onset_per_decade_theta_t",),
     "dE_theta_t_mean_kcal": ("dE_theta_t_0258_kcal", "dE_theta_t_01548_kcal"),
 }
 for k_, f_ in DERIVED.items():
@@ -2133,6 +2120,8 @@ def _method_rows():
                     1.0/(1.0/m.kt0 + m.theta_t*P/g)))}
     add("the counterfactual switched at x_c = 0.45 instead of 0.30", _switch_other_xc,
         ('switch_d2x_max_pre', 'switch_logkt_jump'))
+    add("the 90 degC counterfactual switched at x_c = 0.60 instead of 0.44",
+        lambda: {"switch_d2x_max_pre_90C": switch_90(0.60)[0]}, ('switch_d2x_max_pre_90C',))
 
     def _moment_break():
         return {"moment_identity_max_rel": moment_identity(ktc=0.0,
@@ -2225,14 +2214,16 @@ def _method_rows():
         ('mw_approx_post_onset_max', 'mw_approx_pre_onset_max'))
 
     def _xlim_floor():
-        vals = {c: limiting_conversion(MODELS[c], T_END_LONG[c[0]], frac=1e-2)[0]
+        lims = {c: limiting_conversion(MODELS[c], T_END_LONG[c[0]], frac=1e-2)
                 for c in CONDITIONS}
+        vals = {c: v[0] for c, v in lims.items()}
         return {"xlim_50C": vals[(50, 0.0258)],
+                "xlim_50C_time_min": lims[(50, 0.0258)][1],
                 "xlim_monotone_margin": float(min(
                     vals[(70, 0.0258)] - vals[(50, 0.0258)],
                     vals[(90, 0.0258)] - vals[(70, 0.0258)]))}
     add("limiting-conversion threshold 1e-3 -> 1e-2 of the peak rate", _xlim_floor,
-        ('xlim_50C', 'xlim_monotone_margin'))
+        ('xlim_50C', 'xlim_50C_time_min', 'xlim_monotone_margin'))
 
     def _i0_window():
         v_t = v_p = 0.0
@@ -2354,7 +2345,7 @@ def _method_rows():
 
     def _concave_theta():
         """concavity recomputed with theta_t doubled - the parameter that sets
-        WHERE diffusion limitation takes over from initiator depletion, which is
+        WHERE diffusion limitation takes over from monomer depletion, which is
         precisely the conversion at which d2x/dt2 changes sign."""
         lo, mg = 0.0, np.inf
         for c in CONDITIONS:
@@ -2363,9 +2354,28 @@ def _method_rows():
             xs = [float(cs(t)) for t in sgn]
             lo = max(lo, xs[0])
             mg = min(mg, ONSET[c]["x_onset"] - xs[0])
-        return {"concave_up_lower_x_max": lo, "concave_onset_margin_min": mg}
+            if c == (50, 0.0258):
+                x50 = xs[0]
+        return {"concave_up_lower_x_max": lo, "concave_onset_margin_min": mg,
+                "concave_up_50C": x50}
     add("concavity recomputed with theta_t doubled", _concave_theta,
-        ('concave_onset_margin_min', 'concave_up_lower_x_max'))
+        ('concave_onset_margin_min', 'concave_up_50C', 'concave_up_lower_x_max'))
+
+    def _held_theta():
+        return {f"concave_up_90C_{h}_held": concave_from((90, 0.0258), h, fac=0.5)
+                for h in ("initiator", "monomer")}
+    add("initiator or monomer held constant at 90 degC, theta_t halved", _held_theta,
+        ('concave_up_90C_initiator_held', 'concave_up_90C_monomer_held'))
+
+    def _kp_ratio_080():
+        return {"steepest_kp_ratio_max": float(max(np.interp(
+            0.80, cv["x"], cv["kp"])/MODELS[c].kp0 for c, cv in CURVES.items()))}
+    add("k_p/k_p0 read at x = 0.80 instead of at the steepest tangent", _kp_ratio_080,
+        ('steepest_kp_ratio_max',))
+    add("the steepest-slope tangent taken on the window up to x = 0.98",
+        lambda: {"onset_band_with_steepest_max": float(max(
+            ONSET[c]["band_with_steepest_long"] for c in CONDITIONS))},
+        ('onset_band_with_steepest_max',))
 
     def _concave_kp0():
         """concavity recomputed on a 2 % larger k_p0."""
@@ -2710,20 +2720,19 @@ print("\n  ONE OF THE SEVEN IS THE FIRST ROUTE DELIBERATELY BROKEN (the"
 # onset_resample_floor_max_rel says the resampling grid moves them in the
 # sixth.  The notebook's own prose is written from the computed values below.
 SAYS = {
-    "onset_x_50C": ["0.25516"], "onset_x_70C": ["0.34838"],
-    "onset_x_90C": ["0.44034"],
+    "onset_x_50C": ["0.25516", "0.26"], "onset_x_70C": ["0.34838", "0.35"],
+    "onset_x_90C": ["0.44034", "0.44"],
     "onset_dev_50C": ["-0.00484"], "onset_dev_70C": ["-0.00162"],
-    "onset_dev_90C": ["-0.00966"], "onset_max_abs_dev": ["0.00966"],
-    "onset_dev_other_loading_max": ["0.03126"],
+    "onset_dev_90C": ["-0.00966"], "onset_max_abs_dev": ["0.00966", "0.01"],
+    "onset_dev_other_loading_max": ["0.03126", "0.03"],
     "onset_other_over_headline": ["3.24"],
-    "onset_definition_band_max": ["0.09009"],
+    "onset_definition_band_max": ["0.09009", "0.09"],
     "onset_band_over_max_dev": ["9.33"],
     "onset_two_route_max_rel": ["below 1e-10"],
     "onset_resample_floor_max_rel": ["1.311e-05"],
     "onset_compressed_shift_max": ["0.01633"],
     "onset_compressed_over_max_dev": ["1.691"],
     "onset_per_decade_theta_t": ["-0.21735"],
-    "theta_t_decades_per_unit_onset": ["4.601"],
     "qss_start_max_rel": ["7.36e-06"],
     "dE_theta_t_0258_kcal": ["34.908161"], "dE_theta_t_01548_kcal": ["34.516600"],
     "dE_theta_t_mean_kcal": ["34.712380"],
@@ -2740,7 +2749,10 @@ SAYS = {
     "qssa_lam0_ratio_50C": ["3.5176"], "qssa_conv_max_dev_50C": ["0.038611"],
     "qssa_n_above_2": ["3"],
     "concave_up_lower_x_max": ["0.30643"], "concave_onset_margin_min": ["0.129"],
-    "switch_d2x_max_pre": ["-1.391e-06"], "switch_logkt_jump": ["0.760194"],
+    "switch_d2x_max_pre": ["-1.391e-06"], "concave_up_50C": ["0.0841"],
+    "concave_up_90C_initiator_held": ["0.2607"],
+    "concave_up_90C_monomer_held": ["0.0375"], "steepest_kp_ratio_max": ["0.0485"],
+    "onset_band_with_steepest_max": ["0.22"], "switch_d2x_max_pre_90C": ["-8.5e-04"],
     "compress_theta_t_max_rel": ["0.188281", "18.8281 %"],
     "compress_theta_p_max_rel": ["0.083695", "8.3695 %"], "compress_A_max_rel": ["0.000882", "0.0882 %"],
     "n_named_params": ["4"], "n_fitted_distinct": ["13"], "n_conditions": ["6"],
@@ -2752,7 +2764,7 @@ SAYS = {
     "bvp_K_spread_rel": ["less than 1e-8"], "bvp_order": ["1.7483"],
     "march_order": ["1.0277"], "march_err_finest": ["2.12e-05"],
     "mw_reconstruction_x_maxdiff": ["less than 1e-10"],
-    "xlim_50C": ["0.95535"], "xlim_monotone_margin": ["0.011165"],
+    "xlim_50C": ["0.95535"], "xlim_50C_time_min": ["1068"], "xlim_monotone_margin": ["0.011165"],
 }
 for k_, lits in SAYS.items():
     for lit in lits:
@@ -2775,8 +2787,9 @@ display(Markdown(f"""
 ### What this page finds
 
 **The paper's own onset construction, reconstructed and computed.** Book p. 354
-defines the onset of the gel effect as the intersection of a line extrapolated
-from *"the sloped region"* of the `log k_t` curve with *"the initial value"*, and
+extrapolates *"the sloped region"* of the `log k_t` curve to *"the initial value"*
+and says that the intersection *"gives a qualitative impression of the 'onset' of
+gel effect"*; p. 353 calls onset *"only a convenient phrase"*. The paper then
 states the answers: *"This intersection occurs around a conversion level of 0.26
 for 50 °C, 0.35 for 70 °C, and 0.45 for 90 °C."* Reconstructed as a
 least-squares line over the decades `L_0-2` to `L_0-4` and extrapolated to
@@ -2803,15 +2816,14 @@ readings (decade windows and tangents of *"the sloped region"*, and one reading 
 spread over those readings and not a bound over every reading of the
 sentence**: the tangent at the steepest point of the descent gives
 {_on[50]['alt_steepest']:.5f}, {_on[70]['alt_steepest']:.5f} and
-{_on[90]['alt_steepest']:.5f} and lies outside it. It is excluded for a measured
-reason: its tangent point sits at `x = {X_HI:g}`, the right edge of this page's
-window, at {N_STEEPEST_AT_EDGE} of the {len(CONDITIONS)} conditions, so that
-reading is set by where the curve is truncated rather than by the curve. The
-same test applied to the widest-swinging reading kept in, the 4-6-decade window
-({_on[50]['alt_window_4_6']:.5f}, {_on[70]['alt_window_4_6']:.5f},
-{_on[90]['alt_window_4_6']:.5f}), passes: its fit mask ends inside
-`x = {X_HI:g}` at {N_W46_INTERIOR} of the {len(CONDITIONS)} conditions,
-including the condition at which the band is widest.
+{_on[90]['alt_steepest']:.5f}. It is left out because its tangent point lies in the
+glass-effect region, where `k_p` is at most {M['steepest_kp_ratio_max']:.4f} of its
+initial value, and not on the slope behind the bend; on a window up to
+`x = {X_HI_LONG:g}` it moves to `x = {min(_xl):.2f}` to {max(_xl):.2f} and gives
+{min(_ol):.2f} to {max(_ol):.2f}. The far end of the 4-6-decade window reaches that
+region too; that reading is kept. The choice matters: without that window the band would be
+{ONSET_BAND_SIX:.5f}, and with the steepest-slope tangent it would be
+{M['onset_band_with_steepest_max']:.2f}.
 
 **Two arithmetic floors, neither of which is what limits the number.** The
 resampling grid moves the onsets by **{M['onset_resample_floor_max_rel']:.3e}**
@@ -2822,9 +2834,9 @@ integration reproduces them to **below
 not the integration: `lambda_0(x)` sits on a strongly attracting manifold.
 
 **Two of the paper's own correlations, recomputed from its own Table II.**
-Figure 13's Arrhenius plots give **{M['dE_theta_t_0258_kcal']:.6f} and
+Least-squares lines through Table II's values give **{M['dE_theta_t_0258_kcal']:.6f} and
 {M['dE_theta_t_01548_kcal']:.6f} kcal/mol** for `theta_t` at the two initiator
-loadings against the printed **{E_T_PRINTED:g}** ({_rel[0.0258]:+.2f} % and
+loadings against the **{E_T_PRINTED:g}** Figure 13 prints ({_rel[0.0258]:+.2f} % and
 {_rel[0.01548]:+.2f} %, mean {M['dE_theta_t_mean_kcal']:.6f},
 {_rel_mean:+.2f} %), and **{M['dE_theta_p_kcal']:.6f}** for `theta_p` against
 the printed **{E_P_PRINTED:g}** ({_rel_p:+.2f} %). Figure 15's *"All three points
@@ -2848,9 +2860,10 @@ linear-in-`T` by {A_ALT_GAIN['A against 1/T (degC)']:.4f}x and `A` against
 all of them read is that the second difference of `A` is
 **{M['A_second_difference']:.6f}**.
 
-**"Only a small number of adjustable parameters", counted and exercised.** The
-paper names {M['n_named_params']} (`theta_t`, `theta_p`, `A`, `B`); Table II fits
-**{M['n_fitted_distinct']} distinct numbers** across {M['n_conditions']}
+**"Only a small number of adjustable parameters", counted and exercised.** That is
+an aim the paper sets itself (p. 349). It names {M['n_named_params']} (`theta_t`,
+`theta_p`, `A`, `B`); Table II holds **{M['n_fitted_distinct']} distinct values**,
+one of them the fixed `B`, across {M['n_conditions']}
 conditions. Its own Figures 13 and 15 compress those to **{M['n_compressed']}**,
 reproducing `A` to {100*M['compress_A_max_rel']:.4f} %, `theta_p` to
 {100*M['compress_theta_p_max_rel']:.4f} % but `theta_t` only to
@@ -2859,20 +2872,28 @@ by **{M['onset_compressed_shift_max']:.5f}**,
 **{M['onset_compressed_over_max_dev']:.3f} times** the largest miss of the
 reconstruction. The compression is true as a procedure and lossy as an identity.
 
-**"In a somewhat ad hoc fashion": the criticism holds.** Eq. 31 and 32 carry no
-branch. The nearest thing to an onset knob, `theta_t`, moves the onset by
-**{M['onset_per_decade_theta_t']:.5f} per decade**, so it takes
-**{M['theta_t_decades_per_unit_onset']:.3f} decades** of `theta_t` to buy one
-unit of onset that a prescribed critical conversion buys one for one. The same
-model switched on at `x_c = {X_CRIT:g}` is concave down over
-{100*SWITCH_FRAC_CONCAVE_DOWN:.0f} % of its pre-switch portion (largest `d2x/dt2`
-there {M['switch_d2x_max_pre']:.3e}) and jumps **{M['switch_logkt_jump']:.6f}**
-of a decade in `log k_t` at the switch, while the published model is concave up
-from `x = {M['concave_up_lower_x_max']:.5f}` to the sharp rise with every onset
-inside that window, the smallest margin {M['concave_onset_margin_min']:.3f}.
-Below that lower bound the published curve is concave down too (initiator
-depletion), so *"concave upward preceding the sharp rise"* is true of the region
-the paper means and not of the whole pre-gel curve.
+**"In a somewhat ad hoc fashion".** Eq. 31 and 32 carry no branch, but the model
+still has a parameter that sets where the gel effect appears: halving and doubling
+the fitted `theta_t` at 50 °C moves the reconstructed onset from {_pert[0]:.5f} to
+{_pert[1]:.5f}, or **{M['onset_per_decade_theta_t']:.5f} per decade**. What the model
+removes is the switch, not the fitted parameter.
+
+**The curvature argument of p. 353 holds at 50 °C; at 90 °C it holds only for a
+switch later than about x = 0.31.**
+Switched on at `x_c = {X_CRIT:g}`, the same model has a conversion curve at 50 °C
+that is concave down over {100*SWITCH_FRAC_CONCAVE_DOWN:.0f} % of its pre-switch
+portion (largest `d2x/dt2` there {M['switch_d2x_max_pre']:.3e}), while the published
+model turns concave up at `x = {M['concave_up_50C']:.4f}`. At 90 °C the published
+curve is concave down up to `x = {M['concave_up_lower_x_max']:.5f}` too, so the sign
+of the curvature does not show a switch before that conversion. It does show a switch
+at the onset, `x_c = {X_CRIT_90:g}`: that curve is concave down up to the switch
+(largest `d2x/dt2` {M['switch_d2x_max_pre_90C']:.1e}), where the published one is
+already concave up. Every onset lies in the concave-up part, the smallest margin {M['concave_onset_margin_min']:.3f}.
+Before that part the published curve is concave down mainly because monomer is consumed, the
+cause the paper names on p. 353 for a curve with a switch; initiator decay adds a smaller part. At 90 °C, where
+that part is largest, the concave-up part starts at
+{M['concave_up_90C_initiator_held']:.4f} with the initiator held constant and at
+{M['concave_up_90C_monomer_held']:.4f} with the factor `(1-x)` of eq. 11 set to 1.
 
 **The quasi-steady-state assumption at all {len(CONDITIONS)} conditions.** At
 50 °C, `I_0 = {I0_HEADLINE:g}`, the radical concentration is overestimated by
@@ -2889,11 +2910,13 @@ spherical-shell BVP computes, which lands on `r_m/r_D` to
 **{M['eq22_rm_over_rD_max_dev']:.3e}** over {len(RATIOS)} ratios at
 `n = {EQ22_N[-1]}` and converges onto it at observed order {EQ22_ORDER:.4f}; the
 moment equations 12-17 reproduce eq. 4a, 4b and 5 summed over a seeded finite
-population to **below {claims.metrics['moment_identity_ktc_max_rel']['max']:g}**
+population, with eq. 5 extended to `n = 1` (the paper prints `n >= 2` and assumes
+long chains), to **below {claims.metrics['moment_identity_ktc_max_rel']['max']:g}**
 relative (here {M['moment_identity_ktc_max_rel']:.1e}), with and without `k_tc`.
 
 **The limiting conversion is an ordering, not a limit.** At the stated rate
-threshold the model gives {XLIM[(50, 0.0258)][0]:.5f}, {XLIM[(70, 0.0258)][0]:.5f}
+threshold (at 50 °C reached at {M['xlim_50C_time_min']:.0f} min, long after Figure 3
+ends) the model gives {XLIM[(50, 0.0258)][0]:.5f}, {XLIM[(70, 0.0258)][0]:.5f}
 and {XLIM[(90, 0.0258)][0]:.5f}, smallest gap {M['xlim_monotone_margin']:.6f},
 but as `x -> 1` the Fujita-Doolittle factor returns to 1 and `dx/dt` vanishes
 only through `(1-x)`: integrated far enough every condition creeps on, to
@@ -2955,13 +2978,12 @@ pymrm nowhere in the causal chain.
   `NumJac((1, 8))` plus `newton` turns eq. 10-17 into a backward-Euler step that
   is first order (observed order {M['march_order']:.4f} on the finest triple of
   the step ladder, from successive differences, and
-  {M['march_err_finest']:.2e} from the BDF reference) and, more to the point,
-  into the same object a spatially resolved reactor model would need. The paper's
-  own conclusion asks for exactly that, *"Results of nonisothermal experiments
-  with known temperature histories will be highly useful in the further scrutiny
-  of the present model"*, and a temperature history is a source term with a
-  time-dependent coefficient, which this form takes without modification. **No
-  such extension is computed here, because nothing in this paper would test it.**
+  {M['march_err_finest']:.2e} from the BDF reference) and into a residual and
+  Jacobian that a reactor model could reuse. A temperature history needs changes
+  first: `march` evaluates the source at `t = 0`, and `Chiu` fixes the rate
+  constants, the volume factor and the fitted parameters at one temperature. The
+  paper says that nonisothermal experiments *"will be highly useful in the further
+  scrutiny of the present model"* (p. 356). No such extension is computed here.
 - **The paper's own eq. 21, solved instead of approximated.** `construct_grad`
   and `construct_div(nu=2)` on the shell `r_m <= r <= r_D` reproduce the exact
   first integral: `4 pi r^2 D dC/dr` is the same at every one of
@@ -2980,7 +3002,9 @@ pymrm nowhere in the causal chain.
   order {EQ22_ORDER:.4f}. Setting the geometry to Cartesian moves that number by
   orders of magnitude. **The paper prints no number for `r_m` or `r_D`
   anywhere**, so the size of the correction for PMMA cannot be evaluated from this
-  paper, and the page reports the exact form rather than inventing a radius.
+  paper. It does not affect the fitted model as long as `r_m/r_D` is constant: the
+  exact result replaces `theta_t` by `(1 - r_m/r_D) theta_t`, and `theta_t` is
+  fitted as a whole.
 
 **And what pymrm does not add.** No extension to conditions the paper did not
 compute, no spatial resolution, no comparison with any measurement, and no
@@ -2991,35 +3015,42 @@ resolution of the half of the case that lives in Figures 3-9.
 # ## Reuse
 
 # %%
+PHI = 10.0                                   # a slab at Thiele modulus 10
+_eta, _eta_series = np.tanh(PHI)/PHI, 1.0/(1.0 + PHI**2/3.0)
+
+
+def _at_70(v):
+    """relative miss at 70 degC of the Arrhenius line through the 50 and 90 degC values"""
+    w = (1/TK3[1] - 1/TK3[0])/(1/TK3[2] - 1/TK3[0])
+    return float(v[0]*(v[2]/v[0])**w/v[1] - 1.0)
+
+
 display(Markdown(f"""
 **The structure to copy is `S1`: a stiff batch ODE whose rate constants depend
 on the state through an algebraic constitutive law.** Four things on this page
 generalise well beyond free-radical polymerisation.
 
 **1. A resistance-in-series constitutive law instead of a switch.** Eq. 26,
-`1/k_apparent = 1/k_intrinsic + (mass-transfer resistance)`, is the same
-algebra as a Thiele-modulus effectiveness factor (`B1.1`), a gas-film-plus-
-liquid-film resistance (`A3.1`), or an external mass-transfer-limited surface
-rate. Whenever the temptation arises to make a rate constant switch at a
-critical value of something, this is the alternative: write the two resistances
-in series and let the transition emerge. It costs one parameter with dimensions
-of time and it removes a discontinuity. **The measurement that justifies it is
-on this page**: the switched counterfactual has a
-{M['switch_logkt_jump']:.6f}-decade jump in `log k_t` and a concave-down
-conversion curve before its switch; the series form has neither.
+`1/k_apparent = 1/k_intrinsic + (mass-transfer resistance)`, is the algebra of a
+gas film and a liquid film in series (`A3.1`), or of an external film in front of a
+first-order surface reaction. It is not the algebra of a catalyst pellet (`B1.1`),
+where diffusion and reaction run side by side: at a Thiele modulus of {PHI:g} the
+series form that is right at small modulus gives an effectiveness factor of
+{_eta_series:.3f} for a slab, where `tanh(phi)/phi` gives {_eta:.3f}. Where the steps
+are in series, writing the two resistances in series avoids choosing a critical
+value. It costs a time constant, here `theta_t`, and a law for how the resistance
+grows, here with `A` and `B`.
 
 **2. Read a graphical construction the way its author described it, then price
 the description, and count the readings honestly.** The onset conversions here
-are not a formula in the paper; they are a line drawn by eye. Reconstructing them
-mechanically gets within {M['onset_max_abs_dev']:.5f}, but
+are not a formula in the paper; they are read from a line extrapolated on a plot.
+Reconstructing them mechanically gets within {M['onset_max_abs_dev']:.5f} at one
+loading and {M['onset_dev_other_loading_max']:.5f} at the other, but
 {len(ONSET_READINGS)} defensible readings of the same sentence spread the answer
-by {M['onset_definition_band_max']:.5f}, and the most literal one falls outside
-even that. **Report the band, not the digits; say which readings are in it, and
-say what the band does not cover.** Leaving out a reading of the same family
-narrows the band and flatters the result. A definitional band is only worth
-quoting if the rule for what enters it is a measurement rather than a judgement;
-here the rule is that a reading is excluded only when it is shown to be set by
-where the curve was truncated rather than by the curve. The same discipline
+by {M['onset_definition_band_max']:.5f}. **Report the band, not the digits; say which
+readings are in it, and say what the band does not cover**: here one reading was
+left out, and the page says which and why. Leaving out a reading of the same family
+narrows the band and flatters the result. The same discipline
 applies to any "onset", "breakthrough" or "critical point" read off a plotted
 curve in a source.
 
@@ -3042,13 +3073,19 @@ algebraic identity in floating point, bit identical with the geometry set wrong.
 that it moves**: a coverage map generated from measured moves finds both of
 these, if the metric is wired to the quantity you claim it came from.
 
-**What not to reuse.** Table II's parameters belong to PMMA with AIBN at three
-temperatures and two initiator loadings, and they were fitted to conversion and
-molecular-weight curves this page never sees. They are not transferable to
-another monomer, another initiator, or another temperature range without
-refitting, and the {100*M['compress_theta_t_max_rel']:.4f} % scatter of
-`theta_t` about its own Arrhenius line is the honest measure of how well even the
-paper's own interpolation holds. **And do not carry away
+**What not to reuse.** Table II's parameters belong to PMMA with the initiator whose
+`k_d` Table I gives (the paper does not name it) at three temperatures and two
+initiator loadings, and they were chosen for the best fit of experimental data; the
+paper does not say whether the molecular weights were part of that fit. The authors
+say that the molecular weights *"compare favorably"* with the experiments, but report
+discrepancies *"around the region of rapid polymerization"*, larger for `Mw` than for
+`Mn` (p. 353). The parameters are not transferable
+to another monomer, another initiator, or another temperature range without
+refitting, and interpolation is less accurate than the
+{100*M['compress_theta_t_max_rel']:.4f} % scatter of `theta_t` about its own
+Arrhenius lines suggests: a line through the 50 and 90 °C values misses the tabulated
+`theta_t` at 70 °C by {100*_at_70(TH_T[0.0258]):.0f} and
+{100*_at_70(TH_T[0.01548]):.0f} %. **And do not carry away
 "{M['A_null_gain']:.4f}x, non-nested, so the direction is evidence" as support
 for the Fujita form specifically**: that ratio is the gain at one admissible
 `T_gp`, it is {M['A_gain_min_at_Tgp_band_ends']:.4f}x at the other end of the
@@ -3056,8 +3093,8 @@ interval the same three cells allow, and two other non-nested regressors beat
 linear-in-`T` as well. What three points with one residual degree of freedom can
 establish is curvature, and that is what this page claims.
 
-**Related pages.** `B1.1` (Thiele/Weisz-Hicks: the same reaction-plus-diffusion
-resistance, in a pellet), `A3.1` and `A3.2` (two-film and penetration: the same
+**Related pages.** `B1.1` (diffusion and reaction side by side in a pellet, a
+different law), `A3.1` and `A3.2` (two-film and penetration: the same
 question of which resistance is rate-controlling), `J4.4` and `J4.2` (batch `S1`
 models fitted to a source's own printed tables, with the fit-versus-test
 distinction made the same way), `C1.1` (kinetics fitted from printed data).

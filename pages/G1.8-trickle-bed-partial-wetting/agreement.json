@@ -2,10 +2,10 @@
   "page": "G1.8",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -109,26 +109,6 @@
       "value": 3.1431416095587035,
       "rtol": 1e-06
     },
-    "chi_dev_shifted_worst_2to30": {
-      "kind": "value",
-      "value": 0.1459375069216819,
-      "rtol": 0.0001
-    },
-    "chi_dev_shifted_worst_2to30_printed_Lm_only": {
-      "kind": "value",
-      "value": 0.08166558304681716,
-      "rtol": 0.0001
-    },
-    "chi_dev_printed_worst_2to30": {
-      "kind": "value",
-      "value": 3.360805884264085,
-      "rtol": 0.0001
-    },
-    "curve4_dev_worst_at_reconstructed_Lm": {
-      "kind": "value",
-      "value": 0.11432021596394522,
-      "rtol": 0.0001
-    },
     "gap_miss_shifted_decades": {
       "kind": "value",
       "value": 0.020335011008642878,
@@ -137,85 +117,6 @@
     "gap_miss_printed_decades": {
       "kind": "value",
       "value": 0.38880373038075666,
-      "rtol": 1e-06
-    },
-    "figure_gap_drift_over_window_decades": {
-      "kind": "value",
-      "value": 0.030781061998568726,
-      "rtol": 1e-06
-    },
-    "dlogg_forced_shifted_worst_rel_err": {
-      "kind": "value",
-      "value": 0.054371118395233564,
-      "rtol": 1e-06
-    },
-    "chi_top_curve_at_phi_max": {
-      "kind": "value",
-      "value": 20.01581808393643,
-      "rtol": 1e-06,
-      "note": "the top fitted line at the right edge of the window"
-    },
-    "slope_model_fitted": {
-      "kind": "value",
-      "value": 1.0766699441000591,
-      "rtol": 1e-06
-    },
-    "slope_figure_mean": {
-      "kind": "value",
-      "value": 1.1115,
-      "rtol": 1e-09
-    },
-    "slope_figure_min": {
-      "kind": "value",
-      "value": 1.0976,
-      "rtol": 1e-09
-    },
-    "slope_figure_max": {
-      "kind": "value",
-      "value": 1.1311,
-      "rtol": 1e-09
-    },
-    "slope_gap": {
-      "kind": "value",
-      "value": 0.034830055899940815,
-      "rtol": 1e-06
-    },
-    "slope_gap_e2e_pct": {
-      "kind": "value",
-      "value": 13.95284986940528,
-      "rtol": 1e-06
-    },
-    "slope_gap_lo_over_abscissa_calibrations": {
-      "kind": "value",
-      "value": 0.007,
-      "rtol": 1e-06,
-      "note": "the independent re-digitisation's refit slope (sidecar) minus the model's"
-    },
-    "retrace_rescale_gap": {
-      "kind": "bound",
-      "value": 6.115193173616973e-06,
-      "max": 0.0001,
-      "basis": "chosen",
-      "note": "|CSV mean slope x 418.6/421.9 - re-trace mean slope|; the re-trace's slope is recorded to 4 decimals"
-    },
-    "slope_gap_lo_e2e_pct": {
-      "kind": "value",
-      "value": 2.6597951522674856,
-      "rtol": 1e-06
-    },
-    "slope_gap_hi_over_abscissa_calibrations": {
-      "kind": "value",
-      "value": 0.04563154914478562,
-      "rtol": 1e-06
-    },
-    "slope_gap_hi_e2e_pct": {
-      "kind": "value",
-      "value": 18.663403672942792,
-      "rtol": 1e-06
-    },
-    "model_straightline_fit_rms_decades": {
-      "kind": "value",
-      "value": 0.018874466258294153,
       "rtol": 1e-06
     },
     "eq20_max_abs_err_vs_printed": {
@@ -368,25 +269,52 @@
       "rtol": 1e-06,
       "note": "brentq, xtol 1e-10"
     },
+    "alt_c_alpha_gLs_curve1": {
+      "kind": "value",
+      "value": 0.7214891821049358,
+      "rtol": 1e-06,
+      "note": "closed form, f_e as printed in the figure"
+    },
+    "alt_c_alpha_gLs_curve2": {
+      "kind": "value",
+      "value": 1.5426959015635118,
+      "rtol": 1e-06,
+      "note": "closed form, f_e as printed in the figure"
+    },
+    "alt_c_alpha_gLs_curve3": {
+      "kind": "value",
+      "value": 4.638253833850786,
+      "rtol": 1e-06,
+      "note": "closed form, f_e as printed in the figure"
+    },
+    "alt_c_alpha_gLs_curve4": {
+      "kind": "value",
+      "value": 4.0587823652904165,
+      "rtol": 1e-06,
+      "note": "closed form, f_e as printed in the figure"
+    },
     "alt_a_spread": {
       "kind": "value",
       "value": 230.2044788833523,
       "rtol": 1e-06
     },
-    "altb_powerlaw_miss_curve2_pct": {
+    "chi_reading_error_worst_pct": {
       "kind": "value",
-      "value": -9.677562722164302,
-      "rtol": 1e-06
+      "value": 6.905487922265796,
+      "rtol": 1e-06,
+      "note": "largest rms residual of the straight-line fits, in chi"
     },
-    "altb_powerlaw_miss_curve3_pct": {
+    "L_rec_alpha_gs_300_worst_pct": {
       "kind": "value",
-      "value": -11.814546766706336,
-      "rtol": 1e-06
+      "value": 3.962849722492112,
+      "rtol": 1e-06,
+      "note": "closed form, brentq"
     },
-    "altb_best_powerlaw_worst_miss": {
+    "chi_model_L05_phimax": {
       "kind": "value",
-      "value": 0.11814546766706335,
-      "rtol": 1e-06
+      "value": 17.69536804523223,
+      "rtol": 0.001,
+      "note": "finite volume, L_m = 0.5, phi = 45.5"
     },
     "m2_over_m1_excess_phi2_pct": {
       "kind": "value",
@@ -409,12 +337,15 @@
       "value": 9.552702356641074e-05,
       "rtol": 0.05,
       "note": "nu = 1, n_scale = 2"
+    },
+    "chi_half_saturation": {
+      "kind": "value",
+      "value": 3.1105389112530117,
+      "rtol": 0.0001,
+      "note": "C*_L = 0.5, L_m = 2, phi = 10"
     }
   },
   "quoted": {
-    "chi_top_curve_at_phi_max": [
-      "above 10"
-    ],
     "chi10_dev_printed_curve1_pct": [
       "+1.0"
     ],
@@ -422,7 +353,8 @@
       "+69"
     ],
     "chi10_dev_printed_curve3_pct": [
-      "+314"
+      "+314",
+      "314"
     ],
     "chi10_dev_printed_curve4_pct": [
       "+152"
@@ -438,15 +370,6 @@
     ],
     "chi10_dev_shifted_curve4_pct": [
       "+6.4"
-    ],
-    "chi_dev_shifted_worst_2to30_printed_Lm_only": [
-      "8 %"
-    ],
-    "chi_dev_shifted_worst_2to30": [
-      "15 %"
-    ],
-    "curve4_dev_worst_at_reconstructed_Lm": [
-      "11 %"
     ],
     "L_rec_curve1": [
       "0.508"
@@ -470,44 +393,11 @@
       "4",
       "3.8"
     ],
-    "slope_figure_min": [
-      "1.098"
-    ],
-    "slope_figure_max": [
-      "1.131"
-    ],
-    "slope_figure_mean": [
-      "1.111"
-    ],
-    "slope_model_fitted": [
-      "1.077"
-    ],
-    "slope_gap": [
-      "+0.035"
-    ],
-    "slope_gap_e2e_pct": [
-      "+14"
-    ],
-    "slope_gap_lo_over_abscissa_calibrations": [
-      "+0.007"
-    ],
-    "slope_gap_hi_over_abscissa_calibrations": [
-      "+0.046"
-    ],
-    "slope_gap_lo_e2e_pct": [
-      "+3"
-    ],
-    "slope_gap_hi_e2e_pct": [
-      "+19"
-    ],
     "pymrm_vs_table1_maxdev": [
       "3.1e-4"
     ],
     "eq20_max_abs_err_vs_printed": [
       "0.005"
-    ],
-    "dlogg_forced_shifted_worst_rel_err": [
-      "5.4 %"
     ],
     "alt_a_alpha_gs_curve1": [
       "1057"
@@ -523,12 +413,6 @@
     ],
     "alt_a_spread": [
       "230"
-    ],
-    "altb_powerlaw_miss_curve2_pct": [
-      "-9.7"
-    ],
-    "altb_powerlaw_miss_curve3_pct": [
-      "-11.8"
     ],
     "recon_check_baseline": [
       "2.30 %"
@@ -562,6 +446,27 @@
     ],
     "grid_order": [
       "2.84"
+    ],
+    "chi_reading_error_worst_pct": [
+      "7"
+    ],
+    "alt_c_alpha_gLs_curve1": [
+      "0.72"
+    ],
+    "alt_c_alpha_gLs_curve2": [
+      "1.54"
+    ],
+    "alt_c_alpha_gLs_curve3": [
+      "4.64"
+    ],
+    "alt_c_alpha_gLs_curve4": [
+      "4.06"
+    ],
+    "chi_model_L05_phimax": [
+      "17.7"
+    ],
+    "L_rec_alpha_gs_300_worst_pct": [
+      "4.0"
     ]
   },
   "breaks": {
@@ -604,14 +509,29 @@
     "alt_a_alpha_gs_curve1": [
       "Eq. 20 coefficient 0.77 -> 0.67"
     ],
+    "alt_c_alpha_gLs_curve1": [
+      "Eq. 20 coefficient 0.77 -> 0.67"
+    ],
     "alt_a_alpha_gs_curve2": [
+      "Eq. 20 coefficient 0.77 -> 0.67"
+    ],
+    "alt_c_alpha_gLs_curve2": [
       "Eq. 20 coefficient 0.77 -> 0.67"
     ],
     "alt_a_alpha_gs_curve3": [
       "Eq. 20 coefficient 0.77 -> 0.67"
     ],
+    "alt_c_alpha_gLs_curve3": [
+      "Eq. 20 coefficient 0.77 -> 0.67"
+    ],
     "alt_a_alpha_gs_curve4": [
       "Eq. 20 coefficient 0.77 -> 0.67"
+    ],
+    "alt_c_alpha_gLs_curve4": [
+      "Eq. 20 coefficient 0.77 -> 0.67"
+    ],
+    "chi_reading_error_worst_pct": [
+      "smallest fit residual in place of the largest"
     ],
     "L_rec_tol_curve1_pct": [
       "Eq. 21: 1.05 -> 1.95"
@@ -625,9 +545,6 @@
     "gap_miss_shifted_decades": [
       "Eq. 21: 1.05 -> 1.95"
     ],
-    "dlogg_forced_shifted_worst_rel_err": [
-      "Eq. 21: 1.05 -> 1.95"
-    ],
     "eq21_first_term_resistance_share_at_Lm1": [
       "Eq. 21: 1.05 -> 1.95"
     ],
@@ -638,15 +555,6 @@
       "Eq. 21: 1.05 -> 1.95"
     ],
     "alt_a_spread": [
-      "Eq. 21: 1.05 -> 1.95"
-    ],
-    "altb_powerlaw_miss_curve2_pct": [
-      "Eq. 21: 1.05 -> 1.95"
-    ],
-    "altb_powerlaw_miss_curve3_pct": [
-      "Eq. 21: 1.05 -> 1.95"
-    ],
-    "altb_best_powerlaw_worst_miss": [
       "Eq. 21: 1.05 -> 1.95"
     ],
     "chi10_dev_shifted_curve1_pct": [
@@ -664,62 +572,17 @@
     "chi10_dev_shifted_worst": [
       "Eq. 21: 1.05 -> 1.95"
     ],
-    "chi_dev_shifted_worst_2to30": [
+    "chi_model_L05_phimax": [
       "Eq. 21: 1.05 -> 1.95"
-    ],
-    "chi_dev_shifted_worst_2to30_printed_Lm_only": [
-      "Eq. 21: 1.05 -> 1.95"
-    ],
-    "chi_dev_printed_worst_2to30": [
-      "Eq. 21: 1.05 -> 1.95"
-    ],
-    "slope_model_fitted": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
-    ],
-    "slope_gap": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
-    ],
-    "slope_gap_e2e_pct": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
-    ],
-    "slope_gap_hi_over_abscissa_calibrations": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
-    ],
-    "slope_gap_hi_e2e_pct": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
-    ],
-    "slope_gap_lo_over_abscissa_calibrations": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
-    ],
-    "model_straightline_fit_rms_decades": [
-      "Thiele modulus on R instead of V/S (length ratio 1)"
     ],
     "ags_1000_at_phi30_pct": [
       "Thiele modulus on R instead of V/S (length ratio 1)"
     ],
-    "slope_figure_mean": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
+    "L_rec_alpha_gs_300_worst_pct": [
+      "alpha_gs = 100 instead of 300"
     ],
-    "slope_figure_min": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
-    ],
-    "slope_figure_max": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
-    ],
-    "figure_gap_drift_over_window_decades": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
-    ],
-    "chi_top_curve_at_phi_max": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
-    ],
-    "retrace_rescale_gap": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
-    ],
-    "curve4_dev_worst_at_reconstructed_Lm": [
-      "phi axis read at the 4-point calibration (slopes x 418.6/421.9)"
-    ],
-    "slope_gap_lo_e2e_pct": [
-      "digitised window starting at phi = 2"
+    "chi_half_saturation": [
+      "Eq. 19 divided by the wetted pellet at C*_L = 1"
     ],
     "recon_check_best_unrejected_defect": [
       "chi axis calibration x1.05 under every check-4 defect"

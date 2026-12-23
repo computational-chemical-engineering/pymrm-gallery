@@ -308,6 +308,16 @@
       "value": 9.771466804088467,
       "rtol": 1e-07
     },
+    "r2_lambda_k_step005": {
+      "kind": "value",
+      "value": 7.21213688284386,
+      "rtol": 1e-07
+    },
+    "r2_lambda_tie_step005": {
+      "kind": "value",
+      "value": 6.479721369002931,
+      "rtol": 1e-07
+    },
     "r2_count_consistent": {
       "kind": "exact",
       "value": 3
@@ -750,6 +760,192 @@
       "basis": "identity",
       "note": "D3: eq 5 integrated from eq 2's X_0 gives curves proportional to h(T) (K X_0 = k' at every T); starting both temperatures from one X(0), as eq 6 does, breaks it"
     },
+    "r1_ratio_h": {
+      "kind": "value",
+      "value": 0.26116956121551416,
+      "rtol": 1e-09
+    },
+    "r1_ratio_eq6_N1": {
+      "kind": "value",
+      "value": 0.42841232935067275,
+      "rtol": 1e-09
+    },
+    "r1_ratio_eq6_N10": {
+      "kind": "value",
+      "value": 0.2784199575623781,
+      "rtol": 1e-09
+    },
+    "r5_ss_abs_eq6": {
+      "kind": "value",
+      "value": 0.02356386430253013,
+      "rtol": 1e-05
+    },
+    "r5_rms_abs_eq6": {
+      "kind": "value",
+      "value": 0.021708921807648638,
+      "rtol": 1e-05
+    },
+    "r5_ss_abs_table": {
+      "kind": "value",
+      "value": 0.01986028673304182,
+      "rtol": 1e-05
+    },
+    "r5_rms_abs_table": {
+      "kind": "value",
+      "value": 0.019930020939799245,
+      "rtol": 1e-05
+    },
+    "r5_ss_abs_law": {
+      "kind": "value",
+      "value": 0.010012088317138684,
+      "rtol": 1e-05
+    },
+    "r5_rms_abs_law": {
+      "kind": "value",
+      "value": 0.014150680773120906,
+      "rtol": 1e-05
+    },
+    "r5_ss_abs_each": {
+      "kind": "value",
+      "value": 0.006450477621054195,
+      "rtol": 1e-05
+    },
+    "r5_rms_abs_each": {
+      "kind": "value",
+      "value": 0.011358237205705994,
+      "rtol": 1e-05
+    },
+    "r5_F_abs": {
+      "kind": "value",
+      "value": 3.1551246769780557,
+      "rtol": 1e-05
+    },
+    "r5_p_abs": {
+      "kind": "value",
+      "value": 0.009446586529116783,
+      "rtol": 1e-05
+    },
+    "r5_law_abs_alpha_k": {
+      "kind": "value",
+      "value": 0.02628651253780827,
+      "rtol": 1e-05
+    },
+    "r5_law_abs_beta_r": {
+      "kind": "value",
+      "value": 3.361179846304174,
+      "rtol": 1e-05
+    },
+    "r5_law_abs_E_h": {
+      "kind": "value",
+      "value": 31001.66263777727,
+      "rtol": 1e-05
+    },
+    "r5_law_abs_xr_T650": {
+      "kind": "value",
+      "value": 0.05920487402046456,
+      "rtol": 1e-05
+    },
+    "r5_ss_rel_eq6": {
+      "kind": "value",
+      "value": 1.0866314368704704,
+      "rtol": 1e-05
+    },
+    "r5_rms_rel_eq6": {
+      "kind": "value",
+      "value": 0.1474199061775899,
+      "rtol": 1e-05
+    },
+    "r5_ss_rel_table": {
+      "kind": "value",
+      "value": 0.7038188300149295,
+      "rtol": 1e-05
+    },
+    "r5_rms_rel_table": {
+      "kind": "value",
+      "value": 0.1186439067137398,
+      "rtol": 1e-05
+    },
+    "r5_ss_rel_law": {
+      "kind": "value",
+      "value": 0.6491305557672172,
+      "rtol": 1e-05
+    },
+    "r5_rms_rel_law": {
+      "kind": "value",
+      "value": 0.11394126168927719,
+      "rtol": 1e-05
+    },
+    "r5_ss_rel_each": {
+      "kind": "value",
+      "value": 0.4294979641181636,
+      "rtol": 1e-05
+    },
+    "r5_rms_rel_each": {
+      "kind": "value",
+      "value": 0.09268203322307551,
+      "rtol": 1e-05
+    },
+    "r5_F_rel": {
+      "kind": "value",
+      "value": 2.9221171826240537,
+      "rtol": 1e-05
+    },
+    "r5_p_rel": {
+      "kind": "value",
+      "value": 0.014444134156631807,
+      "rtol": 1e-05
+    },
+    "r5_law_rel_alpha_k": {
+      "kind": "value",
+      "value": 0.018890586783206424,
+      "rtol": 1e-05
+    },
+    "r5_law_rel_beta_r": {
+      "kind": "value",
+      "value": 3.524409370208095,
+      "rtol": 1e-05
+    },
+    "r5_law_rel_E_h": {
+      "kind": "value",
+      "value": 32867.65513470184,
+      "rtol": 1e-05
+    },
+    "r5_law_rel_xr_T650": {
+      "kind": "value",
+      "value": 0.04868224276539806,
+      "rtol": 1e-05
+    },
+    "r5_eq6_maxdev": {
+      "kind": "value",
+      "value": 0.39083265791405175,
+      "rtol": 1e-05
+    },
+    "r5_eq6_mindev": {
+      "kind": "value",
+      "value": -0.23242855146839703,
+      "rtol": 1e-05
+    },
+    "r5_scatter_count_broken": {
+      "kind": "exact",
+      "value": 100,
+      "margin": 0.18368233556347224,
+      "min_margin": 0.05
+    },
+    "r5_scatter_share_rho": {
+      "kind": "value",
+      "value": 0.82,
+      "rtol": 0.05
+    },
+    "r5_scatter_lambda_median": {
+      "kind": "value",
+      "value": 18.453025024489456,
+      "rtol": 0.001
+    },
+    "r5_scatter_share_lambda": {
+      "kind": "value",
+      "value": 0.14,
+      "rtol": 0.1
+    },
     "r1_verdict_a": {
       "kind": "exact",
       "value": true,
@@ -770,23 +966,23 @@
     "r2_lambda_all": [
       "30"
     ],
+    "r2_lambda_k_step005": [
+      "7.2"
+    ],
+    "r2_lambda_tie_step005": [
+      "6.5"
+    ],
     "r2_lambda_tie": [
       "9.8"
-    ],
-    "r2_lambda_k_only": [
-      "30.30"
-    ],
-    "r3_ratio_T550": [
-      "0.61"
-    ],
-    "r3_ratio_T450": [
-      "1.10"
     ],
     "r3_gapwin_max": [
       "12 %"
     ],
     "r3_gapwin_T650": [
       "6 %"
+    ],
+    "r3_gapwin_xr_T650": [
+      "11 %"
     ],
     "r3_nstar_min": [
       "22.03"
@@ -799,6 +995,30 @@
     ],
     "r1_Np_T725": [
       "1.185"
+    ],
+    "r3_gapwin_k_T550": [
+      "6 %"
+    ],
+    "r3_gapwin_k_T450": [
+      "10 %"
+    ],
+    "r3_gapwin_xr_T550": [
+      "1 %"
+    ],
+    "r3_gapwin_xr_T450": [
+      "3 %"
+    ],
+    "r3_gapinf_T450": [
+      "14 %"
+    ],
+    "r1_ratio_h": [
+      "0.26"
+    ],
+    "r1_ratio_eq6_N1": [
+      "0.43"
+    ],
+    "r1_ratio_eq6_N10": [
+      "0.28"
     ],
     "r2_rho": [
       "1.625"
@@ -820,6 +1040,45 @@
     ],
     "r4_ratio_eq6": [
       "3.28"
+    ],
+    "r5_rms_abs_eq6": [
+      "0.022"
+    ],
+    "r5_rms_abs_table": [
+      "0.020"
+    ],
+    "r5_rms_rel_eq6": [
+      "15 %"
+    ],
+    "r5_rms_rel_table": [
+      "12 %"
+    ],
+    "r5_rms_abs_law": [
+      "0.014"
+    ],
+    "r5_rms_abs_each": [
+      "0.011"
+    ],
+    "r5_eq6_maxdev": [
+      "39 %"
+    ],
+    "r5_ss_abs_eq6": [
+      "0.0236"
+    ],
+    "r5_ss_abs_table": [
+      "0.0199"
+    ],
+    "r5_ss_abs_law": [
+      "0.0100"
+    ],
+    "r5_ss_abs_each": [
+      "0.0065"
+    ],
+    "r5_scatter_count_broken": [
+      "100"
+    ],
+    "r5_scatter_share_rho": [
+      "82 %"
     ]
   },
   "breaks": {
@@ -1036,6 +1295,14 @@
       "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
     ],
     "r2_lambda_tie": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
+    ],
+    "r2_lambda_k_step005": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
+    ],
+    "r2_lambda_tie_step005": [
       "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
       "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
     ],
@@ -1307,6 +1574,117 @@
       "alpha_k five times larger [alpha_k_factor=5.0]",
       "window N = 1..40, past N* [n_window=40]"
     ],
+    "r5_ss_abs_eq6": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_abs_eq6": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_abs_table": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_abs_table": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_abs_law": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_abs_law": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_abs_each": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_abs_each": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_F_abs": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_p_abs": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_abs_alpha_k": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_abs_beta_r": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_abs_E_h": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_abs_xr_T650": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_rel_eq6": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_rel_eq6": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_rel_table": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_rel_table": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_rel_law": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_rel_law": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_ss_rel_each": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_rms_rel_each": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_F_rel": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_p_rel": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_rel_alpha_k": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_rel_beta_r": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_rel_E_h": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_law_rel_xr_T650": [
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_eq6_maxdev": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "markers of one temperature read one cycle too early [shift_T=450]"
+    ],
+    "r5_eq6_mindev": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]"
+    ],
     "r4_gap_max": [
       "the 2006 k halved [k_2006=0.26]",
       "X_r of (X_K-D)_N used for the 2018 X_N curve [xr_2018=0.035]"
@@ -1343,6 +1721,27 @@
     ],
     "r1_d3_prop_gap": [
       "both temperatures of D3 started from X(0) = 1 [d3_x0=1.0]"
+    ],
+    "r1_ratio_h": [
+      "eqs 2, 3 and 6 with E_h 10 % high [E_h_factor=1.1]"
+    ],
+    "r1_ratio_eq6_N1": [
+      "eqs 2, 3 and 6 with E_h 10 % high [E_h_factor=1.1]"
+    ],
+    "r1_ratio_eq6_N10": [
+      "eqs 2, 3 and 6 with E_h 10 % high [E_h_factor=1.1]"
+    ],
+    "r5_scatter_count_broken": [
+      "scatter test without scatter [scatter=0.0]"
+    ],
+    "r5_scatter_share_rho": [
+      "scatter test without scatter [scatter=0.0]"
+    ],
+    "r5_scatter_lambda_median": [
+      "scatter test without scatter [scatter=0.0]"
+    ],
+    "r5_scatter_share_lambda": [
+      "scatter test without scatter [scatter=0.0]"
     ],
     "v2_order_min_T650": [
       "theta of the method [theta=0.55]",
@@ -1394,8 +1793,8 @@
     ]
   },
   "rows": {
-    "defined": 15,
-    "recorded": 15
+    "defined": 18,
+    "recorded": 18
   },
   "rows_nan": {
     "r1_march_gap_T650": [

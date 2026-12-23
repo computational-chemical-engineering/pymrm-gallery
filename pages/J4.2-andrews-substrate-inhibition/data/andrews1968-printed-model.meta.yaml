@@ -147,12 +147,11 @@ approximations_stated_as_identities:
     unless K_i >= 4 K_s - which is exactly the condition under which his own
     eq. (2) gives muhat_m >= muhat/2.  At his own constants K_s = 0.03,
     K_i = 2.0 g/l the exact roots are 0.030464... and 1.969536..., i.e. +1.55 %
-    and -1.52 % off the constants he names them for - AND THAT IS THE MILDEST OF
-    THE THREE K_i HE PRINTS.  At the K_i = 1.0 g/l of Fig. 4 the roots are
-    0.030958 and 0.969042, +3.19 % and -3.10 %; at the K_i = 0.50 g/l of Fig. 1
-    they are 0.032055 and 0.467945, +6.85 % and -6.41 %.  The page prints all
-    three rows, because quoting only the K_i = 2.0 one understates the
-    approximation more than fourfold for a case Andrews himself plots.  The nearest thing in the
+    and -1.52 % off the constants he names them for.  At the K_i = 1.0 g/l of
+    Fig. 4 the roots are 0.030958 and 0.969042, +3.19 % and -3.10 %; at the
+    K_i = 0.50 g/l of Fig. 1 they are 0.032055 and 0.467945, +6.85 % and
+    -6.41 %.  The page prints all three rows; Fig. 5 also uses K_i = 5.0 and
+    10.0 g/l, where the approximation is better.  The nearest thing in the
     paper to a qualification is the remark on the same page that "even when K_s
     and K_i are well separated there is a considerable reduction in the maximum
     specific growth rate attainable" - which is about muhat_m, not about the two
@@ -196,8 +195,10 @@ negative_claims_and_how_they_were_checked:
       figure legends read on 300 ppi crops of pp. 721 and 722.  Fig. 9's legend
       carries muhat, K_s, K_i, Y, theta, S_0 and the two X_i values and no S_1(0);
       Fig. 10's carries the same six constants and the two forcings and no initial
-      state.  The page states which assumption it makes in each case and reports
-      the sensitivity of the answer to it over the whole sampled interval.
+      state.  The page states which assumption it makes in each case.  It reports
+      the sensitivity to S_1(0) of Fig. 9 over the whole sampled interval; the
+      start of Fig. 10 is not varied, and his curves start at X = 2.5 g/l and S
+      close to 0, as assumed.
       THE ASSUMPTION IS NOT UNSUPPORTED, THOUGH IT IS UNPRINTED: on a 300 ppi crop
       of the rotated landscape page carrying Fig. 9, BOTH S_1 CURVES EMANATE FROM
       THE ORIGIN while the two X_1 curves start at the labelled 0.10 and 0.50.

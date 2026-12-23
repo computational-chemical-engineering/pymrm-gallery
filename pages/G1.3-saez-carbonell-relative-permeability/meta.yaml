@@ -22,7 +22,7 @@ reference:
     doi: 10.1002/aic.690310105
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 11
+runtime_seconds: 12
 datasets:
   - saez-carbonell-1985-printed-numbers.csv
   - saez-carbonell-1985-fig8.csv
@@ -30,7 +30,7 @@ datasets:
 
 validation:
   - every function against independent check values from a second route, asserted before the first claim
-  - the derivation chain from the two-fluid balances to Eqs. 34, 50 and 51 re-derived, with the gas weight, the rounded exponent 0.41 and the Ergun constants measured as shifts at one test condition, and the liquid-balance residual of Eq. 51 confirmed as exactly minus the density ratio
+  - the derivation chain from the two-fluid balances to Eqs. 34, 50 and 51 re-derived, with the gas weight and the rounded exponent 0.41 measured as shifts at one test condition, the Ergun constants varied as a sensitivity, and the liquid-balance residual of Eq. 51 confirmed as exactly minus the density ratio
   - the solver's limits against closed forms (dimensional Ergun, the stagnant-gas holdup, the trickle end, the dry-bed limit with its approach exponent)
   - newton on the coupled pairs of the whole sweep against brentq on the eliminated scalar equation, the analytic Jacobian against central differences, and the backward error
   - Table 5 re-derived, its re-derived form against the direct ratio, and the maximum over the Eötvös number by an analytic-slope root against a bounded search
@@ -46,19 +46,21 @@ adds: >
   pressure drops point by point on its own; nothing is discretised.
 
 agreement: >
-  The derivation chain holds with three named approximations. The surfactant
+  The derivation chain holds, with the gas weight dropped in Eq. 51 and 1/2.43
+  rounded to 0.41 in Eq. 34. The surfactant
   ratios of Table 5 cannot follow from the paper's own Eqs. 8, 24 and 34 for any
-  packed bed: the largest ratio the model can give lies below every measured ratio,
+  bed of porosity 0.26 or more: the largest ratio the model can give lies below every measured ratio,
   so the model under-predicts all of them, while the printed Eq. 35, which drops a
   factor Eo*_o, reproduces the printed Calc. values at one point in porosity and Eötvös number
   (two equations in two unknowns), which the paper does not show to be its bed. The
   recombined statistics are consistent with rounding. Figure 8 shows readable
   markers outside the band the text says holds the holdup data (counts and
-  margins in README.md).
+  margins in README.md), while most of the points, in blobs of touching markers, lie inside it.
 
 caveats: >
-  The paper prints no operating-point table, so the model is not rerun on its data
-  points. Figure 8 is digitised; most of its markers sit in clusters of touching
-  markers and only the readable ones are counted; the clusters are not counted. Figure 7 and Figure 5 are not digitised. The page does not
+  The paper prints no operating-point table, so the coupled model is not rerun on its two-phase
+  data points. Figure 8 is digitised; most of its markers sit in clusters of touching
+  markers and only the readable ones are counted; the clusters are not counted. Figures 4, 5 and 7 are not digitised, so the
+  paper's test of Eq. 34 on the independent data of Jesser and Elgin is not checked. The page does not
   judge saturation-only relative permeability or the zero capillary-pressure
   gradient, and does not compare with other correlations.

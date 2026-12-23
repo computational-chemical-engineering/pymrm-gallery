@@ -29,7 +29,7 @@ Rank the ways this paper can be checked, and take the highest available:
    reproduced three appendices to 0.46 % and never touched a figure.
 2. **An internal identity the paper must satisfy.** Continuity, a limit the model
    collapses to, two tables related by a transformation. `J4.8` proved ASM1's
-   continuity as symbolic identities; `B3.1` derived eq. 6 independently and
+   continuity, with dinitrogen added, as symbolic identities; `B3.1` derived eq. 6 independently and
    matched to 6.9e-16.
 3. **A stated numerical result in the text.** `I1.2` hit all six numbers of
    Table III; `F2.3` used the two conversions the authors quote.

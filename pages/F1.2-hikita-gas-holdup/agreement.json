@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -1317,6 +1317,21 @@
     "f3_pair_H2_water_shift10px": {
       "kind": "value",
       "value": 0.03402479742215443,
+      "rtol": 1e-06
+    },
+    "f3_pair_H2_water_in_range_shift10px": {
+      "kind": "value",
+      "value": 0.03833658970581906,
+      "rtol": 1e-06
+    },
+    "f3_pair_all_in_range": {
+      "kind": "value",
+      "value": 0.056331805406997074,
+      "rtol": 1e-06
+    },
+    "f3_pair_all_in_range_se": {
+      "kind": "value",
+      "value": 0.013918698771176496,
       "rtol": 1e-06
     },
     "f3_n_H2_water_in_range": {
@@ -4074,6 +4089,54 @@
       "ay_power 4 -> 4.4",
       "eq. 8 without its gas terms",
       "Table 2 muG without its x 10^2",
+      "f3 eps_obs x 0.9, every marker",
+      "f3 eps_obs x 1.05, every 2th marker",
+      "f3 eps_cal x 1.1, every marker"
+    ],
+    "f3_pair_H2_water_in_range_shift10px": [
+      "e8_c 0.672 -> 0.7392",
+      "e8_mo -0.131 -> -0.1441",
+      "uG_max_cm_s 38.0 -> 41.8",
+      "eq. 8 without its gas terms",
+      "Table 2 muG without its x 10^2",
+      "f3 eps_obs x 0.9, every marker",
+      "f3 eps_obs x 1.05, every 2th marker",
+      "f3 eps_cal x 1.1, every marker"
+    ],
+    "f3_pair_all_in_range": [
+      "e8_c 0.672 -> 0.7392",
+      "e8_mo -0.131 -> -0.1441",
+      "e8_rr 0.062 -> 0.0682",
+      "e8_mr 0.107 -> 0.1177",
+      "uG_max_cm_s 38.0 -> 41.8",
+      "ay_c 0.20 -> 0.22",
+      "ay_a_Bo 1/8 -> 0.1375",
+      "ay_b_Ga 1/12 -> 0.0916667",
+      "ay_power 4 -> 4.4",
+      "e8_ca 0.578 -> 0.6069",
+      "eq. 8 without its gas terms",
+      "Table 2 muG without its x 10^2",
+      "gravity 9.81 -> 9.7",
+      "f3 every assigned marker read as air_water",
+      "f3 eps_obs x 0.9, every marker",
+      "f3 eps_obs x 1.05, every 2th marker",
+      "f3 eps_cal x 1.1, every marker"
+    ],
+    "f3_pair_all_in_range_se": [
+      "e8_c 0.672 -> 0.7392",
+      "e8_mo -0.131 -> -0.1441",
+      "e8_rr 0.062 -> 0.0682",
+      "e8_mr 0.107 -> 0.1177",
+      "uG_max_cm_s 38.0 -> 41.8",
+      "ay_c 0.20 -> 0.22",
+      "ay_a_Bo 1/8 -> 0.1375",
+      "ay_b_Ga 1/12 -> 0.0916667",
+      "ay_power 4 -> 4.4",
+      "e8_ca 0.578 -> 0.6069",
+      "eq. 8 without its gas terms",
+      "Table 2 muG without its x 10^2",
+      "gravity 9.81 -> 9.7",
+      "f3 every assigned marker read as air_water",
       "f3 eps_obs x 0.9, every marker",
       "f3 eps_obs x 1.05, every 2th marker",
       "f3 eps_cal x 1.1, every marker"

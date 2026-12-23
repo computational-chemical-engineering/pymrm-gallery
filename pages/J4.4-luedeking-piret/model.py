@@ -435,6 +435,16 @@ def refit_all(t1, t2, t3, kinterp="pchip", quad_rule="trapz", use_quotients=Fals
     out["eq3_printed_pair_rms_penalty"] = float(rms(y - ap * k - bp) / rms(r) - 1)
     out["k_star_refit"] = float(c[1] / c[0])
 
+    # the same fit without the 2.50 h row, whose point lies above the axis of Fig. 11
+    m = f3.time_h.to_numpy() != 2.50
+    cw = ols(X[m], y[m])
+    rw = y[m] - X[m] @ cw
+    covw = (rw ** 2).sum() / (m.sum() - 2) * np.linalg.inv(X[m].T @ X[m])
+    out["alpha_refit_eq3_without_2p5h"] = float(cw[0])
+    out["beta_refit_eq3_without_2p5h"] = float(cw[1])
+    out["printed_alpha_in_se_without_2p5h"] = float(abs(cw[0] - ap) / np.sqrt(covw[0, 0]))
+    out["printed_beta_in_se_without_2p5h"] = float(abs(cw[1] - bp) / np.sqrt(covw[1, 1]))
+
     f2 = t2.dropna(subset=["N_UOD_per_ml", "dNdt_UOD_per_ml_h", "dPdt_mg_per_ml_h"])
     if k_min is not None:
         f2 = f2[f2.k_per_h >= k_min]
@@ -496,7 +506,7 @@ def refit_all(t1, t2, t3, kinterp="pchip", quad_rule="trapz", use_quotients=Fals
     out["P_final_predicted"] = float(pred[-1])
     out["P_final_vs_printed"] = float(pred[-1] / po[-1] - 1)
 
-    # the crossover k = beta/alpha, on two column paths that share no cell
+    # the crossover k = beta/alpha, from the k column and from the columns it was computed from
     kt = interpolant(kk.time_h, kk.k_per_h, kinterp)
     out["k_star_printed"] = float(bp / ap)
     out["crossover_time_h"] = unique_root(lambda t: kt(t) - bp / ap, t_lo, t_hi,

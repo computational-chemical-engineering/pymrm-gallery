@@ -19,8 +19,8 @@ what_these_rows_are: >
   and the rms residual of that straight-line fit. There is therefore no
   point-by-point dataset behind this file - any comparison at a phi other than
   the four fitted lines' own parametrisation is a comparison of the model against
-  a fitted line, not against raw traced pixels. The page says so wherever it uses
-  the lines away from phi = 10.
+  a fitted line, not against raw traced pixels. The page uses the lines at
+  phi = 10 only.
 
   Consequently the page built on this file is TIER 6 (the authors' own computed
   curves), not tier 4 and never experimental validation. The digitisation
@@ -50,7 +50,7 @@ acquisition:
   figure: "Figure 6, journal page 8 (= PDF page 8)"
   tool: "poppler pdftoppm at 600 dpi + scipy.ndimage"
   procedure: >
-    Four straight lines on log-log axes. The grid cuts each line into segments, so
+    Four drawn curves, slightly bent, on log-log axes. The grid cuts each line into segments, so
     run-length line stripping fragments them; instead the eight known horizontal
     gridline rows and four vertical gridline columns are erased by position, the
     remaining gaps bridged by a closing with a diagonal structuring element, and
@@ -79,10 +79,10 @@ validation:
     Eq. 3. Reproduced numerically on the page.
   parallelism: >
     The four fitted slopes, in the row order of the CSV, are 1.1051, 1.0976,
-    1.1122 and 1.1311 - parallel to within 3 %, which is what a penalty scaling as
+    1.1122 and 1.1311 - parallel to within 3 %, which is what a gain scaling as
     a power of the Thiele modulus should look like. They are NOT exactly parallel,
-    so the inter-curve gaps the page uses drift with phi (by up to 0.031 decades
-    across the digitised window) and are quoted at phi = 10.
+    so the inter-curve gaps drift with phi (by up to 0.031 decades across the
+    digitised window); the page quotes them at phi = 10.
 
   calibration_caveat: >
     The ordinate is the strong axis (415.5 px/decade, residuals under 0.006
@@ -95,15 +95,16 @@ validation:
     SLOPES, which scale linearly with it: an independent 600 dpi re-digitisation
     (abscissa_calibrations.independent_retrace) measures a mean slope equal to
     these rows' mean rescaled by the ratio of the two calibrations, so the two
-    traces agree and only their rulers differ (the page checks this). The page quotes the slope residual as a range spanning
-    defensible calibrations, not as a single number. The chi_at_phi_10 positions,
-    which carry the page's finding, are unaffected: the same re-digitisation
+    traces agree and only their rulers differ. The printed grid is also rotated in the
+    scan (on a 600 ppi render the verticals lean by about 0.006 px/px and the
+    horizontals by 0.002 to 0.004), and the drawn curves are bent. The page therefore
+    does not use the fitted slopes. The chi_at_phi_10 positions,
+    which carry the page's finding, change by less than the reading error: the same re-digitisation
     reproduces them to within 0.9 %.
 
 abscissa_calibrations:
   note: >
-    The readings behind the page's slope-gap range, in px per decade on the phi
-    axis, and the independent re-digitisation's results (adversarial
+    Other readings of the phi axis, in px per decade (not used by the page), and the independent re-digitisation's results (adversarial
     verification pass, 2026-08-02, its own gridline detection and calibration,
     620-640 traced columns per curve). Recorded from the page source of
     2026-08-02 on 2026-10-30, not re-measured. A log-log slope scales linearly
@@ -134,15 +135,14 @@ legend_misalignment:
 
     Solving instead for the L_m that puts each drawn curve where it sits gives
     0.508, 2.046, 7.061 and 10.18. Three of those are the printed legend values
-    0.50, 2.0 and 7.0 to within 2.3 % - well inside the digitisation's own ~6 %
-    uncertainty in chi - reused in a different order. Reading the four drawn
+    0.50, 2.0 and 7.0 to within 2.3 % - inside the reading error of 11, 8 and 4 %
+    in L_m - in the same order, with 1.0 skipped. Reading the four drawn
     curves as L_m = 0.50, 2.0, 7.0 and ~10 brings the deviations at phi = 10 to
     +1.0 %, +1.9 %, +1.6 % and +6.4 %, with nothing fitted for the first three.
 
     The legend's second row (L_m = 1.0, f_e = 0.77) corresponds to no drawn
-    curve, and the fourth drawn curve (L_m ~ 10) has no legend row. The legend
-    block is therefore misaligned by one row against the curves from its second
-    row down.
+    curve, and the fourth drawn curve (L_m ~ 10) has no legend row. From
+    the second row down, legend and drawn curves disagree by one row.
   maintainer_decision:
     date: 2026-08-02
     answer: "Option A - the shift is the explanation."
@@ -153,8 +153,7 @@ legend_misalignment:
     The reconstruction fixes which L_m each DRAWN CURVE corresponds to. It cannot
     say whether the defect is in the legend (rows attached to the wrong curves)
     or in the plotting (curves computed for the wrong L_m values). Both produce
-    exactly the same figure, and the page claims only the former as the effect,
-    not the mechanism.
+    exactly the same figure.
   alternatives_tested_and_rejected: >
     (a) A finite gas-solid Biot number rescuing the printed reading: matching each
     curve individually at phi = 10 needs alpha_gs = 1057, 16.2, 4.6 and 9.2 - no
@@ -162,31 +161,17 @@ legend_misalignment:
     contradict the paper's stated "very large". (b) A corrected f_e per curve:
     needs 0.7212, 0.8641, 0.9578, 0.9743, which CONTRADICT the f_e column printed
     inside the figure (0.72, 0.77, 0.83, 0.94) that Eq. 20 already reproduces to
-    the printed precision - decisive on its own. It also fails on curvature: a
-    power law has a CONSTANT log-log slope, and the required values do not
-    (0.261 -> 0.149 -> 0.014), so the kindest single power law pinned to the two
-    extreme values, 0.780 L_m^0.114, misses the middle two by -9.7 % and -11.8 %.
-    (Two earlier notes in this file were wrong and are corrected here: the
-    correction to f_e was described as "growing with L_m" - it is non-monotone -
-    and the non-monotonicity of that CORRECTION was offered as the reason a power
-    law cannot work. It is not a reason: a non-monotone difference between two
-    monotone functions is ordinary, and the required f_e values themselves are
-    monotone. The curvature argument above is what actually excludes a power law.)
-
-    (c) A general argument that supersedes both, added 2026-08-02: every variant of
-    Eqs. 20-21 makes chi separable as g(L_m) h(phi), so a gap between two curves in
-    decades is log10 g(L_i)/g(L_j) whatever h is. The figure's three measured gaps
-    therefore FORCE d log g / d log L_m with nothing fitted. Read as printed they
-    demand -1.380, -2.024, -0.725 over [0.5,1], [1,2], [2,7] - not constant, so no
-    product of powers of L_m supplies it, and not even monotone. Read shifted they
-    demand -0.690, -1.120, -2.546 over [0.5,2], [2,7], [7,10] against the model's
-    -0.684, -1.122, -2.414, within 5 %. All alternatives are recomputed and printed
-    on the page.
+    the printed precision. The gaps between the curves alone do not
+    exclude the printed reading: the f_e values of (b) have the shape it asks for. What
+    excludes it is that Eq. 20 reproduces the f_e printed beside each L_m, and that with
+    Eqs. 20 and 21 as printed the second and third curves fall on the L_m of the third
+    and fourth legend rows. (a) and (b) are recomputed on the page.
 
 second_printed_defect: >
   Page 8 states "The overall effectiveness factor is calculated from the
   approximate solution for a spherical particle given in Table 2." Table 2 holds
-  the pressure-drop constants beta and gamma; the spherical solution is the third
+  the constants beta and gamma of Eq. 10 (gas-liquid mass transfer coefficient and
+  interfacial area); the spherical solution is the third
   row of Table 1 (page 4). Confirmed against 600 dpi renders of both pages and
   against the notation list. Independent of the legend misalignment.
 

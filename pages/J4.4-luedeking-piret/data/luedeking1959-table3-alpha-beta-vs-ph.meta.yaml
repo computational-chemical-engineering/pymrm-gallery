@@ -17,8 +17,9 @@ READ_THIS_FIRST: >
   alpha and beta are determined from the plots of Fig. 11" - a straight line
   drawn through (k, (1/N)dP/dt) points.  So each pair is a graphical
   least-squares-by-eye on that pH level's own run.
-  ONLY THE pH 6.0 ROW HAS ITS RAW DATA PRINTED.  Tables I and II tabulate the
-  pH 6.0 run and no other; the other five runs appear only as plotted curves.
+  ONLY THE pH 6.0 ROW HAS TABULATED DATA.  Tables I and II tabulate the
+  pH 6.0 run and no other; the points of all six runs are plotted in Fig. 11
+  (book p. 409), which is not digitised.
   The page therefore refits and tests ONE of these six rows and says so.  The
   other five are transcribed, used for the pH trends, and explicitly NOT
   refitted.
@@ -44,8 +45,8 @@ source:
   footnotes_as_printed: >
     "alpha has the units mg lactic/U.O.D."  and
     "beta has the units mg lactic/U.O.D./h"
-    (these two lines are the ONLY place in the paper that gives alpha and beta
-    units; the Nomenclature on book p. 411 lists them as "alpha, beta
+    (Fig. 10, book p. 407, has the same units on its axes, "MG/U.O.D." and
+    "MG/U.O.D. H"; the Nomenclature on book p. 411 lists them as "alpha, beta
     Constants" with no units at all.)
 
 acquisition:
@@ -159,12 +160,13 @@ transcription_checks:
     rather than describing it.  A third of the table's cells therefore do have
     an external cross-check.
   external_check_on_one_row: >
-    The pH 6.0 row is the one row that CAN be checked, because Tables I and II
-    print its raw data.  Refitting eq. (3) by ordinary least squares on the 22
+    The pH 6.0 row is the one row checked, because Tables I and II tabulate its
+    data.  Refitting eq. (3) by ordinary least squares on the 22
     (k, (1/N)dP/dt) pairs of Table II gives alpha = 2.266562, beta = 0.528684
     against the printed 2.2 and 0.55 - +3.03 % and -3.88 %, both inside one
     standard error of the refit (0.51 and 0.43 standard errors).  The other five
-    rows have no such check available anywhere in the paper.
+    rows have no table to check against; their points are plotted in Fig. 11,
+    which is not digitised.
   monotonicity: >
     beta is strictly decreasing as pH falls, over all six levels, 0.55 down to
     0.11 - a factor of 5.  alpha is non-decreasing as pH falls, flat at 2.20 for

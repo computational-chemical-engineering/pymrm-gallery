@@ -1,12 +1,21 @@
-# A3.8: The Onda correlations, and which of their fourteen constants the paper can see
+# A3.8: The Onda correlations, and which of their fourteen constants a column design can feel
 
 Onda, K., Takeuchi, H. & Okumoto, Y., *"Mass transfer coefficients between gas
 and liquid phases in packed columns"*, **Journal of Chemical Engineering of
 Japan** **1**(1) 56-62 (1968),
 [doi:10.1252/jcej.1.56](https://doi.org/10.1252/jcej.1.56).
 
-Three coupled correlations (wetted area, liquid-side coefficient, gas-side
-coefficient) with the area feeding the liquid side and not the gas side.
+Onda, Takeuchi and Okumoto (1968) give the wetted area and the liquid-side and
+gas-side mass transfer coefficients of a packed column in three correlations.
+**In the page's absorber (air and water on 1-in spheres, a soluble solute with
+three quarters of the resistance in the gas), the exponent of the gas-side Reynolds
+number counts most of the printed constants: 0.707 in place of 0.7 shortens the
+column by 2.8 % <!-- claim: largest_1pct_reldev -->.** With a solute five times less soluble the exponent of the
+liquid-side Schmidt number counts most. Doubling the exponent of the gas-side
+Schmidt number moves the height by only 0.73 % <!-- claim: e_ScG_doubled_reldev --> here, because that number is near 1
+for this gas. Whatever the prefactors, the exponents also cap the slope of
+$\ln(k_L a)$ against $\ln L$ at 0.8 <!-- claim: window_hi -->, and two of the six slopes in the authors'
+Table 1 lie above that cap.
 
 - **Structures:** `S3` (1-D steady BVP)
 - **Source of the page:** `index.py` (paired with `index.ipynb`); model code in
@@ -17,9 +26,9 @@ coefficient) with the area feeding the liquid side and not the gas side.
   printed constants of eqs. (1) to (3) and the four of eqs. (4) and (5), Table 1
   (page 57), and the scalar results printed in the text. Every value is a printed
   numeral read from 300 ppi renders, each equation and table row cropped to one
-  line; eqs. (1) to (3) were read twice, from the article and from their reprint
-  in the companion article that starts on page 62. Nothing is digitised.
-- **Runtime:** about 8 s.
+  line; thirteen of the fourteen were read twice, from the article and from the
+  reprint in the companion article that starts on page 62 (it has no 2.00). Nothing is digitised.
+- **Runtime:** about 9 s.
 
 The article was identified by reading it: journal page 56 carries the title, the
 byline and *"Received on July 10, 1967"*, the running feet read *"VOL.1 NO.1
@@ -28,31 +37,36 @@ byline and *"Received on July 10, 1967"*, the running feet read *"VOL.1 NO.1
 
 ## What the page shows
 
-1. **Eq. (4) is eq. (3) rearranged, and recovering it pins all four gas-side
-   constants.** A `sympy` reduction and a numerical evaluate-and-regress over
-   random property combinations both give a prefactor of
+1. **Eq. (4) is eq. (3) rearranged, and recovering it checks the four
+   gas-side constants together:** the exponent tests 0.7, the missing Schmidt number
+   tests 1/3, and the prefactor tests 5.23 and -2.0 as one product. A `sympy`
+   reduction and a numerical evaluate-and-regress over random property combinations both give a prefactor of
    0.774443 <!-- claim: jd_prefactor_symbolic --> against the printed `0.771`,
    +0.447 <!-- claim: jd_prefactor_dev_pct --> %, and the exponent `-0.30` with a
    gap below 1e-12 <!-- claim: jd_exponent_dev -->. The Schmidt number cancels
-   exactly, which is what tests eq. (3)'s `1/3`. The gap is inside the printed
+   exactly. The gap is inside the printed
    precision of `a_t D_p = 3.4`: 3.4076 <!-- claim: jd_atDp_for_printed_0771 -->
    reproduces `0.771` exactly.
 2. **A ceiling the correlation cannot exceed, which Onda's own table breaks.**
    Eqs. (1) and (2) force `dln(k_L a)/dlnL` into (2/3, 0.8 <!-- claim: window_hi -->]
-   for any packing, liquid and flow rate; the bound holds no prefactor, so no refit
-   moves it. Of the six exponents of Table 1, 2 <!-- claim: table1_n_above_ceiling -->
+   for any packing, liquid and flow rate; the bound holds no prefactor, so
+   refitting 1.45 or 0.0051 does not move it; refitting the
+   exponents would. Of the six exponents of Table 1, 2 <!-- claim: table1_n_above_ceiling -->
    (both spheres) sit above the ceiling, the worst by
    0.06 <!-- claim: table1_worst_excess -->, each at least six half-units of the
    printed `n` from an edge.
-3. **Which constants a design can see.** Placed in a pymrm counter-current
-   absorber, the packed height's elasticity to every constant is computed three
-   ways. Eq. (1)'s `0.75` is exactly inert wherever the packing and the liquid share
-   a surface tension (change below 1e-14 <!-- claim: inert_075_reldev --> for a
-   tenfold exponent), and moves the height by 119.6 % <!-- claim: live_075_reldev -->
-   for the same change at `sigma_c/sigma = 0.85`. Eq. (3)'s `1/3` is worth
-   0.73 % <!-- claim: e_ScG_doubled_reldev --> of packed height when doubled for an
-   air system, 0.024 <!-- claim: e_ScG_doubled_over_height_band --> of the paper's
-   own `±30 %` band on height: no design calculation can see it.
+3. **Which constants a design can feel.** Placed in a pymrm counter-current
+   absorber, the elasticity of the packed height to thirteen constants is computed
+   two ways, for the three prefactors also through the column solve. Eq. (1)'s `0.75`
+   is exactly inert wherever the packing and the liquid share a surface tension
+   (change below 1e-14 <!-- claim: inert_075_reldev --> for a tenfold exponent), and
+   doubling it moves the height by 7.8 % <!-- claim: e_sigma_doubled_reldev --> at
+   `sigma_c/sigma = 0.85`. Eq. (3)'s `1/3` counts as far as the gas Schmidt number
+   differs from 1. Doubled, it moves the height by
+   0.73 % <!-- claim: e_ScG_doubled_reldev --> for the page's gas (`Sc_G` = 0.971), by
+   +12.7 % <!-- claim: e_ScG_doubled_dev_Sc06 --> at `Sc_G` = 0.6 and by
+   -14.6 % <!-- claim: e_ScG_doubled_dev_Sc18 --> at `Sc_G` = 1.8, with everything else
+   the same.
 
 ## Agreement
 
@@ -76,18 +90,20 @@ convective fluxes with velocity `[[G_M, -L_M]]`, a per-cell linear coupling and
 outlet values read at the faces. With upwind faces the problem is linear and takes
 one sparse solve; van Leer faces make it nonlinear, and `newton` on the exact
 Jacobian of `ConvFluxTVD` solves it. On this page that buys a third route to the
-elasticities of packed height, through the solved column. It adds no accuracy:
+elasticities of packed height to the three prefactors, through the solved column. It adds no accuracy:
 the closed form of the same problem is exact. The correlations, the eq. (4)
 identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
 
 ## What this page does NOT do
 
-- **No out-of-sample test of eqs. (2) and (3).** They were fitted to the data any
-  comparison here would use, Table 1's runs included (page 57 says so).
-- **No test of `a = a_w`.** The area never appears except multiplied by a
-  coefficient, so nothing in the article separates them.
-- **No figure digitisation.** Figs. 1, 2, 3 and 7 are scatter plots of the fits,
-  Fig. 8 is `Z_cal` against `Z_act`, Fig. 9 the resistance split for distillation.
+- **Table 1 is compared through its exponents only.** The paper draws eq. (2) through
+  the water data of Fig. 1 and eq. (3) through the absorption data of Fig. 3. It then
+  compares them with other data: organic solvents, Table 1 included (Fig. 2, page 57),
+  vaporization (Fig. 7) and distillation heights (Fig. 8, page 61). It does not say
+  that those data were used in the fit. Those figures are not digitised here.
+- **No test of `a = a_w`.** The article assumes it. The companion article that starts on
+  page 62 announces a test with pseudo-first-order absorption data; only its first
+  page was read here.
 - **No comparison with A3.9 (Billet-Schultes) or A3.10 (Rocha-Bravo-Fair).**
 - **The illustrative absorber is not Onda's.** Air and water at 25 °C are
   standard-table properties; `sigma_c/sigma = 0.85`, `m = 1` and the `95 %` duty are
@@ -108,6 +124,29 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
   that meets the duty, beyond `m` = 6.769 <!-- claim: m_duty_limit -->, where
   `L_M/(mG_M)` equals the removal; at `m = 1.1 L_M/G_M` the root search finds
   0 <!-- claim: duty_heights_beyond_pinch --> heights.
+
+- 2026-12-23: said eqs. (2) and (3) were fitted to the data any comparison here would
+  use, Table 1's runs included, and that Shulman's correlation is the paper's only
+  comparison with data the authors did not fit. Page 57 draws eq. (2) through the water
+  data of Fig. 1 and then compares the organic-solvent runs, Table 1 included, with it;
+  vaporization and distillation data (Figs. 7 and 8) are further comparisons.
+- 2026-12-23: said Norman's exponent must be 1.09, reading 0.61 as a ratio. The sentence
+  on page 57 lists exponents close to 2/3, so 0.61 is read as Norman's exponent; the
+  1963 original was not read.
+- 2026-12-23: said no design calculation can see eq. (3)'s `1/3`. That holds near
+  `Sc_G` = 1 only; at 0.6 and 1.8 doubling it moves the height by more than 10 %.
+- 2026-12-23: advised the prefactor 2.00 for Raschig rings below 15 mm and Berl saddles
+  below 1/2 in. The lower group of Fig. 3 includes 15 mm rings and 1/2-in saddles, and
+  the text of the paper gives two different limits for saddles (pages 58 and 61).
+- 2026-12-23: said all fourteen constants were read from two printings. The companion
+  article prints thirteen of them; 2.00 is in this article only.
+- 2026-12-23: the page description said the wetted area feeds the other two correlations
+  and that the cap 0.8 is on the measured slope. The area feeds the liquid side only,
+  and the cap is on the predicted slope.
+- 2026-12-23: said the paper assigns 2.00 to 1/2-in spheres (it suggests that for
+  vaporization only), that no refit moves the cap 0.8 (refitting the exponents does), that
+  nothing in the article separates the area from the coefficient (eq. (1) gives the area
+  alone), and that ref. 18 holds the critical surface tensions (it was not read).
 
 ## Rebuilding
 

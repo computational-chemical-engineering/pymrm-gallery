@@ -7,7 +7,8 @@ title: >
   read cell by cell on a 300 ppi crop enlarged to digit scale.
 
 READ_THIS_FIRST: >
-  EVERY NUMBER IN THIS TABLE IS A FITTED PARAMETER, NOT A MEASUREMENT.  The
+  THE NUMBERS IN THIS TABLE ARE MODEL PARAMETERS, NOT MEASUREMENTS: fitted ones,
+  except B, which the paper fixes at 0.03 (book p. 355).  The
   table's own title says so - "Model Parameters Used in Fitting Experimental
   Data" - and Figure 13's caption repeats it: "Model parameters theta_t and
   theta_p chosen for the best fit of experimental data".  Anything this page
@@ -23,8 +24,9 @@ READ_THIS_FIRST: >
   initiator loading is 0.01548 mol/L and so are the legends of Figures 4, 5 and
   8 and the captions of Figures 6 and 8, but the legend of FIGURE 3 (book
   p. 352) prints 0.01584 - the last two digits transposed.  Read at 3x on the
-  300 ppi bilevel image, the Figure 3 glyphs are unambiguous.  Five printings
-  against one makes 0.01548 the value this file carries, and the odd one out is
+  300 ppi bilevel image, the Figure 3 glyphs are unambiguous.  The legends of
+  Figures 6 and 10 to 13 print 0.01548 too, which makes it
+  the value this file carries, and the odd one out is
   recorded rather than corrected; nothing on the page depends on which is right,
   because 0.01548 is what Table II uses and Table II is what the model is run
   with.

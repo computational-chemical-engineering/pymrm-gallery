@@ -2,10 +2,10 @@
   "page": "J5.3-chiu-gel-effect",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -52,6 +52,16 @@
     "onset_definition_band_max": {
       "kind": "value",
       "value": 0.0900940093319495,
+      "rtol": 0.05
+    },
+    "steepest_kp_ratio_max": {
+      "kind": "value",
+      "value": 0.048539108874645534,
+      "rtol": 0.05
+    },
+    "onset_band_with_steepest_max": {
+      "kind": "value",
+      "value": 0.22360376049415204,
       "rtol": 0.05
     },
     "onset_two_route_max_rel": {
@@ -168,9 +178,24 @@
       "value": 0.038610886967527014,
       "rtol": 0.05
     },
+    "concave_up_50C": {
+      "kind": "value",
+      "value": 0.08409269786717855,
+      "rtol": 0.05
+    },
     "concave_up_lower_x_max": {
       "kind": "value",
       "value": 0.3064312882395892,
+      "rtol": 0.05
+    },
+    "concave_up_90C_initiator_held": {
+      "kind": "value",
+      "value": 0.2607,
+      "rtol": 0.05
+    },
+    "concave_up_90C_monomer_held": {
+      "kind": "value",
+      "value": 0.0375,
       "rtol": 0.05
     },
     "concave_onset_margin_min": {
@@ -182,6 +207,11 @@
     "switch_d2x_max_pre": {
       "kind": "value",
       "value": -1.3914687586303442e-06,
+      "rtol": 0.05
+    },
+    "switch_d2x_max_pre_90C": {
+      "kind": "value",
+      "value": -0.000850305061293644,
       "rtol": 0.05
     },
     "switch_logkt_jump": {
@@ -306,6 +336,11 @@
       "value": 0.955348444335859,
       "rtol": 0.05
     },
+    "xlim_50C_time_min": {
+      "kind": "value",
+      "value": 1067.7068562211903,
+      "rtol": 0.05
+    },
     "xlim_monotone_margin": {
       "kind": "value",
       "value": 0.011165332809709105,
@@ -387,11 +422,6 @@
       "value": 1.6906541500076662,
       "rtol": 0.05
     },
-    "theta_t_decades_per_unit_onset": {
-      "kind": "value",
-      "value": 4.600930459126555,
-      "rtol": 0.05
-    },
     "dE_theta_t_mean_kcal": {
       "kind": "value",
       "value": 34.712380478108514,
@@ -400,13 +430,16 @@
   },
   "quoted": {
     "onset_x_50C": [
-      "0.25516"
+      "0.25516",
+      "0.26"
     ],
     "onset_x_70C": [
-      "0.34838"
+      "0.34838",
+      "0.35"
     ],
     "onset_x_90C": [
-      "0.44034"
+      "0.44034",
+      "0.44"
     ],
     "onset_dev_50C": [
       "-0.00484"
@@ -418,16 +451,19 @@
       "-0.00966"
     ],
     "onset_max_abs_dev": [
-      "0.00966"
+      "0.00966",
+      "0.01"
     ],
     "onset_dev_other_loading_max": [
-      "0.03126"
+      "0.03126",
+      "0.03"
     ],
     "onset_other_over_headline": [
       "3.24"
     ],
     "onset_definition_band_max": [
-      "0.09009"
+      "0.09009",
+      "0.09"
     ],
     "onset_band_over_max_dev": [
       "9.33"
@@ -446,9 +482,6 @@
     ],
     "onset_per_decade_theta_t": [
       "-0.21735"
-    ],
-    "theta_t_decades_per_unit_onset": [
-      "4.601"
     ],
     "qss_start_max_rel": [
       "7.36e-06"
@@ -522,8 +555,23 @@
     "switch_d2x_max_pre": [
       "-1.391e-06"
     ],
-    "switch_logkt_jump": [
-      "0.760194"
+    "concave_up_50C": [
+      "0.0841"
+    ],
+    "concave_up_90C_initiator_held": [
+      "0.2607"
+    ],
+    "concave_up_90C_monomer_held": [
+      "0.0375"
+    ],
+    "steepest_kp_ratio_max": [
+      "0.0485"
+    ],
+    "onset_band_with_steepest_max": [
+      "0.22"
+    ],
+    "switch_d2x_max_pre_90C": [
+      "-8.5e-04"
     ],
     "compress_theta_t_max_rel": [
       "0.188281",
@@ -578,6 +626,9 @@
     ],
     "xlim_50C": [
       "0.95535"
+    ],
+    "xlim_50C_time_min": [
+      "1068"
     ],
     "xlim_monotone_margin": [
       "0.011165"
@@ -837,6 +888,9 @@
     "switch_logkt_jump": [
       "the counterfactual switched at x_c = 0.45 instead of 0.30"
     ],
+    "switch_d2x_max_pre_90C": [
+      "the 90 degC counterfactual switched at x_c = 0.60 instead of 0.44"
+    ],
     "moment_identity_max_rel": [
       "one sign flipped in eq. 13, in eq. 17, and in eq. 12"
     ],
@@ -886,6 +940,9 @@
     "xlim_50C": [
       "limiting-conversion threshold 1e-3 -> 1e-2 of the peak rate"
     ],
+    "xlim_50C_time_min": [
+      "limiting-conversion threshold 1e-3 -> 1e-2 of the peak rate"
+    ],
     "xlim_monotone_margin": [
       "limiting-conversion threshold 1e-3 -> 1e-2 of the peak rate"
     ],
@@ -896,9 +953,6 @@
       "MW test contaminated with a 0.1 % change in k_p0"
     ],
     "onset_per_decade_theta_t": [
-      "theta_t leverage measured at 90 degC instead of 50 degC"
-    ],
-    "theta_t_decades_per_unit_onset": [
       "theta_t leverage measured at 90 degC instead of 50 degC"
     ],
     "onset_compressed_shift_max": [
@@ -916,6 +970,21 @@
     "concave_onset_margin_min": [
       "concavity recomputed with theta_t doubled"
     ],
+    "concave_up_50C": [
+      "concavity recomputed with theta_t doubled"
+    ],
+    "concave_up_90C_initiator_held": [
+      "initiator or monomer held constant at 90 degC, theta_t halved"
+    ],
+    "concave_up_90C_monomer_held": [
+      "initiator or monomer held constant at 90 degC, theta_t halved"
+    ],
+    "steepest_kp_ratio_max": [
+      "k_p/k_p0 read at x = 0.80 instead of at the steepest tangent"
+    ],
+    "onset_band_with_steepest_max": [
+      "the steepest-slope tangent taken on the window up to x = 0.98"
+    ],
     "onset_definition_band_max": [
       "definition band formed without the 3-5 and 4-6 decade windows",
       "definition band formed without the 4-6 decade window"
@@ -928,8 +997,8 @@
     ]
   },
   "rows": {
-    "defined": 55,
-    "recorded": 55
+    "defined": 59,
+    "recorded": 59
   },
   "rows_nan": {
     "A_exponent_implied": [

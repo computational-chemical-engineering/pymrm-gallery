@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -29,6 +29,20 @@
       "margin": 0.14217938125100726,
       "min_margin": 0.1,
       "note": "of 11 lines within rounding with 2.00"
+    },
+    "slope_ok_usual": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0004265044839240062,
+      "min_margin": 0.0001,
+      "note": "of 11 lines whose least-squares slope allows 1.987 within the rounding of E' and of the cells; margin relative"
+    },
+    "slope_ok_line": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.0004265044839240062,
+      "min_margin": 0.0001,
+      "note": "of 11 lines whose least-squares slope allows 2.00 within the rounding of E' and of the cells; margin relative"
     },
     "c1_outside_line": {
       "kind": "exact",
@@ -254,6 +268,16 @@
     "mixed_mean_hi": {
       "kind": "value",
       "value": 14.029051072824975,
+      "rtol": 0.001
+    },
+    "mixed_alone_lo": {
+      "kind": "value",
+      "value": 15.938067212184427,
+      "rtol": 0.001
+    },
+    "mixed_alone_hi": {
+      "kind": "value",
+      "value": 20.022753180901404,
       "rtol": 0.001
     },
     "c17_mean_200_lo": {
@@ -582,6 +606,16 @@
       "value": 1.108573030809848,
       "rtol": 0.001
     },
+    "kr_diss_66": {
+      "kind": "value",
+      "value": 0.9826421418945431,
+      "rtol": 0.001
+    },
+    "kr_diss_conv": {
+      "kind": "value",
+      "value": 1.0000001052097436,
+      "rtol": 0.001
+    },
     "diss_66": {
       "kind": "value",
       "value": 1.971542218521921,
@@ -745,6 +779,14 @@
       "lines set against the cells of Table 2",
       "cells rounded to one decimal"
     ],
+    "slope_ok_usual": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
+    "slope_ok_line": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
     "c1_outside_line": [
       "lines set against the cells of Table 2",
       "cells rounded to one decimal"
@@ -903,6 +945,12 @@
     "mixed_mean_hi": [
       "intercept of k 16.35 instead of 16.25, Table 6",
       "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_alone_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6"
+    ],
+    "mixed_alone_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6"
     ],
     "c17_mean_200_lo": [
       "intercept of k 16.35 instead of 16.25, Table 6",
@@ -1130,6 +1178,14 @@
     "set_29": [
       "refits without the reverse reaction"
     ],
+    "kr_diss_66": [
+      "initial rates at 10 atm 20 % higher",
+      "refits without the reverse reaction",
+      "K_R of the law with both adsorption terms set to zero"
+    ],
+    "kr_diss_conv": [
+      "K_R of the law with both adsorption terms set to zero"
+    ],
     "diss_66": [
       "initial rates at 10 atm 20 % higher",
       "refits without the reverse reaction"
@@ -1163,7 +1219,7 @@
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 22,
+    "recorded": 22
   }
 }
