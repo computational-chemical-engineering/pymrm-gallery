@@ -2827,7 +2827,7 @@ models:
       constants, and the page inverts the raw temperature and mass columns
       instead. Every reference value used for comparison is one the paper itself
       prints; no modern conductivity is quoted anywhere.
-    related: [A2.3, A2.1, A3.4, I1.3, A3.14]
+    related: [A2.3, A2.1, A3.4, I1.3, A3.14, J6.8]
 
   - id: A3.4
     slug: wakao-funazkri
@@ -3052,7 +3052,7 @@ models:
       from 300 dpi native renders, and the PDF opens with the tail of the
       preceding article.
     page: pages/B1.7-mears-criteria/
-    related: [B1.4, B1.1, B1.5, B1.6, B1.2, B1.3, A2.1, D2.2, F3.1]
+    related: [B1.4, B1.1, B1.5, B1.6, B1.2, B1.3, A2.1, D2.2, F3.1, J6.8]
 
   - id: B1.4
     slug: weisz-prater-criterion
@@ -7462,7 +7462,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -9889,7 +9889,7 @@ models:
       marker or hold under every reading. The plateaus are for isotropic scattering; the
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
-    related: [B1.1, B1.6, H1.1, J6.7, J6.9]
+    related: [B1.1, B1.6, H1.1, J6.7, J6.9, J6.8]
   - id: J6.9
     slug: roibu-actinometry-photon-flux
     title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
@@ -9921,6 +9921,37 @@ models:
       and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
       the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
     related: [J6.1, A2.3, J6.7]
+  - id: J6.8
+    slug: visan-photocatalytic-film-light-order
+    title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
+    description: >
+      Light absorption, diffusion and laminar flow in a wall-coated photocatalytic channel, built from the
+      equations of a review by Visan et al. The page repairs the printed effectiveness factor for light and
+      diffusion, and computes the apparent order of the rate in light intensity. Diffusion lowers an
+      intrinsic order of 1; in a 100 µm liquid channel, for a rate of first order in the reactant, the order passes
+      one half and falls from about 3/4 to below 1/3 within one decade of light. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
+      also shows for which recombination laws an order between 1/2 and 1 needs no transport at all.
+      Nothing here is measured.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S3, S6, S7]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Visan, A.", "van Ommen, J. R.", "Kreutzer, M. T.", "Lammertink, R. G. H."]
+      year: 2019
+      container: "Industrial & Engineering Chemistry Research 58(14), 5349-5357"
+      doi: 10.1021/acs.iecr.9b00381
+    pymrm_api: [construct_grad, construct_div, construct_interface_matrices, NumJac, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: analytical, status: complete}
+    note: >
+      Read from the page images (300 ppi). The review prints no kinetic data; the tortuosity, the size of the
+      channel and the mass transfer coefficient are not printed. Eq. 17 holds for light from the liquid and is used
+      with two misprints repaired. The review describes the laminar microreactor with a porous film on its wall
+      (p. 5355); its numbers, the light through the support and the width of the half-order range are the page's
+      own.
+    related: [J6.1, B1.1, B1.7, A3.15, I1.3]
   - id: J6.7
     slug: aillet-microphotoreactor-diffusion-limitation
     title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
