@@ -10,8 +10,8 @@ source:
   access: >
     The equations are those of the paper (rate expressions of Table 5, model III, with the
     parameters of Table 6; eqs. 1, 2 and 8; Table 8 and Appendix formulas for the gas
-    composition), with the readings and misprints stated in the build plan's equations file
-    (M1: the model III r2 rate constant; F = 100 is a stated test value). The values are not read
+    composition), with the model III r2 rate constant as printed (too small by a factor of about 113 against
+    the paper's own Figure 6, cause not known; F = 100 is a stated test value). The values are not read
     from the paper but computed from its equations and printed parameters by a second route.
   licence: "computed values (no text, figure or page image reproduced)"
 

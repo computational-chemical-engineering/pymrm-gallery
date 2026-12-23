@@ -28,14 +28,16 @@
 #
 # **With the parameters printed in the paper, the preferred rate law (model III) of Borman and
 # Westerterp (1995) for ethene epoxidation over silver gives a selectivity to ethene oxide of 99.6 %
-# at the condition of their Figure 6, where the authors' own calculated curves lie between 66 and 75 %.**
+# at the condition of their Figure 6 (476 K, 0.09 bar ethene, 1.06 bar oxygen), where the authors' own
+# calculated curves lie between 66 and 75 %.**
 # One factor of 112.8 on the rate constant of the combustion reaction brings the model onto all three
 # curves of their Figure 6; the page does not know where the factor comes from. The directions of the
 # paper's conclusions do follow from the printed parameters: at the composition of that figure CO2
 # raises the selectivity, and ethene oxide and a higher temperature lower it, whatever the factor.
 # The measured selectivities at the authors' standard condition are 69 to 80 %. The factor is fitted at
-# 476 K; at 500 K the three runs of Table 4 need 62.0, 100.7 and 113.1 (run 1 is another sample), and
-# nothing here tests it above 500 K.
+# 476 K; at 500 K the three runs of Table 4 need 62.0, 100.7 and 113.1 (three fresh samples, not the
+# batch the rate law was fitted to; the paper finds only runs 2 and 3 equal in activity), and nothing
+# here tests it above 500 K.
 #
 # Borman and Westerterp (1995) measured the rates of ethene epoxidation and of ethene
 # combustion over an industrial silver on alpha-alumina catalyst in an internal-recycle
@@ -217,9 +219,10 @@ def show(frame, uuid, fmt=None):
 #   of atmospheric CO2 in the feed is computed below as a sensitivity.
 # - **A2, one activity factor.** The Table 4 runs used fresh catalyst samples, not the
 #   kinetic batch (pp. 51, 53). The paper fits one factor per reaction for its one batch
-#   and finds the two equal within experimental error (p. 55), so the selectivity did not
-#   change. This page assumes the same for the other samples; the last column of the table
-#   below tests it.
+#   and finds the two equal within experimental error (p. 55), so its selectivity did not
+#   change significantly. For other batches it expects another activity but the same kinetic
+#   expressions (p. 56); that both rates then keep one common factor is an assumption of this
+#   page; the last column of the table below tests it.
 # - **The r2 factor $F$.** Every model selectivity is computed with a factor $F$ on the
 #   combustion rate constant: $F = 1$ is Table 6 as printed, $F = 100$ a stated test
 #   value, and $F_{fig6}$ the value the page fits to the authors' Figure 6 curves
@@ -279,6 +282,10 @@ BAND = float(FIG6_META["acquisition"]["reading_band_points"])
 # 10^(-4 + 0.625) mol/(kg s) on the logarithmic axis; the reading error is 5 pixels of 288
 # per decade, about 4 %, taken as 5 %.
 FIG4B_R2_MAX, FIG4B_READ_ERR = 4.2e-4, 0.05
+# Figure 4a (p. 55, 400 ppi): the highest calculated epoxidation rate of model III is at
+# 10^(-4 + 0.48) = 3.0e-4 mol/(kg s) (193 of 299 pixels per decade); the reading error is 5
+# pixels, about 4 %, taken as 5 %.
+FIG4A_R1_MAX, FIG4A_READ_ERR = 3.0e-4, 0.05
 show(T4[["experiment", "r1_1e-6_mol_per_kg_s", "r2_1e-6_mol_per_kg_s", "W_g", "T_K",
          "P_MPa", "flow_g_per_s"]], "c211t4")
 show(T7[T7.model == "III"][["reaction", "statistic", "value", "unit"]], "c211t7")
@@ -645,6 +652,8 @@ def part_trends(M, c, par, F):
     zero = find_roots(water_rise, T_EXP[0], T_EXP[3])["roots"]
     M["water_sign_change_K"] = zero[0] if len(zero) == 1 else np.nan
     M["r2_max_table3_527K"] = max_rate_in_ranges(par["r2"], T_EXP[3])
+    # the epoxidation constant divided by the factor instead of the combustion one multiplied
+    M["r1_max_over_F_table3_527K"] = max_rate_in_ranges(par["r1"], T_EXP[3]) / F
     M["KW2_over_KW1"] = adsorption(par["r2"], T)["W"] / adsorption(par["r1"], T)["W"]
     M["D2_over_D1"] = float(denominator(par["r2"], T, P_FIG) / denominator(par["r1"], T, P_FIG))
     (M["nO1_T"], M["nE1_T"]), (M["nO2_T"], M["nE2_T"]) = (
@@ -1018,7 +1027,7 @@ say("At every point: CO2 <<sc>> (smallest magnitude <<mc:.3f>> 1/bar), ethene ox
     "adsorption constants, holds ($K_W^2/K_W^1$ = <<kw:.3f>>), but the combustion sites are "
     "less covered ($D_2/D_1$ = <<dd:.3f>>), so water raises the selectivity at 476 K: by <<wr:.2f>> "
     "points over 0 to <<pw:g>> bar at $F_{fig6}$, which the paper calls hardly affecting it "
-    "and its own Figure 6 shows as a rising line. The effect of water has no fixed sign: with "
+    "and its own Figure 6 shows as a rising line. The effect of water has no fixed sign: at the same composition, with "
     "the printed $K_W$ pairs and the factor of 476 K it is <<w5:.2f>> points at 500 K and "
     "<<w6:.2f>> points at 527 K, and it changes sign at <<tw:.1f>> K. The oxygen orders at the caption point are "
     "<<no1:.3f>> (epoxidation) and <<no2:.3f>> (combustion), the \"near zero order behavior "
@@ -1250,6 +1259,12 @@ cl.value("water_sign_change_K", M["water_sign_change_K"], rtol=0.002, unit="K",
          note="temperature at which the effect of water over its plotted range changes sign")
 cl.value("r2_max_table3_527K", M["r2_max_table3_527K"], rtol=0.02, unit="mol/(kg s)",
          note="largest model III combustion rate as printed over the ranges of Table 3 at 527 K")
+cl.value("r1_max_over_F_table3_527K", M["r1_max_over_F_table3_527K"], rtol=0.02, unit="mol/(kg s)",
+         note="largest model III epoxidation rate as printed over the ranges of Table 3 at 527 K, divided by the factor of Figure 6")
+cl.exact("fig4a_r1_max_read", FIG4A_R1_MAX, structural=True,
+         note="hand read of Figure 4a, p. 55, at 400 ppi, to 5 %; no break row can move a reading")
+cl.exact("fig4a_read_err_pct", 100 * FIG4A_READ_ERR, structural=True,
+         note="reading error of the Figure 4a maximum, 5 pixels of 299 per decade, taken as 5 %")
 cl.exact("fig4b_r2_max_read", FIG4B_R2_MAX, structural=True,
          note="hand read of Figure 4b, p. 55, at 400 ppi, to 5 %; no break row can move a reading")
 cl.exact("fig4b_read_err_pct", 100 * FIG4B_READ_ERR, structural=True,
@@ -1434,13 +1449,15 @@ say("As printed, model III gives <<s1:.2f>> % selectivity at the Figure 6 condit
     "combustion constant is the one that is off: the largest CO2 rate that model III as printed "
     "gives anywhere in the ranges of Table 3 up to <<tm:.0f>> K is <<r2m:.1e>> mol/(kg s), while the "
     "paper's own Figure 4b (p. 55) shows calculated values up to about <<f4:.1e>> (our "
-    "reading, to <<f4e:.0%>>). With one "
+    "reading, to <<f4e:.0%>>). Dividing the epoxidation constant by the factor instead fails: $r_1$ could then not "
+    "exceed <<r1m:.1e>> mol/(kg s), while Figure 4a shows calculated values up to about <<f4a:.1e>> (our "
+    "reading, to <<f4ae:.0%>>). With one "
     "factor on the combustion constant all three curves are reproduced: root mean square <<rms:.3f>> points, largest "
     "residual <<mx:.3f>>, <<ifit:d>> of <<n:d>> points within the reading band of <<band:g>> "
     "points, the three per-curve factors within <<spr:.2f>> % of each other. The Table 4 runs, "
     "on other catalyst samples, need <<f1:.1f>>, <<f2:.1f>> and <<f3:.1f>>. The trend signs do "
     "not depend on the factor: at the Figure 6 composition CO2 <<wc>> the selectivity and ethene "
-    "oxide <<weo>> it. Water <<ww>> it at 476 K and lowers it above <<tw:.0f>> K. Nor does the fall of the selectivity with temperature: at the Figure 6 "
+    "oxide <<weo>> it. At that composition water <<ww>> it at 476 K and lowers it above <<tw:.0f>> K. The fall of the selectivity with temperature does not depend on the factor either: at the Figure 6 "
     "composition the apparent activation energies are <<e1:.1f>> and <<e2:.1f>> kJ/mol, "
     "against the printed <<p1:g>> and <<p2:g>>. Eq. 8 gives $r_3/r_1$ = <<r3:.3f>>, against "
     "the printed range <<lo>> to <<hi>> (printed as $r_1/r_3$).",
@@ -1448,7 +1465,8 @@ say("As printed, model III gives <<s1:.2f>> % selectivity at the Figure 6 condit
     yhi=FIG6.selectivity_pct.max(), i1=M["fig6_inside_F1"], n=len(FIG6),
     m1=M["sigma_meas_row1_pct"], m2=M["sigma_meas_row2_pct"], m3=M["sigma_meas_row3_pct"],
     F=M["F_fig6"], fk=M["F_fig6_K476"], r2m=M["r2_max_table3_527K"], tm=T_EXP[3],
-    f4=FIG4B_R2_MAX, f4e=FIG4B_READ_ERR, rms=M["fig6_rms_Ffit"], mx=M["fig6_maxdev_Ffit"],
+    f4=FIG4B_R2_MAX, f4e=FIG4B_READ_ERR, r1m=M["r1_max_over_F_table3_527K"],
+    f4a=FIG4A_R1_MAX, f4ae=FIG4A_READ_ERR, rms=M["fig6_rms_Ffit"], mx=M["fig6_maxdev_Ffit"],
     ifit=M["fig6_inside_Ffit"], band=BAND, spr=100 * M["F_fig6_curve_spread"], f1=M["F_row1"], f2=M["F_row2"],
     f3=M["F_row3"], wc=WORD[M["sign_C"]], weo=WORD[M["sign_EO"]], ww=WORD[M["sign_W"]],
     tw=M["water_sign_change_K"], e1=M["Eapp1_T_kJmol"], e2=M["Eapp2_T_kJmol"],
@@ -1505,8 +1523,9 @@ say("- **Models I and II.** They need no factor: as printed they give <<sI:.1f>>
 # %% [markdown]
 # - **Structure.** A 0-D gradientless reactor (S1). `BertyReactor` takes its rates from
 #   `model.rates`, which is model III. For another rate law replace that function (it takes
-#   `(par, T, P, F)` and returns r1 and r2, with `P` the pressures [E, O, C, EO, W] in bar);
-#   new constants from `table6_params` alone would go into the model III law without an error.
+#   `(par, T, P, F)` and returns r1, the ethene oxide formed, and r2, the CO2 formed, both in
+#   mol/(kg s), with `P` the pressures [E, O, C, EO, W] in bar); the constants of model II from
+#   `table6_params` alone would go into the model III law without an error.
 # - Related pages: `D3.5` (the multitubular reactor tube with this kinetics, loading `F_fig6` from this page), `C2.10`
 #   (hot spot in a cooled fixed bed), `C2.1` (parity and refit of a fitted kinetics),
 #   `C2.13` (an integral reactor against the authors' calculated curves), `C1.1`

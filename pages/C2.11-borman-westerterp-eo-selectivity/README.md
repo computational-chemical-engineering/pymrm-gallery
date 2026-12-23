@@ -5,7 +5,8 @@ doi:10.1021/ie00040a002.
 
 **With the parameters printed in the paper, the preferred rate law (model III) of Borman and
 Westerterp (1995) for ethene epoxidation over silver gives a selectivity to ethene oxide of
-99.6 <!-- claim: sigma_T_F1_pct --> % at the condition of their Figure 6, where the authors' own
+99.6 <!-- claim: sigma_T_F1_pct --> % at the condition of their Figure 6 (476 K, 0.09 bar ethene,
+1.06 bar oxygen), where the authors' own
 calculated curves lie between 66 <!-- claim: fig6_curves_min_pct --> and
 75 <!-- claim: fig6_curves_max_pct --> %.** One factor of 112.8 <!-- claim: F_fig6 --> on the rate
 constant of the combustion reaction brings the model onto all three curves of their Figure 6;
@@ -15,7 +16,8 @@ and ethene oxide and a higher temperature lower it, whatever the factor. The mea
 selectivities at the authors' standard condition are 69 <!-- claim: sigma_meas_row3_pct --> to
 80 <!-- claim: sigma_meas_row1_pct --> %. The factor is fitted at 476 K; at 500 K the three runs
 of Table 4 need 62.0 <!-- claim: F_row1 -->, 100.7 <!-- claim: F_row2 --> and
-113.1 <!-- claim: F_row3 --> (run 1 is another sample), and nothing here tests it above 500 K.
+113.1 <!-- claim: F_row3 --> (three fresh samples, not the batch the rate law was fitted to; the
+paper finds only runs 2 and 3 equal in activity), and nothing here tests it above 500 K.
 
 The details, one line each:
 
@@ -38,7 +40,10 @@ The details, one line each:
   the largest CO2 rate that model III gives anywhere in the ranges of Table 3 up to 527 K is
   1.4e-5 <!-- claim: r2_max_table3_527K --> mol/(kg s), while the paper's own Figure 4b (p. 55) shows
   calculated values up to about 4.2e-4 <!-- claim: fig4b_r2_max_read --> (our reading, to
-  5 <!-- claim: fig4b_read_err_pct --> %);
+  5 <!-- claim: fig4b_read_err_pct --> %). Dividing the epoxidation constant by the factor instead
+  fails: r1 could then not exceed 1.9e-5 <!-- claim: r1_max_over_F_table3_527K --> mol/(kg s), while
+  Figure 4a shows calculated values up to about 3.0e-4 <!-- claim: fig4a_r1_max_read --> (our
+  reading, to 5 <!-- claim: fig4a_read_err_pct --> %);
 - none of the three other readings tested restores the printed constants: the deactivation
   factors refer later series to series 1 (eq. 6) and move r2/r1 by 0.886 <!-- claim: f3_factor --> or
   1.128 <!-- claim: f3_factor_inv --> (selectivity 99.66 <!-- claim: sigma_T_f3_pct --> or
@@ -55,10 +60,11 @@ The details, one line each:
   covers all 3 <!-- claim: f3_interval_forms_inside --> factors the printed forms give, so it
   cannot be tested, and the page does not adopt it as the cause;
 - at the Figure 6 composition CO2 raises and ethene oxide lowers the selectivity, and it falls
-  with temperature, for any factor. Water has no fixed sign: at 476 K it raises the selectivity,
-  by 1.08 <!-- claim: water_sigma_rise_pts --> points over the plotted range; from
-  490 <!-- claim: water_sign_change_K --> K on, with the printed K_W pairs, it lowers the
-  selectivity (the change is -0.70 <!-- claim: water_sigma_rise_500K_pts --> points at 500 K and
+  with temperature, for any factor. The effect of water has no fixed sign: at the same composition
+  it raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts --> points over the
+  plotted range, and lowers it from 490 <!-- claim: water_sign_change_K --> K on, with the printed K_W
+  pairs; at other compositions the sign changes at another temperature (at the Figure 6
+  composition the change is -0.70 <!-- claim: water_sigma_rise_500K_pts --> points at 500 K and
   -2.30 <!-- claim: water_sigma_rise_527K_pts --> points at 527 K). The paper says changes in
   the water partial pressure "hardly affect the selectivity" (p. 55). At the Figure 6 composition the
   apparent activation energies are 78.9 <!-- claim: Eapp1_T_kJmol --> and
@@ -87,9 +93,10 @@ The page says what factor the paper's own curves imply, never why. `D3.5` loads
 - 2026-12-23: the description said the paper's selectivity conclusions do not follow as printed.
   The directions do follow (at the Figure 6 composition CO2 raises, ethene oxide and a higher
   temperature lower the selectivity); the level does not.
-- 2026-12-23: the trend signs, with "water raises the selectivity", were stated to hold "for any
-  factor". Water raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts -->
-  points over the plotted range, and lowers it from 490 <!-- claim: water_sign_change_K --> K on.
+- 2026-12-23: "water raises the selectivity" was stated without its conditions. At the Figure 6
+  composition water raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts -->
+  points over the plotted range, and lowers it from 490 <!-- claim: water_sign_change_K --> K on; at
+  other compositions the sign changes at another temperature.
 - 2026-12-23: "so the defect below cannot be seen inside the table" is withdrawn. The rounding
   check does not show it, but the lumped rate constants of the three models do: at 476 K r2/r1 is
   0.734 <!-- claim: lumpratio21_476_modelII --> in model II and
@@ -98,10 +105,12 @@ The page says what factor the paper's own curves imply, never why. `D3.5` loads
   `BertyReactor` for the forward solve" is withdrawn: `table6_params` only reads constants, and
   the rate law is the function `model.rates`.
 - 2026-12-23: the page said that "the model III combustion rate constant, in both of its printed
-  forms" is smaller than the paper's own Figure 6 requires, without a reason. Figure 6 fixes only the ratio r2/r1; the reason is the
-  paper's Figure 4b, which shows calculated combustion rates that model III as printed cannot reach.
+  forms" is smaller than the paper's own Figure 6 requires, without a reason. Figure 6 fixes only the ratio r2/r1; that the combustion constant is the
+  low one is shown by the paper's Figure 4b, with calculated combustion rates that model III as
+  printed cannot reach.
 - 2026-12-23: "no other reading restores the printed constants" is narrowed to the three other
   readings tested.
 - 2026-12-23: calling one factor on both rates "the paper's own premise" is withdrawn. The paper fits one
   factor per reaction for its one batch and finds the two equal within experimental error (p. 55);
-  the same for other samples is an assumption of this page.
+  for other batches the paper expects another activity but the same kinetic expressions (p. 56),
+  and that both rates then keep one common factor is an assumption of this page.

@@ -21,7 +21,7 @@ acquisition:
     layer (it substitutes digits)
   procedure: Every cell of Table 6 read from the page image; values kept as printed strings (load with
     dtype=str), so their last printed digit sets the rounding interval. Blank cells are absent rows. The
-    model III r2 rate constant is flagged in the note column (M1 on the page).
+    model III r2 rate constant is flagged in the note column (too small by a factor of about 113 against the paper's own Figure 6, cause not known; the values stay as printed).
   operator: Claude Opus 5.5 (assisted; transcribed by the planning agent, spot-checked against the page
     image by the build agent), reviewed by the gallery maintainers
   date: '2026-11-27'

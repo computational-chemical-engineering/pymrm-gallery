@@ -384,6 +384,25 @@
       "unit": "mol/(kg s)",
       "note": "largest model III combustion rate as printed over the ranges of Table 3 at 527 K"
     },
+    "r1_max_over_F_table3_527K": {
+      "kind": "value",
+      "value": 1.90450740438742e-05,
+      "rtol": 0.02,
+      "unit": "mol/(kg s)",
+      "note": "largest model III epoxidation rate as printed over the ranges of Table 3 at 527 K, divided by the factor of Figure 6"
+    },
+    "fig4a_r1_max_read": {
+      "kind": "exact",
+      "value": 0.0003,
+      "structural": true,
+      "note": "hand read of Figure 4a, p. 55, at 400 ppi, to 5 %; no break row can move a reading"
+    },
+    "fig4a_read_err_pct": {
+      "kind": "exact",
+      "value": 5.0,
+      "structural": true,
+      "note": "reading error of the Figure 4a maximum, 5 pixels of 299 per decade, taken as 5 %"
+    },
     "fig4b_r2_max_read": {
       "kind": "exact",
       "value": 0.00042,
@@ -1115,6 +1134,20 @@
       "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
       "Table 6 r1 and r2 product constants swapped (model III)",
       "Table 6 r2 T_act 14650 read as 16450"
+    ],
+    "r1_max_over_F_table3_527K": [
+      "r2 factor fixed at 1 (Table 6 as printed)",
+      "r2 factor fixed at 100",
+      "selectivity without the factor 1/2, r1/(r1 + r2)",
+      "Figure 6 evaluated at 485 K",
+      "Table 6 r2 k_inf 1.08e8 read as 1.22e10",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r1 and r2 product constants swapped (model III)",
+      "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 T_ads,W 840 read as 940",
+      "Table 6 r2 T_act 14650 read as 16450",
+      "Table 6 r2 K_C 98.5 read as 89.5",
+      "Table 6 r1 K_O 84.8 read as 48.8"
     ],
     "KW2_over_KW1": [
       "Figure 6 evaluated at 485 K",

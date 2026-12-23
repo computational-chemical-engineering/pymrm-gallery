@@ -4,7 +4,7 @@ I,r2,k_lump,7.02e7,mol/(kg s bar^(1+n)) [page],"Borman and Westerterp (1995) Ind
 II,r1,k_lump,9.1e6,mol/(kg s bar^2) [page],"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"(k_r)_lump: model I k_r K_E, II k_r K_O K_E, III k_r K_O^0.5 K_E (p 54)"
 II,r2,k_lump,3.77e8,mol/(kg s bar^2) [page],"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"(k_r)_lump: model I k_r K_E, II k_r K_O K_E, III k_r K_O^0.5 K_E (p 54)"
 III,r1,k_lump,8.9e6,mol/(kg s bar^1.5) [page],"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"(k_r)_lump: model I k_r K_E, II k_r K_O K_E, III k_r K_O^0.5 K_E (p 54)"
-III,r2,k_lump,3.53e6,mol/(kg s bar^1.5) [page],"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"(k_r)_lump: model I k_r K_E, II k_r K_O K_E, III k_r K_O^0.5 K_E (p 54); misprint M1 (about two decades low), see c211_EQUATIONS.md"
+III,r2,k_lump,3.53e6,mol/(kg s bar^1.5) [page],"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"(k_r)_lump: model I k_r K_E, II k_r K_O K_E, III k_r K_O^0.5 K_E (p 54); too small by a factor of about 113 against the paper's own Figure 6; cause not known"
 I,r1,T_lump,8070,K,"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
 I,r2,T_lump,11380,K,"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
 II,r1,T_lump,8550,K,"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
@@ -16,7 +16,7 @@ I,r2,k_inf,1.42e6,"mol/(kg s bar^n) [page, dimensional]","Borman and Westerterp 
 II,r1,k_inf,3.43e13,"mol/(kg s) [page, dimensional]","Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
 II,r2,k_inf,8.1e9,"mol/(kg s) [page, dimensional]","Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
 III,r1,k_inf,4.72e12,"mol/(kg s) [page, dimensional]","Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
-III,r2,k_inf,1.08e8,"mol/(kg s) [page, dimensional]","Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"misprint M1 (about two decades low), see c211_EQUATIONS.md"
+III,r2,k_inf,1.08e8,"mol/(kg s) [page, dimensional]","Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,"too small by a factor of about 113 against the paper's own Figure 6; cause not known"
 I,r1,T_act,8070,K,"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
 I,r2,T_act,11380,K,"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
 II,r1,T_act,18070,K,"Borman and Westerterp (1995) Ind. Eng. Chem. Res. 34, 49-58, doi 10.1021/ie00040a002",Table 6,54,6,
