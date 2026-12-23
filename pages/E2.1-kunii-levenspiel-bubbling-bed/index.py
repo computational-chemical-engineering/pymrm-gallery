@@ -1308,8 +1308,9 @@ print("rows that do not fail their claim: "
 # **Where else this structure appears.** A fast, catalyst-poor channel exchanging
 # with a slow, catalyst-rich one is the same `S7` problem as the large/small bubble
 # split in `F2.3`. The cloud of equation 9 and the `4.5` of equation 10 are derived on
-# `E1.2`, which takes $u_{br}$ as given; the two-phase split behind $\delta$ is tested
-# on `E1.1`.
+# `E1.2`, which takes $u_{br}$ as given. `E1.1` works out how much bubble gas the
+# two-phase split behind $\delta$ overstates if bubbling starts above $u_{mf}$; it does
+# not test the split.
 
 # %%
 # Numbers stated in the Markdown cells, each checked against its claim.
