@@ -34,7 +34,8 @@
 # growth alone or density alone, both of which the authors reject: growth alone has
 # 5.55 times and density alone 4.92 times its rms error, each with its own best
 # constant.** Least
-# squares in the authors' plotting variables gives $\alpha$ = 2.2666 and $\beta$ = 0.5287,
+# squares of $(1/N)\,\mathrm{d}P/\mathrm{d}t$ on $(1/N)\,\mathrm{d}N/\mathrm{d}t$, the variables the
+# authors plotted, gives $\alpha$ = 2.2666 and $\beta$ = 0.5287,
 # and the printed pair lies within one standard error of both. That checks the authors'
 # graphical fit on their own data; it does not validate the law. The authors tested the
 # form on all six runs in their Fig. 11, whose points this page does not digitise, so it
@@ -111,8 +112,9 @@
 # their model.** Book p. 409: *"The constants $\alpha$ and $\beta$ are determined
 # from the plots of Fig. 11"*, and Fig. 11 plots $(1/N)(\mathrm{d}P/\mathrm{d}t)$
 # against $k$, which are Table II's last two columns. The data on both sides of the
-# comparison are the same measurements. Fig. 11 shows only part of the 22 rows: the
-# point at 2.5 h lies above its axis. Without that row the fit is $\alpha$ = 2.231 and
+# comparison are the same measurements. Fig. 11 does not show all 22 rows: the point at
+# 2.5 h lies above its axis, and the rows at 7.0, 11.5, 12.5 and 13.5 h have no marker
+# in it. Without the 2.5 h row the fit is $\alpha$ = 2.231 and
 # $\beta$ = 0.523, and the printed pair is still within one standard error (printed in
 # Results section 1).
 
@@ -852,6 +854,9 @@ claims.exact("kstar_decreasing", R["kstar_decreasing"])
 claims.count("printed_pair_inside_one_se", [R["printed_alpha_in_se"], R["printed_beta_in_se"]],
              1.0, above=False, min_margin=0.3,
              note="the printed pH 6.0 alpha and beta each within one standard error of the refit")
+claims.count("printed_pair_inside_one_se_without_2p5h",
+             [R["printed_alpha_in_se_without_2p5h"], R["printed_beta_in_se_without_2p5h"]],
+             1.0, above=False, min_margin=0.1, note="the same with the 2.5 h row left out of the fit")
 claims.bound("crossover_two_routes_rel", R["crossover_two_routes_rel"], min=0.0, max=1e-3,
              basis="chosen", note="the two routes read different printed cells through their own"
              " interpolants; a gap beyond 1e-3 (0.6 min in 10 h) is a mis-transcribed cell")
@@ -879,7 +884,8 @@ print(f"{len(claims.metrics)} claims registered")
 
 # %%
 # ---- the break rows: each injects one defect through an argument of its study
-REFIT = [n for n in claims.metrics if n in R] + ["printed_pair_inside_one_se"]
+REFIT = [n for n in claims.metrics if n in R] + [
+    "printed_pair_inside_one_se", "printed_pair_inside_one_se_without_2p5h"]
 
 
 def corrupt(df, mask_col, mask_val, col, new):
@@ -894,6 +900,8 @@ def refit(**kw):
     t = {"t1": T1, "t2": T2, "t3": T3, "ph_text": PH_TEXT_P400}
     t.update(kw)
     out = refit_all(**t)
+    out["printed_pair_inside_one_se_without_2p5h"] = sum(
+        int(out[f"printed_{q}_in_se_without_2p5h"] < 1.0) for q in ("alpha", "beta"))
     out["printed_pair_inside_one_se"] = int(out["printed_alpha_in_se"] < 1.0) + int(
         out["printed_beta_in_se"] < 1.0)
     return out
@@ -1068,8 +1076,10 @@ print(f"claims no row fails: {_missing or 'none'}")
 #   count becomes 3, and an ODE integrator replaces the closed form as the check. The
 #   term $\beta N$ does not stop at $S = 0$, so end the run before $S$ runs out. Close to
 #   that point, newton started from the feed in every cell can report success on a
-#   solution with negative $S$: check the sign of $S$, and start the plug-flow solve from a
-#   coarse batch march. Related: J4.1, J4.2, J4.6, J4.8, C1.1, J3.5.
+#   solution with negative $S$, because a Monod law is positive again below $S = -K_s$. A
+#   coarse batch march as the start does not always prevent this. Start from a batch march
+#   with as many steps as the tube has cells, which on a uniform grid solves the same
+#   discrete equations, and check the sign of $S$. Related: J4.1, J4.2, J4.6, J4.8, C1.1, J3.5.
 
 # %%
 # Prose literals: every number the README, meta.yaml and this notebook print, checked

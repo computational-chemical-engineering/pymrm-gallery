@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -321,6 +321,13 @@
       "margin": 0.4916096116171097,
       "min_margin": 0.3,
       "note": "the printed pH 6.0 alpha and beta each within one standard error of the refit"
+    },
+    "printed_pair_inside_one_se_without_2p5h": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.14603932270545983,
+      "min_margin": 0.1,
+      "note": "the same with the 2.5 h row left out of the fit"
     },
     "crossover_two_routes_rel": {
       "kind": "bound",
@@ -810,6 +817,10 @@
       "linear interpolation of k(t) and N(t) instead of monotone cubic"
     ],
     "printed_pair_inside_one_se": [
+      "Table III: alpha at pH 6.0 read 2.7 instead of 2.2",
+      "Table III: beta at pH 6.0 read 0.35 instead of 0.55"
+    ],
+    "printed_pair_inside_one_se_without_2p5h": [
       "Table III: alpha at pH 6.0 read 2.7 instead of 2.2",
       "Table III: beta at pH 6.0 read 0.35 instead of 0.55"
     ],

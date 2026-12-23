@@ -8,7 +8,7 @@ tabulates, at pH 6.0, this law describes the rate of acid formation far better t
 growth alone or density alone, both of which the authors reject: growth alone has
 5.55 <!-- claim: eq2_null_growth_only_ratio --> times and
 density alone 4.92 <!-- claim: eq2_null_density_only_ratio --> times its rms error, each with its own best constant.** Least
-squares in the authors' plotting variables gives α = 2.2666 <!-- claim: alpha_refit_eq3 --> and β = 0.5287 <!-- claim: beta_refit_eq3 -->,
+squares of (1/N) dP/dt on (1/N) dN/dt, the variables the authors plotted, gives α = 2.2666 <!-- claim: alpha_refit_eq3 --> and β = 0.5287 <!-- claim: beta_refit_eq3 -->,
 and the printed pair lies within one standard error of both. That checks the authors'
 graphical fit on their own data; it does not validate the law. The authors tested the
 form on all six runs in their Fig. 11, whose points this page does not digitise, so it
@@ -59,11 +59,12 @@ and β = 0.5287 <!-- claim: beta_refit_eq3 --> against the printed pair,
 -3.88 % <!-- claim: beta_refit_eq3_vs_printed --> in β, the printed values
 0.51 <!-- claim: printed_alpha_in_se --> and
 0.43 <!-- claim: printed_beta_in_se --> standard errors from the fit, so both
-inside one (`printed_pair_inside_one_se`). Fig. 11 shows only part of those rows: the
-point at 2.5 h lies above its axis. Without that row the fit is
+inside one (`printed_pair_inside_one_se`). Fig. 11 does not show all of
+those rows: the point at 2.5 h lies above its axis, and the rows at 7.0, 11.5, 12.5 and 13.5 h have no
+marker in it. Without the 2.5 h row the fit is
 2.231 <!-- claim: alpha_refit_eq3_without_2p5h --> and
 0.523 <!-- claim: beta_refit_eq3_without_2p5h -->, and the printed pair is still within one
-standard error.
+standard error (`printed_pair_inside_one_se_without_2p5h`).
 
 **The printed pair sits on the ridge.** The constants are correlated at
 -0.89 <!-- claim: alpha_beta_corr_eq3 -->. Holding α at the printed value returns
@@ -215,8 +216,10 @@ zero-gradient outlet in place of the outflow condition.
   count becomes 3, and an ODE integrator replaces the closed form as the check. The
   term β*N* does not stop at *S* = 0, so end the run before *S* runs out. Close to that
   point, newton started from the feed in every cell can report success on a solution
-  with negative *S*: check the sign of *S*, and start the plug-flow solve from a coarse
-  batch march.
+  with negative *S*, because a Monod law is positive again below *S* = -*K*_s. A coarse
+  batch march as the start does not always prevent this. Start from a batch march with as
+  many steps as the tube has cells, which on a uniform grid solves the same discrete
+  equations, and check the sign of *S*.
 
 ## Files
 
