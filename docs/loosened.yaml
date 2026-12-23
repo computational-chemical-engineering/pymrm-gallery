@@ -1811,3 +1811,11 @@
   metric: fig10b_n
   date: 2026-12-23
   reason: "the file was read again: 34 visible symbols, all compared, instead of 32 kept rows of 41 (seven rows had no visible symbol of their series)"
+- page: J5.1
+  metric: r3_quad_gap
+  date: 2026-12-23
+  reason: "the README no longer repeats this number (the sentence went when Ray's own formulas between the end cases were credited); the claim, its value and its check are unchanged and the notebook prints it from the computation"
+- page: J5.1
+  metric: r3_quad_gap_events
+  date: 2026-12-23
+  reason: "the README no longer repeats this number (the sentence went when Ray's own formulas between the end cases were credited); the claim, its value and its check are unchanged and the notebook prints it from the computation"
