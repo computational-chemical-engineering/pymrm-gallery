@@ -110,7 +110,7 @@ def D_over_Ud(Re, Sc, G, eps, shape="spheres", p=None, alpha1=ALPHA1,
         Printed constants (see :func:`p_of_Re`); the axial tortuosity of the
         shape is read from it.
     eps : float
-        Bed porosity (not printed in the paper; the page states its choice).
+        Bed porosity (Gunn prints none for his figures; the page states its choice).
     shape : str, optional
         Particle shape.
     p : float or numpy.ndarray, optional
