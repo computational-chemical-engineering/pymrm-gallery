@@ -31,7 +31,7 @@
 # such a bed with a vanadium catalyst whose surface state and dissolved SO3 change as slowly as the flow is reversed. This
 # page rebuilds their model from the printed equations and Tables 1 and 2, checks the printed rate constants against
 # thermodynamics, repairs them from the paper's own profiles, and asks when the memory of the catalyst helps or harms. All
-# targets are computed numbers of the paper, not measurements.
+# targets are computed numbers of the paper, not measurements; only the height of the outlet SO3 peak is set beside a measurement.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -181,7 +181,7 @@ def say(text, **v):
 # times and Fig. 13 at other $\kappa$; Fig. 14 (a feed with 0.9 % SO2). Lines 1 and 2 of Fig. 3 (no $\Theta^*$ rule, and
 # $\Theta^*$ = 400 °C) are not reproduced here.
 #
-# The paper also has measurements, which this page does not use: temperature profiles and outlet gases of an experimental reactor (Figs. 1 and 2) and experiment and simulation for 13 reactor cases (Table 3). In the experiments the outlet SO3 rose to no more than 0.07 on the scale of Fig. 3(a), where the feed has 0.06 SO2 (p. 569).
+# The paper also has measurements: pilot-plant temperatures and outlet gases (Figs. 1 and 2, half-cycle 60 min) and 13 pilot and industrial cases (Table 3), compared there with a steady-state rate equation, not with this model. This page uses only the highest outlet SO3, no more than 7 % (p. 569). For low SO2 the paper finds that its dynamic model predicts less conversion than is observed: 94.0 % against 95.5 % at 0.9 % SO2 (p. 577).
 
 # %%
 FILES = ["bunimovich-1995-table2", "bunimovich-1995-steady-exit", "bunimovich-1995-fig11", "bunimovich-1995-shared-runs",
@@ -344,17 +344,21 @@ for j, q in F11.iterrows():
 _dx, _dt = F11.page_X - F11.conversion_pct, F11.page_T - F11.tmax_C
 F11_ALL = dict(n=len(F11), mean=float(_dx.mean()), X=float(np.sqrt((_dx ** 2).mean())), T=float(np.sqrt((_dt ** 2).mean())), nT=int(_dt.notna().sum()),
                low=float(_dx.min()))
-say("**The rate constants that Bunimovich et al. (1995) print for SO2 oxidation with periodic flow reversal do not agree with the equilibrium constant: at 497 °C they imply one "
-    "about <<r:.0f>> times too large.** With them the model misses the paper's Table 2 (6 % SO2, 40 min cycle) by <<px:.1f>> conversion points and <<pt:.0f>> K. "
-    "Reverse constants <<lo:.1f>> to <<hi:.1f>> times larger, read from one of the paper's profiles, bring it to <<rx:.1f>> points and about <<tc:.0f>> K; "
-    "this repair is not unique, and which input is wrong is not known. With it, the slow states of the catalyst cost <<d3:.0f>> points of conversion at 3 % SO2 and gain about <<d9:.0f>> at 9 %, "
-    "the signs of the paper. Compute the implied equilibrium constant before you use a printed set.\n\n"
+SCALE_X = max(abs(PX[0] - fig11(0.06, "dynamic", 40)[0]), abs(PX[1] - fig11(0.06, "quasi-steady", 40)[0]))
+SCALE_T = max(abs(PT[0] - fig11(0.06, "dynamic", 40)[1]), abs(PT[1] - fig11(0.06, "quasi-steady", 40)[1]))
+_gap = lambda col, i: PX[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[0] if col == 0 else PT[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[1]     # noqa: E731
+SCALE_X_RMS, SCALE_T_RMS = (float(np.sqrt(np.mean([_gap(c, i) ** 2 for i in (0, 1)]))) for c in (0, 1))
+say("**The rate constants printed by Bunimovich et al. (1995) for SO2 oxidation with flow reversal imply an equilibrium constant about <<r:.0f>> times the textbook one (497 °C).** "
+    "With them the model misses the paper's Table 2 (6 % SO2, 40 min cycle) by <<px:.1f>> conversion points and <<pt:.0f>> K (rms). "
+    "This page's repair (not unique), reverse constants <<lo:.1f>> to <<hi:.1f>> times larger, read from one steady state in its figures, misses by <<rx:.1f>> points and less than <<stl:.0f>> K. "
+    "With it, a slow instead of quasi-steady catalyst costs <<d3:.0f>> points at 3 % SO2 and gains about <<d9:.0f>> at 9 %, the paper's signs. "
+    "Check this before using printed constants.\n\n"
     "- On average over all feeds and periods the repaired set's conversion stays <<m:.1f>> points above the paper's Fig. 11.\n"
     "- The paper's gain of the dynamic catalyst at 6 % SO2 for cycles longer than about 40 min is not reproduced.\n\n"
     "These conversions and temperatures come from states on 200 cells that are stored with the page (`variant_sets.py`). One of them is solved again here and compared (Validation). "
     "The independent program of the Validation section gives <<xc:.1f>> points and <<tc:.1f>> K for the same repaired set on 201 nodes, against <<rx:.1f>> points and <<rt:.1f>> K here.",
     r=KP_RATIO[770.0], px=SCORE["printed"][0], pt=SCORE["printed"][1], lo=RATIO.min(), hi=RATIO.max(),
-    rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], m=F11_ALL["mean"], d3=-DX3, d9=DX9,
+    rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], m=F11_ALL["mean"], d3=-DX3, d9=DX9, stl=SCALE_T,
     xc=CHECK.loc["cyc_plateau_rms_X_points", "value"], tc=CHECK.loc["cyc_plateau_rms_T_K", "value"])
 
 # %% [markdown]
@@ -369,10 +373,6 @@ say("**The rate constants that Bunimovich et al. (1995) print for SO2 oxidation 
 # %%
 REFIT = D["refit-scores"]
 T420 = REFIT[REFIT.input == "all constants at 420 C"].iloc[0]
-SCALE_X = max(abs(PX[0] - fig11(0.06, "dynamic", 40)[0]), abs(PX[1] - fig11(0.06, "quasi-steady", 40)[0]))
-SCALE_T = max(abs(PT[0] - fig11(0.06, "dynamic", 40)[1]), abs(PT[1] - fig11(0.06, "quasi-steady", 40)[1]))
-_gap = lambda col, i: PX[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[0] if col == 0 else PT[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[1]     # noqa: E731
-SCALE_X_RMS, SCALE_T_RMS = (float(np.sqrt(np.mean([_gap(c, i) ** 2 for i in (0, 1)]))) for c in (0, 1))
 say("| temperature | Table 1 | Froment et al. | ratio | repaired (R2) over Froment |\n|---|---|---|---|---|\n"
     + "\n".join(f"| {T - M.KELVIN:.0f} °C | {M.kp_rates(M.K_PRINTED, T):.1f} | {M.kp_froment(T):.1f} | {KP_RATIO[T]:.2f} | "
                 f"{M.kp_rates(K_REP, T) / M.kp_froment(T):.2f} |" for T in KP_RATIO)
@@ -450,7 +450,7 @@ plt.show()
 # %%
 SO3_PEAK = 6 * float(RUN["fine"]["outs"][:, 3].max())
 say("The outlet SO3 is not steady: the cool outlet end first absorbs it, and when the heat arrives it is released, so that the outlet carries up to "
-    "<<m:.1f>> % SO3 with 6 % SO2 in the feed. The paper draws a lower peak: <<p3:.1f>> % in Fig. 3(a), line 3, and about <<p6:.1f>> % at the outlet in Fig. 6(f) (DIGITISED). The paper's experiments reached no more than 0.07 on the scale of Fig. 3(a) (p. 569).\n\n**Table 2 (6 % SO2, 40 min).** The yardstick is the paper itself: Table 2 and Fig. 11 show the same two runs "
+    "<<m:.1f>> % SO3 with 6 % SO2 in the feed. The paper draws a lower peak: <<p3:.1f>> % in Fig. 3(a), line 3, and about <<p6:.1f>> % at the outlet in Fig. 6(f) (DIGITISED). In the pilot plant it rose to no more than 7 % (mole fraction 0.07, p. 569), also with 6 % SO2 in the feed but with a half-cycle of 60 min (Fig. 2) instead of 20 min.\n\n**Table 2 (6 % SO2, 40 min).** The yardstick is the paper itself: Table 2 and Fig. 11 show the same two runs "
     "(variants 1 and 2) and differ by up to <<sx:.2f>> points and <<st:.0f>> K (rms <<rxs:.1f>> points and <<rts:.0f>> K). The rules below use 1.9 points and 11 K; they were set when "
     "approximate results of an independent program were known. They are statements about this table, not blind predictions.",
     m=SO3_PEAK, p3=100 * CYC["so3_outlet_peak"], p6=100 * CYC["so3_outlet_end_profile"], sx=SCALE_X, st=SCALE_T, rxs=SCALE_X_RMS, rts=SCALE_T_RMS)
@@ -520,7 +520,7 @@ say("| constants, this page's model | 200 cells: conversion, points | $T_{max}$,
     + "\n\n- **Thermodynamics alone**, without any reading, does not give both: on $k_{-1}..k_{-3}$ it repairs the conversions but leaves $T_{max}$ too high, on all four reverse constants the reverse happens.\n"
     "- **One common factor** on all four reverse constants can stay inside this yardstick too, but not the factor that fits the conversions best: 3.6 gives <<x36:.1f>> points and <<t36:.1f>> K on 200 cells, "
     "and its $T_{max}$ gap to Table 2 grows on finer grids, from <<t121:.1f>> K on 121 nodes to <<t401:.1f>> K on 401 nodes (independent program). A factor of 3.2 gives <<xf32:.1f>> points and <<tf32:.1f>> K on 401 nodes. "
-    "Both are fits to Table 2.\n"
+    "Both are fits to Table 2. The repaired set was scored on 201 nodes, not on 401.\n"
     "- **One constant alone.** Restoring $K_p$ with one reverse constant takes a factor of <<kb:.1f>>. The independent program (121 nodes) gives, for $k_{-1}$ alone at that factor, <<x24:.1f>> points and <<t24:.1f>> K. "
     "**$k_{-1}$ alone, <<f0:.0f>> to <<f1:.0f>> times larger, repairs the conversions too (<<x32:.1f>> points) and misses $T_{max}$ by <<ta:.0f>> to <<tb:.0f>> K** (independent program, 121 nodes), against <<tr:.1f>> K for the four readings on this page's 200 cells. This page's model gives <<kx:.1f>> points and <<kt:.0f>> K for a factor <<kf:d>> on 200 cells. On 120 cells $T_{max}$ is too high, "
     "which hides the failure (<<kt120:.1f>> K, inside the yardstick): the maximum temperature has to be judged on the finer grid. "
@@ -577,7 +577,7 @@ say("| difference in conversion, points | both dynamic (1-2) | catalyst dynamic 
     "- **Grid error.** The contrasts of the repaired set change by up to <<e:.1f>> points between the two grids and the independent program. <<ins>>\n"
     "- **The signs do not tell the repaired set from the printed one; the levels do.** The repaired constants give all five signs of Table 2 on both grids, but so do the printed constants (<<p:d>> of 5) and the balanced ones "
     "(<<q:d>> of 5), whose levels miss the table. So the signs are no support for the repair. Moving the forward constants gives <<f:d>> of 5.\n"
-    "- **The paper explains the loss in two ways.** V(4+) formed while an end of the bed was the inlet is slow to reoxidise when that end becomes the outlet (variants 2 and 3, p. 574); and sulfite complex collected there decomposes by the reverse of step II and gives SO2 back (variants 5 and 6, pp. 574-575). In this table the catalyst states cost conversion without step IV as well (variants 5 and 6), so V(4+) is not needed for a loss.",
+    "- **The paper explains the loss in two ways.** V(4+) formed while an end of the bed was the inlet is slow to reoxidise when that end becomes the outlet (variants 2 and 3, p. 574); and sulfite complex collected there decomposes by the reverse of step II and gives SO2 back (variants 5 and 6, p. 574); p. 575 joins the two: V(4+) turns into sulfite complex, which slows step II or reverses it. In this table the catalyst states cost conversion without step IV as well (variants 5 and 6), so V(4+) is not needed for a loss.",
     e=CON_ERR.max(), ins="All five are larger than that error where it applies to them, so their signs are resolved and their sizes are not exact." if CON_INSIDE == 0
     else f"{CON_INSIDE} of the five are smaller than their error and are undecided.", q=SIGNS["balanced ($k_{-1}..k_{-3}$), 120 cells"], f=M.signs_as(stored("forward")[0], PX),
     p=SIGNS["printed, 200 cells"])
