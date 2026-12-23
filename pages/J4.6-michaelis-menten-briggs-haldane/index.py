@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Michaelis-Menten and Briggs-Haldane: one rate law, two constants, and what data can decide between them"
-# description: "Froment, De Wilde & Bischoff section 1.5.1 derives the same rate law twice - by rapid equilibrium, giving K_M = k_-1/k_1 (eq. 1.5.1-8), and by the pseudo steady state, giving K_M = (k_-1+k_2)/k_1 (eq. 1.5.1-13/14). The two differ by the factor 1 + k_2/k_-1, which can be anything. This page asks what an experiment could do about that, and the answer is bleak in a specific, quantifiable way: the steady-state rate law is EXACTLY independent of k_2/k_-1 - proved symbolically, and identical to double precision over eight decades of it - so no rate-versus-substrate dataset of any size or precision can separate the two readings of K_M; a batch transient does see the ratio, but only at order eps = C_E0/(c_A0+K_M), and most of that signal lives in the INDUCTION LAYER, whose peak is at t = 2.0e-7 min here, which is what Froment's own sentence about stopped-flow experiments is about and which no table sampled in minutes can reach; over the window the source table actually samples the spread is 0.242 eps, and with the other three constants free to compensate, telling k_2/k_-1 = 1e-4 from 1e4 at that table's own 5e-4 cmol/L print resolution needs eps = 5.80e-2 - a factor 18.2 more enzyme than the SAME statistic on the SAME grid with nothing free to compensate, and a loading at which the quasi-steady-state approximation that produces the Michaelis-Menten form is already wrong by 88.9 times that resolution. Ten symbolic identities close the printed chain; the seven-point batch table of Rawlings & Ekerdt Exercise 9.15 gives r_m = 0.162583 cmol/L/min and K_M = 0.503055 cmol/L at 4.02e-3 RMS against 3.90e-2 for a first-order null, and adding the two elementary-step parameters to that fit is not significant (F = 1.90 against F_crit,95 = 9.55). Two printed defects, reported not repaired: p. 24's high-concentration limit r_A = k_1 C_E^0, which the book's own eq. (1.5.1-15) and Problem 2.4(b) both contradict and which is dimensionally impossible; and p. 25's 'Lineweaver-Burke plot of 1/r versus C_A', where 1/r is strictly convex in C_A and exactly linear in 1/C_A. No straight line at all comes closer than 31.7 % of the curve's own range over 0.05-1.0 cmol/L - that is the Chebyshev floor, closed form, convention-free; the best LEAST-SQUARES line is further out still, at 50.3 % under the page's log-weighted convention and 66.9 % under a uniform one."
+# description: "The Michaelis constant K_M of an enzyme does not tell you how fast the enzyme binds and releases its substrate. Froment, De Wilde and Bischoff (section 1.5.1) derive the same rate law from binding at equilibrium, with K_M = k_-1/k_1, and from a complex at steady state, with K_M = (k_-1 + k_2)/k_1. Steady-state rates give r_m and K_M and cannot give the ratio k_2/k_-1. A batch run does depend on the ratio, but at the same r_m and K_M it changes the substrate concentration by at most about c_A0 C_E0/(c_A0 + K_M), and most in the first moments. The page computes the enzyme loading at which a batch run shows the ratio, fits the seven-point batch table of Rawlings and Ekerdt, Exercise 9.15, and reports two printed defects of the book."
 # categories: [sec:J, struct:S1, tier:T0, data:tier2, phase:liquid]
 # date: 2026-08-13
 # ---
@@ -26,138 +26,19 @@
 #
 # **Catalog ID:** `J4.6` · **Structures:** `S1` · **Tier:** T0
 #
-# Section 1.5.1 of Froment, De Wilde & Bischoff derives the enzyme rate law
-# **twice**. The first route assumes the complex decomposition is rate
-# determining, so the binding step reaches equilibrium; it ends at
-#
-# $$r_{\rm A} = r_{\rm P} = \frac{k_2 C_{\rm A} C_{\rm E}^0}{K_M + C_{\rm A}},
-# \qquad K_M = \frac{k_{-1}}{k_1}, \tag{1.5.1-8}$$
-#
-# which the book's next line names *"the Michaelis-Menten equation for the rate of
-# a simple enzymatic reaction"*. The second route - *"formulated by Briggs and
-# Haldane"* - assumes only that the complex is at a pseudo steady state, and ends
-# at the identical expression with
-#
-# $$K_M = \frac{k_{-1} + k_2}{k_1}. \tag{1.5.1-14}$$
-#
-# Same functional form. Different constant. The ratio between them is
-# $1 + k_2/k_{-1}$, and nothing in the rate law bounds it.
-#
-# **So what can an experiment settle?** That is the question this page is for, and
-# it has to be asked carefully, because the tempting answer - "fit a
-# Michaelis-Menten curve, and if it fits, the mechanism is confirmed" - is wrong
-# in both directions. The page answers it in three steps.
-#
-# **One: no amount of steady-state rate data can separate the two readings.**
-# Write $\rho = k_2/k_{-1}$. **The result is algebraic, and it is proved that way
-# here**: substituting the reparameterisation
-# $k_2 = r_m/C_{\rm E}^0$, $k_{-1} = k_2/\rho$, $k_1 = (k_{-1}+k_2)/K_M$ into
-# eq. (1.5.1-13) returns eq. (1.5.1-15) identically and
-# $\partial r/\partial\rho \equiv 0$, in sympy, in the symbolic cell under *The published model*. The
-# numerical sweep is a *check on the code*, not the finding: holding
-# $r_m = k_2 C_{\rm E}^0$ and $K_M = (k_{-1}+k_2)/k_1$ fixed and sweeping $\rho$
-# over **eight decades**, $r(C_{\rm A})$ evaluated from the elementary constants is
-# identical to double precision over four decades of concentration - **maximum
-# relative difference below 1e-14** on the nine swept $\rho$ at
-# $C_{\rm E}^0 = 10^{-3}$ (where it comes out exactly zero, because the
-# floating-point round trip through the elementary constants happens to be exact
-# for those values), and **below 1e-14** over 2000 random $(\rho, C_{\rm E}^0)$
-# draws, where that round trip is no longer exact and the difference is a few ulp.
-# The exact zero is a property of those particular values; the *degeneracy* is a
-# property of the algebra. The map from four elementary constants
-# $(k_1, k_{-1}, k_2, C_{\rm E}^0)$ to the two observable ones $(r_m, K_M)$ has a
-# **two-dimensional fibre**, and $\rho$ runs along it. Meanwhile
-# $K_M^{\rm BH}/K_M^{\rm MM} = 1+\rho$ runs from 1.0001 to $10^4$ across that same
-# sweep. The book says this itself, in one sentence on p. 25 that is easy to read
-# past: *"If, for more insight into the process, the rate coefficients $k_1$,
-# $k_{-1}$ and $k_2$ of the elementary steps themselves are required, only
-# transient experimentation (stopped flow, or relaxation ...) can help."*
-#
-# **Two: a batch transient does see $\rho$ - at order $\varepsilon$, and mostly
-# where nobody is looking.** With $(r_m, K_M, C_{\rm E}^0)$ fixed, the full
-# mass-action solution $C_{\rm A}(t)$ moves across the same eight decades of
-# $\rho$ by $0.977\,\varepsilon$, where
-# $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ - the group that organises the
-# quasi-steady-state error, derived here rather than taken from anywhere. But
-# **that maximum sits at $t = 2.0\times10^{-7}$ min, inside the induction layer**,
-# whose duration is $1/[k_1(c_{\rm A0}+K_M)]$ and therefore differs by the same
-# four decades: 2.1e-8 min at $\rho = 10^{-4}$ against 2.1e-4 min at
-# $\rho = 10^{4}$. A uniform 181-point scan of the 18-minute run misses it by
-# **66 %**, which is why the maximum here is root-found on a logarithmic scan and
-# not sampled. **Froment's one sentence about stopped-flow and relaxation
-# experiments is exactly right, and this is the number behind it.**
-#
-# Over the window an experiment sampled like the source table can actually see -
-# $t \ge 3$ min, its first sample after zero - what is left is a persistent offset
-# of $0.242\,\varepsilon$. Root-found against that table's 5e-4 cmol/L print
-# resolution it needs $\varepsilon = 2.07\times10^{-3}$, and even that holds
-# every other constant fixed, which no real fit does. **Let the other three float
-# and the requirement moves to $\varepsilon = 5.80\times10^{-2}$** - at which
-# loading the quasi-steady-state approximation, the thing that makes the rate law
-# Michaelis-Menten in the first place, is already off by **88.9 times the
-# resolution at which the discrimination becomes possible.** The regime where the
-# two derivations differ observably in a slow measurement is the regime where
-# neither of them is the right model.
-#
-# **How much of that is compensation, measured like for like.** The two
-# $\varepsilon$'s above are *not* the same measurement, so the page decomposes the
-# ratio between them instead of charging all of it to compensation. The first,
-# $2.07\times10^{-3}$, is a **maximum over $t\in[3,18]$ min** of the $\rho$-spread;
-# the second, $5.80\times10^{-2}$, is an **RMS over a 25-point grid starting at
-# $t = 0$** of a *refitted* misfit. Repeat the first measurement with the second's
-# statistic and grid, still with nothing free to compensate, and the threshold is
-# $\varepsilon = 3.18\times10^{-3}$. So of the raw factor **28.0** between the two
-# printed numbers, **1.54 is the change of statistic and window** and only
-# **18.2 is the price of letting $r_m$, $K_M$ and $C_{\rm E}^0$ compensate.**
-# 18.2 is the number this page means by the cost of compensation.
-#
-# **Three: on the actual data, the elementary constants are not merely poorly
-# determined - they are free.** Rawlings & Ekerdt's Exercise 9.15 prints seven
-# $c_{\rm S}$-versus-time points. They give $r_m = 0.162583$ cmol/L/min and
-# $K_M = 0.503055$ cmol/L at 4.02e-3 RMS, against 3.90e-2 for the best first-order
-# null - a real result, and the page's only empirical one. Pin $\rho$ anywhere from
-# $10^{-4}$ to $10^{4}$, let $r_m$, $K_M$ and $C_{\rm E}^0$ re-optimise, and the
-# achievable sum of squares changes by **8.6 %** across those eight decades,
-# monotonically, with no interior optimum. Adding both elementary-step parameters
-# to the two-parameter fit is not significant on any account: **F = 1.90 against
-# F(2,3) = 9.55 at 95 %**.
-#
-# **What this page therefore does NOT claim.** It does not validate "the
-# Michaelis-Menten mechanism". It establishes that a two-parameter saturating rate
-# law describes one seven-point batch run far better than three simple-order
-# alternatives, and that this is compatible with *every* mechanism in a
-# two-parameter family that includes both of the book's derivations as end
-# members. That is a much narrower claim than the name of the case suggests, and
-# saying so is the point of the page.
-#
-# **Two printed defects, reported and not repaired**, both provable from the
-# book's own equations. On p. 24: *"the rate levels off and becomes zero order
-# with respect to the reactant, $r_A = k_1 C_E^0$"* [sic] - but eq. (1.5.1-8)'s
-# own limit is $k_2 C_{\rm E}^0$, eq. (1.5.1-15) calls $k_2 C_{\rm E}^0$ "the
-# maximum possible rate", the book's Problem 2.4(b) on p. 144 asks the student to
-# *show* that limit, and $k_1 C_{\rm E}^0$ has units of s$^{-1}$, which a rate
-# cannot have. On p. 25: *"the Lineweaver-Burke plot of $1/r$ versus $C_A$"*
-# [sic] - $1/r$ is exactly linear in $1/C_{\rm A}$ (below 1e-13 off a straight line)
-# and strictly convex in $C_{\rm A}$, $\mathrm{d}^2(1/r)/\mathrm{d}C_{\rm A}^2 =
-# 2K_M/(r_m C_{\rm A}^3) > 0$, missing the best *least-squares* line by 50.3 % of
-# its own range over 0.05-1.0 cmol/L. **That percentage is a convention and is
-# reported as one**: it is the deviation from the line that minimises a
-# *log-weighted* square error on the interval, which is how the page samples and
-# plots it; weight the interval uniformly instead and the same curve misses by
-# 66.9 %. Neither number answers *"how close can a straight line get"*, because
-# the statistic is a **maximum** and the line that minimises a maximum is the
-# **Chebyshev** line, not any least-squares one. That floor is **31.7 %** - a
-# straight line does come that close - and it needs no weighting convention at
-# all: for a convex $A/C + B$ it is closed form, with three-point equioscillation
-# as its optimality certificate. What is convention-free is the sign of the second
-# derivative, and that is what settles the defect.
-#
-# **Neither origin was consulted and neither is on disk.** Michaelis & Menten,
-# *Biochem. Z.* **49**, 333-369 (1913) and Briggs & Haldane, *Biochem. J.* **19**,
-# 338-339 (1925) are the origins recorded in the gallery catalogue; this page was
-# built entirely from the 2011 Froment, De Wilde & Bischoff monograph, and says
-# about the two 1913/1925 papers **only what that book prints about them** - which
-# is two clauses and, as the page shows below, no citation at all.
+# **The Michaelis constant $K_M$ of an enzyme does not tell you how fast the
+# enzyme binds and releases its substrate.** An enzyme binds a substrate reversibly
+# (rate constants $k_1$ for binding and $k_{-1}$ for release), and the complex then
+# gives the product ($k_2$). Froment, De Wilde and Bischoff derive the same rate
+# law, $r = r_m C_{\rm A}/(K_M + C_{\rm A})$ with $C_{\rm A}$ the substrate
+# concentration, from two assumptions: with binding at equilibrium $K_M$ is
+# $k_{-1}/k_1$, with the complex at steady state it is $(k_{-1} + k_2)/k_1$. Rates
+# measured at steady state give $r_m$ and $K_M$ and cannot give the ratio
+# $k_2/k_{-1}$, however many or precise they are. A batch run started with
+# substrate $c_{\rm A0}$ and enzyme $C_{\rm E}^0$ does depend on the ratio, but at
+# the same $r_m$ and $K_M$ the ratio changes $C_{\rm A}$ by at most about
+# $c_{\rm A0}\,C_{\rm E}^0/(c_{\rm A0} + K_M)$, and most in the first moments, while
+# the complex forms.
 
 # %% [markdown]
 # ## Background
@@ -192,21 +73,15 @@
 # not a defect in the book; the render shows the equation is correct. That
 # equation is outside this page's scope in any case (see *Scope*).
 #
-# ### This is a canonical-source page, and here is exactly what that means
+# ### The two names, and what was read
 #
-# The catalogue reference for `J4.6` is "(1913); (1925)": Michaelis, L. & Menten,
-# M. L., *Die Kinetik der Invertinwirkung*, **Biochemische Zeitschrift 49**,
-# 333-369 (1913), and Briggs, G. E. & Haldane, J. B. S., **Biochemical Journal
-# 19**, 338-339 (1925). **Neither is on disk and neither was consulted.** The
-# page is built under the repository's textbook-canonical-source rule: the model
-# is read from a monograph that states, attributes and carries the result, the
-# monograph is named everywhere, and the origins go in `reference` while the text
-# actually read goes in `reference_read_from`.
+# The catalogue reference for `J4.6` is Michaelis, L. & Menten, M. L., *Die Kinetik
+# der Invertinwirkung*, **Biochemische Zeitschrift 49**, 333-369 (1913), and Briggs,
+# G. E. & Haldane, J. B. S., **Biochemical Journal 19**, 338-339 (1925). **Neither
+# paper was read for this page.** The model is read from the monograph above, and
+# what the page says about the two papers is what two textbooks print about them.
 #
-# The discipline that goes with that rule is *attribution*. **Nothing on this page
-# of the form "Michaelis and Menten showed / assumed / argued", or "Briggs and
-# Haldane objected", appears anywhere**, because no sentence of that form appears
-# in the book. What the book prints about the origins is two clauses:
+# Froment prints two clauses:
 #
 # > "This is the Michaelis-Menten equation for the rate of a simple enzymatic
 # > reaction and $K_M = k_{-1}/k_1$ is known as the Michaelis-Menten constant."
@@ -217,50 +92,37 @@
 # > is eliminated by applying the pseudo steady state approximation" (p. 24)
 #
 # and, in Problem 2.4 on p. 144, the compound name *"The Michaelis-Menten
-# (Briggs-Haldane) mechanism"* - under which the book prints
-# $K_m = (k_2+k_3)/k_1$, i.e. the **Briggs-Haldane** constant. The book treats
-# the two as one mechanism, which is exactly why this case's discriminating
-# question is worth asking.
+# (Briggs-Haldane) mechanism"*, under which the book prints
+# $K_m = (k_2+k_3)/k_1$, the **Briggs-Haldane** constant.
 #
-# **The book prints no citation for either origin.** That is a negative claim, so
-# here is the search. (1) A case-insensitive full-text search of the book's own
-# text layer, all 902 PDF pages, for `michaelis|menten|briggs|haldane` returns
-# **fourteen lines**, the same fourteen in all three `pdftotext` modes (default,
-# `-layout`, `-raw`): **five** in sections 1.5.1-1.5.2 (PDF 66 x3, 67, 69),
-# **three** in Problem 2.4 (PDF 186), **three** in later running text and problem
-# sets (PDF 436, 494, 503 - the last citing "Bischoff [1966]"), and **three** in
-# the Subject Index (PDF 899: the Michaelis-Menten constant, equation and
-# kinetics). None is a bibliographic entry. The index's fourth enzyme-related
-# entry, "Lineweaver-Burke plot, 25", does not match that search pattern and is
-# not counted here. (2) The
-# **Chapter 1 REFERENCES list** (book pp. 58-59) was read in full at the
-# alphabetical positions where the entries would fall - between "Boudart" and
-# "Caddell" for Briggs, between "Mc Laughlin" and "McQuarrie"/"Monod" for
-# Michaelis. Neither is there, **although Graef & Andrews [1973], Monod [1949] and
-# Williams [1967] - the other named results of section 1.5 - all are.** (3) The
-# Subject Index (book p. 857) carries page numbers only. So the two results this
-# case is named for are the only named results in section 1.5 that the book
-# attributes without citing. Everything this page says about 1913 and 1925 is
-# bounded by the two clauses above.
+# Froment gives no reference for either name: a search of the text layer of all 902
+# PDF pages for `michaelis|menten|briggs|haldane` finds no bibliographic entry, and
+# the Chapter 1 reference list (book pp. 58-59) has none at the places where they
+# would stand. The list does hold Graef & Andrews [1973], Monod [1949] and Williams
+# [1967]; the Lineweaver-Burke plot, also named in section 1.5, is not cited either.
 #
-# ### The second book, and what it is used for
+# **Levenspiel, *Chemical Reaction Engineering*, 3rd edn (Wiley, 1999), does cite
+# them.** Problem 2.23 (p. 37) says that Michaelis and Menten (1913) used an
+# equilibrium assumption and that Briggs and Haldane, Biochem. J. 19, 338 (1925),
+# used a steady-state assumption in its place.
 #
-# **Levenspiel, *Chemical Reaction Engineering*, 3rd edn (Wiley, 1999), Ch. 27, is
-# NOT a second source for the derivation and is not adjudicated against Froment.**
-# It is cited here for two specific things, both of which this page uses:
+# ### What else Levenspiel is used for
 #
-# 1. p. 615 prints the reciprocal plot's axes as *"$1/(-r_{\rm A})$ versus
-#    $1/C_{\rm A}$ ... the Lineweaver plot"*, read on a 600 ppi native render.
-#    That is independent corroboration of the second printed defect - though the
-#    defect is settled by Froment's own eq. (1.5.1-15), not by Levenspiel.
-# 2. the same page states, of the reciprocal plots, that fitting $C_{\rm A}$
-#    versus $\tau$ directly *"is direct, is less prone to fiddling, and is more
-#    reliable"*. That is a testable claim and the page measures it on the one
-#    dataset it has.
+# The derivation is Froment's. Page 615 of Levenspiel serves for two more things:
+#
+# 1. It prints the reciprocal plot's axes as *"$1/(-r_{\rm A})$ versus
+#    $1/C_{\rm A}$ ... the Lineweaver plot"*, read on a 600 ppi native render, which
+#    corroborates the second printed defect. The defect itself is settled by
+#    Froment's own eq. (1.5.1-15).
+# 2. It says that the method which *"fits the measured $C_{\rm A}$ versus $\tau$
+#    data"* is *"direct, is less prone to fiddling, and is more reliable"* than the
+#    reciprocal plots. That method is a straight-line plot of the integrated rate
+#    law (Fig. 27.5). The page fits the same integrated law by nonlinear least
+#    squares and compares the result with the reciprocal plot on one table.
 #
 # ### Where this sits in the gallery
 #
-# `J4.7` (immobilised enzyme particle) is this rate law inside a diffusion
+# `J4.7` (immobilised enzyme particle, planned) is this rate law inside a diffusion
 # problem, which is `B1.1` with $r_m C/(K_M+C)$ substituted for the power law -
 # the same `S3` machinery. `J4.8` (ASM1) and Monod growth are the microbial
 # descendants; Froment's own section 1.5.2 says so in as many words, calling Monod
@@ -330,9 +192,10 @@
 # *"where $r_m = k_2 C_E^0$ is the maximum possible rate. The rate reaches half
 # this maximum value when $C_A$ equals $K_M$."*
 #
-# The first cell below closes this chain symbolically: ten identities, each one
-# re-deriving a numbered equation from the numbered equations the book derives it
-# from. These are **identities, not agreement** - what they protect is the
+# The first cell below closes this chain symbolically with ten identities: seven
+# re-derive a numbered equation from the numbered equations the book derives it
+# from, and three check stated properties (the $k_2 \to 0$ limit, the half-maximum,
+# the linearity of $1/r$ in $1/C_{\rm A}$). These are **identities, not agreement** - what they protect is the
 # transcription and the reading of the two routes, and they are registered as
 # structural claims.
 
@@ -367,7 +230,7 @@ import numpy as np
 import pandas as pd
 import sympy as sp
 import matplotlib.pyplot as plt
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, lsq_linear
 from scipy.stats import f as f_dist
 
 from pymrm.checks import find_roots, observed_orders
@@ -416,7 +279,8 @@ def root1(f, lo, hi, n_scan, xtol, what):
 print("setup done")
 
 # %%
-# ---- ten identities closing Froment's printed chain, eqs. (1.5.1-2)..(1.5.1-15)
+# ---- Froment's printed chain, eqs. (1.5.1-2)..(1.5.1-15): seven re-derived equations,
+#      three stated properties
 k1, km1, k2 = sp.symbols("k1 k_m1 k2", positive=True)
 CA, CE, CAE, CE0s = sp.symbols("C_A C_E C_AE C_E0", positive=True)
 rm_s, KM_s, uu = sp.symbols("r_m K_M u", positive=True)
@@ -448,8 +312,8 @@ SYM = {
         sp.solve(sp.Eq(CE0s, CE + CAE_10), CE)[0] - CE_12,
     "(1.5.1-13)+(1.5.1-14) from (1.5.1-11) and (1.5.1-12)":
         rA_11.subs(CE, CE_12) - rA_13,
-    "(1.5.1-8) is the k_2 -> 0 limit of (1.5.1-13)":
-        sp.limit(rA_13, k2, 0) - sp.limit(rA_8, k2, 0),
+    "(1.5.1-13)/(1.5.1-8) -> 1 as k_2 -> 0":
+        sp.limit(rA_13/rA_8, k2, 0) - 1,
     "(1.5.1-15) is exactly r_m/2 at C_A = K_M":
         r_15.subs(CA, KM_s) - rm_s/2,
     "1/r is exactly linear in u = 1/C_A":
@@ -527,13 +391,6 @@ print("    d/drho of that expression =", DEG_DRHO, " identically")
 # `pdftotext` modes: two hits for "Lineweaver", p. 615 and the index; none for
 # "Burk"). Froment prints "Lineweaver-Burke". Reported, not
 # repaired - and nothing on this page turns on the spelling.
-#
-# **A defect this page does NOT report.** Extracting eq. (1.5.1-17) on p. 26 from
-# the text layer produces "$C_{A-E} = (k_3 C_I/k_{-3} + 1)C_E$", which is wrong.
-# The 300 ppi render shows the printed equation is
-# "$= C_{A-E} + (k_3 C_I/k_{-3} + 1)C_E$" and is correct: the extractor dropped
-# the leading term. Recorded here because it is exactly the failure mode the
-# repository warns about - a clean, born-digital text layer is still not a page.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -555,20 +412,22 @@ print("    d/drho of that expression =", DEG_DRHO, " identically")
 #
 # ### The two dimensionless groups
 #
-# Both are defined here, not taken from anywhere:
+# $\rho$ is defined here; $\varepsilon$ is the parameter of Segel and Slemrod
+# (SIAM Review 31, 446-477, 1989, eq. 18b and p. 451), who require it to be small
+# for the quasi-steady state to hold:
 #
 # $$\rho \equiv \frac{k_2}{k_{-1}}, \qquad
 # \varepsilon \equiv \frac{C_{\rm E}^0}{c_{\rm A0} + K_M}.$$
 #
 # $\rho$ is the whole difference between the two derivations:
-# $K_M^{\rm BH} = (1+\rho)\,K_M^{\rm MM}$. $\varepsilon$ is the group that the
-# quasi-steady-state error actually scales with - the page establishes that by
-# sweeping $K_M$ over three decades at **fixed** $C_{\rm E}^0/c_{\rm A0}$ and
-# watching which of the two candidate groups collapses the error. Froment's own
-# printed criterion compares $C_{\rm E}^0$ with the substrate alone ("in
-# particular if the enzyme concentration is relatively large compared to that of
-# the substrate"), which is the $K_M \ll c_{\rm A0}$ corner of $\varepsilon$ and
-# is right there; the $K_M$ dependence is the part this page adds.
+# $K_M^{\rm BH} = (1+\rho)\,K_M^{\rm MM}$. $\varepsilon\,c_{\rm A0}$ is an
+# upper estimate of the quasi-steady-state error in $C_{\rm A}$: the page checks it on
+# a fixed set of cases, and checks the $K_M$ term by a sweep of $K_M$ over three
+# decades at **fixed** $C_{\rm E}^0/c_{\rm A0}$. Froment's own printed criterion
+# compares $C_{\rm E}^0$ with the substrate alone ("in particular if the enzyme
+# concentration is relatively large compared to that of the substrate"), which is
+# the $K_M \ll c_{\rm A0}$ corner of $\varepsilon$ and is right there; the $K_M$ term
+# is in Segel and Slemrod's criterion, and the sweep here checks it.
 #
 # ### The reparameterisation used throughout
 #
@@ -711,9 +570,12 @@ print("models:", BatchMassAction.__name__, BatchReduced.__name__, ReducedCurve._
 # Ekerdt's parameterisation is $r = k c_{\rm S}/(1+K c_{\rm S})$, which is
 # eq. (1.5.1-15) with $k = r_m/K_M$ and $K = 1/K_M$; both are reported.
 #
-# **This is a fit, not a test.** The null baselines below are the point of the
-# exercise: a saturating law has two parameters and a simple order has one, so
-# "it fits" means nothing until the one-parameter alternatives have been tried.
+# **This is a fit, not a test.** Two comparisons say what it is worth. Three simple
+# orders have one parameter each, and the best of them misses the points by 9.71
+# times the RMS of the two-parameter law. A power law $r = k\,C_{\rm A}^n$ also has two
+# parameters and never levels off, and it misses them by only 1.23 times that RMS. The
+# seven points therefore support a second parameter; they do not show saturation, and
+# they do not validate a mechanism.
 
 # %%
 def fit_mm(t, y, K_fixed=None, s0_free=False):
@@ -789,10 +651,25 @@ M["null_zero_order_rms_cmol_per_L"] = NULLS["zero"][0]
 M["null_second_order_rms_cmol_per_L"] = NULLS["second"][0]
 M["null_zero_order_rms_ratio"] = NULLS["zero"][0]/rms_fit
 M["null_second_order_rms_ratio"] = NULLS["second"][0]/rms_fit
+
+
+def power_fit(t=t_d, y=c_d):
+    """Best fit of dC/dt = -k C^n, integrated, to (t, y): (k, n, RMS)."""
+    def resid(q):
+        kk, n = np.exp(q)
+        return np.maximum(y[0]**(1 - n) - (1 - n)*kk*t, 0.0)**(1/(1 - n)) - y
+    r = least_squares(resid, np.log([0.1, 0.5]), xtol=1e-15, ftol=1e-15, gtol=1e-15)
+    return (*(float(v) for v in np.exp(r.x)), float(np.sqrt(np.mean(r.fun**2))))
+
+
+(M["power_law_k"], M["power_law_n"], M["power_law_rms_cmol_per_L"]) = power_fit()
+M["power_law_rms_ratio"] = M["power_law_rms_cmol_per_L"]/rms_fit
 print("\nnull baselines (one parameter each, all best-fitted):")
 for kind, (rr, kk) in NULLS.items():
     print(f"  {kind:6s} order  k = {kk:.5f}   RMS = {rr:.5e}  "
           f"({rr/rms_fit:6.2f} x the Michaelis-Menten fit)")
+print(f"two parameters, no plateau: r = {M['power_law_k']:.4f} C_A^{M['power_law_n']:.4f}   "
+      f"RMS = {M['power_law_rms_cmol_per_L']:.5e}  ({M['power_law_rms_ratio']:.2f} x)")
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.1))
@@ -819,15 +696,14 @@ print("Fit, not test: r_m and K_M were fitted to these same seven points. The "
       "evaluation - it is 13.9x too wide for that.")
 
 # %% [markdown]
-# ### 2. The Lineweaver construction, run exactly as both books instruct
+# ### 2. The Lineweaver construction on the same table
 #
-# Froment says to plot $1/r$ against $C_{\rm A}$; Levenspiel p. 615 says
-# $1/(-r_{\rm A})$ against $1/C_{\rm A}$. The first cell settles which is right
-# from Froment's own eq. (1.5.1-15) - by measuring, on the fitted constants, how
-# far each is from a straight line. The second runs the exercise's hint on the
-# actual table (rates by central difference, then unweighted linear least squares
-# on the reciprocals) and compares what comes out with the direct fit, which is
-# the comparison Levenspiel makes a claim about.
+# Froment prints $1/r$ against $C_{\rm A}$; Levenspiel p. 615 prints
+# $1/(-r_{\rm A})$ against $1/C_{\rm A}$. The first part of the cell settles which is
+# right from Froment's own eq. (1.5.1-15), by measuring on the fitted constants how
+# far each is from a straight line. The second part runs the exercise's hint on the
+# table, $1/r$ against $1/C_{\rm A}$. The rates by central difference and the
+# unweighted linear least squares are this page's choices.
 
 # %%
 # "How far from a straight line" is a MAXIMUM OVER AN INTERVAL, and it is only
@@ -1023,8 +899,8 @@ print(f"same construction on the FITTED CURVE sampled at the same seven times : 
       f"K_M = {1/K_lbm:.5f} ({100*M['lb_KM_bias_finite_difference_only']:+.2f} %)")
 print("   so the differencing alone biases K_M UP by 14 %; the rest of the -47 %"
       " is the reciprocal transform amplifying the scatter of the last points.")
-print("   Levenspiel p. 615 says the direct C_A-versus-tau fit 'is direct, is "
-      "less prone to fiddling, and is more reliable'. On this dataset it is.")
+print("   This is one table without a known true K_M: the gap is between two "
+      "estimates.")
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.1))
@@ -1077,8 +953,8 @@ fig.tight_layout(); plt.show()
 #
 # The check returns exactly zero, and the cell then says what that zero is worth:
 # it needs two floating-point round trips to be exact, and over 2000 random
-# $(\rho, C_{\rm E}^0)$ draws they are not, so the same computation returns
-# ulp-level noise instead. Both numbers are reported.
+# $(\rho, C_{\rm E}^0)$ draws they are not always, so the same computation returns
+# ulp-level noise there. Both numbers are reported.
 
 # %%
 rho_dec = np.geomspace(1e-4, 1e4, 9)
@@ -1109,8 +985,8 @@ M["KM_ratio_at_rho_1e4"] = 1.0 + 1e4
 
 # The exact 0.0 above is a property of these nine rho at this C_E0: it needs the
 # float round trips (k_-1+k_2)/k_1 == K_M and k_2 C_E0 == r_m to be exact, and
-# they are here. Over random draws they are not, and the same computation returns
-# ULP-level noise instead. THE ALGEBRA IS THE RESULT (proved in the first cell);
+# they are here. Over random draws they are not always, and the same computation then
+# returns ULP-level noise. THE ALGEBRA IS THE RESULT (proved in the first cell);
 # this is the size of the arithmetic underneath it.
 _rng = np.random.default_rng(20260813)             # seeded: determinism
 _worst_rand, _inexact, _NDRAW = 0.0, 0, 2000
@@ -1138,8 +1014,8 @@ print("WHAT THAT EXACT ZERO IS, AND IS NOT. The degeneracy is proved above in "
       "sympy;\nthe 0.0 here additionally requires the float round trips "
       "(k_-1+k_2)/k_1 == K_M and\nk_2 C_E0 == r_m to be exact, which they happen "
       f"to be for these nine rho at\nC_E0 = {CE0_probe:g}. Over {_NDRAW} random "
-      f"(rho, C_E0) draws from the same ranges they are\ninexact in most "
-      f"cases (here {_inexact}), and the same computation returns below 1e-14 (here up to "
+      f"(rho, C_E0) draws from the same ranges they are\ninexact in some "
+      f"cases (here {_inexact} of {_NDRAW}), and the same computation returns below 1e-14 (here up to "
       f"{M['rate_law_rho_degeneracy_random_draws_max_rel']:.1e})\n-- a few ulp of "
       "the rate, not a failure of the identity. Reported as such.")
 print()
@@ -1157,14 +1033,23 @@ print(f"   max |dr/r| = {M['rate_law_break_k2_plus_1pct']:.4e}")
 # run carries about $\rho$ is *the same size as the error in the model that made
 # the question sensible*.
 #
-# Three measurements, and the order matters. **(a)** Over the whole run, where the
-# maximum turns out to sit inside the induction layer - which is why it is
-# root-found on a logarithmic scan and not read off a uniform one; the uniform
-# scan is 66 % low. **(b)** Over the window an experiment sampled like the printed
-# table can see, $t \ge 3$ min, where only about a quarter of that survives as a
-# persistent offset. **(c)** The honest version of (b): the same question with
-# $r_m$, $K_M$ and $C_{\rm E}^0$ all free to compensate, which is what a fit
-# would do.
+# Three measurements. **(a)** Over the whole run. The shift is largest while the
+# complex forms, and that time is proportional to the enzyme loading: at
+# $C_{\rm E}^0 = 10^{-4}$ cmol/L the peak, $0.977\,\varepsilon$ cmol/L or
+# $0.9992\,\varepsilon c_{\rm A0}$, is at 2.0e-7 min and half of it is left at
+# 2.96e-4 min; at $C_{\rm E}^0$ = 8.59e-2 cmol/L, the loading that (c) asks for, the
+# peak is at 1.74e-4 min and half of it is left at 0.242 min. A table sampled every 3
+# min misses it at both loadings. Froment's sentence on p. 25, that *"only transient
+# experimentation (stopped flow, or relaxation ...) can help"* when $k_1$, $k_{-1}$
+# and $k_2$ themselves are required, points the same way. The maximum is root-found
+# after a logarithmic scan, because a uniform 181-point scan reads it 66 % low.
+# **(b)** Over the window an experiment sampled like the printed table can see,
+# $t \ge 3$ min, where $0.242\,\varepsilon$ cmol/L ($0.248\,\varepsilon c_{\rm A0}$)
+# is left. **(c)** The same question with $r_m$, $K_M$ and $C_{\rm E}^0$ all free to
+# compensate, as in a fit to a run whose enzyme loading is not known. The answer is
+# $\varepsilon$ = 5.80e-2 for a true $\rho$ of 1e4 fitted with 1e-4, one sample per
+# 0.75 min; with the two exchanged it is 3.99e-2. If $C_{\rm E}^0$ is known,
+# $\varepsilon$ = 7.0e-3 is enough in both directions.
 #
 # **(c) is not measured the way (b) is, and the page does not pretend otherwise.**
 # (b) is a *maximum over $t$* of the spread between two curves; (c) is an *RMS over
@@ -1172,7 +1057,8 @@ print(f"   max |dr/r| = {M['rate_law_break_k2_plus_1pct']:.4e}")
 # therefore charges to compensation a factor that is partly just the change of
 # statistic and window. The second cell below measures the missing third quantity -
 # the same RMS on the same grid with nothing free - so that the price of
-# compensation can be quoted like for like.
+# compensation can be quoted like for like: a factor 18.2 with $C_{\rm E}^0$ unknown
+# and 2.2 with it known.
 
 # %%
 te = np.linspace(0, 18, 181)
@@ -1213,9 +1099,25 @@ def rho_spread(CE0, lo=RHO_LO, hi=RHO_HI, window=WIN_OBS, check=False, with_t=Fa
 # (a) over the whole run, where the maximum sits INSIDE THE INDUCTION LAYER
 v_all, t_all = rho_spread(1e-4, window=WIN_ALL, with_t=True)
 M["rho_spread_induction_over_eps"] = v_all/eps_of(1e-4)
+M["rho_spread_induction_over_eps_cA0"] = v_all/(eps_of(1e-4)*cA0)
 M["rho_spread_induction_peak_min"] = t_all
 print(f"over the whole run at C_E0 = 1e-4: spread = {v_all:.6e} cmol/L "
-      f"(= {v_all/eps_of(1e-4):.4f} eps), attained at t = {t_all:.3e} min")
+      f"(= {v_all/eps_of(1e-4):.4f} eps cmol/L = "
+      f"{M['rho_spread_induction_over_eps_cA0']:.4f} eps c_A0), attained at t = {t_all:.3e} min")
+
+
+def spread_times(CE0, fraction=0.5):
+    """(time of the largest rho-spread, last time at which `fraction` of it is left), min."""
+    a, b = ca_of_rho(RHO_LO, CE0), ca_of_rho(RHO_HI, CE0)
+    v, t = max_gap(a, b, window=WIN_ALL, with_t=True)
+    g = root1(lambda g: abs(float(a(10**g) - b(10**g))) - fraction*v, np.log10(t),
+              np.log10(WIN_ALL[1]), n_scan=40, xtol=1e-9, what="time at which half is left")
+    return t, 10**g
+
+
+M["rho_spread_half_left_min"] = spread_times(1e-4)[1]
+print(f"  half of it is left at t = {M['rho_spread_half_left_min']:.3e} min "
+      f"({6e4*M['rho_spread_half_left_min']:.0f} ms)")
 
 
 def sampled_shortfall(CE0=1e-4, peak_by="root"):
@@ -1239,18 +1141,17 @@ M["sampled_max_shortfall_uniform_scan"] = sampled_shortfall()
 M["induction_time_rho_lo_min"] = induction_time(RHO_LO)
 M["induction_time_rho_hi_min"] = induction_time(RHO_HI)
 print(f"  a UNIFORM 181-point scan of the same window reads {sc_unif:.6e}, "
-      f"{100*M['sampled_max_shortfall_uniform_scan']:.1f} % low -- the whole "
-      f"signal is in the first ~1e-3 min")
+      f"{100*M['sampled_max_shortfall_uniform_scan']:.1f} % low -- the peak "
+      f"is far inside its first interval")
 print(f"  induction timescale 1/(k1(c_A0+K_M)): "
       f"{M['induction_time_rho_lo_min']:.2e} min at rho = 1e-4, "
       f"{M['induction_time_rho_hi_min']:.2e} min at rho = 1e4")
-print("  THIS IS INVISIBLE TO THE PRINTED TABLE, whose first sample after t = 0 "
-      f"is at {T_OBS:g} min. It is what Froment p. 25 means by 'only transient\n"
-      "  experimentation (stopped flow, or relaxation ...) can help'.")
+print(f"  the printed table's first sample after t = 0 is at {T_OBS:g} min")
 
 # (b) over the window an experiment sampling like the printed table can see
 SPREAD = {CE0: rho_spread(CE0, check=True) for CE0 in (1e-4, 1e-3, 1e-2, 1e-1)}
 M["rho_spread_over_eps_trace_limit"] = SPREAD[1e-4]/eps_of(1e-4)
+M["rho_spread_over_eps_cA0_trace_limit"] = SPREAD[1e-4]/(eps_of(1e-4)*cA0)
 print(f"\nover the OBSERVABLE window t in [{T_OBS:g}, 18] min "
       f"(9-point rho grid confirms the endpoints are the extremes):")
 for CE0, v in SPREAD.items():
@@ -1282,9 +1183,9 @@ tt_d = np.linspace(0, 18, 25)
 
 
 def discriminate(eps, rho_true=1e4, rho_fit=1e-4, grid=None,
-                 rtol=1e-11, atol=1e-14, starts=2):
+                 rtol=1e-11, atol=1e-14, starts=2, CE0_known=False):
     """Min RMS misfit of the rho_fit model to noise-free rho_true data,
-    with r_m, K_M and C_E0 all free. An optimiser returns an UPPER BOUND on a
+    with r_m, K_M and C_E0 all free (CE0_known=True holds C_E0). An optimiser returns an UPPER BOUND on a
     minimum, so 'not separable' is the safe direction.
 
     rtol/atol are exposed so that a break row can loosen the ODE solve UNDERNEATH
@@ -1296,13 +1197,15 @@ def discriminate(eps, rho_true=1e4, rho_fit=1e-4, grid=None,
                         rtol=rtol, atol=atol)
 
     def rr(q):
-        rmv, KMv, CE0v = np.exp(q)
+        e = np.exp(q)
+        rmv, KMv, CE0v = e[0], e[1], CE0 if CE0_known else e[2]
         return ma(elem(rho_fit, CE0v, rmv, KMv), CE0v, grid,
                            rtol=rtol, atol=atol) - truth
 
     best = None
     for g in ([rm_fit, KM_fit, CE0], [1.2*rm_fit, 0.8*KM_fit, 0.5*CE0])[:starts]:
-        r = least_squares(rr, np.log(g), xtol=1e-13, ftol=1e-13, gtol=1e-13)
+        r = least_squares(rr, np.log(g[:2] if CE0_known else g),
+                          xtol=1e-13, ftol=1e-13, gtol=1e-13)
         if best is None or r.cost < best.cost:
             best = r
     return float(np.sqrt(np.mean(best.fun**2))), np.exp(best.x)
@@ -1324,12 +1227,14 @@ XTOL_LOG10 = 1e-6
 
 
 @lru_cache(maxsize=None)
-def eps_star_comp(res=RES, grid_n=25, rtol=1e-11, atol=1e-14, starts=2):
-    """eps at which the compensated misfit reaches `res`, root-found in log10(eps)."""
+def eps_star_comp(res=RES, grid_n=25, rtol=1e-11, atol=1e-14, starts=2, lo=-2,
+                  rho_true=1e4, rho_fit=1e-4, CE0_known=False):
+    """eps at which the compensated misfit reaches `res`, root-found in log10(eps) above `lo`."""
     grid = np.linspace(0, 18, grid_n)
     return 10**root1(lambda g: discriminate(10**g, grid=grid, rtol=rtol, atol=atol,
-                                            starts=starts)[0] - res,
-                     -2, np.log10(0.2), n_scan=6, xtol=XTOL_LOG10,
+                                            starts=starts, rho_true=rho_true, rho_fit=rho_fit,
+                                            CE0_known=CE0_known)[0] - res,
+                     lo, np.log10(0.2), n_scan=6, xtol=XTOL_LOG10,
                      what="eps* with compensation")
 
 
@@ -1339,6 +1244,22 @@ print(f"\nROOT-FOUND: with the other three constants free, telling rho = 1e-4 fr
       f"rho = 1e4\n  at the {RES:g} cmol/L resolution needs eps = {eps_star_c:.4e}"
       f"  (C_E0 = {eps_star_c*(cA0+KM_fit):.4e} cmol/L,\n  root-found at xtol = "
       f"{XTOL_LOG10:g} in log10, i.e. {np.log(10)*XTOL_LOG10:.2e} relative).")
+
+CE0_disc = eps_star_c*(cA0 + KM_fit)          # the loading (c) asks for
+REVERSED = dict(rho_true=1e-4, rho_fit=1e4)
+M["CE0_discrimination_cmol_per_L"] = CE0_disc
+M["rho_spread_peak_min_at_discrimination"], M["rho_spread_half_left_min_at_discrimination"] = \
+    spread_times(CE0_disc)
+M["eps_star_comp_reversed"] = eps_star_comp(**REVERSED)
+M["eps_star_comp_CE0_known"] = eps_star_comp(lo=-3, starts=1, CE0_known=True)
+M["eps_star_comp_CE0_known_reversed"] = eps_star_comp(lo=-3, starts=1, CE0_known=True, **REVERSED)
+print(f"  at that loading the largest rho-spread is at "
+      f"{M['rho_spread_peak_min_at_discrimination']:.3e} min and half of it is left at "
+      f"{M['rho_spread_half_left_min_at_discrimination']:.4f} min "
+      f"({60*M['rho_spread_half_left_min_at_discrimination']:.0f} s)")
+print(f"  true rho = 1e-4 fitted with 1e4: eps = {M['eps_star_comp_reversed']:.3e}")
+print(f"  C_E0 known, r_m and K_M free: eps = {M['eps_star_comp_CE0_known']:.3e}, "
+      f"and {M['eps_star_comp_CE0_known_reversed']:.3e} with the two rho exchanged")
 
 # ---- LIKE FOR LIKE. eps_star_rho_visible_at_print_resolution is a MAX over
 # t in [3, 18] of the rho-spread; eps_star_discrimination_with_compensation is an
@@ -1366,6 +1287,7 @@ def eps_star_same_grid(res=RES, lo=RHO_LO, hi=RHO_HI):
 eps_star_ll = eps_star_same_grid()
 M["eps_star_rms_25pt_grid_no_compensation"] = eps_star_ll
 M["eps_star_compensation_penalty"] = eps_star_c/eps_star_ll
+M["eps_star_compensation_penalty_CE0_known"] = M["eps_star_comp_CE0_known"]/eps_star_ll
 M["eps_star_statistic_and_window_factor"] = \
     eps_star_ll/M["eps_star_rho_visible_at_print_resolution"]
 M["eps_star_raw_ratio_unlike_statistics"] = \
@@ -1381,7 +1303,8 @@ print(f"  (c) the same RMS on the same grid, r_m/K_M/C_E0 free    "
 print(f"  (b)/(a) = {M['eps_star_statistic_and_window_factor']:.3f}  <- change of "
       f"STATISTIC and WINDOW only, no compensation")
 print(f"  (c)/(b) = {M['eps_star_compensation_penalty']:.2f}  <- THE PRICE OF "
-      f"COMPENSATION, like for like")
+      f"COMPENSATION, like for like\n"
+      f"            ({M['eps_star_compensation_penalty_CE0_known']:.2f} when C_E0 is known)")
 print(f"  (c)/(a) = {M['eps_star_raw_ratio_unlike_statistics']:.2f}  <- the raw "
       f"ratio of the two headline numbers; it is the product of the two above,\n"
       f"            and quoting it as the cost of compensation overstates that "
@@ -1395,7 +1318,12 @@ print(f"  (c)/(a) = {M['eps_star_raw_ratio_unlike_statistics']:.2f}  <- the raw 
 # concentration is relatively large compared to that of the substrate"*, p. 25) and
 # states the condition for route 1 only as words (*"the decomposition of the
 # complex A-E into the product P and the enzyme E is the rate determining step"*).
-# Both are turned into numbers here.
+# Both are turned into numbers here. At the loading of (c) above, $\varepsilon$ =
+# 5.80e-2, eq. (1.5.1-15) is no longer adequate for the free substrate: on the same 25
+# points, with $r_m$ and $K_M$ refitted, it misses by 16.2 ($\rho$ = 1e4) to 22.5
+# ($\rho$ = 1e-4) times the resolution. In total substrate, $C_{\rm A} + C_{A-E}$, the
+# miss is 8.7 and 0.70 times. With nothing refitted, the largest difference in time at
+# $\rho = 1$ is 88.9 times the resolution in free and 38.8 times in total substrate.
 
 # %%
 red_f = ReducedCurve(cA0, rm_fit, KM_fit)
@@ -1436,7 +1364,7 @@ QO = qssa_order()
 M["qssa_error_order_in_eps"] = QO["mean"]
 M["qssa_order_roundoff_margin"] = QO["margin"]
 M["qssa_error_over_eps_rho1"] = QSSA[1e-5][1.0]/eps_of(1e-5)
-print("max |C_A(full) - C_A(eq. 1.5.1-13)|, cmol/L, divided by eps:")
+print(f"max |C_A(full) - C_A(eq. 1.5.1-13)| divided by eps, cmol/L (c_A0 = {cA0:g}):")
 for CE0 in ks:
     print(f"  C_E0 = {CE0:7.0e}  eps = {eps_of(CE0):.4e}   " +
           "   ".join(f"rho={r_:<6g} {QSSA[CE0][r_]/eps_of(CE0):.4f}"
@@ -1461,20 +1389,38 @@ print(f"\nAT eps* = {M['eps_star_discrimination_with_compensation']:.4e}, where 
 # variable; the full model has free C_A and bound C_A-E.
 qssa_at_eps_star_tot = qssa_err(_ce, total=True)
 M["qssa_error_at_discrimination_eps_total_over_resolution"] = qssa_at_eps_star_tot/RES
-print(f"  That compares eq. (1.5.1-15) with the FREE substrate C_A. Against the "
-      f"TOTAL\n  substrate C_A + C_A-E - the other defensible convention - the "
-      f"same error is\n  {qssa_at_eps_star_tot:.5f} cmol/L = "
-      f"{qssa_at_eps_star_tot/RES:.1f} x the resolution. Both are far above 1, "
-      f"which is the claim;\n  the factor quoted elsewhere on this page is the "
-      f"free-C_A one.")
+print(f"  That is the largest difference in t at rho = 1 with r_m and K_M held, against the "
+      f"FREE substrate C_A.\n  Against the TOTAL substrate C_A + C_A-E it is "
+      f"{qssa_at_eps_star_tot:.5f} cmol/L = {qssa_at_eps_star_tot/RES:.1f} x the resolution.")
+
+
+def refit_miss(rho, total=False, refit=True):
+    """RMS over tt_d, in units of RES, by which eq. (1.5.1-15) misses the full model at C_E0 = _ce.
+
+    r_m and K_M are refitted (refit=False holds them); total=True reads C_A + C_A-E.
+    The statistic and the grid are those of the discrimination misfit."""
+    truth = ma(elem(rho, _ce, rm_fit, KM_fit), _ce, tt_d, total=total)
+    resid = lambda q: s_closed(tt_d, cA0, *np.exp(q)) - truth
+    q = np.log([rm_fit, KM_fit])
+    if refit:
+        q = least_squares(resid, q, xtol=1e-13, ftol=1e-13, gtol=1e-13).x
+    return float(np.sqrt(np.mean(resid(q)**2))/RES)
+
+
+REFIT_CASES = {"refit_miss_free_rho_1em4": (RHO_LO, False), "refit_miss_free_rho_1e4": (RHO_HI, False),
+               "refit_miss_total_rho_1em4": (RHO_LO, True), "refit_miss_total_rho_1e4": (RHO_HI, True)}
+print("  with r_m and K_M refitted on the 25 points of the discrimination, RMS over the resolution:")
+for _k, (_r, _tot) in REFIT_CASES.items():
+    M[_k] = refit_miss(_r, _tot)
+    print(f"    rho = {_r:<6g} {'C_A + C_A-E' if _tot else 'free C_A   '}  {M[_k]:.2f}")
 
 # which group? fix C_E0/c_A0 and sweep K_M over three decades
-def qssa_group(KMs=(0.05, 0.5, 5.0, 50.0), ratio=1e-3, route="BH"):
+def qssa_group(KMs=(0.05, 0.5, 5.0, 50.0), ratio=1e-3, route="BH", rho=1.0):
     """At fixed C_E0/c_A0, the QSSA error over each candidate group, per K_M."""
     G = {}
     for KMv in KMs:
         CE0 = ratio*cA0
-        e = qssa_err(CE0, KM=KMv, route=route)
+        e = qssa_err(CE0, rho, KM=KMv, route=route)
         G[KMv] = (e, e/ratio, e/(CE0/(cA0 + KMv)))
     return dict(G=G, spread_cA0=max(g[1] for g in G.values())/min(g[1] for g in G.values()),
                 spread_cA0_KM=max(g[2] for g in G.values())/min(g[2] for g in G.values()))
@@ -1485,7 +1431,8 @@ GROUP = QG["G"]
 M["qssa_group_spread_CE0_over_cA0"] = QG["spread_cA0"]
 M["qssa_group_spread_CE0_over_cA0_plus_KM"] = QG["spread_cA0_KM"]
 M["qssa_error_over_eps_KM_0p05"] = GROUP[0.05][2]
-print(f"\nat FIXED C_E0/c_A0 = 1e-3, sweeping K_M over three decades:")
+M["qssa_group_spread_CE0_over_cA0_plus_KM_rho100"] = qssa_group(rho=1e2)["spread_cA0_KM"]
+print(f"\nat rho = 1 and FIXED C_E0/c_A0 = 1e-3, sweeping K_M over three decades:")
 for KMv, (e, a, b) in GROUP.items():
     print(f"  K_M = {KMv:6.2f}  error = {e:.4e}   error/(C_E0/c_A0) = {a:.4e}   "
           f"error/(C_E0/(c_A0+K_M)) = {b:.4f}")
@@ -1493,8 +1440,47 @@ print(f"  spread of the ratio: C_E0/c_A0 x{M['qssa_group_spread_CE0_over_cA0']:.
       f"C_E0/(c_A0+K_M) x{M['qssa_group_spread_CE0_over_cA0_plus_KM']:.2f}")
 print("  Froment's printed comparison is with the substrate alone, which is the "
       f"K_M << c_A0 corner of eps and is right there (coefficient "
-      f"{M['qssa_error_over_eps_KM_0p05']:.4f} at K_M = 0.05); the K_M term is what "
-      f"this page adds.")
+      f"{M['qssa_error_over_eps_KM_0p05']:.4f} at K_M = 0.05); the K_M term is in Segel "
+      f"and Slemrod's criterion (eq. 18b).")
+print(f"  at rho = 100 the same sweep moves error/eps by a factor "
+      f"{M['qssa_group_spread_CE0_over_cA0_plus_KM_rho100']:.1f}: the error falls below the group")
+
+# --- eps c_A0 as a bound, on a fixed set of cases
+CASES = dict(KMs=(0.05, 0.5, 5.0), cA0s=(0.05, 0.5, 5.0, 20.0), eps=(1e-3, 1e-1))
+QSSA_RHOS = (1e-2, 1.0, 1e2)
+
+
+def change_over_bound(rhos=QSSA_RHOS, pair=None, with_cA0=True):
+    """(min, max) over CASES of the largest change in C_A(t) divided by eps c_A0.
+
+    The change is that from eq. (1.5.1-15) to the full scheme for each rho or, with
+    `pair`, that between the full scheme at the two rho. The run lasts
+    4 (c_A0 + K_M)/r_m. with_cA0=False divides by eps alone."""
+    out = []
+    for KMv in CASES["KMs"]:
+        for a0 in CASES["cA0s"]:
+            tw = np.array([0.0, 4*(a0 + KMv)/rm_fit])
+            for eps in CASES["eps"]:
+                CE0 = eps*(a0 + KMv)
+                full = [ma(elem(r_, CE0, rm_fit, KMv), CE0, tw, a0=a0, dense=True,
+                           atol=1e-14*min(a0, 1.0)) for r_ in (pair or rhos)]
+                gaps = [(full[0], full[1])] if pair else \
+                    [(f, ReducedCurve(a0, rm_fit, KMv)) for f in full]
+                out += [max_gap(f, g, window=tuple(tw), interp_tol=1e-6*a0)
+                        / (eps*(a0 if with_cA0 else 1.0)) for f, g in gaps]
+    return min(out), max(out)
+
+
+M["qssa_error_over_eps_cA0_min"], M["qssa_error_over_eps_cA0_max"] = change_over_bound()
+M["rho_spread_over_eps_cA0_min"], M["rho_spread_over_eps_cA0_max"] = \
+    change_over_bound(pair=(RHO_LO, RHO_HI))
+_nc = int(np.prod([len(v) for v in CASES.values()]))
+print(f"\nlargest change in C_A(t) over eps c_A0, K_M {CASES['KMs']}, c_A0 {CASES['cA0s']} cmol/L, "
+      f"eps {CASES['eps']}:")
+print(f"  full scheme against eq. (1.5.1-15), rho {QSSA_RHOS}, {_nc*len(QSSA_RHOS)} cases: "
+      f"{M['qssa_error_over_eps_cA0_min']:.4f} to {M['qssa_error_over_eps_cA0_max']:.4f}")
+print(f"  full scheme at rho = {RHO_LO:g} against {RHO_HI:g}, {_nc} cases: "
+      f"{M['rho_spread_over_eps_cA0_min']:.4f} to {M['rho_spread_over_eps_cA0_max']:.4f}")
 
 # %%
 # --- route 1 (rapid equilibrium, K_M = k_-1/k_1) priced against the full model
@@ -1662,16 +1648,89 @@ print(f"\nSSE span across eight decades of rho: "
 print(f"two-parameter Michaelis-Menten SSE {sse_fit:.6e}; best four-parameter "
       f"mass-action SSE {sse_best:.6e}")
 print(f"F = {M['full_model_F_statistic']:.4f} against F(2, {len(t_d)-4}) = "
-      f"{M['full_model_F_crit_95']:.4f} at 95 % -- the two extra parameters are "
-      f"NOT justified by these data")
-print("\nONE CAVEAT ON THE F TEST, STATED BECAUSE IT IS A REAL ONE. The models "
-      "are nested\n(the reduced model is the C_E0 -> 0 limit at fixed r_m, "
-      "K_M), but the nesting is\nNON-REGULAR: the null sits on the boundary "
-      "C_E0 = 0 of the parameter space and rho\nis unidentified under it, so "
-      "F(2, 3) is an approximation to the null distribution\nrather than the "
-      "exact one. The direction is safe. A boundary null makes the true\nnull "
-      "distribution stochastically no larger, so the real p-value is at least "
-      "the\ntabulated one and 'not justified' holds a fortiori.")
+      f"{M['full_model_F_crit_95']:.4f} at 95 %, the tabulated limit")
+
+# %% [markdown]
+# **How far can the table be trusted here?** The two-parameter law is the limit
+# $C_{E0} \to 0$ of the four-parameter model, and in that limit $\rho$ has no effect.
+# So the law sits on the edge of the parameter space and the F table is only an
+# approximation. The next cell measures the distribution instead: it takes the fitted
+# two-parameter law as the truth, adds normal scatter of the size of the fit's own
+# residuals to the six points after $t = 0$, fits both models to each simulated run
+# and counts how often F comes out at least as large as in the data.
+
+# %%
+NULL_DRAWS, NULL_RHOS = 1000, (1e-4, 1.0, 1e4)
+NULL_KM, NULL_CE0 = np.geomspace(0.01, 30, 36), np.geomspace(1e-4, 3, 26)
+NULL_RM = np.geomspace(0.05, 8, 90)
+
+
+@lru_cache(maxsize=None)
+def curve_library():
+    """C_A at the seven times over a grid of (K_M, C_E0, rho, r_m), start value c_d[0].
+
+    The curve depends on r_m only through r_m t, so one integration per
+    (K_M, C_E0, rho) serves every r_m."""
+    tau = np.r_[0.0, np.geomspace(1e-5, NULL_RM[-1]*t_d[-1], 500)]
+    at = np.outer(NULL_RM, t_d)
+    return np.array([[[np.interp(at, tau, ma(elem(rho, CE0v, 1.0, KMv), CE0v, tau, a0=c_d[0],
+                                             rtol=1e-7, atol=1e-10))
+                       for rho in NULL_RHOS] for CE0v in NULL_CE0] for KMv in NULL_KM])
+
+
+def library_sse(y):
+    """Least sum of squares of the four-parameter model to y, and the nearest curve.
+
+    The nearest library curves are refined by one bounded linear step of at most one
+    grid spacing in K_M, C_E0 and r_m."""
+    lib = curve_library()
+    flat = lib.reshape(-1, len(t_d))
+    sse = np.sum((flat - y)**2, axis=1)
+    order = np.argsort(sse)[:200:20]
+    best = sse[order[0]]
+    for k in order:
+        i = np.unravel_index(k, lib.shape[:4])
+        cols, lo, hi = [], [], []
+        for ax in (0, 1, 3):
+            a, b = list(i), list(i)
+            a[ax], b[ax] = max(i[ax] - 1, 0), min(i[ax] + 1, lib.shape[ax] - 1)
+            cols.append((lib[tuple(b)] - lib[tuple(a)])/(b[ax] - a[ax]))
+            lo.append(-1.0 if a[ax] < i[ax] else -1e-9)
+            hi.append(1.0 if b[ax] > i[ax] else 1e-9)
+        best = min(best, 2*lsq_linear(np.array(cols).T, y - lib[i], (lo, hi)).cost)
+    return float(best), flat[order[0]]
+
+
+def f_simulated(full_truth=False, draws=NULL_DRAWS):
+    """F of simulated runs: the fitted two-parameter law, or the nearest
+    four-parameter curve (full_truth), plus normal scatter after t = 0."""
+    n = len(t_d)
+    def two(q):
+        return s_closed(t_d, c_d[0], *np.exp(q))
+    q0 = np.log([rm_fit, KM_fit])
+    truth = library_sse(c_d)[1] if full_truth else two(q0)
+    rng, sd, out = np.random.default_rng(20260813), np.sqrt(sse_fit/(n - 2)), []
+    for _ in range(draws):
+        y = truth + np.r_[0.0, rng.normal(0.0, sd, n - 1)]
+        s2 = 2*least_squares(lambda q: two(q) - y, q0, xtol=1e-12, ftol=1e-12).cost
+        s4 = min(library_sse(y)[0], s2)
+        out.append(((s2 - s4)/2)/(s4/(n - 4)))
+    return np.array(out)
+
+
+def share_above(full_truth=False):
+    """Share of the simulated runs with F at least as large as in the data."""
+    return float(np.mean(f_simulated(full_truth) >= M["full_model_F_statistic"]))
+
+
+M["full_model_F_simulated_share"] = share_above()
+print(f"tabulated: F(2, {len(t_d)-4}) exceeds {M['full_model_F_statistic']:.2f} in "
+      f"{100*f_dist.sf(M['full_model_F_statistic'], 2, len(t_d)-4):.0f} % of the cases")
+print(f"simulated, with the two-parameter law as the truth: "
+      f"about {100*M['full_model_F_simulated_share']:.0f} % of {NULL_DRAWS} runs")
+print("\nThe table overstates the chance: the tabulated limit is too high for these models.")
+print("At the 5 % level the two extra parameters are still NOT justified by these data, but")
+print("the margin is small: this is a weak test on seven points, not evidence against them.")
 
 # %% [markdown]
 # ## Validation
@@ -1813,6 +1872,7 @@ def fit_metrics(y):
     nulls = {kind: null_fit(kind, t_d, y)[0] for kind in ("zero", "first", "second")}
     k_l, K_l, _, _ = lineweaver(t_d, y)
     k_m, K_m, _, _ = lineweaver(t_d, s_closed(t_d, y[0], k/K, 1/K))
+    k_p, n_p, rms_p = power_fit(t_d, y)
     return {
         "mm_fit_k_per_min": k, "mm_fit_K_L_per_cmol": K,
         "mm_fit_rm_cmol_per_L_min": k/K, "mm_fit_KM_cmol_per_L": 1/K,
@@ -1828,6 +1888,8 @@ def fit_metrics(y):
         "null_first_order_rms_cmol_per_L": nulls["first"],
         "null_zero_order_rms_cmol_per_L": nulls["zero"],
         "null_second_order_rms_cmol_per_L": nulls["second"],
+        "power_law_k": k_p, "power_law_n": n_p, "power_law_rms_cmol_per_L": rms_p,
+        "power_law_rms_ratio": rms_p/rms,
         "lb_rm_bias_vs_nls": (k_l/K_l)/(k/K) - 1,
         "lb_KM_bias_vs_nls": (1/K_l)/(1/K) - 1,
         "lb_KM_bias_finite_difference_only": (1/K_m)*K - 1,
@@ -1904,6 +1966,12 @@ for _k, _u in (("null_zero_order_rms_ratio", None), ("null_second_order_rms_rati
                ("null_zero_order_rms_cmol_per_L", "cmol/L"),
                ("null_second_order_rms_cmol_per_L", "cmol/L")):
     claims.value(_k, M[_k], rtol=1e-5, unit=_u)
+claims.value("power_law_k", M["power_law_k"], rtol=1e-5,
+             note="k of r = k C_A^n, cmol/L and min, fitted as its integral")
+claims.value("power_law_n", M["power_law_n"], rtol=1e-5)
+claims.value("power_law_rms_cmol_per_L", M["power_law_rms_cmol_per_L"], rtol=1e-3, unit="cmol/L")
+claims.value("power_law_rms_ratio", M["power_law_rms_ratio"], rtol=1e-3,
+             note="power law over eq. (1.5.1-15), two parameters each")
 claims.value("lb_rm_bias_vs_nls", M["lb_rm_bias_vs_nls"], rtol=1e-5)
 claims.value("lb_KM_bias_vs_nls", M["lb_KM_bias_vs_nls"], rtol=1e-5)
 claims.value("lb_KM_bias_finite_difference_only", M["lb_KM_bias_finite_difference_only"],
@@ -1929,8 +1997,21 @@ for _k in ("rho_spread_induction_over_eps", "rho_spread_induction_peak_min",
            "qssa_error_at_discrimination_eps_cmol_per_L",
            "qssa_error_at_discrimination_eps_total_over_resolution",
            "qssa_group_spread_CE0_over_cA0", "qssa_group_spread_CE0_over_cA0_plus_KM",
-           "qssa_error_over_eps_KM_0p05"):
+           "qssa_error_over_eps_KM_0p05",
+           "rho_spread_induction_over_eps_cA0", "rho_spread_over_eps_cA0_trace_limit",
+           "rho_spread_half_left_min", "CE0_discrimination_cmol_per_L",
+           "rho_spread_peak_min_at_discrimination", "rho_spread_half_left_min_at_discrimination",
+           "eps_star_comp_reversed", "eps_star_comp_CE0_known",
+           "eps_star_comp_CE0_known_reversed", "eps_star_compensation_penalty_CE0_known",
+           *REFIT_CASES, "qssa_group_spread_CE0_over_cA0_plus_KM_rho100",
+           "qssa_error_over_eps_cA0_min", "rho_spread_over_eps_cA0_min"):
     claims.value(_k, M[_k])
+claims.bound("qssa_error_over_eps_cA0_max", M["qssa_error_over_eps_cA0_max"], max=1.0,
+             basis="chosen", note="largest error of eq. (1.5.1-15) in C_A(t) over eps c_A0, "
+             "72 fixed cases; the largest is the one nearest rapid binding at c_A0 >> K_M")
+claims.bound("rho_spread_over_eps_cA0_max", M["rho_spread_over_eps_cA0_max"], max=1.0,
+             basis="chosen", note="largest change of C_A(t) between rho = 1e-4 and 1e4 over "
+             "eps c_A0, 24 fixed cases")
 claims.bound("rho_star_equilibrium_two_route_rel_diff",
              M["rho_star_equilibrium_two_route_rel_diff"], max=1e-3, basis="chosen",
              note="the analytic route linearises in dK_M = K_M rho/(1+rho); measured 8.0e-4, "
@@ -1955,6 +2036,9 @@ claims.value("rho_profile_sse_span_fraction", M["rho_profile_sse_span_fraction"]
 claims.value("full_model_F_statistic", M["full_model_F_statistic"], rtol=1e-3)
 claims.value("full_model_F_crit_95", M["full_model_F_crit_95"],
              note="definitional: the 95 % point of F(2, 3)")
+claims.value("full_model_F_simulated_share", M["full_model_F_simulated_share"],
+             rtol=0.1, note="share of 1000 seeded simulated runs of the "
+             "two-parameter law with F at least that of the data; standard error 0.008")
 
 # -- numerics of the pymrm marcher and the second routes
 claims.bound("lsoda_vs_radau_reference", M["lsoda_vs_radau_reference"], max=1e-9,
@@ -2024,7 +2108,13 @@ ROWS = [
             lambda: straightness_exact(LW_A, LW_B, "log")}),
     ("induction spread read over the observable window instead", {
         "rho_spread_induction_over_eps": lambda: rho_spread(1e-4, window=WIN_OBS)/eps_of(1e-4),
+        "rho_spread_induction_over_eps_cA0":
+            lambda: rho_spread(1e-4, window=WIN_OBS)/(eps_of(1e-4)*cA0),
         "rho_spread_induction_peak_min": lambda: rho_spread(1e-4, window=WIN_OBS, with_t=True)[1]}),
+    ("the times of the rho-spread read at C_E0 = 1e-2 cmol/L", {
+        "rho_spread_half_left_min": lambda: spread_times(1e-2)[1],
+        "rho_spread_peak_min_at_discrimination": lambda: spread_times(1e-2)[0],
+        "rho_spread_half_left_min_at_discrimination": lambda: spread_times(1e-2)[1]}),
     ("induction peak read on a uniform 181-point scan (sampled max)", {
         "sampled_max_shortfall_uniform_scan": lambda: sampled_shortfall(peak_by="scan")}),
     ("induction time scale taken as 1/(k_1 c_A0), K_M dropped", {
@@ -2032,6 +2122,9 @@ ROWS = [
         "induction_time_rho_hi_min": lambda: induction_time(RHO_HI, with_KM=False)}),
     (NARROW, {
         "rho_spread_over_eps_trace_limit": lambda: rho_spread(1e-4, 0.5, 2.0)/eps_of(1e-4),
+        "rho_spread_over_eps_cA0_trace_limit":
+            lambda: rho_spread(1e-4, 0.5, 2.0)/(eps_of(1e-4)*cA0),
+        "rho_spread_over_eps_cA0_min": lambda: change_over_bound(pair=(0.5, 2.0))[0],
         "eps_star_rms_25pt_grid_no_compensation": lambda: eps_star_same_grid(lo=0.5, hi=2.0)}),
     (NARROW + " (like-for-like eps* only)", {
         "eps_star_statistic_and_window_factor":
@@ -2046,6 +2139,22 @@ ROWS = [
     (GRID13, {
         "eps_star_discrimination_with_compensation": lambda: eps_star_comp(grid_n=13),
         "eps_star_raw_ratio_unlike_statistics": lambda: eps_star_comp(grid_n=13)/_eps_obs()}),
+    ("C_E0 known instead of free", {
+        "CE0_discrimination_cmol_per_L": lambda: M["eps_star_comp_CE0_known"]*(cA0 + KM_fit)}),
+    ("C_E0 free instead of known", {
+        "eps_star_comp_CE0_known": lambda: eps_star_comp(),
+        "eps_star_comp_CE0_known_reversed": lambda: eps_star_comp(**REVERSED),
+        "eps_star_compensation_penalty_CE0_known": lambda: eps_star_comp()/eps_star_same_grid()}),
+    ("true and fitted rho exchanged", {
+        "eps_star_comp_reversed": lambda: eps_star_comp()}),
+    ("r_m and K_M held instead of refitted", {
+        k: (lambda a=a: refit_miss(*a, refit=False)) for k, a in REFIT_CASES.items()}),
+    ("c_A0 dropped from the bound eps c_A0", {
+        "qssa_error_over_eps_cA0_max": lambda: change_over_bound(with_cA0=False)[1],
+        "rho_spread_over_eps_cA0_max":
+            lambda: change_over_bound(pair=(RHO_LO, RHO_HI), with_cA0=False)[1]}),
+    ("the cases at rho = 100 left out", {
+        "qssa_error_over_eps_cA0_min": lambda: change_over_bound(rhos=(1e-2, 1.0))[0]}),
     ("single start compared with the two-start search on the 13-point grid", {
         "eps_star_single_start_rel_move":
             lambda: abs(eps_star_comp(starts=1)/eps_star_comp(grid_n=13) - 1)}),
@@ -2067,7 +2176,9 @@ ROWS = [
     ("K_M swept over 0.4-0.6 instead of 0.05-50", {
         "qssa_group_spread_CE0_over_cA0": lambda: qssa_group(KMs=(0.4, 0.6))["spread_cA0"],
         "qssa_group_spread_CE0_over_cA0_plus_KM":
-            lambda: qssa_group(KMs=(0.4, 0.6))["spread_cA0_KM"]}),
+            lambda: qssa_group(KMs=(0.4, 0.6))["spread_cA0_KM"],
+        "qssa_group_spread_CE0_over_cA0_plus_KM_rho100":
+            lambda: qssa_group(KMs=(0.4, 0.6), rho=1e2)["spread_cA0_KM"]}),
     ("route 1 error measured on C_A + C_A-E instead of free C_A", {
         "rho_star_equilibrium_route": lambda: rho_star_at(total=True)}),
     ("max |ds/dK_M| sampled on a 19-point t grid", {
@@ -2081,6 +2192,8 @@ ROWS = [
             lambda: abs(rho_star_analytic(linear=True)/rho_star - 1)}),
     ("F critical value read at 90 % instead of 95 %", {
         "full_model_F_crit_95": lambda: f_crit(0.90)}),
+    ("runs simulated from the nearest four-parameter curve", {
+        "full_model_F_simulated_share": lambda: share_above(full_truth=True)}),
     ("LSODA at rtol 1e-6 instead of 1e-11", {
         "lsoda_vs_radau_reference":
             lambda: float(np.max(np.abs(ma(p_h, CE0h, te_h, rtol=1e-6, atol=1e-9) - ref_radau)))}),
@@ -2150,6 +2263,10 @@ SAYS = {
     "null_first_order_rms_cmol_per_L": ["3.90e-2"],
     "null_zero_order_rms_cmol_per_L": ["5.34e-2"],
     "null_second_order_rms_cmol_per_L": ["1.05e-1"],
+    "power_law_k": ["0.118"],
+    "power_law_n": ["0.60"],
+    "power_law_rms_cmol_per_L": ["4.95e-3"],
+    "power_law_rms_ratio": ["1.23"],
     "rate_law_rho_degeneracy_max_rel": ["below 1e-14"],
     "rate_law_rho_degeneracy_random_draws_max_rel": ["below 1e-14"],
     "rate_law_break_k2_plus_1pct": ["9.8e-3"],
@@ -2169,9 +2286,27 @@ SAYS = {
     "eps_star_comp_grid13": ["6.954e-2"],
     "eps_star_rms_rho_narrow": ["9.622e-3"],
     "eps_star_single_start_rel_move": ["below 1e-5"],
+    "eps_star_comp_reversed": ["3.99e-2"],
+    "eps_star_comp_CE0_known": ["7.0e-3"],
+    "eps_star_comp_CE0_known_reversed": ["7.0e-3"],
+    "eps_star_compensation_penalty_CE0_known": ["2.2"],
+    "CE0_discrimination_cmol_per_L": ["8.59e-2"],
+    "rho_spread_induction_over_eps_cA0": ["0.9992"],
+    "rho_spread_over_eps_cA0_trace_limit": ["0.248"],
+    "rho_spread_half_left_min": ["2.96e-4"],
+    "rho_spread_peak_min_at_discrimination": ["1.74e-4"],
+    "rho_spread_half_left_min_at_discrimination": ["0.242"],
+    "refit_miss_free_rho_1em4": ["22.5"],
+    "refit_miss_free_rho_1e4": ["16.2"],
+    "refit_miss_total_rho_1em4": ["0.70"],
+    "refit_miss_total_rho_1e4": ["8.7"],
+    "qssa_group_spread_CE0_over_cA0_plus_KM_rho100": ["32.9"],
+    "qssa_error_over_eps_cA0_min": ["0.013"],
+    "qssa_error_over_eps_cA0_max": ["1.00"],
     "rho_profile_sse_span_fraction": ["8.6 %"],
     "full_model_F_statistic": ["1.90", "1.9009"],
     "full_model_F_crit_95": ["9.55", "9.5521"],
+    "full_model_F_simulated_share": ["7 %"],
     "lineweaver_printed_axes_nonlinearity_minimax": ["31.7 %", "31.72 %", "31.7256 %"],
     "lineweaver_printed_axes_nonlinearity": ["50.3 %", "50.32 %"],
     "lineweaver_printed_axes_nonlinearity_uniform_measure": ["66.9 %", "66.88 %"],
@@ -2214,39 +2349,36 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # round-off, but `solve_ivp` would have integrated the same system, and does, as
 # the reference. What pymrm buys here is (i) a Jacobian assembled by the same
 # mechanism the rest of the gallery uses, so the model drops into a spatial page
-# unchanged, and (ii) the discipline of `NumJac((1, n_c))` rather than
+# with only a sign to mind, and (ii) the discipline of `NumJac((1, n_c))` rather than
 # `NumJac((n_c,))`, which is the difference between a pointwise block and a dense
 # matrix once the cell count stops being 1. Every Newton step checks `success`
 # and raises; `pymrm.checks.find_roots` brackets every threshold on its whole
 # range and refuses anything but one root; `pymrm.checks.observed_orders` gives
 # the time-step orders from successive differences.
 #
-# **Point (i) is the real one.** `J4.7` is this rate law in a diffusing particle
-# and `B1.1` is that same `S3` problem with a power law; the `source` method of
-# `BatchReduced` is transplantable into either without change. The reason this
-# page exists as `S1` and not as part of `J4.7` is that the question it settles -
-# what data can decide between two derivations of the same constant - is a
-# question about the *kinetics*, and putting it inside a pellet would only add a
-# diffusional resistance that further hides the elementary constants.
+# **Point (i) is the real one.** `J4.7`, which is planned, is this rate law in a
+# diffusing particle, and `B1.1` is that same `S3` problem with a power law. This
+# page is `S1` because the question it settles, what data can decide between two
+# derivations of the same constant, is a question about the *kinetics*; a pellet
+# would only add a diffusional resistance that further hides the elementary
+# constants.
 #
 # **What the page adds to the source**, as opposed to what pymrm adds:
 #
-# - the printed chain closed symbolically, ten identities, both routes;
-# - the exact statement of what steady-state data cannot do - the rate law is
-#   provably independent of $k_2/k_{-1}$, $\partial r/\partial\rho \equiv 0$ in
-#   sympy, and identical to double precision over eight decades of it - which the
-#   book gestures at in one sentence about stopped-flow experiments and does not
-#   quantify;
+# - the printed chain closed symbolically, both routes: seven numbered equations
+#   re-derived and three stated properties checked;
+# - the proof that the rate law does not contain $k_2/k_{-1}$ at fixed $r_m$ and
+#   $K_M$, $\partial r/\partial\rho \equiv 0$ in sympy, where the book has one
+#   sentence, that only transient experimentation can help;
 # - a number for "the decomposition is the rate determining step":
 #   $\rho \le 2.195\times10^{-3}$ for route 1 to predict the batch curve to the
 #   source table's own resolution, arrived at two independent ways;
-# - the group that organises the pseudo-steady-state error,
-#   $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$, established by a $K_M$ sweep at
-#   fixed $C_{\rm E}^0/c_{\rm A0}$ - Froment's printed comparison is with the
-#   substrate alone and is the $K_M \ll c_{\rm A0}$ corner of it;
-# - and the enzyme loading a discriminating experiment would need, with the
-#   finding that at that loading the Michaelis-Menten form is already wrong by
-#   88.9 times the resolution the discrimination is read at.
+# - a check of Segel and Slemrod's group $\varepsilon$ by a $K_M$ sweep at fixed
+#   $C_{\rm E}^0/c_{\rm A0}$ and $\rho = 1$, and of $\varepsilon\,c_{\rm A0}$ as a
+#   bound on the error in $C_{\rm A}$ over a fixed set of cases;
+# - the enzyme loading a discriminating batch run needs, with $C_{\rm E}^0$ known
+#   and unknown, and the finding that at the larger of the two the Michaelis-Menten
+#   form no longer fits the free substrate.
 #
 # **Two printed defects reported, neither repaired**, both settled from the book's
 # own equations rather than from outside knowledge.
@@ -2257,39 +2389,46 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **If you have rate-versus-substrate data and want $K_M$:** fit
 # eq. (1.5.1-15) - or, for a batch run, its integral - directly, and report
 # $(r_m, K_M)$. Do **not** report $k_{-1}/k_1$ or $(k_{-1}+k_2)/k_1$ as though
-# your data distinguished them. They do not, and this is exact, not approximate:
-# the fibre of the observable map is two-dimensional and $k_2/k_{-1}$ runs along
-# it. If you need the elementary constants, Froment p. 25 says what is required
-# and this page prices it: transient experimentation, or a batch run at
-# $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ of order $10^{-1}$ - at which point
-# you must fit the mass-action model, because the Michaelis-Menten form is no
-# longer valid there.
+# your data distinguished them. They do not, and this is exact, not approximate. If
+# you need the elementary constants, use transient experimentation, or a batch run
+# at $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ of order 0.1 with samples inside the
+# induction time $1/[k_1(c_{\rm A0}+K_M)]$ and, if possible, a known $C_{\rm E}^0$,
+# and fit the mass-action model. Without early samples such a run gives only a bound
+# on $k_2/k_{-1}$. `s_closed` overflows when $c_{\rm A0}/K_M$ exceeds about 700.
 #
 # **If you are linearising:** the abscissa is $1/C_{\rm A}$, and even then
-# consider not doing it. On the one dataset here, the reciprocal construction run
-# exactly as both books instruct returns $K_M$ **47 % low** and $r_m$ **34 % low**
-# against the direct fit of the same seven points; +14 points of that is the
-# central-difference rate estimate and the rest is the reciprocal transform
-# weighting the three smallest concentrations most heavily. Levenspiel p. 615 says
-# the direct fit "is direct, is less prone to fiddling, and is more reliable"; on
-# these data that is measurable and correct.
+# consider not doing it. On the one table here the reciprocal plot, with rates by
+# central difference and equal weights, returns $K_M$ **47 % lower** and $r_m$
+# **34 % lower** than the direct fit of the same seven points. The
+# central-difference rates alone move $K_M$ up by 14 %; the rest comes from the
+# reciprocals, which weight the smallest concentrations most.
 #
 # **If you are checking whether the quasi-steady state is safe:** compute
-# $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$, not $C_{\rm E}^0/c_{\rm A0}$. The
-# maximum error in $C_{\rm A}(t)$ is $\approx 0.65$-$0.97\,\varepsilon$ (the
-# coefficient falls with $\rho$), first order, over the four decades of
-# $C_{\rm E}^0$ swept here (five values, $10^{-5}$ to $10^{-1}$). Comparing with
-# the substrate alone mispredicts it by up to a factor 95 once $K_M$ is
-# comparable to or larger than $c_{\rm A0}$.
+# $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$, the parameter of Segel and Slemrod,
+# not $C_{\rm E}^0/c_{\rm A0}$. The largest error in $C_{\rm A}(t)$ is at most about
+# $\varepsilon\,c_{\rm A0}$. In 72 cases ($\rho$ 0.01 to 100, $K_M$ 0.05 to 5 and
+# $c_{\rm A0}$ 0.05 to 20 cmol/L, $\varepsilon$ 1e-3 and 0.1) it was 0.013 to 1.00
+# times that: near the bound when $\rho$ is small or $c_{\rm A0}$ is well above
+# $K_M$, far below it when $\rho$ is large and $K_M$ is well above $c_{\rm A0}$. A
+# small $\varepsilon$ is therefore sufficient, not necessary. The bound with the
+# substrate alone, $C_{\rm E}^0$, is larger by the factor $1 + K_M/c_{\rm A0}$: over
+# $K_M$ from 0.05 to 50 cmol/L at $\rho = 1$ the error per $C_{\rm E}^0/c_{\rm A0}$
+# varies by a factor 95.0 and the error per $\varepsilon$ by 1.91. At $\rho = 100$ the
+# group is only an upper bound: the error per $\varepsilon$ falls by a factor 32.9 over
+# the same sweep.
 #
-# **If you want this rate law inside transport:** take `BatchReduced.source` to
-# `J4.7` (immobilised enzyme particle, `S3`) or to `B1.1`'s pellet; the pymrm
-# ingredients change from `newton` + `NumJac` alone to `construct_grad` +
-# `construct_div` + `newton`, and the rate law is unchanged.
+# **If you want this rate law in a pellet:** give `B1.1`'s `Pellet.solve_nonlinear`
+# the rate $R(y) = y/(K_M/c_s + y)$, with $c_s$ the surface concentration. That is
+# minus `BatchReduced(1, K_M/c_s).source(y)`, because that page wants a positive
+# consumption rate. Start Newton from `y_init=np.zeros(n_r)` and check that no $y$ is
+# negative: $R$ has a pole at $y = -K_M/c_s$, and from the default start $y = 1$ a
+# fast reaction can end, with `success` true, on a solution beyond it. The effectiveness
+# factor it returns is relative to $r_m$; divide by $R(1)$ for the usual one. The page
+# on the immobilised enzyme particle, `J4.7`, is planned and not built.
 #
 # **What NOT to reuse.** The seven-point table is an exercise dataset whose
 # provenance the source book does not state. It is used here because the gallery
 # is mostly tier-6 for want of any measurement at all, and because what the page
-# concludes does not depend on it - the degeneracy, the $\varepsilon$ scaling and
+# concludes about the rate law does not depend on it - the degeneracy, the $\varepsilon$ scaling and
 # the two printed defects are all properties of the printed equations. Do not
 # cite these numbers as a measured $K_M$ for any enzyme; no enzyme is named.

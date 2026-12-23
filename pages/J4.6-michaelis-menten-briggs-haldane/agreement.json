@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -149,6 +149,29 @@
       "value": 0.10470079659013516,
       "rtol": 1e-05,
       "unit": "cmol/L"
+    },
+    "power_law_k": {
+      "kind": "value",
+      "value": 0.1178650560756562,
+      "rtol": 1e-05,
+      "note": "k of r = k C_A^n, cmol/L and min, fitted as its integral"
+    },
+    "power_law_n": {
+      "kind": "value",
+      "value": 0.6013749879127624,
+      "rtol": 1e-05
+    },
+    "power_law_rms_cmol_per_L": {
+      "kind": "value",
+      "value": 0.004950445882935809,
+      "rtol": 0.001,
+      "unit": "cmol/L"
+    },
+    "power_law_rms_ratio": {
+      "kind": "value",
+      "value": 1.2313663404840445,
+      "rtol": 0.001,
+      "note": "power law over eq. (1.5.1-15), two parameters each"
     },
     "lb_rm_bias_vs_nls": {
       "kind": "value",
@@ -295,6 +318,105 @@
       "value": 0.9541338163522857,
       "rtol": 0.05
     },
+    "rho_spread_induction_over_eps_cA0": {
+      "kind": "value",
+      "value": 0.9992417231089481,
+      "rtol": 0.05
+    },
+    "rho_spread_over_eps_cA0_trace_limit": {
+      "kind": "value",
+      "value": 0.2477225867401095,
+      "rtol": 0.05
+    },
+    "rho_spread_half_left_min": {
+      "kind": "value",
+      "value": 0.0002960656257572928,
+      "rtol": 0.05
+    },
+    "CE0_discrimination_cmol_per_L": {
+      "kind": "value",
+      "value": 0.08586620489116693,
+      "rtol": 0.05
+    },
+    "rho_spread_peak_min_at_discrimination": {
+      "kind": "value",
+      "value": 0.00017391985358782358,
+      "rtol": 0.05
+    },
+    "rho_spread_half_left_min_at_discrimination": {
+      "kind": "value",
+      "value": 0.2419229430052964,
+      "rtol": 0.05
+    },
+    "eps_star_comp_reversed": {
+      "kind": "value",
+      "value": 0.039910133487063924,
+      "rtol": 0.05
+    },
+    "eps_star_comp_CE0_known": {
+      "kind": "value",
+      "value": 0.007043970316713502,
+      "rtol": 0.05
+    },
+    "eps_star_comp_CE0_known_reversed": {
+      "kind": "value",
+      "value": 0.0069674210094333245,
+      "rtol": 0.05
+    },
+    "eps_star_compensation_penalty_CE0_known": {
+      "kind": "value",
+      "value": 2.211791374406537,
+      "rtol": 0.05
+    },
+    "refit_miss_free_rho_1em4": {
+      "kind": "value",
+      "value": 22.500796484596346,
+      "rtol": 0.05
+    },
+    "refit_miss_free_rho_1e4": {
+      "kind": "value",
+      "value": 16.15499248758854,
+      "rtol": 0.05
+    },
+    "refit_miss_total_rho_1em4": {
+      "kind": "value",
+      "value": 0.6981128195519901,
+      "rtol": 0.05
+    },
+    "refit_miss_total_rho_1e4": {
+      "kind": "value",
+      "value": 8.659759336311133,
+      "rtol": 0.05
+    },
+    "qssa_group_spread_CE0_over_cA0_plus_KM_rho100": {
+      "kind": "value",
+      "value": 32.94922351198687,
+      "rtol": 0.05
+    },
+    "qssa_error_over_eps_cA0_min": {
+      "kind": "value",
+      "value": 0.01273202770050441,
+      "rtol": 0.05
+    },
+    "rho_spread_over_eps_cA0_min": {
+      "kind": "value",
+      "value": 0.909572875380593,
+      "rtol": 0.05
+    },
+    "qssa_error_over_eps_cA0_max": {
+      "kind": "bound",
+      "value": 0.9999727979876027,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest error of eq. (1.5.1-15) in C_A(t) over eps c_A0, 72 fixed cases; the largest is the one nearest rapid binding at c_A0 >> K_M"
+    },
+    "rho_spread_over_eps_cA0_max": {
+      "kind": "bound",
+      "value": 0.9989781261278807,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest change of C_A(t) between rho = 1e-4 and 1e4 over eps c_A0, 24 fixed cases"
+    },
     "rho_star_equilibrium_two_route_rel_diff": {
       "kind": "bound",
       "value": 0.0008000859544107231,
@@ -361,6 +483,14 @@
       "value": 9.552094495921152,
       "rtol": 0.05,
       "note": "definitional: the 95 % point of F(2, 3)"
+    },
+    "full_model_F_simulated_share": {
+      "kind": "bound",
+      "value": 0.07,
+      "min": 0.05,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "share of 1000 seeded simulated runs of the two-parameter law with F at least that of the data; standard error 0.008"
     },
     "lsoda_vs_radau_reference": {
       "kind": "bound",
@@ -468,6 +598,18 @@
     "null_second_order_rms_cmol_per_L": [
       "1.05e-1"
     ],
+    "power_law_k": [
+      "0.118"
+    ],
+    "power_law_n": [
+      "0.60"
+    ],
+    "power_law_rms_cmol_per_L": [
+      "4.95e-3"
+    ],
+    "power_law_rms_ratio": [
+      "1.23"
+    ],
     "rate_law_rho_degeneracy_max_rel": [
       "below 1e-14"
     ],
@@ -533,6 +675,57 @@
     "eps_star_single_start_rel_move": [
       "below 1e-5"
     ],
+    "eps_star_comp_reversed": [
+      "3.99e-2"
+    ],
+    "eps_star_comp_CE0_known": [
+      "7.0e-3"
+    ],
+    "eps_star_comp_CE0_known_reversed": [
+      "7.0e-3"
+    ],
+    "eps_star_compensation_penalty_CE0_known": [
+      "2.2"
+    ],
+    "CE0_discrimination_cmol_per_L": [
+      "8.59e-2"
+    ],
+    "rho_spread_induction_over_eps_cA0": [
+      "0.9992"
+    ],
+    "rho_spread_over_eps_cA0_trace_limit": [
+      "0.248"
+    ],
+    "rho_spread_half_left_min": [
+      "2.96e-4"
+    ],
+    "rho_spread_peak_min_at_discrimination": [
+      "1.74e-4"
+    ],
+    "rho_spread_half_left_min_at_discrimination": [
+      "0.242"
+    ],
+    "refit_miss_free_rho_1em4": [
+      "22.5"
+    ],
+    "refit_miss_free_rho_1e4": [
+      "16.2"
+    ],
+    "refit_miss_total_rho_1em4": [
+      "0.70"
+    ],
+    "refit_miss_total_rho_1e4": [
+      "8.7"
+    ],
+    "qssa_group_spread_CE0_over_cA0_plus_KM_rho100": [
+      "32.9"
+    ],
+    "qssa_error_over_eps_cA0_min": [
+      "0.013"
+    ],
+    "qssa_error_over_eps_cA0_max": [
+      "1.00"
+    ],
     "rho_profile_sse_span_fraction": [
       "8.6 %"
     ],
@@ -543,6 +736,9 @@
     "full_model_F_crit_95": [
       "9.55",
       "9.5521"
+    ],
+    "full_model_F_simulated_share": [
+      "between 5 and 10 %"
     ],
     "lineweaver_printed_axes_nonlinearity_minimax": [
       "31.7 %",
@@ -689,6 +885,18 @@
     "null_second_order_rms_cmol_per_L": [
       "c_S(9 min) moved by +5e-4 (one print ulp)"
     ],
+    "power_law_k": [
+      "c_S(9 min) moved by +5e-4 (one print ulp)"
+    ],
+    "power_law_n": [
+      "c_S(9 min) moved by +5e-4 (one print ulp)"
+    ],
+    "power_law_rms_cmol_per_L": [
+      "c_S(9 min) moved by +5e-4 (one print ulp)"
+    ],
+    "power_law_rms_ratio": [
+      "c_S(9 min) moved by +5e-4 (one print ulp)"
+    ],
     "lb_rm_bias_vs_nls": [
       "c_S(9 min) moved by +5e-4 (one print ulp)"
     ],
@@ -718,8 +926,20 @@
     "rho_spread_induction_over_eps": [
       "induction spread read over the observable window instead"
     ],
+    "rho_spread_induction_over_eps_cA0": [
+      "induction spread read over the observable window instead"
+    ],
     "rho_spread_induction_peak_min": [
       "induction spread read over the observable window instead"
+    ],
+    "rho_spread_half_left_min": [
+      "the times of the rho-spread read at C_E0 = 1e-2 cmol/L"
+    ],
+    "rho_spread_peak_min_at_discrimination": [
+      "the times of the rho-spread read at C_E0 = 1e-2 cmol/L"
+    ],
+    "rho_spread_half_left_min_at_discrimination": [
+      "the times of the rho-spread read at C_E0 = 1e-2 cmol/L"
     ],
     "sampled_max_shortfall_uniform_scan": [
       "induction peak read on a uniform 181-point scan (sampled max)"
@@ -731,6 +951,12 @@
       "induction time scale taken as 1/(k_1 c_A0), K_M dropped"
     ],
     "rho_spread_over_eps_trace_limit": [
+      "rho range narrowed from [1e-4, 1e4] to [0.5, 2]"
+    ],
+    "rho_spread_over_eps_cA0_trace_limit": [
+      "rho range narrowed from [1e-4, 1e4] to [0.5, 2]"
+    ],
+    "rho_spread_over_eps_cA0_min": [
       "rho range narrowed from [1e-4, 1e4] to [0.5, 2]"
     ],
     "eps_star_rms_25pt_grid_no_compensation": [
@@ -755,6 +981,42 @@
     ],
     "eps_star_raw_ratio_unlike_statistics": [
       "discrimination misfit read on 13 grid points instead of 25"
+    ],
+    "CE0_discrimination_cmol_per_L": [
+      "C_E0 known instead of free"
+    ],
+    "eps_star_comp_CE0_known": [
+      "C_E0 free instead of known"
+    ],
+    "eps_star_comp_CE0_known_reversed": [
+      "C_E0 free instead of known"
+    ],
+    "eps_star_compensation_penalty_CE0_known": [
+      "C_E0 free instead of known"
+    ],
+    "eps_star_comp_reversed": [
+      "true and fitted rho exchanged"
+    ],
+    "refit_miss_free_rho_1em4": [
+      "r_m and K_M held instead of refitted"
+    ],
+    "refit_miss_free_rho_1e4": [
+      "r_m and K_M held instead of refitted"
+    ],
+    "refit_miss_total_rho_1em4": [
+      "r_m and K_M held instead of refitted"
+    ],
+    "refit_miss_total_rho_1e4": [
+      "r_m and K_M held instead of refitted"
+    ],
+    "qssa_error_over_eps_cA0_max": [
+      "c_A0 dropped from the bound eps c_A0"
+    ],
+    "rho_spread_over_eps_cA0_max": [
+      "c_A0 dropped from the bound eps c_A0"
+    ],
+    "qssa_error_over_eps_cA0_min": [
+      "the cases at rho = 100 left out"
     ],
     "eps_star_single_start_rel_move": [
       "single start compared with the two-start search on the 13-point grid"
@@ -795,6 +1057,9 @@
     "qssa_group_spread_CE0_over_cA0_plus_KM": [
       "K_M swept over 0.4-0.6 instead of 0.05-50"
     ],
+    "qssa_group_spread_CE0_over_cA0_plus_KM_rho100": [
+      "K_M swept over 0.4-0.6 instead of 0.05-50"
+    ],
     "rho_star_equilibrium_route": [
       "route 1 error measured on C_A + C_A-E instead of free C_A"
     ],
@@ -813,6 +1078,9 @@
     ],
     "full_model_F_crit_95": [
       "F critical value read at 90 % instead of 95 %"
+    ],
+    "full_model_F_simulated_share": [
+      "runs simulated from the nearest four-parameter curve"
     ],
     "lsoda_vs_radau_reference": [
       "LSODA at rtol 1e-6 instead of 1e-11"
@@ -838,7 +1106,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 41,
+    "recorded": 41
   }
 }
