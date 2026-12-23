@@ -33,6 +33,9 @@ conditions: >
   "20,000" keep their thousands separators; the page reads the first as three
   significant figures. The Table 2 caption prints "Teminal" (a typo). The Fig 3
   label "for drho = 10^3 - 2 x 10^3" omits "/rho"; the text and eq 17 say drho/rho.
+  The twelve `t7_` rows are cells of Table 7 (p. 358), read from the 300 ppi image on
+  2026-12-23 by Claude Sonnet 5.5 (assisted); where Table 7 prints a range, the keys
+  hold its listed ends, and the page does not pair a size with a density inside a range.
 
 columns:
   - {name: name, unit: "-", description: "key used by the page"}

@@ -111,3 +111,15 @@ size_A_hi_um,100,p. 357 (PDF 5) Powder types,group A upper end
 size_B_lo_um,100,p. 357 (PDF 5) Powder types,group B: for most cases d_p from 100-800 um
 size_B_hi_um,800,p. 357 (PDF 5) Powder types,group B upper end
 size_D_min_mm,1,p. 357 (PDF 5) Powder types,group D: for most cases d_p greater than about 1 mm
+t7_hatate_dp_max_um,521,p. 358 (PDF 6) Table 7,Hatate et al. 1985: largest d_p of the range 75-521 um; group B
+t7_hatate_rho,2510,p. 358 (PDF 6) Table 7,Hatate et al. 1985: rho_p in kg/m3
+t7_litka_dp_lo_um,550,p. 358 (PDF 6) Table 7,Litka and Glicksman 1985: d_p range 550-650 um; group B
+t7_litka_dp_hi_um,650,p. 358 (PDF 6) Table 7,Litka and Glicksman 1985: d_p range 550-650 um; group B
+t7_litka_rho_lo,2530,p. 358 (PDF 6) Table 7,Litka and Glicksman 1985: rho_p range 2530-2630 kg/m3
+t7_litka_rho_hi,2630,p. 358 (PDF 6) Table 7,Litka and Glicksman 1985: rho_p range 2530-2630 kg/m3
+t7_gm_dp_um,1040,p. 358 (PDF 6) Table 7,Glicksman and McAndrews 1985: d_p in um; group B
+t7_gm_rho,2640,p. 358 (PDF 6) Table 7,Glicksman and McAndrews 1985: rho_p in kg/m3
+t7_cranfield_dp_um,1760,p. 358 (PDF 6) Table 7,Cranfield 1978: d_p in um; group D
+t7_cranfield_rho,1025,p. 358 (PDF 6) Table 7,Cranfield 1978: rho_p in kg/m3
+t7_mcgaw_dp_min_um,1830,p. 358 (PDF 6) Table 7,McGaw 1977: smallest d_p of the range 1830-3890 um; group D
+t7_mcgaw_rho,2650,p. 358 (PDF 6) Table 7,McGaw 1977: rho_p in kg/m3
