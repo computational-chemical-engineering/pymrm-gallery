@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Sohn's law of additive reaction times: where its error is largest"
-# description: "Sohn (1978) adds the kinetic time and the diffusion time of a reacting pellet. The page measures the law's error against the exact porous pellet, computed two ways with pymrm that share the grid and spatial operators, checked against independent shooting and Chebyshev values, across the modulus range 0.3 to 10, and tests the paper's two statements about where the agreement is worst."
+# description: "Sohn (1978) adds the kinetic time and the diffusion time of a reacting pellet. For a porous sphere with first-order gas kinetics and no gas-film resistance the law runs ahead of the exact conversion by up to 0.092 (Erofeev kinetics n = 1) and 0.083 (n = 3), at a modulus of 2.97 and 2.45, not at 1, where the paper places it. The page computes the exact pellet two ways with pymrm, checked against independent shooting and Chebyshev values, over moduli from 0.3 to 10."
 # categories: [sec:B, struct:S3, struct:S1, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -26,9 +26,18 @@
 #
 # **Catalog ID:** `B3.4` · **Structures:** `S3` (steady pellet BVP at every time), `S1` (the law's differential form in time) · **Tier:** T1
 #
+# **Sohn's law estimates the time a reacting pellet needs as the time without pore diffusion resistance plus the time under
+# diffusion control. For a nonporous pellet (the shrinking core) with an isothermal reaction of first order in the gas it is exact. For a porous isothermal sphere with
+# first-order gas kinetics, constant diffusivity, no gas-film resistance and Erofeev solid kinetics, the conversion it
+# predicts runs ahead of the exact one by up to 0.092 ($n = 1$) and 0.083 ($n = 3$) for a modulus (reaction rate against pore diffusion) from 0.3 to 10. This largest
+# error lies at a modulus $\hat\sigma_N$ of 2.97 and 2.45, near the edge of the diffusion-controlled regime, not at 1, where
+# Sohn places it and where it is 0.043 and 0.056. The law runs ahead because it contains no diffusion resistance at the start of
+# the reaction.**
+#
 # Sohn (1978) proposes that the time a solid pellet needs to reach a conversion $X$ is the sum of the time it needs
 # without intrapellet diffusion resistance and the time it needs under diffusion control (his Eq. [1]). He calls the law
-# "exact for the reaction of a nonporous solid" (p. 89), compares it with exact porous-pellet curves at one modulus
+# "exact for the reaction of a nonporous solid" (p. 89), extends to other solid kinetics a rule already shown for the
+# shrinking core and the grain model (pp. 89, 90), compares it with exact porous-pellet curves at one modulus
 # (Figs. 1 and 2), and states that this modulus is the one "for which the deviation between the exact and the
 # approximate solutions is largest" (p. 92). He prints no number for the deviation. This page computes the exact
 # pellet two ways (a time-free BVP and Sohn's time march, which share the grid and the spatial operators), checks both against independent shooting and Chebyshev values, measures the law's error across the modulus range 0.3 to 10, and tests where it peaks.
@@ -141,7 +150,9 @@ C, lab = cf.CONST, cf._lab
 # ## The published model
 #
 # H. Y. Sohn, "The law of additive reaction times in fluid-solid reactions", *Metallurgical Transactions B* **9B**,
-# 89-96 (1978), doi [10.1007/bf02822675](https://doi.org/10.1007/bf02822675), read in full from the page images.
+# 89-96 (1978), doi [10.1007/bf02822675](https://doi.org/10.1007/bf02822675), read in full from the page images. A published
+# Discussion of the paper exists (Rao, El-Rahaiby and Al-Kahtany, *Metall. Trans. B* **10** (1979) 295-296,
+# doi [10.1007/bf02652474](https://doi.org/10.1007/bf02652474)); it was not consulted.
 # Symbols: $X$ pellet conversion, $\omega$ local conversion, $\psi = C_A/C_{Ab}$, $\eta$ the position scaled by
 # $F_p V_p/A_p$ (in $[0, 1]$), $F_p$ = 1, 2, 3 for slab, long cylinder, sphere.
 #
@@ -163,18 +174,27 @@ C, lab = cf.CONST, cf._lab
 # text. **Two meanings of $k$:** a surface constant (m/s) in [5], [6], [12], [13], a volumetric one in [20], [27], [28].
 # The page is dimensionless throughout, so its results do not depend on which.
 #
-# **The page's derivations** (each proved here, not in the paper):
+# **Derivations used on this page** (D1 and D2 are published, as stated there; D5 and D6 are worked out here):
 #
-# - **D1 exposure identity.** Let $z = f(\omega)$, the local kinetic time. By [25], $\partial z/\partial t = \psi$, so
+# - **D1 exposure identity** (not used in the paper). Let $z = f(\omega)$, the local kinetic time. By [25], $\partial z/\partial t = \psi$, so
 #   $z(\eta, t) = \int_0^t \psi\,dt'$ and $\omega = W(z)$ with $W = f^{-1}$ ($W = 1 - e^{-z^n}$). Integrating [24] in
 #   time from $\omega = 0$: $\nabla^{\ast 2} z = 2F_p\hat\sigma_N^2 W(z)$, $z'(0) = 0$, $z(1) = t^{\ast}_N$, and by the
 #   divergence theorem $X = z'(1)/(2\hat\sigma_N^2)$. So the exact $X(t)$ at each time is one steady nonlinear BVP: no
-#   time integration. It holds because $\psi$ enters [24] and [25] linearly, with constant $D_e$, $k$ and $C_{Ab}$.
+#   time integration. It holds because $\psi$ enters [24] and [25] linearly, with constant $D_e$ and $k$; a varying
+#   $C_{Ab}$ only changes the surface value to $z(1) = \int_0^t Y\,dt'$ (D2). The transformation is published:
+#   Problem 4.2 of Froment, De Wilde and Bischoff, *Chemical Reactor Analysis and Design* (3rd ed., 2011,
+#   pp. 264 to 266), states it for a reaction of first order in the gas, any pellet shape and any dependence on the solid, and refers to
+#   Del Borghi, Dunn and Bischoff, *Chem. Eng. Sci.* **31** (1976) 1065, for more general results. That paper is named
+#   here as the book cites it; it was not read. With a gas film at the surface, $\psi'(1) = Sh^{\ast}[1 - \psi(1)]$, the same
+#   integration gives $t^{\ast}_N = z(1) + 2\hat\sigma_N^2 X/Sh^{\ast}$: at a given $X$ the film adds to the exact time exactly
+#   the film term of the law [38a] (p. 93), so the absolute time error $t_{law} - t_{exact}$ at that $X$ does not depend on $Sh^{\ast}$; the relative error M2 becomes smaller as the film resistance grows.
 # - **D2 varying bulk concentration.** With $Y(t)$ and constant $k$, $\psi = Y\tilde\psi$, so the state at $t$ is the
 #   constant-concentration state at $\tau = \int_0^t Y\,dt'$; [42] with $Z = 1$ is [39] in $\tau$. The law's error
-#   under any $Y(t)$ is therefore its error at constant conditions at equal $\tau$.
+#   under any $Y(t)$ is therefore its error at constant conditions at equal $\tau$. Sohn gives this argument in words
+#   (p. 94): with varying concentration the profile of $\omega$ at a given $X$ stays the same and only the time changes.
 # - **D3 varying $k$.** The gas equation integrates with the unweighted exposure, the kinetics with the $Z$-weighted
-#   one: the page derives no such identity. Figs. 7 and 8 need the time march (route P2).
+#   one, so the profile of $\omega$ at a given $X$ changes. Sohn says the same of a changing temperature (p. 94).
+#   Figs. 7 and 8 need the time march (route P2).
 # - **D5 why the law errs early.** $p_{F_p}'(0) = 0$, so [39] gives $dX/dt^{\ast}_N(0) = 1/g_N'(0)$: the law has no
 #   diffusion resistance at $X = 0$. The exact initial rate ($n = 1$, sphere) is the effectiveness factor
 #   $3(\phi\coth\phi - 1)/\phi^2$, $\phi^2 = 6\hat\sigma_N^2$. The law runs ahead early (D5) and, at $\hat\sigma_N = 1$, behind late (R2).
@@ -198,7 +218,8 @@ CHOSEN = [
     ("deviation metric M1", "max over t of X_law - X_exact", "what Figs. 1-2 display; 'deviation' is not defined in the paper"),
     ("second reading M2", "(t_law - t_exact)/t_exact at X = 0.5, 0.9", "the law is a statement about times"),
     ("time windows", "(0, inf) for R3; (0, t_0.999] for R5", "the whole history; R5 stops where X = 0.999"),
-    ("ramp factors", f"{C['ramp_slow']:g} and {C['ramp_fast']:g}", "Fig. 8's printed factor divided and multiplied by 10"),
+    ("ramp factors", f"{C['ramp_slow']:g}, {C['ramp_fast']:g} and {C['ramp_fastest']:g}",
+     f"Fig. 8's printed factor divided and multiplied by 10, and times {C['ramp_fastest'] / C['fig8_a']:g}"),
     ("Y(t) of the D2 check", "1/(1 + t) to tau = 2", "a concentration falling by a factor e^2"),
     ("R1 shell", f"sigma_s = {C['s_R1']:g}, Sh* = {C['Sh_R1']:g}, X = " + ", ".join(f"{x:g}" for x in C["X_R1"]), "a finite film so all three terms of [2] act"),
     ("grain kinetics", f"F_g = {C['F_g']}", "spherical grains, Sohn's [16]"),
@@ -427,7 +448,8 @@ def part_r4(modulus_factor=1.0):
     return o
 
 
-CASES = ("fig7", "fig8", "ramp50", "ramp5000")
+CASES = ("fig7", "fig8", "ramp50", "ramp5000", "ramp100000")
+LINEAR = CASES[1:]                       # the linear ramps, whose time error at X = 0.9 is claimed
 DT0 = {c: M.law_history("n1", C["s_i"], Z=cf.Z_case(c), t_end=5.0, x_stop=0.999).t_events[0][0] / 200
        for c in CASES}                     # CHOSEN base step: the law's t_0.999 / 200 (no defect enters it)
 
@@ -449,10 +471,11 @@ def part_r5(modulus_factor=1.0, length_scale="half", cases=CASES, slow=None):
         run["ramp50"] = f"ramp{slow:g}"
     for case, zc in run.items():
         ts = t_sigma3(case, length_scale) if case in ("fig7", "fig8") else None
-        a = M.ramp_P2(cf.Z_case(zc), C["s_i"], 200, DT0[zc] / 4, t_sigma3=ts, **d)
-        b = M.ramp_P2(cf.Z_case(zc), C["s_i"], 400, DT0[zc] / 8, t_sigma3=ts, **d)
+        a = M.ramp_P2(cf.Z_case(zc), C["s_i"], 200, DT0[zc] / 4, t_sigma3=ts, strict_roots=STRICT, **d)
+        b = M.ramp_P2(cf.Z_case(zc), C["s_i"], 400, DT0[zc] / 8, t_sigma3=ts, strict_roots=STRICT, **d)
         H[case] = b["hist"]
         for key, nm in (("gap", "R5_dXmax_"), ("t_gap", "R5_t_at_dXmax_"), ("t999", "R5_t_X0p999_"),
+                        ("relt90", "R5_relt_X0p9_"), ("relt30", "R5_relt_X0p3_"),
                         ("X_sigma3", "R5_Xexact_at_sigma3_")):
             if key in a:
                 o[nm + case] = b[key] + (b[key] - a[key]) / 3.0
@@ -659,6 +682,12 @@ claims.value("R3_dXmin_peak_value_n3", R["R3_dXmin_peak_value_n3"], rtol=0, atol
 for s in (1.0, 2.0, 3.0):
     claims.value(f"R3_dXmax_grainFg3_s{lab(s)}", R[f"R3_dXmax_grainFg3_s{lab(s)}"], rtol=0, atol=1e-6)
 
+# the numbers of the opening statement and of the page description
+for k, peak_, at_, one_ in (("n1", "0.092", "2.97", "0.043"), ("n3", "0.083", "2.45", "0.056")):
+    claims.says(peak_, f"R3_peak_dXmax_{k}")
+    claims.says(at_, f"R3_peak_sigma_{k}")
+    claims.says(one_, f"R3_dXmax_{k}_s1")
+
 fig_, ax = plt.subplots(figsize=(6.4, 4))
 for k, c_ in (("n1", "C0"), ("n3", "C1")):
     ax.semilogx(SIGMAS, R[f"_map_{k}"], "o-", color=c_, label=f"Erofeev n = {k[1]}")
@@ -700,7 +729,7 @@ for s_ in (1.0, 1.5, 2.0, 3.0):
 #
 # Sohn expects the kinetic regime below 0.3 and the diffusion regime above 3 (p. 92) and reads the same from his
 # Figs. 3-6 (p. 93). "Approached" has no tolerance in the paper, so the page reports the departure from each asymptote
-# at the threshold and gives no verdict on whether the criteria are identical for all kinetics.
+# at the threshold for four systems, to compare with his statement that the criteria are the same for all of them (p. 93).
 
 # %%
 KL = (("n1", "Erofeev n = 1"), ("n3", "Erofeev n = 3"), ("grainFg3", "grain F_g = 3"), ("shrinkcore", "nonporous core [2]"))
@@ -712,10 +741,11 @@ claims.value("R4_spread_diff_s3", R["R4_spread_diff_s3"], rtol=1e-4)
 print(f"{'kinetics':<22} {'max|X - kinetic| at 0.3':>24} {'max|X - diffusion| at 3':>24}")
 for lb, name in KL:
     print(f"{name:<22} {R[f'R4_devkin_s0p3_{lb}']:24.6f} {R[f'R4_devdiff_s3_{lb}']:24.6f}")
-say("""**R4.** At the kinetic threshold the departures span a factor <<sk:.2f>>, at the diffusion threshold a factor
-<<sd:.2f>>. At $\\hat\\sigma_N = 3$ the Erofeev kinetics $n = 1$ and $n = 3$ are still <<d1:.3f>> and <<d3:.3f>> in
-$X$ from the diffusion asymptote (Sohn's text says the same, p. 93), the nonporous core
-<<dc:.3f>>.""", sk=R["R4_spread_kin_s0p3"], sd=R["R4_spread_diff_s3"], d1=R["R4_devdiff_s3_n1"],
+say("""**R4.** At the kinetic threshold the departures span a factor <<sk:.2f>>. At $\\hat\\sigma_N = 3$ the Erofeev kinetics $n = 1$ and $n = 3$ are still <<d1:.3f>> and <<d3:.3f>> in
+$X$ from the diffusion asymptote, the nonporous core <<dc:.3f>>. Sohn writes that the asymptote is approached above 3 and that
+the criteria are "numerically identical" to those of the grain and shrinking-core models (p. 93); his Figs. 4 and 6 show the
+$\\hat\\sigma_N = 3$ curves off the asymptote. In $X$ the same threshold leaves a departure that differs by a factor
+<<sd:.1f>> between the four systems of the table.""", sk=R["R4_spread_kin_s0p3"], sd=R["R4_spread_diff_s3"], d1=R["R4_devdiff_s3_n1"],
     d3=R["R4_devdiff_s3_n3"], dc=R["R4_devdiff_s3_shrinkcore"])
 
 # %% [markdown]
@@ -730,6 +760,12 @@ $X$ from the diffusion asymptote (Sohn's text says the same, p. 93), the nonporo
 for case in CASES:
     for nm in ("R5_dXmax_", "R5_t_at_dXmax_", "R5_t_X0p999_"):
         claims.value(nm + case, R[nm + case], rtol=0, atol=1e-5)
+for case in LINEAR:
+    claims.value("R5_relt_X0p9_" + case, R["R5_relt_X0p9_" + case], rtol=0, atol=1e-5,
+                 note="the law's relative time error (t_law - t_exact)/t_exact at X = 0.9")
+for case in ("fig8", "ramp100000"):
+    claims.value("R5_relt_X0p3_" + case, R["R5_relt_X0p3_" + case], rtol=0, atol=1e-5,
+                 note="the law's relative time error (t_law - t_exact)/t_exact at X = 0.3")
 for case in ("fig7", "fig8"):
     claims.value(f"R5_t_sigma3_{case}", R[f"R5_t_sigma3_{case}"], rtol=1e-6)
     claims.value(f"R5_Xexact_at_sigma3_{case}", R[f"R5_Xexact_at_sigma3_{case}"], rtol=0, atol=1e-5)
@@ -761,12 +797,17 @@ say("""**R5.** Under Fig. 7's and Fig. 8's rate-constant histories the largest g
 <<ts7:.6f>> and <<ts8:.6f>>, the exact conversion is <<x7:.4f>> and <<x8:.4f>> (Sohn: "$X \\approx 0.99$";
 reported, no verdict). With the ramp factor <<rs:g>> the gap is <<g50:.4f>>, with <<rf:g>> it is <<g5k:+.4f>>, the law
 now ahead. **Verdict (d): at the factor 5000 the fast side FAILS** (margin <<mf:.4f>>), **the slow side holds** (margin <<ms:.4f>>).
+On a much faster ramp the answer depends on the reading and on the conversion. With the factor <<rx:g>> the gap is <<g1e5:+.4f>>, still larger in magnitude than on Fig. 8's
+ramp, but the law's relative time error at $X = 0.9$ is <<tx:.3f>>, against <<t8:.3f>> on Fig. 8's ramp and <<tf:.3f>> at <<rf:g>>: at this
+conversion Sohn's expectation fails for the ramp ten times faster and holds for the fastest one. At $X = 0.3$ it fails for the fastest one too: <<t3x:+.3f>> against <<t38:+.3f>> on Fig. 8's ramp.
 **Verdict (e) holds:** the march under $Y = 1/(1 + t)$ at $t = e^2 - 1$ and the constant march at $\\tau = 2$ differ by
 <<l0:.2e>>, <<l1:.2e>>, <<l2:.2e>> on 200, 400, 800 steps, order <<yo:.3f>>; the law under $Y$ equals the law at
 $\\tau$ to <<li:.1e>>.""",
     g7=R["R5_dXmax_fig7"], g8=R["R5_dXmax_fig8"], ts7=R["R5_t_sigma3_fig7"], ts8=R["R5_t_sigma3_fig8"],
     x7=R["R5_Xexact_at_sigma3_fig7"], x8=R["R5_Xexact_at_sigma3_fig8"], rs=C["ramp_slow"], rf=C["ramp_fast"],
-    g50=R["R5_dXmax_ramp50"], g5k=R["R5_dXmax_ramp5000"], mf=R["R5_margin_fast_ramp5000_minus_500"],
+    g50=R["R5_dXmax_ramp50"], g5k=R["R5_dXmax_ramp5000"],
+    rx=C["ramp_fastest"], g1e5=R["R5_dXmax_ramp100000"], tx=R["R5_relt_X0p9_ramp100000"], t8=R["R5_relt_X0p9_fig8"],
+    tf=R["R5_relt_X0p9_ramp5000"], t3x=R["R5_relt_X0p3_ramp100000"], t38=R["R5_relt_X0p3_fig8"], mf=R["R5_margin_fast_ramp5000_minus_500"],
     ms=R["R5_margin_slow_ramp500_minus_50"], l0=lad[0], l1=lad[1], l2=lad[2], yo=R["r5_Yvar_order"],
     li=R["r5_law_Y_identity"])
 
@@ -853,7 +894,7 @@ is within 1e-7 of P1 (here <<tv:.1e>>). **V4.** P1 Richardson values are within 
 <<p1r:.1e>>, worst at `<<p1w>>`), P2 within <<p2:.1e>> (raw <<p2r:.1e>>), locations of extrema within <<lr:.1e>>
 relative. Windows missed (recorded, not widened): <<miss>>.
 The smallest verdict margin on the page is <<vmin:.4f>> (verdict (d)), against a worst raw 400-cell deviation of <<rawmax:.1e>>
-from the check values.""",
+from the check values. The factor 100000 and the time errors on the ramps (at $X$ = 0.9 and 0.3) have no check value; they rest on the march alone.""",
     a=R["v1_initial_rate_gap"], b=R["v1_slab_gap"],
     lo=min(R[f"v2_order_lo_{n}"] for n in ("X1_n1_s1", "X1_n1_s10", "dXmax_n1_s3", "dXmax_n3_s3")),
     hi=max(R[f"v2_order_hi_{n}"] for n in ("X1_n1_s1", "X1_n1_s10", "dXmax_n1_s3", "dXmax_n3_s3")),
@@ -943,12 +984,15 @@ RUNTIME = dict(contract=T_CONTRACT, results=T_RESULTS, validation=T_VALID, break
 # %% [markdown]
 # ## Reuse
 #
-# - **Another solid kinetics:** add $W = f^{-1}$ and its derivatives to `closed_form.W`, `dW` (and `model.d2W` for the
-#   march); D1 holds for any $f$ as long as the gas kinetics are first order and $D_e$, $k$, $C_{Ab}$ are constant.
+# - **Another solid kinetics:** add $f$ and $f'$ to `closed_form.f_kin` and `df_kin` (the law), $W = f^{-1}$ and its first
+#   derivative to `closed_form.W` and `dW` (the pellet), and the second derivative to `model.d2W` (the march). All five are
+#   needed for the whole comparison, and the shooting check route also needs an entry in `closed_form.Z_MAX`
+#   (indexed by name, `KeyError` when missing); each function raises a `ValueError` for a name it does not know. D1 holds for any $f$ as
+#   long as the gas kinetics are first order and $D_e$ and $k$ are constant.
 # - **Another shape:** `Pellet(..., F=1)` is the slab (used in V1); the law then uses $p_1$.
 # - **Varying conditions:** `March(..., Z=..., Y=...)` takes any histories; a varying concentration alone needs no
 #   march (D2).
-# - **Not covered:** a finite $Sh^{\ast}$, a non-isothermal pellet, a varying $D_e$, gas kinetics other than first order,
+# - **Not covered:** the conversion gap at a finite $Sh^{\ast}$ (D1 gives the time), a non-isothermal pellet, a varying $D_e$, gas kinetics other than first order,
 #   temperature histories other than Fig. 7's and the linear family.
 # - Related: `B3.1` (nonporous limit, `Shell`), `B3.2` (grain law [17]), `B3.3`, `B1.1` (effectiveness factor in D5),
 #   `B1.2` (the $V_p/A_p$ length scale).
