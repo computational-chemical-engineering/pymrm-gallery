@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Power-law + Arrhenius: what a baseline empirical fit determines"
-# description: "Levenspiel's (1999) power-law and Arrhenius rate laws, fitted to the book's own printed tables, with Rawlings and Ekerdt's (2025) Example 9.1 as a cross-check. On the designs tested, a baseline fit estimates the slopes (order, activation energy) and gives smaller standard errors for the centred log rate constants than for the conventional log prefactors."
+# description: "Levenspiel's (1999) power-law and Arrhenius rate laws, fitted to the book's own printed tables, with Rawlings and Ekerdt's (2025) Example 9.1 as the source of the centring step and as a check. In separate fits of the order and of the activation energy, the log rate constant at the centre of the data is uncorrelated with the slope and has a smaller standard error than the conventional log prefactor."
 # categories: [sec:C, struct:S1, tier:T0, data:tier4]
 # date: 2026-12-06
 # ---
@@ -26,11 +26,15 @@
 #
 # **Catalog ID:** `C1.5` · **Structures:** `S1` · **Tier:** T0
 #
-# The simplest rate law is a power of the concentration times an Arrhenius factor,
-# $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits the concentration dependence to a batch table graphically and
-# states that the frequency factor $k_0$ "does not affect the temperature sensitivity"; Rawlings and Ekerdt (2025) warn
-# that plus/minus limits on $\ln k_0$ and $E$ "are misleading". This page asks what a least-squares fit of that baseline
-# law to the books' own printed tables determines, and in which parameterisation that is visible.
+# **A fitted rate law is best reported with the rate constant at the centre of the data: there it is uncorrelated with
+# the slope (order or activation energy), and its logarithm has a standard error 5.6 to 177 times smaller than that of
+# the usual log prefactor.** These factors come from four designs, fitted separately for order and activation energy,
+# and depend on the design and the concentration unit. The step is not new: Rawlings and Ekerdt (2025) give it for the
+# Arrhenius law, and for a least-squares line it is algebra; the page applies it to Levenspiel's (1999) tables. For
+# Levenspiel's Example 3.1 the fitted order is 1.46 with standard error 0.08, if the rate is a power law.
+#
+# The fitted law is $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits the concentration dependence to a batch table graphically and
+# states that the frequency factor $k_0$ "does not affect the temperature sensitivity".
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -97,7 +101,7 @@ def say(text, **v):
 # **Sources.** The catalogue gives no citation for C1.5. The page is read from two textbooks, from page images:
 # O. Levenspiel, *Chemical Reaction Engineering*, 3rd ed., Wiley 1999 (Chapter 2, pp. 14-35: Table 2.1,
 # Figure 2.2, findings 1 to 4, Example 2.3, Problems 2.11 and 2.13; Chapter 3, pp. 46-49 and 60-66: Examples 3.1
-# and 3.2; pp. 72-74: Example 3.4), and, as a cross-check only, J. B. Rawlings and J. G. Ekerdt, *Chemical
+# and 3.2; pp. 72-74: Example 3.4), and, as the source of the centring step and as a check, J. B. Rawlings and J. G. Ekerdt, *Chemical
 # Reactor Analysis and Design Fundamentals*, 2nd ed., Nob Hill 2025 (Eq. 5.37 and $k_0 = A T^B$, p. 204;
 # Example 9.1 and Section 9.2.6, pp. 514-533). Neither book is a paper that reports a measurement of a
 # reaction: the page tests what the printed numbers can and cannot determine.
@@ -113,16 +117,18 @@ def say(text, **v):
 # Example 3.1 and 1.43 from tangents in Example 3.2), rejects first and second order because their plots are not straight
 # lines (p. 61), and gives the fitted values without uncertainty estimates. His finding 4 (p. 29) says
 # that "the value of the frequency factor $k_0$ does not affect the temperature sensitivity". Rawlings and
-# Ekerdt (p. 518) write that "one might report" $\ln k_0 = 1 \pm 0.15$ and $E = 100 \pm 60$ and add that "these limits are misleading".
-# What do the printed numbers determine in a power-law + Arrhenius fit, and what do they leave open? The
-# page's finding is one message: **on the designs tested, a baseline power-law + Arrhenius fit estimates the slopes
-# (order $n$, activation energy $E$) and gives smaller standard errors for the centred log rate constants than for the
-# conventional log prefactors.** In each of the four designs tested, the conventional log prefactor correlates strongly
-# with its slope and its standard error is several times that of the centred log rate constant, where the correlation
-# is zero to round-off (the numbers are in "What the numbers say"). In the unweighted Arrhenius fits with a common
-# positive error variance, the intercept-slope correlation depends only on the abscissae and is invariant to rescaling
-# that variance. The mechanistic rate forms of `C1.1` to `C1.3` (Langmuir-Hinshelwood, Eley-Rideal,
-# Mars-van Krevelen) are not repeated here; this page is the empirical baseline they are compared against.
+# Ekerdt (pp. 518-519) call plus/minus limits on $\ln k_0$ and $E$ misleading, because they hide the strong
+# correlation of the two, and show that referring the rate constant to a mean temperature reduces it. What do the
+# printed numbers determine in a power-law + Arrhenius fit, and what do they leave open? The page's finding is one
+# message: **in separate fits of the order (one concentration-time table) and of the activation energy (rate constants at
+# several temperatures), the log rate constant at the centre of the data is uncorrelated with the slope and has a smaller
+# standard error than the conventional log prefactor.** No table here varies both concentration and temperature, so
+# $k_0$, $E$ and $n$ are never fitted together. The inequality itself is least-squares algebra; the tables give its
+# size, and the verdict rule fixed before the run is a correlation of at least 0.95 in magnitude and a ratio of at
+# least three in each of the four designs (the numbers are in "What the numbers say"). In the unweighted Arrhenius
+# fits with a common positive error variance, the intercept-slope correlation depends only on the abscissae and is
+# invariant to rescaling that variance. The mechanistic rate forms of `C1.1` to `C1.3` (Langmuir-Hinshelwood,
+# Eley-Rideal, Mars-van Krevelen) are not repeated here, and no comparison with them is made.
 
 # %% [markdown]
 # ## The published model
@@ -344,7 +350,7 @@ say("What the page's own computation finds in the printed tables:\n\n"
     "  <<a4:.2f>> J/mol.\n"
     "- Figure E3.1d labels its abscissa $\\ln C_{A0}$ while the points sit at $\\log_{10} C_{A0}$.\n"
     "- Rawlings and Ekerdt's text says the uncertainty \"would change from 82 to 72\"; the design computed below gives\n"
-    "  <<a5:.2f>> and <<a6:.2f>>.",
+    "  <<a5:.2f>> and <<a6:.2f>>, and the end points of their Figure 9.19 (p. 532) lie near 71.",
     a1=B["R1_t21_dT_2000C_160kJ"], a2=-B["R2_ex32_slope_t120_from_expression"], a3=-B["R2_ex32_slope_t180_from_expression"],
     a4=B["R4_ex34_E_unrounded_R8314"], a5=B["R3_fig919_box_E_next375K"], a6=B["R3_fig919_box_E_next300K"])
 
@@ -471,13 +477,15 @@ say("| order | Wald, residual SE | Wald, rounding SE | profile $\\sigma$ | box, 
     "single tie rule order 2 is excluded too. Two routes give the box value: the active-set "
     "(equioscillation) solution, <<f2:.7f>> mol/L, and the bounded search, <<fb:.9f>> mol/L, which differs by the search's "
     "tolerance (relative gap <<gp:.1e>>, bound 1e-6). The box excess over the half-width is below 1e-9 mol/L in magnitude "
-    "(here <<ex:.1e>> mol/L). **The printed integers exclude order 1 only if $C_{A0}$ = 10 is taken as exact.**",
+    "(here <<ex:.1e>> mol/L). **The printed integers alone cannot rule out order 1 if the charge is a rounded reading too: a first-order law with "
+    "$C_{A0}$ = <<c1r:.2f>> mol/L rounds to all seven of them. A least-squares comparison still rejects it: with the charge "
+    "fitted, $F(1, 4)$ = <<fn1:.0f>> against the free order ($p$ = <<pn1:.3f>>, independent normal errors assumed).**",
     w1=B["R2_n1_wald_se_units"], r1=B["R2_n1_wald_se_units_rounding"], p1=B["R2_n1_profile_sigma_rounding"],
     b1=B["R2_n1_minimax_C0exact_mol_L"], f1=B["R2_n1_minimax_C0free_activeset_mol_L"], v1=B["excl_n1_C0exact"],
     u1=B["excl_n1_C0reading"], w2=B["R2_n2_wald_se_units"], r2=B["R2_n2_wald_se_units_rounding"],
     p2=B["R2_n2_profile_sigma_rounding"], b2=B["R2_n2_minimax_C0exact_mol_L"], f2=B["R2_n2_minimax_C0free_activeset_mol_L"], fb=B["R2_n2_minimax_C0free_mol_L"],
     gp=B["v1_box_c0free_n2_gap"], ex=B["R2_n2_C0free_box_excess_mol_L"], e1=B["R2_n1_profile_dchi2_reading"], e2=B["R2_n2_profile_dchi2_reading"],
-    v2=B["excl_n2_C0exact"], u2=B["excl_n2_C0reading"], bn=B["R2_n14_minimax_C0exact_mol_L"],
+    v2=B["excl_n2_C0exact"], u2=B["excl_n2_C0reading"], c1r=B["R2_n1_minimax_C0free_activeset_C0"], fn1=B["R2_c0free_F_n1"], pn1=B["R2_c0free_p_n1"], bn=B["R2_n14_minimax_C0exact_mol_L"],
     lo=B["R2_box_n_lo_C0exact"], hi=B["R2_box_n_hi_C0exact"], d1=B["R2_n1_profile_dchi2_rounding"],
     d2=B["R2_n2_profile_dchi2_rounding"], m2=B["R2_n2_minimax_C0exact_mol_L"] - 0.5, m1=B["R2_n1_minimax_C0exact_mol_L"] - 0.5,
     c2=B["R2_n2_minimax_C0free_activeset_C0"], qn=B["R2_n2_free_edge_readings"],
@@ -567,10 +575,11 @@ say("**The joint ellipse's box half-sides reproduce their printed limits.** The 
     "marginal $1.96\\,\\sigma$ intervals miss by <<zl:.1f>>, <<ze:.1f>> and <<zm:.1f>> half-units. The box half-sides "
     "reproduce the printed limits within their precision. The correlation between $\\ln k_0$ and $E$ "
     "is <<rho:.4f>> at $1/T$ = 0, and the standard error of $\\ln k_0$ is <<ratio:.2f>> times that of the "
-    "centred log rate constant. Rawlings and Ekerdt centre at $T_m$ = 400 K, the mean temperature, where the correlation is "
-    "<<r400:.3f>>, not zero. The correlation is zero at $T_c$ = <<tc:.2f>> K, the harmonic mean of the temperatures. "
+    "centred log rate constant. In this example Rawlings and Ekerdt take $T_m$ = 400 K, the mean temperature, where the correlation is "
+    "<<r400:.3f>>. They also name the mean of the inverse temperature (p. 519) and use it in Section 9.2.6 (p. 531); at that "
+    "centre, $T_c$ = <<tc:.2f>> K for these ten temperatures, the correlation is zero. "
     "Section 9.2.6: adding a third measurement at 375 K gives an $E$ box of <<b375:.2f>> K and at 300 or 500 K "
-    "<<b300:.2f>> K (the text says \"from 82 to 72\"; 72 is <<h72:.2f>> half-units from <<b300:.2f>>).",
+    "<<b300:.2f>> K (the text says \"from 82 to 72\"; 72 is <<h72:.2f>> half-units from <<b300:.2f>>, and the end points of their Figure 9.19, p. 532, lie near 71).",
     bl=B["R3_re91_box_lnk0"], hbl=B["R3_re91_halfunits_box_lnk0"], be=B["R3_re91_box_E_K"],
     hbe=B["R3_re91_halfunits_box_E"], bm=B["R3_re91_box_lnkm_Tm400"], hbm=B["R3_re91_halfunits_box_lnkm"],
     zl=B["R3_re91_halfunits_z95_lnk0"], ze=B["R3_re91_halfunits_z95_E"], zm=B["R3_re91_halfunits_z95_lnkm"],
@@ -635,7 +644,10 @@ plt.show()
 # ### R4. Temperature in the prefactor moves into the slope (Levenspiel Eq. 36 and Example 3.4; Rawlings and Ekerdt Eq. 5.37)
 #
 # For $k = A T^m e^{-E/RT}$ the local slope of $\ln k$ against $-1/(RT)$ is $E + mRT$ exactly. On the
-# ten-temperature design tested here, allowing a $T^m$ prefactor makes $E$ much less precise.
+# ten-temperature design tested here, allowing a $T^m$ prefactor makes $E$ much less precise. Levenspiel (p. 27) takes
+# the opposite view of the prefactor's temperature dependence: because "the exponential term is so much more
+# temperature-sensitive than the pre-exponential term, the variation of the latter with temperature is effectively masked".
+# Rawlings and Ekerdt (p. 204) write that the Arrhenius expression with $k_0 = A T^B$ is "accurate provided $E_a \gg B k_B T$".
 
 # %%
 say("**Apparent activation energy.** $E_\\mathrm{app} = E + mRT$: <<eapp:.2f>> J/mol at $E$ = 100 kJ/mol, $m$ = 1, "
@@ -764,7 +776,9 @@ CLAIMED = (
        "R2_book_n143_k0005_Q", "R2_F95_2_4", "R2_c0free_n", "R2_c0free_se_n", "R2_nlslog_n", "R2_nlslog_se_n",
        "R2_loo_rms_free_mol_L", "R2_loo_rms_n1_mol_L", "R2_loo_rms_n2_mol_L", "R2_fraclife_n_from_printed_logs",
        "R2_fraclife_k_from_eq_i", "R2_fraclife_k_halfunits_vs_0005", "R2_diff_lsq_n_printed_cols",
-       "R2_diff_lsq_n_expressions", "R2_diff_n_halfunits_vs_143"]
+       "R2_diff_lsq_n_expressions", "R2_diff_n_halfunits_vs_143",
+       "R2_nlslog_se_ratio_lnk_over_lnkref", "R2_ex32_loglog_se_ratio", "R2_fraclife_loglog_se_ratio",
+       "R2_c0free_F_n1", "R2_c0free_p_n1", "R2_nls_rss", "R2_eq59_rss_mol_L2", "R2_eq59_order_10", "R2_eq59_order_1"]
     + [f"R2_{t}_{q}" for t in ("n1", "n2") for q in ("wald_se_units", "wald_se_units_rounding",
                                                     "profile_sigma_rounding", "profile_dchi2_rounding",
                                                     "minimax_C0exact_mol_L", "minimax_C0free_mol_L")]
@@ -821,9 +835,11 @@ BOUNDS = {
     "v3_sens_fd_gap": (None, 1e-6, "tolerance", "central difference with step 1e-6, relative to the largest sensitivity"),
 }
 RTOLS = {"R2_nls_rho_lnk_n_SI": 1e-8, "R2_n1_minimax_C0free_mol_L": 1e-5, "R2_n2_minimax_C0free_mol_L": 1e-5, "R2_n2_minimax_C0free_C0": 1e-5,
-         "R2_c0free_se_n": 1e-5, "R2_nlslog_se_n": 1e-5, "R2_nls_se_n": 1e-6, "P_be_richardson_err_rel_n480": 1e-4,
+         "R2_c0free_se_n": 1e-5, "R2_nlslog_se_n": 1e-5, "R2_nls_se_n": 1e-6, "R2_nlslog_se_ratio_lnk_over_lnkref": 1e-5, "P_be_richardson_err_rel_n480": 1e-4,
          "P_be_err_rel_t300_n240": 1e-5, "P_be_err_rel_t300_n480": 1e-5, "R4_re91_se_B": 1e-6,
-         "R3_re91_se_ratio_lnk0_over_lnkc": 1e-6}
+         "R3_re91_se_ratio_lnk0_over_lnkc": 1e-6,
+         "R2_c0free_F_n1": 1e-5, "R2_c0free_p_n1": 1e-5, "R2_eq59_rss_mol_L2": 1e-5, "R2_eq59_order_10": 1e-5,
+         "R2_eq59_order_1": 1e-5, "R2_nls_rss": 1e-6}
 COUNT_MARGIN = 0.005
 RTOL = 1e-6
 
@@ -875,6 +891,7 @@ DEFECTS = [
     ("t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)", replace(C0, c0free_drop_t0=True)),
     ("fit ladder 60, 120, 180 cells treated as a halving ladder", replace(C0, befit_levels=(60, 120, 180))),
     ("C_A0 read as 9.95 mol/L", replace(C0, c0=9.95)),
+    ("concentrations of the log-log lines read in mmol/L", replace(C0, c_scale=1000.0)),
     ("t = 0 counted as a reading with C_A0 fixed (dof 5)", replace(C0, t0_counted=True)),
     ("s^2 = RSS/n instead of RSS/(n - 2)", replace(C0, dof_n=True)),
     ("centred at the mean abscissa (T, or C) instead of the decorrelating one", replace(C0, centre="mean")),
@@ -943,22 +960,29 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
     "| R&E Example 9.1 | $1/T$ = 0 | <<r2:.4f>> | <<q2:.2f>> | below 1e-10 (here <<c2:.0e>>) | <<m2>> |\n"
     "| Problem 2.11 | $1/T$ = 0 | <<r3:.5f>> | <<q3:.1f>> | below 1e-10 (here <<c3:.0e>>) | <<m3>> |\n"
     "| Problem 2.13 | $1/T$ = 0 | <<r4:.6f>> | <<q4:.1f>> | below 1e-10 (here <<c4:.0e>>) | <<m4>> |\n\n"
-    "**On the designs tested, a baseline power-law + Arrhenius fit estimates the slopes ($n$, $E$) and gives smaller "
-    "standard errors for the centred log rate constants than for the conventional log prefactors.** For the three "
+    "**In separate fits of the order and of the activation energy, the log rate constant at the centre of the data is "
+    "uncorrelated with the slope and has a smaller standard error than the conventional log prefactor.** For the three "
     "unweighted Arrhenius fits, a common positive error variance scales both standard errors equally, leaving their "
     "ratio and the parameter correlation fixed by the design. In every design the ratio equals $1/\\sqrt{1-\\rho^2}$ (largest "
     "gap <<idg:.0e>>), so the two columns carry one number per design. Across the four designs the largest centred correlation "
     "is below 1e-10 (here <<cmax:.0e>>). The nonlinear Example 3.1 fit's correlation depends on the fitted $k$ and $n$. "
     "In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
-    "<<r1s:.5f>>. The order itself is determined to <<se:.3f>> (dof 4); the book's printed 1.4 and 1.43 lie inside the joint region, "
-    "and order 1 is excluded by the printed digits only if $C_{A0}$ = 10 mol/L is taken as exact; order 2 with "
-    "$C_{A0}$ a reading lies exactly on the box edge.",
+    "<<r1s:.5f>>. The ratio is a property of the design and the unit: the log-log lines through Levenspiel's Example 3.2 "
+    "and fractional-life tables give <<l32:.1f>> and <<lfl:.1f>> ($C$ in mol/L), and Example 3.1 gives <<llc:.1f>> instead of "
+    "<<q1:.1f>> when $\\ln C$ is fitted. No table here varies both concentration and temperature, so $k_0$, $E$ and $n$ "
+    "are never fitted together. If the rate is a power law, its order is determined to <<se:.3f>> (dof 4). The "
+    "concentrations do not show that it is one: $kC^2/(1+KC)$ (Levenspiel's Eq. 59, p. 60, with $m = 2$, $n = 1$), also "
+    "with two constants, leaves a sum of squares of <<r59:.4f>> (mol/L)$^2$ against <<rpw:.4f>> for the power law, and its "
+    "local order runs from <<o10:.2f>> at 10 mol/L to <<o1:.2f>> at 1 mol/L. The book's printed 1.4 and 1.43 lie inside the "
+    "joint region. Order 2 with $C_{A0}$ a reading lies exactly on the box edge.",
     r1=B["R2_nls_rho_lnk_n_molL"], q1=B["R2_nls_se_ratio_lnk_over_lnkref"], c1=B["corr_centred_ex31"], m1=B["msg_ex31"],
     r1s=B["R2_nls_rho_lnk_n_SI"], q1s=B["R2_nls_se_ratio_SI"], r2=B["R3_re91_rho_lnk0_E"],
     q2=B["R3_re91_se_ratio_lnk0_over_lnkc"], c2=B["corr_centred_re91"], m2=B["msg_re91"],
     r3=B["R3_ants_rho_lnk0_E"], q3=B["R3_ants_se_ratio"], c3=B["corr_centred_ants"], m3=B["msg_ants"],
     r4=B["R3_melon_rho_lnk0_E"], q4=B["R3_melon_se_ratio"], c4=B["corr_centred_melon"], m4=B["msg_melon"],
-    se=B["R2_nls_se_n"], cmax=B["corr_centred_max"], idg=B["se_ratio_identity_gap"])
+    se=B["R2_nls_se_n"], cmax=B["corr_centred_max"], idg=B["se_ratio_identity_gap"],
+    l32=B["R2_ex32_loglog_se_ratio"], lfl=B["R2_fraclife_loglog_se_ratio"], llc=B["R2_nlslog_se_ratio_lnk_over_lnkref"],
+    r59=B["R2_eq59_rss_mol_L2"], rpw=B["R2_nls_rss"], o10=B["R2_eq59_order_10"], o1=B["R2_eq59_order_1"])
 
 # %% [markdown]
 # What the page does not claim: that the Example 3.1 numbers are measurements or that any fit agrees with
@@ -978,24 +1002,34 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
 # (`construct_convflux_upwind`, `construct_div`, `NumJac`, a checked `newton`, `compute_boundary_values` for the outlet,
 # `observed_orders` and `residual_check`), which is backward Euler in the residence time. It reproduces the closed
 # form at order one, and it shows by the fit through the discrete model that a 60-cell model moves the fitted order by
-# a fraction of its standard error. Every headline number is numpy and scipy on the printed tables. What the page
-# adds to the books is the parameterisation: the same printed tables, fitted with the prefactor at the conventional
-# reference and at the centre of the data, with the correlation and the uncertainty of each.
+# a fraction of its standard error. Every headline number is numpy and scipy on the printed tables. The centring step is not new.
+# Rawlings and Ekerdt give it for the Arrhenius law (Example 9.1, pp. 518-519: the strong correlation of $\ln k_0$ and
+# $E$, the rate constant at a mean temperature in Eq. 9.13, and the limits in both forms), and Froment, De Wilde and
+# Bischoff (2011, p. 436) describe it for a propane-cracking fit by Van Damme, Narayanan and Froment (not consulted
+# here). The page recomputes Rawlings and Ekerdt's example and applies the same step to Levenspiel's Problems 2.11 and
+# 2.13 and, for the order, to Example 3.1.
 
 # %% [markdown]
 # ## Reuse
 #
-# - For a constant-volume batch concentration-time table in the expected format, `closed_form.r2` gives the n-th order
-#   fit (`fit_power`, `nls_stats`), its decorrelating reference concentration, the box and profile tests
-#   (`minimax_c0fixed`, `fit_k_only`) and the leave-one-out error with the corresponding printed precision; replace the
-#   CSV and the printed precision. `closed_form.arrhenius`
-#   fits $\ln k$ against $1/T$ and returns the centred intercept and the correlation.
-# - To report a power-law or Arrhenius fit, give the rate at the centre of the data (the concentration or temperature
-#   where the correlation vanishes), the slope, and the correlation of the conventional prefactor with its slope.
+# - For another constant-volume batch table use the pieces of `closed_form.py`, not `r2`, which is written for
+#   Example 3.1 (charge 10 mol/L, times to 300 s, integers, an order between 1 and 2). `fit_power(t, c, c0)`, with the
+#   readings after $t = 0$, fits $\ln k$ and $n$; `nls_stats` gives their covariance `cov`, and
+#   `exp(-cov[0, 1]/cov[1, 1])` is the concentration at which $\ln k_\mathrm{ref}$ and $n$ are uncorrelated.
+#   `minimax_c0fixed(t, c, n, c0)` gives the smallest possible largest residual at a fixed order, for $k$ between 1e-6
+#   and 1; compare it with half a unit of the last printed digit of your table. `closed_form.arrhenius(T, k)` fits
+#   $\ln k$ against $1/T$ (at least three temperatures); its `rho` is the correlation of $\ln k_0$ with the slope
+#   $-E/R$, so the correlation with $E$ has the opposite sign. (Tried on a table of two decimals with charge 3 mol/L,
+#   order 1.7 and times to 600 s: the order and its standard error agree with the construction, and the box value is
+#   below half a unit of the last digit for the true order and above it for order 1.)
+# - To report a power-law or Arrhenius fit, give the reference concentration or temperature at which the correlation
+#   vanishes in your own fit, the log rate constant there, the slope, the standard error of each and the degrees of
+#   freedom. The conventional log prefactor and its standard error follow from these.
 # - `model.PlugFlow(k, order, c_in, tau_end, n_tau)` is a first-order upwind plug-flow model with an $n$-th order
-#   sink; swap the sink for another rate law by changing `residual`.
-# - Related pages: `C1.1` (Langmuir-Hinshelwood), `C1.2` (Eley-Rideal), `C1.3` (Mars-van Krevelen): the mechanistic
-#   forms this baseline is compared against; `C2.1` and `C2.8` fit Arrhenius lines to their own published estimates.
+#   sink; swap the sink for another rate law by changing `residual`. For orders below 1 use it only while reactant
+#   remains: past exhaustion an order-0 sink returns negative concentrations and an order-0.5 sink does not converge.
+# - Related pages: `C1.1` (Langmuir-Hinshelwood), `C1.2` (Eley-Rideal), `C1.3` (Mars-van Krevelen, compared there with
+#   Boreskov's power law); `C2.8` goes from per-temperature rate-constant estimates to Arrhenius lines.
 #
 # ## References
 #
@@ -1003,20 +1037,26 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
 # page: Chapter 2, pp. 14-35 (Eqs. 2, 4-6, 34-36, Table 2.1, Figure 2.2, Example 2.3, Problems 2.11 and 2.13);
 # Chapter 3, pp. 46-49 (Eqs. 28, 29, 33b), pp. 60-66 (Examples 3.1 and 3.2), pp. 72-74 (Example 3.4).
 #
+# Froment, G. F., De Wilde, J. and Bischoff, K. B. (2011). *Chemical Reactor Analysis and Design*, 3rd ed. Wiley, p. 436
+# (the propane-cracking example; the paper it cites, Van Damme, Narayanan and Froment, 1965, was not consulted).
+#
 # Rawlings, J. B. and Ekerdt, J. G. (2025). *Chemical Reactor Analysis and Design Fundamentals*, 2nd ed., 5th
-# printing. Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9. Read for this page, as a cross-check only: Eq. 5.37
+# printing. Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9. Read for this page, as the source of the centring step and as a check: Eq. 5.37
 # and $k_0 = A T^B$ (p. 204); Example 9.1, Eqs. 9.9-9.13 (pp. 514-520); Section 9.2.6 (pp. 530-533).
 
 # %%
 # Prose literals of this notebook, README.md, meta.yaml and models.yaml, each
 # checked against its claim; then the claims report.
 SAYS = {
-    "R2_nls_n": ["1.456"], "R2_nls_se_n": ["0.081"], "R2_nls_dof": ["4"],
+    "R2_nls_n": ["1.456", "1.46"], "R2_nls_se_n": ["0.081", "0.08"], "R2_nls_dof": ["4"],
     "R2_nls_rho_lnk_n_molL": ["-0.9837"], "R2_nls_rho_lnk_n_SI": ["-0.99930"],
-    "R2_nls_se_ratio_lnk_over_lnkref": ["5.57"], "R2_nls_se_ratio_SI": ["26.8"],
+    "R2_nls_se_ratio_lnk_over_lnkref": ["5.57", "5.6"], "R2_nls_se_ratio_SI": ["26.8"],
     "R3_re91_rho_lnk0_E": ["0.9867"], "R3_re91_se_ratio_lnk0_over_lnkc": ["6.16"],
     "R3_ants_rho_lnk0_E": ["0.99983"], "R3_ants_se_ratio": ["54"],
     "R3_melon_rho_lnk0_E": ["0.999984"], "R3_melon_se_ratio": ["177"],
+    "R2_nlslog_se_ratio_lnk_over_lnkref": ["3.8"], "R2_ex32_loglog_se_ratio": ["2.1"], "R2_fraclife_loglog_se_ratio": ["2.5"],
+    "R2_c0free_F_n1": ["35"], "R2_c0free_p_n1": ["0.004"], "R2_eq59_rss_mol_L2": ["0.093"], "R2_nls_rss": ["0.094"],
+    "R2_eq59_order_10": ["1.27"], "R2_eq59_order_1": ["1.79"],
     "R2_n1_minimax_C0exact_mol_L": ["0.571"], "R2_n1_minimax_C0free_mol_L": ["0.474"],
     "R1_t21_n_within_1hu_codata_27315": ["14"], "R1_t21_n_within_1hu_book_8314_273": ["15"],
     "R1_t21_n_cells": ["16"], "R1_t21_halfunits_2000C_160kJ": ["2.24"], "R3_re91_halfunits_box_E": ["0.41"],
