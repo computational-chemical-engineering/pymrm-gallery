@@ -7082,12 +7082,12 @@ models:
     title: "Itoh Pd membrane reactor: shifting a dehydrogenation equilibrium"
     description: >
       Hydrogen leaves through a palladium wall, so a dehydrogenation capped at
-      18.7 % equilibrium conversion runs to a measured 99.7 %. The model puts that
-      operating point on its co-current fast-permeation ceiling and lands on the
-      measured number with nothing fitted - and the page measures how little the
-      comparison resolves (nothing about the kinetics or the permeance), after two
-      misprints in the 3-page communication are resolved from the paper's own
-      statements.
+      18.7 % equilibrium conversion runs to a measured 99.7 %. With nothing fitted
+      the published model gives 99.83 % there, on its co-current fast-permeation
+      ceiling, so the comparison tests little (only lower limits on the kinetics
+      and the permeance). Two misprints of the 3-page communication are resolved
+      from its own statements, and counter-current purge is compared as in Itoh,
+      Shindo and Haraya (1990).
     section: H
     status: published
     page: pages/H1.4-itoh-membrane-dehydrogenation/
@@ -7098,7 +7098,7 @@ models:
     predicts:
       - conversion beyond the equilibrium limit
       - axial flow and hydrogen-fraction profiles in both channels
-      - co-current vs counter-current purge (prediction)
+      - co-current vs counter-current purge
     pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, BlockLayout, compute_boundary_values, continuation]
     reference:
       authors: ["Itoh, N."]
