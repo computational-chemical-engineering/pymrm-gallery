@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -39,6 +40,33 @@ def test_test_value_solve():
     r = agg.moment(sol.y[:, 1], 2) / M.sum_moments(taus[1])[2]
     ref, rtol = _check("C2_sum_s2_p01_M2r_N0.039")
     assert abs(r / ref - 1) <= rtol
+
+
+def test_uncovered_pair_is_refused():
+    """Weights need a listed pair; the excess formulas hold for the page's three pairs only."""
+    with pytest.raises(ValueError, match="PAIRS"):
+        M.weights(5.0, 4.0, 8.0, "03")
+    for f in (M.event_excess, M.event_excess_direct):
+        with pytest.raises(ValueError, match="01, 02, 12 only"):
+            f(5.0, 4.0, 8.0, "03")
+
+
+@pytest.mark.parametrize("scale, passes", [(1.0, True), (1.01, False)])
+def test_identity_check_covers_a_new_pair(monkeypatch, scale, passes):
+    """The Reuse advice: numbers and v^3 added to PAIRS and weights; R1 tells right weights from wrong ones."""
+    own = M.weights
+
+    def weights(v, xl, xr, pair="01"):
+        if pair != "03":
+            return own(v, xl, xr, pair)
+        d = xr ** 3 - xl ** 3
+        return scale * (xr ** 3 - v ** 3) / d, (v ** 3 - xl ** 3) / d
+
+    monkeypatch.setitem(M.PAIRS, "03", (0, 3))
+    monkeypatch.setattr(M, "weights", weights)
+    B = {}
+    M.study_rates(M.Config(), B, {})
+    assert bool(B["k2_identity"] < 1e-13) == passes
 
 
 def test_stored_claim():
