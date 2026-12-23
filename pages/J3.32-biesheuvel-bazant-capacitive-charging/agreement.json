@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -414,10 +414,12 @@
       "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
     ],
     "rule_mv100": [
-      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm",
+      "double layers want all of the salt, not a third (Bi 2)"
     ],
     "rule_wall_molar100": [
-      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm"
+      "sensitivity: Bjerrum length 0.70 nm instead of 0.72 nm",
+      "double layers want all of the salt, not a third (Bi 2)"
     ],
     "c2_roots": [
       "Bi = 1 instead of 2 in the roots"

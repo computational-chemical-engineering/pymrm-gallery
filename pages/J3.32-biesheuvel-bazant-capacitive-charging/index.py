@@ -26,15 +26,16 @@
 #
 # **Catalog ID:** `J3.32` · **Structures:** `S4`, `S10` · **Tier:** T1
 #
-# **While it charges, a porous electrode takes salt out of its own pores, but it is often modelled as if the
-# salt stayed at its initial concentration. Against the model of Biesheuvel and Bazant (2010), which follows the
-# salt, constant salt overestimates the stored charge by about 12 % <!-- claim: a_rule_all --> at most in the
-# cases run here, as long as the charged pore walls hold in the end less than a third as much salt as the pores
-# did at the start. In their example with `10 mM` salt that means less than about 0.08 <!-- claim: rule_v --> V
-# between the electrode and the solution. At the `0.26 V` of that example constant salt gives twice the charge
-# after one diffusion time, the time salt needs to diffuse through the electrode. These are results of a model
-# without ion crowding and without conduction along the pore walls, which both matter at `0.26 V`, and not
-# predictions for a real electrode.**
+# **While it charges, a porous electrode takes salt out of its own pores, but it is often modelled as if the salt
+# stayed at its initial concentration. Against the model of Biesheuvel and Bazant (2010), which follows the salt, a
+# constant-salt model whose capacity grows with voltage overestimates the charge at any moment by about 12 %
+# <!-- claim: a_rule_all --> at most in the cases run here (the final charge is the same), as long as the charged
+# pore walls hold in the end less than a third as much salt as the pores did at the start. In their example with
+# `10 mM` salt that means less than about 0.08 <!-- claim: rule_v --> V between the electrode and the solution. At
+# the `0.26 V` of that example this constant-salt model gives twice the charge after one diffusion time, the time
+# salt needs to diffuse through the electrode, and the classical one with a fixed capacity gives half of it. These
+# are results of a model without ion crowding and without conduction along the pore walls, which both matter at
+# `0.26 V`, and not predictions for a real electrode.**
 #
 # The `0.26 V` of the paper lies outside the assumptions of its model: the wall conductance that is left out
 # grows to 18 <!-- claim: m_wall_ratio --> times that of the pore solution, and where the salt is lowest the
@@ -128,9 +129,10 @@ def say(text, **v):
 #
 # The sources also speak of voltages. For flat electrodes and particles the paper puts the transition "around
 # 10 kT/e" (p. 5), and for the porous electrode it expects depletion before the voltage "much exceeds the thermal
-# voltage" (p. 11). Bazant, Thornton and Ajdari bound the weakly nonlinear regime of a flat cell at about
-# $\ln(L/\lambda_D)$ thermal voltages over $1+\delta$ (Eq. 132, $\delta$ the Stern layer), and say that the applied voltage can
-# be twice as large before the steady-state bulk concentration is significantly affected.
+# voltage" (p. 11). Bazant, Thornton and Ajdari bound the weakly nonlinear regime of a flat cell at
+# an applied voltage of about $(1+\delta)\ln(L/\lambda_D)$ thermal voltages (Eq. 132, $\delta$ the Stern-layer thickness
+# over the Debye length), and say that the applied voltage can be twice as large before the steady-state bulk
+# concentration is significantly affected.
 
 # %% [markdown]
 # ## The published model
@@ -204,7 +206,9 @@ def say(text, **v):
 #
 # In the closed cell of Shocron and Suss (their Fig. 3d) this wall transport slows the charging. What wall
 # conduction does on this page therefore holds for a diffusion layer that ends in a solution of constant
-# concentration.
+# concentration and for walls that conduct without interruption: in their two-dimensional pore with micropores in
+# the wall (Fig. 4a, p. 6), conduction along the wall between the micropores alone slows the charging, also with a
+# diffusion layer in front.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -506,11 +510,12 @@ I80 = M.CubicSpline(np.log(FULL80["t"][1:]), FULL80["i"][1:])
 CUR = FIG4B[FIG4B.series == "current"]
 REL = CUR.rate.to_numpy() / I80(np.log(CUR.t.to_numpy())) - 1
 FIRST = FIG4A[(FIG4A.curve == 0) & (FIG4A.x == 0)].i_e.iloc[0]
-say("In Fig. 4b the drawn current is up to <<a:.0f>> % above the model for $0.3<t<1$ and within <<b:.1f>> % of it from $t=1.3$ on. In Fig. 4a "
-    "the first curve starts at <<c:.1f>> where the model gives <<d:.1f>> at the time fitted to the first curve. The cause is not established, "
+say("In Fig. 4b the drawn current lies up to <<a:.1f>> % above the model for $0.3<t<1$ and within <<b:.1f>> % of it from $t=1.3$ on. In Fig. 4a "
+    "the first curve starts at $x=0$ with a scaled current of <<c:.1f>>, where the model gives <<d:.1f>> at the time fitted to that curve "
+    "from the salt profile: <<e:.0f>> % lower in the figure. The cause is not established, "
     "and a comparison with the journal version is still to be made.",
     a=100 * REL[(CUR.t > 0.3) & (CUR.t < 1)].max(), b=np.ceil(1000 * np.abs(REL[CUR.t >= 1.3]).max()) / 10,
-    c=FIRST, d=float(I80(np.log(SCORE["t"][0]))))
+    c=FIRST, d=float(I80(np.log(SCORE["t"][0]))), e=100 * (1 - FIRST / float(I80(np.log(SCORE["t"][0])))))
 
 # %% [markdown]
 # ### The classical line fails at a lower voltage
@@ -766,7 +771,9 @@ def rule_values(cases, wall, group=THIRD, **kw):
 
 def group_one():
     top, _, _, r = rule_values([(e, 2.0, 0.0) for e in EPS], False, 1.0)
-    return {"a_rule": top, "a_rule_max": top, "a_rule_paper": r[0]["max"], "a_rule_least": min(map(size, r)),
+    mv = M.voltage_limit(100.0, 25.0, group=1.0)[1]
+    return {"rule_mv100": mv, "rule_wall_molar100": 0.1 * np.exp(mv / V_T),
+            "a_rule": top, "a_rule_max": top, "a_rule_paper": r[0]["max"], "a_rule_least": min(map(size, r)),
             "a_rule_all": top, "b_rule_all": max(size(EXTRA[e, True]) for e in EPS)}
 
 
@@ -854,7 +861,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # Shocron and Suss (2020, EPL 130, 34003) compared volume-averaged models of this kind with two-dimensional pore
 # models: for most pore shapes the integrated quantities, such as the salt stored, deviate little at times well
 # above the pore diffusion time, but assuming a tortuosity of one can give significant errors when the pores are
-# not slits.
+# not slits. Local quantities, such as the salt concentration, can deviate more. On this page the tortuosity is part
+# of the diffusion coefficient in the pores (p. 6 of the paper): it enters through the unit of time and through
+# $d_{sdl}$, which the paper sets to 1.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -869,8 +878,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # ## Reuse
 #
 # **May I keep the salt constant?** Take the pore thickness as pore volume over pore area (half the radius of a
-# cylindrical pore, p. 7) and find $\epsilon=\lambda_D/h_p$. In the runs of this page a constant salt concentration overestimates
-# the charge by about 12 % <!-- claim: a_rule_all --> at most for a diffuse-layer voltage below $4\,\mathrm{arcsinh}\sqrt{1/(12\epsilon)}$ in units
+# cylindrical pore, p. 7) and find $\epsilon=\lambda_D/h_p$. In the runs of this page constant salt with the
+# capacity that grows with voltage (Eq. 20) overestimates the charge at any moment by about 12 % <!-- claim: a_rule_all --> at most for a diffuse-layer voltage below $4\,\mathrm{arcsinh}\sqrt{1/(12\epsilon)}$ in units
 # of $k_BT/e$. This is the voltage between one electrode and the solution, not that of a cell with two electrodes;
 # with a Stern layer `voltage(D, delta)` gives the total. The cell below does this from laboratory units.
 
