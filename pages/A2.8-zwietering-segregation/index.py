@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Zwietering's micromixing bounds: what a residence-time distribution cannot tell you"
-# description: "Complete segregation and maximum mixedness bracket the conversion for a given RTD. The bracket is reproduced against every number Zwietering printed, and it is wide: a factor of 2.1 at kc0*tau = 50."
+# description: "For a power-law rate of order other than one, complete segregation and maximum mixedness bracket the conversion for a given RTD. For second order and two equal tanks the gap is at most 5.4 points of conversion, near kc0*tau = 10; the ratio of the exit concentrations keeps growing, to 2.1 at kc0*tau = 50."
 # categories: [sec:A, struct:S1, struct:S3, struct:S5, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-05
 # ---
@@ -26,6 +26,17 @@
 #
 # **Catalog ID:** `A2.8` · **Structures:** `S1` (batch element), `S3` (1-D steady
 # BVP), `S5` (convection-dominated, TVD) · **Tier:** T0
+#
+# **A residence-time distribution (RTD) does not fix the conversion of a reaction
+# that is not first order. For a power-law rate Zwietering gives two limits for one
+# RTD: mixing as late as possible (complete segregation) and mixing as early as
+# possible (maximum mixedness). For a second-order reaction with the RTD of two equal
+# stirred tanks the gap between them is largest, 5.4 points of conversion, near
+# $kc_0\tau = 10$ (rate constant times feed concentration times mean residence time).
+# At $kc_0\tau = 50$ it is only 4.0 points, but the unconverted fraction differs by a
+# factor 2.1. For a rate law whose curvature changes sign, such as one with strong
+# inhibition by the reactant, the two are not bounds: two well-mixed tanks with the
+# same RTD can convert more than both.**
 #
 # Four gallery pages treat the residence-time distribution as the answer.
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) asks what boundary conditions
@@ -36,12 +47,14 @@
 # an RTD.
 #
 # This page is about what you still do not know once you have it. Zwietering's
-# answer is a **pair of bounds**: for a given RTD and a reaction of order other
-# than one, the achievable exit concentration lies between the completely
-# segregated value and the maximum-mixedness value, and nothing about the RTD
-# narrows it further. The useful question is not whether the bounds are correct
-# (they are) but **how far apart they are**, because that gap is exactly the part
-# of a reactor's performance that an RTD measurement cannot reach.
+# answer is a **pair of bounds**: for a given RTD and a power-law rate of order other
+# than one, he states that the exit concentration lies between the completely
+# segregated value and the maximum-mixedness value. This page uses the pair as bounds only for a rate whose
+# curvature $R''(c)$ keeps one sign over the concentrations that occur; that is a
+# condition of use, not a theorem of the paper, and validation section 7 shows a rate
+# that violates it and a reactor outside the pair. The useful question is then
+# **how far apart the bounds are**, because that gap is the part of a reactor's
+# performance that an RTD measurement cannot reach.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -76,10 +89,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.integrate import quad, solve_ivp
+from scipy.optimize import minimize_scalar
 from scipy.special import exp1, expi
-from pymrm import vanleer
+from pymrm import NewtonBreakdown, vanleer
 from gallery_utils import load_data, load_meta, cite_data, Claims
-from model import (E_rtd, W_rtd, gamma_seg, gamma_real_seg, gamma_real_mixed,  # this page's model.py
+from model import (E_rtd, W_rtd, batch, rate_states, gamma_seg, gamma_real_seg, gamma_real_mixed,  # this page's model.py
                    gamma_far, MaxMixedness, gamma_mm, mm_ode, var_alpha, J_real_mixed,
                    J_real_seg, J_mm, var_within_mm)
 
@@ -89,9 +103,12 @@ claims = Claims(PAGE.split("-")[0])
 # %% [markdown]
 # ## Background
 #
-# Danckwerts (1953, the paper behind [`A2.1`](../A2.1-danckwerts-boundary-conditions/))
-# introduced the *degree of segregation* $J$ and showed that two reactors with
-# **identical** residence-time distributions can give different conversions, because
+# Danckwerts pointed out in 1953 (the paper behind
+# [`A2.1`](../A2.1-danckwerts-boundary-conditions/)) that for a reaction of order
+# other than one the RTD is not enough. In *The effect of incomplete mixing on
+# homogeneous reactions* (Amsterdam 1957, Zwietering's reference 1, cited here from
+# Zwietering) he defined the *degree of segregation* $J$ and compared two limiting
+# cases of a stirred tank with the **same** RTD: they convert differently, because
 # the RTD says when molecules leave but not who they were mixed with on the way.
 # For a first-order reaction that does not matter: the rate is linear, so the
 # average of the rate is the rate of the average. For any other order it matters a
@@ -102,8 +119,11 @@ claims = Claims(PAGE.split("-")[0])
 # identity until the exit, so the reactor is a batch reactor whose contents are
 # mixed only in the outlet pipe. That is mixing *as late as possible*. Zwietering
 # constructs the opposite extreme, mixing *as early as possible* compatible with
-# the same RTD, and calls it **maximum mixedness**. Between them, every physically
-# realisable reactor with that RTD must lie.
+# the same RTD, and calls it **maximum mixedness**. He proves that this state has
+# the smallest $J$ (his Appendix II), and states without proof that the two states
+# limit the conversion for an order above or below one. For a power-law rate, every
+# reactor with that RTD is taken to lie between them. For a rate whose curvature
+# changes sign, such as $kc/(1 + Ac)^2$, it need not.
 #
 # The two constructions are the same pipe run in opposite directions
 # (his Figs. 2 and 3):
@@ -147,9 +167,10 @@ claims = Claims(PAGE.split("-")[0])
 #
 # $$ \frac{dc}{d\lambda} \;=\; R(c) \;+\; \frac{f(\lambda)}{1 - F(\lambda)}\,(c - c_0), $$
 #
-# with $c_e = c(0)$. The three terms are, in order, the reaction, the dilution by
-# fresh feed entering through the side tubes, and the loss of the material that
-# leaves. The boundary condition at $\lambda \to \infty$ is $dc/d\lambda = 0$, which
+# with $c_e = c(0)$. It has two terms: the reaction, and the dilution by the fresh
+# feed that enters through the side tubes. $f/(1-F)$ is the relative growth of the
+# flow along the tube, per unit of $\lambda$, that this feed causes. Nothing leaves
+# through the side tubes. The boundary condition at $\lambda \to \infty$ is $dc/d\lambda = 0$, which
 # turns the differential equation into an algebraic one there: since
 # $f/(1-F) \to n/\tau$ for $n$ equal tanks in series,
 #
@@ -157,8 +178,9 @@ claims = Claims(PAGE.split("-")[0])
 #
 # Zwietering prints exactly this for two tanks ("$0 = K\gamma_\infty^2 + 2(\gamma_\infty - 1)$").
 #
-# **The conservative form is the one to discretise.** Multiplying eq. (31) through
-# by $w$ and collecting,
+# **The conservative form is the one to discretise.** It is Zwietering's own balance
+# over a slice (his p. 9), from which he derives eq. (31): the flow in, the flow out,
+# the side feed and the reaction. Multiplying eq. (31) through by $w$ gives it back,
 #
 # $$ \frac{d}{d\lambda}\big[\,w(\lambda)\, c\,\big] \;=\; R(c)\,w(\lambda) \;-\; f(\lambda)\,c_0 ,$$
 #
@@ -197,8 +219,7 @@ claims = Claims(PAGE.split("-")[0])
 #
 # Assumptions, all Zwietering's:
 #
-# - Steady flow, one entrance and one exit, constant density, so $\tau = V/Q$
-#   (his eq. 7).
+# - Steady flow and constant density, so $\tau = V/Q$ (his eq. 7).
 # - The RTD is known exactly. Here it is the Erlang distribution of $n$ equal
 #   stirred tanks, which is analytic, so no measurement error enters.
 # - Isothermal, single reactant, rate a function of $c$ alone (his eq. 29).
@@ -245,11 +266,6 @@ print(f"production: X = {XDOM:g}, {NCELL} cells graded as x = X t^2, "
 # here was read from an image, and each numeric cell was cropped and re-read at 2x,
 # with the four-decimal $J$ column re-read at 4x, because the 1959 typesetting sets
 # decimals as a raised mid dot and 3 and 8 are the confusable pair in this face.
-#
-# **The page range is not what everyone cites.** The article is universally cited as
-# *Chem. Eng. Sci.* **11**, 1-11. The last page carries the printed folio **15**;
-# the PDF is fifteen pages, the folios run 1 to 15 without a gap, and page 15 holds
-# eqs. (II, 11) and (II, 12) and the reference list. Cite it as **11(1), 1-15**.
 #
 # **No other page's dataset is loaded.** `A2.1` publishes no CSV at all
 # (`datasets: []` in its `meta.yaml`); `A2.3`, `A2.5` and `A2.6` publish dispersion
@@ -535,7 +551,7 @@ display(Markdown(
     f"**{FIX['alg']:.4f}**, inside one unit in his last printed decimal (0.001), though "
     f"not all inside his rounding: {FIX['alg_half']} of their {FIX['alg_dev'].size} cells "
     f"miss by more than half a unit. The "
-    f"maximum-mixedness row, the only one he had to integrate by hand, is the "
+    f"maximum-mixedness row, the only one he had to integrate step by step, is the "
     f"outlier at {FIX['mmrow']:.4f}, and all of that sits in the two-tank case: his "
     f"three-tank maximum-mixedness values agree to "
     f"{FIX['per'][(1, 'maximum_mixedness')]:.4f}, which is rounding, while his two-tank "
@@ -546,7 +562,7 @@ display(Markdown(
     f"{'all positive' if (FIX['bias'][2] > 0).all() else 'mixed in sign'} and "
     f"average **{FIX['bias'][2].mean() * 100:+.2f} %** against "
     f"{FIX['bias'][3].mean() * 100:+.3f} % for the three-tank row: a systematic positive "
-    f"bias of the kind a first-order hand integration in finite steps produces, and "
+    f"bias, whose cause the paper does not show, and "
     f"the only row in either table outside one unit of his last decimal. "
     f"Taken cell by cell, **{FIX['rounds']} of the {FIX['dev'].size}** round at three "
     f"decimals to exactly the digits he printed; no computed value lies closer than "
@@ -557,8 +573,9 @@ display(Markdown(
 # ### The bracket
 #
 # The two bounds and the two intermediate reactors, against $K = kc_0\tau$. The
-# shaded band is the region Zwietering's theorem says every reactor with that RTD
-# must occupy; the markers are his printed numbers under the interchanged reading;
+# shaded band is the region in which Zwietering states the conversion must lie (he
+# proves that $J$ is smallest at maximum mixedness, not that the conversion is
+# bounded); the markers are his printed numbers under the interchanged reading;
 # the dotted lines are the two ideal reactors, which are *not* bounds on this
 # problem: they belong to different RTDs entirely. The maximum-mixedness curve here
 # is the gridless DOP853 route; the printed cases use the pymrm solve.
@@ -570,7 +587,7 @@ for ax, n in zip(axes, (2, 3)):
     lo = np.array([gamma_seg(K, n) for K in Kgrid])
     hi = np.array([mm_ode(K, n, X=XDOM) for K in Kgrid])
     ax.fill_between(Kgrid, lo, hi, color="tab:blue", alpha=0.18,
-                    label="reachable with this RTD")
+                    label="between the bounds")
     ax.plot(Kgrid, lo, color="tab:blue", lw=2.0, label="complete segregation")
     ax.plot(Kgrid, hi, color="tab:red", lw=2.0, label="maximum mixedness")
     ax.plot(Kgrid, [gamma_real_seg(K, n) for K in Kgrid], color="tab:green", lw=1.3,
@@ -876,7 +893,7 @@ for p, s, mmv in LIM_D:
 _d = {p: (s, mmv) for p, s, mmv in LIM_D}
 ORDER_MARGIN_ABOVE = _d[1.1][1] - _d[1.1][0]
 ORDER_MARGIN_BELOW = _d[0.9][1] - _d[0.9][0]
-P05_MM, P05_SEG = abs(_d[0.5][1]), _d[0.5][0]
+P05_MM, P05_SEG, P07_MM = abs(_d[0.5][1]), _d[0.5][0], _d[0.7][1]
 
 display(Markdown(
     f"**(a)** The exponential-RTD collapse holds to below 1e-12 over two decades of "
@@ -891,10 +908,10 @@ display(Markdown(
     f"**(d)** The bracket reverses through order one: at $p = 1.1$ maximum mixedness "
     f"lies {ORDER_MARGIN_ABOVE:+.1e} above segregation and at $p = 0.9$ it lies "
     f"{ORDER_MARGIN_BELOW:+.1e} below it, so which bound is the upper one is decided by "
-    f"the order and not by the code. At $p = 0.5$ maximum mixedness drives the exit "
-    f"concentration to zero, to below 1e-10 (here {P05_MM:.0e}): complete conversion, which "
-    f"for an order below one is reached in finite time, while complete segregation "
-    f"leaves {P05_SEG:.4f} unreacted."))
+    f"the order and not by the code. At $p = 0.5$ and $K = 10$ maximum mixedness "
+    f"brings the exit concentration to zero, to below 1e-10 (here {P05_MM:.0e}), while "
+    f"complete segregation leaves {P05_SEG:.4f} of the feed concentration; at $p = 0.7$ "
+    f"maximum mixedness leaves {P07_MM:.4f}."))
 
 # %% [markdown]
 # ### 4. The degree of segregation, a quantity the reactor solve never touches
@@ -968,7 +985,8 @@ J_TOL = 1e-4               # reproduced: within one unit of the printed fourth d
 J_REPRO = int((JTAB["deviation"].abs() < J_TOL).sum())
 display(Markdown(
     f"{J_REPRO} of the {len(JTAB)} reproduce to within {J_TOL:g}: worst "
-    f"**{J_MAX_EX:.1e}** among them, {len(RATIONAL)} of them as exact rationals: "
+    f"**{J_MAX_EX:.1e}** among them. Two of these, complete segregation in each table, "
+    f"are $J = 1$ by definition, and {len(RATIONAL)} are exact rationals: "
     + ", ".join(f"{fr.numerator}/{fr.denominator} lands on the printed {J_P[(r, n)]:.4f}"
                 for fr, r, n in RATIONAL)
     + ". Each lands on the table whose **caption** matches, which is what makes the "
@@ -991,9 +1009,9 @@ display(Markdown(
 # %% [markdown]
 # ### 5. Where the bounds bind, and how tight they are
 #
-# A bound that is never approached is decoration. Two questions decide whether these
-# are worth anything: how wide is the bracket, and do real reactors actually spread
-# across it? The second is answerable because Zwietering supplies two *intermediate*
+# Two questions decide what the bounds are worth for the second-order rate: how wide is the bracket, in points of
+# conversion and as a ratio of the exit concentrations, and where do two ordinary
+# reactors lie in it? The second is answerable because Zwietering supplies two *intermediate*
 # reactors with exactly the same RTD, so their position inside the bracket can be
 # measured rather than assumed. Define the micromixing position
 #
@@ -1013,6 +1031,7 @@ def binding(mm=None):
             rs, rm = gamma_real_seg(K, n), gamma_real_mixed(K, n)
             rows.append({"n": n, "K": K, "segregation": s, "max mixedness": hi,
                          "relative width": (hi - s) / s, "ratio hi/lo": hi / s,
+                         "conversion gap (points)": 100 * (hi - s),
                          "mu (real segregated)": (rs - s) / (hi - s),
                          "mu (real ideally mixed)": (rm - s) / (hi - s)})
     b = pd.DataFrame(rows)
@@ -1020,6 +1039,7 @@ def binding(mm=None):
     return b, {"ratio": float(b["ratio hi/lo"].max()),
                "width": float(b["relative width"].max()),
                "width_K30_n2": float(b[(b.n == 2) & (b.K == 30)]["relative width"].iloc[0]),
+               "gap_K50_n2": float(b[(b.n == 2) & (b.K == 50)]["conversion gap (points)"].iloc[0]),
                "margin": float(min(mus.min(), 1 - mus.max())),
                "mu_min": float(mus.min()), "mu_max": float(mus.max()),
                "mu_span": float(mus.max() - mus.min())}
@@ -1029,46 +1049,80 @@ BIND, BK = binding()
 print(BIND.to_string(index=False, formatters={
     "K": "{:g}".format, "segregation": "{:.5f}".format, "max mixedness": "{:.5f}".format,
     "relative width": "{:.3f}".format, "ratio hi/lo": "{:.2f}".format,
+    "conversion gap (points)": "{:.2f}".format,
     "mu (real segregated)": "{:.3f}".format, "mu (real ideally mixed)": "{:.3f}".format}))
 
-fig, axes = plt.subplots(1, 2, figsize=(11.4, 3.9))
+
+def conversion_gap(K, n):
+    """Conversion under complete segregation minus maximum mixedness, in points."""
+    return 100 * (mm_ode(K, n, X=max(3.0, 30.0 / n)) - gamma_seg(K, n))
+
+
+def gap_peak(n, K_range=(1.0, 100.0)):
+    """(K, gap in points) where the conversion gap of ``n`` tanks is largest."""
+    lo, hi = np.log(K_range)
+    scan = np.linspace(lo, hi, 13)
+    i = int(np.argmax([conversion_gap(np.exp(u), n) for u in scan]))
+    if i in (0, len(scan) - 1):
+        raise RuntimeError("the largest gap lies on the end of the range")
+    o = minimize_scalar(lambda u: -conversion_gap(np.exp(u), n), method="bounded",
+                        bounds=(scan[i - 1], scan[i + 1]), options=dict(xatol=1e-6))
+    if not o.success:
+        raise RuntimeError(o.message)
+    return float(np.exp(o.x)), float(-o.fun)
+
+
+GAP_PEAK_K, GAP_PEAK = gap_peak(2)
+print(f"two tanks: the largest conversion gap is {GAP_PEAK:.2f} points, at K = {GAP_PEAK_K:.2f}; "
+      f"at K = 50 it is {BK['gap_K50_n2']:.2f} points")
+
+fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.9))
 ax = axes[0]
 Kw = np.logspace(np.log10(0.3), np.log10(300), 16)
 for n, c in ((2, "tab:blue"), (3, "tab:red"), (5, "tab:green"), (10, "tab:purple")):
-    w = [(mm_ode(K, n, X=max(3.0, 30.0 / n)) - gamma_seg(K, n)) / gamma_seg(K, n)
-         for K in Kw]
+    gap = np.array([conversion_gap(K, n) for K in Kw])
+    w = gap / 100 / np.array([gamma_seg(K, n) for K in Kw])
     ax.plot(Kw, w, color=c, lw=1.8, label=f"n = {n} tanks")
+    axes[1].plot(Kw, gap, color=c, lw=1.8, label=f"n = {n} tanks")
 ax.set_xscale("log"); ax.set_xlabel(r"$K = k c_0 \tau$ (-)")
 ax.set_ylabel("bracket width / segregated value (-)")
-ax.set_title("The bracket does not close at large K", fontsize=9.5)
+ax.set_title("Relative to the unconverted fraction,\nthe bracket keeps widening", fontsize=9.5)
 ax.grid(alpha=0.25); ax.legend(fontsize=8)
 
 ax = axes[1]
+ax.set_xscale("log"); ax.set_xlabel(r"$K = k c_0 \tau$ (-)")
+ax.set_ylabel("gap in conversion (points)")
+ax.set_title("In conversion it passes a maximum", fontsize=9.5)
+ax.grid(alpha=0.25); ax.legend(fontsize=8)
+
+ax = axes[2]
 ps = np.array([0.6, 0.8, 0.9, 0.95, 1.0, 1.05, 1.1, 1.3, 1.6, 2.0, 2.5, 3.0])
 for n, c in ((2, "tab:blue"), (3, "tab:red")):
     d = [mm_ode(10, n, X=XDOM, p=pp) - gamma_seg(10, n, p=pp) for pp in ps]
     ax.plot(ps, d, "o-", color=c, ms=3.5, lw=1.6, label=f"n = {n} tanks")
 ax.axhline(0.0, color="k", lw=0.8); ax.axvline(1.0, color="k", lw=0.8, ls=":")
 ax.set_xlabel("reaction order p (-)"); ax.set_ylabel(r"$c_e^{\rm mm} - c_e^{\rm seg}$ (-)")
-ax.set_title("and it vanishes only at order one (K = 10)", fontsize=9.5)
+ax.set_title("Power-law rates: it vanishes\nonly at order one (K = 10)", fontsize=9.5)
 ax.grid(alpha=0.25); ax.legend(fontsize=8)
 fig.tight_layout(); plt.show()
 
 _w50 = BIND[(BIND.n == 2) & (BIND.K == 50)].iloc[0]
 display(Markdown(
-    f"**The bounds bind hard, and they bind harder as the reaction gets faster.** "
-    f"The widest of the printed cases is the two-tank RTD at $K = 50$, where the "
+    f"**In the unconverted fraction the bracket widens as the reaction gets faster; in "
+    f"conversion it does not.** The largest ratio of exit concentrations of the "
+    f"printed cases is that of the two-tank RTD at $K = 50$, where the "
     f"maximum-mixedness exit concentration is **{BK['ratio']:.2f} times** the "
     f"segregated one, a relative bracket of {BK['width'] * 100:.0f} %. At $K = 30$ "
-    f"with two tanks it is {BK['width_K30_n2'] * 100:.0f} %. In conversion terms that is "
-    f"the difference between {100 * (1 - _w50['segregation']):.1f} % and "
-    f"{100 * (1 - _w50['max mixedness']):.1f} % conversion for one measured RTD.\n\n"
-    f"**And real reactors do occupy the bracket.** Zwietering's two intermediate "
+    f"with two tanks it is {BK['width_K30_n2'] * 100:.0f} %. In conversion the two-tank "
+    f"gap is largest at $K = {GAP_PEAK_K:.1f}$, **{GAP_PEAK:.1f} points**, and at "
+    f"$K = 50$ it is {BK['gap_K50_n2']:.1f} points: at $K = 50$ one RTD allows "
+    f"{100 * (1 - _w50['segregation']):.1f} % conversion (complete segregation) and "
+    f"{100 * (1 - _w50['max mixedness']):.1f} % (maximum mixedness).\n\n"
+    f"**Two ordinary reactors lie well inside the band; whether a real vessel can "
+    f"reach either edge is not tested.** Zwietering's two intermediate "
     f"states run from mu = {BK['mu_min']:.2f} to mu = {BK['mu_max']:.2f} across the "
     f"cases, spanning {BK['mu_span'] * 100:.0f} % of the band, and the closest either "
-    f"comes to a bound is **{BK['margin']:.2f}** of the bracket width. So neither "
-    f"bound is slack and neither is nearly attained: the band is genuinely the "
-    f"reachable set, not a loose envelope. That is the number that makes the "
+    f"comes to a bound is **{BK['margin']:.2f}** of the bracket width. That is the number that makes the "
     f"bracketing check able to fail: if the maximum-mixedness solve were wrong by "
     f"more than {BK['margin'] * 100:.0f} % of the bracket in the wrong direction, an "
     f"intermediate reactor would fall outside it."))
@@ -1141,6 +1195,128 @@ display(Markdown(
     f"length. Shorten the domain to $X = 0.5$ and the same defect moves the answer by "
     f"{FAR_X05:.1e}, which is what shows the insensitivity is a property of the domain "
     f"length and not of the check."))
+
+# %% [markdown]
+# ### 7. A rate for which the two states are not bounds
+#
+# The two states are used as bounds on this page for a rate whose curvature $R''(c)$
+# keeps one sign over the concentrations that occur, as every power law does. A
+# reactant that inhibits its own conversion gives a rate that does not:
+#
+# $$ \frac{\tau R}{c_0} \;=\; \frac{K\gamma}{(1 + A\gamma)^2}, \qquad
+#    R'' = 0 \;\text{ at }\; \gamma = 2/A . $$
+#
+# For $A \le 2$ the curvature is negative for every $\gamma < 1$; for a larger $A$ it
+# changes sign inside the range. The cell computes the two states and two real ideally
+# mixed tanks, all with the two-tank RTD, by integration without a grid
+# (`rate_states` in `model.py`, which raises when a balance has more than one steady
+# state). The same function with the second-order rate is compared with the routes used
+# above.
+
+# %%
+K_INH, A_INH = 30.0, 7.5
+
+
+def inhibited(A, K=K_INH, n=2):
+    """Conversions (%) with R = K g/(1 + A g)^2, and the distance outside the pair."""
+    x_seg, x_mm, x_tanks = (100 * (1 - g) for g in
+                            rate_states(lambda g: K * g / (1 + A * g) ** 2, n))
+    outside = max(x_tanks - max(x_seg, x_mm), min(x_seg, x_mm) - x_tanks)
+    return {"seg": x_seg, "mm": x_mm, "tanks": x_tanks, "outside": outside}
+
+
+def rate_states_gap(K=K0):
+    """Largest distance of rate_states with R = K g^2 to the second-order routes at K0."""
+    return float(np.max(np.abs(np.array(rate_states(lambda g: K * g * g, N0))
+                               - [gamma_seg(K0, N0), REF[(N0, K0)], gamma_real_mixed(K0, N0)])))
+
+
+INH, INH_MILD = inhibited(A_INH), inhibited(2.0)
+RATE_GAP = rate_states_gap()
+print(f"{'conversion (%), K = 30, two-tank RTD':<38} {'segregation':>12} {'max mixedness':>14} "
+      f"{'two mixed tanks':>16} {'outside the pair':>17}")
+for _a, _r in ((A_INH, INH), (2.0, INH_MILD)):
+    print(f"{f'A = {_a:g}, curvature changes at {2 / _a:.3f}':<38} {_r['seg']:12.2f} "
+          f"{_r['mm']:14.2f} {_r['tanks']:16.2f} {_r['outside']:+17.2f}")
+print(f"rate_states with the second-order rate against sections 1 to 5: below 1e-8 "
+      f"(here {RATE_GAP:.1e})")
+display(Markdown(
+    f"With $A = {A_INH:g}$ and $K = {K_INH:g}$ complete segregation converts "
+    f"{INH['seg']:.1f} % and maximum mixedness {INH['mm']:.1f} %, while two real ideally "
+    f"mixed tanks with the same RTD convert **{INH['tanks']:.1f} %**, "
+    f"{INH['outside']:.1f} points outside the pair. The rate has a maximum at "
+    f"$\\gamma = 1/A = {1 / A_INH:.2f}$, and its curvature changes sign at "
+    f"$\\gamma = {2 / A_INH:.2f}$. With $A = 2$, where the curvature keeps one sign, "
+    f"the same tanks lie {-INH_MILD['outside']:.2f} points inside the pair. One "
+    f"counterexample shows that the condition cannot be dropped; it does not prove that "
+    f"the pair bounds every reactor when the condition holds."))
+
+# %% [markdown]
+# ### 8. Another residence-time distribution
+#
+# `MaxMixedness` takes another RTD through `w`, the fraction still inside, and `g_in`,
+# the value at the end of the domain. Two shapes test what the tanks do not: an RTD
+# with a **jump** (laminar flow in a tube without diffusion, $w = 1$ up to
+# $x = 1/2$ and $w = 1/4x^2$ after it) and an RTD that **ends** (a triangle from
+# $x = 0$ to $2$), as a tracer record does. The reference is the backward integration
+# of eq. (31) from the same inflow value.
+
+# %%
+def w_laminar(x):
+    return 0.25 / np.maximum(x, 0.5) ** 2
+
+
+def E_laminar(x):
+    return np.where(np.asarray(x) > 0.5, 0.5 / np.maximum(x, 0.5) ** 3, 0.0)
+
+
+def w_triangle(x):
+    return np.where(np.asarray(x) < 1, 1 - np.asarray(x) ** 2 / 2,
+                    0.5 * np.clip(2 - np.asarray(x), 0, None) ** 2)
+
+
+X_LAM, K_LAM = 20.0, 1.0
+G_LAM = gamma_far(K_LAM, 2 / X_LAM)      # K g^2 + (E/w)(g - 1) = 0 with E/w = 2/x at x = X
+# E/w is 2/x after the jump at x = 1/2 and 0 before it: integrate the two parts apart
+_g_half = solve_ivp(lambda x, y: K_LAM * y ** 2 + 2 / x * (y - 1), (X_LAM, 0.5), [G_LAM],
+                    method="DOP853", rtol=1e-12, atol=1e-14)
+if not _g_half.success:
+    raise RuntimeError(_g_half.message)
+REF_LAM = float(batch(0.5, K_LAM * _g_half.y[0, -1]) * _g_half.y[0, -1])
+
+
+def laminar_error(E=None, n_cells=NCELL):
+    """Exit error for the laminar tube; ``E`` puts the source at the cell centres."""
+    return abs(gamma_mm(K_LAM, None, X=X_LAM, n_cells=n_cells, tol=NEWTON_TOL,
+                        w=w_laminar, E=E, g_in=G_LAM) - REF_LAM)
+
+
+LAM_CELLS = (400, 800, 1600, 3200)
+LAM_CENTRE = {c: laminar_error(E_laminar, c) for c in LAM_CELLS}
+LAM_FACE = {c: laminar_error(None, c) for c in LAM_CELLS}
+for c in LAM_CELLS:
+    print(f"laminar tube, {c:>4} cells: error {LAM_CENTRE[c]:.1e} with E at the cell centres, "
+          f"{LAM_FACE[c]:.1e} with the source from the face values of w")
+
+# the triangle: E/w = x/(1 - x^2/2) up to x = 1 and 2/(2 - x) after it
+K_TRI = 10.0
+REF_TRI = mm_ode(K_TRI, None, X=1.9, g_start=1.0, rtol=1e-12, atol=1e-14,
+                 ratio=lambda x: x / (1 - x * x / 2) if x < 1 else 2 / (2 - x))
+
+
+def triangle_error(n_cells=NCELL):
+    """Exit error for the triangular RTD with the domain ending where the RTD ends."""
+    return abs(gamma_mm(K_TRI, None, X=2.0, n_cells=n_cells, tol=NEWTON_TOL,
+                        w=w_triangle, g_in=1.0) - REF_TRI)
+
+
+TRI_ERR = triangle_error()
+print(f"triangle, X = 2, the end of the record: error {TRI_ERR:.1e}")
+try:
+    gamma_mm(K_TRI, None, X=XDOM, n_cells=NCELL, w=w_triangle, g_in=1.0)
+    raise AssertionError("the domain beyond the end of the record was solved")
+except (NewtonBreakdown, RuntimeError) as err:
+    print(f"triangle, X = {XDOM:g}, beyond it: {type(err).__name__}: {err}")
 
 # %% [markdown]
 # ### Claims: what each number is, and how it is checked
@@ -1246,7 +1422,8 @@ value("limit_plugflow_seg_gap_n300", PFR_GAP_300)
 value("order_margin_p_1p1", ORDER_MARGIN_ABOVE)
 value("order_margin_p_0p9", ORDER_MARGIN_BELOW)
 bound("limit_order_half_mm_exit", P05_MM, max=1e-10, basis="tolerance",
-      note="order 0.5 exhausts in finite time; DOP853 atol 1e-14")
+      note="order 0.5, K = 10, two tanks; DOP853 atol 1e-14")
+value("limit_order_0p7_mm_exit", P07_MM, note="order 0.7, K = 10, two tanks, c_e/c0")
 value("limit_order_half_seg", P05_SEG)
 # --- degree of segregation ------------------------------------------------------------------------
 value("J_max_dev_seven_of_eight", J_MAX_EX)
@@ -1267,6 +1444,23 @@ value("bracket_min_margin_of_interior", BK["margin"])
 value("bracket_mu_min", BK["mu_min"])
 value("bracket_mu_max", BK["mu_max"], rtol=0.01)
 value("bracket_mu_span", BK["mu_span"])
+value("bracket_gap_peak_points_n2", GAP_PEAK, rtol=0.01, note="conversion points, two tanks")
+value("bracket_gap_peak_K_n2", GAP_PEAK_K, note="K at the largest conversion gap, two tanks")
+value("bracket_gap_K50_points_n2", BK["gap_K50_n2"], rtol=0.01, note="conversion points")
+# --- a rate whose curvature changes sign, K = 30, A = 7.5, two-tank RTD -------------------------------
+value("inhibited_conversion_segregation", INH["seg"], rtol=1e-3, note="percent")
+value("inhibited_conversion_max_mixedness", INH["mm"], rtol=1e-3, note="percent")
+value("inhibited_conversion_two_tanks", INH["tanks"], rtol=1e-3, note="percent")
+value("inhibited_points_outside_the_pair", INH["outside"], rtol=0.01,
+      note="two ideally mixed tanks beyond the nearer state, conversion points")
+bound("rate_states_vs_second_order_routes", RATE_GAP, max=1e-8, basis="tolerance",
+      note="the integration for any rate law with R = K g^2, K = 10, two tanks")
+# --- another RTD --------------------------------------------------------------------------------------
+value("laminar_error_source_at_centres", LAM_CENTRE[NCELL], note="800 cells, X = 20, K = 1")
+bound("laminar_error_source_from_faces", max(LAM_FACE.values()), max=1e-4, basis="theory",
+      note="largest of 400 to 3200 cells; the discretisation error without the jump error")
+bound("triangle_error_domain_at_record_end", TRI_ERR, max=1e-7, basis="theory",
+      note="800 cells; second-order discretisation error")
 # --- the traps --------------------------------------------------------------------------------------
 value("break_exit_cell_uniform_grid", abs(CELL_SHIFT_UNI), note="first cell minus face, uniform")
 value("exit_cell_shift_graded", abs(CELL_SHIFT_GRADED), note="first cell minus face, graded")
@@ -1435,6 +1629,7 @@ brk("max mixedness at order 1 in the order sweep", "order_margin_p_0p9",
 _p07 = order_sweep((0.7,))[0]
 brk("order 0.7 instead of 0.5", "limit_order_half_mm_exit", abs(_p07[2]))
 brk("order 0.7 instead of 0.5", "limit_order_half_seg", _p07[1])
+brk("order 0.9 instead of 0.7", "limit_order_0p7_mm_exit", order_sweep((0.9,))[0][2])
 # --- the interchange and the printed tables -------------------------------------------------------
 for row, key in (("complete_segregation", "eq38"), ("real_segregated", "eq3940"),
                  ("real_ideally_mixed", "eq42")):
@@ -1494,6 +1689,22 @@ for metric, key in (("bracket_max_ratio_hi_over_lo", "ratio"),
                     ("bracket_min_margin_of_interior", "margin"), ("bracket_mu_min", "mu_min"),
                     ("bracket_mu_max", "mu_max"), ("bracket_mu_span", "mu_span")):
     brk("v_const=True in every case", metric, _bv[key])
+brk("v_const=True in every case", "bracket_gap_K50_points_n2", _bv["gap_K50_n2"])
+_pk3 = gap_peak(3)
+brk("three tanks instead of two", "bracket_gap_peak_K_n2", _pk3[0])
+brk("three tanks instead of two", "bracket_gap_peak_points_n2", _pk3[1])
+for metric, key in (("inhibited_conversion_segregation", "seg"),
+                    ("inhibited_conversion_max_mixedness", "mm"),
+                    ("inhibited_conversion_two_tanks", "tanks"),
+                    ("inhibited_points_outside_the_pair", "outside")):
+    brk("A = 2 (curvature of one sign) instead of 7.5", metric, inhibited(2.0)[key])
+brk("rate K g^2 with K = 10.1 instead of 10", "rate_states_vs_second_order_routes",
+    rate_states_gap(K=10.1))
+# --- another RTD ----------------------------------------------------------------------------------------
+brk("source from the faces instead of the centres", "laminar_error_source_at_centres",
+    laminar_error(None))
+brk("E at the cell centres", "laminar_error_source_from_faces", laminar_error(E_laminar))
+brk("n_cells=50", "triangle_error_domain_at_record_end", triangle_error(n_cells=50))
 # --- the traps ----------------------------------------------------------------------------------------
 brk("graded grid instead of uniform", "break_exit_cell_uniform_grid", abs(CELL_SHIFT_GRADED))
 brk("uniform grid instead of graded", "exit_cell_shift_graded", abs(CELL_SHIFT_UNI))
@@ -1546,31 +1757,38 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # %% [markdown]
 # ## What pymrm adds
 #
-# **To the physics, nothing.** Zwietering's bounds are right, his four mixing states
-# are correctly formulated, and his printed conversions are reproduced to the
-# precision measured in the Results section above. This page adds no term to
+# **To the physics, nothing.** Zwietering's four mixing states
+# are correctly formulated. Of his 44 printed conversions 40 are reproduced within
+# 0.001, and of his 8 degrees of segregation 7 within 1e-4, two of which are 1 by
+# definition. This page adds no term to
 # eq. (31) and no state of mixing he did not define.
 #
-# What it adds is arithmetic he had to do by hand, and three things that follow from
+# What it adds is arithmetic, and three things that follow from
 # being able to do it cheaply.
 #
 # 1. **The dashes in each maximum-mixedness row are filled in.** Zwietering
 #    integrated eq. (31) only for the values of $K$ the data cell lists; at the
 #    others the tables carry a dash. Those values are computed below. They are an
 #    extension, not agreement, and are labelled as such.
-# 2. **The size of his own integration error is measurable.** Only one row in
-#    either table sits outside one unit of his last decimal (0.001), and it is the
-#    one row he had to integrate by hand. The bias is computed above, not asserted.
+# 2. **The deviation of his stepwise integration is measurable.** Only one row in
+#    either table sits outside one unit of his last decimal (0.001): maximum mixedness
+#    for two tanks. The same integration for three tanks agrees. The bias is computed
+#    above; its cause is not established.
 # 3. **The interchange of the two tables' conversion bodies** is visible only once
 #    every value can be recomputed in a second.
 #
-# **And the conservative discretisation is the pymrm-shaped part.** Eq. (31) is
-# usually presented, and usually solved, as an initial-value problem. Written as
+# The page also shows with one computed case that the two states are not bounds for
+# every rate law (validation section 7); the paper states them as limits for an order
+# above or below one.
+#
+# **The discretisation is the pymrm part.** The conservative form is Zwietering's own
+# slice balance (his p. 9), from which he derives eq. (31); he then integrates eq. (31)
+# as an initial-value problem. Written as
 # $\operatorname{div}(v\gamma) = E - Kw\gamma^p$ with $v = -w$ it is an ordinary
 # convection-reaction boundary-value problem with a decaying velocity field and a
 # distributed feed: the same operator stack as a plug-flow reactor with side
 # injection, `construct_convflux_upwind` and `construct_div`, van Leer face fluxes
-# with their exact Jacobian from `ConvFluxTVD`, and `newton`. That reframing makes
+# with their exact Jacobian from `ConvFluxTVD`, and `newton`. Solving the balance itself makes
 # the life-expectation coordinate behave like any other spatial axis: the van Leer
 # solve converges at second order on the graded grid, conserves the side feed to
 # round-off when the exit is read on the face, and needs a handful of Newton
@@ -1582,9 +1800,10 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # than the 800-cell solve (the implementation cell prints times and errors of
 # both), and every number on this page could have been computed without a grid.
 # What the conservative finite-volume form adds is a discrete balance that closes
-# to round-off, the whole profile as one Newton system, and the operator stack a
-# reactor model with side feeds, a second phase or a measured RTD on a grid would
-# reuse, where an initial-value march is no longer available.
+# to round-off, the whole profile as one Newton system, and an operator stack that
+# extends to problems an initial-value march cannot do, such as axial dispersion or a
+# countercurrent second phase. Side feeds and a measured RTD do not need it:
+# Zwietering recommends the backward march for a tracer curve (his p. 9).
 
 # %%
 fill = []
@@ -1621,7 +1840,7 @@ _s50 = float(fdf[(fdf["RTD the body is"] == "2 tanks") & (fdf.K == 50)]
 display(Markdown(
     f"The dash at $K = 50$ for the two-tank RTD is **{FILLED_K50_N2:.4f}**, against "
     f"{_s50:.4f} for complete segregation in the same column (printed "
-    f"{printed(2, 'complete_segregation')[50]:.3f}): the widest bracket in either "
+    f"{printed(2, 'complete_segregation')[50]:.3f}): the largest ratio of the two exit concentrations in either "
     f"table, and the one Zwietering stopped short of. The bracket widths in the table "
     f"divide by the computed segregated value, the same basis as the "
     f"maximum-mixedness value."))
@@ -1634,21 +1853,30 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # %% [markdown]
 # ## Reuse
 #
-# **When this page's result matters.** Whenever a conversion is being predicted from
-# a measured RTD and the reaction is not first order. The bracket is the honest error
-# bar on that prediction, and the table in validation section 5 shows it is not
-# small: it exceeds the segregated value itself at the fast end of Zwietering's own
-# range, and it *widens* with $K$ rather than closing. A tracer experiment is not a
-# substitute for knowing the mixing state.
+# **When this page's result matters.** Whenever a conversion is predicted from a
+# measured RTD for one premixed feed and a power-law rate of order other than one. The
+# bracket is the error bar on that prediction. For second order and two tanks it is
+# largest in conversion near $K = 10$ (5.4 points) and falls to 4.0 points at
+# $K = 50$. In the unconverted fraction it keeps growing: a factor 2.12 at $K = 50$.
+# So it matters most when the residual reactant has a specification.
 #
-# **How to reuse the solver.** `MaxMixedness` in `model.py` reads its RTD in two
-# places in its constructor, the calls to `E_rtd` and `W_rtd` (and `gamma_far` for
-# the far-field value); the Erlang pair here is only the example Zwietering worked.
-# Replace them by the frequency function and $w = 1 - F$ of the RTD you measured (or
-# the one `A2.1`'s axial-dispersion model implies, or the one `A2.3` predicts for a
-# capillary) and the two bounds follow with no change to the operators or the
-# solver. Three things to carry over:
+# For a rate whose curvature changes sign (strong inhibition by the
+# reactant), compute the two states with `rate_states`, but do not call them
+# bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
+# 66.6 % while the two states give 49.5 % and 62.3 %.
 #
+# **How to reuse the solver.** The Erlang pair here is only the example Zwietering
+# worked. For another RTD give `MaxMixedness` (or `gamma_mm`) the fraction still inside,
+# `w(x)` with $x = \lambda/\tau$, and the inflow value `g_in` (validation section 8);
+# the operators and the solver do not change. Complete segregation is the integral of
+# $E(x)$ times `batch(x, K, p)`. The conditions and habits to carry over:
+#
+# - **End the domain where the record ends.** Beyond it $w = 0$ and the Jacobian is
+#   singular; validation section 8 shows Newton stopping on it.
+# - **Take the cell source from the face values of $w$**, the default when `w` is given:
+#   `-np.diff(w_f)/np.diff(x_f)`. With $E$ at the cell centres an RTD with a jump costs
+#   8.0e-3 in $c_e/c_0$ (laminar tube, $K = 1$, 800 cells to $X = 20$), and on
+#   finer grids that error does not fall at second order.
 # - **Integrate backwards.** Forward integration of eq. (31) blows up; the break
 #   table shows the adaptive solver stopping. In the conservative formulation this
 #   is automatic: it is just the sign of the face velocity.
@@ -1658,7 +1886,7 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # - **Do not bother tuning the far-field boundary value, and do not claim it as a
 #   check.** Measured here, it makes no difference at the production domain length;
 #   what *does* matter is that the domain is long enough, and that is the knob to
-#   refine.
+#   refine, up to the end of the record.
 #
 # **What this page cannot conclude.**
 #
@@ -1696,7 +1924,19 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # %%
 # Claims: every registered number printed, agreement.json written for CI, and an
 # exception raised when a claim fails its own check or has no break row.
-claims.says("2.1", "bracket_max_ratio_hi_over_lo")             # page description
+claims.says("2.1", "bracket_max_ratio_hi_over_lo")             # description, opening
+claims.says("40", "tables_within_0p001_interchanged")          # What pymrm adds
+claims.says("44", "n_printed_conversions")
+claims.says("7", "J_reproduced_within_1e-4")
+claims.says("8", "n_printed_J")
+for _lit, _name in (("5.4", "bracket_gap_peak_points_n2"), ("10", "bracket_gap_peak_K_n2"),
+                    ("4.0", "bracket_gap_K50_points_n2"),        # opening, Reuse
+                    ("2.12", "bracket_max_ratio_hi_over_lo"),    # Reuse
+                    ("66.6", "inhibited_conversion_two_tanks"),
+                    ("49.5", "inhibited_conversion_segregation"),
+                    ("62.3", "inhibited_conversion_max_mixedness"),
+                    ("8.0e-3", "laminar_error_source_at_centres")):
+    claims.says(_lit, _name)
 claims.says("more than 3 %", "J_mm_3tank_rel_discrepancy")       # Reuse
 # the bound phrases written into the generated sentences, tied to their claims
 for _lit, _name in (("below 1e-8", "mm_richardson_vs_dop853_max"),
@@ -1711,6 +1951,7 @@ for _lit, _name in (("below 1e-8", "mm_richardson_vs_dop853_max"),
                     ("below 1e-10", "limit_order_half_mm_exit"),
                     ("below 1e-8", "J_mm_2tank_vs_closed_form"),
                     ("below 1e-12", "J_variance_identity_residual"),
+                    ("below 1e-8", "rate_states_vs_second_order_routes"),
                     ("below 1e-12", "break_farfield_root_shift")):
     claims.says(_lit, _name)
 claims.report();   # the semicolon keeps the notebook from echoing the payload

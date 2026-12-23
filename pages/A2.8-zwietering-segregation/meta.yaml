@@ -24,8 +24,9 @@ fit_or_test: >
   ENTIRELY TEST, with zero fitted quantities. The model has exactly one input,
   the dimensionless group K = k c0 tau, and it is read from Zwietering's own
   column heading. Nothing is calibrated, no constant is adjusted, no property is
-  looked up, and no figure is digitised. All 44 printed conversions and all 8
-  printed degrees of segregation are held-out predictions from two integers - the
+  looked up, and no figure is digitised. The 44 <!-- claim: n_printed_conversions --> printed
+  conversions and six of the 8 <!-- claim: n_printed_J --> printed degrees of segregation are
+  held-out tests (the other two are 1 by definition); the inputs are the
   number of tanks and K. The one place where a choice was made is the assignment
   of each table's conversion body to a residence-time distribution, and that
   choice is decided by three closed forms Zwietering printed himself rather than
@@ -33,40 +34,45 @@ fit_or_test: >
   are reported.
 
 validation:
-  - "all 44 printed values of ce/c0 in Tables 1 and 2 reproduced with zero fitted parameters: worst 4.5e-03, rms 8.3e-04, 40 of 44 inside 0.001, and every cell outside it in the two-tank maximum-mixedness row; read as captioned the worst is 3.5e-02 and 0 of 44 are inside 0.001"
-  - "the interchange of the two tables' conversion bodies established from Zwietering's OWN printed closed forms and no model of ours: eq. (42), derived from eq. (41)'s 2/tau and therefore unambiguously the two-vessel chain, reproduces Table 2's ideally-mixed row to 4.1e-04 and Table 1's only to 3.3e-02; eq. (38) gives 5.3e-04 against 2.4e-02 and eqs. (39)+(40) give 7.7e-04 against 2.1e-02. Table 1 prints the smaller value in all 22 paired cells, as the narrower three-tank RTD must. The J column does NOT move with the body, which is what makes it an interchange rather than a relabelling"
-  - "the maximum-mixedness value computed a SECOND way: van Leer finite volume on the conservative form solved by Newton with the exact Jacobian (ConvFluxTVD), against the non-conservative eq. (31) integrated as an initial-value problem by DOP853 with no grid and no flux, agreeing to 8.6e-07 over twelve cases, the 800-cell grid error, which is 0.02 % of the deviation being measured against Zwietering's own numbers; the Richardson limit of 1600 and 3200 cells lies within 1e-8 of the reference. Van Leer deferred correction solves the same discrete equations and lands on the Newton solution to below 1e-11 in every cell"
-  - "BOTH refinement axes measured, with the ladder printed: grid at observed order 2.00 with van Leer (successive orders 2.00 to 2.14 from 200 cells, every rung of one sign) and 1.00 with bare upwind; domain truncation decaying at 8.44 per unit of X at K = 10; over all printed cases the difference is 3.5e-10 at X = 4 (K = 3, two tanks, the slowest) and below 1e-13, the floor set by the DOP853 tolerance, at the production X = 6. The decay is predicted rather than fitted (a perturbation at X is damped by exp(-int mu dx) with mu = 2 K gamma + E/w, and the far-field error itself falls like 1/X), and observed over predicted lands within 8 % across four windows. The reference solver's tolerance is a third axis, converged to below 1e-12"
-  - "the discrete balance (outflow on the exit face, inflow at X, integrated source) closes to below 1e-12 in all twelve cases; with the exit read at the first cell centre it fails by 4.1e-07"
-  - "four analytical limits, each able to fail: the exponential RTD collapsing onto the stirred-tank root (his eq. II,12) to below 1e-12; a first-order reaction collapsing both bounds onto (1+K/n)^-n to below 1e-12 (the two routes share the RTD functions, so the anchor is the exact closed-form value, not route independence); the plug-flow limit closing the bracket from 83 % of the segregated value at 2 tanks to 4.0 % at 300; and the bracket REVERSING through order one, +8.3e-03 at p = 1.1 and -7.4e-03 at p = 0.9"
-  - "seven of the eight printed degrees of segregation reproduced to 4.3e-05, four of them as exact rationals: (n-1)/(n+5) and 1 - 6(n-1)/((n+1)(n+5)) give 1/7, 1/4, 5/7 and 5/8 against the printed 0.1429, 0.2500, 0.7143 and 0.6250, and the two-tank maximum-mixedness quadrature meets its closed form (2e E1(1) - 1)/7 = 0.027528 to below 1e-8. J is a property of the RTD and the mixing state alone, so this exercises the age and life-expectation machinery that the conversion columns never touch"
-  - "how tight the bounds actually are, measured rather than asserted: the widest of the twelve printed cases is 2.12x (two tanks, K = 50) and the narrowest 1.12x, and Zwietering's two INTERMEDIATE reactors occupy mu = 0.23 to 0.85 of the band, coming no closer than 0.15 of the bracket width to either bound. So the bracketing check can fail"
-  - "Zwietering's Appendix I variance identity, var alpha = var between + var within, closes to below 1e-12 for both RTDs; the two sides share alpha_P, so it tests that the age quadratures are consistent with each other and with the RTD, not the shape of alpha_P, and a within-point age distribution taken from the three-tank RTD breaks it"
+  - "the 44 <!-- claim: n_printed_conversions --> printed values of ce/c0 in Tables 1 and 2 compared with zero fitted parameters: worst 4.5e-03 <!-- claim: tables_max_dev_interchanged -->, rms 8.3e-04 <!-- claim: tables_rms_dev_interchanged -->, 40 <!-- claim: tables_within_0p001_interchanged --> of 44 inside 0.001, and every cell outside it in the two-tank maximum-mixedness row; read as captioned the worst is 3.5e-02 <!-- claim: tables_max_dev_as_captioned --> and 0 <!-- claim: tables_within_0p001_as_captioned --> of 44 are inside 0.001"
+  - "the interchange of the two tables' conversion bodies established from Zwietering's OWN printed closed forms and no model of ours: eq. (42), derived from eq. (41)'s 2/tau and therefore unambiguously the two-vessel chain, reproduces Table 2's ideally-mixed row to 4.1e-04 <!-- claim: eq42_vs_table2_max_dev --> and Table 1's only to 3.3e-02 <!-- claim: eq42_vs_table1_max_dev -->; eq. (38) gives 5.3e-04 <!-- claim: eq38_vs_table2_max_dev --> against 2.4e-02 <!-- claim: eq38_vs_table1_max_dev --> and eqs. (39)+(40) give 7.7e-04 <!-- claim: eq3940_vs_table2_max_dev --> against 2.1e-02 <!-- claim: eq3940_vs_table1_max_dev -->. Table 1 prints the smaller value in all 22 <!-- claim: printed_table1_below_table2 --> paired cells, as the narrower three-tank RTD must. The J column does NOT move with the body, which is what makes it an interchange rather than a relabelling"
+  - "the maximum-mixedness value computed a SECOND way: van Leer finite volume on the conservative form solved by Newton with the exact Jacobian (ConvFluxTVD), against the non-conservative eq. (31) integrated as an initial-value problem by DOP853 with no grid and no flux, agreeing to 8.6e-07 <!-- claim: mm_pymrm_vs_dop853_max --> over twelve cases, the 800-cell grid error, which is 0.02 % <!-- claim: mm_route_gap_over_table_dev --> of the deviation being measured against Zwietering's own numbers; the Richardson limit of 1600 and 3200 cells lies below 1e-8 <!-- claim: mm_richardson_vs_dop853_max --> from the reference. Van Leer deferred correction solves the same discrete equations and lands on the Newton solution to below 1e-11 <!-- claim: mm_deferred_vs_newton_max --> in every cell"
+  - "BOTH refinement axes measured, with the ladder printed: grid at observed order 2.00 <!-- claim: mm_grid_order_vanleer --> with van Leer (successive orders 2.00 <!-- claim: mm_grid_order_vanleer_min --> to 2.14 <!-- claim: mm_grid_order_vanleer_max --> from 200 cells, every rung of one sign) and 1.00 <!-- claim: mm_grid_order_upwind --> with bare upwind; domain truncation decaying at 8.44 <!-- claim: mm_truncation_decay_rate --> per unit of X at K = 10; over all printed cases the difference is 3.5e-10 <!-- claim: mm_truncation_error_at_X4_all_cases --> at X = 4 (K = 3, two tanks, the slowest) and below 1e-13 <!-- claim: mm_truncation_error_at_X6_all_cases -->, the floor set by the DOP853 tolerance, at the production X = 6. The decay is predicted rather than fitted (a perturbation at X is damped by exp(-int mu dx) with mu = 2 K gamma + E/w, and the far-field error itself falls like 1/X), and observed over predicted differs from 1 by 8 % <!-- claim: mm_truncation_model_max_rel_err --> at most across four windows. The reference solver's tolerance is a third axis, converged to below 1e-12 <!-- claim: mm_reference_tolerance_error -->"
+  - "the discrete balance (outflow on the exit face, inflow at X, integrated source) closes to below 1e-12 <!-- claim: mm_balance_gap_face --> in all twelve cases; with the exit read at the first cell centre it does not"
+  - "four analytical limits, each able to fail: the exponential RTD collapsing onto the stirred-tank root (his eq. II,12) to below 1e-12 <!-- claim: limit_exponential_rtd_max_dev -->; a first-order reaction collapsing both bounds onto (1+K/n)^-n to below 1e-12 <!-- claim: limit_first_order_vs_exact --> (the two routes share the RTD functions, so the anchor is the exact closed-form value, not route independence); the plug-flow limit closing the bracket on the exit concentration from 83 % <!-- claim: bracket_rel_width_K30_n2 --> of the segregated value at 2 tanks to 4.0 % <!-- claim: limit_plugflow_rel_width_n300 --> at 300 (K = 30); and the bracket REVERSING through order one, +8.3e-03 <!-- claim: order_margin_p_1p1 --> at p = 1.1 and -7.4e-03 <!-- claim: order_margin_p_0p9 --> at p = 0.9"
+  - "7 <!-- claim: J_reproduced_within_1e-4 --> of the 8 <!-- claim: n_printed_J --> printed degrees of segregation reproduced to 4.3e-05 <!-- claim: J_max_dev_seven_of_eight -->, two of them 1 by definition and four as exact rationals: (n-1)/(n+5) and 1 - 6(n-1)/((n+1)(n+5)) give 1/7, 1/4, 5/7 and 5/8 against the printed 0.1429, 0.2500, 0.7143 and 0.6250, and the two-tank maximum-mixedness quadrature meets its closed form (2e E1(1) - 1)/7 to below 1e-8 <!-- claim: J_mm_2tank_vs_closed_form -->. J is a property of the RTD and the mixing state alone, so this exercises the age and life-expectation machinery that the conversion columns never touch"
+  - "how tight the bounds are for the second-order rate, measured rather than asserted: the largest ratio of the two exit concentrations in the twelve computed cases is 2.12 <!-- claim: bracket_max_ratio_hi_over_lo --> (two tanks, K = 50), while the gap in conversion for two tanks is largest near K = 10 <!-- claim: bracket_gap_peak_K_n2 -->, 5.4 <!-- claim: bracket_gap_peak_points_n2 --> points, and falls to 4.0 <!-- claim: bracket_gap_K50_points_n2 --> points at K = 50; Zwietering's two INTERMEDIATE reactors lie between mu = 0.23 <!-- claim: bracket_mu_min --> and 0.85 <!-- claim: bracket_mu_max --> of the band, and the closest either comes to a bound is 0.15 <!-- claim: bracket_min_margin_of_interior --> of the bracket width to either bound. So the bracketing check can fail"
+  - "a rate whose curvature changes sign, K g/(1 + A g)^2 with K = 30 and A = 7.5, for which the two states are not bounds: with the two-tank RTD complete segregation converts 49.5 <!-- claim: inhibited_conversion_segregation --> %, maximum mixedness 62.3 <!-- claim: inhibited_conversion_max_mixedness --> % and two real ideally mixed tanks 66.6 <!-- claim: inhibited_conversion_two_tanks --> %; with A = 2, where the curvature keeps one sign, the tanks lie between the two states. The same integration with the second-order rate reproduces the other routes to below 1e-8 <!-- claim: rate_states_vs_second_order_routes -->"
+  - "two other residence-time distributions against the backward integration of eq. (31): a laminar tube, whose RTD has a jump, where the source from the face values of 1 - F keeps the error below 1e-4 <!-- claim: laminar_error_source_from_faces --> and the source from E at the cell centres costs 8.0e-03 <!-- claim: laminar_error_source_at_centres --> on 800 cells; and a triangular RTD of finite length, below 1e-7 <!-- claim: triangle_error_domain_at_record_end --> with the domain ending where the record ends and a singular Jacobian beyond it"
+  - "Zwietering's Appendix I variance identity, var alpha = var between + var within, closes to below 1e-12 <!-- claim: J_variance_identity_residual --> for both RTDs; the two sides share alpha_P, so it tests that the age quadratures are consistent with each other and with the RTD, not the shape of alpha_P, and a within-point age distribution taken from the three-tank RTD breaks it"
   - "a defect-injection table in which every claim is failed by at least one row: physics defects in the solve (side feed deleted, face velocity -1, first order against second-order tables, reaction sign flipped, for which no steady solution exists), discretisation defects (short domains, coarse, uniform and first-order grids), defects in the reference (forward integration, which blows up, and E/w replaced by its far-field constant), the tables assigned as captioned, the closed forms compared with the other table, the J column assigned as the bodies, a wrong mean age in eq. (28), and the filled dashes divided by the printed segregated value"
-  - "UNTESTED and labelled as such: the far-field boundary condition. Replacing the root of K g^p + n(g-1) = 0 by g = 1 moves the answer by below 1e-12 at the production X = 6, against the same solve with the root: the backward integration is contracting, so by x = 6 every trace of the starting value is gone. Shortening the domain to X = 0.5 makes the same defect worth 1.7e-02, which is what shows the insensitivity belongs to the domain length and not to the check"
+  - "UNTESTED and labelled as such: the far-field boundary condition. Replacing the root of K g^p + n(g-1) = 0 by g = 1 moves the answer by below 1e-12 <!-- claim: break_farfield_root_shift --> at the production X = 6, against the same solve with the root: the backward integration is contracting, so by x = 6 every trace of the starting value is gone. Shortening the domain to X = 0.5 makes the same defect worth 1.7e-02 <!-- claim: break_farfield_root_shift_X0p5 -->, which is what shows the insensitivity belongs to the domain length and not to the check"
 
 adds: >
-  Nothing to the physics. Zwietering's bounds are right, his four states of mixing
-  are correctly formulated, and 40 of his 44 printed conversions are reproduced to
-  within 0.001, the four that are not being the four cells of the one row he had
-  to integrate by hand.
+  Nothing to the physics. Zwietering's four states of mixing
+  are correctly formulated, and 40 <!-- claim: tables_within_0p001_interchanged --> of
+  his 44 <!-- claim: n_printed_conversions --> printed conversions are reproduced to within 0.001;
+  the four that are not are the maximum-mixedness row for two tanks.
 
-  What is new is arithmetic he could not afford in 1959, and three things that
+  What is new is arithmetic, and three things that
   follow from it. First, the conversion bodies of Tables 1 and 2 are interchanged
   with respect to their captions, established from three closed forms he printed
   himself, confirmed by the physical ordering (three tanks are a narrower RTD and
   must convert more), and pinned down by the J column not moving with the body.
-  Second, his own hand-integration error is measurable: his two-tank
-  maximum-mixedness row carries a systematic +1.10 % bias, all four printed
-  deviations of one sign, while his three-tank row is exact to the printed
+  Second, the deviation of his stepwise integration is measurable: his two-tank
+  maximum-mixedness row carries a +1.10 % <!-- claim: mm_2tank_mean_bias --> bias, all
+  4 <!-- claim: mm_2tank_deviations_positive --> printed deviations of one sign (cause not established), while his three-tank row is exact to the printed
   precision and every algebraic row in both tables is inside one unit in his last
   printed decimal. Third, the dashes are filled in: he integrated eq. (31) only for
-  K = 5, 10, 20 and 30, and the K = 50 two-tank value, 0.0753 against a segregated
-  0.0355, is the widest bracket in either table.
+  K = 5, 10, 20 and 30, and the K = 50 two-tank value, 0.0753 <!-- claim: filled_dash_mm_K50_2tank -->,
+  is 2.12 <!-- claim: bracket_max_ratio_hi_over_lo --> times the segregated one, the largest ratio in either table.
+  The page also shows with one computed case that the two states are not bounds for a
+  rate whose curvature changes sign.
 
-  The pymrm-shaped contribution is the reformulation. Eq. (31) is normally
-  presented and solved as an initial-value problem in life expectancy. Written
-  conservatively as div(v gamma) = E - K w gamma^p with v = -w it is an ordinary
+  The pymrm-shaped contribution is the discretisation. The conservative form is
+  Zwietering's own slice balance (p. 9), from which he derives eq. (31) and then
+  integrates it as an initial-value problem in life expectancy. Written as
+  div(v gamma) = E - K w gamma^p with v = -w it is an ordinary
   convection-reaction boundary-value problem with a decaying velocity field and a
   distributed side feed: construct_convflux_upwind, construct_div, van Leer face
   fluxes with their exact Jacobian from ConvFluxTVD and newton, so the
@@ -77,24 +83,35 @@ adds: >
   the faster or more accurate route for this scalar equation: DOP853 at a loose
   tolerance is as fast and more accurate than the 800-cell solve. What it adds is
   the closed discrete balance, the profile as one Newton system, and an operator
-  stack that a model with side feeds, a second phase or a measured RTD on a grid
-  can reuse.
+  stack that extends to axial dispersion or a countercurrent second phase, which an
+  initial-value march cannot do. Side feeds and a measured RTD do not need it:
+  Zwietering recommends the backward march for a tracer curve (p. 9).
 
 agreement: >
   Not applicable in the experimental sense; this is a tier 6 analytical page and
-  the source contains no measurement of any kind. The strongest check is the 44
-  printed conversions, reproduced with zero fitted parameters to a worst 4.5e-03
-  and an rms 8.3e-04, with 40 of 44 inside one unit in his last printed decimal.
+  the source contains no measurement of any kind. The strongest check is the 44 <!-- claim: n_printed_conversions -->
+  printed conversions, compared with zero fitted parameters: worst deviation
+  4.5e-03 <!-- claim: tables_max_dev_interchanged -->, rms 8.3e-04 <!-- claim: tables_rms_dev_interchanged -->,
+  with 40 <!-- claim: tables_within_0p001_interchanged --> of 44 inside one unit in his last printed decimal.
   The check with the most resolution is the second computation of the
-  maximum-mixedness value, 8.6e-07 between a conservative finite-volume solve and
+  maximum-mixedness value, 8.6e-07 <!-- claim: mm_pymrm_vs_dop853_max --> between a conservative finite-volume solve and
   a gridless adaptive integration of the non-conservative form, the grid error of
   the first. The check with the most power over the RTD machinery is the degree
-  of segregation, seven of eight to 4.3e-05 including four exact rationals. The
+  of segregation, 7 <!-- claim: J_reproduced_within_1e-4 --> of
+  8 <!-- claim: n_printed_J --> to 4.3e-05 <!-- claim: J_max_dev_seven_of_eight -->, two of them 1 by definition and four exact rationals. The
   headline result the page exists for is not an agreement at all but a width: the
-  two bounds differ by a factor 2.12 at the widest of Zwietering's twelve cases,
+  two exit concentrations differ by a factor 2.12 <!-- claim: bracket_max_ratio_hi_over_lo --> at K = 50 with two tanks, while the
+  gap in conversion is largest near K = 10 <!-- claim: bracket_gap_peak_K_n2 -->,
+  5.4 <!-- claim: bracket_gap_peak_points_n2 --> points, and is 4.0 <!-- claim: bracket_gap_K50_points_n2 --> points at K = 50,
   and both of his intermediate reactors sit well inside that band.
 
 caveats: >
+  The two states are used as bounds only for a rate whose curvature keeps one sign over
+  the concentrations that occur, such as a power law. That is a condition of use, not
+  a theorem of the paper: Zwietering proves that J is minimal and states the limits on
+  conversion for an order above or below one without proof. For a rate with strong
+  inhibition by the reactant the page computes a reactor outside the two states.
+
   Tier 6, and emphatically NOT experimental validation. Zwietering 1959 measures
   nothing; its three figures are schematics of pipe-and-tank arrangements and
   nothing is digitised. Every number here is checked against his arithmetic or
@@ -102,12 +119,12 @@ caveats: >
 
   The bounds are not shown to be ATTAINABLE by a real vessel. Both extremes are
   imaginary reactors. What the page shows is that two ordinary reactors with the
-  same RTD sit at 0.23 to 0.37 and 0.70 to 0.85 of the band; whether anything
+  same RTD sit between 0.23 <!-- claim: bracket_mu_min --> and 0.85 <!-- claim: bracket_mu_max --> of the band; whether anything
   physical approaches either edge is not addressed here or in the paper.
 
   One printed value is not reproduced and is not repaired. The three-tank degree
-  of segregation under maximum mixedness computes to 0.080296 against the printed
-  0.0831, a 3.4 % discrepancy. The two-tank companion meets its closed form and
+  of segregation under maximum mixedness computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed
+  0.0831, a 3.4 % <!-- claim: J_mm_3tank_rel_discrepancy --> discrepancy. The two-tank companion meets its closed form and
   Appendix I's variance identity closes, so the quadrature is probably right and
   the printed value probably a slip, but the page says "probably" and adjusts
   neither number.
@@ -129,6 +146,3 @@ caveats: >
   publishes none, and the dispersion data on A2.3, A2.5 and A2.6 bear on measured
   RTDs rather than analytic ones. The one sibling finding that does bear on this
   page is A2.6's outlet-face trap, and it is measured on the page.
-
-  The page range is 11(1), 1-15, not the 1-11 that is universally cited. Read off
-  the printed folio on a 300 dpi render of the last page.

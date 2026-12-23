@@ -11,13 +11,6 @@ source:
   doi: 10.1016/0009-2509(59)80068-3
   access: "institutional subscription, TU Eindhoven (lawful access)"
   licence: "all rights reserved (facts extracted; no page image reproduced)"
-  page_range_note: >
-    The article is almost universally cited as "11, 1-11". It is not. The last
-    page carries the printed folio 15 and holds eqs (II, 11) and (II, 12) and the
-    three-item reference list; the PDF has fifteen pages and the printed folios
-    run 1 to 15 without a gap. Verified by reading the folio off 300 dpi renders
-    of pages 1 and 15. The catalogue string "Chem. Eng. Sci. 11 (1959)" is
-    incomplete rather than wrong.
 
 acquisition:
   method: table
