@@ -6,15 +6,13 @@ doi:10.1016/0009-2509(77)80225-X; II. Cracking of iso-butane, of n-butane and of
 mixtures ethane-propane-n-butane, *Chem. Eng. Sci.* 32, 609-617 (1977),
 doi:10.1016/0009-2509(77)80226-1.
 
-**The steam-cracking schemes that Sundaram and Froment (1977) print for mixtures follow from
-their single-feed fits except for a few adapted frequency factors, and the yields they measured
-in a mixture support the choice they made where two fits disagree.** For one reaction, propylene
-to acetylene and methane, the ethane and the propane fit give constants 97 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> times apart at 800 °C,
-and only the propane value comes near the propylene measured in a 50/50 feed of ethane and
-propane. One printed number is very probably a misprint: the frequency factor of row 12 in
-Table 6 of part II is ten times too large, since with it the scheme gives a fifth of the ethylene
-that the authors themselves calculated. The page integrates the schemes in an isothermal tube
-with pymrm. The papers do not tabulate the mixture runs, so the fits are not repeated.
+**The steam-cracking schemes that Sundaram and Froment (1977) print for mixtures follow from their
+single-feed fits, apart from a few adapted frequency factors.** For propylene to acetylene and
+methane the ethane fit gives 97 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> times the
+constant of the propane fit at 800 °C. The yields rule out the ethane constant: it gives a fifth of
+the propylene measured in a 50/50 feed at three quarters propane conversion. Row 12 in Table 6 of part II is
+very probably printed ten times too large: it gives a fifth of the ethylene that the authors
+calculated. The page integrates the schemes with pymrm in an isothermal tube.
 
 The page
 
@@ -34,8 +32,9 @@ The page
   1.34 <!-- claim: R1_two_point_max_abs_halfunits_k2_k5_k6 --> half-units of the last digit,
   and miss k1 and k8 by 351 <!-- claim: R1_eth_k1_E2pt_halfunits --> and
   3756 <!-- claim: R1_eth_k8_E2pt_halfunits --> half-units, so a 775 C estimate entered those two
-  lines. Part I Fig. 2 confirms it: it plots estimates of k1 and k8 at 775 C and none of ethane's
-  k5, so "k5" on p. 603 should very probably read "k8";
+  lines. Part I Fig. 2 confirms it: the ethane estimates it plots at 775 C are those of k1 and k8.
+  Page 603 points the same way: the weights of acetylene, butadiene and propane were set to zero at
+  775 C, and k5 belongs to the step that makes acetylene. So "k5" there should very probably read "k8";
 - recomputes the stated statistics: apparent activation energy
   50.928 <!-- claim: R2_pro_Eapp_T5weights_kcal --> kcal/mol (printed "50.93"), F =
   3.564 <!-- claim: R2_ibu_F --> against a critical value for 102 <!-- claim: R2_ibu_dof_model_I --> and 103 <!-- claim: R2_ibu_dof_model_II --> degrees of
@@ -52,16 +51,17 @@ The page
   part II Table 6 are identical in A and E to their cited source (part I row 4 printed
   "C3H6 -> 3C2H4", read as 2C3H6 -> 3C2H4; the counts use the main column, and footnotes (a) and (b)
   of Table 6 give row 4 the ethane value "3.85 x 10^11" and row 11 the propane value
-  "5.553 x 10^14" in the n-butane mixtures); the text calls the
-  frequency factors of rows 12, 13 and 19 "slightly adapted";
-- finds one probable misprint: part II Table 6 row 12 (n-C4H10 -> C3H6 + CH4) is printed with
+  "5.553 x 10^14" in the n-butane mixtures); the adapted frequency
+  factors are part I row 7 and part II rows 4, 11, 12, 13 and 19 (row 1 differs in the last digit of E),
+  and part II calls those of rows 12, 13 and 19 "slightly adapted";
+- finds a probable misprint in a frequency factor: part II Table 6 row 12 (n-C4H10 -> C3H6 + CH4) is printed with
   A = 7.0 x 10^13, 12.02 <!-- claim: R3_factor_row12_Bstar --> times its source. Of the exponents 13
   and 12 only the second, 7.0 x 10^12 (1.20 <!-- claim: R3_factor_row12_used --> times), comes near
   the authors' own calculated points of part II Fig. 5: ethylene
   20.5 <!-- claim: R6_fig5_C2H4_row12_7e12 --> wt % at 61.3 % n-butane conversion against their
   20.0 <!-- claim: R6_fig5_C2H4_authors --> (figure reading), and
   4.0 <!-- claim: R6_fig5_C2H4_row12_printed --> with the printed exponent (isothermal plug flow,
-  800 C and 2 atm; 750 to 850 C and 1.5 to 2.3 atm give the same verdict). The CSV keeps the printed
+  800 C and 2 atm; 750 to 850 C and 1.5 to 2.3 atm give the same verdict; part II Figs 4 and 6 point the same way at 800 C and 2 atm). The CSV keeps the printed
   value; the page integrates 7.0 x 10^12;
 - shows where two single-feed schemes carry different constants for one reaction:
   C3H6 = C2H2 + CH4 has rate constants 97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 -->
@@ -92,7 +92,9 @@ The page
   1.70 <!-- claim: TC_mix_row6E_wt_pct_C3H6_Xp0p75 -->. From half conversion on the measured propylene
   is 3.3 <!-- claim: R6_fig4_measured_over_ethane_min --> to
   5.8 <!-- claim: R6_fig4_measured_over_ethane_max --> times what the ethane value gives, so the data
-  support the authors' choice.
+  rule out the ethane value. They do not fix the constant: propylene is
+  10.9 <!-- claim: R6_fig4_C3H6_zero_value_X75p0 --> wt % with the constant at zero and
+  7.0 <!-- claim: R6_fig4_C3H6_tenfold_value_X75p0 --> with ten times the propane value.
 
 ## Files
 
@@ -102,7 +104,7 @@ The page
   reaction 1 alone.
 - `test_model.py`: fast checks, including one stored claim.
 - `data/`: the printed tables (estimates, Arrhenius lines, mixture schemes, equilibrium
-  constants, stated numbers) and the readings of three figures, each with a `.meta.yaml` provenance sidecar, and the
+  constants, stated numbers) and the readings of five figures, each with a `.meta.yaml` provenance sidecar, and the
   independent check values of the build plan.
 
 ## Corrections
@@ -117,7 +119,7 @@ The page
   decide it: 7.0 x 10^13 is very probably a misprint for 7.0 x 10^12.
 - 2026-12-23: "the feeds, equivalent volumes and temperature profiles of the mixture runs are not
   printed" and "The mixture fits themselves cannot be tested". Feed compositions and measured yield
-  curves are printed (part I Fig. 4, part II Figs 4 to 6), and they support the propane constant of
+  curves are printed (part I Fig. 4, part II Figs 4 to 6), and they rule out the ethane constant of
   C3H6 = C2H2 + CH4.
 - 2026-12-23: "compares every printed Arrhenius line with the estimates it summarises". The n-butane
   lines are not tested, the propane lines at 800 C only and the iso-butane lines at 775 C only.
@@ -126,5 +128,6 @@ The page
 - 2026-12-23: "neither supports" the statement that reaction 1 carries more than 90 % of the total
   reaction rate. It holds at the page condition up to an ethane conversion of about 0.27.
 - 2026-12-23: the reuse advice presented the ethane fit's constant of C3H6 = C2H2 + CH4 as something
-  to consider for an ethane-rich feed. For the feed with 75 wt % ethane of part II Fig. 5 it gives less
-  than half of the measured propylene.
+  to consider for an ethane-rich feed. For the feed with 75 wt % ethane of part II Fig. 5 it gives
+  1.6 <!-- claim: R6_fig5_C3H6_row2_ethane --> wt % propylene at 61.3 % n-butane conversion, where
+  4.8 <!-- claim: R6_fig5_C3H6_measured --> was measured.

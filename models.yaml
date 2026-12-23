@@ -4795,8 +4795,8 @@ models:
       per feed: the chain of printed constants from per-temperature estimates to
       Arrhenius lines to the superposed mixture schemes, and the mixture schemes
       in an isothermal plug flow against the printed yield curves. The measured
-      propylene supports the authors' choice between two constants of one
-      reaction, and one printed frequency factor is very probably a misprint.
+      propylene rules out the ethane value of the two constants of one
+      reaction, and a printed frequency factor is very probably a misprint.
     section: C
     status: published
     tier: T1
@@ -4823,7 +4823,7 @@ models:
       (part I p. 605) of C3H6 = C2H2 + CH4 differ by a factor
       97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> at 800 C.
       The yield curves of part I Fig. 4 and part II Fig. 5 (figure readings)
-      support the propane value, and 7.0 x 10^12 for the 7.0 x 10^13 printed in
+      rule out the ethane value, and support 7.0 x 10^12 for the 7.0 x 10^13 printed in
       part II Table 6 row 12.
     page: pages/C2.8-sundaram-froment-thermal-cracking/
     related: [C2.1, C2.10, C2.13]

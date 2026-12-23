@@ -47,7 +47,7 @@ validation:
     difference, a zero residual sum).
   - >-
     The n-butane-ethane and ethane-propane schemes against the authors' calculated
-    points and measured curves of part II Fig. 5 and part I Fig. 4 (figure readings),
+    points and measured curves of part II Fig. 5 and part I Fig. 4, and with the authors' ethylene points of part II Figs 4 and 6 (figure readings),
     at the page condition and at four other temperatures and pressures.
   - >-
     Every independent check value of the build plan reproduced by the page's
@@ -64,7 +64,7 @@ adds: >
   constants of C3H6 = C2H2 + CH4, 97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 -->
   times apart, the propane one "estimated by trial and error" (part I p. 605),
   decides the propylene yield of the 50/50 ethane-propane feed; the measured curve of
-  part I Fig. 4 supports the propane value.
+  part I Fig. 4 rules out the ethane value.
 
 agreement: >
   21 <!-- claim: R1_n_within_z95_count --> of 22 <!-- claim: R1_n_comparisons -->
@@ -85,5 +85,5 @@ caveats: >
   problem. Rate orders of the propane and mixture steps are read from the units
   of A. Part I Table 7 row 4 is read as 2C3H6, and part II Table 6 row 12 is integrated
   with 7.0 x 10^12 where 7.0 x 10^13 is printed (very probably a misprint). Points
-  of part I Figs 2 and 4 and part II Fig. 5 are read from the page images; the
+  of part I Figs 2 and 4 and part II Figs 4 to 6 are read from the page images; the
   n-butane estimates, points in part II Fig. 3, are not tested.

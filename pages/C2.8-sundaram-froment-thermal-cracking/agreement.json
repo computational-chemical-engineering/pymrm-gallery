@@ -946,6 +946,46 @@
       "value": 1.2181924334030292,
       "rtol": 1e-06
     },
+    "R6_fig4_C3H6_zero_value_X75p0": {
+      "kind": "value",
+      "value": 10.873595644307201,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_tenfold_value_X75p0": {
+      "kind": "value",
+      "value": 6.963223606913175,
+      "rtol": 1e-06
+    },
+    "R6_figII4_C2H4_authors": {
+      "kind": "value",
+      "value": 8.4,
+      "rtol": 1e-06
+    },
+    "R6_figII4_C2H4_row12_7e12": {
+      "kind": "value",
+      "value": 9.454483974893332,
+      "rtol": 1e-06
+    },
+    "R6_figII4_C2H4_row12_printed": {
+      "kind": "value",
+      "value": 1.6997918770955756,
+      "rtol": 1e-06
+    },
+    "R6_figII6_C2H4_authors": {
+      "kind": "value",
+      "value": 14.3,
+      "rtol": 1e-06
+    },
+    "R6_figII6_C2H4_row12_7e12": {
+      "kind": "value",
+      "value": 14.18721174793841,
+      "rtol": 1e-06
+    },
+    "R6_figII6_C2H4_row12_printed": {
+      "kind": "value",
+      "value": 2.6892561000578357,
+      "rtol": 1e-06
+    },
     "V4_fig5_pymrm_vs_radau_max_rel": {
       "kind": "bound",
       "value": 5.17221598883566e-10,
@@ -1844,6 +1884,30 @@
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "part I Fig. 4 propylene read on the ethylene axis"
     ],
+    "R6_fig4_C3H6_zero_value_X75p0": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_tenfold_value_X75p0": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_figII4_C2H4_authors": [
+      "part II Figs 4 and 6 ethylene read on an axis 0.4 times too low"
+    ],
+    "R6_figII4_C2H4_row12_7e12": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_figII4_C2H4_row12_printed": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_figII6_C2H4_authors": [
+      "part II Figs 4 and 6 ethylene read on an axis 0.4 times too low"
+    ],
+    "R6_figII6_C2H4_row12_7e12": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_figII6_C2H4_row12_printed": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
     "R4_S1_minus_level": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "part I Table 3 k8 read with 10^11",
@@ -1935,7 +1999,7 @@
     ]
   },
   "rows": {
-    "defined": 31,
-    "recorded": 31
+    "defined": 32,
+    "recorded": 32
   }
 }

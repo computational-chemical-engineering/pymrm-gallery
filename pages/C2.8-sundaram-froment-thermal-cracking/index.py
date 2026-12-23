@@ -27,14 +27,12 @@
 # **Catalog ID:** `C2.8` · **Structures:** `S2` · **Tier:** T1
 #
 # **The steam-cracking schemes that Sundaram and Froment (1977) print for mixtures follow from
-# their single-feed fits except for a few adapted frequency factors, and the yields they measured
-# in a mixture support the choice they made where two fits disagree.** For one reaction, propylene
-# to acetylene and methane, the ethane and the propane fit give constants 97 times apart at 800 °C,
-# and only the propane value comes near the propylene measured in a 50/50 feed of ethane and
-# propane. One printed number is very probably a misprint: the frequency factor of row 12 in
-# Table 6 of part II is ten times too large, since with it the scheme gives a fifth of the ethylene
-# that the authors themselves calculated. The page integrates the schemes in an isothermal tube
-# with pymrm. The papers do not tabulate the mixture runs, so the fits are not repeated.
+# their single-feed fits, apart from a few adapted frequency factors.** For propylene to acetylene
+# and methane the ethane fit gives 97 times the constant of the propane fit at 800 °C. The yields
+# rule out the ethane constant: it gives a fifth of the propylene measured in a 50/50 feed at three
+# quarters propane conversion. Row 12 in Table 6 of part II is very probably printed ten times too large:
+# it gives a fifth of the ethylene that the authors calculated. The page integrates the schemes
+# with pymrm in an isothermal tube.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -193,6 +191,8 @@ TC = {"t_c": 800.0, "P": 2.0, "dilution": 0.4}   # degC, atm, kg steam/kg hydroc
 FEED_E = {"C2H6": 100.0 / 3600.0 * molar_mass("C2H6")}     # g/s: 100 mol/h ethane
 FEED_M = {"C2H6": 500.0 / 3600.0, "C3H8": 500.0 / 3600.0}  # g/s: 1 kg/h, 50/50 wt %
 FEED_B = {"n-C4H10": 250.0 / 3600.0, "C2H6": 750.0 / 3600.0}  # g/s: 1 kg/h, 25/75 wt % (part II Fig. 5)
+FEED_IB = {"n-C4H10": 500.0 / 3600.0, "i-C4H10": 500.0 / 3600.0}  # g/s: 1 kg/h, 50/50 wt % (part II Fig. 4)
+FEED_T = {"C2H6": 415.0 / 3600.0, "C3H8": 375.0 / 3600.0, "n-C4H10": 210.0 / 3600.0}  # 41.5/37.5/21 wt % (II Fig. 6)
 FIG_CORNERS = list(itertools.product((750.0, 850.0), (1.5, 2.3)))   # degC, atm: spread of the R6 yields
 X_B = 61.3                    # n-butane conversion (%) of the pymrm comparison with part II Fig. 5
 ROW12_USED = 7.0e12           # part II Table 6 row 12 as integrated here (printed 7.0e13, see R6)
@@ -212,7 +212,7 @@ DEFAULTS = dict(R=R_KCAL, t_shift=0.0, k8_A=None, se_factor=1.0, z=Z95, eapp="we
                 expansion=True, order_pairs=False, A_slip=0, eth_r2_one=False, order_ns=ORDER_NS, kc_check_t=800.0,
                 t_shift_polyfit=0.0, R_cd=None, E_shift_implied=0.0, radau_rtol2=1e-10,
                 z_one=1.645, sweep_cap=False, ibu_two_point=True, footnote_a=True, fig5_axis=1.0,
-                fig4_axis=1.0, fig2_axis=1.0)
+                fig4_axis=1.0, fig2_axis=1.0, figII_axis=1.0)
 
 # %% [markdown]
 # ## The data
@@ -221,8 +221,8 @@ DEFAULTS = dict(R=R_KCAL, t_shift=0.0, k8_A=None, se_factor=1.0, z=Z95, eapp="we
 # and prints the decimal point as a gap), each with a `.meta.yaml` provenance sidecar,
 # loaded as strings so the printed digits are kept. The figure readings are points of
 # part I Fig. 2 (ethane estimates at 775 °C), part I Fig. 4 (propylene) and part II Fig. 5
-# (ethylene and propylene), with their reading errors. Part II Figs 1, 3, 4 and 6 are not
-# read, so the n-butane estimates, printed only as points in part II Fig. 3, are not tested.
+# (ethylene and propylene), and one ethylene point each of part II Figs 4 and 6, with their reading
+# errors. Part II Figs 1 and 3 are not read, so the n-butane estimates, printed only as points in part II Fig. 3, are not tested.
 
 # %%
 NAMES = ["sundaram-1977-estimates.csv", "sundaram-1977-arrhenius.csv",
@@ -694,7 +694,9 @@ def reading(d, part, figure, species, kind):
     """``(conversions in %, wt %)`` read from a yield figure, with the axis defects where asked."""
     r = figs_read[(figs_read.part == part) & (figs_read.figure == figure)
                   & (figs_read.quantity == species) & (figs_read.kind == kind)]
-    scale = {"5": d["fig5_axis"] if species == "C2H4" else 1.0 / d["fig5_axis"], "4": d["fig4_axis"]}[figure]
+    scale = {"5": d["fig5_axis"] if species == "C2H4" else 1.0 / d["fig5_axis"], "4": d["fig4_axis"]}.get(figure)
+    if part == "II" and figure in ("4", "6"):
+        scale = d["figII_axis"]
     return r.x.astype(float).to_numpy(), r.value.astype(float).to_numpy() * scale
 
 
@@ -727,10 +729,13 @@ def fig_feed(d, case, t_c, P):
     A, E = rows.A.astype(float).to_numpy().copy(), rows.E.astype(float).to_numpy().copy()
     if case == "4:E":
         A[5], E[5] = line_AE("I3", "k5", d)
+    elif case in FACTORS_4:
+        A[5] *= FACTORS_4[case]
     sch = Scheme(rx, A, E, rows.dagger == "1", Kc_forms(t_c, d["R"]), R=d["R"])
     return Feed(sch, FEED_M, TC["dilution"], t_c + d["t_shift"], P)
 
 
+FACTORS_4 = {"4:x0": 0.0, "4:x10": 10.0}   # the propane value of C3H6 = C2H2 + CH4 times 0 and times 10 (R6)
 T6_A12 = mix[(mix.part == "II") & (mix.no == "12")].A.iloc[0]      # as printed: 7.0e13
 CASES = {"5:7e12": ("n-C4H10", "C2H4"), "5:7e13": ("n-C4H10", "C2H4"), "5:E": ("n-C4H10", "C3H6"),
          "4:P": ("C3H8", "C3H6"), "4:E": ("C3H8", "C3H6")}
@@ -779,6 +784,18 @@ def figures(d, full=False):
     out["R6_fig4_measured_over_ethane_min"] = float((m4 / tabs["4:E"])[late].min())
     out["R6_fig4_measured_over_ethane_max"] = float((m4 / tabs["4:E"])[late].max())
     out["R6_fig4_propane_over_measured_max"] = float((tabs["4:P"] / m4).max())
+    i4 = int(np.where(x4 == 75.0)[0][0])
+    for case, tag in (("4:x0", "zero"), ("4:x10", "tenfold")):
+        out[f"R6_fig4_C3H6_{tag}_value_X75p0"] = float(
+            yields_at(fig_feed(d, case, TC["t_c"], TC["P"]), "C3H8", x4, "C3H6")[i4])
+    # part II Figs 4 (50/50 n-/iso-butane) and 6 (ethane-propane-n-butane): ethylene at the authors' point
+    for fig, col, fd in (("4", "nB_iB", FEED_IB), ("6", "nB_E_P", FEED_T)):
+        xf, af = reading(d, "II", fig, "C2H4", "calculated")
+        out[f"R6_figII{fig}_C2H4_authors"] = float(af[0])
+        for tag, a12 in (("row12_7e12", ROW12_USED), ("row12_printed", float(T6_A12))):
+            sch = table6_scheme(d, col, TC["t_c"], row12=a12)
+            out[f"R6_figII{fig}_C2H4_{tag}"] = float(yields_at(
+                Feed(sch, fd, TC["dilution"], TC["t_c"] + d["t_shift"], TC["P"]), "n-C4H10", xf, "C2H4")[0])
     out["_figs"] = tabs
     return out
 
@@ -889,6 +906,7 @@ ROWS = [
     ("corner sweep stopped at 0.95 X_eq", dict(sweep_cap=True), ("corners",)),
     ("iso-butane k8, k12, k15 lines counted as testable", dict(ibu_two_point=False), ("tables",)),
     ("part I Fig. 2 points read one decade low", dict(fig2_axis=0.1), ("tables",)),
+    ("part II Figs 4 and 6 ethylene read on an axis 0.4 times too low", dict(figII_axis=0.4), ("figs",)),
     ("part II Fig. 5 read with its two axes swapped", dict(fig5_axis=0.1), ("figs",)),
     ("part I Fig. 4 propylene read on the ethylene axis", dict(fig4_axis=2.5), ("figs",)),
     ("part II Table 6 row 4 without footnote (a)", dict(footnote_a=False), ("figs",)),
@@ -974,9 +992,11 @@ display(Markdown(
     f"{base['R1_eth_k1_implied_k775_over_line']:.4f} and "
     f"{base['R1_eth_k8_implied_k775_over_line']:.4f} times the line there; one half-unit of the "
     f"printed $E$ moves them by {100 * base['R1_eth_k1_implied_k775_rel_per_halfunit_E']:.2f} %. "
-    "Part I Fig. 2 confirms it: it plots ethane estimates of $k_1$ and $k_8$ at 775 °C, read here as "
+    "Part I Fig. 2 confirms it: the ethane estimates it plots at 775 °C are those of $k_1$ and $k_8$, read here as "
     f"{base['R1_fig2_eth_k1_775']:.2f} 1/s and {base['R1_fig2_eth_k8_775']:.1f} l/(mol s) with a reading "
-    "error of about 6 %, and none of ethane's $k_5$. So \"$k_5$\" on p. 603 should very probably read \"$k_8$\"."))
+    "error of about 6 %. Page 603 points the same way: the weights of acetylene, butadiene and propane were set "
+    "to zero at 775 °C, and $k_5$ belongs to the step that makes acetylene. So \"$k_5$\" there should very "
+    "probably read \"$k_8$\"."))
 
 # %% [markdown]
 # ### R2. Stated statistics and derived numbers recomputed
@@ -1044,8 +1064,10 @@ display(Markdown(
     f"{base['R3_factor_2C2H6_row4_Estar']:.3f} (row 4), {base['R3_factor_butene_row11_Pstar']:.4f} "
     f"(row 11), {base['R3_factor_row12_Bstar']:.3f} (row 12), {base['R3_factor_row13_Bstar']:.4f} "
     f"(row 13) and {base['R3_factor_row19_iBstar']:.4f} (row 19). The text names only (12), (13) "
-    "and (19), \"slightly adapted\". Row 12 as printed is no slight change: its exponent is very probably a "
-    f"misprint for 12, which gives a factor {base['R3_factor_row12_used']:.3f} (R6). Rows 4 and 11 are "
+    "and (19), \"slightly adapted\". The word alone does not decide about row 12: part I p. 606 also calls the "
+    "butene row (part I row 7), with a factor of "
+    f"{base['R3_factor_T7_row7_Pstar']:.2f}, \"slightly adapted\". Part II Fig. 5 does decide: the exponent is very "
+    f"probably a misprint for 12, which gives a factor {base['R3_factor_row12_used']:.3f} (R6). Rows 4 and 11 are "
     "starred in the source column. "
     "Footnotes (a) and (b) of Table 6 read \"" + stated.loc["T6_footnote_a_A", "quote"] + "\" (row 4, "
     "the n-butane-ethane mixture) and \"" + stated.loc["T6_footnote_b_A", "quote"] + "\" (row 11, the "
@@ -1217,13 +1239,20 @@ fig.tight_layout()
 plt.show()
 
 # %%
+FIGII_X = {f: float(reading(DEFAULTS, "II", f, "C2H4", "calculated")[0][0]) for f in ("4", "6")}
 display(Markdown(
     f"**Row 12.** At {X_B} % n-butane conversion the authors calculated {base['R6_fig5_C2H4_authors']:.1f} wt % "
     f"ethylene and measured {base['R6_fig5_C2H4_measured']:.1f}. The scheme gives "
     f"{base['R6_fig5_C2H4_row12_7e12']:.1f} with $7.0\\times10^{{12}}$ and {base['R6_fig5_C2H4_row12_printed']:.1f} with "
     f"the printed $7.0\\times10^{{13}}$, {base['R6_fig5_printed_over_authors']:.2f} times their point, and none "
     "of the other conditions brings the printed value near the points. So the exponent 13 is very probably "
-    "a misprint for 12. The page integrates $7.0\\times10^{12}$, and the CSV keeps the printed value; outside this "
+    f"a misprint for 12. Part II Figs 4 and 6 say the same ({TC['t_c']:.0f} °C, {TC['P']:.0f} atm): near half "
+    f"conversion of n-butane the authors calculated {base['R6_figII4_C2H4_authors']:.1f} wt % ethylene for "
+    f"50/50 n-/iso-butane ({FIGII_X['4']:.1f} %) and {base['R6_figII6_C2H4_authors']:.1f} for the ternary feed "
+    f"({FIGII_X['6']:.1f} %); the scheme gives {base['R6_figII4_C2H4_row12_7e12']:.1f} and "
+    f"{base['R6_figII6_C2H4_row12_7e12']:.1f} with $7.0\\times10^{{12}}$, "
+    f"{base['R6_figII4_C2H4_row12_printed']:.1f} and {base['R6_figII6_C2H4_row12_printed']:.1f} with "
+    "$7.0\\times10^{13}$. The page integrates $7.0\\times10^{12}$, and the CSV keeps the printed value; outside this "
     "section only the adaptation factor of row 12 in R3 depends on it.\n\n"
     f"**C3H6 ⇌ C2H2 + CH4.** From half conversion on, the measured propylene is "
     f"{base['R6_fig4_measured_over_ethane_min']:.1f} to {base['R6_fig4_measured_over_ethane_max']:.1f} times what "
@@ -1232,7 +1261,11 @@ display(Markdown(
     f"(part II Fig. 5) says the same: measured propylene {base['R6_fig5_C3H6_measured']:.1f} wt % at "
     f"{X_B} % n-butane conversion, {base['R6_fig5_C3H6_row2_ethane']:.1f} with the ethane value "
     f"({figs['5:E corners'][:, 1].min():.1f} to {figs['5:E corners'][:, 1].max():.1f} over the other conditions). "
-    "The measurements support the authors' choice of the propane value.\n\n"
+    "The measurements rule out the ethane value. They do not fix the constant: at "
+    f"{100 * X_P:.0f} % propane conversion the scheme gives {base['R6_fig4_C3H6_zero_value_X75p0']:.1f} wt % "
+    f"propylene without this reaction, {base['TC_mix_wt_pct_C3H6_Xp0p75']:.2f} with the propane value and "
+    f"{base['R6_fig4_C3H6_tenfold_value_X75p0']:.1f} with ten times it, against "
+    f"{base['R6_fig4_C3H6_measured_X75p0']:.1f} measured.\n\n"
     "Limits: the tubes here are isothermal and isobaric, where the authors used the measured profiles; the "
     "readings carry the errors listed with the data; the cause of the remaining excess of propylene is not "
     "established."))
@@ -1243,7 +1276,7 @@ display(Markdown(
 # %%
 display(Markdown(
     f"**The mixture schemes follow from the single-feed fits except for a few adapted frequency factors, and the "
-    "measured yields support the choice made where two fits disagree.** "
+    "measured yields rule out the ethane constant where two fits disagree.** "
     f"{base['R1_n_within_z95']} of {base['R1_n_comparisons']} estimate-line pairs lie within "
     f"{Z95:.2f} standard errors, {base['R1_n_within_z95_testable']} of the {base['R1_n_testable']} "
     f"testable ones ({base['R1_n_two_point_pairs']} sit on two-point lines and pass by construction; "
@@ -1251,8 +1284,9 @@ display(Markdown(
     f"({base['R1_eth_k8_800_dev_SE']:.2f} SE). The two-point half-unit counts "
     f"({base['R1_two_point_max_abs_halfunits_k2_k5_k6']:.2f} at most for $k_2$, $k_5$, $k_6$; "
     f"{base['R1_eth_k1_E2pt_halfunits']:.0f} and {base['R1_eth_k8_E2pt_halfunits']:.0f} for $k_1$, "
-    "$k_8$) show that a 775 °C estimate entered the $k_1$ and $k_8$ lines, and part I Fig. 2 plots "
-    "those two and no 775 °C estimate of ethane's $k_5$, which p. 603 names. "
+    "$k_8$) show that a 775 °C estimate entered the $k_1$ and $k_8$ lines, and the 775 °C estimates of ethane "
+    "that part I Fig. 2 plots are those of $k_1$ and $k_8$, so \"$k_5$\" on p. 603 should very probably read "
+    "\"$k_8$\". "
     f"{base['R3_partI_T7_identical']} of {base['R3_partI_T7_rows']} rows of part I Table 7 and "
     f"{base['R3_partII_T6_identical']} of {base['R3_partII_T6_rows']} rows of part II Table 6 are "
     "identical in $A$ and $E$ to their cited single-feed entries; the others carry adaptation factors from "
@@ -1264,8 +1298,8 @@ display(Markdown(
     "times apart at 800 °C (the propane value was \"estimated by trial and error\", part I p. 605), and the superposition's choice matters: the ethane value would take "
     f"propylene in the 50/50 feed from {base['TC_mix_wt_pct_C3H6_Xp0p75']:.2f} to "
     f"{base['TC_mix_row6E_wt_pct_C3H6_Xp0p75']:.2f} wt % at the page condition. The measured curve of "
-    f"part I Fig. 4 lies at {base['R6_fig4_C3H6_measured_X75p0']:.1f} wt % there, so the data support the authors' "
-    "choice. The cumulative "
+    f"part I Fig. 4 lies at {base['R6_fig4_C3H6_measured_X75p0']:.1f} wt % there, so the data rule out the ethane "
+    "value. The cumulative "
     f"share of the main ethane reaction is {base['TC_eth_share_r1_X0p6']:.3f} at the page "
     f"condition and {base['R4_corners_S1_end_min']:.3f} at least over the stated range up to the cap, "
     "against \"roughly 90% of the total ethane conversion\" (p. 603), with a margin of "
@@ -1276,7 +1310,8 @@ display(Markdown(
     "\"more than 90% of the total reaction rate\" (p. 602) only up to an ethane conversion of "
     f"{base['R4_X_all_rates_share_level']:.2f}. The mixture fits are not repeated: the two papers "
     "do not print flow rates, equivalent volumes or profiles of those runs, and part I refers to Froment et al. "
-    "(Ind. Eng. Chem. Proc. Des. Dev. 15, 495, 1976) for the ethane-propane data."))
+    "(Ind. Eng. Chem. Proc. Des. Dev. 15, 495, 1976) for the ethane-propane data, and part II to a paper of "
+    "Froment et al. listed as \"to be published\" for the n-butane experiments."))
 
 # %% [markdown]
 # ## Validation
@@ -1465,21 +1500,27 @@ print(f"{len(ROWS)} rows; claims caught by at least one row: {int(caught.sum())}
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Constants:** take $A$ and $E$ from the CSVs, with $T = t + 273.15$ K and $E$ in
-#   kcal/mol; daggered constants are l/(mol s). Part I Table 7 row 4 is 2C3H6 → 3C2H4.
-#   In part II Table 6 row 12 use $7.0\times10^{12}$, not the printed $7.0\times10^{13}$ (R6).
-# - **Mixture schemes:** the superposed constants are the single-feed ones except the rows
-#   listed in R3; the propane scheme's trial-and-error C3H6 ⇌ C2H2 + CH4 is the one the mixtures use.
-#   Do not take the ethane fit's constant of that reaction into a mixture scheme: also in the
-#   feed with 75 wt % ethane it gives less than half of the measured propylene (R6).
-# - **Reactor:** `PlugFlow` takes any `Scheme` and `Feed`. Give `Scheme` the $K_c$ of the
-#   temperature you set in `Feed` (`Kc_forms`): the two are not compared, and a mismatch shifts the
-#   equilibrium without a message. Check `element_imbalance()` first: part II Table 6 row 17,
-#   1-C4H8 → C6+, does not balance as printed. For a tube with a heat balance see
-#   `C2.10`, for parity against measured runs `C2.1`.
-# - **Related pages:** `C2.1` (Xu and Froment, kinetics from printed tables in an integral
-#   reactor), `C2.10` (o-xylene oxidation in a non-isothermal tube), `C2.13` (Voltz kinetics).
+
+# %%
+display(Markdown(
+    rf"""
+- **Constants:** take $A$ and $E$ from the CSVs, with $T = t + 273.15$ K and $E$ in
+  kcal/mol; daggered constants are l/(mol s). Part I Table 7 row 4 is 2C3H6 → 3C2H4.
+  In part II Table 6 row 12 use $7.0\times10^{{12}}$, not the printed $7.0\times10^{{13}}$ (R6).
+- **Mixture schemes:** the superposed constants are the single-feed ones except the rows
+  listed in R3; the propane scheme's trial-and-error C3H6 ⇌ C2H2 + CH4 is the one the mixtures use.
+  Do not take the ethane fit's constant of that reaction into a mixture scheme: also in the
+  feed with 75 wt % ethane it gives {base['R6_fig5_C3H6_row2_ethane']:.1f} wt % propylene where
+  {base['R6_fig5_C3H6_measured']:.1f} was measured, at {X_B} % n-butane conversion (R6). Row 4 with ethane and
+  row 11 with propane take the values of footnotes (a) and (b) of Table 6.
+- **Reactor:** `PlugFlow` takes any `Scheme` and `Feed`. Give `Scheme` the $K_c$ of the
+  temperature you set in `Feed` (`Kc_forms` in this notebook, not in `model.py`): the two are not compared, and a mismatch shifts the
+  equilibrium without a message. Check `element_imbalance()` first: part II Table 6 row 17,
+  1-C4H8 → C6+, does not balance as printed. For a tube with a heat balance see
+  `C2.10`, for parity against measured runs `C2.1`.
+- **Related pages:** `C2.1` (Xu and Froment, kinetics from printed tables in an integral
+  reactor), `C2.10` (o-xylene oxidation in a non-isothermal tube), `C2.13` (Voltz kinetics).
+"""))
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
