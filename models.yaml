@@ -5441,9 +5441,9 @@ models:
       outlets: they are close to reforming equilibrium with C2.1's correlation (7 <!-- claim: r2_n_smr_corner_has_1 --> of 8 within rounding), fit a common shift
       intercept, and carry less enthalpy than the stated 808 K feed. The calculated adiabatic equilibrium of feed 1
       lies 84.4 <!-- claim: r4_gap_VDR1 --> to 121.4 <!-- claim: r4_gap_BV1 --> K above its printed outlets. In the page's model with Xu-Froment kinetics and a
-      chosen combustion rate, the peak and residual oxygen vary with the combustion rate, and the Radau runs that
-      nearly exhaust oxygen end within the stated tolerance of the adiabatic equilibrium temperature at the model
-      pressure.
+      chosen combustion rate, the peak and residual oxygen vary with the combustion rate, none of the tested rate
+      factors gives both the printed VDR peak and the printed BV outlet, and the Radau runs that nearly exhaust oxygen
+      end within the stated tolerance of the adiabatic equilibrium temperature at the model pressure.
     section: D
     status: published
     tier: T1

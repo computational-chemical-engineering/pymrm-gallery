@@ -18,7 +18,7 @@
 # ---
 # title: "Catalytic partial oxidation of methane (De Groote & Froment, 1996)"
 # description: "The consistent printed outlets of an adiabatic CPOX reformer are close to reforming equilibrium with C2.1's correlation, fit a common shift intercept, and carry less enthalpy than the stated feed."
-# categories: [sec:D, struct:S2, struct:S10, tier:T1, data:tier6]
+# categories: [sec:D, struct:S2, struct:S10, tier:T1, data:tier2]
 # date: 2026-12-17
 # ---
 #
@@ -26,13 +26,18 @@
 #
 # **Catalog ID:** `D3.8` · **Structures:** `S2`, `S10` · **Tier:** T1
 #
-# De Groote and Froment (1996) simulate an adiabatic fixed bed on nickel in which methane is
-# burned, reformed and shifted, with two descriptions of the catalyst. They print feed and outlet
-# results and omit the numerical kinetic and equilibrium constants; this page audits nine simulated
-# outlet columns. It asks what those printed numbers decide: whether the outlets are close to
-# equilibrium, with which constants, whether they carry the enthalpy of the feed, and what the paper's model structure does when it is solved with the
-# Xu-Froment kinetics and a combustion rate chosen by the page. It does not reproduce or test the
-# paper's profiles.
+# De Groote and Froment (1996) simulated an adiabatic bed of nickel catalyst that turns methane and
+# oxygen, with or without steam, into synthesis gas, and printed the feeds and the outlets. **At
+# their printed temperatures the outlet gases are close to equilibrium for steam reforming and
+# water-gas shift, with the constants quoted for the Xu and Froment kinetics (the shift constant slightly
+# lower), but each of the eight self-consistent outlets carries 22 to 45 kJ per mol of methane
+# fed less enthalpy than its feed brings in.** The printed outlet temperatures are therefore not
+# those of an adiabatic bed with the printed feeds: for the feed of methane, oxygen and steam at
+# 808 K, equilibrium and the energy balance together give 1331 K, where the paper prints 1247 K and
+# 1210 K for its two descriptions of the catalyst. To use such an outlet, take the temperature and
+# the gas composition together from equilibrium and the energy balance of the feed, not from the
+# table. The page does not test the paper's temperature profiles, because the paper does not print
+# its rate constants.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -102,15 +107,17 @@ def say(text, **v):
 # bed: part of the methane burns, the heat drives steam reforming, and the water-gas shift sets
 # the H2/CO ratio. De Groote and Froment (Appl. Catal. A 138 (1996) 245-264) simulate such a bed
 # on nickel with two descriptions of the catalyst. In the VDR model the reforming rates are
-# multiplied by $(x_{O_2})^{12}$, strongly suppressing them at low oxygen conversion; in the
+# multiplied by $(x_{O_2})^{12}$, strongly suppressing them at low oxygen conversion (the exponent
+# "was determined by trial and error with respect to the maximum temperature in the partial oxidation
+# of a CH4/O2 feed", p. 249); in the
 # BV model combustion and reforming run in parallel (p. 249). They compare the exit with an
 # industrial reformer and write (p. 252): "This indicates at least that the equilibrium values
 # calculated in the simulation program are correct."
 #
 # The paper prints feeds (Table 5 gives 808 K and 25.331 bar); the page audits nine simulated outlet
 # columns from Tables 3, 4 and 6. The paper omits the numerical kinetic and equilibrium constants,
-# heat capacities, reaction enthalpies and bed density, so its profiles cannot be rebuilt. The printed numbers can still be
-# tested: against each other, against thermochemistry, and against the energy balance of an
+# heat capacities, reaction enthalpies and bed density, so its profiles cannot be rebuilt from its
+# printed constants alone. The printed numbers can still be tested: against each other, against thermochemistry, and against the energy balance of an
 # adiabatic bed.
 
 # %% [markdown]
@@ -160,8 +167,12 @@ def say(text, **v):
 # 4 and 6 outlets ($x$ to 0.01 %, $T$ to 1 K, $p$ to 1 mbar, H2/CO to 1e-4), the $\eta$'s, the
 # exponent 12, $d_r$ = 1.20 m and the bed lengths (VDR 3 m, BV 6 m, p. 253). A printed number is
 # taken with its rounding corners, half a unit of its last digit; the paper prints no uncertainty.
-# Nothing is read from a figure. The industrial column of Table 2 (natural gas, inlet temperature
-# not printed) gets no verdict.
+# Nothing is read from a figure. The industrial column of Table 2 (its printed gas has a lower H/C
+# than its printed feed ratios give, and Table 2 lists no inlet temperature for it; p. 252 names 808 K,
+# which may be meant for the simulations only) gets no verdict. Its measured outlet, "1223" K, is also
+# lower than the equilibrium result of feed 1 (R4); a cooler feed or heat loss could explain that.
+# The two methane/air columns of Table 7 are checked apart from the other nine, after R3: the table
+# states neither the composition of the air nor the feed temperature.
 #
 # **CHOSEN by the page** (not printed, not credited to the source):
 # - NIST-JANAF thermochemistry supplies the baseline enthalpies and equilibrium constants through
@@ -171,7 +182,7 @@ def say(text, **v):
 #   comparisons.
 # - $R$ = 8.314462618 J/(mol K); 22.414 Nm3/kmol.
 # - The correlation $K_1 = \exp(-26830/T + 30.114)$ bar², $K_2 = \exp(4400/T - 4.036)$ of page
-#   C2.1 as "the set quoted with the Xu-Froment kinetics" (Xu and Froment print no constants).
+#   C2.1 (credited there to Twigg, 1989) as "the set quoted with the Xu-Froment kinetics" (Xu and Froment print no constants).
 # - The corner rule (all $2^n$ corners of the half-unit box) and the thresholds of the claims.
 # - For R5 only: $r_5..r_8 = 0$ (the coking kinetics are cited to Wagner and Froment, unpublished,
 #   and the paper gives no numerical coking or gasification rate constants), constant $p$, the
@@ -245,6 +256,7 @@ for fn in (lambda: S.r1_audit(PR), lambda: (S.k_constants(TH, PR), {}), lambda: 
 c_, m_ = S.r4_equilibrium(TH, PR, CV["Q_b2_mean_8cols"])
 CV.update(c_)
 BASE.update(m_)
+BASE.update(S.air_columns(TH, PR, (BASE["r2_b2_interval_lo"], BASE["r2_b2_interval_hi"])))
 TIMES["R1-R4"] = time.time() - _t
 _t = time.time()
 M0 = S.plugflow(TH, PR, XF)
@@ -268,6 +280,7 @@ _t = time.time()
 BASE.update(S.r5_coarse(M0))
 BASE.update(S.r5_check(M0))
 BASE.update(S.r5_probe(M0))
+BASE.update(S.r5_slow(M0))
 BASE.update(S.r5_flip(M0))
 TIMES["R5 coarse levels and cross-check"] = time.time() - _t
 print(f"cost per cell (here {1e3 * TIMES['R5 FV ladder'] / (2 * sum(Cfg().ladder)):.2f} ms)")
@@ -377,7 +390,7 @@ say("Each of the 8 consistent printed outlets is short of the 808 K feed enthalp
     "(at most <<e:.2f>> kJ) and the SVNA band (at most <<f:.2f>> kJ), is still <<g:.1f>> kJ. Closing the "
     "enthalpy would need $T_{out}$ = <<h:.1f>> K for VDR feed 1 (printed 1247 K) and <<i:.1f>> K for BV feed 1 "
     "(printed 1210 K). No single repair closes the columns together. $\\varphi$ runs from <<j:.4f>> to <<k:.4f>> "
-    "and $f_1$ from <<l:.4f>> to <<m:.4f>>, spreads <<n:.0f>> and <<o:.0f>> times the largest corner half-width; "
+    "and $f_1$ from <<l:.4f>> to <<m:.4f>>, spreads <<n:.0f>> and <<o:.0f>> times the largest corner half-width. "
     "Among columns with a solved $T_0^*$ at or above 298.15 K it runs from <<p:.1f>> to <<q:.1f>> K. "
     "For <<r:d>> of 8 columns the feed already has more enthalpy than the outlet at 298.15 K. "
     "The page names no cause of the deficit.",
@@ -386,14 +399,25 @@ say("Each of the 8 consistent printed outlets is short of the 808 K feed enthalp
     g=BASE["r3_surplus_margin_min"], h=BASE["r3_VDR_f1_T_H"], i=BASE["r3_BV_f1_T_H"], j=BASE["r3_phi_min"],
     k=BASE["r3_phi_max"], l=BASE["r3_f1_min"], m=BASE["r3_f1_max"], n=BASE["r3_phi_spread_over_hw"],
     o=BASE["r3_f1_spread_over_hw"], p=BASE["r3_T0s_min"], q=BASE["r3_T0s_max"], r=BASE["r3_n_T0s_below_298"])
+say("**The methane/air columns (Table 7, feeds A and B)** give the same result. With the air of <<x:.2f>> % O2 "
+    "that feed B's pressure implies (R1), $Q_{SMR}/K_1$ (C2.1) is <<a:.4f>> and <<b:.4f>>, and in <<n:d>> of the 2 "
+    "columns its rounding interval contains 1; in <<m:d>> of the 2 the $b_2$ interval contains the whole interval "
+    "common to the eight columns above. If the feed enters at 808 K, which Table 7 does not state, the outlets carry "
+    "<<c:.1f>> and <<d:.1f>> kJ per mol CH4 less than the feed, before the enthalpy of the carbon that is missing "
+    "from the gas (<<ca:.0f>> and <<cb:.0f>> % of the methane carbon), which as graphite at the outlet temperature "
+    "would take <<ea:.1f>> and <<eb:.1f>> kJ off that shortfall.",
+    x=BASE["r1_air_O2_pct"], a=BASE["r2_air_A_smr_xf"], b=BASE["r2_air_B_smr_xf"],
+    n=BASE["r2_air_n_smr_corner_has_1"], m=BASE["r2_air_n_b2_common"], c=BASE["r3_air_A_surplus"],
+    d=BASE["r3_air_B_surplus"], ca=BASE["_r3_air_A_coke_pct"], cb=BASE["_r3_air_B_coke_pct"],
+    ea=BASE["_r3_air_A_coke_bound_kJ"], eb=BASE["_r3_air_B_coke_bound_kJ"])
 
 # %% [markdown]
 # ### R4: the adiabatic equilibrium of the printed feeds
 #
 # With oxygen treated as exhausted, R4 computes the adiabatic SMR/WGS equilibrium for the given
 # feed and pressure using three element balances, two equilibria and the enthalpy row (E6),
-# solved by pymrm `newton`. The equilibrium calculation omits molecular oxygen (its partial
-# pressure against H2/H2O at this temperature is below 1e-14 bar) and solid carbon. For the
+# solved by pymrm `newton`. The equilibrium calculation omits molecular oxygen (its
+# partial pressure is computed below) and solid carbon. For the
 # reported equilibrium the carbon activities are below 1, so carbon formation is not favoured
 # at equilibrium.
 
@@ -416,13 +440,14 @@ say("Feed 1 at the printed BV outlet pressure reaches $T_{ad,eq}$ = <<a:.2f>> K:
     "and 3: <<d:.1f>> K). Feed 3: <<e:.2f>> K, <<f:.1f>> and <<g:.1f>> K above its BV and VDR outlets. The "
     "two tested changes in equilibrium constants leave most of the gap: C2.1's correlation with the fitted "
     "mean WGS intercept $b_2$ shifts $T_{ad,eq}$ by <<h:.2f>> K, and C2.1's published correlation shifts it by <<i:.2f>> K. "
-    "At equilibrium H2/CO = <<j:.4f>> and the carbon activity by methane cracking is <<k:.4f>>. With combustion "
+    "At equilibrium H2/CO = <<j:.4f>>, the carbon activity by methane cracking is <<k:.4f>> and the "
+    "oxygen pressure left against H2 and H2O is <<o2:.1e>> bar. With combustion "
     "only (all O2 burns methane to CO2 and H2O) the bed would reach <<l:.1f>> K. The newton route agrees with "
     "the nested bracketed route within 1e-6 K (here <<m:.0e>> K).",
     a=BASE["r4_Tad1"], b=BASE["r4_gap_BV1"], c=BASE["r4_gap_VDR1"], d=BASE["r4_gap_min_corner"],
     e=BASE["r4_Tad3"], f=BASE["r4_gap_BV3"], g=BASE["r4_gap_VDR3"], h=BASE["r4_K_auth_shift"],
     i=BASE["r4_K_c21_shift"], j=BASE["r4_eq_H2_CO"], k=BASE["r4_aC_crack"], l=BASE["r4_Tcomb"],
-    m=abs(BASE["v4_newton_minus_nested_K"]))
+    m=abs(BASE["v4_newton_minus_nested_K"]), o2=BASE["r4_pO2_bar"])
 
 # %% [markdown]
 # ### R5: the paper's model structure in pymrm
@@ -431,8 +456,10 @@ say("Feed 1 at the printed BV outlet pressure reaches $T_{ad,eq}$ = <<a:.2f>> K:
 # In the page's model the temperature peak depends on the chosen combustion rate. At fixed pressure
 # the model's adiabatic equilibrium outlet is fixed by the feed and thermochemistry once the oxygen
 # is exhausted and SMR and WGS equilibrate. These results apply to the runs with the stated A1, E1,
-# $\rho_b$, $n$ and bed lengths. The paper's feed-1 maximum temperatures (1444 K VDR, 1210 K BV)
-# were outside the comparison. The paper states (p. 253) that the
+# $\rho_b$, $n$ and bed lengths. The rate constants are not the paper's, and at scale 1 the
+# combustion front lies far upstream of the paper's: the page's VDR peak is within the first
+# centimetre, the paper prints it at 1.3963 m (Table 3). The run that puts the page's peak there is
+# given below, next to the run that brings the BV outlet near its printed 1210 K. The paper states (p. 253) that the
 # maximum temperature "is much higher when total combustion and steam reforming occur consecutively", and
 # (pp. 253-254) "Since all reactions occur simultaneously in the BV-model, a plateau is observed in the
 # predicted temperature profile, instead of a peak." For the chosen rate and scales, the sweep below tests whether the BV
@@ -454,6 +481,11 @@ ax[0].legend(fontsize=8)
 sc = [r[0] for r in SWEEP]
 ax[1].plot(sc, [r[1] for r in SWEEP], "o-", label="VDR $T_{max}$")
 ax[1].plot(sc, [r[2] for r in SWEEP], "s-", label="BV $T_{max}$ (or $T_{out}$ without a peak)")
+slow = (("slow", Cfg().slow_scale), ("outlet", Cfg().outlet_scale))
+ax[1].plot([s for _, s in slow], [BASE[f"r5_{t}_VDR_Tmax"] for t, _ in slow], "o", mfc="w", color="C0",
+           label="VDR $T_{max}$, slow scales")
+ax[1].plot([s for _, s in slow], [BASE[f"r5_{t}_BV_Tout"] for t, _ in slow], "s", mfc="w", color="C1",
+           label="BV $T_{out}$, slow scales")
 ax[1].axhline(BASE["r4_Tad1_p25331"], color="grey", ls="--", label="$T_{ad,eq}$")
 ax[1].axhline(BASE["r4_Tcomb"], color="k", ls=":", label="$T_{comb}$")
 ax[1].set_xscale("log")
@@ -465,7 +497,7 @@ plt.show()
 
 # %%
 say("At $A_1$ = 1 the VDR peak is <<a:.2f>> K at <<b:.3f>> mm and the BV peak <<c:.2f>> K at <<d:.3f>> mm "
-    "(Radau). Across the combustion scales × <<sc>> (the sweep runs on the Radau route; a finite-volume "
+    "(Radau). Across the combustion scales × <<sc>> (the VDR bed is 6 m long in the sweep, 3 m at scale 1; the sweep runs on the Radau route; a finite-volume "
     "ladder at the fastest scale is below) the VDR peak lies between $T_{ad,eq}$ and $T_{comb}$, at least "
     "<<e:.1f>> K above the first and <<f:.1f>> K below the second (the $T_{comb}$ bound assumes a non-negative "
     "net reforming extent along the bed), and at least <<g:.1f>> K above the BV maximum over these scales; "
@@ -476,9 +508,10 @@ say("At $A_1$ = 1 the VDR peak is <<a:.2f>> K at <<b:.3f>> mm and the BV peak <<
     "excess over the outlet is <<pe:.1f>> K. The BV runs at the faster tested scales can show an interior peak "
     "despite parallel reactions. With $E_1$ = <<e1:.0f>> kJ/mol (rate matched at the feed "
     "temperature) the computed BV peak excess over the outlet at scale 1 is <<e1x:.1f>> K. The count, the crossing and "
-    "the margins hold for the chosen $A_1$ and $E_1$. **Identity (labelled):** every Radau run that burns its "
-    "oxygen ($\\ln(1 - x_{O_2,out}) < -18$, <<j:d>> runs) ends within 1e-4 K of $T_{ad,eq}$ at 25.331 bar "
-    "(here <<k:.1e>> K). This holds for any model of this class with the conservative energy form, once the "
+    "the margins hold for the chosen $A_1$ and $E_1$. **Identity (labelled):** each of the <<j:d>> base, exponent and "
+    "sweep runs that burn their oxygen ($\\ln(1 - x_{O_2,out}) < -18$) ends within 1e-4 K of $T_{ad,eq}$ at 25.331 bar "
+    "(here <<k:.1e>> K). The <<jt:d>> runs looked at are the two base beds, the VDR bed with $n$ = <<nr>>, and "
+    "both beds at the other sweep scales. This holds for any model of this class with the conservative energy form, once the "
     "oxygen is exhausted as defined by $\\ln(1 - x_{O_2,out}) < -18$ and the bed is long enough for SMR and WGS to "
     "equilibrate; it is not a test of the kinetics. The page's model carries enthalpy in its energy balance; "
     "the $c_p$ form of the paper's energy equation is run only as a comparison. For the same VDR bed in Radau "
@@ -489,8 +522,32 @@ say("At $A_1$ = 1 the VDR peak is <<a:.2f>> K at <<b:.3f>> mm and the BV peak <<
     m13=BASE["k10_vdr_minus_bv_disclosed_K"], s13=Cfg().disclose_scale, fl=BASE["k11_bv_flip_scale"],
     h=BASE["k11_n_bv_peaks"], i=BASE["k11_bv_peak_excess_max"], ps=Cfg().probe_scale,
     pb=BASE["k11_bv_o2_burned_probe_pct"], pe=BASE["k11_bv_excess_probe_K"], e1=Cfg().E1_probe / 1e3,
-    e1x=BASE["k11_bv_excess_E1probe_K"], j=BASE["k9_n_runs"], k=BASE["k9_max_gap_K"],
+    e1x=BASE["k11_bv_excess_E1probe_K"], j=BASE["k9_n_runs"], jt=BASE["_k9_n_listed"],
+    nr=", ".join(str(n) for n in S.N_RED_CV), k=BASE["k9_max_gap_K"],
     tf=CV["P_VDR_Tout_Tform_minus_Hform_K"])
+print(f"{'feed 1':<14} {'VDR peak':>18} {'VDR at 3 m':>22} {'BV at 6 m':>22}")
+for t, s in slow:
+    print(f"{'scale ' + format(s, 'g'):<14} {BASE[f'r5_{t}_VDR_Tmax']:7.0f} K, {BASE[f'r5_{t}_VDR_zmax_m']:.4f} m "
+          f"{BASE[f'r5_{t}_VDR_T_3m']:7.0f} K, xO2 {BASE[f'r5_{t}_VDR_o2_3m_pct']:5.2f} % "
+          f"{BASE[f'r5_{t}_BV_Tout']:7.0f} K, xO2 {BASE[f'r5_{t}_BV_o2_pct']:5.2f} %")
+P3, P4 = (lambda q: PR.f("T3", "1", q)), (lambda q: PR.f("T4", "1", q))
+print(f"{'printed':<14} {P3('T_max'):7.0f} K, {P3('ax_max'):.4f} m {P3('T_out'):7.0f} K, xO2 {P3('x_O2'):5.2f} % "
+      f"{P4('T_out'):7.0f} K, xO2 {P4('x_O2'):5.2f} %")
+say("**Against the printed feed-1 beds.** At scale 1 the page's VDR peak lies at <<zb:.1f>> mm and over the swept "
+    "scales at <<z0:.1f>> to <<z1:.0f>> mm, far upstream of the <<pz:.4f>> m that the paper prints. At × <<s0:g>> the page's VDR peak lies at <<a:.3f>> m, but with "
+    "<<b:.0f>> K (printed <<pT:.0f>> K), and the BV bed does not light: it burns <<c:.0f>> % of its oxygen and "
+    "leaves at <<d:.0f>> K (printed <<px:.0f>> % and <<pB:.0f>> K). At × <<s1:g>> the BV bed leaves at <<e:.0f>> K, "
+    "near the printed <<pB:.0f>> K, and has no interior peak, in line with the paper's plateau, although it "
+    "burns only <<f:.0f>> % of its oxygen; the VDR peak then lies at <<g:.2f>> m. With this rate form and "
+    "$E_1$ no single one of these scales gives both printed beds. The BV peaks above belong to combustion "
+    "at least <<q:.0f>> times faster than at the scale that gives about the printed BV outlet temperature, so they do "
+    "not contradict the paper's plateau.",
+    zb=BASE["r5_VDR_zmax_mm"], z0=1e3 * min(r[4] for r in SWEEP), z1=1e3 * max(r[4] for r in SWEEP), pz=P3("ax_max"),
+    s0=Cfg().slow_scale, a=BASE["r5_slow_VDR_zmax_m"],
+    b=BASE["r5_slow_VDR_Tmax"], pT=P3("T_max"), c=BASE["r5_slow_BV_o2_pct"], d=BASE["r5_slow_BV_Tout"],
+    px=P4("x_O2"), pB=P4("T_out"), s1=Cfg().outlet_scale, e=BASE["r5_outlet_BV_Tout"],
+    f=BASE["r5_outlet_BV_o2_pct"], g=BASE["r5_outlet_VDR_zmax_m"],
+    q=np.floor(BASE["k11_bv_flip_scale"] / Cfg().outlet_scale))
 assert BASE["k11_n_bv_peaks"] == sum(x > BASE["k11_bv_flip_scale"] for x in Cfg().scales)
 
 # %% [markdown]
@@ -545,7 +602,7 @@ say("Every ladder order lies in [0.8, 1.2] per quantity (printed above), and eac
 # ### The claims
 #
 # Values computed in closed form are held tightly; bounds carry the threshold fixed before the run
-# (fixed before the run) with their margin printed above; counts carry their distance to the threshold.
+# with their margin printed above; counts carry their distance to the threshold.
 
 # %%
 B = {  # name: (min, max, basis, note)
@@ -556,6 +613,8 @@ B = {  # name: (min, max, basis, note)
     "v1_roundoff_order_shift_max": (None, 4e-4, "chosen", "round-off companion: orders from single-precision copies"),
     "k11_bv_excess_probe_K": (None, 10.0, "chosen", "K11: no BV peak above the outlet by 10 K at the slow probe scale"),
     "k11_bv_o2_burned_probe_pct": (99.5, None, "chosen", "K11: the BV bed burns 99.5 % of its O2 at the probe scale"),
+    "k11_slow_bv_excess_K": (None, 10.0, "chosen", "K11: no BV peak above the outlet by 10 K where the bed does not light"),
+    "k11_outlet_bv_excess_K": (None, 10.0, "chosen", "K11: no BV peak above the outlet by 10 K near the printed BV outlet"),
     "k11_bv_excess_E1probe_K": (None, 10.0, "chosen", "K11: no BV peak at scale 1 for the probe activation energy"),
     "k10_vdr_minus_bv_disclosed_K": (None, 50.0, "chosen", "K10 beyond the sweep: the 50 K margin is no longer met"),
     "r2_smr_janaf_hi_max": (None, 0.985, "chosen", "K2: no SMR corner reaches 0.985 of the JANAF constant"),
@@ -573,7 +632,6 @@ B = {  # name: (min, max, basis, note)
     "k10_vdr_minus_tad_min": (0.0, None, "chosen", "K10: T_ad,eq < VDR peak at all scales (model class)"),
     "k10_tcomb_minus_vdr_min": (0.0, None, "theory", "K10: VDR peak below T_comb (non-negative net reforming)"),
     "k10_vdr_minus_bv_min": (50.0, None, "chosen", "K10: VDR peak 50 K or more above the BV maximum"),
-    "k11_n_bv_peaks": (1, None, "chosen", "K11: BV interior peak 10 K above T_out at one scale or more"),
     "v3_H_residual_max": (None, 1e-12, "identity", "V3: the algebraic enthalpy row in every cell"),
     "v3_operator_residual_max": (None, 1e-8, "identity", "V3: the march solves the assembled FV system"),
 }
@@ -584,7 +642,9 @@ for lab in ("VDR", "BV"):
     for q in ("Tmax", "zmax"):
         B[f"v2_{lab}_{q}_gap_over_tol"] = (None, 1.0, "chosen", "V2: Richardson against Radau within the tolerance")
     B[f"k9_fv_{lab}_out_gap_K"] = (None, 1e-4, "identity", "K9 on the FV ladder: outlet at the Radau outlet")
-EXACT = {"r2_n_smr_corner_has_1", "r1_n_cbal", "r1_n_xco", "r1_n_h2co", "r1_n_T2_cells", "r3_n_T0s_below_298", "k9_n_runs"}
+EXACT = {"r2_n_smr_corner_has_1", "r1_n_cbal", "r1_n_xco", "r1_n_h2co", "r1_n_T2_cells", "r3_n_T0s_below_298", "k9_n_runs",
+         "k11_n_bv_peaks", "r2_air_n_smr_corner_has_1", "r2_air_n_b2_common"}
+MIN_MARGIN = {"k11_n_bv_peaks": 1.0, "k9_n_runs": 0.1}      # K from the 10 K threshold; ln units from the -18 cutoff
 LOOSE = {k: 1e-5 for k in BASE if k.startswith(("v2_", "x_", "f_BV", "k11_bv_flip"))}
 SMALL = {"r2_smr_xf_dist_max": 1e-6, **{k: 1e-4 for k in BASE if k.startswith("v2_") and k.endswith("_minus_radau")}}
 
@@ -598,7 +658,7 @@ def register(M):
             claims.bound(name, v, min=lo, max=hi, basis=basis, note=note)
         elif name in EXACT:
             mg = M.get(name + "__margin")
-            claims.exact(name, int(v), margin=mg, min_margin=None if mg is None else 1e-6)
+            claims.exact(name, int(v), margin=mg, min_margin=None if mg is None else MIN_MARGIN.get(name, 1e-6))
         elif name.startswith(("r5_", "k10", "k11")):
             claims.value(name, v, rtol=1e-6)
         else:
@@ -606,6 +666,8 @@ def register(M):
 
 
 register(BASE)
+for text, name in (("22", "r3_surplus_min"), ("45", "r3_surplus_max"), ("1331", "r4_Tad1")):   # the opening's numbers
+    claims.says(text, name)
 print(f"{len(claims.metrics)} claims registered")
 
 # %% [markdown]
@@ -623,17 +685,19 @@ MISREAD_R1 = ((("T5", "1", "F_t0"), "10409.40"), (("T7", "B", "p_t0"), "61.432")
 MISREAD_R3 = ((("T3", "1", "T_out"), "1347"), (("T3", "2", "T_out"), "1512"), (("T3", "2", "T_max"), "1882"))
 C0 = Cfg()
 ROWS = [  # (label, configuration, parts rerun)
-    ("control: clean rerun of R1-R4", C0, ("r1", "r2", "r3", "r4")),
+    ("control: clean rerun of R1-R4 and the Radau runs of R5", C0,
+     ("r1", "r2", "r3", "air", "r4", "r5r", "probe", "slow")),
     ("C-bal without the CO2 fed", replace(C0, cbal_feed_co2=False), ("r1",)),
     ("x_CO from F_CO on Table 2's 3483 Nm3/h", replace(C0, F_CH4_basis=3483.0), ("r1",)),
     ("H2/CO allowance without the rounding of F_H2, F_CO", replace(C0, h2co_F_rounding=False), ("r1",)),
     ("Table 2 mole fractions on a dry basis", replace(C0, T2_basis="dry"), ("r1",)),
     ("four printed cells of R1 misread", replace(C0, override=MISREAD_R1), ("r1",)),
-    ("printed outlet temperatures 5 K high", replace(C0, T_out_shift=5.0), ("r2",)),
-    ("printed outlet temperatures 5 K low", replace(C0, T_out_shift=-5.0), ("r2",)),
+    ("printed outlet temperatures 5 K high", replace(C0, T_out_shift=5.0), ("r2", "air")),
+    ("printed outlet temperatures 5 K low", replace(C0, T_out_shift=-5.0), ("r2", "air")),
     ("WGS intercept at the fitted mean", replace(C0, wgs_b2=BASE["r2_b2_mean"]), ("r2",)),
     ("VDR f3 as printed in the b2 interval", replace(C0, include_printed_VDR_f3=True), ("r2",)),
-    ("feed at 550 K", replace(C0, T0=550.0), ("r3",)),
+    ("feed at 550 K", replace(C0, T0=550.0), ("r3", "air")),
+    ("methane/air columns without the nitrogen", replace(C0, air_nitrogen=False), ("air",)),
     ("outlets made by E6 with sensible enthalpies x 1.40", replace(C0, outlets="synthetic_phi"), ("r3",)),
     ("outlets made by E6 with the feed short by 0.13 of the combustion heat", replace(C0, outlets="synthetic_f1"),
      ("r3",)),
@@ -654,6 +718,7 @@ ROWS = [  # (label, configuration, parts rerun)
     ("E1 = 89 kJ/mol, BV peak-excess crossing", replace(C0, E1=89.0e3), ("flip",)),
     ("no-peak probe at scale 0.66", replace(C0, probe_scale=0.66), ("probe",)),
     ("no-peak probe at scale 0.066", replace(C0, probe_scale=0.066), ("probe",)),
+    ("both slow comparison scales at 0.66", replace(C0, slow_scale=0.66, outlet_scale=0.66), ("slow",)),
     ("disclosure scale at the sweep edge 6.6", replace(C0, disclose_scale=6.6), ("probe",)),
     ("probe activation energy at the chosen 90 kJ/mol", replace(C0, E1_probe=90.0e3), ("probe",)),
     ("combustion rate x 0.66 in the coarse-level runs", replace(C0, coarse_scale=0.66), ("coarse",)),
@@ -669,6 +734,8 @@ def study(cfg, part):
         cvb, Mb = S.r2_fingerprint(TH, PR, cfg)
     elif part == "r3":
         cvb, Mb = S.r3_energy(TH, PR, cfg)
+    elif part == "air":
+        Mb = S.air_columns(TH, PR, (BASE["r2_b2_interval_lo"], BASE["r2_b2_interval_hi"]), cfg)
     elif part in ("r4", "r5r"):
         c4, m4 = S.r4_equilibrium(TH, PR, CV["Q_b2_mean_8cols"], cfg)
         if part == "r4":
@@ -686,6 +753,8 @@ def study(cfg, part):
         Mb = S.r5_check(M0, cfg)
     elif part == "probe":
         Mb = S.r5_probe(M0, cfg)
+    elif part == "slow":
+        Mb = S.r5_slow(M0, cfg)
     elif part == "flip":
         Mb = S.r5_flip(M0, cfg)
     return Mb
@@ -742,36 +811,39 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## What the numbers say
 
 # %%
-say("**The consistent printed outlets are close to steam-reforming equilibrium with C2.1's correlation "
-    "(<<n8:d>> of 8 within rounding, the other within <<o8:.5f>> of 1) and fit one common shift intercept (the "
-    "shift quotient sits <<a:.1f>> to <<b:.1f>> % below C2.1's constant, and any $b_2$ in [<<c:.4f>>, <<d:.4f>>] "
-    "fits the eight WGS corner intervals), but carry less enthalpy than the stated 808 K feed.** "
-    "Each consistent outlet is short of the 808 K feed enthalpy by <<e:.0f>> to <<f:.0f>> kJ per mol of "
-    "methane fed. For feed 1 at the printed BV outlet pressure the calculated adiabatic equilibrium is "
-    "<<g:.0f>> K, <<h:.0f>> K above the printed BV outlet and <<i:.0f>> K above the VDR outlet. No single tested "
+say("In <<n8:d>> of the 8 self-consistent outlet columns the steam-reforming quotient equals, within rounding, the "
+    "equilibrium constant quoted with the Xu-Froment kinetics (page C2.1; the other column ends <<o8:.5f>> short of "
+    "it), and all 8 fit one common water-gas shift constant, <<a:.1f>> to <<b:.1f>> % below that set's. Each of these "
+    "outlets carries <<e:.0f>> to <<f:.0f>> kJ per mol of methane fed less enthalpy than the stated feed at 808 K. "
+    "With NIST-JANAF thermochemistry an adiabatic bed at equilibrium would leave feed 1 at <<g:.0f>> K, <<i:.0f>> K "
+    "above the printed VDR outlet and <<h:.0f>> K above the printed BV outlet. "
+    "The common shift constant is $K_2 = \\exp(4400/T + b_2)$ with any $b_2$ in [<<c:.4f>>, <<d:.4f>>], and the "
+    "equilibrium temperature is taken at the printed BV outlet pressure. No single tested "
     "feed temperature, heat-capacity factor or combustion-heat factor closes the consistent columns together. "
     "The fitted-constant change moves that temperature by <<j:.1f>> K. In the page's R5 model "
-    "(Xu-Froment kinetics of C2.1, a chosen combustion rate), the qualifying Radau runs that nearly exhaust "
+    "(Xu-Froment kinetics of C2.1, a chosen combustion rate), the listed Radau runs that burn their "
     "oxygen end within 1e-4 K of the adiabatic equilibrium temperature at 25.331 bar, and the BV scheme shows an "
     "interior peak more than 10 K above its outlet at <<p:d>> of <<np:d>> combustion scales, those above the "
-    "computed crossing near × <<fl:.2f>>. The page tests the "
+    "computed crossing near × <<fl:.2f>>; these runs have their front far upstream of the printed one. At the scale "
+    "<<s0:g>>, which puts the VDR peak near the printed position, the BV bed does not light, and at <<s1:g>>, near the printed BV outlet temperature, it has no interior peak. "
+    "The page tests the "
     "printed outlets and the model structure, not the profiles. The paper reads its agreement with the "
-    "industrial reformer as a sign that its equilibrium values are correct (p. 252). For feed 1 the printed "
-    "outlet temperatures are <<i:.0f>> to <<h:.0f>> K below the calculated adiabatic equilibrium of the stated "
-    "feed. The paper's exit comparison did not check the enthalpy balance.",
+    "industrial reformer as a sign that its equilibrium values are correct (p. 252). The paper reports no "
+    "enthalpy check of its exit.",
     a=100 * (1 - BASE["r2_wgs_xf_max"]), b=100 * (1 - BASE["r2_wgs_xf_min"]), c=BASE["r2_b2_interval_lo"],
     d=BASE["r2_b2_interval_hi"], e=BASE["r3_surplus_min"], f=BASE["r3_surplus_max"], g=BASE["r4_Tad1"],
     h=BASE["r4_gap_BV1"], i=BASE["r4_gap_VDR1"], j=BASE["r4_K_auth_shift"], n8=BASE["r2_n_smr_corner_has_1"],
-    o8=BASE["r2_smr_xf_dist_max"], p=BASE["k11_n_bv_peaks"], np=len(Cfg().scales), fl=BASE["k11_bv_flip_scale"])
+    o8=BASE["r2_smr_xf_dist_max"], p=BASE["k11_n_bv_peaks"], np=len(Cfg().scales), fl=BASE["k11_bv_flip_scale"],
+    s0=Cfg().slow_scale, s1=Cfg().outlet_scale)
 
 # %% [markdown]
 # What the page does not claim: that the paper's profiles, peaks (1444, 1782 K), peak positions,
 # coke rates or the exponent 12 were reproduced or tested; that the authors used any named
 # constant (only that the eight WGS corner intervals share a $b_2$ interval); a cause of the energy deficit; that the
-# industrial reformer violates anything (its inlet temperature and gas are not printed); that the R5
+# industrial reformer violates anything (Table 2 lists no inlet temperature for it); that the R5
 # kinetics are the paper's or valid at 2000 K, or that its peaks predict the paper's; that coking is
-# negligible for feeds 2, 4 and 5; anything from the air feeds beyond the inferred O2 fraction. Trimm
-# and Lam, Wagner and Froment and Dissanayake et al. were not consulted.
+# negligible for feeds 2, 4 and 5; the feed temperature of
+# the air runs. Trimm and Lam, Wagner and Froment and Dissanayake et al. were not consulted.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -793,8 +865,14 @@ say("**The consistent printed outlets are close to steam-reforming equilibrium w
 # ## Reuse
 #
 # - `model.adiabatic_equilibrium(thermo, feed_moles, p, Kfun)` gives the adiabatic SMR/WGS
-#   equilibrium for supported CH4/O2/H2O/CO2/H2 feeds with a positive five-species equilibrium;
-#   pass another `Kfun` for other constants.
+#   equilibrium of a CH4/O2/H2O/CO2/H2 feed; pass another `Kfun` for other constants. It was tried for
+#   O2/CH4 from 0.4 to 0.8, H2O/CH4 from 0 to 3, CO2/CH4 of 0 and 0.3, 1 to 60 bar and feeds at
+#   600 to 1000 K, and converged for all of them; at O2/CH4 of 0.35 and less some feeds at 1 bar did
+#   not converge. A feed it cannot solve raises an error, and so does air (N2 is not supported).
+# - Solid carbon is left out of that equilibrium, so check `model.carbon_activity`: above 1, carbon
+#   can form and the temperature is not that of the full equilibrium (values for dry feeds below).
+# - H and OH radicals are left out too. Where the result is above about 2000 K (little steam, O2/CH4 near 0.8 and more) it is
+#   too high, most at low pressure, and above the tried range such a value can come back without an error.
 # - `model.outlet`, `quotients` and `studies.r2_fingerprint` compare printed-outlet quotients
 #   with selected equilibrium correlations and test the overlap of the WGS intercept intervals;
 #   `model.surplus`, `T_H` and `repairs` test its energy balance.
@@ -805,6 +883,11 @@ say("**The consistent printed outlets are close to steam-reforming equilibrium w
 # - Carry enthalpy, not temperature: the Shomate ranges have enthalpy steps, and a T-form balance
 #   drifts from the state-function balance.
 # - Related pages: `D3.1`, `C2.1`, `I1.9`, `D3.7`, `D3.5`.
+
+# %%
+say("Dry methane/oxygen feeds at 808 K and 25 bar: O2/CH4 = 0.50 gives <<a:.1f>> K with a carbon activity of "
+    "<<b:.2f>>; O2/CH4 = 0.40 gives <<c:.1f>> K with <<d:.2f>>, so there carbon can form.",
+    a=BASE["r4_dry050_T"], b=BASE["r4_dry050_aC"], c=BASE["r4_dry040_T"], d=BASE["r4_dry040_aC"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

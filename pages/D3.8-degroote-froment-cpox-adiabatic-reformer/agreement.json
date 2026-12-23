@@ -333,12 +333,69 @@
       "value": 0.043363893879374026,
       "rtol": 1e-07
     },
+    "r4_pO2_bar": {
+      "kind": "value",
+      "value": 9.65096281449536e-15,
+      "rtol": 1e-07
+    },
+    "r4_dry040_T": {
+      "kind": "value",
+      "value": 1266.9551008116775,
+      "rtol": 1e-07
+    },
+    "r4_dry040_aC": {
+      "kind": "value",
+      "value": 1.6589045252358985,
+      "rtol": 1e-07
+    },
+    "r4_dry050_T": {
+      "kind": "value",
+      "value": 1347.879963217638,
+      "rtol": 1e-07
+    },
+    "r4_dry050_aC": {
+      "kind": "value",
+      "value": 0.8179833674993059,
+      "rtol": 1e-07
+    },
     "v4_newton_minus_nested_K": {
       "kind": "bound",
       "value": 4.547473508864641e-13,
       "max": 1e-06,
       "basis": "chosen",
       "note": "K7/V4: two routes of E6 agree to 1e-6 K"
+    },
+    "r2_air_A_smr_xf": {
+      "kind": "value",
+      "value": 1.0052111025142278,
+      "rtol": 1e-07
+    },
+    "r3_air_A_surplus": {
+      "kind": "value",
+      "value": 27.1463652119357,
+      "rtol": 1e-07
+    },
+    "r2_air_B_smr_xf": {
+      "kind": "value",
+      "value": 1.003972756832702,
+      "rtol": 1e-07
+    },
+    "r3_air_B_surplus": {
+      "kind": "value",
+      "value": 30.09521215537016,
+      "rtol": 1e-07
+    },
+    "r2_air_n_smr_corner_has_1": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.0062511114794815414,
+      "min_margin": 1e-06
+    },
+    "r2_air_n_b2_common": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.0013079024053519461,
+      "min_margin": 1e-06
     },
     "r5_VDR_Tmax": {
       "kind": "value",
@@ -382,11 +439,10 @@
       "note": "K10: VDR peak 50 K or more above the BV maximum"
     },
     "k11_n_bv_peaks": {
-      "kind": "bound",
-      "value": 3.0,
-      "min": 1.0,
-      "basis": "chosen",
-      "note": "K11: BV interior peak 10 K above T_out at one scale or more"
+      "kind": "exact",
+      "value": 3,
+      "margin": 10.0,
+      "min_margin": 1.0
     },
     "k11_bv_peak_excess_max": {
       "kind": "value",
@@ -395,7 +451,9 @@
     },
     "k9_n_runs": {
       "kind": "exact",
-      "value": 8
+      "value": 8,
+      "margin": 2.112281133366615,
+      "min_margin": 0.1
     },
     "k9_max_gap_K": {
       "kind": "bound",
@@ -673,13 +731,97 @@
       "basis": "chosen",
       "note": "K11: no BV peak at scale 1 for the probe activation energy"
     },
+    "r5_slow_VDR_zmax_m": {
+      "kind": "value",
+      "value": 1.3911468824703714,
+      "rtol": 1e-06
+    },
+    "r5_slow_VDR_Tmax": {
+      "kind": "value",
+      "value": 1739.122854693222,
+      "rtol": 1e-06
+    },
+    "r5_slow_VDR_T_3m": {
+      "kind": "value",
+      "value": 1187.4606103384167,
+      "rtol": 1e-06
+    },
+    "r5_slow_VDR_o2_3m_pct": {
+      "kind": "value",
+      "value": 86.30000266852157,
+      "rtol": 1e-06
+    },
+    "r5_slow_BV_Tout": {
+      "kind": "value",
+      "value": 799.3059821460158,
+      "rtol": 1e-06
+    },
+    "r5_slow_BV_o2_pct": {
+      "kind": "value",
+      "value": 7.379178728277923,
+      "rtol": 1e-06
+    },
+    "k11_slow_bv_excess_K": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "K11: no BV peak above the outlet by 10 K where the bed does not light"
+    },
+    "r5_outlet_VDR_zmax_m": {
+      "kind": "value",
+      "value": 0.3072705557633567,
+      "rtol": 1e-06
+    },
+    "r5_outlet_VDR_Tmax": {
+      "kind": "value",
+      "value": 1844.3895258729917,
+      "rtol": 1e-06
+    },
+    "r5_outlet_VDR_T_3m": {
+      "kind": "value",
+      "value": 1271.095022438976,
+      "rtol": 1e-06
+    },
+    "r5_outlet_VDR_o2_3m_pct": {
+      "kind": "value",
+      "value": 95.60354424220834,
+      "rtol": 1e-06
+    },
+    "r5_outlet_BV_Tout": {
+      "kind": "value",
+      "value": 1223.8300076022633,
+      "rtol": 1e-06
+    },
+    "r5_outlet_BV_o2_pct": {
+      "kind": "value",
+      "value": 91.08934596765312,
+      "rtol": 1e-06
+    },
+    "k11_outlet_bv_excess_K": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "K11: no BV peak above the outlet by 10 K near the printed BV outlet"
+    },
     "k11_bv_flip_scale": {
       "kind": "value",
       "value": 0.6362329371344155,
       "rtol": 1e-06
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r3_surplus_min": [
+      "22"
+    ],
+    "r3_surplus_max": [
+      "45"
+    ],
+    "r4_Tad1": [
+      "1331"
+    ]
+  },
   "breaks": {
     "r1_VDR_f3_cbal_halfunits": [
       "C-bal without the CO2 fed"
@@ -941,9 +1083,61 @@
       "JANAF constants halved",
       "cp x 1.001 in the newton route only"
     ],
+    "r4_pO2_bar": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_dry040_T": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_dry040_aC": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_dry050_T": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_dry050_aC": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
     "v4_newton_minus_nested_K": [
       "JANAF constants halved",
       "cp x 1.001 in the newton route only"
+    ],
+    "r2_air_A_smr_xf": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "methane/air columns without the nitrogen"
+    ],
+    "r3_air_A_surplus": [
+      "feed at 550 K",
+      "methane/air columns without the nitrogen"
+    ],
+    "r2_air_B_smr_xf": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "methane/air columns without the nitrogen"
+    ],
+    "r3_air_B_surplus": [
+      "feed at 550 K",
+      "methane/air columns without the nitrogen"
+    ],
+    "r2_air_n_smr_corner_has_1": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "methane/air columns without the nitrogen"
+    ],
+    "r2_air_n_b2_common": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
     ],
     "r5_VDR_Tmax": [
       "no reduction factor in the VDR runs (n = 0)",
@@ -975,7 +1169,6 @@
       "sweep without the three fastest scales"
     ],
     "k9_n_runs": [
-      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
       "printed T-form energy balance (FV at N = 1600)",
       "no reduction factor in the VDR runs (n = 0)",
       "sweep without the three fastest scales"
@@ -983,6 +1176,60 @@
     "k9_max_gap_K": [
       "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
       "printed T-form energy balance (FV at N = 1600)"
+    ],
+    "k11_bv_excess_probe_K": [
+      "no-peak probe at scale 0.66"
+    ],
+    "k11_bv_o2_burned_probe_pct": [
+      "no-peak probe at scale 0.066"
+    ],
+    "k10_vdr_minus_bv_disclosed_K": [
+      "disclosure scale at the sweep edge 6.6"
+    ],
+    "k11_bv_excess_E1probe_K": [
+      "probe activation energy at the chosen 90 kJ/mol"
+    ],
+    "r5_slow_VDR_zmax_m": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_slow_VDR_Tmax": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_slow_VDR_T_3m": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_slow_VDR_o2_3m_pct": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_slow_BV_Tout": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_slow_BV_o2_pct": [
+      "both slow comparison scales at 0.66"
+    ],
+    "k11_slow_bv_excess_K": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_outlet_VDR_zmax_m": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_outlet_VDR_Tmax": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_outlet_VDR_T_3m": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_outlet_VDR_o2_3m_pct": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_outlet_BV_Tout": [
+      "both slow comparison scales at 0.66"
+    ],
+    "r5_outlet_BV_o2_pct": [
+      "both slow comparison scales at 0.66"
+    ],
+    "k11_outlet_bv_excess_K": [
+      "both slow comparison scales at 0.66"
     ],
     "k9_fv_VDR_out_gap_K": [
       "printed T-form energy balance (FV at N = 1600)"
@@ -1104,18 +1351,6 @@
     "k11_bv_flip_scale": [
       "E1 = 89 kJ/mol, BV peak-excess crossing"
     ],
-    "k11_bv_excess_probe_K": [
-      "no-peak probe at scale 0.66"
-    ],
-    "k11_bv_o2_burned_probe_pct": [
-      "no-peak probe at scale 0.066"
-    ],
-    "k10_vdr_minus_bv_disclosed_K": [
-      "disclosure scale at the sweep edge 6.6"
-    ],
-    "k11_bv_excess_E1probe_K": [
-      "probe activation energy at the chosen 90 kJ/mol"
-    ],
     "f_BV200_hottest_cell_K": [
       "combustion rate x 0.66 in the coarse-level runs"
     ],
@@ -1127,7 +1362,7 @@
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 32,
+    "recorded": 32
   }
 }
