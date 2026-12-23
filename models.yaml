@@ -7346,13 +7346,12 @@ models:
     slug: tsotsis-packed-bed-membrane-reactor
     title: "Tsotsis et al. (1992): packed-bed catalytic membrane reactor, conversion beyond equilibrium"
     description: >
-      Packed-bed membrane reactor, conversion beyond equilibrium: a porous Knudsen wall passes
-      every gas, so at a fixed pressure difference the tube drains into the shell. The page
-      tests whether the isothermal model Tsotsis et al. print, closed by named assumptions
-      because the paper prints no kinetics and no permeances, can give the model curves they
-      plot for any permeance and any rate constant; it recomputes every equilibrium line and
-      counts the points above them. Tests printed curves against the printed model; predicts
-      no physical reactor.
+      Ethane dehydrogenation in a packed bed inside a porous membrane tube. Without the reaction
+      in the membrane wall, the isothermal model of Tsotsis et al. cannot give their curve of
+      conversion against residence time, whatever permeance and rate constant one chooses: its
+      highest conversion is 10.07 %, the curve reaches 11.14 %. The wall passes every gas, so the
+      limit is the equilibrium of feed plus sweep at the shell pressure. Tests printed curves
+      against the printed model; predicts no physical reactor.
     section: H
     status: published
     page: pages/H1.5-tsotsis-packed-bed-membrane-reactor/

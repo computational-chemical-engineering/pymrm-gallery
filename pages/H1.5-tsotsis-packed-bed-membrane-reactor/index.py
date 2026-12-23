@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Tsotsis et al. (1992): packed-bed catalytic membrane reactor, conversion beyond equilibrium"
-# description: "Whether the isothermal packed-bed catalytic membrane reactor model Tsotsis et al. print, with Knudsen permeation of every species and closed by named assumptions, can produce the model curves they plot for any permeance and any rate constant, in particular the rise of conversion with residence time in Fig. 3b."
+# description: "Without the reaction in the membrane wall, the isothermal packed-bed membrane reactor model of Tsotsis et al. (1992) cannot give their curve of conversion against residence time, whatever permeance and rate constant one chooses: its highest conversion is 10.07 %, the curve reaches 11.14 %. The limit is the equilibrium of feed plus sweep at the shell pressure."
 # categories: [sec:H, struct:S7, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-11-28
 # ---
@@ -26,15 +26,22 @@
 #
 # **Catalog ID:** `H1.5` · **Structures:** `S7` (two coupled plug-flow channels) · **Tier:** T1
 #
-# Tsotsis, Champagnie, Vasileiadis, Ziaka and Minet dehydrogenated ethane in a porous
-# alumina membrane tube packed with catalyst, swept argon along the outside, and reported
-# conversions above the equilibrium lines they drew. They printed a general model (eqs. 1 to
-# 6), fitted its isothermal version with the layer thickness as the only adjustable
-# parameter, and plotted model curves beside their data. They printed no kinetics and no
-# permeances. This page closes the printed model with named assumptions and asks whether
-# any value of the two missing scales, the permeation number $\Pi$ and the Damkohler number
-# $Da$, produces the plotted model curves, above all the rise of conversion with residence
-# time in Fig. 3b; it first recomputes every equilibrium line the figures carry, because
+# Tsotsis et al. (1992) plot model curves for ethane dehydrogenation in a packed bed inside a
+# porous membrane tube, but print no rate constants and no permeances. **Without the reaction in
+# the membrane wall and with the printed feed, their equations cannot give the curve of conversion
+# against residence time (Fig. 3b), whatever permeance and rate constant one chooses: the highest
+# conversion of the model is 10.07 %, the curve reaches 11.14 % at 10 s.** The wall passes every gas, so feed
+# and sweep mix, and the equilibrium of that mixture at the shell pressure is the highest conversion
+# that the model can give. The paper does not say whether the pressures of this figure are gauge or
+# absolute; 10.07 % is the higher of the two results. The equilibrium constant comes from tables or
+# from the paper's tube-side equilibrium line.
+#
+# The authors dehydrogenated ethane in a porous alumina membrane tube packed with catalyst,
+# swept argon along the outside, and reported conversions above the equilibrium lines they
+# drew. They fitted the isothermal version of their model (eqs. 1 to 6) with the layer
+# thickness as the only adjustable parameter. This page closes the model with named
+# assumptions, leaves its two missing scales free (the permeation number $\Pi$ and the
+# Damkohler number $Da$), and recomputes every equilibrium line the figures carry, because
 # "beyond equilibrium" and the pressure basis rest on them.
 
 # %%
@@ -131,8 +138,9 @@ def say(text, **v):
 #
 # A Knudsen wall at a fixed pressure difference also passes ethane. With the tube at 30 psi
 # and the shell at 15 psi, the tube loses gas of every kind, and at a large enough permeance
-# it empties into the shell before its end. That cap, not the kinetics, decides how high the
-# model can go.
+# it empties into the shell before its end. Feed and sweep are then mixed, and the highest
+# conversion the model can give is the equilibrium of feed plus sweep at the shell pressure,
+# whatever the rate constant.
 
 # %% [markdown]
 # ## The published model
@@ -143,7 +151,7 @@ def say(text, **v):
 # $R_1$ and $R_2$. Eqs. 2, 4 and 6 are the energy balances; the paper fits the isothermal
 # version, as here. Without reaction in the wall, eq. 1 makes $C_j^m$ linear in $\ln r$
 # and the flux per unit length $2\pi D_{je}(C_j^F - C_j^P)/\ln(R_2/R_1)$. In flows scaled by
-# the total feed and the axial coordinate $\zeta = z/L$ (EQUATIONS E8):
+# the total feed and the axial coordinate $\zeta = z/L$:
 #
 # $$\frac{dn_j^F}{d\zeta} = -\Pi\,q_j\,(y_j^F - \beta y_j^P) + \nu_j\,Da\,\Big(y_E^F - \frac{y_Y^F y_H^F}{K'}\Big),
 # \qquad \frac{dn_j^P}{d\zeta} = +\Pi\,q_j\,(y_j^F - \beta y_j^P)\;\big[+\,\nu_j\,Da\,(\beta y_E^P - \beta^2 y_Y^P y_H^P/K')\big]$$
@@ -161,9 +169,9 @@ def say(text, **v):
 # | $\beta$, $K'$ | pressure ratio, $K_p/P^F$ | `Case.beta`, `Case.Kred` |
 # | $Pr$ | sweep ratio | `Case.Pr` |
 #
-# Conversion (the paper does not define it, M5): D1 = ethylene leaving both sides over
-# ethane fed (default); D2 = tube outlet $n_Y/(n_E+n_Y)$; D4 = $1 - n_E^F/n_{E0}$. Limits
-# used for validation (E16, E17): $Da\to\infty$ (local equilibrium in the tube; the model is
+# Conversion (the paper does not define it): D1 = ethylene leaving both sides over
+# ethane fed (default, for a feed without ethylene); D2 = tube outlet $n_Y/(n_E+n_Y)$; D4 = $1 - n_E^F/n_{E0}$. Limits
+# used for validation: $Da\to\infty$ (local equilibrium in the tube; the model is
 # then autonomous in $s = \Pi\zeta$), $\Pi = 0$ (packed bed), and $q_j = 1$, $Da = 0$ (pure
 # exchange, closed form; with $\beta < 1$ the tube drains at $\Pi_d = 1/(1-\beta)$).
 
@@ -174,14 +182,14 @@ def say(text, **v):
 # I.D., 25 cm; top layer 40 A pores, fitted thickness 10 um; dense feed 83.4 % C2H6, 8.3 %
 # H2, 8.3 % Ar; dilute feed 8.7 %, 4.4 %, 86.9 %; Figs. 2 and 3: sweep ratio 1.0,
 # $\tau$ = 2.0 s, $P_T^F$ = 30 psi, $P_T^P$ = 15 psi, Fig. 3 at 550 C. Named assumptions
-# (EQUATIONS A1 to A8): A1 mass-action reversible rate, lumped $k$; A2 Knudsen ratios for
+# A1 to A8: A1 mass-action reversible rate, lumped $k$; A2 Knudsen ratios for
 # every species, $\Pi$ free; A3 sweep ratio molar; A4 $\tau$ at tube conditions; A5 layer
 # on the tube side; A6 no reaction in the wall, although eq. 1 carries one and the tube is
-# Pt-impregnated (the shell-reaction variant is taken to bracket it, not shown); A7
+# Pt-impregnated, so every bound on this page is for the model without its wall reaction; A7
 # $K_p$ from Smith, Van Ness and Abbott, Tables C.1 and C.4 (`svna-thermo.csv`); A8
 # isothermal, no pressure drop (the paper adds Ergun-type equations, p. 2905). "psi" is read as gauge (the default) or absolute: both are
-# carried. No kinetic constant, permeance, $\varepsilon/\tau_m$ or layer thickness is the
-# paper's; none is claimed.
+# carried. No kinetic constant, permeance or $\varepsilon/\tau_m$ is printed in the paper; none
+# is claimed.
 
 # %%
 PN = load_data("tsotsis-1992-printed-numbers.csv", page=PAGE, dtype=str)
@@ -197,7 +205,7 @@ TH_ROWS = load_data("svna-thermo.csv", page=PAGE)
 TABLE = {r.species: (r.A, r.B, r.C, r.D, r.dHf298_J_mol, r.dGf298_J_mol) for r in TH_ROWS.itertuples()}
 DENSE = np.array([pf("dense_C2H6"), 0.0, pf("dense_H2"), pf("dense_Ar")]) / 100   # p. 2906
 DILUTE = np.array([pf("dilute_C2H6"), 0.0, pf("dilute_H2"), pf("dilute_Ar")]) / 100
-P_TUBE, P_SHELL = pf("P_tube"), pf("P_shell")             # psi, basis not printed (M1)
+P_TUBE, P_SHELL = pf("P_tube"), pf("P_shell")             # psi, basis not printed
 TAU2 = pf("tau")                                         # s
 TK = pf("T_fig3") + 273.15                               # K
 R1 = pf("membrane_id") / 2 * 1e-2                         # m
@@ -205,8 +213,8 @@ DELTA = pf("layer_thickness") * 1e-6                      # m
 D_PORE = pf("pore_diameter_layer1") * 1e-10               # m
 SMR_P = pf("smr_P_reaction")                              # psig
 PI_T, DA_T = 0.5, 0.1                                    # test condition T of the check values
-EPS_D = 0.01                                             # drainage threshold (E18)
-V_LO, V_HI = 0.18, 0.30                                  # Fig. 3b verdict thresholds (pt), fixed in the plan
+EPS_D = 0.01                                             # drainage threshold (tube outflow over feed)
+V_LO, V_HI = 0.18, 0.30                                  # Fig. 3b verdict thresholds (pt), fixed before the run
 
 
 # %% [markdown]
@@ -277,6 +285,8 @@ class Cfg:
     map_reverse: bool = False       # Da axis of the map in reverse order
     fig3b_axis: str = "linear"      # conversion axis of Fig. 3b read as linear (log: a misread axis)
     fv_pi_mult: float = 1.0         # Pi of the finite-volume check of the best variant only
+    cap_pr: float = 1.0             # sweep ratio inside the solve with the tube at the shell pressure only
+    drawn_line: str = "xeq_shell"   # which drawn equilibrium line the symbols are counted against
     mix_pr: float = 1.0             # sweep ratio in the closed-form sweep-diluted equilibrium of the supremum check
 
 
@@ -345,7 +355,7 @@ def rms(r):
 
 
 def bounded_min(f, lo, hi, n=41):
-    """Bounded minimisation refined from a scan of the whole window (rule 13)."""
+    """Bounded minimisation refined from a scan of the whole window."""
     xs = np.linspace(lo, hi, n)
     fs = np.array([f(x) for x in xs])
     i = int(np.argmin(fs))
@@ -361,9 +371,37 @@ def one_root(f, lo, hi, what, n_scan=16, log=False):
     return float(r["roots"][0])
 
 
+FIGS = ("2a", "2b", "3a", "3b", "3c")
+
+
+def condition(cfg, basis, fig, x, kmult=1.0):
+    """The printed state behind abscissa ``x`` of a figure, as a ``Case``."""
+    PF_, PP_ = pressures(basis)
+    if fig == "3c":
+        PF_ = x * ATM + (ATM if basis == "gauge" else 0.0)
+    T = x + 273.15 if fig in ("2a", "2b") else TK
+    return Case(DILUTE if fig == "2a" else dense_feed(cfg), x if fig == "3a" else 1.0, PF_, PP_, kmult * K_of(T, cfg))
+
+
+def ceiling(cfg, basis, fig, x, kmult=1.0):
+    """Equilibrium conversion (%) of feed plus sweep at the lower of the two pressures."""
+    c = condition(cfg, basis, fig, x, kmult)
+    return 100 * xeq(c.K, c.feed, min(c.PF, c.PP), c.Pr * cfg.mix_pr)
+
+
+def drawn_at(cfg, fig, x, name):
+    """A drawn equilibrium line at ``x``: linear between its readings and beyond its first and last ones."""
+    xs, ys, _ = series(fig, name, cfg)
+    if fig in ("3a", "3b", "3c"):           # near-horizontal lines: the two-sided readings
+        ok = (FIG[fig].query("series == @name")["sides"] == 2).to_numpy()
+        return float(np.interp(x, xs[ok], ys[ok]))
+    i = int(np.clip(np.searchsorted(xs, x), 1, len(xs) - 1))
+    return float(ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]))
+
+
 # %%
 def part_r1(cfg, M):
-    """R1: equilibrium baselines, pressure basis, dense offset (M2), M3, Fig. 4 (M4)."""
+    """R1: equilibrium baselines, pressure basis, offset of the dense lines, disagreeing copies, Fig. 4."""
     K = K_of(TK, cfg)
     M["r1_K_823_bar"], M["r1_dH_823_kJ"] = K, delta_H(TK, thermo(cfg)) / 1e3
     main, oth = cfg.basis, other(cfg.basis)
@@ -385,7 +423,7 @@ def part_r1(cfg, M):
         b, eb = line_resid("2a", "xeq_tube", DILUTE, "tube", basis)
         return np.concatenate([a, b]), np.concatenate([ea, eb])
 
-    def dense_set(basis, feed, kmult=1.0):
+    def dense_set(basis, feed, kmult=1.0, side=None):
         parts = [line_resid("2b", "xeq_shell", feed, "shell", basis, kmult),
                  line_resid("2b", "xeq_tube", feed, "tube", basis, kmult),
                  line_resid("3a", "xeq_shell", feed, "shell", basis, kmult, "x"),
@@ -394,6 +432,8 @@ def part_r1(cfg, M):
                  line_resid("3b", "xeq_tube", feed, "tube", basis, kmult, "x"),
                  line_resid("3c", "xeq_shell", feed, "shell", basis, kmult, "x"),
                  line_resid("3c", "xeq_tube", feed, "tube", basis, kmult, "PF")]
+        if side is not None:      # the shell-side lines are the even entries, the tube-side ones the odd
+            parts = parts[0 if side == "shell" else 1::2]
         return np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts])
 
     rg, eg = dilute_set(main)
@@ -408,6 +448,9 @@ def part_r1(cfg, M):
     da, _ = dense_set(oth, feed)
     M["r1_rms_dense_gauge"], M["r1_mean_dense_gauge"] = rms(dg), float(np.mean(dg))
     M["r1_rms_dense_abs"] = rms(da)
+    for sd in ("tube", "shell"):
+        M[f"r1_rms_dense_{sd}_gauge"] = rms(dense_set(main, feed, side=sd)[0])
+        M[f"r1_rms_dense_{sd}_abs"] = rms(dense_set(oth, feed, side=sd)[0])
     M["r1_n_dense_lines"] = int(dg.size)
     M["r1_n_dense_below"] = int(np.sum(dg < -2 * de))
     M["r1_n_dense_below__vals"] = -dg / (2 * de)
@@ -415,7 +458,11 @@ def part_r1(cfg, M):
     M["r1_fit_yH_pct"], M["r1_fit_yH_rms"] = 100 * yH, f_yH
     km, f_km = bounded_min(lambda m: rms(dense_set(main, feed, m)[0]), 0.5, 2.5)
     M["r1_fit_Kmult"], M["r1_fit_Kmult_rms"] = km, f_km
-    # M3: Xeq,shell in Figs. 3a, 3b against Figs. 2b (at 550 C) and 3c
+    # the ceiling of R4 (equilibrium of feed plus sweep at the shell pressure) with either refit
+    for b, tag in ((main, "gauge"), (oth, "abs")):
+        M[f"r1_cap_fit_yH_{tag}_pct"] = 100 * xeq(K, dense_feed(cfg, yH=yH), pressures(b)[1], 1.0)
+        M[f"r1_cap_fit_Kmult_{tag}_pct"] = 100 * xeq(km * K, feed, pressures(b)[1], 1.0)
+    # the copies of one line: Xeq,shell in Figs. 3a, 3b against Figs. 2b (at 550 C) and 3c
     s3a, s3b = series("3a", "xeq_shell", cfg)[1], series("3b", "xeq_shell", cfg)[1]
     x2b, y2b, _ = series("2b", "xeq_shell", cfg)
     s3c = series("3c", "xeq_shell", cfg)[1]
@@ -425,6 +472,14 @@ def part_r1(cfg, M):
     t3 = np.mean(np.concatenate([series("3a", "xeq_tube", cfg)[1], series("3b", "xeq_tube", cfg)[1]])) / 100
     for b in (main, oth):
         M[f"r1_Kmult_paper_{'gauge' if b == main else 'abs'}"] = k_of_xeq(t3, feed, pressures(b)[0]) / K
+    # the plotted model lines against the model's ceiling, tabulated K and the paper's own K
+    for b, tag in ((main, "gauge"), (oth, "abs")):
+        for ks, m_ in (("", 1.0), ("_pk", M[f"r1_Kmult_paper_{tag}"])):
+            vals = np.concatenate([[(yi - ceiling(cfg, b, fig, xi, m_)) / (2 * ei) for xi, yi, ei in zip(*series(fig, "model", cfg))]
+                                   for fig in FIGS])
+            M[f"r1_n_model_above_cap{ks}_{tag}"] = int(np.sum(vals > 1.0))
+            M[f"r1_n_model_above_cap{ks}_{tag}__vals"] = vals
+    M["r1_n_model_lines"] = int(vals.size)
     # Fig. 4: steam reforming equilibrium at 10 psig (or psia) against the printed lines
     smr_off = ATM if cfg.smr_basis == "gauge" else 0.0
     smr_oth = 0.0 if cfg.smr_basis == "gauge" else ATM
@@ -474,6 +529,20 @@ def part_r2(cfg, M):
         vals = v / (2 * errs_a)
         M[f"r2_n_above_{k}_abs"] = int(np.sum(vals > 1.0))
         M[f"r2_n_above_{k}_abs__vals"] = vals
+    pts = [(fig, *p) for fig in FIGS for p in zip(*series(fig, "measured", cfg))]
+    for b, tag in ((cfg.basis, ""), ("abs", "_abs")):          # out of the model's reach
+        vals = np.array([(y - ceiling(cfg, b, fig, x)) / (2 * e) for fig, x, y, e in pts])
+        M[f"r2_n_above_ceiling{tag}"] = int(np.sum(vals > 1.0))
+        M[f"r2_n_above_ceiling{tag}__vals"] = vals
+    # the ceiling at the lower pressure against Xeq,mix at the shell pressure (Fig. 3c at 1 atm, absolute)
+    lo = condition(cfg, "abs", "3c", float(series("3c", "measured", cfg)[0].min()))
+    M["r2_ceiling_extra_1atm_pt"] = 100 * (xeq(lo.K, lo.feed, lo.PF, lo.Pr) - xeq(lo.K, lo.feed, lo.PP, lo.Pr))
+    # the same symbols against the equilibrium line as the paper draws it
+    vals = np.array([(y - drawn_at(cfg, fig, x, cfg.drawn_line)) / (2 * e) for fig, x, y, e in pts])
+    M["r2_n_above_shell_drawn"], M["r2_n_above_shell_drawn__vals"] = int(np.sum(vals > 1.0)), vals
+    x3, y3, _ = series("3a", "measured", cfg)
+    M["r2_drawn_low_point_pct"] = float(y3[0])
+    M["r2_drawn_low_line_pct"] = drawn_at(cfg, "3a", x3[0], cfg.drawn_line)
     return M
 
 
@@ -497,6 +566,27 @@ def sup_extrapolated(case):
     return float(res["extrapolated"]), float(res["error_estimate"]), float(res["orders"][-1])
 
 
+def part_cap(cfg, M):
+    """The ceiling: X over Pi against the equilibrium of feed plus sweep at every measured condition,
+    and the best variant with the tube at the shell pressure, where nothing drains."""
+    exc = []
+    for b in ("gauge", "abs"):
+        for fig in FIGS:
+            for x in (series(fig, "measured", cfg)[0] if fig != "3b" else [TAU2]):      # Fig. 3b: one state
+                for rx in (False, True):
+                    c = replace(condition(cfg, b, fig, x), shell_rx=rx)
+                    le = le_traj(c, eps=EPS_D, s_max=20.0, rtol=1e-9)
+                    top = max(100 * le.conversion(s) for s in np.linspace(0.0, le.s_end, 100))
+                    exc.append(top - ceiling(cfg, b, fig, x))
+    M["cap_excess_max_pt"], M["cap_n_cases"] = float(max(exc)), len(exc)
+    c = base_case(cfg, basis="abs", shell_rx=True)
+    c = replace(c, PF=c.PP, Pr=c.Pr * cfg.cap_pr)
+    u = ivp_out(c, 50.0, 1e3)
+    M["cap_beta1_X_pct"], M["cap_beta1_tube_flow_pct"] = 100 * conversion(u, c), 100 * u[:4].sum()
+    M["cap_beta1_gap_pt"] = abs(M["cap_beta1_X_pct"] - 100 * xeq(c.K, c.feed, c.PP, cfg.mix_pr))
+    return M
+
+
 def part_r3(cfg, M):
     """R3: the model at T, drainage, ridge, the (Pi, Da) map, the levers."""
     case = base_case(cfg)
@@ -508,7 +598,7 @@ def part_r3(cfg, M):
     M["r3_X_T_Da_inf_pct"] = 100 * le_traj(case).conversion(PI_T)
     M["r3_ethane_lost_T_pct"] = 100 * u[4] / case.feed[0]
     M["r3_Xeq_tube_pct"] = 100 * xeq(case.K, case.feed, case.PF)
-    # drainage (E18) at Da = 0.1 and Da -> infinity
+    # drainage at Da = 0.1 and Da -> infinity
     M["r3_Pi_d_DaT"] = one_root(lambda p: drain_function_ivp(case, p, DA_T, EPS_D), 1.5, 4.0, "Pi_d(Da = 0.1)", n_scan=8)
     le = le_traj(case, eps=EPS_D)
     M["r3_Pi_d_inf"] = le.s_drain
@@ -565,7 +655,7 @@ def part_r3(cfg, M):
 
 
 def variant_cases(cfg):
-    """The eight closure variants: basis x K source x shell reaction (PLAN R4)."""
+    """The eight closure variants: basis x K source x shell reaction."""
     out = {}
     t3 = np.mean(np.concatenate([series("3a", "xeq_tube", cfg)[1], series("3b", "xeq_tube", cfg)[1]])) / 100
     for b in (cfg.basis, other(cfg.basis)):
@@ -645,6 +735,7 @@ def part_r4(cfg, M):
     mm = fit["model"]
     M["r4_best_d2_wide_pt"] = float(mm[i10] - 2 * mm[i6] + mm[i2])
     M["r4_best_X10_pct"] = float(fit["model"][-1])
+    M["r4_printed_10s_pct"] = float(y[-1])
     M["r4_gap_sup_vs_3b_10s_pt"] = float(y[-1]) - M[f"r4_{best}_sup_pct"]
     M["r4_min_maxdev_over_variants_pt"] = min(f[1]["maxdev"] for f in fits.values())
     M["r4_max_sup_over_variants_pct"] = max(M[f"r4_{k}_sup_pct"] for k in fits)
@@ -717,7 +808,7 @@ def part_r4fv(cfg, M):
 
 
 def part_r5(cfg, M):
-    """R5: the printed membrane as a permeation number (E10)."""
+    """R5: the printed membrane as a permeation number."""
     d = D_PORE if cfg.pore == "diameter" else D_PORE / 2
     DK = knudsen_d(d, TK, molar_masses()[0] * 1e-3)
     coef = 2 * DK * TAU2 / (R1 ** 2 * np.log(1 + DELTA / R1))
@@ -784,7 +875,7 @@ def part_v(cfg, M):
     b_cl = cl.beta if cfg.lin_beta == "same" else P_SHELL / P_TUBE
     pid_fv = fv_drain(cl, 0.0, 100, 2.6)
     M["v1_lin_drain_fv_gap"] = abs(pid_fv - (1 - EPS_D) / (1 - b_cl))
-    # V1: E16 against the full model as Da grows: the gap falls as 1/Da
+    # V1: the Da -> infinity limit against the full model as Da grows: the gap falls as 1/Da
     le = le_traj(case, kmult=cfg.le_kmult)
     gaps = [abs(le.conversion(PI_T) - conversion(ivp_out(case, PI_T, d, 1e-11), case)) for d in (1e3, 1e4, 1e5)]
     M["v1_E16_gap_1e3"] = gaps[0]
@@ -819,7 +910,7 @@ def part_v(cfg, M):
     return M
 
 
-PARTS = {"r1": part_r1, "r2": part_r2, "r3": part_r3, "r4": part_r4, "r4b": part_r4b, "r4fv": part_r4fv, "r5": part_r5, "v": part_v}
+PARTS = {"r1": part_r1, "r2": part_r2, "r3": part_r3, "r4": part_r4, "r4b": part_r4b, "r4fv": part_r4fv, "r5": part_r5, "cap": part_cap, "v": part_v}
 
 
 def study(cfg, parts=tuple(PARTS)):
@@ -894,24 +985,33 @@ say("At 550 C the tabulated data give $K_p$ = <<K:.5f>> bar and $\\Delta H$ = <<
     "against <<ra:.2f>> on the absolute reading, a ratio of <<q:.1f>>; <<w:d>> of <<n:d>> readings lie "
     "within two reading errors on the gauge reading. Fig. 4a's equilibrium line (steam reforming at 10 psig, "
     "printed as gauge) gives rms <<g4:.2f>> points against <<a4:.2f>> at 10 psia (at 550 C: <<s5g:.1f>> % "
-    "against <<s5a:.1f>> %). The figures favour the gauge reading; the page carries both.",
-    K=M["r1_K_823_bar"], H=M["r1_dH_823_kJ"], n=M["r1_n_2a_lines"], rg=M["r1_rms_2a_gauge"],
+    "against <<s5a:.1f>> %). The equilibrium lines favour the gauge reading. The model curves do not: with the tabulated "
+    "$K_p$, <<mg:d>> of their <<mn:d>> readings lie above the highest conversion the model can give (R4) by more "
+    "than two reading errors on the gauge reading, <<ma:d>> on the absolute one (<<pg:d>> and <<pa:d>> with the $K_p$ "
+    "of the paper's own tube-side line, below). The page carries both.",
+    mg=M["r1_n_model_above_cap_gauge"], ma=M["r1_n_model_above_cap_abs"], mn=M["r1_n_model_lines"],
+    pg=M["r1_n_model_above_cap_pk_gauge"], pa=M["r1_n_model_above_cap_pk_abs"], K=M["r1_K_823_bar"], H=M["r1_dH_823_kJ"], n=M["r1_n_2a_lines"], rg=M["r1_rms_2a_gauge"],
     ra=M["r1_rms_2a_abs"], q=M["r1_rms_ratio_2a"], w=M["r1_n_2a_within_2re"], g4=M["r1_rms_4a_gauge"],
     a4=M["r1_rms_4a_abs"], s5g=M["r1_smr_550_gauge_pct"], s5a=M["r1_smr_550_abs_pct"])
 say("The dense-feed lines (Figs. 2b, 3a, 3b, 3c, <<n:d>> readings) lie above what the printed dense feed "
     "gives: mean residual (computed minus read) <<m:.2f>> points, rms <<r:.2f>> on the gauge reading "
-    "(<<ra:.2f>> absolute); <<b:d>> of <<n:d>> lie more than two reading errors below the reading. One "
+    "(<<ra:.2f>> absolute; the tube-side lines alone fit better on the absolute reading, <<ta:.2f>> against <<tg:.2f>>, the "
+    "shell-side lines on the gauge reading, <<sg:.2f>> against <<sa:.2f>>); <<b:d>> of <<n:d>> lie more than two reading errors below the reading. One "
     "parameter lowers the rms either way: an H2 fraction of <<yh:.2f>> % in place of the printed 8.3 % "
     "(rms <<ry:.2f>>), or $K_p$ times <<km:.3f>> (rms <<rk:.2f>>); both are fits, not the authors' inputs, and "
-    "the page does not say which input the authors used. The 'paper's own' $K_p$, the one whose tube equilibrium is the Fig. 3 Xeq,tube reading, "
+    "the page does not say which input the authors used. The bound of R4 uses the printed feed and is not refitted: "
+    "with these fits, both made on the gauge reading, it would be <<cyg:.2f>> or <<ckg:.2f>> % on the gauge reading and <<cya:.2f>> or <<cka:.2f>> % on the "
+    "absolute one. The 'paper's own' $K_p$, the one whose tube equilibrium is the Fig. 3 Xeq,tube reading, "
     "is <<kp:.3f>> times the tabulated value on the gauge reading and <<kpa:.3f>> on the absolute one.",
+    ta=M["r1_rms_dense_tube_abs"], tg=M["r1_rms_dense_tube_gauge"], sg=M["r1_rms_dense_shell_gauge"], sa=M["r1_rms_dense_shell_abs"],
+    cyg=M["r1_cap_fit_yH_gauge_pct"], ckg=M["r1_cap_fit_Kmult_gauge_pct"], cya=M["r1_cap_fit_yH_abs_pct"], cka=M["r1_cap_fit_Kmult_abs_pct"],
     n=M["r1_n_dense_lines"], m=M["r1_mean_dense_gauge"], r=M["r1_rms_dense_gauge"], ra=M["r1_rms_dense_abs"],
     b=M["r1_n_dense_below"], yh=M["r1_fit_yH_pct"], ry=M["r1_fit_yH_rms"], km=M["r1_fit_Kmult"],
     rk=M["r1_fit_Kmult_rms"], kp=M["r1_Kmult_paper_gauge"], kpa=M["r1_Kmult_paper_abs"])
-say("Two printed copies of one line disagree (M3): Xeq,shellside at 550 C, dense feed, 15 psi, reads "
+say("Two printed copies of one line disagree: Xeq,shellside at 550 C, dense feed, 15 psi, reads "
     "<<g:.2f>> points higher in Figs. 3a and 3b than in Figs. 2b and 3c, <<gr:.0f>> times the largest "
     "reading error. Fig. 4b's line is CO2 formed per CH4 fed (rms <<p:.2f>> points), not CO2/(CO + CO2) "
-    "(rms <<c:.1f>>), whatever the caption says (M4).",
+    "(rms <<c:.1f>>), whatever the caption says.",
     g=M["r1_m3_gap_pt"], gr=M["r1_m3_gap_re"], p=M["r1_rms_4b_perCH4"], c=M["r1_rms_4b_overCOx"])
 
 # %% [markdown]
@@ -920,12 +1020,18 @@ say("Two printed copies of one line disagree (M3): Xeq,shellside at 550 C, dense
 # %%
 say("Of the <<n:d>> measured points of Figs. 2a, 2b, 3a, 3b and 3c, <<s:d>> lie above Xeq,shellside, "
     "<<t:d>> above Xeq,tubeside and <<m:d>> above the sweep-diluted equilibrium Xeq,mix (feed plus sweep "
-    "at the shell pressure, the reference a membrane that passes every gas must beat), each by more than "
+    "at the shell pressure, the highest conversion the model of this page reaches for any $\\Pi$ and $Da$, see R4), each by more than "
     "two reading errors, all computed for the printed feeds on the gauge reading. On the absolute reading the "
     "counts are <<sa:d>>, <<ta:d>> and <<ma:d>>. The gauge count above Xeq,mix has its smallest margin "
     "<<mg:.4f>> points from the two-reading-error threshold. The paper says \"already "
     "higher than equilibrium\" of Fig. 2b; counted over all five figures it holds against both lines as "
-    "computed, and against Xeq,mix for <<m:d>> of <<n:d>>.", n=M["r2_n_symbols"], s=M["r2_n_above_shell"], t=M["r2_n_above_tube"], m=M["r2_n_above_mix"],
+    "computed, and against Xeq,mix for <<m:d>> of <<n:d>>. Against the lines as drawn in the paper, <<dr:d>> of <<n:d>> "
+    "points lie above Xeq,shellside: the point of Fig. 3a at sweep ratio 0.25 (<<dp:.2f>> %) lies below it (<<dl:.2f>> %). "
+    "A point above Xeq,mix is out of the model's reach: <<cg:d>> of <<n:d>> on the gauge reading, <<ca:d>> on the absolute "
+    "one. (At the 1 atm point of Fig. 3c on the absolute reading the tube is just below the shell pressure; the "
+    "limit there is the equilibrium at the tube pressure, <<ex:.2f>> points higher, and the counts are the same.)",
+    dr=M["r2_n_above_shell_drawn"], dp=M["r2_drawn_low_point_pct"], dl=M["r2_drawn_low_line_pct"],
+    cg=M["r2_n_above_ceiling"], ca=M["r2_n_above_ceiling_abs"], ex=M["r2_ceiling_extra_1atm_pt"], n=M["r2_n_symbols"], s=M["r2_n_above_shell"], t=M["r2_n_above_tube"], m=M["r2_n_above_mix"],
     sa=M["r2_n_above_shell_abs"], ta=M["r2_n_above_tube_abs"], ma=M["r2_n_above_mix_abs"], mg=M["r2_mix_min_margin_pt"])
 
 # %% [markdown]
@@ -944,7 +1050,7 @@ say("At T (550 C, gauge, $\\Pi$ = 0.5, $Da$ = 0.1): conversion <<x:.3f>> %; pack
     inf=M["r3_X_T_Da_inf_pct"], xe=M["r3_Xeq_tube_pct"], lost=M["r3_ethane_lost_T_pct"], pd=M["r3_Pi_d_DaT"],
     pdi=M["r3_Pi_d_inf"], pde=M["r3_Pi_d_inf_extrap"], pq=M["r3_Pi_d_closed_q1"], pr=M["r3_Pi_ridge_DaT"],
     xr=M["r3_X_ridge_DaT_pct"], nr=M["r3_map_n_rise_with_Da"], np=M["r3_map_n_pairs"])
-say("The three levers of p. 2907 at $Da\\to\\infty$, at <<n:d>> values of $\\Pi$ up to drainage. Tube-side "
+say("The three levers of p. 2907 at $Da\\to\\infty$, on the gauge reading with the tabulated $K_p$, at <<n:d>> values of $\\Pi$ up to drainage. Tube-side "
     "reaction only: a larger sweep ratio raises conversion at <<a:d>> and a lower tube pressure at <<b:d>> of "
     "them, a longer residence time at <<c:d>> of <<nt:d>> (the last point has no room for the step). With shell "
     "reaction: <<d:d>>, <<e:d>> and <<f:d>> of <<nt:d>>; the "
@@ -975,7 +1081,7 @@ plt.show()
 # reaction off or on; labels `g`/`a`, `a7`/`pk`, `t`/`ts`), $\Pi$ and $Da$ both proportional
 # to $\tau$, $Da\to\infty$ (the upper envelope). For each, the $\Pi$ at 2 s that minimises the
 # largest deviation from the nine nodes of the Fig. 3b model line, bounded below drainage at
-# 10 s. Verdict thresholds fixed in the plan before the run: within 0.18 points of all nine
+# 10 s. Verdict thresholds fixed before the run: within 0.18 points of all nine
 # nodes in some variant, reproduced; above 0.30 in every variant, not reproduced; between,
 # undecided.
 
@@ -985,8 +1091,8 @@ print(f"{'variant':10s} {'sup %':>8s} {'+-':>8s} {'max dev, pt':>12s}")
 for k in VN:
     print(f"{k:10s} {M[f'r4_{k}_sup_pct']:8.3f} {M[f'r4_{k}_sup_err_pct']:8.1e} {M[f'r4_{k}_maxdev_pt']:12.3f}")
 BG = min((k for k in VN if k.startswith("g_")), key=lambda k: M[f"r4_{k}_maxdev_pt"])   # best variant on the gauge reading
-say("**Verdict: <<v>>.** One bound holds for all eight variants: the supremum of the model (the tube at "
-    "drainage, $Da\\to\\infty$) is at most <<smax:.2f>> %, <<gapm:.2f>> points below the printed <<y10:.2f>> % at 10 s "
+say("**Verdict: <<v>>.** One bound holds for all eight variants: the highest supremum of the model (the tube at "
+    "drainage, $Da\\to\\infty$) is <<smax:.2f>> %, <<gapm:.2f>> points below the printed <<y10:.2f>> % at 10 s "
     "(<<gapre:.1f>> times that node's reading error). The best variant (<<b>>) misses the Fig. 3b model "
     "line by up to <<d:.2f>> points (at <<n1:.0f>> s, <<dpr:.1f>> of that node's reading errors) and by up to <<dr:.0f>> "
     "reading errors (at <<n2:.0f>> s); no variant comes within <<m:.2f>> points. The best fit of each variant "
@@ -998,7 +1104,9 @@ say("**Verdict: <<v>>.** One bound holds for all eight variants: the supremum of
     "In the best variant the supremum is <<sup:.2f>> %, <<gap:.2f>> points below the printed value at 10 s. "
     "On the gauge reading the best variant (<<bg>>) misses by <<gd:.2f>> points and its supremum is <<gs:.2f>> %. "
     "With the same $\\Pi$ the best variant misses "
-    "Fig. 3a by <<a:.2f>>, Fig. 3c by <<c:.2f>> and Fig. 2b by <<t:.2f>> points (largest deviations). Other "
+    "Fig. 3a by <<a:.2f>>, Fig. 3c by <<c:.2f>> and Fig. 2b by <<t:.2f>> points (largest deviations). "
+    "These are predictions at the $\\Pi$ of the Fig. 3b fit in the fast limit, not separate fits; the model line of "
+    "Fig. 2a is not compared. Other "
     "conversion definitions in the two best variants: D2 <<d2a:.2f>> and <<d2b:.2f>>, D4 <<d4a:.2f>> and "
     "<<d4b:.2f>> points. The four printed model readings of the one shared state (550 C, $Pr$ 1, 2 s, "
     "30/15 psi) spread over <<sp:.2f>> points.",
@@ -1015,10 +1123,15 @@ say("**The cap.** The tube of the best variant drains at $\\Pi_d$ = <<pdb:.3f>> 
     "drains at <<pdt:.3f>> at $Da$ = 0.1). At drainage the whole tube content reaches the shell and "
     "equilibrates there, so the supremum of a variant with shell reaction is the sweep-diluted equilibrium at the "
     "shell pressure, $X_{eq,mix}$: in the best variant they differ by <<dx:.1e>> points (the supremum's own "
-    "extrapolation error is <<se:.1e>> points). That equilibrium reaches the printed 10 s value only at a "
+    "extrapolation error is <<se:.1e>> points). With the tube at the shell pressure nothing drains and the cap is the same: "
+    "at $\\Pi$ = 50, $Da$ = 1e3 the tube still carries <<bf:.1f>> % of the feed flow and $X$ is <<bx:.2f>> % (absolute "
+    "reading, within 1e-6 points of $X_{eq,mix}$). At the <<cn:d>> cases behind the measured points (both readings, with and "
+    "without shell reaction) the largest $X$ over $\\Pi$ at $Da\\to\\infty$ (up to drainage, or to $\\Pi$ = 20) nowhere exceeds "
+    "the equilibrium of feed plus sweep, at the lower of the two pressures, by more than 1e-6 points. $X_{eq,mix}$ of the best variant reaches the printed 10 s value only at a "
     "sweep ratio of <<prn:.2f>>, against the printed 1.0. $X$ rises with $Da$ (so $Da\\to\\infty$ is the envelope "
     "used) at <<nr:d>> of <<np:d>> neighbouring map pairs of the gauge variant of R3, and at <<nv:d>> of <<npv:d>> "
     "pairs (9 values of $\\Pi$, $Da$ from 0.01 to 100 and $Da\\to\\infty$) in the variants <<vn>>.",
+    bf=M["cap_beta1_tube_flow_pct"], bx=M["cap_beta1_X_pct"], cn=M["cap_n_cases"],
     pdb=M["r4_best_Pi_d"], pdt=M["r3_Pi_d_DaT"], dx=M["r4_sup_minus_xeq_mix_pt"], se=M[f"r4_{M['_best']}_sup_err_pct"],
     prn=M["r4_Pr_needed_best"], nr=M["r3_map_n_rise_with_Da"], np=M["r3_map_n_pairs"], nv=M["r4_var_n_rise_with_Da"],
     npv=M["r4_var_n_pairs"], vn=", ".join(RISE_VARIANTS))
@@ -1035,8 +1148,9 @@ say("**Routes.** The Fig. 3b test and the suprema run on the local-equilibrium i
 # %%
 say("With 40 A pores, a 10 um layer, $R_1$ = 0.35 cm and $\\tau$ = 2 s, eq. 1 gives $\\Pi_E$ = "
     "<<c:.2f>> $\\varepsilon/\\tau_m$ (Knudsen $D_K$ of ethane <<dk:.3e>> m2/s at 550 C). The tube drains at "
-    "$Da\\to\\infty$ once $\\varepsilon/\\tau_m$ exceeds <<e2:.4f>> at 2 s and <<e10:.4f>> at 10 s (empty-tube "
-    "residence time; a bed voidage multiplies $\\Pi$ by its value). No value of $\\varepsilon/\\tau_m$ is "
+    "$Da\\to\\infty$ once $\\varepsilon/\\tau_m$ exceeds <<e2:.4f>> at 2 s and <<e10:.4f>> at 10 s ($\\tau$ taken as the "
+    "empty-tube residence time; if it is the residence time in the gas volume of a bed of voidage $\\varepsilon_b$, $\\Pi$ is "
+    "divided by $\\varepsilon_b$ and both thresholds are multiplied by it). No value of $\\varepsilon/\\tau_m$ is "
     "claimed: the paper prints none.", c=M["r5_PiE_per_eps_tau"], dk=M["r5_DK_E_m2_s"],
     e2=M["r5_eps_tau_drain_2s"], e10=M["r5_eps_tau_drain_10s"])
 
@@ -1044,7 +1158,7 @@ say("With 40 A pores, a 10 um layer, $R_1$ = 0.35 cm and $\\tau$ = 2 s, eq. 1 gi
 # ## Validation
 
 # %%
-say("Closed forms (E17): the packed-bed quadrature and the IVP at $\\Pi$ = 0 agree to below 1e-8 (here "
+say("Closed forms: the packed-bed quadrature and the IVP at $\\Pi$ = 0 agree to below 1e-8 (here "
     "<<pb:.0e>>); the exchange closed form and the IVP to below 1e-9 at 11 nodes (here <<ex:.0e>>); the FV "
     "drainage root with equal permeances, $Da$ = 0, is (1 - 0.01)/(1 - $\\beta$) to below 1e-9 (here <<ld:.0e>>; "
     "the tube flow is linear, which upwind FV integrates exactly). "
@@ -1070,12 +1184,15 @@ say("Atom balances (C, H, Ar) on the FV faces close to below 1e-12 on every grid
 
 # %%
 RT = 1e-6
-STRUCTURAL = {"r2_n_symbols": "number of digitised symbols", "r1_n_2a_lines": "number of Fig. 2a line readings",
+STRUCTURAL = {"r1_n_model_lines": "number of model-line readings", "cap_n_cases": "conditions x readings x shell reaction",
+              "r2_n_symbols": "number of digitised symbols", "r1_n_2a_lines": "number of Fig. 2a line readings",
               "r1_n_dense_lines": "number of dense line readings", "r3_map_n_pairs": "6 x 12 map pairs", "r4_n_windows": "8 variants x 200 windows",
               "r4_var_n_pairs": "3 variants x 9 Pi x 5 Da pairs",
               "r3_lever_n_points": "20 Pi values", "r3_lever_tau_n_points": "Pi values with room for a 1 % step", "r3_Pi_d_closed_q1": "1/(1 - beta), a formula",
               "v2_atom_balance_max": "the conservative scheme closes C, H, Ar by construction"}
 BOUNDS = {
+    "cap_excess_max_pt": (None, 1e-6, "tolerance", "LSODA rtol 1e-9 on conversions in percent"),
+    "cap_beta1_gap_pt": (None, 1e-6, "tolerance", "Radau rtol 1e-11; the approach to equilibrium is exponential in Pi"),
     "v1_pb_quad_vs_ivp": (None, 1e-8, "tolerance", "quad epsrel 1e-13 against Radau rtol 1e-12"),
     "v1_exchange_ivp_gap": (None, 1e-9, "tolerance", "Radau rtol 1e-12"),
     "v1_lin_drain_fv_gap": (None, 1e-9, "tolerance", "linear profile exact in upwind FV; root xtol 1e-12"),
@@ -1085,16 +1202,18 @@ BOUNDS = {
     "v3_XT_order_min": (0.9, 1.1, "theory", "first-order upwind"), "v3_XT_order_max": (0.9, 1.1, "theory", "first-order upwind"),
     "v3_exch_order_min": (0.9, 1.1, "theory", "first-order upwind"), "v3_exch_order_max": (0.9, 1.1, "theory", "first-order upwind"),
     "v3_Pid_order_min": (0.9, 1.1, "theory", "first-order upwind"), "v3_Pid_order_max": (0.9, 1.1, "theory", "first-order upwind"),
-    "v3_XT_gap_over_err": (None, 10.0, "chosen", "plan stop rule: FV within 10 extrapolation-error estimates of the IVP"),
-    "v3_Pid_gap_over_err": (None, 10.0, "chosen", "plan stop rule: FV within 10 extrapolation-error estimates of the IVP"),
+    "v3_XT_gap_over_err": (None, 10.0, "chosen", "stop rule set before the run: FV within 10 extrapolation-error estimates of the IVP"),
+    "v3_Pid_gap_over_err": (None, 10.0, "chosen", "stop rule set before the run: FV within 10 extrapolation-error estimates of the IVP"),
     "v3_exch_ext_gap": (None, 1e-5, "chosen", "Richardson remainder O(h^2) at 1600 cells"),
     "v3_companion_gap": (None, 1e-12, "tolerance", "round-off of the newton solve"),
     "v3_finest_diff_over_roundoff": (1e3, None, "chosen", "the finest difference above its round-off by 1e3"),
     "r4_fv_best_order_min": (0.9, 1.1, "theory", "first-order upwind"), "r4_fv_best_order_max": (0.9, 1.1, "theory", "first-order upwind"),
-    "r4_fv_best_gap_over_err": (None, 10.0, "chosen", "plan stop rule: FV within 10 extrapolation-error estimates of the IVP"),
+    "r4_fv_best_gap_over_err": (None, 10.0, "chosen", "stop rule set before the run: FV within 10 extrapolation-error estimates of the IVP"),
 }
 COUNTS = {"r1_n_2a_within_2re": 1.0, "r1_n_dense_below": 1.0, "r2_n_above_shell": 1.0, "r2_n_above_tube": 1.0,
-          "r2_n_above_mix": 1.0, "r2_n_above_shell_abs": 1.0, "r2_n_above_tube_abs": 1.0, "r2_n_above_mix_abs": 1.0, "r3_map_n_rise_with_Da": 0.0, "r4_n_convex_windows": 0.0, "r4_var_n_rise_with_Da": 0.0, "r4_printed_n_d2_pos": 1.0}
+          "r2_n_above_mix": 1.0, "r2_n_above_shell_abs": 1.0, "r2_n_above_tube_abs": 1.0, "r2_n_above_mix_abs": 1.0, "r3_map_n_rise_with_Da": 0.0, "r4_n_convex_windows": 0.0, "r4_var_n_rise_with_Da": 0.0, "r4_printed_n_d2_pos": 1.0,
+          "r2_n_above_ceiling": 1.0, "r2_n_above_ceiling_abs": 1.0, "r2_n_above_shell_drawn": 1.0, "r1_n_model_above_cap_gauge": 1.0,
+          "r1_n_model_above_cap_abs": 1.0, "r1_n_model_above_cap_pk_gauge": 1.0, "r1_n_model_above_cap_pk_abs": 1.0}
 for tag in ("tube", "rx"):
     for lv in ("pr", "pf", "tau"):
         COUNTS[f"r3_lever_{lv}_pos_{tag}"] = 0.0
@@ -1147,7 +1266,7 @@ DEFECTS = [
     ("dense feed without its H2 co-feed", replace(C0, h2_zero=True), ("r1", "r2", "r3", "r4", "r4fv")),
     ("absolute pressures in place of gauge", replace(C0, basis="abs"), ("r1", "r2", "r4", "r4fv")),
     ("dilute feed in the dense rows", replace(C0, dense_as_dilute=True), ("r1",)),
-    ("Fig. 3a axis shifted one grid interval (2 pt)", replace(C0, fig3a_shift=2.0), ("r1", "r4")),
+    ("Fig. 3a axis shifted one grid interval (2 pt)", replace(C0, fig3a_shift=2.0), ("r1", "r2", "r4")),
     ("q_j = 1 for every species", replace(C0, q_equal=True), ("r3", "r4", "r4fv", "r5")),
     ("beta = 1 for the levers", replace(C0, beta_one=True), ("r3",)),
     ("tau scaling applied to Da only", replace(C0, tau_scaling="da"), ("r4", "r4fv")),
@@ -1162,7 +1281,9 @@ DEFECTS = [
     ("Da -> infinity route with K 0.1 % high", replace(C0, le_kmult=1.001), ("v",)),
     ("FV ladders at Da 50 % high", replace(C0, fv_da_mult=1.5), ("v", "r4", "r4fv")),
     ("finite-volume check of the best variant at Pi 1 % high", replace(C0, fv_pi_mult=1.01), ("r4", "r4fv")),
-    ("closed-form sweep-diluted equilibrium at 0.9 times the sweep ratio", replace(C0, mix_pr=0.9), ("r4",)),
+    ("closed-form sweep-diluted equilibrium at 0.9 times the sweep ratio", replace(C0, mix_pr=0.9), ("r4", "cap")),
+    ("tube at the shell pressure, solved at 0.9 times the sweep ratio", replace(C0, cap_pr=0.9), ("cap",)),
+    ("symbols counted against the drawn tube-side line", replace(C0, drawn_line="xeq_tube"), ("r2",)),
     ("round-off companion at Pi 1e-4 high", replace(C0, comp_pi_mult=1 + 1e-4), ("v",)),
     ("levers differenced in the wrong direction", replace(C0, lever_sign=-1.0), ("r3",)),
     ("map Da axis in reverse order", replace(C0, map_reverse=True), ("r3", "r4b")),
@@ -1211,8 +1332,8 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # (`construct_convflux_upwind`, `construct_div`), inlet values in the `bc`, outlets
 # `{"outflow": True}` read with `compute_boundary_values`, the pointwise permeation and
 # reaction source through `NumJac`, and `newton` on the sparse Jacobian with a lower bound on
-# every flow. Its conservative form closes the atom balances to round-off, which the IVP
-# route does only to its tolerance. `pymrm.checks.find_roots` gives the drainage thresholds,
+# every flow. Its conservative form closes the atom balances to round-off on every grid; the
+# Radau integration does so too at the tolerance used here. `pymrm.checks.find_roots` gives the drainage thresholds,
 # the lever reversal and the check-value roots, each the only root on its range;
 # `observed_orders` the grid orders and the extrapolations in the grid and in the drainage
 # threshold. The equilibrium algebra, the thermodynamics, the local-equilibrium limit and
@@ -1223,10 +1344,13 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # ## Reuse
 #
 # - `model.source` is the isothermal two-channel membrane reactor for any permeance ratios
-#   `q`: Knudsen here, `q` with one non-zero entry for a hydrogen-selective wall (page `H1.4`).
-# - `model.LocalEquilibrium` gives the fast-reaction envelope for every $\Pi$ from one
-#   integration; use it to bound a membrane reactor before fitting kinetics.
-# - With a porous wall at a fixed pressure difference, check drainage ($\Pi_d$, E18) before
+#   `q` with a flux proportional to the difference in partial pressure: Knudsen here, one
+#   non-zero entry for a hydrogen-selective wall of that kind. A palladium wall follows a
+#   square-root law: use the model of page `H1.4`.
+# - `model.LocalEquilibrium(case, eps=0.01)` gives the fast-reaction limit for every $\Pi$ up
+#   to drainage from one integration: a first upper bound before fitting kinetics. Give `eps`
+#   whenever the wall can empty the tube; without it the integration does not finish.
+# - With a porous wall at a fixed pressure difference, check drainage ($\Pi_d$) before
 #   reading a high conversion as selectivity: the tube empties into the shell.
 # - Related pages: `H1.4` (Pd membrane, equilibrium shift), `H1.1` (Sieverts permeation),
 #   `D1.1` (packed-bed models), `H1.7` (solution-diffusion).
