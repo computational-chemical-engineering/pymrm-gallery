@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 926
+runtime_seconds: 417
 reference:
   authors: ["Rosen, J. B."]
   year: 1952
