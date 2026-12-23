@@ -1,16 +1,21 @@
 # J1.3: BET 1938, the theory that yields the surface, against the theory that has to be given it
 
-Almost everybody meets the BET equation as a line drawn through five points on a
-$p/v(p_0-p)$ plot. That line is a **two-parameter fit over a fifth of an
-isotherm's range**, and it is supposed to be good. The theory Brunauer, Emmett
-and Teller were arguing against could fit the same isotherms, and had been doing
-so for nine years.
+**On the numbers printed in Brunauer, Emmett and Teller's 1938 paper, the polarization between
+successive argon layers is about 100 times weaker than Bradley's fit of the older polarization theory
+needs, and their own equation yields the size of one layer, and so the surface, that the older theory
+had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
+not a fit is that different gases must give one surface: over seven isotherms on silica gel the largest deviation from
+the mean falls from 46.9 <!-- claim: t3_vm_maxdev_pct --> % in the fitted volume of one layer to 10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area. Most of that is
+butane; without it the change is only 16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> %. The older theory is judged here as its
+opponents restate it; its own papers were not read.
 
-So this page is organised the way the 1938 paper is. Section I of that paper is a
-**quantitative refutation of a rival**, the polarization theory of de Boer,
-Zwicker and Bradley, carried out before a single line of BET algebra appears.
-That refutation is the page's spine, because it is the only part of the argument
-where two theories are made to disagree about something measurable.
+The line that is still drawn through the points of a BET plot is a fit with two constants over three
+tenths of the pressure range, and the older theory had fitted various isotherms too, as the paper
+says on its first two pages. So this page follows the paper's own order: first Section I, the case
+against the polarization theory of de Boer, Zwicker and Bradley, and then the evidence for the new
+equation, with fits and tests kept apart. The paper confronts the two theories once more, on journal
+page 317: the amount of argon on copper sulfate that Brunauer, Emmett and Teller take as one layer,
+Bradley took as "about 18.5 layers".
 
 **Source.** Brunauer, S., Emmett, P. H. and Teller, E. (1938). *Adsorption of
 gases in multimolecular layers*. J. Am. Chem. Soc. **60**(2), 309–319,
@@ -35,7 +40,7 @@ crop scale it reads 958 and the two agree.
   `test_model.py` checks them offline in seconds.
 - `data/bet-1938-table1-nitrogen-90K.csv`: Table I, twelve nitrogen isotherms.
 - `data/bet-1938-table2-e1el-gases.csv`: Table II, four gases on two adsorbents.
-- `data/bet-1938-table3-silica-gel.csv`: Table III, seven gases on one silica gel.
+- `data/bet-1938-table3-silica-gel.csv`: Table III, seven isotherms of six gases on one silica gel.
 - `data/bet-1938-table4-so2-silica-gel.csv`: Table IV, SO₂ at six temperatures.
 - `data/bet-1938-table5-charcoal.csv`: Table V, eight isotherms on charcoal.
 - `data/bet-1938-printed-claims.csv`: every scalar in prose, in a footnote or in
@@ -43,7 +48,7 @@ crop scale it reads 958 and the two agree.
 
 **No other page's dataset is loaded**, so none of the cross-page reconciliation
 obligations apply. **No curve is digitised, no figure is reproduced, and no page
-image is committed anywhere.** Where a figure is used it is a block of
+image is committed anywhere.** One point is read off Fig. 4. Otherwise, where a figure is used it is a block of
 hand-lettered *constants* sitting inside the plot frame: Fig. 3 because it is
 the only place in the paper where $v_\mathrm{m}$ and $c$ are printed for the
 same isotherm, Fig. 4 because it is the only place a $v_\mathrm{m}$ is printed as
@@ -51,66 +56,79 @@ same isotherm, Fig. 4 because it is the only place a $v_\mathrm{m}$ is printed a
 
 ## What the page establishes
 
-**1. The rival theory fails on its own constants, by a factor
-96.8 <!-- claim: C_factor_bradley_over_computed -->.** The paper's chain is
+**1. The polarization between layers is about 100 times too weak.** The paper's chain is
 reproduced input by input: the two lattice sums of footnote 10 differ by exactly
 -0.466 <!-- claim: polar_lattice_net -->,
 $d$ = -0.352523 <!-- claim: polar_d_recomputed --> against the printed "−0.35",
 $C = d\,(\alpha/r^3)$ = -0.010223 <!-- claim: polar_C_recomputed --> against the
 printed "−0.01", and $K_1 = C^2$ = 1.045e-4 <!-- claim: polar_K1_recomputed -->
-against the printed "10⁻⁴". Bradley's fitted $k$ needs
+against the printed "10⁻⁴". Bradley's fit needs
 $C$ = 0.989 <!-- claim: bradley_C_from_eq1c --> instead:
-**96.8 <!-- claim: C_factor_bradley_over_computed --> times larger in the dipole
+96.8 <!-- claim: C_factor_bradley_over_computed --> times larger in the dipole
 ratio and 9361 <!-- claim: energy_factor_bradley_over_computed --> times in the
-energy it transmits**. His $k$ is also outside the range $k \le 1/2$ in which the
-polarization recursion has a decaying solution at all, by a factor
-1.23 <!-- claim: bradley_k_over_eq1b_limit -->.
+energy. The lattice sums are the paper's; summed directly, the adjacent-layer term is
+-0.406 <!-- claim: lattice_net_direct -->, which makes $C$
+-0.0089 <!-- claim: polar_C_direct --> and the factor 111 <!-- claim: C_factor_direct -->.
+The conclusion is the same.
 
-**2. …and it fails without using the rival's closed form.** Eq. (1b) is quoted by
-BET from a paper nobody here has read, so nothing load-bearing rests on it: the
-recursion $\mu_i = k(\mu_{i-1}+\mu_{i+1})$ is assembled and the decay ratio
-*measured* off the solution. At the computed $k$ it returns eq. (1b) to below
-1e-12 <!-- claim: ladder_vs_eq1b_reldev --> and is independent of where the ladder
-is truncated (relative spread below
-1e-12 <!-- claim: ladder_truncation_spread_physical --> over 100 to 600 layers).
-At Bradley's $k$ the spread is **4.48 <!-- claim: ladder_truncation_spread_bradley -->**
-and the moments change sign along the ladder: there is no decaying film to find.
+**2. Bradley's $k$ above 1/2 is a product of an approximation, and is not used against his fit.** His
+fit and a microscopic estimate of the surface gave $K_1 = C^2$; the approximate eq. (1c) turned that
+into $k$ = "0.615", which is 1.23 <!-- claim: bradley_k_over_eq1b_limit --> times the limit 1/2 of
+eq. (1b), as footnote 3 of the paper notes. The page solves the recursion
+$\mu_i = k(\mu_{i-1}+\mu_{i+1})$ itself. At the computed $k$ it returns eq. (1b) to below
+1e-12 <!-- claim: ladder_vs_eq1b_reldev -->, wherever the ladder is cut (relative spread below
+1e-12 <!-- claim: ladder_truncation_spread_physical --> over 100 to 600 layers). At $k$ = "0.615" the
+spread is 4.48 <!-- claim: ladder_truncation_spread_bradley -->, which tests eq. (1c) and not the
+theory: his $K_1$ = 0.978 <!-- claim: bradley_K1 --> needs
+$k$ = 0.49997 <!-- claim: bradley_k_exact --> in the recursion, and there the film decays by
+1.1 <!-- claim: bradley_film_decay_pct --> % per layer. The case against the theory rests on the size
+of $C$. With BET's own surface for Bradley's copper sulfate his fit gives
+$C$ = 0.50 <!-- claim: bradley_C_area_corrected -->, still
+49 <!-- claim: C_factor_area_corrected --> times the computed ratio.
 
 **3. The BET evidence, split into what was fitted and what was not.** The
 isotherm agreement is a fit and is labelled one everywhere; the page never
-reports it as a metric. What is *not* a fit is that seven gases, each with its
-own fitted $v_\mathrm{m}$, must give the same surface once converted through
-cross-sections computed from bulk densities. **A
-46.9 <!-- claim: t3_vm_maxdev_pct --> % spread in $v_\mathrm{m}$ collapses to
-10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area** on silica gel (factor
-4.42 <!-- claim: discrimination_factor_silica -->) and
-18.6 <!-- claim: t5_vm_maxdev_pct --> % to 7.9 <!-- claim: t5_liquid_maxdev_pct --> %
-on charcoal. The null baseline is printed beside the result every time. The
-polarization theory cannot be asked this question: it has no $v_\mathrm{m}$.
+reports it as a metric. What is *not* a fit is that seven isotherms of six different gases, each with
+its own fitted $v_\mathrm{m}$, must give the same surface area once converted through
+cross-sections computed from bulk densities. That brings the largest deviation from
+46.9 <!-- claim: t3_vm_maxdev_pct --> % in $v_\mathrm{m}$ to
+10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area on silica gel (factor
+4.42 <!-- claim: discrimination_factor_silica -->). Most of that is butane, whose $v_\mathrm{m}$ is
+half that of the others: without it the change is
+16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to
+10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> %, and for the five isotherms of N₂, A, O₂ and CO
+the conversion widens the spread, from 4.9 <!-- claim: t3_vm_maxdev_permanent_pct --> % to
+10.3 <!-- claim: t3_liquid_maxdev_permanent_pct --> %. On charcoal, with butane left out as in the
+paper, it is 18.6 <!-- claim: t5_vm_maxdev_pct --> % to 7.9 <!-- claim: t5_liquid_maxdev_pct --> %;
+with butane, 65.2 <!-- claim: t5_vm_maxdev_with_butane_pct --> % to
+31.2 <!-- claim: t5_liquid_maxdev_with_butane_pct --> %. The polarization theory cannot supply this
+test from a fit: $v_\mathrm{m}$ enters it through $n = v/v_\mathrm{m}$, but the fit gives only the
+ratio $\ln K_1/v_\mathrm{m}$, and de Boer and Zwicker could not evaluate $K_1$ because, in all
+cases but one, the surface was unknown.
 
-**4. And the agreement that was mostly guaranteed, from above.** The paper's
-best-looking corroboration is $v_\mathrm{m}$ against point B, claimed on journal
+**4. $v_\mathrm{m}$ against point B is weaker evidence than it looks.** The paper claims it on journal
 page 315 for the **twelve** isotherms of Table I ("the two seldom differing by as
-much as 10 %") and extended here to the eighteen non-butane pairs of Tables I
-and III. True, and much weaker than it looks. This page derives in closed form,
-and confirms by an independent root-find, that the BET inflection point can never
-exceed
+much as 10 %"); the page extends it to the eighteen non-butane pairs of Tables I
+and III. The page derives in closed form, and confirms by an independent root-find, that the
+inflection point of the infinite-layer isotherm, eq. (A), can never exceed
 
 $$\frac{v(x_\mathrm{infl})}{v_\mathrm{m}} \;\le\; \frac{2}{\sqrt3}
 \qquad\text{at } c = 27+15\sqrt3,\;\; x = 3\sqrt3-5,$$
 
-that is 1.1547 <!-- claim: bet_inflection_ceiling -->, **for every $c$ whatever**.
-So an eye-read landmark at or below the inflection cannot sit *above*
-$v_\mathrm{m}$ by a margin larger than the ceiling's excess,
-15.5 <!-- claim: ceiling_excess_pct --> %. **The bound is one-sided**: nothing
-stops such a landmark sitting arbitrarily *low*, and on this paper's own Table III
+that is 1.1547 <!-- claim: bet_inflection_ceiling -->, for every $c$.
+So on such an isotherm a point read at or below the inflection sits *above*
+$v_\mathrm{m}$ by 15.5 <!-- claim: ceiling_excess_pct --> % at the very most. With at most $n$ layers,
+eq. (B), the limit is higher: 1.164 <!-- claim: ceiling_eqB_n6 --> at $n = 6$ and
+1.194 <!-- claim: ceiling_eqB_n5 --> at $n = 5$. **The bound is one-sided**: nothing
+limits such a point from below, and on this paper's own Table III
 butane isotherm point B is only 0.4828 <!-- claim: lowest_pointB_over_vm --> of
 $v_\mathrm{m}$. Over the eighteen non-butane pairs mean(inflection / point B) =
 1.148812 <!-- claim: inflection_over_pointB_mean -->, i.e. the inflection sits
 14.881 <!-- claim: inflection_above_pointB_pct --> % **above** point B,
 equivalently point B sits 12.954 <!-- claim: pointB_below_inflection_pct --> %
-below the inflection. That ceiling is not in the 1938 paper and is the page's own
-result.
+below the inflection. The ceiling is not in the 1938 paper. A web search summary of Gregg and Sing's
+textbook *Adsorption, Surface Area and Porosity* gives its content (up to 15 % above $v_\mathrm{m}$
+for $c$ above 9); the book was not opened, and later literature was not searched systematically.
 
 ## One printed statement does not survive
 
@@ -197,7 +215,8 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
 
 ## Caveats worth reading before reusing anything
 
-- **Tier 6 throughout.** Not one number in any table is a measurement; every
+- **Tier 6 throughout.** Not one number in any table is an adsorption measurement; apart from
+  the liquid density and the heat of liquefaction in Table IV, every
   entry is a constant the authors derived from an isotherm. Reproducing one is
   reproduction, never validation.
 - **The rival is judged in its opponent's words.** De Boer & Zwicker (1929),
@@ -208,24 +227,30 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   $E_1-E_\mathrm{L}$ through footnote 16, but the inversion is the authors' own
   operation run backwards. Journal page 313 says the energies were obtained
   *from* $c$ ("From $c$ one can obtain an approximate value for
-  $E_1-E_\mathrm{L}$"), with footnote 16's prefactor already set to 1, so the
-  prefactor is **not measurable anywhere in this paper** and the inversion
+  $E_1-E_\mathrm{L}$"), with footnote 16's prefactor already set to 1, so the inversion
   returns the authors' fitted $c$ to the 0.28 <!-- claim: c_rounding_cost_pct --> %
-  the integer $E$ column costs. What the paper does exhibit is one isotherm
-  (nitrogen on catalyst 954 at 77.3 K) carrying two $c$ a **factor
-  2.24 <!-- claim: c_two_routes_factor_77K -->** apart: "156.7" fitted directly
-  in Fig. 3, against 350.36 <!-- claim: c_fig4_at_77K --> implied by the "900"
-  cal Fig. 4 carries over from the −183 °C fit for its *calculated* curve. §8
-  applies that factor as a sensitivity: the inflection ceiling is untouched (it is
-  a maximum over all $c$, so no rescaling could touch it: a structural
-  insensitivity, not evidence), and **the single-point rule of §7 does not
-  survive it**: 7 <!-- claim: t1_rows_breaching_scaled --> of Table I's twelve
-  rows then breach the paper's "5 %" and the smallest $c$ falls to
-  27.58 <!-- claim: t1_min_reconstructed_c_scaled -->, below the threshold
-  38 <!-- claim: single_point_c_threshold -->. The page claims §7 on the paper's
-  own numbers (worst underestimate
-  3.14 <!-- claim: single_point_worst_underestimate_pct --> %) and says plainly
-  that the margin is not robust.
+  the integer $E$ column costs.
+- **The prefactor of footnote 16 is an assumption.** At one temperature it cannot be separated from
+  $E_1-E_\mathrm{L}$. Table IV gives $c$ at six temperatures: if prefactor and $E_1-E_\mathrm{L}$ are
+  both taken as constant, they come out as 6.2 <!-- claim: t4_prefactor -->
+  ($\ln A$ = 1.83 <!-- claim: t4_ln_prefactor --> ± 0.16 <!-- claim: t4_ln_prefactor_se -->) and
+  674 <!-- claim: t4_E1_minus_EL_fit_cal --> ± 79 <!-- claim: t4_E1_minus_EL_fit_se_cal --> cal/mol.
+- **A $c$ carried to another temperature can be far off.** Nitrogen on catalyst 954 at 77.3 K has
+  $c$ = "156.7" fitted directly in Fig. 3, against 350.36 <!-- claim: c_fig4_at_77K --> implied by the
+  "900" cal that Fig. 4 carries over from the −183 °C fit for its *calculated* curve, a factor
+  2.24 <!-- claim: c_two_routes_factor_77K -->; nitrogen on silica gel gives
+  1.63 <!-- claim: c_extrapolation_factor_silica --> in the same way. If every $c$ of Table I were too
+  high by the first factor, 7 <!-- claim: t1_rows_breaching_scaled --> of the twelve rows would pass
+  the single-point rule's "5 %" and the smallest $c$ would be
+  27.58 <!-- claim: t1_min_reconstructed_c_scaled -->. They are not extrapolated: they are fitted at
+  90.1 K, the temperature of that rule. Fit $c$ again at each temperature.
+- **The single-point rule needs a large enough $c$.** For 5 % it is
+  38 <!-- claim: single_point_c_threshold --> at $p/p_0 = 1/3$, the paper's example, where the worst row
+  of Table I is 3.14 <!-- claim: single_point_worst_underestimate_pct --> % low. The 760 mm point of
+  nitrogen at −183 °C lies near 0.28 <!-- claim: x_760_from_fig4 -->, from a reading of one point of
+  Fig. 4; there it is about 50 <!-- claim: single_point_c_threshold_760 -->, and the worst row is
+  4.1 <!-- claim: single_point_worst_760_pct --> % low. The paper's statement holds on all twelve rows
+  at both.
 - **The molecular cross-sections behind Tables III and V are recovered**, not
   read: Emmett & Brunauer (1937) is not on disk. The recovery is checked across
   the two tables independently and agrees to
@@ -239,9 +264,34 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   modest; on the butane-inclusive seven-row basis the test has no power at all
   (31.28 <!-- claim: sigma_tuned_charcoal_7_pct --> % against
   31.04 <!-- claim: sigma_printed_charcoal_7_pct --> %). Both are printed.
-- **Scoped out, not closed with outside data:** Fig. 6 (needs vapour pressures
-  the paper does not print) and the Darco statement (refers to an isotherm that
-  appears nowhere in the paper). Footnote 18's eqs. (C) and (D) are transcribed
+- **Left out:** Fig. 6 (it needs the vapour pressure of ethyl chloride, which the paper prints nowhere
+  as a number and only draws as unlabelled dashed verticals) and the Darco statement (it refers to an
+  isotherm that appears nowhere in the paper). Footnote 13's eqs. (C) and (D) are transcribed
   and deliberately not exercised, because the paper never evaluates them either.
 - **This page is not a rate.** The linear-driving-force constant is `J1.5` and
   breakthrough with a linear isotherm `J1.7`; neither contains a BET isotherm.
+
+## Corrections
+
+- 2026-12-23: said "seven gases" for Table III. It has seven isotherms of six different gases, nitrogen
+  at two temperatures.
+- 2026-12-23: said that Section I "is the only part of the argument where two theories are made to
+  disagree about something measurable". Journal page 317 does so too: what BET take as one layer of
+  argon on copper sulfate, Bradley took as about 18.5 layers.
+- 2026-12-23: said of the polarization theory "it has no $v_\mathrm{m}$". It has: $n = v/v_\mathrm{m}$.
+  A fit gives only the ratio $\ln K_1/v_\mathrm{m}$.
+- 2026-12-23: said that Bradley's $k$ "is also outside the range" with a decaying solution and that
+  "there is no decaying film to find". That $k$ came from his fitted $K_1$ through the approximate
+  eq. (1c); in the exact recursion the same $K_1$ gives $k$ = 0.49997 <!-- claim: bradley_k_exact -->
+  and a decaying film.
+- 2026-12-23: said that the prefactor of footnote 16 is "**not measurable anywhere in this paper**".
+  Table IV gives $c$ at six temperatures, and with both constants independent of temperature the
+  prefactor is 6.2 <!-- claim: t4_prefactor -->.
+- 2026-12-23: said that the single-point rule "does not survive" the factor
+  2.24 <!-- claim: c_two_routes_factor_77K -->, and took that factor as the doubt on every $c$. It is
+  the error of carrying $c$ from 90.1 to 77.3 K; the $c$ of Table I are fitted at 90.1 K.
+- 2026-12-23: said "that the 760 mm point sits near $p/p_0 = 1/3$". The paper gives 1/3 as an example;
+  the point lies near 0.28 <!-- claim: x_760_from_fig4 -->, where the worst row of Table I is
+  4.1 <!-- claim: single_point_worst_760_pct --> % low.
+- 2026-12-23: said that other gases failing the 5 % "is why the authors scoped the sentence to
+  nitrogen". The paper gives no reason, and carbon monoxide on the same silica gel passes.

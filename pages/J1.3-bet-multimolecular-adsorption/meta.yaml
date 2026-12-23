@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 10
+runtime_seconds: 9
 datasets:
   - bet-1938-table1-nitrogen-90K.csv
   - bet-1938-table2-e1el-gases.csv
@@ -25,13 +25,14 @@ datasets:
   - bet-1938-printed-claims.csv
 
 validation:
-  - "THE RIVAL REFUTED ON ITS OWN CONSTANTS: the polarization chain of Section I reproduced input by input (C = -0.010223 <!-- claim: polar_C_recomputed --> against the printed -0.01), while Bradley's fitted k needs C = 0.989 <!-- claim: bradley_C_from_eq1c -->, a factor 96.8 <!-- claim: C_factor_bradley_over_computed --> in the dipole ratio and 9361 <!-- claim: energy_factor_bradley_over_computed --> in the energy it transmits."
-  - "AND WITHOUT THE RIVAL'S CLOSED FORM: the recursion (1a) solved as a tridiagonal system returns eq. (1b) to below 1e-12 <!-- claim: ladder_vs_eq1b_reldev --> at the computed k, independent of truncation, and at Bradley's k has no decaying solution (spread over 100 to 600 layers 4.48 <!-- claim: ladder_truncation_spread_bradley -->)."
+  - "THE POLARIZATION BETWEEN LAYERS IS ABOUT 100 TIMES TOO WEAK: the polarization chain of Section I reproduced input by input (C = -0.010223 <!-- claim: polar_C_recomputed --> against the printed -0.01), while Bradley's fitted k needs C = 0.989 <!-- claim: bradley_C_from_eq1c -->, a factor 96.8 <!-- claim: C_factor_bradley_over_computed --> in the dipole ratio and 9361 <!-- claim: energy_factor_bradley_over_computed --> in the energy; with the lattice sums evaluated directly the factor is 111 <!-- claim: C_factor_direct -->."
+  - "THE RECURSION SOLVED: (1a) as a tridiagonal system returns eq. (1b) to below 1e-12 <!-- claim: ladder_vs_eq1b_reldev --> at the computed k, independent of truncation. At the k = 0.615 that the approximate eq. (1c) gave Bradley the answer depends on the truncation (spread over 100 to 600 layers 4.48 <!-- claim: ladder_truncation_spread_bradley -->), a test of eq. (1c); his fitted K1 = 0.978 <!-- claim: bradley_K1 --> needs k = 0.49997 <!-- claim: bradley_k_exact --> in the recursion and has a decaying film."
   - "EQ. (B) ON EVERY BRANCH BY A ROUTE THAT SHARES NO ALGEBRA WITH IT: the layer equilibria solved with newton and summed term by term agree to below 1e-12 <!-- claim: ladder_vs_eqB_max_reldev -->; the printed +5 % and -7 % come out 5.62 <!-- claim: eqB_n6_over_n5_at_058_pct --> % and -6.85 <!-- claim: eqB_n6_over_n7_at_072_pct --> % at Fig. 3's constants."
-  - "THE TEST THAT IS NOT A FIT, WITH ITS NULL BASELINE: a 46.9 <!-- claim: t3_vm_maxdev_pct --> % spread in fitted v_m collapses to 10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area on silica gel, and 18.6 <!-- claim: t5_vm_maxdev_pct --> % to 7.9 <!-- claim: t5_liquid_maxdev_pct --> % on charcoal; a sigma set tuned on silica gel leaves charcoal spread by 14.38 <!-- claim: sigma_tuned_charcoal_spread_pct --> % against 7.37 <!-- claim: sigma_printed_charcoal_6_pct --> % for the printed set."
-  - "THE PAGE'S OWN RESULT, COMPUTED TWO WAYS: the BET inflection value is capped at 2/sqrt(3) = 1.1547 <!-- claim: bet_inflection_ceiling --> v_m for every c, by a symbolic Lagrange condition and by a root-find on a central-difference derivative (two-route gap below 1e-12 <!-- claim: bet_inflection_ceiling_two_route_reldev -->; c* to below 1e-9 <!-- claim: c_star_two_route_reldev -->, the derivative step measured at an observed order between 1.9 and 2.1 <!-- claim: c_star_fd_order -->). The bound is one-sided: Table III's butane point B is only 0.4828 <!-- claim: lowest_pointB_over_vm --> of v_m."
+  - "THE TEST THAT IS NOT A FIT, WITH ITS NULL BASELINE: over seven isotherms of six gases on silica gel the largest deviation falls from 46.9 <!-- claim: t3_vm_maxdev_pct --> % in v_m to 10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area, most of it due to butane (16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> % without it), and on charcoal without butane from 18.6 <!-- claim: t5_vm_maxdev_pct --> % to 7.9 <!-- claim: t5_liquid_maxdev_pct --> %; a sigma set tuned on silica gel leaves charcoal spread by 14.38 <!-- claim: sigma_tuned_charcoal_spread_pct --> % against 7.37 <!-- claim: sigma_printed_charcoal_6_pct --> % for the printed set."
+  - "THE INFLECTION CEILING, COMPUTED TWO WAYS: the inflection value of the infinite-layer isotherm is at most 2/sqrt(3) = 1.1547 <!-- claim: bet_inflection_ceiling --> v_m for every c, by a symbolic Lagrange condition and by a root-find on a central-difference derivative (two-route gap below 1e-12 <!-- claim: bet_inflection_ceiling_two_route_reldev -->; c* to below 1e-9 <!-- claim: c_star_two_route_reldev -->, the derivative step measured at an observed order between 1.9 and 2.1 <!-- claim: c_star_fd_order -->). With at most n layers it is 1.164 <!-- claim: ceiling_eqB_n6 --> at n = 6 and 1.194 <!-- claim: ceiling_eqB_n5 --> at n = 5. The bound is one-sided: Table III's butane point B is only 0.4828 <!-- claim: lowest_pointB_over_vm --> of v_m."
   - "ONE PRINTED STATEMENT DOES NOT SURVIVE: Table II pins the paper's +- convention, and '840 +- 70 cal. [...] for nitrogen on all twelve adsorbents' is the eleven-row number; the twelve rows give 824.5 <!-- claim: t1_band_twelve_row_centre_cal --> +- 86.5 <!-- claim: t1_band_twelve_row_half_cal -->, with 2 <!-- claim: t1_rows_outside_printed_band --> rows outside the printed band."
-  - "THE SINGLE-POINT RULE'S EXACT CONDITION: c >= 38 <!-- claim: single_point_c_threshold --> at 5 % and x = 1/3, met on Table I (worst 3.14 <!-- claim: single_point_worst_underestimate_pct --> %) but not robust to the factor 2.24 <!-- claim: c_two_routes_factor_77K --> by which the paper's own two routes to one c disagree."
+  - "THE SINGLE-POINT RULE'S EXACT CONDITION: c >= 38 <!-- claim: single_point_c_threshold --> at 5 % and x = 1/3, met on Table I (worst 3.14 <!-- claim: single_point_worst_underestimate_pct --> %), and about 50 <!-- claim: single_point_c_threshold_760 --> at the 760 mm point, p/p0 near 0.28 <!-- claim: x_760_from_fig4 --> from one point read off Fig. 4 (worst 4.1 <!-- claim: single_point_worst_760_pct --> %)."
+  - "THE PREFACTOR OF FOOTNOTE 16 FROM TABLE IV: with prefactor and E1 - EL independent of temperature, the six c give 6.2 <!-- claim: t4_prefactor --> and 674 <!-- claim: t4_E1_minus_EL_fit_cal --> +- 79 <!-- claim: t4_E1_minus_EL_fit_se_cal --> cal/mol. A c carried from 90.1 to 77.3 K is off by a factor 2.24 <!-- claim: c_two_routes_factor_77K -->."
   - "A DEFECT-INJECTION TABLE: every claim fails at least one row (misread constants and table cells, wrong branches and forms, wrong bases, a sampled maximum, a forward difference), and three documented rows move nothing: two blind spots and one structural insensitivity of the ceiling to any rescaling of c."
 
 adds: >
@@ -62,16 +63,17 @@ agreement: >
   rounding allows.
 
 caveats: >
-  Tier 6 throughout: every table entry is a constant the authors derived from an
-  isotherm, so reproducing one is reproduction, never validation. No curve is
-  digitised; where a figure is used it is a block of typeset constants. The
+  Tier 6 throughout: a table entry is a constant the authors derived from an
+  isotherm (Table IV also lists a liquid density and a heat of liquefaction), so
+  reproducing one is reproduction, never validation. No curve is
+  digitised; one point is read off Fig. 4, and where a figure is used it is a block of typeset constants. The
   rival theory is judged in its opponent's words: de Boer, Zwicker and Bradley
   are read only through this paper's restatement. c is a reconstruction wherever
   it appears, inverted from E1 - EL through footnote 16 with the prefactor the
-  authors set to 1, so the prefactor is not measurable in this paper; the
+  authors set to 1, which is an assumption; the
   inversion costs 0.28 <!-- claim: c_rounding_cost_pct --> % in c. The molecular
   cross-sections behind Tables III and V are recovered by inversion, not read
   (Emmett and Brunauer 1937 is not on disk). Fig. 6 and the Darco statement are
-  scoped out for want of printed inputs, and footnote 18's eqs. (C) and (D) are
+  scoped out for want of printed inputs, and footnote 13's eqs. (C) and (D) are
   transcribed but not exercised. The page is not a rate: adsorption dynamics is
   J1.5 (one particle) and J1.7 (a column).

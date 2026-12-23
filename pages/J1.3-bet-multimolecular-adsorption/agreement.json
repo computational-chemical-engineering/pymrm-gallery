@@ -2,7 +2,7 @@
   "page": "J1.3",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -329,6 +329,151 @@
       "value": 15.592622293504398,
       "rtol": 1e-06
     },
+    "bradley_K1": {
+      "kind": "value",
+      "value": 0.978326278671727,
+      "rtol": 1e-06
+    },
+    "bradley_k_exact": {
+      "kind": "value",
+      "value": 0.4999699928899399,
+      "rtol": 1e-06
+    },
+    "bradley_film_decay_pct": {
+      "kind": "value",
+      "value": 1.0896224518515463,
+      "rtol": 1e-06
+    },
+    "bradley_C_area_corrected": {
+      "kind": "value",
+      "value": 0.4963400641177798,
+      "rtol": 1e-06
+    },
+    "C_factor_area_corrected": {
+      "kind": "value",
+      "value": 48.550535056777534,
+      "rtol": 1e-06
+    },
+    "ceiling_eqB_n5": {
+      "kind": "value",
+      "value": 1.1943011747054144,
+      "rtol": 1e-06
+    },
+    "ceiling_eqB_n6": {
+      "kind": "value",
+      "value": 1.1637347922025079,
+      "rtol": 1e-06
+    },
+    "x_760_from_fig4": {
+      "kind": "value",
+      "value": 0.2767570716147518,
+      "rtol": 1e-06
+    },
+    "single_point_c_threshold_760": {
+      "kind": "value",
+      "value": 49.6522656463433,
+      "rtol": 1e-06
+    },
+    "single_point_worst_760_pct": {
+      "kind": "value",
+      "value": 4.065128580721389,
+      "rtol": 1e-06
+    },
+    "c_extrapolation_factor_silica": {
+      "kind": "value",
+      "value": 1.6288414588958116,
+      "rtol": 1e-06
+    },
+    "lattice_self_direct": {
+      "kind": "value",
+      "value": 11.034176312087931,
+      "rtol": 1e-06
+    },
+    "lattice_net_direct": {
+      "kind": "value",
+      "value": -0.4056315694405779,
+      "rtol": 1e-06
+    },
+    "polar_C_direct": {
+      "kind": "value",
+      "value": -0.0089116626600548,
+      "rtol": 1e-06
+    },
+    "C_factor_direct": {
+      "kind": "value",
+      "value": 110.98981337287316,
+      "rtol": 1e-06
+    },
+    "energy_factor_direct": {
+      "kind": "value",
+      "value": 12318.738672545212,
+      "rtol": 1e-06
+    },
+    "t3_vm_maxdev_no_butane_pct": {
+      "kind": "value",
+      "value": 16.184563284887833,
+      "rtol": 1e-06
+    },
+    "t3_liquid_maxdev_no_butane_pct": {
+      "kind": "value",
+      "value": 10.526315789473673,
+      "rtol": 1e-06
+    },
+    "t3_pointB_area_maxdev_pct": {
+      "kind": "value",
+      "value": 50.85964080876095,
+      "rtol": 1e-06
+    },
+    "t3_pointB_area_maxdev_no_butane_pct": {
+      "kind": "value",
+      "value": 12.473371700811086,
+      "rtol": 1e-06
+    },
+    "t3_vm_maxdev_permanent_pct": {
+      "kind": "value",
+      "value": 4.887649663769067,
+      "rtol": 1e-06
+    },
+    "t3_liquid_maxdev_permanent_pct": {
+      "kind": "value",
+      "value": 10.251450676982587,
+      "rtol": 1e-06
+    },
+    "t5_vm_maxdev_with_butane_pct": {
+      "kind": "value",
+      "value": 65.19577377252952,
+      "rtol": 1e-06
+    },
+    "t5_liquid_maxdev_with_butane_pct": {
+      "kind": "value",
+      "value": 31.169240466435554,
+      "rtol": 1e-06
+    },
+    "t4_ln_prefactor": {
+      "kind": "value",
+      "value": 1.8321901496022899,
+      "rtol": 1e-06
+    },
+    "t4_ln_prefactor_se": {
+      "kind": "value",
+      "value": 0.1621765611621674,
+      "rtol": 1e-06
+    },
+    "t4_prefactor": {
+      "kind": "value",
+      "value": 6.24755476504609,
+      "rtol": 1e-06
+    },
+    "t4_E1_minus_EL_fit_cal": {
+      "kind": "value",
+      "value": 674.4951289669283,
+      "rtol": 1e-06
+    },
+    "t4_E1_minus_EL_fit_se_cal": {
+      "kind": "value",
+      "value": 79.08273365174192,
+      "rtol": 1e-06
+    },
     "ladder_truncation_spread_bradley": {
       "kind": "value",
       "value": 4.482430129291006,
@@ -360,6 +505,13 @@
       "max": 1e-12,
       "basis": "identity",
       "note": "eq. (1b) solves (1a) exactly for k <= 1/2; the gap is round-off of the dense solve (C^400 truncation is far below it)"
+    },
+    "ladder_vs_bradley_K1_reldev": {
+      "kind": "bound",
+      "value": 6.601497126723643e-12,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "the ladder of 1000 layers at k = C/(1+C^2) returns C up to the cut end, (1 - C^2) C^2000 = 7e-12"
     },
     "ladder_truncation_spread_physical": {
       "kind": "bound",
@@ -456,6 +608,11 @@
       "kind": "exact",
       "value": 7,
       "note": "Table I rows past 5 % with every c scaled by the two-route ratio"
+    },
+    "t1_rows_breaching_760": {
+      "kind": "exact",
+      "value": 0,
+      "note": "Table I rows past 5 % at the 760 mm point read from Fig. 4"
     },
     "t1_rows_vm_vs_B_over_tolerance": {
       "kind": "exact",
@@ -671,6 +828,96 @@
     "t3_rows_below_threshold": [
       "4"
     ],
+    "bradley_K1": [
+      "0.978"
+    ],
+    "bradley_k_exact": [
+      "0.49997"
+    ],
+    "bradley_film_decay_pct": [
+      "1.1"
+    ],
+    "ladder_vs_bradley_K1_reldev": [
+      "below 1e-9"
+    ],
+    "bradley_C_area_corrected": [
+      "0.50"
+    ],
+    "C_factor_area_corrected": [
+      "49"
+    ],
+    "lattice_self_direct": [
+      "11.034"
+    ],
+    "lattice_net_direct": [
+      "-0.406"
+    ],
+    "polar_C_direct": [
+      "-0.0089"
+    ],
+    "C_factor_direct": [
+      "111"
+    ],
+    "ceiling_eqB_n5": [
+      "1.194"
+    ],
+    "ceiling_eqB_n6": [
+      "1.164"
+    ],
+    "x_760_from_fig4": [
+      "0.28"
+    ],
+    "single_point_c_threshold_760": [
+      "50"
+    ],
+    "single_point_worst_760_pct": [
+      "4.1"
+    ],
+    "t1_rows_breaching_760": [
+      "0"
+    ],
+    "c_extrapolation_factor_silica": [
+      "1.63"
+    ],
+    "t3_vm_maxdev_no_butane_pct": [
+      "16.2"
+    ],
+    "t3_liquid_maxdev_no_butane_pct": [
+      "10.5"
+    ],
+    "t3_pointB_area_maxdev_pct": [
+      "50.9"
+    ],
+    "t3_pointB_area_maxdev_no_butane_pct": [
+      "12.5"
+    ],
+    "t3_vm_maxdev_permanent_pct": [
+      "4.9"
+    ],
+    "t3_liquid_maxdev_permanent_pct": [
+      "10.3"
+    ],
+    "t5_vm_maxdev_with_butane_pct": [
+      "65.2"
+    ],
+    "t5_liquid_maxdev_with_butane_pct": [
+      "31.2"
+    ],
+    "t4_ln_prefactor": [
+      "1.83"
+    ],
+    "t4_ln_prefactor_se": [
+      "0.16"
+    ],
+    "t4_prefactor": [
+      "6.2"
+    ],
+    "t4_E1_minus_EL_fit_cal": [
+      "674"
+    ],
+    "t4_E1_minus_EL_fit_se_cal": [
+      "79"
+    ],
     "t1_rows_vm_vs_B_over_tolerance": [
       "1"
     ],
@@ -705,6 +952,41 @@
     ],
     "bradley_k_over_eq1b_limit": [
       "Bradley's k read as 0.0615 (misplaced point)"
+    ],
+    "bradley_K1": [
+      "Bradley's Al2(SO4)3 k read as 0.0615: his K1 and the k of the recursion"
+    ],
+    "bradley_k_exact": [
+      "Bradley's Al2(SO4)3 k read as 0.0615: his K1 and the k of the recursion"
+    ],
+    "bradley_film_decay_pct": [
+      "Bradley's Al2(SO4)3 k read as 0.0615: his K1 and the k of the recursion"
+    ],
+    "ladder_vs_bradley_K1_reldev": [
+      "the k of eq. (1c) put into the recursion instead of C/(1+C^2)"
+    ],
+    "bradley_C_area_corrected": [
+      "18.5 layers read as 1.85"
+    ],
+    "C_factor_area_corrected": [
+      "18.5 layers read as 1.85"
+    ],
+    "lattice_net_direct": [
+      "next layer placed atom on atom instead of in the hollows",
+      "lattice sums cut at 400 rows without the rest of the plane"
+    ],
+    "polar_C_direct": [
+      "next layer placed atom on atom instead of in the hollows",
+      "lattice sums cut at 400 rows without the rest of the plane"
+    ],
+    "C_factor_direct": [
+      "next layer placed atom on atom instead of in the hollows"
+    ],
+    "energy_factor_direct": [
+      "next layer placed atom on atom instead of in the hollows"
+    ],
+    "lattice_self_direct": [
+      "lattice sums cut at 400 rows without the rest of the plane"
     ],
     "ladder_vs_eq1b_reldev": [
       "eq. (1c) used where (1b) belongs",
@@ -758,6 +1040,71 @@
     ],
     "ceiling_excess_pct": [
       "ceiling read at c = 25 instead of maximised over c"
+    ],
+    "ceiling_eqB_n5": [
+      "eq. (B) ceilings read at c = 100 instead of maximised over c",
+      "eq. (B) ceilings computed at n + 1"
+    ],
+    "ceiling_eqB_n6": [
+      "eq. (B) ceilings read at c = 100 instead of maximised over c",
+      "eq. (B) ceilings computed at n + 1"
+    ],
+    "x_760_from_fig4": [
+      "Fig. 4 curve 1 read 10 cc high at 700 mm"
+    ],
+    "single_point_c_threshold_760": [
+      "Fig. 4 curve 1 read 10 cc high at 700 mm"
+    ],
+    "single_point_worst_760_pct": [
+      "Fig. 4 curve 1 read 10 cc high at 700 mm"
+    ],
+    "t1_rows_breaching_760": [
+      "pressure of 760 mm taken as p/p0 = 0.1"
+    ],
+    "c_extrapolation_factor_silica": [
+      "Table III N2 -195.8 E1-EL 719 read as 791 (transposition)"
+    ],
+    "t4_ln_prefactor": [
+      "Table IV E1-EL(-80) 1364 read as 1634 (transposition)"
+    ],
+    "t4_ln_prefactor_se": [
+      "Table IV E1-EL(-80) 1364 read as 1634 (transposition)"
+    ],
+    "t4_prefactor": [
+      "Table IV E1-EL(-80) 1364 read as 1634 (transposition)"
+    ],
+    "t4_E1_minus_EL_fit_cal": [
+      "Table IV E1-EL(-80) 1364 read as 1634 (transposition)"
+    ],
+    "t4_E1_minus_EL_fit_se_cal": [
+      "Table IV E1-EL(-80) 1364 read as 1634 (transposition)"
+    ],
+    "t3_vm_maxdev_no_butane_pct": [
+      "butane kept in the selections that leave it out"
+    ],
+    "t3_liquid_maxdev_no_butane_pct": [
+      "butane kept in the selections that leave it out",
+      "Table III argon liquid surface 464 -> 646, other selections"
+    ],
+    "t3_pointB_area_maxdev_no_butane_pct": [
+      "butane kept in the selections that leave it out",
+      "Table III argon liquid surface 464 -> 646, other selections"
+    ],
+    "t3_vm_maxdev_permanent_pct": [
+      "butane kept in the selections that leave it out"
+    ],
+    "t3_liquid_maxdev_permanent_pct": [
+      "butane kept in the selections that leave it out",
+      "Table III argon liquid surface 464 -> 646, other selections"
+    ],
+    "t3_pointB_area_maxdev_pct": [
+      "Table III butane point B 28.1 read as 58.1, areas"
+    ],
+    "t5_vm_maxdev_with_butane_pct": [
+      "butane left out of the charcoal rows that keep it"
+    ],
+    "t5_liquid_maxdev_with_butane_pct": [
+      "butane left out of the charcoal rows that keep it"
     ],
     "c_at_inflection_ceiling": [
       "ceiling maximum sampled on a 40-point log grid"
@@ -969,7 +1316,7 @@
     ]
   },
   "rows": {
-    "defined": 60,
-    "recorded": 60
+    "defined": 75,
+    "recorded": 75
   }
 }

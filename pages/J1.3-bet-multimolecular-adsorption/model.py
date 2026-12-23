@@ -16,7 +16,12 @@ is a closed form in one variable or a finite algebraic system in a layer index:
 - the rival's polarization recursion (1a) solved as a tridiagonal system
   (:func:`dipole_ladder`) against its closed forms (1b) and (1c)
   (:func:`C_eq1b`, :func:`C_eq1c`);
-- the arithmetic of the tables: cross-sections from v_m and a surface
+- the k that belongs to a given C in that recursion (:func:`k_exact`), and the
+  dipole sums over close-packed layers (:func:`lattice_sums`);
+- the largest inflection value of eq. (B) at a finite n
+  (:func:`inflection_ratio_B`, :func:`ceiling_eqB`);
+- the arithmetic of the tables: a straight line with standard errors
+  (:func:`line_with_se`), cross-sections from v_m and a surface
   (:func:`sigma_A2`), the rounding envelope of their ratio
   (:func:`rounding_envelope`), spreads and bands (:func:`spread`, :func:`band`,
   :func:`to10`, :func:`to5`) and the single-point ratio (:func:`shortcut_ratio`);
@@ -206,6 +211,62 @@ def c_star_root(h, central=True, lo=20.0, hi=200.0, xtol=1e-12):
     return unique_root(lambda cv: d_ratio_dc(cv, h, central), lo, hi, log=True, xtol=xtol)
 
 
+def _eqB_curvature(c, n):
+    """Coefficients of the polynomial that carries the sign of d2(v/v_m)/dx2 of eq. (B).
+
+    Integer n: ``v/v_m = N/D`` with ``N = c sum(i x^i)`` and ``D = 1 + c sum(x^i)``, i = 1..n.
+    """
+    N = np.polynomial.Polynomial(c * np.arange(n + 1.0))
+    D = np.polynomial.Polynomial(np.r_[1.0, np.full(n, float(c))])
+    d1N, d1D = N.deriv(), D.deriv()
+    return N.deriv(2) * D * D - 2 * d1N * d1D * D - N * D.deriv(2) * D + 2 * N * d1D * d1D
+
+
+def inflection_ratio_B(c, n):
+    """``v/v_m`` of eq. (B) at its first inflection point, from concave to convex.
+
+    With a finite number of layers the isotherm turns concave again near
+    saturation, so the second derivative has either two zeros in (0, 1) or none.
+
+    Parameters
+    ----------
+    c : float
+        The BET constant.
+    n : int
+        Largest number of layers.
+
+    Returns
+    -------
+    float
+        nan when eq. (B) has no inflection in (0, 1).
+    """
+    roots = find_roots(_eqB_curvature(c, int(n)), 1e-9, 1.0 - 1e-9)["roots"]
+    return float(v_eqB(min(roots), c, n)) if len(roots) else float("nan")
+
+
+def ceiling_eqB(n, h=1e-5, lo=10.0, hi=200.0):
+    """The largest inflection value of eq. (B) over c, as :func:`c_star_root` does for eq. (26).
+
+    Parameters
+    ----------
+    n : int
+        Largest number of layers, 5 or more (below that part of the range of c
+        has no inflection).
+    h : float
+        Relative step of the central difference in c.
+    lo, hi : float
+        The range of c scanned (log grid).
+
+    Returns
+    -------
+    tuple of float
+        The c of the maximum, and ``v/v_m`` there.
+    """
+    slope = lambda cv: (inflection_ratio_B(cv * (1 + h), n) - inflection_ratio_B(cv * (1 - h), n)) / (2 * h * cv)
+    cs = unique_root(slope, lo, hi, log=True, n_scan=24, xtol=1e-9)
+    return cs, inflection_ratio_B(cs, n)
+
+
 # ---------------------------------------------- the layer ladder, solved
 def ladder_v_over_vm(x, c, n, tol=1e-12):
     """Solve eqs. (10) to (12) for the occupancies and form eq. (15)'s sums term by term.
@@ -335,7 +396,7 @@ def C_eq1b(k):
 
 
 def C_eq1c(k):
-    """Eq. (1c), de Boer and Zwicker's approximation ``C = k / (1 - k^2)``, the one Bradley used.
+    """Eq. (1c), de Boer and Zwicker's approximation ``C = k / (1 - k^2)`` for k << 1, the one Bradley used.
 
     Parameters
     ----------
@@ -348,7 +409,82 @@ def C_eq1c(k):
     return k / (1.0 - k * k)
 
 
+def k_exact(C):
+    """The k at which the recursion (1a) decays by the ratio C: ``k = C / (1 + C^2)``, eq. (1b) inverted.
+
+    Parameters
+    ----------
+    C : float
+        Ratio of the dipoles in successive layers, at most 1.
+
+    Returns
+    -------
+    float
+        At most 1/2.
+    """
+    return C / (1.0 + C * C)
+
+
+def lattice_sums(n_side, hollow=True, tail=True):
+    """The dipole sums of footnote 10 for close-packed layers, unit nearest-neighbour distance.
+
+    Sites within ``0.8 n_side`` are summed; the rest of the plane is integrated
+    at the mean site density ``2/sqrt(3)``.
+
+    Parameters
+    ----------
+    n_side : int
+        Lattice rows on either side of the origin.
+    hollow : bool
+        Next layer over the hollows (close packing); False puts it atom on atom.
+    tail : bool
+        Add the integral over the rest of the plane.
+
+    Returns
+    -------
+    tuple of float
+        ``sum(1/rho^3)`` over the same layer, and ``sum(2/rho^5)`` and
+        ``sum(1/rho^3)`` over one adjacent layer at height ``sqrt(2/3)``.
+    """
+    i = np.arange(-n_side, n_side + 1.0)
+    a, b = np.meshgrid(i, i, indexing="ij")
+    px, py = a + b / 2, b * np.sqrt(3) / 2
+    r_cut, h2 = 0.8 * n_side, 2.0 / 3.0
+    q = px**2 + py**2
+    same = q[(q > 0.5) & (q <= r_cut**2)]
+    if hollow:
+        q = (px + 0.5)**2 + (py + 0.5 / np.sqrt(3))**2
+    rho2 = q[q <= r_cut**2] + h2
+    ring = 2 * np.pi * 2 / np.sqrt(3) if tail else 0.0
+    edge = r_cut**2 + h2
+    return (float((same**-1.5).sum() + ring / r_cut),
+            float((2 * rho2**-2.5).sum() + ring * 2 / 3 * edge**-1.5),
+            float((rho2**-1.5).sum() + ring * edge**-0.5))
+
+
 # ------------------------------------------------- arithmetic of the tables
+def line_with_se(x, y):
+    """Least-squares line ``y = a + b x`` with the standard errors of both constants.
+
+    Parameters
+    ----------
+    x, y : array_like
+        The points, at least three.
+
+    Returns
+    -------
+    tuple of float
+        ``a, b, se_a, se_b``.
+    """
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    dx = x - x.mean()
+    sxx = (dx**2).sum()
+    b = float((dx * y).sum() / sxx)
+    a = float(y.mean() - b * x.mean())
+    s2 = ((y - a - b * x)**2).sum() / (len(x) - 2)
+    return a, b, float(np.sqrt(s2 * (1 / len(x) + x.mean()**2 / sxx))), float(np.sqrt(s2 / sxx))
+
+
 def sigma_A2(vm_ccg, S_m2g, v_stp, n_av):
     """Cross-section per molecule implied by a v_m and a specific surface.
 

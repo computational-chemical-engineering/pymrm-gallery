@@ -26,7 +26,7 @@ conditions: >
   ratios. Each is checked against the corresponding table CSV.
 
   (3) STATEMENTS ABOUT THE EQUATIONS, journal pages 313-318 - the 0.05 to 0.35
-  linear window, the 5 % single-point rule and the p/p0 = 1/3 it is quoted at,
+  linear window, the 5 % single-point rule and the p/p0 = 1/3 the paper gives as an example,
   and the +5 % / -7 % errors of the n = 6 branch of eq. (B) at x = 0.58 and 0.72.
 
   (4) TYPESET CONSTANT BLOCKS INSIDE FIGURE FRAMES, Figs. 3, 4 and 6. NO CURVE
@@ -40,11 +40,11 @@ conditions: >
 
   A WARNING THAT THE PAGE ACTS ON. Footnote 16 gives c = (a1 b2 / b1 a2)
   exp((E1-EL)/RT) and asserts the prefactor "will not differ much from unity".
-  The paper offers exactly one isotherm where both c and E1 - EL are printed
-  (Fig. 3's c = 156.7 at 77.3 K against Fig. 4's E1 - EL = 900 cal. for the same
-  gas, sample and temperature), and there the implied prefactor is 0.447, not 1.
-  Every c reconstructed from an E1 - EL on this page therefore carries a measured
-  factor-two uncertainty, which is stated wherever such a c is used.
+  Fig. 3 prints c = 156.7 at 77.3 K and Fig. 4 prints E1 - EL = 900 cal. for the
+  same gas, sample and temperature, but that 900 is the 90.1 K value carried over.
+  The ratio 0.447 of the two c is the error of that extrapolation in temperature,
+  not the prefactor. Every other c on the page is inverted from an E1 - EL at its
+  own temperature and is the authors' fit.
 
 acquisition:
   method: text
