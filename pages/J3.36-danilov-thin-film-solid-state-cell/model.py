@@ -557,6 +557,7 @@ class Config:
     near_free: tuple = ("Dp", "Dn", "a0", "delta")     # fitted at each held constant
     current: float = 5.12                              # 51.2 C, A/m2, for the measured discharge time
     alt_current: float = 5.0                           # the other reading of a C-rate, A/m2
+    total_held: float = None                           # total lithium of the held fits; None: Table II, mol/m3
 
     @property
     def route(self):
@@ -725,8 +726,28 @@ def study_near(cfg, data, keep=None):
     if keep is not None:
         keep.update(fits=fits, limits=dict(zip(fits, limits)))
     rates = [r["film"].rate for r in fits.values()]
-    return dict(c14_near_rate_low=min(rates), c14_near_rate_high=max(rates), c14_near_worst_rms=max(r["rms11"] for r in fits.values()),
+    totals = [r["film"].a0 / 1e3 for r in fits.values()]
+    return dict(c14_near_a0_low=min(totals), c14_near_a0_high=max(totals), c14_near_rate_low=min(rates), c14_near_rate_high=max(rates), c14_near_worst_rms=max(r["rms11"] for r in fits.values()),
                 c14_near_limit_low=min(limits), c14_near_limit_high=max(limits))
+
+
+TOTAL_KR = {"05": 0.5e-6, "08": 0.8e-6, "09": 0.9e-6, "10": 1.0e-6, "11": 1.1e-6}
+
+
+def study_total(cfg, data, keep=None):
+    """C15: Fig. 11 with the constant held and the total lithium at its measured value.
+
+    D+, D-, the mobile fraction and the time offset are fitted; the mobile concentration at the start of the
+    search is that of Table II.
+    """
+    a0 = cfg.total_held or cfg.printed.a0
+    delta = cfg.printed.ae / a0
+    out = {}
+    for lab, kr in TOTAL_KR.items():
+        fits = [fit_electrolyte(data.drawn, ("Dp", "Dn", "delta"), replace(cfg.printed, kr=kr, a0=a0, delta=d),
+                                n=120, nt=240) for d in (delta, 1.2 * delta)]
+        out[f"c15_rms_total_{lab}"] = min(fits, key=lambda r: r["S"])["rms11"]
+    return out
 
 
 def study_alt(cfg, data):
@@ -803,7 +824,7 @@ def study_scales(cfg, data):
 
 
 STUDIES = dict(rows=study_rows, orders=study_orders, end=study_end, figures=study_figures, refits=study_refits,
-               free=study_free_fit, near=study_near, alt=study_alt, limit=study_limit, electrode=study_electrode, scales=study_scales)
+               free=study_free_fit, near=study_near, total=study_total, alt=study_alt, limit=study_limit, electrode=study_electrode, scales=study_scales)
 
 
 def run(cfg, only, data):

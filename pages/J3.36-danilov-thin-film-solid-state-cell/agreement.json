@@ -306,6 +306,51 @@
       "rtol": 0.02,
       "unit": "1/s"
     },
+    "c14_near_a0_low": {
+      "kind": "value",
+      "value": 17.23540000000003,
+      "rtol": 0.01,
+      "unit": "kmol/m3"
+    },
+    "c14_near_a0_high": {
+      "kind": "bound",
+      "value": 185638.89727486044,
+      "min": 1000.0,
+      "basis": "chosen",
+      "unit": "kmol/m3",
+      "note": "largest fitted total of the held fits: above 1000"
+    },
+    "c15_rms_total_05": {
+      "kind": "value",
+      "value": 1.4513451209547144,
+      "rtol": 0.03,
+      "unit": "mV",
+      "note": "total at 60.1, constant 0.5e-6"
+    },
+    "c15_rms_total_08": {
+      "kind": "value",
+      "value": 0.3582836300458393,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "c15_rms_total_09": {
+      "kind": "value",
+      "value": 0.0885504224193968,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "c15_rms_total_10": {
+      "kind": "value",
+      "value": 0.30669691908624247,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "c15_rms_total_11": {
+      "kind": "value",
+      "value": 0.5914547909033161,
+      "rtol": 0.03,
+      "unit": "mV"
+    },
     "c8_rms_six": {
       "kind": "bound",
       "value": 2.30847202299339,
@@ -380,10 +425,10 @@
     "c11_limit_printed": {
       "kind": "bound",
       "value": 2.2499814947034973,
-      "max": 5.12,
+      "max": 2.56,
       "basis": "chosen",
       "unit": "A/m2",
-      "note": "below the 51.2 C current"
+      "note": "below half the 51.2 C current"
     },
     "c11_rate_figure": {
       "kind": "value",
@@ -518,6 +563,30 @@
     ],
     "c11_rate_slow": [
       "22.0"
+    ],
+    "c15_rms_total_09": [
+      "0.1"
+    ],
+    "c15_rms_total_08": [
+      "0.4"
+    ],
+    "c15_rms_total_10": [
+      "0.3"
+    ],
+    "c15_rms_total_05": [
+      "1.5"
+    ],
+    "c15_rms_total_11": [
+      "0.6"
+    ],
+    "c14_near_a0_low": [
+      "17"
+    ],
+    "rate_figure": [
+      "2.2"
+    ],
+    "rate_printed_max": [
+      "3.6"
     ],
     "c14_near_worst_rms": [
       "0.3"
@@ -680,6 +749,7 @@
       "D+ 30 % down in the limiting current"
     ],
     "c11_limit_printed": [
+      "recombination constant 0.45e-6 for both values",
       "limits compared with the two constants exchanged"
     ],
     "c11_rate_figure": [
@@ -795,12 +865,33 @@
     "c14_near_rate_high": [
       "only the two diffusivities fitted at the held constants"
     ],
+    "c14_near_a0_low": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "c14_near_a0_high": [
+      "only the two diffusivities fitted at the held constants"
+    ],
+    "c15_rms_total_05": [
+      "total lithium held at 17.2 in place of 60.1 kmol/m3"
+    ],
+    "c15_rms_total_08": [
+      "total lithium held at 17.2 in place of 60.1 kmol/m3"
+    ],
+    "c15_rms_total_09": [
+      "total lithium held at 17.2 in place of 60.1 kmol/m3"
+    ],
+    "c15_rms_total_10": [
+      "total lithium held at 17.2 in place of 60.1 kmol/m3"
+    ],
+    "c15_rms_total_11": [
+      "total lithium held at 17.2 in place of 60.1 kmol/m3"
+    ],
     "rms_no_offset_alt": [
       "sensitivity: 51.2 C read as 5.12 A/m2 in the alternative reading"
     ]
   },
   "rows": {
-    "defined": 20,
-    "recorded": 20
+    "defined": 21,
+    "recorded": 21
   }
 }
