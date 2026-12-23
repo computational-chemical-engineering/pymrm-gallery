@@ -1432,6 +1432,38 @@ models:
       exists to show, is NOT tested, because the gallery has no liquid-phase
       dispersion dataset. That is the single most valuable extension.
 
+  - id: A2.7
+    slug: westerterp-wave-model-dispersion
+    title: "Westerterp, Dil'man and Kronberg (1995): the wave model for longitudinal dispersion, tested term by term on the laminar tube reactor"
+    description: >
+      The wave model for longitudinal dispersion: two first-order equations, for the mean concentration
+      and the dispersion flux, with conditions at the inlet only and a finite signal speed. The page takes
+      the three constants the paper prints for laminar flow in a tube and judges the model against the
+      resolved tube, beside plug flow, Taylor-Aris dispersion and Taylor-Aris dispersion with the rate in its
+      coefficient: outlet concentration for first- and
+      second-order reactions from slow to fast, the part played by the reaction rate in the flux equation,
+      and the shape of a tracer front, where two velocities are too few. One sign in the paper's refined
+      equations is corrected.
+    section: A
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S5, S6]
+    phases: [liquid]
+    reference:
+      authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E."]
+      year: 1995
+      container: "AIChE Journal 41(9), 2013-2028"
+      doi: 10.1002/aic.690410902
+    predicts: [outlet concentration of a laminar tubular reactor, step response at short times, constants of the wave model for a given velocity profile]
+    pymrm_api: [construct_grad, construct_div, ConvFluxTVD, construct_coefficient_matrix, newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: analytical, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). The paper is theory only, without table or figure; the
+      reference is its own Eq. 3, solved by the page. Two later papers of the same series (AIChE J. 41, 2029
+      and 42, 3133), one of them on the laminar-flow tubular reactor, were not read.
+    related: [A2.1, A2.3, A2.5, A2.6]
+
   - id: A2.8
     slug: zwietering-segregation
     title: "Zwietering's micromixing bounds: what a residence-time distribution cannot tell you"

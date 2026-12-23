@@ -1,0 +1,34 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (constants, laminar tube, wave model, Eqs. 1-2 with and without the rate in the coefficient, largest errors, moments, fronts)"
+status: complete
+source:
+  authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E."]
+  year: 1995
+  title: "Wave Model for Longitudinal Dispersion: Development of the Model"
+  container: "AIChE Journal 41(9), 2013-2028"
+  doi: 10.1002/aic.690410902
+  access: >
+    The equations are those of the paper: Eqs. 1 and 2 (p. 2013), 3 to 6 (p. 2016), 10 to 12 (p. 2017),
+    21 to 25 with the three constants of the laminar tube (p. 2018), 26 and 27 (p. 2019), 36 and 37
+    (p. 2021), 40 to 42 (p. 2024) and A25 to A27 (p. 2028). The paper prints no solution. The values are
+    computed from these equations by a second script, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script a27_check_values.py (numpy, scipy and sympy: exact fractions for the constants, Legendre-Galerkin modes and Kummer functions for the tube, Radau and solve_bvp for the second-order rate, an upstream march with LSODA for the rate in the coefficient, Fourier series for the fronts; no pymrm, no page code), 2026-12-22; 42 rows for the rate in the coefficient added to the same script by the coordinator, 2026-12-23"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed forms; the outlets of the tube agree between 32 and 40 modes to 3e-9 relative; rows at rtol 1e-4 to 1e-2 are extremes, crossings and differences of small numbers"
+conditions: >
+  Laminar tube with uniform feed in units of ubar a^2/D, a^2/D, ubar and the feed. First order with
+  K = 0.5, 5, 50, 500 and second order with K = 1, 5, 50, 500 at Da = 0.25, 1, 2.25, 4; largest errors over
+  all lengths for K = 1 to 5000 and the closed limit; a uniform release and a step at t = 0.02 to 1.
+notes: >
+  303 rows; the script's output, unchanged. The rows for the first- and second-order tube, the fronts, the
+  moments and the two exponentials come from the same kind of scheme as the page's functions and guard
+  the transcription. Independent of the page's route: graetz_kummer_K50_Da1, the exact constants, and the
+  second-order rows disp_cup_o2_* and rateonly_cup_o2_*, which the page solves with pymrm.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the conditions"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,1399 @@
+{
+  "page": "A2.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_De_gap": {
+      "kind": "bound",
+      "value": 1.8748738117579933e-09,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "closure, 200 cells, relative to 1/48"
+    },
+    "c1_tau_gap": {
+      "kind": "bound",
+      "value": 3.125140628124079e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "relative to 1/15"
+    },
+    "c1_ua_gap": {
+      "kind": "bound",
+      "value": 6.2412102372899625e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "relative to 1/4"
+    },
+    "c1_tau_order": {
+      "kind": "bound",
+      "value": 2.0009722525197144,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence, 50, 100, 200 cells"
+    },
+    "c2_u_fast": {
+      "kind": "bound",
+      "value": 1.6978219618694799,
+      "min": 1.0,
+      "max": 2.0,
+      "basis": "theory",
+      "note": "faster than the mean, slower than the axis"
+    },
+    "c2_u_slow": {
+      "kind": "bound",
+      "value": 0.55217803813052,
+      "min": 0.01,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "downstream, slower than the mean"
+    },
+    "c3_gap": {
+      "kind": "bound",
+      "value": 1.4512364560070878e-06,
+      "max": 5e-06,
+      "basis": "chosen",
+      "note": "tube, finite volumes against Legendre modes, 24 outlets"
+    },
+    "c3_order_min": {
+      "kind": "bound",
+      "value": 1.8148043409740957,
+      "min": 1.7,
+      "max": 2.5,
+      "basis": "theory",
+      "note": "self-convergence per outlet"
+    },
+    "c3_order_max": {
+      "kind": "bound",
+      "value": 2.386653900411003,
+      "min": 1.7,
+      "max": 2.5,
+      "basis": "theory",
+      "note": "self-convergence per outlet"
+    },
+    "c3_ref_order_min": {
+      "kind": "value",
+      "value": 1.91783600281737,
+      "rtol": 0.001
+    },
+    "c3_ref_order_max": {
+      "kind": "value",
+      "value": 2.182681751561219,
+      "rtol": 0.001
+    },
+    "c3_floor_ratio": {
+      "kind": "bound",
+      "value": 8050301719.159102,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest grid change over the effect of another first guess"
+    },
+    "c4_gap": {
+      "kind": "bound",
+      "value": 4.6642130352436695e-08,
+      "max": 2e-06,
+      "basis": "chosen",
+      "note": "wave streams against closed form or march, 24 outlets"
+    },
+    "c4_order_min": {
+      "kind": "bound",
+      "value": 1.9288629130620836,
+      "min": 1.9,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "self-convergence per outlet"
+    },
+    "c4_order_max": {
+      "kind": "bound",
+      "value": 2.0001552614315257,
+      "min": 1.9,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "self-convergence per outlet"
+    },
+    "c4_ref_order_min": {
+      "kind": "value",
+      "value": 1.9704711172202651,
+      "rtol": 0.001
+    },
+    "c4_ref_order_max": {
+      "kind": "value",
+      "value": 2.000127467340752,
+      "rtol": 0.001
+    },
+    "c4_floor_ratio": {
+      "kind": "bound",
+      "value": 1648005153.3429573,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest grid change over the effect of another first guess"
+    },
+    "c4_disp_gap": {
+      "kind": "bound",
+      "value": 3.4172964337997325e-06,
+      "max": 5e-06,
+      "basis": "chosen",
+      "note": "both dispersion models against closed form or march, 48 outlets"
+    },
+    "t_disp_K1": {
+      "kind": "value",
+      "value": 0.0005810767964447017,
+      "rtol": 1e-05
+    },
+    "t_disp_K5": {
+      "kind": "value",
+      "value": 0.00653935475729206,
+      "rtol": 1e-05
+    },
+    "t_disp_K50": {
+      "kind": "value",
+      "value": 0.0517602511030803,
+      "rtol": 1e-05
+    },
+    "t_disp_K500": {
+      "kind": "value",
+      "value": 0.11480759878679607,
+      "rtol": 1e-05
+    },
+    "t_disp_K100000": {
+      "kind": "value",
+      "value": 0.1398884643867745,
+      "rtol": 1e-05
+    },
+    "t_disp_limit": {
+      "kind": "value",
+      "value": 0.14006629935194637,
+      "rtol": 1e-05
+    },
+    "t_rateonly_K1": {
+      "kind": "value",
+      "value": 0.0004379562375773638,
+      "rtol": 1e-05
+    },
+    "t_rateonly_K5": {
+      "kind": "value",
+      "value": 0.0038100453980977056,
+      "rtol": 1e-05
+    },
+    "t_rateonly_K50": {
+      "kind": "value",
+      "value": 0.01868750187155037,
+      "rtol": 1e-05
+    },
+    "t_rateonly_K500": {
+      "kind": "value",
+      "value": 0.025916426023515543,
+      "rtol": 1e-05
+    },
+    "t_rateonly_K100000": {
+      "kind": "value",
+      "value": 0.027226216159520422,
+      "rtol": 1e-05
+    },
+    "t_rateonly_limit": {
+      "kind": "value",
+      "value": 0.027233101312802738,
+      "rtol": 1e-05
+    },
+    "t_norate_K1": {
+      "kind": "value",
+      "value": 0.00047147696647398263,
+      "rtol": 1e-05
+    },
+    "t_norate_K5": {
+      "kind": "value",
+      "value": 0.008275168254973764,
+      "rtol": 1e-05
+    },
+    "t_norate_K50": {
+      "kind": "value",
+      "value": 0.0987277932868709,
+      "rtol": 1e-05
+    },
+    "t_norate_K500": {
+      "kind": "value",
+      "value": 0.2099284648969306,
+      "rtol": 1e-05
+    },
+    "t_norate_K100000": {
+      "kind": "value",
+      "value": 0.24950355851492806,
+      "rtol": 1e-05
+    },
+    "t_norate_limit": {
+      "kind": "value",
+      "value": 0.25,
+      "rtol": 1e-05
+    },
+    "t_wave_K1": {
+      "kind": "value",
+      "value": 6.342133524583904e-05,
+      "rtol": 1e-05
+    },
+    "t_wave_K5": {
+      "kind": "value",
+      "value": 0.000920769342978911,
+      "rtol": 1e-05
+    },
+    "t_wave_K50": {
+      "kind": "value",
+      "value": 0.009067428476430939,
+      "rtol": 1e-05
+    },
+    "t_wave_K500": {
+      "kind": "value",
+      "value": 0.018331570900072536,
+      "rtol": 1e-05
+    },
+    "t_wave_K100000": {
+      "kind": "value",
+      "value": 0.021316516679226516,
+      "rtol": 1e-05
+    },
+    "t_wave_limit": {
+      "kind": "value",
+      "value": 0.021336638488680504,
+      "rtol": 1e-05
+    },
+    "c5_max": {
+      "kind": "bound",
+      "value": 0.021316516679226516,
+      "max": 0.025,
+      "basis": "chosen",
+      "note": "wave model, largest error at 25 K, of the feed"
+    },
+    "c5_rising": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 1.5759841863749458e-06,
+      "min_margin": 1e-07,
+      "note": "rises of the error between successive K, of 24"
+    },
+    "c6_ratio_min": {
+      "kind": "bound",
+      "value": 5.715577634787619,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "Eqs. 1-2 over wave model, 25 K"
+    },
+    "c6_disp_K500": {
+      "kind": "bound",
+      "value": 0.11480759878679607,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "Eqs. 1-2 at K = 500"
+    },
+    "c7_wave": {
+      "kind": "value",
+      "value": 0.021336638488680504,
+      "rtol": 1e-08
+    },
+    "c7_disp": {
+      "kind": "value",
+      "value": 0.14006629935194637,
+      "rtol": 1e-08
+    },
+    "c7_plug": {
+      "kind": "value",
+      "value": 0.08676291609384243,
+      "rtol": 1e-08
+    },
+    "c7_ua0": {
+      "kind": "value",
+      "value": 0.013036491150016039,
+      "rtol": 1e-08
+    },
+    "c7_rateonly": {
+      "kind": "value",
+      "value": 0.027233101312802738,
+      "rtol": 1e-08
+    },
+    "c8_count": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of Eqs. 1-2 and plug flow, K from 20 to 1000"
+    },
+    "c8_K_plug": {
+      "kind": "value",
+      "value": 108.29294720620683,
+      "rtol": 0.0001
+    },
+    "c9_unreacted": {
+      "kind": "value",
+      "value": 0.25,
+      "rtol": 1e-09
+    },
+    "c9_K1e5_Da40": {
+      "kind": "bound",
+      "value": 0.24884769978199922,
+      "min": 0.24,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "outlet without the rate term"
+    },
+    "c10_needed_K5": {
+      "kind": "value",
+      "value": 0.7941854859434143,
+      "rtol": 0.0001
+    },
+    "c10_needed_K50": {
+      "kind": "value",
+      "value": 0.2506960934158655,
+      "rtol": 0.0001
+    },
+    "c10_needed_K500": {
+      "kind": "value",
+      "value": 0.03826235941168956,
+      "rtol": 0.0001
+    },
+    "c10_falls": {
+      "kind": "exact",
+      "value": 2,
+      "note": "falls of the needed De by more than 0.05, of 2"
+    },
+    "c10_small_K50": {
+      "kind": "bound",
+      "value": 0.2506960934158655,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "needed De over printed De at K = 50"
+    },
+    "c10_best_K5": {
+      "kind": "value",
+      "value": 0.003230795748259463,
+      "rtol": 0.001
+    },
+    "c10_best_K50": {
+      "kind": "value",
+      "value": 0.009718797636628862,
+      "rtol": 0.001
+    },
+    "c10_best_K500": {
+      "kind": "value",
+      "value": 0.008587383368505508,
+      "rtol": 0.001
+    },
+    "c11_ratio": {
+      "kind": "bound",
+      "value": 1.7903818058718999,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "one refitted De against the wave model, K from 0.5 to 50"
+    },
+    "c11_best": {
+      "kind": "value",
+      "value": 0.016234158970246715,
+      "rtol": 0.001
+    },
+    "c11_De": {
+      "kind": "value",
+      "value": 0.4016820247877281,
+      "rtol": 0.01
+    },
+    "c12_count": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of ua = 1/4 and ua = 0, K from 5 to 5000"
+    },
+    "c12_K_ua0": {
+      "kind": "value",
+      "value": 11.628177806012397,
+      "rtol": 0.0001
+    },
+    "ua_best_error": {
+      "kind": "value",
+      "value": 0.006834003671865374,
+      "rtol": 0.001
+    },
+    "ua_best": {
+      "kind": "value",
+      "value": -0.16596700090448208,
+      "rtol": 0.01
+    },
+    "K_1pct_disp": {
+      "kind": "value",
+      "value": 7.108826514745956,
+      "rtol": 0.0001
+    },
+    "K_1pct_rateonly": {
+      "kind": "value",
+      "value": 13.627630087352845,
+      "rtol": 0.0001
+    },
+    "K_1pct_wave": {
+      "kind": "value",
+      "value": 59.91712807983821,
+      "rtol": 0.0001
+    },
+    "K_norate_disp": {
+      "kind": "value",
+      "value": 2.2732371517543766,
+      "rtol": 0.0001
+    },
+    "c13_wave_closer": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.0010425367775531158,
+      "min_margin": 0.0001,
+      "note": "of 12 second-order outlets, against Eqs. 1-2; margin of the feed"
+    },
+    "c13_wave_max": {
+      "kind": "bound",
+      "value": 0.01361755792276087,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "second order, 12 outlets"
+    },
+    "c13_disp_max": {
+      "kind": "value",
+      "value": 0.1230544545412981,
+      "rtol": 0.001
+    },
+    "c13_wave_closer_than_rival": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.00010808098145889677,
+      "min_margin": 2e-05,
+      "note": "of 12, against the rate in the coefficient"
+    },
+    "c14_coeff_direct": {
+      "kind": "value",
+      "value": 0.07619297660125202,
+      "rtol": 1e-06
+    },
+    "c14_coeff_printed": {
+      "kind": "value",
+      "value": -0.07619047619047618,
+      "rtol": 1e-09
+    },
+    "c14_sign": {
+      "kind": "bound",
+      "value": -1.0000328178914328,
+      "min": -1.001,
+      "max": -0.999,
+      "basis": "theory",
+      "note": "direct over printed coefficient of Eq. 42"
+    },
+    "c14_fv_gap": {
+      "kind": "bound",
+      "value": 2.1497718966090318e-08,
+      "max": 2e-06,
+      "basis": "chosen",
+      "note": "Eqs. 41-42, streams against march, K = 5, both signs"
+    },
+    "c14_minus_order_min": {
+      "kind": "bound",
+      "value": 3.5173342816878796,
+      "min": 3.3,
+      "basis": "chosen",
+      "note": "order in K at Da = 4, three pairs"
+    },
+    "c14_plus_order_max": {
+      "kind": "bound",
+      "value": 2.9018788711812986,
+      "max": 3.1,
+      "basis": "chosen",
+      "note": "order in K at Da = 4, three pairs"
+    },
+    "c14_minus_closer": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.006719807324889526,
+      "min_margin": 0.001,
+      "note": "of 20 points; relative margin"
+    },
+    "c15_min": {
+      "kind": "bound",
+      "value": 0.9419199435886241,
+      "min": 0.9375,
+      "basis": "theory",
+      "note": "variance, wave over tube, 40 times from 0.002 to 0.8"
+    },
+    "c15_deficit": {
+      "kind": "bound",
+      "value": 1.5583813339770103e-07,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "1 minus that ratio, smallest"
+    },
+    "c16_lead_min": {
+      "kind": "bound",
+      "value": 0.0009296746136966405,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "skewness, wave over tube minus 1, 60 times from 0.002 to 20"
+    },
+    "c16_tube_max": {
+      "kind": "bound",
+      "value": 0.3405799575935152,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "largest skewness in the tube"
+    },
+    "c16_tube_max_t": {
+      "kind": "value",
+      "value": 0.2267052922565247,
+      "rtol": 0.001
+    },
+    "c16_wave_t0": {
+      "kind": "value",
+      "value": 0.4472135954999579,
+      "rtol": 1e-09
+    },
+    "upstream": {
+      "kind": "value",
+      "value": 0.060667625179241055,
+      "rtol": 1e-09
+    },
+    "c17_low": {
+      "kind": "bound",
+      "value": -0.014727374530269066,
+      "min": -0.02,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "settling times against A2.3, smallest deviation"
+    },
+    "c17_high": {
+      "kind": "bound",
+      "value": -0.008014824137388632,
+      "min": -0.02,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c18_ratio_max": {
+      "kind": "bound",
+      "value": 0.6036091152732459,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "area to the tube front, wave over Eq. 1, 12 times"
+    },
+    "c19_count": {
+      "kind": "exact",
+      "value": 2,
+      "note": "crossings of the worst-point distances, t from 0.0151 to 3"
+    },
+    "c19_from": {
+      "kind": "value",
+      "value": 0.017539164144337677,
+      "rtol": 0.001
+    },
+    "c19_to": {
+      "kind": "value",
+      "value": 0.5098418551633209,
+      "rtol": 0.0001
+    },
+    "c20_tube_gap": {
+      "kind": "bound",
+      "value": 2.1253675129839777e-06,
+      "max": 0.0003,
+      "basis": "tolerance",
+      "note": "Laplace integral of the front against the steady tube"
+    },
+    "c20_wave_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.0003,
+      "basis": "tolerance",
+      "note": "the same for the wave model"
+    },
+    "c21_max": {
+      "kind": "bound",
+      "value": 0.027226216159520422,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "rate in the coefficient, largest error at 25 K"
+    },
+    "o2_wave_K1": {
+      "kind": "value",
+      "value": 0.00015964560635284286,
+      "rtol": 0.001
+    },
+    "o2_wave_K5": {
+      "kind": "value",
+      "value": 0.0017964347899602773,
+      "rtol": 0.001
+    },
+    "o2_wave_K50": {
+      "kind": "value",
+      "value": 0.009841227593461732,
+      "rtol": 0.001
+    },
+    "o2_wave_K500": {
+      "kind": "value",
+      "value": 0.013972784285770673,
+      "rtol": 0.001
+    },
+    "o2_rival_K1": {
+      "kind": "value",
+      "value": 0.0006454097751865673,
+      "rtol": 0.001
+    },
+    "o2_rival_K5": {
+      "kind": "value",
+      "value": 0.003318536144127915,
+      "rtol": 0.001
+    },
+    "o2_rival_K50": {
+      "kind": "value",
+      "value": 0.005607672723710877,
+      "rtol": 0.001
+    },
+    "o2_rival_K500": {
+      "kind": "value",
+      "value": 0.004736203003162964,
+      "rtol": 0.001
+    },
+    "o2_disp_K1": {
+      "kind": "value",
+      "value": 0.0009967395032715043,
+      "rtol": 0.001
+    },
+    "o2_disp_K5": {
+      "kind": "value",
+      "value": 0.009224048034690235,
+      "rtol": 0.001
+    },
+    "o2_disp_K50": {
+      "kind": "value",
+      "value": 0.05911111126848628,
+      "rtol": 0.001
+    },
+    "o2_disp_K500": {
+      "kind": "value",
+      "value": 0.12305486317893188,
+      "rtol": 0.001
+    },
+    "c22_count": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of wave model and rate in the coefficient, second order, K from 1 to 500"
+    },
+    "c22_K": {
+      "kind": "value",
+      "value": 16.087810951469486,
+      "rtol": 0.001
+    },
+    "c22_slow": {
+      "kind": "bound",
+      "value": 1.84729006734572,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "second order, K = 5: rate in the coefficient over wave model"
+    },
+    "c22_fast": {
+      "kind": "bound",
+      "value": 0.5698143519652442,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the same at K = 50 and 500, larger of the two"
+    },
+    "c23_wave": {
+      "kind": "bound",
+      "value": 0.08726352998973819,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "largest relative error, outlet above 1 % of the feed, 25 K"
+    },
+    "c23_rival": {
+      "kind": "bound",
+      "value": 0.6395853136297114,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "the same, rate in the coefficient"
+    },
+    "c23_disp": {
+      "kind": "value",
+      "value": 11.487323588799503,
+      "rtol": 0.001
+    },
+    "mean_wave_K5": {
+      "kind": "value",
+      "value": 0.0063473322809485255,
+      "rtol": 0.0001
+    },
+    "mean_wave_K50": {
+      "kind": "value",
+      "value": 0.02488708697184472,
+      "rtol": 0.0001
+    },
+    "mean_wave_K500": {
+      "kind": "value",
+      "value": 0.042845177711927085,
+      "rtol": 0.0001
+    },
+    "mean_wave_limit": {
+      "kind": "value",
+      "value": 0.05083091911102566,
+      "rtol": 0.0001
+    },
+    "mean_rateonly_K5": {
+      "kind": "value",
+      "value": 0.04939934912793709,
+      "rtol": 0.0001
+    },
+    "mean_rateonly_K50": {
+      "kind": "value",
+      "value": 0.10532372898281228,
+      "rtol": 0.0001
+    },
+    "mean_rateonly_K500": {
+      "kind": "value",
+      "value": 0.12530544550990086,
+      "rtol": 0.0001
+    },
+    "mean_rateonly_limit": {
+      "kind": "value",
+      "value": 0.12817724721694312,
+      "rtol": 0.0001
+    },
+    "mean_disp_K5": {
+      "kind": "value",
+      "value": 0.05270276886267611,
+      "rtol": 0.0001
+    },
+    "mean_disp_K50": {
+      "kind": "value",
+      "value": 0.13513096320993595,
+      "rtol": 0.0001
+    },
+    "mean_disp_K500": {
+      "kind": "value",
+      "value": 0.17532287458279044,
+      "rtol": 0.0001
+    },
+    "mean_disp_limit": {
+      "kind": "value",
+      "value": 0.18489266721016262,
+      "rtol": 0.0001
+    },
+    "mean_wave_limit_Da": {
+      "kind": "value",
+      "value": 0.14458211867079465,
+      "rtol": 0.001
+    },
+    "endless_disp_K1e5": {
+      "kind": "value",
+      "value": 0.864731842707943,
+      "rtol": 0.0001
+    },
+    "endless_rateonly_max": {
+      "kind": "value",
+      "value": 0.02422356614368093,
+      "rtol": 0.0001
+    },
+    "modes_first": {
+      "kind": "bound",
+      "value": 2.699612511314342e-08,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "40 against 56 Legendre modes, first order"
+    },
+    "modes_second": {
+      "kind": "bound",
+      "value": 2.2141122268948266e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "28 against 40, second order, K = 500"
+    },
+    "modes_front": {
+      "kind": "bound",
+      "value": 5.942135672398763e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "32 against 44, front at t = 0.06"
+    },
+    "reuse_b1": {
+      "kind": "value",
+      "value": 0.030460399755655936,
+      "rtol": 0.001
+    },
+    "reuse_b10": {
+      "kind": "value",
+      "value": 0.008212932178079058,
+      "rtol": 0.001
+    },
+    "id_variance": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "tau De = mean g1^2 by Eq. 23"
+    },
+    "id_third": {
+      "kind": "bound",
+      "value": 8.741896095898483e-12,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "6 De tau ua by Eq. 23"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_De_gap": [
+      "plane channel instead of the tube in the closure",
+      "closure velocity read on the outer face of each ring"
+    ],
+    "c1_tau_gap": [
+      "plane channel instead of the tube in the closure",
+      "closure velocity read on the outer face of each ring"
+    ],
+    "c1_ua_gap": [
+      "plane channel instead of the tube in the closure",
+      "closure velocity read on the outer face of each ring"
+    ],
+    "c1_tau_order": [
+      "closure velocity read on the outer face of each ring"
+    ],
+    "c2_u_fast": [
+      "wave model: De = 5/48"
+    ],
+    "c2_u_slow": [
+      "wave model: De = 5/48"
+    ],
+    "c14_coeff_direct": [
+      "plane channel instead of the tube in the closure",
+      "closure velocity read on the outer face of each ring"
+    ],
+    "c14_coeff_printed": [
+      "v1 with its sign reversed"
+    ],
+    "c14_sign": [
+      "plane channel instead of the tube in the closure",
+      "closure velocity read on the outer face of each ring",
+      "v1 with its sign reversed"
+    ],
+    "c3_gap": [
+      "finite-volume tube only: radial divergence with nu = 0",
+      "finite-volume tube only: first-order upwind",
+      "finest grid not refined (middle grid twice)"
+    ],
+    "c3_order_min": [
+      "finite-volume tube only: radial divergence with nu = 0",
+      "finite-volume tube only: first-order upwind"
+    ],
+    "c3_order_max": [
+      "finite-volume tube only: first-order upwind"
+    ],
+    "c3_ref_order_min": [
+      "finite-volume tube only: radial divergence with nu = 0",
+      "finite-volume tube only: first-order upwind"
+    ],
+    "c3_ref_order_max": [
+      "finite-volume tube only: radial divergence with nu = 0",
+      "finite-volume tube only: first-order upwind"
+    ],
+    "c3_floor_ratio": [
+      "finest grid not refined (middle grid twice)"
+    ],
+    "c4_gap": [
+      "finite-volume wave model only: first-order upwind",
+      "finest grid not refined (middle grid twice)",
+      "finite-volume wave model only: rate term off"
+    ],
+    "c4_order_min": [
+      "finite-volume wave model only: first-order upwind"
+    ],
+    "c4_order_max": [
+      "finite-volume wave model only: first-order upwind"
+    ],
+    "c4_ref_order_min": [
+      "finite-volume wave model only: first-order upwind",
+      "finite-volume wave model only: rate term off"
+    ],
+    "c4_ref_order_max": [
+      "finite-volume wave model only: first-order upwind",
+      "finite-volume wave model only: rate term off"
+    ],
+    "c4_floor_ratio": [
+      "finest grid not refined (middle grid twice)"
+    ],
+    "c4_disp_gap": [
+      "finite-volume Eqs. 1-2 only: De 1 % high"
+    ],
+    "c13_wave_closer": [
+      "wave model: rate term off"
+    ],
+    "c13_wave_max": [
+      "wave model: rate term off"
+    ],
+    "c13_disp_max": [
+      "finite-volume Eqs. 1-2 only: De 1 % high"
+    ],
+    "c13_wave_closer_than_rival": [
+      "wave model: rate term off",
+      "rate in the coefficient switched off"
+    ],
+    "c14_fv_gap": [
+      "finite-volume Eqs. 41-42 only: sign reversed"
+    ],
+    "c14_minus_order_min": [
+      "v1 with its sign reversed",
+      "wave model: tau doubled"
+    ],
+    "c14_plus_order_max": [
+      "v1 with its sign reversed"
+    ],
+    "c14_minus_closer": [
+      "wave model: tau doubled"
+    ],
+    "t_disp_K1": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_disp_K5": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_disp_K50": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_disp_K500": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_disp_K100000": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_disp_limit": [
+      "rate put into the coefficient of Eqs. 1-2"
+    ],
+    "t_rateonly_K1": [
+      "rate in the coefficient switched off",
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_rateonly_K5": [
+      "rate in the coefficient switched off",
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_rateonly_K50": [
+      "rate in the coefficient switched off",
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_rateonly_K500": [
+      "rate in the coefficient switched off",
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_rateonly_K100000": [
+      "rate in the coefficient switched off",
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_rateonly_limit": [
+      "rate in the coefficient switched off",
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "t_norate_K1": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_norate_K5": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_norate_K50": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_norate_K500": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_norate_K100000": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_norate_limit": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_wave_K1": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_wave_K5": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_wave_K50": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_wave_K500": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_wave_K100000": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "t_wave_limit": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "c5_max": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c5_rising": [
+      "wave model: ua = -1/4"
+    ],
+    "c6_ratio_min": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "c6_disp_K500": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c7_wave": [
+      "wave model: rate term off",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "fast limits judged on the area mean"
+    ],
+    "c7_disp": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "fast limits judged on the area mean"
+    ],
+    "c7_plug": [
+      "fast limits judged on the area mean"
+    ],
+    "c7_ua0": [
+      "wave model: rate term off",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "fast limits judged on the area mean"
+    ],
+    "c7_rateonly": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "fast limits judged on the area mean"
+    ],
+    "c9_unreacted": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c9_K1e5_Da40": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c10_needed_K5": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "De fitted to Eqs. 1-2 instead of the tube",
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c10_needed_K50": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "De fitted to Eqs. 1-2 instead of the tube",
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c10_needed_K500": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "De fitted to Eqs. 1-2 instead of the tube",
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c10_falls": [
+      "De fitted to Eqs. 1-2 instead of the tube"
+    ],
+    "c10_small_K50": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "De fitted to Eqs. 1-2 instead of the tube"
+    ],
+    "c10_best_K5": [
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c10_best_K50": [
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c10_best_K500": [
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c11_ratio": [
+      "wave model: rate term off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c11_best": [
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c11_De": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "De fitted to the wave model instead of the tube"
+    ],
+    "c20_tube_gap": [
+      "Laplace integral compared with the mixing cup"
+    ],
+    "c20_wave_gap": [
+      "wave model: rate term off"
+    ],
+    "c21_max": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c23_wave": [
+      "wave model: rate term off",
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = -1/4"
+    ],
+    "c23_rival": [
+      "rate in the coefficient: tau halved"
+    ],
+    "c23_disp": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "reuse_b1": [
+      "wave model: rate term off",
+      "wave model: De/4"
+    ],
+    "reuse_b10": [
+      "wave model: rate term off",
+      "wave model: De/4"
+    ],
+    "o2_wave_K1": [
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/8"
+    ],
+    "o2_wave_K5": [
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/8"
+    ],
+    "o2_wave_K50": [
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/8"
+    ],
+    "o2_wave_K500": [
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/8"
+    ],
+    "o2_rival_K1": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_rival_K5": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_rival_K50": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_rival_K500": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_disp_K1": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_disp_K5": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_disp_K50": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "o2_disp_K500": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c22_count": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c22_K": [
+      "wave model: half of the rate term",
+      "wave model: ua = 1/8"
+    ],
+    "c22_slow": [
+      "wave model: half of the rate term",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c22_fast": [
+      "rate in the coefficient switched off"
+    ],
+    "mean_wave_K5": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_wave_K50": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_wave_K500": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_wave_limit": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_rateonly_K5": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_rateonly_K50": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_rateonly_K500": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_rateonly_limit": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_disp_K5": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_disp_K50": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_disp_K500": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "mean_disp_limit": [
+      "rate put into the coefficient of Eqs. 1-2"
+    ],
+    "mean_wave_limit_Da": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "endless_disp_K1e5": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "endless_rateonly_max": [
+      "rate in the coefficient switched off",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c8_count": [
+      "rate put into the coefficient of Eqs. 1-2"
+    ],
+    "c8_K_plug": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "c12_count": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/2"
+    ],
+    "c12_K_ua0": [
+      "wave model: ua = 1/8"
+    ],
+    "K_1pct_disp": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "K_1pct_rateonly": [
+      "rate in the coefficient: tau halved",
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "K_1pct_wave": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/2",
+      "wave model: ua = 1/8"
+    ],
+    "K_norate_disp": [
+      "rate put into the coefficient of Eqs. 1-2",
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 1/2",
+      "wave model: ua = 1/8"
+    ],
+    "c15_min": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: tau doubled"
+    ],
+    "c15_deficit": [
+      "wave model: tau halved"
+    ],
+    "c16_lead_min": [
+      "wave model: ua = 0",
+      "wave model: tau halved",
+      "tube with the peaked profile 3(1 - r^2)^2 in the moments"
+    ],
+    "c16_tube_max": [
+      "tube with the peaked profile 3(1 - r^2)^2 in the moments"
+    ],
+    "c16_tube_max_t": [
+      "tube with the peaked profile 3(1 - r^2)^2 in the moments"
+    ],
+    "c16_wave_t0": [
+      "De/4 in every model (centreline velocity read as the mean)",
+      "wave model: ua = 0",
+      "wave model: tau doubled",
+      "wave model: tau halved"
+    ],
+    "upstream": [
+      "De/4 in every model (centreline velocity read as the mean)"
+    ],
+    "ua_best_error": [
+      "wave model: De 20 % high"
+    ],
+    "ua_best": [
+      "wave model: De 20 % high"
+    ],
+    "c18_ratio_max": [
+      "wave model: ua = -1/4"
+    ],
+    "c19_count": [
+      "wave model: ua = -1/4"
+    ],
+    "c19_from": [
+      "wave model: ua = 1/8"
+    ],
+    "c19_to": [
+      "wave model: ua = 1/8"
+    ],
+    "c17_low": [
+      "wave model: tau doubled"
+    ],
+    "c17_high": [
+      "wave model: tau doubled"
+    ],
+    "modes_first": [
+      "too few Legendre modes (8, 6, 10)"
+    ],
+    "modes_second": [
+      "too few Legendre modes (8, 6, 10)"
+    ],
+    "modes_front": [
+      "too few Legendre modes (8, 6, 10)"
+    ]
+  },
+  "rows": {
+    "defined": 31,
+    "recorded": 31
+  }
+}
