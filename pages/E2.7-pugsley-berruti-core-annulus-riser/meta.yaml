@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: E2.7
 slug: pugsley-berruti-core-annulus-riser
-title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
+title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity is met with the core-area flux average"
 section: E
 status: published
 tier: T1
@@ -22,7 +22,7 @@ reference:
   doi: "10.1016/S0032-5910(96)03154-3"
   note: >
     Read from the page images (journal page = PDF page + 56): eqs 1a-35 (pp. 58-62), Fig. 1 (p. 62), the captions
-    and core radii of Figs 2 and 4-10 (pp. 63-66), the Fig. 7 text (p. 65), m and the base voidage (p. 67). No PDF
+    and core radii of Figs 2 and 4-10 (pp. 63-66; Figs 3 and 11 are not used), the Fig. 7 text (p. 65), m and the base voidage (p. 67). No PDF
     and no page image is stored in the repository.
 
 reference_secondary:

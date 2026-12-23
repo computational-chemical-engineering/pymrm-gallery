@@ -51,9 +51,12 @@ def developed(U, Gs, rhos, Dt, Vt, x, eq="1b", basis="literal", ugc="div", m=M_E
         Core radius over riser radius (printed, never solved: eq 17 needs the unprinted f_w).
     eq : {'1b', '1a'}
         Slip-factor correlation (eq 1b: 5.6/Fr^2; eq 1a: 5.6/Fr).
+        The paper proposes eq 1b for risers wider than 0.25 m at U_o below 5 m/s (p. 59).
     basis : {'literal', 'consistent'}
         G_c in eqs 24-26: 'literal' the core-area average of eq 8 ("in the same way" as eq 22), 'consistent' the
         core flux per unit riser area, the basis on which eq 25 is a mass balance.
+        Only 'consistent' closes the mass balance; the default 'literal' is the basis that reproduces the printed
+        0.33 m/s and, in a model of your own, overstates the annulus velocity and the downflow.
     ugc : {'div', 'mul', 'none', 'x'}
         Reading of eq 6 (see :func:`ugc_of`).
     m : float

@@ -468,6 +468,24 @@
       "value": 1.7659091704319438,
       "rtol": 1e-06
     },
+    "frac_literal_0.01": {
+      "kind": "value",
+      "value": 61.111435427808516,
+      "rtol": 1e-06,
+      "note": "route A length at the tolerance over route A length at exact continuity [%]"
+    },
+    "frac_literal_0.001": {
+      "kind": "value",
+      "value": 86.76110665034795,
+      "rtol": 1e-06,
+      "note": "route A length at the tolerance over route A length at exact continuity [%]"
+    },
+    "frac_literal_0.0001": {
+      "kind": "value",
+      "value": 97.88806838610644,
+      "rtol": 1e-06,
+      "note": "route A length at the tolerance over route A length at exact continuity [%]"
+    },
     "over_literal": {
       "kind": "value",
       "value": 0.00047305797139918226,
@@ -603,6 +621,24 @@
       "kind": "value",
       "value": 1.9160836810909208,
       "rtol": 1e-06
+    },
+    "frac_consistent_0.01": {
+      "kind": "value",
+      "value": 47.79546061949839,
+      "rtol": 1e-06,
+      "note": "route A length at the tolerance over route A length at exact continuity [%]"
+    },
+    "frac_consistent_0.001": {
+      "kind": "value",
+      "value": 72.10767548046354,
+      "rtol": 1e-06,
+      "note": "route A length at the tolerance over route A length at exact continuity [%]"
+    },
+    "frac_consistent_0.0001": {
+      "kind": "value",
+      "value": 91.26489738385875,
+      "rtol": 1e-06,
+      "note": "route A length at the tolerance over route A length at exact continuity [%]"
     },
     "over_consistent": {
       "kind": "value",
@@ -1225,6 +1261,30 @@
       "eq 30: K calibrated at V_t everywhere",
       "eq 28 drag in place of eqs 29-30 everywhere"
     ],
+    "frac_literal_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "frac_literal_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "frac_literal_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
     "over_literal": [
       "eq 30: K calibrated at V_t everywhere",
       "eq 28 drag in place of eqs 29-30 everywhere"
@@ -1406,6 +1466,33 @@
     "epsb0.90_consistent": [
       "eq 30: K calibrated at V_t everywhere",
       "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "frac_consistent_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "frac_consistent_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "frac_consistent_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
     ],
     "over_consistent": [
       "eq 30: K calibrated at V_t everywhere",

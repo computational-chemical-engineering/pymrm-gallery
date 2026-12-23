@@ -21,7 +21,7 @@ acquisition:
   tool: transcribed from page images
   procedure: >
     Read from a 300 dpi crop of p. 1012 (planner). eps_mf, U_t and the average voidage profiles the model needs are
-    printed nowhere in the paper, so no row of this table can be run from the paper alone. The Hartge row differs
+    not printed as numbers in the paper, so no row of this table can be run from the paper alone. The Hartge row differs
     from P96 Fig. 7 (d_p, rho_s, U_o, G) although both cite Hartge, Rensner and Werther (1988).
   operator: "Claude Opus 5.5 (planner), 2026-12-20"
   estimated_error: "half a unit of the last printed digit"
