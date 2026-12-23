@@ -112,10 +112,22 @@ def coefficient_spread(N, yb, yi):
 
 
 def dbar(p, mean="arithmetic"):
-    """Single diffusivity of the equal-diffusivity model (CHOSEN: arithmetic mean)."""
+    """Single diffusivity of the equal-diffusivity model (CHOSEN: arithmetic mean).
+
+    ``mean`` is the name of an average, ``"D23"`` for the smallest pair, or the diffusivity itself
+    [m2/s] as a number.
+    """
+    if not isinstance(mean, str):
+        return float(mean)
     d = np.array([p["D12"], p["D13"], p["D23"]])
     return {"arithmetic": d.mean(), "geometric": float(np.exp(np.log(d).mean())),
             "harmonic": 3.0 / np.sum(1.0 / d), "D23": p["D23"]}[mean]
+
+
+def pair_spread(p, dpair=None):
+    """Largest over smallest pair diffusivity, minus 1; ``dpair`` replaces the three of ``p``."""
+    d = (p["D12"], p["D13"], p["D23"]) if dpair is None else dpair
+    return max(d) / min(d) - 1.0
 
 
 def k_equal(p, mean="arithmetic"):

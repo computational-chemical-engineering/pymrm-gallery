@@ -360,15 +360,15 @@ class Column:
         Defect switches passed to :func:`flux_ks` (``xi_on``, ``b_at``).
     perim_factor : float
         Multiplies the interfacial perimeter ``pi d`` (``1/pi`` is an injected defect).
-    z0 : float
-        Height of the segment bottom [m]; the segment runs from ``z0`` to ``ZT``.
+    z0, zt : float
+        Heights of the bottom and the top of the segment [m].
     """
 
-    # codehealth: allow params -- the physical inputs of one segment, its start height and the defect switches of the break table
+    # codehealth: allow params -- the physical inputs of one segment, its two end heights and the defect switches of the break table
     def __init__(self, p, K=None, alpha=None, ystart=None, flux="ks", ks_kw=None, perim_factor=1.0,
-                 z0=Z0):
+                 z0=Z0, zt=ZT):
         self.p = p
-        self.z0 = float(z0)
+        self.z0, self.zt = float(z0), float(zt)
         self.K = kappa_matrix(p) if K is None else K
         self.alpha = alpha_from_point(y_bulk(p), y_interface(p)) if alpha is None else np.asarray(alpha)
         self.y0 = y_bulk(p) if ystart is None else np.asarray(ystart, float)
@@ -384,11 +384,13 @@ class Column:
             return flux_lin(ybar, yi, self.K)
         return flux_ks(ybar, yi, self.K, **self.ks_kw)[0]
 
-    def ode(self, z_end=ZT):
+    def ode(self, z_end=None):
         """Continuous limit ``V dy/dz = -pi d N(y, y_eq(y))`` by DOP853, rtol 1e-13.
 
-        Integrated from ``z0`` to ``z_end``; a ``z_end`` below ``z0`` marches the column down.
+        Integrated from ``z0`` to ``z_end`` (the top ``zt`` when omitted); a ``z_end`` below
+        ``z0`` marches the column down.
         """
+        z_end = self.zt if z_end is None else z_end
         shape = self.y0.shape
 
         def rhs(z, y):
@@ -426,11 +428,11 @@ class Column:
         Returns
         -------
         y : ndarray, shape (n + 1, 3)
-            Vapour at ``z0`` and leaving every section.
+            Vapour at ``z0`` and leaving every section; the last row is at ``zt``.
         nit : int
             Newton iterations.
         """
-        h = (ZT - self.z0) / n
+        h = (self.zt - self.z0) / n
         a = self.section_area(h, area_per_metre)
         shape = (n, 2, 3)
 
@@ -459,7 +461,7 @@ class Column:
 
     def sections_march(self, n, rule, area_per_metre=False):
         """The same sections one at a time, bottom up, each by ``scipy.optimize.root`` (hybr)."""
-        h = (ZT - self.z0) / n
+        h = (self.zt - self.z0) / n
         a = self.section_area(h, area_per_metre)
         y = [self.y0.copy()]
         for _ in range(n):
@@ -478,7 +480,7 @@ class Column:
 
     def balance_residual(self, y, rule, n):
         """``V (y_top - y_0) + sum_j a N_j`` over ``V max|y_top - y_0|``: the telescoped balance."""
-        a = self.section_area((ZT - self.z0) / n)
+        a = self.section_area((self.zt - self.z0) / n)
         ybar, xbar = self._section_means(y[:-1], y[1:], rule)
         total = self.V * (y[-1] - y[0]) + a * self.film(ybar, xbar).sum(axis=0)
         return float(np.max(np.abs(total)) / (self.V * np.max(np.abs(y[-1] - y[0]))))

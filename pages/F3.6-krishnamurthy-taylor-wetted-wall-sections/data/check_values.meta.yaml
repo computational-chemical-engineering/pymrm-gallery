@@ -11,9 +11,8 @@ source:
     The equations are those of Krishnamurthy and Taylor (1985) Part I (Eqs 4, 31, the averaging of p. 452) and Part
     II (Eqs 6-9, the Gilliland-Sherwood correlation and linearized theory of p. 459, the averaging of p. 463, doi
     10.1002/aic.690310313), with Taylor and Krishna (1993) Example 8.8.1 (pp. 216-218) and its Eqs 4.2.7, 8.8.10
-    and the [k] expansion, at the printed point, and the page's stated readings (CHOSEN: N_t = 0, constant
-    volatilities from the printed bubble point, constant coefficients, the 0.30-0.90 m segment, x = y at total
-    reflux, the arithmetic mean diffusivity). The values are computed from these equations by a second route,
+    and the [k] expansion, at the printed point, and the page's stated readings (N_t = 0 and x = y at total reflux as the book states them; CHOSEN: constant
+    volatilities from the printed bubble point, constant coefficients, the 0.30-0.90 m segment, the arithmetic mean diffusivity). The values are computed from these equations by a second route,
     not read from the papers.
   licence: "computed values (no text, figure or page image reproduced)"
 

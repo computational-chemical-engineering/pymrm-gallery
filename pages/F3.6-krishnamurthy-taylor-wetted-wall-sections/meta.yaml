@@ -52,7 +52,7 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.0"
 modules: [studies.py]
-runtime_seconds: 9
+runtime_seconds: 11
 datasets:
   - printed-numbers.csv
   - krishnamurthy-taylor-1985-fig3-r1.csv
@@ -74,12 +74,14 @@ adds: >
 agreement: >
   Example 8.8.1 is reproduced: 20 <!-- claim: c1_n_within_corners --> of its printed outputs lie within the
   rounding corners of its inputs with the book's diameter, 17 <!-- claim: c1_n_within_corners_d0220 --> with
-  Part II's. The four flux routes agree within the page's reading of four significant figures. The page compares its
+  Part II's. With the arithmetic mean diffusivity for all pairs the benzene fraction at the top of the 0.6 m
+  segment is 0.0017 <!-- claim: c11_eqD --> lower, where the segment raises it by 0.049 <!-- claim: c11_benzene_rise -->;
+  that this is insignificant for the mixture is Krishnamurthy and Taylor's own finding. The four flux routes agree within the page's reading of four significant figures. The page compares its
   constructed column with digitised predicted and measured R1 increments from Part II's Fig. 3; no agreement with the
   measurements is claimed.
 
 caveats: >
-  Krishnamurthy and Taylor's comparison with experiment cannot be rerun: the measured profiles, operating data,
-  diffusivities, UNIQUAC parameters and enthalpies are not printed. The column segment, the constant volatilities and
+  Krishnamurthy and Taylor's comparison with experiment cannot be rerun: the measured profiles are only plotted,
+  and the operating data, diffusivities, UNIQUAC parameters and enthalpies are not printed. The column segment, the constant volatilities and
   coefficients, zero total flux, the run identification and the thresholds are the page's choices (CHOSEN). Results
   hold for benzene-toluene-ethylbenzene at the printed properties only.
