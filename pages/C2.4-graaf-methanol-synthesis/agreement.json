@@ -194,6 +194,21 @@
       "basis": "theory",
       "note": "a perfectly mixed reactor fed without water, with route B only, cannot pass the shift equilibrium"
     },
+    "c3_noA_peak_p15": {
+      "kind": "value",
+      "value": 1.5492004596201996,
+      "rtol": 1e-06
+    },
+    "c3_noA_peak_p30": {
+      "kind": "value",
+      "value": 2.2088066922582605,
+      "rtol": 1e-06
+    },
+    "c3_noA_peak_p50": {
+      "kind": "value",
+      "value": 2.858298141840196,
+      "rtol": 1e-06
+    },
     "c3_kB2lo_peak_p50": {
       "kind": "value",
       "value": 2.81156251809472,
@@ -426,8 +441,16 @@
       "2.20"
     ],
     "c3_noC_sup_max": [
-      "0.972",
-      "0.97"
+      "0.972"
+    ],
+    "c3_noA_peak_p15": [
+      "1.55"
+    ],
+    "c3_noA_peak_p30": [
+      "2.21"
+    ],
+    "c3_noA_peak_p50": [
+      "2.86"
     ],
     "c3_kB2lo_peak_p50": [
       "2.8"
@@ -661,6 +684,15 @@
     "c3_noC_sup_max": [
       "no-CO2-route sweep with k_C3/3 instead of 0"
     ],
+    "c3_noA_peak_p15": [
+      "no-CO-route sweep with k_A3/3 instead of 1e-12"
+    ],
+    "c3_noA_peak_p30": [
+      "no-CO-route sweep with k_A3/3 instead of 1e-12"
+    ],
+    "c3_noA_peak_p50": [
+      "no-CO-route sweep with k_A3/3 instead of 1e-12"
+    ],
     "c3_cross_p15": [
       "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
     ],
@@ -735,7 +767,7 @@
     ]
   },
   "rows": {
-    "defined": 31,
-    "recorded": 31
+    "defined": 32,
+    "recorded": 32
   }
 }
