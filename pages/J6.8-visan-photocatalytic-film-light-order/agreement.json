@@ -324,7 +324,7 @@
     },
     "far_rises_support": {
       "kind": "exact",
-      "value": 14,
+      "value": 17,
       "note": "of 60 cases lit through the support"
     },
     "c11_K_gap": {
@@ -500,6 +500,11 @@
       "kind": "value",
       "value": 0.3355704697986578,
       "rtol": 1e-06
+    },
+    "sat_misfit": {
+      "kind": "value",
+      "value": 0.13343460263599913,
+      "rtol": 0.001
     },
     "c16_t10_low_rises": {
       "kind": "exact",
@@ -715,25 +720,27 @@
       "Biot number on the layer thickness, not on the decay length"
     ],
     "c10_low_min": [
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c10_high_max": [
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c10_low_min_value": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c10_low_max": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c10_high_min": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c10_high_max_value": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c15_one_max": [
@@ -743,42 +750,44 @@
       "half a decade and one decade in place of one and two"
     ],
     "c15_two_min": [
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c15_one_min": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c15_one_max_value": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c15_two_min_value": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "c15_two_max": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "slope_min": [
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "slope_max": [
-      "channel height 60 um",
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades",
       "half a decade and one decade in place of one and two"
     ],
     "width_min": [
-      "channel height 60 um"
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades"
     ],
     "width_max": [
-      "channel height 60 um"
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades"
     ],
     "width40_min": [
-      "channel height 60 um"
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades"
     ],
     "width40_max": [
-      "channel height 60 um"
+      "sensitivity: channel height 30 um, ranges of 1 and 0.9 decades"
     ],
     "short_low": [
       "channel height 30 um"
@@ -841,6 +850,11 @@
     ],
     "m_share": [
       "pymrm only: light at the lit face of each cell"
+    ],
+    "sat_misfit": [
+      "pymrm only: flux condition without Deff/D, K = 1",
+      "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
     ],
     "c17_gap": [
       "pymrm only: flux condition without Deff/D, K = 1"

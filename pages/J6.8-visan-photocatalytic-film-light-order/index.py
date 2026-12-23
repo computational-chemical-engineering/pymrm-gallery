@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
-# description: "Light absorption, diffusion and laminar flow in a coated photocatalytic channel: diffusion lowers an intrinsic order of 1 past one half, from about 3/4 to below 1/3 within one decade of light."
+# description: "Light absorption, diffusion and laminar flow in a coated photocatalytic channel: in a 100 µm liquid channel, for a rate of first order in the reactant, the order passes one half and falls from about 3/4 to below 1/3 within one decade of light."
 # categories: [sec:J, struct:S3, struct:S6, struct:S7, tier:T2, data:tier6]
 # date: 2026-12-23
 # ---
@@ -26,13 +26,14 @@
 #
 # **Catalog ID:** `J6.8` · **Structures:** `S3`, `S6`, `S7` · **Tier:** T2
 #
-# **When the rate on a photocatalytic film grows with the square root of the light intensity, this is usually put
-# down to recombination of the charge carriers. Visan et al. (2019) point out that slow diffusion of the reactant
-# lowers the order in light too. Their equations, solved here for a reactant consumed in first order in a laminar
-# liquid channel, show the difference: diffusion does not stop at the square root. The order falls from about 3/4 to
-# below 1/3 within one decade of light and goes on towards zero, faster still when the reactant saturates the
-# catalyst. Over that one decade the curve lies within 9 % of a power law, so scattered data need a wider range of
-# light to show the difference.**
+# **Recombination of the charge carriers is a known reason why the rate on a photocatalytic film can grow with the
+# square root of the light intensity. Visan et al. (2019) point out that slow diffusion of the reactant lowers the
+# order in light too; this page computes how far, for a rate proportional to the light and to the reactant
+# concentration. Diffusion inside a film lit from the liquid side takes the order from 1 down to 1/2, the same square
+# root, and stops there. With a laminar liquid channel 100 µm high above the film it does not stop: the order falls
+# from about 3/4 to below 1/3 within one decade of light and goes on towards zero. Over that decade the rate stays
+# within 9 % of a power law with an exponent close to 1/2, so scattered data need a wider range of light to show the
+# difference.**
 #
 # The *order in light intensity* is the slope of ln(rate) against ln(intensity): 1 when the rate is
 # proportional to the light, 1/2 when it follows its square root, 0 when more light changes nothing.
@@ -40,8 +41,9 @@
 # **Conditions of these numbers.** The intrinsic order is 1. The channel is 100 µm high with one coated wall, the
 # light decays by a factor e over 1 µm in the porous layer (its *decay length*), the layer is 0.3 to 10 decay lengths
 # thick and lit from either side, the effective diffusivity of the layer is 0.045 to 0.55 of that in the liquid, and
-# $D x/(\bar u H^2)$ is 0.01 to 1. The decade is centred on the intensity at which the order is 1/2. Saturation was
-# computed for an adsorption constant times feed concentration of 1 and 10. Nothing here is measured: the paper prints equations
+# $D x/(\bar u H^2)$ is 0.01 to 1. The decade is centred on the intensity at which the order is 1/2. When the reactant saturates the
+# catalyst the fall is steeper in the cases of section R5 (adsorption constant times feed concentration of 1 and 10), and
+# the 9 % does not hold: at 10 the best power law misses the channel rate computed there by more. Nothing here is measured: the paper prints equations
 # and no kinetic data. An order between 1/2 and 1 also follows from recombination alone when traps or doping
 # take part, so such an order is no proof of diffusion (section R6). For a thick layer lit through its support the order
 # can rise again for a while beyond the decade before it goes to zero (section R3).
@@ -111,9 +113,11 @@ def say(text, **v):
 # (p. 5350) and add: "The transition of the exponent from 0.5 to 1 is explained by the competition between
 # electron-hole recombination and photocatalytic reactions", an assumption that they find "unreliable" at
 # quantum efficiencies of "less than 1%". (The sentence does not name the assumption; the page reads it as that competition.) For
-# their own rate, proportional to the product of holes and electrons, the order is 1, and they give "another possible explanation"
-# for the orders found in the literature: at high intensity the reaction is fast and diffusion prevails (p. 5351).
-# From Nielsen et al. they report an apparent order that falls to an asymptotic value as the catalyst gets thicker.
+# the rate that they take from Nielsen et al., proportional to the product of holes and electrons (Eqs. 1 to 3), the order
+# is 1; Nielsen et al. also allow a constant order below 1, as a property of the material (p. 5350). For the orders found
+# in the literature Visan et al. give "another possible explanation": at high intensity the reaction is fast and diffusion
+# prevails (p. 5351). They support it with another paper of their group, not consulted here, in which the order remains 1
+# over a wide range of light once transport is modelled. From Nielsen et al. they report an apparent order that falls to an asymptotic value as the catalyst gets thicker.
 #
 # This page puts numbers on that explanation. How low does diffusion push the order, how fast, and could one tell
 # from a measured line? That a rate limited by transport from the liquid does not depend on the light is
@@ -159,7 +163,7 @@ def say(text, **v):
 # **Printed.** A porosity of 0.45 and a decay length of "∼1 μm" (p. 5355); quantum efficiencies "less than 1%" (p. 5350);
 # Carberry's 0.1 (Eq. 12, p. 5354). Page 5353 also gives an absorption coefficient of 0.023 1/nm at 300 nm for a porous layer with a *solid*
 # fraction of 0.45, a decay length of 43 nm. All results depend on lengths relative to the decay length, and a shorter one gives the liquid more
-# weight. The page uses 1 µm.
+# weight. The page uses 1 µm; the verdicts of the scan also hold at 43 nm (section R3).
 #
 # **Not printed, CHOSEN by the page.** The tortuosity (1 and 10, so that $D_{eff}/D$ runs from 0.045 to 0.55 with porosities 0.45 and 0.55);
 # the channel height, 100 µm; the scaled length $X$ = 0.01, 0.1 and 1; the layer thickness, 0.3, 1, 3, 5 and 10 decay lengths.
@@ -183,12 +187,15 @@ print("decay length for 0.023 1/nm:", f"{1 / 0.023:.1f} nm")
 # ## The data
 #
 # The page has no measured and no digitised data. The review prints no rate, conversion or order as data: Table 1
-# holds formulas, and Figs. 1 to 4 show optics taken from other papers. Two small tables hold values computed by
-# other scripts. Every function of the page is compared with them before the first result.
+# holds formulas, and Figs. 1 to 4 show optics taken from other papers. The page's check values are in two small tables.
 
 # %%
 for name in ("check_values.csv", "check_values_channel.csv"):
     print(f"{name}: {len(load_data(name, page=PAGE))} rows. {cite_data(load_meta(name, page=PAGE))}")
+_t = [load_data(n, page=PAGE) for n in ("check_values.csv", "check_values_channel.csv")]
+_lines = int(_t[1]["name"].str.startswith("lines_").sum())
+say("Two small tables hold check values: <<a:d>> rows from separate SciPy scripts and <<b:d>> from the method of lines in `model.py`, on finer grids. "
+    "The page is compared with them before the first result.", a=len(_t[0]) + len(_t[1]) - _lines, b=_lines)
 CHECK = assert_check_values(M.check_quantities(), page=PAGE)
 
 # %% [markdown]
@@ -297,14 +304,13 @@ named = M.Film()
 c0 = named.half()
 d = np.linspace(-2, 2, 161)
 fig, ax = plt.subplots(figsize=(6.8, 4.3))
-curves = np.array([r.order(r.half() + d * M.DECADE) for r in
-                   (M.Film(ratio=r_, L=L_, X=X_, side=s_) for s_ in M.SIDES for L_ in M.CASES_L for r_ in M.CASES_RATIO for X_ in M.CASES_X)])
+curves = np.array([r.order(r.half() + d * M.DECADE) for r in M.case_films()])
 ax.fill_between(d, curves.min(0), curves.max(0), color="C0", alpha=0.25, label=f"{len(curves)} channel cases")
 ax.plot(d, named.order(c0 + d * M.DECADE), "C0", label="named case")
 ax.plot(d, 1 / (1 + 10**d), "k:", label="liquid film alone, $1/(1+I/I_{1/2})$")
 ax.axhline(0.5, color="C3", lw=1, ls="--", label="square root of the light")
 ax.axvspan(-0.5, 0.5, color="0.9", zorder=0)
-ax.set(xlabel="log10 of light intensity over that at order 1/2", ylabel="order in light", ylim=(0, 1), title="Diffusion passes the square root (first-order rate)")
+ax.set(xlabel="log10 of light intensity over that at order 1/2", ylabel="order in light", ylim=(0, 1), title="In the channel the order passes 1/2 (first-order rate)")
 ax.legend()
 fig.tight_layout()
 plt.show()
@@ -315,12 +321,23 @@ say("**Over one decade of light centred on order 1/2 the order falls from betwee
     w1=B["width_min"], w2=B["width_max"], w3=B["width40_min"], w4=B["width40_max"])
 say("Outside these ranges the fall is gentler. A channel ten times shorter ($X$ = 0.001) gives extremes of <<a:.3f>> and <<b:.3f>>, and a layer with $D_{eff}/D$ = 0.01 gives <<c:.3f>> and <<d:.3f>>.",
     a=B["short_low"], b=B["short_high"], c=B["slow_low"], d=B["slow_high"])
-say("A lower channel has a thinner liquid film. At $X$ = 0.01 and $D_{eff}/D$ = 0.045, where the scan has its highest upper-end orders, the statement \"below 1/3\" holds down to a channel height of <<h:.0f>> µm at a decay length of 1 µm.",
-    h=np.ceil(M.height_for_a_third()))
-say("**Towards zero.** Ten decades above order 1/2 the order is at most <<e:.4f>> in all <<n:d>> cases. With light from the liquid side it falls all the way in each of the <<h:d>> cases (steps of half a decade, up to six decades). "
-    "Lit through the support it rises again for a while in <<r:d>> of <<h:d>>. The case with 10 decay lengths, $D_{eff}/D$ = 0.045 and $X$ = 0.01 goes through <<lo:.3f>> at <<lod:.1f>> decades and back up to <<hi:.3f>> at <<hid:.1f>>; "
-    "it does not come back to 1/2.",
-    e=B["far_end_max"] + 5e-5, n=B["cases"], h=B["cases"] // 2, r=int(B["far_rises_support"]), lo=B["far_dip"], lod=B["far_dip_at"], hi=B["far_top"], hid=B["far_top_at"])
+_h = M.height_for_a_third()
+_, _L, _side = M.highest_upper_end(_h)
+say("A lower channel has a thinner liquid film. At $X$ = 0.01 and $D_{eff}/D$ = 0.045, where the scan has its highest upper-end orders, and at a decay length of 1 µm, "
+    "the statement \"below 1/3\" holds for all thicknesses from 0.3 to 10 decay lengths down to a channel height of <<h:.0f>> µm (hardest case: about <<L:.1f>> decay lengths, <<s>>). "
+    "At 100 µm the upper-end order stays at most <<t:.3f>> for all thicknesses from 0.3 to 10 decay lengths, computed with the same search (<<n:d>> thicknesses, both lit sides).",
+    h=np.ceil(_h), L=_L, s=dict(support="lit through the support", liquid="lit from the liquid")[_side], t=np.ceil(1e3 * M.highest_upper_end(C0.H)[0]) / 1e3, n=len(M.HEIGHT_L))
+_short = M.scan_cases(C0.H, decay=1 / 23)          # 0.023 1/nm, in micrometres
+_v = lambda k, m: [r[k][m] for r in _short]
+_lo, _hi, _one, _two_ = _v("one", "low"), _v("one", "high"), _v("one", "misfit"), _v("two", "misfit")
+assert min(_lo) >= 0.70 and max(_lo) <= 0.80 and max(_hi) <= 1 / 3 and 0.05 <= max(_one) <= 0.09 and min(_two_) >= 0.20
+say("**At the second printed decay length,** <<d:.1f>> nm, with the channel as above and the layer 0.3 to 10 of these lengths thick, the <<n:d>> cases give <<a:.3f>> to <<b:.3f>> at the lower end of the decade and "
+    "<<c:.3f>> to <<e:.3f>> at the upper end, and the best power law misses by <<f:.1f>> to <<g:.1f>> % over one decade and by <<h:.1f>> to <<i:.1f>> % over two. The verdicts of the scan stand.",
+    d=1e3 / 23, n=len(_short), a=min(_lo), b=max(_lo), c=min(_hi), e=max(_hi), f=100 * min(_one), g=100 * max(_one), h=100 * min(_two_), i=100 * max(_two_))
+say("**Towards zero.** Ten decades above order 1/2 the order is at most <<e:.4f>> in all <<n:d>> cases. With light from the liquid side it rises again in <<q:d>> of the <<h:d>> cases, lit through the support for a while in <<r:d>> of <<h:d>> "
+    "(600 light levels from order 1/2 down to 0.02; rises below 1e-4 not counted). The case with 10 decay lengths, $D_{eff}/D$ = 0.045 and $X$ = 0.01 goes through <<lo:.3f>> at <<lod:.1f>> decades and back up to <<hi:.3f>> at <<hid:.1f>>. "
+    "The largest return in any rising case is to <<rm:.3f>>, so none comes back to 1/2.",
+    e=B["far_end_max"] + 5e-5, n=B["cases"], h=B["cases"] // 2, r=int(B["far_rises_support"]), q=int(B["far_rises_liquid"]), rm=B["far_return_max"], lo=B["far_dip"], lod=B["far_dip_at"], hi=B["far_top"], hid=B["far_top_at"])
 
 # %%
 print("which resistance does what (first order; light from the liquid side, thick layer; window 0.45 to 0.55)")
@@ -389,6 +406,8 @@ plt.show()
 say("**Saturation makes the fall steeper.** In the channel the order drops over the decade from <<a0:.3f>> to <<b0:.3f>> for a first-order rate, from <<a1:.3f>> to <<b1:.3f>> at $K$ = 1 and from <<a2:.3f>> to <<b2:.3f>> at $K$ = 10. "
     "The layer below a film shows the same trend at both diffusivity ratios. Only $K$ changes between the rows; the light of order 1/2 moves with it.",
     a0=B["ch_low_0"], b0=B["ch_high_0"], a1=B["ch_low_1"], b1=B["ch_high_1"], a2=B["ch_low_2"], b2=B["ch_high_2"])
+say("It also spoils the power law. At $K$ = 10 the best power law misses the channel rate from the conversion by <<m:.0f>> % over the decade, more than the 9 % that holds for a first-order rate.",
+    m=100 * B["sat_misfit"])
 say("The other side of this is that an order near 1 proves little. In the layer-and-film model with $D_{eff}/D$ = 0.45, the rate at an order of 0.9 is <<p0:.0f>> % of the largest rate the film can supply for first order, "
     "and <<p1:.0f>> % at $K$ = 10. With $D_{eff}/D$ = 0.045 these are <<q0:.0f>> % and <<q1:.0f>> %.",
     p0=100 * B["f_t1_share_0"], p1=100 * B["f_t1_share_10"], q0=100 * B["f_t10_share_0"], q1=100 * B["f_t10_share_10"])
@@ -407,7 +426,7 @@ say("The other side of this is that an order near 1 proves little. In the layer-
 say("**Losses in pairs.** At a quantum efficiency of 1 % the competition with the reaction gives an order of <<a:.4f>> in even light and at most <<b:.4f>> in a layer that absorbs its own light (0.1 decay lengths to infinitely thick). "
     "This agrees with the paper's doubt: at such an efficiency that competition does not carry the order from 1/2 towards 1.", a=B["c14_even"], b=np.ceil(1e4 * B["c14_max"]) / 1e4)
 say("**Other losses.** If traps or doping make the losses first order in holes, the order is 1 at any efficiency. If half of the losses is first order, it is <<a:.3f>>. Losses of third order alone give <<c:.3f>>. "
-    "So an order between 1/2 and 1 follows from a mixture of loss steps with no transport at all, and is no proof of diffusion. The review names both doping (p. 5350) and trap-assisted recombination (pp. 5350 and 5351); its own Eq. 3 has order 1.",
+    "So an order between 1/2 and 1 follows from a mixture of loss steps with no transport at all, at the light level considered; the shares, and so the order, change with the light. It is no proof of diffusion. The review names both doping (p. 5350) and trap-assisted recombination (pp. 5350 and 5351); its Eq. 3, from Nielsen et al., has order 1.",
     a=B["c14b"], c=B["third_order"])
 
 # %% [markdown]
@@ -446,7 +465,7 @@ for K in Ks:
 say("**Along the channel.** The march, refined in both directions together, has orders <<a:.4f>> to <<b:.4f>>, and its extrapolated rate agrees with the exact first-order value to better than 1e-5 (here <<g:.1e>>). On 160 cells its error is <<t:.1e>>; with the flow direction exact it is <<x:.1e>>, "
     "so nearly all of it comes from the transverse grid. For the saturating rates the march and the method of lines agree to better than 1e-5 (here <<s:.1e>>).",
     a=B["m_order_min"], b=B["m_order_max"], g=B["m_gap"], t=B["m_total"], x=B["m_across"], s=B["m_sat_gap"])
-say("**Orders with saturation.** Over the three values of $K$ the two routes differ by at most <<g:.0e>> in the order at the ends of the decade (threshold 0.005). They share no operator, no grid and no reading of the order: "
+say("**Orders with saturation.** Over the three values of $K$ the two routes differ by at most <<g:.0e>> in the order at the ends of the decade (threshold 0.005). They share no operator and no grid, and read the order from different light levels: "
     "the march uses three short curves through 5 light levels, the method of lines one curve through 27. A single curve through 9 levels over the same range would be off by about 0.01 at $K$ = 10 (printed below).", g=np.ceil(1e5 * B["c17_gap"]) / 1e5)
 _sh = max(abs(M.FilmLayer(160, 5.0, B["Bi_t10"], rate=M.saturating(K)).uptake(2.0) / M.film_shooting(2.0, K, 5.0, B["Bi_t10"]) - 1) for K in Ks)
 assert _sh < 5e-5
@@ -531,6 +550,7 @@ SPEC = [  # (name, kind, options)
     ("c14_max_value", "value", V(1e-6)), ("c14_even", "value", V(1e-6)),
     ("c14b", "bound", dict(min=0.6, basis=CH, note="half of the losses first order in holes")),
     ("c14b_value", "value", V(1e-6)), ("third_order", "value", V(1e-6)),
+    ("sat_misfit", "value", V(1e-3)),
     ("c16_t10_low_rises", "exact", dict(margin=B["c16_t10_margin"], min_margin=0.005, note="of 2 steps in K, layer and film, Deff/D 0.045")),
     ("c16_t10_high_falls", "exact", dict(margin=B["c16_t10_margin"], min_margin=0.005, note="of 2 steps in K")),
     ("c16_t1_low_rises", "exact", dict(margin=B["c16_t1_margin"], min_margin=0.005, note="of 2 steps in K, Deff/D 0.45")),
@@ -568,7 +588,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("width in light read in the square of the light", replace(C0, light_power=2.0), ("film",)),
     ("Biot number on the layer thickness, not on the decay length", replace(C0, biot_on_thickness=True), ("film",)),
     ("channel height 1 um", replace(C0, H=1.0), ("film",)),
-    ("channel height 60 um", replace(C0, H=60.0), ("scan",)),
+    ("sensitivity: channel height 30 um, ranges of 1 and 0.9 decades", replace(C0, H=30.0, decades=(1.0, 0.9)), ("scan",)),
     ("half a decade and one decade in place of one and two", replace(C0, decades=(0.5, 1.0)), ("scan",)),
     ("channel height 30 um", replace(C0, H=30.0), ("outside", "far")),
     ("pymrm only: light at the lit face of each cell", replace(C0, light_rule="face"), ("routes", "march")),
@@ -615,7 +635,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # For the first-order rate, little: the problem is linear, and Bessel functions and Galerkin modes from SciPy give the scan. pymrm supplies the
 # model that these do not reach, a layer and a channel in one operator with any rate law, any light profile and any velocity profile, solved
 # by `newton` with `NumJac`, and the checks `observed_orders`, `find_roots` and `check_jacobian`. The review has the order 1/2 from recombination, the remark
-# that diffusion lowers the order, and the asymptote with thickness (from Nielsen et al.). The numbers for the channel and for light through the support, the repair of Eq. 17, the
+# that diffusion lowers the order, and the asymptote with thickness (from Nielsen et al.), and it describes the laminar microreactor with a porous film on its wall (p. 5355). The numbers for the channel and for light through the support, the repair of Eq. 17, the
 # width of the half-order range and the saturating rate are the page's additions.
 
 # %% [markdown]
@@ -625,7 +645,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   `Film(H=..., decay=..., ratio=..., L=..., X=..., side=...).span()` returns the orders at both ends of a decade and the misfit of the best power law
 #   (lengths in µm, `ratio` is $D_{eff}/D$, `L` in decay lengths; first order in the reactant only).
 # - **Your own rate law:** `CoatedChannel(n, rate=f)` with `f(c)` relative to the rate at the feed concentration and `c` relative to the feed. Then
-#   `march(ch.strength(Lam), X)` gives the outlet concentration; use `channel_rates` with `local_decade` for the order.
+#   `march(ch.strength(Lam), X)` gives the outlet concentration. For the order, take `rates = channel_rates(ch, X)`, find the light of order 1/2 with
+#   `c = OrderCurve(rates, -7, 7, 21).at(0.5)` (a wide range of ln(light)), and give it to `local_decade(rates, c)`.
 # - **Your own light profile:** `light=g`, with `g(s)` the light at a distance `s` (µm) from the lit face, relative to that face.
 # - **Your own channel:** `H`, `thickness`, `ratio` and `velocity=v`, with `v(y)` relative to the mean over $0 \le y \le 1$.
 # - **Refine:** run 40, 80 and 160 cells. If you read an order from a curve through several light levels, add levels until it stops moving;

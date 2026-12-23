@@ -9749,9 +9749,10 @@ models:
       Light absorption, diffusion and laminar flow in a wall-coated photocatalytic channel, built from the
       equations of a review by Visan et al. The page repairs the printed effectiveness factor for light and
       diffusion, and computes the apparent order of the rate in light intensity. Diffusion lowers an
-      intrinsic order of 1, but in a liquid channel the order passes one half and falls from about 3/4 to below
-      1/3 within one decade of light. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
+      intrinsic order of 1; in a 100 µm liquid channel, for a rate of first order in the reactant, the order passes
+      one half and falls from about 3/4 to below 1/3 within one decade of light. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
       also shows for which recombination laws an order between 1/2 and 1 needs no transport at all.
+      Nothing here is measured.
     section: J
     status: planned
     tier: T2
@@ -9766,10 +9767,11 @@ models:
     pymrm_api: [construct_grad, construct_div, construct_interface_matrices, NumJac, newton, checks.observed_orders, checks.find_roots]
     data: {tier: 6, method: analytical, status: complete}
     note: >
-      Read from the page images (300 ppi). The review prints no kinetic data; the tortuosity, the channel, the
-      mass transfer coefficient and the lit side are not printed and are scanned. Eq. 17 is used with two
-      misprints repaired. The laminar channel, the light through the support and the width of the half-order
-      range are the page's own.
+      Read from the page images (300 ppi). The review prints no kinetic data; the tortuosity, the size of the
+      channel and the mass transfer coefficient are not printed. Eq. 17 holds for light from the liquid and is used
+      with two misprints repaired. The review describes the laminar microreactor with a porous film on its wall
+      (p. 5355); its numbers, the light through the support and the width of the half-order range are the page's
+      own.
     related: [J6.1, B1.1, B1.7, A3.15, I1.3]
   - id: I1.9
     slug: sorption-enhanced-reforming

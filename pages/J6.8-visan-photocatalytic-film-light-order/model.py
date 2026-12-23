@@ -685,16 +685,16 @@ def study_film(c):
                 c9_thick_gap=abs(b[-1] / Bi - 1), c9_biot_L03=b[0])
 
 
-def scan_cases(H=100.0, Xs=CASES_X, ratios=CASES_RATIO, decades=(1.0, 2.0)):
+def case_films(H=100.0, Xs=CASES_X, ratios=CASES_RATIO, decay=1.0):
+    """The channel of every case of the scan: lit side, thickness, diffusivity ratio and length."""
+    return [Film(H=H, decay=decay, ratio=r, L=L, X=X, side=side)
+            for side in SIDES for L in CASES_L for r in ratios for X in Xs]
+
+
+def scan_cases(H=100.0, Xs=CASES_X, ratios=CASES_RATIO, decades=(1.0, 2.0), decay=1.0):
     """Every case of the scan with its spans over ``decades`` of light."""
-    out = []
-    for side in SIDES:
-        for L in CASES_L:
-            for r in ratios:
-                for X in Xs:
-                    f = Film(H=H, ratio=r, L=L, X=X, side=side)
-                    out.append(dict(film=f, **{k: f.span(d) for k, d in zip(("one", "two"), decades)}))
-    return out
+    return [dict(film=f, **{k: f.span(d) for k, d in zip(("one", "two"), decades)})
+            for f in case_films(H, Xs, ratios, decay)]
 
 
 def study_scan(c):
@@ -826,11 +826,28 @@ def lines_rate(K, n, X=0.01):
     return float(MethodOfLines(n, K=K).rates(X)([1.0])[0])
 
 
+def channel_misfit(K, n, light_rule="mean", flux_ratio=True):
+    """Largest miss of the best power law over one decade in the channel, saturating rate (tortuosity 10, X = 0.01).
+
+    One curve through 27 light levels on ``n`` cells; rate from the conversion, 5 decay lengths.
+    """
+    rates = channel_rates(CoatedChannel(n, rate=saturating(K), light_rule=light_rule, flux_ratio=flux_ratio), 0.01)
+    mid = OrderCurve(rates, -4.0, 3.0, 12).at(0.5)
+    curve = OrderCurve(rates, mid - 1.4, mid + 1.4, 27)
+    lo, hi = curve.at(0.5) - DECADE / 2, curve.at(0.5) + DECADE / 2
+    if np.any(np.diff(curve.order(np.linspace(lo, hi, 81))) > 0):
+        raise ValueError("the order does not fall steadily over the range")
+    slope = float(curve.log_rate(hi) - curve.log_rate(lo)) / (hi - lo)
+    top = one_root(lambda t: float(curve.order(t)) - slope, lo, hi)
+    return float(np.expm1((curve.log_rate(top) - curve.log_rate(lo) - slope * (top - lo)) / 2))
+
+
 def study_channel_saturation(c):
     """Decade orders in the channel with a saturating rate, two routes, each extrapolated from two grids."""
     A = np.array([march_decade(K, c.grids[:2], c.light_rule, c.flux_ratio)[:2] for K in c.saturation])
     B = np.array([lines_decade(K) for K in c.saturation])
-    out = dict(ch=A, ch_lines=B, c17_gap=float(np.max(np.abs(A - B))))
+    out = dict(ch=A, ch_lines=B, c17_gap=float(np.max(np.abs(A - B))),
+               sat_misfit=channel_misfit(c.saturation[-1], c.grids[0], c.light_rule, c.flux_ratio))
     if len(A) == 3:
         out.update(c16_ch_low_rises=int(np.sum(np.diff(A[:, 0]) > 0)), c16_ch_high_falls=int(np.sum(np.diff(A[:, 1]) < 0)),
                    c16_ch_margin=float(np.min(np.abs(np.diff(A, axis=0)))),
@@ -838,31 +855,37 @@ def study_channel_saturation(c):
     return out
 
 
+HEIGHT_L = np.r_[CASES_L, np.linspace(1.6, 4.0, 13)]   # thicknesses searched for the highest upper-end order
+
+
+def highest_upper_end(H):
+    """Highest upper-end order at X = 0.01, Deff / D = 0.045 over ``HEIGHT_L`` and both sides: (order, L, side)."""
+    return max((Film(H=H, L=L, side=s).span()["high"], float(L), s) for s in SIDES for L in HEIGHT_L)
+
+
 def height_for_a_third():
-    """Channel height at which the upper-end order of the scan reaches 1/3 (X = 0.01, Deff / D = 0.045)."""
-    top = lambda H: max(Film(H=H, L=L, side=s).span()["high"] for s in SIDES for L in CASES_L)
-    return one_root(lambda H: top(H) - 1 / 3, 45.0, 100.0, 6)
+    """Channel height at which the upper-end order reaches 1/3 (X = 0.01, Deff / D = 0.045)."""
+    return one_root(lambda H: highest_upper_end(H)[0] - 1 / 3, 45.0, 100.0, 6)
 
 
 def study_far(c):
-    """Far above the decade: the case with the largest return of the order, and ten decades up."""
+    """Far above the decade: the case with the largest return of the order, the rising cases, and ten decades up."""
     f = Film(H=c.H, L=10.0, side="support")
     t0 = f.half()
     o = lambda d: f.exact(np.exp((t0 + d * DECADE) / 2))[1]
     dip = interior_minimum(o, 0.5, 4.0, 15)
     top = interior_minimum(lambda d: -o(d), 2.8, 8.0, 27)
     ends, rises = [], []
-    for side in SIDES:
-        for L in CASES_L:
-            for r in CASES_RATIO:
-                for X in CASES_X:
-                    g = Film(H=c.H, ratio=r, L=L, X=X, side=side)
-                    h = g.half()
-                    v = [g.exact(np.exp((h + d * DECADE) / 2))[1] for d in np.arange(0.5, 6.1, 0.5)]
-                    rises.append((side, max(np.diff(v)) > 1e-6))
-                    ends.append(g.exact(np.exp((h + 10 * DECADE) / 2))[1])
+    for g in case_films(c.H):
+        h = g.half()
+        curve = g.order(np.linspace(h, g._range()[1], 600))       # from order 1/2 down to 0.02
+        back = curve - np.minimum.accumulate(curve)
+        rises.append((g.side, back.max() > 1e-4, float(curve[np.argmax(back)])))
+        ends.append(g.exact(np.exp((h + 10 * DECADE) / 2))[1])
     return dict(far_dip=dip[1], far_dip_at=dip[0], far_top=-top[1], far_top_at=top[0], far_end_max=max(ends),
-                far_rises_liquid=sum(b for s, b in rises if s == c.side), far_rises_support=sum(b for s, b in rises if s == "support"))
+                far_return_max=max((v for _, b, v in rises if b), default=0.0),
+                far_rises_liquid=sum(b for s, b, _ in rises if s == c.side),
+                far_rises_support=sum(b for s, b, _ in rises if s == "support"))
 
 
 def study_estimates(c):

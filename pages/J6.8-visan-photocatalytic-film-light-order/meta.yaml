@@ -23,8 +23,9 @@ reference:
   note: >
     Read from the page images (300 ppi): the recombination law and the orders (p. 5350), diffusion as another
     explanation (p. 5351), Eqs. 6-8 (p. 5353), Eqs. 10-14 (p. 5354), Eqs. 17 and 18, the porosity and the decay
-    length (p. 5355). Light through the support, the laminar channel, the saturating rate and the power-law
-    misfit are the page's own. No PDF and no page image is stored in the repository.
+    length (p. 5355). Light through the support, the numbers for the laminar channel, the saturating rate and the
+    power-law misfit are the page's own. The microreactor with a parabolic flow and a porous film on its wall is
+    described in the review (p. 5355, citing its reference 20). No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Visan, A.", "et al."]
@@ -37,7 +38,7 @@ origin_not_consulted:
     note: "Not on disk; the falling order with thickness is quoted as the review reports it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 136
+runtime_seconds: 165
 datasets:
   - check_values.csv
   - check_values_channel.csv
@@ -59,6 +60,7 @@ agreement: >
   follow from the balance that it states; with both repaired the formula equals the solved layer.
 
 caveats: >
-  The tortuosity, the channel, its length and the lit side are not printed and are CHOSEN or scanned. All routes share
+  The tortuosity and the channel's height and length are not printed and are CHOSEN or scanned; the review does not
+  name the lit side, and its Eq. 17 holds for light from the liquid. All routes share
   the assumptions: steady state, one coated wall, exponential light that is even over the film, equal
   concentration at the pore mouth, no diffusion along the flow. Nothing here says what caused a published order.
