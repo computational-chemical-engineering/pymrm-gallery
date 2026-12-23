@@ -5,11 +5,12 @@ the SPM at leading order and the SPMe at first order, applied to the gallery's
 own 1993 half-cell (`J3.4`), with the error scaling the asymptotics promise
 measured against the full model.
 
-**For the 1993 Li | TiS2 cell, one linear salt equation added to the single particle
-model lowers its voltage error against the full model from 12.14 <!-- claim: rms_spm_I1_mV --> mV to
+**For the 1993 Li | TiS2 cell, adding the ohmic drop of the electrolyte and one linear
+salt equation to the single particle model lowers its voltage error against the full
+model from 12.14 <!-- claim: rms_spm_I1_mV --> mV to
 0.0451 <!-- claim: rms_spme_I1_mV --> mV at `1` A/m², and what remains falls with the square of the
 current as the current goes to zero. This holds only while the salt concentration
-stays close to uniform: the group I L/(D F c_0) must be far below one, and it is
+stays close to uniform: the group I L/(D F c_0) (current times cell thickness over salt diffusivity, Faraday's constant and initial salt concentration) must be far below one, and it is
 1.04 <!-- claim: salt_group_at_I5 --> at `5` A/m² and 2.07 <!-- claim: salt_group_at_I10 --> at `10` A/m², where the error has grown to
 2.8 <!-- claim: rms_spme_I5_mV --> and 41 <!-- claim: rms_spme_I10_mV --> mV. The square law is the low-current limit on this cell, whose
 electrolyte properties are constant; the errors Marquis et al. print for their own cell
@@ -42,7 +43,7 @@ as validated against experiment.
 | SPMe voltage error, order of the lowest triple (`I = 0.5, 0.25, 0.125`) | 2.08 <!-- claim: spme_order_I05_I0125 --> | O(C_e²): order 2 as C_e → 0 |
 | SPMe order, higher triples | 2.18 <!-- claim: spme_order_I1_I025 -->, 2.41 <!-- claim: spme_order_I2_I05 -->, 2.78 <!-- claim: spme_order_I4_I1 --> | pre-asymptotic |
 | SPM / SPMe error at I = 1 A/m² | 12.14 <!-- claim: rms_spm_I1_mV --> mV / 0.0451 <!-- claim: rms_spme_I1_mV --> mV (factor 269 <!-- claim: ratio_spm_over_spme_I1 -->) | |
-| SPMe error at I = 5 and I = 10 A/m², outside the low-current range | 2.8 <!-- claim: rms_spme_I5_mV --> and 41 <!-- claim: rms_spme_I10_mV --> mV | condition I L/(D F c_0) ≪ 1 not met |
+| SPMe error at I = 5 and I = 10 A/m², RMS over `0.05 ≤ u ≤ 0.80` at the production time steps, outside the low-current range | 2.8 <!-- claim: rms_spme_I5_mV --> and 41 <!-- claim: rms_spme_I10_mV --> mV | condition I L/(D F c_0) ≪ 1 not met |
 | slopes of the paper's own Table IV errors (their cell) | not modelled here | SPMe 1.2 <!-- claim: table4_spme_slope_min --> to 1.5 <!-- claim: table4_spme_slope_max -->, SPM 1.0 <!-- claim: table4_spm_slope_min --> to 1.1 <!-- claim: table4_spm_slope_max --> |
 | steady SPMe operator against the closed-form quadratic, 24 + 48 cells | 0.000035 <!-- claim: spme_steady_op_rel_err -->, order 2.00 <!-- claim: spme_steady_op_order_min --> | exact solution |
 | SPMe electrolyte profile against the DFN, mid-discharge | 0.057 % <!-- claim: profile_dev_I1_frac --> of c_0 (I = 1), 1.4 % <!-- claim: profile_dev_I5_frac --> (I = 5) | |
@@ -82,7 +83,7 @@ strong as the terms it can see:
 ## What the page shows that neither paper does
 
 - The a-priori applicability conditions of Marquis Table VI, its five rows and the
-  one in its caption, evaluated for the 1993 cell. The caption's binds: I L/(D F c_0) ≪ 1.
+  last of the three in its caption, evaluated for the 1993 cell. The one from the caption binds: I L/(D F c_0) ≪ 1.
   The reduction holds at I = 1 (0.21 <!-- claim: salt_group_at_I1 -->), is at its limit near I = 5 (1.04 <!-- claim: salt_group_at_I5 -->) and
   fails at I = 10 (2.07 <!-- claim: salt_group_at_I10 -->) and 20. Of the five rows the tightest are
   C_e (0.15 <!-- claim: Ce_doyle_at_I10 --> at I = 10, 0.31 <!-- claim: Ce_at_I20 --> at I = 20) and
@@ -120,9 +121,9 @@ not be assumed on another cell. The cause is not known.
 - 2026-12-22: wrote the matrix ohmic drop as "\frac{I\delta_c}{2\sigma}", and computed it so in the
   reductions and in the DFN copy. The average over the electrode, which the page says
   every term is, gives `I δ_c/(3σ)`, as the paper's Eq. 48q prints. At this cell's
-  conductivity the term is nanovolts and no printed number moves.
+  conductivity the term is a few nanovolts per A/m² and no printed number moves.
 - 2026-12-22: said of Table VI "All five" conditions are evaluated and "The binding pair is
-  the first and the third". The table's caption adds a sixth, which binds: I L/(D F c_0) ≪ 1.
+  the first and the third". The table's caption adds three more, and the last of them binds: I L/(D F c_0) ≪ 1.
   It is 1.04 <!-- claim: salt_group_at_I5 --> at I = 5 and 2.07 <!-- claim: salt_group_at_I10 --> at I = 10, so the reduction is at its limit near I = 5
   and fails at I = 10, which the page called "marginal".
 - 2026-12-22: said "The orders, not the absolute mV values, are the transferable result". The

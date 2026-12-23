@@ -73,7 +73,7 @@ adds: >
   They are tested against J3.4's full model, copied unchanged, on the same grid with
   the same operators and parameter set, so the measured error is the reduction's
   error and nothing else's. The a-priori applicability conditions of their Table
-  VI, its five rows and the one in its caption, evaluated for the 1993 cell, say before
+  VI, its five rows and the last of the three in its caption, evaluated for the 1993 cell, say before
   any simulation that the reduction holds at `I = 1`, is at its limit near `I = 5`
   (I L/(D F c_0) = 1.04 <!-- claim: salt_group_at_I5 -->) and fails at `I = 10` (2.07 <!-- claim: salt_group_at_I10 -->) and `20`; the measured
   SPMe error is 2.8 <!-- claim: rms_spme_I5_mV --> mV at `I = 5` and 41 <!-- claim: rms_spme_I10_mV --> mV at `I = 10`. Of the five
@@ -123,7 +123,7 @@ caveats: >
   reconstruction), the SPMe's ohmic and diffusive corrections have exactly the
   right functional form, so its absolute accuracy here flatters the method
   compared with a cell whose properties vary with concentration. The order 2 is the
-  limit C_e -> 0 on this cell. Marquis et al. print no order, and their own Table IV
+  limit C_e -> 0 on this cell. Marquis et al. derive this order (their Eq. 49) but print no measured one, and their own Table IV
   gives slopes of 1.2 <!-- claim: table4_spme_slope_min --> to 1.5 <!-- claim: table4_spme_slope_max --> for the SPMe between `0.1 C` and `3 C`
   (1.0 <!-- claim: table4_spm_slope_min --> to 1.1 <!-- claim: table4_spm_slope_max --> for the SPM); the cause is not known. Do not assume that halving
   the current divides the SPMe error by four on another cell. The SPM's order 1 is close
