@@ -722,6 +722,20 @@
       "atol": 1e-05,
       "note": "the law's relative time error (t_law - t_exact)/t_exact at X = 0.9"
     },
+    "R5_relt_X0p3_fig8": {
+      "kind": "value",
+      "value": -0.09411324189689722,
+      "rtol": 0.0,
+      "atol": 1e-05,
+      "note": "the law's relative time error (t_law - t_exact)/t_exact at X = 0.3"
+    },
+    "R5_relt_X0p3_ramp100000": {
+      "kind": "value",
+      "value": -0.16761737934247703,
+      "rtol": 0.0,
+      "atol": 1e-05,
+      "note": "the law's relative time error (t_law - t_exact)/t_exact at X = 0.3"
+    },
     "R5_t_sigma3_fig7": {
       "kind": "value",
       "value": 0.19942496892892378,
@@ -1134,6 +1148,106 @@
     "R4_spread_diff_s3": [
       "2 F_p s^2 -> F_p s^2 in [24]"
     ],
+    "R5_dXmax_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_dXmax_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_dXmax_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_t_at_dXmax_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_t_X0p999_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_dXmax_ramp5000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_ramp5000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_ramp5000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_dXmax_ramp100000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_ramp100000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_ramp100000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_relt_X0p9_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_relt_X0p9_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_relt_X0p3_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_relt_X0p3_ramp100000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_sigma3_fig7": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_Xexact_at_sigma3_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_sigma3_fig8": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_Xexact_at_sigma3_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_margin_fast_ramp5000_minus_500": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_margin_slow_ramp500_minus_50": [
+      "slow ramp factor typed as 5000"
+    ],
     "v1_initial_rate_gap": [
       "2 F_p s^2 -> F_p s^2 in [24]"
     ],
@@ -1149,6 +1263,22 @@
     "v4_p1_raw_maxdev": [
       "2 F_p s^2 -> F_p s^2 in [24]",
       "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "v4_p2_rich_maxdev": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "v4_p2_raw_maxdev": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "v4_location_maxrel": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
     ],
     "R3_relt_X0p5_n1_s1": [
       "pellet shape factor F_p = 2 in place of 3 in the M2 scan",
@@ -1244,11 +1374,6 @@
     ],
     "R3_dXmax_grainFg3_s3": [
       "slab p_1 in place of p_3 in the law [37]"
-    ],
-    "v4_location_maxrel": [
-      "slab p_1 in place of p_3 in the law [37]",
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
     ],
     "R3_dXmax_n1_s0p3": [
       "slab p_1 in place of p_3 in the law [37]",
@@ -1372,92 +1497,11 @@
     "r3_peak_minus_1p5_n3": [
       "F_p V_p/A_p in place of V_p/A_p in [28]"
     ],
-    "R5_dXmax_fig7": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_at_dXmax_fig7": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_X0p999_fig7": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_dXmax_fig8": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_at_dXmax_fig8": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_X0p999_fig8": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_dXmax_ramp50": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
-    ],
-    "R5_t_at_dXmax_ramp50": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
-    ],
-    "R5_t_X0p999_ramp50": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
-    ],
-    "R5_dXmax_ramp5000": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_at_dXmax_ramp5000": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_X0p999_ramp5000": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_dXmax_ramp100000": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_at_dXmax_ramp100000": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_X0p999_ramp100000": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_relt_X0p9_fig8": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_relt_X0p9_ramp50": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
-    ],
     "R5_relt_X0p9_ramp5000": [
       "F_p V_p/A_p in place of V_p/A_p in [28]"
     ],
     "R5_relt_X0p9_ramp100000": [
       "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_sigma3_fig7": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_Xexact_at_sigma3_fig7": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_t_sigma3_fig8": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_Xexact_at_sigma3_fig8": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_margin_fast_ramp5000_minus_500": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]"
-    ],
-    "R5_margin_slow_ramp500_minus_50": [
-      "slow ramp factor typed as 5000"
-    ],
-    "v4_p2_rich_maxdev": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
-    ],
-    "v4_p2_raw_maxdev": [
-      "F_p V_p/A_p in place of V_p/A_p in [28]",
-      "slow ramp factor typed as 5000"
     ],
     "r5_Yvar_gap": [
       "Y on the boundary and on the kinetics",

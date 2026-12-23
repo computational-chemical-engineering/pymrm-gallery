@@ -3727,11 +3727,11 @@ models:
     title: "Sohn law of additive reaction times"
     description: >
       Sohn's law estimates the time a reacting pellet needs as the time without pore diffusion resistance plus the time
-      under diffusion control. For a nonporous pellet, the shrinking core, it is exact. For a porous isothermal sphere with
+      under diffusion control. For a nonporous pellet (the shrinking core) with an isothermal reaction of first order in the gas it is exact. For a porous isothermal sphere with
       first-order gas kinetics, no gas-film resistance and Erofeev solid kinetics it runs ahead of the exact conversion by up to
       0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3) over moduli from
-      0.3 to 10, at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at 1 as
-      the paper states. The page computes the exact porous pellet two ways with pymrm that share the grid and spatial
+      0.3 to 10, at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at 1, where
+      the paper places it. The page computes the exact porous pellet two ways with pymrm that share the grid and spatial
       operators, checked against independent shooting and Chebyshev values.
     section: B
     status: published
