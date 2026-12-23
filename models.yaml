@@ -4821,7 +4821,7 @@ models:
       where oxygen runs out at a finite contact time. In the rate set of Table 3 the larger loss of C2
       yield changes near 814 degrees C, for 70 % CH4 and 10 % O2 in isothermal plug flow at oxygen
       exhaustion: below it the direct oxidation of methane, above it the oxidation of ethane and ethylene.
-      The switch rests on the table's rate of ethylene oxidation, which the runs at 830 degrees C do not fix. Three of the five rate ratios that the paper quotes at one complete
+      The runs at 830 degrees C do not fix that temperature: three refits of similar error give 767 degrees C, 840 degrees C, or no change up to 955. Three of the five rate ratios that the paper quotes at one complete
       state do not follow from the table; for the first two the measured runs side with the table.
     section: C
     status: published

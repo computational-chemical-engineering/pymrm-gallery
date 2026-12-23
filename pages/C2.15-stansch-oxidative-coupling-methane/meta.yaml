@@ -57,8 +57,9 @@ agreement: >
   to these runs, so this is no independent test.
 
 caveats: >
-  The switch of the larger loss rests on the table's rate of ethylene oxidation, which the 830 C runs do not
-  fix: with steps 1 to 5 refitted, a rate 0.187 times as large, or none, fits them about as well.
+  The runs at 830 C do not fix the temperature at which the larger loss changes: with steps 1 to 5 refitted, the
+  printed rate of ethylene oxidation, 0.187 times that rate, or none give similar errors (0.093, 0.098, 0.105) and a
+  change at 767 C, at 840 C, or none up to 955 C. A slower step 5 moves it more than a slower step 6.
   Isothermal at the printed hot-spot temperature; the measured temperature profiles are not printed. The total
   pressure, the exponent of Eq. 13, the gas volume and the carbon basis of Fig. 4 are CHOSEN. Eq. 12 is used with
   the CO2 pressure and enthalpy in its last term. Thresholds were set with trial values known.

@@ -30,12 +30,11 @@
 # oxygen. The same oxygen also burns methane, ethane and ethylene. Stansch, Mleczko and Baerns measured this
 # over La2O3/CaO and fitted a rate for each of ten reactions.
 #
-# **In the rate equations of Stansch, Mleczko and Baerns (1997) for coupling methane to ethane and ethylene, the
-# main loss of C2 yield changes near 814 °C: direct oxidation of methane below it, oxidation of the products above
-# it.** Halving the first raises the yield by 4.3 points at 750 °C and 0.5 at 900 °C; halving the second by 0.3
-# and 3.9. The change rests on the oxidation rate of ethylene, which the runs at 830 °C do not fix. At a fifth of
-# that rate a refit does about as well and the change moves to 840 °C; without it methane oxidation dominates up
-# to 955 °C. Calculated for 70 % CH4, 10 % O2, isothermal, 1 atm, to oxygen exhaustion.
+# **In the rate equations of Stansch, Mleczko and Baerns (1997), the main loss of C2 yield (methane fed that ends as
+# ethane or ethylene) changes near 814 °C: direct oxidation of methane below it, oxidation of ethane (to ethylene) and
+# of ethylene (to CO) above it.** Halving the first adds 4.3 points at 750 °C and 0.5 at 900 °C; halving the second
+# adds 0.3 and 3.9. The six runs at 830 °C do not fix that temperature: three refits of similar error give 767 °C,
+# 840 °C, or no change up to 955 °C. Calculated for 70 % CH4, 10 % O2, isothermal, 1 atm, to oxygen exhaustion.
 #
 # Take the constants from Table 3 and not from the rate ratios on p. 2576: three of the five do not follow from
 # the table (0.49, 0.16 and 2616 against 5, 42 and 230), and for the first two the measured runs side with the
@@ -310,6 +309,10 @@ say("Over the <<n:d>> cases of this table the crossing lies between <<lo:.1f>> a
     "Step 6 alone in the table's set crosses at <<y:.1f>> °C.",
     n=len(B["crossings"]), m=sum(r[1] for r in B["crossings"]), lo=B["T_low"], hi=B["T_high"], x=B["T_6alone_slow"], u=B["T_nd1_k"],
     v=B["T_nd1_13"], y=B["T_6alone"])
+say("**The change does not rest on one rate.** With the other rates as in Table 3 and one of them slowed, steps 1 and 3 against steps 5 and 6 cross at <<a:.0f>> °C with step 6 at <<f:.3f>> times its rate, "
+    "at <<b:.0f>> °C with step 5 at <<f:.3f>> times its rate, and at <<c:.0f>> °C with step 6 at <<g:.2f>> times its rate, against <<t:.0f>> °C in the table. "
+    "A slower step 5 moves the change by <<d:.0f>> °C and a slower step 6 by <<e:.0f>> °C; the change remains at <<g:.2f>> times the rate of step 6 and is gone only when step 6 is switched off (above).",
+    a=B["T_s6_slow"], b=B["T_s5_slow"], c=B["T_s6_tiny"], f=C0.slow6, g=C0.tiny6, t=B["T_cross"], d=B["T_s5_slow"] - B["T_cross"], e=B["T_s6_slow"] - B["T_cross"])
 
 # %% [markdown]
 # ### R2. Do the measured runs support the rate set?
@@ -357,16 +360,19 @@ for (lab, T), e in ERR.items():
     print(f"{lab:<36} {T:4d} " + " ".join(f"{e[q]:8.3f}" for q in M.QUANT))
 _o = DATA["fig2"].query("quantity == 'X_O2' and T_C == 830 and contact_time_kg_s_m3 < 8.07").sort_values("contact_time_kg_s_m3").iloc[-1]
 say("**At 830 °C Table 3 gives the ethane yield within <<a:.3f>> and the methane conversion within <<b:.3f>> on average,** inside the paper's own average "
-    "errors of 16 % and 15 % (p. 2573). **Three misses belong next to that.** CO and CO2 are off by <<co:.3f>> and <<co2:.3f>> on average, where the paper prints 14 % for CO2 and, for integral runs, 14 % for CO. The yield of ethylene plus higher hydrocarbons is <<c:.3f>> too low on average, where the paper says "
+    "errors of 16 % and 15 % (p. 2573). **Three misses belong next to that.** CO and CO2 are off by <<co:.3f>> and <<co2:.3f>> on average, where the paper prints 14 % for CO2 and, for integral runs, 14 % for CO (its conclusions say an average relative error of less than 22 % for integral data, for conversions and for yields of C2 and carbon oxides, p. 2577). The yield of ethylene plus higher hydrocarbons is <<c:.3f>> too low on average, where the paper says "
     "that most of its ethylene predictions were within 20 %. At 700 °C ethane is off by <<d:.3f>> and methane by <<e:.3f>>, outside the paper's averages: <<k:d>> of the 2 "
     "rules is met there. The oxygen conversion calculated for 700 °C is <<q1:.2f>> and <<q2:.2f>> times the measured one at the two shortest contact times and <<q4:.2f>> to <<q6:.2f>> times at the three longest: "
     "the calculated curve starts too low and keeps rising too long. At 830 °C the oxygen of the rate set is gone at <<x:.1f>> kg s/m³, where the measured conversion at <<xm:.2f>> kg s/m³ is <<xo:.0f>> %. "
     "Uniform temperature is the page's assumption and may contribute to these gaps; the profiles are not printed.",
     a=B["c11_ethane"], b=B["c11_methane"], c=B["c12_ethylene"], d=B["c11b_ethane"], e=B["c11b_methane"], k=B["c11b_met"], x=B["x_ex_830"], xm=_o.contact_time_kg_s_m3, xo=_o.value_pct,
     co=B["co_830"], co2=B["co2_830"], q1=B["xo2_700"][0], q2=B["xo2_700"][1], q4=B["xo2_700"][3], q6=B["xo2_700"][5])
-say("**The paper gives a reason of its own for 700 to 750 °C.** Fitted per temperature to the differential runs, the order of oxygen adsorption in step 2 is 0.65 at 750 °C and 1.0 at 700 °C; the 0.40 of Table 3 "
-    "comes from the many runs above 800 °C (p. 2576). With 0.65 at 750 °C and the other constants kept, the two gains of R1 are <<a:.1f>> and <<b:.1f>> points instead of <<a0:.1f>> and <<b0:.1f>>: in this check "
-    "the ranking holds, the size does not.", a=B["order_gain_a"], b=B["order_gain_b"], a0=B["gain_a_750"], b0=B["gain_b_750"])
+say("**The paper gives other orders of oxygen for 700 and 750 °C.** Fitted per temperature to the differential runs, the order of oxygen adsorption in step 2 is 0.65 at 750 °C and 1.0 at 700 °C; the 0.40 of Table 3 "
+    "comes from the many runs above 800 °C (p. 2576). Whether this causes the gaps at 700 °C is not established. With 0.65 at 750 °C and the other constants kept, the two gains of R1 are <<a:.1f>> and <<b:.1f>> points "
+    "instead of <<a0:.1f>> and <<b0:.1f>>. Changing the order alone also slows the coupling: with step 2 kept at its Table 3 rate at <<q0:.0f>> to <<q1:.0f>> kPa of O2 the gains are <<ka0:.1f>> to <<ka1:.1f>> and "
+    "<<kb0:.1f>> to <<kb1:.1f>> points, close to the table's. So the size is no estimate of the true one; the ranking holds.",
+    a=B["order_gain_a"], b=B["order_gain_b"], a0=B["gain_a_750"], b0=B["gain_b_750"], q0=min(C0.keep_kpa), q1=max(C0.keep_kpa),
+    ka0=B["order_keep_a"][0], ka1=B["order_keep_a"][1], kb0=B["order_keep_b"][0], kb1=B["order_keep_b"][1])
 say("**With the other nine rates as printed, one factor on ethylene oxidation (step 6) fits the 830 °C runs better than the table does:** <<f:.3f>> times the printed rate brings the mean error over methane "
     "conversion and the four carbon yields from <<m0:.3f>> to <<m1:.3f>>. The runs therefore do not single out Table 3. This is why the crossing was computed with a slower step 6 as well "
     "(<<t:.1f>> °C).", f=B["fit6_factor"], m0=B["mean5_830"], m1=B["fit6_error"], t=B["crossings"][9][2])
@@ -380,7 +386,7 @@ say("**With the other nine rates as printed, no ethylene oxidation at all fits b
     g=B["noswitch_margin"], t=B["noswitch_at"])
 say("**With the other rates free the runs do not decide.** If steps 1 to 5 are refitted too, by one factor each to the same six runs, the mean error is <<a:.3f>> with step 6 as printed, <<b:.3f>> with <<f:.3f>> times "
     "that rate and <<c:.3f>> without it. The crossing is then at <<ta:.0f>> °C, at <<tb:.0f>> °C, or absent between 700 and 955 °C. These sets test how much freedom the runs leave; they are not proposed as better "
-    "kinetics (one factor of each lies near 0.03, the lower limit of the search). They are the best of a few simplex searches (`joint_refit`), so each error is an upper bound. Table 3 rests on more than these runs: the authors "
+    "kinetics (one factor of each lies near 0.03, the lower limit of the search). They are the best of a few simplex searches (`joint_refit`), so each error is an upper bound. The notebook takes the fitted factors from `REFIT` and recomputes errors and crossings; it does not repeat the search. Table 3 rests on more than these runs: the authors "
     "also studied \"the conversion of ethane and ethylene under OCM conditions\" (p. 2572). None of Figs. 2 to 7 shows ethane or ethylene fed with oxygen.",
     a=B["refit_printed"], b=B["refit_slow"], c=B["refit_off"], f=C0.slow6, ta=B["refit_T_printed"], tb=B["refit_T_slow"])
 _d830 = DATA["fig2"].copy()
@@ -507,8 +513,9 @@ say("**The size of the coupling rate.** At 800 °C in Fig. 6 the table gives <<a
     **{n: fn(_R[lab][k][0] for k in (("fig5", "R_C2+", 700), ("fig6", "R_C2+", 700))) for n, fn, lab in
        (("c", min, ("inlet", 0.0)), ("d", max, ("inlet", 0.0)), ("e", min, ("to X_O2 = 0.35", 0.35)), ("f", max, ("to X_O2 = 0.35", 0.35)))})
 say("**At 700 °C the measured runs do not agree with each other either.** The first point of Fig. 2 (70 % CH4, 10 % O2, <<x:.0f>> % oxygen conversion) corresponds to mean rates of <<a:.3f>> mol/(kg s) for C2 and <<b:.2f>> for "
-    "COx; Fig. 6 gives <<c:.3f>> and <<d:.2f>> at 70 kPa CH4 and <<p:.1f>> kPa O2. That is a factor <<f:.1f>> and <<g:.1f>>. Table 3 lies between the two, with <<h:.3f>> and <<i:.2f>> as means up to the same oxygen conversion. The cause is "
-    "not established.", x=B["first_x_o2"], a=B["fig2_c2"], b=B["fig2_cox"], c=B["fig6_c2"], d=B["fig6_cox"], p=B["fig6_p"], f=B["fig2_over_fig6"], g=B["fig2_over_fig6_cox"], h=B["table_c2"], i=B["table_cox"])
+    "COx; Fig. 6 gives <<c:.3f>> and <<d:.2f>> at 70 kPa CH4 and <<p:.1f>> kPa O2. That is a factor <<f:.1f>> and <<g:.1f>>, with the rates of Fig. 2 taken at the mean <<tm:.2f>> kg s/m³ of the six markers of the run (read at <<t0:.2f>> to <<t1:.2f>>; reading error about 0.1). "
+    "Table 3 lies between the two, with <<h:.3f>> and <<i:.2f>> as means up to the same oxygen conversion. The total pressure of the run is chosen (<<pt:.0f>> kPa), and the factor depends on it. The cause is "
+    "not established.", x=B["first_x_o2"], tm=B["fig2_tau"], t0=B["fig2_tau_min"], t1=B["fig2_tau_max"], pt=C0.P / 1e3, a=B["fig2_c2"], b=B["fig2_cox"], c=B["fig6_c2"], d=B["fig6_cox"], p=B["fig6_p"], f=B["fig2_over_fig6"], g=B["fig2_over_fig6_cox"], h=B["table_c2"], i=B["table_cox"])
 print("other values that the text prints differently from Table 3 (scores in the table of R2): Ea of steps 1 and 3 exchanged (p. 2576: 48 for CO, 68 for CO2);")
 print("CO2 adsorption enthalpy of step 2 as -182 instead of -186 kJ/mol (p. 2577)")
 
@@ -643,6 +650,7 @@ SPEC = [  # (name, kind, options)
     ("T_cross", "value", V(1e-5)), ("c19_low", "bound", dict(min=780, max=850, basis=CH, note="C, listed alternatives")),
     ("c19_high", "bound", dict(min=780, max=850, basis=CH, note="C, listed alternatives")), ("T_low", "value", V(1e-4)), ("T_high", "value", V(1e-4)),
     ("T_6alone", "value", V(1e-4)),
+    ("T_s6_slow", "value", V(1e-4)), ("T_s5_slow", "value", V(1e-4)), ("T_s6_tiny", "value", V(1e-4)),
     ("c19_extra_inside", "exact", dict(margin=B["c19_extra_margin"], min_margin=1.0, note="RECORDED MISS: further alternatives inside 780 to 850 C, of 9")),
     ("c20_kpa", "bound", dict(max=1.15, basis=CH, note="reconstruction")), ("c21_exchange", "bound", dict(max=0.05, basis=CH, note="reconstruction")),
     ("c22_best", "bound", dict(min=3, basis=CH, note="1458 readings")), ("c23_ethane", "bound", dict(min=0.16, basis=CH, note="kPa slip, DIGITISED Fig. 2")),
@@ -664,7 +672,7 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(D0[name]), **opt)
 claims.bound("carbon_fv", B["carbon"], max=1e-10, basis="identity", structural=True, note="carbon flow constant along the pymrm solution")
 claims.bound("elements", _el, max=0.0, basis="identity", structural=True, note="C, H and O balance of the ten reactions")
-for lit, name in (("814", "T_cross"), ("4.3", "gain_a_750"), ("0.5", "gain_a_900"), ("0.3", "gain_b_750"), ("3.9", "gain_b_900"), ("840", "refit_T_slow"),
+for lit, name in (("814", "T_cross"), ("767", "refit_T_printed"), ("0.19", "fit6_factor"), ("4.3", "gain_a_750"), ("0.5", "gain_a_900"), ("0.3", "gain_b_750"), ("3.9", "gain_b_900"), ("840", "refit_T_slow"),
                   ("0.49", "r5_r2"), ("0.16", "r6_r2"), ("2616", "r6_r8")):
     claims.says(lit, name)
 assert 766 <= B["T_low"] and B["T_high"] <= 866
@@ -745,12 +753,22 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **Take the constants from Table 3**, not from the ratios on p. 2576. Use CO2 in the last term of Eq. 12, exponent 2 in Eq. 13, pressures in Pa and $k_{0,2}$ per Pa.
 # - **Another feed or temperature:** `StanschPlugFlow(Kinetics(), T_C, feed, length).solve()` gives the profiles; `c2_exhaustion(kin, T_C, feed)` the yield at exhaustion. Stay within
 #   Table 2 (700 to 955 °C, 10 to 95 kPa CH4, 1 to 20 kPa O2, contact time 0.76 to 250 kg s/m³) and feed more methane than oxygen: `c2_exhaustion` needs oxygen to run out first.
-#   It does not check the contact time, which lean feeds at 700 to 720 °C can exceed; `OxygenMarch(kin, T_C, feed).exhaust().x_ex` gives it. Ethane in the feed is counted in the yield.
+#   It does not check the contact time: the paragraph below this list says where feeds pass the limit, and `OxygenMarch(kin, T_C, feed).exhaust().x_ex` gives it. Ethane in the feed is counted in the yield.
 # - **Another catalyst:** pass changed constants or factors to `Kinetics` and compare `c2_exhaustion` with each group halved; `crossing` gives the
 #   temperature of the switch and raises when there is none.
 # - **For ethylene** treat the set with care: it underpredicts the 830 °C runs. A slower step 6 fits them better if the other rates are kept, but those runs do not fix step 6.
 # - **Related pages:** `C2.10` and `C2.11` (selective oxidation, where the product burns too), `C2.13` (oxidation kinetics in a plug flow), `C2.8` (many species in one plug flow), `D3.5` and `D3.8` (reactors
 #   with selectivity problems).
+
+# %%
+_lim = 250.0                                   # longest contact time of Table 2, kg s/m3
+_fd = lambda m, o: {"CH4": m, "O2": o, "N2": 1 - m - o}
+_TL = [M.contact_limit_T(K0, _fd(m, o), limit=_lim) for m, o in ((0.2, 0.19), (0.1, 0.095), (0.4, 0.19), (0.7, 0.19))]
+say("**Contact time.** `c2_exhaustion` does not check it. Table 2 reaches <<lim:.0f>> kg s/m³, and feeds with much oxygen pass that below about <<t0:.0f>> °C: "
+    "20 % CH4 with 19 % O2 needs <<x0:.0f>> kg s/m³ at 750 °C and is within it only above <<t0:.0f>> °C; the temperatures are <<t1:.0f>> °C for 10 % CH4 with 9.5 % O2, "
+    "<<t2:.0f>> °C for 40 % with 19 % and <<t3:.0f>> °C for 70 % with 19 %. A lean feed, 10 % CH4 with 1 % O2, needs <<xl:.0f>> kg s/m³ at 700 °C.",
+    lim=_lim, t0=_TL[0], t1=_TL[1], t2=_TL[2], t3=_TL[3], x0=M.OxygenMarch(K0, 750.0, _fd(0.2, 0.19)).exhaust().x_ex,
+    xl=M.OxygenMarch(K0, 700.0, _fd(0.1, 0.01)).exhaust().x_ex)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

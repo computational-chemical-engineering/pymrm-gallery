@@ -212,7 +212,7 @@
     },
     "fig2_over_fig6": {
       "kind": "value",
-      "value": 3.8823080723001078,
+      "value": 3.640942729242557,
       "rtol": 1e-06
     },
     "conv_c2h6": {
@@ -484,6 +484,21 @@
       "value": 841.5246225027003,
       "rtol": 0.0001
     },
+    "T_s6_slow": {
+      "kind": "value",
+      "value": 841.5956085785095,
+      "rtol": 0.0001
+    },
+    "T_s5_slow": {
+      "kind": "value",
+      "value": 884.8178391802376,
+      "rtol": 0.0001
+    },
+    "T_s6_tiny": {
+      "kind": "value",
+      "value": 894.2011383339146,
+      "rtol": 0.0001
+    },
     "c19_extra_inside": {
       "kind": "exact",
       "value": 6,
@@ -553,6 +568,12 @@
   "quoted": {
     "T_cross": [
       "814"
+    ],
+    "refit_T_printed": [
+      "767"
+    ],
+    "fit6_factor": [
+      "0.19"
     ],
     "gain_a_750": [
       "4.3"
@@ -902,6 +923,18 @@
       "steps 1 and 3 x 1.35"
     ],
     "T_6alone": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "T_s6_slow": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "T_s5_slow": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "T_s6_tiny": [
       "steps 1 and 3 x 0.3",
       "steps 1 and 3 x 1.35"
     ],
