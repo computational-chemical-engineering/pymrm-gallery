@@ -511,6 +511,36 @@
       "value": 360.3229487828896,
       "rtol": 0.0001
     },
+    "t_eq25_net": {
+      "kind": "value",
+      "value": 0.003993273015765811,
+      "rtol": 1e-05
+    },
+    "n95_K_O": {
+      "kind": "value",
+      "value": 217557.26697785294,
+      "rtol": 1e-05
+    },
+    "n95_V": {
+      "kind": "value",
+      "value": 0.7759594615472545,
+      "rtol": 1e-05
+    },
+    "hand_offset_min": {
+      "kind": "value",
+      "value": 0.012581701506987272,
+      "rtol": 0.001
+    },
+    "hand_offset_max": {
+      "kind": "value",
+      "value": 0.013184027077951332,
+      "rtol": 0.001
+    },
+    "hand_vm_percent": {
+      "kind": "value",
+      "value": 2.302666584308266,
+      "rtol": 0.001
+    },
     "a11_identity": {
       "kind": "bound",
       "value": 4.440892098500626e-16,
@@ -547,7 +577,20 @@
       "note": "central differences"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "edge_full_lo": [
+      "166"
+    ],
+    "edge_full_hi": [
+      "417"
+    ],
+    "edge_a11_lo": [
+      "193"
+    ],
+    "edge_a11_hi": [
+      "564"
+    ]
+  },
   "breaks": {
     "c1_factor": [
       "k_phi of the 1991 paper"
@@ -767,6 +810,9 @@
       "k_P 2 % higher",
       "eps_w 0.285 instead of 0.28"
     ],
+    "t_eq25_net": [
+      "pD of water-oxygen doubled"
+    ],
     "c16_rms": [
       "kappa = 0.07 S/cm (1991 fit)",
       "cathode a i0 ten times larger"
@@ -854,12 +900,27 @@
     "regularisation_dV": [
       "d = 1e-3 against 1e-4"
     ],
+    "n95_K_O": [
+      "oxygen Henry constant of Table II at 95 C instead of Eq. 30"
+    ],
+    "n95_V": [
+      "oxygen Henry constant of Table II at 95 C instead of Eq. 30"
+    ],
+    "hand_offset_min": [
+      "eps_m left out of the hand formula, layers as l_c of membrane"
+    ],
+    "hand_offset_max": [
+      "eps_m left out of the hand formula, layers as l_c of membrane"
+    ],
+    "hand_vm_percent": [
+      "eps_m left out of the hand formula, layers as l_c of membrane"
+    ],
     "jacobian_error": [
       "dr/dc left out of the Jacobian"
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 30,
+    "recorded": 30
   }
 }
