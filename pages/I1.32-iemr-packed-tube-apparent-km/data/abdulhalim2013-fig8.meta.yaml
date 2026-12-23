@@ -1,0 +1,36 @@
+dataset_id: abdulhalim2013-fig8
+title: "Fig. 8: apparent Michaelis constants against flow rate, GA and ERY"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors: ["Abdul Halim, A.", "Szita, N.", "Baganz, F."]
+  year: 2013
+  title: "Characterization and multi-step transketolase-omega-transaminase bioconversions in an immobilized enzyme microreactor (IEMR) with packed tube"
+  container: "Journal of Biotechnology 168, 567-575"
+  doi: 10.1016/j.jbiotec.2013.09.001
+  access: >
+    Open access (CC BY, footnote on p. 567). PDF held outside the repository; no PDF and no page image is stored here.
+  licence: "CC BY"
+acquisition:
+  method: digitised
+  figure: "Fig. 8, journal page 573"
+  resolution: "600 ppi rendering"
+  tool: "pdftoppm and the planner's script in the build notes (gallery-p-notes/i132_data/), not in the repository"
+  procedure: >
+    Plot frame from the longest straight runs (x 0 to 30 uL/min, y 0 to 150 mM). Marker centre is the middle of the bounding box of each
+    circle. The points at 30 uL/min lie on the frame; their abscissa is set to 30.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: "2026-12-23"
+  estimated_error: "0.3 mM (2 px); the digits beyond that are kept so that the check table can be matched"
+conditions: "2 to 30 uL/min; feeds as in Fig. 6"
+notes: "The paper's own fitted constants (slopes of Fig. 7), not measurements."
+columns:
+  - {name: flow_uL_per_min, unit: uL/min, description: "flow rate"}
+  - {name: substrate, unit: "-", description: "GA (transketolase) or ERY (transaminase)"}
+  - {name: km_app_mM, unit: mM, description: "apparent Michaelis constant"}
+use: "The change that a film would have to give (R1, R2), and the test of the repeated fit (R3)."
+redistribution_basis: >
+  Open access under CC BY; numerical values are facts (Feist, 1991; Art. 15n Auteurswet, DSM Art. 3). No figure or page
+  image is reproduced.

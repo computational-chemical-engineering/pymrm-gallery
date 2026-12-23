@@ -10531,6 +10531,42 @@ models:
       common shift and compares three layouts. Mixed tanks stand for plates and are CHOSEN.
     related: [J1.13, J1.9, J1.11, I1.7, J1.10, A2.4]
 
+  - id: I1.32
+    slug: iemr-packed-tube-apparent-km
+    title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
+    description: >
+      A packed-tube immobilised enzyme microreactor whose apparent Michaelis constants fall with the flow rate, by 47.9 <!-- claim: printed_GA --> mM for a
+      transketolase and by 93.9 <!-- claim: printed_ERY --> mM for a transaminase from the lowest to the highest flow rate. The paper suggests a liquid film
+      around the beads and asks for further investigation. A bed-and-bead model gives 0.2 <!-- claim: film_GA_change --> mM for the first enzyme with a textbook
+      film coefficient, and a film that gives the first enzyme its change gives the second 0.4 <!-- claim: same_ERY_scaled --> mM. The page also fits all 40
+      digitised conversions with other descriptions that have one Michaelis constant per enzyme. The cause of the trend is not established.
+    section: I
+    status: planned
+    tier: T3
+    priority: P3
+    structures: [S3, S8]
+    # note: the catalogue line (docs/catalog-extension-2026-12.yaml, I1 table) gives S4+S3; nothing
+    # on the page is transient (the reactor and the Lilly-Hornby relation are steady state), and the
+    # bead is resolved inside the bed, which is S8.
+    phases: [liquid-solid]
+    predicts:
+      - apparent Michaelis constant of a packed immobilised-enzyme bed, fitted as the Lilly-Hornby slope
+      - film and intraparticle contribution to that constant over a flow range
+      - the change of the second enzyme's constant under the film that gives the first its change
+    pymrm_api: [ConvFluxTVD, construct_grad, construct_div, construct_coefficient_matrix, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Abdul Halim, A.", "Szita, N.", "Baganz, F."]
+      year: 2013
+      container: "Journal of Biotechnology 168, 567-575"
+      doi: 10.1016/j.jbiotec.2013.09.001
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). The Fig. 7 abscissa is -ln(1-f)
+      though labelled ln(1-f), and C/Q is a concentration as C times the tube volume over Q.
+      Voidage, diffusivities, bead porosity and the Michaelis constants of the co-substrates are not
+      printed and are chosen or scanned. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 571).
+    related: [J4.6, A3.4, B1.4, D1.4]
+
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
     title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and what a film coefficient misses along a laminar tube"
