@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Axial dispersion and kLa in tall bubble columns (Deckwer, Burckhart and Zoll, 1974)"
-# description: "Deckwer, Burckhart and Zoll fitted a liquid axial dispersion model to oxygen profiles in two tall bubble columns to obtain kLa. At their water run with low gas and high liquid flow, a constant gas composition gives a kLa 17 % low and one linear in height 6 % low, against a coupled liquid and gas model solved with pymrm. The page also recomputes the effect of the dispersion coefficient and of a plug-flow evaluation."
+# description: "Deckwer, Burckhart and Zoll fitted a liquid axial dispersion model to oxygen profiles in two tall bubble columns to obtain kLa. At their water run in the 15 cm column with low gas and high liquid flow, a constant gas composition gives a kLa 17 % low and one linear in height 6 % low, against a coupled liquid and gas model solved with pymrm. The page also recomputes the effect of the dispersion coefficient and of a plug-flow evaluation."
 # categories: [sec:F, struct:S7, struct:S4, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-23
 # ---
@@ -27,19 +27,16 @@
 # **Catalog ID:** `F2.1` · **Structures:** `S7` (gas-liquid coupling), `S4` (1-D convection,
 # dispersion and exchange) · **Tier:** T1
 #
-# **At the tap-water run of Deckwer, Burckhart and Zoll (1974) with low gas and high liquid
-# flow in a 15 cm bubble column, fitting the volumetric mass-transfer coefficient $k_La$ with a
-# constant gas composition gives 0.831 of the value put into a coupled liquid and gas model,
-# and with a composition linear in height 0.943.** The paper itself concludes that neglecting
-# the variation of the gas composition "is not justified" at such flows and changes to the
-# linear form; this page adds the size of the error, which for the constant composition is
-# larger than the 14.6 % scatter of the paper's own $k_La$ correlation. With the liquid
-# dispersion coefficient wrong by a factor 2 at every run, a harder test than the paper's
-# statement about its own runs, $k_La$ stays within the paper's 3 per cent in 17 of 20 cases.
-# A plug-flow (NTU) evaluation is within 20 per cent in the paper's Fig. 11, but dispersion
-# alone makes it more than 20 per cent low at a low liquid flow (0.8 m³/h). All profiles are
-# computed at the paper's operating points with its correlations; its measured profiles are
-# not refitted.
+# **Deckwer, Burckhart and Zoll (1974) fitted the volumetric mass-transfer coefficient $k_La$ to
+# oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column with low gas
+# and high liquid flow, such a fit returns 0.831 of the $k_La$ put into a coupled liquid and gas model
+# when the gas composition is taken as constant, and 0.943 when it is linear in height.** The paper
+# itself concludes that neglecting the variation of the gas composition "is not justified" at such
+# flows, changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
+# page adds the error that each form leaves against the coupled model, which the paper does not solve.
+# At three water runs in the 20 cm column the constant composition gives 0.931 to 0.987, within the
+# scatter of the paper's $k_La$ correlation for that column. All profiles are computed at the paper's
+# operating points with its correlations; its measured profiles are not refitted.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -751,8 +748,9 @@ plt.show()
 # BC II, desorption into nitrogen. To isolate dispersion, the gas is taken to stay free of
 # oxygen ($c^* = 0$): the closed-vessel outlet $c(1)/c_0$ is then free of $H$ and of the
 # feed. The two-point NTU evaluation infers $\mathrm{St}_{\mathrm{NTU}} = \ln(c_0/c(1))$;
-# its ratio to the dispersion model's St is the error due to dispersion alone, not that of a
-# real run, where the gas takes up oxygen (R4 gives that for the water run of Fig. 10). The
+# its ratio to the dispersion model's St is the error due to dispersion alone. In a real run the
+# gas takes up oxygen, and the formula, which takes $c^* = 0$, is further off (R4, for the water
+# run of Fig. 10). The
 # stirred-tank two-point evaluation infers $\mathrm{St}_{\mathrm{CSTR}} = (c_0 -
 # c(1))/c(1)$. Fig. 11 draws the BC II correlation and a dashed NTU line; their ratio is
 # read at six gas velocities. The paper prints neither the liquid flow of its NTU runs nor
@@ -1013,9 +1011,9 @@ print(f"The extreme case of the paper's ranges (BC II water, uG {CORNER['uG']:g}
       f"{CORNER['VL']:g} m3/h): Delta y_t {R4['s3_dyt_corner'][0]:.3f}, eq. 7 gain "
       f"{100 * R4['s3_eq7_gain_corner'][0]:.1f} %; {100 * R4['s3_eq7_gain_corner_ptop'][0]:.1f} % "
       "with n_G0 at the top pressure.")
-print(f"NTU at the BC II water run of Fig. 10: ln(c0/c(1)) with the coupled outlet is "
+print(f"NTU formula for c* = 0 at the BC II water run of Fig. 10: with the coupled outlet it gives "
       f"{R4['s2_ntu_ratio_coupled_H2O'][0]:.2f} of the St of the run, against "
-      f"{R3['s2_ntu_ratio_printed_H2O'][0]:.3f} with c* = 0.")
+      f"{R3['s2_ntu_ratio_printed_H2O'][0]:.3f} from dispersion alone.")
 print(f"Constant-y bias beyond the Table 1 scatter at {R4['s3_count_cy_beyond_scatter'][0]} of 4 "
       f"points; eq. 7 bias beyond it at {R4['s3_count_e7_beyond_scatter'][0]}.")
 print(f"BC II, uG 0.53 cm/s: the constant-y bias crosses the 14.6 % scatter "
@@ -1222,8 +1220,8 @@ print(f"S2, plug flow (NTU), BC II, c* = 0: St ratio {R3['s2_ntu_ratio_VL0p8_min
       f"of 12 cases within 20 %), {R3['s2_ntu_ratio_VL2p5_min'][0]:.3f} to "
       f"{R3['s2_ntu_ratio_VL2p5_max'][0]:.3f} at 2.5; Fig. 11's own ratio "
       f"{R3['s2_fig11_ratio_min'][0]:.3f} to {R3['s2_fig11_ratio_max'][0]:.3f}. "
-      f"Stirred tank: at least {R3['s2_cstr_ratio_min'][0]:.2f} times the dispersion St. With the "
-      f"coupled outlet the NTU ratio of the Fig. 10 water run is {R4['s2_ntu_ratio_coupled_H2O'][0]:.2f}.")
+      f"Stirred tank: at least {R3['s2_cstr_ratio_min'][0]:.2f} times the dispersion St. The "
+      f"same formula on the coupled outlet of the Fig. 10 water run gives {R4['s2_ntu_ratio_coupled_H2O'][0]:.2f}.")
 print("S3, gas phase, against the coupled model: constant-y St ratios "
       + ", ".join(f"{R4[f's3_fit_cy_{t}'][0]:.3f}" for t in R4_TAG.values())
       + "; eq. 7 " + ", ".join(f"{R4[f's3_fit_e7_{t}'][0]:.3f}" for t in R4_TAG.values())
@@ -1233,13 +1231,13 @@ print("S3, gas phase, against the coupled model: constant-y St ratios "
 # %% [markdown]
 # **Reading the numbers.** S1: with $D$ wrong by a factor 2 at every point, a harder test than
 # the paper's statement about its own runs, St stays within 3 per cent in most of the cases.
-# It does not at the Fig. 9 BC I points, where St is large and the liquid is close to
+# It does not at the Fig. 9 BC I water and Na₂SO₄ points with $D$ doubled, where St is large and the liquid is close to
 # saturation over most of the column, and once at the Fig. 10 BC I point at the lower liquid
 # flow with $D$ halved. $D$ is above 100 cm²/s there, so S1's threshold is not what decides
 # it: the port positions and St are. S2 holds for Fig. 11 as drawn; at the liquid flow of
 # Fig. 9 dispersion alone puts the NTU evaluation more than 20 per cent low, and beyond the
-# Table 1 scatter. S3 is the paper's own conclusion, here with a size: against the coupled
-# model the constant-$y$ evaluation is low by more than the scatter at the BC II water point of
+# Table 1 scatter. S3 is the paper's own conclusion, with its own size for the gain (up
+# to 20 per cent); new here is the error against the coupled model: the constant-$y$ evaluation is low by more than the scatter at the BC II water point of
 # Fig. 10 (at the highest liquid flows by a margin smaller than a 5 % change of
 # $c^*_{\mathrm{sat}}$ moves it), and eq. 7 brings it back within. At the BC I points the
 # constant-$y$ evaluation stays within the scatter. The scatter is a mean deviation of single
@@ -1252,8 +1250,8 @@ print("S3, gas phase, against the coupled model: constant-y St ratios "
 # The paper prescribes the gas composition instead of solving the coupled liquid-gas balance
 # that it names. pymrm solves it here as one Newton system, with the outlet values on the
 # faces (`compute_boundary_values`), a refinement study (`observed_orders`) and every
-# crossing by `find_roots`. That solve gives the paper's conclusion on the constant gas
-# composition a size at its operating points. R1 to R3 are closed forms; pymrm contributes
+# crossing by `find_roots`. That solve gives the error that the constant and the linear gas
+# composition leave at the paper's operating points. R1 to R3 are closed forms; pymrm contributes
 # only `find_roots` there.
 
 # %% [markdown]

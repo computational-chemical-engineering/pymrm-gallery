@@ -4,19 +4,16 @@ From Deckwer, W.-D., Burckhart, R. and Zoll, G., *Mixing and mass transfer in ta
 bubble columns*, *Chemical Engineering Science* **29** 2177-2188 (1974),
 [doi:10.1016/0009-2509(74)80025-4](https://doi.org/10.1016/0009-2509(74)80025-4).
 
-**At the tap-water run of Deckwer, Burckhart and Zoll (1974) with low gas and high liquid flow in a
-15 cm bubble column, fitting the volumetric mass-transfer coefficient $k_La$ with a constant gas
-composition gives 0.831 <!-- claim: s3_fit_cy_F10BCII --> of the value put into a coupled liquid and
-gas model, and with a composition linear in height 0.943 <!-- claim: s3_fit_e7_F10BCII -->.** The
-paper itself concludes that neglecting the variation of the gas composition "is not justified" at
-such flows and changes to the linear form; this page adds the size of the error, which for the
-constant composition is larger than the 14.6 % <!-- claim: t1_scatter_BCII_water --> scatter of the
-paper's own $k_La$ correlation. With the liquid dispersion coefficient wrong by a factor 2 at every
-run, a harder test than the paper's statement about its own runs, $k_La$ stays within the paper's 3
-per cent in 17 <!-- claim: s1_D1_count_within_3pct --> of 20 <!-- claim: s1_D1_case_total --> cases.
-A plug-flow (NTU) evaluation is within 20 per cent in the paper's Fig. 11, but dispersion alone
-makes it more than 20 per cent low at a low liquid flow (0.8 m³/h). All profiles are computed at the
-paper's operating points with its correlations; its measured profiles are not refitted.
+**Deckwer, Burckhart and Zoll (1974) fitted the volumetric mass-transfer coefficient $k_La$ to
+oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column with low gas
+and high liquid flow, such a fit returns 0.831 <!-- claim: s3_fit_cy_F10BCII --> of the $k_La$ put into a coupled liquid and gas model
+when the gas composition is taken as constant, and 0.943 <!-- claim: s3_fit_e7_F10BCII --> when it is linear in height.** The paper
+itself concludes that neglecting the variation of the gas composition "is not justified" at such
+flows, changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
+page adds the error that each form leaves against the coupled model, which the paper does not solve.
+At three water runs in the 20 cm column the constant composition gives 0.931 <!-- claim: s3_fit_cy_F10BCI3p0 --> to 0.987 <!-- claim: s3_fit_cy_F9BCI -->, within the
+scatter of the paper's $k_La$ correlation for that column. All profiles are computed at the paper's
+operating points with its correlations; its measured profiles are not refitted.
 
 - **Structures:** `S7` (gas-liquid coupling), `S4` (1-D convection, dispersion and exchange)
 - **Runtime:** see `meta.yaml`.
@@ -39,12 +36,15 @@ paper's operating points with its correlations; its measured profiles are not re
   line. For a gas that stays free of oxygen (c* = 0), which isolates dispersion, the NTU St is
   0.812 <!-- claim: s2_ntu_ratio_VL2p5_min --> to 0.908 <!-- claim: s2_ntu_ratio_VL2p5_max --> times
   the dispersion St at 2.5 m3/h and 0.464 <!-- claim: s2_ntu_ratio_VL0p8_min --> to
-  0.622 <!-- claim: s2_ntu_ratio_VL0p8_max --> at 0.8 m3/h. In a real run the gas takes up oxygen:
-  with the outlet of the coupled model, ln(c0/c(1)) is 0.70 <!-- claim: s2_ntu_ratio_coupled_H2O -->
-  of the St of the water run of Fig. 10, where c* = 0 gives
-  0.918 <!-- claim: s2_ntu_ratio_printed_H2O -->.
-- **S3, the gas composition: the paper's own conclusion, that at high liquid and low gas flow "the
-  neglect of the variation of the gas composition is not justified", gets a size.** The mole
+  0.622 <!-- claim: s2_ntu_ratio_VL0p8_max --> at 0.8 m3/h. In a real run the gas takes up oxygen. The
+  formula ln(c0/c(1)), which takes c* = 0, then gives 0.70 <!-- claim: s2_ntu_ratio_coupled_H2O -->
+  of the St of the water run of Fig. 10 (outlet of the coupled model), against
+  0.918 <!-- claim: s2_ntu_ratio_printed_H2O --> from dispersion alone: the larger part of that error
+  is the neglected oxygen in the gas, not plug flow. The paper does not print which equilibrium
+  concentration its NTU evaluation used.
+- **S3, the gas composition: the paper concludes that at high liquid and low gas flow "the neglect of
+  the variation of the gas composition is not justified"; the coupled model adds the error that each
+  form leaves.** The mole
   fraction changes by 0.0150 <!-- claim: s3_dyt_F10BCII --> at the most affected of the four points,
   inside the paper's "value of 0.04", and eq. 7 raises St over constant y by at most
   13.4 % <!-- claim: s3_eq7_gain_max -->, inside "up to 20 per cent". At the lowest gas and highest
@@ -52,8 +52,10 @@ paper's operating points with its correlations; its measured profiles are not re
   0.029 <!-- claim: s3_dyt_corner --> and the gain 16.0 % <!-- claim: s3_eq7_gain_corner -->.
   Against the coupled model, constant y gives 0.831 <!-- claim: s3_fit_cy_F10BCII --> of the true St
   at the BC II water point of Fig. 10, beyond the 14.6 % <!-- claim: t1_scatter_BCII_water -->
-  scatter; eq. 7, used for Fig. 10, gives 0.943 <!-- claim: s3_fit_e7_F10BCII -->, within it. The
-  constant-y bias is beyond the scatter at all 13 <!-- claim: s3_BCII_scan_cy_beyond_scatter -->
+  scatter; eq. 7, used for Fig. 10, gives 0.943 <!-- claim: s3_fit_e7_F10BCII -->, within it. At
+  the three BC I water points constant y gives 0.931 <!-- claim: s3_fit_cy_F10BCI3p0 --> to
+  0.987 <!-- claim: s3_fit_cy_F9BCI -->, within the scatter. On evenly spaced points (`x = k/20`)
+  the constant-y bias is beyond the scatter at all 13 <!-- claim: s3_BCII_scan_cy_beyond_scatter -->
   scanned liquid flows of 0.4 to 6 m3/h, and at
   12 <!-- claim: s3_BCII_scan_cy_beyond_scatter_csat0p95 --> of them with c*_sat 5 % lower. With
   n_G0 at the top pressure instead of the entry pressure eq. 7's gain is
@@ -92,7 +94,7 @@ fitted values in one direction.
 
 ## Corrections
 
-- 2026-12-23: gave 0.918 as the ratio of an NTU evaluation to the dispersion model "for the water run of Fig. 10", and derived from Fig. 11 the liquid flows of the paper's NTU runs. Both hold only for a gas that stays free of oxygen; with the outlet of the coupled model the ratio is 0.70 <!-- claim: s2_ntu_ratio_coupled_H2O -->, and the flows cannot be inferred.
+- 2026-12-23: gave 0.918 as the ratio of an NTU evaluation to the dispersion model "for the water run of Fig. 10", and derived from Fig. 11 the liquid flows of the paper's NTU runs. The 0.918 is the effect of dispersion alone; the formula used, which takes c* = 0, gives 0.70 <!-- claim: s2_ntu_ratio_coupled_H2O --> on the outlet of the coupled model. The paper does not print the equilibrium concentration it used, so the flows cannot be inferred.
 - 2026-12-23: said that the paper "defends" its evaluation with S1 to S3, and called the choices tested its "three simplifications". The paper itself concludes that the variation of the gas composition may not be neglected at high liquid and low gas flow, and plug flow and the stirred tank are the usual evaluations that it replaces.
-- 2026-12-23: said that the Fig. 9 BC I profiles "are flat after the first tenth of the column". They rise to a maximum and then fall towards the top; what is small is the distance to saturation.
+- 2026-12-23: said that the profiles of the Fig. 9 BC I water and Na2SO4 points "are flat after the first tenth of the column". They rise to a maximum and then fall towards the top; what is small is the distance to saturation.
 - 2026-12-23: the reuse advice gave `adm_profile` "the gas composition as a polynomial". It takes the coefficients of the equilibrium concentration, which includes the pressure (`cstar_coefficients`).
