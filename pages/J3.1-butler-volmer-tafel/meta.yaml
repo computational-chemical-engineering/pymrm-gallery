@@ -60,14 +60,16 @@ caveats: >
   for them. The nu^2/delta residual is reported, not explained, and it is the
   same disagreement as J3.4's kappa spread, not a second one. The peak cathode
   overpotential is a start-up value; its limit for t to 0 is
-  2.01 <!-- claim: eta_front_start_I10_mV --> mV, a margin of
-  7.9 <!-- claim: margin_start_1pct --> times to the 1 % linear threshold, and the
+  2.01 <!-- claim: eta_front_start_I10_mV --> mV with this page's conductivity
+  (nu = 62) and 2.19 <!-- claim: eta_front_start_nu_printed_mV --> mV with the nu = 68
+  the paper prints, a margin of 7.9 <!-- claim: margin_start_1pct --> or at least
+  7.2 <!-- claim: margin_start_nu_printed --> times to the 1 % linear threshold, and the
   sustained value past the transient is
   0.146 <!-- claim: sustained_peak_eta_mV --> mV. The foil's place depends on
   alpha_a = alpha_c = 0.5, which Table II marks as having no data: at I = 10 it is
   inside the 5 % window only for alpha_a between
   0.41 <!-- claim: foil_alpha_lo_5pct --> and 0.54 <!-- claim: foil_alpha_hi_5pct -->;
-  the cathode is inside for any split at the same exchange current density. The
+  at I = 10 the cathode is inside for any split at the same exchange current density. The
   cutoff utilisations are for the factor 2 in Eq. 5. The absolute overpotentials
   belong to one cell at 100 C with a rate constant its authors chose as "a value
   corresponding to a nearly reversible situation"; the thresholds transfer, these

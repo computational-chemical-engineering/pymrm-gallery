@@ -36,7 +36,8 @@
 # the lithium foil runs at 24.8 mV, inside the 5 % range of the linear form but not the
 # 1 % range, and this place rests on coefficients of 0.5 for which the paper has no data.
 # The porous cathode averages at most 0.032 mV, and even its local peak at the separator
-# at start-up, 2.01 mV, is 7.9 times inside the 1 % range.**
+# at start-up, 2.01 to 2.19 mV for the two conductivities that the paper's printed numbers
+# give, is at least 7.2 times inside the 1 % range.**
 #
 # Almost every electrochemical reactor model contains one nonlinear algebraic
 # equation that turns a potential difference into a current density. Almost every
@@ -281,13 +282,13 @@
 # at 100 °C, so $RT/F=32.15$ mV rather than the 25.69 mV of room temperature, and
 # every threshold below scales with it. Both are reported.
 #
-# **One thing this page deliberately does not decide.** `J3.4` records an open
-# question about the factor $\nu=2$ in the concentration term of Doyle's Eq. 5:
-# thermodynamics requires it for a 1:1 salt, the printed equation omits it, and the
-# published curves may have been computed without it (see `J3.4`). It is about the
-# electrolyte potential, not the kinetics. The cell is run with the factor 2, and at
-# $I=10$ and $20$ A/m² also with 1: the overpotentials keep their place, the
-# utilisation at the cutoff does not.
+# **One thing this page takes over from `J3.4`: the factor $\nu=2$** in the
+# concentration term of Doyle's Eq. 5. Thermodynamics requires it for a 1:1 salt and
+# the printed equation omits it, so `J3.4` uses it, and so does this page. The
+# published curves may have been computed without it; that is an inference on `J3.4`,
+# not a statement of the paper. The factor is about the electrolyte potential, not the
+# kinetics. The cell is run with the factor 2, and at $I=10$ and $20$ A/m² also with 1:
+# the overpotentials keep their place, the utilisation at the cutoff does not.
 #
 # **Provenance tier 6.** Nothing on this page is compared with a measurement.
 # Doyle's Figure 2 contains no experimental points at all, confirmed by the
@@ -366,9 +367,9 @@ J34 = load_claims(PAGE_J34)          # J3.4's committed claims, quoted beside th
 # * **The Bruggeman exponent of the salt flux** is read as $D\varepsilon^{0.5}$
 #   on `J3.4`, which this page's cell inherits; it enters the cell's transport,
 #   not the kinetics.
-# * **The factor $\nu=2$ in Eq. 5** is left open on `J3.4`. The cell is run both
-#   ways below: the regime of each electrode does not depend on it, the utilisation at
-#   the cutoff does.
+# * **The factor $\nu=2$ in Eq. 5** is used on `J3.4` because thermodynamics requires
+#   it; the printed equation has 1. The cell is run both ways below: the regime of each
+#   electrode does not depend on it, the utilisation at the cutoff does.
 
 # %%
 par = load_data("doyle-fuller-newman-1993-parameters.csv", page=PAGE_J34)
@@ -1358,7 +1359,8 @@ print("Cell and run() ready.")
 # states and the parameter file carries; that margin exists so the stepper has
 # somewhere to go, not because the cell is meant to be operated there.
 # Every envelope number below is therefore the largest value of the run up to
-# $V_{\text{cutoff}}$, which is
+# $V_{\text{cutoff}}$ or $u=0.80$, whichever comes first (the maxima are the same
+# when the run is read to the cutoff), which is
 # what `J3.4` does with the same runs, and the march endpoint is printed beside it
 # and labelled as the stepper artefact it is.
 
@@ -1484,8 +1486,10 @@ print(f"  I = 10 A/m2 at the same cutoff     : u = {U_CUT[10.0]:.4f}   "
 # and heading for the 10 % one. **That place depends on
 # $\alpha_a=\alpha_c=0.5$**, which Table II marks as having no data, as it does $k_2$.
 # The cell below prints the range of $\alpha_a$ for which the foil is inside the 5 %
-# window at each current. The cathode's place does not hang on the split: at the same
-# exchange current density it is inside the 5 % window for every split.
+# window at each current. The cathode's place hangs much less on the split: at the same
+# exchange current density and $I=10$ it is inside the 5 % window for every split, also
+# at start-up; at $I=20$ the start-up value leaves it for $\alpha_a$ below
+# the lower limit or above the upper limit printed below.
 #
 # The cell after next substitutes each limit law in turn: linearising the cathode
 # kinetics leaves the cell potential unchanged to within the solver tolerance,
@@ -1563,6 +1567,21 @@ def separation(an10=None, cath_mean10=None):
 
 
 FOIL_ALPHA = {I: (foil_alpha(I, 0.05), foil_alpha(I, -0.05)) for I in (10.0, 20.0)}
+
+
+def split_limits(eta, tol=0.05):
+    """alpha_a range in which the linear current at eta is within tol of the exact law:
+    x / (e^(aa x) - e^(-(1-aa) x)) - 1 = +-tol, x = F eta / RT, solved for aa in (0, 1).
+    Returns (0, 1) when the whole range is inside."""
+    from scipy.optimize import brentq
+    x = eta / RTF
+    err = lambda aa: x / (np.exp(aa * x) - np.exp(-(1.0 - aa) * x)) - 1.0   # noqa: E731
+    if max(abs(err(0.0)), abs(err(1.0))) <= tol:
+        return 0.0, 1.0
+    return (brentq(lambda aa: err(aa) - tol, 0.0, 1.0), brentq(lambda aa: err(aa) + tol, 0.0, 1.0))
+
+
+SPLIT_LIM = {I: split_limits(START[I]["eta"]) for I in (10.0, 20.0)}
 SPLIT_ERR = split_err(START[10.0]["eta"])
 claims.value("foil_alpha_lo_5pct", FOIL_ALPHA[10.0][0], rtol=1e-6)
 claims.value("foil_alpha_hi_5pct", FOIL_ALPHA[10.0][1], rtol=1e-6)
@@ -1572,7 +1591,10 @@ print("  with alpha_a + alpha_c = 1 the foil is inside the 5 % window only for a
                                  for I, (lo_, hi_) in FOIL_ALPHA.items())
       + " (Table II marks both coefficients as having no data)")
 print(f"  the cathode at its start-up value, {1e3*START[10.0]['eta']:.2f} mV, with the same "
-      f"i_0: linear error at most {100*SPLIT_ERR:.1f} % for any split")
+      f"i_0: linear error at most {100*SPLIT_ERR:.1f} % for any split at I = 10")
+print(f"  at I = 20 the start-up value is {1e3*START[20.0]['eta']:.2f} mV and the cathode is inside "
+      f"the 5 % window only for alpha_a between {SPLIT_LIM[20.0][0]:.2f} and {SPLIT_LIM[20.0][1]:.2f} "
+      f"(at I = 10: {SPLIT_LIM[10.0][0]:.2f} to {SPLIT_LIM[10.0][1]:.2f}, every split)")
 ETA_SEP_DECADES = separation()
 ETA_SEP_DECADES_PEAK = float(np.log10(ETA_AN_10 / ETA_CATH_10))
 claims.value("eta_separation_decades", ETA_SEP_DECADES, rtol=1e-3)
@@ -1583,6 +1605,26 @@ for (I, e), v in FOIL_RATIO.items():
 print(f"  separation between the two electrodes at I = 10: "
       f"{ETA_SEP_DECADES:.2f} decades on the cell-averaged cathode value, "
       f"{ETA_SEP_DECADES_PEAK:.2f} on its peak")
+
+# The paper prints nu = 68 (p. 1530); the page's own nu is the one of Eq. 29 with the
+# conductivity of the Eq. 28 route. The limit and its margin are given for both.
+def start_printed_nu(par=None, I=10.0):
+    """Start-up limit (V) of the cathode overpotential at I with nu = the printed value:
+    (RT/F) I nu / (a delta_c i_0), with i_0 of Eq. 30 at the initial state."""
+    k = kin if not par else Kinetics({**P, **par})
+    i0_ = float(k.i0_eq30(P["c_0"], P["u_0"] * P["c_T"]))
+    return k.rtf * I / (a_spec * dc * i0_) * S["nu"]
+
+
+ETA_START_NU68 = 1e3 * start_printed_nu()
+THR_1PCT = thr[0.01]                  # V; `thr` is rebound further down
+MARGIN_START_NU68 = 1e3 * THR_1PCT / ETA_START_NU68
+claims.value("eta_front_start_nu_printed_mV", ETA_START_NU68, rtol=1e-6, unit="mV")
+claims.value("margin_start_nu_printed", MARGIN_START_NU68, rtol=1e-6)
+print(f"start-up limit at I = 10 with the printed nu = {S['nu']:.0f}: {ETA_START_NU68:.2f} mV, "
+      f"{MARGIN_START_NU68:.1f} times inside the 1 % threshold (this page's nu = "
+      f"{START[10.0]['nu']:.1f}: {1e3*START[10.0]['eta']:.2f} mV, "
+      f"{thr[0.01]/START[10.0]['eta']:.1f} times)")
 
 FINE_20 = envelope(20.0, n_s=48, n_c=96, dt_scale=0.5)   # twice the grid, half the step
 display(Markdown(f"""
@@ -2226,7 +2268,7 @@ print("measured above, so this is an error class worth being able to see.")
 # %% [markdown]
 # #### What `Cell` does not carry
 #
-# Three differences from `J3.4`'s cell, all latent: nothing on this page depends
+# Four differences from `J3.4`'s cell, all latent: nothing on this page depends
 # on any of them.
 #
 # * **`march` has no `record` / `t_stop` snapshot machinery.** On `J3.4` that
@@ -2240,14 +2282,16 @@ print("measured above, so this is an error class worth being able to see.")
 # * **`eps` and `delta_c` come from the parameter dictionary, not constructor
 #   arguments.** `J3.4` exposes them; this page passes a modified parameter
 #   dictionary instead. *Reuse* below sends a reader to `J3.4` for the reactor.
+# * **The foil's salt concentration is read at the first cell centre** (`c[0]`),
+#   where `J3.4` takes it at the face; the cutoff utilisations agree to 1.1e-5.
 
 # %% [markdown]
-# ### The `J3.4` open question moves the cutoff, not the regimes
+# ### The factor in Eq. 5 moves the cutoff, not the regimes
 #
-# `J3.4` records an unresolved question about the factor $\nu=2$ in the
-# concentration term of Doyle's Eq. 5, and deliberately does not take a side. That
-# term is in the electrolyte potential equation, not in the kinetics, so it should
-# not move the overpotentials much. "Should not" is not a check, so the cell is run
+# The page uses $\nu=2$ in the concentration term of Doyle's Eq. 5, as `J3.4` does,
+# because thermodynamics requires it; the printed equation has 1, and the published
+# curves may have been computed with that. The term is in the electrolyte potential
+# equation, not in the kinetics, so it should not move the overpotentials much. "Should not" is not a check, so the cell is run
 # both ways, at $I=10$ and at $I=20$ A/m².
 
 # %%
@@ -2470,6 +2514,9 @@ ROWS = [
                                           max_steps=5000)[0][0, 2]}),
     ("start-up step left at the production size", {
         "start_cell_over_closed_form": lambda: start_ratio(dts=1.0)[0]}),
+    ("k_2 halved in the start-up limit at the printed nu", {
+        "eta_front_start_nu_printed_mV": lambda: 1e3 * start_printed_nu(K2_HALF),
+        "margin_start_nu_printed": lambda: THR_1PCT / start_printed_nu(K2_HALF)}),
     ("margin taken to the 5 % threshold", {"corner_peak_margin_factor": lambda: corner_margin(0.05)}),
     ("first-step transient kept in the sustained peak", {
         "sustained_peak_eta_mV": lambda: sustained_study(0.0)["peak"],
@@ -2595,7 +2642,8 @@ superficial reading would put the electrode at the Tafel boundary while the aver
 over the interface is still linear. The average is not enough either: at start-up the
 reaction crowds against the separator and, in the linear law, the local value is
 $\\nu\\coth\\nu$ times the one at $I/(a\\delta_c)$, here {START[10.0]['crowding']:.0f}
-times, with $\\nu$ of Doyle's Eq. 29. Compute $a$ and $\\nu$ before deciding anything
+times with this page's conductivity (the paper prints $\\nu=68$), with $\\nu$ of
+Doyle's Eq. 29. Compute $a$ and $\\nu$ before deciding anything
 (`start_front` in `model.py` does both for $\\alpha_a=\\alpha_c=\\tfrac12$); and if the
 factors turn out not to change your verdict, say so rather than dressing it up.
 """))
@@ -2666,6 +2714,7 @@ SAYS = {
     "corner_peak_time_s": ["0.049"], "peak_I20_time_s": ["0.20"],
     "eta_front_start_I10_mV": ["2.01"], "eta_front_start_I20_mV": ["4.02"],
     "margin_start_1pct": ["7.9"], "start_local_over_mean": ["62"],
+    "eta_front_start_nu_printed_mV": ["2.19"], "margin_start_nu_printed": ["at least 7.2"],
     "cathode_peak_at_cutoff_I20_mV": ["0.246"], "front_start_at_headroom_mV": ["41.0"],
     "foil_alpha_lo_5pct": ["0.41"], "foil_alpha_hi_5pct": ["0.54"],
     "cathode_start_err_any_split": ["3.2 %"], "linear_5pct_alpha0p3_both_signs_mV": ["7.85"],

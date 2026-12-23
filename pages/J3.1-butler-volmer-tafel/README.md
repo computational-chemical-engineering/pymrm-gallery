@@ -17,8 +17,10 @@ of that cell at `10 A/m²` the lithium foil runs at
 linear form but not the `1 %` range, and this place rests on coefficients of `0.5`
 for which the paper has no data. The porous cathode averages at most
 0.032 <!-- claim: cell_cathode_mean_eta_s_mV --> mV, and even its local peak at the
-separator at start-up, 2.01 <!-- claim: eta_front_start_I10_mV --> mV, is
-7.9 <!-- claim: margin_start_1pct --> times inside the `1 %` range.**
+separator at start-up, 2.01 <!-- claim: eta_front_start_I10_mV --> to
+2.19 <!-- claim: eta_front_start_nu_printed_mV --> mV for the two conductivities
+that the paper's printed numbers give, is at least
+7.2 <!-- claim: margin_start_nu_printed --> times inside the `1 %` range.**
 
 - **Structures:** `S1` (time-marched IVP, for the cell used as an operating
   envelope), `S10` (porous electrode with electroneutrality and a distributed
@@ -106,12 +108,12 @@ smaller of the two signs of η.
 
 | | η_s | × the 5 % linear threshold | × the 1 % one |
 |---|---|---|---|
-| porous cathode | 0.032 <!-- claim: cell_cathode_mean_eta_s_mV --> mV mean at start-up, its largest value; 2.01 <!-- claim: eta_front_start_I10_mV --> mV peak at start-up¹ | far inside | far inside |
+| porous cathode | 0.032 <!-- claim: cell_cathode_mean_eta_s_mV --> mV mean at start-up, its largest value; 2.01 <!-- claim: eta_front_start_I10_mV --> to 2.19 <!-- claim: eta_front_start_nu_printed_mV --> mV peak at start-up¹ | far inside | far inside |
 | lithium foil | 24.8 <!-- claim: cell_anode_eta_s_I10_mV --> mV | 0.69 <!-- claim: foil_I10_over_linear_5pct -->, inside | 1.57 <!-- claim: foil_I10_over_linear_1pct -->, outside |
 | lithium foil at *I* = 20 | 46.6 <!-- claim: cell_anode_eta_s_I20_mV --> mV | 1.30 <!-- claim: foil_I20_over_linear_5pct -->, outside | 2.95 <!-- claim: foil_I20_over_linear_1pct -->, outside |
 
 ¹ The peak is a start-up value at the separator, a spike in the local current
-density that the paper credits Pollard and Newman with showing for fast kinetics.
+density that the paper credits Pollard and Newman with showing for infinitely fast kinetics.
 The cell converges to it slowly in grid and step:
 0.74 <!-- claim: cell_cathode_peak_eta_s_mV --> mV at
 0.39 <!-- claim: peak_eta_time_s --> s, the first step of the production run, and
@@ -119,16 +121,20 @@ The cell converges to it slowly in grid and step:
 0.049 <!-- claim: corner_peak_time_s --> s with both refined eightfold. Its limit
 for *t* → 0 is known: (*RT*/*F*) *I*/(*a*δ_c *i*₀) ν coth ν =
 2.01 <!-- claim: eta_front_start_I10_mV --> mV, a margin of
-7.9 <!-- claim: margin_start_1pct --> times to the 1 % threshold, with ν of Doyle's
-Eq. 29 and uniform concentrations. After `10 s` the largest value of the peak is
+7.9 <!-- claim: margin_start_1pct --> times to the 1 % threshold, with uniform
+concentrations and ν = 62 from Doyle's Eq. 29 with this page's conductivity. With
+the 68 that the paper prints for ν the limit is
+2.19 <!-- claim: eta_front_start_nu_printed_mV --> mV and the margin
+7.2 <!-- claim: margin_start_nu_printed --> times. After `10 s` the largest value of the peak is
 0.146 <!-- claim: sustained_peak_eta_mV --> mV on the production grid.
 
 The foil's place depends on `α_a = α_c = 0.5`, which Table II marks as having no
 data: at *I* = 10 it is inside the `5 %` window only for α_a between
 0.41 <!-- claim: foil_alpha_lo_5pct --> and 0.54 <!-- claim: foil_alpha_hi_5pct -->
-(α_a + α_c = 1). The cathode is inside it for any split at the same exchange
+(α_a + α_c = 1). The cathode at *I* = 10 is inside it for any split at the same exchange
 current density: at its start-up value the linear error is at most
-3.2 % <!-- claim: cathode_start_err_any_split -->.
+3.2 % <!-- claim: cathode_start_err_any_split -->. At *I* = 20 the start-up value
+leaves the window for the splits that the notebook prints.
 
 The cathode's interfacial current is a small fraction of its exchange current
 density, *i*/*i*₀ = 0.0010 <!-- claim: interfacial_i_over_i0 -->. At *I* = 10
@@ -238,6 +244,27 @@ and the salt identity are measured on this page, each with a break row.
 - 2026-12-22. The page said "An exchange current density exists only under the same
   condition", α_a + α_c = 1. One exists for any pair, about the zero-current
   potential of Eq. 17 itself; the condition is needed for it to be Eq. 30.
+- 2026-12-22. The page said of the factor in Eq. 5 that "nothing on this page depends
+  on how that question is settled". The regimes do not; the utilisations at the cutoff
+  move by 0.060 <!-- claim: nu_factor_u_cutoff_shift_I10 --> at *I* = 10 and
+  0.031 <!-- claim: nu_factor_u_cutoff_shift_I20 --> at *I* = 20.
+- 2026-12-22. The page said that at the current where the superficial reading reaches
+  the Tafel boundary the "interface was still deep in the linear window". Only its
+  average is: at the separator the value for *t* → 0 is
+  41.0 <!-- claim: front_start_at_headroom_mV --> mV, outside the `5 %` window.
+- 2026-12-22. The matrix ohmic drop in the cell potential was computed as `Iδ_c/2σ`.
+  For a uniform reaction, averaged over the electrode, it is `Iδ_c/3σ`. The difference
+  is `17 nV` at 10 A/m²; no printed number moves.
+- 2026-12-22. The page said of the factor in Eq. 5 that `J3.4` "records an open
+  question" and "deliberately does not take a side". `J3.4` uses ν = 2 because
+  thermodynamics requires it; only whether the published curves used it is open.
+- 2026-12-22. The page gave the start-up limit of the cathode as one number from Doyle's
+  Eq. 29, which prints ν = 68. With this page's conductivity ν = 62 and the limit is
+  2.01 <!-- claim: eta_front_start_I10_mV --> mV; with the printed 68 it is
+  2.19 <!-- claim: eta_front_start_nu_printed_mV --> mV, and the margin at *I* = 10 is
+  7.9 <!-- claim: margin_start_1pct --> or at least
+  7.2 <!-- claim: margin_start_nu_printed --> times. The page also said that the cathode
+  is inside the `5 %` window for every split; that holds at *I* = 10 only.
 - 2026-12-22. The page said of the band where neither limit holds that "Nothing
   about that band depends on the electrode, the reaction, or the exchange current
   density". Its lower edge depends on the split of the transfer coefficients: at
@@ -249,6 +276,6 @@ and the salt identity are measured on this page, each with a break row.
 No dataset of its own, and **no figure was digitised**. Two files are loaded
 cross-page from `J3.4`: its reviewed parameter set and its stated-results table.
 The page lists `J3.4`'s findings about those rows (the reconstructed
-conductivity, the Bruggeman exponent of the salt flux, the open factor ν = 2 in
-Eq. 5) and whether each matters here. `J3.4` must stay published for this page
+conductivity, the Bruggeman exponent of the salt flux, the factor ν = 2 that
+Eq. 5 as printed omits) and whether each matters here. `J3.4` must stay published for this page
 to execute.

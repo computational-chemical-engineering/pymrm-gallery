@@ -349,6 +349,17 @@
       "value": 2.9498069719419138,
       "rtol": 0.001
     },
+    "eta_front_start_nu_printed_mV": {
+      "kind": "value",
+      "value": 2.1885381777851705,
+      "rtol": 1e-06,
+      "unit": "mV"
+    },
+    "margin_start_nu_printed": {
+      "kind": "value",
+      "value": 7.223010398338879,
+      "rtol": 1e-06
+    },
     "front_start_at_headroom_mV": {
       "kind": "value",
       "value": 41.01431233302981,
@@ -748,6 +759,12 @@
     "start_local_over_mean": [
       "62"
     ],
+    "eta_front_start_nu_printed_mV": [
+      "2.19"
+    ],
+    "margin_start_nu_printed": [
+      "at least 7.2"
+    ],
     "cathode_peak_at_cutoff_I20_mV": [
       "0.246"
     ],
@@ -1074,6 +1091,12 @@
     "start_cell_over_closed_form": [
       "start-up step left at the production size"
     ],
+    "eta_front_start_nu_printed_mV": [
+      "k_2 halved in the start-up limit at the printed nu"
+    ],
+    "margin_start_nu_printed": [
+      "k_2 halved in the start-up limit at the printed nu"
+    ],
     "corner_peak_margin_factor": [
       "margin taken to the 5 % threshold"
     ],
@@ -1124,8 +1147,8 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 37,
+    "recorded": 37
   },
   "rows_nan": {
     "linear_jump_alpha_a_1pct": [

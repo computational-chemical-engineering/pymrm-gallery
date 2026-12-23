@@ -7950,7 +7950,7 @@ models:
       wrong by a stated fraction. The Tafel limit depends on the transfer
       coefficients only through their sum, the linear limit also on their split.
       In the simulated J3.4 cell the porous cathode is deep in the linear range,
-      also at its start-up peak, and the lithium foil,
+      at I = 10 also at its start-up peak, and the lithium foil,
       2.9 <!-- claim: eta_separation_decades --> decades higher in |eta_s|, is at
       its edge.
     section: J
