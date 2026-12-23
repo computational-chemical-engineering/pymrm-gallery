@@ -52,14 +52,14 @@
       "value": 0.02636210024482466,
       "min": 0.01,
       "basis": "chosen",
-      "note": "C6: well-mixed deficit of at least one point for A and B"
+      "note": "C6: well-mixed deficit of at least one point for A and B, with the source's rate"
     },
     "wratio_max_AB": {
       "kind": "bound",
       "value": 0.6499605920247992,
       "max": 0.75,
       "basis": "chosen",
-      "note": "C7: dissolved CO top/bottom at most 0.75 for A and B"
+      "note": "C7: dissolved CO top/bottom at most 0.75 for A and B, with the source's rate"
     },
     "dax_half_ratio_min": {
       "kind": "bound",
@@ -101,7 +101,7 @@
       "value": 0.021249263261189033,
       "min": 0.01,
       "basis": "chosen",
-      "note": "C12: 0.38 m pilot minus 7 m, B (fails under A: pilot_shift_A)"
+      "note": "C12: 0.38 m pilot minus 7 m, B, with the source's rate (fails under A: pilot_shift_A)"
     },
     "psi_U035_max_AB": {
       "kind": "bound",
@@ -109,6 +109,13 @@
       "max": 0.45,
       "basis": "chosen",
       "note": "C19: psi at U 0.35 on every Fig. 18 solids fraction, A and B"
+    },
+    "psi_U035_max_meas_AB": {
+      "kind": "bound",
+      "value": 0.2720284695793417,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "C20: the verdict with the rate as measured, U 0.35 on every Fig. 18 solids fraction, A and B"
     },
     "zero_dev": {
       "kind": "bound",
@@ -475,6 +482,191 @@
       "value": 0.49415645236510103,
       "rtol": 1e-06
     },
+    "dax_3p2m": {
+      "kind": "value",
+      "value": 2.9916653077922257,
+      "rtol": 1e-06
+    },
+    "sk_fig15_dax": {
+      "kind": "value",
+      "value": 3.75,
+      "rtol": 1e-06
+    },
+    "rms_MK": {
+      "kind": "value",
+      "value": 0.056069038632651315,
+      "rtol": 1e-06
+    },
+    "double_a_gain": {
+      "kind": "value",
+      "value": 59.095674357684835,
+      "rtol": 1e-06
+    },
+    "double_a_gain_meas": {
+      "kind": "value",
+      "value": 94.38955568080428,
+      "rtol": 1e-06
+    },
+    "cost_points_A": {
+      "kind": "value",
+      "value": 2.636210024482466,
+      "rtol": 1e-06
+    },
+    "cost_points_B": {
+      "kind": "value",
+      "value": 5.6105443389705805,
+      "rtol": 1e-06
+    },
+    "psi_MK": {
+      "kind": "value",
+      "value": 0.2984025507305746,
+      "rtol": 1e-06
+    },
+    "X_D_MK": {
+      "kind": "value",
+      "value": 0.7559314374883408,
+      "rtol": 1e-06
+    },
+    "psi_U035_max_MK": {
+      "kind": "value",
+      "value": 0.33275901170236577,
+      "rtol": 1e-06
+    },
+    "psi_phi_MK": {
+      "kind": "value",
+      "value": 0.2545387036088748,
+      "rtol": 1e-06
+    },
+    "pilot_shift_MK": {
+      "kind": "value",
+      "value": 0.004435792154352969,
+      "rtol": 1e-06
+    },
+    "X_D_meas_A": {
+      "kind": "value",
+      "value": 0.18773654111767757,
+      "rtol": 1e-06
+    },
+    "X_D_meas_B": {
+      "kind": "value",
+      "value": 0.26840095703200584,
+      "rtol": 1e-06
+    },
+    "X_plug_meas_A": {
+      "kind": "value",
+      "value": 0.18790372869975402,
+      "rtol": 1e-06
+    },
+    "X_plug_meas_B": {
+      "kind": "value",
+      "value": 0.2692388176216163,
+      "rtol": 1e-06
+    },
+    "X_wm_meas_A": {
+      "kind": "value",
+      "value": 0.18573164781609486,
+      "rtol": 1e-06
+    },
+    "X_wm_meas_B": {
+      "kind": "value",
+      "value": 0.26402053370119405,
+      "rtol": 1e-06
+    },
+    "psi_meas_A": {
+      "kind": "value",
+      "value": 0.07697115854857366,
+      "rtol": 1e-06
+    },
+    "psi_meas_B": {
+      "kind": "value",
+      "value": 0.16056247655122713,
+      "rtol": 1e-06
+    },
+    "cost_points_meas_A": {
+      "kind": "value",
+      "value": 0.20048933015827108,
+      "rtol": 1e-06
+    },
+    "cost_points_meas_B": {
+      "kind": "value",
+      "value": 0.4380423330811789,
+      "rtol": 1e-06
+    },
+    "wratio_meas_A": {
+      "kind": "value",
+      "value": 0.9071921080266736,
+      "rtol": 1e-06
+    },
+    "wratio_meas_B": {
+      "kind": "value",
+      "value": 0.880926859109062,
+      "rtol": 1e-06
+    },
+    "psi_noM_meas_A": {
+      "kind": "value",
+      "value": 0.3768193248354151,
+      "rtol": 1e-06
+    },
+    "psi_noM_meas_B": {
+      "kind": "value",
+      "value": 0.4774954527650994,
+      "rtol": 1e-06
+    },
+    "pilot_shift_meas_A": {
+      "kind": "value",
+      "value": 0.00016736636235792357,
+      "rtol": 1e-06
+    },
+    "pilot_shift_meas_B": {
+      "kind": "value",
+      "value": 0.0008394818854340347,
+      "rtol": 1e-06
+    },
+    "psi_design_meas_A": {
+      "kind": "value",
+      "value": 0.03663260292732813,
+      "rtol": 1e-06
+    },
+    "psi_design_meas_B": {
+      "kind": "value",
+      "value": 0.11890228457588935,
+      "rtol": 1e-06
+    },
+    "psi_U035_max_meas_A": {
+      "kind": "value",
+      "value": 0.1810535268263859,
+      "rtol": 1e-06
+    },
+    "psi_U035_max_meas_B": {
+      "kind": "value",
+      "value": 0.2720284695793417,
+      "rtol": 1e-06
+    },
+    "U_half_meas_es025_A": {
+      "kind": "value",
+      "value": 0.12189017793493058,
+      "rtol": 1e-06
+    },
+    "U_half_meas_es025_B": {
+      "kind": "value",
+      "value": 0.1366230967112045,
+      "rtol": 1e-06
+    },
+    "U_half_meas_es030_B": {
+      "kind": "value",
+      "value": 0.12341715389143118,
+      "rtol": 1e-06
+    },
+    "psi_Umax_meas_es020_A": {
+      "kind": "value",
+      "value": 0.4432717075618474,
+      "rtol": 1e-06
+    },
+    "psi_Umax_meas_es020_B": {
+      "kind": "value",
+      "value": 0.49426048144744583,
+      "rtol": 1e-06
+    },
     "n_curves_flip_A": {
       "kind": "exact",
       "value": 1,
@@ -492,7 +684,35 @@
       "note": "the scoring set: 20 of the 27 reads"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "dax_7m": [
+      "10"
+    ],
+    "X_D_B": [
+      "0.73"
+    ],
+    "X_plug_B": [
+      "0.76"
+    ],
+    "X_wm_B": [
+      "0.68"
+    ],
+    "X_D_meas_B": [
+      "0.268"
+    ],
+    "X_plug_meas_B": [
+      "0.269"
+    ],
+    "X_wm_meas_B": [
+      "0.264"
+    ],
+    "cost_points_meas_B": [
+      "0.4"
+    ],
+    "cost_points_B": [
+      "5.6"
+    ]
+  },
   "breaks": {
     "dax_7m": [
       "eq. 15 with nu_L = mu_L/rho_L of Table 1",
@@ -559,6 +779,9 @@
     "psi_U035_max_AB": [
       "eqs 16 and SK with D_T squared (dimensional slip)",
       "E_i without 1/m_i, every route"
+    ],
+    "psi_U035_max_meas_AB": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
     ],
     "zero_dev": [
       "pymrm route only: H2 consumed 1.9 per CO"
@@ -979,6 +1202,151 @@
     "psi_Umax_es025_A": [
       "eq. 15 with nu_L = mu_L/rho_L of Table 1"
     ],
+    "dax_3p2m": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "sk_fig15_dax": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "rms_MK": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)"
+    ],
+    "double_a_gain": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)"
+    ],
+    "double_a_gain_meas": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)"
+    ],
+    "cost_points_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "cost_points_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "psi_MK": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "X_D_MK": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "psi_U035_max_MK": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "psi_phi_MK": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "pilot_shift_MK": [
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "X_D_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "X_D_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "X_plug_meas_A": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "X_plug_meas_B": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "X_wm_meas_A": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "X_wm_meas_B": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "cost_points_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "cost_points_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "wratio_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "wratio_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_noM_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_noM_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "pilot_shift_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "pilot_shift_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_design_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_design_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_U035_max_meas_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_U035_max_meas_B": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "U_half_meas_es025_A": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "U_half_meas_es025_B": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "U_half_meas_es030_B": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_Umax_meas_es020_A": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
+    "psi_Umax_meas_es020_B": [
+      "rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)"
+    ],
     "n_curves_flip_A": [
       "eq. 15 with nu_L = mu_L/rho_L of Table 1"
     ],
@@ -988,7 +1356,7 @@
     "n_points": []
   },
   "rows": {
-    "defined": 16,
-    "recorded": 16
+    "defined": 17,
+    "recorded": 17
   }
 }

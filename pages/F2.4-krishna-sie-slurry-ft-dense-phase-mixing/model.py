@@ -24,6 +24,9 @@ from pymrm import (NumJac, compute_boundary_values, construct_convflux_upwind, c
 G = 9.81          # m/s2 (CHOSEN)
 R_GAS = 8.314     # J/(mol K) (CHOSEN)
 NU = np.array([1.0, 2.0])   # mol consumed per mol CO reacted: CO, H2
+MEASURED = 1.0 / 3.0        # factor on a that turns mol (H2 + CO) (Yates and Satterfield 1991, p. 168) into mol CO
+# Maretto and Krishna (1999), eq. 9 (p. 283): eps_b = 0.3 D_T^-0.18 (U - U_df)^(4/5 - 0.22), D_T = 1 m above 1 m
+MK_EB = dict(c=0.3, n_dt=-0.18, n_u=0.58, dt_cap=1.0)
 
 
 @dataclass(frozen=True)
@@ -32,8 +35,9 @@ class Config:
 
     Parameters
     ----------
-    reading : {"B", "A"}
-        Large-bubble rise velocity at pressure: B eq. 3 (DF = 1, baseline), A eq. 10 with DF of eq. 11.
+    reading : {"B", "A", "MK"}
+        Large bubbles at pressure: B eq. 3 (DF = 1, baseline), A eq. 10 with DF of eq. 11, MK the holdup
+        relation of Maretto and Krishna (1999, eq. 9) in place of eqs 2-7.
     U, eps_s, D_T : float
         Inlet superficial gas velocity [m/s], solids fraction [-], column diameter [m].
     phi : float or None
@@ -56,6 +60,11 @@ class Config:
         Drop the 1/m_i of the dissolved inventory in E_i: nowhere, everywhere, or in the pymrm route only.
     e_equal : bool
         E_CO = E_H2 at their mean (an alternative of C10 that removes the species ratio of E).
+    a_fac : float
+        Factor on a of eq. 18. 1 takes the rate as mol CO, as Krishna and Sie print it (p. 98); ``MEASURED``
+        (1/3) takes it as measured, in mol H2 + CO (Yates and Satterfield 1991, p. 168).
+    meas_fac : float
+        The ``a_fac`` of the rate as measured in the studies of it (break row: 1/2.5, a wrong usage ratio).
     b_fac : float
         Factor on b of eq. 19.
     central : bool
@@ -92,6 +101,8 @@ class Config:
     sk_df: bool = False
     e_no_m: str = "none"
     e_equal: bool = False
+    a_fac: float = 1.0
+    meas_fac: float = MEASURED
     b_fac: float = 1.0
     central: bool = False
     drop_udf_wm: bool = False
@@ -120,7 +131,7 @@ def density_factor(p, rho_g):
 
 # codehealth: allow params -- the operating point (U, eps_s, D_T), the reading and the gas density are the closure's inputs
 def hydrodynamics(p, U, eps_s, D_T, reading, rho_g):
-    """Eqs 9, 1, 6, 4, 5, 3 or 10, 2 and 12 at one condition.
+    """Eqs 9, 1, 6, 4, 5, 3 or 10, 2 and 12 at one condition (reading MK: eps_b of ``MK_EB``, V_b from eq. 2).
 
     Returns
     -------
@@ -138,6 +149,9 @@ def hydrodynamics(p, U, eps_s, D_T, reading, rho_g):
     df = density_factor(p, rho_g) if reading == "A" else 1.0                                                # (11)
     vb = p["c_vb"] * np.sqrt(G * db) * sf * af * df                                                         # (3), (10)
     eb = ub0 / vb                                                                                           # (2)
+    if reading == "MK":
+        eb = MK_EB["c"] * min(D_T, MK_EB["dt_cap"]) ** MK_EB["n_dt"] * ub0 ** MK_EB["n_u"]
+        vb = ub0 / eb
     e = eb + edf * (1 - eb)                                                                                 # (12)
     return dict(edf=edf, vs=vs, udf=udf, ub0=ub0, db=db, sf=sf, af=af, df=df, vb=vb, eb=eb, e=e)
 
@@ -155,10 +169,10 @@ def dax_sk(p, vb, D_T, dt_pow=1.0):
     return p["SK_c"] * vb * D_T ** dt_pow
 
 
-def kinetic_constants(p, b_fac=1.0):
-    """Eqs 18-19 at the reactor temperature: a [mol/(s kg bar2)], b [1/bar]."""
+def kinetic_constants(p, b_fac=1.0, a_fac=1.0):
+    """Eqs 18-19 at the reactor temperature: a [mol CO/(s kg bar2)], b [1/bar]."""
     T = p["T"]
-    a = p["a0"] * np.exp(p["Ea"] * (1 / p["T_ref"] - 1 / T))
+    a = a_fac * p["a0"] * np.exp(p["Ea"] * (1 / p["T_ref"] - 1 / T))
     b = b_fac * p["b0"] * np.exp(-p["Eb"] * (1 / p["T_ref"] - 1 / T))
     return a, b
 
@@ -202,7 +216,7 @@ class Case:
         self.phi = p["phi"] if cfg.phi is None else cfg.phi
         self.c_in = feed(p)
         self.wgt = self.c_in / self.c_in.sum()
-        self.a, self.b = kinetic_constants(p, cfg.b_fac)
+        self.a, self.b = kinetic_constants(p, cfg.b_fac, cfg.a_fac)
         self.pfac = R_GAS * p["T"] * 1e-5                         # bar per mol/m3
         self.nu = NU
         self.dax = dense_dax(p, cfg, h, self.rho_g) if dax is None else dax
@@ -371,7 +385,8 @@ class DispersedFV:
     n : int
         Number of cells.
     dax : float, optional
-        Dense-phase dispersion coefficient [m2/s]; default the case's. ``0`` gives the plug-flow dense phase.
+        Dense-phase dispersion coefficient [m2/s]; default the case's. ``0`` gives the plug-flow dense phase;
+        for a small value at high conversion start :meth:`solve` from the solution at a larger one.
     """
 
     def __init__(self, case, n, dax=None):
@@ -452,10 +467,16 @@ class DispersedFV:
 
     # codehealth: allow state_writes -- the solved state and its iteration count are the object's result
     def solve(self, u0):
-        """Newton from ``u0``; raises unless it converges."""
+        """Newton from ``u0``; raises unless it converges to a state with positive concentrations.
+
+        The positivity check is skipped for the zero-order rate, which does not vanish with the concentration.
+        """
         sol = newton(self.residual, u0, tol=1e-9, maxfev=60, stagnation=True)
         if not sol.success:
             raise RuntimeError(f"newton failed at n = {self.n}: status {sol.status}")
+        if self.c.cfg.rate != "zero" and sol.x.min() <= 0:
+            raise RuntimeError(f"non-physical root at n = {self.n}, dax = {self.dax:g} (smallest unknown "
+                               f"{sol.x.min():.2g}): start from a solution at a larger dax")
         self.u = sol.x
         self.its = int(sol.nit) if hasattr(sol, "nit") else len(getattr(sol, "history", []))
         return self

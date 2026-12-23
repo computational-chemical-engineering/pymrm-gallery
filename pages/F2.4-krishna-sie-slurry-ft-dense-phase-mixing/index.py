@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Krishna and Sie (2000): at the printed 10 m2/s and 0.35 m/s, the syngas conversion of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
-# description: "Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid dispersion coefficient of 10 m2/s. Their correlations reproduce that number. With the large bubbles in plug flow and the dense phase dispersed at that value, a two-phase model chosen by this page and solved in pymrm gives a syngas conversion closer to the plug-flow limit than to the well-mixed one at 0.35 m/s, under both readings of the rise velocity at pressure. At low velocity on the lowest solids-fraction curve of Fig. 18, the model finds dispersed conversions nearer the well-mixed limit."
+# title: "Krishna and Sie (2000): in a two-phase dispersion model at the printed 10 m2/s, the syngas conversion of the 7 m Fischer-Tropsch slurry column at 0.35 m/s is closer to plug flow than to well mixed"
+# description: "Krishna and Sie take the slurry of their 7 m Fischer-Tropsch bubble column as well mixed from a liquid dispersion coefficient of 10 m2/s, which their correlations reproduce. In a two-phase model chosen by the page (large bubbles in plug flow, the dense phase dispersed at that value) and solved in pymrm, the syngas conversion at 0.35 m/s lies closer to the plug-flow limit than to the well-mixed one, for the four solids fractions of Fig. 18. The page uses their rate, moles of CO; it was measured as moles of H2 plus CO, a third of that activity. With the measured rate the verdict stays, but the conversion is much lower and the well-mixed assumption costs far less of it. Near the lowest velocities of Fig. 18 the verdict reverses for some solids fractions with either rate."
 # categories: [sec:F, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -25,6 +25,16 @@
 # # Krishna and Sie (2000): is the dense phase of the 7 m slurry column well mixed?
 #
 # **Catalog ID:** `F2.4` · **Structures:** `S7` · **Tier:** T1
+#
+# Krishna and Sie (2000) model the slurry of a 7 m Fischer-Tropsch bubble column as well mixed, because their
+# correlations give a liquid dispersion coefficient of 10 m²/s. **In a two-phase dispersion model chosen by this page,
+# that dispersion puts the syngas conversion at 0.35 m/s and 30 vol% solids at 0.73, closer to plug flow (0.76) than to
+# a well-mixed slurry (0.68).** This takes their rate as moles of CO; it was measured as moles of H₂ plus CO (Yates and
+# Satterfield 1991), a third of that activity, and with the measured rate the three conversions are 0.268, 0.269 and
+# 0.264: the verdict stays, but assuming a well-mixed slurry then costs 0.4 point of conversion instead of 5.6. At
+# 0.35 m/s the verdict holds for the four solids fractions of the paper's Fig. 18, for both rates and for both readings
+# of the bubble rise velocity. Near the lowest velocities of that figure it reverses for some solids fractions with
+# either rate.
 #
 # Krishna and Sie (2000) design a commercial Fischer-Tropsch slurry bubble column (7 m diameter, 30 m dispersion
 # height) from cold-flow correlations, and model it with large bubbles in plug flow over a well-mixed dense phase
@@ -107,8 +117,8 @@ def say(text, **v):
 # > "Eqs. (15) and (16) yield an estimate of D<sub>ax,L</sub> = 10 m²/s, suggesting that the “dense” phase can be
 # > considered to be well-mixed." (KS p. 95)
 #
-# Section 5 then reports conversions computed with the well-mixed dense phase of Fig. 17 ([44], Maretto and
-# Krishna, cited and not consulted). Sie and Krishna (1999, SK) give a second recipe, $D_{ax} = 0.25\,V_b D_T$
+# Section 5 then reports conversions computed with the well-mixed dense phase of Fig. 17 (their reference [44], Maretto
+# and Krishna 1999). Sie and Krishna (1999, SK) give a second recipe, $D_{ax} = 0.25\,V_b D_T$
 # (SK p. 67, Krishna et al. as cited), with "4 m2/s" for a 10 m column, and write that "a commercial reactor of
 # several metres in diameter will be highly backmixed whereas a pilot plant reactor of 0.2 m diameter or less would
 # have a high degree of staging" (SK p. 67).
@@ -132,7 +142,7 @@ def say(text, **v):
 # | (2), (12) | $\varepsilon_b = (U - U_{df})/V_b$; $\varepsilon = \varepsilon_b + \varepsilon_{df}(1 - \varepsilon_b)$ | `eb`, `e` |
 # | (14) | $k_La/\varepsilon_b = 0.5\sqrt{D_L/D_{L,ref}}$, with $K_i = (k_La)_i/m_i$ defined for the dispersion model | `K` |
 # | (15), (16) | $V_L(0) = 0.2(gD_T)^{1/2}(U^3/g\nu_L)^{1/8}$; $D_{ax,L} = 0.31\,V_L(0)\,D_T$ | `dax_eq16` |
-# | (17)-(19) | $-R_{CO} = a\,p_H p_{CO}/(1 + b\,p_{CO})^2$, $a$ and $b$ Arrhenius forms about 493.15 K | `rate` |
+# | (17)-(19) | $-R_{CO} = a\,p_H p_{CO}/(1 + b\,p_{CO})^2$, in mol CO/(kg s) as KS print it (p. 98), $a$ and $b$ Arrhenius forms about 493.15 K | `rate` |
 # | p. 99 | gas contraction $U(1 + \phi\chi)$, $\phi$ printed for 100 % conversion | `contraction` |
 #
 # **The dispersion model (CHOSEN; KS writes none).** Large bubbles in plug flow (KS p. 97) exchange with a dense phase
@@ -163,13 +173,20 @@ def say(text, **v):
 # Every printed number used is read, as printed, from `data/krishna-sie-2000-printed-numbers.csv` (table below).
 #
 # - **Readings of the rise velocity at pressure.** KS write that eqs 10-11 "can be introduced into the Eqs.
-#   (1)–(7)" (p. 91): reading A uses eq. 10 with $DF$ of eq. 11; reading B uses eq. 3 ($DF = 1$). Which one [44]
-#   used is not stated. Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2), and the headline
+#   (1)–(7)" (p. 91): reading A uses eq. 10 with $DF$ of eq. 11; reading B uses eq. 3 ($DF = 1$). Maretto and Krishna
+#   [44] use neither: their eq. 9 (p. 283) gives $\varepsilon_b = 0.3\,(U - U_{df})^{0.58}$ for columns wider than 1 m,
+#   without a density factor on the large bubbles. The page calls it reading MK and gives $\psi$ with it (R4). Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2), and the headline
 #   and dispersion comparisons report both readings. Every verdict is computed under both readings; the verdicts that hold for
 #   both, and those that hold for reading B only, are listed with the verdict margins (Claims).
+# - **The basis of the rate.** Yates and Satterfield's rate is moles of H₂ plus CO converted per time per mass of
+#   unreduced catalyst (1991, p. 168), measured at 0.5 to 1.5 MPa. Krishna and Sie (eq. 17) and Maretto and Krishna
+#   (1999, eqs 19 and 20) use it as moles of CO, three times the measured activity, here at 3 MPa. The page keeps their
+#   rate because it tests their model; the rate as measured ($a/3$, `Config(a_fac=MEASURED)`) is the labelled
+#   alternative. `F2.3` computes the reactor of [44] with both.
 # - **CHOSEN:** the dispersion model and its boundary conditions above; small bubbles at equilibrium with the liquid;
 #   no liquid throughflow; external liquid only in $E_i$ (the pore liquid is an alternative of C10); the contraction
-#   on the large bubbles with $\chi_b$ their molar syngas conversion; $R$ = 8.314 J/(mol K), $g$ = 9.81 m/s², feed
+#   with $\chi_b$ the molar syngas conversion of the large bubbles (that it acts on the large bubbles only is taken from
+#   [44], eq. 21, p. 285); $R$ = 8.314 J/(mol K), $g$ = 9.81 m/s², feed
 #   from the ideal gas at $P$ and $T$ with 5 % inerts and H₂/CO = 2; the test condition $U$ = 0.35 m/s (KS p. 95) and
 #   $\varepsilon_s$ = 0.30 (a curve of Fig. 18); the 0.38 m pilot at the same $H$, $U$ and $\varepsilon_s$ (R5).
 # - **Tolerances of the verdicts (CHOSEN, fixed before the run):** $\psi < 0.5$; a well-mixed deficit of at least
@@ -186,7 +203,7 @@ display(PRINTED)
 # - `data/krishna-sie-2000-printed-numbers.csv`: contains the Table 1 values and equation constants used by the page, the text values (7 kg/m³, 0.43,
 #   10 m²/s, phi, 5 % inerts), and SK's recipe and "4 m2/s", as strings, each with its page.
 # - `data/krishna-sie-2000-fig18-reads.csv`: points of Fig. 18 (simulation results of [44]) digitised at 300 dpi,
-#   about 0.002 in $\chi$ (sidecar). They only score the two readings of the rise velocity (R2); no headline result
+#   about 0.002 in $\chi$ (sidecar). They only score the readings of the large bubbles (R2); no headline result
 #   rests on them.
 # - `data/check_values.csv`: independent check values (numpy and scipy, not this page's code) at the test condition.
 
@@ -244,7 +261,7 @@ assert SOLV.restarts == 0, "a baseline solve needed a restart"
 _retry = {k[len("wm_retries_"):]: v for k, v in BASE.items() if k.startswith("wm_retries_")}
 print("well-mixed root, starts rejected for a non-physical root (0 < x < 1 required), per study: "
       + ", ".join(f"{k} {v}" for k, v in _retry.items()))
-assert all(v == 0 for k, v in _retry.items() if k != "range"), "a baseline well-mixed root needed a second start"
+assert all(v == 0 for k, v in _retry.items() if k not in ("range", "r2_mk")), "a baseline well-mixed root needed a second start"
 _cv = load_data("check_values.csv", page=PAGE).set_index("name")["value"]
 for rd_, nm_ in (("B", "m_B_psi_DaxKS"), ("A", "m_A_psi_DaxKS")):    # stop rule of the plan
     if abs(BASE[f"psi_{rd_}"] - _cv[nm_]) > 1e-4:
@@ -258,13 +275,20 @@ for rd_, nm_ in (("B", "m_B_psi_DaxKS"), ("A", "m_A_psi_DaxKS")):    # stop rule
 # %%
 say("Eqs 15-16 at $D_T$ = 7 m and $U$ = 0.35 m/s give $D_{ax,L}$ = <<d:.4f>> m²/s (printed \"10\", p. 95). "
     "$DF = \\sqrt{1.29/7}$ = <<df:.5f>> (printed 0.43, p. 91). SK's recipe at 10 m, 0.3 m/s with eqs 3-7 at "
-    "1.29 kg/m³ and $\\varepsilon_s$ = 0.36 (with the $\\varepsilon_s$ of SK's Fig. 15; SK give neither the $V_b$ used for the estimate nor "
-    "the correlation behind Fig. 15) gives "
-    "<<sk:.4f>> m²/s (printed \"4 m2/s\", p. 67). At that column and velocity eq. 16 gives <<d10:.2f>> m²/s: the two "
+    "1.29 kg/m³ and $\\varepsilon_s$ = 0.36 (the $\\varepsilon_s$ of SK's Fig. 15) gives <<sk:.4f>> m²/s (printed "
+    "\"4 m2/s\", p. 67). SK take $V_b$ from their Fig. 15, which has no curve at 0.3 m/s: halfway between its plateaus "
+    "at 0.25 and 0.35 m/s (<<v1:.2f>> and <<v2:.2f>> m/s, read to about 0.01) $V_b$ is <<vb:.2f>> m/s, which gives "
+    "<<sf:.2f>> m²/s. At that column and velocity eq. 16 gives <<d10:.2f>> m²/s: the two "
     "recipes of the same authors differ <<rr:.2f>>-fold. At the reactor the SK recipe gives <<skb:.2f>> m²/s (B) and "
     "<<ska:.2f>> m²/s (A).",
     d=BASE["dax_7m"], df=BASE["DF"], sk=BASE["sk_dax_10m"], d10=BASE["dax_10m"], rr=BASE["recipe_ratio_10m"],
-    skb=BASE["sk_dax_B"], ska=BASE["sk_dax_A"])
+    skb=BASE["sk_dax_B"], ska=BASE["sk_dax_A"], v1=S.FIG15_SK[0.25], v2=S.FIG15_SK[0.35], vb=BASE["sk_fig15_vb"],
+    sf=BASE["sk_fig15_dax"])
+say("The printed 10 m²/s is an extrapolation in diameter and in magnitude: the measured coefficients of KS's Fig. 15 "
+    "stay below 1 m²/s, in columns of at most 1.07 m. SK's Fig. 16 shows two gas-liquid points near 3.2 m, at about 0.2 and "
+    "0.5 m²/s (read to about 10 %; the figure gives no velocity for single points); eq. 16 gives <<d:.1f>> m²/s at 3.2 m "
+    "and 0.3 m/s. A smaller coefficient than 10 m²/s would put the conversion still closer to plug flow (figure of R3).",
+    d=BASE["dax_3p2m"])
 say("At the test condition the dense phase disperses CO with $E_{CO}$ = <<eb:.3f>> $D_{ax}$ (B) and <<ea:.3f>> "
     "$D_{ax}$ (A), an effective Péclet number $(U - U_{df})H/E_{CO}$ of <<pb:.2f>> (B) and <<pa:.2f>> (A), for "
     "orientation only.", eb=BASE["Efac_CO_B"], ea=BASE["Efac_CO_A"], pb=BASE["Pe_CO_B"], pa=BASE["Pe_CO_A"])
@@ -273,7 +297,7 @@ display(pd.DataFrame({rd: {"V_b [m/s]": BASE[f"vb_{rd}"], "eps_b": BASE[f"eb_{rd
                       for rd in ("B", "A")}))
 
 # %% [markdown]
-# ### R2: the two readings scored against Fig. 18 (well-mixed model, scipy)
+# ### R2: the readings scored against Fig. 18 (well-mixed model, scipy)
 
 # %%
 say("Well-mixed conversion against the <<n:d>> scoring points of Fig. 18: rms <<rb:.4f>> (B) and <<ra:.4f>> (A), "
@@ -286,6 +310,10 @@ say("Well-mixed conversion against the <<n:d>> scoring points of Fig. 18: rms <<
     a40=BASE["wm_es030_U040_A"],
     f12=float(FIG18.query("eps_s == 0.3 and U_m_per_s == 0.12")["chi_read"].iloc[0]),
     f40=float(FIG18.query("eps_s == 0.3 and U_m_per_s == 0.398")["chi_read"].iloc[0]))
+say("With the holdup of [44] (reading MK), whose model made Fig. 18, the rms is <<rm:.4f>>. The simulations of [44] "
+    "rest on the rate as moles of CO: they report that doubling $a$ raises the productivity by 60 % at $U$ = 0.40 m/s and "
+    "$\\varepsilon_s$ = 0.25 (p. 287); the well-mixed model here (B) gives <<g:.0f>> % with their rate and <<gm:.0f>> % "
+    "with the rate as measured.", rm=BASE["rms_MK"], g=BASE["double_a_gain"], gm=BASE["double_a_gain_meas"])
 
 # %% [markdown]
 # ### R3: the headline (pymrm)
@@ -311,6 +339,18 @@ say("The well-mixed conversion lies <<db:.4f>> (B) and <<da:.4f>> (A) below the 
     "computed.", db=BASE["deficit_B"], da=BASE["deficit_A"], eb=BASE["Efac_CO_B"], ea=BASE["Efac_CO_A"],
     nb=BASE["psi_noM_B"], na=BASE["psi_noM_A"], sb=_side["B"], sa=_side["A"], rb=_ec["B"][0] / _ec["B"][1],
     ra=_ec["A"][0] / _ec["A"][1], qb=BASE["var_psi_equalE"], qa=BASE["var_psi_equalE_A"])
+say("**With the rate as measured** ($a/3$) the dispersed, plug-flow and well-mixed conversions are <<xd:.4f>>, "
+    "<<xp:.4f>> and <<xw:.4f>> (B, $\\psi$ = <<pb:.3f>>) and <<xda:.4f>>, <<xpa:.4f>> and <<xwa:.4f>> (A, $\\psi$ = "
+    "<<pa:.3f>>). The verdict stays, but the well-mixed conversion lies only <<cb:.2f>> (B) and <<ca:.2f>> (A) points "
+    "below the dispersed one, against <<c0b:.2f>> and <<c0a:.2f>> with the source's rate. The dissolved CO at the top is "
+    "<<wb:.3f>> (B) and <<wa:.3f>> (A) of its value at the bottom, and without the $1/m_i$ $\\psi$ stays below 0.5 "
+    "(<<nb:.3f>> and <<na:.3f>>).",
+    xd=BASE["X_D_meas_B"], xp=BASE["X_plug_meas_B"], xw=BASE["X_wm_meas_B"], pb=BASE["psi_meas_B"],
+    xda=BASE["X_D_meas_A"], xpa=BASE["X_plug_meas_A"], xwa=BASE["X_wm_meas_A"], pa=BASE["psi_meas_A"],
+    cb=BASE["cost_points_meas_B"], ca=BASE["cost_points_meas_A"], c0b=BASE["cost_points_B"],
+    c0a=BASE["cost_points_A"], wb=BASE["wratio_meas_B"], wa=BASE["wratio_meas_A"], nb=BASE["psi_noM_meas_B"],
+    na=BASE["psi_noM_meas_A"])
+assert max(BASE["psi_noM_meas_A"], BASE["psi_noM_meas_B"]) < 0.5
 
 # %%
 _t = time.time()
@@ -358,6 +398,11 @@ say("Under the alternatives (CHOSEN: $\\phi$ stoichiometric <<ps:.3f>> or 0, por
     "and <<ma:.4f>> (A). With SK's recipe at the reactor $\\psi$ is <<sb:.4f>> (B) and <<sa:.4f>> (A).",
     ps=BASE["phi_stoich"], m=BASE["var_psi_max"], ma=BASE["var_psi_max_A"], sb=BASE["psi_SK_B"],
     sa=BASE["psi_SK_A"])
+say("With the large-bubble holdup of [44] (reading MK) the dispersed conversion at the test condition is <<xm:.4f>> and "
+    "$\\psi$ is <<pm:.3f>>; over the four solids fractions of Fig. 18 at 0.35 m/s the largest $\\psi$ is <<mm:.3f>>. "
+    "[44] use a contraction factor of <<ph:.3f>> for the same 5 % inerts (p. 285), where KS print -0.48; with it $\\psi$ "
+    "is <<pp:.3f>> (B).", xm=BASE["X_D_MK"], pm=BASE["psi_MK"], mm=BASE["psi_U035_max_MK"], ph=S.MK_PHI,
+    pp=BASE["psi_phi_MK"])
 
 # %% [markdown]
 # **The range of Fig. 18.** The headline refers to one test point. Fig. 18 spans $U$ from 0.12 to 0.40 m/s (the span the text of p. 99 gives; the
@@ -396,6 +441,18 @@ say("At $U$ = 0.35 m/s the largest $\\psi$ over the four solids fractions is <<m
     dm=abs(BASE["psi_U035_es030_B"] - BASE["psi_B"]))
 assert all(BASE[f"psi_U035_max_{rd}"] == BASE[f"psi_U035_es020_{rd}"] for rd in ("B", "A"))
 assert BASE["U_psimax_es020_B"] == S.FIG18_CURVES[0.20][0] == BASE["U_psimax_es020_A"]
+_fm = {rd: [es for es, t in _es.items() if BASE[f"psi_Umax_meas_{t}_{rd}"] > 0.5] for rd in ("B", "A")}
+assert _fm == {"B": ["0.25", "0.30"], "A": ["0.25"]}
+for rd in ("B", "A"):     # the largest psi of every curve sits at its first velocity: the flip region is below the root
+    assert all(BASE[f"U_psimax_meas_{t}_{rd}"] == S.FIG18_CURVES[float(es)][0] for es, t in _es.items())
+say("**With the rate as measured** the largest $\\psi$ at 0.35 m/s is <<mb:.3f>> (B) and <<ma:.3f>> (A), and at the design "
+    "case $\\psi$ is <<db:.3f>> (B) and <<da:.3f>> (A). The reversal moves to other curves: $\\psi$ exceeds 0.5 below "
+    "<<u25:.3f>> m/s at $\\varepsilon_s$ = 0.25 and below <<u30:.3f>> m/s at 0.30 (B), and below <<a25:.3f>> m/s at 0.25 "
+    "(A). On the 0.20 curve it stays below 0.5 (at most <<x20:.3f>> for B and <<a20:.3f>> for A), as on the "
+    "remaining curves.", mb=BASE["psi_U035_max_meas_B"], ma=BASE["psi_U035_max_meas_A"],
+    db=BASE["psi_design_meas_B"], da=BASE["psi_design_meas_A"], u25=BASE["U_half_meas_es025_B"],
+    u30=BASE["U_half_meas_es030_B"], a25=BASE["U_half_meas_es025_A"], x20=BASE["psi_Umax_meas_es020_B"],
+    a20=BASE["psi_Umax_meas_es020_A"])
 
 # %% [markdown]
 # ### R5: a 0.38 m pilot column (CHOSEN hypothetical, pymrm)
@@ -411,6 +468,10 @@ say("At 0.38 m eq. 16 gives <<d:.4f>> m²/s and the conversion is <<x:.4f>>, <<s
     "C12 holds for reading B only.", d=BASE["pilot_dax"], x=BASE["pilot_X"], s=BASE["pilot_shift"],
     xa=BASE["pilot_X_A"], sa=BASE["pilot_shift_A"], ga=BASE["pilot_gap_A"], gb=BASE["pilot_gap"])
 assert BASE["pilot_shift_A"] < 0.01 <= BASE["pilot_shift"]
+say("With the rate as measured the shift is <<mb:.4f>> (B) and <<ma:.4f>> (A). The equal holdups are a property of eq. 4: "
+    "the relation of [44] depends on the diameter below 1 m ($\\varepsilon_b$ = <<e38:.3f>> at 0.38 m and <<e7:.3f>> at "
+    "7 m), and with it the shift is <<mk:.4f>> with the source's rate.", mb=BASE["pilot_shift_meas_B"],
+    ma=BASE["pilot_shift_meas_A"], e38=BASE["eb_pilot_MK"], e7=BASE["eb_MK"], mk=BASE["pilot_shift_MK"])
 print(f"d_b/D_T at 0.38 m: {SOLV.case(replace(S.C0, D_T=S.PILOT_DT)).h['db'] / S.PILOT_DT:.4f}; "
       f"eps_b difference to 7 m: {max(BASE['pilot_eb_diff'], BASE['pilot_eb_diff_A']):.1e} (A and B)")
 
@@ -454,15 +515,17 @@ bnd("DF", 0.425, 0.435, note="C2: half a unit of the printed 0.43 (p. 91)")
 bnd("sk_dax_10m", 3.5, 4.5, note="C3: half a unit of SK's printed 4 (p. 67)")
 bnd("rms_gap", 0.03, note="C4: reading B scores better on Fig. 18 by at least 0.03 rms")
 bnd("psi_max_AB", hi=0.5, note="C5: psi below 0.5 for A and B")
-bnd("deficit_min_AB", 0.01, note="C6: well-mixed deficit of at least one point for A and B")
-bnd("wratio_max_AB", hi=0.75, note="C7: dissolved CO top/bottom at most 0.75 for A and B")
+bnd("deficit_min_AB", 0.01, note="C6: well-mixed deficit of at least one point for A and B, with the source's rate")
+bnd("wratio_max_AB", hi=0.75, note="C7: dissolved CO top/bottom at most 0.75 for A and B, with the source's rate")
 bnd("dax_half_ratio_min", 2.0, note="C8: psi = 0.5 needs more than twice eq. 16, A and B")
 bnd("psi_U_max", hi=0.45, note="C9: U 0.20-0.40, A and B")
 bnd("var_psi_max", hi=0.45, note="C10: the six alternatives (B)")
 bnd("var_psi_max_A", hi=0.45, note="C10: the six alternatives (A)")
 bnd("psi_SK_max_AB", hi=0.1, note="C11: SK recipe at the reactor, A and B")
-bnd("pilot_shift", 0.01, note="C12: 0.38 m pilot minus 7 m, B (fails under A: pilot_shift_A)")
+bnd("pilot_shift", 0.01, note="C12: 0.38 m pilot minus 7 m, B, with the source's rate (fails under A: pilot_shift_A)")
 bnd("psi_U035_max_AB", hi=0.45, note="C19: psi at U 0.35 on every Fig. 18 solids fraction, A and B")
+bnd("psi_U035_max_meas_AB", hi=0.5,
+    note="C20: the verdict with the rate as measured, U 0.35 on every Fig. 18 solids fraction, A and B")
 bnd("zero_dev", hi=1e-10, basis="identity", note="C13: zero-order identity, 3 D_ax x 7 grids")
 bnd("lin_gap", hi=1e-7, basis="tolerance", note="C14: pymrm Richardson against the eigenmode form")
 bnd("bvp_gap_max", hi=1e-7, basis="tolerance", note="C15: pymrm Richardson against solve_bvp tol 1e-9")
@@ -480,7 +543,13 @@ for n_ in ("dax_10m", "recipe_ratio_10m", "sk_dax_A", "sk_dax_B", "Efac_CO_A", "
            "lin_rich_ks", "lin_exact_ks", "pitch_N6000", "tube_frac_N6000", "asf_c10_c5",
            "psi_noM_A", "psi_noM_B", "var_psi_equalE", "var_psi_equalE_A", "pilot_X_A", "pilot_shift_A",
            "psi_design_A", "psi_design_B", "psi_U035_max_A", "psi_U035_max_B", "U_half_es020_A", "U_half_es020_B",
-           "psi_Umax_es020_A", "psi_Umax_es020_B", "psi_Umax_es025_B", "psi_Umax_es025_A"):
+           "psi_Umax_es020_A", "psi_Umax_es020_B", "psi_Umax_es025_B", "psi_Umax_es025_A",
+           "dax_3p2m", "sk_fig15_dax", "rms_MK", "double_a_gain", "double_a_gain_meas", "cost_points_A",
+           "cost_points_B", "psi_MK", "X_D_MK", "psi_U035_max_MK", "psi_phi_MK", "pilot_shift_MK",
+           *(f"{k_}_meas_{rd_}" for k_ in ("X_D", "X_plug", "X_wm", "psi", "cost_points", "wratio", "psi_noM",
+                                          "pilot_shift", "psi_design", "psi_U035_max") for rd_ in ("A", "B")),
+           "U_half_meas_es025_A", "U_half_meas_es025_B", "U_half_meas_es030_B", "psi_Umax_meas_es020_A",
+           "psi_Umax_meas_es020_B"):
     claims.value(n_, BASE[n_], rtol=1e-6)
 for rd_ in ("A", "B"):
     claims.exact(f"n_curves_flip_{rd_}", BASE[f"n_curves_flip_{rd_}"],
@@ -514,6 +583,13 @@ _bonly = [k for k, (v, t) in VERDICTS.items() if t(v["B"]) and not t(v["A"])]
 assert len(_both) + len(_bonly) == len(VERDICTS), "a verdict fails under reading B"
 print(f"Hold under both readings: {', '.join(_both)}. Hold under reading B only: "
       + ", ".join(f"{k} (A: {VERDICTS[k][0]['A']:.4f})" for k in _bonly) + ".")
+_meas = {"C5": "psi", "C6": "cost_points", "C7": "wratio", "C12": "pilot_shift", "C19": "psi_U035_max"}
+_mv = {k: {rd: BASE[f"{q}_meas_{rd}"] / (100.0 if k == "C6" else 1.0) for rd in "BA"} for k, q in _meas.items()}
+_mh = [k for k, v in _mv.items() if all(VERDICTS[k][1](v[rd]) for rd in "BA")]
+_mf = [k for k, v in _mv.items() if not any(VERDICTS[k][1](v[rd]) for rd in "BA")]
+assert len(_mh) + len(_mf) == len(_mv)
+print(f"With the rate as measured, of {', '.join(_mv)}: hold under both readings {', '.join(_mh)}; fail under both "
+      + ", ".join(f"{k} ({_mv[k]['B']:.4f}, {_mv[k]['A']:.4f})" for k in _mf) + ".")
 
 # %% [markdown]
 # ### The break table
@@ -522,7 +598,9 @@ print(f"Hold under both readings: {', '.join(_both)}. Hold under reading B only:
 # that read it. A row that applies a defect to one route only says so in its label. Of R4's map of Fig. 18, the
 # points at 0.35 m/s and at the design case are rerun by the three rows that change the dispersion (eq. 15, the
 # $D_T$ exponent, $E_i$ without $1/m_i$), and the scan of the curves only by the eq. 15 row; the other rows keep
-# their baseline values, so they test nothing of the map.
+# their baseline values, so they test nothing of the map. The results with the rate as measured are rerun by the
+# row that converts it with a wrong usage ratio and, except the scan of the curves, by the $D_T$ exponent row, which also
+# reruns $\psi$ with the holdup and the contraction factor of [44].
 
 # %%
 ROWS = [  # (label, configuration, studies that read the field)
@@ -530,7 +608,8 @@ ROWS = [  # (label, configuration, studies that read the field)
     ("syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11", replace(S.C0, rho_ideal=True), "all"),
     ("SK recipe with DF of eq. 11 in V_b", replace(S.C0, sk_df=True), "sk_recipe"),
     ("Fig. 18 score: both readings computed as A", replace(S.C0, score_as="A"), "score"),
-    ("eqs 16 and SK with D_T squared (dimensional slip)", replace(S.C0, dax_dt_pow=2.0), "dispersion"),
+    ("eqs 16 and SK with D_T squared (dimensional slip)", replace(S.C0, dax_dt_pow=2.0), "dispersion_meas"),
+    ("rate as measured: a/2.5 for a/3 (H2/CO usage 1.5)", replace(S.C0, meas_fac=1 / 2.5), "measured"),
     ("b x 10 in eq. 19 (zero-order regime)", replace(S.C0, b_fac=10.0), "all"),
     ("E_i without 1/m_i, every route", replace(S.C0, e_no_m="all"), "dispersion"),
     ("pilot column with the 7 m D_ax", replace(S.C0, pilot_dax_7m=True), "pilot"),
@@ -572,8 +651,8 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That Figs 18-20 or the conversions of [44] are wrong by the deficit, or which
-# hydrodynamics [44] used (reading B only scores better). Anything about the catalyst distribution, solids gradients
+# **What the page does not claim.** That Figs 18-20 or the conversions of [44] are wrong by the deficit. That the rate
+# law holds at 3 MPa, twice the highest pressure at which it was measured. Anything about the catalyst distribution, solids gradients
 # or temperature. That the dispersion model is the paper's: it is CHOSEN from the paper's statements. That SK computed
 # their 4 m2/s with eqs 3-7. Generality beyond Table 1, the velocities and solids fractions of R4 (the range of
 # Fig. 18 and the design case) and the one pilot point. The effective Péclet number as a criterion: it is shown for orientation only.
@@ -594,12 +673,24 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## Reuse
 #
 # - Change `Config` (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved inventory) or the printed
-#   numbers CSV; `DispersedFV(case, n, dax)` accepts a specified nonnegative dispersion coefficient; `dax=0` gives the plug-flow dense phase.
+#   numbers CSV; `DispersedFV(case, n, dax)` accepts a nonnegative dispersion coefficient. For a small `dax` at high conversion start
+#   Newton from the solution at 10 m²/s (`fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
+#   reach a root with negative concentrations, and `solve` raises. `plug_ivp(case)` gives the plug-flow limit directly.
+#   The closures need $U$ above $U_{df}$ and $\varepsilon_s$ above 0.16 (KS p. 88).
+# - For a design with this catalyst use the rate as measured, `Config(a_fac=MEASURED)`: the default is three times the
+#   measured activity, and 3 MPa is twice the highest pressure of the measurements.
 # - The large-bubble flux formulation and per-species Danckwerts conditions are reusable in two-class bubble-column
 #   models with plug-flow large bubbles and a dispersed, reacting slurry under the same boundary assumptions.
 # - Related: `F2.3` (the well-mixed slurry reactor with Maretto-Krishna closures), `F2.1` (Deckwer's
 #   liquid-dispersion model), `F2.2` (two-class holdup), `F1.4`, `C2.7` (FT kinetics), `D3.7` (the fixed-bed
 #   alternative).
+
+# %%
+# Numbers stated in the opening, each checked against its claim.
+for lit_, name_ in (("10", "dax_7m"), ("0.73", "X_D_B"), ("0.76", "X_plug_B"), ("0.68", "X_wm_B"),
+                    ("0.268", "X_D_meas_B"), ("0.269", "X_plug_meas_B"), ("0.264", "X_wm_meas_B"),
+                    ("0.4", "cost_points_meas_B"), ("5.6", "cost_points_B")):
+    claims.says(lit_, name_)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

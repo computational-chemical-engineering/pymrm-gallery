@@ -6234,20 +6234,18 @@ models:
     related: [F1.4, F2.2, C2.7, F3.1]
   - id: F2.4
     slug: krishna-sie-slurry-ft-dense-phase-mixing
-    title: "Krishna and Sie (2000): at the printed 10 m2/s and 0.35 m/s, the syngas conversion of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+    title: "Krishna and Sie (2000): in a two-phase dispersion model at the printed 10 m2/s, the syngas conversion of the 7 m Fischer-Tropsch slurry column at 0.35 m/s is closer to plug flow than to well mixed"
     description: >
-      Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid
-      dispersion coefficient printed as "10 m2/s" for the 7 m reactor. Their correlations reproduce that number, but
-      with the large bubbles in plug flow and the dense phase dispersed at that value, in a two-phase model chosen by
-      the page, the syngas conversion at the velocity of that estimate lies closer to the plug-flow limit than to the
-      well-mixed one, and the dissolved CO at the top is about half (two thirds, A) its value at the bottom. The page
-      tests two effects of the dispersion coefficients. At the test condition the CO coefficient is a fifth to a
-      third of the liquid dispersion coefficient. Removing the solubility factor changes the verdict under reading B,
-      and equalising the two species' coefficients at their mean raises psi under both readings. The dispersed
-      conversion is halfway between the two limits at more than twice the Eq. 16 dispersion coefficient under both
-      readings. At low velocity on the lowest solids-fraction curve of Fig. 18, the model finds dispersed
-      conversions nearer the well-mixed limit. pymrm solves the two-phase dispersed
-      reactor; the hydrodynamic and dispersion correlations are evaluated in numpy.
+      Krishna and Sie take the slurry of their 7 m Fischer-Tropsch bubble column as well mixed from a liquid
+      dispersion coefficient of 10 m2/s, which their correlations reproduce. In a two-phase model chosen by the page
+      (large bubbles in plug flow, the dense phase dispersed at that value) the syngas conversion at 0.35 m/s lies
+      closer to the plug-flow limit than to the well-mixed one, for the four solids fractions of Fig. 18. The page
+      uses their rate, moles of CO; it was measured as moles of H2 plus CO, a third of that activity. With the
+      measured rate the verdict stays, but at 30 vol% solids the conversion falls from 0.73 <!-- claim: X_D_B --> to
+      0.27 <!-- claim: X_D_meas_B --> and the well-mixed assumption costs 0.4 <!-- claim: cost_points_meas_B --> point
+      of conversion instead of 5.6 <!-- claim: cost_points_B -->. Near the lowest velocities of Fig. 18 the verdict
+      reverses for some solids fractions with either rate. pymrm solves the dispersed reactor; the correlations are
+      evaluated in numpy.
     section: F
     status: published
     page: pages/F2.4-krishna-sie-slurry-ft-dense-phase-mixing/
@@ -6267,11 +6265,13 @@ models:
       doi: 10.1016/S0378-3820(99)00128-9
     data: {tier: 6, method: stated, status: complete}
     note: >
-      Equations, Table 1 and the stated numbers read from the page images; Fig. 18 digitised only to score two
-      readings of the rise velocity at pressure (the data stay stated; the digitised reads enter no headline
+      Equations, Table 1 and the stated numbers read from the page images; Fig. 18 digitised only to score the
+      readings of the large bubbles at pressure (the data stay stated; the digitised reads enter no headline
       verdict). Sie and Krishna, Applied Catalysis A 186 (1999) 55-70, doi 10.1016/S0926-860X(99)00164-7, supplies
-      the second dispersion estimate. Maretto and Krishna (1999), whose results the paper reports, and the
-      correlations' original sources are cited as the paper cites them, not consulted. The catalogue's "Chem. Eng.
+      the second dispersion estimate. Maretto and Krishna, Catalysis Today 52 (1999) 279-289, whose
+      results the paper reports, supply a third holdup relation; Yates and Satterfield, Energy & Fuels 5 (1991)
+      168-173, the basis of the measured rate. The correlations' original sources are cited as the paper cites them,
+      not consulted. The catalogue's "Chem. Eng.
       Sci. 55 (2000)" matches neither document.
     related: [F2.3, F2.1, F2.2, F1.4, C2.7, D3.7]
 

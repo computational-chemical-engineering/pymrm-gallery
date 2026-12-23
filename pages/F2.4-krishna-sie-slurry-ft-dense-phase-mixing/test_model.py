@@ -55,3 +55,25 @@ def test_well_mixed_physical_root():
     r = M.well_mixed(M.Case(_p(), replace(S.C0, U=0.16)))
     assert r["retries"] >= 1 and all(0.0 < v < 1.0 for v in r["x"])
     assert abs(r["chi"] - 0.89892) < 1e-4
+
+
+def test_nonphysical_plug_root_raises():
+    """E = 0 at U 0.30 m/s, eps_s 0.35: the well-mixed start raises, the 10 m2/s solution leads to the plug value."""
+    from dataclasses import replace
+    import pytest
+    c = M.Case(_p(), replace(S.C0, U=0.30, eps_s=0.35))
+    fv10 = M.DispersedFV(c, 400, 10.0)
+    start = fv10.guess_well_mixed(M.well_mixed(c))
+    fv = M.DispersedFV(c, 400, 0.0)
+    with pytest.raises(RuntimeError, match="non-physical root"):
+        fv.solve(start)
+    assert abs(fv.solve(fv10.solve(start).u).results()["chi"] - M.plug_ivp(c)["chi"]) < 1e-3
+    assert fv.u.min() > 0
+
+
+def test_rate_as_measured():
+    """The rate as measured is a third of the source's rate; at 0.35 m/s and eps_s 0.30 it gives 0.264 well mixed."""
+    from dataclasses import replace
+    c, cm = M.Case(_p(), S.C0), M.Case(_p(), replace(S.C0, a_fac=M.MEASURED))
+    assert abs(c.r0 / cm.r0 - 3.0) < 1e-12
+    assert abs(M.well_mixed(cm)["chi"] - load_claims(PAGE)["X_wm_meas_B"]) < 1e-6
