@@ -1,0 +1,7 @@
+quantity,P_bar,feed_LN_min,permeate,value_pct,page
+H2_recovery,3,0.5,atmospheric,80.2,6
+H2_recovery,3,0.5,vacuum,98.7,6
+H2_recovery,1,0.5,vacuum,94.8,7
+H2_recovery,1,1.0,vacuum,75.8,7
+H2_purity_dead_end,,1.0,,99.9975,6
+H2_purity_double_sealed,,1.0,,99.9892,6

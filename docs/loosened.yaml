@@ -1191,3 +1191,11 @@
   metric: nonstraightness_varK_swept_min
   date: 2026-12-23
   reason: "the minimum over a sweep to 800 degC, about three times the largest drop of Figure 12; the page now states the departure only at Figure 12's drops (nonstraightness_varK_at_fig12_max, kept)"
+- page: D3.8
+  metric: k11_n_bv_peaks
+  date: 2026-12-23
+  reason: "kind bound -> exact: the bound (at least 1) let the published count of 3 change unseen; the count is now exact with a margin of 10 K to the 10 K threshold (at least 1 K required)"
+- page: D3.8
+  metric: k9_n_runs
+  date: 2026-12-23
+  reason: "the count is of an explicit list of 13 runs, which a feed temperature of 650 K no longer changes (the row still moves other claims); three other rows still fail it, and the oxygen cutoff is named in the README"

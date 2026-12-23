@@ -337,9 +337,14 @@ def eq_state_nested(n0, T, p, Kfun, coke=0.0):
 
     Nested brackets: the CO2 amount ``b`` from the WGS quotient at a given
     CH4 amount ``a``, then ``a`` from the SMR quotient. O2 is absent at
-    equilibrium (its equilibrium pressure against H2/H2O is negligible).
+    equilibrium (its equilibrium pressure against H2/H2O is negligible). With
+    less oxygen than carbon the CO amount is at most ``O``, so ``a`` is at least
+    ``C - O``. Raises ``ValueError`` when no equilibrium with all five species
+    is bracketed.
     """
     C, Hh, O = element_totals(n0, coke)
+    amin = max(0.0, C - O)                   # the oxygen left can hold no more carbon than O
+    a0 = amin + 1e-9 * C if O <= C else 0.0  # O <= C: the CO2 window has zero width at amin itself
     K1, K2 = Kfun(T)
 
     def comp(a, b):
@@ -365,10 +370,15 @@ def eq_state_nested(n0, T, p, Kfun, coke=0.0):
         N = a + b + c + w + g
         return np.log(c * g ** 3 * p ** 2) - np.log(K1 * a * w * N ** 2)
 
-    amax = (brentq(lambda a: window(a)[1] - window(a)[0], 0.0, C, xtol=1e-16)
-            if window(C)[1] <= window(C)[0] else C)
-    a = brentq(fs, 1e-12 * C, amax * (1 - 1e-3), xtol=1e-17, rtol=1e-15)
-    b = b_of_a(a)
+    try:
+        amax = (brentq(lambda a: window(a)[1] - window(a)[0], a0, C, xtol=1e-16)
+                if window(C)[1] <= window(C)[0] else C)
+        a = brentq(fs, max(a0, 1e-12 * C), amin + (amax - amin) * (1 - 1e-3), xtol=1e-17, rtol=1e-15)
+        b = b_of_a(a)
+    except ValueError as e:
+        raise ValueError(f"no equilibrium of CH4, CO, CO2, H2 and H2O bracketed at {T:g} K and {p:g} bar for "
+                         f"C : H : O = {C:g} : {Hh:g} : {O:g} (moles); the feed is too rich or too lean in "
+                         f"oxygen for this function ({e})") from e
     c, w, g = comp(a, b)
     return {"CH4": a, "CO2": b, "CO": c, "H2O": w, "H2": g}
 
@@ -378,6 +388,12 @@ def T_ad_eq_nested(th, n0, p, Kfun, T0=808.0, coke=0.0, route="A"):
     Hin = th.H(n0, T0, route)
     return brentq(lambda T: th.H(eq_state_nested(n0, T, p, Kfun, coke), T, route) - Hin,
                   900.0, 2500.0, xtol=1e-11, rtol=1e-14)
+
+
+def carbon_activity(th, n, T, p):
+    """Activity of graphite by methane cracking, CH4 = C + 2 H2, of the gas ``n`` (moles); above 1 carbon can form."""
+    N = sum(n.values())
+    return np.exp(1e3 * float(th.spl["CH4"][2](T)) / (R * T)) * n["CH4"] / N * p / (n["H2"] / N * p) ** 2
 
 
 EQ_SPECIES = ("CH4", "CO", "CO2", "H2", "H2O")
@@ -392,8 +408,15 @@ def adiabatic_equilibrium(th, n0, p, Kfun, T0=808.0, coke=0.0, route="A", T_gues
     methane while the feed enthalpy is kept (the graphite's enthalpy is left
     out). The guess is the isothermal equilibrium at ``T_guess``.
 
-    Returns ``(T, moles, result)``.
+    Returns ``(T, moles, result)``. A species in ``n0`` other than
+    ``SPECIES`` raises ``ValueError``: the products hold no inert, so its
+    enthalpy would enter the feed only. A feed for which the guess finds no
+    equilibrium raises ``ValueError``, a ``newton`` that does not converge
+    ``RuntimeError``. Solid carbon is left out; check the carbon activity.
     """
+    unknown = sorted(set(n0) - set(SPECIES))
+    if unknown:
+        raise ValueError(f"adiabatic_equilibrium: unsupported feed species {unknown}; supported: {SPECIES}")
     C, Hh, O = element_totals(n0, coke)
     H0 = th.H(n0, T0, route) + dH
     h = th.h(route)
@@ -413,9 +436,10 @@ def adiabatic_equilibrium(th, n0, p, Kfun, T0=808.0, coke=0.0, route="A", T_gues
                         ln[2] + ln[3] - ln[1] - ln[4] - np.log(K2), (Hn - H0) / 1e5])
         return out.reshape(1, 6)
 
-    res = newton(lambda x: jac(rows, x), x0, tol=tol, maxfev=60)
+    res = _cell_newton(lambda x: jac(rows, x), x0, tol, 60)      # a breakdown counts as no convergence
     if not res.success:
-        raise RuntimeError(f"adiabatic equilibrium: {res.message}")
+        raise RuntimeError(f"adiabatic equilibrium: newton did not converge for the feed {n0} at {p:g} bar, "
+                           f"T0 = {T0:g} K, from T_guess = {T_guess:g} K: {res.message}")
     x = res.x.reshape(1, 6)
     n = dict(zip(EQ_SPECIES, np.exp(x[0, :5])))
     res.fun_value = rows(x)
