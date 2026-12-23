@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Steam methane reforming: the Xu-Froment intrinsic kinetics"
-# description: "The Xu-Froment rate equations, rebuilt from the printed 1989 tables, reproduce the 61 conversions plotted in the paper's Figures 2 and 3 to 0.0017 on average, with nothing fitted."
+# description: "The Xu-Froment rate equations, rebuilt from the printed 1989 tables, reproduce the 61 conversions of the paper's Figures 2 and 3, which are among the data the constants were fitted to, to 0.0017 on average."
 # categories: [sec:C, struct:S1, struct:S2, tier:T1, data:tier2, data:tier4, phase:gas, phase:gas-solid]
 # date: 2026-07-26
 # ---
@@ -884,10 +884,11 @@ display(Markdown(
     f"{HS[823.0]:.4f} at 823 K and {HS[848.0]:.4f} at 848 K, against observed biases of "
     f"{DM['bias_long_823K']:+.4f} and {DM['bias_long_848K']:+.4f} there (ratios "
     f"{RATIO[823.0]:.2f} and {RATIO[848.0]:.2f}): the same size. Xu and Froment do not report "
-    f"the $K_i$ they used, so a 5 % error in these constants could account for the residual at "
-    f"those two temperatures. It does not show that it does: the curves the paper prints in "
-    f"Figure 2, drawn with the authors' own constants, also run above most of these markers at "
-    f"823 K and above the last one at 848 K. The cause is not established. "
+    f"the $K_i$ they used, so a 5 % error in these constants could account for most of the "
+    f"residual at 823 K and all of it at 848 K. It does not show that it does: the curves the paper "
+    f"prints in Figure 2, drawn with the authors' own constants, also run above the markers at "
+    f"these space times, above all of them at 773 and 798 K, most at 823 K and the last one at "
+    f"848 K. The cause is not established. "
     f"**At 773 and 798 K a 5 % error is not enough.** There the gas is further from "
     f"equilibrium ($\\beta_\\mathrm{{I}}$ down to {BL[:, 0].min():.2f} at the measured points), "
     f"the same shift moves the prediction by only {HS[773.0]:.4f} and {HS[798.0]:.4f}, "
@@ -1035,7 +1036,8 @@ display(Markdown(
     f"**The times above are for the law.** The measured conversions at 798 to 848 K give a "
     f"$V(\\mathrm{{II}})$ with median {V2_MED[0]:.2f} against {V2_MED[1]:.2f} for the law at the "
     f"same space times, so the measurements put the shift closer to equilibrium than the law "
-    f"does. In the paper's estimates per temperature $k_2$ comes only from the CO₂/H₂ runs at "
+    f"does. This holds for the median and for a $K_2$ within 5 % of the one used here; single "
+    f"markers scatter widely around 1. In the paper's estimates per temperature $k_2$ comes only from the CO₂/H₂ runs at "
     f"573 to 673 K, because in the reforming runs the shift was too close to equilibrium to "
     f"estimate it."))
 
@@ -1101,10 +1103,11 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # with $R = 8.312$ J/(mol K) (`round_trip(rows, R=8.312e-3)`): each row as printed is
 # then inside its rounding, and a ratio above 1 points to a slip.
 #
-# **The equilibrium constants are the weak ingredient.** They are not from this
-# paper, check 2 cannot see their intercepts, and at the two hotter temperatures
-# the long-space-time residual is the size of a 5 % change in them. A model that
-# replaces them by a thermodynamic database should re-run check 5.
+# **The equilibrium constants are the least tested ingredient.** They are not from
+# this paper and check 2 cannot see their intercepts. At the two hotter temperatures
+# the long-space-time residual is the size of a 5 % change in them, but do not tune
+# them to remove it: the paper's own curves run above most of the same markers. A
+# model that replaces them by a thermodynamic database should re-run check 5.
 #
 # **Going further with the same residual.** `SteamReformer.residual` is the whole
 # model. To make the tube non-isothermal, add an enthalpy field to the state (a

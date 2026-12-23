@@ -33,9 +33,10 @@ predictions at the long-space-time measurements by
 0.0035 <!-- claim: k_halfspan_long_848K -->, the size of the bias there
 (0.0035 <!-- claim: bias_long_823K --> and 0.0023 <!-- claim: bias_long_848K -->);
 the equilibrium constants are the one ingredient that does not come from this
-paper. A 5 % error in them could account for the bias there, but the paper's own
-curves in Figure 2 also run above most of these markers at 823 K and above the last
-one at 848 K, so the cause is not established. At 773 and 798 K the same shift moves them by only
+paper. A 5 % error in them could account for most of the bias at 823 K and all of it at
+848 K, but the paper's own curves in Figure 2 also run above the markers at these space
+times, above all of them at 773 and 798 K, most at 823 K and the last one at 848 K, so the
+cause is not established. At 773 and 798 K the same shift moves them by only
 0.0005 <!-- claim: k_halfspan_long_773K --> and
 0.0014 <!-- claim: k_halfspan_long_798K --> against biases of
 0.0028 <!-- claim: bias_long_773K --> and 0.0039 <!-- claim: bias_long_798K -->,
@@ -45,7 +46,8 @@ The computed approach to equilibrium of the water-gas shift, V(II), is a value o
 law. At 798 to 848 K the measured conversions give a V(II) with median
 1.01 <!-- claim: v2_measured_median -->, the law
 0.90 <!-- claim: v2_law_median -->: the measurements put the shift closer to
-equilibrium than the law does.
+equilibrium than the law does. This holds for the median and for a K2 within 5 % of the
+one used here; single markers scatter widely around 1.
 
 The discretisation does not enter: first-order upwind on 1000 cells meets an
 independent Radau integration of the same ODEs to
@@ -168,5 +170,12 @@ and carbon-closure checks, exiting non-zero if any of them fails.
   their printed digits allow; the offset is common to all rows and disappears if
   R T_ref is slightly smaller.
 - 2026-12-23: said the residual at 823 and 848 K cannot be charged to the kinetics. A
-  5 % error in the equilibrium constants could account for it, but the paper's own
-  curves also run above most of the markers there; the cause is not established.
+  5 % error in the equilibrium constants could account for most or all of it, but the
+  paper's own curves also run above most of the long-space-time markers at 823 K and above
+  the last one at 848 K; the cause is not established.
+- 2026-12-23: said the runs behind the factors 1.225 and 2.246 are different chemistry.
+  They are the same three reactions with a CO₂/H₂ feed, which this page does not solve.
+- 2026-12-23: said that one reference temperature for all seven parameters biases the
+  temperature dependence. It multiplies K_CH4 and K_H2O by a constant factor.
+- 2026-12-23: the parameter sidecar said that the factor 2.246 comes from extrapolating
+  Figure 1. The paper finds it by least squares on experiments with fresh catalyst (p. 94).

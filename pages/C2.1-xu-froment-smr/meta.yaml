@@ -65,9 +65,10 @@ adds: >
   space time. A 5 % shift in the equilibrium constants, which Xu and Froment do
   not tabulate, moves the long-space-time predictions at 823 and 848 K by 0.0025
   and 0.0035, the size of the bias there (0.0035 and 0.0023), so a 5 %
-  error in them could account for the residual at those temperatures. The paper's
-  own curves also run above most of these markers at 823 K and above the last one
-  at 848 K, so the cause is not established; at 773 and 798 K the same shift covers
+  error in them could account for most of the residual at 823 K and all of it at
+  848 K. The paper's own curves also run above the markers at these space times,
+  above all of them at 773 and 798 K, most at 823 K and the last one at 848 K, so
+  the cause is not established; at 773 and 798 K the same shift covers
   only 0.19 and 0.36 of the bias. Second, the
   approach to equilibrium of each reaction is plotted along the reactor: the
   water-gas shift runs 0.03 to 0.18 in beta ahead of reforming at the outlet and
@@ -75,13 +76,15 @@ adds: >
   848 K). These are values of the law, not measurements: the paper plots its
   measured V(II) against space time in Figure 6, and Part II plots all three
   ratios along a commercial tube in Figure 5. The measured conversions at 798 to
-  848 K give V(II) a median of 1.01 against 0.90 for the law.
+  848 K give V(II) a median of 1.01 against 0.90 for the law; single markers
+  scatter widely around 1.
 
 agreement: >
   0.0017 mean absolute deviation in conversion over all 61 digitised points
   (30 total-conversion, 31 conversion-into-CO2) at 773-848 K, worst point
   0.0058, or 2.7 % of the mean measured conversion, against a digitisation
-  error of about 0.0006. Nothing was fitted: the preexponential
+  error of about 0.0006. Nothing was fitted here, but these runs are among those
+  the constants were estimated from: the preexponential
   factors are Table 6 and the energies Table 5, as printed.
 
 caveats: >

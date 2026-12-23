@@ -4410,8 +4410,8 @@ models:
     title: "Steam methane reforming kinetics (Xu & Froment)"
     description: >
       The Xu-Froment rate equations, rebuilt from the printed 1989 tables, reproduce
-      the 61 conversions plotted in the paper's Figures 2 and 3 to 0.0017 on average,
-      with nothing fitted.
+      the 61 conversions of the paper's Figures 2 and 3, which are among the data the
+      constants were fitted to, to 0.0017 on average.
     section: C
     status: published
     tier: T1

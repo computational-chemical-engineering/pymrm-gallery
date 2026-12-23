@@ -63,8 +63,8 @@ activity_level:
         after multiplying these rate parameters by 1.225.
       * 2.246 - the fresh-catalyst factor. All rate coefficients must be
         multiplied by 2.246 when the equations are used with fresh catalyst.
-        The paper obtains it by least squares on six runs with fresh catalyst
-        and a CO2/H2 feed at 673 K and 3 bar (p. 94).
+        The paper obtains it by least squares on experiments at six space
+        times with fresh catalyst and a CO2/H2 feed at 673 K and 3 bar (p. 94).
 
 omissions:
   - "K_CO2 has no entry: it was never statistically significant, from either
