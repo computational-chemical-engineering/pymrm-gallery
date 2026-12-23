@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Langmuir 1918: the monolayer isotherm, and a multilayer equation that coincides with it at his pressures"
-# description: "At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his own multilayer equation coincide, because with the second layer held as in the liquid both describe a single layer. The multilayer equation then puts at most about 0.15 % of the molecules above the first layer, and in the tightest isotherm the RMS scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm cannot choose between them. Langmuir does not use it for that; he argues from the amounts, which stay below one monomolecular layer: the largest fitted saturation amount is 0.857 of a layer of cubes with the volume per molecule of the liquid. The data do separate his isotherm from Freundlich's power law: with two refitted constants each, Freundlich's RMS error is 3.82 times Langmuir's for nitrogen on mica at 90 K (Table VII), and it is the larger one on 13 of the 14 isotherms with at least four points."
+# description: "At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his own multilayer equation coincide, because with the second layer held as in the liquid both describe a single layer. The multilayer equation then puts at most about 0.15 % of the molecules above the first layer, and in the most sensitive isotherm the RMS scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm cannot choose between them. Langmuir does not use it for that; he argues from the amounts, which stay below one monomolecular layer: the largest fitted saturation amount is 0.857 of a layer of cubes with the volume per molecule of the liquid. The data do separate his isotherm from Freundlich's power law: with two refitted constants each, Freundlich's RMS error is 3.82 times Langmuir's for nitrogen on mica at 90 K (Table VII), and it is the larger one on 13 of the 14 isotherms with at least four points."
 # categories: [sec:J, struct:S1, tier:T0, data:tier5, phase:gas-solid]
 # date: 2026-08-07
 # ---
@@ -29,7 +29,7 @@
 # **At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his
 # own multilayer equation coincide, because with the second layer held as in the
 # liquid both describe a single layer.** The multilayer equation then puts at most
-# about 0.15 % of the molecules above the first layer, and in the tightest isotherm the RMS
+# about 0.15 % of the molecules above the first layer, and in the most sensitive isotherm the RMS
 # scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm
 # cannot choose between them. Langmuir does not use it for that; he argues from the
 # amounts, which stay below one monomolecular layer: the largest fitted saturation
@@ -1457,8 +1457,8 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 # %% [markdown]
 # ### 6.9 The isotherm cannot tell Case I from Case VI at these pressures
 #
-# Langmuir takes Case I because his gases are "far below saturation" (journal page
-# 1384), and he states beforehand that at pressures much below saturation the surface
+# Langmuir takes Case I because he has "plane crystal surfaces" and gases "far below
+# saturation" (journal pages 1383-1384), and he states beforehand that at pressures much below saturation the surface
 # tends to become covered with a single layer (page 1374). This section computes how
 # far below saturation he was, how much of the film Case VI then puts above the first
 # layer, and how far the two equations are apart.
@@ -1470,7 +1470,9 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 # $$p_0 \;=\; \frac{\sqrt{MT}}{43.75\times10^{-6}\;\sigma_\mathrm{liq}}.$$
 #
 # This $\sigma_2$ is an input, not a finding: the second and higher layers are held
-# as in the liquid, with the life of Table XXI. Langmuir does not print the vapour
+# as in the liquid, with the life of Table XXI. Langmuir implies the same: with $\sigma_3=\dots=\sigma_2$
+# eq. (29) becomes infinite at $\sigma_2\mu=1$, and he says that this happens when
+# saturation is reached (journal page 1375). He does not print the vapour
 # pressures he used. At 155 K nitrogen, carbon monoxide, argon and oxygen are above
 # their critical temperature, so their four values are extrapolated vapour pressures
 # and not saturation pressures. **The conclusion does not depend on them.** The
@@ -2426,10 +2428,11 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # variables the paper itself supplies through eq. (39), and it shows why the isotherm
 # cannot choose between his two equations: with the second layer held as in the
 # liquid, both describe a single layer at his pressures, with at most about 0.15 % of
-# the molecules above the first. Langmuir does not argue from the shape of the
-# isotherm; he argues from the amounts, which stay below one monomolecular layer
-# (journal page 1391). The largest difference between the two equations over his
-# isotherms is **0.160 %**, and in the tightest isotherm the scatter is **12.2 times**
+# the molecules above the first. Langmuir reads the agreement of eq. (31) with his
+# data as a sign of Case I (journal page 1384) and does not set it against Case VI. That
+# there is less gas than one monomolecular layer he concludes from the amounts (journal
+# page 1391). The largest difference between the two equations over his
+# isotherms is **0.160 %**, and in the most sensitive isotherm the scatter is **12.2 times**
 # their largest separation.
 #
 # **What the refit of eq. (29) says.** Fitting eq. (29) to Table VII with $p_0$ taken
@@ -2448,8 +2451,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   page has no transport. `J1.9` has the column with Langmuir mixtures at local
 #   equilibrium, `J1.7` breakthrough with a linear isotherm, and `J1.5` the
 #   linear-driving-force constant for uptake by one particle.
-# - **The identity chain** $b \to b' \to N_0 \to \beta$. It is the cheapest
-#   self-check that exists for any adsorption dataset reported as a monolayer
+# - **The identity chain** $b \to b' \to N_0 \to \beta$. It is a cheap
+#   self-check for any adsorption dataset reported as a monolayer
 #   capacity: convert to molecules per unit area and divide by
 #   $(N/V)^{2/3}$, with $N$ Avogadro's number and $V$ the molar volume of the liquid
 #   (Langmuir's cubes; the count is 8.4 % lower for close-packed spheres). If
@@ -2464,8 +2467,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   claiming that data support a monolayer model over a multilayer one, compute
 #   $p/p_0$ and evaluate how far apart the two models actually are there. If
 #   $p/p_0$ is small and the second layer is held as in the liquid, both describe a
-#   single layer and the fit cannot choose. On this
-#   paper the largest difference is 0.160 %, and in the tightest isotherm the scatter is
+#   single layer and differ by about one to two times $p/p_0$; when the scatter of the data
+#   is larger than that, the fit cannot choose. On this
+#   paper the largest difference is 0.160 %, and in the most sensitive isotherm the scatter is
 #   12.2 times the separation.
 #
 # ### What you must not take from here

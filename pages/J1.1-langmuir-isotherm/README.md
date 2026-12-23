@@ -3,7 +3,7 @@
 **At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his
 own multilayer equation coincide, because with the second layer held as in the
 liquid both describe a single layer.** The multilayer equation then puts at most
-about 0.15 <!-- claim: share_above_first_max_pct --> % of the molecules above the first layer, and in the tightest isotherm the RMS
+about 0.15 <!-- claim: share_above_first_max_pct --> % of the molecules above the first layer, and in the most sensitive isotherm the RMS
 scatter of the data is 12.2 <!-- claim: scatter_over_sep_min --> times the largest separation of the two curves, so the isotherm
 cannot choose between them. Langmuir does not use it for that; he argues from the
 amounts, which stay below one monomolecular layer: the largest fitted saturation
@@ -303,6 +303,7 @@ upper layers there; $p_0$ is an input from Table XXI.
 - 2026-12-23. The page called the identity of Case VI with the BET equation its own result. It is in print: Swenson and Stadie (2019), Supporting Information.
 - 2026-12-23. The page called the layer behind $\beta$ close-packed and advised a close-packing count. Langmuir counts one molecule per $d^2$, a square array of cubes; a count for close-packed spheres is 8.4 <!-- claim: close_packed_count_drop_pct --> % lower.
 - 2026-12-23. The page said that Table IV is the only mica table without a $q_\mathrm{cal}$ column and that Tables V and XVII pass the test that Table IV fails. Table V has no such column either, and its printed $b$ is further from the two-point solution than Table IV's; what separates them is the rounding of the observations.
+- 2026-12-23. The notebook put the worst $\beta$, corrected for the blank bulb, between `0.600` and `0.771`, by taking off 30 and 10 %. A value that is 10 to 30 % too high has to be divided by 1.3 to 1.1; the notebook prints the range.
 
 ## Caveats worth reading before reusing anything
 

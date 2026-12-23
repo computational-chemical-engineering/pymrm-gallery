@@ -7776,7 +7776,7 @@ models:
       multilayer equation coincide, because with the second layer held as in the liquid both
       describe a single layer. The multilayer equation then puts at most about 0.15
       <!-- claim: share_above_first_max_pct --> % of the molecules above the first layer, and
-      in the tightest isotherm the RMS scatter of the data is
+      in the most sensitive isotherm the RMS scatter of the data is
       12.2 <!-- claim: scatter_over_sep_min --> times the largest separation of the two curves, so
       the isotherm cannot choose between them.
       Langmuir does not use it for that; he argues from the amounts, which stay below one
