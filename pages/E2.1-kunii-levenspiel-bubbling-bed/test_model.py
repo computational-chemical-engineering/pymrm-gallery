@@ -47,6 +47,13 @@ def test_crossing_needs_the_range():
     assert backmix_crossing(h3) > 50.0
 
 
+def test_solids_in_the_bubbles_remove_the_limit():
+    """With gamma_b = 0 K_f stays below the limit; with gamma_b = 0.01 it passes it."""
+    assert Kf_closed(1e6, H) < ceiling_Kf(H)
+    km = load_claims(PAGE)["limit_passed_Km_gb01"]
+    assert Kf_closed(km, hydrodynamics(**C, gamma_b=0.01)) == pytest.approx(ceiling_Kf(H), rel=1e-6)
+
+
 def test_stored_claims_reproduced():
     """The committed ceiling and extension maximum, each held to its own rtol."""
     stored = load_claims(PAGE)

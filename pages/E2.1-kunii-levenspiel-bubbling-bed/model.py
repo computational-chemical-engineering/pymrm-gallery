@@ -29,6 +29,9 @@ KL = dict(c_ubr=0.711, c_kbc_visc=4.5, c_kbc_diff=5.85, c_kce=6.78)
 def hydrodynamics(u0, umf, emf, em, Lm, db, alpha, D, gamma_b=0.0, coef=None):
     """The bubbling-bed flow model: equations 2, 3, 4, 10, 12, 15, 17 and 51.
 
+    Nothing is checked: the result is meaningful only for
+    ``u_br > u_mf / eps_mf`` and a positive ``ge``.
+
     Parameters
     ----------
     u0, umf : float
@@ -130,7 +133,10 @@ def Kf_closed(Km, h):
 
 
 def ceiling_Kf(h):
-    """The limit of K_f as K_r goes to infinity: ``K_bc L_f / u_b``.
+    """The limit of K_f as K_r goes to infinity with no solids in the bubbles.
+
+    ``K_bc L_f / u_b``, equation 55 with ``gamma_b = 0``. With ``gamma_b > 0``
+    equation 49 has no limit; the ``gb`` of ``h`` is not used here.
 
     Parameters
     ----------
@@ -140,8 +146,8 @@ def ceiling_Kf(h):
     Returns
     -------
     float
-        The largest K_f the bed can reach; ``1 - exp(-ceiling)`` is the largest
-        conversion.
+        The largest K_f of equation 56; ``1 - exp(-ceiling)`` is the largest
+        conversion of equation 54 for ``gamma_b = 0``.
     """
     return h["Kbc"] * h["Lf"] / h["ub"]
 
@@ -428,7 +434,7 @@ def extended_exact(Km, h, ve_mode="balance", scaled=True):
     def modes(z):
         if not scaled:
             return W * np.exp(lam * z)
-        return W * np.where(lam.real <= 0, np.exp(lam * z), np.exp(lam * (z - L)))
+        return W * np.exp(lam * np.where(lam.real <= 0, z, z - L))
 
     P0, PL = modes(0.0), modes(L)
     su = v[0] + v[1]

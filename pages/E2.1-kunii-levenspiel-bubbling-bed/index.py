@@ -16,28 +16,29 @@
 
 # %% [markdown]
 # ---
-# title: "The bubbling bed, and the conversion ceiling nobody can buy their way past"
-# description: "Kunii and Levenspiel's 1968 model of a fluidized bed reduces to one algebraic expression. Reproducing their three worked appendices verifies it, and then the same expression says a bed cannot exceed 99.1 % conversion however good the catalyst is."
+# title: "The bubbling bed, and the conversion limit set by bubble-to-cloud exchange"
+# description: "Kunii and Levenspiel's 1968 model of a fluidized bed reduces to one algebraic expression, and the numbers of their three worked appendices are reproduced. Without catalyst inside the bubbles the expression has a conversion limit, 99.1 % for their ozone bed; with 1 % solids in the bubbles, the upper end of their range, that value is passed at a rate group of about 109."
 # categories: [sec:E, struct:S7, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-30
 # ---
 #
-# # The bubbling bed, and the conversion ceiling nobody can buy their way past
+# # The bubbling bed, and the conversion limit set by bubble-to-cloud exchange
 #
 # **Catalog ID:** `E2.1` · **Structures:** `S7` (multiphase coupling) · **Tier:** T0
 #
-# A fluidized bed is the only common reactor that routinely converts **less than a
-# perfectly stirred tank**. Feed a catalytic bed hard enough and conversion stops
-# responding to the catalyst altogether: gas rides up inside bubbles, and bubbles
-# have almost no catalyst in them.
-#
-# Kunii and Levenspiel's 1968 paper is where that behaviour got a quantitative
-# model with **one adjustable parameter**, the effective bubble diameter, instead
-# of the six that competing two-region models needed. This page reproduces it,
-# checks it against the three worked examples the authors printed, asks the
-# question the model answers but the paper never states (*how good can a bubbling
-# bed get?*), and then puts back the gas transport in the cloud and the emulsion
-# that the published model leaves out.
+# Gas crosses a fluidized bed mostly in bubbles that hold almost no catalyst, so a
+# bed can convert less than a perfectly stirred tank with the same catalyst and
+# feed. Kunii and Levenspiel's 1968 model describes this with one fitted parameter,
+# the effective bubble diameter. **If the bubbles hold no catalyst, the model gives
+# a first-order reaction a conversion limit that is set by the bed and its gas
+# exchange and not by the catalyst: 99.1 % for the ozone bed of their worked
+# example, with 3.7 cm bubbles.** With solids in the bubbles there is no such limit:
+# at 0.001 and 0.01 volumes of solids per volume of bubble, the ends of the paper's
+# range, that value is passed when the rate group (rate constant times solids volume
+# over gas flow) reaches 372 and 109, far beyond the 8 at which the paper's figure
+# for this bed ends. This page reproduces the numbers of the three worked examples,
+# evaluates the paper's fast-reaction limit for that bed, and then puts back the gas
+# flow in the cloud and the emulsion that the model neglects.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -104,24 +105,26 @@ def brk(row, metric, broken):
 # | interchange cloud $\to$ emulsion | $K_{ce}$ |
 # | reaction on the solids in the emulsion | $\gamma_e K_r$ |
 #
-# Every one of these follows from **one** fitted quantity, the effective bubble
-# size $d_b$. That is the claim of the paper, and it is what makes the model
-# usable: the same $d_b$ has to explain gas–solid mass transfer, gas–solid heat
-# transfer *and* catalytic conversion, and the paper works all three.
+# The two exchange coefficients follow from the effective bubble size $d_b$ and the
+# measured properties and velocities of gas and bed; $\gamma_c$ and $\gamma_e$ also
+# need the wake ratio $\alpha$, and $\gamma_b$ is an experimental estimate. The paper
+# applies the model to gas–solid mass transfer, gas–solid heat transfer and
+# catalytic conversion, with $d_b$ fitted to each set of data. For one bed,
+# Kettenring's, the same sizes serve for heat and mass transfer. The model itself
+# was proposed in a companion paper (Kunii and Levenspiel, Ind. Eng. Chem.
+# Fundamentals 7, 446, 1968).
 #
-# Two of the older explanations are worth naming because the model has to beat
-# them. Tanks-in-series and axial-dispersion models can only produce conversions
-# **between** plug flow and backmix flow; measured beds routinely fall below
-# backmix. And a dozen two-region models with up to six parameters could each fit
-# one data set and no other.
+# The paper names two older explanations. Tanks-in-series and dispersion models can
+# only produce conversions **between** plug flow and backmix flow, while fluidized
+# beds often fall below backmix. And at least a dozen two-region models with one to
+# six parameters had each been fitted only to the data of its own study.
 
 # %% [markdown]
 # ## The published model
 #
-# Everything below was read off 600 dpi renders of the printed pages. The scan's
-# text layer renders equations 49, 50 and 56 as loose fragments and drops decimal
-# points (appendix C's $13.2\,\mathcal{K}_m$ comes out as `1.32 K_m`), so it was
-# not used. Equation numbers are the paper's.
+# Everything below was read off 600 dpi renders of the printed pages, because the
+# scan's text layer renders equations 49, 50 and 56 as loose fragments. Equation
+# numbers are the paper's.
 #
 # **Flow.** With $u_0 > 2u_{mf}$ only large fast bubbles survive, and
 #
@@ -147,6 +150,9 @@ def brk(row, metric, broken):
 # K_{ce} \cong 6.78\left(\frac{\varepsilon_{mf}\mathfrak{D}_e u_b}{d_b^{3}}\right)^{1/2}
 # \tag{10, 12}
 # $$
+#
+# Equation 12 is given for nonporous, nonabsorbing solids, and `hydrodynamics` uses
+# one diffusivity for $\mathfrak{D}$ and $\mathfrak{D}_e$, as appendix C does.
 #
 # **Solids distribution**, as volume of solids per volume of bubble:
 #
@@ -208,21 +214,32 @@ def brk(row, metric, broken):
 # differential equation only comes back when the assumption behind equations 48b
 # and 48c is relaxed, which is what the PyMRM section below does.
 #
-# ### The same structure, three times over
+# ### Mass transfer, heat transfer and reaction
 #
-# The mass-transfer result (eq. 27), the heat-transfer result (eq. 38) and the
-# reaction result are the *same* expression with $B_d$, $H_{bc}$ or $K_r$ in the
-# reacting slot:
+# The general mass-transfer result (eq. 26a) is the same continued fraction as
+# equation 49, with $B_d$ for $K_r$ and the bubble term multiplied by
+# $(\mathrm{Sh}^*)_t/(\mathrm{Sh}^*)_{mf}$. When absorption is fast it reduces to
+# equation 27. Equation 38 is the heat-transfer analogue of equation 27, with
+# $H_{bc}$ in the place of $K_{bc}$. The third expression, equation 55, is the
+# paper's counterpart of these two for a very fast reaction:
 #
 # $$
 # (\mathrm{Sh})_{\text{over-all}} \cong \frac{\delta}{1-\varepsilon_f}
 # \left[\gamma_b(\mathrm{Sh}^*)_t + \frac{y\varphi_s d_p^2}{6\mathfrak{D}}K_{bc}\right],
-# \qquad
+# \tag{27}
+# $$
+# $$
 # \mathrm{Nu}_{\text{apparent}} \cong \frac{1}{1-\varepsilon_f}
-# \left[\gamma_b(\mathrm{Nu}^*)_t + \frac{\varphi_s d_p^2}{6k_g}H_{bc}\right]
+# \left[\gamma_b(\mathrm{Nu}^*)_t + \frac{\varphi_s d_p^2}{6k_g}H_{bc}\right],
+# \tag{38}
+# $$
+# $$
+# \mathcal{K}_f = \frac{1}{1-\varepsilon_{mf}}\left(\frac{u_0}{u_{br}}\right)
+# \left[\gamma_b\mathcal{K}_m + \frac{(1-\varepsilon_m)L_mK_{bc}}{u_0}\right]
+# \tag{55}
 # $$
 #
-# The two prefactors differ deliberately: the text says equation 38 was obtained
+# The prefactors of equations 27 and 38 differ deliberately: the text says equation 38 was obtained
 # after "replacing $u_b$ by $u_0/\delta$", which cancels the $\delta$. The local
 # coefficients come from the single-sphere correlation, equation 1,
 # $\mathrm{Sh}^* = 2 + 0.6\,\mathrm{Sc}^{1/3}\mathrm{Re}^{1/2}$, evaluated at the
@@ -232,7 +249,7 @@ def brk(row, metric, broken):
 # ## Parameters and assumptions
 #
 # Three worked examples are printed as appendices, and between them they exercise
-# every equation above. Their inputs, as printed, are in the dataset's sidecar and
+# the main equations above. Their inputs, as printed, are in the dataset's sidecar and
 # in the cell below; the one used throughout the reaction sections is
 # **appendix C**, Kobayashi and Arai's ozone-decomposition bed.
 #
@@ -242,13 +259,18 @@ def brk(row, metric, broken):
 # $\alpha = 0.47$ here sits *outside* the 0.25–0.40 range equation 6 quotes: the
 # paper takes it from a different source and says so.
 #
-# **Two printed slips, recorded rather than repaired.** Appendix C prints
+# **Three printed slips in the appendices.** Appendix C prints
 # $u_0 = (6.6+9.9+13.2+20)/5 = 13.2$, four terms over five. The value 13.2 is used
 # everywhere downstream and is confirmed by the paper's own
 # $u_b = 13.2-2.1+42.8 = 53.9$, so nothing is in doubt; a term was dropped in
-# typesetting. Appendix B prints $(1-\varepsilon_f)(u_0+5.8) = 8.70$ where its own
-# stated $\varepsilon_{mf} = 0.50$ gives a different number. Both are carried into
-# the dataset as printed, and the Validation section shows what each implies.
+# typesetting; the legend of figure 9 lists a fifth velocity, 16.5 cm/s,
+# and prints 12.3 where its own $u_0/u_{mf}$ = 6.28 needs 13.2. Appendix C
+# also prints $K_r = 1.32\,\mathcal{K}_m/[(1-0.45)(34)] = 0.706\,\mathcal{K}_m$; the
+# result needs 13.2, the value of $u_0$, so the decimal point is misplaced in the
+# numerator. Appendix B prints $(1-\varepsilon_f)(u_0+5.8) = 8.70$ where its own
+# stated $\varepsilon_{mf} = 0.50$ gives a different number. The dataset holds
+# the printed results (13.2, 0.706 and 8.70), and the Validation section shows what
+# the 8.70 implies.
 
 # %%
 # Appendix C: Kobayashi and Arai's ozone bed, CGS, as printed.
@@ -309,11 +331,14 @@ def printed(appendix, symbol):
 # transcribed. No solver is involved and none is needed.
 #
 # **The distributed model.** Equations 48b and 48c freeze the cloud and the
-# emulsion: they carry no gas, they only exchange sideways. The paper flags the
-# limitation itself: for $u_0/u_{mf} < 6\sim11$ the emulsion gas flows *upward*
-# and, in its words, "the conversion of emulsion gas will have to be found by an
-# extension of the present analysis". Kobayashi's runs are at
-# $u_0/u_{mf} = 3.1$–$9.6$, straddling that boundary.
+# emulsion: they carry no gas, they only exchange sideways. The paper derives them
+# for downflow of emulsion gas and takes that downflow as comparatively small
+# (equation 47c). With appendix C's numbers the emulsion gas flows down with both
+# emulsion closures used here. The other case, upflow at $u_0/u_{mf} < 6\sim11$, the
+# paper leaves to "an extension of the present analysis", with the remark that for
+# $u_0/u_{mf} > 3$ the conversion can still be approximated by that of the bubble
+# stream. It expects slight upflow in Kobayashi's runs ($u_0/u_{mf}$ = 3.1–9.6) and
+# uses the downflow equations for them. The page reports no numbers for upflow.
 #
 # `BubblingBed` solves all three regions as a **1-D convection–exchange system**
 # on the fluidized height, state `C` of shape `(n, 3)` (height first, then bubble,
@@ -377,6 +402,16 @@ claims.value("paper_ve_sum_excess", v_pap.sum() / C["u0"] - 1, rtol=1e-4,
              note="eqs. 5 and 7: (v_b + v_c + v_e)/u_0 - 1")
 claims.value("cloud_wake_share_upflow", v_bal[1] / (v_bal[0] + v_bal[1]), rtol=1e-4)
 
+
+def gamma_e_zero_u0(coef=None):
+    """The u_0 [cm/s] above which equation 15 leaves no solids for the emulsion (gamma_b = 0)."""
+    h = hydrodynamics(**C, coef=coef)
+    return h["umf"] + h["ubr"] / h["fc"]      # gamma_e = 0: (1 - delta)/delta = V_c/V_b + alpha
+
+
+claims.value("gamma_e_zero_u0", gamma_e_zero_u0(), rtol=1e-6)
+print(f"gamma_e is positive for u_0 below {gamma_e_zero_u0():.1f} cm/s at this bubble size.")
+
 # %% [markdown]
 # ## Results
 
@@ -391,8 +426,8 @@ ax.semilogy(Km, np.exp(-Km), ":", color="0.35", lw=1.6, label="plug flow (eq. 42
 ax.semilogy(Km, 1.0 / (1.0 + Km), color="C3", lw=1.6, label="backmix flow (eq. 46)")
 ceil37 = ceiling_Kf(hC)
 ax.axhline(np.exp(-ceil37), color="C1", lw=1.2, ls=(0, (1, 1)))
-ax.text(3.4, np.exp(-ceil37) * 1.25, f"ceiling for $d_b$ = 3.7 cm: "
-        f"{100 * (1 - np.exp(-ceil37)):.2f} % conversion", color="C1", fontsize=8.5)
+ax.text(5.05, np.exp(-ceil37) * 1.12, r"$d_b$ = 3.7 cm, $\gamma_b$ = 0: limit "
+        f"{100 * (1 - np.exp(-ceil37)):.2f} %", color="C1", fontsize=8.5)
 ax.set_xlim(0, 8); ax.set_ylim(0.006, 1.05)
 ax.set_xlabel(r"$\mathcal{K}_m = (1-\varepsilon_m)L_m K_r/u_0$")
 ax.set_ylabel(r"$1-X_A$")
@@ -401,38 +436,45 @@ ax.legend(fontsize=8.5, loc="lower left")
 fig.tight_layout(); plt.show()
 
 # %% [markdown]
-# The three solid curves are the ones printed on the paper's figure 9, at the
+# The three blue curves are the ones printed on the paper's figure 9, at the
 # bubble sizes the authors fitted. Two features are worth naming.
 #
-# **The bed falls below backmix flow.** Not asymptotically: it crosses. Beyond a
-# finite $\mathcal{K}_m$ a bubbling bed converts less than a perfectly stirred
-# tank of the same catalyst, which no dispersion model can reproduce at all.
+# **The bed falls below backmix flow.** Not asymptotically: it crosses. With no
+# solids in the bubbles ($\gamma_b = 0$), beyond a finite $\mathcal{K}_m$ the bed
+# converts less than a perfectly stirred tank of the same catalyst, which no
+# dispersion model can reproduce at all. With solids in the bubbles it converts more
+# than the tank again once $\mathcal{K}_m$ is large enough.
 #
-# **And it flattens.** As $K_r \to \infty$ equation 49's bracket collapses to
-# $K_{bc}/K_r$, and $\mathcal{K}_f \to K_{bc}L_f/u_b$, a **finite ceiling** that
-# does not contain the rate constant. Reaction stops being the limiting step and
-# bubble-to-cloud interchange takes over completely.
+# **And it flattens.** With no solids in the bubbles ($\gamma_b = 0$, the paper's
+# equation 56, used for all three curves) the bracket of equation 49 tends to
+# $K_{bc}/K_r$ as $K_r \to \infty$, and $\mathcal{K}_f \to K_{bc}L_f/u_b$, a finite
+# limit without the rate constant: bubble-to-cloud interchange controls. With
+# $\gamma_b > 0$ there is no limit, because $\gamma_b K_r$ keeps growing. For this bed
+# 99.13 % is passed at $\mathcal{K}_m$ = 372 for $\gamma_b$ = 0.001 and at 109 for
+# $\gamma_b$ = 0.01, the ends of the paper's range (equation 16). The paper ignores
+# $\gamma_b$ only for reactions that are slow enough, and says of equation 55 that it
+# "rarely applies" (p. 488).
 #
-# Since the ceiling is finite and $1/(1+\mathcal{K}_m)$ falls without bound, every
-# bed crosses backmix flow somewhere, though for the smaller bubbles only at a
-# $\mathcal{K}_m$ two to five orders of magnitude beyond the 8 of figure 9, where
-# equation 54 sits at its ceiling and the model is no longer a description of any
+# With $\gamma_b = 0$ the limit is finite and $1/(1+\mathcal{K}_m)$ falls without
+# bound, so every bed crosses backmix flow somewhere, though for the smaller bubbles
+# only at a $\mathcal{K}_m$ two to five orders of magnitude beyond the 8 of figure 9, where
+# equation 54 sits at its limit and the model is no longer a description of any
 # bed. The crossing is a root of
 # $\ln(1+\mathcal{K}_m) - \mathcal{K}_f$, located by `pymrm.checks.find_roots` on
 # a logarithmic scan of $10^{-6}$ to $10^{9}$, which must find exactly one.
 
 # %%
 DB_LIST = (2.0, 3.0, 3.7, 4.2, 5.0, 7.0)
-print("Where the bubbling bed becomes worse than a stirred tank, and where it stops:")
-print(f"  {'d_b [cm]':>9}{'crosses backmix at K_m':>25}{'ceiling K_f':>14}{'max conversion':>17}")
+print("Where the bubbling bed becomes worse than a stirred tank, and its limit (gamma_b = 0):")
+print(f"  {'d_b [cm]':>9}{'crosses backmix at K_m':>25}{'limit K_f':>14}{'limit conversion':>17}")
 cross, ceil_conv = {}, {}
 for db in DB_LIST:
     h = hydrodynamics(**{**C, "db": db})
     cross[db] = backmix_crossing(h)
     ceil_conv[db] = 1 - np.exp(-ceiling_Kf(h))
     print(f"  {db:9.1f}{cross[db]:25.4g}{ceiling_Kf(h):14.3f}{100 * ceil_conv[db]:16.4f} %")
-print(f"\nAt the fitted d_b = 3.7 cm this bed cannot exceed {100 * ceil_conv[3.7]:.2f} % "
-      "conversion, however active the catalyst.")
+print(f"\nWith no solids in the bubbles, equation 54 gives at most {100 * ceil_conv[3.7]:.2f} % "
+      "for d_b = 3.7 cm.")
 claims.value("ceiling_conversion_db37", ceil_conv[3.7], rtol=1e-6)
 claims.value("ceiling_conversion_db50", ceil_conv[5.0], rtol=1e-6)
 claims.value("ceiling_conversion_db70", ceil_conv[7.0], rtol=1e-6)
@@ -441,7 +483,7 @@ claims.value("backmix_crossing_db37", cross[3.7], rtol=1e-6,
 claims.value("backmix_crossing_db30", cross[3.0], rtol=1e-6, note="find_roots, xtol 1e-12")
 claims.value("backmix_crossing_db20", cross[2.0], rtol=1e-6, note="find_roots, xtol 1e-12")
 print(f"The crossings for d_b = 2 and 3 cm, at K_m = {cross[2.0]:.2g} and {cross[3.0]:.1f}, are "
-      f"equation 54 at its ceiling: {cross[2.0] / 8:.0f} and {cross[3.0] / 8:.0f} times the K_m = 8 "
+      f"equation 54 at its limit: {cross[2.0] / 8:.0f} and {cross[3.0] / 8:.0f} times the K_m = 8 "
       "at the edge of figure 9, and outside any physical range. They state a property of "
       "equation 54, not a prediction for a bed.")
 
@@ -454,11 +496,33 @@ def crossings_found(hi):
 
 claims.exact("backmix_crossings_found", crossings_found(1e9),
              note=f"of the {len(DB_LIST)} bubble sizes in the table")
-print(f"{crossings_found(1e9)} of {len(DB_LIST)} bubble sizes cross backmix flow below K_m = 1e9.")
+print(f"{crossings_found(1e9)} of {len(DB_LIST)} bubble sizes cross backmix flow below K_m = 1e9 "
+      "(gamma_b = 0).")
+GB_CROSS = backmix_crossing(hydrodynamics(**{**C, "db": 3.0, "gamma_b": 0.001}))
+print("With gamma_b = 0.001 the 3 cm bed "
+      + ("does not cross backmix flow below K_m = 1e9." if GB_CROSS is None
+         else f"crosses backmix flow at K_m = {GB_CROSS:.4g}."))
+
+
+def limit_passed_Km(gamma_b, coef=None):
+    """The K_m at which the appendix C bed with solids in its bubbles passes the gamma_b = 0 limit."""
+    lim = ceiling_Kf(hydrodynamics(**C, coef=coef))
+    h = hydrodynamics(**{**C, "gamma_b": gamma_b}, coef=coef)
+    res = find_roots(lambda K: Kf_closed(K, h) - lim, 1.0, 1e6, n_scan=200, log=True)
+    if len(res["roots"]) != 1 or res["failed"]:
+        raise RuntimeError(res["message"])
+    return res["roots"][0]
+
+
+print("\nSolids in the bubbles remove the limit. The appendix C bed passes "
+      f"{100 * ceil_conv[3.7]:.2f} % at")
+for gb, name in ((0.001, "limit_passed_Km_gb001"), (0.01, "limit_passed_Km_gb01")):
+    claims.value(name, limit_passed_Km(gb), rtol=1e-6, note=f"find_roots; gamma_b = {gb}")
+    print(f"   K_m = {claims[name]:.0f} for gamma_b = {gb}")
 
 # %% [markdown]
-# The ceiling has a closed form, and the interesting thing about it is what it
-# does *not* contain. Substituting equation 4 for $L_f$ and $(1-\delta)u_b = u_{br}$:
+# The limit is the paper's equation 55 with $\gamma_b = 0$. Multiplied out, $u_0$
+# cancels. The same follows by substituting equation 4 for $L_f$ and $(1-\delta)u_b = u_{br}$:
 #
 # $$
 # \mathcal{K}_f^{\max} = \frac{K_{bc}L_f}{u_b}
@@ -466,9 +530,8 @@ print(f"{crossings_found(1e9)} of {len(DB_LIST)} bubble sizes cross backmix flow
 # $$
 #
 # Both $K_{bc}$ and $u_{br}$ depend on the bubble size and not on the gas
-# velocity, so **at a fixed bubble size the ceiling is independent of $u_0$**.
-# Push more gas through a bed and, at fixed bubble size, the best conversion it can
-# ever reach does not move.
+# velocity, so **at a fixed bubble size, and with $\gamma_b = 0$, the limit is
+# independent of $u_0$**.
 
 # %%
 db_grid = np.linspace(1.5, 8.0, 300)
@@ -481,38 +544,49 @@ ax.plot(C["db"], 100 * ceil_conv[3.7], "o", ms=7, color="C3")
 ax.annotate(f"{100 * ceil_conv[3.7]:.2f} %", (C["db"], 100 * ceil_conv[3.7]),
             textcoords="offset points", xytext=(8, -12), color="C3")
 ax.set_xlabel(r"effective bubble diameter $d_b$ [cm]")
-ax.set_ylabel("maximum attainable conversion [%]")
-ax.set_title("The ceiling: what an infinitely fast catalyst would give")
+ax.set_ylabel("conversion at the fast-reaction limit [%]")
+ax.set_title("Fast-reaction limit with no solids in the bubbles")
 ax.set_ylim(30, 101); ax.legend(fontsize=9)
 fig.tight_layout(); plt.show()
 
-U0_SET = (5.0, 13.2, 40.0, 200.0)
+U0_SET = (5.0, 13.2, 30.0, 50.0)   # cm/s; gamma_e stays positive for all four
 
 
 def ceiling_u0_spread(hydro=hydrodynamics):
-    """Relative spread of the ceiling K_f over U0_SET, at fixed d_b."""
+    """Relative spread of the limit K_f over U0_SET, at fixed d_b."""
     cs = np.array([ceiling_Kf(hydro(**{**C, "u0": u0})) for u0 in U0_SET])
     return float(np.ptp(cs) / np.mean(cs)), cs
 
 
 spread, cs = ceiling_u0_spread()
-print("ceiling K_f at u_0 =", ", ".join(f"{u:g}" for u in U0_SET), "cm/s:",
+print("limit K_f at u_0 =", ", ".join(f"{u:g}" for u in U0_SET), "cm/s:",
       ", ".join(f"{c:.10f}" for c in cs))
 print(f"relative spread below 1e-14 (here {spread:.1e}): an algebraic identity, since")
 print("K_bc(d_b) and u_br(d_b) contain no u_0 for any coefficient values.")
 claims.bound("ceiling_u0_spread", spread, max=1e-14, basis="identity")
 
+
+def deep_bed_limit(coef=None):
+    """Conversion at the limit for d_b = 7 cm and twice the bed depth."""
+    return 1 - np.exp(-ceiling_Kf(hydrodynamics(**{**C, "db": 7.0, "Lm": 2 * C["Lm"]}, coef=coef)))
+
+
+claims.value("ceiling_conversion_db70_Lm68", deep_bed_limit(), rtol=1e-6)
+print(f"d_b = 7 cm: the unconverted fraction at the limit falls from {100 * (1 - ceil_conv[7.0]):.1f} % "
+      f"at L_m = {C['Lm']:.0f} cm to {100 * (1 - deep_bed_limit()):.1f} % at {2 * C['Lm']:.0f} cm")
+
 # %% [markdown]
-# This is a statement about equation 49 and about this bed's $L_m$,
-# $\varepsilon_m$, $\varepsilon_{mf}$ and $u_{mf}$, not a universal chart. What it
-# shows is that the ceiling is governed by $d_b$ and by how deep the bed is.
-# Doubling the bubble size from 3 to 6 cm costs more conversion than any catalyst
-# can give back, and the only lever left is bed depth, which enters linearly in
-# $\mathcal{K}_f^{\max}$ and therefore only logarithmically in the conversion.
+# This is a statement about equation 56 and about this bed's $L_m$,
+# $\varepsilon_m$, $\varepsilon_{mf}$ and $u_{mf}$, not a universal chart. At the limit,
+# larger bubbles cost conversion that a faster catalyst cannot give back as long as
+# the bubbles hold no solids. At a fixed bubble size the limit is raised by a deeper
+# bed: $\mathcal{K}_f^{\max}$ is proportional to $L_m$, so the unconverted fraction at
+# the limit falls exponentially with depth. For $d_b$ = 7 cm the limit conversion
+# rises from 81.40 % at 34 cm to 96.5 % at 68 cm, if the bubbles stay the same size.
 #
-# The caveat is the one the paper spends its conclusion on: real bubbles grow with
-# gas velocity, so $u_0$ does move the ceiling, through $d_b$, which the model
-# does not predict.
+# The bubble size itself is not predicted. The paper notes for figure 9 that the
+# bubbles are larger at a higher velocity (p. 489), so $u_0$ does move the limit,
+# through $d_b$.
 #
 # ### The distributed model: what the frozen cloud and emulsion leave out
 #
@@ -554,7 +628,7 @@ KM_PY = {"balance": bed_bal, "paper": bed_pap}
 
 
 def pymrm_change(mode, km, **kw):
-    """Change of 1 - X from the pymrm solve on N_REP cells (what the earlier page printed)."""
+    """Change of 1 - X from the pymrm solve on N_REP cells."""
     return KM_PY[mode].solve(km, **kw).c_exit / np.exp(-Kf_closed(km, hC)) - 1
 
 
@@ -565,6 +639,33 @@ print(f"on {N_REP} cells the pymrm exit gives {100 * pymrm_change('balance', 4.0
 claims.value("extension_pymrm_change_Km4_n1600", pymrm_change("balance", 4.0), rtol=1e-4)
 claims.value("extension_pymrm_change_Km8_n1600", pymrm_change("balance", 8.0), rtol=1e-4)
 claims.value("extension_paper_pymrm_change_Km8_n1600", pymrm_change("paper", 8.0), rtol=1e-4)
+
+
+def extension_change_db50(km, coef=None):
+    """Exact change of 1 - X by the convection, for d_b = 5 cm at the same u_0."""
+    h = hydrodynamics(**{**C, "db": 5.0}, coef=coef)
+    return extended_exact(km, h)["c_exit"] / np.exp(-Kf_closed(km, h)) - 1
+
+
+claims.value("extension_db50_change_Km1", extension_change_db50(1.0), rtol=1e-6)
+claims.value("extension_db50_change_Km8", extension_change_db50(8.0), rtol=1e-6)
+print("with d_b = 5.0 cm at the same u_0 (overall balance): "
+      + ", ".join(f"{100 * extension_change_db50(km):+.1f} % at K_m = {km:g}" for km in KM_LIST))
+
+
+def distributed_passes_limit_Km(h):
+    """The K_m at which the distributed model (gamma_b = 0) passes equation 54's limit."""
+    lim = np.exp(-ceiling_Kf(h))
+    res = find_roots(lambda K: extended_exact(K, h)["c_exit"] - lim, 1.0, 1e4, n_scan=100, log=True)
+    if len(res["roots"]) != 1 or res["failed"]:
+        raise RuntimeError(res["message"])
+    return res["roots"][0]
+
+
+claims.value("distributed_passes_limit_Km", distributed_passes_limit_Km(hC), rtol=1e-6,
+             note="exact eigenmode route, overall balance, gamma_b = 0")
+print(f"the distributed model, also with gamma_b = 0, passes equation 54's {100 * ceil_conv[3.7]:.2f} % "
+      f"at K_m = {distributed_passes_limit_Km(hC):.0f}: its exit gas is bubble gas mixed with cloud gas")
 cond = max(extended_exact(km, hC, m)["cond"] for km in KM_LIST for m in ("balance", "paper"))
 print(f"condition number of the 5 x 5 eigenmode system below 1e3 (here {cond:.0f})")
 claims.bound("exact_route_condition", cond, max=1e3, basis="chosen",
@@ -646,7 +747,7 @@ claims.value("equivalent_db_Km2", EQ_DB[list(KM_LIST).index(2.0)], rtol=1e-6)
 # equations 10, 12 and 51 and puts them against arithmetic the authors printed.
 #
 # **The identities do not.** The $K_r \to 0$ limit, the reactant balance of the
-# distributed model and the ceiling's $u_0$-independence hold for any values of the
+# distributed model and the limit's $u_0$-independence hold for any values of the
 # printed coefficients, so they catch a wrong *formula* and never a wrong *number*.
 # They are kept because a wrong formula is a real error class, each with the
 # formula defect it catches.
@@ -804,10 +905,10 @@ def eq57_dev(h):
 
 print(f"   lim K_f/K_m = {Kf_over_Km(0.0, hC):.6f}, u_0/(u_0 - u_mf) = "
       f"{C['u0'] / (C['u0'] - C['umf']):.6f}; deviation below 1e-14 (here {eq57_dev(hC):.1e})")
-print(f"   so equation 57's K_f = K_m is {100 * (Kf_over_Km(0.0, hC) - 1):.1f} % optimistic "
-      "for this bed; it is exact only as u_0/u_mf -> infinity.")
+print(f"   so in this limit equation 49 lies {100 * (Kf_over_Km(0.0, hC) - 1):.1f} % above equation 57's "
+      "K_f = K_m for this bed; the two agree only as u_0/u_mf -> infinity.")
 claims.bound("eq57_limit_dev", eq57_dev(hC), max=1e-14, basis="identity")
-claims.value("eq57_optimism", Kf_over_Km(0.0, hC) - 1, rtol=1e-6)
+claims.value("eq49_excess_over_eq57", Kf_over_Km(0.0, hC) - 1, rtol=1e-6)
 
 # %% [markdown]
 # ### 6. The reactant balance of the distributed model (an identity)
@@ -841,7 +942,7 @@ claims.bound("mass_balance_dev", mb, max=1e-10, basis="identity")
 
 
 def zero_gradient_gap(n=2000, km=2.0, **kw):
-    """Signed reactant-balance gap with zero-gradient outlets (the construction this page retired)."""
+    """Signed reactant-balance gap with zero-gradient outlets."""
     kb = {k: kw.pop(k) for k in ("kbc_asym",) if k in kw}
     return BubblingBed(hC, n, outlet="zero_gradient", **kw).solve(km, **kb).mass_balance_dev()
 
@@ -851,7 +952,7 @@ print(f"   zero-gradient outlets with the exit read from the last cells, K_m = 2
       f"gap {zg:.4e}, against {abs(BubblingBed(hC, 2000).solve(2.0).mass_balance_dev()):.1e} "
       "with outflow outlets")
 claims.value("mass_balance_zero_gradient_n2000", zg, rtol=1e-3,
-             note="signed gap of the retired zero-gradient construction")
+             note="signed gap with zero-gradient outlets")
 
 # %% [markdown]
 # ### 7. The distributed model against its exact solution
@@ -910,7 +1011,7 @@ claims.bound("extension_finest_over_roundoff", fl_e, min=1e3, basis="theory")
 # %% [markdown]
 # ### 8. Two claims the paper makes in passing
 #
-# Both are stated without support, and both are cheap to test once the model runs.
+# Neither is worked out in the paper, and both are cheap to test once the model runs.
 # Each limit is a root located by `find_roots`, which must find exactly one.
 
 # %%
@@ -986,6 +1087,14 @@ for key, val in INJECT:
     for db, name in ((3.7, "ceiling_conversion_db37"), (5.0, "ceiling_conversion_db50"),
                      (7.0, "ceiling_conversion_db70")):
         brk(row, name, 1 - np.exp(-ceiling_Kf(hydrodynamics(**{**C, "db": db}, coef=coef))))
+    brk(row, "ceiling_conversion_db70_Lm68", deep_bed_limit(coef))
+    brk(row, "gamma_e_zero_u0", gamma_e_zero_u0(coef))
+    if key != "c_ubr":                   # 0.171 makes gamma_e negative: no bed to compare
+        brk(row, "limit_passed_Km_gb001", limit_passed_Km(0.001, coef))
+        brk(row, "limit_passed_Km_gb01", limit_passed_Km(0.01, coef))
+        brk(row, "extension_db50_change_Km1", extension_change_db50(1.0, coef))
+        brk(row, "extension_db50_change_Km8", extension_change_db50(8.0, coef))
+        brk(row, "distributed_passes_limit_Km", distributed_passes_limit_Km(h))
     try:
         brk(row, "backmix_crossing_db37", backmix_crossing(h))
     except RuntimeError as err:          # more than one crossing: reported, and caught
@@ -996,7 +1105,7 @@ for key, val in INJECT:
             brk(row, name, backmix_crossing(hydrodynamics(**{**C, "db": db}, coef=coef)))
         except RuntimeError:
             brk(row, name, np.nan)
-    brk(row, "eq57_optimism", Kf_over_Km(0.0, h) - 1)
+    brk(row, "eq49_excess_over_eq57", Kf_over_Km(0.0, h) - 1)
     vv = velocities(h)
     brk(row, "cloud_wake_share_upflow", vv[1] / (vv[0] + vv[1]))
     brk(row, "paper_ve_sum_excess", velocities(h, ve_mode="paper").sum() / C["u0"] - 1)
@@ -1055,7 +1164,7 @@ brk("emulsion velocity from eqs. 5 and 7, zero-gradient outlets (ve_mode, outlet
 h_ge = {**hC, "ge": hC["ge"] * 1.10}
 row = "gamma_e x 1.10, off eq. 15's closure (parameter set)"
 brk(row, "eq57_limit_dev", eq57_dev(h_ge))
-brk(row, "eq57_optimism", Kf_over_Km(0.0, h_ge) - 1)
+brk(row, "eq49_excess_over_eq57", Kf_over_Km(0.0, h_ge) - 1)
 h_sw = {**hC, "gc": hC["ge"], "ge": hC["gc"]}
 brk("gamma_c and gamma_e swapped (parameter set)", "eq57_limit_dev", eq57_dev(h_sw))
 brk("K_bc x (u_0/13.2)^0.1 (parameter set)", "ceiling_u0_spread",
@@ -1121,20 +1230,23 @@ print("rows that do not fail their claim: "
 # chain to 0.57 %, and appendix B only when its printed 8.70 is used, which
 # localises a slip in the printed arithmetic.
 #
-# **A ceiling the paper never states.** The same expression the authors fitted
-# contains $\mathcal{K}_f \to K_{bc}L_f/u_b$ as $K_r \to \infty$. For their own
-# appendix C bed that is 99.13 % conversion and no more, whatever catalyst is
-# loaded; it falls to 94.53 % at $d_b$ = 5 cm and 81.40 % at 7 cm; and at a fixed
-# bubble size it does not depend on the gas velocity. This follows from equation
-# 49 alone; it is not a new model.
+# **The fast-reaction limit, evaluated.** The paper's equation 55 gives
+# $\mathcal{K}_f$ for very fast reaction; with $\gamma_b = 0$ it is $K_{bc}L_f/u_b$. For
+# the appendix C bed that is 99.13 % conversion, 94.53 % at $d_b$ = 5 cm and 81.40 %
+# at 7 cm, and $u_0$ cancels at a fixed bubble size. The page adds these numbers and
+# the rate groups at which solids in the bubbles carry the bed past them, not the
+# expression. The limit belongs to equation 54, with bubble gas as the only exit gas:
+# the distributed model below, also with $\gamma_b = 0$, passes 99.13 % at
+# $\mathcal{K}_m$ = 195.
 #
-# **The extension the paper defers.** Putting the convection back (bubble gas up at
+# **The convection the paper neglects.** Putting it back (bubble gas up at
 # $u_0-u_{mf}$, cloud-and-wake gas up with the bubble, emulsion gas taking the
 # rest, which is downward here, with the recirculation loop of the paper's
-# figure 6) raises the unconverted fraction by 7.2 % to 14.6 % over the
-# $\mathcal{K}_m$ of figure 9, in the direction of *less* conversion. Two
-# contributions pull opposite ways. The cloud-wake stream reaching the exit without passing the emulsion
-# works the other way: at $\mathcal{K}_m = 0.5$ it alone changes the fraction
+# figure 6) raises the unconverted fraction of the appendix C bed ($u_0$ = 13.2 cm/s,
+# $d_b$ = 3.7 cm) by 7.2 % to 14.6 % for $\mathcal{K}_m$ = 0.5 to 8; with $d_b$ = 5.0 cm
+# at the same $u_0$ the change is +5.6 % at $\mathcal{K}_m$ = 1 and -2.0 % at 8.
+# For the 3.7 cm bubbles two contributions pull opposite ways. The cloud-wake stream
+# reaching the exit without passing the emulsion lowers the unconverted fraction: at $\mathcal{K}_m = 0.5$ it alone changes the fraction
 # unconverted by -2.7 % (claim 2 of section 8). The rest of the change, more than the
 # whole 7.2 % rise there, comes from the other parts of the convection, of which the
 # downflowing emulsion gas fed back to the bed inlet is the obvious candidate; the page
@@ -1151,8 +1263,8 @@ print("rows that do not fail their claim: "
 # eigenmode solution gives them exactly; the reported values are the exact ones.
 # The finite-volume model reproduces them at first order with the error measured
 # (Validation, check 7), it closes the reactant balance to round-off, and it is the
-# part that carries over where no eigenmodes exist: a rate law that is not first
-# order, a velocity that varies with height, axial dispersion. There the same
+# part that carries over to a rate law that is not first order, where no eigenmodes
+# exist. There the same
 # `(n, 3)` layout and operators stand, with `newton` and `NumJac` on the last axis
 # for a pointwise rate.
 #
@@ -1168,10 +1280,19 @@ print("rows that do not fail their claim: "
 # s.c_exit, extended_exact(2.0, h)["c_exit"]   # pymrm and the exact route
 # ```
 #
-# **What transfers.** `hydrodynamics` is the whole bubbling-bed flow model and is
-# reusable for any first-order process in a bubbling bed; the paper itself uses it
-# three times, for mass transfer, heat transfer and reaction. Change $K_r$ for
-# $B_d$ or $H_{bc}$ and equations 27, 38 and 49 are the same continued fraction.
+# `extended_exact` needs downward emulsion gas and raises an error otherwise, as at
+# the lowest velocity of figure 9, 6.6 cm/s; `BubblingBed` handles both directions.
+#
+# **What transfers.** `hydrodynamics` gives the flow quantities of equation 49 for a
+# first-order gas-phase reaction. It checks nothing: use it only where
+# $u_{br} > u_{mf}/\varepsilon_{mf}$ and the returned `ge` is positive. The paper's
+# appendix B bed fails the first condition, and the appendix C bed fails the second
+# above $u_0 \approx$ 56 cm/s. Give it `gamma_b` when the reaction is fast. For mass
+# transfer use equation 26a: $B_d$ for $K_r$, and
+# $\gamma_b B_d (\mathrm{Sh}^*)_t/(\mathrm{Sh}^*)_{mf}$ for the bubble term. For heat
+# transfer $H_{bc}/(\rho_g C_{pg})$ takes the place of $K_{bc}$ (equations 11 and 37);
+# `hydrodynamics` returns it as `Kbc` when `D` is the thermal diffusivity
+# $k_g/(\rho_g C_{pg})$.
 # `BubblingBed` is the pattern for any set of streams that move in opposite
 # directions and are joined at the ends: one upwind operator per stream with its
 # own inlet and `{"outflow": True}` outlet, the end mixing as extra unknowns through
@@ -1186,13 +1307,16 @@ print("rows that do not fail their claim: "
 #
 # **Where else this structure appears.** A fast, catalyst-poor channel exchanging
 # with a slow, catalyst-rich one is the same `S7` problem as the large/small bubble
-# split in `F2.3`. The single-bubble results this page takes as inputs ($u_{br}$,
-# the cloud of equation 9, the `4.5` of equation 10) are derived on `E1.2`, and the
-# two-phase split behind $\delta$ is tested on `E1.1`.
+# split in `F2.3`. The cloud of equation 9 and the `4.5` of equation 10 are derived on
+# `E1.2`, which takes $u_{br}$ as given; the two-phase split behind $\delta$ is tested
+# on `E1.1`.
 
 # %%
 # Numbers stated in the Markdown cells, each checked against its claim.
-PROSE = [("99.1 %", "ceiling_conversion_db37"), ("4.20", "equivalent_db_Km2"),
+PROSE = [("99.1 %", "ceiling_conversion_db37"), ("372", "limit_passed_Km_gb001"),
+         ("109", "limit_passed_Km_gb01"), ("96.5 %", "ceiling_conversion_db70_Lm68"),
+         ("195", "distributed_passes_limit_Km"), ("5.6 %", "extension_db50_change_Km1"),
+         ("-2.0 %", "extension_db50_change_Km8"), ("56", "gamma_e_zero_u0"), ("4.20", "equivalent_db_Km2"),
          ("5.00", "equivalent_db_max"), ("3.85", "equivalent_db_min"),
          ("0.46 %", "appendixC_max_dev"), ("0.57 %", "appendixA_max_dev"),
          ("8.70", None), ("99.13 %", "ceiling_conversion_db37"),

@@ -5647,10 +5647,11 @@ models:
     slug: kunii-levenspiel-bubbling-bed
     title: "Kunii–Levenspiel bubbling bed model"
     description: >
-      Three regions, one bubble size, and a conversion ceiling the paper never
-      states: the bed cannot beat it however fast the reaction goes, and at a
-      fixed bubble size it does not depend on gas velocity. The cloud and emulsion
-      transport the paper leaves out is solved with pymrm and checked against its exact eigenmode solution.
+      Three regions, one bubble size. With no catalyst in the bubbles the model has a
+      conversion limit set by bubble-to-cloud exchange and bed depth, which at a fixed
+      bubble size does not depend on gas velocity; with solids in the bubbles the limit
+      is passed. The cloud and emulsion transport the paper neglects is solved with pymrm
+      and checked against its exact eigenmode solution.
     section: E
     status: published
     page: pages/E2.1-kunii-levenspiel-bubbling-bed/

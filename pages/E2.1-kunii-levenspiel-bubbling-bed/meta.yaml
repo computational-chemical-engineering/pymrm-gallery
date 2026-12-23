@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 5
+runtime_seconds: 6
 datasets:
   - kunii_levenspiel_1968_appendix_values.csv
 
@@ -57,7 +57,7 @@ validation:
     transports; caught by an exchange block that does not conserve the reactant, by
     the emulsion velocity of eqs. 5 and 7 and by zero-gradient outlets
   - >-
-    STRUCTURAL - the ceiling K_f = K_bc L_f/u_b is independent of u_0 at fixed d_b to
+    STRUCTURAL - the limit K_f = K_bc L_f/u_b (gamma_b = 0) is independent of u_0 at fixed d_b to
     round-off; forced for any coefficient values, caught by a spurious u_0 dependence
     in K_bc
 
@@ -65,25 +65,29 @@ adds: >
   The published model is a continued fraction and an exponential, and the page
   says so rather than inventing a PDE.
 
-  A conversion ceiling the paper never states. As K_r -> infinity eq. 49's bracket
-  collapses to K_bc/K_r and K_f -> K_bc L_f/u_b, which contains no rate constant.
-  For the authors' own appendix C bed that is 99.13 % <!-- claim:
-  ceiling_conversion_db37 --> conversion and no more, falling to 94.53 % <!--
-  claim: ceiling_conversion_db50 --> at d_b = 5 cm and 81.40 % <!-- claim:
+  The fast-reaction limit, evaluated. The paper's eq. 55 gives K_f for very fast
+  reaction; with no solids in the bubbles (gamma_b = 0, eq. 56) it is K_bc L_f/u_b,
+  which contains no rate constant. For the appendix C bed that is 99.13 % <!-- claim:
+  ceiling_conversion_db37 --> conversion, 94.53 % <!-- claim:
+  ceiling_conversion_db50 --> at d_b = 5 cm and 81.40 % <!-- claim:
   ceiling_conversion_db70 --> at 7 cm, and at fixed bubble size it does not depend
-  on u_0. Every bed crosses backmix flow somewhere, since its ceiling is finite, but for d_b = 3
+  on u_0. With gamma_b > 0 there is no limit; the bed passes 99.13 % at K_m = 372
+  <!-- claim: limit_passed_Km_gb001 --> for gamma_b = 0.001 and at 109 <!-- claim:
+  limit_passed_Km_gb01 --> for 0.01, the ends of the paper's range. With gamma_b = 0
+  every bed crosses backmix flow somewhere, since its limit is finite, but for d_b = 3
   and 2 cm only at K_m = 634.6 <!-- claim: backmix_crossing_db30 --> and 4.4e5 <!--
-  claim: backmix_crossing_db20 -->: eq. 54 at its ceiling, two to five orders of
+  claim: backmix_crossing_db20 -->: eq. 54 at its limit, two to five orders of
   magnitude beyond the K_m = 8 of figure 9 and outside any physical range.
 
-  The extension the paper defers. Eqs. 48b and 48c freeze the cloud and the
-  emulsion; the paper says that for u_0/u_mf < 6~11 "the conversion of emulsion gas
-  will have to be found by an extension of the present analysis". The distributed
-  model puts the convection back (bubble up at u_0 - u_mf, cloud and wake up with
-  the bubble, emulsion taking the remainder, downward here, with the two ends
+  The convection the paper neglects. Eqs. 48b and 48c freeze the cloud and the
+  emulsion; the paper takes the emulsion downflow as comparatively small (eq. 47c).
+  The distributed model puts the convection back (bubble up at u_0 - u_mf, cloud and
+  wake up with the bubble, emulsion taking the remainder, downward here, with the two ends
   coupled by the recirculation loop of the paper's figure 6). It raises the
-  unconverted fraction by 7.2 % <!-- claim: extension_min_change --> to 14.6 %
-  <!-- claim: extension_max_change --> over the K_m range of figure 9. Eq. 54
+  unconverted fraction of the appendix C bed (u_0 = 13.2 cm/s, d_b = 3.7 cm) by 7.2 % <!-- claim: extension_min_change --> to 14.6 %
+  <!-- claim: extension_max_change --> for K_m = 0.5 to 8; with d_b = 5.0 cm at the
+  same u_0 the change is +5.6 % <!-- claim: extension_db50_change_Km1 --> at K_m = 1
+  and -2.0 % <!-- claim: extension_db50_change_Km8 --> at 8. For the 3.7 cm bed eq. 54
   matches it at d_b = 4.20 <!-- claim: equivalent_db_Km2 --> cm for K_m = 2, but
   needs 5.00 <!-- claim: equivalent_db_max --> cm at K_m = 0.5 and 3.85 <!--
   claim: equivalent_db_min --> cm at K_m = 8, so one fitted bubble size absorbs the
@@ -105,7 +109,7 @@ agreement: >
   claim: appendixC_max_dev -->, appendix A's nine quantities to 0.57 % <!-- claim:
   appendixA_max_dev -->, appendix B to 1.8 % <!-- claim: appendixB_max_dev --> with
   its printed 8.70. Those three comparisons are the page's real evidence. The K_r ->
-  0 limit, the reactant balance and the ceiling's u_0-independence are algebraic
+  0 limit, the reactant balance and the u_0-independence of the fast-reaction limit are algebraic
   identities of the model as implemented, forced for any values of the four printed
   coefficients; the page labels them as such and measures what each catches. The
   distributed model's numbers are checked against its exact eigenmode solution.
@@ -119,8 +123,8 @@ caveats: >
 
   d_b is fitted, not predicted. The paper is explicit that relating its "effective
   bubble size" to observed bubbles is unfinished business, so d_b = 3.7 cm should
-  not be read as a physical diameter, and the ceiling map is a statement about eq.
-  49 rather than about any real bed. First order only: eqs. 48a-c are linear in C_A
+  not be read as a physical diameter, and the map of the limit is a statement about eq.
+  56 (no solids in the bubbles) rather than about any real bed. First order only: eqs. 48a-c are linear in C_A
   and neither the continued fraction nor the eigenmode solution survives another
   rate law.
 
@@ -133,5 +137,6 @@ caveats: >
 
   Appendix C's u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2 has four terms over five; a
   term was dropped in typesetting. 13.2 is used throughout and is confirmed by the
-  paper's own u_b = 53.9, so nothing is repaired by inference. alpha = 0.47 in
+  paper's own u_b = 53.9. It also prints 1.32 K_m where its result 0.706 K_m needs
+  13.2 K_m, a misplaced decimal point. alpha = 0.47 in
   appendix C is outside the 0.25-0.40 range of the paper's own eq. 6.
