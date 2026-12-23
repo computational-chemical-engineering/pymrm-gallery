@@ -81,8 +81,8 @@ caveats: >
   The rate data are not printed, so nothing is refitted; the covariance comes
   from the digitised design, with one run at 240 C hidden under another
   marker. The rates measured at 220 C (Figure 8) are too low for the quoted
-  activation energies at the state of Table II; how the paper obtained them is
-  not stated. The rate counts moles of H2 plus CO. At 230 C the three measured
+  activation energies at the state of Table II; the paper calculated them from
+  two pairs of runs that it does not name. The rate counts moles of H2 plus CO. At 230 C the three measured
   rates lie 17 % <!-- claim: r4_fig8_230_lo --> to 29 %
   <!-- claim: r4_fig8_230_hi --> below the authors' prediction. The plug-flow reactor is
   ideal and isothermal (no pore diffusion or heat removal). Standard

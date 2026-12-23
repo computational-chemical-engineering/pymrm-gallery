@@ -4429,7 +4429,7 @@ models:
       A widely used cobalt Fischer-Tropsch rate law. Its fitted parameters at
       220 and 240 C carry an apparent activation energy of 133 to 159 kJ/mol,
       not the 92.7 and 94.5 kJ/mol the paper quotes, and the rates the paper
-      measured side with the parameters. The law is then put in the paper's
+      measured contradict the quoted values. The law is then put in the paper's
       CSTR and an ideal plug-flow reactor with pymrm.
     section: C
     status: published

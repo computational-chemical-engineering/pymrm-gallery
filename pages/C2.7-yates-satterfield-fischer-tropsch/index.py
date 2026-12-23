@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Fischer-Tropsch on cobalt: the Yates-Satterfield rate law (Yates and Satterfield, 1991)"
-# description: "A widely used cobalt Fischer-Tropsch rate law: its fitted parameters at 220 and 240 C carry an apparent activation energy of 133 to 159 kJ/mol, not the 92.7 to 94.5 the paper quotes, and the paper's own measured rates side with the parameters."
+# description: "A widely used cobalt Fischer-Tropsch rate law: its fitted parameters at 220 and 240 C carry an apparent activation energy of 133 to 159 kJ/mol, not the 92.7 to 94.5 the paper quotes, and the rates the paper measured contradict the quoted values."
 # categories: [sec:C, struct:S1, struct:S2, tier:T1, data:tier4]
 # date: 2026-11-27
 # ---
@@ -30,10 +30,10 @@
 # fitted parameters at 220 and 240 °C, and do not move its rate between the two with the
 # 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial pressures measured at both
 # temperatures, 0.145 to 0.515 MPa, the parameters carry an apparent activation energy of
-# 133 to 159 kJ/mol. The paper's plot of measured rates sides with them: at the 240 °C
-# state that was run four times, 94.5 kJ/mol needs a rate of 0.242 to 0.283 mmol/(min g)
-# at 220 °C, and the largest of the 17 rates measured there is 0.225. That is a bound at
-# one state, not a new activation energy. The rate counts moles of H2 plus CO, so CO
+# 133 to 159 kJ/mol. The paper's plot of measured rates contradicts the quoted values: at
+# the 240 °C state that was run four times, 94.5 kJ/mol needs a rate of 0.242 to
+# 0.283 mmol/(min g) at 220 °C, and the largest of the 17 rates measured at 220 °C, at any
+# partial pressures, is 0.225. That is a bound at one state, not a new activation energy. The rate counts moles of H2 plus CO, so CO
 # alone is consumed at about one third of it.**
 #
 # The law is
@@ -1040,9 +1040,12 @@ say("From the design, $\\sigma_a/\\sigma_b$ at 240 °C is <<lo:.3f>> to <<hi:.3f
     "this design. A decimal point shifted by one place in both would explain them: "
     "<<s10:.1f>> and <<t10:.3f>>. The other reading, a shifted point in the $b$ row instead "
     "($\\sigma_b$ = 0.336 and $t_b$ = <<tb10:.1f>>), implies a sum of squared residuals of <<sx:.0e>> over the 17 runs at "
-    "220 °C, while two of these runs alone give <<sq:.4f>> in Figure 8.",
+    "220 °C, while two of these runs alone give <<sq:.4f>> in Figure 8. The printed $\\sigma_b$ = 3.63 "
+    "implies <<sp:.4f>>, also too small, but by a factor of about <<fb:.0f>> and not <<fa:.0f>>.",
     s10=10 * num(PN, "sd_a_220"), t10=num(PN, "t_a_220") / 10, tb10=10 * num(PN, "t_b_220"),
     sx=M["r4_sse_implied_220_lo"] * (0.336 / num(PN, "sd_b_220")) ** 2, sq=M["r4_sse_fig8_squares"],
+    sp=M["r4_sse_implied_220_lo"], fb=M["r4_sse_fig8_squares"] / M["r4_sse_implied_220_lo"],
+    fa=M["r4_sse_fig8_squares"] / (M["r4_sse_implied_220_lo"] * (0.336 / num(PN, "sd_b_220")) ** 2),
     lo=M["r2_ratio_240_lo"], hi=M["r2_ratio_240_hi"], mc=M["mc_sd_r2_ratio_240"],
     pr=M["r2_ratio_240_printed"], rl=M["r2_rho_240_lo"], rh=M["r2_rho_240_hi"],
     r220=M["r2_ratio_220"], mc2=M["mc_sd_r2_ratio_220"], rho220=M["r2_rho_220"],
@@ -1203,8 +1206,7 @@ say("Figure 8 and Table V: <<nin:d>> of the <<n240:d>> top-ranked triangles lie 
 # %% [markdown]
 # **The measured rates against the quoted activation energies.** The x axis of Figure 8
 # gives what the paper prints nowhere else: how fast the catalyst was at 220 °C. The
-# squares below 0.2 mmol/(min g) merge, but the right edge of the clump bounds every one
-# of them. Table II gives the rate at 240 °C, four times at one state, and three runs at
+# other 15 squares merge, but the right edge of the clump bounds every one of them. Table II gives the rate at 240 °C, four times at one state, and three runs at
 # 220 °C lie close to that state. An activation energy of 94.5 kJ/mol therefore needs a
 # definite rate at 220 °C, which the figure either shows or does not.
 
@@ -1234,7 +1236,7 @@ R_T2 = [tab2(PN, k)["R"] for k in (1, 2, 3, 4)]
 P_NEAR = np.sort(D0[220][0][0][np.argsort(np.hypot(D0[220][0][0] - num(PN, "tab2_row1_PCO"),
                                                    D0[220][0][1] - num(PN, "tab2_row1_PH2")))[:3]])
 say("At Table II's state the four rates measured at 240 °C (<<t0:.3f>> to <<t1:.3f>>) divided by the "
-    "ratio that 94.5 kJ/mol implies give <<n0:.3f>> to <<n1:.3f>> mmol/(min g) at 220 °C. The "
+    "ratio that 94.5 kJ/mol implies give <<n0:.3f>> to <<n1:.3f>> mmol/(min g) at 220 °C; 92.7 kJ/mol needs more still. The "
     "largest rate measured at 220 °C, over all 17 runs, is <<mx:.3f>> (reading error 0.004). "
     "The quoted values are therefore at odds with the plotted rates at this state, by "
     "<<mg:.1f>> reading errors for the lowest of the four rates. As a bound, the apparent "
@@ -1244,17 +1246,23 @@ say("At Table II's state the four rates measured at 240 °C (<<t0:.3f>> to <<t1:
     "them, where its edge is at <<nr:.3f>>: at least <<e2:.0f>> kJ/mol, against <<es:.0f>> from "
     "Table V. These are bounds, not fitted values. Moved to 220 °C by 94.5 kJ/mol, the "
     "240 °C law exceeds the largest measured rate by more than the reading error at "
-    "<<nm:d>> of the 17 states run at 220 °C. How the paper obtained 92.7 and 94.5 it does not "
-    "say, and it does not name the two pairs of runs.",
+    "<<nm:d>> of the 17 states run at 220 °C. The paper calculated 92.7 and 94.5 from \"rate data for two "
+    "sets of values\" of the partial pressures \"that were nearly the same at 220 and 240 °C\" "
+    "(p. 172). It names neither the runs nor their rates, so the calculation cannot be repeated.",
     t0=min(R_T2), t1=max(R_T2), p0=min(P_NEAR), p1=max(P_NEAR),
     n0=M["r4_R220_needed_lo"], n1=M["r4_R220_needed_hi"], mx=M["r4_fig8_max_220"],
     mg=M["r4_fig8_margin_945"], e0=M["r4_E_bound_lo"], e1=M["r4_E_bound_feed2"],
     nr=M["r4_fig8_near_tab2"], e2=M["r4_E_bound_near"], es=M["r3_E_S"], nm=M["r4_n_moved_above"])
+ISO_LOW = FIG8[(FIG8.status == "isolated") & (FIG8.R_exp < 0.5)]
+DEV_LOW = 100 * (1 - ISO_LOW.R_exp / ISO_LOW.R_pred)
 say("The three runs at 230 °C were measured at <<a:s>> mmol/(min g), <<lo:.0f>> to <<hi:.0f>> % "
-    "below the authors' own prediction. The paper prints neither their parameters nor their "
-    "partial pressures, so the figure is the only check between the two fits.",
+    "below the authors' own prediction. The paper calls these points \"also well predicted by the "
+    "rate equation\" (p. 173). The other runs that stand alone below 0.5 mmol/(min g) lie "
+    "<<dl:.0f>> to <<dh:.0f>> % below their predictions, so the 230 °C runs are at or beyond the "
+    "edge of that scatter, all on the same side. The paper prints neither the parameters used at "
+    "230 °C nor the partial pressures, so the figure is the only check between the two fits.",
     a=", ".join(f"{v:.3f}" for v in c230.R_exp), lo=100 * M["r4_fig8_230_lo"],
-    hi=100 * M["r4_fig8_230_hi"])
+    hi=100 * M["r4_fig8_230_hi"], dl=DEV_LOW.min(), dh=DEV_LOW.max())
 
 # %% [markdown]
 # ### R6: the rate law in the paper's CSTR and in an ideal PFR (pymrm)
