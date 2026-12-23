@@ -1,41 +1,41 @@
 # J5.3: The gel effect without a switch
 
-**A model paper with printed constants, no printed data, and two claims about
-itself that can be checked without any data at all.**
-
-Chiu, Carratt and Soong (1983) describe the Trommsdorff-Norrish gel effect with
-one unbranched constitutive equation,
+Chiu, Carratt and Soong (1983) describe the gel effect, the acceleration of a
+radical polymerisation once diffusion slows termination, with one equation for the
+termination constant: a reaction and a diffusion resistance in series, so that no
+critical conversion has to be chosen. **Run with the printed tables at the higher
+initiator loading, the model gives onsets of the gel effect at conversions of 0.26 <!-- claim: onset_x_50C -->,
+0.35 <!-- claim: onset_x_70C --> and 0.44 <!-- claim: onset_x_90C --> at 50, 70 and 90 °C, within 0.01 <!-- claim: onset_max_abs_dev --> of the values the paper reads
+*"around"* on its own curves; at the lower loading the same construction misses them
+by up to 0.03 <!-- claim: onset_dev_other_loading_max -->.** The authors call the construction *"a qualitative impression"* of
+the onset, and seven ways to draw its line spread the answer by up to 0.09 <!-- claim: onset_definition_band_max -->. This
+checks the transcription and the code, not the model against measurements, which the
+paper gives only in figures.
 
 ```
 1/k_t = 1/k_t^0 + theta_t * P / exp[2.3 phi_m/(A + B phi_m)]        (eq. 31)
 ```
 
-a reaction resistance and a mass-transfer resistance in series, and they
-criticise the alternatives on book p. 351 for switching diffusion control on at
-a prescribed critical conversion *"in a somewhat ad hoc fashion"*.
-
-**The experimental comparison lives only in Figures 3 to 9**, whose markers are
-Marten and Hamielec's data, so that half of the case is out of scope and
-**nothing here is digitised**. What the paper prints in numerals is two tables
-and its stated results about its own output, and that is what this page tests.
-**The page therefore establishes nothing about whether the model describes
-PMMA**, and says so wherever it matters.
+The paper criticises the alternatives on book p. 351 for switching diffusion control
+on at a *"prescribed critical value"*, *"in a somewhat ad hoc fashion"*. Its
+experimental comparison lives in Figures 3 to 9, whose markers are Marten and
+Hamielec's data; nothing here is digitised. The authors report discrepancies in the
+molecular weights *"around the region of rapid polymerization"* (p. 353).
 
 ## What it finds
 
 **The paper's own onset construction, computed instead of read.** Book p. 354
-defines the onset as the intersection of a line extrapolated from *"the sloped
-region"* of the `log k_t` curve with *"the initial value"*, and states one onset
-conversion at each of 50, 70 and 90 °C (`data/chiu1983-stated-results.csv`).
-Reconstructed as a least-squares line over the decades `L_0-2` to `L_0-4`, the
+extrapolates *"the sloped region"* of the `log k_t` curve to *"the initial value"*
+and says that the intersection *"gives a qualitative impression of the 'onset' of
+gel effect"*; p. 353 calls onset *"only a convenient phrase"*. The paper then states
+one conversion at each of 50, 70 and 90 °C, introduced by *"around"*. Reconstructed as a least-squares line over the decades `L_0-2` to `L_0-4`, the
 model gives 0.25516 <!-- claim: onset_x_50C -->, 0.34838 <!-- claim: onset_x_70C --> and 0.44034 <!-- claim: onset_x_90C -->, off
 the printed values by -0.00484 <!-- claim: onset_dev_50C -->, -0.00162 <!-- claim: onset_dev_70C --> and -0.00966 <!-- claim: onset_dev_90C -->,
 with the increase with temperature reproduced.
 
-**Those are at the higher initiator loading of Table II and the page says so.**
-The paper quotes one onset per temperature while Figures 10 to 12 plot both
-loadings and the sentence names neither. **The same construction on the other
-loading of the same figures misses by up to** 0.03126 <!-- claim: onset_dev_other_loading_max -->.
+**Those are at the higher initiator loading of Table II.** Figures 10 to 12 plot both
+loadings and the sentence names neither; on the other one the construction misses by
+up to 0.03126 <!-- claim: onset_dev_other_loading_max -->.
 
 **The limit on that number is the sentence, not the arithmetic**: the
 defensible readings of *"the sloped region"* and *"the initial value"* that the
@@ -45,12 +45,12 @@ decimals are quoted, not six) and a completely independent integration
 reproduces it to below 1e-10 <!-- claim: onset_two_route_max_rel -->
 relative, a number that prices the attracting manifold `lambda_0(x)`, not the
 accuracy of either integration. The notebook prints the one reading the band
-does not cover, the steepest-slope tangent, and the measured reason it is kept
-out: its tangent point sits at the right edge of this page's conversion window
-at every condition.
+does not cover, the steepest-slope tangent. It is left out because its tangent point
+lies in the glass-effect region, where `k_p` has fallen to 0.0485 <!-- claim: steepest_kp_ratio_max --> of its initial
+value or less, and not on the slope behind the bend.
 
-**The paper's own correlations, recomputed from its own Table II.** Figure 13's
-Arrhenius plots give 34.908161 <!-- claim: dE_theta_t_0258_kcal --> and
+**The paper's own correlations, recomputed from its own Table II.** Least-squares
+lines through Table II's values give 34.908161 <!-- claim: dE_theta_t_0258_kcal --> and
 34.516600 <!-- claim: dE_theta_t_01548_kcal --> kcal/mol for `theta_t`, the first
 2.67 % <!-- claim: dE_theta_t_rel_vs_printed --> from the printed value, and
 27.771564 <!-- claim: dE_theta_p_kcal --> for `theta_p`, 0.82 % <!-- claim: dE_theta_p_rel_vs_printed --> from the printed value. Figure 15's
@@ -61,32 +61,32 @@ values exactly collinear is 111.42857 <!-- claim: Tgp_implied_C --> °C,
 inside the interval the printed rounding of `A` admits, so the three cells
 cannot tell it from Table I's value.
 
-**What that ratio is evidence *for* is concavity in `T`, not the quadratic
-form**: the gain falls to 3.5347 <!-- claim: A_gain_min_at_Tgp_band_ends --> at
-an end of that admissible `T_gp` interval, other non-nested two-parameter
-regressors beat linear-in-`T` as well (the notebook prints them), and with three
-points and one residual degree of freedom what all of them read is the second
-difference of `A`, -0.007000 <!-- claim: A_second_difference -->.
+**What that ratio is evidence *for* is concavity in `T`, not the quadratic form**: the
+gain falls to 3.5347 <!-- claim: A_gain_min_at_Tgp_band_ends --> at an end of that `T_gp` interval, other two-parameter regressors
+beat linear-in-`T` as well, and what all of them read is the second difference of `A`,
+-0.007000 <!-- claim: A_second_difference -->.
 
 **"Only a small number of adjustable parameters", counted and then exercised.**
-The notebook counts the named parameters and the distinct fitted numbers of
-Table II. The paper's own Figures 13 and 15 compress them, reproducing `A` to
+The paper sets itself that aim (p. 349) and names 4 <!-- claim: n_named_params --> parameters (p. 352). Table II holds
+13 <!-- claim: n_fitted_distinct --> distinct values, one of them `B`, fixed at `0.03`. The paper's own Figures 13 and 15 compress them, reproducing `A` to
 0.0882 % <!-- claim: compress_A_max_rel --> and `theta_p` to 8.3695 % <!-- claim: compress_theta_p_max_rel --> but `theta_t` only to 18.8281 % <!-- claim: compress_theta_t_max_rel -->, which moves the onset conversion by
 0.01633 <!-- claim: onset_compressed_shift_max -->. The compression is true
 as a procedure and lossy as an identity.
 
-**"In a somewhat ad hoc fashion", tested rather than repeated.** Eq. 31 and 32
-carry no branch anywhere. The nearest thing to an onset knob is `theta_t`, and
-it moves the onset by -0.21735 <!-- claim: onset_per_decade_theta_t --> per
-decade, where a prescribed critical conversion moves it one for one by
-construction. The counterfactual settles the paper's own argument: the same
-model switched on at a critical conversion is concave **down** over its
-pre-switch portion (largest second derivative -1.391e-06 <!-- claim: switch_d2x_max_pre -->) and jumps 0.760194 <!-- claim: switch_logkt_jump --> of a decade in `log k_t` at the switch, while
-the published model is concave **up** from `x = 0.30643` <!-- claim: concave_up_lower_x_max --> to the sharp rise, every onset inside
-that window, the smallest margin 0.129 <!-- claim: concave_onset_margin_min -->. **One qualification the paper does
-not make:** below that lower bound the published model's curve is concave *down*
-too (initiator depletion), so the sentence is true of the region it means and
-not of the whole pre-gel curve.
+**"In a somewhat ad hoc fashion".** Eq. 31 and 32 carry no branch, but the model
+still has a parameter that sets where the gel effect appears: halving and doubling
+the fitted `theta_t` at 50 °C moves the reconstructed onset by -0.21735 <!-- claim: onset_per_decade_theta_t --> per
+decade. What the model removes is the switch, not the fitted parameter.
+
+**The curvature argument of p. 353 holds at 50 °C and does not decide at 90 °C.** At
+50 °C the same model with a switch at `x = 0.3` has a conversion curve that is concave
+down up to the switch (largest second derivative -1.391e-06 <!-- claim: switch_d2x_max_pre -->), while the published
+model turns concave up at `x =` 0.0841 <!-- claim: concave_up_50C -->. At 90 °C the published curve is concave
+down up to `x =` 0.30643 <!-- claim: concave_up_lower_x_max --> too. Every onset lies in the concave-up part, the smallest
+margin 0.129 <!-- claim: concave_onset_margin_min -->. Before that part the published curve is concave down mainly because
+monomer is consumed, the cause the paper names on p. 353; initiator decay adds a
+smaller part. At 90 °C the concave-up part starts at 0.2607 <!-- claim: concave_up_90C_initiator_held --> with the initiator held
+constant and at 0.0375 <!-- claim: concave_up_90C_monomer_held --> with the factor `(1-x)` of eq. 11 set to 1.
 
 **The quasi-steady-state assumption, at every condition instead of one.** The
 paper's *"more than a factor of 2"* is 3.5176 <!-- claim: qssa_lam0_ratio_50C -->
@@ -98,13 +98,15 @@ the factor at the other conditions, where it does not always exceed 2.
 symbolically from eq. 21 (exactly zero); eq. 22's *"Since r_D >> r_m"* shown to
 cost **exactly r_m/r_D**, symbolically and then a second time through the flux a
 pymrm spherical-shell BVP actually computes, within 1.858e-05 <!-- claim: eq22_rm_over_rD_max_dev --> over five ratios on the finest shell;
-the moment equations 12 to 17 reproduced from eq. 4a, 4b and 5 summed over a
-seeded population to a relative residual below 1e-14 <!-- claim: moment_identity_ktc_max_rel -->, including the `k_tc` terms, which
+with a constant `r_m/r_D` this leaves the fitted model as it is, because the exact result
+only replaces `theta_t` by `(1 - r_m/r_D) theta_t`. The moment equations 12 to 17 are reproduced from eq. 4a, 4b
+and 5, with eq. 5 extended to `n = 1` (the paper prints `n >= 2` and assumes long
+chains), summed over a seeded population to a relative residual below 1e-14 <!-- claim: moment_identity_ktc_max_rel -->, including the `k_tc` terms, which
 Table I sets to zero and which therefore **no condition the paper reports ever
 exercises**.
 
-**And a structural point the paper's prose does not make.** Its *"limiting
-conversion at long times"* is reproduced as an **ordering** (0.95535 <!-- claim: xlim_50C --> at 50 °C, rising with temperature, the smallest step 0.011165 <!-- claim: xlim_monotone_margin --> at a stated rate threshold), but this model
+**The limiting conversion is an ordering, not a limit.** The paper's *"limiting
+conversion at long times"* is reproduced as an **ordering** (0.95535 <!-- claim: xlim_50C --> at 50 °C, rising with temperature, the smallest step 0.011165 <!-- claim: xlim_monotone_margin --> at a stated rate threshold, which the model reaches at 50 °C only after 1068 <!-- claim: xlim_50C_time_min --> min, long after Figure 3 ends), but this model
 has **no limiting conversion in the mathematical sense**: as `x -> 1` the
 Fujita-Doolittle factor returns to 1, `1/k_p -> 1/k_p^0 + theta_p lambda_0`
 stays finite, and `dx/dt` vanishes only through `(1-x)`. Integrated far enough
@@ -114,22 +116,20 @@ every condition creeps on towards full conversion and is still rising.
 
 - **Figure 3's legend prints `0.01584`** where Table II and the legends of
   Figures 4, 5 and 8 and the captions of Figures 6 and 8 print `0.01548`, the
-  last two digits transposed. Five printings against one; the CSV carries
-  `0.01548` and the odd one out is recorded.
+  last two digits transposed; the legends of Figures 6 and 10 to 13 print `0.01548` too.
+  The CSV carries `0.01548`.
 - **Table I gives the first-order `k_d` the units `L/min`**, where eq. 1 makes
   them `1/min`. The CSV carries the printed string.
+- **Eq. 5 is printed for `n >= 2`**; eq. 15 to 17 follow from it exactly only with `n = 1` included.
 - **Book p. 353 reads *"The presence model"*** [sic].
 - Eq. 31 and 32 print the base-ten conversion as **`2.3`**, not ln(10). The model
   is run with the printed `2.3` and the alternative is priced: 0.00116 <!-- claim: ln10_onset_shift --> in onset conversion.
 
 ## The file straddles three articles
 
-PDF page 1 opens with the References and Notes of the **preceding** article (a
-Zambelli stereochemistry paper); PDF page 10 opens the **next** one
-(Macromolecules 1983, 16, 357-359, Leonard O. Moore), which has a **Table I of
-its own** about the chain length of normal alkanes. Every numeral used here was
-located on a page whose running head names *this* article before it was read, and
-then read on a 300 ppi crop at digit scale.
+PDF page 1 opens with the end of the **preceding** article and PDF page 10 with the
+**next** one (Leonard O. Moore), which has a **Table I of its own**. Every numeral used
+here was read on a page whose running head names *this* article.
 
 ## Files
 
@@ -147,3 +147,7 @@ then read on a 300 ppi crop at digit scale.
 - 2026-11-19: meta.yaml called the seed of the moment-identity population "the volume and first page of the article". It is the year and the first page; the volume is 16.
 - 2026-11-19: the Reuse section said "Three things on this page" generalise and then listed four. It now says four.
 - 2026-11-19: the break table labelled the coarse shell row "BVP refined only to n = 80 instead of n = 640". The baseline ladder ends at n = 1280.
+- 2026-12-23: the page put the first concave-down part of the published curve down to "initiator depletion". It is mainly monomer consumption, the cause the paper names on p. 353; initiator decay adds a smaller part.
+- 2026-12-23: the page said that "a prescribed critical conversion moves it one for one by construction". That is not true of the onset this page constructs: behind its switch the page's switched variant follows the published curve, so the constructed onset hardly moves with the switch. The comparison and its claim are removed.
+- 2026-12-23: the Reuse section called eq. 26 "the same algebra as a Thiele-modulus effectiveness factor". It is the algebra of resistances in series; in a pellet diffusion and reaction run side by side, and at a large Thiele modulus the series form gives a much too low effectiveness factor.
+- 2026-12-23: the page said that the marcher takes a temperature history "without modification". It does not: `march` evaluates the source at `t = 0` and `Chiu` fixes the constants at one temperature.

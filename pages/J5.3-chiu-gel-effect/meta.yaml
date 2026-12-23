@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 290
+runtime_seconds: 329
 datasets:
   - chiu1983-table1-rate-constants
   - chiu1983-table2-model-parameters
@@ -40,18 +40,12 @@ reference:                       # the ORIGIN, and it IS on disk and WAS read
     catalogue's, crossref-verified 2026-08-02 field by field; the 1983
     typesetting prints none, but the ACS download stamp down the right margin of
     every page carries pubs.acs.org/.../ma00237a002.pdf and agrees with it.
-    THE FILE STRADDLES THREE ARTICLES, AT BOTH ENDS.  PDF page 1 opens with the
-    References and Notes of the PRECEDING article (a Zambelli stereochemistry
-    paper, references 1-28) and Chiu et al. begin below them; PDF page 10 opens
-    the NEXT article - running head "Macromolecules 1983, 16, 357-359", title
-    "Radical Reactions of Highly Polar Molecules.  Hydrocarbons as Chain-Transfer
-    Agents in Fluoro Olefin Telomerizations", by Leonard O. Moore - which has a
-    TABLE I OF ITS OWN, about the chain length of normal alkanes.  A search for
-    "Table" over the whole file conflates two papers.  Every numeral used here
-    was located on a page whose running head reads "Gel Effect in Free-Radical
-    Polymerization" or "Chiu, Carratt, and Soong" BEFORE it was read, and then
-    read on a crop of that page enlarged to digit scale.  Chiu's own tables are
-    Table I (book p. 352, PDF 5) and Table II (book p. 353, PDF 6).
+    THE FILE STRADDLES THREE ARTICLES: PDF page 1 opens with the end of the
+    PRECEDING article, and PDF page 10 opens the NEXT one (Leonard O. Moore,
+    Macromolecules 1983, 16, 357-359), which has a TABLE I OF ITS OWN.  Every
+    numeral used here was located on a page whose running head names this article
+    before it was read, on an enlarged crop.  Chiu's own tables are Table I (book
+    p. 352, PDF 5) and Table II (book p. 353, PDF 6).
     THE TEXT LAYER WAS USED ONLY FOR SEARCHING, NEVER FOR A DIGIT.
     NO CSV IS BORROWED from any other page, so there is no cross-page number to
     reconcile.
@@ -89,8 +83,8 @@ data:
     in a CSV or a metric.
 
 fit_vs_test: >
-  EVERY PARAMETER IN TABLE II IS A FITTED NUMBER AND THE PAGE LABELS IT ONE
-  EVERYWHERE.  The table's own title is "Model Parameters Used in Fitting
+  THE PARAMETERS OF TABLE II ARE FITTED NUMBERS, EXCEPT B, WHICH THE PAPER FIXES
+  AT 0.03 (p. 355).  The table's own title is "Model Parameters Used in Fitting
   Experimental Data" and Figure 13's caption repeats it - "Model parameters
   theta_t and theta_p chosen for the best fit of experimental data".  So
   anything computed from those cells and compared with the paper is a
@@ -149,7 +143,7 @@ printed_defects_reported_not_repaired:
   - >
     FIGURE 3'S LEGEND PRINTS THE LOWER INITIATOR LOADING with its last two
     digits transposed, where Table II and the legends and captions of
-    Figures 4, 5, 6 and 8 agree with the value the CSV carries.  Read at 3x on
+    Figures 4, 5, 6, 8 and 10-13 agree with the value the CSV carries.  Read at 3x on
     the bilevel image, where the glyphs are unambiguous; the odd one out is
     recorded in the Table II sidecar, not corrected, and nothing on the page
     depends on it because Table II is what the model is run from.
@@ -158,6 +152,9 @@ printed_defects_reported_not_repaired:
     makes it a FIRST-ORDER constant whose units are 1/min.  The CSV carries the
     printed string in units_as_printed; the page uses 1/min and labels that an
     inference from eq. 1 rather than a repair.
+  - >
+    EQ. 5 IS PRINTED FOR n >= 2; eq. 15-17 follow from it exactly only with n = 1
+    included.  The paper assumes long chains (p. 350).
   - >
     BOOK p. 353 READS "The presence model, however, successfully correlates Mw
     and Mn at various conversion levels with temperature and initiator loading"
@@ -179,7 +176,8 @@ validation:
     "Since r_D >> r_m" shown to cost EXACTLY r_m/r_D, symbolically and through
     the flux a pymrm spherical-shell BVP computes, to
     1.858e-05 <!-- claim: eq22_rm_over_rD_max_dev -->; and the moment equations
-    12-17 reproduced from eq. 4a, 4b and 5 summed over a seeded finite
+    12-17 reproduced from eq. 4a, 4b and 5 (eq. 5 extended to n = 1; the paper
+    prints n >= 2 and assumes long chains) summed over a seeded finite
     population, a relative residual below
     1e-14 <!-- claim: moment_identity_ktc_max_rel --> with a non-zero k_tc.
     (2) THE PAPER'S OWN CORRELATIONS recomputed from its own Table II: Figure
@@ -197,9 +195,10 @@ validation:
     decimals are quoted.
     (5) DEFECT INJECTIONS with a coverage map generated from measured moves.
   headline: >
-    THE ONSET CONVERSIONS.  Book p. 354 defines the onset as the intersection of
-    a line extrapolated from "the sloped region" of the log k_t curve with "the
-    initial value", and states one onset per temperature.  Reconstructed as a
+    THE ONSET CONVERSIONS.  Book p. 354 extrapolates "the sloped region" of the
+    log k_t curve to "the initial value", says that the intersection gives "a
+    qualitative impression of the 'onset' of gel effect" (p. 353: "only a
+    convenient phrase") and states one onset per temperature.  Reconstructed as a
     least-squares line over the decades L_0-2 to L_0-4 and extrapolated to
     L_0 = log10 k_t^0, the model gives 0.25516 <!-- claim: onset_x_50C -->,
     0.34838 <!-- claim: onset_x_70C --> and 0.44034 <!-- claim: onset_x_90C -->,
@@ -222,8 +221,9 @@ validation:
     attracting manifold lambda_0(x) rather than the accuracy of either
     integration.  The band is a spread over the readings the notebook lists, not
     a bound over every reading of the sentence: the steepest-slope tangent lies
-    outside it and is excluded because its tangent point sits at the right edge
-    of this page's window, and the same test is applied to the readings kept in.
+    outside it and is left out because its tangent point lies in the glass-effect
+    region, where k_p has fallen to 0.0485 <!-- claim: steepest_kp_ratio_max --> of
+    its initial value or less, and not on the slope behind the bend.
   second_routes: >
     QUANTITIES COMPUTED A SECOND WAY, AND WHAT EACH ONE TESTS.  The constitutive
     curve from the ODEs re-parametrised by conversion with a different solver
@@ -272,9 +272,8 @@ what_pymrm_adds: >
   form for the eight-field source term: NumJac((1, 8)) plus newton gives a
   backward-Euler step that is first order (observed
   1.0277 <!-- claim: march_order --> from successive differences,
-  2.12e-05 <!-- claim: march_err_finest --> against the BDF reference) and gives
-  the model the shape a nonisothermal or spatially resolved version would need,
-  which is what the paper's own conclusion asks for.  NO SUCH EXTENSION IS
+  2.12e-05 <!-- claim: march_err_finest --> against the BDF reference).  It is
+  written for one temperature.  NO EXTENSION TO A TEMPERATURE HISTORY IS
   COMPUTED, because nothing in this paper would test it.  (2) The paper's own
   eq. 21 SOLVED instead of approximated: construct_grad and construct_div(nu=2)
   on the shell r_m <= r <= r_D reproduce the exact first integral (the same flux

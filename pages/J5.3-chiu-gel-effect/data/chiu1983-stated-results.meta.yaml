@@ -15,7 +15,7 @@ READ_THIS_FIRST: >
   Marten & Hamielec's (ref 7) and appear only as plotted points in Figures 3-9,
   which are not digitised.
   THE ONSET NUMBERS DESCRIBE A GRAPHICAL CONSTRUCTION, NOT A FORMULA.  The
-  sentence they come from defines the onset as the intersection of a line
+  sentence they come from describes the onset as the intersection of a line
   extrapolated from "the sloped region" of the log k_t curve with "the initial
   value".  The paper prints no rule for which straight line, and calls the
   result a "qualitative impression".  The page therefore reconstructs the
@@ -24,14 +24,7 @@ READ_THIS_FIRST: >
   region" and 1 of "the initial value" - as a band beside the number.  The band
   is a spread over those 7 and NOT a bound over every reading of the sentence:
   the steepest-slope tangent falls outside it and is reported separately, with
-  the measured reason it is excluded - and the same measurement is applied to
-  the readings that are kept in, including the 4-6-decade window, which was
-  itself outside the band until 2026-08-14.
-  THE COUNT IN THE PRECEDING PARAGRAPH SAID "three" UNTIL 2026-08-14 while every
-  other file on the page said five, and the page's own prose sweep could not see
-  it: word-spelled integers are outside the sweep's token classes, which the
-  notebook states and counts.  That is a demonstrated blind spot, not a
-  hypothetical one, and it is now named as such on the page.
+  the reason: its tangent point lies in the glass-effect region.
   THE FACTOR-OF-2 ROW IS A LOWER BOUND, NOT AN EQUALITY.  The sentence says
   "more than a factor of 2", so the comparison on the page is an inequality
   test, and the row's value is the bound.
