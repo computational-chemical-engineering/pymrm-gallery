@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
-# description: "Builds the full Doyle-Fuller-Newman cell of Chen et al. (2020) for the LG M50 from its printed equations and parameter set, with solid diffusion in every particle, and tests the paper's depletion and relative diffusivity sensitivity statements and examines the tuned capacity window and the fully relaxed voltage."
+# description: "Solves the Doyle-Fuller-Newman model of Chen et al. (2020) for the LG M50 cell from its printed numbers: with the measured Bruggeman exponents put back the electrolyte is nearly depleted within five minutes at 1C, and the negative-electrode diffusivity weighs more than the positive one at C/2, 1C and 1.5C."
 # categories: [sec:J, struct:S8, struct:S10, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-16
 # ---
@@ -26,12 +26,18 @@
 #
 # **Catalog ID:** `J3.17` · **Structures:** `S8`, `S10`, `S3` · **Tier:** T1
 #
-# Chen, Brosa Planella, O'Regan, Gastol, Widanage and Kendrick (2020) measure the parameters of a commercial 21700 cell
-# (LG M50), print a pseudo-two-dimensional (Doyle-Fuller-Newman, DFN) model, tune eight parameters to improve agreement with
-# discharges at C/2, 1C and 1.5C, and print both sets. This page builds the full cell from the printed equations and
-# numbers in pymrm, with a resolved particle in every electrode cell, and asks what each tuned parameter does in the
-# model and whether the paper's statements about its own model hold. The paper presents the measured curves only as a figure
-# (Fig. 17, no values printed), and this page does not compare the model with them.
+# Chen et al. (2020) measured the parameters of a commercial lithium-ion cell (LG M50, 5 Ah) and then changed eight of
+# them, so that their battery model would follow measured discharges better. This page solves that model
+# (Doyle-Fuller-Newman, DFN: lithium moves through the electrolyte between the two electrodes and by diffusion inside
+# the electrode particles) from the printed numbers, to see what the changes do. **With the measured exponents for
+# transport through the pores put back and the other changes kept, the smallest salt concentration in the electrolyte
+# falls to 1 % of its initial value after 267 s of a discharge at 1C (5 A, about one hour), which supports the paper's
+# reason for replacing them, that the electrolyte "depletes after a few minutes".** The paper also calls lithium
+# diffusion in the negative electrode the more sensitive one, and in the model it is: the discharged capacity responds
+# 15.6, 4.5 and 1.4 times more strongly to it than to diffusion in the positive electrode at C/2, 1C and 1.5C, each with
+# the negative diffusivity that the paper gives for that rate. The model is isothermal and uses the paper's fitted
+# open-circuit voltages, and the page does not compare it with the measured discharges, which the article prints only as
+# a figure.
 #
 # <!-- Page for the refreshed layout (docs/page-infrastructure.md): index.py is the source, index.ipynb its pair. -->
 
@@ -94,17 +100,20 @@ def md(text):
 #
 # A DFN model "requires over 30 parameters" (Chen et al., p. 1), and Chen et al. determine many of the LG M50 inputs from experiments on the
 # disassembled cell (NMC 811 positive, graphite-SiOx negative); they collect 37 parameters in their Table VII
-# (the model needs 35 of them: p. 1 and p. 17). "In order to improve the fit between simulations and experiments" (p. 17) they tuned
+# (the model needs 35 of them: p. 1 and p. 17). Chen et al. credit the model to Newman and his collaborators
+# (p. 1), citing Newman and Tiedemann (1975), Doyle, Fuller and Newman (1993), Fuller, Doyle and Newman (1994) and Doyle et al. (1996)
+# (their refs. 16, 8, 9 and 10). "In order to improve the fit between simulations and experiments" (p. 17) they tuned
 # eight (Table IX): both solid diffusivities, both maximum concentrations, the positive stoichiometry at 100 % SOC and
-# the three Bruggeman exponents (all set to 1.5). The paper (p. 17) gives the reasons in words: the Table VII exponents
+# the three Bruggeman exponents (all set to 1.5; on p. 19 the paper says that these three "were set to their theoretical value
+# rather than tuned"). The paper (p. 17) gives the reasons in words: the Table VII exponents
 # give "unphysical simulation results in which the electrolyte depletes after a few minutes of a 1C discharge"; the
 # maximum concentrations were adjusted "to match the discharge time"; and the negative diffusivity "(which is more
 # sensitive)" was adjusted "for each C-rate to match the final voltage". Doyle et al. (1996) is the classic comparison
 # of such a model with measured discharges; per its abstract they also fitted the carbon diffusivity to rate data and
 # found solution-phase diffusion limitation at high rates.
 #
-# The question here: built only from print, what does each tuned parameter do in the model, and do the paper's
-# statements about its own model hold?
+# The questions here: in the model built from print, do the paper's statements on depletion and on the negative diffusivity
+# hold, and what do the tuned maximum concentrations, stoichiometry and diffusivities change?
 
 # %% [markdown]
 # ## The published model
@@ -122,13 +131,15 @@ def md(text):
 # | voltage | $V = \phi_s(L) - \phi_s(0)$, gauge $\phi_{s}(0)=0$ (p. 5) | |
 #
 # with $a_k = 3\varepsilon_{act,k}/R_k$ (eq. 26), the OCPs $U_\pm(x)$ of eqs. 8-9 (p. 12, $x = c_s/c^{max}_s$), $D_e(c_e)$ and
-# $\sigma_e(c_e)$ of eqs. 23-24 (p. 17, $c_e$ in mol dm⁻³) and a constant $t^+$ (eq. 25 at 1 mol dm⁻³).
+# $\sigma_e(c_e)$ of eqs. 23-24 (p. 17, $c_e$ in mol dm⁻³) and a constant $t^+$ (eq. 25 at 1 mol dm⁻³). Eqs. 23-25 are the
+# fits of Nyman, Behm and Lindbergh (2008) as Chen et al. print them (their ref. 48; not consulted here).
 #
 # **Readings of Table I** (the table prints otherwise):
 # - **A1** the sinh argument is printed $\tfrac12\tfrac{RT}{F}\eta$; dimensionally it is $\tfrac12\tfrac{F}{RT}\eta$ (eq. 15 has $F\eta/RT$).
 # - **A2** Table I prints $a_kj_0\sinh(\dots)$ without the factor 2 that eq. 15 at α = 0.5 gives; the $j_0$ of Table VI rest on eq. 16,
 #   the linearisation of eq. 15. **CHOSEN: the factor 2.** The page also runs the Table I prefactor (`bv_factor=1`) with the corrected argument and reports the
-#   difference. The paper does not state which prefactor its code used.
+#   difference. The paper names its code, PyBaMM v0.2.0 (p. 5), and that release has the factor 2
+#   (`pybamm/models/submodels/interface/kinetics/butler_volmer.py`, with the $j_0$ of eq. 19).
 # - **A3** the terminal voltage is printed with the electrolyte potentials $\phi_{e,p}(L)-\phi_{e,n}(0)$; read $\phi_s$ (the terminals
 #   are the solid phases; the paper's own gauge is $\phi_{s,n}(0) = 0$).
 #
@@ -142,7 +153,8 @@ def md(text):
 #
 # The **measured set** uses the Table VII values (p. 18) as printed. The **tuned set** replaces the eight values of
 # Table IX (p. 19): $D_{s,p} = 4\cdot10^{-15}$, $D_{s,n} = 3.3\cdot10^{-14}$ m² s⁻¹ (1C; the caption gives
-# $1.3\cdot10^{-14}$ at C/2 and $6.3\cdot10^{-14}$ at 1.5C), $c^{max}_{s,p} = 63104$, $c^{max}_{s,n} = 33133$ mol m⁻³,
+# $1.3\cdot10^{-14}$ at C/2 and $6.3\cdot10^{-14}$ at 1.5C; the paper says that this effective coefficient "needs to be adjusted for a given
+# current profile", p. 17), $c^{max}_{s,p} = 63104$, $c^{max}_{s,n} = 33133$ mol m⁻³,
 # $x_{p}$ at 100 % SOC 0.27 and $b = 1.5$ in all three regions. Other numbers: $A$ = 0.1027 m² and 1C = 5 A (p. 17);
 # $T$ = 298.15 K (p. 5); the validation discharges run to 2.5 V with two-hour rests (p. 4).
 #
@@ -266,6 +278,7 @@ meas_hi = min(corner[("measured", 1, "n")], corner[("measured", 1, "p")])
 tun_lo, tun_hi = corner[("tuned", -1, "n")], corner[("tuned", 1, "n")]
 ocv0 = M.ocp_p(PM["xp0"], PM["Up_coef"]) - M.ocp_n(PM["xn0"], PM["Un_coef"])
 ocv100 = M.ocp_p(PM["xp100"], PM["Up_coef"]) - M.ocp_n(PM["xn100"], PM["Un_coef"])
+dOCV_xp = 1e3 * (cf.ocv_path(PM, 0.0) - cf.ocv_path(dict(PM, xp100=PT["xp100"]), 0.0))      # mV, the tuned stoichiometry alone
 band0, band100 = rows["A_ocv0_band_V"], rows["A_ocv100_band_V"]
 T6 = cf.table6(s)
 md(f"""**Capacity and balance (C1).** Between its printed stoichiometry limits the measured set holds {QM['Qn']:.4f} Ah in the negative and
@@ -276,7 +289,8 @@ positive reaches only $x_p$ = {QT['xp_at_xn0']:.4f} when the negative reaches it
 
 **OCV ends (C2).** At the printed limits eqs. 8-9 give {ocv100:.4f} V at 100 % SOC and {ocv0:.4f} V at 0 % SOC. The rounding band of the
 printed coefficients is ±{1e3 * band100:.2f} mV at 100 % ({1e3 * rows['A_ocv100_centre_only_band_V']:.2f} mV from the two printed centres 0.3117 and 0.3120
-alone: the two 17.7 V tanh terms of eq. 8 nearly cancel) and ±{1e3 * band0:.2f} mV at 0 %.
+alone: the two 17.7 V tanh terms of eq. 8 nearly cancel) and ±{1e3 * band0:.2f} mV at 0 %. The paper tuned $x_p$ at 100 % SOC to match the initial voltage (p. 17);
+in the model its step from {PM['xp100']:.4f} to {PT['xp100']:.2f} lowers that voltage by {dOCV_xp:.1f} mV, less than the rounding band of its level.
 
 **Printed arithmetic (C5, C6).** Eq. 18 reproduces the Table VI $j_0$ from $R_{{ct}}$ within the rounding of the printed entries at every one of the ten
 entries (largest deviation {100 * T6['worst']:.2f} %, smallest slack {T6['slack']:.1e}). Eq. 20 on the printed 25 °C $j_0$ gives
@@ -301,8 +315,9 @@ plt.tight_layout(); plt.show()
 # %% [markdown]
 # ### R2. Discharge at the printed rates, and the rest
 #
-# The figure's curves use the printed OCP fits (eqs. 8-9); the paper's simulations interpolated measured OCV data that it does not print
-# (p. 12), and are compared with measurements in its Fig. 17. These are not.
+# The figure's curves use the printed OCP fits (eqs. 8-9). The paper's simulations interpolated the measured OCV data (p. 12), which the
+# article does not print but says are available in the PyBaMM package (data availability, p. 21); this page does not use them. The paper
+# compares its curves with measurements in Fig. 17; this page does not.
 
 # %%
 RUN = {"1C": L1["by_f"][2]["run"], "C2": EV["C2"]["run"], "1p5C": EV["1p5C"]["run"]}
@@ -343,10 +358,27 @@ The gaps to the OCV path after the 1 h and 2 h rests imply an effective decay ti
 DR = {}
 for k in ("C2", "1p5C"):
     r = S.discharge(dict(PT, Dsn=DSN[k]), 2, 1.0, 10.0)
-    DR[k] = {"Q": r["Q"], "Vocv": cf.ocv_path(PT, r["Q"])}
+    DR[k] = {"Q": r["Q"], "Vocv": cf.ocv_path(PT, r["Q"]), "t": r["t"], "V": r["V"]}
+def rms_dV(a, b, t_lo=60.0, t_hi=3300.0):
+    """Rms voltage difference (mV) of two discharges at the common step ends 60, 70, ..., 3300 s."""
+    at = lambda r, t: r["V"][int(np.argmin(np.abs(r["t"] - t)))]
+    return 1e3 * float(np.sqrt(np.mean([(at(a, t) - at(b, t)) ** 2 for t in np.arange(t_lo, t_hi + 1.0, 10.0)])))
+RMS = {k: rms_dV(DR[k], RUN["1C"]) for k in DR}
 lap("1C with the C/2 and 1.5C diffusivities")
+D1C = {k: S.event_ladder(PT, CRATE[k], fs=(2, 4), keep_f=2) for k in ("C2", "1p5C")}      # the 1C diffusivity at the other two rates
+def relaxed_shift(P):
+    """Fully relaxed voltage (V) with the paper's D_s,n of the rate minus that with the 1C value, OCV path of ``P``."""
+    return {k: cf.ocv_path(P, Qcut[k]) - cf.ocv_path(P, D1C[k]["rich"] * CRATE[k] * I_A / 3600.0) for k in D1C}
+DREL = relaxed_shift(PT)
+lap("the 1C diffusivity at C/2 and 1.5C")
 md(f"""At 1C with the C/2 diffusivity ({DSN['C2']:.2g}) the cell passes {DR['C2']['Q']:.3f} Ah and would rest at {DR['C2']['Vocv']:.3f} V; with the 1C value
-{RUN['1C']['Q']:.3f} Ah and {cf.ocv_path(PT, RUN['1C']['Q']):.3f} V; with the 1.5C value ({DSN['1p5C']:.2g}) {DR['1p5C']['Q']:.3f} Ah and {DR['1p5C']['Vocv']:.3f} V (f = 2).""")
+{RUN['1C']['Q']:.3f} Ah and {cf.ocv_path(PT, RUN['1C']['Q']):.3f} V; with the 1.5C value ({DSN['1p5C']:.2g}) {DR['1p5C']['Q']:.3f} Ah and {DR['1p5C']['Vocv']:.3f} V (f = 2).
+Against the 1C value the C/2 value changes the discharge voltage by {RMS['C2']:.1f} mV rms (60 to 3300 s) and the 1.5C value by {RMS['1p5C']:.1f} mV, but the fully relaxed voltage
+by {1e3 * abs(DR['C2']['Vocv'] - cf.ocv_path(PT, RUN['1C']['Q'])):.0f} and {1e3 * abs(DR['1p5C']['Vocv'] - cf.ocv_path(PT, RUN['1C']['Q'])):.0f} mV. This is the direction of the paper's observation that "varying the diffusion coefficients leads to minor variations in
+the error during discharge, but to a significant increase of the error during relaxation" (p. 19).
+
+The other way round, the 1C value of $D_{{s,n}}$ used at C/2 makes the fully relaxed voltage {DREL['C2']:.3f} V lower than the paper's C/2 value does, and at 1.5C {-DREL['1p5C']:.3f} V higher
+than the paper's 1.5C value does (Richardson, f = 2 and 4).""")
 
 # %% [markdown]
 # ### R3. The depletion statement
@@ -413,7 +445,7 @@ def bv_ratios(bvf):
 BV15 = bv_ratios(1.0)
 lap("Table I Butler-Volmer variant")
 md(f"""With the Table I prefactor (no factor 2) the 1C voltage is up to {1e3 * dV_bv:.1f} mV lower over the nodes 300 to 3300 s and the capacity changes by
-{100 * dQ_bv:.2f} %; the printed 1C RMSE is {RMSE['1C']:.0f} mV. The page decides nothing about which form the paper's code used.
+{100 * dQ_bv:.2f} %; the printed 1C RMSE is {RMSE['1C']:.0f} mV. The page keeps the factor 2, as in the PyBaMM release that the paper names.
 With the Table I form at 1.5C the diffusivity ratio is {BV15[0]:.2f} (against {SR['1p5C']:.2f}) and the Bruggeman ratio {BV15[1]:.2f} (against {SB['1p5C']:.2f}): the readings keep their sign.""")
 
 # %% [markdown]
@@ -467,7 +499,7 @@ ROWS = ["c_max,n = 33133 and c_max,p = 63104 in the measured set", "x_n at 100 %
         "f = 1 as the paper grid", "C/40 run at C/30", "OCV path + 1 mV (closed-form route only)", "surface value from the last shell",
         "backward Euler", "t+ = 0.2694 (page model only)", "c_e = c_e0 at x = L", "particle surface flux 1 % high (particles only)",
         "bv_factor = 1.9 in the variant", "fresh-LU route only: t+ = 0.2694", "D_s,n = 3.3e-14 at C/2 and 1.5C",
-        "D_s,p x 2 in the 1C run and its rests"]
+        "D_s,p x 2 in the 1C run and its rests", "x_p at 100 % SOC = 0.28 in the tuned set"]
 claims.define_rows(ROWS)
 TOL_RICH = 1e-5
 
@@ -488,6 +520,7 @@ claims.bound("k3_ocv0_corner_mV", 1e3 * (abs(ocv0 - 2.5) + band0), max=10.0, bas
 claims.bound("k3_ocv100_over_band", abs(ocv100 - 4.2) / band100, max=1.0, basis="theory", note="the 100 % end inside its rounding band")
 claims.value("k3_band100_mV", 1e3 * band100, rtol=1e-6)
 claims.value("k3_band0_mV", 1e3 * band0, rtol=1e-6)
+claims.value("k3_ocv_shift_xp_mV", dOCV_xp, rtol=1e-6, unit="mV")
 def table6_slack_values(sd):
     """Half-unit bound minus relative deviation of eq. 18 for each Table VI entry."""
     t6d = sd["table6"]
@@ -523,6 +556,9 @@ claims.value("k9_gap_decay_s", tau_gap, rtol=0.02, unit="s")
 for k in ("C2", "1p5C"):
     claims.value(f"r2_1C_Q_with_{k}", DR[k]["Q"], rtol=1e-6, unit="Ah")
     claims.value(f"r2_1C_Vocv_with_{k}", DR[k]["Vocv"], rtol=1e-6, unit="V")
+    claims.value(f"r2_1C_dVrms_with_{k}_mV", RMS[k], rtol=1e-3, unit="mV")
+claims.value("r2_relaxed_low_C2", DREL["C2"], rtol=1e-3, unit="V")            # at C/2: paper's D_s,n minus the 1C value
+claims.value("r2_relaxed_high_1p5C", -DREL["1p5C"], rtol=1e-3, unit="V")      # at 1.5C: the 1C value minus paper's D_s,n
 
 # ---- R3
 claims.value("k5_tdep_VIIb", DEP["VIIb"]["rich"], rtol=1e-3, unit="s")
@@ -569,6 +605,10 @@ claims.value("k10_end_mV", pg_end, rtol=0.05, unit="mV")
 claims.bound("k10_paper_grid_dtcut", pg_dt, max=1e-3, basis="chosen", note="relative t_cut change within 1e-3")
 claims.bound("k11_order", float(np.ravel(LOW["orders"])[0]), min=0.95, max=1.05, basis="theory", note="the gap to the OCV path is O(I)")
 claims.bound("k11_limit_mV", abs(1e3 * LOW["limit"]), max=0.05, basis="theory", note="first-order Richardson of the gap to I = 0 (window 0.05 mV)")
+# numbers written in the opening and in Reuse
+for lit, nm in (("267", "k5_tdep_VIIb"), ("15.6", "k7_ratio_C2"), ("4.5", "k7_ratio_1C"), ("1.4", "k7_ratio_1p5C"),
+                ("0.16", "r2_relaxed_low_C2"), ("0.08", "r2_relaxed_high_1p5C")):
+    claims.says(lit, nm)
 lap("claims")
 
 # %% [markdown]
@@ -654,6 +694,8 @@ P18 = dict(PT, cmax_n=PM["cmax_n"])
 rec(R[18], "k9_mV_per_pct", -cf.ocv_slope(P18, Qcut["1C"]) * Qcut["1C"] * 0.01 * 1e3)
 for k in ("C2", "1p5C"):
     rec(R[18], f"r2_1C_Vocv_with_{k}", cf.ocv_path(P18, DR[k]["Q"]))
+rel18 = relaxed_shift(P18)
+rec(R[18], "r2_relaxed_low_C2", rel18["C2"]); rec(R[18], "r2_relaxed_high_1p5C", -rel18["1p5C"])
 rec(R[19], "k9_tau_p", PT["Rp"] ** 2 / (rows["A_mu1_sphere"] ** 2 * PM["Dsp"]))
 rec(R[20], "k10_start_mV", 1e3 * S.step_end_edges(RG, coarse=1)[0]); rec(R[20], "k10_end_mV", 1e3 * S.step_end_edges(RG, coarse=1)[1])
 rec(R[20], "k10_paper_grid_mV", 1e3 * pg[1]); rec(R[20], "k10_paper_grid_dtcut", abs(L1["by_f"][1]["t_cut"] / Rv["t_cut"] - 1))
@@ -692,13 +734,16 @@ rec(R[28], "a2_bv_ratio_1p5C", BV28[0]); rec(R[28], "a2_bv_bratio_1p5C", BV28[1]
 f29 = S.discharge(dict(PT, tplus=0.2694), 1, 1.0, 2.5, nodes=(600.0,), t_end=600.0, fresh=True)
 rec(R[29], "v_lu_gap", abs(f29["model"].voltage(f29["y"], f29["I"]) - cached["model"].voltage(cached["y"], cached["I"])))
 for k in ("C2", "1p5C"):
-    d30 = S.discharge(dict(PT, Dsn=PT["Dsn"]), 2, CRATE[k], 10.0 / CRATE[k])
+    d30 = D1C[k]["run"]
     rec(R[30], f"r2_Q_{k}", S.shifted(Qcut[k], d30["Q"], RUN[k]["Q"]))
 lap("break rows 23-30")
 r31 = S.discharge(dict(PT, Dsp=2 * PT["Dsp"]), 2, 1.0, 2.5)          # the 1C run of RUN, with the positive diffusivity doubled
 g31 = {d: S.rest(r31, duration=d) - cf.ocv_path(PT, r31["Q"]) for d in (3600.0, S.T_REST)}
 rec(R[31], "k9_gap_decay_s", 3600.0 / np.log(abs(g31[3600.0] / g31[S.T_REST])))
-lap("break row 31")
+for k in ("C2", "1p5C"):
+    rec(R[31], f"r2_1C_dVrms_with_{k}_mV", rms_dV(DR[k], r31))
+rec(R[32], "k3_ocv_shift_xp_mV", 1e3 * (cf.ocv_path(PM, 0.0) - cf.ocv_path(dict(PM, xp100=0.28), 0.0)))
+lap("break rows 31-32")
 
 # %% [markdown]
 # ## What pymrm adds
@@ -714,13 +759,33 @@ lap("break row 31")
 # %% [markdown]
 # ## Reuse
 #
-# To run another cell, replace the printed-table CSVs (same keys) and call `closed_form.parameters(s, which, **change)`; every
-# variant and break row is a keyword of that call, of `model.DFN` (`f`, `surface`, `scheme`, `ce_right`, `js_factor`) or of a study in
-# `studies.py`. The conclusions are for this isothermal DFN with the printed OCP fits. The page makes no comparison with measurements and no finding
+# **Change this cell.** Pass keywords to `closed_form.parameters(s, which, **change)`: geometry, porosities, radii, exponents, diffusivities,
+# maximum concentrations, rate constants. The current density of 1C is the key `I1C` (A m⁻²) and does not follow a changed `area`.
+#
+# **Another cell.** A cell with other electrode materials or another electrolyte needs these replaced together, as keywords of the same call:
+# - the table values (geometry `Ln`, `Ls`, `Lp`, `Rn`, `Rp`, `area`; volume fractions `eps_*`, `act_*`; `b_*`, `Dsn`, `Dsp`, `sig_n`, `sig_p`, `cmax_n`,
+#   `cmax_p`, `m_n`, `m_p`, `tplus`, `ce0`);
+# - the two open-circuit potentials `ocp_n` and `ocp_p`, functions of the stoichiometry and a coefficient list (`Un_coef`, `Up_coef`; a function
+#   may ignore it), which must accept arrays with any stoichiometry between 0 and 1;
+# - the electrolyte functions `d_e(c, P)` and `sigma_e(c, P)`, with `c` in mol m⁻³;
+# - the 1C current density `I1C`;
+# - the stoichiometries at 100 % SOC, `xn100` and `xp100` (the start of the discharge), and at 0 % SOC, `xn0` and `xp0` (the capacity window).
+#
+# With new table values alone the model keeps the potentials and the electrolyte of the LG M50, and it can run without a warning. The cut-off
+# voltage of the studies is `studies.V_CUT`; the checks and claims of this page hold only for the LG M50 numbers.
+#
+# **Another current.** The tuned $D_{s,n}$ belongs to one current: `parameters(s, "tuned")` holds the 1C value, so pass `Dsn` for C/2 and 1.5C.
+# The paper gives it for these three rates and says that it "needs to be adjusted for a given current profile" (p. 17). With the 1C value the
+# fully relaxed voltage is 0.16 V too low at C/2 and 0.08 V too high at 1.5C, compared with the paper's value for that rate.
+#
+# **Another temperature.** The keyword `T` changes only $RT/F$. The activation energies of Table VII are not used, so it does not give the cell at
+# another temperature.
+#
+# In `model.DFN`, `surface="last_cell"`, `scheme="BE"`, `ce_right="dirichlet"` and `js_factor` other than 1 are deliberate errors for the break
+# table. The conclusions are for this isothermal DFN with the printed OCP fits. The page makes no comparison with measurements and no finding
 # about the physicality or uniqueness of the tuned set (the paper says other parameters could be tuned instead). The sensitivities use
 # one-at-a-time steps of ±0.1 in ln p on one grid. Related pages: `J3.4` (the DFN this page extends), `J3.5` (reductions of it), `J3.1`
-# (Butler-Volmer and the factor 2), `D1.4` (reactor-particle nesting), `J1.7` (solid diffusion in particles). The catalogue's `J3.20`
-# (Valoen-Reimers electrolyte properties) would replace eqs. 23-24.
+# (Butler-Volmer and the factor 2), `D1.4` (reactor-particle nesting), `J1.7` (solid diffusion in particles).
 
 # %%
 md("Runtime split (seconds, this machine): " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + f"; total {sum(TIMES.values()):.0f}.")

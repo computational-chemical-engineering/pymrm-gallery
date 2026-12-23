@@ -106,6 +106,12 @@
       "value": 1.7609112147812749,
       "rtol": 1e-06
     },
+    "k3_ocv_shift_xp_mV": {
+      "kind": "value",
+      "value": 11.97389299859175,
+      "rtol": 1e-06,
+      "unit": "mV"
+    },
     "k4_tableVI_in_rounding": {
       "kind": "exact",
       "value": 10,
@@ -217,6 +223,12 @@
       "rtol": 1e-06,
       "unit": "V"
     },
+    "r2_1C_dVrms_with_C2_mV": {
+      "kind": "value",
+      "value": 26.188433367014728,
+      "rtol": 0.001,
+      "unit": "mV"
+    },
     "r2_1C_Q_with_1p5C": {
       "kind": "value",
       "value": 4.981023737030208,
@@ -227,6 +239,24 @@
       "kind": "value",
       "value": 2.8987262434623364,
       "rtol": 1e-06,
+      "unit": "V"
+    },
+    "r2_1C_dVrms_with_1p5C_mV": {
+      "kind": "value",
+      "value": 6.787622100360483,
+      "rtol": 0.001,
+      "unit": "mV"
+    },
+    "r2_relaxed_low_C2": {
+      "kind": "value",
+      "value": 0.16163540126586318,
+      "rtol": 0.001,
+      "unit": "V"
+    },
+    "r2_relaxed_high_1p5C": {
+      "kind": "value",
+      "value": 0.08260669091002404,
+      "rtol": 0.001,
       "unit": "V"
     },
     "k5_tdep_VIIb": {
@@ -467,7 +497,26 @@
       "note": "first-order Richardson of the gap to I = 0 (window 0.05 mV)"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "k5_tdep_VIIb": [
+      "267"
+    ],
+    "k7_ratio_C2": [
+      "15.6"
+    ],
+    "k7_ratio_1C": [
+      "4.5"
+    ],
+    "k7_ratio_1p5C": [
+      "1.4"
+    ],
+    "r2_relaxed_low_C2": [
+      "0.16"
+    ],
+    "r2_relaxed_high_1p5C": [
+      "0.08"
+    ]
+  },
   "breaks": {
     "k1_meas_upper_corner": [
       "c_max,n = 33133 and c_max,p = 63104 in the measured set"
@@ -611,6 +660,12 @@
     "r2_1C_Vocv_with_1p5C": [
       "c_max,n = 29583 in the OCV path only"
     ],
+    "r2_relaxed_low_C2": [
+      "c_max,n = 29583 in the OCV path only"
+    ],
+    "r2_relaxed_high_1p5C": [
+      "c_max,n = 29583 in the OCV path only"
+    ],
     "k9_tau_p": [
       "D_s,p = 1.48e-15 in the relaxation time"
     ],
@@ -689,10 +744,19 @@
     ],
     "k9_gap_decay_s": [
       "D_s,p x 2 in the 1C run and its rests"
+    ],
+    "r2_1C_dVrms_with_C2_mV": [
+      "D_s,p x 2 in the 1C run and its rests"
+    ],
+    "r2_1C_dVrms_with_1p5C_mV": [
+      "D_s,p x 2 in the 1C run and its rests"
+    ],
+    "k3_ocv_shift_xp_mV": [
+      "x_p at 100 % SOC = 0.28 in the tuned set"
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 33,
+    "recorded": 33
   }
 }
