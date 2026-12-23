@@ -1035,7 +1035,7 @@ models:
       E14.4's two moments (60 s and 900 s^2) and k tbar = 10, five tanks of 9, 9, 9, 9
       and 24 s let through 23.2 % less than the four fitted tanks (0.16 % in
       conversion), and a vessel in which 4 % of the feed bypasses five equal tanks of
-      12.5 s lets through 6.5 times as much. For chains of ideal stirred tanks only, the
+      12.5 s without delay lets through 6.5 times as much. For chains of ideal stirred tanks only, the
       first-order limit is closed form: 83.1 % below the four tanks. The page fits N
       where E14.4 fits it and tests what was held out of the fit: the exit curve, the F
       curve, first- and second-order conversion, the macrofluid conversion and Eq. 4's
@@ -1142,7 +1142,7 @@ models:
       than searched - and lies 83.1 % below the four tanks at k tbar = 10, i.e. a factor of 5.9, approached by one 30 s tank
       followed by 30 s of plug flow. Among
       these chains, at first order, none converts LESS than four equal tanks. A real
-      vessel can: 4 % bypass around five equal tanks of 12.5 s has the same mean and
+      vessel can: 4 % bypass without delay around five equal tanks of 12.5 s has the same mean and
       variance and lets through 0.0434 of the feed at k tbar = 10, 6.5 times as much as
       the four tanks, so the fit is no safe limit for a real vessel. The pymrm unequal chain
       reproduces the staged product prod(1+k t_i)^-1 to 8.3e-17, so this is physics

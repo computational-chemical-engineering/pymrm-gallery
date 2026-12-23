@@ -24,7 +24,7 @@ variance do not fix the outlet concentration of a first-order reactor at high
 conversion, and the tanks-in-series fit can be wrong on either side.** Five tanks
 of 9, 9, 9, 9 and 24 s have the same mean and variance, and at $k\bar t = 10$ they
 let through 23.2 % <!-- claim: ambiguity_first_order_max_gap --> less than the four tanks. A vessel in which 4 % of the feed
-bypasses five equal tanks of 12.5 s has them too, and it lets through 6.5 <!-- claim: ambiguity_bypass_ratio_kt10 --> times as
+bypasses five equal tanks of 12.5 s without delay has them too, and it lets through 6.5 <!-- claim: ambiguity_bypass_ratio_kt10 --> times as
 much. All three vessels convert more than 95 % there, so the difference matters
 for what is left in the outlet and much less for the conversion.
 
@@ -162,6 +162,8 @@ stochastic and the seed is set anyway.
 
 ## Corrections
 
+- 2026-12-23: said Chapter 14 contains no measurement of any kind. Its problems print
+  tracer tables (14.1, 14.8, 14.10 and 14.11), without a source.
 - 2026-12-23: called the four-tank fit the least-converting vessel with E14.4's two
   moments and the conservative end. That holds for chains of ideal stirred tanks at
   first order only; a vessel with a 4 % bypass and the same moments converts less.

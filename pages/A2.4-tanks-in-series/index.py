@@ -33,8 +33,8 @@
 # conversion, and the tanks-in-series fit can be wrong on either side.** Five tanks
 # of 9, 9, 9, 9 and 24 s have the same mean and variance, and at $k\bar t = 10$ they
 # let through 23.2 % less than the four tanks. A vessel in which 4 % of the feed
-# bypasses five equal tanks of 12.5 s has them too, and it lets through 6.5 times as
-# much. All three vessels convert more than 95 % there, so the difference matters
+# bypasses five equal tanks of 12.5 s without delay has them too, and it lets through
+# 6.5 times as much. All three vessels convert more than 95 % there, so the difference matters
 # for what is left in the outlet and much less for the conversion.
 #
 # The tanks-in-series model has one adjustable number, $N$. Levenspiel's Chapter 14
@@ -1482,10 +1482,10 @@ closed-form supremum &mdash; one {np.sqrt(S_MOM):g} s tank followed by
 and {AMBIG_FAMILY_SUP_GAP_KT2 * 100:.2f} %. Among chains of ideal stirred tanks at
 first order the ambiguity is **one-sided**: the
 enumeration finds no chain at all that converts *less* than four equal tanks
-(largest gap in that direction, {AMBIG_FAMILY_ABOVE * 100:.2f} %). Four equal
-tanks already sit at the smallest $\\sum t_i^2$ their stage count allows, so every
-other admissible chain must put more residence time into one stage and split the
-rest more finely &mdash; and the enumeration says that always converts further.
+(largest gap in that direction, {AMBIG_FAMILY_ABOVE * 100:.2f} %). This is
+exact: $\\ln(1+kt)/t$ is convex in $t$, so Jensen's inequality with the weights
+$t_i/T$ gives $\\sum\\ln(1+kt_i) \\ge (T^2/S)\\ln(1+kS/T)$, and for these moments the
+right-hand side is that of four tanks of 15 s.
 
 So, **for chains of ideal stirred tanks only**, E14.4's two numbers fix the
 first-order outlet concentration to within a factor of
@@ -1498,7 +1498,7 @@ and is quoted because it is concrete, not because it is extreme.
 # ### 8c. A vessel with a bypass lies outside that range
 #
 # A real vessel need not be a chain of tanks. Let a fraction $b$ of the feed bypass
-# the tanks and let the rest pass $n$ equal tanks with a total residence time
+# the tanks without delay (zero residence time) and let the rest pass $n$ equal tanks with a total residence time
 # $\theta$. The mean and the variance of the whole vessel are
 #
 # $$(1-b)\,\theta \qquad\text{and}\qquad
@@ -2367,7 +2367,9 @@ _caught = set(BT[BT.caught].metric)
 _structural = sorted(k for k, c in claims.metrics.items() if c.get("structural"))
 _open = sorted(k for k in claims.metrics if k not in _caught and k not in _structural)
 print(f"{len(BT)} rows; {int(BT.caught.sum())} fail the claim they target, "
-      f"{len(BT) - int(BT.caught.sum())} do not (each says why in its note).")
+      f"{len(BT) - int(BT.caught.sum())} do not.")
+for _r in BT[~BT.caught.astype(bool)].itertuples():
+    print(f"Not caught: {_r.defect} ({_r.metric}): {_r.note}")
 print(f"{len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; "
       f"{len(_structural)} are structural: {', '.join(_structural)}.")
 print("claims with no failing row:", ", ".join(_open) or "none")
@@ -2581,8 +2583,13 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 #   $C/C_0 = e^{-k(T-\sqrt S)}/(1+k\sqrt S)$: section 8b, where $T = \sum t_i$ and
 #   $S = \sum t_i^2$. For other reaction orders the order of the tanks also matters,
 #   and for other flow patterns this limit does not hold (section 8c): at high
-#   conversion, use the measured curve itself. For a first-order reaction
-#   $\int E\,e^{-kt}\,dt$ needs no flow model, only a well sampled curve.
+#   conversion, use the measured curves themselves. For a first-order reaction
+#   $C/C_0 = \int E\,e^{-kt}\,dt$ needs no flow model. After a pulse input, $E$ is the
+#   outlet curve scaled to unit area. When the input is spread out, as in E14.4, the
+#   outlet curve is not $E$: scale both curves to unit area and divide
+#   $\int C_\text{out}e^{-kt}\,dt$ by $\int C_\text{in}e^{-kt}\,dt$, on the same clock.
+#   Remove the baseline and sample from the first tracer on: at high conversion the
+#   earliest tracer decides the result.
 # - **Say whether a gap is in concentration or in conversion.** At $k\bar t = 5$ and
 #   above they differ by more than an order of magnitude here, and
 #   quoting the larger one under the other one's name is the easiest overstatement
