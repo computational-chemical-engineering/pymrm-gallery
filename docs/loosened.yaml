@@ -1435,3 +1435,7 @@
   metric: r3_fail_elsewhere_total
   date: 2026-12-23
   reason: "follows from the one near-equilibrium region: the six failures counted elsewhere lie in it, so the count moves from 6 to 0"
+- page: I1.4
+  metric: fig2_min_read
+  date: 2026-12-23
+  reason: "was an exact structural entry, the smallest f of the stored column (0.0557942, horizontal axis); the page now computes the read from the stored pixels and the four frame corners (0.054255), so it is a value with rtol 1e-6, moved by the break row 'Fig. 2 read with a horizontal axis'"
