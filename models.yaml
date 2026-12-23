@@ -8403,7 +8403,7 @@ models:
       it reaches a large audience outside classical reaction engineering.
       Figure 2 contains no measurements - every curve is the authors' own
       simulation - so this is a reference-solution page, not an experimental one.
-    related: [J3.3, J3.5, D1.4, J1.5, J3.10]
+    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.32]
 
   - id: J3.1
     slug: butler-volmer-tafel
@@ -8492,7 +8492,7 @@ models:
       and no parameter of the shared set. Their own Table IV gives slopes only: the
       property functions of their cell live in cited codes, not the printed
       paper.
-    related: [J3.4, J1.5, B1.1, J3.31]
+    related: [J3.4, J1.5, B1.1, J3.31, J3.32]
 
   - id: J3.6
     slug: springer-zawodzinski-gottesfeld
