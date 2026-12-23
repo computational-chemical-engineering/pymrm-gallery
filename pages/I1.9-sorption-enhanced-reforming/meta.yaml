@@ -51,7 +51,7 @@ agreement: >
   %, 1.03 <!-- claim: r1_dry_sum_allowance --> of their rounding allowance short of 100, so no K
   gives all five by rounding to the nearest digit; cutting the last digit instead,
   5 <!-- claim: r1_n_cut_pair --> of 5 follow at 0.99 times C2.1's K_SMR, and which of the two the
-  authors did is not known), and Table 1's 645 C row with 4 <!-- claim: r5_n_consistent --> of 4; at
+  authors did on p. 251 is not known; Table 1's 645 C row was not cut, its fractions sum to 100.0), and Table 1's 645 C row with 4 <!-- claim: r5_n_consistent --> of 4; at
   ±5 % the 645 C row is consistent with 3 <!-- claim: r5_n_consistent_band5 --> of 4.
   "> 95%" H2 and "< 100 ppm" carbon oxides need more removal than the stated 99.9 %: the dry carbon oxides are 257.41 <!-- claim: r2_999_COx_ppm --> ppm, not under the stated
   100 ppm, and the dry H2 is 94.129 <!-- claim: r2_999_H2 --> %, missing 95 % only if 99.9 % is read as exact (read as rounded, 1 - f = 0.0005 gives

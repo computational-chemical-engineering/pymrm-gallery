@@ -26,13 +26,11 @@
 # removing CO2 drives methane towards hydrogen at a lower temperature than a conventional
 # reformer needs. Hufton, Mayorga and Sircar (1999) support it with sorbent tests, one
 # bench-scale run and a batch equilibrium; this page re-solves the equilibrium. At its
-# conditions (450 °C, 50 psig, 6 mol of steam per mol of methane), removing 99.9 % of the CO2
-# made leaves 257 ppm of carbon oxides in the dry gas, so the paper's
-# "< 100 ppm" needs about 99.96 % removal, not the stated
-# "99.9% or more". This holds whether 99.9 % is read as exact or as rounded, and with both
-# equilibrium constants, which the paper shows only as curves, moved by up to 10 %. The
-# finding is about that sentence, not about the process: the bench-scale run printed 96 %
-# hydrogen with < 50 ppm of carbon oxides.**
+# conditions (450 °C, 50 psig, 6 mol of steam per mol of methane) the paper says that a gas
+# with "< 100 ppm" of carbon oxides can be produced when "99.9% or more" of the CO2 made is
+# removed. At 99.9 % the equilibrium leaves 257 ppm in the dry gas, close to what the
+# paper's own Fig. 3b shows, and 100 ppm takes about 99.96 %. The finding is about that
+# sentence, not about the process: for the bench-scale run the paper reports < 50 ppm.**
 #
 # The equilibrium is that of steam reforming (SMR) and the water-gas shift (WGS) when a
 # fraction $f$ of the CO2 made is removed (Eqs. 3 to 10, p. 250). Its results are printed
@@ -808,7 +806,8 @@ say("At 450 °C and 50 psig with $f = 0$ the re-solve gives χ/4 = <<c:.2f>> % "
     "rounding allowance short of 100, so no K gives all five by rounding to the nearest digit. If the last digit was cut instead, "
     "all five follow at once for $K_{SMR}$ between <<sl:.3f>> and <<su:.3f>> and $K_{WGS}$ between "
     "<<wl:.3f>> and <<wu:.3f>> times the values of `C2.1` (<<np:d>> of <<t:d>> at <<pa:.2f>> and "
-    "<<pb:.2f>> times). Which of the two the authors did is not known. At the centre K <<nr:d>> of "
+    "<<pb:.2f>> times). Which of the two the authors did on p. 251 is not known; Table 1's 645 °C row was not cut, because its three "
+    "fractions sum to 100.0 and cut fractions stay below that. At the centre K <<nr:d>> of "
     "<<t:d>> cells round to the printed string and <<nc:d>> of <<t:d>> give it when cut.",
     sl=M["k_p251_cut_SMR_lo"], su=M["k_p251_cut_SMR_hi"], wl=M["k_p251_cut_WGS_lo"],
     wu=M["k_p251_cut_WGS_hi"], np=M["r1_n_cut_pair"], nc=M["r1_n_cut_centre"],
@@ -964,7 +963,9 @@ say("If all CO2 is held and all unconverted CH4 leaves with the product, convers
     "440 °C, the low end of the printed 450 ± 10 °C, <<n0:.2f>> % (<<nl:.2f>> to <<nh:.2f>> %). So with the "
     "batch's steam content the product held more CH4 than equilibrium allows at 450 °C over the "
     "whole K band, and at 440 °C at the centre K; only at 440 °C with both K at the low end of "
-    "the band would the curve round to the printed 4. The cause is not established.\n\n"
+    "the band would the curve round to the printed 4. The comparison leans on that steam content: less steam "
+    "raises the CH4 on the curve, and the column started filled with H2 (0.11 mol/kg, p. 254), "
+    "which the batch does not have. The cause is not established.\n\n"
     "At the run's conversion of 82 % the batch gives <<z0:.0f>> ppm carbon oxides and <<zh:.1f>> % H2 at "
     "450 °C (<<z4:.0f>> ppm at 440 °C, and at least <<zl:.0f>> ppm over the K band at both), where the run "
     "printed < 50 ppm and 96 % H2: the column was cleaner than one batch at the same conversion.\n\n"
@@ -1144,13 +1145,13 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # ### The finding
 
 # %%
-say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when its unprinted "
-    "K is allowed an assumed band, but three statements do not follow as worded.**\n\n"
+say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when "
+    "K, which it shows only as curves, is allowed an assumed band, but three statements do not follow as worded.**\n\n"
     "1. The printed states are consistent under an assumed ±<<b:.0f>> % band in both K "
     "(chosen, not measured): <<n1:d>> of 5 cells of the $f = 0$ state of p. 251, each tested "
     "alone (the four printed dry fractions sum to <<ps:.2f>> %, <<al:.2f>> of their rounding "
     "allowance short of 100, so no K gives all five by rounding; with the last digit cut, "
-    "<<np:d>> of 5 follow at <<pa:.2f>> times `C2.1`'s $K_{SMR}$), and <<n5:d>> "
+    "<<np:d>> of 5 follow at <<pa:.2f>> times `C2.1`'s $K_{SMR}$; which of the two is not known), and <<n5:d>> "
     "of 4 of Table 1's 645 °C row; at the centre K <<r1:d>> of 5 and <<r5:d>> of 4 round; at "
     "±<<bn:.0f>> % <<n5b:d>> of 4.\n"
     "2. Table 1's 645 °C row prints the carbon-based conversion, not the χ/4 the text "
@@ -1214,7 +1215,8 @@ say(r"""
   run's 0.80 mol/kg of net H2, at four H2 per CO2 and equal weights of sorbent and catalyst,
   means about <<e:.1f>> mol CO2 taken up per kg of sorbent at 450 °C (gas hold-up neglected);
   and at 400 °C the paper finds the desorption by purge "essentially local-equilibrium
-  controlled" (p. 253), so local equilibrium is a sensible first column model.
+  controlled" (p. 253). That is for the sorption alone, in dry gas; no column model was
+  run on this page.
 - Related pages: `C2.1` (the K(T) correlations used here, and the kinetics),
   `I1.2` and `I1.3` (neighbouring entries in section I), `D2.6`.
 """, a=M["reuse_X_minus_chi4_600"], b=M["reuse_X_minus_chi4_900"],

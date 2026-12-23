@@ -4,13 +4,11 @@
 removing CO2 drives methane towards hydrogen at a lower temperature than a conventional
 reformer needs. Hufton, Mayorga and Sircar (1999) support it with sorbent tests, one
 bench-scale run and a batch equilibrium; this page re-solves the equilibrium. At its
-conditions (450 °C, 50 psig, 6 mol of steam per mol of methane), removing 99.9 % of the CO2
-made leaves 257 <!-- claim: r2_999_COx_ppm --> ppm of carbon oxides in the dry gas, so the paper's
-"< 100 ppm" needs about 99.96 <!-- claim: r2_removed_star_pct --> % removal, not the stated
-"99.9% or more". This holds whether 99.9 % is read as exact or as rounded, and with both
-equilibrium constants, which the paper shows only as curves, moved by up to 10 %. The
-finding is about that sentence, not about the process: the bench-scale run printed 96 %
-hydrogen with < 50 ppm of carbon oxides.**
+conditions (450 °C, 50 psig, 6 mol of steam per mol of methane) the paper says that a gas
+with "< 100 ppm" of carbon oxides can be produced when "99.9% or more" of the CO2 made is
+removed. At 99.9 % the equilibrium leaves 257 <!-- claim: r2_999_COx_ppm --> ppm in the dry gas, close to what the
+paper's own Fig. 3b shows, and 100 ppm takes about 99.96 <!-- claim: r2_removed_star_pct --> %. The finding is about that
+sentence, not about the process: for the bench-scale run the paper reports < 50 ppm.**
 
 J. R. Hufton, S. Mayorga and S. Sircar, "Sorption-enhanced reaction process for hydrogen
 production", *AIChE J.* **45**, 248-256 (1999), doi:10.1002/aic.690450205. The batch
@@ -36,12 +34,14 @@ page tests its printed numbers and the sentences built on them.
   fractions sum to 99.84 <!-- claim: r1_printed_dry_sum --> %, 1.03 <!-- claim: r1_dry_sum_allowance -->
   of their rounding allowance short of 100, so no K gives all five by rounding to the nearest digit;
   cutting the last digit instead, 5 <!-- claim: r1_n_cut_pair --> of 5 follow at 0.99 times page
-  `C2.1`'s K_SMR with its K_WGS, and which of the two the authors did is not known.
+  `C2.1`'s K_SMR with its K_WGS, and which of the two the authors did on p. 251 is not known;
+  Table 1's 645 C row was not cut, because its three fractions sum to `100.0` and cut fractions stay below that.
   Table 1's 645 C row:
   4 <!-- claim: r5_n_consistent --> of 4; at the centre K
   1 <!-- claim: r1_n_round --> of 5 and 0 <!-- claim: r5_n_round --> of 4 round; at ±5 %
   3 <!-- claim: r5_n_consistent_band5 --> of 4. Rounded, that row needs K_SMR between
-  0.86 <!-- claim: k_645_rounded_SMR_lo --> and 0.95 <!-- claim: k_645_rounded_SMR_hi --> times `C2.1`'s value.
+  0.86 <!-- claim: k_645_rounded_SMR_lo --> and 0.95 <!-- claim: k_645_rounded_SMR_hi --> times `C2.1`'s value,
+  if its temperature is exactly 645 C.
 - **Table 1's 645 C row prints the carbon-based conversion**, not the chi/4 the text
   defines: the carbon-based conversion reaches the printed value at 641.12 <!-- claim: r3_Tstar_X --> C
   and chi/4 at 667.26 <!-- claim: r3_Tstar_chi4 --> C (55 psig, f = 0), so Table 1's 645 C matches
@@ -72,7 +72,9 @@ page tests its printed numbers and the sentences built on them.
   With the batch's steam content, gases at equilibrium that average 50 ppm hold at most
   2.35 <!-- claim: r6_CH4_at_50ppm_450 --> % CH4 at 450 C and 3.18 <!-- claim: r6_CH4_at_50ppm_440 --> % at 440 C, and
   Table 1 prints 4 %; only at 440 C with both K 10 % lower,
-  3.61 <!-- claim: r6_CH4_at_50ppm_440_hi --> %, would it round to 4. The cause is not established.
+  3.61 <!-- claim: r6_CH4_at_50ppm_440_hi --> %, would it round to 4.
+  The comparison leans on that steam content: less steam raises the CH4 on the curve, and the column started
+  filled with H2 (`0.11` mol/kg, p. 254), which the batch does not have. The cause is not established.
 
 ## Files
 
