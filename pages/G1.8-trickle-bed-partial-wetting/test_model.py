@@ -47,3 +47,16 @@ def test_collapse_identity():
     """chi_collapsed is chi_table1 at alpha_gs -> inf, C*_L = 1."""
     phi = np.logspace(0, 1.7, 9)
     assert np.max(np.abs(chi_collapsed(phi, 2.0) / chi_table1(phi, 2.0) - 1.0)) < 1e-12
+
+
+def test_chi_below_saturation_is_eq19():
+    """Eq. 19 written out for C*_L < 1: the reference is the wetted pellet at the same C*_L."""
+    s = WettedSphere(n_u=800)
+    for L, phi, c in ((2.0, 10.0, 0.5), (5.0, 10.0, 0.2)):
+        f_e = 0.77 * L ** 0.1                                              # Eq. 20
+        a = 1.0 / (1.0 / (1.05 * L ** 0.3) + 1.0 / (6.91 * L ** 0.6))      # Eq. 21
+        inv = 3.0 * phi ** 2 / (3.0 * phi / np.tanh(3.0 * phi) - 1.0)
+        wetted = c / (phi ** 2 / a + inv)                                  # Table 1, f_e = 1
+        by_hand = (f_e * wetted + (1.0 - f_e) / inv - wetted) / wetted     # alpha_gs -> inf
+        assert abs(chi_table1(phi, L, C_star_L=c) / by_hand - 1.0) < 1e-12
+        assert abs(s.chi(phi, L, C_star_L=c) / by_hand - 1.0) < 1e-4

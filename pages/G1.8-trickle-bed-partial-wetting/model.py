@@ -104,8 +104,8 @@ def eta_o_table1(phi, L_m, alpha_gs=np.inf, C_star_L=1.0, closures=PAPER, length
 
 def chi_table1(phi, L_m, alpha_gs=np.inf, C_star_L=1.0, closures=PAPER, length_ratio=3.0):
     """Eq. 19, ``chi = eta_o / eta_o(f_e = 1) - 1``, on Table 1's sphere row."""
-    # denominator: the same row at f_e = 1 and C*_L = 1, the wetted term alone
-    eta_full = 1.0 / (phi ** 2 / closures.alpha_gLs(L_m) + 1.0 / eta_sphere(phi, length_ratio))
+    # denominator: the same row at f_e = 1 and the same C*_L, the wetted term alone
+    eta_full = C_star_L / (phi ** 2 / closures.alpha_gLs(L_m) + 1.0 / eta_sphere(phi, length_ratio))
     return eta_o_table1(phi, L_m, alpha_gs, C_star_L, closures, length_ratio) / eta_full - 1.0
 
 
@@ -320,10 +320,10 @@ class WettedSphere:
         return grad / (self.n_scale ** 2 * phi ** 2 * self.v_tot) * (self.u_f[-1] ** self.nu)
 
     def chi(self, phi, L_m, m=1.0, alpha_gs=np.inf, C_star_L=1.0, closures=PAPER):
-        """Eq. 19 from three finite-volume solves and the Eq. 6 superposition."""
+        """Eq. 19 from two finite-volume solves and the Eq. 6 superposition."""
         a, fe = float(closures.alpha_gLs(L_m)), float(closures.f_e(L_m))
         eta_wet = self.eta(self.solve(phi, a, C_star_L, m), m)    # wetted path
         eta_dry = self.eta(self.solve(phi, alpha_gs, 1.0, m), m)  # dry path
-        eta_ref = self.eta(self.solve(phi, a, 1.0, m), m)         # f_e = 1, C*_L = 1
+        eta_ref = eta_wet                                         # Eq. 19: f_e = 1, same C*_L
         eta_o = fe * eta_wet + (1.0 - fe) * eta_dry               # Eq. 6
         return eta_o / eta_ref - 1.0
