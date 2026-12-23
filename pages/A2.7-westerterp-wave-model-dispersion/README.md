@@ -3,7 +3,7 @@
 The page solves the paper's wave model (two first-order equations for the mean concentration and the dispersion flux, with conditions at the inlet only) for an isothermal reactor in laminar flow, and judges it against the paper's own Eq. 3, the resolved tube. The two terms that Eq. 22 adds to the dispersion equation are switched separately.
 
 - **Structures:** `S5` (convection only, two streams), `S6` (the resolved tube)
-- **Reference:** K. R. Westerterp, V. V. Dil'man and A. E. Kronberg, AIChE J. 41(9), 2013-2028 (1995), doi `10.1002/aic.690410902` (journal page = PDF page + 2012). Kronberg, Benneker and Westerterp compare the model with the resolved tube in AIChE J. 42(11), 3133-3145 (1996), doi `10.1002/aic.690421113` (journal page = PDF page + 3132). The other 1995 sequel, AIChE J. 41, 2029, is known by its abstract only.
+- **Reference:** K. R. Westerterp, V. V. Dil'man and A. E. Kronberg, AIChE J. 41(9), 2013-2028 (1995), doi `10.1002/aic.690410902` (journal page = PDF page + 2012). Kronberg, Benneker and Westerterp compare the model with the resolved tube in AIChE J. 42(11), 3133-3145 (1996), doi `10.1002/aic.690421113` (journal page = PDF page + 3132). The other sequel, by Westerterp, Dil'man, Kronberg and Benneker, is AIChE J. 41(9), 2029 (1995), doi `10.1002/aic.690410903`.
 - **Data:** none digitised; the 1995 paper has no table or figure (tier 6, analytical). `data/check_values.csv` holds check values from a separate script; most use the same kind of scheme as the page and guard the transcription.
 - **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
@@ -20,7 +20,7 @@ The page solves the paper's wave model (two first-order equations for the mean c
   - A dispersion coefficient refitted for each rate constant does better than the wave model at `K = 500`: 0.86 % <!-- claim: c10_best_K500 --> against 1.83 % <!-- claim: t_wave_K500 -->.
   - With the area mean as outlet the wave model's worst error is 5.1 % <!-- claim: mean_wave_limit -->.
   - The curve of Eq. 1 on an open line is closer to the tube's step response at its worst point from t = 0.0175 <!-- claim: c19_from --> to 0.510 <!-- claim: c19_to --> `a²/D`.
-- **Credit.** That Taylor-Aris dispersion fails in this reactor was known before 1995 (the paper cites the work). Kronberg, Benneker and Westerterp (1996) made the comparison with the resolved reactor for first- and second-order reactions; the page recomputes it and claims no novelty for it.
+- **Credit.** That Taylor-Aris dispersion fails in this reactor was known before 1995 (the paper cites the work). Kronberg, Benneker and Westerterp (1996) made the comparison with the resolved reactor for first- and second-order reactions; the page recomputes it and claims no novelty for it. The closed solution of the wave model for a first-order reaction, and its limit of two plug flows for a fast one, are printed in the 1995 sequel (Eqs. 11, 12, 15 and 16).
 
 ## Files
 

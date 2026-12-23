@@ -1488,8 +1488,8 @@ models:
     note: >
       Read in full from the page images (300 ppi). The paper is theory only, without table or figure; the
       reference is its own Eq. 3, solved by the page. A later paper of the series (AIChE J. 42, 3133, 1996)
-      compares the model with the resolved tube and is used; the other 1995 paper (41, 2029) is known by its
-      abstract only.
+      compares the model with the resolved tube and is used; the other 1995 paper (41, 2029) prints the closed
+      solution for a first-order reaction and is credited.
     related: [A2.1, A2.3, A2.5, A2.6]
 
   - id: A2.8

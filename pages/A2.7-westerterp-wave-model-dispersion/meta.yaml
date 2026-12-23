@@ -27,22 +27,26 @@ reference:
     table and no figure. No PDF and no page image is stored in the repository.
 
 reference_secondary:
-  authors: ["Kronberg, A. E.", "Benneker, A. H.", "Westerterp, K. R."]
-  year: 1996
-  title: "Wave Model for Longitudinal Dispersion: Application to the Laminar-Flow Tubular Reactor"
-  container: "AIChE Journal 42(11), 3133-3145"
-  doi: "10.1002/aic.690421113"
-  note: >
-    The wave model against the resolved laminar tube. Used: p. 3134 (largest errors), p. 3135 (the dispersion model is an endless
-    tube), p. 3136 (Eq. 14 and v), p. 3137 (Fig. 3, the limit of the dispersion model), p. 3138 (Table 1, Fig. 4), p. 3141 (Fig. 5,
-    the concentration peaks) and p. 3144 (Eq. 35), checked on the page images (journal page = PDF page + 3132). No PDF and no page image is stored in the repository.
-
-origin_not_consulted:
+  - authors: ["Kronberg, A. E.", "Benneker, A. H.", "Westerterp, K. R."]
+    year: 1996
+    title: "Wave Model for Longitudinal Dispersion: Application to the Laminar-Flow Tubular Reactor"
+    container: "AIChE Journal 42(11), 3133-3145"
+    doi: "10.1002/aic.690421113"
+    note: >
+      The wave model against the resolved laminar tube. Used: p. 3134 (largest errors), p. 3135 (the dispersion model is an endless
+      tube), p. 3136 (Eq. 14 and v), p. 3137 (Fig. 3, the limit of the dispersion model), p. 3138 (Table 1, Fig. 4), p. 3141 (Fig. 5,
+      the concentration peaks) and p. 3144 (Eq. 35), checked on the page images (journal page = PDF page + 3132). No PDF and no page image is stored in the repository.
   - authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E.", "Benneker, A. H."]
     year: 1995
-    container: "AIChE Journal 41, 2029"
+    title: "Wave Model for Longitudinal Dispersion: Analysis and Applications"
+    container: "AIChE Journal 41(9), 2029-2039"
     doi: "10.1002/aic.690410903"
-    note: "Analysis and applications of the wave model. Only the abstract is known; the full paper was not read."
+    note: >
+      Used for credit: the closed first-order solution (Eqs. 11 and 12, p. 2031), Fig. 1 and the limit of a fast
+      reaction (Eqs. 15 and 16, p. 2032), and the statement on the first three spatial moments (p. 2030).
+      Checked on the page images. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
   - authors: ["Smith, R."]
     year: 1981
     container: "as cited by Westerterp et al. (1995)"
@@ -67,7 +71,7 @@ adds: >
   closed form, and the constants of Eq. 22 for a given velocity profile.
 
 agreement: >
-  The 1995 paper prints no solution, so the wave model is judged against its own Eq. 3. Its three printed
+  The build source prints no solution, so the wave model is judged against its own Eq. 3. Its three printed
   constants are recovered. The pair Eq. 42 and v1 is inconsistent by a sign. The errors of each model are
   printed on the page and checked by CI.
 

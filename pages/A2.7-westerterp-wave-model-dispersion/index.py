@@ -125,7 +125,11 @@ def down(x, digits=1):
 # The paper states that its model "is more exact than the commonly used dispersion model" (p. 2022), that its
 # parameters are "universal for a given system" (p. 2023), and that the treatment "does not specify the region
 # of validity" (p. 2023). It expects the simplest form to serve where dispersion "is dominated by one spatial
-# scale of flow nonuniformities" (pp. 2023-2024), as in the tube of this page. It leaves the demonstration to later articles. Kronberg, Benneker and
+# scale of flow nonuniformities" (pp. 2023-2024), as in the tube of this page. It leaves the demonstration to later articles.
+# The sequel of the same year (Westerterp, Dil'man, Kronberg and Benneker, AIChE J. 41, 2029, 1995) prints the closed
+# solution of the wave model for a first-order reaction (Eqs. 11 and 12), plots it for the laminar tube beside the
+# dispersion model (Fig. 1), and shows that for a fast reaction it becomes a combination of two plug flows with the two
+# wave speeds (p. 2032). It does not compare them with the resolved tube. Kronberg, Benneker and
 # Westerterp (AIChE J. 42, 3133, 1996) made it for the laminar tubular reactor. They compare the wave model
 # with the resolved tube for first- and second-order reactions, and state that for arbitrary rate constants and
 # a conversion of 99 % the error in the bulk concentration "does not exceed 8.7%" for the first order and
@@ -133,7 +137,7 @@ def down(x, digits=1):
 # $\alpha_{1,2} \le 15$", with $\alpha = ka^2/D$ (p. 3137). This page recomputes that comparison from Eq. 3 of the 1995 paper. It adds
 # which term of the flux equation brings the gain, the comparison with a dispersion model that has the reaction
 # rate in its coefficient, the error as a fraction of the feed and the constant of the refined equation. It
-# claims no more for these than that they are not in the two papers read.
+# claims no more for these than that they are not in the three papers read.
 
 # %% [markdown]
 # ## The published model
@@ -162,7 +166,7 @@ def down(x, digits=1):
 # $$ j = -\frac{D_e}{1 + \tau q'(\bar c)}\,\bar c_x , $$
 #
 # which is an ordinary dispersion model with the reaction rate in its coefficient. The page solves it with
-# Eq. 2. The coefficient is not fitted: it follows from Eq. 22. We did not find this form in the 1995 or the
+# Eq. 2. The coefficient is not fitted: it follows from Eq. 22. We did not find this form in the two 1995 papers or the
 # 1996 paper. The 1996 paper says that agreement of a Fickian equation with the exact model "can be reached only
 # with an empirical reaction-dependent dispersion coefficient (Kulkarni and Vasudeva, 1976) or through empirical
 # manipulation with the boundary conditions" (p. 3137). The 1976 paper was not read, so a similar form may be in it.
@@ -556,8 +560,8 @@ say("**Truncation of the spectral solutions.** More modes change the first-order
     "and the second-order rows of the dispersion models, where the page uses pymrm. For the tube the independent route is the finite-volume "
     "comparison above.\n\n"
     "**Identities, not tests.** The wave model has the exact long-time variance, offset included, because $\\tau D_e = \\overline{g_1^2}$ by Eq. 23 (gap below $10^{-10}$, here <<i:.1e>>), and the exact "
-    "long-time growth of the third moment, $6D_e\\tau u_a$ (gap below $10^{-9}$, here <<j:.1e>>). The abstract of the 1995 sequel (AIChE J. 41, 2029; full paper not read) states that the first "
-    "three spatial moments have exact large-time forms.",
+    "long-time growth of the third moment, $6D_e\\tau u_a$ (gap below $10^{-9}$, here <<j:.1e>>). The 1995 sequel (AIChE J. 41, 2029) states that for Taylor dispersion the first "
+    "three spatial moments (mean, variance, skewness) have exact large-time forms.",
     a=B["modes_first"], n=len(M.KS), b=B["modes_second"], c=B["modes_front"], m=len(CHECK), i=B["id_variance"], j=B["id_third"])
 
 # %% [markdown]
@@ -763,8 +767,9 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # page use those. pymrm supplies the resolved tube, the two streams and the dispersion model for a rate law
 # without a closed form (the second-order outlets of R2, the example below), the independent route of the
 # Validation section, and the three constants for a given velocity profile. The step response is NumPy
-# and SciPy. The 1995 paper prints no solution. The comparison with the resolved tube is also in the
-# 1996 paper; the term-by-term split and the check of Eq. 42 are computed here and are not in the two papers read.
+# and SciPy. The build source prints no solution; its sequel prints the closed solution for a first-order
+# reaction. The comparison with the resolved tube is also in the 1996 paper; the term-by-term split and the
+# check of Eq. 42 are computed here and are not in the three papers read.
 
 # %% [markdown]
 # ## Reuse
