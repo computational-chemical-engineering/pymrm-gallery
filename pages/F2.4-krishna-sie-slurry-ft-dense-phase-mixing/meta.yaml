@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: F2.4
 slug: krishna-sie-slurry-ft-dense-phase-mixing
-title: "Krishna and Sie (2000): at the printed 10 m2/s and 0.35 m/s, the syngas conversion of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+title: "Krishna and Sie (2000): in a two-phase dispersion model at the printed 10 m2/s, the syngas conversion of the 7 m Fischer-Tropsch slurry column at 0.35 m/s is closer to plug flow than to well mixed"
 section: F
 status: published
 tier: T1
@@ -34,14 +34,30 @@ second_source:
   doi: "10.1016/S0926-860X(99)00164-7"
   note: "Only the recipe D_ax = 0.25 V_b D_T, its printed 4 m2/s and the staging statement (p. 67; journal page = PDF page + 54)."
 
+other_sources_used:
+  - authors: ["Maretto, C.", "Krishna, R."]
+    year: 1999
+    title: "Modelling of a bubble column slurry reactor for Fischer-Tropsch synthesis"
+    container: "Catalysis Today 52, 279-289"
+    doi: "10.1016/S0920-5861(99)00082-6"
+    note: >
+      The model behind Figs 18-20: the large-bubble holdup (eq. 9, p. 283), the rate as moles of CO (eqs 19-20) and
+      the contraction on the large bubbles (eq. 21, p. 285), the effect of doubling the rate constant (p. 287).
+  - authors: ["Yates, I. C.", "Satterfield, C. N."]
+    year: 1991
+    title: "Intrinsic kinetics of the Fischer-Tropsch synthesis on a cobalt catalyst"
+    container: "Energy & Fuels 5, 168-173"
+    doi: "10.1021/ef00025a029"
+    note: "The definition of the measured rate, moles of H2 plus CO, and its pressure range (p. 168)."
+
 origin_not_consulted:
-  - authors: ["Maretto and Krishna", "Krishna et al.", "Collins", "Letzel et al.", "Riquarts", "Yates and Satterfield"]
+  - authors: ["Krishna et al.", "Collins", "Letzel et al.", "Riquarts"]
     container: "sources Krishna and Sie cite"
-    note: "Not consulted; the reactor results of Figs 18-20 and the correlations enter only as Krishna and Sie print or cite them."
+    note: "Not consulted; the correlations enter only as Krishna and Sie print or cite them."
 
 pymrm_min_version: "3.4.0"
 modules: [studies.py]
-runtime_seconds: 238
+runtime_seconds: 285
 datasets:
   - krishna-sie-2000-printed-numbers.csv
   - krishna-sie-2000-fig18-reads.csv
@@ -64,9 +80,14 @@ agreement: >
   and the dense phase dispersed at that value (a model CHOSEN by the page), the conversion at the test condition is
   0.7337 <!-- claim: X_D_B --> against the plug-flow 0.7552 <!-- claim: X_plug_B --> and the well-mixed
   0.6776 <!-- claim: X_wm_B --> (reading B; psi 0.278 <!-- claim: psi_B -->, and 0.132 <!-- claim: psi_A --> under
-  reading A).
+  reading A). This takes the rate as moles of CO, as the source does; with the rate as measured (moles of H2 plus CO)
+  the three conversions are 0.268 <!-- claim: X_D_meas_B -->, 0.269 <!-- claim: X_plug_meas_B --> and
+  0.264 <!-- claim: X_wm_meas_B --> (psi 0.161 <!-- claim: psi_meas_B -->).
 
 caveats: >
   The dispersion model, its boundary conditions, small bubbles at equilibrium and the mixing measure are CHOSEN by
   the page; the paper writes no dispersion model, and its own reactor results (Figs 18-20) are neither recomputed
-  nor judged. Which rise-velocity reading the paper's model used is not stated; both are shown.
+  nor judged. The simulations of Fig. 18 used a third holdup relation (Maretto and Krishna 1999, eq. 9), without a
+  density factor; psi is 0.298 <!-- claim: psi_MK --> with it. The rate is used as moles of CO, as in the source,
+  three times the activity Yates and Satterfield measured, and at 3 MPa, twice their highest pressure. The dispersion
+  coefficient of 10 m2/s is an extrapolation from columns of at most 1.07 m.
