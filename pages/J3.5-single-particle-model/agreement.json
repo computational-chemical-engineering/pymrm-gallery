@@ -2,7 +2,7 @@
   "page": "J3.5",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -86,6 +86,21 @@
       "value": 0.5201547903878606,
       "rtol": 0.05
     },
+    "salt_group_at_I1": {
+      "kind": "value",
+      "value": 0.2072818099847648,
+      "rtol": 0.05
+    },
+    "salt_group_at_I5": {
+      "kind": "value",
+      "value": 1.0364090499238239,
+      "rtol": 0.05
+    },
+    "salt_group_at_I10": {
+      "kind": "value",
+      "value": 2.0728180998476478,
+      "rtol": 0.05
+    },
     "C_r_doyle_at_I10": {
       "kind": "value",
       "value": 9.959154693557974e-05,
@@ -122,6 +137,23 @@
     "spme_salt_exhausted_u_I20": {
       "kind": "value",
       "value": 0.029828849174215855,
+      "rtol": 0.05
+    },
+    "rms_spme_I5_mV": {
+      "kind": "value",
+      "value": 2.8064377662362974,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "rms_spme_I10_mV": {
+      "kind": "value",
+      "value": 40.931469483366115,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "dfn_u_cutoff_I13": {
+      "kind": "value",
+      "value": 0.6365573317691117,
       "rtol": 0.05
     },
     "profile_dev_I1_frac": {
@@ -194,7 +226,7 @@
     },
     "rms_spm_I1_mV": {
       "kind": "value",
-      "value": 12.137852231138263,
+      "value": 12.137852231138268,
       "rtol": 0.05,
       "unit": "mV"
     },
@@ -206,13 +238,13 @@
     },
     "rms_spm_I4_mV": {
       "kind": "value",
-      "value": 49.23453763207493,
+      "value": 49.23453763207489,
       "rtol": 0.05,
       "unit": "mV"
     },
     "rms_spme_I4_mV": {
       "kind": "value",
-      "value": 1.5075194743512113,
+      "value": 1.5075194743512081,
       "rtol": 0.05,
       "unit": "mV"
     },
@@ -224,7 +256,7 @@
     },
     "ratio_spm_over_spme_I1": {
       "kind": "value",
-      "value": 268.88454898292986,
+      "value": 268.88454898292997,
       "rtol": 0.05
     },
     "spm_order_min": {
@@ -237,7 +269,7 @@
     },
     "spm_order_max": {
       "kind": "bound",
-      "value": 1.0361639479000913,
+      "value": 1.036163947900089,
       "min": 0.9,
       "max": 1.1,
       "basis": "theory",
@@ -263,7 +295,7 @@
     },
     "spme_order_I4_I1": {
       "kind": "value",
-      "value": 2.7750799941443614,
+      "value": 2.775079994144358,
       "rtol": 0.05
     },
     "spme_order_rises_with_current_count": {
@@ -286,6 +318,26 @@
       "min": 1000.0,
       "basis": "theory",
       "note": "as spm_finest_over_roundoff"
+    },
+    "table4_spm_slope_min": {
+      "kind": "value",
+      "value": 1.0340993679337596,
+      "rtol": 0.05
+    },
+    "table4_spm_slope_max": {
+      "kind": "value",
+      "value": 1.0707353673916091,
+      "rtol": 0.05
+    },
+    "table4_spme_slope_min": {
+      "kind": "value",
+      "value": 1.181838322985813,
+      "rtol": 0.05
+    },
+    "table4_spme_slope_max": {
+      "kind": "value",
+      "value": 1.466728198935542,
+      "rtol": 0.05
     },
     "dfn_ref_error_over_spme_error_max": {
       "kind": "bound",
@@ -328,7 +380,7 @@
     },
     "mut_conc_error_ratio_I1": {
       "kind": "value",
-      "value": 14.949084464595195,
+      "value": 14.949084464595225,
       "rtol": 0.05
     },
     "mut_exchange_avg_error_ratio_I1": {
@@ -361,6 +413,12 @@
       "kind": "value",
       "value": 1.901816913178091,
       "rtol": 0.05
+    },
+    "cathode_eta_I1_uV": {
+      "kind": "value",
+      "value": 1.5017880128365135,
+      "rtol": 0.05,
+      "unit": "uV"
     },
     "kappa_plus19pc_error_ratio_I1": {
       "kind": "value",
@@ -397,7 +455,32 @@
       "value": true
     }
   },
-  "quoted": {},
+  "quoted": {
+    "rms_spm_I1_mV": [
+      "12.14"
+    ],
+    "rms_spme_I1_mV": [
+      "0.0451"
+    ],
+    "salt_group_at_I5": [
+      "1.04"
+    ],
+    "salt_group_at_I10": [
+      "2.07"
+    ],
+    "rms_spme_I5_mV": [
+      "2.8"
+    ],
+    "rms_spme_I10_mV": [
+      "41"
+    ],
+    "table4_spme_slope_min": [
+      "1.2"
+    ],
+    "table4_spme_slope_max": [
+      "1.5"
+    ]
+  },
   "breaks": {
     "marquis_tables_checked": [
       "Table III gamma_n row counted (data)"
@@ -426,6 +509,19 @@
     "marquis_within_one_unit_count": [
       "Table I L_p 10 % high (data)"
     ],
+    "table4_spm_slope_min": [
+      "Table IV 0.5 C entries 20 % high (data)"
+    ],
+    "table4_spm_slope_max": [
+      "Table IV 0.5 C entries 20 % high (data)",
+      "Table IV 3 C entries 10 % high (data)"
+    ],
+    "table4_spme_slope_min": [
+      "Table IV 0.5 C entries 20 % high (data)"
+    ],
+    "table4_spme_slope_max": [
+      "Table IV 3 C entries 10 % high (data)"
+    ],
     "Ce_doyle_at_I10": [
       "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
     ],
@@ -444,6 +540,15 @@
     "kappa_hat_at_I20": [
       "kappa from the Eq. 29 route (kappa)"
     ],
+    "salt_group_at_I1": [
+      "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
+    ],
+    "salt_group_at_I5": [
+      "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
+    ],
+    "salt_group_at_I10": [
+      "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
+    ],
     "C_r_doyle_at_I10": [
       "k_2 x10 (P)"
     ],
@@ -457,8 +562,20 @@
     "Ce_I10_within_printed_S_s": [
       "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
     ],
+    "cathode_eta_I1_uV": [
+      "k_2 x10 (P)"
+    ],
     "spme_salt_exhausted_u_I20": [
       "SPMe salt Bruggeman eps^1.5 (p_D)"
+    ],
+    "rms_spme_I5_mV": [
+      "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
+    ],
+    "dfn_u_cutoff_I13": [
+      "D 7.5e-12 -> 5.7e-12 in the DFN (P)"
+    ],
+    "rms_spme_I10_mV": [
+      "kappa from the Eq. 29 route in the SPMe only (kappa)"
     ],
     "rms_spm_I1_mV": [
       "SPM open-circuit potential 5 mV high (U_theta in v_spm)"
