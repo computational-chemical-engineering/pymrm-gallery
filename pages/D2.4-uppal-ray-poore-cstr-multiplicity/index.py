@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Multiplicity and ignition/extinction: what Uppal, Ray and Poore's criteria decide for the CSTR"
-# description: "Uppal, Ray and Poore (1974) print closed forms for the folds, the Hopf points and the direction of the periodic branch of a non-adiabatic CSTR. An independent computation on their model tests those criteria at selected points and compares Table 1's folds, Hopf points, regions and signs."
+# description: "Uppal, Ray and Poore (1974) print a formula for the folds, a cubic for the Hopf points and, for infinite activation energy, the direction of the periodic branch of a non-adiabatic CSTR. An independent computation on their model tests those criteria at selected points and compares Table 1's folds, Hopf points, regions and signs."
 # categories: [sec:D, struct:S1, tier:T0, data:tier0]
 # date: 2026-12-07
 # ---
@@ -26,9 +26,9 @@
 #
 # **Catalog ID:** `D2.4` · **Structures:** `S1` (two ODEs in time, a lumped CSTR) · **Tier:** T0
 #
-# Uppal, Ray and Poore (1974) print closed forms that decide, for a first-order exothermic reaction in a cooled
+# Uppal, Ray and Poore (1974) print analytic criteria that decide, for a first-order exothermic reaction in a cooled
 # CSTR, where the steady states are multiple (Eqs 9 to 14), where they lose stability to oscillations (Eqs 19 to 29)
-# and in which direction the periodic branch grows (Eqs 31 to 33), and a table of seven numerical cases (Table 1).
+# and in which direction the periodic branch grows (Eqs 31 to 33, for $\gamma \to \infty$), and a table of seven numerical cases (Table 1).
 # This page asks whether those criteria are right: **do the paper's analytic criteria agree with an independent
 # computation on its model, and how many cells of Table 1 does it reproduce to the printed digits?** The page evaluates selected printed
 # criteria, computes the same quantities by routes that do not use those criteria, and counts the tested Table 1 cells that agree.
@@ -101,10 +101,11 @@ def say(text, **v):
 #
 # A cooled continuous stirred tank reactor with a first-order exothermic reaction can have several steady states at
 # the same inlet conditions: a cold, low-conversion state, a hot, high-conversion state and an
-# unstable one between them. The tank is *ignited* when the inlet conditions move past the fold where the cold state
+# unstable one between them. When the cold and the hot state are stable up to their folds, the tank is *ignited* when the inlet conditions move past the fold where the cold state
 # ends and *extinguished* at the fold where the hot state ends, and the two folds do not coincide, which is the
 # hysteresis. With a cooling coil the steady states can also lose stability to oscillations (a Hopf bifurcation),
-# so that a single steady state can be unstable and surrounded by a stable limit cycle. The design question is
+# so that a single steady state can be unstable and surrounded by a stable limit cycle. The tank can then
+# leave the hot state before its fold (case 2 of the paper, p. 977). The design question is
 # where in the parameter space each of these occurs.
 #
 # **Source decision.** The paper read in full, from the page images, is A. Uppal, W. H. Ray and A. B. Poore, *On the
@@ -117,7 +118,7 @@ def say(text, **v):
 #
 # **The question** is decided by what the printed material predicts and an independent computation on its own model.
 # The paper says its analytic criteria "predict the existence and stability character of limit cycles" (abstract, p. 967). The page tests
-# selected predictions: R1 and R2 test the closed forms for the folds and Hopf points, R3 the lines
+# selected predictions: R1 and R2 test the formula for the folds and the cubic for the Hopf points, R3 the lines
 # that bound the regions, R4 compares the folds, Hopf points and regions in Table 1, R5 tests the direction of the periodic branch and the printed signs, R6 checks the limit cycles at the
 # selected figure-caption values, and R7 compares the gamma-to-infinity classifications of Table 1 with finite-gamma results (a page
 # choice). **The message the page tests: the paper's analytic criteria agree with an independent computation on its
@@ -138,7 +139,7 @@ def say(text, **v):
 # $\gamma$, $B = \gamma(-\Delta H)c_{Af}/(\rho C_p T_f)$ the adiabatic rise (it contains $\gamma$),
 # $\beta = hA\tau/(V\rho C_p)$ the heat-transfer group (it does not contain $Da$) and $Da = k(T_f)\tau$. The
 # recycle only enters through $\tau$. The limit $\gamma \to \infty$ at fixed $x_2$, $B$ and $x_{2c}$ replaces the
-# exponent by $x_2$. The printed closed forms are:
+# exponent by $x_2$. The printed criteria are:
 #
 # | quantity | printed form | where |
 # |---|---|---|
@@ -223,7 +224,9 @@ TIMES["check values"] = time.time() - t_
 # `closed_form.py` holds the printed closed forms (route 1) and the second routes: the complex-step Jacobian of
 # the model on the steady-state branch, whose determinant and trace roots are found by
 # `pymrm.checks.find_roots` to locate the folds and the Hopf points (the latter require a positive determinant), and the first Lyapunov coefficient for the direction
-# of the periodic branch. The two routes share Eqs 3 and 4 and the linear identity of Eq 7 and nothing else.
+# of the periodic branch. The two routes share Eqs 3 and 4 and the linear identity of Eq 7,
+# so both use the same relation (Eq 8) for $Da$ at a given conversion. For the direction of the branch they also share the
+# Hopf conversions $s_1$, $s_2$, which come from route 1 (`cf.s_eq23`).
 #
 # What the page uses from pymrm: `find_roots` (fold, trace-root, line and region-boundary searches, with root counts checked where required), `continuation` (the two branches at P that bracket folds and Hopf crossings),
 # `newton` (each Crank-Nicolson step and each shot), `check_jacobian` and `observed_orders`.
@@ -1155,7 +1158,7 @@ say("**The paper's analytic criteria agree with the independent computation to a
 # %% [markdown]
 # ## What pymrm adds
 #
-# **pymrm adds no capability here.** The steady states are closed forms, the folds and Hopf points are roots of the printed polynomials, and `scipy` finds the same roots and integrates the same ODEs.
+# **pymrm adds no capability here.** The steady states are explicit in the conversion ($x_{2s}$ and $Da$ as functions of $x_{1s}$, Eqs 7 and 8), the folds and Hopf points are roots of the printed polynomials, and `scipy` finds the same roots and integrates the same ODEs.
 # What pymrm supplies on this page is checked tooling for the second routes: `find_roots` locates detected sign changes, with root counts checked in the comparisons; `continuation` follows the two outer branches at P so the page can construct fold and Hopf brackets;
 # `newton` solves each Crank-Nicolson step and each periodic-orbit shot, with its success checked; and `check_jacobian` and `observed_orders` check the Jacobian and the convergence orders.
 # For cycles away from onset, `solve_ivp` computes the trajectories that give their periods and amplitudes and check their presence at the selected caption values.

@@ -1,7 +1,7 @@
 # D2.4: Multiplicity & ignition/extinction, what Uppal, Ray and Poore's criteria decide for the CSTR
 
-Uppal, Ray and Poore (1974) print closed forms for the folds (ignition and extinction), the Hopf points and the direction of the
-periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases. This page computes selected printed
+Uppal, Ray and Poore (1974) print a formula for the folds (ignition and extinction), a cubic for the Hopf points and, for
+gamma to infinity, the direction of the periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases. This page computes selected printed
 criteria, computes the same quantities by independent routes, and counts the tested Table 1 cells that agree.
 
 - **Structures:** `S1` (two ODEs in time, a lumped CSTR)
@@ -48,3 +48,9 @@ What pymrm supplies is checked tooling for the second routes (`find_roots`, `con
 That Eqs 31 to 33 hold at finite gamma; anything about Da*, the global bifurcation of Table 1's last column; that the classification is complete or
 global; that the paper is wrong at large gamma; that the slips in Eqs 9 and 10 affected Table 1; anything about Hlavacek and Votruba, the
 paper's ref. for case 5 or distributed reactors; any agreement with an experiment (there are no data).
+
+## Corrections
+
+- 2026-12-23: said that the paper prints "closed forms for the folds (ignition and extinction), the Hopf points and the direction of the periodic branch". The folds have a formula (Eq 10); the Hopf conversions are roots of a printed cubic (Eqs 23 and 25 to 27), and the direction (Eqs 31 to 33) is printed for gamma to infinity only.
+- 2026-12-23: said without a condition that the tank is "extinguished at the fold where the hot state ends". That holds when the hot state is stable up to its fold; in case 2 the paper has the jump to the cold state at Da*, before the fold (p. 977).
+- 2026-12-23: said that the two routes share Eqs 3, 4 and 7 "and nothing else". For the direction of the periodic branch, the second route also takes the Hopf conversions from the first.

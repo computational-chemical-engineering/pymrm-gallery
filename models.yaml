@@ -4643,7 +4643,7 @@ models:
       tested as an intrinsic law. One constant effectiveness factor redraws the design curves of the paper at
       2 bar for space velocities from 5,000 to 8,500 1/h; its pellet equation, solved for an isothermal pellet
       without film, gives, for a diffusivity rising as T^0.5 to T^1.75, a factor that falls more than tenfold along
-      that bed and, with one fitted diffusivity, turns the intrinsic curve into the apparent one. The five measured outlets leave the activation energy open, and the
+      that bed and, with one fitted diffusivity, brings the intrinsic law close to the apparent curve. The five measured outlets leave the activation energy open, and the
       law is compared with Xu and Froment with and without pore diffusion.
     section: C
     status: published
@@ -5409,8 +5409,8 @@ models:
     slug: uppal-ray-poore-cstr-multiplicity
     title: "Multiplicity & ignition/extinction"
     description: >
-      Uppal, Ray and Poore print closed forms for the folds, the Hopf points and the direction of the
-      periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
+      Uppal, Ray and Poore print a formula for the folds, a cubic for the Hopf points and, for an infinite activation
+      energy, the direction of the periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
       An independent computation on their model tests selected criteria, compares the folds, Hopf points, regions and signs in Table 1,
       checks the limit cycles at the selected figure-caption values and examines how far the limit of an infinite activation energy
       carries to a finite one.
