@@ -14,7 +14,7 @@ from pymrm import newton
 from pymrm.checks import check_jacobian, find_roots, observed_orders
 from scipy.integrate import quad
 from scipy.optimize import minimize_scalar
-from scipy.special import gamma, gammaincc
+from scipy.special import gamma, gammaincc, roots_jacobi
 
 G13 = gamma(1 / 3)
 LG = lru_cache(maxsize=None)(np.polynomial.legendre.leggauss)   # nodes and weights, computed once
@@ -52,6 +52,9 @@ class Config:
     gauss_scan: tuple = tuple(range(6, 17))
     single_n: int = 46             # the alternative: one Gauss rule on 0 < f < 1
     # conditions of single claims
+    edge_weight_d: float = 1e-4    # m, oil drop on which the edge exponent is tried as a quadrature weight
+    edge_weight_n: int = 20        # its number of points in the first interval
+    c7_small: tuple = (1.5e-3, 1.0)  # (d, eps) of the smallest digitised point of Fig. 5
     betat_alt: float = 2.0         # measured value printed on p. 1228
     c7_extra: tuple = ()           # further (d, eps) in the eddy-limit comparison
     c8_reference_xi: float = 0.0   # xi_min of the reference rate in the deficit
@@ -136,6 +139,20 @@ def exact_rule(cfg=C0):
     return np.concatenate(f), np.concatenate(W), np.concatenate(k)
 
 
+def edge_weight_rule(cfg=C0):
+    """The nodes of ``exact_rule`` with another first interval: Gauss-Jacobi, weight f^(-16/33).
+
+    The weight is the edge exponent of the partial rate without an eddy limit. It holds only for
+    f far below b^(-3/2), so this rule loses the rate of small particles (R2).
+    """
+    f, w, k = exact_rule(cfg)
+    x, wj = roots_jacobi(cfg.edge_weight_n, 0.0, -16 / 33)
+    f1 = 0.05 * (x + 1) / 2
+    w1 = wj * 0.025 ** (17 / 33) * f1 ** (16 / 33)
+    return (np.concatenate([f1, f[k > 0]]), np.concatenate([w1, w[k > 0]]),
+            np.concatenate([np.zeros(cfg.edge_weight_n, int), k[k > 0]]))
+
+
 def gauss_rule(n):
     """n-point Gauss-Legendre in each 0.05 interval of 0 < f < 1/2."""
     x, w = LG(n)
@@ -158,12 +175,22 @@ class Kernel:
     ----------
     cfg : Config
         Constants and readings.
-    system : str
-        ``"aw"`` (air-water) or ``"ow"`` (oil-water): only the surface tension differs, because
-        Eqs. 27 and 28 contain no property of the dispersed phase.
+    system : str, optional
+        ``"aw"`` (air-water, the default) takes ``cfg.sigma_aw``, ``"ow"`` (oil-water) ``cfg.sigma_ow``.
+        Only the surface tension differs, because Eqs. 27 and 28 contain no property of the
+        dispersed phase.
+
+    Raises
+    ------
+    ValueError
+        When ``cfg.sigma_ow`` is changed and ``system`` is not given: the default would ignore it.
     """
 
-    def __init__(self, cfg=C0, system="aw"):
+    def __init__(self, cfg=C0, system=None):
+        if system is None:
+            if cfg.sigma_ow != Config.sigma_ow:
+                raise ValueError('sigma_ow is changed but Kernel(cfg) reads sigma_aw: name the system, "ow" or "aw"')
+            system = "aw"
         self.cfg = cfg
         bt = 0.6 * G13 * cfg.alpha if cfg.betat is None else cfg.betat
         self.betat = bt
@@ -419,7 +446,7 @@ def study_constants(cfg, data=None):
 
 
 def study_gamma(cfg, data=None):
-    """R2: gamma form against quadrature in xi; the edge exponent; the symmetry in f."""
+    """R2: gamma form against quadrature in xi; the edge exponent, also as a weight; the symmetry in f."""
     gap = 0.0
     for xm in (0.06, 0.13, 0.36, 0.8):
         for B in np.geomspace(1e-3, 300.0, 13):
@@ -431,7 +458,12 @@ def study_gamma(cfg, data=None):
     lo, hi = (k.shape_integral(1e-24 * np.exp(q), b) for q in (-h, h))
     f = np.linspace(0.02, 0.48, 24)
     sym = np.abs(k.shape_integral(f, b) / k.shape_integral(1 - f, b) - 1).max()
-    return dict(c2_gamma_gap=gap, c2_edge_exponent=float(np.log(hi / lo) / (2 * h)), id_symmetry=float(sym))
+    o, d = Kernel(cfg, "ow"), cfg.edge_weight_d                    # rates over the exact rate, 1 m2/s3, no eddy limit
+    exact = o.total(d, 1.0)
+    same_n = exact_rule(replace(cfg, n_first=cfg.edge_weight_n))
+    return dict(c2_gamma_gap=gap, c2_edge_exponent=float(np.log(hi / lo) / (2 * h)), id_symmetry=float(sym),
+                c2_edge_weight_ratio=o.total(d, 1.0, rule=edge_weight_rule(cfg)) / exact,
+                map_ratio=o.total(d, 1.0, rule=same_n) / exact, edge_f=o.group(d, 1.0) ** -1.5)
 
 
 def _fig1_residuals(cfg, data):
@@ -540,6 +572,7 @@ def study_limit(cfg, data=None):
         d_rate.append(1 - k.total(d, e, cfg.r_high) / k.total(d, e, cfg.r_low))
         d_first.append(abs(k.fractions(d, e, cfg.r_high)[0] / k.fractions(d, e, cfg.r_low)[0] - 1))
     out = dict(c7_rate_change=max(d_rate), c7_first_change=max(d_first), c7_all=d_rate)
+    out["c7_change_small"] = 1 - k.total(*cfg.c7_small, cfg.r_high) / k.total(*cfg.c7_small, cfg.r_low)
     for e, t in ((0.5, "e05"), (1.0, "e1")):
         def gap(d, e=e):
             return 1 - k.total(d, e, cfg.r_high) / k.total(d, e, cfg.r_low) - 0.1
@@ -680,7 +713,7 @@ def study_hesketh(cfg, data):
 
 def study_systems(cfg, data=None):
     """R7: oil against air at equal d and eps: only the surface tension differs."""
-    a, o = Kernel(cfg), Kernel(cfg, "ow")
+    a, o = Kernel(cfg, "aw"), Kernel(cfg, "ow")
     q = [o.total(d, 1.0) / a.total(d, 1.0) for d in (0.38e-3, 1e-3)]
     return dict(c19_ratio_380um=q[0], c19_ratio_1mm=q[1], c19_ratio_min=min(q))
 
