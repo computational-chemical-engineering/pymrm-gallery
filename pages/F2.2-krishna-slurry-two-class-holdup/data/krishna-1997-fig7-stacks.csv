@@ -6,7 +6,7 @@ all,0,mixed,313,444,0.227653,0.308062,False,all three diameters overlap on the y
 0.10,0.25,circle,634,684,0.0498686,0.0712618,False,
 0.38,0.29,diamond,656,723,0.0229428,0.0531883,False,
 0.19,0.33,square,662,730,0.0166724,0.0498686,False,
-0.10,0.35,circle,713,736,0.0115085,0.0129839,True,narrow band: overlaps the 0.36 stack bottom glyph touches the x axis: centre_low is an upper limit of the lowest centre
+0.10,0.35,circle,695,736,0.0115085,0.0262625,False,overlaps the 0.36 stack; top and bottom arcs of the circles read by eye; the bottom arc ends 4 px above the x axis
 0.38,0.36,diamond,690,737,0.0126151,0.0281067,True,narrow band: overlaps the 0.35 stack bottom glyph touches the x axis: centre_low is an upper limit of the lowest centre
-0.10,0.16,circle,516,557,0.143556,0.15831,False,upper part of the shared stack; lowest circle = centre of the lowest open interior
+0.10,0.16,circle,516,564,0.138392,0.15831,False,upper part of the shared stack; lowest circle from its outline width (bottom arc hidden: row_bottom = centre + 10.5 px)
 0.38,0.16,diamond,552,603,0.112204,0.129908,False,dark lower part; first and last full-width (>= 29 px) rows are the outer diamond centres

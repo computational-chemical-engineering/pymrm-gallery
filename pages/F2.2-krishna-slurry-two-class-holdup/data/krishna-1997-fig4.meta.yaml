@@ -1,0 +1,136 @@
+dataset_id: krishna-1997-fig4
+title: 'Fig. 4a and 4b markers: total gas holdup against U without solids, 0.38 m and 0.10 m'
+status: complete
+conditions:
+  column_diameters_m:
+  - 0.1
+  - 0.38
+  eps_s: 0
+  liquid: paraffin oil
+  gas: air
+acquisition:
+  method: digitised
+  figure: Figure 4a and 4b, journal p. 313 (PDF page 3)
+  tool: 'poppler pdftoppm -r 300 -gray (the scan is a 300 ppi bilevel image), ink = grey < 128; numpy
+    and scipy.ndimage: circle interiors as connected white areas, tick marks as short ink runs, linear
+    calibration by least squares through the tick centres'
+  procedure: 'Only the open circles (eps_s = 0) above U = 0.19 m/s, which lie clear of the other series.
+    Centre = middle of the bounding box of the white interior; the circle at U = 0.488 m/s in Fig. 4b
+    lies on the frame of the title box and was read from its outline. In Fig. 4a the two circles at
+    U = 0.39 m/s overlap each other and are left out. The slurry series are not read.'
+  calibration:
+    panel_a:
+      dpi: 300
+      x_ticks_px_value:
+      - - 1406.5
+        - 0.1
+      - - 1502.5
+        - 0.2
+      - - 1597.5
+        - 0.3
+      - - 1691.5
+        - 0.4
+      - - 1787.0
+        - 0.5
+      - - 1882.0
+        - 0.6
+      - - 1976.5
+        - 0.7
+      - - 2071.5
+        - 0.8
+      y_ticks_px_value:
+      - - 811.0
+        - 0.5
+      - - 913.0
+        - 0.4
+      - - 1014.0
+        - 0.3
+      - - 1319.0
+        - 0.0
+      x_value_per_px: 0.001053420396181978
+      x_offset: -1.3822931016090274
+      y_value_per_px: -0.0009845276154111118
+      y_offset: 1.2985571339307203
+      x_tick_residual_px_max: 0.6239810634554227
+      y_tick_residual_px_max: 0.3215541490856963
+      note: y = 0 is the centre of the drawn x axis; the 0.1 and 0.2 ticks are hidden by markers
+    panel_b:
+      dpi: 300
+      x_ticks_px_value:
+      - - 1406.5
+        - 0.1
+      - - 1502.5
+        - 0.2
+      - - 1597.5
+        - 0.3
+      - - 1691.5
+        - 0.4
+      - - 1787.0
+        - 0.5
+      - - 1882.0
+        - 0.6
+      - - 1976.5
+        - 0.7
+      - - 2071.5
+        - 0.8
+      y_ticks_px_value:
+      - - 263.0
+        - 0.5
+      - - 365.0
+        - 0.4
+      - - 465.0
+        - 0.3
+      - - 567.0
+        - 0.2
+      - - 670.0
+        - 0.1
+      - - 770.5
+        - 0.0
+      x_value_per_px: 0.001053420396181978
+      x_offset: -1.3822931016090274
+      y_value_per_px: -0.0009846539964084842
+      y_offset: 0.7588199526440844
+      x_tick_residual_px_max: 0.6239810634554227
+      y_tick_residual_px_max: 0.970741313827686
+      note: Fig. 4b has no x axis; its x calibration is Fig. 4a
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: +-0.002 in eps, +-0.002 m/s in U (centre +-1 px, calibration 1 px)
+columns:
+- name: panel
+  unit: '-'
+  description: a (0.38 m) or b (0.10 m)
+- name: D_T
+  unit: m
+  description: column diameter
+- name: eps_s
+  unit: '-'
+  description: solids fraction
+- name: x_px
+  unit: px
+  description: page column
+- name: y_px
+  unit: px
+  description: page row
+- name: U
+  unit: m/s
+  description: superficial gas velocity
+- name: eps
+  unit: '-'
+  description: total gas holdup
+source:
+  authors:
+  - Krishna, R.
+  - de Swart, J. W. A.
+  - Ellenberger, J.
+  - Martina, G. B.
+  - Maretto, C.
+  year: 1997
+  container: AIChE Journal 43(2) 311-316
+  doi: 10.1002/aic.690430204
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; figure image not reproduced)
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications
+  v. Rural Telephone, 1991). Extraction for scientific research by a research organisation with lawful
+  access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3). The figure image is NOT
+  reproduced; the points are re-plotted from the extracted coordinates.

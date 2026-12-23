@@ -23,7 +23,13 @@ acquisition:
     0.15 m/s and a clear shape: panel a, score margin >= 0.03; panel b, circles (isolated below the dense
     band) or score >= 0.75 with margin >= 0.1 (isolated plus and cross). Everything else is `unassigned`.
     In panel b the dense band hides most markers, so the assigned ones are the isolated ones: circles
-    below the band, crosses and pluses at its edges.'
+    below the band, crosses and pluses at its edges. Each label of panel b was then checked by eye (second_read).'
+  second_read:
+    date: '2026-12-23'
+    method: all 24 labelled markers of panel b looked at on a 600 ppi rendering
+    result: '18 seen as labelled. Six set to unassigned, positions unchanged: pluses at U - U_df 0.337, 0.352,
+      0.526 and 0.564 (no plus visible in the dark band; at 0.526 an inverted triangle), the plus at 0.397
+      (the apex of a triangle) and the circle at 0.618 (the visible circle is centred 0.013 lower).'
   calibration:
     panel_a:
       dpi: 300

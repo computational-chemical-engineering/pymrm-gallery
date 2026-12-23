@@ -239,6 +239,73 @@
       "structural": true,
       "note": "two exact routes to one root (closed form; find_roots, xtol 1e-12, on the analytic derivative): an identity no parameter defect separates"
     },
+    "eq1_n_D010": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "pairs of committed reads of Figs. 4 and 8a within 0.003 m/s"
+    },
+    "eq1_n_D038": {
+      "kind": "exact",
+      "value": 10,
+      "structural": true,
+      "note": "pairs of committed reads of Figs. 4 and 8a within 0.003 m/s"
+    },
+    "eq1_edf_D010_low": {
+      "kind": "value",
+      "value": 0.30328357120209765,
+      "rtol": 1e-06
+    },
+    "eq1_edf_D010_high": {
+      "kind": "value",
+      "value": 0.3131398401871748,
+      "rtol": 1e-06
+    },
+    "eq1_edf_D038_mean": {
+      "kind": "value",
+      "value": 0.2530245050862253,
+      "rtol": 1e-06
+    },
+    "eq1_gap_D010_minus_fig6": {
+      "kind": "value",
+      "value": 0.046937957939050756,
+      "rtol": 1e-06
+    },
+    "total_es0_U033_D010": {
+      "kind": "value",
+      "value": 0.42827659669518797,
+      "rtol": 1e-06
+    },
+    "total_es0_U033_D038": {
+      "kind": "value",
+      "value": 0.37420798633679836,
+      "rtol": 1e-06
+    },
+    "total_es0_U033_D019": {
+      "kind": "value",
+      "value": 0.40262407985656845,
+      "rtol": 1e-06
+    },
+    "total_es0_gap_D010_D019_min": {
+      "kind": "value",
+      "value": 0.017330119304682923,
+      "rtol": 1e-06
+    },
+    "total_es0_gap_D019_D038_min": {
+      "kind": "value",
+      "value": 0.0014389034865172623,
+      "rtol": 1e-06
+    },
+    "dilute_common_edf_ratio_low": {
+      "kind": "value",
+      "value": 0.5608714221220631,
+      "rtol": 1e-06
+    },
+    "dilute_common_edf_ratio_high": {
+      "kind": "value",
+      "value": 0.9146253696218072,
+      "rtol": 1e-06
+    },
     "fig6_n_es0": {
       "kind": "exact",
       "value": 25,
@@ -409,7 +476,7 @@
     },
     "fig7_eq4_distance_D0.10_es035": {
       "kind": "value",
-      "value": -0.009016100000000051,
+      "value": 0.00426249999999995,
       "rtol": 1e-06
     },
     "fig7_eq4_distance_D0.38_es036": {
@@ -429,7 +496,7 @@
     },
     "fig7_016_D010_low": {
       "kind": "value",
-      "value": 0.143556,
+      "value": 0.138392,
       "rtol": 1e-06
     },
     "fig7_016_D010_high": {
@@ -449,7 +516,7 @@
     },
     "dense_016_gap_D010_minus_fig6": {
       "kind": "value",
-      "value": 0.01980064330848702,
+      "value": 0.014636643308487018,
       "rtol": 1e-06
     },
     "dense_016_eq4_minus_fig6": {
@@ -457,14 +524,34 @@
       "value": 0.03424464330848706,
       "rtol": 1e-06
     },
-    "dense_025_D010_eq4_miss": {
+    "dense_D038_interp_es025": {
       "kind": "value",
-      "value": 0.020738200000000026,
+      "value": 0.06469494098453132,
+      "rtol": 1e-06
+    },
+    "dense_D038_interp_inside_es025": {
+      "kind": "value",
+      "value": 0.006566859015468676,
+      "rtol": 1e-06
+    },
+    "dense_D038_interp_es035": {
+      "kind": "value",
+      "value": 0.01665499531897681,
+      "rtol": 1e-06
+    },
+    "dense_D038_interp_inside_es035": {
+      "kind": "value",
+      "value": 0.0051464953189768094,
+      "rtol": 1e-06
+    },
+    "fig6_max_es0": {
+      "kind": "value",
+      "value": 0.29230903978700695,
       "rtol": 1e-06
     },
     "fig7_016_D010_span": {
       "kind": "value",
-      "value": 0.014754000000000017,
+      "value": 0.01991800000000002,
       "rtol": 1e-06
     },
     "fig7_D010_span_min": {
@@ -504,14 +591,14 @@
     },
     "fig7_groups_eq4_inside": {
       "kind": "exact",
-      "value": 5,
+      "value": 6,
       "margin": 0.0033099999999999796,
       "min_margin": 0.0001,
       "note": "Fig. 7 single-diameter groups whose centre range (+-0.003) contains eq. 4; margin = nearest end"
     },
     "dense_016_margin": {
       "kind": "bound",
-      "value": 0.014924942846610213,
+      "value": 0.00976094284661021,
       "min": 0.0,
       "basis": "chosen",
       "note": "disjoint after the Fig. 7 read error and two Fig. 6 standard errors"
@@ -572,24 +659,24 @@
     },
     "fig8_n_D010_high": {
       "kind": "exact",
-      "value": 7,
+      "value": 6,
       "structural": true,
       "note": "count of committed labelled reads; no model or calibration defect changes which read carries which label"
     },
     "fig8_n_D038_high": {
       "kind": "exact",
-      "value": 17,
+      "value": 12,
       "structural": true,
       "note": "count of committed labelled reads; no model or calibration defect changes which read carries which label"
     },
     "fig8_amp_D038_high": {
       "kind": "value",
-      "value": 0.46875524782383854,
+      "value": 0.4774822690787599,
       "rtol": 1e-06
     },
     "fig8_amp_se_D038_high": {
       "kind": "value",
-      "value": 0.014820823957835724,
+      "value": 0.017522471371510955,
       "rtol": 1e-06
     },
     "dilute_ratio_D019_low": {
@@ -725,6 +812,16 @@
       "value": 1.568088512293803,
       "rtol": 1e-06
     },
+    "dilute_free_N_chi2_series": {
+      "kind": "value",
+      "value": 5.016102867776887,
+      "rtol": 1e-06
+    },
+    "dilute_free_N_series_p": {
+      "kind": "value",
+      "value": 0.1544578865023477,
+      "rtol": 1e-06
+    },
     "N018_factor_D019": {
       "kind": "value",
       "value": 0.8908905491553106,
@@ -758,37 +855,37 @@
     },
     "slurry_ratio_D038": {
       "kind": "value",
-      "value": 1.15199634041049,
+      "value": 1.1734435596043584,
       "rtol": 1e-06
     },
     "slurry_ratio_se_D038": {
       "kind": "value",
-      "value": 0.023949921906956717,
+      "value": 0.0267483704061823,
       "rtol": 1e-06
     },
     "slurry_ratio_z_vs_1_D038": {
       "kind": "value",
-      "value": 6.80600625582597,
+      "value": 7.0166390411716355,
       "rtol": 1e-06
     },
     "slurry_ratio_z_vs_alpha2_D038": {
       "kind": "value",
-      "value": 1.380518983882683,
+      "value": 2.0683321294857757,
       "rtol": 1e-06
     },
     "slurry_series_z_vs_1_D038": {
       "kind": "value",
-      "value": 1.8561499856104127,
+      "value": 2.098127995541396,
       "rtol": 1e-06
     },
     "slurry_series_z_vs_alpha2_D038": {
       "kind": "value",
-      "value": 0.376498374487281,
+      "value": 0.6184763844182625,
       "rtol": 1e-06
     },
     "slurry_selected_over_band_D038": {
       "kind": "value",
-      "value": 0.044022893958689746,
+      "value": 0.06345992432475,
       "rtol": 1e-06
     },
     "fig8_n_band_b": {
@@ -799,7 +896,7 @@
     },
     "slurry_D038_high_above_line": {
       "kind": "exact",
-      "value": 11,
+      "value": 10,
       "margin": 0.0015075134632374953,
       "min_margin": 0.001,
       "note": "isolated 0.38 m Fig. 8b markers above the drawn line; margin in ln y"
@@ -1045,6 +1142,11 @@
     "D_disp_Pe100_T0": {
       "kind": "value",
       "value": 5.104766085213224,
+      "rtol": 1e-06
+    },
+    "mixing_effect_es016_U010": {
+      "kind": "value",
+      "value": 0.24306002077677769,
       "rtol": 1e-06
     },
     "eps_ratio_T0_T": {
@@ -1612,6 +1714,15 @@
       "V_small,0 = 0.0794 (the Fig. 5 line)",
       "eps_df,0 = 0.25"
     ],
+    "mixing_effect_es016_U010": [
+      "alpha2 0.268 for eps_s >= 0.16",
+      "N = 0 in eq. 6",
+      "U_df in the Reilly form V eps_df (1 - eps_df)",
+      "V_small,0 = 0.0794 (the Fig. 5 line)",
+      "eq. 4 slope 0.72",
+      "eps_df,0 = 0.25",
+      "dense gas per column volume taken as eps_df"
+    ],
     "eps_ratio_T0_T": [
       "alpha2 0.268 for eps_s >= 0.16",
       "N = 0 in eq. 6",
@@ -1773,6 +1884,14 @@
       "Fig. 8 labels dropped (all panel-a markers pooled as 0.10 m)"
     ],
     "dilute_series_z_vs_N018_D038_low": [
+      "Fig. 8 read 3 px low with a 2 % y scale",
+      "Fig. 8 labels dropped (all panel-a markers pooled as 0.10 m)"
+    ],
+    "dilute_free_N_chi2_series": [
+      "Fig. 8 read 3 px low with a 2 % y scale",
+      "Fig. 8 labels dropped (all panel-a markers pooled as 0.10 m)"
+    ],
+    "dilute_free_N_series_p": [
       "Fig. 8 read 3 px low with a 2 % y scale",
       "Fig. 8 labels dropped (all panel-a markers pooled as 0.10 m)"
     ],
@@ -2051,6 +2170,7 @@
       "Fig. 7 eps_s 0.16 diameter labels swapped"
     ],
     "fig7_groups_eq4_inside": [
+      "eps_df,0 = 0.25",
       "Fig. 7 read error 0.015 (a marker radius) instead of 0.003"
     ],
     "fig7_016_D010_low": [
@@ -2070,6 +2190,7 @@
       "Fig. 7 eps_s 0.16 diameter labels swapped"
     ],
     "dense_016_margin": [
+      "Fig. 7 read error 0.015 (a marker radius) instead of 0.003",
       "Fig. 7 eps_s 0.16 diameter labels swapped"
     ],
     "dense_016_eq4_minus_fig6": [
@@ -2077,11 +2198,23 @@
       "eps_df,0 = 0.25",
       "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale"
     ],
-    "dense_025_D010_eq4_miss": [
-      "eq. 4 slope 0.72",
-      "eps_df,0 = 0.25",
-      "Fig. 7 glyph half heights ignored",
-      "Fig. 7 read error 0.015 (a marker radius) instead of 0.003"
+    "dense_D038_interp_es025": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale"
+    ],
+    "dense_D038_interp_inside_es025": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 7 glyph half heights ignored"
+    ],
+    "dense_D038_interp_es035": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale"
+    ],
+    "dense_D038_interp_inside_es035": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 7 glyph half heights ignored"
+    ],
+    "fig6_max_es0": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 6 legend unmasked"
     ],
     "fig7_016_D010_span": [
       "Fig. 7 eps_s 0.16 diameter labels swapped"
@@ -2128,6 +2261,54 @@
     "fig9_bias_es036_alpha2_0268": [
       "eq. 4 slope 0.72",
       "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale"
+    ],
+    "eq1_n_D010": [],
+    "eq1_n_D038": [],
+    "eq1_edf_D010_low": [
+      "Fig. 8 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale",
+      "eq. 1 inverted without its overlap (eps_df = eps - eps_b)"
+    ],
+    "eq1_edf_D010_high": [
+      "Fig. 8 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale",
+      "eq. 1 inverted without its overlap (eps_df = eps - eps_b)"
+    ],
+    "eq1_edf_D038_mean": [
+      "Fig. 8 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale",
+      "eq. 1 inverted without its overlap (eps_df = eps - eps_b)"
+    ],
+    "eq1_gap_D010_minus_fig6": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 8 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale",
+      "eq. 1 inverted without its overlap (eps_df = eps - eps_b)"
+    ],
+    "total_es0_U033_D010": [
+      "Fig. 4 read 3 px low with a 2 % y scale"
+    ],
+    "total_es0_U033_D038": [
+      "Fig. 4 read 3 px low with a 2 % y scale"
+    ],
+    "total_es0_U033_D019": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale"
+    ],
+    "total_es0_gap_D010_D019_min": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale"
+    ],
+    "total_es0_gap_D019_D038_min": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale"
+    ],
+    "dilute_common_edf_ratio_low": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale"
+    ],
+    "dilute_common_edf_ratio_high": [
+      "Fig. 6, Fig. 7 and Fig. 9 read 3 px low with a 2 % y scale",
+      "Fig. 4 read 3 px low with a 2 % y scale"
     ],
     "fv_order_min_T": [
       "pymrm solve at the stirred-dense-phase root",
@@ -2182,7 +2363,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 26,
+    "recorded": 26
   }
 }
