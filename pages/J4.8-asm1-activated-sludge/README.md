@@ -5,6 +5,17 @@ From Henze, M., Grady, C. P. L. Jr, Gujer, W., Marais, G. v. R. & Matsuo, T.,
 **21**(5), 505-515 (1987), doi:10.1016/0043-1354(87)90058-3. This is the
 abbreviated report of IAWPRC Scientific and Technical Report No. 1.
 
+The IAWPRC Activated Sludge Model No. 1 (Henze and others, 1987) is one table: 8
+biological processes down the side, 13 components across the top, and a
+stoichiometric coefficient in each box. **Once dinitrogen, which the table leaves out,
+is added as a component, the printed table conserves charge and nitrogen exactly in
+every process and COD in 6 <!-- claim: cod_closed_count --> of them; the other two miss by exactly the two-decimal
+rounding of two printed conversion factors.** In a plug-flow lane at an operating
+point chosen here, the effluent holds least inorganic nitrogen, 10.6 <!-- claim: tn_at_optimum --> g N m⁻³, with half
+of the lane unaerated, and 50 % is also the most the paper advises, because of sludge
+settling. The raw water then needs 3.4 <!-- claim: alk_need_f50 --> mol m⁻³ of alkalinity to keep the outlet at the
+paper's pH limit, against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone.
+
 ## Contents
 
 | file | what it is |
@@ -25,7 +36,7 @@ Each CSV has a `.meta.yaml` provenance sidecar.
 ## Why this model
 
 The model **is** a table. Reproducing it is the page, and the table is
-**self-checking**: the paper declares its components in COD, in nitrogen and in
+**self-checking** once dinitrogen is added: the paper declares its components in COD, in nitrogen and in
 molar charge, and those declarations force three conservation relations on every
 row. Either they close or they do not, and there is no tolerance to negotiate.
 
@@ -37,12 +48,15 @@ row. Either they close or they do not, and there is no tolerance to negotiate.
   component S_N2. Without it, process 2 leaves `(1-Y_H)/(2.86*Y_H)` g N per g of
   biomass grown anoxically, 0.16 <!-- claim: n_loss_no_n2_min --> to
   0.41 <!-- claim: n_loss_no_n2_max --> over Table 4's yield range, with nowhere
-  to go. ASM2 and ASM3 add S_N2 for exactly this reason.
+  to go. ASM2 and ASM3 add S_N2 as well.
 - **COD closes on 6 <!-- claim: cod_closed_count --> processes, all but two.**
   The two residuals are `(Y_H - 1)/(1001*Y_H)` <!-- claim: cod_residual_p2_symbolic -->
   and `-1/(700*Y_A)` <!-- claim: cod_residual_p3_symbolic -->, and those are
   *exactly* the rounding of 20/7 to 2.86 and of 32/7 to 4.57. Put the exact
-  fractions in and every balance is identically zero.
+  fractions in and every balance is identically zero. This too needs S_N2, at
+  -12/7 g COD per g N: without it process 2 misses `599(1-Y_H)/(1001*Y_H)`,
+  0.27 <!-- claim: cod_gap_no_n2_min --> to 0.70 <!-- claim: cod_gap_no_n2_max -->
+  g COD per g of biomass COD over the same yield range.
 - **Printed coefficients are recovered by solving continuity for them.**
   Of the ten tried, 8 <!-- claim: coefficients_recovered_identically --> come back
   symbolically identical; the other 2 <!-- claim: coefficients_recovered_up_to_rounding -->
@@ -68,18 +82,21 @@ nitrification, and it is the point the whole page turns on.
 
 ## The reactor, and what it is for
 
-A plug-flow lane with an unaerated head end and internal mixed-liquor recycle
-(the Modified Ludzack-Ettinger arrangement), because the paper says its
+A plug-flow lane with an unaerated head end, internal mixed-liquor recycle
+(the Modified Ludzack-Ettinger arrangement; the paper's Fig. 2 draws a layout of
+this kind as tanks in series) and return sludge, because the paper says its
 hydrolysis model exists to produce "realistic space-time ... electron acceptor
 profiles". `construct_convflux_upwind` + `construct_div` for transport with an
 `{"outflow": True}` exit, `NumJac((n, 14))` + `newton` (bounded below by zero)
-for the steady state, and the recycle inside the same Newton system: the inlet
+for the steady state, and both returns inside the same Newton system: the inlet
 value enters through `shapes_d` and the outlet value is the exit-face row of the
 convection operator, so one solve replaces the fixed-point iteration on the
-inlet. That iteration is kept as a second route: it needs
-57 <!-- claim: picard_iterations --> lane solves, its updates shrinking by
-0.65 <!-- claim: picard_contraction --> per iterate, close to R/(1+R) for a
-passive component, and agrees with the one-solve route to below
+inlet. The settler is a separation point, as the paper advises: the dissolved
+components of the return sludge are those of the lane outlet, except oxygen, which
+is taken as used up; its particulates are chosen. That iteration is kept as a second route: it needs
+123 <!-- claim: picard_iterations --> lane solves, its updates shrinking by
+0.83 <!-- claim: picard_contraction --> per iterate, close to the returned share of
+the inlet, and agrees with the one-solve route to below
 1e-8 <!-- claim: recycle_routes_gap --> g m⁻³.
 
 Its job is to carry the same check through the
@@ -88,8 +105,8 @@ flux of a conserved quantity through the lane can only change by what crosses
 the boundary. Nitrogen and charge close to below
 1e-8 <!-- claim: reactor_nitrogen_balance --> and below
 1e-8 <!-- claim: reactor_charge_balance --> g m⁻³ d⁻¹ at every grid tried,
-against an oxygen demand of 652 <!-- claim: lane_otr --> g m⁻³ d⁻¹; COD leaks
-0.2071 <!-- claim: reactor_cod_leak --> g m⁻³ d⁻¹, which the two stoichiometric
+against an oxygen demand of 667 <!-- claim: lane_otr --> g m⁻³ d⁻¹; COD leaks
+0.2127 <!-- claim: reactor_cod_leak --> g m⁻³ d⁻¹, which the two stoichiometric
 residuals predict to below 1e-8 <!-- claim: reactor_cod_leak_vs_prediction -->
 relative, and which falls to below 1e-8 <!-- claim: reactor_cod_leak_exact_factors -->
 g m⁻³ d⁻¹ with the exact fractions. For a conservative scheme at a converged
@@ -102,23 +119,31 @@ at least 0.9 <!-- claim: lane_order_min --> and at most
 1.1 <!-- claim: lane_order_max -->; the other outlet values are not yet in the
 asymptotic range on that ladder (orders below 0.8 <!-- claim: lane_order_preasymptotic_max -->),
 and total inorganic nitrogen on the sweeps' 100-cell grid differs from the
-1600-cell value by 0.6 % <!-- claim: tn_grid_change -->.
+1600-cell value by 0.7 % <!-- claim: tn_grid_change -->.
 
 ## What the alkalinity column is for
+
+The paper says what it is for (p. 510): an alkalinity balance shows whether a
+configuration "allows sufficient recovery of alkalinity during denitrification to
+maintain the pH in the proper range". It prints no number for a plant.
 
 Charge continuity alone says denitrification returns exactly half the alkalinity
 nitrification destroys, a ratio of 2 <!-- claim: alk_nit_den_ratio --> with no
 parameter in it. On the lane (an operating point of ours: the paper gives none,
 100 cells per lane), total inorganic nitrogen is lowest at an unaerated fraction
-of 0.50 <!-- claim: tn_optimum_fraction -->, 8.73 <!-- claim: tn_at_optimum -->
-against 26.85 <!-- claim: tn_no_anoxic --> g N m⁻³ with no anoxic zone, a
-67 % <!-- claim: tn_reduction_at_optimum --> reduction. The raw-water alkalinity
-needed to stay above the paper's 50 g CaCO₃ m⁻³ limit is
-3.37 <!-- claim: alk_need_f0 --> mol m⁻³ with no anoxic zone,
-1.48 <!-- claim: alk_need_f30 --> at 30 % unaerated and
-0.26 <!-- claim: alk_need_f50 --> at 50 %, reaching zero at an unaerated
-fraction of 0.566 <!-- claim: alk_need_zero_fraction --> only because
-nitrification is by then incomplete.
+of 0.50 <!-- claim: tn_optimum_fraction -->, 10.59 <!-- claim: tn_at_optimum -->
+against 47.21 <!-- claim: tn_no_anoxic --> g N m⁻³ with no anoxic zone, a
+78 % <!-- claim: tn_reduction_at_optimum --> reduction. The paper advises an
+unaerated fraction of at most 50 %, because of sludge settling (p. 514); the
+optimum lies at that limit, and the sweep beyond it is outside the paper's range.
+
+The raw-water alkalinity that keeps the outlet at the paper's 50 g CaCO₃ m⁻³ is
+6.46 <!-- claim: alk_need_f0 --> mol m⁻³ with no anoxic zone,
+4.59 <!-- claim: alk_need_f30 --> at 30 % unaerated and
+3.40 <!-- claim: alk_need_f50 --> at 50 %. The 6 mol m⁻³ of this page's raw water
+is therefore too little with no anoxic zone and enough at 30 and 50 %. The charge
+balance over lane and settler gives the same requirement from the outlet ammonium
+and nitrate alone, to below 1e-8 <!-- claim: alk_need_charge_gap --> mol m⁻³.
 
 ## Not decided by inference
 
@@ -129,15 +154,15 @@ m³ COD (g·day)⁻¹ appended after `b_A` under a symbol defined nowhere. Both
 subscripts were re-read at 8× magnification. Both rows are in the CSV; the
 reactor is run at both. The larger value moves soluble organic nitrogen by
 -79 % <!-- claim: ka_snd_rel_change --> and raises effluent inorganic nitrogen by
-21 % <!-- claim: ka_tn_rel_change -->, while soluble nitrogen in total moves by
--0.5 % <!-- claim: ka_soluble_n_rel_change -->: the nitrogen moves from the
+14 % <!-- claim: ka_tn_rel_change -->, while soluble nitrogen in total moves by
+-0.4 % <!-- claim: ka_soluble_n_rel_change -->: the nitrogen moves from the
 organic pool into nitrate. No kinetic parameter enters any continuity check, so
 nothing in the validation depends on the choice.
 
 ## Traps met while building this
 
-- **A recycle as a fixed point on the inlet value contracts at about R/(1+R)**
-  per iterate; placing the recycle inside the Newton system removes the
+- **A fixed point on the inlet value contracts at about the returned share of the
+  inlet** per iterate; placing the returns inside the Newton system removes the
   iteration.
 - **The rate expressions clip negative concentrations**, so Newton is
   bounded below by zero, `bounds=(0, None)`.
@@ -159,17 +184,38 @@ they admit no free parameter.
 - 2026-11-19. The page said of the two ammonification values "The choice moves
   soluble organic nitrogen appreciably and effluent" ... "inorganic nitrogen very
   little". Effluent inorganic nitrogen rises by
-  21 % <!-- claim: ka_tn_rel_change --> at the larger value; what changes
+  14 % <!-- claim: ka_tn_rel_change --> at the larger value; what changes
   little is soluble nitrogen in total
-  (-0.5 % <!-- claim: ka_soluble_n_rel_change -->).
+  (-0.4 % <!-- claim: ka_soluble_n_rel_change -->).
 - 2026-11-19. The page said "using `c[-1]` puts a spurious 1e-3 into an
   otherwise machine-precision balance." Under its zero-gradient exit, nitrogen
   and charge read from the last cell still close to below
   1e-8 <!-- claim: zg_last_cell_balance --> g m⁻³ d⁻¹, since every face carries
   the same flux of a conserved quantity; only COD, which has a source along the
-  lane, moves, by 0.51 <!-- claim: zg_last_cell_cod_shift --> g m⁻³ d⁻¹ with the
+  lane, moves, by 0.53 <!-- claim: zg_last_cell_cod_shift --> g m⁻³ d⁻¹ with the
   exact fractions.
 - 2026-11-19. The page said the COD leak "is grid independent, which"
   ... "numerical error would not be". It moves by
-  0.19 % <!-- claim: reactor_cod_leak_grid_change --> between 75 and 300 cells:
+  0.17 % <!-- claim: reactor_cod_leak_grid_change --> between 75 and 300 cells:
   a discretisation-dependent value, small against the leak itself.
+- 2026-12-23. The page said the raw-water alkalinity needed is 3.37 mol m⁻³ with no
+  anoxic zone, 1.48 at 30 % unaerated, 0.26 at 50 % and zero at 0.566, and that the
+  6 mol m⁻³ of its raw water lies "above all three". Those numbers rested on a return
+  sludge held at 4 mol m⁻³ alkalinity and 8 g m⁻³ nitrate N whatever the lane
+  discharged. With the dissolved part of the return sludge equal to the outlet they are
+  6.46 <!-- claim: alk_need_f0 -->, 4.59 <!-- claim: alk_need_f30 --> and
+  3.40 <!-- claim: alk_need_f50 -->, and 6 mol m⁻³ is too little
+  with no anoxic zone. The lowest total inorganic nitrogen is
+  10.59 <!-- claim: tn_at_optimum --> g N m⁻³, not 8.73, against
+  47.21 <!-- claim: tn_no_anoxic --> with no anoxic zone, not 26.85.
+- 2026-12-23. The page said the paper gives the alkalinity threshold "and then never
+  computes where a plant sits relative to it", and that the design question "is not
+  asked". The paper asks it on p. 510 and gives the use of the column; it prints no
+  number for a plant.
+- 2026-12-23. The page said the added dinitrogen "affects nothing else" and that the
+  only defect of the printed matrix is two fractions rounded to two decimals. The
+  nitrogen and the COD balance of process 2 both need the added component.
+- 2026-12-23. The page advised to let the three balances supply the electron acceptor,
+  the ammonium and the alkalinity of a new process. That holds for an aerobic process.
+  An anoxic one has the nitrogen gas as a fourth unknown, to be tied to the nitrate
+  first; otherwise the row comes out as nitrate reduction to ammonium.

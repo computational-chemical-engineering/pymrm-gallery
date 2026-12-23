@@ -10,8 +10,8 @@ Two parts:
   :func:`composition_vectors`, :func:`continuity`, :func:`recover_cell`,
   :func:`numeric_matrix`);
 - the eight rate expressions of Table 1 (:func:`rates`) on a steady plug-flow
-  lane with an unaerated head end and internal mixed-liquor recycle
-  (:class:`Lane`), solved as one Newton system with the recycle inside it, and
+  lane with an unaerated head end, internal mixed-liquor recycle and return
+  sludge (:class:`Lane`), solved as one Newton system with both inside it, and
   the same lane by a fixed-point iteration on the inlet value as an
   independent route (:meth:`Lane.solve_picard`).
 
@@ -20,6 +20,7 @@ these functions. No data are loaded here: the page passes the tables in.
 """
 import numpy as np
 import sympy as sp
+from scipy.sparse import diags_array
 from pymrm import construct_div, construct_convflux_upwind, NumJac, newton
 
 STOICH_SYMBOLS = ("Y_H", "Y_A", "f_P", "i_XB", "i_XP")
@@ -279,8 +280,10 @@ class Lane:
     """Steady plug-flow aeration lane with an unaerated head end and recycle.
 
     ``d(u c_i)/dz = sum_j nu_ji rho_j(c) + delta_{i,S_O} kLa (S_O* - S_O)`` on
-    the unit lane, with the inlet the blend of feed and recycled outlet,
-    ``c_in = (c_feed + R c_out) / (1 + R)``.
+    the unit lane, with the inlet the blend of feed and returned outlet,
+    ``c_in = (c_feed + (R + ras) c_out) / (1 + R)``: the internal recycle
+    returns every component, and the return sludge brings back the dissolved
+    ones at the outlet value, as a settler that only separates solids does.
 
     Parameters
     ----------
@@ -291,7 +294,13 @@ class Lane:
     ix : dict
         Component name to index.
     c_feed : numpy.ndarray
-        Blended feed, shape ``(n_c,)``.
+        What enters independently of the outlet, per volume of the blend of
+        influent and return sludge, shape ``(n_c,)``: the influent's share of
+        every component plus the return sludge's share of the particulates.
+    ras : numpy.ndarray or float, optional
+        Volume fraction of the blend that is return sludge at the outlet
+        value, per component: ``1 - blend`` for the dissolved components, 0
+        for the particulates, whose return value is part of ``c_feed``.
     n : int, optional
         Cells.
     f_anox : float, optional
@@ -301,9 +310,10 @@ class Lane:
     tau : float, optional
         Lane volume over (influent + return sludge) flow, d.
     so_set : float, optional
-        Dissolved-oxygen setpoint of the aerated section, g m-3.
+        Oxygen concentration the transfer drives the aerated section
+        towards, g m-3.
     kla : float, optional
-        Transfer coefficient, d-1, large enough to hold the setpoint.
+        Transfer coefficient, d-1.
     flux_read : {"face", "upstream", "last_cell"}, optional
         Outlet flux of the balances from the operator's exit face, from the
         last-but-one cell (an off-by-one defect for the break table), or from
@@ -320,13 +330,15 @@ class Lane:
         face in both cases.
     """
 
-    def __init__(self, nu_m, p, ix, c_feed, n=150, f_anox=0.30, R=2.0, tau=8.0 / 24.0,
-                 so_set=2.0, kla=2000.0, flux_read="face", kla_per_cell=False,
+    def __init__(self, nu_m, p, ix, c_feed, ras=0.0, n=150, f_anox=0.30, R=2.0,
+                 tau=8.0 / 24.0, so_set=2.0, kla=2000.0, flux_read="face", kla_per_cell=False,
                  outlet="outflow"):
         self.nu_m, self.p, self.ix, self.R, self.so_set = nu_m, p, ix, R, so_set
         self.c_feed = np.asarray(c_feed, dtype=float)
         nc = nu_m.shape[1]
         self.n, self.nc, self.shape = n, nc, (n, nc)
+        # share of the lane inlet that carries the outlet value, per component
+        self.back = (R + np.broadcast_to(np.asarray(ras, dtype=float), (nc,))) / (1.0 + R)
         self.z_f = faces(n, f_anox)
         self.z_c = 0.5 * (self.z_f[:-1] + self.z_f[1:])
         self.dz = np.diff(self.z_f)
@@ -357,7 +369,7 @@ class Lane:
         last = slice(n * nc, (n + 1) * nc)
         self.E = conv[last, :] / self.u
         self.e_r = self.conv_r[last] / self.u
-        self.K = self.B @ self.E * (R / (1.0 + R))   # recycle coupling, constant
+        self.K = self.B @ diags_array(self.back) @ self.E   # both returns, constant
         self.numjac = NumJac(self.shape)              # pointwise source: last axis only
 
     def source(self, c):
@@ -367,15 +379,15 @@ class Lane:
         return s
 
     def inlet(self, x):
-        """Lane inlet value from the state: feed blended with the outlet."""
+        """Lane inlet value from the state: feed blended with the returned outlet."""
         c_out = self.E @ x.reshape(-1) + self.e_r
-        return (self.c_feed + self.R * c_out) / (1.0 + self.R)
+        return self.c_feed / (1.0 + self.R) + self.back * c_out
 
     def _residual(self, x, c_in=None):
         x = x.reshape(self.shape)
         g_s, jac_s = self.numjac(self.source, x)
-        if c_in is None:                              # recycle inside the system
-            b = self.B @ ((self.c_feed + self.R * self.e_r) / (1.0 + self.R)) + self.b_r
+        if c_in is None:                              # both returns inside the system
+            b = self.B @ (self.c_feed / (1.0 + self.R) + self.back * self.e_r) + self.b_r
             g = (self.A + self.K) @ x.reshape(-1) + b - g_s.reshape(-1)
             return g, self.A + self.K - jac_s
         g = self.A @ x.reshape(-1) + self.B @ c_in + self.b_r - g_s.reshape(-1)
@@ -390,7 +402,7 @@ class Lane:
         return sol
 
     def solve(self, tol=1e-11, maxfev=80):
-        """Steady state with the recycle in the Newton system.
+        """Steady state with recycle and return sludge in the Newton system.
 
         Parameters
         ----------
@@ -413,7 +425,7 @@ class Lane:
 
         Each outer iterate solves the lane for a fixed inlet, then sets the
         inlet to the blend of feed and the new outlet; a passive component
-        contracts at ``R / (1 + R)`` per iterate.
+        contracts at ``(R + ras) / (1 + R)`` per iterate.
 
         Parameters
         ----------
