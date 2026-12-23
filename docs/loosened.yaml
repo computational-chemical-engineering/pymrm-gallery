@@ -1279,3 +1279,11 @@
   metric: loco_gap_se_pp
   date: 2026-12-23
   reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.9
+  metric: n_injections_flux_within_bound
+  date: 2026-12-23
+  reason: "count 5 -> 6: the break table has a new constant row, 'D(H2-CO2) 68.0 -> 6.80 (lost decade)', and its flux non-uniformity is also below 1e-10; the check and its margin are unchanged"
+- page: A4.9
+  metric: toor_gap_equal_d
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: \"vol_2 78.63 -> 87.63 in Toor's closed form only (all D_ij equal)\" is now \"vol_2 78.63 -> 87.63 in the linearised closed form only (all D_ij equal)\"; same perturbation, same effect"
