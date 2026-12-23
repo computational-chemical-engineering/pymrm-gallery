@@ -295,7 +295,11 @@ def say(text, **v):
 # than a per-point assignment. `F1.4` also computes Wilkinson's and Eq. 19's
 # deviations on these same rows; both are printed beside this page's own below and
 # reconciled. Its abscissa is $U - U_{df}$ with the **measured** $U_{df}$, as the
-# caption states.
+# caption states. `F1.4` also reads the gas of the markers at low excess velocity by
+# eye (helium lies below air and argon there), notes that markers of the dense band
+# are missing from the file, and that all SF₆ markers are below the lower velocity
+# limit of Eq. 19's range. The first does not enter here; the second means the
+# averages weigh the edges of the band.
 
 # %%
 obs = load_data("krishna-ellenberger-1996-fig11.csv", page=F14)
