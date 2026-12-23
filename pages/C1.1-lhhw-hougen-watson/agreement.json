@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -308,13 +308,6 @@
       "kind": "value",
       "value": 15.281429934165155,
       "rtol": 0.05
-    },
-    "discrim_noiseless_h_gap_over_se": {
-      "kind": "bound",
-      "value": 5.050540834839999,
-      "min": 2.0,
-      "basis": "chosen",
-      "note": "the verdict 'resolved without scatter'"
     },
     "nls_noKS_pooled_gap_over_se": {
       "kind": "bound",
@@ -833,9 +826,6 @@
       "outlet a Dirichlet zero (S has no inflow, a positive source and no outflow: no steady state)"
     ],
     "discrim_noiseless_h_gap_pct_points": [
-      "measured rates in place of the noiseless mechanism-(h) rates of the scatter test"
-    ],
-    "discrim_noiseless_h_gap_over_se": [
       "measured rates in place of the noiseless mechanism-(h) rates of the scatter test"
     ],
     "nls_noKS_pooled_gap_over_se": [

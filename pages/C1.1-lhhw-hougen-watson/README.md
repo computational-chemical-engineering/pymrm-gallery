@@ -15,8 +15,8 @@ zero. **Refitted to the rates themselves, these 40 runs do not separate the
 two: their mean deviations differ by 0.36 <!-- claim: discrim_d_vs_h_gap_pct_points --> percentage points with a standard
 error of 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->, so the choice of the molecular form rests on the book's
 chemical argument that the reaction needs no dissociation of hydrogen.** To use
-the result, take the constants from the book's Table G: the boxed final
-equation misprints one entropy, which makes the product's adsorption constant
+the result, take the constants from the book's Table G: the final
+equation (q) misprints one entropy, which makes the product's adsorption constant
 22 <!-- claim: eqq_KS_low_pct --> % too low. The data and their interpretation come from Tschernitz et al.
 (1946), as the book states.
 
@@ -47,7 +47,7 @@ and the text layer was never trusted for a digit.
   relative. The joint acceptance verdict survives it.
 - **A misprint in the final equation, adjudicated.** Eq. (q) prints
   ΔS_S = -30.96 where Table G prints -30.46; the book's own K_S row decides
-  for Table G (0.025 <!-- claim: KS_row_rms_rel_tableG_dSS --> rms against 0.236 <!-- claim: KS_row_rms_rel_eqq_dSS -->). Typing the boxed equation
+  for Table G (0.025 <!-- claim: KS_row_rms_rel_tableG_dSS --> rms against 0.236 <!-- claim: KS_row_rms_rel_eqq_dSS -->). Typing equation (q)
   costs 22 <!-- claim: eqq_KS_low_pct --> % of K_S.
 - **The discrimination question, answered with standard errors.** The book's
   test of the constants gives {d, h} at every threshold swept (1 to 10 % of the
@@ -56,7 +56,7 @@ and the text layer was never trusted for a digit.
   standard error of 2.2 <!-- claim: discrim_third_best_gap_se_pts -->, and 3 <!-- claim: nls_unresolved_from_best --> mechanisms lie within two standard errors
   of the best fit. The two laws are close (noiseless h-rates are fitted by mechanism d to
   3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> %), and the scatter hides the difference. The printed constants of h miss the 200 °C rates by
-  32 <!-- claim: mechh_printed_rate_dev_pct_200C --> %, but they carry the slip; the same linear fit repeated on the data brings
+  32 <!-- claim: mechh_printed_rate_dev_pct_200C --> %, but one sum in the worksheet of h is too high; the same linear fit repeated on the data brings
   them to 15 <!-- claim: mechh_linear_refit_rate_dev_pct_200C --> %. The book's fit-quality ground for choosing d does not survive;
   its chemical argument does.
 - **The fitted law in a pymrm bed.** Isothermal plug flow at 200 °C and the top pressure of the data
@@ -94,10 +94,11 @@ labelled as a numerical experiment in the cell that runs it.
 - 2026-12-23: the bed of `model.py` was offered for reuse with "`newton` with its success checked" as its safeguard. That does not suffice: at 275 °C, 3.5 atm and w = 50 a converged solve could have negative flows and a conversion above 3. The flows are now bounded below by zero and a negative flow raises; the numbers at 200 °C are the same.
 - 2026-12-23: stated that the book "rejects sixteen on sign grounds alone". It rejects them because a constant is negative or is not zero where the mechanism demands zero (p. 952).
 - 2026-12-23: stated that Fig. 189 draws the maximum of the rate with temperature. It plots only the constants; the book describes the optimum in words (pp. 956 and 958).
-- 2026-12-23: stated that the failure to separate d from h "is structural, not a noise problem". Without scatter the same paired test separates them (a gap of 2.6 <!-- claim: discrim_noiseless_h_gap_pct_points --> points, at least 2 <!-- claim: discrim_noiseless_h_gap_over_se --> standard errors); the scatter of the 40 runs hides the difference.
+- 2026-12-23: stated that the failure to separate d from h "is structural, not a noise problem". On rates without scatter the two forms differ by 2.6 <!-- claim: discrim_noiseless_h_gap_pct_points --> points, against deviations of about 15 % from the measured rates: the scatter of the 40 runs hides the difference.
 - 2026-12-23: stated that "Fit quality therefore resolves the product term but not the control step". That compared two different tests: by the paired deviation neither is resolved, and by the nested test at 200 °C the product term is, also when added to c and g (F = 10.2 <!-- claim: nls_KS_added_to_c_F_200C --> and 6.6 <!-- claim: nls_KS_added_to_g_F_200C -->).
 - 2026-12-23: credited the estimation, and a "1947 worksheet slip", to the book. The book takes the data and their interpretation from Tschernitz et al. (1946), so the origin of the slip is not known.
 - 2026-12-23: stated that Kiani & Wachs (2024) question an "isolated-site picture" and the fitted K_i. They question immobile adsorbates on a regular lattice of adjacent sites, and derive the same squared adsorption group without them.
+- 2026-12-23: stated that Chapter XXI "poses exactly this problem" apart from the temperature. Its Problem 1 is also at 150 lb per sq in gauge, about three times the pressure of the data.
 - 2026-12-23: the table of Section 4 printed A as -1740. The book prints +1740 (p. 957); the calculations used the right sign.
 - 2026-12-23: stated that `C2.1` uses held-out points. It compares with the measurements its constants were fitted to.
 

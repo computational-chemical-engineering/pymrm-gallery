@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the textbook codimer estimation, re-run"
-# description: "Eighteen rival rate laws refitted to the 40 codimer hydrogenation runs in Hougen and Watson's textbook: the data do not separate the two laws the book keeps, and the boxed final equation misprints an entropy that makes one adsorption constant 22 % too low."
+# description: "Eighteen rival rate laws refitted to the 40 codimer hydrogenation runs in Hougen and Watson's textbook: the data do not separate the two laws the book keeps, and the book's final equation misprints an entropy that makes one adsorption constant 22 % too low."
 # categories: [sec:C, struct:S1, struct:S2, tier:T0, data:tier2, phase:gas, phase:gas-solid]
 # date: 2026-08-05
 # ---
@@ -38,8 +38,8 @@
 # two: their mean deviations differ by 0.36 percentage points with a standard
 # error of 0.58, so the choice of the molecular form rests on the book's
 # chemical argument that the reaction needs no dissociation of hydrogen.** To use
-# the result, take the constants from the book's Table G: the boxed final
-# equation misprints one entropy, which makes the product's adsorption constant
+# the result, take the constants from the book's Table G: the final
+# equation (q) misprints one entropy, which makes the product's adsorption constant
 # 22 % too low. The data and their interpretation come from Tschernitz et al.
 # (1946), as the book states.
 
@@ -965,8 +965,7 @@ def scatter_study(data=None):
     """Paired gap of d behind h over the three temperatures on noiseless h rates; ``data`` replaces them."""
     AA = noiseless("h") if data is None else data
     G = {(m, T): fit_rate(MECH_RATE[m], *cols(AA[AA.temp_C == T])) for m in "dh" for T in TEMPS}
-    gap, se = paired(G, "d", "h")
-    return {"discrim_noiseless_h_gap_pct_points": gap, "discrim_noiseless_h_gap_over_se": gap / se}
+    return {"discrim_noiseless_h_gap_pct_points": paired(G, "d", "h")[0]}
 
 
 def product_term_study(data=None):
@@ -1006,8 +1005,6 @@ for name, got in (("discrim_noiseless_h_gap_pct_points", NS), ("nls_KS_added_to_
                   ("nls_KS_added_to_g_F_200C", PT), ("mechh_printed_rate_dev_pct_200C", LH),
                   ("mechh_linear_refit_rate_dev_pct_200C", LH)):
     claims.value(name, got[name], rtol=0.05)
-claims.bound("discrim_noiseless_h_gap_over_se", NS["discrim_noiseless_h_gap_over_se"], min=Z_RESOLVED,
-             basis="chosen", note="the verdict 'resolved without scatter'")
 claims.bound("nls_noKS_pooled_gap_over_se", PT["nls_noKS_pooled_gap_over_se"], max=Z_RESOLVED, basis="chosen",
              note="the verdict 'not resolved' for d without K_S p_S by the paired deviation")
 claims.bound("nls_KS_F_pvalue_200C_max", PT["nls_KS_F_pvalue_200C_max"], max=0.05, basis="chosen",
@@ -1040,9 +1037,9 @@ it, on chemistry (no dissociation needed), not statistics.
 **The two forms are close, and the scatter hides the difference.** *Noiseless* rates generated from
 the fitted h are captured by mechanism d to {claims['discrim_power_d_fits_exact_h_pct']:.1f} % over the
 12 compositions of the 200 C block, against d's own {F[('d', 200)]['pct'].mean():.1f} % on the measured
-rates there. Without scatter the same paired test does separate them: on noiseless h rates at all
-{len(A)} compositions, d is {claims['discrim_noiseless_h_gap_pct_points']:.1f} points behind,
-{NS['discrim_noiseless_h_gap_over_se']:.1f} standard errors. The book gives the average deviation of
+rates there. On noiseless h rates at all {len(A)} compositions d is
+{claims['discrim_noiseless_h_gap_pct_points']:.1f} points off, small beside the {pool['h']:.1f} % by which h
+itself misses the measured rates. The book gives the average deviation of
 $R$, {PRINTED['avg abs pct']} %, as the limit of the experimental accuracy of a run, "because of the small
 changes in composition obtained in the small catalyst beds" (p. 952).
 
@@ -1157,7 +1154,7 @@ claims.exact("KS_refit_between_printings", TS["KS_refit_between_printings"], mar
              min_margin=0.05, note="margin: distance to the nearer printing over the gap between them")
 display(Markdown(f"""
 The corrected constants refit to within
-**{claims['tableG_corrected_max_rel']:.1%}** of Table G (the book's hand-fitted lines), and the
+**{claims['tableG_corrected_max_rel']:.1%}** of Table G (the book's own least-squares lines), and the
 derived $K$ rows close to **{claims['tableG_derived_K_max_rel']:.1%}**, confirming the printed
 relations $K_U = b/a$, $K_S = c/a$, $K_H = f/a$, $\\alpha = 1/(a^2K_HK_U)$.
 
@@ -1165,7 +1162,7 @@ relations $K_U = b/a$, $K_S = c/a$, $K_H = f/a$, $\\alpha = 1/(a^2K_HK_U)$.
 Table G's $\\Delta S_S = {TH['dS_S']:g}$ reproduces the printed $K_S$ row
 ({", ".join(f"{v:g}" for v in TG.loc['K_S', GCOLS])}) to **{claims['KS_row_rms_rel_tableG_dSS']:.1%}** rms;
 eq. (q)'s ${TH['dS_S_eqq']:g}$ misses the same row by **{claims['KS_row_rms_rel_eqq_dSS']:.1%}**: the
-final boxed equation carries the typo, the table is right. An implementation
+final equation (q) carries the typo, the table is right. An implementation
 typed from the (more convenient) eq. (q) box inherits a $K_S$
 {claims['eqq_KS_low_pct']:.0f} % low. The free refit of the $K_S$ row lands at
 $\\Delta S_S$ = {claims['KS_refit_dSS']:.2f}, numerically *between* the two printed values, so the
@@ -1636,7 +1633,7 @@ print(f"{len(ROWS)} rows, {len(bt)} recorded entries, {len(uncaught)} that move 
 # %% [markdown]
 # ## Reuse
 #
-# - **Take the rate law from Table G's foot, not from eq. (q).** The boxed final
+# - **Take the rate law from Table G's foot, not from eq. (q).** The final
 #   equation misprints $\Delta S_S$ ($-30.96$ for $-30.46$), which this page
 #   adjudicates from the book's own $K_S$ row; typing the box costs the $K_S$
 #   fraction printed in Section 4. The `eqq-thermo` dataset carries both
@@ -1652,7 +1649,9 @@ print(f"{len(ROWS)} rows, {len(bt)} recorded entries, {len(uncaught)} that move 
 #   number.
 # - **A gap between two fitted mechanisms needs its paired standard error** before
 #   it selects anything; Section 3 lists the smallest gap these 40 runs resolve and the
-#   largest they do not.
+#   largest they do not. Where one law contains the other, use the nested F test, which is
+#   sharper here: at 200 C it keeps the product term $K_Sp_S$, which the paired deviation
+#   leaves open. It assumes independent errors of equal relative size.
 # - **The constants are fit-range constants.** 200 to 325 C, 1 to 3.5 atm,
 #   forward-only below ~650 K. Chapter XXI's own Problem 1 asks for 250 and 350 F at
 #   150 lb per sq in gauge, already an extrapolation. Eq. (q)'s adsorption enthalpies

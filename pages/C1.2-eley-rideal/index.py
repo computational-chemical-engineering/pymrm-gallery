@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Eley-Rideal kinetics: the impact rate law, and the case that the name is wrong"
-# description: "The gas-collision (impact) rate law contrasted with Langmuir-Hinshelwood kinetics imported from C1.1: every printed limit derived, a dimensionally inconsistent printed maximum condition reported, the concentration range that separates the two laws root-found for several placements, and the founding 1947 LHHW dataset shown to reject the impact form through its hydrogen term."
+# description: "The gas-collision (impact) rate law contrasted with Langmuir-Hinshelwood kinetics imported from C1.1: every printed limit derived, a dimensionally inconsistent printed maximum condition reported, the concentration range that separates the two laws root-found for several placements, and the 1947 textbook's codimer dataset shown to reject the impact form through its hydrogen term."
 # categories: [sec:C, struct:S1, tier:T0, data:tier6, phase:gas, phase:gas-solid, phase:liquid-solid]
 # date: 2026-08-08
 # ---
@@ -1089,13 +1089,13 @@ ax.legend(frameon=False, fontsize=8, loc="lower right")
 fig.tight_layout(); plt.show()
 
 # %% [markdown]
-# ### 6. The impact law on the founding LHHW dataset: a numerical experiment
+# ### 6. The impact law on the codimer dataset: a numerical experiment
 #
 # Everything above is dimensionless. This section instantiates both laws with
 # **real fitted constants imported from `C1.1`**, the codimer hydrogenation of
-# Hougen and Watson (1947), the dataset on which LHHW estimation was founded,
-# and asks the question this page's two sources jointly pose: **could the
-# founding dataset have rejected the impact mechanism on fit quality?**
+# Hougen and Watson (1947),
+# and asks the question this page's two sources jointly pose: **could these
+# runs have rejected the impact mechanism on fit quality?**
 #
 # The book's candidate mechanisms already *include* impact forms: its groups
 # III-V are gas-phase reactant against adsorbed partner, and its mechanism

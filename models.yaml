@@ -4049,15 +4049,17 @@ models:
       with the data to better than 3 %. The remainder are diagnosed, not excused:
       the c and g/m families of Table D trace to a single corrupted Sum(R pS)
       worksheet entry (two independent printed rows imply the same wrong value),
-      the boxed final equation misprints dS_S (-30.96 for Table G's -30.46,
+      the final equation (q) misprints dS_S (-30.96 for Table G's -30.46,
       adjudicated from the book's own K_S row), and one Table C cell is a digit
       slip proven by its own row. The joint acceptance verdict survives
       everything ({d, h} at every threshold swept, 1 to 10 % of the largest
       constant), but with paired standard
-      errors the refit shows the data cannot separate d from h (0.36 <!-- claim: discrim_d_vs_h_gap_pct_points --> points,
-      standard error 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->; the scatter hides the difference, noiseless h-rates being fitted by d to 3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> %), nor the
-      best rejected forms from the survivors, so the book's choice of d stands on
-      chemistry and that of {d, h} on its test of the constants, not on fit quality. A pymrm plug-flow
+      errors the refit does not separate d from h (0.36 <!-- claim: discrim_d_vs_h_gap_pct_points --> points,
+      standard error 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->; noiseless h-rates are fitted by d to 3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> % at 200 C, well inside the scatter),
+      so the book's choice of d stands on chemistry, not on fit quality. The same paired
+      measure does not separate the desorption-controlled forms c and g from d and h
+      either, but a nested F test at 200 C does resolve the product term that they
+      lack. A pymrm plug-flow
       demonstration drives the fitted law through an isothermal bed where
       ignoring the mole contraction silently lengthens the bed by a relative 0.51 <!-- claim: reactor_naive_fixed_total_bias_rel -->.
     section: C
@@ -4134,7 +4136,7 @@ models:
       entry, established by two independent printed rows implying the same wrong
       value (685 <!-- claim: DEF_implied_sum_RpS_c_row --> against the data's 278 <!-- claim: DEF_data_sum_RpS -->); (3) eq. (q) misprints dS_S = -30.96
       where Table G's -30.46 reproduces the book's own K_S row, so
-      implementations that type the boxed equation inherit a K_S 22 <!-- claim: eqq_KS_low_pct --> % low;
+      implementations that type equation (q) inherit a K_S 22 <!-- claim: eqq_KS_low_pct --> % low;
       (4) 3 <!-- claim: DEF_duplicate_inconsistencies --> duplicate-row inconsistencies in Tables E/F, each judged by the
       implied-sum test; (5) the 275 C g/m row is unexplained by any
       single-element repair. The +-8.44 % is in R = sqrt(pHpU/r) space;
@@ -4147,7 +4149,8 @@ models:
       but the paired deviation resolves only the forms that fit 1.5 <!-- claim: nls_resolved_ratio_min --> to 3.4 <!-- claim: nls_resolved_ratio_max --> times worse
       than d; 3 <!-- claim: nls_unresolved_from_best --> mechanisms (d, and the rejected desorption-controlled forms
       among them) lie within two standard errors of the best fit, and dropping
-      the product term is resolved only by the nested F test at 200 C. The book's "the experimental fit
+      the product term is resolved by the nested F test at 200 C, not by the paired
+      deviation. The book's "the experimental fit
       is better with mechanism d" does not survive rate-space refitting; its
       chemical argument (no dissociation required) and its test of the constants
       carry the choice.
@@ -4178,7 +4181,7 @@ models:
       3.9 <!-- claim: wstar_tol169_center3 --> when it is centred at three times that concentration, before the best
       impact-law fit misses noiseless L-H rates by a chosen tolerance of 16.86 <!-- claim: rate_tolerance_pct --> %, C1.1's rate-space
       scatter; in the colliding species a span of 2.0 <!-- claim: wpartner_tol169_center1 --> is enough when its window is
-      centred at K_B c_B = 1 + K_A c_A. On the formalism's founding dataset,
+      centred at K_B c_B = 1 + K_A c_A. On the codimer dataset,
       Hougen & Watson's own mechanism (o) is exactly Prins's Eq. (3b) (with the
       product's adsorption term retained), and the measured rates reject it: over
       all 40 <!-- claim: n_runs_all --> runs, taken as independent, it misses by 7.4 <!-- claim: all_gap_pts --> points more than the
