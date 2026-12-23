@@ -29,7 +29,9 @@ acquisition:
   operator: Claude Opus 5.6 (assisted)
   date: '2026-12-23'
   estimated_error: +-0.004 in i_e (coordinate rounding of the PDF, and the largest distance to the curves of the journal article)
-  completeness: the four earliest (solid) curves; the later ones are not stored
+  completeness: >-
+    the four earliest (solid) curves; the later ones are not stored. The values of curves 0 and 1 at x = 0 (13.83 and
+    13.46) are nodes of the drawn path above the frame, which ends at 13: the printed figure does not show them.
 conditions: 'MODEL curves of the paper, not measurements: L_sdl = L_e = 100 um, d_sdl = 1, C_inf = 10 mM, p = 0.5, a
   = 2e7 m2/m3, epsilon = 0.121, no Stern layer, phi_1 = -10 (p. 8). Not scored on the page.'
 columns:

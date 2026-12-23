@@ -37,6 +37,10 @@ also_read:
     container: "Journal of Physics: Condensed Matter 29, 084003"
     doi: "10.1088/1361-648X/29/8/084003"
     note: "Journal article: Eqs. 13 and 14 (p. 3), the wall terms; earlier work (pp. 1, 2) and the comparison with Mirzadeh et al. (pp. 3, 4); Fig. 3 and its conditions (p. 5)."
+  - authors: ["Chu, K. T.", "Bazant, M. Z."]
+    year: 2007
+    container: "Journal of Colloid and Interface Science 315, 319-329"
+    note: "Eqs. 47 and 48 (p. 327), the fluxes along one charged wall."
   - authors: ["Mirzadeh, M.", "Gibou, F.", "Squires, T. M."]
     year: 2014
     container: "Physical Review Letters 113, 097701"
@@ -78,4 +82,4 @@ caveats: >
   A model study without measurements. The paper's own case lies outside the assumptions of its model. The rule holds for a
   voltage step, the charge, and the pore ratios and diffusion layers that were run; ion crowding is not included. The wall
   terms assume continuous walls along the pore. The ion currents of Figs. 5a and 5b are stored but not scored;
-  they agree less well with the model, and the cause is not established.
+  at the front of the electrode they differ from the model, see the notebook.

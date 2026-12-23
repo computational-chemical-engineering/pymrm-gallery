@@ -200,7 +200,8 @@ def say(text, **v):
 # (2014, Phys. Rev. Lett. 113, 097701), with theory and a numerical model, and Vol'fkovich et al., with
 # measurements of the surface conductivity of porous carbons (not read for this page). The model of Mirzadeh et al.
 # (their Eqs. 12 and 13) has other terms: according to Shocron and Suss (p. 4) it leaves out the conduction driven by
-# gradients in the excess potential. The terms used here also follow from:
+# gradients in the excess potential. The fluxes along one charged wall were printed earlier by Chu and Bazant (2007,
+# J. Colloid Interface Sci. 315, 319, Eqs. 47 and 48, p. 327), whom the paper cites for them. The terms also follow from:
 #
 # 1. Per pore volume the pores hold $n_\pm = c+\epsilon(w\pm q)$ cations and anions, the solution plus the
 #    excess in the diffuse layers.
@@ -256,7 +257,7 @@ print(f"voltage |phi_1| = 10             -                {10 * V_T:.0f} mV at 2
 # The paper has no measurements and no result table. Its results are model curves in Figs. 4 and 5 (pp. 8, 9), which
 # are vector graphics; their points are DIGITISED from the path coordinates. The page scores Fig. 4a (potential) and
 # Fig. 4b (salt), all 22 curves, and the salt transport rate of Fig. 5b. It does not score the ion currents of Figs.
-# 5a and 5b, which show the same run and agree less well; the differences are given below the figures. The digitised
+# 5a and 5b, which show the same run and differ from the model at the front of the electrode; the differences are given below the figures. The digitised
 # current profiles and the current curve are stored with the data. The times of the curves are not printed except
 # for the first (about 0.00125, p. 8) and the range $0.001<t<0.5$. No statement in the opening uses a digitised
 # number.
@@ -538,11 +539,17 @@ def current_gap(h):
 
 GAPS = current_gap(FULL80)
 FIRST = FIG5A[(FIG5A.curve == 0) & (FIG5A.x == 0)].i_e.iloc[0]
-say("In Fig. 5b the drawn current lies up to <<a:.1f>> % above the model for $0.3<t<1$ and <<m:.1f>> % above it at $t=1.3$; from $t=1.7$ on it is within <<b:.1f>> %. In Fig. 5a "
-    "the first curve starts at $x=0$ with a scaled current of <<c:.1f>>, where the model gives <<d:.1f>> at the time fitted to that curve "
-    "from the salt profile: <<e:.0f>> % lower in the figure. The cause is not established.",
-    a=100 * GAPS["c8_early"], m=100 * GAPS["c8_middle"], b=np.ceil(1000 * GAPS["c8_late"]) / 10,
-    c=FIRST, d=float(I80(np.log(SCORE["t"][0]))), e=100 * (1 - FIRST / float(I80(np.log(SCORE["t"][0])))))
+EDGE = [g[g.x.isin([0, 0.05])] for _, g in FIG4[FIG4.curve < 4].groupby("curve")]  # first interval of Fig. 4
+COARSE = np.array([-g.c.iloc[0] * (g.phi.iloc[1] - g.phi.iloc[0]) / 0.05 for g in EDGE])
+INNER = max(np.abs(-g4.c.to_numpy()[1:-1] * (g4.phi.to_numpy()[2:] - g4.phi.to_numpy()[:-2]) / 0.1 - g5.i_e.to_numpy()[1:-1]).max()
+            for (_, g4), (_, g5) in zip(FIG4[(FIG4.curve < 4) & (FIG4.x >= 0)].groupby("curve"), FIG5A.groupby("curve")))
+say("In Fig. 5b the drawn current lies up to <<a:.1f>> % above the model for $0.3<t<1$ and <<m:.1f>> % above it at $t=1.3$; from $t=1.7$ on it is within <<b:.1f>> %. "
+    "Its excess has the size of the coarse derivative described next for $0.5<t<1$, but not later; its cause is not established.",
+    a=100 * GAPS["c8_early"], m=100 * GAPS["c8_middle"], b=np.ceil(1000 * GAPS["c8_late"]) / 10)
+say("In Fig. 5a the first curve leaves the frame at its top, at 13; its path in the PDF ends at <<c:.1f>> at $x=0$, where the model gives <<d:.1f>> at the time "
+    "fitted to that curve. The potentials and concentrations of the paper's own Fig. 4, differenced over the first interval of 0.05, give <<g:.1f>>: "
+    "the drawn value at $x=0$ is a coarse derivative. At the points inside the electrode the four stored curves agree with Fig. 4 within <<n:.2f>>.",
+    c=FIRST, d=float(I80(np.log(SCORE["t"][0]))), g=COARSE[0], n=np.ceil(100 * INNER) / 100)
 
 # %% [markdown]
 # ### The classical line fails at a lower voltage
