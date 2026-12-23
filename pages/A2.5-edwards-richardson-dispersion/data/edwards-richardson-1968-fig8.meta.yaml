@@ -1,0 +1,57 @@
+dataset_id: edwards-richardson-1968-fig8
+title: Axial dispersion coefficient against Reynolds number for small particles (Figure 8)
+status: complete
+
+source:
+  authors:
+    - "Edwards, M. F."
+    - "Richardson, J. F."
+  year: 1968
+  container: "Chemical Engineering Science 23(2) 109-123"
+  doi: 10.1016/0009-2509(68)87056-3
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+
+conditions:
+  system: "argon pulse in air"
+  materials: "diakon (open circles), sand (filled circles), 0.0097 cm glass beads (filled triangles)"
+  reynolds_definition: "Re = u d_p eps / nu, u the interstitial velocity"
+
+acquisition:
+  method: digitised
+  figure: "Figure 8, journal page 116"
+  tool: "poppler pdftoppm at 600 dpi + scipy.ndimage"
+  procedure: >
+    Axes calibrated by least squares on the eight printed Reynolds ticks (514.3 px
+    per decade, residual at most 3.2 px) and five D_L ticks (521.9 px per decade,
+    residual at most 1.0 px). Open circles: centroid of the white interior; filled
+    circles and triangles: ink centroid after a morphological opening. Two sand
+    markers near Re = 0.14 touch; their centres are taken half a marker width from
+    the outer edges of the pair.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "about 2 % in Re and 2 % in D_L"
+
+review:
+  reviewed_by: "not yet reviewed by the maintainer"
+  status: pending
+  note: "NON-BLOCKING. The page prints the reading error beside what it takes from this file."
+
+validation:
+  internal_consistency: >
+    The last glass marker reads Re = 0.0720 and D_L = 0.512 cm2/s; it is the run of
+    Figure 15, whose legend prints 0.0710 and 0.503.
+
+columns:
+  - name: material
+    description: "as in Table 1; glass beads are the 0.0097 cm size"
+  - name: reynolds
+    unit: dimensionless
+  - name: D_L_cm2_s
+    unit: cm2/s
+  - name: pixel_x
+    unit: px
+    description: "position in a crop of the 600 dpi page render, for audit"
+  - name: pixel_y
+    unit: px
+    description: "position in a crop of the 600 dpi page render, for audit"

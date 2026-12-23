@@ -18,6 +18,9 @@ a_of_w, w_of_a
 run_batch, run_mixed, run_const_c
     The three lumped contactings (Fig. 1a, 1c at constant flow, 1c with
     ``C_A`` held), ODEs in ``theta``.
+run_const_p
+    Side-by-side decay in mixed flow with the poison level ``C_P`` held, in
+    closed form.
 PlugExact
     Plug flow over a batch of solids, pseudo-steady, by quadrature: the exact
     first-order cascade in the weight coordinate.
@@ -45,7 +48,7 @@ from pymrm import (ConvFluxTVD, compute_boundary_values, construct_coefficient_m
                    interp_cntr_to_stagg_tvd, newton, upwind, vanleer)
 
 __all__ = ["TH", "SolveFailed", "a_of_w", "w_of_a", "run_batch", "run_mixed",
-           "run_const_c", "PlugExact", "PLUG", "respond", "Bed"]
+           "run_const_c", "run_const_p", "PlugExact", "PLUG", "respond", "Bed"]
 
 TH = np.linspace(0.0, 1.0, 41)
 """Observation times ``theta = t/t_obs`` of every observable."""
@@ -243,6 +246,34 @@ def run_const_c(cls, kappa, lam, d, nprime, c_set, n=1.0, sig=0.0, theta=TH,
     return np.array([tau_rel(ai) for ai in a]), a
 
 
+# ------------------------------------------------- Fig. 1c, C_P held constant
+def run_const_p(kappa, lam, d, nprime, p_set, sig, n=1.0, theta=TH):
+    """Side-by-side decay in mixed flow with the flow rate set to hold ``C_P``.
+
+    At constant ``p`` the decay ``dw/dtheta = -lam p^n'`` integrates in closed
+    form, the poison balance ``1 - p = sig lam tau p^n' a^d`` gives the space
+    time, and the reactant balance gives the drifting ``c``.
+
+    Parameters
+    ----------
+    kappa, lam, d, nprime, n, theta
+        As :func:`run_batch`.
+    p_set : float
+        Held poison level ``C_P/C_P0``.
+    sig : float
+        Poison consumption group at the reference space time.
+
+    Returns
+    -------
+    tau, c, a : numpy.ndarray
+        Space time over its reference value, reactant level and activity.
+    """
+    drive = lam * _pow(p_set, nprime)
+    a = a_of_w(-drive * np.asarray(theta, float), d)
+    tau = (1.0 - p_set) / (sig * drive * _pow(a, d))
+    return tau, np.array([_mixed_c(kappa * t, ai, n) for t, ai in zip(tau, a)]), a
+
+
 # ----------------------------------------------- Fig. 1b, plug flow, exactly
 class PlugExact:
     """Plug flow of fluid over a batch of solids, pseudo-steady, by quadrature.
@@ -257,11 +288,15 @@ class PlugExact:
     ----------
     ns : int, optional
         Odd number of nodes on ``s`` in [0, 1].
+    grade : float, optional
+        Nodes at ``x**grade`` with ``x`` uniform; 1 is uniform. Under series
+        decay with ``n' < 1`` the activity falls from 1 as ``s^n'`` at the
+        inlet, which a grade above 1 resolves.
     """
 
-    def __init__(self, ns=21):
+    def __init__(self, ns=21, grade=1.0):
         assert ns % 2 == 1, "Simpson needs an odd node count"
-        self.s = np.linspace(0.0, 1.0, ns)
+        self.s = np.linspace(0.0, 1.0, ns) ** grade
         self.ns = ns
         self.Q = np.column_stack([cumulative_simpson(np.eye(ns)[i], x=self.s, initial=0.0)
                                   for i in range(ns)])
@@ -303,7 +338,8 @@ PLUG = PlugExact(21)
 """The quadrature bed of the separability sweep (21 nodes)."""
 
 
-def respond(config, cls, kappa, lam, d, nprime, sig, n=1.0, c_set=0.4, theta=TH):
+def respond(config, cls, kappa, lam, d, nprime, sig, n=1.0, c_set=0.4, theta=TH,
+            bed=None):
     """The observable of one contacting.
 
     Parameters
@@ -315,6 +351,8 @@ def respond(config, cls, kappa, lam, d, nprime, sig, n=1.0, c_set=0.4, theta=TH)
         As :func:`run_batch`.
     c_set : float, optional
         Held level of the ``constC`` contacting.
+    bed : PlugExact, optional
+        Quadrature bed of the ``plug`` contacting; default :data:`PLUG`.
 
     Returns
     -------
@@ -326,7 +364,7 @@ def respond(config, cls, kappa, lam, d, nprime, sig, n=1.0, c_set=0.4, theta=TH)
     if config == "mixed":
         return run_mixed(cls, kappa, lam, d, nprime, n=n, sig=sig, theta=theta)[0]
     if config == "plug":
-        return PLUG.run(cls, kappa, lam, d, nprime, n=n, sig=sig, theta=theta)[0]
+        return (PLUG if bed is None else bed).run(cls, kappa, lam, d, nprime, n=n, sig=sig, theta=theta)[0]
     if config == "constC":
         return np.log(run_const_c(cls, kappa, lam, d, nprime, c_set, n=n,
                                   sig=sig, theta=theta)[0])

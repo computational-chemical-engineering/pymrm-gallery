@@ -1,0 +1,1169 @@
+{
+  "page": "C2.19",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_closer": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.022699052546367504,
+      "min_margin": 0.01,
+      "note": "of 11 lines closer to their table with 2.00; margin in ln c"
+    },
+    "c1_inside_usual": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.386128268519879,
+      "min_margin": 0.1,
+      "note": "of 11 lines within rounding with 1.987; margin relative to the allowance"
+    },
+    "c1_inside_line": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.14217938125100726,
+      "min_margin": 0.1,
+      "note": "of 11 lines within rounding with 2.00"
+    },
+    "c1_outside_line": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.14217938125100726,
+      "min_margin": 0.1,
+      "note": "of 11 lines outside rounding with 2.00"
+    },
+    "c2_min_ratio": {
+      "kind": "bound",
+      "value": 7.336135251517795,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "offset over allowance, four k lines, 1.987"
+    },
+    "c2_max_ratio": {
+      "kind": "value",
+      "value": 9.297350836866814,
+      "rtol": 1e-06
+    },
+    "R_mean": {
+      "kind": "value",
+      "value": 2.00207623608051,
+      "rtol": 0.0001
+    },
+    "R_se": {
+      "kind": "value",
+      "value": 0.001556808260667505,
+      "rtol": 0.001
+    },
+    "R_min": {
+      "kind": "value",
+      "value": 1.9958588866666955,
+      "rtol": 0.0001
+    },
+    "R_max": {
+      "kind": "value",
+      "value": 2.0155841918628656,
+      "rtol": 0.0001
+    },
+    "R_corner_lo": {
+      "kind": "value",
+      "value": 1.9899254118555776,
+      "rtol": 0.0001
+    },
+    "R_ls_mean": {
+      "kind": "value",
+      "value": 2.001357724815031,
+      "rtol": 0.0001
+    },
+    "R_ls_se": {
+      "kind": "value",
+      "value": 0.0011442799403874146,
+      "rtol": 0.001
+    },
+    "slope_min": {
+      "kind": "value",
+      "value": 1.9195876494263355,
+      "rtol": 0.001
+    },
+    "slope_max": {
+      "kind": "value",
+      "value": 1.9946034451618444,
+      "rtol": 0.001
+    },
+    "slope_rms_usual": {
+      "kind": "value",
+      "value": 136.70513511977657,
+      "rtol": 0.001
+    },
+    "slope_rms_line": {
+      "kind": "value",
+      "value": 188.56666142177212,
+      "rtol": 0.001
+    },
+    "c3_min": {
+      "kind": "bound",
+      "value": 1.9990519488622078,
+      "min": 1.995,
+      "max": 2.005,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 6, lowest of four lines"
+    },
+    "c3_max": {
+      "kind": "bound",
+      "value": 2.001160927384044,
+      "min": 1.995,
+      "max": 2.005,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 6, highest of four lines"
+    },
+    "c15_best": {
+      "kind": "bound",
+      "value": 1.9802312198580634,
+      "min": 1.975,
+      "max": 1.985,
+      "basis": "chosen",
+      "note": "closest constant to Table 6, rates from Table 1, printed numbers only"
+    },
+    "c15_gap_198": {
+      "kind": "bound",
+      "value": 1.3071229037549201,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "points, rms over six temperatures"
+    },
+    "c15_gap_200": {
+      "kind": "bound",
+      "value": 11.719222479986987,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "points, rms over six temperatures"
+    },
+    "c15_gap_1987": {
+      "kind": "value",
+      "value": 4.500548139638564,
+      "rtol": 1e-05
+    },
+    "c15_mean_200": {
+      "kind": "value",
+      "value": 7.0990208875785825,
+      "rtol": 1e-05
+    },
+    "c16_mean_198": {
+      "kind": "bound",
+      "value": 15.911090779623871,
+      "min": 14.8,
+      "max": 16.8,
+      "basis": "chosen",
+      "note": "%, DIGITISED Fig. 5; printed 15.8"
+    },
+    "c16_mean_200": {
+      "kind": "bound",
+      "value": 7.8616080822176615,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "%, DIGITISED Fig. 5"
+    },
+    "c16_line_lo": {
+      "kind": "value",
+      "value": 7.0990208875785825,
+      "rtol": 0.0001
+    },
+    "c16_line_hi": {
+      "kind": "value",
+      "value": 8.064412158646084,
+      "rtol": 0.0001
+    },
+    "c16_share_lo": {
+      "kind": "value",
+      "value": 0.44930511946699886,
+      "rtol": 0.0001
+    },
+    "c16_share_hi": {
+      "kind": "value",
+      "value": 0.5104058328257015,
+      "rtol": 0.0001
+    },
+    "c17_max_R": {
+      "kind": "bound",
+      "value": 1.9868551121586215,
+      "max": 1.99,
+      "basis": "chosen",
+      "note": "highest closest constant over 18 averaging readings"
+    },
+    "c17_min_R": {
+      "kind": "value",
+      "value": 1.979244771856579,
+      "rtol": 0.0001
+    },
+    "c17_min_gap_200": {
+      "kind": "value",
+      "value": 9.394153400477864,
+      "rtol": 0.001
+    },
+    "c17_pairs_min": {
+      "kind": "bound",
+      "value": 9.766477348205733,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "points, smallest gap with 2.00 over 16 pairs of lines, two divisors"
+    },
+    "c17_pairs_max_R": {
+      "kind": "value",
+      "value": 1.988462695430227,
+      "rtol": 0.0001
+    },
+    "loo_lo": {
+      "kind": "value",
+      "value": 1.9796164694912943,
+      "rtol": 0.0001
+    },
+    "loo_hi": {
+      "kind": "value",
+      "value": 1.98072810545623,
+      "rtol": 0.0001
+    },
+    "rival_fk_lo": {
+      "kind": "value",
+      "value": 0.841378381213702,
+      "rtol": 0.001
+    },
+    "rival_fk_hi": {
+      "kind": "value",
+      "value": 0.8484515636935317,
+      "rtol": 0.001
+    },
+    "rival_shift_lo": {
+      "kind": "value",
+      "value": -5.46302561740898,
+      "rtol": 0.001
+    },
+    "rival_shift_hi": {
+      "kind": "value",
+      "value": -5.201405231024606,
+      "rtol": 0.001
+    },
+    "mixed_mean_lo": {
+      "kind": "value",
+      "value": 11.899837647201045,
+      "rtol": 0.001
+    },
+    "mixed_mean_hi": {
+      "kind": "value",
+      "value": 14.029051072824975,
+      "rtol": 0.001
+    },
+    "c17_mean_200_lo": {
+      "kind": "value",
+      "value": 7.0990208875785825,
+      "rtol": 0.001
+    },
+    "c17_mean_200_hi": {
+      "kind": "value",
+      "value": 9.011349097936717,
+      "rtol": 0.001
+    },
+    "mixed_R_lo": {
+      "kind": "value",
+      "value": 1.9893773219979418,
+      "rtol": 0.0001
+    },
+    "mixed_R_hi": {
+      "kind": "value",
+      "value": 1.9958308578821804,
+      "rtol": 0.0001
+    },
+    "mixed_gap_lo": {
+      "kind": "value",
+      "value": 3.536411700240984,
+      "rtol": 0.001
+    },
+    "mixed_gap_hi": {
+      "kind": "value",
+      "value": 5.024455810927384,
+      "rtol": 0.001
+    },
+    "scatter_lo": {
+      "kind": "value",
+      "value": 24.538506100079584,
+      "rtol": 0.001
+    },
+    "scatter_hi": {
+      "kind": "value",
+      "value": 54.8161192030514,
+      "rtol": 0.001
+    },
+    "c4_mean_usual": {
+      "kind": "bound",
+      "value": -0.07800077461222009,
+      "max": -0.06,
+      "basis": "chosen",
+      "note": "29 PRINTED conversions, 1.987"
+    },
+    "c4_mean_line": {
+      "kind": "bound",
+      "value": -0.0259965500169276,
+      "min": -0.05,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "29 PRINTED conversions, 2.00"
+    },
+    "low29_usual": {
+      "kind": "value",
+      "value": 0.07800077461222009,
+      "rtol": 0.0001
+    },
+    "low29_line": {
+      "kind": "value",
+      "value": 0.0259965500169276,
+      "rtol": 0.0001
+    },
+    "c4_rms_usual": {
+      "kind": "value",
+      "value": 0.09270691831556399,
+      "rtol": 0.0001
+    },
+    "c4_rms_line": {
+      "kind": "value",
+      "value": 0.05038953094570124,
+      "rtol": 0.0001
+    },
+    "c5_ratio": {
+      "kind": "bound",
+      "value": 1.839805145546267,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "rms with 1.987 over rms with 2.00, 29 PRINTED conversions"
+    },
+    "closer29": {
+      "kind": "exact",
+      "value": 25,
+      "margin": 0.0008137929226329499,
+      "min_margin": 0.0001,
+      "note": "of 29 runs closer with 2.00; margin relative"
+    },
+    "closer66": {
+      "kind": "exact",
+      "value": 58,
+      "margin": 0.0008137929226329499,
+      "min_margin": 0.0001,
+      "note": "of 66 runs closer with 2.00; 37 DIGITISED"
+    },
+    "conv37_usual": {
+      "kind": "value",
+      "value": -0.08562373313585998,
+      "rtol": 0.0001
+    },
+    "conv37_line": {
+      "kind": "value",
+      "value": -0.02247951410132195,
+      "rtol": 0.0001
+    },
+    "free66_usual": {
+      "kind": "value",
+      "value": 1.160732061309513,
+      "rtol": 0.0001
+    },
+    "free66_line": {
+      "kind": "value",
+      "value": 1.040298985860117,
+      "rtol": 0.0001
+    },
+    "free29_usual": {
+      "kind": "value",
+      "value": 1.2021660495336786,
+      "rtol": 0.0001
+    },
+    "free29_line": {
+      "kind": "value",
+      "value": 1.070633414021577,
+      "rtol": 0.0001
+    },
+    "free66_usual_rms": {
+      "kind": "value",
+      "value": 0.043187399747228954,
+      "rtol": 0.0001
+    },
+    "free66_line_rms": {
+      "kind": "value",
+      "value": 0.041614945806962414,
+      "rtol": 0.0001
+    },
+    "flip_K": {
+      "kind": "value",
+      "value": 2.002627973318614,
+      "rtol": 0.0001
+    },
+    "flip_k": {
+      "kind": "value",
+      "value": 1.130482524382311,
+      "rtol": 0.0001
+    },
+    "series_mean": {
+      "kind": "value",
+      "value": -0.024365115106633233,
+      "rtol": 0.0001
+    },
+    "series_se": {
+      "kind": "value",
+      "value": 0.007512990877041746,
+      "rtol": 0.0001
+    },
+    "series_285": {
+      "kind": "value",
+      "value": -0.08491125544559208,
+      "rtol": 0.0001
+    },
+    "r6_k": {
+      "kind": "value",
+      "value": 8155.0,
+      "rtol": 1e-09
+    },
+    "r6_K_A": {
+      "kind": "value",
+      "value": 2945.0,
+      "rtol": 1e-09
+    },
+    "r6_K_R": {
+      "kind": "value",
+      "value": 5535.0,
+      "rtol": 1e-09
+    },
+    "r6_K_S": {
+      "kind": "value",
+      "value": 3425.0,
+      "rtol": 1e-09
+    },
+    "r6_k_kJ": {
+      "kind": "value",
+      "value": 67.80444264979,
+      "rtol": 1e-06
+    },
+    "r6_K_A_kJ": {
+      "kind": "value",
+      "value": 24.486092410010002,
+      "rtol": 1e-06
+    },
+    "r6_K_R_kJ": {
+      "kind": "value",
+      "value": 46.02055059063,
+      "rtol": 1e-06
+    },
+    "r6_K_S_kJ": {
+      "kind": "value",
+      "value": 28.477034466650004,
+      "rtol": 1e-06
+    },
+    "k_low_min": {
+      "kind": "value",
+      "value": 0.09116309305101422,
+      "rtol": 1e-06
+    },
+    "k_low_max": {
+      "kind": "value",
+      "value": 0.10156664042196561,
+      "rtol": 1e-06
+    },
+    "ads_high_min": {
+      "kind": "value",
+      "value": 0.03512283653950088,
+      "rtol": 1e-06
+    },
+    "ads_high_max": {
+      "kind": "value",
+      "value": 0.07540063810066444,
+      "rtol": 1e-06
+    },
+    "catalyst": {
+      "kind": "value",
+      "value": 0.1086360363881218,
+      "rtol": 1e-06
+    },
+    "sens_min": {
+      "kind": "value",
+      "value": 14.610505948115234,
+      "rtol": 1e-06
+    },
+    "sens_max": {
+      "kind": "value",
+      "value": 16.37024249237193,
+      "rtol": 1e-06
+    },
+    "reuse_k_dev": {
+      "kind": "value",
+      "value": 0.16791131997960518,
+      "rtol": 1e-06
+    },
+    "c10_overlap": {
+      "kind": "bound",
+      "value": 22.0,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "of 24 rows with equal relative limits within rounding"
+    },
+    "c11_closer": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.1617949939191671,
+      "min_margin": 0.02,
+      "note": "of 6 temperatures, DIGITISED Fig. 5; margin in ln"
+    },
+    "fig5_k_dev": {
+      "kind": "value",
+      "value": 0.012825911943295853,
+      "rtol": 0.0001
+    },
+    "fig5_KA_dev": {
+      "kind": "value",
+      "value": 0.04171415308768367,
+      "rtol": 0.0001
+    },
+    "cov_k_lo": {
+      "kind": "value",
+      "value": 0.5498595395568965,
+      "rtol": 0.0001
+    },
+    "cov_k_hi": {
+      "kind": "value",
+      "value": 0.763592613360318,
+      "rtol": 0.0001
+    },
+    "cov_KA_lo": {
+      "kind": "value",
+      "value": 1.1903471429887837,
+      "rtol": 0.0001
+    },
+    "cov_KA_hi": {
+      "kind": "value",
+      "value": 1.302940707307235,
+      "rtol": 0.0001
+    },
+    "c12_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.7563705234159779,
+      "min_margin": 0.1,
+      "note": "of 3 temperatures; relative margin"
+    },
+    "c13_ratio": {
+      "kind": "bound",
+      "value": 1.3478886001564365,
+      "min": 1.15,
+      "basis": "chosen",
+      "note": "SSE three over two sites, all constants refitted; 37 conversions and 30 rates DIGITISED"
+    },
+    "c13_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.09093516879501151,
+      "min_margin": 0.02,
+      "note": "1 when the 95 % range of the free exponent holds 2 and ends below 3"
+    },
+    "c13_n": {
+      "kind": "value",
+      "value": 2.126496901997837,
+      "rtol": 0.001
+    },
+    "c13_half": {
+      "kind": "value",
+      "value": 0.21743207079284838,
+      "rtol": 0.01
+    },
+    "set_conv": {
+      "kind": "value",
+      "value": 1.1132178629522547,
+      "rtol": 0.001
+    },
+    "set_29": {
+      "kind": "value",
+      "value": 1.108573030809848,
+      "rtol": 0.001
+    },
+    "diss_66": {
+      "kind": "value",
+      "value": 1.971542218521921,
+      "rtol": 0.001
+    },
+    "diss_66_Kfree": {
+      "kind": "value",
+      "value": 1.2636635960995377,
+      "rtol": 0.001
+    },
+    "diss_43_Kfree": {
+      "kind": "value",
+      "value": 0.9340492571733481,
+      "rtol": 0.001
+    },
+    "other_laws_min": {
+      "kind": "value",
+      "value": 4.593926674047595,
+      "rtol": 0.001
+    },
+    "c14_fig5": {
+      "kind": "bound",
+      "value": 1.0487592324429325,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "rms of y, three over two sites, DIGITISED Fig. 5"
+    },
+    "c14_fig4": {
+      "kind": "bound",
+      "value": 0.933924654302507,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "rms of y, three over two sites, DIGITISED Fig. 4"
+    },
+    "ln_fig5": {
+      "kind": "value",
+      "value": 1.4123595068321,
+      "rtol": 0.0001
+    },
+    "ln_fig4": {
+      "kind": "value",
+      "value": 1.2368926723365268,
+      "rtol": 0.0001
+    },
+    "c7_max": {
+      "kind": "bound",
+      "value": 0.001995784323764349,
+      "max": 0.004,
+      "basis": "chosen",
+      "note": "21 points on the curves of Fig. 7, DIGITISED"
+    },
+    "c8_gap": {
+      "kind": "bound",
+      "value": 4.340939869884597e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "extrapolated pymrm against closed form, 66 runs, both constants"
+    },
+    "c9_order_min": {
+      "kind": "bound",
+      "value": 0.9744776138799108,
+      "min": 0.97,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "first order, self-convergence on three grids, lowest"
+    },
+    "c9_order_max": {
+      "kind": "bound",
+      "value": 0.9987850215098941,
+      "min": 0.97,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "first order, self-convergence on three grids, highest"
+    },
+    "c9_roundoff": {
+      "kind": "bound",
+      "value": 6.743834398064732e-11,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "companion of the orders: error of the identity over the smallest grid difference"
+    },
+    "identity": {
+      "kind": "bound",
+      "value": 3.1086244689504383e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "F_A + F_R = 1 on every face"
+    },
+    "march_gap": {
+      "kind": "bound",
+      "value": 1.31565295873326e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "march used in the refits against the closed form, 66 runs"
+    }
+  },
+  "quoted": {
+    "c1_closer": [
+      "11"
+    ],
+    "c1_outside_line": [
+      "3"
+    ],
+    "c15_best": [
+      "1.98"
+    ],
+    "c16_line_lo": [
+      "7.1"
+    ],
+    "c16_line_hi": [
+      "8.1"
+    ],
+    "k_low_min": [
+      "9 %"
+    ],
+    "k_low_max": [
+      "10 %"
+    ],
+    "c17_mean_200_lo": [
+      "7.1"
+    ],
+    "c17_mean_200_hi": [
+      "9.0"
+    ],
+    "mixed_mean_lo": [
+      "11.9"
+    ],
+    "mixed_mean_hi": [
+      "14.0"
+    ],
+    "low29_usual": [
+      "7.8 %"
+    ],
+    "low29_line": [
+      "2.6 %"
+    ],
+    "r6_k": [
+      "8155"
+    ],
+    "r6_K_A": [
+      "2945"
+    ],
+    "r6_K_R": [
+      "5535"
+    ],
+    "r6_K_S": [
+      "3425"
+    ]
+  },
+  "breaks": {
+    "c1_closer": [
+      "lines set against the cells of Table 2"
+    ],
+    "c1_inside_usual": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
+    "c1_inside_line": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
+    "c1_outside_line": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
+    "c2_min_ratio": [
+      "cells rounded to one decimal"
+    ],
+    "c2_max_ratio": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
+    "R_mean": [
+      "lines set against the cells of Table 2"
+    ],
+    "R_se": [
+      "lines set against the cells of Table 2"
+    ],
+    "R_min": [
+      "lines set against the cells of Table 2"
+    ],
+    "R_max": [
+      "lines set against the cells of Table 2"
+    ],
+    "R_corner_lo": [
+      "lines set against the cells of Table 2",
+      "cells rounded to one decimal"
+    ],
+    "R_ls_mean": [
+      "lines set against the cells of Table 2"
+    ],
+    "R_ls_se": [
+      "lines set against the cells of Table 2"
+    ],
+    "slope_min": [
+      "lines set against the cells of Table 2"
+    ],
+    "slope_max": [
+      "lines set against the cells of Table 2"
+    ],
+    "slope_rms_usual": [
+      "lines set against the cells of Table 2"
+    ],
+    "slope_rms_line": [
+      "lines set against the cells of Table 2"
+    ],
+    "c3_min": [
+      "ordinate of Fig. 6 read 10 px off"
+    ],
+    "c3_max": [
+      "ordinate of Fig. 6 read 10 px off"
+    ],
+    "c15_best": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c15_gap_198": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c15_gap_200": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c15_gap_1987": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c15_mean_200": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c16_mean_198": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs",
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c16_mean_200": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs",
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c16_line_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c16_line_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs",
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c16_share_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c16_share_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs",
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c17_max_R": [
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "c17_min_R": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "c17_min_gap_200": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "c17_pairs_min": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c17_pairs_max_R": [
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "loo_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "loo_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "rival_fk_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "rival_fk_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "rival_shift_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "rival_shift_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_mean_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_mean_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "c17_mean_200_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "c17_mean_200_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "mixed_R_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_R_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_gap_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "mixed_gap_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6",
+      "k line of eq. (16) with intercept 16.14 in the 16 pairs"
+    ],
+    "scatter_lo": [
+      "intercept of k 16.35 instead of 16.25, Table 6"
+    ],
+    "scatter_hi": [
+      "intercept of k 16.35 instead of 16.25, Table 6"
+    ],
+    "closer29": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "closer66": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "conv37_usual": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "conv37_line": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "free66_usual": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "free66_line": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "free29_usual": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "free29_line": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "free66_usual_rms": [
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "free66_line_rms": [
+      "intercept of K_A -5.97 instead of -6.40"
+    ],
+    "flip_K": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "flip_k": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "series_mean": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "series_se": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "series_285": [
+      "intercept of K_A -5.97 instead of -6.40",
+      "intercept of k 16.36, conversions"
+    ],
+    "c4_mean_usual": [
+      "intercept of k 16.36, conversions"
+    ],
+    "c4_mean_line": [
+      "intercept of k 16.36, conversions"
+    ],
+    "low29_usual": [
+      "intercept of k 16.36, conversions"
+    ],
+    "low29_line": [
+      "intercept of k 16.36, conversions"
+    ],
+    "c4_rms_usual": [
+      "intercept of k 16.36, conversions"
+    ],
+    "c4_rms_line": [
+      "intercept of k 16.36, conversions"
+    ],
+    "c5_ratio": [
+      "intercept of k 16.36, conversions"
+    ],
+    "r6_k": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_K_A": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_K_R": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_K_S": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_k_kJ": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_K_A_kJ": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_K_R_kJ": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "r6_K_S_kJ": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "k_low_min": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "k_low_max": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "ads_high_min": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "ads_high_max": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "catalyst": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "sens_min": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "sens_max": [
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "reuse_k_dev": [
+      "intercept of k 16.36, conversions",
+      "2.00 replaced by 1.987 in the restatement"
+    ],
+    "c10_overlap": [
+      "limits of K_A times the covariance factor"
+    ],
+    "c11_closer": [
+      "2 degrees of freedom instead of 3",
+      "Table 1 regression without the 10 atm point"
+    ],
+    "fig5_k_dev": [
+      "Table 1 regression without the 10 atm point"
+    ],
+    "fig5_KA_dev": [
+      "Table 1 regression without the 10 atm point"
+    ],
+    "cov_k_lo": [
+      "Table 1 regression without the 10 atm point"
+    ],
+    "cov_k_hi": [
+      "Table 1 regression without the 10 atm point"
+    ],
+    "cov_KA_lo": [
+      "Table 1 regression without the 10 atm point"
+    ],
+    "cov_KA_hi": [
+      "Table 1 regression without the 10 atm point"
+    ],
+    "c12_count": [
+      "F of Table 3 read as thousands"
+    ],
+    "c13_ratio": [
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c13_holds": [
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c13_n": [
+      "ordinate of Fig. 5 read without its square root",
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "c13_half": [
+      "ordinate of Fig. 5 read without its square root",
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "other_laws_min": [
+      "ordinate of Fig. 5 read without its square root"
+    ],
+    "c14_fig5": [
+      "ordinate of Fig. 5 read without its square root",
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "c14_fig4": [
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "ln_fig5": [
+      "ordinate of Fig. 5 read without its square root",
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "ln_fig4": [
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "march_gap": [
+      "refit march with 3 steps instead of 12"
+    ],
+    "set_conv": [
+      "refits without the reverse reaction"
+    ],
+    "set_29": [
+      "refits without the reverse reaction"
+    ],
+    "diss_66": [
+      "initial rates at 10 atm 20 % higher",
+      "refits without the reverse reaction"
+    ],
+    "diss_66_Kfree": [
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "diss_43_Kfree": [
+      "initial rates at 10 atm 20 % higher"
+    ],
+    "c7_max": [
+      "Fig. 7 with K times 1.5",
+      "Fig. 7 with K_A = 0.55"
+    ],
+    "c8_gap": [
+      "water ratio 0.165 in the pymrm route only",
+      "finest grid 3 times the coarse one, taken for 4 times",
+      "0.9 acetaldehyde per ethanol in the pymrm route"
+    ],
+    "c9_order_min": [
+      "finest grid 3 times the coarse one, taken for 4 times"
+    ],
+    "c9_order_max": [
+      "finest grid 3 times the coarse one, taken for 4 times"
+    ],
+    "c9_roundoff": [
+      "0.9 acetaldehyde per ethanol in the pymrm route"
+    ],
+    "identity": [
+      "0.9 acetaldehyde per ethanol in the pymrm route"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  }
+}
