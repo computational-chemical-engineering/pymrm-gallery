@@ -15,9 +15,10 @@ Raschig rings from 90 psig one section is
 0.332 % <!-- claim: two_phase_recipe_rel_error_4ft --> wrong in the pressure drop over 4 ft and
 1 % wrong at 5.60 <!-- claim: two_phase_recipe_1pct_length_ft --> ft. The 1 % length shrinks
 with the inlet pressure: with each of the paper's six two-phase runs started at its
-own average pressure it lies between 3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> and
-24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> ft. All of this is small beside the correlation itself, whose printed
-standard deviation is 13 % in the friction loss of nonfoaming systems. The authors'
+mid-column pressure it lies between 3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> and
+24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> ft, though 4 <!-- claim: own_pressure_beds_ending_below_atmosphere --> of these 6 beds
+would end at less than atmospheric pressure. All of this is small beside the correlation itself, whose printed
+standard deviation is 13 % in the friction loss of systems that do not foam or have a foam breaker added. The authors'
 own worked example (Table 3 to Table 4) is redone cell by cell and closes on seven
 of its eight runs, not on run 5.
 
@@ -54,7 +55,8 @@ redone cell by cell.
 | average-pressure claim, one phase, horizontal | exact: proved, and at round-off on the page (below 1e-11 <!-- claim: gas_horizontal_arith_mean_max_rel_error -->) |
 | the same with the geometric mean of the same terminals | 1.12e-05 <!-- claim: gas_horizontal_geom_mean_max_rel_error --> |
 | one-section recipe over a 4 ft bed from 90 psig, two phases | 0.332 % <!-- claim: two_phase_recipe_rel_error_4ft --> on the pressure drop |
-| bed length at which it reaches 1 %, **root-found**, each two-phase run started at its own average pressure in Table 3 | 3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> ft (run 63), 3.4 <!-- claim: one_section_1pct_own_pressure_run28_ft --> (28), 5.0 <!-- claim: one_section_1pct_own_pressure_run57_ft --> (57), 5.1 <!-- claim: one_section_1pct_own_pressure_run90_ft --> (90), 6.0 <!-- claim: one_section_1pct_own_pressure_run23_ft --> (23), 24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> (86); 5 <!-- claim: one_section_1pct_own_pressure_runs_inside_column --> of the 6 inside the 7 ft column |
+| bed length at which it reaches 1 %, **root-found**, each two-phase run started at its own average pressure in Table 3, read here as the pressure in the middle of the column (the taps are in its central portion, book p. 234; Table 3 prints no inlet pressure) | 3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> ft (run 63), 3.4 <!-- claim: one_section_1pct_own_pressure_run28_ft --> (28), 5.0 <!-- claim: one_section_1pct_own_pressure_run57_ft --> (57), 5.1 <!-- claim: one_section_1pct_own_pressure_run90_ft --> (90), 6.0 <!-- claim: one_section_1pct_own_pressure_run23_ft --> (23), 24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> (86); the last 4 <!-- claim: own_pressure_beds_ending_below_atmosphere --> end at less than atmospheric pressure: 13.8 <!-- claim: own_pressure_bed_outlet_psia_run57 --> psia (57), 8.0 <!-- claim: own_pressure_bed_outlet_psia_run90 --> (90), 12.2 <!-- claim: own_pressure_bed_outlet_psia_run23 --> (23), 6.3 <!-- claim: own_pressure_bed_outlet_psia_run86 --> (86) |
+| one section over a 7 ft bed whose end pressures average to Table 3's value | 2.3 <!-- claim: one_section_7ft_centred_error_pct_run63 --> % (run 63), 1.7 <!-- claim: one_section_7ft_centred_error_pct_run28 --> (28), 0.64 <!-- claim: one_section_7ft_centred_error_pct_run57 --> (57), 0.50 <!-- claim: one_section_7ft_centred_error_pct_run23 --> (23), 0.34 <!-- claim: one_section_7ft_centred_error_pct_run90 --> (90), 0.01 <!-- claim: one_section_7ft_centred_error_pct_run86 --> (86); 2 <!-- claim: one_section_7ft_centred_runs_above_1pct --> of the 6 more than 1 % wrong |
 | the same length from the 90 psig equipment limit, run 63 (largest friction loss) | 5.6012 <!-- claim: two_phase_recipe_1pct_length_ft --> ft |
 | the other two-phase rows from 90 psig | up to 466.9537 <!-- claim: two_phase_recipe_1pct_length_max_ft --> ft; 1 <!-- claim: two_phase_recipe_1pct_runs_inside_experimental_column --> of the 6 inside the 7 ft column |
 | the same lengths by quadrature instead of pymrm | equal to below 1e-5 <!-- claim: one_section_1pct_lengths_fv_vs_quadrature_rel --> |
@@ -102,7 +104,7 @@ is worth 7.15 <!-- claim: eq23_fig7_constant_worth_pct --> % in R_l. Against the
 six Table 4 rows inside the declared range the Figure 7 reading is better in
 r.m.s. (18.33 <!-- claim: eq23_fig7_rms_dev_pct --> % against
 19.55 <!-- claim: eq23_rms_dev_pct --> %) and worse on the paper's own "within
-20 %" count. The drawn curves decide it as far as they can be read: the paper says
+20 %" count. The drawn curves decide the constant term as far as they can be read: the paper says
 they were constructed from these equations, and at χ = 1 the liquid-saturation
 curves of Figures 3, 5 and 7 pass through log₁₀ R_l =
 -0.745 <!-- claim: eq23_drawn_curve_log_at_chi1 --> in the mean. Over χ = 1 and 10 they lie
@@ -142,8 +144,9 @@ measurement. Run 63 gives the shortest 1 % length of the six at the 90 psig
 equipment limit; a lower inlet pressure gives a shorter one
 (3.4 <!-- claim: one_section_1pct_own_pressure_run28_ft --> ft for run 28 from its 30 psig). The price of the shortcut does not
 need pymrm: a quadrature gives the same numbers. The correlations hold for
-**nonfoaming systems only**: for foaming ones the paper finds the two-phase
-parameter up to five times the predicted value (book p. 238).
+**nonfoaming systems, or foaming ones with a foam breaker added**: for foaming ones
+without it the paper finds the two-phase parameter up to five times the predicted
+value (book p. 238).
 
 ## Rebuilding the page
 
@@ -177,19 +180,20 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.1-larkins-two-p
   fallback of the first correction, so no row could move it then; with the
   root found by `brentq` a looser root tolerance moves it. Every claim now has
   a break row that fails its check.
-- 2026-12-22: stated "run 63
+- 2026-12-23: stated "run 63
   is the extreme row, so the 1 % length is a worst case." It is the shortest of the
   six only when all start at the 90 psig equipment limit. The length falls with the
   inlet pressure: from their own average pressures the six runs reach 1 % at
-  3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> to 24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> ft, and
-  5 <!-- claim: one_section_1pct_own_pressure_runs_inside_column --> of the 6 inside the 7 ft
-  column.
-- 2026-12-22: stated that pymrm prices the shortcut ("solves the column with pymrm to
+  3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> to 24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> ft,
+  4 <!-- claim: own_pressure_beds_ending_below_atmosphere --> of them (runs 57, 23, 90 and 86) only with an outlet at less than atmospheric pressure.
+  The same README also counted the lengths from 90 psig "inside the 40 ft reactor"; that
+  count is dropped, because 90 psig is not that reactor's inlet pressure.
+- 2026-12-23: stated that pymrm prices the shortcut ("solves the column with pymrm to
   price the shortcut the paper's design procedure rests on"), while every recipe
   error and 1 % length was measured against an adaptive quadrature. They are measured
   against the pymrm column, extrapolated from three grids, and the quadrature is the
   check; every printed digit is the same by both routes
   (below 1e-5 <!-- claim: one_section_1pct_lengths_fv_vs_quadrature_rel --> apart).
-- 2026-12-22: stated that "the page adopts neither" constant of Eq. (23) and that the
+- 2026-12-23: stated that "the page adopts neither" constant of Eq. (23) and that the
   paper's printed data cannot settle it. The column uses the typeset one, and the
   curves drawn in Figures 3, 5 and 7 favour the one inside Figure 7.

@@ -609,10 +609,66 @@
       "value": 5.105867344612392,
       "rtol": 0.001
     },
-    "one_section_1pct_own_pressure_runs_inside_column": {
+    "one_section_7ft_centred_error_pct_run23": {
+      "kind": "value",
+      "value": 0.5028202045313932,
+      "rtol": 0.001
+    },
+    "one_section_7ft_centred_error_pct_run28": {
+      "kind": "value",
+      "value": 1.6699819333145116,
+      "rtol": 0.001
+    },
+    "one_section_7ft_centred_error_pct_run57": {
+      "kind": "value",
+      "value": 0.6402819540458279,
+      "rtol": 0.001
+    },
+    "one_section_7ft_centred_error_pct_run63": {
+      "kind": "value",
+      "value": 2.331383372365303,
+      "rtol": 0.001
+    },
+    "one_section_7ft_centred_error_pct_run86": {
+      "kind": "value",
+      "value": 0.010428898803390919,
+      "rtol": 0.001
+    },
+    "one_section_7ft_centred_error_pct_run90": {
+      "kind": "value",
+      "value": 0.3382686005824325,
+      "rtol": 0.001
+    },
+    "own_pressure_bed_outlet_psia_run57": {
+      "kind": "value",
+      "value": 13.80890054280404,
+      "rtol": 0.001
+    },
+    "own_pressure_bed_outlet_psia_run23": {
+      "kind": "value",
+      "value": 12.246517285847341,
+      "rtol": 0.001
+    },
+    "own_pressure_bed_outlet_psia_run90": {
+      "kind": "value",
+      "value": 8.029975547007021,
+      "rtol": 0.001
+    },
+    "own_pressure_bed_outlet_psia_run86": {
+      "kind": "value",
+      "value": 6.28413078035271,
+      "rtol": 0.001
+    },
+    "one_section_7ft_centred_runs_above_1pct": {
       "kind": "exact",
-      "value": 5,
-      "margin": 0.14679117732651342,
+      "value": 2,
+      "margin": 0.3597180459541721,
+      "min_margin": 0.02
+    },
+    "own_pressure_beds_ending_below_atmosphere": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0603633272452341,
       "min_margin": 0.02
     },
     "drop_4ft_scatter_high_psi": {
@@ -867,9 +923,32 @@
       "24",
       "24"
     ],
-    "one_section_1pct_own_pressure_runs_inside_column": [
-      "5",
-      "5"
+    "own_pressure_bed_outlet_psia_run57": [
+      "13.8"
+    ],
+    "own_pressure_bed_outlet_psia_run23": [
+      "12.2"
+    ],
+    "own_pressure_bed_outlet_psia_run90": [
+      "8.0"
+    ],
+    "own_pressure_bed_outlet_psia_run86": [
+      "6.3"
+    ],
+    "one_section_7ft_centred_error_pct_run63": [
+      "2.3",
+      "2.3"
+    ],
+    "one_section_7ft_centred_error_pct_run28": [
+      "1.7",
+      "1.7"
+    ],
+    "one_section_7ft_centred_error_pct_run57": [
+      "0.64"
+    ],
+    "one_section_7ft_centred_runs_above_1pct": [
+      "2",
+      "2"
     ],
     "one_section_1pct_length_scatter_short_ft": [
       "4.95",
@@ -1634,7 +1713,42 @@
     "one_section_1pct_own_pressure_run90_ft": [
       "the section evaluated at its inlet pressure, not the mean of its terminals"
     ],
-    "one_section_1pct_own_pressure_runs_inside_column": [
+    "one_section_7ft_centred_error_pct_run23": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_7ft_centred_error_pct_run28": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_7ft_centred_error_pct_run57": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_7ft_centred_error_pct_run63": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "one_section_7ft_centred_error_pct_run86": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals",
+      "Table 3 average pressure of run 86 read as 8.22 (printed 2.82)"
+    ],
+    "one_section_7ft_centred_error_pct_run90": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "own_pressure_bed_outlet_psia_run57": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "own_pressure_bed_outlet_psia_run23": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "own_pressure_bed_outlet_psia_run90": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "own_pressure_bed_outlet_psia_run86": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals",
+      "Table 3 average pressure of run 86 read as 8.22 (printed 2.82)"
+    ],
+    "one_section_7ft_centred_runs_above_1pct": [
+      "the section evaluated at its inlet pressure, not the mean of its terminals"
+    ],
+    "own_pressure_beds_ending_below_atmosphere": [
       "the section evaluated at its inlet pressure, not the mean of its terminals"
     ],
     "drop_4ft_scatter_high_psi": [

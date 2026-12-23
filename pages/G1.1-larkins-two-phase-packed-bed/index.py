@@ -33,9 +33,10 @@
 # water on 3/8-in. Raschig rings from 90 psig one section is 0.332 % wrong in the
 # pressure drop over 4 ft and 1 % wrong at 5.60 ft. The 1 % length shrinks with the
 # inlet pressure: with each of the paper's six two-phase runs started at its own
-# average pressure it lies between 3.1 and 24 ft. All of this is small beside the
+# mid-column pressure it lies between 3.1 and 24 ft, though four of these six beds
+# would end below atmospheric pressure. All of this is small beside the
 # correlation itself, whose printed standard deviation is 13 % in the friction loss
-# of nonfoaming systems. The authors' own worked example (Table 3 to Table 4) is
+# of systems that do not foam or have a foam breaker added. The authors' own worked example (Table 3 to Table 4) is
 # redone cell by cell and closes on seven of its eight runs, not on run 5.
 
 # %%
@@ -1119,7 +1120,7 @@ print(f"Eq. (22): maximum {S['eq22_max_parameter']:.6f} at chi = {S['eq22_argmax
 # and a break row moves it.
 #
 # **The length depends on the inlet pressure as much as on the run.** 90 psig is
-# the highest pressure the equipment allows and most runs were far below it. The
+# the highest pressure the equipment allows and all runs of Table 3 but run 63 were far below it. The
 # main table therefore starts each two-phase run at its own average pressure in
 # Table 3 (the inlet itself is not printed and was higher), and the same rows from
 # 90 psig stand beside it as the upper extreme. At 90 psig the 1 % length of run 63
@@ -1238,14 +1239,36 @@ def own_pressure(cfg, run):
     return float(cfg.t3.average_pressure_psig[cfg.t3.run == run].iloc[0]) + cfg.m.p_atm
 
 
+def _outlet_or_zero(col, p_in, length):
+    """Outlet pressure by quadrature; zero when the bed is as long as the pressure allows."""
+    if length >= choking_length(col, p_in):
+        return 0.0
+    return quad_outlet(col, p_in, length)
+
+
 def block_own(cfg):
-    """The 1 % length of every two-phase row from its own average pressure."""
-    lens = {r: one_pct_length(cfg, run_column(cfg, r), own_pressure(cfg, r))
-            for r in TWO_PHASE_RUNS}
+    """The 1 % length of every two-phase row from its own average pressure.
+
+    Table 3's pressure is read as the middle of the column, so the 7 ft bed of
+    the paper is also run with end pressures that average to it, and the beds
+    started at it end at the outlets returned for the runs that fall below 1 atm.
+    """
+    L7, p_atm = KV["experimental_column_length"], cfg.m.p_atm
+    lens, err7, outs = {}, {}, {}
+    for r in TWO_PHASE_RUNS:
+        c, pav = run_column(cfg, r), own_pressure(cfg, r)
+        lens[r] = one_pct_length(cfg, c, pav)
+        outs[r] = float(quad_outlet(c, pav, lens[r]))
+        p_in = brentq(lambda p: 0.5 * (p + _outlet_or_zero(c, p, L7)) - pav, pav, 4.0 * pav)
+        err7[r] = 100.0 * recipe_error(c, p_in, L7, 1, rule=cfg.mean_rule,
+                                       reference=cfg.reference)
     out = {f"one_section_1pct_own_pressure_run{r}_ft": float(v) for r, v in lens.items()}
-    out["one_section_1pct_own_pressure_runs_inside_column"] = int(
-        np.sum(np.array(list(lens.values())) <= KV["experimental_column_length"]))
-    return {**out, "_lens": lens}
+    out.update({f"one_section_7ft_centred_error_pct_run{r}": float(v) for r, v in err7.items()})
+    out.update({f"own_pressure_bed_outlet_psia_run{r}": outs[r] for r in (57, 23, 90, 86)})
+    out["one_section_7ft_centred_runs_above_1pct"] = int(np.sum(np.array(list(err7.values())) > 1.0))
+    out["own_pressure_beds_ending_below_atmosphere"] = int(
+        np.sum(np.array(list(outs.values())) < p_atm))
+    return {**out, "_lens": lens, "_err7": err7, "_outs": outs}
 
 
 def block_spread(cfg):
@@ -1314,6 +1337,8 @@ spread = pd.DataFrame(
          for r in SPR["_lens"]],
      "1 % length from 90 psig, ft": [round(v, 2) for v in SPR["_lens"].values()]}
 ).sort_values("1 % length from it, ft").reset_index(drop=True)
+BELOW_ATM = ", ".join(f"{OWN['_outs'][r]:.1f}" for r in sorted(OWN["_outs"], key=OWN["_outs"].get)
+                      if OWN["_outs"][r] < BASE.m.p_atm)
 print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.ft.min) water,"
       f" {col.Gg:.2f} air) at {col.TF:.0f} F, inlet {KV['equipment_pressure_limit']:.0f} psig ="
       f" {PIN:.3f} psia\n"
@@ -1334,9 +1359,15 @@ print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.f
       f"Run {BASE.demo_run} prints Table 4's largest delta_lg,"
       f" {T4.delta_lg_psi_per_ft.max():.4f} lb/sq.in./ft. The same root-find over every"
       f" two-phase row, from its own average pressure and from 90 psig:\n{spread.to_string(index=False)}\n"
-      f"  from their own average pressures {OWN['one_section_1pct_own_pressure_runs_inside_column']}"
-      f" of {len(OWN['_lens'])} fall inside the {KV['experimental_column_length']:.0f}-ft column"
-      f" (book p. 232); from 90 psig {SPR['two_phase_recipe_1pct_runs_inside_experimental_column']},"
+      f"  from their own average pressures the beds of {OWN['own_pressure_beds_ending_below_atmosphere']}"
+      f" of {len(OWN['_lens'])} runs end below atmospheric pressure, at"
+      f" {BELOW_ATM} psia;"
+      f" in a {KV['experimental_column_length']:.0f}-ft bed whose end pressures average to Table 3's"
+      f" value one section is wrong by"
+      f" {', '.join(f'{v:.2f} % (run {r})' for r, v in OWN['_err7'].items())}, so"
+      f" {OWN['one_section_7ft_centred_runs_above_1pct']} of {len(OWN['_err7'])} exceed 1 %;"
+      f" from 90 psig {SPR['two_phase_recipe_1pct_runs_inside_experimental_column']} of the lengths"
+      f" fall inside the {KV['experimental_column_length']:.0f}-ft column (book p. 232),"
       f" and the lengths run from {SPR['two_phase_recipe_1pct_length_min_ft']:.4f} to"
       f" {SPR['two_phase_recipe_1pct_length_max_ft']:.4f} ft\n"
       "  the twelve lengths by quadrature instead of pymrm: below 1e-5 relative (here"
@@ -1361,8 +1392,14 @@ print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.f
 # two-phase correlation in the loop, one section over 4 ft is 0.332 % wrong and
 # the error reaches 1 % at 5.6012 ft on run 63, from 90 psig. Started from its own
 # average pressure in Table 3, each two-phase run gets there sooner: at 3.1 ft (run
-# 63), 3.4 (run 28), 5.0 (run 57), 5.1 (run 90), 6.0 (run 23) and 24 ft (run 86), so
-# 5 of the 6 lie inside the 7-ft column. Over these beds $\chi$ stays inside the
+# 63), 3.4 (run 28), 5.0 (run 57), 5.1 (run 90), 6.0 (run 23) and 24 ft (run 86).
+# Table 3 does not print inlet pressures; this page reads the printed average as the
+# pressure in the middle of the column (the two taps are in its central portion, book
+# p. 234), so these are not the inlet pressures of the runs, and the beds of runs 57,
+# 23, 90 and 86 would end below atmospheric pressure (13.8, 12.2, 8.0 and 6.3 psia).
+# In a 7-ft bed whose two end pressures average to the printed value, one section is
+# more than 1 % wrong for 2 of the 6 runs: 2.3 % for run 63 and 1.7 % for run 28, and
+# at most 0.64 % for the others. Over these beds $\chi$ stays inside the
 # declared range of Eq. (23), except at the end of run 90's. From 90 psig the same six run from 5.6012 ft
 # to 466.9537 ft, and only 1 lies inside it. The pressure reaches zero at 8.0627 ft
 # for run 63 from 90 psig; Eq. (5) has no kinetic term, so this is an upper limit to
@@ -1695,9 +1732,11 @@ for name, x in ALL.items():
     elif name == "one_section_1pct_lengths_fv_vs_quadrature_rel":
         claims.bound(name, x, max=1e-5, basis="theory",
                      note="the 1 % lengths by pymrm (O(h^3) reference) and by quadrature")
-    elif name == "one_section_1pct_own_pressure_runs_inside_column":
-        claims.count(name, list(OWN["_lens"].values()), KV["experimental_column_length"],
-                     above=False, min_margin=0.02)
+    elif name == "one_section_7ft_centred_runs_above_1pct":
+        claims.count(name, list(OWN["_err7"].values()), 1.0, min_margin=0.02)
+    elif name == "own_pressure_beds_ending_below_atmosphere":
+        claims.count(name, list(OWN["_outs"].values()), BASE.m.p_atm, above=False,
+                     min_margin=0.02)
     else:
         # deterministic arithmetic, root-finds and grid errors: spread below 1e-12
         claims.value(name, x, rtol=1e-3)
@@ -1910,8 +1949,8 @@ print("\n".join(lines))
 # scale; the difference is a transposition. Figures 3, 5 and 6 carry the same
 # curves but print only the labels "EQUATION (22)" and "EQUATION (23)" beside
 # them, not the coefficients (each was cropped and read), so Figure 7 is the only
-# second printing of either equation in the paper. **The drawn curves decide it as
-# far as they can be read.** The paper says that the curves of Figures 3, 5, 6 and 7
+# second printing of either equation in the paper. **The drawn curves decide the
+# constant term as far as they can be read.** The paper says that the curves of Figures 3, 5, 6 and 7
 # were constructed from these equations; at $\chi$ = 1 the three liquid-saturation
 # curves pass through $\log_{10} R_l$ = -0.756, -0.745 and -0.734, each read to about
 # 0.01, around the constant printed in Figure 7. At $\chi$ = 0.1 they lie 0.058 decade
@@ -1997,7 +2036,7 @@ print("\n".join(lines))
 # | Change | Where |
 # |---|---|
 # | A different packing | `alpha`, `beta`, `eps`, `s_surf` of `Larkins` (`Larkins.from_constants(KV, alpha=..., ...)`); book p. 236 prints (118.2, 1.0) for 3/8-in. spheres (Figure 2 prints 118.5) and Ergun's own (150, 1.75) for cylinders, **neither of which any printed data on this page exercises**. Measure the single-phase loss of your own bed: the paper finds friction losses "varying by as much as 50%" at the same porosity (p. 236). Small packing makes foaming worse (p. 238, and the next row) |
-# | A different gas-liquid system | `rho_w`, `rho_air_ref`, `t_air_ref` and the air viscosity (`mu_air_mode="table2"` with `mu_air_table2`, or your own `mu_air_line`); Table 2 carries eleven fluids. **Nonfoaming systems only**: for foaming ones the paper finds the two-phase parameter "as much as five times" the predicted value (p. 238), and its Table 1 marks the 0.5 % methylcellulose, the soap solution and, at high rates, kerosene as severe foamers |
+# | A different gas-liquid system | `rho_w`, `rho_air_ref`, `t_air_ref` and the air viscosity (`mu_air_mode="table2"` with `mu_air_table2`, or your own `mu_air_line`); Table 2 carries eleven fluids. **Nonfoaming systems, or foaming ones with a foam breaker added**: for foaming ones without it the paper finds the two-phase parameter "as much as five times" the predicted value (p. 238), and its Table 1 marks the 0.5 % methylcellulose, the soap solution and, at high rates, kerosene as severe foamers |
 # | Horizontal flow | `Larkins.from_constants(KV, gravity=False)` drops the static head (expected by the paper to hold for true concurrent flow, p. 238; not tested there or here) |
 # | Upflow | the static head opposes the flow: change the sign of the $\rho_m$ term in `Column.dPdz` (with $z$ along the flow; the same expectation, also untested) |
 # | Another inlet pressure or bed length | `threshold_length(col, p_in, reference=fv_richardson_outlet)` gives the 1 % length in ft, `recipe_error(col, p_in, length, n_sections)` the error of a given sectioning (a fraction), with `col = Column(m, Gl, Gg, TF, mu_l)` and `p_in` in psia |
@@ -2090,7 +2129,14 @@ for lit, name in [
     ("5.1", "one_section_1pct_own_pressure_run90_ft"),
     ("6.0", "one_section_1pct_own_pressure_run23_ft"),
     ("24", "one_section_1pct_own_pressure_run86_ft"),
-    ("5", "one_section_1pct_own_pressure_runs_inside_column"),
+    ("13.8", "own_pressure_bed_outlet_psia_run57"),
+    ("12.2", "own_pressure_bed_outlet_psia_run23"),
+    ("8.0", "own_pressure_bed_outlet_psia_run90"),
+    ("6.3", "own_pressure_bed_outlet_psia_run86"),
+    ("2.3", "one_section_7ft_centred_error_pct_run63"),
+    ("1.7", "one_section_7ft_centred_error_pct_run28"),
+    ("0.64", "one_section_7ft_centred_error_pct_run57"),
+    ("2", "one_section_7ft_centred_runs_above_1pct"),
     ("4.95", "one_section_1pct_length_scatter_short_ft"),
     ("6.34", "one_section_1pct_length_scatter_long_ft"),
     ("35.1", "drop_4ft_scatter_low_psi"), ("46.1", "drop_4ft_scatter_high_psi"),
@@ -2155,7 +2201,9 @@ for lit, name in [
     ("5.1", "one_section_1pct_own_pressure_run90_ft"),
     ("6.0", "one_section_1pct_own_pressure_run23_ft"),
     ("24", "one_section_1pct_own_pressure_run86_ft"),
-    ("5", "one_section_1pct_own_pressure_runs_inside_column"),
+    ("2.3", "one_section_7ft_centred_error_pct_run63"),
+    ("1.7", "one_section_7ft_centred_error_pct_run28"),
+    ("2", "one_section_7ft_centred_runs_above_1pct"),
     ("4.95", "one_section_1pct_length_scatter_short_ft"),
     ("6.34", "one_section_1pct_length_scatter_long_ft"),
     ("35.1", "drop_4ft_scatter_low_psi"), ("46.1", "drop_4ft_scatter_high_psi"),
