@@ -1050,7 +1050,7 @@ def study_onechange(cfg, data):
     m, sc = cfg.mn, _sc(cfg.mn, cfg.pr, a, b)
     own = (sc["th"], sc["tc"], sc["ta"])
     runs = dict(cool_only=(own[0], LONGER[1], own[2]), cool_long=(own[0], COOL_LONG, own[2]),
-                ads_only=(own[0], own[1], LONGER[2]), long=LONGER)
+                ads_only=(own[0], own[1], LONGER[2]), both=(own[0], LONGER[1], LONGER[2]), long=LONGER)
     out = dict(own_times=own, sc_Mn_e=sc["e"])
     for tag, t in runs.items():
         d = _cycle(m, cfg.pr, a, t, cfg.N, start=(m, cfg.pr, a, own, cfg.N))
@@ -1060,8 +1060,18 @@ def study_onechange(cfg, data):
 
 
 def study_othersteps(cfg, data):
-    """R4: the step of MOF-Fe and of MOF-Zn moved as that of MOF-Mn is; the highest f over the margins run."""
-    out = {}
+    """R4: the step of MOF-Fe and of MOF-Zn moved as that of MOF-Mn is, and two other feed compositions.
+
+    For a feed composition the step is placed at the feed pressure; ``feed`` holds the margin for f = 0.8 and the fit.
+    """
+    out = dict(feed={})
+    for y, lo, hi in ((0.06, 24.0, 36.0), (0.18, 49.0, 63.0)):
+        p = replace(cfg.pr, y_F=y)
+        mat = lambda q: cfg.mn.with_step_at(p.T_cool + float(q), p=y * p.P)                  # noqa: B023, E731
+        r = find_roots(lambda q: adsorption(mat(q), p, *R4_T)["f"] - 0.8, lo, hi, n_scan=2, xtol=0.1)["roots"]    # noqa: B023
+        if len(r) != 1:
+            raise RuntimeError(f"feed composition {y}: {len(r)} roots")
+        out["feed"][y] = r[0], 45.0 * (p.dT_star(cfg.mn) / 56.0)**0.6
     for tag, key in (("fe", "Fe"), ("zn", "Zn")):
         out[f"{tag}_step_max"] = max(step_run(cfg, float(x), mat=cfg.mat(key))["f"] for x in OTHER_X)
     return out

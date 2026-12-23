@@ -26,7 +26,7 @@ conditions: "Detailed column model of the paper at step times it does not print;
 columns:
   - {name: productivity_kg_m3_h, unit: kg/(m3 h), description: "productivity"}
   - {name: e_tot_MJ_kg, unit: MJ/kg, description: "specific thermal energy, drying included"}
-use: "DIGITISED: context for the cycle with longer cooling (R6); not scored."
+use: "DIGITISED: context for the cycle with changed step times (R6); not scored."
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -7688,7 +7688,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -7747,7 +7747,7 @@ models:
     predicts: [roots omega and states of the h-transformation, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -7888,7 +7888,7 @@ models:
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
         worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
         prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
-    related: [J1.9, J1.10, J1.5]
+    related: [J1.9, J1.10, J1.5, J1.26]
 
   - id: J1.13
     slug: smb-triangle-theory
@@ -7933,7 +7933,7 @@ models:
           Separation Science and Technology 27, 1889 (1992)"
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
-    related: [J1.9, J1.11, J1.10, A2.4, J1.1]
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1, J1.26]
 
   - id: J1.26
     slug: tsa-step-isotherm-shortcut

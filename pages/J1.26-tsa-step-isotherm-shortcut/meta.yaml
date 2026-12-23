@@ -64,4 +64,5 @@ caveats: >
   The gas heat capacity is not printed and is CHOSEN. The bed pressure (1.0 bar, the atmospheric level of both papers) and
   the pressure of the feed flux are readings of the text; the page runs the alternatives. The void fraction follows from
   the printed densities. The constant printed heat of adsorption is smaller than the isosteric heat of the same isotherm
-  at the step. No detailed run of the papers is reproduced: Hefti et al. do not print their step times. No experiment is used.
+  at the step. No detailed run of the papers is reproduced: the paper of Hefti et al. does not
+  print its step times, and the supplements of both papers were not read. No experiment is used.

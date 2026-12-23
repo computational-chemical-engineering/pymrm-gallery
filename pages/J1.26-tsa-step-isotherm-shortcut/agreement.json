@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -522,6 +522,11 @@
       "value": 0.838891521860365,
       "rtol": 0.0001
     },
+    "both_r": {
+      "kind": "value",
+      "value": 0.9082578455850437,
+      "rtol": 0.0001
+    },
     "iso_loss": {
       "kind": "value",
       "value": 0.005624125039491834,
@@ -582,7 +587,7 @@
       "45 %"
     ],
     "read_max_Fe": [
-      "60 %"
+      "59 %"
     ],
     "t1_Mn": [
       "1.3"
@@ -771,6 +776,9 @@
       "changed step times on 10 cells instead of 30"
     ],
     "ads_only_r": [
+      "changed step times on 10 cells instead of 30"
+    ],
+    "both_r": [
       "changed step times on 10 cells instead of 30"
     ],
     "t1_Mn": [
