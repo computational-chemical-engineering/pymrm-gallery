@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 80
+runtime_seconds: 92
 datasets:
   - wilke-1950-table1.csv
   - wilke-1950-printed-intermediates.csv
@@ -26,9 +26,10 @@ validation:
   - "TABLE 1 RECOMPUTED CELL BY CELL from the printed inputs: Method 2 to 5.80 % <!-- claim: table1_method2_repro_max_reldev --> and Method 3 (against the page's own exact solution) to 10.42 % <!-- claim: table1_method3_repro_max_reldev -->, both with no cell excluded; Method 1 to 1.92 % <!-- claim: table1_method1_repro_max_reldev --> with the three printed defects carried apart. The Method-3 figure is set by one cell, Example VI's N_A, the minority flux; every other cell is within 2.31 % <!-- claim: table1_method3_repro_second_max -->."
   - "THREE PRINTED DEFECTS PROVED FROM THE PAPER'S OWN NUMBERS: Method 1 N_B of Examples I and II printed without their minus signs (magnitudes within 0.06 % <!-- claim: method1_sign_defect_magnitude_dev -->); Method 1 N_A of Example VI, whose printed cell implies a film pressure factor of 379.9 mm <!-- claim: pf_A_from_printed_cell --> against the 288 mm the paper's own p. 99 text states, while Method 1 gives 287.4 mm <!-- claim: pf_A_exampleVI_method1 -->; and the first bracket of eq. (22), whose printed 1/D_AC must be 1/D_BC or eqs. (21)+(22) do not integrate to eq. (23), shown symbolically."
   - "THE EXAMPLE-IV DIFFUSIVITY AVERAGES recomputed from the paper's own equations rather than digitised from Fig. 3: 2.2222 <!-- claim: eq25_DppB_exampleIV --> against a printed 2.22 (eq. 25) and 2.1571 <!-- claim: path_average_DppB_exampleIV --> against a printed 2.15 (a graphical path integral)."
-  - "WILKE'S EQ. (23) AS A CONSTRAINT ON THE PRINTED METHOD-3 PAIRS: 8 <!-- claim: eq23_pairs_inside_1pct --> of ten inside 1 %, the worst of those 0.41 % <!-- claim: eq23_max_resid_consistent_rows -->; Example I's third set misses by -13.2 % <!-- claim: eq23_exI_set3_resid --> and Example III by +9.4 % <!-- claim: eq23_exIII_resid -->."
+  - "WILKE'S EQ. (23) AS A CONSTRAINT ON THE PRINTED METHOD-3 PAIRS: 8 <!-- claim: eq23_pairs_inside_1pct --> of ten inside 1 %, the worst of those 0.45 % <!-- claim: eq23_max_resid_consistent_rows -->; Example I's third set misses by -13.2 % <!-- claim: eq23_exI_set3_resid --> and Example III by +9.4 % <!-- claim: eq23_exIII_resid -->."
   - "THE EXACT PROBLEM THREE WAYS: a closed form derived on the page, a matrix-exponential propagator, and a pymrm finite-volume film (construct_grad, construct_div, compute_boundary_values, NumJac, pymrm.newton). Every flux pair is a find_roots scan with its root count checked: one root per problem, 32 <!-- claim: examples_with_one_root_each_method --> problems. The pymrm film converges onto the closed form at observed orders from 1.99 <!-- claim: pymrm_grid_order_min --> to 2.02 <!-- claim: pymrm_grid_order_max --> on a nested ladder, worst flux error 5.50e-6 <!-- claim: pymrm_vs_closed_form_reldiff_n320 --> at 320 cells."
   - "TAYLOR & KRISHNA EXAMPLE 8.5.1 reproduced to 9.8e-5 <!-- claim: taylor_krishna_851_max_reldev --> on its five printed intermediates, labelled as an identity: their flux formula and Wilke's eq. (14) at phi = 1 are the same expression. The live number beside it is the frozen-composition error against the exact stagnant solution, -0.080 % <!-- claim: tk_frozen_composition_err --> there and 31.0 % <!-- claim: stagnant_frozen_composition_worst_err --> at the widest driving force."
+  - "THE CAUSE TESTED: Wilke's rule at the local composition on every face of the finite-volume film, nothing frozen, still errs by 79.2 % <!-- claim: rule_local_composition_max_err --> at worst (median 19.6 % <!-- claim: rule_local_composition_median_err -->); for 4 <!-- claim: minority_fluxes_out_of_reach --> of five minority fluxes the diffusivity needed lies outside the range of the rule over the film; Method 2's coefficient before the clip equals the Stefan-Maxwell effective diffusivity with the flux ratios kept, to round-off."
   - "A DEFECT-INJECTION TABLE: every claim fails at least one row. The Table-1 claims are one function of the mixture rule, the frozen composition, the Method-2 clip, the binaries, the gas constant, the film thickness, the scan range, the printed table and the printed intermediates, rerun under each defect; the chains, the symbolic test, the two exact routes and the pymrm film have rows of their own."
 
 adds: >
@@ -44,13 +45,19 @@ adds: >
   Quantified: 86.6 % <!-- claim: wilke_rule_max_err_vs_exact --> worst case,
   21.6 % <!-- claim: wilke_rule_median_err_vs_exact --> median, split by flux
   share: 7.7 % <!-- claim: wilke_rule_median_err_majority_flux --> median on the
-  majority species against 66.2 % <!-- claim: wilke_rule_median_err_minority_flux -->
-  on the minority. The failure is attributed: the weighted arithmetic mean that
-  J. H. Arnold attributes to Hougen and Watson in the paper's printed Discussion
-  moves the median to 22.2 % <!-- claim: arithmetic_null_median_err_vs_exact -->
-  and the worst case to 212.7 % <!-- claim: arithmetic_null_max_err_vs_exact -->;
-  keeping the harmonic mean and moving the composition (Wilke's own Method 2)
-  takes the worst case to 12.1 % <!-- claim: method2_max_err_vs_exact -->. The
+  majority species, but up to 30.5 % <!-- claim: wilke_rule_max_err_majority_flux -->
+  where the two fluxes are comparable, against a median of
+  66.2 % <!-- claim: wilke_rule_median_err_minority_flux --> on the minority. The
+  cause is tested: at the local composition everywhere in the film the rule is still
+  79.2 % <!-- claim: rule_local_composition_max_err --> wrong at worst, so the frozen
+  composition is not the main cause. The rule weighs the flux of the other species
+  with its mean diffusivity instead of the binary one. Restoring the flux ratios at
+  the same mean composition (Wilke's own Method 2, whose coefficient is the
+  Stefan-Maxwell effective diffusivity) takes the worst case to
+  12.1 % <!-- claim: method2_max_err_vs_exact -->. The weighted arithmetic mean that
+  J. H. Arnold attributes to Hougen and Watson in the paper's printed Discussion is
+  worse than the rule on 12 <!-- claim: arithmetic_null_worse_fluxes --> of 16 fluxes,
+  212.7 % <!-- claim: arithmetic_null_max_err_vs_exact --> at worst. The
   paper's accuracy claim for Method 2 (quoted as printed: "a maximum derivation
   [sic] of less than 10%") holds on Wilke's own two printed columns
   (9.07 % <!-- claim: method2_max_dev_on_printed_columns -->) and fails against
@@ -92,13 +99,15 @@ caveats: >
   extrapolation of Method 2 to more components is quoted and not tested.
 
   Example I's third printed Method-3 set is left as printed: eq. (23) proves
-  one of its two digits is wrong and does not say which. Example III's printed
-  Method-3 pair misses eq. (23) and no single-digit repair reconciles it. The
+  one of its two digits is wrong and does not say which. Example III's
+  Method-3 pair misses eq. (23) under both readings of the ambiguous last digit of
+  its N_A, and no change of one digit brings it inside its rounding bound. The
   Method-3 N_B of Examples VII and VIII have alternative readings that eq. (23)
   does not discriminate; Example VII's moves the printed-column deviation of
   Method 2 to 9.95 % <!-- claim: method2_max_dev_on_printed_alt_reading -->,
   still under the paper's ceiling.
 
-  R and T are chosen, not printed. Every method-versus-method error is a ratio
+  R is chosen: the paper prints its units but no value. T is the 40 deg C of the
+  footnote of Table 1. Every method-versus-method error is a ratio
   of fluxes at one c = P/RT, so c cancels from it; the reproduction of the
   printed table is not a ratio, and a misread R is a break-table row.

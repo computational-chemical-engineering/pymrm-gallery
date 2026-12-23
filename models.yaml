@@ -248,12 +248,14 @@ models:
       with the exact Stefan-Maxwell solution printed beside the rule. Recomputed
       against that solution the rule is 86.6 % <!-- claim: wilke_rule_max_err_vs_exact -->
       wrong at worst and 21.6 % <!-- claim: wilke_rule_median_err_vs_exact --> at
-      the median, and the harmonic average is not what limits it. Replacing it
-      with the weighted arithmetic mean moves the median to 22.2 %
-      <!-- claim: arithmetic_null_median_err_vs_exact --> and the worst case to
-      212.7 % <!-- claim: arithmetic_null_max_err_vs_exact -->; keeping it and
-      moving the composition, as Wilke's own Method 2 does, takes the worst case
-      to 12.1 % <!-- claim: method2_max_err_vs_exact -->.
+      the median, because it weighs the flux of the other species with its mean
+      diffusivity instead of the binary one. At the local composition everywhere in
+      the film it is still 79.2 % <!-- claim: rule_local_composition_max_err -->
+      wrong at worst. Keeping the flux ratios at the same mean composition, as
+      Wilke's own Method 2 does, takes the worst case to
+      12.1 % <!-- claim: method2_max_err_vs_exact -->. The weighted arithmetic mean
+      is worse than the rule on 12 <!-- claim: arithmetic_null_worse_fluxes --> of
+      16 fluxes, 212.7 % <!-- claim: arithmetic_null_max_err_vs_exact --> at worst.
     section: A
     status: published
     page: pages/A4.1-wilke-mixture-rule/
@@ -269,7 +271,7 @@ models:
       note: >
         The origin, read in full on renders at the scan's native 400 ppi; no DOI
         exists. Identity confirmed from the document itself (title page,
-        by-line, affiliation, running feet, 30-item Literature Cited, signed
+        by-line, affiliation, running feet, Literature Cited to no. 33, signed
         Discussion). The text layer is among the two worst in the library
         (182 characters on journal p. 97) and no character on the page comes
         from it. THIS IS NOT the Buddenberg-Wilke viscosity rule that BSL and
