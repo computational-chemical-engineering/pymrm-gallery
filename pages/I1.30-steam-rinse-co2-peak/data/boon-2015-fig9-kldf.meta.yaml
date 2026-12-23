@@ -1,0 +1,46 @@
+dataset_id: boon-2015-fig9-kldf
+title: 'Fig. 9 of Boon et al. (2015): linear driving force coefficient of CO2 along the bed'
+status: complete
+provenance_tier:
+  tier: 6
+  note: Read from the vector paths of the figure; curves of the authors' model, not measurements.
+source:
+  authors:
+  - Boon, J.
+  - Cobden, P. D.
+  - van Dijk, H. A. J.
+  - van Sint Annaland, M.
+  year: 2015
+  title: High-temperature pressure swing adsorption cycle design for sorption-enhanced water-gas shift
+  container: Chemical Engineering Science 122, 219-231
+  doi: 10.1016/j.ces.2014.09.034
+  access: Repository copy held outside the repository (~/papers/pymrm-gallery/). No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 0.0005 1/s (path coordinates quantised at about 0.03 pt)
+  figure: Fig. 9, journal page 227
+  tool: poppler pdftocairo -svg and the plan agent's script svgp.py, kept in the build notes (gallery-p-notes/i130_scripts/),
+    not in the repository
+  procedure: Vertices of the drawn polylines, or centres of the drawn symbols, from the vector paths of the PDF,
+    not from pixels. Axes calibrated linearly on the drawn ticks. No model value was used in the extraction.
+  operator: plan agent (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: 0.0005 1/s
+  completeness: 21 symbols for each of the four steps
+conditions: Case 1, end of adsorption, rinse, depressurisation and purge. CALCULATED by the paper, not measured.
+columns:
+- name: end_of_step
+  unit: '-'
+  description: step at whose end the coefficient is drawn
+- name: z_m
+  unit: m
+  description: position from the inlet
+- name: kLDF_CO2_1_s
+  unit: 1/s
+  description: k_LDF of CO2
+use: Gives the CHOSEN D_p from the adsorption and rinse symbols; the two end symbols, depressurisation and purge
+  are not used.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
