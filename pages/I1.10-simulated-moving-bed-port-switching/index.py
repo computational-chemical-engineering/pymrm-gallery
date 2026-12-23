@@ -114,10 +114,14 @@ def timed(label, start):
 # counter-current movement of the solid phase" (p. 4). Ruthven (1984, p. 400) writes of the commercial form:
 # "Provided that the problems of flow distribution and backmixing can be overcome, which requires good engineering
 # design of the injection and draw-off system, it is possible with sufficient sections in the column to obtain a close
-# approximation to ideal countercurrent flow". Neither says how close; this page
-# computes it for the runs below. The equivalence has a literature of its own: Storti et al. (AIChE Journal 39, 1993, p. 472)
-# refer to Ruthven and Ching (1989) for "an extensive review on the subject". That review was not consulted, so the page
-# claims no priority.
+# approximation to ideal countercurrent flow". These two passages give no number. For a periodic
+# countercurrent adsorber (adsorption only, a regenerated bed always at hand) Ruthven does (p. 396): the adsorbent is used
+# for about 33 % with one column, 78 % with two and about 85 % with six, and a true countercurrent system approaches 100 %
+# when it is long enough. For simulated beds the question was studied before the 1997 paper: by their abstract, Hidajat, Ching
+# and Ruthven (Chemical Engineering Science 41, 1986, 2953) compare steady counter-current profiles of fructose and glucose with
+# 1, 2, 4 and 8 divisions per switch interval. Storti et al. (AIChE Journal 39, 1993, p. 472) refer to Ruthven and Ching (1989)
+# for "an extensive review on the subject". The 1986 article (abstract only) and the review were not consulted, so the page
+# claims no priority. It counts the cost in tanks for the runs below.
 #
 # The paper states the limits of its own model: equilibrium theory "assumes that the columns have infinite
 # efficiency", and the switch time "can be chosen only on the base of a detailed model of the SMB unit which accounts
@@ -423,7 +427,7 @@ for _np in NPS + (40,):
 print("\nthe same with the Fickian moving bed as reference")
 for _np in NPS + (40,):
     print(f"{_np:>8}        " + "  ".join(f"{cell(SHARE_BED[n, _np]['share'][0], '6.1f')}/{cell(SHARE_BED[n, _np]['share'][1], '6.1f')}" if (n, _np) in SHARE else "    not run  " for n in M.RUNS))
-print(f"four times as many time steps move the row at 20 tanks per column by at most {DT_MOVE:.2f} point")
+print(f"four times as many time steps move the row at 20 tanks per column by at most {DT_MOVE:.2f} percentage point of share")
 print("\ncost in purity points, extract/raffinate, against the finest port motion")
 for _np in NPS + (40,):
     print(f"{_np:>8}        " + "  ".join(f"{SHARE[n, _np]['cost'][0]:+6.3f}/{SHARE[n, _np]['cost'][1]:+6.3f}" if (n, _np) in SHARE else "    not run  " for n in M.RUNS))
@@ -971,9 +975,10 @@ for _t, _k in (("13", "loss_least_NP20"), ("19", "loss_most_NP20"), ("60", "loss
 # - **For a designer:** do not add the lost tanks one for one. With one column per section, run 1's extract keeps 23 and 33 of 60 and 120 tanks per section;
 #   three columns of 20 tanks keep 52. Compute your case with `M.cost(LAB, case, S, NP)` (`S` an integer).
 # - **Another separation:** make a `Case` with its isotherm constants, void fraction, feed and $m_j$, and call `Lab().ring(case, S, NP)`; `S` may be a tuple such as `(2, 4, 4, 2)`.
-#   For another isotherm replace `loading` and its derivative, and start a new `Lab()`, which keeps earlier results per `Case`.
+#   For another isotherm replace `loading` and its derivative, and start a new `Lab()`: an old one returns its
+#   stored result, of the old isotherm, for a `Case` it has already solved.
 # - **Unequal sections, dead volume, mass transfer:** the first is in the code. A dead volume $V_D$ per column, spread over its tanks, enters as a
-#   shift of all $m_j$ by $-V_D/[V(1-\varepsilon^*)]$: `case.shifted(-VD / (V * (1 - eps)))`. A mass-transfer
+#   shift of all $m_j$ by $-V_D/[V(1-\varepsilon^*)]$: `case.shifted(-VD / (V * (1 - case.eps)))`. A mass-transfer
 #   resistance needs the loading as a second unknown per tank.
 # - **Start from the moving-bed profile** and find the cyclic state with a root finder. The largest eigenvalue of the switch map printed in R2 says how slowly plain
 #   repetition of switches converges.
@@ -985,7 +990,8 @@ for _t, _k in (("13", "loss_least_NP20"), ("19", "loss_most_NP20"), ("60", "loss
 # "set to operate at equal volumetric flow rates"; 1.0 closes the volume balance.
 #
 # **References.** M. Mazzotti, G. Storti, M. Morbidelli, J. Chromatogr. A 769 (1997) 3-24. D. B. Broughton, C. G. Gerhold, US Patent 2,985,589 (1961). D. M. Ruthven,
-# Principles of Adsorption and Adsorption Processes, Wiley (1984). Cited by the 1997 paper for the runs, not consulted: E. Küsters, G. Gerber, F. D. Antia, Chromatographia 40 (1995) 387;
+# Principles of Adsorption and Adsorption Processes, Wiley (1984). G. Storti, M. Mazzotti, M. Morbidelli, S. Carrà, AIChE J. 39 (1993) 471.
+# Not consulted: D. M. Ruthven, C. B. Ching, Chem. Eng. Sci. 44 (1989) 1011; K. Hidajat, C. B. Ching, D. M. Ruthven, Chem. Eng. Sci. 41 (1986) 2953 (abstract only). Cited by the 1997 paper for the runs, not consulted: E. Küsters, G. Gerber, F. D. Antia, Chromatographia 40 (1995) 387;
 # F. Charton, R.-M. Nicoud, J. Chromatogr. A 702 (1995) 97.
 
 # %%

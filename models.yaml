@@ -10226,6 +10226,12 @@ models:
       container: "Journal of Chromatography A 769, 3-24"
       doi: 10.1016/S0021-9673(97)00048-4
     origin_not_consulted:
+      - authors: ["Hidajat, K.", "Ching, C. B.", "Ruthven, D. M."]
+        container: "Chemical Engineering Science 41, 2953 (1986)"
+        note: "Not on disk; only the abstract was read."
+      - authors: ["Ruthven, D. M.", "Ching, C. B."]
+        container: "Chemical Engineering Science 44, 1011 (1989)"
+        note: "Review, not on disk; named by Storti et al., AIChE Journal 39 (1993) 471, p. 472."
       - authors: ["Küsters, E.", "Gerber, G.", "Antia, F. D."]
         container: "Chromatographia 40, 387 (1995)"
         note: "Not on disk; the 1997 paper takes the three epoxide runs of Table 1 from it."

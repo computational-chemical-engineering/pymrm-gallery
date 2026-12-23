@@ -26,11 +26,16 @@ A simulated moving bed separates two components in a ring of fixed columns whose
 
 - 2026-12-23: gave the bounds of `m1` and `m4` without the shift by `h`. For an isotherm with a linear term they hold for
   `m - h` (Eq. 35, p. 10); no number on the page is affected.
-- 2026-12-23: printed the Fickian shares at 20 tanks per column as "84.0 to 89.3 %" and run X's raffinate as "49.2" tanks. The
-  last digit is not converged in the time step; the page now gives 84 to 89 % and 49 tanks.
-- 2026-12-23: the advice on dead volume gave neither the sign nor the size of the shift. It is `-V_D / (V (1 - eps))`.
-- 2026-12-23: presented the question of how close a switched bed comes without saying that the equivalence has a literature
-  of its own (Ruthven and Ching, 1989, a review not consulted here).
+- 2026-12-23: printed the Fickian shares at 20 tanks per column as `84.0` to `89.3` % and run X's raffinate as `49.2` tanks. The
+  last digit is not converged in the time step (`83.8` to `89.1` % and `49.0` tanks with four times as many steps); the text now
+  gives `84` to `89` % and `49` tanks, the tables in R3 keep their decimals.
+- 2026-12-23: the advice on dead volume gave neither the sign nor the size of the shift. For a dead volume `V_D` per column of
+  volume `V`, spread over its tanks, all `m_j` shift by `-V_D / (V (1 - eps*))`, with `eps*` the overall void fraction of Eq. 7.
+- 2026-12-23: wrote that neither Mazzotti et al. nor Ruthven (1984) says how close a switched bed comes to a moving one. Ruthven
+  gives numbers for a periodic countercurrent adsorber (p. 396), and the question has a literature of its own (Hidajat, Ching and
+  Ruthven, 1986, abstract read; Ruthven and Ching, 1989, a review not consulted).
+- 2026-12-23: the description said that one to ten columns per section were computed for all four runs. Ten columns were run for
+  runs 1 and 3 only.
 
 ## Files
 

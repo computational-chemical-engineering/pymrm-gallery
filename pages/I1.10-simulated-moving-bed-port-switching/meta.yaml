@@ -26,9 +26,14 @@ reference:
     remarks (pp. 13-14), the two units, Eqs. 49 and 50 and Tables 1 and 2 (pp. 20-22). The switched ring, the
     moving bed with dispersion, the stage cascade and the closed purities outside the region are the page's own. Quoted beside it:
     Broughton and Gerhold, US Patent 2,985,589 (1961), cols. 4 and 16, and Ruthven, Principles of Adsorption and
-    Adsorption Processes (1984), p. 400. No PDF and no page image is stored in the repository.
+    Adsorption Processes (1984), p. 400 (p. 396 for the periodic countercurrent system), and Storti et al., AIChE
+    Journal 39 (1993) 471, p. 472. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
+  - authors: ["Hidajat, K.", "Ching, C. B.", "Ruthven, D. M."]
+    year: 1986
+    container: "Chemical Engineering Science 41, 2953"
+    note: "Not on disk; only the abstract was read."
   - authors: ["Ruthven, D. M.", "Ching, C. B."]
     year: 1989
     note: "Review of counter-current and simulated counter-current adsorption, not on disk; named by Storti et al., AIChE Journal 39 (1993) 471, p. 472, which was read."
@@ -42,7 +47,7 @@ origin_not_consulted:
     note: "Not on disk; the 1997 paper takes run X of Table 2 from it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 166
+runtime_seconds: 218
 datasets:
   - mazzotti-1997-table1.csv
   - mazzotti-1997-table2.csv
