@@ -33,4 +33,4 @@ Pairs are flooded (pores full of liquid) / wetted (gas in the pores). Fig. 9 of 
 
 ## Corrections
 
-- 2026-12-23: `model.py` said "`Params` holds every parameter". `GDE` ignored `Params.c_salt` without a message and always used `0.5 M` KHCO3. The concentration is now the argument `c_salt` of `GDE`.
+- 2026-12-23: `model.py` stated that `Params` holds every parameter. `GDE` ignored `Params.c_salt` without a message and always used `0.5 M` KHCO3. The concentration is now the argument `c_salt` of `GDE`.
