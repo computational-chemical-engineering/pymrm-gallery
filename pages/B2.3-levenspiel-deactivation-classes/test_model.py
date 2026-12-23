@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import Bed, PlugExact, _cascade, run_mixed  # noqa: E402
+from model import Bed, PlugExact, _cascade, run_const_p, run_mixed  # noqa: E402
 
 PAGE = HERE.name
 
@@ -33,6 +33,14 @@ def test_short_march_against_quadrature():
     X, _, _ = Bed(100).march("parallel", 1.5, 3.0, 1.0, 1.0, nt=40)
     X_ref = PlugExact(41).run("parallel", 1.5, 3.0, 1.0, 1.0, rtol=1e-10)[0]
     assert np.abs(X - X_ref).max() < 1e-4
+
+
+def test_held_poison_balances():
+    """C_P held at d = 2: both balances close, and tau' goes as a^-d."""
+    tau, c, a = run_const_p(1.5, 3.0, 2.0, 1.0, 0.4, 0.8)
+    assert np.abs(1.0 - c - 1.5 * tau * a * c).max() < 1e-12
+    assert np.abs(1.0 - 0.4 - 0.8 * 3.0 * 0.4 * tau * a ** 2).max() < 1e-12
+    assert np.ptp(tau * a ** 2) < 1e-12 and a[-1] < a[0]
 
 
 def test_stored_claims_reproduced():

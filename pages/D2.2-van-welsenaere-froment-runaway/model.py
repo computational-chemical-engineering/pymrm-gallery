@@ -12,11 +12,15 @@ VWFCase
 kexp
     The Arrhenius factor ``exp(-a/T + b)``.
 maxima_curve, ps_curve
-    The two loci of the p-T plane (Eqs. 7 and 18).
+    The two loci of the p-T plane that the criteria use (Eqs. 7 and 18).
+inflexion_curve
+    The full locus of the inflexion points before the maximum, of which
+    ``ps_curve`` is the paper's simplification.
 t_max_peak
     ``T_M``, the maximum of the maxima curve (Eq. 8), criterion 1.
 t_tangency
-    ``(T_i)_t`` from the tangency condition (Eq. 20), criterion 2.
+    ``(T_i)_t`` from the tangency condition (Eq. 20), criterion 2 in the
+    paper's simplified form.
 inlet_limits
     Lower and upper inlet pressures (Eqs. 27 and 28) and their mean.
 back_integrate
@@ -24,6 +28,12 @@ back_integrate
     followed back to the inlet in the p-T plane.
 critical_points
     Both criteria's critical points and their back-integrated inlet pressures.
+critical_p0_inflexion
+    The inlet pressure at which ``T(z)`` first has an inflexion point before
+    its maximum: tangency with ``inflexion_curve``, back-integrated.
+integrate_profile
+    Hot spot and largest curvature before it, by integrating the tube in ``z``
+    with ``solve_ivp``: no grid and no locus.
 RunawayTube
     The 1-D pseudo-homogeneous tube: first-order upwind convection in the
     contact time, pointwise source, ``pymrm.newton``.
@@ -44,9 +54,10 @@ from scipy.optimize import brentq
 
 from pymrm import NumJac, construct_convflux_upwind, construct_div, continuation, newton
 
-__all__ = ["VWFCase", "kexp", "maxima_curve", "ps_curve", "t_max_peak", "t_tangency",
-           "inlet_limits", "back_integrate", "critical_points", "RunawayTube",
-           "critical_p0", "critical_p0_bisect"]
+__all__ = ["VWFCase", "kexp", "maxima_curve", "ps_curve", "inflexion_curve", "t_max_peak",
+           "t_tangency", "inlet_limits", "back_integrate", "critical_points",
+           "critical_p0_inflexion", "integrate_profile", "RunawayTube", "critical_p0",
+           "critical_p0_bisect"]
 
 
 @dataclass(frozen=True)
@@ -130,8 +141,30 @@ def maxima_curve(case, T, Tw):
 
 
 def ps_curve(case, T):
-    """Eq. 18: the locus of the inflexion points before the maximum."""
+    """Eq. 18: the simplified locus of the inflexion points before the maximum.
+
+    The paper neglects one term of the full locus (:func:`inflexion_curve`).
+    The simplified curve lies below the full one, so a trajectory touches it at
+    a lower inlet pressure: an error on the safe side.
+    """
     return T ** 2 / (case.a * case.B / case.C * kexp(case, T))
+
+
+def inflexion_curve(case, T, Tw):
+    """The full locus of the inflexion points of ``T(z)`` before the maximum.
+
+    With ``q = B p k(T)`` and ``theta = C (T - T_w)``, differentiating the
+    energy balance once more gives
+
+        ``T'' = (a/T^2) q^2 - (A k + C + a theta/T^2) q + C theta``.
+
+    The larger root of ``T'' = 0`` has ``q > theta``, so the temperature still
+    rises: it is the inflexion point before the maximum. ``T`` may be complex
+    (used for a complex-step derivative).
+    """
+    k, s, theta = kexp(case, T), case.a / T ** 2, case.C * (T - Tw)
+    half = 0.5 * (case.A * k + case.C + s * theta)
+    return (half + np.sqrt(half ** 2 - s * case.C * theta)) / (s * case.B * k)
 
 
 def t_max_peak(case, Tw):
@@ -167,6 +200,11 @@ def t_tangency(case, Tw, n_scan=4000):
 
 def inlet_limits(case, T_cr, Tw, T0=None):
     """Eqs. 27 and 28 and their mean, the inlet pressures that bracket a criterion.
+
+    ``T0`` enters the lower limit only. Eq. 28, and with it the mean as an
+    estimate of the critical inlet pressure, holds for ``T0 = T_w`` (the
+    default); for ``T_w < T0 <= T_cr`` use the lower limit alone (the paper's
+    condition for Eq. 26), and below ``T_w`` use :func:`critical_p0` with ``T0``.
 
     Eq. 27 is the general lower limit; at the first criterion's ``T_M`` it
     coincides with Eq. 29, because Eq. 8 makes ``T_M^2 = a (T_M - T_w)``.
@@ -229,8 +267,88 @@ def critical_points(case, Tw):
                 T2=Tt, p2=p2, p0_2=back_integrate(case, Tt, p2, Tw))
 
 
+def critical_p0_inflexion(case, Tw, locus=inflexion_curve, span=200.0, n_scan=4000):
+    """Smallest inlet pressure at which ``T(z)`` has an inflexion before its maximum.
+
+    The trajectory that only touches ``locus`` is critical. Its slope
+    ``dp/dT = -A p k / (B p k - C (T - T_w))`` then equals that of the locus; the
+    temperature of the touching point is the root of that condition between
+    ``T_w`` and ``T_w + span``, and the inlet pressure follows by
+    :func:`back_integrate`.
+
+    Parameters
+    ----------
+    case : VWFCase
+    Tw : float
+        Wall (and inlet) temperature (K).
+    locus : callable, optional
+        ``locus(case, T, Tw)`` (atm), accepting complex ``T``.
+    span : float, optional
+        Width of the scanned temperature range (K).
+    n_scan : int, optional
+        Number of scan points.
+
+    Raises
+    ------
+    ValueError
+        When the scan does not hold exactly one touching point.
+    """
+    def mismatch(T):
+        p, k = locus(case, T, Tw), kexp(case, T)
+        slope = np.imag(locus(case, T + 1e-20j, Tw)) / 1e-20        # complex step
+        return slope * (case.B * p * k - case.C * (T - Tw)) + case.A * p * k
+
+    Ts = np.linspace(Tw, Tw + span, n_scan)
+    hits = np.nonzero(np.diff(np.sign(mismatch(Ts))))[0]
+    if len(hits) != 1:
+        raise ValueError(f"critical_p0_inflexion: {len(hits)} touching points between "
+                         f"{Tw:g} and {Tw + span:g} K")
+    T = brentq(mismatch, Ts[hits[0]], Ts[hits[0] + 1], xtol=1e-10)
+    return back_integrate(case, T, locus(case, T, Tw), Tw)
+
+
+def integrate_profile(case, p0, Tw, z_end=None, n_sample=3000):
+    """Hot spot and largest ``T''`` before it, by adaptive integration in ``z``.
+
+    Parameters
+    ----------
+    case : VWFCase
+    p0, Tw : float
+        Inlet pressure (atm) and wall (and inlet) temperature (K).
+    z_end : float, optional
+        End of the integration (hr); three contact times of a 1 m tube by default.
+    n_sample : int, optional
+        Number of points between inlet and hot spot where ``T''`` is evaluated.
+
+    Returns
+    -------
+    tuple of float
+        ``(T_max, max T'')`` in K and K/hr^2. A positive second value means an
+        inflexion point before the maximum.
+    """
+    A, B, C = case.A, case.B, case.C
+
+    def rhs(z, y):
+        rate = y[0] * kexp(case, y[1])
+        return [-A * rate, B * rate - C * (y[1] - Tw)]
+
+    def at_maximum(z, y):
+        return rhs(z, y)[1]
+    at_maximum.terminal, at_maximum.direction = True, -1
+    z_end = 3.0 * case.contact_time if z_end is None else z_end
+    sol = solve_ivp(rhs, (0.0, z_end), [p0, Tw], method="DOP853", events=at_maximum,
+                    rtol=1e-11, atol=[1e-14, 1e-9], dense_output=True)
+    if not len(sol.t_events[0]):
+        raise RuntimeError(f"integrate_profile: no maximum before z = {z_end:g} hr")
+    p, T = sol.sol(np.linspace(0.0, sol.t_events[0][0], n_sample))
+    k = kexp(case, T)
+    dT = B * p * k - C * (T - Tw)
+    curvature = B * p * k * (-A * k + case.a / T ** 2 * dT) - C * dT
+    return float(sol.y_events[0][0][1]), float(curvature.max())
+
+
 class RunawayTube:
-    """1-D pseudo-homogeneous tube with a constant wall temperature.
+    """1-D pseudo-homogeneous tube with a cooled wall.
 
     ``dp/dz = -A p k(T)``, ``dT/dz = B p k(T) - C (T - T_w)`` with
     ``k(T) = exp(-a/T + b)`` and ``z`` the contact time ``z'/u`` (hr), the
@@ -246,10 +364,12 @@ class RunawayTube:
         Constants and groups.
     p0 : float
         Inlet partial pressure (atm).
-    Tw : float
-        Wall temperature (K).
+    Tw : float or array_like
+        Wall temperature (K): one value, as in the paper, or one per cell,
+        shape ``(n_z,)``.
     T0 : float, optional
-        Inlet temperature (K); ``Tw`` by default, as in the paper.
+        Inlet temperature (K); ``Tw`` by default, as in the paper. Required when
+        ``Tw`` is a profile.
     length : float, optional
         Tube length (m).
     n_z : int, optional
@@ -268,8 +388,10 @@ class RunawayTube:
     BOUNDS = (np.array([-np.inf, 0.0]), None)
 
     def __init__(self, case, p0, Tw, T0=None, length=1.0, n_z=1500):
-        self.case, self.Tw = case, float(Tw)
-        self.shape = (int(n_z), 2)
+        self.case, self.shape = case, (int(n_z), 2)
+        self.Tw = float(Tw) if np.ndim(Tw) == 0 else np.asarray(Tw, dtype=float)
+        if np.ndim(Tw) and (T0 is None or self.Tw.shape != self.shape[:1]):
+            raise ValueError("a wall-temperature profile needs shape (n_z,) and an explicit T0")
         self._build_grid(length * case.contact_time)
         self._build_operators()
         self.set_inlet(p0, self.Tw if T0 is None else T0)
@@ -339,7 +461,12 @@ class RunawayTube:
         ``max_change`` is the branch-jump check of ``continuation`` (its
         default): a correction that moves the state by more than this fraction
         of its largest value away from the prediction is rejected, and the
-        sub-step is halved. ``None`` switches the check off.
+        sub-step is halved. ``None`` switches the check off. In the runaway
+        region the hot spot moves far for a small change of inlet pressure, so
+        the check can stop the march there although the differential equations
+        have no fold: check ``success``; take smaller steps, or ``None`` where
+        these do not help (at 625 K above about 0.0197 atm), and compare with
+        :func:`integrate_profile`.
 
         Uniqueness is a property of the differential equations (an
         initial-value problem in ``z``), not of the discrete system: on a

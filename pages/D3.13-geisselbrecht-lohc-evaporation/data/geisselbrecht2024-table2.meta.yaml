@@ -1,0 +1,51 @@
+dataset_id: geisselbrecht2024-table2
+title: 'Table 2 with the operation points of Fig. 9: degree of dehydrogenation (DoDH)'
+status: complete
+source:
+  authors:
+  - Geißelbrecht, M.
+  - Benker, R.
+  - Seidel, A.
+  - Preuster, P.
+  year: 2024
+  title: Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor
+  container: Energy Technology 12, 2300813
+  doi: 10.1002/ente.202300813
+  access: Publisher PDF held outside the repository, lawful access (open access). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY-NC-ND 4.0 for the article (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: Table 2 and legend of Fig. 9, p. 7
+  tool: page image
+  resolution: 300 ppi
+  procedure: Typed from the image and read a second time. T, p and feed come from the legend of Fig. 9. The text
+    of p. 7 gives 310 C for point 5, the legend 306 C.
+  estimated_error: printed digits (half unit 0.0005)
+  completeness: all five points
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+conditions: 200 g of 0.3 wt% Pt/Al2O3. The liquid and overall DoDH are OUTPUT OF THE PAPER'S MODEL, not measurements.
+columns:
+- name: point
+  unit: '-'
+  description: operation point
+- name: T_C
+  unit: C
+  description: reactor temperature
+- name: p_bar
+  unit: bar
+  description: pressure
+- name: feed_mL_min
+  unit: mL/min
+  description: H18-DBT feed
+- name: DoDH_liquid
+  unit: '-'
+  description: DoDH of the liquid leaving the reactor (model)
+- name: DoDH_overall
+  unit: '-'
+  description: hydrogen released over hydrogen fed (model)
+- name: DoDH_equilibrium
+  unit: '-'
+  description: equilibrium DoDH (correlation cited by the paper)
+redistribution_basis: Numerical facts extracted from a published article, re-tabulated; see docs/data-strategy.md.

@@ -1,0 +1,53 @@
+dataset_id: roibu-2018-fig2b
+title: 'Fig. 2b of Roibu et al. (2018): absorption coefficient, LED spectrum and quantum yield'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow
+    photo microreactors
+  container: Scientific Reports 8, 5421
+  doi: 10.1038/s41598-018-23735-2
+  access: Open access; PDF held outside the repository. No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 55 M-1 cm-1 and 0.22 nm
+  figure: Fig. 2b, p. 4
+  tool: poppler pdfimages + the planner's script digitise_roibu.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/j69_data/),
+    not in the repository
+  procedure: Embedded 300 ppi colour image (pdfimages). Axes from the frame and tick lines. Curves followed by colour,
+    intensity-weighted centre per pixel column, interpolated to 1 nm. The smallest value of g (its base line) is subtracted
+    and g is normalised to sum 1.
+  estimated_error: 1 px = 55 M-1 cm-1 and 0.22 nm; the read quantum yield follows Eq. 7 within 0.3 %; eps_avg = 8779
+    lies in the window 8751 to 8780 of the printed products eps_avg c l
+  completeness: 480 to 620 nm
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+conditions: Closed form in hexane; LED at 2.76 mA. g is an energy distribution (Eq. 9).
+columns:
+- name: wavelength_nm
+  unit: nm
+  description: wavelength
+- name: eps_M-1cm-1
+  unit: L/(mol cm)
+  description: decadic molar absorption coefficient
+- name: g_normalised
+  unit: '-'
+  description: LED energy distribution, sum 1 on this grid
+- name: phi_read_mol_Einstein-1
+  unit: mol/Einstein
+  description: quantum yield as read; use Eq. 7 instead
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). The article is CC BY 4.0. No figure, table image or page image
+  is reproduced.
+use: 'DIGITISED: the spectrum of the numerical column (Eq. 10), eps_avg and phi_avg.'

@@ -15,9 +15,10 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 70
+runtime_seconds: 80
 datasets:
   - bischoff-table1.csv
+  - bischoff-figure3-reading.csv
   - pan-zhu-table5.csv
   - pan-zhu-table6.csv
   - eta-generalised-modulus.csv
@@ -48,11 +49,12 @@ validation:
     rounding, one printed defect isolated by the paper's own arithmetic
   - the n = 1/2 elliptic reduction as printed is inconsistent with its own
     source eq. (20) (29-41% in m) and agrees below 1e-12 once amended in two
-    labelled places; the paper's printed 15% figure shows Figure 1 used the
-    amended reduction
+    labelled places; Figure 1 was not drawn from the printed formula, since its
+    n = 1/2 curve starts at 1 and the printed 15% excludes the as-printed curve
   - eq. (14) as printed (denominator bracket exponent -1/2, read at digit
     scale; the numerator's inner bracket correctly prints -1/2) is inconsistent
-    with its own parents eqs. (8)+(13) and with the printed eq. (21), m low by
+    with its own parents eqs. (8)+(13), with the printed eq. (18) (the same
+    bracket for order n, with +1/2) and with the printed eq. (21), m low by
     exactly the factor 1/(n+1); the forced +1/2 reading is used and labelled
   - Pan & Zhu Tables 5 and 6 reproduced from their printed definitions (mu1
     series to 5.1e-5, both Table 6 columns to 6e-4), exposing a copied mu2
@@ -60,9 +62,15 @@ validation:
     numbers; every series truncation measured by doubling the terms
   - the exported LHHW and volume-change rows checked by their closed-form rate integrals
     against nested quadrature at m = 20 below 1e-12
-  - pymrm 2-D finite cylinder against the exact first-order double series (the
+  - 2-D pymrm finite cylinder against the exact first-order double series (the
     one B1.2 validates) to 6.3e-5; the second-order reference changes by less
     than 1e-4 on a twice finer grid
+  - two shortcuts and the slab curve compared with 2-D solves on a cylinder
+    (Z = 1) for six orders and six LHHW constants; the second-order row agrees
+    with the root-found errors on the finer grid within 1e-3
+  - m(C_L) monotone for every tabulated rate form on the page; for an inhibited
+    rate with a maximum the three steady states at one modulus are listed beside
+    the one that Curve returns
   - defect-injection table with one row per injected defect; every claim is
     failed by at least one row
   - B1.1's published slab table reconciled to 3.4e-6, every row within the
@@ -71,26 +79,31 @@ validation:
 adds: >
   Nothing to the modulus itself: eq. (13) is one line and is used exactly as
   printed. What is added is the measurement the 1965 claims never got: both
-  headline spreads root-found on exact curves (14.61% at m = 1.270 for orders
-  one-half to three, matching "about 15%" as eta_max/eta_min - 1; 40.55%
-  max/min = 28.85% of the upper curve at the zero-order kink m = 1 exactly,
-  matching "about 30%" only in the fraction-of-upper reading), against 68.2% /
+  headline spreads root-found on exact curves. Neither of the two natural readings gives both
+  figures closely: as a fraction of the upper curve they are 12.7% and 28.9%, as
+  eta_max/eta_min - 1 they are 14.6% (at m = 1.270) and 40.6% (at the zero-order
+  kink m = 1 exactly); the first pair fits "about 15%" and "about 30%" best.
+  This compares with 68.2% /
   120.6% peak and 63.3% / 100% large-modulus spread on the standard modulus.
   The LHHW family Bischoff only redrew from Chu & Hougen is computed: its band
   is 30.16% as max/min and 23.17% as a fraction of the upper curve, between the
   two simple-order bands in either reading and nearer the one with zero order;
   on Chu & Hougen's modulus the family never coincides (a factor of about 23
-  at large modulus). The volume-change family stays within 3.18% of the
+  at large modulus). Bischoff's printed Figure 3 is wider than the exact family:
+  its lowest curve reads about 0.70 at m = 1 (0.66 if the printed 0.5 gridline sets the scale), below tanh(1) = 0.762. The volume-change family stays within 3.18% of the
   first-order curve and inside the Figure-1 envelope, and Table 1's
   correction factors are recomputed exactly. Two things the paper does not
-  contain: a dead-zone onset formula, m* = (n+1)/(1-n), derived here from its
-  eq. (14); and the out-of-sample audit. On a finite cylinder with
+  contain: a dead-zone onset formula, m* = (n+1)/(1-n), its eq. (14)
+  with C_L = 0; and the test on a cylinder. On a finite cylinder with
   second-order kinetics, the shape's own first-order curve read at the
   generalised modulus (the Aris + Bischoff combination) predicts the 2-D
-  pymrm solution to 0.030 absolute (4.4% relative, inside the advertised
-  band), reading Figure 1's slab curve costs 0.099 (the B1.2 shape band), and
-  Pan & Zhu's 1998 "arbitrary kinetics, < 1.5%" polynomial misses by 0.090,
-  six times its claimed bound.
+  pymrm solution to 0.030 absolute (4.4% relative), reading Figure 1's slab
+  curve costs 0.099 (17.8% relative), mostly the effect of shape, and Pan & Zhu's 1998
+  "arbitrary kinetics, < 1.5%" polynomial misses by 0.090, six times its claimed
+  bound. For the six adsorption rate laws tried (zeta* = 0.01 to 10) and for
+  orders one-half and three-quarters the ranking of the first and the last
+  reverses: over the six the polynomial errs by up to 0.069, the first-order
+  curve by up to 0.146; closer to first order the ranking flips back.
 
 agreement: >
   Not applicable in the experimental sense: tier 6. The checks with resolving
@@ -118,14 +131,17 @@ caveats: >
   same isothermal model. The band numbers cover Bischoff's stated family
   (power laws n = 0 to 3, LHHW, first-order volume change) on a slab; rate
   forms outside it (negative order, inhibition maxima, multiple reactions) can
-  leave the band. The n = 1/2 amendment, the +1/2 exponent reading of
+  leave the band, and a rate with a maximum can have three steady states at one
+  modulus, of which Curve returns one without a warning. The n = 1/2 amendment, the +1/2 exponent reading of
   eq. (14) and the +405 sign in Pan & Zhu's eq. (36) are labelled inferences
-  forced by each paper's own stated construction; the claim that Bischoff's
-  Figure 1 used the correct reduction is an inference from the printed 15%
-  figure, not a reading of the figure.
-  The Pan & Zhu out-of-sample failure is established for n = 2 at Z = 1 only.
+  forced by each paper's own stated construction.
+  The comparison of the shortcuts on a cylinder is for Z = 1 and the twelve rate
+  laws tabulated; for n = 1/2 it ends at phi = 3.7, where the unregularised 2-D
+  solve stops converging.
   Chu & Hougen (1962) and Hawthorn's correction are known here only as
   Bischoff reprints them; Thiele (1939), Zeldovich (1939), Wheeler (1951) and
   Aris (1957) are cited as the paper cites them, with Thiele's and Aris's
   results independently reproduced on B1.1/B1.2 (origin_not_consulted applies
-  to Zeldovich, Wheeler, Chu & Hougen and Hawthorn).
+  to Zeldovich, Wheeler, Chu & Hougen and Hawthorn). Aris (1965) and Petersen
+  (1965) are credited for the generalised modulus as Froment, De Wilde and
+  Bischoff (2011, Section 3.6.2, p. 197) credit them; neither was read.

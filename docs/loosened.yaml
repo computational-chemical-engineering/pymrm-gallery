@@ -465,8 +465,8 @@
   reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
 - page: A1.8
   metric: check3_alt_reading_bias_pct_eps045
-  date: 2026-11-27
-  reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
+  date: 2026-12-22
+  reason: "removed: the superficial reading of V_rm is no longer offered as an alternative (the report defines V_rm as a ratio of terminal velocities, page 48, and eq. (11) makes it the slip ratio); replaced by check3_ratio_without_eps_g_min/max at eps045 and eps060, which show what that reading would give as a velocity"
 - page: A1.8
   metric: check3_index_bias_pct_eps050
   date: 2026-11-27
@@ -481,20 +481,20 @@
   reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
 - page: A1.8
   metric: check3_alt_reading_bias_pct_eps050
-  date: 2026-11-27
-  reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
+  date: 2026-12-22
+  reason: "removed: the superficial reading of V_rm is no longer offered as an alternative (the report defines V_rm as a ratio of terminal velocities, page 48, and eq. (11) makes it the slip ratio); replaced by check3_ratio_without_eps_g_min/max at eps045 and eps060, which show what that reading would give as a velocity"
 - page: A1.8
   metric: check3_alt_reading_bias_pct_eps085
-  date: 2026-11-27
-  reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
+  date: 2026-12-22
+  reason: "removed: the superficial reading of V_rm is no longer offered as an alternative (the report defines V_rm as a ratio of terminal velocities, page 48, and eq. (11) makes it the slip ratio); replaced by check3_ratio_without_eps_g_min/max at eps045 and eps060, which show what that reading would give as a velocity"
 - page: A1.8
   metric: check3_viscous_index_vs_RZ_pct
   date: 2026-11-27
   reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
 - page: A1.8
   metric: check3_alt_reading_viscous_index_vs_RZ_pct
-  date: 2026-11-27
-  reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
+  date: 2026-12-22
+  reason: "removed: the superficial reading of V_rm is no longer offered as an alternative (the report defines V_rm as a ratio of terminal velocities, page 48, and eq. (11) makes it the slip ratio); replaced by check3_ratio_without_eps_g_min/max at eps045 and eps060, which show what that reading would give as a velocity"
 - page: A1.8
   metric: check3_row_spread_pts_eps045
   date: 2026-11-27
@@ -509,8 +509,8 @@
   reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
 - page: A1.8
   metric: check3_readings_one_unit_apart
-  date: 2026-11-27
-  reason: "a row that recorded nan for this claim and counted as caught now records a finite value that passes; other rows still catch it (Decision Desk gallery-breaks-nan-not-caught)"
+  date: 2026-12-22
+  reason: "removed: the superficial reading of V_rm is no longer offered as an alternative (the report defines V_rm as a ratio of terminal velocities, page 48, and eq. (11) makes it the slip ratio); replaced by check3_ratio_without_eps_g_min/max at eps045 and eps060, which show what that reading would give as a velocity"
 - page: A1.8
   metric: check4_rows_overpredicted_ergun
   date: 2026-11-27
@@ -991,3 +991,211 @@
   metric: heat_intercept_dev_pct
   date: 2026-12-22
   reason: "the heat intercept's per-cent deviation from 2.0 without an interval was replaced by the intercept with its 95 % interval, 2.06 +- 0.11 at exponent 1/2 and 2.13 +- 0.33 free (t1_heat_intercept_ci95, t1_heat_intercept_freeexp_ci95); the metric stays computed and checked"
+- page: A1.1
+  metric: ergun_extrapolation_factor
+  date: 2026-12-22
+  reason: "the ratio of Eisfeld & Schnitzlein's rms over their database to the rms on Figure 7 compared two unlike sets (their sigma_ergun_other_labs covers beds down to D/dp = 1.624 and sources Ergun used), so it measured no single effect; replaced by the claims on the 172 markers Ergun did not fit"
+- page: A1.5
+  metric: wall_tableI_gap_to_one
+  date: 2026-12-22
+  reason: "verdict withdrawn (README Corrections 2026-12-22): Table I excludes alpha = 1 only when the line is forced through the Stokes V_0; replaced by wall_tableI_offset_alpha, wall_tableI_offset_ci_lo and wall_tableI_offset_ci_hi"
+- page: A1.5
+  metric: wall_flu_gap_to_zero
+  date: 2026-12-22
+  reason: "replaced by the values wall_alpha_flu_ci_lo (0.834) and wall_flu_offset_ci_lo (0.504), each with a tolerance far smaller than its distance from 0"
+- page: A1.5
+  metric: wall_flu_common_gap_to_one
+  date: 2026-12-22
+  reason: "verdict withdrawn (README Corrections 2026-12-22): with a free offset the interval on the common d/D range reaches 0.94; replaced by wall_flu_common_offset_alpha and wall_flu_common_offset_ci_lo"
+- page: A1.5
+  metric: wall_alpha_sed_tableI_ci_lo
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size; set a little wider than the 41-seed range"
+- page: A1.5
+  metric: wall_alpha_sed_tableI_ci_hi
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size; set a little wider than the 41-seed range"
+- page: A1.5
+  metric: wall_alpha_sed_pooled_ci_lo
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_alpha_flu_ci_lo
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_alpha_sed_common_ci_lo
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_alpha_sed_common_ci_hi
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_alpha_flu_common_ci_lo
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_tableI_ci_width_ratio
+  date: 2026-12-22
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap end, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_alpha_sed_pooled_ci_hi
+  date: 2026-12-23
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap statistic, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_alpha_flu_ci_hi
+  date: 2026-12-23
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap statistic, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.5
+  metric: wall_pooled_ci_narrowing
+  date: 2026-12-23
+  reason: "tolerance is three times the seed-to-seed spread of the bootstrap statistic, measured as the range over 41 seeds (the page's and 40 others) at 200000 resamples with the fluidisation rows grouped by particle size"
+- page: A1.6
+  metric: voidages_with_viscous_end_worse
+  date: 2026-12-22
+  reason: "the count now runs over the four voidages other than 0.36, where the two ends differ by more than 1 point (min_margin 1.0 kept); the rows with Kozeny-Carman k1 = 180 and with phi_s = 0.9 in the reference balance no longer move that count, which they moved only through the near-tie at the lowest voidage, and the rows that do move it (C1 and C2 swapped, Ergun k2 = 3.5, every voidage read 0.05 high) stay"
+- page: A1.8
+  metric: dip_inside_markers_eps050
+  date: 2026-12-22
+  reason: "Ergun's abscissa uses the superficial velocity, so the dip at eps_g = 0.50 lies at 4.74 and not at 9.49, below the first marker of his Figure 7: the verdict is now False, and a row that made the old True fail no longer moves it; the rows that do move it stay"
+- page: A1.8
+  metric: check3_alt_reading_bias_pct_eps095
+  date: 2026-12-22
+  reason: "removed: the superficial reading of V_rm is no longer offered as an alternative (the report defines V_rm as a ratio of terminal velocities, page 48, and eq. (11) makes it the slip ratio); replaced by check3_ratio_without_eps_g_min/max at eps045 and eps060, which show what that reading would give as a velocity"
+- page: A1.8
+  metric: check4_route_gap_over_refit
+  date: 2026-12-22
+  reason: "removed: the ratio 34 held for one refit of Ergun's constants only and carried a wrong conclusion; replaced by factor_over_constant_sets_min/max, the signed_gap_*_over_constant_sets_* claims and check4_ergun_k1_carman_points"
+- page: A1.8
+  metric: check3_index_bias_pct_eps095
+  date: 2026-12-22
+  reason: "break rows renamed, not removed: 'Table VI: n_0 of the fifth row read 41.7' and 'dilute branch deleted' still catch it; only the bracketed text on the missing root changed (the root search now reports its own message for the bracket 0.45 to 0.95)"
+- page: A1.8
+  metric: check3_index_bias_se_pct_eps095
+  date: 2026-12-22
+  reason: "break rows renamed, not removed: 'Table VI: n_0 of the fifth row read 41.7' and 'dilute branch deleted' still catch it; only the bracketed text on the missing root changed (the root search now reports its own message for the bracket 0.45 to 0.95)"
+- page: A1.8
+  metric: check3_bias_over_se_eps095
+  date: 2026-12-22
+  reason: "break rows renamed, not removed: 'Table VI: n_0 of the fifth row read 41.7' and 'dilute branch deleted' still catch it; only the bracketed text on the missing root changed (the root search now reports its own message for the bracket 0.45 to 0.95)"
+- page: A1.8
+  metric: check3_rows_above_eps095
+  date: 2026-12-22
+  reason: "break rows renamed, not removed: 'Table VI: n_0 of the fifth row read 41.7' and 'dilute branch deleted' still catch it; only the bracketed text on the missing root changed (the root search now reports its own message for the bracket 0.45 to 0.95)"
+- page: A1.8
+  metric: dip_below_markers_pct_eps044
+  date: 2026-12-22
+  reason: "removed: it compared a Reynolds number on the slip velocity with Ergun's on the superficial one; the dip now sits below the markers on Ergun's own abscissa (dip_abscissa_ergun_eps044 against ergun_markers_abscissa_min)"
+- page: A1.10
+  metric: r2_middle_hill_half_phi01
+  date: 2026-12-22
+  reason: "the middle row of Table 2 is consistent (35 of 35 cells with one Stokes-flow drag per packing fraction), so the count of half units missed under Hill et al.'s eqs. 10 and 11 describes a test of the wrong reading; replaced by r2_middle_one_stokes_cells, r2_middle_carman_within and r2_middle_stokes_phi0.1 to 0.3"
+- page: A1.10
+  metric: r2_middle_hill_half_phi03
+  date: 2026-12-22
+  reason: "the middle row of Table 2 is consistent (35 of 35 cells with one Stokes-flow drag per packing fraction), so the count of half units missed under Hill et al.'s eqs. 10 and 11 describes a test of the wrong reading; replaced by r2_middle_one_stokes_cells, r2_middle_carman_within and r2_middle_stokes_phi0.1 to 0.3"
+- page: A1.10
+  metric: r2_middle_hill_half_phi05
+  date: 2026-12-22
+  reason: "the middle row of Table 2 is consistent (35 of 35 cells with one Stokes-flow drag per packing fraction), so the count of half units missed under Hill et al.'s eqs. 10 and 11 describes a test of the wrong reading; replaced by r2_middle_one_stokes_cells, r2_middle_carman_within and r2_middle_stokes_phi0.1 to 0.3"
+- page: A1.10
+  metric: r2_middle_hill_half_max
+  date: 2026-12-22
+  reason: "the middle row of Table 2 is consistent (35 of 35 cells with one Stokes-flow drag per packing fraction), so the count of half units missed under Hill et al.'s eqs. 10 and 11 describes a test of the wrong reading; replaced by r2_middle_one_stokes_cells, r2_middle_carman_within and r2_middle_stokes_phi0.1 to 0.3"
+- page: A1.10
+  metric: r4_rz_above_all
+  date: 2026-12-22
+  reason: "counted whether Richardson and Zaki lie above both DNS under Schiller-Nauman, eq. 17 at phi = 0 and White; eq. 17 at phi = 0 is not a single-sphere law, so the count moved to Turton-Levenspiel in its place under the name r4_rz_above_rule, with a break row"
+- page: A1.10
+  metric: r4_rz_same_all
+  date: 2026-12-22
+  reason: "counted the position under Schiller-Nauman, eq. 17 at phi = 0 and White; eq. 17 at phi = 0 is not a single-sphere law, so the count moved to Turton-Levenspiel in its place under the names r4_rz_same_rule, r4_rz_same_rule_lo and r4_rz_same_rule_hi, with break rows"
+- page: A1.10
+  metric: r4_rz_same_min_rounded
+  date: 2026-12-22
+  reason: "counted the position under Schiller-Nauman, eq. 17 at phi = 0 and White; eq. 17 at phi = 0 is not a single-sphere law, so the count moved to Turton-Levenspiel in its place under the names r4_rz_same_rule, r4_rz_same_rule_lo and r4_rz_same_rule_hi, with break rows"
+- page: A1.10
+  metric: r4_rz_same_max_rounded
+  date: 2026-12-22
+  reason: "counted the position under Schiller-Nauman, eq. 17 at phi = 0 and White; eq. 17 at phi = 0 is not a single-sphere law, so the count moved to Turton-Levenspiel in its place under the names r4_rz_same_rule, r4_rz_same_rule_lo and r4_rz_same_rule_hi, with break rows"
+- page: A1.10
+  metric: r4_rz_phi06_Re1000_eq17phi0
+  date: 2026-12-22
+  reason: "eq. 17 at phi = 0 is no longer one of the single-sphere laws; replaced by r4_single_eq17phi0_over_TL, its drag against Turton and Levenspiel's at Re = 1000"
+- page: A1.10
+  metric: r3_pairs200_disagree
+  date: 2026-12-23
+  reason: "the README opening states the pooled count r3_pairs_above200_disagree (14) instead of the 6 at Re = 200 and the 8 at Re = 1000; the split stays on the page as computed values and both counts remain claims"
+- page: A1.10
+  metric: r3_pairs1000_disagree
+  date: 2026-12-23
+  reason: "the README opening states the pooled count r3_pairs_above200_disagree (14) instead of the 6 at Re = 200 and the 8 at Re = 1000; the split stays on the page as computed values and both counts remain claims"
+- page: A1.10
+  metric: r3_ten_below_count
+  date: 2026-12-23
+  reason: "the README finding no longer states the 8 of 9 cells of Tenneti against Tang at Re = 100; the opening gives the range r3_ten_over_tang_min to r3_ten_over_tang_max, and the count stays a claim and a computed value on the page"
+- page: A1.10
+  metric: r3_ten_total
+  date: 2026-12-23
+  reason: "the README finding no longer states the 9 cells of Tenneti against Tang at Re = 100; it stays a structural claim and a computed value on the page"
+- page: A1.10
+  metric: r4_rz_total
+  date: 2026-12-23
+  reason: "the README no longer states the 66 cells of the Richardson and Zaki comparison with the count of the old three-law position; the rule's count is r4_rz_same_rule of r4_rz_total, a claim and a computed value on the page"
+- page: A1.10
+  metric: r4_rz_undecided_holds
+  date: 2026-12-23
+  reason: "the verdict changed from UNDECIDED (1) to not undecided (0) with Turton and Levenspiel's drag in place of eq. 17 at phi = 0; the rule's outcome is now r4_rz_same_rule with a break row, and r4_rz_same_eq17phi0 keeps the old three-law count"
+- page: F1.3
+  metric: rho_G_where_reilly_reaches_0p32
+  date: 2026-12-22
+  reason: "the opening no longer states a density up to which Reilly's Eq. 8 and Eq. 19 are inside their data (Eq. 19 was fitted above 0.1 m/s only, where the data end at argon, 1.83 kg/m3); the value is still computed and printed in the pressure sweep"
+- page: F2.3
+  metric: gap_implied_U012
+  date: 2026-12-22
+  reason: "prose literal '3.0 %' dropped: the text compares with the paper's Figure 6 (27 readings, fig6_* claims) instead of the 96 % of its text, which that figure contradicts; the claim keeps its tolerance"
+- page: F2.3
+  metric: gap_implied_U040
+  date: 2026-12-22
+  reason: "prose literal '2.2 %' dropped for the same reason; the claim keeps its tolerance"
+- page: F2.3
+  metric: kla_tenfold_change
+  date: 2026-12-22
+  reason: "rtol 1e-4 -> 1e-3 because the value fell tenfold (1.2e-3 to -1.2e-4) with the corrected diffusivities; the absolute tolerance, 1.2e-7, is unchanged"
+- page: A3.12
+  metric: picard_contraction_max
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'fixed point run on the swept 800 degC drop' is now 'fixed point run on an 800 degC drop' (the sweep left the page)"
+- page: A3.12
+  metric: picard_n1200_contraction_max
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'fixed point run on the swept 800 degC drop' is now 'fixed point run on an 800 degC drop' (the sweep left the page)"
+- page: A3.12
+  metric: picard_n1200_sweeps
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'fixed point run on the swept 800 degC drop' is now 'fixed point run on an 800 degC drop' (the sweep left the page)"
+- page: A3.12
+  metric: k_app_vs_closed_form_identity
+  date: 2026-12-23
+  reason: "now evaluated at the five drops of Figure 12 (195 to 260 degC) instead of a sweep to 800 degC, where a fixed point stopped at 0.1 degC stays inside the bound of 1e-5; that row is still caught by annulus_varK_face_spread_max and the reduction_bias claims, and nu = 0 still moves this one"
+- page: A3.12
+  metric: reduction_bias_swept_min_pct
+  date: 2026-12-23
+  reason: "the sweep of 50 to 800 degC about 500 degC was no condition of the paper and used the volume mean of the solved profile, not the authors' t_m; the bias is now given at Figure 12's drops for every packing (reduction_bias_*), and no text uses the swept value"
+- page: A3.12
+  metric: reduction_bias_swept_max_pct
+  date: 2026-12-23
+  reason: "the sweep of 50 to 800 degC about 500 degC was no condition of the paper and used the volume mean of the solved profile, not the authors' t_m; the bias is now given at Figure 12's drops for every packing (reduction_bias_*), and no text uses the swept value"
+- page: A3.12
+  metric: nonstraightness_varK_swept_min
+  date: 2026-12-23
+  reason: "the minimum over a sweep to 800 degC, about three times the largest drop of Figure 12; the page now states the departure only at Figure 12's drops (nonstraightness_varK_at_fig12_max, kept)"
+- page: D3.8
+  metric: k11_n_bv_peaks
+  date: 2026-12-23
+  reason: "kind bound -> exact: the bound (at least 1) let the published count of 3 change unseen; the count is now exact with a margin of 10 K to the 10 K threshold (at least 1 K required)"
+- page: D3.8
+  metric: k9_n_runs
+  date: 2026-12-23
+  reason: "the count is of an explicit list of 13 runs, which a feed temperature of 650 K no longer changes (the row still moves other claims); three other rows still fail it, and the oxygen cutoff is named in the README"

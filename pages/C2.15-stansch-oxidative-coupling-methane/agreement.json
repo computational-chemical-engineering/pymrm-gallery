@@ -1,0 +1,757 @@
+{
+  "page": "C2.15",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_miss": {
+      "kind": "bound",
+      "value": 5.075311900761422,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "corner factor; m2, m4, n8 held exact"
+    },
+    "c1_miss_value": {
+      "kind": "value",
+      "value": 5.075311900761422,
+      "rtol": 1e-06
+    },
+    "r5_r2": {
+      "kind": "value",
+      "value": 0.4912778984026308,
+      "rtol": 1e-09
+    },
+    "r6_r2": {
+      "kind": "value",
+      "value": 0.15627026527440108,
+      "rtol": 1e-09
+    },
+    "r6_r8": {
+      "kind": "value",
+      "value": 2616.1015364745367,
+      "rtol": 1e-09
+    },
+    "r4_r9": {
+      "kind": "bound",
+      "value": 14.778316992124685,
+      "min": 14.5,
+      "max": 15.5,
+      "basis": "chosen",
+      "note": "printed 15"
+    },
+    "c3_pair": {
+      "kind": "bound",
+      "value": 10.177539059374109,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "factor, smallest over six pairs"
+    },
+    "c4_single": {
+      "kind": "bound",
+      "value": 6.61918248342902,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "one printed input free at a time"
+    },
+    "c5_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.023593563336444346,
+      "min_margin": 0.005,
+      "note": "of 6; margin relative in total pressure; DIGITISED"
+    },
+    "p_high": {
+      "kind": "value",
+      "value": 105356.58462615189,
+      "rtol": 1e-06
+    },
+    "c6_ethane": {
+      "kind": "bound",
+      "value": 0.16193604717839527,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "mol/(kg s), DIGITISED Fig. 2"
+    },
+    "c6_ethylene": {
+      "kind": "bound",
+      "value": 0.1489084233534765,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "mol/(kg s), DIGITISED Fig. 2"
+    },
+    "c7_ethane": {
+      "kind": "bound",
+      "value": 0.32070379897396695,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "1 - r5/r2, worst corner"
+    },
+    "c7_ethylene": {
+      "kind": "bound",
+      "value": 0.15161361810660967,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "1 - r6/r5, worst corner"
+    },
+    "c8_ratio": {
+      "kind": "bound",
+      "value": 1.1077597396699346,
+      "min": 0.8,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 7"
+    },
+    "c9_ratio": {
+      "kind": "bound",
+      "value": 1.0823969231657897,
+      "min": 0.8,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 7"
+    },
+    "c10_r2": {
+      "kind": "bound",
+      "value": 1.3350718720860155,
+      "min": 0.6,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 6"
+    },
+    "c11_ethane": {
+      "kind": "bound",
+      "value": 0.07597508323412148,
+      "max": 0.16,
+      "basis": "chosen",
+      "note": "the paper's average error; DIGITISED Fig. 2"
+    },
+    "c11_ethane_value": {
+      "kind": "value",
+      "value": 0.07597508323412148,
+      "rtol": 0.001
+    },
+    "c11_methane": {
+      "kind": "bound",
+      "value": 0.05793135023914703,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "the paper's average error; DIGITISED Fig. 2"
+    },
+    "c11b_met": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.08212228760001841,
+      "min_margin": 0.01,
+      "note": "RECORDED MISS: rules of C11 met at 700 C, of 2"
+    },
+    "c11b_ethane": {
+      "kind": "value",
+      "value": 0.24668936719406978,
+      "rtol": 0.001
+    },
+    "c11b_methane": {
+      "kind": "value",
+      "value": 0.2321222876000184,
+      "rtol": 0.001
+    },
+    "c12_ethylene": {
+      "kind": "bound",
+      "value": 0.40946612459136394,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "RECORDED MISS: mean error above the paper's 0.20"
+    },
+    "c12_ethylene_value": {
+      "kind": "value",
+      "value": 0.40946612459136394,
+      "rtol": 0.001
+    },
+    "fit6_factor": {
+      "kind": "value",
+      "value": 0.18705925360817696,
+      "rtol": 0.02
+    },
+    "fit6_error": {
+      "kind": "value",
+      "value": 0.13058050064608234,
+      "rtol": 0.001
+    },
+    "c13_c2": {
+      "kind": "bound",
+      "value": 2.670215870649023,
+      "max": 6.4,
+      "basis": "chosen",
+      "note": "half the measured C2 yield"
+    },
+    "c13_c2_value": {
+      "kind": "value",
+      "value": 2.670215870649023,
+      "rtol": 0.005
+    },
+    "c14_r5up": {
+      "kind": "bound",
+      "value": 1.233871260649045,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "%, box of Table 2; a quarter of what Table 3 reaches"
+    },
+    "c14_r2down": {
+      "kind": "bound",
+      "value": 0.9250944268907958,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "%, box of Table 2; a quarter of what Table 3 reaches"
+    },
+    "c15_min": {
+      "kind": "bound",
+      "value": 0.6579908450283485,
+      "min": 0.5,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "total carbon, DIGITISED Fig. 4"
+    },
+    "c15_max": {
+      "kind": "bound",
+      "value": 1.1552721320901147,
+      "min": 0.5,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "total carbon, DIGITISED Fig. 4"
+    },
+    "c16_order": {
+      "kind": "bound",
+      "value": 0.012333645889382905,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "order from three grids, first order expected"
+    },
+    "c17_limit": {
+      "kind": "bound",
+      "value": 6.384294977346272e-06,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "extrapolated pymrm yields against the check values"
+    },
+    "fv_gain_gap": {
+      "kind": "bound",
+      "value": 7.986880990173972e-05,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "points; pymrm against the oxygen route"
+    },
+    "c18_low": {
+      "kind": "bound",
+      "value": 4.0549295865422685,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "points, 750 C"
+    },
+    "c18_high": {
+      "kind": "bound",
+      "value": -3.3981797656869848,
+      "max": -2.0,
+      "basis": "chosen",
+      "note": "points, 900 C"
+    },
+    "gain_a_750": {
+      "kind": "value",
+      "value": 4.342667403057563,
+      "rtol": 0.0001
+    },
+    "gain_b_750": {
+      "kind": "value",
+      "value": 0.2877378165152944,
+      "rtol": 0.0001
+    },
+    "gain_a_830": {
+      "kind": "value",
+      "value": 1.4098394054486185,
+      "rtol": 0.0001
+    },
+    "gain_b_830": {
+      "kind": "value",
+      "value": 2.64173693604814,
+      "rtol": 0.0001
+    },
+    "gain_a_900": {
+      "kind": "value",
+      "value": 0.46412591703663963,
+      "rtol": 0.0001
+    },
+    "gain_b_900": {
+      "kind": "value",
+      "value": 3.8623056827236244,
+      "rtol": 0.0001
+    },
+    "gain_5_830": {
+      "kind": "value",
+      "value": 1.8689996533971147,
+      "rtol": 0.0001
+    },
+    "gain_6_830": {
+      "kind": "value",
+      "value": 1.0142458368935579,
+      "rtol": 0.0001
+    },
+    "c2_830": {
+      "kind": "value",
+      "value": 11.159733848563842,
+      "rtol": 1e-06
+    },
+    "noswitch_margin": {
+      "kind": "bound",
+      "value": 2.4764931977936016,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "points; smallest gain (1, 3) minus gain (5, 6), 700 to 955 C, step 6 off"
+    },
+    "split5_ethane": {
+      "kind": "value",
+      "value": 2.8657411682630825,
+      "rtol": 0.0001
+    },
+    "split5_ethylene": {
+      "kind": "value",
+      "value": -0.9967415148659691,
+      "rtol": 0.0001
+    },
+    "split6_ethane": {
+      "kind": "value",
+      "value": 0.13582723338219083,
+      "rtol": 0.0001
+    },
+    "split6_ethylene": {
+      "kind": "value",
+      "value": 0.8784186035113657,
+      "rtol": 0.0001
+    },
+    "gain5_coupling": {
+      "kind": "value",
+      "value": 1.2795096117350062,
+      "rtol": 0.0001
+    },
+    "gain5_burn": {
+      "kind": "value",
+      "value": 0.5894900416621085,
+      "rtol": 0.0001
+    },
+    "T_cross": {
+      "kind": "value",
+      "value": 814.3642326222163,
+      "rtol": 1e-05
+    },
+    "c19_low": {
+      "kind": "bound",
+      "value": 786.9025954499143,
+      "min": 780.0,
+      "max": 850.0,
+      "basis": "chosen",
+      "note": "C, listed alternatives"
+    },
+    "c19_high": {
+      "kind": "bound",
+      "value": 842.6105047625415,
+      "min": 780.0,
+      "max": 850.0,
+      "basis": "chosen",
+      "note": "C, listed alternatives"
+    },
+    "T_low": {
+      "kind": "value",
+      "value": 766.5889294807356,
+      "rtol": 0.0001
+    },
+    "T_high": {
+      "kind": "value",
+      "value": 866.2894551618282,
+      "rtol": 0.0001
+    },
+    "T_6alone": {
+      "kind": "value",
+      "value": 841.5246225027003,
+      "rtol": 0.0001
+    },
+    "c19_extra_inside": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 6.821979132778665,
+      "min_margin": 1.0,
+      "note": "RECORDED MISS: further alternatives inside 780 to 850 C, of 9"
+    },
+    "c20_kpa": {
+      "kind": "bound",
+      "value": 1.0954040344557012,
+      "max": 1.15,
+      "basis": "chosen",
+      "note": "reconstruction"
+    },
+    "c21_exchange": {
+      "kind": "bound",
+      "value": 0.0055597259183024494,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "reconstruction"
+    },
+    "c22_best": {
+      "kind": "bound",
+      "value": 5.439016279438219,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "1458 readings"
+    },
+    "c23_ethane": {
+      "kind": "bound",
+      "value": 0.9028843615711281,
+      "min": 0.16,
+      "basis": "chosen",
+      "note": "kPa slip, DIGITISED Fig. 2"
+    },
+    "c23_fig4_min": {
+      "kind": "bound",
+      "value": 2.1940615066469498,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "exchanged orders, DIGITISED Fig. 4"
+    },
+    "c2_drop": {
+      "kind": "bound",
+      "value": 1.145648020894896e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "points; C2 yield is largest at exhaustion"
+    },
+    "carbon_fv": {
+      "kind": "bound",
+      "value": 1.6240976817373718e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "carbon flow constant along the pymrm solution"
+    },
+    "elements": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "C, H and O balance of the ten reactions"
+    }
+  },
+  "quoted": {
+    "T_cross": [
+      "814"
+    ],
+    "gain_a_750": [
+      "4.3"
+    ],
+    "gain_a_900": [
+      "0.5"
+    ],
+    "gain_b_750": [
+      "0.3"
+    ],
+    "gain_b_900": [
+      "3.9"
+    ],
+    "fit6_factor": [
+      "0.19"
+    ],
+    "r5_r2": [
+      "0.49"
+    ],
+    "r6_r2": [
+      "0.16"
+    ],
+    "r6_r8": [
+      "2616"
+    ]
+  },
+  "breaks": {
+    "c1_miss": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "k0 of step 5 typed as 1.7"
+    ],
+    "c1_miss_value": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "k0 of step 5 typed as 1.7"
+    ],
+    "r5_r2": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "k0 of step 5 typed as 1.7",
+      "exponent 1 in Eq. 13"
+    ],
+    "r6_r2": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "exponent 1 in Eq. 13"
+    ],
+    "r6_r8": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "exponent 1 in Eq. 13"
+    ],
+    "r4_r9": [
+      "exponent 1 in Eq. 13"
+    ],
+    "c3_pair": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "k0 of step 5 typed as 1.7"
+    ],
+    "c7_ethane": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios",
+      "k0 of step 5 typed as 1.7"
+    ],
+    "c7_ethylene": [
+      "k0 of steps 5, 6, 8 set to give the printed ratios"
+    ],
+    "c4_single": [
+      "only steps 6 and 8 set to give the ratios"
+    ],
+    "c8_ratio": [
+      "Eq. 12 as printed (enthalpy and pressure of O2)"
+    ],
+    "c9_ratio": [
+      "exponent 1 in Eq. 13"
+    ],
+    "c10_r2": [
+      "step 2 divided by 10.2"
+    ],
+    "c11_ethane": [
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "c11_ethane_value": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "c11_methane": [
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "c11b_met": [
+      "exponent 1 in Eq. 13"
+    ],
+    "c11b_ethane": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "c11b_methane": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "c12_ethylene": [
+      "only step 5 raised, x 10.2"
+    ],
+    "c12_ethylene_value": [
+      "exponent 1 in Eq. 13",
+      "Eq. 12 as printed (enthalpy and pressure of O2)",
+      "all three ratios, step 2 kept",
+      "only step 5 raised, x 10.2"
+    ],
+    "fit6_factor": [
+      "exponent 1 in Eq. 13"
+    ],
+    "fit6_error": [
+      "exponent 1 in Eq. 13"
+    ],
+    "c18_low": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3"
+    ],
+    "c18_high": [
+      "all three ratios, step 2 kept"
+    ],
+    "gain_a_750": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_b_750": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_a_830": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_b_830": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_a_900": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_b_900": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_5_830": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain_6_830": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "c2_830": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "split5_ethane": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "split5_ethylene": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "split6_ethane": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "split6_ethylene": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain5_coupling": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "gain5_burn": [
+      "exponent 1 in Eq. 13",
+      "all three ratios, step 2 kept",
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "c20_kpa": [
+      "kPa in the CO2 term only"
+    ],
+    "c21_exchange": [
+      "exponent 1 in Eq. 13"
+    ],
+    "c22_best": [
+      "scan of readings scored without r6/r8"
+    ],
+    "c2_drop": [
+      "all three ratios, step 2 kept"
+    ],
+    "c5_count": [
+      "total pressure 130 kPa"
+    ],
+    "p_high": [
+      "runs at 1.75 and 7.65 taken as the bracket"
+    ],
+    "c6_ethane": [
+      "net formation from the printed ratios"
+    ],
+    "c6_ethylene": [
+      "net formation from the printed ratios"
+    ],
+    "c13_c2": [
+      "only step 5 raised, x 10.2"
+    ],
+    "c13_c2_value": [
+      "only step 5 raised, x 10.2"
+    ],
+    "c14_r5up": [
+      "ceiling computed with Table 3 itself"
+    ],
+    "c14_r2down": [
+      "ceiling computed with Table 3 itself"
+    ],
+    "c15_min": [
+      "step 8 x 11.4",
+      "step 8 / 11.4"
+    ],
+    "c15_max": [
+      "step 8 x 11.4",
+      "step 8 / 11.4"
+    ],
+    "c16_order": [
+      "pymrm route only: finest grid not nested"
+    ],
+    "c17_limit": [
+      "pymrm route only: step 5 uses 1 O2"
+    ],
+    "fv_gain_gap": [
+      "pymrm route only: step 5 uses 1 O2"
+    ],
+    "T_cross": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "c19_low": [
+      "steps 1 and 3 x 0.3"
+    ],
+    "c19_high": [
+      "steps 1 and 3 x 1.35"
+    ],
+    "T_low": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "T_high": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "T_6alone": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "c19_extra_inside": [
+      "steps 1 and 3 x 0.3",
+      "steps 1 and 3 x 1.35"
+    ],
+    "noswitch_margin": [
+      "sensitivity: step 6 as in Table 3, not off"
+    ],
+    "c23_ethane": [
+      "runs computed with Table 3, not with the slips"
+    ],
+    "c23_fig4_min": [
+      "runs computed with Table 3, not with the slips"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}

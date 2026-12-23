@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Drag from particle-resolved DNS: Beetstra's law against its own data, the next DNS, and a bed"
-# description: "Beetstra, van der Hoef and Kuipers fitted one drag law to lattice-Boltzmann results for static random sphere arrays at 35 conditions. This page recovers the drag values from the printed deviation table, sets them beside a later DNS in the same normalisation and a third DNS law, and carries the difference into the force balance of a homogeneously expanded bed. The printed fit band is not the uncertainty a user inherits: the gap to Tang's DNS is larger at higher Reynolds numbers, it becomes a bed-velocity factor (eq. 17 against Tang's data), and Richardson and Zaki are undecided by the page's rule."
+# description: "Beetstra, van der Hoef and Kuipers fitted one drag law to lattice-Boltzmann results for static random sphere arrays at 35 conditions. This page recovers the drag values from the printed deviation table, sets them beside a later DNS in the same normalisation and a third DNS law, and carries the difference into the force balance of a homogeneously expanded bed. The printed fit band is not the uncertainty a user inherits: from Re of about 200 Beetstra's values lie well above the later simulations of Tang and co-workers, as those authors state, and the difference becomes a factor in the bed velocity. Richardson and Zaki's expansion law gives a higher bed velocity than both at Re up to 100."
 # categories: [sec:A, struct:S3, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-15
 # ---
@@ -26,9 +26,9 @@
 #
 # **Catalog ID:** `A1.10` · **Structures:** `S3` (algebraic closures and one scalar force balance; no operator or grid; the only solve is a scalar root per balance (`find_roots`)) · **Tier:** T1
 #
-# **Table 2's printed deviations for eq. 17 give a largest absolute deviation of 0.080 and a mean absolute deviation of 0.031 over the 35 cells, consistent with the paper's printed 8 % maximum; that fit band is not the uncertainty a user inherits. Against Tang et al.'s DNS, in the same normalisation, Beetstra's recovered data agree within three times the chosen log-ratio uncertainty scale at 4 of the 6 matched cells near Re = 100 and differ beyond that threshold at all 6 matched cells near Re = 200 and all 8 near Re = 1000, by a factor of 1.5 to 2.1 at Re = 1049.4, so the gap to Tang's DNS is larger at Re >= 200. Tenneti's law is below Tang's data by more than three times the corresponding chosen scale at 8 of the 9 cells at Re = 100 with phi up to 0.5 (the scale uses 0.025 for Tenneti's printed average deviation of 2.5 %, an average and not an SD). At Tang's sampled cells, the expansion balance F Re = (1 - phi) Ar/18 (derived here, and recovering Beetstra's two beta-n rules for a Wen-Yu-type law in the two limits) turns the gap between eq. 17 and Tang's data into a bed-velocity factor of up to 1.55 at phi = 0.6 and at most 8.7 % at Re <= 100. The Richardson-Zaki comparison is undecided by the page's rule: its position relative to the two bed velocities is the same under three single-sphere laws at only 21 of the 66 cells (18 to 25 when one constant of eqs. 33 to 36 moves by 0.005, with the rule requiring fewer than 33).**
+# **The drag law that Beetstra, van der Hoef and Kuipers (2007) fitted to simulations of flow through static random sphere arrays follows its own 35 simulated values to within 8.0 % (3.1 % on average), but that is not its uncertainty: from a particle Reynolds number Re of about 200 those values lie above the later simulations of Tang et al. (2015) at all 14 matched conditions, by a factor of 1.5 to 2.1 at Re = 1049.4 (Tang et al. report the disagreement, pages 695 and 696), while near Re = 100 the two agree at 4 of 6. At Re = 200 and solids fractions phi up to 0.5 the third law, of Tenneti et al. (2011), is 0.77 to 1.05 times Tang's data and Beetstra's is 1.12 to 1.41 times them, so the two later simulations stand closer together there, except at phi = 0.2; at Re = 100 Tenneti's law lies below both, at 0.78 to 0.92 times Tang's data. In a homogeneously expanded bed of given particles, using Beetstra's law in place of Tang's data changes the gas velocity by a factor of up to 1.55 (phi = 0.6, Re = 1000), but by 8.7 % or less at Re up to 100. Richardson and Zaki's expansion law gives a higher bed velocity than both at all 22 conditions with Re up to 100, by a factor of 1.16 to 1.40 with Schiller and Nauman's or Turton and Levenspiel's drag of a single sphere, and by much less in dense arrays with White's or Dallavalle's; from Re = 200 on it lies above, between or below them, depending on phi and on the single-sphere law.**
 #
-# Verdict rules are fixed before the run. The page reports the verdicts and prints threshold distances for the underlying comparisons. pymrm contributes little (`find_roots`), and the page says so plainly.
+# Verdict rules are fixed before the run, with one exception: the single-sphere laws compared in the Richardson and Zaki rule were chosen with the counts known, and R4 gives the outcome for the other choices. The page reports the verdicts and prints threshold distances for the underlying comparisons; "agree" means within three times a chosen uncertainty scale of the log ratio (see Parameters and assumptions). pymrm contributes little (`find_roots`), and the page says so plainly.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -79,9 +79,9 @@ def md(text):
 #
 # **What Beetstra et al. did.** Beetstra, van der Hoef and Kuipers (2007) simulated the flow past static random arrays of monodisperse spheres with the lattice-Boltzmann method, at packing fractions phi = 0.1 to 0.6 and particle Reynolds numbers Re from 21.0 to 1049.4, and fitted one drag law, eq. 17, to the result. The simulated drag values themselves are not printed. Table 2 prints, for 35 (phi, Re) cells, the relative deviation of each value from three correlations (eq. 17, Hill-Koch-Ladd's eq. 7, and Wen-Yu or Ergun), so the data can be recovered from the table: that is the first thing this page does.
 #
-# **The question.** The paper states its precision twice: the data carry an error "on average 2.5%" (p. 494) and the fit stays within "the maximum deviation of the simulation data with Eq. 17 is 8%, where the average deviation is only 3%" (p. 498). A user of eq. 17 in a fluidised-bed model inherits a different uncertainty: how far the law sits from what another fully resolved simulation finds. Two later DNS are on disk: Tang, Peters, Kuipers, Kriebitzsch and van der Hoef (2015) print 66 drag values with their standard deviations (Table 3) in the same normalisation, and Tenneti, Garg and Subramaniam (2011) print a law (eq. 43). How large is the spread between them, where in (phi, Re), and what does it do to the gas velocity that holds a homogeneously expanded bed?
+# **The question.** The paper states its precision twice: the data carry an error "on average 2.5%" (p. 494) and the fit stays within "the maximum deviation of the simulation data with Eq. 17 is 8%, where the average deviation is only 3%" (p. 498). A user of eq. 17 in a fluidised-bed model inherits a different uncertainty: how far the law sits from what another fully resolved simulation finds. Two later DNS are on disk: Tang, Peters, Kuipers, Kriebitzsch and van der Hoef (2015) print 66 drag values with their standard deviations (Table 3) in the same normalisation, and Tenneti, Garg and Subramaniam (2011) print a law (eq. 43). Both papers report that they disagree with Beetstra's law at higher Re: Tang et al. find it "in a reasonable agreement with the results at lower Reynolds number of 50 and 100" but "markedly" different at higher Re (p. 695), and Tenneti et al. find a difference of "about 30%" at Re = 200 and of "20%" at 100 (p. 1085). What this page asks is how large the spread is at each matched (phi, Re) when Beetstra's own data points are used, whether it exceeds the scatter, and what it does to the gas velocity that holds a homogeneously expanded bed.
 #
-# **What is not claimed.** Neither paper is said to be right: Tang et al. attribute under-resolution to the Beetstra law, and Beetstra et al. report their own resolution test; the page leaves the cause of the gap open (see What the sources say about resolution). Everything concerns static arrays; nothing here is about moving particles, fluidised-bed experiments or why Richardson-Zaki's index differs from them. The bidisperse part of Beetstra's paper (eq. 18) is not used.
+# **What is not claimed.** Neither paper is said to be right: Tang et al. and Tenneti et al. attribute under-resolution to the Beetstra simulations, and Beetstra et al. report their own resolution test; the page leaves the cause of the gap open (see What the sources say about resolution). Everything concerns static arrays; nothing here is about moving particles, fluidised-bed experiments or why Richardson-Zaki's index differs from them. The bidisperse part of Beetstra's paper (eq. 18) is not used.
 
 # %% [markdown]
 # ## The published model
@@ -96,7 +96,7 @@ def md(text):
 # | Hill-Koch-Ladd in this normalisation, eqs. 7 and 8 | `alpha = 0.03365(1-phi) + 0.106 phi(1-phi) + 0.0116/(1-phi)^4 + dF/Re`, `dF = (6 phi - 10 phi^2)/(1-phi)^2` | `cf.alpha7` |
 # | Tang et al. eq. 21 | `F = F(phi,0) + [0.11 phi(1+phi) - 0.00456/(1-phi)^4 + (0.169(1-phi) + 0.0644/(1-phi)^4) Re^-0.343] Re` | `cf.f21_tang` |
 # | Tenneti et al. eq. 43 | `F_T = F_isol/(1-phi)^3 + 5.81 phi/(1-phi)^3 + 0.48 phi^(1/3)/(1-phi)^4 + phi^3 Re (0.95 + 0.61 phi^3/(1-phi)^2)` | `cf.f43_tenneti` |
-# | Single sphere (Beetstra Table 1) | Schiller and Nauman `1 + 0.15 Re^0.687` (below 1000, `0.44 Re/24` above); White `1 + 0.25 Re^0.5/(1+Re^-0.5) + 0.4 Re/24` | `cf.f_sn`, `cf.f_white` |
+# | Single sphere (Beetstra Table 1) | Schiller and Nauman `1 + 0.15 Re^0.687` (below 1000, `0.44 Re/24` above); White `1 + 0.25 Re^0.5/(1+Re^-0.5) + 0.4 Re/24`; Turton and Levenspiel `1 + 0.173 Re^0.657 + (0.413/24) Re/(1 + 16300 Re^-1.09)`; Dallavalle `1 + 0.2624 Re^0.5 + 0.413 Re/24` | `cf.f_sn`, `cf.f_white`, `cf.f_tl`, `cf.f_dallavalle` |
 # | Ergun and Wen-Yu rows of Table 2 (Beetstra eqs. 3 to 5 on p. 491 and the Wen-Yu description on p. 492) | `F = (150 phi + 1.75 Re)/(18(1-phi)^2)`; `F = F(0,Re) (1-phi)^-3.7` with Schiller and Nauman, as Beetstra describes Wen and Yu | `cf.f_ergun`, `cf.f_wenyu` |
 # | Richardson-Zaki (1954, eqs. 33 to 36 at d/D = 0, reprint page S94) | index 4.65 (Re_t < 0.2), 4.35 Re_t^-0.03 (0.2 to 1), 4.45 Re_t^-0.1 (1 to 500), 2.39 (above 500) | `cf.n_rz` |
 #
@@ -113,9 +113,9 @@ def md(text):
 # - **CHOSEN near-matching pairs** of Beetstra Re and Tang Re: (105, 100), (210, 200), (1049.4, 1000), the closest in each Re group. **CHOSEN rescaling:** Tang's value is moved to Beetstra's Re by the ratio of a law at the two Re. Eq. 21 is the basis; eq. 17 is the other, and a verdict is only AGREE or DISAGREE when both rescalings give it, else UNDECIDED with both z printed.
 # - **CHOSEN uncertainty** `sigma = hypot(0.025, DeltaF/F_d)` of the log ratio: Beetstra's "on average 2.5%" is applied to every cell because no per-cell value is printed, and `DeltaF` is Tang's printed standard deviation. Tang's `DeltaF` is a standard deviation over 10 to 20 configurations. The page uses Beetstra's average error, estimated from scatter across typically 10 to 30 configurations, as a common fractional uncertainty proxy. For Tenneti's law the same 0.025 stands for its printed average deviation of 2.5 % (p. 1089), an average deviation and not an SD. **CHOSEN threshold** `k = 3` on `z = |ln r|/sigma`.
 # - **Re is superficial in all three sources** (Beetstra eq. 2, Tang p. 690, Tenneti eq. 29); the interstitial reading is a break row.
-# - **CHOSEN expansion hypotheses (G4):** a homogeneous bed, particles at rest on average, and the static-array drag applying to it. **CHOSEN single-sphere law** for Richardson-Zaki's terminal velocity: Schiller and Nauman (the law Tang uses, p. 691, and Tenneti uses in eq. 43, p. 1089); eq. 17 at phi = 0 and White are reported. **CHOSEN** Richardson-Zaki at d/D = 0 (eqs. 33 to 36).
+# - **CHOSEN expansion hypotheses (G4):** a homogeneous bed, particles at rest on average, and the static-array drag applying to it. **CHOSEN single-sphere law** for Richardson-Zaki's terminal velocity: Schiller and Nauman (the law Tang uses, p. 691, and Tenneti uses in eq. 43, p. 1089); the rule for Richardson-Zaki compares it with White and with Turton and Levenspiel, and Dallavalle, the fourth correlation of Beetstra's Table 1, is reported. Eq. 17 at phi = 0 is not used as a single-sphere law: it is fitted to arrays, and at Re = 1000 it is above all four correlations of Table 1 (R4 prints the factor). **CHOSEN** Richardson-Zaki at d/D = 0 (eqs. 33 to 36).
 # - **CHOSEN bracket** `[1e-8, 2000]` is the default for the Re of a bed-balance root. The inertial-limit checks use a larger upper bound (printed under V4 below). Each scan must return exactly one root.
-# - **CHOSEN thresholds fixed before the run** (stated with each verdict below) are 0.075 to 0.085 and 0.025 to 0.035 for "8 %" and "3 %"; 3 for the scaled log-ratio `z`; 1.5 and 2.0 for the factor; 7 of 9 for Tenneti; 0.10 in ln of a velocity ratio for "apart" and "together"; 33 of 66 for Richardson-Zaki.
+# - **CHOSEN thresholds fixed before the run** (stated with each verdict below) are 0.075 to 0.085 and 0.025 to 0.035 for "8 %" and "3 %"; 3 for the scaled log-ratio `z`; 1.5 and 2.0 for the factor; 7 of 9 for Tenneti; 0.10 in ln of a velocity ratio for "apart" and "together"; 33 of 66 for Richardson-Zaki (its set of single-sphere laws is the exception named above).
 #
 # There is no discretisation: no grid, no ladder, no observed order and no round-off companion exist on this page, so checklist rule 36 does not apply. The results come from evaluations of printed laws, arithmetic on printed tables, and algebraic root solves.
 
@@ -128,7 +128,7 @@ def md(text):
 # - `tang-2015-table3.csv`: Table 3 (journal page 694), `F_d` and `DeltaF` at Re = 50, 100, 200, 500, 800 and 1000 and phi = 0.1 to 0.6, with the digits as printed.
 # - `check_values.csv`: values computed by a second route (the plan's own script, numpy and scipy, none of this page's code) at the test condition and named points; the page's functions must reproduce them before the first claim is registered.
 #
-# **What the sources say about resolution.** Beetstra et al. report a grid test at the densest, fastest case: the difference in alpha between d = 25 and d = 34 lattice spacings "was only 2.2%, which is comparable to the error in the simulation data itself" (p. 495), and note that the phi = 0.60 systems "showed some ordering" (p. 500). Tang et al. write that "BVK drag law is under resolved" at constant resolution for phi from 0.2 to 0.6 (p. 696). The page quotes both and names no cause of its own. Both papers concern static arrays: Beetstra et al. stress that the relation "is for static arrays of spheres, whereas in many practical applications the particles are moving about" (p. 501). Tenneti et al. tabulate no per-cell drag values, so their law enters only as an equation. They note that Beetstra et al. subtracted "the contribution of mean pressure gradient" from the force (p. 1079), which gives the factor 1 - phi. Beetstra et al. evaluated alpha with "the raw simulation data" for F(phi, 0) "and not expression (6)" (p. 495), while eq. 17 adds that alpha to eq. 6; Table 2's caption and p. 498 do not say which its F^sim contains, and the page cannot size the difference.
+# **What the sources say about resolution.** Beetstra et al. report a grid test at the densest, fastest case: the difference in alpha between d = 25 and d = 34 lattice spacings "was only 2.2%, which is comparable to the error in the simulation data itself" (p. 495), and note that the phi = 0.60 systems "showed some ordering" (p. 500). Tang et al. write that "BVK drag law is under resolved" at constant resolution for phi from 0.2 to 0.6 (p. 696). Tenneti et al. write of the same constant resolution over Re from 21 to 1000 that "Clearly, the boundary layers cannot be resolved at this resolution" (p. 1074) and that the results "might not be grid independent" (p. 1085); they also find that their own simulations in a setup that is not Galilean invariant are "in excellent agreement with the BVK drag correlation" (p. 1085). The page quotes all three and names no cause of its own. All three concern static arrays: Beetstra et al. stress that the relation "is for static arrays of spheres, whereas in many practical applications the particles are moving about" (p. 501). Tenneti et al. tabulate no per-cell drag values, so their law enters only as an equation. They note that Beetstra et al. subtracted "the contribution of mean pressure gradient" from the force (p. 1079), which gives the factor 1 - phi. Beetstra et al. evaluated alpha with "the raw simulation data" for F(phi, 0) "and not expression (6)" (p. 495), while eq. 17 adds that alpha to eq. 6; Table 2's caption and p. 498 do not say which its F^sim contains, and the page cannot size the difference.
 
 # %%
 t2_df = load_data("beetstra-2007-table2.csv", page=PAGE, dtype=str)
@@ -184,7 +184,13 @@ md(f"Printed fit precision, measured on the {M['r2_cells']} cells: largest |d| =
    f"8 %: **{'holds' if M['r2_v8'] else 'does not hold'}**, 3 %: **{'holds' if M['r2_v3'] else 'does not hold'}**. "
    f"The rounding of the printed deviations moves a recovered value by at most {M['r2_band_max']:.1e} (relative).\n\n"
    f"*Middle row.* Read as eq. 7 and eq. 8 on top of eq. 6 it does not reproduce the top row: {M['r2_middle_outside']} of {M['r2_cells']} cells lie outside the rounding of the two printed entries, "
-   f"largest gap {M['r2_middle_max_gap']:.4f}. Hill, Koch and Ladd (2001a, J. Fluid Mech. 448, 213, p. 222) print the Stokes-flow drag of random arrays as eq. 10 (dilute) and eq. 11 (Carman). With the Stokes term taken as (1 - phi) times each, the middle row is not reproduced either: the closer of the two leaves the row {M['r2_middle_hill_half_phi01']:.1f}, {M['r2_middle_hill_half_phi03']:.1f} and {M['r2_middle_hill_half_phi05']:.1f} half units of its printed digit off at phi = 0.1, 0.3 and 0.5 (largest {M['r2_middle_hill_half_max']:.1f}).\n\n"
+   f"largest gap {M['r2_middle_max_gap']:.4f}. That excludes eq. 6 as its Stokes term, not the row. "
+   f"Turned around, each entry gives the Stokes-flow drag it was computed with, `F_sim (1 - d_middle) - alpha7 Re` (alpha7 of eqs. 7 and 8), which must be one number at each packing fraction, whatever the Re. "
+   f"It is: one value per packing fraction fits **{M['r2_middle_one_stokes_cells']} of {M['r2_cells']}** entries within the rounding of the two printed deviations (phi = 0.45 has one entry and no partner to test; at every packing fraction one entry sets the value and the others are checks). "
+   f"From phi = 0.4 that value is Carman's as Hill, Koch and Ladd (2001a, J. Fluid Mech. 448, 213, p. 222, eq. 11) print it, times 1 - phi: `10 phi/(1 - phi)^2` fits {M['r2_middle_carman_within']} of {M['r2_middle_carman_total']} entries. "
+   f"Below, it fits {M['r2_middle_carman_below']}, and the row's own values are {M['r2_middle_stokes_phi0.1']:.3f}, {M['r2_middle_stokes_phi0.2']:.3f} and {M['r2_middle_stokes_phi0.3']:.3f} at phi = 0.1, 0.2 and 0.3. "
+   f"So the row is consistent with eqs. 7 and 8 on a Stokes-flow drag that the paper does not print, and it confirms the recovered values, signs included, by a second row of the table. "
+   f"Beetstra et al. say that Hill et al. give a fit for that drag (p. 491), without its formula; no such fit was found in either of the two Hill papers (the first prints eqs. 10 and 11, the second tabulates simulated values). What would settle the values below phi = 0.4 is that fit in print. Koch and Sangani (1999, J. Fluid Mech. 400, 229), whose use of the Stokes-flow drag of fixed random arrays Hill et al. mention (2001a, p. 214), is the paper to check and is not on disk.\n\n"
    f"*Bottom row.* Wen-Yu (beta = 3.7, Schiller and Nauman, as Beetstra describes it) for phi <= 0.2 and Ergun above: it closes on the top row within rounding at {M['r2_bottom_re21_within']} of the {M['r2_bottom_re21_total']} Ergun cells at Re = 21, up to {M['r2_bottom_max_gap']:.4f} elsewhere. "
    f"The footnote leaves phi = 0.2 unassigned. The phi = 0.2 entries are closer to the Wen-Yu form in this check: the implied exponent differs from 3.7 by {M['r2_phi02_Re21_beta_minus_assumed']:.4f}, {M['r2_phi02_Re105_beta_minus_assumed']:.4f} and {M['r2_phi02_Re210_beta_minus_assumed']:.4f} at Re = 21, 105, 210, "
    f"while an Ergun b implied by the same entries is {M['r2_phi02_Re21_implied_ergun_b']:.3f}, {M['r2_phi02_Re105_implied_ergun_b']:.3f}, {M['r2_phi02_Re210_implied_ergun_b']:.3f} against 1.75. "
@@ -210,6 +216,7 @@ md(f"Ratio `r = F_sim/F_Tang(moved to Beetstra's Re)`, `z = |ln r|/sigma` (CHOSE
    f"The undecided cell (phi = 0.3, Re = 105) has z = {M['r3_z_phi03_Re105_eq21']:.3f} under the eq. 21 rescaling and {M['r3_z_phi03_Re105_eq17']:.3f} under eq. 17: the verdict turns on the rescaling law, and the smallest distance of any z from 3 is {M['r3_z_margin']:.4f}. "
    f"Using the rounding samples for the printed entries (the Table 2 deviation, Tang's F_d and DeltaF, each moved by half a unit of its last digit, all corners), z at that cell under eq. 17 ranges from {M['r3_z_edge_lo']:.3f} to {M['r3_z_edge_hi']:.3f}, crossing the cutoff for the disagree/undecided split. With the printed entries unchanged, z equals 3 at an assumed Beetstra fractional uncertainty of {M['r3_sd_at_z3']:.4f} (the page uses {M['r3_sigma_beetstra']}). "
    f"Near Re = 200 the smallest z is {M['r3_z_min_pairs200']:.2f} (phi = 0.2, eq. 17 rescaling); it falls to 3 at an assumed Beetstra fractional uncertainty of {M['r3_sd_spread_flip']:.4f}, above which that cell no longer disagrees and the SPREAD rule does not hold. "
+   f"That z is small because Tang's entry at phi = 0.2, Re = 200 is {100 * M['r3_tang_phi02_Re200_excess']:.1f} % above their own eq. 21, while its neighbours at phi = 0.15 and 0.25 are {-100 * M['r3_tang_neighbours_excess'][0]:.1f} % and {-100 * M['r3_tang_neighbours_excess'][1]:.1f} % below it; with eq. 21 in place of the entry z would be {M['r3_z_phi02_Re200_smooth']:.2f}. "
    f"The AGREE cells are robust: the largest z over all rounding corners of the cells that agree under both rescalings is {M['r3_z_agree_max']:.2f}. "
    f"At the test condition (phi = 0.4, Re = 105) the ratio is {M['r3_ratio_T']:.4f}; at phi = 0.1, Re = 105 it is {M['r3_ratio_phi01_Re105']:.4f}. "
    f"SPREAD (rule: disagree at all of the Re ~ 200 and all of the Re ~ 1000 pairs, agree at 3 or more of the 6 at Re ~ 100): **{'holds' if M['r3_spread_holds'] else 'does not hold'}**. "
@@ -217,6 +224,7 @@ md(f"Ratio `r = F_sim/F_Tang(moved to Beetstra's Re)`, `z = |ln r|/sigma` (CHOSE
    f"FACTOR (rule: smallest at least 1.5 and largest at least 2.0 under both): **{'holds' if M['r3_factor_holds'] else 'does not hold'}** (smallest margin {M['r3_factor_margin']:.3f}).")
 md(f"**Tenneti's law (eq. 43, converted by `1 - phi`)** against Tang's data at Re = 100, phi = 0.1 to 0.5: the ratio lies between {M['r3_ten_over_tang_min']:.3f} and {M['r3_ten_over_tang_max']:.3f}; "
    f"it is below the data beyond 3 sigma at **{M['r3_ten_below_count']} of {M['r3_ten_total']}** cells (smallest distance of z from 3: {M['r3_ten_z_margin']:.3f}; sigma as for the pairs, {M['r3_sigma_beetstra']} standing for the 'average deviation of 2.5%' Tenneti prints for its law, p. 1089 (an average deviation, not an SD); Tang's DeltaF alone gives {M['r3_ten_below_count_tang_sd']} of {M['r3_ten_total']}, smallest distance of z from 3 {M['r3_ten_z_margin_tang_sd']:.3f}). TENNETI BELOW (rule: at least 7 of 9): **{'holds' if M['r3_ten_below_holds'] else 'does not hold'}**. "
+   f"**At Re = 200** Tenneti's law is {M['r3_ten_over_tang200_min']:.3f} to {M['r3_ten_over_tang200_max']:.3f} times Tang's data over the same packing fractions and within 3 sigma at {M['r3_ten_tang200_within']} of {M['r3_tang200_total']} cells, where eq. 17 is {M['r3_eq17_over_tang200_min']:.3f} to {M['r3_eq17_over_tang200_max']:.3f} times them and within 3 sigma at {M['r3_eq17_tang200_within']}: there the two later DNS stand closer to each other, except at phi = 0.2. "
    f"Against Beetstra's recovered data at Re = 105 the ratio is at most {M['r3_ten_over_beetstra_max']:.3f}. At phi = 0.2, Re = 300 (the edge of Tenneti's stated Re range) it is {M['r3_ten_over_eq17_phi02_Re300']:.3f} of eq. 17. "
    "Tenneti's abstract (p. 1072) states 0.1 <= phi <= 0.5 and 0.01 <= Re_m <= 300 for the fit; eq. 43 is on p. 1089. In the panels with Re <= 300, the plot shows Tenneti's law up to phi = 0.5 and includes points below phi = 0.1, outside the stated range.")
 
@@ -272,7 +280,7 @@ for ax, p in zip(axs, (0.3, 0.6)):
     ax.plot(18 * A18s, bed_curve(cf.f17, p, A18s), "C0-", label="eq. 17 root")
     ax.plot(18 * A18s, bed_curve(cf.f21_tang, p, A18s), "C1--", label="eq. 21 root")
     bands = []
-    for single in (cf.f_sn, lambda R: cf.f17(0.0, R), cf.f_white):
+    for single in (cf.f_sn, cf.f_white, cf.f_tl):
         Rt = terminal_curve(single, A18s)
         bands.append(Rt * (1 - p) ** np.array([cf.n_rz(r) for r in Rt]))
     ax.fill_between(18 * A18s, np.min(bands, axis=0), np.max(bands, axis=0), color="0.7", alpha=0.6, label="Richardson-Zaki, three single-sphere laws")
@@ -283,17 +291,25 @@ axs[0].legend(fontsize=7)
 fig.tight_layout(); plt.show()
 
 # %%
-posrows = []
-for nm, label in (("SN", "Schiller and Nauman (CHOSEN)"), ("eq17phi0", "eq. 17 at phi = 0"), ("White", "White")):
-    posrows.append({"single-sphere law": label, "inside": M[f"r4_rz_{nm}_in"], "above": M[f"r4_rz_{nm}_above"], "below": M[f"r4_rz_{nm}_below"]})
-display(pd.DataFrame(posrows))
-md(f"Compare Richardson-Zaki's bed Reynolds number (index from eqs. 33 to 36 at the single particle's terminal Re, derived at the cell's `Ar/18`, `d/D = 0`) with the interval spanned by the bed Reynolds numbers `Re_B` from eq. 17 and `Re_T` from Tang's data, at the {M['r4_rz_total']} Tang cells. "
-   f"At phi = 0.6, Re = 1000 it is {M['r4_rz_phi06_Re1000_SN']:.1f} (Schiller and Nauman), {M['r4_rz_phi06_Re1000_eq17phi0']:.1f} (eq. 17 at phi = 0) and {M['r4_rz_phi06_Re1000_White']:.1f} (White), against {M['r4_rebed_phi06_Re1000']:.1f} for eq. 17 and 1000 for Tang's data. "
-   f"The position is the same under the three single-sphere laws at **{M['r4_rz_same_all']} of {M['r4_rz_total']}** cells and above the interval under all three at {M['r4_rz_above_all']}; "
-   f"smallest relative distance of a position from an interval edge: {M['r4_rz_margin']:.1e}. "
+LAWS = {"SN": "Schiller and Nauman (CHOSEN)", "TL": "Turton and Levenspiel", "White": "White", "Dalla": "Dallavalle", "eq17phi0": "eq. 17 at phi = 0 (a fit to arrays)"}
+display(pd.DataFrame([{"single-sphere law": label, "F at Re = 1000, over Turton and Levenspiel": round(M[f"r4_single_{nm}_over_TL"], 2),
+                       "above both": M[f"r4_rz_{nm}_above"], "between": M[f"r4_rz_{nm}_in"], "below both": M[f"r4_rz_{nm}_below"]} for nm, label in LAWS.items()]))
+SETS = {"rule": "Schiller-Nauman, White, Turton-Levenspiel (the rule)", "SN_TL": "Schiller-Nauman, Turton-Levenspiel",
+        "table1": "all four correlations of Table 1", "eq17phi0": "Schiller-Nauman, White, eq. 17 at phi = 0"}
+display(pd.DataFrame([{"laws compared": label, "same position": M[f"r4_rz_same_{st}"], "range for constants moved": f"{M[f'r4_rz_same_{st}_lo']} to {M[f'r4_rz_same_{st}_hi']}",
+                       "verdict": "decided" if M[f"r4_rz_same_{st}_lo"] >= M["r4_rz_threshold"] else ("undecided" if M[f"r4_rz_same_{st}_hi"] < M["r4_rz_threshold"] else "turns on the constants")} for st, label in SETS.items()]))
+md(f"Compare Richardson-Zaki's bed Reynolds number (index from eqs. 33 to 36 at the single particle's terminal Re, derived at the cell's `Ar/18`, `d/D = 0`) with the bed Reynolds numbers `Re_B` from eq. 17 and `Re_T` from Tang's data, at the {M['r4_rz_total']} Tang cells. "
+   f"**At Re up to 100 it is above both at {M['r4_rz_slow_above_table1']} of {M['r4_rz_slow_total']} cells under every one of the four correlations of Table 1**, by a factor of {M['r4_rz_slow_factor_min']:.2f} to {M['r4_rz_slow_factor_max']:.2f} with Schiller and Nauman or Turton and Levenspiel; the smallest excess, {100 * M['r4_rz_slow_margin']:.1f} %, is with one of the other two. "
+   f"When one constant of eqs. 33 to 36 moves by {SD.DEFAULTS['rz_step']} the count stays at least {M['r4_rz_slow_above_SN_TL_lo']} with those two laws and {M['r4_rz_slow_above_table1_lo']} with all four. "
+   f"At Re from 500 it is {M['r4_rz_fast_factor_min']:.2f} to {M['r4_rz_fast_factor_max']:.2f} times Tang's with those two, high in dilute and low in dense arrays. "
+   f"At phi = 0.6, Re = 1000 it is {M['r4_rz_phi06_Re1000_SN']:.1f} (Schiller and Nauman), {M['r4_rz_phi06_Re1000_TL']:.1f} (Turton and Levenspiel) and {M['r4_rz_phi06_Re1000_White']:.1f} (White), against {M['r4_rebed_phi06_Re1000']:.1f} for eq. 17 and 1000 for Tang's data.\n\n"
+   f"Over all cells the position is the same under the three laws of the rule at **{M['r4_rz_same_rule']} of {M['r4_rz_total']}** and above both at {M['r4_rz_above_rule']}; "
    f"RZ UNDECIDED (rule: the same position under all three at fewer than {M['r4_rz_threshold']} of {M['r4_rz_total']}): **{'holds' if M['r4_rz_undecided_holds'] else 'does not hold'}**. "
-   f"When one constant of eqs. 33 to 36 moves by {SD.DEFAULTS['rz_step']} (each of the six, both signs), the same-position count runs from {M['r4_rz_same_min_rounded']} to {M['r4_rz_same_max_rounded']}, so the verdict has a margin of {M['r4_rz_margin_rounded']} cells to its threshold under that rounding. "
-   "No claim follows about why Richardson-Zaki differs from either DNS. The Richardson-Zaki comparison uses a terminal Reynolds number from each single-sphere law and compares the resulting bed velocities.")
+   f"The count runs from {M['r4_rz_same_rule_lo']} to {M['r4_rz_same_rule_hi']} when one constant of eqs. 33 to 36 moves by {SD.DEFAULTS['rz_step']} (each of the six, both signs). "
+   f"The second table shows that the count depends on the laws compared: Schiller-Nauman and Turton-Levenspiel nearly always give one position, and White and Dallavalle, whose drag at Re = 1000 is {M['r4_single_White_over_TL']:.2f} and {M['r4_single_Dalla_over_TL']:.2f} times Turton and Levenspiel's, bring it down to the threshold. "
+   f"Eq. 17 at phi = 0 is not a single-sphere law to use here: its drag at Re = 1000 is {M['r4_single_eq17phi0_over_TL']:.2f} times Turton and Levenspiel's. So the statement that stands for every correlation is the one for Re up to 100; above it, the answer needs the single-sphere law and phi. "
+   f"Smallest relative distance of a position from an interval edge: {M['r4_rz_margin']:.1e}. "
+   "No claim follows about why Richardson-Zaki differs from either DNS.")
 
 # %% [markdown]
 # ## Validation
@@ -349,9 +365,11 @@ val("r2_Fsim_T", "r2_Fsim_T", 1e-6)
 val("r2_Fsim_phi06_Re1049", "r2_Fsim_phi06_Re1049", 1e-3)
 ex("r2_middle_outside", "r2_middle_outside")
 val("r2_middle_max_gap", "r2_middle_max_gap", 0.01)
-for _nm in ("phi01", "phi03", "phi05"):
-    val(f"r2_middle_hill_half_{_nm}", f"r2_middle_hill_half_{_nm}", 0.01)
-val("r2_middle_hill_half_max", "r2_middle_hill_half_max", 0.01)
+ex("r2_middle_one_stokes_cells", "r2_middle_one_stokes_cells", lambda M: M["r2_middle_one_stokes_edge"], 1e-4)
+ex("r2_middle_carman_within", "r2_middle_carman_within")
+ex("r2_middle_carman_total", "r2_middle_carman_total", structural=True, note="cells of the table with phi of 0.4 and more")
+for p in (0.1, 0.2, 0.3):
+    val(f"r2_middle_stokes_phi{p}", f"r2_middle_stokes_phi{p}", 0.005)
 ex("r2_bottom_re21_within", "r2_bottom_re21_within")
 ex("r2_bottom_re21_total", "r2_bottom_re21_total", structural=True, note="phi >= 0.3 cells at Re = 21 in the table")
 val("r2_bottom_max_gap", "r2_bottom_max_gap", 0.01)
@@ -392,6 +410,14 @@ ex("r3_ten_total", "r3_ten_total", structural=True, note="cells at Re = 100 with
 ex("r3_ten_below_holds", "r3_ten_below_holds", lambda M: M["r3_ten_z_margin"], 0.05)
 val("r3_ten_over_beetstra_max", "r3_ten_over_beetstra_max", 0.01)
 val("r3_ten_over_eq17_phi02_Re300", "r3_ten_over_eq17_phi02_Re300", 0.01)
+for nm in ("ten", "eq17"):
+    for w in ("min", "max"):
+        val(f"r3_{nm}_over_tang200_{w}", f"r3_{nm}_over_tang200_{w}", 0.01)
+    ex(f"r3_{nm}_tang200_within", f"r3_{nm}_tang200_within", lambda M, k=nm: M[f"r3_{k}_tang200_z_margin"], 0.02)
+ex("r3_tang200_total", "r3_tang200_total", structural=True, note="cells at Re = 200 with phi up to 0.5")
+for k in ("eq17_over_eq21_low_min", "eq17_over_eq21_low_max", "ten_over_eq21_min", "ten_over_eq21_max", "tang_phi02_Re200_excess", "z_phi02_Re200_smooth"):
+    val(f"r3_{k}", f"r3_{k}", 0.01)
+S.append(("r3_pairs_above200_disagree", "exact", lambda M: M["r3_pairs_above200_up"], dict(margin=zm, min_margin=1e-3, structural=False, note=None)))
 # R4
 val("r4_rebed_T", "r4_rebed_T", 1e-4)
 bnd("r4_stokes_gap", "r4_stokes_gap", 1e-9, "tolerance", note="closed form against the find_roots root, at the test condition")
@@ -408,17 +434,27 @@ for k in ("gap_phi06_Re1000", "gap_phi04_Re100", "gap_max", "gap_maxabslog_le100
 val("r4_gap_frac_le100", lambda M: M["r4_gap_pct_le100"] / 100, 0.01)
 ex("r4_together_holds", "r4_together_holds", lambda M: M["r4_together_margin"], 0.005)
 ex("r4_apart_holds", "r4_apart_holds", lambda M: M["r4_apart_margin"], 0.01)
-for nm in ("SN", "eq17phi0", "White"):
+rzm = lambda M: M["r4_rz_margin"]
+for nm in LAWS:
     for w in ("in", "above", "below"):
-        ex(f"r4_rz_{nm}_{w}", f"r4_rz_{nm}_{w}", lambda M: M["r4_rz_margin"], 1e-5)
+        ex(f"r4_rz_{nm}_{w}", f"r4_rz_{nm}_{w}", rzm, 1e-5)
+for nm in ("SN", "TL", "White"):
     val(f"r4_rz_phi06_Re1000_{nm}", f"r4_rz_phi06_Re1000_{nm}", 0.01)
-ex("r4_rz_above_all", "r4_rz_above_all", lambda M: M["r4_rz_margin"], 1e-5)
-ex("r4_rz_same_all", "r4_rz_same_all", lambda M: M["r4_rz_margin"], 1e-5)
+for st in SETS:
+    for w in ("", "_lo", "_hi"):
+        ex(f"r4_rz_same_{st}{w}", f"r4_rz_same_{st}{w}", rzm, 1e-5)
+ex("r4_rz_above_rule", "r4_rz_above_rule", rzm, 1e-5)
+for w in ("table1_lo", "SN_TL", "SN_TL_lo"):
+    ex(f"r4_rz_slow_above_{w}", f"r4_rz_slow_above_{w}", rzm, 1e-5)
+ex("r4_rz_slow_above_table1", "r4_rz_slow_above_table1", lambda M: M["r4_rz_slow_margin"], 1e-3)
+ex("r4_rz_slow_total", "r4_rz_slow_total", structural=True, note="Tang cells with Re up to 100")
+for k in ("slow_factor_min", "slow_factor_max", "fast_factor_min", "fast_factor_max"):
+    val(f"r4_rz_{k}", f"r4_rz_{k}", 0.01)
+for nm in ("White", "Dalla", "eq17phi0"):
+    val(f"r4_single_{nm}_over_TL", f"r4_single_{nm}_over_TL", 0.01)
 ex("r4_rz_total", "r4_rz_total", structural=True, note="Tang cells")
-ex("r4_rz_same_min_rounded", "r4_rz_same_min_rounded", lambda M: abs(SD.RZ_K - M["r4_rz_same_min_rounded"]), 1)
-ex("r4_rz_same_max_rounded", "r4_rz_same_max_rounded", lambda M: abs(SD.RZ_K - M["r4_rz_same_max_rounded"]), 1)
 ex("r4_rz_threshold", "r4_rz_threshold", structural=True, note="the Richardson-Zaki rule's threshold, fixed before the run")
-ex("r4_rz_undecided_holds", "r4_rz_undecided_holds", lambda M: abs(33 - M["r4_rz_same_all"]), 1)
+ex("r4_rz_undecided_holds", "r4_rz_undecided_holds", lambda M: abs(33 - M["r4_rz_same_rule"]), 1)
 ex("r4_roots_max", "r4_roots_max", structural=True, note="find_roots raises unless it returns exactly one root; a count other than 1 stops the page")
 
 GET = {name: g for name, kind, g, o in S}
@@ -433,7 +469,9 @@ for name, kind, g, o in S:
         claims.exact(name, int(x), margin=None if mg is None else mg(M), min_margin=o["min_margin"], structural=o["structural"], note=o["note"])
 
 ALLNAMES = [s[0] for s in S]
-RZ_NAMES = [f"r4_rz_{nm}_{w}" for nm in ("SN", "eq17phi0", "White") for w in ("in", "above", "below")]
+RZ_NAMES = [f"r4_rz_{nm}_{w}" for nm in LAWS for w in ("in", "above", "below")]
+SAME = [f"r4_rz_same_{st}{w}" for st in SETS for w in ("", "_lo", "_hi")]
+STOKES = [f"r2_middle_stokes_phi{p}" for p in (0.1, 0.2, 0.3)]
 BETA = [f"r2_phi02_Re{R}_beta_minus_assumed" for R in (21, 105, 210)]
 ERGB = [f"r2_phi02_Re{R}_implied_ergun_b" for R in (21, 105, 210)]
 GAPS = ["r4_gap_phi06_Re1000", "r4_gap_phi04_Re100", "r4_gap_max", "r4_gap_maxabslog_le100", "r4_gap_minabslog_ge500", "r4_gap_frac_le100"]
@@ -445,34 +483,38 @@ TEN = ["r3_ten_over_tang_min", "r3_ten_over_tang_max", "r3_ten_below_count", "r3
 ROWS = [
     ("Ergun b = 1.5 instead of 1.75", dict(ergun_b=1.5), ["r1_items_within_half_unit", "r1_ergun_alpha_phi05", "r2_bottom_max_gap"]),
     ("phi = 0 limit with the rounded 0.145", dict(phi0_coef_exact=False), ["r1_B9_identity_gap"]),
-    ("eq. 8 term dF left out of eq. 7", dict(hkl_dF=False), ["r1_fig2_dF_phi05", "r2_middle_max_gap"]),
+    ("eq. 8 term dF left out of eq. 7", dict(hkl_dF=False), ["r1_fig2_dF_phi05", "r2_middle_max_gap"] + STOKES),
     ("Hill's F3 used without the conversion", dict(hkl_conversion=False), ["r1_fig2_const_phi05", "r1_fig2_const_miss", "r1_hkl_conversion_gap"]),
     ("8 % and 3 % counted on the middle row", dict(count_rows="middle"), ["r2_max_abs", "r2_mean_abs", "r2_verdict_8", "r2_verdict_3"]),
-    ("deviation sign reversed (F_sim = F (1 + d))", dict(deviation_sign="F_minus_Fsim"), ["r2_Fsim_T", "r2_Fsim_phi06_Re1049", "r2_top_reproduced"]),
+    ("deviation sign reversed (F_sim = F (1 + d))", dict(deviation_sign="F_minus_Fsim"), ["r2_Fsim_T", "r2_Fsim_phi06_Re1049", "r2_top_reproduced", "r2_middle_one_stokes_cells"]),
     ("middle row compared with the top row", dict(middle_compare="top"), ["r2_middle_outside", "r2_middle_max_gap"]),
-    ("Carman coefficient 12 instead of 10 in the Stokes term of Hill et al.", dict(hill_carman=12.0),
-     ["r2_middle_hill_half_phi03", "r2_middle_hill_half_phi05", "r2_middle_hill_half_max"]),
-    ("Kim-Russel c ln c coefficient 2.5 instead of 135/64", dict(hill_kr_ln=2.5), ["r2_middle_hill_half_phi01"]),
+    ("Carman coefficient 12 instead of 10", dict(hill_carman=12.0), ["r2_middle_carman_within"]),
     ("Wen-Yu beta = 2.7", dict(wenyu_beta=2.7), BETA + ["r2_bottom_max_gap"]),
     ("Ergun a = 180", dict(ergun_a=180.0), ["r2_bottom_re21_within", "r2_bottom_max_gap"] + ERGB),
     ("Beetstra's SD read as 25 %", dict(sigma_beetstra=0.25),
      PAIRN + ["r3_spread_holds", "r3_z_phi03_Re105_eq21", "r3_z_phi03_Re105_eq17", "r3_z_edge_lo", "r3_z_edge_hi", "r3_sigma_beetstra",
-             "r3_ten_below_count", "r3_ten_below_holds", "r3_z_min_pairs200", "r3_pairs_all_undecided"]),
+             "r3_ten_below_count", "r3_ten_below_holds", "r3_z_min_pairs200", "r3_pairs_all_undecided", "r3_pairs_above200_disagree", "r3_eq17_tang200_within", "r3_z_phi02_Re200_smooth"]),
     ("Tang's F read as the total force (times 1 - phi)", dict(tang_as_total=True),
      ["r3_eq21_mean_dev", "r3_eq21_max_dev", "r3_verdict_tang_4pct", "r3_ratio_T", "r3_ratio_phi01_Re105"] + RATIOS + GAPS + ["r4_together_holds"]
-     + EDGE + ["r3_ten_below_count_tang_sd", "r4_rz_same_min_rounded", "r4_rz_same_max_rounded"]),
+     + EDGE + ["r3_ten_below_count_tang_sd", "r3_tang_phi02_Re200_excess", "r3_eq17_over_tang200_min", "r3_eq17_over_tang200_max"]),
     ("Tang's F divided by (1 - phi)", dict(tang_as_total="divide"), ["r3_factor_holds", "r4_apart_holds", "r4_gap_minabslog_ge500"]),
     ("no rescaling of Tang's value to Beetstra's Re", dict(rescale=None), ["r3_pairs100_agree", "r3_pairs100_disagree", "r3_pairs100_undecided"] + EDGE + ["r3_sd_spread_flip", "r3_pairs_all_undecided"]),
-    ("Tenneti's F not converted by 1 - phi", dict(tenneti_conversion=False), TEN),
+    ("Tenneti's F not converted by 1 - phi", dict(tenneti_conversion=False),
+     TEN + ["r3_ten_over_tang200_min", "r3_ten_over_tang200_max", "r3_ten_tang200_within", "r3_ten_over_eq21_min", "r3_ten_over_eq21_max"]),
     ("eq. 17 root read on the interstitial Re (that route only)", dict(beetstra_re="interstitial"),
-     ["r4_rebed_T"] + GAPS + ["r4_together_holds"]),
+     ["r4_rebed_T"] + GAPS + ["r4_together_holds", "r3_eq17_over_eq21_low_min", "r3_eq17_over_eq21_low_max"]),
     ("closed viscous limit drops 1 - phi (closed form only)", dict(stokes_closed_drop_voidage=True), ["r4_stokes_gap"]),
     ("asymptote with 0.44 for 0.413 (asymptote only)", dict(alpha_inf_coef=0.44), ["r4_inertial_gap"]),
     ("Wen-Yu exponent sign flipped", dict(wy_beta_sign=1.0), ["r4_wy_index_viscous", "r4_wy_index_inertial", "r4_wy_gap"]),
     ("Richardson-Zaki index read as n + 1", dict(rz_index_reading="n+1"),
-     RZ_NAMES + ["r4_rz_above_all", "r4_rz_same_all", "r4_rz_undecided_holds", "r4_rz_same_min_rounded", "r4_rz_same_max_rounded"]
-     + [f"r4_rz_phi06_Re1000_{n}" for n in ("SN", "eq17phi0", "White")]),
-    ("Richardson-Zaki constants moved by 0.05 instead of 0.005", dict(rz_step=0.05), ["r4_rz_step", "r4_rz_same_min_rounded", "r4_rz_same_max_rounded"]),
+     RZ_NAMES + SAME + ["r4_rz_above_rule", "r4_rz_slow_above_table1", "r4_rz_slow_above_table1_lo", "r4_rz_slow_above_SN_TL", "r4_rz_slow_above_SN_TL_lo"]
+     + [f"r4_rz_{k}" for k in ("slow_factor_min", "slow_factor_max", "fast_factor_min", "fast_factor_max")]
+     + [f"r4_rz_phi06_Re1000_{n}" for n in ("SN", "TL", "White")]),
+    ("Turton and Levenspiel's 16300 read as 1630", dict(tl_c=1630.0),
+     ["r4_rz_TL_in", "r4_rz_TL_above", "r4_rz_TL_below", "r4_rz_phi06_Re1000_TL", "r4_rz_same_SN_TL", "r4_rz_slow_factor_min"]
+     + [f"r4_single_{n}_over_TL" for n in ("White", "Dalla", "eq17phi0")]),
+    ("eq. 17 at phi = 0 as the third single-sphere law", dict(third_law="eq17phi0"), ["r4_rz_undecided_holds", "r4_rz_same_rule", "r4_rz_same_rule_lo", "r4_rz_same_rule_hi"]),
+    ("Richardson-Zaki constants moved by 0.05 instead of 0.005", dict(rz_step=0.05), ["r4_rz_step", "r4_rz_same_rule_lo", "r4_rz_same_table1_lo"]),
     ("Stokes coefficient 15 instead of 10 (closed forms)", dict(stokes_coef=15.0),
      ["r4_n0_phi0.1", "r4_n0_phi0.4", "r4_n0_phi0.6", "r4_stokes_velocity_ratio_RZ"]),
     ("3 phi (1 - phi) term replaced by 2 phi (1 - phi) (inertial index)", dict(alpha_term3=2.0), ["r4_n_inf_T"]),
@@ -489,25 +531,44 @@ uncovered = [n for n in ALLNAMES if n not in {m for r in ROWS for m in r[2]}]
 print("claims with no row (structural, labelled so):", len(uncovered))
 
 # the page's headline numbers are claims; the literals below are those the title cell writes
-for lit, nm in [("0.080", "r2_max_abs"), ("0.031", "r2_mean_abs"), ("35", "r2_cells"), ("4", "r3_pairs100_agree"),
-                ("6", "r3_pairs100_total"), ("6", "r3_pairs200_disagree"), ("8", "r3_pairs1000_disagree"),
-                ("1.5", "r3_ratio1000_min_eq21"), ("2.1", "r3_ratio1000_max_eq21"), ("8", "r3_ten_below_count"),
-                ("9", "r3_ten_total"), ("1.55", "r4_gap_phi06_Re1000"), ("8.7 %", "r4_gap_frac_le100"),
-                ("21", "r4_rz_same_all"), ("66", "r4_rz_total")]:
+for lit, nm in [("8.0 %", "r2_max_abs"), ("3.1 %", "r2_mean_abs"), ("35", "r2_cells"), ("14", "r3_pairs_above200_disagree"),
+                ("1.5", "r3_ratio1000_min_eq21"), ("2.1", "r3_ratio1000_max_eq21"), ("4", "r3_pairs100_agree"), ("6", "r3_pairs100_total"),
+                ("0.77", "r3_ten_over_tang200_min"), ("1.05", "r3_ten_over_tang200_max"), ("1.12", "r3_eq17_over_tang200_min"), ("1.41", "r3_eq17_over_tang200_max"),
+                ("0.78", "r3_ten_over_tang_min"), ("0.92", "r3_ten_over_tang_max"), ("1.55", "r4_gap_phi06_Re1000"), ("8.7 %", "r4_gap_frac_le100"),
+                ("22", "r4_rz_slow_above_table1"), ("1.16", "r4_rz_slow_factor_min"), ("1.40", "r4_rz_slow_factor_max")]:
     claims.says(lit, nm)
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# Little, and the page says so. The one pymrm call is `find_roots` (`pymrm.checks`), used for the bed-balance and terminal-velocity roots: the page requires its bracket scan to return exactly one root and report no failures, and stops otherwise. Everything else is closed-form evaluation of printed laws and arithmetic on two printed tables; scipy's `brentq` would do the same work. There is no operator, grid, `NumJac` or Newton solve (the only solve is a scalar root per balance), so nothing here exercises pymrm's discretisation, and the page does not claim a pymrm advantage. What the page does add to the sources is the comparison itself: the data recovered from a deviation table, the pair verdicts with their rules and margins, and the balance that carries the gap into a bed velocity (all derived here and labelled).
+# Little, and the page says so. The one pymrm call is `find_roots` (`pymrm.checks`), used for the bed-balance and terminal-velocity roots: the page requires its bracket scan to return exactly one root and report no failures, and stops otherwise. Everything else is closed-form evaluation of printed laws and arithmetic on two printed tables; scipy's `brentq` would do the same work. There is no operator, grid, `NumJac` or Newton solve (the only solve is a scalar root per balance), so nothing here exercises pymrm's discretisation, and the page does not claim a pymrm advantage. The disagreement itself is Tang et al.'s finding (pages 695 and 696) and, up to Re = 300, Tenneti et al.'s (page 1085). The page adds the data points recovered from a deviation table, the factor at each matched cell with its verdict and margin, and the balance that turns it into a bed velocity (all derived here and labelled).
 
 # %% [markdown]
 # ## Reuse
 #
-# - `closed_form.py` evaluates Beetstra's eq. 17, Tang's eq. 21, Tenneti's eq. 43 (with the `1 - phi` conversion), Ergun, Wen-Yu as Beetstra describes it, the single-sphere laws and Richardson-Zaki's index; each takes the printed constants as keyword arguments. `studies.re_bed(F, phi, A18)` accepts a different drag law as a callable `F(phi, Re)` and requires its bracket scan to return exactly one root with no reported failures.
+# - `closed_form.py` evaluates Beetstra's eq. 17, Tang's eq. 21, Tenneti's eq. 43 (with the `1 - phi` conversion), Ergun, Wen-Yu as Beetstra describes it, the four single-sphere laws of Beetstra's Table 1 and Richardson-Zaki's index. Eq. 17, Ergun, Wen-Yu and Richardson-Zaki take their printed constants as arguments; eq. 21, eq. 43 and eqs. 7 and 8 have them fixed. `studies.re_bed(F, phi, A18)` accepts a different drag law as a callable `F(phi, Re)` and requires its bracket scan to return exactly one root with no reported failures.
 # - The bed balance assumes a homogeneous bed of particles at rest on average, with the static-array drag; it is not a fluidised-bed model, and nothing here concerns moving particles.
-# - A user who needs one drag law with an uncertainty can use the spread shown here to gauge sensitivity to the drag law at the sampled conditions where the verdicts say DISAGREE, and use the printed 8 % as the fit precision against Beetstra's own data.
-# - Related pages: `A1.8` (closures against Richardson-Zaki; its Gidaspow and Wen-Yu question stays open here), `A1.5` (Richardson-Zaki), `A1.1` (Ergun), `A1.6` and `A1.7` (minimum fluidisation).
+# - Related pages: `A1.8` (drag closures for gas-solid beds), `A1.5` (Richardson-Zaki), `A1.1` (Ergun), `A1.6` and `A1.7` (minimum fluidisation).
+
+# %%
+HI_RE = (1.0e3, 1.0e4, 1.0e5)
+try:
+    SD.re_bed(cf.f17, 0.2, 1.0e6)
+    range_note = "a root inside the default bracket"
+except RuntimeError as err:
+    range_note = f"\"{str(err).split(',')[0]}\""
+jump = {R: float(cf.f_ergun(0.2, R) / cf.f_wenyu(0.2, R)) for R in (1e-6, 1.0, 10.0, 100.0, 1000.0)}
+md(f"""**Which law to use, for static random arrays of equal spheres at phi from 0.1 to 0.6.**
+
+- *Re from 200 to 1000:* Tang's eq. 21. It follows their data to {100 * M['r3_eq21_mean_dev']:.0f} % on average (largest {100 * M['r3_eq21_max_dev']:.0f} %), and at Re = 200 and 300 and phi up to 0.5 Tenneti's independent law is {M['r3_ten_over_eq21_min']:.2f} to {M['r3_ten_over_eq21_max']:.2f} times it. Above Re = 300 no second later DNS on this page supports it. As a sensitivity test, repeat the calculation with eq. 17.
+- *Re from 50 to 100:* eq. 17 or eq. 21; eq. 17 is {M['r3_eq17_over_eq21_low_min']:.2f} to {M['r3_eq17_over_eq21_low_max']:.2f} times eq. 21. Tenneti's law lies below both.
+- *Re from 21 to 50:* eq. 17, fitted to data there; Tang's data start at Re = 50.
+- *Not above Re = 1000 with eq. 21:* it is fitted up to there, and in dense arrays it turns negative: at phi = 0.6 it gives F = {float(cf.f21_tang(0.6, HI_RE[0])):.0f}, {float(cf.f21_tang(0.6, HI_RE[1])):.0f} and {float(cf.f21_tang(0.6, HI_RE[2])):.0f} at Re = 1e3, 1e4 and 1e5.
+- *The printed 8 %* of eq. 17 is its fit to Beetstra's own data, not its uncertainty.
+
+`studies.re_bed` searches up to Re = {SD.BRACKET[1]:g}. For a heavier particle it stops (Ar/18 = 1e6 at phi = 0.2 gives {range_note}); pass a larger `hi`, with a law that holds there.
+
+**The Ergun and Wen-Yu switch.** Beetstra et al. (p. 493) reprint the hybrid rule they attribute to Gidaspow: Ergun above phi = 0.2, Wen-Yu below, with "a discontinuity" at the switch. Both laws are here, so the jump can be read off: at phi = 0.2 Ergun's drag is {jump[1e-6]:.2f} times Wen-Yu's in the limit of small Re, {jump[1.0]:.2f} at Re = 1, {jump[10.0]:.2f} at 10, {jump[100.0]:.2f} at 100 and {jump[1000.0]:.2f} at 1000.""")
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

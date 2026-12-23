@@ -42,7 +42,7 @@ PARAMS = dict(
     dt_exp=-0.18,                 # eq. 9 diameter exponent
     dt_cap=1.0,                   # m, eq. 9 diameter dependence capped here
     m=(2.478, 2.964),             # c_G = m c_L, CO and H2 in C16H34
-    D_L=(45.5e-9, 17.2e-9),       # m2/s, CO and H2 at 240 C
+    D_L=(17.2e-9, 45.5e-9),       # m2/s, CO and H2 at 240 C; p. 284 prints them the other way round
     D_L_ref=2e-9,                 # m2/s, eq. 13
     kla_large=0.5,                # (k_L a)_large / eps_b, eq. 12-13 [1/s]
     kla_small=1.0,                # (k_L a)_small / eps_df, eq. 14 [1/s]
@@ -55,9 +55,16 @@ PARAMS = dict(
     b_pre=2.226,                  # eq. 3 [1/bar]
     b_act=-8236.0,                # eq. 3 temperature coefficient [K]
     T_kin=493.15,                 # K, reference temperature of eqs. 2 and 3
-    nu=(1.0, 2.0),                # moles CO and H2 per mole of the eq. 1 rate
+    nu=(1.0, 2.0),                # moles CO and H2 per mole of the eq. 1 rate, as in eqs. 19 and 20
     u_liq=0.0,                    # m/s, liquid outflow of eqs. 19-20 (U_L^o, not in Table 1)
 )
+
+#: The CO and H2 diffusivities in the order p. 284 prints them (H2 the slower one).
+D_L_PRINTED = (45.5e-9, 17.2e-9)
+
+#: Moles CO and H2 per mole of the eq. 1 rate when that rate is moles of CO + H2,
+#: as Yates and Satterfield measured it (feed and consumption ratio H2/CO = 2).
+NU_MEASURED = (1.0 / 3.0, 2.0 / 3.0)
 
 
 def hydrodynamics(U, eps_s, d_t=None, rho_g=None, p=None, **override):
@@ -83,6 +90,12 @@ def hydrodynamics(U, eps_s, d_t=None, rho_g=None, p=None, **override):
         ``eps_df`` (eqs. 7 and 11), ``v_small`` (eq. 8), ``U_df`` (eq. 10),
         ``eps_b`` (eq. 9) and ``eps`` (eq. 6), each shaped like ``U``.
 
+    Raises
+    ------
+    ValueError
+        When eq. 7 gives no positive small-bubble holdup (``eps_s`` at or above
+        ``eps_df_ref / 0.7``): the two-class split does not exist there.
+
     Notes
     -----
     Eq. 9's diameter dependence is capped: ``min(d_t, dt_cap) ** dt_exp``. At
@@ -94,6 +107,9 @@ def hydrodynamics(U, eps_s, d_t=None, rho_g=None, p=None, **override):
     rho_g = p["rho_g"] if rho_g is None else rho_g
     eps_df = (p["eps_df_ref"] * (rho_g / p["rho_g_ref"]) ** 0.48
               * (1.0 - 0.7 / p["eps_df_ref"] * eps_s))                    # eqs. 7, 11
+    if not np.all(eps_df > 0.0):
+        raise ValueError(f"eps_s = {eps_s}: eq. 7 gives a small-bubble holdup of {eps_df:.3g}; "
+                         f"it holds below eps_s = {p['eps_df_ref'] / 0.7:.4f}")
     v_small = p["v_small_ref"] + 0.8 * eps_s                              # eq. 8
     U_df = eps_df * v_small                                               # eq. 10
     excess = np.maximum(np.asarray(U, dtype=float) - U_df, 0.0)

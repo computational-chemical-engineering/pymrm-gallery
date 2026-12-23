@@ -74,7 +74,7 @@ the original papers could only sketch with a handful of points.
 | D3.10 | Reverse-flow SO2/VOC oxidation reactor | Bunimovich et al., *Chem. Eng. Sci.* 50 (1995) 565 | T1 | P2 |
 | D3.11 | Ammonia converter instability and load flexibility | Morud & Skogestad, *AIChE Journal* 44 (1998) | T1 | P2 |
 | D3.12 | Dynamic stratified downdraft biomass gasifier (Di Blasi) | Di Blasi, *Chemical Engineering Science* 55 (2000) | T2 | P2 |
-| D3.13 | Perhydro-dibenzyltoluene dehydrogenation reactor | Fikrt et al., *Applied Energy* 194 (2017) | T3 | P2 |
+| D3.13 | Perhydro-dibenzyltoluene dehydrogenation reactor with carrier evaporation | Geißelbrecht et al., *Energy Technology* 12 (2024) 2300813 | T1 | P2 |
 
 ---
 
@@ -208,7 +208,7 @@ solve, and overlaying them shows exactly where each asymptote fails.
 | H1.12 | Ammonia synthesis membrane reactor | This suite's `ammonia_synthesis_reactor` project | 2D axisymmetric, coupled p–T–c | S6+S7+S10 | T3 | *deferred* |
 | H1.13 | RO/NF concentration polarisation + film theory | — | Flux decline, rejection | S3 | T1 | P2 |
 | H1.14 | Electrodialysis / ion-exchange membrane | Ortiz et al., *Journal of Membrane Science* 252 (2005) | Nernst–Planck with electroneutrality | S10 | T2 | P3 |
-| H1.15 | Ammonia decomposition in a Pd-Ag membrane reactor | Cechetto et al., *Fuel Processing Technology* 216 (2021) | NH3 conversion and H2 recovery | S2+S7 | T3 | P1 |
+| H1.15 | Ammonia decomposition in a Pd-Ag membrane reactor | Cechetto et al., *Fuel Processing Technology* 216 (2021) | experimental; H2 recovery against the pressure-ratio limit | S2+S3 | T3 | P1 |
 
 **Gallery angle for H.** H1.12 is in-house work but **not yet published**, so it
 is deferred under the published-work-only policy

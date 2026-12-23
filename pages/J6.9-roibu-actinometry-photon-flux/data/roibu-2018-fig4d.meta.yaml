@@ -1,0 +1,45 @@
+dataset_id: roibu-2018-fig4d
+title: 'Fig. 4d of Roibu et al. (2018): S against residence time'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow
+    photo microreactors
+  container: Scientific Reports 8, 5421
+  doi: 10.1038/s41598-018-23735-2
+  access: Open access; PDF held outside the repository. No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.0004 in S
+  figure: Fig. 4d, p. 7
+  tool: poppler pdfimages + the planner's script digitise_roibu.py (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/j69_data/),
+    not in the repository
+  procedure: Embedded 300 ppi colour image (pdfimages). Axes from the frame and tick lines. Centroid of the marker.
+  estimated_error: +-0.0015 in S for 4c, +-0.0004 for 4d (1 px)
+  completeness: all points except the origin
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+conditions: 3e-4 M (legend and text; the caption says 11.7e-4 M), 8.1 mA per LED. S is the left side of Eq. 11 with l
+  = 0.0785 cm.
+columns:
+- name: residence_time_s
+  unit: s
+  description: as read
+- name: S
+  unit: '-'
+  description: as plotted
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). The article is CC BY 4.0. No figure, table image or page image
+  is reproduced.
+use: 'DIGITISED: S of the 8.1 mA run, a check of the exponent of its flux.'

@@ -3,9 +3,10 @@
 Model code of gallery page H1.1. Two separate single-field models, because they
 answer different questions:
 
-* the palladium WALL, steady radial diffusion of dissolved atomic hydrogen across
-  a cylindrical shell with Sieverts equilibrium at both faces; its throughput at
-  unit driving force is the permeance ``alpha_H`` of Eq. 1;
+* the palladium WALL, steady radial diffusion of dissolved atomic hydrogen
+  (counted as mol H2, two atoms each) across a cylindrical shell with Sieverts
+  equilibrium at both faces; its throughput at unit driving force is the
+  permeance ``alpha_H`` of Eq. 1;
 * a membrane CHANNEL, isothermal plug flow of hydrogen in an inert, hydrogen
   removed through the wall by an ``n``-power law against a permeate side at a
   fixed hydrogen mole fraction.
@@ -23,8 +24,8 @@ Permeator
 G_half, exact_half, exact_quadrature, exact_lin
     Exact channel solutions that share no code with the finite-volume assembly.
 q_series, n_apparent
-    A surface step in series with the wall, and the apparent pressure exponent
-    it produces.
+    A surface step on a nearly empty surface in series with the wall, and the
+    apparent pressure exponent it produces.
 root_log
     A root of an increasing function of a positive parameter, bracket widened
     until it brackets.
@@ -55,7 +56,8 @@ def sieverts_c(p_over_P0, C_0):
     p_over_P0 : float or numpy.ndarray
         Hydrogen partial pressure over the reference pressure ``P_0``.
     C_0 : float
-        Dissolved concentration in equilibrium with ``P_0`` (mol/m3).
+        Dissolved concentration in equilibrium with ``P_0``, in mol H2 per m3.
+        For a solubility in mol H per m3 (or H/Pd times the Pd density) pass half.
     """
     return C_0 * np.sqrt(p_over_P0)
 
@@ -68,11 +70,15 @@ def wall_solve(c_in, c_out, r_i, r_o, D, l_0, n_r=200, nu=1, D_profile=None):
     finishes it. ``D`` is given at the faces: uniform, or ``D_profile(r_f)``
     evaluated at the face positions, so a smoothly graded wall needs no face
     averaging (a jump in ``D`` between cells would need the harmonic mean).
+    Continuity of ``c`` holds only for a uniform solubility; where ``C_0`` varies
+    with ``r``, pass ``sqrt(p/P_0)`` as ``c_in`` and ``c_out`` and ``D(r) C_0(r)``
+    as ``D_profile``.
 
     Parameters
     ----------
     c_in, c_out : float
-        Dissolved concentration at ``r_i`` and ``r_o`` (mol/m3).
+        Dissolved concentration at ``r_i`` and ``r_o`` (mol H2/m3, which makes
+        ``Q_f`` a rate of H2).
     r_i, r_o : float
         Inner and outer radius (m).
     D : float
@@ -226,6 +232,8 @@ class Permeator:
         ``jac_const @ s^2 - source(s^2)``. For ``n = 1/2`` the sink becomes
         ``-Pi s / sqrt(s^2 + beta)``, smooth and linear through ``s = 0``. The
         Jacobian is ``jac_const @ diag(2 s)`` minus ``NumJac`` of the composed sink.
+        For another exponent the substitution that makes the sink linear near zero
+        is ``s = w**n``; ``sqrt(w)`` leaves it as ``s**(2 n)``, and Newton can fail.
         """
         g_src, jac_src = self.numjac(lambda x: self.source(x * x), s)
         w = s * s
@@ -249,7 +257,9 @@ class Permeator:
         ``brentq``. Past the extinction point the root decays quadratically per
         cell and underflows to 0, which then satisfies the cell equation. The
         march solves the assembled cell equations by scalar root finding, an
-        independent route to the same discrete solution as ``solve``.
+        independent route to the same discrete solution as ``solve``. For ``n``
+        other than 1/2 ``brentq`` can stop on its iteration limit in the
+        extinction tail and raise ``RuntimeError``.
         """
         h = np.diff(self.z_f)
         w_stop = self.beta * self.y_perm / (1.0 - self.y_perm) if self.y_perm > 0 else 0.0
@@ -383,6 +393,8 @@ def exact_lin(L, beta, Pi, w0=1.0):
 
 def q_series(pi1, lam, pi2=0.0, surface_power=2.0):
     """Flux through (surface | wall | surface) in series, scaled on ``alpha_H``.
+
+    The surface steps carry no site-blocking factor: the surface is nearly empty.
 
     ``q = a (pi1 - theta1^2) = alpha_H (theta1 - theta2) = a (theta2^2 - pi2)``,
     ``lam = alpha_H/a``. Eliminating ``theta1`` and ``theta2`` leaves

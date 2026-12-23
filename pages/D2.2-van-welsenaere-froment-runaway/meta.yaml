@@ -24,30 +24,33 @@ validation:
   - parameter reading against derived quantities printed in the paper (ln K, t_w, T_M, the Example 1 bracket)
   - the identity T_M^2 = a(T_M - T_w), exact from their Eq. 8
   - grid independence of the plug-flow solve, observed order and Richardson error
-  - all 30 numbers printed in their Section 6, criterion values and integration values kept separate
+  - 30 of the numbers printed in their Section 6, criterion values and integration values kept separate
   - pymrm reactor (hot spot root-found against T_M) against an independent phase-plane back-integration, and against bisection
+  - the first inflexion before the maximum from the full locus against the root on profiles integrated in z
   - pymrm continuation of the hot spot over the inlet pressure against independent solves
   - a defect-injection table in which every non-structural claim fails at least one row
 
 adds: >
   Their Figs. 6 and 7 exist only to solve one implicit equation without a
   computer; solving Eq. 20 directly turns both figures from inputs into checks.
-  Their Fig. 8 was four curves through a handful of back-integrated points,
-  because each point was expensive; with the same back-integration at 21 wall
-  temperatures it shows what the paper can only assert at one wall
-  temperature: the bracket is 27-66 % wide for the first criterion and 21-37 %
-  for the second, the second criterion is more conservative by 0.3 % at 600 K
+  Their Fig. 8 draws the limits, the mean and the exact value of both criteria
+  from 600 to 700 K; recomputed at 21 wall temperatures it gives the numbers:
+  the bracket is 27-66 % wide for the first criterion and 21-37 %
+  for the second, the second criterion (in the paper's simplified form) is more conservative by 0.3 % at 600 K
   and 15 % at 700 K, and despite the narrower bracket it is the FIRST
   criterion whose midpoint is the better estimate at every wall temperature
   (+0.3 to +1.2 % against its own exact value, against +1.7 to +4.7 %). The
-  paper compares them only at 625 K, where the midpoints are already 0.8 % and
-  3.2 % off. The pymrm reactor confirms the criterion-1 values, and pymrm
+  paper prints numbers for both only at 625 K, where the midpoints are already 0.8 % and
+  3.2 % off. The second criterion's order depends on the simplification: with the
+  full locus of the inflexion points its critical inlet pressure is 0.01805 atm at
+  625 K, 9 % above the first criterion's, and 4.9 to 20.5 % above it from 600 to
+  700 K. The pymrm reactor confirms the criterion-1 values, and pymrm
   continuation draws the hot spot through the runaway region (304 K for 1 %
-  more inlet pressure at 0.0182 atm, converged in the grid; steepest about 11 %
+  more inlet pressure at 0.0182 atm, converged in the grid; steepest about 10 %
   above criterion 1's critical inlet pressure).
 
 agreement: >
-  0.054 % mean absolute deviation over all 30 values printed in Section 6, worst
+  0.054 % mean absolute deviation over 30 of the values printed in Section 6, worst
   0.40 %, with nothing fitted. Separately: 0.051 % mean over the 25 closed-form
   criterion values and 0.069 % over the 5 numerical-integration values. The
   pymrm reactor and an independent phase-plane back-integration agree on the

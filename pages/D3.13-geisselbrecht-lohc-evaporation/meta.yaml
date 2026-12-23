@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.13
+slug: geisselbrecht-lohc-evaporation
+title: "Geisselbrecht et al. (2024): carrier evaporation, liquid residence time and hydrogen release from perhydro-dibenzyltoluene"
+section: D
+status: published
+tier: T1
+priority: P2
+structures: [S2, S3]
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Geißelbrecht, M.", "Benker, R.", "Seidel, A.", "Preuster, P."]
+  year: 2024
+  title: "Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor"
+  container: "Energy Technology 12, 2300813"
+  doi: "10.1002/ente.202300813"
+  note: >
+    Read from the page images: Eqs. 1 to 3 and the rate constants (p. 3), Figs. 4 and 5 (p. 4),
+    Table 1, Eq. 5 and the evaporation text (p. 5), Eqs. 6 to 9 and the bed data (p. 6), Table 2 and
+    Figs. 9 and 10 (p. 7). The relation between the two degrees of dehydrogenation, its limit, the form per mole
+    of feed and the comparison of the two residence-time rules are the page's own. No PDF and no page
+    image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 79
+datasets:
+  - geisselbrecht2024-table1.csv
+  - geisselbrecht2024-table2.csv
+  - geisselbrecht2024-fig4.csv
+  - geisselbrecht2024-fig5.csv
+  - geisselbrecht2024-fig9.csv
+  - geisselbrecht2024-fig10.csv
+  - geisselbrecht2024-fig10-greys.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the eight dispersion rows come from collocation, a second discretisation"
+  - "ten upwind cells with the outflow outlet against the explicit recursion for ten tanks"
+  - "orders of the finite-volume ladder against the closed form of plug flow for both residence-time rules"
+  - "finite volumes with axial dispersion against solve_bvp at Pe 25.9 and 13.0"
+  - "the relation between liquid and overall degree of dehydrogenation against marches with four rate laws and both rules"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Little for the ten tanks: a loop solves them and the joint fit is NumPy and SciPy. pymrm supplies the same
+  model at any axial mixing (ten outflow cells are ten tanks, fine grids are plug flow, construct_grad adds
+  dispersion), newton with NumJac, and checks.observed_orders, checks.find_roots and checks.check_jacobian.
+
+agreement: >
+  With one set of ten fitted constants, points 1 to 4 of Table 2 coincide with a residence time fixed by the
+  feed and Fig. 10 with a constant liquid hold-up; the next best pairing has about eight times the misfit.
+  This is not the only explanation: a fixed time in both outputs with a second vapour pressure for Fig. 10
+  has less than twice the misfit, and point 5 of Table 2 is not reproduced. The values are printed on the page and checked by CI.
+
+caveats: >
+  Vapour pressures, equilibrium correlation, density and the residence-time rule are not printed in the paper;
+  the constants are fitted within one model family. Table 2 and Fig. 10 are model output; the only measured
+  releases used are the five flows of Fig. 9, without printed errors, and they are not decisive alone. The limit
+  of the release holds for plug flow with the vapour removed, equal volatility and the equilibrium taken at the
+  total pressure. Fig. 10 is digitised from a raster, reading error 0.01 to 0.02 Nl/min. Dissolved hydrogen is
+  left out.

@@ -51,7 +51,7 @@ reference_also:
     year: 2001
     container: "Journal of Fluid Mechanics 448, 213-241"
     doi: "10.1017/S0022112001005948"
-    note: "Eqs. 10 (Kim and Russel) and 11 (Carman) of p. 222, the Stokes-flow drag of random arrays (Beetstra ref. 9), read from a page render; Table 2's middle row is not eq. 7 on eq. 6 nor on these (Stokes term as (1 - phi) times each)."
+    note: "Eq. 11 (Carman) of p. 222, the Stokes-flow drag of dense random arrays (Beetstra ref. 9), read from a page render; times 1 - phi it is the Stokes term of Table 2's middle row from phi = 0.4."
   - authors: ["Beetstra, R.", "van der Hoef, M. A.", "Kuipers, J. A. M."]
     year: 2007
     container: "AIChE Journal 53(11) 3020 (erratum)"
@@ -62,6 +62,10 @@ origin_not_consulted:
   - authors: ["van der Hoef, M. A.", "Beetstra, R.", "Kuipers, J. A. M."]
     container: "Journal of Fluid Mechanics 528, 233 (2005) (Beetstra ref. 12, 'reference I')"
     note: "Origin of the Stokes law eq. 6. Not on disk; eq. 6 is used as the 2007 paper prints it."
+  - authors: ["Koch, D. L.", "Sangani, A. S."]
+    container: "Journal of Fluid Mechanics 400, 229-263 (1999)"
+    doi: "10.1017/S0022112099006485"
+    note: "Not on disk. Hill, Koch and Ladd (2001, p. 214) mention its use of the Stokes-flow drag of fixed random arrays; the paper to check for the Stokes term of Table 2's middle row below phi = 0.4, which neither Hill paper prints."
   - authors: ["Wen, C. Y.", "Yu, Y. H."]
     container: "Chem. Eng. Progr. Symposium Series 62, 100 (1966) (Beetstra ref. 11)"
     note: "Not on disk. Used only as Beetstra describes it on p. 492 (eq. 4, beta = 3.7, Schiller and Naumann)."
@@ -75,8 +79,9 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - the verdicts, each with its rule fixed before the run and threshold distances printed: eq. 17 against Beetstra's own recovered data (largest absolute deviation 0.080 <!-- claim: r2_max_abs --> and mean absolute deviation 0.031 <!-- claim: r2_mean_abs --> over 35 <!-- claim: r2_cells --> cells; the fit band printed by Beetstra is not the uncertainty a user inherits), recovered data against Tang's DNS (agreement within three times the chosen log-ratio uncertainty scale at 4 <!-- claim: r3_pairs100_agree --> of 6 <!-- claim: r3_pairs100_total --> matched cells near Re = 100 and disagreement at 6 <!-- claim: r3_pairs200_disagree --> of 6 near Re = 200 and 8 <!-- claim: r3_pairs1000_disagree --> of 8 near Re = 1000, so the gap to Tang's DNS is larger at Re >= 200), and the bed-velocity factor between eq. 17 and Tang's data of 1.55 <!-- claim: r4_gap_phi06_Re1000 --> at phi = 0.6, Re = 1000; the Richardson-Zaki comparison is undecided by the page's rule"
+  - "PRIMARY - the verdicts, each with its rule fixed before the run (except the choice of single-sphere laws for Richardson and Zaki) and threshold distances printed: eq. 17 against Beetstra's own recovered data (largest absolute deviation 0.080 <!-- claim: r2_max_abs --> and mean absolute deviation 0.031 <!-- claim: r2_mean_abs --> over 35 <!-- claim: r2_cells --> cells; the fit band printed by Beetstra is not the uncertainty a user inherits), recovered data against Tang's DNS (agreement within three times the chosen log-ratio uncertainty scale at 4 <!-- claim: r3_pairs100_agree --> of 6 <!-- claim: r3_pairs100_total --> matched cells near Re = 100 and disagreement at 6 <!-- claim: r3_pairs200_disagree --> of 6 near Re = 200 and 8 <!-- claim: r3_pairs1000_disagree --> of 8 near Re = 1000, so the gap to Tang's DNS is larger at Re >= 200, as Tang et al. state on p. 695), and the bed-velocity factor between eq. 17 and Tang's data of 1.55 <!-- claim: r4_gap_phi06_Re1000 --> at phi = 0.6, Re = 1000; Richardson and Zaki give a higher bed velocity than both DNS at all 22 <!-- claim: r4_rz_slow_above_table1 --> cells with Re up to 100"
   - "two routes: every check value of an independent script (numpy and scipy brentq) agrees within its rtol; the closed forms of the viscous and inertial limits and Beetstra's beta-n rules agree with the find_roots roots (registered bounds); the phi = 0 identity of p. 498 holds with the exact coefficient"
+  - "Table 2's middle row, a second row of the source, confirms the recovered values: with eqs. 7 and 8 it implies one Stokes-flow drag per packing fraction at 35 <!-- claim: r2_middle_one_stokes_cells --> of 35 <!-- claim: r2_cells --> cells"
   - "no discretisation exists on this page (no grid, ladder or observed order); the page uses algebraic balances without spatial discretisation and requires each bracket scan to return exactly one root with no reported failures"
 
 adds: >
@@ -90,8 +95,8 @@ agreement: >
   and Tang's printed average deviation holds (mean 0.040 <!-- claim: r3_eq21_mean_dev -->). The Fig. 2 caption of Beetstra's paper does not follow from its eqs. 7 and 8 (constant miss 0.0086 <!-- claim: r1_fig2_const_miss -->).
 
 caveats: >
-  Static arrays only (the paper states this). Tang et al. attribute under-resolution to the Beetstra law and Beetstra et al. report their own resolution test; the
+  Static arrays only (the paper states this). Tang et al. (p. 696) and Tenneti et al. (pp. 1074, 1085) attribute under-resolution to the Beetstra simulations and Beetstra et al. report their own resolution test; the
   page leaves the cause of the gap open. Tang's standard deviations describe scatter over configurations, and the page applies Beetstra's average 2.5 % error as a fractional uncertainty proxy at each matched cell. The pair
   verdicts depend on the rescaling law (one cell turns on it) and on the chosen thresholds. The expansion balance assumes a homogeneous
-  bed of particles at rest on average; Richardson-Zaki's position is a comparison, not an explanation. Table 2's middle row is not
-  eq. 7 on eq. 6.
+  bed of particles at rest on average; Richardson-Zaki's position is a comparison, not an explanation. The Stokes-flow fit behind Table 2's
+  middle row is not printed in the paper.

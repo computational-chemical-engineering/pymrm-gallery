@@ -1,0 +1,52 @@
+dataset_id: stansch1997-fig2
+title: 'Fig. 2 of Stansch et al. (1997): conversions and yields against contact time at 700 and 830 C'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
+  doi: 10.1021/ie960562k
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 ppi bitmap of the figure
+  figure: Fig. 2a-c, journal page 2571 (PDF page 4)
+  tool: poppler pdfimages + the planner's digitise script (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/c215_data/),
+    not in the repository
+  procedure: Marker centres from a morphological opening and connected components, scale from the tick marks, both
+    by script; series assigned by eye.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 0.3 % (X_O2), 0.1 % (X_CH4), 0.05 % (yields), 0.1 kg s/m3; 0.1 % for the overlapping symbols
+    at 3.6 kg s/m3 in 2c (Y_CO2 830, Y_CO 700)
+  completeness: 71 rows. The caption does not say what the drawn lines are; only symbols are read. Y_C2H6 + Y_C2H4+
+    + Y_CO + Y_CO2 equals X_CH4 within 0.1 % (absolute) in all 830 C runs and in the 700 C runs up to 15 kg s/m3;
+    -0.15 and -0.38 % at 25 and 50 kg s/m3, 700 C. No Y_C2H4+ symbol is visible at 700 C, 3.6 kg s/m3.
+conditions: Feed 70 % CH4, 10 % O2, 20 % N2; hot-spot temperatures; total pressure, dilution and temperature profile
+  not printed.
+columns:
+- name: quantity
+  unit: '-'
+  description: X conversion, Y yield on methane fed; C2H4+ includes propane and propene
+- name: T_C
+  unit: C
+  description: hot-spot temperature
+- name: contact_time_kg_s_m3
+  unit: kg s/m3
+  description: catalyst mass over STP gas flow
+- name: value_pct
+  unit: '%'
+  description: reading
+use: 'DIGITISED READING: scores of the rate set (R2) and the sign test (R3). The constants of the rate set were
+  fitted by the authors to these runs.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

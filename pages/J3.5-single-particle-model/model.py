@@ -313,13 +313,18 @@ class Cell:
         return c_b, self.face_value(phi2, g_p)
 
     def cell_potential(self, y, I):
-        """Phi_1(collector) - Phi_1(lithium), Eq. 22, from the face values at x = 0."""
+        """Phi_1(collector) - Phi_1(lithium), Eq. 22, from the face values at x = 0.
+
+        The gauge Phi_1 = 0 stands for the electrode average. For a uniform
+        reaction the matrix drop from x to the collector, averaged over the
+        electrode, is I delta_c / (3 sigma).
+        """
         P = self.P
         c_b, phi2_b = self.boundary(y, I)
         i01 = P["i_0_1"] * np.sqrt((P["c_max"] - c_b) * c_b
                                    / ((P["c_max"] - P["c_0"]) * P["c_0"]))   # Eq. 8
         eta_s1 = 2 * self.rtf * np.arcsinh(I / (2 * i01))     # Eq. 6, alpha_a1 = alpha_c1
-        return -phi2_b - eta_s1 - I * self.dc / (2 * P["sigma"])
+        return -phi2_b - eta_s1 - I * self.dc / (3 * P["sigma"])
 
     def utilisation(self, y):
         """Eq. 25: mean solid concentration over c_T."""
@@ -571,7 +576,7 @@ def v_spm(u, I, P):
     """
     i_loc = -I / (a_spec(P) * P["delta_c"])        # uniform transfer current (insertion < 0)
     return (bv_invert(np.asarray(u, float) * P["c_T"], i_loc, pre0(P), P)
-            - eta_anode(I, P["c_0"], P) - I * P["delta_c"] / (2 * P["sigma"]))
+            - eta_anode(I, P["c_0"], P) - I * P["delta_c"] / (3 * P["sigma"]))
 
 
 def c_e(I, P):
@@ -591,6 +596,15 @@ def sigma_bar(I, P):
 def kappa_hat(I, kappa, P):
     """Table VI condition 3: thermal voltage over the typical electrolyte ohmic drop."""
     return rtf(P) * kappa / (I * (P["delta_s"] + P["delta_c"]))
+
+
+def salt_group(I, P):
+    """Table VI caption condition: ``I L / (D F c_0)``, which must be far below one.
+
+    It is ``C_e`` over ``c_0 / c_cap``, with ``c_cap = (1 - eps) c_T delta_c / L`` the
+    capacity per volume of cell; the capacity cancels.
+    """
+    return I * (P["delta_s"] + P["delta_c"]) / (P["D"] * F_CONST * P["c_0"])
 
 
 def c_r(I, P):
@@ -807,7 +821,7 @@ class SPMe:
         pre = rec["pre_bar"] if pre is None else pre                         # Eqs. 48n-o analogue
         c_an = P["c_0"] + rec["c_wall"] if c_anode is None else c_anode
         return (bv_invert(np.asarray(u, float) * P["c_T"], i_loc, pre, P) + ohm + conc
-                - eta_anode(I, c_an, P) - I * dc / (2 * P["sigma"]))
+                - eta_anode(I, c_an, P) - I * dc / (3 * P["sigma"]))
 
     def v_at(self, u, I, **vkw):
         """SPMe cell potential at utilisations ``u`` of one galvanostatic discharge."""

@@ -69,13 +69,20 @@ review:
     `unassigned`. That is a deliberate choice rather than a gap to be filled
     later: Eq. 19 contains no gas-density term, so the correlation can be tested
     against the positions alone, using all 63 points instead of a curated subset
-    - the labels are not needed for it. They are needed only for the
-    gas-independence claim, and for that the SF6 group is sufficient, because it
-    is the density extreme (6.7 against 0.18-1.83 kg/m3).
+    - the labels are not needed for it. They are needed for the gas-independence
+    claim. The SF6 group alone tests that only by extrapolation, because no other
+    gas has a marker at its velocities; the eye readings in
+    krishna-ellenberger-1996-fig11-gas-labels.csv give the comparison of helium
+    with air and argon at equal excess velocity.
 
 missing:
   - "One helium marker, the second triangle from the left, drawn inside a square.
-     Identified by the reviewer, not recovered by the detector. 1 of ~64."
+     Identified by the reviewer, not recovered by the detector; read by eye in
+     krishna-ellenberger-1996-fig11-gas-labels.csv."
+  - "One diamond at the corner of the axes, near 0.01 m/s and a holdup of 0.01."
+  - "An unknown number of markers in the dense band between about 0.1 and 0.24 m/s,
+     where the outlines overlap and were not resolved. The isolated markers at the
+     edges of the band therefore weigh too much in an average over this file."
 
 columns:
   - {name: U_minus_Udf, unit: m/s, description: "excess gas velocity above the dense-phase velocity, measured"}

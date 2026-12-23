@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 240
+runtime_seconds: 280
 datasets:
   - doyle-fuller-newman-1993-fig2.csv
   - doyle-fuller-newman-1993-parameters.csv
@@ -34,7 +34,9 @@ validation:
   - >-
     the four digitised Figure 2 discharge curves, pooled mean absolute deviation
     25.5 <!-- claim: discharge_pooled_mad_mV --> mV, and the charge curve,
-    65.1 <!-- claim: mad_charge_mV --> mV
+    65.1 <!-- claim: mad_charge_mV --> mV; a doubled conductivity and a tenfold exchange
+    current density at the lithium are run beside them, and the curves do not separate
+    the two
   - >-
     Eq. 16 (open-circuit potential, read from a page image) against the paper's own
     plotted dashed curve, 3.25 <!-- claim: ocp_eq16_mad_mV --> mV mean absolute deviation
@@ -72,10 +74,11 @@ adds: >
   with the paper's own results: the Bruggeman exponent in the cathode salt flux,
   where eps^1.5 is ruled out because it exhausts the electrolyte early in the
   discharge, contradicting their Figure 3; and the factor nu = 2 missing from
-  Eq. 5's concentration term, which thermodynamics requires for a 1:1 salt but
-  which Figure 2 cannot decide. It sweeps and refines the porosity optimisation
+  Eq. 5's concentration term, which thermodynamics requires for a 1:1 salt while
+  the printed form comes closer to the discharge and charge curves. It sweeps and refines the porosity optimisation
   the paper reports as one sentence: the maximum is at 0.591
-  <!-- claim: porosity_optimum -->, just below the paper's, flat, with the loss
+  <!-- claim: porosity_optimum -->, equal to the paper's 0.60 within the flatness of
+  the maximum, with the loss
   above the optimum the larger at equal distance, 0.0216 <!-- claim: loss_above_015 -->
   against 0.0163 <!-- claim: loss_below_015 --> at 0.15. The cell is one Newton system per backward-Euler step on pymrm
   operators, with the flux boundary conditions as Neumann data computed from the
@@ -86,7 +89,7 @@ agreement: >
   <!-- claim: ocp_eq16_mad_mV --> mV mean absolute deviation, against a
   digitisation accurate to about 3 mV. The four discharge curves are reproduced
   to a pooled mean absolute deviation of 25.5 <!-- claim: discharge_pooled_mad_mV -->
-  mV on a 3 V scale with nothing fitted (16.8 <!-- claim: mad_I5_mV -->, 24.1
+  mV on a 3 V scale with no parameter value fitted (16.8 <!-- claim: mad_I5_mV -->, 24.1
   <!-- claim: mad_I10_mV -->, 25.9 <!-- claim: mad_I13_mV --> and 34.0
   <!-- claim: mad_I20_mV --> mV at I = 5, 10, 13 and 20 A/m2), and every
   transport-limited 1.9 V crossing arrives early, by 0.014
@@ -119,20 +122,26 @@ caveats: >
   constant recovered from the paper's own dimensionless groups, whose two routes
   differ by 18.7 <!-- claim: kappa_route_spread_pct --> %. It therefore carries no
   concentration dependence, which the paper is explicit about mattering. The
-  model is uniformly slightly too polarised on discharge (bias -23.8
+  model is too polarised over most of each discharge curve (bias -23.8
   <!-- claim: discharge_pooled_bias_mV --> mV against a 25.5
   <!-- claim: discharge_pooled_mad_mV --> mV mean absolute deviation) and the
-  charge curve is over-polarised by 64.9 <!-- claim: charge_bias_mV --> mV in the
-  opposite direction. A deviation that follows the sign of the current is the
-  signature of a series resistance, not of the kinetics or the open-circuit
-  potential; that it is the constant conductivity is the likely reading, not a
-  measured one.
+  charge curve is over-polarised by 64.9 <!-- claim: charge_bias_mV --> mV. The
+  deviation follows the sign of the current, as ohmic, kinetic and concentration
+  overpotentials all do, so its cause is not identified: a doubled conductivity
+  and a tenfold exchange current density at the lithium bring the discharge curves
+  to 8.5 <!-- claim: alt_kappa_x2_mad_mV --> and 7.7 <!-- claim: alt_i01_x10_mad_mV -->
+  mV, and the paper's printed values exclude both. A kappa(c) with its maximum near c_0,
+  as the paper describes, would increase the deviation with the factor 2 in Eq. 5
+  and act in the right direction with the printed factor; neither is computed.
 
   The factor nu = 2 in Eq. 5 is settled by thermodynamics and NOT by Figure 2:
-  the printed form gives a smaller mean deviation (18.2 <!-- claim: nu1_mad_mV -->
-  mV) and puts the transport-limited crossings late where the corrected one puts
-  them early; the two bracket the published curves. The page prints both rather
-  than choosing by fit.
+  the printed form gives a smaller mean deviation on discharge
+  (18.2 <!-- claim: nu1_mad_mV --> mV) and on charge
+  (21.7 <!-- claim: nu1_mad_charge_mV --> mV), and puts the transport-limited
+  crossings late where the corrected one puts them early; the two bracket the
+  published discharge crossings. The published curves may have been computed with
+  Eq. 5 as printed, which is an inference. The page prints both rather than
+  choosing by fit.
 
   The 1.9 V and 1.7 V crossings are used as endpoint markers instead of "where
   the curve stops", because where a published curve stops is the authors' choice.

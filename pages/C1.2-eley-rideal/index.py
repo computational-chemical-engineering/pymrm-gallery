@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Eley-Rideal kinetics: the impact rate law, and the case that the name is wrong"
-# description: "The gas-collision (impact) rate law contrasted with Langmuir-Hinshelwood kinetics imported from C1.1: every printed limit derived, a dimensionally inconsistent printed maximum condition reported, the identifiability window root-found, and the founding 1947 LHHW dataset shown to reject the impact form for exactly one reason, its hydrogen-pressure span."
+# description: "The gas-collision (impact) rate law contrasted with Langmuir-Hinshelwood kinetics imported from C1.1: every printed limit derived, a dimensionally inconsistent printed maximum condition reported, the concentration range that separates the two laws root-found for several placements, and the founding 1947 LHHW dataset shown to reject the impact form through its hydrogen term."
 # categories: [sec:C, struct:S1, tier:T0, data:tier6, phase:gas, phase:gas-solid, phase:liquid-solid]
 # date: 2026-08-08
 # ---
@@ -25,6 +25,21 @@
 # # Eley-Rideal kinetics: the impact rate law, and the case that the name is wrong
 #
 # **Catalog ID:** `C1.2` · **Structures:** `S1` (pointwise rate algebra) · **Tier:** T0
+#
+# **Two rate laws compete for a reaction on a catalyst: in the impact (Eley-Rideal) law a
+# gas molecule strikes an adsorbed one, in the Langmuir-Hinshelwood law both are adsorbed,
+# and an experiment can tell them apart only at the right concentrations. For noiseless
+# rates and a tolerance of 16.86 % in the rate, the reactant that is adsorbed in both laws must be varied by
+# a factor of 3.9 when the range is centred at three times the concentration of maximum rate, and by far
+# more when it is centred on that maximum. Varying the
+# other reactant needs only a factor of 2.0, provided the range is centred where its own
+# adsorption term equals the rest of the denominator. On the 40 codimer runs of Hougen and
+# Watson (1947), taken as independent, the impact law misses the measured rates by 7.4
+# percentage points more than the law with both adsorbed (95 % interval 2.0 to 12.7): it makes the
+# rate proportional to the hydrogen pressure, and the measured rate rises more slowly than that,
+# which shows in the 12 runs with a hydrogen pressure below 0.2 or above 1.0 atm. The name is disputed as well: the
+# source of this page argues that Langmuir proposed the impact mechanism in 1922, and that
+# Eley and Rideal studied another one.**
 #
 # The mechanism in which a gas-phase molecule reacts by direct collision with a
 # chemisorbed one is called the **Eley-Rideal (E-R) mechanism** in surface
@@ -88,6 +103,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.optimize import least_squares, minimize, minimize_scalar
+from scipy.stats import f as f_dist, t as t_dist
 from pymrm import newton, NumJac
 from pymrm.checks import find_roots
 from gallery_utils import Claims, cite_data, load_claims, load_data, load_meta
@@ -99,8 +115,10 @@ PAGE_C11 = "C1.1-lhhw-hougen-watson"   # the borrowed Hougen and Watson tables, 
 BREAK = []   # (injected defect, claim, clean value, broken value, caught)
 
 # Okabe-Ito, assigned in a fixed order and never cycled:
-#   0 Langmuir-Hinshelwood  1 impact (Langmuir-Rideal)  2 non-competing L-H, Eq. (3c)  3 window misfit
-COL = {"lh": "#0072B2", "lr": "#D55E00", "nc": "#009E73", "win": "#CC79A7"}
+#   0 Langmuir-Hinshelwood  1 impact (Langmuir-Rideal)  2 non-competing L-H, Eq. (3c)
+#   3 window misfit, centred on the maximum  4 centred beyond it  5 centred before it
+COL = {"lh": "#0072B2", "lr": "#D55E00", "nc": "#009E73", "win": "#CC79A7",
+       "beyond": "#E69F00", "before": "#56B4E9"}
 
 
 def brk(row, metric, broken):
@@ -692,8 +710,8 @@ fig.tight_layout(); plt.show()
 #
 # The paper prints (p. 719, quoted verbatim in *The published model*): "The rate
 # of the L-H reaction should even reach a maximum for c$_A$ = K$_A$." The
-# maximum is real, it is the L-H law's signature and the reason the two laws are
-# distinguishable at all, but the printed condition equates a concentration to an
+# maximum is real and is one of the two signatures of the L-H law (the other is an
+# order in B below 1), but the printed condition equates a concentration to an
 # inverse concentration. Three computations pin this down:
 #
 # 1. **the closed form** from the paper's own Eq. (3a), $K_Ac_A^* = 1 + K_Bc_B$
@@ -837,19 +855,32 @@ impact law.""",
 # than for the other, but the question if one of the two models can be rejected
 # remains unanswered."
 #
-# This section turns that paragraph into a number. Take **noiseless** rates from
-# the L-H law (reduced 3a) on a log-window of $x$ of total span $w$ centred on
-# the L-H maximum $x=1$ (the most discriminating placement: the L-R law is
-# monotone and can never turn over), and **fit the impact law to them** with
-# $\ln k'$ and $K'$ free, on a fixed 401-point log grid of the window. The
-# misfit $\mathrm{dev}(w)$ is the **mean absolute log-deviation** on the window
-# (about the mean relative deviation, the same scale as the 1947 fit's average
-# deviation). The data are noiseless, so $\mathrm{dev}$ is a model discrepancy, not
-# a statistical estimate and carries no standard error; the fit has two
-# parameters on the grid's points, so its degrees of freedom are two fewer than
-# the grid. The identifiability threshold $w^*$ solves
-# $\mathrm{dev}(w^*) = \text{tolerance}$ on $w \in [1.05, 5\times10^4]$ with
-# `find_roots`, exactly one root required, never read off a sweep.
+# This section turns that paragraph into numbers. Take **noiseless** rates from
+# the L-H law (reduced 3a) on a log-window of $x = K_Ac_A$ of total span $w$ centred at
+# $x_0$, and **fit the impact law to them** with $\ln k'$ and $K'$ free, on a fixed
+# 401-point log grid of the window. The reference placement is $x_0 = 1$, the L-H maximum;
+# windows above the maximum discriminate better, because there the L-H order becomes
+# negative and the order of the impact law cannot.
+#
+# **The measure.** The misfit $\mathrm{dev}(w)$ is the **mean absolute deviation of
+# $\ln r$** over the window, at the $k'$ and $K'$ that make it smallest. It is about the
+# mean relative deviation of the *rate*. The book's own average deviation is that of
+# $R=\sqrt{p_Hp_U/r}$, which is half the deviation of the rate, so the tolerance to
+# compare with is `C1.1`'s rate-space scatter. The worst-case measure (the largest instead
+# of the mean deviation) is computed beside it: it gives shorter spans with the same
+# dependence on the placement. The data are noiseless, so $\mathrm{dev}$ is a model
+# discrepancy, not a statistical estimate, and carries no standard error. The threshold is
+# a chosen criterion, not a detection limit: with many runs a smaller misfit can be
+# detected. The span $w^*$ solves $\mathrm{dev}(w^*) = \text{tolerance}$ on
+# $w \in [1.05, 5\times10^4]$ with `find_roots`, exactly one root required, never read off
+# a sweep. The 401-point grid sets the third digit: on a much finer grid the span on the
+# maximum is 40.1.
+#
+# **The other direction.** At fixed $c_A$ the impact law is exactly first order in $c_B$,
+# with only $k'$ to fit, while the full Eq. (3a) has the order
+# $(1+K_Ac_A-K_Bc_B)/(1+K_Ac_A+K_Bc_B)$. With $b = K_Bc_B/(1+K_Ac_A)$ the misfit depends on
+# the centre and the span of $b$ only, and the same measure and tolerance give the span of
+# the colliding species.
 #
 # The objective is a mean of absolute values, which has no analytic derivative at
 # its minimum, so the minimiser is a **scan plus a refinement, and the scan is
@@ -860,17 +891,20 @@ impact law.""",
 # median-profile of $\ln k'$ (for the mean absolute norm the optimal intercept is
 # the residual median) followed by a scan of $\ln K'$ on 121 points over
 # $[-15, 15]$ and a bounded Brent refinement inside the bracket of the best scan
-# point. Different search space, different optimizer family, no shared iteration.
-# The tolerances are the book's own average deviation, recomputed from Table C's
-# printed percentages, a 5 % level, and `C1.1`'s published rate-space scatter.
+# point, compared with the two limiting forms $K' \to 0$ (first order) and
+# $K' \to \infty$ (zero order), because beyond the maximum the best $K'$ can lie at
+# infinity. Different search space, different optimizer family, no shared iteration.
+# The tolerance is `C1.1`'s published rate-space scatter; a rate deviation of the size of
+# the book's average deviation in $R$ (recomputed from Table C's printed percentages) and a
+# 5 % level show how the span depends on it.
 
 # %%
 NW = 401                     # the metric's definition grid (refined below)
 W_LO, W_HI = 1.05, 5e4       # physical range of the window span w (w > 1; the upper end is far
                              # past the largest threshold, which the scan must find inside it)
-TOL_BOOK = float(TC.pct_delta_printed.abs().mean()) / 100   # the book's average deviation, Table C
+TOL_BOOK = float(TC.pct_delta_printed.abs().mean()) / 100   # size of the book's average deviation (of R), Table C
 TOL_5 = 0.05                                                # a 5 % precision, chosen
-TOL_RATE = C11["rate_space_scatter_pct_200C"] / 100         # C1.1's published rate-space scatter
+TOL_RATE = C11["rate_space_scatter_pct_200C"] / 100         # C1.1's published rate-space scatter: the tolerance
 
 
 def _window(w, x0, n):
@@ -882,7 +916,8 @@ def _window(w, x0, n):
 def window_misfit(w, x0=1.0, n=NW, route="A", norm="mean"):
     """Best impact-law misfit to noiseless L-H rates on the window of span ``w`` centred at
     ``x0``, by route A (2-D scan then Nelder-Mead) or route B (median profile, scan of ln K',
-    bounded refine). ``norm="max"`` is the worst-case misfit (route A only)."""
+    bounded refine, and the limits K' -> 0 and K' -> infinity). ``norm="max"`` is the
+    worst-case misfit, whose optimal intercept is the mid-range of the residuals."""
     xv, lr = _window(w, x0, n)
     lx = np.log(xv)
     if route == "A":
@@ -895,19 +930,17 @@ def window_misfit(w, x0=1.0, n=NW, route="A", norm="mean"):
         return min(minimize(obj, s0, method="Nelder-Mead",
                             options=dict(xatol=1e-11, fatol=1e-13, maxiter=40000)).fun
                    for s0 in starts)
-    if norm != "mean":
-        raise ValueError("route B is the exact profile of the mean absolute norm only")
 
-    def g(lnq):
-        e = lr - (lx - np.log1p(np.exp(lnq) * xv))
-        return np.mean(np.abs(e - np.median(e)))         # exact profile of ln k'
+    def profile(e):                                      # the exact profile of ln k'
+        if norm == "max":
+            return 0.5 * (e.max() - e.min())
+        return np.mean(np.abs(e - np.median(e)))
+    g = lambda lnq: profile(lr - (lx - np.log1p(np.exp(lnq) * xv)))
     lq = np.linspace(-15, 15, 121)
-    vals = np.array([g(q) for q in lq])
-    i = int(np.argmin(vals))
-    if i in (0, len(lq) - 1):
-        raise ValueError(f"the best ln K' is at or beyond the end of [-15, 15] for w = {w:.4g}")
-    return minimize_scalar(g, bounds=(lq[i - 1], lq[i + 1]), method="bounded",
-                           options=dict(xatol=1e-12)).fun
+    i = min(max(int(np.argmin([g(q) for q in lq])), 1), len(lq) - 2)
+    inner = minimize_scalar(g, bounds=(lq[i - 1], lq[i + 1]), method="bounded",
+                            options=dict(xatol=1e-12)).fun
+    return min(inner, profile(lr - lx), profile(lr))     # K' -> 0 and K' -> infinity
 
 
 def wstar(tol, route="A", x0=1.0, n=NW, norm="mean"):
@@ -916,9 +949,22 @@ def wstar(tol, route="A", x0=1.0, n=NW, norm="mean"):
                     n=24, log=True, xtol=1e-8)
 
 
+def partner_misfit(w, b0, expo=2):
+    """Misfit of a first-order law (only ln k' free) to the noiseless full Eq. (3a) at fixed c_A,
+    on the window of span ``w`` of b = K_B c_B / (1 + K_A c_A) centred at ``b0``."""
+    e = -expo * np.log1p(b0 * np.exp(np.linspace(-0.5, 0.5, NW) * np.log(w)))
+    return np.mean(np.abs(e - np.median(e)))
+
+
+def wstar_partner(tol, b0, expo=2):
+    """The span of the colliding species at which ``partner_misfit`` equals ``tol``."""
+    return one_root(lambda w: partner_misfit(w, b0, expo) - tol, W_LO, W_HI, n=24, log=True, xtol=1e-8)
+
+
 wstar_A = wstar(TOL_BOOK)
 wstar_B = wstar(TOL_BOOK, route="B")
 wstar_B_fine = wstar(TOL_BOOK, route="B", n=1601)
+wstar_tol169_fine = wstar(TOL_RATE, route="B", n=25601)
 wstar_all = {"wstar_tol844": wstar_A, "wstar_tol5": wstar(TOL_5), "wstar_tol169": wstar(TOL_RATE)}
 print({k: round(v, 4) for k, v in wstar_all.items()}, "route B:", round(wstar_B, 4))
 
@@ -933,9 +979,47 @@ claims.bound("wstar_tol844_two_routes_rel", abs(wstar_A / wstar_B - 1.0), max=1e
 claims.bound("wstar_tol844_grid_refined_rel", abs(wstar_B_fine / wstar_B - 1.0), max=2e-2,
              basis="chosen", note="about four times the measured effect of 401 to 1601 points; "
                                   "the break row uses a 21-point definition grid")
+claims.value("wstar_tol169_grid_refined", wstar_tol169_fine, rtol=1e-3)
 claims.value("smallw_quad_const", smallw_const(), rtol=1e-3)
 dev_center001 = window_misfit(wstar_A, x0=0.01)
 claims.value("dev_at_wstar_center001", dev_center001, rtol=1e-3)
+
+# the placement of the window: spans at the rate-space tolerance for centres before, on and beyond the maximum
+CENTRES = {"wstar_tol169_center03": 0.3, "wstar_tol169": 1.0, "wstar_tol169_center3": 3.0,
+           "wstar_tol169_center10": 10.0}
+spans = {n: wstar(TOL_RATE, route="B", x0=x0) for n, x0 in CENTRES.items()}
+
+
+def centres_two_routes(shift=1.0):
+    """Largest relative distance from the tolerance of route A's misfit at route B's spans;
+    ``shift`` moves the centre route A uses."""
+    return max(abs(window_misfit(spans[n], x0 * shift) / TOL_RATE - 1.0) for n, x0 in CENTRES.items())
+
+
+claims.value("rate_tolerance_pct", 100 * TOL_RATE, rtol=1e-3)
+for n in CENTRES:
+    if n not in claims.metrics:
+        claims.value(n, spans[n], rtol=1e-3)
+claims.bound("wstar_centers_two_routes_rel", centres_two_routes(), max=1e-6, basis="tolerance")
+claims.bound("misfit_center001_at_widest_span", window_misfit(W_HI, x0=0.01, route="B"), max=TOL_RATE,
+             basis="chosen", note="the tolerance: no span of the range reaches it at this centre")
+PARTNER = {"wpartner_tol169_center1": 1.0, "wpartner_tol169_center01": 0.1}
+for n, b0 in PARTNER.items():
+    claims.value(n, wstar_partner(TOL_RATE, b0), rtol=1e-3)
+brk("tolerance read in R-space (the book's average deviation)", "rate_tolerance_pct", 100 * TOL_BOOK)
+SHIFT = 1.5
+brk_all(f"every window centre moved by a factor {SHIFT}",
+        {n: wstar(TOL_RATE, route="B", x0=SHIFT * x0) for n, x0 in CENTRES.items()})
+brk(f"route A with its window centres moved by a factor {SHIFT}", "wstar_centers_two_routes_rel",
+    centres_two_routes(SHIFT))
+brk("the widest window centred on the maximum instead", "misfit_center001_at_widest_span",
+    window_misfit(W_HI, x0=1.0, route="B"))
+brk_all("L-H denominator exponent 1 instead of 2 (window in c_B)",
+        {n: wstar_partner(TOL_RATE, b0, expo=1) for n, b0 in PARTNER.items()})
+print(f"spans needed at a tolerance of {100 * TOL_RATE:.2f} % in the rate, adsorbing species A:")
+print(pd.DataFrame({"centre K_A c_A": list(CENTRES.values()), "mean deviation": list(spans.values()),
+                    "worst deviation": [wstar(TOL_RATE, route="B", x0=x0, norm="max") for x0 in CENTRES.values()]
+                    }).to_string(index=False, float_format=lambda v: f"{v:.4g}"))
 
 brk_helper("window centred at x0 = 0.01, where both laws are first order", lambda: {
     "wstar_tol844": wstar(TOL_BOOK, x0=0.01)}, ["wstar_tol844"])
@@ -946,47 +1030,60 @@ brk("route B window centred at x0 = 0.5", "wstar_tol844_two_routes_rel",
     abs(wstar_A / wstar(TOL_BOOK, route="B", x0=0.5) - 1.0))
 brk("definition grid of 21 points", "wstar_tol844_grid_refined_rel",
     abs(wstar_B_fine / wstar(TOL_BOOK, route="B", n=21) - 1.0))
+brk("definition grid of 21 points for the span on the maximum", "wstar_tol169_grid_refined",
+    wstar(TOL_RATE, route="B", n=21))
 brk("small window centred at x0 = 0.01", "smallw_quad_const", smallw_const(x0=0.01))
 brk("misfit read at the window centred at x0 = 0.02", "dev_at_wstar_center001",
     window_misfit(wstar_A, x0=0.02))
 
-say("""**$w^* = @@w@@$** at the tolerance of the book's own average deviation (@@tb@@ %, recomputed
-from Table C's printed percentages). Routes A and B agree to @@g1@@; moving route B's definition grid
-from 401 to 1601 points moves it by @@g2@@. The chemisorbing species' concentration must span a
-factor of about **@@wr@@, just over a decade, centred on the L-H maximum** before the best impact-law
-fit misses noiseless L-H rates by more than that deviation. At 5 %: $w^* = @@w5@@$. At `C1.1`'s
-rate-space scatter (@@ts@@ %, from its claims): $w^* = @@w169@@$. Small windows obey
+say("""At `C1.1`'s rate-space scatter (@@ts@@ %, from its claims), a window centred **on** the L-H
+maximum must span a factor **$w^* = @@w169@@$** before the best impact-law fit misses noiseless L-H
+rates by the tolerance. The placement matters more than the width: centred at three times the maximum a
+factor **@@w3@@** is enough and at ten times it @@w10@@, centred at 0.3 times the maximum it takes
+@@w03@@, and centred at 0.01 times the maximum, where both laws are first order, no span up to $@@whi@@$
+reaches it (misfit @@dhi@@ against @@tr@@). **Measure beyond the suspected maximum.** The two routes agree
+at every centre: route A's misfit at route B's span is within @@gc@@ of the tolerance.
+
+**Varying the colliding species B instead** takes a factor **@@b1@@** when the window is centred at
+$K_Bc_B = 1+K_Ac_A$ and @@b01@@ when it is centred at a tenth of that.
+
+**How the span on the maximum depends on the tolerance.** A rate deviation of @@tb@@ % (the size of the
+book's average deviation, which is a deviation of $R$; `C1.1` measures a ratio of @@rr@@ between the
+two) gives $w^* = @@w@@$, and 5 % gives @@w5@@. For the first of these, routes A and B agree to @@g1@@
+and moving route B's definition grid from 401 to 1601 points moves it by @@g2@@; the same span
+centred at 0.01 times the maximum leaves a misfit of only @@d@@. Small windows on the maximum obey
 $\\mathrm{dev} \\approx C(\\ln w)^2$ with measured $C = @@c@@$ (a measured constant, not a derived
-one). Centre the window where both laws are first order and the misfit at $w^*$ falls to @@d@@
-against the tolerance of @@tb2@@, a factor of @@fac@@ lower (the break table shows that no span up to
-$@@whi@@$ then reaches the tolerance). **Width buys nothing without curvature**, which is the
-quantitative content of the paper's "limited range" warning.""",
-    w=f"{wstar_A:.2f}", tb=f"{100 * TOL_BOOK:.2f}", tb2=f"{TOL_BOOK:.4f}",
+one). This is the quantitative content of the paper's "limited range" warning.""",
+    ts=f"{claims['rate_tolerance_pct']:.2f}", w169=f"{claims['wstar_tol169']:.1f}",
+    w3=f"{claims['wstar_tol169_center3']:.1f}", w10=f"{claims['wstar_tol169_center10']:.1f}",
+    w03=f"{claims['wstar_tol169_center03']:.0f}", whi=f"{W_HI:.0f}",
+    dhi=f"{claims['misfit_center001_at_widest_span']:.3f}", tr=f"{TOL_RATE:.4f}",
+    gc=f"{claims['wstar_centers_two_routes_rel']:.0e}",
+    b1=f"{claims['wpartner_tol169_center1']:.1f}", b01=f"{claims['wpartner_tol169_center01']:.0f}",
+    tb=f"{100 * TOL_BOOK:.2f}", rr=f"{C11['rate_space_over_R_space_ratio']:.2f}",
+    w=f"{wstar_A:.1f}", w5=f"{claims['wstar_tol5']:.1f}",
     g1=f"{claims['wstar_tol844_two_routes_rel']:.0e}", g2=f"{claims['wstar_tol844_grid_refined_rel']:.1e}",
-    wr=f"{round(wstar_A)}", w5=f"{claims['wstar_tol5']:.2f}", ts=f"{100 * TOL_RATE:.2f}",
-    w169=f"{claims['wstar_tol169']:.1f}", c=f"{claims['smallw_quad_const']:.4f}",
-    d=f"{dev_center001:.1e}", fac=f"{TOL_BOOK / dev_center001:.0f}", whi=f"{W_HI:.0f}")
+    d=f"{dev_center001:.1e}", c=f"{claims['smallw_quad_const']:.4f}")
 
 # %%
 # Figure 2: the identifiability window (route B, which is fast; route A is the check).
-wg = np.logspace(np.log10(1.1), np.log10(300), 60)
-dv = np.array([window_misfit(w, route="B") for w in wg])
-dv001 = np.array([window_misfit(w, x0=0.01, route="B") for w in wg])
-fig, ax = plt.subplots(figsize=(6.8, 4.2))
-ax.loglog(wg, dv, color=COL["win"], lw=2, label="dev(w), window centred on the L-H maximum")
-ax.loglog(wg, dv001, color=COL["win"], lw=1.2, ls="--",
-          label="dev(w), centred at $x_0=0.01$ (both laws first order)")
-ax.loglog(wg, claims["smallw_quad_const"] * np.log(wg) ** 2, color="0.6", lw=1, ls=":",
-          label="measured small-window law $C(\\ln w)^2$")
-for tol, lab, ws in ((TOL_BOOK, "the book's average deviation", claims["wstar_tol844"]),
-                     (TOL_RATE, "rate-space scatter, C1.1", claims["wstar_tol169"])):
-    ax.axhline(tol, color="0.8", lw=0.8, zorder=0)
-    ax.plot([ws], [tol], "o", ms=7, color=COL["win"], mfc="white", zorder=5)
-    ax.annotate(f"$w^*$ = {ws:.1f}\n{lab}", xy=(ws, tol), xytext=(ws * 1.35, tol * 0.5),
-                fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.7, color="0.4"))
+wg = np.logspace(np.log10(1.1), 3, 60)
+fig, ax = plt.subplots(figsize=(6.8, 4.4))
+ax.axhline(TOL_RATE, color="0.7", lw=0.8, zorder=0)
+ax.text(1.12, TOL_RATE * 1.08, "tolerance: rate-space scatter, C1.1", fontsize=8, color="0.4")
+for x0, c, lab in ((3.0, COL["beyond"], "centred at 3 times the maximum"),
+                   (1.0, COL["win"], "centred on the L-H maximum"),
+                   (0.3, COL["before"], "centred at 0.3 times the maximum")):
+    ax.loglog(wg, [window_misfit(w, x0, route="B") for w in wg], color=c, lw=2, label=lab)
+    ws = next(spans[n] for n, v in CENTRES.items() if v == x0)
+    ax.plot([ws], [TOL_RATE], "o", ms=7, color=c, mfc="white", zorder=5)
+    ax.annotate(f"$w^*$ = {ws:.3g}", xy=(ws, TOL_RATE), xytext=(ws * 0.62, TOL_RATE * 1.7), fontsize=8)
+ax.loglog(wg, [window_misfit(w, x0=0.01, route="B") for w in wg], color="0.4", lw=1.2, ls="--",
+          label="centred at 0.01 times the maximum (both laws first order)")
+ax.set_ylim(1e-5, 3)
 ax.set_xlabel("total span $w$ of $K_Ac_A$ (log window)")
 ax.set_ylabel("best impact-law misfit to noiseless L-H rates\n(mean abs log-deviation)")
-ax.set_title("How wide before Eq. (3b) can be rejected: Prins's p. 719 paragraph, quantified",
+ax.set_title("The span that separates Eq. (3b) from L-H depends on where the window sits",
              fontsize=10)
 ax.legend(frameon=False, fontsize=8, loc="lower right")
 fig.tight_layout(); plt.show()
@@ -1005,8 +1102,9 @@ fig.tight_layout(); plt.show()
 # **(o)**, $r = k'K_Up_Up_H/(1+K_Up_U+K_Sp_S)$, is **exactly Prins's Eq. (3b)**
 # instantiated for chemisorbed codimer (with the product's adsorption term
 # retained) and colliding H₂, hydrogen in the numerator only. The book rejected
-# (o) by its **sign test** (its printed verdict in Table D: `f0;apos`, a term that
-# should be absent is fitted nonzero), not by fit quality. Two cautions from `C1.1`,
+# (o) because the coefficient $f$ of $p_H$, which this mechanism requires to be zero, was
+# fitted nonzero at all three temperatures ("$f$ should be 0", Tables D to F); at 200 °C it
+# adds that $a$ is negative. It made no comparison of fit quality for (o). Two cautions from `C1.1`,
 # honoured here: the printed 200 °C rows of the impact mechanisms sit in the
 # **corrupted-worksheet family**, so their printed constants are never used
 # (everything is refitted from Table A); and `C1.1` showed the "a should be
@@ -1020,6 +1118,17 @@ fig.tight_layout(); plt.show()
 # either **noiseless rates generated from mechanism (d)** at the printed compositions
 # (the power study), or the **measured rates** of the printed runs. A second optimizer
 # family, a bounded trust-region fit on the positive parameters, is the cross-check.
+#
+# **The tests on the measured rates.** (o) and (d) are fitted at each of the three
+# temperatures separately, and compared in three ways: (i) the paired per-run difference of
+# their absolute residuals, over the 200 °C runs and over all runs, with its standard error;
+# (ii) the same difference for runs that were left out of the fit one at a time, which
+# removes the advantage of (d)'s extra parameter; (iii) the extra-sum-of-squares F test of
+# adding $K_Hp_H$ to (o)'s denominator. All three take the runs as independent; the F test
+# also takes the relative errors as normal with one variance per temperature, and treats the
+# models as linear near their optimum. An error shared by a series of runs would make every
+# standard error and p-value here too small.
+#
 # The converted constants are `C1.1`'s: $K_U = b/a$, $K_S = c/a$, $K_H = f/a$, and the
 # lumped prefactor $1/a^2$. A defect is entered by inverting one conversion ($a/b$ for
 # $b/a$) or by scaling the hydrogen term of the generator.
@@ -1044,6 +1153,7 @@ FORMS = {   # number of parameters, rate as a function of (p, pH, pU, pS)
     "o": (3, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Uv + p[2] * Sv)),            # Eq. (3b) = mechanism (o)
     "p": (2, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Uv)),                        # (3b) without the product term
     "oH": (4, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Uv + p[2] * Sv + p[3] * Hv)),  # first power, H term allowed
+    "oP": (4, lambda p, Hv, Uv, Sv: p[0] * Hv ** p[3] * Uv / (1 + p[1] * Uv + p[2] * Sv)),   # (o) with a power of p_H
     "d": (4, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Hv + p[2] * Uv + p[3] * Sv) ** 2)}
 
 
@@ -1143,6 +1253,129 @@ def measured_fits(rates, se_power=0.5):
             "lr_gap_measured_over_se": diff.mean() / (diff.std(ddof=1) / len(diff) ** se_power)}
 
 
+def columns(b):
+    """p_H, p_U, p_S and the measured rate of a block of Table A."""
+    return [b[kk].to_numpy(dtype=float) for kk in ("pH_atm", "pU_atm", "pS_atm", "r_lbmol_per_lb_hr")]
+
+
+def f_test(sse_small, sse_large, extra, dof):
+    """Extra-sum-of-squares F statistic and its p-value."""
+    F = (sse_small - sse_large) / extra / (sse_large / dof)
+    return F, float(f_dist.sf(F, extra, dof))
+
+
+def h_term_test(b, held_pH=False):
+    """(o) against (o) + K_H p_H on the measured rates of block ``b``: sums of squares, mean misfits
+    in per cent, F and p. ``held_pH=True`` gives the added term a constant hydrogen pressure."""
+    Hv, Uv, Sv, r = columns(b)
+    _, e_o = fit_form("o", Hv, Uv, Sv, r)
+    npar, fun = FORMS["oH"]
+    Ht = np.full_like(Hv, Hv.mean()) if held_pH else Hv
+    res = lambda lp: fun(np.exp(lp), Ht, Uv, Sv) / Ht * Hv / r - 1      # only the added term sees Ht
+    fit = min((least_squares(res, np.full(npar, x0), method="lm", max_nfev=40000)
+               for x0 in (0.0, -1.0, 1.0)), key=lambda q: q.cost)
+    so, sh = float(np.sum((e_o / 100) ** 2)), float(np.sum(fit.fun ** 2))
+    F, p = f_test(so, sh, 1, len(r) - npar)
+    return dict(sse_o=so, sse_oH=sh, o=e_o.mean(), oH=100 * np.abs(fit.fun).mean(), F=F, p=p)
+
+
+TEMPS = tuple(sorted(int(t) for t in A.temp_C.unique()))
+H_MID = (0.2, 1.0)      # atm: the runs at 200 C outside this range carry its hydrogen span
+
+
+def hydrogen_tests(held_pH=False):
+    """The nested test of the hydrogen term at each temperature, pooled, and at 200 C without the runs
+    outside ``H_MID``."""
+    t = {T: h_term_test(A[A.temp_C == T], held_pH) for T in TEMPS}
+    out = {f"meas_KH_F_{T}C": t[T]["F"] for T in TEMPS} | {f"meas_KH_p_{T}C": t[T]["p"] for T in TEMPS}
+    out["meas_oH_mean_pct_200C"] = t[T_DESIGN]["oH"]
+    out["meas_KH_F_pooled"], out["meas_KH_p_pooled"] = f_test(
+        sum(q["sse_o"] for q in t.values()), sum(q["sse_oH"] for q in t.values()),
+        len(TEMPS), len(A) - 4 * len(TEMPS))
+    mid = blk[blk.pH_atm.between(*H_MID)]
+    out["meas_KH_F_200C_mid_pH"] = h_term_test(mid, held_pH)["F"]
+    tm = {T: h_term_test(A[(A.temp_C == T) & A.pH_atm.between(*H_MID)], held_pH) for T in TEMPS}
+    n_mid = int(A.pH_atm.between(*H_MID).sum())
+    out["meas_KH_F_pooled_mid_pH"] = f_test(
+        sum(q["sse_o"] for q in tm.values()), sum(q["sse_oH"] for q in tm.values()),
+        len(TEMPS), n_mid - 4 * len(TEMPS))[0]
+    return out
+
+
+def n_outside_window(window=H_MID):
+    """Number of runs, at all temperatures, whose hydrogen pressure lies outside ``window`` (atm)."""
+    return int((~A.pH_atm.between(*window)).sum())
+
+
+def hydrogen_forms(rate_of=lambda b: columns(b)[3]):
+    """Sums of squared relative residuals, pooled over the temperatures, of three four-parameter laws
+    fitted per temperature: (o) with a power of p_H in the numerator, (o) + K_H p_H, and mechanism (d)."""
+    sse = {"oP": 0.0, "oH": 0.0, "d": 0.0}
+    for T in TEMPS:
+        b = A[A.temp_C == T]
+        Hv, Uv, Sv, _ = columns(b)
+        for form in sse:
+            sse[form] += float(np.sum((fit_form(form, Hv, Uv, Sv, rate_of(b))[1] / 100) ** 2))
+    return {"sse_hpow_pooled": sse["oP"], "sse_oH_pooled": sse["oH"], "sse_d_pooled": sse["d"]}
+
+
+def run_condition(runs):
+    """The condition of each run: its run number in Table A, shared by the repeats of one condition
+    (3c and 3d, 11a, 11d and 11e, ...)."""
+    return runs.str.extract(r"(\d+)")[0].astype(int).to_numpy()
+
+
+def grouped_se(diff, groups):
+    """Standard error of the mean of ``diff`` when the runs of a group are dependent: the cluster-robust
+    form sqrt(G / (G - 1) * sum_g (sum_{i in g} (d_i - mean))^2) / n."""
+    e = diff - diff.mean()
+    labels = np.unique(groups)
+    G = len(labels)
+    return float(np.sqrt(G / (G - 1) * sum(e[groups == q].sum() ** 2 for q in labels)) / len(diff))
+
+
+def all_runs_gap(rate_of=lambda b: columns(b)[3], leave_one_out=False):
+    """(o) minus (d) in absolute relative residual, per cent points, paired per run over all runs, each
+    law fitted per temperature: mean, standard error sd / sqrt(n), their ratio and the 95 % t interval.
+    ``rate_of(block)`` gives the rates; ``leave_one_out`` predicts each run from a fit without it."""
+    e = {"o": [], "d": []}
+    cond = []
+    for T in TEMPS:
+        b = A[A.temp_C == T]
+        cond.extend(f"{T}-{q}" for q in run_condition(b.run))
+        Hv, Uv, Sv, _ = columns(b)
+        r = rate_of(b)
+        for form in e:
+            if not leave_one_out:
+                e[form].extend(fit_form(form, Hv, Uv, Sv, r)[1])
+                continue
+            for i in range(len(b)):
+                k = np.arange(len(b)) != i
+                p = fit_form(form, Hv[k], Uv[k], Sv[k], r[k])[0]
+                e[form].append(100 * abs(FORMS[form][1](p, Hv[i], Uv[i], Sv[i]) / r[i] - 1))
+    diff = np.array(e["o"]) - np.array(e["d"])
+    n, gap = len(diff), diff.mean()
+    se = diff.std(ddof=1) / np.sqrt(n)
+    half = t_dist.ppf(0.975, n - 1) * se
+    pre = "loo_" if leave_one_out else "all_"
+    se_g = grouped_se(diff, np.array(cond))
+    return {pre + "gap_se_grouped_pts": se_g, pre + "gap_over_se_grouped": gap / se_g,
+            pre + "o_mean_pct": np.mean(e["o"]), pre + "d_mean_pct": np.mean(e["d"]), pre + "gap_pts": gap,
+            pre + "gap_se_pts": se, pre + "gap_over_se": gap / se, pre + "gap_lo_pts": gap - half,
+            pre + "gap_hi_pts": gap + half}
+
+
+def codimer_pH_span_needed(tol):
+    """Hydrogen span (largest over smallest p_H) at which (o) misses noiseless (d) rates by ``tol``, the
+    design's hydrogen pressures compressed in log around their geometric mean, the rest unchanged."""
+    gm, cd = np.exp(np.log(H).mean()), codimer()
+
+    def excess(q):
+        h = gm * (H / gm) ** q
+        return fit_form("o", h, U, S, rate_d(cd, h, U, S))[1].mean() - 100 * tol
+    return pH_span(T_DESIGN) ** one_root(excess, 0.0, 1.0, n=12, xtol=1e-8)
+
+
 def pH_span(temp_C):
     """Ratio of the largest to the smallest hydrogen pressure of the runs at one temperature."""
     h = A[A.temp_C == temp_C].pH_atm
@@ -1177,6 +1410,24 @@ for name in ("lh_d_measured_mean_pct", "lr_o_measured_mean_pct", "lr_gap_measure
     claims.value(name, MF[name], rtol=1e-3)
 claims.bound("lr_gap_measured_over_se", MF["lr_gap_measured_over_se"], max=2.0, basis="chosen",
              note="two standard errors, the page's convention for calling a paired difference resolved")
+HT, AG, LG = hydrogen_tests(), all_runs_gap(), all_runs_gap(leave_one_out=True)
+for name, v in HT.items():
+    claims.value(name, v, rtol=1e-2)
+for name, v in (AG | LG).items():
+    if name not in ("all_gap_over_se", "all_gap_over_se_grouped"):
+        claims.value(name, v, rtol=1e-2)
+claims.bound("all_gap_over_se_grouped", AG["all_gap_over_se_grouped"], min=2.0, basis="chosen",
+             note="two standard errors, the page's convention for calling a paired difference resolved")
+HF = hydrogen_forms()
+for name, v in HF.items():
+    claims.value(name, v, rtol=1e-2)
+claims.exact("n_runs_outside_H_window", n_outside_window())
+claims.exact("n_conditions", len(np.unique(np.concatenate(
+    [[f"{T}-{q}" for q in run_condition(A[A.temp_C == T].run)] for T in TEMPS]))))
+claims.bound("all_gap_over_se", AG["all_gap_over_se"], min=2.0, basis="chosen",
+             note="two standard errors, the page's convention for calling a paired difference resolved")
+claims.value("codimer_pH_span_at_scatter", codimer_pH_span_needed(TOL_RATE), rtol=1e-3)
+claims.exact("n_runs_all", len(A))
 
 
 def brk_moved(row, got):
@@ -1212,6 +1463,22 @@ brk("block read at 275 C instead of 200 C", "pH_span_factor", pH_span(275))
 rates_slip = robs.copy(); rates_slip[(blk.run == "3c").to_numpy()] *= 10
 brk_moved("rate of run 3c mistyped with a factor 10", measured_fits(rates_slip))
 brk_moved("standard error taken as sd / n", measured_fits(robs, se_power=1.0))
+brk_moved("hydrogen held constant in the added term", hydrogen_tests(held_pH=True))
+
+
+def o_rates(b):
+    """Rates of the fitted impact law at the runs of a block: data for which (o) is true."""
+    Hv, Uv, Sv, r = columns(b)
+    return FORMS["o"][1](fit_form("o", Hv, Uv, Sv, r)[0], Hv, Uv, Sv)
+
+
+brk_moved("rates generated by the fitted impact law in place of the measured ones",
+          all_runs_gap(o_rates) | all_runs_gap(o_rates, leave_one_out=True) | hydrogen_forms(o_rates))
+brk("hydrogen window read as 0.1 to 3 atm", "n_runs_outside_H_window", n_outside_window((0.1, 3.0)))
+brk("repeats counted as separate conditions", "n_conditions", len(A))
+brk("tolerance read in R-space (the book's average deviation)", "codimer_pH_span_at_scatter",
+    codimer_pH_span_needed(TOL_BOOK))
+brk("block read at 275 C only", "n_runs_all", n_runs(275))
 
 # %%
 cd0 = codimer()
@@ -1223,7 +1490,8 @@ gap **@@w@@** unit), and run 25a is off by
 from this gap by @@gd@@, a bound). The printed per-run percentages give a mean |Δ| of **@@m@@ %** in
 transformed $R$-space (@@r@@ runs); `C1.1` recomputes @@c11@@ % from the data. The same fit scatters
 **@@sc@@ %** in rate space against `C1.1`'s published @@sc11@@ % (relative gap @@rg@@). That rate-space
-scatter is the noise floor every discrimination claim below is judged against.""",
+scatter is the criterion every noiseless misfit below is compared with, a chosen threshold and not a
+detection limit.""",
     ku=f"{cd0['KU']:.4f}", ks=f"{cd0['KS']:.4f}", kh=f"{cd0['KH']:.4f}",
     n=claims["codimer_Rcalc_rows_within_one_unit"], nr=claims["runs_at_200C"],
     w=f"{claims['codimer_Rcalc_worst_gap_units_ex25a']:.1f}", g=f"{claims['codimer_25a_abs_gap']:.3f}",
@@ -1236,25 +1504,48 @@ say("""**The power study (noiseless mechanism-(d) rates at the printed compositi
 impact law).** The impact law misses them by **@@mo@@ % mean (@@mx@@ % worst)** over the design, at the
 least-squares-optimal fit (the declared protocol; a second optimizer family agrees to
 @@t@@; minimising the mean |Δ| directly, by Nelder-Mead from the least-squares optimum and three fixed
-starts, gives the smaller @@dm@@ %), against the @@sc@@ % rate-space scatter. So **on noiseless rates the 1947 design separates Prins's Eq. (3b) from mechanism (d) by fit quality alone**, independently of the sign test the book actually used; on the measured runs it does not (next paragraph). The data are
-noiseless, so these are model discrepancies without standard errors.
+starts, gives the smaller @@dm@@ %), against the @@sc@@ % rate-space scatter. So **on noiseless rates the
+1947 design separates Prins's Eq. (3b) from mechanism (d) by fit quality alone**, through the same
+hydrogen term for which the book rejected it. The data are noiseless, so these are model discrepancies
+without standard errors.
 
-**Against the measured rates** ($n = @@nn@@$ runs): mechanism (d), four fitted parameters, so
+**Against the measured rates at 200 °C** ($n = @@nn@@$ runs): mechanism (d), four fitted parameters, so
 @@dd@@ degrees of freedom, fits to a mean absolute relative residual of @@md@@ %; (o), three parameters
 and @@do@@ degrees of freedom, to @@mo2@@ %. The paired per-run difference is **@@gp@@ points with a
-standard error of @@se@@** (sd/sqrt(n) of the 12 paired differences; the fits' degrees of freedom are not deducted), so it is @@ratio@@ standard errors: **not resolved at two standard errors**
-on these runs. (Compare `C1.1`'s published d-versus-h gap of @@c1@@ points and its gap of @@c2@@ points to
-the best rejected mechanism: those are pooled over three temperatures, with paired standard errors combined over the three blocks, so they are not a like-for-like comparison with this single-temperature gap.)
+standard error of @@se@@** (sd/sqrt(n) of the paired differences; the fits' degrees of freedom are not
+deducted), so @@ratio@@ standard errors at 200 °C alone. Two sharper tests on the measured rates do
+resolve it:
+
+- **All @@na@@ runs at the three temperatures.** (o) misses by @@ao@@ % and (d) by @@ad@@ %: a gap of
+  **@@ag@@ points with a standard error of @@as@@**, @@ar@@ standard errors, 95 % interval @@al@@ to
+  @@ah@@ points. For runs left out of the fit the gap is @@lg@@ points with a standard error of @@ls@@
+  (interval @@ll@@ to @@lh@@), just beyond two standard errors. The @@na@@ runs hold @@nc@@ distinct
+  conditions; grouping the repeats raises the standard error of the first gap to @@sg@@ and leaves it
+  resolved.
+- **The hydrogen term.** Adding $K_Hp_H$ to (o) at 200 °C lowers its mean residual from @@mo2@@ % to
+  @@mh@@ %: F(1, @@fd@@) = @@f2@@, p = @@p2@@. At 325 °C p = @@p3@@; at 275 °C p = @@pm@@, not
+  resolved on its own; pooled, F(@@nt@@, @@pd@@) = @@fp@@, p = @@pp@@. At 200 °C the evidence sits in
+  the runs with $p_H$ outside @@h0@@ to @@h1@@ atm (@@nx@@ at 200 °C, @@no@@ at the three temperatures): without
+  the 200 °C ones F = @@fm@@, and pooled over the three temperatures without all @@no@@ F = @@fpm@@.
+  A power of $p_H$ in the numerator of (o), with no hydrogen adsorption and four parameters like
+  (o) + $K_Hp_H$, fits at least as well: the pooled sums of squared relative residuals are @@sp@@ for the
+  power, @@sh@@ for the $K_Hp_H$ term and @@sd@@ for mechanism (d). The data show a hydrogen dependence
+  that the impact law lacks and do not show its form.
+
+**The measured rates reject the impact law on fit quality**, if the errors of the runs are independent,
+and they do so where hydrogen varies. (`C1.1` publishes a pooled d-versus-h gap of @@c1@@ points and a gap of
+@@c2@@ points to its next mechanism, neither resolved there: (o) is further from the best fit than those.)
 
 **Why the power study works, and when it would not** (break table): allow hydrogen into the
 first-power adsorption group and the misfit falls to @@o4@@ %; collapse the design's hydrogen span
-(a factor of @@span@@) to a single value and it falls to @@oc@@ %, both below the noise floor. Dropping
+(a factor of @@span@@) to a single value and it falls to @@oc@@ %, both smaller than the scatter. Dropping
 the product term goes the other way, to @@op@@ %. The noiseless misfit exceeds the scatter **only because
-hydrogen's partial pressure spans more than a decade, the same "wide range" requirement quantified as
-$w^* \\approx @@wr@@$ in Section 5.** A narrower design would have been as blind to the mechanism as
-Prins says liquid-phase studies are, and the denominator's *exponent* (1 versus 2) is not what is
-identified: the first-power fit with a $K_H$ term still misses by a nonzero @@o4@@ %, consistent with
-`C1.1`'s finding that d and h (exponents 2 and 3) cannot be separated either.""",
+hydrogen's partial pressure spans more than a decade**: compressing its span from @@span@@ to @@sn@@
+brings the misfit down to the scatter. (Hydrogen is the colliding species here; $w^*$ on the maximum in
+Section 5 is for the adsorbing one.) This is the book's own ground for rejecting (o), seen in the fit
+quality. The denominator's *exponent* (1 versus 2) is not what separates the laws by this criterion:
+the first-power fit with a $K_H$ term misses by only @@o4@@ %, consistent with `C1.1`'s finding that d
+and h (exponents 2 and 3) cannot be separated by these runs.""",
     mo=f"{claims['lr_o_on_exact_d_mean_pct']:.1f}", mx=f"{claims['lr_o_on_exact_d_max_pct']:.0f}",
     t=f"{claims['lr_o_fit_two_routes_rel']:.0e}", sc=f"{claims['codimer_d_scatter_pct']:.1f}",
     dm=f"{claims['lr_o_direct_mean_pct']:.1f}", nn=claims["runs_at_200C"], dd=claims["runs_at_200C"] - 4, do=claims["runs_at_200C"] - 3,
@@ -1264,7 +1555,20 @@ identified: the first-power fit with a $K_H$ term still misses by a nonzero @@o4
     c1=f"{C11['discrim_d_vs_h_gap_pct_points']:.1f}", c2=f"{C11['discrim_third_best_gap_pct_points']:.1f}",
     o4=f"{claims['lr_oKH_on_exact_d_mean_pct']:.1f}", span=f"{claims['pH_span_factor']:.0f}",
     oc=f"{claims['lr_o_collapsedpH_mean_pct']:.1f}", op=f"{claims['lr_p_on_exact_d_mean_pct']:.1f}",
-    wr=round(claims["wstar_tol844"]))
+    na=claims["n_runs_all"], ao=f"{claims['all_o_mean_pct']:.1f}", ad=f"{claims['all_d_mean_pct']:.1f}",
+    ag=f"{claims['all_gap_pts']:.1f}", ar=f"{claims['all_gap_over_se']:.1f}", al=f"{claims['all_gap_lo_pts']:.1f}",
+    nc=claims["n_conditions"], sg=f"{claims['all_gap_se_grouped_pts']:.1f}", no=claims["n_runs_outside_H_window"],
+    fpm=f"{claims['meas_KH_F_pooled_mid_pH']:.2f}", sp=f"{claims['sse_hpow_pooled']:.2f}",
+    sh=f"{claims['sse_oH_pooled']:.2f}", sd=f"{claims['sse_d_pooled']:.2f}",
+    ah=f"{claims['all_gap_hi_pts']:.1f}", lg=f"{claims['loo_gap_pts']:.1f}", ls=f"{claims['loo_gap_se_pts']:.1f}",
+    ll=f"{claims['loo_gap_lo_pts']:.2f}", lh=f"{claims['loo_gap_hi_pts']:.1f}",
+    mh=f"{claims['meas_oH_mean_pct_200C']:.1f}", fd=claims["runs_at_200C"] - 4,
+    f2=f"{claims['meas_KH_F_200C']:.1f}", p2=f"{claims['meas_KH_p_200C']:.3f}",
+    p3=f"{claims['meas_KH_p_325C']:.3f}", pm=f"{claims['meas_KH_p_275C']:.2f}", nt=len(TEMPS),
+    pd=claims["n_runs_all"] - 4 * len(TEMPS), fp=f"{claims['meas_KH_F_pooled']:.1f}",
+    pp=f"{claims['meas_KH_p_pooled']:.0e}", fm=f"{claims['meas_KH_F_200C_mid_pH']:.1f}",
+    nx=int((~blk.pH_atm.between(*H_MID)).sum()), rx=", ".join(blk.run[~blk.pH_atm.between(*H_MID)]),
+    h0=H_MID[0], h1=H_MID[1], sn=f"{claims['codimer_pH_span_at_scatter']:.1f}", **{"as": f"{claims['all_gap_se_pts']:.1f}"})
 
 # %%
 # Figure 3: the fits on the measured runs, and the L-H maximum in p_U.
@@ -1306,8 +1610,10 @@ say("""The codimer instantiation closes the loop on Section 3: the L-H maximum s
 $p_U^* = @@p@@$ atm (`find_roots` on $p_U \\in [0.02, 40]$ with exactly one root, the closed form
 agreeing to @@g1@@ and pymrm's `newton` to @@g2@@) at $p_H = p_S = @@ph@@$ atm, **@@ins@@ the 1947
 design range** ($p_U$ from @@u0@@ to @@u1@@ atm, the root a fraction @@mg@@ of $p_U^*$ from the nearer
-end). The impact law is monotone in every partial pressure; a design that straddles the turnover is
-exactly a design that can see the difference.""",
+end). The impact law is monotone in every partial pressure. Straddling the turnover is not what
+separates the laws here, though: with hydrogen held constant the same $p_U$ range leaves a misfit of
+only @@oc@@ %.""",
+    oc=f"{claims['lr_o_collapsedpH_mean_pct']:.1f}",
     p=f"{pUstar:.2f}", g1=f"{claims['codimer_pUstar_vs_closed_rel']:.0e}",
     g2=f"{claims['codimer_pUstar_newton_rel']:.0e}", ph=pH0,
     ins="inside" if claims["pUstar_inside_design"] else "outside",
@@ -1365,9 +1671,9 @@ the "about" on the binding energy.""",
 # nothing on this page is experimental validation and nothing is presented as
 # such. The checks are: (i) symbolic derivation of every printed limit from the
 # paper's own equations (Section 1); (ii) independent double computation of every
-# headline, the L-H maximum by closed form against a root of the NumPy-coded law
-# by `find_roots` and by `newton`, $w^*$ by two optimizer routes plus a grid
-# refinement, the impact-law misfit by two optimizer families; (iii)
+# headline of Sections 3 to 6, the L-H maximum by closed form against a root of the NumPy-coded law
+# by `find_roots` and by `newton`, $w^*$ by two optimizer routes at every centre plus a
+# grid refinement, the impact-law misfit by two optimizer families; (iii)
 # reconciliation of every imported `C1.1` number against the book's own printed
 # Table C and against `C1.1`'s published claims, which independently reproduced
 # `C1.1`'s run-25a digit-slip finding; and (iv) the defect-injection table below,
@@ -1380,11 +1686,10 @@ the "about" on the binding energy.""",
 # `newton` routes share the objective, so they cross-check the root finder, not the
 # law. The symbolic identities are exact by algebra and can catch only a
 # transcription slip in their own cell, each carrying a companion that can fail. The
-# impact-law conclusions are conditional on mechanism (d) being the true generator,
-# which is itself only the book's accepted fit; that is why every codimer number is
-# labelled a numerical experiment on fit data. The paired fit-quality comparison on
-# the measured runs is not resolved at two standard errors, and nothing is concluded
-# from it.
+# noiseless misfits of Section 6 are conditional on mechanism (d) being the true generator,
+# which is itself only the book's accepted fit; that is why they are labelled a numerical
+# experiment on fit data. The tests on the measured rates do not need that assumption, but
+# they take the runs as independent, and nothing on the page tests that.
 
 # %%
 bt = pd.DataFrame(BREAK, columns=["injected defect", "claim", "clean value", "with the defect", "fails its check"])
@@ -1406,37 +1711,40 @@ print(f"\n{len(bt)} break rows defined, all printed; {int(bt['fails its check'].
 # pymrm contributes is two scalar root-finding tools and only those.
 # `pymrm.checks.find_roots` locates every extremum and threshold on the page on its
 # physical range (the maximum of the L-H law, the maximum in $p_U$ of the fitted
-# codimer law and the window spans $w^*$ at three tolerances), scanning the whole
+# codimer law, and the spans that separate the laws for each placement and tolerance), scanning the whole
 # range and refining every sign change, so a defect that leaves no root or two raises
 # instead of returning a number. `newton` on a `NumJac((1, 1))` Jacobian is the
 # independent route for the two maxima, its `success` checked and its agreement with
 # the `find_roots` root a bound. The page's own contributions are the identifiability
-# window $w^*$, the unit-invariance test of the printed maximum condition and the
-# impact-law power study, each labelled as the page's own where it appears; the L-H
+# window $w^*$ and its dependence on the placement, the unit-invariance test of the
+# printed maximum condition and the
+# impact-law tests on the codimer data, each labelled as the page's own where it appears; the L-H
 # law and its constants are imported from `C1.1`, not re-derived.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **The impact (E-R/L-R) rate closure**, ready for any pymrm reactor page:
+# - **The impact (E-R/L-R) rate closure**, ready for any pymrm reactor page far from
+#   equilibrium; for a reversible reaction multiply by $1-Q/K_\mathrm{eq}$:
 #   $r = k'K_Ac_Ac_B/(1+K_Ac_A + \dots)$. The colliding species appears in the
 #   numerator only; every *adsorbed* species (including products) appears in the
 #   first-power adsorption group. Do not add the colliding species to the
-#   denominator: Section 6 shows that single term is the entire identifiable
-#   difference from L-H on a realistic design.
+#   denominator: Section 6 shows that this single term is what separates the law from
+#   L-H on the 1947 design.
 # - **Naming, for any page that cites this mechanism:** the source argues the
 #   collision mechanism is Langmuir's (1922) and that the IUPAC-defined name is
 #   Langmuir-Rideal; what Eley and Rideal studied was a chemisorbed +
 #   *physisorbed* pair. This page keeps "Eley-Rideal" in its title because that is
 #   the catalogue's and the literature's name, and reports the attribution finding
 #   rather than adjudicating primary literature it has not read.
-# - **Designing a discrimination experiment:** vary the concentration of the
-#   *non-adsorbing* candidate over at least a decade **and place the window to
-#   straddle the suspected L-H maximum** ($K_Ac_A^* = 1 + K_Bc_B$, not the printed
-#   "$c_A = K_A$"). Width without curvature buys nothing (Section 5's break row); a
-#   span of the colliding partner below $w^*$ cannot reject the impact law at the
-#   book's own fit precision even with noiseless data (Section 6's collapsed-design
-#   row).
+# - **Designing a discrimination experiment:** vary the *colliding* candidate B at fixed
+#   $c_A$. The impact law is exactly first order in $c_B$ whatever $c_A$ is; the L-H law has
+#   order $(1+K_Ac_A-K_Bc_B)/(1+K_Ac_A+K_Bc_B)$. Go to $c_B$ where $K_Bc_B$ is not small
+#   against $1+K_Ac_A$: with noiseless rates and a tolerance of 16.86 % in the rate, a window
+#   centred at $K_Bc_B = 1+K_Ac_A$ needs a span of 2.0, one centred at a tenth of that 24.
+#   When only A can be varied, measure *beyond* $K_Ac_A = 1+K_Bc_B$ (not the printed
+#   "$c_A = K_A$"), and remember that this sweep cannot separate Eq. (3c) from Eq. (3b)
+#   (Section 4).
 # - **What this page cannot support:** any claim of experimental validation of
 #   either rate law, because the source prints no data, and any claim about what
 #   Langmuir, Rideal, Eley, or the IUPAC Gold Book actually wrote beyond what Prins
@@ -1445,6 +1753,15 @@ print(f"\n{len(bt)} break rows defined, all printed; {int(bt['fails its check'].
 # - **Related pages:** `C1.1` (the L-H law and the codimer data), `C1.3`
 #   (Mars-van Krevelen, Langmuir's second mechanism), `J1.1` (the Langmuir
 #   isotherm), `B1.4` and `H1.1` (the same finding class).
+
+# %%
+# Numbers typed in the opening and in the reuse advice, checked against their claims.
+for literal, name in (("16.86", "rate_tolerance_pct"), ("3.9", "wstar_tol169_center3"),
+                      ("2.0", "wpartner_tol169_center1"), ("24", "wpartner_tol169_center01"),
+                      ("12", "n_runs_outside_H_window"), ("40.1", "wstar_tol169_grid_refined"),
+                      ("40", "n_runs_all"), ("7.4", "all_gap_pts"), ("2.0", "all_gap_lo_pts"),
+                      ("12.7", "all_gap_hi_pts")):
+    claims.says(literal, name)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

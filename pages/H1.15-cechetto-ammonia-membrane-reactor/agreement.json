@@ -1,0 +1,1421 @@
+{
+  "page": "H1.15",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "pexit_T3_P2": {
+      "kind": "value",
+      "value": 1.184528605962933,
+      "rtol": 0.001
+    },
+    "room_T3_P2": {
+      "kind": "value",
+      "value": 16.866666666666674,
+      "rtol": 0.001
+    },
+    "pexit_T3_P3": {
+      "kind": "value",
+      "value": 1.1525735294117647,
+      "rtol": 0.001
+    },
+    "room_T3_P3": {
+      "kind": "value",
+      "value": 4.733333333333334,
+      "rtol": 0.001
+    },
+    "pexit_T3_P4": {
+      "kind": "value",
+      "value": 1.1190817790530845,
+      "rtol": 0.001
+    },
+    "room_T3_P4": {
+      "kind": "value",
+      "value": 2.2888888888888848,
+      "rtol": 0.001
+    },
+    "pexit_T3_P5": {
+      "kind": "value",
+      "value": 1.0789679437060196,
+      "rtol": 0.001
+    },
+    "room_T3_P5": {
+      "kind": "value",
+      "value": 1.1666666666666603,
+      "rtol": 0.001
+    },
+    "pexit_T3_P6": {
+      "kind": "value",
+      "value": 1.075286415711947,
+      "rtol": 0.001
+    },
+    "room_T3_P6": {
+      "kind": "value",
+      "value": 0.9333333333333305,
+      "rtol": 0.001
+    },
+    "pexit_T4_q06": {
+      "kind": "value",
+      "value": 1.1949924127465854,
+      "rtol": 0.001
+    },
+    "room_T4_q06": {
+      "kind": "value",
+      "value": 2.4666666666666615,
+      "rtol": 0.001
+    },
+    "pexit_T4_q07": {
+      "kind": "value",
+      "value": 1.3357664233576643,
+      "rtol": 0.001
+    },
+    "room_T4_q07": {
+      "kind": "value",
+      "value": 4.266666666666663,
+      "rtol": 0.001
+    },
+    "pexit_T4_q08": {
+      "kind": "value",
+      "value": 1.4427157001414421,
+      "rtol": 0.001
+    },
+    "room_T4_q08": {
+      "kind": "value",
+      "value": 5.8666666666666645,
+      "rtol": 0.001
+    },
+    "pexit_T4_q09": {
+      "kind": "value",
+      "value": 1.653386454183267,
+      "rtol": 0.001
+    },
+    "room_T4_q09": {
+      "kind": "value",
+      "value": 9.066666666666666,
+      "rtol": 0.001
+    },
+    "pexit_T4_q10": {
+      "kind": "value",
+      "value": 1.8715427166564234,
+      "rtol": 0.001
+    },
+    "room_T4_q10": {
+      "kind": "value",
+      "value": 13.76666666666666,
+      "rtol": 0.001
+    },
+    "pexit_F6_P3": {
+      "kind": "value",
+      "value": 1.1008827238335432,
+      "rtol": 0.001
+    },
+    "room_F6_P3": {
+      "kind": "value",
+      "value": 3.1333333333333324,
+      "rtol": 0.001
+    },
+    "c1_pexit_min": {
+      "kind": "bound",
+      "value": 1.062730627306274,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "bar, 5 runs of Table 3, rounding corners"
+    },
+    "c1_pexit_max": {
+      "kind": "bound",
+      "value": 1.1857516602938216,
+      "min": 1.0,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "bar, 5 runs of Table 3, rounding corners"
+    },
+    "c1_corner_half": {
+      "kind": "value",
+      "value": 0.012530153884632633,
+      "rtol": 0.001
+    },
+    "gain_2to4": {
+      "kind": "value",
+      "value": 36.8,
+      "rtol": 0.001
+    },
+    "split_ceiling_2to4": {
+      "kind": "value",
+      "value": 22.222222222222214,
+      "rtol": 0.001
+    },
+    "split_closer_2to4": {
+      "kind": "value",
+      "value": 14.577777777777783,
+      "rtol": 0.001
+    },
+    "gauge_excess_2to4": {
+      "kind": "value",
+      "value": 3.487499999999997,
+      "rtol": 0.001
+    },
+    "shifted_excess_2to4": {
+      "kind": "value",
+      "value": 16.633333333333326,
+      "rtol": 0.001
+    },
+    "flip_2to4": {
+      "kind": "value",
+      "value": 0.5734664764621968,
+      "rtol": 0.001
+    },
+    "gain_3to6": {
+      "kind": "value",
+      "value": 13.8,
+      "rtol": 0.001
+    },
+    "split_ceiling_3to6": {
+      "kind": "value",
+      "value": 9.999999999999986,
+      "rtol": 0.001
+    },
+    "split_closer_3to6": {
+      "kind": "value",
+      "value": 3.800000000000015,
+      "rtol": 0.001
+    },
+    "gauge_excess_3to6": {
+      "kind": "value",
+      "value": 3.6583333333333314,
+      "rtol": 0.001
+    },
+    "shifted_excess_3to6": {
+      "kind": "value",
+      "value": 5.766666666666667,
+      "rtol": 0.001
+    },
+    "flip_3to6": {
+      "kind": "value",
+      "value": 0.55700325732899,
+      "rtol": 0.001
+    },
+    "gain_flow": {
+      "kind": "value",
+      "value": 12.6,
+      "rtol": 0.001
+    },
+    "c4_above_min": {
+      "kind": "bound",
+      "value": 7.6111111111111125,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "points, vacuum runs above the 1 bar ceiling"
+    },
+    "c5_steps": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.10694927678377786,
+      "min_margin": 0.05,
+      "note": "of 5 steps of Table 4; margin in bar"
+    },
+    "c5_exit_q10": {
+      "kind": "bound",
+      "value": 1.8715427166564234,
+      "min": 1.7,
+      "basis": "chosen",
+      "note": "bar, 5 bar and 1.0 L_N/min"
+    },
+    "pexit_T5_400": {
+      "kind": "value",
+      "value": 1.3037974683544302,
+      "rtol": 0.001
+    },
+    "room_T5_400": {
+      "kind": "value",
+      "value": 37.288888888888884,
+      "rtol": 0.001
+    },
+    "pexit_T5_425": {
+      "kind": "value",
+      "value": 1.3946360153256703,
+      "rtol": 0.001
+    },
+    "room_T5_425": {
+      "kind": "value",
+      "value": 9.08888888888888,
+      "rtol": 0.001
+    },
+    "pexit_T5_450": {
+      "kind": "value",
+      "value": 1.1848739495798322,
+      "rtol": 0.001
+    },
+    "room_T5_450": {
+      "kind": "value",
+      "value": 3.488888888888886,
+      "rtol": 0.001
+    },
+    "room_fig3_450": {
+      "kind": "value",
+      "value": 1.426666666666665,
+      "rtol": 0.001
+    },
+    "room_fig3_425": {
+      "kind": "value",
+      "value": 4.966666666666663,
+      "rtol": 0.001
+    },
+    "room_fig3_400": {
+      "kind": "value",
+      "value": 26.876666666666658,
+      "rtol": 0.001
+    },
+    "c17_below": {
+      "kind": "exact",
+      "value": 26,
+      "margin": 1.4933333333333394,
+      "min_margin": 0.3,
+      "note": "of 26 DIGITISED points of Fig. 9; margin in points"
+    },
+    "c17_room_least": {
+      "kind": "value",
+      "value": 1.4933333333333394,
+      "rtol": 0.001
+    },
+    "c17_max": {
+      "kind": "value",
+      "value": 81.84,
+      "rtol": 0.001
+    },
+    "c17_min": {
+      "kind": "value",
+      "value": 78.48,
+      "rtol": 0.001
+    },
+    "c17_pexit_top": {
+      "kind": "value",
+      "value": 1.03994820203808,
+      "rtol": 0.001
+    },
+    "pexit_V_P1_q05": {
+      "kind": "value",
+      "value": 0.13494809688581325,
+      "rtol": 0.001
+    },
+    "pexit_V_P1_q10": {
+      "kind": "value",
+      "value": 0.4206257242178447,
+      "rtol": 0.001
+    },
+    "pexit_V_P3_q05": {
+      "kind": "value",
+      "value": 0.11260827718960548,
+      "rtol": 0.001
+    },
+    "pexit_V_P4_q05_dead": {
+      "kind": "value",
+      "value": 0.38009049773755693,
+      "rtol": 0.001
+    },
+    "c16_low_max": {
+      "kind": "bound",
+      "value": 0.13494809688581325,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "bar, 1 and 3 bar at 0.5 L_N/min"
+    },
+    "c16_high_min": {
+      "kind": "bound",
+      "value": 0.38009049773755693,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "bar, 1 bar at 1.0 L_N/min and 4 bar dead-end"
+    },
+    "pexit_fig7_P2": {
+      "kind": "value",
+      "value": 0.13660245183887865,
+      "rtol": 0.001
+    },
+    "pexit_fig8_q075": {
+      "kind": "value",
+      "value": 0.2716045969518565,
+      "rtol": 0.001
+    },
+    "c15_factor": {
+      "kind": "bound",
+      "value": 9.866666666666667,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "400,000 over the ratio of the printed permeances"
+    },
+    "c2_excess_2to4": {
+      "kind": "bound",
+      "value": 19.883333333333326,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "points above the 2 bar ceiling, rounding against it"
+    },
+    "c2_excess_3to6": {
+      "kind": "bound",
+      "value": 9.016666666666666,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "points above the 3 bar ceiling, rounding against it"
+    },
+    "c3_excess_2to4": {
+      "kind": "bound",
+      "value": 20.77852799594629,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same with the permeate at 1.01325 bar"
+    },
+    "c3_excess_3to6": {
+      "kind": "bound",
+      "value": 9.350125833647922,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same with the permeate at 1.01325 bar"
+    },
+    "c6_rms": {
+      "kind": "bound",
+      "value": 0.5368098977402607,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, ten runs, complete decomposition, two constants"
+    },
+    "c6_membrane_rms": {
+      "kind": "bound",
+      "value": 3.3870477720135606,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "points, complete decomposition, membrane only"
+    },
+    "c6_film_rms": {
+      "kind": "bound",
+      "value": 4.356209243771526,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "points, complete decomposition, film only"
+    },
+    "c6_left_flow": {
+      "kind": "bound",
+      "value": 0.515788562424631,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "points, pressure runs left out of the fit"
+    },
+    "c6_left_pressure": {
+      "kind": "bound",
+      "value": 1.0982949360142091,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "points, flow runs left out of the fit"
+    },
+    "c6_Pi": {
+      "kind": "value",
+      "value": 0.2721748052967143,
+      "rtol": 0.01
+    },
+    "c6_kc": {
+      "kind": "value",
+      "value": 0.2507346123208894,
+      "rtol": 0.01
+    },
+    "c7_kc_ratio": {
+      "kind": "bound",
+      "value": 2.2697282184518786,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "film coefficient, b = 0.5 over complete"
+    },
+    "c9_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.09045717120156693,
+      "min_margin": 0.05,
+      "note": "closures with both resistances below 1.2 points; margin in points"
+    },
+    "c10_off": {
+      "kind": "bound",
+      "value": 1.014671939297319,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "points; consistency check, ten closures calibrated at 1.0 L_N/min"
+    },
+    "c8_shift_16": {
+      "kind": "value",
+      "value": 1.5812707898559828,
+      "rtol": 0.005
+    },
+    "c8_shift_33": {
+      "kind": "value",
+      "value": 0.10102568073417117,
+      "rtol": 0.01
+    },
+    "c8_shift_33_complete": {
+      "kind": "value",
+      "value": 1.6042228582890532,
+      "rtol": 0.005
+    },
+    "c8_support": {
+      "kind": "value",
+      "value": 3.2914567555358487,
+      "rtol": 0.005
+    },
+    "c11_share": {
+      "kind": "bound",
+      "value": 0.1912777027435197,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "deviation from the independent solver rows over their rtol"
+    },
+    "c11_gap": {
+      "kind": "bound",
+      "value": 0.001374408321602516,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "points, pymrm against marching, 8 cases"
+    },
+    "c12_order_min": {
+      "kind": "bound",
+      "value": 1.0134144351341123,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind, successive differences, 140 to 1120 cells"
+    },
+    "c12_order_max": {
+      "kind": "bound",
+      "value": 1.026046266297873,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "the same"
+    },
+    "c12_order_ref_last": {
+      "kind": "value",
+      "value": 1.004554691960071,
+      "rtol": 0.005
+    },
+    "c12_limit_gap": {
+      "kind": "bound",
+      "value": 7.5345255268644e-05,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "points, extrapolated ladder against marching"
+    },
+    "c12_companion": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "Newton tolerance effect over the finest step of the ladder"
+    },
+    "c13_zero": {
+      "kind": "bound",
+      "value": 1.5637725309866125e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "rate at equilibrium, 3 laws at 2, 4 and 6 bar"
+    },
+    "c13_bare_gap": {
+      "kind": "bound",
+      "value": 0.0004005037433785219,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "points, bed without membrane against 96.8 %"
+    },
+    "c14_min": {
+      "kind": "bound",
+      "value": 0.6635763062440657,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "leak over measured impurity, double-sealed membrane, 10 runs"
+    },
+    "c14_max": {
+      "kind": "bound",
+      "value": 1.0386136424563819,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "c14_dead": {
+      "kind": "value",
+      "value": 0.2517037423719162,
+      "rtol": 0.01
+    },
+    "k_factor_first": {
+      "kind": "value",
+      "value": 4.108780256179205,
+      "rtol": 0.005
+    },
+    "k_factor_tk50": {
+      "kind": "value",
+      "value": 5.542515181221494,
+      "rtol": 0.005
+    },
+    "k_factor_tk25": {
+      "kind": "value",
+      "value": 6.668382291951193,
+      "rtol": 0.005
+    },
+    "k_factor_film": {
+      "kind": "value",
+      "value": 1.2614197585724873,
+      "rtol": 0.005
+    },
+    "error_repeat": {
+      "kind": "value",
+      "value": -1.908853623387344,
+      "rtol": 0.005
+    },
+    "error_dead_end": {
+      "kind": "value",
+      "value": 2.2712808104130175,
+      "rtol": 0.005
+    },
+    "bare_first_free": {
+      "kind": "value",
+      "value": 98.19999979759473,
+      "rtol": 0.005
+    },
+    "bare_film_free": {
+      "kind": "value",
+      "value": 97.67930727791976,
+      "rtol": 0.005
+    },
+    "error_V_P1_q05": {
+      "kind": "value",
+      "value": 4.718168752542411,
+      "rtol": 0.005
+    },
+    "error_V_P1_q10": {
+      "kind": "value",
+      "value": 12.606196030965918,
+      "rtol": 0.005
+    },
+    "error_V_P3_q05": {
+      "kind": "value",
+      "value": 1.1699551712431315,
+      "rtol": 0.005
+    },
+    "error_support_V_P1_q05": {
+      "kind": "value",
+      "value": 3.6873254975480165,
+      "rtol": 0.005
+    },
+    "error_support_V_P1_q10": {
+      "kind": "value",
+      "value": -0.1773667239049388,
+      "rtol": 0.01
+    },
+    "error_support_V_P3_q05": {
+      "kind": "value",
+      "value": 1.1320541537305076,
+      "rtol": 0.005
+    },
+    "xeq_dyson_400": {
+      "kind": "value",
+      "value": 96.92564496025327,
+      "rtol": 0.001
+    },
+    "xeq_dyson_425": {
+      "kind": "value",
+      "value": 97.7650942060869,
+      "rtol": 0.001
+    },
+    "xeq_dyson_450": {
+      "kind": "value",
+      "value": 98.34766793947192,
+      "rtol": 0.001
+    },
+    "c8_least": {
+      "kind": "bound",
+      "value": 2.8991579447842923,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "points over the whole room, least of 16 closures and 7 runs"
+    },
+    "c8_missed": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 1.8991579447842923,
+      "min_margin": 0.5,
+      "note": "runs near the ceiling that miss the 1 point rule, of 7; margin in points"
+    },
+    "c9_margin_06_min": {
+      "kind": "bound",
+      "value": 3.223328112297863,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "points, 0.6 L_N/min, closures with both resistances and rms below 1.2"
+    },
+    "c9_margin_10_max": {
+      "kind": "bound",
+      "value": 0.33460396266005077,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, 1.0 L_N/min, the same closures"
+    },
+    "c9_margin_10_min": {
+      "kind": "value",
+      "value": -5.329683656926731,
+      "rtol": 0.005
+    },
+    "c9_halve_min": {
+      "kind": "value",
+      "value": 7.458252707062085,
+      "rtol": 0.005
+    },
+    "c9_halve_max": {
+      "kind": "value",
+      "value": 13.8066952171509,
+      "rtol": 0.005
+    },
+    "c9_double_min": {
+      "kind": "value",
+      "value": 12.630980661211522,
+      "rtol": 0.005
+    },
+    "c9_double_max": {
+      "kind": "value",
+      "value": 13.472091254490849,
+      "rtol": 0.005
+    },
+    "margin10_complete_both": {
+      "kind": "value",
+      "value": -2.7270852123930105,
+      "rtol": 0.005
+    },
+    "margin10_disp_both": {
+      "kind": "value",
+      "value": -2.6195651874304176,
+      "rtol": 0.005
+    },
+    "margin10_tk50_both": {
+      "kind": "value",
+      "value": 0.33460396266005077,
+      "rtol": 0.01
+    },
+    "margin10_linear_both": {
+      "kind": "value",
+      "value": -5.329683656926731,
+      "rtol": 0.005
+    },
+    "margin10_first_free": {
+      "kind": "value",
+      "value": -2.748888140235472,
+      "rtol": 0.005
+    },
+    "margin10_tk25_free": {
+      "kind": "value",
+      "value": -2.3124161082868397,
+      "rtol": 0.005
+    },
+    "margin10_tk50_free": {
+      "kind": "value",
+      "value": -2.281737291656693,
+      "rtol": 0.005
+    },
+    "rms_linear_both": {
+      "kind": "value",
+      "value": 0.5306525079077148,
+      "rtol": 0.01
+    },
+    "rms_first_free": {
+      "kind": "value",
+      "value": 0.47284571875556,
+      "rtol": 0.01
+    },
+    "rms_tk50_free": {
+      "kind": "value",
+      "value": 0.4829384362542273,
+      "rtol": 0.01
+    },
+    "rms_tk25_free": {
+      "kind": "value",
+      "value": 0.4733410021745503,
+      "rtol": 0.01
+    },
+    "rms_first_film_free": {
+      "kind": "value",
+      "value": 0.9044763500688299,
+      "rtol": 0.01
+    },
+    "rms_disp_both": {
+      "kind": "value",
+      "value": 0.5798148152551174,
+      "rtol": 0.01
+    },
+    "rms_tk50_both": {
+      "kind": "value",
+      "value": 1.109542828798433,
+      "rtol": 0.005
+    },
+    "rms_first_film": {
+      "kind": "value",
+      "value": 2.0085749850254984,
+      "rtol": 0.005
+    },
+    "rms_tk25_membrane": {
+      "kind": "value",
+      "value": 2.463637743905265,
+      "rtol": 0.005
+    },
+    "rms_difference_film": {
+      "kind": "value",
+      "value": 3.314900733441852,
+      "rtol": 0.005
+    },
+    "rms_difference_nofilm": {
+      "kind": "value",
+      "value": 3.4110564666606247,
+      "rtol": 0.005
+    },
+    "rms_support": {
+      "kind": "value",
+      "value": 0.5363954385904824,
+      "rtol": 0.01
+    },
+    "c9_press_10_max": {
+      "kind": "bound",
+      "value": 0.7216396807759509,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, 1.0 L_N/min, feed pressure doubled minus twice the reactor, the same closures"
+    },
+    "c9_press_10_min": {
+      "kind": "value",
+      "value": -0.784473195222855,
+      "rtol": 0.01
+    },
+    "c9_high_16": {
+      "kind": "value",
+      "value": 1.2864633860507286,
+      "rtol": 0.005
+    },
+    "c9_high_33": {
+      "kind": "value",
+      "value": 2.1840357818029403,
+      "rtol": 0.005
+    },
+    "permeance_sieverts_1e6": {
+      "kind": "value",
+      "value": 1.3608740264835715,
+      "rtol": 0.005
+    },
+    "permeance_linear_1e6": {
+      "kind": "value",
+      "value": 1.3262784853262966,
+      "rtol": 0.005
+    },
+    "c9_press_high_16_min": {
+      "kind": "value",
+      "value": 0.027013459293970143,
+      "rtol": 0.01
+    },
+    "c9_press_high_16_max": {
+      "kind": "value",
+      "value": 1.5690884343750149,
+      "rtol": 0.005
+    },
+    "c9_press_high_33_min": {
+      "kind": "value",
+      "value": 0.8616593166021111,
+      "rtol": 0.01
+    },
+    "c9_press_high_33_max": {
+      "kind": "value",
+      "value": 2.375009475674103,
+      "rtol": 0.005
+    },
+    "id_hydrogen": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "the discrete balance closes for any law"
+    },
+    "id_nitrogen": {
+      "kind": "bound",
+      "value": 1.6653345369377348e-16,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "the same"
+    },
+    "id_ceiling": {
+      "kind": "bound",
+      "value": -0.0038566062175817706,
+      "max": 0.001,
+      "basis": "identity",
+      "structural": true,
+      "note": "points; recovery minus ceiling, holds for any closure with the permeate at 1 bar"
+    }
+  },
+  "quoted": {
+    "gain_3to6": [
+      "13.8"
+    ],
+    "room_T3_P3": [
+      "4.7"
+    ],
+    "gain_2to4": [
+      "36.8"
+    ],
+    "room_T3_P2": [
+      "16.9"
+    ],
+    "pexit_T3_P6": [
+      "1.07"
+    ],
+    "pexit_T3_P2": [
+      "1.19"
+    ],
+    "room_T5_400": [
+      "37.3"
+    ]
+  },
+  "breaks": {
+    "pexit_T3_P2": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T3_P3": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T3_P4": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T3_P5": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T3_P6": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T4_q06": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T4_q07": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T4_q08": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T4_q09": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T4_q10": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_F6_P3": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c1_pexit_min": [
+      "mole change by permeation left out of the exit gas"
+    ],
+    "c1_pexit_max": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c1_corner_half": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c5_steps": [
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c5_exit_q10": [
+      "mole change by permeation left out of the exit gas"
+    ],
+    "pexit_T5_400": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T5_425": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_T5_450": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c17_below": [
+      "Fig. 9 set against the ceiling at 2.5 bar"
+    ],
+    "c17_room_least": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "Fig. 9 set against the ceiling at 2.5 bar"
+    ],
+    "c17_max": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "c17_min": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "c17_pexit_top": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling",
+      "Fig. 9 set against the ceiling at 2.5 bar"
+    ],
+    "pexit_V_P1_q05": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_V_P1_q10": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_V_P3_q05": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_V_P4_q05_dead": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c16_low_max": [
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c16_high_min": [
+      "mole change by permeation left out of the exit gas"
+    ],
+    "pexit_fig7_P2": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "pexit_fig8_q075": [
+      "mole change by permeation left out of the exit gas",
+      "nitrogen left out of the exit gas and the ceiling"
+    ],
+    "c15_factor": [
+      "selectivity of the dead-end pair"
+    ],
+    "room_T3_P2": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T3_P3": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T3_P4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T3_P5": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T3_P6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T4_q06": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T4_q07": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T4_q08": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T4_q09": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_T4_q10": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "room_F6_P3": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "gain_2to4": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "split_ceiling_2to4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "split_closer_2to4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "c2_excess_2to4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "c3_excess_2to4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar as the other reading of atmospheric"
+    ],
+    "gauge_excess_2to4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "shifted_excess_2to4": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "flip_2to4": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "gain_3to6": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "split_ceiling_3to6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "split_closer_3to6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "recoveries read as per hydrogen produced"
+    ],
+    "c2_excess_3to6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "c3_excess_3to6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar as the other reading of atmospheric"
+    ],
+    "gauge_excess_3to6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "shifted_excess_3to6": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "flip_3to6": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "gain_flow": [
+      "recoveries read as per hydrogen produced"
+    ],
+    "c4_above_min": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling",
+      "atmospheric runs in place of the vacuum runs"
+    ],
+    "room_T5_400": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "room_T5_425": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "room_T5_450": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "room_fig3_450": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "room_fig3_425": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "room_fig3_400": [
+      "nitrogen left out of the exit gas and the ceiling",
+      "permeate at 0.5 bar in every ceiling"
+    ],
+    "xeq_dyson_400": [
+      "equilibrium of Dyson and Simon at 4 bar gauge"
+    ],
+    "xeq_dyson_425": [
+      "equilibrium of Dyson and Simon at 4 bar gauge"
+    ],
+    "xeq_dyson_450": [
+      "equilibrium of Dyson and Simon at 4 bar gauge"
+    ],
+    "c6_rms": [
+      "refit without the mole change by permeation",
+      "refit without the permeate pressure in the flux"
+    ],
+    "c6_left_flow": [
+      "refit without the mole change by permeation"
+    ],
+    "c6_left_pressure": [
+      "refit without the mole change by permeation"
+    ],
+    "c6_Pi": [
+      "refit without the permeate pressure in the flux",
+      "refit with the normal litre at 20 C"
+    ],
+    "c6_kc": [
+      "refit without the permeate pressure in the flux",
+      "refit with the normal litre at 20 C"
+    ],
+    "permeance_sieverts_1e6": [
+      "refit with the normal litre at 20 C"
+    ],
+    "permeance_linear_1e6": [
+      "refit with the normal litre at 20 C"
+    ],
+    "c6_membrane_rms": [
+      "one resistance alone with another rate law"
+    ],
+    "c6_film_rms": [
+      "one resistance alone with another rate law"
+    ],
+    "c7_kc_ratio": [
+      "film coefficient changed by dispersion instead of the rate law"
+    ],
+    "c8_least": [
+      "1.0 L_N/min counted among the runs near the ceiling"
+    ],
+    "c8_missed": [
+      "1.0 L_N/min counted among the runs near the ceiling"
+    ],
+    "c8_shift_16": [
+      "1.0 L_N/min counted among the runs near the ceiling"
+    ],
+    "c8_shift_33": [
+      "1.0 L_N/min counted among the runs near the ceiling"
+    ],
+    "c8_shift_33_complete": [
+      "1.0 L_N/min counted among the runs near the ceiling"
+    ],
+    "c8_support": [
+      "1.0 L_N/min counted among the runs near the ceiling"
+    ],
+    "c9_margin_06_min": [
+      "0.6 L_N/min statement evaluated at 1.0 L_N/min"
+    ],
+    "c9_margin_10_max": [
+      "b = 0.25, membrane only, counted among the closures that fit"
+    ],
+    "c9_margin_10_min": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c9_halve_min": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c9_halve_max": [
+      "b = 0.25, membrane only, counted among the closures that fit",
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c9_double_min": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c9_double_max": [
+      "b = 0.25, membrane only, counted among the closures that fit",
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c9_press_10_max": [
+      "feed pressure doubled at 0.6 instead of 1.0 L_N/min (sensitivity)"
+    ],
+    "c9_press_10_min": [
+      "feed pressure doubled at 0.6 instead of 1.0 L_N/min (sensitivity)"
+    ],
+    "c9_high_16": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_16_min": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_16_max": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_high_33": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_33_min": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_press_high_33_max": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_count": [
+      "cut at 1.0 instead of 1.2 points"
+    ],
+    "margin10_complete_both": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "margin10_disp_both": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "margin10_tk50_both": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "margin10_linear_both": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "margin10_first_free": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "margin10_tk25_free": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "margin10_tk50_free": [
+      "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c10_off": [
+      "membrane doubled without catalyst (first order, film only)"
+    ],
+    "rms_linear_both": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_first_free": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_tk50_free": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_tk25_free": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_first_film_free": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_disp_both": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_tk50_both": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_first_film": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_tk25_membrane": [
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_difference_film": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_difference_nofilm": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "rms_support": [
+      "2 bar run left out of the score",
+      "1.0 L_N/min run left out of the score"
+    ],
+    "k_factor_first": [
+      "rate constants from 95 % instead of 96.8 %"
+    ],
+    "k_factor_tk50": [
+      "rate constants from 95 % instead of 96.8 %"
+    ],
+    "k_factor_tk25": [
+      "rate constants from 95 % instead of 96.8 %"
+    ],
+    "k_factor_film": [
+      "rate constants from 95 % instead of 96.8 %"
+    ],
+    "bare_first_free": [
+      "rate constants from 95 % instead of 96.8 %"
+    ],
+    "bare_film_free": [
+      "rate constants from 95 % instead of 96.8 %"
+    ],
+    "error_repeat": [
+      "permeate at 1.1 bar in the two runs no fit used"
+    ],
+    "error_dead_end": [
+      "permeate at 1.1 bar in the two runs no fit used"
+    ],
+    "error_V_P1_q05": [
+      "vacuum runs at 0.05 instead of 0.01 bar"
+    ],
+    "error_V_P1_q10": [
+      "vacuum runs at 0.05 instead of 0.01 bar"
+    ],
+    "error_V_P3_q05": [
+      "vacuum runs at 0.05 instead of 0.01 bar"
+    ],
+    "error_support_V_P1_q05": [
+      "vacuum runs at 0.05 instead of 0.01 bar"
+    ],
+    "error_support_V_P1_q10": [
+      "vacuum runs at 0.05 instead of 0.01 bar"
+    ],
+    "error_support_V_P3_q05": [
+      "vacuum runs at 0.05 instead of 0.01 bar"
+    ],
+    "c11_share": [
+      "pymrm route only: film law without the Stefan logarithm"
+    ],
+    "c11_gap": [
+      "pymrm route only: film law without the Stefan logarithm"
+    ],
+    "c12_limit_gap": [
+      "pymrm route only: film law without the Stefan logarithm"
+    ],
+    "c12_order_min": [
+      "membrane ends inside cells"
+    ],
+    "c12_order_max": [
+      "membrane ends inside cells"
+    ],
+    "c12_order_ref_last": [
+      "membrane ends inside cells"
+    ],
+    "c12_companion": [
+      "ladder rounded to single precision"
+    ],
+    "c13_zero": [
+      "p_H2^3 left in the reverse term of the Temkin law"
+    ],
+    "c13_bare_gap": [
+      "p_H2^3 left in the reverse term of the Temkin law"
+    ],
+    "c14_min": [
+      "N2 permeance that a selectivity of 400,000 needs"
+    ],
+    "c14_max": [
+      "N2 permeance that a selectivity of 400,000 needs"
+    ],
+    "c14_dead": [
+      "dead-end leak with the permeance of the double-sealed membrane"
+    ]
+  },
+  "rows": {
+    "defined": 33,
+    "recorded": 33
+  }
+}

@@ -16,15 +16,29 @@
 
 # %% [markdown]
 # ---
-# title: "Levenspiel's four deactivation classes: which reactor can tell them apart"
-# description: "Levenspiel (1972) asks whether experiments can be devised that return the orders of an nth-order deactivating rate equation, for the four classes parallel, series, side-by-side and independent. The paper prints no data at all, so this page proves its printed structure (26 symbolic identities) and then measures the question it poses: all four classes solved in all four of its batch-solids contactings, and every class fitted to every other class's response - 64 fits. The answer is harder than the taxonomy suggests. FIVE exact degeneracy families reach ALL FOUR devices, the plug-flow bed included: in a well-mixed fluid series deactivation of order (n', d) IS parallel of order (n n', d+n') for any n; in the held-C_A device parallel, series and independent are literally the same equation; and at the base orders n = n' = d = 1, in a batch of fluid or a bed, side-by-side deactivation with poison group sigma IS parallel deactivation with n' -> lambda sigma / kappa, for EVERY sigma - the poison profile is a power of the reactant profile there, and it is NOT in the two well-mixed devices, where the same identity fails by more than 1e-1. What the bed and the batch keep - and the two well-mixed devices do not - is a distinction between parallel, series and independent; what the bed alone has is a spatial coordinate. At a 0.2-percentage-point conversion resolution NO device separates more than one of the twelve class pairs. What does discriminate is not the outlet history but the activity PROFILE: after the same run the bed's inlet sits at exactly a = 1 under series decay (no R has been made there) and at exactly a = e^(-lambda) = 0.0498 under parallel, a contrast of opposite sign that one spent-catalyst assay would see. Eq. (24) as printed is offset from the paper's own eq. (21) by exactly ln(k_d/k)."
+# title: "Levenspiel's four deactivation classes: what one run hides and a second run shows"
+# description: "Levenspiel (1972) asks which experiment returns the orders of a deactivating rate equation, for four classes of decay: parallel (by the reactant), series (by the product), side-by-side (by a poison in the feed) and independent. The paper prints no data, so this page checks its equations symbolically and then solves all four classes in all four of its batch-solids reactors and fits every class to every other class's response. One run at one flow rate hardly shows the class: in a mixed reactor at constant flow series decay is exactly parallel decay of other orders, and in a batch or a packed bed the best wrong fit leaves at most 0.0022 RMS in conversion (first-order rates, kappa = 1.5, lambda = 3). A second run at half the flow rate does show it when the reaction order is known: one set of constants for both runs leaves at least 0.016 RMS between parallel and series in the batch, the bed and the mixed reactor. A consumed poison in the feed is exactly parallel decay in a batch or a bed at every flow rate, and in the mixed reactor one parallel set describes both runs; it shows when the poison content or the reactant content of the feed is changed. The spent catalyst of a bed singles out series decay, whose inlet stays fully active. Eq. (24) as printed is offset from the paper's own eq. (21) by exactly ln(k_d/k)."
 # categories: [sec:B, struct:S1, struct:S5, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-08
 # ---
 #
-# # Levenspiel's four deactivation classes: which reactor can tell them apart
+# # Levenspiel's four deactivation classes: what one run hides and a second run shows
 #
 # **Catalog ID:** `B2.3` · **Structures:** `S1`, `S5` · **Tier:** T0
+#
+# **One run at one flow rate hardly shows what deactivates a catalyst: in a
+# stirred reactor, decay caused by the reactant (parallel) and decay caused by
+# the product (series) can give the same conversion history, and in a batch or a
+# packed bed the wrong class still fits to 0.0022 RMS in conversion or better. A
+# second run at half the flow rate (in a batch, half the fluid) tells these two
+# apart if the order of the main reaction is known: one set of constants for
+# both runs then leaves at least 0.016 in all three reactors. A poison in the
+# feed that is used up still looks like parallel decay after both runs, and
+# shows when the poison content or the reactant content of the feed is changed.
+# In a packed bed the spent catalyst also tells, because only under series decay
+# does the inlet stay fully active. These results are for first-order rates,
+# runs of three decay times, and a conversion on fresh catalyst of 0.60 to 0.78
+# in the first run.**
 #
 # A deactivating catalyst has three things going on at once (temperature,
 # composition, and the activity of the pellet itself), and only two of them are
@@ -46,16 +60,17 @@
 # It solves all four classes in all four of the paper's own batch-solids
 # contactings, and then does the only thing that can settle a claim of
 # discriminability: **fits every class to every other class's response** and
-# reports the conversion resolution an experiment would need to tell them apart.
+# reports the misfit that remains, first for one run and then for two.
 #
-# The answer is harder than the taxonomy suggests, in two stages.
+# For one run at one flow rate the answer is harder than the taxonomy suggests,
+# in two stages; a second run then changes it.
 #
 # **First, the four devices are not merely poor at separating the classes: every
 # one of them is *exactly* degenerate somewhere**, by algebraic identities the
 # page proves symbolically and then confirms by subtraction. In any well-mixed
 # fluid at constant flow, series deactivation of order $(n', d)$ **is** parallel
 # deactivation of order $(n n',\, d+n')$, for any reaction order $n$: same
-# observable, every time. In the held-$C_{\rm A}$ device Levenspiel recommends,
+# observable, at every time of the run. In the held-$C_{\rm A}$ device Levenspiel recommends,
 # parallel, series and independent are literally the same equation: decoupling
 # concentration from activity is exactly what destroys the class distinction
 # inside one run. And in a **batch of fluid or a plug-flow bed**, the two
@@ -66,19 +81,30 @@
 # exception to the degeneracies; it is one of the two devices whose degeneracy is
 # narrower.
 #
-# **Second, the two devices that keep those three classes apart are still not
-# enough.** At a conversion resolution of 0.2 percentage points, the plug-flow
-# bed separates one of the twelve class pairs, and no other device separates any.
-# Parallel and series in a bed differ by 8.1e-4 in RMS conversion: real, but a
-# tenth of a percentage point.
+# **Second, in one run the two devices that keep those three classes apart show
+# little of the difference.** At $\kappa = 1.5$, $\lambda = 3$ the plug-flow bed
+# separates one of the twelve (truth, candidate) pairs above a systematic error
+# of 0.2 percentage points in conversion, and no other device separates any.
+# Parallel and series in a bed differ by 8.1e-4 in RMS conversion, less than a
+# tenth of a percentage point; a run twice as long brings that to 2.2e-3.
 #
-# What *does* discriminate is not the outlet history at all, and it is the one
+# **A second run at another flow rate removes most of this.** The relabelled
+# constants of the first stage contain the flow rate, so they cannot serve two
+# flow rates at once: at half the flow rate, and with the reaction order known,
+# one constant set for both runs leaves at least 0.016 RMS between parallel and
+# series in the batch, the bed and the constant-flow mixed reactor. Side-by-side
+# against parallel is not helped by it in any of the three reactors; there the
+# poison content or the reactant content of the feed must change.
+#
+# Within one run, what discriminates best is not the outlet history but the one
 # thing only the bed has: an **activity profile**. After the same run, a bed
 # decaying in parallel ends with its inlet at $a = e^{-\lambda}$ and its outlet
 # near 0.19, while the same bed decaying in series ends with its inlet at
 # **exactly 1** (no R has been made at the feed face, so nothing has decayed
 # there) and its outlet near 0.18. Both inlet values are exact, not computed;
 # the contrast reverses sign, and one assay of the spent catalyst reads it off.
+# The profile singles out series decay; parallel and side-by-side decay share the
+# same profile at these orders.
 # That is `B2.2`'s finding (the profile names the mechanism), arrived at from
 # the opposite direction.
 
@@ -107,8 +133,8 @@
 #
 # **This is Levenspiel the author, not Levenspiel the book.** *Chemical
 # Reaction Engineering* is a different work (this paper cites its 2nd edition,
-# Chap. 15, as its own ref. 3); it remains outstanding as a textbook-canonical
-# source and is what `A2.4` is catalogued to. Nothing on this page closes that.
+# Chap. 15, as its own ref. 3). Its 3rd edition (1999) is used here for one
+# comparison only: it prints eq. (24) in corrected form (§2).
 #
 # **Where it sits.** Third of a ladder. `B2.1` is
 # [Voorhies (1945)](../B2.1-voorhies-coking-law/): coke as a power of
@@ -119,10 +145,10 @@
 # takes the third step: activity as a state variable $a$ with its own $n'$-,
 # $d$-order rate law, and the question of what experiment could ever measure
 # those orders. The connection to `B2.2` turns out to be sharper than a shared
-# subject: the single device here that supports a spatial gradient is also the
-# one whose exact degeneracy is narrowest, and the measurement that actually
-# separates the classes in it is the shape of the deposit, which is `B2.2`'s
-# finding arrived at from the opposite direction.
+# subject: the single device here that supports a spatial gradient is one of the
+# two whose exact degeneracy is narrowest, and the single-run measurement that
+# separates series from the other classes in it is the shape of the deposit,
+# which is `B2.2`'s finding arrived at from the opposite direction.
 #
 # **What the paper contains, and what it does not.** It contains 32 numbered
 # equations, six figures and no measurements. There is **no table anywhere in
@@ -266,8 +292,10 @@
 #
 # **Measurement resolution.** A discriminability claim is meaningless without
 # one, so every separability number below is reported as a **raw RMS deviation
-# in fractional conversion**: the resolution an experiment must have to refute
-# the wrong class. For labelling only, `RES_X` = 2e-3 (0.2 conversion
+# in fractional conversion**: the misfit the wrong class cannot remove. A
+# systematic error of that size hides the difference. Independent random errors
+# average out over the 41 readings, so there a smaller misfit already counts
+# (§5 gives the measure). For labelling only, `RES_X` = 2e-3 (0.2 conversion
 # percentage points, a good laboratory chromatograph) and `RES_TAU` = 0.01
 # (1 % in flow rate) are used; the raw numbers are printed beside every verdict
 # so a reader with a different instrument can rescale.
@@ -317,7 +345,7 @@ from pymrm import interp_cntr_to_stagg
 from pymrm.checks import observed_orders
 from gallery_utils import Claims, cite_data, load_claims, load_data, load_meta
 from model import (TH, PLUG, Bed, PlugExact, _cascade, _mixed_p, _pow, respond,
-                   run_batch, run_const_c, run_mixed)
+                   run_batch, run_const_c, run_const_p, run_mixed)
 
 EQS    = load_data("levenspiel-1972-printed-equations.csv", page=PAGE)
 EQS["eq"] = EQS["eq"].astype(str)
@@ -355,9 +383,14 @@ RES_TAU = 1.0e-2     # illustrative resolution in ln(tau'), i.e. 1 % in flow rat
 BASE = dict(kappa=1.5, lam=3.0, d=1.0, nprime=1.0, n=1.0, sig=0.8, c_set=0.4)
 assert TH.size == 41 and TH[0] == 0.0 and TH[-1] == 1.0   # observation times, theta = t/t_obs
 print(f"{len(EQS)} printed equations and {len(CLAIMS)} printed claims loaded")
+def fresh_conversion(cfg, kappa):
+    """Conversion on fresh catalyst, first-order reaction."""
+    return float(1.0 - (1.0 / (1.0 + kappa) if cfg == "mixed" else np.exp(-kappa)))
+for cfg in ("mixed", "plug"):
+    M[f"fresh_conversion_{cfg}"] = fresh_conversion(cfg, BASE["kappa"])
 print(f"fresh-catalyst conversion at the base point: "
-      f"{1.0 - 1.0 / (1.0 + BASE['kappa']):.2f} (mixed flow), "
-      f"{1.0 - np.exp(-BASE['kappa']):.2f} (plug flow)")
+      f"{M['fresh_conversion_mixed']:.2f} (mixed flow), "
+      f"{M['fresh_conversion_plug']:.2f} (plug flow)")
 
 # %% [markdown]
 # ## The data
@@ -610,7 +643,10 @@ SYM_TYPO_NONZERO = float(sp.simplify(a12 - sp.exp(-k * t)) != 0)
 # obtain on suitable rearrangement"*. Eq. (21) is
 # $\tau' = \dfrac{1}{k\,e^{-k_dt}}\ln\dfrac{C_{\rm A0}}{C_{\rm A}}$, so the
 # rearrangement is forced. Two independent arguments settle it, and the second
-# does not use the first:
+# does not use the first. Levenspiel's own textbook has the corrected form:
+# *Chemical Reaction Engineering*, 3rd ed. (1999), eq. (31), p. 482, prints
+# $\ln\tau' = k_d t + \ln\big(\tfrac{1}{k'}\ln\tfrac{C_{\rm A0}}{C_{\rm A}}\big)$,
+# where $k'$ is the reaction rate constant, the $k$ of this paper.
 
 # %%
 """Eq. (24): printed vs required by the paper's own eq. (21) -- and the units."""
@@ -712,7 +748,9 @@ print(pd.DataFrame({cfg: {cls: np.ptp(RESP[(cfg, cls)]) for cls in CLASSES}
 #    $C_{\rm R}^{\,n'} \propto C_{\rm A}^{\,n n'} a^{\,n'}$, and series with
 #    orders $(n', d)$ is **identical** to parallel with orders
 #    $(n\,n',\, d+n')$ and $k_d \to k_d \kappa^{n'}$. Every observable, at every
-#    time. A well-mixed fluid cannot tell the two apart, ever.
+#    time of one run at one flow rate. The relabelled constant
+#    $k_d\kappa^{n'}$ contains the flow rate, so a second run at another flow
+#    rate separates the two (§9).
 # 3. **Held-$C_{\rm A}$ mixed flow: everything is independent deactivation.**
 #    That is what "decoupling" means. With $C_{\rm A}$ (hence $C_{\rm R}$) held
 #    fixed, $k'_d = k_dC_{\rm A}^{n'}$ or $k_dC_{\rm R}^{n'}$ or $k_d$ are all
@@ -748,7 +786,12 @@ print(pd.DataFrame({cfg: {cls: np.ptp(RESP[(cfg, cls)]) for cls in CLASSES}
 # carries degeneracies 1, 4 and 5, exactly as the batch of fluid does. What
 # separates the bed and the batch from the two well-mixed devices is narrower and
 # still real: they are the two devices in which **parallel, series and
-# independent remain algebraically distinct**. What separates the bed from the
+# independent remain algebraically distinct**, with one exception. The batch
+# loses parallel against independent at $\kappa = \lambda$ ($n = n' = d = 1$):
+# there $a = c$ at every time, so $-da/d\theta = \lambda a^2$, which is
+# independent decay of second order. The paper's advice to use the batch when
+# the characteristic times of reaction and deactivation are of the same order of
+# magnitude (p. 268) leads towards that point. What separates the bed from the
 # batch is narrower again, and is what §6 is about: it is the only contacting
 # with a spatial coordinate, so it is the only one whose activity carries a
 # *profile*.
@@ -885,6 +928,19 @@ rows.append(["...the same identity in the two WELL-MIXED devices (it fails)",
 rows.append(["...and in the bed OFF the n = n' = d = 1 condition", DEV["plug"],
              f"{famB_off:.2e}"])
 
+# the isolated point of the batch: at kappa = lam, n = n' = d = 1, a = c, so
+# parallel decay is independent decay with d = 2 and the same lam
+def _batch_a_is_c(kappa, lam):
+    yp = run_batch("parallel", kappa, lam, 1.0, 1.0)[0]
+    yi = run_batch("independent", kappa, lam, 2.0, 0.0)[0]
+    return float(np.max(np.abs(yp - yi)))
+M["degen_batch_par_is_ind"] = max(_batch_a_is_c(v, v) for v in (1.5, 3.0, 6.0))
+BATCH_A_NOT_C = _batch_a_is_c(BASE["kappa"], BASE["lam"])
+rows.append(["parallel == independent(d = 2) at kappa = lam (1.5, 3, 6), n=n'=d=1",
+             DEV["batch"], below(M["degen_batch_par_is_ind"], 1e-8)])
+rows.append([f"...the same comparison at kappa = {BASE['kappa']:g}, lam = {BASE['lam']:g}",
+             DEV["batch"], f"{BATCH_A_NOT_C:.2e}"])
+
 display(Markdown("**Exact degeneracies, measured as max |difference| in the "
                  "device's observable:**\n\n"
                  + md_table(pd.DataFrame(rows, columns=["identity", "device",
@@ -929,9 +985,20 @@ BREAKS.append(("degen_mixed_series_is_parallel", worst2,
 # is free to choose $C$'s parameters ($\kappa$, $\lambda$, $d$, $n'$ and, for
 # side-by-side, $\sigma$), and the residual it cannot remove is reported.
 #
-# $D(T\!\to\!C)$ is therefore **the RMS conversion resolution an experiment
-# needs before it can refute $C$**. Read it against your own instrument: 2e-3
-# is a good laboratory chromatograph, 1e-4 is not achievable.
+# $D(T\!\to\!C)$ is **the RMS misfit that remains**. How to read it depends on
+# the error of the measurement. A **systematic** error of that size hides the
+# difference; the thresholds and counts below are for that case, at 2e-3 (a good
+# laboratory chromatograph). Against **independent random** errors of standard
+# deviation $s$ the 41 readings together give an expected
+# $\Delta\chi^2 = 41\,D^2/s^2$ in favour of the right class, so a $D$ below $s$
+# can still decide; that number is printed after the counts (9 is three standard
+# deviations).
+#
+# The off-diagonal entries are twelve ordered pairs (truth, candidate), the two
+# directions of six class pairs. Three of the twelve, those with an independent
+# truth, are zero in any device, because $n' = 0$ lies inside every class. All of
+# this section is one run at one flow rate, at $\kappa = 1.5$, $\lambda = 3$,
+# $n = n' = d = 1$; section 9 changes the run length and adds a second run.
 #
 # **An optimiser bound is not a measurement, and where §4 supplies an exact twin
 # the twin is used instead.** Each of the five degeneracies names a *specific*
@@ -1013,7 +1080,7 @@ EVALS = {}           # tag -> share of the budget that fit used
 
 def fit_class(config, target, cls, kappa0=1.5, lam0=3.0, n=1.0, c_set=0.4,
               theta=TH, nfev=300, keep=2, rounds=5, seeds=None, budget=10000,
-              tag=None):
+              tag=None, runs=(1.0,), tol=1e-15, bed=None):
     """Best fit of one class to one response.  Deterministic: a fixed seed grid
     over the two ORDERS (the parameters the landscape is nonconvex in), ranked
     by a direct residual evaluation, then the best `keep` polished with
@@ -1026,6 +1093,11 @@ def fit_class(config, target, cls, kappa0=1.5, lam0=3.0, n=1.0, c_set=0.4,
     valley the trust region then stops at a point set by round-off. With the
     step well above the integrator noise the side-by-side diagonal (the fitter
     recovering the truth from off-truth seeds) is measured below.
+
+    `runs` lists the space times of the runs one constant set must describe,
+    relative to the first: kappa and sigma are proportional to the space time,
+    lam, d and n' are not. `target` is then the runs' responses end to end.
+    `bed` replaces the quadrature bed of the plug-flow device.
 
     `budget` caps the residual evaluations of ONE fit, Jacobian evaluations
     included.  The best value seen is kept, so a capped fit can only report a
@@ -1041,8 +1113,8 @@ def fit_class(config, target, cls, kappa0=1.5, lam0=3.0, n=1.0, c_set=0.4,
             raise _Budget
         kk, ll, dv, npv, sg = _unpack(cls, x)
         try:
-            y = respond(config, cls, kk, ll, dv, npv, sg, n=n, c_set=c_set,
-                        theta=theta)
+            y = np.concatenate([respond(config, cls, q * kk, ll, dv, npv, q * sg, n=n,
+                                        c_set=c_set, theta=theta, bed=bed) for q in runs])
         except Exception:
             return np.full(target.size, 1e2)
         r = (y - target) if np.all(np.isfinite(y)) else np.full(target.size, 1e2)
@@ -1065,8 +1137,8 @@ def fit_class(config, target, cls, kappa0=1.5, lam0=3.0, n=1.0, c_set=0.4,
             # it from its own answer while it keeps gaining.  This is what takes
             # the exact degeneracies from ~1e-6 to machine zero.
             try:
-                r = least_squares(res, x, bounds=(lo, hi), xtol=1e-15, ftol=1e-15,
-                                  gtol=1e-15, max_nfev=nfev, x_scale="jac",
+                r = least_squares(res, x, bounds=(lo, hi), xtol=tol, ftol=tol,
+                                  gtol=tol, max_nfev=nfev, x_scale="jac",
                                   jac="3-point", diff_step=1e-4)
             except _Budget:
                 break
@@ -1483,6 +1555,25 @@ print(f"threshold = the instrument resolution: conversion {RES_X:g}, "
       f"ln tau' {RES_TAU:g}. Raw residuals are in the matrices above - rescale "
       f"at will.")
 
+def evidence(D, s=RES_X):
+    """Expected chi-square difference of TH.size readings with random error s."""
+    return TH.size * D ** 2 / s ** 2
+_ev = [[DEV[cfg]] + [f"{evidence(SEP[cfg][i, j]):.1f}" if SEP[cfg][i, j] > 1e-8 else "0"
+                     for i, j in ((0, 1), (0, 3), (1, 0), (1, 3))]
+       for cfg in ("batch", "plug", "mixed")]
+M["evidence_batch_ser_vs_par"] = float(evidence(SEP["batch"][1, 0]))
+M["evidence_plug_par_vs_ser"] = float(evidence(SEP["plug"][0, 1]))
+display(Markdown(
+    f"**If the errors are random instead** (independent, standard deviation "
+    f"{RES_X:g}, {TH.size} readings): the expected chi-square difference in favour "
+    f"of the true class, both classes fitted.\n\n"
+    + md_table(pd.DataFrame(_ev, columns=["device", "par, fit ser", "par, fit ind",
+                                          "ser, fit par", "ser, fit ind"]))))
+print(f"So with random errors of {RES_X:g} the batch does refute parallel for a "
+      f"series truth (chi-square difference {M['evidence_batch_ser_vs_par']:.0f}), and "
+      f"the bed's parallel against series gives {M['evidence_plug_par_vs_ser']:.0f}, "
+      f"short of 9. A systematic error of the same size hides both.")
+
 
 
 # %% [markdown]
@@ -1490,12 +1581,19 @@ print(f"threshold = the instrument resolution: conversion {RES_X:g}, "
 #
 # The plug-flow bed is the only one of the four contactings in which $C_{\rm A}$
 # and $C_{\rm R}$ vary *along* the catalyst, so it is the only one whose activity
-# is a **field** rather than a number. And the two classes lay down opposite
+# is a **field** rather than a number. And the two classes leave opposite
 # profiles: under **parallel** decay the inlet, richest in A, dies first; under
 # **series** decay the inlet stays fresh, because no R has been made yet, and
-# the damage starts at the outlet. That is `B2.2`'s "descending vs ascending"
-# signature reappearing one level of abstraction up, and it is what a well-mixed
-# fluid throws away.
+# the damage starts at the outlet. So the activity rises along the bed for
+# parallel decay and falls for series decay; the coke deposit of `B2.2` does the
+# reverse. It is what a well-mixed fluid cannot show.
+#
+# **The profile singles out series, and a flat one independent decay. It does not
+# separate side-by-side from parallel.** The inlet value $e^{-\lambda\theta}$
+# belongs to parallel, side-by-side and independent decay alike, since the feed
+# face sees the full feed concentration in each; only series gives 1. And at
+# $n = n' = d = 1$ the whole side-by-side profile is that of its parallel twin
+# (degeneracy 5), which is measured below.
 #
 # **Both inlet values are exact, and neither needs the grid.** At $s = 0$ the
 # feed is imposed, so $c(0,\theta) = 1$ and $C_{\rm R}(0,\theta) = 0$ at every
@@ -1522,7 +1620,7 @@ print(f"threshold = the instrument resolution: conversion {RES_X:g}, "
 # quadrature route, which has a node at $s = 1$ and shares no operator with the
 # bed.
 #
-# **This, and not the conversion history, is where the bed's information is.**
+# **Within one run, this is where the bed's information is.**
 # The outlet histories of the two classes are a fitted RMS conversion apart that
 # §5 printed (`sep_plug_par_vs_ser`, a tenth of a percentage point), while the
 # inlet activities differ by more than an order of magnitude and the *sign* of
@@ -1530,15 +1628,15 @@ print(f"threshold = the instrument resolution: conversion {RES_X:g}, "
 # burn-off, a crushed-and-retested activity) reads that inlet contrast directly.
 #
 # **One caveat carried from `B2.2`.** `B2.2` measured its own *within-bed* coke
-# contrast at its operating point and found the descending (parallel) signature
+# contrast at its operating point and found the descending coke (parallel) signature
 # too weak for 10 % carbon assays (its numbers are loaded below). That does not
 # contradict what is claimed here, because the two are different quantities:
 # `B2.2`'s discriminator is the *gradient* of the deposit along the bed, this
 # page's is the **inlet activity itself**, at one sampling point. But a reader
 # taking the "one assay is enough" advice to a real bed should size the
 # contrast they can actually reach, `B2.2`-style, before designing on it. The
-# recommendation this page ends on is therefore not about which reactor to run
-# but about **what to measure in it**.
+# choice left to the experimenter is **what to measure in the bed**: the spent
+# catalyst of one run, or the conversion of two runs (section 9).
 
 # %%
 """Figure 2: activity profiles down the pymrm bed, parallel vs series."""
@@ -1711,11 +1809,11 @@ print(f"WHAT THE SECOND EXTRAPOLATION IS WORTH. The space-Richardson ALONE, at "
 print(f"\nat theta = 1:  parallel  a(inlet) = {M['bed_a_inlet_end_par']:.6f} "
       f"(EXACT, = exp(-lambda)), a(outlet) = {M['bed_a_outlet_end_par']:.5f} "
       f"(space + time extrapolated, residual bound "
-      f"{M['bed_a_outlet_residual_bound_par']:.1e})   -> descending")
+      f"{M['bed_a_outlet_residual_bound_par']:.1e})   -> ascending")
 print(f"               series    a(inlet) = {M['bed_a_inlet_end_ser']:.6f} "
       f"(EXACT, C_R = 0 at the feed face), a(outlet) = "
       f"{M['bed_a_outlet_end_ser']:.5f} (space + time extrapolated, residual "
-      f"bound {M['bed_a_outlet_residual_bound_ser']:.1e})   -> ascending")
+      f"bound {M['bed_a_outlet_residual_bound_ser']:.1e})   -> descending")
 print(f"The doubly extrapolated outlets meet the quadrature route to below 1e-7 "
       f"(here {M['bed_a_outlet_vs_quadrature_par']:.1e} parallel, "
       f"{M['bed_a_outlet_vs_quadrature_ser']:.1e} series); the quadrature itself "
@@ -1784,6 +1882,20 @@ print(f"For comparison, the production grid (m = {BED.m}) reads its first cell "
       f"{prof['parallel'][1][0, -1]:.6f} (parallel). Neither is reported as the "
       f"inlet activity: the exact statement is the stronger one, since the series "
       f"inlet does not merely stay high, it does not decay at all.")
+# --- what the profile does NOT separate: side-by-side from its parallel twin ---
+def profile_gap_sbs(nprime_par):
+    """Largest |a| difference, bed and time, side-by-side against parallel(n')."""
+    As = PLUG.run("side-by-side", BASE["kappa"], BASE["lam"], 1.0, 1.0, sig=BASE["sig"])[1]
+    Ap = PLUG.run("parallel", BASE["kappa"], BASE["lam"], 1.0, nprime_par)[1]
+    return float(np.max(np.abs(As - Ap)))
+NP_TWIN = BASE["lam"] * BASE["sig"] / BASE["kappa"]
+M["bed_profile_sbs_vs_parallel_twin"] = profile_gap_sbs(NP_TWIN)
+PROFILE_GAP_UNMAPPED = profile_gap_sbs(BASE["nprime"])
+_Ai = PLUG.run("independent", BASE["kappa"], BASE["lam"], 1.0, 0.0)[1][:, -1]
+print(f"The side-by-side profile (sigma = {BASE['sig']:g}) equals the parallel one of "
+      f"n' = {NP_TWIN:g} to {below(M['bed_profile_sbs_vs_parallel_twin'], 1e-8)} over "
+      f"bed and time; the independent profile is flat at {_Ai[0]:.4f} (inlet) and "
+      f"{_Ai[-1]:.4f} (outlet).")
 _b22 = load_claims("B2.2-froment-bischoff-coking")
 print(f"B2.2, at its own operating point: the parallel half-bed coke contrast is "
       f"{_b22['diag_halfcontrast_pe_base']:+.3f}, resolvable only with assays better "
@@ -1873,7 +1985,7 @@ BREAKS.append(("mixed_boundary_np1_d0.5", M["mixed_boundary_np1_d0.5"],
 # Everything about that is right, and the page confirms both halves: the decay
 # order $d$ comes straight out of the shape of $\tau'(t)$ through eqs. (28)–(32)
 # **whatever $n'$ is** (that is the decoupling), and, from degeneracy 3, the
-# class does not come out at all. The two facts are the same fact. So the
+# class does not come out of one run at all. The two facts are the same fact. So the
 # question the device leaves open is: *how many runs, over what span of held
 # concentration, does the class actually take?*
 #
@@ -1889,11 +2001,10 @@ BREAKS.append(("mixed_boundary_np1_d0.5", M["mixed_boundary_np1_d0.5"],
 # prescribe, and says so.** For eq. (6) Levenspiel's own instruction is to hold
 # $C_{\rm P}$; holding $C_{\rm A}$ instead is the inverse of his priority. Both
 # sentences are in `data/levenspiel-1972-printed-claims.csv` and both are printed
-# below from it in full, hedge included. Under the author's own instruction, a
-# poison not consumed, so
-# $C_{\rm P}$ fixed, this page's own $\sigma = 0$ row shows **no bias at all**.
-# What is priced below is the cost of the *other* choice, and it is a real cost
-# only because one control knob cannot hold two concentrations.
+# below from it in full, hedge included. The author's own instruction is worked
+# out as well, in the last cell of this section. The $\sigma = 0$ row is not a test of it: a
+# poison in excess holds $C_{\rm P}$ whatever is done with $C_{\rm A}$, so there the
+# order comes back unbiased.
 
 # %%
 """How wide a set of held-C_A runs does it take to name the class?
@@ -1923,7 +2034,8 @@ for prec in (0.02, 0.05, 0.10):
           f"dc = {dc_star:.3f} in C_A/C_A0 "
           f"(i.e. {C_LO:.2f} to {C_LO+dc_star:.2f}), with {L_LEVELS} levels")
 M["constC_misfit_at_span_0p5"] = wrong_class_misfit(0.5)
-print(f"\nover a half-decade of held concentration (dc = 0.5) the wrong reading "
+print(f"\nover held levels from {C_LO:g} to {C_LO + 0.5:g} (dc = 0.5, a factor "
+      f"{(C_LO + 0.5) / C_LO:.1f}) the wrong reading "
       f"misses by {100*M['constC_misfit_at_span_0p5']:.1f} % in k'_d - "
       f"comfortable; over dc = 0.05 it misses by "
       f"{100*wrong_class_misfit(0.05):.2f} %, which no rate constant is known to.")
@@ -1989,13 +2101,11 @@ print("Read together: for eq. (6) the author's instruction is to keep C_P "
       "C_A cannot be kept constant in side-by-side deactivation, analysis is "
       "still not particularly difficult.' What follows holds C_A and lets C_P "
       "drift - the inverse of that priority - because that is what a single "
-      "flow-rate knob does when the poison is consumed. The author's own "
-      "protocol is the sigma = 0 row below, and it is unbiased.")
+      "flow-rate knob does when it is set by C_A. The author's own protocol, "
+      "C_P held and C_A drifting, follows in the next cell.")
 
-def recovered_d(sig, d_true):
-    """The order an experimenter would read off the paper's own Fig.-6 plot."""
-    tau, _ = run_const_c("side-by-side", BASE["kappa"], BASE["lam"], d_true,
-                         BASE["nprime"], BASE["c_set"], n=BASE["n"], sig=sig)
+def fig6_order(tau):
+    """The order that makes the paper's own Fig.-6 plot of tau straightest."""
     def bend(dv):
         # (tau^(d-1) - 1)/(d-1) loses digits to cancellation near d = 1, and no
         # ODE tolerance recovers them; expm1 does
@@ -2006,6 +2116,12 @@ def recovered_d(sig, d_true):
         return float(np.sqrt(np.mean((y - A @ coef) ** 2)) / max(np.ptp(y), 1e-300))
     return float(minimize_scalar(bend, bounds=(0.05, 4.0), method="bounded",
                                  options={"xatol": 1e-10}).x)
+
+def recovered_d(sig, d_true):
+    """The order an experimenter who holds C_A would read off the Fig.-6 plot."""
+    tau, _ = run_const_c("side-by-side", BASE["kappa"], BASE["lam"], d_true,
+                         BASE["nprime"], BASE["c_set"], n=BASE["n"], sig=sig)
+    return fig6_order(tau)
 
 # --- d = 1 is a blind spot of the device, and exactly so --------------------
 # In a mixed reactor at held C_A the poison consumed per unit time goes as
@@ -2041,11 +2157,10 @@ print(f"\nd = {D_TRUE:g}: recovered {M['constC_sbs_recovered_d_sig0']:.4f} at "
       f"sigma = 0 and {M['constC_sbs_recovered_d_base']:.4f} at "
       f"the base sigma = {BASE['sig']} - a bias of "
       f"{100*(M['constC_sbs_recovered_d_base']/D_TRUE - 1):+.2f} %.")
-print(f"The sigma = 0 row IS the author's own protocol for eq. (6) - a poison "
-      f"in such excess that C_P does not move is C_P kept constant - and it "
-      f"recovers d to {M['constC_sbs_bias_sig0']:.1e} relative. The bias below "
-      f"is the price of the OTHER protocol, the one a single flow-rate knob "
-      f"forces on you if the poison is consumed and you choose to hold C_A.")
+print(f"At sigma = 0 the poison is in excess, so holding C_A also holds C_P, and "
+      f"the order comes back unbiased: below 1e-7 relative (here "
+      f"{M['constC_sbs_bias_sig0']:.1e}). The bias below is the price of holding "
+      f"C_A when the poison is consumed.")
 print(f"root-found (bracketed by the scan, not read off it): the bias reaches "
       f"{100*target:.0f} % once sigma exceeds {M['constC_sbs_sigma_for_bias']:.4f}; "
       f"the largest bias over sigma <= {SIG_SCAN[-1]:g} is "
@@ -2058,6 +2173,232 @@ BREAKS.append(("constC_sbs_bias_at_d1_max", M["constC_sbs_bias_at_d1_max"],
                f"move off d = 1, where the a^(d-1) cancellation holds, to d = {D_TRUE:g}",
                M["constC_sbs_bias_max_scanned"],
                "the blind spot is exactly at d = 1 and nowhere else"))
+
+# %%
+"""The author's own instruction for eq. (6): hold C_P, let C_A drift."""
+def recovered_d_held_cp(d_true, p_set, sig, use="tau"):
+    """Order read off Fig. 6 with C_P held: from tau' itself, or from the
+    activity of the reactor balance, a = (C_A0 - C_A)/(k tau' C_A^n)."""
+    tau, c, _ = run_const_p(BASE["kappa"], BASE["lam"], d_true, BASE["nprime"], p_set,
+                            sig, n=BASE["n"])
+    if use == "tau":
+        return fig6_order(tau)
+    a = (1.0 - c) / (BASE["kappa"] * tau * _pow(c, BASE["n"]))
+    return fig6_order(1.0 / a)
+CP_CASES = ((0.4, 0.8), (0.7, 0.8), (0.9, 0.1))          # (held C_P/C_P0, sigma)
+rows = []
+for dv in (1.0, 2.0, 3.0):
+    for p_set, sv in CP_CASES:
+        c_ = run_const_p(BASE["kappa"], BASE["lam"], dv, BASE["nprime"], p_set, sv,
+                         n=BASE["n"])[1]
+        rows.append([f"{dv:g}", f"{p_set:g}", f"{sv:g}", f"{c_[0]:.3f} to {c_[-1]:.3f}",
+                     f"{recovered_d_held_cp(dv, p_set, sv):.4f}", f"{2 - 1 / dv:.4f}",
+                     f"{recovered_d_held_cp(dv, p_set, sv, 'balance'):.4f}"])
+display(Markdown("**Holding the poison level $C_{\\rm P}$ when the poison is "
+                 "consumed:**\n\n" + md_table(pd.DataFrame(rows, columns=[
+                     "true d", "C_P/C_P0 held", "sigma", "C_A/C_A0 drifts",
+                     "order read off tau'", "2 - 1/d",
+                     "order with a from the reactor balance"]))))
+for dv in (2.0, 3.0):
+    M[f"constP_tau_recovered_d{dv:g}"] = recovered_d_held_cp(dv, *CP_CASES[0])
+    M[f"constP_balance_recovered_d{dv:g}"] = recovered_d_held_cp(dv, *CP_CASES[0], "balance")
+M["constP_tau_vs_closed_form"] = float(max(
+    abs(recovered_d_held_cp(dv, p_, s_) - (2.0 - 1.0 / dv))
+    for dv in (1.0, 2.0, 3.0) for p_, s_ in CP_CASES))
+print(f"With C_P held, C_A drifts, and the Fig.-6 plot of tau' does not return d. "
+      f"The poison balance makes tau' proportional to a^-d, so the plot is straight "
+      f"at the order 2 - 1/d (met to {below(M['constP_tau_vs_closed_form'], 1e-6)}): "
+      f"{M['constP_tau_recovered_d2']:.3f} for a true 2, a bias of "
+      f"{100 * (M['constP_tau_recovered_d2'] / 2 - 1):+.0f} %, against "
+      f"{100 * (M['constC_sbs_recovered_d_base'] / D_TRUE - 1):+.0f} % with C_A held at "
+      f"the base sigma. With the activity computed from the reactor balance and the "
+      f"measured C_A, the order comes back as "
+      f"{M['constP_balance_recovered_d2']:.3f} and "
+      f"{M['constP_balance_recovered_d3']:.3f}.")
+
+
+# %% [markdown]
+# ### 9. A longer run, and a second run
+#
+# Sections 4 and 5 are about one run at one flow rate. The experimenter can also
+# choose the run length, the flow rate and the feed.
+#
+# **Run length.** $\lambda$ is the decay rate times the length of the run, so a
+# run twice as long has twice the $\lambda$. A series candidate with $n' < 1$ has
+# an activity that falls from 1 as $s^{n'}$ at the inlet, so these bed fits use a
+# quadrature with 41 nodes graded towards the inlet.
+#
+# **Flow rate.** $\kappa$ and $\sigma$ are proportional to the space time;
+# $\lambda$, $n$, $n'$ and $d$ are not. Halving the flow rate (in a batch,
+# halving the fluid) therefore doubles $\kappa$ and $\sigma$, and one set of
+# constants must describe both runs. Independent decay needs no fit of its own:
+# it is the $n' = 0$ member of parallel and of series, so it fits no better than
+# they do.
+#
+# **Side-by-side does not leave its parallel twin this way.** The relabelled
+# order $\lambda\sigma/\kappa$ of degeneracy 5 is a ratio of two groups that both
+# go with the space time, so the twin holds at every flow rate in the batch and
+# the bed. What it does not survive is another poison content of the feed:
+# parallel decay does not respond to it, while for side-by-side a doubled
+# $C_{\rm P0}$ doubles $\lambda$ (at $n' = 1$) and halves $\sigma$.
+#
+# **Feed concentration in the held-$C_{\rm A}$ reactor.** At one held
+# $C_{\rm A}$, $k'_d = k_d C_{\rm A}^{\,n'}$ does not depend on the feed under
+# parallel decay, and $k'_d = k_d (C_{\rm A0} - C_{\rm A})^{n'}$ does under
+# series decay.
+#
+# **What separates which pair.** The reaction order $n$ is taken as known in the
+# fits of this section. In the bed and the mixed reactor the conversions on fresh
+# catalyst at the two flow rates give it. In a batch they do not, since both runs
+# start at $C_{\rm A0}$, and there an unknown $n$ undoes the result: the table
+# below gives the printed numbers. Another reactant content at the same poison
+# content does the reverse of the poison: the parallel $\lambda$ goes as
+# $C_{\rm A0}^{\,n'}$, and side-by-side with a first-order reaction does not
+# respond.
+
+# %%
+"""One longer run, then two runs described by one set of constants."""
+BED_G = PlugExact(41, grade=3.0)          # nodes graded towards the inlet
+GROUPS = dict(rounds=2, tol=1e-10, bed=BED_G)
+
+def refit(cfg, truth, cand, kappa, lam, ratio=None):
+    """RMS misfit of one run, or of two runs at space times 1 and `ratio`."""
+    runs = (1.0,) if ratio is None else (1.0, ratio)
+    y = np.concatenate([respond(cfg, truth, q * kappa, lam, BASE["d"], BASE["nprime"],
+                                q * BASE["sig"], n=BASE["n"], bed=BED_G) for q in runs])
+    return fit_class(cfg, y, cand, kappa, lam, n=BASE["n"], runs=runs,
+                     tag=("section 9", cfg, truth, cand, kappa, lam, ratio), **GROUPS)[0]
+
+LONG_PAIRS = (("plug", "parallel", "series"), ("plug", "parallel", "independent"),
+              ("batch", "series", "parallel"))
+LONG = {(kp_, lm_): [refit(*pair, kp_, lm_) for pair in LONG_PAIRS]
+        for kp_, lm_ in ((1.5, 3.0), (1.5, 6.0), (3.0, 6.0))}
+for (kp_, lm_), vals in LONG.items():
+    for (cfg, tr, cd), v in zip(LONG_PAIRS, vals):
+        M[f"one_run_{cfg}_{SHORT[tr]}_vs_{SHORT[cd]}_k{kp_:g}_l{lm_:g}"] = float(v)
+display(Markdown("**One run, other conditions** (RMS misfit in conversion, "
+                 "$n = n' = d = 1$; the last row has twice the space time as well):\n\n"
+                 + md_table(pd.DataFrame(
+                     [[f"{k_[0]:g}", f"{k_[1]:g}"] + [f"{v:.2e}" for v in vals]
+                      for k_, vals in LONG.items()],
+                     columns=["kappa", "lambda"] + [f"{c}: {SHORT[t]}, fit {SHORT[f_]}"
+                                                    for c, t, f_ in LONG_PAIRS]))))
+print(f"The counts of section 5 belong to kappa = {BASE['kappa']:g}, lambda = "
+      f"{BASE['lam']:g}. In a run twice as long the bed's parallel against series "
+      f"goes from {LONG[(1.5, 3.0)][0]:.1e} to {LONG[(1.5, 6.0)][0]:.1e}, above the "
+      f"{RES_X:g} threshold.")
+
+RATIO = 2.0                               # half the flow rate: twice the space time
+TWO = {(cfg, tr, cd): refit(cfg, tr, cd, BASE["kappa"], BASE["lam"], RATIO)
+       for cfg in ("batch", "plug", "mixed")
+       for tr, cd in (("parallel", "series"), ("series", "parallel"))}
+for (cfg, tr, cd), v in TWO.items():
+    M[f"two_runs_{cfg}_{SHORT[tr]}_vs_{SHORT[cd]}"] = float(v)
+M["two_runs_smallest"] = float(min(TWO.values()))
+def one_run(key):
+    """The same pair in one run: section 5's entry."""
+    return float(SEP[key[0]][CLASSES.index(key[1]), CLASSES.index(key[2])])
+display(Markdown("**Two runs, the second at half the flow rate, one set of constants** "
+                 "(RMS misfit in conversion over both runs):\n\n" + md_table(pd.DataFrame(
+                     [[DEV[k_[0]], k_[1], k_[2],
+                       "<1e-8" if one_run(k_) < 1e-8 else f"{one_run(k_):.2e}", f"{v:.2e}"]
+                      for k_, v in TWO.items()],
+                     columns=["device", "truth", "fitted class", "one run", "two runs"]))))
+print(f"The smallest two-run misfit is {M['two_runs_smallest']:.2e}, "
+      f"{M['two_runs_smallest'] / RES_X:.0f} times the {RES_X:g} resolution. That is "
+      f"far above a systematic error of this size, and random errors of this size "
+      f"cannot hide it either.")
+assert not any(t in CAPPED for t in EVALS if t[0] == "section 9")
+
+# --- side-by-side against its parallel twin: other flow rate, other poison feed ---
+def sbs_twin_gap(cfg, ratio=1.0, poison=1.0, scale_sigma=True):
+    """max |dX| between side-by-side and the parallel twin of the base run, with
+    the space time times `ratio` and the poison feed times `poison`."""
+    sg = BASE["sig"] * (ratio if scale_sigma else 1.0) / poison
+    ys = respond(cfg, "side-by-side", ratio * BASE["kappa"],
+                 BASE["lam"] * poison ** BASE["nprime"], 1.0, 1.0, sg)
+    yp = respond(cfg, "parallel", ratio * BASE["kappa"], BASE["lam"], 1.0, NP_TWIN, 0.0)
+    return float(np.max(np.abs(ys - yp)))
+for cfg in ("batch", "plug"):
+    M[f"sbs_twin_half_flow_{cfg}"] = sbs_twin_gap(cfg, ratio=RATIO)
+    M[f"sbs_twin_double_poison_{cfg}"] = sbs_twin_gap(cfg, poison=2.0)
+print(f"Side-by-side and its parallel twin at half the flow rate differ by "
+      f"{below(M['sbs_twin_half_flow_batch'], 1e-7)} in the batch and "
+      f"{below(M['sbs_twin_half_flow_plug'], 1e-8)} in the bed. With the poison content "
+      f"of the feed doubled they differ by up to {M['sbs_twin_double_poison_batch']:.2f} "
+      f"(batch) and {M['sbs_twin_double_poison_plug']:.2f} (bed) in conversion.")
+
+# --- another reactant content at the same poison content ---------------------
+def sbs_twin_reactant_gap(cfg, feed=2.0):
+    """max |dX| between side-by-side (first-order reaction: no response to the
+    reactant content) and the parallel twin, whose lambda goes as C_A0^n', with
+    the reactant content of the feed times `feed` at the same poison content."""
+    ys = respond(cfg, "side-by-side", BASE["kappa"], BASE["lam"], 1.0, 1.0, BASE["sig"])
+    yp = respond(cfg, "parallel", BASE["kappa"], BASE["lam"] * feed ** NP_TWIN, 1.0,
+                 NP_TWIN, 0.0)
+    return float(np.max(np.abs(ys - yp)))
+for cfg in ("batch", "plug"):
+    M[f"sbs_twin_double_reactant_{cfg}"] = sbs_twin_reactant_gap(cfg)
+print(f"With the reactant content of the feed doubled at the same poison content, "
+      f"side-by-side and its parallel twin differ by up to "
+      f"{M['sbs_twin_double_reactant_batch']:.2f} (batch) and "
+      f"{M['sbs_twin_double_reactant_plug']:.2f} (bed) in conversion.")
+
+# --- two runs with the reaction order free, and side-by-side in the mixed reactor
+def two_run_rms(cfg, truth, cand_args, cand_cls, cand_n=1.0, kappa=1.5, lam=3.0,
+                d=1.0, nprime=1.0, sig=0.0):
+    """RMS over both runs (space times 1 and RATIO) of the truth against a candidate
+    given by its constants; no fit is made here."""
+    kc, lc, dc, npc = cand_args
+    return float(np.sqrt(np.mean(np.concatenate([
+        respond(cfg, truth, q * kappa, lam, d, nprime, q * sig)
+        - respond(cfg, cand_cls, q * kc, lc, dc, npc, 0.0, n=cand_n)
+        for q in (1.0, RATIO)]) ** 2)))
+# batch, parallel truth against series decay of a reaction of order 0.5 (constants of
+# a free-n fit; the page does not fit here, it evaluates this stated candidate)
+M["two_runs_batch_free_n"] = two_run_rms(
+    "batch", "parallel", (1.463, 4.697, 1.630, 0.069), "series", cand_n=0.5)
+# mixed reactor, side-by-side truth against one refitted parallel set
+MIXED_PAR_SET = (1.498, 2.538, 0.957, 1.163)
+M["two_runs_mixed_sbs_vs_par"] = two_run_rms(
+    "mixed", "side-by-side", MIXED_PAR_SET, "parallel", d=1.0, nprime=1.0, sig=BASE["sig"])
+print(f"Two runs, reaction order free: a batch of parallel decay (first order) is "
+      f"described by series decay of a reaction of order 0.5 to "
+      f"{M['two_runs_batch_free_n']:.1e} RMS (the first-order fit leaves "
+      f"{M['two_runs_batch_par_vs_ser']:.1e}). In the mixed reactor a side-by-side "
+      f"truth is described by one parallel set to {M['two_runs_mixed_sbs_vs_par']:.1e} RMS.")
+SEP_TABLE = [
+    ["any pair of parallel, series, independent", "one run, bed (the best case)",
+     f"no, the wrong class fits to {M['sep_plug_best_pair']:.1e} or better"],
+    ["parallel / series", "second run at half the flow rate, n known",
+     f"yes, at least {M['two_runs_smallest']:.1e} in all three reactors"],
+    ["parallel / series", "second run, n free, batch",
+     f"no, {M['two_runs_batch_free_n']:.1e}"],
+    ["side-by-side / parallel", "second flow rate, batch and bed",
+     f"no, below {max(M['sbs_twin_half_flow_batch'], M['sbs_twin_half_flow_plug']):.0e}"],
+    ["side-by-side / parallel", "second flow rate, mixed reactor",
+     f"no, {M['two_runs_mixed_sbs_vs_par']:.1e}"],
+    ["side-by-side / parallel", "poison content doubled, bed and batch",
+     f"yes, {M['sbs_twin_double_poison_plug']:.2f} and {M['sbs_twin_double_poison_batch']:.2f}"],
+    ["side-by-side / parallel", "reactant content doubled, bed and batch",
+     f"yes, {M['sbs_twin_double_reactant_plug']:.2f} and {M['sbs_twin_double_reactant_batch']:.2f}"],
+]
+display(Markdown("**What separates which pair** (RMS or maximum difference in conversion):\n\n"
+                 + md_table(pd.DataFrame(SEP_TABLE, columns=["pair", "experiment", "result"]))))
+
+# --- held C_A, same level, richer feed ----------------------------------------
+def kd_held(cls, feed):
+    """k'_d t_obs of a held-C_A run at c_set, with the feed C_A0 times `feed`."""
+    a = run_const_c(cls, BASE["kappa"], BASE["lam"] * feed ** BASE["nprime"], 1.0,
+                    BASE["nprime"], BASE["c_set"] / feed)[1]
+    return float(-np.log(a[-1]))
+FEED = 1.2
+M["constC_feed_ratio_series"] = kd_held("series", FEED) / kd_held("series", 1.0)
+M["constC_feed_shift_parallel"] = abs(kd_held("parallel", FEED) / kd_held("parallel", 1.0) - 1.0)
+print(f"Held C_A = {BASE['c_set']:g} C_A0 and a feed {100 * (FEED - 1):.0f} % richer: k'_d "
+      f"changes by a factor {M['constC_feed_ratio_series']:.3f} under series decay and "
+      f"stays the same under parallel decay (relative change "
+      f"{below(M['constC_feed_shift_parallel'], 1e-9)}).")
 
 
 # %% [markdown]
@@ -2193,7 +2534,7 @@ print(f"production bed (m = {BED.m}, nt = 200) vs the quadrature over theta > 0 
       f"to run on the quadrature.")
 Xser, _, _ = BED.march("series", *args, n=BASE["n"], nt=200)
 M["bed_vs_quadrature_series"] = float(np.max(np.abs(Xser[1:] - ref_ser[1:])))
-print(f"same, series (ascending profile): {M['bed_vs_quadrature_series']:.2e}")
+print(f"same, series (descending activity profile): {M['bed_vs_quadrature_series']:.2e}")
 
 
 # %%
@@ -2324,9 +2665,11 @@ print(f"cost is first order in eps (slope {M['pseudo_steady_cost_slope']:.3f} ov
 print(f"Read as the paper reads it (p. 267): with a fluid residence time of 1 s, "
       f"the assumption is worth its own error bar once the run lasts longer than "
       f"{1.0/M['pseudo_steady_eps_star']:.0f} s = "
-      f"{1.0/M['pseudo_steady_eps_star']/60:.0f} min, the boundary the paper "
-      f"draws in words: \"Deactivation in the order of minutes or longer can use "
-      f"the fixed batch of solids.\"")
+      f"{1.0/M['pseudo_steady_eps_star']/60:.0f} min, for lambda = {BASE['lam']:g} and "
+      f"the {RES_X:g} resolution. That is of the same order as the paper's rule in "
+      f"words, \"Deactivation in the order of minutes or longer can use the fixed "
+      f"batch of solids\", for which it gives another reason: the concentration must "
+      f"be followed before the catalyst is exhausted.")
 BREAKS.append(("pseudo_steady_cost_eps1e-3", M["pseudo_steady_cost_eps1e-3"],
                "raise eps 30x, to 3e-2", M["pseudo_steady_cost_eps3e-2"],
                "the assumption's cost is first order in eps and does move"))
@@ -2519,6 +2862,24 @@ for cfg in ("batch", "plug", "mixed"):
         note="degeneracy 4: the poison solves the reactant's own equation")
 B["degen_batch_sbs_is_parallel_on_condition"] = dict(
     max=1e-12, basis="identity", note="degeneracy 4 in the batch, as above")
+B["degen_batch_par_is_ind"] = dict(
+    max=1e-8, basis="tolerance",
+    note="a = c in the batch at kappa = lam, n = n' = d = 1; LSODA at rtol 1e-9")
+B["bed_profile_sbs_vs_parallel_twin"] = dict(
+    max=1e-8, basis="tolerance",
+    note="degeneracy 5 for the activity profile, quadrature bed at rtol 1e-8")
+for cfg, mx in (("batch", 1e-7), ("plug", 1e-8)):
+    B[f"sbs_twin_half_flow_{cfg}"] = dict(
+        max=mx, basis="tolerance",
+        note="lam sigma/kappa does not depend on the flow rate: degeneracy 5 at "
+             "twice the space time")
+B["constC_feed_shift_parallel"] = dict(
+    max=1e-9, basis="tolerance",
+    note="k_d C_A^n' at one held C_A does not contain the feed; LSODA rtol 1e-11")
+B["constP_tau_vs_closed_form"] = dict(
+    max=1e-6, basis="tolerance",
+    note="order read off tau' with C_P held against 2 - 1/d, nine cases; "
+         "minimize_scalar on the Fig.-6 straightness")
 B["degen_sbs_is_parallel_famB_batch"] = dict(
     max=1e-7, basis="tolerance",
     note="degeneracy 5 in the batch, five sigma, LSODA at rtol 1e-9")
@@ -2592,7 +2953,7 @@ B["constC_sbs_bias_at_d1_max"] = dict(
          "an expm1 transform")
 B["constC_sbs_bias_sig0"] = dict(
     max=1e-7, basis="tolerance",
-    note="|recovered d / 2 - 1| at sigma = 0, the author's own protocol")
+    note="|recovered d / 2 - 1| at sigma = 0, the poison in excess")
 # -- the paper's closed forms ------------------------------------------------------
 B["eq15_maxdev"] = dict(max=1e-7, basis="tolerance",
                         note="batch fluid against eq. (15), LSODA at rtol 1e-9, atol 1e-13")
@@ -2747,6 +3108,52 @@ claims.breaks("the same identity in the mixed reactor", "degen_sbs_is_parallel_f
 for cfg in ("mixed", "constC"):
     claims.breaks("the same identity in the batch, where it holds",
                   f"degen_sbs_is_parallel_famB_{cfg}", M["degen_sbs_is_parallel_famB_batch"])
+claims.breaks("kappa = 1.5, lam = 3 instead of kappa = lam", "degen_batch_par_is_ind",
+              BATCH_A_NOT_C)
+claims.breaks("the parallel profile without relabelling n'",
+              "bed_profile_sbs_vs_parallel_twin", PROFILE_GAP_UNMAPPED)
+claims.breaks("random error twice as large", "evidence_batch_ser_vs_par",
+              evidence(SEP["batch"][1, 0], 2 * RES_X))
+claims.breaks("random error twice as large", "evidence_plug_par_vs_ser",
+              evidence(SEP["plug"][0, 1], 2 * RES_X))
+for (kp_, lm_), other in (((1.5, 3.0), (1.5, 6.0)), ((1.5, 6.0), (1.5, 3.0)),
+                          ((3.0, 6.0), (1.5, 6.0))):
+    for j_, (cfg, tr, cd) in enumerate(LONG_PAIRS):
+        claims.breaks(f"kappa = {other[0]:g}, lam = {other[1]:g} instead",
+                      f"one_run_{cfg}_{SHORT[tr]}_vs_{SHORT[cd]}_k{kp_:g}_l{lm_:g}",
+                      LONG[other][j_])
+for key in TWO:
+    claims.breaks("the second run at the same flow rate (the one-run entry)",
+                  f"two_runs_{key[0]}_{SHORT[key[1]]}_vs_{SHORT[key[2]]}", one_run(key))
+claims.breaks("the second run at the same flow rate (the one-run entry)",
+              "two_runs_smallest", min(one_run(key) for key in TWO))
+for cfg in ("batch", "plug"):
+    claims.breaks("sigma not scaled with the space time", f"sbs_twin_half_flow_{cfg}",
+                  sbs_twin_gap(cfg, ratio=RATIO, scale_sigma=False))
+    claims.breaks("poison feed raised by 10 %, not doubled", f"sbs_twin_double_poison_{cfg}",
+                  sbs_twin_gap(cfg, poison=1.1))
+    claims.breaks("reactant raised by 10 %, not doubled",
+                  f"sbs_twin_double_reactant_{cfg}", sbs_twin_reactant_gap(cfg, feed=1.1))
+claims.breaks("the reaction order held at 1 (the first-order entry)",
+              "two_runs_batch_free_n", M["two_runs_batch_par_vs_ser"])
+claims.breaks("the relabelled parallel set (n' = 1.6) not refitted",
+              "two_runs_mixed_sbs_vs_par",
+              two_run_rms("mixed", "side-by-side", (BASE["kappa"], BASE["lam"], 1.0, NP_TWIN),
+                          "parallel", sig=BASE["sig"]))
+claims.breaks("the feed not changed", "constC_feed_ratio_series",
+              kd_held("series", 1.0) / kd_held("series", 1.0))
+claims.breaks("series decay instead", "constC_feed_shift_parallel",
+              abs(M["constC_feed_ratio_series"] - 1.0))
+for dv, od in ((2, 3), (3, 2)):
+    claims.breaks(f"true order {od} instead of {dv}", f"constP_tau_recovered_d{dv}",
+                  M[f"constP_tau_recovered_d{od}"])
+    claims.breaks("the order read off tau' instead of the balance activity",
+                  f"constP_balance_recovered_d{dv}", M[f"constP_tau_recovered_d{dv}"])
+claims.breaks("C_A held instead of C_P (base sigma, d = 2)", "constP_tau_vs_closed_form",
+              abs(M["constC_sbs_recovered_d_base"] - 1.5))
+for cfg in ("mixed", "plug"):
+    claims.breaks("twice the space time", f"fresh_conversion_{cfg}",
+                  fresh_conversion(cfg, 2 * BASE["kappa"]))
 claims.breaks("back on the n = n' = d = 1 condition", "degen_sbs_famB_off_condition",
               M["degen_sbs_is_parallel_famB_plug"])
 UNFIT = {}        # the candidate's rate form at the truth's constants, not refitted
@@ -2886,6 +3293,20 @@ SAYS = {
     "constC_sbs_bias_at_d1_max": ["below 1e-7"],
     "sep_optimiser_worst_overstatement": ["1.3e-3"],
     "sep_plug_par_vs_ser": ["8.1e-4"],
+    "sep_plug_best_pair": ["0.0022"],
+    "two_runs_smallest": ["at least 0.016"],
+    "two_runs_mixed_ser_vs_par": ["2.6e-2"],
+    "fresh_conversion_mixed": ["0.60"],
+    "fresh_conversion_plug": ["0.78"],
+    "one_run_plug_par_vs_ser_k1.5_l6": ["2.2e-3"],
+    "sbs_twin_double_poison_plug": ["0.32"],
+    "sbs_twin_double_poison_batch": ["0.21"],
+    "sbs_twin_double_reactant_plug": ["0.46"],
+    "sbs_twin_double_reactant_batch": ["0.30"],
+    "two_runs_batch_free_n": ["3.2e-3"],
+    "two_runs_mixed_sbs_vs_par": ["2.1e-4"],
+    "constP_tau_recovered_d2": ["1.5"],
+    "constC_feed_ratio_series": ["1.33"],
     "bed_a_inlet_end_par": ["0.0498"],
     "bed_a_outlet_end_par": ["0.19"],
     "bed_a_outlet_end_ser": ["0.18"],
@@ -2917,8 +3338,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # part:
 #
 # - **The question the paper asks becomes measurable.** "Which reactor can tell
-#   the classes apart" is answered by 64 fits, not by an argument, and it comes
-#   out the opposite way round from the taxonomy: **every one of the four devices
+#   the classes apart" is answered by fits, not by an argument. For one run at one
+#   flow rate it comes out the opposite way round from the taxonomy: **every one of the four devices
 #   is exactly degenerate somewhere**, and the reason in each case is a one-line
 #   identity the paper does not state. Two of the four collapse parallel onto
 #   series or onto independent, which destroys the taxonomy outright; the other
@@ -2937,33 +3358,37 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   into a wrong basin 1.3e-3 short and would have printed an exactly-zero
 #   separation as a measured one. That is the asymmetry this page is built on: a non-separability result
 #   is a proof, a separability result is only "no better fit was found".
-# - **And the honest negative.** At a 0.2-percentage-point conversion resolution,
-#   one of the twelve class pairs is separable in one of the four devices. A page
-#   that only reported where separation is easy would have reported nothing at
-#   all here, which is why the measurement was worth making.
+# - **One run against two.** In one run at $\kappa = 1.5$, $\lambda = 3$, one of
+#   the twelve (truth, candidate) pairs is separable above a systematic error of
+#   0.2 percentage points, in one of the four devices. A second run at half the
+#   flow rate leaves at least 0.016 RMS between parallel and series in the batch,
+#   the bed and the constant-flow mixed reactor, because one set of constants must
+#   then serve two space times. Side-by-side stays hidden behind parallel in the
+#   batch and the bed until the poison content of the feed is changed.
 # - **The bed is where pymrm is load-bearing, and it changes the
 #   recommendation.** The plug-flow contacting is the only one with a spatial
 #   coordinate; it is *not* the only one free of exact degeneracy, as §4 shows,
-#   and its outlet history is still a hard measurement. Its
-#   *profile* is not: descending for parallel, ascending for series, contrasts of
-#   opposite sign, with both inlet values known in closed form
+#   and the outlet history of one run is still a hard measurement. Its
+#   *profile* is not: the activity rises along the bed for parallel and falls for
+#   series (the deposit does the reverse), with both inlet values known in closed form
 #   ($a(0,\theta) = e^{-\lambda\theta}$ under parallel decay, and identically 1
 #   under series, because no R has been made at the feed face). The page's
-#   practical advice is therefore about what to
-#   measure, not which vessel to buy, and it is the same signature `B2.2` found
-#   in the coke. Each fluid profile of the bed is one `newton` solve with the
+#   practical advice is therefore about what to measure and how many runs to
+#   make, not which vessel to buy, and the profile is the same signature `B2.2`
+#   found in the coke. Each fluid profile of the bed is one `newton` solve with the
 #   exact Jacobian of `ConvFluxTVD`, which converges in a few iterations where
 #   van Leer deferred correction needs several times as many sweeps to the same
 #   profile (both counts are printed in the implementation section). And
 #   because the finite-volume bed keeps the fluid accumulation
 #   term, the **pseudo-steady assumption the paper states on p. 269 can be
 #   dropped and priced**: first order in $\varepsilon$, crossing a 0.2 %
-#   conversion resolution at a run length that lands on the "minutes or longer"
-#   the paper writes in words on p. 267.
+#   conversion resolution at a run length of minutes for a residence time of 1 s,
+#   of the same order as the "minutes or longer" of p. 267.
 # - **One printed defect, settled two ways.** Eq. (24)'s $1/k_d$ should be
 #   $1/k$: symbolically the gap is exactly $\ln(k_d/k)$, and dimensionally the
 #   printed argument is in seconds where $\tau'$ is in g cat·sec/liter. Reported,
-#   not repaired.
+#   not repaired. Levenspiel's own textbook has the corrected form (*Chemical
+#   Reaction Engineering*, 3rd ed., 1999, eq. 31, p. 482).
 #
 # **What it cannot add.** There is no measurement in this paper, so nothing here
 # is validated in the sense of agreeing with an experiment: every number is
@@ -2981,47 +3406,67 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # 1. **Check $n'$ first.** If the decay has no concentration dependence, there
 #    is only one class and no experiment can find another. Everything below is
 #    about $n' > 0$.
-# 2. **A well-mixed fluid throws the class away.** In any constant-flow mixed
-#    reactor, series deactivation of order $(n', d)$ is *exactly* parallel
-#    deactivation of order $(nn', d+n')$: same conversion history, at every
-#    time, for any $n$. Only below $d = n'/n$ does the exact twin cease to exist,
-#    and even there the impersonation stays good until you are roughly half an
-#    order below the line.
-# 3. **Side-by-side is not a separate class in a batch or in a bed.** The poison
-#    profile is a *power* of the reactant profile there, so eq. (6) with poison
-#    group $\sigma$ is eq. (4) with $n' \to \lambda\sigma/\kappa$: exactly, for
-#    every $\sigma$, at $n = n' = d = 1$. No experiment in either device can
-#    distinguish them, and the plug-flow bed is no exception. (It fails in the
-#    two well-mixed devices, where the profiles are not powers of one another.)
+# 2. **One constant-flow run in a mixed reactor does not show the class; two runs
+#    at different flow rates do.** In one run, series deactivation of order
+#    $(n', d)$ is *exactly* parallel deactivation of order $(nn', d+n')$: same
+#    conversion history, for any $n$. Only below $d = n'/n$ does the exact twin of
+#    a parallel truth cease to exist, and even there the impersonation stays good
+#    until you are roughly half an order below the line. The relabelled constant
+#    contains the flow rate. So with the flow rate halved, one set of constants
+#    for both runs leaves 2.6e-2 RMS in conversion for a series truth, and at
+#    least 0.016 for either truth in the batch, the bed or the mixed reactor
+#    ($\kappa = 1.5$, $\lambda = 3$, first-order rates, reaction order known;
+#    in a batch find $n$ first, §9).
+# 3. **Side-by-side is not a separate class in one run of a batch or a bed.** The
+#    poison profile is a *power* of the reactant profile there, so eq. (6) with
+#    poison group $\sigma$ is eq. (4) with $n' \to \lambda\sigma/\kappa$: exactly,
+#    for every $\sigma$, at $n = n' = d = 1$. No single run in either device can
+#    distinguish them, and at these orders a second flow rate does not either. A
+#    second run with another poison content of the feed does: parallel decay does
+#    not respond to it, while doubling the poison moves the side-by-side
+#    conversion by up to 0.32 in the bed and 0.21 in the batch. So does another
+#    reactant content at the same poison content: the parallel $\lambda$ goes as
+#    $C_{\rm A0}^{\,n'}$ and side-by-side does not respond, by up to 0.46 in the
+#    bed and 0.30 in the batch when the reactant is doubled. (In the constant-flow
+#    mixed reactor the identity fails, but refitted parallel constants still
+#    describe both runs to 2.1e-4 RMS, so two flow rates do not separate the two
+#    there either.)
 # 4. **Levenspiel's recommended device does what he says and no more.** Holding
 #    $C_{\rm A}$ constant by lowering the flow rate gives you $d$ cleanly from
 #    the shape of $\tau'(t)$: that is real, and eqs. (28)–(31) reproduce
 #    to round-off. It does *not* give you the class: within one run parallel, series
-#    and independent are the same equation. Recovering the class needs a **set**
-#    of runs at different held levels, and the span matters: with $k'_d$ known
-#    to 5 % you need a span of a few hundredths to a few tenths in $C_{\rm A}/C_{\rm A0}$ (the measured range is printed in §8),
-#    and *where the set starts matters as much as how wide it is*: the range
-#    is swept over plausible starting levels and level counts in §8. A narrow
-#    bracket of levels tells you nothing.
-# 5. **Run a bed, and assay the bed.** The gradient is the information, but it
-#    is in the *solid*, not in the effluent. Judged on conversion history alone
-#    the bed separates one class pair in twelve at a 0.2-percentage-point
-#    resolution; judged on the spent catalyst it separates parallel from series
-#    at a glance, because the profile's gradient reverses sign, and the inlet
-#    activity is exactly $e^{-\lambda\theta}$ under parallel decay against
-#    exactly 1 under series. One sample beats a whole campaign of outlet
-#    analyses. Before designing on it, size the contrast your assay can actually
+#    and independent are the same equation. One way to the class is a **set** of
+#    runs at different held levels. The span then matters: with $k'_d$ known to
+#    5 % you need a span of a few hundredths to a few tenths in
+#    $C_{\rm A}/C_{\rm A0}$ (the measured range is printed in §8), and *where the
+#    set starts matters as much as how wide it is*. Two runs at the same
+#    $C_{\rm A}$ and a different $C_{\rm A0}$ single out series decay: $k'_d$
+#    does not change for parallel or for independent decay, and for series it
+#    changes by
+#    $\big((C_{\rm A0,2}-C_{\rm A})/(C_{\rm A0,1}-C_{\rm A})\big)^{n'}$, a factor
+#    1.33 for a 20 % richer feed at $C_{\rm A} = 0.4\,C_{\rm A0,1}$ and $n' = 1$.
+# 5. **If you have one run, make it in a bed and assay the bed.** Judged on the
+#    conversion history of one run at $\kappa = 1.5$, $\lambda = 3$, the bed
+#    separates one of the twelve pairs above a systematic error of 0.2 percentage
+#    points; a run twice as long also separates parallel from series (2.2e-3).
+#    The spent catalyst separates those two much better, because the profile's
+#    gradient reverses sign, and the inlet activity is exactly
+#    $e^{-\lambda\theta}$ under parallel decay against exactly 1 under series. The
+#    profile singles out series, and a flat one independent decay. Parallel and
+#    side-by-side have the same inlet activity and, at $n = n' = d = 1$, the same
+#    profile. Before designing on it, size the contrast your assay can actually
 #    reach: `B2.2`'s own *within-bed* parallel signature at its operating point
 #    needs carbon assays better than 10 % (its numbers are printed in §6), and
 #    that is the same family of measurement.
-# 6. **Hold $C_{\rm P}$, not $C_{\rm A}$, if the poison is consumed.** That is
-#    the paper's own instruction for eq. (6) and this page confirms it: with the
-#    poison in excess the deactivation order comes back exactly. Holding
-#    $C_{\rm A}$ instead, one knob, two constraints, bends the Fig.-6 line and
-#    biases $d$, except at $d = 1$ where the $a^{d-1}$ consumption rate makes the
-#    drift cancel exactly. The paper hedges the failure of the $C_{\rm A}$
-#    condition, not of the $C_{\rm P}$ one; this page sizes what that hedge
-#    costs.
+# 6. **If the poison is consumed, hold $C_{\rm P}$ and compute the activity from
+#    the reactor balance.** Holding $C_{\rm P}$ is the paper's instruction for
+#    eq. (6). $C_{\rm A}$ then drifts, and the Fig.-6 plot of $\tau'$ no longer
+#    returns $d$: it returns $2 - 1/d$ (1.5 for $d = 2$). With
+#    $a = (C_{\rm A0}-C_{\rm A})/(k\tau' C_{\rm A}^{\,n})$ from the measured
+#    $C_{\rm A}$ and the known reaction order $n$ the order comes back exactly.
+#    The paper gives the Fig.-6 plot for constant $C_{\rm A}$ only (caption of
+#    Fig. 6). Holding $C_{\rm A}$ instead biases the Fig.-6 order too, except
+#    at $d = 1$, where the $a^{d-1}$ consumption rate makes the drift cancel.
 #
 # **Structure reuse.** The `Bed` class is a one-dimensional convection problem
 # with a distributed, slowly-evolving source parameter: the machinery of
@@ -3043,7 +3488,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # Journal of Catalysis **25**(2) 265–272 (1972),
 # [doi:10.1016/0021-9517(72)90227-8](https://doi.org/10.1016/0021-9517(72)90227-8).
 # Note that this is Levenspiel the author; *Chemical Reaction Engineering* is a
-# different work and is not reproduced anywhere here.
+# different work, used here only for its corrected form of eq. (24).
 #
 # **Fit/test, one line:** nothing on this page is fitted to any measurement and
 # nothing is validated against one: the paper reports no data. Every number is

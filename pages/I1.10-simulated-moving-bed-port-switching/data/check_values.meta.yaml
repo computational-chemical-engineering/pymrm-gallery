@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (printed bounds and optimum, closed forms, switched rings, true moving beds, equivalent tanks)"
+status: complete
+source:
+  authors: ["Mazzotti, M.", "Storti, G.", "Morbidelli, M."]
+  year: 1997
+  title: "Optimal operation of simulated moving bed units for nonlinear chromatographic separations"
+  container: "Journal of Chromatography A 769, 3-24"
+  doi: 10.1016/S0021-9673(97)00048-4
+  access: >
+    The equations are those of the paper: Eq. 7 (p. 6), Eqs. 8 and 9 (p. 7), Eqs. 16, 18 and 20 (p. 8), Eq. 30
+    (p. 9), Eqs. 32 and 35 (p. 10), Eqs. 43-46 (pp. 12-13), Tables 1 and 2 (pp. 21-22). The tanks in series, the
+    Fickian moving bed and the closed purities outside the region are the page's own, not the paper's. The
+    values are computed by a second route, not read from the paper. One row (patent_bed_volume_in3) is the
+    volume of a cylinder with the dimensions printed in US Patent 2,985,589.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits (the equiv_tanks rows 4); each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script i110_check_values.py (numpy and scipy: explicit Runge-Kutta of order 4 on the ring with a Newton-GMRES cyclic state, solve_bvp for the moving bed, closed forms; no pymrm, no page code), 2026-12-22; the six equiv_tanks rows are from the coordinator's scripts smb.py and eq.py (explicit Runge-Kutta of order 4 with an analytic 2 by 2 capacity inverse, direct substitution, linear interpolation on 45 to 60 tanks in steps of 3), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed forms; SMB rows about 1e-6 relative or better, min and max rows limited by their time sampling, equiv_tanks rows by the linear interpolation, all inside each row's rtol"
+conditions: >
+  SMB_ rows: tanks in series (NP per column, S columns per section, or the layout in the name), period means;
+  P60 rows: 60 tanks per section; rho_ rows: largest eigenvalue modulus of the switch map; TMB_ rows: Fickian
+  dispersion phi/(2P); ET_ rows: closed form; equiv_tanks_ rows: tanks per section of the ring with one tank per
+  column that gives the purity of the 3-3-3-3 ring with 20 tanks per column.
+notes: "150 rows, unchanged. The rows m4max_, w_, opt_, omegaG_, m1min_, feed_ratio_, run2_ and patent_ guard the transcription of a formula and are not a second method."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
