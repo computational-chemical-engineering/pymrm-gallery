@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
-# description: "The fixed pivot technique for aggregation and breakage keeps two moments by construction; the remaining one of M0, M1 and M2 gets an error with a sign fixed by the pair. On the paper's grid of ratio 2, keeping numbers and mass over-predicts M2; keeping mass and v^2 gives it exactly for the constant, sum and pre-gel product kernels."
+# description: "The fixed pivot technique for aggregation and breakage keeps two moments in each split of a new particle; the remaining one of M0, M1 and M2 gets an error per split with a sign fixed by the pair. On the paper's grid of ratio 2, keeping numbers and mass over-predicts M2; keeping mass and v^2 gives it exactly for the constant, sum and pre-gel product kernels when the starting moments match and no aggregate outgrows the grid."
 # categories: [sec:J, struct:S11, tier:T1, data:tier6]
 # date: 2026-12-21
 # ---
@@ -27,16 +27,18 @@
 # **Catalog ID:** `J2.4` · **Structures:** `S11` · **Tier:** T1
 #
 # **Keeping two moments is an identity, not an accuracy. The fixed pivot technique of Kumar and Ramkrishna
-# (1996) splits each aggregate that falls between two sizes of the grid so that two chosen moments of the size
-# distribution are kept: of the number $M_0$, the mass $M_1$ and the sum of squared volumes $M_2$, the moment
-# left out gets an error whose sign is fixed by the chosen pair. On the paper's coarse grid, each size twice the one
-# before, keeping number and mass over-predicts $M_2$ 1.25 <!-- claim: k6_p01_M2_N0.074 -->-fold for a constant
-# aggregation rate when 7.4 % of the particles are left, and 14.7 <!-- claim: k8_ratio_0039 -->-fold for a rate
-# proportional to the summed volume when 3.9 % are left. Keeping mass and $M_2$ gives $M_2$ exactly for these two
-# rates, and before gelation for a rate proportional to the product of the volumes, because the exact equation for $M_2$
-# then contains no other moment, provided that the starting moments match and no aggregate outgrows the
-# grid. That the moments outside the pair suffer is the paper's own expectation (pp. 1314, 1316); the
-# closed form and sign of the error and the closure argument are derived here.**
+# (1996) splits each aggregate that falls between two sizes of the grid so that the split keeps two chosen
+# moments of the size distribution: of the number $M_0$, the mass $M_1$ and the sum of squared volumes $M_2$,
+# the one left out gets an error in each split, with a sign fixed by the chosen pair, and through it a kept
+# moment can drift too ($M_2$, when number and $M_2$ are kept). On the paper's coarse grid, each size twice the
+# one before, and from a start $n \propto v\,e^{-v/v_0}$, keeping number and mass over-predicts $M_2$
+# 1.25 <!-- claim: k6_p01_M2_N0.074 -->-fold for a constant aggregation rate when 7.4 % of the particles are left, and
+# 14.7 <!-- claim: k8_ratio_0039 -->-fold for a rate proportional to the summed volume when 3.9 % are left.
+# Keeping mass and $M_2$ gives $M_2$ exactly for these two rates, and before gelation for a rate proportional to
+# the product of the volumes, because the exact equation for $M_2$ then contains no other moment, provided that
+# the starting moments match and no aggregate outgrows the grid. That the moments outside the pair suffer is the
+# paper's own expectation (pp. 1314, 1316), and it reports two of the signs (p. 1325); the closed form of the
+# error and the closure argument are derived here.**
 #
 # The paper argues from Figs. 8 and 9 that the choice of the two preserved properties decides the quality of
 # the result, and calls its mass-and-$v^2$ results there "extremely accurate" (p. 1325). This page rebuilds
@@ -120,9 +122,10 @@ def say(text, **v):
 # That the moments outside the pair suffer is the paper's own expectation. Of Eq. 15 it writes: "Since these
 # equations cannot result in the correct discrete equation for other moments, it is to be expected that those
 # moments and corresponding densities will not be predicted well" (p. 1314), and of discretization in general
-# that "stressing accuracy on some properties [...] must necessarily relax on others" (p. 1316). The closed form
-# and the sign of the excess (R2) and the closure argument (R7) are derived on this page; they were not found in
-# the paper.
+# that "stressing accuracy on some properties [...] must necessarily relax on others" (p. 1316). The paper also
+# reports two of the signs: $M_2$ over-predicted with numbers and mass, mass lost with numbers and $v^2$ (p. 1325).
+# The closed form of the excess, which fixes its sign in every split (R2), and the closure argument (R7) are
+# derived on this page; they were not found in the paper.
 #
 # The question here is what the exact preservation of two moments buys and what it gives up, measured
 # against the paper's own claims at the states it prints. The page derives where the error goes per
@@ -690,7 +693,7 @@ say("Closed form: $N/N_0$ = <<a:.4f>> at $t = 10$ and <<b:.2f>> at $3\\times10^4
 
 # %% [markdown]
 # **Not compared.** The page draws none of the number densities of Figs. 3(b) and 5 to 7 and digitised none of
-# them; it uses only the $N(t)/N(0)$ values printed in these figures.
+# them; it uses only the printed pairs $(t, N(t)/N(0))$ of these figures.
 #
 # **Not reproduced.** Fig. 4 (33 fragments per breakage from particles of volume 1, the line marked "I.C." in
 # Fig. 4(b), with $\Gamma = v^{1.5}$): the page found no daughter distribution in the paper, whose caption refers to Ziff
@@ -958,14 +961,14 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # - Another kernel: add it to `model.kernel`; Eq. 42 takes any $Q(x_j, x_k)$. Before relying on the (1,2) pair,
 #   check whether $dM_2/dt$ closes in $M_1$ and $M_2$, as it does for the constant, sum and product kernels.
 # - Another preserved pair: list its two exponents in `model.PAIRS` and add its weights to `model.weights`
-#   (or solve Eq. 21 there) and to `project_eq44`. The identity check (R1) loops over `PAIRS`, and `weights` refuses a
+#   (or solve Eq. 21 there) and to `project_eq44` (for $v^3$ extend its integrals `I` to m = 3). The identity check (R1) loops over `PAIRS`, and `weights` refuses a
 #   pair that is not listed. The excess formulas of R2 hold for the three pairs of this page only, and `event_excess`
 #   refuses any other: derive the excess again for every moment outside the new pair (for numbers and $v^3$ both
 #   mass and $v^2$ are under-assigned).
 # - Another grid: `FixedPivotAggregation` takes any increasing pivots; R2's excess is then of order
 #   $(\ln s)^2$ relative to $v^2$, cell by cell. Relative to what the event adds to $M_2$, $2x_jx_k$, it is first order
-#   when the smaller partner is smaller than the local cell width, so do not count on second order in $M_2$ for a
-#   broad distribution. R8 measures a lower order at its later sum-kernel states; whether this is the reason was
+#   when the smaller partner is smaller than the local cell width, so do not count on second order in $M_2$
+#   where much of its growth comes from small particles joining much larger ones. R8 measures a lower order at its later sum-kernel states; whether this is the reason was
 #   not tested. The sum-kernel (0,1) tail needs a large largest pivot (R6); print the mass that
 #   leaves.
 # - Growth or nucleation terms are outside this page.

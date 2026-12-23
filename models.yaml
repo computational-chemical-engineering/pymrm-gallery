@@ -8469,10 +8469,11 @@ models:
     slug: kumar-ramkrishna-fixed-pivot
     title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
     description: >
-      The fixed pivot technique for aggregation and breakage population balances keeps two moments by
-      construction; the remaining one of M0, M1 and M2 gets an error with a sign fixed by the pair. On the
-      paper's grid of ratio 2, keeping numbers and mass over-predicts M2; keeping mass and v^2 gives it exactly
-      for the constant, sum and pre-gel product kernels. Rebuilt from the paper alone, with the reduction to
+      The fixed pivot technique for aggregation and breakage population balances keeps two moments in
+      each split of a new particle; the remaining one of M0, M1 and M2 gets an error per split with a sign fixed
+      by the pair. On the paper's grid of ratio 2, keeping numbers and mass over-predicts M2; keeping mass and v^2
+      gives it exactly for the constant, sum and pre-gel product kernels when the starting moments match and no
+      aggregate outgrows the grid. Rebuilt from the paper alone, with the reduction to
       its reprint of Hounslow et al. (Eq. 15, last summation limit corrected) and binary breakage.
     section: J
     status: published
