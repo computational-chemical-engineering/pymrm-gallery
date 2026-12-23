@@ -450,6 +450,18 @@
       "rtol": 0.11540788085425639,
       "note": "three Monte Carlo spreads of the design reading error"
     },
+    "r3_z_945_pair_fig8": {
+      "kind": "value",
+      "value": 2.264167997175467,
+      "rtol": 0.11540788085425639,
+      "note": "three Monte Carlo spreads of the design reading error"
+    },
+    "r3_sse220_z2": {
+      "kind": "value",
+      "value": 0.006060352230912999,
+      "rtol": 0.3,
+      "note": "three Monte Carlo spreads of z, on a difference of squares"
+    },
     "r3_z_945_rho0": {
       "kind": "value",
       "value": 0.9024785713758553,
@@ -640,6 +652,64 @@
       "rtol": 0.2,
       "note": "Figure 8 reading error 0.004 on 11 residuals"
     },
+    "r4_R220_needed_lo": {
+      "kind": "value",
+      "value": 0.24192186316699194,
+      "rtol": 1e-06
+    },
+    "r4_R220_needed_hi": {
+      "kind": "value",
+      "value": 0.28264944955874144,
+      "rtol": 1e-06
+    },
+    "r4_fig8_max_220": {
+      "kind": "value",
+      "value": 0.2249,
+      "rtol": 0.01778568252556692,
+      "note": "one Figure 8 reading error"
+    },
+    "r4_fig8_near_tab2": {
+      "kind": "value",
+      "value": 0.1876,
+      "rtol": 0.031982942430703626,
+      "note": "one reading error of the clump edge"
+    },
+    "r4_E_bound_lo": {
+      "kind": "value",
+      "value": 102.17548892532294,
+      "rtol": 0.018312657437547824,
+      "note": "one Figure 8 reading error of the largest rate"
+    },
+    "r4_E_bound_feed2": {
+      "kind": "value",
+      "value": 116.09045794085874,
+      "rtol": 0.016117644467873646,
+      "note": "one Figure 8 reading error of the largest rate"
+    },
+    "r4_E_bound_near": {
+      "kind": "value",
+      "value": 121.25337828049308,
+      "rtol": 0.027749306186506197,
+      "note": "one reading error of the clump edge"
+    },
+    "r4_fig8_230_lo": {
+      "kind": "value",
+      "value": 0.17324377273999447,
+      "rtol": 0.1,
+      "note": "Figure 8 reading error 0.004 to 0.006 on both rates"
+    },
+    "r4_fig8_230_hi": {
+      "kind": "value",
+      "value": 0.29406554472984947,
+      "rtol": 0.1,
+      "note": "Figure 8 reading error 0.004 to 0.006 on both rates"
+    },
+    "r4_sse_fig8_squares": {
+      "kind": "value",
+      "value": 0.0038608099999999984,
+      "rtol": 0.2,
+      "note": "Figure 8 reading error 0.004 on 2 residuals"
+    },
     "r6_feed": {
       "kind": "value",
       "value": 2.9892072382216037,
@@ -735,6 +805,11 @@
     "v4_cstr_residual": {
       "kind": "value",
       "value": 1.1102230246251565e-16,
+      "rtol": 1e-06
+    },
+    "r6_cstr220_from240_rate": {
+      "kind": "value",
+      "value": 0.25599877528915965,
       "rtol": 1e-06
     },
     "r6_cstr220_X": {
@@ -920,9 +995,45 @@
       "margin": 0.0028891143045264717,
       "min_margin": 0.001,
       "note": "top 240 C triangles of Figure 8 within tolerance of eq. 16"
+    },
+    "r4_fig8_excludes_945": {
+      "kind": "exact",
+      "value": true,
+      "margin": 4.255465791747986,
+      "min_margin": 2.0,
+      "note": "margin in reading errors: lowest needed 220 C rate over the largest measured one"
+    },
+    "r4_n_moved_above": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.0023410496598245366,
+      "min_margin": 0.001,
+      "note": "states run at 220 C where the 240 C law moved by 94.5 kJ/mol exceeds the largest measured rate plus one reading error"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r3_common_lo": [
+      "0.145"
+    ],
+    "r3_common_hi": [
+      "0.515"
+    ],
+    "r3_band_lo": [
+      "133"
+    ],
+    "r3_band_hi": [
+      "159"
+    ],
+    "r4_R220_needed_lo": [
+      "0.242"
+    ],
+    "r4_R220_needed_hi": [
+      "0.283"
+    ],
+    "r4_fig8_max_220": [
+      "0.225"
+    ]
+  },
   "breaks": {
     "r1_n_220": [
       "Figures 1 and 2 exchanged"
@@ -1355,6 +1466,26 @@
       "printed b_240 11.61 -> 11.16",
       "printed tab4_eq16_SSE 0.062 -> 0.026"
     ],
+    "r3_z_945_pair_fig8": [
+      "ln read as log10 in E_app",
+      "temperatures in Celsius, not kelvin",
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "a-b covariance dropped in sd_E (rho = 0)",
+      "b-sensitivity without its factor 2",
+      "Figure 8 residuals perpendicular to the 45 degree line",
+      "printed b_240 11.61 -> 11.16",
+      "printed tab4_eq16_SSE 0.062 -> 0.026"
+    ],
+    "r3_sse220_z2": [
+      "temperatures in Celsius, not kelvin",
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "a-b covariance dropped in sd_E (rho = 0)",
+      "b-sensitivity without its factor 2",
+      "printed b_240 11.61 -> 11.16",
+      "printed tab4_eq16_SSE 0.062 -> 0.026"
+    ],
     "r3_z_945_rho0": [
       "ln read as log10 in E_app",
       "temperatures in Celsius, not kelvin",
@@ -1531,7 +1662,47 @@
       "printed b_220 22.26 -> 22.62"
     ],
     "r4_sse_fig8_iso": [
-      "Figure 8 pairs read as two markers at their centroid"
+      "Figure 8 pairs read as two markers at their centroid",
+      "Figure 8 residuals perpendicular to the 45 degree line"
+    ],
+    "r4_R220_needed_lo": [
+      "temperatures in Celsius, not kelvin",
+      "printed tab2_row3_R 0.594 -> 0.549"
+    ],
+    "r4_R220_needed_hi": [
+      "temperatures in Celsius, not kelvin",
+      "printed tab2_row4_R 0.694 -> 0.649"
+    ],
+    "r4_fig8_max_220": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "r4_fig8_near_tab2": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "r4_E_bound_lo": [
+      "temperatures in Celsius, not kelvin",
+      "Figure 8 axes exchanged (predicted read as measured)",
+      "printed tab2_row3_R 0.594 -> 0.549"
+    ],
+    "r4_E_bound_feed2": [
+      "temperatures in Celsius, not kelvin",
+      "Figure 8 axes exchanged (predicted read as measured)",
+      "printed tab2_row2_R 0.680 -> 0.608",
+      "printed tab2_row4_R 0.694 -> 0.649"
+    ],
+    "r4_E_bound_near": [
+      "temperatures in Celsius, not kelvin",
+      "Figure 8 axes exchanged (predicted read as measured)",
+      "printed tab2_row3_R 0.594 -> 0.549"
+    ],
+    "r4_fig8_230_lo": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "r4_fig8_230_hi": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "r4_sse_fig8_squares": [
+      "Figure 8 residuals perpendicular to the 45 degree line"
     ],
     "r6_feed": [
       "standard state 25 C for the feed",
@@ -1689,6 +1860,19 @@
       "eq. 16 read as a CO rate in the reactors (x3)",
       "standard state 25 C for the feed",
       "printed b_240 11.61 -> 11.16",
+      "printed tab2_q 0.067 -> 0.076",
+      "printed tab2_P 0.79 -> 0.97"
+    ],
+    "r6_cstr220_from240_rate": [
+      "temperatures in Celsius, not kelvin",
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "eq. 16 read as a CO rate in the reactors (x3)",
+      "standard state 25 C for the feed",
+      "usage ratio U = 3",
+      "printed a_240 75.76 -> 75.67",
+      "printed b_240 11.61 -> 11.16",
+      "printed E_app_2 94.5 -> 95.4",
       "printed tab2_q 0.067 -> 0.076",
       "printed tab2_P 0.79 -> 0.97"
     ],
@@ -1885,6 +2069,19 @@
       "b-sensitivity without its factor 2",
       "printed b_240 11.61 -> 11.16"
     ],
+    "r4_fig8_excludes_945": [
+      "temperatures in Celsius, not kelvin",
+      "Figure 8 axes exchanged (predicted read as measured)",
+      "printed tab2_row3_R 0.594 -> 0.549"
+    ],
+    "r4_n_moved_above": [
+      "temperatures in Celsius, not kelvin",
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "Figures 1 and 2 exchanged",
+      "Figure 8 axes exchanged (predicted read as measured)",
+      "printed b_240 11.61 -> 11.16"
+    ],
     "mc_sd_r2_ratio_240": [
       "b-sensitivity without its factor 2",
       "design reading error 0.03 MPa in the Monte Carlo"
@@ -1909,8 +2106,8 @@
     ]
   },
   "rows": {
-    "defined": 64,
-    "recorded": 64
+    "defined": 66,
+    "recorded": 66
   },
   "rows_nan": {
     "r3_root_927": [

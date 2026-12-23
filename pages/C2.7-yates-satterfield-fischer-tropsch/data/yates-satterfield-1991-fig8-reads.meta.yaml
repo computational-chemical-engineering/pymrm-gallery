@@ -1,0 +1,62 @@
+dataset_id: yates-satterfield-1991-fig8-reads
+title: Figure 8, the 230 C runs and the right edge of the clump of 220 C squares
+status: partial
+
+source:
+  authors: ["Yates, I. C.", "Satterfield, C. N."]
+  year: 1991
+  container: "Energy & Fuels 5(1) 168-173"
+  doi: 10.1021/ef00025a029
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+conditions:
+  temperature_C: [220, 230]
+  note: "open circles 230 C, filled squares 220 C; the partial pressures of the runs are not in the figure"
+
+provenance_tier:
+  tier: 4
+  note: >
+    The authors' measured rates (x) against their eq 16 predictions (y), H2 + CO in
+    mmol/(min g of catalyst). The circle rows are single runs. The clump rows are not runs:
+    each is an upper bound of the measured rate of the 220 C runs merged in the clump.
+
+acquisition:
+  method: digitised
+  figure: "Figure 8, page 172 (PDF page 5)"
+  tool: "poppler pdftoppm at 300 dpi; scipy.ndimage labels and binary erosion"
+  script: >
+    pages/C2.7-yates-satterfield-fischer-tropsch/extract_figures.py (fig8_reads) regenerates this
+    file from a local copy of the PDF (not in the repository).
+  procedure: >
+    Circles 1 and 2: centroid of the white hole. Circle 3 is partly covered by a 240 C triangle:
+    the shift of circle 1's ring that covers most ink. Clump: the rightmost centre at which a
+    block of 11 x 13 px, one pixel inside a lone square on each side, is all ink; over the whole
+    clump (clump_right), and at the heights 0.148 to 0.170 of the three 220 C runs nearest the
+    state of Table II, whose eq 16 predictions are 0.154 to 0.164 (clump_right_tab2).
+    Same calibration as yates-satterfield-1991-fig8-parity.csv.
+  operator: "Claude Opus 5.6 (assisted), reviewed by the gallery maintainers"
+  date: 2026-12-23
+  calibration: "affine fit to the ticks; 1 px = 0.0026 mmol/(min g) in x, 0.0023 in y"
+  estimated_error: >
+    column read_err, mmol/(min g) in each coordinate: 0.004 for a circle that stands alone, 0.006
+    for the covered circle and the clump edge.
+
+missing:
+  - "The individual squares inside the clump: their matching to runs is not unique."
+
+columns:
+  - {name: T_C, unit: "C", description: "temperature"}
+  - {name: marker, unit: "-", description: "circle_1 to circle_3 (runs) or clump edge (upper bound)"}
+  - {name: R_exp, unit: "mmol/(min g)", description: "measured rate, x axis"}
+  - {name: R_pred, unit: "mmol/(min g)", description: "eq 16 prediction, y axis"}
+  - {name: u_px, unit: "px", description: "centre, column of the 300 dpi render"}
+  - {name: v_px, unit: "px", description: "centre, row of the 300 dpi render"}
+  - {name: read_err, unit: "mmol/(min g)", description: "reading error in each coordinate"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). The original figure and
+  table images are NOT reproduced.
