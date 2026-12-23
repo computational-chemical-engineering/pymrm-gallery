@@ -4409,9 +4409,9 @@ models:
     slug: xu-froment-smr
     title: "Steam methane reforming kinetics (Xu & Froment)"
     description: >
-      The three rate equations almost every reformer simulation still uses,
-      rebuilt from the printed tables and put back against the runs they were
-      fitted to.
+      The Xu-Froment rate equations, rebuilt from the printed 1989 tables, reproduce
+      the 61 conversions plotted in the paper's Figures 2 and 3 to 0.0017 on average,
+      with nothing fitted.
     section: C
     status: published
     tier: T1

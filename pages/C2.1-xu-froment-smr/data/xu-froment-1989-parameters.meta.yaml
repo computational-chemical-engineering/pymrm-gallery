@@ -36,7 +36,9 @@ validation:
     rate coefficients and A = value(T_ref) * exp(dH/(R T_ref)) for the
     adsorption constants. Recomputing all seven Table 6 preexponentials from
     the Table 5 entries reproduces them to within 1.44 % (k3), 1.28 % (k1) and
-    <0.5 % for the other five - consistent with the paper's own rounding.
+    <0.5 % for the other five, with R = 8.314 J/(mol K). Five of the seven
+    deviations exceed the paper's own rounding; with R = 8.312 all seven are
+    inside it (the paper prints no value of R).
     This is an independent check on BOTH readings and on the split reference
     temperature, since T_ref is part of the formula: forcing 648 K on every
     parameter puts K_CH4 out by a factor of 0.22 and K_H2O by a factor of 33,
@@ -44,8 +46,8 @@ validation:
   reference_temperatures: >
     T_ref = 648 K for k1, k2, k3, K_CO and K_H2, but 823 K for K_CH4 and
     K_H2O (stated on journal page 93, and confirmed by the round trip above).
-    Using a single reference temperature for all seven is a natural mistake
-    and biases the temperature dependence.
+    Using 648 K for all seven is a natural mistake and multiplies K_CH4 and
+    K_H2O by a constant factor at every temperature.
 
 activity_level:
   note: >
@@ -61,8 +63,8 @@ activity_level:
         after multiplying these rate parameters by 1.225.
       * 2.246 - the fresh-catalyst factor. All rate coefficients must be
         multiplied by 2.246 when the equations are used with fresh catalyst.
-        The paper obtains this by extrapolating the conversion-vs-time curve of
-        Figure 1 to t = 0 and calls it "not too accurate".
+        The paper obtains it by least squares on six runs with fresh catalyst
+        and a CO2/H2 feed at 673 K and 3 bar (p. 94).
 
 omissions:
   - "K_CO2 has no entry: it was never statistically significant, from either
