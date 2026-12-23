@@ -6124,18 +6124,23 @@ models:
 
   - id: E2.4
     slug: thompson-bi-grace-bubbling-turbulent
-    title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a Péclet number 0.53 to 0.60 times the printed correlation's"
+    title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a smaller Péclet number than the printed correlation gives"
     description: >
       Thompson, Bi and Grace merge a two-phase bubbling model, both phases axially dispersed, into a single-phase
       dispersed plug flow by averaging three parameters with the probability of turbulent flow. Their Table 1 prints
       all three models' conversions beside the data, and the single-phase limit has an exact solution. With the
       printed Péclet coefficient that solution lies above the eleven printed ADPFR entries below 100 by at least
       0.8 <!-- claim: c1_min_mean_bed --> point on average over the tested rounding corners and voidages, with the
-      paper's H (the expanded bed height) in the Péclet correlation. A Péclet number 0.53 <!-- claim: w_union_lo --> to
-      0.60 <!-- claim: w_union_hi --> times as large can reproduce all twelve ADPFR entries within their rounding
-      intervals, each at a compatible voidage; the joint fit gives about 0.58 <!-- claim: m_star -->, and with one
-      fitted voidage the two-phase model fits the bubbling column and predicts the held-out blended column within the
-      chosen RMS tolerance using the selected transition probability. An unweighted least-squares refit of the
+      paper's H (the expanded bed height) in the Péclet correlation. With the printed inputs taken as exact, a Péclet
+      number 0.53 <!-- claim: w_union_lo --> to 0.60 <!-- claim: w_union_hi --> times as large reproduces all twelve
+      ADPFR entries, each at a compatible voidage; within the rounding of the inputs the range is about
+      0.5 <!-- claim: w_box_lo --> to 0.8 <!-- claim: w_box_hi -->. With the bubble velocity and the inputs as printed, one factor
+      (0.58 <!-- claim: m_star -->) and a fitted voidage of 0.51 <!-- claim: eps_star --> let the two-phase model
+      reproduce the bubbling and the blended column; at the drawn voidage of 0.48 it does so only with a bubble size
+      near 75 <!-- claim: db_used --> mm, which the 0.08 m of the paper's Table 2 admits and the 80 mm of its text does
+      not. With the dense-phase gas at the minimum fluidization velocity in the bubbling limit, in place of the printed
+      bubble velocity, it does so at 0.48 with the inputs as printed, and the gas split follows the paper's figure from
+      0.1 m/s up. An unweighted least-squares refit of the
       coefficient at a voidage of 0.50, using the printed data at the paper's two fit velocities, gives about
       0.14 <!-- claim: f_ls_eps0.50 -->. With first-order kinetics the blended model already leaves the band of its two
       end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model.
@@ -6148,7 +6153,7 @@ models:
     phases: [gas-solid]
     predicts:
       - conversion of a first-order reaction in a bubbling-to-turbulent fluidized bed by the GBT, G2PB and ADPFR models
-      - the Péclet factor and voidage at minimum fluidization implied by the printed model columns
+      - the Péclet factor and voidage at minimum fluidization implied by the printed model columns, for two readings of the gas split
       - the gas split between the phases and the effect of parameter averaging near the regime transition
     pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, compute_boundary_values, newton, find_roots, observed_orders]
     reference:
@@ -6159,7 +6164,7 @@ models:
     data: {tier: 6, method: table, status: complete}
     note: >
       Table 1, Table 2 and eqs 31-38 read from the page images of a scan with a garbled text layer; a few points of
-      Figs 2, 4 and 5 digitised only to score readings of unprinted quantities. The data are Sun's (1991) as Thompson
+      Figs 2 to 5 digitised only to score readings of quantities that are not printed. The data are Sun's (1991) as Thompson
       et al. print them; Sun (1991), Sun and Grace (1992), Bi and Grace (1995, 1997), Clift and Grace (1985), Grace
       (1982, 1984), Davidson and Harrison (1962) and Sit and Grace (1981) are cited as the paper cites them, not
       consulted. pymrm adds nothing beyond exact closed forms for the first-order numbers; it solves the second-order

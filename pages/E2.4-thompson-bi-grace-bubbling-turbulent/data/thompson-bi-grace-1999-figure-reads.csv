@@ -14,3 +14,10 @@ Fig4,% of gas flow in H,0.30,12,%,col 642
 Fig4,% of gas flow in H,0.50,28,%,col 784
 Fig4,% of gas flow in H,0.70,38,%,col 926
 Fig4,all four curves merged,1.19,29.5,%,col 1274
+Fig4,% of gas flow in H (300 ppi),0.005,64,%,"start of the thin solid line, steep: +-3"
+Fig4,% of gas flow in H (300 ppi),0.05,6.3,%,"thin solid, col 698"
+Fig4,% of gas flow in H (300 ppi),0.10,5.1,%,"thin solid, col 751"
+Fig4,% of gas flow in H (300 ppi),0.30,11.9,%,"thin solid, col 964"
+Fig4,% of gas flow in H (300 ppi),0.50,28.3,%,"thin solid, col 1177"
+Fig4,% of gas flow in H (300 ppi),0.70,37.5,%,"thin solid, col 1390"
+Fig3,top of the solids in H (1 minus the gas in H),0.005,0.522,-,"upper outline at the left axis, col 685"
