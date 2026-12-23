@@ -4782,10 +4782,10 @@ models:
     description: >
       The three-reaction LHHW rate law of Graaf, Stamhuis and Beenackers (model
       A3B2C3, eqs 43-51) as an importable API for the methanol reactor page, and
-      the paper's own perfectly mixed spinning-basket reactor (eqs 39-40) used to
-      test whether the printed model reproduces the paper's evidence for two
-      methanol routes: water above the shift equilibrium (Fig. 3) and the
-      methanol split of Table 6.
+      the paper's own perfectly mixed spinning-basket reactor (eqs 39-40), in
+      which the printed model is recomputed at the paper's evidence for two
+      methanol routes: water above the shift equilibrium (Fig. 3), with and
+      without the CO2 route, and the methanol split of Table 6.
     section: C
     status: published
     tier: T1
@@ -4802,8 +4802,9 @@ models:
     data: {tier: 2, method: table, status: complete}
     note: >
       Built from Graaf et al. (1988) itself. The constants are eqs 46-51, not a
-      table; the run-by-run rates are only plotted (Figs 3, 4 and 7), so there
-      is no parity test and no refit. The equilibrium constants are cited from
+      table, and are the 1988 set (the authors updated it in 1990). The runs are
+      only plotted (Q2/Kp2 in Fig. 3, rates in Fig. 4) and are not digitised, so
+      there is no parity test and no refit. The equilibrium constants are cited from
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
     page: pages/C2.4-graaf-methanol-synthesis/

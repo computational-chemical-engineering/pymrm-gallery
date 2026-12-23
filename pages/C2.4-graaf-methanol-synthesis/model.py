@@ -307,13 +307,16 @@ class SpinningBasket:
 def equilibrium_composition(y_in, T, p_bar, kin, guess=(0.05, 0.01), tol=1e-13):
     """Equilibrium of reactions A and B (hence C, eq 26) for a feed, ideal gas.
 
-    Unknowns are the extents ``x_A`` (methanol) and ``x_B`` (shift as written) per mole of feed; the residuals
+    ``y_in`` are mole fractions of the whole feed; what they leave to 1 is an inert. Unknowns are the extents ``x_A``
+    (methanol) and ``x_B`` (shift as written) per mole of feed; the residuals
     are ``ln(Q1/Kp1)`` and ``ln(Q2/Kp2)``. Solved with ``pymrm.newton`` (NumJac on the 2 unknowns).
 
     Returns
     -------
     (y, x)
-        Equilibrium mole fractions (order ``SPECIES``) and the two extents.
+        Equilibrium mole fractions of the five species (order ``SPECIES``), normalised without any inert, and the two
+        extents (right with an inert). When ``y_in`` sums to less than 1 the mole fractions including the inert are
+        ``(y_in + NU[:, :2] @ x) / (1 - 2 x_A)``.
     """
     y_in = np.asarray(y_in, float)
     kp1, kp2, _ = kin.equilibrium(T)
