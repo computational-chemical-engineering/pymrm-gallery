@@ -1,0 +1,77 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A2.7
+slug: westerterp-wave-model-dispersion
+title: "Westerterp, Dil'man and Kronberg (1995): the wave model for longitudinal dispersion, tested term by term on the laminar tube reactor"
+section: A
+status: planned
+tier: T2
+priority: P2
+structures: [S5, S6]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E."]
+  year: 1995
+  title: "Wave Model for Longitudinal Dispersion: Development of the Model"
+  container: "AIChE Journal 41(9), 2013-2028"
+  doi: "10.1002/aic.690410902"
+  note: >
+    Read in full; equations, constants and quotes checked on the page images (journal page = PDF page + 2012):
+    Eqs. 1 and 2 (p. 2013), Eqs. 3-6 (p. 2016), Eqs. 10-12 (p. 2017), Eqs. 16-25 and the constants of the
+    laminar tube (p. 2018), Eqs. 26-27 (p. 2019), Eqs. 34-37 (p. 2021), Eqs. 40-42 (p. 2024). The paper has no
+    table and no figure. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Kronberg, A. E.", "Benneker, A. H.", "Westerterp, K. R."]
+  year: 1996
+  title: "Wave Model for Longitudinal Dispersion: Application to the Laminar-Flow Tubular Reactor"
+  container: "AIChE Journal 42(11), 3133-3145"
+  doi: "10.1002/aic.690421113"
+  note: >
+    The wave model against the resolved laminar tube. Used: p. 3134 (largest errors), p. 3135 (the dispersion model is an endless
+    tube), p. 3136 (Eq. 14 and v), p. 3137 (Fig. 3, the limit of the dispersion model), p. 3138 (Table 1, Fig. 4), p. 3141 (Fig. 5,
+    the concentration peaks) and p. 3144 (Eq. 35), checked on the page images (journal page = PDF page + 3132). No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E.", "Benneker, A. H."]
+    year: 1995
+    container: "AIChE Journal 41, 2029"
+    doi: "10.1002/aic.690410903"
+    note: "Analysis and applications of the wave model. Only the abstract is known; the full paper was not read."
+  - authors: ["Smith, R."]
+    year: 1981
+    container: "as cited by Westerterp et al. (1995)"
+    note: "Not on disk; the paper credits it with Eqs. 21 and 22 for a source term independent of the concentration."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 125
+datasets:
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy, scipy and sympy, not the page's code) agrees within its rtol before the first result; the page says which rows are a second route and which guard the transcription"
+  - "the finite-volume tube against Legendre modes, the finite-volume streams against two exponentials or an implicit march, the finite-volume dispersion models against Danckwerts' closed form or an upstream march"
+  - "convergence orders by self-convergence and against the second route"
+  - "the closed limits of a fast reaction"
+  - "the steady tube as the Laplace integral of its own step response"
+  - "each claim has a break row that moves it, except two identities labelled structural"
+
+adds: >
+  For a first-order reaction nothing beyond closed forms and spectral solutions. pymrm supplies the resolved
+  tube, the two streams and the dispersion model with a rate-dependent coefficient for a rate law without a
+  closed form, and the constants of Eq. 22 for a given velocity profile.
+
+agreement: >
+  The 1995 paper prints no solution, so the wave model is judged against its own Eq. 3. Its three printed
+  constants are recovered. The pair Eq. 42 and v1 is inconsistent by a sign. The errors of each model are
+  printed on the page and checked by CI.
+
+caveats: >
+  A statement about Eq. 3, without axial molecular diffusion, with a uniform feed and the mixing cup as outlet
+  (CHOSEN). The thresholds were set with planning values known. Packed beds and turbulent flow were not
+  tested. Kronberg, Benneker and Westerterp (1996) compare the model with the resolved tube, and no novelty is claimed for that comparison.

@@ -1,44 +1,8 @@
 id: A2.7
 section: A
-title: Westerterp wave model
-catalog_reference: Westerterp, Dil'man & Kronberg, AIChE J/Chem. Eng. Sci. (1995)
 priority: P2
 tier: T2
-structures: S4
 status: unclaimed
-reference:
-  authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E."]
-  year: 1995
-  title: 'Wave Model for Longitudinal Dispersion: Development of the Model'
-  container: AIChE Journal 41(9) 2013-2028 (1995)
-  doi: 10.1002/aic.690410902
-  section_heading: Fluid Mechanics and Transport Phenomena
-  affiliation: Chemical Reaction Engineering Laboratories, Dept. of Chemical Engineering,
-    Twente University of Technology, 7500 AE Enschede, The Netherlands
-  received: Manuscript received July 15, 1994; revision received Dec. 29, 1994
-paper:
-  on_disk: "Westerterp1995-wave-model-longitudinal-dispersion-pt1-AIChEJ41-2013.pdf"
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Opened on 2026-08-05 and read from its own first page and last page. First
-    page: "Fluid Mechanics and Transport Phenomena / Wave Model for Longitudinal
-    Dispersion: Development of the Model / K. R. Westerterp, V. V. Dil'man, and
-    A. E. Kronberg / ... Twente University of Technology". Last page: "2028 /
-    September 1995 Vol. 41, No. 9 / AIChE Journal". Complete, 16 pp, ending in
-    Conclusions plus a mathematical Appendix.
-    THE "(1)" IN THE FILENAME IS A BROWSER DUPLICATE-DOWNLOAD SUFFIX, NOT A PART
-    NUMBER - checked; there is only one copy of this paper on disk.
-doi_source: >
-  crossref-VERIFIED against the document on 2026-08-05. The recorded
-  crossref-auto DOI 10.1002/aic.690410902 appears in the Wiley Online Library
-  download stamp printed down the margin of every page
-  ("aiche.onlinelibrary.wiley.com/doi/10.1002/aic.690410902 by Technical
-  University Eindhoven ... [05/08/2026]"), and the volume, issue and page range
-  agree. Verified against the document itself, not merely against Crossref
-  metadata - the standard F3.5 / G1.7 lesson.
-blocker: null
-
 text_layer:
   quality: >
     Prose EXCELLENT (5.4 k chars/page, Acrobat 5.0 Paper Capture). EQUATIONS
@@ -83,12 +47,30 @@ what_it_carries: >
   and any number that also exists in its CSV must be printed side by side.
 
 validation_route: analytical limits and structural checks (no dataset in the paper; none needed)
-notes: >
-  Catalogue says "AIChE J/Chem. Eng. Sci. (1995)" because the series was split
-  across two journals. ONLY THE AIChE J PART IS ON DISK. The companion analysis
-  and application papers are not, and are not needed for the model itself - but
-  do not cite them as read.
-  This is the strongest "pymrm shows something the original could not" candidate
-  in the batch: a hyperbolic two-equation system beside the parabolic one, on the
-  same grid, with the finite signal speed visible.
-updated: '2026-08-05'
+title: "Westerterp, Dil'man and Kronberg (1995): the wave model for longitudinal dispersion, tested term by term on the laminar tube reactor"
+catalog_reference: "Westerterp, Dil'man & Kronberg, AIChE J. (1995)"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (AICHE J 41(9)
+  2013-2028, PAGE = PDF + 2012). THEORY ONLY: NO TABLE, NO FIGURE, NO RESULT AS A NUMBER. PRINTED IN FULL: EQS 1-42 AND A1-A28,
+  THE THREE CONSTANTS OF THE LAMINAR TUBE (P. 2018), INLET AND INITIAL CONDITIONS. THE PAGE JUDGES THE MODEL AGAINST ITS OWN
+  EQ. 3. EQ. 42 HAS A SIGN MISPRINT. 10.1002/aic.690421113 (1996, LAMINAR
+  TUBULAR REACTOR) ON DISK AND USED; 10.1002/aic.690410903 (1995) NOT ON DISK, ABSTRACT ONLY, REQUESTED, NOT BLOCKING.
+  NO NOVELTY CLAIMED FOR THE COMPARISON.'
+structures: [S5, S6]
+reference:
+  authors:
+  - Westerterp, K. R.
+  - Dil'man, V. V.
+  - Kronberg, A. E.
+  year: 1995
+  title: 'Wave Model for Longitudinal Dispersion: Development of the Model'
+  container: AIChE Journal 41(9) 2013-2028
+  doi: 10.1002/aic.690410902
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Westerterp1995-wave-model-longitudinal-dispersion-pt1-AIChEJ41-2013.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+notes: 'Corrections to the case file: the series is in AIChE J. only (Crossref), not split over two journals; the small-tau limit
+  is not a test for this case, because for unidirectional flow tau, ua and De are linked and "the SDM never follows" (p. 2023);
+  the sequels are not needed for the model; the 1996 one covers the application and is used. The Danckwerts data and page are used as Eq. 34 only.'
+updated: '2026-12-23'
