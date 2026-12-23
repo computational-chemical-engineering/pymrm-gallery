@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -591,6 +591,11 @@
       "value": 1.5117553733086158,
       "rtol": 1e-06
     },
+    "r4_D_early_over_mean_t2": {
+      "kind": "value",
+      "value": 2.7783628293031284,
+      "rtol": 1e-06
+    },
     "r4_D_t0_implied_t2": {
       "kind": "value",
       "value": 3.164545822494466,
@@ -642,9 +647,19 @@
       "value": 0.028641708908108243,
       "rtol": 1e-06
     },
+    "r4_E_early_over_mean_t2": {
+      "kind": "value",
+      "value": 2.289775697150875,
+      "rtol": 1e-06
+    },
     "r4_E_t0_implied_t2": {
       "kind": "value",
       "value": 3.6716249367558538,
+      "rtol": 1e-06
+    },
+    "r4_E_early_over_mean_t5": {
+      "kind": "value",
+      "value": 1.2622404292107885,
       "rtol": 1e-06
     },
     "r4_E_t0_implied_t5": {
@@ -688,6 +703,11 @@
       "value": 2.53273214814912,
       "rtol": 1e-06
     },
+    "r4_F_early_over_mean_t3": {
+      "kind": "value",
+      "value": 2.1989572717100807,
+      "rtol": 1e-06
+    },
     "r4_F_t0_implied_t3": {
       "kind": "value",
       "value": 3.816289510851788,
@@ -728,6 +748,26 @@
     "r4_t_crit": {
       "kind": "value",
       "value": 12.706204736174694,
+      "rtol": 1e-06
+    },
+    "r4_count_scatter_pooled": {
+      "kind": "value",
+      "value": 0.04456648327030759,
+      "rtol": 1e-06
+    },
+    "r4_D_count_scatter": {
+      "kind": "value",
+      "value": 0.0012988128548037977,
+      "rtol": 1e-06
+    },
+    "r4_D_t0_pooled": {
+      "kind": "value",
+      "value": -1.1477573545920123,
+      "rtol": 1e-06
+    },
+    "r4_D_t0_pooled_se": {
+      "kind": "value",
+      "value": 1.409985260746484,
       "rtol": 1e-06
     },
     "v2_k19_orders_min": {
@@ -1147,6 +1187,56 @@
     "r6_all_hi": {
       "kind": "value",
       "value": 4.612669084910425,
+      "rtol": 1e-06
+    },
+    "r6_E_hi_without_eq16": {
+      "kind": "value",
+      "value": 4.061139912280863,
+      "rtol": 1e-06
+    },
+    "r6_F_hi_without_eq16": {
+      "kind": "value",
+      "value": 3.401382731720406,
+      "rtol": 1e-06
+    },
+    "r6_D_pair_lo": {
+      "kind": "value",
+      "value": 1.27836782169786,
+      "rtol": 1e-06
+    },
+    "r6_D_pair_hi": {
+      "kind": "value",
+      "value": 2.434062039500895,
+      "rtol": 1e-06
+    },
+    "r6_E_pair_lo": {
+      "kind": "value",
+      "value": 2.439047370197778,
+      "rtol": 1e-06
+    },
+    "r6_E_pair_hi": {
+      "kind": "value",
+      "value": 5.228985649924114,
+      "rtol": 1e-06
+    },
+    "r6_F_pair_lo": {
+      "kind": "value",
+      "value": 1.6056524654247757,
+      "rtol": 1e-06
+    },
+    "r6_F_pair_hi": {
+      "kind": "value",
+      "value": 4.439493208350542,
+      "rtol": 1e-06
+    },
+    "reuse_additive_mass_lost": {
+      "kind": "value",
+      "value": 0.06481534377429943,
+      "rtol": 1e-06
+    },
+    "reuse_additive_nu1_error": {
+      "kind": "value",
+      "value": 0.01197153431938891,
       "rtol": 1e-06
     }
   },
@@ -2034,6 +2124,11 @@
       "D Rr 1.40 -> 1.50",
       "F nu0 0.27e10 -> 0.29e10"
     ],
+    "r4_D_early_over_mean_t2": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "the 2, 3, 5 s rows in the mean"
+    ],
     "r4_D_t0_implied_t2": [
       "nu10 5 % high",
       "t read in minutes",
@@ -2103,9 +2198,21 @@
       "F nu0 0.27e10 -> 0.29e10",
       "E nu1 at 0 s 1.97 -> 1.977"
     ],
+    "r4_E_early_over_mean_t2": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "the 2, 3, 5 s rows in the mean",
+      "E nu1 at 0 s 1.97 -> 1.977"
+    ],
     "r4_E_t0_implied_t2": [
       "nu10 5 % high",
       "t read in minutes",
+      "the 2, 3, 5 s rows in the mean",
+      "E nu1 at 0 s 1.97 -> 1.977"
+    ],
+    "r4_E_early_over_mean_t5": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
       "the 2, 3, 5 s rows in the mean",
       "E nu1 at 0 s 1.97 -> 1.977"
     ],
@@ -2168,6 +2275,14 @@
       "F nu0 0.27e10 -> 0.29e10",
       "F nu1 at 20 s 1.02 -> 1.10"
     ],
+    "r4_F_early_over_mean_t3": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "F nu1 at 40 s 0.66 -> 0.70",
+      "F nu1 at 20 s 1.02 -> 1.10"
+    ],
     "r4_F_t0_implied_t3": [
       "nu10 5 % high",
       "t read in minutes",
@@ -2219,6 +2334,28 @@
     "r4_n_early": [],
     "r4_t_crit": [
       "the 2, 3, 5 s rows in the mean"
+    ],
+    "r4_count_scatter_pooled": [
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "F nu1 at 40 s 0.66 -> 0.70",
+      "F nu1 at 20 s 1.02 -> 1.10"
+    ],
+    "r4_D_count_scatter": [
+      "the 2, 3, 5 s rows in the mean"
+    ],
+    "r4_D_t0_pooled": [
+      "nu10 5 % high",
+      "t read in minutes",
+      "the 2, 3, 5 s rows in the mean"
+    ],
+    "r4_D_t0_pooled_se": [
+      "nu10 5 % high",
+      "t read in minutes",
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "F nu1 at 40 s 0.66 -> 0.70",
+      "F nu1 at 20 s 1.02 -> 1.10"
     ],
     "v2_k19_orders_min": [
       "Euler for RK4",
@@ -2631,6 +2768,103 @@
       "D Rr 1.40 -> 1.50",
       "F nu0 0.27e10 -> 0.29e10",
       "E nu1 at 0 s 1.97 -> 1.977"
+    ],
+    "r6_E_hi_without_eq16": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10",
+      "E nu1 at 0 s 1.97 -> 1.977"
+    ],
+    "r6_F_hi_without_eq16": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10",
+      "F nu1 at 40 s 0.66 -> 0.70",
+      "F nu1 at 20 s 1.02 -> 1.10"
+    ],
+    "r6_D_pair_lo": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "the 2, 3, 5 s rows in the mean"
+    ],
+    "r6_D_pair_hi": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10"
+    ],
+    "r6_E_pair_lo": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10",
+      "E nu1 at 0 s 1.97 -> 1.977"
+    ],
+    "r6_E_pair_hi": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10",
+      "E nu1 at 0 s 1.97 -> 1.977"
+    ],
+    "r6_F_pair_lo": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10",
+      "F nu1 at 40 s 0.66 -> 0.70",
+      "F nu1 at 20 s 1.02 -> 1.10"
+    ],
+    "r6_F_pair_hi": [
+      "eq. 25 without the square root (law 16)",
+      "nu10 5 % high",
+      "t read in minutes",
+      "C_A1 (water 20 C) for C_P",
+      "F's (?) rows in the mean",
+      "the 2, 3, 5 s rows in the mean",
+      "E mean_invT 0.0456 -> 0.0466",
+      "D Rr 1.40 -> 1.50",
+      "F nu0 0.27e10 -> 0.29e10",
+      "F nu1 at 20 s 1.02 -> 1.10"
+    ],
+    "reuse_additive_mass_lost": [
+      "Euler for RK4",
+      "truncation K = 20"
+    ],
+    "reuse_additive_nu1_error": [
+      "Euler for RK4",
+      "truncation K = 20",
+      "march in single precision"
     ]
   },
   "rows": {
