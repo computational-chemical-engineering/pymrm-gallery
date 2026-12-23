@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 135
+runtime_seconds: 164
 datasets:
   - krishna-wesselingh-1997-dgm-constants.csv
   - krishna-wesselingh-1997-worked-examples.csv   # loaded cross-page from A4.2
@@ -27,34 +27,44 @@ validation:
   - "ASYMPTOTES: the free-molecule departure is 1.76e-4 <!-- claim: free_molecule_limit_dev --> at d0 = 0.01 nm and falls at rate 1.00 <!-- claim: free_molecule_rate --> in d0; the Maxwell-Stefan departure is at most 5.8e-4 <!-- claim: maxwell_stefan_limit_dev --> at 1 mm and falls at rate -1.00 <!-- claim: maxwell_stefan_rate --> in d0."
   - "THE FOUR EXPONENTS stated in words on p. 887 recovered as log-log slopes to 0.0205 <!-- claim: p887_exponent_worst_dev --> at worst."
   - "MEASURED BLIND SPOT: eq. (85)'s d0/3 broken to d0/2 in every route at once moves the collocation gap by a factor of at most 20 <!-- claim: prefactor_v1_ratio --> (the discretisation error's change with Kn) and leaves eq. (103) and Graham's law at the solve's tolerance; the prefactor and eq. (83)'s eps/tau are pinned by nothing on the page."
-  - "A DEFECT-INJECTION TABLE: every claim fails at least one row (eq. 87 off-diagonals, wall term, eq. 85 mass exponent and prefactor, a pair diffusivity, eq. 91's 32, alpha', face-composition rule, Newton tolerance, scalar closure, stoichiometric mass ratio, study grids)."
+  - "A DEFECT-INJECTION TABLE: every claim fails at least one row (eq. 87 off-diagonals, wall term, eq. 85 mass exponent and prefactor, a pair diffusivity, eq. 91's 32, alpha', face-composition rule, Newton tolerance, scalar closures, eps/tau in B0, stoichiometric mass ratio, study grids)."
+  - "COMPOSITION ROUTE (no grid, no pymrm operator) for the centre of a fully converted pellet: the inert's variation in six pellets to at most 5e-3 <!-- claim: inert_composition_route_gap --> and the change of the centre pressure by viscous flow at 1 um to at most 1e-3 <!-- claim: viscous_composition_route_gap --> of the value."
 
 adds: >
   pymrm supplies the transport skeleton of the n-component solver
   (construct_grad, construct_div with nu, construct_boundary_value_matrices for
   the boundary face compositions, NumJac with a cell-and-species stencil, newton)
   and pymrm.checks for the root scans and refinement ladders. On top of that the
-  page turns four of the review's qualitative statements into numbers. The
+  page computes what the review leaves in words. The
   viscous screening group D_visc/D^e_iM = 3 p d0/(32 eta v_bar_i) cannot be swept
   alone because Kn depends on the same d0; tying both to d0, viscous flow changes
   the pellet-centre pressure by 0.634 % <!-- claim: viscous_relief_1um_pore --> at
   1 um and by 0.640 % <!-- claim: viscous_relief_worst_over_pore_sizes --> at most
-  from 1 nm to 100 um, while freezing Kn overstates the 1 um figure
+  from 1 nm to 100 um, for hydrogen with an assumed viscosity of 2e-5 Pa s, about twice
+  that of hydrogen, and nu_B = 2 (2.09 % <!-- claim: viscous_relief_heavy_gas_max --> for a
+  gas of 44 g/mol; 1.2 % <!-- claim: viscous_relief_hydrogen_own_viscosity_max --> for
+  hydrogen with 9e-6 Pa s), although
+  it removes 68.7 % <!-- claim: viscous_share_of_rise_10um --> of the pressure rise
+  in a 10 um pore; freezing Kn overstates the 1 um figure
   10.9 <!-- claim: viscous_fixed_kn_overstatement --> fold. Uphill diffusion has
   no critical pore size: the threshold moves by a factor
   4650 <!-- claim: uphill_threshold_range_over_window --> across compositions
   inside the window, and the window half-width falls nearly in proportion to d0
   (log-log slope 0.976 <!-- claim: uphill_window_width_slope_in_d0 -->). Jackson's
-  p0 = sqrt(nu_B) p is the Knudsen corner of a closed form, with a departure of
-  -1/(2 Kn) at finite Kn. An inert species with zero flux varies by
-  24.4 % <!-- claim: inert_concentration_variation_kn1 --> at Kn = 1 where any
-  scalar closure with a finite positive diffusivity gives a flat profile.
+  p0 = sqrt(nu_B) p is the Knudsen corner of a closed form, with a relative departure of
+  -(nu_B - 1)/(2 Kn) at large Kn. An inert species with zero flux varies by
+  24.4 % <!-- claim: inert_concentration_variation_kn1 --> at Kn = 1 where a
+  scalar closure without drift gives a flat profile; with N_i - x_i N_t in the molecular
+  resistance the scalar form is exact for equal pair diffusivities and has a gradient of the wrong sign (surface over
+  centre 1.141 <!-- claim: inert_unequal_pairs_drift_kn1 --> against
+  0.878 <!-- claim: inert_unequal_pairs_matrix_kn1 -->) when the inert's pair diffusivity
+  with B is 4.96 times that with A.
 
 agreement: >
   Against printed results: eq. (103) to at most 1e-10
   <!-- claim: eq103_viscous_dev -->; the four p. 887 exponents to
   0.0205 <!-- claim: p887_exponent_worst_dev -->; Jackson's sqrt(nu_B) to the
-  finite-Kn departure, Kn times which is -0.4999
+  relative departure at large Kn, Kn times which is -0.4999
   <!-- claim: jackson_dev_times_kn -->; A4.4's eq. (109) to at most 1e-10
   <!-- claim: eq109_collapse_worst -->. Internal: an independent collocation
   solution of the same equations to at most 1e-9

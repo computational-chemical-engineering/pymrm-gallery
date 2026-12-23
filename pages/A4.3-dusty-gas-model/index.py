@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The dusty gas model"
-# description: "The n-component form of pore diffusion: why one effective diffusivity per species cannot be enough, what the viscous term is worth, and how the composition window for uphill diffusion narrows with pore size."
+# description: "One diffusivity per species is not enough for a gas mixture in a pore when a reaction changes the number of moles. Against the dusty gas model it makes an inert gas uniform where its concentration varies by 24.4 %, and gives a pressure rise of 41 % where the model gives 16 % (equal wall and molecular resistance). Using N_i - x_i N_t in the molecular resistance repairs this only when all pair diffusivities are equal."
 # categories: [sec:A, struct:S9, tier:T1, data:tier6, phase:gas]
 # date: 2026-08-01
 # ---
@@ -26,6 +26,23 @@
 #
 # **Catalog ID:** `A4.3` · **Structure:** `S9` (coupled multicomponent transport) ·
 # **Tier:** T1
+#
+# **When a reaction changes the number of moles, one diffusivity per species,
+# $N_i = -D_i\nabla c_i$ with $D_i$ independent of the fluxes, is not enough for a gas
+# mixture in a pore, unless the molecules collide mainly with the pore wall.**
+# Take a fast reaction A → 2B (Thiele modulus 20 or more) in a spherical pellet, with
+# equal resistances from the wall and from other molecules for A at the surface, and no
+# viscous flow: in the dusty gas model an inert gas that does not flow is 24.4 % more
+# concentrated at the surface than in the centre (half A, half inert outside), where
+# such a law makes it uniform, and with pure A outside the centre pressure is 1.16 times
+# that outside, where the diagonal of the dusty gas matrix as $D_i$ gives 1.41 times.
+# Using $N_i - x_i N_t$, with $N_t$ the total flux, in the molecular resistance only
+# removes both errors when all pair diffusivities are equal, but when the inert's pair
+# diffusivity with B is five times that with A, its surface concentration is 0.878 times
+# that in the centre and this form gives 1.14 times. Viscous flow lowers the centre
+# pressure by 0.64 % at its largest, in pores of 1 nm to 100 µm, for hydrogen at 1 atm with an
+# assumed viscosity of 2 × 10⁻⁵ Pa s, about twice that of hydrogen. These are
+# comparisons of models, not with measurements.
 #
 # Inside a pore a molecule collides with other molecules and with the wall. The
 # **dusty gas model** handles both at once by treating the wall as a giant
@@ -39,20 +56,23 @@
 # measures its error. This page is the matrix the scalar is an approximation *of*,
 # plus the term `A4.4` sets to zero: **viscous flow**.
 #
-# Three things fall out that the scalar form cannot express at all:
+# Three things follow that a scalar closure $N_i = -D_i\nabla c_i$ misses or gets
+# wrong:
 #
 # - an **inert species with zero flux and a concentration that varies by tens of
-#   percent** across a pellet; any scalar closure with a finite positive
-#   diffusivity forces that variation to be exactly zero;
+#   percent** across a pellet; a scalar closure makes that profile flat unless it
+#   carries $N_i - x_i N_t$ in the molecular resistance, which is exact when all pair
+#   diffusivities are equal and can give the wrong sign when they are not;
 # - **uphill diffusion**, which no pore size rules out: what shrinks as the pore
 #   shrinks is the *composition window* in which it happens, and this page
 #   measures how;
-# - a **reaction-generated internal pressure**, and how much of it viscous flow
-#   bleeds away: under a percent at every pore size.
+# - a **reaction-generated internal pressure**, which the diagonal of the matrix, used
+#   as one diffusivity per species, gives correctly only in the Knudsen limit (eq. (109),
+#   which contains the flux ratios, gives it exactly), and the share of it that viscous flow
+#   removes, which grows with pore size.
 #
-# Krishna and Wesselingh's 1997 review prints all of it and states the last two
-# qualitatively. Everything below is that review's equations, implemented in
-# pymrm and made numerical.
+# Everything below is the equations of Krishna and Wesselingh's 1997 review,
+# implemented in pymrm and made numerical.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -91,7 +111,8 @@ from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (RGAS, SYMMETRY, DustyGas, dirichlet, knudsen_D, pair_matrix,
                    capillary as _capillary, pellet as _pellet, capillary_bvp as _capillary_bvp,
-                   ms_bvp as _ms_bvp)
+                   ms_bvp as _ms_bvp, pellet_centre as _pellet_centre,
+                   scalar_closure_centre as _scalar_closure_centre)
 
 PAGE_A42 = "A4.2-maxwell-stefan-vs-fick"      # cross-page: the printed pair diffusivities
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -131,8 +152,8 @@ claims = Claims(PAGE.split("-")[0])
 # `b_matrix` below, and deleting the wall term in the solver leaves no solution.
 #
 # The physical reading of the same identity: summing eq. (82) over $i$ gives
-# $\nabla p/RT = \sum_i N_i/\mathrm{D}^e_{iM}$, which without the wall term forces
-# $\nabla p = 0$ (Graham's law), so the wall-free system is consistent only on
+# $-\nabla p/RT = \sum_i N_i/\mathrm{D}^e_{iM}$, which without the wall term forces
+# $\nabla p = 0$, so the wall-free system is consistent only on
 # that subspace and has nothing to say off it.
 #
 # **What "dust" means.** The wall is species $n{+}1$: infinitely heavy, uniformly
@@ -172,8 +193,8 @@ claims = Claims(PAGE.split("-")[0])
 # of them with attribution and is the reference this page cites; equation numbers
 # are that review's. They are read from renders of the printed page, not from the
 # PDF text layer, which is an OCR of a scan that renders eq. (86)'s prefactor as
-# $c_t/RT$ where the page prints $1/RT$ and turns eq. (109)'s stoichiometric
-# subscript $\nu_1$ into $\nu_{1i}$.
+# $c_t/RT$ where the page prints $1/RT$. Eq. (109) itself is printed with
+# $\nu_{1i}$ in its first bracket, a misprint for the $\nu_1$ of its last term.
 #
 # **The dusty gas equations** (eq. 82), for $i = 1,\dots,n$:
 #
@@ -204,7 +225,9 @@ claims = Claims(PAGE.split("-")[0])
 #
 # **Viscous flow** (eqs. 90, 91, 95, 98 to 101). Under a pressure gradient the
 # fluid also flows bodily, $v = -(B_0/\eta)\nabla p$, with $B_0 = d_0^2/32$ for a
-# cylindrical pore (eq. 91, Poiseuille). Allowing that flow to be *selective*
+# cylindrical pore (eq. 91, Poiseuille). For a porous medium of such pores
+# $B_0 = (\varepsilon/\tau)\,d_0^2/32$, the factor of eqs. (83) and (85), because the
+# fluxes are per total area. Allowing that flow to be *selective*
 # through factors $\alpha_i$ (eq. 95) and folding it into the species velocities
 # gives the review's final working form,
 #
@@ -257,12 +280,16 @@ claims = Claims(PAGE.split("-")[0])
 #   for $A \to \nu_B B$ with complete conversion "the pressure at the centre of the
 #   catalyst pellet … is $p_0 = \sqrt{\nu_B}\,p$ … for $\nu_B = 2$, we have a 40%
 #   increase in pressure".
-# - p. 893: "we also note that neglect of the viscous flow contribution … is not
-#   very serious; this result is typical (Haynes, 1978)". **How not-very-serious
-#   is not stated.**
+# - p. 893, on the effective diffusivity of hydrogen in catalytic reforming
+#   (Fig. 55, after Schnitzlein & Hofmann 1988): "neglect of the viscous flow
+#   contribution [the third term on the right-hand side of eq. (109)] is not very
+#   serious; this result is typical (Haynes, 1978)". In that figure, read by eye,
+#   the viscous term raises the peak diffusivity from about 1.05 to about
+#   1.54 × 10⁻⁶ m²/s (read by eye, about ± 2 × 10⁻⁸ m²/s each). This page computes what the term does to another quantity,
+#   the pressure in a pellet.
 # - p. 893: "Kaza and Jackson (1980) demonstrate the possibility of uphill
 #   diffusion within a catalyst particle, a phenomena impossible to explain with
-#   say the Bosanquet formula (110)". **No condition on it is given.**
+#   say the Bosanquet formula (110)". The passage gives no condition for it.
 #
 # | Symbol | Code | Meaning |
 # |---|---|---|
@@ -271,7 +298,7 @@ claims = Claims(PAGE.split("-")[0])
 # | $\mathrm{D}^e_{ij}$ | `dij_ct`/$c_t$ | eq. (83), stored as the pressure-independent product $\mathrm{D}_{ij}c_t$ |
 # | $\mathrm{D}_{\rm visc}$ | `d_visc` | eq. (106) |
 # | $\alpha'_i$ | `alpha` | eq. (100), viscous selectivity; 1 throughout |
-# | $B_0$ | `B0` | eq. (91), $d_0^2/32$ |
+# | $B_0$ | `B0` | $(\varepsilon/\tau)\,d_0^2/32$: eq. (91) times the factor of eq. (85) |
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -290,8 +317,8 @@ claims = Claims(PAGE.split("-")[0])
 #   wherever they appear;
 # - $\varepsilon/\tau = 1$ is eq. (84)'s printed $\tau = 1$ for a cylindrical pore
 #   together with an **assumed** $\varepsilon = 1$, one straight open pore. It
-#   multiplies every diffusivity equally, so no dimensionless result on this page
-#   depends on it;
+#   multiplies every diffusivity and the permeability equally, so no dimensionless
+#   result on this page depends on it;
 # - the **pellet results are dimensionless**, in the groups
 #   $(\mathrm{Kn}, \nu_B, \phi, \mathrm{D}_{\rm visc}/\mathrm{D}^e_{AM})$,
 #   following `B3.1`: the review prints no pellet radius and no rate constant.
@@ -299,6 +326,13 @@ claims = Claims(PAGE.split("-")[0])
 # **The Knudsen number** is `A4.4`'s, so that the two pages' abscissae are the
 # same quantity: $\mathrm{Kn} \equiv \mathrm{D}^e_{ij}/\mathrm{D}^e_{iM}$; large is
 # Knudsen control, small is bulk control.
+#
+# **The pair diffusivity follows the local pressure.** $\mathrm{D}^e_{ij}$ is
+# inversely proportional to the pressure, and the solver uses the value at the local
+# pressure at every face; the $\mathrm{Kn}$ of a pellet is its value at the surface.
+# `A4.4` holds $\mathrm{D}^e_{AB}$ at its surface value by default, so pellet results
+# of the two pages at the same $\mathrm{Kn}$ are compared with its
+# `dab_local=True`.
 #
 # **Assumptions**, all the review's: isothermal ideal gas; no surface diffusion; a
 # single pore size; no electric field; $\alpha'_i = 1$ (non-selective viscous
@@ -420,9 +454,18 @@ for s, M in zip(SPEC, MOLAR):
 #
 # Arguments exist so defects can be injected later: `b_offdiag` flips the sign of
 # eq. (87)'s off-diagonals, `knudsen=False` deletes the wall term, `face_rule`
-# takes the interior face composition from the left cell, and `scalar=True`
-# replaces $[B^e]^{-1}$ by the inverse of its diagonal, a scalar closure used
-# only for contrast.
+# takes the interior face composition from the left cell. Two scalar closures are
+# there for contrast: `scalar=True` replaces $[B^e]^{-1}$ by the inverse of its
+# diagonal, $N_i = -D_i\nabla c_i$; `scalar="drift"` (the scalar form with drift below)
+# enters the molecular resistance with $N_i - x_i N_t$ in place of $N_i$, with
+# $N_t = \sum_k N_k$ the total flux,
+#
+# $$
+# \frac{N_i}{\mathrm{D}^e_{iM}} + \frac{N_i - x_i N_t}{D_{im}} = -\nabla c_i, \qquad
+# \frac{1}{D_{im}} = \frac{1}{1-x_i}\sum_{k\neq i}\frac{x_k}{\mathrm{D}^e_{ik}},
+# $$
+#
+# the usual mixture-averaged form, with the diffusivity of Wilke's formula.
 #
 # #### The wall term, and why $[B^e]$ is invertible
 #
@@ -502,6 +545,16 @@ def capillary_bvp(d0, xa, xb, **kw):
 def pellet(nu_b, kn, phi, **kw):
     """Dimensionless pellet with this page's eq. (85) and (87) constants."""
     return _pellet(nu_b, kn, phi, **{"mass_exp": KN_EXP, "b_offdiag": B_OFF, **kw})
+
+
+def pellet_centre(nu_b, kn, **kw):
+    """Centre of a fully converted pellet by the composition route (no pymrm operator)."""
+    return _pellet_centre(nu_b, kn, **{"mass_exp": KN_EXP, **kw})
+
+
+def scalar_closure_centre(nu_b, kn, **kw):
+    """Centre pressure of the closure without drift, grid-free, with this page's eq. (85)."""
+    return _scalar_closure_centre(nu_b, kn, **{"mass_exp": KN_EXP, **kw})
 
 
 def mid_flux(d0, xa=X_UP, xb=XB_CAP, n_cell=100, **kw):
@@ -606,14 +659,13 @@ sp.pprint(TR["_gp"])
 # everywhere**: that is conservation, true in any model, and not a prediction.
 #
 # The question is what its *concentration* does. A scalar effective-diffusivity
-# closure says $N_C = -D_C\nabla c_C$ with a **finite positive** $D_C$, so
+# closure without a drift term says $N_C = -D_C\nabla c_C$ with a **finite positive** $D_C$, so
 # $N_C = 0$ forces $\nabla c_C = 0$: a flat profile, necessarily. The review's
 # own scalar closure eq. (109) does not satisfy that premise for an inert: with
 # $\nu_C = 0$ its $x_C\nu_j/(x_j\nu_C)$ term diverges and $D_C \to 0$, so
 # eq. (109) predicts *nothing* here rather than a flat profile. The statement
-# below is about closures with a finite positive diffusivity, which is what "an
-# effective diffusivity per species" means in practice; the diagonal of $[B^e]$
-# is one of them. The dusty gas model for the inert reads
+# below is about closures with a finite positive diffusivity and no drift term; the
+# diagonal of $[B^e]$ is one of them. The dusty gas model for the inert reads
 #
 # $$
 # -\nabla c_C = -x_C\sum_j \frac{N_j}{\mathrm{D}^e_{Cj}} \quad\text{when } N_C = 0,
@@ -665,13 +717,58 @@ for kn in INERT_KN.values():
     axes[1].plot(m.x_c, c.sum(axis=1), lw=2, label=rf"$\mathrm{{Kn}} = {kn:g}$")
 axes[0].axhline(0.5, color="0.6", lw=1, ls="--")
 axes[0].set_xlabel("r / R"); axes[0].set_ylabel(r"$c_C$ (inert) / $c_{t,\rm surface}$")
-axes[0].set_title("The inert carries no flux, and a scalar closure with\n"
-                  "$D_C > 0$ therefore makes these curves horizontal")
+axes[0].set_title("The inert carries no flux, and a scalar closure\n"
+                  "without drift therefore makes these curves horizontal")
 axes[1].set_xlabel("r / R"); axes[1].set_ylabel(r"$c_t$ / $c_{t,\rm surface}$")
 axes[1].set_title(r"Total pressure, $A \rightarrow 2B$, $\phi = 20$")
 for a in axes:
     a.legend(fontsize=8)
 plt.tight_layout(); plt.show()
+
+# %%
+# The scalar form with a drift term, on the same pellets with equal pair diffusivities
+# and on one where the inert C meets B more easily than A.
+PAIR_RATIO = D_PAIR[(0, 1)] / D_PAIR[(1, 2)]      # D(N2-H2)/D(N2-CO2), used as D_CB/D_CA
+UNEQUAL = np.array([[1.0, 1.0, 1.0], [1.0, 1.0, PAIR_RATIO], [1.0, PAIR_RATIO, 1.0]])
+
+
+def drift_study(contrast="drift", **kw):
+    """Matrix, scalar form with drift and composition route on inert and pure-A pellets."""
+    def inert(kn, **k):                            # c_C(surface)/c_C(centre) - 1
+        cf = (lambda m, c: m.faces(c)[0])(*pellet(2.0, kn, 20.0, x_as=0.5, n_extra=1,
+                                                  x_extra=0.5, **{**kw, **k}))
+        return cf[-1, 2] / cf[0, 2] - 1.0
+
+    def path(kn, **k):
+        return 0.5 / pellet_centre(2.0, kn, x_as=0.5, x_extra=0.5, **k)[2] - 1.0
+
+    eq = [(kn, inert(kn), inert(kn, scalar=contrast), path(kn)) for kn in INERT_KN.values()]
+    un = [(kn, inert(kn, pair_rel=UNEQUAL), inert(kn, pair_rel=UNEQUAL, scalar=contrast),
+           path(kn, pair_rel=UNEQUAL)) for kn in INERT_KN.values()]
+    p_m, p_d = (float(centre(*pellet(2.0, 1.0, 60.0, **{**kw, **k})).sum())
+                for k in ({}, {"scalar": contrast}))
+    return {"inert_drift_gap_equal_pairs": max(abs(d / m - 1) for _, m, d, _ in eq),
+            "p0_drift_gap_equal_pairs": abs(p_d / p_m - 1),
+            # surface concentration over centre concentration
+            "inert_unequal_pairs_matrix_kn1": 1.0 + un[1][1],
+            "inert_unequal_pairs_drift_kn1": 1.0 + un[1][2],
+            "inert_composition_route_gap": max(abs(p / m - 1) for _, m, _, p in eq + un),
+            "_eq": eq, "_un": un}
+
+
+DR = drift_study()
+# the composition route is exact in the pair ratio: where the inert's gradient changes sign
+_sign = find_roots(lambda r: 0.5 / pellet_centre(2.0, 1.0, x_as=0.5, x_extra=0.5,
+                   pair_rel=np.array([[1, 1, 1], [1, 1, r], [1, r, 1]], float))[2] - 1.0,
+                   1.0, PAIR_RATIO, n_scan=33)
+if len(_sign["roots"]) != 1 or _sign["failed"]:
+    raise RuntimeError(f"sign change of the inert gradient: {_sign['message']}")
+SIGN_RATIO = _sign["roots"][0]
+print(f"c_C(surface)/c_C(centre) - 1; unequal pairs: D_CB = {PAIR_RATIO:.2f} D_CA, D_AB = D_CA")
+print(f"{'pairs':<9} {'Kn':>5} {'matrix':>9} {'scalar + drift':>15} {'composition route':>18}")
+for lab, rows in (("equal", DR["_eq"]), ("unequal", DR["_un"])):
+    for kn, a, b, p in rows:
+        print(f"{lab:<9} {kn:5.1f} {a:9.2%} {b:15.2%} {p:18.2%}")
 
 # %%
 display(Markdown(rf"""
@@ -685,11 +782,30 @@ $\mathrm{{Kn}} = 0.1$) and under Knudsen control it nearly disappears
 dragged by momentum exchange with the reacting species, and under Knudsen control
 there is none to exchange.
 
-**A scalar effective-diffusivity closure with a finite positive $D_C$ predicts no
-variation here, at every Knudsen number**, and that is run, not asserted:
+**A scalar closure without drift, $N_C = -D_C\nabla c_C$, predicts no variation
+here, whatever the Knudsen number**, and that is run, not asserted:
 replacing $[B^e]^{{-1}}$ by its diagonal and re-solving the same three pellets gives
-a variation below 1e-12 (here {IN['inert_scalar_closure_variation']:.0e}). Not a
-small error: a structurally different answer.
+a variation below 1e-12 (here {IN['inert_scalar_closure_variation']:.0e}).
+
+**What is missing in these three pellets is the $x_C N_t$ in the molecular resistance, not the matrix.**
+All their pair diffusivities are equal, and eq. (82) then reads
+$N_i/\mathrm{{D}}^e_{{iM}} + (N_i - x_i N_t)/\mathrm{{D}}^e = -\nabla c_i$,
+which is the scalar form with drift: one diffusivity per species. It reproduces the
+matrix there to within 1e-9 (here {DR['inert_drift_gap_equal_pairs']:.0e}).
+
+**The matrix is needed when the pair diffusivities differ.** Let the inert's pair
+diffusivity with B be {PAIR_RATIO:.2f} times that with A, the ratio that nitrogen has
+with hydrogen and with carbon dioxide. At $\mathrm{{Kn}} = 1$ the inert's concentration
+at the surface is then *lower* than in the centre,
+{DR['inert_unequal_pairs_matrix_kn1']:.3f} times it, while the scalar form with drift
+still makes it *higher*, {DR['inert_unequal_pairs_drift_kn1']:.3f} times: the gradient has
+the wrong sign; at $\mathrm{{Kn}} = 1$ it changes sign at $\mathrm{{D}}_{{CB}}/\mathrm{{D}}_{{CA}} =
+{SIGN_RATIO:.3f}$, which is $\nu_B$.
+The inert is pushed inwards by A and outwards by B; twice as much B leaves as A enters,
+but A now has the stronger grip. A total flux cannot tell the two apart. The composition
+route (`pellet_centre`, no grid and no pymrm operator) gives the matrix values in all six
+pellets to within 5e-3 of themselves (here {DR['inert_composition_route_gap']:.0e}), the
+discretisation error of 200 cells.
 """))
 
 # %% [markdown]
@@ -746,6 +862,7 @@ def window_1mm_study(**kw):
 
 
 UW = window_1mm_study()
+N_DRAG = n2_mid(D0_BULK, X_UP[1])[0]              # fluxes behind the drag on N2 at 1 mm
 print(f"pore diameter {D0_BULK*1e3:g} mm (bulk-controlled), far end x_N2 = 0.5")
 print(f"{'x_N2 at near end':>17} {'N_N2':>12} {'grad c_N2':>12}   direction")
 for a in [0.515, 0.505, 0.500, 0.495, 0.490, 0.485, 0.480]:
@@ -829,6 +946,13 @@ def window_study(**kw):
             "_lo": lo, "_w": w}
 
 
+def drift_window_study(scalar="drift", d0=1e-8):
+    """Uphill window at 10 nm in the scalar form with drift: grad c_N2 = 0 and N_N2 = 0."""
+    lo = one_root(lambda a: n2_mid(d0, a, scalar=scalar)[1][1], 0.4, 0.6, "grad c_N2 = 0, drift")
+    hi = one_root(lambda a: n2_mid(d0, a, scalar=scalar)[0][1], 0.4, 0.6, "N_N2 = 0, drift")
+    return {"uphill_drift_window_lower_10nm": lo, "uphill_drift_window_upper_10nm": hi}
+
+
 def grid_spread_study(ns=(50, 100, 200, 400), **kw):
     """Largest relative change of the threshold over grids of 50 to 400 cells."""
     spread = []
@@ -840,6 +964,12 @@ def grid_spread_study(ns=(50, 100, 200, 400), **kw):
 
 WN = window_study()
 GS = grid_spread_study()
+DW = drift_window_study()
+DW["_matrix"] = sorted(drift_window_study(scalar=False).values())
+for a in (0.4995, 0.51, 0.53):
+    up = ["uphill" if N[1] * g[1] > 0 else "down-gradient"
+          for N, g in (n2_mid(1e-8, a), n2_mid(1e-8, a, scalar="drift"))]
+    print(f"10 nm, near-end x_N2 = {a:.4f}: matrix {up[0]}, scalar with drift {up[1]}")
 print(f"{'d_0':>12} {'Kn':>10} {'lower edge x_N2':>17} {'window half-width':>19}")
 for d, lo, w in zip(WIN_D0, WN["_lo"], WN["_w"]):
     print(f"{d*1e9:11.2f}n {kn_of(d):10.4g} {lo:17.9f} {w:19.4e}")
@@ -872,11 +1002,15 @@ plt.tight_layout(); plt.show()
 display(Markdown(rf"""
 With the far end held at (H₂, N₂, CO₂) = (0.5, 0.5, 0) and the near end at
 (0, 0.49, 0.51), nitrogen's concentration **rises** towards the far end and its flux
-points that way too: it diffuses up its own gradient, dragged by the much larger
-hydrogen flux going the other way. At a 1 mm pore the window in which it does so
-is narrow, $x_{{\rm N_2}}$ between {UW['uphill_window_lower_1mm']:.4f} and
-{UW['uphill_window_upper_1mm']:.4f} at the near end, which is why the phenomenon is
-easy to miss.
+points that way too: it diffuses up its own gradient, dragged by the carbon dioxide
+flux, which goes the same way (the review explains Duncan and Toor's experiment so,
+p. 873). The hydrogen flux is {abs(N_DRAG[0] / N_DRAG[2]):.1f} times as large and opposes
+it, but nitrogen's pair diffusivity with CO₂ is {PAIR_RATIO:.1f} times smaller than with
+H₂, and the CO₂ drag just wins: $N/\mathrm{{D}}$ is {N_DRAG[2] / D_PAIR[(1, 2)]:.0f} for
+CO₂ against {N_DRAG[0] / D_PAIR[(0, 1)]:.0f} mol/m⁴ for H₂. At this 1 mm pore the window
+in which N₂ goes uphill is narrow, $x_{{\rm N_2}}$ between
+{UW['uphill_window_lower_1mm']:.4f} and {UW['uphill_window_upper_1mm']:.4f} at the near
+end.
 
 **There is no single critical pore size.** The pore diameter at which
 $N_{{\rm N_2}}$ changes sign is {TH['uphill_threshold_nm_at_x_0p49']:.1f} nm
@@ -908,8 +1042,17 @@ Knudsen resistance that is not. It does not reach zero at any pore size computed
 
 **The screening rule.** Uphill diffusion is not a macropore phenomenon that stops
 below some diameter. Its composition window shrinks in proportion to the pore.
-Rare in a nanoporous catalyst, yes, but the dusty gas model does not forbid it,
-and no scalar closure shows it at any pore size.
+Rare in a nanoporous catalyst, yes, but the dusty gas model does not forbid it.
+
+**What a scalar form does with it.** A Fick law for nitrogen with a positive
+diffusivity cannot give uphill diffusion. The scalar form with a drift term does give
+it, but in the wrong compositions: at 10 nm for $x_{{\rm N_2}}$ between
+{DW['uphill_drift_window_lower_10nm']:.4f} and {DW['uphill_drift_window_upper_10nm']:.4f}
+at the near end, where the matrix has it between {DW['_matrix'][0]:.4f} and
+{DW['_matrix'][1]:.4f}. Page [`A4.9`](../A4.9-duncan-toor/index.ipynb) compares with
+measurements in free space: Wilke diffusivities with a correction flux that makes the
+fluxes sum to zero give the reversal too, with about twice the error of Maxwell–Stefan
+in the nitrogen difference.
 """))
 
 # %% [markdown]
@@ -932,7 +1075,8 @@ and no scalar closure shows it at any pore size.
 #
 # That reduces to $\sqrt{\nu_B}$ only when **all three** of the following hold:
 # $x_{A,s} = 1$ (pure $A$ at the surface), $M_A = \nu_B M_B$ (mass conserved by
-# the stoichiometry, which is automatic for a real reaction) and Knudsen control.
+# the stoichiometry, which is automatic when B is the only product) and Knudsen
+# control.
 # The third is the one that is easy to forget. The departure at a finite Knudsen
 # number is extrapolated to zero cell size (200, 400 and 800 cells), so that the
 # discretisation is removed before it is compared across $\mathrm{Kn}$ and $\phi$.
@@ -972,7 +1116,51 @@ def jackson_study(phis=(PHI_HI, 200.0), **kw):
             "_d": (d4, d6, d4phi)}
 
 
+def jackson_nu_study(**kw):
+    """Kn times the relative departure from sqrt(nu_B), over -(nu_B - 1)/2, at Kn = 1e4."""
+    r = [(nu, KN_HI * (pellet_centre(nu, KN_HI, **kw).sum() / np.sqrt(nu) - 1.0))
+         for nu in (2.0, 3.0, 4.0)]
+    return {"jackson_general_nu_dev": max(abs(v / (-(nu - 1) / 2) - 1) for nu, v in r), "_r": r}
+
+
+LADDER = (200, 400, 800)
+
+
+def p0_ext(nu_b, kn, phi, **kw):
+    """p0_of extrapolated to zero cell size from 200, 400 and 800 cells."""
+    return observed_orders(lambda n: p0_of(nu_b, kn, phi, n_cell=n, **kw), LADDER)["extrapolated"]
+
+
+def closure_centre(kn, contrast=True, **kw):
+    """Grid-free centre pressure: the closure without drift, or (contrast=False) the matrix."""
+    kw = {k: v for k, v in kw.items() if k in ("mass_ratio", "mass_exp")}   # what the route reads
+    if contrast:
+        return scalar_closure_centre(2.0, kn, **kw)
+    return float(pellet_centre(2.0, kn, **kw).sum())
+
+
+def scalar_pressure_study(contrast=True, **kw):
+    """Centre pressure of the closure without drift, at Kn = 1e4 and Kn = 1, and the matrix's.
+
+    The closure's values come from the grid-free route; the matrix's is extrapolated to
+    zero cell size from 200, 400 and 800 cells."""
+    return {"p0_scalar_closure_knudsen": closure_centre(KN_HI, contrast, **kw),
+            "p0_scalar_closure_kn1": closure_centre(1.0, contrast, **kw),
+            "p0_matrix_kn1": p0_ext(2.0, 1.0, PHI_HI, **kw)}
+
+
+def scalar_grid_study(n_fine=1600, contrast=True, **kw):
+    """Gap of the finite-volume closure at ``n_fine`` cells from the grid-free route, Kn = 1."""
+    fv = p0_of(2.0, 1.0, PHI_HI, n_cell=n_fine, scalar=contrast, **kw)
+    return {"p0_scalar_closure_grid_gap": abs(fv / closure_centre(1.0, **kw) - 1.0),
+            "_fv": fv}
+
+
 JK = jackson_study()
+JN = jackson_nu_study()
+SP = scalar_pressure_study()
+SG = scalar_grid_study()
+SG_LADDER = [p0_of(2.0, 1.0, PHI_HI, n_cell=n, scalar=True) for n in LADDER] + [SG["_fv"]]
 print("Knudsen control (Kn = 1e4, phi = 60, 200 cells), pure A at the surface, mass conserved:")
 for nu, p in JK["_jack"]:
     print(f"  nu_B = {nu:.0f}   p_0/p = {p:.6f}   sqrt(nu_B) = {np.sqrt(nu):.6f}   dev {p/np.sqrt(nu)-1:+.2e}")
@@ -988,6 +1176,14 @@ for kn, p in JK["_knsw"]:
 d4, d6, d4phi = JK["_d"]
 print(f"extrapolated departure from sqrt(2): {d4:+.4e} at Kn = 1e4, {d6:+.4e} at Kn = 1e6, "
       f"{d4phi:+.4e} at Kn = 1e4 and phi = 200")
+print("Kn x (p_0/(p sqrt(nu_B)) - 1) at Kn = 1e4, composition route: "
+      + ", ".join(f"{v:.4f} for nu_B = {nu:.0f}" for nu, v in JN["_r"]))
+print(f"closure without drift, grid-free route: p_0/p = {SP['p0_scalar_closure_knudsen']:.4f} at "
+      f"Kn = 1e4, {SP['p0_scalar_closure_kn1']:.5f} at Kn = 1 (matrix {SP['p0_matrix_kn1']:.4f}, "
+      f"extrapolated)")
+print("finite-volume closure at Kn = 1 on 200, 400, 800, 1600 cells: "
+      + ", ".join(f"{v:.5f}" for v in SG_LADDER)
+      + f"; gap of the finest from the grid-free route {SG['p0_scalar_closure_grid_gap']:.1e}")
 
 # %%
 display(Markdown(rf"""
@@ -996,8 +1192,10 @@ stoichiometry, the solver returns $p_0/p = {JK['jackson_p0_nu2']:.5f}$ against J
 $\sqrt{{2}}$; the worst departure over $\nu_B = 1, 2, 3, 4$ is
 {JK['jackson_sqrt_nu_worst']:.1e}. Extrapolated to zero cell size that departure is
 the finite Knudsen number of the run: $\mathrm{{Kn}}$ times the departure is
-{JK['jackson_dev_times_kn']:.4f}, so the centre pressure falls short of
-$\sqrt{{2}}$ by $1/(2\,\mathrm{{Kn}})$, and the departure falls as
+{JK['jackson_dev_times_kn']:.4f}, so at large $\mathrm{{Kn}}$ the centre pressure falls
+short of $\sqrt{{2}}$ by the fraction $1/(2\,\mathrm{{Kn}})$ of it (for
+$\nu_B = 2, 3, 4$ by the fraction $(\nu_B-1)/(2\,\mathrm{{Kn}})$ of $\sqrt{{\nu_B}}$,
+to within 1e-3 of itself), and the departure falls as
 $\mathrm{{Kn}}^{{{JK['jackson_kn_rate']:.3f}}}$ between $10^4$ and $10^6$. Pushing $\phi$
 from 60 to 200 changes the extrapolated departure by
 {JK['jackson_phi_effect']:.0e} of itself: conversion is complete at $\phi = 60$.
@@ -1014,13 +1212,26 @@ at $\mathrm{{Kn}} = 10^4$.
 **So $\sqrt{{\nu_B}}$ is a free-molecule result**, and quoting it for a
 bulk-controlled pellet overstates the internal pressure by a factor approaching
 $\sqrt{{\nu_B}}$ itself.
+
+**The closure without drift that takes the diagonal of $[B^e]$ gives $\sqrt{{\nu_B}}$ at
+every Knudsen number** (pure $A$ outside, full conversion, $M_A = \nu_B M_B$): dividing its
+two flux laws gives $c_B + c_B^2/(2\mathrm{{Kn}}) = \sqrt{{\nu_B}} + \nu_B/(2\mathrm{{Kn}})$ in the
+centre, with root $c_B = \sqrt{{\nu_B}}$. That is right in the Knudsen limit
+({SP['p0_scalar_closure_knudsen']:.4f} at $\mathrm{{Kn}} = 10^4$) and wrong at
+$\mathrm{{Kn}} = 1$, where the matrix gives {SP['p0_matrix_kn1']:.4f}. The grid-free route
+(`scalar_closure_centre`, the integral of the two flux laws) gives
+{SP['p0_scalar_closure_kn1']:.4f} at $\mathrm{{Kn}} = 1$; the finite-volume closure
+approaches it from above as the grid is refined (printed above for 200, 400, 800 and 1600
+cells) and is within {SG['p0_scalar_closure_grid_gap']:.0e} of it on the finest.
 """))
 
 # %% [markdown]
 # ### 4. What the viscous term is worth
 #
-# The review, on p. 893: "neglect of the viscous flow contribution … is not very
-# serious; this result is typical (Haynes, 1978)". It does not say how serious.
+# The review, on p. 893, calls neglect of the viscous term "not very serious" for the
+# effective diffusivity of hydrogen in a reforming pellet, where its Fig. 55 shows
+# a change of up to about 45 % (read by eye, about ± 2 × 10⁻⁸ m²/s on each value). The quantity below is another one, the
+# pressure in the centre of a pellet.
 #
 # The viscous term enters eq. (101) as
 # $\alpha'_i x_i (\mathrm{D}_{\rm visc}/\mathrm{D}^e_{iM})\nabla p/RT$, so the
@@ -1031,12 +1242,14 @@ $\sqrt{{\nu_B}}$ itself.
 # $$
 # \frac{\mathrm{D}_{\rm visc}}{\mathrm{D}^e_{iM}}
 # = \frac{c_t B_0 RT/\eta}{(\varepsilon/\tau)(d_0/3)\bar v_i}
-# = \frac{3\,p\,d_0}{32\,\eta\,\bar v_i}\cdot\frac{\tau}{\varepsilon},
+# = \frac{3\,p\,d_0}{32\,\eta\,\bar v_i},
 # \qquad \bar v_i = \sqrt{\frac{8RT}{\pi M_i}} .
 # $$
 #
-# Linear in pore size and in pressure. That is the screening rule, and it makes
-# the review's remark checkable.
+# Linear in pore size and in pressure. For a porous medium eq. (91) carries the same
+# factor as eq. (85), $B_0 = (\varepsilon/\tau)\,d_0^2/32$, because both fluxes are per
+# total area; it cancels from the group. The test is a bundle of pores with
+# $\varepsilon/\tau = 0.1$: it has to carry 0.1 times the flux of one pore.
 #
 # **But it cannot be swept on its own.** The pellet's other dimensionless group,
 # $\mathrm{Kn} = \mathrm{D}^e_{ij}/\mathrm{D}^e_{iM}$, is *also* a function of
@@ -1047,21 +1260,22 @@ $\sqrt{{\nu_B}}$ itself.
 # both follow, and the cost of not doing that is measured at the end.
 
 # %%
-ETA_GAS = 2.0e-5                # Pa s, a representative gas viscosity, not from the
-                                # review; it enters only this group
+ETA_GAS = 2.0e-5                # Pa s, an assumed viscosity, about twice that of hydrogen,
+                                # not from the review; it enters only this group
+ETA_H2 = 0.9e-5                 # Pa s, hydrogen near 35 C (kinetic theory), for one comparison
 
 
 def d_visc_over_diM(d0, pois_den=POIS_DEN, kn_den=KN_DEN, p=P_ATM, T=T_REV, eta=ETA_GAS):
     """eq. (106) over eq. (85), with eq. (91) for B_0; one value per species."""
     ct = p / (RGAS * T)
-    B0 = d0 ** 2 / pois_den
+    B0 = EPS_TAU * d0 ** 2 / pois_den
     return (ct * B0 * RGAS * T / eta) / knudsen_D(d0, T, MOLAR, EPS_TAU, kn_den, KN_EXP)
 
 
 def d_visc_closed(d0, p=P_ATM, T=T_REV, eta=ETA_GAS):
-    """The same group written out: 3 p d_0 / (32 eta v_bar_i) * tau/eps."""
+    """The same group written out: 3 p d_0 / (32 eta v_bar_i)."""
     vbar = np.sqrt(8 * RGAS * T / (np.pi * MOLAR))
-    return (KN_DEN * p * d0) / (POIS_DEN * eta * vbar) / EPS_TAU
+    return (KN_DEN * p * d0) / (POIS_DEN * eta * vbar)
 
 
 def visc_group_study(pois_den=POIS_DEN, kn_den=KN_DEN):
@@ -1075,7 +1289,24 @@ def visc_group_study(pois_den=POIS_DEN, kn_den=KN_DEN):
             "kn_1nm": float(kn_of(1e-9, 0, kn_den)), "kn_1um": float(kn_of(1e-6, 0, kn_den))}
 
 
+def bundle_study(eps_tau=0.1, b0_factor=None):
+    """Pressure-driven H2 flux of a bundle with eps/tau over eps/tau times one pore's flux."""
+    b0_factor = eps_tau if b0_factor is None else b0_factor
+
+    def flux(d0, et, bf):
+        ends = (dirichlet([CT0]), dirichlet([0.9 * CT0]))
+        m = DustyGas(50, 1e-3, np.zeros((1, 1)), knudsen_D(d0, T_REV, MOLAR[:1], et, KN_DEN, KN_EXP),
+                     T_REV, eps_tau=et, bc=ends, B0=bf * d0 ** 2 / POIS_DEN, eta=ETA_GAS)
+        return m.flux(m.solve(np.linspace(CT0, 0.9 * CT0, 50).reshape(-1, 1)))[25, 0]
+
+    r = [flux(d, eps_tau, b0_factor) / (eps_tau * flux(d, 1.0, 1.0)) for d in (1e-7, 1e-6, 1e-5)]
+    return {"bundle_flux_dev": max(abs(v - 1.0) for v in r), "_r": r}
+
+
 VG = visc_group_study()
+BU = bundle_study()
+print(f"bundle with eps/tau = 0.1 carries 0.1 times the flux of one pore to within 1e-10: "
+      f"{BU['bundle_flux_dev'] < 1e-10}\n")
 print(f"{'d_0':>10}  " + "  ".join(f"D_visc/D^e_iM ({s})" for s in SPEC))
 for d in [1e-9, 1e-8, 1e-7, 1e-6, 1e-5]:
     print(f"{d*1e9:9.1f}nm  " + "  ".join(f"{x:18.4e}" for x in d_visc_over_diM(d)))
@@ -1085,9 +1316,6 @@ print(f"\nclosed form 3 p d_0/(32 eta v_bar) reproduces the assembled group to "
 # %%
 # One variable, d_0: Kn and D_visc/D^e_AM both follow it (A = H2, B its product).
 VISC_D0 = 10.0 ** np.arange(-9.0, -3.9, 0.25)     # 1 nm to 100 um, quarter decades
-LADDER = (200, 400, 800)
-
-
 def relief(d0, n_cell=200, pois_den=POIS_DEN, kn_den=KN_DEN, frozen_kn=None, **kw):
     """Relative change of p_0/p when the viscous term is kept, A -> 2B, phi = 60."""
     kn = float(kn_of(d0, 0, kn_den)) if frozen_kn is None else frozen_kn
@@ -1125,7 +1353,31 @@ def viscous_study(**kw):
             "_scan": scan}
 
 
+HEAVY = dict(molar=MOLAR[2], d_ab=D_PAIR[(1, 2)])   # a second gas A: 44 g/mol, D(N2-CO2)
+
+
+def path_visc_study(pois_den=POIS_DEN, kn_den=KN_DEN):
+    """Viscous relief by the composition route: share of the rise, a heavier gas, and the
+    largest change of hydrogen with its own viscosity."""
+    def both(d0, molar=MOLAR[0], d_ab=D_PAIR[(0, 1)], eta=ETA_GAS):
+        dm = knudsen_D(d0, T_REV, molar, EPS_TAU, kn_den, KN_EXP)
+        dv = P_ATM * EPS_TAU * d0 ** 2 / (pois_den * eta) / dm
+        a, b = (pellet_centre(2.0, EPS_TAU * d_ab / dm, dvisc=v).sum() for v in (0.0, dv))
+        return (a - b) / (a - 1.0), 1.0 - b / a
+
+    opt = minimize_scalar(lambda l: -both(10 ** l, **HEAVY)[1], bounds=(-8.0, -5.0),
+                          method="bounded", options={"xatol": 1e-4})
+    opt_h2 = minimize_scalar(lambda l: -both(10 ** l, eta=ETA_H2)[1], bounds=(-8.0, -5.0),
+                             method="bounded", options={"xatol": 1e-4})
+    return {"viscous_relief_hydrogen_own_viscosity_max": -opt_h2.fun,
+            "viscous_share_of_rise_1um": both(1e-6)[0], "viscous_share_of_rise_10um": both(1e-5)[0],
+            "viscous_share_of_rise_100um": both(1e-4)[0], "viscous_relief_heavy_gas_max": -opt.fun,
+            "viscous_composition_route_gap": abs(both(1e-6)[1] / VS["viscous_relief_1um_pore"] - 1),
+            "_heavy_d0": 10 ** opt.x, "_h2_d0": 10 ** opt_h2.x}
+
+
 VS = viscous_study()
+PV = path_visc_study()
 print("A -> 2B, pure A at the surface, Kn and the viscous group both set by d_0 (200 cells):")
 print(f"{'d_0':>11} {'Kn':>10} {'D_visc/D^e_AM':>14} {'p_0/p no visc':>14} "
       f"{'p_0/p visc':>12} {'change':>10}")
@@ -1135,6 +1387,13 @@ print(f"\nextrapolated to zero cell size: {VS['viscous_relief_1nm_pore']:.3%} at
       f"{VS['viscous_relief_1um_pore']:.3%} at 1 um; largest "
       f"{VS['viscous_relief_worst_over_pore_sizes']:.3%} at d_0 = "
       f"{VS['viscous_relief_worst_d0_nm']:.0f} nm (Kn = {VS['viscous_relief_worst_at_kn']:.3f})")
+print(f"share of the rise p_0/p - 1 that viscous flow removes: "
+      f"{PV['viscous_share_of_rise_1um']:.1%} at 1 um, {PV['viscous_share_of_rise_10um']:.1%} at 10 um, "
+      f"{PV['viscous_share_of_rise_100um']:.1%} at 100 um")
+print(f"hydrogen with eta = {ETA_H2:.1e} Pa s: largest change "
+      f"{PV['viscous_relief_hydrogen_own_viscosity_max']:.2%} at d_0 = {PV['_h2_d0'] * 1e9:.0f} nm")
+print(f"gas of 44 g/mol: largest change {PV['viscous_relief_heavy_gas_max']:.2%} at d_0 = "
+      f"{PV['_heavy_d0'] * 1e9:.0f} nm")
 print(f"Kn frozen at {KN_HI:g} with the 1 um viscous group: "
       f"{VS['viscous_relief_fixed_kn_artefact']:.2%}")
 
@@ -1154,8 +1413,10 @@ axes[1].semilogx(d0n, [100 * abs(s[0]) for s in VS["_scan"]], "o-", lw=2, color=
 axes[1].axvline(VS["viscous_relief_worst_d0_nm"], color="C3", ls="--", lw=1.5)
 axes[1].set_xlabel(r"pore diameter $d_0$ / nm")
 axes[1].set_ylabel(r"change in $p_0/p$ when viscous flow is kept / %")
-axes[1].set_title("Viscous flow bleeds off under a percent, at every pore size\n"
-                  r"($A\rightarrow 2B$, H$_2$/$B$ at 1 atm, $\phi = 60$)")
+axes[1].set_title(f"Viscous flow lowers p$_0$ by at most {VS['viscous_relief_worst_over_pore_sizes']:.2%},\n"
+                  "but removes most of the rise in a large pore\n"
+                  r"($A\rightarrow 2B$, H$_2$/$B$ at 1 atm, $\phi = 60$, "
+                  rf"$\eta = {ETA_GAS * 1e5:.0f}\times10^{{-5}}$ Pa s)")
 plt.tight_layout(); plt.show()
 
 # %%
@@ -1175,13 +1436,27 @@ size). Over the whole range 1 nm to 100 µm the change is largest at
 {VS['viscous_relief_worst_at_kn']:.2f}$, and is **{VS['viscous_relief_worst_over_pore_sizes']:.2%}**
 there.
 
-**So "not very serious" holds at every pore size, not just for catalysts**, the
-opposite of what a fixed-Kn sweep suggests. The reason is visible in the left
-panel: the reaction-generated pressure rise that viscous flow could bleed off is
-itself a Knudsen effect. In a small pore there is a large rise but almost no
-viscous conductance; in a large pore there is plenty of viscous conductance but
-almost nothing to relieve. The two factors multiply to a bounded, non-monotonic
-curve.
+**So for this gas and this assumed viscosity the centre pressure changes by at most
+{VS['viscous_relief_worst_over_pore_sizes']:.2%} at any pore size from 1 nm to 100 µm,
+but the pressure rise does not.** Viscous flow removes
+{PV['viscous_share_of_rise_1um']:.0%} of the rise at 1 µm,
+{PV['viscous_share_of_rise_10um']:.0%} at 10 µm and
+{PV['viscous_share_of_rise_100um']:.0%} at 100 µm. The change of $p_0$ stays small
+because the rise is itself a Knudsen effect: a small pore has a large rise and almost no
+viscous conductance, a large pore has the conductance and little rise left. These shares
+come from the composition route, which has no grid; its change of $p_0$ at 1 µm agrees
+with the extrapolated one to within 1e-3 of itself (here
+{PV['viscous_composition_route_gap']:.0e}).
+
+**How large the change gets depends on the gas and its viscosity.** The numbers above are
+for hydrogen with an assumed viscosity of {ETA_GAS * 1e5:.0f} × 10⁻⁵ Pa s, about twice that of
+hydrogen, and $\nu_B = 2$. With {ETA_H2 * 1e5:.1f} × 10⁻⁵ Pa s the largest change is
+{PV['viscous_relief_hydrogen_own_viscosity_max']:.1%}, at {PV['_h2_d0'] * 1e9:.0f} nm. The size is set by
+$(9/32)\,p\mathrm{{D}}_{{AB}}/(\eta\bar v_A^2)$, the product of the two groups, which
+contains neither the pore size nor, since $\mathrm{{D}}_{{AB}} \propto 1/p$, the pressure:
+{VG['kn_1um'] * VG['visc_group_1um']:.3f} here. For a gas of 44 g/mol with a pair
+diffusivity of {HEAVY['d_ab']:.2e} m²/s and the same viscosity the largest change is
+{PV['viscous_relief_heavy_gas_max']:.1%}, at {PV['_heavy_d0'] * 1e9:.0f} nm.
 
 Freezing $\mathrm{{Kn}}$ at $10^4$, a free-molecule pellet, while dialling the
 viscous group to its 1 µm value gives {VS['viscous_relief_fixed_kn_artefact']:.1%},
@@ -1298,7 +1573,7 @@ the Knudsen term leaves $[B^e]$ singular and the solve without an answer.
 
 # %%
 D0_103, L_103 = 1e-7, 1e-3
-B0_103 = D0_103 ** 2 / POIS_DEN                       # eq. (91)
+B0_103 = EPS_TAU * D0_103 ** 2 / POIS_DEN             # eq. (91) times eps/tau
 CA_103, CB_103 = CT0, 0.9 * CT0
 
 
@@ -1578,7 +1853,8 @@ STUDIES = {"bmatrix": BM, "transcription": TR, "inert": IN, "window_1mm": UW,
            "threshold": TH, "equal_end": EQ, "window": WN, "grid_spread": GS,
            "jackson": JK, "visc_group": VG, "viscous": VS, "collocation": V1,
            "eq103": V2, "graham": V3, "prefactor": PF, "v4": V4, "eq109": V5,
-           "exponents": V6}
+           "exponents": V6, "drift": DR, "drift_window": DW, "jackson_nu": JN,
+           "scalar_pressure": SP, "scalar_grid": SG, "bundle": BU, "path_visc": PV}
 ALL = {k: v for s in STUDIES.values() for k, v in s.items() if not k.startswith("_")}
 BOUNDS = {
     "bmatrix_wall_free_null_vector": dict(max=1e-14, basis="identity",
@@ -1588,7 +1864,20 @@ BOUNDS = {
     "bmatrix_column_dominance_margin": dict(min=1e-3, basis="chosen",
         note="column sum over B_jj is positive by eq. (87); 1e-3 lies far below every draw"),
     "inert_scalar_closure_variation": dict(max=1e-12, basis="identity",
-        note="zero flux and a finite positive D_C force a flat profile"),
+        note="zero flux and a finite positive D_C without drift force a flat profile"),
+    "inert_drift_gap_equal_pairs": dict(max=1e-9, basis="identity",
+        note="with equal pair diffusivities eq. (82) is one diffusivity per species plus drift"),
+    "p0_drift_gap_equal_pairs": dict(max=1e-9, basis="identity",
+        note="the same identity, centre pressure of the pure-A pellet at Kn = 1"),
+    "inert_composition_route_gap": dict(max=5e-3, basis="chosen",
+        note="discretisation error of the 200-cell pellet at phi = 20 against the grid-free "
+             "route at full conversion; largest at Kn = 0.1, 6e-5 there on 800 cells"),
+    "jackson_general_nu_dev": dict(max=1e-3, basis="theory",
+        note="Kn times the relative departure is -(nu_B - 1)/2 to first order in 1/Kn; Kn = 1e4"),
+    "bundle_flux_dev": dict(max=1e-10, basis="identity",
+        note="eps/tau multiplies the Knudsen and the viscous term alike"),
+    "viscous_composition_route_gap": dict(max=1e-3, basis="chosen",
+        note="extrapolated finite-volume change of p_0 at 1 um against the grid-free route"),
     "inert_flux_ratio": dict(max=1e-10, basis="tolerance",
         note="the inert's flux vanishes by conservation; the gap is the Newton tolerance"),
     "jackson_kn_rate": dict(min=-1.01, max=-0.99, basis="theory",
@@ -1631,6 +1920,9 @@ BOUNDS = {
              "kernels (2.2e-3 of itself) is too large for a value claim: held to a band"),
     "maxwell_stefan_tol_effect": dict(max=0.02, basis="tolerance",
         note="tenfold tighter Newton tolerance at 1 mm, relative to the departure"),
+    "p0_scalar_closure_grid_gap": dict(max=1e-4, basis="chosen",
+        note="finite-volume closure on 1600 cells against the grid-free route at Kn = 1, phi = 60; "
+             "the ladder 200, 400, 800, 1600 is printed, and 200 cells would give 9e-3"),
     "eq109_collapse_worst": dict(max=1e-10, basis="identity",
         note="2x2 inversion against eq. (109), face by face"),
 }
@@ -1702,6 +1994,20 @@ ROWS = [
     ("scalar closure: collocation and grid", collocation_study, dict(scalar=True)),
     ("scalar closure: equal end compositions", equal_end_study, dict(scalar=True)),
     ("inert contrast run with the full matrix", inert_study, dict(contrast_scalar=False)),
+    ("closure without drift in place of the one with drift: inert and pure-A pellets",
+     drift_study, dict(contrast=True)),
+    ("eq. (87) off-diagonals x 0.9: scalar form with drift against the matrix", drift_study, SIGN),
+    ("matrix in place of the scalar form with drift: uphill window at 10 nm",
+     drift_window_study, dict(scalar=False)),
+    ("matrix in place of the closure without drift: centre pressure",
+     scalar_pressure_study, dict(contrast=False)),
+    ("eq. (87) off-diagonals x 0.9: centre pressure at Kn = 1", scalar_pressure_study, SIGN),
+    ("closure without drift on 200 cells in place of 1600: gap from the grid-free route",
+     scalar_grid_study, dict(n_fine=200)),
+    ("M_B/M_A = 1 (mass not conserved): departure for nu_B = 2, 3, 4", jackson_nu_study,
+     dict(mass_ratio=1.0)),
+    ("B0 without the factor eps/tau: flux of a bundle", bundle_study, dict(b0_factor=1.0)),
+    ("eq. (91) 32 -> 8: composition route", path_visc_study, dict(pois_den=8.0)),
     ("inert consumed at 1 % of the rate of A", inert_study, dict(sink_extra=0.01)),
     ("D_ji = 2 D_ij in the symbolic sum", transcription_study, dict(asym=2)),
     ("interior face composition from the left cell: collocation and grid",
@@ -1729,7 +2035,9 @@ BASE = {bmatrix_study: BM, transcription_study: TR, inert_study: IN,
         window_study: WN, grid_spread_study: GS, jackson_study: JK,
         visc_group_study: VG, viscous_study: VS, collocation_study: V1,
         eq103_study: V2, graham_study: V3, prefactor_study: PF, v4_study: V4,
-        eq109_study: V5, exponent_study: V6}       # each study's baseline result
+        eq109_study: V5, exponent_study: V6, drift_study: DR, drift_window_study: DW,
+        jackson_nu_study: JN, scalar_pressure_study: SP, scalar_grid_study: SG, bundle_study: BU,
+        path_visc_study: PV}                       # each study's baseline result
 claims.define_rows([r[0] for r in ROWS])
 BREAK = []
 for row, fn, kw in ROWS:
@@ -1762,9 +2070,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # %% [markdown]
 # ## What pymrm adds
 #
-# The review states the dusty gas model completely and then stops: it prints
-# eqs. (82) to (87) and (98) to (110), shows one figure of computed fluxes, and makes
-# four claims in words that it does not quantify. pymrm supplies the transport
+# The review states the dusty gas model completely: it prints eqs. (82) to (87) and (98)
+# to (110), and shows computed fluxes in two figures (Fig. 44, with measurements, and
+# Fig. 45, against pore size). pymrm supplies the transport
 # skeleton of the $n$-component solver (`construct_grad`, `construct_div`,
 # `construct_boundary_value_matrices` for the face compositions, `NumJac` with a
 # cell-and-species stencil, `newton`) and `pymrm.checks` for the root scans and the
@@ -1775,20 +2083,25 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   an independent collocation solution of the same equations that shares no
 #   transport code, and against the review's own eqs. (103), (105), (107) and
 #   `A4.4`'s eq. (109).
-# - **"Not very serious" (Haynes 1978), quantified.** The screening group
+# - **The viscous term's effect on the pellet pressure, computed.** The screening group
 #   $\mathrm{D}_{\rm visc}/\mathrm{D}^e_{iM} = 3pd_0/(32\eta\bar v_i)$ cannot be
 #   swept alone, because eq. (85) makes the Knudsen number a function of the same
 #   $d_0$. Tying both to $d_0$, viscous flow changes the pellet-centre pressure by
-#   under a percent at every pore size from 1 nm to 100 µm; freezing Kn instead
+#   0.64 % at the largest, from 1 nm to 100 µm, for hydrogen with an assumed viscosity of
+#   2 × 10⁻⁵ Pa s, about twice that of hydrogen, and $\nu_B = 2$ (about 2 % for a gas of
+#   44 g/mol), although it
+#   removes 69 % of the pressure rise in a 10 µm pore; freezing Kn instead
 #   overstates the 1 µm figure about elevenfold.
 # - **Kaza & Jackson's uphill diffusion, given the right axis**: the threshold
 #   pore diameter depends on composition, and what pore size controls is the width
 #   of the composition window, nearly proportional to $d_0$.
 # - **Jackson's $p_0 = \sqrt{\nu_B}\,p$, given its preconditions**, as the corner
-#   case of a closed form the solver reproduces, with the departure at finite Kn
-#   measured as $1/(2\,\mathrm{Kn})$.
-# - **A demonstration that a scalar diffusivity is not merely inaccurate**: the inert
-#   species in a reacting pellet.
+#   case of a closed form the solver reproduces, with the relative departure at large
+#   Kn, $(\nu_B-1)/(2\,\mathrm{Kn})$, measured for $\nu_B = 2, 3, 4$.
+# - **What a scalar diffusivity misses, with and without drift**: the inert species in a
+#   reacting pellet. Without drift its profile is flat; with $N_i - x_i N_t$ in the molecular
+#   resistance it is right for
+#   equal pair diffusivities and can have the wrong sign for unequal ones.
 #
 # What this page does **not** do: it compares nothing with a measurement (data tier
 # 6). It does not treat surface diffusion, pore-size distributions, viscous
@@ -1809,7 +2122,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # | slab / cylinder / sphere | `geom` in `DustyGas` (`construct_div`'s `nu`) |
 # | boundary conditions | `SYMMETRY`, `dirichlet`, both on the outward normal |
 # | the reaction | `sink` and `kvol` in `DustyGas` |
-# | viscous flow on or off | `B0` (eq. 91 gives $d_0^2/32$), `eta`, `alpha` |
+# | viscous flow on or off | `B0` ($(\varepsilon/\tau)\,d_0^2/32$: eq. 91 times the factor of eq. 85), `eta`, `alpha` |
 #
 # **The reusable pattern.** `DustyGas.flux` is a *constitutive closure that solves
 # a small dense linear system at every face* (`np.linalg.solve` on a stacked
@@ -1825,7 +2138,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **A screening rule that falls out, and a trap inside it.** Before reaching for
 # the full matrix, form two ratios: $\mathrm{Kn} = \mathrm{D}^e_{ij}/\mathrm{D}^e_{iM}$
 # and $3pd_0/(32\eta\bar v_i)$. If the first is small the species are strongly
-# coupled and a scalar diffusivity will mislead; the second says how much viscous
+# coupled, and a law without drift misleads unless the total flux is zero and all pair
+# diffusivities are equal; the form `scalar="drift"`, with $N_i - x_i N_t$ in the
+# molecular resistance, is exact only if all pair diffusivities are equal. The second says how much viscous
 # conductance the pore has. **They are not independent**: the first is inverse-linear
 # in $d_0$ and the second linear, so a sweep that holds one fixed while varying the
 # other describes no pore that exists. If two dimensionless groups share a physical
@@ -1852,7 +2167,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   eqs. (85), (99) to (101), cited by the review with attribution and cited here
 #   through it.
 # - Kaza, K. R. & Jackson, R. (1980), on uphill diffusion in a catalyst particle;
-#   Haynes (1978), on the size of the viscous contribution; Remick, R. R. &
+#   Haynes (1978), on the size of the viscous contribution; Schnitzlein, K. &
+#   Hofmann, H. (1988), the source of the review's Fig. 55; Remick, R. R. &
 #   Geankoplis, C. J. (1974), the source of the review's Fig. 44 measurements.
 #   Cited through the review's sentences about them; no result here is attributed
 #   to any of them.

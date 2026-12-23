@@ -9,11 +9,13 @@ pellet (slab, cylinder or sphere by ``geom``, ``A -> nu_B B`` first order in A).
 
 Two independent routes that use no pymrm operator: ``capillary_bvp`` (eq. 82
 as an ODE system with the fluxes as unknown parameters) and ``ms_bvp``
-(Maxwell-Stefan without the wall term, closed by Graham's law).
+(Maxwell-Stefan without the wall term, closed by Graham's law). A third,
+``pellet_centre``, gives the centre of a fully converted pellet by integration
+over the composition, with no grid in space.
 """
 import numpy as np
 import scipy.sparse as sps
-from scipy.integrate import solve_bvp
+from scipy.integrate import solve_bvp, solve_ivp
 from pymrm import (NumJac, construct_boundary_value_matrices, construct_div,
                    construct_grad, newton)
 
@@ -113,7 +115,9 @@ class DustyGas:
     alpha : array_like, optional
         Viscous selectivities ``alpha'_i`` of eq. (101); 1 by default.
     B0, eta : float
-        Viscous permeability (eq. 91) and viscosity; ``B0 = 0`` drops the term.
+        Viscous permeability and viscosity; ``B0 = 0`` drops the term. Fluxes
+        are per total area, so a porous medium takes ``eps_tau * d0**2 / 32``:
+        eq. (91), which is one straight pore, times the factor of eq. (85).
     sink, kvol : array_like, float
         Stoichiometric sink per species and rate constant of a reaction first
         order in species 0.
@@ -121,8 +125,12 @@ class DustyGas:
         Sign of the off-diagonal elements of eq. (87); the printed value is -1.
     knudsen : bool
         Keep the wall term ``1/D^e_iM``.
-    scalar : bool
-        Replace ``[B^e]^-1`` by the inverse of its diagonal (a scalar closure).
+    scalar : bool or "drift"
+        ``True`` replaces ``[B^e]^-1`` by the inverse of its diagonal, a scalar
+        closure without drift. ``"drift"`` is the mixture-averaged closure
+        ``N_i (1/D^e_iM + 1/D_im) = -grad c_i + x_i N_t / D_im`` with
+        ``1/D_im = sum_{k != i} (x_k/D^e_ik) / (1 - x_i)``, exact when all pair
+        diffusivities are equal.
     face_rule : {"mean", "left"}
         Interior face composition: arithmetic mean of the neighbours, or the
         left cell (first order).
@@ -191,6 +199,13 @@ class DustyGas:
             d_visc = ct * self.B0 * RGAS * self.T / self.eta          # eq. (106)
             rhs = rhs + (self.alpha[None, :] * (cf / ct[:, None]) * d_visc[:, None]
                          * self.inv_iM[None, :] * g.sum(axis=1)[:, None])
+        if self.scalar == "drift":
+            others = cf @ (1.0 - np.eye(self.n))                      # c_t (1 - x_i)
+            inv_im = (cf @ self.inv_ij) * cf.sum(axis=1)[:, None] / others
+            d_i = 1.0 / (self.inv_iM[None, :] + inv_im)
+            drift = d_i * inv_im * cf / cf.sum(axis=1)[:, None]       # factor of N_t
+            n_t = -(d_i * rhs).sum(axis=1) / (1.0 - drift.sum(axis=1))
+            return -d_i * rhs + drift * n_t[:, None]
         B = self.b_matrix(cf)
         if self.scalar:
             return -rhs / np.diagonal(B, axis1=1, axis2=2)
@@ -264,7 +279,7 @@ def capillary(d0, xa, xb, *, molar, dij_ct, T, p, L, n_cell=100, eps_tau=1.0, kn
 
 
 def pellet(nu_b, kn, phi, x_as=1.0, mass_ratio=None, n_cell=200, dvisc=0.0, n_extra=0,
-           x_extra=0.0, geom=2, mass_exp=-0.5, sink_extra=0.0, **kw):
+           x_extra=0.0, geom=2, mass_exp=-0.5, sink_extra=0.0, pair_rel=None, **kw):
     """Dimensionless pellet, ``A -> nu_B B`` first order in A.
 
     ``D^e_AM = 1``, ``D^e_ij = kn`` (so Kn = kn), surface total concentration 1,
@@ -273,6 +288,9 @@ def pellet(nu_b, kn, phi, x_as=1.0, mass_ratio=None, n_cell=200, dvisc=0.0, n_ex
     by eq. (85), with ``M_B/M_A = 1/nu_B`` (mass conserved) by default. Inert
     species (``n_extra``, mole fraction ``x_extra`` at the surface) have the
     molar mass of A; ``sink_extra`` consumes them with A, for a defect row.
+    ``pair_rel`` is a symmetric ``(n, n)`` array of factors on the pair
+    diffusivities, all 1 by default. ``D_ij c_t`` is constant, so ``D^e_ij``
+    follows the local pressure and ``kn`` is its value at the surface.
 
     Returns
     -------
@@ -282,7 +300,7 @@ def pellet(nu_b, kn, phi, x_as=1.0, mass_ratio=None, n_cell=200, dvisc=0.0, n_ex
     mr = (1.0 / nu_b) if mass_ratio is None else mass_ratio
     n = 2 + n_extra
     diM = np.array([1.0, mr ** mass_exp] + [1.0] * n_extra)
-    dij = np.full((n, n), float(kn))
+    dij = np.full((n, n), float(kn)) * (1.0 if pair_rel is None else np.asarray(pair_rel, float))
     np.fill_diagonal(dij, 0.0)
     cs = np.maximum(np.array([x_as, 1.0 - x_as - n_extra * x_extra] + [x_extra] * n_extra), 1e-12)
     sink = np.array([1.0, -nu_b] + [sink_extra] * n_extra)
@@ -294,6 +312,72 @@ def pellet(nu_b, kn, phi, x_as=1.0, mass_ratio=None, n_cell=200, dvisc=0.0, n_ex
         m.kvol = f ** 2
         c = m.solve(c)
     return m, c
+
+
+def pellet_centre(nu_b, kn, x_as=1.0, x_extra=0.0, mass_ratio=None, dvisc=0.0, pair_rel=None,
+                  mass_exp=-0.5):
+    """Centre of a fully converted pellet, by integration over the composition.
+
+    With ``N_B = -nu_B N_A`` and an inert at rest, eq. (101) divided by its own
+    first component gives ``dc_j/dc_A`` without a length, a rate or a geometry;
+    it is integrated from the surface to ``c_A = 0``. Same scaling and arguments
+    as ``pellet``, with one inert species. Uses no pymrm operator.
+
+    Returns
+    -------
+    numpy.ndarray
+        Centre concentrations of A, B and the inert; the surface total is 1.
+    """
+    mr = (1.0 / nu_b) if mass_ratio is None else mass_ratio
+    flux = np.array([1.0, -nu_b, 0.0])
+    inv_m = 1.0 / np.array([1.0, mr ** mass_exp, 1.0])
+    rel = np.ones((3, 3)) if pair_rel is None else np.array(pair_rel, float)
+    np.fill_diagonal(rel, np.inf)
+    inv = 1.0 / (kn * rel)                                # 1/(D^e_ij c_t); zero on the diagonal
+
+    def slope(s, y):
+        c = np.array([x_as * (1.0 - s), y[0], y[1]])
+        fric = flux * (inv @ c) - c * (inv @ flux) + flux * inv_m         # rhs of eq. (101)
+        total = -fric.sum() / (1.0 + dvisc * (c * inv_m).sum())           # eq. (105)
+        g = -fric - c * dvisc * inv_m * total
+        return -x_as * g[1:] / g[0]
+
+    sol = solve_ivp(slope, (0.0, 1.0), [1.0 - x_as - x_extra, x_extra], method="DOP853",
+                    rtol=1e-11, atol=1e-13)
+    if not sol.success:
+        raise RuntimeError(f"composition route failed: {sol.message}")
+    return np.array([0.0, sol.y[0, -1], sol.y[1, -1]])
+
+
+def scalar_closure_centre(nu_b, kn, mass_ratio=None, mass_exp=-0.5):
+    """Centre pressure of the closure without drift in a fully converted pellet, grid-free.
+
+    Pure A at the surface, ``N_B = -nu_B N_A``, ``c_A = 0`` in the centre, scaling
+    of ``pellet``. The closure is ``N_i = -grad c_i / d_i`` with ``d_i`` the
+    diagonal of ``[B^e]``: ``d_A = 1/D^e_AM + c_B/kn`` and
+    ``d_B = 1/D^e_BM + c_A/kn``. Dividing the two flux laws removes length, rate
+    and geometry: ``d_A dc_B = -nu_B d_B dc_A``, which integrates from the surface
+    (``c_A = 1``, ``c_B = 0``) to the centre as
+    ``c_B/D_AM + c_B**2/(2 kn) = nu_B (1/D_BM + 1/(2 kn))``. Uses no pymrm operator.
+
+    Parameters
+    ----------
+    nu_b, kn : float
+        Stoichiometric coefficient of B and the Knudsen number of the pellet.
+    mass_ratio : float, optional
+        ``M_B/M_A``; ``1/nu_b`` (mass conserved) by default.
+    mass_exp : float
+        Exponent of eq. (85): ``D^e_BM/D^e_AM = mass_ratio**mass_exp``.
+
+    Returns
+    -------
+    float
+        Total concentration in the centre over that at the surface, ``c_B``.
+    """
+    mr = (1.0 / nu_b) if mass_ratio is None else mass_ratio
+    inv_a, inv_b = 1.0, 1.0 / mr ** mass_exp
+    rhs = nu_b * (inv_b + 0.5 / kn)
+    return float((-inv_a + np.sqrt(inv_a ** 2 + 2.0 * rhs / kn)) * kn)
 
 
 def capillary_bvp(d0, xa, xb, *, molar, dij_ct, T, p, L, eps_tau=1.0, kn_den=3.0,
