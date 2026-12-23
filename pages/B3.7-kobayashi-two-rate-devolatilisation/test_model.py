@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -40,3 +42,15 @@ def test_stored_claim():
     """One stored claim: the size at which the yield falls by 0.01."""
     size = M.study_size(M.Config(), None)["c17_size_um"]
     assert abs(size / load_claims(PAGE)["c17_size_um"] - 1) < 1e-4
+
+
+def test_symbols_beyond_the_grid_or_of_an_unknown_coal(monkeypatch):
+    """Both limits of ``Symbols`` raise an error that names what to set."""
+    fig = M.Fig6(*(load_data(f"kobayashi1977-fig6-{n}.csv", page=PAGE) for n in ("curves", "points")))
+    monkeypatch.setattr(M, "history_temperatures", lambda fig, name: {k: M.GRID.nodes for k in fig.keys})
+    M.Symbols(fig)
+    with pytest.raises(ValueError, match="COALS"):
+        M.Symbols(fig, coals=("peat",))
+    monkeypatch.setattr(M, "GRID", M.TimeGrid(0.1, 1000))
+    with pytest.raises(ValueError, match="GRID"):
+        M.Symbols(fig)
