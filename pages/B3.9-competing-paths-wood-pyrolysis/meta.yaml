@@ -33,7 +33,7 @@ reference_read_from:
   note: >
     Read from the page images (journal page = PDF page + 46): Fig. 1 (p. 51), Table 1 (p. 52), Table 2 (p. 58), Fig. 11 (p. 62) and the text of
     pp. 48-49, 51-54, 57-58, 61-62, 64, 66, 68 and 76; also p. 63 (Fig. 13), the reference list, and a search of pp. 47-90 for Broido. The text layer drops the superscript exponents of Tables 1 and 2, so every constant was read
-    from the images. Fig. 2 is cited and not read; of Figs. 3 and 4 only the [97] lines are read, at 550 and 725 K (data/diblasi-2008-fig3-fig4-set97.csv). No PDF and no page image is stored in the repository.
+    from the images. Fig. 2 is cited and not read; of Figs. 3 and 4 only the [97] lines are read, at 550 and 725 K (data/diblasi-2008-fig3-fig4-set97.csv), and the drawn line of [99] is not read. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - citation: "Shafizadeh, F. and Chin, P. P. S. (Ref. 88 of the review)"
@@ -63,7 +63,7 @@ validation:
 adds: >
   pymrm contributes newton for each Crank-Nicolson step of the block-diagonal batch model, find_roots for beta*, T15, the [92] char maximum and the
   k1 = k2 + k3 crossings, and observed_orders for the step ladders. It adds no capability that scipy lacks: the model is linear and a quadrature
-  with the exponential integral solves it exactly. What the page adds to the review is the heating rate beta* of each of the two sets for a linear heat-up, the lower bound of the char yield of the sets with the lowest activation energy on the char path, and what the printed precision allows. That slower heating raises the char predicted with [99] is in the review already, from a particle model with heat transfer (Ref. [180]; p. 76, sizes of 1-2 mm): "char yields of 11-13%" with the Agarwal heat-transfer model, "13-16%" with the Ranz-Marshall correlation and "15-17%" in the slowest case.
+  with the exponential integral solves it exactly. What the page adds to the review is the heating rate beta* of each of the two sets for a linear heat-up, the lower bound of the char yield (a standard property of parallel first-order paths) worked out for the sets with the lowest activation energy on the char path, and what the printed precision allows. That slower heating raises the char predicted with [99] is in the review already, from a particle model with heat transfer (Ref. [180], which uses the constants of [99], p. 66; p. 76, sizes of 1-2 mm): "char yields of 11-13%" with the Agarwal heat-transfer model, "13-16%" with the Ranz-Marshall correlation and "15-17%" in the slowest case.
 
 agreement: >
   No experimental data are compared. The page's functions reproduce the independent check values within each row's tolerance; Di Blasi's printed
