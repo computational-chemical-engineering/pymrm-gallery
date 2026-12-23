@@ -485,11 +485,9 @@
       "note": "definitional: the 95 % point of F(2, 3)"
     },
     "full_model_F_simulated_share": {
-      "kind": "bound",
+      "kind": "value",
       "value": 0.07,
-      "min": 0.05,
-      "max": 0.1,
-      "basis": "chosen",
+      "rtol": 0.1,
       "note": "share of 1000 seeded simulated runs of the two-parameter law with F at least that of the data; standard error 0.008"
     },
     "lsoda_vs_radau_reference": {
@@ -738,7 +736,7 @@
       "9.5521"
     ],
     "full_model_F_simulated_share": [
-      "between 5 and 10 %"
+      "7 %"
     ],
     "lineweaver_printed_axes_nonlinearity_minimax": [
       "31.7 %",
