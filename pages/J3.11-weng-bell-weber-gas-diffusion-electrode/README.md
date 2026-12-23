@@ -5,7 +5,7 @@ The one-dimensional model of Weng, Bell and Weber for the reduction of CO2 to CO
 - **Structures:** `S3`, `S10`, `S7`
 - **Reference:** L.-C. Weng, A. T. Bell and A. Z. Weber, Phys. Chem. Chem. Phys. 20, 16973-16984 (2018), doi `10.1039/c8cp01319e` (journal page = PDF page + 16972). The electronic supplement was not available.
 - **Data:** Figs. 4 to 6 and 9 to 11, DIGITISED: the authors' simulated curves, not measurements, except five measured points in Fig. 4a that are shown without a verdict; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

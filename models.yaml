@@ -8709,7 +8709,8 @@ models:
       of two features: without the reaction of CO2 with hydroxide the planar current has no maximum, but the reversal of the half-loading figure stays; it
       disappears when the pH in the overpotentials is held at the bulk value or when the bicarbonate buffer is switched off.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.11-weng-bell-weber-gas-diffusion-electrode/
     tier: T3
     priority: P2
     structures: [S3, S10, S7]
