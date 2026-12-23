@@ -9990,8 +9990,8 @@ models:
     description: >
       The law N = k (rho/mu)^(2/5) (a_s S)^(3/5) with 0.37 < k < 0.53 follows from Smith and Ewart's
       premises, for particles that grow at the half-radical rate from birth. Counting each particle's
-      radicals from birth lowers both ends of the range, and capture in proportion to particle radius
-      changes the exponents. Also: where half a radical per particle holds in the paper's steady
+      radicals from birth, with mu kept at that rate, lowers both ends of the range (a case treated by
+      Gardon, 1971), and capture in proportion to particle radius changes the exponents. Also: where half a radical per particle holds in the paper's steady
       balance. Tests the derivations; no physical values are printed.
     section: J
     status: published

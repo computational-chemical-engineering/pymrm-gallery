@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -974,6 +974,16 @@
       "value": 0.5663118583529502,
       "rtol": 1e-06
     },
+    "r6_birth_one_lower": {
+      "kind": "value",
+      "value": 0.4017769976456412,
+      "rtol": 1e-06
+    },
+    "r6_birth_excess": {
+      "kind": "value",
+      "value": 0.0847070545973676,
+      "rtol": 1e-06
+    },
     "r6_control_k": {
       "kind": "value",
       "value": 0.37040056032314944,
@@ -1043,11 +1053,11 @@
     "r6_birth_k_upper": [
       "0.400"
     ],
-    "r6_radius_exp_rho": [
-      "0.383"
+    "r6_birth_one_lower": [
+      "0.402"
     ],
-    "r6_radius_exp_aS": [
-      "0.617"
+    "r3_k_upper": [
+      "0.528"
     ]
   },
   "breaks": {
@@ -1490,6 +1500,14 @@
       "a particle grows at mu whatever it holds"
     ],
     "r6_birth_nbar_end": [
+      "PBE inflow off by 50 dv^(1/2) % (grid-dependent)",
+      "a particle grows at mu whatever it holds"
+    ],
+    "r6_birth_one_lower": [
+      "PBE inflow off by 50 dv^(1/2) % (grid-dependent)",
+      "a particle grows at mu whatever it holds"
+    ],
+    "r6_birth_excess": [
       "PBE inflow off by 50 dv^(1/2) % (grid-dependent)",
       "a particle grows at mu whatever it holds"
     ],

@@ -1,16 +1,14 @@
 # J5.6: Smith and Ewart (1948): the particle-number law of emulsion polymerisation and its constant
 
-Smith and Ewart count the latex particles formed while soap micelles last and find
-`N = k (rho/mu)^(2/5) (a_s S)^(3/5)` with `0.37 < k < 0.53`, where `rho` is the rate at
-which radicals form, `mu` the volume growth rate of a particle that holds half a radical
-on average, and `a_s S` the area the soap can cover. **Both ends of that range and the
-exponents follow from the paper's premises, but the range is for particles that grow at
-the half-radical rate from birth.** A new particle starts with one radical and grows
-faster: counting radicals from birth, for instant termination and no escape of radicals,
-lowers the two ends to 0.3045 <!-- claim: r6_birth_k_lower --> and 0.400 <!-- claim: r6_birth_k_upper -->. The exponents change when radicals are caught in
-proportion to particle radius, which the paper expects from diffusion: for micelles of
-`0.15` times the radius of a particle grown for the time scale `t*` of the law, `2/5` and
-`3/5` become 0.383 <!-- claim: r6_radius_exp_rho --> and 0.617 <!-- claim: r6_radius_exp_aS -->.
+In Smith and Ewart's picture a soap micelle that catches a radical becomes a latex particle,
+until the growing particles have taken up all the soap. The number of particles formed per
+volume of water is `N = k (rho/mu)^(2/5) (a_s S)^(3/5)` with `0.37 < k < 0.53`, where `rho` is
+the rate at which radicals form, `mu` the volume growth rate of a particle and `a_s S` the area
+the soap can cover. **Both ends of that range and the exponents follow from the paper's
+premises, one of which is that every particle grows from birth at the rate for half a radical.**
+A new particle holds one radical and grows twice as fast: counting radicals from birth, for
+instant termination and no escape of radicals, gives 0.3045 <!-- claim: r6_birth_k_lower --> to 0.400 <!-- claim: r6_birth_k_upper --> with the same `mu`. With
+`mu` taken at one radical, as in Gardon (1971), that range is 0.402 <!-- claim: r6_birth_one_lower --> to 0.528 <!-- claim: r3_k_upper -->.
 
 Source: W. V. Smith and R. H. Ewart, "Kinetics of emulsion polymerization", *J. Chem. Phys.* **16**,
 592-599 (1948), doi:10.1063/1.1746951. The paper prints no physical values; the page works in the
@@ -32,16 +30,21 @@ approximations.
 - The exponents `2/5` and `3/5` follow from the area law (a sphere growing at constant volume
   rate, `a ~ (t - tau)^(2/3)`) for both of the paper's capture rules, which then set only k. A rule
   that brings in the micelle size changes the exponents too: with capture proportional to radius
-  and micelles of `0.15` times the radius of a particle grown for t*, k is 0.4579 <!-- claim: r6_radius_k -->. When particles catch
+  and micelles of `0.15` times the radius of a particle grown for the time scale t* of the law (an illustrative
+  value; the paper gives no micelle size), k is 0.4579 <!-- claim: r6_radius_k --> and the exponents are
+  0.617 <!-- claim: r6_radius_exp_aS --> for `a_s S` and 0.383 <!-- claim: r6_radius_exp_rho --> for `rho`. When particles catch
   nearly all radicals and every micelle and particle counts alike, scaling gives `5/7` for `a_s S` and
   `2/7` for `rho`; a case near that limit gives 0.713 <!-- claim: r6_number_exp_aS --> and 0.287 <!-- claim: r6_number_exp_rho -->.
   The area bound ends Stage I 1.2332 <!-- claim: r4_ratio_t1 --> times later with
   0.70187 <!-- claim: r4_ratio_k --> times the particles.
 - Stage I particles are not at the steady state of eq. 1. Under the paper's upper-bound rule no
-  particle catches a second radical, so each grows at twice mu and k falls by `2^(-2/5)`. Under its
+  particle catches a second radical, so each grows at twice mu and k is multiplied by
+  `2^(-2/5)`, with mu at half a radical. Under its
   area rule the particles still hold 0.566 <!-- claim: r6_birth_nbar_end --> radicals on average when the micelles run out. The same
-  two-state balance with constant growth returns 0.3704 <!-- claim: r6_control_k -->, the paper's lower value. This
-  consequence of the premises was not found in the paper.
+  two-state balance with constant growth returns 0.3704 <!-- claim: r6_control_k -->, the paper's lower value. Gardon
+  (*J. Polym. Sci. A-1* **9**, 2763-2773, 1971, doi:10.1002/pol.1971.150091002, only the abstract was read) treated
+  this case before. His abstract reports no change in the final number of particles; the balance here gives
+  8.5 % <!-- claim: r6_birth_excess --> more than growth at one radical throughout, cause not established.
 - A population balance in particle volume, which does not use the paper's integral equation,
   reproduces both bounds: the extrapolated stage end is 1.3587 <!-- claim: r5_upper_t1_ext -->
   (upper) and
@@ -90,7 +93,7 @@ approximations.
 ## Corrections
 
 - 2026-12-23: stated of the exponents that "the capture rule sets only k". That holds for rules in which the micelles' share depends only on the covered fraction of the soap area, as in the paper's two; a rule with another length, such as capture proportional to radius, changes the exponents.
-- 2026-12-23: Reuse named the values of beta and m as the check to make before the particle-number law is used. They concern the steady state of eq. 1; a Stage I particle is born with one radical, which lowers k also when both are met.
+- 2026-12-23: Reuse named the values of beta and m as the check to make before the particle-number law is used. They concern the steady state of eq. 1; a Stage I particle is born with one radical, which lowers k also when both are met, with mu at half a radical.
 - 2026-12-23: tied the paper's "without ever realizing case 2" to `k_0 a = k_t/2`. That boundary belongs to the approach to Case 3; the paper's own condition, `k_0 a` much smaller than `k_t`, is the one for Case 2.
 - 2026-12-23: stated that `model.stage_closed(Stage(q=...))` "gives the bounds for another area law". It needs `find_roots`, and only its scaled values and the exponents of `rho` and `a_s S` hold for another law; the k values use the constant of a sphere with constant volume growth.
 

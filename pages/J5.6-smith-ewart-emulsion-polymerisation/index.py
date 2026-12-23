@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Smith and Ewart (1948): the particle-number law of emulsion polymerisation and its constant"
-# description: "The law N = k (rho/mu)^(2/5) (a_s S)^(3/5) with 0.37 < k < 0.53 follows from Smith and Ewart's premises, for particles that grow at the half-radical rate from birth. Counting each particle's radicals from birth lowers both ends of the range, and capture in proportion to particle radius changes the exponents. Also: where half a radical per particle holds in the paper's steady balance."
+# description: "The law N = k (rho/mu)^(2/5) (a_s S)^(3/5) with 0.37 < k < 0.53 follows from Smith and Ewart's premises, for particles that grow at the half-radical rate from birth. Counting each particle's radicals from birth, with mu kept at the half-radical rate, lowers both ends of the range, and capture in proportion to particle radius changes the exponents. Also: where half a radical per particle holds in the paper's steady balance."
 # categories: [sec:J, struct:S1, struct:S11, tier:T0, data:tier0, phase:liquid-liquid]
 # date: 2026-11-24
 # ---
@@ -23,17 +23,15 @@
 # **Catalog ID:** `J5.6` · **Structures:** `S1` (algebraic and recursion balances), `S11`
 # (population balance) · **Tier:** T0
 #
-# Smith and Ewart count the latex particles formed while soap micelles last and find
-# $N = k\,(\rho/\mu)^{2/5}(a_s S)^{3/5}$ with $0.37 < k < 0.53$, where $\rho$ is the rate at
-# which radicals form, $\mu$ the volume growth rate of a particle that holds half a radical
-# on average, and $a_sS$ the area the soap can cover. **Both ends of that range and the
-# exponents follow from the paper's premises, but the range is for particles that grow at
-# the half-radical rate from birth.** A new particle starts with one radical and grows
-# faster: counting radicals from birth, for instant termination and no escape of radicals,
-# lowers the two ends to 0.3045 and 0.400. The exponents change when radicals are caught in
-# proportion to particle radius, which the paper expects from diffusion: for micelles of
-# 0.15 times the radius of a particle grown for the time scale $t^\ast$ of the law, 2/5 and
-# 3/5 become 0.383 and 0.617.
+# In Smith and Ewart's picture a soap micelle that catches a radical becomes a latex particle,
+# until the growing particles have taken up all the soap. The number of particles formed per
+# volume of water is $N = k\,(\rho/\mu)^{2/5}(a_s S)^{3/5}$ with $0.37 < k < 0.53$, where $\rho$ is
+# the rate at which radicals form, $\mu$ the volume growth rate of a particle and $a_sS$ the area
+# the soap can cover. **Both ends of that range and the exponents follow from the paper's
+# premises, one of which is that every particle grows from birth at the rate for half a radical.**
+# A new particle holds one radical and grows twice as fast: counting radicals from birth, for
+# instant termination and no escape of radicals, gives 0.3045 to 0.400 with the same $\mu$. With
+# $\mu$ taken at one radical, as in Gardon (1971), that range is 0.402 to 0.528.
 #
 # The paper prints no physical values; every printed number is a pure constant. Part I of
 # the paper is a steady balance for the number of particles that hold $n$ radicals, solved
@@ -726,6 +724,9 @@ def part_r6(cfg, M):
     M["r6_radius_route_gap"] = abs(r6_pbe(cfg, "size", cfg.cap_p[0], 1.75)[0] - M["r6_radius_k"])
     M["r6_birth_k_upper"] = stage_closed(cfg.stage, find_roots=find_roots)["k_upper"] * cfg.growth[1] ** (-2 / 5)
     M["r6_birth_k_lower"], M["r6_birth_nbar_end"] = r6_pbe(cfg, "birth", cfg.growth, 1.71)
+    # the same with mu defined at one radical, and against particles that all grow at that rate
+    M["r6_birth_one_lower"] = M["r6_birth_k_lower"] * cfg.growth[1] ** (2 / 5)
+    M["r6_birth_excess"] = M["r6_birth_one_lower"] / stage_closed(STAGE, find_roots=find_roots)["k_lower"] - 1
     ctl = r6_pbe(cfg, "birth", (1.0, 1.0), 1.71)[0]
     M["r6_control_k"] = ctl
     M["r6_control_gap"] = abs(ctl - stage_closed(STAGE, find_roots=find_roots)["k_lower"])
@@ -821,7 +822,7 @@ say("**The plateau.** At $m$ = 0.01 the slope falls to <<sm:.5f>> at $\\alpha$ =
     "<<dv:.4e>>, within <<ag:.1e>> (relative) of the asymptote. This boundary belongs to the "
     "approach to Case 3, not to Case 2: the dip lies at $\\bar n$ = <<d3:.3f>> for $m$ = <<mq:.1f>> "
     "and at <<d49:.3f>> for $m$ = <<md:.2f>>. For Case 2 the paper's condition is the relevant one: "
-    "$k_0a$ \"must be much smaller than $k_t$\", or the rate goes \"from case 1 to case 3 without "
+    "$k_0a$ \"must be much smaller than $k_t$\", or raising the rate of radical formation leads \"from case 1 to case 3 without "
     "ever realizing case 2\" (p. 596). The threshold in $m$ above agrees with it.",
     d3=M["r1_m03_dip_nbar"], d49=M["r1_m049_dip_nbar"], md=M_DIP,
     sm=M["r1_T_min_slope"], am=M["r1_T_alpha_min_slope"], mp=M["r1_m_plateau_01"],
@@ -991,11 +992,18 @@ say("Physical scale, once: $t^\\ast = (a_sS/\\rho\\theta)^{3/5}$ and $N = k(\\rh
 # multiplied by $2^{-2/5}$. Under the area rule a particle catches radicals at the rate
 # $\rho a/a_sS$, and each catch switches it between one radical and none (instant
 # termination, $\beta \to \infty$, and no desorption, $m = 0$: the conditions of Case 2 met in
-# full). `model.StageIRadicals` solves that balance. This consequence of the premises was
-# not found in the paper.
+# full). `model.StageIRadicals` solves that balance.
+#
+# Smith and Ewart do not discuss this. Gardon (*J. Polym. Sci. A-1* **9**, 2763-2773, 1971,
+# [doi:10.1002/pol.1971.150091002](https://doi.org/10.1002/pol.1971.150091002); only the abstract
+# was read) treated it for instantaneous termination: the mean number of radicals decays from
+# one to the steady value of one half. The abstract also states that this does not change the
+# predicted final number of particles, relative to particles that all grow "as if they
+# contained exactly one radical". The balance here gives somewhat more than such growth for
+# capture by area (printed below); the cause of the difference is not established.
 
 # %%
-say("**Capture proportional to radius.** At $r_m/R^\\ast$ = <<rm:.2f>>, $k$ = <<k:.4f>>, between the paper's "
+say("**Capture proportional to radius.** At $r_m/R^\\ast$ = <<rm:.2f>>, an illustrative value (the paper gives no micelle size), $k$ = <<k:.4f>>, between the paper's "
     "two values, and the local exponents are <<a:.3f>> for $a_sS$ and <<b:.3f>> for $\\rho$ (and "
     "minus that for $\\mu$). The population balance with this inflow, on <<n0:d>> and <<n1:d>> cells and "
     "extrapolated, gives the same $k$ to better than 1e-5 (here <<g:.0e>>). Capture by number at "
@@ -1007,10 +1015,12 @@ say("**Capture proportional to radius.** At $r_m/R^\\ast$ = <<rm:.2f>>, $k$ = <<
 say("**Radicals counted from birth.** With $\\mu$ the growth rate at half a radical, eq. 21 gives "
     "$k$ = <<ku:.4f>> instead of <<pu:.4f>>, and capture by area <<kl:.4f>> instead of <<pl:.4f>>; "
     "the mean over the particles is still <<nb:.3f>> radicals when the micelles run out. The "
-    "exponents stay 2/5 and 3/5, because no other scale enters. As a control, the same "
+    "exponents stay 2/5 and 3/5, because no other scale enters. With $\\mu$ defined as the rate at one radical "
+    "the two values are <<k1:.4f>> and <<pu:.4f>>; the first is <<ex:.1%>> above the <<pl:.4f>> of particles "
+    "that all keep one radical. As a control, the same "
     "code with constant $dv/dt$ returns <<kc:.4f>>, within 1e-5 (here <<gc:.0e>>) of the closed form "
     "of eq. 26a.", ku=M["r6_birth_k_upper"], pu=M["r3_k_upper"], kl=M["r6_birth_k_lower"],
-    pl=M["r4_k_lower"], nb=M["r6_birth_nbar_end"], kc=M["r6_control_k"], gc=max(M["r6_control_gap"], 1e-16))
+    pl=M["r4_k_lower"], nb=M["r6_birth_nbar_end"], kc=M["r6_control_k"], k1=M["r6_birth_one_lower"], ex=M["r6_birth_excess"], gc=max(M["r6_control_gap"], 1e-16))
 
 # %% [markdown]
 # ## Validation
@@ -1126,7 +1136,7 @@ for k in ORDER_KEYS:     # the error estimates are printed beside the gaps; thei
     claims.bound(f"r5_{k}_err_est", M[f"r5_{k}_err_est"], max=1e-4, basis="chosen",
                  note="Richardson error estimate on 1600 to 25600 cells")
 for lit, name in (("0.3045", "r6_birth_k_lower"), ("0.400", "r6_birth_k_upper"),      # the opening
-                  ("0.383", "r6_radius_exp_rho"), ("0.617", "r6_radius_exp_aS")):     # and Reuse
+                  ("0.402", "r6_birth_one_lower"), ("0.528", "r3_k_upper")):          # and Reuse
     claims.says(lit, name)
 
 # %% [markdown]
@@ -1268,7 +1278,8 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # - For the $N$ law that check is not sufficient: a Stage I particle is born with
 #   one radical and has had few entries. Even for $\beta \to \infty$ and $m = 0$, counting
 #   radicals from birth gives $k$ = 0.3045 for capture by area and 0.400 for eq. 21, with $\mu$
-#   the growth rate at half a radical, in place of the paper's 0.37 and 0.53. The law also
+#   the growth rate at half a radical, in place of the paper's 0.37 and 0.53. If your $\mu$ is the
+#   rate at one radical, multiply every $k$ on this page by $2^{2/5}$: from birth 0.402 and 0.528. The law also
 #   needs a constant ratio of monomer to polymer in the particles (p. 597), and a capture
 #   rule without a length of its own (R6).
 # - `model.stage_closed(Stage(q=...), find_roots, y_lo=...)`, with `find_roots` from
