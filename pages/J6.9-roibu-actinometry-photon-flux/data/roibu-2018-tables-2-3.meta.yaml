@@ -1,0 +1,70 @@
+dataset_id: roibu-2018-tables-2-3
+title: 'Tables 2 and 3 of Roibu et al. (2018): photon flux against actinometer concentration'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed tables.
+source:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow
+    photo microreactors
+  container: Scientific Reports 8, 5421
+  doi: 10.1038/s41598-018-23735-2
+  access: Open access; PDF held outside the repository. No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0
+acquisition:
+  method: table
+  table: Tables 2 (p. 6) and 3 (p. 9)
+  tool: read from 300 ppi page images
+  estimated_error: none (printed); half unit 0.005 in the last digit
+  completeness: all rows
+  operator: planner (Claude Opus 5.6, assisted); every entry read again from the page images by the builder
+  date: '2026-12-22'
+  resolution: as printed, two decimals
+conditions: L = 2 cm, 2.76 mA per LED. The column eps_avg c l of Table 3 repeats that of Table 2 and belongs to l = 0.0785
+  cm. Standard deviations are of 4 replicates; rows without one are single runs.
+columns:
+- name: c0_1e-4M
+  unit: 1e-4 mol/L
+  description: closed form concentration
+- name: eps_c_l_0.0785
+  unit: '-'
+  description: eps_avg c l at l = 0.0785 cm
+- name: I0_analytical_l0.0785
+  unit: 1e-8 Einstein/s
+  description: Table 2, Eq. 11
+- name: sd
+  unit: 1e-8 Einstein/s
+  description: its standard deviation
+- name: I0_numerical_l0.0785
+  unit: 1e-8 Einstein/s
+  description: Table 2, Eq. 10
+- name: sd_num
+  unit: 1e-8 Einstein/s
+  description: its standard deviation
+- name: I0_analytical_l0.0882
+  unit: 1e-8 Einstein/s
+  description: Table 3, Eq. 11
+- name: sd_3a
+  unit: 1e-8 Einstein/s
+  description: its standard deviation
+- name: I0_numerical_l0.0889
+  unit: 1e-8 Einstein/s
+  description: Table 3, Eq. 10
+- name: sd_3n
+  unit: 1e-8 Einstein/s
+  description: its standard deviation
+- name: replicates
+  unit: '-'
+  description: number of runs behind the row
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). The article is CC BY 4.0. No figure, table image or page image
+  is reproduced.
+use: 'Headline data: the analytical column of Table 2. Table 3 checks the transcription.'

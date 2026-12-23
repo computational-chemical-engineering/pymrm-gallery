@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Where the axial dispersion coefficient comes from: Edwards & Richardson's packed bed"
-# description: "A pulse of argon in air, two response curves, and the two-point moment method that turns them into D_L, reproduced in pymrm, against the points digitised from their Figure 9."
+# description: "Gas spreads along a packed bed by molecular diffusion at low Reynolds number and by mixing in the pores at high. Edwards and Richardson's correlation for argon in air follows the 55 points read from their figure to 11.75 % on average for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low Reynolds number, and another laboratory's curve for air gives a dispersion coefficient 2 to 3 times larger at Re of 1 to 4. The pulse experiment is simulated in pymrm and inverted with the paper's two-point moment method."
 # categories: [sec:A, struct:S4, tier:T1, data:tier2, phase:gas]
 # date: 2026-08-02
 # ---
@@ -26,6 +26,18 @@
 #
 # **Catalog ID:** `A2.5` · **Structures:** `S4` (1-D transient advection-dispersion) ·
 # **Tier:** T1
+#
+# **Gas flowing through a packed bed spreads along the flow: by molecular diffusion
+# when the flow is slow, by mixing in the pores when it is fast. Edwards and
+# Richardson measured this with pulses of argon in air, and their formula follows
+# the 55 points read from their figure with a mean deviation of 11.75 %, for beads
+# of "0.0377-0.60 cm". That is the scatter of one laboratory about its own fit:
+# another laboratory's curve for air, drawn in the same paper, means a dispersion
+# coefficient 2.1 to 3.3 times larger at Reynolds numbers of 3.5 to 1.1. For finer
+# particles the formula holds only at very low Reynolds number; above that the
+# measured coefficient is up to 4.0 times larger. A simulation of the experiment can
+# go wrong just as quietly: a first-order upwind scheme with implicit Euler on 400
+# cells returns 4.5 times the true coefficient from curves that look smooth.**
 #
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) takes the axial-dispersion
 # reactor as given and asks what its boundary conditions mean.
@@ -64,12 +76,14 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
+from scipy.interpolate import CubicSpline
 from scipy.optimize import least_squares
 from pymrm import vanleer
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (TracerBed, simulate_experiment, simulate_two_zone,  # this page's model.py
                    moments, invert_two_point, emg, D_two_zone, channelling_case,
-                   two_zone_split, peak_time, STEP_LOG, X0, X1, SIGMA, TAIL)
+                   two_zone_split, peak_time, shape_ratios, appendix_b_experiment, STEP_LOG,
+                   X0, X1, SIGMA, TAIL)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -164,7 +178,9 @@ def dev(model, measured):
 # 2$ of Aris & Amundson and of Prausnitz. This form rises monotonically to
 # $\mathrm{Pe}=2$ and can never exceed it, but the measurements do. Radial mixing
 # inside the bed reduces axial spreading, and E&R put that in as an empirical
-# correction factor on the eddy term (their Eq. 16):
+# correction factor on the eddy term (their Eq. 16), with the explanation taken
+# from Hiby and from Giddings; they note that the form is similar to Giddings'
+# coupling equation:
 #
 # $$D_L = \gamma D_M + \frac{\tfrac12 u d_p}{1 + \beta D_M/(u d_p)} .$$
 #
@@ -249,7 +265,7 @@ with $\varepsilon$ = {eps18} and Sc = {Sc18}.
 # %% [markdown]
 # ## The data
 #
-# Three files, of two very different kinds.
+# Six files, of two very different kinds.
 #
 # **Printed numbers.** The constants, ranges and worked-run conditions, and
 # Table 1's particle properties. These were read off 600 dpi page renders because
@@ -283,16 +299,30 @@ with $\varepsilon$ = {eps18} and Sc = {Sc18}.
 # glyphs are still fused into their neighbours badly enough that no centre can be
 # fixed for them; they are listed in the sidecar and printed below, with what
 # including the most nearly resolvable of them would do to the headline.
+#
+# **Three smaller readings.** Figure 8 (the dispersion coefficients of the three
+# fine materials), Figure 15 (the measured and the computed response curve of the
+# fine beads, on axes without a scale) and one line of Figure 10 (Sinclair and
+# Potter's results for air, as Edwards and Richardson drew them). They carry the
+# comparisons with the fine particles and with other gas data, and each sidecar
+# states its reading error.
 
 # %%
 fig9 = load_data("edwards-richardson-1968-fig9.csv", page=PAGE)
 meta9 = load_meta("edwards-richardson-1968-fig9.csv", page=PAGE)
+fig8 = load_data("edwards-richardson-1968-fig8.csv", page=PAGE)
+fig15 = load_data("edwards-richardson-1968-fig15.csv", page=PAGE)
+fig10_sp = load_data("edwards-richardson-1968-fig10-sinclair-potter.csv", page=PAGE)
 print(cite_data(meta9))
 print(f"\nFigure 9: {len(fig9)} markers, "
       f"Re {fig9.reynolds.min():.5f} to {fig9.reynolds.max():.3g}, "
       f"Pe {fig9.peclet.min():.4f} to {fig9.peclet.max():.3f}")
 print(f"the paper's own stated range: Re {P['reynolds_min']} to {P['reynolds_max']:g}"
       "  (never used in the axis calibration)")
+print(f"Figure 8: {len(fig8)} markers of {fig8.material.nunique()} materials;"
+      f" Figure 15: {(fig15.series == 'computed').sum()} computed points and the measured line;"
+      f" Figure 10, line SP: {len(fig10_sp)} points, Re {fig10_sp.reynolds.min():.2f} to"
+      f" {fig10_sp.reynolds.max():.3g}")
 
 # The audit of the merged clusters, counted from the sidecar rather than retyped.
 clusters = meta9["corrected"]["clusters"]
@@ -797,6 +827,41 @@ the answer is {coarse / D13:.1f} times the truth, and the response curves it cam
 from look perfectly smooth.
 """))
 
+# %%
+# The finite-difference scheme E&R print in their Appendix B, on the Figure 13 run.
+COURANTS, N_APP_B = (0.5, 0.25), 400
+
+
+def app_b_ratio(courant, **kw):
+    """D_hat/D_L of the Appendix B scheme at u dt/dx = courant."""
+    return invert_two_point(*appendix_b_experiment(U13, D13, dx_probe=DX13, n=N_APP_B,
+                                                   courant=courant, **kw))[1] / D13
+
+
+def app_b_gap(**kw):
+    """Largest |D_hat/D_L - (1 - courant^2)| over COURANTS."""
+    return max(abs(app_b_ratio(c, **kw) - (1.0 - c ** 2)) for c in COURANTS)
+
+
+APP_B, APP_B_GAP = {c: app_b_ratio(c) for c in COURANTS}, app_b_gap()
+display(Markdown(rf"""
+**Edwards and Richardson's own calculation has a different error.** Their Appendix B
+computes the second response curve from the first with central differences and the
+Du Fort-Frankel form of the diffusion term (Eqs. 20 to 23), which puts
+$c(x,t+\delta t)+c(x,t-\delta t)$ where the central difference has $2c(x,t)$. That
+adds $-D_L(\delta t/\delta x)^2\,\partial^2c/\partial t^2$, and for a travelling pulse
+$\partial^2c/\partial t^2\approx u^2\,\partial^2c/\partial x^2$: the scheme has no
+$u h/2$ term and carries the pulse with $D_L\,(1-(u\,\delta t/\delta x)^2)$. Run on the
+Figure 13 conditions with {N_APP_B} cells it returns
+{APP_B[COURANTS[0]]:.4f} $D_L$ at $u\,\delta t/\delta x$ = {COURANTS[0]} and
+{APP_B[COURANTS[1]]:.4f} $D_L$ at {COURANTS[1]}, the predicted values to better than
+1e-9 (here {APP_B_GAP:.1e}). It *under*estimates the dispersion, where the upwind
+scheme overestimates it. They tested convergence with $\delta x/2, \delta t/4$, which
+halves $\delta t/\delta x$ and so divides this error by four; they state the condition
+themselves: the solutions "converge as $\delta x\to 0$ and $\delta t/\delta x\to 0$"
+(p. 122). The steps they used are not printed.
+"""))
+
 # %% [markdown]
 # ### Where the correlation says dispersion matters
 #
@@ -836,6 +901,29 @@ def plug_flow_numbers(A=A_printed, B=B_printed):
 
 
 PEL_SLOW, PEL_FAST, LDP_SLOW, LDP_MAX = plug_flow_numbers()
+
+# the fine materials of Figure 8 against Eq. (17), and where D_L leaves its plateau
+FINE = tab1[tab1.d_p_cm < P["particle_diameter_min"]].set_index("material")
+FIG8_HIGH, OFF_PLATEAU = 3.0, 1.2
+
+
+def fig8_over_eq17(**kw):
+    """Measured D_L of every Figure 8 marker over Eq. (17) at its velocity and size."""
+    dp, eps = (fig8.material.map(FINE[c]) for c in ("d_p_cm", "voidage"))
+    return fig8.D_L_cm2_s / D_L_eq17(fig8.reynolds * nu_air / (dp * eps), dp, **kw)
+
+
+def fig8_departure(material, factor=OFF_PLATEAU):
+    """Superficial velocity over u_mf at the first Figure 8 marker whose D_L is more
+    than ``factor`` times the printed low-Reynolds plateau."""
+    m = fig8[fig8.material == material].sort_values("reynolds")
+    Re = m.reynolds[m.D_L_cm2_s > factor * P["dispersion_coefficient_low_Re"]].iloc[0]
+    return Re * nu_air / FINE.d_p_cm[material] / FINE.u_mf_cm_s[material]
+
+
+FIG8_MAX = float(fig8_over_eq17().max())
+fig8_high = fig8[fig8_over_eq17() > FIG8_HIGH]
+DEPARTURE = {m: float(fig8_departure(m)) for m in ("diakon", "sand", "glass beads")}
 display(Markdown(rf"""
 The map is read along a horizontal line. A bed {L_DP:.0f} particles deep runs at
 $\mathrm{{Pe}}_L$ = {PEL_SLOW:.1f} at $\mathrm{{Re}}$ = {RE_SLOW} but
@@ -849,6 +937,15 @@ and only {LDP_MAX:.0f} at the Péclet maximum, $\mathrm{{Re}}$ = {Re_star:.1f}.
 That is the practical content of the molecular-diffusion term, and it is why a
 correlation carrying only the eddy branch would mislead badly in exactly the
 regime (slow flow, small particles) where laboratory reactors live.
+
+The map holds for the fitted sizes, {P['particle_diameter_min']} to
+{P['particle_diameter_max']:.2f} cm. For the finer particles of Figure 8 the measured
+$D_L$ is up to {FIG8_MAX:.1f} times the one of Eq. (17) (reading error about 2 %), and more than
+{FIG8_HIGH:g} times it at some Re between {fig8_high.reynolds.min():.2f} and
+{fig8_high.reynolds.max():.2f}, so $\mathrm{{Pe}}_L$ from this map is too high there by
+the same factor. For such particles Eq. (17) holds only at very low Reynolds number
+(p. 121), where $D_L$ is still on its plateau; above that the map must not be used
+(next section).
 """))
 
 # %% [markdown]
@@ -951,7 +1048,8 @@ def split_scan(n=N_SPLIT, **kw):
             r = split_case(th1, ratio, n=n, **kw)
             # zone 1 is the minority by volume here, so it is slow when ratio < 1
             rows.append(dict(th1=th1, ratio=ratio, minority_slow=ratio < 1.0,
-                             D_hat=r["D_hat"], lag=r["lag"], resid=r["resid"]))
+                             D_hat=r["D_hat"], lag=r["lag"], resid=r["resid"],
+                             lag_w=r["lag_w"], height=r["height"]))
     df = pd.DataFrame(rows)
     df["expected_sign"] = np.where(df.minority_slow, 1.0, -1.0)
     df["sign_ok"] = np.sign(df.lag) == df.expected_sign
@@ -965,7 +1063,7 @@ MIRROR_GAP = abs(_mirror["lag"] - _ref["lag"]) + abs(_mirror["resid"] - _ref["re
 print("Volume split scanned at fixed velocity ratio; kappa retuned every row.")
 print("'minority_slow' is whether the zone holding LESS of the void is the slower one;")
 print(f"'sign_ok' is whether the computed peak then lags, as E&R report. n = {N_SPLIT}.\n")
-print(th_scan.drop(columns="expected_sign").assign(lag_n500=th_coarse.lag).to_string(
+print(th_scan.drop(columns=["expected_sign", "lag_w", "height"]).assign(lag_n500=th_coarse.lag).to_string(
     index=False, formatters={"th1": "{:.2f}".format, "ratio": "{:.1f}".format,
                              "D_hat": "{:.4f}".format, "lag": "{:+.3%}".format,
                              "lag_n500": "{:+.3%}".format, "resid": "{:.1%}".format}))
@@ -1031,6 +1129,39 @@ LAG_SLICE_FINE = MATCH[N_MATCH[-1]][1]
 LAG_CLASS_FINE = MATCH[N_MATCH[-1]][0]
 
 # %%
+# Figure 15 itself. Its axes carry no scale, so the comparison uses three ratios that
+# need none (`shape_ratios`), taken in the same way from the figure and from the beds.
+MEAS15, COMP15 = (fig15[fig15.series == s] for s in ("measured", "computed"))
+PX_T = np.ptp(COMP15.pixel_x) / np.ptp(COMP15.time)                    # px per time unit
+PX_C = np.ptp(COMP15.pixel_y) / np.ptp(COMP15.concentration)           # px per height unit
+READ_PX = 5.0                                  # reading error of a point, px (sidecar)
+
+
+def fig15_curves(dx_px=0.0, dy_px=0.0):
+    """Figure 15 on one time grid, the computed points moved by a reading error."""
+    tc = COMP15.time.to_numpy() + dx_px / PX_T
+    tg = np.linspace(tc[0], tc[-1], 6000)
+    return (tg, CubicSpline(MEAS15.time, MEAS15.concentration)(tg),
+            CubicSpline(tc, COMP15.concentration + dy_px / PX_C)(tg))
+
+
+FIG15 = shape_ratios(*fig15_curves())
+# the error of each ratio: the points moved by +/- READ_PX, and for the lag also the
+# computed peak taken from a parabola through the four highest points
+_top = COMP15.nlargest(4, "concentration")
+_par = np.polyfit(_top.time - _top.time.mean(), _top.concentration, 2)
+_tg, _m15, _c15 = fig15_curves()
+_lag_par = FIG15["lag_w"] * ((_top.time.mean() - _par[1] / (2 * _par[0]) - peak_time(_tg, _m15))
+                             / (peak_time(_tg, _c15) - peak_time(_tg, _m15)))
+_moved = [shape_ratios(*fig15_curves(a, b))
+          for a, b in ((READ_PX, 0), (-READ_PX, 0), (0, READ_PX), (0, -READ_PX))]
+FIG15_ERR = {k: max(abs(m[k] - FIG15[k]) for m in _moved) for k in FIG15}
+FIG15_ERR["lag_w"] += abs(_lag_par - FIG15["lag_w"])
+FIG15_ERR["height"] += abs(FIG15["height"] - COMP15.concentration.max() / MEAS15.concentration.max())  # the highest circle taken as the peak
+SCAN_TOP = th_scan.iloc[I_MAX]                 # the bed of the largest lag of the volume scan
+LAG_W_RATIO_SCAN = float(FIG15["lag_w"] / max(th_scan.lag_w.max(), scan.lag_w.max()))
+
+# %%
 FF_SLOW, FF_FAST = 0.03, 0.40
 slow, fast = SCAN_RUNS[FF_SLOW], SCAN_RUNS[FF_FAST]
 
@@ -1076,6 +1207,27 @@ def sigma_over_tbar(dx, u=U15, D=DL15):
 sig_t, sig_t_alt = sigma_over_tbar(DX_ASSUMED), sigma_over_tbar(DX_SHORT)
 alt = fine_case(FF_SLOW, n=N_FLUX, dx_probe=DX_SHORT)
 res_slow, res_fast = slow["resid"], fast["resid"]
+LAG_W_RATIO_SLOW = float(FIG15["lag_w"] / slow["lag_w"])
+
+# Figure 15 and the slow case in the same scale-free units
+fig, axes = plt.subplots(1, 2, figsize=(12.2, 3.8), sharey=True)
+for ax, (t_, m_, c_), ttl in (
+        (axes[0], fig15_curves(), "Figure 15, digitised"),
+        (axes[1], (slow["t"], slow["sim"], slow["comp"]), "two-zone bed, minority zone slow")):
+    tp, i_ = peak_time(t_, m_), int(np.argmax(m_))
+    w_ = (np.interp(-0.5 * m_[i_], -m_[i_:], t_[i_:])
+          - np.interp(0.5 * m_[i_], m_[:i_ + 1], t_[:i_ + 1]))
+    ax.plot((t_ - tp) / w_, m_ / m_[i_], color="k", lw=2.0, label="measured (or simulated)")
+    ax.plot((t_ - tp) / w_, c_ / m_[i_], "--", color="tab:red", lw=1.6,
+            label=r"computed with the fitted $D_L$")
+    ax.set(xlabel="(time - measured peak time) / width at half height", xlim=(-0.9, 2.0), title=ttl)
+    ax.legend(fontsize=8)
+axes[0].plot((COMP15.time - peak_time(_tg, _m15)) * FIG15["lag_w"]
+             / (peak_time(_tg, _c15) - peak_time(_tg, _m15)), COMP15.concentration / _m15.max(),
+             "o", ms=4.5, mfc="none", color="tab:red")
+axes[0].set_ylabel("concentration / measured peak")
+fig.tight_layout()
+plt.show()
 fast_lags = scan.loc[~scan.slow_minority, "lag"]
 display(Markdown(rf"""
 **The sign of E&R's shape discrepancy picks out the slow zone, not the fast
@@ -1110,32 +1262,30 @@ report is the one a slow minority zone gives.
 **What is small is the peak displacement, not the asymmetry, and how small
 depends on where you look.** At the published slice, $\theta_1$ = {TH1}, the
 largest lag is {LAG_MAX_SLICE:.2%} of the transit time on {N_FLUX} cells and
-{LAG_SLICE_FINE:.2%} on {N_MATCH[-1]}, far below what a chart recorder
-resolves. That is a maximum over one slice, not over the model class: letting
+{LAG_SLICE_FINE:.2%} on {N_MATCH[-1]}. That is a maximum over one slice, not over the model class: letting
 the volume fraction move as well, still tuned to the same measured $D_L$, reaches
 **{LAG_MAX_CLASS:.2%}** at $\theta_1$ = {_th_max:.2f} ({LAG_CLASS_FINE:.2%} on
 {N_MATCH[-1]} cells). On matched grids the ratio of the two maxima is
 {RATIO_MATCH[N_MATCH[0]]:.2f} on {N_MATCH[0]} cells and
 {RATIO_MATCH[N_MATCH[-1]]:.2f} on {N_MATCH[-1]}, and the shape residual reaches
 {th_scan.resid.max():.1%} of peak (it moves by {RESID_CHANGE:.1%} on {N_FINE} cells). So the peak displacement bounds
-nothing about the model class; what it says is that in the regime E&R's own
-picture describes, the discrepancy is mostly *shape*. The blue traces above are
+nothing about the model class; in these beds the discrepancy is mostly *shape*. The blue traces above are
 the computed curve minus the simulated one, spanning {res_slow:.1%} of the peak
 in the slow case against {res_fast:.1%} in the fast one.
 
-**Is that visible to them?** Not answerable from the paper, and the page does
-not claim it is. Appendix A gives percentage standard deviations of a five-pulse
-average ({P['percent_sd_pulse_area']} % in area and
-{P['percent_sd_pulse_variance']} % in variance), but those are the scatter of
-*integrated moments*, and a residual of a few per cent of the peak is a
-*pointwise* quantity. The two are not commensurable: a standard deviation
-on an integral bounds pointwise noise neither above nor below. The only
-pointwise statement in the paper is that below about $c_\mathrm{{max}}$/30 "the
-noise level becomes too great for accurate measurements" (p. 114), which is a
-statement about the tail, not the peak. So the residual is **comparable to, but
-not demonstrably above, their reported reproducibility**, and what a two-zone
-bed at their measured $D_L$ produces is a discrepancy of the size they would
-have had to argue about, not one this page can show they must have seen.
+**Is that visible to them?** Yes: Figure 15 prints it. Read from a 600 dpi render
+of p. 120, the computed peak comes later than the measured one by
+{FIG15['lag_w']:.2f} ± {FIG15_ERR['lag_w']:.2f} of the measured curve's full width at
+half height, it is {FIG15['height']:.2f} ± {FIG15_ERR['height']:.2f} times as high, and
+the two curves, each scaled to its own peak, differ by {FIG15['resid']:.0%} ±
+{FIG15_ERR['resid']:.0%} of the peak from the lowest to the highest difference. These
+are readings of a figure, with their reading error, and the ratios need no time
+scale. In the same units the slow case plotted above gives {slow['lag_w']:.3f},
+{slow['height']:.2f} and {slow['resid']:.1%}, and the bed with the largest lag of the
+volume-split scan {SCAN_TOP.lag_w:.3f}, {SCAN_TOP.height:.2f} and {SCAN_TOP.resid:.0%}.
+The two-zone beds of this page give the sign of Figure 15 and not its size.
+If the computed peak were at the first of its two highest points, the lag would still
+be 0.12. The factor holds for the pulse and the 100 cm section assumed here.
 
 **Δx is assumed, and it matters.** Figure 15's legend prints {DP15} cm beads,
 $\mathrm{{Re}}$ = {RE15} and $D_L$ = {DL15} cm²/s, and **not** the detector
@@ -1156,31 +1306,30 @@ reason to run the alternative rather than reason about it. What survives either
 way: the sign, and the fact that the shape residual is much larger than the peak
 displacement.
 
-A discrepancy large enough to see on a chart recorder therefore implies
-**either** a slow region rather than a channel, **or** structure coarser than
-any two-zone description tuned to {DL15} cm²/s can hold, for instance an
-exchange so slow that the apparent $D_L$ is still growing with bed length, which
-the two-point method would faithfully report as a length-dependent "dispersion
-coefficient". The scan does not choose between those two branches, and the
-metadata for this page must not either.
+The discrepancy of Figure 15 therefore points to **either** a slow region rather
+than a channel, **or** structure coarser than the two-zone beds scanned here, for
+instance an exchange so slow that the apparent $D_L$ is still growing with bed
+length, which the two-point method would faithfully report as a length-dependent
+"dispersion coefficient". It is larger than that of every bed scanned here, slow
+zone included, so the scan leaves the second branch open and does not show that a
+slow zone alone is enough.
 
 E&R checked for a length dependence and found none, but only for the *large*
 particles, over {DX_SHORT} to {DX_LONG} cm. For the fine particles the check is
 not reported, and it is exactly the measurement that would settle both this and
 the $\Delta x$ assumption above.
 
-**What this does not do.** It does not fit their response curves: those are not
-tabulated and Figure 15's abscissa carries no scale. It reproduces the sign and
-the order of magnitude of a diagnostic from their printed $D_L$ and their
-printed conditions, and it says which of two channelling pictures is consistent
-with it.
+**What this does not do.** It does not fit their response curves, and it does not
+reach the size of the discrepancy they print: the largest lag scanned, relative to
+the width of the curve, is {LAG_W_RATIO_SCAN:.1f} times smaller than in Figure 15. It
+reproduces the sign only, and says which of two channelling pictures has that sign.
 """))
 
 # %%
 umf_sand = float(tab1.loc[tab1.material == "sand", "u_mf_cm_s"].iloc[0])
 umf_diakon = float(tab1.loc[tab1.material == "diakon", "u_mf_cm_s"].iloc[0])
 display(Markdown(rf"""
-### One number that bears on their explanation, from Table 1 alone, and the sentence that cuts against it
+### One number that bears on their explanation, from Table 1 alone
 
 At $\mathrm{{Re}}$ = {RE15} the superficial velocity is {U15 * EPS15:.3f} cm/s,
 and Table 1 gives the minimum fluidisation velocity of those same {DP15} cm
@@ -1188,19 +1337,15 @@ beads as {UMF15} cm/s. The anomalous run therefore sits at
 **{U_OVER_UMF15:.0%} of incipient fluidisation**, a number the paper never
 states, from two printed values on different pages, transcribed independently.
 
-It is offered as corroboration because of what E&R write on p. 120: "the
-transition is sharper with the material with the narrowest size range, occurring
-only at velocities near those giving rise to bed expansion". But **the sentence
-immediately before that one, in the same paragraph, points the other way**:
-"However, this phenomenon occurs at velocities considerably below those at which
-either bed expansion or fluidisation takes place."
-
-Both sentences are printed, three lines apart, and the paper is in tension with
-itself here. {U_OVER_UMF15:.0%} of $u_\mathrm{{mf}}$ is what the *quoted*
-sentence would lead you to expect and is hard to call "considerably below", so
-the number corroborates one half of the paragraph and sits awkwardly against the
-other. Quoting only the half it agrees with would be the easy version of this
-paragraph and the wrong one.
+This is what E&R write on p. 120 about these beads: "the transition is sharper with
+the material with the narrowest size range (0.0097 cm glass), occurring only at
+velocities near those giving rise to bed expansion". Earlier in the paragraph they
+say of the phenomenon in general that it "occurs at velocities considerably below
+those at which either bed expansion or fluidisation takes place". The two do not
+contradict each other: the glass departs last. In Figure 8 the first marker whose $D_L$ is more than {OFF_PLATEAU - 1:.0%} above
+the plateau lies at {DEPARTURE['diakon']:.0%} of $u_\mathrm{{mf}}$ for the diakon and
+{DEPARTURE['sand']:.0%} for the sand, and at {DEPARTURE['glass beads']:.0%} for the
+glass.
 
 Two further limits on what {U_OVER_UMF15:.0%} can carry. Table 1 prints that
 $u_\mathrm{{mf}}$ as the authors' own value for that size, and the anomaly is
@@ -1209,8 +1354,7 @@ are {umf_sand} and {umf_diakon} cm/s against Figure 15's single quoted run. So
 what the number establishes is narrower than "the bed was near fluidisation": it
 is that this particular run was not in a regime where incipient fluidisation is
 orders of magnitude away, so a mechanism involving particle motion is not
-excluded on velocity grounds, while the sentence above says the authors saw the
-effect where it was.
+excluded on velocity grounds.
 """))
 
 # %% [markdown]
@@ -1243,7 +1387,32 @@ def v1_stats(Pe_meas, A=A_printed, B=B_printed, Re=Re_d):
                 mad_rev=float(np.abs(rev).mean()), bias_rev=float(rev.mean()))
 
 
+def sp_factor(Re, shift_px=0.0, px_per_decade=245.0):
+    """Eq. (18) over the Sinclair and Potter line of Figure 10 at ``Re``; the line
+    may be moved up by ``shift_px`` of the figure's ordinate (the reading error)."""
+    pe = np.exp(np.interp(np.log(Re), np.log(fig10_sp.reynolds), np.log(fig10_sp.peclet)))
+    return float(Pe_eq18(Re) / (pe * 10 ** (shift_px / px_per_decade)))
+
+
+RE_SP = (float(fig10_sp.reynolds.min()), 3.5)
+SP_LOW, SP_HIGH = (sp_factor(R) for R in RE_SP)
+
+
+def eq15_refit(Pe_meas, Re=Re_d):
+    """Eq. (15) with both of its constants refitted in ln Pe.
+
+    Returns gamma, the eddy coefficient, the mean |dev| and the deviations.
+    """
+    sol = least_squares(lambda q: np.log(1.0 / (q[0] / Re + q[1]) / Pe_meas),
+                        [A_printed, C_EDDY], xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    assert sol.success, sol.message
+    d = dev(1.0 / (sol.x[0] / Re + sol.x[1]), Pe_meas)
+    return dict(gamma=sol.x[0] * Sc18 / eps18, eddy=sol.x[1], mad=float(np.abs(d).mean()), dev=d)
+
+
 V1 = v1_stats(Pe_d)
+NULL15 = eq15_refit(Pe_d)
+RE_MID, RE_HI = 0.3, 8.0
 print(f"V1  Eq. (18) vs {len(Pe_d)} markers.  deviation = (model - measured)/measured")
 print(f"     mean |dev| {V1['mad']:7.2%}   median |dev| {V1['median']:7.2%}"
       f"   bias {V1['bias']:+8.3%}   worst {V1['worst']:7.2%}")
@@ -1263,6 +1432,12 @@ print(f"     but the bias becomes {V1['bias_rev']:+.2%} instead of {V1['bias']:+
 print("\n     Eq.(15) is the informative null: it has the right molecular branch")
 print("     and the right high-Re limit, and still misses by a factor, because")
 print(f"     its ceiling of {PE_CEIL:.0f} sits below {n_above2} of the {len(Pe_d)} points.")
+print("\n     Eq. (18) was fitted to these points and Eq. (15) was not. With gamma and the")
+print(f"     eddy coefficient both refitted ({NULL15['gamma']:.2f} and {NULL15['eddy']:.3f}) the form of"
+      f" Eq. (15) still misses by {NULL15['mad']:.1%},")
+_mid, _hi = (Re_d > RE_MID) & (Re_d <= RE_HI), Re_d > RE_HI
+print(f"     with a mean deviation of {NULL15['dev'][_mid].mean():+.0%} at Re {RE_MID:g} to {RE_HI:g}"
+      f" and {NULL15['dev'][_hi].mean():+.0%} above {RE_HI:g}: the shape is wrong.")
 
 
 # %%
@@ -1642,6 +1817,10 @@ value("reciprocal_mean_abs_dev", V1["mad_rev"], rtol=FIXED)
 value("reciprocal_bias", V1["bias_rev"], rtol=FIXED)
 value("shift_mad_largest_move", V3_MAD_MOVE, rtol=FIXED, note="percentage-point move, as a fraction")
 value("shift_bias_largest", V3_BIAS_MAX, rtol=FIXED)
+value("eq15_refit_mean_abs_dev", NULL15["mad"], rtol=1e-3, note="gamma and eddy coefficient refitted")
+value("eq15_refit_eddy_coefficient", NULL15["eddy"], rtol=1e-3)
+value("eq18_over_sinclair_potter_low_end", SP_LOW, rtol=FIXED, note=f"Re = {RE_SP[0]:.2f}, Figure 10")
+value("eq18_over_sinclair_potter_re35", SP_HIGH, rtol=FIXED, note=f"Re = {RE_SP[1]}, Figure 10")
 # --- V2: the refit -----------------------------------------------------------------
 TOL_FIT = 1e-3                 # least-squares and bootstrap percentiles, not exact arithmetic
 value("beta_refit_gamma_fixed", V2["beta_fix"], rtol=TOL_FIT)
@@ -1671,6 +1850,10 @@ value("fig13_bed_share_of_variance", (s2m - s1m) / s2m, rtol=FIXED)
 value("numerical_dispersion_prediction_worst", worst_ratio,
       note=f"{len(with_pred)} runs, upwind and implicit Euler")
 value("upwind_n400_over_true", coarse / D13, rtol=FIXED)
+value("appendix_b_D_ratio", APP_B[COURANTS[0]], rtol=FIXED,
+      note=f"their Eqs. 20 to 23 at u dt/dx = {COURANTS[0]}, n = {N_APP_B}")
+bound("appendix_b_prediction_gap", APP_B_GAP, max=1e-9, basis="identity",
+      note="D_hat/D_L against 1 - (u dt/dx)^2: a linear scheme with exact second moments")
 value("moment_recovery_rel_err_n3200", ERR_CN_FINEST, note="van Leer, Crank-Nicolson")
 bound("moment_recovery_order_min", ORD_CN.min(), min=2.8, max=3.2, basis="chosen",
       note="measured third order on successive grids; the scheme is second order")
@@ -1705,6 +1888,17 @@ bound("two_zone_order_min", TZ_ORD.min(), min=2.8, max=3.2, basis="chosen",
 # --- the fine-particle anomaly ---------------------------------------------------------
 value("fig15_u_over_umf", U_OVER_UMF15, rtol=FIXED)
 value("fig15_measured_over_eq17", DL15 / D15, rtol=FIXED)
+for m, nm in (("diakon", "diakon"), ("sand", "sand"), ("glass beads", "glass")):
+    value(f"fig8_departure_over_umf_{nm}", DEPARTURE[m], rtol=FIXED,
+          note=f"first Figure 8 marker above {OFF_PLATEAU} times the plateau")
+value("fig8_max_over_eq17", FIG8_MAX, rtol=FIXED, note="largest over the three fine materials")
+for k, nm in (("lag_w", "lag_over_width"), ("height", "height_ratio"), ("resid", "resid")):
+    value(f"fig15_{nm}", FIG15[k], rtol=1e-3,
+          note=f"read from Figure 15, reading error {FIG15_ERR[k]:.2f}")
+value("slow_case_lag_over_width", slow["lag_w"])
+value("split_scan_lag_over_width_max", th_scan.lag_w.max())
+value("split_scan_height_at_lag_max", SCAN_TOP.height, rtol=0.01)
+value("fig15_lag_over_scan_max", LAG_W_RATIO_SCAN)
 claims.count("flux_scan_sign_ok", scan.lag * np.where(scan.slow_minority, 1, -1), 0.0,
              min_margin=1e-5, relative=False, note="smallest |lag| in the flux scan")
 value("flux_scan_lag_max", LAG_MAX_SLICE)
@@ -1754,6 +1948,12 @@ value("pe_L_100dp_re_slow", PEL_SLOW, rtol=FIXED)
 value("pe_L_100dp_re_fast", PEL_FAST, rtol=FIXED)
 value("l_over_dp_needed_re_slow", LDP_SLOW, rtol=FIXED)
 value("l_over_dp_needed_at_max", LDP_MAX, rtol=FIXED)
+# the numbers of the opening, checked against the claims
+for lit, nm in (("11.75 %", "eq18_vs_fig9_mean_abs_dev"), ("55", "n_fig9_markers"),
+                ("3.3", "eq18_over_sinclair_potter_low_end"),
+                ("2.1", "eq18_over_sinclair_potter_re35"), ("4.0", "fig8_max_over_eq17"),
+                ("4.5", "upwind_n400_over_true")):
+    claims.says(lit, nm)
 print(f"{len(claims.metrics)} claims: "
       + ", ".join(f"{sum(c['kind'] == k for c in claims.metrics.values())} {k}"
                   for k in ("value", "bound", "exact")))
@@ -1833,6 +2033,14 @@ _lbl_A = f"Eq. (18) 1st coefficient read as {_A_WRONG}"
 brk(_lbl_A, "eq15_vs_fig9_mean_abs_dev", _V1A["mad15"])
 brk(_lbl_A, "eq15_vs_fig9_bias", _V1A["bias15"])
 brk(_lbl_A, "null_molecular_mean_abs_dev", _V1A["mad_mol"])
+_n15 = eq15_refit(_pe_shift)
+brk(_lbl_shift, "eq15_refit_eddy_coefficient", _n15["eddy"])
+brk(_lbl_shift, "eq15_refit_mean_abs_dev", _n15["mad"])   # blind: a common factor is absorbed by the refit
+brk(_lbl_fused, "eq15_refit_mean_abs_dev",
+    eq15_refit(_pe_plus, Re=np.append(Re_d, _fused["reynolds"]))["mad"])
+_lbl_sp = "the Sinclair and Potter line read 4 px higher"
+brk(_lbl_sp, "eq18_over_sinclair_potter_low_end", sp_factor(RE_SP[0], shift_px=4.0))
+brk(_lbl_sp, "eq18_over_sinclair_potter_re35", sp_factor(RE_SP[1], shift_px=4.0))
 _PXD_WRONG = PX_PER_DECADE / 10
 _mv, _bm, _ = v3_stats(_PXD_WRONG)
 _lbl_px = f"ordinate calibration read as {_PXD_WRONG:g} px per decade"
@@ -1929,6 +2137,17 @@ brk(f"u_mf read from the sand row ({umf_sand} cm/s)", "fig15_u_over_umf",
 brk(_lbl_g, "fig15_measured_over_eq17", DL15 / D_L_eq17(U15, DP15, gamma=GAMMA_WRONG))
 brk(_lbl_sand, "sigma_over_tbar_assumed", sigma_over_tbar(DX_ASSUMED, u=_u15s))
 brk(_lbl_sand, "sigma_over_tbar_short", sigma_over_tbar(DX_SHORT, u=_u15s))
+_lbl_off = "departure taken at twice the plateau"
+for m, nm in (("diakon", "diakon"), ("sand", "sand"), ("glass beads", "glass")):
+    brk(_lbl_off, f"fig8_departure_over_umf_{nm}", fig8_departure(m, factor=2.0))
+brk(_lbl_g, "fig8_max_over_eq17", fig8_over_eq17(gamma=GAMMA_WRONG).max())
+_f15t, _f15c = (shape_ratios(*fig15_curves(a, b)) for a, b in ((READ_PX, 0.0), (0.0, READ_PX)))
+brk(f"computed points of Figure 15 {READ_PX:g} px later", "fig15_lag_over_width", _f15t["lag_w"])
+brk(f"computed points of Figure 15 {READ_PX:g} px later", "fig15_resid", _f15t["resid"])
+brk(f"computed points of Figure 15 {READ_PX:g} px higher", "fig15_height_ratio", _f15c["height"])
+_lbl_cut = "Appendix B scheme, record cut off at 65 % of its length"
+brk(_lbl_cut, "appendix_b_D_ratio", app_b_ratio(COURANTS[0], t_end_mult=0.65))
+brk(_lbl_cut, "appendix_b_prediction_gap", app_b_gap(t_end_mult=0.65))
 _lbl_vol = "exchange coefficient doubled in the bed after kappa is tuned"
 _scan_v, _runs_v = flux_scan(kappa_scale=2.0)
 brk(_lbl_vol, "flux_scan_sign_ok",
@@ -1940,6 +2159,11 @@ brk(_lbl_vol, "flux_scan_fast_lag_min", _fl_v.min())
 brk(_lbl_vol, "flux_scan_fast_lag_max", _fl_v.max())
 brk(_lbl_vol, "slow_case_resid", _runs_v[FF_SLOW]["resid"])
 brk(_lbl_vol, "fast_case_resid", _runs_v[FF_FAST]["resid"])
+brk(_lbl_vol, "slow_case_lag_over_width", _runs_v[FF_SLOW]["lag_w"])
+_top_v = split_case(SCAN_TOP.th1, SCAN_TOP.ratio, kappa_scale=2.0)
+brk(_lbl_vol, "split_scan_lag_over_width_max", _top_v["lag_w"])
+brk(_lbl_vol, "split_scan_height_at_lag_max", _top_v["height"])
+brk(_lbl_vol, "fig15_lag_over_scan_max", FIG15["lag_w"] / _top_v["lag_w"])
 brk(_lbl_vol, "symmetric_pulse_slow_lag", fine_case(FF_SLOW, tail=TAIL_SYM, n=N_FLUX,
                                                     kappa_scale=2.0)["lag"])
 brk(_lbl_vol, "symmetric_pulse_fast_lag", fine_case(FF_FAST, tail=TAIL_SYM, n=N_FLUX,
@@ -2054,6 +2278,11 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # - **It does not test whether a packed bed obeys Eq. (1).** Every simulation here
 #   assumes it. The paper's evidence for the assumption is its Figure 13
 #   comparison, whose response curves are not tabulated and are not reproduced.
+# - **It does not compare E&R with other gas data, and the paper does.** In its
+#   Figure 10 the curve of Sinclair and Potter, also for air through ballotini,
+#   lies well below Eq. (18) at the Reynolds numbers of the maximum, and it shows
+#   no maximum itself (the cell below prints the values). The mean deviation of the
+#   correlation is the scatter of one laboratory's data about its own fit.
 # - **It does not test the Reynolds-number definition.** Only one gas pair was
 #   ever run, so the $\nu$ in Re is untested; the authors say so themselves and
 #   nothing here improves on it.
@@ -2086,8 +2315,9 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 #   it cannot: with the bed as published, an absorbing outlet and an outflow face
 #   return the same numbers. That question belongs to
 #   [`A2.1`](../A2.1-danckwerts-boundary-conditions/).
-# - **The two-zone section is a demonstration of sufficiency, not an
-#   identification.** One number, an apparent $D_L$, cannot fix three parameters;
+# - **The two-zone section is a demonstration of sufficiency for the *sign* only,
+#   not an identification.** No bed scanned reaches the size of the discrepancy in
+#   Figure 15. One number, an apparent $D_L$, cannot fix three parameters;
 #   the scan says what the *sign* of the shape discrepancy implies, and no more.
 #   In particular the peak displacement is **not** a bound on what a two-zone
 #   description can explain: it is a maximum over whichever slice of
@@ -2096,6 +2326,21 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # - **Figure 15's detector separation is assumed, not printed.** The separation of
 #   Figure 13 is used; the paper's other test section is shorter, and the
 #   anomaly section reports what that does.
+
+# %%
+_pe_sp = [Pe_eq18(R) / f for R, f in zip(RE_SP, (SP_LOW, SP_HIGH))]
+display(Markdown(rf"""
+**Between laboratories.** Read from Figure 10, the curve of Sinclair and Potter is at
+$\mathrm{{Pe}}$ = {_pe_sp[0]:.2f} at $\mathrm{{Re}}$ = {RE_SP[0]:.1f} and {_pe_sp[1]:.2f} at
+$\mathrm{{Re}}$ = {RE_SP[1]}, where Eq. (18) gives {Pe_eq18(RE_SP[0]):.2f} and
+{Pe_eq18(RE_SP[1]):.2f}: a factor {SP_LOW:.1f} and {SP_HIGH:.1f} (reading error about 4 % in each
+coordinate), against a mean
+deviation of {V1['mad']:.1%} of E&R's own points. The curve still rises at its upper
+end, $\mathrm{{Pe}}$ = {fig10_sp.peclet.iloc[-1]:.1f} at $\mathrm{{Re}}$ =
+{fig10_sp.reynolds.iloc[-1]:.0f}. The text on p. 116 gives the range of that curve as
+$\mathrm{{Re}}$ = 0.1 to 20 and $\mathrm{{Pe}}$ = 0.77 to 2.49; the drawn line starts
+at $\mathrm{{Re}}$ = 1.1, and the line is used here.
+"""))
 
 # %% [markdown]
 # ## What pymrm adds
@@ -2115,9 +2360,12 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # $u h/2 + (\theta-\tfrac12)u^2\Delta t$, predicted before the runs and confirmed
 # on the ladder, and the two-zone reading of the authors' fine-particle shape
 # diagnostic. Their Appendix B computed the second response curve from the first
-# by explicit finite differences and tested convergence by halving the
-# intervals; this page shows what the untested version costs, and that the error
-# is not noise but a plausible dispersion coefficient. The moments, the
+# with central differences and the Du Fort-Frankel form of the diffusion term
+# (Eqs. 20 to 23), and tested convergence with $\delta x/2, \delta t/4$. That
+# scheme has no $u h/2$ term: its leading error lowers the dispersion coefficient
+# by $D_L(u\,\delta t/\delta x)^2$. The budget on this page is that of a first-order
+# upwind flux with implicit Euler, not of their calculation; it shows that such an
+# error is not noise but a plausible dispersion coefficient. The moments, the
 # convolution and the fits are `numpy` and `scipy`.
 
 # %% [markdown]
@@ -2126,8 +2374,10 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # **The measurement chain is the reusable part.** `simulate_experiment` plus
 # `invert_two_point` in `model.py` is a complete virtual tracer experiment: give
 # it a velocity and a dispersion coefficient and it returns what a two-detector rig
-# would report. Point it at any `S4` model (a reactor with reaction, an adsorbing
-# bed, a membrane module) and it answers "what apparent $D_L$ would a
+# would report. For another `S4` model (a reactor with reaction, an adsorbing bed, a
+# membrane module), record its concentration at two positions and pass the two
+# records to `invert_two_point`: `simulate_experiment` itself always builds a
+# `TracerBed`. The result answers "what apparent $D_L$ would a
 # residence-time experiment assign to this?" That is often the more useful number,
 # because the apparent one is what a fitted model inherits.
 #
@@ -2135,8 +2385,11 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # is also the structure of a mobile/stagnant adsorbent bed, of the bubble and
 # emulsion phases of a fluidised bed
 # ([`E2.1`](../E2.1-kunii-levenspiel-bubbling-bed/)), and of a trickle bed's
-# wetted and dry regions. Only the exchange coefficient and the velocity split
-# change; the exchange stays one `construct_coefficient_matrix` call with a
+# wetted and dry regions. The exchange coefficient, the velocity split and the
+# volume fractions change: for an adsorbent the fraction of the stagnant zone must
+# carry the capacity of the solid. `TwoZoneBed` gives both zones the same `D0`, so
+# a stagnant zone without axial dispersion needs its own coefficient in `d_face`.
+# The exchange stays one `construct_coefficient_matrix` call with a
 # $2\times2$ block and the shapes `((n, 2, 1), (n, 1, 2))`. A zone with zero
 # velocity needs no change to the assembly, but its outflow face then carries
 # nothing.
