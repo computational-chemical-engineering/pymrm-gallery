@@ -2,7 +2,9 @@
 
 Methods 1 and 2 of Wilke (1950) as root-found film equations, three exact
 routes to the same flux pair (closed form, matrix exponential, pymrm finite
-volume), all for a ternary gas film with species C stagnant.
+volume), the same finite-volume film with Wilke's rule at the local composition,
+and the Stefan-Maxwell effective diffusivity with the flux ratios kept, all for
+a ternary gas film with species C stagnant.
 """
 import numpy as np
 import scipy.sparse as sp
@@ -397,9 +399,16 @@ class SMFilm:
     through [B]^-1, so it is solved by pymrm.newton.  At steady state div N = 0,
     so N is the same at every face: that uniformity is the solve's residual
     re-expressed, and the iteration count never is a convergence assertion.
+
+    closure="rule" solves Wilke's rule at the local composition instead. Written
+    for N, c dy_i/dx = -(N_i - y_i N_t)/D'_i has the same diagonal of [B], since
+    (1 - y_i)/D'_i = sum_k y_k/D_ik, and the off-diagonal -y_i/D'_i in place of
+    -y_i/D_ij: the flux of the other species gets the mean coefficient D'_i
+    instead of the binary one.
     """
 
-    def __init__(s, e, n_z=80, binaries=None, c=C_TOT, nu=0, face="mean"):
+    def __init__(s, e, n_z=80, binaries=None, c=C_TOT, nu=0, face="mean",
+                 closure="pair"):
         """Set up the grid, operators and boundary conditions of one example.
 
         Parameters
@@ -417,12 +426,15 @@ class SMFilm:
         face : {'mean', 'left'}, optional
             Interior face composition: the mean of the two cells (second order)
             or the left cell's value (first order; a break-table defect).
+        closure : {'pair', 'rule'}, optional
+            Coefficient of the other species' flux in [B]: the binary D_AB
+            (Stefan-Maxwell) or D'_i of Wilke's rule at the face composition.
         """
         _, y1, y2, DAB, DAC, DBC = unpack(e)
         if binaries is not None:
             DAB, DAC, DBC = binaries
         s.DAB, s.DAC, s.DBC, s.c = DAB, DAC, DBC, c
-        s.y1, s.y2, s.n_z, s.face = y1, y2, n_z, face
+        s.y1, s.y2, s.n_z, s.face, s.closure = y1, y2, n_z, face, closure
         s.x_f = np.linspace(0.0, XLEN, n_z + 1)
         s.x_c = 0.5 * (s.x_f[:-1] + s.x_f[1:])
         s.shape = (n_z, 2)                              # spatial axis first, never (n,)
@@ -485,6 +497,9 @@ class SMFilm:
         B[:, 0, 1] = -yA / s.DAB
         B[:, 1, 0] = -yB / s.DAB
         B[:, 1, 1] = yA / s.DAB + yC / s.DBC
+        if s.closure == "rule":                 # 1/D'_i = B_ii / (1 - y_i)
+            B[:, 0, 1] = -yA * B[:, 0, 0] / (1.0 - yA)
+            B[:, 1, 0] = -yB * B[:, 1, 1] / (1.0 - yB)
         M = s.c * np.linalg.inv(B)
         return sp.csr_array((M.ravel(), s._cols, s._ptr), shape=s._shape2)
 
@@ -504,7 +519,7 @@ class SMFilm:
         return -(s._M(y) @ (s.grad @ y.reshape(-1) + s.gbc)).reshape(-1, 2)
 
     def residual(s, y):
-        """Steady-state residual -div N.
+        """Steady-state residual +div N.
 
         Parameters
         ----------
@@ -581,13 +596,14 @@ def g(s, y1, y2):
 R_RANGE = (1e-7, 1e5)   # |N_B/N_A| scanned by film_roots, either sign
 
 
-def film_roots(Kfun, y1, y2, n_scan=N_SCAN):
+def film_roots(Kfun, y1, y2, n_scan=N_SCAN, r_range=R_RANGE, sign=0):
     """Solve eq. (14) for A and for B simultaneously.
 
     Both equations say N_t = K_i * ln[(phi_i - y_i2)/(phi_i - y_i1)], and
     phi_A + phi_B = 1 because N_C = 0, so everything is a function of the single
-    ratio r = N_B/N_A.  Every sign change on 1e-7 <= |r| <= 1e5 (R_RANGE) is
-    bracketed by find_roots, so multiple solutions are found rather than missed.
+    ratio r = N_B/N_A.  Every sign change on r_range, by default
+    1e-7 <= |r| <= 1e5 (R_RANGE), is bracketed by find_roots, so multiple solutions
+    are found rather than missed.
 
     Parameters
     ----------
@@ -597,6 +613,10 @@ def film_roots(Kfun, y1, y2, n_scan=N_SCAN):
         Mole fractions at the two film ends (3,).
     n_scan : int, optional
         Scan points per sign of r.
+    r_range : tuple of float, optional
+        Smallest and largest |r| scanned.
+    sign : {0, 1, -1}, optional
+        Sign of r scanned; 0 scans both.
 
     Returns
     -------
@@ -612,8 +632,13 @@ def film_roots(Kfun, y1, y2, n_scan=N_SCAN):
             h = r * KA * g(1.0 + r, yA1, yA2) - KB * g(1.0 + 1.0 / r, yB1, yB2)
         return float(np.ravel(h)[0])
 
+    if sign:
+        found = find_roots(lambda z: H(sign * z), *r_range, n_scan=n_scan, log=True, xtol=1e-14)
+        roots = [sign * z for z in found["roots"]]
+    else:
+        roots = roots_both_signs(H, *r_range, n_scan=n_scan)
     out = []
-    for r in roots_both_signs(H, *R_RANGE, n_scan=n_scan):
+    for r in roots:
         KA, _ = Kfun(np.array([r]))
         NA = float(np.atleast_1d(KA)[0] * np.atleast_1d(g(np.array([1.0 + r]), yA1, yA2))[0])
         out.append((NA, r * NA))
@@ -699,7 +724,7 @@ def m2_pieces(yref, phiA, D, clip=True):
 
 
 def method2(e, clip=True, x=XLEN, binaries=None, c=C_TOT):
-    """Wilke's Method 2: the rule at a flux-weighted film composition.
+    """Wilke's Method 2: the rule with the flux ratios kept, eqs. (26)-(38).
 
     Parameters
     ----------
@@ -735,3 +760,83 @@ def method2(e, clip=True, x=XLEN, binaries=None, c=C_TOT):
     roots = film_roots(K, y1, y2)
     info = [m2_pieces(yref, NA / (NA + NB), D, clip) for NA, NB in roots]
     return roots, info
+
+
+# ================================ the effective diffusivity with the fluxes kept
+def ms_effective(y, i, N, D, y_factor=True):
+    """Stefan-Maxwell effective diffusivity of species i with every flux kept.
+
+    D_i = (N_i - y_i N_t) / sum_j (N_i y_j - y_i N_j)/D_ij, the coefficient that
+    makes N_i = -c D_i dy_i/dx + y_i N_t identical to the Stefan-Maxwell balance.
+    With N_j = 0 for every j != i it is `wilke_rule`.
+
+    Parameters
+    ----------
+    y : array_like
+        Mole fractions (3,).
+    i : int
+        Index of the diffusing species.
+    N : array_like
+        Fluxes of all three species, in any common unit (3,).
+    D : numpy.ndarray
+        Binary diffusivity matrix from `Dmat` (cm2/s).
+    y_factor : bool, optional
+        False drops the factor y_i in front of the N_j, as eq. (6.1.7) of Taylor
+        and Krishna (1993) is printed (a break-table defect).
+
+    Returns
+    -------
+    float
+        Effective diffusivity of species i (cm2/s).
+    """
+    w = y[i] if y_factor else 1.0
+    return (N[i] - y[i] * sum(N)) / sum((N[i] * y[j] - w * N[j]) / D[i, j]
+                                        for j in range(3) if j != i)
+
+
+def flux_ratio_iteration(e, binaries=None, c=C_TOT, x=XLEN, rtol=1e-9, max_iter=60,
+                         n_scan=60):
+    """Successive substitution on the fluxes with `ms_effective` at the mean composition.
+
+    Starts from the Method-1 fluxes. Each pass evaluates D_A and D_B at the last
+    fluxes and solves eq. (14) for both species with those two constants, scanning
+    N_B/N_A at its last sign and within a factor 4 of its last value.
+
+    Parameters
+    ----------
+    e : str
+        Example label of Table 1.
+    binaries : tuple of float, optional
+        Replacement (D_AB, D_AC, D_BC) in cm2/s.
+    c : float, optional
+        Total molar concentration P/RT (mol/cm3).
+    x : float, optional
+        Film length (cm).
+    rtol : float, optional
+        Largest relative flux change accepted as converged.
+    max_iter : int, optional
+        Largest number of passes.
+    n_scan : int, optional
+        Scan points of the flux ratio in each pass.
+
+    Returns
+    -------
+    tuple
+        (N, passes): the flux pair (mol/cm2/s) and the passes used.
+    """
+    _, y1, y2, DAB, DAC, DBC = unpack(e)
+    if binaries is not None:
+        DAB, DAC, DBC = binaries
+    D, ym = Dmat(DAB, DAC, DBC), 0.5 * (y1 + y2)
+    N = np.array(single(method1(e, x=x, binaries=binaries, c=c)[0], f"Method 1 {e}"))
+    for k in range(1, max_iter + 1):
+        last, sign = abs(N[1] / N[0]), int(np.sign(N[1] / N[0]))
+        KA, KB = (c * ms_effective(ym, i, (N[0], N[1], 0.0), D) / x for i in (0, 1))
+        new = np.array(single(film_roots(
+            lambda r: (np.full(np.shape(r), KA), np.full(np.shape(r), KB)), y1, y2,
+            n_scan=n_scan, r_range=(last / 4.0, 4.0 * last), sign=sign), f"substitution pass {k} of {e}"))
+        change = float(np.max(np.abs(new / N - 1.0)))
+        N = new
+        if change < rtol:
+            return N, k
+    raise RuntimeError(f"flux-ratio substitution for {e}: change {change:.1e} after {max_iter} passes")

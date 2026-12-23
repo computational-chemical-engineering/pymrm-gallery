@@ -74,7 +74,8 @@ adds: >
   with the paper's own results: the Bruggeman exponent in the cathode salt flux,
   where eps^1.5 is ruled out because it exhausts the electrolyte early in the
   discharge, contradicting their Figure 3; and the factor nu = 2 missing from
-  Eq. 5's concentration term, which thermodynamics requires for a 1:1 salt while
+  Eq. 5's concentration term, which the authors added in an erratum in 2018 (J. Electrochem.
+  Soc. 165(11) X13, doi 10.1149/2.1181811jes) and thermodynamics requires for a 1:1 salt, while
   the printed form comes closer to the discharge and charge curves. It sweeps and refines the porosity optimisation
   the paper reports as one sentence: the maximum is at 0.591
   <!-- claim: porosity_optimum -->, equal to the paper's 0.60 within the flatness of
@@ -134,13 +135,15 @@ caveats: >
   as the paper describes, would increase the deviation with the factor 2 in Eq. 5
   and act in the right direction with the printed factor; neither is computed.
 
-  The factor nu = 2 in Eq. 5 is settled by thermodynamics and NOT by Figure 2:
+  The factor nu = 2 in Eq. 5 is settled by the authors' erratum of 2018 and by
+  thermodynamics, and NOT by Figure 2:
   the printed form gives a smaller mean deviation on discharge
   (18.2 <!-- claim: nu1_mad_mV --> mV) and on charge
   (21.7 <!-- claim: nu1_mad_charge_mV --> mV), and puts the transport-limited
   crossings late where the corrected one puts them early; the two bracket the
   published discharge crossings. The published curves may have been computed with
-  Eq. 5 as printed, which is an inference. The page prints both rather than
+  Eq. 5 as printed, which is an inference: the erratum calls the error typographical and
+  does not say which form was computed. The page prints both rather than
   choosing by fit.
 
   The 1.9 V and 1.7 V crossings are used as endpoint markers instead of "where

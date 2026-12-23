@@ -41,7 +41,7 @@ Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I
 | J1.23 | DAC on an amine resin column (Elfving-Sainio) | Elfving & Sainio, *Chemical Engineering Science* 246 (2021) | Breakthrough versus humidity | S4+S5 | T3 | P1 |
 | J1.24 | TVSA desorption for DAC on amine cellulose | Wurzbacher et al., *Chemical Engineering Journal* 283 (2016) | Desorbed CO2 and temperature in desorption | S4+S7 | T2 | P2 |
 | J1.25 | Ammonia synthesis loop with absorbent separation | Malmali et al., *Industrial & Engineering Chemistry Research* 55 (2016) | Production rate versus recycle and pressure | S1+S2 | T3 | P2 |
-| J1.26 | Equilibrium-theory TSA, step-isotherm adsorbents | Joss et al., *Industrial & Engineering Chemistry Research* 54 (2015) | Purity, recovery and duty versus regeneration T | S5+S7 | T3 | P2 |
+| J1.26 | Equilibrium-theory TSA, step-isotherm adsorbents | Joss et al., *Industrial & Engineering Chemistry Research* 54 (2015) | Purity, recovery and duty versus regeneration T | S4+S5+S10 | T2 | P2 |
 | J1.27 | Ligand-assisted displacement chromatography of rare earths | Ding et al., *Green Chemistry* 22 (2020) | Isotachic displacement train | S4+S5+S10 | T3 | P2 |
 | J1.28 | Continuous multi-column Protein A capture | Baur et al., *Biotechnology Journal* 11 (2016) | Productivity versus capacity utilisation | S4+S7 | T3 | P2 |
 | J1.29 | Lithium recovery from brine on Li-Al LDH columns | Paranthaman et al., *Environmental Science & Technology* 51 (2017) | Li loading and elution curves | S4 | T3 | P3 |
@@ -131,7 +131,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.45 | CO2 GDE flow cell at high single-pass conversion | Kas et al., *ACS Sustainable Chemistry & Engineering* 9 (2021) | Local current and conversion along the channel | S2+S8+S10 | T3 | P2 |
 | J3.46 | Bipolar membrane water dissociation | Bui et al., *ACS Applied Materials & Interfaces* 12 (2020) | Current-voltage curve with field-enhanced dissociation | S3+S10 | T3 | P2 |
 | J3.47 | Pulsed CO2 electrolysis on copper | Bui et al., *ACS Energy Letters* 6 (2021) | Local pH and product currents under pulses | S4+S10 | T3 | P2 |
-| J3.48 | MSMR open-circuit potential model | Verbrugge et al., *Journal of The Electrochemical Society* 164 (2017) | Electrode OCV versus lithiation | S1+S10 | T3 | P2 |
+| J3.48 | MSMR open-circuit potential model | Verbrugge et al., *Journal of The Electrochemical Society* 164 (2017) | Fick diffusivity from the OCV curve, and what a potential step averages | S4 | T3 | P2 |
 | J3.49 | Silicon/graphite composite negative electrode DFN | Ai et al., *Journal of Power Sources* 527 (2022) | Voltage and per-material lithiation | S8+S10 | T3 | P2 |
 | J3.50 | Coupled degradation mechanisms in one cell model | O'Kane et al., *Physical Chemistry Chemical Physics* 24 (2022) | Capacity and resistance versus cycles | S8+S10+S1 | T2 | P3 |
 | J3.51 | 2-D flow-between capacitive deionization cell | Hemmatifar et al., *The Journal of Physical Chemistry C* 119 (2015) | Effluent concentration versus time | S6+S10+S4 | T2 | P3 |

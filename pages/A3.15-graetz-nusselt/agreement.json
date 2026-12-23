@@ -2,7 +2,7 @@
   "page": "A3.15",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -71,8 +71,29 @@
     },
     "series_coeff_mu10_printed_err": {
       "kind": "value",
+      "value": 0.024457930099812453,
+      "rtol": 0.001,
+      "note": "with the damaged digit read as 9"
+    },
+    "series_coeff_mu10_exact": {
+      "kind": "value",
+      "value": 9.26714481977315e-09,
+      "rtol": 1e-06
+    },
+    "series_coeff_mu10_err_if_read_3": {
+      "kind": "value",
       "value": 0.6229906764222204,
       "rtol": 0.001
+    },
+    "poly_root_mu1_read_9": {
+      "kind": "value",
+      "value": 2.7043923239369514,
+      "rtol": 1e-05
+    },
+    "poly_root_mu1_read_3": {
+      "kind": "value",
+      "value": 2.704643247454214,
+      "rtol": 1e-05
     },
     "mu1_printed_rel_err": {
       "kind": "value",
@@ -197,6 +218,11 @@
       "value": 0.0004294634667818542,
       "rtol": 0.05
     },
+    "nu_infinity_from_printed_mu1": {
+      "kind": "value",
+      "value": 3.656619245,
+      "rtol": 0.0001
+    },
     "leveque_const_rel_err": {
       "kind": "value",
       "value": 0.0002873124723546949,
@@ -239,6 +265,13 @@
       "value": 7.808400906514973,
       "rtol": 0.001
     },
+    "runs_kc_off_own_formula": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.2973567221123288,
+      "min_margin": 0.1,
+      "note": "runs whose printed k/c is more than 1 % from his own formula"
+    },
     "formula_reproduces_kc_mean_dev": {
       "kind": "value",
       "value": 0.0070821908652992215,
@@ -271,6 +304,18 @@
       "value": 0.9818018999809691,
       "rtol": 0.01
     },
+    "entrance_length_water_head_I": {
+      "kind": "value",
+      "value": 4.6262931493747725,
+      "rtol": 0.01,
+      "unit": "cm"
+    },
+    "entrance_length_water_head_III": {
+      "kind": "value",
+      "value": 1.1448545573077005,
+      "rtol": 0.01,
+      "unit": "cm"
+    },
     "kc_spread_calibration_unfitted": {
       "kind": "value",
       "value": 0.15582336714889092,
@@ -293,6 +338,11 @@
       "value": 0.15581193705865562,
       "rtol": 0.01
     },
+    "repeat_run_scatter_largest": {
+      "kind": "value",
+      "value": 0.05679140467033917,
+      "rtol": 0.01
+    },
     "kc_spread_thermometry_sigma": {
       "kind": "value",
       "value": 0.007655514716009398,
@@ -300,7 +350,7 @@
     },
     "kc_spread_thermometry_sigma_wide": {
       "kind": "value",
-      "value": 0.01945472697660702,
+      "value": 0.02405174425554872,
       "rtol": 0.01
     },
     "kc_spread_significance": {
@@ -310,7 +360,24 @@
     },
     "kc_spread_significance_wide": {
       "kind": "value",
-      "value": 8.00953759650587,
+      "value": 6.478672211598233,
+      "rtol": 0.01
+    },
+    "liquids_middle_head_above_upper": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.012345860890013771,
+      "min_margin": 0.001,
+      "note": "k/c at head II over head I, minus 1, per liquid; computed constants"
+    },
+    "kc_middle_over_upper_head_largest": {
+      "kind": "value",
+      "value": 0.06883606191726477,
+      "rtol": 0.01
+    },
+    "kc_middle_over_upper_head_alcohol": {
+      "kind": "value",
+      "value": -0.02690135474819666,
       "rtol": 0.01
     },
     "liquids_lowest_head_highest_kc": {
@@ -319,6 +386,26 @@
       "margin": 0.012345860890013771,
       "min_margin": 0.001,
       "note": "k/c at the lowest head over the next highest, minus 1, per multi-head liquid; computed constants"
+    },
+    "runs_at_lowest_head": {
+      "kind": "exact",
+      "value": 4,
+      "note": "all liquids, head III"
+    },
+    "runs_at_lowest_head_never_fitted": {
+      "kind": "exact",
+      "value": 3,
+      "note": "head III, not starred"
+    },
+    "runs_at_lowest_head_never_fitted_consistent": {
+      "kind": "exact",
+      "value": 2,
+      "note": "head III, not starred, printed k/c within 1 % of his formula"
+    },
+    "kc_spread_cuso4_without_inconsistent_run": {
+      "kind": "value",
+      "value": 0.15841279790625537,
+      "rtol": 0.01
     },
     "kc_spread_out_of_sample_water": {
       "kind": "value",
@@ -350,16 +437,71 @@
       "value": 0.07209514827512307,
       "rtol": 0.01
     },
-    "runs_never_fitted": {
-      "kind": "exact",
-      "value": 48,
-      "structural": true,
-      "note": "rows of the CSV minus the starred calibration rows"
-    },
-    "water_k_shift_unfitted": {
+    "film_conductance_hoR": {
       "kind": "value",
-      "value": -0.21612154756122814,
-      "rtol": 0.01
+      "value": 0.7883317029998727,
+      "rtol": 0.01,
+      "unit": "cal/(cm min K)"
+    },
+    "film_spread_starred": {
+      "kind": "value",
+      "value": 0.022730408447257825,
+      "rtol": 0.02
+    },
+    "film_spread_water": {
+      "kind": "value",
+      "value": 0.027859751756051827,
+      "rtol": 0.02
+    },
+    "film_spread_cuso4": {
+      "kind": "value",
+      "value": 0.0862732740848007,
+      "rtol": 0.02
+    },
+    "film_spread_alcohol": {
+      "kind": "value",
+      "value": 0.14885470883084917,
+      "rtol": 0.02
+    },
+    "film_spread_nacl": {
+      "kind": "value",
+      "value": 0.040219256362639254,
+      "rtol": 0.02
+    },
+    "film_k_water_over_his": {
+      "kind": "value",
+      "value": 0.15052566403524525,
+      "rtol": 0.02
+    },
+    "nusselt_wall_resistance_bi10": {
+      "kind": "value",
+      "value": 3.761911319477091,
+      "rtol": 0.001
+    },
+    "nusselt_wall_resistance_gap": {
+      "kind": "bound",
+      "value": 0.0002566723067907173,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "nusselt() against the closed form with mu_1 of film_modes; grid error"
+    },
+    "nusselt_slab_hydraulic_diameter": {
+      "kind": "value",
+      "value": 7.539234050250991,
+      "rtol": 0.001
+    },
+    "nusselt_slab_balance_gap": {
+      "kind": "bound",
+      "value": 0.00025102844882485265,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "nusselt() against the balance over the slab's cross-section; grid error"
+    },
+    "k_drop_unfitted_water": {
+      "kind": "value",
+      "value": 0.21612154756122814,
+      "rtol": 0.01,
+      "note": "fall of the mean k of water without the fit"
     },
     "k_drop_unfitted_least": {
       "kind": "value",
@@ -372,6 +514,11 @@
       "value": 0.24453805403968498,
       "rtol": 0.01,
       "note": "largest fall of a liquid's mean k without the fit"
+    },
+    "head_I_over_III_kc_error": {
+      "kind": "value",
+      "value": 2.072504874005112,
+      "rtol": 0.01
     },
     "head_I_over_III_amplification": {
       "kind": "value",
@@ -391,6 +538,21 @@
     ],
     "kc_10_vs_20_modes": [
       "below 1e-12"
+    ],
+    "kc_spread_calibration_unfitted": [
+      "15.6 %"
+    ],
+    "k_drop_unfitted_water": [
+      "21.6 %"
+    ],
+    "film_k_water_over_his": [
+      "15 %"
+    ],
+    "kc_middle_over_upper_head_largest": [
+      "6.9 %"
+    ],
+    "nu_infinity_from_printed_mu1": [
+      "3.6566"
     ]
   },
   "breaks": {
@@ -472,6 +634,9 @@
     "mu2_printed_rel_err": [
       "eigen(weight=1): plug flow"
     ],
+    "nu_infinity_from_printed_mu1": [
+      "the root printed on p. 90"
+    ],
     "p1_cup": [
       "p_1 of the area mean"
     ],
@@ -486,7 +651,8 @@
     ],
     "leveque_const_rel_err": [
       "plug=True",
-      "r_grade=1.0"
+      "r_grade=1.0",
+      "nu_r=0"
     ],
     "leveque_richardson_rel_err": [
       "plug=True"
@@ -496,6 +662,18 @@
     ],
     "leveque_order_min": [
       "limiter=None"
+    ],
+    "series_coeff_mu10_exact": [
+      "series_coeffs(weight_term=False)"
+    ],
+    "series_coeff_mu10_err_if_read_3": [
+      "series_coeffs(weight_term=False)"
+    ],
+    "poly_root_mu1_read_9": [
+      "first_root with the digit read as 3"
+    ],
+    "poly_root_mu1_read_3": [
+      "first_root with the digit read as 9"
     ],
     "series_coeff_mu8_printed_err": [
       "series_coeffs(weight_term=False)"
@@ -521,6 +699,9 @@
     "formula_misprint_kc_mean_dev": [
       "mu_1 = 2.7043 (his p. 87 root)"
     ],
+    "runs_kc_off_own_formula": [
+      "mu_1 = 2.4013 (the printed exponent)"
+    ],
     "T_mean_rows_within_0p02": [
       "T_mean taken as T_in"
     ],
@@ -533,6 +714,12 @@
     "axial_pert_rel_gap": [
       "perturbation projected against s ds (area weight)",
       "Pe fits extended to the outlet x = X"
+    ],
+    "entrance_length_water_head_I": [
+      "viscosity of water at 10 C (1.3 mPa s)"
+    ],
+    "entrance_length_water_head_III": [
+      "viscosity of water at 10 C (1.3 mPa s)"
     ],
     "flow_vs_head_exponent_mean": [
       "heads I and III interchanged"
@@ -555,14 +742,38 @@
     "kc_spread_significance": [
       "sigma_spread(coarsen=10)"
     ],
+    "repeat_run_scatter_largest": [
+      "plug-flow constants in the inversion"
+    ],
     "kc_spread_thermometry_sigma_wide": [
       "widest budget with coarsen=10"
     ],
     "kc_spread_significance_wide": [
       "widest budget with coarsen=10"
     ],
+    "liquids_middle_head_above_upper": [
+      "his fitted constants"
+    ],
+    "kc_middle_over_upper_head_largest": [
+      "his fitted constants"
+    ],
+    "kc_middle_over_upper_head_alcohol": [
+      "his fitted constants"
+    ],
     "liquids_lowest_head_highest_kc": [
       "his fitted constants"
+    ],
+    "runs_at_lowest_head": [
+      "runs_at('I')"
+    ],
+    "runs_at_lowest_head_never_fitted": [
+      "runs_at('I')"
+    ],
+    "runs_at_lowest_head_never_fitted_consistent": [
+      "mu_1 = 2.4013 (the printed exponent)"
+    ],
+    "kc_spread_cuso4_without_inconsistent_run": [
+      "the inconsistent run kept"
     ],
     "kc_spread_out_of_sample_water": [
       "his fitted constants"
@@ -582,7 +793,40 @@
     "kc_spread_out_of_sample_alcohol_fitted": [
       "computed constants"
     ],
-    "water_k_shift_unfitted": [
+    "film_spread_starred": [
+      "film_results(HR=1e9): no film"
+    ],
+    "film_spread_water": [
+      "film_results(HR=1e9): no film"
+    ],
+    "film_spread_cuso4": [
+      "film_results(HR=1e9): no film"
+    ],
+    "film_spread_alcohol": [
+      "film_results(HR=1e9): no film"
+    ],
+    "film_spread_nacl": [
+      "film_results(HR=1e9): no film"
+    ],
+    "film_k_water_over_his": [
+      "film_results(HR=1e9): no film"
+    ],
+    "film_conductance_hoR": [
+      "film fitted to the first two starred rows only"
+    ],
+    "nusselt_wall_resistance_bi10": [
+      "inv_bi=0"
+    ],
+    "nusselt_wall_resistance_gap": [
+      "inv_bi=0"
+    ],
+    "nusselt_slab_hydraulic_diameter": [
+      "nu_r=1"
+    ],
+    "nusselt_slab_balance_gap": [
+      "nu_r=1"
+    ],
+    "k_drop_unfitted_water": [
       "his fitted constants"
     ],
     "k_drop_unfitted_least": [
@@ -590,6 +834,9 @@
     ],
     "k_drop_unfitted_most": [
       "his fitted constants"
+    ],
+    "head_I_over_III_kc_error": [
+      "plug-flow constants in the inversion"
     ],
     "head_I_over_III_amplification": [
       "plug-flow constants in the inversion"

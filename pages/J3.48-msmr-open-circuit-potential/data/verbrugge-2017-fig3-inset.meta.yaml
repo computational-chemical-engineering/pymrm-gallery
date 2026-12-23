@@ -1,0 +1,47 @@
+dataset_id: verbrugge-2017-fig3-inset
+title: 'Fig. 3 (right, inset): -dx/dU of graphite, measured (dotted) and model (solid grey)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Verbrugge, M.
+  - Baker, D.
+  - Koch, B.
+  - Xiao, X.
+  - Gu, W.
+  year: 2017
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese
+    Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
+  doi: 10.1149/2.0341708jes
+  access: Publisher PDF held outside the repository; open access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi JPEG; 1 px = 0.035 1/V and 0.5 mV
+  figure: Fig. 3 inset, p. E3248
+  tool: poppler pdfimages -j and the planner's script j348_digitise.py (numpy, Pillow, scipy.ndimage), kept in the
+    build notes (gallery-p-notes/j348_data/), not in the repository
+  procedure: 'Native 300 ppi JPEG. U axis: rows 34.7 (0.25 V) and 443 (0.05 V), checked on the 0.01 V gridlines;
+    -dx/dU axis: columns 1483 (0) and 2047 (20 1/V). At each potential the centre of the dark run is the measured
+    curve, the centre of the grey run the model line; grey pixels within 0.08 1/V of the dots are dropped as halo.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.03 1/V and +-0.5 mV; on steep flanks the potential error dominates
+  completeness: valleys and shoulders only (0.0675-0.075, 0.1025-0.115, 0.145-0.205, 0.225-0.245 V); the plateau
+    peaks run off the inset and are read from the main panel in verbrugge-2017-fig3-peaks.csv
+conditions: 'Measured curve: C/100, slope over 241 data points (filtered). Model line: the Table I fit.'
+columns:
+- name: U_V
+  unit: V
+  description: potential against Li
+- name: exp_mdxdU_per_V
+  unit: 1/V
+  description: measured curve
+- name: drawn_model_mdxdU_per_V
+  unit: 1/V
+  description: drawn model line (empty where hidden by the dots)
+use: 'DIGITISED: the drawn model line checks Table I (C2); the measured curve shows how far dx/dU of Table I can
+  be trusted (C7).'

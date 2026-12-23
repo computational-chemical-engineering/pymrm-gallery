@@ -1,11 +1,14 @@
 id: J1.26
 section: J
-title: Equilibrium-theory TSA, step-isotherm adsorbents
 catalog_reference: Joss et al., Industrial & Engineering Chemistry Research 54 (2015)
 priority: P2
-tier: T3
-structures: S5+S7
 status: unclaimed
+title: "The TSA shortcut model with step isotherms: what an isothermal adsorption step leaves out"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). EQUATIONS FROM JOSS ET AL. 2015 (PAGE = PDF
+  + 3026), ALL NUMBERS FROM HEFTI ET AL. 2016 (PAGE = PDF + 152, TABLES 1 TO 5). JOSS OWN 13X EXAMPLE IS NOT REBUILT: ITS SIPS
+  PARAMETERS ARE ONLY IN THE SI. DETAILED-MODEL EQUATIONS AND STEP TIMES ARE NOT PRINTED. FIG. 6 AND FIG. 8 POINTS ARE DIGITISED.'
+tier: T2
+structures: [S4, S5, S10]
 reference:
   authors:
   - Joss, L.
@@ -14,17 +17,26 @@ reference:
   - Marx, D.
   - Mazzotti, M.
   year: 2015
-  title: 'Temperature Swing Adsorption for the Recovery of the Heavy Component: An
-    Equilibrium-Based Shortcut Model'
+  title: 'Temperature Swing Adsorption for the Recovery of the Heavy Component: An Equilibrium-Based Shortcut Model'
   container: Industrial & Engineering Chemistry Research 54 3027-3038
   doi: 10.1021/ie5048829
+reference_read_from:
+  authors:
+  - Hefti, M.
+  - Joss, L.
+  - Bjelobrk, Z.
+  - Mazzotti, M.
+  year: 2016
+  title: 'On the potential of phase-change adsorbents for CO2 capture by temperature swing adsorption'
+  container: Faraday Discussions 192 153-179
+  doi: 10.1039/c6fd00040a
 paper:
   on_disk: [Joss2015-temperature-swing-adsorption-recovery-heavy-IECR54-3027.pdf, Hefti2016-potential-phase-change-adsorbents-co2-tsa-FaradayDiscuss192-153.pdf]
-  open_access: false
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  open_access: null
+  checked: '2026-12-22'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Both papers read in full. Hefti applies the Joss model to step isotherms and prints every isotherm and column number the page
+  needs. Not printed: gas heat capacity, total void
+  fraction (it follows from the printed densities), step times of the detailed runs of Hefti; bed pressure 1.0 or 1.1 bar. The case
+  file had the structures as a string, tier T3, and "data availability judged from abstracts"; all three are replaced.'
+updated: '2026-12-23'

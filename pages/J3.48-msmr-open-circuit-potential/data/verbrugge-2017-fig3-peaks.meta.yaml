@@ -1,0 +1,41 @@
+dataset_id: verbrugge-2017-fig3-peaks
+title: 'Fig. 3 (right, main panel): heights of the three measured peaks of -dx/dU of graphite'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Verbrugge, M.
+  - Baker, D.
+  - Koch, B.
+  - Xiao, X.
+  - Gu, W.
+  year: 2017
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese
+    Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
+  doi: 10.1149/2.0341708jes
+  access: Publisher PDF held outside the repository; open access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi JPEG; 1 px = 0.064 1/V
+  figure: Fig. 3, right, main panel, p. E3248
+  tool: poppler pdfimages -j; numpy and Pillow, by the builder
+  procedure: 'Native 300 ppi JPEG. Axis columns 1143 (0) and 2082.5 (60 1/V). The two tall peaks: rightmost dark
+    pixel of the dotted (measured) curve in the rows of the peak. The peak near 214 mV: read by eye on a fourfold
+    enlargement, because the arrow and the inset frame share its rows.'
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-23'
+  estimated_error: +-0.3 1/V (about the dot diameter)
+  completeness: all three peaks
+conditions: C/100, slope over 241 data points (filtered).
+columns:
+- name: label_mV
+  unit: mV
+  description: plateau label printed in Fig. 3 (left)
+- name: peak_mdxdU_per_V
+  unit: 1/V
+  description: height of the measured peak
+use: 'DIGITISED: measured over model height of the three peaks (R3).'

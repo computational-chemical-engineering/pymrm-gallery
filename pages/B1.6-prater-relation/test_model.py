@@ -10,7 +10,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import FirstOrder, TwoFieldPellet, ReducedPellet, violation  # noqa: E402
+from model import (FirstOrder, ReducedPellet, SquarePrism, TwoFieldPellet, ZeroOrder,  # noqa: E402
+                   violation)
 
 PAGE = HERE.name
 
@@ -37,6 +38,20 @@ def test_reduced_equation_matches_two_field():
     v, _ = pel.solve(0.5, 0.6, FirstOrder(20.0))
     y_red = ReducedPellet("cylinder", 100).solve(0.5, 0.6, 20.0, v[:, :1])
     assert np.max(np.abs(y_red[:, 0] - v[:, 0])) < 1e-10
+
+
+def test_dead_core_reaches_the_prater_maximum():
+    """A zero-order rate that stops at y = 0: identity kept, core at 1 + beta."""
+    v, _ = TwoFieldPellet("sphere", 100).solve(4.0, 0.1, ZeroOrder(10.0, k_off=1e-4))
+    assert violation(v, 0.1) < 1e-10
+    assert abs((v[0, 1] - 1.0) / 0.1 - 1.0) < 1e-6
+
+
+def test_square_prism_needs_equal_biot_numbers():
+    """In bulk values the relation is exact at Bi_m = Bi_h and fails otherwise."""
+    rate = FirstOrder(20.0)
+    assert violation(SquarePrism(20, 100.0, 100.0).solve(3.0, 0.05, rate), 0.05) < 1e-10
+    assert violation(SquarePrism(20, 100.0, 10.0).solve(3.0, 0.05, rate), 0.05) > 0.3
 
 
 def test_stored_claim_reproduced():

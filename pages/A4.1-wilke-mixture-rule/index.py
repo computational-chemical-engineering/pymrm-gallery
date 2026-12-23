@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Fick's law with Wilke's mixture rule for the effective diffusivity"
-# description: "Wilke's 1950 rule is exact when a species diffuses through gases that are genuinely stagnant, so reporting agreement there proves nothing. His own paper supplies the test that can fail: eight ternary film problems solved three ways, with the exact Stefan-Maxwell solution printed beside the rule. Recomputed here, the rule is wrong by tens of percent on the minority flux, and the failure is not in the harmonic average but in the composition it is frozen at, which his own second method largely repairs."
+# description: "Wilke's 1950 rule is exact when a species diffuses through gases that are genuinely stagnant, so reporting agreement there proves nothing. His own paper supplies the test that can fail: eight ternary film problems solved three ways, with the exact Stefan-Maxwell solution printed beside the rule. Recomputed here, the rule is wrong by tens of percent on the minority flux because it weighs the flux of the other species with the wrong diffusivity; his own second method puts the flux ratios back and largely repairs it."
 # categories: [sec:A, struct:S3, tier:T0, data:tier6, phase:gas]
 # date: 2026-08-07
 # ---
@@ -26,8 +26,21 @@
 #
 # **Catalog ID:** `A4.1` · **Structure:** `S3` (1-D steady BVP) · **Tier:** T0
 #
-# Every reactor model that carries one diffusion coefficient per species in a
-# multicomponent gas is using some version of
+# **Wilke's rule gives each species in a gas mixture one effective
+# diffusivity, built from the binary ones; at a given composition it is exact
+# when every other species stands still. On the eight ternary gas films of his
+# own paper, each with one stagnant and two diffusing gases, the rule at the
+# mean film composition misses the exact Stefan-Maxwell flux by 24.2 % to
+# 86.6 % for the smaller of the two fluxes, and stays within 2.31 % only for a
+# species that carries nearly the whole net flux. The cause is the flux of the
+# other species, which the rule weighs with its mean diffusivity instead of
+# the binary one: evaluated at the local composition everywhere in the film,
+# the rule is still up to 79.2 % wrong. Keeping the flux ratios at the same
+# mean composition, as Wilke's second method does, brings the worst error down
+# to 12.1 %.**
+#
+# Many reactor models that carry one diffusion coefficient per species in a
+# multicomponent gas use some version of
 #
 # $$
 # D'_A \;=\; \frac{1-y_A}{\dfrac{y_B}{D_{AB}}+\dfrac{y_C}{D_{AC}}+\dfrac{y_D}{D_{AD}}+\cdots}
@@ -53,16 +66,21 @@
 # ways (a closed form derived here, a matrix exponential, and a pymrm
 # finite-volume solve), and measures how the rule fails.
 #
-# **The result**, printed in the headline cell below: against the exact solution
-# of his own eight problems the rule is wrong by tens of percent on the species
-# that carries the minority of the net flux. But the failure is not in the
-# harmonic average: replacing it with the weighted *arithmetic* mean that
+# The headline cell below prints the errors. The weighted *arithmetic* mean that
 # J. H. Arnold attributes to Hougen and Watson in the paper's own printed
-# Discussion ("the latter is badly in error in some cases") leaves the median
-# error almost where it was and makes the worst case far worse. What costs the
-# accuracy is the *composition* the rule is frozen at: Wilke's Method 2 uses the
-# identical harmonic rule at a flux-weighted film composition instead of the
-# arithmetic mean, and its worst error is a fraction of Method 1's.
+# Discussion ("the latter is badly in error in some cases") is the null baseline:
+# it is worse on most of the fluxes and its worst error is far larger. A
+# second cell tests the cause. Wilke took the mean film composition as "the first
+# possible explanation", tested it on Example IV and rejected it: the method "does
+# not completely account for the effects of simultaneous diffusion of various
+# components" (journal pp. 98 and 99). On p. 100 he still writes that "if the
+# diffusion coefficient did not change across the film Method 1 would be valid";
+# Examples II and III, whose two ends are nearly equal in composition, contradict
+# that: the rule misses their smaller flux by about 30 %. The page evaluates the rule at the local
+# composition in all eight films, so that nothing is frozen, and reaches the same
+# verdict; and it shows that Method 2, written out, is the Stefan-Maxwell
+# effective diffusivity with the flux ratios kept, at the unchanged mean
+# composition. What freezing that composition costs is Method 2's remaining error.
 #
 # Three printed defects are proved from the paper's own numbers along the way,
 # two printed typos are quoted with `[sic]` rather than corrected, and one
@@ -96,6 +114,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # %%
 import pymrm
 import re, textwrap, time
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -105,7 +124,8 @@ from pymrm.checks import observed_orders
 from gallery_utils import load_data, Claims
 from model import (unpack, Dmat, wilke_rule, arith_rule, exact_closed, exact_expm,
                    roots_both_signs, single, exact_solve, SMFilm, method1,
-                   m2_pieces, method2, set_table,
+                   m2_pieces, method2, set_table, ms_effective,
+                   flux_ratio_iteration, g as film_log,
                    P_MM, XLEN, T_K, R_GAS, P_ATM, C_TOT, SCALE)
 
 T_START = time.time()
@@ -130,7 +150,7 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 # render, cropped and re-read at digit scale. The identity was confirmed from the
 # document itself, title page, by-line, affiliation, running feet
 # (`Vol. 46, No. 2` / `CHEMICAL ENGINEERING PROGRESS` / `February, 1950`,
-# pages 95–104), the 30-item Literature Cited, and the signed Discussion, and
+# pages 95–104), the Literature Cited that runs to no. 33, and the signed Discussion, and
 # independently by Taylor and Krishna's reference list.
 #
 # The name attaches to at least four different results and they get confused. The
@@ -150,7 +170,9 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 # ### The second witness
 #
 # Taylor and Krishna (1993), *Multicomponent Mass Transfer*, Wiley, is on disk and
-# is used here for three things only: it prints the rule as eq. (6.1.14) with
+# is used here for four things only: it prints the general effective diffusivity
+# with every flux kept, eq. (6.1.7), to which Method 2 is compared; it prints the
+# rule as eq. (6.1.14) with
 # `(Wilke, 1950)` inline and states the condition, quoted as printed, stray
 # article and all: *"When species $i$ diffuses through **a** [sic] $n-1$ stagnant
 # gases and we have $N_j = 0$, $i \neq j$"*; its section 8.6
@@ -251,9 +273,10 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 # \tag{25}
 # $$
 #
-# ### Method 2: the same rule, at an *effective film* composition
+# ### Method 2: the rule with the flux ratios kept
 #
-# Wilke's own refinement. Partial film pressure factors are defined pairwise
+# Wilke's own refinement, which he describes as the same rule at an *effective film
+# composition*. Partial film pressure factors are defined pairwise
 # (eqs. 30–32), for instance
 #
 # $$
@@ -276,6 +299,38 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 # cases it is recommended that the presence of the component giving the negative
 # value be neglected … and its partial film pressure factor assumed equal to zero
 # in Equations (27)-(29)."* Example VIII takes that branch.
+#
+# Wilke offers the effective composition "only in a qualitative sense with no
+# pretense of rigor" (p. 100). Written out, its coefficient is exact at one composition. Inserting
+# $y'_{AB}$ and $\phi_{AB}$ gives $(p_f)_{AB} = P\,(y'_B - y'_A N_B/N_A)$, so
+# eq. (26), before any negative factor is set to zero, is
+#
+# $$
+# D''_A = \frac{N_A - y'_A N_t}{\sum_{j\neq A}\,(N_A y'_j - y'_A N_j)/D_{Aj}} ,
+# $$
+#
+# the Stefan-Maxwell effective diffusivity at the same arithmetic-mean
+# composition: eq. (6.1.7) of Taylor and Krishna (p. 125), credited there to Bird
+# et al. (1960). Their second sum is printed without its factor $x_i$; the
+# balance requires it, and their eq. (6.1.11) has it. Method 2 therefore does not
+# move the composition. It restores the flux ratios $N_j/N_A$, which eq. (6) loses
+# by setting them to zero.
+#
+# What eq. (6) does when the other fluxes are *not* zero follows from putting it
+# into eq. (9) and comparing with the Stefan-Maxwell balance:
+#
+# $$
+# c\,\frac{\mathrm{d}y_A}{\mathrm{d}x} = -N_A\sum_{j\neq A}\frac{y_j}{D_{Aj}}
+# + y_A\sum_{j\neq A}\frac{N_j}{D_{Aj}}
+# \quad\text{(exact)},\qquad
+# c\,\frac{\mathrm{d}y_A}{\mathrm{d}x} = -N_A\sum_{j\neq A}\frac{y_j}{D_{Aj}}
+# + \frac{y_A}{D'_A}\sum_{j\neq A} N_j
+# \quad\text{(the rule)}.
+# $$
+#
+# The first terms are the same. The flux of each other species gets the mean
+# coefficient $D'_A$ in place of its own binary $D_{Aj}$, and that is the whole
+# difference at any one composition.
 #
 # ### Method 3: the exact solution
 #
@@ -335,7 +390,8 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 #    this page is a statement about carbon dioxide, water or hydrogen; every
 #    number is a statement about the *methods*, compared with each other on
 #    identical inputs.
-# 5. $R$ and $T$ are chosen: the paper prints neither. Every method-versus-method
+# 5. $R$ is chosen: the paper prints its units but no value. $T$ is the 40 °C of
+#    the table's footnote. Every method-versus-method
 #    error is a ratio of two fluxes computed at the same $c = P/RT$, so $c$
 #    cancels from it; the break table measures what a misread $R$ does to the
 #    reproduction of the printed table, which is not a ratio.
@@ -350,7 +406,7 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 
 # %%
 print(f"film thickness x = {XLEN} cm,  P = {P_MM} mm Hg = {P_ATM:.6f} atm")
-print(f"T = {T_K} K (the footnote's 40 degC),  R = {R_GAS} cc atm/(g.mol K), both chosen")
+print(f"T = {T_K} K (the footnote's 40 degC),  R = {R_GAS} cc atm/(g.mol K), chosen")
 print(f"c = P/RT = {C_TOT:.6e} g.mol/cm3;  Table 1 rates are printed x {SCALE:.0e}")
 
 # %% [markdown]
@@ -565,6 +621,10 @@ for _, r in T1.iterrows():
     if m:
         ALT[r.example] = float(m.group(1))
 
+# Example III's Method-3 N_A has a last digit that reads as 8 or as 3.
+III_NA_ALT = re.search(r"may be 3 \(([\d.]+)\)",
+                       str(T1.read_note[T1.example == "III"].iloc[0])).group(1)
+
 GROSS = 0.01        # an eq.-(23) miss no hand-solution slop explains
 PHI_NEAR = 0.05     # "phi close to 1": the dominant species carries the net flux
 
@@ -676,6 +736,9 @@ def study(T=T1, pi_=None, rule=wilke_rule, comp="mean", clip=True, Dfix=IDENT,
     A["method2_median_err_vs_exact"] = amed(H.m2_err)
     A["arithmetic_null_max_err_vs_exact"] = amax(H.null_err)
     A["arithmetic_null_median_err_vs_exact"] = amed(H.null_err)
+    ratio = (H.null_err / H.m1_err).abs().values      # the null's error over the rule's
+    A["arithmetic_null_worse_fluxes"] = int(np.sum(ratio > 1.0))
+    A["_null_margin"] = float(np.min(np.abs(ratio - 1.0)))
     dom = H[H.share == 1.0]
     near = (dom.phi - 1.0).abs().values
     A["examples_dominant_phi_near_1"] = int(np.sum(near < PHI_NEAR))
@@ -764,6 +827,23 @@ def study(T=T1, pi_=None, rule=wilke_rule, comp="mean", clip=True, Dfix=IDENT,
     r3 = E23[E23.example == "III"].iloc[0]
     A["eq23_exI_set3_resid"], A["eq23_exI_set3_round_bound"] = r1.resid, r1.round_bound
     A["eq23_exIII_resid"], A["eq23_exIII_round_bound"] = r3.resid, r3.round_bound
+    # Example III under both readings of its N_A, and the best one-digit change
+    lit_B = T1S[T1S.example == "III"].m3_NB.iloc[0]
+    if r3.NB != float(lit_B):
+        lit_B = f"{r3.NB:.4f}"
+
+    def miss(a, b):
+        return (float(a) / r3.DAC + float(b) / r3.DBC) / SCALE / r3.rhs - 1.0
+
+    def one_digit(s):
+        return [s[:k] + d + s[k + 1:] for k, ch in enumerate(s) if ch.isdigit()
+                for d in "0123456789" if d != ch]
+
+    A["eq23_exIII_resid_alt_reading"] = miss(III_NA_ALT, lit_B)
+    lit_A = T1S[T1S.example == "III"].m3_NA.iloc[0]
+    A["eq23_exIII_best_one_digit_resid"] = amin(
+        [miss(a, b) for na in (lit_A, III_NA_ALT)
+         for a, b in [(v, lit_B) for v in one_digit(na)] + [(na, v) for v in one_digit(lit_B)]])
     A["eq23_exI_set3_NB_required"] = (r1.rhs - r1.NA / SCALE / r1.DAC) * r1.DBC * SCALE
     A["eq23_exI_set3_NA_required"] = (r1.rhs - r1.NB / SCALE / r1.DBC) * r1.DAC * SCALE
     return A
@@ -853,11 +933,11 @@ print(R[["example", "species", "gas", "m1_print", "m1_calc", "m1_dev", "m1_hu",
                  float_format=lambda v: f"{v:9.4f}"))
 print(f"\nFew cells round to the printed entry: {S0['table1_m1_cells_within_print']} of "
       f"the {int((~S0['_m1_defect']).sum())} Method-1 cells (the three printed defects "
-      "below left out), at the page's chosen R and T, which the paper does not print; "
+      f"below left out), at R = {R_GAS}, chosen because the paper prints no value; "
       f"largest deviation {S0['table1_method1_repro_max_reldev']:.2%}")
 for m, lab in (("m2", "Method 2"), ("m3", "Method 3")):
     print(f"{lab}: {S0[f'table1_{m}_cells_within_print']} of {len(R)} cells round to the "
-          f"printed entry, at the page's chosen R and T; largest deviation "
+          f"printed entry, at the chosen R; largest deviation "
           f"{S0[f'table1_method{m[1]}_repro_max_reldev']:.2%}, nothing left out")
 print(f"Method 3's largest miss is cell {S0['table1_method3_worst_cell']}; the next "
       f"largest is {S0['table1_method3_repro_second_max']:.2%}")
@@ -967,7 +1047,7 @@ print("\n  Eq. (23) is the equation Wilke says Method 3 was solved from, and mos
 
 # %%
 H = S0["_H"]
-print("Wilke's rule (Method 1), his refinement (Method 2) and the arithmetic-mean")
+print("Wilke's rule (Method 1), Method 2 (flux ratios kept) and the arithmetic-mean")
 print("null, each against the exact solution of the SAME eight problems.\n")
 print(H[["example", "species", "gas", "share", "phi", "exact", "m1", "m1_err",
          "m2", "m2_err", "null", "null_err"]].to_string(
@@ -979,44 +1059,157 @@ print(H[["example", "species", "gas", "share", "phi", "exact", "m1", "m1_err",
 nmin, nmaj = int((H.share < 0.5).sum()), int((H.share >= 0.5).sum())
 print(f"\n  Wilke rule (Method 1)   : max {S0['wilke_rule_max_err_vs_exact']:.1%}, "
       f"median {S0['wilke_rule_median_err_vs_exact']:.1%}")
-print(f"  same rule, film comp.   : max {S0['method2_max_err_vs_exact']:.1%}, "
+print(f"  flux ratios kept        : max {S0['method2_max_err_vs_exact']:.1%}, "
       f"median {S0['method2_median_err_vs_exact']:.1%}   (Method 2)")
 print(f"  arithmetic-mean null    : max {S0['arithmetic_null_max_err_vs_exact']:.1%}, "
-      f"median {S0['arithmetic_null_median_err_vs_exact']:.1%}")
+      f"median {S0['arithmetic_null_median_err_vs_exact']:.1%}; "
+      f"worse than Wilke's rule on {S0['arithmetic_null_worse_fluxes']} of {len(H)} fluxes")
 print(f"\n  Method 1, minority-flux species (share < 0.5, n = {nmin}): median "
       f"{S0['wilke_rule_median_err_minority_flux']:.1%}, from "
       f"{S0['wilke_rule_min_err_minority_flux']:.1%} to {S0['wilke_rule_max_err_minority_flux']:.1%}")
 print(f"  Method 1, majority-flux species (share >= 0.5, n = {nmaj}): median "
-      f"{S0['wilke_rule_median_err_majority_flux']:.1%}, max {S0['wilke_rule_max_err_majority_flux']:.1%}")
+      f"{S0['wilke_rule_median_err_majority_flux']:.1%}, max {S0['wilke_rule_max_err_majority_flux']:.1%} "
+      "(where the two fluxes are comparable)")
+_small = H.loc[H.groupby("example").share.idxmin(), "m1_err"].abs()
+_large = H[H.example.isin(["I", "II", "III"]) & (H.share == 1.0)].m1_err.abs()
+print(f"  Method 1, the smaller flux of each of the {len(_small)} films: from {_small.min():.1%} to "
+      f"{_small.max():.1%};\n    the larger flux of Examples I to III: from {_large.min():.1%} to "
+      f"{_large.max():.1%}")
 print(f"  signed, minority water: Example IV {S0['wilke_rule_err_IV_B']:+.1%}, "
       f"Example VII {S0['wilke_rule_err_VII_B']:+.1%}")
 print(f"\n  dominant species with |phi - 1| < {PHI_NEAR}: Examples {', '.join(S0['_near'])}; "
       f"Method 1 is within {S0['wilke_rule_max_err_dominant_phi_near_1']:.2%} on all of them")
 
+# %% [markdown]
+# ### The cause: the flux of the other species, not the frozen composition
+#
+# Two ingredients separate Method 1 from the exact solution: the composition is
+# frozen at the arithmetic mean, and the flux of the other species is weighed with
+# $D'_i$ instead of $D_{ij}$. Each is removed on its own.
+#
+# - **Remove only the freezing.** The rule is evaluated at the local composition on
+#   every face of the finite-volume film (`SMFilm(..., closure="rule")`). The only
+#   difference from the exact film is then the off-diagonal of $[B]$.
+# - **Remove only the wrong weight.** Method 2 keeps the arithmetic-mean composition
+#   and restores the flux ratios. The cell checks that its coefficient, before the
+#   clip, is the Stefan-Maxwell effective diffusivity given above.
+#
+# A third test asks whether any other film composition could rescue the rule: the
+# constant $D_i$ that returns the exact minority flux through eq. (14) is compared
+# with the range of $D'_i$ over the exact film. The last lines run the remedy as a
+# reader would: successive substitution on the fluxes from the Method-1 pair.
+
+# %%
+CAUSE_N = 160       # cells of the local-composition film
+
+
+# The three solves are cached, so a break row repeats only the one it changes.
+@lru_cache(maxsize=None)
+def _cause_exact(e, b):
+    """Exact flux pair of one example."""
+    return np.array(single(exact_solve(e, binaries=b, n_scan=300), f"closed form {e}"))
+
+
+@lru_cache(maxsize=None)
+def _cause_film(e, b, closure, n_z):
+    """Flux pair of the finite-volume film with the given closure."""
+    return SMFilm(e, n_z=n_z, binaries=b, closure=closure).solve()
+
+
+@lru_cache(maxsize=None)
+def _cause_substitution(e, b, rtol):
+    """Flux pair and passes of the substitution with the flux ratios kept."""
+    return flux_ratio_iteration(e, binaries=b, rtol=rtol)
+
+
+def cause_study(Dfix=IDENT, closure="rule", y_factor=True, rule=wilke_rule, n_z=CAUSE_N,
+                sub_rtol=1e-9):
+    """The tests of the cause on all eight examples, under one injected defect."""
+    rows, gaps, its, sub = [], [], [], []
+    for e in EXN:
+        _, y1, y2, *b = unpack(e)
+        b = tuple(Dfix(tuple(b)))
+        D, ym = Dmat(*b), 0.5 * (y1 + y2)
+        ex = _cause_exact(e, b)
+        loc = _cause_film(e, b, closure, n_z)
+        p = m2_pieces(ym, ex[0] / ex.sum(), D, clip=False)
+        yA, yB = exact_closed(*ex, y1, *b, x=np.linspace(0.0, XLEN, 201))
+        film = np.array([yA, yB, 1.0 - yA - yB])
+        N_it, k = _cause_substitution(e, b, sub_rtol)
+        its.append(k)
+        sub += list(N_it / ex - 1.0)
+        for i, spc in enumerate("AB"):
+            gaps.append(p[i] / ms_effective(ym, i, (*ex, 0.0), D, y_factor) - 1.0)
+            Dloc = rule(film, i, D)
+            rows.append(dict(example=e, species=spc, share=abs(ex[i]) / np.max(np.abs(ex)),
+                             local_err=loc[i] / ex[i] - 1.0,
+                             D_needed=ex[i] * XLEN / (C_TOT * float(film_log(ex.sum() / ex[i], y1[i], y2[i]))),
+                             D_min=Dloc.min(), D_max=Dloc.max()))
+    Q = pd.DataFrame(rows)
+    mi = Q[Q.share < 0.5]
+    edge = np.minimum((mi.D_needed / mi.D_min - 1).abs(), (mi.D_needed / mi.D_max - 1).abs())
+    return {"rule_local_composition_max_err": amax(Q.local_err),
+            "rule_local_composition_median_err": amed(Q.local_err),
+            "method2_stefan_maxwell_gap": amax(gaps),
+            "minority_fluxes_out_of_reach": int(((mi.D_needed < mi.D_min)
+                                                 | (mi.D_needed > mi.D_max)).sum()),
+            "flux_ratio_substitution_max_err": amax(sub),
+            "_reach_margin": float(edge.min()), "_Q": Q, "_minor": mi, "_its": max(its)}
+
+
+CS = cause_study()
+LOC = H[["example", "species", "share", "m1_err", "m2_err"]].merge(
+    CS["_Q"][["example", "species", "local_err"]], on=["example", "species"])
+print(LOC.rename(columns={"m1_err": "rule, mean comp.", "local_err": "rule, local comp.",
+                          "m2_err": "flux ratios kept, mean comp."})[
+    ["example", "species", "share", "rule, mean comp.", "rule, local comp.",
+     "flux ratios kept, mean comp."]].to_string(
+    index=False, float_format=lambda v: f"{v:+.4f}"))
+print(f"\n  rule at the mean composition        : max {S0['wilke_rule_max_err_vs_exact']:.1%}, "
+      f"median {S0['wilke_rule_median_err_vs_exact']:.1%}")
+print(f"  rule at the LOCAL composition       : max {CS['rule_local_composition_max_err']:.1%}, "
+      f"median {CS['rule_local_composition_median_err']:.1%}")
+print(f"  flux ratios kept, mean composition  : max {S0['method2_max_err_vs_exact']:.1%}, "
+      f"median {S0['method2_median_err_vs_exact']:.2%}")
+print("  Method 2's coefficient before the clip against the Stefan-Maxwell effective "
+      f"diffusivity:\n    relative gap below 1e-12 (here {CS['method2_stefan_maxwell_gap']:.1e})")
+print(f"\n  the constant D_i that returns the exact minority flux, against the range of D'_i "
+      "in the film:")
+for q in CS["_minor"].itertuples():
+    print(f"    {q.example + '-' + q.species:>7}: needs {q.D_needed:.3f}, "
+          f"range {q.D_min:.3f} to {q.D_max:.3f} cm2/s")
+print(f"  outside the range for {CS['minority_fluxes_out_of_reach']} of {len(CS['_minor'])}: there no "
+      "composition in the film makes the rule right.")
+print(f"\n  successive substitution with the flux ratios kept, from the Method-1 fluxes: "
+      f"converged for all {len(EXN)} examples\n    in at most {CS['_its']} passes, largest error "
+      f"{CS['flux_ratio_substitution_max_err']:.1%}")
+
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.2))
 ax = axes[0]
-for lab, col, c, mk in (("Wilke, eq. (25) at mean comp.", "m1_err", "C0", "o"),
-                        ("Wilke, eq. (26) at film comp.", "m2_err", "C2", "s"),
+for lab, col, c, mk in (("Wilke's rule, mean comp.", "m1_err", "C0", "o"),
+                        ("Method 2: flux ratios kept, mean comp.", "m2_err", "C2", "s"),
                         ("arithmetic-mean null", "null_err", "C3", "^")):
-    ax.loglog(np.maximum(H.share, 3e-3), 100 * H[col].abs().clip(lower=1e-3),
+    ax.loglog(np.maximum(H.share, 3e-3), 100 * H[col].abs().clip(lower=1e-5),
               mk, ms=6, color=c, label=lab, alpha=0.85)
+ax.loglog(np.maximum(LOC.share, 3e-3), 100 * LOC.local_err.abs(), "x", ms=6, color="k",
+          label="Wilke's rule, local comp.")
 ax.axhline(100 * S0["_own"][3], color="0.5", ls=":", lw=1)
 ax.annotate("the paper's claimed ceiling for Method 2", xy=(3.2e-3, 12),
             fontsize=7.5, color="0.35")
 ax.set_xlabel("flux share of the species,  $|N_i|\\,/\\,\\max(|N_A|,|N_B|)$")
 ax.set_ylabel("| error against the exact solution |  [%]")
 ax.set_ylim(3e-4, 1e3)
-ax.set_title("A scalar effective diffusivity fails on the minority flux")
+ax.set_title("Wilke's rule fails on the minority flux, frozen or local")
 ax.legend(fontsize=8, loc="lower left")
-ax.text(0.03, 0.965, "values below 1e-3 % are clipped to the axis floor",
+ax.text(0.03, 0.965, "values below 1e-3 % are drawn at 1e-3 %",
         transform=ax.transAxes, fontsize=6.5, color="0.45", va="top")
 
 ax = axes[1]
 ax.axhline(0, color="0.6", lw=1)
 ax.axvline(1.0, color="0.5", ls=":", lw=1)
 for lab, col, c, mk in (("Method 1 (Wilke's rule)", "m1_err", "C0", "o"),
-                        ("Method 2 (same rule, film comp.)", "m2_err", "C2", "s")):
+                        ("Method 2 (flux ratios kept)", "m2_err", "C2", "s")):
     ax.plot(H.phi, 100 * H[col], mk, ms=6, color=c, label=lab, alpha=0.9)
 for r in H.itertuples():                      # markers only: the points are not a curve
     if abs(r.m1_err) > 0.2:
@@ -1090,7 +1283,9 @@ print(f"  D''_H2O from the path integral (harmonic average)  : "
 print(f"  the paper calls the gap 'small': it is "
       f"{S0['eq25_DppB_exampleIV'] / S0['path_average_DppB_exampleIV'] - 1:+.2%}, while the "
       f"Method-1 error on Example IV's water flux is {H4:+.1%}, the paper's own conclusion "
-      "that 'this small difference in D\" could not account for the large error'.")
+      "that 'this small difference in D\" could not account for the large error' and that "
+      "'the method\n  as thus far developed does not completely account for the effects of "
+      "simultaneous diffusion\n  of various components'.")
 print(f"\n  D'_H2O at the two film faces: {DpB(0.0):.4f} and {DpB(XLEN):.4f} cm2/s "
       f"(= D_BC = {DBC4:.4f} at the face where CO2 has vanished)")
 
@@ -1232,7 +1427,11 @@ print(f"  Example III's p_C moves by {abs(BASE.loc['III', 'p2_C'] - BASE.loc['II
       f"a factor {abs(r3.resid) / r3.full_bound:.1f}. Holding N_A needs N_B = "
       f"{(r3.rhs - r3.NA / SCALE / r3.DAC) * r3.DBC * SCALE:+.4f}, holding N_B needs N_A = "
       f"{(r3.rhs - r3.NB / SCALE / r3.DBC) * r3.DAC * SCALE:+.4f}; the exact solution "
-      f"({EX['III'][0]*SCALE:+.4f}, {EX['III'][1]*SCALE:+.4f}) sits between. Stored as printed.")
+      f"({EX['III'][0]*SCALE:+.4f}, {EX['III'][1]*SCALE:+.4f}) sits between. Stored as read.")
+print(f"  The last digit of its N_A is ambiguous on the scan. Read as {III_NA_ALT} the pair misses by "
+      f"{S0['eq23_exIII_resid_alt_reading']:+.1%}. Over both\n  readings, the best change of one "
+      f"digit in N_A or N_B leaves {S0['eq23_exIII_best_one_digit_resid']:.2%}, still outside "
+      "round_bound\n  but inside the 1 % that the other pairs meet: a single misprint is possible, not shown.")
 
 _, y1I, y2I, DABI, DACI, DBCI = unpack("I")
 rI = E23[(E23.example == "I") & (E23.m3_set == 3)].iloc[0]
@@ -1244,7 +1443,7 @@ print(f"\n  Do the printed sets solve the boundary-value problem?  y_A at x_2 sh
       f"{y2I[0]:.6f}:")
 for r in E23[E23.example == "I"].itertuples():
     yAx = float(np.ravel(exact_expm(r.NA / SCALE, r.NB / SCALE, y1I, DABI, DACI, DBCI)[0])[0])
-    print(f"    set {r.m3_set} ({r.NA:+.3f}, {r.NB:+.3f}): y_A(x_2) = {yAx:+.6f}, "
+    print(f"    set {r.m3_set} ({r.NA:+.2f}, {r.NB:+.2f}): y_A(x_2) = {yAx:+.6f}, "
           f"miss {yAx - y2I[0]:+.6f}")          # expm route: finite at N_t = 0
 rhsI = C_TOT / XLEN * np.log(y2I[2] / y1I[2])
 print(f"    exact solution found here : ({EX['I'][0]*SCALE:.4f}, {EX['I'][1]*SCALE:.4f})")
@@ -1352,6 +1551,7 @@ MARGINS = {   # count or verdict -> (margin to its threshold, smallest margin al
     "method2_claim_holds_on_printed": (S0["_m_holds_printed"], 1e-3),
     "method2_claim_holds_every_reading": (S0["_m_holds_every"], 1e-3),
     "method2_claim_holds_vs_exact": (S0["_m_holds_exact"], 1e-3),
+    "arithmetic_null_worse_fluxes": (S0["_null_margin"], 0.01),
     "eq23_pairs_inside_1pct": (S0["_e23_1pct_margin"], 0.01),
     "eq23_pairs_inside_round_bound": (S0["_e23_round_margin"], 0.01),
     "eq23_pairs_inside_full_bound": (S0["_e23_full_margin"], 0.01),
@@ -1361,6 +1561,7 @@ NOTES = {
     "pair_consistent": "check 2: every gas pair carries one diffusivity in all rows",
     "method1_sign_defect_rows": "rows whose printed Method-1 N_B sign contradicts Method 1",
     "table1_method3_worst_cell": "example-species of the largest Method-3 miss",
+    "arithmetic_null_worse_fluxes": "fluxes on which the arithmetic mean errs more than Wilke's rule",
     "examples_dominant_phi_near_1": f"examples whose dominant species has |phi - 1| < {PHI_NEAR}",
 }
 for k, v in S0.items():
@@ -1377,6 +1578,14 @@ for k, v in S0.items():
         claims.value(k, v, rtol=FIXED)
 claims.exact("eq22_bracket_that_gives_eq23", EQ22,
              note="symbolic: readings of eq. (22)'s first bracket for which (21) + (22) give eq. (23)")
+for k in ("rule_local_composition_max_err", "rule_local_composition_median_err"):
+    claims.value(k, CS[k], rtol=SOLV, note=f"Wilke's rule at the local composition, {CAUSE_N}-cell film")
+claims.bound("method2_stefan_maxwell_gap", CS["method2_stefan_maxwell_gap"], max=1e-12, basis="identity",
+             note="eq. (26) before the clip against the Stefan-Maxwell effective diffusivity, 16 cells")
+claims.exact("minority_fluxes_out_of_reach", CS["minority_fluxes_out_of_reach"],
+             margin=CS["_reach_margin"], min_margin=0.01,
+             note="minority fluxes whose exact value needs a D_i outside the range of D'_i in the film")
+claims.value("flux_ratio_substitution_max_err", CS["flux_ratio_substitution_max_err"], rtol=FIXED)
 claims.value("sample_calc_max_reldev", SC["sample_calc_max_reldev"], rtol=FIXED)
 claims.exact("sample_calc_within_print", SC["sample_calc_within_print"],
              margin=SC["_margin"], min_margin=1e-4, note="printed steps within half a unit of their last digit")
@@ -1507,6 +1716,14 @@ for row, ks, kt in ((f"R + 1.1 % ({R_GAS} -> 83.0; {RG_SI} -> {RG_SI * 83.0 / R_
 brk("eq. (21)'s first bracket read with D_BC", {"eq22_bracket_that_gives_eq23": eq22_closes(dBC)})
 run_row("matrix-exponential route run with D_AC and D_BC swapped", lambda: {
     "exact_two_routes_reldiff": route_gap(SWAP)}, ["exact_two_routes_reldiff"])
+CK = [k for k in CS if not k.startswith("_")]
+run_row("other species' flux weighed with its own binary D_AB in the local rule", cause_study, CK,
+        closure="pair")
+run_row("factor y_i dropped before the N_j (eq. (6.1.7) of Taylor and Krishna as printed)",
+        cause_study, CK, y_factor=False)
+run_row("D_AB x 1.5 in the tests of the cause", cause_study, CK, Dfix=DAB15)
+run_row("flux-ratio substitution stopped after its first pass", cause_study, CK, sub_rtol=1e9)
+run_row("range of D'_i taken from the arithmetic mean", cause_study, CK, rule=arith_rule)
 FK = [k for k in FS if not k.startswith("_")]
 run_row("film divergence with nu = 1 (cylinder) instead of 0", film_study, FK, nu=1)
 run_row("interior face composition from the left cell (first order)", film_study, FK, face="left")
@@ -1546,11 +1763,12 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #    that could have failed, and it is why the closed form is trusted as the
 #    reference everywhere else on the page.
 # 2. **The route that survives when the linearity does not.** The closed form
-#    exists only because $c$, $T$, $P$ and every $D_{ij}$ are constant and $N_C$
-#    is exactly zero. Drop any one of those (a reacting film, a pressure
-#    gradient, composition-dependent $D_{ij}$, a fourth species with its own flux)
-#    and the analytic route disappears while the pymrm residual is unchanged in
-#    form. The `Reuse` section below is written around that.
+#    exists because $c$, $T$, $P$ and every $D_{ij}$ are constant and $N_C$ is
+#    exactly zero. More species with their own flux still allow a matrix
+#    exponential, as long as those quantities are constant. With a reaction in the
+#    film, a pressure gradient or composition-dependent $D_{ij}$ both analytic
+#    routes end, while the pymrm residual keeps its form. The `Reuse` section
+#    below is written around that.
 # 3. **The profiles, at no extra cost.** Figure 3's two curves, the CO₂ pressure
 #    profile and $D'_{H_2O}(x)$ along it, are what Wilke had to construct
 #    graphically and integrate by planimeter; the page recomputes both instead of
@@ -1567,14 +1785,19 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   never reduces it to a number; his own summary of Method 1 is qualitative
 #   ("good agreement when the component under consideration is diffusing at a
 #   relatively high rate compared with that of the other component, and poor
-#   agreement otherwise"). Quantified, the split is by **flux share**.
-# - **The failure is attributed.** Swapping the harmonic average for the
-#   arithmetic one barely moves the median and makes the worst case far worse;
-#   keeping the harmonic average and moving the *composition* takes the worst
-#   case down to the Method-2 column. The mixture rule's functional form is not
-#   what limits it.
+#   agreement otherwise"). Quantified, the split is by **flux share**, but
+#   carrying at least half the larger flux is not enough: the rule is safe only for
+#   a species that carries nearly the whole net flux. Where the two fluxes are
+#   comparable (Examples I to III) both are wrong, by up to tens of percent.
+# - **The cause is tested.** The rule at the local composition is nearly as wrong as
+#   the frozen one, so the frozen composition is not the main cause. Restoring the
+#   flux ratios at the same mean composition (Method 2) takes the worst case down
+#   several-fold. That the mean composition is not the reason is Wilke's own
+#   finding (p. 99, on Example IV); the page tests it on all eight examples, names
+#   the coefficient that is wrong, and reads Method 2 as the Stefan-Maxwell
+#   effective diffusivity.
 # - **A null baseline**, taken from the paper's own printed Discussion rather than
-#   invented.
+#   invented; it is worse than the rule on most of the fluxes.
 # - **The paper's own accuracy claim tested both ways**: it holds on Wilke's
 #   arithmetic and fails on the true solution.
 # - **Three printed defects proved from the paper's own numbers**, and one
@@ -1593,35 +1816,59 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # that regime is every example whose dominant species has $\phi$ close to one
 # (listed in the headline cell), and the rule is within a few percent there.
 #
-# **When it is not.** Anything you intend to read off the *minority* flux. The
+# **When it is not.** Anything you intend to read off the *minority* flux, and
+# either flux when the two are comparable (Examples I to III). The
 # minority-flux entries are wrong by tens of percent, and the sign of the error
-# is not even consistent (compare Examples IV and VII in the headline cell). A
-# scalar effective diffusivity applied to all species at once also violates the
-# flux closure it is embedded in; page `A4.2` shows the same failure from the
-# other direction, on measurements, and reaches it through Krishna and
-# Wesselingh's review rather than through Wilke.
+# is not even consistent (compare Examples IV and VII in the headline cell).
 #
-# **The cheap fix is not a better mixture rule.** It is a better composition. The
-# harmonic-versus-arithmetic choice barely moves the median error; moving from
-# the arithmetic-mean composition to Wilke's flux-weighted film composition cuts
-# the worst case several-fold. If a scalar diffusivity has to be used, iterate it
-# on the fluxes.
+# **What this says about a scalar diffusivity.** These errors belong to Wilke's
+# diffusivities, not to the scalar form. For each minority flux of Examples IV to
+# VIII some constant $D_i$ returns the exact value (last table of the cause cell),
+# but for most of them the rule does not give it at any composition in the film,
+# and it is known only once the flux is. One limit does belong to the form: when every species carries its own scalar law with its own $D_i$, the
+# diffusive fluxes do not in general sum to zero, so one species has to be taken by
+# difference or a correction flux added (`A4.2` takes one species by difference). In the films here the
+# stagnant species is the one without a law.
+#
+# **The cheap fix is to keep the flux ratios.** Use
+# $D_i = (N_i - y_i N_t)\big/\sum_{j\neq i}(N_i y_j - y_i N_j)/D_{ij}$ at the mean
+# composition (`ms_effective`) and update it on the fluxes, starting from the
+# Method-1 pair (`flux_ratio_iteration`). It converges on all eight examples, but it
+# is not general: when both moving gases are present at both ends the iteration often
+# stops without a root, and this $D_i$ can be negative or infinite (Taylor and
+# Krishna, p. 126). With constant binaries and one stagnant gas use `exact_solve`
+# instead; it needs no effective diffusivity. Do not start a Newton solve of eq. (14)
+# near a zero flux: for a gas present at both ends (Examples II and III) a flux of
+# exactly zero solves eq. (14) with any $D_i$. Another film composition in Wilke's
+# rule does not help for most of the minority fluxes (cause cell).
 #
 # **Reusing the code.**
 #
 # - `SMFilm` solves the exact ternary film with one stagnant species. To add a
-#   fourth species: widen `shape` to `(n_z, 3)`, extend `_M` with the general
-#   $B_{ii} = y_i/D_{in} + \sum_{k\neq i} y_k/D_{ik}$, $B_{ij} = -y_i(1/D_{ij} -
-#   1/D_{in})$, and keep `NumJac(shape, axes_diagonals=[0])`: `axes_blocks`
-#   defaults to the last axis, which is the species axis, and that is what you
-#   want.
-# - To make a species *react* at one face, change that face's `bc` dict rather
-#   than the residual: the boundary condition is on the **outward** normal, so
-#   $\{a: 1, b: 0, d: q\}$ means $\mathrm{d}y/\mathrm{d}x = -q$ at the left face
-#   and $+q$ at the right. The face compositions come from
-#   `compute_boundary_values` under the same dict, so the mobility follows.
-# - `nu=0` in `construct_div` is the Cartesian film. A spherical pellet is
-#   `nu=2` and needs nothing else changed in the residual.
+#   fourth species, extend `_M` with $B_{ii} = \sum_{k\neq i} y_k/D_{ik}$ (the sum
+#   includes the stagnant species $n$) and $B_{ij} = -y_i/D_{ij}$, and replace the
+#   hard-coded 2 species in `__init__`, `_faces`, `flux`, `residual` and `solve` by
+#   3. Keep `NumJac(shape, axes_diagonals=[0])`: `axes_blocks` defaults to the last
+#   axis, which is the species axis, and that is what you want. This $[B]$ gives
+#   $N$ and holds only while species $n$ is stagnant. The textbook form, with
+#   $y_i/D_{in}$ added to $B_{ii}$ and $B_{ij} = -y_i(1/D_{ij} - 1/D_{in})$, gives
+#   the flux $J$ relative to the mixture; with $N_n = 0$ it needs the bootstrap
+#   relation $N_i = J_i + (y_i/y_n)\sum_{k<n} J_k$ before it can replace $N$.
+# - To make a species *react* at one face, change that face's `bc` dict and rebuild
+#   `grad` and `gbc` from it. The boundary condition is on the **outward** normal,
+#   so $\{a: 1, b: 0, d: q\}$ means $\mathrm{d}y/\mathrm{d}x = -q$ at the left face
+#   and $+q$ at the right. The dict sets the gradient, not the flux: at the left
+#   face $q = (B_{AA}N_A + B_{AB}N_B)/c$ with the face composition, and minus that
+#   at the right face. For a rate law $q$ therefore depends on the solution: solve
+#   for the $q$ at which $N_A$ equals the rate at the face composition, with a
+#   secant iteration started from the film without reaction. Updating $q$ by plain
+#   substitution can diverge (it does for a fixed flux or a first-order rate in
+#   Example I).
+# - `nu=0` in `construct_div` is the Cartesian film. For a sphere set `nu=2`, make
+#   the condition at $r=0$ zero gradient (rebuild `grad` and `gbc`), add the
+#   consumption rate to `residual`, which returns $+\nabla\cdot N$, and read the
+#   flux at the outer face with `flux`: `solve` averages $N$ over the faces, which
+#   is right only for the flat film without reaction.
 # - `film_roots` is reusable for any two-species film-model closure: hand it a
 #   callable returning $(K_A, K_B)$ as a function of $r = N_B/N_A$ and it returns
 #   **every** root on the scanned range, not the first one a Newton iteration
@@ -1646,6 +1893,8 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   systems of any number of components." That extrapolation is not tested here.
 # - Nothing about which digit is wrong in Example I's third Method-3 set. Eq. (23)
 #   proves one of the two is wrong and does not say which.
+# - Nothing about Example III's Method-3 pair, whose $N_A$ has an ambiguous last
+#   digit: it misses eq. (23) under either reading.
 
 # %% [markdown]
 # ## References
@@ -1668,6 +1917,8 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # native 600 ppi. Section 6.1.3 (printed p. 126) prints the rule as eq. (6.1.14)
 # with "(Wilke, 1950)" inline and states its condition; section 8.6 (p. 204)
 # records the pedigree; Example 8.5.1 (pp. 201–203) is reproduced here in full.
+# Section 6.1.2 (p. 125) prints the general effective diffusivity, eq. (6.1.7),
+# with the credit "(Bird et al., 1960)"; that book was not consulted for it.
 #
 # Gilliland, E. R. and Sherwood, T. K. (1934). *Ind. Eng. Chem.* **26**, 516;
 # Sherwood, T. K. (1937). *Absorption and Extraction*, McGraw-Hill;
@@ -1690,11 +1941,17 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # Krishna, R. and Wesselingh, J. A. (1997). *Chemical Engineering Science* **52**,
 # 861–911. Not used here. It is the source of sibling pages `A4.2`, `A4.3` and
-# `A4.4`, which reach a related conclusion about scalar effective diffusivities by
-# a wholly different route and on measured data.
+# `A4.4`, which test effective diffusivities by a different route.
 
 # %%
 print(f"Runtime (here {time.time() - T_START:.0f} s)")
+# The numbers of the opening, each checked against its claim.
+for _lit, _k in (("24.2 %", "wilke_rule_min_err_minority_flux"),
+                 ("86.6 %", "wilke_rule_max_err_minority_flux"),
+                 ("2.31 %", "wilke_rule_max_err_dominant_phi_near_1"),
+                 ("79.2 %", "rule_local_composition_max_err"),
+                 ("12.1 %", "method2_max_err_vs_exact")):
+    claims.says(_lit, _k)
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
 claims.report();   # the semicolon keeps the notebook from echoing the payload

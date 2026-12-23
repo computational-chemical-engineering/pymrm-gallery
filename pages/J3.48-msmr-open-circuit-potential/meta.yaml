@@ -1,0 +1,76 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.48
+slug: msmr-open-circuit-potential
+title: "MSMR open-circuit potential (Verbrugge et al. 2017): what one diffusion coefficient looks like in a potential-step experiment"
+section: J
+status: published
+tier: T3
+priority: P2
+structures: [S4]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Verbrugge, M.", "Baker, D.", "Koch, B.", "Xiao, X.", "Gu, W."]
+  year: 2017
+  title: "Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide"
+  container: "Journal of The Electrochemical Society 164(11), E3243-E3253"
+  doi: "10.1149/2.0341708jes"
+  note: >
+    Read from the page images (journal page = PDF page + 3241): Eq. 3 and Table I (p. E3244), Fig. 1 (p. E3245),
+    Eqs. 9 to 22 (p. E3246), Eqs. 25 to 29 (p. E3247), Figs. 3 and 4 (p. E3248), the statements on pp. E3250, E3252 and
+    E3253, and Fig. 10 (p. E3251). The flux law, the Fick diffusivity and the sphere are from the two papers
+    of Baker and Verbrugge below; the reading of a finite step and its correction are the page's own. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Baker, D. R.", "Verbrugge, M. W."]
+  year: 2012
+  title: "Intercalate Diffusion in Multiphase Electrode Materials and Application to Lithiated Graphite"
+  container: "Journal of The Electrochemical Society 159(8), A1341-A1350"
+  doi: "10.1149/2.002208jes"
+  note: "Ref. 7 of the paper. Flux law Eqs. 7 to 10 (p. A1342), Fick diffusivity Eq. 28 (p. A1345) set beside measured diffusivities of graphite with one fitted constant (Fig. 6, p. A1347). No data are taken from it."
+
+reference_tertiary:
+  authors: ["Baker, D. R.", "Verbrugge, M. W."]
+  year: 2018
+  title: "Multi-Species, Multi-Reaction Model for Porous Intercalation Electrodes: Part I"
+  container: "Journal of The Electrochemical Society 165(16), A3952-A3964"
+  doi: "10.1149/2.0771816jes"
+  note: "The diffusion equation in the sphere with a constant coefficient, Eqs. 17 to 21 (p. A3954). No data are taken from it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 84
+datasets:
+  - verbrugge-2017-table1.csv
+  - verbrugge-2017-fig1-solid-lines.csv
+  - verbrugge-2017-fig3-inset.csv
+  - verbrugge-2017-fig3-peaks.csv
+  - verbrugge-2017-fig10-lfp.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; the particle rows come from spectral elements with an adaptive Radau integrator, the closed-form rows guard the transcription only"
+  - "one gallery is Fick's law exactly: the solver reads omega times D0 in both directions"
+  - "second order on three grids, with the extrapolated values compared with the independent route"
+  - "small steps: the difference between the directions is odd and the average is even in the step size"
+  - "each claim has a break row that moves it, or is labelled an identity"
+
+adds: >
+  The nonlinear sphere: construct_grad, construct_div and newton solve all steps of a staircase as columns of one
+  system, with the potential as the unknown and an exact sparse Jacobian. The isotherm, the thermodynamic factor, the
+  means and the surface-reaction case are numpy and scipy.
+
+agreement: >
+  Table I with omega as in Eq. 3 redraws the model line of the Fig. 3 inset and the average curve of Fig. 10; Fig. 1
+  follows the reciprocal of omega. The values are printed on the page and checked by CI. No measured diffusivity is compared.
+
+caveats: >
+  One constant lithium-vacancy coefficient is the hypothesis, not a result. The correction of a single step was tested
+  for steps of 5, 10 and 20 mV read at half uptake with the surface at equilibrium, on Table I graphite, where x(U) is
+  known exactly; its weight was chosen after a scan. A slow surface reaction alone also gives a spread and
+  an asymmetry. A corrected value that stays the same agrees with a constant coefficient but does not prove it. The derivative of Table I differs from the measured one between the plateaus, and the temperature of the
+  fits is not printed.

@@ -48,8 +48,8 @@ acquisition:
     a too-large D_p in the divisor requires - with a peak-to-peak spread about
     that offset of 0.089 %, 45x smaller than the offset. That is a single wrong
     constant, not reading noise: the column was evaluated with D_p about 0.0160
-    in. where THREE independent printings say 0.0148 in. - Table 1's inch column,
-    Table 1's micron column, and the label on the authors' own curve in Figure 3.
+    in. where Table 1 (inch and micron columns), Table 2 and the label on the
+    authors' own curve in Figure 3 print 0.0148 in.
     So the error is in Table 3's arithmetic, not in the particle size. The file
     stores what is printed.
 
@@ -60,10 +60,10 @@ acquisition:
     instance rather than presenting a clean two-way split; nothing is repaired
     here either.
 
-    A CROSS-CHECK ON THE dPke/L COLUMN. That column is used in exactly one place
-    on the page (Figure 5's ordinate) and the collapse metric is a poor guard on
-    it. Dividing it by Table 2's dPmf/Lmf gives an independent estimate of Table
-    2's dPke/dPmf column; see that sidecar for the measured agreement.
+    CHECKS ON THE dPke/L COLUMN. Divided by Table 2's dPmf/Lmf, the column lies on
+    a straight line in ln G for each bead to 0.001 in dPke/dPmf, so it appears to
+    be taken from the authors' fitted lines. Table 2's legible dPke/dPmf cells
+    scatter about it; see that sidecar for the measured agreement.
 
     Figure 5 of the paper plots the last column against the third, so BOTH of its
     axes are in this file and the figure needs no digitising at all. Nothing on
@@ -90,5 +90,5 @@ licence_note: >
 
 caveat: >
   TIER 2 (tables printed in a paper). Thirteen rows over three bead sizes is too little to identify a power
-  of D_p; the notebook reports the confidence interval rather than the point
-  estimate, and it contains 0, 1 and 2.
+  of D_p; the notebook reports the confidence interval beside the point
+  estimate, and it contains 0.5.

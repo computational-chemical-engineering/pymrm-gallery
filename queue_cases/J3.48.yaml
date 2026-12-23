@@ -4,8 +4,15 @@ title: MSMR open-circuit potential model
 catalog_reference: Verbrugge et al., Journal of The Electrochemical Society 164 (2017)
 priority: P2
 tier: T3
-structures: S1+S10
 status: unclaimed
+source_decision: 'Decided by the planner 2026-12-22 from page images (300 ppi, Table I 400 ppi). Origin, on disk: Verbrugge,
+  Baker, Koch, Xiao and Gu, J. Electrochem. Soc. 164(11) E3243-E3253 (2017) [PDF page = journal page - 3241]. Printed in
+  full: Eqs. 3-29 and Table I (U0_j, X_j, omega_j for graphite, silicon, LiFePO4, LiMn2O4 with J = 3 and J = 2, NMC622).
+  Only as figures: measured and model U(x), dx/dU (Figs. 3-13). Not printed: the temperature of the fits (298 K only inside
+  Fig. 1), any diffusion coefficient, particle size or flux law. Read 2026-12-23 for the flux law, not for data: Baker and Verbrugge 2012
+  (ref. 7, Darken factor with one diffusion constant for graphite), Levi et al. 1997 (ref. 17), Verbrugge et al. 2016
+  (ref. 12, silicon and the fit method).'
+structures: S4
 reference:
   authors:
   - Verbrugge, M.
@@ -14,18 +21,17 @@ reference:
   - Xiao, X.
   - Gu, W.
   year: 2017
-  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated
-    Graphite, Spinel Manganese Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt
-    Oxide'
-  container: Journal of The Electrochemical Society 164 E3243-E3253
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese Oxide, Iron
+    Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
   doi: 10.1149/2.0341708jes
 paper:
   on_disk: Verbrugge2017-thermodynamic-model-substitutional-materials-application-JElectrochemSoc164-E3243.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
+  identified_by: 'Title page (PDF 2) verified 2026-12-22: title, five authors, journal, volume, issue, pages, doi, CC BY-NC-ND.'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Misprints: omega in Fig. 1 and in the Appendix is the reciprocal of omega in Eq. 3 and Table I; LiFePO4 "order of 1 mV"
+  (E3250) is 9.5-9.8 mV in Fig. 10; "omega_j >= 1 for all four" (E3252) against omega_1 = 0.96710. Structures S1+S10 of the
+  catalogue corrected to S4.'
+updated: '2026-12-22'

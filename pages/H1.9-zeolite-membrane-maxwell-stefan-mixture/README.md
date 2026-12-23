@@ -5,14 +5,21 @@ Mixture diffusion in an MFI (silicalite) membrane, from Krishna, R. & Baur, R.,
 Purification Technology 33**(3) 213–254 (2003),
 [doi:10.1016/S1383-5866(03)00008-X](https://doi.org/10.1016/S1383-5866(03)00008-X).
 
-A 95–5 methane/n-butane mixture is fed to the membrane. The pure-component
-fluxes predict a butane-over-methane permeation selectivity of
-1.73 <!-- claim: a47_sp_pure -->; the measured and computed values are two to
-three orders of magnitude larger. This page implements the two reasons the
-review gives, a mixture isotherm that needs IAST rather than the
-multicomponent Langmuir and **finite** exchange coefficients between the two
-sorbates, and scores both against the review's numbers and against the
-measurements it quotes.
+A silicalite membrane is fed methane at 95 kPa and n-butane at 5 kPa, for which the
+pure-component fluxes predict a butane-over-methane permeation selectivity of 1.73 <!-- claim: a47_sp_pure -->.
+**In the Maxwell–Stefan model of Krishna & Baur two effects raise that selectivity:
+butane displaces methane from the pores, which alone gives 12 <!-- claim: SP_955_infinite -->, and the exchange
+coefficient between the two sorbates is finite, so that the slow butane holds back the
+fast methane, which brings it to 488 <!-- claim: SP_955_finite -->.** Bakker measured 380 <!-- claim: measured_bakker_95_5 -->. These values hold for the
+review's inputs: butane diffusing a hundred times slower than methane, an exchange
+coefficient interpolated from the pure-component diffusivities, and a mixture isotherm
+from ideal adsorbed solution theory (IAST). The measurements do not validate those
+inputs: for an equimolar feed the model is more than three times too high, and for two
+hexane isomers it matches the measured mixture but not the measured pure components.
+
+The review was read as the text of the Elsevier full-text API only; no page image
+of it is on disk, and Bakker's thesis and the paper of Funke et al. were not read. Skoulidas, Sholl & Krishna (2003) was read on page images
+for eqs. (2), (8), (19), (24) and (26).
 
 ## What is here
 
@@ -21,8 +28,8 @@ measurements it quotes.
 | Sections of the review | 3.1–3.4 (mixture theory) and 4.2–4.3 (MFI membrane separations) |
 | Equations implemented | (38)–(47) and (53)–(65) |
 | Data tier | **2**: four *measured* selectivities, printed as numbers in the review's running text |
-| Validation | Funke et al.'s measured selectivity reproduced to 4.3 % <!-- claim: funke_mixture_rel_dev -->, nothing fitted, inside a 1.57 <!-- claim: funke_choice_spread --> band of readings the review leaves open, all swept on the page |
-| Reproduction | nine printed steady-state targets, worst 0.74 % <!-- claim: worst_steady_target_rel_dev -->; the transient peak **time** is 9.8 % <!-- claim: peak_time_shortfall --> early and is reported as an open tension |
+| Validation | Funke et al.'s measured mixture selectivity reproduced to 4.3 % <!-- claim: funke_mixture_rel_dev -->, nothing fitted, inside a 1.57 <!-- claim: funke_choice_spread --> band of readings the review leaves open, all swept on the page. The same model gives 7.4 <!-- claim: funke_pure_model --> for the pure-component selectivity that Funke measured as 1.3 <!-- claim: measured_funke_pure -->, so the agreement does not validate the parameters |
+| Reproduction | nine printed steady-state targets, worst 0.74 % <!-- claim: worst_steady_target_rel_dev -->; the transient peak **time** is 9.8 % <!-- claim: peak_time_shortfall --> early at the production time step, 11.7 % <!-- claim: peak_time_shortfall_at_finest_dt --> at the finest step tried, and is reported as an open tension |
 | Files | `index.py` (edited source, paired with `index.ipynb`), `model.py` (IAST, the friction matrix, the membrane), `test_model.py` |
 
 The single-component half of the same review is
@@ -49,7 +56,8 @@ beside this page's own value.
 
 | | model against measured |
 |---|---|
-| Funke, nC₆/3MP at 15 kPa | +4.3 % <!-- claim: funke_mixture_rel_dev --> |
+| Funke, nC₆/3MP mixture at 15 kPa | +4.3 % <!-- claim: funke_mixture_rel_dev --> |
+| Funke, nC₆ and 3MP as pure components | 5.7 <!-- claim: funke_pure_model_over_measured --> times |
 | Bakker, 95–5 CH₄/nC₄ | 1.28 <!-- claim: bakker_955_model_over_measured --> times |
 | Bakker, 50–50 CH₄/nC₄ | 3.4 <!-- claim: bakker_5050_model_over_measured --> times |
 
@@ -57,15 +65,36 @@ With the exchange coefficients removed the same model is
 31 <!-- claim: bakker_955_infinite_too_low --> and
 11 <!-- claim: bakker_5050_infinite_too_low --> times *too low* for Bakker's two
 feeds. Both measurements lie between the two models, nearer the finite-exchange
-one on a log axis, so the data favour finite exchange while agreeing
-quantitatively with neither.
+one on a log axis, so at the review's diffusivity ratio of 0.01 <!-- claim: D_ratio_nC4_C1 -->, which it states
+without a source, the data favour finite exchange while agreeing quantitatively
+with neither. With that ratio refitted to 0.31 <!-- claim: refit_ratio_infinite -->
+the infinite-exchange model gives 380 <!-- claim: refit_SP_955_infinite --> and
+167 <!-- claim: refit_SP_5050_infinite -->, closer to both measurements, and in the reciprocal
+form below finite exchange with a ratio of 0.051 <!-- claim: refit_ratio_reciprocal --> gives
+380 <!-- claim: refit_SP_955_reciprocal --> and 164 <!-- claim: refit_SP_5050_reciprocal -->, so the two
+selectivities alone do not decide between the models. Both models miss the measured
+6.3 <!-- claim: bakker_fall_measured -->-fold fall between the feeds
+(2.4 <!-- claim: bakker_fall_finite -->-fold and
+2.3 <!-- claim: bakker_fall_infinite -->-fold).
+
+**Onsager reciprocity.** The review takes Ð_ij = Ð_ji. With different saturation
+capacities reciprocity requires Θ_j,sat Ð_ij = Θ_i,sat Ð_ji (Skoulidas, Sholl & Krishna,
+Langmuir 19 (2003) 7977, eq. (24)); the printed form is off by a factor
+1.9 <!-- claim: onsager_ratio_eq43 --> for C1/nC4. Their interpolation, eq. (26), with
+Ð_i in place of their self-exchange coefficients, gives
+341 <!-- claim: SP_955_reciprocal --> and 151 <!-- claim: SP_5050_reciprocal -->
+for Bakker's two feeds and 24.1 <!-- claim: SP_funke_reciprocal --> for Funke's
+mixture. This is the effect of the capacities alone and no evidence for the corrected
+form: the paper gives no self-exchange coefficient for butane or the hexanes.
 
 **The transient peak time and the membrane thickness.** The review never prints
 the thickness; `A4.7` reconstructed it from a single-component flux. The four
 mixture fluxes do not test it, because it cancels out of them identically. The
-transient methane peak time carries it as δ², and refined in space and time it
-lands 9.8 % <!-- claim: peak_time_shortfall --> before the printed value,
-needing δ larger by 5.3 % <!-- claim: delta_shift_needed_for_peak_time -->.
+transient methane peak time carries it as δ²; it lands
+9.8 % <!-- claim: peak_time_shortfall --> before the printed value at the production
+time step and 11.7 % <!-- claim: peak_time_shortfall_at_finest_dt --> at the finest
+step tried, needing δ larger by 5.3 % <!-- claim: delta_shift_needed_for_peak_time -->
+to 6.4 % <!-- claim: delta_shift_at_finest_dt -->.
 
 **Two printed numbers that do not reproduce**, both investigated: the
 Henry-limit sorption selectivity (2649.9 <!-- claim: S_henry --> from Table 1,
@@ -115,3 +144,41 @@ friction-system check) is seeded.
   successive differences on a further refined ladder it is second order
   (`steady_grid_order`), and the production grid error is measured against the
   Richardson limit (`grid_rel_err_at_nz40`).
+- 2026-12-23: gave Funke's pure-component selectivity (1.3 <!-- claim: measured_funke_pure -->) without the model's own
+  value and divided the model's mixture value by the measured pure one. The model gives 7.4 <!-- claim: funke_pure_model --> for the pure
+  components, so its own mixture enhancement is
+  3.4 <!-- claim: funke_enhancement_model --> times, against
+  18 <!-- claim: funke_enhancement_measured --> times measured.
+- 2026-12-23: named the failure of the multicomponent Langmuir isotherm as a reason
+  why the mixture selectivity exceeds the pure-component 1.73 <!-- claim: a47_sp_pure -->. The Langmuir gives a
+  higher selectivity than IAST (870 <!-- claim: langmuir_SP_955_table1_capacities -->
+  against 488 <!-- claim: SP_955_finite -->); the reasons are the displacement of
+  methane by butane and the finite exchange.
+- 2026-12-23: said that the topology of the zeolite tells whether the exchange
+  coefficients are infinite, and named FAU as such a case. The review finds finite
+  exchange in FAU for CH₄/CF₄, and says that guidelines for deciding in advance are
+  still needed.
+- 2026-12-23: said that equal saturation capacities make the multicomponent Langmuir
+  exact. That holds for single-site isotherms only; for two dual-site isotherms of
+  equal capacity it gives 2.4 <!-- claim: dual_site_equal_capacity_C1_gap --> times
+  the methane loading of IAST.
+- 2026-12-23: gave the 9.8 % <!-- claim: peak_time_shortfall --> by which the methane peak is early as refined in time.
+  It is the value at the coarsest of three time steps; at the finest it is
+  11.7 % <!-- claim: peak_time_shortfall_at_finest_dt -->.
+- 2026-12-23: said without a condition that Bakker's data favour finite exchange.
+  That holds only for the review's diffusivity ratio of 0.01 <!-- claim: D_ratio_nC4_C1 -->.
+- 2026-12-23: said that the Onsager relations require L_ij = L_ji for the matrix of
+  eq. (36). There Θ_sat is a separate factor, so the matrix that must be symmetric is
+  Θ_i,sat L_ij, and eq. (43) with Ð_ij = Ð_ji does not meet that when the saturation
+  capacities differ.
+- 2026-12-23: the figure of selectivity against feed composition drew the
+  pure-component 1.73 <!-- claim: a47_sp_pure --> at every composition. It holds for the 95–5 feed only; the line
+  is now the pure-component value at each feed.
+- 2026-12-23: called Funke's mixture the only quantitative validation in the review's
+  mixture sections. Section 4.4 compares the model with measured uptake curves; it is
+  the closest agreement with a measured selectivity in the sections used here.
+- 2026-12-23: said that the whole separation lives on a component loading that falls
+  as the pressure rises. That is so for the hexane isomers, not for methane and
+  butane, where the butane loading falls only far above the feed pressure.
+- 2026-12-23: gave the computed 487 as what comes through the membrane. The model
+  gives it; Bakker measured 380 <!-- claim: measured_bakker_95_5 -->.

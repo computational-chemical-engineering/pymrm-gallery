@@ -1199,3 +1199,183 @@
   metric: k9_n_runs
   date: 2026-12-23
   reason: "the count is of an explicit list of 13 runs, which a feed temperature of 650 K no longer changes (the row still moves other claims); three other rows still fail it, and the oxygen cutoff is named in the README"
+- page: C1.1
+  metric: DEF_verdict_flips_thr5pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'sign-test threshold 1 % instead of 5 %' is now '\"should be 0\" threshold 1 % instead of 5 %' (the book's test is not a sign test only); same defect, same broken value 0"
+- page: C1.1
+  metric: DEF_joint_set_same_at_all_thresholds
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'sensitivity: sign-test sweep extended to 50% (i, l then pass)' is now 'sensitivity: \"should be 0\" sweep extended to 50% (i, l then pass)'; same defect, same broken value False"
+- page: E2.1
+  metric: eq57_optimism
+  date: 2026-12-23
+  reason: "renamed to eq49_excess_over_eq57, same value and tolerance: the name had the sign reversed (equation 57 predicts less conversion than equation 49, not more)"
+- page: A4.1
+  metric: table1_m1_cells_within_print
+  date: 2026-12-23
+  reason: "count 3 -> 5: the Method-1 N_A of Examples VII and VIII were misread in the CSV (10.72, 15.72; printed 10.73, 15.73); the check and its margin are unchanged"
+- page: A4.1
+  metric: eq23_pairs_inside_round_bound
+  date: 2026-12-23
+  reason: "count 4 -> 5: Example I's preferred Method-3 pair was stored with the double dagger read as a digit (4.862, -4.652; printed 4.86, -4.65), so its rounding bound was ten times too small; the check and its margin are unchanged"
+- page: A4.1
+  metric: eq23_max_resid_consistent_rows
+  date: 2026-12-23
+  reason: "0.00413 -> 0.00448: same correction of Example I's preferred pair in the CSV; tolerance unchanged"
+- page: A4.5
+  metric: loco_n_compounds
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_n_points
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: n_hetero_reproduced
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: n_rows_irreproducible
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: n_rows_reproduced
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: irreproducible_are_named
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: max_abs_delta_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: median_abs_delta_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: n_free_rows_failing
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: loco_held_out_pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_in_sample_refit_pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_in_sample_published_pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_gap_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_gap_se_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.9
+  metric: n_injections_flux_within_bound
+  date: 2026-12-23
+  reason: "count 5 -> 6: the break table has a new constant row, 'D(H2-CO2) 68.0 -> 6.80 (lost decade)', and its flux non-uniformity is also below 1e-10; the check and its margin are unchanged"
+- page: A4.9
+  metric: toor_gap_equal_d
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: \"vol_2 78.63 -> 87.63 in Toor's closed form only (all D_ij equal)\" is now \"vol_2 78.63 -> 87.63 in the linearised closed form only (all D_ij equal)\"; same perturbation, same effect"
+- page: G1.1
+  metric: two_phase_recipe_1pct_runs_inside_commercial_reactor
+  date: 2026-12-23
+  reason: "claim removed: it counted the 1 % lengths below the 40 ft commercial reactor with every run started at the 90 psig equipment limit, which is not that reactor's inlet pressure; the lengths from each run's own average pressure are claims now (one_section_1pct_own_pressure_*)"
+- page: G1.1
+  metric: one_section_1pct_own_pressure_runs_inside_column
+  date: 2026-12-23
+  reason: "claim removed: it counted 1 % lengths below 7 ft with Table 3's mid-column pressure used as the inlet; replaced by the six one-section errors of a 7 ft bed whose end pressures average to Table 3's value, their count above 1 %, and the outlet pressures of the beds started at the printed value"
+- page: E1.1
+  metric: spreads_above_additive_shortfall
+  date: 2026-12-23
+  reason: "the claim compared the excess-velocity spread (divided by the mean excess velocity) with the intercept shortfall (divided by u_e or u_mf), two different denominators; replaced by uf_change_over_intercept and uf_change_over_intercept_70F, both velocities in one unit"
+- page: E1.1
+  metric: spreads_above_multiplicative_shortfall
+  date: 2026-12-23
+  reason: "the claim compared the excess-velocity spread (divided by the mean excess velocity) with the intercept shortfall (divided by u_e or u_mf), two different denominators; replaced by uf_change_over_intercept and uf_change_over_intercept_70F, both velocities in one unit"
+- page: E1.1
+  metric: postulate_excess_at_2umf
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: ue_excess_min
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: ue_excess_max
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_at_2umf
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_at_10umf_excess
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_lowest_robust_run
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_lowest_robust_run_70F
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: lowest_robust_bead
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: shortfall_additive
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: shortfall_multiplicative
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: window_lower_switch
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: window_upper_switch
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: partial_bubbling_fraction_at_1p30
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Lf_over_Lmf
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: A3.15
+  metric: runs_never_fitted
+  date: 2026-12-23
+  reason: "claim removed: 48 of 51 runs were never fitted, but that count said nothing about the lowest head, on which the finding rests; replaced by runs_at_lowest_head (4) and runs_at_lowest_head_never_fitted (3)"
+- page: A3.15
+  metric: water_k_shift_unfitted
+  date: 2026-12-23
+  reason: "claim renamed with the opposite sign: k_drop_unfitted_water = 0.2161 is the same number, with the same tolerance and break row"
+- page: A3.15
+  metric: kc_spread_thermometry_sigma_wide
+  date: 2026-12-23
+  reason: "0.0195 -> 0.0241, a correction: the wide budget was the largest single row of the error table, which never combined the reading errors without averaging with the 1 % mass-flow error; it now has the combined row"
+- page: A3.15
+  metric: kc_spread_significance_wide
+  date: 2026-12-23
+  reason: "8.0 -> 6.5, follows from the corrected wide budget kc_spread_thermometry_sigma_wide"
+- page: A3.15
+  metric: series_coeff_mu10_printed_err
+  date: 2026-12-23
+  reason: "0.623 -> 0.0245, a correction: a damaged 9 in the printed mu^10 coefficient had been read as a 3; the paper's own first root decides for the 9 (README Corrections)"

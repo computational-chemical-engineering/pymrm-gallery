@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -117,6 +117,21 @@
     "low_re_slope_gunn_over_er": {
       "kind": "value",
       "value": 1.107135135135135,
+      "rtol": 0.0001
+    },
+    "pe_hollow_at_Re_200": {
+      "kind": "value",
+      "value": 1.2157475934259696,
+      "rtol": 0.0001
+    },
+    "rings_measured_over_gunn_at_Re_200": {
+      "kind": "value",
+      "value": 1.5957259635884544,
+      "rtol": 0.0001
+    },
+    "wall_solid_per_fluid_ratio": {
+      "kind": "value",
+      "value": 2.5540540540540535,
       "rtol": 0.0001
     },
     "p_at_Re_1_rel_dev": {
@@ -345,6 +360,61 @@
     "resc_median": {
       "kind": "value",
       "value": 1.3967800000000001,
+      "rtol": 0.0001
+    },
+    "er_voidage_min": {
+      "kind": "value",
+      "value": 0.361,
+      "rtol": 0.0001
+    },
+    "er_voidage_max": {
+      "kind": "value",
+      "value": 0.383,
+      "rtol": 0.0001
+    },
+    "er_voidage_mean": {
+      "kind": "value",
+      "value": 0.37160000000000004,
+      "rtol": 0.0001
+    },
+    "eq1_vs_fig9_bias_voidage_min": {
+      "kind": "value",
+      "value": 0.18083612153801157,
+      "rtol": 0.0001
+    },
+    "eq1_vs_fig9_bias_voidage_max": {
+      "kind": "value",
+      "value": 0.1257582968319984,
+      "rtol": 0.0001
+    },
+    "eq1_vs_fig9_bias_over_se_voidage_min": {
+      "kind": "value",
+      "value": 5.322656754917999,
+      "rtol": 0.0001
+    },
+    "eq1_vs_fig9_bias_over_se_voidage_max": {
+      "kind": "value",
+      "value": 3.9107707214229417,
+      "rtol": 0.0001
+    },
+    "p_cost_over_se_voidage_min": {
+      "kind": "value",
+      "value": 0.7098682242310622,
+      "rtol": 0.0001
+    },
+    "p_cost_over_se_voidage_max": {
+      "kind": "value",
+      "value": 1.2730654769581937,
+      "rtol": 0.0001
+    },
+    "eq1_vs_fig9_bias_eps_040": {
+      "kind": "value",
+      "value": 0.0862704317321243,
+      "rtol": 0.0001
+    },
+    "eq1_vs_fig9_bias_over_se_eps_040": {
+      "kind": "value",
+      "value": 2.7935023460932715,
       "rtol": 0.0001
     },
     "n_fig9_markers_used": {
@@ -675,6 +745,18 @@
       "value": 0.010352884211668245,
       "rtol": 0.0001
     },
+    "zero_gradient_vs_bed_that_ends": {
+      "kind": "bound",
+      "value": 1.4772627565662333e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "bed followed by an unreactive section with 0.2, 1 and 5 times its D; solve_bvp tol 1e-10"
+    },
+    "eq18_vs_bed_that_ends": {
+      "kind": "value",
+      "value": -0.010246800273420176,
+      "rtol": 0.0001
+    },
     "outlet_error_fv_vs_collocation": {
       "kind": "value",
       "value": -3.4836544737792963e-06,
@@ -866,6 +948,27 @@
       "Sc 0.77 read as 7.7",
       "porosity 0.37 taken as 0.50",
       "E&R's 0.38 read as 0.83"
+    ],
+    "pe_hollow_at_Re_200": [
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "eq. (5)'s 0.20 read as 0.29",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "porosity 0.37 taken as 0.50"
+    ],
+    "rings_measured_over_gunn_at_Re_200": [
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "eq. (5)'s 0.20 read as 0.29",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "porosity 0.37 taken as 0.50"
+    ],
+    "wall_solid_per_fluid_ratio": [
+      "wall porosity 0.6 read as 0.5"
     ],
     "p_at_Re_1_rel_dev": [
       "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
@@ -1197,6 +1300,112 @@
       "Sc 0.77 read as 7.7",
       "the fused glyph at Re = 1.76 included"
     ],
+    "er_voidage_min": [
+      "E&R's voidage 0.383 read as 0.338"
+    ],
+    "er_voidage_max": [
+      "E&R's voidage 0.383 read as 0.338"
+    ],
+    "er_voidage_mean": [
+      "E&R's voidage 0.383 read as 0.338"
+    ],
+    "eq1_vs_fig9_bias_voidage_min": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "E&R's voidage 0.383 read as 0.338",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "eq1_vs_fig9_bias_voidage_max": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "E&R's voidage 0.383 read as 0.338",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "eq1_vs_fig9_bias_over_se_voidage_min": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "E&R's voidage 0.383 read as 0.338",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "eq1_vs_fig9_bias_over_se_voidage_max": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "E&R's voidage 0.383 read as 0.338",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "p_cost_over_se_voidage_min": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "E&R's voidage 0.383 read as 0.338",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "p_cost_over_se_voidage_max": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "eq. (1)'s second term dropped",
+      "E&R's voidage 0.383 read as 0.338",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "eq1_vs_fig9_bias_eps_040": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
+    "eq1_vs_fig9_bias_over_se_eps_040": [
+      "eq. (3)'s 0.33 read as eq. (4)'s 0.29",
+      "eq. (3)'s 0.33 read as 0.30",
+      "p_offset 0.17 read as 0.11 (the text layer renders it 'O.i7')",
+      "eq. (3)'s 24 read as 2.4",
+      "the radial tortuosity 1.2 used for the axial branch",
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped",
+      "the fused glyph at Re = 1.76 included",
+      "every marker 5 px higher (ink centroid against box)"
+    ],
     "n_fig9_markers_used": [
       "the fused glyph at Re = 1.76 included"
     ],
@@ -1378,6 +1587,12 @@
       "eq. (18) written with 1.1 lambda",
       "outlet values read at the last cell centre"
     ],
+    "zero_gradient_vs_bed_that_ends": [
+      "the reaction continues behind the bed"
+    ],
+    "eq18_vs_bed_that_ends": [
+      "the reaction continues behind the bed"
+    ],
     "zerograd_outlet_error_length_spread": [
       "bed length swept at fixed kL/U instead of fixed k"
     ],
@@ -1514,6 +1729,15 @@
       "alpha_1 taken as the first root of J_1, not J_0"
     ],
     "p_cost_vs_free_constant_over_se": [
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0"
+    ],
+    "p_cost_over_se_voidage_min": [
+      "Sc 0.77 read as 7.7",
+      "alpha_1 taken as the first root of J_1, not J_0",
+      "eq. (1)'s second term dropped"
+    ],
+    "p_cost_over_se_voidage_max": [
       "Sc 0.77 read as 7.7",
       "alpha_1 taken as the first root of J_1, not J_0"
     ],

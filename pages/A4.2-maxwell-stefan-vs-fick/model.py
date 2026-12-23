@@ -1,8 +1,9 @@
 """Maxwell-Stefan and Fick fluxes for a ternary gas in a two-bulb cell (page A4.2).
 
-Three flux closures (Maxwell-Stefan via [B], generalized Fick [D](x), scalar
-Wilke effective diffusivity), an independent route through the raw friction
-system, and the quasi-steady capillary plus bulb march (Duncan-Toor cell).
+Flux closures (Maxwell-Stefan via [B], generalized Fick [D](x), scalar Wilke
+effective diffusivity with one species by difference or with a correction flux),
+an independent route through the raw friction system, and the quasi-steady
+capillary plus bulb march (Duncan-Toor cell).
 
 The page's parameters and pymrm operators are module state, handed over once by
 `configure`: c_t, d_ms, n_c, n_i, area, vol_1, vol_2, t_end, and the capillary
@@ -432,6 +433,33 @@ def flux_wilke(x, xb1, xb2, dms=None):
     dms = d_ms if dms is None else dms
     g, xf = grad_of(x, xb1, xb2), face_of(x, xb1, xb2)
     return -c_t * wilke_d(xf, dms) * g
+
+
+def flux_wilke_correction(x, xb1, xb2, dms=None):
+    """Scalar effective diffusivities on all species, with a correction flux.
+
+    J_i = -c_t D_i^W(x) grad(x_i) + x_i sum_k c_t D_k^W(x) grad(x_k), so that
+    sum_i J_i = 0 without taking one species by difference.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        Cell mole fractions, shape (n_z, n_i).
+    xb1, xb2 : numpy.ndarray
+        Bulb compositions at z = 0 and z = L.
+    dms : numpy.ndarray, optional
+        Pair diffusivities (n_c, n_c), m2/s; default the configured d_ms.
+
+    Returns
+    -------
+    numpy.ndarray
+        Face fluxes, shape (n_z + 1, n_i), mol/(m2 s).
+    """
+    dms = d_ms if dms is None else dms
+    g, xf = grad_of(x, xb1, xb2), face_of(x, xb1, xb2)
+    g_all = np.concatenate([g, -g.sum(axis=1, keepdims=True)], axis=1)
+    j = -c_t * wilke_d(xf, dms, which=range(n_c)) * g_all
+    return (j - full_x(xf) * j.sum(axis=1, keepdims=True))[:, :n_i]
 
 
 def solve_capillary(flux, x_init, xb1, xb2, tol=1e-12):

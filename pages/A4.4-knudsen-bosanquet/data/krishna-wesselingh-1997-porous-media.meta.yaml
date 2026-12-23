@@ -57,8 +57,10 @@ acquisition:
     The PDF is an Acrobat 3.0 Capture OCR of a scan, so every value was read
     off a 600 dpi page render (pdftoppm -r 600), not from the text layer. The
     text layer is demonstrably unreliable here: it renders eq. (86)'s
-    prefactor as "c_t/RT" where the page prints 1/RT, and eq. (109)'s
-    stoichiometric subscripts as "nu_{1i}" where the page prints nu_1.
+    prefactor as "c_t/RT" where the page prints 1/RT. Eq. (109) is printed
+    with nu_{1i} in its first bracket, a misprint of the review for the nu_1
+    of its last term, not an OCR error (the comment header of the CSV counts
+    it as one); the derivation on the page confirms nu_1.
     Renders inspected on 2026-08-01.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-08-01

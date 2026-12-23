@@ -47,8 +47,10 @@ conditions: >
   correlation. The `err_fsg_pct` column is therefore a residual of a fit, not a
   prediction error, and the paper says so: "Despite the large sample, this is
   not a totally objective test since the parameters were obtained from these
-  particular data." For any correlation OTHER than FSG the same table is a
-  genuine out-of-sample test.
+  particular data." For another correlation the table is an out-of-sample test
+  only after the rows used to fit that correlation are removed: Wilke & Lee (1955),
+  for example, fitted their equation to data that include 18 of these rows (ref. 34,
+  three rows each of refs. 6 and 62, and air-diphenyl of ref. 18).
 
 acquisition:
   method: table
@@ -100,7 +102,8 @@ acquisition:
     and there is a reason to be careful with them: the two summary rows printed
     at the foot of Table III (AVE. ERROR and STANDARD DEVIATION) are in TABLE
     II's method order, not in the order of Table III's own column headings.
-    One of the two orderings is wrong and this extraction does not resolve which.
+    The authors' errata (Ind. Eng. Chem. 58(8), 83, 1966) replace the eight headings
+    after FSG by Table II's order: GILL, ANDR, ARN, HBS, MOD-HBS, CH-OT, SL-BD, OT-CH.
 
     Nothing in this file is inferred, interpolated or reconstructed. Every value
     is a number printed in Table III.

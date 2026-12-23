@@ -1,0 +1,47 @@
+dataset_id: verbrugge-2017-fig1-solid-lines
+title: 'Fig. 1: solid U(x) lines of the three panels'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Verbrugge, M.
+  - Baker, D.
+  - Koch, B.
+  - Xiao, X.
+  - Gu, W.
+  year: 2017
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese
+    Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
+  doi: 10.1149/2.0341708jes
+  access: Publisher PDF held outside the repository; open access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi JPEG; 1 px = 1.13 mV
+  figure: Fig. 1, p. E3245
+  tool: poppler pdfimages -j and the planner's script j348_digitise.py (numpy, Pillow, scipy.ndimage), kept in the
+    build notes (gallery-p-notes/j348_data/), not in the repository
+  procedure: Native 300 ppi JPEG. Axes from the panel frames. The solid line is the connected blue component that
+    spans the most columns; its mean row is read at each x. A read is left out where a dash touches the line.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-1 mV (1 px = 1.13 mV)
+  completeness: 8 x values per panel; three left out (merged with a dash)
+conditions: 'MODEL curves, not data. Legend: T = 298 K; U0 = 0.4 V.'
+columns:
+- name: panel_omega
+  unit: '-'
+  description: omega printed in the panel
+- name: x
+  unit: '-'
+  description: occupancy
+- name: U_V
+  unit: V
+  description: read potential
+- name: note
+  unit: '-'
+  description: reason for an empty read
+use: 'DIGITISED reading of model curves: decides which convention for omega Fig. 1 follows (C1).'

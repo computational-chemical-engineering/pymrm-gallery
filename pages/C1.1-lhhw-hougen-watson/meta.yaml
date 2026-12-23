@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: C1.1
 slug: lhhw-hougen-watson
-title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"
+title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the textbook codimer estimation, re-run"
 section: C
 status: published
 tier: T0
@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 15
+runtime_seconds: 16
 datasets:
   - hougen-watson-1947-tableA-rates.csv
   - hougen-watson-1947-tableC-mechd-200C.csv
@@ -26,7 +26,7 @@ datasets:
 
 fit_or_test: >
   ENTIRELY FIT DATA. Every constant in the source (Tables D to G and the final
-  eq. q) was fitted BY THE BOOK to the same 40 printed runs of Table A, and no
+  eq. q) was fitted IN THE SOURCE to the same 40 printed runs of Table A, and no
   held-out measurement exists anywhere in the source. Every agreement on the
   page is therefore a reproduction of the estimation (of the book's linearised
   least squares, its goodness-of-fit arithmetic, its temperature correlation)
@@ -37,8 +37,9 @@ fit_or_test: >
   labelled as synthetic in the cell that runs it and is never presented as
   data. The reactor section is a demonstration with no printed target: the
   book poses the integration as its Chapter XXI Problem 1 but prints no
-  answer, and its stated temperature lies outside the fitted range, so the
-  page keeps the demonstration at 200 C and labels it a demonstration.
+  answer, and its pressure (150 lb per sq in gauge) and temperatures (250 and
+  350 F) lie outside the data, so the page runs at 200 C and 3.5 atm and labels
+  it a demonstration.
 
 # The notebook's break table re-runs every study with one defect injected
 # through its arguments; every claim has a row that fails its own check.
@@ -52,23 +53,24 @@ validation:
   - "two-route reactor check: the pymrm bed (bed length a root of the outlet conversion) against adaptive quadrature; observed orders within 0.9 to 1.1 (theory, first-order upwind) with the finest difference at least 1e3 <!-- claim: reactor_order_roundoff_margin --> times the solver tolerances; the extrapolated bed agrees with the quadrature to at most 1e-4 <!-- claim: reactor_WF_richardson_vs_quad_rel -->. The routes share the rate function, so this tests transport only, as the page says"
   # DIAGNOSTIC findings (report, not repair)
   - "run 25a's printed R_calc proven wrong by its own row: off by 0.50 <!-- claim: tableC_25a_printed_minus_consistent -->, 33 <!-- claim: tableC_25a_gap_over_rounding --> times the rounding of the printed inputs; 3 <!-- claim: DEF_duplicate_inconsistencies --> duplicate-row inconsistencies in Tables E/F, each judged by the implied-sum test; the 275 C g/m row unexplained by any single-element repair"
-  - "discrimination with paired standard errors: d and h are 0.36 <!-- claim: discrim_d_vs_h_gap_pct_points --> percentage points apart with a standard error of 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->, and the best rejected mechanism trails by 2.7 <!-- claim: discrim_third_best_gap_pct_points --> points with a standard error of 2.2 <!-- claim: discrim_third_best_gap_se_pts -->, neither resolved at two standard errors; noiseless h-rates are fitted by d to 3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> %"
+  - "discrimination with paired standard errors: d and h are 0.36 <!-- claim: discrim_d_vs_h_gap_pct_points --> percentage points apart with a standard error of 0.58 <!-- claim: discrim_d_vs_h_gap_se_pts -->, and the best rejected mechanism trails by 2.7 <!-- claim: discrim_third_best_gap_pct_points --> points with a standard error of 2.2 <!-- claim: discrim_third_best_gap_se_pts -->, neither resolved at two standard errors; noiseless h-rates are fitted by d to 3.6 <!-- claim: discrim_power_d_fits_exact_h_pct --> %, and without scatter the same test does separate the two (gap 2.6 <!-- claim: discrim_noiseless_h_gap_pct_points --> points)"
   # DEFECT INJECTION: the break table in the Validation section
   - "a break table in which every claim fails its own check under a defect entered through a call argument or a printed value: single-digit transcription slips in Tables A and C, decimal slips in one rate per temperature, a wrong hydrogen basis, a mis-attributed corrupted sum, the dS_S variants, adsorption-group exponents 1 and 0, fits capped at five evaluations, noiseless generated rates, a saturate coefficient of 2 (no mole change), fixed-total partial pressures, a Dirichlet outlet (no steady state), a loose bed-length root tolerance"
 
 adds: >
   Three things the book does not give. First, forensics: a single corrupted
-  Sum(R pS) entry in the 1947 worksheets is identified behind eight of Table
+  Sum(R pS) entry in the worksheets behind the printed tables is identified behind eight of Table
   D's eighteen rows (two independent printed rows imply the same wrong value),
   the eq. (q)/Table G dS_S disagreement is adjudicated from the book's own K_S
   row, and one Table C cell is proven a digit slip by its own row, with the
   joint acceptance verdict shown to survive all of it. Second, the
-  discrimination question on the formalism's founding dataset, with paired
-  standard errors: fit quality cannot separate d from h, nor the best rejected
+  discrimination question on these 40 runs, with paired standard errors: by the
+  paired deviation, fit quality cannot separate d from h, nor the
   desorption-controlled forms from the survivors, nor d with and without the
-  product's adsorption term; what the fits resolve is the gap to the forms that
+  product's adsorption term; a nested F test at 200 C does resolve that term.
+  What the paired deviations resolve is the gap to the forms that
   fit 1.5 <!-- claim: nls_resolved_ratio_min --> to 3.4 <!-- claim: nls_resolved_ratio_max --> times worse than d, and the rest is the
-  book's sign test. Third, the bookkeeping demonstration: the fitted law in a
+  book's test of the constants. Third, the bookkeeping demonstration: the fitted law in a
   pymrm plug-flow bed, where building partial pressures from the fixed inlet
   total, a smooth, plausible-looking slip, lengthens the 99.8 %-conversion bed
   by a relative 0.51 <!-- claim: reactor_naive_fixed_total_bias_rel -->.
@@ -105,8 +107,9 @@ origin_not_consulted:
       Tschernitz, J., Bornstein, S., Beckmann, R. B. & Hougen, O. A.,
       Trans. Am. Inst. Chem. Engrs. 42, 883-903 (1946)
     note: >
-      The experimental study behind Table A; the book reprints the data in
-      full (its footnote 18) and every number was read from the book.
+      The source of Table A and of its interpretation, as the book states
+      (p. 944, footnote 18); the book reprints the data in full and every
+      number was read from the book.
 
 related:
   - C2.1

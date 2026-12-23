@@ -1,0 +1,1488 @@
+{
+  "page": "J3.48",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "RT_F_mV": {
+      "kind": "value",
+      "value": 25.679653121600303,
+      "rtol": 1e-07
+    },
+    "sum_X": {
+      "kind": "value",
+      "value": 0.99999,
+      "rtol": 1e-07
+    },
+    "X5_X6": {
+      "kind": "value",
+      "value": 0.1222,
+      "rtol": 1e-07
+    },
+    "chi_min": {
+      "kind": "value",
+      "value": 0.12146263236999612,
+      "rtol": 1e-07
+    },
+    "chi_max": {
+      "kind": "value",
+      "value": 8.60000122407341,
+      "rtol": 1e-07
+    },
+    "chi_span": {
+      "kind": "value",
+      "value": 70.80367892798769,
+      "rtol": 1e-07
+    },
+    "chi_span_wide": {
+      "kind": "value",
+      "value": 72.90267186671399,
+      "rtol": 1e-07
+    },
+    "chi_x0": {
+      "kind": "value",
+      "value": 5.97354,
+      "rtol": 1e-07
+    },
+    "chi_span_288": {
+      "kind": "value",
+      "value": 76.11676701378327,
+      "rtol": 1e-07
+    },
+    "chi_span_308": {
+      "kind": "value",
+      "value": 66.1906064690888,
+      "rtol": 1e-07
+    },
+    "component_min": {
+      "kind": "value",
+      "value": 0.4510300803606889,
+      "rtol": 1e-07
+    },
+    "component_max": {
+      "kind": "value",
+      "value": 203.7023896605792,
+      "rtol": 1e-07
+    },
+    "component_span": {
+      "kind": "value",
+      "value": 451.6381468341941,
+      "rtol": 1e-07
+    },
+    "component_span_60": {
+      "kind": "value",
+      "value": 355.3015933953042,
+      "rtol": 1e-07
+    },
+    "component_span_70": {
+      "kind": "value",
+      "value": 234.66723757399865,
+      "rtol": 1e-07
+    },
+    "component_span_80_230": {
+      "kind": "value",
+      "value": 40.21847915462395,
+      "rtol": 1e-07
+    },
+    "gallery_min": {
+      "kind": "value",
+      "value": 0.10336198091729185,
+      "rtol": 1e-07
+    },
+    "gallery_max": {
+      "kind": "value",
+      "value": 3.4168943826736733,
+      "rtol": 1e-07
+    },
+    "gallery_span": {
+      "kind": "value",
+      "value": 33.05755513149272,
+      "rtol": 1e-07
+    },
+    "span_omega1_0.8": {
+      "kind": "value",
+      "value": 97.50902461050443,
+      "rtol": 1e-07
+    },
+    "span_omega1_0.9": {
+      "kind": "value",
+      "value": 82.48244160916104,
+      "rtol": 1e-07
+    },
+    "span_omega1_1.1": {
+      "kind": "value",
+      "value": 61.50737247837666,
+      "rtol": 1e-07
+    },
+    "span_omega1_1.25": {
+      "kind": "value",
+      "value": 50.68972916874854,
+      "rtol": 1e-07
+    },
+    "span_reciprocal": {
+      "kind": "value",
+      "value": 3.4112236963090963,
+      "rtol": 1e-07
+    },
+    "width1_mV": {
+      "kind": "value",
+      "value": 2.211274930301002,
+      "rtol": 1e-07
+    },
+    "delta_10mV": {
+      "kind": "value",
+      "value": 4.522278013905211,
+      "rtol": 1e-07
+    },
+    "eq26_ratio": {
+      "kind": "value",
+      "value": 37.75429867888224,
+      "rtol": 1e-07
+    },
+    "lfp_chi_min": {
+      "kind": "value",
+      "value": 0.07128417476204808,
+      "rtol": 1e-07
+    },
+    "lfp_chi_max": {
+      "kind": "value",
+      "value": 0.41533339328812896,
+      "rtol": 1e-07
+    },
+    "lmo3_chi_min": {
+      "kind": "value",
+      "value": 1.1040820085334222,
+      "rtol": 1e-07
+    },
+    "lmo3_chi_max": {
+      "kind": "value",
+      "value": 3.4311315797631274,
+      "rtol": 1e-07
+    },
+    "lmo2_chi_min": {
+      "kind": "value",
+      "value": 0.9901770291977384,
+      "rtol": 1e-07
+    },
+    "lmo2_chi_max": {
+      "kind": "value",
+      "value": 3.5825326512186884,
+      "rtol": 1e-07
+    },
+    "nmc_chi_min": {
+      "kind": "value",
+      "value": 1.4043251687585776,
+      "rtol": 1e-07
+    },
+    "nmc_chi_max": {
+      "kind": "value",
+      "value": 11.157828068352377,
+      "rtol": 1e-07
+    },
+    "lfp_plateau_mV": {
+      "kind": "value",
+      "value": 9.727957896883854,
+      "rtol": 1e-07
+    },
+    "nmc_omega1": {
+      "kind": "value",
+      "value": 0.9671,
+      "rtol": 1e-07
+    },
+    "nmc_x_43": {
+      "kind": "value",
+      "value": 0.1274105172130187,
+      "rtol": 1e-07
+    },
+    "nmc_U_x0": {
+      "kind": "value",
+      "value": 4.291232990105011,
+      "rtol": 1e-07
+    },
+    "nmc_peak_accessible": {
+      "kind": "value",
+      "value": 3.0593759952249164,
+      "rtol": 1e-07
+    },
+    "U_min": {
+      "kind": "value",
+      "value": 0.08578056586284838,
+      "rtol": 1e-06
+    },
+    "U_max": {
+      "kind": "value",
+      "value": 0.10566336385719995,
+      "rtol": 1e-06
+    },
+    "lmo_dU_min": {
+      "kind": "value",
+      "value": -3.7085156897616045,
+      "rtol": 1e-06
+    },
+    "lmo_dU_max": {
+      "kind": "value",
+      "value": 5.961253243903286,
+      "rtol": 1e-06
+    },
+    "lmo_ratio_min": {
+      "kind": "value",
+      "value": 0.9262388861418386,
+      "rtol": 1e-06
+    },
+    "lmo_ratio_max": {
+      "kind": "value",
+      "value": 1.1384231376117027,
+      "rtol": 1e-06
+    },
+    "line_rms_reciprocal": {
+      "kind": "value",
+      "value": 0.8446444740064222,
+      "rtol": 1e-06
+    },
+    "fig10_dev_mV": {
+      "kind": "value",
+      "value": 0.27851360782271684,
+      "rtol": 1e-06
+    },
+    "half_down": {
+      "kind": "value",
+      "value": 0.1508982204966702,
+      "rtol": 1e-06
+    },
+    "half_back": {
+      "kind": "value",
+      "value": 0.22063711181215973,
+      "rtol": 1e-06
+    },
+    "slope_ratio_max": {
+      "kind": "value",
+      "value": 26.550890705896293,
+      "rtol": 1e-06
+    },
+    "slope_average_min": {
+      "kind": "value",
+      "value": 0.8397321376579022,
+      "rtol": 1e-06
+    },
+    "slope_average_max": {
+      "kind": "value",
+      "value": 4.14252828704504,
+      "rtol": 1e-06
+    },
+    "span_rounding": {
+      "kind": "value",
+      "value": 0.04175645382022708,
+      "rtol": 0.001
+    },
+    "grid_gap": {
+      "kind": "value",
+      "value": 0.002521032617512464,
+      "rtol": 0.001
+    },
+    "id_one_gallery": {
+      "kind": "bound",
+      "value": 6.94999613415348e-13,
+      "max": 1e-11,
+      "basis": "identity",
+      "structural": true,
+      "note": "chi = omega for one gallery, Eq. 22"
+    },
+    "fig1_reciprocal_mV": {
+      "kind": "bound",
+      "value": 1.7479299524978953,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 1, 21 points, Eq. 3 with 1/omega"
+    },
+    "fig1_eq3_mV": {
+      "kind": "bound",
+      "value": 270.6198248812448,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "the same points, Eq. 3 as printed"
+    },
+    "line_rms": {
+      "kind": "bound",
+      "value": 0.030780159855770293,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "1/V, DIGITISED model line of the Fig. 3 inset, 298 K"
+    },
+    "lfp_least_mV": {
+      "kind": "bound",
+      "value": 9.500000000000064,
+      "min": 3.1622776601683795,
+      "basis": "chosen",
+      "note": "least of Table I and the drawn curves (DIGITISED); sqrt(10) is the upper edge of 'order of 1 mV'"
+    },
+    "nmc_omega_below1": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.03290000000000004,
+      "min_margin": 0.01,
+      "note": "of 4 galleries"
+    },
+    "dxdU_shoulder_min": {
+      "kind": "bound",
+      "value": 0.7075658177475701,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "DIGITISED, 0.145 to 0.205 V, leaves 0.8 to 1.25 at the low side"
+    },
+    "dxdU_shoulder_max": {
+      "kind": "bound",
+      "value": 1.5241749893161027,
+      "min": 1.25,
+      "basis": "chosen",
+      "note": "the same at the high side"
+    },
+    "dxdU_valley_min": {
+      "kind": "value",
+      "value": 0.901895720290332,
+      "rtol": 0.0001
+    },
+    "dxdU_valley_max": {
+      "kind": "value",
+      "value": 1.009658802482818,
+      "rtol": 0.0001
+    },
+    "dxdU_low_min": {
+      "kind": "value",
+      "value": 2.3455028730779546,
+      "rtol": 0.0001
+    },
+    "dxdU_low_max": {
+      "kind": "value",
+      "value": 3.518400859597713,
+      "rtol": 0.0001
+    },
+    "peak_ratio_min": {
+      "kind": "value",
+      "value": 1.0392192368376179,
+      "rtol": 0.0001
+    },
+    "peak_ratio_max": {
+      "kind": "value",
+      "value": 1.0874584908482543,
+      "rtol": 0.0001
+    },
+    "one_gap": {
+      "kind": "bound",
+      "value": 3.0643014470310703e-07,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "D_app / (omega D0) - 1, one gallery, q 0.5 and 0.9, both directions, extrapolated"
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 1.9740652335613436,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "self-convergence, q 0.5 and 0.9, three steps on the main plateau"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 2.0320587783492026,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "ladder_gap": {
+      "kind": "bound",
+      "value": 0.00030113056245040237,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated against the independent route, 9 values"
+    },
+    "odd_order_min": {
+      "kind": "bound",
+      "value": 1.0005675021989477,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "solver check: odd in the step"
+    },
+    "odd_order_max": {
+      "kind": "bound",
+      "value": 1.001234028348249,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "solver check: odd in the step"
+    },
+    "even_order_min": {
+      "kind": "bound",
+      "value": 1.9013218597582806,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "solver check: even in the step"
+    },
+    "even_order_max": {
+      "kind": "bound",
+      "value": 1.9862444922447022,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "solver check: even in the step"
+    },
+    "raw_span_min": {
+      "kind": "bound",
+      "value": 39.27281923847277,
+      "min": 25.0,
+      "basis": "chosen",
+      "note": "10 mV, least of 4 offsets and 2 directions"
+    },
+    "raw_span_max": {
+      "kind": "value",
+      "value": 57.472276944726175,
+      "rtol": 0.001
+    },
+    "ratio_least": {
+      "kind": "bound",
+      "value": 2.44228626870738,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "largest direction ratio of a staircase, least of 4 offsets"
+    },
+    "ratio_most": {
+      "kind": "value",
+      "value": 2.8465758036500843,
+      "rtol": 0.001
+    },
+    "one_min": {
+      "kind": "bound",
+      "value": 0.956029330033459,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "one step over the weighted mean, 10 mV, 4 offsets, q 0.5"
+    },
+    "one_max": {
+      "kind": "bound",
+      "value": 1.0338148033328383,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "one_inside": {
+      "kind": "exact",
+      "value": 154,
+      "margin": 0.006029330033459027,
+      "min_margin": 0.003,
+      "note": "readings within 5 %; margin of the nearest one"
+    },
+    "one_plain_outside": {
+      "kind": "exact",
+      "value": 47,
+      "note": "readings over the plain mean outside 0.8 to 1.25"
+    },
+    "average_min": {
+      "kind": "bound",
+      "value": 0.9602663815323379,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "average of both directions over the plain mean, 10 mV, 4 offsets"
+    },
+    "average_max": {
+      "kind": "bound",
+      "value": 1.027224010926118,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "average_T_min": {
+      "kind": "bound",
+      "value": 0.9667152723901076,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same at 288 and 308 K"
+    },
+    "average_T_max": {
+      "kind": "bound",
+      "value": 1.0241655663530718,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same at 288 and 308 K"
+    },
+    "average_20mV_min": {
+      "kind": "bound",
+      "value": 0.9183961185955555,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "20 mV"
+    },
+    "average_20mV_max": {
+      "kind": "bound",
+      "value": 1.030205576999757,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "20 mV"
+    },
+    "rival_span_min": {
+      "kind": "bound",
+      "value": 124.03070203978041,
+      "min": 25.0,
+      "basis": "chosen",
+      "note": "surface reaction only, least of 4 offsets and 2 directions"
+    },
+    "rival_ratio_least": {
+      "kind": "bound",
+      "value": 2.3787327420081374,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "surface reaction only, least of 4 offsets"
+    },
+    "rival_varies_least": {
+      "kind": "bound",
+      "value": 16.09279688574693,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "average over the plain mean, largest over smallest, least of 4 offsets"
+    },
+    "rival_quad_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Gauss rule against adaptive quadrature"
+    },
+    "one_plain_min": {
+      "kind": "value",
+      "value": 0.499283742502162,
+      "rtol": 0.001
+    },
+    "one_plain_max": {
+      "kind": "value",
+      "value": 1.433808696680393,
+      "rtol": 0.001
+    },
+    "one_spare_min": {
+      "kind": "value",
+      "value": 0.9569072484273227,
+      "rtol": 0.001
+    },
+    "one_spare_max": {
+      "kind": "value",
+      "value": 1.0299361461827132,
+      "rtol": 0.001
+    },
+    "one_T_min": {
+      "kind": "value",
+      "value": 0.9631647179120735,
+      "rtol": 0.001
+    },
+    "one_T_max": {
+      "kind": "value",
+      "value": 1.02891921025141,
+      "rtol": 0.001
+    },
+    "one_5mV_min": {
+      "kind": "value",
+      "value": 0.9837711053209023,
+      "rtol": 0.001
+    },
+    "one_5mV_max": {
+      "kind": "value",
+      "value": 1.0111676038834798,
+      "rtol": 0.001
+    },
+    "one_20mV_min": {
+      "kind": "value",
+      "value": 0.8928140736225622,
+      "rtol": 0.001
+    },
+    "one_20mV_max": {
+      "kind": "value",
+      "value": 1.049346225619887,
+      "rtol": 0.001
+    },
+    "average_5mV_min": {
+      "kind": "value",
+      "value": 0.9862673565675305,
+      "rtol": 0.001
+    },
+    "average_5mV_max": {
+      "kind": "value",
+      "value": 1.0091365042940827,
+      "rtol": 0.001
+    },
+    "one_q0.1_min": {
+      "kind": "value",
+      "value": 0.9227511438868992,
+      "rtol": 0.001
+    },
+    "one_q0.1_max": {
+      "kind": "value",
+      "value": 1.0819896377947449,
+      "rtol": 0.001
+    },
+    "one_q0.9_min": {
+      "kind": "value",
+      "value": 0.7147865675070578,
+      "rtol": 0.001
+    },
+    "one_q0.9_max": {
+      "kind": "value",
+      "value": 1.1555677724137916,
+      "rtol": 0.001
+    },
+    "average_q0.1_min": {
+      "kind": "value",
+      "value": 0.963773920852568,
+      "rtol": 0.001
+    },
+    "average_q0.1_max": {
+      "kind": "value",
+      "value": 1.0146422068845575,
+      "rtol": 0.001
+    },
+    "average_q0.9_min": {
+      "kind": "value",
+      "value": 0.9402578251900107,
+      "rtol": 0.001
+    },
+    "average_q0.9_max": {
+      "kind": "value",
+      "value": 1.1050128817417084,
+      "rtol": 0.001
+    },
+    "component_one_min": {
+      "kind": "value",
+      "value": 0.9571991706910905,
+      "rtol": 0.001
+    },
+    "component_one_max": {
+      "kind": "value",
+      "value": 1.027668507212989,
+      "rtol": 0.001
+    },
+    "gallery_one_min": {
+      "kind": "value",
+      "value": 0.9757228615492233,
+      "rtol": 0.001
+    },
+    "gallery_one_max": {
+      "kind": "value",
+      "value": 1.0192769778487014,
+      "rtol": 0.001
+    },
+    "component_raw_span": {
+      "kind": "value",
+      "value": 269.0874158224559,
+      "rtol": 0.001
+    },
+    "gallery_raw_span": {
+      "kind": "value",
+      "value": 26.822964455477816,
+      "rtol": 0.001
+    },
+    "component_mismatch_max": {
+      "kind": "value",
+      "value": 63.33301021288495,
+      "rtol": 0.001
+    },
+    "rival_span_max": {
+      "kind": "value",
+      "value": 196.54496033248162,
+      "rtol": 0.001
+    },
+    "rival_ratio_most": {
+      "kind": "value",
+      "value": 2.7486368899491396,
+      "rtol": 0.001
+    },
+    "rival_varies_most": {
+      "kind": "value",
+      "value": 17.76969533042388,
+      "rtol": 0.001
+    },
+    "rival_one_varies_least": {
+      "kind": "value",
+      "value": 16.95469361668838,
+      "rtol": 0.001
+    },
+    "rival_one_varies_most": {
+      "kind": "value",
+      "value": 18.87553762683715,
+      "rtol": 0.001
+    },
+    "rivalk_span_min": {
+      "kind": "value",
+      "value": 47.77130106504151,
+      "rtol": 0.001
+    },
+    "rivalk_span_max": {
+      "kind": "value",
+      "value": 120.59923580833009,
+      "rtol": 0.001
+    },
+    "rivalk_ratio_least": {
+      "kind": "value",
+      "value": 2.5368737675209356,
+      "rtol": 0.001
+    },
+    "rivalk_ratio_most": {
+      "kind": "value",
+      "value": 3.607158891419914,
+      "rtol": 0.001
+    },
+    "rivalk_varies_least": {
+      "kind": "value",
+      "value": 4.892341198374493,
+      "rtol": 0.001
+    },
+    "rivalk_varies_most": {
+      "kind": "value",
+      "value": 5.065688322372758,
+      "rtol": 0.001
+    },
+    "shift_one_min": {
+      "kind": "value",
+      "value": 0.7032572705811764,
+      "rtol": 0.001
+    },
+    "shift_one_max": {
+      "kind": "value",
+      "value": 1.3327934015701364,
+      "rtol": 0.001
+    },
+    "shift_charge_min": {
+      "kind": "value",
+      "value": 0.8101746066402867,
+      "rtol": 0.001
+    },
+    "shift_charge_max": {
+      "kind": "value",
+      "value": 1.2919476332139013,
+      "rtol": 0.001
+    },
+    "best_e_q0.1": {
+      "kind": "value",
+      "value": 0.8,
+      "rtol": 0.001,
+      "note": "weak: its break row fails it only because every exponent is equal there"
+    },
+    "best_e_q0.5": {
+      "kind": "value",
+      "value": 1.0,
+      "rtol": 0.001,
+      "note": "weak: its break row fails it only because every exponent is equal there"
+    },
+    "best_e_q0.9": {
+      "kind": "value",
+      "value": 2.0,
+      "rtol": 0.001,
+      "note": "weak: its break row fails it only because every exponent is equal there"
+    }
+  },
+  "quoted": {
+    "chi_span": [
+      "71"
+    ],
+    "ratio_most": [
+      "2.85"
+    ],
+    "one_min": [
+      "0.96"
+    ],
+    "one_max": [
+      "1.03"
+    ],
+    "rival_span_min": [
+      "124"
+    ],
+    "rival_ratio_least": [
+      "2.38"
+    ],
+    "shift_one_min": [
+      "0.70"
+    ],
+    "shift_one_max": [
+      "1.33"
+    ],
+    "shift_charge_min": [
+      "0.81"
+    ],
+    "shift_charge_max": [
+      "1.29"
+    ]
+  },
+  "breaks": {
+    "line_rms_reciprocal": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "fig10_dev_mV": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "omega_1 of LFP ten times too small",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "fig1_reciprocal_mV": [
+      "Fig. 1 read with omega as in Eq. 3",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "fig1_eq3_mV": [
+      "Fig. 1 read with omega as in Eq. 3"
+    ],
+    "line_rms": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lfp_least_mV": [
+      "omega_1 of LFP ten times too small"
+    ],
+    "dxdU_shoulder_min": [
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "dxdU_shoulder_max": [
+      "omega replaced by 1/omega in Table I",
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "dxdU_valley_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "drawn model line of Fig. 3 taken for the measured curve",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "dxdU_valley_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "drawn model line of Fig. 3 taken for the measured curve",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "dxdU_low_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "drawn model line of Fig. 3 taken for the measured curve",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "dxdU_low_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "drawn model line of Fig. 3 taken for the measured curve",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "peak_ratio_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "peak_ratio_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "RT_F_mV": [
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "sum_X": [
+      "X_5 of graphite 0.06474 (digits exchanged)"
+    ],
+    "X5_X6": [
+      "X_5 of graphite 0.06474 (digits exchanged)"
+    ],
+    "chi_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "chi_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "chi_span": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "chi_span_wide": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "chi_x0": [
+      "omega replaced by 1/omega in Table I"
+    ],
+    "chi_span_288": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "chi_span_308": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "component_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "component_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "component_span": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "component_span_60": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "component_span_70": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "component_span_80_230": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "gallery_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "gallery_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "gallery_span": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "span_omega1_0.8": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "span_omega1_0.9": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "span_omega1_1.1": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "span_omega1_1.25": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "span_reciprocal": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "width1_mV": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "delta_10mV": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "eq26_ratio": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lfp_chi_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "omega_1 of LFP ten times too small"
+    ],
+    "lfp_chi_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "omega_1 of LFP ten times too small"
+    ],
+    "lmo3_chi_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_3 of the spinel ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo3_chi_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_3 of the spinel ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo2_chi_min": [
+      "omega replaced by 1/omega in Table I",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo2_chi_max": [
+      "omega replaced by 1/omega in Table I",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "nmc_chi_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "nmc_chi_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lfp_plateau_mV": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "omega_1 of LFP ten times too small",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "nmc_omega1": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high"
+    ],
+    "nmc_x_43": [
+      "omega replaced by 1/omega in Table I",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "nmc_U_x0": [
+      "omega replaced by 1/omega in Table I",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "nmc_peak_accessible": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "U_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "U_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 and omega_3 of graphite exchanged",
+      "omega_1 of graphite ten times too large",
+      "omega_2 of graphite ten times too large",
+      "X_5 of graphite 0.06474 (digits exchanged)",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo_dU_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_3 of the spinel ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo_dU_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_3 of the spinel ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo_ratio_min": [
+      "omega replaced by 1/omega in Table I",
+      "omega_3 of the spinel ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "lmo_ratio_max": [
+      "omega replaced by 1/omega in Table I",
+      "omega_3 of the spinel ten times too large",
+      "310 K instead of 298 K in the closed forms"
+    ],
+    "half_down": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of graphite ten times too large"
+    ],
+    "half_back": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of graphite ten times too large"
+    ],
+    "nmc_omega_below1": [
+      "omega replaced by 1/omega in Table I",
+      "omega_1 of NMC 1.09671, omega_1 of LFP 10 % high"
+    ],
+    "span_rounding": [
+      "omega_1 of graphite ten times too large"
+    ],
+    "one_gap": [
+      "cylinder divergence (nu = 1)",
+      "backward Euler",
+      "mobility of the inner cell instead of the face"
+    ],
+    "order_min": [
+      "backward Euler",
+      "mobility of the inner cell instead of the face"
+    ],
+    "order_max": [
+      "backward Euler",
+      "mobility of the inner cell instead of the face"
+    ],
+    "ladder_gap": [
+      "cylinder divergence (nu = 1)",
+      "backward Euler",
+      "mobility of the inner cell instead of the face"
+    ],
+    "odd_order_min": [
+      "small steps back shifted by 0.5 mV"
+    ],
+    "odd_order_max": [
+      "small steps divided by chi at the end of the step",
+      "small steps back shifted by 0.5 mV"
+    ],
+    "even_order_min": [
+      "small steps divided by chi at the end of the step",
+      "small steps back shifted by 0.5 mV"
+    ],
+    "even_order_max": [
+      "small steps divided by chi at the end of the step",
+      "small steps back shifted by 0.5 mV"
+    ],
+    "slope_ratio_max": [
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "slope_average_min": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "slope_average_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "grid_gap": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "raw_span_min": [
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "raw_span_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "ratio_least": [
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "ratio_most": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5",
+      "solver on the component law, correction on Eq. 29 (offset 0)"
+    ],
+    "one_plain_outside": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_min": [
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_max": [
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5",
+      "solver on the component law, correction on Eq. 29 (offset 0)"
+    ],
+    "one_plain_min": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_plain_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_q0.1_min": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "plain mean instead of the weighted mean"
+    ],
+    "one_q0.1_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "plain mean instead of the weighted mean"
+    ],
+    "one_q0.9_min": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "plain mean instead of the weighted mean"
+    ],
+    "one_q0.9_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "plain mean instead of the weighted mean"
+    ],
+    "average_q0.1_min": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "average_q0.1_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean",
+      "solver on the component law, correction on Eq. 29 (offset 0)"
+    ],
+    "average_q0.9_min": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "average_q0.9_max": [
+      "one ideal gallery instead of Table I (offset 0)",
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "best_e_q0.1": [
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "best_e_q0.5": [
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "best_e_q0.9": [
+      "one ideal gallery instead of Table I (offset 0)"
+    ],
+    "one_inside": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_T_min": [
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "average_T_max": [
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_20mV_min": [
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_20mV_max": [
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_spare_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_spare_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_T_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_T_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_5mV_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_5mV_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_20mV_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "one_20mV_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_5mV_min": [
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "average_5mV_max": [
+      "chi at mid-potential instead of the plain mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "component_one_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "component_one_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "gallery_one_min": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "gallery_one_max": [
+      "plain mean instead of the weighted mean",
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "component_raw_span": [
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "gallery_raw_span": [
+      "readings at q = 0.9 judged as readings at 0.5"
+    ],
+    "component_mismatch_max": [
+      "chi at mid-potential instead of the plain mean"
+    ],
+    "rival_span_min": [
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_ratio_least": [
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_varies_least": [
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_quad_gap": [
+      "Gauss route only: surface over volume of a slab"
+    ],
+    "rival_span_max": [
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_ratio_most": [
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_varies_most": [
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_one_varies_least": [
+      "plain mean instead of the weighted mean",
+      "surface reaction with a linear x(U)"
+    ],
+    "rival_one_varies_most": [
+      "plain mean instead of the weighted mean",
+      "surface reaction with a linear x(U)"
+    ],
+    "rivalk_span_min": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_span_max": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_ratio_least": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_ratio_most": [
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_varies_least": [
+      "plain mean instead of the weighted mean",
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "rivalk_varies_most": [
+      "plain mean instead of the weighted mean",
+      "surface reaction with a linear x(U)",
+      "second rate coefficient x(1-x) instead of its square root (sensitivity)"
+    ],
+    "shift_one_min": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "shift_one_max": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "shift_charge_min": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "shift_charge_max": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ]
+  },
+  "rows": {
+    "defined": 25,
+    "recorded": 25
+  }
+}

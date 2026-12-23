@@ -23,7 +23,8 @@ eqq_constants, rate_eqq, rate_max_temperature
     root of the analytic temperature derivative of ``ln r``.
 IsothermalBed, bed_wf, wf_quadrature
     Steady isothermal plug flow in the catalyst-mass coordinate ``w = W/F_U0``
-    with pymrm (upwind convection of the three molar flows, ``newton``), the
+    with pymrm (upwind convection of the three molar flows, ``newton`` with the
+    flows bounded below by zero), the
     ``w`` at which the outlet conversion reaches a target (a root), and the
     same quantity by adaptive quadrature of ``dX / r``.
 """
@@ -89,6 +90,9 @@ MECH_RATE = {
 }
 # mechanism (d) without the product's adsorption term K_S p_S
 RATE_D_NO_KS = (3, lambda p, H, U, S: p[0] * H * U / (1 + p[1] * H + p[2] * U) ** 2)
+# mechanisms (c) and (g) with a product term K_S p_S added to their adsorption group
+RATE_C_KS = (4, lambda p, H, U, S: p[0] * H * U / (1 + p[1] * H + p[2] * U + p[3] * S))
+RATE_G_KS = (4, lambda p, H, U, S: p[0] * H * U / (1 + SQ(p[1] * H) + p[2] * U + p[3] * S))
 
 
 def lin_fit(mech, H, U, S, r, basis=None):
@@ -246,7 +250,9 @@ class IsothermalBed:
     flows ``N = (N_U, N_H2, N_S)`` per mole of codimer fed, shape ``(n, 3)``
     (space first, species last). The flows are convected at unit velocity in
     ``w`` by first-order upwind fluxes; the rate couples the species pointwise,
-    so its Jacobian comes from ``NumJac((n, 3))``.
+    so its Jacobian comes from ``NumJac((n, 3))``. The rate law is also positive
+    when both reactant flows are negative, so the discrete balances have roots with
+    negative flows; ``newton`` therefore keeps the flows at or above ``lower``.
 
     Parameters
     ----------
@@ -271,15 +277,18 @@ class IsothermalBed:
         Outlet boundary condition; default ``{"outflow": True}``.
     tol : float
         Newton step tolerance.
+    lower : float or None
+        Lower bound on the flows passed to ``newton``; None solves without a bound.
     """
 
     def __init__(self, rate, n, w_end, feed=(1.0, 1.4, 0.0), nu=(-1.0, -1.0, 1.0), P=3.5,
-                 moving_total=True, nu_geom=0, outlet_bc=None, tol=1e-11):
+                 moving_total=True, nu_geom=0, outlet_bc=None, tol=1e-11, lower=0.0):
         self.rate, self.n, self.P = rate, n, P
         self.feed = np.asarray(feed, dtype=float)
         self.nu = np.asarray(nu, dtype=float)
         self.moving_total = moving_total
         self.tol = tol
+        self.lower = lower
         self.w_f = np.linspace(0.0, w_end, n + 1)
         self.w_c = 0.5 * (self.w_f[:-1] + self.w_f[1:])
         # outward normal n, a dN/dn + b N = d:
@@ -311,13 +320,21 @@ class IsothermalBed:
         g = (self.L @ x.ravel() + self.b.ravel()) - s.ravel()
         return g, self.L - ds
 
-    def solve(self):
-        """Solve with ``newton``; raises ``RuntimeError`` unless it reports success."""
-        res = newton(self.residual, self.N.ravel(), tol=self.tol, maxfev=50, stagnation=True)
+    def solve(self, check_sign=True):
+        """Solve with ``newton``.
+
+        Raises ``RuntimeError`` unless ``newton`` reports success and, with
+        ``check_sign``, no flow in any cell is negative.
+        """
+        res = newton(self.residual, self.N.ravel(), tol=self.tol, maxfev=50, stagnation=True,
+                     bounds=self.lower)
         if not res.success:
             raise RuntimeError(f"bed solve failed: {res.message}")
+        N = res.x.reshape(self.N.shape)
+        if check_sign and N.min() < 0:
+            raise RuntimeError(f"bed solve converged to a negative flow ({N.min():.3g})")
         self.result = res
-        self.N = res.x.reshape(self.N.shape)
+        self.N = N
         return self
 
     def outlet(self):

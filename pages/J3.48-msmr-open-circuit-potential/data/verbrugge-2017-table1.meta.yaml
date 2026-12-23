@@ -1,0 +1,50 @@
+dataset_id: verbrugge-2017-table1
+title: 'Table I: gallery parameters of graphite, iron phosphate, spinel (J = 3 and J = 2) and NMC622'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Numbers printed in a table.
+source:
+  authors:
+  - Verbrugge, M.
+  - Baker, D.
+  - Koch, B.
+  - Xiao, X.
+  - Gu, W.
+  year: 2017
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese
+    Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
+  doi: 10.1149/2.0341708jes
+  access: Publisher PDF held outside the repository; open access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: five decimals, as printed
+  figure: Table I, p. E3244
+  tool: typed from the page image at 400 ppi
+  procedure: Read digit by digit and compared with a separate transcription of the plan; no difference.
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-23'
+  estimated_error: half a unit of the last printed digit
+  completeness: 17 of 25 rows; the 8 silicon rows are values of another paper (its Ref. 12) with hysteresis and
+    are not used
+conditions: Fitted by the authors to low-rate potentials. The temperature of the fits is not stated; 298 K is printed
+  only inside Fig. 1.
+columns:
+- name: material
+  unit: '-'
+  description: graphite, lfp (LixFePO4), lmo3 and lmo2 (LixMn2O4 with three and two galleries), nmc (LixNi0.6Mn0.2Co0.2)
+- name: j
+  unit: '-'
+  description: gallery
+- name: U0_V
+  unit: V
+  description: U0_j against Li
+- name: X
+  unit: '-'
+  description: fraction of sites X_j
+- name: omega
+  unit: '-'
+  description: width parameter omega_j, as in Eq. 3
+use: The parameters of every result on the page.

@@ -2,7 +2,7 @@
   "page": "H1.4",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -152,6 +152,33 @@
       "value": 6.732807908132127,
       "rtol": 0.001
     },
+    "Kp_1988_473_Pa3": {
+      "kind": "value",
+      "value": 232799226096.08865,
+      "rtol": 1e-06,
+      "unit": "Pa3"
+    },
+    "Kp_1988_xeq": {
+      "kind": "value",
+      "value": 0.18641939044750577,
+      "rtol": 1e-05
+    },
+    "Kp_1988_slope_gap_K": {
+      "kind": "value",
+      "value": 5.782690103853383,
+      "rtol": 0.001,
+      "unit": "K"
+    },
+    "Kp_1988_excess_frac": {
+      "kind": "value",
+      "value": 0.012300598118342165,
+      "rtol": 0.001
+    },
+    "Kp_1988_ceiling_shift": {
+      "kind": "value",
+      "value": 2.0230881321303684e-05,
+      "rtol": 0.01
+    },
     "ceiling_at_stated_run": {
       "kind": "value",
       "value": 0.998344308213004,
@@ -267,6 +294,90 @@
       "value": -0.01269057213764093,
       "rtol": 0.001
     },
+    "sens_Kp_x1e6_dev_frac": {
+      "kind": "value",
+      "value": 0.003009025409586048,
+      "rtol": 0.001
+    },
+    "sens_alphaH_x0.15_X": {
+      "kind": "value",
+      "value": 0.996961111085302,
+      "rtol": 1e-05
+    },
+    "sens_alphaH_x0.1_X": {
+      "kind": "value",
+      "value": 0.9107205172939876,
+      "rtol": 1e-05
+    },
+    "sens_kVr_x0.04_X": {
+      "kind": "value",
+      "value": 0.9841419445477018,
+      "rtol": 1e-05
+    },
+    "sens_kVr_x0.03_X": {
+      "kind": "value",
+      "value": 0.7507793542311041,
+      "rtol": 1e-05
+    },
+    "Kp_ratio_for_ceiling_band_lo": {
+      "kind": "value",
+      "value": 0.4695876311776025,
+      "rtol": 0.0001
+    },
+    "Kp_ratio_for_ceiling_band_mid": {
+      "kind": "value",
+      "value": 0.5489466641222542,
+      "rtol": 0.0001
+    },
+    "Kp_ratio_for_ceiling_band_hi": {
+      "kind": "value",
+      "value": 0.6600512698067715,
+      "rtol": 0.0001
+    },
+    "Kp_vanthoff_inside_ceiling_band": {
+      "kind": "exact",
+      "value": true
+    },
+    "fig4_marker_top": {
+      "kind": "value",
+      "value": 0.71,
+      "rtol": 1e-09
+    },
+    "fig4_model_top": {
+      "kind": "value",
+      "value": 0.8008322294699066,
+      "rtol": 1e-05
+    },
+    "fig4_model_minus_marker_min": {
+      "kind": "value",
+      "value": 0.031630393863014916,
+      "rtol": 0.001
+    },
+    "fig4_model_minus_marker_max": {
+      "kind": "value",
+      "value": 0.09083222946990666,
+      "rtol": 0.001
+    },
+    "fig4_model_vs_curve_max_absdiff": {
+      "kind": "value",
+      "value": 0.024033390680548328,
+      "rtol": 0.001
+    },
+    "fig4_low_purge_max_absdiff": {
+      "kind": "value",
+      "value": 0.029420996566278168,
+      "rtol": 0.001
+    },
+    "fig4_alphaH_x0.15_shortfall_min": {
+      "kind": "value",
+      "value": 0.07749750551716472,
+      "rtol": 0.001
+    },
+    "fig4_alphaH_x0.15_shortfall_max": {
+      "kind": "value",
+      "value": 0.2537183155296626,
+      "rtol": 0.001
+    },
     "equilibrium_limit_X": {
       "kind": "value",
       "value": 0.18699999999999972,
@@ -326,7 +437,7 @@
     },
     "newton_iters_min": {
       "kind": "bound",
-      "value": 8.0,
+      "value": 7.0,
       "min": 2.0,
       "basis": "chosen",
       "note": "every solve on the page starts cold, from the inlet state"
@@ -405,6 +516,18 @@
       "basis": "identity",
       "note": "face values: the discrete fluxes telescope"
     },
+    "itoh1990_max_absdiff": {
+      "kind": "value",
+      "value": 0.006835176624946815,
+      "rtol": 0.01
+    },
+    "itoh1990_crossing_absgap": {
+      "kind": "bound",
+      "value": 0.0038568826618010643,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the reading error of their Fig. 8"
+    },
     "cc_unconverted_9e-6_nz400": {
       "kind": "value",
       "value": 0.009788491222848306,
@@ -465,6 +588,32 @@
       "11.8e-5",
       "11.8e-5"
     ],
+    "conversion_model": [
+      "99.83 %",
+      "0.9983",
+      "99.83 %"
+    ],
+    "sens_alphaH_x0.1_X": [
+      "91 %",
+      "0.911",
+      "0.911"
+    ],
+    "fig4_model_top": [
+      "0.80",
+      "0.80"
+    ],
+    "fig4_marker_top": [
+      "0.71",
+      "0.71"
+    ],
+    "cc_X_8e-6_nz3200": [
+      "0.93",
+      "0.93"
+    ],
+    "co_X_8e-6_nz3200": [
+      "0.61",
+      "0.61"
+    ],
     "Kp_printed_473_Pa3": [
       "4.2e38"
     ],
@@ -505,6 +654,23 @@
       "0.72",
       "0.716"
     ],
+    "Kp_1988_473_Pa3": [
+      "2.33e11",
+      "2.33e11"
+    ],
+    "Kp_1988_slope_gap_K": [
+      "6"
+    ],
+    "Kp_1988_xeq": [
+      "0.186"
+    ],
+    "Kp_1988_excess_frac": [
+      "1.2 %",
+      "1.2 %"
+    ],
+    "Kp_1988_ceiling_shift": [
+      "2e-5"
+    ],
     "alphaH_recomputed_dev_frac": [
       "-0.03 %",
       "-0.03 %"
@@ -536,13 +702,35 @@
       "below 1e-8",
       "below 1e-8"
     ],
-    "sens_Kp_div3_dev_frac": [
-      "-0.19 %",
-      "-0.19 %"
+    "sens_alphaH_x0.15_X": [
+      "0.9970",
+      "0.9970"
     ],
-    "sens_Kp_x10_dev_frac": [
-      "+0.28 %",
-      "+0.28 %"
+    "sens_kVr_x0.04_X": [
+      "0.984",
+      "0.984"
+    ],
+    "sens_kVr_x0.03_X": [
+      "0.75",
+      "75 %",
+      "0.75"
+    ],
+    "sens_Kp_div10_dev_frac": [
+      "-1.27 %",
+      "-1.27 %"
+    ],
+    "sens_Kp_x1e6_dev_frac": [
+      "0.30 %",
+      "0.30 %"
+    ],
+    "Kp_ratio_for_ceiling_band_mid": [
+      "0.55"
+    ],
+    "Kp_ratio_for_ceiling_band_lo": [
+      "0.47"
+    ],
+    "Kp_ratio_for_ceiling_band_hi": [
+      "0.66"
     ],
     "unconverted_dev_frac": [
       "-45 %",
@@ -560,14 +748,17 @@
       "9.4e-6",
       "9.4e-6"
     ],
-    "conversion_model": [
-      "0.9983"
-    ],
     "conversion_dev_frac": [
       "0.13 %"
     ],
     "unconverted_model": [
       "0.00166"
+    ],
+    "sens_Kp_div3_dev_frac": [
+      "-0.19 %"
+    ],
+    "sens_Kp_x10_dev_frac": [
+      "+0.28 %"
     ],
     "fv_finest_error_over_noise_midmap": [
       "at least 1e3"
@@ -580,12 +771,6 @@
     ],
     "fv_observed_order_midmap": [
       "1.0"
-    ],
-    "cc_X_8e-6_nz3200": [
-      "0.93"
-    ],
-    "co_X_8e-6_nz3200": [
-      "0.61"
     ],
     "cc_X_0p5e-6_nz3200": [
       "0.19"
@@ -610,6 +795,15 @@
     ],
     "fv_vs_ivp_absdiff_midmap_nz800": [
       "4.4e-5"
+    ],
+    "fig4_model_minus_marker_min": [
+      "0.03"
+    ],
+    "fig4_model_minus_marker_max": [
+      "0.09"
+    ],
+    "itoh1990_max_absdiff": [
+      "0.01"
     ]
   },
   "breaks": {
@@ -675,6 +869,14 @@
       "benzene formation enthalpy with the wrong sign",
       "printed K_P evaluated with T in degrees Celsius"
     ],
+    "Kp_1988_xeq": [
+      "argon dilution ignored in K_p (y_C0 = 1)",
+      "printed K_P evaluated with T in degrees Celsius"
+    ],
+    "Kp_1988_slope_gap_K": [
+      "argon dilution ignored in K_p (y_C0 = 1)",
+      "printed K_P evaluated with T in degrees Celsius"
+    ],
     "Kp_473_vanthoff_Pa3": [
       "standard state 1 atm instead of 1 bar",
       "benzene formation enthalpy with the wrong sign",
@@ -697,6 +899,18 @@
     ],
     "Kp_printed_atm3": [
       "printed K_P evaluated with T in degrees Celsius"
+    ],
+    "Kp_1988_473_Pa3": [
+      "printed K_P evaluated with T in degrees Celsius"
+    ],
+    "Kp_1988_excess_frac": [
+      "x_eq read as 0.197"
+    ],
+    "Kp_1988_ceiling_shift": [
+      "x_eq read as 0.197"
+    ],
+    "Kp_vanthoff_inside_ceiling_band": [
+      "benzene formation enthalpy with the wrong sign"
     ],
     "Kp_atm3_factor": [
       "1 atm taken as 1 bar in the units conversion"
@@ -737,6 +951,15 @@
     "membrane_gain_over_equilibrium": [
       "argon dilution ignored (y_C0 = 1) in K_p and in the reactor"
     ],
+    "Kp_ratio_for_ceiling_band_lo": [
+      "argon dilution ignored (y_C0 = 1) in K_p and in the reactor"
+    ],
+    "Kp_ratio_for_ceiling_band_mid": [
+      "argon dilution ignored (y_C0 = 1) in K_p and in the reactor"
+    ],
+    "Kp_ratio_for_ceiling_band_hi": [
+      "argon dilution ignored (y_C0 = 1) in K_p and in the reactor"
+    ],
     "sens_Kp_vanthoff_dev_frac": [
       "argon dilution ignored (y_C0 = 1) in K_p and in the reactor"
     ],
@@ -767,6 +990,30 @@
     "cocurrent_vs_ceiling_low_purge_absdiff": [
       "permeance alpha_H / 1000"
     ],
+    "fig4_model_top": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_model_minus_marker_min": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_model_minus_marker_max": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_model_vs_curve_max_absdiff": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_low_purge_max_absdiff": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_alphaH_x0.15_shortfall_min": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_alphaH_x0.15_shortfall_max": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_marker_top": [
+      "the marker of the middle feed read instead"
+    ],
     "cc_unconverted_9e-6_nz400": [
       "permeance alpha_H / 1000"
     ],
@@ -790,6 +1037,21 @@
     ],
     "sens_kVr_x0.1_to_x10_maxabs_dX": [
       "rate constant k / 1e4: kinetics-limited"
+    ],
+    "sens_alphaH_x0.15_X": [
+      "benzene adsorption constant K_B x 2"
+    ],
+    "sens_alphaH_x0.1_X": [
+      "benzene adsorption constant K_B x 2"
+    ],
+    "sens_kVr_x0.04_X": [
+      "benzene adsorption constant K_B x 2"
+    ],
+    "sens_kVr_x0.03_X": [
+      "benzene adsorption constant K_B x 2"
+    ],
+    "sens_Kp_x1e6_dev_frac": [
+      "K_p x 100 instead of x 1e6"
     ],
     "fv_vs_ivp_absdiff_midmap_nz800": [
       "zero-gradient outlet read at the last cell"
@@ -838,6 +1100,12 @@
     ],
     "cc_minus_co_0p5e-6": [
       "shell flow direction not reversed (counter-current run co-current)"
+    ],
+    "itoh1990_max_absdiff": [
+      "shell flow direction not reversed (counter-current run co-current)"
+    ],
+    "itoh1990_crossing_absgap": [
+      "the 1990 crossing taken at V = 5"
     ],
     "co_X_0p5e-6_nz3200": [
       "co-current shell run counter-current"

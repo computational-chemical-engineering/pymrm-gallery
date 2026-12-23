@@ -9,7 +9,7 @@ series_coeff_mu2,0.1875,-,p. 87,"coefficient of mu^2 in V(mu)=0, sign alternatin
 series_coeff_mu4,0.007921,-,p. 87,coefficient of mu^4
 series_coeff_mu6,0.00014404,-,p. 87,coefficient of mu^6
 series_coeff_mu8,0.0000014592,-,p. 87,coefficient of mu^8
-series_coeff_mu10,0.0000000034938,-,p. 87,coefficient of mu^10
+series_coeff_mu10,0.0000000094938,-,p. 87,"coefficient of mu^10; leading digit damaged on the scan, read as 9"
 graetz_root_mu1,2.7043,-,p. 87,"first root of V(mu)=0, the Poiseuille case"
 graetz_root_mu2,6.50,-,p. 87,"second root, printed to three figures only"
 log_p1,9.96030,-,p. 90,common logarithm + 10 of the fitted first amplitude

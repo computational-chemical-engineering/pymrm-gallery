@@ -38,8 +38,9 @@ validation:
     685 in place of the true 277.5) reproduces BOTH the c-family row and the
     g/m row, two independent witnesses; and (4) the 325 C b/q row is consistent
     with a Sum(R pH) element 40 % high. None of the four flips an
-    acceptance/rejection verdict: recomputed at full precision, the acceptable
-    set is still exactly {d, h} at every temperature, though the reason strings
+    acceptance/rejection verdict: recomputed at full precision, the set
+    accepted at all three temperatures together is still exactly {d, h} (at a 5 %
+    threshold c and g also pass at 325 C), though the reason strings
     change where a sign artefact disappears (e.g. a is NOT negative for the
     200 C c-family at full precision).
   what_it_tests: >

@@ -6,8 +6,9 @@
 # Every value was read from the page IMAGE, never from the PDF text layer: that
 # layer is an Acrobat 3.0 Capture OCR of a scan and is demonstrably wrong on
 # these pages (it renders eq. 86's prefactor as c_t/RT where the page prints
-# 1/RT, drops the superscript e from eq. 83's left-hand side, and turns
-# eq. 109's stoichiometric subscript nu_1 into nu_{1i}).
+# 1/RT).  Slips of the page itself: eq. 83 has no superscript e on its
+# left-hand side, and eq. 109 prints nu_{1i} where nu_1 is meant, D_1M without the
+# e in its last term, and a stray i under the sum over j.
 #
 # NONE of these is a measurement.  They are the constants of a model, plus four
 # exponents the review states in words on page 887.  This page is TIER 6.

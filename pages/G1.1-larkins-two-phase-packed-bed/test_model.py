@@ -9,8 +9,9 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import (Column, ColumnFV, Larkins, backward_euler_march, quad_outlet,  # noqa: E402
-                   recipe_outlet, recover_mu_air, threshold_length)
+from model import (Column, ColumnFV, Larkins, backward_euler_march,  # noqa: E402
+                   fv_richardson_outlet, quad_outlet, recipe_outlet, recover_mu_air,
+                   threshold_length)
 
 PAGE = HERE.name
 T3 = load_data("larkins1961-table3-measured.csv", page=PAGE)
@@ -67,7 +68,7 @@ def test_one_phase_horizontal_identity():
 
 
 def test_one_percent_length_matches_stored_claim():
-    """The root-found 1 % bed length of run 63."""
-    L1, _ = threshold_length(_column(_model(), 63), P_IN, 0.01)
+    """The root-found 1 % bed length of run 63, against the pymrm column."""
+    L1, _ = threshold_length(_column(_model(), 63), P_IN, 0.01, reference=fv_richardson_outlet)
     x0 = STORED["two_phase_recipe_1pct_length_ft"]
     assert abs(L1 - x0) <= 1e-3 * abs(x0)

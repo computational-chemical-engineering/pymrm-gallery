@@ -315,8 +315,8 @@ for k, b in BEDS.items():
 # here:
 #
 # * appendix C prints $u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2$ cm/s, four terms
-#   divided by five. `E2.1` stores the expression as printed and declines to infer
-#   the missing term. This page uses $u_0$ only in the `C u_b` row, and checks below
+#   divided by five. `E2.1` keeps the printed value and points to the fifth
+#   velocity in the legend of figure 9, 16.5 cm/s. This page uses $u_0$ only in the `C u_b` row, and checks below
 #   that the CSV's own printed $u_b$ and $u_{br}$ invert to the value used.
 # * appendix B's printed $(1-\varepsilon_f)(u_0 + 5.8)$ is inconsistent with its
 #   stated $\varepsilon_{mf} = 0.50$; `E2.1` shows the printed value is the one the

@@ -36,18 +36,17 @@ conditions: >
   part supplies a single parameter per simple gas because "typical organic
   substances tend to obey additivity relations much better".
 
-  ERRATUM NOT CONSULTED. A published erratum to this paper exists -
-  10.1021/ie50680a601, "Errata: A New Method for Predicting Gas Diffusivities",
-  Ind. Eng. Chem. 58 (1966) - and is NOT on disk. The ten pages of the article
-  contain no correction notice and the strings "errata"/"erratum" do not occur
-  in them. An erratum to this paper would most plausibly correct exactly these
-  numbers. They are recorded here as the 1966 article prints them and nothing
-  has been "corrected" from memory.
+  ERRATA. The errata in Ind. Eng. Chem. 58(8), 83 (1966), doi 10.1021/ie50680a601,
+  correct the column headings of Table III and nothing in Table I. The numbers are
+  recorded here as the 1966 article prints them and nothing has been "corrected" from
+  memory.
 
-  NOT THE HANDBOOK TABLE. The widely-reproduced later revision of these
-  increments (C 15.9, H 2.31, O 6.11, N 4.54) is a different set of numbers and
-  is NOT what this paper prints. Substituting it into the reproduction of
-  Table III destroys the agreement; the page's break table measures by how much.
+  NOT THE 1969 REVISION. The authors' own later set (Fuller, Ensley & Giddings,
+  J. Phys. Chem. 73, 3679, 1969; C 15.9, H 2.31, O 6.11, N 4.54 and new values for
+  the simple molecules and the ring) is a different set of numbers and is NOT what
+  this paper prints. It is in fuller-1969-table41-diffusion-volumes.csv, read from
+  Taylor & Krishna (1993), Table 4.1. It does not repeat the printed error column
+  digit for digit, but its mean error on the data of Table III is about the same.
 
 acquisition:
   method: table

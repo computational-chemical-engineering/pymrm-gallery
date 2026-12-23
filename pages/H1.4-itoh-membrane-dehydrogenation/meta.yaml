@@ -21,9 +21,11 @@ datasets:
 
 validation:
   - the one stated measurement, 0.997 at u_C0 = 2.90e-7 and v_A0 = 11.8e-5 mol/s, is reproduced as 0.9983 with nothing fitted (deviation 0.13 %, convention (model - measured)/measured), reported together with the sensitivity sweep that shows how little it resolves, and with the -45 % deviation on the quantity that actually varies, 1 - X
-  - resolving power of that comparison, measured rather than asserted. alpha_H over a factor 33 and k*V_r over a factor 100 move the modelled conversion by below 1e-8; K_p may be divided by 3 or multiplied by 10 with the deviation between -0.19 % and +0.28 %
+  - resolving power of that comparison, measured rather than asserted. alpha_H from 0.3 to 10 times and k*V_r from 0.1 to 10 times the printed values move the modelled conversion by below 1e-8; 0.1 times alpha_H gives 0.911, 0.04 times k*V_r gives 0.984; K_p / 10 deviates by -1.27 % and a millionfold K_p by 0.30 %
+  - five Figure 4 markers read by eye (about 0.01) at the two higher feeds and higher purge, 0.03 to 0.09 below the model
   - the printed permeation constant alpha_H = 4.47e-5 mol/s recomputed from Eq. 1's own inputs to -0.03 % (an internal identity; it propagates to no reported number)
-  - K_p(473 K) reconstructed from the paper's stated equilibrium conversion (18.7 %) and checked against an independent van 't Hoff estimate from standard formation data (ratio 1.58)
+  - K_p(473 K) reconstructed from the paper's stated equilibrium conversion (18.7 %) and checked against an independent van 't Hoff estimate from standard formation data (ratio 1.58) and against the expression printed in Itoh et al. (1988), 1.2 % lower
+  - the co-current and counter-current model against the calculated curves of Itoh, Shindo and Haraya (1990), read by eye, within 0.01 at two parameter sets
   - the alpha_H = 0 limit recovers the stated equilibrium conversion (implementation consistency)
   - the pymrm finite-volume Newton solution against an independent stiff-IVP integration (the paper's own Runge-Kutta role), outlet and whole profiles on a five-level grid ladder, observed order 1.0 with the finest error at least 1e3 times its noise
   - hydrogen conservation (the corrected Eq. 5) holds below 1e-12 co-current and counter-current, outlet values read from the faces; the whole operating map bounded by the kinetics-free fast-permeation ceiling
@@ -33,22 +35,28 @@ adds: >
   The paper's computation is an initial-value problem; the pymrm finite-volume
   Newton form reproduces it and then, with the shell channel's own operator
   turned round (velocity -1, inlet at L = 1, outflow at L = 0), solves the
-  counter-current arrangement that a marching integrator would need shooting
-  for. The prediction (no data exists), on a fine grid (n_z = 3200, ladder
-  shown to 6400): counter-current wins decisively at moderate purge, 0.93 vs
-  0.61 conversion at 8e-6 mol/s, and loses at very low purge, 0.19 vs 0.23 at
-  0.5e-6 mol/s, where the loaded purge stream back-permeates hydrogen into the
-  fresh feed.
+  counter-current arrangement that a marching integrator needs shooting for.
+  Itoh, Shindo and Haraya (J. Chem. Eng. Japan 23(4) 420, 1990) published that
+  comparison for this reaction and rate law, by shooting; the page repeats it at
+  the flows of the 1987 experiment, on a fine grid (n_z = 3200, ladder shown to
+  6400), and finds the same two results: counter-current wins at moderate purge,
+  0.93 vs 0.61 conversion at 8e-6 mol/s, and loses at very low purge, 0.19 vs
+  0.23 at 0.5e-6 mol/s, where the loaded purge stream back-permeates hydrogen
+  into the fresh feed. At two of their own parameter sets the model agrees with
+  their calculated curves within 0.01, read by eye.
 
-  The archival contribution is the resolution of two misprints in the 3-page
-  communication, each settled from the paper's own printed statements: Eq. 5's
+  The page resolves two misprints in the 3-page communication, each settled
+  from the paper's own printed statements: Eq. 5's
   sign (substituting the paper's own hydrogen balance into the printed equation
   gives v_H = -v_H, so it forces v_H = 0 and contradicts Eq. 3), and the
   equilibrium-constant expression (the printed 4.89e35 exp(+3190/T) Pa^3
   implies complete equilibrium conversion against the paper's own 18.7 %,
   cannot be rescued by any units reading, and has the wrong exponent sign for
   an endothermic reaction; K_p(473) is reconstructed from the stated
-  conversion). A third value a reader might suspect, the headline purge rate
+  conversion). The author's 1988 paper (J. Chem. Eng. Japan 21(4) 399, Eq. 8)
+  prints the same prefactor with the argument -26490/T, 2.33e11 Pa^3 at 473 K, so
+  only the argument of the 1987 line is a misprint. A third value a reader
+  might suspect, the headline purge rate
   v_A0 = 11.8e-5 mol/s, is printed correctly, reads cleanly on the native
   300 dpi bitmap, and is confirmed here rather than corrected: at the 10^-6
   reading the kinetics-free ceiling is 0.716 (0.664 with the van 't Hoff
@@ -56,32 +64,32 @@ adds: >
   membrane-free equilibrium conversion of 0.734.
 
 agreement: >
-  The measured 0.997 confirms that the reactor reached its co-current
-  fast-permeation asymptote; the model of Eqs. 1-8 with nothing fitted puts
-  that asymptote at 0.9983 (0.13 %). That comparison bounds K_p to within
-  about an order of magnitude and does not test the kinetics or the permeance
-  at all; the page prints the sweep that establishes this. On the unconverted
-  fraction 1 - X the model deviates by -45 % (0.00166 against 0.0030). The
+  The measured 0.997 is consistent with the co-current fast-permeation asymptote
+  of the model of Eqs. 1-8 with nothing fitted (0.9983, 0.13 %) but does not
+  prove it was reached: alpha_H x 0.15 gives 0.9970. The comparison sets lower
+  limits only, given as computed cases: alpha_H x 0.1 gives 0.911 and k*V_r x
+  0.03 gives 0.75. K_p also gets a lower limit only (K_p / 10 deviates by
+  -1.27 %, a millionfold K_p by 0.30 %). On the unconverted fraction 1 - X the
+  model deviates by -45 % (0.00166 against 0.0030). At the highest feed and purge
+  it gives 0.80 where Figure 4's marker, read by eye, is at 0.71. The
   printed alpha_H is recomputed from its own inputs to -0.03 %; the
   reconstructed K_p(473) = 2.36e11 Pa^3 agrees with an independent van 't Hoff
   estimate to a factor 1.58. The pymrm finite-volume solution converges first
   order to an independent stiff-IVP reference (4.4e-5 at 800 cells mid-map).
 
 caveats: >
-  The one comparison with measurement is a single stated conversion at an
-  operating point where the model sits exactly on its thermodynamic ceiling, so
-  it is NOT evidence for Itoh's Langmuir-Hinshelwood kinetics, nor for the
-  Sieverts permeance, and it does not select the reconstructed K_p over the
-  van 't Hoff value (which agrees marginally better). The measurement is quoted
+  The one measurement printed as a number is a single conversion at an operating
+  point where the model sits exactly on its thermodynamic ceiling, so it tests
+  Itoh's Langmuir-Hinshelwood kinetics and the Sieverts permeance from one side
+  only, and it does not select the reconstructed K_p over the van 't Hoff value
+  (which agrees marginally better). The measurement is quoted
   to three digits with no uncertainty, so the deviation is only known to lie
   between 0.08 % and 0.19 %. The low-purge region, where kinetics and permeation
-  resistance shape the curves, is checked only as a reproduction of the paper's
-  calculated curves; Figure 4's markers were not digitised (the ranked-
-  validation policy prefers stated results, and digitisation stalls a case on
-  review). K_p is a reconstruction from the paper's own equilibrium statement,
-  every input printed; the printed K_P expression it replaces remains
-  unexplained. The counter-current comparison is a pure prediction with no data
-  behind it; its grid ladder is still pre-asymptotic at 6400 cells, and on 400
+  resistance shape the curves, is compared with three of Figure 4's markers read by
+  eye; the figure is not digitised. K_p is a reconstruction from the paper's own
+  equilibrium statement, every input printed. The counter-current comparison is
+  checked against published calculations, not against measurements; its
+  grid ladder is still pre-asymptotic at 6400 cells, and on 400
   cells the counter-current Newton solve does not converge above about 9.4e-6
   mol/s of purge, where the model converts the cyclohexane completely inside
   the reactor. That is a solver limit, not a reactor limit, and no result from

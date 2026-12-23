@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Chapman–Enskog binary diffusion"
-# description: "A diffusivity derived from the intermolecular potential rather than fitted to diffusion data, put against the measured pairs Chapman & Cowling print, and asked how much of its accuracy is the theory and how much is the two-parameter fit underneath it."
+# title: "Chapman–Enskog binary diffusion: how far it depends on the force constants"
+# description: "Kinetic theory with a Lennard-Jones potential fitted to viscosity, against 39 measured gas pairs at 0 °C: 3.65 % on average, rigid spheres 17.24 %. With the book's virial constants the pairs with CO2 or N2O go to 20 %, the others only from 2.6 to 4.4 %."
 # categories: [sec:A, struct:S3, tier:T0, data:tier2, phase:gas]
 # date: 2026-08-05
 # ---
 #
-# # Chapman–Enskog binary diffusion
+# # Chapman–Enskog binary diffusion: how far it depends on the force constants
 #
 # **Catalog ID:** `A4.6` · **Structure:** `S3` (scalar diffusion) · **Tier:** T0
 #
@@ -41,14 +41,18 @@
 # at S.T.P. with their literature references (Table 22)**. No figure is
 # digitised anywhere on this page.
 #
-# The answer has two halves, and the second is the important one. The prediction
-# lands within a few per cent of measurement. But the Lennard-Jones constants it
-# needs are themselves a **two-parameter fit to viscosity**, and the book prints
-# a second, equally published set of constants for the same molecules obtained
-# from virial coefficients. Swapping one set for the other **more than doubles**
-# the disagreement (measured in *Results*). So the headline number is a joint
-# statement about kinetic theory *and* about where its parameters came from, and
-# this page separates the two rather than reporting the flattering half.
+# **Kinetic theory with a Lennard-Jones potential whose constants were fitted to
+# pure-gas viscosities predicts the measured diffusivities of 39 pairs of small
+# molecules at 0 °C and 1 atm with a mean absolute deviation of 3.65 %, on average
+# too low; rigid spheres miss by 17.24 %.** How much this depends on the source of the
+# constants differs by molecule: with the book's second set, mainly from virial
+# coefficients, the 10 pairs with CO₂ or N₂O that can be compared go from 6.7 to
+# 20.1 %, and the 17 other pairs from 2.6 to 4.4 %. So check the force constants
+# before quoting an accuracy, first of all $\sigma$ of CO₂ and N₂O. A closed diffusion
+# tube modelled with the composition-dependent second approximation reports, for
+# He–Xe, a diffusivity 2.5 % above the first approximation, comparable to the
+# "several per cent" by which, the book says, a measured value may be wrong in
+# unfavourable cases.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -147,8 +151,7 @@ def half_unit(col):
 # So no diffusion measurement enters the prediction. But viscosity is itself a
 # transport property governed by collision integrals of the *same* potential, so
 # the viscosity fit is "close" to diffusion in a way that, say, a fit to second
-# virial coefficients is not. Section *Results* measures exactly how much that
-# proximity is worth.
+# virial coefficients is not. *Results* compares the two on the same pairs.
 #
 # **The book's own caveats, which this page carries.** Section 14.2 opens:
 # "Observations of the mutual diffusion of pairs of gases are difficult to make,
@@ -158,7 +161,14 @@ def half_unit(col):
 # not high, and the values quoted may, in unfavourable cases, be in error by
 # several per cent." Section 14.4 says only that predictions from
 # combination-rule constants "in general agree fairly well with the experimental
-# values". **Putting a number on "fairly well" is what this page adds.**
+# values". The book gives no number. Wilke and Lee (1955, Table IV) give 7.0 % on
+# 64 systems with both constants from viscosity, and 10.1 to 12.0 % with the length
+# constant estimated from critical constants or molar volumes (at 12.0 % also
+# $\varepsilon/k$, from the boiling point); Fuller, Schettler and Giddings (1966,
+# Table II) give 6.4 % for the same method on their own collection of 340
+# measurements: 5.4 % where the constants were available and 8.9 % where they were
+# estimated from critical properties. This page gives it for the book's own Tables 17 and 22, which hold
+# pairs of small molecules only.
 
 # %% [markdown]
 # ## The published model
@@ -376,12 +386,12 @@ display(Markdown(
 # through the relation. A fifth relation, on Table 6 itself, appears under
 # *Validation*.
 #
-# **What the source page says about its own rows.** Section 14.31: "The values of
+# **What the source page says about its own rows.** Section 14.32: "The values of
 # $D_{12}$ quoted in Table 22 refer, where possible, to mixtures in which each
-# constituent is present in moderate proportions", and where they do not, "the
-# proportions of the mixture were either not recorded, or not kept constant, by
-# the experimenter". That matters here because the second approximation makes
-# $D_{12}$ composition-dependent, the subject of *What pymrm adds*.
+# constituent is present in moderate proportions". Section 14.31 says that "in some
+# cases the proportions of the mixture were either not recorded, or not kept
+# constant, by the experimenter". That matters here because the second approximation
+# makes $D_{12}$ composition-dependent, the subject of *What pymrm adds*.
 # Section 14.31 adds that the theoretical variation with composition "is not much
 # greater than the experimental errors, and is not easy to establish".
 
@@ -460,7 +470,9 @@ display(Markdown(
     f"{100*(ratio.min()-1):.1f} % to {100*(ratio.max()-1):.1f} %) over all {len(ratio)} pairs, "
     f"against the printed \"about 10 per cent\". Because $D \\propto \\sigma^{{-2}}$, this alone "
     f"predicts that a rigid-sphere model using viscosity diameters will **under**-predict $D_{{12}}$ "
-    f"by about {abs(100*(1/ratio.mean()**2 - 1)):.0f} %, a prediction tested directly in *Results*."))
+    f"by about {abs(100*(1/ratio.mean()**2 - 1)):.0f} %. This is the same comparison as the null "
+    f"model in *Results*, not a separate test: the printed $\\sigma_{{12}}$ is computed from the "
+    f"measured $D_{{12}}$."))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -468,7 +480,8 @@ display(Markdown(
 # Two pieces of machinery. The first is the Chapman–Enskog evaluation itself,
 # which is algebra rather than a PDE (`ChapmanEnskog` in `model.py`). The second
 # is the pymrm part: a **closed one-dimensional diffusion cell** (the Loschmidt
-# tube, the apparatus that produced a large share of the Table 22 entries)
+# tube, a classical apparatus for $D_{12}$; the book does not say which rows of
+# Table 22 came from one)
 # solved with the composition dependence that the first approximation throws
 # away (`DiffusionCell`).
 #
@@ -535,6 +548,33 @@ TOL = 1e-12                           # Newton step tolerance on mole fractions
 N_TERMS = 2000                        # terms of the constant-D cosine series
 
 
+@lru_cache(maxsize=None)
+def cell_point(g1, g2, nz, nt, t_end=T_CELL, C=None, c_scale=1.0, swap_masses=False, nu=0,
+               face_rule="mean", theta=1.0, step_offset=0.0, tol=TOL, n_terms=N_TERMS):
+    """(apparent excess in %, split with [D12]_2(x1), split with [D12]_1) of one cell run."""
+    D1 = CE.d12_first(g1, g2)
+    lo, hi = 0.2 * D1, 5.0 * D1                      # the physical range of the inversion
+
+    def d_of_x(x):
+        return D1 / (1.0 - CE.delta(g1, g2, x, C=C, c_scale=c_scale, swap_masses=swap_masses))
+
+    kw = dict(nu=nu, face_rule=face_rule, theta=theta, step_offset=step_offset)
+    cv, cc = DiffusionCell(L_CELL, nz, d_of_x, tol=tol, **kw), DiffusionCell(L_CELL, nz, D1, **kw)
+    sv, sc = cv.split(cv.solve(t_end, nt)), cc.split(cc.solve(t_end, nt))
+    d_app = invert_split(sv, L_CELL, t_end, lo, hi, n_terms)
+    d_ref = invert_split(sc, L_CELL, t_end, lo, hi, n_terms)
+    return (100 * (d_app / d_ref - 1), sv, sc)
+
+
+def cell_ladders(g1, g2, ns=NS_Z, nts=NS_T, **kw):
+    """The two refinement ladders of a cell: (cell ladder, step ladder, finest, extrapolated)."""
+    base = np.array(cell_point(g1, g2, ns[-1], nts[-1], **kw))
+    sz = [observed_orders(lambda n, i=i: cell_point(g1, g2, n, nts[-1], **kw)[i], ns) for i in range(3)]
+    st = [observed_orders(lambda n, i=i: cell_point(g1, g2, ns[-1], n, **kw)[i], nts) for i in range(3)]
+    ext = np.array([sz[i]["extrapolated"] + st[i]["extrapolated"] - base[i] for i in range(3)])
+    return sz, st, base, ext
+
+
 def cell_study(cases=CASES, C=None, swap_masses=False, nu=0, face_rule="mean", theta=1.0,
                step_offset=0.0, tol=TOL, n_terms=N_TERMS, ns=NS_Z, nts=NS_T):
     """Apparent D of the cell per pair, extrapolated in cell size and in step size.
@@ -552,24 +592,9 @@ def cell_study(cases=CASES, C=None, swap_masses=False, nu=0, face_rule="mean", t
     for g1, g2 in cases:
         t = f"{g1}{g2}"
         D1 = CE.d12_first(g1, g2)
-        lo, hi = 0.2 * D1, 5.0 * D1                  # the physical range of the inversion
-
-        def d_of_x(x, g1=g1, g2=g2, D1=D1):
-            return D1 / (1.0 - CE.delta(g1, g2, x, C=C, swap_masses=swap_masses))
-
-        @lru_cache(maxsize=None)
-        def q(nz, nt, D1=D1, lo=lo, hi=hi, d_of_x=d_of_x):
-            kw = dict(nu=nu, face_rule=face_rule, theta=theta, step_offset=step_offset)
-            cv, cc = DiffusionCell(L_CELL, nz, d_of_x, tol=tol, **kw), DiffusionCell(L_CELL, nz, D1, **kw)
-            sv, sc = cv.split(cv.solve(T_CELL, nt)), cc.split(cc.solve(T_CELL, nt))
-            d_app = invert_split(sv, L_CELL, T_CELL, lo, hi, n_terms)
-            d_ref = invert_split(sc, L_CELL, T_CELL, lo, hi, n_terms)
-            return (100 * (d_app / d_ref - 1), sv, sc)
-
-        base = np.array(q(ns[-1], nts[-1]))
-        sz = [observed_orders(lambda n, i=i: q(n, nts[-1])[i], ns) for i in range(3)]
-        st = [observed_orders(lambda n, i=i: q(ns[-1], n)[i], nts) for i in range(3)]
-        ext = np.array([sz[i]["extrapolated"] + st[i]["extrapolated"] - base[i] for i in range(3)])
+        sz, st, base, ext = cell_ladders(
+            g1, g2, ns, nts, C=C, swap_masses=swap_masses, nu=nu, face_rule=face_rule,
+            theta=theta, step_offset=step_offset, tol=tol, n_terms=n_terms)
         eq = 100 * (1 / (1 - float(CE.delta(g1, g2, 0.5, C=C, swap_masses=swap_masses))) - 1)
         out[f"cell_apparent_excess_pct_{t}"] = float(ext[0])
         out[f"cell_equimolar_excess_pct_{t}"] = float(eq)
@@ -577,7 +602,7 @@ def cell_study(cases=CASES, C=None, swap_masses=False, nu=0, face_rule="mean", t
         short.append(eq - ext[0])
         disc.append(abs(base[0] - ext[0]))
         gap.append(abs(ext[2] / analytic_split(D1, L_CELL, T_CELL, n_terms) - 1))
-        tails.append(split_series_tail(lo, L_CELL, T_CELL, n_terms))
+        tails.append(split_series_tail(0.2 * D1, L_CELL, T_CELL, n_terms))
         lad[t] = (sz, st, base, ext, D1)
     sz, st, base, ext, D1 = lad[f"{cases[0][0]}{cases[0][1]}"]
     s = analytic_split(D1, L_CELL, T_CELL, n_terms)
@@ -598,7 +623,22 @@ def cell_study(cases=CASES, C=None, swap_masses=False, nu=0, face_rule="mean", t
     return out
 
 
+def cell_variant_study(c_scale=1.2, times=(T_CELL, 10 * T_CELL)):
+    """The He-Xe cell with C scaled at the first run time, and with the 12,6 C at the second.
+
+    The Fourier numbers are [D12]_1 t / L^2.
+    """
+    D1 = CE.d12_first("He", "Xe")
+    return {"cell_fourier_HeXe": float(D1 * times[0] / L_CELL ** 2),
+            "cell_fourier_HeXe_long": float(D1 * times[1] / L_CELL ** 2),
+            "cell_apparent_excess_pct_HeXe_scaled_C": float(
+                cell_ladders("He", "Xe", t_end=times[0], c_scale=c_scale)[3][0]),
+            "cell_apparent_excess_pct_HeXe_long": float(
+                cell_ladders("He", "Xe", t_end=times[1], c_scale=1.0)[3][0])}
+
+
 CS = cell_study()
+CV = cell_variant_study()
 print(f"constant-D reference: the cosine series to {N_TERMS} terms; its tail at the smallest D "
       f"of the inversion range is at most {CS['split_series_tail']:.1e} of the sum")
 for t, (sz, st, base, ext, D1) in CS["_lad"].items():
@@ -615,6 +655,10 @@ print(f"\nHe-Xe orders of the finest triples: cell size {CS['cell_grid_order']:.
       f"step {CS['cell_time_order']:.3f} (theory 1, backward Euler); finest differences over the "
       f"Newton-tolerance floor {CS['cell_grid_ladder_over_roundoff']:.1e} and "
       f"{CS['cell_time_ladder_over_roundoff']:.1e}")
+print(f"He-Xe apparent excess, extrapolated: {CS['cell_apparent_excess_pct_HeXe']:.3f} % at D t/L^2 = "
+      f"{CV['cell_fourier_HeXe']:.3f}; {CV['cell_apparent_excess_pct_HeXe_long']:.3f} % at "
+      f"{CV['cell_fourier_HeXe_long']:.3f}; {CV['cell_apparent_excess_pct_HeXe_scaled_C']:.3f} % with "
+      f"1.2 times the 12,6 C at the shorter time")
 
 # %% [markdown]
 # ## Results
@@ -639,8 +683,10 @@ print(f"\nHe-Xe orders of the finest triples: cell size {CS['cell_grid_order']:.
 #   work, this scores as well.
 # - **12,6 with the book's "other" constants**: the same theory with the second
 #   set of $\varepsilon/k$ and $\sigma$ printed in Table 17, obtained mainly from
-#   virial coefficients rather than viscosity. This isolates how much of the
-#   agreement is the *theory* and how much is the *fit*.
+#   virial coefficients rather than viscosity. This shows how much the result
+#   depends on where the constants came from. It is reported per class of pairs:
+#   those with CO₂ or N₂O, whose second $\sigma$ differs most from the first, and the
+#   others. The classes were chosen after the deviations were seen.
 
 # %%
 def dev_stats(pred, meas):
@@ -650,6 +696,9 @@ def dev_stats(pred, meas):
     return dict(mean_abs=float(np.abs(dev).mean()), bias=float(dev.mean()),
                 se=float(dev.std(ddof=1) / np.sqrt(dev.size)),
                 rms=float(np.sqrt((dev ** 2).mean())), worst=float(dev[i]), i_worst=i, dev=dev)
+
+
+LINEAR = ("CO2", "N2O")                              # the two gases whose second sigma is far off
 
 
 def deviation_study(T=T_STP, n=N_STP, eps_rule="geometric", sig_rule="arithmetic",
@@ -672,6 +721,20 @@ def deviation_study(T=T_STP, n=N_STP, eps_rule="geometric", sig_rule="arithmetic
     dv = dev_stats([ce.d12_first(a, b, **kw) for a, b, _ in sub], sm)["dev"]
     do = dev_stats([ce.d12_first(a, b, **kw, eps=EPS_OTHER, sig=SIG_OTHER) for a, b, _ in sub], sm)["dev"]
     diff = np.abs(do) - np.abs(dv)                   # paired over the same pairs
+    # the classes of pairs, the null model on them, and the second sigma of CO2 and N2O alone
+    lin = np.array([a in LINEAR or b in LINEAR for a, b, _ in pairs])
+    ls = np.array([a in LINEAR or b in LINEAR for a, b, _ in sub])
+    drs = dev_stats([ce.d12_first(a, b, **{**kw, "W": 1.0}, sig=SIG11) for a, b, _ in sub], sm)["dev"]
+    ds = dev_stats([ce.d12_first(a, b, **kw, sig={**sig, **{g: SIG_OTHER[g] for g in LINEAR}})
+                    for a, b, _ in sub], sm)["dev"]
+    # the equimolar second approximation (viscosities as printed, whatever T a break row sets)
+    r2 = dev_stats([float(ce.d12_second(a, b, 0.5, mu=MU, **kw)) for a, b, _ in pairs], meas)
+    # the null model as an identity: (sigma12/half-sum)^2 - 1 of Table 22's own columns
+    ident = {(g, h): 100 * ((x / y) ** 2 - 1) for g, h, x, y in
+             zip(t22.gas1, t22.gas2, SIG12_PRINTED, t22.half_sum_sigma_1e8_cm)}
+
+    def mad(d):
+        return float(np.abs(d).mean())
     out = {"d12_mean_abs_dev_pct": r["mean_abs"], "d12_bias_pct": r["bias"],
            "d12_bias_se_pct": r["se"], "d12_rms_pct": r["rms"], "d12_worst_dev_pct": r["worst"],
            "d12_worst_pair": f"{pairs[r['i_worst']][0]}-{pairs[r['i_worst']][1]}",
@@ -686,6 +749,21 @@ def deviation_study(T=T_STP, n=N_STP, eps_rule="geometric", sig_rule="arithmetic
            "d12_other_over_visc_ratio": float(np.abs(do).mean() / np.abs(dv).mean()),
            "d12_subset_diff_pp": float(diff.mean()),
            "d12_subset_diff_se_pp": float(diff.std(ddof=1) / np.sqrt(diff.size)),
+           "d12_linear_n_pairs": int(ls.sum()), "d12_rest_n_pairs": int((~ls).sum()),
+           "d12_linear_visc_pct": mad(dv[ls]), "d12_linear_other_pct": mad(do[ls]),
+           "d12_linear_rigid_pct": mad(drs[ls]), "d12_linear_other_sigma_only_pct": mad(ds[ls]),
+           "d12_rest_visc_pct": mad(dv[~ls]), "d12_rest_other_pct": mad(do[~ls]),
+           "d12_rest_rigid_pct": mad(drs[~ls]), "d12_rest_diff_pp": float(diff[~ls].mean()),
+           "d12_rest_diff_se_pp": float(diff[~ls].std(ddof=1) / np.sqrt((~ls).sum())),
+           "d12_all_linear_n_pairs": int(lin.sum()), "d12_all_rest_n_pairs": int((~lin).sum()),
+           "d12_all_linear_mean_abs_pct": mad(r["dev"][lin]),
+           "d12_all_linear_bias_pct": float(r["dev"][lin].mean()),
+           "d12_all_rest_mean_abs_pct": mad(r["dev"][~lin]),
+           "d12_all_rest_bias_pct": float(r["dev"][~lin].mean()),
+           "d12_second_mean_abs_dev_pct": r2["mean_abs"], "d12_second_bias_pct": r2["bias"],
+           "d12_second_bias_se_pct": r2["se"],
+           "d12_rigid_identity_gap_pp": float(max(
+               abs(x - ident[a, b]) for x, (a, b, _) in zip(rs["dev"], pairs))),
            "_abs_dev": np.abs(r["dev"]), "_rs_dev": rs["dev"], "_r": r, "_rs": rs,
            "_dv": dv, "_do": do, "_pairs": pairs, "_meas": meas}
     return out
@@ -721,6 +799,14 @@ for name, d in (("12,6, viscosity constants (subset)", dv),
           f"{d[np.abs(d).argmax()]:>+9.2f}%")
 print(f"paired difference of |dev|, other minus viscosity constants: "
       f"{DS['d12_subset_diff_pp']:+.2f} +- {DS['d12_subset_diff_se_pp']:.2f} pp (s.e.)")
+print(f"\nmean |dev| per class of pairs (%){'N':>8}{'rigid':>9}{'viscosity':>11}{'other':>9}")
+for name, k in (("with CO2 or N2O", "linear"), ("the other pairs", "rest")):
+    print(f"  {name:<31}{DS[f'd12_{k}_n_pairs']:>8}{DS[f'd12_{k}_rigid_pct']:>9.2f}"
+          f"{DS[f'd12_{k}_visc_pct']:>11.2f}{DS[f'd12_{k}_other_pct']:>9.2f}")
+print(f"with CO2 or N2O, only their sigma taken from the second set: "
+      f"{DS['d12_linear_other_sigma_only_pct']:.2f} %")
+print(f"equimolar second approximation, all pairs: mean |dev| {DS['d12_second_mean_abs_dev_pct']:.2f} %, "
+      f"bias {DS['d12_second_bias_pct']:+.2f} +- {DS['d12_second_bias_se_pct']:.2f} %")
 
 # %%
 n5 = int((DS["_abs_dev"] < 5).sum())
@@ -732,32 +818,49 @@ of {res_126['mean_abs']:.2f} %**, a **bias of {res_126['bias']:+.2f} %** (standa
 {res_126['se']:.2f} %, so the model under-predicts on average) and an r.m.s. of
 {res_126['rms']:.2f} %. {n5} of {DS['d12_n_pairs']} pairs deviate by less than 5 % and
 {n10} of {DS['d12_n_pairs']} by less than 10 %; the worst is
-{DS['d12_worst_pair']} at {res_126['worst']:+.2f} %. That is what "fairly well" (§14.4) is worth.
+{DS['d12_worst_pair']} at {res_126['worst']:+.2f} %. That is what "fairly well" (§14.4) is worth on
+these tables. The {DS['d12_all_linear_n_pairs']} pairs with CO₂ or N₂O deviate by
+{DS['d12_all_linear_mean_abs_pct']:.2f} % (bias {DS['d12_all_linear_bias_pct']:+.2f} %), the other
+{DS['d12_all_rest_n_pairs']} by {DS['d12_all_rest_mean_abs_pct']:.2f} % (bias
+{DS['d12_all_rest_bias_pct']:+.2f} %); pairs that share a gas are not independent, so the standard
+errors here are probably too small.
+
+**Part of the bias is the first approximation.** The second approximation at equimolar composition
+gives a mean absolute deviation of {DS['d12_second_mean_abs_dev_pct']:.2f} % and a bias of
+{DS['d12_second_bias_pct']:+.2f} % (standard error {DS['d12_second_bias_se_pct']:.2f} %) on the same
+pairs: {DS['d12_second_bias_pct'] - DS['d12_bias_pct']:.1f} percentage points of the bias go.
 
 **The null model is far worse, so the collision integrals are doing real work.** The same
 expression with $\\mathscr{{W}}^{{(1)}}_{{12}}(1)$ deleted and Table 11's viscosity diameters gives
 **{res_rs['mean_abs']:.2f} %**, biased **{res_rs['bias']:+.2f} %**: every pair under-predicted
 ({int((res_rs['dev'] < 0).sum())} of {DS['d12_n_pairs']}),
-{DS['d12_rigid_over_126_ratio']:.1f}× worse on average. The bias is not a surprise: it is
+{DS['d12_rigid_over_126_ratio']:.1f}× worse on average. The bias is not a separate finding: it is
 the {RT['sigma_ratio_mean_pct']:.1f} % excess of the viscosity diameter over the diffusion diameter,
-reproduced above from the book's own two columns, squared.
+computed above from the book's own two columns, squared. Because Table 22's $\\sigma_{{12}}$ is computed
+from the measured $D_{{12}}$, the rigid-sphere deviation *is* $(\\sigma_{{12}}/\\text{{half-sum}})^2 - 1$; the
+two agree within {DS['d12_rigid_identity_gap_pp']:.2f} percentage points for every pair, the rounding of
+the printed columns.
 
-**But most of the remaining accuracy is the parameter fit, not the theory.** On the
+**The accuracy depends on where the constants came from, and strongly so for two molecules.** On the
 {DS['d12_subset_n_pairs']} pairs for which Table 17 prints a usable second set of constants (its
 two-valued liquefaction entries for HCl, SO2, Cl2, Kr and Xe are set aside), the *identical* 12,6
 calculation gives {DS['d12_visc_params_subset_mean_abs_pct']:.2f} % with the viscosity constants and
-**{DS['d12_other_params_subset_mean_abs_pct']:.2f} %** with the book's own "other values"
-({DS['d12_other_over_visc_ratio']:.1f}× worse; the paired difference of the absolute deviations is
-{DS['d12_subset_diff_pp']:+.2f} ± {DS['d12_subset_diff_se_pp']:.2f} percentage points, one standard
-error; bias {do.mean():+.2f} % against {dv.mean():+.2f} %). Nothing about the kinetic
-theory changed between those two rows, only where $\\varepsilon$ and $\\sigma$ came from.
+{DS['d12_other_params_subset_mean_abs_pct']:.2f} % with the book's own "other values" (paired difference
+{DS['d12_subset_diff_pp']:.2f} ± {DS['d12_subset_diff_se_pp']:.2f} percentage points, one standard error).
+The {DS['d12_linear_n_pairs']} pairs with CO₂ or N₂O carry that contrast:
+{DS['d12_linear_visc_pct']:.1f} % against {DS['d12_linear_other_pct']:.1f} %, because the second set gives
+them a $\\sigma$ of {SIG_OTHER['CO2']:.2f} and {SIG_OTHER['N2O']:.2f} instead of {SIG_LJ['CO2']:.2f} and
+{SIG_LJ['N2O']:.2f} (1e-8 cm); with those two values alone exchanged the same pairs already give
+{DS['d12_linear_other_sigma_only_pct']:.1f} %. On the other {DS['d12_rest_n_pairs']} pairs it is
+{DS['d12_rest_visc_pct']:.1f} % against {DS['d12_rest_other_pct']:.1f} % (paired difference
+{DS['d12_rest_diff_pp']:.2f} ± {DS['d12_rest_diff_se_pp']:.2f} points), where rigid spheres miss by
+{DS['d12_rest_rigid_pct']:.1f} %.
 
-So the honest statement is **not** "Chapman–Enskog predicts $D_{{12}}$ to
-{res_126['mean_abs']:.1f} %". It is: *the 12,6 model transfers a two-parameter fit from pure-gas
-viscosity to binary diffusion with a {res_126['mean_abs']:.1f} % penalty, and from equilibrium
-virial data with a {DS['d12_other_params_subset_mean_abs_pct']:.0f} % penalty.* The theory supplies
-the transfer; the choice of property to fit supplies the rest. Both numbers are out of sample with
-respect to the diffusion data: neither set of constants ever saw a $D_{{12}}$.
+So for most pairs the 12,6 theory brings most of the gain over rigid spheres with either set; for CO₂
+and N₂O the set decides: with the second one they do no better than rigid spheres
+({DS['d12_linear_rigid_pct']:.1f} %). The book gives its own reason for the differences between the sets
+(p. 237): they "arise from the inaccuracy of the physical data as well as from the limitations of the
+model." All these numbers are out of sample: neither set of constants was fitted to a $D_{{12}}$.
 """))
 
 # %%
@@ -1098,9 +1201,9 @@ an inequality the computation could have violated.
 # in the subsequent discussion. This implies that the variation of $D_{12}$ with
 # the proportions of a mixture is ignored."* The alternative was a nonlinear PDE.
 #
-# But the apparatus that produced many of the Table 22 numbers is a **closed
-# tube whose composition runs from 0 to 1 across its own length**. So the
-# question the book cannot answer is: *when a Loschmidt cell is analysed with the
+# But a classical apparatus for $D_{12}$ (the book does not say which rows of
+# Table 22 came from one) is a **closed tube whose composition runs from 0 to 1
+# across its own length**. So the question the book leaves open is: *when a Loschmidt cell is analysed with the
 # constant-$D$ formula, which $D$ does it report?* $[D_{12}]_1$? The equimolar
 # $[D_{12}]_2$? Something else?
 #
@@ -1133,29 +1236,34 @@ print(f"largest correction of the extrapolation (production level against extrap
 display(Markdown(f"""
 **The answer.** A Loschmidt cell run on the second approximation reports an apparent diffusivity
 **{ap.app_pct[0]:.2f} % above $[D_{{12}}]_1$** for He–Xe, {ap.app_pct[1]:.2f} % for H₂–N₂, and
-{ap.app_pct[2]:.2f} % for the equal-mass control N₂–CO. It is *not* the equimolar second
+{ap.app_pct[2]:.2f} % for the equal-mass control N₂–CO (tube of {L_CELL:.0f} cm, {T_CELL:.0f} s). The
+excess depends weakly on the run time: for He–Xe it is {ap.app_pct[0]:.2f} % at
+$[D_{{12}}]_1 t/L^2$ = {CV['cell_fourier_HeXe']:.3f} and {CV['cell_apparent_excess_pct_HeXe_long']:.2f} % at
+{CV['cell_fourier_HeXe_long']:.2f}. It is *not* the equimolar second
 approximation: that gives {ap.eq_pct[0]:.2f} %, {ap.eq_pct[1]:.2f} % and {ap.eq_pct[2]:.2f} %, so the
 cell falls short by {ap.shortfall_pp[0]:.3f}, {ap.shortfall_pp[1]:.3f} and
 {ap.shortfall_pp[2]:.4f} percentage points respectively: the shortfall grows with the mass ratio,
 and vanishes for the control, which is what it must do.
 
-Two consequences, and the second is the useful one.
+Two consequences.
 
-1. **The neglect §14.32 makes is worth {ap.app_pct[0]:.1f} % at the extreme of this dataset.** That
-   is comfortably inside the "several per cent" experimental error the same section quotes, so
-   Chapman & Cowling's decision to ignore it was correct, but here it is *measured* rather than
-   assumed, and it is not negligible next to the {res_126['mean_abs']:.1f} % headline: it is roughly
-   {ap.app_pct[0]/res_126['mean_abs']*100:.0f} % of it.
+1. **On the 12,6 model the neglect of §14.31 is worth {ap.app_pct[0]:.1f} % for He–Xe.** The book
+   reports (p. 262) that for mixtures containing helium the C "required to fit the observations was at
+   least 20 per cent greater" than the 12,6 value; with 1.2 C the cell gives
+   {CV['cell_apparent_excess_pct_HeXe_scaled_C']:.1f} %. That is a lower estimate: the book says "at least", and
+   that fit used $B = 3/4$ (p. 261) where this page takes $B$ from Table 6. Both numbers are comparable to the
+   "several per cent" by which, by §14.32, a measured value may be wrong "in unfavourable cases". The book
+   also warns that the error of neglecting the difference between $[D_{{12}}]_1$ and $D_{{12}}$ "may be
+   decidedly greater than the corresponding errors for" viscosity and conductivity when the masses are very
+   different.
 2. **The reported $D_{{12}}$ of a transient cell is a weighted average over a composition history,
-   not a value at a stated composition.** Anyone comparing a measured $D_{{12}}$ against
-   $[D_{{12}}]_2$ at some nominal $x_1$ is comparing two different quantities, and for a mass ratio
-   as large as He–Xe's the difference is resolvable. The pymrm solve gives the mapping without needing
-   the composition to be recorded, which §14.32 says it often was not.
+   not a value at a stated composition.** For He–Xe the cell and the equimolar value differ by
+   {ap.shortfall_pp[0]:.2f} percentage points, far below the measurement error: the equimolar
+   $[D_{{12}}]_2$ is a good stand-in for what the cell reports.
 
 **What this does not establish.** The cell is a *model* of the apparatus, not the apparatus: it is
-one-dimensional, isothermal, with a perfect initial step and no convection, and the real
-instruments in Table 22's references include two-bulb cells and evaporation tubes with different
-geometries. The number above is what the second approximation implies for an idealised Loschmidt
+one-dimensional, isothermal, with a perfect initial step and no convection, and other instruments
+for $D_{{12}}$, such as two-bulb cells and evaporation tubes, obey other balances. The number above is what the second approximation implies for an idealised Loschmidt
 tube, and nothing more. It is not a correction that should be applied to Table 22.
 """))
 
@@ -1207,7 +1315,8 @@ plt.show()
 # %%
 FIXED = 1e-6
 STUDIES = {"state": ST, "roundtrip": RT, "deviation": DS, "quadrature": QS, "route": RS,
-           "t6": TS6, "limits": LS, "composition": CO, "cell": CS}
+           "t6": TS6, "limits": LS, "composition": CO, "cell": CS,
+           "cell variants": CV}
 ALL = {k: v for s in STUDIES.values() for k, v in s.items() if not k.startswith("_")}
 ROUNDING = "the residual over its rounding allowance (half units of every printed entry involved)"
 BOUNDS = {
@@ -1225,6 +1334,9 @@ BOUNDS = {
         note="the quadrature at the row of the largest gap to Table 6 is converged far below that gap"),
     "d12_two_routes_max_pct": dict(max=0.1, basis="chosen",
         note="D12 ~ 1/W11, so the gap is the table-against-quadrature gap in the pairs' range"),
+    "d12_rigid_identity_gap_pp": dict(max=0.5, basis="chosen",
+        note="rigid-sphere deviation against (sigma12/half-sum)^2 - 1 of Table 22's columns: "
+             "the same number up to the rounding of the printed entries"),
     "eq1432_max_rel": dict(max=1e-12, basis="identity", note="eq. (14.3, 2) against eqs. (14.21, 2-6)"),
     "cell_grid_order": dict(min=1.9, max=2.1, basis="theory",
         note="He-Xe apparent excess, finest triple of the cell-size ladder"),
@@ -1245,7 +1357,9 @@ BOUNDS = {
 for k, v in ALL.items():
     if k in BOUNDS:
         claims.bound(k, v, **BOUNDS[k])
-    elif k in ("d12_worst_pair", "d12_n_pairs", "d12_subset_n_pairs", "composition_swing_max_pair",
+    elif k in ("d12_worst_pair", "d12_n_pairs", "d12_subset_n_pairs", "d12_linear_n_pairs",
+               "d12_rest_n_pairs", "d12_all_linear_n_pairs", "d12_all_rest_n_pairs",
+               "composition_swing_max_pair",
                "composition_variation_max_pair", "t11_sigma_from_mu_worst_gas",
                "t22_halfsum_worst_pair"):
         claims.exact(k, v)
@@ -1271,6 +1385,13 @@ COUNTS = {"t22_sigma12_1bar_positive": (state_study, lambda o: (o["_res_1bar"], 
                                         lambda o: (o["_rise"][UNEQUAL], 0.0, True)),
           "cell_shortfall_falls_with_mass_ratio": (cell_study,
                                                    lambda o: (o.get("_shortfall_steps"), 0.0, True))}
+# the numbers written in the opening paragraph
+for literal, name in (("39", "d12_n_pairs"), ("3.65", "d12_mean_abs_dev_pct"),
+                      ("17.24", "d12_rigid_sphere_mean_abs_pct"), ("10", "d12_linear_n_pairs"),
+                      ("6.7", "d12_linear_visc_pct"), ("20.1", "d12_linear_other_pct"),
+                      ("17", "d12_rest_n_pairs"), ("2.6", "d12_rest_visc_pct"),
+                      ("4.4", "d12_rest_other_pct"), ("2.5", "cell_apparent_excess_pct_HeXe")):
+    claims.says(literal, name)
 print(f"{len(claims.metrics)} claims registered")
 
 # %%
@@ -1286,6 +1407,7 @@ I_AR11 = t11.formula.tolist().index("A")
 I_AR17 = t17.formula.tolist().index("A")
 BAD_W11 = transposed(t6.W11.values, 6)
 NO_AR = ({g: v for g, v in EPS_LJ.items() if g != "A"}, {g: v for g, v in SIG_LJ.items() if g != "A"})
+NO_CO2 = ({g: v for g, v in EPS_LJ.items() if g != "CO2"}, {g: v for g, v in SIG_LJ.items() if g != "CO2"})
 HEXE = (("He", "Xe"),)
 ROWS = [
     ("p = 1 bar for 1 atm: state", state_study, dict(p=P_BAR)),
@@ -1307,6 +1429,7 @@ ROWS = [
     ("sigma of argon misread 3.42 -> 3.24: deviations", deviation_study,
      dict(sig={**SIG_LJ, "A": 3.24})),
     ("argon missing from Table 17: deviations", deviation_study, dict(eps=NO_AR[0], sig=NO_AR[1])),
+    ("CO2 missing from Table 17: deviations", deviation_study, dict(eps=NO_CO2[0], sig=NO_CO2[1])),
     ("Table 6 column 3 read as 1/3: quadrature", quad_study, dict(header=1 / 3)),
     ("W11 of the kT/eps = 2 row transposed: quadrature", quad_study, dict(w11=BAD_W11)),
     ("n_b = 30 per panel: quadrature", quad_study, dict(n_b=30)),
@@ -1329,10 +1452,13 @@ ROWS = [
     ("cosine series cut at 2 terms: He-Xe cell", cell_study, dict(cases=HEXE, n_terms=2)),
     ("ladders of 6 to 48 cells and 3 to 24 steps: He-Xe cell", cell_study,
      dict(cases=HEXE, ns=(6, 12, 24, 48), nts=(3, 6, 12, 24))),
+    ("C at the 12,6 value for 1.2 times it: He-Xe variants", cell_variant_study, dict(c_scale=1.0)),
+    ("C at the 12,6 value, the two run times exchanged: He-Xe variants", cell_variant_study,
+     dict(c_scale=1.0, times=(10 * T_CELL, T_CELL))),
 ]
 BASE = {state_study: ST, roundtrip_study: RT, deviation_study: DS, quad_study: QS,
         route_study: RS, t6_study: TS6, limits_study: LS, composition_study: CO,
-        cell_study: CS}                         # each study's baseline result
+        cell_study: CS, cell_variant_study: CV}                         # each study's baseline result
 claims.define_rows([r[0] for r in ROWS])
 BREAK = []
 for row, fn, kw in ROWS:
@@ -1409,17 +1535,24 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # in `model.py` is the whole Chapman–Enskog result and is the piece worth lifting.
 # It needs three inputs per gas (molar mass, $\varepsilon/k$, $\sigma$) and the
 # tabulated $\mathscr{W}^{(1)}_{12}(1)$. Substituting your own force constants is a
-# change to the `eps` and `sig` dictionaries.
+# change to the `eps` and `sig` dictionaries. At another temperature pass `T`; `n`
+# then defaults to 1 atm at that temperature, so at another pressure pass
+# `n = p/(kT)` in 1/cm³ as well (`model.KB` is in erg/K, so p in dyn/cm²). $\Delta$ also needs the pure-gas viscosities at that
+# temperature: the `mu` dictionary holds those at 273.15 K, and `d12_second` stops
+# with an error unless you pass your own, for example
+# `mu={g: ce.viscosity_first(g, T) for g in (g1, g2)}`, the 12,6 values.
 #
 # **Quote it with the right error bar.** On this dataset the mean absolute
 # deviation is a few per cent and the bias is negative: the model tends to
-# *under*-predict. Two cautions that come out of the numbers above:
+# *under*-predict. This is tested at 0 °C only: for N₂–CO₂ Fuller et al. (1966,
+# Table III) find the same method 9 % low at 298 K and 15 % low at 1200 K. Two cautions that come out of the numbers above:
 #
-# - **The accuracy travels with the force constants, not with the theory.**
-#   Constants fitted to viscosity gave less than half the error of constants
-#   fitted to virial data on the same pairs. If you take $\varepsilon/k$ and
-#   $\sigma$ from a compilation, find out what property they were fitted to before
-#   you quote an accuracy.
+# - **Check the force constants, first of all $\sigma$ of CO₂ and N₂O.** With the
+#   book's virial constants the pairs containing them are 20 % low; the other pairs
+#   lose about two points (4.4 % against 2.6 %). Krypton is the next to check: its second
+#   $\sigma$ is 3.96 against 3.61 (Table 17), and its pairs are not in this comparison because the book prints two
+#   values of $\varepsilon/k$ with it. Find out what property a set was
+#   fitted to before you quote an accuracy.
 # - **Do not use it below about $kT/\varepsilon_{12} = 1$ on the strength of this
 #   page.** Every pair here sits above that, because at 273 K and with Table 17's
 #   constants none goes lower. Cryogenic or strongly-attracting pairs are outside
@@ -1434,8 +1567,10 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # `construct_div` with `nu=0`, the face composition from
 # `construct_boundary_value_matrices` and the interior mean, the face diffusivity
 # and its derivative placed with `construct_coefficient_matrix`, and `newton`
-# per backward-Euler step with every step checked. The same skeleton is a Stefan
-# tube or a two-bulb cell with a different boundary condition.
+# per backward-Euler step with every step checked. The skeleton holds for equimolar
+# counter-diffusion only ($N_1 = -N_2$). A two-bulb cell needs a balance for each
+# bulb at the ends; a Stefan tube needs the net molar flux as well (see
+# [`A4.8`](../A4.8-stefan-tube-carty-schrodt/index.ipynb)).
 #
 # **What this page deliberately does not do.**
 #
@@ -1480,6 +1615,13 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # (9.8, 7), (9.8, 8), (9.81, 1), (10.2, 1), (10.42, 1), (12.1, 6), (14.2, 1),
 # (14.2, 4), (14.21, 1–6), (14.3, 1), (14.3, 2), (14.4, 1) and Tables 6, 11, 17
 # and 22 were read off cropped renders of the page images on 2026-08-05.
+#
+# Wilke, C. R. and Lee, C. Y. (1955). Estimation of diffusion coefficients for gases
+# and vapors. *Ind. Eng. Chem.* **47**, 1253–1257. Table IV read on the page image.
+#
+# Fuller, E. N., Schettler, P. D. and Giddings, J. C. (1966). A new method for
+# prediction of binary gas-phase diffusion coefficients. *Ind. Eng. Chem.* **58**(5),
+# 18–27.
 #
 # Hirschfelder, J. O., Bird, R. B. and Spotz, E. L. (1948). *J. Chem. Phys.* **16**,
 # 968; *Chem. Rev.* **44** (1949), 205. The origin of most of Table 17's force

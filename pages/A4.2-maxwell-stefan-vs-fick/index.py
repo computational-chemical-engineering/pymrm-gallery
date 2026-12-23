@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Maxwell–Stefan vs Fick for multicomponent mixtures"
-# description: "One physics, two bookkeepings: the Fick matrix [D] and the Maxwell–Stefan diffusivities describe the same mixture, and the page shows where the scalar effective diffusivity everyone actually uses falls apart."
+# description: "The Maxwell–Stefan equations and Fick's law with a full matrix of diffusivities are the same model. One effective diffusivity per species, from Wilke's formula, is another model, and for hydrogen, nitrogen and carbon dioxide in a closed cell it is further from the measurements."
 # categories: [sec:A, struct:S9, tier:T0, data:tier4, phase:gas]
 # date: 2026-07-31
 # ---
@@ -27,25 +27,36 @@
 # **Catalog ID:** `A4.2` · **Structure:** `S9` (implicit multicomponent flux) ·
 # **Tier:** T0
 #
+# **When hydrogen, nitrogen and carbon dioxide interdiffuse in a closed cell at 35.2 °C
+# and 1 atm, the Maxwell–Stefan equations and Fick's law with a full matrix of
+# diffusivities that follows the composition are the same model. One effective
+# diffusivity per species, from Wilke's formula, is another model, and it is further from
+# the measurements.** The mean error in the nitrogen difference between the two bulbs,
+# over the start and the four later sampling times of Duncan and Toor's runs, is 1.4 % (mole %) for
+# Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted to these runs. With
+# Wilke's formula and the same pair diffusivities it is 9.1 % when nitrogen has its own
+# Fick law and carbon dioxide is taken by difference, 3.4 % with nitrogen by difference,
+# and 2.7 % when a correction flux makes the fluxes sum to zero. In the first of these
+# three forms nitrogen cannot move against its own gradient, which it does in the
+# measurements; in the other two it can.
+#
 # For a binary mixture there is one diffusion coefficient and everyone agrees
 # what it means. For three or more species there are three descriptions in
-# circulation, and they are not equally good:
+# circulation:
 #
 # 1. the **Maxwell–Stefan** formulation: one drag coefficient
 #    $\mathrm{D}_{ij}$ per pair of species;
 # 2. the **generalized Fick matrix** $[D]$: $(n{-}1)^2$ coefficients with
 #    composition-dependent off-diagonal terms;
 # 3. the **scalar effective diffusivity** $D_{i,\mathrm{eff}}$: one number per
-#    species, which is what most reactor models quietly assume.
+#    species.
 #
-# Krishna and Wesselingh's 1997 review is the standard argument that (1) and (2)
-# are *exactly the same physics* in different bookkeeping, while (3) is a
-# different, weaker claim that fails qualitatively as soon as the species
-# gradients couple. This page reproduces the review's two worked matrix examples
-# element by element, demonstrates the (1) ≡ (2) equivalence to machine precision
-# in a pymrm transport solve, and then shows against the Duncan–Toor measurements
-# exactly how (3) breaks: osmotic diffusion, reverse (uphill) diffusion and the
-# diffusion barrier.
+# Krishna and Wesselingh's 1997 review shows that (1) and (2) are the same physics in
+# different bookkeeping, while (3) is a different, weaker claim. This page reproduces the
+# review's two worked matrix examples element by element, tests the (1) ≡ (2) equivalence
+# in a pymrm transport solve, and then compares (1) and three forms of (3) with the
+# Duncan–Toor measurements, in which nitrogen shows osmotic and reverse (uphill)
+# diffusion.
 
 # %% [markdown]
 # ## Background
@@ -56,14 +67,15 @@
 # cell, negative rejection in PEG/dextran ultrafiltration, and selectivity
 # reversal in a zeolite membrane. This page works the first one, because it is
 # an ideal gas at constant temperature and pressure; nothing exotic is present,
-# and Fick's scalar law still fails.
+# and a Fick law for nitrogen with a positive diffusivity still fails.
 #
 # In that experiment (reproduced in full, against the measurements, on the
 # related page [`A4.9`](../A4.9-duncan-toor/index.ipynb)), nitrogen sits between
 # hydrogen and carbon dioxide, which exchange through a capillary. Reading the
 # nitrogen trajectory in time, Toor's (1957) three named anomalies appear in
 # sequence, and each corresponds to a statement about the *effective* Fick
-# diffusivity $D_2 = -J_2/(c_t \nabla x_2)$ of nitrogen:
+# diffusivity $D_2 = -J_2/(c_t \nabla x_2)$ of nitrogen (Duncan and Toor 1962, p. 38;
+# listed again in the review, p. 864):
 #
 # | phenomenon | observation | required behaviour of $D_2$ |
 # |---|---|---|
@@ -82,7 +94,7 @@
 # $[B]$, $[\Gamma]$, $[D]$ formalism and its two worked examples, and the
 # breakdown of the effective-diffusivity simplification. Later sections of the
 # review (dusty gas, surface diffusion, electrolytes, membranes) belong to other
-# catalog entries (`A4.3`, `H1.9`, `J5.x`).
+# catalog entries (`A4.3`, `H1.9`).
 
 # %% [markdown]
 # ## The published model
@@ -138,9 +150,11 @@
 #
 # **The simplification that is *not* an identity** (eqs. 29–32). Dropping the
 # off-diagonal coupling gives one scalar per species,
-# $J_i = -c_t D_{i,\mathrm{eff}} \nabla x_i$. The review lists when that is
-# legitimate: all $\mathrm{D}_{ij}$ equal (eq. 29), or everything dilute in a
-# solvent (eq. 30), or species $i$ diffusing through *stagnant* others: the
+# $J_i = -c_t D_{i,\mathrm{eff}} \nabla x_i$. The review lists four situations in which
+# that is legitimate: all $\mathrm{D}_{ij}$ equal (eq. 29); everything dilute in a
+# solvent (eq. 30); flux ratios fixed by the stoichiometry of a heterogeneous reaction
+# (eq. 35, where $D_{i,\mathrm{eff}}$ follows from the Maxwell–Stefan equations and contains
+# those ratios); or species $i$ diffusing through *stagnant* others: the
 # condition behind Wilke's formula (eq. 32),
 #
 # $$
@@ -151,10 +165,13 @@
 # factor printed below the parameters, and every species counter-diffuses), which is what this page
 # exploits.
 #
-# The scalar law is a statement about *individual* species, so it too has to be
-# imposed on $n{-}1$ of them with the last one taking whatever the closure
-# leaves, and unlike the matrix form, **the answer now depends on that
-# choice**. The page measures the dependence.
+# The scalar law is a statement about *individual* species. Imposed on all $n$ of them,
+# its fluxes do not in general sum to zero, as a closed cell requires. This page measures
+# two repairs. The scalar law can be imposed on $n{-}1$ species and the last one taken by
+# difference; unlike the matrix form, **the answer then depends on that choice**. Or it
+# can be kept for all species with a correction flux added,
+# $J_i = -c_t D_{i,\mathrm{eff}}\nabla x_i + x_i\sum_k c_t D_{k,\mathrm{eff}}\nabla x_k$,
+# which sums to zero and singles out no species.
 #
 # | Symbol | Code | Meaning |
 # |---|---|---|
@@ -260,7 +277,7 @@ length = 85.9e-3       # m       capillary length, 8.59 cm
 # Toor (bulb 1 = the H2 + N2 charge), which is also the labelling of the A4.9
 # dataset plotted below. The review's eq. (3) numbers the bulbs the other way
 # round; the one cell that uses them names its variables by CHARGE
-# (x_h2n2 / x_n2co2) instead of by number, and no volume enters that cell.
+# (x_h2n2 / x_n2co2) instead of by number. `review_run_study` marches that run with the H2 + N2 charge in vol_1.
 vol_1  = 77.99e-6      # m3      bulb 1 = H2 + N2 charge  (Duncan & Toor)
 vol_2  = 78.63e-6      # m3      bulb 2 = N2 + CO2 charge (Duncan & Toor)
 LA_EFF = 258.1e2       # 1/m     effective L/A measured from seven binary runs
@@ -313,7 +330,8 @@ print(f"c_t = {c_t:.2f} mol/m3;  pair diffusivities span a factor "
 #      round, see the note in *Parameters*): used throughout;
 #    - the digitisation error stated in the sidecar (printed below) is the floor
 #      under any agreement with these points: the Maxwell–Stefan agreement below
-#      is reported as resolution-limited for that reason;
+#      is reported as resolution-limited for that reason. The error of the experiment
+#      itself that Duncan and Toor expect (p. 41) is larger and is printed with it;
 #    - the closure of the digitised compositions and the bulb-identity note in
 #      the sidecar: the $t=0$ compositions are renormalised to sum to one before
 #      they start the runs, and the $t=0$ points stay in the comparison;
@@ -340,7 +358,7 @@ print(f"\n{len(wx)} transcribed values; {len(exp)} experimental points "
 #
 # The transport model is the two-bulb quasi-steady capillary of the `A4.9` page
 # (same grid, same operators, same Newton march) with the **flux closure made
-# swappable**. Four closures share one skeleton:
+# swappable**. Five closures share one skeleton:
 #
 # - **`flux_ms`**: Maxwell–Stefan: build $[B]$ at every capillary face from the
 #   local composition and solve the $2\times2$ system
@@ -355,7 +373,9 @@ print(f"\n{len(wx)} transcribed values; {len(exp)} experimental points "
 #   `build_b`.
 # - **`flux_wilke`**: scalar effective diffusivity, eq. (32), evaluated at the
 #   local composition. Diagonal by construction: species $i$ responds to
-#   $\nabla x_i$ only.
+#   $\nabla x_i$ only, and the last species takes the difference.
+# - **`flux_wilke_correction`**: the same scalar diffusivities on all three species,
+#   plus the correction flux that makes them sum to zero.
 #
 # **On what each comparison can and cannot show.** `flux_ms` and `flux_fick`
 # call the *same* `build_b`; one applies `np.linalg.solve` to the $2\times2$
@@ -382,7 +402,8 @@ print(f"\n{len(wx)} transcribed values; {len(exp)} experimental points "
 import model
 from model import (full_x, build_b, fick_matrix, friction_solve, friction_residual,
                    fick_matrix_from_friction, wilke_d, grad_of, face_of, flux_ms,
-                   flux_fick, flux_ms_friction, flux_wilke, solve_capillary, simulate)
+                   flux_fick, flux_ms_friction, flux_wilke, flux_wilke_correction,
+                   solve_capillary, simulate)
 
 # model.py keeps the page's parameters and operators as module state. The
 # operators are assembled once in model.build_operators, whose docstring writes
@@ -445,10 +466,14 @@ print(f"note the sign structure the review argues from: D21 = "
 # The review then estimates the initial nitrogen flux in its highlighted run
 # from these matrices: $J_2 = -(c_t/\ell)\,(D_{21}\Delta x_1 + D_{22}\Delta x_2)$,
 # with the bulb-minus-equilibrium differences stored in the CSV and printed
-# below. Nitrogen's own difference $\Delta x_2$ is zero, so a scalar Fick law
-# of *any* diffusivity gives $J_2 = 0$; the printed coefficients give a
-# nitrogen flux of opposite sign to the hydrogen flux and of the size printed
-# below: osmotic diffusion, from the cross-coefficient alone.
+# below. Nitrogen's own difference $\Delta x_2$ is zero, so a Fick law for nitrogen
+# itself gives $J_2 = 0$ for *any* diffusivity; the printed coefficients give a
+# nitrogen flux of opposite sign to the hydrogen flux: osmotic diffusion, from the
+# cross-coefficient alone. The size printed below is the review's, and it is about half
+# the flux of the full solve (printed further down, with the frozen-matrix test): the
+# estimate divides the difference between one bulb and the equilibrium composition by the
+# whole length of the capillary, while the two bulbs differ by twice that. The ratio
+# $J_2/J_1$ is not affected.
 
 # %%
 dx = np.array([V["ideal", "dx1"], V["ideal", "dx2"]])   # bulb - equilibrium
@@ -477,9 +502,9 @@ print(f"flux ratio J2/J1 at zero N2 driving force   : {ratio_print:+.3f}"
 #      c = a + \frac{B_{21}}{x_2},\qquad
 #      b = \frac{B_{11} - x_2 a}{x_1 + x_3}.$$
 #    The printed $B_{11}, B_{21}, B_{22}$ return the authors' *unrounded*
-#    diffusivities, close to the printed two-figure ones. Feeding those back
-#    into eq. (26) predicts a $B_{12}$ with the printed **magnitude** and the
-#    opposite **sign**. Nothing in this route depends on any assumption about
+#    diffusivities to within the rounding of these elements, close to the printed
+#    two-figure ones. Feeding those back into eq. (26) predicts a $B_{12}$ with the
+#    printed **magnitude** within that rounding and the opposite **sign**. Nothing in this route depends on any assumption about
 #    $B_{12}$, or on the closure test of point 4.
 # 2. eq. (26) with the printed (rounded) diffusivities gives
 #    $B_{12} = -x_1(1/\mathrm{D}_{12} - 1/\mathrm{D}_{13})$, necessarily
@@ -527,13 +552,22 @@ def gamma_dev(B):
     return float((np.abs(np.linalg.solve(B, gamma_p) - d_liq_print) / np.abs(d_liq_print)).max())
 
 
+def back_solve(b):
+    """1/D12, 1/D13, 1/D23 from B11, B21, B22 alone, and the B12 they imply."""
+    a_inv = b[1, 1] - (x_liq[1] + x_liq[2]) * b[1, 0] / x_liq[1]
+    c_inv = a_inv + b[1, 0] / x_liq[1]
+    b_inv = (b[0, 0] - x_liq[1] * a_inv) / (x_liq[0] + x_liq[2])
+    return np.array([a_inv, b_inv, c_inv, -x_liq[0] * (a_inv - b_inv)])
+
+
 def nonideal_example(b_printed=b_liq_print):
     """Example 2 from a printed [B]: the back-solve from B11, B21, B22 (B12 unused),
     and [B]^-1 [Gamma] against the printed [D] under each sign hypothesis."""
-    a_inv = b_printed[1, 1] - (x_liq[1] + x_liq[2]) * b_printed[1, 0] / x_liq[1]
-    c_inv = a_inv + b_printed[1, 0] / x_liq[1]
-    b_inv = (b_printed[0, 0] - x_liq[1] * a_inv) / (x_liq[0] + x_liq[2])
-    b12_pred = -x_liq[0] * (a_inv - b_inv)
+    a_inv, b_inv, c_inv, b12_pred = back_solve(b_printed)
+    # The printed elements are rounded to 0.001e9: the back-solve at the eight corners
+    # of that box (B12 is linear in the three elements, so its extremes are corners).
+    corners = np.array([back_solve(b_printed + 0.5e6 * np.array([[u, 0.0], [v, w]]))
+                        for u in (-1, 1) for v in (-1, 1) for w in (-1, 1)])
     fix = b_printed.copy(); fix[0, 1] = abs(fix[0, 1])            # this page's reading
     rival = b_printed.copy(); rival[1, 0] = -rival[1, 0]          # 'B21 is the typo'
     both = fix.copy(); both[1, 0] = -both[1, 0]                   # both negated
@@ -541,6 +575,9 @@ def nonideal_example(b_printed=b_liq_print):
             "d23_backsolved": float(1 / c_inv), "b12_backsolved": float(b12_pred),
             "b12_backsolve_magnitude_dev": float(abs(abs(b12_pred) - abs(b_printed[0, 1]))
                                                  / abs(b_printed[0, 1])),
+            "b12_backsolve_rounding_dev": float(np.abs(np.abs(corners[:, 3]) / abs(b_printed[0, 1])
+                                                       - 1.0).max()),
+            "_d_box": 1.0 / corners[:, :3],
             "ex2_identity_maxdev": gamma_dev(fix),
             "ex2_as_printed_maxdev": gamma_dev(b_printed),
             "ex2_rival_b21_maxdev": gamma_dev(rival),
@@ -555,6 +592,10 @@ print(f"   D12, D13, D23 back-solved : {EX2['d12_backsolved']*1e9:.3f}, "
 print(f"   eq. (26) then predicts B12 = {EX2['b12_backsolved']/1e9:+.4f}e9 vs printed "
       f"{b_liq_print[0,1]/1e9:+.3f}e9 -> magnitude to "
       f"{EX2['b12_backsolve_magnitude_dev']:.1%}, sign opposite")
+lo, hi = EX2["_d_box"].min(axis=0) * 1e9, EX2["_d_box"].max(axis=0) * 1e9
+print("   rounding of the three elements allows D12 " + ", ".join(
+    f"{nm}{a:.3f} to {b:.3f}" for nm, a, b in zip(("", "D13 ", "D23 "), lo, hi))
+      + f" e-9 m2/s\n   and a magnitude of B12 up to {EX2['b12_backsolve_rounding_dev']:.1%} from the printed one")
 print(f"route 2 - eq. (26) with the printed diffusivities: B12 = "
       f"{b_liq[0,1]/1e9:+.3f}e9   (positive because D12 > D13)")
 print(f"route 3 - the ideal example (p. 872), same D12 > D13 ordering, prints "
@@ -569,8 +610,8 @@ for label, dev in [(f"as printed, B12 = {b_liq_print[0,1]/1e9:+.3f}e9", EX2["ex2
 print(f"\nOnly the corrected sign closes the printed triple, to "
       f"{EX2['ex2_identity_maxdev']:.2%} per element, i.e. [D] = [B]^-1 [Gamma] holds")
 print("between the paper's own printed matrices. The residual is print rounding:")
-print("the matrices carry two significant figures, and the back-solved "
-      "diffusivities above show the authors used unrounded ones.")
+print("Three elements of [Gamma] and the elements B12, D12 and D21 carry only one or two significant figures.\n"
+      "The back-solved D23 excludes the printed 1.7, so the authors used unrounded diffusivities.")
 
 # %% [markdown]
 # ### The two-bulb experiment under four flux closures
@@ -710,6 +751,8 @@ def closure_study(dms=d_ms, dms_check=None, nu=0, wilke_perm=(0, 1, 2)):
     out.update({"n_exp_points": len(dev_ms), "n_n2_points": len(n2_ms),
                 "n_paired_points": int(after.sum()), "n_paired_n2_points": int(after_n2.sum()),
                 "mean_abs_dev_ms": float(dev_ms.mean()), "mean_abs_dev_wilke": float(dev_wk.mean()),
+                "mean_abs_dev_ms_after_t0": float(dev_ms[after].mean()),
+                "mean_abs_dev_wilke_after_t0": float(dev_wk[after].mean()),
                 "n2_diff_err_ms": float(n2_ms.mean()), "n2_diff_err_wilke": float(n2_wk.mean())})
     for key, (a, b) in (("mean_abs_dev", (dev_ms[after], dev_wk[after])),
                         ("n2_diff_err", (n2_ms[after_n2], n2_wk[after_n2]))):
@@ -809,10 +852,10 @@ print(f"Wilke closure with the scalar law imposed on H2 and N2 (CO2 taking the "
       f"closure):\n   from {dx_wk[0]:+.4f} to {dx_wk[-1]:+.4f}, "
       f"{CL['wilke_n2_dx_above_zero']} of {len(dx_wk)} step values above zero "
       f"(closest approach to zero {CL['_wilke_n2_margin']:.4f}): no crossing, no barrier.")
-print("Structural reason: a positive scalar diffusivity moves species i strictly "
-      "down\nits OWN gradient, so the bulb difference of any species CARRYING the "
-      "scalar law can\nonly decay towards zero. Which species carry it is a "
-      "bookkeeping choice: next cell.")
+print("Structural reason: without a net or correction flux, a positive scalar "
+      "diffusivity moves species i strictly down\nits OWN gradient, so the bulb "
+      "difference of a species that carries the law here can\nonly decay towards "
+      "zero. Which species carry it is a choice: next cell.")
 
 # %% [markdown]
 # ### Which species carries the scalar law, and why it matters
@@ -827,7 +870,8 @@ print("Structural reason: a positive scalar diffusivity moves species i strictly
 # dependent role. Same grid, same time steps, same data, same $t=0$
 # compositions; only the labelling changes. Maxwell–Stefan should be exactly
 # invariant (the elimination is undone by the closure), and the scalar law
-# should not be.
+# should not be. The cell after it runs the other repair: the scalar law on all three
+# species with the correction flux, which needs no choice.
 
 # %%
 def ordering_study(dms=d_ms, reorder=True):
@@ -876,10 +920,36 @@ print(f"\nMaxwell-Stefan: the three orderings agree to {rnd(OR['ms_elimination_s
       "requires. Invariance is the claim,\n   and it is checked, not assumed.")
 print(f"Wilke: mean deviation {min(wk_means):.2f} - {max(wk_means):.2f} mole %, "
       f"N2 signal {min(wk_n2):.2f} - {max(wk_n2):.2f} mole %, depending on nothing")
-print("   but which species you chose to eliminate. And when N2 is the eliminated "
-      "species\n   its flux is minus the sum of two scalar-law fluxes, so it CAN "
-      "cross zero: the\n   'barrier' then costs nothing structurally, it is an "
-      "artefact of the bookkeeping.")
+print("   but which species you chose to eliminate. When N2 is the eliminated "
+      "species\n   its flux is minus the sum of two scalar-law fluxes, so it can "
+      "cross zero, and here\n   it does, with a barrier.")
+
+# %%
+def correction_study(dms=d_ms):
+    """The Wilke diffusivities on all three species with the correction flux: deviations at
+    the production step, point O and the barrier read at 200 and 400 steps and
+    extrapolated to zero step."""
+    run = {n: simulate(lambda x, a, b: flux_wilke_correction(x, a, b, dms), x1_0, x2_0, n_steps=n)
+           for n in (200, 400)}
+    t, h1, h2, _ = run[400]
+    dxn, n2e = n2_signal(h1, h2, t)
+    t_o, t_b, dx_b, _ = 2 * bulb_features(*run[400], dms) - bulb_features(*run[200], dms)
+    return {"mean_abs_dev_wilke_correction": float(dev_vs_exp(h1, h2, t).mean()),
+            "n2_diff_err_wilke_correction": float(n2e.mean()),
+            "wilke_correction_point_o_time_h": float(t_o),
+            "wilke_correction_barrier_time_h": float(t_b),
+            "wilke_correction_barrier_dx": float(dx_b), "_dx": dxn, "_t": t}
+
+
+CO = correction_study()
+print("Wilke diffusivities on all three species with the correction flux:")
+print(f"   mean deviation {CO['mean_abs_dev_wilke_correction']*100:.2f} mole %, N2 difference "
+      f"{CO['n2_diff_err_wilke_correction']*100:.2f} mole % (Maxwell-Stefan "
+      f"{CL['mean_abs_dev_ms']*100:.2f} and {CL['n2_diff_err_ms']*100:.2f})")
+print(f"   the N2 difference crosses zero at {CO['wilke_correction_point_o_time_h']:.2f} h and the N2 flux "
+      f"vanishes at {CO['wilke_correction_barrier_time_h']:.2f} h,\n   where the difference is "
+      f"{CO['wilke_correction_barrier_dx']:+.4f} (Maxwell-Stefan {CL['n2_point_o_time_h']:.2f} h, "
+      f"{CL['n2_barrier_time_h']:.2f} h and {CL['n2_barrier_dx']:+.4f})")
 
 # %%
 fig, ax = plt.subplots(figsize=(8.5, 4.6))
@@ -891,6 +961,7 @@ for elim in PERMS:
     col, ls = STY[elim]
     ax.plot(t_p, perm_res[(elim, "Wilke")][2], ls, color=col, lw=1.8,
             label=f"Wilke, {elim} eliminated")
+ax.plot(CO["_t"], CO["_dx"], color="tab:blue", lw=1.6, label="Wilke, correction flux")
 ax.plot(exp_n2.index, dx_exp, "o", color="k", ms=7, mfc="white", mew=1.6,
         zorder=5, label="experiment (A4.9 dataset)")
 ax.axhline(0.0, color="k", lw=0.8)
@@ -909,9 +980,12 @@ plt.show()
 # Back out $D_{2,\mathrm{eff}} = -J_2/(c_t\nabla x_2)$ from the Maxwell–Stefan
 # solution (the quasi-steady capillary flux and the end-to-end gradient, both at
 # the same step time). This is the quantity a Fickian fit to the experiment
-# would report, and it is the review's Fig. 4 argument made quantitative: it
+# would report. Duncan and Toor (p. 38) state its behaviour: it
 # diverges at the osmotic point, is negative through the reverse-diffusion
-# window, and crosses zero at the barrier. Hydrogen's effective diffusivity,
+# window, and crosses zero at the barrier. The review plots the flux $J_2$ and the
+# difference $\Delta x_2$ against time (its Fig. 18) for a run that starts with practically
+# equal nitrogen in both bulbs; the curve below is their ratio, for the run of Duncan and
+# Toor's Fig. 2. The barrier times of the two runs are compared in the next section. Hydrogen's effective diffusivity,
 # for contrast, stays close to its two pair values throughout (the excursion is
 # printed below), which is why binary intuition survives for hydrogen and dies
 # for nitrogen.
@@ -950,12 +1024,15 @@ print(f"D1_eff (H2) range: {d1_eff.min()*1e5:.2f}e-5 ... {d1_eff.max()*1e5:.2f}e
 # %% [markdown]
 # ### The review's frozen-matrix flux estimate, tested
 #
-# The review's initial-flux estimate froze $[D]$ at the equilibrium composition.
+# The review's initial-flux estimate takes $[D]$ at the equilibrium composition.
 # The full solve resolves $[D](x)$ along the capillary, where the composition
 # swings across the whole ternary range. Comparing the *flux ratio*
 # $J_2/J_1$ at $t=0$ (a convention-free number: the $\ell$ and $\Delta x$
 # bookkeeping cancels) for the review's own eq. (3) run measures what the
-# frozen-matrix shortcut costs. The same steady capillary carries the
+# frozen-matrix shortcut costs. The size of $J_2$ is printed beside the review's
+# estimate, and the same run is marched to its barrier, to compare with the review's
+# Fig. 18 (for the time of the barrier only: the flux axis of that figure starts at about
+# the review's estimate, so at about half the flux computed here). The same steady capillary carries the
 # flux-uniformity check, the Wilke closure test and the grid ladder of the
 # Validation section, so `steady_study` computes them together.
 
@@ -995,6 +1072,8 @@ def steady_study(dms=d_ms, nu=0, face_rule="mean", tol=1e-12, dms_residual=None)
            "flux_nonuniformity": float(np.abs(j - jm).max() / np.abs(j).max()),
            "structural_blind_lost_decade": float(np.abs(j_low - jl).max() / np.abs(j_low).max()),
            "lost_decade_j2_over_j1": float(jl[1] / jl[0])}
+    out["j2_scaled_full"] = float(abs(jm[1]) * length / c_t)            # |J2| l / c_t, m2/s
+    out["review_j2_over_full"] = float(abs(j_scaled_print[1]) / out["j2_scaled_full"])
     out["frozen_matrix_ratio_error"] = (abs(out["j2_over_j1_full"] - ratio_print)
                                         / abs(out["j2_over_j1_full"]))
     # The scalar law on ALL THREE species, on this profile (grad x3 = -(grad x1 + grad x2)):
@@ -1023,10 +1102,25 @@ def steady_study(dms=d_ms, nu=0, face_rule="mean", tol=1e-12, dms_residual=None)
     return out
 
 
-ST = steady_study()
+def review_run_study(dms=d_ms):
+    """Barrier time of the review's eq. (3) run (H2 + N2 charge in bulb 1, this page's
+    volumes), read at 100 and 200 steps and extrapolated to zero step."""
+    f = {n: bulb_features(*simulate(lambda x, a, b: flux_ms(x, a, b, dms), x_h2n2, x_n2co2, n_steps=n),
+                          dms) for n in (100, 200)}
+    return {"review_run_barrier_time_h": float((2 * f[200] - f[100])[1])}
+
+
+ST, RV = steady_study(), review_run_study()
 print(f"J2/J1 at t=0, review's frozen-[D] estimate : {ratio_print:+.3f}")
 print(f"J2/J1 at t=0, full composition-dependent   : {ST['j2_over_j1_full']:+.3f}")
 print(f"frozen-matrix shortcut error in the ratio  : {ST['frozen_matrix_ratio_error']:.1%}")
+print(f"size of J2 l/c_t at t=0, review's estimate : {abs(j_scaled_print[1])*1e5:.3f}e-5 m2/s")
+print(f"size of J2 l/c_t at t=0, full solve        : {ST['j2_scaled_full']*1e5:.3f}e-5 m2/s; the estimate is "
+      f"{ST['review_j2_over_full']:.2f} of it,\n   because it uses the bulb-minus-equilibrium "
+      f"difference, half the difference between the bulbs")
+print(f"diffusion barrier in the review's run      : {RV['review_run_barrier_time_h']:.2f} h here (its Fig. 18 "
+      f"shows about 6.5 h);\n   in the run of Duncan and Toor's Fig. 2, plotted above: "
+      f"{CL['n2_barrier_time_h']:.2f} h")
 print("\nWith the N2 driving force essentially zero, both give a nitrogen flux "
       "of opposite sign to\nthe hydrogen flux: osmotic diffusion. "
       f"The {ST['frozen_matrix_ratio_error']:.1%} shift is the composition dependence "
@@ -1142,6 +1236,9 @@ print(f"6. elimination invariance of Maxwell-Stefan    : {rnd(OR['ms_elimination
 print(f"7. vs experiment, mean |model - measured| over {CL['n_exp_points']} points: "
       f"Maxwell-Stefan {CL['mean_abs_dev_ms']*100:.2f} mole %, Wilke (CO2 eliminated) "
       f"{CL['mean_abs_dev_wilke']*100:.2f} mole %")
+print(f"   without the {CL['n_exp_points'] - CL['n_paired_points']} points at t = 0: Maxwell-Stefan "
+      f"{CL['mean_abs_dev_ms_after_t0']*100:.2f} mole %, Wilke (CO2 eliminated) "
+      f"{CL['mean_abs_dev_wilke_after_t0']*100:.2f} mole %")
 print(f"   paired statistics over the {CL['n_paired_points']} points after t = 0 (the t = 0 points "
       "are the initial condition, paired difference exactly 0)")
 print(f"   paired difference Wilke - MS: {CL['mean_abs_dev_wilke_minus_ms']*100:.2f} "
@@ -1161,10 +1258,22 @@ print("   independently corroborated. For scale, the digitisation error the A4.9
 print(f"   sidecar states: {exp_meta['acquisition']['estimated_error'].strip().splitlines()[0]}")
 print("   So the Maxwell-Stefan agreement is resolution-limited and should not be read")
 print("   as tighter than that.")
+# Duncan and Toor (1962), p. 41, mole %: their Maxwell-Stefan prediction for these runs and
+# for all their ternary runs, and the experimental error they expect.
+PAPER_THESE, PAPER_ALL, PAPER_ERR = 0.7, 0.45, 2.6
+means = {"Maxwell-Stefan": CL["mean_abs_dev_ms"], "Wilke, CO2 eliminated": CL["mean_abs_dev_wilke"],
+         "Wilke, H2 eliminated": OR["mean_abs_dev_wilke_elim_h2"],
+         "Wilke, N2 eliminated": OR["mean_abs_dev_wilke_elim_n2"],
+         "Wilke, correction flux": CO["mean_abs_dev_wilke_correction"]}
+print(f"   Duncan and Toor report {PAPER_THESE} mole % for their own Maxwell-Stefan prediction of these runs\n"
+      f"   ({PAPER_ALL} over all their ternary runs) and expect an experimental error of {PAPER_ERR} mole %.")
+for lab, inside in (("inside", True), ("outside", False)):
+    print(f"   mean deviation {lab} that error: " + "; ".join(
+        f"{k} {v*100:.2f}" for k, v in means.items() if (v * 100 < PAPER_ERR) == inside))
 print(f"\n   Wilke closure defect: |sum_i J_i| reaches {ST['wilke_closure_defect']:.1%} of the "
-      "largest flux: the scalar\n   law cannot even satisfy the equimolar "
-      "constraint, which is why one species has to\n   be demoted to a dependent "
-      "one in the first place.")
+      "largest flux: the scalar\n   law on all three species does not satisfy the equimolar "
+      "constraint by itself. Either one\n   species is taken by difference, or a correction flux "
+      "x_i sum_k c_t D_k grad x_k is added\n   to every species.")
 
 # %% [markdown]
 # ### Claims
@@ -1179,7 +1288,7 @@ FIXED = 1e-6
 for k in ("ex1_fick_matrix_maxdev", "ex1_b_maxdev", "ex1_d21_over_d22"):
     claims.value(k, EX1[k], rtol=FIXED)
 for k in ("ex2_identity_maxdev", "ex2_as_printed_maxdev", "ex2_rival_b21_maxdev",
-          "b12_backsolve_magnitude_dev", "b12_backsolved", "d12_backsolved",
+          "b12_backsolve_magnitude_dev", "b12_backsolve_rounding_dev", "b12_backsolved", "d12_backsolved",
           "d13_backsolved", "d23_backsolved"):
     claims.value(k, EX2[k], rtol=FIXED)
 claims.bound("fick_matrix_independent_maxdev", PR["fick_matrix_independent_maxdev"],
@@ -1197,8 +1306,14 @@ for k in ("flux_nonuniformity", "structural_blind_lost_decade"):
     claims.bound(k, ST[k], max=1e-10, basis="tolerance",
                  note="div J = 0 makes J uniform; the spread is the Newton solve's residual")
 for k in ("j2_over_j1_full", "lost_decade_j2_over_j1", "frozen_matrix_ratio_error",
-          "wilke_closure_defect", "grid_error_ratio_nz40"):
+          "wilke_closure_defect", "grid_error_ratio_nz40", "j2_scaled_full",
+          "review_j2_over_full"):
     claims.value(k, ST[k], rtol=FIXED)
+claims.value("review_run_barrier_time_h", RV["review_run_barrier_time_h"], rtol=FIXED)
+for k in ("mean_abs_dev_wilke_correction", "n2_diff_err_wilke_correction",
+          "wilke_correction_point_o_time_h", "wilke_correction_barrier_time_h",
+          "wilke_correction_barrier_dx"):
+    claims.value(k, CO[k], rtol=FIXED)
 claims.bound("grid_order", ST["grid_order"], min=1.95, max=2.1, basis="theory",
              note="order farthest from 2 on the ladder; central face gradients and mean "
                   "face composition: second order")
@@ -1223,7 +1338,8 @@ for k in ("mean_abs_dev_wilke_elim_h2", "mean_abs_dev_wilke_elim_n2",
     claims.value(k, OR[k], rtol=FIXED)
 for k in ("n_exp_points", "n_n2_points", "n_paired_points", "n_paired_n2_points"):
     claims.exact(k, CL[k], structural=True, note="rows of the A4.9 CSV the comparison uses")
-for k in ("mean_abs_dev_ms", "mean_abs_dev_wilke", "n2_diff_err_ms", "n2_diff_err_wilke",
+for k in ("mean_abs_dev_ms", "mean_abs_dev_wilke", "mean_abs_dev_ms_after_t0",
+          "mean_abs_dev_wilke_after_t0", "n2_diff_err_ms", "n2_diff_err_wilke",
           "mean_abs_dev_wilke_minus_ms", "mean_abs_dev_wilke_minus_ms_se",
           "n2_diff_err_wilke_minus_ms", "n2_diff_err_wilke_minus_ms_se",
           "n2_point_o_time_h", "n2_barrier_time_h", "n2_barrier_dx", "h2_eff_excursion"):
@@ -1233,6 +1349,10 @@ for k in ("mean_abs_dev_wilke_minus_ms_z", "n2_diff_err_wilke_minus_ms_z"):
                  note="verdict: Wilke worse than Maxwell-Stefan by at least three standard errors")
 claims.count("wilke_n2_dx_above_zero", CL["_dx_wk"], 0.0, above=True, min_margin=1e-3,
              note="Wilke N2 difference (CO2 eliminated) never reaches zero")
+# The numbers typed in the opening, each against its claim.
+for lit, k in (("1.4 %", "n2_diff_err_ms"), ("9.1 %", "n2_diff_err_wilke"),
+               ("3.4 %", "n2_diff_err_wilke_elim_n2"), ("2.7 %", "n2_diff_err_wilke_correction")):
+    claims.says(lit, k)
 print(f"{len(claims.metrics)} claims registered")
 
 # %% [markdown]
@@ -1309,6 +1429,10 @@ run_row("Wilke run with N2 eliminated (scalar law on H2 and CO2)", closure_study
         wilke_perm=PERMS["N2"])
 run_row("orderings run without reordering the pair diffusivities", ordering_study,
         keys(OR), reorder=False)
+run_row("correction-flux run with D(H2-N2) x 1.1", correction_study, keys(CO),
+        dms=scaled(d_ms, 0, 1, 1.1))
+run_row("the review's run with D(H2-N2) x 1.1", review_run_study, keys(RV),
+        dms=scaled(d_ms, 0, 1, 1.1))
 run_row("bulb march by the trapezoidal rule (theta = 0.5)", time_study, keys(TS), theta=0.5)
 run_row("capillary Newton tolerance 1e-12 -> 1e-8 (time ladder)", time_study, keys(TS),
         tol=1e-8)
@@ -1349,37 +1473,41 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   because a mistake in $[B]$ survives both. So the page also solves the raw
 #   friction balances with the $\sum_k J_k = 0$ bootstrap, eliminating nothing
 #   and never forming $[B]$: it reproduces $[D](x)$ over the composition
-#   triangle and the entire two-bulb transient to round-off. The often-repeated
-#   "Maxwell–Stefan vs Fick" contest is really Maxwell–Stefan vs the *scalar*
-#   shortcut.
-# - **Why the scalar shortcut fails, not just by how much.** That it fails on
-#   this experiment is `A4.9`'s published result; this page reaches it by a
-#   different route, a full local-composition Wilke solve rather than a
-#   frozen-$[D]$ analytic relaxation, and ranks the two closures by the paired
-#   difference with its standard error. The new content is the structure of the
-#   failure: (i) a positive scalar diffusivity moves a species strictly down its
-#   own gradient, so the bulb difference of any species *carrying* the scalar
-#   law decays monotonically and no barrier is possible; (ii) applied to all
-#   three species at once the scalar fluxes violate the closed-cell constraint
-#   $\sum_i J_i = 0$ by a large fraction of the largest flux, which is why one
-#   species always has to be demoted; and (iii) the scalar answer *depends on
-#   that demotion*, while Maxwell–Stefan is invariant to round-off. A model
-#   whose prediction moves under a relabelling is not a transport model.
-# - **The effective-diffusivity trace.** The review argues in a sketch (its
-#   Fig. 4) that $D_{2}$ must visit $\pm\infty$, negative values and zero;
-#   backing $-J_2/(c_t\nabla x_2)$ out of the pymrm solution turns that sketch
-#   into a computed curve, with point O and the barrier root-found in time.
+#   triangle and the entire two-bulb transient to round-off. What
+#   differs from Maxwell–Stefan is the *scalar* form of Fick's law, not the matrix form.
+# - **What the scalar law can and cannot do, form by form.** Taylor and Krishna (1993,
+#   Example 6.4.1) tested Wilke's diffusivities on this experiment, with a law for
+#   nitrogen itself; the comparison is also on `A4.9`. Here each form is run beside
+#   Maxwell–Stefan on one skeleton. (i) Without a net flux, a scalar law with a positive diffusivity cannot move
+#   a species at zero gradient or against its own gradient. This holds for a species that
+#   carries the law itself, so its bulb difference only decays. It does not hold for a
+#   species taken by difference, nor when a correction flux is added to all species: both
+#   forms give nitrogen a crossing and a barrier here. (ii) Applied to all three species at
+#   once the scalar fluxes violate the closed-cell constraint $\sum_i J_i = 0$ by a large
+#   fraction of the largest flux, so one of these two repairs is needed. (iii) With a
+#   species by difference the answer *depends on which one*, while Maxwell–Stefan is
+#   invariant to round-off. Duncan and Toor (1962, p. 38) note that Wilke's method 2, as
+#   modified by Toor, shows the three phenomena and that his method 1 does not. Method 1
+#   is the formula above at a mean composition; method 2 puts the flux ratios into the
+#   diffusivity (Wilke 1950, pp. 98 and 100), which is neither of the two repairs run here.
+# - **The effective-diffusivity trace.** Duncan and Toor (1962, p. 38) state that the
+#   effective coefficient is singular, negative and zero at the three phenomena, and the
+#   review plots $J_2$ and $\Delta x_2$ against time (its Fig. 18, for a run with
+#   practically equal nitrogen in both bulbs at the start). This page draws the ratio
+#   $-J_2/(c_t\nabla x_2)$ for the run of Duncan and Toor's Fig. 2, with point O and the
+#   barrier root-found in time.
 # - **A typo in the source settled from its own numbers, non-circularly.** The
 #   printed $B_{12}$ of the non-ideal example is contradicted by a back-solve
 #   that never uses it: the other three printed elements of $[B]$ fix the
-#   authors' unrounded diffusivities, and eq. (26) then returns the printed
-#   magnitude with the opposite sign. The review's *other* worked example prints
+#   diffusivities within rounding, and eq. (26) then returns the printed
+#   magnitude, within that rounding, with the opposite sign. The review's *other* worked example prints
 #   a positive $B_{12}$ under the same diffusivity ordering, the corrected sign
 #   closes the printed triple, and the rival "$B_{21}$ is the typo" hypothesis
 #   fails.
 # - **The frozen-matrix estimate priced.** The review's constant-$[D]$
 #   initial-flux estimate is compared with the composition-dependent solve in
-#   the flux ratio; pymrm resolves the composition dependence along the
+#   the flux ratio, and its nitrogen flux turns out to be about half that of the solve
+#   because it uses half the difference between the bulbs; pymrm resolves the composition dependence along the
 #   capillary that the estimate discards.
 #
 # What the page does **not** do: no new experimental data (the measurements are
@@ -1395,14 +1523,14 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # | Change | Where |
 # |---|---|
-# | Different species or more of them | `SPECIES`, `d_ms`, `n_c`; `build_b`/`fick_matrix` generalize as written except the 2×2 closed-form inverse: use `np.linalg.inv` for $n>3$. `friction_solve` generalizes unchanged |
-# | A different species order | free for Maxwell–Stefan, *not* for the scalar closure: `run_ordering` and the permutation table above show the cost. If you use `flux_wilke`, say which species carries the scalar law |
-# | Non-ideal mixture | multiply the solved $[B]^{-1}$ by $[\Gamma](x)$ in `flux_ms` (the `nonideal` example's matrices show the pattern) |
-# | Different geometry | `length`, `vol_1`, `vol_2`, `LA_EFF`, and `nu` in `model.build_operators` |
-# | Porous medium | add Knudsen terms to $[B]$: the dusty gas model, page `A4.3` |
-# | A quick screening decision | evaluate `fick_matrix` at your feed composition: if the off-diagonal elements rival the diagonal (here $D_{21}/D_{22}$ is printed in the first example), a scalar effective diffusivity will misbehave |
+# | Different species or more of them | `SPECIES`, `d_ms`, `n_c`, `n_i` $= n-1$, and `n_ind=n_c-1` in `model.build_operators`; the initial compositions with $n$ entries. `flux_ms`, `flux_ms_friction` and the Wilke closures then run as written; `fick_matrix` is a closed-form 2×2 inverse: replace it by `np.linalg.inv(build_b(...))` for $n>3$ |
+# | A different species order | free for Maxwell–Stefan, *not* for the scalar closure: `run_ordering` and the permutation table above show the cost. If you use `flux_wilke`, say which species is taken by difference; `flux_wilke_correction` needs no such choice |
+# | Non-ideal mixture | in `flux_ms`, multiply the gradient by $[\Gamma](x)$ first and then solve with $[B]$: $(J) = -c_t[B]^{-1}[\Gamma](\nabla x)$, in this order, with $[\Gamma]$ written for the same eliminated species as $[B]$ |
+# | Different geometry | `length`, `vol_1`, `vol_2`, `LA_EFF` for another straight capillary. For a passage whose area $A(z)$ varies, a radial shell included, keep `nu = 0` and set `LA_EFF` to $\int \mathrm{d}z/A(z)$, which is $\ln(r_o/r_i)/(2\pi h)$ for a cylindrical shell of height $h$. Do not only change `nu`: `simulate` uses one `area` for both bulb balances and the grid starts at zero, so with `nu = 1` the cell loses mass without an error message |
+# | Porous medium | not a change of $[B]$: with wall friction the $n$ balances are independent, so all $n$ fluxes are unknowns, and in a closed cell the pressure gradient too: the dusty gas model, page `A4.3` |
+# | A quick screening decision | for your composition and composition differences $\Delta x$, compare $[D]\Delta x$ (`fick_matrix`, last species by the sum) with the fluxes of the scalar form you intend to use, species by species, at both ends and at the mean composition. If a species has another sign or an unacceptable error, use the matrix. The off-diagonal elements alone do not decide it: they depend on which species is eliminated |
 #
-# The three `flux_*` closures against one skeleton are the reusable pattern:
+# The `flux_*` closures against one skeleton are the reusable pattern:
 # any `struct:S9` page can swap constitutive models this way and regression-test
 # their agreement.
 #

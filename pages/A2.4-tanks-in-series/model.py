@@ -55,8 +55,8 @@ class Cascade:
     outlet : {"outflow", "stirred", "zerograd"}, optional
         Exit face. ``"outflow"`` (default) is pymrm's pure-outflow boundary:
         the face carries the last tank's own value, which is what a stirred
-        tank discharges. ``"stirred"`` is the equivalent construction the page
-        used before pymrm had that boundary: no operator flux on the exit face
+        tank discharges. ``"stirred"`` is the equivalent construction by
+        hand: no operator flux on the exit face
         and the outflow ``u C_N / dz_N`` as a sink on the last tank; it is
         kept to show that the two are the same operator. ``"zerograd"`` is the
         usual PDE outflow ``dc/dz = 0``, which reconstructs the exit face to

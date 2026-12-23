@@ -16,19 +16,32 @@
 
 # %% [markdown]
 # ---
-# title: "The Graetz–Nusselt problem: the constants Graetz could not compute"
-# description: "The developing thermal boundary layer in a tube, solved as a 2-D PDE, and the two amplitudes Graetz declared out of reach and calibrated out of his own apparatus instead."
+# title: "The Graetz–Nusselt problem: the constants Graetz calibrated instead of computing"
+# description: "Graetz fitted two constants of his 1882 series to his own runs instead of calculating them. Calculated, and with nothing fitted, they leave three of his runs disagreeing on the conductivity: the apparatus did not behave as the model says."
 # categories: [sec:A, struct:S6, tier:T0, data:tier1, phase:liquid]
 # date: 2026-08-05
 # ---
 #
-# # The Graetz–Nusselt problem: the constants Graetz could not compute
+# # The Graetz–Nusselt problem: the constants Graetz calibrated instead of computing
 #
 # **Catalog ID:** `A3.15` · **Structure:** `S6` (2-D PDE) · **Tier:** T0
 #
+# In 1882 Leo Graetz measured the thermal conductivity of liquids from the
+# cooling of a laminar stream in a tube, and fitted two constants of his
+# temperature series to three of his own runs because he had not calculated them.
+# This page calculates them, for a developed laminar profile, constant properties
+# and a wall at the temperature of the cooling water, so that nothing is left to
+# fit. The three runs then give conductivities that differ by 15.6 % between the
+# lowest and the highest flow, and his mean for water falls by 21.6 %. **So the
+# apparatus did not behave as the model says, and the fitted constants hid it.** A
+# warm water layer on the outside of the tube, which Graetz saw, would bring his
+# water runs at different flows into line but not his alcohol runs, and it would
+# put water 15 % above his value: a candidate, not a diagnosis.
+#
 # Leo Graetz did not set out to found a branch of convective heat transfer. He was
 # trying to measure the thermal conductivity of liquids, and the problem now named
-# after him is the calculation he needed in order to read his own instrument.
+# after him and Wilhelm Nusselt is the calculation he needed in order to read his
+# own instrument.
 #
 # The calculation stopped one step short. He obtained the eigenvalues, and then
 # wrote that the *amplitudes* multiplying them would need "an exhaustive
@@ -36,8 +49,7 @@
 # so for physical purposes he determined them **experimentally, as constants of the
 # apparatus**.
 #
-# This page computes them, and then asks what that does to his measurements. The
-# answer is not the one the framing suggests.
+# This page computes them, and then asks what that does to his measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -72,11 +84,11 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.interpolate import CubicSpline
-from scipy.optimize import brentq, fsolve
+from scipy.optimize import brentq, fsolve, minimize_scalar
 from scipy.special import jn_zeros
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (GraetzTube, decay, V_profile, eigen, amplitudes,  # this page's model.py
-                   series_coeffs, theta_series, invert)
+                   film_modes, series_coeffs, theta_series, invert)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -263,8 +275,9 @@ def solve2d(**kw):
 # **Read the sidecars before using either file.** They record: three rows flagged
 # because the fit that uses them has zero degrees of freedom; the internal
 # consistency checks (`T = (T₁+U)/2`, `k = c·(k/c)`) and the one liquid that fails
-# the second; and three printed defects in the constants file. No other page's
-# dataset is loaded.
+# the second; the runs whose printed $k/c$ does not follow from their own printed
+# temperatures; and the printed defects and the one damaged digit in the
+# constants file. No other page's dataset is loaded.
 
 # %%
 obs = load_data("graetz-1882-observations.csv", page=PAGE)
@@ -501,13 +514,13 @@ print(f"  p_1  from the far-field decay   {P1_2D:.6f}")
 print(f"  asymptotic Nu = mu_1^2/2        {MU1_2D**2/2:.4f}")
 print(f"  Graetz's printed mu_1           {C['graetz_root_mu1']}")
 print(f"  Graetz's fitted p_1             {C['p1_working_formula']}   <-- the "
-      "constant he could not compute")
+      "constant he calibrated instead of computing")
 
 # %% [markdown]
 # ## Validation
 #
 # Seven checks and a defect-injection table. Two are against constants Graetz
-# prints, two against limits he never had, one is the arithmetic of his own
+# prints, two against limits he did not write down, one is the arithmetic of his own
 # calibration re-run, one is the claim he makes about axial conduction, and one is
 # grid refinement on both axes and in the inlet region separately, followed by
 # §3b, which splits the agreement at the published grid into its two error
@@ -519,14 +532,19 @@ print(f"  Graetz's fitted p_1             {C['p1_working_formula']}   <-- the "
 #    the ODE. Setting x = mu collapses it to a polynomial in mu^2, which is what
 #    he prints. Nothing here touches the pymrm solve.
 exact_poly = series_coeffs()
+# The leading digit of the mu^10 coefficient is damaged on the scan. The constants
+# file holds the reading 9, which this page uses, for the reasons printed below; the
+# other reading of the digit, 3, is a constant of the code.
+MU10_READ_9 = C["series_coeff_mu10"]
+MU10_READ_3 = 3.4938e-9
 printed_poly = [1.0, -C["series_coeff_mu2"], C["series_coeff_mu4"],
                 -C["series_coeff_mu6"], C["series_coeff_mu8"],
-                -C["series_coeff_mu10"]]
+                -MU10_READ_9]
 
 
-def poly_errors(exact):
+def poly_errors(exact, poly=printed_poly):
     """Relative error of each printed coefficient against ``exact``."""
-    return np.array([abs(printed_poly[k] / exact[k] - 1) if exact[k] else 0.0
+    return np.array([abs(poly[k] / exact[k] - 1) if exact[k] else 0.0
                      for k in range(6)])
 
 
@@ -544,28 +562,45 @@ N_EXACT_COEF = claims.count("series_coeffs_right_to_printed_digits", poly_err[1:
 print(f"   {N_EXACT_COEF} of the 5 printed coefficients are exact to every digit he "
       "prints (the mu^0 term is 1),")
 print("   which is a strong check on the page-image reading: the text layer gives 0.1575")
-print("   for the 0.1875 above. The last two are arithmetic slips of his: "
-      f"{(printed_poly[4] / exact_poly[4] - 1) * 100:+.2f} % and a")
-print(f"   factor of {1/(printed_poly[5]/exact_poly[5]):.2f}.")
+print("   for the 0.1875 above. The last two are slightly wrong: "
+      f"{(printed_poly[4] / exact_poly[4] - 1) * 100:+.2f} % and "
+      f"{(printed_poly[5] / exact_poly[5] - 1) * 100:+.1f} %.")
 claims.value("series_coeff_mu8_printed_err", poly_err[4], rtol=1e-3)
-claims.value("series_coeff_mu10_printed_err", poly_err[5], rtol=1e-3)
+claims.value("series_coeff_mu10_printed_err", poly_err[5], rtol=1e-3,
+             note="with the damaged digit read as 9")
 
-# The one glyph on the page that had to be argued rather than simply read. The
-# factor-of-2.65 claim turns on it, so state what the alternative would give.
-MU10_ALT = -9.4938e-9            # the same digits with the broken group read as 9
-MU10_ALT_ERR = abs(MU10_ALT / exact_poly[5] - 1)
-print("\n   ONE CAVEAT ON THE READING, because a headline number turns on it.")
-print("   The third digit-group of the mu^10 coefficient is a BROKEN GLYPH on the")
-print("   300 dpi bitmap. Magnified 16x it has an open left side, two left-hand")
-print("   terminals and no closed upper bowl, so it is a 3 and the coefficient is")
-print(f"   {printed_poly[5]:.4e}, which is the factor of "
-      f"{1/(printed_poly[5]/exact_poly[5]):.2f} above. Had it been a 9:")
-print(f"     read as 3 (taken here) {printed_poly[5]:12.4e}   "
-      f"rel err {poly_err[5]:.3f}   <-- factor {1/(printed_poly[5]/exact_poly[5]):.2f}")
-print(f"     read as 9 (rejected)   {MU10_ALT:12.4e}   "
-      f"rel err {MU10_ALT_ERR:.3f}   <-- {MU10_ALT_ERR*100:.1f} %, an ordinary rounding slip")
-print("   So the mu^8 slip stands whatever this glyph is, but the mu^10 FACTOR")
-print("   rests on one damaged character read at 16x. The sidecar records it.")
+
+# %%
+# 1b. The damaged digit of the mu^10 coefficient. The scan alone leaves the choice
+#     between a 3 and a 9; his own printed root and the exact coefficient make it.
+def first_root(c10):
+    """First root mu of his printed polynomial with ``c10`` as mu^10 coefficient."""
+    p = np.array(printed_poly[:5] + [-c10])
+    return brentq(lambda m: float(np.polyval(p[::-1], m * m)), 2.5, 2.9, xtol=1e-14)
+
+
+def exact_mu10(**kw):
+    """The exact coefficient of mu^10, as a positive number."""
+    return -series_coeffs(**kw)[5]
+
+
+MU10_EXACT = exact_mu10()
+MU10_ERR_3 = abs(MU10_READ_3 / MU10_EXACT - 1)
+ROOT_9, ROOT_3 = first_root(MU10_READ_9), first_root(MU10_READ_3)
+print("1b. The leading digit of the mu^10 coefficient is damaged on the 300 dpi scan.")
+print("    What remains of it could be a 3 or a 9; the data sidecar describes the ink.")
+print(f"    exact coefficient (rational recurrence): {MU10_EXACT:.6e}")
+print(f"    {'reading':>9}{'coefficient':>14}{'off exact by':>14}"
+      f"{'first root of his polynomial':>31}")
+for lab_, c_, rt_ in (("9", MU10_READ_9, ROOT_9), ("3", MU10_READ_3, ROOT_3)):
+    print(f"    {lab_:>9}{c_:14.4e}{abs(c_ / MU10_EXACT - 1) * 100:12.1f} %{rt_:31.5f}")
+print(f"    He prints the root {C['graetz_root_mu1']}. Only the 9 gives it to within one unit of")
+print("    its last digit, and only the 9 is close to the exact coefficient. So the digit")
+print("    is read as a 9, and the coefficient is a small slip like that of mu^8.")
+claims.value("series_coeff_mu10_exact", MU10_EXACT, rtol=1e-6)
+claims.value("series_coeff_mu10_err_if_read_3", MU10_ERR_3, rtol=1e-3)
+claims.value("poly_root_mu1_read_9", ROOT_9, rtol=1e-5)
+claims.value("poly_root_mu1_read_3", ROOT_3, rtol=1e-5)
 
 # %%
 # 2. The eigenvalues. His mu_1 is excellent and his mu_2 is not, and the reason
@@ -587,10 +622,11 @@ print(f"   mu_2  printed {C['graetz_root_mu2']:<9.2f} exact {MU[1]:.6f}"
       f"   rel {mu2_err:.2e}   <-- {mu2_err*100:.1f} % low")
 print(f"   his own 10th-order polynomial has positive roots at "
       f"{np.array2string(roots_printed, precision=4)},")
-print(f"   and with the coefficients CORRECTED it has "
-      f"{np.array2string(roots_exact_t, precision=4)}. So the series can place")
-print("   mu_1 to four figures and cannot place mu_2 at all: the 6.50 he prints")
-print("   comes from neither polynomial, and truncation, not arithmetic, is why.")
+print(f"   and with the exact coefficients it has "
+      f"{np.array2string(roots_exact_t, precision=4)}. So the series, cut off at mu^10,")
+print("   places mu_1 to four figures and has no second positive root at all. The 6.50 he")
+print("   prints comes from neither polynomial. Cutting the series off is why, not the two")
+print("   slips in its coefficients: the exact coefficients do no better.")
 claims.value("mu1_printed_rel_err", mu1_err, rtol=0.01)
 claims.value("mu2_printed_rel_err", mu2_err, rtol=1e-3)
 print("\n   plug-flow zeros he prints (p. 83), against J_0:")
@@ -834,7 +870,16 @@ print("   from x = 1e-8 and 1e-7, the sampled points, and the grid together) is 
 print("   converged on this ladder, and its cause is not separated here.")
 print(f"\n   and the other end: asymptotic Nu = mu_1^2/2 = {MU[0]**2/2:.5f},")
 print("   the value every heat-transfer text prints for a tube at constant")
-print("   wall temperature.")
+print("   wall temperature. It follows from his own first root: "
+      f"{C['graetz_root_mu1']}^2/2 = {C['graetz_root_mu1']**2/2:.4f}.")
+
+
+def nu_inf(mu1):
+    """Asymptotic Nusselt number on the tube diameter, from the first root."""
+    return mu1 ** 2 / 2
+
+
+claims.value("nu_infinity_from_printed_mu1", nu_inf(C["graetz_root_mu1"]), rtol=1e-4)
 claims.value("leveque_const_rel_err", LEVEQUE_ERR)
 claims.bound("leveque_order", LEV_ORDER, min=1.8, max=2.2, basis="theory",
              note="successive differences, rungs 200 to 800")
@@ -893,11 +938,15 @@ print("6. The exponent printed in his working formula for k (p. 90)")
 print(f"   {'mu_1 used':>28}{'mean |dev| from his k/c column':>34}")
 
 
+def own_kc(m1):
+    """k/c of every run by his formula with (m1, his mu_2, his p_i)."""
+    return np.array([invert(t, l, G, np.array([m1, GMU[1]]), GP)
+                     for t, l, G in zip(obs.theta, obs.tube_length_cm, obs.mass_flow_g_min)])
+
+
 def formula_dev(m1):
-    """Mean |k/c inverted with (m1, his mu_2, his p_i) / his k/c column - 1|."""
-    kc = np.array([invert(t, l, G, np.array([m1, GMU[1]]), GP)
-                   for t, l, G in zip(obs.theta, obs.tube_length_cm, obs.mass_flow_g_min)])
-    return float(np.mean(np.abs(kc / obs.k_over_c_printed - 1)))
+    """Mean |own_kc(m1) / his k/c column - 1|."""
+    return float(np.mean(np.abs(own_kc(m1) / obs.k_over_c_printed - 1)))
 
 
 MISPRINT = {}
@@ -918,6 +967,17 @@ print(f"   brass-wall-corrected Bessel root {PGAP} pages earlier "
 print(f"   against p. {PAGE_OF['mu1_working_formula']}), a plausible "
       "compositor's substitution, but the data,")
 print("   not the guess, settle it.")
+OWN_KC = own_kc(C["graetz_root_mu1"])
+OWN_DEV = OWN_KC / obs.k_over_c_printed.values - 1
+N_ODD = claims.count("runs_kc_off_own_formula", np.abs(OWN_DEV), 0.01, min_margin=0.1,
+                     note="runs whose printed k/c is more than 1 % from his own formula")
+print(f"\n   The mean hides {N_ODD} runs whose printed k/c does not follow from their own printed")
+print("   temperatures and flow (his formula over his column, minus 1):")
+for i in np.nonzero(np.abs(OWN_DEV) > 0.01)[0]:
+    print(f"     {obs.liquid[i]:8s} head {obs.pressure_head[i]:4s} T_1 = {obs.T_in_C[i]:5.2f} C  "
+          f"{OWN_DEV[i]*100:+5.1f} %")
+print(f"   The other {len(obs) - N_ODD} agree within "
+      f"{np.abs(OWN_DEV)[np.abs(OWN_DEV) <= 0.01].max()*100:.1f} %.")
 claims.value("formula_reproduces_kc_mean_dev", FORMULA_DEV, rtol=0.01)
 claims.value("formula_misprint_kc_mean_dev", MISPRINT[C["mu1_working_formula"]], rtol=0.01)
 
@@ -1055,13 +1115,37 @@ EXPO = flow_exponents(HEADS)
 for liq, hs, n_ in EXPO:
     print(f"   {liq:12s}{hs:>12}{n_:28.2f}")
 EXPO_MEAN = float(np.mean([e[2] for e in EXPO]))
-print(f"   mean exponent {EXPO_MEAN:.2f} (Poiseuille would give 1, fully")
-print("   turbulent pipe flow about 0.5). The flow is laminar, so the Poiseuille")
-print("   PROFILE is the right family, but this says nothing about whether it is")
-print("   fully DEVELOPED over the tube, which is a separate question the paper")
-print("   gives no way to answer: it would need the viscosity, which he does not")
-print("   print, and the entrance length is what a developing profile turns on.")
+_ex = [e[2] for e in EXPO]
+print(f"   exponents {min(_ex):.2f} to {max(_ex):.2f}, mean {EXPO_MEAN:.2f}: roughly proportional")
+print("   to head (Poiseuille would give 1, fully turbulent pipe flow about 0.5). The")
+print("   flow is laminar, so the Poiseuille PROFILE is the right family. Whether it is")
+print("   DEVELOPED over the tube is a separate question, answered next.")
 claims.value("flow_vs_head_exponent_mean", EXPO_MEAN, rtol=0.01)
+
+# 7c. The laminar entrance length, 0.05 Re D = 0.2 G/(pi mu): the diameter drops
+#     out. It needs a viscosity, which he does not print. The value is not from the
+#     paper: water near 30 C, 0.8 mPa s.
+MU_WATER = 0.8e-2            # g/(cm s), i.e. 0.8 mPa s
+
+
+def entrance_length(head, mu=MU_WATER):
+    """Mean entrance length (cm) of his water runs at one pressure head."""
+    g = wat[wat.pressure_head == head].mass_flow_g_min.mean() / 60.0      # g/s
+    return 0.2 * g / (np.pi * mu)
+
+
+LENT = {h: entrance_length(h) for h in ("I", "II", "III")}
+print(f"\n7c. Entrance length of the water runs, 0.2 G/(pi mu) at {MU_WATER*100:.1f} mPa s "
+      "(not from the paper)")
+print("   " + ", ".join(f"head {h}: {v:.1f} cm" for h, v in LENT.items())
+      + f"; the tube is {row_slow.tube_length_cm:.1f} cm long.")
+print("   So at the upper head the profile is still developing over about half the tube.")
+print("   That does not explain the spread of 8f. A developing profile is flatter and")
+print("   cools the liquid more, so an inversion that assumes Poiseuille flow gives too")
+print("   high a k/c, most of all at head I. Head I already gives the lowest value, so")
+print("   correcting for it would widen the spread, as the plug-flow row of 8f shows.")
+claims.value("entrance_length_water_head_I", LENT["I"], rtol=0.01, unit="cm")
+claims.value("entrance_length_water_head_III", LENT["III"], rtol=0.01, unit="cm")
 
 # %% [markdown]
 # ### 8. Defect injection: what each published number moves for
@@ -1139,6 +1223,8 @@ brk("eigen(weight=1): plug flow", "mu1_printed_rel_err",
     abs(C["graetz_root_mu1"] / _mu_plug[0] - 1))
 brk("eigen(weight=1): plug flow", "mu2_printed_rel_err",
     abs(C["graetz_root_mu2"] / _mu_plug[1] - 1))
+brk("the root printed on p. 90", "nu_infinity_from_printed_mu1",
+    nu_inf(C["mu1_working_formula"]))
 brk("p_1 of the area mean", "p1_cup", P_AREA[0])
 brk("p_2 of the area mean", "p2_cup", P_AREA[1])
 brk("amplitudes(n=401)", "amplitude_quadrature_identity", amplitudes(MU[:3], n=401)[2].max())
@@ -1182,6 +1268,12 @@ for k in range(4):
 print(f"    and the first root moves {MU[0]:.5f} -> {positive_roots(bp)[0]:.5f}, the "
       f"J_0 zero {SIGMA[0]:.5f}.")
 _pe_b = poly_errors(bp)
+brk("series_coeffs(weight_term=False)", "series_coeff_mu10_exact",
+    exact_mu10(weight_term=False))
+brk("series_coeffs(weight_term=False)", "series_coeff_mu10_err_if_read_3",
+    abs(MU10_READ_3 / exact_mu10(weight_term=False) - 1))
+brk("first_root with the digit read as 3", "poly_root_mu1_read_9", first_root(MU10_READ_3))
+brk("first_root with the digit read as 9", "poly_root_mu1_read_3", first_root(MU10_READ_9))
 brk("series_coeffs(weight_term=False)", "series_coeff_mu8_printed_err", _pe_b[4])
 brk("series_coeffs(weight_term=False)", "series_coeff_mu10_printed_err", _pe_b[5])
 brk("series_coeffs(weight_term=False)", "series_coeffs_right_to_printed_digits",
@@ -1212,6 +1304,8 @@ brk(f"mu_1 = {C['mu1_working_formula']} (the printed exponent)",
     "formula_reproduces_kc_mean_dev", MISPRINT[C["mu1_working_formula"]])
 brk(f"mu_1 = {C['graetz_root_mu1']} (his p. 87 root)", "formula_misprint_kc_mean_dev",
     FORMULA_DEV)
+brk(f"mu_1 = {C['mu1_working_formula']} (the printed exponent)", "runs_kc_off_own_formula",
+    int(np.sum(np.abs(own_kc(C["mu1_working_formula"]) / obs.k_over_c_printed - 1) > 0.01)))
 brk("T_mean taken as T_in", "T_mean_rows_within_0p02", int((mean_T_check(obs.T_in_C) < 0.02).sum()))
 brk("fastest water run instead of the slowest", "axial_conduction_rel_effect",
     axial_effect(row_fast)[-1])
@@ -1221,6 +1315,9 @@ brk("perturbation projected against s ds (area weight)", "axial_pert_rel_gap",
     abs(C_OBS[(600, 128, C_XMAX)] / c_pred(lambda s: 1.0 + 0.0 * s) - 1))
 brk("Pe fits extended to the outlet x = X", "axial_pert_rel_gap",
     abs(C_OBS[(600, 128, None)] / C_PRED - 1))
+for _h in ("I", "III"):
+    brk("viscosity of water at 10 C (1.3 mPa s)", f"entrance_length_water_head_{_h}",
+        entrance_length(_h, mu=1.3e-2))
 brk("heads I and III interchanged", "flow_vs_head_exponent_mean",
     np.mean([e[2] for e in flow_exponents({"I": HEADS["III"], "II": HEADS["II"],
                                            "III": HEADS["I"]})]))
@@ -1371,7 +1468,9 @@ for lab, kw in (
         ("E1,E2 half-division, 5 obs (narrow)", {}),
         (f"+ E3, the {div_bath} K bath thermometer (p. 82)", dict(e3=True)),
         ("+ E3 + 1 % on the weighed-and-timed mass", dict(e3=True, mass_pct=1.0)),
-        ("+ E3, and no sqrt(5) averaging at all", dict(e3=True, average=False))):
+        ("+ E3, and no sqrt(5) averaging at all", dict(e3=True, average=False)),
+        ("+ E3 + 1 % on the mass, and no averaging", dict(e3=True, mass_pct=1.0,
+                                                          average=False))):
     sg = sigma_spread(**kw)
     BUDGET[lab] = sg
     print(f"      {lab:52s}{sg*100:7.2f} %{SPREAD_EXACT/sg:11.1f} sigma")
@@ -1379,9 +1478,28 @@ SIG_SPREAD_WIDE = max(BUDGET.values())
 print(f"    E3's {div_bath} K division is in this page's own constants file; the mass")
 print("    flow, a weighing over a timed minute (p. 82), is a source of its own. So")
 print(f"    the honest headline is a RANGE: {SPREAD_EXACT/SIG_SPREAD:.0f} sigma on his "
-      f"stated thermometry down to {SPREAD_EXACT/SIG_SPREAD_WIDE:.0f} sigma")
-print("    on the widest budget that can be built from what the paper says. The")
-print("    conclusion survives all of them, and the narrow budget is the optimistic end.")
+      f"stated thermometry down to {SPREAD_EXACT/SIG_SPREAD_WIDE:.1f} sigma")
+print("    with every term of this table at once. The conclusion survives all of them, and")
+print("    the narrow budget is the optimistic end.")
+
+
+def repeat_scatter(mus, ps, min_runs=3):
+    """Standard deviation over mean of k/c within one liquid and head, in repeats."""
+    out = {}
+    for (liq, h), g in obs[obs.calibration_row == 0].groupby(["liquid", "pressure_head"],
+                                                            sort=False):
+        if len(g) >= min_runs:
+            kc = np.array([invert(r.theta, r.tube_length_cm, r.mass_flow_g_min, mus, ps)
+                           for _, r in g.iterrows()])
+            out[(liq, h)] = float(kc.std(ddof=1) / kc.mean())
+    return out
+
+
+REP = repeat_scatter(MU, P_CUP)
+print("    All of this is READING error only. Repeat runs of one liquid at one head scatter")
+print("    as well (standard deviation of k/c, part of it the change of temperature):")
+print("      " + ", ".join(f"{l} {h} {v*100:.1f} %" for (l, h), v in REP.items()))
+claims.value("repeat_run_scatter_largest", max(REP.values()), rtol=0.01)
 print("    NOTE WHAT THE ROWS BELOW CANNOT DO. They only make an ASSUMED source")
 print("    coarser. No coarsening row can ADD a source, so a break table of this")
 print("    shape cannot detect the understatement above, which is why the omissions")
@@ -1402,7 +1520,9 @@ for scale, avg, lab in (
 brk("sigma_spread(coarsen=10)", "kc_spread_thermometry_sigma", sigma_spread(coarsen=10.0))
 brk("sigma_spread(coarsen=10)", "kc_spread_significance",
     SPREAD_EXACT / sigma_spread(coarsen=10.0))
-_w10 = sigma_spread(coarsen=10.0, e3=True, average=False)
+_w10 = sigma_spread(coarsen=10.0, e3=True, mass_pct=1.0, average=False)
+brk("plug-flow constants in the inversion", "repeat_run_scatter_largest",
+    max(repeat_scatter(SIGMA * np.sqrt(2.0), P_PLUG).values()))
 brk("widest budget with coarsen=10", "kc_spread_thermometry_sigma_wide", _w10)
 brk("widest budget with coarsen=10", "kc_spread_significance_wide", SPREAD_EXACT / _w10)
 print(f"    The 1-degree rows are a STRAWMAN, printed only to bound the table: p. 82")
@@ -1413,10 +1533,10 @@ print("    temperatures to 0.01 K. On the last row the spread would sit at "
 print("    the threshold of insignificance; if that row were the truth the page would")
 print("    have no result. It is not, and the reason is p. 82, not the arithmetic.")
 print("    What actually carries the conclusion is not sigma at all:")
-print("      (i)  the spread is MONOTONE in flow rate (8f, low flow -> high k/c),")
-print("           which reading noise has no reason to be; and")
-print("      (ii) it reproduces OUT OF SAMPLE on liquids and runs that were never")
-print("           fitted: see 8h, which is the stronger of the two.")
+print("      (i)  the three starred runs, each a mean of five, fall in order of flow rate")
+print("           (8f, low flow -> high k/c); and")
+print("      (ii) liquids and runs that were never fitted show the same excess at the")
+print("           lowest head: see 8h, which also says how few runs that rests on.")
 
 print("\n    head_I_over_III_amplification: a property of the inversion, so it")
 print("    changes with the constants inverted through:")
@@ -1438,9 +1558,9 @@ for lab, mus, ps, half in (("computed p_i, 10 terms", MU, P_CUP, 2.0),
                            ("computed p_i, 1 term", MU[:1], P_CUP[:1], 2.0)):
     HEAD_RATIO[lab] = head_ratio(mus, ps, half)
     print(f"      {lab:40s} head I / head III = {HEAD_RATIO[lab]:5.2f}")
-print("    The conclusion (head I is the worst-conditioned, not the best) is the")
-print("    same whichever constants are used, which is why it survives the")
-print("    disagreement the rest of this page is about.")
+print("    That head I is the worst-conditioned is the same whichever constants are used,")
+print("    his own fitted formula included. This is the ratio for one RELATIVE error in")
+print("    theta; the cost of one thermometer error in kelvin is in the last table.")
 
 # %% [markdown]
 # ### 8h. The out-of-sample test, the one Graetz sets himself
@@ -1454,14 +1574,13 @@ print("    disagreement the rest of this page is about.")
 #
 # So run it. For each liquid measured at more than one head, invert every run and
 # compare the head-to-head means, with his fitted constants and with the computed
-# ones. **Apart from the three starred rows, none of the runs was fitted to
-# anything** (the cell prints the count).
+# ones. The lowest head carries the result, and it has few runs: the cell prints how
+# many, and what is left when only the upper and middle heads are compared.
 
 # %%
 print("8h. His own consistency test, run on every liquid he measured at more")
 print("    than one pressure head. Spread = (max - min)/mean of the per-head mean")
-print(f"    k/c. The three starred rows are 3 of the {len(obs)}; everything else is out of")
-print("    sample.")
+print(f"    k/c. The three starred rows are 3 of the {len(obs)}, and were fitted.")
 print(f"    {'liquid':12s}{'runs':>6}{'heads':>12}"
       f"{'spread, his fitted p_i':>24}{'spread, computed p_i':>22}")
 
@@ -1500,49 +1619,242 @@ for liq, g in obs.groupby("liquid", sort=False):
     OOS[liq] = (oos_spread(g, GMU, GP), oos_spread(g, MU, P_CUP))
     print(f"    {liq:12s}{len(g):6d}{heads:>12}"
           f"{OOS[liq][0]*100:23.1f} %{OOS[liq][1]*100:21.1f} %")
-N_UNFITTED = len(obs) - len(CAL)
 print(f"\n    With his fitted constants the test passes, as he says it does: "
       f"{max(v[0] for v in OOS.values())*100:.1f} % at")
-print("    worst. With the computed constants it fails on every liquid that has "
+print("    worst. With the computed constants it fails on the three liquids measured at "
       "three")
 print(f"    heads: water {OOS['water'][1]*100:.1f} %, alcohol "
-      f"{OOS['alcohol'][1]*100:.1f} %, and all {len(obs[obs.liquid=='cuso4'])} "
-      f"copper-sulfate rows")
-print(f"    {OOS['cuso4'][1]*100:.1f} %, against {OOS['water'][0]*100:.1f} %, "
-      f"{OOS['alcohol'][0]*100:.1f} % and {OOS['cuso4'][0]*100:.1f} % with his. "
-      "The two-head")
-print("    liquids span a much smaller flow range and separate the two routes much")
-print("    less, which is itself the right direction.")
+      f"{OOS['alcohol'][1]*100:.1f} %, copper sulfate {OOS['cuso4'][1]*100:.1f} %, against "
+      f"{OOS['water'][0]*100:.1f} %,")
+print(f"    {OOS['alcohol'][0]*100:.1f} % and {OOS['cuso4'][0]*100:.1f} % with his.")
+
+
+def runs_at(head, fitted=None):
+    """Runs at one head: all of them, or only the fitted or the never fitted ones."""
+    g = obs[obs.pressure_head == head]
+    return len(g) if fitted is None else int((g.calibration_row == int(fitted)).sum())
+
+
+N_LOW, N_LOW_FREE = runs_at("III"), runs_at("III", fitted=False)
+_low = obs[obs.pressure_head == "III"].groupby("liquid", sort=False).size()
+print(f"\n    HOW MUCH DATA THAT IS. The spread rests on the lowest head, III, with {N_LOW} runs in")
+print("    all: " + ", ".join(f"{l} {n}" for l, n in _low.items())
+      + f". {N_LOW_FREE} of the {N_LOW} were never fitted.")
+
+
+def upper_heads_gap(mus, ps):
+    """k/c at head II over head I, minus 1, per liquid measured at both."""
+    out = {}
+    for liq, g in obs.groupby("liquid", sort=False):
+        m_ = head_means(g, mus, ps)
+        if {"I", "II"} <= set(m_.index):
+            out[liq] = m_["II"] / m_["I"] - 1
+    return out
+
+
+GAP21, GAP21_FIT = upper_heads_gap(MU, P_CUP), upper_heads_gap(GMU, GP)
+print("    Between the upper and the middle head alone the middle one is higher by")
+print("      " + ", ".join(f"{l} {v*100:+.1f} %" for l, v in GAP21.items()))
+print("    so for alcohol the sign is reversed: k/c does not fall steadily with flow rate")
+print("    on every liquid.")
+N_GAP = claims.count("liquids_middle_head_above_upper", list(GAP21.values()), 0.0,
+                     min_margin=1e-3, relative=False,
+                     note="k/c at head II over head I, minus 1, per liquid; computed constants")
+claims.value("kc_middle_over_upper_head_largest", max(GAP21.values()), rtol=0.01)
+claims.value("kc_middle_over_upper_head_alcohol", GAP21["alcohol"], rtol=0.01)
+brk("his fitted constants", "liquids_middle_head_above_upper",
+    int(np.sum(np.array(list(GAP21_FIT.values())) > 0)))
+brk("his fitted constants", "kc_middle_over_upper_head_largest", max(GAP21_FIT.values()))
+brk("his fitted constants", "kc_middle_over_upper_head_alcohol", GAP21_FIT["alcohol"])
 LEAD = lowest_head_lead(MU, P_CUP)
 N_LEAD = claims.count("liquids_lowest_head_highest_kc", LEAD, 0.0, min_margin=1e-3,
                       relative=False, note="k/c at the lowest head over the next highest, "
                       "minus 1, per multi-head liquid; computed constants")
-print(f"\n    And the direction is the same every time: in {N_LEAD} of the {len(LEAD)} "
-      "liquids measured at")
-print("    more than one head the lowest head gives the highest k/c (with his fitted")
-print(f"    constants in {int(np.sum(lowest_head_lead(GMU, GP) > 0))}). Reading noise has "
-      "no reason to do that on every liquid at")
-print(f"    once, and this is not the fitted rows: {N_UNFITTED} of the "
-      f"{len(obs)} were never fitted.")
+print(f"\n    The lowest head a liquid was measured at gives its highest k/c in {N_LEAD} of the "
+      f"{len(LEAD)} liquids")
+print(f"    (with his fitted constants in {int(np.sum(lowest_head_lead(GMU, GP) > 0))}). For two "
+      "of them that lowest head is the middle one,")
+print(f"    and the smallest lead, {LEAD.min()*100:.1f} %, is below the reading error of a single run")
+print("    at the upper head, so that liquid is no evidence.")
 brk("his fitted constants", "liquids_lowest_head_highest_kc",
     int(np.sum(lowest_head_lead(GMU, GP) > 0)))
-print("    This is the strongest evidence on the page that the 8f disagreement is")
-print("    real, and it is stronger than any sigma in 8g, because it needs no error")
-print("    model at all.")
+claims.exact("runs_at_lowest_head", N_LOW, note="all liquids, head III")
+claims.exact("runs_at_lowest_head_never_fitted", N_LOW_FREE, note="head III, not starred")
+brk("runs_at('I')", "runs_at_lowest_head", runs_at("I"))
+brk("runs_at('I')", "runs_at_lowest_head_never_fitted", runs_at("I", fitted=False))
+
+
+def n_low_free_consistent(dev):
+    """Never-fitted runs at head III whose printed k/c follows his formula within 1 %."""
+    g = obs.pressure_head.values == "III"
+    free = obs.calibration_row.values == 0
+    return int(np.sum(g & free & (np.abs(dev) <= 0.01)))
+
+
+N_LOW_FREE_OK = n_low_free_consistent(OWN_DEV)
+print(f"    Of those {N_LOW_FREE}, {N_LOW_FREE_OK} follow his own formula within 1 %.")
+claims.exact("runs_at_lowest_head_never_fitted_consistent", N_LOW_FREE_OK,
+             note="head III, not starred, printed k/c within 1 % of his formula")
+brk(f"mu_1 = {C['mu1_working_formula']} (the printed exponent)",
+    "runs_at_lowest_head_never_fitted_consistent",
+    n_low_free_consistent(own_kc(C["mu1_working_formula"]) / obs.k_over_c_printed.values - 1))
+
+# one of those rows contradicts itself
+_c3 = obs[(obs.liquid == "cuso4") & (obs.pressure_head == "III") & (obs.calibration_row == 0)]
+_r3 = _c3.iloc[0]
+
+
+def cuso4_spread_without(drop):
+    """Copper-sulfate head-to-head spread, computed constants, without the rows ``drop``."""
+    return oos_spread(obs[obs.liquid == "cuso4"].drop(index=drop), MU, P_CUP)
+
+
+CUSO4_LESS = cuso4_spread_without(_c3.index)
+print(f"\n    The unstarred copper-sulfate run at head III contradicts itself: its own")
+print(f"    temperatures and flow give k/c = {OWN_KC[_c3.index[0]]:.4f} by his formula, and he prints "
+      f"{_r3.k_over_c_printed:.4f}.")
+print(f"    Without it copper sulfate spreads by {CUSO4_LESS*100:.1f} % instead of "
+      f"{OOS['cuso4'][1]*100:.1f} %.")
+claims.value("kc_spread_cuso4_without_inconsistent_run", CUSO4_LESS, rtol=0.01)
+brk("the inconsistent run kept", "kc_spread_cuso4_without_inconsistent_run",
+    cuso4_spread_without([]))
 for liq in ("water", "cuso4", "alcohol"):
     claims.value(f"kc_spread_out_of_sample_{liq}", OOS[liq][1], rtol=0.01)
     claims.value(f"kc_spread_out_of_sample_{liq}_fitted", OOS[liq][0], rtol=0.01)
     brk("his fitted constants", f"kc_spread_out_of_sample_{liq}", OOS[liq][0])
     brk("computed constants", f"kc_spread_out_of_sample_{liq}_fitted", OOS[liq][1])
-claims.exact("runs_never_fitted", N_UNFITTED, structural=True,
-             note="rows of the CSV minus the starred calibration rows")
+
+# %% [markdown]
+# ### 8i. One candidate, tested: a film on the outside of the tube
+#
+# Graetz reports that a layer of warmer water formed on the outside of the tube and
+# that he swept it off with a brush (p. 82). What the brush left behind is a film
+# resistance $1/(h_oR)$ in series with the liquid: the wall condition becomes
+# $\partial\theta/\partial s\,/\mathrm{Bi} + \theta = 0$ with
+# $\mathrm{Bi} = h_oR/k$. The film is the same for all liquids, so there is one
+# unknown, $h_oR$, for the whole apparatus. The cell chooses it to make the three
+# starred rows agree as well as they can, and then applies it to all runs. The
+# model is crude on purpose: constant properties, a developed profile and one
+# film coefficient.
+
+# %%
+FILM_E = np.linspace(0.0, 0.4, 41)                     # 1/Bi nodes
+FILM_MU, FILM_P = film_modes(MU, FILM_E)
+_film_mu, _film_p = CubicSpline(FILM_E, FILM_MU), CubicSpline(FILM_E, FILM_P)
+C_LIQ = (obs.k_printed / obs.k_over_c_printed).groupby(obs.liquid).transform("mean").values
+IS_CAL = (obs.calibration_row == 1).values
+
+
+def film_kc(HR, rows=None):
+    """k/c per run with an outside film of conductance ``HR = h_o R`` in cal/(cm min K)."""
+    out = []
+    for i in (range(len(obs)) if rows is None else rows):
+        def f(q):
+            e = min(C_LIQ[i] * q / HR, FILM_E[-1])     # 1/Bi = k/(h_o R)
+            return (theta_series(q, obs.tube_length_cm[i], obs.mass_flow_g_min[i],
+                                 _film_mu(e), _film_p(e)) - obs.theta[i])
+        out.append(brentq(f, 1e-8, 20.0, xtol=1e-13))
+        if C_LIQ[i] * out[-1] / HR >= FILM_E[-1]:
+            raise RuntimeError("1/Bi outside the tabulated range")
+    return np.array(out)
+
+
+def film_results(HR):
+    """Spreads (starred rows, then per multi-head liquid) and the mean k of water."""
+    kc = film_kc(HR)
+    res = {"starred": spread(kc[IS_CAL])}
+    for liq, g in obs.groupby("liquid", sort=False):
+        if g.pressure_head.nunique() > 1:
+            m_ = pd.Series(kc[g.index], index=g.pressure_head.values).groupby(level=0).mean()
+            res[liq] = spread(m_.values)
+    w = (obs.liquid == "water").values
+    res["k_water"] = float(np.mean(kc[w] * C_LIQ[w]))
+    return res
+
+
+_cal_rows = np.nonzero(IS_CAL)[0]
+_fit = minimize_scalar(lambda lh: spread(film_kc(np.exp(lh), _cal_rows)),
+                       bounds=(np.log(0.6), np.log(4.0)), method="bounded",
+                       options={"xatol": 1e-7})
+FILM_HR = float(np.exp(_fit.x))
+FILM, NOFILM = film_results(FILM_HR), film_results(1e9)
+FILM_K_REL = FILM["k_water"] / C["k_water_graetz_30C"] - 1
+print("8i. One film resistance for the whole apparatus, fitted to the three starred rows")
+print(f"    h_o R = {FILM_HR:.2f} cal/(cm min K); 1/Bi for water = {FILM['k_water']/FILM_HR:.2f}")
+print(f"    {'spread of k/c':16s}{'no film':>10}{'with film':>12}")
+for key in ("starred", *OOS):
+    print(f"    {key:16s}{NOFILM[key]*100:8.1f} %{FILM[key]*100:10.1f} %"
+          + ("   <-- fitted" if key == "starred" else ""))
+print(f"    mean k of water {NOFILM['k_water']:10.4f}{FILM['k_water']:12.4f}   "
+      f"({FILM_K_REL*100:+.0f} % from his {C['k_water_graetz_30C']})")
+print("    The water runs were not used in the fit, and their spread almost vanishes. Alcohol")
+print("    hardly improves, sodium chloride gets worse, and k of water ends above his value.")
+print("    So the film is a candidate that fits water, not a diagnosis of the apparatus.")
+claims.value("film_conductance_hoR", FILM_HR, rtol=0.01, unit="cal/(cm min K)")
+claims.value("film_spread_starred", FILM["starred"], rtol=0.02)
+for _l in ("water", "cuso4", "alcohol", "nacl"):
+    claims.value(f"film_spread_{_l}", FILM[_l], rtol=0.02)
+claims.value("film_k_water_over_his", FILM_K_REL, rtol=0.02)
+brk("film_results(HR=1e9): no film", "film_spread_starred", NOFILM["starred"])
+for _l in ("water", "cuso4", "alcohol", "nacl"):
+    brk("film_results(HR=1e9): no film", f"film_spread_{_l}", NOFILM[_l])
+brk("film_results(HR=1e9): no film", "film_k_water_over_his",
+    NOFILM["k_water"] / C["k_water_graetz_30C"] - 1)
+_fit_pair = minimize_scalar(lambda lh: spread(film_kc(np.exp(lh), _cal_rows[:2])),
+                            bounds=(np.log(0.6), np.log(4.0)), method="bounded",
+                            options={"xatol": 1e-7})
+brk("film fitted to the first two starred rows only", "film_conductance_hoR",
+    np.exp(_fit_pair.x))
+
+# %%
+# 8j. The two reuses of GraetzTube that change the wall or the geometry. For a wall
+#     resistance 1/Bi the far field gives Nu = 2/(4/mu_1^2 - 1/Bi) on 2R, with mu_1
+#     from film_modes. For a slab an integral balance gives Nu = (4/3) mu_1^2 on 2R,
+#     so (8/3) mu_1^2 on the hydraulic diameter 4R, with mu_1 from the decay of the
+#     solve's own mean: a balance over the cross-section, not a second solution.
+def far_nusselt(x_at=0.5, **kw):
+    """(nusselt() at x_at, mu_1, p_1) of one solve on 300 x 64 cells."""
+    tube, s_ = solve2d(n_z=300, n_r=64, **kw)
+    xx, nn = tube.nusselt(s_["theta"])
+    return (float(np.interp(x_at, xx, nn)), *decay(s_["x"], s_["cup"]))
+
+
+INV_BI = 0.1
+NU_FILM, MU_FILM, P_FILM = far_nusselt(inv_bi=INV_BI)
+_i = int(np.argmin(abs(FILM_E - INV_BI)))
+NU_FILM_EX = 2.0 / (4.0 / FILM_MU[_i, 0] ** 2 - FILM_E[_i])
+NU_SLAB_2R, MU_SLAB, P_SLAB = far_nusselt(nu_r=0)
+NU_SLAB = 2.0 * NU_SLAB_2R
+FILM_GAP = abs(NU_FILM / NU_FILM_EX - 1)
+SLAB_GAP = abs(NU_SLAB / (8.0 / 3.0 * MU_SLAB ** 2) - 1)
+print("8j. A wall resistance and a slab, far field of the 2-D solve on 300 x 64 cells")
+print(f"    tube, 1/Bi = {INV_BI:g}:  nusselt() {NU_FILM:.4f}, closed form {NU_FILM_EX:.4f}; "
+      f"mu_1 {MU_FILM:.4f} and {FILM_MU[_i, 0]:.4f}, p_1 {P_FILM:.4f} and {FILM_P[_i, 0]:.4f}")
+print(f"    slab:             2 nusselt() {NU_SLAB:.4f} on the hydraulic diameter, balance "
+      f"{8.0/3.0*MU_SLAB**2:.4f}; p_1 {P_SLAB:.4f}")
+claims.value("nusselt_wall_resistance_bi10", NU_FILM, rtol=1e-3)
+claims.bound("nusselt_wall_resistance_gap", FILM_GAP, max=2e-3, basis="chosen",
+             note="nusselt() against the closed form with mu_1 of film_modes; grid error")
+claims.value("nusselt_slab_hydraulic_diameter", NU_SLAB, rtol=1e-3)
+claims.bound("nusselt_slab_balance_gap", SLAB_GAP, max=2e-3, basis="chosen",
+             note="nusselt() against the balance over the slab's cross-section; grid error")
+_nu0, _mu0, _ = far_nusselt()
+brk("inv_bi=0", "nusselt_wall_resistance_bi10", _nu0)
+brk("inv_bi=0", "nusselt_wall_resistance_gap", abs(_nu0 / NU_FILM_EX - 1))
+brk("nu_r=1", "nusselt_slab_hydraulic_diameter", 2.0 * _nu0)
+brk("nu_r=1", "nusselt_slab_balance_gap", abs(2.0 * _nu0 / (8.0 / 3.0 * _mu0 ** 2) - 1))
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# Three things, and the third is not flattering to the exercise.
+# Three things.
 #
-# **1. The constants.** Graetz's $p_i$ are pure numbers: they do not depend on
+# **1. The constants, recomputed.** They are not new. The problem also carries
+# Nusselt's name: Bird, Stewart and Lightfoot (*Transport Phenomena*, 2nd ed.,
+# 2002, p. 382) credit it to Graetz (1883, 1885) and to W. Nusselt, Zeits. Ver.
+# deutsch. Ing. **54**, 1154–1158 (1910), and tabulate the eigenvalues (Table
+# 12D.2). Neither the 1885 nor the 1910 paper was read for this page. New here is
+# putting the constants back into Graetz's own data. The $p_i$ are pure numbers: they do not depend on
 # $R$ at all, contrary to the sentence quoted above, because $R$ scales out of the
 # eigenvalue problem. All ten are computed by the eigenfunction projection. The
 # 2-D finite-volume solve on the pymrm operators, which never forms an
@@ -1551,27 +1863,25 @@ claims.exact("runs_never_fitted", N_UNFITTED, structural=True,
 # the solve's own $\theta_{\text{cup}}(x)$ gives the same spread (§8f). It does
 # not give $p_2$ to $p_{10}$ on its own.
 #
-# **2. Two limits he did not have.** The entrance region and the far field both
-# have closed forms that the eigenfunction series cannot supply: the first
-# because it would need infinitely many terms, the second because it *is* the
-# first term, which he could see but not name. The asymptotic Nusselt number that
-# every heat-transfer text prints is $\mu_1^2/2$.
+# **2. Two limits he did not write down.** The entrance region has a closed form
+# that the eigenfunction series cannot supply, because it would need infinitely
+# many terms. The far field is the first term of his own series: his printed
+# $\mu_1 = 2.7043$ gives $\mu_1^2/2 = 3.6566$, the asymptotic Nusselt number.
 #
 # **3. What happens when his fitted constants are replaced by the computed ones.**
 # His calibration fits three constants to three runs, so its perfect agreement is
 # guaranteed and is not evidence. Substituting the computed amplitudes removes the
-# fit, and the three runs then no longer agree on a single $k/c$. The
-# disagreement is monotone in flow rate, far outside his thermometry on any error
-# budget that can be built from the paper (§8g gives the range, and says what the
-# budget excludes), and, the part that needs no error budget at all, it
-# **reproduces on the runs that were never fitted** (§8h). That last test is
-# Graetz's own, proposed on his page 89.
+# fit, and the three runs then no longer agree on a single $k/c$. For those three
+# runs $k/c$ falls with flow rate, far outside the reading error of his thermometers
+# (§8g gives the range, and says what it excludes). The runs that were never fitted
+# show the same excess at the lowest head (§8h), in the test Graetz himself
+# proposes on his page 89; it rests on few runs, and between the upper and middle
+# heads alone the difference is at most 6.9 %, and for alcohol it has the opposite
+# sign.
 #
-# So the honest verdict runs the other way from the framing: **Graetz's empirical
-# calibration was doing real work, and it was not merely standing in for a
-# calculation he could not do.** It was absorbing a systematic error in the
-# apparatus that his own method could not see, and removing it makes his numbers
-# worse, not better.
+# So **Graetz's empirical calibration did more than stand in for a calculation he
+# had not done.** It absorbed a systematic departure from the model that his own
+# method could not see, and removing it makes his numbers worse, not better.
 #
 # On the pymrm side the page is a plain use of the library: a steady 2-D
 # convection-diffusion problem on `construct_grad`, `construct_div` and
@@ -1582,22 +1892,35 @@ claims.exact("runs_never_fitted", N_UNFITTED, structural=True,
 #
 # ### What this page cannot conclude
 #
-# It does not identify the systematic effect. The spread is real, monotone in
-# flow rate and many times the propagated reading error, but *which* effect it
-# is stays open, and three candidates are worth writing down so the next reader
-# does not have to re-derive them:
+# It does not identify the systematic effect. The spread is real and many times
+# the propagated reading error, but *which* effect it is stays open. Five
+# candidates, two of which have the wrong direction:
 #
-# - **A velocity profile that is not fully developed.** His printed heads and
-#   measured flows put $\dot V$ all but exactly proportional to head (§7b), so the
-#   flow is laminar and Poiseuille is the right family. Whether it is *developed*
-#   over the tube depends on the entrance length, which needs a viscosity the paper
-#   does not print, and settling it needs a momentum solve this page does not do.
-#   Note the direction: the other extreme, plug flow, moves the inferred $k/c$
-#   further *down*, not up (the plug row of §8f), so a flatter profile does not on
-#   its own close the gap.
+# - **A warm water layer on the outside of the tube.** Graetz saw one: "trotzdem
+#   zeigte es sich, dass sich an der Röhre selbst eine Schicht von etwas höherer
+#   Temperatur bildete" (p. 82: *nevertheless a layer of somewhat higher
+#   temperature was found to form on the tube itself*), and he swept it with a
+#   motor-driven brush. A film resistance lowers the apparent $k/c$, most at high
+#   flow, so the trend and the low level both have the right sign. §8i fits one
+#   constant for the whole apparatus to the three starred rows: that removes most
+#   of the spread of the water runs, which were not used in the fit, but little of
+#   that of alcohol, it makes sodium chloride worse, and it puts $k$ of water
+#   above Graetz's value. A candidate, not a diagnosis.
+# - **A viscosity that changes with temperature.** The model takes constant
+#   properties, but the liquid enters warm and the wall is held cold. The colder
+#   layer at the wall is more viscous and moves more slowly, which lowers the heat
+#   transfer and so the apparent $k/c$. That is the right direction for the low
+#   level; its size is not computed here.
+# - **A velocity profile that is not fully developed.** The flow is laminar (§7b),
+#   and with the viscosity of water the profile is still developing over about
+#   half the tube at the upper head (§7c). This is real, but it does not explain
+#   the spread: correcting for it would lower $k/c$ most at the upper head, where
+#   it is already lowest, and so widen the spread (the plug row of §8f).
 # - **Heat exchanged outside the cooled length**, in the corks, or in the glass
 #   tubes carrying the thermometers. Any flow-independent loss weighs more at low
 #   flow, which is the right direction, but the paper gives no dimensions for it.
+#   Removing it would lower the inferred $k/c$ further, and that is already well
+#   below his references for water (the next cell).
 # - **The area-versus-cup mean.** Graetz's page-88 formula integrates over the
 #   cross-section; a collected sample is flow-weighted. §8f shows the two differ
 #   enormously, but the area mean makes the spread *worse*, so this is not the
@@ -1646,14 +1969,15 @@ print(f"   ({abs(C['k_water_lorberg_carried_30C']/C['k_water_graetz_30C']-1)*100
       f"{WATER[3]:.4f},")
 print(f"   {abs(WATER_SHIFT)*100:.0f} % below both, and the agreement he had is gone.")
 _ch = [s[4] for s in summary]
-claims.value("water_k_shift_unfitted", WATER_SHIFT, rtol=0.01)
+claims.value("k_drop_unfitted_water", -WATER_SHIFT, rtol=0.01,
+             note="fall of the mean k of water without the fit")
 claims.value("k_drop_unfitted_least", -max(_ch), rtol=0.01,
              note="smallest fall of a liquid's mean k without the fit")
 claims.value("k_drop_unfitted_most", -min(_ch), rtol=0.01,
              note="largest fall of a liquid's mean k without the fit")
 _chf = [s[4] for s in k_shifts(GMU, GP)]
-brk("his fitted constants", "water_k_shift_unfitted",
-    [s[4] for s in k_shifts(GMU, GP) if s[0] == "water"][0])
+brk("his fitted constants", "k_drop_unfitted_water",
+    [-s[4] for s in k_shifts(GMU, GP) if s[0] == "water"][0])
 brk("his fitted constants", "k_drop_unfitted_least", -max(_chf))
 brk("his fitted constants", "k_drop_unfitted_most", -min(_chf))
 
@@ -1668,26 +1992,44 @@ print("greatest pressure head are superior to the others, because the outflow")
 print("temperature U there comes closest to the inflow temperature T_1.)")
 print(f"\n   {'head':>5}{'runs':>6}{'theta':>9}{'T_1 - U':>10}"
       f"{'|dln(k/c)/dln(theta)|':>23}{'sigma(k/c)':>12}")
+
+
+def reading_error(head, mus=MU, ps=P_CUP, half=2.0):
+    """Mean over the runs of one head of the error in k/c from half a division on E1, E2."""
+    out = []
+    for _, r in obs[obs.pressure_head == head].iterrows():
+        dth = 0.5 * div * np.hypot(1.0, r.theta) / (r.T_in_C - r.T_bath_C)
+        out.append(amplify(r.theta, r.tube_length_cm, r.mass_flow_g_min, mus, ps, half)
+                   * dth / r.theta)
+    return float(np.mean(out))
+
+
+def error_ratio(mus=MU, ps=P_CUP, half=2.0):
+    """The error in k/c at head I over that at head III, for one thermometer error."""
+    return reading_error("I", mus, ps, half) / reading_error("III", mus, ps, half)
+
+
 AMP = {}
 for h, g in obs.groupby("pressure_head"):
     a_ = np.mean([amplify(r.theta, r.tube_length_cm, r.mass_flow_g_min)
                   for _, r in g.iterrows()])
-    dth = 0.5 * div * np.hypot(1.0, g.theta) / (g.T_in_C - g.T_bath_C)
     AMP[h] = a_
     print(f"   {h:>5}{len(g):6d}{g.theta.mean():9.4f}"
           f"{(g.T_in_C-g.T_out_C).mean():10.2f}{a_:23.2f}"
-          f"{np.mean(a_*dth/g.theta)*100:11.1f} %")
+          f"{reading_error(h)*100:11.2f} %")
 _dT = {h: (obs[obs.pressure_head == h].T_in_C - obs[obs.pressure_head == h].T_out_C).mean()
        for h in ("I", "III")}
 print("\n   His reason is sound as far as it goes: at head I the liquid changes")
 print(f"   temperature by {_dT['I']:.1f} K rather than {_dT['III']:.1f} K, so the T at "
       "which k is quoted is")
 print("   better defined, and he is explicitly worried about the temperature")
-print(f"   coefficient. But the inversion amplifies a temperature error by "
-      f"{AMP['I']/AMP['III']:.1f}x")
-print("   more at head I than at head III, and he does not weigh the two. The")
-print("   trade-off is only visible once the inversion is done properly, which")
-print("   needs the amplitudes he did not have.")
+ERR_RATIO = error_ratio()
+print(f"   coefficient. But the same thermometer error costs {ERR_RATIO:.1f} times more in k/c at")
+print("   head I than at head III, and he does not weigh the two. His own fitted formula")
+print(f"   gives {error_ratio(GMU, GP):.1f} as well, so this does not need the computed amplitudes.")
+claims.value("head_I_over_III_kc_error", ERR_RATIO, rtol=0.01)
+brk("plug-flow constants in the inversion", "head_I_over_III_kc_error",
+    error_ratio(SIGMA, P_PLUG, 1.0))
 claims.value("head_I_over_III_amplification", AMP["I"] / AMP["III"], rtol=0.01)
 brk("plug-flow constants in the inversion", "head_I_over_III_amplification",
     HEAD_RATIO["plug flow"])
@@ -1721,9 +2063,16 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 # is about heat. Replace $a^2$ by a diffusivity and it is the Graetz–Nusselt *mass*
 # transfer problem: a wall-coated monolith channel, a membrane tube, a
 # diffusion-limited wall reaction. The switches are the ones you will want: `nu_r`
-# for the geometry, `plug` for the velocity profile, `inv_pe2` for axial
-# dispersion, the two `bc` dictionaries in the constructor for the wall (each with
-# its physical equation in a comment), and `limiter` for the face values.
+# for the geometry (1 a tube, 0 a slab; the cross-section means follow it), `plug`
+# for the velocity profile, `inv_pe2` for axial dispersion, `inv_bi` for the wall
+# and `limiter` for the face values. `inv_bi` is $k/(hR)$ for a film outside the
+# wall or $\mathcal{D}/(k_w R)$ for a first-order wall reaction. `nusselt`
+# subtracts the wall value, so it stays the liquid-side number in both cases. Its
+# length is $2R$; for a slab, multiply by 2 to get the number on the hydraulic
+# diameter. The $x$ of the solver is $a^{2}z/(uR^{2})$ and its $\mathrm{Pe}$ is
+# $uR/a^{2}$, with $u$ the centre velocity: $2\alpha$ in a tube, $\tfrac{3}{2}\alpha$
+# in a slab and $\alpha$ in plug flow, where $\alpha$ is the mean velocity. §8j runs
+# both cases against a closed form.
 #
 # **Solve the limited convection by Newton with `ConvFluxTVD`.** A pure
 # convection-radial-diffusion problem has no physical axial diffusion, so
@@ -1761,10 +2110,9 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 # tested out of sample or not at all. What this page adds is a route that needs no
 # fit, and §8h runs his test with it, on every liquid he measured at more than one
 # pressure head. With his fitted constants it passes, as he says. With the
-# computed ones it fails on all three liquids that span three heads, in the same
-# direction every time, on runs that were never fitted to anything. That is the
-# strongest evidence on this page and it needs no error model at all, which
-# matters, because §8g shows the error model is the part that can be argued with.
+# computed ones it fails on all three liquids that span three heads, always with
+# the highest value at the lowest head. That rests on the few runs at that head,
+# most of them never fitted.
 #
 # **Related pages.** [`A2.3`](../A2.3-taylor-aris-dispersion/) is the gallery's
 # other `S6` page and the other half of this physics: Graetz resolves the radial
@@ -1788,5 +2136,12 @@ for _lit, _name in (("below 1e-10", "newton_vs_deferred_field"),
                     ("below 1e-6", "amplitude_quadrature_identity"),
                     ("below 1e-7", "fit_window_bias_exact_series"),
                     ("below 1e-12", "kc_10_vs_20_modes")):
+    claims.says(_lit, _name)
+# the numbers written in the opening and in "What pymrm adds"
+for _lit, _name in (("15.6 %", "kc_spread_calibration_unfitted"),
+                    ("21.6 %", "k_drop_unfitted_water"),
+                    ("15 %", "film_k_water_over_his"),
+                    ("6.9 %", "kc_middle_over_upper_head_largest"),
+                    ("3.6566", "nu_infinity_from_printed_mu1")):
     claims.says(_lit, _name)
 claims.report();   # the semicolon keeps the notebook from echoing the payload

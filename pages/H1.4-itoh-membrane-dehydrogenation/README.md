@@ -13,32 +13,39 @@ Reproduces Itoh (1987), *A membrane reactor using palladium*, AIChE Journal
 - `data/itoh-1987-stated-values.csv` and its `.meta.yaml`: the stated values
   (tier 2: numbers printed in the paper) with their provenance.
 
-Cyclohexane dehydrogenates over Pt/Al₂O₃ inside a 200 µm palladium tube;
-hydrogen, and only hydrogen, leaves through the wall into an argon purge, so a
-reaction whose equilibrium conversion is 18.7 % <!-- claim: equilibrium_conversion_stated -->
-runs to a measured 99.7 % <!-- claim: conversion_measured -->. The page solves the
-paper's two-channel plug-flow model (Eqs. 1 to 8) as a pymrm finite-volume
-Newton system, lands on the measured conversion with nothing fitted, and then
-measures how much that agreement can actually resolve, which is the part worth
-reading.
+**Taking hydrogen out through a palladium wall lets the dehydrogenation of
+cyclohexane, diluted in argon at 473 K and 1 atm, which stops at 18.7 % <!-- claim: equilibrium_conversion_stated --> conversion in
+an ordinary tube, run to a measured 99.7 % <!-- claim: conversion_measured -->.** Itoh's two-channel plug-flow model, with nothing
+fitted and the equilibrium constant taken from that 18.7 %, gives 99.83 % <!-- claim: conversion_model --> at the
+same point (2.90e-7 mol/s of cyclohexane, 11.8e-5 mol/s of argon purge, both
+flowing the same way). At this point the wall and the catalyst are fast enough
+that only the equilibrium constant and the flows set the modelled conversion, so
+the match rules out much slower ones (0.1 times the printed permeance would give
+91 % <!-- claim: sens_alphaH_x0.1_X -->, 0.03 times the printed rate constant 75 % <!-- claim: sens_kVr_x0.03_X -->) and says nothing about faster ones.
+At the highest feed of the paper's Figure 4 and the same purge the model gives 0.80 <!-- claim: fig4_model_top --> where the marker,
+read by eye, is at 0.71 <!-- claim: fig4_marker_top -->. With the purge run against the feed, a
+comparison Itoh, Shindo and Haraya published in 1990, the same model gives 0.93 <!-- claim: cc_X_8e-6_nz3200 -->
+instead of 0.61 <!-- claim: co_X_8e-6_nz3200 --> at 8e-6 mol/s of purge, and less than co-current flow at 0.5e-6 mol/s.
 
 ## Validation route
 
-Stated numerical results plus internal identities, no figure digitisation:
+Stated numerical results plus internal identities; eight markers of Figure 4 and
+four values of the 1990 paper are read by eye, no figure is digitised:
 
-1. the stated measured conversion at the stated flows, the one experimental
-   datum, modelled as 0.9983 <!-- claim: conversion_model --> (deviation
+1. the stated measured conversion at the stated flows, the one measurement
+   printed as a number, modelled as 0.9983 <!-- claim: conversion_model --> (deviation
    0.13 % <!-- claim: conversion_dev_frac -->). **Read the resolving power with
    it:** at this operating point the model sits exactly on its algebraic
    fast-permeation and equilibrium ceiling, so varying α_H over a factor 33 or
-   `k·V_r` over a factor 100 moves the number by below 1e-8 <!-- claim: sens_alphaH_x0.3_to_x10_maxabs_dX -->,
-   and K_p may be divided by 3 or multiplied by 10 with the deviation between
-   -0.19 % <!-- claim: sens_Kp_div3_dev_frac --> and +0.28 % <!-- claim: sens_Kp_x10_dev_frac -->.
-   On the quantity that does vary, `1 − X`, the model deviates by
-   -45 % <!-- claim: unconverted_dev_frac -->. The comparison establishes that
-   the reactor reached its co-current fast-permeation asymptote and that the
-   model puts that asymptote in the right place; it is not evidence about the
-   kinetics or the permeance;
+   `k·V_r` over a factor 100 moves the number by below 1e-8 <!-- claim: sens_alphaH_x0.3_to_x10_maxabs_dX -->.
+   Lower values do show: 0.1 times α_H gives 0.911 <!-- claim: sens_alphaH_x0.1_X -->,
+   0.04 times `k·V_r` gives 0.984 <!-- claim: sens_kVr_x0.04_X -->. K_p gets a lower
+   limit only: K_p / 10 deviates by -1.27 % <!-- claim: sens_Kp_div10_dev_frac -->, a
+   millionfold K_p by 0.30 % <!-- claim: sens_Kp_x1e6_dev_frac -->. On the quantity
+   that does vary, `1 − X`, the model deviates by
+   -45 % <!-- claim: unconverted_dev_frac -->. The comparison does not prove that the
+   reactor reached its co-current fast-permeation asymptote: 0.15 times α_H gives
+   0.9970 <!-- claim: sens_alphaH_x0.15_X -->, short of it;
 2. the printed permeation constant α_H recomputed from Eq. 1's own inputs
    (-0.03 % <!-- claim: alphaH_recomputed_dev_frac -->), a genuine internal
    identity that propagates to nothing;
@@ -50,7 +57,11 @@ Stated numerical results plus internal identities, no figure digitisation:
    4.4e-5 <!-- claim: fv_vs_ivp_absdiff_midmap_nz800 --> at 800 cells), hydrogen
    conservation below 1e-12 <!-- claim: h_balance_rel_error_countercurrent_nz3200 -->
    in both flow arrangements with outlet values read from the faces, and a
-   kinetics-free fast-permeation ceiling that bounds the whole operating map.
+   kinetics-free fast-permeation ceiling that bounds the whole operating map;
+5. the counter-current and co-current model at two parameter sets of Itoh, Shindo
+   and Haraya, *J. Chem. Eng. Japan* 23(4) 420 (1990), within
+   0.01 <!-- claim: itoh1990_max_absdiff --> of their calculated curves read by eye, which
+   is about the reading error.
 
 Every number on the page is a registered claim, and a defect-injection table
 re-runs each computation with one defect in place and checks that the claim's
@@ -73,13 +84,19 @@ upsample: every marginal glyph was read on the native bitmap.
   orders out, and the exponent's sign is independently wrong for an endothermic
   reaction. Decision table in the notebook. `K_p(473) = 2.357e11 <!-- claim: Kp_473_reconstructed_Pa3 --> Pa³`
   is reconstructed from the stated equilibrium conversion, every input printed.
+  A 1988 paper by the same author and colleagues (Itoh, Shindo, Haraya and Hakuta, *J. Chem. Eng. Japan*
+  21(4) 399, 1988, Eq. 8) prints the same prefactor with the argument -26490/T,
+  which gives 2.33e11 <!-- claim: Kp_1988_473_Pa3 --> Pa³: the 1987 line is a
+  misprint of the argument only.
+- **Eq. 3** is printed with the total pressures inside the square roots and without
+  P_0; Eq. 1 fixes the normalisation.
 - **`v_A0 = 11.8e-5` mol/s is NOT a misprint.** The superscript reads `-5`
   cleanly on the native bitmap. The page confirms it rather than correcting it,
   and the confirmation is kinetics-free: under a `10⁻⁶` reading the
   thermodynamic ceiling, infinite kinetics *and* infinite permeance, is
   X = 0.716 <!-- claim: ceiling_at_1e-6_reading -->, so the measured value would be
   impossible. Figure 4's hand-lettered abscissa exponent *is* illegible on the
-  scan; nothing here depends on reading it.
+  scan; the comparison with its markers takes it as 10⁵, which the text requires.
 
 Native-resolution verification crops are in `queue_cases/H1.4/review/`
 (git-ignored: they are page images).
@@ -88,11 +105,15 @@ Native-resolution verification crops are in `queue_cases/H1.4/review/`
 
 The single measured point sits exactly on the model's thermodynamic ceiling.
 Check 1 of the notebook quantifies what that costs, and the page's summary lines
-are written to match it. Figure 4's experimental markers at other purge rates
-were deliberately not digitised (ranked validation policy). The counter-current
-comparison in "What pymrm adds" is a pure prediction, computed on a fine grid
-(n_z = 3200, ladder shown to 6400) with its hydrogen closure reported; its
-observed order is still rising toward 1 on that ladder.
+are written to match it. At the two higher feeds Figure 4's own markers lie below
+the paper's curves at high purge, and the model lies
+0.03 <!-- claim: fig4_model_minus_marker_min --> to
+0.09 <!-- claim: fig4_model_minus_marker_max --> higher than those markers, read by eye;
+the stated value is where the model does best. The counter-current comparison in
+"What pymrm adds" repeats the one of Itoh, Shindo and Haraya (1990) at the flows of
+the 1987 experiment. It is computed on a fine grid (n_z = 3200, ladder shown to
+6400) with its hydrogen closure reported; its observed order is still rising toward
+1 on that ladder, and no measurement in the 1987 paper tests it.
 
 A non-blocking follow-up is recorded in `queue_cases/H1.4.yaml`: a trial
 digitisation of Figure 4's *calculated* curves, which would add a check that
@@ -110,6 +131,25 @@ GALLERY_OFFLINE=1 python -m pytest -q pages/H1.4-itoh-membrane-dehydrogenation/t
 
 ## Corrections
 
+- 2026-12-22: stated "The comparison establishes that the reactor reached its
+  co-current fast-permeation asymptote" and "it is not evidence about the kinetics or
+  the permeance". The comparison sets lower limits on both: 0.1 times the printed
+  α_H gives 0.911 <!-- claim: sens_alphaH_x0.1_X --> and 0.03 times `k·V_r` gives
+  0.75 <!-- claim: sens_kVr_x0.03_X -->. It does not show that the asymptote was
+  reached, because 0.15 times α_H gives 0.9970 <!-- claim: sens_alphaH_x0.15_X -->.
+- 2026-12-22: stated "That comparison bounds K_p to within about an order of
+  magnitude". It gives a lower limit only: a millionfold K_p deviates by
+  0.30 % <!-- claim: sens_Kp_x1e6_dev_frac -->. If the reactor is on its ceiling, the
+  three printed digits ask for 0.47 <!-- claim: Kp_ratio_for_ceiling_band_lo --> to
+  0.66 <!-- claim: Kp_ratio_for_ceiling_band_hi --> times the reconstruction.
+- 2026-12-22: stated that the deviation of `1 − X` is "consistent with $K_p$ being
+  somewhat under-reconstructed". The sign is the other way: the model leaves too
+  little cyclohexane, so K_p would have to be lower,
+  0.55 <!-- claim: Kp_ratio_for_ceiling_band_mid --> times the reconstruction.
+- 2026-12-22: stated that "the printed K_P expression it replaces remains
+  unexplained". Itoh et al. (1988), Eq. 8, print it with the argument -26490/T.
+- 2026-12-22: called the counter-current comparison "The genuine addition". Itoh,
+  Shindo and Haraya (1990) published it for this reaction and rate law.
 - 2026-10-30: stated that the counter-current hydrogen closure is a genuine
   O(h) discretisation error and the one conservation
   check that is not automatic. With the outlet values read from the faces the

@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.26
+slug: tsa-step-isotherm-shortcut
+title: "The TSA shortcut model with step isotherms: what an isothermal adsorption step leaves out"
+section: J
+status: published
+tier: T2
+priority: P2
+structures: [S4, S5, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Joss, L.", "Gazzani, M.", "Hefti, M.", "Marx, D.", "Mazzotti, M."]
+  year: 2015
+  title: "Temperature Swing Adsorption for the Recovery of the Heavy Component: An Equilibrium-Based Shortcut Model"
+  container: "Industrial & Engineering Chemistry Research 54, 3027-3038"
+  doi: "10.1021/ie5048829"
+  note: >
+    Read from the page images (journal page = PDF page + 3026): Eqs. 1 to 14 (p. 3029), Eqs. 15 to 19 (p. 3030),
+    Eqs. 20 to 25 (p. 3031), Fig. 3 (p. 3032). The authors' Correction (Ind. Eng. Chem. Res. 54, 12466, 2015,
+    doi 10.1021/acs.iecr.5b04305) was read too: the recovery map of Fig. 4B was computed wrongly and is replaced, with one
+    sentence of section 3.2; no equation changes and the page does not use that figure. No PDF and no page image is stored in the repository.
+
+reference_read_from:
+  authors: ["Hefti, M.", "Joss, L.", "Bjelobrk, Z.", "Mazzotti, M."]
+  year: 2016
+  title: "On the potential of phase-change adsorbents for CO2 capture by temperature swing adsorption"
+  container: "Faraday Discussions 192, 153-179"
+  doi: "10.1039/c6fd00040a"
+  note: >
+    Supplies the step isotherm (Eqs. 1 to 11), every isotherm and column number (Tables 1 to 5) and the figures used for
+    comparison. Read from the page images (journal page = PDF page + 152).
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 213
+datasets:
+  - hefti2016-fig6-recovery-contours.csv
+  - hefti2016-fig7-optima.csv
+  - hefti2016-fig8-mofmn-pareto.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; the shortcut and heat rows use other quadratures, the column rows scipy BDF with the same upwind discretisation in space"
+  - "limit: with the bed held at the adsorption temperature the resolved cycle returns the shortcut's recovery"
+  - "the isothermal equilibrium front leaves the column at the time of Eq. 18 of Joss et al."
+  - "grid and time-step ladder of the column against the independent limit"
+  - "recovery contours, optima and mean heats against the values printed or drawn by Hefti et al."
+  - "each claim has a break row that moves it"
+
+adds: >
+  A column in which composition, temperature, loading, gas flow and pressure are solved together with pymrm, the
+  separation of the lost uptake into heat and mass transfer, the distance the step must keep from the coolant, and an
+  estimate of the uptake from one slice of the bed. Both source papers already used a detailed column model.
+
+agreement: >
+  The shortcut's optima fall within one node of the printed ones and the MOF-Mn recovery contours lie on the drawn ones.
+  Its productivities are lower than the two printed labels; nothing was tuned. The values are printed on the page and
+  checked by CI.
+
+caveats: >
+  The gas heat capacity is not printed and is CHOSEN. The bed pressure (1.0 bar, the atmospheric level of both papers) and
+  the pressure of the feed flux are readings of the text; the page runs the alternatives. The void fraction follows from
+  the printed densities. The constant printed heat of adsorption is smaller than the isosteric heat of the same isotherm
+  at the step. No detailed run of the papers is reproduced: the paper of Hefti et al. does not
+  print its step times, and the supplements of both papers were not read. No experiment is used.

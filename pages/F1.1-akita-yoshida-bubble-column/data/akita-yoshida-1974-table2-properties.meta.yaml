@@ -24,8 +24,8 @@ conditions: >
   The liquids used with the perforated and porous plate spargers. The same values
   are used on the page to recompute the dimensionless groups the 1973 paper prints
   for the same liquids, so the 1973 groups test this transcription and the 1973
-  property values at once. The 1974 Table IV run is "glycol-O2" with no
-  concentration, so no row here is assigned to it.
+  property values at once. The 1974 Table IV run is "glycol-O2": glycol
+  (100 %: Table III lists the aqueous solution separately), the glycol_100 row.
 
 columns:
   - {name: key, unit: "-", description: "row key used by the page"}

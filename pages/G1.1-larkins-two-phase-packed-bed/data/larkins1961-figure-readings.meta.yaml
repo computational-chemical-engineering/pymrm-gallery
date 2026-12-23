@@ -1,0 +1,49 @@
+# Provenance sidecar. Schema: docs/data-strategy.md
+dataset_id: larkins1961-figure-readings
+title: >
+  The drawn liquid-saturation curve ("EQUATION (23)") of Larkins, White & Jeffrey
+  (1961), Figures 3, 5 and 7, read at chi = 0.1, 1 and 10; and the sphere constant
+  printed inside Figure 2.
+
+READ_THIS_FIRST: >
+  THE NINE CURVE VALUES ARE READINGS, NOT DATA. They serve one purpose: to compare
+  the curve the authors drew with the two constant terms the paper prints for
+  Eq. (23), -0.774 and -0.744. No measured point is digitised. The Figure 2 row is
+  a printed numeral, "A' = (118.5 + 1.0 N_Re)"; the text of book p. 236 prints 118.2.
+
+source:
+  authors: ["Larkins, R. P.", "White, R. R.", "Jeffrey, D. W."]
+  year: 1961
+  title: "Two-Phase Concurrent Flow in Packed Beds"
+  container: "AIChE Journal 7(2) 231-239 (1961), Figures 2, 3, 5 and 7"
+  doi: 10.1002/aic.690070213
+
+acquisition:
+  method: digitised
+  tool: "poppler pdftoppm at 300 ppi (the native resolution) and column-wise pixel runs"
+  figure: "Figures 3, 5 and 7 (curve), Figure 2 (printed constant)"
+  procedure: >
+    The row of the drawn curve at the printed gridlines chi = 0.1, 1 and 10, taken
+    between the pixel columns on both sides of the gridline, against the printed
+    gridlines R_l = 1 and 0.1 of the same panel. One pixel is about 0.005 decade.
+  date: 2026-12-22
+  estimated_error: >
+    0.01 decade: two independent readings of the nine values differ by less than
+    0.01, and the three figures differ among themselves by up to 0.028 at one chi.
+  ppi_native: 300
+  ppi_used: 300
+
+columns:
+  figure: "printed figure number"
+  book_page: "journal page"
+  quantity: "log10_liquid_saturation (curve reading) or sphere_alpha (printed constant)"
+  chi: "abscissa of the reading"
+  value: "log10 R_l, or the constant as printed"
+  printed_or_read: "printed numeral, or read off the drawn curve"
+
+redistribution_basis: >
+  Numerical values are facts; no figure image is reproduced.
+
+review:
+  verdict: pending
+  detail: "Two independent readings agree within the stated error; no overlay is published."

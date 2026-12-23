@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Prater relation: a pellet's temperature is slaved to its concentration"
-# description: "One linear identity fixes the temperature everywhere inside a catalyst particle from the concentration alone, whatever the kinetics and whatever the shape. Proved symbolically, confirmed numerically on two-field solves, measured against deliberately injected defects to establish what that confirmation is worth, and then broken on purpose: an external film and a transient with Le different from 1."
+# description: "At steady state, with one reaction, constant properties and uniform surface values, the temperature inside a catalyst particle is a linear function of the concentration, whatever the rate law and the shape. Proved symbolically and confirmed on two-field solves, with injected defects showing what that confirmation is worth. Written with bulk-gas values it fails when the two film Biot numbers differ, and in a start-up it fails when the Lewis number is not 1."
 # categories: [sec:B, struct:S3, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-31
 # ---
@@ -26,10 +26,23 @@
 #
 # **Catalog ID:** `B1.6` · **Structures:** `S3` (1D steady BVP) · **Tier:** T0
 #
+# **Inside a catalyst particle at steady state, with one reaction, constant properties
+# and the same concentration and temperature all over its surface, the temperature is a
+# linear function of the reactant concentration, whatever the rate law and the shape. An
+# exothermic particle can therefore never be hotter than its surface by more than
+# $(-\Delta H)D_ec_s/\lambda$, the Prater maximum. The relation needs the values at the
+# surface: with bulk-gas values it fails when the external film resists mass and heat
+# transfer unequally (film Biot numbers $Bi_m \neq Bi_h$). During a start-up it fails
+# unless heat and mass diffuse equally fast ($Le = 1$): in one start-up on this page, a
+# sphere that ignites at $Le = 10$, the temperature rise exceeds seven times the Prater
+# maximum. That sphere's pores hold enough reactant to heat it by its own absolute
+# surface temperature ($Le\,\beta = 1$); a gas at atmospheric pressure holds enough for
+# only a few kelvin.**
+#
 # Inside a working catalyst particle, reactant is consumed and heat is released at
 # the same points, in fixed proportion. Prater showed in 1958 that this makes the
-# temperature field a **linear function of the concentration field**, not
-# approximately and not only for a sphere:
+# temperature field a **linear function of the concentration field**, exactly, and
+# for any particle shape with a uniform surface:
 #
 # $$\lambda\,(T - T_s) \;=\; (-\Delta H)\,D_e\,(c_s - c).$$
 #
@@ -38,8 +51,8 @@
 #
 # This page proves that, confirms it numerically in pymrm across three geometries
 # and three rate laws, establishes **what that numerical confirmation is and is
-# not sensitive to** by injecting defects on purpose, and then does the part the
-# 1958 result could not: **finds where it stops being true, and by how much.**
+# not sensitive to** by injecting defects on purpose, and then **finds where the
+# relation stops being true, and by how much.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -70,11 +83,12 @@ import numpy as np
 import sympy as sp
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
 from IPython.display import Markdown, display
 from pymrm import newton
 from gallery_utils import Claims, load_claims
 from model import (NU, FirstOrder, LangmuirHinshelwood, ZeroOrder,  # this page's model.py
-                   TwoFieldPellet, violation, march, march_ivp, _rhs, peak_of, ReducedPellet,
+                   TwoFieldPellet, SquarePrism, violation, march, march_ivp, _rhs, peak_of, ReducedPellet,
                    collocation, shooting, shooting_at_phi, prater_beta)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -130,7 +144,7 @@ def ladder_cell(err, n):
 # Why does an identity deserve a gallery page? Because it is an unusually clean
 # example of an **internal identity the model must satisfy**, and because its
 # assumptions are usually left unstated. This page states them, and then breaks
-# each one on purpose.
+# two of them on purpose.
 
 # %% [markdown]
 # ## The published model
@@ -214,14 +228,15 @@ def ladder_cell(err, n):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# The relation holds under five assumptions, and this page tests each of them:
+# The relation holds under four assumptions; row 5 lists what is *not* assumed. The
+# table says which ones this page tests:
 #
 # | # | assumption | what happens without it |
 # |---|---|---|
-# | 1 | steady state | fails; quantified below, exactly recovered when $Le = 1$ |
-# | 2 | one reaction, so both balances share one $r$ | fails (not tested here) |
+# | 1 | steady state | fails; quantified below, exactly recovered when $Le = 1$ and the initial state satisfies the relation |
+# | 2 | one reaction, so both balances share one $r$ | $T$ is no longer a function of one concentration; one relation with a term per independent reaction remains (see Reuse; not tested here) |
 # | 3 | constant $D_e$ and $\lambda$ | the linear relation between $T$ and $c$ fails. If $D_e = D_e(c)$ and $\lambda = \lambda(T)$, the Kirchhoff potentials $\Phi_c = \int D_e\,\mathrm{d}c$ and $\Phi_T = \int \lambda\,\mathrm{d}T$ satisfy $\nabla^2[\Phi_T + (-\Delta H)\Phi_c] = 0$, so what survives is a linear relation between the *potentials*; between $T$ and $c$ it becomes nonlinear (not tested here) |
-# | 4 | the **same** boundary condition type for both fields | fails; quantified below |
+# | 4 | $\theta + \beta y$ constant on the surface: fixed uniform values, or films with $Bi_m = Bi_h$ | fails; quantified below |
 # | 5 | nothing about the kinetics, and nothing about the geometry | *these are the point: they are not assumptions* |
 #
 # Everything on this page is dimensionless. With $u$ the position scaled on the
@@ -244,7 +259,7 @@ def ladder_cell(err, n):
 # \mathcal{R}_{0} = e^{\gamma(1-1/\theta)} .$$
 #
 # $\mathcal{R}_1$ is Weisz and Hicks' own kinetics written in $\theta$; the other
-# two are chosen because the identity claims they cannot matter. The
+# two are chosen because the identity says they cannot matter. The
 # Langmuir-Hinshelwood form carries a *second* temperature dependence, in the
 # adsorption constant ($\gamma_a = 8$, $K_s = 3$), which is the sharpest
 # available test of that claim.
@@ -430,14 +445,17 @@ claims.exact("eq8_beta_reading", READING)
 # ### 3. What the Prater number is worth in kelvin
 #
 # $\beta$ is a transport group, so the maximum internal temperature rise can be
-# written down before any kinetics is known. The numbers below are **an
-# order-of-magnitude illustration with round values, taken from no source**; they
-# show the size of the effect, not any real catalyst.
+# written down before any kinetics is known. The rows below are **an
+# order-of-magnitude illustration with round values, taken from no source**. They
+# keep $D_ec_s$ at or below $10^{-4}$ mol/(m s), the product of the two values Weisz
+# and Hicks use for their upper limit: the largest gas diffusivity in a pellet,
+# $5\times10^{-2}$ cm$^2$/s, and $2\times10^{-5}$ mol/cm$^3$ at atmospheric pressure,
+# which is undiluted reactant at about 600 K.
 
 # %%
 BETA_ROWS = [(-100.0, 1e-6, 20.0, 0.3, 600.0),     # (dH kJ/mol, D_e m2/s, c_s mol/m3,
-             (-100.0, 1e-6, 200.0, 0.3, 600.0),    #  lam W/m/K, T_s K)
-             (-800.0, 5e-6, 40.0, 0.5, 700.0),
+             (-100.0, 1e-6, 100.0, 0.3, 600.0),    #  lam W/m/K, T_s K)
+             (-800.0, 5e-6, 20.0, 0.5, 700.0),
              (+180.0, 1e-6, 100.0, 0.3, 900.0)]
 
 
@@ -451,10 +469,17 @@ print(f"{'(-dH) kJ/mol':>13} {'D_e m2/s':>10} {'c_s mol/m3':>11} "
       f"{'lam W/m/K':>10} {'T_s K':>7} {'beta':>9} {'dT_max K':>9}")
 for (dh, de, cs, lam, ts), (b, dt) in zip(BETA_ROWS, beta_table()):
     print(f"{-dh:13.0f} {de:10.1e} {cs:11.0f} {lam:10.2f} {ts:7.0f} {b:9.4f} {dt:9.1f}")
+WH_LIMIT_K = 70e3 * 2e-5 * 5e-2 / 1e-4   # eq. (12): H c_0 D_max/K_min in cal, cm, s, mol
 claims.value("beta_table_max_dT_K", max(dt for _, dt in beta_table()), rtol=1e-9, unit="K")
 display(Markdown(
-    f"A strongly exothermic oxidation can hold {claims['beta_table_max_dT_K']:.0f} K inside a "
-    "millimetre of catalyst; the last row is endothermic, so $\\beta < 0$."))
+    f"The largest rise in the table is {claims['beta_table_max_dT_K']:.0f} K, for undiluted "
+    "reactant; it falls in proportion as the reactant is diluted (a fuel that needs two O$_2$ is at most "
+    f"{100 / (1 + 2 / 0.21):.1f} % of its mixture with air, which leaves about "
+    f"{claims['beta_table_max_dT_K'] / (1 + 2 / 0.21):.0f} K). Weisz and Hicks (their Section "
+    f"IV, eq. 12) put the upper limit at about {WH_LIMIT_K:.0f} K, for undiluted reactant, a heat "
+    "of reaction of 70 kcal/mol, the largest gas diffusivity and the poorest conductor, and at 2 "
+    "to 14 K for oxides with Knudsen pores, both at atmospheric pressure. A higher pressure does "
+    "not raise the upper limit: $c_s$ rises but the gas diffusivity falls in proportion. The particle size does not enter. The last row is endothermic, so $\\beta < 0$."))
 
 # %% [markdown]
 # ### 4. Numerical confirmation, over everything the identity says is irrelevant
@@ -478,10 +503,13 @@ display(Markdown(
 # therefore a **floating-point measurement** (conditioning and round-off), not a
 # measure of the discretisation, the geometry, or the solve.
 #
-# Zero-order kinetics is restricted to small $\phi$: with no $y$ in the rate, a
-# dead core forms above a threshold and there is then *no* steady state to test,
-# which is physics, not a failure of the identity. The sweep checks that every
-# zero-order solution keeps $y > 0$.
+# Zero-order kinetics is restricted to small $\phi$. Above a threshold
+# ($\phi = \sqrt{2(\nu+1)}$ for the isothermal slab, cylinder and sphere) the
+# reactant runs out before the centre and a dead core forms. The steady state then
+# exists and the identity holds in it, with $\theta = 1+\beta$ in the core, but the
+# rate must stop at $y = 0$. The sweep's `ZeroOrder(gamma)` does not stop: it would
+# drive $y$ below zero, so the sweep checks that every zero-order solution keeps
+# $y > 0$. The dead core is solved after the figure, with a rate that does stop.
 
 # %%
 def sweep(heat_factor=1.0):
@@ -558,6 +586,42 @@ axes[1].set_ylim(1e-17, 1e-9)
 axes[1].set_title(f"All {len(ROWS)} solves against the 1e-10 bound (dotted)", fontsize=10)
 axes[1].legend(frameon=False, fontsize=7, ncol=2, loc="upper center")
 fig.tight_layout(); plt.show()
+
+# %% [markdown]
+# **A dead core.** `ZeroOrder(gamma, k_off=k)` multiplies the rate by
+# $y/(y+k)$, which stops it where the reactant is gone. A sphere at $\phi = 4$ is
+# beyond the threshold. The isothermal case has a closed form to compare with: the
+# core radius $\rho$ solves $\tfrac{\phi^2}{6}(1 - 3\rho^2 + 2\rho^3) = 1$ and
+# $\eta = 1 - \rho^3$. In the exothermic case the core sits at the Prater maximum
+# $\theta = 1+\beta$.
+
+# %%
+PHI_DC, BETA_DC, GAMMA_DC, K_DC, N_DC = 4.0, 0.1, 10.0, 1e-4, 400
+
+
+def dead_core(gamma, k_off=K_DC, heat_factor=1.0):
+    """eps, (theta_c - 1)/beta, eta and the number of cells with y < 10 k_off."""
+    pel = TwoFieldPellet("sphere", N_DC)
+    v, _ = pel.solve(PHI_DC, BETA_DC, ZeroOrder(gamma, k_off), heat_factor=heat_factor)
+    return (violation(v, BETA_DC), float(v[0, 1] - 1.0) / BETA_DC, pel.eta(v, PHI_DC),
+            int(np.sum(v[:, 0] < 10 * k_off)))
+
+
+DC_EPS, DC_RISE, DC_ETA, DC_CELLS = dead_core(GAMMA_DC)
+_, _, DC_ETA_ISO, _ = dead_core(0.0)
+RHO_DC = brentq(lambda x: PHI_DC**2 / 6 * (1 - 3 * x**2 + 2 * x**3) - 1, 0.0, 1.0)
+claims.bound("dead_core_identity_violation", DC_EPS, max=1e-10, basis="identity",
+             note="zero order with a rate that stops at y = 0, sphere, phi = 4")
+claims.value("dead_core_centre_rise", DC_RISE, rtol=1e-6, note="(theta_c - 1)/beta")
+claims.value("dead_core_eta_isothermal", DC_ETA_ISO, rtol=1e-3)
+for name, val in zip(("dead_core_identity_violation", "dead_core_centre_rise"),
+                     dead_core(GAMMA_DC, heat_factor=1.01)):
+    brk("heat source 1 % too large in the dead-core solve", name, val)
+brk("rate that fades out below y = 0.01 instead of 1e-4", "dead_core_eta_isothermal",
+    dead_core(0.0, k_off=1e-2)[2])
+print(f"exothermic (beta = {BETA_DC}, gamma = {GAMMA_DC:.0f}): {DC_CELLS} of {N_DC} cells without "
+      f"reactant, centre at {DC_RISE:.6f} of the Prater maximum, eps below 1e-10 {ro(DC_EPS)}")
+print(f"isothermal: eta = {DC_ETA_ISO:.4f}, closed form 1 - rho^3 = {1 - RHO_DC**3:.4f}")
 
 # %% [markdown]
 # ### 5. Breaking it on purpose: what the violation can and cannot catch
@@ -1009,7 +1073,14 @@ display(Markdown(
 # $$\underbrace{(\theta - 1)}_{\text{true}} - \underbrace{\beta(1-y)}_{\text{bulk Prater}}
 # \;=\; \beta\,(1-y_s)\left(\frac{Bi_m}{Bi_h} - 1\right).$$
 #
-# So the relation survives **if and only if $Bi_m = Bi_h$**, that is
+# This holds for a slab, a long cylinder and a sphere in a film that is the same all
+# round, so that the surface is uniform. On a
+# finite cylinder, a cube or a prism with $Bi_m \neq Bi_h$ the surface values vary
+# over the surface, there is no single $(c_s, T_s)$, and the relation fails inside as
+# well; the square prism at the end of this section measures it. The freedom of shape
+# in Prater's result needs uniform surface values, or $Bi_m = Bi_h$.
+#
+# So the bulk-referenced relation survives **if and only if $Bi_m = Bi_h$**, that is
 # $h/k_g = \lambda/D_e$. Nothing makes that happen:
 # $Bi_m/Bi_h = (k_g/h)\,(\lambda/D_e)$ multiplies a gas-side transfer ratio by a
 # pellet-side transport ratio, two numbers with no reason to be reciprocal. The
@@ -1022,18 +1093,22 @@ display(Markdown(
 # boundary value) hold for the *discrete* system as well, so the numerical match
 # is forced; the same match on an 8-cell grid shows it. It confirms the algebra,
 # not the solve. The closed form contains $y_s$, an output of the solve, so it is
-# a statement about the structure of the error rather than a prediction. What is
-# contributed here is the derivation and the magnitudes.
+# a statement about the structure of the error rather than a prediction. The
+# magnitudes do depend on the solve. In the ignited case ($Bi_h = 3$) the reaction
+# sits in a layer thinner than a cell of a uniform 400-cell grid, so the cells are
+# clustered at the surface (`grade` in `TwoFieldPellet`), and that case is checked on
+# refined and on uniform grids below the table.
 
 # %%
 BETA_F, GAMMA_F, PHI_F, N_F = 0.05, 20.0, 3.0, 400
+GRADE_F = 6.0            # cells grow by exp(6) from the surface to the centre
 FILM = [(100.0, 100.0), (100.0, 30.0), (100.0, 10.0), (100.0, 3.0), (10.0, 100.0)]
 
 
-def film_case(bi_m, bi_h, n=N_F, nu=None, heat_factor=1.0, ratio="m/h"):
+def film_case(bi_m, bi_h, n=N_F, nu=None, heat_factor=1.0, ratio="m/h", grade=GRADE_F):
     """y_s, theta_s, theta_max, surface- and bulk-referenced eps, the closed form
     (``ratio="h/m"`` writes it with Bi_h/Bi_m, a defect) and the external share."""
-    pel = TwoFieldPellet("sphere", n, bi_m=bi_m, bi_h=bi_h, nu=nu)
+    pel = TwoFieldPellet("sphere", n, bi_m=bi_m, bi_h=bi_h, nu=nu, grade=grade)
     v, _ = pel.solve(PHI_F, BETA_F, FirstOrder(GAMMA_F), heat_factor=heat_factor)
     (y_s, th_s), _ = pel.surface(v)
     r = bi_m / bi_h if ratio == "m/h" else bi_h / bi_m
@@ -1064,7 +1139,8 @@ claims.bound("film_bulk_error_vs_closed_form", F_PRED, max=1e-9, basis="identity
 claims.value("film_bulk_eps_bim100_bih10", FROWS[2]["eps_b"], rtol=1e-4)
 claims.value("film_external_share_bih3", FROWS[3]["share"], rtol=1e-4)
 claims.value("film_external_share_bih10", FROWS[2]["share"], rtol=1e-4)
-_coarse = [film_case(100.0, 10.0, n=n) for n in (8, 40)]
+claims.value("film_ignited_y_s", FROWS[3]["y_s"], rtol=2e-3, note="Bi_m = 100, Bi_h = 3")
+_coarse = [film_case(100.0, 10.0, n=n, grade=0.0) for n in (8, 40)]
 F8 = abs(_coarse[0]["eps_b"] - _coarse[0]["pred"]) / _coarse[0]["pred"]
 claims.bound("film_closed_form_match_8_cells", F8, max=1e-11, basis="identity",
              note="the match does not depend on resolution")
@@ -1074,12 +1150,33 @@ print(f"the same on 8 cells, which resolve nothing at phi = 3: below 1e-11 {ro(F
 print(f"theta_max on 8 cells {_coarse[0]['th_max']:.6f}, on 40 cells {_coarse[1]['th_max']:.6f}, "
       f"on {N_F} cells {FROWS[2]['th_max']:.6f}: the solve changes, the match does not.")
 
+# grid refinement of the ignited case and of the Bi_h = 10 case
+FGRID = [("clustered", GRADE_F, n) for n in (200, 400, 800, 1600)] + [("uniform", 0.0, n)
+                                                                    for n in (400, 1600, 6400)]
+FG = {(g, n): (film_case(100.0, 3.0, n=n, grade=gr), film_case(100.0, 10.0, n=n, grade=gr))
+      for g, gr, n in FGRID}
+print(f"\n{'grid':>10} {'cells':>6} | {'Bi_h = 3: y_s':>14} {'theta_s':>9} {'eps bulk':>9} "
+      f"{'ext. dT':>8} | {'Bi_h = 10: eps bulk':>20} {'ext. dT':>8}")
+for (g, n), (a, b) in FG.items():
+    print(f"{g:>10} {n:6d} | {a['y_s']:14.6f} {a['th_s']:9.5f} {a['eps_b']:9.4f} {a['share']:8.3%} | "
+          f"{b['eps_b']:20.6f} {b['share']:8.3%}")
+_layer = 1.0 / (PHI_F * np.exp(0.5 * GAMMA_F * (1.0 - 1.0 / FROWS[3]["th_s"])))
+print(f"reaction layer at Bi_h = 3, 1/(phi sqrt(k(theta_s)/k_s)): 1/{1 / _layer:.0f} of the radius")
+FG_CHANGE = abs(FG[("clustered", N_F)][0]["y_s"] / FG[("clustered", 1600)][0]["y_s"] - 1.0)
+claims.bound("film_ignited_grid_change", FG_CHANGE, max=2e-3, basis="chosen",
+             note="y_s at Bi_h = 3, 400 clustered cells against 1600, relative")
+brk("ignited film case on 400 uniform cells", "film_ignited_y_s", FG[("uniform", 400)][0]["y_s"])
+brk("ignited film case on 400 uniform cells", "film_external_share_bih3",
+    FG[("uniform", 400)][0]["share"])
+brk("ignited film case on 400 uniform cells", "film_ignited_grid_change",
+    abs(FG[("uniform", 400)][0]["y_s"] / FG[("uniform", 1600)][0]["y_s"] - 1.0))
+
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.3))
 show_f = [(100.0, 100.0), (100.0, 10.0), (100.0, 3.0)]
 cols = plt.cm.plasma(np.linspace(0.1, 0.7, len(show_f)))
 for (bi_m, bi_h), c_ in zip(show_f, cols):
-    pel = TwoFieldPellet("sphere", N_F, bi_m=bi_m, bi_h=bi_h)
+    pel = TwoFieldPellet("sphere", N_F, bi_m=bi_m, bi_h=bi_h, grade=GRADE_F)
     v, _ = pel.solve(PHI_F, BETA_F, FirstOrder(GAMMA_F))
     (y_s, th_s), _ = pel.surface(v)
     lbl = rf"$Bi_m/Bi_h$ = {bi_m / bi_h:.0f}"
@@ -1099,6 +1196,51 @@ axes[1].legend(frameon=False, fontsize=9)
 fig.tight_layout(); plt.show()
 
 # %% [markdown]
+# **A square prism, whose surface is not uniform.** The same film, rate and Thiele
+# modulus (on the half width) on the cross-section of a long square prism
+# (`SquarePrism` in `model.py`). The combination $\theta + \beta y$ is still harmonic
+# inside, so the error of the bulk-referenced relation takes its largest and smallest
+# value on the surface: at the middle of a face, where the reactant is most depleted,
+# and at the edge.
+
+# %%
+N_SQ = 80
+
+
+def prism_eps(bi_m, bi_h, n=N_SQ):
+    """Signed error of the bulk-referenced relation, in units of beta: at the middle of a
+    face, at the edge, at the centre, and its largest size over the cells."""
+    prism = SquarePrism(n, bi_m, bi_h)
+    v = prism.solve(PHI_F, BETA_F, FirstOrder(GAMMA_F))
+    e_face, e = [((w[..., 1] - 1.0) - BETA_F * (1.0 - w[..., 0])) / BETA_F
+                 for w in (prism.face(v), v)]
+    # the face values sit half a cell from the symmetry plane and from the edge
+    return (1.125 * e_face[0] - 0.125 * e_face[1], 1.5 * e_face[-1] - 0.5 * e_face[-2],
+            e[0, 0], np.max(np.abs(e)))
+
+
+SQ = {n: prism_eps(100.0, 10.0, n=n) for n in (20, 40, N_SQ)}
+SQ_EQ = prism_eps(100.0, 100.0)[3]
+print(f"{'cells':>9} {'mid-face':>10} {'edge':>10} {'centre':>10}   (Bi_m = 100, Bi_h = 10)")
+for n, e in SQ.items():
+    print(f"{n:4d} x {n:<3d}" + " ".join(f"{x:10.5f}" for x in e[:3]))
+print(f"Bi_m = Bi_h = 100: below 1e-10 everywhere {ro(SQ_EQ)}")
+claims.value("prism_bulk_eps_midface", SQ[N_SQ][0], rtol=2e-3, note="Bi_m = 100, Bi_h = 10")
+claims.value("prism_bulk_eps_edge", SQ[N_SQ][1], rtol=2e-3, note="Bi_m = 100, Bi_h = 10")
+claims.bound("prism_equal_biot_violation", SQ_EQ, max=1e-10, basis="identity",
+             note="Bi_m = Bi_h = 100")
+for name in ("prism_bulk_eps_midface", "prism_bulk_eps_edge"):
+    brk("sphere in place of the square prism", name, FROWS[2]["eps_b"])
+brk("Bi_h 1 % below Bi_m on the square prism", "prism_equal_biot_violation",
+    prism_eps(100.0, 99.0)[3])
+display(Markdown(
+    f"On the prism the bulk-referenced relation is off by {claims['prism_bulk_eps_midface']:.3f} of "
+    f"$\\beta$ at the middle of a face and by {claims['prism_bulk_eps_edge']:.3f} at the edge, where the "
+    f"sphere has one value, {claims['film_bulk_eps_bim100_bih10']:.3f}. Referring it to the values at "
+    f"the middle of a face leaves an error of up to {SQ[N_SQ][0] - SQ[N_SQ][1]:.2f} of $\\beta$, near the "
+    "edge. With $Bi_m = Bi_h$ it is exact in bulk values here too."))
+
+# %% [markdown]
 # ### 9. Where it breaks (ii): a transient, unless Le = 1
 #
 # The proof also needs steady state. With accumulation, scaling time on the
@@ -1115,7 +1257,9 @@ fig.tight_layout(); plt.show()
 #
 # At $Le = 1$ the bracket disappears and $\theta + \beta y$ obeys a homogeneous
 # diffusion equation with constant data, so it stays at $1+\beta$ **at all
-# times**: the Prater relation is exact throughout the transient. That is a
+# times**, provided the initial state satisfies the relation: it is then exact
+# throughout the transient. (A pellet that starts without reactant, $y = 0$ and
+# $\theta = 1$, has $\varepsilon = 1$ at $\tau = 0$ at every $Le$.) That is a
 # *linear invariant* of the semi-discrete system, which a linear multistep method
 # with each step solved by Newton keeps to round-off, so $Le = 1$ is a control.
 #
@@ -1196,19 +1340,106 @@ for le, c_ in zip(LONG, ["tab:blue", "tab:cyan", "k", "tab:red"]):
               label=f"Le = {le:g}")
 ax.set_xlabel(r"$\tau$, time on the mass-diffusion scale [-]")
 ax.set_ylabel(r"$\varepsilon$, identity violation / $\beta$ [-]")
-ax.set_title(r"Prater is exact at $Le=1$ at all times, and only there")
+ax.set_title(r"Start-up from bulk conditions: exact at $Le=1$ only ($\phi=1$, $\beta=0.2$)")
 ax.legend(frameon=False)
 fig.tight_layout(); plt.show()
 display(Markdown(
     f"The control at $Le = 1$ stays at round-off over the whole transient (below 1e-11). "
-    f"Away from it the violation peaks at {claims['transient_worst_violation']:.3f} of "
-    f"$\\beta$ at $Le = 10$, {claims['transient_peak_Le0p1']:.3f} at $Le = 0.1$ and "
+    f"Away from it, for $\\phi = 1$ and $\\beta = 0.2$, the violation peaks at "
+    f"{claims['transient_worst_violation']:.3f} of $\\beta$ at $Le = 10$, "
+    f"{claims['transient_peak_Le0p1']:.3f} at $Le = 0.1$ and "
     f"{claims['transient_peak_Le0p01']:.3f} at $Le = 0.01$, early in the start-up, and "
     "decays as the pellet approaches its steady state: below 1e-10 by the end of the "
     "window for $Le = 0.1$ and $10$, while $Le = 0.01$, the slowest, is still relaxing "
     "at $\\tau = 200$. The peaks change by less than 2e-4 relative on 200 cells."))
 claims.says("0.252", "transient_worst_violation")
 claims.says("0.124", "transient_peak_Le0p1")
+
+# %% [markdown]
+# **These peaks belong to $\phi = 1$; they are not a bound.** The size of the violation
+# depends on the Thiele modulus, in a different way on each side of $Le = 1$.
+#
+# At small $Le$ the temperature lags. The concentration first settles at its
+# isothermal profile while $\theta$ is still close to 1, so $\varepsilon$ rises to the
+# isothermal depletion of the centre, $1-\phi/\sinh\phi$ for the sphere. The pellet
+# then warms on the slow scale $\tau \sim 1/Le$ with the concentration following it.
+# At $\phi = 2$ and 3 the warming speeds up the reaction, the centre depletes further
+# before the temperature has caught up, and the peak lies above the isothermal
+# depletion. The last column repeats the $Le = 10^{-4}$ runs with a rate that does not
+# depend on temperature ($\gamma = 0$): the excess is gone.
+#
+# At $Le > 1$ the heat of reaction accumulates faster than reactant can diffuse in.
+# Burning the initial charge alone, without heat loss, warms the pellet by $Le\,\beta$,
+# so a pellet that ignites overshoots the Prater maximum itself. In units of temperature
+# this warming is $\varepsilon_p c_s(-\Delta H)/(\rho_p c_p)$. In the runs below at
+# $Le = 10$ and $\beta = 0.1$ it equals $T_s$. The gas of section 3 (70 kcal/mol,
+# $2\times10^{-5}$ mol/cm$^3$) gives only a few kelvin with round values chosen here,
+# $\varepsilon_p = 0.5$ and $\rho_p c_p = 10^6$ J/(m$^3$ K), so those runs do not describe a
+# gas-filled pellet. Since
+# $(\theta-1)/\beta = \varepsilon + (1-y)$ where $\theta$ is above the relation, a
+# violation larger than 1 means a temperature rise larger than the Prater maximum.
+
+# %%
+def ivp_peak(le, phi, beta, t_end, n=N_T, rtol=1e-6, rate=RATE_T):
+    """Peak of eps(tau) and its time by solve_ivp."""
+    return march_ivp(TwoFieldPellet("sphere", n), phi, beta, rate, le, t_end, rtol=rtol)
+
+
+LOW = {(le, phi): ivp_peak(le, phi, BETA_T, 0.2 / le + 20.0)
+       for phi in (1.0, 2.0, 3.0) for le in (1e-2, 1e-3, 1e-4)}
+print(f"beta = {BETA_T}: peak eps (and its tau)")
+ISO = {phi: ivp_peak(1e-4, phi, BETA_T, 2020.0, rate=FirstOrder(0.0))[0] for phi in (1.0, 2.0, 3.0)}
+print(f"{'phi':>5} {'1 - phi/sinh(phi)':>18} "
+      + " ".join(f"{'Le = %g' % le:>18}" for le in (1e-2, 1e-3, 1e-4)) + f" {'Le = 0.0001, gamma = 0':>24}")
+for phi in (1.0, 2.0, 3.0):
+    print(f"{phi:5.1f} {1 - phi / np.sinh(phi):18.4f} "
+          + " ".join(f"{LOW[le, phi][0]:9.4f} ({LOW[le, phi][1]:6.1f})" for le in (1e-2, 1e-3, 1e-4))
+          + f" {ISO[phi]:24.4f}")
+BETA_HI = 0.1
+HIGH = {phi: ivp_peak(10.0, phi, BETA_HI, 0.5) for phi in (1.0, 1.5, 2.0)}
+print(f"\nLe = 10, beta = {BETA_HI}: " + ", ".join(
+    f"phi = {phi:g}: peak eps {pk:.3f} at tau = {tp:.3f}" for phi, (pk, tp) in HIGH.items()))
+claims.value("transient_peak_Le0p01_phi3", LOW[1e-2, 3.0][0], rtol=1e-3)
+claims.value("transient_peak_Le1em4_phi3", LOW[1e-4, 3.0][0], rtol=1e-3)
+claims.value("transient_peak_Le10_phi2", HIGH[2.0][0], rtol=2e-3, note="beta = 0.1")
+claims.says("more than 7", "transient_peak_Le10_phi2")   # the opening
+
+
+def gas_charge_K(c_s=2e-5 * 1e6, dH=70e3 * 4.184, eps_p=0.5, rho_cp=1e6):
+    """Warming (K) by burning the gas in the pores: Weisz and Hicks' c_s and heat, two round values."""
+    return eps_p * c_s * dH / rho_cp
+
+
+claims.value("gas_charge_warming_K", gas_charge_K(), rtol=1e-6, unit="K", note="porosity 0.5 and 1e6 J/(m3 K), chosen")
+brk("initial charge at 10 atm", "gas_charge_warming_K", gas_charge_K(c_s=200.0))
+T_GRID2 = max(abs(ivp_peak(10.0, 2.0, BETA_HI, 0.5, n=2 * N_T)[0] / HIGH[2.0][0] - 1.0),
+              abs(ivp_peak(1e-2, 3.0, BETA_T, 40.0, n=2 * N_T)[0] / LOW[1e-2, 3.0][0] - 1.0))
+T_TOL2 = max(abs(ivp_peak(10.0, 2.0, BETA_HI, 0.5, rtol=1e-8)[0] / HIGH[2.0][0] - 1.0),
+             abs(ivp_peak(1e-2, 3.0, BETA_T, 40.0, rtol=1e-8)[0] / LOW[1e-2, 3.0][0] - 1.0))
+claims.bound("transient_large_phi_grid_change", T_GRID2, max=2e-3, basis="chosen",
+             note="peaks at phi = 2 (Le = 10) and 3 (Le = 0.01) on 200 cells against 100, relative")
+claims.bound("transient_large_phi_tol_change", T_TOL2, max=2e-5, basis="tolerance",
+             note="the same peaks at rtol 1e-8 against 1e-6, relative")
+brk("Thiele modulus 5 % low", "transient_peak_Le0p01_phi3",
+    ivp_peak(1e-2, 0.95 * 3.0, BETA_T, 40.0)[0])
+brk("Thiele modulus 5 % low", "transient_peak_Le1em4_phi3",
+    ivp_peak(1e-4, 0.95 * 3.0, BETA_T, 2020.0)[0])
+brk("Thiele modulus 5 % low", "transient_peak_Le10_phi2", ivp_peak(10.0, 1.9, BETA_HI, 0.5)[0])
+brk("grid change read on 10 and 100 cells", "transient_large_phi_grid_change",
+    abs(ivp_peak(10.0, 2.0, BETA_HI, 0.5, n=10)[0] / HIGH[2.0][0] - 1.0))
+brk("tolerance change read from rtol 1e-2", "transient_large_phi_tol_change",
+    max(abs(ivp_peak(10.0, 2.0, BETA_HI, 0.5, rtol=1e-2)[0] / HIGH[2.0][0] - 1.0),
+        abs(ivp_peak(1e-2, 3.0, BETA_T, 40.0, rtol=1e-2)[0] / LOW[1e-2, 3.0][0] - 1.0)))
+print(f"on 200 cells the phi = 2 (Le = 10) and phi = 3 (Le = 0.01) peaks change by less than 2e-3 "
+      f"{ro(T_GRID2)}, at rtol 1e-8 by less than 2e-5 {ro(T_TOL2)}")
+display(Markdown(
+    f"At $Le = 0.01$ and $\\phi = 3$ the violation reaches "
+    f"{claims['transient_peak_Le0p01_phi3']:.3f} of $\\beta$, and at $Le = 10^{{-4}}$ "
+    f"{claims['transient_peak_Le1em4_phi3']:.3f}, above the isothermal depletion of "
+    f"{1 - 3 / np.sinh(3):.3f}. At $Le = 10$, $\\beta = 0.1$ and $\\phi = 2$ the pellet ignites "
+    f"and the peak is {claims['transient_peak_Le10_phi2']:.2f}: for a moment some point of the pellet is "
+    "hotter than the surface by at least that many times the Prater maximum. Here $Le\\,\\beta = 1$; "
+    f"the gas described above warms a pellet by {claims['gas_charge_warming_K']:.1f} K when it burns."))
 
 # %% [markdown]
 # ## Validation
@@ -1239,7 +1470,13 @@ display(Markdown(
     "| 8 | film: surface-referenced relation, closed form | below 1e-10, below 1e-9 | "
     "no: algebraic identities of the discrete system |\n"
     "| 9 | transient control at $Le = 1$; BDF2 against `solve_ivp` | below 1e-11, below 2e-6 | "
-    "the control no; the integrator comparison yes |\n"))
+    "the control no; the integrator comparison yes |\n"
+    "| 10 | dead core: isothermal $\\eta$ against its closed form | "
+    f"{DC_ETA_ISO:.4f} against {1 - RHO_DC**3:.4f} | yes |\n"
+    "| 11 | ignited film case: $y_s$ on 400 against 1600 clustered cells | "
+    "below 2e-3 relative | yes: a uniform 400-cell grid fails it |\n"
+    "| 12 | square prism with $Bi_m = Bi_h$: relation in bulk values | below 1e-10 | "
+    "no: the same identity in two dimensions |\n"))
 
 # %% [markdown]
 # ### The break table
@@ -1343,8 +1580,8 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # one reaction rate is not tested, nor are a variable $D_e$ and $\lambda$, where
 # only the Kirchhoff-transformed relation between the potentials survives.
 # Zero-order kinetics is swept at small $\phi$ only, because above a threshold a
-# dead core forms and no steady state exists to test. Nothing here validates the
-# physics against a measurement.
+# dead core forms, which needs a rate that stops at $y = 0$; one such case is solved
+# at the end of section 4. Nothing here validates the physics against a measurement.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1354,21 +1591,35 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # theorem.
 #
 # What the computation adds is **the size of the error when the assumptions
-# fail**, which the 1958 result could only assume away:
+# fail**:
 #
 # - **A film with $Bi_m \neq Bi_h$.** The interior relation survives, referenced
 #   to the surface. The bulk-referenced form, the one that gets written down, is
-#   wrong by $\beta(1-y_s)(Bi_m/Bi_h-1)$, uniformly in position. That closed form
-#   is derived here, not in either source; the numerics agree with it to
+#   wrong by $\beta(1-y_s)(Bi_m/Bi_h-1)$, uniformly in position, for a slab, a long
+#   cylinder or a sphere in a film that is the same all round. The derivation is written out here because neither source
+#   gives it, but the result is not new: it gives
+#   $\theta - 1 = \beta(1-y) + \beta(1-y_s)(Bi_m/Bi_h - 1)$, and the largest rise this
+#   allows for $0 \le y \le y_s \le 1$ is $\beta\max(1, Bi_m/Bi_h)$. That is the bound
+#   of Hatfield and Aris (1969) on the temperature rise in a catalyst particle, and
+#   Carberry (1966) had shown that the rise can exceed $\beta$ when $Bi_m/Bi_h \gg 1$.
+#   Both are quoted here from a later paper (Chandra et al. 2020), which prints the
+#   bound for an average temperature in its eq. (50) and uses it for the maximum in its
+#   eq. (51). The numerics agree with the closed form to
 #   round-off because the derivation holds step for step in the discrete system,
 #   so what the computation supplies is the magnitude: how much of the
-#   temperature rise moves out of the pellet and into the film.
+#   temperature rise moves out of the pellet and into the film, and what is left of
+#   the relation on a square prism, whose surface is not uniform.
 # - **A transient with $Le \neq 1$.** The relation is a linear invariant of the
-#   time-dependent system exactly when $Le = 1$; the computation keeps it to
-#   round-off there and measures the violation elsewhere (section 9),
-#   peaking early in the start-up and decaying at steady state. A quasi-steady
-#   pellet model that carries the Prater relation into a dynamic simulation makes
-#   an error of this size.
+#   time-dependent system exactly when $Le = 1$, provided the initial state satisfies
+#   it; the computation keeps it to round-off there and measures the violation
+#   elsewhere (section 9). A quasi-steady pellet model that carries the Prater
+#   relation into a dynamic simulation makes an error that grew with $\phi$ in the
+#   runs of section 9. In the limit of small $Le$ its peak is at least the isothermal
+#   depletion of the centre, $1-\phi/\sinh\phi$ of $\beta$ for a sphere with a
+#   first-order rate that starts full of reactant, and more where
+#   the warming speeds up the reaction. At $Le > 1$ the temperature can rise above the
+#   Prater maximum, because burning the initial charge alone, without heat loss, heats
+#   the pellet by $Le\,\beta$.
 # - **Geometry, kinetics and boundary type as arguments.** `nu = 0, 1, 2`, a
 #   swapped rate function and a film on either field cover the whole sweep and
 #   the defect table with one class. The two-field state is one
@@ -1378,11 +1629,13 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   operators march the transient with one `newton` solve per step.
 #
 # **And the identity is a cheap unit test for any non-isothermal pellet code,
-# for one specific class of bug.** Solve both balances, evaluate
+# for one specific class of bug.** Solve both balances at steady state with constant
+# properties and fixed surface values, evaluate
 # $(\theta-1)-\beta(1-y)$, and a number that is not at round-off means the two
 # balances disagree about the reaction: a wrong sign or scale on the heat source,
 # a rate evaluated at inconsistent states, or two fields carrying different kinds
-# of boundary condition. The response is exact: a heat source scaled by
+# of boundary condition. (A correct code with unequal Biot numbers, or with a variable
+# $D_e$ or $\lambda$, is also far from round-off.) The response is exact: a heat source scaled by
 # $1+\delta$ gives $\varepsilon = \delta(1-y_{\min})$.
 #
 # **It will not tell you anything else.** $\varepsilon$ stays at round-off for a
@@ -1397,18 +1650,22 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #
 # | Change | Where |
 # |---|---|
-# | Different geometry | `TwoFieldPellet(geom=...)`, or a callable `nu` in `construct_div` |
+# | Different geometry | `TwoFieldPellet(geom=...)`; for another area profile pass a callable `nu` and replace the factor $\nu+1$ in `eta` by (surface area)/(volume) of that profile, since `eta` uses `geom` only |
 # | Different kinetics | pass any `rate(y, theta)` returning the rate and its two partial derivatives |
-# | External film | `TwoFieldPellet(..., bi_m=, bi_h=)`; both Robin rows have $a = 1$ |
-# | Transient | `march(pellet, phi, beta, rate, le, t_end, per_decade)`; the operators are the steady ones |
+# | External film | `TwoFieldPellet(..., bi_m=, bi_h=)`; both Robin rows have $a = 1$. For an ignited pellet cluster the cells at the surface with `grade` and refine until $y_s$ stops changing |
+# | Transient | `march(pellet, phi, beta, rate, le, t_end, per_decade)`; the operators are the steady ones. For a stiff ignition use `march_ivp`: the Newton solve in `march` has no `bounds` and can fail |
 # | More species | widen the field axis, `BlockLayout.from_fields([...], (n,))`, temperature last |
-# | Reversible or multiple reactions | the identity needs **one** shared rate; with several, one relation per independent reaction extent |
+# | Reversible reaction | nothing: both balances share the net rate |
+# | Several reactions | one relation remains, with one term per independent reaction: $\lambda(T-T_s)=\sum_j(-\Delta H_j)X_j$, where $X_j$ is the reactant diffused in and consumed by reaction $j$ (for A to B to C: $X_1=D_A(c_{A,s}-c_A)$, $X_2=X_1+D_B(c_{B,s}-c_B)$). $T$ is then no longer a function of one concentration |
 #
 # **The trap this page exists to flag.** The Prater relation is usually quoted
 # with the bulk concentration and bulk temperature, because that is what is
 # measurable. That version is only correct when the surface and bulk coincide, or
-# when $Bi_m = Bi_h$. Referenced to the surface it is exact; referenced to the
-# bulk it is not, and section 8 gives the error in closed form.
+# when $Bi_m = Bi_h$. Referenced to the surface it is exact for a slab, a long
+# cylinder and a sphere in a film that is the same all round; referenced to the bulk it is not, and section 8 gives the
+# error in closed form. On a finite cylinder or a cube with $Bi_m \neq Bi_h$ the
+# surface is not uniform and neither version holds; for a square prism section 8
+# gives the size of the error.
 #
 # **Comparing $\eta$ with a shooting reference.** Compare at the same $\phi$.
 # The first cell's value of a finite-volume solution is not the centre value; on
@@ -1425,7 +1682,7 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # **Related pages.** [`B1.1`/`B1.5`](../B1.1-thiele-weisz-hicks/), the
 # non-isothermal pellet this relation makes solvable, where $\beta$ is a curve
 # label; `B1.2` Aris generalised modulus; `B1.4` Weisz-Prater criterion (the
-# observable-quantity counterpart of $\beta$); `D1.4` fixed bed with resolved
+# observable-quantity counterpart of $\phi^2$); `D1.4` fixed bed with resolved
 # pellets, where the film conditions of section 8 are supplied by the reactor;
 # `J4.7` immobilised enzyme particle, the same `S3` structure.
 #
@@ -1448,6 +1705,17 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #
 # Damköhler, G. (1943). *Z. Phys. Chem.* **A193**, 16, cited by Weisz and Hicks
 # as having obtained the relation for the spherical particle.
+#
+# Chandra, V., Peters, E. A. J. F. and Kuipers, J. A. M. (2020). *Direct numerical
+# simulation of a non-isothermal non-adiabatic packed bed reactor.* Chemical
+# Engineering Journal **385**, 123641.
+# [doi:10.1016/j.cej.2019.123641](https://doi.org/10.1016/j.cej.2019.123641). Its
+# eq. (50) and the text around it are the source for the two papers below, which
+# were not read for this page.
+#
+# Hatfield, B. and Aris, R. (1969). Chemical Engineering Science **24**(8),
+# 1213-1222. Carberry, J. J. (1966). Industrial & Engineering Chemistry **58**(10),
+# 40-53. Both cited as given by Chandra et al. (2020).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -92,8 +92,8 @@ validation:
     The M-S model with IAST and finite exchange coefficients, given nothing but
     the Table 2 pure-component isotherm fits and the diffusivity ratio
     D_nC6 = 5 D_3MP, computes 25.0 at 15 kPa upstream against the measured 24,
-    +4.3 %. Nothing was fitted. This is the page's only quantitative agreement
-    with a measurement.
+    +4.3 %. Nothing was fitted. It does not validate the parameters: see
+    funke_pure.
 
     NOTHING FITTED IS NOT NOTHING CHOSEN, and the review's single sentence about
     this run fixes none of the three things the number depends on. The page
@@ -112,18 +112,16 @@ validation:
   bakker: >
     The same model computes 488 against 380 (1.28x) for the 95-5 feed and 203
     against 60 (3.4x) for the 50-50 feed. With the exchange coefficients removed
-    (eq. 47) it computes 12.4 and 5.4, i.e. 31x and 11x TOO LOW. So the two
-    measurements discriminate decisively between the two implementations - the
-    gap between them is two orders of magnitude and both data points sit on the
-    same side of it - while agreeing quantitatively with neither. The page says
-    that in those words and does not describe 3.4x as agreement.
+    (eq. 47) it computes 12.4 and 5.4, i.e. 31x and 11x TOO LOW. Both
+    measurements lie between the two implementations, nearer the finite one, at
+    the review's diffusivity ratio of 0.01. With that ratio refitted to 0.31 the
+    infinite one gives 380 and 167, so the two measurements alone do not decide
+    between them. The page does not describe 3.4x as agreement.
   funke_pure: >
-    1.3 is not compared against anything computed on this page. It is the
-    experimental counterpart of the review's own pure-component argument and is
-    stored because the mixture measurement is meaningless without it. The
-    page's own pure-component selectivity, 1.73, is A4.7's stored row for a
-    DIFFERENT system (C1/nC4 at 300 K) and the two are never scored against
-    each other.
+    The same isotherms and diffusivity ratio give 7.4 for the pure-component
+    selectivity at 7.5 kPa of each hexane (eq. 12), 5.7x the measured 1.3. A
+    diffusivity ratio of 0.88 would give 1.3, and then 8.1 for the mixture
+    against the measured 24.
 
 columns:
   - {name: measurement_id, unit: "-", description: "key used in the notebook"}

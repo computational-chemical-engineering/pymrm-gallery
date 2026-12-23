@@ -62,7 +62,7 @@ impact rate law, and contrasts it with the Langmuir-Hinshelwood law
 - **The colliding species needs the narrower range, if its adsorption term can be made large.** At fixed c_A a span of 2.0 <!-- claim: wpartner_tol169_center1 --> in c_B
   is enough when the window is centred at K_B·c_B = 1 + K_A·c_A, and 24 <!-- claim: wpartner_tol169_center01 --> when it is
   centred at a tenth of that, by the same measure and tolerance.
-- **The impact law on the founding LHHW dataset.**
+- **The impact law on the codimer dataset.**
   Hougen & Watson's own mechanism (o) *is* Prins's Eq. (3b) (with the
   product's adsorption term retained). In a numerical experiment, refitted to noiseless
   mechanism-(d) rates over the 1947 design at 200 °C, it misses by 27.4 <!-- claim: lr_o_on_exact_d_mean_pct --> % mean (48 <!-- claim: lr_o_on_exact_d_max_pct --> % worst) at the
