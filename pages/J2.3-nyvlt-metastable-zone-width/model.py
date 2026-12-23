@@ -29,6 +29,9 @@ from pymrm.checks import find_roots
 M_ORDER = 4.0   # nucleation order m (CHOSEN by the page)
 G_ORDER = 1.0   # growth order g (CHOSEN by the page)
 
+#: detection rules ``_event_value`` knows; a new rule adds its name here and a branch there
+RULES = ("count", "peak")
+
 #: model switches; the first entry of each pair is the model, the break table uses the second
 PHYS = dict(m=M_ORDER, g=G_ORDER, nm=1.0, deplete=True, bs=1.0, dep_moment=2, inconsistent_y3=False)
 
@@ -73,7 +76,9 @@ def _event_value(rule, level, Y, f, gam, ph):
     """Event function and its time derivative at a state (count: y0 - level; peak: du/ds)."""
     if rule == "count":
         return Y[1] - level, f[1]
-    return f[0], float(rhs_jac(Y, gam, ph)[1][0] @ f)  # J[0] @ f = d(du/ds)/ds
+    if rule == "peak":
+        return f[0], float(rhs_jac(Y, gam, ph)[1][0] @ f)  # J[0] @ f = d(du/ds)/ds
+    raise ValueError(f"unknown detection rule {rule!r}; known: {', '.join(RULES)}")
 
 
 def _hermite(t, a0, a1, d0, d1, h):
@@ -115,13 +120,19 @@ def march_event(gam, rule, h, level=None, ph=None, theta=0.5, s_max=100.0):
     level : float, optional
         Detection count ``n`` for the count rule.
     ph, theta : dict, float
-        Model switches and the theta of the method (1/2 is Crank-Nicolson).
+        Model switches (the orders ``m`` and ``g`` among them; what is left out keeps its value in ``PHYS``)
+        and the theta of the method (1/2 is Crank-Nicolson).
 
     Returns
     -------
     dict
         ``s`` (the event time ``delta``), ``u``, ``y0`` at the event, ``companion`` (largest relative
         ``|u + y3 - s|/s`` over the steps), ``umax``, ``n_u_ge_1`` (steps with ``u >= 1``), ``steps``.
+
+    Raises
+    ------
+    ValueError
+        For a ``rule`` that ``_event_value`` does not know.
     """
     ph = {**PHYS, **(ph or {})}
     Y = np.zeros(5)

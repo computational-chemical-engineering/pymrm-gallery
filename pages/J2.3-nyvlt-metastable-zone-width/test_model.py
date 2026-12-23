@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -40,3 +41,20 @@ def test_richardson_peak_matches_check_value_and_invariant():
     r = M.event_richardson(1.0, "peak", 0.04)
     assert _rel(r["s"], "R3_delta_p_gref1") < 1e-8
     assert r["companion"] < 1e-11 and r["n_u_ge_1"] == 0
+
+
+def test_unknown_detection_rule_raises():
+    with pytest.raises(ValueError, match="unknown detection rule"):
+        M.march_event(1.0, "mass", 0.04, 0.01)
+    with pytest.raises(ValueError, match="unknown detection rule"):
+        cf.ode_event(1.0, "mass", 0.1)
+
+
+def test_other_orders_match_radau():
+    r = M.event_richardson(1.0, "peak", 0.04, ph=dict(m=6, g=2))
+    assert abs(r["s"] / cf.ode_event(1.0, "peak", m=6.0, g=2.0)[0] - 1.0) < 1e-7
+
+
+def test_elementary_count_route_refuses_other_orders():
+    with pytest.raises(ValueError, match="m = 4"):
+        cf.count_integral(0.5, m=6.0, route="elementary")
