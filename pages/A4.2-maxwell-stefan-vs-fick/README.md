@@ -1,11 +1,24 @@
 # A4.2: Maxwell–Stefan vs Fick for multicomponent mixtures
 
+**When hydrogen, nitrogen and carbon dioxide interdiffuse in a closed cell at 35.2 °C
+and 1 atm, the Maxwell–Stefan equations and Fick's law with a full matrix of
+diffusivities that follows the composition are the same model. One effective
+diffusivity per species, from Wilke's formula, is another model, and it is further from
+the measurements.** The mean error in the nitrogen difference between the two bulbs,
+over the start and the four later sampling times of Duncan and Toor's runs, is 1.4 % <!-- claim: n2_diff_err_ms --> (mole %) for
+Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted to these runs. With
+Wilke's formula and the same pair diffusivities it is 9.1 % <!-- claim: n2_diff_err_wilke --> when nitrogen has its own
+Fick law and carbon dioxide is taken by difference, 3.4 % <!-- claim: n2_diff_err_wilke_elim_n2 --> with nitrogen by difference,
+and 2.7 % <!-- claim: n2_diff_err_wilke_correction --> when a correction flux makes the fluxes sum to zero. In the first of these
+three forms nitrogen cannot move against its own gradient, which it does in the
+measurements; in the other two it can.
+
 Reproduces the bulk-fluid core of Krishna & Wesselingh (1997), *The
 Maxwell–Stefan approach to mass transfer*, Chem. Eng. Sci. 52(6) 861–911
 ([doi:10.1016/S0009-2509(96)00458-7](https://doi.org/10.1016/S0009-2509(96)00458-7)):
 the demonstration that the Maxwell–Stefan formulation and the generalized Fick
 matrix `[D] = [B]^-1 [Gamma]` are two bookkeepings of the same physics, and
-where the scalar effective-diffusivity simplification breaks (osmotic
+three forms of the scalar effective-diffusivity simplification beside them (osmotic
 diffusion, reverse diffusion, diffusion barrier).
 
 ## Headline
@@ -18,11 +31,11 @@ diffusion, reverse diffusion, diffusion barrier).
   is corrected. As printed it misses by 75.1 % <!-- claim: ex2_as_printed_maxdev -->,
   and the rival reading (the typo in `B21`) by
   301.6 % <!-- claim: ex2_rival_b21_maxdev -->. A back-solve from `B11`, `B21`,
-  `B22` alone returns the authors' unrounded diffusivities
+  `B22` alone returns the diffusivities
   3.375e-9 <!-- claim: d12_backsolved -->, 2.507e-9 <!-- claim: d13_backsolved -->
   and 1.661e-9 <!-- claim: d23_backsolved --> m²/s and predicts
-  `B12` = +0.0359e9 <!-- claim: b12_backsolved -->: the printed magnitude to
-  0.21 % <!-- claim: b12_backsolve_magnitude_dev -->, the opposite sign.
+  `B12` = +0.0359e9 <!-- claim: b12_backsolved -->: the printed magnitude within
+  rounding, which allows 3.1 % <!-- claim: b12_backsolve_rounding_dev -->, and the opposite sign.
 - **One physics, two bookkeepings, tested by a route that could fail.** The raw
   friction balances with the `sum(J) = 0` bootstrap, sharing no code with the
   `[B]` route, reproduce `[D](x)` over a fixed random sample of compositions to at most
@@ -34,7 +47,9 @@ diffusion, reverse diffusion, diffusion barrier).
   <!-- claim: n_exp_points --> points): mean absolute deviation
   0.59 % <!-- claim: mean_abs_dev_ms --> (mole %) for Maxwell–Stefan and
   3.14 % <!-- claim: mean_abs_dev_wilke --> for the Wilke scalar law with CO₂
-  eliminated. Over the 22 <!-- claim: n_paired_points --> points after t = 0 (the
+  eliminated; without the t = 0 points
+  0.75 % <!-- claim: mean_abs_dev_ms_after_t0 --> and
+  3.99 % <!-- claim: mean_abs_dev_wilke_after_t0 -->. Over the 22 <!-- claim: n_paired_points --> points after t = 0 (the
   t = 0 points are the initial condition, paired difference exactly zero) the
   paired difference is 3.25 % <!-- claim: mean_abs_dev_wilke_minus_ms -->
   with a standard error of 0.58 % <!-- claim: mean_abs_dev_wilke_minus_ms_se -->
@@ -44,16 +59,24 @@ diffusion, reverse diffusion, diffusion barrier).
   <!-- claim: n_paired_n2_points --> times after t = 0 the paired difference is
   9.61 % <!-- claim: n2_diff_err_wilke_minus_ms --> with standard error
   1.50 % <!-- claim: n2_diff_err_wilke_minus_ms_se -->. Nothing fitted.
-- **The scalar law is a bookkeeping choice.** Its mean deviation is
+- **The scalar law needs a repair, and the answer depends on it.** Its mean deviation is
   1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 --> with N₂ eliminated and
   4.31 % <!-- claim: mean_abs_dev_wilke_elim_h2 --> with H₂ eliminated. Applied
   to all three species its fluxes miss `sum(J) = 0` by
-  104.8 % <!-- claim: wilke_closure_defect --> of the largest flux.
+  104.8 % <!-- claim: wilke_closure_defect --> of the largest flux. With a correction
+  flux on all three species the mean deviation is
+  1.25 % <!-- claim: mean_abs_dev_wilke_correction -->, and nitrogen crosses zero at
+  1.31 <!-- claim: wilke_correction_point_o_time_h --> h with a barrier at
+  8.15 <!-- claim: wilke_correction_barrier_time_h --> h and a bulb difference of
+  0.0912 <!-- claim: wilke_correction_barrier_dx -->.
 - **The anomalies, root-found in time.** Point O (zero N₂ difference) at
   0.959 <!-- claim: n2_point_o_time_h --> h, the diffusion barrier (zero N₂
   flux) at 7.504 <!-- claim: n2_barrier_time_h --> h with a bulb difference of
   0.1231 <!-- claim: n2_barrier_dx -->, extrapolated to zero step. The review's frozen-matrix estimate of
-  the initial flux ratio is off by 6.7 % <!-- claim: frozen_matrix_ratio_error -->.
+  the initial flux ratio is off by 6.7 % <!-- claim: frozen_matrix_ratio_error -->;
+  its nitrogen flux is 0.54 <!-- claim: review_j2_over_full --> of the full solve, because it uses
+  half the difference between the bulbs. The review's Fig. 18 is for a run with practically equal
+  nitrogen in both bulbs, whose barrier is at 6.66 <!-- claim: review_run_barrier_time_h --> h here.
 
 The mean deviation against the measurements is the number page `A4.9` already
 publishes (same discretisation, grid and dataset), so it confirms a faithful port, not
@@ -79,7 +102,15 @@ compositions, `construct_boundary_value_matrices` for the end-face compositions,
 `construct_div`, `NumJac`, `newton`, and `pymrm.checks` for the refinement
 ladders and the roots in time. The solver is the `A4.9` page's; the page's own
 contribution sits at the formulation level (the friction-system route, the
-elimination test, the structure of the scalar law's failure, the B12 sign).
+elimination test, three forms of the scalar law side by side, the B12 sign).
+
+Without a net flux, a scalar law with a positive diffusivity cannot move a species at
+zero gradient or against its own gradient. This holds for a species that carries the law
+itself. It does not hold for a species taken by difference, nor when a correction flux is
+added to all species. Duncan and Toor (1962, p. 38) state that the effective diffusivity of a component is zero,
+singular or negative at the three phenomena, and note that Wilke's method 2, as modified
+by Toor, shows them and his method 1 does not. Method 2 puts the flux ratios into the
+diffusivity; it is neither of the two repairs run here.
 
 ## Files
 
@@ -95,6 +126,38 @@ elimination test, the structure of the scalar law's failure, the B12 sign).
 
 ## Corrections
 
+- 2026-12-23: "the scalar effective diffusivity fails structurally: osmotic diffusion, uphill
+  diffusion, and the diffusion barrier", and one species "always has to be demoted". Only a
+  species that carries a positive scalar diffusivity itself, without a net or correction
+  flux, cannot show these. With nitrogen by difference or with a correction flux the same
+  diffusivities give all three, with errors in the N₂ difference of
+  3.4 % <!-- claim: n2_diff_err_wilke_elim_n2 --> and 2.7 % <!-- claim: n2_diff_err_wilke_correction --> (mole %).
+- 2026-12-23: reuse advice for a different geometry was to change `nu`. That loses mass,
+  because one area serves both bulb balances and the grid starts at the axis. Keep `nu = 0`
+  and put the integral of dz/A(z) in `LA_EFF`.
+- 2026-12-23: reuse advice "add Knudsen terms to $[B]$: the dusty gas model". With wall friction
+  the n balances are independent and the fluxes are not reduced by one: see `A4.3`.
+- 2026-12-23: the review's initial nitrogen flux was printed as confirmed. It is
+  0.54 <!-- claim: review_j2_over_full --> of the full solve,
+  1.785e-5 <!-- claim: j2_scaled_full --> m²/s for the flux times l/c_t; only the flux ratio is comparable.
+- 2026-12-23: the course of nitrogen's effective diffusivity was presented as this page's
+  computation of the review's Fig. 4 sketch. Fig. 4 plots the flux against the gradient;
+  Duncan and Toor (p. 38) state the behaviour, and the review's Fig. 18 plots the flux and
+  the difference against time.
+- 2026-12-23: the digitisation error was given as the only yardstick for the deviations. Duncan
+  and Toor expect a larger experimental error, 2.6 mole % (p. 41). The mean deviation of the Wilke law
+  with nitrogen by difference, 1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->, lies inside it, but single
+  points do not.
+- 2026-12-23: reuse advice to judge a scalar diffusivity from the off-diagonal elements at the feed
+  composition. These depend on the eliminated species: compare the fluxes.
+- 2026-12-23: the review was said to list three situations in which a scalar diffusivity is
+  legitimate. It lists four; flux ratios fixed by a heterogeneous reaction (eq. 35) was missing.
+- 2026-12-23: the back-solve was said to return "the authors' unrounded diffusivities". It returns
+  them within the rounding of the printed elements, which allows
+  3.1 % <!-- claim: b12_backsolve_rounding_dev --> in `B12`; and "the matrices carry two significant
+  figures", where most of [B] and [D] carry three.
+- 2026-12-23: for more species the reuse advice did not name `n_i` and `n_ind`, and for a non-ideal
+  mixture it did not give the order, which is [B]^-1 [Gamma].
 - 2026-11-10: the N₂ difference "peaks +0.1227 at t = 7.52 h" was the largest step
   value of the march; extrapolated to zero step the N₂ flux vanishes at
   7.504 <!-- claim: n2_barrier_time_h --> h, where the difference is
