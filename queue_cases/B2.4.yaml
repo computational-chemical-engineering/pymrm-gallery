@@ -1,33 +1,9 @@
 id: B2.4
 section: B
-title: Beeckman–Froment pore blockage
 catalog_reference: IEC Fundam. 18 (1979)
 priority: P3
 tier: T2
-structures: S3
 status: unclaimed
-reference:
-  authors: ["Beeckman, J. W.", "Froment, G. F."]
-  year: 1979
-  title: Catalyst Deactivation by Active Site Coverage and Pore Blockage
-  container: Industrial & Engineering Chemistry Fundamentals 18(3) 245-256 (1979)
-  doi: 10.1021/i160071a009
-paper:
-  on_disk: Beeckman1979-site-coverage-pore-blockage-IECFund18-245.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    FIRST-PAGE TRAP. PDF page 1 opens with the NOMENCLATURE LIST of the PRECEDING
-    article - a dissolved-oxygen-probe paper, listing "ki = oxygen mass transfer
-    coefficient", "Mg = steady state probe reading in gas" and instrument
-    manufacturers (WTW Weilheim, YSI Yellow Springs). Beeckman & Froment starts
-    after it. This is the second file in this drop with that shape (see also
-    B1.7) and the fifth in the repository.
-    Identity established from the running head "Ind. Eng. Chem. Fundam., Vol. 18,
-    No. 3, 1979", the file's own Title/Author metadata (Jean W. Beeckman /
-    Gilbert F. Froment) and the ACS download stamp article-pdf/18/3/245/.
-    12 pp, journal pages 245-256.
-blocker: null
 text_layer:
   quality: >
     Fair for prose. Percolation/probability expressions need image reads.
@@ -41,17 +17,24 @@ validation_route: >
   To be established off the renders. The qualitative signature (site coverage vs
   pore blockage giving different activity decay shapes) is reproducible without
   any of the paper's data and is the safer page.
-notes: >
-  P3/T2 - do not dispatch ahead of the T0/P1 work.
-  Same author as B2.2 (Froment & Bischoff 1961), unblocked in the same drop, and
-  the natural fourth page of the B2 deactivation series
-  (B2.1 Voorhies -> B2.2 Froment-Bischoff -> B2.3 Levenspiel -> B2.4 Beeckman-Froment).
-  All four sources arrived together on 2026-08-05; that whole series is now
-  sourced end to end, which is unusual and worth exploiting as a connected set
-  rather than four unrelated pages.
-updated: '2026-08-05'
-doi_source: >
-  crossref-auto until 2026-08-05, now verified-against-the-document: the DOI stem
-  i160071a009 is the filename and the ACS download stamp gives volume 18, issue
-  3, first page 245, agreeing with the printed running head, and the file's own
-  Title and Author metadata match the article.
+title: 'Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (IEC FUNDAM. 18(3) 245-256, PAGE = PDF + 244), SOURCE OF THE 1979 NUMBERS; THE PORE WITH DIFFUSION AND ITS CONSTANTS ARE FROM IEC FUNDAM. 21(3) 243-250 (1982). PRINTED:
+  EQS 1-78, TABLE I (42 ROWS), TABLE II (16 ROWS AND >100 A), CONSTANTS OF FIGS 1-6, 8-10, 13-15. RESULTS ONLY AS FIGURES. NOT PRINTED: PORE DISTRIBUTION RULE OF FIG 12, C_A0, K AND THE RATE GROUP
+  OF FIGS 16-17, COKE CONTENT PER COVERED SITE (LEDGER X1-X8). REACTOR LEFT OUT.'
+structures: [S3, S1]
+reference:
+  authors:
+  - Beeckman, J. W.
+  - Froment, G. F.
+  year: 1979
+  title: 'Catalyst Deactivation by Active Site Coverage and Pore Blockage'
+  container: Industrial & Engineering Chemistry Fundamentals 18(3), 245-256
+  doi: 10.1021/i160071a009
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Beeckman1979-site-coverage-pore-blockage-IECFund18-245.pdf
+  open_access: null
+  checked: '2026-12-23'
+blocker: null
+notes: 'PDF page 1 opens with the end of a dissolved-oxygen-probe article, PDF page 12 ends with the start of the next article. The text layer loses the symbols. CORRECTED: the case file said that blockage gives
+  a qualitatively different curve from coverage alone; dead-end pores of 10 to 50 sites follow the two-site coverage law (1 - C/Cm)^2 within 0.024 in activity, so a convex curve does not show blockage.'
+updated: '2026-12-23'

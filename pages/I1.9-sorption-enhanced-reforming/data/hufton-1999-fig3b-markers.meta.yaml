@@ -1,0 +1,45 @@
+dataset_id: hufton-1999-fig3b-markers
+title: "Hufton, Mayorga and Sircar (1999), Fig. 3b: the three markers at 0.1 % CO2 remaining, DIGITISED"
+status: complete
+
+source:
+  authors: ["Hufton, J. R.", "Mayorga, S.", "Sircar, S."]
+  year: 1999
+  title: "Sorption-enhanced reaction process for hydrogen production"
+  container: "AIChE Journal 45, 248-256"
+  doi: "10.1002/aic.690450205"
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Fig. 3b, p. 251: dry mole fractions of CO2 and CO (right axis, ppm, log) and H2 (left axis, %) against (1-f)x100 (%)"
+  tool: "pdfimages (native bitmap of the figure) and marker centres read on its pixels"
+  resolution: "native 300 ppi bitmap; 132.1 px per decade on the abscissa, 67.75 px per decade in ppm, 5.42 px per point in H2"
+  procedure: >
+    Axes from the centres of the frame lines: x = 1086.5 px at 0.0001 % and 1879 px at 100 %,
+    y = 556.5 px at 0.01 ppm and 0 %, 14.5 px at 1e6 ppm and 100 %. Each marker centre is the
+    middle of its pixel extent; the abscissa of 0.1 % is at x = 1482.75 px.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: >
+    About 1 px in the marker centre: 3.5 % of the value in ppm, 0.2 points in H2.
+
+conditions: >
+  Computed batch equilibrium of the paper (Eqs. 3 to 10) at 450 C, 50 psig and H2O/CH4 = 6,
+  at (1-f)x100 = 0.1 %. Model output, not a measurement.
+
+columns:
+  - {name: species, unit: "-", description: "CO2, CO or H2"}
+  - {name: value, unit: "see unit column", description: "dry mole fraction read"}
+  - {name: unit, unit: "-", description: "ppm or %"}
+  - {name: x_px, unit: px, description: "marker centre, pixel column of the native bitmap"}
+  - {name: y_px, unit: px, description: "marker centre, pixel row of the native bitmap"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.

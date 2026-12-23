@@ -31,10 +31,16 @@ origin_not_consulted:
   - authors: ["Tronconi, E., Bassini, M., Forzatti, P. and Carmello, D.", "Grigull, U. and Tratz, H.", "Kolaczkowski, S. T., Crumpton, P. and Spence, A.", "Aris, R.", "Finlayson, B. A.", "Liu, Y.", "Zygourakis, K."]
     container: "works as printed on the paper's reference list (p. 2387)"
     note: "Each is cited by the paper, not consulted. The discrete model (Tronconi et al.) is not rebuilt; no number of the page needs these works."
+  - authors: ["Keller, J. B."]
+    year: 1964
+    title: "A Theorem on the Conductivity of a Composite Medium"
+    container: "Journal of Mathematical Physics 5, 548-549"
+    doi: "10.1063/1.1704146"
+    note: "The duality of two-dimensional two-phase media. Cited by the page, not by the paper, and not consulted; the page gives its own short proof."
 
 pymrm_min_version: "3.4.0"
 modules: [studies.py]
-runtime_seconds: 150
+runtime_seconds: 169
 datasets:
   - groppi-tronconi-1996-table1.csv
   - groppi-tronconi-1996-fig2-eps09-curve.csv
@@ -53,7 +59,7 @@ validation:
 adds: >
   Two solves the paper does not make: the conduction problem of the unit cell with its conductivity jump on a
   graded 2-D grid with harmonic face conductivities (construct_grad, construct_div, construct_coefficient_matrix),
-  which turns Eq. 12 into a bound with a measured bias; and the two-phase continuum model on (z, r) as one
+  which measures the bias of Eq. 12, an upper bound by a variational argument; and the two-phase continuum model on (z, r) as one
   monolithic Newton system (ConvFluxTVD, newton on the exact Jacobian). The Bessel-mode route used here relies on a linear
   constant-coefficient model, so its derivation does not cover the paper's temperature-dependent air properties.
 

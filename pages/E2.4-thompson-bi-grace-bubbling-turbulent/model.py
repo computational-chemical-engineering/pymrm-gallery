@@ -9,7 +9,8 @@ Units are SI (m, s, kg, Pa s); concentrations are normalised by C_IN = 1, conver
 
 Reaction (CHOSEN reading A): the rate per unit volume of phase j is k_r phi_j C (k_r per particle volume); reading B
 uses k_r rho_S phi_j C and reading D k_r eps_j C. Every function takes the printed constants as one dictionary ``p``
-(keys fkq, fPe, phiL0, fc, Dm, Dt, db, dp, Ms0, mu, rhos, rhog, g); its values may be numpy arrays (rounding corners).
+(keys fkq, fPe, phiL0, fc, Dm, Dt, db, dp, Ms0, mu, rhos, rhog, g; Ht only for ``h_pe="Ht"``); its values may be numpy
+arrays (rounding corners).
 
 Routes: ``x_adpfr`` (Danckwerts closed form), ``two_phase_exact`` (the 4 x 4 linear system by eigenmodes, each mode
 normalised at the end where it decays), ``TwoPhaseFV`` (pymrm, first order by one sparse solve, second order by
@@ -67,7 +68,7 @@ def closures(p, U, eps_mf, m=1.0, h_pe="bed", sc_sign=1.0):
     phiH = (1.0 - p["fc"]) * p["Ms0"] / (p["rhos"] * Ac)                           # M_s = rho_S phi H A_c (p. 2179)
     H = phiH / phi
     Sc = p["mu"] / (p["rhog"] * p["Dm"])
-    Hpe = {"bed": H, "Ht": p["Ht"] + 0.0 * H, "Hmf": phiH / (1.0 - eps_mf) + 0.0 * H}[h_pe]
+    Hpe = p["Ht"] + 0.0 * H if h_pe == "Ht" else {"bed": H, "Hmf": phiH / (1.0 - eps_mf) + 0.0 * H}[h_pe]
     Pe = (m * p.get("pe_mult", 1.0) * p["fPe"] * Ar ** 0.32 * (p["Dt"] / p["dp"]) ** 0.02344 * Sc ** (-0.2317 * sc_sign)
           * (Hpe / p["Dt"]) ** 0.2854)                                               # eq 37
     Dz = U * H / Pe                                                                  # eq 37, Pe = U H / D_z
@@ -99,8 +100,8 @@ def pt_logistic(U, mean=0.485, sd=0.2):
     return expit((np.asarray(U, float) - mean) / s)
 
 
-# codehealth: allow params -- the operating point (k_r, U, eps_mf, P_T) and two documented reading switches
-def phases(p, kr, U, eps_mf, PT, m=1.0, rate="A"):
+# codehealth: allow params -- the operating point (k_r, U, eps_mf, P_T) and three documented reading switches
+def phases(p, kr, U, eps_mf, PT, m=1.0, rate="A", split="eq34"):
     """Phase parameters of eqs 27-30 and the allocation (eqs 7-13) at one velocity.
 
     Parameters
@@ -119,6 +120,9 @@ def phases(p, kr, U, eps_mf, PT, m=1.0, rate="A"):
         Multiplier on eq 37's Peclet number.
     rate : {"A", "B", "D"}, optional
         Reaction basis (A CHOSEN: k_r phi_j; B: k_r rho_S phi_j; D: k_r eps_j).
+    split : {"eq34", "Umf"}, optional
+        L-phase gas velocity in the bubbling limit of eq 27: U_b of eq 34 (as printed), or the value that the gas
+        balance gives with the dense phase at U_mf, (U - psi_H U_mf)/psi_L (not printed; eq 34 stays in eq 35).
 
     Returns
     -------
@@ -127,11 +131,14 @@ def phases(p, kr, U, eps_mf, PT, m=1.0, rate="A"):
         qL, qH, H.
     """
     c = closures(p, U, eps_mf, m)
-    uL = (1.0 - PT) * c["Ub"] + PT * U                                          # eq 27
     DL = (1.0 - PT) * p["Dm"] + PT * c["Dz"]                                    # eq 28
     phiL = (1.0 - PT) * p["phiL0"] + PT * c["phi"]                              # eq 29
     psiL = (c["eps"] - eps_mf) / (1.0 - p["phiL0"] - eps_mf)                    # eq 30
     psiH = 1.0 - psiL                                                           # eq 7
+    if split not in ("eq34", "Umf"):
+        raise ValueError(f"unknown split reading {split!r}")
+    uLB = c["Ub"] if split == "eq34" else (U - psiH * c["Umf"]) / psiL          # bubbling limit of u_L
+    uL = (1.0 - PT) * uLB + PT * U                                              # eq 27
     phiH = (c["phi"] - psiL * phiL) / psiH                                      # solids volume balance
     uH = (U - psiL * uL) / psiH                                                 # gas flow balance (q_L + q_H = 1)
     epsL, epsH = 1.0 - phiL, 1.0 - phiH
@@ -158,8 +165,11 @@ def x_adpfr(p, kr, U, eps_mf, m=1.0, h_pe="bed", sc_sign=1.0):
     a = sqrt(1 + 4 Da/Pe), Da = k_r phi H / U. Vectorised over arrays in ``p``, ``kr`` and ``eps_mf``.
     """
     c = closures(p, U, eps_mf, m, h_pe, sc_sign)
-    Da = kr * c["phiH"] / U
-    Pe = c["Pe"]
+    return x_danckwerts(kr * c["phiH"] / U, c["Pe"])
+
+
+def x_danckwerts(Da, Pe):
+    """Danckwerts closed form X(Da, Pe) of a first-order axially dispersed plug flow (fraction)."""
     a = np.sqrt(1.0 + 4.0 * Da / Pe)
     return 1.0 - 4.0 * a * np.exp(0.5 * Pe * (1.0 - a)) / ((1.0 + a) ** 2 - (1.0 - a) ** 2 * np.exp(-a * Pe))
 

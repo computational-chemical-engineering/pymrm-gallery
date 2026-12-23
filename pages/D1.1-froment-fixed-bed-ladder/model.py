@@ -31,12 +31,16 @@ eta_sphere, phi_prime
     Eqs. (11.9.1-11) and (11.9.1-12).
 Ladder
     The five rungs, one finite-volume assembly, solved with ``pymrm.newton``.
+AxisLadder
+    Rung 5 judged by its axis temperature instead of the radial mean.
 Pellet
     Eqs. (11.9.1-3) and (11.9.1-4) on a spherical grid, one node of the bed.
 hotspot
     A hot spot root-found on a local cubic, never a grid maximum.
 guess_from_rung1, solve_robust, T_max_safe
     Fixed-inlet solves from a deterministic guess.
+ignited_guess
+    A profile that ignites at a chosen position, to look for further roots.
 NotACrossing, crossing_control, p0_critical
     The inlet partial pressure at which the hot spot reaches a ceiling, by
     bisection along the start-up branch, checked on every call.
@@ -62,7 +66,8 @@ from pymrm import (NumJac, construct_coefficient_matrix, construct_convflux_upwi
                    construct_div, construct_grad, newton)
 
 __all__ = ["KCAL", "Reactor", "film", "eta_sphere", "phi_prime", "Ladder", "Pellet",
-           "hotspot", "guess_from_rung1", "solve_robust", "T_max_safe", "RAMP",
+           "AxisLadder", "hotspot", "guess_from_rung1", "ignited_guess",
+           "solve_robust", "T_max_safe", "RAMP",
            "CTL_DELTA", "CTL_JUMP", "CTL_STATS", "NotACrossing", "crossing_control",
            "p0_critical", "cross_scan", "ode_reference", "p0_critical_ode",
            "richardson"]
@@ -267,7 +272,8 @@ class Ladder:
     film_scale : float
         Factor on both film coefficients (rungs 3 and 4).
     D_e : float
-        Effective diffusivity in the particle (m2/s, rung 4).
+        Effective diffusivity in the particle (m2/s, rung 4). The chapter prints
+        none for this catalyst; the default 1e-6 is an assumed value.
     pe_mr, pe_hr, alpha_w, lam_er : float, optional
         Radial Peclet numbers, wall coefficient and radial conductivity of
         rung 5; default the design case's.
@@ -469,6 +475,14 @@ class Ladder:
         return c[:, 0, 1] if self.rung == 5 else c[..., 1]
 
 
+class AxisLadder(Ladder):
+    """Rung 5 whose hot spot, and so whose threshold, is that of the tube axis."""
+
+    def bulk_T(self, c):
+        """The temperature every hot-spot routine reads, here the axis temperature."""
+        return self.axis_T(c)
+
+
 class Pellet:
     """Eqs. (11.9.1-3) and (11.9.1-4) on a spherical pymrm grid, one node of the bed.
 
@@ -607,6 +621,26 @@ def guess_from_rung1(lad, p0):
     g[..., 0] = c1[:, 0]; g[..., 1] = c1[:, 1]
     if lad.nf == 4:
         g[..., 2] = c1[:, 0]; g[..., 3] = c1[:, 1]
+    return g
+
+
+def ignited_guess(lad, p0, z0, rise=600.0, decay=0.3):
+    """A guess that has already ignited at ``z0``, for a one-dimensional rung 1 or 2.
+
+    Parameters
+    ----------
+    lad : Ladder
+        The model.
+    p0 : float
+        Inlet partial pressure (atm).
+    z0 : float
+        Position of the front (m): the feed up to there, no reactant beyond it.
+    rise, decay : float
+        Temperature rise at the front (K) and the length over which it decays (m).
+    """
+    z, g = lad.z_c, np.empty(lad.shape)
+    g[:, 0] = np.where(z > z0, 1e-6, p0)
+    g[:, 1] = lad.T_r + np.where(z > z0, rise * np.exp(-(z - z0) / decay), 0.0)
     return g
 
 

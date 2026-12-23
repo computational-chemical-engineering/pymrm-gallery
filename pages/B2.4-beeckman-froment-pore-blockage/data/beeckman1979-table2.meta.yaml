@@ -1,0 +1,27 @@
+dataset_id: beeckman1979-table2
+title: "Table II: number of pores and sites per pore used for Fig. 6"
+status: complete
+source:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1979
+  title: "Catalyst Deactivation by Active Site Coverage and Pore Blockage"
+  container: "Industrial & Engineering Chemistry Fundamentals 18(3), 245-256"
+  doi: 10.1021/i160071a009
+  access: "institutional subscription (lawful access)"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+acquisition:
+  method: table
+  figure: Table II, p. 249 (PDF p. 5)
+  operator: "Claude Opus 5.6 (assisted), plan agent"
+  date: 2026-12-23
+  estimated_error: "integers as printed"
+columns:
+  - {name: diameter_A, unit: "angstrom", description: "average pore diameter"}
+  - {name: sites, unit: "-", description: "number of sites in the class"}
+  - {name: pores, unit: "-", description: "number of pores in the class"}
+  - {name: sites_per_pore, unit: "-", description: "sites in one pore"}
+redistribution_basis: >
+  Numerical values are facts; extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The original figure or table image is not reproduced.
+notes: >
+  The last printed row, larger than 100 angstrom with 225 sites, has no pore count and is not in the CSV; with it the sites add to 1000. Pores times sites per pore equals the sites in all 16 rows. The total of 1000 sites is the choice of the authors.

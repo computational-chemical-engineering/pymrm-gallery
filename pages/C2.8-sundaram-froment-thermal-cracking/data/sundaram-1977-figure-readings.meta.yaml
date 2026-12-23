@@ -1,0 +1,55 @@
+dataset_id: sundaram-1977-figure-readings
+title: "Readings of part I Figs 2 and 4 and part II Figs 4 to 6"
+status: complete
+
+source:
+  authors: ["Sundaram, K. M.", "Froment, G. F."]
+  year: 1977
+  container: "Chemical Engineering Science 32, 601-608 (part I) and 609-617 (part II)"
+  doi: "10.1016/0009-2509(77)80225-X"
+  access: "institutional subscription, TU Eindhoven (lawful access); part II doi 10.1016/0009-2509(77)80226-1"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+provenance_tier:
+  tier: 4
+  note: >
+    DIGITISED figure readings, not a data table. "measured" is read on the curve that the
+    figures label "Experimental", drawn by the authors through runs that they do not tabulate.
+
+acquisition:
+  method: digitised
+  resolution: "500 ppi; 1 px = 0.052 wt % (part II Fig. 5, left axis), 0.0052 wt % (right axis), 0.026 wt % (part I Fig. 4, C3H6 axis)"
+  figure: "Part I Fig. 2 (p. 605, PDF 5), part I Fig. 4 (p. 607, PDF 7), part II Fig. 4 (p. 615, PDF 7), part II Fig. 5 (p. 616, PDF 8), part II Fig. 6 (p. 616, PDF 8)"
+  tool: "poppler pdftoppm at 500 ppi, numpy and scipy.ndimage"
+  procedure: >
+    Axes from the tick marks, with linear interpolation between neighbouring ticks (part II
+    Fig. 5) or a correction for the tilt of the base line (part I Fig. 4), and from the decade
+    marks (part I Fig. 2). A symbol is read at the centre of its enclosed white area, or of its
+    outer box where a curve crosses it; a curve at the middle of its line at the x of the symbol.
+    Only the points that the page compares are read; the figures show more. Part II Figs 4 and 6
+    (ethylene, the authors' calculated point near half conversion of n-butane) are read by eye against the
+    axis ticks on a crop of the page image, with an error of 0.5 wt % and 0.5 % in conversion.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: >
+    Column error, in the unit of value; conversions within 0.5 %. In part I Fig. 2 the reading
+    of the 800 and 825 C points of k1 and k8 differs from part I Table 2 by up to 6 %, which is
+    taken as the error of the 775 C readings.
+
+columns:
+  - {name: part, unit: "-", description: "I or II"}
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: quantity, unit: "-", description: "species (yield) or rate coefficient"}
+  - {name: kind, unit: "-", description: "calculated (authors' point), measured (their experimental curve) or estimate"}
+  - {name: x, unit: "% or degC", description: "conversion of n-butane (II Fig. 5) or propane (I Fig. 4); temperature (I Fig. 2)"}
+  - {name: value, unit: "wt %, 1/h or l/(mol h)", description: "reading"}
+  - {name: error, unit: "unit of value", description: "reading error"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). The original figure and
+  table images are NOT reproduced.

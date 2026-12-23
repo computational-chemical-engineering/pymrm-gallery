@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 338
+runtime_seconds: 313
 datasets:
   - krishna-baur-2003-sorption-parameters.csv
   - krishna-baur-2003-printed-results.csv
@@ -23,7 +23,7 @@ datasets:
 validation:
   - "Karger eq. (23) reproduces the review's printed D_x(0) and D_y(0) to 0.29 % <!-- claim: karger_xy_max_rel_dev --> at worst from Table 3's jump frequencies and the cell dimensions printed beside them."
   - "The review prints two values for one orientation-averaged diffusivity, 4.1 % <!-- claim: karger_table3_vs_text_rel --> apart; eq. (24) recovers Table 3's to 0.070 % <!-- claim: karger_table3_rel_dev --> and the text's to -0.013 % <!-- claim: karger_text_rel_dev --> from the text's own printed D_z, and the gap is a factor of two in that D_z (printed over computed 0.50005 <!-- claim: karger_z_printed_over_computed -->, half the computed value within half a unit of the printed last digit)."
-  - "OUT OF SAMPLE: the review applies eq. (23) a second time, to CH4, and prints only the average; the halved D_z reproduces it to -0.25 % <!-- claim: karger_CH4_halved_rel_dev --> and eq. (23c) as printed misses by +5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->."
+  - "OUT OF SAMPLE: the review applies eq. (23) a second time, to CH4, and prints only the average; the halved D_z reproduces it to -0.25 % <!-- claim: karger_CH4_halved_rel_dev --> and eq. (23c) with its denominator repaired and no halving misses by +5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->."
   - "The DSL isotherm eq. (32) with Table 2's 3MP row gives the review's two worked loadings within half a unit of their printed last digit (at worst 0.41 <!-- claim: dsl_3MP_halfunits_max --> of it)."
   - "Eq. (33) against a central difference of ln P in ln Theta: worst gap 2.5e-6 <!-- claim: gamma_eq33_vs_numerical -->, inside the difference's truncation and round-off budget; an identity check that detects a mis-transcribed FORMULA (a dropped site factor) and never a mis-transcribed PARAMETER."
   - "The two-extrema survey has NO printed target, so its EXPOSURE is measured: of four injected transcription slips, 1 <!-- claim: extrema_survey_verdicts_moved --> rewrites the survey's count, another moves the 2MB minimum from 5.71 <!-- claim: extrema_2MB_thmin --> to 4.19 <!-- claim: extrema_2MB_thmin_slipped --> with every verdict unchanged, and the eq. (33) identity does not see any of them."
@@ -48,15 +48,19 @@ adds: >
 
 agreement: >
   The consistent printed targets reproduce to 0.78 % <!-- claim: targets_worst_rel_dev -->
-  at worst; the running text's orientation-averaged diffusivity is out by
-  4.2 % <!-- claim: karger_eq23_vs_text_rel --> and is reported as a printed
-  inconsistency rather than scored. Nothing is fitted.
+  at worst. Three further printed numbers do not follow from eq. (23) and are
+  reported as inconsistent, not scored: D_z of 2MH (a factor of two), the running
+  text's average built on it (4.2 % <!-- claim: karger_eq23_vs_text_rel -->) and the
+  CH4 average (5.0 % <!-- claim: karger_CH4_unhalved_rel_dev -->). Nothing is fitted.
 
 caveats: >
   TIER 6 AND REPRODUCTION, NOT VALIDATION. Every target is a number Krishna &
-  Baur themselves computed. Every experimental comparison inside this page's
-  scope lives only in a figure, and nothing here rests on one. The review's
-  mixture membrane selectivities are stated in its running text and belong to
+  Baur themselves computed. The review's experimental comparisons for a single
+  component are in figures, with one exception found in the text, a pure-component
+  nC6/3MP permeation selectivity of 1.3 (Funke et al.) that H1.9 compares with the
+  same flux law; nothing here rests on a measurement. The review was read as the
+  publisher's electronic text, without page images. The mixture membrane
+  selectivities are stated in the review's running text and belong to
   case H1.9. Scope: single component only. The review's Fig. 10(a) reports an
   inflection in the 3MP desorption kinetics that the page does not reproduce
   under either stated loading dependence of the M-S diffusivity: the desorption

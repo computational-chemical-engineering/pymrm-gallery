@@ -64,6 +64,7 @@ class Cfg:
     fig22_start: float = 376.0      # Figure 2.2: temperature from which the rate doubles, K
     c0free_drop_t0: bool = False    # the t = 0 reading dropped from the C_A0-free fit
     befit_levels: tuple = (60, 120, 240)   # cells of the fit-through-the-discrete-model ladder
+    c_scale: float = 1.0            # concentration unit of the log-log lines, in mol/L per unit (1: mol/L)
 
 
 def rel(a, b):
@@ -294,6 +295,29 @@ def nls_stats(p, f, j, nobs, dof_n=False):
     return dict(p=p, rss=rss, dof=nobs - 2, s2=s2, jj=jj, cov=cov, se=se, rho=cov[0, 1] / (se[0] * se[1]))
 
 
+def line_se_ratio(x):
+    """Standard error of the intercept of a straight line at x = 0 over that of the intercept at the
+    decorrelating abscissa, for abscissae ``x`` (the factor is 1/sqrt(1 - rho^2); returns (rho, ratio))."""
+    x = np.asarray(x, dtype=float)
+    n, xm = len(x), x.mean()
+    rho = -xm / math.sqrt(xm ** 2 + np.sum((x - xm) ** 2) / n)
+    return rho, 1.0 / math.sqrt(1.0 - rho ** 2)
+
+
+def eq59_fit(t, c, c0=10.0, x0=(0.01, 0.3)):
+    """Least squares of the integrated rate k C^2/(1 + K C) (Levenspiel Eq. 59 with m = 2, n = 1):
+    k t = (1/C - 1/C0) + K ln(C0/C), solved for C at each time. Returns (k, K, rss, local order at 10 mol/L,
+    local order at 1 mol/L), the local order being d ln r / d ln C = 2 - K C/(1 + K C)."""
+    def conc(q):
+        k, kk = q
+        return np.array([brentq(lambda cc: (1 / cc - 1 / c0) + kk * math.log(c0 / cc) - k * ti, 1e-9, c0,
+                                xtol=1e-14, rtol=1e-14) for ti in t])
+    s = least_squares(lambda q: conc(q) - c, x0, bounds=([1e-6, 0.0], [10.0, 50.0]), x_scale=[0.01, 0.1],
+                      xtol=1e-14, ftol=1e-14, gtol=1e-14)
+    kk = s.x[1]
+    return s.x[0], kk, float(np.sum(s.fun ** 2)), 2 - kk * 10 / (1 + kk * 10), 2 - kk / (1 + kk)
+
+
 def r2(b, fl, dtab, cfg, M):
     """Example 3.1 batch fit, order tests, leave-one-out and the book's own routes (rows R2_ of the check values)."""
     t_all = np.array([float(x["t_s"]) for x in b])
@@ -418,6 +442,18 @@ def r2(b, fl, dtab, cfg, M):
     covl = float(np.sum(fl_(pl) ** 2)) / dof * np.linalg.inv(jl_(pl).T @ jl_(pl))
     M["R2_nlslog_n"], M["R2_nlslog_se_n"] = pl[1], math.sqrt(covl[1, 1])
     M["R2_nlslog_n_minus_nls_in_se"] = (pl[1] - nhat) / se[1]
+    # the same ratio for the ln C fit, with C in units of cfg.c_scale mol/L: ln k moves by -n ln(c_scale) per unit
+    lrl = -covl[0, 1] / covl[1, 1] + math.log(cfg.c_scale)
+    trl = np.array([[1.0, lrl], [0.0, 1.0]])
+    M["R2_nlslog_se_ratio_lnk_over_lnkref"] = math.sqrt(covl[0, 0] / (trl @ covl @ trl.T)[0, 0])
+    # F test of order 1 against the free order with the charge a fitted reading (same data as the C_A0-free fit)
+    fn1 = lambda q: c_closed(tf, q[0], 1.0, q[1]) - cf_
+    s1 = least_squares(fn1, [math.log(0.005), c0], xtol=1e-15, ftol=1e-15, gtol=1e-15, method="lm")
+    dof_f = len(tf) - 3
+    f_stat = (float(np.sum(s1.fun ** 2)) - rssf) / (rssf / dof_f)
+    M["R2_c0free_F_n1"], M["R2_c0free_p_n1"] = f_stat, float(stats.f.sf(f_stat, 1, dof_f))
+    # a rival law with two constants on the same readings: k C^2/(1 + K C)
+    _, _, M["R2_eq59_rss_mol_L2"], M["R2_eq59_order_10"], M["R2_eq59_order_1"] = eq59_fit(t, c, c0)
     # fit vs test: leave-one-out over the six readings (free order, and orders 1 and 2)
     tt6, cc6 = t_all[1:], c_all[1:]
     loo = {"free": [], "n1": [], "n2": []}
@@ -452,6 +488,9 @@ def r2(b, fl, dtab, cfg, M):
     M["R2_diff_lsq_n_printed_cols"] = bd[1]
     M["R2_diff_lsq_k_printed_cols"] = back(bd[0])
     M["R2_diff_n_halfunits_vs_143"] = abs(bd[1] - 1.43) / 0.005
+    ls = math.log10(cfg.c_scale)                 # the abscissa is log10 C with C in units of cfg.c_scale mol/L
+    M["R2_ex32_loglog_rho"], M["R2_ex32_loglog_se_ratio"] = line_se_ratio(xd + ls)
+    M["R2_fraclife_loglog_rho"], M["R2_fraclife_loglog_se_ratio"] = line_se_ratio(x + ls)
     # arithmetic inside the printed column-3 expressions (rows t = 120 s and 180 s)
     s120, s180 = 6.0 / (10.0 + 252.0), 3.0 / (255.0 - 24.0)
     M["R2_ex32_slope_t120_from_expression"], M["R2_ex32_slope_t180_from_expression"] = s120, s180

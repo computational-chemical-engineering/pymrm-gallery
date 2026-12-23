@@ -1,0 +1,28 @@
+dataset_id: beeckman1979-fig5-fig6-drawn
+title: "Figs. 5 and 6: drawn curves at nine activity levels"
+status: complete
+source:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1979
+  title: "Catalyst Deactivation by Active Site Coverage and Pore Blockage"
+  container: "Industrial & Engineering Chemistry Fundamentals 18(3), 245-256"
+  doi: 10.1021/i160071a009
+  access: "institutional subscription (lawful access)"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+acquisition:
+  method: digitised
+  tool: "the plan agent's script b24_figures.py (build notes, not in the repository) on 300 ppi page images: centre of the dark run nearest to the formula in each pixel row"
+  figure: Figures 5 and 6 (pp. 249 and 250)
+  operator: "Claude Opus 5.6 (assisted), plan agent"
+  date: 2026-12-23
+  estimated_error: "0.003 in coverage"
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: curve, unit: "-", description: "5: sites per pore; 6: coke size in angstrom"}
+  - {name: activity, unit: "-", description: "relative activity"}
+  - {name: coverage_drawn, unit: "-", description: "coverage of the drawn curve"}
+redistribution_basis: >
+  Numerical values are facts; extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The original figure or table image is not reproduced.
+notes: >
+  The run nearest to the formula is taken, so a reading supports the formula only where the neighbouring curve lies further away than the deviation; one number per figure (rows per unit activity) was fitted. DIGITISED calculated curves, not measurements.

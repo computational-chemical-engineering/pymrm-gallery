@@ -1,0 +1,3 @@
+key,value,half_width,unit,page,where
+time,400,,d,A247,"Fig. 8, abscissa at which the line is read (chosen: the horizon of the page)"
+capacity,4.749,0.003,Ah,A247,"Fig. 8, solid line (model prediction at 15 C from data at 30-60 C)"

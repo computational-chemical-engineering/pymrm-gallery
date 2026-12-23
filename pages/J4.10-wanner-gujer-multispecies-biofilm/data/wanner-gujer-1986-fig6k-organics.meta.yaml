@@ -1,0 +1,45 @@
+dataset_id: wanner-gujer-1986-fig6k-organics
+title: 'Fig. 6k of Wanner and Gujer (1986): uptake of organics from the bulk liquid against time, case 5'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED curve computed by the paper, not a measurement.
+source:
+  authors:
+  - Wanner, O.
+  - Gujer, W.
+  year: 1986
+  title: A multispecies biofilm model
+  container: Biotechnology and Bioengineering 28, 314-328
+  doi: 10.1002/bit.260280304
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 ppi scan of the page; 37.8 px per g/(m2 d), 38 px per d
+  figure: Fig. 6k, journal page 321 (PDF page 8), solid curve j_L1
+  tool: script with numpy and PIL on the scan, not in the repository
+  procedure: Axes calibrated on the frame lines (0 and 10 d, 0 and 10 g/(m2 d)), the upper and the lower one each
+    fitted by a straight line because the scan is slightly tilted. The value is the centre of the black run of the
+    curve, averaged over the seven pixel columns around each time.
+  control: the same rule on Fig. 6f (case 1) at 6 d gives 2.39 g/(m2 d); Table VI prints 2.412
+  operator: Claude, assisted
+  date: '2026-12-23'
+  estimated_error: '+-0.03 g/(m2 d): 1 px, lines 3 to 4 px thick'
+  completeness: 6 times between 5.5 and 9.5 d, away from the crossing with the ammonium curve near 4.5 d and from
+    the label near 7 d; the ammonium and oxygen curves are not digitised
+conditions: MODEL curve of the paper, not a measurement. Case 5.
+columns:
+- name: t_d
+  unit: d
+  description: time
+- name: J1_g_m2_d
+  unit: g/(m2 d)
+  description: uptake flux of organics (COD) from the bulk liquid
+- name: run_px
+  unit: px
+  description: height of the black run
+use: Compared with the organics uptake that the reactor balance gives for Fig. 8, and with the model (R7).
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

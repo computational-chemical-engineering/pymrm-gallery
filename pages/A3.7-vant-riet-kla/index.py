@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "van 't Riet's k_L a correlation: a branched power law, what its data can and cannot resolve, and the measuring method it outgrows"
-# description: "Two constants for coalescing water and two for ionic solutions. On the review's own printed numbers the ionic v_s exponent is inside its own error bar, the ion enhancement falls below the range the review expects for it in one corner of the window, and eq. 9 predicts mass transfer fast enough that the well-mixed-gas assumption behind eq. 2 under-reports k_L a by 19 % (pure water) to 45 % (ionic) in this page's own transient."
+# title: "van 't Riet's k_L a correlation for stirred vessels, and what gas depletion does to a measured k_L a"
+# description: "At one worked point (2600 L, 0.5 cm/s, plug-flow gas that starts at the inlet composition, assumed holdup 0.10 and Henry constant 30) a gassing-out evaluation that holds the gas at its inlet composition reads k_L a 19 % low in pure water and 45 % low in a strong ionic solution. Also what each term of van 't Riet's two correlations is worth over the printed window: deleting the ionic v_s term costs 26 %, inside the 20-40 % accuracy the review claims."
 # categories: [sec:A, struct:S3, struct:S4, tier:T1, data:tier6, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -27,16 +27,29 @@
 # **Catalog ID:** `A3.7` · **Structures:** `S3` (1-D steady convection with a
 # linear sink), `S4` (1-D transient PDE coupled to a lumped phase) · **Tier:** T1
 #
-# Two numbers predict volumetric oxygen transfer in a stirred vessel: the power
-# the impeller puts into the liquid, and the superficial gas velocity. That is
-# the claim, and it has survived since 1979 as the default sizing correlation for
-# aerated fermenters. It comes in two versions, one for water and one for water
-# with salt in it, and they are not small perturbations of each other.
+# **In one computed case, a $k_\mathrm{L}a$ evaluated from a gassing-out test comes out 19.1 % too
+# low in pure water and 45.4 % too low in a strong ionic solution, because the gas
+# loses oxygen on its way up while the evaluation holds it at the inlet composition.** In
+# such a test the oxygen is stripped from the liquid and its return is followed after the
+# air is switched on. The case is a 2600 L stirred vessel at a superficial gas velocity of
+# 0.5 cm/s and the geometric middle of the correlation's power range, with plug-flow gas
+# that starts at the inlet composition, the true $k_\mathrm{L}a$ from van 't Riet's correlation
+# (1979), and an assumed gas holdup of 0.10 and Henry constant (gas over liquid
+# concentration) of 30. At this point a perfectly mixed gas, or nitrogen left in the
+# bubbles at the start, makes both errors larger. Van 't Riet's review warns of the effect
+# and refers to Dunn and Einsele (1975) and Dang et al. (1977) for corrections; neither was
+# read for this page.
 #
-# This page implements both branches, asks what the review's own printed numbers
-# can and cannot decide about the four exponents in them, and then uses pymrm to
-# put a number on the one assumption the review warns about in words and never
-# quantifies.
+# The ionic value depends on the assumptions: changing the holdup, the Henry constant, the
+# start gas, the gas mixing or the fit window one at a time moves it between 22.6 % and
+# 71.6 % over the values tried (Validation).
+#
+# The correlation predicts volumetric oxygen transfer in a stirred vessel from two
+# numbers, the power the impeller puts into the liquid and the superficial gas
+# velocity. It comes in two versions, one for water and one for water with salt in it,
+# and they are not small perturbations of each other. This page implements both
+# branches, asks from the review's printed numbers what each term is worth, and then
+# uses pymrm for the gas depletion.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -85,9 +98,9 @@ T_START = time.time()
 #
 # **This is a review, and most of what is in it is somebody else's.** The title
 # says so: *Review of Measuring Methods and Results in Nonviscous Gas-Liquid Mass
-# Transfer in Stirred Vessels*. Its Literature Cited runs to a column and a half,
-# its five figures compile other people's measurements, and the running text spends
-# most of its length judging measuring methods rather than reporting results.
+# Transfer in Stirred Vessels*. Its Literature Cited lists 76 papers, Figures 1 to 4
+# compile measurements, mostly other people's (Figures 1 to 3 include his own of
+# 1975), and the first part of the running text judges measuring methods.
 #
 # Two things in it are van 't Riet's own, and they are what this page is about.
 # He correlates the whole compiled body of data with
@@ -102,14 +115,15 @@ T_START = time.time()
 #
 # **Why a stirred tank shows up in a section about mass transfer coefficients.**
 # The vessel is not modelled at all in the review. What is modelled is the
-# *measurement*: the dynamic gassing-out experiment assumes a perfectly mixed gas
-# phase, and the review returns to that assumption four separate times, saying it
-# *"can be dangerous in vessels with a tank height $H_\mathrm{t}$ vs. diameter $T$
+# *measurement*: eq. 2 of the dynamic gassing-out method holds the gas composition
+# constant. The review treats two things here. The gas composition: when the gas
+# residence time is not much smaller than $1/k_\mathrm{L}A$, *"$C_\mathrm{G}$ from eq
+# 2 can no longer be regarded as constant"*. And the gas mixing: the review returns
+# several times to the assumption of a well mixed gas phase, saying it *"can be dangerous in vessels with a tank height $H_\mathrm{t}$ vs. diameter $T$
 # ratio $H_\mathrm{t}/T \gg 1$"*, that *"plug flow for the gas phase is a more
-# accurate model"* there, and twice more that the reservation must be carried into
-# the geometry results. That is a
-# convection-with-a-linear-sink problem coupled to a lumped liquid (`S3` plus
-# `S4`), and it is the part pymrm can carry.
+# accurate model"* there. A gas that is depleted while it exchanges with a lumped
+# liquid is a convection-with-a-linear-sink problem coupled to a lumped phase (`S3`
+# plus `S4`), and it is the part pymrm can carry.
 
 # %% [markdown]
 # ## The published model
@@ -123,7 +137,7 @@ T_START = time.time()
 # | --- | --- |
 # | **`reference`** | van 't Riet, K., *Ind. Eng. Chem. Process Des. Dev.* **18**(3) 357–364 (1979), [doi:10.1021/i260071a001](https://doi.org/10.1021/i260071a001) |
 # | **`reference_read_from`** | the same document, for eqs. 1–9, which are printed there in full |
-# | **`origin_not_consulted`** | Zlokarnik (1970) for the exponent 0.2; Van de Sande (1974) and Linek (1972) for the two probe-response criteria; Lee & Meyrick (1970), Machón et al. (1977), Reith & Beek (1968), Smith et al. (1977), Robinson & Wilke (1973, 1974), Calderbank (1958), Valentin & Preen (1962), Kawecki et al. (1967), Hassan & Robinson (1977), Topiwala & Hamer (1973): every one of these supplies data or a number the review reports, and **none of the originals is on disk or was consulted** |
+# | **`origin_not_consulted`** | Zlokarnik (1970) for the exponent 0.2; Van de Sande (1974) and Linek (1972) for the two probe-response criteria; Lee & Meyrick (1970), Machón et al. (1977), Reith & Beek (1968), Smith et al. (1977), Robinson & Wilke (1973, 1974), Calderbank (1958), Valentin & Preen (1962), Kawecki et al. (1967), Hassan & Robinson (1977), Topiwala & Hamer (1973): every one of these supplies data or a number the review reports; Dunn & Einsele (1975) and Dang et al. (1977) for the gas-residence-time corrections; and **none of the originals is on disk or was consulted** |
 #
 # **Eqs. 8 and 9 are van 't Riet's own.** He introduces eq. 8 with *"The data can
 # be correlated according to"* and eq. 9 with *"When the $v_\mathrm{s}^{0.2}$ is
@@ -155,18 +169,20 @@ T_START = time.time()
 # \;\Longrightarrow\;
 # k_\mathrm{L}A = \frac{\ln\dfrac{C_\mathrm{G}/H - C_\mathrm{L}(t_1)}{C_\mathrm{G}/H - C_\mathrm{L}(t_2)}}{t_2 - t_1}$$
 #
-# **$C_\mathrm{G}$ is a constant in eq. 2.** That is the well-mixed-gas
-# assumption, and it is what the last third of this page tests. The review states
-# the constraint that goes with it (eq. 3),
+# **$C_\mathrm{G}$ is a constant in eq. 2**, taken here as the inlet composition.
+# That the gas is not depleted is what the last third of this page tests. The review
+# states the constraint that goes with it (eq. 3),
 #
 # $$\tau_\mathrm{G} = \frac{\epsilon V}{v_\mathrm{s}\cdot\frac{1}{4}\pi T^{2}}
 #                   = \frac{\epsilon H_\mathrm{t}}{v_\mathrm{s}},$$
 #
 # *"If this value is not much smaller than $1/k_\mathrm{L}A$, measuring results
 # can be affected a good deal"*, and says the trouble grows with vessel diameter
-# and at low $v_\mathrm{s}$, but never turns any of that into a number.
+# and at low $v_\mathrm{s}$. It prints no number for it and refers to Dunn and Einsele
+# (1975), *"an extensive analysis with correction graphs"*, and Dang et al. (1977),
+# *"a further elaborated model"*, for the corrections. Neither was read for this page.
 #
-# ### Two printed defects, recorded and not repaired
+# ### Three printed inconsistencies, recorded and not repaired
 #
 # 1. The sentence under eq. 7 reads *"where $N$ = stirrer diameter"*. The
 #    Nomenclature gives $N$ = stirrer speed (s⁻¹) and $D$ = stirrer diameter (m).
@@ -181,6 +197,9 @@ T_START = time.time()
 #    drawn at all. The `label_says_equation` column of the legend dataset carries
 #    the printed numbers (empty for Figure 5), so a reader can check the offset
 #    without the paper.
+# 3. Eq. 8 is printed with *"volume measured up to 2600 L"*, but the legends of
+#    Figures 1 to 3, on which it is drawn, list pure-water vessels of 4400 and
+#    5100 L.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -207,15 +226,14 @@ T_START = time.time()
 # | symbol | value used | what it is, and why |
 # | --- | --- | --- |
 # | $H$ | 30 | Henry constant of eq. 1, $C_\mathrm{G}/H$ being the liquid-side equilibrium concentration. **Not printed and no source for it is on disk.** Swept over 20–40 in Validation; the headline is also reported in the $H$-free form $N_\mathrm{G}H$ |
-# | $\epsilon$ | 0.10 | gas holdup. It **cancels** from the governing group except through $(1-\epsilon)$, so it is a weak input; swept in the break table |
+# | $\epsilon$ | 0.10 | gas holdup. It cancels from $N_\mathrm{G}$ except through $(1-\epsilon)$, so $\varphi$ hardly moves with it. The transient error does, because $\tau_\mathrm{G}$ is proportional to $\epsilon$: on the ionic branch 53 % at 0.05, 45 % at 0.10 and 23 % at 0.20 (Validation) |
 # | $H_\mathrm{t}/T$ | 1.0 | centre of the review's own printed window $0.5 < T/H < 1.5$; both extremes are swept |
 #
 # The vessel height then follows from the review's **own** eq. 3 geometry,
 # $V = \tfrac14\pi T^2 H_\mathrm{t}$, so nothing about the vessel is guessed once
 # a printed volume is chosen.
 #
-# **Scoped out, explicitly.** Figures 1–5 hold the only measurements in the
-# review. Extracting them needs a maintainer overlay review and **no maintainer is
+# **Scoped out, explicitly.** Figures 1–4 hold the measurements in the review. Extracting them needs a maintainer overlay review and **no maintainer is
 # available**, so they are not digitised and nothing on this page rests on them.
 # That decision is what makes this page a *reproduction, not a validation*, and it
 # is stated again where it matters.
@@ -239,8 +257,7 @@ T_START = time.time()
 # exponent onto its own line, so neither equation is readable from it at all.
 #
 # **No other page's dataset is loaded**, so the cross-page rule does not bite
-# here. `A3.6` (Calderbank & Moo-Young) is published and `A3.8` (Onda) is staged
-# in the same queue; Calderbank's 1958 and 1959 papers supply three of the data
+# here. Calderbank's 1958 and 1959 papers supply three of the data
 # sets in Figures 1–3 of this review, and if a comparison between his
 # $k_\mathrm{L}$ correlation and van 't Riet's $k_\mathrm{L}A$ is worth making,
 # **`A3.6` should own it**: it has Calderbank's own definitions, which this page
@@ -300,6 +317,10 @@ f13 = legs[legs.figure <= 3]
 f4 = legs[legs.figure == 4]
 f4_lines = f4[f4.method == "drawn correlation line"]
 f4_data = f4[f4.method != "drawn correlation line"]
+# the largest vessel of Figure 4: volume (L), lowest and highest gas velocity
+_vol = f4_data.volume_L.map(lambda c: max(float(v) for v in str(c).split(";")))
+_big = f4_data[_vol == _vol.max()]
+BIG_ION = (float(_vol.max()), float(_big.vs_m_s.min()), float(_big.vs_m_s.max()))
 for col in ("pv_min_W_m3", "pv_max_W_m3", "accuracy_pct_hi"):
     assert corr[col].nunique() == 1, f"the two branches print different {col}"
 P0 = dict(
@@ -312,6 +333,7 @@ P0 = dict(
     vs_ion=(float(f4_lines.vs_m_s.min()), float(f4_lines.vs_m_s.max())),
     vs_ion_data=(float(f4_data.vs_m_s.min()), float(f4_data.vs_m_s.max())),
     v_printed=(min(V_PRINTED), max(V_PRINTED)),
+    big_ion=BIG_ION,
     v_max_eq8=float(corr.loc[corr.branch == "pure_water", "V_max_L"].iloc[0]),
     acc_hi=float(corr.accuracy_pct_hi.iloc[0]) / 100.0,
     **{k: float(nums.loc[k, "value"]) for k in (
@@ -330,7 +352,11 @@ for k, v in P0.items():
 # lines, no discretisation in it, and pymrm adds nothing to it whatever. The
 # second is the vessel model, which is where pymrm does the work.
 #
-# **The vessel model.** Gas rises in plug flow through a well-mixed liquid:
+# **The vessel model.** Gas rises in plug flow through a well-mixed liquid. Plug flow
+# is a choice of this page: the review advises it for $H_\mathrm{t}/T \gg 1$ and
+# reports complete gas mixing in ionic solutions at a sufficiently high stirrer speed
+# (Reith and Beek, 1970). One cell instead of many is a perfectly mixed gas, and it
+# gives a larger error (Results 5).
 #
 # $$\epsilon\frac{\partial C_\mathrm{G}}{\partial t}
 #   + \frac{\partial (v_\mathrm{s}C_\mathrm{G})}{\partial z}
@@ -354,7 +380,7 @@ for k, v in P0.items():
 # the transient is monolithic backward Euler for both phases, one LU
 # factorisation for every step.
 #
-# **One group governs the whole thing.** A gas parcel spends
+# **One group governs the quasi-steady error, two the transient.** A gas parcel spends
 # $\tau_\mathrm{G} = \epsilon H_\mathrm{t}/v_\mathrm{s}$ in the column (the
 # review's eq. 3) and is stripped at $(1-\epsilon)k/\epsilon$ per unit gas volume;
 # a driving force $u$ in liquid units is $Hu$ in gas units, so
@@ -363,12 +389,13 @@ for k, v in P0.items():
 #   = \frac{(1-\epsilon)\,k\,\tau_\mathrm{G}}{\epsilon H}
 #   = \frac{(1-\epsilon)\,k\,H_\mathrm{t}}{v_\mathrm{s}H}\;}$$
 #
-# and the holdup cancels except through $(1-\epsilon)$. **This is not the
-# review's criterion.** The review compares $\tau_\mathrm{G}$ with
+# and the holdup cancels except through $(1-\epsilon)$. The quasi-steady error
+# depends on $N_\mathrm{G}$ alone. The transient depends on $\tau_\mathrm{G}k$ as well, which
+# is the group in the review's criterion. The review compares $\tau_\mathrm{G}$ with
 # $1/k_\mathrm{L}A$, which is $N_\mathrm{G}$ *without* the factor
 # $(1-\epsilon)/(\epsilon H)$, printed for the worked case in Results 5. That
-# factor is below one for oxygen in water, so the review's rule of thumb is
-# conservative, and by how much depends on a quantity ($H$) it never prints.
+# factor is below one when $\epsilon > 1/(1+H)$, also printed there. The two groups
+# answer different questions, see Reuse.
 #
 # **The arithmetic in one function.** `algebra(C, P, W)` computes every
 # closed-form number of Results 1 to 5 from the constants `C`, the printed
@@ -460,6 +487,13 @@ def algebra(C=CORR, P=P0, W=W0):
     A["ratio_min_below_floor"] = bool(A["ion_ratio_min"] < P["ion_enhancement_lo"])
     A["_floor_margin"] = abs(A["ion_ratio_min"] / P["ion_enhancement_lo"] - 1)
     A["null_single_branch_worst"] = 1.0 - 1.0 / A["ion_ratio_max"]
+    # eq. 8 for an ionic solution with K re-fitted at the centre of the box, as for the
+    # deleted terms: worst corner. And the error on each fit, in opposite directions,
+    # that closes the gap between the smallest ratio and the review's floor
+    R_c = R(np.sqrt(pv_w[0] * pv_w[1]), np.sqrt(vs_b[0] * vs_b[1]))
+    A["null_single_branch_refit_cost"] = max(R_c / A["ion_ratio_min"] - 1.0, 1.0 - R_c / A["ion_ratio_max"])
+    gap = P["ion_enhancement_lo"] / A["ion_ratio_min"]
+    A["error_each_to_reach_floor"] = (gap - 1.0) / (gap + 1.0)
     # --- 4. the electrode ceiling, and where each branch passes it
     ceil = P["kla_electrode_ceiling"]
     A["electrode_ceiling_from_linek"] = 1.0 / (P["linek_margin"] * P["probe_tau_lo"])
@@ -483,12 +517,14 @@ def algebra(C=CORR, P=P0, W=W0):
         A[f"NG_times_H_{tag}"] = NG * Henry
         A[f"phi_{tag}"] = phi
         A[f"bias_{tag}_quasisteady"] = 1.0 - phi
+        A[f"bias_{tag}_mixed_quasisteady"] = NG / (1.0 + NG)     # mixed gas: phi = 1/(1 + N_G)
         A[f"phi_{tag}_H20"] = float(phi_closed(NG * Henry / 20.0))
         A[f"phi_{tag}_H40"] = float(phi_closed(NG * Henry / 40.0))
         A[f"liquid_time_{tag}"] = 1.0 / (k * phi)
     A["k_ratio_worked"] = A["kLA_ionic_worked"] / A["kLA_pure_worked"]
     A["tau_G_worked"] = eps * H_t / vs0
     A["criterion_factor"] = (1.0 - eps) / (eps * Henry)
+    A["criterion_eps_threshold"] = 1.0 / (1.0 + Henry)       # criterion_factor = 1 at this holdup
     A["dispersion_height_NG_effect"] = (1.0 - eps) ** (-1 / 3) - 1.0
     T = th * H_t                                   # eq. 3's two forms; equal only if V = pi T^2 H_t/4
     A["eq3_forms_gap"] = abs((eps * V / (vs0 * 0.25 * np.pi * T**2)) / (eps * H_t / vs0) - 1.0)
@@ -500,6 +536,13 @@ def algebra(C=CORR, P=P0, W=W0):
     for t, tag in zip((P["TH_ratio_lo"], P["TH_ratio_hi"]), ("TH05", "TH15")):  # printed T/H window
         A[f"phi_ionic_{tag}"] = phi_i(height(V, t, W["geometry"]))
         A[f"bias_ionic_{tag}"] = 1.0 - A[f"phi_ionic_{tag}"]
+    # Figure 4's largest vessel at its own gas velocities, quasi-steady: lowest P/V with the
+    # highest velocity, and 1000 W/m3, the gridline
+    # to the right of both points, with the lowest velocity
+    V_b, v_lo, v_hi = P["big_ion"]
+    for tag, pv, v in (("lo", pv_w[0], v_hi), ("hi", 1000.0, v_lo)):
+        A[f"bias_ionic_4400L_{tag}"] = 1.0 - float(phi_closed(stripping_number(
+            float(kc(C, "ionic", pv, v)), height(V_b * 1e-3, th, W["geometry"]), v, eps, Henry)))
     A["_eps_sweep"] = {e: phi_i(H_t, e) for e in (0.05, 0.10, 0.20)}
     return A
 
@@ -576,15 +619,16 @@ print(f"the count is 1 for any left edge in ({A['fig5_next_crossing_pv']:.1f}, "
 # which the count is one, and the count at the printed *validity* bound, which is
 # also one.
 #
-# ### 2. Which of the six constants the data actually exercise
+# ### 2. What each term is worth over the printed window
 #
-# The review poses this question about itself and does not answer it:
+# The review poses this question about itself:
 #
 # > *"Relatively much store is set by the values of $\alpha$ and $\beta$. To what
 # > extent these can be varied without affecting the outcome significantly will be
 # > discussed in more detail in the section on $k_\mathrm{L}A$."*
 #
-# It never is. The answer is computable from printed numbers alone, and the
+# That section compares the exponents found by others but computes no tolerance. One
+# can be computed from printed numbers alone, and the
 # method matters: **changing an exponent alone is not the comparison to make**,
 # because a reader who preferred a different exponent would re-fit the prefactor
 # with it. The review says as much: *"it correlates a great deal with $\alpha$
@@ -632,42 +676,47 @@ print(f"pure-water literature spread: alpha {P0['alpha_purewater_lo']}-{P0['alph
       f"costs at most {100*A['purewater_alpha_range_cost']:.1f} %, beta "
       f"{P0['beta_purewater_lo']}-{P0['beta_purewater_hi']} at most "
       f"{100*A['purewater_beta_range_cost']:.1f} %")
-print(f"\nNULL BASELINE: dropping the BRANCHING and using eq. 8 for ionic systems "
-      f"under-predicts by up to {100*A['null_single_branch_worst']:.1f} % "
+print(f"\nNULL BASELINE: dropping the BRANCHING, eq. 8 for ionic solutions with its prefactor "
+      f"re-fitted at the centre of the box in Results 3: worst "
+      f"{100*A['null_single_branch_refit_cost']:.1f} %")
+print("  as worst-case factors, the same rule in every row: " + ", ".join(
+    f"{lab} {1 + A[k]:.2f}" for lab, k in (
+        ("eq. 9's P/V term", "null_ion_alpha0_cost"), ("the branching", "null_single_branch_refit_cost"),
+        ("eq. 8's P/V term", "null_pure_alpha0_cost"), ("eq. 8's v_s term", "null_pure_beta0_cost"),
+        ("eq. 9's v_s term", "null_ion_beta0_cost"))))
+print(f"  eq. 8 unchanged, no re-fit: under-predicts by up to {100*A['null_single_branch_worst']:.1f} % "
       f"(ratio up to {A['ion_ratio_max']:.2f}x)")
 
 # %% [markdown]
-# **The four exponents are not equally earned.**
+# **The four terms are not worth the same.**
 #
-# Three of them are load-bearing. Dropping the $P/V$ term on either branch, or the
-# pure-water $v_\mathrm{s}$ term, costs more than the 20 to 40 % the review
-# claims for its own formulas (the cell prints each cost), so the data must be
-# resolving them.
+# Three of them cost more than the 20 to 40 % the review claims for its own formulas
+# when they are deleted: the $P/V$ term on either branch and the pure-water
+# $v_\mathrm{s}$ term (the cell prints each cost).
 #
-# **The fourth is not.** Deleting the ionic $v_\mathrm{s}$ term outright, setting
-# $\beta = 0$ and re-fitting the prefactor, changes the prediction by less than
-# the review's own accuracy both across the span of Figure 4's two drawn
-# correlation lines and across the wider span the figure's *data* occupy
-# (Hassan to Reith); the second sits near the top of the band. The exponent 0.2
-# on the ionic branch is not resolved by the review's own error bar.
+# **The fourth costs less.** Deleting the ionic $v_\mathrm{s}$ term, setting
+# $\beta = 0$ and re-fitting the prefactor, costs less than the upper end, 40 %, of the
+# review's accuracy, and more than the lower end, 20 %, both across the span of Figure
+# 4's two drawn correlation lines and across the wider span the figure's *data* occupy
+# (Hassan to Reith). So for one prediction the term matters little; whether the data
+# resolve the exponent cannot be said without them.
 #
-# That is not a criticism the review would resist; it is what the review itself
-# reports its sources as finding, and this page only puts the number on it:
+# The review itself reports a weak and varying dependence:
 #
 # > *"Westerterp et al. (1963) and also Reith and Beek (1968) claim that at
 # > $v_\mathrm{s} > 0.5$ the superficial gas velocity exerts only a slight
 # > influence. Zlokarnik (1970) has found a slightly better correlation with
-# > $v_\mathrm{s}^{0.2}$ than with $v_\mathrm{s}^{0}$."*
+# > $v_\mathrm{s}^{0.2}$ than with $v_\mathrm{s}^{0}$. Robinson and Wilke (1974) have
+# > found a $v_\mathrm{s}^{0.36}$ dependence at $v_\mathrm{s} < 0.005$."*
 #
-# The 0.2 was **imported from Zlokarnik, not fitted on Figure 4**: the review
-# says so in the sentence that introduces eq. 9, and then $K$ and $\alpha$ were
-# fitted with it held. So it is not surprising that it sits inside the noise; what
-# is worth having is how far inside.
+# It expects *"a very limited influence which, on simple linear regression of a large
+# number of measurements, disappears as a result of the dependence of $P/V$"*, and
+# introduces eq. 9 with *"When the $v_\mathrm{s}^{0.2}$ is taken into account"*. We read
+# that as the exponent being taken over, with $K$ and $\alpha$ obtained from Figure 4.
 #
 # Within the *pure-water* literature spread the review quotes, $\alpha$ = 0.35
 # to 0.5 and $\beta$ = 0.3 to 0.6, the whole range stays inside the accuracy band
-# once $K$ is re-fitted. **The spread in the literature exponents is not a
-# disagreement about physics; it is what a 20 to 40 % correlation looks like.**
+# once $K$ is re-fitted.
 #
 # ### 3. The branching, against the review's own expectation for it
 #
@@ -715,7 +764,9 @@ print(f"  'increases at higher P/V values'        : {A['_da']:+.1f} > 0 "
 print(f"  'more dependent on P/V than pure water' : alpha {CORR['ionic']['alpha']} vs "
       f"{CORR['pure_water']['alpha']} -> {'holds' if A['ratio_rises_with_pv'] else 'FAILS'}")
 print(f"  (and the enhancement FALLS with v_s     : {A['_db']:+.1f} < 0, "
-      f"which the review does not state)")
+      f"the review says it depends on v_s, not in which direction)")
+print(f"\nan error of {100*A['error_each_to_reach_floor']:.0f} % on each equation, in opposite "
+      f"directions, brings {A['ion_ratio_min']:.2f} up to {lo:g}")
 
 # %% [markdown]
 # The review's qualitative claims about the branching are recovered exactly: the
@@ -724,19 +775,18 @@ print(f"  (and the enhancement FALLS with v_s     : {A['_db']:+.1f} < 0, "
 # those for pure water"*. The two correlations land inside the review's expected
 # 2 to 10× on the share of the box the cell prints.
 #
-# **But the corner at high $v_\mathrm{s}$ and low $P/V$ falls below the 2× floor
-# the review argues for.** The two things are printed four pages apart, and
-# neither is derived from the other, so this is a genuine internal inconsistency
-# rather than an arithmetic slip: at 4 cm s⁻¹ and 500 W m⁻³ the review's own
-# fitted correlations say adding salt barely changes $k_\mathrm{L}A$, while its
-# own mechanistic argument says it must at least double it. The page reports it
-# and does not resolve it; the evidence that would settle it is in Figures 3 and
-# 4, which are not digitised.
+# **The corner at high $v_\mathrm{s}$ and low $P/V$ falls below the 2× the review
+# expects.** Both are on pp. 360 and 361. It is a tension, not a contradiction: the
+# review writes *"one may expect"*, gives each equation 20 to 40 %, and an error of
+# about 20 % on each in opposite directions (printed above) brings the smallest ratio
+# up to 2. It also says that the distinction depends on $P/V$ and $v_\mathrm{s}$. The
+# evidence that would settle it is in Figures 3 and 4, which are not digitised.
 #
 # The **branch null baseline** (Results 2) is the other half of this: using eq. 8
-# for an ionic system under-predicts by up to the share printed there. The
-# branching is the single most load-bearing feature of the correlation, which is
-# why a page that checked only one branch would be worthless.
+# unchanged for an ionic system under-predicts by up to the share printed there.
+# Re-fitting its prefactor at the centre of the box, the rule used for the deleted
+# terms, leaves a worst-case factor between those for deleting eq. 8's and eq. 9's
+# $P/V$ terms. The branching is load-bearing, and so are both $P/V$ terms.
 #
 # ### 4. Where the correlation outgrows the method that produced it
 #
@@ -789,24 +839,28 @@ print(f"\n  the ionic branch is above the ceiling everywhere past P/V = "
 # correlation's own validity window lies in the regime where the review says a
 # response model is required. That is not a contradiction: the review says
 # plainly that with response models *"one can measure up to values several times
-# higher"*. But it does say that the ionic branch is, over most of its range, a
-# correlation of *corrected* measurements rather than raw ones, and the review's
-# own warning about how much accuracy those corrections cost applies to it far
-# more than to eq. 8.
+# higher"*. Whether the gassing-out data behind eq. 9 were corrected for the electrode
+# cannot be told from the review.
 #
-# ### 5. What the well-mixed-gas assumption costs: the pymrm part
+# ### 5. What a gas composition held at the inlet value costs: the pymrm part
 #
 # Everything above is arithmetic on printed constants. This is the part that needs
 # a model.
 #
-# Eq. 2 assumes the gas composition is uniform and equal to the inlet. The review
-# returns to that four times, gives the residence time that governs it (eq. 3),
-# says the problem worsens with vessel size and at low $v_\mathrm{s}$, and stops.
-# With the plug-flow column solved, the cost becomes a number: $\varphi$, the
+# Eq. 2 takes the gas composition as constant, here equal to the inlet. The review
+# gives the residence time that governs the error (eq. 3), says the problem worsens
+# with vessel size and at low $v_\mathrm{s}$, and refers to Dunn and Einsele (1975) and
+# Dang et al. (1977): *"It appears from these models that at high $k_\mathrm{L}A$
+# values corrections are often rather rigorously required"*. With the plug-flow column
+# solved, the cost becomes a number at the point worked here: $\varphi$, the
 # ratio of the true column-mean driving force to the one eq. 2 assumes. **The
 # $k_\mathrm{L}A$ an experimenter reports is $\varphi$ times the real one** in the
 # quasi-steady limit; the full transient (Validation) gives what eq. 2 actually
 # returns.
+#
+# The depletion causes the error, not the flow pattern: a perfectly mixed gas is
+# depleted too, has $\varphi = 1/(1+N_\mathrm{G})$, and gives a larger quasi-steady
+# error than plug flow. The cell prints both.
 
 # %%
 print(f"worked vessel: V = {W0['V']*1e3:.0f} L, T/H = {W0['th']}, so H_t = {H_T:.4f} m and "
@@ -817,18 +871,20 @@ dep = pd.DataFrame([dict(branch=br, kLA=A[f"kLA_{tag}_worked"], N_G=A[f"NG_times
                          N_G_times_H=A[f"NG_times_H_{tag}"],
                          tauG_times_kLA=A["tau_G_worked"] * A[f"kLA_{tag}_worked"],
                          phi=A[f"phi_{tag}"], bias_pct=100 * A[f"bias_{tag}_quasisteady"],
+                         mixed_gas_bias_pct=100 * A[f"bias_{tag}_mixed_quasisteady"],
                          one_over_k_phi=A[f"liquid_time_{tag}"]) for br, tag in BRANCHES])
 print(dep.to_string(index=False, float_format=lambda v: f"{v:9.4f}"))
 print(f"\ntau_G = {A['tau_G_worked']:.1f} s; eq. 9 predicts {A['k_ratio_worked']:.1f}x eq. 8's "
       "transfer coefficient here, hence the same factor on N_G")
-print("`tauG_times_kLA` is the review's OWN criterion; `N_G` is the one the balance gives.")
+print("`tauG_times_kLA` is the review's criterion; `N_G` sets the quasi-steady error. The transient depends on both.")
 print(f"they differ by the factor (1-eps)/(eps H) = {A['criterion_factor']:.4f}, "
-      "which the review's criterion omits.")
+      "the review's criterion has no Henry constant in it;")
+print(f"the factor is below one for a holdup above 1/(1+H) = {100*A['criterion_eps_threshold']:.1f} %.")
 print(f"V as dispersion volume: at eps = {EPS} the dispersion height is larger by (1-eps)^(-1/3), "
       f"+{100*A['dispersion_height_NG_effect']:.1f} % on N_G")
 
 # %%
-# the vessel-size dependence the review asserts and never quantifies,
+# the vessel-size dependence the review states without printing a number,
 # run over the vessel volumes its own figure legends print (T/H held at the centre)
 size = pd.DataFrame([dict(V_L=V, H_t=height(V * 1e-3, W0["th"]),
                           **{f"bias_{br}_pct": 100 * (1 - float(phi_closed(stripping_number(
@@ -839,13 +895,16 @@ print(f"at P/V = {PV0:.0f} W/m3 and v_s = {VS0} m/s, over the printed vessel vol
 print(size.to_string(index=False, float_format=lambda v: f"{v:9.4f}"))
 print(f"\nionic quasi-steady bias: {100*A['bias_ionic_2p5L']:.1f} % at {P0['v_printed'][0]:g} L, "
       f"{100*A['bias_ionic_5100L']:.1f} % at {P0['v_printed'][1]:g} L")
+print(f"Figure 4's own largest vessel, {P0['big_ion'][0]:g} L at {P0['big_ion'][1]} and {P0['big_ion'][2]} m/s: "
+      f"{100*A['bias_ionic_4400L_lo']:.1f} % at P/V = {P0['pv_win'][0]:.0f} W/m3 and the higher velocity, "
+      f"{100*A['bias_ionic_4400L_hi']:.1f} % at 1000 W/m3 and the lower one")
 
 fig, ax = plt.subplots(figsize=(6.0, 4.0))
 for (br, _), col, lab in zip(BRANCHES, ("C0", "C3"), ("eq. 8, pure water", "eq. 9, ionic")):
     ax.semilogx(size.V_L, size[f"bias_{br}_pct"], "o-", color=col, label=lab)
 ax.set_xlabel("vessel volume (L), from the figure legends")
 ax.set_ylabel("bias in $k_LA$ from eq. 2  (%)")
-ax.set_title("how much the well-mixed-gas assumption under-reports $k_LA$ (quasi-steady)")
+ax.set_title("how much eq. 2, with the gas at its inlet composition,\nunder-reports $k_LA$ (quasi-steady)")
 ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.show()
 
 # %% [markdown]
@@ -871,25 +930,39 @@ ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.show()
 # **The branch matters more here than anywhere else on the page.** The whole
 # difference between the branches comes from the four constants: eq. 9 predicts
 # several times the transfer coefficient at this point (printed above), hence the
-# same factor on the stripping number in the same gas stream. The ionic bias is
-# of the same size as the entire accuracy the review claims for its formulas.
+# same factor on the stripping number in the same gas stream. At the assumed holdup
+# and Henry constant the ionic error is above the 20 to 40 % accuracy the review claims for
+# its formulas; at a holdup of 0.20 or $H$ = 40 it is inside it (Validation).
 #
 # And across the vessel sizes the review's own legends print, the effect grows
-# from the bench vessel to Calderbank's 5100 L one, which is precisely the
-# review's sentence *"Problems become more serious at larger vessel diameter
-# especially at low superficial gas velocity values"*, with numbers on it. The
-# direction, the vessel-size trend and the $v_\mathrm{s}$ trend are all the
-# review's own claims; what is new is the magnitude, and the fact that it is
-# **branch-dependent**.
+# with the volume, which is the review's sentence *"Problems become more serious at
+# larger vessel diameter especially at low superficial gas velocity values"*. The
+# direction, the vessel-size trend and the $v_\mathrm{s}$ trend are the review's own
+# claims. It prints no number for them but refers to Dunn and Einsele (1975), *"an
+# extensive analysis with correction graphs"*, and to a further model by Dang et al.
+# (1977). Neither was read, so how the numbers here compare with theirs is unknown.
+# What this page adds to the review is the magnitude at one worked point on each branch.
 #
-# Three qualifications, all load-bearing.
+# Four qualifications.
+#
+# **The worked point combines a large vessel with a low gas velocity, and Figure 4 has
+# no such row.** Its largest vessel, 4400 L (Smith et al., 1977), was run at 3.6 and
+# 4.6 cm/s, and both points lie to the left of the 1000 W/m³ gridline, where the same
+# quasi-steady estimate gives the much smaller errors printed above. Whether these data
+# carry the error is unknown: the review describes a design of Smith et al. in which *"all
+# N₂ bubbles are allowed to escape"* after gassing out, with a model for it (p. 358), and
+# shows their results only for the $P/V$ range *"in which the gas holdup cannot be of
+# influence"* (p. 361). Its rows
+# below 0.5 cm/s are vessels of 2.5 and 5 L. The 5100 L vessel was measured in
+# pure water by light transmission, so the ionic value at that volume belongs to no
+# measurement.
 #
 # **This is a statement about the correlation's self-consistency, not a
 # correction to it.** If the underlying measurements were biased low by
 # $\varphi$, then eq. 9 as fitted already contains that bias, and dividing by
-# $\varphi$ would double-count. What the calculation establishes is that eq. 9,
-# taken at face value, predicts conditions under which the method that produced
-# most of its data does not measure what it is assumed to measure.
+# $\varphi$ would double-count. What the calculation establishes is that for a large
+# vessel at low gas velocity eq. 9, taken at face value, predicts a
+# $k_\mathrm{L}A$ that eq. 2 with a constant gas composition would not return.
 #
 # **$H$ is not printed in the review.** $N_\mathrm{G}$ is inversely
 # proportional to it, so the numbers above move with it; Validation sweeps
@@ -909,7 +982,7 @@ ax.legend(); ax.grid(alpha=.3); plt.tight_layout(); plt.show()
 #
 # **This page is a REPRODUCTION, NOT A VALIDATION, and the distinction is not
 # cosmetic here.** Eqs. 8 and 9 were *fitted* by van 't Riet to the literature
-# data he compiles in Figures 1 to 5. Any agreement between them and those data
+# data he compiles in Figures 1 to 4. Any agreement between them and those data
 # would be a goodness of fit, not a test, and this page cannot even compute that,
 # because the data live only in the figures and figure extraction needs a
 # maintainer review that is not available. The data tier is 6. **No measurement
@@ -1053,6 +1126,7 @@ def transient_study(br, nts=NT_LAD, ns=N_LAD, lag=LAG_LAD, window=(0.2, 0.8), re
     out[f"kapp_over_k_{tag}_production"] = prod[(False, 0)]
     out[f"bias_{tag}_transient"] = 1.0 - lim[(False, 0)]
     out[f"kapp_over_k_{tag}_inert_start"] = lim[(True, 0)]
+    out[f"bias_{tag}_inert_start"] = 1.0 - lim[(True, 0)]
     out[f"kapp_over_k_{tag}_w19"], out[f"kapp_over_k_{tag}_w37"] = lim[(False, 1)], lim[(False, 2)]
     out[f"kapp_disc_effect_{tag}"] = max(abs(lim[key] - prod[key]) for key in prod)
     out[f"time_order_{tag}_min"], out[f"time_order_{tag}_max"] = float(np.min(t_ord)), float(np.max(t_ord))
@@ -1122,6 +1196,79 @@ print(f"Headline (two-axis limits): eq. 2 under-reports by {100*TR['pure_water']
       f"(pure water; quasi-steady {100*A['bias_pure_quasisteady']:.1f} %) and "
       f"{100*si['bias_ionic_transient']:.1f} % (ionic, window (0.2, 0.8)).")
 
+# %% [markdown]
+# **What else moves the headline.** The headline holds for plug-flow gas, one assumed
+# holdup and Henry constant, and a gas that starts at the inlet composition. The next
+# cell changes one of these at a time, with the same `gassing_out` and `fit_eq2` on the
+# (0.2, 0.8) window: one gas cell instead of many (a perfectly mixed gas), the holdup
+# at 0.05 and 0.20, and $H$ at 20 and 40. The last case is a vessel of its own, chosen
+# so that $N_\mathrm{G}$ is small while the review's $\tau_\mathrm{G}k_\mathrm{L}A$ is
+# not, with nitrogen in the gas at the start as the review describes the method (p.
+# 357: *"deoxygenated by passing, for example, nitrogen through it"*).
+# The review knows the problem of the nitrogen bubbles and describes a design of Smith et al.
+# (1977) that lets them escape first (p. 358). Each value is a
+# first-order Richardson limit in step and cells.
+
+# %%
+DEMO = dict(k=0.1, H_t=1.5, vs=0.015, eps=0.25)     # inputs of the last case
+
+
+def fitted_bias(k, H_t, vs, eps, Henry, inert=False, ns=(200, 400), nts=(1000, 2000), **kw):
+    """1 - k_app/k of eq. 2 on (0.2, 0.8): Richardson in the step and, for two cell counts, in the cells."""
+    phi = float(phi_closed(stripping_number(k, H_t, vs, eps, Henry)))
+    t_end = 6.0 / (k * phi) + 2.0 * eps * H_t / vs
+
+    def q(n, nt):
+        ts, CL, _, _ = gassing_out(n, nt, t_end, H_t, vs, eps, k, Henry, C_in=C_IN,
+                                   gas_initially_inert=inert, **kw)
+        return fit_eq2(ts, CL, C_IN / Henry) / k
+
+    p = q(ns[-1], nts[1])
+    lim = 2.0 * p - q(ns[-1], nts[0])
+    if len(ns) > 1:
+        lim += p - q(ns[0], nts[1])
+    return 1.0 - lim
+
+
+def side_study(parts=("mixed", "inputs", "demo"), mixed_n=1, demo=DEMO, **kw):
+    """The headline case with one condition changed, and the small-N_G case."""
+    out = {}
+    if "mixed" in parts:
+        for br, tag in BRANCHES:
+            out[f"bias_{tag}_mixed_transient"] = fitted_bias(float(kla(PV0, VS0, br)), H_T, VS0, EPS, HENRY,
+                                                             ns=(mixed_n,), **kw)
+    if "inputs" in parts:
+        k = float(kla(PV0, VS0, "ionic"))
+        for name, e, h in (("bias_ionic_eps05", 0.05, HENRY), ("bias_ionic_eps20", 0.20, HENRY),
+                           ("bias_ionic_H20_transient", EPS, 20.0), ("bias_ionic_H40_transient", EPS, 40.0)):
+            out[name] = fitted_bias(k, H_T, VS0, e, h, **kw)
+        out["side_headline_gap"] = abs(fitted_bias(k, H_T, VS0, EPS, HENRY, **kw)
+                                       - TR["ionic"]["bias_ionic_transient"])
+    if "demo" in parts:
+        d = demo
+        NG = float(stripping_number(d["k"], d["H_t"], d["vs"], d["eps"], HENRY))
+        out["demo_N_G"], out["demo_tauG_kLA"] = NG, d["eps"] * d["H_t"] / d["vs"] * d["k"]
+        out["demo_bias_quasisteady"] = 1.0 - float(phi_closed(NG))
+        out["demo_bias_nitrogen_start"] = fitted_bias(d["k"], d["H_t"], d["vs"], d["eps"], HENRY, inert=True, **kw)
+    return out
+
+
+SIDE = side_study()
+print("error of eq. 2 on the (0.2, 0.8) window, worked point:")
+for br, tag in BRANCHES:
+    print(f"  {br:11s} plug flow {100*TR[br][f'bias_{tag}_transient']:.1f} %; perfectly mixed gas "
+          f"{100*SIDE[f'bias_{tag}_mixed_transient']:.1f} %; plug flow with nitrogen at the start "
+          f"{100*TR[br][f'bias_{tag}_inert_start']:.1f} %")
+print(f"  ionic, holdup 0.05 / {EPS:.2f} / 0.20: {100*SIDE['bias_ionic_eps05']:.1f} / "
+      f"{100*si['bias_ionic_transient']:.1f} / {100*SIDE['bias_ionic_eps20']:.1f} %")
+print(f"  ionic, H 20 / {HENRY:.0f} / 40: {100*SIDE['bias_ionic_H20_transient']:.1f} / "
+      f"{100*si['bias_ionic_transient']:.1f} / {100*SIDE['bias_ionic_H40_transient']:.1f} %")
+print(f"  these coarser ladders against the headline: below 1e-3 (here {SIDE['side_headline_gap']:.1e})")
+print(f"small N_G, k = {DEMO['k']} 1/s, H_t = {DEMO['H_t']} m, v_s = {DEMO['vs']} m/s, eps = {DEMO['eps']}, "
+      f"H = {HENRY:.0f}, nitrogen at the start:")
+print(f"  N_G = {SIDE['demo_N_G']:.2f}, tau_G k_LA = {SIDE['demo_tauG_kLA']:.1f}; quasi-steady "
+      f"{100*SIDE['demo_bias_quasisteady']:.1f} %, eq. 2 on the transient {100*SIDE['demo_bias_nitrogen_start']:.1f} %")
+
 # %%
 ROUNDOFF = max(COL["_gap_pure"], COL["_gap_ionic"], *(TR[b]["_gap"] for b, _ in BRANCHES))
 FINEST = min(COL["_finest_pure"], COL["_finest_ionic"], *(TR[b]["_finest"] for b, _ in BRANCHES))
@@ -1151,9 +1298,9 @@ for th, tag in zip((P0["TH_ratio_lo"], W0["th"], P0["TH_ratio_hi"]), ("TH05", No
     p = A[f"phi_ionic_{tag}"] if tag else A["phi_ionic"]
     print(f"  ionic  T/H={th:.1f}: H_t = {h:.3f} m, T = {th*h:.3f} m, implied V = "
           f"{np.pi*(th*h)**2*h/4:.3f} m3, phi = {p:.4f}, bias {100*(1-p):.1f} %")
-print("    the tall vessel (T/H = 0.5, i.e. H_t/T = 2) loses the most driving force, which is")
-print("    the review's warning that the well-mixed-gas assumption 'can be dangerous in")
-print("    vessels with a tank height ... ratio H_t/T >> 1'. The implied volume is printed")
+print("    the tall vessel (T/H = 0.5, i.e. H_t/T = 2) loses the most driving force: tau_G is")
+print("    proportional to H_t, from which the review concludes that there is a maximum H_t up")
+print("    to which k_L A can be measured this way (p. 358). The implied volume is printed")
 print("    because it is the identity the height formula must satisfy.")
 
 # %% [markdown]
@@ -1217,7 +1364,7 @@ claims.exact("fig5_crossings_from_300", A["fig5_crossings_from_300"], margin=A["
 # --- 2. the exponents -------------------------------------------------------------------
 for k in ("null_pure_alpha0_cost", "null_pure_beta0_cost", "null_ion_alpha0_cost", "null_ion_beta0_cost",
           "null_ion_beta0_cost_dataspan", "purewater_alpha_range_cost", "purewater_beta_range_cost",
-          "null_single_branch_worst"):
+          "null_single_branch_worst", "null_single_branch_refit_cost"):
     value(k, A[k])
 claims.count("load_bearing_terms", A["_load_bearing"], P0["acc_hi"], min_margin=0.5,
              note="costs of deleting (P/V)^0.4, v_s^0.5, (P/V)^0.7 above the 40 % accuracy")
@@ -1226,7 +1373,7 @@ claims.count("ion_beta_null_inside_accuracy", A["_ion_beta_null"], P0["acc_hi"],
 claims.count("purewater_range_inside_accuracy", A["_pure_range"], P0["acc_hi"], above=False,
              min_margin=0.05, note="the pure-water literature exponent ranges, below the 40 % accuracy")
 # --- 3. the ion ratio --------------------------------------------------------------------
-for k in ("ion_ratio_min", "ion_ratio_max", "ion_ratio_frac_in_2_10"):
+for k in ("ion_ratio_min", "ion_ratio_max", "ion_ratio_frac_in_2_10", "error_each_to_reach_floor"):
     value(k, A[k])
 claims.exact("ratio_rises_with_pv", A["ratio_rises_with_pv"], margin=abs(A["_da"]), min_margin=0.05,
              note="sign of alpha_9 - alpha_8; margin its size")
@@ -1247,7 +1394,8 @@ for k in ("kLA_pure_worked", "kLA_ionic_worked", "NG_times_H_pure", "NG_times_H_
           "phi_ionic_H20", "phi_ionic_H40", "liquid_time_pure", "liquid_time_ionic", "k_ratio_worked",
           "tau_G_worked", "criterion_factor", "dispersion_height_NG_effect", "phi_ionic_2p5L",
           "phi_ionic_5100L", "bias_ionic_2p5L", "bias_ionic_5100L", "phi_ionic_TH05", "phi_ionic_TH15",
-          "bias_ionic_TH05", "bias_ionic_TH15"):
+          "bias_ionic_TH05", "bias_ionic_TH15", "bias_pure_mixed_quasisteady", "bias_ionic_mixed_quasisteady",
+          "criterion_eps_threshold", "bias_ionic_4400L_lo", "bias_ionic_4400L_hi"):
     value(k, A[k])
 bound("eq3_forms_gap", A["eq3_forms_gap"], max=1e-12, basis="identity",
       note="eq. 3's two forms agree when V = pi T^2 H_t/4 holds for the vessel built")
@@ -1268,7 +1416,7 @@ bound("phi_top_feed_gap", TOP_FEED_GAP, max=1e-12, basis="identity", structural=
 for br, tag in BRANCHES:
     s = TR[br]
     for k in (f"kapp_over_k_{tag}", f"kapp_over_k_{tag}_richardson", f"kapp_over_k_{tag}_production",
-              f"bias_{tag}_transient", f"kapp_over_k_{tag}_inert_start", f"kapp_over_k_{tag}_w19",
+              f"bias_{tag}_transient", f"bias_{tag}_inert_start", f"kapp_over_k_{tag}_inert_start", f"kapp_over_k_{tag}_w19",
               f"kapp_over_k_{tag}_w37"):
         value(k, s[k], rtol=SOLV)
     bound(f"kapp_disc_effect_{tag}", s[f"kapp_disc_effect_{tag}"], max=5e-3, basis="chosen",
@@ -1297,6 +1445,13 @@ for k in ("kapp_over_k_ionic_inert_start_w19", "kapp_over_k_ionic_inert_start_w3
 claims.exact("phi_ionic_inside_window_range", si["phi_ionic_inside_window_range"],
              margin=si["_window_margin"], min_margin=0.05,
              note="quasi-steady phi between the end windows' k_app/k; margin relative")
+for k in ("bias_pure_mixed_transient", "bias_ionic_mixed_transient", "bias_ionic_eps05", "bias_ionic_eps20",
+          "bias_ionic_H20_transient", "bias_ionic_H40_transient", "demo_bias_nitrogen_start"):
+    value(k, SIDE[k], rtol=SOLV)
+for k in ("demo_N_G", "demo_tauG_kLA", "demo_bias_quasisteady"):
+    value(k, SIDE[k])
+bound("side_headline_gap", SIDE["side_headline_gap"], max=1e-3, basis="chosen",
+      note="the two-level ladders of the changed-condition cases, at the headline's conditions")
 bound("ladder_finest_over_roundoff", FINEST_OVER_ROUNDOFF, min=1e3, basis="theory",
       note="every ladder's finest difference far above the solves' round-off")
 print(f"{len(claims.metrics)} claims registered")
@@ -1421,6 +1576,14 @@ for label, kw, brs in TR_ROWS:
     for br in brs:
         register(label, safe(transient_study, br, clean=TR[br], **kw))
 
+SIDE_ROWS = [
+    ("changed conditions: eps written where (1-eps) belongs", dict(phase=EPS)),
+    ("mixed gas: two cells instead of one", dict(parts=("mixed",), mixed_n=2)),
+    ("small-N_G case: velocity 0.015 read as 0.15", dict(parts=("demo",), demo={**DEMO, "vs": 0.15})),
+]
+for label, kw in SIDE_ROWS:
+    register(label, safe(side_study, clean=SIDE, **kw))
+
 bt = pd.DataFrame(BREAK, columns=["row", "claim", "caught"])
 caught = bt[bt.caught].groupby("row", sort=False).claim.apply(list)
 print(f"{len(bt.row.unique())} rows; claims each row fails:")
@@ -1450,11 +1613,11 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   constant can leave every number where it was. Here it cannot, because the
 #   Figure 5 topology reads all six constants at once and the ion ratio reads the
 #   differences between them.
-# - **The ionic $\beta$ is detectable here and unresolvable in the review, and
+# - **The ionic $\beta$ is detectable here although deleting it costs little, and
 #   those are different statements.** Mis-reading 0.2 as 0.7 changes the Figure 5
 #   count and pair, so a *transcription* error in it would be caught. What
-#   Results 2 says is the other thing: the review's own $v_\mathrm{s}$ range and
-#   its own 20 to 40 % accuracy cannot distinguish 0.2 from 0.
+#   Results 2 says is the other thing: over the printed $v_\mathrm{s}$ range, 0.2 and 0
+#   differ by less than the upper end of the accuracy the review claims.
 # - **The oxygen balance is a check across the two phases**, not only on the
 #   convection: the convective part telescopes by construction, and the balance
 #   fails when $\epsilon$ is written where $(1-\epsilon)$ belongs, when the
@@ -1475,7 +1638,7 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #    If the gas were not in plug flow, or the liquid not well mixed, both would be
 #    wrong together.
 # 3. **The unprinted inputs.** $H$, $\epsilon$ and $H_\mathrm{t}/T$ are swept
-#    rather than known. The sweeps bound the answer; they do not pin it.
+#    rather than known. The sweeps show how far the answer moves; they do not pin it.
 # 4. **Anything that depends on the underlying measurements.** Which is most of
 #    what one would want to know about a correlation, and is why this page says
 #    *reproduction, not validation*.
@@ -1488,34 +1651,31 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # exponent-tolerance analysis, the ion ratio, the electrode map) is `numpy` and
 # would be `numpy` in any framework.
 #
-# **To the assumption underneath the measurement, a number.** The review raises
-# the well-mixed-gas problem four times, gives the residence time that governs it,
-# asserts that it worsens with vessel size and at low $v_\mathrm{s}$, and never
-# computes anything. The pymrm operators (upwind convection with an outflow
-# outlet, the divergence, the face reads) discretise the gas column, and with it
-# the page has:
+# **To the measurement underneath, a number at one worked point.** The review says that
+# the gas composition cannot be regarded as constant when the gas residence time is not
+# much smaller than $1/k_\mathrm{L}A$, and that this worsens with vessel size and at low
+# $v_\mathrm{s}$. It prints no number for it and refers to Dunn and Einsele (1975) and
+# Dang et al. (1977) for the corrections; neither was read here. The pymrm operators
+# (upwind convection with an outflow outlet, the divergence, the face reads)
+# discretise the gas column, and with it the page has:
 #
-# - the **governing group**, $N_\mathrm{G} = (1-\epsilon)k H_\mathrm{t}/(v_\mathrm{s}H)$,
-#   which is *not* the review's $\tau_\mathrm{G}k_\mathrm{L}A$: it carries the
-#   extra factor $(1-\epsilon)/(\epsilon H)$ that makes the review's rule of thumb
-#   conservative (the group itself follows from the balance, the column confirms
-#   it against the closed form);
+# - the **depletion group**, $N_\mathrm{G} = (1-\epsilon)k H_\mathrm{t}/(v_\mathrm{s}H)$,
+#   beside the review's $\tau_\mathrm{G}k_\mathrm{L}A$: it carries the extra factor
+#   $(1-\epsilon)/(\epsilon H)$ (the group itself follows from the balance, the column
+#   confirms it against the closed form);
 # - the bias itself, from the full transient on both ladders, on each branch, at
 #   the centre of the printed window in the largest vessel eq. 8 claims, with the
 #   quasi-steady closed form beside it and the fit-window sweep that the ionic
 #   branch needs because its response is not a single exponential;
 # - the vessel-size and aspect-ratio trends the review asserts, over its own
 #   printed volumes and $T/H$ window (quasi-steady $\varphi$);
-# - and the cost of the *other* neglect, the nitrogen still in the vessel when the
-#   air is switched on: starting the gas phase inert instead of pre-equilibrated
-#   lowers the recovered $k_\mathrm{L}A$ on the ionic branch much further, and
-#   that number is far less sensitive to the fit window than the pre-equilibrated
-#   one. Validation prints both sweeps.
+# - the same error with a perfectly mixed gas, at other holdups and Henry constants, and
+#   with nitrogen still in the bubbles when the air is switched on. Starting the gas
+#   inert lowers the recovered $k_\mathrm{L}A$ on the ionic branch much further, and
+#   that number is far less sensitive to the fit window. Validation prints them.
 #
-# The reusable object is `gassing_out`: a plug-flow phase exchanging with a
-# lumped, perfectly-mixed phase, which is the same structure as a bubble column,
-# a stripper, a trickle bed with a well-mixed liquid, or a batch adsorber fed by a
-# flowing gas.
+# The reusable object is `gassing_out`: a plug-flow gas exchanging, by a linear law,
+# with one uniform phase, for example a bubble column with a well-mixed liquid.
 
 # %% [markdown]
 # ## Reuse
@@ -1525,15 +1685,16 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # Results 3 over the printed window, and they are not interchangeable at any
 # level of accuracy the review claims. "Strong ionic solution" is the review's own
 # boundary and it puts it at *"ca. 10 g of NaCl/L"*, above which *"the increase is
-# much smaller"*. A fermentation broth is on the ionic side; tap water is not.
+# much smaller"*. Tap water is on the pure-water side. The review does not say where a
+# fermentation broth belongs, so check whether its bubbles coalesce.
 #
-# **Do not trust the ionic $v_\mathrm{s}$ exponent to two figures.** Results 2
-# shows that setting it to zero and re-fitting the prefactor stays inside the
-# review's own accuracy over the span of Figure 4's drawn correlation lines and
-# over the wider span its data occupy alike, and the review itself says the
-# exponent was imported from Zlokarnik rather than fitted. If a design decision
-# turns on $v_\mathrm{s}$ in an ionic system, the correlation is not the
-# instrument to make it with.
+# **Do not lean on the ionic $v_\mathrm{s}$ exponent.** Results 2 shows that setting it
+# to zero and re-fitting the prefactor costs less than the upper end of the review's
+# own accuracy over the span of Figure 4's drawn correlation lines and over the wider
+# span its data occupy alike. The review takes the exponent over instead of fitting it,
+# and reports a larger one, 0.36, below 0.005 m/s (Robinson and Wilke, 1974). If a
+# design decision turns on $v_\mathrm{s}$ in an ionic system, look for data at your own
+# velocities.
 #
 # **Respect both validity windows, and note they are not the same window.**
 # $500 < P/V < 10\,000$ W m⁻³ for both; up to 2600 L for eq. 8 and 2 to 4400 L for
@@ -1541,14 +1702,16 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # because $0.7$ and $0.4$ diverge fast.
 #
 # **If you are going to *measure* $k_\mathrm{L}A$ rather than predict it, size the
-# gas depletion first.** Compute $N_\mathrm{G} = (1-\epsilon)k H_\mathrm{t}/(v_\mathrm{s}H)$
-# before designing the experiment, not $\tau_\mathrm{G}k_\mathrm{L}A$. If
-# $N_\mathrm{G}$ is not small, eq. 2 returns about $\varphi(N_\mathrm{G})$ times
-# the truth; when $\tau_\mathrm{G}$ is also comparable to $1/k_\mathrm{L}A$ the
-# transient response is not exponential and what eq. 2 returns depends on where
-# the trace is fitted (Validation prints that sweep), and no amount of care with
-# the electrode fixes it. The two groups differ by the factor
-# $(1-\epsilon)/(\epsilon H)$, and only one of them is right.
+# gas depletion first.** Compute two groups before designing the experiment, with an
+# estimate of $k$. $N_\mathrm{G} = (1-\epsilon)k H_\mathrm{t}/(v_\mathrm{s}H)$ gives the
+# depletion of the gas: in the quasi-steady limit eq. 2 returns $\varphi(N_\mathrm{G})$
+# times the truth for plug-flow gas and $1/(1+N_\mathrm{G})$ times for a perfectly
+# mixed one. The review's $\tau_\mathrm{G}k_\mathrm{L}A$ tells whether that limit
+# applies. If it is not well below one, and lower still for a mixed gas, the result can depend on the gas present at the
+# start and on the fit window: after gassing out with nitrogen, $N_\mathrm{G}$ = 0.25
+# with $\tau_\mathrm{G}k_\mathrm{L}A$ = 2.5 gives a value 36 % low where $\varphi$
+# predicts 12 % (Validation prints this case). A faster electrode does not remove this
+# error.
 #
 # **What this page does not license.** It compares nothing against a measurement,
 # it computes no fit quality for eqs. 8 and 9, and it cannot: the data are in
@@ -1559,7 +1722,7 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # **Related pages.** `A3.1` (Whitman two-film) supplies the $k_\mathrm{L}$ that
 # this correlation lumps with $A$; `A3.3` (Danckwerts surface renewal) is the
 # competing picture of the same coefficient. `A3.6` (Calderbank & Moo-Young) is
-# published and `A3.8` (Onda) is staged; Calderbank supplies three of the data
+# the bubble and drop correlation and `A3.8` (Onda) the packed-column one; Calderbank supplies three of the data
 # sets in Figures 1 to 3 here, and **`A3.6` should own** any comparison between his
 # $k_\mathrm{L}$ correlation and van 't Riet's $k_\mathrm{L}A$, because it
 # carries Calderbank's own definitions and this page does not. `F1.4` and

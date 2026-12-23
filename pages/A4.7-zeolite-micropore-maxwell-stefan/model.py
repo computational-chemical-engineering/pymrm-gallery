@@ -165,8 +165,8 @@ def karger(nu_zz, nu_str, a, b, c, dz_denominator="corrected", dz_factor=1.0):
     dz_denominator : str
         ``"corrected"`` (``nu_str + nu_zz``) or ``"as printed"`` (``nu_zz + nu_zz``).
     dz_factor : float
-        Multiplies D_z (``0.5``: the halved relation the review's worked
-        examples use).
+        Multiplies D_z (``0.5``: the halved value in the worked examples of
+        the review's running text).
 
     Returns
     -------

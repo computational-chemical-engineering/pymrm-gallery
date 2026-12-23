@@ -1,0 +1,29 @@
+dataset_id: beeckman1982-fig3
+title: "Fig. 3: observed activity, observed coking rate and fraction of working sites against the mean coverage"
+status: complete
+source:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1982
+  title: "Deactivation of Catalysts by Coke Formation in the Presence of Internal Diffusional Limitation"
+  container: "Industrial & Engineering Chemistry Fundamentals 21(3), 243-250"
+  doi: 10.1021/i100007a009
+  access: "institutional subscription (lawful access)"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+acquisition:
+  method: digitised
+  resolution: "600 ppi page image"
+  tool: "script digitise_1982.py (build notes, not in the repository): axes fitted to 18 printed ticks per panel, centre of each dark run in a pixel row; no model value enters"
+  figure: Figure 3, p. 245 (PDF p. 3)
+  operator: "Claude Opus 5.6 (assisted), build agent"
+  date: 2026-12-23
+  estimated_error: "0.006 in either axis; error on the axis ticks: panel a rms 0.0025, largest 0.0057; panel b rms 0.0010, largest 0.0018"
+columns:
+  - {name: panel, unit: "-", description: "a: coke from A; b: coke from B"}
+  - {name: curve, unit: "-", description: "activity: observed rate of A over its fresh value; coking: the same for coke; sites: fraction of working sites"}
+  - {name: coverage, unit: "-", description: "mean coverage of the pore"}
+  - {name: activity, unit: "-", description: "level of the ordinate at which the curve is read"}
+redistribution_basis: >
+  Numerical values are facts; extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The original figure or table image is not reproduced.
+notes: >
+  DIGITISED calculated curves, not measurements. Only levels where the three curves are apart and clear of labels and arrows are read.

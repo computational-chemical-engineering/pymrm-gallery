@@ -16,28 +16,36 @@
 
 # %% [markdown]
 # ---
-# title: "Grace's regime map: Geldart's boundaries for any gas, and where his two B/D criteria part"
-# description: "Grace (1986) extends Geldart's powder groups to any gas in the coordinates d* and U*; the page tests whether every boundary number he prints follows from the correlation and constants he states for it, and measures where his two B/D criteria part."
+# title: "Grace's regime map: Geldart's boundaries in dimensionless form, and where his two B/D criteria part"
+# description: "Grace (1986) writes Geldart's powder boundaries in the dimensionless size d* and the density ratio: A/B for any gas, B/D in principle for any gas, C/A for ambient air; the page recomputes the numbers he derives from the constants he states and measures where his two B/D criteria part."
 # categories: [sec:E, tier:T1, data:tier0, phase:gas-solid]
 # date: 2026-11-27
 # ---
 #
-# # Grace's regime map: Geldart's boundaries for any gas, and where his two B/D criteria part
+# # Grace's regime map: Geldart's boundaries in dimensionless form, and where his two B/D criteria part
 #
 # **Catalog ID:** `E2.3` · **Structures:** none (algebra on printed correlations) · **Tier:** T1
 #
-# Grace's 1983 ERCO award lecture, published in the *Canadian Journal of Chemical
-# Engineering* in 1986, puts gas-solid contactors on one map: the dimensionless
+# **Grace (1986) prints two criteria for the size at which a powder passes from group B to
+# the coarse group D, and they are not interchangeable: for particles of 2650 kg/m³ in
+# ambient air the bubble-cloud criterion gives about 0.46 mm, the Ergun criterion about
+# 1.17 mm.** They agree only where the density difference between particle and gas is 437
+# times the gas density. Grace recommends the Ergun criterion; by the other, four group B
+# materials of his Table 7, of 0.52 to 1.04 mm, would be group D. Some of Geldart's group D
+# powders, which Grace sets aside, lie below the Ergun size. He found no data on this
+# boundary for gases other than air.
+#
+# Grace's paper (*Canadian Journal of Chemical Engineering*, 1986, headed "1983 ERCO
+# Award Lecture (Updated)") puts gas-solid contactors on one map: the dimensionless
 # superficial velocity $U^*$ against the dimensionless particle diameter $d_p^*$. On
-# that map he redraws Geldart's powder groups C, A, B and D, which Geldart had drawn
-# for air at ambient conditions only, as boundaries that hold for any gas: C/A from
-# Molerus's cohesion balance, A/B from a fit to bubbling data, and B/D twice, once from
-# the condition that bubbles become slower than the interstitial gas and once from
-# the balance of the two Ergun terms. This page tests whether every boundary number
-# he prints follows, within its printed rounding, from the correlation and constants
-# he states for it, and measures how far his two B/D criteria, both built on the same
-# minimum-fluidisation correlation with the same constants, lie apart. The paper
-# carries no reactor model; nothing here is discretised.
+# that map he redraws Geldart's powder groups C, A, B and D, which Geldart had drawn for
+# air at ambient conditions. A/B, a fit to data that include other gases, higher
+# pressures and higher temperatures, and B/D are written in $d_p^*$ and
+# $\Delta\rho/\rho$, so that in principle they hold for any gas; for B/D Grace found no
+# data on the influence of the gas. C/A, from Molerus's cohesion balance, is given for
+# air at 298 K and 101.3 kPa. B/D is given twice, once from the condition that bubbles
+# become slower than the interstitial gas and once from the balance of the two Ergun
+# terms. The paper carries no reactor model; nothing here is discretised.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -109,16 +117,20 @@ def say(text, **v):
 #
 # Geldart (1973) sorted powders fluidised by air at ambient conditions into four
 # groups by mean size and density difference: cohesive C, aeratable A, bubbling B and
-# spoutable D. His boundaries are dimensional, so they say nothing about another gas,
-# temperature or pressure. Grace (1986) writes the state of a uniform suspension as a
-# function of $d_p^*$, $U^*$ and $\Delta\rho/\rho$ only, and places each boundary in
-# $d_p^*$ as a function of $\Delta\rho/\rho$ at most. The question the paper answers is
-# where each group ends for any gas; the question this page asks is whether the numbers
-# he prints for those ends are the ones his own equations give, and how much his two B/D
-# criteria disagree.
+# spoutable D. His A/B and B/D lines have the properties of ambient air put in. His
+# A/B criterion still contains the gas viscosity. He expects a higher viscosity, and from
+# measurements of others a higher pressure, to move A/B to larger sizes, but he had too
+# few results to correlate the effect of pressure, and knew of no study of viscosity
+# alone. Grace (1986) writes the state of a uniform suspension as a function of
+# $d_p^*$, $U^*$ and $\Delta\rho/\rho$ only, and places A/B and B/D in $d_p^*$ as a
+# function of $\Delta\rho/\rho$ at most. C/A depends on the gas through $\rho/\mu^2$
+# (eq 14), so eq 15's 0.68 to 1.1 is for ambient air. The question the paper answers is
+# where each group ends; the question this page asks is whether the numbers he prints for
+# those ends are the ones his own equations give, and how much his two B/D criteria
+# disagree.
 #
-# A1.7 owns Geldart's dimensional criteria and the argument that B/D is a cloud
-# condition; A1.8 owns drag closures and Richardson-Zaki against data. This page uses
+# A1.7 owns Geldart's dimensional criteria, including his statement on the effect of
+# pressure, and the argument that B/D is a cloud condition; A1.8 owns drag closures and Richardson-Zaki against data. This page uses
 # Grace's printed numbers only and borrows no dataset.
 
 # %% [markdown]
@@ -136,9 +148,10 @@ def say(text, **v):
 # | Table 6 | six $(C_1, C_2)$ pairs and the derived columns $C_2/2C_1$, $C_2^{0.5}$, $2(C_1^2/C_2)^{1/3}$ | 358 (6) |
 # | Table 2 | $v_T^*(d_p^*)$ for spheres in four pieces, adapted from Clift et al. (1978) | 355 (3) |
 # | 12, 13 | Richardson-Zaki $\epsilon^n = U/v_T$ with $n$ in four brackets of $d_p^*$ "or" $v_T^*$ | 355 (3) |
-# | 14, 15 | C/A (Molerus): $g\Delta\rho d_p^3 = 0.1KF_H$; for air at 298 K and 101.3 kPa, $(d_p^*)_{CA} \approx$ 0.68 to 1.1, $Ar_{CA}$ = 0.31 to 1.3 | 359 (7) |
-# | 16, 17 | A/B: $(d_p^*)_{AB} = 101x^{-0.425}$ or $Ar_{AB} = 1.03\times10^6x^{-1.275}$; for $x \approx$ 1000-2000, $(d_p^*)_{AB} \approx 5$ or $Ar_{AB} \approx 125$ | 359 (7) |
-# | 18, 19 | B/D (cloud): $0.711\sqrt{gd_b} = \mu\{\sqrt{C_1^2 + C_2 d_p^{*3}} - C_1\}/\rho d_p\epsilon_{mf}$; with $d_b = 100d_p$, $\epsilon_{mf} = 0.42$, $C_1 = 27.2$, $C_2 = 0.0408$: $(d_p^*)_{BD} = 251\{(\rho/\Delta\rho)/(1 - 219\rho/\Delta\rho)^2\}^{1/3}$ | 360-361 (8-9) |
+# | 14, 15 | C/A (Molerus): $g\Delta\rho d_p^3 = 0.1KF_H$; for air at 298 K and 101.3 kPa, $(d_p^*)_{CA} \approx$ 0.68 to 1.1, $Ar_{CA}$ = 0.31 to 1.3; Goosens (1974) suggests $d_p^*$ = 0.22 | 359 (7) |
+# | 16, 17 | A/B: $(d_p^*)_{AB} = 101x^{-0.425}$ or $Ar_{AB} = 1.03\times10^6x^{-1.275}$; for $x \approx$ 1000-2000, $(d_p^*)_{AB} \approx 5$ or $Ar_{AB} \approx 125$; Goosens (1974) proposes $(d_p^*)_{AB}$ = 4.6 | 359 (7) |
+# | 18, 19 | B/D (cloud, after Geldart): $0.711\sqrt{gd_b} = \mu\{\sqrt{C_1^2 + C_2 d_p^{*3}} - C_1\}/\rho d_p\epsilon_{mf}$; with $d_b = 100d_p$, $\epsilon_{mf} = 0.42$, $C_1 = 27.2$, $C_2 = 0.0408$: $(d_p^*)_{BD} = 251\{(\rho/\Delta\rho)/(1 - 219\rho/\Delta\rho)^2\}^{1/3}$ | 360-361 (8-9) |
+# | Table 7 | sources of data for air at atmospheric temperature and pressure, with the group, size range and density range for each source | 358 (6) |
 # | 20, 21 | B/D (Ergun terms equal at $Re_{mf} = 2C_1$): $(d_p^*)_{BD} = 2(C_1^2/C_2)^{1/3}$; with Richardson or Grace $C_1, C_2$: $(d_p^*)_{BD} = 53$ or $Ar_{BD} = 1.45\times10^5$ | 361 (9) |
 #
 # Eq 18 is typeset over two lines; the division is by the product $\rho d_p\epsilon_{mf}$
@@ -223,9 +236,10 @@ NAMES = {"wenyu": "Wen and Yu (1966)", "richardson": "Richardson (1971)", "saxen
 # `data/grace-1986-printed-numbers.csv` holds every constant, derived table cell and
 # stated boundary number the page uses, transcribed from the page images of the 300 ppi
 # scan (its text layer substitutes digits and is not used). The figures of the paper
-# are not digitised: the letters of Figures 4 and 5 overlap exactly where a boundary is
-# decided, and the reactor regions of Figure 3 are drawn from Reh (1971) and practice,
-# with no equation behind them. `data/check_values.csv` holds the page's quantities at
+# are not digitised: in Figures 4 and 5 many letters overlap along C/A and A/B, and the
+# reactor regions of Figure 3 are drawn from Reh (1971) and practice, with no equation
+# behind them. Table 7 (p. 358), which prints the group, size and density of each
+# material in air at atmospheric temperature and pressure, is transcribed for the largest B and the D entries. `data/check_values.csv` holds the page's quantities at
 # the test condition, computed by a second route (a separate script in plain Python,
 # no pymrm and no page code). No other page's dataset is loaded.
 
@@ -661,6 +675,49 @@ def r8_table2(K, ag, ds):
     return M, cmp
 
 
+def bd_sizes_um(K, rho_p):
+    """B/D sizes in micrometres for air at A1 and a particle density ``rho_p`` (kg/m3):
+    eq 19 and eq 21."""
+    ag = air(K | {"A_rho_p": rho_p})
+    coef, b = eq19_consts(K)
+    k = ag["klen"] * 1e-6
+    return eq19(ag["x"], coef, b) / k, eq20(K, *pair(K, "grace")) / k
+
+
+def table7(K):
+    """Table 7 (p. 358) entries of group B and D against the two B/D criteria in air at A1.
+    A size listed with a density range is tested at the density that favours the
+    criterion least, so no pairing inside a range is assumed."""
+    B = (("hatate", "hatate_dp_max_um", "hatate_rho", "hatate_rho"),
+         ("litka_lo", "litka_dp_lo_um", "litka_rho_lo", "litka_rho_hi"),
+         ("litka_hi", "litka_dp_hi_um", "litka_rho_lo", "litka_rho_hi"),
+         ("gm", "gm_dp_um", "gm_rho", "gm_rho"))
+    D = (("cranfield", "cranfield_dp_um", "cranfield_rho"), ("mcgaw", "mcgaw_dp_min_um", "mcgaw_rho"))
+    M, gap19, gap21, gapD = {}, [], [], []
+    for _, dp, rlo, rhi in B:
+        d = K[f"t7_{dp}"]
+        gap19.append(d / bd_sizes_um(K, K[f"t7_{rlo}"])[0] - 1)    # beyond eq 19 at the lowest density
+        gap21.append(d / bd_sizes_um(K, K[f"t7_{rhi}"])[1] - 1)    # below eq 21 at the highest density
+    for _, dp, rho in D:
+        gapD.append(K[f"t7_{dp}"] / bd_sizes_um(K, K[f"t7_{rho}"])[1] - 1)
+    for name, gaps, ok in (("t7_B_beyond_eq19", gap19, lambda g: g > 0), ("t7_B_below_eq21", gap21, lambda g: g < 0),
+                           ("t7_D_beyond_eq21", gapD, lambda g: g > 0)):
+        M[name] = int(sum(ok(g) for g in gaps))
+        M[name + "__margin"] = min(abs(g) for g in gaps)
+    rhos = [K[f"t7_{k}"] for k in ("hatate_rho", "litka_rho_lo", "litka_rho_hi", "gm_rho")]
+    s19, s21 = zip(*(bd_sizes_um(K, r) for r in rhos))
+    M |= {"t7_B_eq19_lo_um": min(s19), "t7_B_eq19_hi_um": max(s19),
+          "t7_B_eq21_lo_um": min(s21), "t7_B_eq21_hi_um": max(s21),
+          "t7_B_size_lo_mm": K["t7_hatate_dp_max_um"] / 1e3, "t7_B_size_hi_mm": K["t7_gm_dp_um"] / 1e3}
+    M["bd19_um_rho2650"], M["bd21_um_rho2650"] = bd_sizes_um(K, K["t7_mcgaw_rho"])
+    M["t7_mcgaw_rho"] = K["t7_mcgaw_rho"]
+    M["bd19_mm_rho2650"], M["bd21_mm_rho2650"] = M["bd19_um_rho2650"] / 1e3, M["bd21_um_rho2650"] / 1e3
+    return M
+
+
+C_KEYS = [k for k in PRINTED if k.startswith("t6_") and k[-3:] in ("_C1", "_C2")] + ["eq18_C1", "eq18_C2"]
+
+
 def count_within(M, cmp, groups, name):
     hus = [c[-1] for c in cmp if c[0] in groups]
     M[name] = int(sum(h <= 1 for h in hus))
@@ -668,8 +725,10 @@ def count_within(M, cmp, groups, name):
     M[name + "_of"] = len(hus)
 
 
-def study(K):
-    """Every number the page reports."""
+def study(K, corners=False):
+    """Every number the page reports. ``corners`` adds the count of printed numbers that
+    the rounding of the printed C1, C2 leaves undecided (it reruns the study at the four
+    corners of that rounding)."""
     ag = air(K)
     M = r1_coordinates(K, ag)
     ds = M["dstar_T"]
@@ -684,6 +743,16 @@ def study(K):
         M[f"hu_{c[3]}"] = c[5]
     count_within(M, cmp, ("Table 6",), "t6_cells_rounding_to_print")
     count_within(M, cmp, ("Table 6", "eq 19", "eq 21", "p. 361", "eq 15", "eq 16"), "boundary_numbers_within")
+    M |= table7(K)
+    if corners:
+        grp = ("Table 6", "eq 19", "eq 21", "p. 361", "eq 15", "eq 16")
+        rows = [i for i, c in enumerate(cmp) if c[0] in grp]
+        hus = np.array([[c[-1] for c in cmp]] + [
+            [c[-1] for c in study(K | {k: K[k] + (s1 if k.endswith("C1") else s2) * UNIT[k] / 2 for k in C_KEYS}, False)["_cmp"]]
+            for s1 in (-1, 1) for s2 in (-1, 1)])[:, rows]
+        M["boundary_numbers_undecided"] = int((hus.max(0) > 1).sum())
+        M["boundary_numbers_undecided__margin"] = float(np.abs(hus - 1).min())
+        M["_undecided"] = [cmp[i][:2] for i, h in zip(rows, hus.max(0)) if h > 1]
     count_within(M, cmp, ("eq 15",), "eq15_within")
     count_within(M, cmp, ("Table 2",), "t2_range_cells_within_half_unit")
     count_within(M, cmp, ("eq 13",), "eq13_pair_ends_within_half_unit")
@@ -711,7 +780,7 @@ def study(K):
     return M
 
 
-M = study(K)
+M = study(K, corners=True)
 print(f"{sum(not k.startswith('_') and not k.endswith('__margin') for k in M)} numbers computed")
 
 # %% [markdown]
@@ -851,6 +920,53 @@ say("C/A <<c1:.1f>> to <<c2:.1f>> µm (eq 15); A/B <<ab:.1f>> µm (eq 16); B/D <
     f1=M["ab_T_inside_A_range"], f2=M["bd19_T_inside_B_range"], f3=M["bd21_T_above_D_size"])
 
 # %% [markdown]
+# Grace's Table 7 (p. 358) lists materials of groups B and D in air at atmospheric
+# temperature and pressure, beyond the data Geldart used. Four group B materials above
+# 0.5 mm separate the two B/D criteria: they lie between eq 19 and eq 21. The two group D
+# entries lie beyond both and do not separate them. Eq 19 and eq 21 are
+# evaluated below in the air of A1 at each listed density; a size listed with a density
+# range is tested at the density that favours the criterion least. Tung and Kwauk's
+# materials (groups A and B, up to 772 µm) are not used: the table does not say which
+# density goes with which size.
+
+# %%
+T7ROWS = (("Hatate et al., largest of 4", "B", "hatate_dp_max_um", "hatate_rho", "hatate_rho"),
+          ("Litka & Glicksman, small end", "B", "litka_dp_lo_um", "litka_rho_lo", "litka_rho_hi"),
+          ("Litka & Glicksman, large end", "B", "litka_dp_hi_um", "litka_rho_lo", "litka_rho_hi"),
+          ("Glicksman & McAndrews", "B", "gm_dp_um", "gm_rho", "gm_rho"),
+          ("Cranfield", "D", "cranfield_dp_um", "cranfield_rho", "cranfield_rho"),
+          ("McGaw, smallest of 3", "D", "mcgaw_dp_min_um", "mcgaw_rho", "mcgaw_rho"))
+
+
+def t7_table(K):
+    out = []
+    for name, grp, dp, rlo, rhi in T7ROWS:
+        lo, hi = K[f"t7_{rlo}"], K[f"t7_{rhi}"]
+        s19 = [bd_sizes_um(K, r)[0] for r in (lo, hi)]
+        s21 = [bd_sizes_um(K, r)[1] for r in (lo, hi)]
+        rng = lambda v: f"{max(v):.0f}" if abs(v[0] - v[1]) < 0.5 else f"{max(v):.0f} to {min(v):.0f}"
+        out.append({"material": name, "group": grp, "size, µm": f"{K[f't7_{dp}']:.0f}",
+                    "density, kg/m³": f"{lo:.0f}" if lo == hi else f"{lo:.0f} to {hi:.0f}",
+                    "eq 19, µm": rng(s19), "eq 21, µm": rng(s21)})
+    return pd.DataFrame(out)
+
+
+display(t7_table(K))
+say("Eq 19, with $d_b$ = <<db:.0f>> $d_p$ and $\\epsilon_{mf}$ = <<em:.2f>>, ends group B at <<l19:.0f>> to <<h19:.0f>> µm for the densities of "
+    "the four group B materials of <<s1:.2f>> to <<s2:.2f>> mm, and would call all <<n19:d>> of them group D; eq 21, at <<l21:.0f>> to "
+    "<<h21:.0f>> µm, gives group B for <<n21:d>> of 4. This holds for the $d_b$ = <<db:.0f>> $d_p$ that Grace takes as an example; "
+    "for <<db2:.0f>> $d_p$ eq 19 calls <<n19b:d>> of the four group D. The two group D entries lie beyond eq 21 (<<nd:d>> of 2), "
+    "and so beyond eq 19 as well. Grace recommends eq 21. Table 7 does not contain Geldart's (1973) group D powders. Grace writes "
+    "that the eq 21 line passes to the right of some of them, and leaves them out of his Fig 4 because they were classed by their "
+    "ability to spout (p. 361). For particles of <<rh:.0f>> kg/m³ (the density of the McGaw entry), B/D is <<a:.0f>> µm by eq 19 and "
+    "<<b:.0f>> µm by eq 21.",
+    l19=M["t7_B_eq19_lo_um"], h19=M["t7_B_eq19_hi_um"], l21=M["t7_B_eq21_lo_um"], h21=M["t7_B_eq21_hi_um"],
+    s1=M["t7_B_size_lo_mm"], s2=M["t7_B_size_hi_mm"], n19=M["t7_B_beyond_eq19"], n21=M["t7_B_below_eq21"],
+    nd=M["t7_D_beyond_eq21"], a=M["bd19_um_rho2650"], b=M["bd21_um_rho2650"], db=K["eq18_db_over_dp"],
+    em=K["eq18_eps_mf"], rh=K["t7_mcgaw_rho"], db2=200.0,
+    n19b=table7(K | {"eq18_db_over_dp": 200.0})["t7_B_beyond_eq19"])
+
+# %% [markdown]
 # ### R6. The A/B boundary
 #
 # Grace on eq 17: "Equation (17) can lead to serious errors in the transitional
@@ -914,9 +1030,9 @@ say(r"The pieces of Table 2 join with jumps of <<j1:+.3f>> %, <<j2:+.3f>> % and 
 # ### The map
 #
 # The page's own skeleton of Fig 3, from the equations only: the band of eq 11 over the
-# six pairs, the terminal-velocity curve of Table 2, and the group boundaries for air
-# at A1 (eq 15) and for any gas (eqs 17 and 21), with eq 19 at the two ends of the
-# practical range. The reactor regions of Fig 3 have no equation behind them and are
+# six pairs, the terminal-velocity curve of Table 2, and the group boundaries: eq 15 for
+# air at A1, eq 17 for $\Delta\rho/\rho$ = 1000 to 2000, and eq 21, in which no gas
+# property appears, with eq 19 at the two ends of the practical range. The reactor regions of Fig 3 have no equation behind them and are
 # not drawn.
 
 # %%
@@ -926,7 +1042,7 @@ fig, ax = plt.subplots(figsize=(6.2, 5.0))
 ax.fill_between(dd, band.min(1), band.max(1), color="C1", alpha=0.35, label="eq 11, six pairs of Table 6")
 ax.loglog(dd, [vt(K, d) for d in dd], "k", label="terminal velocity (Table 2)")
 for d0, lab, st in ((M["dstarCA_lo_T"], "eq 15 (air, A1)", "C4"), (M["dstarCA_hi_T"], None, "C4"),
-                    (K["eq17_dstar"], "eq 17", "C2"), (d21, "eq 21", "C0"),
+                    (K["eq17_dstar"], "eq 17 ($\\Delta\\rho/\\rho$ = 1000 to 2000)", "C2"), (d21, "eq 21", "C0"),
                     (M["eq19_exact_500"], "eq 19 at 500 and $10^4$", "C3"), (M["eq19_exact_1e4"], None, "C3")):
     ax.axvline(d0, color=st, ls="--" if st == "C3" else "-", lw=1, label=lab)
 ax.plot(M["dstar_T"], M["Ustar_T"], "ks", mfc="none", label="test particle at 0.5 m/s")
@@ -969,14 +1085,18 @@ say("The page's functions reproduce all <<c:d>> check values of the second route
 # ## Finding
 
 # %%
-say("**The boundary numbers follow from the printed equations.** <<n:d>> of the <<t:d>> comparisons with a number "
+say("**The derived numbers follow from the printed equations.** <<n:d>> of the <<t:d>> comparisons with a number "
     "Grace prints (Table 6's derived cells, eq 19's constants and limits, eq 21 and the p. 361 values, eq 15 at A1, "
     "eq 16's $Ar$ form) lie within a half-unit of the last printed digit when recomputed from the constants he "
-    "states for them, taking those constants as exact (eq 15's four with the page's air viscosity). The closest is "
-    "Richardson's 53, computed <<r:.3f>>, <<m:.3f>> of a half-unit from 53; the rounding of his $C_1$, $C_2$ "
-    "carries it from <<rl:.2f>> to <<rh:.2f>>, across 52.5, so that 53 cannot be decided. Eq 15 needs an air viscosity the paper "
-    "does not print; it holds for $\\mu$ from <<lo:.2f>> to <<hi:.2f>> µPa s. Eq 19's 219 fixes the bubble "
-    "coefficient 0.711 (with $1/\\sqrt2$ it would be <<b2:.1f>>). In the supporting tables, <<t2:d>> of 7 Table 2 range ends and "
+    "states for them, taking those constants as exact (eq 15's four with the page's air viscosity). Eq 16 is a fit "
+    "to data (an empirical equation, p. 359), so its constants are taken as given; the comparisons test only that its $Ar$ "
+    "form is its $d_p^*$ form cubed. The closest is "
+    "Richardson's 53, computed <<r:.3f>>, <<m:.3f>> of a half-unit from 53. Over the rounding of the printed $C_1$ "
+    "and $C_2$, <<u:d>> of the <<t:d>> could also round to a neighbouring number, among them the B/D numbers of eq 19 "
+    "and eq 21 (Richardson's rounding carries 53 from <<rl:.2f>> to <<rh:.2f>>, across 52.5); for these the agreement "
+    "holds only with the constants taken as exact. Eq 15 needs an air viscosity the paper "
+    "does not print; it holds for $\\mu$ from <<lo:.2f>> to <<hi:.2f>> µPa s. Eq 19's 219 agrees with the bubble "
+    "coefficient 0.711 printed in eq 18 (with $1/\\sqrt2$ it would be <<b2:.1f>>). In the supporting tables, <<t2:d>> of 7 Table 2 range ends and "
     "<<e13:d>> of 6 eq 13 bracket ends lie within a half-unit of the formula at the printed partner taken exactly; "
     "with the partner given its own half-unit, <<t2p:d>> of 7 and <<e13p:d>> of 6.\n\n"
     "**The two B/D criteria part.** Built on eq 10 with the same $C_1$, $C_2$, eq 19 and eq 21 cross once, at "
@@ -984,14 +1104,26 @@ say("**The boundary numbers follow from the printed equations.** <<n:d>> of the 
     "<<mg:pct1>> below 500 and at the low end of what Grace calls \"of order 500 to $10^4$\"; it stays below 500 "
     "over the rounding of his constants. It reaches 500 for $\\epsilon_{mf}$ = <<ee:.3f>> instead of his 0.42, or "
     "$d_b$ = <<dd:.0f>> $d_p$ instead of 100. Over 500 to $10^4$ the criteria differ by a factor <<r5:.2f>> to <<r4:.2f>> in $d_p^*$; for glass in air at A1, <<b19:.0f>> µm "
-    "against <<b21:.0f>> µm. Grace recommends eq 21; the page measures the gap and does not decide between them.",
+    "against <<b21:.0f>> µm. Grace recommends eq 21, and his Table 7 agrees with it at the densities of its entries: "
+    "the group B materials of <<s1:.2f>> to <<s2:.2f>> mm lie below eq 21 (<<n21:d>> of 4) and beyond eq 19 (<<n19:d>> of 4); "
+    "see the end of R5. Table 7 does not contain Geldart's (1973) group D powders. Grace writes that the eq 21 line passes to the "
+    "right of some of them, and leaves them out of his Fig 4 because they were classed by their ability to spout (p. 361). "
+    "Grace's Fig 4 draws both criteria for ambient air, crossing; he prints no value for the crossing.",
     n=M["boundary_numbers_within"], t=M["boundary_numbers_within_of"], m=M["boundary_numbers_max_halfunits"],
-    lo=M["mu_window_lo_uPas_at_rhoT"], hi=M["mu_window_hi_uPas_at_rhoT"], b2=M["eq19_b_one_over_sqrt2"],
+    u=M["boundary_numbers_undecided"], lo=M["mu_window_lo_uPas_at_rhoT"], hi=M["mu_window_hi_uPas_at_rhoT"], b2=M["eq19_b_one_over_sqrt2"],
     t2=M["t2_range_cells_within_half_unit"], e13=M["eq13_pair_ends_within_half_unit"],
     t2p=M["t2_partner_ends_within"], e13p=M["eq13_partner_ends_within"], r=M["t6_richardson_dBD"],
     rl=M["dBD_richardson_lo"], rh=M["dBD_richardson_hi"], ee=M["eps_mf_for_cross_500"], dd=M["db_over_dp_for_cross_500"],
     x=M["x_cross_19_21_exact"], xp=M["x_cross_19_21_printed"], mg=M["x_cross_19_21_margin_to_500"],
+    s1=M["t7_B_size_lo_mm"], s2=M["t7_B_size_hi_mm"], n21=M["t7_B_below_eq21"], n19=M["t7_B_beyond_eq19"],
     r5=M["ratio_21_over_19_500"], r4=M["ratio_21_over_19_1e4"], b19=M["eq19_dp_um_T"], b21=M["dpBD21_um_T"])
+
+# %%
+# The opening and the text quote these numbers; a change in them fails here.
+assert (round(M["bd19_um_rho2650"] / 1e3, 2), round(M["bd21_um_rho2650"] / 1e3, 2), K["t7_mcgaw_rho"],
+        round(M["t7_B_size_lo_mm"], 2), round(M["t7_B_size_hi_mm"], 2), round(M["x_cross_19_21_exact"]),
+        round(M["eq19_b_derived"]), M["boundary_numbers_within"], M["boundary_numbers_within_of"],
+        M["boundary_numbers_undecided"]) == (0.46, 1.17, 2650.0, 0.52, 1.04, 437, 219, 36, 36, 11)
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1003,18 +1135,33 @@ say("**The boundary numbers follow from the printed equations.** <<n:d>> of the 
 # crossings of eq 19 with eq 21 and with the constant B/D values, the crossing of eq 16
 # with eq 21, the minimum of eq 19 over eq 16 as a root of its derivative, and inverts
 # Table 2, each time raising unless exactly one root is found. What the page adds to the
-# paper is the test of each printed number in half-units, the measured gap between the
-# two B/D criteria, and the viscosity window that eq 15 implies.
+# paper is the test of each printed number in half-units, the size of the gap between the
+# two B/D criteria and the density ratio at which they cross (Grace's Fig 4 draws both curves
+# and the Table 7 points for ambient air, but he prints no value for either), the sizes at which
+# each criterion ends group B for four Table 7 materials, and the viscosity window that eq 15 implies.
 
 # %% [markdown]
 # ## Reuse
 #
-# - `air`, `re_mf`, `umf_star`, `eq19`, `eq20`, `eq16`, `ca_boundary` and `vt` take the
-#   dictionary `K`; replace the A1 entries by another gas to place a powder in another
-#   gas, temperature or pressure. Below $\Delta\rho/\rho = b$ eq 19 has no group D.
-# - Choosing eq 19 or eq 21 for B/D is a choice of a boundary up to the factor in R5;
-#   state which one is used. The constant B/D values of Chen and Pei and of Baeyens and
-#   Geldart correspond to single density ratios of eq 19 (R5).
+# - `air`, `eq20`, `eq16`, `ca_boundary` and `vt` take the dictionary `K`; `re_mf` and
+#   `umf_star` take $C_1$ and $C_2$, and `eq19` the two constants from `eq19_consts(K)`.
+#   Replace the A1 entries of `K` (temperature, pressure, molar mass, Sutherland constants)
+#   to place a powder in another gas, temperature or pressure; this was run for N2 at 20 bar
+#   and 293 K with a particle of 2500 kg/m³. For C/A it is untested: Grace writes that it is
+#   not known how well eq 15 performs for gases other than air under atmospheric
+#   conditions. For B/D he found no data that show the influence of the gas.
+# - Below $\Delta\rho/\rho = b$ there is no eq 19 boundary, but `eq19` still returns a
+#   number (for that N2 case one close to eq 21's): check $\Delta\rho/\rho > b$ first, or
+#   use `eq18_dstar`, which raises there.
+# - Eq 19 and eq 21 differ by the factor in R5. Grace recommends eq 21, and his Table 7
+#   agrees with it at the densities of its entries; state which one is used. Table 7 does
+#   not contain Geldart's (1973) group D powders: Grace writes that the eq 21 line passes to
+#   the right of some of them, and leaves them out of his Fig 4 because they were classed by
+#   their ability to spout (p. 361). The constant
+#   B/D values of Chen and Pei and of Baeyens and Geldart each equal eq 19 at one density
+#   ratio only (R5).
+# - `vt` is Table 2: beyond its last row it extrapolates the last piece without warning
+#   and gives wrong values; keep $d_p^*$ inside the table.
 # - Eq 17 is eq 16 over 1000 to 2000 only; use eq 16 elsewhere (R6).
 # - Related pages: [A1.7](../A1.7-geldart-classification/) (Geldart's dimensional
 #   groups), [A1.8](../A1.8-gas-solid-drag-closures/) (drag closures),
@@ -1113,9 +1260,10 @@ def set_to(name, v, why=""):
 mu18 = 1.8e-5 / (air(K)["mu"])
 DEFECTS = [mistyped(k, 0.9 if k == "t2_c4_1" else 1.1) for k in PRINTED] + [
     set_to("eq18_ub_coef", 1 / math.sqrt(2), " (Geldart's 1/sqrt 2)"),
-    set_to("eq18_db_over_dp", 50.0), set_to("eq18_eps_mf", 0.45),
+    set_to("eq18_db_over_dp", 50.0), set_to("eq18_db_over_dp", 200.0), set_to("eq18_eps_mf", 0.45),
     ("Wen-Yu C1, C2 in eq 19 and eq 21", K | {"eq18_C1": K["t6_wenyu_C1"], "eq18_C2": K["t6_wenyu_C2"]}),
     set_to("eq20_prefactor", 1.0, " (eq 20 without the factor 2)"),
+    set_to("eq20_prefactor", 3.0, " (eq 20 with the factor 3)"),
     set_to("t2_c1_a8", 1.6451e-6, " (digits transposed)"),
     set_to("eq16_exp", -0.43),
     ("air viscosity -> 18.0 uPa s", K | {"A_mu_factor": mu18}),
@@ -1127,10 +1275,13 @@ DEFECTS = [mistyped(k, 0.9 if k == "t2_c4_1" else 1.1) for k in PRINTED] + [
     set_to("t6_wenyu_C1", 25.7, " (Richardson's C1 read into Wen and Yu's row)"),
 ]
 CONTROLS = [("control: clean rerun", K), ("control: Sutherland reference written as 1.716e-5 x 1.0", K | {"A_mu_factor": 1.0})]
+# the rounding corners of C1, C2 cost four more runs of the study: only one mistyped constant
+# of C2 is run with them (the claim boundary_numbers_undecided)
+WITH_CORNERS = ("t6_grace_C2 ",)
 RAN, CRASH = {}, {}
 for row, k_ in CONTROLS + DEFECTS:
     try:
-        RAN[row] = study(k_)
+        RAN[row] = study(k_, corners=row.startswith(WITH_CORNERS))
     except (ValueError, ZeroDivisionError) as err:
         CRASH[row] = str(err)
 claims.define_rows(list(RAN))   # a crashed row catches nothing, so it is listed apart, not declared

@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -124,6 +124,34 @@
       "value": 23,
       "structural": true,
       "note": "cells of the table with phi of 0.4 and more"
+    },
+    "r2_ks_1614_within": {
+      "kind": "exact",
+      "value": 12
+    },
+    "r2_ks_printed_within": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r2_ks_total": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "cells of the table with phi below 0.4"
+    },
+    "r2_ks_table3_within": {
+      "kind": "exact",
+      "value": 5
+    },
+    "r2_ks_coef_lo": {
+      "kind": "value",
+      "value": 16.128529026759832,
+      "rtol": 0.0005
+    },
+    "r2_ks_coef_hi": {
+      "kind": "value",
+      "value": 16.192574782007224,
+      "rtol": 0.0005
     },
     "r2_middle_stokes_phi0.1": {
       "kind": "value",
@@ -976,6 +1004,23 @@
     "r2_middle_carman_within": [
       "Carman coefficient 12 instead of 10"
     ],
+    "r2_ks_1614_within": [
+      "16.14 and 17.14 exchanged in Koch and Sangani's eq. 26",
+      "Koch and Sangani's 0.681 read as 0.861"
+    ],
+    "r2_ks_printed_within": [
+      "16.14 and 17.14 exchanged in Koch and Sangani's eq. 26"
+    ],
+    "r2_ks_table3_within": [
+      "16.14 and 17.14 exchanged in Koch and Sangani's eq. 26",
+      "Koch and Sangani's 0.681 read as 0.861"
+    ],
+    "r2_ks_coef_lo": [
+      "Koch and Sangani's 0.681 read as 0.861"
+    ],
+    "r2_ks_coef_hi": [
+      "Koch and Sangani's 0.681 read as 0.861"
+    ],
     "r2_phi02_Re21_beta_minus_assumed": [
       "Wen-Yu beta = 2.7"
     ],
@@ -1356,7 +1401,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 27,
+    "recorded": 27
   }
 }

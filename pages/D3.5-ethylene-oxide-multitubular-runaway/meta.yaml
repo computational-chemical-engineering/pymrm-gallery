@@ -21,7 +21,7 @@ reference:
   doi: 10.1021/ie00040a002
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 255
+runtime_seconds: 323
 datasets:
   - borman-1995-reactor-numbers.csv
   - borman-1995-reactor-statements.csv
@@ -48,17 +48,28 @@ adds: >
   formulation and its Jacobian.
 
 agreement: >
-  No packed-bed data exist for comparison: the paper prints no tube. With Table 6 as printed
-  the largest normalised sensitivity over the cooling at 500 K and the explosion limit is
-  0.0634 <!-- claim: max_abs_Sh_M_F1 --> and over the window 0.0770 <!-- claim: max_abs_Sh_window_F1 -->
-  at the worst corner; with the combustion factor of C2.11 the critical cooling at the explosion
-  limit is 14.449 <!-- claim: hcrit_MV_M_F6 --> W/(kg K), and the borrowed C2.10 tube is
-  critical for coolant temperatures near 507.86 <!-- claim: Tc_crit_C210_03_F6 --> K at the explosion limit
-  and 526.1 <!-- claim: Tc_crit_C210_018_F6 --> K at the standard ethene fraction, with a hot spot of
-  749.6 <!-- claim: Tstar_crit_C210_03_F6 --> K (extrapolated kinetics) at the first.
+  The paper prints no tube and no packed-bed measurement, so nothing is compared. It cites
+  Borman's thesis on the wall-cooled packed bed (Twente, 1992), which was not read for this page.
+  With the model III constants of Table 6 as printed the largest normalised sensitivity over the
+  cooling at 500 K and the explosion limit is 0.0634 <!-- claim: max_abs_Sh_M_F1 --> and over the
+  window 0.0770 <!-- claim: max_abs_Sh_window_F1 --> at the worst corner. With the combustion factor of
+  C2.11, fitted at 476 K, the critical cooling at 500 K and the explosion limit is
+  14.449 <!-- claim: hcrit_MV_M_F6 --> W/(kg K), and the borrowed C2.10 tube at activity 1 is critical
+  for coolant temperatures near 507.86 <!-- claim: Tc_crit_C210_03_F6 --> K at the explosion limit and
+  526.1 <!-- claim: Tc_crit_C210_018_F6 --> K at the standard ethene fraction, with a hot spot of
+  749.6 <!-- claim: Tstar_crit_C210_03_F6 --> K (extrapolated kinetics) at the first. Models I and II
+  as printed give 524.4 <!-- claim: Tc_crit_C210_03_modelI --> and
+  510.3 <!-- claim: Tc_crit_C210_03_modelII --> K at the explosion limit without a factor.
 
 caveats: >
   Tube geometry, wall coefficient and heat capacity are borrowed from C2.10; the one
-  figure-derived input is C2.11's factor F_fig6. Every critical hot spot lies above the
-  highest kinetic temperature, so the boundary is located by extrapolated kinetics.
+  figure-derived input is C2.11's factor F_fig6, fitted at 476 K; the three runs at 500 K
+  (fresh samples, not the batch of the rate law) need other factors and have their own two rates,
+  which move the critical coolant temperature of the C2.10 tube at the explosion limit up to
+  578.8 <!-- claim: Tc_crit_C210_03_run1 --> K. At activity 0.4 the tube is critical at
+  534.0 <!-- claim: Tc_crit_C210_03_a04 --> K, above the window. Every critical hot spot with F_fig6 lies above the
+  highest kinetic temperature, so the boundary is located by extrapolated kinetics. In C2.10 the
+  1-D model puts the o-xylene runaway limit of the same tube above its 2-D model (the gap is that
+  page's claim runaway_gap_C); this page is 1-D only, so its critical coolant temperatures may be
+  too high, the unsafe side.
   Flammability, radial and interphase gradients and ethene oxide oxidation are not modelled.

@@ -142,13 +142,16 @@ def eta_both(pel, lam, key=None):
 # declined: what happens for shapes that have no closed form. Corners, edges,
 # hollow interiors, finite aspect ratios.
 #
-# **Later work on the same question, not read in full here.** Luss and Amundson,
+# **Later work on the same question.** Luss and Amundson,
 # "On a conjecture of Aris: Proof and remarks" (*AIChE J.* **13**, 759-763, 1967,
-# doi:10.1002/aic.690130431), prove his statement on the sphere at given volume, according to their abstract; the paper itself was not read.
+# doi:10.1002/aic.690130431), prove his statement on the sphere at given volume for a
+# first-order reaction in an isothermal body without holes ("simply connected", p. 761).
+# They also print series for the finite cylinder and the rectangular block, and plot them
+# at equal volume above the curve of the sphere (Figs. 1 to 3).
 # Rester and Aris (*Chem. Eng. Sci.* **24**, 793-795, 1969,
 # doi:10.1016/0009-2509(69)80070-9) treat the effect of shape on the effectiveness
-# factor. This page computes its shapes independently, has not been compared with
-# either paper, and does not claim that its results for the cube and the cylinders
+# factor; that paper was not read. This page computes its shapes independently, has not
+# been compared with the curves of either paper, and does not claim that its results for the cube and the cylinders
 # are new.
 
 # %% [markdown]
@@ -922,8 +925,8 @@ print(f"\nAt equal v_p/s_x = a/3 and Lambda = 1: {claims['order_at_va_a3_Lambda1
 # - **At equal volume** the sphere is the worst case of the five shapes computed
 #   above. It has the least surface per unit volume and therefore the largest
 #   $\Lambda$. Aris states this for all particles; the Leva shape factor alone does
-#   not prove it. Luss and Amundson (1967) do, according to their abstract (paper not
-#   read).
+#   not prove it. Luss and Amundson (1967, pp. 761-763) do, for a first-order reaction
+#   in an isothermal body without holes.
 # - **At equal $\Lambda$**, that is after the collapse has already been applied,
 #   the sphere is the *best* of the three shapes that share $v_p/s_x = a/3$. The
 #   cube has corners and edges, the finite cylinder edges only, the sphere neither,

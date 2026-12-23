@@ -18,9 +18,10 @@ one_root
     The single root of a function on a bracket, by ``find_roots``.
 xco_isothermal_ft
     The isothermal FT-only limit (E17) by partial fractions.
-D_app_jk, scale_post
-    Jess and Kern's pellet diffusivity in Post's gas basis (E15) and the rescaling
-    of eqs 13-15 to Post's diffusivity (E16).
+D_app_jk, rho_p_implied, scale_post
+    Jess and Kern's pellet diffusivity on gas-phase concentrations, per volume of pellet
+    (E15), the pellet density their eqs 5, 8, 11 and 13 imply, and the rescaling of
+    eqs 13-15 to another pellet diffusivity (E16).
 eta_sphere, post_phi, post_dm, post_D, fit_D
     Post et al. (1989) eqs 8, 9 and Table 5, and a least-squares refit of D.
 """
@@ -57,7 +58,8 @@ PAR = dict(
     k0_hw=1.2e7, E_hw=109000.0,       # eq 5
     K0_hw=0.2, dE_hw=8800.0,          # eq 6, "8.800" read as 8800 J/mol (A2)
     D_mol=4.0e-8, eps_tau=0.3, H_c=20000.0,   # eqs 10-12: m2/s, -, Pa m3/mol
-    D_post=1.2e-9,                    # m2/s, Post et al. Table 4 footnote
+    Vp_A=0.5e-3,                      # m, particle volume over external surface (p. 1166, Fig. 1)
+    D_post=1.2e-9,                    # m2/s, Post et al. Table 4 footnote; per volume of catalyst BED
 )
 
 
@@ -97,14 +99,17 @@ def biot_wall(par=PAR):
     return h_wall(par) * 0.5 * par["d_in"] / par["lam_rad"]
 
 
-def u_bi_corrected(par=PAR):
+def u_bi_corrected(par=PAR, biot="inner"):
     """A Biot-corrected lumped coefficient, 1/U = 1/a_int + R/(3 lam) (Bi+3)/(Bi+4) + 1/U_wall.
 
-    The page computes it only because the check values hold it; its source is not on
-    disk, so the page draws no conclusion from it.
+    A lumped coefficient of the same kind as eq 27, with a bed resistance that depends on
+    a Biot number. ``biot="inner"`` takes Bi = a_int R / lam (the inner wall coefficient
+    alone); ``biot="wall"`` takes Bi = h_w R / lam (``biot_wall``), the Biot number of the
+    coefficient through which the 2-D bed loses its heat. The page has not traced the
+    formula to its first source.
     """
     R_t = 0.5 * par["d_in"]
-    bi = par["a_int"] * R_t / par["lam_rad"]
+    bi = biot_wall(par) if biot == "wall" else par["a_int"] * R_t / par["lam_rad"]
     return 1.0 / (1.0 / par["a_int"] + R_t / (3.0 * par["lam_rad"]) * (bi + 3.0) / (bi + 4.0)
                   + 1.0 / u_wall(par))
 
@@ -187,13 +192,31 @@ def xco_isothermal_ft(T, par=PAR, length=None):
 
 
 def D_app_jk(T, par=PAR):
-    """Jess and Kern's pellet diffusivity in Post's gas basis, eps/tau D_mol R T / H (m2/s, E15)."""
+    """Jess and Kern's apparent pellet diffusivity, eps/tau D_mol R T / H (m2/s, E15).
+
+    On gas-phase concentrations and per volume of pellet. Post et al.'s D is per volume
+    of catalyst bed: multiply this value by rho_b/rho_p before comparing the two.
+    """
     return par["eps_tau"] * par["D_mol"] * par["R"] * T / par["H_c"]
 
 
-def scale_post(T, par=PAR, D=None):
-    """Factor on eqs 13-15 for a pellet with Post's diffusivity, sqrt(D / D_app,JK(T)) (E16)."""
-    D = par["D_post"] if D is None else D
+def rho_p_implied(T, par=PAR):
+    """Pellet density (kg/m3) that eqs 5, 8, 11 and 13 of Jess and Kern imply at ``T`` (K).
+
+    eta = k_ft/k_hw = tanh(phi)/phi gives phi, and eq 11 gives rho_p. The density is
+    inferred; it is not a printed value.
+    """
+    eta = float(k_ft(T, par) / k_hw(T, par))
+    phi = one_root(lambda x: math.tanh(x) - eta * x, 0.5, 50.0)
+    return phi**2 * D_app_jk(T, par) / (par["Vp_A"]**2 * float(k_hw(T, par)))
+
+
+def scale_post(T, par, D):
+    """Factor on eqs 13-15 for a pellet with diffusivity ``D``, sqrt(D / D_app,JK(T)) (E16).
+
+    ``D`` is required: per volume of pellet, on gas-phase concentrations. Post et al.'s
+    printed value ``par["D_post"]`` is per volume of bed: divide it by rho_b/rho_p first.
+    """
     return np.sqrt(D / D_app_jk(T, par))
 
 
@@ -217,7 +240,7 @@ def post_dm(T=500.0, X=1.0, M=300.0, mu_cp=0.6, V_o=14.3):
 
 
 def post_D(tau, T=500.0, eps=0.40, H=5e-5, R=8.3144):
-    """Post eq 9: D = D_m (eps/tau) R T H (m2/s, gas basis); R as in Post's Notation."""
+    """Post eq 9: D = D_m (eps/tau) R T H (m2/s, gas basis, per volume of catalyst bed); R as in Post's Notation."""
     return post_dm(T) * eps / tau * R * T * H
 
 

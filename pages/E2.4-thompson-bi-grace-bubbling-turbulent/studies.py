@@ -26,6 +26,7 @@ N_TABLE = 2000               # cells for the 36 Table 1 values (V4)
 N_R7 = (500, 1000)           # cells for the second-order Richardson pair
 C1_MIN, C2_HELD, C2_PRINTED, C6_T = 0.5, 0.5, 1.0, 2.0     # thresholds fixed before the run (CHOSEN)
 C5_MIN = 0.01
+DB_ALT = 0.0755              # bubble size inside Table 2's half unit (0.08 +- 0.005 m) at which eq 34 meets the drawn voidage
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class Cfg:
     fv_single: bool = False       # pymrm route only: the linear solve in single precision
     eig_kh: float = 1.0           # eigen route only: K_H factor
     fv_ladder_offset: int = 0     # pymrm route only: ladder cells n + offset while the study assumes ratio 2
+    db: float = 0.0               # bubble size [m] of the d_b study (0: DB_ALT, inside the half unit of Table 2's 0.08 m)
 
 
 C0 = Cfg()
@@ -55,7 +57,9 @@ READS = {  # study: configuration fields it reads
     "ident": {"pe_mult", "dp", "pt_form", "pt_mean", "eig_kh"},
     "r2": {"pe_mult", "dp", "adpfr_shift"},
     "r3": {"pe_mult", "dp", "sc_flip_refit", "data_shift"},
-    "r4": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "gbt_pt0", "g2pb_shift", "eig_kh"},
+    "dbs": {"db", "pe_mult", "dp", "adpfr_shift", "g2pb_shift", "data_shift", "pt_form", "pt_mean", "eig_kh"},
+    "split": {"pe_mult", "dp", "adpfr_shift", "g2pb_shift", "pt_form", "pt_mean", "gbt_pt0", "eig_kh"},
+    "r4": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "gbt_pt0", "g2pb_shift", "data_shift", "eig_kh"},
     "r5": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "blend", "g2pb_shift", "eig_kh"},
     "r6": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "g2pb_shift", "data_shift", "eig_kh"},
     "rd": {"pe_mult", "dp", "pt_form", "g2pb_shift", "adpfr_shift", "eig_kh"},
@@ -142,9 +146,9 @@ def pt_readings(PR, cfg):
             "gammaUc31": lambda U: M.pt_gamma(U, uc31, sd), "logistic485": lambda U: M.pt_logistic(U, PR["uc_mean"], sd)}
 
 
-def x2(p, kr, U, e, PT, m=1.0, rate="A", kh=1.0):
+def x2(p, kr, U, e, PT, m=1.0, rate="A", kh=1.0, split="eq34"):
     """Exact two-phase conversion (eigen route)."""
-    return float(M.two_phase_exact(M.phases(p, kr, U, e, float(PT), m, rate), kh)["X"])
+    return float(M.two_phase_exact(M.phases(p, kr, U, e, float(PT), m, rate, split), kh)["X"])
 
 
 def xad(p, kr, U, e, m=1.0):
@@ -293,6 +297,63 @@ def sc10_eps(PR, p, T1):
     return tuple(out)
 
 
+def m_window_box(PR, p, T1, levels=(0.0, 0.25, 0.5, 1.0)):
+    """Range of the Pe multiplier m that reproduces all twelve ADPFR entries over C1's rounding corners: every sign
+    combination of its 13 constants, with U shifted by each fraction in ``levels`` of its half unit (one sign for all).
+
+    X depends on eps_mf only through (1 - eps_mf)^-0.2854 in Pe, a factor common to all rows, so the window is found at
+    one eps_mf and scaled to the ends of EPS_WIN. X rises with Pe, hence bisection in log m. Returns (lowest m at
+    the upper end, highest m at the lower end of EPS_WIN); nan where no input set admits a common m."""
+    lo_all, hi_all = [], []
+    e = EPS_TEST
+    q, skr, sU = _corner_params(PR, p)
+    n = len(sU)
+    for lv in levels:
+        lo, hi = np.full(n, -np.inf), np.full(n, np.inf)
+        for j, kr in enumerate(PR["KR"]):
+            krv = kr + skr[:, j] * PR["kr_half"][kr]
+            for i, U in enumerate(PR["US"]):
+                Uv = U + lv * sU * PR["U_half"]
+                c = M.closures(q, Uv, e)
+                pv = T1[kr]["ADPFR"][i]
+                for target, upper in (((pv - 0.5) / 100.0, False), ((pv + 0.5) / 100.0, True)):
+                    if upper and pv == 100:
+                        continue
+                    a, b = np.full(n, math.log(0.05)), np.full(n, math.log(5.0))
+                    for _ in range(36):
+                        mid = 0.5 * (a + b)
+                        below = M.x_danckwerts(krv * c["phiH"] / Uv, np.exp(mid) * c["Pe"]) < target
+                        a, b = np.where(below, mid, a), np.where(below, b, mid)
+                    edge = np.exp(0.5 * (a + b))
+                    lo, hi = (lo, np.minimum(hi, edge)) if upper else (np.maximum(lo, edge), hi)
+        ok = lo <= hi
+        if ok.any():
+            lo_all.append(lo[ok].min())
+            hi_all.append(hi[ok].max())
+    if not lo_all:
+        return np.nan, np.nan
+    s = [((1.0 - x) / (1.0 - e)) ** 0.2854 for x in EPS_WIN]
+    return min(lo_all) * s[1], max(hi_all) * s[0]
+
+
+def sc10_fraction(PR, p, T1, e, upper=False):
+    """Smallest fraction t (largest with ``upper``: the shifts reproduce the entries only between the two) of their half units by which M_s0 falls and f_c and D_t rise until the factor 10^-0.2317
+    reproduces all twelve ADPFR entries at eps_mf = e (nan when it does not for t up to 1)."""
+    def worst(t):
+        q = dict(p, Ms0=p["Ms0"] - t * PR["half"]["Ms0"], fc=p["fc"] + t * PR["half"]["fc"],
+                 Dt=p["Dt"] + t * PR["half"]["Dt"])
+        d = []
+        for kr in PR["KR"]:
+            for i, U in enumerate(PR["US"]):
+                x, pv = 100.0 * xad(q, kr, U, e, 10.0 ** -0.2317), T1[kr]["ADPFR"][i]
+                d.append(99.5 - x if pv == 100 else abs(x - pv) - 0.5)
+        return max(d)
+    if worst(0.0) <= 0.0:
+        return 0.0
+    r = find_roots(worst, 0.0, 1.0, n_scan=41)
+    return r["roots"][-1 if upper else 0] if r["roots"] else np.nan
+
+
 def r2(PR, cfg=C0):
     p = params(PR, cfg)
     T1 = table(PR, cfg)
@@ -334,6 +395,9 @@ def r2(PR, cfg=C0):
     out["m_sc10"] = 10.0 ** -0.2317
     out["sc10_eps_lo"], out["sc10_eps_hi"] = sc10_eps(PR, p, T1)
     out["m_sc10_in_window"] = min(out["m_sc10"] - out["w_union_lo"], out["w_union_hi"] - out["m_sc10"])
+    out["w_box_lo"], out["w_box_hi"] = m_window_box(PR, p, T1)
+    out["sc10_frac_eps048"], out["sc10_frac_eps0513"] = (sc10_fraction(PR, p, T1, e) for e in (EPS_FIG, 0.513))
+    out["sc10_frac_hi_eps048"], out["sc10_frac_hi_eps0513"] = (sc10_fraction(PR, p, T1, e, True) for e in (EPS_FIG, 0.513))
     # break-plan value: mean excess at m = 0.58, eps_mf 0.50
     exc, n = [], 0
     for kr in PR["KR"]:
@@ -357,7 +421,7 @@ def r3(PR, cfg=C0):
     dv = [T1[kr]["data"][PR["US"].index(U)] for kr, U in rows]
     msc = float(M.closures(p, 0.5, 0.5)["Sc"]) ** (2 * 0.2317) if cfg.sc_flip_refit else 1.0
 
-    def fit(d, e):
+    def fit(d, e, p=p):
         def sse(f):
             q = dict(p, fPe=f)
             return sum((100.0 * xad(q, kr, U, e, msc) - di) ** 2 for (kr, U), di in zip(rows, d))
@@ -367,6 +431,10 @@ def r3(PR, cfg=C0):
     ls = [fit([d + s for d, s in zip(dv, sg)], e) for e in EPS_WIN
           for sg in itertools.product((-0.5, 0.5), repeat=4)]
     out.update(f_ls_lo=min(ls), f_ls_hi=max(ls), c3_margin=p["fPe"] - max(ls))
+    ck = ("Ms0", "fc", "Dt")            # the inputs of the Damkoehler number, on their corners with the data at +0.5
+    out["f_ls_hi_inputs"] = max(
+        fit([d + 0.5 for d in dv], e, dict(p, **{k: p[k] + s * PR["half"][k] for k, s in zip(ck, sg)}))
+        for e in EPS_WIN for sg in itertools.product((-1.0, 1.0), repeat=3))
     single = []
     for e in EPS_WIN:
         for (kr, U), d in zip(rows, dv):
@@ -405,10 +473,12 @@ def fit(PR, cfg=C0):
                 rms_m1=math.sqrt(f1.fun / 23), m_eps048=f48.x, rms_eps048=math.sqrt(f48.fun / 23))
 
 
-def col_score(PR, cfg, col, m, e, ptf=None, rate="A"):
+# codehealth: allow params -- the scored column, the fit point, P_T and two documented reading switches
+def col_score(PR, cfg, col, m, e, ptf=None, rate="A", split="eq34", p=None):
     """Count within the printed half unit, rms [points] and the count's margin (smallest distance of an entry's
-    |deviation| from the half unit, points) of one Table 1 model column."""
-    p = params(PR, cfg)
+    |deviation| from the half unit, points) of one Table 1 model column. ``p`` replaces the constants of the
+    configuration."""
+    p = params(PR, cfg) if p is None else p
     T1 = table(PR, cfg)
     d, n, mg = [], 0, np.inf
     for kr in PR["KR"]:
@@ -416,7 +486,9 @@ def col_score(PR, cfg, col, m, e, ptf=None, rate="A"):
             if col == "ADPFR":
                 x = 100.0 * (xad(p, kr, U, e, m) if rate == "A" else x2(p, kr, U, e, 1.0, m, rate))
             elif col == "G2PB":
-                x = 100.0 * x2(p, kr, U, e, 0.0, m, rate, cfg.eig_kh)
+                x = 100.0 * x2(p, kr, U, e, 0.0, m, rate, cfg.eig_kh, split)
+            elif split != "eq34":
+                x = 100.0 * x2(p, kr, U, e, ptf(U), m, rate, cfg.eig_kh, split)
             else:
                 x = 100.0 * xgbt(p, kr, U, e, m, ptf, cfg)
             v = T1[kr][col][i]
@@ -441,8 +513,90 @@ def r4(PR, cfg=C0, F=None):
             fsc = (lambda U: 0.0) if cfg.gbt_pt0 else f
             (out[f"GBT_{lab}_{name}_count"], out[f"GBT_{lab}_{name}_rms"],
              out[f"GBT_{lab}_{name}_margin"]) = col_score(PR, cfg, "GBT", m, e, fsc)
+    # bias of the GBT against the printed data at U >= 0.75 m/s: the printed Pe and m*
+    p, T1 = params(PR, cfg), table(PR, cfg)
+    for lab in ("m1", "mstar"):
+        m, e = sets[lab]
+        out[f"bias_{lab}_highU"] = float(np.mean([100.0 * xgbt(p, kr, U, e, m, PTR["gamma485"], cfg) - T1[kr]["data"][i]
+                                                  for kr in PR["KR"] for i, U in enumerate(PR["US"]) if U >= 0.75]))
     out["c2_held_margin"] = C2_HELD - out["GBT_mstar_gamma485_rms"]
     out["c2_printed_margin"] = out["GBT_m1_gamma485_rms"] - C2_PRINTED
+    return out
+
+
+# ------------------------------------------------------------------ the gas split in the bubbling limit of eq 27
+SPLITS = ("eq34", "Umf")
+FIG4_U = (0.10, 0.30, 0.50, 0.70)       # velocities at which Fig. 4's gas split is scored
+
+
+def split_fit(PR, cfg, split, p=None):
+    """The joint fit of ``fit`` for one gas split: free (m, eps_mf), and m alone at eps_mf = EPS_FIG. ``p`` replaces
+    the constants of the configuration."""
+    p, T1 = (params(PR, cfg) if p is None else p), table(PR, cfg)
+
+    def sse(m, e):
+        s = 0.0
+        for kr in PR["KR"]:
+            for i, U in enumerate(PR["US"]):
+                if T1[kr]["ADPFR"][i] < 100:
+                    s += (100.0 * xad(p, kr, U, e, m) - T1[kr]["ADPFR"][i]) ** 2
+                s += (100.0 * x2(p, kr, U, e, 0.0, m, kh=cfg.eig_kh, split=split) - T1[kr]["G2PB"][i]) ** 2
+        return s
+
+    f = minimize(lambda v: sse(*v), [0.6, 0.5], method="Nelder-Mead", options=dict(xatol=1e-10, fatol=1e-11, maxiter=1000))
+    g = minimize_scalar(lambda m: sse(m, EPS_FIG), bounds=(0.3, 1.5), method="bounded", options=dict(xatol=1e-11))
+    return dict(m_free=f.x[0], eps_free=f.x[1], rms_free=math.sqrt(f.fun / 23), m_joint048=g.x,
+                rms_joint048=math.sqrt(g.fun / 23))
+
+
+def split_study(PR, cfg=C0):
+    """The two readings of the bubbling limit of u_L in eq 27 side by side: eq 34 and the dense phase at U_mf.
+
+    Both get the same freedom: eps_mf = EPS_FIG with m from the ADPFR column alone (the middle of the window that
+    reproduces its twelve entries, the same for both splits), and the free joint fit. Scores: Table 1's columns and
+    the H-phase gas flow of Fig. 4 (``PR["fig4"]``, per cent) under the logistic P_T."""
+    p, T1 = params(PR, cfg), table(PR, cfg)
+    PTR = pt_readings(PR, cfg)
+    fg, fl, fa, fc = ((lambda U: 0.0,) * 4) if cfg.gbt_pt0 else (
+        PTR["gamma485"], PTR["logistic485"], PTR["gamma49"], PTR["gammaUc31"])
+    cols = (("G2PB", "G2PB", None), ("GBTg", "GBT", fg), ("GBTl", "GBT", fl), ("GBTa", "GBT", fa), ("GBTc", "GBT", fc))
+    out = {}
+    lo, hi = m_window(PR, p, EPS_FIG, T1)
+    mw = 0.5 * (lo + hi) if lo <= hi else np.nan
+    out["sp_m048"] = mw
+    if np.isfinite(mw):
+        out["sp_ADPFR_count"], out["sp_ADPFR_rms"], _ = col_score(PR, cfg, "ADPFR", mw, EPS_FIG)
+    for sp in SPLITS:
+        out.update({f"sp_{sp}_{k}": float(v) for k, v in split_fit(PR, cfg, sp).items()})
+        settings = (("free", out[f"sp_{sp}_m_free"], out[f"sp_{sp}_eps_free"]),) + (
+            (("048", mw, EPS_FIG),) if np.isfinite(mw) else ())
+        for st, m, e in settings:
+            for lab, col, f in cols:
+                (out[f"sp_{sp}_{st}_{lab}_count"], out[f"sp_{sp}_{st}_{lab}_rms"],
+                 out[f"sp_{sp}_{st}_{lab}_margin"]) = col_score(PR, cfg, col, m, e, f, split=sp)
+        for U in PR["fig4"]:
+            q = M.phases(p, 2.41, U, EPS_FIG, float(PTR["logistic485"](U)), split=sp)["qH"]
+            out[f"sp_{sp}_qH_U{U:.3f}"] = 100.0 * float(q)
+        out[f"sp_{sp}_fig4_dev"] = max(abs(out[f"sp_{sp}_qH_U{U:.3f}"] - PR["fig4"][U]) for U in FIG4_U)
+    return out
+
+
+def db_study(PR, cfg=C0):
+    """Eq 34 with the bubble size changed inside the half unit of Table 2's 0.08 m (``cfg.db``, default DB_ALT).
+
+    Everything else is as printed: the joint fit of (m, eps_mf) to the ADPFR and G2PB columns, and, at the drawn
+    voidage EPS_FIG with m refitted, the entries of the G2PB and GBT (gamma P_T) columns within their half unit."""
+    p = dict(params(PR, cfg), db=cfg.db or DB_ALT)
+    f = split_fit(PR, cfg, "eq34", p)
+    ptf = pt_readings(PR, cfg)["gamma485"]
+    out = dict(db_m=f["m_free"], db_eps_free=f["eps_free"], db_rms_free=f["rms_free"], db_m048=f["m_joint048"],
+               db_rms048=f["rms_joint048"], db_used=p["db"])
+    pl = pt_readings(PR, cfg)["logistic485"]
+    out["db_fig4_dev"] = max(abs(100.0 * float(M.phases(p, 2.41, U, EPS_FIG, float(pl(U)), split="eq34")["qH"])
+                                 - PR["fig4"][U]) for U in FIG4_U)
+    for lab, col, g in (("G2PB", "G2PB", None), ("GBT", "GBT", ptf)):
+        out[f"db_{lab}_count"], out[f"db_{lab}_rms"], out[f"db_{lab}_margin"] = col_score(
+            PR, cfg, col, f["m_joint048"], EPS_FIG, g, p=p)
     return out
 
 
@@ -539,6 +693,13 @@ def r6(PR, cfg=C0, F=None):
             loo.append(np.mean([abs(T1[kr]["data"][i] - T1[kr]["GBT"][i]) - abs(T1[kr]["data"][i] - T1[kr]["G2PB"][i])
                                 for kr in KR for i in ALL if (kr, i) != (kr0, i0)]))
     out["loo_min"], out["loo_max"] = min(loo), max(loo)
+    # the printed end columns blended with P_T, no model: how close that comes to the printed GBT column
+    for name in ("gamma485", "logistic485"):
+        w = pt_readings(PR, cfg)[name]
+        d = np.array([w(U) * T1[kr]["ADPFR"][i] + (1.0 - w(U)) * T1[kr]["G2PB"][i] - T1[kr]["GBT"][i]
+                      for kr in KR for i, U in enumerate(PR["US"])], float)
+        out[f"blend_{name}_rms"], out[f"blend_{name}_count"] = math.sqrt(np.mean(d ** 2)), int(np.sum(abs(d) <= 0.5))
+        out[f"blend_{name}_margin"] = float(np.min(abs(abs(d) - 0.5)))
     ptf = pt_readings(PR, cfg)["gamma485"]
     ms, es = F["m_star"], F["eps_star"]
     for col in ("GBT", "G2PB", "ADPFR"):

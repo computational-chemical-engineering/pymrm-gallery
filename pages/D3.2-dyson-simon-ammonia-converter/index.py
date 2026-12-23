@@ -192,7 +192,7 @@ def say(text, **v):
 # | exit rule | 0.9 of the equilibrium conversion at the bed's exit temperature, or $T_\mathrm{cap}$ | with the chosen inlet temperature, every bed stays within C2.3's mapped temperature range |
 # | beds | four | Figure 2 draws four |
 # | pressures | 150, 225, 300 atm | Table I |
-# | readings | C2.3's four (the compressibility $\delta$ of Eq 34 and the inerts in Eq 37) | the two inputs the paper leaves open; the pellet is solved under all four and the band of $I$ is the verdict's reference |
+# | readings | C2.3's four (the compressibility $\delta$ of Eq 34 and the inerts in Eq 37) | the paper gives no value of $\delta$; Eq 37 is taken as printed and with the inerts left out of its numerator; the pellet is solved under all four and the band of $I$ is the verdict's reference |
 # | thresholds | AGREE if $\vert{\rm dist}\vert \le 0.01$, FAIL if $\ge 0.05$, else MARGINAL | 1 % is the size of a bed one would not resize; 5 % is the smallest difference one would act on; fixed in the plan, with the planner's check values known |
 # | quadrature | Gauss-Legendre, 3 panels of 16 points per bed in $\eta$ | checked against 6 panels of 16 |
 #
@@ -227,13 +227,13 @@ print(f"{len(LABELS)} distinct beds; design: " + ", ".join(f"{k} = {DV[k]}" for 
 #   1 on the low-temperature side of $T^*$ at each of the three pressures (C2.3's claims `r3_Tstar_P*`, loaded with `load_claims`, used below to split the beds descriptively); on C2.3's fixed map
 #   (C2.3's rule: AGREE within its agreement tolerance of the band, FAIL at its failure tolerance or more from the band or with Eq 39 outside [0, 1]) the counts of FAIL
 #   points per pressure, and where they lie, are printed below from its claims (some of the chosen beds sample the cold, near-equilibrium
-#   region); C2.3's readings of $\delta$ and of Eq 37 are reconstructions, which is why the band of the four readings is the reference here; and C2.3's solve gives the opposite
+#   region); the values of $\delta$ and the inert-free form of Eq 37 are C2.3's reconstructions, which is why the band of the four readings is the reference here; and C2.3's solve gives the opposite
 #   void-fraction trend to the one stated in the paper, consistent with Eq 33 (this page uses the authors' estimated void fraction and draws no conclusion about that trend).
 # - `dyson-simon-1968-fig2-noses.csv`: five maxima of Figure 2's printed contours (p. 607), digitised for this page from the 300 dpi page image with a
 #   calibration on the printed ticks; the conversion reading error is ±0.0025. **A claim rests on them** (the count of noses within the reading error of the
 #   locus). Temperatures are given in °F as printed; each nose also carries the 1-pixel interval of its flat top.
 # - `dyson-simon-1968-fig2-trajectory.csv`: vertices of Figure 2's "plausible cold shot trajectory", read by eye (±4 °F, ±0.004). **Orientation only; no claim
-#   rests on it** and no design input comes from it except that the chosen inlet lies near its start.
+#   of this page rests on it** (page C2.3 counts Eq 39 against its pellet solves along it) and no design input comes from it except that the chosen inlet lies near its start.
 # - `check_values.csv`: 185 independent check values computed from the paper's equations by a separate script (numpy and scipy, no pymrm, no page code): complex-step
 #   heats, the locus and the noses, both converters, the bed integrals by quad and by a march in bed volume, and the pellet by shooting. The page's functions
 #   reproduce every row before the first claim.
@@ -245,7 +245,7 @@ NOSES = load_data("dyson-simon-1968-fig2-noses.csv", page=PAGE)
 TRAJ = load_data("dyson-simon-1968-fig2-trajectory.csv", page=PAGE)
 C23_CLAIMS = load_claims(C23_PAGE)
 say("C2.3's rule on its fixed map: AGREE within <<at:.2f>> of the band, FAIL at <<ft:.2f>> or more from the band or with Eq 39 outside [0, 1]. Eq 39 FAILs at <<f1:d>>, <<f2:d>> and <<f3:d>> points at 150, 225 and 300 atm "
-    "(<<c:d>> cold near equilibrium, <<h:d>> hot at low conversion, <<e:d>> elsewhere).",
+    "(<<c:d>> near equilibrium at 730 K or below, <<h:d>> hot at low conversion, <<e:d>> elsewhere).",
     at=C23_CLAIMS["r3_agree_tolerance"], ft=C23_CLAIMS["r3_fail_tolerance"], f1=C23_CLAIMS["r3_fail_P150"], f2=C23_CLAIMS["r3_fail_P225"], f3=C23_CLAIMS["r3_fail_P300"],
     c=C23_CLAIMS["r3_fail_cold_near_eq_total"], h=C23_CLAIMS["r3_fail_hot_low_total"], e=C23_CLAIMS["r3_fail_elsewhere_total"])
 for f_, pg in (("dyson-simon-1968-table1.csv", C23_PAGE), ("dyson-simon-1968-fig2-noses.csv", PAGE),

@@ -1,0 +1,39 @@
+dataset_id: pinson-2013-fig8-line
+title: "Pinson and Bazant (2013), Fig. 8: one point of the model line (15 C, cell with a lithium cobalt oxide electrode)"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED: one point of a drawn line, used for one comparison of two extrapolations; not measured data."
+
+source:
+  authors: ["Pinson, M. B.", "Bazant, M. Z."]
+  year: 2013
+  title: "Theory of SEI Formation in Rechargeable Batteries: Capacity Fade, Accelerated Aging and Lifetime Prediction"
+  container: "Journal of The Electrochemical Society 160(2) A243-A250"
+  doi: "10.1149/2.044302jes"
+  access: "Journal version, p. A247. No PDF and no page image is stored in the repository."
+  licence: "one value read from a figure as a fact; no figure or page image reproduced"
+
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 0.0007 Ah and 0.5 d"
+  figure: "Fig. 8, p. A247"
+  tool: "pdftoppm at 300 ppi, dark pixels of the line in the column at 400 d (numpy)"
+  procedure: "Axes from the tick marks at 0 and 450 d and at 4.6 and 5 Ah. The line is three pixels thick at 400 d; its centre is taken. The read at 440 d, scaled with the square root of time, gives the same loss at 400 d."
+  estimated_error: "0.003 Ah (axis and line thickness), 0.06 percentage points of the capacity loss"
+  completeness: "one point; the measured points of the figure are not taken over"
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+
+conditions: >
+  The caption says that the line uses accelerated aging data from 6 months at 30-60 C to predict 14.5 months at 15 C, with data of
+  Broussely et al. (not consulted) for a cell with a lithium cobalt oxide opposite electrode. Ploehn et al.'s MP cell is the LiCoO2 cell
+  of the same Broussely paper.
+
+columns:
+  - {name: key, unit: "-", description: "short name used by the page"}
+  - {name: value, unit: "as unit", description: "value read"}
+  - {name: half_width, unit: "as unit", description: "estimated reading error"}
+  - {name: unit, unit: "-", description: "unit"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: where, unit: "-", description: "where it is read"}

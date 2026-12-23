@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -62,6 +62,11 @@
     "karger_table3_rel_dev": {
       "kind": "value",
       "value": 0.0006966961198617838,
+      "rtol": 1e-06
+    },
+    "karger_as_printed_table3_dev": {
+      "kind": "value",
+      "value": 0.0731277372262773,
       "rtol": 1e-06
     },
     "karger_text_rel_dev": {
@@ -158,6 +163,16 @@
     "mp3_ms_swing_strong": {
       "kind": "value",
       "value": 8.946247845138828,
+      "rtol": 1e-06
+    },
+    "mp3_ms_swing_strong_range": {
+      "kind": "value",
+      "value": 8.81443667301761,
+      "rtol": 1e-06
+    },
+    "mp3_fick_swing_strong": {
+      "kind": "value",
+      "value": 11.418974968180127,
       "rtol": 1e-06
     },
     "extrema_named_as_stated": {
@@ -261,6 +276,11 @@
       "value": 1.0167526674103224,
       "rtol": 1e-06
     },
+    "ldf_weak_shortfall_03": {
+      "kind": "value",
+      "value": 0.20593707930576077,
+      "rtol": 1e-06
+    },
     "sh75_weak_06": {
       "kind": "value",
       "value": 18.002714370932033,
@@ -284,6 +304,11 @@
     "sh_resolved_over_asymptote_09": {
       "kind": "value",
       "value": 0.6259765662452953,
+      "rtol": 1e-06
+    },
+    "ldf_weak_shortfall_09": {
+      "kind": "value",
+      "value": 0.429000063729966,
       "rtol": 1e-06
     },
     "weak_asymmetry_pp_09": {
@@ -497,6 +522,21 @@
       "basis": "theory",
       "note": "tail bound of eq. (30) at the smallest Fo used"
     },
+    "ldf_const_shortfall": {
+      "kind": "value",
+      "value": 0.17010006803580702,
+      "rtol": 1e-06
+    },
+    "ldf_const_shortfall_F": {
+      "kind": "value",
+      "value": 0.33273542719102844,
+      "rtol": 1e-06
+    },
+    "ldf_const_late_dev": {
+      "kind": "value",
+      "value": 0.03581015411917876,
+      "rtol": 1e-06
+    },
     "fo_k15": {
       "kind": "value",
       "value": 0.021651603771287404,
@@ -575,6 +615,11 @@
       "D_z halved inside eq. (23c): Karger",
       "Table 3 average with its last two digits transposed: Karger"
     ],
+    "karger_as_printed_table3_dev": [
+      "cell dimensions a and b swapped: Karger",
+      "D_z halved inside eq. (23c): Karger",
+      "Table 3 average with its last two digits transposed: Karger"
+    ],
     "karger_text_rel_dev": [
       "cell dimensions a and b swapped: Karger",
       "printed D_z with its last two digits transposed: Karger"
@@ -640,6 +685,12 @@
       "b_A of 3MP raised 5 %: worked loadings"
     ],
     "mp3_ms_swing_strong": [
+      "b_A of 3MP raised 5 %: worked loadings"
+    ],
+    "mp3_ms_swing_strong_range": [
+      "b_A of 3MP raised 5 %: worked loadings"
+    ],
+    "mp3_fick_swing_strong": [
       "b_A of 3MP raised 5 %: worked loadings"
     ],
     "gamma_eq33_vs_numerical": [
@@ -720,6 +771,10 @@
     "sh_resolved_over_asymptote_03": [
       "Gamma dropped from eq. (18), D = eth(0): weak confinement"
     ],
+    "ldf_weak_shortfall_03": [
+      "Gamma dropped from eq. (18), D = eth(0): weak confinement",
+      "step schedule coarsened 4 times: weak confinement"
+    ],
     "sh75_weak_06": [
       "Gamma dropped from eq. (18), D = eth(0): weak confinement",
       "step schedule coarsened 4 times: weak confinement"
@@ -737,6 +792,10 @@
     ],
     "sh_resolved_over_asymptote_09": [
       "Gamma dropped from eq. (18), D = eth(0): weak confinement"
+    ],
+    "ldf_weak_shortfall_09": [
+      "Gamma dropped from eq. (18), D = eth(0): weak confinement",
+      "step schedule coarsened 4 times: weak confinement"
     ],
     "weak_asymmetry_pp_09": [
       "Gamma dropped from eq. (18), D = eth(0): weak confinement",
@@ -847,6 +906,17 @@
     ],
     "series_tail_max": [
       "eq. (30) cut at 2 terms: Sherwood"
+    ],
+    "ldf_const_shortfall": [
+      "eq. (31) prefactor 2/3 read as 1/2: Sherwood",
+      "eq. (30) cut at 2 terms: Sherwood"
+    ],
+    "ldf_const_shortfall_F": [
+      "eq. (31) prefactor 2/3 read as 1/2: Sherwood",
+      "eq. (30) cut at 2 terms: Sherwood"
+    ],
+    "ldf_const_late_dev": [
+      "eq. (31) prefactor 2/3 read as 1/2: Sherwood"
     ],
     "fo_k15": [
       "eq. (30) cut at 2 terms: Sherwood"

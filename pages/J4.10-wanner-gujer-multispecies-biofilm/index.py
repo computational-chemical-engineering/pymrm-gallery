@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
-# description: "The multispecies biofilm model rebuilt from the printed equations and program listing: the printed output comes back with every row within one per cent of its largest entry, its organics flux error is that of five-point formulas on 15 nodes, and two of the paper's sentences on the growing film do not follow, as worded, from the converged model."
+# description: "The multispecies biofilm model rebuilt from the printed equations and program listing: the printed output comes back with every row within one per cent of its largest entry, two of the paper's sentences on the freely growing film do not follow, as worded, from the converged model, and the composition of the sheared film settles much later than its thickness."
 # categories: [sec:J, struct:S12, struct:S4, struct:S5, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -32,12 +32,12 @@
 # rebuilds the model from those equations and asks two questions: do the printed numbers follow from the
 # printed model, and do the paper's sentences follow from its numbers?
 #
-# **The printed program output follows from the printed model, with every row of Table VI within one per cent of its
-# largest entry. The relative growth rate does not stay that of exponential growth for three days, although the
-# thickening does accelerate that long. The autotroph turnover of the converged model peaks deeper than "about
-# 350 µm", which the positions of the paper's table are too far apart to decide. The "finally constant" rate exists,
-# and the approach to it is slow because autotrophs survive inside the film. Unexplained remain the last digits of
-# Table VI and the thickness and organics curves of case 5.**
+# **The printed program output of Wanner and Gujer follows from their printed model: every row of the printed table comes
+# back within 1 % of its largest entry. Two sentences on the freely growing film do not follow, as worded, from the
+# converged model. The relative growth rate drops below that of exponential growth well before the "first three
+# days" are over, and at 6 d the autotroph turnover is largest 433 µm below the surface, not "about 350 µm". The sheared film has its final thickness
+# within 1 % after 10 days while its composition lags, as the paper says. In the converged model the inerts make up
+# 49.6 % of the biomass at the support then, 92.4 % at 30 days and 99.9 % in the steady film.**
 #
 # **The paper contains no measurement.** Every comparison on this page is computation against computation. The
 # authors say the kinetics "are not meant to be a precise description of this particular microbiological
@@ -199,7 +199,8 @@ print(f"case 5: sublayer {M.CASE5.Ll * 1e6:g} um, D/D_l {C0.ratio} (p. 323); Q {
 #
 # Table VI (p. 327) is the output of the authors' program for cases 1 and 4 at 6 d: eleven rows at eight depths, read digit by
 # digit. Fig. 6a-e (p. 321) gives the thickness against time for the five cases; its curves are **DIGITISED** (11
-# points per case). Fig. 8 (p. 323) gives the bulk organics of case 5; its solid curve is **DIGITISED** at 9 times.
+# points per case). Fig. 8 (p. 323) gives the bulk organics of case 5; its solid curve is **DIGITISED** at 9 times. Fig. 6k (p. 321)
+# gives the uptake of the same organics; its solid curve is **DIGITISED** at 6 times.
 # All are model output, not measurements. The check values were computed by an independent script,
 # not by the page, most of them by Chebyshev collocation with an implicit Runge-Kutta integrator.
 
@@ -208,11 +209,12 @@ TABLE = load_data("wanner-gujer-1986-table-vi.csv", page=PAGE)
 FIG6 = load_data("wanner-gujer-1986-fig6-thickness.csv", page=PAGE)
 CHECK = load_data("check_values.csv", page=PAGE)
 FIG8 = load_data("wanner-gujer-1986-fig8-organics.csv", page=PAGE)
-for f in ("wanner-gujer-1986-fig8-organics.csv", "wanner-gujer-1986-table-vi.csv", "wanner-gujer-1986-fig6-thickness.csv", "check_values.csv"):
+FIG6K = load_data("wanner-gujer-1986-fig6k-organics.csv", page=PAGE)
+for f in ("wanner-gujer-1986-fig8-organics.csv", "wanner-gujer-1986-fig6k-organics.csv", "wanner-gujer-1986-table-vi.csv", "wanner-gujer-1986-fig6-thickness.csv", "check_values.csv"):
     print(cite_data(load_meta(f, page=PAGE)))
 PRINTED = M.table_vi(TABLE)
 REF = dict(zip(CHECK.name, CHECK.value))
-print(f"{len(TABLE)} rows of Table VI, {len(FIG6)} points of Fig. 6, {len(FIG8)} of Fig. 8, {len(CHECK)} check values")
+print(f"{len(TABLE)} rows of Table VI, {len(FIG6)} points of Fig. 6, {len(FIG8)} of Fig. 8, {len(FIG6K)} of Fig. 6k, {len(CHECK)} check values")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -230,7 +232,7 @@ print(f"{len(TABLE)} rows of Table VI, {len(FIG6)} points of Fig. 6, {len(FIG8)}
 # has no moving-boundary tool and no time integrator.
 #
 # **Which face value.** Linear face values keep $\sum f_i = 1$ to round-off and are second order at the surface, where the velocity
-# vanishes when $\sigma = 0$. They serve all ten-day runs. The steady sheared film and the 150-day march use van Leer fluxes. With linear
+# vanishes when $\sigma = 0$. They serve all ten-day runs. The steady sheared film, the march towards it and the 150-day march use van Leer fluxes. With linear
 # face values the 150-day march stops; R4 runs it on the coarsest grid.
 #
 # Every row of the check table must agree within its tolerance before the Results.
@@ -267,7 +269,7 @@ UM = 1e6
 # %% [markdown]
 # ## Results
 #
-# ### The message
+# ### The numbers behind the opening
 
 # %%
 _far = {c: np.unravel_index(np.abs(T[f"T{c}"] - PRINTED[c])[1:].argmax(), (10, 8)) for c in (1, 4)}
@@ -296,26 +298,25 @@ NODE = (min(R["node_peaks"].values()), max(R["node_peaks"].values()))
 LATE, LATE_C = R["late"], R["late_coarse"]
 EX, EXR = excess(LATE), excess(R["removed"], times=(50.0, 75.0))
 DEV8 = R["case5"]["h"].spline("SL", 0)(FIG8.t_d.to_numpy()) - FIG8.SL1_g_m3.to_numpy()
-say("**The printed program output follows from the printed model. Both blocks of Table VI come back with every row within 1 % of its "
-    "largest entry (<<a:.2f>> % and <<b:.2f>> % at worst), the three 10-day fluxes of the sheared film in every printed digit, and the printed 56 % of the "
-    "mixed reactor as <<s:.2f>> %. The table's surface flux of organics, 2.412 g/(m² d) against a converged <<j:.3f>>, is what five-point formulas on "
-    "its 15 nodes give. Two sentences do not follow from the model as worded. The relative growth rate is not that of exponential growth for three days: "
-    "at 3 d it is <<r:.0f>> % of the rate of a film without gradients. The turnover of the autotrophs of the converged model is largest <<d:.0f>> µm below "
-    "the surface, not \"about 350 µm\", and the nine 15-node readings put it at <<n1:.0f>> to <<n2:.0f>> µm; the paper's table, with positions <<g:.0f>> µm "
-    "apart, only brackets it between <<bl:.0f>> and <<bh:.0f>> µm, which contains 350. The \"finally constant\" rate does follow, and it is <<u:.1f>> µm/d; "
-    "the ten days shown end at <<e:.1f>> µm/d, still <<q:.1f>> times that, and the approach is slow because autotrophs survive inside the film. The sheared "
-    "film has its final thickness within 1 % after 10 days, but the support, where the two net growth rates become equal in the steady film found here, has a time scale of the "
-    "order of 10⁴ days.**",
+say("- **Printed output.** Both blocks of Table VI come back with every row within 1 % of its largest entry (<<a:.2f>> % and <<b:.2f>> % at worst), the three "
+    "10-day fluxes of the sheared film in every printed digit, and the printed 56 % of the mixed reactor as <<s:.2f>> %. The table's surface flux of organics, "
+    "2.412 g/(m² d) against a converged <<j:.3f>>, is what five-point formulas on its 15 nodes give.\n"
+    "- **Exponential growth.** At 3 d the relative growth rate is <<r:.0f>> % of that of a film without gradients.\n"
+    "- **Autotroph turnover.** At 6 d it is largest <<d:.0f>> µm below the surface, and the nine 15-node readings have their largest node value at <<n1:.0f>> to <<n2:.0f>> µm, on nodes "
+    "<<nd:.0f>> µm apart. The paper's table, with positions <<g:.0f>> µm apart, only brackets it between <<bl:.0f>> and <<bh:.0f>> µm, which contains 350.\n"
+    "- **Constant rate.** The \"finally constant\" rate does follow, and it is <<u:.1f>> µm/d. The ten days shown end at <<e:.1f>> µm/d, <<q:.1f>> times that, "
+    "and the approach is slow because autotrophs survive inside the film.\n"
+    "- **Sheared film.** The composition at the support is marched on from 10 d in R5.",
     a=100 * T["scaled1"].max(), b=100 * T["scaled4"].max(), s=100 * R["case5"]["share"], j=T["look1"]["J"][0], r=100 * P["at3"],
-    d=UM * Y["depth"], n1=NODE[0], n2=NODE[1], g=PRINTED[1][0, 1] - PRINTED[1][0, 0], bl=BR[0], bh=BR[1],
+    d=UM * Y["depth"], n1=NODE[0], n2=NODE[1], nd=PRINTED[1][0, -1] / 14, g=PRINTED[1][0, 1] - PRINTED[1][0, 0], bl=BR[0], bh=BR[1],
     u=UM * U, e=UM * R["case1"]["look"]["uL"], q=R["case1"]["look"]["uL"] / U)
 _late5 = R["fig6"][5][FIG6[FIG6.case == 5].t_d.to_numpy() >= 3]
 say("**What stays unexplained.** The largest deviation from Table VI is <<u1:.1f>> units of the last printed digit in case 1 (row <<r1>>) and "
     "<<u4:.1f>> in case 4 (row <<r4>>). None of the four 15-node readings tried on both blocks is closest to both (R3). In case 5 the model lies <<lo:.3f>> to "
-    "<<hi:.3f>> mm above the drawn thickness at the digitised times from 3 d on, and its bulk organics differ from the curve of Fig. 8 by up to <<w:.2f>> g/m³ "
-    "(R7). The page names no cause for any of these remainders.\n\n"
+    "<<hi:.3f>> mm above the drawn thickness at the digitised times from 3 d on, and its bulk organics differ from the curve of Fig. 8 by up to <<w:.2f>> g/m³; "
+    "the paper's own Fig. 6k disagrees with that curve as well (R7). The page names no cause for any of these remaining deviations.\n\n"
     "**Figures of the paper that the page does not score:** Figs. 1 to 3 (illustrations of the equations), Fig. 4 (thickness and volume fractions of case 1), "
-    "Fig. 5 (substrate profiles at 6 d), Fig. 6f-k (fluxes), the fraction profiles of Fig. 7, and the ammonium and oxygen curves of Fig. 8.",
+    "Fig. 5 (substrate profiles at 6 d), the fluxes of Fig. 6f-k except the organics of Fig. 6k, the fraction profiles of Fig. 7, and the ammonium and oxygen curves of Fig. 8.",
     u1=T["units1"], r1=ROW[_far[1][0] + 1], u4=T["units4"], r4=ROW[_far[4][0] + 1], lo=_late5.min(), hi=_late5.max(), w=np.abs(DEV8).max())
 
 # %% [markdown]
@@ -448,15 +449,15 @@ plt.show()
 say("**Exponential growth.** A film without substrate gradients thickens at a relative rate of <<g0:.2f>> to <<g3:.2f>> 1/d over the first three days, so exponential growth is what the "
     "model does while the film is thin. At 3 d the relative rate is <<r:.3f>> 1/d, only <<p:.1f>> % of that. When the growth stops being exponential needs a measure, which "
     "the paper does not give. With the page's CHOSEN 90 % of the uniform-film rate it is <<t90:.2f>> d; with 95 % it is <<t95:.2f>> d and with 80 % <<t80:.2f>> d. On none of these three measures "
-    "does it last three days. Read as \"accelerates\", the sentence holds: the thickening rate rises until about 3 d (<<ul:.0f>> µm/d at 3 d; it first "
-    "falls at <<tr:.1f>> d).\n\n"
+    "does it last three days. Read as \"accelerates\", the sentence holds: the thickening rate rises until <<tr:.2f>> d (<<ul:.0f>> µm/d at 3 d) "
+    "and then stays between <<ra:.1f>> and <<rb:.1f>> µm/d up to 5 d.\n\n"
     "**Depth of the autotroph maximum.** At 6 d the turnover $\\mu_{o2}f_2$ is largest <<d:.1f>> µm below the surface; it stays above 90 % of its maximum between <<lo:.0f>> and "
     "<<hi:.0f>> µm, and at 350 µm it is <<f:.0f>> % of the maximum. If \"turnover\" is read as growth without decay and inactivation, the maximum lies at <<gd:.1f>> µm. "
-    "The nine 15-node readings all put the maximum at a node <<n1:.0f>> to <<n2:.0f>> µm deep. Table VI alone does not decide: its printed fractions and concentrations "
+    "The nine 15-node readings all have their largest value at a node <<n1:.0f>> to <<n2:.0f>> µm deep; the nodes are <<nd:.0f>> µm apart. Table VI alone does not decide: its printed fractions and concentrations "
     "yield <<a1:.3f>>, <<a2:.3f>> and <<a3:.3f>> 1/d at <<p1:.1f>>, <<p2:.1f>> and <<p3:.1f>> µm below the surface, so it only brackets the maximum between the first "
     "and the last of these, a range that contains 350 µm. The evidence for the deeper maximum is the converged model and the 15-node readings.",
     g0=M.uniform_film(C0, 0.0)[2], g3=M.uniform_film(C0, 3.0)[2], r=P["rate3"], p=100 * P["at3"], t90=P["t90"], t95=P["t95"], t80=P["t80"],
-    d=UM * Y["depth"], lo=UM * Y["lo"], hi=UM * Y["hi"], f=100 * Y["at350"], gd=UM * Y["gross"], a1=TURN[4], a2=TURN[3], a3=TURN[2], ul=UM * P["uL3"], tr=P["t_rise"], n1=NODE[0], n2=NODE[1],
+    d=UM * Y["depth"], lo=UM * Y["lo"], hi=UM * Y["hi"], f=100 * Y["at350"], gd=UM * Y["gross"], a1=TURN[4], a2=TURN[3], a3=TURN[2], ul=UM * P["uL3"], tr=P["t_rise"], ra=UM * P["uL_lo"], rb=UM * P["uL_hi"], nd=PRINTED[1][0, -1] / 14, n1=NODE[0], n2=NODE[1],
     p1=BR[0], p2=PRINTED[1][0, -1] - PRINTED[1][0, int(np.argmax(TURN))], p3=BR[1])
 assert int(np.argmax(TURN)) == 3 and np.all(np.diff(H1.get("uL")[(np.array(H1.t) > 0.5) & (np.array(H1.t) <= 3.0)]) > 0)
 print("  t, d   rate, um/d   excess over U, %   on the coarser grid")
@@ -484,13 +485,20 @@ say("**Penetration.** \"The 200 µm adjacent to the film surface are supplied wi
 # ### R5. The sheared film: ten days and the steady state
 
 # %%
-fig, ax = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+fig, ax = plt.subplots(1, 3, figsize=(14, 4))
 for a_, film_, u_, ttl in ((ax[0], S3["film"], S3["u"], "10 d"), (ax[1], SS["film"], SS["u"], "steady state")):
     q = film_.profile(u_)
     a_.stackplot(q["z"] * UM * np.exp(u_[film_.i_l]), q["f"][:, 1], q["f"][:, 2], q["f"][:, 0], labels=("autotrophs", "inerts", "heterotrophs"),
                  colors=("C1", "0.75", "C0"), alpha=0.8)
     a_.set(xlabel="distance from the support, µm", title=f"case 3, {ttl}", ylim=(0, 1))
 ax[0].set_ylabel("volume fraction")
+HS = R["settle"]
+ax[2].semilogx(HS.t, 100 * HS.get("f0")[:, 0, 2], "0.4", label="march from 10 d")
+ax[2].axhline(100 * SS["f0"][2], color="k", ls="--", lw=1, label="steady state")
+ax[2].set(xlabel="time, d", ylabel="inerts at the support, % of the biomass", title="case 3, approach to the steady state", ylim=(40, 102))
+ax[2].set_xticks([10, 20, 30, 50, 100], ["10", "20", "30", "50", "100"])
+ax[2].minorticks_off()
+ax[2].legend(loc="lower right", fontsize=8)
 ax[0].legend(loc="upper right", fontsize=8)
 fig.tight_layout()
 plt.show()
@@ -523,7 +531,8 @@ say("| uptake flux, g/(m² d) | 10 d, model | 10 d, Fig. 7 | steady, model | ste
     "Ammonium (<<b2:.2f>>) and oxygen (<<b3:.2f>>) miss the last printed digit. Organics lies at the rounding edge: <<b1:.5f>> on this grid, just above it, "
     "and <<bf:.5f>> on <<nf:d>> cells, below it.\n\n"
     "**Thickness.** The steady film is <<l:.1f>> µm thick (paper: \"500 µm\", p. 322). At 10 d it is <<lt:.1f>> µm, <<e:.2f>> % more, in line with \"less than 1%\"; it still thickens "
-    "at that moment. On the way to the steady state its thickness passes a maximum of <<lm:.1f>> µm at <<tm:.1f>> d and comes back.",
+    "at that moment. On the way to the steady state its thickness passes a maximum of <<lm:.1f>> µm at <<tm:.1f>> d and comes back; the paper says that under "
+    "shear the increase \"may even temporarily become negative during rapid population shifts\" (p. 322).",
     a1=J10[0], a2=J10[1], a3=J10[2], b1=JS[0], b2=JS[1], b3=JS[2], m=_edge[1], dl=_edge[1] / -_slope if _slope < 0 else _edge[1] / _slope,
     w=100 * np.abs(JS / np.array(M.PRINTED_STEADY) - 1).max(), l=UM * SS["look"]["L"], lt=UM * S3["look"]["L"], e=100 * EXC, es=ERR[0], eg=ERR[1], lm=UM * SS["peak"][0], tm=SS["peak"][1], bf=B1_FINE, nf=N_FINE)
 assert round(float(JS[0]), 2) > M.PRINTED_STEADY[0] == round(float(B1_FINE), 2)
@@ -532,11 +541,25 @@ say("**Performance and distribution.** The paper finds the performance after 10 
     "the largest relative distance of a flux from its steady value is <<a:.3f>>, while a share of <<b:.3f>> of the biomass (depth mean of half the summed differences of the fractions) still belongs to another species. The "
     "verdict depends on the depth mean: at the surface alone the share is <<c:.3f>>.\n\n"
     "**The support.** At the support nothing is displaced, so a steady film with both species there needs equal net growth rates (Eq. 33). The closed form then requires <<r:.4f>> g/m³ organics at the support for the "
-    "ammonium found there, and the steady solution has <<s:.4f>>. At 10 d it is <<t:.4f>>, <<d:.1f>> % less. How fast can this settle? In the steady film the common net rate at the support is <<mu:.2e>> 1/d, so its time scale "
-    "is <<ts:.2g>> d. The support holds <<h:.2f>> % inerts by then, against <<h10:.1f>> % at 10 d. The support closed form holds because the paper gives both species the same inactivation rate. The page does not claim that this steady film is unique: "
+    "ammonium found there, and the steady solution has <<s:.4f>>. At 10 d it is <<t:.4f>>, <<d:.1f>> % less. "
+    "The support closed form holds because the paper gives both species the same inactivation rate. The page does not claim that this steady film is unique: "
     "a film without autotrophs at the support is another solution of Eq. 33.",
     a=np.abs(J10 / JS - 1).max(), b=MIS, c=MIS_SURF, r=M.support_S1(M.CASE3, SS["S0"][1]), s=SS["S0"][0], t=S3["look"]["S0"][0],
-    d=100 * (1 - S3["look"]["S0"][0] / M.support_S1(M.CASE3, S3["look"]["S0"][1])), mu=SS["mo"][0], ts=TSUP, h=100 * SS["f0"][2], h10=100 * S3["look"]["f0"][0, 2])
+    d=100 * (1 - S3["look"]["S0"][0] / M.support_S1(M.CASE3, S3["look"]["S0"][1])))
+TS = np.array([10.0, 12.0, 20.0, 30.0, 50.0, 100.0])
+SUP = M.support_history(M.CASE3, HS, TS)
+_far10 = [float(np.abs(HS.spline("J")(t_) / JS - 1).max()) for t_ in TS]
+print("case 3 marched on from 10 d: t, d; inerts at the support, %; organics there, g/m3; largest relative distance of a flux from steady")
+for t_, i_, s_, j_ in zip(TS, SUP["inerts"], SUP["S1"], _far10):
+    print(f"  {t_:4.0f}   {100 * i_:6.1f}   {s_:7.3f}   {j_:7.3f}")
+print(f"  steady {100 * SS['f0'][2]:6.2f}   {SS['S0'][0]:7.3f}")
+MO10 = M.support_rates(S3["film"], S3["u"])
+say("**How long the composition takes.** Most of the difference is gone after about 100 d: the support holds <<a:.1f>> % inerts at 10 d, <<b:.1f>> % at 30 d and <<c:.1f>> % at 100 d, against <<d:.2f>> % in the "
+    "steady film, and the organics there are then <<e:.1f>> % below the closed form. Only the last remainder is slow: the common net rate at the support of the steady film is <<mu:.2e>> 1/d, a time constant of <<ts:.2g>> d.\n\n"
+    "**Equal rates are not enough.** At 10 d the net growth rates at the support are <<m1:.4f>> and <<m2:.4f>> 1/d. They are nearly equal because there is almost no oxygen, which leaves little but inactivation. "
+    "Eq. 33 asks for more: the rate of every species present must equal the mean rate, which is <<mm:.1e>> 1/d at that moment.",
+    a=100 * SUP["inerts"][0], b=100 * SUP["inerts"][3], c=100 * SUP["inerts"][5], d=100 * SS["f0"][2], e=100 * SUP["S1_low"][5],
+    mu=SS["mo"][0], ts=TSUP, m1=MO10[0], m2=MO10[1], mm=MO10[2])
 
 # %% [markdown]
 # ### R6. The film in a mixed reactor
@@ -571,13 +594,30 @@ plt.show()
 
 # %%
 F6 = {c: float(np.abs(d).max()) for c, d in R["fig6"].items()}
+
+
+def uptake(Q, SL1):
+    """Organics uptake, g/(m2 d), that the balance over the reactor gives for bulk organics ``SL1``."""
+    return Q * (M.CASE5.Sb[0] - SL1) / M.CASE5.AL
+
+
+_h5 = R["case5"]["h"]
+SL8, UP6K = dict(zip(FIG8.t_d, FIG8.SL1_g_m3)), dict(zip(FIG6K.t_d, FIG6K.J1_g_m2_d))
+UP8 = {t_: uptake(M.CASE5.Q, SL8[t_]) for t_ in (5.5, 9.5)}
+UPM = {t_: float(_h5.spline("Jm", 0)(t_)) for t_ in (5.5, 9.5)}
 print("bulk organics of case 5, g/m3: t, d; model; Fig. 8 (DIGITISED)")
 for t_, m_, d_ in zip(FIG8.t_d, DEV8 + FIG8.SL1_g_m3.to_numpy(), FIG8.SL1_g_m3):
     print(f"  {t_:4.1f}   {m_:6.3f}   {d_:6.3f}")
 say("Largest deviation from the digitised curves: <<a:.4f>>, <<b:.4f>>, <<c:.4f>>, <<d:.4f>> and <<e:.4f>> mm for cases 1 to 5 (11 points each; one pixel is 0.0032 mm, a drawn line 4 to 8 pixels). "
     "Case 5 deviates most, and always to the same side from 3 d on. Its bulk organics differ from the curve of Fig. 8 by at most <<w:.2f>> g/m³ (at <<tw:.1f>> d), "
-    "with a reading error of 0.04 g/m³. These are the only tests of cases 2 and 5 over time, and no other result rests on the digitised points.",
-    a=F6[1], b=F6[2], c=F6[3], d=F6[4], e=F6[5], w=np.abs(DEV8).max(), tw=FIG8.t_d.iloc[int(np.abs(DEV8).argmax())])
+    "with a reading error of 0.04 g/m³.\n\n"
+    "**Two figures of the paper disagree.** The balance over the reactor turns the bulk organics into an uptake $Q(S_{I1}-S_{L1})/A_L$ (Eq. 37; in the model the terms left out are "
+    "below 0.001 g/(m² d)). At 9.5 d the curve of Fig. 8 gives <<k8:.2f>> g/(m² d), with an error of 0.02 from the reading. Fig. 6k (DIGITISED) shows <<k6:.2f>>, with a reading error of 0.03, "
+    "and the model has <<km:.2f>>, between the two. At 5.5 d the three are <<h8:.2f>>, <<h6:.2f>> and <<hm:.2f>>; the text gives 56 % of 1.5 g/(m² d), which is <<tx:.2f>>, and refers to Fig. 6k (p. 324). Why the two figures differ is not established here.\n\n"
+    "Figs. 6 and 8 are the only tests of cases 2 and 5 over time, and no other result rests on the digitised points.",
+    a=F6[1], b=F6[2], c=F6[3], d=F6[4], e=F6[5], w=np.abs(DEV8).max(), tw=FIG8.t_d.iloc[int(np.abs(DEV8).argmax())],
+    k8=UP8[9.5], k6=UP6K[9.5], km=UPM[9.5], h8=UP8[5.5], h6=UP6K[5.5], hm=UPM[5.5], tx=0.56 * uptake(M.CASE5.Q, 0.0))
+assert all(abs(uptake(M.CASE5.Q, float(_h5.spline("SL", 0)(t_))) - UPM[t_]) < 1e-3 for t_ in UPM)
 assert _late5.min() > 0 and max(F6, key=F6.get) == 5
 
 # %% [markdown]
@@ -699,8 +739,22 @@ def g_steady(look, S0, fmin):
     return dict(c7_worst=np.abs(look["J"] / np.array(M.PRINTED_STEADY) - 1).max(), c8_gap=abs(S0[0] / req - 1), c8_S1=S0[0], c8_fmin=fmin)
 
 
+def g_support(p, look10, rates, h):
+    """Support of the sheared film: inerts (%) at 10, 30 and 100 d, organics deficit (%) at 100 d, net rates at 10 d."""
+    q = M.support_history(p, h, np.array([30.0, 100.0]))
+    return dict(c9_inerts_10=100 * look10["f0"][0, 2], c9_inerts_30=100 * q["inerts"][0], c9_inerts_100=100 * q["inerts"][1],
+                c9_S1_low_100=100 * q["S1_low"][1], c9_mo1_10d=rates[0], c9_mo2_10d=rates[1], c9_mean_10d=rates[2])
+
+
+def g_uptake(Q, h):
+    """Organics uptake of case 5 at 9.5 d: from Fig. 8 with the feed ``Q``, its excess over Fig. 6k, and the model's."""
+    v = uptake(Q, SL8[9.5])
+    return dict(c22_fig8_uptake=v, c22_fig8_minus_6k=v - UP6K[9.5], c22_uptake_model=float(h.spline("Jm", 0)(9.5)))
+
+
 def g_phase(q):
-    return dict(c11_share_3d=q["at3"], c11_rate_3d=q["rate3"], c11_t95=q["t95"], c11_t90=q["t90"], c11_t80=q["t80"], c11_uL3_um=UM * q["uL3"], c11_t_rise_d=q["t_rise"])
+    return dict(c11_share_3d=q["at3"], c11_rate_3d=q["rate3"], c11_t95=q["t95"], c11_t90=q["t90"], c11_t80=q["t80"], c11_uL3_um=UM * q["uL3"], c11_t_rise_d=q["t_rise"],
+                c11_uL_lo_um=UM * q["uL_lo"], c11_uL_hi_um=UM * q["uL_hi"])
 
 
 def g_layer(q):
@@ -758,6 +812,9 @@ base.update(c6_excess=EXC, c6_L_ss_off_um=abs(UM * SS["look"]["L"] - 500), c6_L_
 base.update(g_steady(SS["look"], SS["S0"], SS["f0"][:2].min()))
 base.update(c7_b1_fine=B1_FINE)
 base.update(c9_support_d=TSUP, c10_margin=MIS - np.abs(J10 / JS - 1).max())
+base.update(g_support(M.CASE3, S3["look"], MO10, HS))
+base.update(c9_inerts_ss=100 * SS["f0"][2], c8_eq33=SS["film"].support_misfit(SS["u"]))
+base.update(g_uptake(M.CASE5.Q, _h5))
 base.update(g_phase(P))
 base.update(g_layer(Y))
 base["c12_printed_peak_um"] = float(np.round(PRINTED[1][0, -1] - PRINTED[1][0, int(np.argmax(TURN))], 1))
@@ -808,9 +865,13 @@ SPEC = [  # (name, kind, options)
     ("c8_S1", "value", V(1e-3)),
     ("c8_fmin", "bound", dict(min=1e-6, basis=CH, note="smaller active fraction at the support of the steady film; floor set after trial runs")),
     ("c9_support_d", "bound", dict(min=5e3, max=2e4, basis=CH, note="1/mu_o1 at the support of the steady film")),
+    ("c8_eq33", "bound", dict(max=M.EQ33_MAX, basis=CH, note="Eq. 33 in the first cell of the steady film: largest relative departure of a rate from the mean")),
+    ("c9_inerts_10", "value", V(1e-3)), ("c9_inerts_30", "value", V(1e-3)), ("c9_inerts_100", "value", V(1e-3)), ("c9_inerts_ss", "value", V(1e-3)),
+    ("c9_S1_low_100", "value", V(2e-2)), ("c9_mo1_10d", "value", V(1e-3)), ("c9_mo2_10d", "value", V(1e-3)), ("c9_mean_10d", "value", V(2e-2)),
     ("c10_margin", "bound", dict(min=0.0, basis=CH, note="misplaced biomass minus the largest relative flux distance at 10 d")),
     ("c11_share_3d", "bound", dict(max=0.6, basis=CH, note="relative rate at 3 d over that of a film without gradients")),
     ("c11_rate_3d", "value", V(1e-3)), ("c11_t95", "value", V(1e-3)), ("c11_t90", "value", V(1e-3)), ("c11_t80", "value", V(1e-3)), ("c11_uL3_um", "value", V(1e-3)), ("c11_t_rise_d", "value", V(2e-2)),
+    ("c11_uL_lo_um", "value", V(1e-3)), ("c11_uL_hi_um", "value", V(1e-3)),
     ("c12_off_um", "bound", dict(min=50.0, basis=CH, note="distance of the autotroph maximum from 350 um")),
     ("c12_depth_um", "value", V(1e-3)), ("c12_gross_um", "value", V(1e-3)),
     ("c12_printed_peak_um", "value", V(1e-3)),
@@ -839,6 +900,8 @@ SPEC = [  # (name, kind, options)
     ("c21_sum", "bound", dict(max=1e-12, basis="identity", note="sum of the fractions minus 1, all steps of the five cases")),
     ("c21_fmin", "bound", dict(min=0.0, basis="theory", note="smallest fraction, all steps of the five cases")),
     ("c22_fig8_worst", "value", V(1e-2)),
+    ("c22_fig8_uptake", "value", V(1e-3)), ("c22_uptake_model", "value", V(1e-3)),
+    ("c22_fig8_minus_6k", "bound", dict(min=0.05, basis=CH, note="g/(m2 d), DIGITISED: uptake from Fig. 8 minus Fig. 6k at 9.5 d, against the sum of the reading errors")),
     ("c23_central_stop_d", "bound", dict(max=100.0, basis=CH, note="day at which newton stops with linear face values, 56 cells")),
 ]
 for name, kind, opt in SPEC:
@@ -847,6 +910,9 @@ for name, kind, opt in SPEC:
     else:
         getattr(claims, kind)(name, float(base[name]), **opt)
 assert set(base) == {q[0] for q in SPEC}
+for lit, nm in (("at most 1 %", "c3_case1"), ("at most 1 %", "c3_case4"), ("at most 1 %", "c6_excess"), ("433", "c12_depth_um"), ("49.6", "c9_inerts_10"),
+                ("92.4", "c9_inerts_30"), ("99.9", "c9_inerts_ss")):
+    claims.says(lit, nm)          # the numbers of the opening
 
 # %%
 _s = time.time()
@@ -877,8 +943,12 @@ BREAKS = {
     "lambda = 700 1/(m d)": {**g_shear10(D["lam_700"]["look"]["J"]), **g_peak(D["lam_700_peak"])},
     "thickness read at 8 d instead of 10 d": dict(c6_excess=S3["L8"] / SS["look"]["L"] - 1),
     "steady film with lambda = 800": dict(c6_L_ss_off_um=abs(UM * D["lam_800"]["look"]["L"] - 500), c6_L_ss_um=UM * D["lam_800"]["look"]["L"]),
-    "10-day state taken for the steady state": {**g_steady(state10, state10["S0"], state10["f0"][0, :2].min()), **g_fine(_s_fine["look"]["J"])},
+    "10-day state taken for the steady state": {**g_steady(state10, state10["S0"], state10["f0"][0, :2].min()), **g_fine(_s_fine["look"]["J"]),
+                                                "c9_inerts_ss": 100 * state10["f0"][0, 2]},
     "film seeded without autotrophs": dict(c8_fmin=D["no_autotrophs"]["f0"][0, :2].min()),
+    "k1 = k2 = 0.05 1/d in the sheared film": g_support(D["k_005"]["film"].p, D["k_005"]["look"], M.support_rates(D["k_005"]["film"], D["k_005"]["u"]),
+                                                       D["k_005_settle"]),
+    "lambda = 1500, film at the end of the march to 3000 d": dict(c8_eq33=D["steady_try"][1500.0][3000.0]["start"]),
     "steady film with lambda = 900": dict(c9_support_d=1 / D["lam_900"]["mo"][0]),
     "distribution compared at the surface only": dict(c10_margin=MIS_SURF - np.abs(J10 / JS - 1).max()),
     "diffusivities ten times larger": g_phase(D["D_x10"]),
@@ -894,11 +964,12 @@ BREAKS = {
     "bulk oxygen 5 g/m3 in a 15-node run": g_node_peaks([D["nodes_O2_5"]]),
     "K_S1 = 4.9 in the wave only": g_approach(M.terminal_wave(replace(C0, Ks=(4.9, 1.0)))["U"]),
     "organics kept in the water after 6 d": g_removal(D["kept"], J6),
+    "feed 0.4 instead of 0.5 m3/d in the balance for Fig. 8": {k: v for k, v in g_uptake(0.4, _h5).items() if k != "c22_uptake_model"},
     "Q = 1 m3/d": g_share(D["Q_1"]["share"]),
     "no sublayer": g_share(D["no_film"]["share"]),
     "start from 10 um": dict(c16_worst_mm=np.abs(D["L0_10um"]).max()),
     "sublayer 100 um in case 5": {"c16_case5_least_mm": float(np.min(M.fig6_deviation(FIG6[FIG6.t_d >= 3], 5, D["Ll_100"]["h"].thickness()))),
-                                  **g_fig8(D["Ll_100"]["h"])},
+                                  **g_fig8(D["Ll_100"]["h"]), "c22_uptake_model": g_uptake(M.CASE5.Q, D["Ll_100"]["h"])["c22_uptake_model"]},
     "storage of substrate 100 times larger": dict(c17_quasi=abs(QX)),
     "inactivated biomass that forms no inerts": dict(c21_sum=D["no_inerts"]["sumf"]),
 }
@@ -920,7 +991,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # **What the page does not claim.** Agreement with any measurement, or that a real biofilm behaves like this. That the authors made
-# an error in the model or the program. Which formula their program used. A cause for the remainders of cases 1, 4 and 5. That the
+# an error in the model or the program. Which formula their program used. A cause for the remaining deviations of cases 1, 4 and 5. That the
 # steady film is unique. That van Leer fluxes are worse in general.
 
 # %% [markdown]
@@ -931,7 +1002,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # and no time integrator: the moving-grid terms, the hand-written Jacobian and the BDF2 march in `model.py` are the page's own. So are
 # the closed forms, the terminal wave (`scipy.integrate.solve_bvp`) and the 15-node readings. What the page adds to the paper is
 # the converged numbers behind Table VI, the terminal rate, and, for the steady sheared film,
-# the closed form of its support condition and its time scale.
+# the closed form of its support condition, its slowest time constant and the march towards it.
 
 # %% [markdown]
 # ## Reuse
@@ -943,10 +1014,28 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #   derivatives, and run `check_jacobian` before anything else.
 # - **Detachment:** `Params.lam` is the shear law of Eq. 34. For a sloughing pulse, stop the march at both ends of the pulse; an
 #   adaptive integrator can step over it.
+# - **Steady film for another shear coefficient:** `film.steady(u)` raises an error when the rate of a species present in the first cell at the
+#   support is not near the mean rate (Eq. 33), so start it from more than one state of `relax`. The cell below tries two coefficients.
 # - **Long times:** use `scheme="vanleer"` and faces crowded towards the surface, as in `late_growth`.
-# - **Do not read a thickness that has settled as a film that has settled.** Check the net growth rates at the support.
+# - **Do not read a thickness that has settled as a film that has settled.** Compare the volume fractions at two times. At the support
+#   the net growth rate of every species present must equal the mean rate (Eq. 33); that the rates equal each other is not enough (R5).
 # - **Related pages:** `J4.8` (activated sludge, the same kind of kinetics in tanks), `J4.1` and `J4.3` (growth kinetics in mixed tanks), `J3.18` (a
-#   moving layer without species).
+#   growing layer with one diffusing substance and no competing solids).
+
+# %%
+TRY = D["steady_try"]
+print("lambda, 1/(m d); start: relax to, d; result of film.steady: autotrophs and inerts at the support, or the error")
+for lam_, runs_ in TRY.items():
+    for t1_, q in runs_.items():
+        err_ = q.get("error", "")
+        if err_ and "rejected" not in err_:  # which solver message appears depends on round-off
+            err_ = "no steady film: the solver stops (here " + err_.replace("(", "").replace(")", "") + ")"
+        print(f"  {lam_:5.0f}  {t1_:5.0f}   " + (err_ if err_ else f"{q['f'][1]:.3f}, {q['f'][2]:.3f}; meets Eq. 33 within {100 * q['misfit']:.1f} % of the mean rate"))
+assert all("error" in q[3000.0] and q[3000.0]["start"] > M.EQ33_MAX and any("error" not in r for r in q.values()) for q in TRY.values())
+say("At both coefficients the march to 3000 d ends on a film that `steady` rejects, while at least one earlier state leads to a film that passes. "
+    "Where `steady` raises, start it from another state of `relax`. Do not take the end of the march instead: at 3000 d it fails the same check "
+    "(<<a:.2f>> and <<b:.2f>> times the mean rate). Why the march moves away from the film with both species at the support is not established.",
+    a=TRY[1500.0][3000.0]["start"], b=TRY[1300.0][3000.0]["start"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

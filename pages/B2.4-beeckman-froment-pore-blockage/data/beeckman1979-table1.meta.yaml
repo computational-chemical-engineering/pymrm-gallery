@@ -1,0 +1,27 @@
+dataset_id: beeckman1979-table1
+title: "Table I: pore size distribution of a chromia-alumina catalyst for butene dehydrogenation"
+status: complete
+source:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1979
+  title: "Catalyst Deactivation by Active Site Coverage and Pore Blockage"
+  container: "Industrial & Engineering Chemistry Fundamentals 18(3), 245-256"
+  doi: 10.1021/i160071a009
+  access: "institutional subscription (lawful access)"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+acquisition:
+  method: table
+  figure: Table I, p. 249 (PDF p. 5)
+  operator: "Claude Opus 5.6 (assisted), plan agent"
+  date: 2026-12-23
+  estimated_error: "as printed (volume to 0.001 cm3/g)"
+columns:
+  - {name: diameter_A, unit: "angstrom", description: "average pore diameter"}
+  - {name: volume_cm3_g, unit: "cm3/g", description: "pore volume of the class"}
+  - {name: total_length_m_g, unit: "m/g", description: "total pore length of the class"}
+  - {name: surface_fraction, unit: "-", description: "fraction of the pore surface"}
+redistribution_basis: >
+  Numerical values are facts; extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The original figure or table image is not reproduced.
+notes: >
+  Read from the 300 ppi page image; the paper credits Dumez and Froment (1976). Checks: volumes add to 0.312 (text 0.311), lengths follow from volume and diameter within 4 percent, surface fractions add to 1.0058; the 300 angstrom fraction .01750 is about 1.5 times what its volume gives.

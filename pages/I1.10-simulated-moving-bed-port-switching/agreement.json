@@ -125,6 +125,13 @@
       "value": 89.2858986198997,
       "rtol": 0.005
     },
+    "alt_dt_move": {
+      "kind": "bound",
+      "value": 0.189437574765023,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points of share at 20 tanks per column, Fickian reference, 40 against 160 time steps, four runs"
+    },
     "share_min_NP5": {
       "kind": "value",
       "value": 91.11235447370359,
@@ -1000,6 +1007,9 @@
     "alt_loss_most_NP20": [
       "sensitivity: finest port motion in place of the Fickian moving bed"
     ],
+    "alt_dt_move": [
+      "backward Euler, 40 against 160 time steps (run 2)"
+    ],
     "ref_gap_NP5": [
       "moving bed with twice the dispersion"
     ],
@@ -1047,8 +1057,8 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 30,
+    "recorded": 30
   },
   "rows_nan": {
     "c7_tanks_run3_PE_S10": [

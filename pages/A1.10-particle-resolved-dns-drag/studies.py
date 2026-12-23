@@ -23,13 +23,14 @@ SINGLES = {"SN": cf.f_sn, "White": cf.f_white, "TL": cf.f_tl, "Dalla": cf.f_dall
 RZ_SETS = {"rule": ("SN", "White", "TL"), "SN_TL": ("SN", "TL"), "table1": ("SN", "White", "TL", "Dalla"),
            "eq17phi0": ("SN", "eq17phi0", "White")}      # the first set is the one the rule is applied to (CHOSEN)
 PAIRS = {105.0: "100", 210.0: "200", 1049.4: "1000"}      # Table 2 Re -> Tang Table 3 Re (CHOSEN near-matching pairs)
+KS_TABLE3 = ((0.05, 1.99, 0.005), (0.15, 4.04, 0.005), (0.25, 7.3, 0.05), (0.35, 13.6, 0.05), (0.45, 28.2, 0.05))   # Koch and Sangani (1999) Table 3, column "Eq. (26)": phi, value, half unit
 T_CELL = (105.0, 0.4)             # CHOSEN test condition: a Table 2 cell next to Tang's (0.4, 100)
 
 DEFAULTS = dict(ergun_a=150.0, ergun_b=1.75, phi0_coef_exact=True, hkl_dF=True, hkl_conversion=True,
                 count_rows="top", deviation_sign="sim_minus_F", middle_compare="eq6", wenyu_beta=3.7,
                 sigma_beetstra=SIG_B, tang_as_total=False, rescale="eq21", tenneti_conversion=True,
                 beetstra_re="superficial", stokes_closed_drop_voidage=False, alpha_inf_coef=0.413,
-                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005, hill_carman=10.0, tl_c=16300.0, third_law="TL")
+                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005, hill_carman=10.0, ks_printed=17.14, ks_read=16.14, ks_den=0.681, tl_c=16300.0, third_law="TL")
 
 ROOTS_PER_SOLVE: list[int] = []   # every solve of the page records its root count here (V4)
 _TERMINAL: dict = {}              # {(single-sphere law, Ar/18, tl_c, third_law): terminal Re}: a break row that leaves both as they are needs no new solve
@@ -171,6 +172,16 @@ def compute(t2, t3, **defect):
     M["r2_middle_carman_total"] = int(dense.sum())
     M["r2_middle_carman_within"] = int(np.sum(((s_lo <= carman) & (carman <= s_hi))[dense]))
     M["r2_middle_carman_below"] = int(np.sum(((s_lo <= carman) & (carman <= s_hi))[~dense]))
+    # Koch and Sangani (1999) eq. 26 below phi = 0.4: with the printed 17.14, with 16.14, and the coefficients every entry allows
+    thin = ~dense
+    p_, lo_, hi_ = phi_c[thin], s_lo[thin], s_hi[thin]
+    for tag, c in (("printed", D["ks_printed"]), ("1614", D["ks_read"])):
+        ks = cf.f_koch_sangani(p_, c, D["ks_den"])
+        M[f"r2_ks_{tag}_within"] = int(np.sum((lo_ <= ks) & (ks <= hi_)))
+    zero, slope = cf.f_koch_sangani(p_, 0.0, D["ks_den"]), cf.f_koch_sangani(p_, 1.0, D["ks_den"]) - cf.f_koch_sangani(p_, 0.0, D["ks_den"])
+    M["r2_ks_total"] = int(thin.sum())
+    M["r2_ks_coef_lo"], M["r2_ks_coef_hi"] = float(np.max((lo_ - zero) / slope)), float(np.min((hi_ - zero) / slope))
+    M["r2_ks_table3_within"] = int(sum(abs(cf.f_koch_sangani(p, D["ks_printed"], D["ks_den"]) / (1 - p) - v) <= h for p, v, h in KS_TABLE3))
     # bottom row
     f3 = np.where(phi_c <= 0.2, cf.f_wenyu(phi_c, Re_c, D["wenyu_beta"]), cf.f_ergun(phi_c, Re_c, D["ergun_a"], D["ergun_b"]))
     r3 = np.abs(f3 / (1 - d3) / Fsim - 1)
