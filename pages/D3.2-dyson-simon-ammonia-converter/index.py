@@ -26,12 +26,9 @@
 #
 # **Catalog ID:** `D3.2` · **Structures:** `S2` (adiabatic plug-flow bed), `S8` (a pellet solve nested in every quadrature node of every bed) · **Tier:** T0
 #
-# Dyson and Simon (1968) print a Temkin-type rate law for ammonia synthesis, the diffusion model of a spherical pellet and a polynomial for its
-# effectiveness factor (Eq 39, Table I), and use the product of the two as Eq 40 (p. 610). They print no converter
-# design. This page builds two four-bed converters of its own choosing (a cold-shot "quench" converter and an intercooled one) at 150, 225 and 300 atm and asks
-# the question a converter modeller has after page C2.3: **is the shortcut, Eq 40 with Eq 39, good enough to size the beds, or must the pellet be solved?**
-# The bed volume is an integral of 1/(V3 ξ) over the conversion, so small values of V3 near equilibrium can increase the contribution to bed volume.
-# The last beds of the chosen converters end at the selected fraction of equilibrium conversion or at the temperature cap.
+# **For the two ammonia converters designed on this page, with the heat capacity and bed inlet temperature chosen here, the shortcut that Dyson and Simon (1968) print, the rate times a polynomial for the effectiveness factor (Eqs 40 and 39), gives the bed volume within 4% of their own pellet model for 19 of 21 beds; the last intercooled bed at 150 and 225 atm comes out 9% and 13% too small.**
+# In those two beds, and in none of the others, the polynomial is above 1. So evaluate it along your bed first, and where it comes near or above 1, solve the pellet. The pellet model is Eq 37 as printed, with the compressibility that the paper leaves without a value taken in two ways.
+# The converters are designs of this page, and nothing is compared with plant data.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -114,6 +111,12 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
+# Dyson and Simon (1968) print a Temkin-type rate law for ammonia synthesis, the diffusion model of a spherical pellet and a polynomial for its
+# effectiveness factor (Eq 39, Table I), and use the product of the two as Eq 40 (p. 610). They print no bed volumes, feed rate, heat of reaction or heat capacity. This page builds two four-bed converters of its own choosing
+# (a cold-shot "quench" converter and an intercooled one) at 150, 225 and 300 atm and asks whether Eq 40 with Eq 39 is good enough to size the beds, or whether the pellet must be solved.
+# The bed volume is an integral of 1/(V3 ξ) over the conversion, so small values of V3 near equilibrium can increase the contribution to bed volume.
+# The last beds of the chosen converters end at the selected fraction of equilibrium conversion or at the temperature cap.
+#
 # **Source.** D. C. Dyson and J. M. Simon, *A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst*, Ind. Eng. Chem.
 # Fundam. **7**(4), 605-610 (1968), doi 10.1021/i160028a013, read in full from the page images (journal page = PDF page + 604). It is the document of page
 # C2.3, which holds the rate law, the printed pellet model and the polynomial; this page imports them and does not rebuild them. Dyson and Simon name Temkin and Pyzhev in the abstract (1940 is the catalogue's citation), cite Temkin (1950) for the rate form and use
@@ -125,12 +128,14 @@ def say(text, **v):
 #   laboratory converter whose feed contained no ammonia";
 # - Eq 40 (p. 610), Rate = V3 ξ with ξ from Eq 39, for catalyst of 6 to 10 mm;
 # - Figure 2 (p. 607): rate contours in the conversion-temperature plane at 150 atm for a stoichiometric inert-free mixture, with temperature in degrees
-#   Fahrenheit, and a four-segment "plausible cold shot trajectory". The text says only that "a trajectory calculated for a plausible set of industrial
-#   conditions is displayed" (p. 607, across the column break); the conditions are not printed;
+#   Fahrenheit, and a four-segment "plausible cold shot trajectory". The text says that "a trajectory calculated for a plausible set of industrial
+#   conditions is displayed, so that one may observe the approximate region of the $\eta$, T plane which is of industrial importance" (p. 607, across the column break); the conditions are not printed.
+#   R4 compares this trajectory with the bed that fails at 150 atm;
 # - Figure 4 (p. 608): calculated minus measured exit ammonia for Nielsen's experimental converter, again without the run conditions (the integration is
 #   named on p. 607: the Kutta-Merson algorithm).
 #
-# **What it does not print:** any converter design (beds, volumes, quench fractions, inlet temperatures, feed rate), the heat of reaction, a heat capacity.
+# **What it does not print:** bed volumes, a feed rate, the heat of reaction, a heat capacity, or the conditions of the trajectory in Figure 2 other than its inlet gas (its four beds can only be read from the drawing).
+# The Figure 2 trajectory is shown for orientation only. The paper says that "in both figures the inlet mixture to the reactor is considered to be an inert-free, stoichiometric mixture of hydrogen and nitrogen" (p. 607); this page's beds carry the reference mixture with 12.7 % inerts (p. 609).
 # The paper omits inputs needed to reproduce its converter computations from the paper alone, and this page does not attempt that reproduction. From the printed
 # kinetics the page derives the condition for maximum rate and solves it numerically; it checks five digitised Figure 2 contour maxima against the resulting locus. With a design of its own
 # choosing it can decide the question above.
@@ -142,12 +147,9 @@ def say(text, **v):
 # **Inputs used by this page (details and reasons below):** the chosen heat capacity, inlet and cold-shot state, bed inlet and limit temperatures, exit rule, one four-bed
 # layout per converter and verdict thresholds, plus the derived heat of reaction, the pressures printed in Table I and C2.3's four readings.
 #
-# **The message, fixed in the plan, with the planner's check values known** (the page measures its own numbers and reports them as found):
-# **In the two chosen converters at the base heat capacity, Eq 39 is expected to agree within the 1 % tolerance of the paper's own pellet-model band for 17 of 21 distinct beds at 150, 225 and
-# 300 atm (every quench bed), and to fail for the last intercooled bed at 150 and 225 atm, where Eq 39 exceeds 1 over the whole bed and undersizes it by 9.2 and 12.8 %, below even
-# the fine-catalyst volume.** The counts and
-# percentages above are the planner's expectation; the sections R3 and R4 print this page's own. The failures depend on the chosen bed inlet temperature (beds 2 to 4 enter at 673.15 K)
-# and on the thresholds, which were fixed with the planner's check values known; R4 prints the counts with a warmer inlet and with page C2.3's thresholds.
+# **How the verdict is set.** The converters and the thresholds (AGREE within 1 % of the band, FAIL at 5 % or more) were fixed in the plan, with the planner's check values known; the page measures its own numbers and reports them as found.
+# The band is the range of the pellet-model volume over the readings admitted. The counts depend on which readings are admitted, so R4 prints them for Eq 37 as printed alone (the reference of the opening) and for all four readings,
+# and also with another bed inlet temperature, other heat capacities and thresholds of 2 % and 10 %.
 
 # %% [markdown]
 # ## The published model
@@ -174,7 +176,7 @@ def say(text, **v):
 # | D9 | **page:** a bed ends where $\eta = 0.9\eta_\mathrm{eq}(T)$ or at $T_\mathrm{cap}$ | page | `D.bed_exit` |
 # | D11 | **page:** maximum-rate locus at fixed composition: $K_a^2/Q = E_b^{\ast}/(E_b^{\ast} + \Delta H)$, $E_b^{\ast} = E + RT^2(1-\alpha)(2g_3 - 3g_2)$ | Eqs 1, 2, 6 to 8, 18 | `D.max_rate_temperature` |
 #
-# Eq 39 is a fit to the pellet model of the same paper; Eq 40 uses it to correct the rate for 6- to 10-mm catalyst. This page tests that correction along its chosen beds.
+# Eq 39 is a fit to the pellet model of the same paper; Eq 40 uses it to correct the rate for 6- to 10-mm catalyst. The paper adds that "several minor additional correction factors are necessary to correct this equation for the effects of particle size on reduction, poisoning, and catalyst aging (Nielsen, 1956)" (p. 610); this page leaves them out, so its volumes are for Eq 40 as it stands. This page tests that correction along its chosen beds.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -186,18 +188,19 @@ def say(text, **v):
 # | heat capacity $c_p$ | 7.0 cal/(mol K) per reference-basis mole | round and in the range of a N$_2$/H$_2$ mixture; the paper gives no heat capacity, so the verdict is repeated at 6.3 and 7.7 |
 # | heat of reaction | $\Delta H$ at $T_\mathrm{REF}$ = 723.15 K, held constant along a bed | the mid temperature of the range; derived from Eq 2 (D3, D4), not printed |
 # | feed and cold shot | the reference mixture carrying 2.5 % NH$_3$ | recycle-like, and Figure 2's trajectory starts near $\eta$ = 0.055; an ammonia-free inlet is not computed (the fine-catalyst rate is singular as $\eta \to 0^+$) |
-# | bed inlet $T_\mathrm{in}$ | 673.15 K | the low end of the mapped domain of C2.3 (650 to 800 K) |
-# | temperature cap $T_\mathrm{cap}$ | 793.15 K | the high end of that domain |
+# | bed inlet $T_\mathrm{in}$ | 673.15 K | a round value inside the mapped domain of C2.3 (650 to 800 K), above its low end |
+# | temperature cap $T_\mathrm{cap}$ | 793.15 K | inside the same domain, just below its upper end |
 # | cold shot $T_q$ | 423.15 K | a cold feed gas |
 # | exit rule | 0.9 of the equilibrium conversion at the bed's exit temperature, or $T_\mathrm{cap}$ | with the chosen inlet temperature, every bed stays within C2.3's mapped temperature range |
 # | beds | four | Figure 2 draws four |
 # | pressures | 150, 225, 300 atm | Table I |
-# | readings | C2.3's four (the compressibility $\delta$ of Eq 34 and the inerts in Eq 37) | the paper gives no value of $\delta$; Eq 37 is taken as printed and with the inerts left out of its numerator; the pellet is solved under all four and the band of $I$ is the verdict's reference |
+# | readings | C2.3's four (the compressibility $\delta$ of Eq 34 and the inerts in Eq 37) | the paper gives no value of $\delta$; Eq 37 is taken as printed and with the inerts left out of its numerator; the pellet is solved under all four; the reference of the headline count is the band of the two readings with Eq 37 as printed, and the band of all four is the wider one (R4) |
+# | pellet | sphere of equivalent radius 2.85 mm | "For industrial particles of 6- to 10-mm. range the particle radius is 2.85 mm" (p. 609), the value of C2.3's `CONSTANTS` |
 # | thresholds | AGREE if $\vert{\rm dist}\vert \le 0.01$, FAIL if $\ge 0.05$, else MARGINAL | 1 % is the size of a bed one would not resize; 5 % is the smallest difference one would act on; fixed in the plan, with the planner's check values known |
 # | quadrature | Gauss-Legendre, 3 panels of 16 points per bed in $\eta$ | checked against 6 panels of 16 |
 #
 # **Verdict metric (D13).** For each bed, $I$ is computed with the pellet under each of the four readings (finite volumes on 400 and 800 cells at every node,
-# Richardson-extrapolated at second order), giving a band $[I_{\min}, I_{\max}]$; $I_{39}$ is the same integral with Eq 39. dist is 0 inside the band,
+# Richardson-extrapolated at second order), giving a band $[I_{\min}, I_{\max}]$ over the readings admitted (the two readings with Eq 37 as printed, or all four); $I_{39}$ is the same integral with Eq 39. dist is 0 inside the band,
 # $(I_{39} - I_{\min})/I_{\min}$ below it and $(I_{39} - I_{\max})/I_{\max}$ above it. A verdict whose margin to its threshold is under ten of the bed's grid
 # estimates ($|I_{800} - I_{400}|/3$ relative to $I$, the largest over the readings) is flagged "undecided".
 
@@ -206,6 +209,7 @@ C23_PAGE = "C2.3-dyson-simon-ammonia"
 C = page_module(C23_PAGE)
 B11 = page_module("B1.1-thiele-weisz-hicks")
 CONST = dict(C.CONSTANTS)                         # the printed constants of page C2.3, never retyped
+assert CONST["pellet_radius"] == 2.85              # mm, p. 609, quoted in the table above
 DV = dict(D.DESIGN, x1_ref=C.REFERENCE_FEED[0])   # the CHOSEN design; x1_ref from the reference mixture of C2.3
 PRESSURES = (150, 225, 300)
 READINGS = {"A2aA3a": ("one", "printed"), "A2bA3a": ("lr", "printed"),
@@ -227,7 +231,7 @@ print(f"{len(LABELS)} distinct beds; design: " + ", ".join(f"{k} = {DV[k]}" for 
 #   1 on the low-temperature side of $T^*$ at each of the three pressures (C2.3's claims `r3_Tstar_P*`, loaded with `load_claims`, used below to split the beds descriptively); on C2.3's fixed map
 #   (C2.3's rule: AGREE within its agreement tolerance of the band, FAIL at its failure tolerance or more from the band or with Eq 39 outside [0, 1]) the counts of FAIL
 #   points per pressure, and where they lie, are printed below from its claims (some of the chosen beds sample the cold, near-equilibrium
-#   region); the values of $\delta$ and the inert-free form of Eq 37 are C2.3's reconstructions, which is why the band of the four readings is the reference here; and C2.3's solve gives the opposite
+#   region); the values of $\delta$ and the inert-free form of Eq 37 are C2.3's reconstructions, which is why R4 gives the counts for Eq 37 as printed alone and for the band of all four readings; and C2.3's solve gives the opposite
 #   void-fraction trend to the one stated in the paper, consistent with Eq 33 (this page uses the authors' estimated void fraction and draws no conclusion about that trend).
 # - `dyson-simon-1968-fig2-noses.csv`: five maxima of Figure 2's printed contours (p. 607), digitised for this page from the 300 dpi page image with a
 #   calibration on the printed ticks; the conversion reading error is ±0.0025. **A claim rests on them** (the count of noses within the reading error of the
@@ -266,7 +270,7 @@ say("The hottest vertex of Figure 2's trajectory (orientation, read from the fig
 # stops the page, it is never skipped. `find_roots` is used for the equilibrium conversion, the uncapped bed exits, the maximum-rate temperature and the five noses (exactly one root, or an error); the Eq 39 = 1 scan counts the roots found in the two selected last intercooled beds. The bed quadrature, the adiabatic line and the mixing rules are numpy code in `model.py` with no import of
 # C2.3; the rate, equilibrium and effectiveness callables are passed in, so the generic functions can serve another converter page.
 #
-# The page submits one job per bed, covering all four readings. The jobs are independent and deterministic, and their results are collected in submission order. They run in forked worker processes on Linux when several cores exist (about 220 s for the whole page on 16 cores), serially elsewhere (about 650 s).
+# The page submits one job per bed, covering all four readings. The jobs are independent and deterministic, and their results are collected in submission order. They run in forked worker processes on Linux when several cores exist (`GALLERY_PROCESSES=1` forces one process), serially elsewhere; the whole page takes about 900 s on one core.
 
 # %%
 PELLETS = {}
@@ -672,15 +676,35 @@ MARG_LABELS = [lab for lab, v in VER.items() if v["cls"] == 1]
 # %%
 LAST_I = ["I150_b4", "I225_b4"]
 CLS_NAME = "AGREE MARGINAL FAIL".split()
+PRINTED = [rn for rn, rd in READINGS.items() if rd[1] == "printed"]    # the two readings with Eq 37 as printed
+BOUND4 = 0.04                                                           # the "within 4 %" of the opening
 
 
-def verdict_claims(run=None, conv=None, table=TABLE, tstar=None, last_labels=LAST_I, **vkw):
+def printed_counts(ver, tag="r4p"):
+    """Counts of a verdict set (band of the readings with Eq 37 as printed): classes and beds within BOUND4, each with its smallest margin."""
+    out = {}
+    for c_, nm in enumerate(("agree", "marginal", "fail")):
+        sel = [lab for lab, v in ver.items() if v["cls"] == c_]
+        out[f"{tag}_{nm}_total"] = len(sel)
+        out[f"{tag}_{nm}_total__margin"] = min([ver[lab]["margin"] for lab in sel] or [np.inf])
+    d_ = [abs(v["dist"]) for v in ver.values()]
+    out[f"{tag}_within4_total"] = int(sum(x < BOUND4 for x in d_))
+    out[f"{tag}_within4_total__margin"] = min(abs(x - BOUND4) for x in d_)
+    return out
+
+
+def verdict_claims(run=None, conv=None, table=TABLE, tstar=None, last_labels=LAST_I, printed=None, **vkw):
     """Every number of R4 from one set of runs: counts (each with its smallest margin), the bed numbers, the split by C2.3's T*."""
     run = RUN if run is None else run
     conv = CONV if conv is None else conv
     tstar = TSTAR if tstar is None else tstar
     ver = {lab: verdict(r_, table, **vkw) for lab, r_ in run.items()}
-    out = {}
+    vkw_p = {k_: v_ for k_, v_ in vkw.items() if k_ != "readings"}
+    verp = {lab: verdict(r_, table, readings=PRINTED if printed is None else printed, **vkw_p) for lab, r_ in run.items()}
+    out = printed_counts(verp)
+    for lab in ("I150_b3", "I150_b4", "I225_b3", "I225_b4"):
+        out[f"r4p_dist_{lab}"] = verp[lab]["dist"]
+    out["r4p_under_I150_b4"], out["r4p_under_I225_b4"] = -verp["I150_b4"]["dist"], -verp["I225_b4"]["dist"]
     sets = {c_: [lab for lab, v in ver.items() if v["cls"] == c_] for c_ in (0, 1, 2)}
     for c_, nm in enumerate(("agree", "marginal", "fail")):
         out[f"r4_{nm}_total"] = len(sets[c_])
@@ -701,6 +725,10 @@ def verdict_claims(run=None, conv=None, table=TABLE, tstar=None, last_labels=LAS
         ximin[lab] = D.xi39_line_min(b["eta_in"], b["eta_out"], b["T_in"], b["dtad"], row)
         out[f"r4_xi39_min_{lab}"] = ximin[lab]
     out["r4_xi39_roots_in_last_beds"] = n_roots
+    ximax = {lab: D.xi39_line_max(run[lab]["bed"]["eta_in"], run[lab]["bed"]["eta_out"], run[lab]["bed"]["T_in"], run[lab]["bed"]["dtad"],
+                                  D.table_row(table, run[lab]["P"])) for lab in run}
+    out["r4_xi39_above1_beds"] = sum(v_ > 1.0 for v_ in ximax.values())
+    out["r4_xi39_above1_beds__margin"] = min(abs(v_ - 1.0) for v_ in ximax.values())
     ratio = {lab: v["I39"] / v["fine"] for lab, v in ver.items()}
     out["r4_I39_below_fine"] = int(sum(r_ < 1.0 for r_ in ratio.values()))
     out["r4_I39_below_fine__margin"] = min(abs(r_ - 1.0) for r_ in ratio.values())
@@ -710,6 +738,7 @@ def verdict_claims(run=None, conv=None, table=TABLE, tstar=None, last_labels=LAS
     out["r4_below_Tstar_beds"], out["r4_above_Tstar_beds"] = len(below), len(above)
     out["r4_below_Tstar_agree"] = sum(ver[lab]["cls"] == 0 for lab in below)
     out["r4_above_Tstar_agree"] = sum(ver[lab]["cls"] == 0 for lab in above)
+    out["r4_above_Tstar_max_dist"] = max(abs(ver[lab]["dist"]) for lab in above)
     tm = min(abs(g_) for g_ in gap.values())
     for nm in ("below_Tstar_beds", "above_Tstar_beds", "below_Tstar_agree", "above_Tstar_agree"):
         out[f"r4_{nm}__margin"] = tm
@@ -727,30 +756,41 @@ TSTAR_GAP = {lab: RUN[lab]["bed"]["T_out"] - TSTAR[RUN[lab]["P"]] for lab in RUN
 print({k: v for k, v in R4.items() if not k.endswith("__margin")})
 
 # %%
-def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7")):
+def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7"), tstar=None):
     """The verdict counts of the whole converter family at other heat capacities."""
     out = {}
     for cp, tag in zip(cps, tags):
         run, conv = run_all(design=dict(DV, cp=cp))
-        r4, ver = verdict_claims(run, conv, last_labels=LAST_I)
+        r4, ver = verdict_claims(run, conv, last_labels=LAST_I, tstar=tstar)
         for nm in ("agree", "marginal", "fail"):
             out[f"r4_cp{tag}_{nm}"] = r4[f"r4_{nm}_total"]
             out[f"r4_cp{tag}_{nm}__margin"] = r4[f"r4_{nm}_total__margin"]
+        for nm in ("agree", "marginal", "fail", "within4"):
+            out[f"r4p_cp{tag}_{nm}"] = r4[f"r4p_{nm}_total"]
+            out[f"r4p_cp{tag}_{nm}__margin"] = r4[f"r4p_{nm}_total__margin"]
+        if tag == "6p3":                                # the lower variant, quoted in Reuse
+            out["r4_cp6p3_above_Tstar_beds"] = r4["r4_above_Tstar_beds"]
+            out["r4_cp6p3_above_Tstar_notagree"] = r4["r4_above_Tstar_beds"] - r4["r4_above_Tstar_agree"]
+            out["r4_cp6p3_above_Tstar_max_dist"] = r4["r4_above_Tstar_max_dist"]
         fl = [lab for lab, v in ver.items() if v["cls"] == 2]
         out[f"r4_cp{tag}_last_intercooled_fail"] = bool(set(LAST_I) <= set(fl))
         out[f"r4_cp{tag}_fail_labels"] = fl
         if tag == "7p7":                                # the upper variant, where the third FAIL appears
             out[f"r4_cp{tag}_nonlast_fail"] = len(set(fl) - set(LAST_I))
             out[f"r4_cp{tag}_third_fail_is_I225_b3"] = bool(sorted(set(fl) - set(LAST_I)) == ["I225_b3"])
+            bb = run["I225_b3"]["bed"]
+            row_ = D.table_row(TABLE, run["I225_b3"]["P"])
+            out["r4_cp7p7_I225_b3_xi39_range"] = (D.xi39_line_min(bb["eta_in"], bb["eta_out"], bb["T_in"], bb["dtad"], row_),
+                                                  D.xi39_line_max(bb["eta_in"], bb["eta_out"], bb["T_in"], bb["dtad"], row_))
     out["r4_cp_low"], out["r4_cp_high"] = cps
     return out
 
 
-def c23_claims(agree=0.02, fail=0.10):
-    """FAIL count of the 21 beds under page C2.3's thresholds (2 % and 10 %), with the smallest distance of any bed's |dist| to the FAIL threshold."""
+def loose_claims(agree=0.02, fail=0.10):
+    """FAIL count of the 21 beds with the thresholds 2 % and 10 % on the bed volume (four-reading band), with the smallest distance of any bed's |dist| to the FAIL threshold."""
     ver = {lab: verdict(r_, agree=agree, fail=fail) for lab, r_ in RUN.items()}
-    return {"r4_c23rule_fail_total": sum(v["cls"] == 2 for v in ver.values()),
-            "r4_c23rule_fail_total__margin": min(abs(abs(v["dist"]) - fail) for v in ver.values())}
+    return {"r4_loose_fail_total": sum(v["cls"] == 2 for v in ver.values()),
+            "r4_loose_fail_total__margin": min(abs(abs(v["dist"]) - fail) for v in ver.values())}
 
 
 TIN_VARIANTS = (703.15, 733.71)                       # K: bed 2 to 4 inlet of the intercooled converter (733.71 K = 861 °F, the coldest reheat of Figure 2's trajectory as read)
@@ -763,13 +803,19 @@ def tin_claims(tins=TIN_VARIANTS, tags=("703", "734")):
     for tin, tag in zip(tins, tags):
         run, _ = run_all(design=dict(DV, T_in_later=tin), labels=TIN_LABELS)
         ver = {lab: verdict(run[lab]) for lab in TIN_LABELS}
+        verp = {lab: verdict(run[lab], readings=PRINTED) for lab in TIN_LABELS}
         d_ = [abs(v["dist"]) for v in ver.values()]
+        dp_ = [abs(v["dist"]) for v in verp.values()]
         if tag == "703":
             out["r4_tin703_fail_total"] = sum(v["cls"] == 2 for v in ver.values())
             out["r4_tin703_fail_total__margin"] = min(abs(x - FAIL_TOL) for x in d_)
+            out["r4p_tin703_fail_total"] = sum(v["cls"] == 2 for v in verp.values())
+            out["r4p_tin703_fail_total__margin"] = min(abs(x - FAIL_TOL) for x in dp_)
         else:
             out["r4_tin734_nonagree_total"] = sum(v["cls"] != 0 for v in ver.values())
             out["r4_tin734_nonagree_total__margin"] = min(abs(x - AGREE_TOL) for x in d_)
+            out["r4p_tin734_nonagree_total"] = sum(v["cls"] != 0 for v in verp.values())
+            out["r4p_tin734_nonagree_total__margin"] = min(abs(x - AGREE_TOL) for x in dp_)
     return out
 
 
@@ -800,7 +846,15 @@ ax.plot(r_["eta"], C.effectiveness_eq39(r_["T"], r_["eta"], 150, TABLE), "k", lw
 ax.axhline(1.0, color="C3", ls="--", lw=1, label="1")
 ax.set_xlabel("conversion of nitrogen along the last intercooled bed at 150 atm"); ax.set_ylabel("effectiveness factor")
 ax.legend(fontsize=7); fig.tight_layout(); plt.show()
-say("**The verdict (R4).** Eq 39 AGREEs with the band of the pellet model (|dist| ≤ <<at:.2f>>) for <<a:d>> of the <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and "
+VERP = {lab: verdict(RUN[lab], readings=PRINTED) for lab in RUN}
+print(pd.DataFrame({"dist, Eq 37 as printed": {lab: v["dist"] for lab, v in VERP.items()}, "dist, all four readings": {lab: v["dist"] for lab, v in VER.items()}}).to_string(float_format=lambda v: f"{v:+.4f}"))
+say("**Eq 37 as printed (R4), the reference of the headline count.** With the band of the two readings with Eq 37 as printed (the compressibility taken as 1 or from Eqs 6 to 8), Eq 39 is within <<w:.0%>> of the band for <<wn:d>> of the <<n:d>> distinct beds. "
+    "By the rule above it AGREEs (|dist| ≤ <<at:.2f>>) for <<a:d>>, is MARGINAL for <<m:d>> and FAILs (|dist| ≥ <<ft:.2f>>) for <<f:d>>: the last intercooled beds at 150 and 225 atm, which Eq 39 undersizes by <<d1:.1%>> and <<d2:.1%>> relative to the band. "
+    "The largest |dist| among the beds that do not fail is <<dm:.1%>> (<<dl>>).",
+    w=BOUND4, wn=R4["r4p_within4_total"], n=len(VER), at=AGREE_TOL, ft=FAIL_TOL, a=R4["r4p_agree_total"], m=R4["r4p_marginal_total"], f=R4["r4p_fail_total"],
+    d1=-R4["r4p_dist_I150_b4"], d2=-R4["r4p_dist_I225_b4"], dm=max(abs(v["dist"]) for v in VERP.values() if v["cls"] < 2),
+    dl=max((lab for lab, v in VERP.items() if v["cls"] < 2), key=lambda lab: abs(VERP[lab]["dist"])))
+say("**All four readings admitted (R4).** The band of all four readings is wider, because Eq 37 with the inerts left out of its numerator (a reconstruction; the paper prints 1 - X$_{ig}$) gives other pellet volumes. Eq 39 AGREEs with it (|dist| ≤ <<at:.2f>>) for <<a:d>> of the <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and "
     "<<ai:d>> of the <<ni:d>> beds exclusive to the intercooled converter), is MARGINAL for <<m:d>> (<<ml>>) and FAILs (|dist| ≥ <<ft:.2f>>) for <<f:d>> (<<fl>>). The smallest AGREE margin to the 1 % "
     "threshold is <<mg:.5f>> (dist <<dq:+.5f>> at Q150 b1). In the FAIL beds Eq 39 lies above 1 over the whole bed (no root of Eq 39 = 1 in the bed: <<nr:d>> roots; its smallest values "
     "<<x1:.4f>> and <<x2:.4f>>) and undersizes the bed by <<d1:.1%>> and <<d2:.1%>> relative to the band, below even the fine-catalyst volume (Eq 39 integral below the fine-catalyst integral for <<bf:d>> of the <<n:d>> beds). "
@@ -820,6 +874,37 @@ say("**Sensitivity to the chosen heat capacity** ($c_p$ = 7.0 above). With $c_p$
     c1=CP_VARIANTS[0], c2=CP_VARIANTS[1], a1=CPS["r4_cp6p3_agree"], m1=CPS["r4_cp6p3_marginal"], f1=CPS["r4_cp6p3_fail"], a2=CPS["r4_cp7p7_agree"], m2=CPS["r4_cp7p7_marginal"],
     f2=CPS["r4_cp7p7_fail"], l1=", ".join(CPS["r4_cp6p3_fail_labels"]), l2=", ".join(CPS["r4_cp7p7_fail_labels"]),
     s1=CPS["r4_cp6p3_last_intercooled_fail"], s2=CPS["r4_cp7p7_last_intercooled_fail"])
+
+say("**The same counts with Eq 37 as printed.** With $c_p$ = <<c1:.1f>>: <<a1:d>> AGREE, <<m1:d>> MARGINAL, <<f1:d>> FAIL; with <<c2:.1f>>: <<a2:d>> AGREE, <<m2:d>> MARGINAL, <<f2:d>> FAIL. "
+    "With beds 2 to 4 of the intercooled converter entering at <<t1:.2f>> K, <<tf1:d>> of the <<nt:d>> beds of the intercooled converters at 150 and 225 atm fail; at <<t2:.2f>> K, <<tn2:d>> of them are not AGREE.",
+    c1=CP_VARIANTS[0], a1=CPS["r4p_cp6p3_agree"], m1=CPS["r4p_cp6p3_marginal"], f1=CPS["r4p_cp6p3_fail"], c2=CP_VARIANTS[1], a2=CPS["r4p_cp7p7_agree"], m2=CPS["r4p_cp7p7_marginal"], f2=CPS["r4p_cp7p7_fail"],
+    t1=TIN_VARIANTS[0], tf1=TINS["r4p_tin703_fail_total"], nt=len(TIN_LABELS), t2=TIN_VARIANTS[1], tn2=TINS["r4p_tin734_nonagree_total"])
+_traj_K = (TRAJ["T_F"] - 32) / 1.8 + 273.15
+_bf = CONV[("intercooled", 150)][3]
+assert _bf["eta_in"] > float(TRAJ["eta"].max())
+say("**Figure 2's trajectory and the failing bed.** As read on this page the trajectory runs from <<t0:.0f>> to <<t1:.0f>> K and from $\\eta$ = <<e0:.3f>> to <<e1:.3f>>. The bed that fails at 150 atm runs from $\\eta$ = <<b0:.3f>> to <<b1:.3f>>, "
+    "<<g:.3f>> above the largest conversion of the trajectory (read by eye, within about 0.01, and drawn for an inert-free gas; the bed carries 12.7 % inerts). Page C2.3 finds Eq 39 within <<at:.2f>> of its band at <<ag:d>> of <<np:d>> points on the trajectory and failing at <<fl:d>>.",
+    t0=float(_traj_K.min()), t1=float(_traj_K.max()), e0=float(TRAJ["eta"].min()), e1=float(TRAJ["eta"].max()), b0=_bf["eta_in"], b1=_bf["eta_out"], g=_bf["eta_in"] - float(TRAJ["eta"].max()),
+    at=C23_CLAIMS["r3_agree_tolerance"], ag=C23_CLAIMS["r3_traj_agree"], np=C23_CLAIMS["r3_traj_points"], fl=C23_CLAIMS["r3_traj_fail"])
+
+
+def converter_dist(P, kind):
+    """Distance of the flow-weighted bed volume of a whole converter with Eq 39 from the band of all four readings (D13 on the sums of D10)."""
+    tot = {"eq39": 0.0, **{rn: 0.0 for rn in READINGS}}
+    for b in CONV[(kind, P)]:
+        ig = IG[lab_of(kind[0].upper(), b, P)]
+        tot["eq39"] += b["flow"] * ig["eq39"]
+        for rn in READINGS:
+            tot[rn] += b["flow"] * ig[rn]["rich"]
+    return D.band_distance(tot["eq39"], [tot[rn] for rn in READINGS])
+
+
+CONV_DIST = {(kind, P): converter_dist(P, kind) for kind, _ in KINDS for P in PRESSURES}
+_cm = max(CONV_DIST, key=lambda k_: abs(CONV_DIST[k_]))
+_out = [f"the {k_[0]} converter at {k_[1]} atm ({v_:+.1%})" for k_, v_ in CONV_DIST.items() if v_ != 0.0]
+say("**Whole converters.** The catalyst volume of a whole converter with Eq 39 (the flow-weighted sum of its bed volumes) lies outside the band of all four readings for <<out>> and inside it for the other <<nin:d>> of the six. "
+    "The largest distance is <<mx:.1%>> (<<ml>>); the FAIL threshold of a bed is <<ft:.0%>>.",
+    out=", ".join(_out) or "none", nin=sum(v_ == 0.0 for v_ in CONV_DIST.values()), mx=abs(CONV_DIST[_cm]), ml=f"{_cm[0]}, {_cm[1]} atm", ft=FAIL_TOL)
 
 # %% [markdown]
 # ## Validation
@@ -1038,16 +1123,23 @@ print(f"V3/V4 (here {time.time() - T0_:.0f} s)")
 M0 = {}
 for d_ in (R1, R2, nose_claims(), R3, R4, V):
     M0.update(d_)
-M0.update({k: v for k, v in CPS.items() if not k.endswith("_labels") and not k.endswith("_last_intercooled_fail")})
+M0.update({k: v for k, v in CPS.items() if not k.endswith("_labels") and not k.endswith("_last_intercooled_fail") and not k.endswith("_range")})
 M0.update(TINS)
-M0.update(c23_claims())
+M0.update(loose_claims())
 M0["r1_dH_real_TC"] = R1["r1_dH_real_TC"]
 M0["r4_beds_total"] = len(LABELS)
 M0["r4_quench_beds_total"] = sum(l.startswith("Q") for l in VER)
+M0["r4p_within_tol"] = BOUND4
+M0["r4_loose_agree_tol"], M0["r4_loose_fail_tol"] = 0.02, 0.10
+M0["r4_tin_beds_total"] = len(TIN_LABELS)
 M0["r4_agree_tol"] = AGREE_TOL
 M0["r4_fail_tol"] = FAIL_TOL
 STRUCT = {
     "r4_quench_beds_total": "the quench beds of the design (four per pressure at three pressures, set by the label list); fixed by the design",
+    "r4p_within_tol": "the 4 % of the opening, a chosen limit on the volume distance; the count claim r4p_within4_total shows what moving the bed or the band does",
+    "r4_loose_agree_tol": "the AGREE threshold of the looser rule, a chosen value; the count claim r4_loose_fail_total shows what moving the FAIL threshold does",
+    "r4_loose_fail_tol": "the FAIL threshold of the looser rule, a chosen value",
+    "r4_tin_beds_total": "the eight beds of the intercooled converters at 150 and 225 atm (bed 1 and beds 2 to 4 at two pressures), set by the label list",
     "r4_agree_tol": "the AGREE threshold of the verdict rule, fixed in the plan, with the planner's check values known; the count claims show what moving it does",
     "r4_fail_tol": "the FAIL threshold of the verdict rule, fixed in the plan, with the planner's check values known",
     "r4_beds_total": "seven distinct beds (bed 1 is shared) at each of three pressures; the label set is fixed by the design",
@@ -1081,7 +1173,7 @@ for lab in LAD_BEDS:
     BOUNDS[f"v2_order_max_{lab}"] = (1.95, 2.05, "theory", "second-order finite volumes; window fixed before the run")
     BOUNDS[f"v2_gap_over_est_{lab}"] = (None, 10.0, "chosen", "the Richardson value of the two finest grids lies within ten error estimates of shooting")
     BOUNDS[f"v2_roundoff_over_finest_{lab}"] = (None, 1e-2, "chosen", "round-off at least 100 times below the finest difference")
-PELLET_VALUES = ("r4_dist_", "r3_ratio_", "r3_catalyst_pellet_", "r4_xi39_min_", "r4_min_agree_margin")
+PELLET_VALUES = ("r4_dist_", "r4p_dist_", "r4p_under_", "r4_above_Tstar_max_dist", "r4_cp6p3_above_Tstar_max_dist", "r3_ratio_", "r3_catalyst_pellet_", "r4_xi39_min_", "r4_min_agree_margin")
 COUNT_MARGIN = 1e-9
 
 
@@ -1122,6 +1214,7 @@ def rotated(table):
 TAB_ROT = rotated(TABLE)
 TAB_B0 = TABLE.assign(b0=TABLE["b0"] - 0.1)
 TAB_B0S = TABLE.assign(b0=TABLE["b0"] - 0.04)
+TAB_B0UP = TABLE.assign(b0=TABLE["b0"] + 0.06)
 TSTAR_ROT = {150: TSTAR[225], 225: TSTAR[300], 300: TSTAR[150]}
 with_c = lambda **kw: dict(CONST, **kw)
 with_d = lambda **kw: dict(DV, **kw)
@@ -1156,8 +1249,8 @@ def part_run(const=None, ns=NS):
     return out
 
 
-def part_cp(cps, tags):
-    return cp_claims(cps, tags)
+def part_cp(cps, tags, tstar=None):
+    return cp_claims(cps, tags, tstar)
 
 
 def part_tin(tins, tags):
@@ -1186,6 +1279,7 @@ DEFECTS = [
     ("Table I row of the neighbouring pressure", [(part_verdict, dict(table=TAB_ROT))]),
     ("Eq 39 constant b0 lowered by 0.1", [(part_verdict, dict(table=TAB_B0))]),
     ("Eq 39 constant b0 lowered by 0.04", [(part_verdict, dict(table=TAB_B0S))]),
+    ("Eq 39 constant b0 raised by 0.06", [(part_verdict, dict(table=TAB_B0UP))]),
     ("T* of the neighbouring pressure", [(part_verdict, dict(tstar=TSTAR_ROT))]),
     ("T* read 10 K high", [(part_verdict, dict(tstar={P: v_ + 10.0 for P, v_ in TSTAR.items()}))]),
     ("AGREE threshold 0.03 instead of 0.01", [(part_verdict, dict(agree=0.03))]),
@@ -1193,8 +1287,10 @@ DEFECTS = [
     ("band of the highest reading only", [(part_verdict, dict(readings=["A2bA3b"]))]),
     ("pellet on 10 and 20 cells", [(part_run, dict(ns=(10, 20)))]),
     ("heat capacities 5.0 and 9.0 instead of 6.3 and 7.7", [(part_cp, dict(cps=(5.0, 9.0), tags=("6p3", "7p7")))]),
+    ("T* read 40 K high at both heat capacities", [(part_cp, dict(cps=CP_VARIANTS, tags=("6p3", "7p7"), tstar={P: v_ + 40.0 for P, v_ in TSTAR.items()}))]),
     ("variant inlet 673.15 K", [(part_tin, dict(tins=(673.15, 673.15), tags=("703", "734")))]),
-    ("C2.3 verdict thresholds with FAIL at 0.05", [(c23_claims, dict(agree=0.02, fail=0.05))]),
+    ("thresholds 2 % and 10 % with FAIL at 0.05", [(loose_claims, dict(agree=0.02, fail=0.05))]),
+    ("band of the single printed reading A2b/A3a", [(part_verdict, dict(printed=["A2bA3a"]))]),
     ("base heat capacity 9.0 instead of 7.0 in the bed 3 verdict", [(lambda **kw: base_cp_claims(9.0), {})]),
     ("reference N2 fraction typed as 0.2183", [(lambda **kw: v5_x1_gap(with_d(x1_ref=0.2183)), {})]),
     ("surface rate read at the last cell centre", [(part_v2, dict(face_read=True))]),
@@ -1248,17 +1344,23 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s); total run t
 # ## What the numbers say
 
 # %%
-say("**In the two chosen converters at the base heat capacity, Eq 39 agrees within the <<at:.0%>> tolerance of the paper's pellet-model band at 150, 225 and 300 atm "
-    "for <<a:d>> of <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and <<ai:d>> of the <<ni:d>> beds exclusive to the intercooled converter), is MARGINAL for <<m:d>> and fails (<<ft:.0%>> or more) for the last intercooled bed at 150 and 225 atm, "
-    "where Eq 39 exceeds 1 over the whole bed and undersizes it by <<d1:.1%>> and <<d2:.1%>>, below even the fine-catalyst volume.** (Counts in a chosen family of converters, not a rule: the "
-    "split by $T^*$ above is descriptive, and with $c_p$ = <<c2:.1f>> a third bed, <<l3>>, also FAILs: that bed is I225 b3 (<<t3>>), which is MARGINAL at the base $c_p$ = <<cb:.1f>> (<<mb>>).) "
-    "The failures depend on the chosen bed inlet temperature: with beds 2 to 4 of the intercooled converter entering at <<t1:.2f>> K <<f1:d>> beds fail, and at <<t2:.2f>> K, the coldest reheat of the Figure 2 trajectory as read, "
-    "<<n2:d>> of the <<nt:d>> beds of the intercooled converters at 150 and 225 atm are not AGREE. The thresholds (<<at:.0%>> and <<ft:.0%>>) were fixed in the plan, with the planner's check values known; under page C2.3's thresholds (<<ca:.0%>> and <<cf:.0%>>) the count of FAIL beds is <<c23:d>>. "
+assert CPS["r4_cp7p7_third_fail_is_I225_b3"] and CPS["r4_I225_b3_marginal_base"]       # the third FAIL at the upper variant is I225 b3, MARGINAL at the base value
+say("**In the two chosen converters at the base heat capacity <<cb:.1f>> cal/(mol K), the bed volume with Eq 39 is within <<w:.0%>> of the volume with the paper's pellet model (Eq 37 as printed, the compressibility of Eq 34 taken as 1 or from Eqs 6 to 8) for <<wn:d>> of <<n:d>> distinct beds. "
+    "The last intercooled bed at 150 and 225 atm comes out <<d1:.0%>> and <<d2:.0%>> too small; there Eq 39 is above 1 over the whole bed.** By the page's rule (AGREE within <<at:.0%>> of the band, FAIL at <<ft:.0%>> or more) that is <<a:d>> AGREE, <<m:d>> MARGINAL and <<f:d>> FAIL. "
+    "If Eq 37 with the inerts left out of its numerator, which the paper does not print, is admitted too, the band is wider and the counts are <<a4:d>>, <<m4:d>> and <<f4:d>> (<<aq:d>> of the <<nq:d>> quench beds AGREE). "
+    "With Eq 37 as printed, <<c1:.1f>> cal/(mol K) gives <<ca1:d>>, <<cm1:d>> and <<cf1:d>> and <<c2:.1f>> gives <<ca2:d>>, <<cm2:d>> and <<cf2:d>> (AGREE, MARGINAL, FAIL); with <<c2:.1f>> the four-reading band has a third FAIL, <<l3>>, which is MARGINAL at the base value. "
+    "The failures depend on the chosen bed inlet temperature: with beds 2 to 4 of the intercooled converter entering at <<t1:.2f>> K <<f1:d>> beds fail with Eq 37 as printed (<<f1b:d>> with all four readings), and at <<t2:.2f>> K, the coldest reheat of the Figure 2 trajectory as read, "
+    "<<n2p:d>> of the <<nt:d>> beds of the intercooled converters at 150 and 225 atm are not AGREE with Eq 37 as printed (<<n2:d>> with all four readings). "
+    "The thresholds (<<at:.0%>> and <<ft:.0%>>) were fixed in the plan, with the planner's check values known. With <<la:.0%>> and <<lf:.0%>> in place of them on the bed volume, <<lo:d>> bed fails (I225 b4); "
+    "page C2.3's rule is another one: it is set on the effectiveness factor at a point and counts Eq 39 above 1 as a failure, which holds at every point of both failing beds. "
     "A fixed-design count is all this page can offer; it names no cause for the failures of Eq 39.",
-    t1=TIN_VARIANTS[0], f1=TINS["r4_tin703_fail_total"], t2=TIN_VARIANTS[1], n2=TINS["r4_tin734_nonagree_total"], nt=len(TIN_LABELS), ca=0.02, cf=0.10, c23=M0["r4_c23rule_fail_total"],
-    at=AGREE_TOL, ft=FAIL_TOL, a=R4["r4_agree_total"], n=len(VER), aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER), ai=R4["r4_agree_intercooled"], ni=sum(l.startswith("I") for l in VER),
-    m=R4["r4_marginal_total"], d1=-R4["r4_dist_I150_b4"], d2=-R4["r4_dist_I225_b4"], c2=CP_VARIANTS[1], l3=", ".join(sorted(set(CPS["r4_cp7p7_fail_labels"]) - set(LAST_I))) or "none",
-    t3=CPS["r4_cp7p7_third_fail_is_I225_b3"], cb=CPS["r4_cp_base"], mb=CPS["r4_I225_b3_marginal_base"])
+    cb=CPS["r4_cp_base"], w=BOUND4, wn=R4["r4p_within4_total"], n=len(VER), d1=R4["r4p_under_I150_b4"], d2=R4["r4p_under_I225_b4"], at=AGREE_TOL, ft=FAIL_TOL,
+    a=R4["r4p_agree_total"], m=R4["r4p_marginal_total"], f=R4["r4p_fail_total"], a4=R4["r4_agree_total"], m4=R4["r4_marginal_total"], f4=R4["r4_fail_total"],
+    aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER),
+    c1=CP_VARIANTS[0], ca1=CPS["r4p_cp6p3_agree"], cm1=CPS["r4p_cp6p3_marginal"], cf1=CPS["r4p_cp6p3_fail"], c2=CP_VARIANTS[1], ca2=CPS["r4p_cp7p7_agree"], cm2=CPS["r4p_cp7p7_marginal"], cf2=CPS["r4p_cp7p7_fail"],
+    l3=", ".join(sorted(set(CPS["r4_cp7p7_fail_labels"]) - set(LAST_I))) or "none",
+    t1=TIN_VARIANTS[0], f1=TINS["r4p_tin703_fail_total"], f1b=TINS["r4_tin703_fail_total"], t2=TIN_VARIANTS[1], n2p=TINS["r4p_tin734_nonagree_total"], n2=TINS["r4_tin734_nonagree_total"], nt=len(TIN_LABELS),
+    la=0.02, lf=0.10, lo=M0["r4_loose_fail_total"])
 print(f"run times: check rows (here {T_CHECK:.0f} s), converters and pellet (here {T_RUN:.0f} s), c_p variants (here {T_CP:.0f} s), break table (here {time.time() - T_BREAK:.0f} s)")
 print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids assembled in this process")
 
@@ -1266,7 +1368,7 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # **What the page does not claim.** That it reproduces the paper's converter computations (Figure 4, the Figure 2 trajectory) or agrees with Nielsen's data; anything about
 # Temkin and Pyzhev or Nielsen's converter work, which were not consulted; that the chosen converters are a design, an optimum or a real plant, or that $c_p$ = 7.0 cal/(mol K)
 # is a measured value; a general rule linking $T^*$ to the failure of a bed, or a cause for Eq 39's failure; anything at an ammonia-free inlet; that the paper prints a
-# heat of reaction (it is derived from Eq 2). The Figure 2 trajectory is shown for orientation only, and the paper leaves its feed unspecified.
+# heat of reaction (it is derived from Eq 2). The Figure 2 trajectory is shown for orientation only. The paper says that "in both figures the inlet mixture to the reactor is considered to be an inert-free, stoichiometric mixture of hydrogen and nitrogen" (p. 607); this page's beds carry the reference mixture with 12.7 % inerts (p. 609).
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1280,14 +1382,29 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # %% [markdown]
 # ## Reuse
 #
-# `model.py` holds a converter that knows nothing of ammonia: `adiabatic_line`, `bed_exit(eta_in, T_in, dtad, eta_eq, frac, T_cap)`, `bed_nodes`, `bed_integral(v3, xi, ...)` (the rate and the
-# effectiveness factor are callables of $(T, \eta)$), `quench_step`, `intercool_step`, `flow_fractions` and `converter`. Another multi-bed converter page can pass its own rate, equilibrium and pellet
-# (page D3.6, the SO$_2$ converter, is the intended second user) and set its own `DESIGN`. The ammonia-specific part (`dh0_half_cal`, `dh_real_full_cal`, `dlngamma_dT`,
-# `max_rate_ratio`, `max_rate_temperature`) reads the printed constants of C2.3's `CONSTANTS`. In the base runs the last intercooled beds at 150 and 225 atm failed, and every bed ending above its pressure-specific $T^*$ met the
-# agreement tolerance (a count in the chosen family, not a rule); at the higher heat capacity intercooled bed 3 at 225 atm also failed. Where Eq 39 matters for a bed, solve the pellet
-# (`C2.effectiveness_pellet`) at the quadrature nodes and compare. To adapt: change `DESIGN` (the
+# `model.py` holds bed and mixing functions that know nothing of ammonia: `adiabatic_line`, `bed_exit(eta_in, T_in, dtad, eta_eq, exit_frac, T_cap)`, `bed_nodes`, `bed_integral(v3, xi, ..., factor=2.0)` (the rate and the
+# effectiveness factor are callables of $(T, \eta)$; the default factor 2 is Eq 15, two NH$_3$ per N$_2$: pass `factor=1.0` when your rate is the consumption of the reactant that $\eta$ counts), `quench_step`, `intercool_step` and `flow_fractions`. `converter` is for ammonia only: it takes the temperature rise from `adiabatic_rise`, the ammonia heat of Eqs 2 and 6 to 8.
+# For another reaction, compute your own `dtad` and write the loop over the beds from the functions above. The ammonia-specific part (`dh0_half_cal`, `dh_real_full_cal`, `dlngamma_dT`,
+# `adiabatic_rise`, `converter`, `max_rate_ratio`, `max_rate_temperature`) reads the printed constants of C2.3's `CONSTANTS`.
+
+# %%
+_above1 = sorted(lab for lab in RUN if D.xi39_line_max(RUN[lab]["bed"]["eta_in"], RUN[lab]["bed"]["eta_out"], RUN[lab]["bed"]["T_in"], RUN[lab]["bed"]["dtad"],
+                                                      D.table_row(TABLE, RUN[lab]["P"])) > 1.0)
+assert _above1 == sorted(LAST_I) and len(_above1) == R4["r4_xi39_above1_beds"]
+assert R4["r4_above_Tstar_agree"] == R4["r4_above_Tstar_beds"] and CPS["r4_cp7p7_third_fail_is_I225_b3"]
+_abv = [lab for lab in RUN if TSTAR_GAP[lab] >= 0.0]
+_xlo, _xhi = CPS["r4_cp7p7_I225_b3_xi39_range"]
+say("Before you use Eq 39 for a bed, evaluate it along the bed (`C2.effectiveness_eq39`). In the base runs it is above 1 only in the two beds that fail, the last intercooled beds at 150 and 225 atm; "
+    "at the higher heat capacity intercooled bed 3 at 225 atm fails too, with Eq 39 between <<xlo:.2f>> and <<xhi:.2f>>. Where it comes near or above 1, solve the pellet (`C2.effectiveness_pellet`) at the quadrature nodes and compare. "
+    "An exit temperature above $T^*$ is not a safe test: with the band of all four readings every such bed of the base runs met the <<at:.0%>> tolerance, but with Eq 37 as printed only <<na:d>> of <<nb:d>> did "
+    "(largest distance <<mx:.1%>>), and at the lower heat capacity <<n3:d>> of <<n19:d>> miss it with all four readings too (by up to <<m3:.1%>> of the volume).",
+    xlo=_xlo, xhi=_xhi, at=AGREE_TOL, na=sum(VERP[lab]["cls"] == 0 for lab in _abv), nb=len(_abv), mx=max(abs(VERP[lab]["dist"]) for lab in _abv),
+    n3=CPS["r4_cp6p3_above_Tstar_notagree"], n19=CPS["r4_cp6p3_above_Tstar_beds"], m3=CPS["r4_cp6p3_above_Tstar_max_dist"])
+
+# %% [markdown]
+# To adapt: change `DESIGN` (the
 # paper gives no heat capacity: repeat the verdict at two values), the pressures need a Table I row. Related pages: `C2.3` (the rate law, Eq 39 and the pellet), `B1.1` (`Pellet`),
-# `D3.1` (a nested pellet in a reformer tube, S8 as here), `D3.6` (multi-bed SO$_2$, not built), `C2.5` (adiabatic PFR on printed kinetics).
+# `D3.1` (a nested pellet in a reformer tube, S8 as here), `C2.5` (adiabatic PFR on printed kinetics).
 #
 # ## References
 #
@@ -1305,7 +1422,13 @@ SAYS = {
     "r2_nose_within_reading_error": ["5"], "r1_dH_real_TC": ["-26123"], "r2_Tm_TC": ["749.4"], "r4_undecided_beds": ["0"], "r4_below_Tstar_beds": ["4"],
     "r4_cp_low": ["6.3"], "r4_cp_high": ["7.7"], "r4_cp_base": ["7.0"], "r4_quench_beds_total": ["12"], "r4_agree_tol": ["1%"], "r4_fail_tol": ["5%"],
     "r4_cp7p7_nonlast_fail": ["1"],
+    "r4p_within4_total": ["19"], "r4p_within_tol": ["4%"], "r4p_dist_I150_b4": ["-9.2%"], "r4p_dist_I225_b4": ["-12.8%"], "r4p_under_I150_b4": ["9%"], "r4p_under_I225_b4": ["13%"],
+    "r4p_agree_total": ["9"], "r4p_marginal_total": ["10"], "r4p_fail_total": ["2"],
+    "r4p_cp6p3_agree": ["7"], "r4p_cp6p3_marginal": ["12"], "r4p_cp6p3_fail": ["2"], "r4p_cp7p7_agree": ["7"], "r4p_cp7p7_marginal": ["11"], "r4p_cp7p7_fail": ["3"],
+    "r4p_tin703_fail_total": ["0"], "r4p_tin734_nonagree_total": ["2"], "r4_tin703_fail_total": ["0"], "r4_tin734_nonagree_total": ["0"], "r4_tin_beds_total": ["8"],
+    "r4_loose_fail_total": ["1"], "r4_loose_agree_tol": ["2%"], "r4_loose_fail_tol": ["10%"],
     "r4_above_Tstar_beds": ["17"], "r4_above_Tstar_agree": ["17"], "r4_below_Tstar_agree": ["0"],
+    "r4_xi39_above1_beds": ["2"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:

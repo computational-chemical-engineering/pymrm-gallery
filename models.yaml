@@ -5533,9 +5533,9 @@ models:
     title: "Ammonia synthesis converter (multi-bed, quench/intercooled)"
     description: >
       Dyson and Simon print a rate law, a pellet model and a polynomial effectiveness factor (Eq 39) for
-      ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no converter design. Two chosen four-bed
-      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 sizes the beds
-      within the band of the paper's own pellet model, solved with pymrm at every quadrature node of every bed.
+      ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no bed volumes, feed rate, heat of reaction or heat capacity. Two chosen four-bed
+      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 gives the same bed volumes as
+      the paper's own pellet model (Eq 37 as printed), solved with pymrm at every quadrature node of every bed.
     section: D
     status: published
     page: pages/D3.2-dyson-simon-ammonia-converter/
@@ -5558,15 +5558,15 @@ models:
       container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
       doi: 10.1021/i160028a013
       note: >
-        Read in full from the page images (the document of page C2.3). It prints no converter design, heat of
+        Read in full from the page images (the document of page C2.3). It prints no bed volumes, feed rate, heat of
         reaction or heat capacity: the converters, the heat of reaction (derived from Eq 2) and the heat capacity are the page's choices.
     data: {tier: 4, method: digitised, status: complete}
     note: >
-      Imports page C2.3 (rate law, Eq 39, pellet) and page B1.1 (Pellet). In the chosen converters Eq 39 agrees with
-      the band of the pellet model for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds and fails
-      for 2 <!-- claim: r4_fail_total -->, the last intercooled beds at two pressures. The page does not reproduce the paper's own
+      Imports page C2.3 (rate law, Eq 39, pellet) and page B1.1 (Pellet). In the chosen converters, with Eq 37 as printed, Eq 39 gives the bed volume within 4% <!-- claim: r4p_within_tol --> of the pellet model
+      for 19 <!-- claim: r4p_within4_total --> of 21 <!-- claim: r4_beds_total --> distinct beds and fails
+      for 2 <!-- claim: r4p_fail_total -->, the last intercooled beds at two pressures. The page does not reproduce the paper's own
       converter computations (Figure 4), whose conditions are not printed.
-    related: [C2.3, B1.1, D3.1, D3.6, C2.5, D3.11]
+    related: [C2.3, B1.1, D3.1, C2.5, D3.11]
 
   - id: D3.3
     slug: methanol-quasi-isothermal-tube
