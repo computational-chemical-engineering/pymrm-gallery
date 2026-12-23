@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import D_fsg, Tube, flux_quadrature, fsg_params  # noqa: E402
+from model import D_fsg, Tube, flux_closed_form, flux_quadrature, fsg_params  # noqa: E402
 
 PAGE = HERE.name
 
@@ -26,6 +26,7 @@ def test_tube_against_quadrature():
     dev = abs(sol["flux"] / flux_quadrature(**case)[0] - 1)
     stored = load_claims(PAGE)["flux_pymrm_vs_quadrature"]
     assert abs(dev - stored) <= 1e-6 * stored
+    assert abs(flux_closed_form(**case) / flux_quadrature(**case)[0] - 1) <= 1e-10
     assert sol["spread"] <= 1e-10 * abs(sol["flux"])
 
 

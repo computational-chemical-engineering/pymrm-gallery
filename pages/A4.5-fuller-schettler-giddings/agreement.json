@@ -2,7 +2,7 @@
   "page": "A4.5",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -22,6 +22,23 @@
       "kind": "exact",
       "value": 23,
       "note": "count of the image_corrected column"
+    },
+    "wilke_lee_shared_rows": {
+      "kind": "exact",
+      "value": 18,
+      "note": "ref. 34 in full, three systems each of refs. 6 and 62, air-diphenyl of ref. 18"
+    },
+    "stefan_excess_pct": {
+      "kind": "value",
+      "value": 5.36051565782627,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "thermal_diffusion_coeff": {
+      "kind": "value",
+      "value": 0.33246113017482437,
+      "rtol": 1e-05,
+      "note": "relative flux change per unit alpha_T, first order"
     },
     "ring_delta_min_pp": {
       "kind": "value",
@@ -140,6 +157,13 @@
     "routeB_beyond_are_named": {
       "kind": "exact",
       "value": true
+    },
+    "h2he_phi_share_pct": {
+      "kind": "value",
+      "value": 15.167699435549705,
+      "rtol": 1e-06,
+      "unit": "%",
+      "note": "row 1 of Table III, share of the summed squared printed errors"
     },
     "aggregate_worst_halfunits": {
       "kind": "value",
@@ -290,9 +314,161 @@
       "kind": "exact",
       "value": 2
     },
+    "loco_gap_without_four_pp": {
+      "kind": "value",
+      "value": 0.6977754663973152,
+      "rtol": 0.001,
+      "unit": "pp",
+      "note": "thiophene, methane, HCN and benzene left out of the mean"
+    },
+    "loco_gap_without_four_se_pp": {
+      "kind": "value",
+      "value": 0.17183447391130935,
+      "rtol": 0.001,
+      "unit": "pp"
+    },
+    "loco_top_four_named": {
+      "kind": "exact",
+      "value": true
+    },
+    "loco_min_carriers": {
+      "kind": "exact",
+      "value": 2,
+      "note": "sulphur, the rarest increment"
+    },
+    "loso_held_out_pct": {
+      "kind": "value",
+      "value": 5.66265844998872,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "loso_in_sample_pct": {
+      "kind": "value",
+      "value": 4.346063768938514,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "loso_gap_pp": {
+      "kind": "value",
+      "value": 1.316594681050207,
+      "rtol": 0.001,
+      "unit": "pp",
+      "note": "clustered by binary system"
+    },
+    "loso_gap_se_pp": {
+      "kind": "value",
+      "value": 0.2054113636116984,
+      "rtol": 0.001,
+      "unit": "pp",
+      "note": "clustered by binary system"
+    },
+    "loso_over_10_pct": {
+      "kind": "value",
+      "value": 14.114114114114114,
+      "rtol": 0.001,
+      "unit": "%",
+      "note": "share of held-out points with |error| above 10 %"
+    },
+    "loso_n_points": {
+      "kind": "exact",
+      "value": 333
+    },
+    "loso_n_systems": {
+      "kind": "exact",
+      "value": 149
+    },
+    "loso_simple_held_out_pct": {
+      "kind": "value",
+      "value": 5.579235861127845,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "loso_simple_in_sample_pct": {
+      "kind": "value",
+      "value": 3.753675243311199,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "loso_simple_gap_pp": {
+      "kind": "value",
+      "value": 1.8255606178166466,
+      "rtol": 0.001,
+      "unit": "pp",
+      "note": "clustered by binary system"
+    },
+    "loso_simple_gap_se_pp": {
+      "kind": "value",
+      "value": 0.3455462315946689,
+      "rtol": 0.001,
+      "unit": "pp",
+      "note": "clustered by binary system"
+    },
+    "loso_simple_over_10_pct": {
+      "kind": "value",
+      "value": 12.777777777777777,
+      "rtol": 0.001,
+      "unit": "%",
+      "note": "share of held-out points with |error| above 10 %"
+    },
+    "loso_simple_n_points": {
+      "kind": "exact",
+      "value": 180
+    },
+    "loso_simple_n_systems": {
+      "kind": "exact",
+      "value": 47
+    },
+    "summed_err_min_pct": {
+      "kind": "value",
+      "value": 4.514041465964876,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "summed_err_max_pct": {
+      "kind": "value",
+      "value": 27.146954869781382,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "summed_n_molecules": {
+      "kind": "exact",
+      "value": 9,
+      "note": "with more than one row"
+    },
+    "summed_n_too_high": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 1.2307896727231527,
+      "min_margin": 0.1,
+      "note": "margin: smallest mean signed error, %"
+    },
+    "set1966_mean_err_pct": {
+      "kind": "value",
+      "value": 4.3032836291301075,
+      "rtol": 1e-06,
+      "unit": "%",
+      "note": "recomputed from eq. (4), all rows"
+    },
+    "set1969_mean_err_pct": {
+      "kind": "value",
+      "value": 4.575609041893959,
+      "rtol": 1e-06,
+      "unit": "%",
+      "note": "recomputed from eq. (4), all rows"
+    },
     "exponent_n_series": {
       "kind": "exact",
       "value": 26
+    },
+    "exponent_h2n2_ref47": {
+      "kind": "value",
+      "value": 1.8620606267988413,
+      "rtol": 1e-06
+    },
+    "exponent_h2n2_ref52": {
+      "kind": "value",
+      "value": 1.6896469408292802,
+      "rtol": 1e-06
     },
     "exponent_median": {
       "kind": "value",
@@ -448,7 +624,68 @@
       "note": "discretisation at 400 cells"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "wilke_lee_shared_rows": [
+      "18"
+    ],
+    "n_rows": [
+      "340"
+    ],
+    "h2he_phi_share_pct": [
+      "15"
+    ],
+    "ave_error_pct": [
+      "4.32"
+    ],
+    "loco_in_sample_refit_pct": [
+      "5.04"
+    ],
+    "loco_held_out_pct": [
+      "6.61"
+    ],
+    "loco_gap_without_four_pp": [
+      "0.70"
+    ],
+    "loso_simple_in_sample_pct": [
+      "3.75"
+    ],
+    "loso_simple_held_out_pct": [
+      "5.58"
+    ],
+    "loso_simple_over_10_pct": [
+      "12.8"
+    ],
+    "summed_err_min_pct": [
+      "4.5"
+    ],
+    "summed_err_max_pct": [
+      "27"
+    ],
+    "set1966_mean_err_pct": [
+      "4.30"
+    ],
+    "set1969_mean_err_pct": [
+      "4.58"
+    ],
+    "exponent_h2n2_ref47": [
+      "1.86"
+    ],
+    "exponent_h2n2_ref52": [
+      "1.69"
+    ],
+    "flux_change_b_min_anchor_cold": [
+      "-5.9"
+    ],
+    "flux_change_b_max_anchor_cold": [
+      "+7.3"
+    ],
+    "flux_change_b_min_anchor_mid": [
+      "-0.2"
+    ],
+    "flux_change_b_max_anchor_mid": [
+      "+0.1"
+    ]
+  },
   "breaks": {
     "n_rows": [
       "Table III page 6 not read"
@@ -462,12 +699,15 @@
     "n_rows_inferred": [
       "Table III page 6 not read"
     ],
+    "wilke_lee_shared_rows": [
+      "Table III page 6 not read"
+    ],
     "n_rows_d2": [
       "Table III page 6 not read"
     ],
     "n_hetero_reproduced": [
       "Table I: C 16.5 read as 16.0",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3",
@@ -476,7 +716,7 @@
     "n_rows_irreproducible": [
       "Table I: C 16.5 read as 16.0",
       "Table I: Sigma v(D2) 6.7 read as 7.6",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3",
@@ -485,7 +725,7 @@
     "n_rows_reproduced": [
       "Table I: C 16.5 read as 16.0",
       "Table I: Sigma v(D2) 6.7 read as 7.6",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3",
@@ -494,7 +734,7 @@
     "irreproducible_are_named": [
       "Table I: C 16.5 read as 16.0",
       "Table I: Sigma v(D2) 6.7 read as 7.6",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3",
@@ -503,7 +743,7 @@
     "max_abs_delta_pp": [
       "Table I: C 16.5 read as 16.0",
       "Table I: Sigma v(D2) 6.7 read as 7.6",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3",
@@ -513,7 +753,7 @@
     "median_abs_delta_pp": [
       "Table I: C 16.5 read as 16.0",
       "Table I: Sigma v(D2) 6.7 read as 7.6",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3",
@@ -521,7 +761,7 @@
     ],
     "n_free_rows_failing": [
       "Table I: C 16.5 read as 16.0",
-      "the alternative increments C 15.9, H 2.31, O 6.11, N 4.54 (in no document on disk)",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
       "Sigma v(N2) and Sigma v(O2) swapped",
       "b 1.75 read as 1.749, the paper's unrounded fit",
       "eq. (4) prefactor 1.00e-3 read as 1.01e-3"
@@ -571,39 +811,78 @@
     "loco_held_out_pct": [
       "b 1.75 read as 1.70 in eq. (4) and every refit",
       "held-out compound left in its own fit (in sample by construction)",
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_in_sample_refit_pct": [
       "b 1.75 read as 1.70 in eq. (4) and every refit",
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_in_sample_published_pct": [
       "Table I: C 16.5 read as 16.0",
       "b 1.75 read as 1.70 in eq. (4) and every refit",
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_gap_pp": [
       "b 1.75 read as 1.70 in eq. (4) and every refit",
       "held-out compound left in its own fit (in sample by construction)",
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_gap_se_pp": [
       "b 1.75 read as 1.70 in eq. (4) and every refit",
       "held-out compound left in its own fit (in sample by construction)",
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_gap_t": [
       "held-out compound left in its own fit (in sample by construction)"
     ],
+    "loco_gap_without_four_pp": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out compound left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loco_gap_without_four_se_pp": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out compound left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loco_top_four_named": [
+      "held-out compound left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loco_min_carriers": [
+      "compounds or pairs with a single point skipped"
+    ],
     "loco_n_compounds": [
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_n_points": [
-      "compounds with a single point skipped"
+      "compounds or pairs with a single point skipped"
     ],
     "loco_fits_at_bound": [
       "b 1.75 read as 1.70 in eq. (4) and every refit",
       "held-out compound left in its own fit (in sample by construction)"
+    ],
+    "summed_err_min_pct": [
+      "Table I: C 16.5 read as 16.0",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)",
+      "molecules with a single row admitted to the summed-increment test"
+    ],
+    "summed_err_max_pct": [
+      "Table I: C 16.5 read as 16.0",
+      "C 15.9, H 2.31, O 6.11, N 4.54 (four increments of the 1969 revision)"
+    ],
+    "summed_n_molecules": [
+      "molecules with a single row admitted to the summed-increment test"
+    ],
+    "summed_n_too_high": [
+      "molecules with a single row admitted to the summed-increment test"
+    ],
+    "set1966_mean_err_pct": [
+      "Table I: C 16.5 read as 16.0"
+    ],
+    "set1969_mean_err_pct": [
+      "1969 increments used with the 1966 simple-molecule volumes",
+      "1969 ring term on every heterocycle"
     ],
     "routeB_n_ratios": [
       "series formed without the reference number"
@@ -634,6 +913,14 @@
     "routeB_beyond_are_named": [
       "temperature column read 273.15 K high",
       "identity exponent 1.75 read as 1.70 (route B only)"
+    ],
+    "exponent_h2n2_ref47": [
+      "temperature column read 273.15 K high",
+      "slopes of the printed calculated D in place of the observed (1.75 by construction)"
+    ],
+    "exponent_h2n2_ref52": [
+      "temperature column read 273.15 K high",
+      "slopes of the printed calculated D in place of the observed (1.75 by construction)"
     ],
     "exponent_n_series": [
       "series with three temperatures admitted"
@@ -683,6 +970,9 @@
       "slopes of the printed calculated D in place of the observed (1.75 by construction)",
       "slope standard errors halved"
     ],
+    "h2he_phi_share_pct": [
+      "errors relative to D_calc in place of D_obs"
+    ],
     "ave_error_pct": [
       "printed error column read 3 % high",
       "errors relative to D_calc in place of D_obs"
@@ -723,6 +1013,65 @@
     ],
     "aggregate_input_rounding_halfunits": [
       "printed errors read as rounded to one decimal"
+    ],
+    "loso_held_out_pct": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_in_sample_pct": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_gap_pp": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_gap_se_pp": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_n_points": [
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_n_systems": [
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_over_10_pct": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_held_out_pct": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_in_sample_pct": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_gap_pp": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_gap_se_pp": [
+      "b 1.75 read as 1.70 in eq. (4) and every refit",
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_n_points": [
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_n_systems": [
+      "compounds or pairs with a single point skipped"
+    ],
+    "loso_simple_over_10_pct": [
+      "held-out pair left in its own fit (in sample by construction)",
+      "compounds or pairs with a single point skipped"
     ],
     "flux_pymrm_vs_quadrature": [
       "tube grid 400 cells read as 50",
@@ -822,11 +1171,18 @@
       "outlet Dirichlet replaced by zero flux",
       "face Gamma from the low-z cell (first order)",
       "b 1.75 read as 1.50 in the pymrm route only (one route only)"
+    ],
+    "stefan_excess_pct": [
+      "inlet mole fraction 0.10 read as 0.20 (effects left out)"
+    ],
+    "thermal_diffusion_coeff": [
+      "hot end 600 K read as 450 K",
+      "inlet mole fraction 0.10 read as 0.20 (effects left out)"
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 43,
+    "recorded": 43
   },
   "rows_nan": {
     "flux_grid_order_min": [

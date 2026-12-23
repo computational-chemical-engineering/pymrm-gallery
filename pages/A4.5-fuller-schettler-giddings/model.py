@@ -4,7 +4,7 @@ Eq. (4) of Fuller, Schettler and Giddings (1966) with every published constant i
 one parameter dictionary, the least-squares problem of their eq. (3) for refitting
 the Table I volumes, and steady diffusion of a dilute species through a stagnant
 gas in a tube with a linear wall temperature, solved with pymrm and checked
-against an adaptive quadrature of 1/Gamma.
+against an adaptive quadrature of 1/Gamma and its closed form.
 """
 import numpy as np
 from scipy.integrate import quad
@@ -105,7 +105,9 @@ def D_fsg(A, B, T, par, p=1.0):
     Parameters
     ----------
     A, B : str
-        Species keys as in Table III.
+        Species keys as in Table III. An organic vapour outside the 42 of ``ORG`` needs
+        an entry ``ORG[name] = (formula, aromatic_rings)`` first; without it the
+        lookup raises ``KeyError``.
     T : float or numpy.ndarray
         Temperature, K.
     par : dict
@@ -168,12 +170,23 @@ class VolumeFit:
         d = d / self.D_obs if objective == "relative" else d
         return d if mask is None else d[mask]
 
+    def jac(self, theta, mask=None, b=None, objective="relative"):
+        """Analytic derivative of :meth:`resid` with respect to the volumes."""
+        va, vb = self.MA @ theta, self.MB @ theta
+        root_sum = va**(1 / 3) + vb**(1 / 3)
+        front = -2.0 * self.D(theta, self.par["b"] if b is None else b) / (3.0 * root_sum)
+        front = front / self.D_obs if objective == "relative" else front
+        J = ((front * va**(-2 / 3))[:, None] * self.MA
+             + (front * vb**(-2 / 3))[:, None] * self.MB)
+        return J if mask is None else J[mask]
+
     def fit(self, start=None, mask=None, b=None, objective="relative", tol=1e-14,
-            lower=None):
+            lower=None, analytic_jac=False):
         """Bounded least squares from ``start`` (default: the published volumes).
 
         ``lower`` replaces the lower bounds (default: 1e-3 for every volume, -1e3
-        for the ring increment).
+        for the ring increment). ``analytic_jac`` passes :meth:`jac` to the solver in
+        place of its finite differences; the leave-one-out loops over many fits use it.
 
         Returns
         -------
@@ -181,13 +194,14 @@ class VolumeFit:
             The ``least_squares`` result; ``x`` holds the fitted volumes.
         """
         x0 = self.published if start is None else start
-        return least_squares(self.resid, x0, args=(mask, b, objective),
+        return least_squares(self.resid, x0, jac=self.jac if analytic_jac else "2-point",
+                             args=(mask, b, objective),
                              bounds=(self.lower if lower is None else lower, np.inf),
                              xtol=tol, ftol=tol, gtol=tol)
 
 
 def gamma(T, D_ref, T_ref, b, p=1.0):
-    """c_t D = (p/RT) D_ref (T/T_ref)^b in mol/(cm s)."""
+    """Gamma at temperature T (K), not at position z: c_t D = (p/RT) D_ref (T/T_ref)^b in mol/(cm s)."""
     return (p / (R_GAS * T)) * D_ref * (T / T_ref)**b
 
 
@@ -271,3 +285,14 @@ def flux_quadrature(L, T0, T1, D_ref, T_ref, b, p=1.0, x0=0.10, xL=0.0, epsrel=1
     f = lambda z: 1.0 / gamma(T0 + (T1 - T0) * z / L, D_ref, T_ref, b, p)
     integral, err = quad(f, 0.0, L, epsabs=0.0, epsrel=epsrel, limit=400)
     return (x0 - xL) / integral, err / integral
+
+
+def flux_closed_form(L, T0, T1, D_ref, T_ref, b, p=1.0, x0=0.10, xL=0.0):
+    """Flux of the tube from the elementary integral of 1/Gamma, for b other than 2.
+
+    With T linear in z, the integral of dz/Gamma is
+    R L T_ref^b (T1^(2-b) - T0^(2-b)) / (p D_ref (2 - b) (T1 - T0)).
+    """
+    integral = (R_GAS * L * T_ref**b * (T1**(2 - b) - T0**(2 - b))
+                / (p * D_ref * (2 - b) * (T1 - T0)))
+    return (x0 - xL) / integral
