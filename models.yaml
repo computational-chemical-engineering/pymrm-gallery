@@ -10447,9 +10447,10 @@ models:
     title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
     description: >
       The two-dimensional model of Aillet et al. for a photoreaction in a thin channel: light that fades with
-      depth, laminar flow and diffusion over the depth. In the paper's example at ten times the advised light
-      flux 6.3 points of conversion are lost: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
-      and the rest only because the slow liquid lies at the lit walls. If only the reactant absorbs and the
+      depth, laminar flow and diffusion over the depth. In the paper's example, at ten times the light
+      flux that it advises as the maximum, 6.3 points of conversion are lost against a channel mixed over its
+      depth that receives the same light: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
+      and the rest because the slow liquid lies at the lit walls. If only the reactant absorbs and the
       velocity is even, nothing is lost in this model.
     section: J
     status: published
