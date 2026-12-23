@@ -22,11 +22,12 @@ reference:
   doi: "10.1016/j.fuproc.2021.106772"
   note: >
     Read from the page images: Tables 2 to 5, the text values on pp. 3 to 7 and Figs. 3 and 6 to 9. The paper is
-    experimental and prints no reactor model, rate law or permeation constant. The ceiling, the exit pressure,
-    the reactor model and its closures are the page's own. No PDF and no page image is stored in the repository.
+    experimental and prints no reactor model and no rate law; of the membrane it prints permeances, the one of
+    hydrogen as a lower bound. Its supplementary material was not read. The ceiling, the exit pressure, the
+    reactor model and its closures are the page's own. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 114
+runtime_seconds: 112
 datasets:
   - cechetto2021-table3.csv
   - cechetto2021-table4.csv
@@ -47,8 +48,9 @@ validation:
   - "each claim has a break row that moves it; three identities are labelled structural"
 
 adds: >
-  The reactor solves behind the fits and the two remedies. The headline is arithmetic on printed numbers. For
-  plug flow scipy marching does the same job; the finite-volume form is needed for axial dispersion.
+  The reactor solves behind the fits and the comparisons of remedies. The headline is arithmetic on printed
+  numbers. For plug flow scipy marching does the same job, and for axial dispersion scipy's boundary-value
+  solver; the finite-volume form treats both in one code.
 
 agreement: >
   With complete decomposition, two fitted constants describe the ten recoveries at 450 C within about half a

@@ -28,6 +28,14 @@ def test_reactor_against_marching():
     assert rx.restarts == 0
 
 
+def test_fit_at_another_permeate_pressure():
+    """Synthetic runs with the permeate at 0.5 bar: ``fit`` with ``pp`` returns the constants they were made with."""
+    rx, true = M.Reactor(), M.Closure(Pi=0.400, kc=0.350)
+    runs = [(n, P, q, 1.0, rx.recovery_pt(true, P, q, pp=0.5) / 100) for n, (P, q) in enumerate(((3.5, 0.8), (6.0, 1.4), (10.0, 2.0)))]
+    cl, _ = M.fit(rx, M.Closure(), runs, pp=0.5)
+    assert abs(cl.Pi / true.Pi - 1) < 0.01 and abs(cl.kc / true.kc - 1) < 0.01
+
+
 def test_stored_claim():
     """A stored claim: the exit hydrogen pressure at 2 bar (Table 3)."""
     assert abs(M.p_exit(2.0, 0.988, 0.498) / load_claims(PAGE)["pexit_T3_P2"] - 1) < 1e-9

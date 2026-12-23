@@ -459,7 +459,7 @@
     },
     "c8_support": {
       "kind": "value",
-      "value": 3.2914567555386127,
+      "value": 3.291456755536904,
       "rtol": 0.005
     },
     "c11_share": {
@@ -603,17 +603,17 @@
     },
     "error_support_V_P1_q05": {
       "kind": "value",
-      "value": 3.6873254975443928,
+      "value": 3.6873254975451886,
       "rtol": 0.005
     },
     "error_support_V_P1_q10": {
       "kind": "value",
-      "value": -0.1773667240259158,
+      "value": -0.1773667239810095,
       "rtol": 0.01
     },
     "error_support_V_P3_q05": {
       "kind": "value",
-      "value": 1.132054153732554,
+      "value": 1.132054153731687,
       "rtol": 0.005
     },
     "xeq_dyson_400": {
@@ -776,8 +776,40 @@
     },
     "rms_support": {
       "kind": "value",
-      "value": 0.5363954385904817,
+      "value": 0.5363954385904471,
       "rtol": 0.01
+    },
+    "c9_press_10_max": {
+      "kind": "bound",
+      "value": 0.7216396807759509,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, 1.0 L_N/min, feed pressure doubled minus twice the reactor, the same closures"
+    },
+    "c9_press_10_min": {
+      "kind": "value",
+      "value": -0.784473195222855,
+      "rtol": 0.01
+    },
+    "c9_high_16": {
+      "kind": "value",
+      "value": 1.2864633860507286,
+      "rtol": 0.005
+    },
+    "c9_high_33": {
+      "kind": "value",
+      "value": 2.1840357818029403,
+      "rtol": 0.005
+    },
+    "permeance_sieverts_1e6": {
+      "kind": "value",
+      "value": 1.3608740264835715,
+      "rtol": 0.005
+    },
+    "permeance_linear_1e6": {
+      "kind": "value",
+      "value": 1.3262784853262966,
+      "rtol": 0.005
     },
     "id_hydrogen": {
       "kind": "bound",
@@ -805,29 +837,26 @@
     }
   },
   "quoted": {
+    "gain_3to6": [
+      "13.8"
+    ],
+    "room_T3_P3": [
+      "4.7"
+    ],
+    "gain_2to4": [
+      "36.8"
+    ],
+    "room_T3_P2": [
+      "16.9"
+    ],
     "pexit_T3_P6": [
       "1.07"
     ],
     "pexit_T3_P2": [
       "1.19"
     ],
-    "room_T3_P2": [
-      "16.9"
-    ],
-    "room_T3_P6": [
-      "0.9"
-    ],
-    "gain_2to4": [
-      "36.8"
-    ],
-    "gain_3to6": [
-      "13.8"
-    ],
-    "room_T3_P3": [
-      "4.8"
-    ],
-    "room_T4_q10": [
-      "13.8"
+    "room_T5_400": [
+      "37.3"
     ]
   },
   "breaks": {
@@ -1132,6 +1161,12 @@
       "refit without the permeate pressure in the flux",
       "refit with the normal litre at 20 C"
     ],
+    "permeance_sieverts_1e6": [
+      "refit with the normal litre at 20 C"
+    ],
+    "permeance_linear_1e6": [
+      "refit with the normal litre at 20 C"
+    ],
     "c6_membrane_rms": [
       "one resistance alone with another rate law"
     ],
@@ -1181,6 +1216,18 @@
     "c9_double_max": [
       "b = 0.25, membrane only, counted among the closures that fit",
       "factor 1.5 instead of 2 in both remedies"
+    ],
+    "c9_press_10_max": [
+      "feed pressure doubled at 0.6 instead of 1.0 L_N/min (sensitivity)"
+    ],
+    "c9_press_10_min": [
+      "feed pressure doubled at 0.6 instead of 1.0 L_N/min (sensitivity)"
+    ],
+    "c9_high_16": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
+    ],
+    "c9_high_33": [
+      "recovery at 1.0 L_N/min lowered instead of raised (sensitivity)"
     ],
     "c9_count": [
       "cut at 1.0 instead of 1.2 points"
@@ -1336,7 +1383,7 @@
     ]
   },
   "rows": {
-    "defined": 31,
-    "recorded": 31
+    "defined": 33,
+    "recorded": 33
   }
 }

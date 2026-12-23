@@ -7219,8 +7219,9 @@ models:
       Measured conversions and recoveries of an ammonia-cracking membrane reactor, turned into the hydrogen
       pressure of the leaving gas and compared with the recovery at which that pressure meets the permeate.
       At 450 C and the lowest feed flow, doubling the feed pressure gained more than any better membrane or
-      catalyst could have. A packed-bed model with a family of rate and permeation laws, fitted on some runs
-      and scored on the others, shows where that stops holding, at higher feed flow.
+      catalyst could have added at the lower pressure. At 5 bar and twice the feed flow this advantage of
+      doubling the feed pressure is gone in the page's own packed-bed models, fitted to ten runs with several
+      rate and permeation laws; the paper has no reactor model.
     section: H
     status: planned
     tier: T3
@@ -7235,8 +7236,9 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
     note: >
-      The paper is experimental and prints no reactor model, rate law or permeation constant: those are the
-      page's own, fitted and scored. The permeate is pure hydrogen at one fixed pressure, so there is no
+      The paper is experimental and prints no reactor model and no rate law: those are the page's own, fitted
+      and scored. Of the membrane it prints permeances only. The permeate is pure hydrogen at one fixed
+      pressure, so there is no
       second domain (no S7).
     related: [H1.1, H1.3, H1.4, H1.6, C2.3]
 

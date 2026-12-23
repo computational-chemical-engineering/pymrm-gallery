@@ -502,15 +502,19 @@ def rms(v):
 FREE = {"both": ("Pi", "kc"), "membrane": ("Pi",), "film": ("kc",)}
 
 
-def errors_pt(rx, cl, runs):
-    """Model minus measured recovery, points, for runs (label, P, q, X, R)."""
-    return np.array([rx.recovery_pt(cl, r[1], r[2]) - 100 * r[4] for r in runs])
+def errors_pt(rx, cl, runs, pp=1.0, area=1.0):
+    """Model minus measured recovery, points, for runs (label, P, q, X, R).
+
+    ``pp`` is the permeate pressure (bar) and ``area`` the membrane area over that of the double-sealed
+    membrane of the paper (83.57 cm2), the same for all runs.
+    """
+    return np.array([rx.recovery_pt(cl, r[1], r[2], pp=pp, area=area) - 100 * r[4] for r in runs])
 
 
-def fit(rx, cl, runs, free=None):
+def fit(rx, cl, runs, free=None, pp=1.0, area=1.0):
     """Least-squares fit of the free constants (in log10) to the recoveries.
 
-    The constants in ``cl`` are the start. Returns the fitted closure and its errors in points.
+    The constants in ``cl`` are the start; ``pp`` and ``area`` are passed to ``errors_pt``. Returns the fitted closure and its errors in points.
     """
     free = free or FREE[cl.form]
     x0 = np.log10([getattr(cl, p) for p in free])
@@ -519,7 +523,7 @@ def fit(rx, cl, runs, free=None):
     def build(v):
         return replace(cl, **{p: 10 ** float(x) for p, x in zip(free, v)})
 
-    s = least_squares(lambda v: errors_pt(rx, build(v), runs), x0, diff_step=1e-4, bounds=(low, 2.5),
+    s = least_squares(lambda v: errors_pt(rx, build(v), runs, pp, area), x0, diff_step=1e-4, bounds=(low, 2.5),
                       xtol=1e-6, ftol=1e-8, gtol=1e-8)
     if not s.success:
         raise RuntimeError(s.message)
