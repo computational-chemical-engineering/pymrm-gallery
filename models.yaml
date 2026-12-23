@@ -10013,6 +10013,31 @@ models:
       Read in full from the page images. Every equation, constant and initial value is printed. The difference
       formula of the original program is not; the readings of it differ in the last digits of the printed table.
     related: [J4.8, J4.1, J4.3, J3.18]
+  - id: J4.19
+    slug: pet-hydrolase-half-saturation-constant
+    title: "Arnling Bååth et al. (2022): what the half-saturation constant of a PET hydrolase counts"
+    description: >
+      Conventional and inverse Michaelis-Menten rate laws for two enzymes that hydrolyse solid PET, with the enzyme
+      bound to the surface sites kept in the balance. The page tests whether the constant of the inverse law measures
+      affinity at the published conditions, puts the bound enzyme into the authors' own law for the effect of a
+      surfactant, and compares it with the digitised rates and with rival laws.
+    section: J
+    status: planned
+    tier: T3
+    priority: P2
+    structures: [S10]
+    phases: [liquid-solid]
+    predicts: [initial rate against enzyme dose and PET load, attack site density, enzyme needed for coverage]
+    reference:
+      authors: ["Arnling Bååth, J.", "Jensen, K.", "Borch, K.", "Westh, P.", "Kari, J."]
+      year: 2022
+      container: "JACS Au 2, 1223-1231"
+      doi: 10.1021/jacsau.2c00204
+    pymrm_api: [newton, NumJac, checks.check_jacobian, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378.
+    related: [J4.6, J4.2, J1.1, B3.1]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"
