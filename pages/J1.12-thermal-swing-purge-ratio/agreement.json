@@ -1,0 +1,831 @@
+{
+  "page": "J1.12",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_similarity": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "R(gam) = B R(1) on 50 x 50 cells; tests the algebra"
+    },
+    "c2_route_gap": {
+      "kind": "bound",
+      "value": 0.004694077797960272,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "pymrm extrapolated against route 2, 5 points"
+    },
+    "c3_order": {
+      "kind": "bound",
+      "value": 2.047237885079572,
+      "min": 1.95,
+      "max": 2.15,
+      "basis": "theory",
+      "note": "self-convergence of route 2 at T"
+    },
+    "R_T": {
+      "kind": "value",
+      "value": 2.450997806140819,
+      "rtol": 0.0001
+    },
+    "c5b_floor": {
+      "kind": "bound",
+      "value": 1.1845780882416856,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "R/(B(1 - leak)), three rate laws, 18 runs"
+    },
+    "khot_lo": {
+      "kind": "value",
+      "value": 0.7635824509898097,
+      "rtol": 0.001
+    },
+    "khot_hi": {
+      "kind": "value",
+      "value": 0.8381286152222518,
+      "rtol": 0.001
+    },
+    "film_lo": {
+      "kind": "value",
+      "value": 0.2689799055265168,
+      "rtol": 0.001
+    },
+    "film_hi": {
+      "kind": "value",
+      "value": 0.9392280673820143,
+      "rtol": 0.001
+    },
+    "c6b_spread": {
+      "kind": "bound",
+      "value": 7.288458725440705e-11,
+      "max": 0.001,
+      "basis": "identity",
+      "note": "best bed length for gamma 1, 0.8, 0.5"
+    },
+    "xi_best": {
+      "kind": "value",
+      "value": 17.90688546301103,
+      "rtol": 0.002
+    },
+    "obj_best_08": {
+      "kind": "value",
+      "value": 0.06341775551450961,
+      "rtol": 0.001
+    },
+    "obj_best_05": {
+      "kind": "value",
+      "value": 0.16911401470531953,
+      "rtol": 0.001
+    },
+    "cycle_obj_15": {
+      "kind": "value",
+      "value": 0.018417906521299557,
+      "rtol": 0.001
+    },
+    "cycle_xi_15": {
+      "kind": "value",
+      "value": 30.328007696284853,
+      "rtol": 0.002
+    },
+    "cycle_obj_7.5": {
+      "kind": "value",
+      "value": 0.028185669117557672,
+      "rtol": 0.001
+    },
+    "cycle_xi_7.5": {
+      "kind": "value",
+      "value": 17.90688546383337,
+      "rtol": 0.002
+    },
+    "cycle_obj_3.75": {
+      "kind": "value",
+      "value": 0.03716141583763648,
+      "rtol": 0.001
+    },
+    "cycle_xi_3.75": {
+      "kind": "value",
+      "value": 12.376623863549572,
+      "rtol": 0.002
+    },
+    "c14_rise": {
+      "kind": "bound",
+      "value": 1.3184507234028215,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "maximum of 1/(xi R), next shorter cycle over longer"
+    },
+    "xi_eq_0.8": {
+      "kind": "value",
+      "value": 12.135254915624213,
+      "rtol": 1e-06
+    },
+    "xi_eq_0.2": {
+      "kind": "value",
+      "value": 7.942627457812105,
+      "rtol": 1e-06
+    },
+    "c7_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "closed form against the integral of Eq. 8.15"
+    },
+    "c9_gap": {
+      "kind": "bound",
+      "value": 1.879488698008913e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "closed-form optimum against a bounded search"
+    },
+    "c8_lo": {
+      "kind": "bound",
+      "value": 0.22627906833050235,
+      "min": 0.15,
+      "max": 0.35,
+      "basis": "theory",
+      "note": "first order in 1/k: 0.25"
+    },
+    "c8_hi": {
+      "kind": "bound",
+      "value": 0.26484214707247955,
+      "min": 0.15,
+      "max": 0.35,
+      "basis": "theory",
+      "note": "first order in 1/k: 0.25"
+    },
+    "c5_worst": {
+      "kind": "bound",
+      "value": 0.8129249999999999,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "DIGITISED; lowest vd/va plus reading error over B, worst of 6; a 10 % leak"
+    },
+    "c5_factor_a": {
+      "kind": "value",
+      "value": 1.2939422222222225,
+      "rtol": 1e-06
+    },
+    "c5_from_a": {
+      "kind": "value",
+      "value": 13.75,
+      "rtol": 1e-06
+    },
+    "gain_a": {
+      "kind": "value",
+      "value": 4.615034844807256,
+      "rtol": 1e-06
+    },
+    "gain_raw_a": {
+      "kind": "value",
+      "value": 4.618670438472419,
+      "rtol": 1e-06
+    },
+    "model_gain_a": {
+      "kind": "value",
+      "value": 2.2499999999999996,
+      "rtol": 1e-06
+    },
+    "xi_drawn_a": {
+      "kind": "value",
+      "value": 15.193292682926831,
+      "rtol": 1e-06
+    },
+    "hot7_a": {
+      "kind": "value",
+      "value": 0.2008971860024687,
+      "rtol": 1e-06
+    },
+    "hot8_a": {
+      "kind": "value",
+      "value": 0.20751987878553846,
+      "rtol": 1e-06
+    },
+    "c5_factor_b": {
+      "kind": "value",
+      "value": 2.806833749999999,
+      "rtol": 1e-06
+    },
+    "c5_from_b": {
+      "kind": "value",
+      "value": 9.75,
+      "rtol": 1e-06
+    },
+    "gain_b": {
+      "kind": "value",
+      "value": 29.96809614495606,
+      "rtol": 1e-06
+    },
+    "gain_raw_b": {
+      "kind": "value",
+      "value": 29.96690240452617,
+      "rtol": 1e-06
+    },
+    "model_gain_b": {
+      "kind": "value",
+      "value": 6.000000000000002,
+      "rtol": 1e-06
+    },
+    "xi_drawn_b": {
+      "kind": "value",
+      "value": 14.297837129306963,
+      "rtol": 1e-06
+    },
+    "hot7_b": {
+      "kind": "value",
+      "value": 0.028479977575305168,
+      "rtol": 1e-06
+    },
+    "hot8_b": {
+      "kind": "value",
+      "value": 0.032539435303446516,
+      "rtol": 1e-06
+    },
+    "c5_factor_c": {
+      "kind": "value",
+      "value": 1.8906066666666665,
+      "rtol": 1e-06
+    },
+    "c5_from_c": {
+      "kind": "value",
+      "value": 22.5,
+      "rtol": 1e-06
+    },
+    "gain_c": {
+      "kind": "value",
+      "value": 5.052485836270261,
+      "rtol": 1e-06
+    },
+    "gain_raw_c": {
+      "kind": "value",
+      "value": 5.049902152641879,
+      "rtol": 1e-06
+    },
+    "model_gain_c": {
+      "kind": "value",
+      "value": 2.25,
+      "rtol": 1e-06
+    },
+    "xi_drawn_c": {
+      "kind": "value",
+      "value": 28.474712310221438,
+      "rtol": 1e-06
+    },
+    "hot7_c": {
+      "kind": "value",
+      "value": 0.172480223945146,
+      "rtol": 1e-06
+    },
+    "hot8_c": {
+      "kind": "value",
+      "value": 0.16851698425849213,
+      "rtol": 1e-06
+    },
+    "xi_drawn_iso_08": {
+      "kind": "value",
+      "value": 15.323254081650438,
+      "rtol": 1e-06
+    },
+    "xi_drawn_iso_02": {
+      "kind": "value",
+      "value": 29.984855847100757,
+      "rtol": 1e-06
+    },
+    "c6_margin": {
+      "kind": "bound",
+      "value": 1.367417731794743,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; gain over B^-1.5, smallest of 3"
+    },
+    "c6_margin_raw": {
+      "kind": "bound",
+      "value": 1.3684949447325692,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; the same from the highest points"
+    },
+    "c5_corner_05": {
+      "kind": "bound",
+      "value": 0.6266182084272311,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; gamma 0.5 curves against the smallest B of the label corners"
+    },
+    "c5_corner_08": {
+      "kind": "bound",
+      "value": 1.0997444444444449,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; gamma 0.8 curve: rounding of the labels can lift it over the floor"
+    },
+    "c4_lo": {
+      "kind": "bound",
+      "value": 1.9116977418500538,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED; nearer to 2 than to 1, lowest of 6 medians"
+    },
+    "c4_hi": {
+      "kind": "value",
+      "value": 2.1958963938865446,
+      "rtol": 1e-06
+    },
+    "c4_all_lo": {
+      "kind": "bound",
+      "value": 1.916395630077644,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED; the same over all points"
+    },
+    "gap_7_8_second": {
+      "kind": "value",
+      "value": 0.4528851021000071,
+      "rtol": 1e-06
+    },
+    "gap_7_8": {
+      "kind": "value",
+      "value": 0.9128371507946227,
+      "rtol": 1e-06
+    },
+    "rival_miss": {
+      "kind": "bound",
+      "value": 2.926032266457653,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED; worst miss of the best of four readings"
+    },
+    "rival_clear": {
+      "kind": "bound",
+      "value": 0.7125466551055974,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "DIGITISED; lowest vd/va of Fig. 11.8 over the reading's own floor"
+    },
+    "qs_a": {
+      "kind": "value",
+      "value": 0.888888888888889,
+      "rtol": 1e-06
+    },
+    "qs_b": {
+      "kind": "value",
+      "value": 0.8333333333333335,
+      "rtol": 1e-06
+    },
+    "qs_c": {
+      "kind": "value",
+      "value": 0.5555555555555556,
+      "rtol": 1e-06
+    },
+    "book7_0_lo": {
+      "kind": "value",
+      "value": 0.6395445029548912,
+      "rtol": 0.001
+    },
+    "book7_0_hi": {
+      "kind": "value",
+      "value": 0.8324792522039904,
+      "rtol": 0.001
+    },
+    "book8_0_lo": {
+      "kind": "value",
+      "value": 0.6787174737918398,
+      "rtol": 0.001
+    },
+    "book8_0_hi": {
+      "kind": "value",
+      "value": 0.9291259250744188,
+      "rtol": 0.001
+    },
+    "book7_1_lo": {
+      "kind": "value",
+      "value": 0.38871321746446286,
+      "rtol": 0.001
+    },
+    "book7_1_hi": {
+      "kind": "value",
+      "value": 0.8011472302764602,
+      "rtol": 0.001
+    },
+    "book8_1_lo": {
+      "kind": "value",
+      "value": 0.40696886010373534,
+      "rtol": 0.001
+    },
+    "book8_1_hi": {
+      "kind": "value",
+      "value": 0.886165319714266,
+      "rtol": 0.001
+    },
+    "book7_2_lo": {
+      "kind": "value",
+      "value": 0.9995297806062587,
+      "rtol": 0.001
+    },
+    "book7_2_hi": {
+      "kind": "value",
+      "value": 1.1347666461226005,
+      "rtol": 0.001
+    },
+    "book8_2_lo": {
+      "kind": "value",
+      "value": 1.1333937534919019,
+      "rtol": 0.001
+    },
+    "book8_2_hi": {
+      "kind": "value",
+      "value": 2.019278670766911,
+      "rtol": 0.001
+    },
+    "book7_3_lo": {
+      "kind": "value",
+      "value": 2.1232951571937932,
+      "rtol": 0.001
+    },
+    "book7_3_hi": {
+      "kind": "value",
+      "value": 2.563837442738069,
+      "rtol": 0.001
+    },
+    "book8_3_lo": {
+      "kind": "value",
+      "value": 2.180268536865063,
+      "rtol": 0.001
+    },
+    "book8_3_hi": {
+      "kind": "value",
+      "value": 3.08190580927764,
+      "rtol": 0.001
+    },
+    "fig6_model_psi": {
+      "kind": "value",
+      "value": 0.5404788539533978,
+      "rtol": 0.001
+    },
+    "fig6_model_phi": {
+      "kind": "value",
+      "value": 0.28969849889538934,
+      "rtol": 0.001
+    },
+    "product_lo_0.8": {
+      "kind": "value",
+      "value": 0.9892397276519859,
+      "rtol": 0.001
+    },
+    "product_lo_0.5": {
+      "kind": "value",
+      "value": 0.9842959203304047,
+      "rtol": 0.001
+    },
+    "product_hi_0.8": {
+      "kind": "value",
+      "value": 0.9653606413415926,
+      "rtol": 0.001
+    },
+    "product_hi_0.5": {
+      "kind": "value",
+      "value": 0.9522795874907509,
+      "rtol": 0.001
+    },
+    "cycles_short": {
+      "kind": "value",
+      "value": 49.0,
+      "rtol": 0.03
+    },
+    "cycles_long": {
+      "kind": "value",
+      "value": 165.0,
+      "rtol": 0.03
+    },
+    "balance_identity": {
+      "kind": "bound",
+      "value": 3.6637359812630166e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "holds in the discrete equations for any inputs"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_similarity": [
+      "k twice as large in the hot step (pymrm)",
+      "purge with phi = 0.001 in the hot runs only (pymrm)"
+    ],
+    "c2_route_gap": [
+      "pymrm on 100 cells without extrapolation",
+      "purge with phi = 0.005 in the pymrm route only"
+    ],
+    "c3_order": [
+      "route 2 with backward Euler and upwind"
+    ],
+    "R_T": [
+      "route 2 with backward Euler and upwind",
+      "k 5 % larger in route 2"
+    ],
+    "c5b_floor": [
+      "floor computed with gamma instead of B"
+    ],
+    "khot_lo": [
+      "k 5 instead of 10 times larger when hot"
+    ],
+    "khot_hi": [
+      "k 5 instead of 10 times larger when hot"
+    ],
+    "film_lo": [
+      "film coefficient twice as large when hot"
+    ],
+    "film_hi": [
+      "film coefficient twice as large when hot"
+    ],
+    "c6b_spread": [
+      "best bed length with k ten times larger when hot"
+    ],
+    "xi_best": [
+      "best bed length with k ten times larger when hot"
+    ],
+    "obj_best_08": [
+      "best bed length with k ten times larger when hot"
+    ],
+    "obj_best_05": [
+      "best bed length with k ten times larger when hot"
+    ],
+    "cycle_obj_15": [
+      "objective without its division by tau_c",
+      "best bed lengths with k 1.2 times larger"
+    ],
+    "cycle_xi_15": [
+      "best bed lengths with k 1.2 times larger"
+    ],
+    "cycle_obj_7.5": [
+      "objective without its division by tau_c",
+      "best bed lengths with k 1.2 times larger"
+    ],
+    "cycle_xi_7.5": [
+      "best bed lengths with k 1.2 times larger"
+    ],
+    "cycle_obj_3.75": [
+      "objective without its division by tau_c",
+      "best bed lengths with k 1.2 times larger"
+    ],
+    "cycle_xi_3.75": [
+      "best bed lengths with k 1.2 times larger"
+    ],
+    "c14_rise": [
+      "objective without its division by tau_c"
+    ],
+    "xi_eq_0.8": [
+      "e = 1 - lambda instead of its square root"
+    ],
+    "xi_eq_0.2": [
+      "e = 1 - lambda instead of its square root"
+    ],
+    "c7_gap": [
+      "Eq. 8.15 read with q0/c0 instead of b qs"
+    ],
+    "c9_gap": [
+      "e = 1 - lambda instead of its square root"
+    ],
+    "c8_lo": [
+      "wave slope (1 - lambda psi) not squared"
+    ],
+    "c8_hi": [
+      "wave slope (1 - lambda psi) not squared"
+    ],
+    "c5_worst": [
+      "floor test on the isothermal curves",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low"
+    ],
+    "c5_factor_a": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "c5_from_a": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "gain_a": [
+      "gain set to the model's 1/B",
+      "parabola through the points within 40 %"
+    ],
+    "gain_raw_a": [
+      "gain set to the model's 1/B"
+    ],
+    "model_gain_a": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "xi_drawn_a": [
+      "parabola through the points within 40 %"
+    ],
+    "hot7_a": [
+      "drawn hot curve replaced by B times the isothermal one"
+    ],
+    "hot8_a": [
+      "drawn hot curve replaced by B times the isothermal one"
+    ],
+    "c5_factor_b": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "c5_from_b": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "gain_b": [
+      "gain set to the model's 1/B",
+      "parabola through the points within 40 %"
+    ],
+    "gain_raw_b": [
+      "gain set to the model's 1/B"
+    ],
+    "model_gain_b": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "xi_drawn_b": [
+      "parabola through the points within 40 %"
+    ],
+    "hot7_b": [
+      "drawn hot curve replaced by B times the isothermal one"
+    ],
+    "hot8_b": [
+      "drawn hot curve replaced by B times the isothermal one"
+    ],
+    "c5_factor_c": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "c5_from_c": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "gain_c": [
+      "gain set to the model's 1/B",
+      "parabola through the points within 40 %"
+    ],
+    "gain_raw_c": [
+      "gain set to the model's 1/B"
+    ],
+    "model_gain_c": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "xi_drawn_c": [
+      "parabola through the points within 40 %"
+    ],
+    "hot7_c": [
+      "drawn hot curve replaced by B times the isothermal one"
+    ],
+    "hot8_c": [
+      "drawn hot curve replaced by B times the isothermal one"
+    ],
+    "xi_drawn_iso_08": [
+      "parabola through the points within 40 %"
+    ],
+    "xi_drawn_iso_02": [
+      "parabola through the points within 40 %"
+    ],
+    "c6_margin": [
+      "gain set to the model's 1/B",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "c6_margin_raw": [
+      "gain set to the model's 1/B",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "c5_corner_05": [
+      "ordinate of Fig. 11.8 four times too low"
+    ],
+    "c5_corner_08": [
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "c4_lo": [
+      "drawn hot curve replaced by B times the isothermal one",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "c4_hi": [
+      "drawn hot curve replaced by B times the isothermal one",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "c4_all_lo": [
+      "drawn hot curve replaced by B times the isothermal one",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "gap_7_8_second": [
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "gap_7_8": [
+      "ordinate of Fig. 11.8 four times too low",
+      "ordinate of Fig. 11.8 twice too high"
+    ],
+    "rival_miss": [
+      "drawn hot curve replaced by B times the isothermal one",
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "a reading with the factor B^2"
+    ],
+    "rival_clear": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3",
+      "ordinate of Fig. 11.8 four times too low",
+      "a reading with the factor B^2"
+    ],
+    "qs_a": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "qs_b": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "qs_c": [
+      "labels gamma 0.8, 0.5 read as 0.6, 0.3"
+    ],
+    "book7_0_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_0_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_0_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_0_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_1_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_1_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_1_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_1_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_2_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_2_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_2_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_2_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_3_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book7_3_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_3_lo": [
+      "k 1.4 times larger in both steps"
+    ],
+    "book8_3_hi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "fig6_model_psi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "fig6_model_phi": [
+      "k 1.4 times larger in both steps"
+    ],
+    "product_lo_0.8": [
+      "purge with phi = 0.003 and 0.006 instead of 0.002 and 0.005"
+    ],
+    "product_lo_0.5": [
+      "purge with phi = 0.003 and 0.006 instead of 0.002 and 0.005"
+    ],
+    "product_hi_0.8": [
+      "purge with phi = 0.003 and 0.006 instead of 0.002 and 0.005"
+    ],
+    "product_hi_0.5": [
+      "purge with phi = 0.003 and 0.006 instead of 0.002 and 0.005"
+    ],
+    "cycles_short": [
+      "cycles stopped when the profile returns within 1e-6"
+    ],
+    "cycles_long": [
+      "cycles stopped when the profile returns within 1e-6"
+    ]
+  },
+  "rows": {
+    "defined": 26,
+    "recorded": 26
+  }
+}
