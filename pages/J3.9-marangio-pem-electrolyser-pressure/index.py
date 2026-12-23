@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
-# description: "A 12-cell PEM electrolyser with up to 7 MPa at the cathode: at 1 A/cm2, with undiluted hydrogen and a near-atmospheric anode, most of the reported voltage penalty is not the Nernst term, and the one measured curve at 7 MPa that the paper shows does not identify the loss that carries it. A water balance over the membrane, with liquid water at the anode face and no water supply at the cathode, keeps the membrane fully wet while water leaves at the cathode. With the printed permeability that is so at 1 MPa above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C."
+# description: "A 12-cell PEM electrolyser with up to 7 MPa at the cathode: at 1 A/cm2, with undiluted hydrogen and a near-atmospheric anode, most of the reported voltage penalty is not the Nernst term, and the one measured curve at 7 MPa that the paper shows does not identify the loss that carries it. A water balance over the membrane, with liquid water at the anode face and no water supply at the cathode, keeps the membrane fully wet while water leaves at the cathode. With the printed permeability, viscosity and drag that is so at 1 MPa above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C."
 # categories: [sec:J, struct:S3, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-22
 # ---
@@ -31,15 +31,16 @@
 # voltage consists of: how much is thermodynamic, in which loss the paper's own fits put the rest, whether
 # the measured curves can tell, and whether drying of the membrane can explain it.
 #
-# **At 1 A/cm², raising the cathode of the 12-cell stack of Marangio, Santarelli and Cali (2009) from 1 to 7 MPa costs
-# 130 mV at 40 °C and 100 mV at 55 °C on the paper's fitted curves, and most of that is not thermodynamic: the Nernst term
-# is 26 and 28 mV if water does not dilute the hydrogen and the anode stays near atmospheric pressure.** In those fitted
-# curves the ohmic loss leads at 40 °C and the cathode loss at 55 °C, the latter by one test at 1 MPa. The one measured
-# curve at 7 MPa that the paper shows (40 °C) does not settle which loss carries the rest: whether a fit with or without a
-# cathode loss is the better one changes with a single point near zero current. Drying of the membrane is neither shown nor
-# excluded: in the page's water balance, with liquid water at the anode face, it adds no voltage while water leaves at the
-# cathode, but with the permeability that the paper takes from the literature, water would flow back to the anode
-# throughout that 7 MPa test.
+# **At 1 A/cm², raising the hydrogen side (cathode) of the 12-cell electrolyser stack of Marangio, Santarelli and
+# Cali (2009) from 1 to 7 MPa raises the voltage per cell by 130 mV at 40 °C and 100 mV at 55 °C on the paper's
+# fitted curves, and most of that is not thermodynamic: the Nernst term is 26 and 28 mV if water does not dilute the
+# hydrogen and the anode stays near atmospheric pressure.** In those fitted curves the ohmic loss leads at 40 °C and
+# the cathode loss at 55 °C, the latter only because of one test, at 1 MPa. The one measured curve at 7 MPa that the
+# paper shows (40 °C) does not settle which loss carries the rest: whether a fit with or without a cathode loss is
+# the better one changes with a single point near zero current. Drying of the membrane is neither shown nor
+# excluded: in the page's water balance, with liquid water at the anode face, it adds no voltage while water leaves
+# at the cathode, but with the permeability that the paper takes from the literature, pressure would push water back
+# faster than the current drags it to the cathode, throughout that 7 MPa test.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -112,7 +113,7 @@ def say(text, **v):
 # pressure" with some exceptions at low pressure (p. 1157); the paper expects a higher voltage because the cathode pressure
 # "opposes the movement of the H+ ions", and names slower charge transfer under counter-pressure as one of two opposite
 # effects at the cathode (p. 1157); the membrane is taken as fully hydrated (p. 1152); a numerical model should replace
-# the "analytical 0D model" (p. 1158). So an ohmic and a cathode part of the penalty are what the paper itself suggests; the page puts
+# the "analytical 0D model" (p. 1158). So the paper itself points to an ohmic part of the penalty and leaves a cathode part open; the page puts
 # numbers on these remarks.
 
 # %% [markdown]
@@ -180,7 +181,7 @@ def say(text, **v):
 #
 # **Printed:** $C_{H^+}$ 1000 mol/m³, $D_w$ 1.28e-10 m²/s, $K_{darcy}$ 1.58e-18 m², $K_e$ 1.13e-19 m², $n_d$ 7,
 # $\rho$ 1000 kg/m³, $\mu$ 1.1e-3 Pa s, $F$ 96485 C/mol (p. 1144). $K_{darcy}$ and $D_w$ are
-# literature values (p. 1147). $K_{darcy}$ comes from Bernardi and Verbrugge (1991, Table 3), who list it for Nafion 117 at 80 °C; the
+# literature values (p. 1147). $K_{darcy}$ comes from Bernardi and Verbrugge (1991, Table 3), who list it for Nafion 117 at 80 °C (credited there to Fales et al., 1986); the
 # paper reports no measurement of it on its own membrane. The paper lists 0.27 as a literature value of $n_d$ and
 # uses 7 because "a huge amount of water was transported to the cathodic side" (p. 1147); it does not say at
 # which pressure this was seen.
@@ -307,7 +308,7 @@ say("| 1 to 7 MPa, 1 A/cm² | 40 °C | 55 °C |\n|---|---|---|\n| reported step 
     "The step is more than three times the Nernst term at both temperatures (threshold 3, applied at the low rounding corner). The Nernst share is "
     "<<s4:.0f>> and <<s5:.0f>> %, so more than half of the step is not thermodynamic, under the two assumptions below. That $2F\\Delta E$ equals the ideal isothermal work is an identity (it holds to below $10^{-12}$); it says nothing about a real compressor. "
     "\n\n**The 130 and 100 mV are steps between fitted curves.** At 40 °C and 7 MPa the measured points lie <<gap:.0f>> mV below the fitted curve at 1 A/cm² (interpolated), which gives a step of "
-    "<<ms:.0f>> mV and a ratio of <<mr:.1f>> (<<bl:.1f>> to <<bh:.1f>> over the drawn bars at 7 MPa, about <<hb:.0f>> mV each way, which the paper does not define; the Nernst share is then <<sl:.0f>> to <<sh:.0f>> %). At 55 °C and 7 MPa no points are shown; a misfit of 20 mV there would give a ratio of <<m5:.1f>>. Under those assumptions \"more than half\" survives both, \"more than three times\" does not."
+    "<<ms:.0f>> mV and a ratio of <<mr:.1f>> (<<bl:.1f>> to <<bh:.1f>> over the bars at 7 MPa, interpolated to about <<hb:.0f>> mV each way between a long bar at 0.98 and a short one at 1.08 A/cm²; the paper does not define them; the Nernst share is then <<sl:.0f>> to <<sh:.0f>> %). At 55 °C and 7 MPa no points are shown; a misfit of 20 mV there would give a ratio of <<m5:.1f>>. Under those assumptions \"more than half\" survives both, \"more than three times\" does not."
     "\n\n**Two assumptions.** The paper's Eq. 37 counts liquid water in the hydrogen mole fraction. If that fraction rose from 1/<<y:.0f>> (its value for $n_d$ = <<nd:g>> without back flow) to 1, the term would be "
     "<<y4:.0f>> and <<y5:.0f>> mV: <<ys4:.0f>> % of the step at 40 °C, but <<ys5:.0f>> % at 55 °C. The verdict therefore assumes that hydrogen gas is not diluted by liquid water, so that its pressure is close to the cathode pressure. "
     "It also assumes an anode near atmospheric pressure; if the oxygen pressure rose by the same factor, the Nernst share would be <<bs4:.0f>> and <<bs5:.0f>> %, still less than half.",
@@ -537,7 +538,7 @@ plt.show()
 _eq = [B["inv"][k]["r"] * (1 - 1e6 * C0.dm / d) for k, d in B["dm"].items()]      # r minus delta_m/sigma_m with the nominal thickness
 say("The <<n:d>> values of $D_{H^+}$ in Fig. 20 give conductivities that Eq. 63 assigns to a water content of <<a:.2f>> to <<b:.2f>>. The paper assumes 14 to 25 for this membrane, in liquid water (p. 1152). "
     "Equation 63 was fitted to Nafion 117; the paper names this as a reason to prefer Eq. 62 for its Nafion 110 (p. 1152). The lines of Eq. 62 in Fig. 13 correspond to 4.5e-9 m²/s if $C_{H^+}$ is 1200 mol/m³ "
-    "(the page's reading; Fig. 13 prints neither value), about three to four times the fitted diffusivities. So $r$ is larger than the resistance of a hydrated membrane by Eq. 63 "
+    "(the page's reading; Fig. 13 prints neither value; both are the values of Bernardi and Verbrugge, 1991, Table 3), about three to four times the fitted diffusivities. So $r$ is larger than the resistance of a hydrated membrane by Eq. 63 "
     "(at 40 °C <<r1:.3f>> Ω cm² for $\\lambda$ = 14, against <<r2:.3f>> fitted for test B). In the paper $r$ also contains the electrode and plate resistances (p. 1155), "
     "but its $D_{H^+}$ and the nominal 254 µm leave only <<e0:.3f>> to <<e1:.3f>> Ω cm² for them on the curves of R2. The page does not say what the rest is.",
     e0=min(_eq), e1=max(_eq),
