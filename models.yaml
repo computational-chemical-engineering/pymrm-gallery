@@ -4532,7 +4532,7 @@ models:
       activation energies of I1.2 (Oh and Cavendish) are checked to be these,
       unit-converted at face value.
     page: pages/C2.13-voltz-co-propylene-oxidation/
-    related: [I1.2, C1.1, C2.1, C2.10]
+    related: [I1.2, C1.1, C2.1, C2.10, C2.15]
 
   - id: C2.15
     slug: stansch-oxidative-coupling-methane
@@ -4631,7 +4631,7 @@ models:
       nor refitted. D3.5 (same source) loads the combustion-rate
       factor F_fig6 from this page with load_claims.
     page: pages/C2.11-borman-westerterp-eo-selectivity/
-    related: [D3.5, C2.10, C2.1, C2.13, C1.1]
+    related: [D3.5, C2.10, C2.1, C2.13, C2.15, C1.1]
   - id: C2.9
     slug: broderick-gates-dbt-hds
     title: "Broderick and Gates (1981): DBT hydrodesulfurisation, does the selectivity follow from the paper's own rates?"
