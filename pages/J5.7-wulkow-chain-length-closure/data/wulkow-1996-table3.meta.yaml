@@ -1,0 +1,37 @@
+dataset_id: wulkow-1996-table3
+title: "Table 3 of Wulkow (1996): averages of the five runs, as printed"
+status: complete
+
+source:
+  authors: ["Wulkow, M."]
+  year: 1996
+  title: "The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods"
+  container: "Macromolecular Theory and Simulations 5, 393-416"
+  doi: "10.1002/mats.1996.040050303"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF
+    and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Tab. 3, journal page 413 (PDF page 21)"
+  tool: "poppler pdftoppm at 400 ppi, page image"
+  procedure: >
+    Every cell read from the image at 400 ppi. The label k_t*(1 - X_M) of the gel-effect row is as printed; the text on p. 412 prints k_t = k_t,0 exp(-X_M).
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: "as printed (last digit)"
+  completeness: "5 rows, all columns"
+
+conditions: >
+  I(0) = 0.01, M(0) = 10, t = 150000 s; constants on p. 412. D is the printed P_w/P_n.
+
+columns:
+  - {name: example, unit: "-", description: "row name as printed"}
+  - {name: k_sr, unit: "-", description: "termination law as printed"}
+  - {name: kl, unit: "as printed", description: "transfer-to-polymer constant"}
+  - {name: Pn, unit: "-", description: "number-average degree of polymerisation"}
+  - {name: Pw, unit: "-", description: "weight-average degree of polymerisation"}
+  - {name: D, unit: "-", description: "P_w/P_n as printed"}
+  - {name: variables_hp, unit: "-", description: "internal variables of the h-p method for both distributions"}

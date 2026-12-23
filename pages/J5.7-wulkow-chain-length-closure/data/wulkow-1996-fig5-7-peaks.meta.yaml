@@ -1,0 +1,35 @@
+dataset_id: wulkow-1996-fig5-7-peaks
+title: "Peak heights of the distributions of Figs. 5 to 7 of Wulkow (1996), DIGITISED"
+status: complete
+
+source:
+  authors: ["Wulkow, M."]
+  year: 1996
+  title: "The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods"
+  container: "Macromolecular Theory and Simulations 5, 393-416"
+  doi: "10.1002/mats.1996.040050303"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF
+    and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Figs. 5 and 6 (page 413), Fig. 7 (page 414)"
+  tool: "poppler pdftoppm at 400 ppi, page image; the planner's digitiser script in the private notes folder"
+  resolution: "400 ppi"
+  procedure: >
+    Ordinate calibrated on the labelled ticks 0 and 3.0 (about 186 px per unit). Peak = highest dark run of the line; the dotted lines leave gaps, so their peaks are the highest dot. The ordinate is D_s s^2 (text p. 412: "D_s . s . s"), in the concentration unit of M(0).
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: "about 0.02 (solid lines), 0.03 (dotted lines)"
+  completeness: "the two peaks of each of the three figures"
+
+conditions: >
+  End of the batch, t = 150000 s. Fig. 7 was first read before any peak was computed (1.745 and 2.622); Figs. 5 and 6 after.
+
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: line, unit: "-", description: "line style"}
+  - {name: run, unit: "-", description: "row of Table 3"}
+  - {name: peak_s2D, unit: "as M(0)", description: "largest value of s^2 D_s"}
