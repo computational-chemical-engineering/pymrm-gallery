@@ -9538,8 +9538,8 @@ models:
     description: >
       Mazzotti, Storti and Morbidelli's 1997 design theory treats a simulated moving bed as the equivalent true moving bed.
       This page solves the switched bed itself, fixed columns in a ring whose ports jump one column per switch, at cyclic
-      steady state, and counts what the jumps cost in mixed tanks: how many tanks per section a moving bed needs for the
-      same purities, for the paper's four printed runs and for one to ten columns per section. A second part sets this cost
+      steady state, and counts what the jumps cost in mixed tanks: how many tanks per section a ring with one-tank port jumps
+      needs for the same purities, for the paper's four printed runs and for one to ten columns per section. A second part sets this cost
       beside the distance between the equilibrium theory and the printed purities, and says what the four runs can and
       cannot decide.
     section: I
@@ -9551,8 +9551,8 @@ models:
     # prints a reactive case, and the switched bed is a periodic transient, which adds S4.
     phases: [liquid-solid]
     predicts:
-      - extract and raffinate purity of a switched four-section unit at cyclic steady state, against a true moving bed
-        with the same dispersion
+      - extract and raffinate purity of a switched four-section unit at cyclic steady state, against a ring
+        with one-tank port jumps and a moving bed with Fickian dispersion
       - the cost of switching as a share of the tanks, against tanks per column and columns per section
       - equilibrium purities outside the complete-separation region for a Langmuir isotherm with an inert desorbent
       - the swing of the product concentrations within one switch period
@@ -9571,9 +9571,10 @@ models:
         note: "Not on disk; the 1997 paper takes run X of Table 2 from it."
     data: {tier: 2, method: table}
     note: >
-      The process is Broughton and Gerhold's (US Patent 2,985,589, 1961), which is quoted but prints no isotherm or
-      capacity to model. Plate counts, extra-column volume and the layout of the second unit are not printed; the page
-      varies the plate count and a common shift and compares three layouts. Mixed tanks stand for plates and are CHOSEN.
+      The process is Broughton and Gerhold's (US Patent 2,985,589, 1961), which is quoted but prints no isotherm
+      to model. Plate counts, extra-column volume and the layout of the second unit are not printed; the flow rates
+      follow from Eq. 7 with the printed ratios, column volumes and switch times. The page varies the plate count and a
+      common shift and compares three layouts. Mixed tanks stand for plates and are CHOSEN.
     related: [J1.13, J1.9, J1.11, I1.7, J1.10, A2.4]
 
   - id: H1.3

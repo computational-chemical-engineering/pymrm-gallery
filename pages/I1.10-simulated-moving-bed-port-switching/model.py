@@ -342,7 +342,7 @@ class SwitchedRing:
 
         def ports(v):
             return np.array([v[self.iE:self.iE + 2], v[self.iR:self.iR + 2]])
-        Y = None
+        Y, before = None, c                                      # both stages start from linear extrapolation in time
         for _ in range(self.nt):
             if euler:
                 c2 = self._stage(w + a * self.b, c, a)
@@ -351,8 +351,8 @@ class SwitchedRing:
                 if sensitivity:
                     Y = sla.splu(self._matrix(dn, a)).solve(X)
             else:
-                c1 = self._stage(w + a * self.b, c, a)
-                c2 = self._stage(w - (dt - a) * (self.A @ c1) + dt * self.b, c1, a)
+                c1 = self._stage(w + a * self.b, c + GAMMA * (c - before), a)
+                c2 = self._stage(w - (dt - a) * (self.A @ c1) + dt * self.b, c + (c1 - c) / GAMMA, a)
                 total += dt * ports(c2) if self.mean == "second" else (dt - a) * ports(c1) + a * ports(c2)
                 w, dn = self.content(c2)
                 if sensitivity:
@@ -360,7 +360,7 @@ class SwitchedRing:
                     Y = sla.splu(self._matrix(dn, a)).solve(X - (dt - a) * (self.A @ Y1))
             if sensitivity:
                 X = self._matrix(dn, 0.0) @ Y
-            c = c2
+            before, c = c, c2
             series.append(ports(c))
         k = 2 * self.NP
         return (np.roll(c, -k), total, np.array(series), None if Y is None else np.roll(Y, -k, axis=0), c)
@@ -404,7 +404,7 @@ class SwitchedRing:
         if coarse is self:
             c, Y = self._newton(c, tol)
         else:
-            c, Y = coarse._newton(c, 1e-4)
+            c, Y = coarse._newton(c, 1e-3)
             J = np.eye(2 * self.M) - Y
             r = newton(lambda c: (c - self.switch(c)[0], J), c, tol=tol * self.case.cT, maxfev=60,
                        bounds=(0.0, np.inf))
@@ -514,19 +514,68 @@ def balance_moving_bed(case, z):
 
 
 # ---------------------------------------------------------------------------------------------------------
+# The cascade of equilibrium stages
+# ---------------------------------------------------------------------------------------------------------
+
+def stage_cascade(case, N, c0, feed_late=0):
+    """True moving bed as a countercurrent cascade of ``N`` equilibrium stages per section.
+
+    Stage k: ``in_k c[k-1] + n(c[k+1]) + feed = m_k c[k] + n(c[k])``. The liquid ratio ``m_j`` runs down the ring,
+    the loading runs the other way. A stage that follows an outlet receives what the outlet leaves; desorbent
+    and feed add liquid.
+
+    Parameters
+    ----------
+    c0 : ndarray, shape (4 N, 2)
+        Start of the iteration.
+    feed_late : int
+        Stages by which the feed enters after the first stage of section 3 (a defect).
+
+    Returns
+    -------
+    P : ndarray
+        Extract and raffinate purity (%).
+    balance : float
+        Largest relative error of the overall balance of the two components.
+    """
+    M, m = 4 * N, np.array(case.m)
+    own = np.repeat(m, N)
+    from_above = own.copy()
+    from_above[::N] = np.minimum(np.roll(m, 1), m)
+    if feed_late:                                                # the feed liquid joins later: section 2 runs on
+        own[2 * N:2 * N + feed_late] = from_above[2 * N + 1:2 * N + feed_late + 1] = m[1]
+    one = np.ones(M)                                             # offsets M - 1 and 1 - M close the ring
+    liquid = sp.diags_array([-own, from_above[1:], from_above[:1]], offsets=[0, -1, M - 1], format="csc")
+    solid = sp.diags_array([-one, one[1:], one[:1]], offsets=[0, 1, 1 - M], format="csc")
+    pair = sp.eye_array(2, format="csc")
+    L, G = sp.kron(liquid, pair, format="csc"), sp.kron(solid, pair, format="csc")
+    feed = np.zeros((M, 2))
+    feed[2 * N + feed_late] = (m[2] - m[1]) * np.array(case.cF)
+
+    def balances(c):
+        n, dn = loading(case, c.reshape(M, 2))
+        return L @ c.ravel() + G @ n.ravel() + feed.ravel(), L + G @ block_diagonal(dn)
+    scale = max(case.cF)
+    c = root_of(newton(balances, c0.ravel(), tol=1e-11 * scale, maxfev=60, stagnation=True), scale).reshape(M, 2)
+    E, R = c[N - 1], c[3 * N - 1]
+    error = ((m[0] - m[1]) * E + (m[2] - m[3]) * R) / ((m[2] - m[1]) * np.array(case.cF)) - 1.0
+    return purities(E, R), float(np.abs(error).max())
+
+
+# ---------------------------------------------------------------------------------------------------------
 # A cache of solves, and the equivalent number of tanks
 # ---------------------------------------------------------------------------------------------------------
 
-def steps(S):
-    """Steps per period for S columns per section: ``steps * S`` is 120 (rounded up, at least 2 steps)."""
-    return max(2, int(np.ceil(120 / S)))
+def steps(S, product=120):
+    """Steps per period for S columns per section: ``steps * S`` is ``product`` (rounded up, at least 2 steps)."""
+    return max(2, int(np.ceil(product / S)))
 
 
 class Lab:
     """Solves each ring and each moving bed once per run of the page and keeps the results."""
 
     def __init__(self):
-        self._beds, self._z, self._rings = {}, {}, {}
+        self._beds, self._z, self._rings, self._stages = {}, {}, {}, {}
         self.worst_balance = 0.0
 
     def grid(self, N):
@@ -557,24 +606,38 @@ class Lab:
         self._z[case, P, N] = (p, z)
         return z
 
-    def ring(self, case, S, NP, nt=None, **defect):
-        """Cyclic steady state of a switched ring; ``nt`` defaults to ``steps * S = 120``."""
+    def ring(self, case, S, NP, nt=None, start=None, **defect):
+        """Cyclic steady state of a switched ring; ``nt`` defaults to ``steps * S = 120``.
+
+        The iteration starts from the moving-bed profile, or from ``start``, shape (tanks, 2). The state does not
+        depend on it.
+        """
         layout = (S,) * 4 if np.isscalar(S) else tuple(S)
         nt = steps(min(layout) if np.isscalar(S) else 3) if nt is None else nt
         key = (case, layout, NP, nt, tuple(sorted(defect.items())))
         if key not in self._rings:
             counts = np.array(layout) * NP
             P = int(round(counts.mean()))
-            c0 = self.grid(240).tanks(self.bed(case, min(P, 240))[1], counts)
+            c0 = self.grid(240).tanks(self.bed(case, min(P, 240))[1], counts) if start is None else start
             r = SwitchedRing(case, layout, NP, nt, **defect).solve(c0)
             if not defect:
                 self.worst_balance = max(self.worst_balance, r["balance"])
             self._rings[key] = r
         return self._rings[key]
 
-    def fine(self, case, P):
+    def fine(self, case, P, product=120):
         """Purities of the ring whose ports jump one tank at a time (S = P, one tank per column)."""
-        return self.ring(case, P, 1)["P"]
+        return self.ring(case, P, 1, nt=steps(P, product))["P"]
+
+    def stages(self, case, N, feed_late=0):
+        """Purities of the cascade of N equilibrium stages per section, started from the moving-bed profile."""
+        if (case, N, feed_late) not in self._stages:
+            c0 = self.grid(240).tanks(self.bed(case, min(N, 240))[1], np.full(4, N))
+            p, error = stage_cascade(case, N, c0, feed_late)
+            if not feed_late:
+                self.worst_balance = max(self.worst_balance, error)
+            self._stages[case, N, feed_late] = p
+        return self._stages[case, N, feed_late]
 
     def equivalent(self, case, target, k, P_own, reference=None, step=None):
         """Tanks per section at which the reference gives the purity ``target``.
@@ -676,6 +739,20 @@ def study_equilibrium_corners(runs):
 def bed_reference(lab):
     """The Fickian moving bed as reference for :meth:`Lab.equivalent`."""
     return lambda case, P: lab.bed(case, P)[0]
+
+
+def fine_reference(lab, product):
+    """The finest port motion with ``steps * S = product`` as reference for :meth:`Lab.equivalent`."""
+    return lambda case, P: lab.fine(case, P, product)
+
+
+def stage_equivalents(lab, case, S, NP, start=130, **defect):
+    """Equilibrium stages per section with which the cascade gives the purities of one ring, (E, R).
+
+    ``nan`` where the cascade does not reach the purity over 4 to ``start`` stages.
+    """
+    p = lab.ring(case, S, NP)["P"]
+    return np.array([lab.equivalent(case, p[k], k, start, lambda c, N: lab.stages(c, N, **defect), step=10) for k in (0, 1)])
 
 
 def cost(lab, case, S, NP, reference=None, **defect):

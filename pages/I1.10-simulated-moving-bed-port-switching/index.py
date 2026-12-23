@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
-# description: "Mazzotti, Storti and Morbidelli (1997) design simulated moving beds as true moving beds. The page solves the switched ring of columns itself at cyclic steady state and counts how many mixed tanks per section the port jumps cost, for the paper's four printed runs and for one to ten columns per section."
+# description: "Mazzotti, Storti and Morbidelli (1997) design simulated moving beds as true moving beds. The page solves the switched ring of columns itself at cyclic steady state and counts how many mixed tanks per section a ring with one-tank port jumps needs for the same purities, for the paper's four printed runs and for one to ten columns per section."
 # categories: [sec:I, struct:S4, struct:S5, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-22
 # ---
@@ -26,25 +26,20 @@
 #
 # **Catalog ID:** `I1.10` · **Structures:** `S4`, `S5`, `S7` · **Tier:** T1
 #
-# A simulated moving bed (SMB) separates two components continuously in a ring of fixed columns. The solid does
-# not move: every switch period the inlet and outlet ports jump one column in the direction of the flow. Mazzotti,
-# Storti and Morbidelli (1997) design such units as the equivalent true moving bed, in which the solid does move.
-# This page solves the switched ring itself and counts what the jumps cost. It counts in **tanks**: a tank is a
-# perfectly mixed cell whose liquid is in equilibrium with its solid, and a column is a row of tanks. The number of
-# tanks stands for the plate count, which the paper does not print, so it is CHOSEN here. The measure is the share
-# of its tanks that a unit keeps: the number of tanks per section with which a ring whose ports jump one tank at a
-# time (the finest port motion possible with these tanks) gives the same purity, divided by the unit's own number.
-# The loss in purity points is printed beside it, but it depends on how close a run is to complete separation; the
-# share depends on that much less.
+# A simulated moving bed separates two components in a ring of fixed columns whose ports jump one column per switch,
+# imitating a solid that moves. **In a model of the four runs printed by Mazzotti, Storti and Morbidelli (1997), with
+# three columns per section and 20 mixed tanks per column (CHOSEN: the paper prints no plate count), the jumps change
+# seven of the eight product purities as much as removing 13 to 19 % of the tanks would; the eighth rises slightly.**
+# The comparison is a ring whose ports jump one tank at a time, the finest motion that these tanks allow. With one
+# column per section run 1 loses 60 to 62 % of its 60 tanks per section in this count, with five columns 6 %. The count
+# depends on what stands for the moving bed: against Fickian dispersion the loss is 11 to 16 %, while a cascade of
+# equilibrium stages (page `J1.13`) needs 62 to 104 stages per section to match the 60 tanks.
 #
-# **A simulated moving bed with three columns per section separates like a moving bed with 81 to 87 % of its mixed
-# tanks, for both products of all four printed runs, at 20 tanks per column (CHOSEN). The share is 91 to 95 % at 5
-# tanks per column and 80 to 84 % at 40 (three runs). Counted against a moving bed with Fickian dispersion instead, it
-# is 84 to 89 % at 20 tanks per column. At 60 tanks per section, one column per section keeps 21 to 24 of them, two
-# columns 44 to 46, three 51 to 52 and five about 56 (both products of run 1 and the extract of run 3). In purity the
-# jumps cost 0.01 to 0.56 point at 20 tanks per column. For runs 2 and 3 that is less than a tenth of the distance between the equilibrium theory and the
-# printed raffinate purity; for run 1 it is 18 to 44 % of that distance over both products and 5 to 20 tanks per
-# column.**
+# A tank is a perfectly mixed cell whose liquid is in equilibrium with its solid, and a column is a row of tanks; their
+# number stands for the plate count. The share of its tanks that a unit keeps is the number of tanks per section with which
+# the ring with one-tank port jumps gives the same purity, divided by the unit's own number; the loss is the rest. The
+# change in purity points is printed beside it, but it depends on how close a run is to complete separation; the share
+# depends on that much less.
 #
 # The equilibrium theory of the paper is the moving bed without any mixing. What the four printed runs can and cannot
 # say about it is a section of its own below. The triangle of complete separation itself is on page `J1.13`.
@@ -108,7 +103,7 @@ def timed(label, start):
 #
 # Broughton and Gerhold (US Patent 2,985,589, 1961) keep the sorbent in place and move the inlets and outlets:
 # "Although the solid sorbent remains in fixed position, a simulated countercurrent flow arrangement is thereby
-# established" (col. 4). The patent prints one example, without an isotherm or a capacity, so it cannot be modelled.
+# established" (col. 4). The patent prints two examples, neither with an isotherm, so they are not modelled here.
 #
 # Desorbent, extract, feed and raffinate ports divide the ring into four sections. The more adsorbed component A
 # leaves with the extract, B with the raffinate. Mazzotti et al. replace the unit by a true countercurrent one
@@ -143,7 +138,7 @@ def timed(label, start):
 # $$m_{2,opt} = \frac{\gamma_B\,\omega_G}{\gamma_A}, \qquad
 # m_{3,opt} = \frac{\omega_G[\omega_F(\gamma_A-\gamma_B)+\gamma_B(\gamma_B-\omega_F)]}{\gamma_B(\gamma_A-\omega_F)}$$
 #
-# (plus $h$ for the second isotherm). The paper prints no transient model and no purity outside the triangle.
+# (plus $h$ for the second isotherm). The paper prints no model of the switched bed and no calculated purity outside the triangle.
 #
 # **The switched ring (the page's model).** Time $\theta$ is counted in switch periods and
 # $\varphi_j = Q_j t^*/V = m_j(1-\varepsilon^*) + \varepsilon^*$, so $V$ and $t^*$ drop out. Tank $k$ of a column with $N_P$ tanks:
@@ -159,6 +154,12 @@ def timed(label, start):
 # $$J_j = (1-\varepsilon^*)\,(m_j c - n) - \frac{\varphi_j}{2P}\frac{dc}{dX}$$
 #
 # is constant. It is Eq. 4 of the paper at steady state plus Fickian dispersion with the plate height of $P$ tanks to leading order.
+#
+# **The stage cascade (a second comparator, as on page `J1.13`).** Liquid and solid leave stage $k$ in equilibrium and move in opposite directions,
+#
+# $$m_{in}\,c_{k-1} + n(c_{k+1}) + (m_3 - m_2)\,c^F\ \text{(first stage of section 3 only)} = m_j\,c_k + n(c_k)$$
+#
+# where $m_{in}$ is the liquid ratio that arrives from the stage before; in the first stage of a section it is the smaller of the two sections' $m$.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -185,8 +186,8 @@ def timed(label, start):
 # - tanks in series for the columns, with 20 tanks per column as the standard case and 5 to 40 as the range, and 60 tanks per
 #   section for the comparison of layouts; adsorption equilibrium in each tank;
 # - 3-3-3-3 for run X (two other layouts are printed below);
-# - the reference of the tank count: the ring whose ports jump one tank at a time. The Fickian moving bed is the alternative, and the
-#   headline is repeated with it;
+# - the reference of the tank count: the ring whose ports jump one tank at a time. The Fickian moving bed and the stage cascade are
+#   the alternatives, and the headline is repeated with them;
 # - period means for the purities (the paper does not say how its products were sampled);
 # - rounding intervals of half a unit of the last printed digit, 0.5 g/l for the feeds printed as 5 and 20;
 # - the verdict windows. They were written down after exploratory runs of the same models, except the one for 15 tanks per column (claim C6), a
@@ -196,7 +197,8 @@ def timed(label, start):
 # ## The data
 #
 # Tables 1 and 2 of the paper as printed. The paper takes the runs from Küsters et al. (1995) and Charton and Nicoud (1995), which were
-# not consulted. The flow rates themselves are not printed, only the ratios $m_j$. The check values come from separate codes.
+# not consulted. The paper prints the ratios $m_j$; the flow rates
+# follow from them by Eq. 7 with the printed $V$ and $t^*$ of each unit (pp. 20 and 21). The check values come from separate codes.
 
 # %%
 _t1 = load_data("mazzotti-1997-table1.csv", page=PAGE, dtype=str).set_index("run")
@@ -223,11 +225,12 @@ print(_t1.to_string(), "\n\n", _t2.to_string(), sep="")
 # `construct_div` makes the balances. The operator is assembled once per layout.
 #
 # - **Time:** two-stage SDIRK of order 2, with $\gamma = 1 - 1/\sqrt{2}$. `newton` solves each stage with the exact 2 by 2 isotherm blocks.
-#   Steps per period times columns per section is 120 (at least 2 steps).
+#   Steps per period times columns per section is 120 (at least 2 steps), and 240 for the case with 40 tanks per column and its reference.
 # - **Cyclic steady state:** `newton` on "state minus shifted march", from the moving-bed profile, with the
 #   sensitivity of the march as Jacobian. The sensitivity is taken from the same ring with fewer steps; the root does not depend on it.
 # - **Moving bed:** `construct_grad` with the four node values as external unknowns (`shapes_d`), central face values, one sparse
 #   `newton` system, continuation in $P$ from 1.
+# - **Stage cascade:** the stage balances with the exact isotherm blocks, one sparse `newton` system from the moving-bed profile.
 #
 # Every solve is refused unless `newton` reports success and no concentration is negative.
 
@@ -253,13 +256,15 @@ RHO = {n: eigenvalue(CASE[n]) for n in M.RUNS}
 SERIES = {n: LAB.ring(CASE[n], 3, 20, nt=80 if n == "3" else 40) for n in M.RUNS}
 timed("eigenvalues and extremes", _s)
 _s = time.time()
-for _n in "123":
-    LAB.ring(CASE[_n], 3, 40)
-timed("rings at 40 tanks per column", _s)
+LAB.ring(CASE["2"], 3, 40, nt=80)
+timed("ring at 40 tanks per column", _s)
 _s = time.time()
 S_LADDER = (1, 2, 3, 5, 10, 15, 20, 30, 60)
 for _n in "13":
     M.port_ladder(LAB, CASE[_n], S_LADDER)
+for _n in "2X":
+    M.port_ladder(LAB, CASE[_n], (1, 2, 5))
+LONG = LAB.ring(CASE["1"], 1, 120, start=np.repeat(LAB.ring(CASE["1"], 1, 60)["c"], 2, axis=0))  # one column of 120 tanks per section
 timed("columns per section", _s)
 
 
@@ -280,8 +285,8 @@ def check_table():
             out.update({f"m4max_run{n}": M.m4_max(c), f"w_m2_run{n}": o[1], f"w_m3_run{n}": o[2], f"ET_PE_run{n}": pe,
                         f"ET_PR_run{n}": pr, f"omega1_sec2_run{n}": w1, f"omegaG_run{n}": M.omegas(c)[1]})
         for np_ in (5, 10, 20, 40):
-            if (n, np_) != ("X", 40):
-                p = LAB.ring(c, 3, np_)["P"]
+            if np_ != 40 or n == "2":
+                p = LAB.ring(c, 3, np_, nt=80 if np_ == 40 else None)["P"]
                 out[f"SMB_PE_run{n}_S3_NP{np_}"], out[f"SMB_PR_run{n}_S3_NP{np_}"] = p
         r = LAB.ring(c, 3, 20)
         out[f"rho_run{n}_S3_NP20"] = RHO[n]
@@ -374,17 +379,29 @@ for _n in M.RUNS:
 # ### R3. The cost of the jumps, in tanks
 #
 # For each product, the equivalent number of tanks $P'$ is found as a root: $P'$ tanks per section with the finest port motion give the
-# purity of the ring with $P$ tanks. The share is $P'/P$.
+# purity of the ring with $P$ tanks. The share is $P'/P$. Costs are printed with their sign: a negative cost is a loss of purity.
 
 # %%
 _s = time.time()
 SHARE, SHARE_BED = {}, {}
 for _n in M.RUNS:
-    for _np in NPS + (() if _n == "X" else (40,)):
+    for _np in NPS:
         SHARE[_n, _np] = M.cost(LAB, CASE[_n], 3, _np)
         SHARE_BED[_n, _np] = M.cost(LAB, CASE[_n], 3, _np, reference=M.bed_reference(LAB))
-LADDER = {n: {S: M.cost(LAB, CASE[n], S, 60 // S) for S in (1, 2, 3, 5, 10)} for n in "13"}
+SHARE["2", 40] = M.cost(LAB, CASE["2"], 3, 40, nt=80, reference=M.fine_reference(LAB, 240))
+SHARE_BED["2", 40] = M.cost(LAB, CASE["2"], 3, 40, nt=80, reference=M.bed_reference(LAB))
+LADDER = {n: {S: M.cost(LAB, CASE[n], S, 60 // S) for S in ((1, 2, 3, 5, 10) if n in "13" else (1, 2, 3, 5))} for n in M.RUNS}
+STAGES = {n: M.stage_equivalents(LAB, CASE[n], 3, 20) for n in M.RUNS}
+KEPT120 = LAB.equivalent(CASE["1"], LONG["P"][0], 0, 60)
 PEAK = M.reference_peak(LAB, CASE["3"], 1, 45)
+
+
+def lower_root(reference=None):
+    """The second equivalent of run 3's raffinate, on the rising side of the maximum of the reference."""
+    return LAB.equivalent(CASE["3"], LAB.ring(CASE["3"], 3, 20)["P"][1], 1, 34, reference, step=2)
+
+
+LOW3 = lower_root()
 timed("equivalent tanks", _s)
 
 
@@ -407,9 +424,12 @@ print("\nfinest port motion minus Fickian moving bed, points")
 for _np in NPS + (40,):
     print(f"{_np:>8}        " + "  ".join("{:+6.3f}/{:+6.3f}".format(*(SHARE[n, _np]["ref"] - SHARE_BED[n, _np]["ref"])) if (n, _np) in SHARE else "    not run  " for n in M.RUNS))
 print("\n60 tanks per section: tanks kept (and cost in points), extract/raffinate")
-print("columns per section      run 1                                  run 3")
+print("columns per section   " + "".join(f"run {n:<31}" for n in M.RUNS))
 for _S in (1, 2, 3, 5, 10):
-    print(f"{_S:>8}         " + "   ".join("{}/{} ({:+.3f}/{:+.3f})".format(*(cell(v, "6.2f") for v in LADDER[n][_S]["tanks"]), *LADDER[n][_S]["cost"]) for n in "13"))
+    print(f"{_S:>8}         " + "   ".join("{}/{} ({:+.3f}/{:+.3f})".format(*(cell(v, "6.2f") for v in LADDER[n][_S]["tanks"]), *LADDER[n][_S]["cost"])
+                                          if _S in LADDER[n] else "          not run              " for n in M.RUNS))
+print("\nequilibrium stages per section with which a cascade gives the purities of the ring with 3 columns of 20 tanks, extract/raffinate")
+print("  " + "    ".join(f"run {n}: {cell(STAGES[n][0], '.1f')}/{cell(STAGES[n][1], '.1f')}" for n in M.RUNS) + "    (none: not reached with 4 to 130 stages)")
 
 # %%
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.9), sharey=True)
@@ -417,43 +437,52 @@ for _n in M.RUNS:
     _nps = [q for q in NPS + (40,) if (_n, q) in SHARE]
     for _k, _ls, _mk in ((0, "-", "o"), (1, "--", "s")):
         a1.plot(_nps, [SHARE[_n, q]["share"][_k] for q in _nps], _ls, marker=_mk, ms=4, color=COLOR[_n], label=f"run {_n}, {NAME[_k]}")
-        if _n in "13":
-            a2.plot(list(LADDER[_n]), [v["share"][_k] for v in LADDER[_n].values()], _ls, marker=_mk, ms=4, color=COLOR[_n])
-a1.set(xlabel="tanks per column", ylabel="share of the tanks kept (%)", title="three columns per section", ylim=(30, 101))
-a2.set(xlabel="columns per section", title="60 tanks per section (runs 1 and 3)", xscale="log", xticks=[1, 2, 3, 5, 10], xticklabels=["1", "2", "3", "5", "10"])
+        a2.plot(list(LADDER[_n]), [v["share"][_k] for v in LADDER[_n].values()], _ls, marker=_mk, ms=4, color=COLOR[_n])
+a1.set(xlabel="tanks per column", ylabel="share of the tanks kept (%)", title="three columns per section", ylim=(20, 101))
+a2.set(xlabel="columns per section", title="60 tanks per section", xscale="log", xticks=[1, 2, 3, 5, 10], xticklabels=["1", "2", "3", "5", "10"])
 a2.minorticks_off()
 a1.legend(fontsize=7, ncol=2)
 fig.tight_layout()
 plt.show()
 
 # %%
+def seven(table, np_, key):
+    """``key`` of every run and product but the raffinate of run 3, which the jumps raise."""
+    return np.array([table[n, np_][key][k] for n in M.RUNS if (n, np_) in table for k in (0, 1) if (n, k) != ("3", 1)])
+
+
 def share_range(table, np_):
-    """Smallest and largest share (%) over the runs and products that have an equivalent."""
-    v = np.array([table[n, np_]["share"] for n in M.RUNS if (n, np_) in table])
+    """Smallest and largest share (%) of the purities of :func:`seven` that have an equivalent."""
+    v = seven(table, np_, "share")
     return np.nanmin(v), np.nanmax(v)
 
 
-def cost_range(np_):
-    """Smallest and largest size of the cost in points."""
-    v = np.abs([SHARE[n, np_]["cost"] for n in M.RUNS])
-    return v.min(), v.max()
-
-
+_c20 = seven(SHARE, 20, "cost")
 _gap = {q: max(np.abs(SHARE[n, q]["ref"] - SHARE_BED[n, q]["ref"]).max() for n in M.RUNS) for q in (5, 10, 20)}
 _c15 = LAB.ring(CASE["3"], 3, 15)["P"][1]
 _dt = abs(LAB.ring(CASE["3"], 3, 20)["P"][1] - SERIES["3"]["P"][1])
-say(f"At 20 tanks per column the eight shares lie between {share_range(SHARE, 20)[0]:.1f} and {share_range(SHARE, 20)[1]:.1f} %, although the costs in points differ "
-    f"from {cost_range(20)[0]:.3f} to {cost_range(20)[1]:.3f}. With more tanks per column the loss in points falls in most columns of the table, while the share of tanks "
-    "lost grows. The points measure how sensitive a run still is to its tanks; the share measures the jumps.")
+_s20, _b20, _s40 = share_range(SHARE, 20), share_range(SHARE_BED, 20), share_range(SHARE, 40)
+say(f"At 20 tanks per column the ring keeps {_s20[0]:.0f} to {_s20[1]:.0f} % of its tanks for seven of the eight purities, although their costs in points differ "
+    f"from {_c20.min():+.3f} to {_c20.max():+.3f}. For run 2 the two shares are {_s40[0]:.0f} and {_s40[1]:.0f} % at 40 tanks per column. With more tanks per column the loss in points falls in most "
+    "columns of the table, while the share of tanks lost grows. The points measure how sensitive a run still is to its tanks; the share measures the jumps.")
+say(f"**The raffinate of run 3 is the exception.** At 20 tanks per column the jumps raise it, by {SHARE['3', 20]['cost'][1]:.3f} point. Its purity with the finest port motion has a maximum "
+    f"(at {PEAK[0]} tanks per section), so two numbers of tanks give the purity of the ring: {LOW3:.0f} and {SHARE['3', 20]['tanks'][1]:.0f} tanks per section. The table holds the larger one, and the ranges in the text leave this purity out.")
 say(f"**The reference is a choice.** The finest port motion and the Fickian moving bed differ by up to {_gap[5]:.2f}, {_gap[10]:.2f} and {_gap[20]:.2f} point at 5, 10 and 20 "
-    f"tanks per column. Counted against the Fickian moving bed the shares at 20 tanks per column are {share_range(SHARE_BED, 20)[0]:.1f} to {share_range(SHARE_BED, 20)[1]:.1f} %. At 5 "
-    "tanks per column the two references give clearly different shares, and run 2 then has a purer extract than its Fickian moving bed, so no equivalent below its own number.")
+    f"tanks per column. Counted against the Fickian moving bed the seven shares at 20 tanks per column are {_b20[0]:.0f} to {_b20[1]:.0f} %. At 5 "
+    "tanks per column the two references give clearly different shares, and run 2 then has a purer extract than its Fickian moving bed, so no equivalent below its own number. "
+    f"Against the cascade of equilibrium stages the sign of the comparison turns: {np.nanmin(list(STAGES.values())):.0f} to {np.nanmax(list(STAGES.values())):.0f} stages per section are needed to match the ring with 60 tanks "
+    "in the same seven purities. This is what the balances lead one to expect, because a stage mixes both phases and so disperses more than a tank of a fixed column; it was not tested as a cause.")
+_one, _five = ([LADDER[n][S]["tanks"][k] for n in M.RUNS for k in (0, 1) if (n, k) not in (("3", 1), ("X", 1))] for S in (1, 5))
+_xr = {S: LADDER["X"][S]["tanks"][1] for S in (1, 2)}
+say(f"**Columns per section, at 60 tanks per section.** The verdict windows (at most half of the tanks kept with one column, at least 90 % with five, tanks rising with the number of columns) were set for both products of run 1 and "
+    f"the extract of run 3, and these three meet them. Both products of run 2 and the extract of run X do too: over the six, one column keeps {min(_one):.0f} to {max(_one):.0f} tanks and five keep {min(_five):.0f} to {max(_five):.0f}. "
+    f"The raffinate of run X does not follow them: it keeps {_xr[1]:.1f} tanks with one column per section and {_xr[2]:.1f} with two.")
 say(f"**The case nobody had run (15 tanks per column).** The rule was that all eight shares lie between 81 and 91 %. Seven do. The raffinate of run 3 has no "
     f"equivalent, so the rule is **missed**: with the finest port motion this purity has a maximum of {PEAK[1]:.4f} % at {PEAK[0]} tanks per section and falls for more tanks, "
-    f"and the ring with three columns gives {_c15:.4f} %. (Doubling the time steps moves this purity by {_dt:.4f} point at 20 tanks per column.) More mixing helps this raffinate, which is why its cost is a small gain there. At 20 tanks per column the "
-    "share of this raffinate is read on the falling side of that maximum. With one or two columns per section at 60 tanks its equivalent does not exist or lies near the maximum, so "
+    f"and the ring with three columns gives {_c15:.4f} %. (Doubling the time steps moves this purity by {_dt:.4f} point at 20 tanks per column.) "
+    "With one or two columns per section at 60 tanks its equivalent does not exist or lies near the maximum, so "
     "the statements over columns per section use the other three purities.")
-say("**Where the jump acts (an argument, not a computed result).** Inside a section the march and the shift of the state commute for a linear isotherm, so jumping adds no mixing there. "
+say("**Where the jump acts (an argument, not a computed result).** Inside a section the march and the shift of the state commute for any isotherm, because the tanks are identical, so jumping adds no mixing there. "
     "It acts at the ports: feed enters and products leave over a stretch of one column instead of at a point that moves with the profile.")
 
 # %% [markdown]
@@ -476,7 +505,7 @@ plt.show()
 print("self-convergence orders in 1/S from S = 15, 30, 60 (three levels, no reference), extract and raffinate:")
 for _n in "13":
     print(f"  run {_n}: {ORD8[_n][0]:.3f} {ORD8[_n][1]:.3f}")
-say("The cost falls faster than first order in the length of a jump on this ladder. No limiting order is claimed, because the profiles have kinks at the ports, where feed and draws act. "
+say("The cost falls faster than first order in the length of a jump on this ladder. No limiting order is claimed, because the ladder ends at one tank per jump. "
     f"At the finest port motion the purities of run 1 differ from an independent explicit march by {max(abs(_dev['SMB_PE_run1_P60_S60']), abs(_dev['SMB_PR_run1_P60_S60'])):.0e} relative.")
 
 # %% [markdown]
@@ -488,14 +517,15 @@ say("The cost falls faster than first order in the length of a jump on this ladd
 
 # %%
 FRAC = {}
-print("run product   theory   printed  theory-print   cost of switching at 5, 10, 15, 20 tanks per column   |cost/(theory-print)| in %")
+print("run product   theory   printed  theory-print   cost of switching at 5, 10, 15, 20 tanks per column   |cost/(theory-print)| in % (runs 2 and 3)")
 for _n in "123":
     for _k in (0, 1):
         _g = EQ[_n][_k] - RUNS[_n]["P"][_k]
         _c = [SHARE[_n, q]["cost"][_k] for q in NPS]
-        FRAC[_n, _k] = np.abs(np.array(_c) / _g)
+        if _n != "1":
+            FRAC[_n, _k] = np.abs(np.array(_c) / _g)
         print(f"{_n:>3} {NAME[_k]:<9} {EQ[_n][_k]:7.2f}  {RUNS[_n]['P'][_k]:7.1f}  {_g:+9.2f}      " + " ".join(f"{v:+7.3f}" for v in _c)
-              + "               " + " ".join(f"{100 * v:5.1f}" for v in FRAC[_n, _k]))
+              + "               " + " ".join(f"{100 * v:5.1f}" for v in FRAC.get((_n, _k), ())))
 fig, ax = plt.subplots(figsize=(6.8, 3.6))
 _w = {"theory, no mixing": ("k", lambda n: EQ[n][1]), "moving bed, 60 tanks": ("tab:gray", lambda n: LAB.bed(CASE[n], 60)[0][1]),
       "ring, 3 columns of 20 tanks": ("tab:blue", lambda n: LAB.ring(CASE[n], 3, 20)["P"][1]), "printed": ("tab:red", lambda n: RUNS[n]["P"][1])}
@@ -506,15 +536,15 @@ ax.legend(fontsize=7, loc="lower right")
 fig.tight_layout()
 plt.show()
 say(f"For the raffinate of runs 2 and 3 the switching cost is at most {100 * max(FRAC['2', 1][[1, 3]].max(), FRAC['3', 1][[1, 3]].max()):.1f} % of the distance between theory and print at 10 and 20 tanks per column "
-    f"(and {100 * FRAC['3', 1][0]:.1f} % for run 3 at 5). It is far too small to explain it. For run 1 it is {100 * min(FRAC['1', 0].min(), FRAC['1', 1].min()):.0f} to {100 * max(FRAC['1', 0].max(), FRAC['1', 1].max()):.0f} % of that distance over both "
-    f"products and 5 to 20 tanks per column. But run 1 lies on the boundary within its rounding, and the theory then allows any raffinate purity from {EQC['1']['PR'][0]:.1f} to {EQC['1']['PR'][1]:.0f} %.")
+    f"(and {100 * FRAC['3', 1][0]:.1f} % for run 3 at 5). It is far too small to explain it. Run 1 lies on the boundary within its rounding. "
+    f"The theory then allows any raffinate purity from {EQC['1']['PR'][0]:.1f} to {EQC['1']['PR'][1]:.0f} %, so its distance to the print has no fixed size.")
 
 # %% [markdown]
 # ### R6. Run X beside its optimum
 #
 # The paper prints the ratios of run X and of the optimum one under the other (Table 2) and calls the operating point coincident with the optimum. It
 # also says that the optimum "is not robust at all" (p. 14), that errors in the flow rates or the void fraction "may modify the flow-rate ratios" (p. 13), and that "it is
-# not surprising that the experimental purities are not better than 97%" (p. 22). It prints no purity for a point outside the triangle, so this section uses the page's
+# not surprising that the experimental purities are not better than 97%" (p. 22). It prints no calculated purity for a point outside the triangle, so this section uses the page's
 # moving bed, with 120 tanks per section.
 
 # %%
@@ -535,6 +565,8 @@ print("input     P_E: +1 %   -1 %     P_R: +1 %   -1 %")
 for _k, _v in XS.items():
     print(f"  {_k:<8} {_v[0, 0]:+7.2f} {_v[1, 0]:+7.2f}      {_v[0, 1]:+7.2f} {_v[1, 1]:+7.2f}")
 XS_MAX = np.max(np.abs(list(XS.values())), axis=(0, 1))
+ISO = ("gA", "gB", "KA", "KB", "h")
+ISO_MAX = np.max(np.abs([XS[k] for k in ISO]), axis=(0, 1))
 print("\nring, 20 tanks per column, other layouts of the 12 columns (columns and tanks per section both change):")
 for _S in ((3, 3, 3, 3), (2, 4, 4, 2), (4, 2, 2, 4)):
     print(f"  {'-'.join(map(str, _S))}: " + "{:.2f} {:.2f}".format(*LAB.ring(CASE['X'], _S if _S != (3, 3, 3, 3) else 3, 20)["P"]))
@@ -542,7 +574,9 @@ say(f"At the printed digits, run X has {IN['c2_flow3_percent']:.1f} and {IN['c2_
     f"gives {XB['as printed'][0]:.1f} and {XB['as printed'][1]:.1f} %, about 3 points below the optimum row in each product, which is the size of the printed shortfall. Of the two offsets, "
     f"$m_4$ moves the extract and $m_3$ the raffinate. Over the rounding of the inputs the model gives {XC['PE'][0]:.1f} to {XC['PE'][1]:.1f} % and {XC['PR'][0]:.1f} to {XC['PR'][1]:.1f} %, "
     f"which stays below the 99 % that was the objective of the run (p. 22). One per cent on one input moves the purities by up to {XS_MAX[0]:.1f} and {XS_MAX[1]:.1f} points. This puts a number on the paper's remark that the optimum is not "
-    "robust. It does not show that the offset caused the printed ~97 %: an error of one per cent in an isotherm constant or a flow-rate ratio does as much, a void fraction or a dead volume enters through the same ratios (Eq. 7), and none of these is removed here.")
+    "robust. It does not show that the offset caused the printed ~97 %: one per cent on $m_4$ moves the extract by as much and one per cent on $m_3$ the raffinate, one per cent on one isotherm "
+    f"constant moves them by at most {ISO_MAX[0]:.1f} and {ISO_MAX[1]:.1f} points, and the paper guesses that \"the main cause of disturbances may be related to uncertainties in the description of the competitive adsorption "
+    "equilibrium\" (p. 22). A void fraction or a dead volume enters through the same ratios (Eq. 7), and none of these is removed here.")
 
 # %% [markdown]
 # ### R7. Run 2, and runs 1 and 3 together
@@ -603,7 +637,7 @@ say(f"The extract concentration of A varies by {min(SWING.values()):.1f} to {max
 _s = time.time()
 LIM = {n: M.study_limit(LAB, CASE[n]) for n in "13"}
 LIM_FINE = {n: LAB.bed(CASE[n], 960, 1920)[0][0] - LAB.bed(CASE[n], 960)[0][0] for n in "13"}
-C5 = {q: LAB.ring(CASE["2"], 3, q)["P"][1] - EQ["2"][1] for q in (20, 40)}
+C5 = {q: LAB.ring(CASE["2"], 3, q, nt=80 if q == 40 else None)["P"][1] - EQ["2"][1] for q in (20, 40)}
 
 
 def time_study(scheme):
@@ -630,7 +664,7 @@ print(f"Jacobians of the stage and of the moving bed against central differences
 say("The closed purities are the limit of the moving bed: each doubling of the tanks divides the gap by more than two. "
     f"Doubling the cells at 960 tanks changes the extract purity by {max(abs(v) for v in LIM_FINE.values()):.1e} point, well below the gap. For the ring the limit is tested on run 2, the "
     "run whose raffinate settles first; the ring of run 1 is still "
-    f"{EQ['1'][0] - LAB.ring(CASE['1'], 3, 40)['P'][0]:.1f} point below its closed extract purity at 40 tanks per column. "
+    f"{EQ['1'][0] - LAB.ring(CASE['1'], 3, 20)['P'][0]:.1f} points below its closed extract purity at 20 tanks per column. "
     "The balance is an identity of the scheme (the product means use the stage weights), so it tests the coding only.")
 
 # %% [markdown]
@@ -650,6 +684,35 @@ def v_share(table, prefix="share"):
     for q in (5, 10, 15, 20, 40):
         out[f"{prefix}_min_NP{q}"], out[f"{prefix}_max_NP{q}"] = share_range(table, q)
     return out
+
+
+def v_loss(table, prefix):
+    """Loss of tanks (%) at 20 tanks per column over the seven purities."""
+    lo, hi = share_range(table, 20)
+    return {f"{prefix}_least_NP20": 100 - hi, f"{prefix}_most_NP20": 100 - lo}
+
+
+def v_loss_run1(S, result):
+    """Loss of tanks (%) of run 1 with S columns per section, least and most of the two products."""
+    return {f"loss_run1_S{S}_least": 100 - result["share"].max(), f"loss_run1_S{S}_most": 100 - result["share"].min()}
+
+
+def v_stages(stages):
+    return dict(stage_least=np.nanmin(list(stages.values())), stage_most=np.nanmax(list(stages.values())))
+
+
+def v_run3(result, low):
+    """The gain of run 3's raffinate (points) and its two equivalents."""
+    return dict(gain_run3_PR=result["cost"][1], tanks_run3_PR_high=result["tanks"][1], tanks_run3_PR_low=low)
+
+
+def v_runx(ladder):
+    return {f"tanks_runX_PR_S{S}": ladder[S]["tanks"][1] for S in (1, 2)}
+
+
+def v_iso(xs):
+    m = np.max(np.abs([xs[k] for k in ISO]), axis=(0, 1))
+    return dict(iso_one_percent_PE=m[0], iso_one_percent_PR=m[1])
 
 
 def v_c6(shares, excess):
@@ -680,13 +743,13 @@ def v_c10(base, m4, m3):
 
 def v_c11(cost_of):
     """C11: cost over theory minus print; ``cost_of(run, tanks per column)`` returns (E, R)."""
-    f = {(n, q): np.abs(np.asarray(cost_of(n, q)) / (EQ[n] - np.array(RUNS[n]["P"]))) for n in "123" for q in (5, 10, 20)}
-    return dict(c11_ratio=max(f[n, q][1] for n in "23" for q in (10, 20)), c11_run1_least=min(f["1", q].min() for q in (5, 10, 20)),
-                c11_run1_most=max(f["1", q].max() for q in (5, 10, 20)), c11_run3_NP5=f["3", 5][1])
+    f = {(n, q): np.abs(np.asarray(cost_of(n, q)) / (EQ[n] - np.array(RUNS[n]["P"]))) for n in "23" for q in (5, 10, 20)}
+    return dict(c11_ratio=max(f[n, q][1] for n in "23" for q in (10, 20)), c11_run3_NP5=f["3", 5][1])
 
 
-def v_cost(cost_of):
-    c = np.abs([cost_of(n, 20) for n in M.RUNS])
+def v_cost(table):
+    """Loss in points over the seven purities."""
+    c = -seven(table, 20, "cost")
     return dict(cost_least_NP20=c.min(), cost_most_NP20=c.max())
 
 
@@ -736,6 +799,11 @@ VALUES = {  # name: (value, kind, options)
 VALUES.update(alt_min_NP20=(ALT[0], "value", dict(rtol=5e-3)), alt_max_NP20=(ALT[1], "value", dict(rtol=5e-3)))
 for _d in (v_share(SHARE), v_tanks(LADDER)):
     VALUES.update({k: (v, "value", dict(rtol=5e-3)) for k, v in _d.items()})
+for _d in (v_loss(SHARE, "loss"), v_loss(SHARE_BED, "alt_loss"), v_loss_run1(1, LADDER["1"][1]), v_loss_run1(5, LADDER["1"][5])):
+    VALUES.update({k: (v, "value", dict(rtol=3e-2)) for k, v in _d.items()})
+for _d in (v_stages(STAGES), v_runx(LADDER["X"]), dict(tanks_run1_PE_NP120=KEPT120)):
+    VALUES.update({k: (v, "value", dict(rtol=5e-3)) for k, v in _d.items()})
+VALUES.update({k: (v, "value", dict(rtol=3e-2 if k.startswith("gain") else 5e-3)) for k, v in v_run3(SHARE["3", 20], LOW3).items()})
 _c = v_c6(S15, _c15 - PEAK[1])
 VALUES.update({
     "c6_min": (_c["c6_min"], "bound", dict(min=81.0, basis=CH, note="% of the tanks, least of the seven shares that exist at 15 tanks per column")),
@@ -765,11 +833,12 @@ VALUES.update({
     "x_PE": (XB["as printed"][0], "value", dict(rtol=1e-5)), "x_PR": (XB["as printed"][1], "value", dict(rtol=1e-5)),
     "x_one_percent_PE": (XS_MAX[0], "value", dict(rtol=1e-2)), "x_one_percent_PR": (XS_MAX[1], "value", dict(rtol=1e-2)),
 })
+VALUES.update({k: (v, "value", dict(rtol=1e-2)) for k, v in v_iso(XS).items()})
 _cost = lambda n, q: SHARE[n, q]["cost"]                          # noqa: E731
 _c = v_c11(_cost)
 VALUES["c11_ratio"] = (_c["c11_ratio"], "bound", dict(max=0.1, basis=CH, note="cost over theory minus print, raffinate of runs 2 and 3, 10 and 20 tanks per column"))
-VALUES.update({k: (_c[k], "value", dict(rtol=1e-2)) for k in ("c11_run1_least", "c11_run1_most", "c11_run3_NP5")})
-VALUES.update({k: (v, "value", dict(rtol=2e-2)) for k, v in v_cost(_cost).items()})
+VALUES.update({k: (_c[k], "value", dict(rtol=1e-2)) for k in ("c11_run3_NP5",)})
+VALUES.update({k: (v, "value", dict(rtol=2e-2)) for k, v in v_cost(SHARE).items()})
 VALUES.update({k: (v, "value", dict(rtol=1e-2)) for k, v in v_ref(lambda n, P: LAB.bed(CASE[n], P)[0]).items()})
 VALUES.update({
     "c12_least_share_A": (F2["run 2, rounding edge"], "bound", dict(min=0.5, basis="theory", note="arithmetic on the printed pair of run 2 at the rounding edge; a racemate has 0.5")),
@@ -780,7 +849,7 @@ VALUES["c13_worst"] = (_c.pop("c13_worst"), "bound", dict(max=1.0, basis="tolera
 VALUES.update({k: (v, "value", dict(rtol=5e-3)) for k, v in _c.items()})
 VALUES["c14_least_miss"] = (WORST.min(), "bound", dict(min=1.0, basis=CH, note="points; best common shift of m for runs 1 and 3 on the grid of shifts and tanks"))
 VALUES.update({k: (v, "value", NEAR) for k, v in v_shift(SH).items()})
-VALUES.update({k: (v, "value", NEAR) for k, v in by_run(lambda n, q: LAB.ring(CASE[n], 3, q)["P"]).items()})
+VALUES.update({k: (v, "value", NEAR) for k, v in by_run(lambda n, q: SHARE[n, q]["P"]).items()})
 VALUES.update({
     "c16_balance": (LAB.worst_balance, "bound", dict(max=1e-10, basis="identity", note="A and B, all undefected rings and moving beds; an identity of the scheme at the cyclic state")),
     "c17_order_least": (T_ORD.min(), "bound", dict(min=1.8, max=2.2, basis="theory", note="self-convergence order in time, 10, 20, 40 steps, run 1")),
@@ -822,8 +891,11 @@ row("flow formed from m with void fraction 0.40", dict(c5_gap_NP20=abs(_e["P"][1
 _one = M.cost(LAB, CASE["3"], 1, 45)
 row("one column of 45 tanks per section (run 3)", v_c6(_one["share"], _one["P"][1] - PEAK[1]))
 row("5 tanks per column in place of 15", v_c6([SHARE[n, 5]["share"] for n in M.RUNS], SHARE["3", 5]["P"][1] - PEAK[1]))
-row("12 tanks per column at every S, in place of 60 per section", dict(c7_S1_most=M.cost(LAB, CASE["1"], 1, 12)["share"].max()))
-row("backward Euler, five columns of 12 tanks (run 1)", dict(c7_S5_least=M.cost(LAB, CASE["1"], 5, 12, scheme="euler")["share"].min()))
+_r = M.cost(LAB, CASE["1"], 1, 12)
+row("sensitivity: 12 tanks per column at every S, in place of 60 per section", dict(c7_S1_most=_r["share"].max()), v_loss_run1(1, _r))
+_r = M.cost(LAB, CASE["1"], 5, 12, scheme="euler")
+row("backward Euler, five columns of 12 tanks (run 1)", dict(c7_S5_least=_r["share"].min()), v_loss_run1(5, _r))
+row("stage cascade with the feed one stage late", v_stages({n: M.stage_equivalents(LAB, CASE[n], 3, 20, feed_late=1) for n in M.RUNS}))
 _late = {n: M.port_ladder(LAB, CASE[n], FINE, feed_port_late=1) for n in "13"}
 row("backward Euler, ten columns of 6 tanks (run 3)", dict(c7_tanks_run3_PE_S10=M.cost(LAB, CASE["3"], 10, 6, scheme="euler")["tanks"][0]))
 row("printed extract and raffinate purities exchanged", {f"read_miss_run{n}": min(np.abs(SHARE[n, q]["P"] - RUNS[n]["P"][::-1]).max() for q in MISS_NP[n]) for n in "123"})
@@ -838,33 +910,35 @@ row("backward Euler", dict(c17_order_least=_eu[0].min(), c17_order_most=_eu[0].m
 row("isotherm derivative without its denominator term", dict(c19_jacobian=M.study_jacobians(LAB, CASE["3"], jac_defect=True)))
 # the reference and the moving bed
 bed = M.bed_reference(LAB)
-row("Fickian moving bed as the reference", v_share(SHARE_BED), v_tanks({n: {S: M.cost(LAB, CASE[n], S, 60 // S, reference=bed) for S in (1, 2, 3, 5, 10)} for n in "13"}),
-    v_c11(lambda n, q: SHARE_BED[n, q]["cost"]), v_cost(lambda n, q: SHARE_BED[n, q]["cost"]), by_run(lambda n, q: LAB.bed(CASE[n], 3 * q)[0]))
-row("finest port motion in place of the Fickian moving bed", dict(zip(("alt_min_NP20", "alt_max_NP20"), share_range(SHARE, 20))))
+row("sensitivity: Fickian moving bed as the reference", v_share(SHARE_BED), v_loss(SHARE_BED, "loss"), v_run3(SHARE_BED["3", 20], lower_root(bed)),
+    v_runx({S: M.cost(LAB, CASE["X"], S, 60 // S, reference=bed) for S in (1, 2)}), dict(tanks_run1_PE_NP120=LAB.equivalent(CASE["1"], LONG["P"][0], 0, 60, bed)),
+    v_tanks({n: {S: M.cost(LAB, CASE[n], S, 60 // S, reference=bed) for S in (1, 2, 3, 5, 10)} for n in "13"}),
+    v_c11(lambda n, q: SHARE_BED[n, q]["cost"]), v_cost(SHARE_BED), by_run(lambda n, q: LAB.bed(CASE[n], 3 * q)[0]))
+row("sensitivity: finest port motion in place of the Fickian moving bed", dict(zip(("alt_min_NP20", "alt_max_NP20"), share_range(SHARE, 20))), v_loss(SHARE, "alt_loss"))
 row("moving bed with twice the dispersion", v_ref(lambda n, P: LAB.bed(CASE[n], P / 2)[0]))
 row("run X: m1 at 20.1 in place of m3 or m4 at the optimum", v_c10(XB["as printed"], XB["m1 = 20.1 (CHOSEN)"], XB["m1 = 20.1 (CHOSEN)"]))
 row("run X: m3 and m4 moved together", v_c10(XB["as printed"], XB["m3 and m4 at the optimum"], XB["m3 and m4 at the optimum"]))
-_h = np.max(np.abs(list(M.study_one_input(LAB, RUNS, percent=0.5).values())), axis=(0, 1))
-row("inputs moved by 0.5 % in place of 1 %", dict(x_one_percent_PE=_h[0], x_one_percent_PR=_h[1]))
+_half = M.study_one_input(LAB, RUNS, percent=0.5)
+_h = np.max(np.abs(list(_half.values())), axis=(0, 1))
+row("inputs moved by 0.5 % in place of 1 %", dict(x_one_percent_PE=_h[0], x_one_percent_PR=_h[1]), v_iso(_half))
 _syn = {n: LAB.bed(CASE[n].shifted(-0.06), 60)[0] for n in "13"}
 row("purities made by the model itself with shift -0.06", dict(c14_least_miss=M.study_shift(LAB, RUNS, _syn, SHIFTS, TANKS).max(axis=2).min()))
 row("common shift -0.10 in place of -0.12", v_shift({n: np.array([LAB.bed(CASE[n].shifted(-0.10), P)[0] for P in (30, 60, 120)]) for n in "13"}))
 claims.define_rows(list(ROW))
 HITS = {r: [k for k, v in vals.items() if claims.breaks(r, k, float(v))] for r, vals in ROW.items()}
 timed("break table", _s)
-print(f"{'defect or other reading':<60} fails  examples (claim: value with the defect, page)")
+print(f"{'defect or other reading':<74} fails  examples (claim: value with the defect, page)")
 for _r, _h in HITS.items():
-    print(f"{_r:<60} {len(_h):4d}   " + "; ".join(f"{k}: {ROW[_r][k]:.4g} ({'here ' if abs(claims[k]) < 1e-5 else ''}{claims[k]:.4g})" for k in _h[:3]))
+    print(f"{_r:<74} {len(_h):4d}   " + "; ".join(f"{k}: {ROW[_r][k]:.4g} ({'here ' if abs(claims[k]) < 1e-5 else ''}{claims[k]:.4g})" for k in _h[:3]))
 _open = sorted(set(claims.metrics) - {k for h in HITS.values() for k in h})
 print(f"\n{len(ROW)} rows; {len(claims.metrics) - len(_open)} of {len(claims.metrics)} claims are failed by at least one row; open: {', '.join(_open) or 'none'}")
 print(f"(here {time.time() - T0:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %%
-# the numbers written as text in the opening message
-for _t, _k in (("81", "share_min_NP20"), ("87", "share_max_NP20"), ("91", "share_min_NP5"), ("95", "share_max_NP5"), ("80", "share_min_NP40"), ("84", "alt_min_NP20"), ("89", "alt_max_NP20"), ("84", "share_max_NP40"),
-               ("21", "c7_tanks_run3_PE_S1"), ("24", "c7_tanks_run1_PR_S1"), ("44", "c7_tanks_run3_PE_S2"), ("46", "c7_tanks_run1_PR_S2"), ("51", "c7_tanks_run3_PE_S3"),
-               ("52", "c7_tanks_run1_PR_S3"), ("56", "c7_tanks_run3_PE_S5"), ("56", "c7_tanks_run1_PE_S5"), ("0.01", "cost_least_NP20"), ("0.56", "cost_most_NP20"),
-               ("0.18", "c11_run1_least"), ("0.44", "c11_run1_most"), ("below 0.1", "c11_ratio")):
+# the numbers written as text in the opening message and under Reuse
+for _t, _k in (("13", "loss_least_NP20"), ("19", "loss_most_NP20"), ("60", "loss_run1_S1_least"), ("62", "loss_run1_S1_most"), ("6", "loss_run1_S5_least"), ("6", "loss_run1_S5_most"),
+               ("11", "alt_loss_least_NP20"), ("16", "alt_loss_most_NP20"), ("62", "stage_least"), ("104", "stage_most"),
+               ("23", "c7_tanks_run1_PE_S1"), ("33", "tanks_run1_PE_NP120"), ("52", "c7_tanks_run1_PE_S3")):
     claims.says(_t, _k)
 
 # %% [markdown]
@@ -876,16 +950,16 @@ for _t, _k in (("81", "share_min_NP20"), ("87", "share_max_NP20"), ("91", "share
 # %% [markdown]
 # ## What pymrm adds
 #
-# The switched ring and the moving bed are the page's additions; the paper solves neither. pymrm supplies the upwind face values with an outlet that carries its own
-# value and an inlet handed in through `shapes_d` (this closes the ring), the divergence and gradient operators, `newton` at three levels (a stage, the cyclic
-# state, the moving bed), and the checks. The time stepper, the sensitivity of the march and the shift of the ports are the page's own code: pymrm has no
+# The switched ring, the moving bed with dispersion and the stage cascade are the page's additions; the paper solves none of them. pymrm supplies the upwind face values with an outlet that carries its own
+# value and an inlet handed in through `shapes_d` (this closes the ring), the divergence and gradient operators, `newton` for four systems (a time stage, the cyclic
+# state, the moving bed, the cascade), and the checks. The time stepper, the sensitivity of the march and the shift of the ports are the page's own code: pymrm has no
 # switching operator and no periodic solver. The triangle and the closed purities need no pymrm.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **For a designer:** if a true-moving-bed calculation is used for a unit with 1, 2, 3 or 5 columns per section, the table of R3 gives the tanks per section to
-#   add to the unit for the jumps, for these isotherms and flow-rate ratios and with columns described as mixed tanks.
+# - **For a designer:** do not add the lost tanks one for one. With one column per section, run 1's extract keeps 23 and 33 of 60 and 120 tanks per section;
+#   three columns of 20 tanks keep 52. Compute your case with `M.cost(LAB, case, S, NP)`.
 # - **Another separation:** make a `Case` with its isotherm constants, void fraction, feed and $m_j$, and call `Lab().ring(case, S, NP)`; `S` may be a tuple such as `(2, 4, 4, 2)`.
 #   For another isotherm replace `loading` and its derivative.
 # - **Unequal sections, dead volume, mass transfer:** the first is in the code. A dead volume enters as a shift of all $m_j$ (`Case.shifted`). A mass-transfer

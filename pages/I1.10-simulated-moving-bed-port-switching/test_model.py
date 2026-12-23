@@ -42,6 +42,16 @@ def test_switched_ring_against_check_rows():
     assert r["balance"] < 1e-10
 
 
+def test_cost_and_cascade():
+    """The designer's call returns two shares; the cascade closes its balance and matches run 2's closed raffinate."""
+    lab, case = M.Lab(), _run(2)
+    share = M.cost(lab, case, 3, 5)["share"]
+    assert np.all((share > 90) & (share < 95))
+    p = lab.stages(case, 60)
+    assert abs(p[1] - M.equilibrium_purities(case)[1]) < 0.1
+    assert lab.worst_balance < 1e-10
+
+
 def test_stored_claim():
     """The closed raffinate purity of run 3 is the stored one."""
     assert np.isclose(M.equilibrium_purities(_run(3))[1], load_claims(PAGE)["eq_PR_run3"], rtol=1e-9)

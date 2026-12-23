@@ -24,7 +24,7 @@ reference:
     Read from the page images (journal page = PDF page + 2): Eqs. 1-3 (p. 5), Eq. 7 (p. 6), Eqs. 8 and 9 (p. 7),
     Eqs. 16, 18 and 20 (p. 8), Eq. 30 (p. 9), Eqs. 32 and 35 (p. 10), Eqs. 43-46 (pp. 12-13), the robustness
     remarks (pp. 13-14), the two units, Eqs. 49 and 50 and Tables 1 and 2 (pp. 20-22). The switched ring, the
-    moving bed with dispersion and the closed purities outside the region are the page's own. Quoted beside it:
+    moving bed with dispersion, the stage cascade and the closed purities outside the region are the page's own. Quoted beside it:
     Broughton and Gerhold, US Patent 2,985,589 (1961), cols. 4 and 16, and Ruthven, Principles of Adsorption and
     Adsorption Processes (1984), p. 400. No PDF and no page image is stored in the repository.
 
@@ -39,7 +39,7 @@ origin_not_consulted:
     note: "Not on disk; the 1997 paper takes run X of Table 2 from it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 161
+runtime_seconds: 166
 datasets:
   - mazzotti-1997-table1.csv
   - mazzotti-1997-table2.csv
@@ -53,20 +53,24 @@ validation:
   - "each claim has a break row that fails it"
 
 adds: >
-  The switched ring at cyclic steady state and the moving bed with dispersion; the paper solves neither. pymrm supplies
+  The switched ring at cyclic steady state, the moving bed with dispersion and the stage cascade; the paper solves none of them.
+  pymrm supplies
   construct_convflux_upwind (outflow outlet, inlet through shapes_d, which closes the ring), construct_grad and
-  construct_div, newton at three levels (stage, cyclic state, moving bed) and the checks. The time stepper, the
+  construct_div, newton for four systems (time stage, cyclic state, moving bed, cascade) and the checks. The time stepper, the
   sensitivity of the march and the shift of the ports are the page's own code.
 
 agreement: >
-  At three columns per section and 20 tanks per column (CHOSEN) the switched bed keeps 81.1 <!-- claim: share_min_NP20 -->
-  to 86.8 <!-- claim: share_max_NP20 --> % of its tanks for both products of the four printed runs. The closed purities
+  At three columns per section and 20 tanks per column (CHOSEN) the port jumps change seven of the eight product purities as
+  much as removing 13 <!-- claim: loss_least_NP20 --> to 19 <!-- claim: loss_most_NP20 --> % of the tanks would, counted
+  against a ring whose ports jump one tank at a time; the eighth rises by 0.052 <!-- claim: gain_run3_PR --> point. The closed purities
   lie at most 0.029 <!-- claim: c4_gap960 --> point from the moving bed at 960 tanks. The window for 15 tanks per column
   is missed: 7 <!-- claim: c6_inside --> of the eight shares lie in it and one purity has no equivalent.
 
 caveats: >
-  The paper prints no plate count, no extra-column volume, no layout of the second unit and no flow rates, and does not say how
-  the products were sampled. Tanks in series, their number and the reference of the tank count are CHOSEN; with
+  The paper prints no plate count, no extra-column volume and no layout of the second unit, and does not say how the
+  products were sampled; the flow rates follow from Eq. 7 with the printed ratios, column volumes and switch times.
+  Tanks in series, their number and the reference of the tank count are CHOSEN; with
   the Fickian moving bed as reference the shares at 20 tanks per column are 84.0 <!-- claim: alt_min_NP20 --> to
-  89.3 <!-- claim: alt_max_NP20 --> %. The page
+  89.3 <!-- claim: alt_max_NP20 --> %, and a cascade of equilibrium stages needs 62 <!-- claim: stage_least --> to
+  104 <!-- claim: stage_most --> stages per section to match 60 tanks. The page
   names no cause for the purities of run X or for the distance between theory and print in runs 2 and 3.
