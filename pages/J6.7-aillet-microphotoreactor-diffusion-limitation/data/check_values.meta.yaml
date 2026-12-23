@@ -1,0 +1,25 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions"
+status: complete
+source:
+  authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+  year: 2015
+  title: "Impact of the diffusion limitation in microphotoreactors"
+  container: "AIChE Journal 61(4), 1284-1299"
+  doi: 10.1002/aic.14718
+  access: >
+    The equations are those of the paper: Eqs. 1, 16 and 24 (pp. 1286, 1287, 1290), Eqs. 31, 34, 35 (pp. 1290, 1291) and Eqs. 36 to 45 (pp. 1292 to 1297). The uniform and reversed velocity and the light spread evenly are not the paper's. The values are computed, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j67_check_values.py (numpy and scipy: eigenvalues and one quadrature for b = 1/2, Legendre-Galerkin with Radau for any b, quadrature of 1/f; no pymrm, no page code), 2026-12-23"
+  date: 2026-12-23
+  estimated_error: "below each row's rtol"
+conditions: "Absorbance 1 to 30, b = 0.1, 0.5 and 1, both walls lit unless the name ends in _one; dose for 95 % in the depth-mixed channel, or DaI = 1.5 for x_t5_* and c_mid_*."
+notes: >
+  81 rows; the script's output, unchanged. No row comes from the page's finite-volume scheme. Rows case_* and dai95_* are algebra of printed equations and guard the transcription. The rows share_light_* and A_half belong to quantities the page does not report; they still test its functions.
+columns:
+  - {name: name, unit: "-", description: "quantity; x conversion, loss a difference of conversions, A absorbance, ratio a dose over the mixed-channel dose"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

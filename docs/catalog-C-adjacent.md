@@ -27,7 +27,7 @@ Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I
 | J1.9 | Equilibrium theory / shock–wave | Rhee, Aris & Amundson | Front sharpening, wave interactions | S5 | T0 | P2 |
 | J1.10 | van Deemter plate height | van Deemter, Zuiderweg & Klinkenberg, *Chem. Eng. Sci.* 5 (1956) | HETP vs velocity, A/B/C terms | S4 | T0 | **P1** |
 | J1.11 | Skarstrom PSA cycle | (1960) | Cyclic steady state, purity/recovery | S4+S7 | T0 | P2 |
-| J1.12 | TSA / VSA / VPSA cycles | Ruthven; Sircar | Cyclic separation performance | S4+S7 | T1 | P2 |
+| J1.12 | Purge of a thermal-swing adsorber | Ruthven (1984), after J. Chao's thesis (1981) | Purge-to-feed ratio versus desorption temperature | S4+S7 | T1 | P2 |
 | J1.13 | SMB triangle theory | Storti, Mazzotti, Morbidelli (1993) | Operating region for complete separation | S5+S7 | T1 | P2 |
 | J1.14 | Zeolite micropore diffusion | Kärger & Ruthven | Loading-dependent D, single-file | S9 | T1 | P2 |
 | J1.15 | CO2 direct air capture sorbent bed | Stampi-Bombelli et al., *Adsorption* 26 (2020) | Cyclic capture under dilute feed | S4 | T3 | P2 |
@@ -94,7 +94,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.8 | SOFC electrochemical model | Achenbach (1994); Costamagna | Polarisation, thermal coupling | S6+S10 | T1 | P2 |
 | J3.9 | Water electrolyser (PEM/alkaline) | Marangio et al.; Carmo review | Polarisation curve, efficiency | S3+S10 | T2 | P1 |
 | J3.10 | Redox flow battery | Shah et al., *Electrochim. Acta* 53 (2008) | Cell + tank dynamics | S4+S6+S7+S10 | T2 | P2 |
-| J3.11 | CO2 electroreduction cell | Weng, Bell & Weber, *PCCP* 20 (2018) | Selectivity, local pH, boundary layer | S3+S10 | T3 | **P1** |
+| J3.11 | CO2 electroreduction to CO in a gas-diffusion electrode | Weng, Bell & Weber, *PCCP* 20 (2018) | CO current against potential, local pH, buffer supply | S3+S10+S7 | T3 | P2 |
 | J3.12 | Electrodialysis / capacitive deionisation | Biesheuvel et al., *Journal of Colloid and Interface Science* 360 (2011) | Desalination performance | S10 | T3 | P3 |
 | J3.13 | Alkaline electrolyser model (Ulleberg) | Ulleberg, *International Journal of Hydrogen Energy* 28 (2003) | Polarisation, Faraday efficiency and stack temperature | S1 | T1 | P1 |
 | J3.14 | PEM electrolyser model with validation (Garcia-Valverde) | Garcia-Valverde et al., *International Journal of Hydrogen Energy* 37 (2012) | U-I curves and stack temperature | S1+S10 | T1 | P1 |
@@ -196,8 +196,8 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J6.4 | Microwave / induction-heated reactor | Ayappa et al., *Chemical Engineering Science* 46 (1991) | Non-uniform volumetric heating | S6 | T3 | P3 |
 | J6.5 | Sonochemical reactor | Storey & Szeri, *Proceedings of the Royal Society A* 456 (2000) | Cavitation-driven rates | S1 | T3 | P3 |
 | J6.6 | Digital-twin / data-driven hybrid | Physics-informed NN literature | Hybrid closure fitting | — | T3 | P3 |
-| J6.7 | Microphotoreactor with light absorption and diffusion | Aillet et al., *AIChE Journal* 61 (2015) | Conversion versus residence time and absorbance | S6+S5 | T2 | P1 |
-| J6.8 | Photocatalytic reactor efficiencies (thin-film) | Visan et al., *Industrial & Engineering Chemistry Research* 58 (2019) | Apparent rate versus intrinsic rate and photon use | S6+S3 | T2 | P1 |
+| J6.7 | Microphotoreactor with light absorption and diffusion | Aillet et al., *AIChE Journal* 61 (2015) | Conversion lost by the light gradient, the velocity profile and both together | S6+S5 | T2 | P1 |
+| J6.8 | Photocatalytic film on a channel wall: light, diffusion and flow | Visan et al., *Industrial & Engineering Chemistry Research* 58 (2019) | Apparent order of the rate in light intensity | S3+S6+S7 | T2 | P1 |
 | J6.9 | Photon flux in flow photomicroreactors by actinometry | Roibu et al., *Scientific Reports* 8 (2018) | Photon flux and optical path length | S2+S6 | T2 | P1 |
 | J6.10 | Plasma CO2 conversion benchmark | Snoeckx & Bogaerts, *Chemical Society Reviews* 46 (2017) | Conversion versus specific energy input | S1+S10 | T2 | P2 |
 | J6.11 | Thermal CO2 splitting in microwave plasma with quenching | Vermeiren & Bogaerts, *The Journal of Physical Chemistry C* 124 (2020) | CO yield versus quench rate | S2+S1 | T3 | P2 |

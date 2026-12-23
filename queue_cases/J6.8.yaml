@@ -1,11 +1,15 @@
 id: J6.8
 section: J
-title: Photocatalytic reactor efficiencies (thin-film)
 catalog_reference: Visan et al., Industrial & Engineering Chemistry Research 58 (2019)
 priority: P1
 tier: T2
-structures: S6+S3
 status: unclaimed
+title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (PUBLISHER VERSION FROM A REPOSITORY,
+  PAGE = PDF + 5347, PDF P. 1 IS A COVER). A REVIEW: EQS 1-18 AND TABLE 1 PRINTED, FIGS 1-4 ARE OPTICS FROM OTHER PAPERS, NO RATE, CONVERSION OR
+  ORDER AS DATA, NO SUPPLEMENT NAMED. EQ. 17 HAS TWO MISPRINTS (LEDGER M1, M2), EQ. 13 A SIGN (M3). NOT PRINTED: TORTUOSITY, CHANNEL SIZE, KM, KI,
+  THE LIT SIDE. VISAN 2014, NIELSEN 2012 AND MOTEGH 2012 ARE NOT ON DISK, NOT CONSULTED AND NOT NEEDED.'
+structures: [S3, S6, S7]
 reference:
   authors:
   - Visan, A.
@@ -14,15 +18,13 @@ reference:
   - Lammertink, R. G. H.
   year: 2019
   title: 'Photocatalytic Reactor Design: Guidelines for Kinetic Investigation'
-  container: Industrial & Engineering Chemistry Research 58 5349-5357
+  container: Industrial & Engineering Chemistry Research 58(14) 5349-5357
   doi: 10.1021/acs.iecr.9b00381
 paper:
-  on_disk: Visan2019-photocatalytic-reactor-design-guidelines-kinetic-IECR58-5349-repository-copy.pdf
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Visan2019-photocatalytic-reactor-design-guidelines-kinetic-IECR58-5349-repository-copy.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  checked: '2026-12-23'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Catalogue notes corrected: the paper has no regime map and no Langmuir-Hinshelwood law (its rate is first order in the reactant), and
+  data: figures is wrong (no kinetic figure). Motegh et al. is not a source of this page. J6.2, named as overlap, has no entry in models.yaml.'
+updated: '2026-12-23'
