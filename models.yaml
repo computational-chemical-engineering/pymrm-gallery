@@ -2805,18 +2805,24 @@ models:
 
   - id: A3.4
     slug: wakao-funazkri
-    title: "Wakao–Funazkri particle–fluid mass and heat transfer"
+    title: "Wakao-Funazkri particle-fluid mass transfer in packed beds"
     description: >
-      `Sh = 2 + 1.1 Sc^(1/3) Re^0.6`, rebuilt from the re-analysis that produced it.
-      The bed model the paper inverts by hand, steady 1-D convection-diffusion-
-      reaction with Danckwerts boundary conditions, is solved with pymrm on a grid
-      ladder, which shows the paper's closed form to be its solution; the
-      inversions are root finds on that closed form, and the re-analysis is
-      repeated on the pymrm solve. Eq. (11) re-analysed with eq. (2) returns
-      eq. (12) to 1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe -->
-      on average. Both figures the correlation rests on are digitised; with beta
-      held at the printed value the liquid-phase Figure 3 returns
-      alpha = 1.1000 <!-- claim: refit_liquid_alpha_beta_fixed -->.
+      `Sh = 2 + 1.1 Sc^(1/3) Re^0.6`, obtained by Wakao and Funazkri from published
+      packed-bed data with a larger axial dispersion coefficient and an assumed
+      limit `Sh = 2`, rebuilt from that re-analysis. The bed model the paper inverts,
+      steady 1-D convection-diffusion-reaction with Danckwerts boundary conditions,
+      is solved with pymrm on a grid ladder, which shows the paper's closed form to
+      be its solution. The older gas correlation, eq. (11), re-analysed with eq. (2)
+      returns eq. (12) to
+      1.67 % <!-- claim: eq11_reanalysed_vs_eq12_mean_abs_dev_logRe --> on average over
+      100 <= Re <= 900 with the voidage fitted to Figure 2
+      (5.4 % <!-- claim: eq11_vs_eq12_mean_abs_dev --> without the correction); at Re = 10 it
+      overshoots by 55 % <!-- claim: eq11_reanalysed_dev_Re10_Ldp5 --> for L/d_p = 5. With beta
+      held at the printed value the digitised liquid-phase Figure 3 returns
+      alpha = 1.10 <!-- claim: refit_liquid_alpha_beta_fixed -->, and
+      1.01 <!-- claim: refit_liquid_alpha_beta_fixed_grid_lo --> to
+      1.12 <!-- claim: refit_liquid_alpha_beta_fixed_grid_hi --> over the estimators and
+      erasure bands.
     section: A
     status: published
     page: pages/A3.4-wakao-funazkri/
@@ -2825,7 +2831,7 @@ models:
     structures: [S3]
     phases: [gas-solid]
     predicts:
-      - particle-to-fluid Sherwood and Nusselt numbers in packed beds
+      - particle-to-fluid Sherwood numbers in packed beds
       - the correction from a plug-flow-inverted coefficient to a dispersion-inverted one
       - the axial effective dispersion coefficient of a mass-transferring species
     pymrm_api:
@@ -2851,7 +2857,8 @@ models:
         (182 <!-- claim: n_fig3_markers --> liquid markers at the shipped erasure
         band, plus five further marker sets shipped as a systematic-uncertainty
         sweep, plus the drawn correlation traced as a calibration control) is not
-        yet reviewed. The three results that carry the page use no data at all.
+        yet reviewed. The re-analysis (results 1 to 3) uses no digitised marker; its
+        bed voidage is fitted to a line drawn in Figure 2.
     related: [A3.5, D1.3, B1.1, A2.3]
 
   - id: B1.1

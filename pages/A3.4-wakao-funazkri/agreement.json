@@ -2,7 +2,7 @@
   "page": "A3.4",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -77,6 +77,86 @@
     "gas_saturation_Re_Ldp10": {
       "kind": "value",
       "value": 85.00821646451341,
+      "rtol": 1e-06
+    },
+    "liquid_correction_max_acetone": {
+      "kind": "value",
+      "value": 0.05202053715788768,
+      "rtol": 1e-06
+    },
+    "dax_ratio_gas_Re1000": {
+      "kind": "value",
+      "value": 1.0666666666666667,
+      "rtol": 1e-06
+    },
+    "gas_correction_Re1000_Ldp5": {
+      "kind": "value",
+      "value": 1.150973521291789,
+      "rtol": 1e-06
+    },
+    "liquid_correction_Re3_Ldp5": {
+      "kind": "value",
+      "value": 0.012558141052840366,
+      "rtol": 1e-06
+    },
+    "liquid_correction_Re3_Ldp5_pe2": {
+      "kind": "value",
+      "value": 0.012412905668262919,
+      "rtol": 1e-06
+    },
+    "eq11_vs_eq12_mean_abs_dev": {
+      "kind": "value",
+      "value": 0.05387188708158583,
+      "rtol": 1e-06
+    },
+    "eq11_vs_eq12_worst": {
+      "kind": "value",
+      "value": 0.13735628352904528,
+      "rtol": 1e-06
+    },
+    "eq11_vs_eq12_mean_abs_dev_Re3_900": {
+      "kind": "value",
+      "value": 0.23934076435025392,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900": {
+      "kind": "value",
+      "value": 0.4368678563870224,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_mean_abs_dev_eps_lo": {
+      "kind": "value",
+      "value": 0.029350157627188355,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_mean_abs_dev_eps_hi": {
+      "kind": "value",
+      "value": 0.04792450281765024,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_mean_abs_dev_E0_hi": {
+      "kind": "value",
+      "value": 0.01429774451521163,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_dev_Re10_Ldp5": {
+      "kind": "value",
+      "value": 0.5475812592919955,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_dev_Re10_Ldp40": {
+      "kind": "value",
+      "value": 0.9705948705643994,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_dev_Re30_Ldp5": {
+      "kind": "value",
+      "value": 0.10844298918639028,
+      "rtol": 1e-06
+    },
+    "eq11_reanalysed_dev_Re30_Ldp40": {
+      "kind": "value",
+      "value": 0.21887150014347312,
       "rtol": 1e-06
     },
     "pymrm_vs_eq7_n1600": {
@@ -178,6 +258,51 @@
       "kind": "value",
       "value": 1.6355566385090776,
       "rtol": 0.0001
+    },
+    "eq11_vs_fig2_mean_abs_dev": {
+      "kind": "value",
+      "value": 0.2868642432084433,
+      "rtol": 1e-06
+    },
+    "fig2_span_difference": {
+      "kind": "value",
+      "value": 0.39207183679657653,
+      "rtol": 1e-06
+    },
+    "gas_rss_powerlaw_over_eq12_form": {
+      "kind": "value",
+      "value": 0.9993811798970371,
+      "rtol": 0.0001
+    },
+    "gas_free_limit": {
+      "kind": "value",
+      "value": 0.9784345280147368,
+      "rtol": 0.0001
+    },
+    "gas_free_limit_se": {
+      "kind": "value",
+      "value": 2.0493474461124896,
+      "rtol": 0.0001
+    },
+    "fig2_span_eq12_ci_lo": {
+      "kind": "value",
+      "value": -0.11728625985538231,
+      "rtol": 0.05378864650370677
+    },
+    "fig2_span_eq12_ci_hi": {
+      "kind": "value",
+      "value": 0.408900826316583,
+      "rtol": 0.012564788864827507
+    },
+    "fig2_span_difference_ci_lo": {
+      "kind": "value",
+      "value": 0.2972545871483533,
+      "rtol": 0.006505421662935198
+    },
+    "fig2_span_difference_ci_hi": {
+      "kind": "value",
+      "value": 0.5114170251816619,
+      "rtol": 0.0073309783701396266
     },
     "recentre_median_shift_px": {
       "kind": "value",
@@ -469,6 +594,31 @@
       "value": 2.1732199024814647,
       "rtol": 1e-06
     },
+    "alpha_band_spread_beta_below": {
+      "kind": "value",
+      "value": 0.005453453015995979,
+      "rtol": 1e-06
+    },
+    "alpha_band_spread_beta_printed": {
+      "kind": "value",
+      "value": 0.015145878521634293,
+      "rtol": 1e-06
+    },
+    "alpha_band_spread_beta_above": {
+      "kind": "value",
+      "value": 0.025369964580528537,
+      "rtol": 1e-06
+    },
+    "refit_liquid_alpha_beta_fixed_se": {
+      "kind": "value",
+      "value": 0.017735593663058387,
+      "rtol": 1e-06
+    },
+    "refit_liquid_joint_F_iid": {
+      "kind": "value",
+      "value": 15.677227060350114,
+      "rtol": 1e-06
+    },
     "refit_liquid_alpha_cluster_ci_lo": {
       "kind": "value",
       "value": 1.040844388194451,
@@ -518,6 +668,16 @@
       "kind": "value",
       "value": 0.5466081685735071,
       "rtol": 0.020666914580232936
+    },
+    "refit_liquid_joint_wald_cluster": {
+      "kind": "value",
+      "value": 5.125384856588739,
+      "rtol": 0.05446050425295959
+    },
+    "refit_liquid_joint_p_cluster": {
+      "kind": "value",
+      "value": 0.07709688291914712,
+      "rtol": 0.13942760053182307
     },
     "gas_vs_liquid_se_ratio_alpha": {
       "kind": "value",
@@ -787,6 +947,152 @@
       "beta 0.6 read as 0.65",
       "eps_b 0.40 read as 0.50"
     ],
+    "liquid_correction_max_acetone": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "range of eq. (12) starts at Re = 10, not 3"
+    ],
+    "dax_ratio_gas_Re1000": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Figure 2 Sc 0.6 read as 6.0"
+    ],
+    "gas_correction_Re1000_Ldp5": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50"
+    ],
+    "liquid_correction_Re3_Ldp5": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50"
+    ],
+    "liquid_correction_Re3_Ldp5_pe2": [
+      "dispersion slope 0.5 read as 0.05",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50"
+    ],
+    "eq11_vs_eq12_mean_abs_dev": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_vs_eq12_worst": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_vs_eq12_mean_abs_dev_Re3_900": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_vs_eq12_mean_abs_dev_Re3_900": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_mean_abs_dev_eps_lo": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_mean_abs_dev_eps_hi": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_mean_abs_dev_E0_hi": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_dev_Re10_Ldp5": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_dev_Re10_Ldp40": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_dev_Re30_Ldp5": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
+    "eq11_reanalysed_dev_Re30_Ldp40": [
+      "eq. (2) stagnant term 20 read as the inert 0.28",
+      "dispersion slope 0.5 read as 0.05",
+      "Petrovic-Thodos Pe = 2 read as 20",
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459"
+    ],
     "eq12_vs_fig2_mean_abs_dev": [
       "Figure 2 Sc 0.6 read as 6.0",
       "alpha 1.1 read as 1.2",
@@ -946,6 +1252,94 @@
       "Figure 2 second-pass markers dropped",
       "Figure 2 decade heights swapped x <-> y",
       "Figure 2 refit unweighted"
+    ],
+    "eq11_vs_fig2_mean_abs_dev": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459",
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 Re origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "fig2_span_difference": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459",
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 Re origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "gas_rss_powerlaw_over_eq12_form": [
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "gas_free_limit": [
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "gas_free_limit_se": [
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "fig2_span_eq12_ci_lo": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 Re origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "fig2_span_eq12_ci_hi": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 Re origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "fig2_span_difference_ci_lo": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459",
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 Re origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
+    ],
+    "fig2_span_difference_ci_hi": [
+      "Figure 2 Sc 0.6 read as 6.0",
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "eps_b 0.40 read as 0.50",
+      "Petrovic-Thodos 0.357 read as 0.457",
+      "Petrovic-Thodos exponent -0.359 read as -0.459",
+      "Figure 2 ordinate origin 10 px off",
+      "Figure 2 Re origin 10 px off",
+      "Figure 2 rows not grouped by marker_id",
+      "Figure 2 second-pass markers dropped",
+      "Figure 2 decade heights swapped x <-> y"
     ],
     "recentre_median_shift_px": [
       "re-centring statistics over all paired rows"
@@ -1305,6 +1699,42 @@
       "Figure 3 left and right tick rows swapped",
       "erasure band 0 px shipped instead of 5"
     ],
+    "alpha_band_spread_beta_below": [
+      "beta 0.6 read as 0.65",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped"
+    ],
+    "alpha_band_spread_beta_printed": [
+      "beta 0.6 read as 0.65",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped"
+    ],
+    "alpha_band_spread_beta_above": [
+      "beta 0.6 read as 0.65",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped",
+      "band sweep without its band-off block"
+    ],
+    "refit_liquid_alpha_beta_fixed_se": [
+      "beta 0.6 read as 0.65",
+      "Figure 3 Re origin 10 px off",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped",
+      "erasure band 0 px shipped instead of 5"
+    ],
+    "refit_liquid_joint_F_iid": [
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "Figure 3 Re origin 10 px off",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped",
+      "erasure band 0 px shipped instead of 5"
+    ],
     "refit_liquid_alpha_cluster_ci_lo": [
       "Figure 3 Re origin 10 px off",
       "Figure 3 ordinate origin 10 px off",
@@ -1373,6 +1803,26 @@
       "Figure 3 decade heights swapped x <-> y",
       "erasure band 0 px shipped instead of 5",
       "band sweep without its band-off block",
+      "bootstrap resamples markers, not Re bins"
+    ],
+    "refit_liquid_joint_wald_cluster": [
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "Figure 3 Re origin 10 px off",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped",
+      "erasure band 0 px shipped instead of 5",
+      "bootstrap resamples markers, not Re bins"
+    ],
+    "refit_liquid_joint_p_cluster": [
+      "alpha 1.1 read as 1.2",
+      "beta 0.6 read as 0.65",
+      "Figure 3 Re origin 10 px off",
+      "Figure 3 ordinate origin 10 px off",
+      "Figure 3 decade heights swapped x <-> y",
+      "Figure 3 left and right tick rows swapped",
+      "erasure band 0 px shipped instead of 5",
       "bootstrap resamples markers, not Re bins"
     ],
     "gas_vs_liquid_se_ratio_alpha": [
@@ -1509,15 +1959,6 @@
     "gas_saturation_Re_Ldp10": [
       "Figure 2 Sc 0.6 read as 6.0"
     ],
-    "band_off_gained_median_line_px": [
-      "erasure band 0 px shipped instead of 5"
-    ],
-    "band_off_gained_median_score": [
-      "erasure band 0 px shipped instead of 5"
-    ],
-    "pymrm_vs_eq7_n1600": [
-      "ladder started at 4 cells, before the asymptotic range"
-    ],
     "pymrm_order_min": [
       "cylindrical divergence, nu = 1"
     ],
@@ -1526,6 +1967,15 @@
     ],
     "pymrm_finest_diff_over_residual": [
       "cylindrical divergence, nu = 1"
+    ],
+    "pymrm_vs_eq7_n1600": [
+      "ladder started at 4 cells, before the asymptotic range"
+    ],
+    "band_off_gained_median_line_px": [
+      "erasure band 0 px shipped instead of 5"
+    ],
+    "band_off_gained_median_score": [
+      "erasure band 0 px shipped instead of 5"
     ]
   }
 }
