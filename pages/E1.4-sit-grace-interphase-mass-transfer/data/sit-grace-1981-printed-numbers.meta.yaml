@@ -25,11 +25,12 @@ acquisition:
 conditions: >
   Journal page = PDF page + 326. U_mf is printed once, as 0.112 m/s on p. 327, and
   as 11.2 cm/s in Table 2. The OCR layer reads "20-80%" as "280%" and "3-8" as
-  "3-a" (p. 329, 333); the image values are given here. eps_mf, U_B and the mean
-  bubble size of eqns (3), (4) are printed nowhere.
+  "3-a" (p. 329, 333); the image values are given here. eps_mf and the mean
+  bubble size and velocity of eqns (3), (4) are printed nowhere; U_B of the 390 um
+  pair only as nose heights in Fig. 4.
 
 missing:
-  - "eps_mf, U_B, U-bar_B and D-bar_B: not printed (page inputs)"
+  - "eps_mf, U-bar_B and D-bar_B: not printed (page inputs); U_B of the 390 um pair only as nose heights in Fig. 4 (and Fig. 2 for a vertical pair)"
   - "the per-bubble data behind 9.6 and 8.5: plotted in Figs. 5, 6, 8 and 10, not digitised here; the data behind 3.4 (reference [5]) and the match behind 1.8 (reference [14]): not on this page"
 
 columns:

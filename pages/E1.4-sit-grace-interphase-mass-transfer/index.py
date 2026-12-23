@@ -27,20 +27,14 @@
 # **Catalog ID:** `E1.4` · **Structures:** `S1` (tracer balance of a growing bubble),
 # `S4` (the penetration problem behind the diffusive term) · **Tier:** T1
 #
-# **Sit and Grace (1981) say that when two bubbles in a gas fluidised bed interact, only the
-# throughflow, the gas flowing through the bubble, carries more tracer out, not the diffusion at
-# its surface; their own Table 2 supports the first half and leaves the second half open.**
-# They measured ozone leaving pairs of bubbles in a two-dimensional bed of 390 μm glass beads;
-# while the rear bubble approaches, the mass transfer coefficient of the front one is two to three
-# times that of an isolated bubble. For the six pairs of studies in Table 2 that can be ordered,
-# the larger increase goes with the larger throughflow share of the single-bubble coefficient, at
-# every voidage and bubble velocity within the page's brackets, as it must if that term is raised
-# by the same factor; whether the diffusive term is raised as well cannot be told from these
-# numbers. With their factor of 1.8 on the throughflow term, the balance along the printed bubble
-# volumes of Table 1 gives 3.07 to 3.43 cm³ transferred in 0.8 s (over the same brackets), against
-# 3.16 cm³ printed and 2.16 to 2.55 cm³ without the factor; the total alone does not show which term
-# is raised. The paper's own equation for a single bubble does not give the coefficient it prints
-# for an isolated bubble: its throughflow term alone is larger.
+# **Sit and Grace (1981) postulate that when two bubbles in a gas fluidised bed interact, the gas
+# flowing through them (the throughflow) carries more tracer out, while diffusion at their surface
+# hardly changes; their own Table 2 supports the first part and leaves the second open.** Of its
+# pairs of rows, the six that can be ordered show the larger increase at the larger throughflow
+# share, as one factor on that term requires. Their factor of 1.8 gives back the total transfer in
+# Table 1, but it was matched to such bubble pairs, so this is no independent test. The throughflow
+# term of their single-bubble equation alone exceeds the coefficient they print for an isolated
+# bubble.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -123,7 +117,7 @@ def say(text, **v):
 # tracer, and measured the concentration in each bubble over time (their Figs. 8 to 10 and
 # Table 1). During the approach period the front bubble of a pair transfers at
 # "9.6 and 8.5 cm/s for the front bubble in vertical and oblique alignment respectively"
-# against 3.4 cm/s for an isolated bubble (p. 330). Their Table 2 collects five studies whose
+# against 3.4 cm/s for an isolated bubble (p. 330). Their Table 2 collects five different types of particles (p. 333), whose
 # enhancement grows with particle size, and they reason from it:
 #
 # > "These considerations lead us to a postulate which explains in a semi-quantitative manner
@@ -209,7 +203,7 @@ def say(text, **v):
 # | $U_{mf}$ | minimum fluidization velocity, cm/s | `umf` |
 # | $\mathcal{D}_G$ | molecular diffusivity of the tracer, cm²/s | `DG` |
 # | $\epsilon_{mf}$ | voidage at minimum fluidization (not printed) | `eps` |
-# | $U_B$, $D_B$ | bubble velocity (not printed) and diameter | `UB`, `DB` |
+# | $U_B$, $D_B$ | bubble velocity (Fig. 4 for the 390 μm pair) and diameter | `UB`, `DB` |
 # | $k_T$, $k_D$ | throughflow and penetration terms | `k_throughflow`, `k_diffusion` |
 # | $f_T$ | throughflow fraction of the single-bubble coefficient | `fT` |
 # | $E_T$, $E_D$ | enhancement of each term | `ET`, `ED` |
@@ -228,8 +222,8 @@ def say(text, **v):
 #   over the printed $D_B$ range of the row.
 # - $U_B$ of the 390 μm bubbles: the slope of the front bubble's nose height in the approach
 #   period, read from Fig. 4 (the paper points to Fig. 4 for its "relatively constant"
-#   velocity, p. 330). Fig. 4 is an oblique pair; Fig. 2 prints a few nose heights of a vertical pair,
-#   which are not used here.
+#   velocity, p. 330). Fig. 4 is an oblique pair; Fig. 2 prints a few nose heights of a vertical pair;
+#   the page takes the velocity of its pair from Fig. 4 and the rest from brackets.
 # - The test condition **T** of the check values (U_mf 11.2 cm/s, D_G 0.2 cm²/s, D_B 15 cm,
 #   eps 0.40, U_B 90 cm/s) is a test point for the functions, not a statement about the
 #   paper; likewise the Table 2 midpoint condition **T2** (eps 0.40, c 0.711).
@@ -257,7 +251,7 @@ CONF = (0.90, 0.95)          # the confidence levels of the p. 330 verdict
 # | --- | --- |
 # | `sit-grace-1981-printed-numbers.csv` | every number of the text and equations the page uses, as printed (strings) |
 # | `sit-grace-1981-table1.csv` | Table 1, the tracer accounting of a vertical pair, every cell as printed |
-# | `sit-grace-1981-table2.csv` | Table 2, the five studies, every cell as printed ("12-15", "3-8", "small") |
+# | `sit-grace-1981-table2.csv` | Table 2, the five types of particles, every cell as printed ("12-15", "3-8", "small") |
 # | `sit-grace-1981-fig4.csv` | Fig. 4, nose height of the front bubble in the approach period (the slope fit uses the markers counted in the data summary below) |
 # | `sit-grace-1981-fig9.csv` | Fig. 9, concentration of the front, back and single bubble at the Table 1 times |
 #
@@ -887,10 +881,11 @@ def pair_context(C):
     return t1_numbers(C), thickness(C), t, float(kT(C, t["umf"], t["dim"]))
 
 
-def pair_transfer(C, ctx, eps, UB, merged, fT=1.0, fD=1.0):
+def pair_transfer(C, ctx, eps, UB, merged, fT=1.0, fD=1.0, until=1.1):
     """Eqn (1) marched along the printed volumes of Table 1: cm3 transferred between 0.3 s and
-    1.1 s, from the printed V_B C_B at 0.3 s. ``fT`` and ``fD`` multiply the throughflow and the
-    diffusive term. After 0.7 s the pair is one bubble (``merged``) or two that grow together."""
+    ``until`` (0.6 or 1.1 s), from the printed V_B C_B at 0.3 s. ``fT`` and ``fD`` multiply the
+    throughflow and the diffusive term. After 0.7 s the pair is one bubble (``merged``) or two that
+    grow together."""
     T1, w, t, k_t = ctx
 
     def I(a, b, V0, V1):
@@ -898,6 +893,9 @@ def pair_transfer(C, ctx, eps, UB, merged, fT=1.0, fD=1.0):
                 + fD * int_kd_s_over_v(a, b, V0, V1, w, t["DG"], eps, UB, 1.0, C.convention, C.size_factor))
     f3, r3, f6, r6 = T1[("0.3", "front")], T1[("0.3", "rear")], T1[("0.6", "front")], T1[("0.6", "rear")]
     f7, r7, res = T1[("0.7", "front")], T1[("0.7", "rear")], T1[("1.1", "resultant")]
+    if until == 0.6:
+        return (f3["P"] + r3["P"] - f3["P"] * math.exp(-I(0.3, 0.6, f3["V"], f6["V"]))
+                - r3["P"] * math.exp(-I(0.3, 0.6, r3["V"], r6["V"])))
     f = f3["P"] * math.exp(-I(0.3, 0.6, f3["V"], f6["V"]) - I(0.6, 0.7, f6["V"], f7["V"]))
     r = r3["P"] * math.exp(-I(0.3, 0.6, r3["V"], r6["V"]) - I(0.6, 0.7, r6["V"], r7["V"]))
     k = res["V"] / (f7["V"] + r7["V"])
@@ -1145,7 +1143,8 @@ say("**Throughflow.** Murray's term, as eqns (1) and (2) use it, is <<a:.4g>> of
 #
 # Under E10, with one and the same factor for every row, throughflow-only enhancement predicts the
 # increases in the order of $f_T$, diffusion-only in the reverse order, a uniform one the same
-# increase everywhere. The paper does not say that the factor is the same.
+# increase everywhere. The paper does not say this of the rows of Table 2, but its eqns (3) and (4) use one factor for
+# every particle size (p. 334).
 # Each row's $f_T$ is evaluated at every corner of its own brackets ($\epsilon_{mf}$, $c$ and
 # the printed ends of $D_B$, independently per row), and every count below holds over every
 # joint corner of the five rows.
@@ -1224,8 +1223,8 @@ say("**(c) Both parts free.** A least-squares fit of the increase to $(E_T - 1) 
 # ### R3. The 390 μm coefficients against eqn (1)
 #
 # The paper's conditions (p. 327, Table 2): $U_{mf}$ 11.2 cm/s, $\mathcal{D}_G$ 0.2 cm²/s,
-# $D_B$ 12 to 15 cm; $U_B$ from Fig. 4; $\epsilon_{mf}$ over its bracket. The 9.6, 8.5 and 3.4
-# cm/s are the paper's least-squares fits (its ref. [14]). Its Figs. 5, 6, 8 and 10 plot the areas and
+# $D_B$ 12 to 15 cm; $U_B$ from Fig. 4; $\epsilon_{mf}$ over its bracket. The 9.6 and 8.5
+# cm/s are the paper's least-squares fits (p. 330, citing its ref. [14]). Its Figs. 5, 6, 8 and 10 plot the areas and
 # concentrations of the individual bubbles, but do not say which points were fitted; this page does not
 # digitise them. The 3.4 cm/s is from its ref. [5]. The page does only arithmetic on the three.
 
@@ -1339,8 +1338,8 @@ plt.show()
 say("**The tracer balance (E9).** For the front bubble over the approach period (0.3 to 0.6 s, $V_B$ linear in "
     "time, $w$ = 0.9 cm), Table 1 implies $K$ = <<K:.2f>> cm/s (<<Kh>> over half a unit of the printed "
     "volumes and products) at a perimeter factor 1; the printed 9.6 would follow at a transfer surface <<p96:.3f>> "
-    "times the circle's and the isolated 3.4 at <<p34:.2f>> times, if Table 1's cells were the data behind them (the 9.6 "
-    "is a fit to the individual bubbles, not to Table 1's averages). With Table 1's volumes and "
+    "times the circle's and the isolated 3.4 at <<p34:.2f>> times, if Table 1's cells were the data behind them (the paper does not say "
+    "to which data the 9.6 was fitted). With Table 1's volumes and "
     "the Fig. 9 front curve instead of the $C_B$ column, $K$ = <<Kf:.2f>> cm/s, and the printed 9.6 lies <<btw>> the two. Marched forward from the 0.3 s "
     "cell, $V_BC_B$ at 0.6 s is <<v96:.3f>> cm³ at $K$ = 9.6, <<v34:.3f>> at 3.4 and <<v1>> with eqn (1) along the "
     "growing bubble, against the printed 1.12. The rear bubble's apparent $K$ is <<r1:.2f>> cm/s with the printed "
@@ -1352,7 +1351,7 @@ say("**The tracer balance (E9).** For the front bubble over the approach period 
 # %% [markdown]
 # ### R5. Eqns (3), (4) from the paper's numbers
 #
-# "(Table 2)" for "the final 0.8 s" (p. 334) is read here as Table 1, which spans 0.3 to 1.1 s
+# "(Table 2)" for "the final 0.8 s" (p. 334) is read here as Table 1, which spans 0.3 to 1.1 s.
 # A printed constant is compared in half units of its last printed digit.
 
 # %%
@@ -1369,15 +1368,30 @@ say("E5 gives E = <<E:.2f>>, as printed. Then $E/\\pi$ = <<ep:.4f>>, and the pri
     c4=span(M["r5_c4_lo"], M["r5_c4_hi"], ".2f"), n=M["r5_inside"], k=M_span("r5_K3_over_K1", ".3f"))
 
 # %%
+_T1N = t1_numbers(C0)
+_T106 = float(cell(C0, "0.6", "rear", "cum_transfer_cm3"))            # printed cumulative transfer at 0.6 s
+_CTX = pair_context(C0)
+_E06 = [[pair_transfer(C0, _CTX, e, u, True, f, 1.0, until=0.6) for e in EPS_BR for u in (PAIR_UB[0], fig4_slope(C0)[0], PAIR_UB[1])]
+        for f in (M["r6_factor"], 1.0)]
+
+# %%
 say("The paper says that its 1.8 \"gives a good matching of experimental and predicted interphase transfer for the "
-    "390 μm particles\" (p. 334, its ref. [14]). Table 1 agrees with that. Eqn (1), marched along the printed volumes of "
+    "390 μm particles\" (p. 334, its ref. [14]). The total of Table 1 comes back with it, which is no independent test: the 1.8 was matched to such pairs in the same beads. Eqn (1), marched along the printed volumes of "
     "the pair from the printed $V_BC_B$ at 0.3 s, with the factor <<E:.1f>> on the throughflow term, transfers <<w>> cm³ in the "
     "<<sp:.1f>> s of Table 1, against the printed <<pr:.2f>> cm³ and <<wo>> cm³ without the factor "
     "($\\epsilon_{mf}$ <<e0:.2f>> to <<e1:.2f>>, $U_B$ of <<u0:.0f>>, <<ub:.1f>> and <<u1:.0f>> cm/s, the pair as one bubble or as "
     "two after 0.7 s; $U_B$ of <<u0:.0f>> and <<u1:.0f>> cm/s are page brackets about Fig. 4's slope). The total does not show which "
-    "term is enhanced: a factor of <<ed>> on the diffusive term alone gives the printed total as well.",
+    "term is enhanced: a factor of <<ed>> on the diffusive term alone gives the printed total as well. <<nb>> at 0.6 s the march gives "
+    "<<w6>> cm³ with the factor and <<wo6>> cm³ without it, against <<p6:.2f>> cm³ printed. The printed total uses the "
+    "product <<pp:.2f>> cm³ at 1.1 s; with the printed <<cb>> % it would be <<t4:.2f>> cm³.",
     E=M["r6_factor"], w=M_span("r6_with", ".2f"), sp=M["r6_span_s"], pr=M["r6_printed_total"], wo=M_span("r6_without", ".2f"),
-    e0=EPS_BR[0], e1=EPS_BR[1], u0=PAIR_UB[0], u1=PAIR_UB[1], ub=fig4_slope(C0)[0], ed=M_span("r6_ED", ".1f"))
+    e0=EPS_BR[0], e1=EPS_BR[1], u0=PAIR_UB[0], u1=PAIR_UB[1], ub=fig4_slope(C0)[0], ed=M_span("r6_ED", ".1f"),
+    nb=("The course in time does not come back:" if not (min(_E06[0]) <= _T106 <= max(_E06[0]))
+        else "The course in time comes back as well:"),
+    w6=span(min(_E06[0]), max(_E06[0]), ".2f"), wo6=span(min(_E06[1]), max(_E06[1]), ".2f"), p6=_T106,
+    pp=_T1N[("1.1", "resultant")]["P"], cb=_T1N[("1.1", "resultant")]["sC"],
+    t4=_T1N[("0.3", "front")]["P"] + _T1N[("0.3", "rear")]["P"]
+    - _T1N[("1.1", "resultant")]["V"] * _T1N[("1.1", "resultant")]["C"])
 
 # %% [markdown]
 # ## Validation
@@ -1457,7 +1471,7 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
     "- **Eqns (3), (4)** follow from 1.8 and 40 % <<w>> half a unit of their printed digit (<<h3:.2f>> and "
     "<<h4:.3f>> half units); over the stated 30 to 60 %, <<ni:d>> of 2 printed constants stay inside the range. Along the "
     "printed volumes of the pair, eqn (1) with the 1.8 on the throughflow term transfers <<tw>> cm³ in 0.8 s, against "
-    "<<pr:.2f>> cm³ printed and <<two>> cm³ without the factor; the total does not show which term is enhanced. The 40 % is a "
+    "<<pr:.2f>> cm³ printed and <<two>> cm³ without the factor; the total does not show which term is enhanced and, the 1.8 being matched to such pairs, is no independent test of it. The 40 % is a "
     "choice inside the paper's visual estimate, which this page does not test, and nothing here tests eqns (3), (4) "
     "against a freely bubbling bed.",
     ct=span(M["r2_conc_T_min"], M["r2_conc_T_max"], "d"), np=M["r2_n_pairs"],
@@ -1495,13 +1509,13 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
 #
 # - For eqns (1) and (2) of another bed add `k_throughflow` and `k_diffusion` from `model.py`; for
 #   eqns (3) and (4) add 0.4 or 1/3 times $U_{mf}$ to `k_diffusion`, with the mean bubble size and
-#   velocity. $\epsilon_{mf}$ and $U_B$ must come from the user, the paper prints neither.
+#   velocity. $\epsilon_{mf}$ and $U_B$ must come from the user: the paper prints no voidage, and a velocity only for its own pairs (Figs. 2 and 4).
 #   Read eqns (3) and (4) as approximate, as the paper does: constants "given only to a single
 #   significant figure, reflecting the approximate nature of the correction" (p. 334). The 1.8 is
 #   matched to vertical pairs in one two-dimensional bed of 390 μm beads (p. 334) and the 40 % comes
 #   from visual observation; neither is a fit to a freely bubbling bed. Eqn (4) carries the
 #   two-dimensional 1.8 over to spheres, and the paper itself says that quantitative
-#   two-dimensional data must be modified before they are applied in three dimensions (p. 327).
+#   two-dimensional data must be modified before they are applied in three dimensions (p. 327), although it finds similar enhancement in both (p. 334).
 # - The throughflow term is Murray's, half of Davidson's in 2-D and a third in 3-D (page
 #   `E1.2`). A reactor model that uses Davidson's throughflow (page `E2.1`) and adds an
 #   enhancement from this paper applies it to a different base.
@@ -1642,7 +1656,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
       f"least one row; open: {', '.join(_open) or 'none'}")
 
 # %%
-# The numbers of the opening, checked against the claims.
+# The numbers of the README, checked against the claims.
 for lit, nm in (("3.07", "r6_with_min"), ("3.43", "r6_with_max"), ("2.16", "r6_without_min"),
                 ("2.55", "r6_without_max"), ("3.16", "r6_printed_total"), ("0.8", "r6_span_s"),
                 ("1.8", "r6_factor")):
