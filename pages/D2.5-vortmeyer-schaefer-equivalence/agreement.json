@@ -334,6 +334,13 @@
       "value": -0.00022808190027567843,
       "rtol": 0.001
     },
+    "onepct_max_abs_diff": {
+      "kind": "bound",
+      "value": 0.009966154690632265,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the opening's 1 % of the step: the larger of the two largest differences, at tau = 0.05 and 0.15"
+    },
     "space_order_min": {
       "kind": "bound",
       "value": 1.5562200960263426,
@@ -636,6 +643,12 @@
       "structural": true,
       "note": "the chosen round time of the profile reads"
     },
+    "tau_round_second": {
+      "kind": "exact",
+      "value": 0.15,
+      "structural": true,
+      "note": "the second round time of the profile reads"
+    },
     "check_values_reproduced": {
       "kind": "exact",
       "value": 47,
@@ -903,6 +916,12 @@
     "lead_over_invSt_t015": [
       "Nu from Eq. 18 for Eq. 19",
       "space ladder with 2000 cells for 2430"
+    ],
+    "onepct_max_abs_diff": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection"
     ],
     "space_order_min": [
       "Nu from Eq. 18 for Eq. 19",

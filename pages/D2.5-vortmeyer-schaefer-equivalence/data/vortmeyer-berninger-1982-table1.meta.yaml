@@ -1,0 +1,31 @@
+dataset_id: vortmeyer-berninger-1982-table1
+title: "Data for the heat transfer calculation of Vortmeyer and Berninger (1982), Table 1"
+status: complete
+source:
+  authors:
+  - Vortmeyer, D.
+  - Berninger, R.
+  year: 1982
+  container: "AIChE Journal 28(3), 508-510 (Comments on 'Theoretical prediction of effective heat transfer parameters in packed beds')"
+  doi: 10.1002/aic.690280321
+  access: institutional subscription (lawful access); scanned PDF, text layer not used
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 2
+  note: Printed values.
+acquisition:
+  method: table
+  figure: Table 1, journal page 509 (PDF page 2)
+  tool: poppler pdftoppm 300 ppi
+  procedure: Read from the page image. Kept as printed strings (read with dtype=str).
+  operator: "Claude Sonnet 5.5 (read from the page image)"
+  date: "2026-12-23"
+  estimated_error: None beyond the printed rounding.
+columns:
+  - {name: quantity, unit: "-", description: "name used by the page"}
+  - {name: value, unit: see unit column, description: "the printed value as a string"}
+  - {name: unit, unit: "-", description: "unit"}
+  - {name: note, unit: "-", description: "remark"}
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page image is NOT reproduced.

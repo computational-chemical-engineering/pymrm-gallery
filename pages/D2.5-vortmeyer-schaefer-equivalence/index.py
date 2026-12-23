@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "One- and two-phase packed-bed heat models (Vortmeyer and Schaefer, 1974)"
-# description: "How equivalent are the two models? The axial conductivity of Eq. 15 is the exact variance closure of the two-phase model in an unbounded bed; pymrm measures what is left over, in the paper's own Fig. 4 bed."
+# description: "For a packed bed heated by a step in the gas temperature, one temperature with the axial conductivity of Eq. 15 matches the spreading of the two-phase model exactly in an unbounded adiabatic bed with a gas of negligible heat capacity; pymrm measures what is left over, in the paper's own Fig. 4 bed."
 # categories: [sec:D, struct:S4, struct:S7, tier:T1, data:tier4]
 # date: 2026-11-29
 # ---
@@ -26,15 +26,16 @@
 #
 # **Catalog ID:** `D2.5` · **Structures:** `S4`, `S7` · **Tier:** T1
 #
-# A packed bed heated by a gas stream is described either by a two-phase model (gas and
-# solid temperatures linked by a heat transfer coefficient h) or by a one-phase model with
-# an axial effective conductivity. Vortmeyer and Schaefer (1974) showed that the two
-# coincide if the second derivatives of the two temperatures are equal (their Eq. 13), with
-# the one-phase conductivity
-# $\lambda_{ax} = \lambda_0 + \dot m_f^2 c_f^2/(h a)$ (Eq. 15). This page asks how
-# equivalent the two models are. It solves both on the same pymrm grid for the paper's
-# Fig. 4 bed, measures the difference, recovers the unprinted solid conductivity from the
-# digitised Fig. 4, and recomputes the correlation comparison of Figs. 1 and 2.
+# **For a packed bed heated by a step in the gas temperature, one temperature with a larger
+# axial conductivity describes the bed nearly as well as separate gas and solid temperatures:
+# in the bed of the paper's Fig. 4 the two differ by at most 1 % of the step, from
+# τ = 0.05 (the earliest time computed) to τ = 0.15.** Vortmeyer and Schaefer (1974) derive
+# that conductivity (their Eq. 15); it gives the spread of the temperature front exactly in
+# an unbounded bed, as Cresswell and Dixon (1982) showed by matching second moments. This
+# holds for an adiabatic bed without reaction and a gas of negligible heat capacity, and
+# the 1 % is computed for this one bed. In a steady bed that loses heat at the wall the added
+# term does not belong. The paper prints no measurements; the comparison is with its
+# calculated curves.
 #
 # **What the comparisons are.** The paper prints no measurement of its own. Fig. 4 is the
 # authors' computed solution, digitised: a reproduction test of a model. Figs. 1 and 2
@@ -108,7 +109,7 @@ def show(frame, uuid, digits=None):
 # model has a single temperature and lumps every axial spreading mechanism into one
 # effective conductivity. Yagi, Kunii and Wakao measured that conductivity as
 # $\lambda_0 + \delta\,Re\,Pr\,\lambda_f$ with $0.7 < \delta < 0.8$ (the paper's
-# Eqs. 8 and 9; the printed-numbers file ties the lower limit to lead shot and steel balls and the upper to
+# Eqs. 8 and 9; the legend of Fig. 1 ties the lower limit to lead shot and steel balls and the upper to
 # glass beads and limestone, so the two limits are material-specific). Vortmeyer and Schaefer derived the flow-dependent part instead from h:
 # heat that must pass between gas and solid spreads the thermal front as a
 # conductivity would. Their statements under test:
@@ -172,7 +173,11 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 # \theta_{\zeta\zeta}/Pe_0$; one-phase: $\varphi_\tau = \varphi_{\zeta\zeta}/Pe -
 # \varphi_\zeta$; cold bed (0) at $\tau = 0$, inlet gas at 1.
 #
-# **Why Eq. 15 is exact to second order** (derived here). In an unbounded bed Eq. 5
+# **Why Eq. 15 is exact to second order.** Cresswell and Dixon (1982, AIChE J. 28,
+# 511-513) showed, with the conduction in the fluid, that Eq. 13 amounts to matching the
+# second moments of the temperature response, for an adiabatic bed and a gas of negligible
+# heat capacity. Here the same is derived for the solid profile of Eqs. 5 and 6, together
+# with the terms that are left out. In an unbounded bed Eq. 5
 # makes the gas profile the solid profile smoothed by an exponential kernel of mean
 # $1/St$. With the transform $\tilde\theta(q) = \int \theta\,e^{q\zeta}\,d\zeta$ the
 # two-phase model gives $d\tilde\theta/d\tau = g(q)\,\tilde\theta$ with
@@ -193,9 +198,12 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 # - **A1** Pr = 0.71 for Fig. 4 (the value of the Figs. 1 and 2 legends; Fig. 4 prints no Pr).
 # - **A2** $\lambda_s/\lambda_f$ is not printed. The check values and the model results
 #   use 40, the value the fit of R3 recovers from Fig. 4 (sensitivity to 20 and 60 in R2).
-# - **A3** The 200 s and 600 s of Fig. 4 cannot be converted to $\tau$ ($\rho_s c_s$ is not
-#   printed). R2 reports round times $\tau$ = 0.05 and 0.15 near the fitted Fig. 4 times; R3
-#   fits the two times.
+# - **A3** The paper does not print $\rho_s c_s$, so R3 fits the two times. Vortmeyer and
+#   Berninger (1982, AIChE J. 28, 508-510, Table 1) print properties for a bed of 3 mm
+#   particles heated from 293 to 433 K; R3 converts the two times with them and with
+#   ε = 0.38, and takes their stagnant conductivity to $\lambda_s/\lambda_f$ through
+#   Krupiczka's relation. They do not say that Fig. 4 was computed with these values. R2
+#   reports round times $\tau$ = 0.05 and 0.15 near the fitted Fig. 4 times.
 # - **A4** Spheres, $a = 6(1-\varepsilon)/d$, as the paper states after Eq. 17.
 # - **A5** ε = 0.4 in Figs. 1 and 2 (printed for Eqs. 19 and 19a only).
 
@@ -428,6 +436,7 @@ def profile_study(ladder=LADDER, **kw):
     g = bed(lam_ratio=kw.get("lam_ratio", LAM), nu_eq=kw.get("nu_eq", "19"))
     out["lead_over_invSt_t005"] = val["lead_gas_solid_half_t005"] * g["St"] - 1.0
     out["lead_over_invSt_t015"] = val["lead_gas_solid_half_t015"] * g["St"] - 1.0
+    out["onepct_max_abs_diff"] = max(abs(val["maxdiff_signed_t005"]), abs(val["maxdiff_signed_t015"]))
     keys = [k for k in orders if not k.startswith(NO_ORDER)]
     out["space_order_min"] = min(orders[k] for k in keys)
     out["space_order_max"] = max(orders[k] for k in keys)
@@ -545,7 +554,7 @@ show(pd.DataFrame(rows, columns=["tau", "theta2(0)", "phi1(0)", "zeta(theta2 = 0
 say(f"The largest difference between the two-phase solid and the one-phase temperature is "
     f"{PR['maxdiff_signed_t005']:.5f} at τ = 0.05 (ζ = {PR['maxdiff_zeta_t005']:.4f}, just "
     f"behind the half-temperature point) and {PR['maxdiff_signed_t015']:.5f} at τ = 0.15: "
-    f"{100 * abs(PR['maxdiff_signed_t005']):.2f} % of the temperature rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15. It does not hinge on the unprinted "
+    f"{100 * abs(PR['maxdiff_signed_t005']):.2f} % of the temperature rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15. It stays near 1 % for the unprinted "
     f"conductivity: {SE['maxdiff_signed_t005_r20']:.5f} at λs/λf = {LAMS[0]:g} and "
     f"{SE['maxdiff_signed_t005_r60']:.5f} at {LAMS[1]:g}. The gas leads the solid at half temperature by "
     f"{PR['lead_gas_solid_half_t005']:.6f} at τ = 0.05, which is 1/St = {GR['inv_St_fig4']:.6f} to "
@@ -707,6 +716,23 @@ say(f"(a) Over the {len(FIG4)} levels the gap between the two solid lines is "
     f"property of the authors' glass.")
 
 # %%
+VB = load_data("vortmeyer-berninger-1982-table1.csv", page=PAGE, dtype=str).set_index("quantity")["value"].astype(float)
+VB_MDOT = BED["Re"] * VB["eta"] / VB["dp"]                         # mass flux of the Re = 15 profile
+VB_TAU = {t: t * VB_MDOT * VB["cf"] / ((1 - BED["eps"]) * VB["rho_s"] * VB["cs"] * (P("L_fig4")))
+          for t in (P("t1_fig4"), P("t2_fig4"))}                    # tau = t w/L with the Fig. 4 voidage
+VB_RATIO = VB["ks"] / VB["kf_molecular"]
+VB_LAM = one_root(lambda lam: M.krupiczka(lam, VB["eps"], K) - VB_RATIO, 5.0, 500.0)
+say(f"Vortmeyer and Berninger (1982), Table 1, print the properties of a bed of {VB['dp'] * 1e3:g} mm particles "
+    f"heated from {VB['T0']:g} to {VB['Tin']:g} K, with ε = {VB['eps']:g}, ρs = {VB['rho_s']:g} kg/m³ and "
+    f"cs = {VB['cs']:g} J/(kg K). With these and the Fig. 4 voidage ε = {BED['eps']:g}, the two times "
+    f"{P('t1_fig4'):g} s and {P('t2_fig4'):g} s of Fig. 4 are τ = {VB_TAU[P('t1_fig4')]:.4f} and "
+    f"{VB_TAU[P('t2_fig4')]:.4f} (the fit above gives {F4['fig4_fit_tau200']:.4f} and "
+    f"{F4['fig4_fit_tau600']:.4f}); their stagnant conductivity, {VB_RATIO:.2f} λf at ε = {VB['eps']:g}, corresponds to "
+    f"λs/λf = {VB_LAM:.1f} in Krupiczka's relation (the fit above gives {F4['fig4_fit_lam']:.1f}). "
+    f"The note does not say that Fig. 4 of 1974 was computed with this table, so these numbers "
+    f"are a comparison with the fit, not a check of it.")
+
+# %%
 def r3_figure():
     """Digitised Fig. 4 points over the fitted model curves."""
     x = (F4["fig4_fit_lam"], F4["fig4_fit_tau200"], F4["fig4_fit_tau600"])
@@ -736,7 +762,9 @@ r3_figure()
 # ### R4: Figs. 1 and 2, what Eq. 17 says about Yagi's delta
 #
 # Eq. 17 solved for $\delta$ gives $\delta_{eff} = Re\,Pr/(6(1-\varepsilon)Nu)$ with
-# ε = 0.4 and Pr = 0.71 as on p. 487; the paper compares it with Yagi's 0.7 to 0.8.
+# ε = 0.4 and Pr = 0.71 as on p. 487; the paper compares it with Yagi's 0.7 to 0.8
+# in Fig. 1 (0.7 for lead shot and steel balls, 0.8 for glass beads and limestone) and with 0.7
+# alone in Fig. 2 (lead shot and steel balls); the page tests both figures against the band.
 
 # %%
 say(f"Along Fig. 1 (Eq. 18, Re {P('nu18_Re_lo'):g} to {P('nu18_Re_hi'):g}) δeff rises from "
@@ -754,7 +782,11 @@ say(f"Along Fig. 1 (Eq. 18, Re {P('nu18_Re_lo'):g} to {P('nu18_Re_hi'):g}) δeff
     f"by {100 * (1 - F12['Nu_eq19a_over_eq19_Re180']):.2f} % at the stated switch Re = {P('nu19_Re_hi'):g}. Whether "
     f"this is S1's \"good agreement within experimental accuracy\" cannot be decided from the paper: it "
     f"prints neither Yagi's points nor their scatter. The figures compare two correlations, so they "
-    f"neither prove nor disprove Eq. 13.")
+    f"neither prove nor disprove Eq. 13. The comparison was questioned later. Cresswell and Dixon "
+    f"(1982, AIChE J. 28, 511-513) plot the axial data of Yagi et al. among \"steady state\" data "
+    f"(their Fig. 2); they say that these data scatter widely and that their trend is in line with a "
+    f"conductivity without the exchange term, and that dynamic data on glass spheres (Gunn and De Souza "
+    f"1974, their Fig. 3) show up the relation with it.")
 
 # %%
 def r4_figure():
@@ -788,7 +820,7 @@ say(f"Exit-curve variance: {MO['exit_var_two_phase_r40']:.7f} for the two-phase 
     f"{MO['exit_var_one_phase_r40']:.7f}, agreement to below 1e-6 relative, here "
     f"{MO['exit_var_one_phase_vs_closed']:.0e}). The gap is {MO['exit_var_gap_r40']:.3e}, "
     f"{100 * MO['exit_var_gap_rel']:.2f} % of the variance: the two models, each with its own boundary conditions, give "
-    f"exit variances {100 * MO['exit_var_gap_rel']:.2f} % apart. "
+    f"exit variances {100 * MO['exit_var_gap_rel']:.2f} % apart in this bed of {BED['L_over_d']:.0f} particle diameters. "
     f"The mean is 1 for both to below 1e-9 (here {MO['exit_mean_dev']:.0e}).")
 
 # %% [markdown]
@@ -928,6 +960,8 @@ for n_ in PR:
         claims.value(n_, PR[n_], rtol=1e-3)
 claims.value("lead_over_invSt_t005", PR["lead_over_invSt_t005"], rtol=1e-3)
 claims.value("lead_over_invSt_t015", PR["lead_over_invSt_t015"], rtol=1e-3)
+claims.bound("onepct_max_abs_diff", PR["onepct_max_abs_diff"], max=0.01, basis="chosen",
+             note="the opening's 1 % of the step: the larger of the two largest differences, at tau = 0.05 and 0.15")
 claims.bound("space_order_min", PR["space_order_min"], min=1.5, max=2.2, basis="chosen",
              note="theory 2; the inlet face at tau = 0.05 is short of asymptotic on 810 cells")
 claims.bound("space_order_theta0_fine", FO["space_order_theta0_fine"], min=1.7, max=2.2, basis="theory",
@@ -972,6 +1006,7 @@ claims.exact("limit_maxdiff_zeta", LI["limit_maxdiff_zeta"])
 claims.exact("fig4_levels_used", len(FIG4), structural=True, note="digitised rows, a data count")
 claims.exact("fig4_levels_total", len(FIG4_ALL), structural=True, note="digitised rows, a data count")
 claims.exact("tau_round_first", TAUS[0], structural=True, note="the chosen round time of the profile reads")
+claims.exact("tau_round_second", TAUS[1], structural=True, note="the second round time of the profile reads")
 claims.exact("check_values_reproduced", len(DEV), structural=True, note="rows of check_values.csv")
 
 
@@ -1048,8 +1083,8 @@ print(f"{len(ROWS)} rows; {len(caught)} of {len(claims.metrics)} claims are fail
 # ### The finding
 
 # %%
-say(f"**How equivalent are the two models?** Eq. 15 is the exact variance closure of the two-phase "
-    f"model: in an unbounded bed the one-phase model with λax = λ0 + ṁ²c²/(ha) has the same front "
+say(f"**How equivalent are the two models?** Eq. 15 matches the variance of the two-phase "
+    f"model exactly in an unbounded adiabatic bed with a gas of negligible heat capacity (second-moment matching, Cresswell and Dixon 1982): in an unbounded bed the one-phase model with λax = λ0 + ṁ²c²/(ha) has the same front "
     f"speed and the same spreading rate (2/Pe = {GR['kappa2_rate_r40']:.5f} per unit τ, equal to the "
     f"series of the two-phase exponent to below 1e-12), and misses only the third and higher cumulants: "
     f"the third grows at 6/St² = {GR['kappa3_rate']:.3e} per unit τ. It is not an identity: in the "
@@ -1060,17 +1095,19 @@ say(f"**How equivalent are the two models?** Eq. 15 is the exact variance closur
     f"{SE['maxdiff_signed_t005_r60']:.4f} at λs/λf = {LAMS[1]:g} and "
     f"{SE['maxdiff_signed_t005_r20']:.4f} at {LAMS[0]:g}. At half temperature that difference displaces the one-phase "
     f"curve by {PR['half_offset_t005']:.5f} in ζ, {OFFSET_RATIO:.2f} of the drawn line's mean horizontal "
-    f"width ({F4['fig4_line_width_zeta']:.4f}), too little to see there. At the foot, where the paper's "
-    f"dashed one-phase line does emerge beside the solid line, the two-phase solid lies up to "
-    f"{PR['foot_diff_t005']:.4f} above the one-phase curve; the dashed line is not digitised, so that part "
-    f"is not tested. S2 holds to {100 * abs(PR['maxdiff_signed_t005']):.2f} % of the rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15. Eq. 13 "
+    f"width ({F4['fig4_line_width_zeta']:.4f}), too little to see there. The paper's "
+    f"dashed one-phase line emerges beside the solid line at the foot and at the top; at the foot the two-phase solid lies up to "
+    f"{PR['foot_diff_t005']:.4f} above the one-phase curve. The dashed line is not digitised, so that part "
+    f"is not tested. S2 holds to {100 * abs(PR['maxdiff_signed_t005']):.2f} % of the rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15. The 1 % belongs to this bed: "
+    f"stagnant conduction is {100 * (1 - GR['exchange_share_fig4_r40']):.0f} % of λax here (Re = {BED['Re']:g}), and the page has not run "
+    f"other Reynolds numbers, where the exchange term has another share of λax. Eq. 13 "
     f"itself, which S0 says Fig. 4 shows well fulfilled, holds less closely: gas and solid second "
     f"derivatives differ by {100 * PR['eq13_rms_t005']:.0f} % (τ = 0.05) and "
     f"{100 * PR['eq13_rms_t015']:.0f} % (τ = 0.15) of the rms solid second derivative over "
     f"{EQ13_LO:g} < ζ < {EQ13_HI:g}; the two models still agree to {100 * abs(PR['maxdiff_signed_t005']):.2f} % (τ = 0.05) and {100 * abs(PR['maxdiff_signed_t015']):.2f} % (τ = 0.15) of the rise because that residual enters "
     f"the solid balance only at order 1/St². S3 holds the same way: its conclusion to those percentages of the rise, its premise (Eq. 13 well fulfilled) only to the residual just quoted. The one-phase temperature stands for the solid's: the gas runs up to "
     f"{PR['gas_solid_max_t005']:.3f} above the two-phase solid at τ = 0.05. The two models, each with its own boundary conditions, give exit "
-    f"variances {100 * MO['exit_var_gap_rel']:.2f} % apart. For the paper's correlation check (S1), "
+    f"variances {100 * MO['exit_var_gap_rel']:.2f} % apart in this bed of {BED['L_over_d']:.0f} particle diameters. For the paper's correlation check (S1), "
     f"Eq. 17 gives a δ inside Yagi's band only for Re {F12['Re_cross_eq18_delta07']:.1f} to "
     f"{F12['Re_cross_eq18_delta08']:.1f} in Fig. 1 and from {F12['Re_cross_eq19_delta07']:.1f} to "
     f"{P('fig2_Re_hi'):g} in Fig. 2; the paper prints no data and no scatter, so its \"within "
@@ -1096,11 +1133,20 @@ print(f"notebook run time (here {time.time() - T_START:.0f} s)")
 #
 # ## Reuse
 #
-# `model.TwoPhase` and `model.OnePhase` take the dimensionless groups, so any one-dimensional gas-solid bed
-# with negligible gas capacity and constant properties fits: compute St, β0 and Pe0 from the bed (`bed_groups` uses
-# the paper's correlations; pass `nu` or `lam0_over_lamf` for others). The one-phase model is
-# safe where the largest difference above is small against what the application needs;
-# it shrinks with St (V4) and, over the tested window (τ = 0.05 to 0.15), with time; the one-phase temperature stands for the solid's, and the gas runs ahead of the two-phase solid (the gas-solid difference is quoted in the finding above). Before reusing the numbers:
+# `model.TwoPhase` and `model.OnePhase` hold one problem: a cold adiabatic bed heated by a
+# step in the gas temperature, with negligible gas capacity, no axial dispersion in the gas,
+# no reaction and constant properties. For another bed of this kind, compute St, β0 and Pe0
+# with `bed_groups` and solve both models: their largest difference is the error of the
+# one-phase model for that bed. `bed_groups` uses Krupiczka's λ0 and, unless you pass `nu`,
+# Eq. 19 at every Re. Eq. 19 holds for 13 < Re < 180 (`bed_groups` warns outside it): pass
+# `nu=model.nu_eq18(Re, K)` for 0.6 < Re < 13 and `nu=model.nu_eq19a(Re, Pr, K)` above 180,
+# with `K` the dictionary of printed constants of this notebook; pass `lam0_over_lamf` for
+# another stagnant conductivity. The difference shrinks with St (V4) and, over the tested
+# window (τ = 0.05 to 0.15), with time. This does not carry over to other problems. In a
+# steady bed that loses heat from the gas to a wall, λax should not contain the exchange
+# term (Cresswell and Dixon 1982, AIChE J. 28, 511-513). With a strongly exothermic reaction
+# on the solid, Eq. 13 may be poorly fulfilled at the end of the reaction zone (the paper,
+# p. 489). In the adiabatic bed, the one-phase temperature stands for the solid's, and the gas runs ahead of the two-phase solid (the gas-solid difference is quoted in the finding above). Before reusing the numbers:
 # λs/λf = 40 is a fit to a digitised figure; Pr = 0.71 for Fig. 4 is an assumption; Figs. 1 and 2
 # compare correlations, not data. Related pages: `A2.1` (Danckwerts conditions), `A2.3`
 # (Taylor-Aris dispersion, a comparable exchange-driven closure), `A2.6` (axial dispersion

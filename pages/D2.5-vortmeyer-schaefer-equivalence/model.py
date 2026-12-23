@@ -33,6 +33,7 @@ TwoPhase, OnePhase
 from __future__ import annotations
 
 import math
+import warnings
 
 import numpy as np
 from scipy.sparse import csc_array, diags_array, eye_array
@@ -91,7 +92,8 @@ def bed_groups(Re, Pr, eps, L_over_d, lam_ratio, k, nu=None, lam0_over_lamf=None
     k : dict
         The printed constants.
     nu : float, optional
-        Nusselt number; default Eq. 19 at ``Re``.
+        Nusselt number; default Eq. 19 at ``Re``, which holds for 13 < Re < 180
+        (a warning is issued outside that range when ``nu`` is not given).
     lam0_over_lamf : float, optional
         Stagnant conductivity ratio; default Krupiczka's relation.
     exchange_factor : float, optional
@@ -103,6 +105,9 @@ def bed_groups(Re, Pr, eps, L_over_d, lam_ratio, k, nu=None, lam0_over_lamf=None
     dict
         ``Nu, St, beta0, lam0, Pe0, Pe, inv_St, exchange_share``.
     """
+    if nu is None and not 13.0 < Re < 180.0:
+        warnings.warn(f"Re = {Re:g} is outside 13 < Re < 180, the range of Eq. 19; pass nu=nu_eq18(Re, k) "
+                      "(0.6 < Re < 13) or nu=nu_eq19a(Re, Pr, k) (Re > 180)", UserWarning, stacklevel=2)
     Nu = float(nu_eq19(Re, Pr, k)) if nu is None else float(nu)
     lam0 = krupiczka(lam_ratio, eps, k) if lam0_over_lamf is None else lam0_over_lamf
     RePr = Re * Pr
