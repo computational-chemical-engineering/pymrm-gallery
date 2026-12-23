@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -616,9 +616,6 @@
   "quoted": {
     "open_yield_gain": [
       "13 %"
-    ],
-    "open_content_gain": [
-      "12 %"
     ],
     "open_equal_gain": [
       "12 %"

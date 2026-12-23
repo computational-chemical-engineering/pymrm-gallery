@@ -27,8 +27,8 @@
 # **Catalog ID:** `B1.13` · **Structures:** `S6` · **Tier:** T2
 #
 # **Equal effectiveness factors do not show that two pore networks are equally good: the effectiveness factor is the rate per amount of catalyst (relative to a pellet without diffusion limitation), and two networks can hold different amounts.**
-# Gheorghiu and Coppens (2004) report that their best self-similar pore network (a wide central pore with smaller copies of the whole pattern on both sides) has virtually the effectiveness factor of the best network of all, which yields about 15 % more from the same pellet (molecular diffusion in the pores, 15 x 15 pores, Thiele modulus 100).
-# Rebuilt here with half the pellet side as length, the best network yields 13 % more and holds 12 % more catalyst; given only the catalyst of the self-similar one it still yields 12 % more, and then its effectiveness factor is higher by the same 12 %.
+# Gheorghiu and Coppens (2004) report that their best self-similar pore network (a wide central pore with smaller copies of the whole pattern on both sides) has virtually the effectiveness factor of the best network of all, which yields about 15 % more from a pellet of the same size (molecular diffusion in the pores, 15 x 15 pores, Thiele modulus 100).
+# Rebuilt here with half the pellet side as the length in that modulus, the best network yields 13 % more and holds more catalyst; re-optimised for the catalyst content of the self-similar one it still yields 12 % more, and then its effectiveness factor is higher by as much.
 # The amount itself is a loose choice near the best yield: at this modulus a network re-optimised for 20 % less catalyst loses about 1 % of the yield.
 # So compare shapes at equal catalyst content, for the contents you can use, and pellets of a given volume by their yield: the paper itself separates these two questions (p. 817).
 
@@ -101,9 +101,10 @@ def clock(name, start):
 # conclude that self-similar networks use catalyst and volume optimally "in the sense that they have virtually the highest activity
 # per unit catalyst mass in a given volume". This page asks how both can hold at once, and what the second one tells a designer.
 #
-# Part of the answer is in the literature. The paper calls the optima with molecular diffusion "rather shallow" and those with
-# Knudsen diffusion "less shallow": "a 2% change in the position or size of the outermost channels can change production by as much
-# as 10%, whereas a 50% change in the size of the central channel produces an insignificant 2% change in the overall yield" (p. 815).
+# Part of the answer is in the literature. For molecular diffusion the paper calls the optima "rather shallow" and
+# gives numbers: "a 2% change in the position or size of the outermost channels can change production by as much as 10%, whereas a 50%
+# change in the size of the central channel produces an insignificant 2% change in the overall yield" (p. 815). With Knudsen diffusion
+# it calls them "less shallow" (p. 815).
 # It also calls yield and effectiveness factor "equivalent" at equal porosity (p. 816). Johannessen, Wang and Coppens (2007) write that their
 # effectiveness factor "is often insensitive to the decision variables" (p. 4247), and that in a strongly limited pellet the
 # centre can be removed "without noticeable consequences on the yield" (p. 4252). **Their effectiveness factor is
@@ -167,7 +168,7 @@ def clock(name, start):
 #
 # Everything measured on the figures is DIGITISED from the paper: computed curves (Figs. 4, 5, 6), drawings of the nine best 7 x 7 networks (Fig. 1) and the
 # drawn insets of Figs. 4 and 6. None are measurements. The paper has no table, and prints no widths of the drawn networks. Not used: Figs. 2 and 3 (round
-# pellets and branched pores, other geometries) and the numbers on the shallowness of p. 815 quoted above: the paper does not say of which length the 2 % is taken, so the page does not score them.
+# pellets and branched pores, other geometries) and the numbers on the shallowness of p. 815 quoted above: the paper does not say for which modulus and number of pores they hold, nor of which length the 2 % is taken, so the page does not score them.
 
 # %%
 DATA = {n: load_data(f"gc2004-{n}.csv", page=PAGE) for n in ("fig1", "fig4", "fig5", "fig6", "insets")}
@@ -483,7 +484,7 @@ normal noise with a standard deviation of <<s:.1f>> (a factor <<f:.1f>>); their 
 # %%
 say("""The best network yields <<g1:.1f>> % more than the best self-similar one with molecular diffusion, <<g2:.1f>> % more with both resistances and <<g3:.1f>> % more with Knudsen diffusion.
 The paper prints ~15% for the first. It gives no number for the other two, but calls the yield "significantly higher" "for all considered transport mechanisms"
-(p. 817); against the self-similar network the page does not find that for Knudsen diffusion at a modulus of 100. This is the case of Fig. 5, the only figure of the paper
+(p. 817). Against the uniform network the page finds that too; against the self-similar one it does not, for Knudsen diffusion at a modulus of 100. This is the case of Fig. 5, the only figure of the paper
 that draws the effectiveness factor of the overall optimum. This order of the three laws belongs to the modulus 100 and to these diffusivity ratios:
 at a modulus of 10 the gaps are <<t1:.1f>>, <<t2:.1f>> and <<t3:.1f>> %, in the opposite order.
 
@@ -536,7 +537,7 @@ for j, law in enumerate(C):
 ax[0, 0].set_ylabel("yield / best yield")
 ax[1, 0].set_ylabel("eff. factor / best network's")
 ax[0, 0].legend(fontsize=8, loc="lower right")
-fig.suptitle("The yield is flat in the catalyst content, the effectiveness factor is not (15 x 15 pores, modulus 100). Stars: best of each family. Band: 1 % of yield.", fontsize=10)
+fig.suptitle("Near its best the yield is flat in the catalyst content, the effectiveness factor is not (15 x 15 pores, modulus 100). Stars: best of each family. Band: 1 % of yield.", fontsize=10)
 fig.tight_layout()
 plt.show()
 
@@ -670,7 +671,7 @@ print(f"adjoint gradient against differences: below 1e-5 (here {GRAD['mol']:.0e}
 # %% [markdown]
 # ### Claims and break table
 #
-# Every number the page states, with its rule. **The rules were set with planning values known** (by the plan, its independent check, and for a few by the
+# The numbers the conclusions rest on, with their rules. **The rules were set with planning values known** (by the plan, its independent check, and for a few by the
 # builder from trial runs), so they guard the numbers and are no predictions. `starts_kn` has a wide bound, set by the builder after trial runs, because the count
 # changes with round-off; it says only that at least two of the seven starts miss the best. Each claim except the identity `n3_identity` has at least one row below that makes it fail. Rows marked "competing reading" are the alternatives scored above.
 
@@ -855,7 +856,7 @@ for row, study in ROWS.items():
         BREAK.append((row, name, v, claims.breaks(row, name, v)))
 clock("break table", _s)
 
-for literal, name in (("13 %", "open_yield_gain"), ("12 %", "open_content_gain"), ("12 %", "open_equal_gain"), ("1 %", "n1_loss_at_080")):
+for literal, name in (("13 %", "open_yield_gain"), ("12 %", "open_equal_gain"), ("1 %", "n1_loss_at_080")):
     claims.says(literal, name)
 
 # %%
@@ -869,10 +870,11 @@ print("not caught by a row that names them: " + (", ".join(f"{m_} ({x_:.3g})" fo
 print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# The paper's inference from equal effectiveness factors, that fractal catalysts use the reaction volume "in an almost optimal way" (p. 818), does not follow from them; at a
-# modulus of 100 the yields bear it out for Knudsen diffusion and not for molecular diffusion.
+# The paper takes the equal effectiveness factors as "suggesting that fractal catalysts use the reaction volume in an almost optimal way" (p. 818), and puts their advantage
+# "not as much in absolute yield, as in the effectiveness factor". For the yield of the pellet, equal effectiveness factors do not show it: at a modulus of 100 the best
+# self-similar network computed here is close to the best yield with Knudsen diffusion, and not with molecular diffusion.
 #
-# **What the page does not claim.** That the authors made an error, or that their ~15% is contradicted: with half the side as length it comes out. That the networks found are
+# **What the page does not claim.** That the authors made an error in their computations, or that their ~15% is contradicted: with half the side as length it comes out. That the networks found are
 # the global optimum. That a self-similar network is near the best in general, or far from it. That the effectiveness factor is a wrong measure: per
 # catalyst mass it is the right one, given a reference with the same content. Anything about three dimensions, flow in the pores or other kinetics.
 
