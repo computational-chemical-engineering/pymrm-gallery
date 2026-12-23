@@ -13,6 +13,7 @@ fraction of all sites covered.
 """
 
 from dataclasses import dataclass, replace
+from functools import lru_cache
 
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -105,12 +106,21 @@ class PoreSet:
     def half_gap(self, ends=2):
         """Half the largest height of the curve above its lower convex envelope.
 
-        The envelope is the straight line from the fresh point to the point where it touches the curve.
-        No convex curve can come closer to this curve than half that height.
+        For a curve with one bend the envelope is the straight line from the fresh point to the point where it
+        touches the curve; use ``hull_half_gap`` for other curves. No convex curve can come closer to this
+        curve than half that height.
         """
         if self.start(ends)[1] >= 0:
             return 0.0
+        _, am, om, _, _, m = self.bend(ends)
+        return (am - 1 - m * om) / 2
 
+    def bend(self, ends=2):
+        """The bend of a curve with one bend and a concave start.
+
+        Returns (reduced time, activity, coverage) where the curve is highest above the straight line from
+        the fresh point, then (activity, coverage) where that line touches the curve, then its slope.
+        """
         def slope(u):
             a, d, _ = self.curve(u, ends)
             return float(d[0] / a[0])
@@ -122,7 +132,8 @@ class PoreSet:
         m = chord(ut)
         um = one_root(lambda u: slope(u) - m, 1e-6, 0.95 * ut)
         a, _, o = self.curve(um, ends)
-        return float(a[0] - 1 - m * o[0]) / 2
+        at, _, ot = self.curve(ut, ends)
+        return um, float(a[0]), float(o[0]), float(at[0]), float(ot[0]), m
 
 
 def uniform(N):
@@ -329,6 +340,85 @@ def best_power(difference, sd, alarm=0.05):
     return float(ndtr(np.linalg.norm(difference) / sd - ndtri(1 - alarm)))
 
 
+def design_power(q, sd, counts=(6, 8, 2), at=1.0, alarm=0.05):
+    """Chance that a one-sided test on three coke contents finds the bend of a set with two open ends.
+
+    ``counts`` points lie at the fresh state, at the coke content where the curve is highest above the straight
+    line that touches it, and at the touching point. The test asks whether the middle mean lies above the chord
+    of the outer two by more than a normal error ``sd`` allows with ``alarm`` false alarms; a convex curve lies
+    on or below that chord. ``at`` scales the middle coke content (for the break table).
+    """
+    _, _, om, a_touch, o_touch, _ = q.bend(2)
+    om *= at
+    o, a = set_axis_curve(q, 2)
+    t = om / o_touch
+    effect = np.interp(om, o, a) - (1 - t) - t * a_touch
+    se = sd * np.sqrt(1 / counts[1] + (1 - t)**2 / counts[0] + t**2 / counts[2])
+    return float(ndtr(effect / se - ndtri(1 - alarm)))
+
+
+def pair_library(x, ends=1):
+    """Activity at the coke contents ``x`` for pairs of pore sizes, shares of the two and coke scales.
+
+    Sizes are i = 1 to ``largest`` with i + 1 to i + ``span`` sites, all with ``ends`` open ends; the
+    coke scale runs from 0.5 to 3.5.
+    """
+    return _pair_library(tuple(x), ends)
+
+
+@lru_cache(maxsize=None)
+def _pair_library(x, ends):
+    x = np.array(x)
+    P = {n: pore(n, U, ends) for n in range(1, 14)}
+    s = np.linspace(0.5, 3.5, 121)
+    pairs = [(i, j) for i in range(1, 10) for j in range(i + 1, i + 5)]
+    mixes = [(w * P[i][0] + (1 - w) * P[j][0], w * P[i][2] + (1 - w) * P[j][2])
+             for i, j in pairs for w in np.linspace(0, 1, 17)]
+    return np.array([on_axis(v * o, a, x) for a, o in mixes for v in s])
+
+
+def set_library(x, sets, ends=1, scales=601):
+    """Activity at the coke contents ``x`` for given pore sets and coke scales from 0.4 to 3."""
+    s = np.linspace(0.4, 3.0, scales)
+    rows = []
+    for q in sets:
+        o, a = set_axis_curve(q, ends)
+        rows.extend(on_axis(v * o, a, x) for v in s)
+    return np.array(rows)
+
+
+def _misfit(library, samples, chunk=200):
+    """Smallest sum of squares of each sample against any curve of the library."""
+    norms = (library**2).sum(1)
+    out = []
+    for i in range(0, len(samples), chunk):
+        y = samples[i:i + chunk]
+        out.append((norms[:, None] - 2 * library @ y.T).min(0) + (y**2).sum(1))
+    return np.concatenate(out)
+
+
+def fit_power(y, library, sd, rng, null=4000, runs=2000):
+    """Simulated chance that fitting a family of curves rejects it, with its standard error.
+
+    The test statistic is the smallest sum of squares over the library. The limit that gives 5 % false
+    alarms is the quantile of ``null`` simulated experiments on the library curve nearest to the true values
+    ``y``; the power is the share of ``runs`` experiments on ``y`` above that limit. The standard error holds
+    the binomial part and, from 200 resamples, the part from the simulated limit.
+    """
+    distance = np.sqrt(((library - y)**2).sum(1))
+    near = library[np.argmin(distance)]
+    noise = [sd * rng.standard_normal((n, len(y))) for n in (null, runs)]
+    # No curve further from y than this can be the best fit of any sample (triangle inequality)
+    reach = distance.min() + 2 * max(np.linalg.norm(e, axis=1).max() for e in noise)
+    library = library[distance <= reach]
+    s0 = _misfit(library, near + noise[0])
+    s1 = np.sort(_misfit(library, y + noise[1]))
+    above = lambda t: 1 - np.searchsorted(s1, t, "right") / runs    # noqa: E731
+    power = float(above(np.quantile(s0, 0.95)))
+    boot = above(np.quantile(rng.choice(s0, (200, null)), 0.95, axis=1))
+    return power, float(np.sqrt(boot.var() + power * (1 - power) / runs))
+
+
 # --------------------------------------------------------------------------- 2. the dead-end pore of 1982
 
 @dataclass(frozen=True)
@@ -478,7 +568,7 @@ def slice_field(p, cells=16, shift=False):
 def scipy_table(p, laws=("even", "A", "B"), N=12):
     """The same tables by a second route that shares no code: shooting from the blockage with solve_ivp.
 
-    The rates are written out again from the 1982 paper (rate of A on p. 244, Eqs. 14 and 15); ``p``
+    The rates are written out again from the 1982 paper (rate of A on p. 245, Eqs. 14 and 15); ``p``
     supplies constants only. Returns {law: (K, A)}.
     """
     s_p = 3.141592653589793 * p.diameter**2 / 4
@@ -755,6 +845,16 @@ class Config:
     rival_scale: float = None       # fixed coke scale of the rival search
     known_scale: tuple = (0.4, 3.0)
     points: int = 16                # measured points
+    mix_counter: float = 0.9        # share of dead-end pores in the set of the mixed counterexample
+    design_counts: tuple = (6, 8, 2)  # points at the fresh state, the highest bend and the touching point
+    design_at: float = 1.0          # the middle point, in units of the coke content of the highest bend
+    fit_sd: float = 1.0             # measuring error in the fit test, in units of 0.01 or 0.02
+    fit_ends: int = 1               # open ends of the pores fitted
+    fit_null: int = 4000            # simulated experiments for the false-alarm limit
+    fit_runs: int = 2000            # simulated experiments for the power
+    known_sd: float = 0.5           # error with known pores, in units of the difference between the curves
+    later: float = 10.0             # time for the last curve of Fig. 2b, h
+    db_factors: tuple = (0.5, 2.0)  # D_B over D_A compared with Fig. 2b
     delay: float = 0.01
     inert: float = 0.05             # coke on inert places, in units of the coke on all sites
     inert_rate: float = 100.0       # its rate over the covering rate of a site
@@ -813,6 +913,7 @@ def study_rules(cfg, D):
     R["counter_start"], R["counter_steepest"], R["counter_step"] = s[0], s.min(), step
     step, s = slope_rise((3, 1), (0.67, 0.33), (1, cfg.counter_rate), (1, 1))
     R["rate_start"], R["rate_steepest"] = s[0], s.min()
+    R["mixed_start"] = uniform(3).start(2, cfg.mix_counter)[1]
     R["delay_gap"] = _delay(10, cfg.delay)
     # coke that first covers inert places: content inert (1 - exp(-inert_rate u)) on top of the covered sites
     a, _, o = pore(10, U, 1)
@@ -837,6 +938,8 @@ def study_sets(cfg, D):
         R[f"few_{Dc}"] = printed_set(D["table2"], Dc, factor=cfg.few).half_gap()
         R[f"many_{Dc}"] = printed_set(D["table2"], Dc, factor=cfg.many).half_gap()
         R[f"flip_{Dc}"] = one_root(lambda f: q.start(2, f)[1], 0.0, 1.0)
+        for e in (1, 2):
+            R[f"power_design_{Dc}_{e}"] = design_power(q, e / 100, cfg.design_counts, cfg.design_at)
         lo, hi = cfg.known_scale
         R[f"known_{Dc}"], best[Dc] = min((one_against_two(k, q, lo, hi, 4001)[1], d)
                                          for d, k in zip(sizes, known))
@@ -897,6 +1000,84 @@ def study_rivals(cfg, D):
     return R
 
 
+def _known(D, q, cfg):
+    """Smallest difference to a two-ended set ``q`` from the same pores as dead ends, coke size and scale free."""
+    lo, hi = cfg.known_scale
+    sizes = D["table2"]["diameter_A"].astype(int).tolist()
+    sets = [printed_set(D["table2"], d, cfg.strict, cfg.factor) for d in sizes]
+    return min(one_against_two(k, q, lo, hi, 4001)[1] for k in sets), sets
+
+
+def _measured(D, Dc, cfg):
+    """The 16 noise-free points of the printed set with two open ends."""
+    q = printed_set(D["table2"], Dc, cfg.strict, cfg.factor)
+    o, a = set_axis_curve(q, 2)
+    x = np.linspace(0, 0.95 * o[-1], cfg.points)
+    return q, x, np.interp(x, o, a)
+
+
+def study_fit(cfg, D):
+    """Dead-end pores of free sizes and a free coke scale fitted to simulated data of the printed set."""
+    R = {}
+    for Dc in SIZES:
+        _, x, y = _measured(D, Dc, cfg)
+        library = pair_library(x, cfg.fit_ends)
+        for e in (1, 2):
+            rng = np.random.default_rng([cfg.seed, Dc, e])
+            p, se = fit_power(y, library, cfg.fit_sd * e / 100, rng, cfg.fit_null, cfg.fit_runs)
+            R[f"power_fit_{Dc}_{e}"], R[f"se_fit_{Dc}_{e}"] = p, se
+    R["fit_se"] = max(R[f"se_fit_{d}_{e}"] for d in SIZES for e in (1, 2))
+    return R
+
+
+def study_fit_known(cfg, D):
+    """The same test with the pore sizes known: coke size and scale free, and the coke size known as well."""
+    R = {}
+    for Dc in SIZES:
+        q, x, y = _measured(D, Dc, cfg)
+        gap, sets = _known(D, q, cfg)
+        for name, library, sd in (("known", set_library(x, sets, cfg.fit_ends), cfg.known_sd * gap),
+                                  ("same", set_library(x, [q], cfg.fit_ends), 0.02)):
+            rng = np.random.default_rng([cfg.seed, Dc, len(library)])
+            R[f"power_{name}_{Dc}"], R[f"se_{name}_{Dc}"] = fit_power(y, library, sd, rng, cfg.fit_null,
+                                                                    cfg.fit_runs)
+    return R
+
+
+def study_figure_misses(cfg, D):
+    """Fig. 2b: the last curve at the time ``cfg.later``, and the first four curves with another D_B."""
+    p, R, later = cfg.pore82(), {}, cfg.later
+    g = D["fig2"][D["fig2"].panel == "b"]
+
+    def run(pore_, times):
+        o = AveragedPore(pore_, "B", cfg.figure_cells)
+        t = np.unique(np.r_[0, np.geomspace(1e-4, times[-1], cfg.figure_steps), times])
+        return t, o.z, o.run(t)["local"]
+
+    t, z, local = run(p, MARKS["B"][:4] + (later,))
+    c = g[g.curve == 5]
+    y = local[int(np.argmin(abs(t - later)))]
+    slope = np.interp(c.z_over_L, z, np.gradient(y, z))
+    R["fig2b_later"] = float((np.abs(np.interp(c.z_over_L, z, y) - c.coverage) / np.sqrt(1 + slope**2)).max())
+    worst = []
+    for f in cfg.db_factors:
+        t, z, local = run(replace(p, DB=f * p.DA), MARKS["B"][:4])
+        worst.append(max(float(np.abs(np.interp(q.z_over_L, z, local[int(np.argmin(abs(t - MARKS["B"][k - 1])))])
+                                      - q.coverage).max()) for k, q in g[g.curve < 5].groupby("curve")))
+    R["fig2b_DB_miss"] = min(worst)
+    return R
+
+
+def _vertical_misses(D, z, t, r):
+    """Panel b of Figs. 2 and 3: the misses in coverage (Fig. 2) and in coking rate, drawn above calculated."""
+    q = D["fig2"][D["fig2"].panel == "b"]
+    drawn = [np.abs(np.interp(g.z_over_L, z, r["local"][int(np.argmin(abs(t - MARKS["B"][c - 1])))]) - g.coverage).max()
+             for c, g in q.groupby("curve")]
+    c3 = D["fig3"][(D["fig3"].panel == "b") & (D["fig3"].curve == "coking")]
+    return {"fig2b_vertical": float(max(drawn)),
+            "fig3b_vertical": float((c3.activity - np.interp(c3.coverage, r["coverage"], r["coking"])).max())}
+
+
 def study_figures(cfg, D):
     """The averaged equations of the 1982 paper against its Figs. 2 and 3 (digitised)."""
     R, keep, p = {}, {}, cfg.pore82()
@@ -916,6 +1097,8 @@ def study_figures(cfg, D):
             d3[c] = np.abs(np.interp(g.coverage, r["coverage"], r[c]) - g.activity) / np.sqrt(1 + slope**2)
         R[f"fig2{panel}"], R[f"fig3{panel}"] = (float(max(v.max() for v in d.values())) for d in (d2, d3))
         outside.append(sum(int((v > 0.006).sum()) for v in d2.values()))
+        if law == "B":
+            R.update(_vertical_misses(D, o.z, t, r))
         keep[law] = dict(t=t, z=o.z, run=r, d2={c: float(v.max()) for c, v in d2.items()},
                          d3={c: float(v.max()) for c, v in d3.items()}, marks=MARKS[law])
         if law == "A":
@@ -1057,7 +1240,8 @@ def study_orders(cfg, D):
 
 STUDIES = dict(simulation=study_simulation, rules=study_rules, sets=study_sets, rivals=study_rivals,
                figures=study_figures, figure_grid=study_figure_grid, chain=study_chain, thiele=study_thiele, safe=study_safe,
-               averaging=study_averaging, orders=study_orders)
+               averaging=study_averaging, orders=study_orders, fit=study_fit, fit_known=study_fit_known,
+               figure_misses=study_figure_misses)
 
 
 def run(cfg, only, D):

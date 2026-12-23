@@ -3656,13 +3656,14 @@ models:
 
   - id: B2.4
     slug: beeckman-froment-pore-blockage
-    title: "Beeckman and Froment (1979): pores blocked by coke, and why the activity curve hardly shows their open ends"
+    title: "Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends"
     description: >
-      Coke covers active sites and blocks pores, after Beeckman and Froment (1979). For the pores that the paper prints for a
-      chromia-alumina catalyst, a second open end bends the start of the curve of activity against coke content, but dead-end
-      pores of other sizes follow the whole curve closely, and slow diffusion in the dead-end pore of their 1982 paper bends the
-      start in the same way. The page computes the size of the bend, the best imitation and what 16 measured points can reject.
-      All of this is calculated; the papers print no measured activity.
+      Coke covers active sites and blocks pores, after Beeckman and Froment (1979). When the pore sizes are not known, a curve of
+      activity against coke content with an error of 0.02 in the activity usually does not tell whether the pores that the coke
+      blocks have one open end or two, shown for the pores that the paper prints for a chromia-alumina catalyst. In the dead-end
+      pore of their 1982 paper, with coke formed from the product, slow diffusion at a Thiele modulus of about 2 bends the start
+      as much as a second open end does; the constants printed there give 1.45. All of this is calculated; the papers print no
+      measured activity.
     section: B
     status: planned
     tier: T2

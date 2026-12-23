@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: B2.4
 slug: beeckman-froment-pore-blockage
-title: "Beeckman and Froment (1979): pores blocked by coke, and why the activity curve hardly shows their open ends"
+title: "Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends"
 section: B
 status: planned
 tier: T2
@@ -22,7 +22,7 @@ reference:
   doi: "10.1021/i160071a009"
   note: >
     Read from the page images (journal page = PDF page + 244): Eqs. 14 to 42 (pp. 246 to 248), Tables I and II (p. 249),
-    Figs. 5 and 6 (pp. 249 and 250). The proofs, the half gap, the dead-end imitations, the noise bounds and the exact chain are
+    Figs. 5 and 6 (pp. 249 and 250). The proofs, the half gap, the dead-end imitations, the noise bounds and tests and the exact chain are
     the page's own. No PDF and no page image is stored in the repository.
 
 reference_read_from:
@@ -40,7 +40,7 @@ reference_read_from:
     note: "Read in full from the page images; cited for the delay before blockage (p. 806) and for the similar curves of pores with one and two open ends (p. 809). No number of the page comes from it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 98
+runtime_seconds: 130
 datasets:
   - beeckman1979-table1.csv
   - beeckman1979-table2.csv
@@ -68,5 +68,6 @@ agreement: >
 
 caveats: >
   The papers print no measured activity, so nothing here is compared with an experiment. The 1000 sites of the pore set are
-  the authors' illustrative choice. The diffusivity of the product is not in the printed list of constants and is assumed equal to
-  that of the reactant. The Thiele moduli hold for the pore of the 1982 paper with one site per slice.
+  the authors' choice. The diffusivity of the product is not in the printed list of constants and is taken equal to that of
+  the reactant, which Fig. 2b of the 1982 paper supports. The Thiele moduli hold for the pore of the 1982 paper with one site
+  per slice.
