@@ -407,22 +407,24 @@ models:
     slug: zeolite-micropore-maxwell-stefan
     title: "Maxwell–Stefan diffusion in zeolite micropores"
     description: >
-      Inside a zeolite the measured Fick diffusivity can rise tenfold as the
-      crystal fills, or fall, or turn twice. The Maxwell-Stefan formulation says
-      the reason is bookkeeping: what is measured is a mobility multiplied by a
-      thermodynamic factor read off the adsorption isotherm. This page
-      implements that separation from Krishna & Baur's review, reproduces the
-      results it prints as numbers, and asks whether the claim survives the
-      review's own evidence. "The M-S diffusivity is far less loading-dependent
-      than the Fick one" holds in the review's weak-confinement scenario
-      (eqs. 17-18) and fails by the same factor in its strong-confinement
-      scenario (eqs. 19-20); the two factors are exact reciprocals, so the
-      finding is the direction, and what survives both scenarios is that the
-      pole in the Fick diffusivity at saturation lives entirely in Gamma.
+      The Fick diffusivity in a zeolite is the Maxwell-Stefan one times a
+      thermodynamic factor Gamma read off the adsorption isotherm, and it can
+      rise steeply as the crystal fills, stay constant, or go through a maximum and a
+      minimum. This page implements that separation from Krishna & Baur's review
+      and reproduces results it prints as numbers. That the M-S diffusivity is far
+      less loading-dependent than the Fick one holds, for a Langmuir isotherm, in
+      the review's weak-confinement scenario (eqs. 17-18) and fails by the same
+      factor, 10 up to 90 % occupancy, in its strong-confinement scenario
+      (eqs. 19-20); the two factors are exact reciprocals, so the finding is the
+      direction. The pole of Gamma at saturation shows in the Fick diffusivity only
+      in the weak scenario, and in the strong one the M-S diffusivity cancels it.
+      With the inflected isotherm of 3-methylpentane the strong scenario leaves
+      neither constant.
       Along the way the review's two printed values of one orientation-averaged
       zero-loading diffusivity are resolved as a factor of two in its printed
       D_z, which the review's second worked example, CH4, confirms out of
-      sample. The transient uptake into a spherical crystal with a
+      sample; the unhalved value of its Table 3 is the right one. The transient
+      uptake into a spherical crystal with a
       loading-dependent diffusivity is solved with pymrm (Newton per implicit
       step, orders measured in cell size and step), and the "two extrema in
       Gamma" survey, which has no printed target, carries a measurement of its
@@ -457,23 +459,21 @@ models:
       doi: 10.1016/S1383-5866(03)00008-X
     origin_not_consulted:
       - authors: ["Karger, J."]
-        year: 1973
-        container: "cited by the review as its reference [24] for the MFI anisotropy relations"
+        year: 1991
+        container: "Journal of Physical Chemistry 95, 5558-5560; cited by the review as its reference [24] for the MFI anisotropy relations"
         note: >
           The review reprints the relations as its eq. (23) and applies them to
           TWO worked examples (2MH and CH4), which is what this page reproduces.
-          The original is not on disk and is not consulted; the page cannot say
-          whether the factor of two it finds in the review's printed D_z
-          originates here or in the review's arithmetic. What the CH4 example
-          does narrow: the review's practice uses the halved relation in both
-          applications, so the factor is not an isolated slip in one printed
-          number. What is settled without the original is that eq. (23c)'s
-          printed nu_zz + nu_zz is a typo - substituting eqs. (23a,b) into the
-          resistance identity c^2/D_z = a^2/D_x + b^2/D_y returns the corrected
-          form exactly.
+          The original is not on disk and is not consulted, so the page does not
+          say whether it prints the factor of two found in the review's D_z. Both
+          worked examples of the running text use the halved D_z and Table 3 does
+          not. Table 3 is right: the resistance identity
+          c^2/D_z = a^2/D_x + b^2/D_y, which follows from the channel geometry,
+          returns eqs. (23a,b) and the unhalved eq. (23c) with the denominator
+          nu_str + nu_zz; the printed nu_zz + nu_zz is a typo.
       - authors: ["Skoulidas, A. I.", "Sholl, D. S."]
         year: 2002
-        container: "cited by the review as [18,21] for the CH4, CF4, He, Ar, Ne loading dependences"
+        container: "Journal of Physical Chemistry B 105 (2001) 3151-3154 and 106 (2002) 5058-5067; cited by the review as [18,21] for the CH4, CF4, He, Ar, Ne loading dependences"
         note: >
           The source of the weak- and strong-confinement scenarios eqs. (17) and
           (19). The review states both; the MD data behind them are in its Figs. 3

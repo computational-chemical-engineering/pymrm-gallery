@@ -16,27 +16,34 @@
 
 # %% [markdown]
 # ---
-# title: "Maxwell–Stefan diffusion in zeolite micropores: what the thermodynamic factor removes, and what it does not"
-# description: "The M–S diffusivity is supposed to be the loading-independent one. On this review's own numbers that is true in one of its two scenarios and exactly false in the other, and what the correction factor removes is the divergence, not the dependence."
+# title: "Maxwell–Stefan diffusion in zeolite micropores: which diffusivity is constant under weak and under strong confinement"
+# description: "The Fick diffusivity in a zeolite is the Maxwell–Stefan one times a thermodynamic factor read off the isotherm. With a Langmuir isotherm that factor carries the whole loading dependence in the review's weak-confinement scenario; in its strong-confinement scenario it cancels against a mobility that falls with loading, and the Fick diffusivity is the constant one."
 # categories: [sec:A, struct:S4, struct:S9, tier:T1, data:tier6, phase:gas-solid]
 # date: 2026-08-02
 # ---
 #
-# # Maxwell–Stefan diffusion in zeolite micropores
+# # Maxwell–Stefan diffusion in zeolite micropores: which diffusivity is constant under weak and under strong confinement
 #
 # **Catalog ID:** `A4.7` · **Structures:** `S9` (multicomponent transport), `S4`
 # (1-D transient PDE) · **Tier:** T1
 #
-# A Fick diffusivity measured inside a zeolite can rise by an order of magnitude
-# between an empty crystal and a full one, and in some systems it can fall
-# instead. The Maxwell–Stefan formulation says the reason is bookkeeping: the
-# measured coefficient is a mobility multiplied by a thermodynamic factor read off
-# the adsorption isotherm, and once that factor is divided out what is left is
-# supposed to be well behaved.
+# A Fick diffusivity measured in a zeolite is a Maxwell–Stefan (M–S) diffusivity times
+# a thermodynamic factor Γ read off the adsorption isotherm. **Krishna & Baur's review
+# (2003) gives two scenarios, and with a Langmuir isotherm they are opposite: under
+# weak confinement (methane in the zeolite MFI) the M–S diffusivity is constant and
+# the Fick one rises, by a factor of 10 up to 90 % occupancy; under strong confinement
+# (CF₄) the Fick one is constant and the M–S one falls by the same factor.** The
+# scenarios are idealised: the review adds that interactions between the adsorbed
+# molecules matter too, and the simulated CF₄ it cites rises above the constant beyond
+# about 6 molecules per unit cell, of a saturation of 15. With an inflected isotherm
+# neither needs to be constant: if the strong scenario is assumed for 3-methylpentane,
+# the Fick diffusivity changes by a factor of 11.4 and the M–S one by 8.8 over the
+# loadings of the review's desorption example. These factors are computed from the
+# review's equations, and no measurement is used.
 #
-# This page implements that separation from Krishna & Baur's review, reproduces
-# the results the review prints as numbers, and then asks whether the claim
-# survives the review's own evidence.
+# The page implements the separation of mobility and thermodynamics, reproduces
+# results the review prints as numbers, and solves uptake and release in a
+# spherical crystal with a loading-dependent diffusivity.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -88,9 +95,10 @@ claims = Claims(PAGE.split("-")[0])
 #
 # $$N_1 = -D_1\,\nabla\Theta_1,$$
 #
-# and its behaviour is awkward: for methane in silicalite it climbs steeply as the
-# crystal fills, for CF₄ in the same host it does not, and for benzene it has two
-# turning points.
+# and its behaviour is awkward: in the simulations the review cites it climbs
+# sharply near saturation for methane in silicalite and stays constant up to about
+# 6 molecules per unit cell for CF₄ in the same host, and for benzene the review
+# expects two extrema.
 #
 # Krishna & Baur's route is the Maxwell–Stefan one. Treat the zeolite as a second
 # species that does not move, balance the chemical potential gradient of the
@@ -101,8 +109,8 @@ claims = Claims(PAGE.split("-")[0])
 # $$D_1 = \eth_1\,\Gamma, \qquad
 # \Gamma \equiv \frac{\partial\ln f_1}{\partial\ln\Theta_1},$$
 #
-# so all of the awkwardness is supposed to live in $\Gamma$ and none of it in
-# $\eth$.
+# so the question is how much of the awkwardness sits in $\Gamma$ and how much is
+# left in $\eth$.
 #
 # **The review is long and this page takes a slice of it.** Everything here is
 # single-component: the flux law, the correction factor, the two loading scenarios
@@ -183,14 +191,17 @@ claims = Claims(PAGE.split("-")[0])
 # requires $-$; the sign used here is the one that makes an exposed crystal fill
 # up, which is what its own Fig. 5 shows. Eq. (23)'s third relation is printed
 # with $\nu_{zz}+\nu_{zz}$ in a denominator that must be $\nu_{\mathrm{str}}+\nu_{zz}$
-# for the expression to have its stated meaning; the consequences of that one are
-# measured below and are not cosmetic. And in the CH₄ example of Section 2.2 the
+# for the expression to have its stated meaning; section 1 measures how far the
+# printed form lies from Table 3. And in the CH₄ example of Section 2.2 the
 # symbol $\nu_{\mathrm{str}}$ is printed **twice**, "the jump frequency along the
 # straight channels is taken as $\nu_{\mathrm{str}}=4.2\times10^{11}$ s⁻¹; for
 # transport along the zig–zag channels $\nu_{\mathrm{str}}=3.6\times10^{11}$
 # s⁻¹", where the second must be $\nu_{zz}$. Reading the second as $\nu_{zz}$ is
 # a **repair by inference**, and it is flagged here, in the parameter CSV's row
 # note and in both sidecars rather than applied quietly.
+#
+# The review was read as the publisher's electronic full text, without page images.
+# The wording, signs and symbols called printed on this page are those of that text.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -263,9 +274,12 @@ FIXED = 1e-6                  # relative tolerance of a deterministic value agai
 # Glueckauf's $15D/r^2$: $k_{\mathrm{LDF}} = 3k/r_c$ and
 # $\mathrm{Sh} = 2r_ck/D$ together give $\mathrm{Sh} = \tfrac{2}{3}\cdot 15 = 10$.
 #
-# **What is deliberately scoped out.** The review's experimental comparisons are
-# all in figures: Garg & Ruthven's ethane uptake (Fig. 5), Millot's Arrhenius plots
-# (Fig. 12), Shah's benzene diffusivities (Fig. 9c), and the MD/KMC simulation
+# **What is deliberately scoped out.** The review's experimental comparisons for a
+# single component are in figures: Garg & Ruthven's ethane uptake (Fig. 5), Millot's
+# Arrhenius plots (Fig. 12) and Shah's benzene diffusivities (Fig. 9c). The one
+# exception found in the text is a pure-component nC₆/3MP permeation selectivity of
+# 1.3 (Funke et al.), which [`H1.9`](../H1.9-zeolite-membrane-maxwell-stefan-mixture/)
+# compares with the same flux law. In figures too are the MD/KMC simulation
 # results of Figs. 3, 4 and 15 to 21. Digitising a figure needs a maintainer
 # review and none is available, so none of them is transcribed and no claim on
 # this page rests on one. That is why the page is tier 6 and why everything below
@@ -452,12 +466,15 @@ def karger_study(printed=None, dz_denominator="corrected", dz_factor=1.0, swap_a
     ch4_un = karger(nzz, ch4["nu_str"], a, b, c, dz_factor=dz_factor, **kw)[3]
     ch4_half = karger(nzz, ch4["nu_str"], a, b, c, dz_factor=0.5 * dz_factor, **kw)[3]
     avg_pz = (Dx + Dy + pr["karger_Dz"]) / 3.0
+    # eq. (23c) with the denominator the review prints, nu_zz + nu_zz
+    avg_lit = karger(g["nu_zz"], g["nu_str"], a, b, c, dz_denominator="as printed", dz_factor=dz_factor)[3]
     un, half = ch4_un / pr["karger_CH4_eq23"] - 1, ch4_half / pr["karger_CH4_eq23"] - 1
     return {"karger_Dx_rel_dev": Dx / pr["karger_Dx"] - 1,
             "karger_xy_max_rel_dev": max(abs(Dx / pr["karger_Dx"] - 1), abs(Dy / pr["karger_Dy"] - 1)),
             "karger_z_printed_over_computed": pr["karger_Dz"] / Dz,
             "karger_z_halved_halfunits": abs(Dz / 2 - pr["karger_Dz"]) / half_unit(PRINTED_AS["karger_Dz"]),
             "karger_table3_rel_dev": avg / pr["karger_table3"] - 1,
+            "karger_as_printed_table3_dev": avg_lit / pr["karger_table3"] - 1,
             "karger_text_rel_dev": avg_pz / pr["karger_avg"] - 1,
             "karger_table3_vs_text_rel": abs(pr["karger_table3"] / pr["karger_avg"] - 1),
             "karger_gap_over_rounding": abs(pr["karger_table3"] - pr["karger_avg"])
@@ -488,7 +505,10 @@ print(f"  the running text prints                     : {PRINTED['karger_avg']:.
       f"({abs(KS['karger_text_rel_dev']) * 100:.3f} % apart)")
 print(f"\nThe review's two printed averages differ by {KS['karger_table3_vs_text_rel'] * 100:.1f} %, "
       f"{KS['karger_gap_over_rounding']:.0f} times their combined rounding allowance, and each is")
-print("consistent with a DIFFERENT D_z: Table 3 with eq. (23), the text with its own printed D_z.")
+print("consistent with a DIFFERENT D_z: Table 3 with eq. (23) once its denominator is repaired, the text")
+print("with its own printed D_z.")
+print(f"With the denominator as printed, nu_zz + nu_zz, the average lies "
+      f"{KS['karger_as_printed_table3_dev'] * 100:+.1f} % from Table 3.")
 print(f"\nTable 3's species 2 has twice the jump frequencies, so eq. (23) gives twice the D(0): "
       f"{avg2:.4e} against the tabulated {params('species 2', 'Table 3')['D_MS_0']:.4e} "
       f"({abs(KS['karger_sp2_rel_dev']) * 100:.3f} %).")
@@ -509,13 +529,37 @@ print(f"eq. (23)+(24) for CH4, against the review's printed {PRINTED['karger_CH4
 print(f"   D_z as eq. (23c) gives it      : {ch4_un:.4e}  ({KS['karger_CH4_unhalved_rel_dev'] * 100:+.2f} %)")
 print(f"   D_z halved, as the 2MH example : {ch4_half:.4e}  ({KS['karger_CH4_halved_rel_dev'] * 100:+.2f} %)")
 print(f"\nThe halved relation is {KS['karger_CH4_halved_advantage']:.0f} times closer, and the review's "
-      "2MH text used it too. So the review's PRACTICE is the halved relation in BOTH")
-print(f"worked examples, and the odd number out is Table 3's {PRINTED['karger_table3']:.2e}, the value "
-      "consistent with eq. (23c) AS PRINTED.")
-print("Whether the factor of two belongs to Karger's original relations or to the review's")
-print("arithmetic is not settled here: Karger 1973 is not on disk (models.yaml origin_not_consulted).")
+      "2MH text used it too. So both worked")
+print(f"examples of the running text use a halved D_z, and Table 3's {PRINTED['karger_table3']:.2e} does not: it is "
+      "consistent")
+print("with eq. (23c) with its denominator repaired and no halving.")
 print(f"\nThe review's own statement of where eq. (23) fails for CH4 (it sits in the channel "
       f"interiors as well): eq. (23) over KMC, {PRINTED['karger_CH4_eq23'] / PRINTED['karger_CH4_kmc']:.1f}.")
+
+# %% [markdown]
+# **Which of the two is right: Table 3.** The geometry of the channels fixes $D_z$:
+# in MFI (space group $Pnma$) neighbouring straight channels lie $a/2$ and $c/2$ apart,
+# and the zig-zag channels at $y=b/4$ and $y=3b/4$ bend in opposite directions.
+# A jump along a zig-zag channel moves the molecule by $c/2$ along $z$, and every
+# jump, along either channel, ends at an intersection where the zig-zag channel
+# bends the other way. Let $p=\nu_{zz}/(\nu_{zz}+\nu_{\mathrm{str}})$ be the
+# fraction of zig-zag jumps. For independent jumps the contributions to $z$ of two
+# zig-zag jumps have equal or opposite sign as the number of jumps from one to the
+# other is even or odd, and summing these correlations gives a mean square
+# displacement of $\tfrac{c^2}{4}\,p(1-p)$ per jump. Eqs. (23a, b) count
+# $\nu$ in each direction of a channel, so there are
+# $2(\nu_{zz}+\nu_{\mathrm{str}})$ jumps per second and
+#
+# $$D_z=\frac{c^2}{4}\,\frac{\nu_{\mathrm{str}}\nu_{zz}}{\nu_{\mathrm{str}}+\nu_{zz}},
+# \qquad\text{or}\qquad \frac{c^2}{D_z}=\frac{a^2}{D_x}+\frac{b^2}{D_y}.$$
+#
+# That is eq. (23c) with the repaired denominator and without a further factor of
+# one half; the halved value breaks the identity on the right (a row of the break
+# table). So for 2MH use the average of Table 3, not that of the running text,
+# although the review says that its directional values, the halved $D_z$ included, and
+# their average agree with KMC simulations; that comparison could not be checked here.
+# Kärger's paper (1991) was not read for this page, so whether it prints the factor
+# is not known here.
 
 # %% [markdown]
 # ### 2. The worked 3MP loadings
@@ -527,12 +571,19 @@ print(f"\nThe review's own statement of where eq. (23) fails for CH4 (it sits in
 # desorption.
 
 # %%
+def swing(x):
+    """Largest over smallest value."""
+    return float(np.max(x) / np.min(x))
+
+
 def dsl_study(b_A_scale=1.0, Th_sat_A_scale=1.0):
     """The two worked 3MP loadings of Section 2.4 and the extrema of Gamma between them."""
     g = params("3MP", "Table 2")
     iso = Isotherm(g["b_A"] * b_A_scale, g["Theta_sat_A"] * Th_sat_A_scale, g["b_B"], g["Theta_sat_B"])
     Th0, Ths = float(iso.theta(P_INITIAL)), float(iso.theta(P_SURFACE))
     (tx, gx), (tn, gn) = first_max_min(iso.extrema())
+    th = np.linspace(Ths, Th0, 20001)
+    fick19 = (1.0 - th / iso.Th_sat) * iso.Gamma(th)             # D/eth(0) under eq. (19)
     hu = [abs(Th0 - PRINTED["dsl_3MP_initial"]) / half_unit(PRINTED_AS["dsl_3MP_initial"]),
           abs(Ths - PRINTED["dsl_3MP_surface"]) / half_unit(PRINTED_AS["dsl_3MP_surface"])]
     return {"dsl_3MP_max_rel_dev": max(abs(Th0 / PRINTED["dsl_3MP_initial"] - 1),
@@ -543,6 +594,8 @@ def dsl_study(b_A_scale=1.0, Th_sat_A_scale=1.0):
             "mp3_theta_at_gamma_min": tn, "mp3_gamma_min": gn,
             "mp3_gamma_swing": gx / float(iso.Gamma(Ths)),
             "mp3_ms_swing_strong": 1.0 / (1.0 - Th0 / iso.Th_sat),
+            "mp3_ms_swing_strong_range": (1.0 - Ths / iso.Th_sat) / (1.0 - Th0 / iso.Th_sat),
+            "mp3_fick_swing_strong": swing(fick19),
             "_iso": iso}
 
 
@@ -656,17 +709,14 @@ print(f"extrema'. Its printed DSL parameters do produce them: {SV['benzene_two_e
 # class this survey is exposed to.
 #
 # So the guard has to be built the other way round: perturb the transcription and
-# show the survey's **conclusions** move. Four plausible single-character slips are
-# injected below: the two a Table 1 row invites most (a printed dash read as a
-# zero, and a dropped decimal in the only non-integer $\Theta_{\mathrm{sat},B}$ in
-# the table), a decade slip in an exponent, and the same decade slip on the
-# benzene row of the Fig. 9 caption.
+# show the survey's **conclusions** move. Four plausible slips are injected below:
+# a capacity of 0.5 read as 0, a shifted decimal point in 4.2, a decade slip in an
+# exponent, and the same decade slip on the benzene row of the Fig. 9 caption.
 
 # %%
 INJECTIONS = [
-    ("nC5", "Table 1", "Theta_sat_B", lambda v: 0.0, "a printed dash read as a zero"),
-    ("2MB", "Table 1", "Theta_sat_B", lambda v: v / 10,
-     "dropped decimal in the only non-integer Theta_sat,B in Table 1"),
+    ("nC5", "Table 1", "Theta_sat_B", lambda v: 0.0, "the leading digit read alone"),
+    ("2MB", "Table 1", "Theta_sat_B", lambda v: v / 10, "a shifted decimal point"),
     ("2MP", "Table 1", "b_B", lambda v: v * 10, "decade slip in an exponent"),
     ("benzene", "Fig. 9 caption", "b_B", lambda v: v * 10,
      "decade slip in the exponent printed inside the Fig. 9 caption"),
@@ -778,23 +828,22 @@ G_s, G_0 = float(mp3.Gamma(Th_s)), float(mp3.Gamma(Th_0))
 print(f"Between the two ends of the review's 3MP desorption problem, Theta = {Th_s:.3f} and {Th_0:.3f},")
 print(f"Gamma goes {G_s:.3f} -> {DS['mp3_gamma_max']:.1f} (max, at Theta = {DS['mp3_theta_at_gamma_max']:.3f})"
       f" -> {DS['mp3_gamma_min']:.2f} (min, at Theta = {DS['mp3_theta_at_gamma_min']:.3f}) -> {G_0:.2f}.")
-print(f"So the Fick diffusivity swings by a factor of {DS['mp3_gamma_swing']:.1f} inside a single desorption,")
-print(f"while the M-S diffusivity changes by at most a factor of {DS['mp3_ms_swing_strong']:.2f} even under")
-print("the strong-confinement scenario.")
+print(f"At constant eth (eq. 17) the Fick diffusivity swings by a factor of {DS['mp3_gamma_swing']:.1f} inside this single")
+print(f"desorption. Under the strong-confinement scenario (eq. 19) it swings by {DS['mp3_fick_swing_strong']:.1f} and the M-S")
+print(f"diffusivity by {DS['mp3_ms_swing_strong_range']:.1f} ({DS['mp3_ms_swing_strong']:.2f} counted from an empty crystal): "
+      "with this isotherm neither is constant.")
 
 # %% [markdown]
 # ### 4. The question the case is about
 #
-# The claim under test is that the Maxwell–Stefan diffusivity is far less
-# loading-dependent than the Fick one, and that the difference is $\Gamma$. The
-# second half is a definition, eq. (14), and cannot fail. The first half is a
-# claim, and the review's own two scenarios settle it in opposite directions.
+# Is the Maxwell–Stefan diffusivity the less loading-dependent of the two? That the
+# two differ by $\Gamma$ is a definition, eq. (14), and cannot fail. Which of them
+# varies less is a property of the system, and the review's own two scenarios settle
+# it in opposite directions. The review also gives a limit of the second one:
+# simulated CF₄ rises above the constant of eq. (20) beyond about 6 molecules per
+# unit cell, of a saturation of 15.
 
 # %%
-def swing(x):
-    return float(np.max(x) / np.min(x))
-
-
 def swing_study(theta_max=0.9):
     """Loading swings of D_MS and D_Fick under eqs. (17)-(20), Langmuir Gamma, 0 <= theta <= theta_max."""
     theta = np.linspace(0.0, theta_max, 10)
@@ -811,19 +860,19 @@ print(f"Over 0 <= theta <= {SW['_theta_max']:g}, with the Langmuir Gamma = 1/(1-
 print(f"{'scenario':>22}{'less loading-dependent':>26}{'by a factor':>13}")
 print(f"{'weak confinement':>22}{'the M-S one':>26}{SW['swing_weak_advantage']:13.1f}")
 print(f"{'strong confinement':>22}{'the FICK one':>26}{SW['swing_strong_advantage']:13.1f}")
-print("\nSame factor, opposite direction. 'The M-S diffusivity is the loading-independent one' is not")
-print("a property of the M-S formulation; it is the review's eq. (17), an empirical statement about")
-print("weakly confined guests, and the review states eq. (19) for CF4, SF6 and 2MH in the next paragraph")
-print("of Section 2.1, contrasting the two explicitly at the end of 2.1 and again in 2.3.")
+print("\nSame factor, opposite direction. That the M-S diffusivity is the loading-independent one is not")
+print("a property of the M-S formulation; it is the review's eq. (17), a statement about weakly confined")
+print("guests, and the review states eq. (19) for CF4 and SF6 in the next paragraph of Section 2.1 (and for")
+print("2MH in Section 3.3), contrasting the two explicitly at the end of 2.1 and again in 2.3.")
 print(f"\nThe two factors are EXACTLY reciprocal (at most 1e-15, here {SW['swing_reciprocal_gap']:.1e}):")
 print("Gamma = 1/(1-theta) and eq. (19)'s eth = (1-theta) are inverses, so the two swings are equal over")
 print(f"any loading range, and the size of the factor is 1/(1 - theta_max) = {1 / (1 - SW['_theta_max']):.0f},")
 print("set by the range chosen. What is not forced is the DIRECTION, which flips between the two scenarios.")
-print("\nWhat survives both scenarios: only Gamma diverges.")
-print(f"{'theta':>8}{'Gamma':>10}{'D_MS weak':>12}{'D_MS strong':>13}")
+print("\nThe pole of Gamma at saturation, and where it shows (D over eth(0)):")
+print(f"{'theta':>8}{'Gamma':>10}{'D_MS weak':>12}{'D weak':>10}{'D_MS strong':>13}{'D strong':>10}")
 for t in (0.5, 0.9, 0.99, 0.999):
-    print(f"{t:8.3f}{1 / (1 - t):10.1f}{1.0:12.1f}{1 - t:13.4f}")
-print("Gamma is unbounded; the M-S diffusivity is bounded in both scenarios (by eth(0) above and 0 below).")
+    print(f"{t:8.3f}{1 / (1 - t):10.1f}{1.0:12.1f}{1 / (1 - t):10.1f}{1 - t:13.4f}{(1 - t) / (1 - t):10.1f}")
+print("It shows in D only in the weak scenario; in the strong one eth cancels it.")
 
 # %% [markdown]
 # ### 5. The uptake problem
@@ -900,6 +949,9 @@ def weak_study(D=weak_D, n_r=N_R, s=1.0, resolved=None, theta_s=THETA_S):
                 2 * np.pi ** 2 / 3 / (1 - th))
             out[f"_fo_resolved_{th:g}"] = fo_r
         curves[th] = (ads, des)
+        if th in SH_EXT_THETA:      # the LDF with D = eth(0) and the review's Sh, k = (3/2) Sh, against the solved F
+            ldf = 1.0 - np.exp(-1.5 * PRINTED["sh_ldf"] * FO_OUT)
+            out[f"ldf_weak_shortfall_{th:g}".replace(".", "")] = float(np.max(ads - ldf))
     out["weak_asymmetry_pp_09"] = 100 * (curves[0.9][0][I_STAR] - curves[0.9][1][I_STAR])
     out["_sh_rises"] = np.diff(sh75)
     out["sh75_production_rel_err"] = max(prod_err)
@@ -978,6 +1030,9 @@ for key in ("03", "09"):
 print(f"The production curves read the Sherwood number low by at most {WK['sh75_production_rel_err'] * 100:.2f} %.")
 print("It also states that adsorption and desorption are asymmetric; at Fo = 0.04 and theta_s = 0.9 the")
 print(f"two differ by {WK['weak_asymmetry_pp_09']:.1f} percentage points of F.")
+print(f"The linear driving force with D = eth(0) and Sh = {PRINTED['sh_ldf']:g} falls behind the solved uptake by up to "
+      f"{WK['ldf_weak_shortfall_03']:.2f} in F")
+print(f"at theta_s = 0.3 and {WK['ldf_weak_shortfall_09']:.2f} at theta_s = 0.9 (at the plotted Fourier numbers).")
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.2))
@@ -1034,7 +1089,7 @@ print(f"= 0.3 and 0.6 curves sit at {WK['sh_resolved_over_asymptote_03']:.3f} an
       f"{WK['sh_resolved_over_asymptote_06']:.3f} of theirs; the 0.9 curve at "
       f"{WK['sh_resolved_over_asymptote_09']:.3f}, still climbing where")
 print("the resolution limit stops it. So this check establishes the DIRECTION and the scale, Sh growing with")
-print("theta_s roughly as 1/(1 - theta_s), and not the limit itself.")
+print("theta_s, more slowly than 1/(1 - theta_s) over this range, and not the limit itself.")
 
 # %% [markdown]
 # ### 6. The 3MP desorption
@@ -1092,15 +1147,19 @@ print(f"{'assumption about eth':>34}{'F_ads':>9}{'F_des':>9}{'gap':>9}")
 for k, lab in (("eq17", "eth constant (eq. 17)"), ("eq19", "eth = eth(0)(1-theta) (eq. 19)")):
     a, d = MP[f"mp3_F_ads_{k}"], MP[f"mp3_F_des_{k}"]
     print(f"{lab:>34}{a:9.4f}{d:9.4f}{a - d:9.4f}")
-print("\nThe statement holds under both, so it does not depend on the assumption the review leaves")
-print("unstated. It is a feature of Gamma, not of a fitted eth.")
+print("\nDesorption is slower under both. 'Nearly at equilibrium' fits only constant eth (eq. 17): under")
+print(f"eq. (19) adsorption has reached {MP['mp3_F_ads_eq19'] * 100:.0f} % at this Fourier number, and the gap is "
+      f"{(MP['mp3_F_ads_eq19'] - MP['mp3_F_des_eq19']) / (MP['mp3_F_ads_eq17'] - MP['mp3_F_des_eq17']):.2f} of that at")
+print("constant eth. The review does not say which it used; its sentence fits eq. (17).")
 print("\nFig. 10(a) is described as showing 'an inflection in the desorption kinetics, indicated by the")
 print(f"arrow'. The desorption rate, at every backward-Euler step up to Fo = {FO2[-1]:.2f}, under both scenarios:")
 n_up = int(np.sum(MP["_rate_inc"] > 0))
 print(f"   steps where the rate rises: {n_up} of {MP['_rate_inc'].size}; smallest relative fall "
       f"{np.min(np.abs(MP['_rate_inc'])):.1e} per step")
 print("A monotone rate: no interior maximum. The page cannot settle the figure: the claim lives in a")
-print("figure that is not digitised, and a monotone rate is what both stated scenarios give.")
+print("figure that is not digitised, and a monotone rate is what both stated scenarios give. The time axis")
+print("of the figure is not known here either: on a logarithmic one, as in the plot below, every uptake or")
+print("release curve has an inflection, at constant D too.")
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.2))
@@ -1128,9 +1187,9 @@ plt.show()
 # ### 7. The one place the review prints a flux
 #
 # Section 4.1 permeates single components across an MFI membrane and prints two
-# steady-state fluxes. This is the only number in the review produced by the
-# single-component flux law itself, but **the membrane thickness is never
-# printed**, so an absolute flux cannot be computed. The *ratio* can: $\delta$ and
+# steady-state fluxes, the output of the single-component flux law itself. But
+# **the membrane thickness is never printed**, so an absolute flux cannot be
+# computed. The *ratio* can: $\delta$ and
 # the framework density cancel out of it exactly.
 #
 # Integrating eq. (12) across a membrane at steady state with constant $\eth$,
@@ -1187,7 +1246,7 @@ print(f"\n  The unprinted membrane thickness from each flux, with the review's r
       f"{PRINTED['rho_MFI']:.0f} kg/m3:")
 print(f"     from the C1 flux  : {MB['delta_reconstructed_um']:.2f} um")
 print(f"     from the nC4 flux : {d4:.2f} um")
-print("  The value is new, the agreement is not: the ratio of the two thicknesses is the flux-ratio check")
+print("  The value is this page's, the agreement is no extra check: the ratio of the two thicknesses is the flux-ratio check")
 print(f"  inverted (equal to it within 1e-12, here {MB['delta_spread_identity']:.0e}). One check, not two.")
 print(f"\n  eq. (60) on the printed fluxes gives S_P = {sp:.3f} against the review's printed "
       f"{PRINTED_AS['sp_pure']} ({MB['sp_pure_rel_dev'] * 100:+.2f} %),")
@@ -1197,10 +1256,12 @@ print("  arithmetic on two printed numbers that tests nothing beyond the transcr
 # ## Validation
 #
 # Everything on this page is **reproduction**: the targets are the authors' own
-# computed output, not measurements. The review does contain experimental data
-# (Garg & Ruthven's ethane uptake, Shah's benzene diffusivities, Millot's
-# Arrhenius data) but all of it is in figures, none of it is digitised here, and no
-# claim below rests on any of it.
+# computed output, not measurements. The review does contain measurements. Those for
+# a single component are in figures (Garg & Ruthven, Shah, Millot), with one
+# exception found in the text: a pure-component nC₆/3MP permeation selectivity of 1.3
+# (Funke et al.). Page [`H1.9`](../H1.9-zeolite-membrane-maxwell-stefan-mixture/)
+# compares it with the same flux law, which gives a much higher value. No claim
+# below rests on a measurement.
 #
 # The solver first: the constant-$D$ crystal against the exact series eq. (30),
 # with the cell-size and step errors measured on separate ladders, and then the
@@ -1317,6 +1378,10 @@ def sh_study(prefactor=2.0 / 3.0, n_terms=N_TERMS):
     sh_asym = 2.0 / 3.0 * (np.pi ** 2 + np.log(np.pi ** 2 / 6) / fo_far)    # one-mode limit
     fo15 = one_root(lambda f: k_instantaneous(f, n_terms) - 15.0, 1e-3, 1.0, "k_eff = 15", xtol=1e-15)
     F10, F15 = 1.0 - omf(fo10), 1.0 - omf(fo15)
+    # the linear driving force of eq. (31) at the review's Sh, F = 1 - exp(-Sh Fo/prefactor), against eq. (30)
+    fo_g = np.geomspace(1e-4, 2.0, 2001)
+    F_g = series_F(fo_g, n_terms)
+    ldf = 1.0 - np.exp(-PRINTED["sh_ldf"] / prefactor * fo_g) - F_g
     j15 = load_claims("J1.5-ldf-breakthrough")
     return {"sh75_series_exact": float(sherwood(fo75, 0.25, prefactor)),
             "sh75_vs_printed_rel": float(sherwood(fo75, 0.25, prefactor)) / PRINTED["sh_ldf"] - 1,
@@ -1324,6 +1389,8 @@ def sh_study(prefactor=2.0 / 3.0, n_terms=N_TERMS):
             "F_at_Sh10_pp": 100 * (F10 - PRINTED["sh_ldf_F"]),
             "sh_asymptote_dev": abs(sh_far / sh_asym - 1),
             "series_tail_max": max(series_tail(f, n_terms) for f in (FO[0], FO2[0], 1e-3)),
+            "ldf_const_shortfall": float(-ldf.min()), "ldf_const_shortfall_F": float(F_g[ldf.argmin()]),
+            "ldf_const_late_dev": float(np.max(np.abs(ldf[F_g >= 0.7]))),
             "fo_k15": fo15, "F_at_k15": F15,
             "j15_tau_gap": abs(fo15 / j15["k_eff_equals_15_tau"] - 1),
             "j15_uptake_gap": abs(F15 / j15["uptake_at_k_eff_15"] - 1),
@@ -1343,6 +1410,9 @@ print(f"   at Fo = 2: eq. (31) on eq. (30) against the one-mode limit (2/3)(pi^2
 print(f"   1e-12 (here {SH['sh_asymptote_dev']:.1e}); with 1 - F summed directly there is no cancellation.")
 print("   Nearly an identity: at Fo = 2 the m >= 2 terms are e^-59; it checks eq. (31)'s application, and")
 print("   the break table's prefactor row is what tests eq. (31) with power.")
+print(f"   The linear driving force with Sh = {PRINTED['sh_ldf']:g} against eq. (30): up to {SH['ldf_const_shortfall']:.2f} low in F "
+      f"(at F = {SH['ldf_const_shortfall_F']:.2f}),")
+print(f"   and within {SH['ldf_const_late_dev']:.3f} from F = 0.7 on.")
 print("\n   Reconciled with page J1.5 (Glueckauf's LDF constant, read from its committed claims).")
 print("   Sh = 2 r_c k / D and dq/dt = (3k/r_c)(q* - qbar) give k_LDF = (3/2) Sh D/r_c^2, so Krishna & Baur's")
 print("   Sh = 10 IS Glueckauf's 15. J1.5 states 15 is reached early with the particle under half loaded,")
@@ -1361,27 +1431,31 @@ def targets_study(karger_kw=None, sh_kw=None, dsl_kw=None, membrane_kw=None):
     rows = [("D_x(0), eq. (23)", PRINTED["karger_Dx"], Dx),
             ("D_y(0), eq. (23)", PRINTED["karger_Dy"], Dy),
             ("D_MS(0) average, Table 3", PRINTED["karger_table3"], avg),
-            ("D_MS(0) CH4, eq. (23) with D_z halved", PRINTED["karger_CH4_eq23"], ch4_half),
             ("Theta(3MP, 100 kPa), eq. (32)", PRINTED["dsl_3MP_initial"], d["mp3_theta_initial"]),
             ("Theta(3MP, 0.5 Pa), eq. (32)", PRINTED["dsl_3MP_surface"], d["mp3_theta_surface"]),
             ("F at Sh = 10, eqs. (30)+(31)", PRINTED["sh_ldf_F"], s["F_at_Sh10"]),
             ("N_C1/N_nC4, eqs. (12)+(32)", ratio_pr, ratio)]
+    # printed numbers that eq. (23) with its repaired denominator does not give: reported, not scored
+    off = [("D_z(0) of 2MH, running text", PRINTED["karger_Dz"], Dz),
+           ("D_MS(0) average of 2MH, running text", PRINTED["karger_avg"], avg),
+           ("D_MS(0) average of CH4, running text", PRINTED["karger_CH4_eq23"], ch4_un)]
     return {"targets_worst_rel_dev": max(abs(c / p - 1) for _, p, c in rows),
             "karger_eq23_vs_text_rel": abs(avg / PRINTED["karger_avg"] - 1),
-            "_rows": rows, "_text": (PRINTED["karger_avg"], avg)}
+            "_rows": rows, "_off": off}
 
 
 TS = targets_study()
-print("6. Every printed target\n")
+print("6. The printed targets\n")
 print(f"{'target':>46}{'printed':>14}{'computed':>14}{'dev':>10}")
 for name, pr, comp in TS["_rows"]:
     print(f"{name:>46}{pr:14.4g}{comp:14.4g}{(comp / pr - 1) * 100:9.2f}%")
-print(f"{'D_MS(0) average, running text':>46}{TS['_text'][0]:14.4g}{TS['_text'][1]:14.4g}"
-      f"{(TS['_text'][1] / TS['_text'][0] - 1) * 100:9.2f}%")
 print(f"\nWorst deviation over the {len(TS['_rows'])} consistent targets: {TS['targets_worst_rel_dev'] * 100:.2f} %.")
-print(f"The running text's average is out by {TS['karger_eq23_vs_text_rel'] * 100:.1f} % and is reported as a "
-      "printed inconsistency (section 1) rather than scored.")
-print("\nThe CH4 row is the one out-of-sample test on this page: the factor of two in D_z was found on the")
+print("\nPrinted numbers that do not follow from eq. (23), reported as inconsistent and not scored:\n")
+for name, pr, comp in TS["_off"]:
+    print(f"{name:>46}{pr:14.4g}{comp:14.4g}{(comp / pr - 1) * 100:9.2f}%")
+print("\nAll three carry the halved D_z of section 1. The CH4 average agrees with eq. (23) to "
+      f"{abs(KS['karger_CH4_halved_rel_dev']) * 100:.2f} % only with")
+print("D_z halved. It is the one out-of-sample test on this page: the factor of two in D_z was found on the")
 print("2MH example, where the review prints D_z itself; the CH4 example prints only the average.")
 
 # %% [markdown]
@@ -1607,7 +1681,7 @@ backward-Euler step for the loading-dependent diffusivity, and from
 `pymrm.checks` `find_roots` for the extrema of $\\Gamma$, the Fourier numbers of
 eqs. (30) and (31) and the crossings on the solved model, and `observed_orders`
 for the refinement ladders. The algebra of eqs. (23), (32) and (33) and the
-survey are the page's own. Five things here are not in the review.
+survey are the page's own. Five points go beyond what the review prints.
 
 **1. The factor of two in eq. (23), located rather than noticed, and tested out
 of sample.** The review's two printed averages differ by
@@ -1615,29 +1689,31 @@ of sample.** The review's two printed averages differ by
 Recomputing eq. (23) shows that $x$ and $y$ reproduce to
 {KS['karger_xy_max_rel_dev'] * 100:.2f} %, that half the computed $\\eth_z$ lies
 within half a unit of the printed one, and that Table 3 is the value consistent
-with eq. (23) as printed ({abs(KS['karger_table3_rel_dev']) * 100:.3f} %) while the
+with eq. (23) once the misprinted denominator is repaired ({abs(KS['karger_table3_rel_dev']) * 100:.3f} %) while the
 running text is consistent with its own printed $\\eth_z$
 ({abs(KS['karger_text_rel_dev']) * 100:.3f} %). Table 3's second species, whose
 jump frequencies are exactly doubled, confirms the reading
 ({abs(KS['karger_sp2_rel_dev']) * 100:.3f} %). The CH₄ example then decides which
 relation the review uses: the halved $\\eth_z$ reproduces its printed average to
-{abs(KS['karger_CH4_halved_rel_dev']) * 100:.2f} % and the relation as printed
-misses by {abs(KS['karger_CH4_unhalved_rel_dev']) * 100:.1f} %. So the review's
-practice is the halved relation in both worked examples, and Table 3 is the odd
-one out. Where the factor comes from, Kärger (1973) or the review's arithmetic,
-the page does not say. What is settled is the `nu_zz + nu_zz` typo: the corrected
-form satisfies the resistance identity $c^2/\\eth_z = a^2/\\eth_x + b^2/\\eth_y$,
-and the printed one does not (a row of the break table).
+{abs(KS['karger_CH4_halved_rel_dev']) * 100:.2f} % and the repaired relation without the
+halving misses by {abs(KS['karger_CH4_unhalved_rel_dev']) * 100:.1f} %. So both worked
+examples of the running text use a halved $\\eth_z$ and Table 3 does not. Table 3 is
+right: the halved value breaks the resistance identity
+$c^2/\\eth_z = a^2/\\eth_x + b^2/\\eth_y$, which follows from the channel geometry
+(section 1), and so does the printed `nu_zz + nu_zz` (both are rows of the break
+table). Whether Kärger's paper (1991, not read) prints the factor is not known here.
 
-**2. The claim under test, decided against itself.** "The M–S diffusivity is far
-less loading-dependent than the Fick one" holds by a factor of
-{SW['swing_weak_advantage']:.0f} in the weak-confinement scenario and fails by the
-same factor in the strong-confinement one. The review states both, in consecutive
-paragraphs of Section 2.1, so what is new is only that the two are quantified
-against each other. The symmetry is algebraically forced and the size is set by
-the loading range; the claim is about the **direction**. Given either of the
-review's loading dependences, the pole in $D$ at saturation lives entirely in
-$\\Gamma$: the formulation removes a divergence, not a dependence.
+**2. Which diffusivity depends less on loading, in numbers.** With a Langmuir
+isotherm and occupancies up to {SW['_theta_max']:g}, the Fick diffusivity changes by a
+factor of {SW['swing_weak_advantage']:.0f} and the M–S one not at all in the
+weak-confinement scenario; in the strong-confinement one it is the other way round,
+with the same factor. The review states both, in consecutive paragraphs of Section
+2.1, so the page adds only the factor, which is algebra ($\\Gamma=1/(1-\\theta)$) and
+is set by the loading range. The pole of $\\Gamma$ at saturation shows in $D$ only in
+the weak scenario; in the strong one $\\eth$ cancels it. With the inflected isotherm of
+3MP the strong scenario leaves neither constant: over the loadings of section 6 the
+Fick diffusivity changes by a factor of {DS['mp3_fick_swing_strong']:.1f} and the M–S one
+by {DS['mp3_ms_swing_strong_range']:.1f}.
 
 **3. The "two extrema" claim run on every row instead of four, with its exposure
 measured.** All four named species behave as stated; so do
@@ -1664,10 +1740,12 @@ $F$ = {SH['F_at_k15'] * 100:.2f} %, in agreement with J1.5's own root.
 **What the page does not add and cannot.** Everything above is reproduction, not
 validation: the data tier is 6 and no measurement is involved. The page cannot
 settle the inflection the review's Fig. 10(a) reports in the 3MP desorption:
-under neither stated loading dependence does the desorption rate rise at any step.
-And the divergence in $\\Gamma$ is shown over $\\theta$ up to 0.999 while the
-worked example starts the crystal {Th_0 / mp3.Th_sat * 100:.0f} % full, so point 2 is
-argued in a regime no computation here visits.
+under neither stated loading dependence does the desorption rate rise at any step
+(on a logarithmic time axis every curve has an inflection, and the axis of the
+figure is not known here). And the two scenarios are idealisations: the review
+reports that simulated CF₄ rises above the constant of eq. (20) beyond about 6
+molecules per unit cell, of a saturation of 15, while point 2 runs to an occupancy
+of {SW['_theta_max']:g}.
 """))
 
 # %% [markdown]
@@ -1675,19 +1753,30 @@ argued in a regime no computation here visits.
 #
 # **The crystallite is the reusable object.** `Crystal` is a transient non-linear
 # diffusion solve on a sphere; `nu=1` makes it a cylinder and `nu=0` a slab, and
-# `D` is any function of the local loading. Swap the isotherm for a Freundlich or
-# a Toth and nothing else changes. With a constant `D` it is the particle of
-# [`J1.5`](../J1.5-ldf-breakthrough/), and the steady version of it is
-# [`B1.1`](../B1.1-thiele-weisz-hicks/)'s catalyst pellet.
+# `D` is any function of the local loading. Swap the isotherm by passing another
+# `D`. A Freundlich isotherm ($\Gamma$ constant) needs nothing else. A Toth isotherm
+# contains a fractional power, so write `D` with `abs(Theta)`: the solver also
+# evaluates it slightly below zero loading. With a constant `D` it is the particle of
+# [`J1.5`](../J1.5-ldf-breakthrough/). There is no reaction in it, so its steady state
+# is the uniform surface loading; the pellet of [`B1.1`](../B1.1-thiele-weisz-hicks/),
+# which balances diffusion with a reaction, is a different problem.
 #
-# **When the correction factor matters and when it does not.** If your system is
-# strongly confined (eq. 19) the Fick diffusivity is constant, eq. (30) is exact,
-# and the linear driving force is a good approximation; you can skip all of this.
-# If it is weakly confined (eq. 17) the Fick diffusivity diverges at saturation,
-# the Sherwood number rises well above the LDF's 10 (section 5 prints the values),
-# and the LDF under-predicts uptake. **The way to tell them apart is the loading
-# dependence of the measured $D$, not of $\eth$**, because it is $D$ that gets
-# measured.
+# **When the correction factor matters and when it does not.** Divide the measured
+# $D$ by $\Gamma$ from your isotherm, as the review does for CH₄ (eq. 14). If the
+# result is flat with loading, the system follows the weak-confinement scenario (eq. 17);
+# if it falls as $1-\theta$, the strong-confinement one (eq. 19); if it does neither, use the measured
+# dependence in `D`. The measured $D$ alone tells the two apart only for a single-site
+# Langmuir isotherm. In that case strong confinement gives a constant $D$, eq. (30) is
+# exact, and you can skip the non-linear solve. The review advises
+# against the linear driving force for zeolites in general and calls it a good
+# approximation in this case; with $\mathrm{Sh}=10$ it is up to 0.17 low in $F$
+# early in the uptake (at $F=0.33$) and within 0.04 from $F=0.7$ on. With an inflected
+# isotherm this does not hold: for 3MP under eq. (19) $D$ still varies by a factor of
+# 11.4 over the loadings of section 6. Under weak confinement with a Langmuir isotherm
+# the Sherwood number at three-quarters uptake grows with the surface occupancy
+# (section 5), and the linear driving force with $D=\eth(0)$ and $\mathrm{Sh}=10$ is
+# too slow at the occupancies computed there: up to 0.21 behind in $F$ at
+# $\theta_s=0.3$ and 0.43 at $\theta_s=0.9$.
 #
 # **Where this page stops, and where `H1.9` starts.** Everything above is one
 # sorbate. The moment there are two, three things appear that are not here: the
@@ -1700,15 +1789,16 @@ argued in a regime no computation here visits.
 # predict, are where it has printed numbers to be checked against.
 #
 # *The cut between the two cases is single-component / mixture, not micropore /
-# membrane.* Section 4.1's two fluxes are the only printed numbers the
-# single-component flux law produces anywhere in the review, but this page would
+# membrane.* Section 4.1's two fluxes are what this page has to check the
+# single-component flux law against, but it would
 # not be left with nothing to check under the other cut: only one of its printed
 # targets comes from Section 4.1. The reason is threefold: the flux-ratio check is
 # the only one on the page that exercises $\eth$ and $\Gamma$ *inside a flux*, so
 # it belongs with the flux law; the mixture side needs machinery that appears
 # nowhere above (a matrix $[\Gamma]$, the exchange coefficients $\eth_{ij}$, an
 # $n\times n$ friction system, a non-linear IAST solve); and the mixture side is
-# where the review's experimental comparisons live.
+# where the review prints measured numbers in its text, apart from the
+# pure-component selectivity named under *Validation*.
 #
 # **Related pages.** [`A4.2`](../A4.2-maxwell-stefan-vs-fick/) (the same $[B]$,
 # $[\Gamma]$, $[D]$ algebra in a bulk gas),
@@ -1721,13 +1811,6 @@ argued in a regime no computation here visits.
 # zeolite based separation processes*, Separation and Purification Technology
 # **33**(3) 213–254 (2003),
 # [doi:10.1016/S1383-5866(03)00008-X](https://doi.org/10.1016/S1383-5866(03)00008-X).
-#
-# The catalogue's other named reference for this case, "Krishna & van den Broeke
-# (1995)", is **not** the source of this page and its author order is reversed in
-# the catalogue: the paper is van den Broeke & Krishna, *Experimental verification
-# of the Maxwell–Stefan theory for micropore diffusion*, Chem. Eng. Sci. **50**(16)
-# 2507–2522, and its adsorbents are activated carbon and a carbon molecular sieve,
-# not zeolites.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
