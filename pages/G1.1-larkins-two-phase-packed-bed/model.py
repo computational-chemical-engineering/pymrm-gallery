@@ -28,8 +28,12 @@ Column
 ColumnFV
     The column on a finite-volume grid (``construct_convflux_upwind``,
     ``construct_div``, ``NumJac``, ``newton``, ``compute_boundary_values``).
+fv_richardson_outlet
+    Its outlet pressure extrapolated from three grids: the reference the page
+    measures the recipe against.
 quad_outlet, choking_length
-    The column by quadrature of ``dz/dP``.
+    The column by quadrature of ``dz/dP``: the independent check, and the length
+    at which the pressure reaches zero.
 recipe_outlet, recipe_error
     The paper's design steps 1-5 (book p. 239) on equal sections.
 backward_euler_march
@@ -49,8 +53,9 @@ from scipy.optimize import brentq
 from pymrm import (NumJac, compute_boundary_values, construct_convflux_upwind,
                    construct_div, newton)
 
-__all__ = ["RecipeNotConverged", "P_ATM", "R_OFF", "CP_LB_FT_MIN", "SEC_PER_MIN2", "Larkins",
-           "recover_mu_air", "Column", "ColumnFV", "quad_outlet", "choking_length",
+__all__ = ["RecipeNotConverged", "ColumnNotConverged", "P_ATM", "R_OFF",
+           "CP_LB_FT_MIN", "SEC_PER_MIN2", "Larkins", "recover_mu_air",
+           "Column", "ColumnFV", "fv_richardson_outlet", "quad_outlet", "choking_length",
            "recipe_outlet", "recipe_error", "backward_euler_march", "threshold_length"]
 
 # Physical constants the paper does not print.
@@ -62,6 +67,10 @@ SEC_PER_MIN2 = 3600.0               # g_c is printed per s^2; the notation's mu 
 
 class RecipeNotConverged(RuntimeError):
     """The section-average fixed point of ``recipe_outlet`` did not converge."""
+
+
+class ColumnNotConverged(RuntimeError):
+    """``newton`` did not converge on the finite-volume column."""
 
 
 @dataclass(frozen=True)
@@ -94,6 +103,9 @@ class Larkins:
         Standard atmosphere and the centipoise conversion (lb/(ft min)).
     mu_air_line : tuple of float, optional
         ``(slope, intercept)`` of the recovered air viscosity in cP against degF.
+    param_factor : float
+        Multiplies the two-phase parameter of Eq. (22): 1 is the correlation, 1.13
+        a bed one printed standard deviation above it.
     mu_air_mode : {"recovered", "table2"}
         Air viscosity from the recovered line or Table 2's single value.
     eq22_ln : bool
@@ -122,6 +134,7 @@ class Larkins:
     p_atm: float = P_ATM
     cp: float = CP_LB_FT_MIN
     mu_air_line: tuple | None = None
+    param_factor: float = 1.0
     mu_air_mode: str = "recovered"
     eq22_ln: bool = False
     chi_inverted: bool = False
@@ -259,20 +272,20 @@ class Column:
                 if self.Gg > 0 else 0.0)
 
     def state(self, P):
-        """``(delta_lg, rho_m, chi, R_l)`` at pressure ``P`` (psia)."""
+        """``(delta_lg, rho_m, chi, R_l)`` at pressure ``P`` (psia, scalar or array)."""
         m, dg = self.m, self.dg(P)
         if not m.two_phase:
             rm = m.rho_w if self.Gl > 0 else m.rho_air(P, self.TF)
             return self.dl + dg, rm, np.nan, np.nan
-        if dg <= 0:
+        if self.Gg <= 0:
             return self.dl, m.rho_w, np.inf, 1.0
         chi = np.sqrt(dg / self.dl) if m.chi_inverted else np.sqrt(self.dl / dg)
-        dlg = float(m.f22(chi)) * (self.dl + dg)
+        dlg = m.param_factor * m.f22(chi) * (self.dl + dg)
         # a saturation is a fraction: the cap acts only for misread constants
         # (Eq. (23) never exceeds 0.73 as printed)
-        Rl = float(np.clip(m.f23(chi), 0.0, 1.0))
+        Rl = np.clip(m.f23(chi), 0.0, 1.0)
         rm = m.rho_w * Rl + m.rho_air(P, self.TF) * (1 - Rl)
-        return dlg, rm, float(chi), Rl
+        return dlg, rm, chi, Rl
 
     def dPdz(self, P):
         """Eq. (5) with Eq. (20) as a differential equation, ``z`` measured downward."""
@@ -284,7 +297,7 @@ def quad_outlet(col, p_in, length):
     """Outlet pressure from ``z(P) = int dP / (dP/dz)``, inverted by ``brentq``.
 
     ``z(P)`` is monotone wherever ``dP/dz < 0``; the sign is checked at the
-    inlet. A bed at or beyond the choking length has no root and raises.
+    inlet. A bed as long as ``choking_length`` or longer has no root and raises.
     """
     if not col.dPdz(p_in) < 0:
         raise ValueError("pressure does not fall at the inlet: z(P) is not monotone")
@@ -294,7 +307,11 @@ def quad_outlet(col, p_in, length):
 
 
 def choking_length(col, p_in):
-    """Bed length at which the correlation drives the pressure to zero, ft."""
+    """Bed length at which the correlation drives the pressure to zero, ft.
+
+    Eq. (5) has no kinetic term, so this is an upper limit to the bed length, not
+    a sonic (choking) calculation.
+    """
     return float(quad(lambda P: 1.0 / col.dPdz(P), p_in, p_in * 1e-8, limit=400)[0])
 
 
@@ -320,6 +337,8 @@ def recipe_outlet(col, p_in, length, n_sections=1, rule="arithmetic", itmax=300,
     for _ in range(n_sections):
         Pb = P
         for _ in range(itmax):
+            if not Pb > 0:
+                raise RecipeNotConverged("the section average fell to zero pressure")
             dlg, rm, _, _ = col.state(Pb)
             Pn = P + ((rm / 144.0 if grav else 0.0) - dlg) * dz
             if rule == "arithmetic":
@@ -339,9 +358,14 @@ def recipe_outlet(col, p_in, length, n_sections=1, rule="arithmetic", itmax=300,
     return float(P)
 
 
-def recipe_error(col, p_in, length, n_sections=1, rule="arithmetic", tol=1e-14):
-    """Relative error of the recipe in the pressure drop, against the quadrature."""
-    Pe = quad_outlet(col, p_in, length)
+def recipe_error(col, p_in, length, n_sections=1, rule="arithmetic", tol=1e-14,
+                 reference=quad_outlet):
+    """Relative error of the recipe in the pressure drop, against ``reference``.
+
+    ``reference(col, p_in, length)`` returns the outlet pressure of the column
+    equation: ``quad_outlet``, or the pymrm column ``fv_richardson_outlet``.
+    """
+    Pe = reference(col, p_in, length)
     Pr = recipe_outlet(col, p_in, length, n_sections, rule, tol=tol)
     return abs((Pr - Pe) / (p_in - Pe))
 
@@ -425,7 +449,10 @@ class ColumnFV:
         self.jac_const = div @ conv
         self.g_const = np.asarray((div @ conv_bc).todense()).reshape(-1, 1)
         self.numjac = NumJac(self.shape)                    # (n, 1): diagonal source
-        self._src = np.vectorize(self.col.dPdz)
+
+    def _src(self, P):
+        """``dP/dz`` at the cell pressures, in the shape of ``P``."""
+        return np.broadcast_to(self.col.dPdz(P), np.shape(P))
 
     def residual(self, P):
         """``d(v P)/dz - dP/dz(P)`` per cell, and its Jacobian."""
@@ -433,17 +460,20 @@ class ColumnFV:
         g = self.jac_const @ P.reshape(-1, 1) + self.g_const + g_src.reshape(-1, 1)
         return g, self.jac_const + jac_src
 
-    def solve(self, tol=1e-10):
+    def solve(self, tol=1e-10, guess=None):
         """Cell pressures, shape ``(n,)``; raises unless ``newton`` converged.
 
         ``tol`` is an absolute step on pressures of order 100 psia, above the
         round-off floor of the discrete solution; ``bounds`` keeps the
         iterates where the gas density and chi are defined (``P > 0``).
+        ``guess`` is a starting profile; the default is flat at the inlet pressure.
         """
-        res = newton(self.residual, np.full(self.shape, self.p_in), tol=tol,
+        start = (np.full(self.shape, self.p_in) if guess is None
+                 else np.reshape(guess, self.shape))
+        res = newton(self.residual, start, tol=tol,
                      maxfev=50, bounds=(0.0, None))
         if not res.success:
-            raise RuntimeError(f"newton did not converge: {res.message}")
+            raise ColumnNotConverged(f"newton did not converge: {res.message}")
         self.result = res
         return np.asarray(res.x).reshape(-1)
 
@@ -470,20 +500,39 @@ class ColumnFV:
         return (p_out - self.p_in - integral) / (self.p_in - p_out)
 
 
+def fv_richardson_outlet(col, p_in, length, grids=(200, 400, 800), outlet="outflow",
+                         read="face", tol=1e-10):
+    """Outlet pressure of the pymrm column, extrapolated from three grids.
+
+    The upwind scheme is first order with an ``O(h^2)`` second term, so on grids
+    that double, ``(8 P_fine - 6 P_mid + P_coarse) / 3`` removes both and leaves
+    ``O(h^3)``. ``grids`` is read as a doubling sequence. Each solve starts from the
+    coarser one's profile.
+    """
+    P, prev = [], None
+    for n in grids:
+        fv = ColumnFV(col, p_in, length, n, outlet=outlet)
+        guess = None if prev is None else np.interp(fv.x_f[1:], prev.x_f[1:], cells)
+        cells, prev = fv.solve(tol=tol, guess=guess), fv
+        P.append(fv.outlet_value(cells, read))
+    return (8.0 * P[2] - 6.0 * P[1] + P[0]) / 3.0
+
+
 def threshold_length(col, p_in, target=0.01, rule="arithmetic", lo=0.05, n_check=12,
-                     xtol=1e-10):
+                     xtol=1e-10, reference=quad_outlet):
     """Bed length at which the one-section recipe's error reaches ``target``.
 
     The bracket starts at ``lo``, halved until the error is below target (the
     recipe is second order, so the error vanishes as the bed shortens), and its
     upper end is doubled from there until the error exceeds target; near the
-    choking length the step halves the remaining distance instead, so the
-    bracket never reaches it, and where the one-section fixed point does not
-    converge (it can diverge close to choking) the step is halved back toward
-    the last good point. Every evaluation is a converged recipe and a converged
-    quadrature. The error is then checked to rise monotonically on ``n_check``
-    points of the bracket (a check on those points, not a proof that the root
-    is unique).
+    length at which the pressure runs out the step halves the remaining distance
+    instead, so the bracket never reaches it, and where the one-section fixed
+    point or the reference does not converge (either can fail there) the step is
+    halved back toward the last good point. Every evaluation is a converged
+    recipe and a converged ``reference`` (the quadrature, or
+    ``fv_richardson_outlet``). The error is then checked to rise monotonically on
+    ``n_check`` points of the bracket (a check on those points, not a proof that
+    the root is unique).
 
     Returns
     -------
@@ -495,27 +544,28 @@ def threshold_length(col, p_in, target=0.01, rule="arithmetic", lo=0.05, n_check
     Raises
     ------
     ValueError
-        When the error does not reach ``target`` before the bed chokes, or is
+        When the error does not reach ``target`` before the pressure runs out, or is
         not monotone on the bracket.
     """
     Lch = choking_length(col, p_in)
-    err = lambda L: recipe_error(col, p_in, L, rule=rule)
+    err = lambda L: recipe_error(col, p_in, L, rule=rule, reference=reference)
     while err(lo) >= target:
         lo *= 0.5
         if lo < 1e-6:
             raise ValueError("the recipe error does not vanish for short beds")
     good = lo
     while True:
-        # double, or halve the remaining distance to choking once doubling would pass it
+        # double, or halve the remaining distance to that length once doubling would pass it
         hi = 2.0 * good if 2.0 * good < Lch else good + 0.5 * (Lch - good)
         if hi > (1.0 - 1e-6) * Lch:
-            raise ValueError(f"the recipe error stays below {target} up to choking")
+            raise ValueError(f"the recipe error stays below {target} until the"
+                             " pressure runs out")
         for _ in range(40):
             try:
                 e_hi = err(hi)
                 break
-            except RecipeNotConverged:
-                # near choking the one-section fixed point can diverge: step back
+            except (RecipeNotConverged, ColumnNotConverged):
+                # close to the length where the pressure runs out: step back
                 hi = 0.5 * (good + hi)
         else:
             raise RuntimeError("no converged recipe beyond the last bracket point")

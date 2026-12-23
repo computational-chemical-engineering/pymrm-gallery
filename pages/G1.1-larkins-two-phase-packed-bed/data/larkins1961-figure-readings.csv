@@ -1,0 +1,14 @@
+# Read off the figures of Larkins, White & Jeffrey (1961): the drawn "EQUATION (23)"
+# curve (log10 of the liquid saturation) in Figures 3, 5 and 7, and one constant
+# printed inside Figure 2. See the sidecar for the reading error.
+figure,book_page,quantity,chi,value,printed_or_read
+2,235,sphere_alpha,,118.5,printed
+3,235,log10_liquid_saturation,0.1,-1.325,read
+3,235,log10_liquid_saturation,1,-0.756,read
+3,235,log10_liquid_saturation,10,-0.319,read
+5,236,log10_liquid_saturation,0.1,-1.331,read
+5,236,log10_liquid_saturation,1,-0.745,read
+5,236,log10_liquid_saturation,10,-0.332,read
+7,237,log10_liquid_saturation,0.1,-1.303,read
+7,237,log10_liquid_saturation,1,-0.734,read
+7,237,log10_liquid_saturation,10,-0.308,read
