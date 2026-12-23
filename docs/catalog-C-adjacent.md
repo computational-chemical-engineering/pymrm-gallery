@@ -167,7 +167,7 @@ generality, and it reaches a large audience outside classical reaction engineeri
 | J4.16 | Aerobic granular sludge SBR | de Kreuk et al., *Biotechnology and Bioengineering* 97 (2007) | N and P removal versus O2 and granule size | S3+S4+S7 | T2 | P2 |
 | J4.17 | Compartment model of a large aerated fermenter | Vrábel et al., *Chemical Engineering Science* 55 (2000) | Substrate gradients and their effect on yield | S1+S7+S4 | T2 | P2 |
 | J4.18 | Syngas and CO2 gas fermentation in a bubble column | Benalcázar et al., *Biotechnology for Biofuels* 13 (2020) | Gas conversion and product titre | S4+S7+S10 | T3 | P2 |
-| J4.19 | Enzymatic PET hydrolysis kinetics | Arnling Bååth et al., *JACS Au* 2 (2022) | Initial rates versus enzyme and substrate loading | S1 | T3 | P2 |
+| J4.19 | What the half-saturation constant of a PET hydrolase counts | Arnling Bååth et al., *JACS Au* 2 (2022) | Half-saturation constant against binding sites, enzyme on the solid subtracted | S10 | T3 | P2 |
 
 **Note.** J4.7 is literally the Thiele problem (B1.1) with Michaelis–Menten
 kinetics. Cross-linking it makes the gallery's structure-code axis pay off

@@ -1,0 +1,52 @@
+dataset_id: baath2022-fig3-vmax
+title: 'Fig. 3 of Arnling Bååth et al. (2022): maximal specific rates'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Arnling Bååth, J.
+  - Jensen, K.
+  - Borch, K.
+  - Westh, P.
+  - Kari, J.
+  year: 2022
+  title: Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic Polyester
+  container: JACS Au 2, 1223-1231
+  doi: 10.1021/jacsau.2c00204
+  access: Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378
+    (page = PDF page). Files held outside the repository; no PDF and no page image is stored in it.
+  licence: preprint CC-BY-NC 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector graphics, path centres
+  figure: Fig. 3, preprint PDF page 6
+  tool: poppler and the planner's script digitise_baath.py (numpy), kept in the build notes (gallery-p-notes/j419_data/),
+    not in the repository
+  procedure: Centres of the marker paths and ends of the error-bar paths. The reading script contains no model;
+    its colour masks and colour tolerance were corrected after a first look at the fits (Fig. 2).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: below the rounding of Table S1A for the TfC inverse series
+  completeness: all markers
+conditions: Constants fitted by the authors, not measurements.
+columns:
+- name: enzyme
+  unit: '-'
+  description: TfC or LCC
+- name: analysis
+  unit: '-'
+  description: conv or inv
+- name: CTAB_uM
+  unit: uM
+  description: surfactant concentration
+- name: Vmax_specific
+  unit: 1/s or nmol/(g s)
+  description: conv Vmax/E0 or inv Vmax/S0*
+- name: half_error_bar
+  unit: as Vmax_specific
+  description: half length of the error bar
+use: Check that an unweighted fit of the digitised rates returns the maximal rates of the paper.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

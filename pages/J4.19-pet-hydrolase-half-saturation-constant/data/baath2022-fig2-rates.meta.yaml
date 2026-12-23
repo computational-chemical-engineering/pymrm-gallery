@@ -1,0 +1,67 @@
+dataset_id: baath2022-fig2-rates
+title: 'Fig. 2 of Arnling Bååth et al. (2022): initial rates of TfC and LCC, conventional and inverse series'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Arnling Bååth, J.
+  - Jensen, K.
+  - Borch, K.
+  - Westh, P.
+  - Kari, J.
+  year: 2022
+  title: Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic Polyester
+  container: JACS Au 2, 1223-1231
+  doi: 10.1021/jacsau.2c00204
+  access: Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378
+    (page = PDF page). Files held outside the repository; no PDF and no page image is stored in it.
+  licence: preprint CC-BY-NC 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: raster, 1417 x 1105 px; 1 px = 0.0009 1/s (A), 0.0189 nmol/(g s) (B), 0.0028 1/s (C), 0.0936 nmol/(g
+    s) (D)
+  figure: Fig. 2, preprint PDF page 5
+  tool: poppler and the planner's script digitise_baath.py (numpy), kept in the build notes (gallery-p-notes/j419_data/),
+    not in the repository
+  procedure: Best match of a disc template to the legend colour in the column of each abscissa, ticks from the axis
+    mask; disc_share is the visible share of the marker (a hidden marker returns the nearest line of the same colour,
+    so the page uses rows with disc_share >= 0.5 and repeats its comparison at 0.25 and 0.75). The reading script
+    contains no model; its colour masks and colour tolerance were corrected after a first look at the fits (Fig.
+    2).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: for unobstructed markers a second reading with another marker finder differs by at most 0.011
+    (B) and 0.047 (D) nmol/(g s); partly hidden markers within 0.03 and 0.1
+  completeness: all markers of the four panels that the script could find; the point at zero load is left out
+conditions: 50 C, 50 mM sodium phosphate pH 8.0; conventional series 0.1 uM enzyme, inverse series 10 g/L PET powder
+  (Goodfellow ES306031).
+columns:
+- name: enzyme
+  unit: '-'
+  description: TfC or LCC
+- name: analysis
+  unit: '-'
+  description: conv (rate against PET load) or inv (rate against enzyme dose)
+- name: CTAB_uM
+  unit: uM
+  description: surfactant concentration
+- name: load
+  unit: g/L or uM
+  description: PET load (conv) or total enzyme (inv)
+- name: rate
+  unit: 1/s or nmol/(g s)
+  description: V/E0 (conv) or V/S0* (inv)
+- name: disc_share
+  unit: '-'
+  description: visible share of the marker
+- name: half_bar_run
+  unit: as rate
+  description: rough half length of the error bar; not used
+- name: x_read
+  unit: as load
+  description: abscissa read from the figure; not used
+use: Fits of the rate laws (results A to C) and the LCC limit.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
