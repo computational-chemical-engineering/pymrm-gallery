@@ -3266,13 +3266,14 @@ models:
 
   - id: B1.10
     slug: feng-stewart-pore-network
-    title: "Feng and Stewart (1973): pore radii fitted to diffusion leave the permeability open"
+    title: "Feng and Stewart (1973): pore radii fitted to diffusion can leave the permeability open"
     description: >
       The Feng-Stewart flux equations for a cross-linked pore network, with one lumped radius, two, or
       the full pore distribution. From the constants the paper prints for 18 samples the page computes
-      the permeability that each fit implies and the range that the diffusion fluxes allow, and shows
-      that both depend on whether the lowest pressure brings the widest pores into the Knudsen regime.
-      A plate with a pressure difference shows how soon that matters.
+      the permeability that each fit implies and the range that the diffusion fluxes allow. The fits
+      disagree least where the lowest pressure is at or below that at which the widest fitted pore has
+      equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the
+      widest pore that the solid can hold. A plate with a pressure difference shows how soon that matters.
     section: B
     status: planned
     tier: T2

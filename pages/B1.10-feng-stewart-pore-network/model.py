@@ -47,6 +47,10 @@ class Config:
     split : value of p_low/p* that divides the samples (CHOSEN).
     knudsen : coefficient of the paper's Eq. 4, cm2 s-1 A-1 (g/mol/K)^0.5.
     power : exponent of the radius in the implied permeability (2, Eq. 10).
+    r_limit : largest pore allowed in the ranges, Angstrom, the same for every sample; None uses ``r_factor``.
+    common_limit : the ``r_limit`` of the studies with one pore limit for all samples (CHOSEN).
+    p_plate : pressure of the plate (atm) that replaces the one of ``at``; None keeps ``at``.
+    band15 : factor on the Eq. 15 deviations in the difference that two printed fits are allowed.
     """
 
     T: float = 298.15
@@ -69,6 +73,10 @@ class Config:
     split: float = 1.1
     knudsen: float = 9.7e-5
     power: float = 2.0
+    r_limit: float = None
+    common_limit: float = 12000.0
+    p_plate: float = None
+    band15: float = 1.0
 
 
 C0 = Config()
@@ -89,6 +97,8 @@ class Sample:
     dev: tuple = (0.0, 0.0)
     flag: bool = False
     corners: dict = field(default_factory=dict, hash=False)   # key of FITS: half units (dW, dr)
+    beta14: float = np.nan                  # printed permeability of the Eq. 14 fit, nan when none is printed
+    dev13: tuple = (0.0, 0.0)               # largest deviations of Eq. 13 (min, max)
 
     @property
     def r_wide(self):
@@ -122,7 +132,8 @@ def samples(table1, table3):
             {k: np.nan_to_num(num(getattr(t, e + "_DsN2_cm2_s"))) for k, (_, _, e) in cols.items()},
             (float(m.p_lo_atm), float(m.p_hi_atm)), int(m.N), float(m.s15),
             (float(m.dev15_min_pct) / 100, float(m.dev15_max_pct) / 100), m.s15_Ftest_flag == "1",
-            {k: (arr(w, _half_unit), arr(r, _half_unit)) for k, (w, r, _) in cols.items()})
+            {k: (arr(w, _half_unit), arr(r, _half_unit)) for k, (w, r, _) in cols.items()}, num(t.eq14_beta),
+            (float(m.dev13_min_pct) / 100, float(m.dev13_max_pct) / 100))
     if len(out) != 18 or set(out) != set(t3):
         raise ValueError("Tables I and III do not hold the same 18 samples")
     return out
@@ -135,6 +146,8 @@ class Gas:
     def __init__(self, cfg=C0):
         self.T, self.cfg = cfg.T, cfg
         (self.MA, sa, ea), (self.MB, sb, eb) = (LJ[k] for k in cfg.pair)
+        if self.MA > self.MB:
+            raise ValueError(f"name the lighter gas first: {cfg.pair}")
         t = self.T / np.sqrt(ea * eb)                                                       # BSL Eq. E.2-2, p. 866
         om = 1.06036 / t**0.15610 + 0.19300 / np.exp(0.47635 * t) + 1.03587 / np.exp(1.52996 * t) + 1.76474 / np.exp(3.89411 * t)
         #: p D_AB, cm2 atm s-1 (BSL Eq. 17.3-12, p. 526)
@@ -223,13 +236,22 @@ def low_pressure(s, cfg):
     return dict(cfg.p_low).get(s.name, s.p[0])
 
 
+_RANGES = {}   # results of the linear programmes, keyed on everything they read
+
+
 def sample_range(s, cfg=C0, gas=None):
-    """:func:`beta_range` of one sample under a configuration."""
+    """:func:`beta_range` of one sample under a configuration (each distinct programme is solved once)."""
     gas = gas or Gas(cfg)
     window = {"own": s.dev, "s": (-s.s, s.s)}[cfg.window] if isinstance(cfg.window, str) else cfg.window
     p = np.geomspace(low_pressure(s, cfg), s.p[1], cfg.n_p)
     r_min = min(5.0, 0.5 * s.fits["two"][1].min())
-    return beta_range(gas, s.fits[cfg.reference], p, window, r_min, cfg.r_factor * (s.r_max if cfg.r_basis == "all" else s.r_wide), cfg.n_r)
+    r_max = cfg.r_limit if cfg.r_limit is not None else cfg.r_factor * (s.r_max if cfg.r_basis == "all" else s.r_wide)
+    W, r = s.fits[cfg.reference]
+    c = gas.cfg
+    key = (W.tobytes(), r.tobytes(), p.tobytes(), tuple(window), r_min, r_max, cfg.n_r, c.T, c.pair, c.knudsen, c.graham, c.ends)
+    if key not in _RANGES:
+        _RANGES[key] = beta_range(gas, (W, r), p, window, r_min, r_max, cfg.n_r)
+    return _RANGES[key]
 
 
 # ---- plate with a pressure difference ---------------------------------------------------------------------------------
@@ -338,10 +360,14 @@ def study_implied(S, cfg=C0):
     spread = {n: max(v.values()) / min(v.values()) for n, v in b.items()}
     big, small = _split(ratio, low)
     big3, small3 = _split(spread, low)
+    high = [n for n in S if n not in low]
+    noflag = [ratio[n] for n in high if not S[n].flag]
     H = S["Cadle Harshaw"]
     return dict(x=x, low=low, beta=b, ratio=ratio, spread=spread, k4_low_max=big, k4_high_min=small,
                 ratio_min=min(ratio.values()), ratio_max=max(ratio.values()),
                 spread_low_max=big3, spread_high_min=small3,
+                n_ftest_high=sum(S[n].flag for n in high),
+                ratio_noflag_min=min(noflag), ratio_noflag_max=max(noflag), n_noflag_high=len(noflag),
                 k7_two=b[H.name]["two"] / H.beta["two"], k7_one=b[H.name]["one"] / H.beta["one"], k7_pct=b[H.name]["pct"] / H.beta["pct"])
 
 
@@ -353,6 +379,44 @@ def ratio_corners(s, cfg=C0):
     return b("two", -1) / b("one", 1), b("two", 1) / b("one", -1)
 
 
+def spread_corners(s, cfg=C0):
+    """Lowest and highest largest-over-smallest implied permeability when every constant moves by half a unit."""
+    def b(k, sign):
+        (W, r), (dW, dr) = s.fits[k], s.corners[k]
+        return implied_beta((W + sign * dW, r + sign * dr), cfg)
+    pairs = [(a, c) for a in FITS for c in FITS if a != c]
+    return max(b(a, -1) / b(c, 1) for a, c in pairs), max(b(a, 1) / b(c, -1) for a, c in pairs)
+
+
+def flux_gaps(S, cfg=C0, n_p=200):
+    """One-radius over two-radius flux at equal pressure against what the printed deviations of the two fits allow.
+
+    Returns per sample the gap at the lowest pressure and whether it leaves the allowed band at some pressure of the
+    range. ``S[n].dev`` is that of Eq. 15; ``DEV13`` holds Eq. 13.
+    """
+    gas = Gas(cfg)
+    out = {}
+    for n, s in S.items():
+        p = np.geomspace(*s.p, n_p)
+        gap = gas.flux(s.fits["one"], p) / gas.flux(s.fits["two"], p) - 1
+        lo13, hi13 = s.dev13
+        lo, hi = (1 + lo13) / (1 + cfg.band15 * s.dev[1]) - 1, (1 + hi13) / (1 + cfg.band15 * s.dev[0]) - 1
+        out[n] = dict(first=float(gap[0]), outside=bool(np.any((gap < lo) | (gap > hi))), allowed=max(-lo, hi))
+    return out
+
+
+def study_gaps(S, cfg=C0):
+    """The gaps of :func:`flux_gaps`.
+
+    ``n_gap_outside`` leaves out Cadle's solids: for them Table I prints the constants of the Table II fits, not those
+    behind Table III (note b).
+    """
+    g = flux_gaps(S, cfg)
+    return dict(gap_g3b=-100 * g["Haynes G-3B(2R)"]["first"], gap_g35=-100 * g["Haynes G-35(3R)"]["first"],
+                allow_g35=100 * g["Haynes G-35(3R)"]["allowed"],
+                n_gap_outside=sum(v["outside"] for n, v in g.items() if not n.startswith("Cadle")))
+
+
 def study_range(S, cfg=C0, only=None):
     """R2: the range of every sample and the split between the two groups."""
     gas = Gas(cfg)
@@ -360,7 +424,8 @@ def study_range(S, cfg=C0, only=None):
     rng = {n: sample_range(s, cfg, gas) for n, s in S.items()}
     span = {n: b / a for n, (a, b) in rng.items()}
     big, small = _split(span, low)
-    return dict(range=rng, span=span, k5_low_max=big, k5_high_min=small, span_min=min(span.values()), span_max=max(span.values()))
+    return dict(range=rng, span=span, k5_low_max=big, k5_high_min=small, span_min=min(span.values()), span_max=max(span.values()),
+                n_ten=sum(v >= 10 for v in span.values()))
 
 
 HARSHAW_TABLE_II = (-0.064, 0.102)   # Table II (p. 145): largest helium deviations of Eq. 15, 52 data, flow runs included
@@ -378,7 +443,7 @@ def plate_ratio(s, cfg=C0, gas=None, route=plate_fluxes):
     Radii, weights and gas are the same in both; only the permeability changes. No surface diffusion.
     """
     gas = gas or Gas(cfg)
-    p = np.sqrt(s.p[0] * s.p[1]) if cfg.at == "mean" else s.p[1]
+    p = cfg.p_plate or (np.sqrt(s.p[0] * s.p[1]) if cfg.at == "mean" else s.p[1])
     N = [route(gas, s.fits["two"], implied_beta(s.fits[k], cfg), 0.0, p * (1 + cfg.dp), p) for k in ("two", "one")]
     return float(N[0][0] / N[1][0])
 
@@ -390,6 +455,13 @@ def study_plate(S, cfg=C0):
     v = {n: plate_ratio(s, cfg, gas) for n, s in S.items()}
     big, small = _split(v, low)
     return dict(plate=v, k6_low_max=big, k6_high_min=small, plate_max=max(v.values()))
+
+
+def study_cunningham(S, cfg=C0):
+    """The pressure of Cunningham's plate and its factor with that plate at 5 atm."""
+    s = S[CUNNINGHAM]
+    p = cfg.p_plate or (np.sqrt(s.p[0] * s.p[1]) if cfg.at == "mean" else s.p[1])
+    return dict(cun_plate_p=p, cun_plate_5=plate_ratio(s, replace(cfg, p_plate=5.0)))
 
 
 def harshaw_plate(S, gas, p=10.0, dp=0.1, route=plate_fluxes):
@@ -440,6 +512,18 @@ def study_numerics(S, cfg=C0):
                 k3_ref_min=to_ref.min(), k3_ref_max=to_ref.max(), k3_roundoff=max(uneven) / np.abs(v[-1] / v[-2] - 1).min())
 
 
+def study_c46(S, cfg=C0, n=320):
+    """Route gap of the C-46 plates of R3 on ``n`` and ``2 n`` cells, the largest of the two."""
+    gas, exact = Gas(cfg), Gas(replace(cfg, viscous=1.0))
+    t = S["Haynes C-46"]
+    p = np.sqrt(t.p[0] * t.p[1])
+    out = []
+    for k in ("two", "one"):
+        a = (t.fits["two"], implied_beta(t.fits[k]), 0.0, 1.05 * p, p)
+        out.append(np.abs(plate_fluxes(gas, *a, n=n) / plate_collocation(exact, *a) - 1).max())
+    return max(out)
+
+
 WINDOWS = {"1 %": (-0.01, 0.01), "2 %": (-0.02, 0.02), "5 %": (-0.05, 0.05), "s": "s", "own": "own"}
 R_FACTORS = (1.0, 2.0, 5.0)
 
@@ -448,6 +532,49 @@ def study_windows(S, cfg=C0):
     """The split of R2 for 15 combinations of flux window and largest pore."""
     t = {(w, f): study_range(S, replace(cfg, window=v, r_factor=f, n_r=400)) for w, v in WINDOWS.items() for f in R_FACTORS}
     return {k: (v["k5_low_max"], v["k5_high_min"]) for k, v in t.items()}
+
+
+LIMITS = (12000.0, 20000.0, 65000.0, 100000.0)   # one pore limit for all samples, Angstrom
+CUNNINGHAM = "Cunningham Solid 1"
+
+
+def study_common(S, cfg=C0):
+    """The ranges with one largest pore (``cfg.common_limit``) for all samples."""
+    q = study_range(S, replace(cfg, r_limit=cfg.common_limit))
+    _, low = groups(S, cfg)
+    span = q["span"]
+    wide = {n: v for n, v in span.items() if v >= 10}
+    low_wide = [span[n] for n in low if n in wide]
+    high = [v for n, v in span.items() if n not in low]
+    return dict(common_cun=span[CUNNINGHAM], common_wide_min=min(wide.values()), common_low_max=max(span[n] for n in low),
+                common_low_wide_min=min(low_wide) if low_wide else np.nan, common_high_min=min(high),
+                common_high_max=max(high), n_common_wide=len(wide), n_common_low_wide=len(low_wide))
+
+
+def study_common_split(S, cfg=C0):
+    """The split of R2 for every flux window and one pore limit for all samples."""
+    t = {(w, lim): study_range(S, replace(cfg, window=v, r_limit=lim, n_r=400)) for w, v in WINDOWS.items() for lim in LIMITS}
+    return {k: (v["k5_low_max"], v["k5_high_min"]) for k, v in t.items()}
+
+
+#: a solid of three pore sizes (weights, radii in Angstrom) on which the reuse advice is tried
+SYNTHETIC = (np.array([0.1, 0.02, 0.003]), np.array([100.0, 1000.0, 8000.0]))
+
+
+def study_advice(S, cfg=C0):
+    """The advice tried: runs from p*/10 to p* of the widest pore, pores up to it, fluxes within ``cfg.window``.
+
+    ``synth_*``: the solid ``SYNTHETIC``, its true flux as the reference. ``scan01_common_max``: all samples with one
+    widest pore ``cfg.common_limit``, lowest pressure a tenth of its p*.
+    """
+    gas = Gas(cfg)
+    W, r = SYNTHETIC
+    p = gas.p_star(r.max())
+    lo, hi = beta_range(gas, SYNTHETIC, np.geomspace(0.1 * p, p, cfg.n_p), cfg.window, 5.0, r.max(), cfg.n_r)
+    true = implied_beta(SYNTHETIC, cfg)
+    q = 0.1 * gas.p_star(cfg.common_limit)
+    v = [sample_range(s, replace(cfg, r_limit=cfg.common_limit, p_low=((n, q),)), gas) for n, s in S.items()]
+    return dict(synth_span=hi / lo, synth_low=lo / true, synth_high=hi / true, scan01_common_max=max(b / a for a, b in v))
 
 
 def scan_p_star(S, cfg=C0, f=1.0):
@@ -501,7 +628,12 @@ def study_flips(S, cfg=C0):
     if len(T) != 1 or len(d) != 1:
         raise RuntimeError("expected exactly one crossing")
     at = study_plate(S, replace(cfg, dp=d[0]))
-    return dict(flip_T=T[0], flip_dp=d[0], flip_smallest=at["k6_high_min"])
+    cross = []
+    for s in S.values():
+        roots = find_roots(lambda t, s=s: s.p[0] / Gas(replace(cfg, T=t)).p_star(s.r_wide) - cfg.split, 100.0, 2000.0)["roots"]
+        cross.extend(roots)
+    T_lo, T_hi = max(t for t in cross if t < cfg.T), min(t for t in cross if t > cfg.T)
+    return dict(flip_T=T[0], flip_dp=d[0], flip_smallest=at["k6_high_min"], flip_T_lo=T_lo, flip_T_hi=T_hi)
 
 
 READINGS = {"273.15 K": dict(T=273.15), "323.15 K": dict(T=323.15), "faces 0.9 and 0.1 helium": dict(ends=(0.9, 0.1)),
@@ -520,7 +652,11 @@ def run(S, cfg=C0, names=(), p_low=None, widen=1.0, f=1e-3):
         x_in, x_out = [q["x"][n] for n in q["low"]], [q["x"][n] for n in S if n not in q["low"]]
         corner = {n: ratio_corners(s, cfg) for n, s in S.items()}
         one = [n for n, s in S.items() if n not in q["low"] and s.p[0] / gas.p_star(s.fits["one"][1][0]) < cfg.split]
-        v.update({k: q[k] for k in ("k4_low_max", "k4_high_min", "k7_two", "k7_one", "k7_pct", "ratio_min", "ratio_max", "spread_low_max", "spread_high_min")})
+        v.update({k: q[k] for k in ("k4_low_max", "k4_high_min", "k7_two", "k7_one", "k7_pct", "ratio_min", "ratio_max", "spread_low_max", "spread_high_min",
+                                     "n_ftest_high", "n_noflag_high", "ratio_noflag_min", "ratio_noflag_max")})
+        three = {n: spread_corners(s, cfg) for n, s in S.items()}
+        v.update(spread_corner_low_max=max(three[n][1] for n in q["low"]), spread_corner_high_min=min(three[n][0] for n in S if n not in q["low"]))
+        v.update(study_gaps(S, cfg))
         v.update(ratio_low_max=q["k4_low_max"], ratio_high_min=q["k4_high_min"], n_low=len(q["low"]), n_high=18 - len(q["low"]), x_low_max=max(x_in), x_high_min=min(x_out),
                  corner_low_max=max(corner[n][1] for n in q["low"]), corner_high_min=min(corner[n][0] for n in S if n not in q["low"]),
                  pstar_r=gas.p_star(1.0), pstar_r_273=Gas(replace(cfg, T=cfg.T - 25)).p_star(1.0), pstar_r_323=Gas(replace(cfg, T=cfg.T + 25)).p_star(1.0),
@@ -528,10 +664,11 @@ def run(S, cfg=C0, names=(), p_low=None, widen=1.0, f=1e-3):
                  beta_har_pct=1e6 * q["beta"]["Cadle Harshaw"]["pct"])
     if "range" in names:
         q = study_range(S, cfg)
-        v.update({k: q[k] for k in ("k5_low_max", "k5_high_min", "span_min", "span_max")}, span_low_max=q["k5_low_max"], span_high_min=q["k5_high_min"],
+        v.update({k: q[k] for k in ("k5_low_max", "k5_high_min", "span_min", "span_max", "n_ten")}, span_low_max=q["k5_low_max"], span_high_min=q["k5_high_min"],
                  n_one_outside=sum(not a <= implied_beta(S[n].fits["one"], cfg) <= b for n, (a, b) in q["range"].items()))
     if "plate" in names:
         q = study_plate(S, cfg)
+        v.update(study_cunningham(S, cfg))
         v.update({k: q[k] for k in ("k6_low_max", "k6_high_min", "plate_max")}, plate_low_max=q["k6_low_max"], plate_high_min=q["k6_high_min"])
     if "windows" in names:
         q = study_windows(S, cfg)
@@ -544,6 +681,14 @@ def run(S, cfg=C0, names=(), p_low=None, widen=1.0, f=1e-3):
     if "scan" in names:
         q = [scan_p_star(S, replace(cfg, **k), 0.1).max() for k in OTHER_GASES.values()]
         v.update(study_scan(S, cfg), other01_max=max(q), scan1_r2_max=scan_p_star(S, replace(cfg, r_basis="two"), 1.0).max())
+    if "common" in names:
+        v.update(study_common(S, cfg))
+        t = study_common_split(S, cfg)
+        v.update(n_common_fail=sum(a >= b for a, b in t.values()))
+    if "advice" in names:
+        v.update(study_advice(S, cfg))
+    if "c46" in names:
+        v.update(k1_gap_c46_fine=study_c46(S, cfg))
     if "moment" in names:
         v["moment_gap"] = max(abs(low_pressure_moment(gas, s.fits["two"], f) - 1) for s in S.values())
     for name, study in (("numerics", study_numerics), ("change", study_change), ("flips", study_flips)):

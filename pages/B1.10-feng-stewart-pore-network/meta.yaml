@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: B1.10
 slug: feng-stewart-pore-network
-title: "Feng and Stewart (1973): pore radii fitted to diffusion leave the permeability open"
+title: "Feng and Stewart (1973): pore radii fitted to diffusion can leave the permeability open"
 section: B
 status: planned
 tier: T2
@@ -26,6 +26,10 @@ reference:
     No PDF and no page image is stored in the repository.
 
 also_read:
+  - authors: ["Froment, G. F.", "De Wilde, J.", "Bischoff, K. B."]
+    year: 2011
+    container: "Chemical Reactor Analysis and Design, 3rd edition, Wiley"
+    note: "p. 233: the permeability r^2/8 of a long cylinder."
   - authors: ["Bird, R. B.", "Stewart, W. E.", "Lightfoot, E. N."]
     year: 2002
     container: "Transport Phenomena, 2nd edition, Wiley"
@@ -58,7 +62,7 @@ origin_not_consulted:
     note: "Not on disk; the flux model that the paper extends."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 80
+runtime_seconds: 56
 datasets:
   - feng-stewart-1973-table1.csv
   - feng-stewart-1973-table2.csv
@@ -82,5 +86,8 @@ agreement: >
 
 caveats: >
   The paper prints no temperature, no gas compositions at the faces and no gas properties: each is CHOSEN and scanned. The upper end of
-  every permeability range depends on the largest pore allowed. The split of the samples is a pattern in 18 printed fits.
-  It fails with each sample's own printed scatter and no pore wider than the largest printed radius.
+  every permeability range depends on the largest pore allowed. The fits disagree least where the lowest pressure is at or below that at
+  which the widest fitted pore has equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the widest
+  pore that the solid can hold. The split of the ranges belongs to a pore limit scaled with each sample's own radii: with one limit for all
+  samples there is none, and with the scaled limit it fails with each sample's own printed scatter and no pore wider than the largest
+  printed radius.

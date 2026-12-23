@@ -1,9 +1,11 @@
 """Fast checks of model.py for page B1.10 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -53,3 +55,9 @@ def test_stored_claim():
     """A stored claim: implied permeabilities, largest ratio."""
     r = M.study_implied(_samples())
     assert np.isclose(r["ratio_max"], load_claims(PAGE)["ratio_max"], rtol=1e-9)
+
+
+def test_gas_pair_order():
+    """p* belongs to the lighter gas, so the pair is named lighter gas first."""
+    with pytest.raises(ValueError):
+        M.Gas(replace(M.C0, pair=("N2", "He")))
