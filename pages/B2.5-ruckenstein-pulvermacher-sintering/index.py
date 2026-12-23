@@ -28,8 +28,8 @@
 #
 # **When metal crystallites migrate over a catalyst support and merge on contact, a high order n of the area loss (dS/dt = -K S^n, S the metal area) does not show that migration was the slow step from the start.**
 # In the model of Ruckenstein and Pulvermacher (1973) with its five rate laws, fitted over a 2.5-fold loss of area from one log-normal mode of fresh sizes with a geometric standard deviation up to 2, n is at most 3.14 when only the merging is slow and at least 3.90 when only the migration is.
-# But equal crystallites for which merging holds 86 % of the resistance at the start also give 3.9 to 4.0: as they grow they migrate more slowly and touch over a longer perimeter, so the control passes to migration after about a third of the run.
-# A low order is no proof either: it needs slow merging at the start within this model, but the model leaves out growth by single atoms and a diffusion coefficient that grows with size.
+# But equal crystallites with a diffusion coefficient D ~ 1/r² (r the radius) and a merging rate constant that does not depend on size, for which merging holds 86 % of the resistance at the start, also give 3.9 to 4.0: as they grow they migrate more slowly and touch over a longer perimeter, so the control passes to migration during the run.
+# A low order is no proof either: within this model merging must then hold a large part of the resistance at the start, not necessarily the larger part, but the model leaves out growth by single atoms and a diffusion coefficient that grows with size.
 # So compute what your own fresh sizes and rates give (Reuse) before you read a mechanism from an order.
 
 # %%
@@ -131,7 +131,8 @@ def root(f, lo, hi, n_scan=4, xtol=1e-5):
 #
 # With $T=D_{ij}\theta/R_{ij}^2$ and $H=\alpha_{ij}R_{ij}/D_{ij}$ this gives $K_{ij}=4\pi D_{ij}F(T,H)$. The limits are $F\approx1/\ln4T$ for fast merging (Eq. 9'''a) and
 # $K_{ij}=2\pi R_{ij}\alpha_{ij}$ for slow merging (Eq. 9b, p. 359). The paper names when each holds: diffusion control when $D/\alpha R$ is
-# "sufficiently small", merging control when $2\alpha\sqrt{\theta/\pi D}\ll1$ (p. 359). The time $\theta$ belongs to the small scale of one encounter. The rate depends on it only weakly, so the paper sets $\theta^{\ast}$ = 1 s and
+# "sufficiently small", merging control when $2\alpha\sqrt{\theta/\pi D}\ll1$ (p. 359). The second condition comes from the series for short times (T1-3) and is
+# sufficient, not necessary: in the example of Results 2 the left side is far above one (printed there) while merging holds most of the resistance. The time $\theta$ belongs to the small scale of one encounter. The rate depends on it only weakly, so the paper sets $\theta^{\ast}$ = 1 s and
 # takes the logarithm of the pair (1, 1) for all pairs (p. 360).
 #
 # **Size laws** (Table 3, p. 360), all of the form $K_{ij}=C(r_i^{3m}+r_j^{3m})$ (Eq. 13):
@@ -428,6 +429,17 @@ GAP_HEAD, SCALE_HEAD = curve_gap(H_HEAD)
 GAP_SAME_RATE, (HALF, HALF_TIME) = same_rate_gap(H_HEAD), half_way(H_HEAD)
 LOG_HEAD = mixed(2, H_HEAD, 1e8, True).orders()  # the logarithm depends on the sizes
 AREA_END = M.area_weighted_share(HEAD, M.SMIN, M.mixed_kernel(2, H_HEAD), M.mixed_kernel(2, None), SHARE)
+
+
+def half_way_area(H):
+    """Remaining area, and part of the run, at which merging holds half with all pairs weighted by the area they lose."""
+    r, kernels, first = mixed(2, H), (M.mixed_kernel(2, H), M.mixed_kernel(2, None)), M.merging_share(H)
+    s = root(lambda x: M.area_weighted_share(r, x, *kernels, first) - 0.5, M.SMIN, 1.0)
+    return s, r.t_of(s) / r.te
+
+
+HALF_AREA, HALF_AREA_TIME = half_way_area(H_HEAD)
+SHORT_TIME_GROUP = 2 * H_HEAD * np.sqrt(M.T11 / np.pi)  # 2 α sqrt(θ/(π D)), p. 359
 _long = {(k, e): M.Run(k and M.mixed_kernel(2, k), 1.0, Smin=e) for k in (H_HEAD, 0.0) for e in (0.2, 0.13)}
 GAP_5FOLD = max(M.misfit(_long[a, 0.2], _long[b, 0.13], end=0.2)[0] for a, b in ((H_HEAD, 0.0), (0.0, H_HEAD)))
 H_SCAN = np.geomspace(1e-4, 1e2, 13)
@@ -455,7 +467,7 @@ def share_at_top(merging, T_ref=M.T11, with_size=False, level=TOP, lowest=True):
     wide = min(M.Run(M.mixed_kernel(0, H, T_ref, with_size, merging), g).order("S") for g in (1.2, 1.5, 2.0)) if lowest else np.nan
     kernels = [M.mixed_kernel(0, h, T_ref, with_size, merging) for h in (H, None)]
     weighted = M.area_weighted_share(mixed(0, H, T_ref, with_size, merging), M.SMIN, *kernels, M.merging_share(H, T_ref))
-    return M.merging_share(H, T_ref), M.merging_share(H * growth, T_ref), min(others, wide), weighted
+    return M.merging_share(H, T_ref), M.merging_share(H * growth, T_ref / GROWTH**2 if with_size else T_ref), min(others, wide), weighted
 
 
 LOW = {(al, T): share_at_top(al, T, ws) for al in ("constant", "growing") for T, ws in ((1e8, True), (1e2, True))}
@@ -466,7 +478,9 @@ clock("what a low order allows", _s)
 
 print(f"example: H11 = {H_HEAD}, D ~ 1/r², α constant, equal fresh crystallites, T11 = 1e8")
 print(f"  merging holds {100 * SHARE:.1f} % of the fresh resistance and {100 * SHARE_END:.1f} % after the radius has grown {GROWTH:.1f} times ({100 * AREA_END:.1f} % weighted by the area that each pair loses)")
-print(f"  merging holds half at S/S0 = {HALF:.3f}, after {100 * HALF_TIME:.0f} % of the run; logarithm depending on size: order {LOG_HEAD[0]:.3f} / {LOG_HEAD[1]:.3f}")
+print(f"  the paper's condition for merging control, 2 α sqrt(θ/(π D)) << 1 (p. 359), reads {SHORT_TIME_GROUP:.0f} here: sufficient, not necessary")
+print(f"  weighted by the area lost, merging holds half at S/S0 = {HALF_AREA:.3f}, after {100 * HALF_AREA_TIME:.0f} % of the run")
+print(f"  merging holds half for a pair of the mean radius at S/S0 = {HALF:.3f}, after {100 * HALF_TIME:.0f} % of the run; logarithm depending on size: order {LOG_HEAD[0]:.3f} / {LOG_HEAD[1]:.3f}")
 print(f"  fitted order {HEAD_ORDER[0]:.4f} / {HEAD_ORDER[1]:.4f}; area curve against constant D under diffusion control: largest gap {100 * GAP_HEAD:.2f} % with the time multiplied by {SCALE_HEAD:.3f}, {100 * GAP_SAME_RATE:.2f} % at equal fresh rate")
 print(f"  over a 5-fold loss, time scale fitted again: largest gap {100 * GAP_5FOLD:.1f} %")
 print("  local order at S/S0 = 1, 0.8, 0.6, 0.4: " + ", ".join(f"{HEAD.local(s):.2f}" for s in (1.0, 0.8, 0.6, 0.4)))
@@ -523,7 +537,7 @@ ax[2].legend(fontsize=7)
 fig.tight_layout()
 say("""**Slow merging at the start, order of diffusion control.** With merging at <<a:.0f>> % of the fresh resistance the fitted order is <<n1:.2f>> or <<n2:.2f>>, by the sampling rule. The nearest integer is 4, which Table 4 gives for diffusion control with constant $D$, and with the time of one of them multiplied by <<k:.2f>> the two area curves are at most <<g:.1f>> % apart; a measured curve needs that fit, because K is unknown. At the same fresh rate they are up to <<g0:.1f>> % apart. With the logarithm depending on size the example reads <<z1:.2f>> or <<z2:.2f>>. With wider fresh sizes the same happens at a larger share: at a spread of 1.5 and a share of <<s15:.0f>> % the order is <<m1:.2f>> or <<m2:.2f>>, and at a spread of 2 a share of <<s6:.0f>> % already gives order <<o6:.2f>> (equal time steps).
 
-**Why.** While the area falls 2.5-fold the radius (volume over area) grows 2.5 times. Merging has a resistance $\\sim1/r$, migration one $\\sim r^2$, so their ratio changes with $r^3$ and the merging share falls from <<a:.0f>> to <<b:.0f>> % for a pair of the mean radius (to <<bw:.0f>> % with all pairs weighted by the area they lose). For the pair of the mean radius it is one half when <<h:.0f>> % of the area is left, after <<q:.0f>> % of the run. The local order climbs from <<l0:.2f>> to <<l1:.2f>>, and the fit returns a value between.
+**Why.** While the area falls 2.5-fold the radius (volume over area) grows 2.5 times. Merging has a resistance $\\sim1/r$, migration one $\\sim r^2$, so their ratio changes with $r^3$ and the merging share falls from <<a:.0f>> to <<b:.0f>> % for a pair of the mean radius (to <<bw:.0f>> % with all pairs weighted by the area they lose). For the pair of the mean radius it is one half when <<h:.0f>> % of the area is left, after <<q:.0f>> % of the run; weighted by the area lost, when <<ha:.0f>> % is left, after <<qa:.0f>> % of the run. The local order climbs from <<l0:.2f>> to <<l1:.2f>>, and the fit returns a value between.
 An approximation shows it in closed form: equal crystallites at all times, resistances added, $dS/dt\\sim-S^4/[\\varphi S+(1-\\varphi)S^{-2}]$ with $\\varphi$ the merging share. A constant rate gives order 4, merging alone 3, $D\\sim1/r^2$ alone 6. Fitted like the runs (equal time steps) it reads <<e1:.1f>>, <<e2:.1f>>, <<e3:.1f>>, <<e4:.1f>> and <<e5:.1f>> for shares of 100, 95, <<a:.0f>>, 50 and 0 %, and passes 4 at <<f:.0f>> %.
 The full solution passes 4 near <<a:.0f>> %. The logarithm does not cause this difference: the balance with the two resistances simply added gives <<d1:.3f>> and <<d2:.3f>>, against <<n1x:.3f>> and <<n2x:.3f>> with the full rate. The two calculations differ only in the range of sizes that merging creates; it lowers the order by <<dd:.2f>>.
 
@@ -531,7 +545,7 @@ The full solution passes 4 near <<a:.0f>> %. The logarithm does not cause this d
     a=100 * SHARE, b=100 * SHARE_END, n1=HEAD_ORDER[0], n2=HEAD_ORDER[1], n1x=HEAD_ORDER[0], n2x=HEAD_ORDER[1], g=up(100 * GAP_HEAD, 1), s15=100 * M.merging_share(0.0098), m1=SPREAD_MIX[1.5, 0.0098][0], m2=SPREAD_MIX[1.5, 0.0098][1],
     s6=100 * M.merging_share(0.0325), o6=SPREAD_MIX[2.0, 0.0325][0], l0=HEAD.local(1.0), l1=HEAD.local(M.SMIN), e1=SERIES[1.0][0], e2=SERIES[0.95][0], e3=SERIES[SHARE][0], e4=SERIES[0.5][0], e5=SERIES[0.0][0],
     f=100 * EQUAL_FOUR[0], d1=ADDED[0], d2=ADDED[1], top=TOP, c1=100 * LOW["constant", 1e8][0], c2=100 * LOW["constant", 1e2][0], g1=100 * LOW_1E8, g2=100 * LOW["growing", 1e2][0], ge=100 * LOW["growing", 1e8][1],
-    k=SCALE_HEAD, g0=up(100 * GAP_SAME_RATE, 1), z1=LOG_HEAD[0], z2=LOG_HEAD[1], bw=100 * AREA_END, h=100 * HALF, q=100 * HALF_TIME, dd=SERIES[SHARE][0] - ADDED[0], x=100 * ONE_LOG["constant"], y=100 * ONE_LOG["growing"], sl=100 * SHORT_LOSS, gw=100 * LOW["growing", 1e8][3])
+    k=SCALE_HEAD, g0=up(100 * GAP_SAME_RATE, 1), z1=LOG_HEAD[0], z2=LOG_HEAD[1], bw=100 * AREA_END, h=100 * HALF, q=100 * HALF_TIME, ha=100 * HALF_AREA, qa=100 * HALF_AREA_TIME, dd=SERIES[SHARE][0] - ADDED[0], x=100 * ONE_LOG["constant"], y=100 * ONE_LOG["growing"], sl=100 * SHORT_LOSS, gw=100 * LOW["growing", 1e8][3])
 
 # %% [markdown]
 # ### 3. What else the order does not tell
@@ -759,7 +773,7 @@ bound("c25_logarithm", np.max(np.abs(ADDED - HEAD_ORDER)), hi=0.01, note="effect
 value("c25_equal_sizes", SERIES[SHARE][0]), value("c25_equal_four", EQUAL_FOUR[0])
 value("c26_spread15_t", SPREAD_MIX[1.5, 0.0098][0]), value("c26_spread15_S", SPREAD_MIX[1.5, 0.0098][1]), value("c26_spread2", SPREAD_MIX[2.0, 0.00354][0]), value("c26_spread2_six_t", SPREAD_MIX[2.0, 0.0325][0]), value("c26_spread2_six_S", SPREAD_MIX[2.0, 0.0435][1])
 value("c21_scale", SCALE_HEAD, rtol=2e-3), value("c21_same_rate_gap", GAP_SAME_RATE, rtol=0.01), value("c21_fivefold", GAP_5FOLD, rtol=0.01)
-value("c33_half_area", HALF, rtol=5e-3), value("c33_half_time", HALF_TIME, rtol=0.01), value("c22_area_share_end", AREA_END, rtol=0.01)
+value("c33_half_area", HALF, rtol=5e-3), value("c33_half_time", HALF_TIME, rtol=0.01), value("c33_half_area_weighted", HALF_AREA, rtol=5e-3), value("c33_half_time_weighted", HALF_AREA_TIME, rtol=0.01), value("c22_area_share_end", AREA_END, rtol=0.01)
 value("c24_low_area_end", LOW["growing", 1e8][3], 0.01), value("c24_one_log_constant", ONE_LOG["constant"], 5e-3), value("c24_one_log_growing", ONE_LOG["growing"], 5e-3), value("c24_short_loss", SHORT_LOSS, 5e-3)
 value("c25_size_range", SERIES[SHARE][0] - ADDED[0], rtol=0.01)
 value("c29_log_example_t", LOG_HEAD[0]), value("c29_log_example_S", LOG_HEAD[1])
@@ -819,7 +833,8 @@ def row_exact_as_paper():
 
 def row_twice_as_fast():
     s, t = half_way(2 * H_HEAD)
-    return {"c33_half_area": s, "c33_half_time": t, "c21_same_rate_gap": same_rate_gap(2 * H_HEAD), "c34_known_share": M.merging_share(2 * H_KNOWN), "c34_known_gap": curve_gap(2 * H_KNOWN, case=2)[0]}
+    sw, tw = half_way_area(2 * H_HEAD)
+    return {"c33_half_area": s, "c33_half_time": t, "c33_half_area_weighted": sw, "c33_half_time_weighted": tw, "c21_same_rate_gap": same_rate_gap(2 * H_HEAD), "c34_known_share": M.merging_share(2 * H_KNOWN), "c34_known_gap": curve_gap(2 * H_KNOWN, case=2)[0]}
 
 
 ROWS = {  # label: what the claims become

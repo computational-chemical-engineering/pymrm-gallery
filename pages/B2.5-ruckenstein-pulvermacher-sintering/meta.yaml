@@ -70,7 +70,7 @@ adds: >
   finite merging rate, checks.find_roots and checks.observed_orders; the size balance is NumPy and SciPy.
 
 agreement: >
-  The model redraws Figs. 2 to 4 with an rms deviation of 0.98 % <!-- claim: c1_figures -->. Over a 2.5-fold loss of area the fitted order is
+  The model redraws Figs. 2 to 4 with an rms deviation of 0.98 % <!-- claim: c1_figures -->. That is more than the reading errors; the cause is not established. Over a 2.5-fold loss of area the fitted order is
   1.98 <!-- claim: merging_low --> to 3.14 <!-- claim: merging_high --> under merging control and 3.90 <!-- claim: diffusion_low --> to
   8.06 <!-- claim: diffusion_high --> under diffusion control. The values are printed on the page and checked by CI.
 

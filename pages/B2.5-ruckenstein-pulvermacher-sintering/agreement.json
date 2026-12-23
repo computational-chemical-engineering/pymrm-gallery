@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -335,7 +335,7 @@
     },
     "c24_low_order_end": {
       "kind": "value",
-      "value": 0.16772236490372916,
+      "value": 0.1818729178782349,
       "rtol": 0.01
     },
     "c24_low_order_constant": {
@@ -415,6 +415,16 @@
     "c33_half_time": {
       "kind": "value",
       "value": 0.3284070215599613,
+      "rtol": 0.01
+    },
+    "c33_half_area_weighted": {
+      "kind": "value",
+      "value": 0.47143802629672754,
+      "rtol": 0.005
+    },
+    "c33_half_time_weighted": {
+      "kind": "value",
+      "value": 0.5615983373472944,
       "rtol": 0.01
     },
     "c22_area_share_end": {
@@ -779,6 +789,12 @@
       "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
     ],
     "c33_half_time": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c33_half_area_weighted": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c33_half_time_weighted": [
       "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
     ],
     "c21_same_rate_gap": [
