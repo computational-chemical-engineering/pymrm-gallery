@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (bulk state, closed forms, states and sweeps of both layers,
+  planar electrode)
+status: complete
+source:
+  authors:
+  - Weng, L.-C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2018
+  title: Modeling gas-diffusion electrodes for CO2 reduction
+  container: Physical Chemistry Chemical Physics 20, 16973-16984
+  doi: 10.1039/c8cp01319e
+  access: The equations are those of the paper (Eqs. 1 to 35, Table 1), with the page's CHOSEN inputs. The values are
+    computed from them by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j311_check_values.py (numpy and scipy: solve_bvp, fourth-order
+    collocation with an adaptive mesh, on the first-order form; brentq, CubicSpline, minimize_scalar; no pymrm, no finite
+    volumes, no page code), 2026-12-23'
+  date: '2026-12-23'
+  estimated_error: own error (change between two tolerances and meshes) below 1e-7 in the point rows; rtol of a solver
+    row is at least five times the error of a second-order finite-volume solution on the grid of the page
+conditions: 'F2 is the baseline set of the page ("as drawn"), P the set as printed. Potentials in V vs SHE. Shared with
+  the page and so not tested: water at equilibrium, no flux of K+, phi_l = 0 at x = 0, Henry constant 34 mol/(m3 atm),
+  no Knudsen term in the diffusion medium, constant viscosity, dilute solution.'
+notes: 164 rows; the script's output, unchanged.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
