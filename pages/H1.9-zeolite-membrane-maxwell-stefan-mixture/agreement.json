@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -262,6 +262,12 @@
       "kind": "value",
       "value": 0.1942704749822172,
       "rtol": 1e-06
+    },
+    "C1_flux_fall_infinite": {
+      "kind": "value",
+      "value": 7.205460227579026,
+      "rtol": 0.0001,
+      "note": "pure methane flux over the 95-5 mixture flux with infinite exchange"
     },
     "production_solves_continued": {
       "kind": "exact",
@@ -575,6 +581,21 @@
     "refit_SP_5050_infinite": {
       "kind": "value",
       "value": 167.18808107593745,
+      "rtol": 0.0001
+    },
+    "refit_ratio_reciprocal": {
+      "kind": "value",
+      "value": 0.051,
+      "rtol": 1e-09
+    },
+    "refit_SP_955_reciprocal": {
+      "kind": "value",
+      "value": 380.05084971520563,
+      "rtol": 0.0001
+    },
+    "refit_SP_5050_reciprocal": {
+      "kind": "value",
+      "value": 163.69007070078032,
       "rtol": 0.0001
     },
     "SP_hexane_66kPa": {
@@ -1103,6 +1124,17 @@
     "bakker_fall_infinite": [
       "2.3"
     ],
+    "refit_ratio_reciprocal": [
+      "0.051",
+      "0.051"
+    ],
+    "refit_SP_955_reciprocal": [
+      "380"
+    ],
+    "refit_SP_5050_reciprocal": [
+      "164",
+      "164"
+    ],
     "funke_ratio_for_pure": [
       "0.88",
       "0.88"
@@ -1157,6 +1189,9 @@
     ],
     "C1_loading_mixture_upstream": [
       "0.19"
+    ],
+    "C1_flux_fall_infinite": [
+      "7.2"
     ]
   },
   "breaks": {
@@ -1518,6 +1553,18 @@
     ],
     "refit_SP_5050_infinite": [
       "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "refit_ratio_reciprocal": [
+      "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "C1_flux_fall_infinite": [
+      "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "refit_SP_955_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "refit_SP_5050_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
     ],
     "SP_955_reciprocal": [
       "the saturation capacities left out of the reciprocal interpolation (eq. 43)"

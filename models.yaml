@@ -7223,7 +7223,7 @@ models:
       Krishna & Baur compute 487 and Bakker measured 380. Two things do it, and
       this page separates them: butane displaces methane from the pores (at the
       upstream face the methane loading falls from 3.65 to 0.19 molecules per unit
-      cell), which alone gives 12, and the exchange coefficients between the two
+      cell; the methane flux falls 7.2-fold), which alone gives 12, and the exchange coefficients between the two
       sorbates are FINITE, so the slow species holds back the fast one. Removing
       the exchange alone divides the selectivity by about 40. The mixture loadings
       need IAST, because the saturation capacities differ.
@@ -7238,10 +7238,12 @@ models:
       values come out 1.28x and 3.4x; both lie between the finite- and
       infinite-exchange models, nearer the finite one, at the review's diffusivity
       ratio of 0.01; with that ratio refitted to 0.31 infinite exchange gives 380
-      and 167, so the two values alone do not decide between the models. The
+      and 167, and in a reciprocal form finite exchange with a ratio of 0.051 gives 380
+      and 164, so the two values alone do not decide between the models. The
       printed symmetric exchange coefficients break Onsager reciprocity when the
-      saturation capacities differ (a factor 1.9 here); a reciprocal form gives 341
-      and 151, and 24.1 for Funke's mixture. The review's own computations reproduce: five
+      saturation capacities differ (a factor 1.9 here); the form of
+      Skoulidas, Sholl & Krishna (2003, eq. 26) without its self-exchange coefficients
+      gives 341 and 151, and 24.1 for Funke's mixture. The review's own computations reproduce: five
       printed selectivities and four printed mixture fluxes, worst 0.74 %. The
       fluxes do not test the membrane thickness A4.7 reconstructed, because it
       cancels out of them identically; the transient methane peak time is the one
@@ -7284,6 +7286,16 @@ models:
       year: 2003
       container: "Separation and Purification Technology 33(3) 213-254"
       doi: 10.1016/S1383-5866(03)00008-X
+    reference_secondary:
+      authors: ["Skoulidas, A. I.", "Sholl, D. S.", "Krishna, R."]
+      year: 2003
+      container: "Langmuir 19(19) 7977-7988"
+      doi: 10.1021/la034759a
+      note: >
+        Eq. (24) (p. 7983) is the reciprocity condition for different saturation
+        capacities, eq. (26) the interpolation that replaces the older formula. Read
+        from the page images. The page uses eq. (26) with D_i in place of the
+        self-exchange coefficients of eq. (19) and Table 2, which has no butane or hexane.
     origin_not_consulted:
       - authors: ["Bakker, W. J. W."]
         year: 1999

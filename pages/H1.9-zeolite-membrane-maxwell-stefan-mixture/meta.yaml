@@ -45,7 +45,8 @@ validation:
     and 0.66 of the way from the infinite-exchange model), so at the review's
     diffusivity ratio of 0.01, stated without a source, the data favour finite
     exchange while agreeing quantitatively with neither. With the ratio refitted
-    to 0.31 infinite exchange gives 380 and 167, closer to both, so the two
+    to 0.31 infinite exchange gives 380 and 167, closer to both, and in the
+    reciprocal form finite exchange with a ratio of 0.051 gives 380 and 164, so the two
     selectivities alone do not decide between the models.
   - >-
     REPRODUCTION of the review's own computed results: the five printed
@@ -115,10 +116,11 @@ adds: >
   thresholds are true but loose. (5) Every check on the coupled machinery has a
   second route that shares no code with the first. (6) The review's own
   counter-example, zeolite 4A, where the exchange coefficients are effectively
-  infinite, is carried rather than dropped. (7) The exchange coefficients are
-  checked against Onsager reciprocity: with different saturation capacities the
-  printed symmetric form breaks it by a factor 1.9 for C1/nC4, and an
-  interpolation that meets it gives 341 and 151 for Bakker's feeds and 24.1 for
+  infinite, is carried rather than dropped. (7) A later correction of the
+  exchange coefficients is tried: with different saturation capacities the printed
+  symmetric form breaks Onsager reciprocity by a factor 1.9 for C1/nC4 (Skoulidas,
+  Sholl & Krishna 2003, eq. 24), and their eq. 26 with D_i in place of their
+  self-exchange coefficients gives 341 and 151 for Bakker's feeds and 24.1 for
   Funke's mixture.
 
 agreement: >
@@ -155,8 +157,10 @@ caveats: >
   applies eq. (19) to the total occupancy, a choice the review does not state;
   its facile-to-finite ratios do not depend on it, and it has no printed target.
   The exchange coefficients are taken symmetric as printed, which breaks Onsager
-  reciprocity when the saturation capacities differ; the reciprocal form moves
-  Bakker's 95-5 value from above the measurement to below it.
+  reciprocity when the saturation capacities differ (Skoulidas, Sholl & Krishna 2003,
+  eq. 24). The reciprocal form moves Bakker's 95-5 value from above the measurement to
+  below it, but leaves out their loading-dependent self-exchange coefficients, which are
+  not known for butane or the hexanes.
 
   SCOPED OUT: Sections 4.4-4.7 and the MD/KMC verification of Figs. 17-21, all
   validated only by figures with no printed numerical result. The review's

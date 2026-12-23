@@ -289,11 +289,12 @@ def B_matrix(th, D_i, mode="vignes", swap_exponents=False, Th_sat=None):
         Maxwell-Stefan diffusivities, ``(m, n)``.
     mode : {"vignes", "onsager", "inf"}
         ``"vignes"`` is eq. (43) as printed, symmetric in ``D_ij``.
-        ``"onsager"`` is the interpolation that obeys Onsager reciprocity when
-        the saturation capacities differ (worked out for this page, not in the
-        review, perhaps in later literature): ``S_j D_ij = (S_j D_i)^x_i (S_i D_j)^x_j`` with ``S`` the
-        capacities and ``x`` the adsorbed mole fractions, so that
-        ``S_j D_ij = S_i D_ji``. With equal capacities it is eq. (43).
+        ``"onsager"`` obeys Onsager reciprocity when the saturation capacities
+        differ, ``S_j D_ij = S_i D_ji`` (Skoulidas, Sholl and Krishna, Langmuir 19
+        (2003) 7977, eq. 24): ``S_j D_ij = (S_j D_i)^x_i (S_i D_j)^x_j`` with ``S``
+        the capacities and ``x`` the adsorbed mole fractions. This is their eq. 26
+        with ``D_i`` in place of their self-exchange coefficients ``D_ii,corr``,
+        which fall with the loading. With equal capacities it is eq. (43).
         ``"inf"`` takes ``D_ij -> infinity``, eq. (47) (Habgood's model).
     swap_exponents : bool, optional
         A defect for the page's break table: the two exponents of eq. (43)

@@ -10,17 +10,16 @@ pure-component fluxes predict a butane-over-methane permeation selectivity of 1.
 **In the Maxwell–Stefan model of Krishna & Baur two effects raise that selectivity:
 butane displaces methane from the pores, which alone gives 12 <!-- claim: SP_955_infinite -->, and the exchange
 coefficient between the two sorbates is finite, so that the slow butane holds back the
-fast methane, which brings it to 488 <!-- claim: SP_955_finite -->.** Bakker measured 380 <!-- claim: measured_bakker_95_5 --> for this feed, but
-60 <!-- claim: measured_bakker_50_50 --> for an equimolar feed, where the model gives 203 <!-- claim: SP_5050_finite -->. These values hold for the
+fast methane, which brings it to 488 <!-- claim: SP_955_finite -->.** Bakker measured 380 <!-- claim: measured_bakker_95_5 -->. These values hold for the
 review's inputs: butane diffusing a hundred times slower than methane, an exchange
 coefficient interpolated from the pure-component diffusivities, and a mixture isotherm
-from ideal adsorbed solution theory (IAST). For n-hexane and 3-methylpentane the model
-gives 25 <!-- claim: SP_funke_15kPa --> for the mixture, where Funke et al. measured 24 <!-- claim: measured_funke_mixture -->, but 7.4 <!-- claim: funke_pure_model --> for the pure
-components, where they measured 1.3 <!-- claim: measured_funke_pure -->, so the agreement for the mixture does not
-validate the inputs.
+from ideal adsorbed solution theory (IAST). The measurements do not validate those
+inputs: for an equimolar feed the model is more than three times too high, and for two
+hexane isomers it matches the measured mixture but not the measured pure components.
 
 The review was read as the text of the Elsevier full-text API only; no page image
-of it is on disk, and Bakker's thesis and the paper of Funke et al. were not read.
+of it is on disk, and Bakker's thesis and the paper of Funke et al. were not read. Skoulidas, Sholl & Krishna (2003) was read on page images
+for eqs. (2), (8), (19), (24) and (26).
 
 ## What is here
 
@@ -70,19 +69,23 @@ one on a log axis, so at the review's diffusivity ratio of 0.01 <!-- claim: D_ra
 without a source, the data favour finite exchange while agreeing quantitatively
 with neither. With that ratio refitted to 0.31 <!-- claim: refit_ratio_infinite -->
 the infinite-exchange model gives 380 <!-- claim: refit_SP_955_infinite --> and
-167 <!-- claim: refit_SP_5050_infinite -->, closer to both measurements, so the two
+167 <!-- claim: refit_SP_5050_infinite -->, closer to both measurements, and in the reciprocal
+form below finite exchange with a ratio of 0.051 <!-- claim: refit_ratio_reciprocal --> gives
+380 <!-- claim: refit_SP_955_reciprocal --> and 164 <!-- claim: refit_SP_5050_reciprocal -->, so the two
 selectivities alone do not decide between the models. Both models miss the measured
 6.3 <!-- claim: bakker_fall_measured -->-fold fall between the feeds
 (2.4 <!-- claim: bakker_fall_finite -->-fold and
 2.3 <!-- claim: bakker_fall_infinite -->-fold).
 
 **Onsager reciprocity.** The review takes Ð_ij = Ð_ji. With different saturation
-capacities reciprocity requires Θ_j,sat Ð_ij = Θ_i,sat Ð_ji (derived on the page; not claimed as new);
-the printed form is off by a factor 1.9 <!-- claim: onsager_ratio_eq43 --> for
-C1/nC4. An interpolation that meets the condition gives
+capacities reciprocity requires Θ_j,sat Ð_ij = Θ_i,sat Ð_ji (Skoulidas, Sholl & Krishna,
+Langmuir 19 (2003) 7977, eq. (24)); the printed form is off by a factor
+1.9 <!-- claim: onsager_ratio_eq43 --> for C1/nC4. Their interpolation, eq. (26), with
+Ð_i in place of their self-exchange coefficients, gives
 341 <!-- claim: SP_955_reciprocal --> and 151 <!-- claim: SP_5050_reciprocal -->
 for Bakker's two feeds and 24.1 <!-- claim: SP_funke_reciprocal --> for Funke's
-mixture.
+mixture. This is the effect of the capacities alone and no evidence for the corrected
+form: the paper gives no self-exchange coefficient for butane or the hexanes.
 
 **The transient peak time and the membrane thickness.** The review never prints
 the thickness; `A4.7` reconstructed it from a single-component flux. The four
