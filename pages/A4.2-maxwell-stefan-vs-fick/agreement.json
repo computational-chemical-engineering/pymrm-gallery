@@ -2,7 +2,7 @@
   "page": "A4.2",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -42,6 +42,11 @@
     "b12_backsolve_magnitude_dev": {
       "kind": "value",
       "value": 0.0021367521367520095,
+      "rtol": 1e-06
+    },
+    "b12_backsolve_rounding_dev": {
+      "kind": "value",
+      "value": 0.030982905982905762,
       "rtol": 1e-06
     },
     "b12_backsolved": {
@@ -136,6 +141,46 @@
     "grid_error_ratio_nz40": {
       "kind": "value",
       "value": 3.319047055589366e-05,
+      "rtol": 1e-06
+    },
+    "j2_scaled_full": {
+      "kind": "value",
+      "value": 1.7849981933080068e-05,
+      "rtol": 1e-06
+    },
+    "review_j2_over_full": {
+      "kind": "value",
+      "value": 0.5366952210884922,
+      "rtol": 1e-06
+    },
+    "review_run_barrier_time_h": {
+      "kind": "value",
+      "value": 6.661480666764772,
+      "rtol": 1e-06
+    },
+    "mean_abs_dev_wilke_correction": {
+      "kind": "value",
+      "value": 0.012531790851996625,
+      "rtol": 1e-06
+    },
+    "n2_diff_err_wilke_correction": {
+      "kind": "value",
+      "value": 0.026785642442992974,
+      "rtol": 1e-06
+    },
+    "wilke_correction_point_o_time_h": {
+      "kind": "value",
+      "value": 1.3149213304854903,
+      "rtol": 1e-06
+    },
+    "wilke_correction_barrier_time_h": {
+      "kind": "value",
+      "value": 8.150944512551117,
+      "rtol": 1e-06
+    },
+    "wilke_correction_barrier_dx": {
+      "kind": "value",
+      "value": 0.09121431532768698,
       "rtol": 1e-06
     },
     "grid_order": {
@@ -249,6 +294,16 @@
       "value": 0.03138504656179077,
       "rtol": 1e-06
     },
+    "mean_abs_dev_ms_after_t0": {
+      "kind": "value",
+      "value": 0.007450687415813875,
+      "rtol": 1e-06
+    },
+    "mean_abs_dev_wilke_after_t0": {
+      "kind": "value",
+      "value": 0.03990824107864282,
+      "rtol": 1e-06
+    },
     "n2_diff_err_ms": {
       "kind": "value",
       "value": 0.013821036277773124,
@@ -321,7 +376,20 @@
       "note": "Wilke N2 difference (CO2 eliminated) never reaches zero"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "n2_diff_err_ms": [
+      "1.4 %"
+    ],
+    "n2_diff_err_wilke": [
+      "9.1 %"
+    ],
+    "n2_diff_err_wilke_elim_n2": [
+      "3.4 %"
+    ],
+    "n2_diff_err_wilke_correction": [
+      "2.7 %"
+    ]
+  },
   "breaks": {
     "ex1_b_maxdev": [
       "ideal example with D(H2-CO2) and D(N2-CO2) swapped"
@@ -345,6 +413,9 @@
       "non-ideal example with B21 read as -1.07e+08"
     ],
     "b12_backsolve_magnitude_dev": [
+      "non-ideal example with B21 read as -1.07e+08"
+    ],
+    "b12_backsolve_rounding_dev": [
       "non-ideal example with B21 read as -1.07e+08"
     ],
     "ex2_identity_maxdev": [
@@ -372,6 +443,18 @@
       "construct_div with nu = 1 (cylinder) instead of 0 (steady capillary)"
     ],
     "lost_decade_j2_over_j1": [
+      "D(H2-N2) a decade low (steady capillary)",
+      "all pair diffusivities equal to D(H2-N2) (Wilke exact) (steady capillary)",
+      "construct_div with nu = 1 (cylinder) instead of 0 (steady capillary)",
+      "interior face composition from the left cell (first order)"
+    ],
+    "j2_scaled_full": [
+      "D(H2-N2) a decade low (steady capillary)",
+      "all pair diffusivities equal to D(H2-N2) (Wilke exact) (steady capillary)",
+      "construct_div with nu = 1 (cylinder) instead of 0 (steady capillary)",
+      "interior face composition from the left cell (first order)"
+    ],
+    "review_j2_over_full": [
       "D(H2-N2) a decade low (steady capillary)",
       "all pair diffusivities equal to D(H2-N2) (Wilke exact) (steady capillary)",
       "construct_div with nu = 1 (cylinder) instead of 0 (steady capillary)",
@@ -427,6 +510,17 @@
       "construct_div with nu = 1 (cylinder) instead of 0 (two-bulb transient)"
     ],
     "mean_abs_dev_wilke": [
+      "D(H2-N2) a decade low (two-bulb transient)",
+      "all pair diffusivities equal to D(H2-N2) (Wilke exact) (two-bulb transient)",
+      "construct_div with nu = 1 (cylinder) instead of 0 (two-bulb transient)",
+      "Wilke run with N2 eliminated (scalar law on H2 and CO2)"
+    ],
+    "mean_abs_dev_ms_after_t0": [
+      "D(H2-N2) a decade low (two-bulb transient)",
+      "all pair diffusivities equal to D(H2-N2) (Wilke exact) (two-bulb transient)",
+      "construct_div with nu = 1 (cylinder) instead of 0 (two-bulb transient)"
+    ],
+    "mean_abs_dev_wilke_after_t0": [
       "D(H2-N2) a decade low (two-bulb transient)",
       "all pair diffusivities equal to D(H2-N2) (Wilke exact) (two-bulb transient)",
       "construct_div with nu = 1 (cylinder) instead of 0 (two-bulb transient)",
@@ -511,6 +605,24 @@
     ],
     "n2_diff_err_wilke_elim_n2": [
       "orderings run without reordering the pair diffusivities"
+    ],
+    "mean_abs_dev_wilke_correction": [
+      "correction-flux run with D(H2-N2) x 1.1"
+    ],
+    "n2_diff_err_wilke_correction": [
+      "correction-flux run with D(H2-N2) x 1.1"
+    ],
+    "wilke_correction_point_o_time_h": [
+      "correction-flux run with D(H2-N2) x 1.1"
+    ],
+    "wilke_correction_barrier_time_h": [
+      "correction-flux run with D(H2-N2) x 1.1"
+    ],
+    "wilke_correction_barrier_dx": [
+      "correction-flux run with D(H2-N2) x 1.1"
+    ],
+    "review_run_barrier_time_h": [
+      "the review's run with D(H2-N2) x 1.1"
     ],
     "feature_time_order": [
       "bulb march by the trapezoidal rule (theta = 0.5)"

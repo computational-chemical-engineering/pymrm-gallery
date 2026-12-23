@@ -210,12 +210,15 @@ models:
       The Maxwell-Stefan diffusivities and the composition-dependent Fick matrix
       are the same physics in two bookkeepings, shown by a friction-system route
       that shares no code with [B] and agrees over the whole two-bulb transient
-      to at most 1e-10 <!-- claim: ms_independent_equivalence -->, while the
-      scalar effective diffusivity fails structurally: osmotic diffusion, uphill
-      diffusion, and the diffusion barrier. Against the Duncan-Toor measurements
-      the mean deviation is 0.59 % <!-- claim: mean_abs_dev_ms --> (mole %) for
-      Maxwell-Stefan and 3.14 % <!-- claim: mean_abs_dev_wilke --> for the Wilke
-      scalar law with CO2 eliminated.
+      to at most 1e-10 <!-- claim: ms_independent_equivalence -->. One effective
+      diffusivity per species from Wilke's formula is another model: a species that
+      carries it cannot diffuse against its own gradient, and the answer depends on
+      which species is taken by difference. Against the Duncan-Toor measurements the
+      mean deviation is 0.59 % <!-- claim: mean_abs_dev_ms --> (mole %) for
+      Maxwell-Stefan, and for the Wilke law 1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->,
+      3.14 % <!-- claim: mean_abs_dev_wilke --> and 4.31 % <!-- claim: mean_abs_dev_wilke_elim_h2 -->
+      with N2, CO2 and H2 by difference, and 1.25 % <!-- claim: mean_abs_dev_wilke_correction -->
+      with a correction flux on all species.
     section: A
     status: published
     page: pages/A4.2-maxwell-stefan-vs-fick/
