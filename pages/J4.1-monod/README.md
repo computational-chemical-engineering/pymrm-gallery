@@ -1,48 +1,61 @@
 # J4.1 - Monod
 
-**One saturating growth law, four printed alternatives, and what a growth curve
-can actually decide between them.**
+**A batch growth curve shows that growth saturates, but one run may not show which
+saturating law it follows.** Microbes grow faster when they have more food (the
+substrate), up to a maximum; Monod's equation describes this with a maximum growth
+rate and the substrate concentration at which the rate is half of it. On the one run
+used here, seven intervals printed by Levenspiel, Monod's law and four alternatives
+all fit with a root-mean-square misfit below 0.04<!-- claim: rmsB_max_five_laws --> h⁻¹, for growth rates up to
+0.78<!-- claim: mu_max_interval --> h⁻¹, when each law is averaged over the interval. In this run Contois's law and
+Monod's are even the same curve; a second run with much less substrate can separate
+them. Evaluating the laws at the printed average substrate instead makes Monod's
+misfit 1.7<!-- claim: routeA_over_routeB_monod_rms --> times larger and changes the ranking, partly through one doubtful printed
+value.
 
-Section 1.5.2 of Froment, De Wilde & Bischoff prints the Monod equation as
-eq. (1.5.2-1), defines its two constants by exactly two properties - the
-asymptote `r_m` and the half-rate point `K_S` - and couples it to the biomass
-balance eq. (1.5.2-2) and the constant-yield relation eq. (1.5.2-3). Its
-Chapter 1 reference list carries `Monod, J., Annu. Rev. Microbiol., 3, 371
-(1949)` - the exact citation this case catalogues, confirmed here on a 300 ppi
-crop. Rawlings & Ekerdt p. 596 prints the same equation beside four
-alternatives - Blackman, Tessier, Moser, Contois - and calls it *"the simplest
-form of the Langmuir adsorption isotherm"*.
-
-**The 1949 paper was not consulted.** It is not on disk and could not be
-obtained. Nothing on this page is attributed to Monod beyond what Froment prints
-about him; there is no sentence of the form "Monod showed/assumed/found"
-anywhere in this page, its `meta.yaml` or this file.
+The rate law is read from section 1.5.2 of Froment, De Wilde & Bischoff, eq.
+(1.5.2-1), and the list of five laws from Rawlings & Ekerdt p. 596, who call Monod's
+*"the simplest form of the Langmuir adsorption isotherm"*. **Monod's 1949 paper was not
+consulted**: it is not on disk, and what this page says about Monod is what these books
+print about him.
 
 ## What it finds
 
-**Two of the four alternatives cannot be separated from Monod by *any*
-constant-yield batch run, and this is exact.** Moser contains Monod at `n = 1`.
-And **Contois *is* Monod, reparameterised**: constant yield makes the biomass an
-affine function of the substrate, `X = φ(a − S)`, so
+**One of the four alternatives, Contois's law, cannot be separated from Monod's by one
+constant-yield batch run, and this is exact.** Constant yield makes the biomass an affine
+function of the substrate, `X = φ(a − S)`, with `a = S0 + X0/φ` the total substrate of the
+run, so
 
 ```
 μ_m S/(K_sx X + S)  =  (μ_m/β) S / (K_sx φ a/β + S),     β = 1 − K_sx φ
 ```
 
-which is Monod with `μ_m' = μ_m/β`, `K_S' = K_sx φ a/β`. The sympy residual is
-exactly zero, and two optimisers started from different places on the two
-different parameterisations land on the same curve - agreeing to better than
-**1×10⁻³** in both constants, with residual RMS differing by less than 1×10⁻¹⁰
-h⁻¹. Those three residuals are quoted as bounds, here and everywhere else in this
-page's metadata, and `agreement.json` registers them as bounds that every run
-checks: the identity makes them exactly zero, so what they measure is
-`least_squares`' stopping rule, whose digits differ between machines. The exact
-values are printed in the notebook, beside their bounds.
-Of the two alternatives that *are* separable at this design, **Blackman needs
-1.30<!-- claim: Nstar_blackman --> repeats of the run and Tessier 10.3<!-- claim: Nstar_tessier -->** - and `N*` is the threshold at which
-the *expected* excess sum of squares first reaches the critical value, so it is a
-half-power point: one clean run is *within 30 %<!-- claim: blackman_Nstar_shortfall --> of* enough for Blackman, not
-enough.
+which for `K_sx φ < 1` is Monod with `μ_m' = μ_m/β`, `K_S' = K_sx φ a/β`. Contois (1959,
+p. 48) already noted that over a growth cycle at a fixed starting nutrient his relation
+reduces to Monod's; the explicit map and what it means for a fit are added here. The sympy
+residual is exactly zero, and two fits of the two laws land on the same curve, with both
+constants agreeing to better than 1×10⁻³ and the residual RMS to less than 1×10⁻¹⁰ h⁻¹.
+
+**A second batch run with less substrate does separate them**, because `K_S'` is
+proportional to `a`. With the fitted Contois law as the truth, a run that starts with
+`S0 = 20` and `X0 = 1` has an apparent `K_S'` of 2.40<!-- claim: run2_KS_apparent --> instead of
+20.45<!-- claim: routeB_monod_K_S -->, and it starts growing at 0.79<!-- claim: run2_early_mu_contois --> h⁻¹ where Monod's law
+gives 0.44<!-- claim: run2_early_mu_monod --> h⁻¹. The χ² test of one Monod curve through both
+runs has a noncentrality of 61.6<!-- claim: run2_chi2 --> against a 95 % limit of 21.0<!-- claim: run2_chi2_limit -->, so it nearly always
+rejects at the scatter of this table. With about half the total substrate (`S0 = 100`, `X0 = 1`)
+the power is 0.76<!-- claim: run2_half_substrate_power -->, and with nearly the same starting substrate (`S0 = 148`, `X0 = 0.5`) only 0.13<!-- claim: run2_similar_power -->.
+
+**Moser contains Monod at `n = 1`**, so no data can reject Moser in favour of Monod, but
+data can reject Monod when `n` is well away from 1. With a Moser law of `n = 3` as the
+truth, the closest Monod curve on these seven intervals is 1.62<!-- claim: sep_moser_n3_over_scatter --> times the scatter
+away.
+
+**About one run gives an even chance of rejecting Blackman; Tessier needs six to nine.**
+The number of repeats `N*` at which the expected excess sum of squares equals the 95 %
+limit is 1.30<!-- claim: Nstar_blackman --> for Blackman and 10.3<!-- claim: Nstar_tessier --> for Tessier. It is a scale, not a sample
+size: at `N*` the χ² test rejects with power 0.73<!-- claim: power_at_Nstar -->. One run already gives
+0.59<!-- claim: power_one_run_blackman --> for Blackman and 0.10<!-- claim: power_one_run_tessier --> for Tessier. An even chance takes 0.82<!-- claim: Nhalf_blackman --> to
+1.15<!-- claim: Nhalf_blackman_dof --> runs for Blackman and 6.5<!-- claim: Nhalf_tessier --> to 9.1<!-- claim: Nhalf_tessier_dof --> for Tessier, depending on whether
+the scatter is taken over 7 intervals or 5 degrees of freedom.
 
 **Monod and Blackman agree exactly on both of the properties Froment defines the
 constants by.** Blackman reaches `μ_m`, and at `S = K_S` - which sits on its
@@ -51,23 +64,24 @@ switch, where the gap is **exactly `μ_m/3`**; on the lower branch the largest g
 is `μ_m(3−2√2)/2 = 0.0858 μ_m`<!-- claim: sym_blackman_gap_lower_over_mum --> at `S = (√2−1)K_S`. Both closed forms are checked
 against a root-found extremum.
 
-**On the one real dataset available, the ranking of the five laws is decided by
-the data reduction, not by the data.** Levenspiel's Problem 29.18 prints seven
-intervals of a batch run. Fit them the way the exercise invites - `μ_i =
-ln(C_C^end/C_C^start)/Δt` against `μ(C̄_A)` - and Monod is **last** of the four
-two-parameter laws (RMS 0.05469<!-- claim: rmsA_Monod --> h⁻¹ against Blackman's 0.02677<!-- claim: rmsA_Blackman -->) and Moser's
-exponent comes out **n = 1.93<!-- claim: routeA_n_moser -->**, clearing the 95 % F test at **F = 12.27<!-- claim: routeA_F_moser_vs_monod --> against
-F(1,4) = 7.71<!-- claim: F_crit_95 -->** - a verdict **co-caused by the one printed cell this page flags**:
-put that cell at its balance-implied 60.18<!-- claim: balance_row4_imputed_CA --> and route A gives **F = 5.45<!-- claim: routeA_F_imputed -->** against
-the same 7.71<!-- claim: F_crit_95 -->, so the test is not evidence about the reduction on its own. The
-ranking claim does not depend on the cell (Blackman still beats Monod with it
-imputed, 0.04065<!-- claim: rmsA_imputed_Blackman --> against 0.04687<!-- claim: rmsA_imputed_Monod -->); what moves is which law comes last of the
-four. Do the interval average *exactly* instead - the same seven growth rates,
-the same five models, no new parameter, with the substrate trajectory taken from
-the table's own material balance rather than from the printed averages - and
-Monod's residual falls
-**42 %<!-- claim: routeB_monod_rms_drop -->** to 0.03147<!-- claim: rmsB_Monod -->, Blackman becomes the worst of the four, `n` drops to
-**1.51<!-- claim: routeB_n_moser -->**, and **F falls to 1.44<!-- claim: routeB_F_moser_vs_monod -->**.
+**On the one batch run used here, the ranking of the five laws depends on the data
+reduction and on one doubtful cell.** Levenspiel's Problem 29.18 prints seven intervals and
+asks only to *"Fit the Monod equation to this data"*. The printed averages suggest a
+shortcut, route A: compare `μ_i = ln(C_C^end/C_C^start)/Δt` with `μ(C̄_A)`. Monod is then
+**last** of the four two-parameter laws (RMS 0.05469<!-- claim: rmsA_Monod --> h⁻¹ against Blackman's
+0.02677<!-- claim: rmsA_Blackman -->) and Moser's exponent comes out n = 1.93<!-- claim: routeA_n_moser -->, which passes the 95 % F test
+at F = 12.27<!-- claim: routeA_F_moser_vs_monod --> against F(1,4) = 7.71<!-- claim: F_crit_95 -->. Both results lean on the printed cell this
+page flags. With that cell at its balance-implied 60.18<!-- claim: balance_row4_imputed_CA -->, F is 5.45<!-- claim: routeA_F_imputed -->, below the
+limit, and Tessier is the best of the four (0.0357<!-- claim: rmsA_imputed_Tessier --> against Blackman's 0.0406<!-- claim: rmsA_imputed_Blackman --> and
+Monod's 0.0469<!-- claim: rmsA_imputed_Monod -->).
+
+Route B averages each law exactly over the interval, with the substrate taken from the
+table's own material balance and no new parameter. For Monod this is Levenspiel's integrated
+batch equation (his eq. 3, p. 631), and he calls the integrated method *"probably better,
+all round"* (p. 633). Tessier is best here too. What the exact average changes is Blackman's
+place, from second to last. Monod's residual falls by 42 %<!-- claim: routeB_monod_rms_drop -->, from 0.0547<!-- claim: rmsA_Monod --> to
+0.0315<!-- claim: rmsB_Monod --> h⁻¹: replacing the flagged cell alone gives 0.0469<!-- claim: rmsA_imputed_Monod -->, and the exact average gives
+the rest. The exponent drops to 1.51<!-- claim: routeB_n_moser --> and F to 1.44<!-- claim: routeB_F_moser_vs_monod -->.
 
 **A seeded bootstrap prices that, with a control, and every draw is refitted
 the way route A fits the real data.** On data the Monod model itself generates,
@@ -105,14 +119,14 @@ which is exactly what a correctly specified test should do.
 
 **The reduction bias is larger than the signal it is judged against.** At
 `C̄_A = 9` the shortcut misstates the rate by **0.0663<!-- claim: bias_max_abs_excl_bad_row --> h⁻¹**, which is **1.21<!-- claim: bias_over_routeA_rms -->×**
-the residual scatter that route A ranks the five laws on. It has a sign: `μ` is
-concave, so `μ(mean) > mean of μ`, and the shortcut therefore makes every
-saturating law look too gradual near exhaustion - which is exactly the direction
-that inflates Moser's exponent. The last interval consumes **1.89<!-- claim: max_swing_over_CAbar --> times** its own
+the residual scatter that route A ranks the five laws on. It has a sign: Monod's `μ` is
+concave, so `μ(mean) > mean of μ`, most of all near exhaustion, and a Moser law fitted this
+way gets an exponent that is too large. The last interval consumes **1.89<!-- claim: max_swing_over_CAbar --> times** its own
 printed average substrate concentration.
 
-**The experiment that does separate Contois from Monod is named and priced.** A
-chemostat, sweeping the *feed*. Monod washes out at `D_c = μ_m S_f/(K_S+S_f)`;
+**A chemostat separates Contois from Monod as well**, when it is run at two or more *feed*
+concentrations. Contois (1959, p. 46) made that comparison and found the critical dilution
+rate independent of the feed; see `J4.3`. Monod washes out at `D_c = μ_m S_f/(K_S+S_f)`;
 Contois at `D_c = μ_m` whatever the feed. The two cross at **exactly `S_f = a`**,
 the substrate intercept of the batch run's own material balance (root-found
 at 197.1<!-- claim: Sf_crossing -->, equal to the balance's 197.120<!-- claim: balance_a --> to within the Contois fit's exit
@@ -161,15 +175,7 @@ repaired, and not reported as a defect.
 978-0-470-56541-4, section 1.5.2, book pp. 26-29 (PDF 68-71), eqs. (1.5.2-1) to
 (1.5.2-3), with the chapter reference list on book p. 58. The filename says
 "Froment_Bischoff"; this is the **third** edition and De Wilde is a full author.
-The clean born-digital text layer **loses every operator in an equation, and not
-by dropping it**: each Symbol-font operator extracts as an unmappable
-Private-Use-Area glyph - `U+F02D` for the leading minus of eq. (1.5.2-3),
-`U+F03D` for the `=` beside it, `U+F02B` for the `+` of (1.5.2-1) - which renders
-as nothing. All three `pdftotext` modes emit the character, so what a reader
-copies is an equation with no operators at all rather than one missing a sign.
-This corrects the diagnosis the just-published `J4.6` gives for eq. (1.5.1-17) of
-this same book; the lesson (read the render) and the transcriptions are right in
-both places.
+Equations were read on 300 ppi page images.
 
 **Origin, cited and NOT consulted** - Monod, J., *Annu. Rev. Microbiol.* **3**,
 371-394 (1949). Not on disk, not read.
@@ -180,8 +186,10 @@ growth laws and the Langmuir remark, p. 595 for the one sentence that cites all
 five, pp. 596-597 for the chemostat balances
 eq. (10.18) and steady states eq. (10.19). Its reference [12] is the same 1949
 paper. **Its five growth laws are cited to Bailey & Ollis and Shuler & Kargi**,
-not to Blackman, Tessier, Moser or Contois personally, and nothing here is
-attributed to those four.
+and nothing here is attributed to Blackman, Tessier or Moser personally.
+
+**Feed comparison and batch remark** - Contois, D. E., *J. Gen. Microbiol.* **21**,
+40-50 (1959), pp. 46 and 48; the case of `J4.3`.
 
 **Data** - Levenspiel, O., *Chemical Reaction Engineering*, 3rd edn (1999),
 Problem 29.18, book p. 644, read on a 600 ppi native render. Levenspiel
@@ -196,7 +204,7 @@ every `pdftotext` mode drops.
 
 | file | what it is |
 |---|---|
-| `index.ipynb` | the page; nine sections, executed clean, about 200 s |
+| `index.ipynb` | the page; nine sections, executed clean, about 160 s |
 | `index.py` | the edited source, paired with `index.ipynb` by jupytext |
 | `model.py` | growth laws, `BatchMarch`, `PlugFlowFermenter`, `Chemostat` |
 | `test_model.py` | fast checks of `model.py` |
@@ -254,7 +262,29 @@ every `pdftotext` mode drops.
 
 Integrate the growth law across each interval; do not evaluate it at the
 interval-average substrate concentration. Before comparing growth laws, ask
-whether your experiment can separate them - on a constant-yield batch run,
-Contois and Moser cannot be separated from Monod at all. To separate Contois,
-sweep a chemostat's feed concentration. And check any printed batch table against
+whether your experiment can separate them: one constant-yield batch run cannot
+separate Contois from Monod, and it can only test Moser's exponent. To separate
+Contois, change the total substrate: a second batch run with little substrate and a
+small inoculum, fitted together with the first, or a chemostat at two or more feed
+concentrations. And check any printed batch table against
 its own constant-yield material balance first; it is free, and it is sharp.
+
+## Corrections
+
+- 2026-12-23: said that no batch experiment separates Contois from Monod and that a
+  chemostat is the experiment to run. That holds for one run. Two batch runs with a
+  different total substrate separate them.
+- 2026-12-23: said that Moser cannot be separated from Monod by any constant-yield batch
+  run, and that Tessier is the one alternative such a run could settle. No data can reject
+  Moser in favour of Monod, but a run can reject Monod when Moser's `n` is well away from 1,
+  and Blackman is easier to settle than Tessier.
+- 2026-12-23: said that `N*` is a half-power point and that one run is not enough for
+  Blackman. The power at `N*` is 0.73<!-- claim: power_at_Nstar -->, and one run rejects Blackman with power
+  0.59<!-- claim: power_one_run_blackman -->.
+- 2026-12-23: said that replacing the flagged cell changes only which law comes last on
+  route A. It also changes the best law, from Blackman to Tessier.
+- 2026-12-23: called the chemostat feed comparison an experiment nobody ran. Contois (1959)
+  ran it with another organism.
+- 2026-12-23: said that the exercise instructs the reader to use the printed average
+  substrate. It says only to fit the Monod equation, and the book's own preferred method is
+  the integrated equation.

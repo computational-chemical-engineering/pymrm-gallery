@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Monod: what a growth curve can and cannot pick out of the family"
-# description: "Froment, De Wilde & Bischoff section 1.5.2 prints the Monod equation as eq. (1.5.2-1), defines its two constants by exactly two properties - the asymptote r_m and the half-rate point K_S - and couples it to the biomass balance eq. (1.5.2-2); its Chapter 1 reference list carries the exact 1949 citation this case catalogues. Rawlings & Ekerdt p. 596 prints the same equation beside four alternatives - Blackman, Tessier, Moser, Contois - and calls it 'the simplest form of the Langmuir adsorption isotherm'. This page asks whether data can pick Monod out of that family, on the one batch run Levenspiel's Problem 29.18 reprints as Monod's own reported measurements, and answers with numbers. Two of the four alternatives are not distinguishable AT ALL by a constant-yield batch experiment: Moser contains Monod at n = 1, and CONTOIS IS EXACTLY MONOD REPARAMETERISED once the yield fixes X as an affine function of S - proved in sympy, and confirmed by two independent fits that land on the same curve, agreeing to better than 1e-3 in both constants (the exact residuals are optimiser exit tolerances, checked on every run as bounds rather than compared as values). Of the two that are, Tessier needs 10.3 replicates of this design and Blackman 1.30. And the ranking of the five on this run is decided by the DATA REDUCTION, not by the data: fit as the exercise instructs, and Monod is last of the four two-parameter laws and Moser's exponent n = 1.93 clears the 95 % F test - a verdict that is CO-CAUSED by the one printed cell the page flags, because at that cell's balance-implied value route A's F falls to 5.45, below the same 7.71. Do the interval average exactly instead - same seven growth rates, same models, no new parameters - and Monod's residual falls by 42 %, n drops to 1.51, and F falls from 12.3 to 1.44. A seeded parametric bootstrap prices that, with every draw's fit REFINED off the search grid rather than read from it: on data the Monod model itself generates, the reduction rejects Monod 36.5 % +- 1.1 % of the time against a nominal 5 %, and drives the median fitted exponent to 1.61 +- 0.0074 - while the same test on data drawn from route A's OWN model, the control, sits AT nominal size, 4.95 % +- 0.5 % against 5.00 %, and returns 1.01 +- 0.0049 (those six numbers are Monte-Carlo estimates at 2000 draws - FOUR FREQUENCIES AND TWO MEDIANS, not six frequencies - and every quotation of them carries its sampling error: at that draw count the four frequencies are seed-independent in their leading figure only, the two medians to at least two figures). So the small-sample F approximation at n = 7 is essentially exact and is not the culprit; the reduction is, and the observed F = 12.3 has p = 0.23 +- 0.0094 against a properly generated Monod null. One printed cell is reported and not repaired: the table's fourth interval-average substrate concentration is off the constant-yield line the other six rows fix to R^2 = 0.99996. Monod = Langmuir is proved as an identity; Monod and Blackman are shown to share BOTH of Froment's defining properties exactly while differing by exactly r_m/3 at the switch; and the experiment that does separate Monod from Contois is named and priced - a chemostat feed sweep, where the critical dilution rates cross exactly at the batch run's own substrate intercept and differ by a factor 1.83 at S_f = 20."
+# description: "A growth curve shows that growth saturates, but one batch run may not show which law it follows: on seven intervals printed by Levenspiel, Monod's equation and four alternatives all fit with a misfit below 0.04 1/h, and Contois's law is the same curve as Monod's. The page fits the five laws with the exact interval average and at the printed average substrate, and computes a second batch run and a chemostat that separate Contois from Monod."
 # categories: [sec:J, struct:S1, tier:T0, data:tier2, phase:liquid]
 # date: 2026-08-13
 # ---
@@ -28,33 +28,29 @@
 #
 # ## Background
 #
-# **The origin of this case was not consulted.** Monod, J., *The growth of
-# bacterial cultures*, **Annu. Rev. Microbiol. 3**, 371-394 (1949) is not on disk
-# and could not be obtained. This page is built under the gallery's
-# textbook-canonical-source rule from a monograph that states the model,
-# attributes it, and carries it:
+# **A batch growth curve shows that growth saturates, but one run may not show which
+# saturating law it follows.** Microbes grow faster when they have more food (the
+# substrate), up to a maximum; Monod's equation describes this with a maximum growth
+# rate and the substrate concentration at which the rate is half of it. On the one run
+# used here, seven intervals printed by Levenspiel, Monod's law and four alternatives
+# all fit with a root-mean-square misfit below 0.04 h⁻¹, for growth rates up to
+# 0.78 h⁻¹, when each law is averaged over the interval. In this run Contois's law and
+# Monod's are even the same curve; a second run with much less substrate can separate
+# them. Evaluating the laws at the printed average substrate instead makes Monod's
+# misfit 1.7 times larger and changes the ranking, partly through one doubtful printed
+# value.
 #
-# > **Froment, G. F., De Wilde, J. & Bischoff, K. B.**, *Chemical Reactor Analysis
-# > and Design*, 3rd edn, John Wiley & Sons (2011), ISBN 978-0-470-56541-4,
-# > **section 1.5.2 "Microbial Kinetics", book pp. 26-29** (PDF 68-71).
+# **Sources.** The rate law is read from **Froment, G. F., De Wilde, J. & Bischoff,
+# K. B.**, *Chemical Reactor Analysis and Design*, 3rd edn, John Wiley & Sons (2011),
+# ISBN 978-0-470-56541-4, section 1.5.2 "Microbial Kinetics", book pp. 26-29. It
+# prints the law as eq. (1.5.2-1), names $K_S$ *"the Monod- or saturation constant"*,
+# and records that *"in the original Monod equation, $r$ is represented by $\mu$,
+# $r_m$ by $\mu_{max}$ and $C_A$ by $S$"*. Its reference list (book p. 58) gives
+# the origin as Monod, J., *Annu. Rev. Microbiol.*, **3**, 371 (1949). That paper is
+# not on disk and was not consulted, so everything this page says about Monod is
+# what these books print about him.
 #
-# Section 1.5.2 prints the rate law as eq. (1.5.2-1), names $K_S$ *"the Monod- or
-# saturation constant"*, records that *"in the original Monod equation, $r$ is
-# represented by $\mu$, $r_m$ by $\mu_{max}$ and $C_A$ by $S$"*, and couples it to
-# the biomass balance eq. (1.5.2-2) and the yield relation eq. (1.5.2-3). Its
-# Chapter 1 reference list, on book p. 58, carries
-#
-# > Monod, J., *Annu. Rev. Microbiol.*, **3**, 371 (1949).
-#
-# - the exact citation this case catalogues, read at digit scale on a 300 ppi
-# crop. So the origin is **identified** by the book rather than implied, which is
-# what the gallery's E1.1 test asks for. **Everything this page says about Monod
-# is bounded by what Froment prints about him.** There is no sentence of the form
-# "Monod showed", "Monod assumed" or "Monod found" anywhere on this page, in
-# `meta.yaml` or in `README.md`; that sweep was done deliberately, because
-# attribution drift is the defect class that has cost this repository two pages.
-#
-# **The question this page is for** comes from a second book. **Rawlings, J. B. &
+# **The question** comes from a second book. **Rawlings, J. B. &
 # Ekerdt, J. G.**, *Chemical Reactor Analysis and Design Fundamentals*, 2nd edn
 # (2025 printing), **book p. 596**, prints the Monod equation as one of five:
 #
@@ -70,17 +66,21 @@
 # simplest form of the Langmuir adsorption isotherm and the resulting
 # Hougen-Watson kinetics for reaction rates on catalyst surfaces discussed in
 # Chapter 5."* Its reference [12] is the same 1949 paper, with the page range.
-# Rawlings & Ekerdt is used here as a **model catalogue and for its chemostat
-# balances**, not as a second source for the rate law - the E1.1 target was pinned
-# to Froment before this page was started, and nothing is adjudicated between the
-# books.
+# Rawlings & Ekerdt is used here for this list and for its chemostat balances.
 #
-# **So: can data pick Monod out of that family?** The answer below is in four
-# parts - two of the four alternatives are not separable by a batch experiment at
-# all and this is exact; the other two are separable and the page prices them; the
-# apparent answer on the one real dataset available is set by the *data reduction*
-# rather than by the data; and the experiment that would settle the remaining
-# question is a different one.
+# **The words used.** $\mu$ is the specific growth rate, the biomass formed per unit
+# of biomass and time. The **yield** $\varphi$ is the biomass formed per unit of
+# substrate consumed. A **batch** run starts with substrate and a little biomass (the
+# inoculum) and nothing is added; a **chemostat** is a stirred tank with a steady feed,
+# and it loses its culture (washout) when the dilution rate, flow over volume, exceeds
+# the largest growth rate the feed allows.
+#
+# **Can data pick Monod out of that family?** In one batch run with a constant yield
+# Contois's law gives the same curve as Monod's, exactly. Moser's contains Monod's.
+# Blackman's and Tessier's differ from it, and the page computes how many repeats of
+# the run it takes to see that. On the run used here the order of the laws depends on
+# how the interval average is taken and on one doubtful printed value. Contois and
+# Monod are separated by a second run with less substrate, or by a chemostat.
 #
 # **The data.** Levenspiel, O., *Chemical Reaction Engineering*, 3rd edn (1999),
 # **Problem 29.18, book p. 644**, prints seven time intervals of a batch run and
@@ -129,8 +129,9 @@ import numpy as np
 import pandas as pd
 import sympy as sp
 import matplotlib.pyplot as plt
+from scipy.integrate import quad
 from scipy.optimize import least_squares, minimize, minimize_scalar
-from scipy.stats import f as f_dist, chi2
+from scipy.stats import f as f_dist, chi2, ncx2, norm
 
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, load_data, load_meta, cite_data
@@ -186,26 +187,8 @@ print("setup done")
 # $$-\frac{{\rm d}C_A}{{\rm d}t} = \frac{1}{y_B}\frac{{\rm d}C_B}{{\rm d}t}.
 # \tag{1.5.2-3}$$
 #
-# **A note on the text layer, corrected.** This book is born-digital and its words
-# survive extraction, but its equations do not: **every Symbol-font operator in
-# them extracts as an unmappable Private-Use-Area glyph**, `U+F02D` for the minus,
-# `U+F03D` for the equals, `U+F02B` for the plus. On eq. (1.5.2-3) all three modes
-# of `pdftotext` emit the leading minus as `U+F02D`, which renders as nothing or
-# as tofu - so the extracted line *looks* like `dC A dC B / dt y B dt`, an
-# equation with no operators at all, and a reader who copies what is visible gets
-# a sign error for free. The character is therefore **not dropped and the failure
-# is not specific to the sign**: the `=` on the same line and the `=` and `+` of
-# eq. (1.5.2-1) go the same way. The 300 ppi render carries all of them, and every
-# transcription on this page was read there. This corrects the diagnosis the
-# just-published `J4.6` page gives for eq. (1.5.1-17) on p. 26 of this same book -
-# its *"the extractor dropped the leading term"* is the same phenomenon read the
-# same wrong way, since `-layout` returns that line as
-# `= C A <U+F02D> E <U+F02B> ...` with the leading term present. The **lesson** in
-# both places is right and unchanged: read the render, never the text layer.
-#
-# **Five identities come first, before any data.** Three of them decide what an
-# experiment can possibly do, and all five are proved symbolically below rather
-# than asserted:
+# **Five identities come first, before any data.** They decide what an experiment can
+# show, and all five are proved symbolically below:
 #
 # 1. **Monod is the Langmuir isotherm**, which is what Rawlings & Ekerdt say on
 #    p. 596. $\theta = KC/(1+KC) = C/(K^{-1}+C)$, so $K_S = 1/K$ and nothing else
@@ -222,22 +205,26 @@ print("setup done")
 #    $S = (\sqrt2-1)K_S$. Both are closed form and both are checked numerically
 #    against a root-found maximum.
 # 3. **Moser contains Monod** at $n = 1$. The two are nested, so no data can
-#    *reject* Moser; the only meaningful question is whether $n$ differs from 1,
-#    and that is an F test.
-# 4. **Contois *is* Monod on any constant-yield batch run** - and this is the
-#    result that decides most of the page. Constant yield makes the biomass an
+#    *reject* Moser in favour of Monod. Data can reject Monod in favour of Moser
+#    when $n$ is not 1, and that is an F test.
+# 4. **Contois *is* Monod in one constant-yield batch run.** Constant yield makes the biomass an
 #    affine function of the substrate, $X = \varphi(a - S)$, so
 #    $$\mu = \frac{\mu_m S}{K_{sx}X + S}
 #         = \frac{\mu_m S}{K_{sx}\varphi a + (1-K_{sx}\varphi)S}
 #         = \frac{(\mu_m/\beta)\,S}{K_{sx}\varphi a/\beta + S},
 #      \qquad \beta = 1 - K_{sx}\varphi,$$
 #    which is Monod with $\mu_m' = \mu_m/\beta$ and $K_S' = K_{sx}\varphi a/\beta$.
-#    The map is a bijection. **No batch experiment, of any length or precision,
-#    separates Contois from Monod.** The symbolic residual below is exactly zero,
-#    and two independent fits confirm it by landing on the same curve.
-# 5. **Tessier is genuinely different** - it has no reparameterisation into
-#    Monod - so it is the one alternative a batch run could in principle settle,
-#    and the page prices what that would take.
+#    For $K_{sx}\varphi < 1$ and a given $a$ the map between the two pairs of
+#    constants is one to one. **One batch run, however long or precise, cannot
+#    separate Contois from Monod.** Two runs can, because $K_S'$ is proportional to
+#    $a = S_0 + X_0/\varphi$, the total substrate of the run (what is there at the
+#    start plus what the inoculum stands for): Monod's $K_S$ may not change from run
+#    to run, and Contois's $K_S'$ must. Contois (1959, p. 48) already noted that over
+#    a growth cycle at a fixed starting nutrient his relation reduces to Monod's; see
+#    `J4.3`. This page adds the explicit map and what it means for a fit.
+# 5. **Tessier is genuinely different.** It has no reparameterisation into Monod, so
+#    a batch run can in principle settle it, as it can Blackman, and the page
+#    computes what that takes.
 
 # %%
 # ---- five identities, proved not asserted
@@ -390,7 +377,7 @@ print("constants by, and differ by a third of the maximum rate at S = 2 K_S.")
 #
 # | assumption | printed by | where it bites |
 # |---|---|---|
-# | constant biomass yield | Froment eq. (1.5.2-3); Rawlings eq. (10.18); Levenspiel Ch. 29 | fixes $S$ as an affine function of $X$ - this is what makes Contois degenerate |
+# | constant biomass yield | Froment eq. (1.5.2-3); Rawlings eq. (10.18); Levenspiel Ch. 29 | fixes $S$ as an affine function of $X$ - this is what makes Contois and Monod one curve in one run |
 # | well mixed, isothermal batch | Froment "a closed volume with uniform composition and temperature" | the whole reduction |
 # | exponential-phase growth only | Froment: *"The rate of biomass production, i.e., the increase in the number of cells during the exponential growth phase, is described by the empirical Monod-kinetics"* | the seven intervals are taken to be inside it |
 # | no cell death | Froment prints $r_d = k_dC_B$ separately and it is not used here | would add a constant to every $\mu$ |
@@ -404,14 +391,17 @@ print("constants by, and differ by a third of the maximum rate at S = 2 K_S.")
 # is **exactly** the time-average of the specific growth rate over interval $i$.
 # No approximation has been made at this point.
 #
-# **The approximation comes next, and it is the one this page is about.** The
-# exercise invites you to compare that $\mu_i$ with $\mu(\bar C_{A,i})$ - the rate
-# law evaluated at the interval's *average* substrate concentration. Since $\mu$
-# is curved, $\langle\mu(C_A)\rangle \ne \mu(\langle C_A\rangle)$, and the two
-# differ at second order in the substrate swing across the interval. That swing is
-# not small here: the last two intervals consume more substrate than their own
-# average. The page calls the first comparison **route A** and the exact one
-# **route B**, and reports both.
+# **The approximation comes next.** The exercise says only *"Fit the Monod equation
+# to this data."* The printed averages suggest a shortcut: compare $\mu_i$ with
+# $\mu(\bar C_{A,i})$, the rate law evaluated at the interval's *average* substrate
+# concentration. Since $\mu$ is curved, $\langle\mu(C_A)\rangle \ne
+# \mu(\langle C_A\rangle)$, and the two differ at second order in the substrate swing
+# across the interval. That swing is not small here: the last three intervals consume
+# more substrate than their own average. The page calls the shortcut **route A** and
+# the exact average **route B**, and reports both. For Monod route B is
+# the book's own integrated batch equation (eq. 3, p. 631), and of the two ways to
+# find the constants that Levenspiel gives, he calls the integrated one *"probably
+# better, all round"* (p. 633).
 
 # %% [markdown]
 # ## The data
@@ -432,9 +422,10 @@ print("constants by, and differ by a third of the maximum rate at S = 2 K_S.")
 # **A material balance the table must satisfy.** All three books assume a constant
 # yield, which makes $C_A$ an affine function of $C_C$ *pointwise*, hence $\bar
 # C_A$ an affine function of $\bar C_C$ *interval by interval*. Under exponential
-# growth the exact time-average of $C_C$ is its **logarithmic** mean, so that line
-# can be drawn with no fitted kinetics at all - and it is the only internal
-# consistency check the table offers.
+# growth the time-average of $C_C$ is its **logarithmic** mean, so that line can be
+# drawn with no fitted kinetics at all. In the last three intervals growth slows and
+# the logarithmic mean is an approximation; route B below computes its error, at
+# most 1.9 in substrate units, which is small against the misfit found here.
 
 # %%
 DATA = load_data("levenspiel-p644-monod-batch.csv", page=PAGE)
@@ -449,7 +440,7 @@ Cc1  = DATA["CC_end"].to_numpy(float)
 NOBS = len(dt)
 LN   = np.log(Cc1/Cc0)
 mu   = LN/dt                                   # EXACT interval-average growth rate
-Xlm  = (Cc1 - Cc0)/LN                          # exact time-average of C_C
+Xlm  = (Cc1 - Cc0)/LN                          # time-average of C_C, exact for exponential growth
 Xam  = 0.5*(Cc0 + Cc1)                         # the other convention (break row)
 RES_CA, RES_CC, RES_DT = 0.5, 0.05, 0.005      # printed half-ulps
 
@@ -776,11 +767,11 @@ print("Chemostat         : Rawlings eq. (10.18), same source term, marched to st
 # %% [markdown]
 # ## Results
 #
-# ### Route A - the comparison the exercise invites
+# ### Route A - the law at the printed average substrate
 #
 # Fit each law's $\mu(\bar C_A)$ to the seven $\mu_i$, with $\mu_m$ profiled out
 # analytically and the remaining parameter found on a global scan and then
-# refined. Contois needs a biomass too; the exact time average under exponential
+# refined. Contois needs a biomass too; the time average under exponential
 # growth is the **logarithmic** mean of $C_C$, which is what is used (the
 # arithmetic mean is a declared convention and a break row).
 
@@ -815,14 +806,12 @@ print(f"Moser's exponent comes out n = {RA['Moser']['p'][2]:.4f}, and adding it 
 # ---- but that significance verdict is CO-CAUSED by the one flagged cell, and
 #      this is where a reader meets the claim, so it is priced HERE and not only
 #      in meta.yaml.  The imputed value is a labelled INFERENCE, not a repair.
-worstA = max(TWO_PAR, key=lambda k: RA[k]["rms"])
 CAB_IMPUTED = A_BAL + B_BAL*Xlm[BAD_ROW]
 CAb_imp = CAb.copy()
 CAb_imp[BAD_ROW] = CAB_IMPUTED                      # the balance-implied value
 RA_IMP = {k: fit_A(k, S=CAb_imp) for k in LAWS}
 FA_IMP = float((RA_IMP["Monod"]["sse"] - RA_IMP["Moser"]["sse"])
                / (RA_IMP["Moser"]["sse"]/(NOBS - 3)))
-worstA_imp = max(TWO_PAR, key=lambda k: RA_IMP[k]["rms"])
 print(f"\nIT IS NOT THE REDUCTION ALONE THAT CLEARS THAT TEST. Put row"
       f" {BAD_ROW+1}'s CA_bar at the\nvalue its own material balance implies,"
       f" {CAB_IMPUTED:.2f} instead of the printed {CAb[BAD_ROW]:.0f} - an"
@@ -830,15 +819,12 @@ print(f"\nIT IS NOT THE REDUCTION ALONE THAT CLEARS THAT TEST. Put row"
       f" gives\nF = {FA_IMP:.4f} against the same {FA_crit:.4f}: NOT significant."
       f" One printed cell,\nwhich the page flags as off the table's own balance"
       f" line, carries that verdict\nover the threshold on its own.")
-print(f"The RANKING claim is unaffected: Blackman still beats Monod with the cell"
-      f"\nimputed ({RA_IMP['Blackman']['rms']:.6f} against"
-      f" {RA_IMP['Monod']['rms']:.6f}, a factor"
-      f" {RA_IMP['Monod']['rms']/RA_IMP['Blackman']['rms']:.2f}\nwhere the printed"
-      f" cell gives {RA['Monod']['rms']/RA['Blackman']['rms']:.2f}), and the"
-      f" route-A-to-route-B reversal below is the\nreduction. What does move is"
-      f" which law comes last of the four: {worstA} on the\nprinted cell,"
-      f" {worstA_imp} on the imputed one, and they differ by"
-      f" {abs(RA_IMP['Contois']['rms']-RA_IMP['Monod']['rms'])/RA_IMP['Monod']['rms']*100:.2f} %.")
+rankA = sorted(TWO_PAR, key=lambda k: RA[k]["rms"])
+rankA_imp = sorted(TWO_PAR, key=lambda k: RA_IMP[k]["rms"])
+print("The RANKING rests on that cell in part. Best to worst, RMS in 1/h:")
+print("  printed cell: " + ", ".join(f"{k} {RA[k]['rms']:.4f}" for k in rankA))
+print("  imputed cell: " + ", ".join(f"{k} {RA_IMP[k]['rms']:.4f}" for k in rankA_imp))
+print(f"The best law goes from {rankA[0]} to {rankA_imp[0]}. Blackman still beats Monod.")
 
 print(f"\nEvery law beats both one-parameter nulls: zero order"
       f" {RA['zero order']['rms']:.6f}, first order\n{RA['first order']['rms']:.6f}"
@@ -850,6 +836,9 @@ print(f"\nEvery law beats both one-parameter nulls: zero order"
 #
 # $\mu_i$ is *exactly* the interval average of $\mu$, so the honest comparison
 # integrates the law across the interval instead of evaluating it at $\bar C_A$.
+# For Monod this is Levenspiel's integrated batch equation, his eq. (3) on p. 631,
+# applied to each interval, and the cell below checks that; for the other laws it is
+# the same idea, solved numerically.
 # Constant yield makes that a single ODE, and the two constants it needs -
 # $\varphi$ and $a$ - come from the **material-balance line**, which is a property
 # of the printed table and of no growth law. **No parameter is added and the models
@@ -894,8 +883,42 @@ worstA = max(TWO_PAR, key=lambda k: RA[k]["rms"])
 worstB = max(TWO_PAR, key=lambda k: RB[k]["rms"])
 print(f"\nThe ranking changes. Monod's residual falls"
       f" {100*(1 - RB['Monod']['rms']/RA['Monod']['rms']):.0f} %, from"
-      f" {RA['Monod']['rms']:.6f} to {RB['Monod']['rms']:.6f} 1/h;"
-      f"\nthe worst of the four two-parameter laws goes from {worstA} to {worstB}.")
+      f" {RA['Monod']['rms']:.4f} to {RB['Monod']['rms']:.4f} 1/h.\nReplacing the flagged"
+      f" cell alone gives {RA_IMP['Monod']['rms']:.4f}; the exact average gives the rest.")
+print(f"The worst of the four two-parameter laws goes from {worstA} to {worstB}. The best"
+      f" here is\n{min(TWO_PAR, key=lambda k: RB[k]['rms'])}, as on route A with the cell"
+      f" imputed, where Blackman is number {rankA_imp.index('Blackman') + 1} of 4.")
+
+
+def eq3_dt(CM):
+    """Levenspiel's eq. (3), p. 631: the time from Cc0 to route B's predicted end
+    biomass, over the printed dt minus 1 (largest of the seven), with constant CM"""
+    k, xe = RB["Monod"]["p"][0], Cc0*np.exp(RB["Monod"]["pred"]*dt)
+    m_ = CM/A_BAL                               # C_M/(C_A0 + C_C0/phi)
+    t_ = ((m_ + 1)*np.log(xe/Cc0) - m_*np.log(Sof(xe, A_BAL, PHI_BAL)/Sof(Cc0, A_BAL, PHI_BAL)))/k
+    return float(np.max(np.abs(t_/dt - 1)))
+
+
+def mean_error(X_used):
+    """largest error, in substrate units, of X_used as the interval's time-average
+    biomass, against the average along route B's Monod curve"""
+    p_, e_ = RB["Monod"]["p"], []
+    for i in range(NOBS):
+        rhs = lambda t, y: [p_[0]*G["Monod"](p_[1:], Sof(y[0], A_BAL, PHI_BAL), y[0])*y[0], y[0]]
+        s_ = integrate_interval(rhs, dt[i], [Cc0[i], 0.0], 1e-11, 1e-12)
+        e_.append(abs(s_.y[1, -1]/dt[i] - X_used(Cc0[i], s_.y[0, -1]))/PHI_BAL)
+    return float(max(e_))
+
+
+M["rmsB_max_five_laws"] = max(RB[k]["rms"] for k in LAWS)
+M["mu_max_interval"] = float(np.max(mu))
+M["levenspiel_eq3_dt_relerr"] = eq3_dt(RB["Monod"]["p"][1])
+M["logmean_error_max"] = mean_error(lambda x0, x1: (x1 - x0)/np.log(x1/x0))
+print(f"\nLevenspiel's eq. (3), given route B's end biomass, returns the seven printed"
+      f" dt\nwithin 1e-8 relative (here {M['levenspiel_eq3_dt_relerr']:.1e}): for Monod the two"
+      f" are one equation.")
+print(f"Largest error of the logarithmic mean biomass: {M['logmean_error_max']:.1f} in"
+      f" substrate units.")
 print(f"Moser's exponent drops from {RA['Moser']['p'][2]:.4f} to"
       f" {RB['Moser']['p'][2]:.4f} and F from {FA:.4f} to {FB:.4f}, against the"
       f"\nsame F(1,{NOBS-3}) = {FA_crit:.4f}: NOT significant.")
@@ -940,7 +963,7 @@ print("parameterisations, landed on the same curve - because it IS the same curv
 #
 # $\mu$ is curved, so evaluating it at $\bar C_A$ is not the same as averaging it
 # across the interval. The gap is second order in the substrate swing - and the
-# swing is not small: **the last two intervals consume more substrate than their
+# swing is not small: **the last three intervals consume more substrate than their
 # own printed average.**
 
 # %%
@@ -970,9 +993,9 @@ print(f"Row {BAD_ROW+1}'s entry, {bias[BAD_ROW]:+.6f}, is a different animal: it
       f" and is reported separately.")
 print(f"Largest substrate swing relative to the printed average:"
       f" {M['max_swing_over_CAbar']:.3f} (interval {int(np.argmax(swing/CAb))+1}).")
-print("\nThe bias has a SIGN: mu is concave, so mu(mean) exceeds the mean of mu, and")
-print("the shortcut therefore makes every saturating law look too gradual near")
-print("exhaustion - which is exactly the direction that inflates Moser's exponent.")
+print("\nThe bias has a SIGN: Monod's mu is concave, so mu(mean) exceeds the mean of mu,")
+print("most of all near exhaustion. A Moser law fitted this way answers with an exponent")
+print("that is too large; the next section measures by how much.")
 
 
 # %% [markdown]
@@ -1323,18 +1346,19 @@ print(f"\nThe FORWARD size is a bias-to-noise ratio, so it moves with sigma and 
 # Identifiability is a property of the experiment, not of the model. Take Monod as
 # true, at the route-B fit; ask how close each alternative can get to it **at these
 # seven design points**; and compare that distance with the scatter. $N^*$ is the
-# number of independent repeats of the seven-interval run - Levenspiel's Problem
-# 29.18, attributed by him to Monod (1958) - at which a $\chi^2$ separation at 95 %
-# becomes possible.
+# number of independent repeats of the seven-interval run at which the expected excess
+# sum of squares equals the 95 % critical value of $\chi^2$ with 5 degrees of freedom.
 #
-# **Read $N^*$ as a threshold, not as a sample size.** It is the $N$ at which the
-# *expected* excess sum of squares first **reaches** the 95 % critical value. An
-# experiment run at exactly $N^*$ therefore lands above the critical value about
-# half the time: $N^*$ is roughly a **50 %-power** point, not a 95 %-detection
-# design. Three further choices in it - the confidence level, the degrees of
-# freedom, and which route supplies the scatter - are declared conventions with
-# break rows, and the separations $d$ that go into it are optimiser *upper* bounds,
-# so $N^*$ errs low in the direction that matters.
+# **Read $N^*$ as a scale, not as a sample size.** The $\chi^2$ test at $N^*$ rejects
+# the wrong law in about 0.73 of the cases. An even chance takes fewer runs: about one
+# run for Blackman (0.82 or 1.15, depending on whether the scatter is taken over 7
+# intervals or 5 degrees of freedom) and 6.5 to 9.1 runs for Tessier. These powers
+# come from the noncentral $\chi^2$ distribution, for normal errors of known size.
+#
+# **Moser needs the question the other way round.** With Monod as the truth Moser fits
+# exactly, at $n = 1$. With Moser as the truth Monod need not fit, so the page also
+# takes a Moser law with $n = 3$, and Monod's maximum rate and half-rate
+# substrate, and finds the closest Monod curve.
 
 # %%
 s_obs = RB["Monod"]["rms"]
@@ -1342,6 +1366,35 @@ SEP_BOUND = 1e-9          # 1/h: the bound the two degenerate separations are he
 SEP_SCATTER_BOUND = 1e-7  # the same, over the route-B scatter
 SEP = {}
 sep_rows = []
+
+
+def chi2_power(lam, df=NOBS - 2, level=0.95):
+    """probability that a chi-square test with df degrees of freedom rejects at the
+    given level when the noncentrality (expected excess over the scatter) is lam"""
+    return float(ncx2.sf(chi2.ppf(level, df), df, lam))
+
+
+def power_study(power=chi2_power):
+    """power of the chi-square test at N* and at one run, and the number of runs that
+    gives an even chance, with the scatter over NOBS and (_dof) over NOBS - 2"""
+    o_ = {"power_at_Nstar": power(float(chi2.ppf(0.95, NOBS - 2)))}
+    for k in ("blackman", "tessier"):
+        lam = NOBS*M[f"sep_over_scatter_{k}"]**2          # of one run
+        o_[f"power_one_run_{k}"] = power(lam)
+        for tag, q in (("", 1.0), ("_dof", (NOBS - 2)/NOBS)):
+            o_[f"Nhalf_{k}{tag}"] = one_root(lambda N: power(N*q*lam) - 0.5, 0.05, 100.0,
+                                             log=True, what="runs for an even chance")
+    return o_
+
+
+def moser_truth_distance(n):
+    """closest Monod curve to a Moser law of exponent n with route B's mu_m and
+    half-rate substrate K_S (so K_s = K_S^n), RMS over the scatter"""
+    pM_ = RB["Monod"]["p"]
+    y_n = mu_pred_ode("Moser", pM_[0], [pM_[1]**n, n], A_BAL, PHI_BAL)
+    return min(fit_B("Monod", y=y_n, p0=[pM_[0], K0])["rms"] for K0 in (pM_[1]/2, pM_[1]))/s_obs
+
+
 for k in ["Blackman", "Tessier", "Moser", "Contois"]:
     r = fit_B(k, y=y_true, p0=RB[k]["p"])       # warm start: the manifold is the same
     d = r["rms"]
@@ -1349,9 +1402,8 @@ for k in ["Blackman", "Tessier", "Moser", "Contois"]:
     Nstar = (chi2.ppf(0.95, NOBS - 2)*s_obs**2/(NOBS*d**2)) if d > 1e-9 else np.inf
     sep_rows.append(dict(alternative=k, d=d, **{"d / scatter": d/s_obs},
                          **{"N* repeats": Nstar},
-                         verdict=("degenerate - see the identities" if d < 1e-9 else
-                                  "within reach of one clean run, at ~50 % power"
-                                  if Nstar <= 1.5 else "needs more data")))
+                         **{"power of one run": chi2_power(NOBS*(d/s_obs)**2) if d > 1e-9
+                            else np.nan}))
     # every separation is a claim; the degenerate two are BOUNDS (the rule stated
     # where the Contois map is computed), registered as such in the claims cell
     M[f"sep_{k.lower()}"] = float(d)
@@ -1360,7 +1412,10 @@ for k in ["Blackman", "Tessier", "Moser", "Contois"]:
         M[f"Nstar_{k.lower()}"] = float(Nstar)   # and Contois it is not a number
 
 TS = pd.DataFrame(sep_rows)
-show(TS.style.format({"d": "{:.4e}", "d / scatter": "{:.5f}", "N* repeats": "{:.4g}"})
+M.update(power_study())
+M["sep_moser_n3_over_scatter"] = moser_truth_distance(3.0)
+show(TS.style.format({"d": "{:.4e}", "d / scatter": "{:.5f}", "N* repeats": "{:.4g}",
+                      "power of one run": "{:.2f}"})
      .hide(axis="index").set_uuid("sep"))
 print("\nMoser and Contois sit at the optimiser's own floor, and that is not an")
 print("accident of this dataset - it is the algebra of *The published model*: Moser")
@@ -1369,29 +1424,106 @@ print("affine function of S. Their symbolic residuals are exactly zero; the numb
 print(f"above (here {SEP['Moser']:.1e} and {SEP['Contois']:.1e}) measure"
       f" least_squares' xtol, not a\nseparation, so both are registered as BOUNDS,"
       f" below {SEP_BOUND:g} 1/h, and never compared as values.")
-print(f"\nTessier and Blackman are genuinely separable. Blackman needs"
-      f" {M['Nstar_blackman']:.2f} repeats of this")
-print(f"design and Tessier {M['Nstar_tessier']:.1f}. So one clean run of it is"
-      f" within {100*(M['Nstar_blackman']-1):.0f} % of enough for")
-print(f"Blackman - not enough, and at N* the power is only about a half anyway,")
-print(f"so 'one run would do' would be generous twice over.")
-print("\nNote which way this cuts against route A: Blackman, the law route A liked")
-print("best, is the ONLY one this design can actually resolve - so route A's ranking")
-print("is not merely biased, it is confidently ordering laws it cannot tell apart.")
+print(f"\nTessier and Blackman are separable. N* is {M['Nstar_blackman']:.2f} runs for Blackman and"
+      f" {M['Nstar_tessier']:.1f} for Tessier,\nand the test then rejects with power"
+      f" {M['power_at_Nstar']:.2f}. One run rejects Blackman with power"
+      f" {M['power_one_run_blackman']:.2f}\nand Tessier with {M['power_one_run_tessier']:.2f}. An even"
+      f" chance takes {M['Nhalf_blackman']:.2f} to {M['Nhalf_blackman_dof']:.2f} runs for Blackman"
+      f"\nand {M['Nhalf_tessier']:.1f} to {M['Nhalf_tessier_dof']:.1f} for Tessier.")
+print(f"\nWith a Moser law of n = 3 as the truth, the closest Monod curve is"
+      f" {M['sep_moser_n3_over_scatter']:.2f} times the\nscatter away, more than Blackman's"
+      f" {M['sep_over_scatter_blackman']:.2f}: this run can reject Monod when n is well above 1.")
+print("\nWith Monod as the truth, Blackman, the law route A liked best on the printed table, is")
+print("the one alternative of the four that a single run has an even chance of telling from it.")
 
 # %% [markdown]
-# ### The experiment that *does* separate Contois from Monod
+# ### Two experiments that *do* separate Contois from Monod
 #
-# The degeneracy above is a property of a **constant-yield batch run**, which ties
-# $X$ to $S$. A chemostat does not: the dilution rate moves them independently.
-# Rawlings' eq. (10.18) with a Monod law washes out at
-# $D_c = \mu_m S_f/(K_s + S_f)$, which **depends on the feed concentration**. With
-# a Contois law the same balance gives $\mu \to \mu_m$ as $X \to 0$, so
-# $D_c = \mu_m$ **whatever the feed**. The two cross - and the crossing point is
-# not arbitrary.
+# **A second batch run with less substrate.** In one run the two laws are the same
+# curve, but Contois's apparent $K_S' = K_{sx}\varphi a/(1-K_{sx}\varphi)$ is
+# proportional to the total substrate $a$. The cell below takes the fitted Contois law
+# as the truth and generates two runs: the printed one, and one that starts with
+# $S_0 = 20$ and $X_0 = 1$ and is followed over seven equal intervals until 95 % of the
+# substrate is gone. It then fits *one* Monod curve to both. A second run with nearly the
+# same starting substrate, $S_0 = 148$ and $X_0 = 0.5$, is computed beside it, and so are
+# two in between: little substrate with the printed run's inoculum, and half as much
+# total substrate. The data are generated without noise, so $\chi^2$ is the
+# noncentrality of the test, and its power follows from it as above.
 
 # %%
+SECOND = (20.0, 1.0)            # S0, X0 of the second run, in the table's units
+SIMILAR = (148.0, 0.5)          # a second run with nearly the same starting substrate
+contois_law = lambda S, X: mumC*S/(KsxC*X + S)
+monod_law = lambda m, K: (lambda S, X: m*S/(K + S))
+
+
+def run_mu(law, x0, dts, a_):
+    """exact interval-average growth rates of law(S, X) in a run with S + X/phi = a_"""
+    out_ = []
+    for x, d in zip(x0, dts):
+        rhs = lambda t, y: [law(max(Sof(y[0], a_, PHI_BAL), 1e-14), y[0])*y[0]]
+        out_.append(np.log(integrate_interval(rhs, d, [x], 1e-11, 1e-13).y[0, -1]/x)/d)
+    return np.array(out_)
+
+
+def second_run(S0, X0, truth=contois_law, used=0.95):
+    """One Monod curve through the printed run and a second run (S0, X0), both
+    generated by `truth` without noise: chi2 at the route-B scatter, the joint
+    constants, the early growth rates and Contois's apparent K_S in the second run."""
+    a2 = S0 + X0/PHI_BAL
+    x_end = PHI_BAL*(a2 - (1 - used)*S0)
+    # time to x_end from dt = dX/(mu X), then the biomass at eight equal times
+    T_, _ = quad(lambda x: 1/(truth(Sof(x, a2, PHI_BAL), x)*x), X0, x_end, epsabs=1e-12, epsrel=1e-12)
+    rhs = lambda t, y: [truth(max(Sof(y[0], a2, PHI_BAL), 1e-14), y[0])*y[0]]
+    x_ = integrate_interval(rhs, T_, [X0], 1e-11, 1e-13, dense_output=True).sol(
+        np.linspace(0, T_, NOBS + 1))[0, :-1]
+    d_ = np.full(NOBS, T_/NOBS)
+    y1, y2 = run_mu(truth, Cc0, dt, A_BAL), run_mu(truth, x_, d_, a2)
+
+    def res(p):
+        law = monod_law(*np.exp(p))
+        return np.r_[run_mu(law, Cc0, dt, A_BAL) - y1, run_mu(law, x_, d_, a2) - y2]/s_obs
+
+    fits = [least_squares(res, np.log(p0), jac="3-point", diff_step=1e-5)
+            for p0 in ((mumM, KsM), (mumM, KsM/8))]
+    r = min(fits, key=lambda f: f.cost)
+    if r.status <= 0:
+        raise RuntimeError(f"joint Monod fit: {r.message}")
+    return dict(chi2=float(2*r.cost), p=np.exp(r.x), T=T_, a=a2,
+                early_contois=float(contois_law(S0, X0)), early_monod=float(monod_law(mumM, KsM)(S0, X0)),
+                K_app=float(KsxC*PHI_BAL*a2/(1 - KsxC*PHI_BAL)))
+
+
 mumM, KsM = RB["Monod"]["p"]
+BETWEEN = {"run2_same_inoculum_power": (20.0, float(Cc0[0])), "run2_half_substrate_power": (100.0, 1.0)}
+RUN2, RUN2S = second_run(*SECOND), second_run(*SIMILAR)
+RUN2B = {k: second_run(*v) for k, v in BETWEEN.items()}
+CHI2_LIM2 = float(chi2.ppf(0.95, 2*NOBS - 2))
+M.update({"run2_KS_apparent": RUN2["K_app"], "run2_early_mu_contois": RUN2["early_contois"],
+          "run2_early_mu_monod": RUN2["early_monod"], "run2_chi2": RUN2["chi2"],
+          "run2_similar_chi2": RUN2S["chi2"], "run2_chi2_limit": CHI2_LIM2,
+          "run2_similar_power": chi2_power(RUN2S["chi2"], 2*NOBS - 2),
+          **{k: chi2_power(r_["chi2"], 2*NOBS - 2) for k, r_ in RUN2B.items()}})
+for lab, (S0_, X0_), r_ in (("little substrate", SECOND, RUN2), ("similar substrate", SIMILAR, RUN2S),
+                            *(("in between", BETWEEN[k], r) for k, r in RUN2B.items())):
+    print(f"second run, {lab}: S0 = {S0_:g}, X0 = {X0_:g}, total substrate {r_['a']:.1f} against"
+          f" {A_BAL:.1f}, {r_['T']:.2f} h")
+    print(f"   Contois's apparent K_S {r_['K_app']:.2f} against {map_Ks:.2f} in the printed run")
+    print(f"   early growth rate: Contois {r_['early_contois']:.3f}, Monod {r_['early_monod']:.3f} 1/h")
+    print(f"   one Monod curve through both runs: chi2 = {r_['chi2']:.1f} against the 95 % limit"
+          f" {CHI2_LIM2:.1f};\n   the test rejects with power {chi2_power(r_['chi2'], 2*NOBS - 2):.2f}")
+
+# %% [markdown]
+# **A chemostat with two or more feed concentrations.** A batch run ties $X$ to $S$; a
+# chemostat sets them through the feed and the dilution rate. Rawlings' eq. (10.18)
+# with a Monod law washes out at $D_c = \mu_m S_f/(K_s + S_f)$, which **depends on the
+# feed concentration**. With a Contois law the same balance gives $\mu \to \mu_m$ as
+# $X \to 0$, so $D_c = \mu_m$ **whatever the feed**. Contois (1959, p. 46) made that
+# comparison with *Aerobacter aerogenes* and found the critical rate the same at the two
+# feed concentrations of each pair; see `J4.3`. The two predictions cross, and the crossing point
+# is not arbitrary.
+
+# %%
 Dc_monod = lambda Sf: mumM*Sf/(KsM + Sf)
 Dc_contois = mumC                                     # independent of S_f, exactly
 ratio = lambda Sf: Dc_contois/Dc_monod(Sf)
@@ -1488,9 +1620,8 @@ print(f"    Monod   D_c = {Dc_num['Monod']:.5f} against the closed form"
       f" {Dc_monod(Sf_test):.5f}  (rel. {M['Dc_monod_transient_relerr']:.2e})")
 print(f"    Contois D_c = {Dc_num['Contois']:.5f} against mu_m ="
       f" {Dc_contois:.5f}  (rel. {M['Dc_contois_transient_relerr']:.2e})")
-print(f"\n  Two models that no batch run can tell apart differ by a factor"
-      f" {M['Dc_ratio_at_Sf20']:.2f} in the\n  dilution rate at which the culture is"
-      f" lost. That is the experiment to run.")
+print(f"\n  Two models that one batch run cannot tell apart differ by a factor"
+      f" {M['Dc_ratio_at_Sf20']:.2f} in the\n  dilution rate at which the culture is lost.")
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(11.4, 3.3))
@@ -1525,13 +1656,14 @@ ax[2].axvline(Sf_10pct, color=C_GREY, ls=":", lw=1,
 ax[2].set_xscale("log")
 ax[2].set_xlabel("$S_f$ (units of the printed $\\bar C_A$)")
 ax[2].set_ylabel("critical dilution rate,  h$^{-1}$")
-ax[2].set_title("the batch degeneracy broken:\nchemostat washout", fontsize=9)
+ax[2].set_title("a chemostat separates Contois\nfrom Monod: washout against feed", fontsize=9)
 ax[2].legend(fontsize=7, loc="lower right")
 ax[2].grid(alpha=.25)
 fig.tight_layout()
 plt.show()
 print("Left and centre: curves fitted on this page to Levenspiel p. 644's seven")
-print("intervals. Right: those curves extrapolated to an experiment nobody ran.")
+print("intervals. Right: those curves extrapolated to a chemostat, which this data set does")
+print("not contain.")
 
 # %% [markdown]
 # ## Validation
@@ -1762,14 +1894,16 @@ def edge_fraction(sd, n_max=None):
 
 
 def imputed(c4):
-    """route A with row 4's CA_bar set to c4: the F test and the two RMS it quotes"""
+    """route A with row 4's CA_bar set to c4: the F test and the RMS it quotes"""
     S_ = CAb.copy()
     S_[BAD_ROW] = c4
-    R_ = {k: fit_A(k, S=S_) for k in ("Monod", "Blackman", "Moser")}
+    R_ = {k: fit_A(k, S=S_) for k in ("Monod", "Blackman", "Tessier", "Moser")}
     F_ = float((R_["Monod"]["sse"] - R_["Moser"]["sse"])/(R_["Moser"]["sse"]/(NOBS - 3)))
     return {"balance_row4_imputed_CA": float(c4), "routeA_F_imputed": F_,
             "routeA_F_imputed_below_crit": FA_crit - F_,
             "rmsA_imputed_Monod": R_["Monod"]["rms"], "rmsA_imputed_Blackman": R_["Blackman"]["rms"],
+            "rmsA_imputed_Tessier": R_["Tessier"]["rms"],
+            "routeA_imputed_tessier_first_margin": R_["Blackman"]["rms"] - R_["Tessier"]["rms"],
             "routeA_imputed_blackman_margin": R_["Monod"]["rms"] - R_["Blackman"]["rms"]}
 
 
@@ -1806,7 +1940,6 @@ M.update({
     "balance_R2_loo_min_other": min(loo[i][2] for i in range(NOBS) if i != BAD_ROW),
     "balance_R2_loo_max_other": max(loo[i][2] for i in range(NOBS) if i != BAD_ROW),
     "flagged_row": float(BAD_ROW + 1),
-    "blackman_Nstar_shortfall": M["Nstar_blackman"] - 1.0,
     "rawlings_Dc_closed_form": float(Dc_r_closed),
     "boot_gridonly_size_forward": GRID_ONLY["forward"]["size"],
     "boot_gridonly_size_control": GRID_ONLY["control"]["size"],
@@ -1957,10 +2090,38 @@ rec_many("Moser and Contois fits without their least_squares refinement",
              fit_B("Contois", refine=False)["rms"]),
          ["sep_moser", "sep_over_scatter_moser", "contois_minus_monod_rms"])
 # --- separations and the bootstrap
-rec_many("N* computed at 99 % instead of 95 %", "declared convention",
-         lambda: (lambda n_: {"Nstar_blackman": n_, "blackman_Nstar_shortfall": n_ - 1.0})(
-             float(chi2.ppf(0.99, NOBS - 2)*s_obs**2/(NOBS*M["sep_blackman"]**2))),
-         ["Nstar_blackman", "blackman_Nstar_shortfall"])
+rec("N* computed at 99 % instead of 95 %", "Nstar_blackman",
+    lambda: float(chi2.ppf(0.99, NOBS - 2)*s_obs**2/(NOBS*M["sep_blackman"]**2)), "declared convention")
+POWER_KEYS = list(power_study())
+rec_many("power read as the chance that the excess alone passes the limit",
+         "the test statistic also contains the 5 degrees of freedom of the noise; without them"
+         " the power at N* reads one half",
+         lambda: power_study(lambda lam: float(norm.sf(chi2.ppf(0.95, NOBS - 2), lam, 2*np.sqrt(lam)))),
+         POWER_KEYS)
+rec("the five laws evaluated at the printed average substrate", "rmsB_max_five_laws",
+    lambda: max(RA[k]["rms"] for k in LAWS), "the misfit below 0.04 1/h needs the exact average")
+rec("the Moser truth given n = 1.5 instead of 3", "sep_moser_n3_over_scatter",
+    lambda: moser_truth_distance(1.5), "the distance vanishes as n goes to 1")
+rec_many("the second batch run given nearly the same starting substrate",
+         "what separates the two laws is the change of total substrate, not the second run",
+         lambda: (lambda r: {"run2_chi2": r["chi2"], "run2_KS_apparent": r["K_app"],
+                             "run2_early_mu_contois": r["early_contois"],
+                             "run2_early_mu_monod": r["early_monod"]})(second_run(*SIMILAR)),
+         ["run2_chi2", "run2_KS_apparent", "run2_early_mu_contois", "run2_early_mu_monod"])
+rec_many("Monod itself as the truth of both batch runs",
+         "one Monod curve then fits both runs, so the test does not reject it",
+         lambda: {"run2_chi2": second_run(*SECOND, truth=monod_law(mumM, KsM))["chi2"],
+                  **(lambda c_: {"run2_similar_chi2": c_, "run2_similar_power": chi2_power(c_, 2*NOBS - 2)})(
+                      second_run(*SIMILAR, truth=monod_law(mumM, KsM))["chi2"]),
+                  **{k: chi2_power(second_run(*v, truth=monod_law(mumM, KsM))["chi2"], 2*NOBS - 2)
+                     for k, v in BETWEEN.items()}},
+         ["run2_chi2", "run2_similar_chi2", "run2_similar_power", *BETWEEN])
+rec("the two fitted constants not counted in the two-run limit", "run2_chi2_limit",
+    lambda: float(chi2.ppf(0.95, 2*NOBS)), "14 intervals minus 2 constants")
+rec("Levenspiel's eq. (3) with his C_M halved", "levenspiel_eq3_dt_relerr",
+    lambda: eq3_dt(RB["Monod"]["p"][1]/2), "the equation must see its own constant")
+rec("the ARITHMETIC mean taken as the interval's average biomass", "logmean_error_max",
+    lambda: mean_error(lambda x0, x1: 0.5*(x0 + x1)), "declared convention")
 rec("scatter taken from route A instead of route B", "Nstar_tessier",
     lambda: float(chi2.ppf(0.95, NOBS-2)*RA["Monod"]["rms"]**2/(NOBS*M["sep_tessier"]**2)),
     "declared convention")
@@ -2060,8 +2221,9 @@ _mu_fd = (Cc1 - Cc0)/dt/Xam            # a forward difference over the wrong mea
 rec_many("mu itself from a forward difference over the ARITHMETIC-mean biomass",
          "d(ln C)/dt = mu is EXACT; the one-parameter nulls see only mu",
          lambda: {"rmsA_zero_order": fit_A("zero order", y=_mu_fd)["rms"],
-                  "rmsB_zero_order": fit_B("zero order", y=_mu_fd)["rms"]},
-         ["rmsA_zero_order", "rmsB_zero_order"])
+                  "rmsB_zero_order": fit_B("zero order", y=_mu_fd)["rms"],
+                  "mu_max_interval": float(np.max(_mu_fd))},
+         ["rmsA_zero_order", "rmsB_zero_order", "mu_max_interval"])
 RB7_KEYS = ([f"rmsB_{k.replace(' ', '_')}" for k in LAWS + ["first order"]]
             + ["routeB_monod_mu_m", "routeB_monod_K_S", "routeB_F_moser_vs_monod",
                "routeA_over_routeB_monod_rms", "routeB_monod_rms_drop", "routeB_blackman_worst_margin"])
@@ -2350,6 +2512,17 @@ B = {   # name -> bound arguments; every name in PROVED_ZERO is here
         min=0.0, basis="chosen",
         note="F(1,4) critical value minus route A's F with row 4 imputed: the imputation"
              " flips the verdict exactly when this is positive"),
+    "routeA_imputed_tessier_first_margin": dict(
+        min=0.0, basis="chosen", unit="1/h",
+        note="route-A Blackman RMS minus Tessier's with row 4 imputed: Tessier is then the"
+             " best of the four two-parameter laws exactly when this is positive"),
+    "rmsB_max_five_laws": dict(
+        max=0.04, basis="chosen", unit="1/h",
+        note="largest route-B RMS of the five laws: 'all fit with a misfit below 0.04 1/h'"),
+    "levenspiel_eq3_dt_relerr": dict(
+        max=1e-8, basis="tolerance",
+        note="Levenspiel's integrated eq. (3) at route B's Monod constants and predicted end"
+             " biomass, against the printed dt; LSODA at rtol 1e-12"),
     "boot_control_size_offset_se": dict(
         max=3.0, basis="chosen",
         note="distance of the control's size from 0.05 in binomial standard errors of a"
@@ -2430,6 +2603,10 @@ RTOL = {"balance_R2_six_rows": 1e-3,          # flagged row kept: 1.5e-2
         "rmsA_imputed_Monod": 1e-3, "rmsA_imputed_Blackman": 1e-3,
         "eoi_row3": 1e-2, "eoi_row4": 1e-2, "eoi_row5": 1e-2,   # all-seven line: 3e-2 to 0.19
         "eoi_row3_relgap": 1e-2, "eoi_row5_relgap": 1e-2,
+        "rmsA_imputed_Tessier": 1e-3,
+        "mu_max_interval": 1e-3,                 # forward-difference mu: 5.5e-3
+        "run2_early_mu_contois": 5e-3,           # nearly the same substrate: 1.4e-2
+        "logmean_error_max": 1e-2,
         "rawlings_Dc_closed_form": 1e-3}
 EXACT = {"flagged_row"}
 for k_, v in M.items():
@@ -2504,7 +2681,7 @@ SAYS = {
     "row4_end_of_interval_relgap": ["3.1 %"],
     "rmsA_Monod": ["0.05469"], "rmsA_Blackman": ["0.02677"],
     "rmsA_Tessier": ["0.03871"], "rmsA_Contois": ["0.05153"],
-    "rmsB_Monod": ["0.03147"], "rmsB_Blackman": ["0.03955"],
+    "rmsB_Monod": ["0.03147"], "rmsB_Blackman": ["0.03955"], "rmsB_max_five_laws": ["below 0.04"],
     "rmsB_Tessier": ["0.02631"],
     "routeA_n_moser": ["1.93"], "routeB_n_moser": ["1.51"],
     "routeA_F_moser_vs_monod": ["12.3"], "routeB_F_moser_vs_monod": ["1.44"],
@@ -2515,6 +2692,17 @@ SAYS = {
     "boot_median_n_forward_truth": ["1.61"], "boot_median_n_control_truth": ["1.01"],
     "boot_p_of_observed_F": ["0.23"], "boot_p_of_observed_n": ["0.13"],
     "Nstar_tessier": ["10.3"], "Nstar_blackman": ["1.30"],
+    "power_at_Nstar": ["0.73"], "power_one_run_blackman": ["0.59"],
+    "power_one_run_tessier": ["0.10"], "Nhalf_blackman": ["0.82"], "Nhalf_blackman_dof": ["1.15"],
+    "Nhalf_tessier": ["6.5"], "Nhalf_tessier_dof": ["9.1"],
+    "sep_moser_n3_over_scatter": ["1.62"], "sep_over_scatter_blackman": ["1.10"],
+    "run2_early_mu_contois": ["0.79"], "run2_early_mu_monod": ["0.44"],
+    "run2_KS_apparent": ["2.40"], "run2_chi2": ["61.6"], "run2_chi2_limit": ["21.0"],
+    "run2_similar_chi2": ["2.3"], "run2_similar_power": ["0.13"],
+    "run2_same_inoculum_power": ["0.83"], "run2_half_substrate_power": ["0.76"], "mu_max_interval": ["0.78"],
+    "routeA_over_routeB_monod_rms": ["1.7"], "logmean_error_max": ["1.9"],
+    "levenspiel_eq3_dt_relerr": ["below 1e-8"],
+    "rmsA_imputed_Tessier": ["0.0357"], "routeA_imputed_tessier_first_margin": ["above 0"],
     "Dc_ratio_at_Sf20": ["1.83"], "Sf_for_10pct_gap": ["95.5"],
     "Sf_crossing": ["197.1"],
     "sym_blackman_gap_lower_over_mum": ["0.0858"],
@@ -2542,7 +2730,7 @@ SAYS = {
     "rmsA_null_over_monod": ["3.68"], "rmsA_null_over_blackman": ["7.53"],
     "balance_R2_loo_min_other": ["0.9757", "0.975738"],
     "balance_R2_loo_max_other": ["0.9848", "0.984806"],
-    "blackman_Nstar_shortfall": ["30 %"], "rawlings_Dc_closed_form": ["0.8333"],
+    "rawlings_Dc_closed_form": ["0.8333"],
     "boot_gridonly_size_forward": ["0.308"], "boot_gridonly_size_control": ["2.1 %"],
     "boot_gridonly_median_n_forward": ["1.60"], "boot_gridonly_median_n_control": ["0.95"],
     "boot_gridonly_p_of_observed_F": ["0.18"],
@@ -2602,12 +2790,11 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # Not load-bearing, and the page says so: a well-mixed batch and a chemostat are
 # 0-D, and `solve_ivp` integrates them - as it does, throughout, as the reference.
 #
-# **What travels.** The growth law is written as a pointwise source over the last
-# axis, which is the shape the rest of the gallery uses, so
-# `PlugFlowFermenter.source` transplants unchanged into a pellet (`B1.1`), an
-# immobilised-enzyme particle (`J4.7`) or a dispersed tubular reactor (`A2.1`,
-# `A2.6`): the ingredients gain `construct_grad`, and the rate law is the same
-# object.
+# **What travels.** The rate law does. `PlugFlowFermenter.source` itself expects two
+# fields, $S$ and $X$, on the last axis, so it can go into a dispersed tubular reactor
+# (`A2.1`, `A2.6`) once `construct_grad` is added. For a pellet with a fixed amount of
+# biomass or enzyme (`B1.1`) write a source for $S$ alone, with that amount as a
+# constant.
 
 # %% [markdown]
 # ## Reuse
@@ -2615,30 +2802,37 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **If you have batch growth data and want $\mu_m$ and $K_S$:** do not compare
 # $\ln(C_C^{\rm end}/C_C^{\rm start})/\Delta t$ with $\mu$ evaluated at the
 # interval-average substrate concentration unless the substrate barely moves across
-# the interval. On these seven intervals that shortcut biases the rate by up to
-# 0.0663 h$^{-1}$ - **1.21 times the residual scatter it is then judged against** -
-# always in the direction that makes a saturating law look too gradual near
-# exhaustion. Integrate the law across the interval instead; constant yield makes
-# that a single ODE and it costs nothing. `fit_B` on this page is the whole of it.
+# the interval. On these seven intervals that shortcut overstates Monod's rate by up to
+# 0.0663 h$^{-1}$, **1.21 times the residual scatter it is then judged against**, and
+# it makes a fitted Moser exponent too large. Integrate the law across the interval
+# instead, as Levenspiel's eq. (3) does for Monod; constant yield makes that a single
+# ODE for any law. `fit_B` on this page does it. It reads the table (`dt`, `Cc0`) and
+# the balance line from the notebook's globals, so set those first.
 #
-# **If you are choosing between growth laws:** ask first whether your experiment
-# *can* tell them apart. Two of the four alternatives Rawlings & Ekerdt print
-# beside Monod cannot be separated from it by **any** constant-yield batch run.
-# Moser contains Monod at $n = 1$. **Contois *is* Monod**, exactly, with
-# $\mu_m' = \mu_m/(1-K_{sx}\varphi)$ and
-# $K_S' = K_{sx}\varphi a/(1-K_{sx}\varphi)$ - so a batch fit that "prefers" one
-# over the other is reporting its own optimiser and its own reduction. Of the two
-# that are separable at this design, Blackman needs 1.30 repeats of the
-# seven-interval run and Tessier 10.3 - and read those as ~50 %-power thresholds,
-# so one clean run is *within 30 % of* enough for Blackman rather than enough.
+# **If you are choosing between growth laws:** ask first whether your experiment *can*
+# tell them apart. In one constant-yield batch run Contois gives exactly the same curve
+# as Monod (for $K_{sx}\varphi < 1$), with $\mu_m' = \mu_m/(1-K_{sx}\varphi)$ and
+# $K_S' = K_{sx}\varphi a/(1-K_{sx}\varphi)$. Moser contains Monod at $n = 1$, so no
+# data can reject Moser in favour of Monod, but a run can reject Monod when $n$ is well
+# away from 1: on these seven intervals the closest Monod curve to a Moser law with
+# $n = 3$ is 1.62 times the scatter away. About one run gives an even chance of
+# rejecting Blackman; Tessier needs six to nine.
 #
-# **If you need to separate Contois from Monod:** run a chemostat and sweep the
-# *feed* concentration, not the dilution rate alone. Monod washes out at
-# $D_c = \mu_m S_f/(K_S+S_f)$ and Contois at $D_c = \mu_m$ regardless of $S_f$, so
-# the two predictions cross at exactly $S_f = a$ - the substrate intercept of your
-# own batch run's material balance - and separate on either side. At the constants
-# fitted here that is $S_f = 197.1$; the gap exceeds 10 % below $S_f = 95.5$ and
-# reaches a factor 1.83 at $S_f = 20$.
+# **If you need to separate Contois from Monod:** change the total substrate, not only
+# the dilution rate. A second batch run with little substrate and a small inoculum can
+# be enough: at the constants fitted here, $S_0 = 20$ and $X_0 = 1$ start growing at
+# 0.79 h$^{-1}$ under Contois and 0.44 h$^{-1}$ under Monod, and the $\chi^2$ test of one
+# Monod curve through both runs has a noncentrality of 61.6 against a limit of 21.0, so
+# it nearly always rejects at the scatter of this table. The power is 0.83 for
+# $S_0 = 20$ with the printed run's inoculum of 15.5, 0.76 for $S_0 = 100$ with
+# $X_0 = 1$, and only 0.13 for a run with nearly the same starting substrate
+# ($S_0 = 148$, $X_0 = 0.5$). Fit the whole curves of both runs together: early growth rates of runs with one common inoculum
+# follow Monod's form under Contois's law too, as Contois (1959, p. 48) points out. A
+# chemostat run at two or more feed concentrations does the same. Monod washes out at
+# $D_c = \mu_m S_f/(K_S+S_f)$ and Contois at $D_c = \mu_m$ regardless of $S_f$, so the
+# two predictions cross at exactly $S_f = a$, the total substrate of your own batch
+# run. At the constants fitted here that is $S_f = 197.1$; the gap exceeds 10 % below
+# $S_f = 95.5$ and reaches a factor 1.83 at $S_f = 20$.
 #
 # **If you are checking a printed table:** the constant-yield material balance is
 # free, needs no kinetics and is sharp. Six of these seven rows sit on it at

@@ -95,14 +95,15 @@ findings_of_this_page_about_these_rows:
     (74.89 vs 90, i.e. 16.8 % off, and 13.46 vs 29, i.e. 53.6 % off), so it is
     not a systematic.  NOTHING IS EDITED IN THIS FILE.
   - >
-    The reduction the exercise invites - fit mu_i = ln(CC_end/CC_start)/dt
+    A shortcut the printed averages suggest (the exercise says only "Fit the Monod
+    equation to this data") - fit mu_i = ln(CC_end/CC_start)/dt
     against mu(CA_bar) - carries a bias of up to 0.0663 1/h at row 6 from
     evaluating a curved rate law at an interval average.  That is 1.21 times the
     residual scatter on which that reduction ranks the five candidate growth
     laws.  See the page.
   - >
     ROW 4 ALSO DECIDES A SIGNIFICANCE VERDICT ON THE PAGE THAT READS THESE ROWS.
-    Fitting the five growth laws to mu(CA_bar) as the exercise invites gives
+    Fitting the five growth laws to mu(CA_bar), that shortcut, gives
     Moser's exponent n = 1.93 and F = 12.27 against F(1,4) = 7.71, i.e.
     significant; with row 4's CA_bar at its balance-implied 60.18 the same fit
     gives F = 5.45, i.e. not significant.  Any page reusing these rows for a
