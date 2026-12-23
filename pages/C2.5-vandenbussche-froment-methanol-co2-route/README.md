@@ -3,11 +3,18 @@
 Vanden Bussche and Froment (1996), *J. Catal.* 161, 1-10,
 doi:10.1006/jcat.1996.0156.
 
-Methanol from CO2 only, CO entering through the reverse water gas shift: eq. 3
-with the parameters of Table 2 and two printed equilibrium constants. The
-experiments behind it ("276 experiments", p. 5) are not printed, so the page does not refit them. It asks
-whether the printed model reproduces the paper's own simulations at the
-conditions the paper states.
+**The methanol kinetics of Vanden Bussche and Froment, as printed, reproduce the
+plateaus of the paper's own simulations of an adiabatic bench reactor, but not
+its comparison with Klier's measurements at the stated conditions.** In this
+model CO2 is the only carbon source of methanol, and CO enters only through the
+reverse water gas shift. The plateau temperatures of Figs. 5 to 7 are
+reproduced with heats of reaction at 298 K and argon as the inert gas, two
+inputs that the paper does not print, apart from a temperature axis of Fig. 7a
+that is 2.8 <!-- claim: r4_fig7a_offset_min --> to 3.7 <!-- claim: r4_fig7a_offset_max --> K off. The curve of Fig. 8 lies above the equilibrium of the
+paper's own constants (ideal gas, carbon basis) at the stated 250 °C and 75 bar,
+so the printed rate equations cannot give it there. The 276 experiments behind
+the parameters are not printed, so the page tests the printed model and not its
+fit to data.
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Files:** `index.py` (the page, paired with `index.ipynb`), `model.py`
@@ -25,7 +32,7 @@ conditions the paper states.
   the multiplier 1.96 <!-- claim: r1_multiplier --> (a normal quantile, while
   the two-sided t quantile for 543 <!-- claim: r1_dof --> degrees of freedom is
   1.9643 <!-- claim: r1_t975 -->). Back-transformed, the
-  frequency factor of the k5 lump has a t ratio of at most
+  frequency factor of the k5 lump has, by the delta method, a t ratio of at most
   0.701 <!-- claim: r1_tA_max_k5 --> for any correlation: besides the water
   adsorption constant the paper names, it is a second factor that is not
   significant.
@@ -37,8 +44,10 @@ conditions the paper states.
   Fig. 5b's shape best is 1.096 <!-- claim: r3_F -->, but the heat-capacity
   perturbation set before the run (the heat capacities are not printed) moves it by 1.05 <!-- claim: r3_shift_over_half_distance -->
   times half its distance from 1: by the rule set before the run, the factor is
-  undecided, though every reading tested gives a factor above 1 (lowest
-  1.046 <!-- claim: r3_F_lowest -->).
+  undecided. With 298 K heats and argon the perturbations leave it above 1 (lowest
+  1.046 <!-- claim: r3_F_lowest -->), but van 't Hoff heats with argon give
+  0.913 <!-- claim: r3_F_HvH_Ar --> and 298 K heats with nitrogen
+  1.363 <!-- claim: r3_F_H298_N2 -->.
 - **Figs. 6 and 7**, predicted without refitting: methanol plateaus within
   0.033 <!-- claim: r4_fig7b_dyM_maxabs --> mol% of Fig. 7b; Fig. 7a's
   temperatures sit 2.8 <!-- claim: r4_fig7a_offset_min --> to
@@ -74,3 +83,12 @@ scans, digitised by `extract_figures.py` at native resolution and calibrated on
 their tick marks; each CSV has a provenance sidecar. Heats and heat capacities
 come from the NIST Chemistry WebBook (sidecars). `check_values.csv` holds the
 values of an independent check script.
+
+## Corrections
+
+- 2026-12-23: the page stated "every reading tested gives a factor above 1". Only the four perturbations of the 298 K, argon reading do; van 't Hoff heats with argon give 0.913 <!-- claim: r3_F_HvH_Ar -->.
+- 2026-12-23: the page stated "the steep fall at high $x$ goes with the water terms of eq. 3". Most of the fall remains when the water terms are removed and is the fall of the equilibrium; the paper itself says the behaviour can equally well be ascribed to the shift of the methanol equilibrium, the adsorption of water and the changing level of surface oxidation.
+- 2026-12-23: the page stated "In the catalogue, not yet built: `D3.3`". Both that page and `C2.4` are published.
+- 2026-12-23: the page stated "the van 't Hoff reading beside it is the consistent one". Constant van 't Hoff heats with temperature-dependent heat capacities do not conserve enthalpy exactly either; Fig. 5's plateau says which heats fit the authors' figure, not which to use.
+- 2026-12-23: the page stated "shows the real gas at 75 bar differs". The page computes no fugacities, so the cause of Klier's marker above the ideal-gas equilibrium is not established.
+- 2026-12-23: the page stated "no pressure drop is printed". The paper calls the pressure drop of the kinetic experiments negligible (p. 5); for the bed of Table 3 it gives none.
