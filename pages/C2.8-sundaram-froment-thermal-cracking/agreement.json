@@ -155,21 +155,21 @@
     },
     "R1_n_two_point_pairs": {
       "kind": "exact",
-      "value": 6
+      "value": 9
     },
     "R1_n_testable": {
       "kind": "exact",
-      "value": 16
+      "value": 13
     },
     "R1_n_within_z95_testable_count": {
       "kind": "exact",
-      "value": 15,
+      "value": 12,
       "margin": 0.25980911608308066,
       "min_margin": 0.05
     },
     "R1_expected_misses": {
       "kind": "value",
-      "value": 0.8,
+      "value": 0.65,
       "rtol": 1e-09
     },
     "R1_eth_k1_E2pt_kcal": {
@@ -276,6 +276,16 @@
       "kind": "value",
       "value": 83066199.8585469,
       "rtol": 1e-06
+    },
+    "R1_fig2_eth_k1_775": {
+      "kind": "value",
+      "value": 1.1194444444444445,
+      "rtol": 1e-09
+    },
+    "R1_fig2_eth_k8_775": {
+      "kind": "value",
+      "value": 19.27777777777778,
+      "rtol": 1e-09
     },
     "R1_two_point_max_abs_halfunits_k2_k5_k6": {
       "kind": "value",
@@ -554,6 +564,11 @@
       "value": 12.02335967021642,
       "rtol": 1e-09
     },
+    "R3_factor_row12_used": {
+      "kind": "value",
+      "value": 1.202335967021642,
+      "rtol": 1e-09
+    },
     "R3_factor_row13_Bstar": {
       "kind": "value",
       "value": 1.5698587127158556,
@@ -676,6 +691,11 @@
       "value": 4.528425013807164,
       "rtol": 1e-06
     },
+    "R4_X_all_rates_share_level": {
+      "kind": "value",
+      "value": 0.2661886179856541,
+      "rtol": 1e-06
+    },
     "TC_eth_X_at_Ve_1l": {
       "kind": "value",
       "value": 0.5769119134722924,
@@ -795,6 +815,142 @@
       "kind": "value",
       "value": 0.9490437381655471,
       "rtol": 1e-06
+    },
+    "R6_fig5_C2H4_row12_7e12": {
+      "kind": "value",
+      "value": 20.53944743466596,
+      "rtol": 1e-06
+    },
+    "R6_fig5_C2H4_row12_printed": {
+      "kind": "value",
+      "value": 3.986816777733061,
+      "rtol": 1e-06
+    },
+    "R6_fig5_C3H6_row2_ethane": {
+      "kind": "value",
+      "value": 1.6122184834590223,
+      "rtol": 1e-06
+    },
+    "R6_fig5_C2H4_authors": {
+      "kind": "value",
+      "value": 20.0,
+      "rtol": 1e-06
+    },
+    "R6_fig5_C2H4_measured": {
+      "kind": "value",
+      "value": 20.7,
+      "rtol": 1e-06
+    },
+    "R6_fig5_C3H6_measured": {
+      "kind": "value",
+      "value": 4.8,
+      "rtol": 1e-06
+    },
+    "R6_fig5_printed_over_authors": {
+      "kind": "value",
+      "value": 0.19934083888665305,
+      "rtol": 1e-06
+    },
+    "R6_fig5_7e12_over_authors": {
+      "kind": "value",
+      "value": 1.026972371733298,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_measured_X27p8": {
+      "kind": "value",
+      "value": 5.2,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_propane_value_X27p8": {
+      "kind": "value",
+      "value": 5.693430679958212,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_ethane_value_X27p8": {
+      "kind": "value",
+      "value": 2.4380895568445538,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_measured_X50p0": {
+      "kind": "value",
+      "value": 7.9,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_propane_value_X50p0": {
+      "kind": "value",
+      "value": 9.019285087285345,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_ethane_value_X50p0": {
+      "kind": "value",
+      "value": 2.4055409962627268,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_measured_X68p2": {
+      "kind": "value",
+      "value": 8.6,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_propane_value_X68p2": {
+      "kind": "value",
+      "value": 10.37125294485534,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_ethane_value_X68p2": {
+      "kind": "value",
+      "value": 1.9762587645233218,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_measured_X75p0": {
+      "kind": "value",
+      "value": 8.5,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_propane_value_X75p0": {
+      "kind": "value",
+      "value": 10.354635683925748,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_ethane_value_X75p0": {
+      "kind": "value",
+      "value": 1.6953782275514715,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_measured_X79p7": {
+      "kind": "value",
+      "value": 8.4,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_propane_value_X79p7": {
+      "kind": "value",
+      "value": 10.09072056951283,
+      "rtol": 1e-06
+    },
+    "R6_fig4_C3H6_ethane_value_X79p7": {
+      "kind": "value",
+      "value": 1.4601880837514043,
+      "rtol": 1e-06
+    },
+    "R6_fig4_measured_over_ethane_min": {
+      "kind": "value",
+      "value": 3.284084541595226,
+      "rtol": 1e-06
+    },
+    "R6_fig4_measured_over_ethane_max": {
+      "kind": "value",
+      "value": 5.752683571022822,
+      "rtol": 1e-06
+    },
+    "R6_fig4_propane_over_measured_max": {
+      "kind": "value",
+      "value": 1.2181924334030292,
+      "rtol": 1e-06
+    },
+    "V4_fig5_pymrm_vs_radau_max_rel": {
+      "kind": "bound",
+      "value": 5.17221598883566e-10,
+      "max": 1e-07,
+      "basis": "tolerance"
     },
     "R4_corners_n_above_level": {
       "kind": "exact",
@@ -1060,22 +1216,26 @@
     ],
     "R1_n_two_point_pairs": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
-      "T = t + 273 K everywhere"
+      "T = t + 273 K everywhere",
+      "iso-butane k8, k12, k15 lines counted as testable"
     ],
     "R1_n_testable": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
-      "T = t + 273 K everywhere"
+      "T = t + 273 K everywhere",
+      "iso-butane k8, k12, k15 lines counted as testable"
     ],
     "R1_n_within_z95_testable_count": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "T = t + 273 K everywhere",
       "part I Table 3 k8 read with 10^11",
-      "standard error taken as 2k/t"
+      "standard error taken as 2k/t",
+      "iso-butane k8, k12, k15 lines counted as testable"
     ],
     "R1_expected_misses": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "T = t + 273 K everywhere",
-      "band 1.645 (one-sided 95 %) for 1.96"
+      "band 1.645 (one-sided 95 %) for 1.96",
+      "iso-butane k8, k12, k15 lines counted as testable"
     ],
     "R1_eth_k1_E2pt_kcal": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
@@ -1147,6 +1307,12 @@
     "R1_eth_k8_A2pt_halfunits": [
       "T = t + 273 K everywhere",
       "part I Table 3 k8 read with 10^11"
+    ],
+    "R1_fig2_eth_k1_775": [
+      "part I Fig. 2 points read one decade low"
+    ],
+    "R1_fig2_eth_k8_775": [
+      "part I Fig. 2 points read one decade low"
     ],
     "R1_two_point_max_abs_halfunits_k2_k5_k6": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
@@ -1355,6 +1521,9 @@
       "A compared by mantissa only",
       "superposed A read one printed unit high"
     ],
+    "R3_factor_row12_used": [
+      "superposed A read one printed unit high"
+    ],
     "R3_factor_row13_Bstar": [
       "superposed A read one printed unit high"
     ],
@@ -1482,6 +1651,11 @@
       "reverse step of reaction 1 dropped",
       "plug-flow values from 4000 cells, not extrapolated"
     ],
+    "R4_X_all_rates_share_level": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped"
+    ],
     "TC_eth_X_at_Ve_1l": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "part I Table 3 k8 read with 10^11",
@@ -1580,6 +1754,96 @@
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "T = t + 273 K everywhere"
     ],
+    "R6_fig5_C2H4_row12_7e12": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "plug-flow values from 4000 cells, not extrapolated",
+      "part II Table 6 row 4 without footnote (a)"
+    ],
+    "R6_fig5_C2H4_row12_printed": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part II Table 6 row 4 without footnote (a)"
+    ],
+    "R6_fig5_C3H6_row2_ethane": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part II Table 6 row 4 without footnote (a)"
+    ],
+    "R6_fig5_C2H4_authors": [
+      "part II Fig. 5 read with its two axes swapped"
+    ],
+    "R6_fig5_C2H4_measured": [
+      "part II Fig. 5 read with its two axes swapped"
+    ],
+    "R6_fig5_C3H6_measured": [
+      "part II Fig. 5 read with its two axes swapped"
+    ],
+    "R6_fig5_printed_over_authors": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part II Fig. 5 read with its two axes swapped",
+      "part II Table 6 row 4 without footnote (a)"
+    ],
+    "R6_fig5_7e12_over_authors": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "plug-flow values from 4000 cells, not extrapolated",
+      "part II Fig. 5 read with its two axes swapped",
+      "part II Table 6 row 4 without footnote (a)"
+    ],
+    "R6_fig4_C3H6_measured_X27p8": [
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_C3H6_propane_value_X27p8": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_ethane_value_X27p8": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_measured_X50p0": [
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_C3H6_propane_value_X50p0": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_ethane_value_X50p0": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_measured_X68p2": [
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_C3H6_propane_value_X68p2": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_ethane_value_X68p2": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_measured_X75p0": [
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_C3H6_propane_value_X75p0": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_ethane_value_X75p0": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_measured_X79p7": [
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_C3H6_propane_value_X79p7": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_C3H6_ethane_value_X79p7": [
+      "R = 1.987e-3 kcal/(mol K) everywhere"
+    ],
+    "R6_fig4_measured_over_ethane_min": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_measured_over_ethane_max": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
+    "R6_fig4_propane_over_measured_max": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Fig. 4 propylene read on the ethylene axis"
+    ],
     "R4_S1_minus_level": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
       "part I Table 3 k8 read with 10^11",
@@ -1660,6 +1924,9 @@
       "T = t + 273 K everywhere",
       "share read locally (outlet r1 over ethane consumption)"
     ],
+    "V4_fig5_pymrm_vs_radau_max_rel": [
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
     "V4_pymrm_vs_radau_max_rel": [
       "plug-flow values from 4000 cells, not extrapolated"
     ],
@@ -1668,7 +1935,7 @@
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 31,
+    "recorded": 31
   }
 }

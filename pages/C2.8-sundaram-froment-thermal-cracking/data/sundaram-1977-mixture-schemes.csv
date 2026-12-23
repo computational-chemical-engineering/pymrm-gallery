@@ -1,5 +1,7 @@
 # Sundaram and Froment (1977), superposed mixture schemes as printed, read from 300 dpi renders of
 # the page images (II Table 6 row 12 exponent at 800 dpi by the plan; 13 confirmed here at 300 dpi).
+# Row 12 of II Table 6 is kept as printed; its exponent is very probably a misprint for 12 (page section R6),
+# so do not integrate the scheme with 7.0e13: the page uses 7.0e12.
 # Part I Table 7 (ethane-propane, p. 607, PDF 7); part II Table 6 (mixtures with n-butane, p. 615, PDF 7).
 # reaction is printed text (part I row 4 prints "C3H6 -> 3C2H4"). Mixture columns of II Table 6:
 # x included, - not included, (a)/(b) footnote marks; part I has no mixture columns.

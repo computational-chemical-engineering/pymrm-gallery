@@ -13,7 +13,8 @@ source:
 provenance_tier:
   tier: 2
   note: >
-    Printed superposition of the single-feed constants, with the cited source of each row; the mixture runs are not printed.
+    Printed superposition of the single-feed constants, with the cited source of each row. The mixture runs are not tabulated in the two papers;
+    feed compositions and yield curves are printed (part I Fig. 4, part II Figs 4 to 6).
 
 acquisition:
   method: table
@@ -23,7 +24,9 @@ acquisition:
     The scans' text layer drops subscripts and prints the decimal point as a gap, so each entry
     was read from the image and compared with an independent image reading in the build plan's
     equations file; the strings agree. Values are kept as printed strings (load with dtype=str),
-    so the number of printed digits is part of the data.
+    so the number of printed digits is part of the data. Part II Table 6 row 12 is kept as
+    printed (7.0 x 10^13); its exponent is very probably a misprint for 12, see section R6 of
+    the page, which integrates 7.0 x 10^12.
   operator: "Claude Opus 5.5 (assisted), reviewed by the gallery maintainers"
   date: 2026-11-29
   estimated_error: "None beyond the printed rounding (half a unit of the last printed digit)."
