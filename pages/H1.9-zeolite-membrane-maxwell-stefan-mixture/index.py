@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Maxwell–Stefan mixture diffusion in a zeolite membrane: a selectivity of 487 where the pure components predict 1.73"
-# description: "Two things break the pure-component prediction: the mixture isotherm is not multicomponent Langmuir, and the exchange coefficients are finite. Both are reproduced here, and against Bakker's and Funke's measurements the model is within 4 % on one case and 3.4x out on another the review passes over."
+# description: "Two things break the pure-component prediction: butane displaces methane from the pores, and the exchange coefficients are finite. Both are reproduced here. The model is 1.28x and 3.4x above Bakker's two methane/butane measurements, and within 4.3 % for Funke's hexane mixture but 5.7x out for Funke's pure components."
 # categories: [sec:H, struct:S9, struct:S4, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-08-03
 # ---
@@ -27,25 +27,19 @@
 # **Catalog ID:** `H1.9` · **Structures:** `S9` (multicomponent transport), `S4`
 # (1-D transient PDE) · **Tier:** T1
 #
-# A methane–butane mixture is fed to a silicalite membrane at 95 and 5 kPa.
-# Methane diffuses a hundred times faster than butane and is nineteen times more
-# abundant, so the pure-component fluxes predict that butane will come through the
-# membrane 1.73 times more selectively than methane. It comes through **487**
-# times more selectively.
-#
-# Krishna & Baur's explanation has two parts, and this page implements both: the
-# mixture isotherm is not the multicomponent Langmuir (size and configurational
-# entropy push the larger molecule out near saturation, so it needs IAST), and the
-# exchange coefficients $\eth_{ij}$ between the two sorbates are **finite**, so
-# the fast species is dragged along by the slow one. Take away the finite exchange
-# coefficients and the selectivity falls by a factor of about 40; take away the
-# entropy effects IAST carries and it stops varying with feed composition, where
-# the model that keeps them falls steeply as the butane fraction rises, and so do
-# Bakker's two measurements.
-#
-# The mixture side is where the review's experimental comparisons are, and they
-# are stated as numbers rather than drawn in a figure. Those are the only
-# measurements this page can be scored against, and they are used.
+# A silicalite membrane is fed methane at 95 kPa and n-butane at 5 kPa, for which the
+# pure-component fluxes predict a butane-over-methane permeation selectivity of 1.73.
+# **In the Maxwell–Stefan model of Krishna & Baur two effects raise that selectivity:
+# butane displaces methane from the pores, which alone gives 12, and the exchange
+# coefficient between the two sorbates is finite, so that the slow butane holds back the
+# fast methane, which brings it to 488.** Bakker measured 380 for this feed, but
+# 60 for an equimolar feed, where the model gives 203. These values hold for the
+# review's inputs: butane diffusing a hundred times slower than methane, an exchange
+# coefficient interpolated from the pure-component diffusivities, and a mixture isotherm
+# from ideal adsorbed solution theory (IAST). For n-hexane and 3-methylpentane the model
+# gives 25 for the mixture, where Funke et al. measured 24, but 7.4 for the pure
+# components, where they measured 1.3, so the agreement for the mixture does not
+# validate the inputs.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -79,8 +73,8 @@ import matplotlib.pyplot as plt
 from scipy.integrate import quad
 from scipy.optimize import brentq
 from gallery_utils import load_data, load_claims, Claims
-from model import (DSL, IAST, B_matrix, gamma_numerical, friction_solve, Membrane,
-                   selectivity, locate_peak)
+from model import (DSL, IAST, B_matrix, onsager_ratio, gamma_numerical, friction_solve,
+                   Membrane, selectivity, locate_peak)
 
 A47 = "A4.7-zeolite-micropore-maxwell-stefan"
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -117,6 +111,9 @@ T_START = time.perf_counter()
 # law, the isotherm machinery and the Kärger worked examples are `A4.7`'s and are
 # not repeated. The cut between the two cases is single-component / mixture rather
 # than micropore / membrane; the reason is under *Reuse* on both pages.
+#
+# The review states four measured mixture-membrane results as numbers in its running
+# text. Those are the only measurements this page is scored against.
 
 # %% [markdown]
 # ## The published model
@@ -235,6 +232,22 @@ T_START = time.perf_counter()
 #   eq. (17), $\eth_i=\eth_i(0)$, because that is what reproduces the
 #   single-component fluxes of Section 4.1 (`A4.7` establishes it, to 0.17 %).
 #   The sensitivity to eq. (19) instead is measured in *Validation*.
+# - *The symmetry of the exchange coefficients.* The review states that the Onsager
+#   reciprocal relations demand $\eth_{ij}=\eth_{ji}$, and eq. (43) obeys that. The
+#   derivation below gives another condition when the saturation capacities differ. It
+#   is worked out here and may well be in the literature: Kapteijn, Moulijn and Krishna
+#   (2000) treat sorbates with different saturation loadings, a paper not read here.
+#   Divided by $\rho\theta_i/RT$, eq. (42) contains the flux of $j$ in the force
+#   on $i$ with the coefficient $RT/(\rho\,\Theta_{j,\mathrm{sat}}\eth_{ij})$, and
+#   reciprocity requires the same coefficient with $i$ and $j$ exchanged:
+#   $\Theta_{j,\mathrm{sat}}\eth_{ij}=\Theta_{i,\mathrm{sat}}\eth_{ji}$. With
+#   eq. (43) the two cross coefficients differ by the capacity ratio, 1.9 for
+#   C1/nC4. The production runs keep the printed form, because it is the review's
+#   calculation; `Dij="onsager"` is an interpolation that meets the condition,
+#   $\Theta_{j,\mathrm{sat}}\eth_{ij}=(\Theta_{j,\mathrm{sat}}\eth_i)^{x_i}
+#   (\Theta_{i,\mathrm{sat}}\eth_j)^{x_j}$ with $x$ the adsorbed mole fractions,
+#   equal to eq. (43) when the capacities are equal. Its effect is measured in
+#   *Validation*.
 # - *The downstream pressure.* "Vanishing" is implemented as a fixed small
 #   fraction of the upstream partial pressures. The sensitivity to that fraction
 #   is measured, and it is small.
@@ -661,9 +674,10 @@ print(f"pressure of {Pt[k_peak]:.2g} Pa and then DECLINES as the pressure rises 
 print(f"reaching {Th[-1,1]:.3f} at {Pt[-1]:.0g} Pa while C1 climbs from "
       f"{Th[k_peak,0]:.3f} to {Th[-1,0]:.3f}.")
 print("The review describes exactly that ('increasing the total system pressure")
-print("beyond 5 MPa leads to a decline in the loading of nC4!'), and it is the")
-print("whole reason the multicomponent Langmuir cannot be used: no Langmuir")
-print("isotherm has a non-monotonic component loading.")
+print("beyond 5 MPa leads to a decline in the loading of nC4!'). No Langmuir")
+print("isotherm has a component loading that falls as the pressure rises. The fall")
+print(f"starts at {Pt[k_peak]/1e5:.0f} times the 100 kPa of the membrane feed, so it is not what makes")
+print("the membrane selective; section 3 shows what does.")
 
 # %% [markdown]
 # ### 2. The hexane isomers sorb the other way round
@@ -759,6 +773,13 @@ print(f"The mixture value is {SP_955/SP_PURE:.0f}x larger, and removing the "
       "sorbate-sorbate")
 print(f"friction alone takes it back down by a factor of "
       f"{SP_955/SP_955_INF:.1f}, to {SP_955_INF:.1f}.")
+C1_LOAD_PURE = float(C1.theta(P_C1))
+C1_LOAD_MIX = float(mix.forward(FEEDS["95-5"])[0][0])
+print(f"\nThe step from {SP_PURE} to {SP_955_INF:.1f} is the displacement of methane by butane. Without the")
+print("friction the flux of a species is its own loading times its own driving force, and")
+print(f"the methane loading at the upstream face falls from {C1_LOAD_PURE:.2f} (pure) to {C1_LOAD_MIX:.2f}")
+print(f"molecules per unit cell, while butane keeps {mix.forward(FEEDS['95-5'])[0][1]:.2f} of its pure "
+      f"{NC4.theta(P_NC4):.2f}.")
 
 # %% [markdown]
 # **The absolute fluxes need a membrane thickness, which the review never prints.**
@@ -1106,7 +1127,7 @@ def delta_shift(t_peak):
 T_PEAK_DEV = PEAKS["vignes"][0] / PRINTED["mix_peak_t_finite"] - 1
 DELTA_FOR_PEAK = delta_shift(PEAKS["vignes"][0])
 DELTA_FOR_PEAK_FINE = delta_shift(DT_ROWS[-1][1])
-print(f"\nWHAT THAT DOES TO A4.7'S RECONSTRUCTED THICKNESS. Converged, the peak")
+print(f"\nWHAT THAT DOES TO A4.7'S RECONSTRUCTED THICKNESS. At the production step the peak")
 print(f"time is {PEAKS['vignes'][0]:.4f} s against the printed "
       f"{PRINTED['mix_peak_t_finite']} s, {T_PEAK_DEV*100:+.1f} %. Since")
 print(f"t_peak scales as delta^2, closing that gap needs delta "
@@ -1125,7 +1146,11 @@ print("  * the Si96O192 unit-cell mass, hard-coded here from atomic weights and"
 print("    traceable to nothing printed in the review;")
 print(f"  * the printed {FLUX_C1:g} mmol m^-2 s^-1 that delta was inverted from, two figures;")
 print("  * the review's transient itself, which may not be the calculation")
-print("    reproduced here: it prints no delta, no grid and no time step.")
+print("    reproduced here: it prints no delta, no grid and no time step. A coarse")
+print(f"    grid there would explain the gap: the 30-cell run above peaks at "
+      f"{gv[30][0]:.3f} s,")
+print(f"    {(gv[30][0]/PRINTED['mix_peak_t_finite']-1)*100:+.1f} % from the printed time, "
+      f"with a height of {gv[30][1]:.3f} against {PRINTED['mix_peak_C1_finite']}.")
 print("Nothing on this page decides between them, and nothing was adjusted.")
 
 # %%
@@ -1194,12 +1219,15 @@ def measurement_numbers(sp955, sp5050, sp955i, sp5050i):
         out[f"bakker_{lab}_infinite_too_low"] = meas / inf
         if fin != inf:      # undefined when the two models coincide (a break row)
             out[f"bakker_{lab}_log_position"] = float(np.log(meas / inf) / np.log(fin / inf))
+    out["bakker_fall_finite"] = sp955 / sp5050
+    out["bakker_fall_infinite"] = sp955i / sp5050i
     return out
 
 
+FALL_MEASURED = MEAS["bakker_95_5"] / MEAS["bakker_50_50"]
 MN = measurement_numbers(SP_955, SP_5050, SP_955_INF, SP_5050_INF)
-print("Selectivity against MEASUREMENT. This is the only comparison on the page")
-print("that is validation rather than reproduction.\n")
+print("Selectivity against MEASUREMENT. This and the hexane comparison of section 5")
+print("are validation; everything else is reproduction.\n")
 print(f"{'feed':>7}{'measured':>10}{'finite Dij':>12}{'ratio':>8}{'infinite Dij':>14}{'ratio':>8}"
       f"{'log position':>14}")
 for lab, key, meas, fin, inf in (("95-5", "955", MEAS["bakker_95_5"], SP_955, SP_955_INF),
@@ -1216,13 +1244,49 @@ print("Both measurements lie BETWEEN the two models. 'log position' places each 
 print("a log axis from the infinite-exchange model (0) to the finite one (1): the")
 print(f"95-5 point sits at {MN['bakker_955_log_position']:.2f}, close to the finite-exchange "
       f"model, the 50-50 point at {MN['bakker_5050_log_position']:.2f}.")
-print("So the data favour finite exchange, clearly at 95-5 and less so at 50-50,")
-print("and agree quantitatively with neither model.")
+print("So the data favour finite exchange, clearly at 95-5 and less so at 50-50, and")
+print("agree quantitatively with neither model. That holds for the review's diffusivity")
+print(f"ratio D_nC4/D_C1 = {D_NC4/D_C1:g}, which it states without a source; the next cell")
+print("refits it.")
 print(f"\nThe review's own words for the 95-5 case are 'quite close', and at "
       f"{BAKKER_FIN[0]:.2f}x that is")
 print("defensible. It quotes the 50-50 measurement in the next sentence and does")
 print(f"not comment on it; there the finite-exchange model is {BAKKER_FIN[1]:.1f}x high.")
 print("Neither number is a fit: nothing in this calculation was tuned to either.")
+
+# %%
+def sp_ratio(ratio, feed, mode):
+    """S_P of the C1/nC4 membrane with D_nC4/D_C1 = ``ratio``."""
+    m = membrane(n_z=NZ_STEADY, Dij=mode, D0=[D_C1, ratio * D_C1])
+    return selectivity(m.steady(FEEDS[feed])[1], FEEDS[feed])
+
+
+def refit_infinite(measured, sp_inf):
+    """The ratio that puts the infinite-exchange S_P on ``measured`` (S_P is
+    proportional to it when D_ij is infinite)."""
+    return D_NC4 / D_C1 * measured / sp_inf
+
+
+REFIT = refit_infinite(MEAS["bakker_95_5"], SP_955_INF)
+REFIT_955, REFIT_5050 = (sp_ratio(REFIT, f, "inf") for f in ("95-5", "50-50"))
+print("THE DIFFUSIVITY RATIO REFITTED TO BAKKER'S 95-5 VALUE\n")
+print(f"{'D_nC4/D_C1':>12}{'exchange':>12}{'95-5':>9}{'50-50':>9}")
+print(f"{REFIT:12.3g}{'infinite':>12}{REFIT_955:9.0f}{REFIT_5050:9.0f}   <-- refitted")
+FIN_RATIO = {r_: (sp_ratio(r_, "95-5", "vignes"), sp_ratio(r_, "50-50", "vignes"))
+             for r_ in (1e-4, 1e-2, 1.0)}
+for r_, (a_, b_) in FIN_RATIO.items():
+    print(f"{r_:12.3g}{'eq. (43)':>12}{a_:9.0f}{b_:9.0f}")
+print(f"{'measured':>24}{MEAS['bakker_95_5']:9.0f}{MEAS['bakker_50_50']:9.0f}")
+print(f"\nWith a ratio of {REFIT:.2f} the infinite-exchange model matches the 95-5 value and is")
+print(f"{REFIT_5050/MEAS['bakker_50_50']:.1f}x the 50-50 one, closer than the "
+      f"{BAKKER_FIN[1]:.1f}x of the finite-exchange model at the")
+print("review's ratio. The finite-exchange model with eq. (43) stays above "
+      f"{min(v[0] for v in FIN_RATIO.values()):.0f} at 95-5 over")
+print("the ratios listed. So the two selectivities alone do not decide between the")
+print("models; the single-component fluxes on the same membrane would fix the ratio.")
+print(f"Neither model has the measured fall between the feeds: {FALL_MEASURED:.1f}x measured, "
+      f"{MN['bakker_fall_finite']:.1f}x with")
+print(f"finite and {MN['bakker_fall_infinite']:.1f}x with infinite exchange.")
 
 # %%
 fig, ax = plt.subplots(figsize=(6.4, 4.4))
@@ -1233,17 +1297,19 @@ ax.semilogy(p_nC4, SWEEP["inf"], "s-", lw=2.0, color="tab:orange",
             label=r"M-S, $\eth_{ij}\to\infty$ (eq. 47)")
 ax.semilogy([5.0, 50.0], [MEAS["bakker_95_5"], MEAS["bakker_50_50"]], "k*",
             ms=15, label="Bakker, measured")
-ax.axhline(SP_PURE, color="tab:green", lw=1.3, ls="--",
-           label=f"pure-component expectation, {SP_PURE}")
+yp_ = np.linspace(0.01, 0.95, 60)       # nC4 fraction of the feed, eq. (12) for each species
+ax.semilogy(100 * yp_, [D_NC4 * NC4.psi(y_ * 1e5) / (D_C1 * C1.psi((1 - y_) * 1e5))
+                        * (1 - y_) / y_ for y_ in yp_], color="tab:green", lw=1.3, ls="--",
+            label="pure components, eq. (12)")
 ax.set(xlabel="upstream nC4 partial pressure (kPa), total 100 kPa",
        ylabel=r"permeation selectivity $S_P$ (eq. 60)",
-       title="nC4/C1 across MFI at 300 K")
-ax.legend(fontsize=8); fig.tight_layout(); plt.show()
-print("Every curve here is a prediction from pure-component data alone. The two")
+       ylim=(0.01, 1.5e3), title="nC4/C1 across MFI at 300 K")
+ax.legend(fontsize=8, loc="lower left"); fig.tight_layout(); plt.show()
+print("Every curve here is computed from pure-component inputs alone. The two")
 print("stars are the only measured points the review states as numbers.")
 
 # %% [markdown]
-# ### 5. The hexane isomers, and the review's best experimental case
+# ### 5. The hexane isomers, against Funke's two measurements
 #
 # Section 4.3 is the separation the entropy effect was found for. The review takes
 # $\eth_{n\mathrm{C6}}=5\,\eth_{3\mathrm{MP}}$ after Cavalcante & Ruthven, prints
@@ -1320,11 +1386,33 @@ print(f"\nAGAINST MEASUREMENT. At the {Ps[k15]/1e3:.0f} kPa upstream pressure of
 print(f"   computed S_P (M-S with finite exchange, IAST) : {SP_15:.2f}")
 print(f"   measured by Funke et al.                     : {FUNKE:.1f}   ({(SP_15/FUNKE-1)*100:+.1f} %)")
 print(f"   measured by Funke et al. on PURE components  : {FUNKE_PURE}")
-print(f"\nThe mixture is {FUNKE/FUNKE_PURE:.0f}x more selective than the pure components in the")
-print(f"measurement and {SP_15/FUNKE_PURE:.0f}x in the model, and the model was given nothing but")
-print("pure-component isotherm fits and one diffusivity ratio. This is the best")
-print("experimental agreement in the review's mixture sections and, unlike")
-print("Bakker's methane-butane pair, it is quantitative.")
+
+
+def funke_pure_numbers(ratio, sp_mix, p_i=0.5 * 15e3):
+    """The model's own pure-component selectivity at ``p_i`` each (eq. 12), its
+    mixture enhancement, and the diffusivity ratio that would give Funke's 1.3."""
+    psi_ratio = float(NC6.psi(p_i) / MP3.psi(p_i))
+    return dict(funke_pure_model=ratio * psi_ratio,
+                funke_pure_model_over_measured=ratio * psi_ratio / FUNKE_PURE,
+                funke_enhancement_model=sp_mix / (ratio * psi_ratio),
+                funke_ratio_for_pure=FUNKE_PURE / psi_ratio)
+
+
+FP = funke_pure_numbers(D_RATIO, SP_15)
+SP_15_PURE_RATIO = sp_hex(15e3, ratio=FP["funke_ratio_for_pure"])[0]
+print(f"   the model's own PURE-component value, eq. (12): {FP['funke_pure_model']:.2f}   "
+      f"({FP['funke_pure_model_over_measured']:.1f}x the measured one)")
+print(f"\nThe measured mixture is {FUNKE/FUNKE_PURE:.0f}x more selective than the measured pure components.")
+print("The model does not reproduce that: with the same isotherms and diffusivity ratio")
+print(f"its pure-component selectivity is {FP['funke_pure_model']:.1f}, so its mixture enhancement is only "
+      f"{FP['funke_enhancement_model']:.1f}x.")
+print(f"A diffusivity ratio of {FP['funke_ratio_for_pure']:.2f} in place of {D_RATIO:g} gives the measured "
+      f"{FUNKE_PURE}, and then the")
+print(f"mixture value is {SP_15_PURE_RATIO:.1f} against the measured {FUNKE:g}. With these isotherms and eq. (43)")
+print("no single ratio reproduces both of Funke's numbers, so the agreement for the")
+print("mixture does not validate the parameters. (7.5 kPa of each is taken for the pure")
+print("runs; the review does not restate their pressure. At 15 kPa each the model gives "
+      f"{D_RATIO*NC6.psi(15e3)/MP3.psi(15e3):.2f}.)")
 
 # %% [markdown]
 # **Nothing was fitted, but three things were *chosen*, and the agreement means
@@ -1501,6 +1589,11 @@ print("   the occupancies are independent of their common value and Theta_sat")
 print("   cancels out of the flux ratio, checked below) but the second does. The")
 print("   Table 1 site-A affinities are used here and the counterfactual is")
 print("   reported as UNREPRODUCED rather than tuned until it lands on 800.")
+m_l = membrane(n_z=30, iso_model="langmuir")
+LANG_TABLE1 = selectivity(m_l.steady(FEEDS["95-5"])[1], FEEDS["95-5"])
+print(f"\n   At the 95-5 feed the multicomponent Langmuir OVERSTATES the selectivity:")
+print(f"   {LANG[0]:.0f} with equal capacities and {LANG_TABLE1:.0f} with those of Table 1, against "
+      f"{SP_955:.0f} with IAST.")
 
 
 def langmuir_capacity_check(cap_a, cap_b):
@@ -1514,18 +1607,21 @@ LC_A, LC_B, LANG_CAP_DEV = langmuir_capacity_check(4.0, 4.0)
 print(f"\n   (Theta_sat = 4 vs 19 at 50-50: {LC_A:.3f} vs {LC_B:.3f}, (here {LANG_CAP_DEV:.0e}) apart)")
 
 # %% [markdown]
-# **The review's conclusion 9 goes the other way for zeolite 4A**, and it is
-# quoted here rather than paraphrased into agreement. Section 4.4 compares both
-# implementations against Habgood's measured N₂/CH₄ uptake in 4A and finds that
-# "the M–S model, assuming $\eth_{ij}\to\infty$, does a very good job", concluding
-# that diffusion of N₂ and CH₄ in 4A "is essentially free from vacancy correlation
-# effects". The physical reason the review gives is topological: in 4A the
-# intracage hopping is fast and is not the limiting step, whereas in MFI the
-# exchange happens at the channel intersections and is not fast.
+# **Zeolite 4A goes the other way.** Section 4.4 compares both implementations
+# against Habgood's measured N₂/CH₄ uptake in 4A and finds that the M–S model with
+# $\eth_{ij}\to\infty$ "does a very good job", concluding that diffusion of N₂ and
+# CH₄ in 4A "is essentially free from vacancy correlation effects". The reason the
+# review gives is that intracage hopping is not a limiting factor in 4A.
 #
-# So the finding is not "finite $\eth_{ij}$ is right". It is that **$\eth_{ij}$ is
-# a property of the host topology, and MFI and 4A land at opposite limits of it**.
-# That case cannot be reproduced here: its only validation is Figs. 32–34, and the
+# So the finding is not "finite $\eth_{ij}$ is right", and it is not a rule about
+# cages either. FAU is also a cage structure, and for CH₄/CF₄ in FAU the review
+# finds (Section 3.3) that predictions with infinite $\eth_{ij}$ are "much worse"
+# than with finite ones when both are set against molecular dynamics. **Whether
+# the exchange is finite has to be established per host and mixture**: in the
+# review MFI and FAU need finite values and 4A does not, and its conclusion 9 says
+# that further simulations are needed to obtain guidelines for deciding this in
+# advance.
+# The 4A case cannot be reproduced here: its only validation is Figs. 32–34, and the
 # review prints no numerical result for it. It is scoped out for exactly the reason
 # the rest of Sections 4.4–4.7 are.
 #
@@ -1674,6 +1770,23 @@ print("       of the IAST solve: a wrong surface potential breaks it. The second
 print("       says the theorem does not apply to this system, which is the whole")
 print("       reason IAST is needed.")
 
+
+def equal_capacity_gap(second_site):
+    """C1 loading by eq. (39) over that by IAST at 95 + 5 kPa for two isotherms of equal
+    total capacity (19); ``second_site`` False makes both single-site."""
+    ea = DSL(C1.bA, C1.tA, C1.bB, C1.tB) if second_site else DSL(C1.bA, C1.Th_sat)
+    eb = DSL(NC4.bA, 17.0, NC4.bB, 2.0) if second_site else DSL(NC4.bA, C1.Th_sat)
+    T = IAST([ea, eb]).forward(FEEDS["95-5"])[0]
+    den = 1 + ea.bA * P_C1 + eb.bA * P_NC4
+    return float(ea.Th_sat * ea.bA * P_C1 / den / T[0])
+
+
+DUAL_GAP = equal_capacity_gap(True)
+print("\n       Equal capacities are enough only for SINGLE-SITE isotherms. With C1's")
+print("       dual-site row and a dual-site nC4 of the same total capacity (17 + 2 sites,")
+print(f"       Table 1 affinities), eq. (39) with the site-A affinities gives {DUAL_GAP:.1f}x the C1")
+print("       loading of IAST at 95 + 5 kPa.")
+
 # %%
 print("2. [Gamma] and [B], each by two routes that share no code\n")
 TS_V = np.array([C1.Th_sat, NC4.Th_sat])
@@ -1737,7 +1850,7 @@ print(f"   Results, where the n = 1 SOLVER is run against the closed-form")
 print(f"   eq. (12) integral: {COLLAPSE_1:.1e}.")
 
 # %%
-print("3. Discretisation, the solver, and the two modelling choices the review leaves open\n")
+print("3. Discretisation, the solver, and the modelling choices\n")
 GRID = []
 for nz in (20, 40, 80, 160):
     m = membrane(n_z=nz)
@@ -1833,6 +1946,26 @@ print("   reproduces the printed selectivity and the one A4.7 established for th
 print("   single components, so it is the production choice; the review does")
 print("   not say so, and the other readings are not far off either.")
 
+print("\n   Onsager reciprocity (see Parameters). M_12/M_21 of the matrix in")
+print("   N_i = -sum_j M_ij grad(mu_j), which must be 1, at theta = (0.05, 0.85):")
+TH_ONS, D_ONS = np.array([0.05, 0.85]), np.array([D_C1, D_NC4])
+ONS_RATIO = onsager_ratio(TH_ONS, D_ONS, TS_V)
+ONS_CONSISTENT = abs(onsager_ratio(TH_ONS, D_ONS, TS_V, "onsager") - 1)
+print(f"      eq. (43), D_ij = D_ji              : {ONS_RATIO:.4f} (the capacity ratio "
+      f"{C1.Th_sat:.0f}/{NC4.Th_sat:.0f})")
+print(f"      the reciprocal interpolation       : 1 to (here {ONS_CONSISTENT:.0e})")
+RECIP = {f: selectivity(membrane(n_z=NZ_STEADY, Dij="onsager").steady(p_)[1], p_)
+         for f, p_ in FEEDS.items()}
+m_h = hex_membrane(Dij="onsager")
+RECIP_HEX = 1 / selectivity(m_h.steady(np.array([7.5e3, 7.5e3]))[1], np.array([7.5e3, 7.5e3]))
+print(f"\n   {'S_P':>28}{'eq. (43)':>10}{'reciprocal':>12}{'measured':>10}{'ratios to measured':>22}")
+for lab, a_, b_, c_ in (("C1/nC4, 95-5", SP_955, RECIP["95-5"], MEAS["bakker_95_5"]),
+                        ("C1/nC4, 50-50", SP_5050, RECIP["50-50"], MEAS["bakker_50_50"]),
+                        ("nC6/3MP, 15 kPa", SP_15, RECIP_HEX, FUNKE)):
+    print(f"   {lab:>28}{a_:10.1f}{b_:12.1f}{c_:10.0f}{a_/c_:13.2f} {b_/c_:8.2f}")
+print("   The choice moves the 95-5 value from above the measurement to below it and takes")
+print("   away most of Funke's deviation. The 50-50 disagreement gets smaller but remains.")
+
 # %%
 print("4. Summary of every printed target\n")
 
@@ -1899,9 +2032,11 @@ print("\nThree further targets are reported separately, each for a stated reason
 print(f"  * the peak TIME, {T_PEAK_DEV*100:+.1f} %, AND IT IS THE ONE REAL DISAGREEMENT ON THIS")
 print("    PAGE. It is the only quantity here that carries the reconstructed")
 print(f"    membrane thickness at all, and it carries it as delta^2: closing the")
-print(f"    gap needs delta {DELTA_FOR_PEAK*100:+.1f} %. Grid ({T_GRID_ERR*100:.2f} %) and step "
+print(f"    gap needs delta {DELTA_FOR_PEAK*100:+.1f} % ({DELTA_FOR_PEAK_FINE*100:+.1f} % at the "
+      "finest step tried).")
+print(f"    Grid ({T_GRID_ERR*100:.2f} %) and step "
       f"({DT_TIME_SHIFT*100:.2f} %) refinement")
-print("    both move it the wrong way, so it is not a resolution artefact. Left")
+print("    both move it the wrong way, so this page's resolution does not cause it. Left")
 print("    open, and the candidates are listed where it is computed.")
 print(f"  * the Henry-limit sorption selectivity, {(S_HENRY/S_PRINTED-1)*100:+.1f} %. Established "
       "above to")
@@ -1923,19 +2058,14 @@ print("\n5. VALIDATION against measurement: the four tier-2 numbers\n")
 print(f"{'measurement':>28}{'measured':>10}{'this page':>12}{'model/measured':>17}")
 VAL_ROWS = [("Bakker, 95-5 C1/nC4", MEAS["bakker_95_5"], SP_955),
             ("Bakker, 50-50 C1/nC4", MEAS["bakker_50_50"], SP_5050),
-            ("Funke, nC6/3MP at 15 kPa", MEAS["funke_mixture"], SP_15)]
+            ("Funke, nC6/3MP at 15 kPa", MEAS["funke_mixture"], SP_15),
+            ("Funke, pure components", MEAS["funke_pure"], FP["funke_pure_model"])]
 for lab, meas, comp in VAL_ROWS:
-    print(f"{lab:>28}{meas:10.0f}{comp:12.2f}{comp/meas:17.2f}")
-print(f"{'Funke, pure components':>28}{MEAS['funke_pure']:10.1f}"
-      f"{SP_PURE:12.2f}{SP_PURE/MEAS['funke_pure']:17.2f}")
-FUNKE_DEV = abs(SP_15 / MEAS["funke_mixture"] - 1)
-BAKKER_WORST = max(abs(c / m_ - 1) for _, m_, c in VAL_ROWS[:2])
-print(f"\nThe last row is a DIFFERENT system's pure-component selectivity ({SP_PURE}, C1/nC4)")
-print(f"set beside Funke's ({MEAS['funke_pure']}, nC6/3MP): both are near unity and both are")
-print("what the mixture calculation has to beat, but they are not the same")
-print("quantity and are not scored against each other.")
-print(f"\nBest agreement with measurement: {FUNKE_DEV*100:.0f} % (Funke). Worst: "
-      f"{BAKKER_WORST*100:.0f} % (Bakker, 50-50).")
+    print(f"{lab:>28}{meas:10.3g}{comp:12.2f}{comp/meas:17.2f}")
+VAL_RATIOS = [c / m_ for _, m_, c in VAL_ROWS]
+print(f"\nBest agreement with measurement: {(VAL_RATIOS[2]-1)*100:+.1f} % (Funke, mixture). Worst: "
+      f"{max(VAL_RATIOS):.1f}x")
+print("(Funke, pure components, with the same isotherms and diffusivity ratio).")
 
 # %%
 print("PRINTED DEFECTS FOUND ON THE MIXTURE SIDE. Neither is repaired silently")
@@ -1948,10 +2078,11 @@ print("  is genuinely ambiguous and no defect follows). These two involve only")
 print("  subscripts, which the dump reproduces reliably.\n")
 print("  * eq. (37) is printed as 'L_ij = L_ij; i,j = 1,2,...n (i != j)' in the")
 print("    sentence stating that the Onsager reciprocal relations demand [L] be")
-print("    SYMMETRIC. The relation is L_ij = L_ji; as printed it is a tautology")
-print("    and says nothing. Nothing on this page uses eq. (37): the Onsager")
-print("    matrix is never formed, because eq. (45) goes straight from [B] and")
-print("    [Gamma] to the fluxes.")
+print("    SYMMETRIC. L_ij = L_ji is meant; as printed it is a tautology and says")
+print("    nothing. (With the factor Theta_sat written separately, as in eq. (36), the")
+print("    matrix that reciprocity makes symmetric is Theta_i,sat L_ij; see Parameters.)")
+print("    The solves do not use eq. (37): eq. (45) goes straight from [B] and [Gamma]")
+print("    to the fluxes.")
 print("  * the caption of Fig. 21 prints 'Theta_1,sat = 22 and Theta_1,sat = 13';")
 print("    the second subscript must be 2. This is NOT a repair by inference:")
 print("    the running text of Section 3.4 gives the same pair correctly as")
@@ -2018,6 +2149,8 @@ C.value("SP_5050_finite_rel_dev", SP_5050 / PRINTED["mix_SP_5050_finite"] - 1, r
 C.value("SP_5050_infinite_rel_dev", SP_5050_INF / PRINTED["mix_SP_5050_inf"] - 1, rtol=0.01)
 C.value("exchange_factor_955", SP_955 / SP_955_INF, rtol=1e-4)
 C.value("mixture_over_pure_955", SP_955 / SP_PURE, rtol=1e-4)
+C.value("C1_loading_pure_upstream", C1_LOAD_PURE, rtol=1e-6)
+C.value("C1_loading_mixture_upstream", C1_LOAD_MIX, rtol=1e-6)
 C.exact("production_solves_continued", N_CONTINUED)
 C.bound("steady_flux_spread_max", max(s for _, _, s, _ in STEADY_LOG), max=1e-9,
         basis="tolerance", note="div N = 0 on every steady solve; newton tol 1e-9 in ln Theta")
@@ -2043,6 +2176,8 @@ C.value("peak_flux_infinite_rel_dev", PEAKS["inf"][1] / PRINTED["mix_peak_C1_inf
         rtol=0.01)
 C.value("peak_time_rel_dev", T_PEAK_DEV, rtol=1e-3)
 C.value("peak_time_shortfall", -T_PEAK_DEV, rtol=1e-3)
+C.value("peak_time_shortfall_at_finest_dt", 1 - DT_ROWS[-1][1] / PRINTED["mix_peak_t_finite"],
+        rtol=1e-3)
 C.value("worst_steady_target_rel_dev", WORST_CORE, rtol=0.01)
 C.count("steady_targets_within_printed_rounding", INSIDE, 1.0, min_margin=0.05, above=False,
         note="|computed - printed| in half-units of the last printed digit")
@@ -2082,6 +2217,12 @@ C.value("peak_time_err_nz30_vs_richardson", abs(gv[30][0] / T_RICH - 1), rtol=0.
 # section 4: measurement
 for k, v in MN.items():
     C.value(k, v, rtol=1e-4)
+C.value("bakker_fall_measured", FALL_MEASURED, rtol=1e-9)
+C.value("D_ratio_nC4_C1", D_NC4 / D_C1, rtol=1e-9)
+C.value("refit_ratio_infinite", REFIT, rtol=1e-4,
+        note="D_nC4/D_C1 at which the infinite-exchange model gives the measured 95-5 value")
+C.value("refit_SP_955_infinite", REFIT_955, rtol=1e-4)
+C.value("refit_SP_5050_infinite", REFIT_5050, rtol=1e-4)
 # section 5: hexanes
 C.value("SP_hexane_66kPa", SP_66, rtol=1e-5)
 C.value("SP_hexane_66kPa_rel_dev", SP_66 / PRINTED["hex_SP_nC6_3MP"] - 1, rtol=0.05)
@@ -2091,12 +2232,18 @@ C.value("hex_SP10_crossing_kPa", P_SP10 / 1e3, rtol=1e-5)
 C.value("SP_funke_15kPa", SP_15, rtol=1e-5)
 C.value("funke_mixture_rel_dev", SP_15 / FUNKE - 1, rtol=1e-3)
 C.value("funke_choice_spread", FUNKE_CHOICE_SPREAD, rtol=1e-4)
+for k, v in FP.items():
+    C.value(k, v, rtol=1e-4)
+C.value("funke_enhancement_measured", FUNKE / FUNKE_PURE, rtol=1e-9)
+C.value("SP_funke_at_pure_ratio", SP_15_PURE_RATIO, rtol=1e-4)
 C.bound("funke_direct_vs_sweep", FUNKE_DIRECT_VS_SWEEP, max=1e-8, basis="tolerance",
         note="direct solve against the warm-started sweep, newton tol 1e-9")
 C.value("hex_3MP_DMB_binary", SP_BIN, rtol=1e-4)
 C.value("hex_3MP_DMB_ternary", SP_TERN, rtol=1e-4)
 # section 6 and 7
 C.value("langmuir_SP_mean", LANG_MEAN, rtol=1e-4)
+C.value("langmuir_SP_955_equal_capacities", LANG[0], rtol=1e-4)
+C.value("langmuir_SP_955_table1_capacities", LANG_TABLE1, rtol=1e-4)
 C.value("langmuir_SP_over_printed", LANG_MEAN / PRINTED["mix_SP_langmuir"], rtol=1e-4)
 C.value("langmuir_composition_spread", LANG_SPREAD, rtol=1e-4)
 C.value("iast_composition_spread", IAST_SPREAD, rtol=1e-4)
@@ -2112,6 +2259,7 @@ C.bound("surface_potential_vs_quadrature", PSI_QUAD, max=1e-9, basis="tolerance"
 C.bound("iast_vs_langmuir_equal_capacities", IAST_LANGMUIR, max=1e-11, basis="tolerance",
         note="a theorem, reached through the IAST solve")
 C.value("iast_vs_langmuir_unequal_capacities", IAST_UNEQUAL, rtol=1e-4)
+C.value("dual_site_equal_capacity_C1_gap", DUAL_GAP, rtol=1e-6)
 C.bound("gamma_two_routes", GAMMA_TWO_ROUTES, max=1e-5, basis="chosen",
         note="central differences with h = 1e-5 on a solve converged to round-off")
 C.bound("friction_system_two_routes", FRICTION_TWO_ROUTES, max=1e-10, basis="tolerance",
@@ -2138,6 +2286,12 @@ C.value("printed_sorp_Theta_plateau", PRINTED["sorp_Theta_plateau"], rtol=1e-9)
 C.value("printed_hex_P_theta4_kPa", PRINTED["hex_P_theta4"] / 1e3, rtol=1e-9)
 C.value("printed_hex_P_SP10_kPa", PRINTED["hex_P_SP10"] / 1e3, rtol=1e-9)
 C.value("loading_dependence_spread", DEP_SPREAD, rtol=1e-4)
+C.value("onsager_ratio_eq43", ONS_RATIO, rtol=1e-9)
+C.bound("onsager_ratio_reciprocal_gap", ONS_CONSISTENT, max=1e-12, basis="tolerance",
+        note="reciprocity of the Dij='onsager' interpolation, round-off")
+C.value("SP_955_reciprocal", RECIP["95-5"], rtol=1e-4)
+C.value("SP_5050_reciprocal", RECIP["50-50"], rtol=1e-4)
+C.value("SP_funke_reciprocal", RECIP_HEX, rtol=1e-4)
 print(f"{len(C.metrics)} claims registered")
 
 # %% [markdown]
@@ -2190,6 +2344,11 @@ brk(row, "a47_flux_ratio_dev", abs(BASE_RATIO / (A1["flux_C1"] / A1["flux_nC4"])
 brk(row, "a47_flux_ratio_vs_committed",
     abs(BASE_RATIO / (A1["flux_C1"] / A1["flux_nC4"]) - 1 - A47_COMMITTED))
 brk(row, "mixture_over_pure_955", SP_955 / A1["sp_pure"])
+brk("data files read one row off", "bakker_fall_measured", M1["bakker_95_5"] / M1["bakker_50_50"])
+brk("data files read one row off", "refit_ratio_infinite",
+    refit_infinite(M1["bakker_95_5"], SP_955_INF))
+brk("data files read one row off", "funke_enhancement_measured",
+    M1["funke_mixture"] / M1["funke_pure"])
 
 
 def steady_claims(runs, jp=None):
@@ -2244,6 +2403,22 @@ for row, kw, pure_kw in [
 brk("eq. (60) read as printed: x (p20/p10), not /", "SP_955_finite",
     SP_955 * (P_NC4 / P_C1) ** 2)
 
+brk("the two M-S diffusivities swapped", "D_ratio_nC4_C1", D_C1 / D_NC4)
+
+# the diffusivity ratio, the capacities and the reciprocal form
+row = "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+brk(row, "refit_SP_955_infinite", sp_ratio(REFIT, "95-5", "vignes"))
+brk(row, "refit_SP_5050_infinite", sp_ratio(REFIT, "50-50", "vignes"))
+row = "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+brk(row, "SP_955_reciprocal", SP_955)
+brk(row, "SP_5050_reciprocal", SP_5050)
+brk(row, "SP_funke_reciprocal", SP_15)
+brk(row, "onsager_ratio_reciprocal_gap", abs(onsager_ratio(TH_ONS, D_ONS, TS_V) - 1))
+brk("the reciprocal interpolation in place of eq. (43)", "onsager_ratio_eq43",
+    onsager_ratio(TH_ONS, D_ONS, TS_V, "onsager"))
+brk("the dual-site isotherms replaced by single-site ones", "dual_site_equal_capacity_C1_gap",
+    equal_capacity_gap(False))
+
 # the solver
 row = "continuation ending at half the feed pressures"
 brk(row, "continuation_path_dev", path_dev(0.5)[0])
@@ -2282,8 +2457,10 @@ brk(row, "henry_widest_escape_flux_dev", wb)
 LB = langmuir_sweep(scale_bA_nc4=0.1)
 brk(row, "langmuir_SP_mean", float(np.mean(LB)))
 brk(row, "langmuir_SP_over_printed", float(np.mean(LB)) / PRINTED["mix_SP_langmuir"])
+brk(row, "langmuir_SP_955_equal_capacities", LB[0])
 row = "Table 1: C1 b_A read 10 % high"
 C1b = iso("C1", "Table 1", scale_bA=1.1)
+brk(row, "C1_loading_pure_upstream", float(C1b.theta(P_C1)))
 brk(row, "theta_mix_at_S2200", sorption_numbers(C1b, NC4)["theta_mix_at_S2200"])
 tb, wb = escape_range(henry_escapes(C1b, NC4))
 brk(row, "henry_tightest_escape_flux_dev", tb)
@@ -2292,6 +2469,7 @@ row = "IAST replaced by the multicomponent Langmuir (eq. 39)"
 mL = membrane(iso_model="langmuir")
 ThL = mL.load(Pt[:, None] * Y)
 kL = int(np.argmax(ThL[:, 1]))
+brk(row, "C1_loading_mixture_upstream", float(mL.load(FEEDS["95-5"])[0][0]))
 brk(row, "nc4_loading_drop_to_1e8", float(ThL[kL, 1] - ThL[-1, 1]))
 row = "IAST forward at 1e-3 Pa with C1's second site dropped"
 mix_b = IAST([DSL(C1.bA, C1.tA), NC4])
@@ -2313,6 +2491,13 @@ brk(row, "hex_SP10_crossing_kPa", sp10_crossing(ratio=4.0) / 1e3)
 sp15b = SENS[4][1]
 brk(row, "SP_funke_15kPa", sp15b)
 brk(row, "funke_mixture_rel_dev", sp15b / FUNKE - 1)
+FPb = funke_pure_numbers(4.0, sp15b)
+for k in ("funke_pure_model", "funke_pure_model_over_measured", "funke_enhancement_model"):
+    brk(row, k, FPb[k])
+row = "15 kPa of each hexane instead of 15 kPa total"
+r15 = funke_pure_numbers(D_RATIO, SP_15, p_i=15e3)["funke_ratio_for_pure"]
+brk(row, "funke_ratio_for_pure", r15)
+brk(row, "SP_funke_at_pure_ratio", sp_hex(30e3, ratio=r15)[0])
 row = "the 15-kPa-each reading computed at 15 kPa total"
 brk(row, "funke_choice_spread", choice_spread([SENS[0][1]] + [s for _, s, _ in SENS[2:]]
                                               + [SENS[0][1]]))
@@ -2327,6 +2512,8 @@ brk(row, "hex_3MP_DMB_ternary", st)
 # counterfactual rows
 row = "Langmuir counterfactual with the Table 1 capacities (unequal)"
 brk(row, "langmuir_capacity_independence", langmuir_capacity_check(C1.Th_sat, NC4.Th_sat)[2])
+row = "Langmuir with equal capacities in place of Table 1's"
+brk(row, "langmuir_SP_955_table1_capacities", LANG[0])
 row = "counterfactual run with the Table 1 isotherms through IAST"
 brk(row, "langmuir_composition_spread", IAST_SPREAD)
 row = "exchange coefficients removed (eq. 47) in the composition sweep"
@@ -2407,6 +2594,7 @@ dtb = dt_numbers(DT_ROWS[1], DT_ROWS[2], DT_ROWS[0])
 for k, v in dtb.items():
     brk(row, k, v)
 brk(row, "delta_shift_at_finest_dt", delta_shift(DT_ROWS[1][1]))
+brk(row, "peak_time_shortfall_at_finest_dt", 1 - DT_ROWS[1][1] / PRINTED["mix_peak_t_finite"])
 row = "front read at the peak output instead"
 brk(row, "front_jump_worst", FRONT_PK)
 brk(row, "front_jump_steady", FRONT_PK)
@@ -2441,6 +2629,8 @@ print("\nUncaught pairs are listed with 'no', and each has a reason:")
 print("  * the two exchange-coefficient rows (eq. 47 forced, eq. 43 exponents swapped)")
 print("    change only the finite-exchange runs; the infinite-exchange claims do not")
 print("    move, an exact invariance (eq. 47 contains no D_ij);")
+print("  * with infinite exchange S_P is proportional to the diffusivity ratio, so swapping")
+print("    the two diffusivities leaves its fall between the feeds unchanged;")
 print("  * taking the largest sample instead of the parabola vertex moves the finite-")
 print("    exchange peak height by less than its 1e-4 tolerance (the curve is flat at")
 print("    its top) while moving the peak time, which the row is aimed at;")
@@ -2451,7 +2641,7 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # %% [markdown]
 # ## What pymrm adds
 #
-# The review's mixture results are reproduced, not improved on. Six things here
+# The review's mixture results are reproduced, not improved on. Seven things here
 # are not in it.
 #
 # **1. The review's mixture calculations are checked against measurement in the
@@ -2462,16 +2652,21 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # sentence and does not comment on. The infinite-exchange model is 31× and 11× too
 # *low*. Both measurements lie between the two models, nearer the finite-exchange
 # one on a log axis (0.93 and 0.66 of the way from the infinite-exchange model), so
-# the data favour finite exchange while agreeing quantitatively with neither.
-# Funke's hexane-isomer case is different and better: 25.0 computed against 24
-# measured, +4.3 %, with nothing fitted. **That is the only quantitative
-# validation against measurement in the review's mixture sections**, and this page
-# is where it is scored, with its error budget printed beside it, because "nothing
-# fitted" is not "nothing chosen". The review's one sentence about Funke's run
-# fixes neither the feed composition nor whether its 15 kPa is a total or a
-# per-component pressure, and the diffusivity ratio of 5 comes from a third paper
-# that was not consulted. All three readings are swept at the point of comparison,
-# and the alternatives span a 1.57× band against a +4.3 % agreement.
+# at the review's diffusivity ratio of 0.01, which it states without a source, the
+# data favour finite exchange while agreeing quantitatively with neither. With that
+# ratio refitted to 0.31, infinite exchange gives 380 and 167, closer to both
+# measurements, so the two selectivities alone do not decide between the models.
+# Both models miss the measured 6.3-fold fall between the two feeds (2.4-fold and
+# 2.3-fold). Funke's hexane-isomer mixture comes out at 25.0 against 24 measured,
+# +4.3 %, with nothing fitted: **the closest agreement with a measured selectivity
+# in the sections used here. It does not validate the parameters**, because the same
+# model gives 7.4 for the pure-component selectivity that Funke measured as 1.3. A
+# diffusivity ratio of 0.88 in place of 5 gives that 1.3, and then the mixture value
+# is 8.1. "Nothing fitted" is not "nothing chosen" either: the review's one sentence
+# about Funke's run fixes neither the feed composition nor whether its 15 kPa is a
+# total or a per-component pressure, and the diffusivity ratio comes from a third
+# paper that was not consulted. All three readings are swept at the point of
+# comparison, and the alternatives span a 1.57× band.
 #
 # **2. The Henry-limit sorption selectivity of 2200 does not follow from Table 1,
 # and the obvious explanation is excluded.** The dual-site Henry coefficients give
@@ -2489,15 +2684,16 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # against 1.9 decades afterwards.
 #
 # **3. `A4.7`'s reconstructed membrane thickness is tested on the one power of
-# $\delta$ that this page actually carries, and it misses by about 10 %.** The
+# $\delta$ that this page actually carries, and it misses by 10 % or more.** The
 # four *mixture* fluxes do not test it: $\delta$, $\rho_{\rm MFI}$, the unit-cell
 # mass and Avogadro's number cancel identically out of all four, and swinging the
 # framework density over a factor of four leaves every one of them unchanged. The
 # transient peak *time* is the only quantity here that carries $\delta$, as
 # $\delta^2$. Refined under the transient, which carries a self-sharpening butane
-# front that the steady profile does not, it lands 9.8 % below the printed 0.73 s,
-# and both further grid and step refinement move it further away. Closing that
-# needs $\delta$ 5.3 % larger than 40 µm, which nothing else on this page forbids,
+# front that the steady profile does not, it lands 9.8 % below the printed 0.73 s at
+# the production time step and 11.7 % below at the finest step tried, and grid
+# refinement moves it further away too. Closing that
+# needs $\delta$ 5.3 % to 6.4 % larger than 40 µm, which nothing else on this page forbids,
 # precisely because nothing else on this page contains $\delta$. It is reported as
 # an open tension with its four candidate homes named, not as a reconciliation.
 # The two peak **heights** sit 1.2 % and 1.8 % above the printed values on the
@@ -2508,7 +2704,9 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # saturation capacities does keep $S_P$ nearly independent of upstream
 # composition, within a factor of 1.024 over feeds running from 95 % down to 5 % methane,
 # where IAST spans a factor of 3.2 over exactly the same five feeds; that is the
-# review's argument for IAST. Its printed *value* of 800 is not reproduced: the
+# review's argument for IAST. The Langmuir also overstates the selectivity at the
+# 95–5 feed: 1652 with equal capacities and 870 with those of Table 1, against 488
+# with IAST. Its printed *value* of 800 is not reproduced: the
 # computation gives about 1682, and the review does not say which affinity it used
 # once the dual-site fit is collapsed to a single site. The same separation applies
 # to the hexane thresholds: "$\Theta_{\rm mix}>4$ above 1 kPa" is true but loose by
@@ -2530,11 +2728,21 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # reported.
 #
 # **6. The review's own counter-example is carried, not quietly dropped.** MFI
-# needs finite exchange coefficients; the review's conclusion for zeolite 4A is
-# the opposite, that Habgood's N₂/CH₄ uptake is better described by
-# $\eth_{ij}\to\infty$ because intracage hopping there is fast. The finding is not
-# that finite $\eth_{ij}$ wins; it is that $\eth_{ij}$ is a property of the host
-# topology and these two hosts sit at opposite limits.
+# needs finite exchange coefficients, and so does FAU for CH₄/CF₄; for zeolite 4A
+# the review concludes the opposite, that Habgood's N₂/CH₄ uptake is better
+# described by $\eth_{ij}\to\infty$. The finding is not that finite $\eth_{ij}$
+# wins; it is that the limit has to be established per host and mixture.
+#
+# **7. The exchange coefficients are checked against Onsager reciprocity.** The
+# review takes $\eth_{ij}=\eth_{ji}$. With different saturation capacities
+# reciprocity requires
+# $\Theta_{j,\mathrm{sat}}\eth_{ij}=\Theta_{i,\mathrm{sat}}\eth_{ji}$ instead
+# (derived under *Parameters*, not claimed as new); the printed form is off by a
+# factor 1.9 for C1/nC4. An interpolation that meets the condition gives 341 and
+# 151 for Bakker's two feeds and 24.1 for Funke's mixture, against 488, 203 and
+# 25.0. This choice alone moves the 95–5 value from above the measured 380 to below
+# it and takes away most of the +4.3 %; at 50–50 the model stays well above the
+# measured 60.
 #
 # **What the page does not add and cannot.** The 4A uptake, the O₂/N₂
 # chromatography and the C₅/C₆ breakthroughs of Sections 4.4–4.7 are all mixture
@@ -2578,22 +2786,30 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # `steady(..., force_continuation=True)` to march the feed pressure up with
 # `pymrm.continuation`.
 #
-# **When the coupling matters, and when it does not.** If your saturation
-# capacities are equal, the multicomponent Langmuir is exact (checked here to
-# machine precision, at every loading) and IAST is wasted effort. If they differ
-# (19 against 10 here) the Langmuir is wrong by more than an order of magnitude at
-# high loading and the error is *qualitative*: no Langmuir isotherm can produce a
-# component loading that falls as the pressure rises, which is the effect the
-# whole separation lives on. If your sorbates have similar mobilities the exchange
+# **When the coupling matters, and when it does not.** If both isotherms are
+# single-site Langmuir with equal saturation capacities, the multicomponent Langmuir
+# is exact (checked here to machine precision) and IAST is not needed. Equal
+# capacities alone are not enough: with two dual-site isotherms of equal capacity the
+# multicomponent Langmuir with the site-A affinities gives 2.4 times the methane
+# loading of IAST at 95 + 5 kPa, so use IAST for dual-site isotherms. If the capacities differ (19 against 10 here)
+# the Langmuir is wrong by more than an order of magnitude at high loading and the
+# error is *qualitative*: no Langmuir isotherm can produce a component loading that
+# falls as the pressure rises. That fall is what separates the hexane isomers. It
+# does not make the methane–butane membrane selective: there the butane loading
+# falls only far above the feed pressure, and IAST gives a lower selectivity than
+# the Langmuir.
+#
+# If your sorbates have similar mobilities the exchange
 # coefficients barely matter; the further apart they are the more they do, and at
 # a hundredfold ratio they are worth a factor of about 40 in selectivity.
 #
-# **How to tell which limit you are in, without a mixture experiment.** The review
-# answers it topologically: exchange happens where the molecules meet, so a
-# structure with large cages and fast intracage hopping (LTA, FAU) tends to
-# $\eth_{ij}\to\infty$ while an intersecting-channel structure (MFI) does not.
-# Both limits are one argument apart in the code (`Dij="vignes"` or `"inf"`), and
-# running both and reporting the spread is cheaper than guessing.
+# **Which limit you are in cannot be read off the topology.** The review finds that
+# finite exchange coefficients are needed in MFI and also in FAU, a cage structure
+# (CH₄/CF₄, Section 3.3), while infinite ones fit the zeolite 4A uptake of N₂/CH₄.
+# Its conclusion 9 says that guidelines for deciding in advance are still missing.
+# Run both (`Dij="vignes"` and `"inf"`), and `"onsager"` when the saturation
+# capacities differ, and report the spread; without mixture data do not assume the
+# infinite limit.
 #
 # **Where this page starts, and where `A4.7` ends.** Everything single-component
 # (the flux law eq. (12), the scalar $\Gamma$, the Kärger zero-loading relations,
@@ -2637,9 +2853,14 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # %%
 # prose numbers: the Markdown cells of this notebook (README.md tags its own)
 for lit, name in [
+    # the opening
     ("487", "printed_mix_SP_955_finite"), ("1.73", "a47_sp_pure"),
-    ("95", "a47_p0_C1_kPa"), ("5", "a47_p0_nC4_kPa"), ("4 %", "funke_mixture_rel_dev"),
-    ("3.4", "bakker_5050_model_over_measured"), ("40", "exchange_factor_955"),
+    ("12", "SP_955_infinite"), ("488", "SP_955_finite"), ("380", "measured_bakker_95_5"),
+    ("60", "measured_bakker_50_50"), ("203", "SP_5050_finite"), ("25", "SP_funke_15kPa"),
+    ("24", "measured_funke_mixture"), ("7.4", "funke_pure_model"), ("1.3", "measured_funke_pure"),
+    ("95", "a47_p0_C1_kPa"), ("5", "a47_p0_nC4_kPa"), ("4.3 %", "funke_mixture_rel_dev"),
+    ("1.28", "bakker_955_model_over_measured"), ("5.7", "funke_pure_model_over_measured"),
+    ("3.4", "bakker_5050_model_over_measured"), ("1.9", "onsager_ratio_eq43"),
     ("0.17 %", "a47_flux_ratio_dev"), ("40", "delta_reconstructed_um"),
     ("361", "eq60_reading_factor"), ("0.44", "printed_mix_peak_C1_finite"),
     ("0.73", "printed_mix_peak_t_finite"), ("17.2", "printed_mix_peak_C1_inf"),
@@ -2662,6 +2883,15 @@ for lit, name in [
     ("19", "C1_Theta_sat"), ("10", "nC4_Theta_sat"), ("10 %", "peak_time_shortfall"),
     ("0.2 %", "steady_targets_max_beyond_rounding"), ("6.4", "hex_theta4_looseness"),
     ("31", "bakker_955_infinite_too_low"), ("11", "bakker_5050_infinite_too_low"), ("40", "exchange_factor_955"),
+    ("0.01", "D_ratio_nC4_C1"),
+    ("0.31", "refit_ratio_infinite"), ("380", "refit_SP_955_infinite"),
+    ("167", "refit_SP_5050_infinite"), ("6.3", "bakker_fall_measured"),
+    ("2.4", "bakker_fall_finite"), ("2.3", "bakker_fall_infinite"),
+    ("0.88", "funke_ratio_for_pure"), ("8.1", "SP_funke_at_pure_ratio"),
+    ("11.7 %", "peak_time_shortfall_at_finest_dt"), ("6.4 %", "delta_shift_at_finest_dt"),
+    ("1652", "langmuir_SP_955_equal_capacities"), ("870", "langmuir_SP_955_table1_capacities"),
+    ("341", "SP_955_reciprocal"), ("151", "SP_5050_reciprocal"), ("24.1", "SP_funke_reciprocal"),
+    ("2.4", "dual_site_equal_capacity_C1_gap"),
 ]:
     claims.says(lit, name)
 
@@ -2684,6 +2914,14 @@ for lit, name in [
     # models.yaml
     ("1.73", "a47_sp_pure"), ("487", "printed_mix_SP_955_finite"),
     ("380", "measured_bakker_95_5"), ("40", "exchange_factor_955"),
+    ("12", "SP_955_infinite"), ("3.65", "C1_loading_pure_upstream"),
+    ("0.19", "C1_loading_mixture_upstream"), ("7.4", "funke_pure_model"),
+    ("1.3", "measured_funke_pure"), ("5.7", "funke_pure_model_over_measured"),
+    ("0.01", "D_ratio_nC4_C1"), ("0.88", "funke_ratio_for_pure"), ("8.1", "SP_funke_at_pure_ratio"),
+    ("0.31", "refit_ratio_infinite"), ("167", "refit_SP_5050_infinite"),
+    ("11.7 %", "peak_time_shortfall_at_finest_dt"), ("6.4 %", "delta_shift_at_finest_dt"),
+    ("341", "SP_955_reciprocal"), ("151", "SP_5050_reciprocal"), ("24.1", "SP_funke_reciprocal"),
+    ("1.9", "onsager_ratio_eq43"),
 ]:
     claims.says(lit, name)
 
