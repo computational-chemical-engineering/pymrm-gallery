@@ -1,0 +1,63 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J6.7
+slug: aillet-microphotoreactor-diffusion-limitation
+title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
+section: J
+status: planned
+tier: T2
+priority: P1
+structures: [S6, S5]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+  year: 2015
+  title: "Impact of the diffusion limitation in microphotoreactors"
+  container: "AIChE Journal 61(4), 1284-1299"
+  doi: "10.1002/aic.14718"
+  note: >
+    Read from the page images (300 ppi): Eqs. 1 to 16 (pp. 1286 and 1287), Tables 2 and 3, Eqs. 17 to 32
+    (pp. 1288 to 1290), Eq. 36 and Figs. 5 and 6 (p. 1292), Table 5 and Fig. 7 (p. 1293), Fig. 8 (p. 1294),
+    the example (pp. 1296 and 1297). The Supporting Information (boundary conditions, limit cases,
+    concentration fields) was not read. The split of the loss, the identity for a transparent product and
+    the losses at the paper's limit are the page's own. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 174
+datasets:
+  - aillet-2015-fig5-conversion.csv
+  - aillet-2015-fig6-centre-concentration.csv
+  - aillet-2015-fig7-conversion.csv
+  - aillet-2015-fig8a-dose.csv
+  - aillet-2015-fig8b-dose.csv
+  - aillet-2015-table5.csv
+  - check_values.csv
+  - check_values_added.csv
+
+validation:
+  - "every row of the two check tables (computed without the page's code) agrees within its rtol before the first result"
+  - "the extrapolated finite-volume conversions against eigenvalues, a quadrature and a collocation march in SciPy"
+  - "second order on three grids at eleven values of DaII, and a round-off companion"
+  - "a transparent product with an even velocity loses nothing at any DaII; light and reactant balances close to round-off"
+  - "Table 5 at one fitted dose, and Figs. 5 to 7 (digitised model curves)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The coupled march over depth and length for any product absorption, with the light as upwind transport and
+  many cases in one Newton system. For equal absorption eigenvalues or a quadrature do the same, and even light
+  at other values was computed with SciPy only. The split of the loss into causes is the page's own.
+
+agreement: >
+  Table 5 is reproduced within one unit in every row at one fitted dose close to the printed one, and the markers of
+  Fig. 7 within 0.008 in conversion with no fitted number. The curves drawn in Fig. 8B lie closer together than the
+  computed ones; cause not established.
+
+caveats: >
+  Model results; the paper has no experiment. No table or figure of the paper tests the split, because all of them have
+  the laminar profile and the fading light together. The shares hold for absorbance 10 and both walls lit; the scan shows
+  where they do not. Equal diffusivities of A and B, collimated light and no flux at the walls are assumed.
