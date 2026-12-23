@@ -27,8 +27,9 @@ acquisition:
     (ncc) with a template cut from the figure's own legend, searched in a window of
     7 px around a guess, and the guess was the value of the rebuilt model under reading L; the read is
     the template's bounding-box centre (the legend symbol is cut the same way, so the offset cancels). A second
-    reading at 600 ppi, with the legend templates and without a model value, finds all 21 symbols and agrees to
-    0.011 decade. Points
+    reading at 600 ppi, with the legend templates and without a model value, finds the 21 symbols of the file and agrees
+    to 0.011 decade (the 1 um symbol at 435 K only as the third-best match of its column). A 22nd symbol, the
+    10 um triangle at 435 K, is covered by that square except for its base and has no row. Points
     with ncc below 0.4 are overlapped by curves or other symbols and are excluded from
     every comparison on the page. Abscissae of the comparison are the nominal plotted temperatures (or pressures);
     the digitised abscissa is kept as a column.

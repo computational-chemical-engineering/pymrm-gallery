@@ -31,7 +31,7 @@
 # as the paper says, the model reproduces the plotted fluxes; the two other readings that we tried miss them by 22 times
 # the chosen tolerance or more.** For a clean 1 um membrane at 1 atm against vacuum, diffusion limits above about 528 K
 # and desorption below it; the paper says about 525 K. That temperature rests on a desorption energy chosen to agree
-# with permeation data and lies below the range of the diffusion data. Four of the paper's 34 plotted downstream
+# with permeation data and lies just below the range of the diffusion data. Four of the paper's 34 plotted downstream
 # coverages are not reproduced.
 #
 # The seven steps are a gas film, dissociative adsorption, surface-to-bulk exchange, diffusion through the metal,
@@ -156,9 +156,9 @@ def say(text, **v):
 # - $N_s$ = 2.8e-9 mol/cm$^2$ from Table 1, not the p. 215 formula value (Fig. 9b decides it, below);
 # - $E_d$ = 10 kcal/mol, so $E_A$ = 13.3 kcal/mol, as the paper uses "for all further calculations" (p. 220);
 #   $E_d$ = 12 only for the regime-map comparison of Figs. 3 and 5a;
-# - comparisons at the nominal temperature of each plotted symbol, inferred from its position: Figs. 3, 5a, 5b and 8
-#   print 973, 773, 673, 573, 473 and 373 K on their top axes, the temperatures between them (for example 450, 510 and
-#   520 K) are not printed; digitised points with a correlation peak below 0.4 are excluded;
+# - comparisons at the nominal temperature of each plotted symbol, inferred from its position: the top axes of Figs. 5a,
+#   5b and 8 print 973, 773, 673, 573, 473 and 373 K and those of Figs. 3 and 4 print 973, 873, 773, 673, 573 and 473 K,
+#   the temperatures between them (for example 450, 510 and 520 K) are not printed; digitised points with a correlation peak below 0.4 are excluded;
 # - the local exponent $d\ln J/d\ln P_1$ by central differences in $\ln P$, $h = 10^{-3}$, Richardson over $h$
 #   and $h/2$.
 
