@@ -34,8 +34,9 @@
 # fit. The three runs then give conductivities that differ by 15.6 % between the
 # lowest and the highest flow, and his mean for water falls by 21.6 %. **So the
 # apparatus did not behave as the model says, and the fitted constants hid it.** A
-# warm water layer on the outside of the tube, which Graetz saw, would explain
-# most of this for water but not for alcohol: a candidate, not a diagnosis.
+# warm water layer on the outside of the tube, which Graetz saw, would bring his
+# water runs at different flows into line but not his alcohol runs, and it would
+# put water 15 % above his value: a candidate, not a diagnosis.
 #
 # Leo Graetz did not set out to found a branch of convective heat transfer. He was
 # trying to measure the thermal conductivity of liquids, and the problem now named
@@ -532,9 +533,10 @@ print(f"  Graetz's fitted p_1             {C['p1_working_formula']}   <-- the "
 #    he prints. Nothing here touches the pymrm solve.
 exact_poly = series_coeffs()
 # The leading digit of the mu^10 coefficient is damaged on the scan. The constants
-# file holds the reading 3; this page reads it as 9, for the reasons printed below.
-MU10_READ_3 = C["series_coeff_mu10"]
-MU10_READ_9 = MU10_READ_3 + (9 - 3) * 1e-9
+# file holds the reading 9, which this page uses, for the reasons printed below; the
+# other reading of the digit, 3, is a constant of the code.
+MU10_READ_9 = C["series_coeff_mu10"]
+MU10_READ_3 = 3.4938e-9
 printed_poly = [1.0, -C["series_coeff_mu2"], C["series_coeff_mu4"],
                 -C["series_coeff_mu6"], C["series_coeff_mu8"],
                 -MU10_READ_9]
@@ -1681,6 +1683,22 @@ claims.exact("runs_at_lowest_head_never_fitted", N_LOW_FREE, note="head III, not
 brk("runs_at('I')", "runs_at_lowest_head", runs_at("I"))
 brk("runs_at('I')", "runs_at_lowest_head_never_fitted", runs_at("I", fitted=False))
 
+
+def n_low_free_consistent(dev):
+    """Never-fitted runs at head III whose printed k/c follows his formula within 1 %."""
+    g = obs.pressure_head.values == "III"
+    free = obs.calibration_row.values == 0
+    return int(np.sum(g & free & (np.abs(dev) <= 0.01)))
+
+
+N_LOW_FREE_OK = n_low_free_consistent(OWN_DEV)
+print(f"    Of those {N_LOW_FREE}, {N_LOW_FREE_OK} follow his own formula within 1 %.")
+claims.exact("runs_at_lowest_head_never_fitted_consistent", N_LOW_FREE_OK,
+             note="head III, not starred, printed k/c within 1 % of his formula")
+brk(f"mu_1 = {C['mu1_working_formula']} (the printed exponent)",
+    "runs_at_lowest_head_never_fitted_consistent",
+    n_low_free_consistent(own_kc(C["mu1_working_formula"]) / obs.k_over_c_printed.values - 1))
+
 # one of those rows contradicts itself
 _c3 = obs[(obs.liquid == "cuso4") & (obs.pressure_head == "III") & (obs.calibration_row == 0)]
 _r3 = _c3.iloc[0]
@@ -1858,10 +1876,11 @@ brk("nu_r=1", "nusselt_slab_balance_gap", abs(2.0 * _nu0 / (8.0 / 3.0 * _mu0 ** 
 # (§8g gives the range, and says what it excludes). The runs that were never fitted
 # show the same excess at the lowest head (§8h), in the test Graetz himself
 # proposes on his page 89; it rests on few runs, and between the upper and middle
-# heads alone the difference is small.
+# heads alone the difference is at most 6.9 %, and for alcohol it has the opposite
+# sign.
 #
 # So **Graetz's empirical calibration did more than stand in for a calculation he
-# had not done.** It absorbed a systematic error of the apparatus that his own
+# had not done.** It absorbed a systematic departure from the model that his own
 # method could not see, and removing it makes his numbers worse, not better.
 #
 # On the pymrm side the page is a plain use of the library: a steady 2-D
@@ -1874,7 +1893,7 @@ brk("nu_r=1", "nusselt_slab_balance_gap", abs(2.0 * _nu0 / (8.0 / 3.0 * _mu0 ** 
 # ### What this page cannot conclude
 #
 # It does not identify the systematic effect. The spread is real and many times
-# the propagated reading error, but *which* effect it is stays open. Four
+# the propagated reading error, but *which* effect it is stays open. Five
 # candidates, two of which have the wrong direction:
 #
 # - **A warm water layer on the outside of the tube.** Graetz saw one: "trotzdem
@@ -1887,6 +1906,11 @@ brk("nu_r=1", "nusselt_slab_balance_gap", abs(2.0 * _nu0 / (8.0 / 3.0 * _mu0 ** 
 #   of the spread of the water runs, which were not used in the fit, but little of
 #   that of alcohol, it makes sodium chloride worse, and it puts $k$ of water
 #   above Graetz's value. A candidate, not a diagnosis.
+# - **A viscosity that changes with temperature.** The model takes constant
+#   properties, but the liquid enters warm and the wall is held cold. The colder
+#   layer at the wall is more viscous and moves more slowly, which lowers the heat
+#   transfer and so the apparent $k/c$. That is the right direction for the low
+#   level; its size is not computed here.
 # - **A velocity profile that is not fully developed.** The flow is laminar (§7b),
 #   and with the viscosity of water the profile is still developing over about
 #   half the tube at the upper head (§7c). This is real, but it does not explain
@@ -2045,7 +2069,10 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 # wall or $\mathcal{D}/(k_w R)$ for a first-order wall reaction. `nusselt`
 # subtracts the wall value, so it stays the liquid-side number in both cases. Its
 # length is $2R$; for a slab, multiply by 2 to get the number on the hydraulic
-# diameter. §8j runs both cases against a closed form.
+# diameter. The $x$ of the solver is $a^{2}z/(uR^{2})$ and its $\mathrm{Pe}$ is
+# $uR/a^{2}$, with $u$ the centre velocity: $2\alpha$ in a tube, $\tfrac{3}{2}\alpha$
+# in a slab and $\alpha$ in plug flow, where $\alpha$ is the mean velocity. §8j runs
+# both cases against a closed form.
 #
 # **Solve the limited convection by Newton with `ConvFluxTVD`.** A pure
 # convection-radial-diffusion problem has no physical axial diffusion, so
@@ -2113,6 +2140,8 @@ for _lit, _name in (("below 1e-10", "newton_vs_deferred_field"),
 # the numbers written in the opening and in "What pymrm adds"
 for _lit, _name in (("15.6 %", "kc_spread_calibration_unfitted"),
                     ("21.6 %", "k_drop_unfitted_water"),
+                    ("15 %", "film_k_water_over_his"),
+                    ("6.9 %", "kc_middle_over_upper_head_largest"),
                     ("3.6566", "nu_infinity_from_printed_mu1")):
     claims.says(_lit, _name)
 claims.report();   # the semicolon keeps the notebook from echoing the payload

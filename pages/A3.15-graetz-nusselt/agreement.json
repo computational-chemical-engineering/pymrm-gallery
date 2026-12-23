@@ -397,6 +397,11 @@
       "value": 3,
       "note": "head III, not starred"
     },
+    "runs_at_lowest_head_never_fitted_consistent": {
+      "kind": "exact",
+      "value": 2,
+      "note": "head III, not starred, printed k/c within 1 % of his formula"
+    },
     "kc_spread_cuso4_without_inconsistent_run": {
       "kind": "value",
       "value": 0.15841279790625537,
@@ -539,6 +544,12 @@
     ],
     "k_drop_unfitted_water": [
       "21.6 %"
+    ],
+    "film_k_water_over_his": [
+      "15 %"
+    ],
+    "kc_middle_over_upper_head_largest": [
+      "6.9 %"
     ],
     "nu_infinity_from_printed_mu1": [
       "3.6566"
@@ -757,6 +768,9 @@
     ],
     "runs_at_lowest_head_never_fitted": [
       "runs_at('I')"
+    ],
+    "runs_at_lowest_head_never_fitted_consistent": [
+      "mu_1 = 2.4013 (the printed exponent)"
     ],
     "kc_spread_cuso4_without_inconsistent_run": [
       "the inconsistent run kept"

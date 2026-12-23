@@ -6,8 +6,9 @@ the pymrm operators and never forms an eigenfunction; :func:`eigen` and
 :func:`amplitudes` shoot the radial ODE and project the inlet profile onto its
 eigenfunctions, with no grid and no pymrm.
 
-Everything is dimensionless: ``s = r/R``, ``x = a^2 z/(2 alpha R^2)`` with
-``alpha`` the mean velocity, and ``theta = (T - T_0)/(T_1 - T_0)``. In these
+Everything is dimensionless: ``s = r/R``, ``x = a^2 z/(u R^2)`` with ``u``
+the centre velocity (twice the mean ``alpha`` in Graetz's tube, 1.5 times in a slab,
+the mean itself in plug flow), and ``theta = (T - T_0)/(T_1 - T_0)``. In these
 variables the problem has no parameter left:
 
     (1 - s^2) dtheta/dx = (1/s) d/ds(s dtheta/ds) + (1/Pe^2) d2theta/dx2,

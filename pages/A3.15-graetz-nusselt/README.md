@@ -9,8 +9,9 @@ then give conductivities that differ by 15.6 % <!-- claim: kc_spread_calibration
 between the lowest and the highest flow, and his mean for water falls by
 21.6 % <!-- claim: k_drop_unfitted_water -->. **So the apparatus did not behave as the
 model says, and the fitted constants hid it.** A warm water layer on the outside of
-the tube, which Graetz saw, would explain most of this for water but not for
-alcohol: a candidate, not a diagnosis.
+the tube, which Graetz saw, would bring his water runs at different flows into line
+but not his alcohol runs, and it would put water 15 % <!-- claim: film_k_water_over_his -->
+above his value: a candidate, not a diagnosis.
 
 - **Structure:** `S6` (2-D PDE)
 - **Reference:** Graetz (1882), *Ueber die Wärmeleitungsfähigkeit von
@@ -98,7 +99,7 @@ that of the larger component.
   from the printed temperatures and flow** by his own formula, by more than one per
   cent. The page lists them.
 
-## The result: the fitted constants hid a defect of the apparatus
+## The result: the fitted constants hid a disagreement with the model
 
 His calibration has three constants and three observations, so it fits exactly
 and proves nothing. Substituting the computed amplitudes removes the fit, and
@@ -133,7 +134,9 @@ Between the upper and middle heads alone the largest difference is
 opposite sign, -2.7 % <!-- claim: kc_middle_over_upper_head_alcohol -->. The unstarred
 copper-sulfate run at the lowest head contradicts its own printed temperatures;
 without it copper sulfate spreads by
-15.8 % <!-- claim: kc_spread_cuso4_without_inconsistent_run -->.
+15.8 % <!-- claim: kc_spread_cuso4_without_inconsistent_run -->. That leaves
+2 <!-- claim: runs_at_lowest_head_never_fitted_consistent --> consistent runs at the
+lowest head that were never fitted, one of water and one of alcohol.
 
 The spread is not made by the calculation. 20 modes give the same three $k/c$ as 10
 to below 1e-12 <!-- claim: kc_10_vs_20_modes -->, and inverting through the 2-D
@@ -145,7 +148,7 @@ Removing the fit moves every conductivity down, by
 24.5 % <!-- claim: k_drop_unfitted_most -->, and destroys the agreement he had
 with Lorberg's recomputation of Weber (rows `k_water_graetz_30C` and
 `k_water_lorberg_carried_30C` of the constants file). So
-the empirical calibration was absorbing a systematic effect in the apparatus
+the empirical calibration was absorbing a systematic effect
 that his own method could not see, and computing the constants makes his numbers
 *worse*.
 
@@ -161,11 +164,21 @@ from 20.9 to 8.6 % <!-- claim: film_spread_cuso4 -->. But it leaves alcohol at
 15 % <!-- claim: film_k_water_over_his --> above his value: a candidate, not a
 diagnosis. A developing velocity profile is excluded as the explanation. At the upper
 head the profile of water develops over 4.6 cm
-<!-- claim: entrance_length_water_head_I --> of the 9.8 cm tube, but correcting for that
+<!-- claim: entrance_length_water_head_I --> of the 9.8 cm tube (with 0.8 mPa s, a value
+not in the paper), but correcting for that
 would widen the spread.
 
 ## Corrections
 
+- 2026-12-22: stated that the bath thermometer, a 1 % weighing error and no averaging
+  together leave 8.0 sigma. That row had left out the weighing error; with all three it
+  is 6.5 <!-- claim: kc_spread_significance_wide -->.
+- 2026-12-22: rested the result on 48 runs that were never fitted. The spread rests on
+  the four runs at the lowest head, three of them never fitted.
+- 2026-12-22: stated that a temperature error costs 3.1 times more at the upper head
+  than at the lowest. That is the ratio for one relative error in the outlet
+  temperature; for one thermometer error it is
+  2.1 <!-- claim: head_I_over_III_kc_error -->.
 - 2026-12-22: stated that the $\mu^{10}$ coefficient is a factor of 2.65 out. A
   damaged 9 had been read as a 3; it is
   2.4 % <!-- claim: series_coeff_mu10_printed_err --> out.

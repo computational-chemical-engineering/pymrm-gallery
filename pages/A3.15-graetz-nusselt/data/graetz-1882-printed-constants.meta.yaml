@@ -26,8 +26,9 @@ acquisition:
     open left side and two left-hand terminals, which looks like a 3, but it is also
     what a 9 with a broken bowl leaves: at native resolution the ink of the glyph is
     covered 98 % by the intact 9 of "459" on the same line and 76 % by the 3 of
-    "493". The csv row holds the reading 3. The page uses 9, for the reasons under
-    printed_defects.
+    "493". The csv row holds the reading 9, the one the page uses, and its note says
+    the digit is damaged. The page also computes with the other reading, 3, and prints
+    both; the reasons for 9 are under printed_defects.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-08-05
   estimated_error: "None beyond the paper's own rounding."
@@ -63,11 +64,11 @@ printed_defects:
      calculation. Note that 2.401 appears on page 86 as the brass-wall-corrected
      Bessel root, a plausible compositor's substitution."
   - "`series_coeff_mu8` (+0.58 %) and `series_coeff_mu10` (+2.4 %) are slightly
-     wrong; see what_it_tests. THE mu^10 ROW OF THE CSV HOLDS 3.4938e-9, the reading
-     of its damaged leading digit as a 3 (see acquisition.procedure); the coefficient
-     is 9.4938e-9. Two things decide it. With 9 his polynomial has its first root at
+     wrong; see what_it_tests. THE mu^10 ROW OF THE CSV HOLDS 9.4938e-9, the reading
+     of its damaged leading digit as a 9, and its note says the digit is damaged (see
+     acquisition.procedure); reading a 3 would give 3.4938e-9. Two things decide it. With 9 his polynomial has its first root at
      2.70439, with 3 at 2.70464, and he prints 2.7043. And the exact coefficient is
-     9.2671e-9. The notebook adds the 6e-9 and prints both readings side by side."
+     9.2671e-9. The notebook computes with both readings and prints them side by side."
   - "`graetz_root_mu2` = 6.50 is 2.68 % below the true second eigenvalue
      6.6790309. It cannot be recovered from his own printed polynomial either:
      truncated at mu^10, that polynomial has no second positive root, and neither has

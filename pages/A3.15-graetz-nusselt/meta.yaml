@@ -78,7 +78,7 @@ adds: >
   conductivity down by 16.6 to 24.5 %, destroying the agreement he had with
   Lorberg's recomputation of Weber (the constants file rows k_water_graetz_30C and
   k_water_lorberg_carried_30C). So the empirical calibration absorbed a systematic
-  effect in the apparatus that his own method could not see, and computing the
+  effect that his own method could not see, and computing the
   constants makes his numbers worse.
   Separately, the page settles a printed defect his own data decide (2.4013 for
   2.7043 in the working formula), finds two slightly wrong coefficients in his series, and
@@ -110,7 +110,7 @@ caveats: >
   thermometry, or 6.5 sigma on the widest error budget the page builds. The runs that
   were not fitted show the same excess, but only at the lowest head, which has four
   runs; between the upper and middle heads alone the difference is 1 to 7 % and for
-  alcohol it is reversed. WHICH effect it is stays open. Four candidates are noted:
+  alcohol it is reversed. WHICH effect it is stays open. Five candidates are noted:
   (1) a warm water layer on the outside of the tube, which Graetz saw and swept
   with a brush (p. 82). One film resistance for the apparatus, fitted to the three
   starred rows, brings the water runs from 17.0 to 2.8 %, but leaves alcohol at
@@ -128,6 +128,10 @@ caveats: >
   removing it would lower the inferred k/c further, which is already 22 % below his
   references for water.
   (4) the area-versus-cup mean, below, which goes the wrong way.
+  (5) a viscosity that changes with temperature: the liquid enters warm and
+  the wall is held cold, the colder layer at the wall is more viscous and slower,
+  which lowers the heat transfer and so the apparent k/c. That is the right direction
+  for the low level; its size is not computed.
   The film test uses constant properties and a developed profile; testing (3) needs
   apparatus detail the paper does not give.
   Graetz's own page-88 mean is the AREA mean, while a collected sample gives the
