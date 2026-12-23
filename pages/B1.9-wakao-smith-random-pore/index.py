@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wakao and Smith (1962): the random-pore diffusivity on its own pellets and on a random grain network"
-# description: "A three-path formula, with one constant read by the authors from their fluxes, predicts 22 measured fluxes through five alumina pellets to about 10 % rms; solving the composition in a random network of the same grains shows what it assumes."
+# description: "A three-path formula, with one constant read by the authors from their fluxes, predicts 22 measured fluxes through five alumina pellets to about 10 % rms; solving the composition in a random network with one value per grain shows what it assumes."
 # categories: [sec:B, struct:S3, struct:S6, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-22
 # ---
@@ -30,16 +30,16 @@
 # micropores inside them. Wakao and Smith predict its effective diffusivity from the porosities and mean pore
 # radii with three parallel paths: through macropores, through micropores, and through both in series. This page
 # recomputes their test on 22 measured helium-nitrogen fluxes, asks which choices of the formula those data
-# need, and then solves the composition in a three-dimensional random network of macropore and powder grains to
-# show what the formula assumes.
+# need, and then solves the composition in a three-dimensional random network of macropore and powder grains, with one
+# value per grain, to show what the formula assumes.
 #
-# **Wakao and Smith add three paths through a pellet with large and small pores: the large pores, the porous
-# powder, and both in series. With one small-pore diffusivity that they read from some of their own fluxes, this
-# formula reproduces their 22 measured gas fluxes to about 10 % rms. If the small-pore fraction inside the powder
-# is squared, as the formula does, the data also want the large-pore fraction squared. They do not prove the series
-# path, because a better conducting powder without it fits about as well. The formula assumes one composition at
-# each depth; when the composition is computed in a random network of the same grains instead, only 36 to 89 % of
-# the formula's flux gets through.**
+# **The Wakao-Smith (1962) random-pore formula reproduces their 22 measured helium-nitrogen fluxes through alumina
+# pellets to about 10 % rms, with one small-pore diffusivity read from some of the same fluxes.** It adds three paths:
+# large pores, powder, and both in series. The fluxes do not prove the series path: a better conducting powder with one
+# fitted constant does about as well. With the small-pore fraction squared, as in the formula, the data want the
+# large-pore fraction squared too. It is not the diffusivity of a random grain network: with one composition per grain
+# that network passes only 36 to 89 % of the formula's flux, and in run D1 three cells per grain edge pass at least
+# 1.2 times more.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -151,7 +151,7 @@ def say(text, **v):
 # **Effective diffusivity (Eqs. 17 to 20, p. 832).** $N_A RT/P = -D_e/(1-\alpha y_A)\,dy_A/dx$. With
 # macropores alone and no Knudsen resistance, $D_e/D_{AB} = \varepsilon_a^2$.
 #
-# **What the page adds (not in the paper).**
+# **Beyond the paper: the page's own constructions, and one standard bound applied to them.**
 #
 # - *Plane family.* Let the composition be uniform on every $n$-th plane of half grains, with no exchange between
 #   the columns in between. Then $F_n = \sum_k \binom nk \varepsilon_a^k(1-\varepsilon_a)^{n-k}\,
@@ -161,7 +161,7 @@ def say(text, **v):
 # - *Grain network.* A cubic lattice of $N^3$ grains, each macropore ($D_a$, probability $\varepsilon_a$) or powder
 #   ($D_i$), joined to its six neighbours by the paper's joint $2/(1/D_1+1/D_2)$. The composition is solved, not
 #   assumed uniform on the planes.
-# - *A bound (theorem).* In this network the solved conductivity is at most the mean of the joint conductances
+# - *A bound (standard variational argument).* In this network the solved conductivity is at most the mean of the joint conductances
 #   along the flux, whose expected value tends to $F$: a trial field that is uniform on every plane has at least the
 #   dissipation of the solution. It needs a linear problem, positive conductances and these end planes, and it
 #   says nothing about cubes with a resolved interior.
@@ -215,8 +215,13 @@ print("Knudsen diffusivity by Eq. 3 (cm2/s): " + ", ".join(f"{a} A: {M.knudsen(a
 # Both tables of the paper are printed numbers, so nothing is digitised. Table 2 holds measurements (pressure, end
 # compositions, both rates) and the authors' own calculation from Eq. 9 (total and three contributions). The
 # porosities of Table 1 were not measured on the diffusion pellets: they come by interpolation, and for
-# pellet E by extrapolation, from six other pellets of the same powder (p. 828). The paper prints no error estimate for the rates. Its silver and
-# low-area alumina comparisons (pp. 832 and 833) are not used: their inputs are not all printed.
+# pellet E by extrapolation, from six other pellets of the same powder (p. 828). The paper prints no error estimate for the rates.
+#
+# The paper also compares the formula with silver pellets (Fig. 6, p. 832), where the least dense one agrees reasonably
+# with Eq. 20, and with a low-area alumina in isobutane-helium at 200 to 700 mm Hg (Fig. 7, p. 833), where it reports
+# agreement with Eq. 9. In the second case the micropore radius, 84 Angstrom, comes from the pore distribution and not
+# from a flux. The page does not repeat these tests: for the silver, the Knudsen diffusivities are not available, and for the low-area alumina the
+# diffusivity $D^\circ_{AB}$ and the temperature are not printed and the end compositions are assumed.
 
 # %%
 T = {"t1": load_data("wakao-smith-1962-table1.csv", page=PAGE), "t2": load_data("wakao-smith-1962-table2.csv", page=PAGE),
@@ -248,7 +253,7 @@ print(T["t1"].to_string(index=False))
 
 # %%
 B = {}
-for name in ("data", "score", "power", "series", "routes", "ten percent", "macro series", "bulk", "pellet", "span", "netcheck", "lateral", "network", "cubes", "cube runs", "cube fine"):
+for name in ("data", "score", "power", "series", "routes", "ten percent", "macro series", "reuse", "bulk", "pellet", "span", "netcheck", "lateral", "network", "cubes", "cube runs", "cube fine"):
     _s = time.time()
     B.update(M.run(C0, (name,), T))
     TIMES[name] = time.time() - _s
@@ -273,15 +278,16 @@ R0 = M.make_runs(T["t1"], T["t2"], C0)
 # ### The message
 
 # %%
-say("**Wakao and Smith add three paths through a pellet with large and small pores: the large pores, the porous powder, and both in series. "
-    "With one small-pore diffusivity that they read from some of their own fluxes, this formula reproduces their <<k:d>> measured gas fluxes to about "
-    "<<r:.0f>> % rms. If the small-pore fraction inside the powder is squared, as the formula does, the data also want the large-pore fraction squared. "
-    "They do not prove the series path, because a better conducting powder without it fits about as well. The formula assumes one composition at each depth; "
-    "when the composition is computed in a random network of the same grains instead, only <<lo:.0f>> to <<hi:.0f>> % of the formula's flux gets through.**\n\n"
+say("**The Wakao-Smith (1962) random-pore formula reproduces their <<k:d>> measured helium-nitrogen fluxes through alumina pellets to about "
+    "<<r:.0f>> % rms, with one small-pore diffusivity read from some of the same fluxes.** It adds three paths: large pores, powder, and both in series. "
+    "The fluxes do not prove the series path: a better conducting powder with one fitted constant does about as well. "
+    "With the small-pore fraction squared, as in the formula, the data want the large-pore fraction squared too. It is not the diffusivity of a random grain "
+    "network: with one composition per grain that network passes only <<lo:.0f>> to <<hi:.0f>> % of the formula's flux, and in run D1 three cells per grain edge "
+    "pass at least <<q:.1f>> times more.\n\n"
     "The measured fluxes span a factor <<span:.0f>>, and calculated over observed lies between <<a:.2f>> and <<b:.2f>>. The micropore diffusivity was read by "
     "the authors from the fluxes of pellets C, D and E (Fig. 3a, p. 830), and the adsorption radius gives nearly the same score; no other constant was "
     "fitted to a flux.",
-    k=len(T["t2"]), span=B["span"], r=100 * B["rms_ws"], a=B["ws_min"], b=B["ws_max"], lo=100 * B["net_ratio_min"], hi=100 * B["net_ratio_max"])
+    k=len(T["t2"]), span=B["span"], r=100 * B["rms_ws"], a=B["ws_min"], b=B["ws_max"], lo=100 * B["net_ratio_min"], hi=100 * B["net_ratio_max"], q=down(B["low3_over_network"], 1))
 
 # %% [markdown]
 # The rms is that of $\ln(\text{calculated}/\text{observed})$ with equal weights.
@@ -390,12 +396,13 @@ plt.show()
 _i = {k: list(R0.run).index(k) for k in ("B1", "B2", "B3")}
 say("The curves are Eq. 7; the paper's Fig. 5 draws the same three contributions from Eq. 9.\n\n"
     "**Pellet B.** The paper says of the low-density pellets, illustrated by pellet B: \"The contributions of the micro- and series mechanisms are 10 per cent or less of the total\" (p. 831). "
-    "With the compositions of run B2 that holds up to <<p:.2f>> atm (<<a:.2f>> to <<b:.2f>> over the rounding of the two porosities). In the "
-    "paper's own table the two contributions are <<s1:.0f>>, <<s2:.0f>> and <<s3:.0f>> % of the total at 1.26, 5.05 and 12.0 atm.\n\n"
+    "The paper does not say whether it means their sum or each of them. With the compositions of run B2 the sum is 10 % of the total at <<p:.2f>> atm "
+    "(<<a:.2f>> to <<b:.2f>> over the rounding of the two porosities), and the series path alone at <<ps:.1f>> atm. In the "
+    "paper's own table the two contributions together are <<s1:.0f>>, <<s2:.0f>> and <<s3:.0f>> % of the total at 1.26, 5.05 and 12.0 atm.\n\n"
     "**Pellet E.** \"the contribution of the macropore diffusion is least significant\" (p. 831) holds above <<q:.2f>> atm with the compositions of run E2 "
     "(<<c:.2f>> to <<d:.2f>> over the rounding of the porosities and the macropore radius; <<r1:.2f>> to <<r2:.2f>> with the compositions of the five runs). Below it the series path is the smallest. "
     "The paper's Fig. 5 draws this crossing as well.",
-    p=B["c9_P"], a=B["c9_low"], b=B["c9_high"], s1=100 * B["printed_share"][_i["B1"]], s2=100 * B["printed_share"][_i["B2"]], s3=100 * B["printed_share"][_i["B3"]],
+    p=B["c9_P"], ps=B["c9s_P"], a=B["c9_low"], b=B["c9_high"], s1=100 * B["printed_share"][_i["B1"]], s2=100 * B["printed_share"][_i["B2"]], s3=100 * B["printed_share"][_i["B3"]],
     q=B["c10_P"], c=B["c10_low"], d=B["c10_high"], r1=B["c10_runs"][0], r2=B["c10_runs"][1])
 
 # %% [markdown]
@@ -581,8 +588,9 @@ SPEC = [  # (name, kind, options)
     ("c7_planes3_min", "bound", dict(min=0.35, basis=CH, note="rms ln of F_3, readings and rounding")),
     ("c8_share_low", "bound", dict(min=0.10, basis=CH, note="printed micro + series share of B2 and B3, lower rounding corner")),
     ("c9_P", "bound", dict(min=4.0, max=5.0, basis=CH, note="atm, one root on 1 to 12 atm")),
+    ("c9s_P", "bound", dict(min=6.0, max=7.0, basis=CH, note="atm, series path alone is 10 % of the total, run B2, one root on 1 to 12 atm")),
     ("c10_P", "bound", dict(min=3.0, max=4.5, basis=CH, note="atm, one root on 1 to 12 atm")),
-    *((k, "value", V(1e-6)) for k in ("c9_P_value", "c9_low", "c9_high", "c10_P_value", "c10_low", "c10_high", "departure_A4", "departure_D1")),
+    *((k, "value", V(1e-6)) for k in ("c9_P_value", "c9s_P_value", "c9_low", "c9_high", "c10_P_value", "c10_low", "c10_high", "departure_A4", "departure_D1")),
     ("closed_gap", "bound", dict(max=1e-12, basis="tolerance", note="Eq. 7 against quadrature over enumerated joints")),
     ("planes2_gap", "bound", dict(max=1e-12, basis="identity", note="F_2 = F")),
     ("c11_order_min", "bound", dict(min=1.9, max=2.1, basis="theory", note="order against Eq. 7, run A4")),
@@ -604,6 +612,8 @@ SPEC = [  # (name, kind, options)
     ("c17_open", "exact", dict(note="of 12 samples of A, B and C with a spanning macropore path")),
     *((f"bulk_{p}", "value", V(1e-9)) for p in "ABCDE"), ("tau_A", "value", V(1e-9)), ("tau_E", "value", V(1e-9)),
     *((k, "value", V(1e-5)) for k in ("noseries_micropower", "noseries_micropower_rms", "noseries_Dki_m", "series_Dki_m", "mult_free", "mult_free_Dki")),
+    *((k, "value", V(1e-6)) for k in ("reuse_de_min", "reuse_de_max", "reuse_pair_min", "reuse_pair_max", "low3_over_network")),
+    ("net_worse", "exact", dict(margin=B["net_worse_margin"], min_margin=1e-3, note="runs where the network is further from the measured flux than the formula, of 22")),
     ("cube_D5", "bound", dict(min=1.0, basis=CH, note="upper bound over measured flux, run D5, one sample: above the measurement")),
     ("cube_D6", "bound", dict(min=1.0, basis=CH, note="upper bound over measured flux, run D6, one sample: above the measurement")),
     ("cube_fine_base", "value", V(1e-5)), ("cube_fine_dki", "value", V(1e-5)),
@@ -613,7 +623,7 @@ SPEC = [  # (name, kind, options)
 def derive(R):
     """Claim values from a result dictionary (some claims share a source with a verdict)."""
     D = dict(R)
-    for a, b in (("c2_macro_rms_value", "c2_macro_rms"), ("c5_ws_max_value", "c5_ws_max"), ("c9_P_value", "c9_P"), ("c10_P_value", "c10_P")):
+    for a, b in (("c2_macro_rms_value", "c2_macro_rms"), ("c5_ws_max_value", "c5_ws_max"), ("c9_P_value", "c9_P"), ("c9s_P_value", "c9s_P"), ("c10_P_value", "c10_P")):
         if b in R:
             D[a] = R[b]
     return D
@@ -627,7 +637,8 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(D0[name]), **opt)
 
 for _lit, _name in (("10%", "rms_ws"), ("2", "noseries_Dki_m"), ("2", "series_Dki_m"), ("1.4", "noseries_micropower"),
-                    ("36%", "net_ratio_min"), ("89%", "net_ratio_max")):
+                    ("36%", "net_ratio_min"), ("89%", "net_ratio_max"), ("1.5", "reuse_de_min"), ("1.7", "reuse_de_max"),
+                    ("0.57", "reuse_pair_min"), ("0.96", "reuse_pair_max"), ("1.2", "low3_over_network"), ("6.5", "c9s_P_value")):
     claims.says(_lit, _name)  # the rounded numbers of the opening paragraph
 
 # %%
@@ -652,6 +663,10 @@ ROWS = [  # (label, changes of the configuration, studies rerun, claims tested; 
     ("enumerated route only: a joint counted as one half grain", dict(joint_faces=1.0), ("routes",), None),
     ("identity tested with three planes", dict(identity_planes=3), ("routes",), None),
     ("micropore Knudsen diffusivity halved", dict(Dki=0.0036), ("ten percent",), None),
+    ("micropore Knudsen diffusivity doubled", dict(Dki=0.0144), ("ten percent",), None),
+    ("alpha = -0.5 in every run: a gas pair with a mass ratio of 2.25", dict(alpha=-0.5), ("reuse",), ("reuse_de_min", "reuse_de_max")),
+    ("helium-nitrogen alpha replaced by -0.5 in the reaction comparison", dict(alpha_pair=-0.5), ("reuse",), ("reuse_pair_min", "reuse_pair_max")),
+    ("cubes: D_ki halved, sample 0, 1 and 3 cells per edge", dict(Dki=0.0036, m_fem=(2,), m_fv=(1, 3), seeds_cubes=(0,), seeds_corner=(), seeds_fine=(0,)), ("cubes",), ("low3_over_network",)),
     ("macropore radius of pellet E 1000 A", dict(aa_E=1000.0), ("macro series",), None),
     ("1-D pellet: composition of the upstream cell at a face", dict(face="upstream"), ("pellet",), None),
     ("1-D pellet: diffusivity at the mean composition", dict(De="mean"), ("pellet",), None),
@@ -694,8 +709,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # **What the page does not claim.** That the formula is wrong for these pellets: it predicts their fluxes, and the network
 # does not. That the authors offered it for a solved network: they derive the weights for a random
-# distribution of pores (pp. 826 and 827) and state the independence of the paths as an assumption. That the macropores of the pellets are shown to be connected. That random cubes are excluded for any pellet but D (none was computed) or at
-# high pressure. That the formula bounds the resolved cubes. That the weight of the series path is
+# distribution of pores (pp. 826 and 827) and state the independence of the paths as an assumption. That the macropores of the pellets are shown to be connected. That random cubes are excluded for any pellet: the upper bound is below the measured flux in run D1 at the printed inputs, above it at the two highest
+# pressures of pellet D, and other pellets were not computed. That the formula bounds the resolved cubes. That the weight of the series path is
 # established by these data.
 
 # %% [markdown]
@@ -710,17 +725,25 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # ## Reuse
-#
-# - **To estimate a pellet diffusivity** from two porosities and two mean radii, use `joint(ea, Da, Di)` with Eqs. 5
-#   and 6 (`Runs.diffusivities`). It worked to about 10 % for one powder pressed to five densities, one gas pair and one
-#   temperature; it is not tested here on another material.
-# - **Read the micropore diffusivity from adsorption or from a flux**, and state which. Here the two give nearly the
-#   same value; the case for the series path depends on that value.
-# - **Do not read the formula as the conductivity of a random grain network.** Where the arrangement of the pores matters, solve the network
-#   (`network`) or a measured structure (`Box.conductivity` takes any array of positive diffusivities).
-# - **For a reaction in the pellet**, take $D_e$ from here into a pellet model such as `B1.1` or `B1.4`.
-# - **Related pages:** `A4.3` (dusty gas), `A4.4` (Knudsen and bulk diffusion in one pore), `A4.8` (counter-diffusion with a
-#   net flux), `B1.1` (effectiveness factor), `B1.4` (diffusion limitation from a measured rate).
+
+# %%
+say("- **To estimate a pellet diffusivity** from two porosities and two mean radii, use `joint(ea, Da, Di)` with Eqs. 5 and 6 (`Runs.diffusivities`). "
+    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$, <<a:.1f>> to <<b:.1f>> times larger in the <<k:d>> runs. "
+    "For another gas replace `D0` and multiply `knudsen`, which is for nitrogen at 24 °C, by $\\sqrt{(28.01/M)(T/297.15)}$. "
+    "It worked to about <<r:.0f>> % for one powder pressed to five densities, one gas pair and one temperature. "
+    "The authors report agreement for a second alumina with larger pores in isobutane-helium (p. 833); that is not recomputed here.\n"
+    "- **Read the micropore diffusivity from adsorption or from a flux**, and state which. Here the two give nearly the same value; the case for the series path depends on that value.\n"
+    "- **Do not read the formula as the conductivity of a random grain network**, and do not use `network` to predict a pellet: it knows only the macroporosity, "
+    "and it lies further from the measured flux than the formula in <<w:d>> of the <<k:d>> runs. For a measured structure use `Box.conductivity` "
+    "(any array of positive diffusivities, one end plane at 1 and the other at 0), on two or more refinements of the voxels: in run D1 its value rose with refinement "
+    "in every sample (smallest step <<o:.1f>> %).\n"
+    "- **For a reaction in the pellet**, the flux ratio follows from the reaction, not from these runs. For A → B at constant pressure, one mole of B per mole of A, "
+    "set $\\alpha = 0$: then $F = D_e$, and it goes into a pellet model such as `B1.1` or `B1.4`. With the helium-nitrogen ratio $F$ would be <<c:.2f>> to <<d:.2f>> "
+    "of that value (the five pellets, 1 to 12 atm, $y_A = 0.5$).\n"
+    "- **Related pages:** `A4.3` (dusty gas), `A4.4` (Knudsen and bulk diffusion in one pore), `A4.8` (counter-diffusion with a net flux), "
+    "`B1.1` (effectiveness factor), `B1.4` (diffusion limitation from a measured rate).",
+    a=B["reuse_de_min"], b=B["reuse_de_max"], k=len(T["t2"]), r=100 * B["rms_ws"], w=B["net_worse"], o=down(100 * B["c16_gap"], 1),
+    c=B["reuse_pair_min"], d=B["reuse_pair_max"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

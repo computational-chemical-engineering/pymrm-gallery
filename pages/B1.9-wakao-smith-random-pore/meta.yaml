@@ -57,5 +57,7 @@ caveats: >
   not its exact size; a better conducting powder does as well without the path. The network and the
   cubes are one idealised geometry (cubic lattice, one length, two diffusivities), and the upper bound (4 elements
   per grain edge; it still falls on finer grids) is below the measured flux in all six samples of run D1; at the two
-  highest pressures of that pellet it lies above it. The paper prints no error estimate for the rates. The silver and
-  low-area alumina data are not used: their inputs are not all printed.
+  highest pressures of that pellet it lies above it. The paper prints no error estimate for the rates. The paper's comparisons
+  with silver pellets and with a low-area alumina are not repeated: for the silver the Knudsen diffusivities are not
+  available, and for the alumina the diffusivity D0_AB and the temperature are not printed and the end compositions are
+  assumed.
