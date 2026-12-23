@@ -1,0 +1,64 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.15
+slug: stansch-oxidative-coupling-methane
+title: "Stansch, Mleczko and Baerns (1997): what limits the C2 yield in oxidative coupling of methane, and which printed rates to use"
+section: C
+status: planned
+tier: T2
+priority: P2
+structures: [S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Stansch, Z.", "Mleczko, L.", "Baerns, M."]
+  year: 1997
+  title: "Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst"
+  container: "Industrial & Engineering Chemistry Research 36(7), 2568-2579"
+  doi: "10.1021/ie960562k"
+  note: >
+    Journal page = PDF page + 2567. Eqs. 2-17 (p. 2573), Table 3 (p. 2574), the state and the rate ratios
+    (p. 2576), Table 2 and Figs. 2-7 and 9c are the source of every number taken. The halved-rate gains, the
+    crossing temperature, the rounding corners, the scan of readings and the sign test are the page's own.
+    No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 95
+datasets:
+  - stansch-1997-fig2.csv
+  - stansch-1997-fig3.csv
+  - stansch-1997-fig4.csv
+  - stansch-1997-fig5-700C.csv
+  - stansch-1997-fig6.csv
+  - stansch-1997-fig7.csv
+  - stansch-1997-fig9c-top.csv
+  - check_values.csv
+
+validation:
+  - "116 rows of a check table (numpy and scipy, not the page's code) agree within their rtol before the first result; they guard the transcription"
+  - "the pymrm finite-volume route against the check values: first order on three grids, extrapolated yields within 1e-5"
+  - "the gains of the headline by the pymrm route and by a march in the oxygen flow agree within 1e-3 points"
+  - "carbon and element balances (identities, labelled structural)"
+  - "every other claim has a break row that fails it"
+
+adds: >
+  pymrm solves the nine-species plug flow in one Newton system without marching, with an oxygen that vanishes
+  at a finite contact time. The rate ratios and the sign test need no solver; yields at exhaustion and
+  the crossing temperature come from a SciPy route. The gains, the crossing and the comparison of table, ratios
+  and runs are the page's own.
+
+agreement: >
+  Table 3 meets the paper's own average errors for ethane and methane conversion at 830 C (Fig. 2, DIGITISED). It
+  misses ethylene plus higher hydrocarbons at 830 C and both rules at 700 C; the page records these misses. The constants were fitted
+  to these runs, so this is no independent test.
+
+caveats: >
+  The switch of the larger loss rests on the table's rate of ethylene oxidation, which the 830 C runs do not
+  pin down.
+  Isothermal at the printed hot-spot temperature; the measured temperature profiles are not printed. The total
+  pressure, the exponent of Eq. 13, the gas volume and the carbon basis of Fig. 4 are CHOSEN. Eq. 12 is used with
+  the CO2 pressure and enthalpy in its last term. Thresholds were set with trial values known.

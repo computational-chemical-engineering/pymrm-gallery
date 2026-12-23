@@ -232,7 +232,7 @@ problem would fill that gap in the meantime.
 | C2.12 | SCR of NOx | Nova & Tronconi | Standard/fast SCR, NH3 inhibition | T1 | P2 |
 | C2.13 | Three-way catalyst / CO oxidation | Voltz et al. (1973) | Self-inhibited CO oxidation; used in every converter model | T0 | P1 |
 | C2.14 | Methanol-to-olefins / hydrocarbon pool | Gayubo, Bos et al. | Deactivating, autocatalytic | T2 | P2 |
-| C2.15 | Oxidative coupling of methane | Stansch, Mleczko & Baerns (1997) | 10-step network | T2 | P2 |
+| C2.15 | Oxidative coupling of methane | Stansch, Mleczko & Baerns (1997) | What limits the C2 yield, and which printed rates to use | T2 | P2 |
 | C2.16 | Propylene ammoxidation | — | Mars–van Krevelen industrial case | T2 | P3 |
 | C2.17 | Methanation / Sabatier | Koschany et al., *Applied Catalysis B: Environmental* 181 (2016) | Power-to-gas relevance | T2 | P1 |
 | C2.18 | CO2 hydrogenation to methanol/DME | Ng et al., *Chemical Engineering Science* 54 (1999) | Modern, active field | T3 | P2 |

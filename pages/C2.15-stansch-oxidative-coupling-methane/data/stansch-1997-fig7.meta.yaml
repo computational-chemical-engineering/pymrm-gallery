@@ -1,0 +1,48 @@
+dataset_id: stansch1997-fig7
+title: 'Fig. 7 of Stansch et al. (1997): formation rates against CO2 pressure'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
+  doi: 10.1021/ie960562k
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 ppi bitmap of the figure
+  figure: Fig. 7, journal page 2572 (PDF page 5)
+  tool: poppler pdfimages + the planner's digitise script (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/c215_data/),
+    not in the repository
+  procedure: Marker centres from a morphological opening and connected components, scale from the tick marks, both
+    by script; series assigned by eye.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 0.002 (left axis) and 0.0015 (right axis) mol/(kg s)
+  completeness: 22 rows.
+conditions: CH4 51 kPa, O2 7.3 kPa, rest N2.
+columns:
+- name: quantity
+  unit: '-'
+  description: R_COx or R_C2+
+- name: T_C
+  unit: C
+  description: temperature
+- name: p_CO2_kPa
+  unit: kPa
+  description: inlet pressure of CO2
+- name: rate_mol_kg_s
+  unit: mol/(kg s)
+  description: formation rate
+use: 'DIGITISED READING: the CO2 term of Eq. 12 and the exponent of Eq. 13 (R4). The constants of the rate set were
+  fitted by the authors to these runs.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
