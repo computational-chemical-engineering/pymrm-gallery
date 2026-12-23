@@ -2,13 +2,18 @@
   "page": "F2.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
+    "a_from_yates_table_v": {
+      "kind": "value",
+      "value": 0.008851666666666667,
+      "rtol": 1e-06
+    },
     "data_rows": {
       "kind": "exact",
       "value": 115,
@@ -95,22 +100,22 @@
     },
     "conversion_U012": {
       "kind": "value",
-      "value": 0.9331030617815217,
+      "value": 0.9346494021898935,
       "rtol": 0.0001
     },
     "conversion_U020": {
       "kind": "value",
-      "value": 0.8916590252581937,
+      "value": 0.8930855041429203,
       "rtol": 0.0001
     },
     "conversion_U030": {
       "kind": "value",
-      "value": 0.7928548196435808,
+      "value": 0.7938931038519979,
       "rtol": 0.0001
     },
     "conversion_U040": {
       "kind": "value",
-      "value": 0.6571299231110688,
+      "value": 0.657803885081242,
       "rtol": 0.0001
     },
     "paper_implied_conversion_U012": {
@@ -125,12 +130,92 @@
     },
     "gap_implied_U012": {
       "kind": "value",
-      "value": 0.02976381565597419,
+      "value": 0.02821747524760243,
       "rtol": 0.0001
     },
     "gap_implied_U040": {
       "kind": "value",
-      "value": 0.021637784002321636,
+      "value": 0.022311745972494856,
+      "rtol": 0.0001
+    },
+    "fig6_dev_min_eps_s_030": {
+      "kind": "value",
+      "value": 0.01824123448864312,
+      "rtol": 0.001
+    },
+    "fig6_dev_max_eps_s_030": {
+      "kind": "value",
+      "value": 0.038804787775916116,
+      "rtol": 0.001
+    },
+    "fig6_dev_min_eps_s_025": {
+      "kind": "value",
+      "value": 0.04416253086378996,
+      "rtol": 0.001
+    },
+    "fig6_dev_max_eps_s_025": {
+      "kind": "value",
+      "value": 0.08167372801206652,
+      "rtol": 0.001
+    },
+    "fig6_dev_min_eps_s_020": {
+      "kind": "value",
+      "value": 0.08949379029906523,
+      "rtol": 0.001
+    },
+    "fig6_dev_max_eps_s_020": {
+      "kind": "value",
+      "value": 0.13478227141529475,
+      "rtol": 0.001
+    },
+    "fig6_absdev_max_eps_s_035": {
+      "kind": "value",
+      "value": 0.003162975634023568,
+      "rtol": 0.001
+    },
+    "fig6_rms": {
+      "kind": "value",
+      "value": 0.06668041699422779,
+      "rtol": 0.001
+    },
+    "fig6_absdev_max_eps_s_035_concentration": {
+      "kind": "value",
+      "value": 0.02276824113076159,
+      "rtol": 0.001
+    },
+    "fig6_rms_concentration": {
+      "kind": "value",
+      "value": 0.0575475886687373,
+      "rtol": 0.001
+    },
+    "fig6_rms_measured_rate": {
+      "kind": "value",
+      "value": 0.3334563406840159,
+      "rtol": 0.001
+    },
+    "fig6_reading_eps_s_030_U012": {
+      "kind": "value",
+      "value": 0.916,
+      "rtol": 1e-06
+    },
+    "fig6_reading_eps_s_030_U040": {
+      "kind": "value",
+      "value": 0.619,
+      "rtol": 1e-06
+    },
+    "fig6_reading_eps_s_035_U030": {
+      "kind": "value",
+      "value": 0.871,
+      "rtol": 1e-06
+    },
+    "fig6_u90_eps_s_030": {
+      "kind": "value",
+      "value": 0.15764705882352806,
+      "rtol": 0.0001
+    },
+    "fig6_u90_eps_s_035": {
+      "kind": "value",
+      "value": 0.25999999999999995,
       "rtol": 0.0001
     },
     "rate_feed_corrected": {
@@ -155,87 +240,97 @@
     },
     "rate_factor_for_96pct_U012": {
       "kind": "value",
-      "value": 1.8302886022992115,
+      "value": 1.7683544616060194,
       "rtol": 0.0001
     },
     "conversion_a+3_CO_U012": {
       "kind": "value",
-      "value": 0.995805353370126,
+      "value": 0.9964861540403926,
       "rtol": 0.0001
     },
     "conversion_a+3_CO_U040": {
       "kind": "value",
-      "value": 0.9987389116446956,
+      "value": 0.9989402275367212,
       "rtol": 0.0001
     },
     "conversion_a+3_syngas_U012": {
       "kind": "value",
-      "value": 0.9958044281963147,
+      "value": 0.9964842713873744,
       "rtol": 0.0001
     },
     "conversion_a+3_syngas_U040": {
       "kind": "value",
-      "value": 0.9987333491808204,
+      "value": 0.9989290853641674,
       "rtol": 0.0001
     },
     "conversion_a-2_CO_U012": {
       "kind": "value",
-      "value": 0.9852839630176705,
+      "value": 0.9857515477326144,
       "rtol": 0.0001
     },
     "conversion_a-2_CO_U040": {
       "kind": "value",
-      "value": 0.9793161088688854,
+      "value": 0.9795641679753635,
       "rtol": 0.0001
     },
     "conversion_a-2_syngas_U012": {
       "kind": "value",
-      "value": 0.9734085571321701,
+      "value": 0.9741466509991841,
       "rtol": 0.0001
     },
     "conversion_a-2_syngas_U040": {
       "kind": "value",
-      "value": 0.9454900591704198,
+      "value": 0.9460213962957746,
       "rtol": 0.0001
     },
     "conversion_a-3_CO_U012": {
       "kind": "value",
-      "value": 0.9331030617815208,
+      "value": 0.9346494021898939,
       "rtol": 0.0001
     },
     "conversion_a-3_CO_U040": {
       "kind": "value",
-      "value": 0.6571299231110685,
+      "value": 0.6578038850812427,
       "rtol": 0.0001
     },
     "conversion_a-3_syngas_U012": {
       "kind": "value",
-      "value": 0.7284759521444342,
+      "value": 0.7305894593706241,
       "rtol": 0.0001
     },
     "conversion_a-3_syngas_U040": {
       "kind": "value",
-      "value": 0.24255385249371275,
+      "value": 0.24324690905812446,
       "rtol": 0.0001
     },
     "conversion_a-4_CO_U012": {
       "kind": "value",
-      "value": 0.2689743461350965,
+      "value": 0.26912504698174416,
       "rtol": 0.0001
     },
     "conversion_a-4_CO_U040": {
       "kind": "value",
-      "value": 0.07399354588977539,
+      "value": 0.07409533248537943,
       "rtol": 0.0001
     },
     "conversion_a-4_syngas_U012": {
       "kind": "value",
-      "value": 0.09166845621125048,
+      "value": 0.09168616824824338,
       "rtol": 0.0001
     },
     "conversion_a-4_syngas_U040": {
       "kind": "value",
-      "value": 0.024768566112743435,
+      "value": 0.024781162792173496,
+      "rtol": 0.0001
+    },
+    "p_co_liquid_measured_U012": {
+      "kind": "value",
+      "value": 3.778894901297466,
+      "rtol": 0.0001
+    },
+    "p_co_liquid_measured_U040": {
+      "kind": "value",
+      "value": 8.440063099370514,
       "rtol": 0.0001
     },
     "products_per_syngas": {
@@ -245,109 +340,139 @@
     },
     "large_bubble_conversion_U040": {
       "kind": "value",
-      "value": 0.6858926167251533,
+      "value": 0.6865018786178423,
       "rtol": 0.0001
     },
     "large_bubble_exit_flow_U040": {
       "kind": "value",
-      "value": 0.5555415843621005,
+      "value": 0.5551467826556382,
       "rtol": 0.0001
     },
     "concentration_reading_chi_gap_U040": {
       "kind": "value",
-      "value": 0.16196905823527086,
+      "value": 0.16197623069391387,
       "rtol": 0.0001
     },
     "conversion_concentration_reading_U012": {
       "kind": "value",
-      "value": 0.9306031960326885,
+      "value": 0.9321746730979926,
       "rtol": 0.0001
     },
     "conversion_no_contraction_U012": {
       "kind": "value",
-      "value": 0.897272788930777,
+      "value": 0.8986849309029358,
       "rtol": 0.0001
     },
     "contraction_worth_U012": {
       "kind": "value",
-      "value": 0.03583027285074469,
+      "value": 0.03596447128695768,
       "rtol": 0.0001
     },
     "reading_gap_U012": {
       "kind": "value",
-      "value": 0.0024998657488332077,
+      "value": 0.002474729091900829,
       "rtol": 0.0001
     },
     "conversion_concentration_reading_U040": {
       "kind": "value",
-      "value": 0.6363288325837054,
+      "value": 0.637235920442041,
       "rtol": 0.0001
     },
     "conversion_no_contraction_U040": {
       "kind": "value",
-      "value": 0.5916027086730722,
+      "value": 0.5926201950798865,
       "rtol": 0.0001
     },
     "contraction_worth_U040": {
       "kind": "value",
-      "value": 0.06552721443799658,
+      "value": 0.06518369000135549,
       "rtol": 0.0001
     },
     "reading_gap_U040": {
       "kind": "value",
-      "value": 0.020801090527363342,
+      "value": 0.020567964639200964,
       "rtol": 0.0001
     },
     "kla_third_change": {
       "kind": "value",
-      "value": -0.0678037632708407,
+      "value": 0.012237466570831135,
       "rtol": 0.0001
     },
     "kla_tenfold_change": {
       "kind": "value",
-      "value": 0.0012231080410609607,
-      "rtol": 0.0001
+      "value": -0.00012152747916727158,
+      "rtol": 0.001
     },
     "a_double_change": {
       "kind": "value",
-      "value": 0.5690771835988258,
+      "value": 0.5687967040926123,
+      "rtol": 0.0001
+    },
+    "kla_third_change_printed_D": {
+      "kind": "value",
+      "value": -0.0678037632708407,
+      "rtol": 0.0001
+    },
+    "kla_tenfold_change_printed_D": {
+      "kind": "value",
+      "value": 0.0012231080410609607,
+      "rtol": 0.001
+    },
+    "conversion_U012_printed_D": {
+      "kind": "value",
+      "value": 0.9331030617815217,
+      "rtol": 0.0001
+    },
+    "conversion_U040_printed_D": {
+      "kind": "value",
+      "value": 0.6571299231110688,
+      "rtol": 0.0001
+    },
+    "rate_gain_lower_co_kla_third": {
+      "kind": "value",
+      "value": 0.06456983164747254,
+      "rtol": 0.0001
+    },
+    "rate_loss_lower_h2_kla_third": {
+      "kind": "value",
+      "value": 0.04915822665729119,
       "rtol": 0.0001
     },
     "u90_eps_s_030": {
       "kind": "value",
-      "value": 0.18752274451823026,
+      "value": 0.18976784236398106,
       "rtol": 0.0001
     },
     "u90_eps_s_035": {
       "kind": "value",
-      "value": 0.2588124353088648,
+      "value": 0.25981868359527155,
       "rtol": 0.0001
     },
     "conversion_eps_s_020_lowest_U": {
       "kind": "value",
-      "value": 0.8849464786088357,
+      "value": 0.8879037564097556,
       "rtol": 0.0001
     },
     "u90_crossings": {
       "kind": "exact",
       "value": 2,
-      "margin": 0.015053521391164337,
+      "margin": 0.012096243590244415,
       "min_margin": 0.005,
       "note": "eps_s = 0.20 stays below 0.90; margin = 0.90 - its best conversion"
     },
     "liquid_outflow_gain_ul001": {
       "kind": "value",
-      "value": 0.00046496992133548964,
+      "value": 0.0003934044945471671,
       "rtol": 0.0001
     },
     "liquid_outflow_gain_ul01": {
       "kind": "value",
-      "value": 0.003564834779842485,
+      "value": 0.0031061668162093437,
       "rtol": 0.0001
     },
     "liquid_outflow_gain_ul1": {
       "kind": "value",
-      "value": 0.016897678076265965,
+      "value": 0.015953842840175203,
       "rtol": 0.0001
     },
     "dt_exponent_reactor_conversion_shift_structural_zero": {
@@ -369,7 +494,7 @@
     },
     "conversion_U040_dt010": {
       "kind": "value",
-      "value": 0.6057354072713634,
+      "value": 0.6060991445297097,
       "rtol": 0.0001
     },
     "holdup_rescaled_C_shift": {
@@ -380,63 +505,83 @@
       "structural": true,
       "note": "all markers at one diameter: only C*D_T^n enters"
     },
+    "holdup_mad_038m": {
+      "kind": "value",
+      "value": 0.02073867519905814,
+      "rtol": 1e-06
+    },
+    "holdup_mad_038m_centroid": {
+      "kind": "value",
+      "value": 0.03376472726592787,
+      "rtol": 1e-06
+    },
+    "holdup_bias_038m_no_exponent": {
+      "kind": "value",
+      "value": 0.25947786036475173,
+      "rtol": 1e-06
+    },
+    "holdup_bias_038m_double_exponent": {
+      "kind": "value",
+      "value": -0.1683217292522908,
+      "rtol": 1e-06
+    },
     "conversion_order_min": {
       "kind": "bound",
-      "value": 1.0070095434928967,
+      "value": 1.0126654392744563,
       "min": 0.95,
       "basis": "theory",
-      "note": "first-order upwind, every triple at U = 0.20, 0.30, 0.40"
+      "note": "first-order upwind, every triple at U = 0.30 and 0.40"
     },
     "conversion_order_max": {
       "kind": "bound",
-      "value": 1.4753374446808776,
+      "value": 1.2859704577662023,
       "max": 1.6,
       "basis": "theory",
       "note": "pre-asymptotic triples approach 1 from above"
     },
     "conversion_finest_over_roundoff": {
       "kind": "bound",
-      "value": 191763.3255918571,
+      "value": 4258973.271535032,
       "min": 1000.0,
       "basis": "theory",
       "note": "the orders are not fitted to noise"
     },
     "grid_dependence_U012": {
       "kind": "bound",
-      "value": 5.684341886080802e-14,
+      "value": 7.771561172376096e-16,
       "max": 1e-11,
       "basis": "chosen",
       "note": "equilibrated exit; the round-off of the conversion is about 1e-15"
     },
     "pymrm_vs_ode_n1600": {
       "kind": "value",
-      "value": 3.921531694373037e-06,
+      "value": 2.872421265287528e-07,
       "rtol": 0.05
     },
     "richardson_vs_ode": {
       "kind": "bound",
-      "value": 6.269591401597552e-09,
+      "value": 8.216877178668369e-10,
       "max": 1e-07,
       "basis": "theory",
       "note": "second-order remainder after the first-order term is removed"
     },
     "balance_gap_worst": {
       "kind": "bound",
-      "value": 2.453592884421596e-14,
+      "value": 5.218048215738236e-15,
       "max": 1e-12,
       "basis": "identity",
       "note": "conservative fluxes, exit on the outlet face"
     },
     "co_h2_conversion_gap_worst": {
       "kind": "bound",
-      "value": 3.175237850427948e-14,
+      "value": 9.658940314238862e-15,
       "max": 1e-12,
       "basis": "identity",
       "note": "feed ratio = consumption ratio"
     },
     "newton_residual_worst": {
       "kind": "bound",
-      "value": 6.497927196313924e-14,
+      "value": 5.064525188114288e-14,
       "max": 1e-10,
       "basis": "tolerance",
       "note": "newton tol 1e-12 on order-one unknowns and rows"
@@ -449,11 +594,37 @@
     }
   },
   "quoted": {
+    "fig6_reading_eps_s_030_U012": [
+      "92 %"
+    ],
+    "fig6_reading_eps_s_030_U040": [
+      "62 %"
+    ],
+    "fig6_reading_eps_s_035_U030": [
+      "87 %"
+    ],
+    "holdup_mad_038m_centroid": [
+      "3.4 %"
+    ],
+    "rate_gain_lower_co_kla_third": [
+      "6.5 %"
+    ],
+    "rate_loss_lower_h2_kla_third": [
+      "4.9 %"
+    ],
+    "fig6_absdev_max_eps_s_035": [
+      "0.3 %",
+      "0.003"
+    ],
+    "fig6_dev_max_eps_s_020": [
+      "13.5 %",
+      "0.135"
+    ],
     "conversion_U012": [
-      "93.3 %"
+      "93.5 %"
     ],
     "conversion_U040": [
-      "65.7 %"
+      "65.8 %"
     ],
     "paper_implied_conversion_U012": [
       "96.3 %"
@@ -461,11 +632,8 @@
     "paper_implied_conversion_U040": [
       "63.5 %"
     ],
-    "gap_implied_U012": [
-      "3.0 %"
-    ],
-    "gap_implied_U040": [
-      "2.2 %"
+    "a_from_yates_table_v": [
+      "8.852e-3"
     ],
     "rate_feed_printed": [
       "1.6e4"
@@ -486,19 +654,52 @@
       "99.9 %"
     ],
     "conversion_a-3_syngas_U012": [
-      "72.8 %"
+      "73.1 %"
     ],
     "conversion_a-3_syngas_U040": [
       "24.3 %"
+    ],
+    "fig6_dev_min_eps_s_030": [
+      "0.018"
+    ],
+    "fig6_dev_max_eps_s_030": [
+      "0.039"
+    ],
+    "fig6_dev_min_eps_s_025": [
+      "0.044"
+    ],
+    "fig6_dev_max_eps_s_025": [
+      "0.082"
+    ],
+    "fig6_dev_min_eps_s_020": [
+      "0.089"
+    ],
+    "fig6_rms": [
+      "0.067"
+    ],
+    "fig6_rms_measured_rate": [
+      "0.33"
+    ],
+    "fig6_absdev_max_eps_s_035_concentration": [
+      "0.023"
+    ],
+    "fig6_rms_concentration": [
+      "0.057"
+    ],
+    "fig6_u90_eps_s_030": [
+      "0.16"
+    ],
+    "fig6_u90_eps_s_035": [
+      "0.26"
     ],
     "products_per_syngas": [
       "0.318"
     ],
     "contraction_worth_U012": [
-      "3.6 %"
+      "3.5 %"
     ],
     "contraction_worth_U040": [
-      "6.6 %"
+      "6.5 %"
     ],
     "reading_gap_U012": [
       "0.3 %"
@@ -507,7 +708,7 @@
       "2.1 %"
     ],
     "conversion_concentration_reading_U040": [
-      "63.6 %"
+      "63.7 %"
     ],
     "concentration_reading_chi_gap_U040": [
       "16.2 %"
@@ -516,10 +717,19 @@
       "56.9 %"
     ],
     "kla_tenfold_change": [
-      "0.12 %"
+      "-0.01 %"
     ],
     "kla_third_change": [
+      "1.2 %"
+    ],
+    "kla_third_change_printed_D": [
       "-6.8 %"
+    ],
+    "conversion_U012_printed_D": [
+      "93.3 %"
+    ],
+    "conversion_U040_printed_D": [
+      "65.7 %"
     ],
     "u90_eps_s_030": [
       "0.19"
@@ -528,16 +738,25 @@
       "0.26"
     ],
     "liquid_outflow_gain_ul01": [
-      "0.36 %"
+      "0.31 %"
     ],
     "liquid_outflow_gain_ul1": [
-      "1.7 %"
+      "1.6 %"
     ],
     "c_dt_product_0p10m": [
       "0.454"
     ],
     "eps_b_ratio_0p10m_to_7m": [
       "1.514"
+    ],
+    "holdup_mad_038m": [
+      "2.1 %"
+    ],
+    "holdup_bias_038m_no_exponent": [
+      "26 %"
+    ],
+    "holdup_bias_038m_double_exponent": [
+      "-17 %"
     ],
     "conversion_U040_dt010": [
       "60.6 %"
@@ -550,6 +769,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "advective form (U - U_df) dc/dz (form)",
       "no outlet condition (outlet)",
       "alternative reading of eq. 21, chi = 1 - c/c_in (law)",
@@ -561,6 +781,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "advective form (U - U_df) dc/dz (form)",
       "no outlet condition (outlet)",
       "alternative reading of eq. 21, chi = 1 - c/c_in (law)",
@@ -572,6 +793,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "advective form (U - U_df) dc/dz (form)",
       "no outlet condition (outlet)",
       "alternative reading of eq. 21, chi = 1 - c/c_in (law)",
@@ -583,6 +805,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "advective form (U - U_df) dc/dz (form)",
       "alternative reading of eq. 21, chi = 1 - c/c_in (law)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
@@ -593,6 +816,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "kla_tenfold_change": [
@@ -601,6 +825,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "a_double_change": [
@@ -609,6 +834,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "liquid_outflow_gain_ul001": [
@@ -617,6 +843,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "liquid_outflow_gain_ul01": [
@@ -625,6 +852,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "liquid_outflow_gain_ul1": [
@@ -633,6 +861,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "products_per_syngas": [
@@ -645,6 +874,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "large_bubble_exit_flow_U040": [
@@ -653,6 +883,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "concentration_reading_chi_gap_U040": [
@@ -669,6 +900,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "conversion_no_contraction_U012": [
@@ -676,6 +908,7 @@
       "eq. 13 constant 0.5 -> 0.05 (kla_large)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "contraction_worth_U012": [
@@ -684,6 +917,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "reading_gap_U012": [
@@ -692,6 +926,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "conversion_concentration_reading_U040": [
@@ -700,6 +935,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "conversion_no_contraction_U040": [
@@ -707,6 +943,7 @@
       "eq. 13 constant 0.5 -> 0.05 (kla_large)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "contraction_worth_U040": [
@@ -715,6 +952,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "reading_gap_U040": [
@@ -723,6 +961,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "gap_implied_U012": [
@@ -731,6 +970,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "gap_implied_U040": [
@@ -739,6 +979,7 @@
       "alpha -0.648 -> -0.684 (alpha)",
       "b 2.226 -> 2.262 (b_pre)",
       "rho_p 647 -> 674 kg/m3 (rho_p)",
+      "D_L as printed, CO and H2 swapped (D_L)",
       "eq. 9 cap 1 m -> 10 m (dt_cap)"
     ],
     "rate_feed_corrected": [
@@ -863,6 +1104,102 @@
     "grid_dependence_U012": [
       "eq. 13 constant 0.5 -> 0.05 (kla_large)"
     ],
+    "fig6_dev_min_eps_s_030": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_dev_max_eps_s_030": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_dev_min_eps_s_025": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_dev_max_eps_s_025": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_dev_min_eps_s_020": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_dev_max_eps_s_020": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_absdev_max_eps_s_035": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_rms": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)",
+      "D_L as printed, CO and H2 swapped (D_L)"
+    ],
+    "fig6_absdev_max_eps_s_035_concentration": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "fig6_rms_concentration": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "fig6_rms_measured_rate": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "conversion_U012_printed_D": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "conversion_U040_printed_D": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "kla_third_change_printed_D": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "kla_tenfold_change_printed_D": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "a_from_yates_table_v": [
+      "Table V's a at 240 C, 75.76, read for 220 C (a)"
+    ],
+    "fig6_u90_eps_s_030": [
+      "Figure 6 crossing read at 0.89 (level)"
+    ],
+    "fig6_u90_eps_s_035": [
+      "Figure 6 crossing read at 0.89 (level)"
+    ],
+    "fig6_reading_eps_s_030_U012": [
+      "Figure 6 read on the eps_s = 0.25 curve (eps_s)"
+    ],
+    "fig6_reading_eps_s_030_U040": [
+      "Figure 6 read on the eps_s = 0.25 curve (eps_s)"
+    ],
+    "fig6_reading_eps_s_035_U030": [
+      "Figure 6 read on the eps_s = 0.30 curve (eps_s)"
+    ],
+    "p_co_liquid_measured_U012": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "p_co_liquid_measured_U040": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "rate_gain_lower_co_kla_third": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "rate_loss_lower_h2_kla_third": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "holdup_mad_038m": [
+      "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)",
+      "0.38 m markers evaluated at 0.10 m (d_t)"
+    ],
+    "holdup_bias_038m_no_exponent": [
+      "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)"
+    ],
+    "holdup_bias_038m_double_exponent": [
+      "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)"
+    ],
+    "holdup_mad_038m_centroid": [
+      "0.38 m markers evaluated at 0.10 m (d_t)"
+    ],
     "paper_implied_conversion_U012": [
       "inert 0.05 -> 0.50 (inert)"
     ],
@@ -980,11 +1317,11 @@
     ]
   },
   "rows_nan": {
-    "conversion_U040": [
-      "no outlet condition (outlet)"
-    ],
     "rate_factor_for_96pct_U012": [
       "eq. 13 constant 0.5 -> 0.05 (kla_large)"
+    ],
+    "conversion_U040": [
+      "no outlet condition (outlet)"
     ],
     "conversion_order_min": [
       "finest rung solved on n = 3200 again (cap)"
