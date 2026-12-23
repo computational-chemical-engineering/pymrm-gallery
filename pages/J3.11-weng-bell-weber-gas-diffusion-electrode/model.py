@@ -10,6 +10,7 @@ kinetics. `Params` holds every parameter; its defaults are the baseline set of t
 """
 
 from dataclasses import dataclass, replace
+from functools import lru_cache
 
 import numpy as np
 import scipy.sparse as sp
@@ -593,7 +594,11 @@ class Runs:
         return self._get(("gde", layer, p, n, n_dm, *grid.values()), potentials, lambda: GDE(layer, p, n, n_dm, **grid))
 
     def planar(self, p, potentials, n=240):
-        """``{E: post}`` of the planar electrode."""
+        """``{E: post}`` of the planar electrode; the scan of :func:`planar_scan` is computed once for each input."""
+        if tuple(potentials) == PLANAR_E:
+            g, out = planar_scan(p, n)
+            self.halvings["planar", p, n] = g.halvings
+            return out
         return self._get(("planar", p, n), potentials, lambda: Planar(p, n))
 
     def _get(self, key, potentials, make):
@@ -625,14 +630,25 @@ class Runs:
         return e_top, j, j / (0.1 * F * k * bulk(500.0)[1][1])
 
 
+PLANAR_E = tuple(round(-1.0 - 0.05 * k, 2) for k in range(20))      # potentials of the planar scan, V against SHE
+
+
+@lru_cache(maxsize=None)
+def planar_scan(p, n=240):
+    """The planar electrode at ``PLANAR_E``: the solver object with its states, and ``{E: post}``."""
+    g = Planar(p, n)
+    return g, g.sweep(PLANAR_E)
+
+
+@lru_cache(maxsize=None)
 def planar_maximum(p, n=240):
     """Largest CO current of the planar electrode (mA/cm2) and its potential, or None when there is none.
 
     A scan every 0.05 V from -1.0 to -1.95 V must show one change from rising to falling; the maximum is then a
     bounded search with a solve at every trial potential.
     """
-    g, es = Planar(p, n), [round(-1.0 - 0.05 * k, 2) for k in range(20)]
-    j = np.array([q["JCO"] for q in g.sweep(es).values()])
+    (g, scan), es = planar_scan(p, n), PLANAR_E
+    j = np.array([q["JCO"] for q in scan.values()])
     up = np.sign(np.diff(j))
     if np.all(up > 0):
         return None

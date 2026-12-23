@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -318,14 +318,14 @@
       "value": 0.0,
       "max": 1.0,
       "basis": "chosen",
-      "note": "points: no turn with the pH held at about equal total current"
+      "note": "points: another held pH, an identity: the held curve moved along the potential axis"
     },
     "depth_fix_w": {
       "kind": "bound",
       "value": 0.0,
       "max": 1.0,
       "basis": "chosen",
-      "note": "points: no turn with the pH held at about equal total current"
+      "note": "points: another held pH, an identity: the held curve moved along the potential axis"
     },
     "depth_fine_base_f": {
       "kind": "value",
