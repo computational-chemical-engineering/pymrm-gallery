@@ -10,7 +10,7 @@ Model code of gallery page B1.4. Two routes to the same steady pellet,
     an initial-value integration outward from a prescribed centre
     concentration, which reaches every state of a solution branch (upper,
     middle and lower) in one deterministic pass (the method of Weisz and
-    Hicks' Section VI, which they credit to Wei);
+    Hicks' Section VI, built on a change of variable they credit to Wei);
 
 plus the closed-form isothermal effectiveness factor and the apparent
 activation energy of Weisz and Prater's printed relation.
@@ -630,15 +630,20 @@ def Phi_c_eq10a(beta, gamma, denominator=True):
     return float(np.exp(-gamma * beta / ((1.0 + beta) if denominator else 1.0)))
 
 
-def Phi_c_reduced(beta, gamma, n=1.0, heat=True):
-    """Threshold on the observable ``0.75/|n - gamma beta|``, Mears' (1971) eq. (9).
+def Phi_c_reduced(beta, gamma, mode="capped"):
+    """Threshold on the observable ``0.75/max(1, |1 - gamma beta|)``.
 
-    Mears rounds the 0.75 to 1. The small-``Phi`` expansion for the sphere,
-    ``eta = 1 - (n - gamma beta) Phi/15``, puts ``|eta - 1| = 0.05`` there; near
-    ``gamma beta = n`` the linear term vanishes and the threshold means nothing.
-    ``heat=False`` drops ``gamma beta`` (a defect for the break table).
+    Mears' (1971) eq. (9) with 0.75 for its printed 1 (he states this rounding for
+    his eqs. (2) and (6), page 542), capped at the isothermal value as on page
+    ``B1.7``, because the uncapped bound diverges at ``gamma beta = 1``. The
+    small-``Phi`` expansion for the sphere, ``eta = 1 - (1 - gamma beta) Phi/15``,
+    puts ``|eta - 1| = 0.05`` at the uncapped bound; near ``gamma beta = 1`` the
+    linear term vanishes and that bound means nothing. ``mode="uncapped"`` drops
+    the cap and ``mode="isothermal"`` drops ``gamma beta`` (defects for the break
+    table).
     """
-    d = abs(n - gamma * beta) if heat else abs(n)
+    d = {"capped": max(1.0, abs(1.0 - gamma * beta)), "uncapped": abs(1.0 - gamma * beta),
+         "isothermal": 1.0}[mode]
     return 0.75 / d if d > 0.0 else np.inf
 
 

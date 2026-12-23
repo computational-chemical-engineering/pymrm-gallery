@@ -13,19 +13,19 @@ without knowing the kinetics:
 Phi = (dN/dt) * (1/c_0) * (R^2/D)  <  1
 ```
 
-**A measured rate that passes this test need not be the intrinsic rate: with a heat
-effect a pellet that passes can still run at
-0.484 <!-- claim: eta_at_Phi1_worst_endothermic --> to 1.94 <!-- claim: eta_max_stable_below_threshold -->
-times it.** To stay near the intrinsic rate, require Phi < 0.75/|1 - gamma\*beta| instead
-(Mears' criterion before rounding, `Phi_c_reduced` in `model.py`), for exothermic and
-endothermic reactions alike, but not where gamma\*beta is near 1; the effectiveness factor
-eta is then within 0.0529 <!-- claim: reduced_threshold_worst_eta_deviation --> of 1. The
-extension for exothermic reactions that Weisz and Hicks print, eq. (10a), is much stricter
-than needed there and must not be used for endothermic ones. Several steady states can
-share one Phi, but at most one of them is stable, so a measured Phi still fixes eta. This
-is for a first-order reaction in a sphere without an external film, over the page's grid of
-gamma (activation energy over RT at the surface) and beta (largest temperature rise over
-the surface temperature).
+**A measured rate that passes the Weisz-Prater test, Phi = r_obs R^2/(D_e c_0) < 1, need
+not be the intrinsic rate: with a heat effect a pellet that passes can still run at about
+half or about twice it.** To stay within about 5 % of the intrinsic rate, require
+Phi < 0.75/max(1, |1 - gamma\*beta|) instead, for exothermic and endothermic reactions
+alike. The extension for exothermic reactions that Weisz and Hicks print, eq. (10a), is
+stricter than needed for beta >= 0.1, by a factor of about
+4 <!-- claim: eq10a_min_conservatism --> to
+1.0e5 <!-- claim: eq10a_max_conservatism -->, and must not be used for endothermic ones.
+Several steady states can share one Phi, but for given beta and gamma at most one of them
+is stable, so a measured Phi still fixes the effectiveness factor. All of this is for a
+first-order reaction in a sphere without an external film, with gamma = 10 to 40
+(activation energy over RT at the surface) and -0.4 <= beta <= 0.6 (largest temperature
+rise over the surface temperature).
 
 - **Source:** `index.py` (paired with `index.ipynb`); the rate laws, the pymrm
   pellet and the shooting branch tracer in `model.py`, tested by `test_model.py`
@@ -77,8 +77,10 @@ equations: eq. (1) OCRs as `$:$<I` and eq. (10a) as `expCrBK1 + LOI`.
    outside the page's tolerance band on eta. For an endothermic pellet eq. (10a) fails, as Mears (1971) states: its
    threshold is reached only at eta of
    0.290 <!-- claim: eq10a_endothermic_eta_at_threshold_max --> or less. Mears' eq. (9) with
-   its unrounded constant gives the edge of that band for either sign of beta, off by at most
-   a fraction 0.0554 <!-- claim: reduced_threshold_vs_5pc_point_worst -->.
+   0.75 for its printed 1 (he states this rounding for his eqs. (2) and (6), page 542) gives the edge of that band for either sign of beta, off by at most
+   a fraction 0.0554 <!-- claim: reduced_threshold_vs_5pc_point_worst --> in the cases with gamma\*beta <= 0 or >= 2; between them the threshold is capped at 0.75, the capped form of page `B1.7`, and is stricter than needed; eta at the capped threshold is within 0.0529 <!-- claim: reduced_threshold_worst_eta_deviation --> of 1 in every grid case and in five more with gamma\*beta between 0.25 and 1.5 at gamma = 20. For Mears' typical |beta| up to 0.1 (page 543) and gamma = 40, Phi = 1 admits eta from
+   0.754 <!-- claim: eta_at_Phi1_mears_typical_endothermic --> to
+   1.25 <!-- claim: eta_at_Phi1_mears_typical_exothermic -->.
 3. **The paper's Section V claim** that the observable "has removed the
    multiplicity" is tested. Over all steady states it postpones it, from beta*gamma =
    4.91 <!-- claim: multiplicity_onset_betagamma_min --> to
@@ -178,7 +180,7 @@ No `data/`: nothing is digitised and no CSV is shipped.
   not at the boundary." It does help: the lowest turning point of Phi,
   0.1005 <!-- claim: observable_fold_turning_point_Phi_min -->, lies far above the threshold of
   eq. (10a), and every fold lies at least a factor
-  3.08 <!-- claim: lowest_fold_over_reduced_threshold --> above that of Mears' eq. (9).
+  3.08 <!-- claim: lowest_fold_over_reduced_threshold --> above the threshold 0.75/max(1, |1 - gamma\*beta|).
 - 2026-12-22: said without a condition that eq. (10a) "holds eta within 0.0134" of 1 at
   its threshold. That holds on the page's grid of beta, which starts well above zero. As beta goes to 0
   the deviation grows to the isothermal one; it is

@@ -32,11 +32,11 @@ validation:
 adds: >
   Nothing to the criterion or to Weisz and Hicks' extension of it; both are
   reproduced as printed. What is added is the part left as an order of
-  magnitude, and the stability of the states. A rate with Phi < 1 comes from a
+  magnitude, and eigenvalues that confirm the stability argument of Weisz and Hicks (page 270, Fig. 6). A rate with Phi < 1 comes from a
   pellet that is not ignited, but with a heat effect it can still be about half
   or about twice the intrinsic rate; for eta near 1 require
-  Phi < 0.75/|1 - gamma beta| (Mears' eq. (9) before rounding, not near
-  gamma beta = 1), for either sign of beta. At Phi = 1: eta = 0.9353 for a
+  Phi < 0.75/max(1, |1 - gamma beta|) (Mears' eq. (9) with 0.75 for its
+  printed 1, capped at the isothermal value as on B1.7), for either sign of beta. At Phi = 1: eta = 0.9353 for a
   first-order sphere, 0.6948 for a slab; the spread across geometries falls
   from 0.240 to 0.132 on the volume-to-surface length. Across kinetics on one
   shape it runs from exactly 1 (zero order, where eta = 1 identically up to

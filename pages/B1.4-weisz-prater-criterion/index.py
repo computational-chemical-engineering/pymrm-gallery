@@ -30,14 +30,15 @@
 # $\Phi = r_\mathrm{obs}R^2/(D_ec_0) < 1$, need not be the intrinsic rate: with a
 # heat effect a pellet that passes can still run at about half or about twice it.**
 # To stay within about 5 % of the intrinsic rate, require
-# $\Phi < 0.75/|1 - \gamma\beta|$ instead, for exothermic and endothermic reactions
-# alike, but not where $\gamma\beta$ is near 1. The extension for exothermic reactions
-# that Weisz and Hicks print, eq. (10a), is much stricter than needed there and must
-# not be used for endothermic ones. Several steady states can share one $\Phi$, but at
-# most one of them is stable, so a measured $\Phi$ still fixes the effectiveness
-# factor. This is for a first-order reaction in a sphere without an external film,
-# with $\gamma = 10$ to $40$ (activation energy over $RT$ at the surface) and
-# $-0.4 \le \beta \le 0.6$ (largest temperature rise over the surface temperature).
+# $\Phi < 0.75/\max(1, |1 - \gamma\beta|)$ instead, for exothermic and endothermic
+# reactions alike. The extension for exothermic reactions that Weisz and Hicks print,
+# eq. (10a), is stricter than needed for $\beta \ge 0.1$, by a factor of about 4 to
+# $10^5$, and must not be used for endothermic ones. Several steady states can share
+# one $\Phi$, but for given $\beta$ and $\gamma$ at most one of them is stable, so a
+# measured $\Phi$ still fixes the effectiveness factor. All of this is for a
+# first-order reaction in a sphere without an external film, with $\gamma = 10$ to
+# $40$ (activation energy over $RT$ at the surface) and $-0.4 \le \beta \le 0.6$
+# (largest temperature rise over the surface temperature).
 #
 # Every other pellet page in this gallery runs the problem **forwards**: you know
 # the rate constant, you compute the effectiveness factor. An experimenter cannot
@@ -373,8 +374,9 @@ FIG7D_STROKE_PX = (6.0, 7.0)
 # reaches 1 is $\phi_0$*. It forms no grid and shares only the rate function with
 # `Pellet`. Parametrising by $y_c = 1 - e^{-t}$ instead of $\phi_0$ traverses the
 # **whole** solution branch in one pass, including the unstable middle branch.
-# This is the method of Weisz and Hicks' Section VI (journal page 273), which they
-# credit to Wei: assume $y(0)$, integrate until $y = 1$, then compute $\phi_0^2$.
+# This is the method of Weisz and Hicks' Section VI (journal page 273), built on a
+# change of variable they credit to Wei: assume $y(0)$, integrate until $y = 1$, then
+# compute $\phi_0^2$.
 # `Branch` traces it on a fixed ladder of $\tau = \ln t$ and caches every state,
 # so a root scan with `pymrm.checks.find_roots` on the same ladder costs only its
 # refinements.
@@ -923,6 +925,8 @@ claims.value("eta_at_Phi1_beta03_gamma20", MAP[(0.3, 20.0)]["eta_iso"], rtol=1e-
 claims.value("eq10a_worst_eta_deviation_exothermic",
              max(abs(v["eta_nis"] - 1.0) for v in exo.values()), rtol=1e-3)
 claims.value("eq10a_max_conservatism", exo[K_CONS]["Phi5"] / exo[K_CONS]["Phi_c"], rtol=1e-3)
+claims.value("eq10a_min_conservatism", min(v["Phi5"] / v["Phi_c"] for v in exo.values() if v["Phi5"]),
+             rtol=1e-3)
 for key, name in ((K_EXO, "eta_at_Phi1_worst_exothermic"), (K_ENDO, "eta_at_Phi1_worst_endothermic")):
     brk(f"branch traced with nu = 1 at beta = {key[0]}, gamma = {key[1]:.0f}", name,
         Branch(1, WeiszHicks(*key)).where(lambda p, e, P: P - 1.0)[1])
@@ -933,6 +937,7 @@ _lab = "eq. (10a) exponent without its 1 + beta (denominator=False)"
 brk(_lab, "eq10a_worst_eta_deviation_exothermic",
     max(abs(v["eta_nis"] - 1.0) for v in _mb.values() if v["eta_nis"] is not None))
 brk(_lab, "eq10a_max_conservatism", _mb[K_CONS]["Phi5"] / _mb[K_CONS]["Phi_c"])
+brk(_lab, "eq10a_min_conservatism", min(v["Phi5"] / v["Phi_c"] for v in _mb.values() if v["Phi5"]))
 
 print("eq. (1), Phi < 1, applied to an EXOTHERMIC pellet:")
 print(f"  largest eta of a steady state at Phi = 1: {claims['eta_at_Phi1_worst_exothermic']:.4g} at "
@@ -1003,15 +1008,18 @@ print("why the restriction matters.")
 # **Weakly exothermic pellets, and a threshold for either sign.** The sweep above
 # starts at $\beta = 0.1$. As $\beta \to 0$ eq. (10a) becomes eq. (1), so it must
 # inherit the isothermal deviation; the next cell measures where it starts to admit
-# more than 5 %. The same cell tests Mears' (1971) eq. (9) before he rounds its
-# constant 0.75 to 1 (derived and audited on [`B1.7`](../B1.7-mears-criteria/)): for
-# a first-order sphere $\eta = 1 - (1 - \gamma\beta)\Phi/15 + \dots$, so the 5 %
-# point lies near
+# more than 5 %. The same cell tests Mears' (1971) eq. (9) with 0.75 for its printed 1
+# (he states this rounding for his eqs. (2) and (6), page 542; derived and audited on
+# [`B1.7`](../B1.7-mears-criteria/)): for a first-order sphere
+# $\eta = 1 - (1 - \gamma\beta)\Phi/15 + \dots$, so the 5 % point lies near
 #
 # $$\Phi = \frac{0.75}{|1 - \gamma\beta|},$$
 #
 # except near $\gamma\beta = 1$, where the two effects cancel and the linear term
-# says nothing.
+# says nothing. There the uncapped bound is far too lax, so the threshold used here is
+# capped at the isothermal $0.75$, $\Phi < 0.75/\max(1, |1 - \gamma\beta|)$, the capped
+# form of page [`B1.7`](../B1.7-mears-criteria/). The cell tests it on every case of the
+# grid and on further values of $\gamma\beta$ between 0 and 2 at $\gamma = 20$.
 
 # %%
 BETA_SMALL = (1e-3, 1e-2, 2e-2, 5e-2)
@@ -1051,31 +1059,63 @@ print(f"For gamma*beta below about {claims['eq10a_admits_5pc_below_gammabeta']:.
 print(f"{100 * (1 - TH['sphere'][3]):.1f} % as beta goes to 0.")
 
 
-def dev_reduced(beta, gamma, heat=True):
-    """eta - 1 at the threshold 0.75/|1 - gamma beta| on the traced branch."""
-    Pc = Phi_c_reduced(beta, gamma, heat=heat)
-    return BR[(beta, gamma)].where(lambda p, e, P: P - Pc)[1] - 1.0
+GB_EXTRA = (0.25, 0.5, 0.75, 1.25, 1.5)       # gamma*beta between 0 and 2, where the grid has no case
+GAMMA_EXTRA = 20.0
+BR_EXTRA = {(gb / GAMMA_EXTRA, GAMMA_EXTRA): Branch(2, WeiszHicks(gb / GAMMA_EXTRA, GAMMA_EXTRA))
+            for gb in GB_EXTRA}
 
 
-K_RED = [k for k in MAP if abs(1.0 - k[0] * k[1]) >= 0.5]   # leaves out gamma*beta = 1
-RED = {k: (Phi_c_reduced(*k), dev_reduced(*k)) for k in K_RED}
-print(f"\nthreshold 0.75/|1 - gamma beta|, {len(K_RED)} of the {len(MAP)} cases (gamma*beta = 1 left out)")
-print(f"{'beta':>6} {'gamma':>6} | {'0.75/|1 - gb|':>14} {'Phi @ 5 %':>10} {'ratio':>7} {'eta there':>10} | "
+def dev_reduced(beta, gamma, mode="capped"):
+    """eta - 1 at the threshold 0.75/max(1, |1 - gamma beta|) on the traced branch."""
+    Pc = Phi_c_reduced(beta, gamma, mode)
+    br = BR[(beta, gamma)] if (beta, gamma) in BR else BR_EXTRA[(beta, gamma)]
+    return br.where(lambda p, e, P: P - Pc)[1] - 1.0
+
+
+# the ratio to the true 5 % point is stated where the cap is inactive: gamma*beta <= 0 or >= 2
+K_RED = [k for k in MAP if k[0] * k[1] <= 0.0 or k[0] * k[1] >= 2.0]
+K_ALL = list(MAP) + list(BR_EXTRA)
+K_GB1 = [k for k in MAP if abs(k[0] * k[1] - 1.0) < 1e-9][0]   # the grid case where the cap acts
+RED = {k: (Phi_c_reduced(*k), dev_reduced(*k)) for k in K_ALL}
+print(f"\nthreshold 0.75/max(1, |1 - gamma beta|): {len(MAP)} cases of the grid and "
+      f"{len(BR_EXTRA)} more at gamma = {GAMMA_EXTRA:g}")
+print(f"{'beta':>6} {'gamma':>6} | {'threshold':>10} {'Phi @ 5 %':>10} {'ratio':>7} {'eta there':>10} | "
       f"{'eq. (10a)':>10}")
 for k, (Pc, d) in RED.items():
-    print(f"{k[0]:6.2f} {k[1]:6.1f} | {Pc:14.4g} {MAP[k]['Phi5']:10.4g} {Pc / MAP[k]['Phi5']:7.3f} "
-          f"{1 + d:10.4f} | {MAP[k]['Phi_c']:10.3g}")
+    if k in MAP:
+        print(f"{k[0]:6.3f} {k[1]:6.1f} | {Pc:10.4g} {MAP[k]['Phi5']:10.4g} {Pc / MAP[k]['Phi5']:7.3f} "
+              f"{1 + d:10.4f} | {MAP[k]['Phi_c']:10.3g}")
+    else:
+        print(f"{k[0]:6.3f} {k[1]:6.1f} | {Pc:10.4g} {'':>10} {'':>7} {1 + d:10.4f} | {'':>10}")
 claims.value("reduced_threshold_worst_eta_deviation", max(abs(d) for _, d in RED.values()), rtol=1e-3)
 claims.value("reduced_threshold_vs_5pc_point_worst",
-             max(abs(Pc / MAP[k]["Phi5"] - 1.0) for k, (Pc, _) in RED.items()), rtol=1e-3)
-_lab_r = "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
+             max(abs(RED[k][0] / MAP[k]["Phi5"] - 1.0) for k in K_RED), rtol=1e-3)
+_lab_r = "threshold 0.75/|1 - gamma beta| without gamma beta (mode='isothermal')"
 brk(_lab_r, "reduced_threshold_worst_eta_deviation",
-    max(abs(dev_reduced(*k, heat=False)) for k in K_RED))
+    max(abs(dev_reduced(*k, mode="isothermal")) for k in K_ALL))
 brk(_lab_r, "reduced_threshold_vs_5pc_point_worst",
-    max(abs(Phi_c_reduced(*k, heat=False) / MAP[k]["Phi5"] - 1.0) for k in K_RED))
-print(f"It lies within {100 * claims['reduced_threshold_vs_5pc_point_worst']:.1f} % of the 5 % point for "
-      f"either sign of beta, and |eta - 1| there is at most "
-      f"{claims['reduced_threshold_worst_eta_deviation']:.4f}.")
+    max(abs(Phi_c_reduced(*k, mode="isothermal") / MAP[k]["Phi5"] - 1.0) for k in K_RED))
+_lab_cap = "threshold 0.75/|1 - gamma beta| without the cap at 0.75 (mode='uncapped')"
+brk(_lab_cap, "reduced_threshold_worst_eta_deviation",
+    max(abs(dev_reduced(*k, mode="uncapped")) for k in K_ALL
+        if Phi_c_reduced(*k, mode="uncapped") < np.inf))
+print(f"It lies within {100 * claims['reduced_threshold_vs_5pc_point_worst']:.1f} % of the 5 % point in "
+      f"the {len(K_RED)} cases with gamma*beta <= 0 or >= 2, and |eta - 1| at the threshold is at most "
+      f"{claims['reduced_threshold_worst_eta_deviation']:.4f} in all {len(K_ALL)}.")
+
+# Mears (1971, page 543) calls $|\beta|$ up to 0.1 typical, with $\gamma$ from 10 to 40.
+# What $\Phi = 1$ admits at the largest $\gamma$ there:
+BETA_MEARS, GAMMA_MEARS = 0.1, 40.0
+_eta_mears = {s_: Branch(2, WeiszHicks(s_ * BETA_MEARS, GAMMA_MEARS)).where(lambda p, e, P: P - 1.0)[1]
+              for s_ in (-1.0, 1.0)}
+claims.value("eta_at_Phi1_mears_typical_endothermic", _eta_mears[-1.0], rtol=1e-3)
+claims.value("eta_at_Phi1_mears_typical_exothermic", _eta_mears[1.0], rtol=1e-3)
+for _s, _name in ((-1.0, "eta_at_Phi1_mears_typical_endothermic"), (1.0, "eta_at_Phi1_mears_typical_exothermic")):
+    brk("branch traced with nu = 1 at Mears' typical beta", _name,
+        Branch(1, WeiszHicks(_s * BETA_MEARS, GAMMA_MEARS)).where(lambda p, e, P: P - 1.0)[1])
+print(f"Mears' typical |beta| = {BETA_MEARS:g}, gamma = {GAMMA_MEARS:g}: Phi = 1 admits eta from "
+      f"{claims['eta_at_Phi1_mears_typical_endothermic']:.3f} to "
+      f"{claims['eta_at_Phi1_mears_typical_exothermic']:.3f}.")
 
 # %%
 # A confusion count over a stated grid of MEASUREMENTS. For each (beta, gamma) and
@@ -1414,7 +1454,8 @@ print("the computation alone.")
 # ### 6. Which of these states can a pellet stay in?
 #
 # A steady state from which a small disturbance grows is never measured. Weisz and
-# Hicks say so of the dashed stretches of their Fig. 7. Here it is computed.
+# Hicks say so of the dashed stretches of their Fig. 7, and argue on page 270 that the
+# middle one of three states is metastable. Here it is computed.
 # `Pellet.leading_eigenvalue` returns the largest growth rate of a disturbance of the
 # transient pellet at fixed $\phi_0$, which is what an experiment holds: the catalyst,
 # its size and the surface state. The Lewis number is taken as 1, that is, heat and
@@ -1605,16 +1646,16 @@ print(f"the other {len(UNCLEAN) - claims['fn_eq1_exothermic_no_stable_state']} b
 
 
 # how far below the folds a threshold that keeps eta near 1 lies
-def fold_margin(heat=True):
-    return min(min(P for *_, P in tp) / Phi_c_reduced(*k, heat=heat) for k, tp in TURN.items())
+def fold_margin(mode="capped"):
+    return min(min(P for *_, P in tp) / Phi_c_reduced(*k, mode) for k, tp in TURN.items())
 
 
 claims.value("lowest_fold_over_reduced_threshold", fold_margin(), rtol=1e-3)
-brk(_lab_r, "lowest_fold_over_reduced_threshold", fold_margin(heat=False))
+brk(_lab_r, "lowest_fold_over_reduced_threshold", fold_margin("isothermal"))
 print("\nlowest turning point of Phi against the two thresholds for exothermic pellets")
 for k, tp in TURN.items():
     print(f"  beta = {k[0]}, gamma = {k[1]:.0f}: {min(P for *_, P in tp):.4f} against "
-          f"{Phi_c_reduced(*k):.4f} = 0.75/|1 - gamma beta| and {MAP[k]['Phi_c']:.2g} of eq. (10a)")
+          f"{Phi_c_reduced(*k):.4f} = 0.75/max(1, |1 - gamma beta|) and {MAP[k]['Phi_c']:.2g} of eq. (10a)")
 print(f"A tighter threshold removes the ambiguity altogether: every fold lies at least a factor "
       f"{claims['lowest_fold_over_reduced_threshold']:.1f} above both.")
 _r3 = RNG[(0.3, 40.0)]
@@ -1632,8 +1673,7 @@ print("the fold lies between them, on the stretch the paper dashes.")
 # What $\Phi < 1$ guarantees for a pellet that can exist is therefore modest but not
 # empty: it is not ignited, and its rate is between the endothermic and the exothermic
 # extreme printed above. It does not say that the rate is within 5 % of the intrinsic
-# one. For that, use $\Phi < 0.75/|1 - \gamma\beta|$ for either sign of $\beta$, away from
-# $\gamma\beta = 1$.
+# one. For that, use $\Phi < 0.75/\max(1, |1 - \gamma\beta|)$ for either sign of $\beta$.
 
 # %%
 def draw(ax, k, x, **kw):
@@ -1834,7 +1874,8 @@ print("rows that do not fail their claim: "
 # Weisz and Hicks' extension of it; both are reproduced as printed. What the page
 # adds is the exact value of what Weisz and Hicks state as an order of magnitude,
 # computed with two independent solvers that agree to the levels printed above, and
-# the stability of the states. pymrm supplies one
+# an eigenvalue for each state, which confirms the stability that Weisz and Hicks
+# argue from heat production and removal (page 270, Fig. 6). pymrm supplies one
 # of them: the finite-volume pellet with operators assembled once, an exact
 # Jacobian through `construct_coefficient_matrix`, `newton` with bounds, the
 # surface gradient through `compute_boundary_values`, the Jacobian whose largest
@@ -1865,8 +1906,8 @@ display(Markdown(f"""
 - **Eq. (10a), its price and its limit.** It passes {claims['fn_eq10a_exothermic']} of the
   unclean measurements here and holds $\\eta$ within
   ${100 * claims['eq10a_worst_eta_deviation_exothermic']:.1f}$ % of 1 at its threshold for
-  $\\beta \\ge {min(k[0] for k in exo):g}$, paying with a conservatism up to a factor
-  ${claims['eq10a_max_conservatism']:.3g}$ in $\\Phi$. For smaller $\\beta$ the deviation grows
+  $\\beta \\ge {min(k[0] for k in exo):g}$, paying with a conservatism of a factor
+  ${claims['eq10a_min_conservatism']:.2g}$ to ${claims['eq10a_max_conservatism']:.3g}$ in $\\Phi$. For smaller $\\beta$ the deviation grows
   to the isothermal ${100 * (1 - claims['eta_at_Phi1_sphere_first_order']):.1f}$ % as
   $\\beta \\to 0$, so for $\\gamma\\beta$ below about
   ${claims['eq10a_admits_5pc_below_gammabeta']:.2f}$ it too passes states outside 5 %.
@@ -1876,10 +1917,15 @@ display(Markdown(f"""
   it is reached only at $\\eta \\le {claims['eq10a_endothermic_eta_at_threshold_max']:.3g}$,
   so eq. (10a) passes {claims['fn_eq10a_endothermic']} of the
   {claims['not_clean_endothermic']} unclean endothermic measurements.
-- **A threshold that works for either sign.** Mears' eq. (9) with its unrounded constant,
+- **A threshold that works for either sign.** Mears' eq. (9) with 0.75 for its printed 1,
   $\\Phi < 0.75/|1 - \\gamma\\beta|$, lies within
   ${100 * claims['reduced_threshold_vs_5pc_point_worst']:.1f}$ % of the true 5 % point in
-  the {len(K_RED)} cases with $\\gamma\\beta \\ne 1$.
+  the {len(K_RED)} cases with $\\gamma\\beta \\le 0$ or $\\ge 2$; between them it is capped at
+  $0.75$ and stricter than needed ($0.75$ against
+  ${MAP[K_GB1]['Phi5']:.2f}$ at $\\gamma\\beta = 1$). At the $|\\beta| = {BETA_MEARS:g}$ that
+  Mears (page 543) calls typical, with $\\gamma = {GAMMA_MEARS:g}$, $\\Phi = 1$ admits
+  $\\eta$ from ${claims['eta_at_Phi1_mears_typical_endothermic']:.3f}$ to
+  ${claims['eta_at_Phi1_mears_typical_exothermic']:.3f}$.
 - **The Section V claim, tested.** Over all steady states the observable postpones the
   multiplicity, from $\\beta\\gamma = {claims['multiplicity_onset_betagamma_min']:.2f}$ to
   ${claims['multiplicity_onset_betagamma_max']:.2f}$ in $\\phi_0$ to
@@ -1918,12 +1964,13 @@ display(Markdown(f"""
 # threshold and the length are not separable, and quoting $\Phi < 1$ without
 # saying whether $L$ is $R$ or $V/S$ leaves a factor $(\nu+1)^2 = 9$ on a sphere.
 # If the reaction has a heat effect, estimate $\beta$ and $\gamma$ and require
-# $\Phi < 0.75/|n - \gamma\beta|$ with $\Phi$ on $R$ (Mears' eq. (9) before rounding,
-# audited on [`B1.7`](../B1.7-mears-criteria/); not near $\gamma\beta = n$): it gives
+# $\Phi < 0.75/\max(|n|, |n - \gamma\beta|)$ with $\Phi$ on $R$ (Mears' eq. (9) with
+# 0.75 for its printed 1, capped at the isothermal value as on
+# [`B1.7`](../B1.7-mears-criteria/)): where $\gamma\beta \le 0$ or $\ge 2n$ it gives
 # the 5 % point of the map above, to the per cent printed there, for either sign of
-# $\beta$ at first order. Eq. (10a) is safe for exothermic pellets with
-# $\beta \ge 0.1$ but orders of magnitude too strict, and must not be used for
-# endothermic ones. If $\beta\gamma$ is above the onsets printed in the fold
+# $\beta$ at first order; between them it is stricter than needed. Eq. (10a) is safe
+# for exothermic pellets with $\beta \ge 0.1$ but stricter than needed there, by the
+# factors printed above, and must not be used for endothermic ones. If $\beta\gamma$ is above the onsets printed in the fold
 # section, several steady states share one $\Phi$, at most one of them stable. A
 # passing $\Phi$ under eq. (1) still
 # admits several per cent in $\eta$ and in the apparent activation energy; the

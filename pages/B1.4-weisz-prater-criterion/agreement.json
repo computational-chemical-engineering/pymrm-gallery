@@ -200,6 +200,11 @@
       "value": 101005.58619255075,
       "rtol": 0.001
     },
+    "eq10a_min_conservatism": {
+      "kind": "value",
+      "value": 3.6578843282246125,
+      "rtol": 0.001
+    },
     "eq10a_endothermic_eta_at_threshold_max": {
       "kind": "value",
       "value": 0.2898492230207413,
@@ -233,6 +238,16 @@
     "reduced_threshold_vs_5pc_point_worst": {
       "kind": "value",
       "value": 0.05537125815397759,
+      "rtol": 0.001
+    },
+    "eta_at_Phi1_mears_typical_endothermic": {
+      "kind": "value",
+      "value": 0.7542738102622982,
+      "rtol": 0.001
+    },
+    "eta_at_Phi1_mears_typical_exothermic": {
+      "kind": "value",
+      "value": 1.2487706633887241,
       "rtol": 0.001
     },
     "fn_eq1_exothermic": {
@@ -533,6 +548,9 @@
     "eq10a_max_conservatism": [
       "eq. (10a) exponent without its 1 + beta (denominator=False)"
     ],
+    "eq10a_min_conservatism": [
+      "eq. (10a) exponent without its 1 + beta (denominator=False)"
+    ],
     "eq10a_endothermic_eta_at_threshold_max": [
       "eq. (10a) exponent without its 1 + beta (denominator=False)"
     ],
@@ -549,10 +567,17 @@
       "truth tolerance 4 % for 5 %"
     ],
     "reduced_threshold_worst_eta_deviation": [
-      "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
+      "threshold 0.75/|1 - gamma beta| without gamma beta (mode='isothermal')",
+      "threshold 0.75/|1 - gamma beta| without the cap at 0.75 (mode='uncapped')"
     ],
     "reduced_threshold_vs_5pc_point_worst": [
-      "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
+      "threshold 0.75/|1 - gamma beta| without gamma beta (mode='isothermal')"
+    ],
+    "eta_at_Phi1_mears_typical_endothermic": [
+      "branch traced with nu = 1 at Mears' typical beta"
+    ],
+    "eta_at_Phi1_mears_typical_exothermic": [
+      "branch traced with nu = 1 at Mears' typical beta"
     ],
     "fn_eq10a_exothermic": [
       "eq. (10a) without its exponential factor (eq. (1) applied)"
@@ -658,7 +683,7 @@
       "unstable stretch taken between the turns of Phi, not of phi_0"
     ],
     "lowest_fold_over_reduced_threshold": [
-      "threshold 0.75/|1 - gamma beta| without gamma beta (heat=False)"
+      "threshold 0.75/|1 - gamma beta| without gamma beta (mode='isothermal')"
     ],
     "Phi_flux_minus_Phi_volume": [
       "rate 1 % too large in the model (scale=1.01)",
