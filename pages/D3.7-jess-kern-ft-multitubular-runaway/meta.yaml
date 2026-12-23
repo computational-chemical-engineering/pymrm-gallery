@@ -28,7 +28,7 @@ reference:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_forms.py]
-runtime_seconds: 202
+runtime_seconds: 254
 datasets:
   - jess-kern-2009-table1.csv
   - jess-kern-2009-printed.csv
@@ -57,12 +57,16 @@ adds: >
 agreement: >
   At 224 C, 6 <!-- claim: r1_n_within --> of 8 printed numbers lie within half a unit (misses: the
   1-D conversion and the CO conversion printed as 32 %). Runaway limits at the 450 C ceiling:
-  2-D 248.952 <!-- claim: r3_TC2D_450_C --> C, 1-D 252.189 <!-- claim: r3_TC1D_450_C --> C,
-  gap 3.237 <!-- claim: r3_gap_K --> K against the printed 8 K and Fig. 8's
+  2-D 248.95 <!-- claim: r3_TC2D_450_C --> C, 1-D 252.19 <!-- claim: r3_TC1D_450_C --> C,
+  gap 3.24 <!-- claim: r3_gap_K --> K against the printed 8 K and Fig. 8's
   3.26 <!-- claim: r3_fig8_gap_K --> K. Fig. 8 crossings: both limits lie about
   0.45 <!-- claim: r3_TC2D_minus_fig8_K --> K above the digitised curves, outside the 0.2 K
   reading error; 0 <!-- claim: r2_fig8_cross_n_within --> of 6 crossings within it. Post's
-  Table 4: 27 <!-- claim: r5_phi_n_within --> of 29 Thiele moduli within half a unit.
+  Table 4: 27 <!-- claim: r5_phi_n_within --> of 29 Thiele moduli within half a unit. Replacing Jess and
+  Kern's pellet diffusivity by Post's (both per volume of pellet) raises the 2-D limit by
+  2.9 <!-- claim: r5_pellet_limit_shift_K --> K and the margin (limit minus the cooling temperature
+  for the same conversion) by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K: the choice between the two
+  diffusivities moves the limit by about as much as the choice between a 1-D and a 2-D model.
 
 caveats: >
   The paper states no runaway criterion in its text; Fig. 8 marks T_ignition by a dotted tangent
@@ -70,6 +74,7 @@ caveats: >
   reaches 450 C and reads Fig. 8 at the same ceiling; the tangent construction is reported beside it. The page states its readings
   of the heats of reaction (per mol of H2), the inlet concentration (constant molar density), the
   sign of the cooling term of eq 28 and the wall thickness; each is a break row. The rate expressions are
-  applied at bed temperatures above the paper's allowed maximum. The pellet rescaling is a
-  sensitivity using a diffusivity inferred from experiments with cobalt on silica, not a claim
-  about the iron pellet. No plant data are compared.
+  applied at bed temperatures above the paper's allowed maximum. The pellet density
+  that puts the two pellet diffusivities on one basis is inferred from the paper's equations, not
+  printed. Post et al.'s diffusivity comes from experiments with cobalt on silica; the page makes no
+  claim about the iron pellet from it. No plant data are compared.

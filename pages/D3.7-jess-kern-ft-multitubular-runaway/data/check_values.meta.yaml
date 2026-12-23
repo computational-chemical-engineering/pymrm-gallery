@@ -19,8 +19,8 @@ source:
 
 acquisition:
   method: computed by a second route, not by the page
-  resolution: "12 significant digits (rounding up to 5e-12 relative); each row's rtol (1e-11 or looser) is the agreement the page must reach"
-  operator: "Claude Opus 5.5 (assisted): plan agent's script d37_check_values.py (numpy and scipy, no pymrm, no page code; closed forms with brentq, the isothermal limit by quadrature, the 1-D model by Radau asserted against LSODA, the 2-D model by orthogonal collocation in (r/R)^2 at two orders with Radau in z, critical temperatures by bisection on a terminal event), 2026-11-30"
+  resolution: "12 significant digits, 8 or 9 for the TPP2D_ rows (rounding up to 5e-12 relative); each row's rtol (1e-11 or looser) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script d37_check_values.py (numpy and scipy, no pymrm, no page code; closed forms with brentq, the isothermal limit by quadrature, the 1-D model by Radau asserted against LSODA, the 2-D model by orthogonal collocation in (r/R)^2 at two orders with Radau in z, critical temperatures by bisection on a terminal event), 2026-11-30; rows P_rho_p_, P_D_JK_bedbasis, TPP_ and TPP2D_ by Claude Opus 5.6 (assisted) with a separate script (numpy and scipy, no pymrm, no page code: brentq for the Thiele modulus, collocation in (r/R)^2 at 5 and 7 interior points with Radau in z, brentq on the event dT/dz = 0 on the axis; the same script returns the base row TC_2D_ceil450_C to 1e-8 relative), 2026-12-23"
   date: 2026-11-30
   estimated_error: "none beyond floating point for the closed-form rows; rows from quadrature, ODE or collocation carry the route's own error, stated in each row's rtol"
 
@@ -28,8 +28,10 @@ conditions: >
   Test condition T (Jess and Kern Figs 4, 6, 7; p. 1170): iron catalyst, Table 1 parameters,
   T_in = T_cool = 224 C (497.15 K). Rows T1D_ are the 1-D model, T2D_ the 2-D model, TISO_ the
   isothermal FT-only limit, TC_ the critical cooling temperature (axis T_max reaches the 450 C or
-  400 C ceiling, T_in = T_cool), P_ the Post et al. constants at their printed conditions, TP_ the
-  rescaling of eqs 13-15 to Post's diffusivity. Units as named in each row.
+  400 C ceiling, T_in = T_cool), P_ the Post et al. constants at their printed conditions and the
+  pellet density implied by Jess and Kern's eqs 5, 8, 11 and 13 with Vp/Ap,ex = 0.5 mm, TPP_ the tube
+  with eqs 13-15 times the constant sqrt(D_Post/(rho_b/rho_p)/D_JK) at 224 C, both diffusivities per
+  volume of pellet and rho_p taken at 240 C. Units as named in each row.
 
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations file"}
