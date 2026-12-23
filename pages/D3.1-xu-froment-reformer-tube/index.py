@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Steam methane reformer tube (Xu and Froment, 1989)"
-# description: "Is the conversion of an industrial reformer tube limited by the heat flux? Part II's own model, rebuilt and probed."
+# description: "In a rebuild of Xu and Froment's reformer tube the exit conversion responds far more to heat than to catalyst activity, under an imposed wall flux and under an imposed wall temperature."
 # categories: [sec:D, struct:S2, struct:S3, struct:S8, tier:T1, data:tier4]
 # date: 2026-11-28
 # ---
@@ -26,16 +26,28 @@
 #
 # **Catalog ID:** `D3.1` · **Structures:** `S2`, `S3`, `S8` · **Tier:** T1
 #
-# Xu and Froment (1989, Part II) put their Part I kinetics into a slab model of the
-# catalyst ring and the slab into a one-dimensional heterogeneous model of an industrial
-# reformer tube, and state (p. 101) that the conversion "is limited mainly by the heat flux
-# supplied per unit weight of catalyst". This page rebuilds that model with pymrm and
-# tests the statement inside it: how much does the exit conversion respond to the
-# catalyst activity, and how much to the heat? It also audits the printed inputs and
-# compares the pellet and the tube with the paper's figures.
+# Xu and Froment (1989) simulated the tube of an industrial steam reformer, in which methane
+# and steam react over catalyst rings heated through the wall, and concluded that the heat flux
+# is the main limit on the conversion. **In this page's rebuild of their model the exit
+# conversion does follow the heat: at the 232 kW per tube that the page reads from their
+# profiles, one percent more heat raises the conversion at the end of the heated length about
+# 122 times as much as one percent more catalyst activity when the wall flux is imposed, and
+# about 42 times as much when the outer wall temperature is imposed and the extra heat comes
+# from a hotter wall.** The ratio stays above ten for catalyst activities from 0.5 to
+# 2.246 times the reference value of the kinetics and in every other sweep of the page; for a
+# catalyst a hundred times less active it does not. The paper does not print the activity, the
+# equilibrium constants or the furnace model, so these are choices of this page. Every
+# comparison is with the authors' own simulation, not with plant data.
+#
+# **The paper.** Part II (the second of two papers) puts the Part I kinetics into a slab model
+# of the catalyst ring and the slab into a one-dimensional heterogeneous model of the tube, and
+# states (p. 101) that the conversion "is limited mainly by the heat flux supplied per unit
+# weight of catalyst". The page tests that statement inside a rebuild of the model, audits
+# the printed inputs and compares the pellet and the tube with the paper's figures.
 #
 # **What the comparison is.** Part II prints no plant measurement. Every comparison on
-# this page is with the authors' own simulation (Figs. 3 to 7), digitised: a
+# this page is with the authors' own simulation (Figs. 3, 5, 6 and 7, digitised, and the
+# zero of a rate read on Fig. 4): a
 # reproduction test of a model, not a validation against data.
 
 # %%
@@ -75,6 +87,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import HTML, Markdown, display
 from scipy.interpolate import CubicSpline
+from scipy.optimize import minimize_scalar
 from pymrm.checks import find_roots, observed_orders
 
 from gallery_utils import Claims, assert_check_values, load_data, load_meta
@@ -122,8 +135,10 @@ def show(frame, uuid, digits=None):
 # endothermic), CO + H2O ⇌ CO2 + H2 (II) and CH4 + 2 H2O ⇌ CO2 + 4 H2 (III), and the
 # heat for I and III comes through the tube wall. Two things can limit the exit
 # conversion: the catalyst (activity and pore diffusion) or the heat that reaches the gas.
-# Part II's industrial simulation found effectiveness factors near 0.02, so only a thin
-# outer shell of each ring works, and concluded that the heat flux is the limit. A
+# Part II's industrial simulation found effectiveness factors near 0.02. It also found
+# reactions I and III above 70 % of equilibrium in the second half of the tube, rising only
+# slowly to 80 % because the rising temperature shifts the equilibrium, and from that
+# concluded that the heat flux is the main limit. A
 # statement of that kind is a statement about a sensitivity, so this page measures the
 # two sensitivities in a rebuild of the authors' model.
 #
@@ -131,7 +146,8 @@ def show(frame, uuid, digits=None):
 
 # %%
 ST_ = load_data("xu-froment-1989-ii-statements.csv", page=PAGE, dtype=str)
-say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.itertuples()))
+say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.itertuples())
+    + "\n\nS6 goes on: \"despite the decrease of the rate of reaction III\".")
 
 # %% [markdown]
 # ## The published model
@@ -167,8 +183,10 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 #
 # **Effective diffusivity (eqs. 1-5).** For each pore class i,
 # 1/D_A(r_i) = 1/D_mA + 1/D_KA(r_i), averaged with the pore-volume fractions of Table 1,
-# times ε_s/τ with τ = 3.54 (fitted in Part II). D_mA is Wilke's mixture rule over
-# Fuller binaries at the bulk state, D_K = (d_i/3) (8RT/(πM))^(1/2).
+# times ε_s/τ with τ = 3.54 (fitted in Part II) and D_K = (d_i/3) (8RT/(πM))^(1/2). For D_mA
+# this page uses Wilke's mixture rule over Fuller binaries at the bulk state (choice A9).
+# Part II (p. 99) instead takes the binaries from "the Wilke-Chang equation (1955)" and the
+# mixture value from eq. 3.2.c-7 of Froment and Bischoff (1979), a book not read for this page.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -185,14 +203,17 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 # | id | choice | alternative swept |
 # |---|---|---|
 # | A1 | activity a = 1 | 0.5, 1.225, 2, 2.246 |
-# | A2 | C2.1's K1, K2 | the factors Figs. 5 and 7 imply (R1) |
+# | A2 | C2.1's K1, K2 | the factors Figs. 5 and 7 imply, and those Figs. 3 and 5 imply (R1) |
 # | A3 | ε_s = V_g ρ_s (ρ_s as pellet density) | ρ_s as skeletal density |
 # | A4 | Knudsen class diameters at bin midpoints (first bin 30 Å) | geometric means |
 # | A5 | ε_B = 0.50 (not printed) | 0.40, 0.60 |
 # | A6 | rate active over the whole 2 mm layer | zero beyond 0.08 mm (the paper's inner spline) |
-# | A7 | heat: flux of Fig. 3's wall-difference shape, duty from Fig. 3's exit state | constant flux; duty with the axis factor; imposed T_w with calibrated U |
+# | A7 | heat: flux of Fig. 3's wall-difference shape, duty from Fig. 3's exit state | constant flux; duty with the axis read as x/(1 + ζ); imposed T_w with calibrated U |
 # | A8 | p_t(z) from Fig. 3 (linear interpolation, 29 bar at the inlet) | linear 29 - 0.27 z bar (test case B) |
+# | A9 | D_mA: Wilke's rule over Fuller binaries (Part II: Wilke-Chang binaries, eq. 3.2.c-7 of Froment and Bischoff, 1979) | none |
 # | A10 | no film resistance, pellet at the gas temperature (as the paper) | none |
+# | A11 | ρ_B counts the whole ring as active, although its core is "completely inert" (p. 98) | inside the ε_B sweep |
+# | A12 | Fig. 3's conversion axis is (x + ζ)/(1 + ζ), feed CO2 counted as converted (R1) | x/(1 + ζ), as labelled |
 
 # %%
 C21 = "C2.1-xu-froment-smr"
@@ -235,16 +256,21 @@ print(f"eps_s = {CASE.eps_s:.6f}, rho_B = {CASE.rho_B:.1f} kg/m3, F0 = {CASE.F0:
 #   profiles, digitised (reading errors in each sidecar: T ±1.5 K, conversion ±0.003,
 #   V ±0.005, eta ±0.0007, partial pressures 0.0002 to 0.001 bar). They are model
 #   output, not measurements (data tier 4 by provenance).
+# - `xu-froment-1989-ii-fig3-inlet.csv`: where the gas temperature and the two conversion
+#   curves of Fig. 3 meet the axis at z = 0.
+# - Froment, De Wilde and Bischoff (2011, Example 11.9.1.A, pp. 604 to 613) reprint the case.
+#   Their input table gives 81.4 vol. % CH4 where Part II prints 81.5; R1 uses it.
 # - Loaded from other pages: C2.1's Part I parameter table (C2.1 finds that its
 #   equilibrium correlation is not in the paper and that the activity level of the
 #   industrial catalyst is not stated: both enter here as choices A1, A2); C2.5's NIST
-#   Shomate rows (the H2 row is valid to 1000 K and is applied above it in the hottest tubes, whose highest gas temperature is stated in R4; flagged);
+#   Shomate rows (the H2 row is valid to 1000 K and is applied above it in the hot tubes, up to the temperature stated in the finding; flagged);
 #   A4.5's Table I diffusion volumes and atomic weights.
 # - `check_values.csv`: independent values from a second route (scipy Radau and a
 #   finite-difference slab), asserted below before any result.
 
 # %%
 F3 = load_data("xu-froment-1989-ii-fig3.csv", page=PAGE)
+F30 = load_data("xu-froment-1989-ii-fig3-inlet.csv", page=PAGE).iloc[0]            # the z = 0 end of Fig. 3
 F5 = load_data("xu-froment-1989-ii-fig5.csv", page=PAGE)
 F6 = load_data("xu-froment-1989-ii-fig6.csv", page=PAGE)
 F7 = load_data("xu-froment-1989-ii-fig7.csv", page=PAGE).set_index("species")
@@ -319,6 +345,9 @@ def extrap(res, key, ns, z_at):
 # result is shown. The studies are functions of the defect a break row injects.
 
 # %%
+Y_CH4_2011 = 81.4      # vol. %, the CH4 entry of the same table in Froment, De Wilde and Bischoff (2011, p. 604)
+
+
 def table2_study(molar_volume=22.414, rho_skeletal=False, l_act=None, eps_B=0.50, drop_first_pore=False,
                  y_ch4_pct=None):
     """R1: the printed feed, pores and ring, recomputed."""
@@ -329,6 +358,16 @@ def table2_study(molar_volume=22.414, rho_skeletal=False, l_act=None, eps_B=0.50
     comp_sum = 100 * sum(y.values())
     F0 = P("equiv_CH4_feed")
     st = P("steam_feed") / molar_volume
+
+    def preconverted(y_ch4):
+        """Feed ratios after the higher hydrocarbons have become CH4, CO2 and H2 with steam: C, O and H
+        balances with F0 of CH4 left."""
+        f = {**y, "CH4": y_ch4}
+        carbon = ng * (f["CH4"] + 2 * f["C2H6"] + 3 * f["C3H8"] + 4 * f["C4H10"] + 5 * f["C5H12"])
+        hydrogen = ng * (4 * f["CH4"] + 6 * f["C2H6"] + 8 * f["C3H8"] + 10 * f["C4H10"] + 12 * f["C5H12"])
+        co2 = carbon - F0                                  # mol CO2 made; each takes 2 H2O
+        return ((ng * f["CO2"] + co2) / F0, (st - 2 * co2) / F0, ((hydrogen - 4 * F0) / 2 + 2 * co2) / F0)
+    closed, closed_ii = preconverted(Y_CH4_2011 / 100), preconverted(y["CH4"])
     vg = sum(PORE_DV[1:] if drop_first_pore else PORE_DV) * 1e-3
     rho = P("rho_s")
     eps_p, eps_k = vg * rho, vg / (1 / rho + vg)
@@ -346,6 +385,9 @@ def table2_study(molar_volume=22.414, rho_skeletal=False, l_act=None, eps_B=0.50
                                            + 4 * y["C4H10"] + 5 * y["C5H12"]),
         steam_kmol_h_at_22414=st, steam_ratio_from_Nm3=st / F0,
         n2_ratio_from_Nm3=y["N2"] * ng / F0, co2_ratio_from_Nm3=y["CO2"] * ng / F0,
+        T2_closed_CO2_CH4=closed[0], T2_closed_H2O_CH4=closed[1], T2_closed_H2_CH4=closed[2],
+        T2_closed_CO2_CH4_815=closed_ii[0], T2_closed_H2O_CH4_815=closed_ii[1], T2_closed_H2_CH4_815=closed_ii[2],
+        ring_active_fraction=va1 / v_ring,
         T2_comp_sum_pct=comp_sum, eps_s_rho_pellet=eps, eps_s_rho_skeletal=eps_k, skeletal_density_if_pellet=rho / (1 - eps),
         ring_volume_m3=v_ring, ring_active_volume_lateral_m3=va1,
         ring_active_volume_with_ends_m3=va2, ring_av_ratio_lateral_only=lat * l / va1,
@@ -353,7 +395,53 @@ def table2_study(molar_volume=22.414, rho_skeletal=False, l_act=None, eps_B=0.50
         rho_B_page=rho * (1 - eps_B), catalyst_heated_kg=rho * (1 - eps_B) * CASE.omega * CASE.L_heat)
 
 
-def figure_study(co2_nm3=False, t_col="T_K", sensible=False, col="x_0e-5m", f5_z=4.0, f5_end=11.1):
+def f3_xy(q, reading="carbon"):
+    """(x, y) from values q on Fig. 3's conversion axis. ``carbon``: the axis is (x + zeta)/(1 + zeta), feed CO2
+    counted as converted (A12); ``label``: it is x/(1 + zeta), as labelled; ``x``: it is x itself."""
+    q = np.asarray(q, dtype=float)
+    return {"carbon": q * (1 + N0[4]) - N0[4], "label": q * (1 + N0[4]), "x": q}[reading]
+
+
+def f3_at(col, z):
+    """Fig. 3's column at z, linear between its readings."""
+    f = F3.dropna(subset=[col])
+    return np.interp(z, f.z_m, f[col])
+
+
+def k_factors(reading="carbon", t_col="T_K", offset=None, dx=0.0, dy=0.0):
+    """ln of the factors on C2.1's K1 and K2 for which Fig. 3's state has Fig. 5's V1 and V2, at the rows of
+    Fig. 5 from 2 to 11.1 m. ``offset``: x = X (1 + zeta) - offset instead of a named reading."""
+    out = []
+    for r in F5[(F5.z_m >= 2.0) & (F5.z_m <= 11.1)].itertuples():
+        q = np.array([f3_at("CH4_axis", r.z_m) + dx, f3_at("CO2_axis", r.z_m) + dy])
+        x, y = f3_xy(q, reading) if offset is None else q * (1 + N0[4]) - offset
+        T = f3_at(t_col, r.z_m)
+        v = CASE.approach(CASE.state(x, y, float(np.interp(r.z_m, *FIG3_PT)))[0], T)
+        out.append((math.log(v[0] / r.V1), math.log(v[1] / r.V2)))
+    return np.array(out)
+
+
+def axis_offset(**kw):
+    """The offset on Fig. 3's axis for which the two factors vary least along the tube."""
+    return float(minimize_scalar(lambda o: float(np.sum(k_factors(offset=o, **kw).var(axis=0))),
+                                 bounds=(0.0, 0.1), method="bounded", options={"xatol": 1e-9}).x)
+
+
+def axis_study(reading="carbon", t_col="T_K"):
+    """The K factors of Figs. 3 and 5 in the page's reading and with the axis read as x, and the fitted offset."""
+    out = {}
+    for rd, tag in ((reading, ""), ("x", "_as_x")):
+        lf = k_factors(rd, t_col)
+        for j in (0, 1):
+            out[f"F3_K{j + 1}_min{tag}"], out[f"F3_K{j + 1}_max{tag}"] = np.exp([lf[:, j].min(), lf[:, j].max()])
+            out[f"F3_K{j + 1}_mean{tag}"] = math.exp(lf[:, j].mean())
+    out["F3_axis_offset"] = axis_offset(t_col=t_col)
+    off = [axis_offset(t_col=t_col, **kw) for kw in (dict(dx=0.003), dict(dx=-0.003), dict(dy=0.003), dict(dy=-0.003))]
+    out["F3_axis_offset_lo"], out["F3_axis_offset_hi"] = min(off), max(off)
+    return out
+
+
+def figure_study(co2_nm3=False, t_col="T_K", sensible=False, col="x_0e-5m", f5_z=4.0, f5_end=11.1, reading="carbon"):
     """R1: algebra on the digitised Figs. 3, 5 and 7 (no model solve)."""
     ps = np.array([F7.loc[k, col] for k in ("CH4", "H2O", "H2", "CO", "CO2")])
     a_co, a_co2 = ps[3] / ps[0], ps[4] / ps[0]
@@ -385,11 +473,12 @@ def figure_study(co2_nm3=False, t_col="T_K", sensible=False, col="x_0e-5m", f5_z
     out["F3_T4_K"] = T4
     for z3, z5, tag in ((4.0, 4.0, "4m"), (11.12, f5_end, "1112m")):    # Fig. 3's own composition
         e3 = f3.loc[z3]
-        pq = CASE.state(e3.CH4_axis, e3.CO2_axis, float(np.interp(z3, FIG3_PT[0], FIG3_PT[1])))[0]
+        pq = CASE.state(*f3_xy([e3.CH4_axis, e3.CO2_axis], reading), float(np.interp(z3, FIG3_PT[0], FIG3_PT[1])))[0]
         v = CASE.approach(pq, e3[t_col])
         out[f"F3_K1_factor_fig3comp_{tag}"] = v[0] / F5.set_index("z_m").loc[z5].V1
         out[f"F3_K2_factor_fig3comp_{tag}"] = v[1] / F5.set_index("z_m").loc[z5].V2
-    out["F3_x_4m"], out["F3_y_4m"] = f3.loc[4.0].CH4_axis, f3.loc[4.0].CO2_axis
+    out["F3_x_4m"], out["F3_y_4m"] = f3_xy([f3.loc[4.0].CH4_axis, f3.loc[4.0].CO2_axis], reading)
+    out.update(axis_study(reading, t_col))
     case = CASE
     if sensible:                       # break: enthalpy without formation (reaction heat dropped)
         h298 = case.h_i(298.15)
@@ -400,10 +489,15 @@ def figure_study(co2_nm3=False, t_col="T_K", sensible=False, col="x_0e-5m", f5_z
     out["F3_duty_W_axis_as_x"] = duty
     out["F3_duty_W_axis_times_1pz"] = case.h_flow(e.CH4_axis * (1 + N0[4]), e.CO2_axis * (1 + N0[4]),
                                                   e.T_K) - H0
+    out["F3_x_exit"], out["F3_y_exit"] = f3_xy([e.CH4_axis, e.CO2_axis], reading)
+    duty_x, duty = duty, case.h_flow(out["F3_x_exit"], out["F3_y_exit"], e.T_K) - H0
+    out["F3_duty_W"], out["F3_duty_kW"] = duty, duty / 1e3
     Sz = lambda z: np.polyval(np.polyint(S_COEF), z) / S_INT
-    for z in (0.25, 0.75, 6.0):
-        r = f3.loc[z]
-        out[f"F3_excess_kW_{z:g}"] = (case.h_flow(r.CH4_axis, r.CO2_axis, r.T_K) - H0 - duty * Sz(z)) / 1e3
+    for z in (0.0, 0.25, 0.75, 6.0):
+        r = f3.loc[z] if z > 0 else F30
+        for rd, D, tag in ((reading, duty, ""), ("x", duty_x, "_as_x")):
+            xz, yz = f3_xy([r.CH4_axis, r.CO2_axis], rd)
+            out[f"F3_excess_kW_{z:g}{tag}"] = (case.h_flow(xz, yz, r.T_K) - H0 - D * Sz(z)) / 1e3
     ri, re = CASE.d_ti / 2, CASE.d_te / 2
     out["F3_lambda_st_implied"] = duty * ri * math.log(re / ri) / (math.pi * CASE.d_ti * S_INT)
     return out
@@ -606,20 +700,26 @@ print(f"V5: rates against C2.1's XuFroment.rates, worst relative gap {V5['V5_rat
 #
 # ### R1: the printed material
 #
-# Table 2 does not close. At 22.414 m³/kmol the 135.00 Nm³/h of natural gas carry more
-# hydrocarbon carbon than the 5.168 kmol/h "equivalent CH4 feed", and the steam and CO2
-# ratios from the Nm³ flows differ from the printed ratios (3.358, 0.056). Fig. 7's
-# surface composition decides which feed the simulation used: x and y follow from its
+# Table 2 closes once its "Equiv. CH4 feed" is read as the feed after the higher hydrocarbons
+# have reacted with steam to CH4, CO2 and H2, a step that Part II does not describe. The
+# natural gas itself carries more carbon than the 5.168 kmol/h of equivalent CH4, and that
+# extra carbon is the added CO2: with 5.168 kmol/h of CH4 given, the C, O and H balances over
+# the Nm³ flows (22.414 m³/kmol) predict the three printed ratios when the CH4 entry is the 81.4 vol. % of
+# the 2011 reprint (Part II prints 81.5). Fig. 7's
+# surface composition confirms that the simulation used this feed: x and y follow from its
 # CO/CH4 and CO2/CH4, and the printed ratios then predict its H2O/CH4 and H2/CH4.
 
 # %%
 r1 = pd.DataFrame([
     ("hydrocarbon carbon in the natural gas (kmol/h)", TAB["ng_hydrocarbon_carbon_kmol_h"], P("equiv_CH4_feed")),
-    ("H2O/CH4 from the Nm3 flows", TAB["steam_ratio_from_Nm3"], P("ratio_H2O_CH4")),
-    ("CO2/CH4 from the Nm3 flows", TAB["co2_ratio_from_Nm3"], P("ratio_CO2_CH4")),
+    ("H2O/CH4 of the raw Nm3 flows", TAB["steam_ratio_from_Nm3"], P("ratio_H2O_CH4")),
+    ("CO2/CH4 of the raw Nm3 flows", TAB["co2_ratio_from_Nm3"], P("ratio_CO2_CH4")),
+    ("H2O/CH4 after the pre-conversion", TAB["T2_closed_H2O_CH4"], P("ratio_H2O_CH4")),
+    ("CO2/CH4 after the pre-conversion", TAB["T2_closed_CO2_CH4"], P("ratio_CO2_CH4")),
+    ("H2/CH4 after the pre-conversion", TAB["T2_closed_H2_CH4"], P("ratio_H2_CH4")),
     ("N2/CH4 from the Nm3 flows", TAB["n2_ratio_from_Nm3"], P("ratio_N2_CH4")),
     ("Fig. 7 H2/CH4, predicted with the printed ratios", FIG["F7_H2_over_CH4_predicted"], FIG["F7_H2_over_CH4_read"]),
-    ("Fig. 7 H2/CH4, predicted with the Nm3 CO2", FIG["F7_H2_over_CH4_predicted_Nm3_CO2"], FIG["F7_H2_over_CH4_read"]),
+    ("Fig. 7 H2/CH4, predicted with the raw Nm3 CO2", FIG["F7_H2_over_CH4_predicted_Nm3_CO2"], FIG["F7_H2_over_CH4_read"]),
     ("Fig. 7 H2O/CH4, predicted", FIG["F7_H2O_over_CH4_predicted"], FIG["F7_H2O_over_CH4_read"]),
     ("eps_s, rho_s as pellet density", TAB["eps_s_rho_pellet"], np.nan),
     ("eps_s, rho_s as skeletal density", TAB["eps_s_rho_skeletal"], np.nan),
@@ -629,34 +729,57 @@ r1 = pd.DataFrame([
 ], columns=["quantity", "recomputed", "printed or read"])
 show(r1, "d31r1", "6g")
 
-say(f"Fig. 7 at 4 m gives x = {FIG['F7_x_from_surface']:.6f} and y = {FIG['F7_y_from_surface']:.6f}. "
+_p7 = F7["x_0e-5m"]                                      # surface partial pressures; nitrogen from the CH4 balance
+F7_SUM = float(_p7[["CH4", "H2O", "H2", "CO", "CO2"]].sum() + _p7["CH4"] * N0[5] / (1 - FIG["F7_x_from_surface"]))
+say(f"**The feed.** The balances after pre-conversion give CO2/CH4 = {TAB['T2_closed_CO2_CH4']:.4f}, H2O/CH4 = "
+    f"{TAB['T2_closed_H2O_CH4']:.4f} and H2/CH4 = {TAB['T2_closed_H2_CH4']:.4f}, against {P('ratio_CO2_CH4')}, "
+    f"{P('ratio_H2O_CH4')} and {P('ratio_H2_CH4')} printed. They use {Y_CH4_2011} vol. % CH4, the entry in the 2011 "
+    f"reprint of the table, with which the composition sums to "
+    f"{TAB['T2_comp_sum_pct'] - P('y_CH4_natural_gas') + Y_CH4_2011:.1f}; Part II prints {P('y_CH4_natural_gas')}, a sum of "
+    f"{TAB['T2_comp_sum_pct']:.1f} and, by the same balances, {TAB['T2_closed_CO2_CH4_815']:.4f}, "
+    f"{TAB['T2_closed_H2O_CH4_815']:.4f} and {TAB['T2_closed_H2_CH4_815']:.4f}.\n\n"
+    f"**Fig. 7 and the ring.** Fig. 7 at 4 m gives x = {FIG['F7_x_from_surface']:.6f} and y = {FIG['F7_y_from_surface']:.6f}. "
     f"With the printed ratios the predicted H2/CH4 is {FIG['F7_H2_over_CH4_predicted']:.5f} against "
-    f"{FIG['F7_H2_over_CH4_read']:.5f} read; with the CO2 of the Nm3 feed it would be "
+    f"{FIG['F7_H2_over_CH4_read']:.5f} read; with the CO2 of the raw Nm3 feed it would be "
     f"{FIG['F7_H2_over_CH4_predicted_Nm3_CO2']:.5f}. The simulation used 5.168 kmol/h and the printed "
     f"ratios. The factor 1.071 is not reproduced: lateral faces give a ring a_v equal to the slab's "
     f"exactly ({TAB['ring_av_ratio_lateral_only']:.12f}), lateral and end faces "
-    f"{TAB['ring_av_ratio_lateral_ends']:.5f}. Table 2's natural gas composition sums to "
-    f"{TAB['T2_comp_sum_pct']:.1f} vol. % with the printed CH4 entry of {P('y_CH4_natural_gas')} %.\n\n"
-    f"**Fig. 3's energy.** Read as x (the axis is labelled x/(1 + zeta)), Fig. 3's exit state holds "
-    f"{FIG['F3_duty_W_axis_as_x'] / 1e3:.3f} kW more enthalpy than the feed "
-    f"({FIG['F3_duty_W_axis_times_1pz'] / 1e3:.3f} kW with the axis factor): that is the duty this "
-    f"page imposes. With the flux shape of Fig. 3's wall difference T_w - T_i, the state at 0.25 m holds "
-    f"{FIG['F3_excess_kW_0.25']:.2f} kW more than the feed plus the heat added to 0.25 m "
-    f"({FIG['F3_excess_kW_0.75']:.2f} kW at 0.75 m, {FIG['F3_excess_kW_6']:.2f} kW at 6 m). The page "
-    f"cannot decide the cause and compares the profiles with this offset stated. A wall of constant "
-    f"conductivity carrying that duty implies lambda_st = {FIG['F3_lambda_st_implied']:.1f} W/(m K), a "
-    f"derived number, not a material property.\n\n"
+    f"{TAB['ring_av_ratio_lateral_ends']:.5f}. The 2 mm layers on the lateral faces are "
+    f"{TAB['ring_active_fraction']:.3f} of the ring's volume; the page's bed density counts all of it (A11).\n\n"
+    f"**Fig. 3's conversion axis.** It is labelled x/(1 + ζ), with ζ = {N0[4]:g} the CO2/CH4 ratio of the feed. "
+    f"The page reads it as (x + ζ)/(1 + ζ), the feed's CO2 counted as converted; the paper does not say this, and the 2011 reprint keeps the label (p. 610). "
+    f"Reasons: (1) both conversion curves start together at {F30.CH4_axis:.3f} (± 0.003) at z = 0, where the "
+    f"conversion is zero (printed in the reprint, p. 606), close to ζ/(1 + ζ) = {N0[4] / (1 + N0[4]):.3f}; (2) with the slope 1 + ζ and a free offset, the "
+    f"factors on K1 and K2 that Figs. 3 and 5 together imply vary least from 2 to 11.1 m for an offset of "
+    f"{FIG['F3_axis_offset']:.3f} ({FIG['F3_axis_offset_lo']:.3f} to {FIG['F3_axis_offset_hi']:.3f} when one of the "
+    f"curves is moved by its reading error; below 2 m the CO content is a small difference of two readings, and Fig. 5's rows there are left out); (3) the energy at 0.25 and 0.75 m, below. Against it: the energy at 6 m; Fig. 7 at 4 m gives "
+    f"x = {FIG['F7_x_from_surface']:.3f}, and Fig. 3 gives {FIG['F3_x_4m']:.3f} in this reading and "
+    f"{f3_at('CH4_axis', 4.0):.3f} read as x (y = {FIG['F7_y_from_surface']:.3f} against {FIG['F3_y_4m']:.3f} and {f3_at('CO2_axis', 4.0):.3f}; "
+    f"with the nitrogen Fig. 7's partial pressures add up to {F7_SUM:.2f} bar where Fig. 3 has {float(np.interp(4.0, *FIG3_PT)):.2f} bar, so the two "
+    f"figures do not show quite the same state); the exit state of the tube, which fits both other readings better (R3); and the figure's gas temperature starts at {F30.T_K:.0f} K, below Table 2's "
+    f"{CASE.T0} K, so at z = 0 neither reading closes the energy balance "
+    f"({FIG['F3_excess_kW_0']:+.1f} kW in this reading, {FIG['F3_excess_kW_0_as_x']:+.1f} kW read as x).\n\n"
+    f"**Fig. 3's energy.** Fig. 3's exit state is then x = {FIG['F3_x_exit']:.4f}, y = {FIG['F3_y_exit']:.4f} and holds "
+    f"{FIG['F3_duty_W'] / 1e3:.3f} kW more enthalpy than the feed: the duty this page imposes. With the flux shape "
+    f"of Fig. 3's wall difference T_w - T_i, the state differs from the feed plus the heat added by "
+    f"{FIG['F3_excess_kW_0.25']:+.2f} kW at 0.25 m, {FIG['F3_excess_kW_0.75']:+.2f} kW at 0.75 m and "
+    f"{FIG['F3_excess_kW_6']:+.2f} kW at 6 m. Read as x, the figure gives a duty of {FIG['F3_duty_W_axis_as_x'] / 1e3:.3f} "
+    f"kW and differences of {FIG['F3_excess_kW_0.25_as_x']:+.2f}, {FIG['F3_excess_kW_0.75_as_x']:+.2f} and "
+    f"{FIG['F3_excess_kW_6_as_x']:+.2f} kW; read as x/(1 + ζ), a duty of {FIG['F3_duty_W_axis_times_1pz'] / 1e3:.3f} kW. "
+    f"A wall of constant conductivity carrying the page's duty implies "
+    f"lambda_st = {FIG['F3_lambda_st_implied']:.1f} W/(m K), a derived number, not a material property.\n\n"
     f"**The temperature at 4 m.** Fig. 5's V1 and V2 with Fig. 7's surface composition give "
     f"T = {FIG['F7F5_T_from_V1_K']:.2f} K (from V1) and {FIG['F7F5_T_from_V2_K']:.2f} K (from V2) under "
     f"C2.1's constants, against {FIG['F3_T4_K']:.2f} K read on Fig. 3. At Fig. 3's temperature the figures "
-    f"imply K1 x {FIG['F3_K1_factor_implied_at_4m']:.4f} and K2 x {FIG['F3_K2_factor_implied_at_4m']:.4f}. "
-    f"With Fig. 3's own composition instead of Fig. 7's the factors are "
-    f"{FIG['F3_K1_factor_fig3comp_4m']:.3f} and {FIG['F3_K2_factor_fig3comp_4m']:.3f} at 4 m and "
-    f"{FIG['F3_K1_factor_fig3comp_1112m']:.3f} and {FIG['F3_K2_factor_fig3comp_1112m']:.3f} at 11.12 m "
-    f"(Fig. 3 reads x = {FIG['F3_x_4m']:.4f}, y = {FIG['F3_y_4m']:.4f} at 4 m against "
-    f"{FIG['F7_x_from_surface']:.4f}, {FIG['F7_y_from_surface']:.4f} from Fig. 7, reading error 0.003). "
-    f"No pair of constant factors reconciles Figs. 3, 5 and 7; the authors' constants are not printed "
-    f"and the page cannot decide the cause.")
+    f"imply K1 x {FIG['F3_K1_factor_implied_at_4m']:.4f} and K2 x {FIG['F3_K2_factor_implied_at_4m']:.4f}.\n\n"
+    f"**Figs. 3 and 5 together.** With Fig. 3's own composition the factors stay between {FIG['F3_K1_min']:.2f} and "
+    f"{FIG['F3_K1_max']:.2f} for K1 and between {FIG['F3_K2_min']:.2f} and {FIG['F3_K2_max']:.2f} for K2 from 2 to "
+    f"11.1 m (at 4 m {FIG['F3_K1_factor_fig3comp_4m']:.3f} and {FIG['F3_K2_factor_fig3comp_4m']:.3f}, at 11.12 m "
+    f"{FIG['F3_K1_factor_fig3comp_1112m']:.3f} and {FIG['F3_K2_factor_fig3comp_1112m']:.3f}), so there one pair of nearly "
+    f"constant factors describes both figures. Read as x, Fig. 3 would need {FIG['F3_K1_min_as_x']:.2f} to "
+    f"{FIG['F3_K1_max_as_x']:.2f} and {FIG['F3_K2_min_as_x']:.2f} to {FIG['F3_K2_max_as_x']:.2f}. Fig. 7 does not fit the "
+    f"pair (x = {FIG['F7_x_from_surface']:.4f} at 4 m against {FIG['F3_x_4m']:.4f} on Fig. 3). The authors' constants are "
+    f"not printed and the page cannot decide the cause.")
 
 # %% [markdown]
 # ### R2: the pellet
@@ -747,10 +870,10 @@ say(f"At the 4 m state ({R2['R2_eta1_4m']:.4f} for eta1 and {R2['R2_eta3_4m']:.4
     f"CH4 rate; the lateral layers as cylindrical shells give {PC['C_shell_outer_over_slab_CH4']:.5f} "
     f"(outer) and {PC['C_shell_inner_over_slab_CH4']:.6f} (inner) of the slab rate per volume, "
     f"{PC['C_lateral_ring_over_slab_CH4']:.6f} volume-weighted: the slab is right for the lateral "
-    f"faces and the division by 1.071 is not supported by them. At the inlet state the observed "
-    f"activation energy is {C0['C0_Eapp_observed_CH4_kJmol']:.2f} kJ/mol against "
-    f"{C0['C0_Eapp_intrinsic_CH4_kJmol']:.2f} intrinsic, a ratio of {C0['C0_Eapp_ratio']:.4f}, not "
-    f"\"approximately half\" (S7); eta_CH4 there is {C0['C0_eta_CH4_ring']:.5f}.")
+    f"faces and the division by 1.071 is not supported by them. At the inlet state the rate's own "
+    f"temperature sensitivity is {C0['C0_Eapp_intrinsic_CH4_kJmol']:.2f} kJ/mol without and "
+    f"{C0['C0_Eapp_observed_CH4_kJmol']:.2f} kJ/mol with pore diffusion, a ratio of {C0['C0_Eapp_ratio']:.4f}. This is one "
+    f"state of this rate law; it does not test S7, which is about activation energies other authors measured; eta_CH4 there is {C0['C0_eta_CH4_ring']:.5f}.")
 
 fig, ax = plt.subplots(figsize=(6, 3.6))
 xs = PEL7.x_c * 1e6
@@ -779,7 +902,7 @@ plt.show()
 # above 0.3 in either base.
 
 # %%
-Q_BASE = FIG["F3_duty_W_axis_as_x"]
+Q_BASE = FIG["F3_duty_W"]
 NS2 = (100, 200)
 TW_Z = np.array([0.0, CASE.L_tot])
 
@@ -856,6 +979,13 @@ msg = pd.DataFrame({k: {"e_a": d["e_a"], "e_Q": d["e_Q"], "e_a/e_Q": d["ratio"],
 show(msg.rename_axis("case").reset_index(), "d31msg", "5g")
 
 # %%
+def k_case(f1, f2):
+    """The base case with C2.1's K1 and K2 multiplied by constant factors."""
+    a1, b1, a2, b2 = KIN.eq
+    return replace(CASE, kin=replace(KIN, eq=(a1, b1 + math.log(f1), a2, b2 + math.log(f2))))
+
+
+KFIG_CASE = k_case(FIG["F3_K1_mean"], FIG["F3_K2_mean"])      # Figs. 3 and 5, geometric means over 2 to 11.1 m
 SWEEPS = {
     "a = 0.5": dict(case=replace(CASE, act=0.5)),
     "a = 1.225": dict(case=replace(CASE, act=1.225)),
@@ -865,11 +995,11 @@ SWEEPS = {
     "geometric pore diameters": dict(case=replace(CASE, pore_d=PORE_D_GEO)),
     "eps_B = 0.40": dict(case=replace(CASE, eps_B=0.40)),
     "eps_B = 0.60": dict(case=replace(CASE, eps_B=0.60)),
-    "K factors of R1": dict(case=replace(CASE, kin=replace(KIN, eq=(KIN.eq[0], KIN.eq[1] + math.log(FIG["F3_K1_factor_implied_at_4m"]),
-                                                                     KIN.eq[2], KIN.eq[3] + math.log(FIG["F3_K2_factor_implied_at_4m"]))))),
+    "K factors of Figs. 5 and 7": dict(case=k_case(FIG["F3_K1_factor_implied_at_4m"], FIG["F3_K2_factor_implied_at_4m"])),
+    "K factors of Figs. 3 and 5": dict(case=KFIG_CASE),
     "rate zero beyond 0.08 mm": dict(cut=0.08e-3),
     "constant flux": dict(shape="const"),
-    "duty with the axis factor": dict(Q=FIG["F3_duty_W_axis_times_1pz"]),
+    "duty with the axis as x/(1 + zeta)": dict(Q=FIG["F3_duty_W_axis_times_1pz"]),
 }
 
 
@@ -905,7 +1035,8 @@ Qz = [Q_BASE * np.polyval(np.polyint(S_COEF), min(z_, CASE.L_heat)) / S_INT for 
 xeq = [CASE.equilibrium_state(H0 + q_, float(np.interp(z_, *FIG3_PT)))[0] for z_, q_ in zip(zq, Qz)]
 ax.plot(zq, xeq, "k--", label="a = infinity (equilibrium tube)")
 f3x = F3.dropna(subset=["CH4_axis"])
-ax.plot(f3x.z_m, f3x.CH4_axis, "o", mfc="none", color="0.4", label="Fig. 3 (authors' simulation)")
+ax.plot(f3x.z_m, f3_xy(f3x.CH4_axis), "o", mfc="none", color="0.4", label="Fig. 3 (authors' simulation), axis (x + ζ)/(1 + ζ)")
+ax.plot(f3x.z_m, f3x.CH4_axis, "x", color="0.7", ms=4, label="the same points read as x")
 ax.set_xlabel("z (m)")
 ax.set_ylabel("CH4 conversion x")
 ax.legend(fontsize=7)
@@ -915,20 +1046,23 @@ plt.show()
 # %% [markdown]
 # ### R3: the base tube against Figs. 3, 5 and 6
 #
-# Differences are counted against the reading error in two zones: z ≤ 4 m, where Fig. 3
-# carries the inlet enthalpy excess of R1 (the page's inlet is slower), and z > 4 m.
+# Fig. 3's conversion axis is read as (x + ζ)/(1 + ζ) (R1). Differences are counted against the
+# reading error in two zones, z ≤ 4 m and z > 4 m.
 
 # %%
-def r3_study(case=None, z_split=4.0):
+def r3_study(case=None, z_split=4.0, reading="carbon"):
     case = CASE if case is None else case
-    res = tubes({("b", n): (case, ("q", flux_coef(Q_BASE)), FIG3_PT, n, None, False) for n in NS2})
+    Q = {"carbon": Q_BASE, "x": FIG["F3_duty_W_axis_as_x"], "label": FIG["F3_duty_W_axis_times_1pz"]}[reading]
+    res = tubes({("b", n): (case, ("q", flux_coef(Q)), FIG3_PT, n, None, False) for n in NS2})
     z = res[("b", 100)][0]
     Y = extrap(res, "b", NS2, z)
     sp = CubicSpline(z, Y)
     out = {}
-    for col, j, err in (("CH4_axis", 0, 0.003), ("CO2_axis", 1, 0.003), ("T_K", 2, 1.5)):
+    ex = 0.003 * (1.0 if reading == "x" else 1 + N0[4])                      # axis reading error, as conversion
+    for col, j, err in (("CH4_axis", 0, ex), ("CO2_axis", 1, ex), ("T_K", 2, 1.5)):
         f = F3.dropna(subset=[col])
-        d = sp(f.z_m.to_numpy())[:, j] - f[col].to_numpy()
+        read = f[col].to_numpy()
+        d = sp(f.z_m.to_numpy())[:, j] - (read if col == "T_K" else f3_xy(read, reading))
         lo = f.z_m.to_numpy() <= z_split
         out[f"R3_{col}_outside_le4"] = int(np.sum(abs(d[lo]) > err))
         out[f"R3_{col}_n_le4"] = int(lo.sum())
@@ -936,7 +1070,7 @@ def r3_study(case=None, z_split=4.0):
         out[f"R3_{col}_n_gt4"] = int((~lo).sum())
     e = F3.set_index("z_m").loc[CASE.L_heat]
     x11, y11, T11 = sp(CASE.L_heat)
-    out["R3_x_minus_fig3_1112"] = x11 - e.CH4_axis
+    out["R3_x_minus_fig3_1112"] = x11 - float(f3_xy(e.CH4_axis, reading))
     out["R3_T_minus_fig3_1112"] = T11 - e.T_K
     pt11 = float(np.interp(CASE.L_heat, *FIG3_PT))
     V = case.approach(case.state(x11, y11, pt11)[0], T11)
@@ -955,12 +1089,23 @@ def r3_study(case=None, z_split=4.0):
 
 
 R3, SP3 = r3_study()
+R3X, SP3X = r3_study(reading="x")
+R3L, SP3L = r3_study(reading="label")
+R3K, SP3K = r3_study(case=KFIG_CASE)
 say(f"At 11.12 m the base tube gives x = {SP3(CASE.L_heat)[0]:.4f} against Fig. 3's "
-    f"{F3.set_index('z_m').loc[CASE.L_heat].CH4_axis:.4f} (difference {R3['R3_x_minus_fig3_1112']:+.4f}, "
+    f"{FIG['F3_x_exit']:.4f} (difference {R3['R3_x_minus_fig3_1112']:+.4f}, "
     f"reading error ±0.003) and T {R3['R3_T_minus_fig3_1112']:+.1f} K from Fig. 3 (±1.5 K); "
     f"V1 = {R3['R3_V1_1112']:.4f} against Fig. 5's {F5.set_index('z_m').loc[11.1].V1:.4f}. "
     f"The duty is Fig. 3's enthalpy gain to 11.12 m (A7), so only the split between conversion and "
-    f"temperature is tested there; Fig. 3's axis, labelled x/(1+ζ), is read as x. "
+    f"temperature is tested there. With C2.1's K1 and K2 multiplied by {FIG['F3_K1_mean']:.3f} and "
+    f"{FIG['F3_K2_mean']:.3f}, the mean factors that Figs. 3 and 5 imply (R1), the differences become "
+    f"{R3K['R3_x_minus_fig3_1112']:+.4f} and {R3K['R3_T_minus_fig3_1112']:+.1f} K; the factors come from the "
+    f"same figures, so this shows that Figs. 3 and 5 fit the model together, not that these are the authors' constants. Had the axis been read as x, the duty "
+    f"would be {FIG['F3_duty_W_axis_as_x'] / 1e3:.1f} kW and the tube would give x = {SP3X(CASE.L_heat)[0]:.4f} "
+    f"({R3X['R3_x_minus_fig3_1112']:+.4f}) and T {R3X['R3_T_minus_fig3_1112']:+.1f} K. Read as x/(1 + ζ), as labelled, the duty "
+    f"would be {FIG['F3_duty_W_axis_times_1pz'] / 1e3:.1f} kW and the tube would give x = {SP3L(CASE.L_heat)[0]:.4f} "
+    f"({R3L['R3_x_minus_fig3_1112']:+.4f}) and T {R3L['R3_T_minus_fig3_1112']:+.1f} K. Both other readings fit the exit better than the page's: "
+    f"evidence against it. The ratio of the elasticities hardly depends on the reading (R4 repeats it at the duty of the label). "
     f"For z > 4 m, {R3['R3_CH4_axis_outside_gt4']} of {R3['R3_CH4_axis_n_gt4']} x readings and "
     f"{R3['R3_T_K_outside_gt4']} of {R3['R3_T_K_n_gt4']} T readings lie outside the reading error; for "
     f"z ≤ 4 m, {R3['R3_CH4_axis_outside_le4']} of {R3['R3_CH4_axis_n_le4']} and "
@@ -1021,6 +1166,7 @@ def r4_claims(form, a_base=1.0):
     d = message_study(form, a_base=a_base)[0]
     keys = ["e_a", "e_Q", "ratio", "dx_inf", "heat_equiv_pct", "duty_double_change_pct"]
     out = {f"R4_{form}_{k}": d[k] for k in keys if k in d}
+    out[f"R4_{form}_heat_over_activity"] = d["e_Q"] / d["e_a"]
     if form == "flux":                 # grid error of the one-level (n_z = 100) sweeps, relative
         d1 = message_study(form, a_base=a_base, ns=(100,))[0]
         out["R4_flux_ratio_n100_gap"] = abs(d1["ratio"] / d["ratio"] - 1)
@@ -1028,8 +1174,11 @@ def r4_claims(form, a_base=1.0):
 
 
 def low_claims(a_low=0.01):
-    lf, lw = message_study("flux", a_base=a_low)[0], message_study("Tw", a_base=a_low)[0]
+    (lf, rf), (lw, rw) = message_study("flux", a_base=a_low), message_study("Tw", a_base=a_low)
     return {"R4_flux_low_ratio": lf["ratio"], "R4_Tw_low_ratio": lw["ratio"], "R4_flux_low_T": lf["T"],
+            "R4_low_T_max": max(float(Y[:, 2].max()) for (_, n), (_, Y, _) in {**{("f" + k[0], k[1]): v for k, v in rf.items()},
+                                                                               **{("w" + k[0], k[1]): v for k, v in rw.items()}}.items()
+                                if n == NS2[-1]),
             "R4_Tw_low_duty_change_pct": 100 * (lw["duty_kW"] / MSG_W["duty_kW"] - 1)}
 
 
@@ -1064,9 +1213,13 @@ for n_ in ("T2_comp_sum_pct", "ng_hydrocarbon_carbon_kmol_h", "steam_ratio_from_
            "F3_K1_factor_implied_at_4m", "F3_K2_factor_implied_at_4m", "F3_T4_K",
            "F3_K1_factor_fig3comp_4m", "F3_K2_factor_fig3comp_4m", "F3_K1_factor_fig3comp_1112m",
            "F3_K2_factor_fig3comp_1112m", "F3_duty_W_axis_as_x",
-           "F3_duty_W_axis_times_1pz", "F3_excess_kW_0.25", "F3_excess_kW_0.75", "F3_excess_kW_6",
-           "F3_lambda_st_implied"):
+           "F3_duty_W_axis_times_1pz", "F3_duty_W", "F3_duty_kW", "F3_x_exit", "F3_y_exit", "F3_x_4m", "F3_excess_kW_0.25", "F3_excess_kW_0.75", "F3_excess_kW_6",
+           "F3_lambda_st_implied", "F3_K1_min", "F3_K1_max", "F3_K2_min", "F3_K2_max",
+           "T2_closed_CO2_CH4", "T2_closed_H2O_CH4", "T2_closed_H2_CH4", "T2_closed_CO2_CH4_815",
+           "T2_closed_H2O_CH4_815", "T2_closed_H2_CH4_815", "ring_active_fraction"):
     claims.value(n_, ALL[n_], rtol=TIGHT)
+for n_ in ("F3_axis_offset", "F3_axis_offset_lo", "F3_axis_offset_hi"):
+    claims.value(n_, ALL[n_], rtol=1e-4)
 claims.bound("ring_av_lateral_identity_gap", abs(TAB["ring_av_ratio_lateral_only"] - 1), max=1e-12,
              basis="identity", structural=True, note="the l^2 terms cancel: a_v(ring, lateral) = a_v(slab)")
 for n_ in ("C_robs_CH4_cut_over_full", "C_shell_outer_over_slab_CH4", "C_shell_inner_over_slab_CH4",
@@ -1087,9 +1240,11 @@ for c_ in ("CH4_axis", "T_K"):
         claims.exact(f"R3_{c_}_n_{zone}", R3[f"R3_{c_}_n_{zone}"], structural=True, note="digitised points")
 for n_ in ("R4_flux_e_a", "R4_flux_e_Q", "R4_flux_ratio", "R4_flux_dx_inf", "R4_flux_heat_equiv_pct",
            "R4_Tw_e_a", "R4_Tw_e_Q", "R4_Tw_ratio", "R4_Tw_duty_double_change_pct", "R4_flux_low_ratio",
-           "R4_Tw_low_ratio", "R4_Tw_low_duty_change_pct", "R4_sweep_max_ratio", "R4_Tw_sweep_max_ratio", "R4_flux_ratio_n100_gap"):
+           "R4_Tw_low_ratio", "R4_Tw_low_duty_change_pct", "R4_sweep_max_ratio", "R4_Tw_sweep_max_ratio", "R4_flux_ratio_n100_gap",
+           "R4_flux_heat_over_activity", "R4_Tw_heat_over_activity"):
     claims.value(n_, ALL[n_], rtol=DIFF)
 claims.value("R4_flux_low_T", ALL["R4_flux_low_T"], rtol=TUBE)
+claims.value("R4_low_T_max", ALL["R4_low_T_max"], rtol=TUBE, unit="K")
 claims.value("U_TW", U_TW, rtol=1e-6, unit="W/(m2 K)")
 claims.count("R4_sweep_n_below", SW_RATIOS, 0.1, min_margin=0.1, above=False)
 claims.count("R4_Tw_sweep_n_below", SW_TW_RATIOS, 0.1, min_margin=0.1, above=False)
@@ -1106,6 +1261,9 @@ claims.bound("V4_T1112_order_finest", V4["V4_T1112_order_finest"], min=0.9, max=
              note="T at 11.12 m has a first-order error below 1e-3 K; its order approaches 1 from above")
 claims.bound("V5_rate_gap", V5["V5_rate_gap"], max=1e-13, basis="identity")
 
+for lit, n_ in (("232", "F3_duty_kW"), ("122", "R4_flux_heat_over_activity"), ("42", "R4_Tw_heat_over_activity")):
+    claims.says(lit, n_)                       # the numbers of the opening
+
 ROWS = [
     ("normal volume at 20 °C (24.055 m3/kmol)", [(table2_study, dict(molar_volume=24.055))]),
     ("CH4 entry of Table 2 read as 81.4", [(table2_study, dict(y_ch4_pct=81.4))]),
@@ -1118,6 +1276,7 @@ ROWS = [
     ("CO2/CH4 from the Nm3 feed", [(figure_study, dict(co2_nm3=True))]),
     ("Fig. 7 surface read at the 2e-5 m column", [(figure_study, dict(col="x_2e-5m"))]),
     ("T(4 m) read on the inner-skin curve", [(figure_study, dict(t_col="T_i_K"))]),
+    ("Fig. 3's conversion axis read as x", [(figure_study, dict(reading="x")), (r3_study, dict(reading="x"))]),
     ("Fig. 5 read at 5 m for 4 m", [(figure_study, dict(f5_z=5.0))]),
     ("Fig. 5 read at 10 m for 11.1 m", [(figure_study, dict(f5_end=10.0))]),
     ("enthalpy without formation (reaction heat dropped)", [(figure_study, dict(sensible=True))]),
@@ -1180,7 +1339,7 @@ n_sw, n_tw = len(SW_RATIOS), len(SW_TW_RATIOS)
 R4_max = max(R4["R4_flux_ratio"], R4["R4_Tw_ratio"], R4["R4_sweep_max_ratio"], R4["R4_Tw_sweep_max_ratio"])
 verdict = ("confirmed" if R4_max <= 0.1
            else "refuted" if max(R4["R4_flux_ratio"], R4["R4_Tw_ratio"]) > 0.3 else "partly confirmed")
-say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A10: the activity, the "
+say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A12: the activity, the "
     f"equilibrium constants and U are not the authors'), S1 is {verdict} by the criterion fixed before the "
     f"runs.** At the base (Fig. 3's duty "
     f"{Q_BASE / 1e3:.3f} kW, a = 1) under imposed flux, e_a = {R4['R4_flux_e_a']:.5f} and "
@@ -1189,16 +1348,16 @@ say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A10:
     f"ratio {R4['R4_Tw_ratio']:.4f}; doubling the activity there raises the duty by "
     f"{R4['R4_Tw_duty_double_change_pct']:.2f} %. The tube values are Richardson-extrapolated from "
     f"n_z = 100 and 200; the one-level (n_z = 100) ratio differs from the extrapolated one by "
-    f"{100 * R4['R4_flux_ratio_n100_gap']:.2f} % (relative), the grid error of the sweeps. An infinitely active "
-    f"catalyst adds {R4['R4_flux_dx_inf']:.4f} to x(11.12 m), worth {R4['R4_flux_heat_equiv_pct']:.2f} % "
+    f"{100 * R4['R4_flux_ratio_n100_gap']:.2f} % (relative), the grid error of the sweeps. Under imposed flux an "
+    f"infinitely active catalyst adds {R4['R4_flux_dx_inf']:.4f} to x(11.12 m), worth {R4['R4_flux_heat_equiv_pct']:.2f} % "
     f"more heat. Over the robustness sweeps (n_z = 100) {R4['R4_sweep_n_below']} of {n_sw} ratios are below "
     f"0.1 under imposed flux (largest {R4['R4_sweep_max_ratio']:.4f}) and {R4['R4_Tw_sweep_n_below']} of "
     f"{n_tw} under imposed wall temperature (largest {R4['R4_Tw_sweep_max_ratio']:.4f}, the rate cut at "
     f"0.08 mm).\n\n"
     f"Why the wall-temperature form is the discriminating one: under a fixed flux, energy forces the "
     f"conversion. At a = 0.01 both forms exceed the 0.1 criterion: {R4['R4_flux_low_ratio']:.3f} under "
-    f"imposed flux (gas at {R4['R4_flux_low_T']:.0f} K, the hottest tube this page solves; the H2 Shomate "
-    f"row is valid to 1000 K) and {R4['R4_Tw_low_ratio']:.3f} under fixed T_w, where the duty changes by "
+    f"imposed flux (gas at {R4['R4_flux_low_T']:.0f} K at 11.12 m, and up to {R4['R4_low_T_max']:.0f} K in the runs behind "
+    f"these two ratios; the H2 Shomate row is valid to 1000 K) and {R4['R4_Tw_low_ratio']:.3f} under fixed T_w, where the duty changes by "
     f"{R4['R4_Tw_low_duty_change_pct']:.1f} %. The confirmation therefore holds for the swept activities "
     f"(0.5 to 2.246), not for a catalyst a hundred times less active. "
     f"The pellet at the 4 m state gives eta1 = {R2['R2_eta1_4m']:.4f} against Fig. 6's "
@@ -1221,13 +1380,15 @@ say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A10:
 #
 # ## Reuse
 #
-# `model.py` takes any kinetics object with C2.1's `constants` and `equilibrium`
-# methods: `Pellet` for a slab or a cylindrical shell of one active layer, `Tube` for an
-# imposed flux or wall temperature, `run_tube` for a process pool. Before reusing the
-# numbers: the activity level and the equilibrium constants of Part II are not printed
-# (A1, A2), Table 2's feed does not close (R1), and Fig. 3's inlet holds more enthalpy than
-# its heat input explains (R1); the elasticities hold for this tube, this furnace shape and
-# the swept heat range.
+# `model.py` takes other constants for the Xu-Froment rate law through an object with C2.1's
+# `constants` and `equilibrium` methods; another rate law needs a new `Case.rates`. `Pellet`
+# solves a slab or a cylindrical shell of one active layer, `Tube` an imposed flux or wall
+# temperature. `run_tube` (for a process pool) marches on this tube's nodes, heated to 11.12 m
+# with the end at 12 m: for another length call `Tube.march` with nodes from
+# `z_grid(n, nodes=...)`, four of them, with the end of heating as the third. `Tube` divides the
+# rates by `ring_factor`, 1.071 for this ring: set it for another catalyst. Before reusing the
+# numbers: the activity level and the equilibrium constants of Part II are not printed (A1, A2);
+# the elasticities hold for this tube, this furnace shape and the swept heat range.
 
 # %%
 POOL.shutdown()

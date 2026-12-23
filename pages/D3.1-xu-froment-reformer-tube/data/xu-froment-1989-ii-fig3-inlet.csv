@@ -1,0 +1,5 @@
+# Xu & Froment (1989) Part II, AIChE J 35, 97-103, Figure 3, journal p. 101 (PDF p. 5): where the curves meet the axis at z = 0.
+# Authors' SIMULATION (not plant data). CH4_axis, CO2_axis = values on the left axis labelled x/(1+zeta), as read; the two
+# conversion curves are merged into one line there and carry the same value. Reading error: T +-1.5 K, conversion axis +-0.003.
+z_m,T_K,CH4_axis,CO2_axis
+0,766,0.057,0.057
