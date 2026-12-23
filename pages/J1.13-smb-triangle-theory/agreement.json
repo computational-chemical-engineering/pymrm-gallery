@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -138,6 +138,20 @@
       "rtol": 1e-06,
       "note": "run J is inside for y_A^F below this root, other inputs printed"
     },
+    "c4_J_match_inside": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.00318610802716357,
+      "min_margin": 0.001,
+      "note": "zero by construction: inside gives 100 %, so no input set there gives 99.4 %"
+    },
+    "c4_J_match_e62": {
+      "kind": "bound",
+      "value": -0.00318610802716357,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "largest e62 of the sets that give run J's printed purity: outside"
+    },
     "c4_J_n_flip_inputs": {
       "kind": "exact",
       "value": 1,
@@ -156,6 +170,35 @@
       "min": 1000.0,
       "basis": "theory",
       "note": "finest ladder difference over the run-B round-off spread"
+    },
+    "c10_low_staged": {
+      "kind": "value",
+      "value": 49.00000000000002,
+      "rtol": 1e-09,
+      "note": "staged P_E beyond m3 = K_B/K_D: the feed's share of A, %"
+    },
+    "c10_high_staged": {
+      "kind": "value",
+      "value": 51.00000000243524,
+      "rtol": 1e-09,
+      "note": "staged P_R beyond m2 = K_A/K_D: the feed's share of B, %"
+    },
+    "c10_low_formula": {
+      "kind": "value",
+      "value": 59.719095340855866,
+      "rtol": 1e-09,
+      "note": "the RB formula at the same point, outside its range"
+    },
+    "c10_high_formula": {
+      "kind": "value",
+      "value": 59.0595780129256,
+      "rtol": 1e-09,
+      "note": "the QA formula at the same point, outside its range"
+    },
+    "c10_n_raise": {
+      "kind": "exact",
+      "value": 2,
+      "note": "points beyond a limit at which et_purities raises, of two"
     },
     "c6_balance": {
       "kind": "bound",
@@ -533,6 +576,12 @@
       "closed forms only: theta^F of the feed zone from the exchanged feed",
       "K_A of the Table 2 system read as 1.96"
     ],
+    "c4_J_match_inside": [
+      "run J's calculated raffinate purity read as 100.0 %"
+    ],
+    "c4_J_match_e62": [
+      "run J's calculated raffinate purity read as 100.0 %"
+    ],
     "c5_B_dev": [
       "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
       "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
@@ -540,6 +589,21 @@
     ],
     "c5_roundoff_ratio": [
       "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c10_low_staged": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01"
+    ],
+    "c10_high_staged": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01"
+    ],
+    "c10_low_formula": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c10_high_formula": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c10_n_raise": [
+      "closed forms only: the limits m3 > K_B/K_D and m2 < K_A/K_D left out"
     ],
     "c6_balance": [
       "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
@@ -657,8 +721,8 @@
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 19,
+    "recorded": 19
   },
   "rows_nan": {
     "c4_J_yA_flip": [
