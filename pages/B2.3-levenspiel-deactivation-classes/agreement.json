@@ -2,13 +2,23 @@
   "page": "B2.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
+    "fresh_conversion_mixed": {
+      "kind": "value",
+      "value": 0.6,
+      "rtol": 0.05
+    },
+    "fresh_conversion_plug": {
+      "kind": "value",
+      "value": 0.7768698398515702,
+      "rtol": 0.05
+    },
     "bed_route_gap_frozen": {
       "kind": "bound",
       "value": 1.546540673302843e-13,
@@ -240,6 +250,13 @@
       "kind": "value",
       "value": 0.11249937007825028,
       "rtol": 0.05
+    },
+    "degen_batch_par_is_ind": {
+      "kind": "bound",
+      "value": 4.0166381332085166e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "a = c in the batch at kappa = lam, n = n' = d = 1; LSODA at rtol 1e-9"
     },
     "sep_batch_par_vs_par": {
       "kind": "bound",
@@ -814,6 +831,16 @@
       "basis": "identity",
       "note": "every off-diagonal entry of the held-C_A matrix is a twin of degeneracy 3"
     },
+    "evidence_batch_ser_vs_par": {
+      "kind": "value",
+      "value": 31.895051541480232,
+      "rtol": 0.05
+    },
+    "evidence_plug_par_vs_ser": {
+      "kind": "value",
+      "value": 6.668455982273418,
+      "rtol": 0.05
+    },
     "bed_a_inlet_end_par": {
       "kind": "value",
       "value": 0.049787068367863944,
@@ -992,6 +1019,13 @@
       "value": -0.8228874924026344,
       "rtol": 0.05
     },
+    "bed_profile_sbs_vs_parallel_twin": {
+      "kind": "bound",
+      "value": 1.3988721292435002e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "degeneracy 5 for the activity profile, quadrature bed at rtol 1e-8"
+    },
     "mixed_boundary_np1_d1.5": {
       "kind": "bound",
       "value": 3.049064164580259e-11,
@@ -1112,7 +1146,150 @@
       "value": 5.400590419313289e-09,
       "max": 1e-07,
       "basis": "tolerance",
-      "note": "|recovered d / 2 - 1| at sigma = 0, the author's own protocol"
+      "note": "|recovered d / 2 - 1| at sigma = 0, the poison in excess"
+    },
+    "constP_tau_recovered_d2": {
+      "kind": "value",
+      "value": 1.500000003587531,
+      "rtol": 0.05
+    },
+    "constP_balance_recovered_d2": {
+      "kind": "value",
+      "value": 1.9999999948819656,
+      "rtol": 0.05
+    },
+    "constP_tau_recovered_d3": {
+      "kind": "value",
+      "value": 1.6666666750899621,
+      "rtol": 0.05
+    },
+    "constP_balance_recovered_d3": {
+      "kind": "value",
+      "value": 2.999999995529988,
+      "rtol": 0.05
+    },
+    "constP_tau_vs_closed_form": {
+      "kind": "bound",
+      "value": 1.4230378431179247e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "order read off tau' with C_P held against 2 - 1/d, nine cases; minimize_scalar on the Fig.-6 straightness"
+    },
+    "one_run_plug_par_vs_ser_k1.5_l3": {
+      "kind": "value",
+      "value": 0.0008134040129444859,
+      "rtol": 0.05
+    },
+    "one_run_plug_par_vs_ind_k1.5_l3": {
+      "kind": "value",
+      "value": 0.002201644633432498,
+      "rtol": 0.05
+    },
+    "one_run_batch_ser_vs_par_k1.5_l3": {
+      "kind": "value",
+      "value": 0.0017640046330769869,
+      "rtol": 0.05
+    },
+    "one_run_plug_par_vs_ser_k1.5_l6": {
+      "kind": "value",
+      "value": 0.002237504506724625,
+      "rtol": 0.05
+    },
+    "one_run_plug_par_vs_ind_k1.5_l6": {
+      "kind": "value",
+      "value": 0.004633871341942082,
+      "rtol": 0.05
+    },
+    "one_run_batch_ser_vs_par_k1.5_l6": {
+      "kind": "value",
+      "value": 0.0020464595762947017,
+      "rtol": 0.05
+    },
+    "one_run_plug_par_vs_ser_k3_l6": {
+      "kind": "value",
+      "value": 0.003805811477360502,
+      "rtol": 0.05
+    },
+    "one_run_plug_par_vs_ind_k3_l6": {
+      "kind": "value",
+      "value": 0.008139400511697727,
+      "rtol": 0.05
+    },
+    "one_run_batch_ser_vs_par_k3_l6": {
+      "kind": "value",
+      "value": 0.0029582021374051836,
+      "rtol": 0.05
+    },
+    "two_runs_batch_par_vs_ser": {
+      "kind": "value",
+      "value": 0.016912145725532755,
+      "rtol": 0.05
+    },
+    "two_runs_batch_ser_vs_par": {
+      "kind": "value",
+      "value": 0.01829740101050033,
+      "rtol": 0.05
+    },
+    "two_runs_plug_par_vs_ser": {
+      "kind": "value",
+      "value": 0.06104746867369812,
+      "rtol": 0.05
+    },
+    "two_runs_plug_ser_vs_par": {
+      "kind": "value",
+      "value": 0.04257865203577718,
+      "rtol": 0.05
+    },
+    "two_runs_mixed_par_vs_ser": {
+      "kind": "value",
+      "value": 0.042746870708577495,
+      "rtol": 0.05
+    },
+    "two_runs_mixed_ser_vs_par": {
+      "kind": "value",
+      "value": 0.025917544587437995,
+      "rtol": 0.05
+    },
+    "two_runs_smallest": {
+      "kind": "value",
+      "value": 0.016912145725532755,
+      "rtol": 0.05
+    },
+    "sbs_twin_half_flow_batch": {
+      "kind": "bound",
+      "value": 9.077729679063395e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "lam sigma/kappa does not depend on the flow rate: degeneracy 5 at twice the space time"
+    },
+    "sbs_twin_double_poison_batch": {
+      "kind": "value",
+      "value": 0.2068036361513308,
+      "rtol": 0.05
+    },
+    "sbs_twin_half_flow_plug": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-15,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "lam sigma/kappa does not depend on the flow rate: degeneracy 5 at twice the space time"
+    },
+    "sbs_twin_double_poison_plug": {
+      "kind": "value",
+      "value": 0.31724994904091786,
+      "rtol": 0.05
+    },
+    "constC_feed_ratio_series": {
+      "kind": "value",
+      "value": 1.333333333333333,
+      "rtol": 0.05
+    },
+    "constC_feed_shift_parallel": {
+      "kind": "bound",
+      "value": 5.551115123125783e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "k_d C_A^n' at one held C_A does not contain the feed; LSODA rtol 1e-11"
     },
     "bed_spatial_err_n1_exp": {
       "kind": "value",
@@ -1383,7 +1560,7 @@
       "value": 0.5289,
       "max": 0.9,
       "basis": "chosen",
-      "note": "largest share of the 10000-evaluation budget used by any of the 73 production fits; 0 capped fits needs it below 1, and 0.9 keeps a margin"
+      "note": "largest share of the 10000-evaluation budget used by any of the 88 production fits; 0 capped fits needs it below 1, and 0.9 keeps a margin"
     },
     "sep_optimiser_overstated": {
       "kind": "exact",
@@ -1454,6 +1631,36 @@
     ],
     "sep_plug_par_vs_ser": [
       "8.1e-4"
+    ],
+    "sep_plug_best_pair": [
+      "0.0022"
+    ],
+    "two_runs_smallest": [
+      "0.017"
+    ],
+    "two_runs_mixed_ser_vs_par": [
+      "2.6e-2"
+    ],
+    "fresh_conversion_mixed": [
+      "0.60"
+    ],
+    "fresh_conversion_plug": [
+      "0.78"
+    ],
+    "one_run_plug_par_vs_ser_k1.5_l6": [
+      "2.2e-3"
+    ],
+    "sbs_twin_double_poison_plug": [
+      "0.32"
+    ],
+    "sbs_twin_double_poison_batch": [
+      "0.21"
+    ],
+    "constP_tau_recovered_d2": [
+      "1.5"
+    ],
+    "constC_feed_ratio_series": [
+      "1.33"
     ],
     "bed_a_inlet_end_par": [
       "0.0498"
@@ -1647,6 +1854,105 @@
     ],
     "degen_sbs_is_parallel_famB_constC": [
       "the same identity in the batch, where it holds"
+    ],
+    "degen_batch_par_is_ind": [
+      "kappa = 1.5, lam = 3 instead of kappa = lam"
+    ],
+    "bed_profile_sbs_vs_parallel_twin": [
+      "the parallel profile without relabelling n'"
+    ],
+    "evidence_batch_ser_vs_par": [
+      "random error twice as large"
+    ],
+    "evidence_plug_par_vs_ser": [
+      "random error twice as large"
+    ],
+    "one_run_plug_par_vs_ser_k1.5_l3": [
+      "kappa = 1.5, lam = 6 instead"
+    ],
+    "one_run_plug_par_vs_ind_k1.5_l3": [
+      "kappa = 1.5, lam = 6 instead"
+    ],
+    "one_run_batch_ser_vs_par_k1.5_l3": [
+      "kappa = 1.5, lam = 6 instead"
+    ],
+    "one_run_plug_par_vs_ser_k1.5_l6": [
+      "kappa = 1.5, lam = 3 instead"
+    ],
+    "one_run_plug_par_vs_ind_k1.5_l6": [
+      "kappa = 1.5, lam = 3 instead"
+    ],
+    "one_run_batch_ser_vs_par_k1.5_l6": [
+      "kappa = 1.5, lam = 3 instead"
+    ],
+    "one_run_plug_par_vs_ser_k3_l6": [
+      "kappa = 1.5, lam = 6 instead"
+    ],
+    "one_run_plug_par_vs_ind_k3_l6": [
+      "kappa = 1.5, lam = 6 instead"
+    ],
+    "one_run_batch_ser_vs_par_k3_l6": [
+      "kappa = 1.5, lam = 6 instead"
+    ],
+    "two_runs_batch_par_vs_ser": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "two_runs_batch_ser_vs_par": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "two_runs_plug_par_vs_ser": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "two_runs_plug_ser_vs_par": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "two_runs_mixed_par_vs_ser": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "two_runs_mixed_ser_vs_par": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "two_runs_smallest": [
+      "the second run at the same flow rate (the one-run entry)"
+    ],
+    "sbs_twin_half_flow_batch": [
+      "sigma not scaled with the space time"
+    ],
+    "sbs_twin_double_poison_batch": [
+      "poison feed raised by 10 %, not doubled"
+    ],
+    "sbs_twin_half_flow_plug": [
+      "sigma not scaled with the space time"
+    ],
+    "sbs_twin_double_poison_plug": [
+      "poison feed raised by 10 %, not doubled"
+    ],
+    "constC_feed_ratio_series": [
+      "the feed not changed"
+    ],
+    "constC_feed_shift_parallel": [
+      "series decay instead"
+    ],
+    "constP_tau_recovered_d2": [
+      "true order 3 instead of 2"
+    ],
+    "constP_balance_recovered_d2": [
+      "the order read off tau' instead of the balance activity"
+    ],
+    "constP_tau_recovered_d3": [
+      "true order 2 instead of 3"
+    ],
+    "constP_balance_recovered_d3": [
+      "the order read off tau' instead of the balance activity"
+    ],
+    "constP_tau_vs_closed_form": [
+      "C_A held instead of C_P (base sigma, d = 2)"
+    ],
+    "fresh_conversion_mixed": [
+      "twice the space time"
+    ],
+    "fresh_conversion_plug": [
+      "twice the space time"
     ],
     "degen_sbs_famB_off_condition": [
       "back on the n = n' = d = 1 condition"

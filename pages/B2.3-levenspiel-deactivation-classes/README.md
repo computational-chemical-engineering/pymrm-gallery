@@ -1,8 +1,25 @@
-# B2.3: Levenspiel's four deactivation classes
+# B2.3: Levenspiel's four deactivation classes: what one run hides and a second run shows
 
 **Catalog ID:** `B2.3` · **Section:** B · **Tier:** T0 · **Priority:** P1 ·
 **Structures:** `S1`, `S5` · **Data tier:** 6 (model-defining equations
 transcribed from the source; **the source publishes no data**)
+
+**One run at one flow rate hardly shows what deactivates a catalyst: in a
+stirred reactor, decay caused by the reactant (parallel) and by the product
+(series) give the same conversion history, and in a batch or a packed bed the
+wrong class still fits to 0.0022 <!-- claim: sep_plug_best_pair --> RMS in
+conversion or better. A second run at half the flow rate (in a batch, half the
+fluid) tells parallel, series and concentration-independent decay apart: one set
+of constants for both runs then leaves at least
+0.016 <!-- claim: two_runs_smallest --> between parallel and series in all three
+reactors. A poison in the feed that is used up is the exception: in a batch or a
+bed it looks like parallel decay at every flow rate, and only a run with another
+poison content of the feed shows it. In a packed bed the spent catalyst also
+tells, because only under series decay does the inlet stay fully active. These
+results are for first-order rates, a conversion of
+0.60 <!-- claim: fresh_conversion_mixed --> to
+0.78 <!-- claim: fresh_conversion_plug --> on fresh catalyst, and a run of three
+decay times.**
 
 Reproduces Octave Levenspiel, "Experimental Search for a Simple Rate Equation
 to Describe Deactivating Porous Catalyst Particles", *Journal of Catalysis*
@@ -14,8 +31,8 @@ orders and rate constants of these equations"*.
 
 **This is Levenspiel the author, not Levenspiel the book.** *Chemical Reaction
 Engineering* is a different work (this paper cites its 2nd edition, Chap. 15,
-as its own ref. 3) and remains outstanding as a textbook-canonical source; it
-is what `A2.4` is catalogued to. Nothing here closes that.
+as its own ref. 3). Its 3rd edition (1999) is used here for one comparison only:
+it prints eq. (24) in corrected form.
 
 Built from the 300 ppi CCITT-G4 scan. The OCR text layer is badly damaged
 ("detrrmination", "ordrrs", "particlrs", "parallrl", "rractor") and was used
@@ -38,8 +55,8 @@ because none is reported.
   The sharpest is the constant-flow mixed reactor: its performance relation
   makes $C_{\rm R} = \kappa\,C_{\rm A}^{\,n}\,a$ *exactly* at every instant, so
   **series deactivation of order $(n', d)$ is identical to parallel
-  deactivation of order $(n n',\, d+n')$**, same observable, every time, any
-  $n$. Over nine $(n, n', d)$ combinations the two differ by below
+  deactivation of order $(n n',\, d+n')$**, same observable at every time of one run at one flow
+  rate, any $n$. Over nine $(n, n', d)$ combinations the two differ by below
   1e-8 <!-- claim: degen_mixed_series_is_parallel --> at the production
   integrator tolerance (rtol 1e-9), and by below
   1e-11 <!-- claim: degen_mixed_series_is_parallel_rtol1e-13 --> at rtol 1e-13:
@@ -64,16 +81,41 @@ because none is reported.
   *not* "the only device that is not exactly degenerate".** What the bed and
   the batch keep, and the two well-mixed devices do not, is a distinction
   between parallel, series and independent; what the bed alone has is a
-  spatial coordinate.
-- **Separability measured, not asserted: 64 fits, and the answer is
-  negative.** Every class is fitted to every other class's response with all
+  spatial coordinate. The batch loses parallel against independent at
+  $\kappa = \lambda$ ($n = n' = d = 1$), where $a = c$ and the decay is
+  independent decay of second order (below
+  1e-8 <!-- claim: degen_batch_par_is_ind -->).
+- **A second run at another flow rate removes most of that.** The relabelled
+  constant $k_d\kappa^{n'}$ contains the flow rate. With the flow rate halved and
+  one set of constants for both runs, a series truth fitted by parallel leaves
+  2.59e-2 <!-- claim: two_runs_mixed_ser_vs_par --> RMS in the mixed reactor,
+  1.83e-2 <!-- claim: two_runs_batch_ser_vs_par --> in the batch and
+  4.26e-2 <!-- claim: two_runs_plug_ser_vs_par --> in the bed; a parallel truth
+  fitted by series leaves 4.27e-2 <!-- claim: two_runs_mixed_par_vs_ser -->,
+  1.69e-2 <!-- claim: two_runs_batch_par_vs_ser --> and
+  6.10e-2 <!-- claim: two_runs_plug_par_vs_ser -->. Independent decay is the
+  $n' = 0$ member of both, so it fits no better. Side-by-side keeps its parallel
+  twin at any flow rate in the batch and the bed (below
+  1e-8 <!-- claim: sbs_twin_half_flow_plug --> in the bed); doubling the poison
+  content of the feed separates them by up to
+  0.32 <!-- claim: sbs_twin_double_poison_plug --> in conversion in the bed and
+  0.21 <!-- claim: sbs_twin_double_poison_batch --> in the batch.
+- **Separability of one run measured, not asserted: 64 fits, and little is
+  separable.** Every class is fitted to every other class's response with all
   its parameters free ($\kappa$, $\lambda$, $d$, $n'$, and $\sigma$ for
-  side-by-side), and the residual it cannot remove is the conversion resolution
-  an experiment would need. At 0.2 conversion percentage points, **one of the
-  twelve class pairs is separable in one of the four devices** (plug flow,
+  side-by-side), and the residual it cannot remove is reported. At $\kappa$ = 1.5,
+  $\lambda$ = 3, **one of the twelve (truth, candidate) pairs lies above a
+  systematic error of 0.2 conversion percentage points, in one of the four
+  devices** (plug flow,
   parallel vs independent, 2.20e-3 <!-- claim: sep_plug_par_vs_ind -->).
   Parallel vs series in a bed is 8.07e-4 <!-- claim: sep_plug_par_vs_ser -->:
-  real, but a tenth of a percentage point. **44 of the 64 entries have an exact
+  less than a tenth of a percentage point. A run twice as long also separates
+  parallel from series in the bed
+  (2.2e-3 <!-- claim: one_run_plug_par_vs_ser_k1.5_l6 -->). Against independent
+  random errors of the same size the 41 readings together count
+  ($\Delta\chi^2 = 41 D^2/s^2$): the batch then does refute parallel for a series
+  truth (32 <!-- claim: evidence_batch_ser_vs_par -->), and the bed's parallel
+  against series gives 7 <!-- claim: evidence_plug_par_vs_ser -->. **44 of the 64 entries have an exact
   identity behind them and the matrix reports min(fit, identity twin), not the
   fit**: on one of those (plug flow, independent truth, series candidate) the
   multistart alone falls into a wrong basin 1.31e-3
@@ -92,8 +134,8 @@ because none is reported.
   <!-- claim: sep_profile_d_mixed -->, a tenth of the conversion resolution,
   while +1 % on any single constant with the others held at the truth costs at
   least 3.9e-4 <!-- claim: sep_stall_1pct_cheapest_batch -->.
-- **The discriminating measurement is the profile, not the effluent, and both
-  inlet values are exact.** At the feed face $c = 1$, so $C_{\rm R} = 0$: the
+- **Within one run the best discriminator is the profile, not the effluent, and
+  both inlet values are exact.** At the feed face $c = 1$, so $C_{\rm R} = 0$: the
   series inlet **never decays at all** ($a \equiv 1$), and the parallel inlet
   is $a = e^{-\lambda\theta}$ = 0.049787 <!-- claim: bed_a_inlet_end_par -->.
   The finite-volume first cell centre approaches each at first order, so the
@@ -109,9 +151,12 @@ because none is reported.
   which has a node at the outlet and shares no operator with the bed, to below
   1e-7 <!-- claim: bed_a_outlet_vs_quadrature_par -->, so the gradient
   reverses sign (+0.1404 <!-- claim: bed_profile_contrast_par --> vs
-  -0.8229 <!-- claim: bed_profile_contrast_ser -->). One assay of the spent
-  catalyst reads that off, where the outlet history is a whole campaign at a
-  resolution nobody has. This is `B2.2`'s "the coke profile names the fouling
+  -0.8229 <!-- claim: bed_profile_contrast_ser -->): the activity rises along the bed for
+  parallel decay and falls for series, the reverse of the deposit. One assay of
+  the spent catalyst reads that off. The profile singles out series, and a flat
+  one independent decay; parallel and side-by-side have the same inlet activity
+  and, at $n = n' = d = 1$, the same profile (below
+  1e-8 <!-- claim: bed_profile_sbs_vs_parallel_twin -->). This is `B2.2`'s "the coke profile names the fouling
   mechanism", reached from the opposite direction, with `B2.2`'s own numbers
   carried (loaded from its claims): its *within-bed* parallel coke contrast at
   its operating point needs assays better than 10 %, a different quantity from
@@ -132,8 +177,8 @@ because none is reported.
   prices what that costs.** Holding $C_{\rm A}$ by lowering the flow rate gives
   $d$ cleanly from the shape of $\tau'(t)$ (eqs. (28)–(31) reproduce to
   round-off at $d$ = 0, 1, 2, 3) but *because* it decouples, a single run
-  cannot name the class at all. Recovering the class needs a set of runs, and
-  the span is root-found: with $k'_d$ known to 5 % the held levels must span
+  cannot name the class at all. One way to the class is a set of runs at
+  different held levels, and the span is root-found: with $k'_d$ known to 5 % the held levels must span
   0.204 <!-- claim: constC_span_needed_prec5pct --> in $C_{\rm A}/C_{\rm A0}$;
   at 2 %, 0.111 <!-- claim: constC_span_needed_prec2pct -->. **That 0.204 is an
   order, not a design constant**: it depends on two choices the paper never
@@ -141,7 +186,10 @@ because none is reported.
   root-finding at 5 % over $C_{\rm LO}$ = 0.05–0.40 and 3–9 levels gives
   0.073 <!-- claim: constC_span_prec5pct_min --> to
   0.382 <!-- claim: constC_span_prec5pct_max -->, monotone in the starting
-  level.
+  level. Another way is two runs at the same $C_{\rm A}$ with a different feed:
+  $k'_d$ does not change under parallel decay, and under series decay a feed 20 %
+  richer changes it by a factor 1.333 <!-- claim: constC_feed_ratio_series --> (at
+  $C_{\rm A} = 0.4\,C_{\rm A0}$, $n' = 1$).
 - **One knob, two constraints, with an exact blind spot at $d = 1$.** With a
   poison that is consumed, holding $C_{\rm A}$ does not hold $C_{\rm P}$. But
   the consumption rate goes as $a^{d-1}$, so at $d = 1$ it is *constant* and
@@ -151,19 +199,26 @@ because none is reported.
   1.383 <!-- claim: constC_sbs_recovered_d_base --> instead of 2 at the base
   $\sigma$ = 0.8, 5 % bias is reached at $\sigma$ =
   0.076 <!-- claim: constC_sbs_sigma_for_bias -->, and the worst over the
-  scanned range is 49 % <!-- claim: constC_sbs_bias_max_scanned -->. **But the
-  protocol priced here is not the one the paper prescribes.** Levenspiel's
-  instruction for eq. (6) is "keep $C_{\rm P}$ constant", with $C_{\rm A}$ the
-  conditional extra (p. 271; both sentences are rows of the claims CSV and both
-  are quoted in full on the page). Under his own protocol (the $\sigma$ = 0
-  row, poison in excess so $C_{\rm P}$ never moves) the order comes back
-  unbiased to below 1e-7 <!-- claim: constC_sbs_bias_sig0 -->.
+  scanned range is 49 % <!-- claim: constC_sbs_bias_max_scanned -->. At $\sigma = 0$ the
+  poison is in excess, so holding $C_{\rm A}$ also holds $C_{\rm P}$, and the
+  order comes back unbiased (below 1e-7 <!-- claim: constC_sbs_bias_sig0 -->).
+  Levenspiel's instruction for eq. (6) is another one: "keep $C_{\rm P}$
+  constant", with $C_{\rm A}$ the conditional extra (p. 271; both sentences are
+  rows of the claims CSV and both are quoted in full on the page). With a consumed
+  poison $C_{\rm A}$ then drifts, and the Fig.-6 plot of $\tau'$ returns
+  $2 - 1/d$: 1.500 <!-- claim: constP_tau_recovered_d2 --> for a true 2 and
+  1.667 <!-- claim: constP_tau_recovered_d3 --> for a true 3. With the activity
+  computed from the reactor balance and the measured $C_{\rm A}$ the order comes
+  back as 2.000 <!-- claim: constP_balance_recovered_d2 --> and
+  3.000 <!-- claim: constP_balance_recovered_d3 -->.
 - **PRINTED DEFECT, reported not repaired:** eq. (24) prints
   $\ln\tau' = k_dt + \ln\!\big(\tfrac{1}{k_d}\ln\tfrac{C_{\rm A0}}{C_{\rm A}}\big)$
   where the paper's own eq. (21), one line above, requires $1/k$. The residual
   is **exactly $\ln(k_d/k)$**, and $1/k_d$ is dimensionally impossible inside
   $\ln\tau'$. It shifts the intercept of the Fig.-5 test plot, i.e. the
-  recovered $k$, and leaves the slope and hence $k_d$ untouched.
+  recovered $k$, and leaves the slope and hence $k_d$ untouched. Levenspiel's own
+  textbook has the corrected form (*Chemical Reaction Engineering*, 3rd ed.,
+  1999, eq. 31, p. 482).
 - **The pymrm bed, and the paper's pseudo-steady assumption priced.** The
   finite-volume bed (`ConvFluxTVD` with the van Leer limiter, one `newton`
   solve per fluid profile, the outlet read on the extrapolated outlet face)
@@ -184,8 +239,8 @@ because none is reported.
   $\varepsilon$ (slope 1.000 <!-- claim: pseudo_steady_cost_slope -->) and
   crosses a 0.2 % conversion resolution at $\varepsilon^*$ =
   4.30e-3 <!-- claim: pseudo_steady_eps_star -->, a run of about 4 minutes for
-  a 1 s fluid residence time, which is where the paper draws the line in words
-  ("Deactivation in the order of minutes or longer can use the fixed batch of
+  a 1 s fluid residence time at $\lambda$ = 3, of the same order as the paper's
+  rule in words ("Deactivation in the order of minutes or longer can use the fixed batch of
   solids", p. 267).
 - **The printed structure proved.** 26 symbolic identities re-derive
   eqs. (12)–(32) and Fig. 6's slope and intercept from the predecessors the
@@ -215,6 +270,7 @@ the algebra gives.
 - `index.py`: the page source (jupytext percent format), paired with
   `index.ipynb`.
 - `model.py`: the four contactings (`run_batch`, `run_mixed`, `run_const_c`,
+  `run_const_p`,
   the quadrature bed `PlugExact`) and the pymrm bed `Bed`; `test_model.py`
   checks them in seconds.
 - `data/levenspiel-1972-printed-equations.csv`: the printed equations used,
@@ -253,3 +309,21 @@ Runtime: about 11 minutes per run.
   1.000; $\varepsilon^*$ is unchanged at 4.30e-3.
 - 2026-11-02: said degeneracy 5 fails in the two well-mixed devices by 3e-2
   and 1e-1; it fails by 1.2e-1 (mixed flow) and 3.5e-1 (held $C_{\rm A}$).
+- 2026-12-22: stated that a well-mixed fluid can never tell series from parallel
+  decay, and that no reactor separates more than one class pair. That holds for
+  one run at one flow rate; two runs at different flow rates separate them.
+- 2026-12-22: called the activity profile descending for parallel and ascending
+  for series decay. It is the other way round; those words fit the coke deposit.
+- 2026-12-22: stated that no experiment in a batch or a bed can distinguish
+  side-by-side from parallel decay. No single run can; a second run with another
+  poison content of the feed does.
+- 2026-12-22: called the $\sigma = 0$ row the paper's own protocol for eq. (6)
+  and said that the page confirms it. With $C_{\rm P}$ held and the poison
+  consumed, the order read off $\tau'$ is $2 - 1/d$, not $d$; the activity must
+  come from the reactor balance.
+- 2026-12-22: called the remaining misfit the resolution an experiment must have
+  to refute the wrong class. That holds for a systematic error; random errors
+  average out over the readings.
+- 2026-12-22: stated without exception that parallel, series and independent
+  decay stay distinct in the batch. Parallel and independent coincide there at
+  $\kappa = \lambda$.
