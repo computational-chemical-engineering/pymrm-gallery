@@ -1,0 +1,38 @@
+dataset_id: aillet-2015-table5
+title: "Table 5 of Aillet et al. (2015): mean rates of photon absorption by A and B for eleven DaII"
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed table, transcribed.
+source:
+  authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+  year: 2015
+  title: "Impact of the diffusion limitation in microphotoreactors"
+  container: "AIChE Journal 61(4), 1284-1299"
+  doi: 10.1002/aic.14718
+  access: >
+    Repository copy hal-01910077v1 (page = PDF page + 1282), held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: transcribed
+  resolution: "three printed digits"
+  table: "Table 5, journal page 1293, all 11 rows"
+  procedure: "Transcribed by the planner from a 300 ppi page image; every entry read again on the image by the builder."
+  operator: "planner and builder (Claude Opus 5.6, assisted)"
+  date: 2026-12-23
+  estimated_error: "half a unit of the last printed digit"
+conditions: "Footnote: DaI = 1.5, absorbance 10, beta_A = 0.5, collimated light, both walls lit. MODEL results of the paper, not measurements."
+notes: >
+  The printed unit is einstein m-3 s-1, without a scale. The printed total 993 equals 1000 (1 - exp(-5)) = 993.26, so
+  the page reads eA as 1000 beta_A X / DaI. The column sum_printed is as printed; at DaII = 500 and infinity it says 933
+  where the two terms add up to 993. The page does not use that column.
+columns:
+  - {name: DaII, unit: "-", description: "Damkohler II number"}
+  - {name: eA, unit: "see notes", description: "mean rate of photon absorption by A"}
+  - {name: eB, unit: "see notes", description: "mean rate of photon absorption by B"}
+  - {name: sum_printed, unit: "see notes", description: "printed sum"}
+  - {name: Gamma, unit: "-", description: "printed share of A"}
+use: "Checks that the page's model is the model of the paper."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

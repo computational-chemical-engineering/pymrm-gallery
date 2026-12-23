@@ -1,0 +1,33 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (affinity ratio, equilibrium limit, cyclic steady state at T, purge ratios, optimum, two other rate laws)"
+status: complete
+source:
+  authors: ["Ruthven, D. M."]
+  year: 1984
+  title: "Principles of Adsorption and Adsorption Processes"
+  container: "Wiley-Interscience, New York, section 11.2, pp. 342-352, ISBN 0-471-86606-7"
+  doi: null
+  access: >
+    The equations are those of the book: Eqs. 11.1-11.4 and the groups of p. 348, the conditions printed on Fig. 11.6 (p. 349), and
+    Eq. 8.15 (p. 228) for the equilibrium limit. The closed forms of that limit, the ratio B and the criterion phi_out = 0.01 are the
+    page's own. The values are computed from these equations, not read from the book.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by independent scripts, not by the page
+  resolution: "12 significant digits (last four rows: 4 to 6); each row's rtol is the agreement the page must reach"
+  operator: >
+    Claude Opus 5.6 (assisted), 2026-12-23. Rows 1 to 36: the plan agent's script j112_check_values.py (numpy and scipy: trapezoidal box
+    scheme repeated to the cyclic steady state, brentq, bounded search, quadrature of Eq. 8.15; no pymrm, no page code). The last four rows
+    (film control and k ten times larger when hot): the coordinator's scripts j112_coord_check.py (numpy, numba, scipy: Heun march with a
+    quasi-steady fluid) and j112_coord_refine.py (the same march, extrapolated from 481 and 961 points). All three scripts stay in the
+    build notes (gallery-sweep-notes).
+  date: '2026-12-23'
+  estimated_error: "closed-form rows: floating point; box rows: Richardson limits within half their rtol; last four rows: Richardson limits, rtol 3e-3"
+conditions: >
+  T = condition of Fig. 11.6: lambda_a 0.8, gamma 1, tau_c 7.5, xi_a 15; vd/va = 2.0 in the T_ rows, vd/va solved for phi_out(tau_c) = 0.01 in
+  the R_ rows; deviations from T are in the row names.
+notes: "40 rows; unchanged. The box rows come from the same scheme as the page's second route and guard its coding; the pymrm route is the independent check."
+columns:
+  - {name: name, unit: "-", description: "quantity, dimensionless"}
+  - {name: value, unit: "-", description: "value computed by the script"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

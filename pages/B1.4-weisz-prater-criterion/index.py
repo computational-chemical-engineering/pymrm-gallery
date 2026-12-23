@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Weisz-Prater criterion: what an observed rate can tell you"
-# description: "One inequality in measurable quantities decides whether a rate is kinetics or diffusion. This page computes what its threshold actually guarantees, tests the non-isothermal extension against a false-negative map, and finds the corner of the authors' own parameter range where their claim that the observable removes the multiplicity stops holding."
+# description: "One inequality in measurable quantities decides whether a rate is kinetics or diffusion. This page computes what its threshold actually guarantees, maps where the isothermal form fails for reactions with a heat effect, and shows that the observable is still multivalued in a corner of the authors' parameter range, but only on the unstable states they excluded."
 # categories: [sec:B, struct:S3, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-01
 # ---
@@ -25,6 +25,20 @@
 # # The Weisz-Prater criterion: what an observed rate can tell you
 #
 # **Catalog ID:** `B1.4` · **Structures:** `S3` (1D steady BVP) · **Tier:** T0
+#
+# **A measured rate that passes the Weisz-Prater test,
+# $\Phi = r_\mathrm{obs}R^2/(D_ec_0) < 1$, need not be the intrinsic rate: with a
+# heat effect a pellet that passes can still run at about half or about twice it.**
+# To stay within about 5 % of the intrinsic rate, require
+# $\Phi < 0.75/\max(1, |1 - \gamma\beta|)$ instead, for exothermic and endothermic
+# reactions alike. The extension for exothermic reactions that Weisz and Hicks print,
+# eq. (10a), is stricter than needed for $\beta \ge 0.1$, by a factor of about 4 to
+# $10^5$, and must not be used for endothermic ones. Several steady states can share
+# one $\Phi$, but for given $\beta$ and $\gamma$ at most one of them is stable, so a
+# measured $\Phi$ still fixes the effectiveness factor. All of this is for a
+# first-order reaction in a sphere without an external film, with $\gamma = 10$ to
+# $40$ (activation energy over $RT$ at the surface) and $-0.4 \le \beta \le 0.6$
+# (largest temperature rise over the surface temperature).
 #
 # Every other pellet page in this gallery runs the problem **forwards**: you know
 # the rate constant, you compute the effectiveness factor. An experimenter cannot
@@ -44,10 +58,11 @@
 #    depends strongly on shape and on kinetics.
 # 2. **Where does it fail?** A false-negative map over $\phi_0$, $\beta$ and
 #    $\gamma$, comparing the isothermal criterion with Weisz and Hicks' own
-#    non-isothermal extension, their eq. (10a).
+#    non-isothermal extension, their eq. (10a), and with a threshold that works
+#    for either sign of the heat effect.
 # 3. **Does the observable really remove the multiplicity?** Weisz and Hicks state
-#    that it does. Over most of their range it does. Where it does not is located
-#    here, and it reaches **one of the curves their own Fig. 7 plots**.
+#    that it does. Over all steady states it does not, in a corner of their range;
+#    over the stable ones it does. The stability of every state used is computed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -84,7 +99,8 @@ from pymrm import construct_grad
 from gallery_utils import Claims
 from model import (NU, Power, InhibitedLH, WeiszHicks, Pellet, shoot,  # this page's model.py
                    Branch, fold_depth, turning_points, max_log_slope, fold_onset, phi0_eq10,
-                   Phi_c_eq10a, threshold_exact, eta_exact, q_ratio)
+                   Phi_c_eq10a, Phi_c_reduced, unstable_range, in_range, threshold_exact,
+                   eta_exact, q_ratio)
 
 np.seterr(all="ignore")
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -124,10 +140,15 @@ def brk(row, metric, broken):
 # kinetics.
 #
 # **What it is not is exact.** It is a statement about a *mapping*, measured
-# $\Phi$ to unknown $\eta$, asserted at order of magnitude. Two questions follow
-# and neither is answered in the sources: how far from 1 can $\eta$ be while
-# $\Phi < 1$ still holds, and is $\eta$ even a function of $\Phi$? This page
-# answers both by sweeping the forward problem and asking what the criterion would
+# $\Phi$ to unknown $\eta$, asserted at order of magnitude. Two questions follow:
+# how far from 1 can $\eta$ be while $\Phi < 1$ still holds, and is $\eta$ a
+# function of $\Phi$? Weisz and Hicks answer the first only as an order of
+# magnitude. According to Mears (1971, page 542; see
+# [`B1.7`](../B1.7-mears-criteria/)) Weisz and Prater aimed at $\eta \ge 0.95$ for
+# a first-order sphere, and Weisz (1957) gave the limits 0.6, 0.3 and 6 for first,
+# second and zero order. Weisz and Hicks answer the second with yes, and exclude
+# the states they believe cannot be realized. This page computes the exact values:
+# it sweeps the forward problem and asks what the criterion would
 # have concluded.
 
 # %% [markdown]
@@ -228,11 +249,11 @@ def brk(row, metric, broken):
 # > the regions of multiple solutions in $\eta$ vs. $\phi_0$, which we believe
 # > cannot be realized by the steady-state catalytic system.
 #
-# That is a strong, falsifiable statement about a mapping, and it is the reason
-# the criterion can be used at all: if two different pellet states could produce
-# the same $\Phi$, no threshold on $\Phi$ could decide between them. The hedge is
-# about *stability*, states they believe are not reachable, not about
-# uniqueness, and it is uniqueness that the fold section below tests.
+# That is a strong, falsifiable statement about a mapping. The criterion itself
+# needs less: only that every state below the threshold has $\eta$ near 1. Reading
+# $\eta$ off a measured $\Phi$ needs uniqueness. The second sentence is about
+# *stability*, states they believe are not reachable. Both are tested below:
+# uniqueness over all steady states first, then which of those states are stable.
 #
 # Fig. 7 has four panels, $\gamma = 10, 20, 30, 40$, and each carries its own set
 # of $\beta$ labels. The largest $\beta$ drawn on each is $0.8$, $0.8$, $0.4$ and
@@ -353,6 +374,9 @@ FIG7D_STROKE_PX = (6.0, 7.0)
 # reaches 1 is $\phi_0$*. It forms no grid and shares only the rate function with
 # `Pellet`. Parametrising by $y_c = 1 - e^{-t}$ instead of $\phi_0$ traverses the
 # **whole** solution branch in one pass, including the unstable middle branch.
+# This is the method of Weisz and Hicks' Section VI (journal page 273), built on a
+# change of variable they credit to Wei: assume $y(0)$, integrate until $y = 1$, then
+# compute $\phi_0^2$.
 # `Branch` traces it on a fixed ladder of $\tau = \ln t$ and caches every state,
 # so a root scan with `pymrm.checks.find_roots` on the same ladder costs only its
 # refinements.
@@ -743,8 +767,10 @@ brk("V/S observable divided by nu + 1 instead of (nu + 1)^2", "eta_at_Phi1_sprea
 print(f"\nspread across geometries: {claims['eta_at_Phi1_spread_on_R']:.3f} on R, "
       f"{claims['eta_at_Phi1_spread_on_VS']:.3f} on V/S, a factor "
       f"{claims['eta_at_Phi1_spread_on_R'] / claims['eta_at_Phi1_spread_on_VS']:.1f}.")
-print("Most of the shape sensitivity is the choice of length scale; the threshold and")
-print("the length scale are not separable.")
+print(f"The choice of length scale accounts for "
+      f"{100 * (1 - claims['eta_at_Phi1_spread_on_VS'] / claims['eta_at_Phi1_spread_on_R']):.0f} % "
+      f"of the spread between the shapes, nearly half;")
+print("the threshold and the length scale are not separable.")
 
 # %%
 # Kinetics, sphere. The branch is traced first with the shooting reference, so
@@ -796,6 +822,9 @@ print(f"which for a sphere is at Phi = {DEAD_CORE:.4f}, six times the threshold.
 print("The inhibited rate gives eta > 1 with no heat effect at all: above y = 0.2 it")
 print("falls with concentration, so depleting the pellet speeds it up. The criterion,")
 print("which only sees Phi, cannot tell that apart from the exothermic enhancement below.")
+print("The upper end belongs to K = 5: eta at Phi = 1 is " + ", ".join(
+    f"{Branch(2, InhibitedLH(K), n=30).where(lambda p, e, P: P - 1.0)[1]:.3f} for K = {K:g}"
+    for K in (2.0, 20.0, 100.0)) + ".")
 
 # %%
 # What the threshold costs in the apparent activation energy, Weisz and Prater's
@@ -851,7 +880,8 @@ print("cancellation in coth(phi) - 1/phi, divided by the step, not truncation of
 # three states are located by a root scan on the traced ladder:
 #
 # - the state where $\Phi = 1$, eq. (1)'s threshold, and $\eta$ there is what
-#   eq. (1) admits;
+#   eq. (1) admits among all steady states (which of them are stable is computed in
+#   section 6);
 # - the state where $\Phi = \exp[-\gamma\beta/(1+\beta)]$, eq. (10a)'s threshold,
 #   and $\eta$ there is what the extension admits;
 # - the state where $|\eta - 1|$ first reaches 5 %, the boundary of "no
@@ -895,6 +925,8 @@ claims.value("eta_at_Phi1_beta03_gamma20", MAP[(0.3, 20.0)]["eta_iso"], rtol=1e-
 claims.value("eq10a_worst_eta_deviation_exothermic",
              max(abs(v["eta_nis"] - 1.0) for v in exo.values()), rtol=1e-3)
 claims.value("eq10a_max_conservatism", exo[K_CONS]["Phi5"] / exo[K_CONS]["Phi_c"], rtol=1e-3)
+claims.value("eq10a_min_conservatism", min(v["Phi5"] / v["Phi_c"] for v in exo.values() if v["Phi5"]),
+             rtol=1e-3)
 for key, name in ((K_EXO, "eta_at_Phi1_worst_exothermic"), (K_ENDO, "eta_at_Phi1_worst_endothermic")):
     brk(f"branch traced with nu = 1 at beta = {key[0]}, gamma = {key[1]:.0f}", name,
         Branch(1, WeiszHicks(*key)).where(lambda p, e, P: P - 1.0)[1])
@@ -905,12 +937,15 @@ _lab = "eq. (10a) exponent without its 1 + beta (denominator=False)"
 brk(_lab, "eq10a_worst_eta_deviation_exothermic",
     max(abs(v["eta_nis"] - 1.0) for v in _mb.values() if v["eta_nis"] is not None))
 brk(_lab, "eq10a_max_conservatism", _mb[K_CONS]["Phi5"] / _mb[K_CONS]["Phi_c"])
+brk(_lab, "eq10a_min_conservatism", min(v["Phi5"] / v["Phi_c"] for v in _mb.values() if v["Phi5"]))
 
 print("eq. (1), Phi < 1, applied to an EXOTHERMIC pellet:")
-print(f"  worst eta it calls safe: {claims['eta_at_Phi1_worst_exothermic']:.4g} at beta = {K_EXO[0]}, "
-      f"gamma = {K_EXO[1]:.0f}; the observed rate is that many times the intrinsic one")
+print(f"  largest eta of a steady state at Phi = 1: {claims['eta_at_Phi1_worst_exothermic']:.4g} at "
+      f"beta = {K_EXO[0]}, gamma = {K_EXO[1]:.0f};")
+print("  that state is unstable and cannot be measured (section 6, with the largest stable eta)")
 print("eq. (10a), the same states:")
-print(f"  worst |eta - 1| it calls safe: {claims['eq10a_worst_eta_deviation_exothermic']:.4f}")
+print(f"  worst |eta - 1| at its threshold: {claims['eq10a_worst_eta_deviation_exothermic']:.4f} for "
+      f"beta >= {min(k[0] for k in exo):g}")
 print(f"  its threshold is a factor {claims['eq10a_max_conservatism']:.3g} below the true 5 % "
       f"point at beta = {K_CONS[0]}, gamma = {K_CONS[1]:.0f}")
 print(f"eq. (1) at beta = 0, any gamma: eta = {MAP[(0.0, 20.0)]['eta_iso']:.6f}")
@@ -968,6 +1003,119 @@ print(f"in {N_UNREACHED} of the {len(endo)} endothermic cases beyond the traced 
 print("Applied to an endothermic pellet, eq. (10a) passes every state with a larger eta.")
 print("The paper calls (10) 'a sufficient criterion for exothermic reactions', and this is")
 print("why the restriction matters.")
+
+# %% [markdown]
+# **Weakly exothermic pellets, and a threshold for either sign.** The sweep above
+# starts at $\beta = 0.1$. As $\beta \to 0$ eq. (10a) becomes eq. (1), so it must
+# inherit the isothermal deviation; the next cell measures where it starts to admit
+# more than 5 %. The same cell tests Mears' (1971) eq. (9) with 0.75 for its printed 1
+# (he states this rounding for his eqs. (2) and (6), page 542; derived and audited on
+# [`B1.7`](../B1.7-mears-criteria/)): for a first-order sphere
+# $\eta = 1 - (1 - \gamma\beta)\Phi/15 + \dots$, so the 5 % point lies near
+#
+# $$\Phi = \frac{0.75}{|1 - \gamma\beta|},$$
+#
+# except near $\gamma\beta = 1$, where the two effects cancel and the linear term
+# says nothing. There the uncapped bound is far too lax, so the threshold used here is
+# capped at the isothermal $0.75$, $\Phi < 0.75/\max(1, |1 - \gamma\beta|)$, the capped
+# form of page [`B1.7`](../B1.7-mears-criteria/). The cell tests it on every case of the
+# grid and on further values of $\gamma\beta$ between 0 and 2 at $\gamma = 20$.
+
+# %%
+BETA_SMALL = (1e-3, 1e-2, 2e-2, 5e-2)
+
+
+def dev_eq10a(beta, gamma, nu=2):
+    """eta - 1 at the threshold of eq. (10a), by shooting."""
+    Pc = Phi_c_eq10a(beta, gamma)
+    return Branch(nu, WeiszHicks(beta, gamma), n=16).where(lambda p, e, P: P - Pc)[1] - 1.0
+
+
+print("eta - 1 at the threshold of eq. (10a), weakly exothermic sphere")
+print(f"{'gamma':>6} " + " ".join(f"{'beta = %g' % b:>13}" for b in BETA_SMALL)
+      + f" {'5 % at gamma*beta':>18}")
+DEV_SMALL, GB_5PC = {}, {}
+
+
+def gb_5pc(gamma, tol=0.05):
+    """gamma*beta below which eq. (10a) admits a rate more than tol low."""
+    return gamma * brentq(lambda b: dev_eq10a(b, gamma) + tol,
+                          1e-3, 0.5 / gamma, xtol=1e-7)
+
+
+for g in GAMMAS:
+    DEV_SMALL[g] = [dev_eq10a(b, g) for b in BETA_SMALL]
+    GB_5PC[g] = gb_5pc(g)
+    print(f"{g:6.0f} " + " ".join(f"{v:13.4f}" for v in DEV_SMALL[g]) + f" {GB_5PC[g]:18.4f}")
+claims.value("eq10a_worst_eta_deviation_small_beta", max(abs(v) for d in DEV_SMALL.values() for v in d),
+             rtol=1e-3)
+claims.value("eq10a_admits_5pc_below_gammabeta", max(GB_5PC.values()), rtol=1e-3)
+_g5 = max(GB_5PC, key=GB_5PC.get)
+brk("branch traced with nu = 1", "eq10a_worst_eta_deviation_small_beta",
+    max(abs(dev_eq10a(b, g, nu=1)) for g in GAMMAS for b in BETA_SMALL))
+brk("truth tolerance 4 % for 5 %", "eq10a_admits_5pc_below_gammabeta", gb_5pc(_g5, tol=0.04))
+print(f"For gamma*beta below about {claims['eq10a_admits_5pc_below_gammabeta']:.2f} eq. (10a) too passes "
+      f"rates more than 5 % low, down to the isothermal")
+print(f"{100 * (1 - TH['sphere'][3]):.1f} % as beta goes to 0.")
+
+
+GB_EXTRA = (0.25, 0.5, 0.75, 1.25, 1.5)       # gamma*beta between 0 and 2, where the grid has no case
+GAMMA_EXTRA = 20.0
+BR_EXTRA = {(gb / GAMMA_EXTRA, GAMMA_EXTRA): Branch(2, WeiszHicks(gb / GAMMA_EXTRA, GAMMA_EXTRA))
+            for gb in GB_EXTRA}
+
+
+def dev_reduced(beta, gamma, mode="capped"):
+    """eta - 1 at the threshold 0.75/max(1, |1 - gamma beta|) on the traced branch."""
+    Pc = Phi_c_reduced(beta, gamma, mode)
+    br = BR[(beta, gamma)] if (beta, gamma) in BR else BR_EXTRA[(beta, gamma)]
+    return br.where(lambda p, e, P: P - Pc)[1] - 1.0
+
+
+# the ratio to the true 5 % point is stated where the cap is inactive: gamma*beta <= 0 or >= 2
+K_RED = [k for k in MAP if k[0] * k[1] <= 0.0 or k[0] * k[1] >= 2.0]
+K_ALL = list(MAP) + list(BR_EXTRA)
+K_GB1 = [k for k in MAP if abs(k[0] * k[1] - 1.0) < 1e-9][0]   # the grid case where the cap acts
+RED = {k: (Phi_c_reduced(*k), dev_reduced(*k)) for k in K_ALL}
+print(f"\nthreshold 0.75/max(1, |1 - gamma beta|): {len(MAP)} cases of the grid and "
+      f"{len(BR_EXTRA)} more at gamma = {GAMMA_EXTRA:g}")
+print(f"{'beta':>6} {'gamma':>6} | {'threshold':>10} {'Phi @ 5 %':>10} {'ratio':>7} {'eta there':>10} | "
+      f"{'eq. (10a)':>10}")
+for k, (Pc, d) in RED.items():
+    if k in MAP:
+        print(f"{k[0]:6.3f} {k[1]:6.1f} | {Pc:10.4g} {MAP[k]['Phi5']:10.4g} {Pc / MAP[k]['Phi5']:7.3f} "
+              f"{1 + d:10.4f} | {MAP[k]['Phi_c']:10.3g}")
+    else:
+        print(f"{k[0]:6.3f} {k[1]:6.1f} | {Pc:10.4g} {'':>10} {'':>7} {1 + d:10.4f} | {'':>10}")
+claims.value("reduced_threshold_worst_eta_deviation", max(abs(d) for _, d in RED.values()), rtol=1e-3)
+claims.value("reduced_threshold_vs_5pc_point_worst",
+             max(abs(RED[k][0] / MAP[k]["Phi5"] - 1.0) for k in K_RED), rtol=1e-3)
+_lab_r = "threshold 0.75/|1 - gamma beta| without gamma beta (mode='isothermal')"
+brk(_lab_r, "reduced_threshold_worst_eta_deviation",
+    max(abs(dev_reduced(*k, mode="isothermal")) for k in K_ALL))
+brk(_lab_r, "reduced_threshold_vs_5pc_point_worst",
+    max(abs(Phi_c_reduced(*k, mode="isothermal") / MAP[k]["Phi5"] - 1.0) for k in K_RED))
+_lab_cap = "threshold 0.75/|1 - gamma beta| without the cap at 0.75 (mode='uncapped')"
+brk(_lab_cap, "reduced_threshold_worst_eta_deviation",
+    max(abs(dev_reduced(*k, mode="uncapped")) for k in K_ALL
+        if Phi_c_reduced(*k, mode="uncapped") < np.inf))
+print(f"It lies within {100 * claims['reduced_threshold_vs_5pc_point_worst']:.1f} % of the 5 % point in "
+      f"the {len(K_RED)} cases with gamma*beta <= 0 or >= 2, and |eta - 1| at the threshold is at most "
+      f"{claims['reduced_threshold_worst_eta_deviation']:.4f} in all {len(K_ALL)}.")
+
+# Mears (1971, page 543) calls $|\beta|$ up to 0.1 typical, with $\gamma$ from 10 to 40.
+# What $\Phi = 1$ admits at the largest $\gamma$ there:
+BETA_MEARS, GAMMA_MEARS = 0.1, 40.0
+_eta_mears = {s_: Branch(2, WeiszHicks(s_ * BETA_MEARS, GAMMA_MEARS)).where(lambda p, e, P: P - 1.0)[1]
+              for s_ in (-1.0, 1.0)}
+claims.value("eta_at_Phi1_mears_typical_endothermic", _eta_mears[-1.0], rtol=1e-3)
+claims.value("eta_at_Phi1_mears_typical_exothermic", _eta_mears[1.0], rtol=1e-3)
+for _s, _name in ((-1.0, "eta_at_Phi1_mears_typical_endothermic"), (1.0, "eta_at_Phi1_mears_typical_exothermic")):
+    brk("branch traced with nu = 1 at Mears' typical beta", _name,
+        Branch(1, WeiszHicks(_s * BETA_MEARS, GAMMA_MEARS)).where(lambda p, e, P: P - 1.0)[1])
+print(f"Mears' typical |beta| = {BETA_MEARS:g}, gamma = {GAMMA_MEARS:g}: Phi = 1 admits eta from "
+      f"{claims['eta_at_Phi1_mears_typical_endothermic']:.3f} to "
+      f"{claims['eta_at_Phi1_mears_typical_exothermic']:.3f}.")
 
 # %%
 # A confusion count over a stated grid of MEASUREMENTS. For each (beta, gamma) and
@@ -1110,18 +1258,17 @@ print("Counts depend on the grid of measurements; the continuous quantities abov
 # %% [markdown]
 # ### 5. Does the observable remove the multiplicity?
 #
-# The paper's Section V says it does, and the criterion needs it to. The test is
+# The paper's Section V says it does. The test is
 # direct: trace the branch, and ask whether $\Phi$ is a **monotone** function of
 # the state. If it is, a measured $\Phi$ picks out one $\eta$. If it is not, the
-# same observed rate belongs to more than one steady state and no threshold on
-# $\Phi$ can separate them.
+# same observed rate belongs to more than one steady state, and section 6 asks how
+# many of those a pellet can stay in.
 #
 # `fold_depth` returns the largest relative backward excursion along the traced
 # branch: zero means monotone. Whether a fold *matters* depends on where it sits
 # relative to $\Phi = 1$, so its turning points are located on the shooting
 # solution: a fold above the threshold would only blur states eq. (1) has already
-# rejected, while a fold below it is an ambiguity inside the band eq. (1)
-# certifies as safe.
+# rejected, while a fold below it lies inside the band eq. (1) passes.
 
 # %%
 print(f"{'beta':>6} {'gamma':>6} {'b*g':>6} {'fold in phi_0':>14} {'fold in Phi':>12} {'eta max':>10}")
@@ -1162,29 +1309,33 @@ def worst_fold(turn):
 
 TURN_PHI = [P for tp in TURN.values() for *_, P in tp]
 claims.value("observable_fold_turning_point_Phi_max", max(TURN_PHI), rtol=1e-4)
+claims.value("observable_fold_turning_point_Phi_min", min(TURN_PHI), rtol=1e-4)
 claims.value("observable_fold_depth_worst", worst_fold(TURN), rtol=1e-4)
 TURN_C = {k: turning_points(BR[k], refine=False) for k in FOLDED}
 brk("turning points read off the traced ladder (refine=False)",
     "observable_fold_turning_point_Phi_max", max(P for tp in TURN_C.values() for *_, P in tp))
+brk("turning points read off the traced ladder (refine=False)",
+    "observable_fold_turning_point_Phi_min", min(P for tp in TURN_C.values() for *_, P in tp))
 brk("turning points read off the traced ladder (refine=False)", "observable_fold_depth_worst",
     worst_fold(TURN_C))
-print(f"\nAll {len(TURN_PHI)} turning points lie below Phi = 1; the largest is "
-      f"{claims['observable_fold_turning_point_Phi_max']:.4f}. Worst fold "
+print(f"\nAll {len(TURN_PHI)} turning points lie below Phi = 1, from "
+      f"{claims['observable_fold_turning_point_Phi_min']:.4f} to "
+      f"{claims['observable_fold_turning_point_Phi_max']:.4f} on this grid of beta. Worst fold "
       f"{claims['observable_fold_depth_worst']:.4f}.")
 N_UNIQUE = sum(v["n_roots"] == 1 for v in MAP.values())
 claims.exact("Phi1_unique_root_cases", N_UNIQUE)
 brk("eq. (1) threshold read as 0.3", "Phi1_unique_root_cases",
     sum(len(br.all_where(lambda p, e, P: P - 0.3)) == 1 for br in BR.values()))
 print(f"Phi = 1 has a unique root in {N_UNIQUE} of {len(MAP)} cases: eq. (1) keeps a single")
-print("verdict boundary. Its folds are inside the band it certifies as safe.")
+print("verdict boundary. The folds are inside the band it passes.")
 
 # %%
 # every measurement on the grid above that more than one steady state fits, with
 # its states root-found on the shooting solution
 AMB = [v for v in ROWS if len(v["etas"]) > 1]
 for v in AMB:
-    v["exact"] = [e for _, _, e, _ in BR[(v["beta"], v["gamma"])].all_where(
-        lambda p, e, P, P0=v["P"]: P - P0)]
+    v["states"] = BR[(v["beta"], v["gamma"])].all_where(lambda p, e, P, P0=v["P"]: P - P0)
+    v["exact"] = [e for _, _, e, _ in v["states"]]
 claims.exact("ambiguous_measurements", len(AMB))
 brk("branches traced on 12 states instead of 110 (n=12)", "ambiguous_measurements",
     sum(len(etas_at(b, P)) > 1 for b in BR_COARSE.values() for P in PHI_GRID))
@@ -1200,16 +1351,14 @@ brk("etas interpolated along the traced ladder, not root-found",
     "ambiguous_measurement_worst_eta_min", min(A_W["etas"]))
 brk("etas interpolated along the traced ladder, not root-found",
     "ambiguous_measurement_worst_eta_spread", max(A_W["etas"]) / min(A_W["etas"]))
-print(f"{len(AMB)} of the {len(ROWS)} measurements fit more than one steady state; all have "
+print(f"{len(AMB)} of the {len(ROWS)} values of Phi fit more than one steady state; all have "
       f"Phi < 1, the largest {claims['ambiguous_measurement_Phi_max']:.4f}.")
-for tag, v in (("worst spread", A_W), ("deepest into the band", A_D)):
-    print(f"\n  {tag}: beta = {v['beta']}, gamma = {v['gamma']:.0f}, observed Phi = {v['P']:.4f}")
+for tag, v in (("worst spread", A_W), ("nearest to the threshold", A_D)):
+    print(f"\n  {tag}: beta = {v['beta']}, gamma = {v['gamma']:.0f}, Phi = {v['P']:.4f}")
     print(f"  passes eq. (1) by a factor {1 / v['P']:.1f} and fits eta = "
           + ", ".join(f"{e:.4g}" for e in v["exact"])
           + "  (interpolated on the ladder: " + ", ".join(f"{e:.4g}" for e in v["etas"]) + ")")
-print("\nWhere Phi folds, eq. (1) loses not its verdict but the meaning of a PASS: a")
-print("measurement well inside the safe band that does not determine the state. No")
-print("tightening of the threshold helps, because the ambiguity is not at the boundary.")
+print("\nHow many of these states a pellet can stay in is computed in section 6.")
 
 # %%
 # Where does each fold set in? The onset is the cusp: the parameter at which the
@@ -1249,8 +1398,8 @@ print(f"\nphi_0 multiplicity sets in at beta*gamma = {min(BG_PHI):.2f} to {max(B
       f"against the paper's 'beta*gamma >~ 5'.")
 print(f"Phi multiplicity sets in at beta*gamma = {min(BG_OBS):.2f} to {max(BG_OBS):.2f}, a factor "
       f"{min(BG_OBS) / max(BG_PHI):.1f} to {max(BG_OBS) / min(BG_PHI):.1f} higher.")
-print("The observable does not remove the multiplicity; it postpones it, and not past")
-print("the whole beta and gamma range the paper says it computed.")
+print("Over all steady states the observable does not remove the multiplicity; it postpones")
+print("it, and not past the whole beta and gamma range the paper says it computed.")
 
 # %%
 # Which curves the paper actually DREW: the largest slope along the branch at the
@@ -1269,7 +1418,8 @@ brk("largest beta drawn at gamma = 30 read as 0.45 for 0.4", "fig7_panels_with_f
     sum(v > 0 for v in fig7_slopes({**FIG7_BETA_MAX, 30.0: 0.45}).values()))
 print(f"So {N_DRAWN} of the four panels contains a drawn curve in the folded regime. The large")
 print("folds (beta = 0.6) are inside the beta range the text says was computed but outside")
-print("the beta range Fig. 7 draws. The claim tested is uniqueness, not the stability hedge.")
+print("the beta range Fig. 7 draws. This is uniqueness over all steady states; section 6 asks")
+print("which of them are stable.")
 
 
 # %%
@@ -1300,12 +1450,253 @@ print("Comparable to the stroke: the printed curve can neither show the fold nor
 print("out, so the figure is not evidence in either direction and the result rests on")
 print("the computation alone.")
 
+# %% [markdown]
+# ### 6. Which of these states can a pellet stay in?
+#
+# A steady state from which a small disturbance grows is never measured. Weisz and
+# Hicks say so of the dashed stretches of their Fig. 7, and argue on page 270 that the
+# middle one of three states is metastable. Here it is computed.
+# `Pellet.leading_eigenvalue` returns the largest growth rate of a disturbance of the
+# transient pellet at fixed $\phi_0$, which is what an experiment holds: the catalyst,
+# its size and the surface state. The Lewis number is taken as 1, that is, heat and
+# reactant spread through the pellet equally fast. A departure from the Prater
+# relation then decays by itself, and what remains is
+#
+# $$\frac{\partial y}{\partial t} = \nabla^2 y - \phi_0^2\,\mathcal{R}(y),$$
+#
+# with $t$ scaled on $R^2/D$. Its Jacobian is the one `newton` already uses.
+#
+# Where $\phi_0$ turns along the branch an eigenvalue passes through zero, so the
+# unstable states should be those between the first maximum of $\phi_0$ (ignition) and
+# its last minimum (extinction). `unstable_range` returns that stretch, and the
+# eigenvalue is computed on both sides of it to check. For an endothermic or
+# isothermal first-order pellet the branch does not turn and every state is stable.
+
 # %%
+RNG = {k: unstable_range(br) for k, br in BR.items()}
+P_STAB = Pellet("sphere", 400)
+
+
+def growth(k, tau, source=True):
+    """Leading eigenvalue of the state at tau on branch k (D/R^2), on its shooting profile."""
+    phi, y = BR[k].profile(tau, P_STAB.u_c)
+    return P_STAB.leading_eigenvalue(y, phi, BR[k].rate, source)
+
+
+_ph1 = P_STAB.solve(1.0, R1)[0]
+print(f"first-order sphere, phi_0 = 1: leading eigenvalue {P_STAB.leading_eigenvalue(_ph1, 1.0, R1):.4f}, "
+      f"exact -pi^2 - phi_0^2 = {-np.pi ** 2 - 1.0:.4f}")
+
+# every fourth traced state with Phi < 100 of the exothermic branches: the sign of the
+# eigenvalue against the position on the branch
+LADDER_S = [(k, br.tau[i]) for k, br in BR.items() if k[0] > 0
+            for i in range(0, len(br.tau), 4) if br.Phi[i] < 100.0]
+
+
+def ladder_mismatch(source=True):
+    ev = [growth(k, t, source) for k, t in LADDER_S]
+    return sum((e > 0) != in_range(t, RNG[k]) for e, (k, t) in zip(ev, LADDER_S)), min(map(abs, ev))
+
+
+N_MIS, _gap = ladder_mismatch()
+claims.exact("stability_sign_vs_branch_position_mismatches", N_MIS, margin=_gap, min_margin=0.01)
+_lab_s = "reaction left out of the linearised pellet (source=False)"
+brk(_lab_s, "stability_sign_vs_branch_position_mismatches", ladder_mismatch(source=False)[0])
+print(f"{len(LADDER_S)} traced states on {len(exo)} exothermic branches: {N_MIS} where the sign of the "
+      f"eigenvalue disagrees with the position on the branch")
+
+print(f"\n{'beta':>6} {'gamma':>6} | {'eta @ Phi=1':>12} {'eigenvalue':>11} {'':>9} | "
+      f"{'ignition Phi':>12} {'eta':>7} | {'extinction Phi':>14} {'eta':>9}")
+EV_PHI1 = {}
+for k, br in BR.items():
+    t1 = br.all_where(lambda p, e, P: P - 1.0)[0]
+    EV_PHI1[k] = growth(k, t1[0])
+    ends = "" if RNG[k] is None else (f"{RNG[k][0][3]:12.4f} {RNG[k][0][2]:7.3f} | "
+                                      f"{RNG[k][1][3]:14.4f} {RNG[k][1][2]:9.4g}")
+    print(f"{k[0]:6.2f} {k[1]:6.1f} | {t1[2]:12.5g} {EV_PHI1[k]:11.2f} "
+          f"{'unstable' if EV_PHI1[k] > 0 else 'stable':>9} | {ends}")
+N_UNST1 = claims.count("Phi1_exothermic_states_unstable", [EV_PHI1[k] for k in exo], 0.0,
+                       min_margin=0.1)
+brk(_lab_s, "Phi1_exothermic_states_unstable",
+    sum(growth(k, BR[k].all_where(lambda p, e, P: P - 1.0)[0][0], source=False) > 0 for k in exo))
+print(f"In {N_UNST1} of the {len(exo)} exothermic cases the state at Phi = 1 is unstable.")
+
+
+# %%
+# What eq. (1) guarantees for a state that can exist: the largest eta of a stable state
+# with Phi <= 1, and the smallest Phi of a stable ignited state.
+def eta_max_stable(k, rng):
+    br = BR[k]
+    pts = list(zip(br.tau, br.eta, br.Phi)) + [(t, e, 1.0) for t, _, e, _ in
+                                               br.all_where(lambda p, e, P: P - 1.0)]
+    out = [e for t, e, P in pts if P <= 1.0 and not in_range(t, rng)]
+    out += [q[2] for q in (rng or ()) if q[3] <= 1.0]      # the ends of the stable stretches
+    return max(out)
+
+
+def ignited_Phi_min(br, rng):
+    """Smallest Phi on the stable stretch beyond extinction."""
+    return min([rng[1][3]] + [P for t, P in zip(br.tau, br.Phi) if t < rng[1][0]])
+
+
+ETA_ST = {k: eta_max_stable(k, RNG[k]) for k in exo}
+K_ST = max(ETA_ST, key=ETA_ST.get)
+claims.value("eta_max_stable_below_threshold", ETA_ST[K_ST], rtol=1e-4)
+brk("unstable states counted as measurable", "eta_max_stable_below_threshold",
+    max(eta_max_stable(k, None) for k in exo))
+IGN = {k: ignited_Phi_min(BR[k], RNG[k]) for k in exo if RNG[k]}
+K_IG = min(IGN, key=IGN.get)
+claims.value("ignited_stable_Phi_min", IGN[K_IG], rtol=1e-4)
+_bc = Branch(1, WeiszHicks(*K_IG))
+brk("branch traced with nu = 1", "ignited_stable_Phi_min", ignited_Phi_min(_bc, unstable_range(_bc)))
+print(f"largest eta of a stable exothermic state with Phi <= 1: "
+      f"{claims['eta_max_stable_below_threshold']:.3f} at beta = {K_ST[0]}, gamma = {K_ST[1]:.0f} "
+      f"(ignition at Phi = {RNG[K_ST][0][3]:.3f})")
+_off = unstable_range(Branch(2, WeiszHicks(0.6, 15.0), n=60))[0]
+print(f"between the grid points it can be slightly larger: {_off[2]:.2f} at "
+      f"beta = 0.6, gamma = 15 (ignition at Phi = {_off[3]:.2f})")
+print(f"the ignited pellet starts at Phi = {claims['ignited_stable_Phi_min']:.3f} or more in all "
+      f"{len(IGN)} cases that ignite: eq. (1) rejects every one")
+print(f"smallest eta of an endothermic state with Phi <= 1: "
+      f"{claims['eta_at_Phi1_worst_endothermic']:.4f}, stable")
+
+# %%
+# The folds in Phi and the values of Phi that several steady states fit
+EV_TURN = {k: [growth(k, t) for _, t, *_ in tp] for k, tp in TURN.items()}
+claims.value("observable_fold_eigenvalue_min", min(e for v in EV_TURN.values() for e in v), rtol=1e-3)
+brk(_lab_s, "observable_fold_eigenvalue_min",
+    min(growth(k, t, source=False) for k, tp in TURN.items() for _, t, *_ in tp))
+print(f"leading eigenvalue at the turning points of Phi on {P_STAB.n_u} cells (positive: unstable)")
+for k, v in EV_TURN.items():
+    print(f"  beta = {k[0]}, gamma = {k[1]:.0f}: " + ", ".join(f"{e:.1f}" for e in v))
+
+
+def amb_growth(source=True):
+    return [[growth((v["beta"], v["gamma"]), s[0], source) for s in v["states"]] for v in AMB]
+
+
+EV_AMB = amb_growth()
+print(f"\n{'beta':>6} {'gamma':>6} {'Phi':>8} | {'eta of each state':>26} | "
+      f"{'leading eigenvalue of each':>30} | stable")
+for v, ev in zip(AMB, EV_AMB):
+    print(f"{v['beta']:6.2f} {v['gamma']:6.1f} {v['P']:8.4f} | "
+          + f"{', '.join(f'{e:.4g}' for e in v['exact']):>26} | "
+          + f"{', '.join(f'{e:.4g}' for e in ev):>30} | {sum(e < 0 for e in ev)}")
+_gap = min(abs(e) for ev in EV_AMB for e in ev)
+_bad = amb_growth(source=False)
+for name, test in (("ambiguous_measurements_two_stable_states", lambda ev: sum(e < 0 for e in ev) > 1),
+                   ("ambiguous_measurements_no_stable_state", lambda ev: all(e > 0 for e in ev))):
+    claims.exact(name, sum(test(ev) for ev in EV_AMB), margin=_gap, min_margin=0.05)
+    brk(_lab_s, name, sum(test(ev) for ev in _bad))
+print(f"Of these {len(AMB)} values of Phi, {claims['ambiguous_measurements_two_stable_states']} have two "
+      f"stable states, {claims['ambiguous_measurements_no_stable_state']} have none and the others one.")
+# each turn of phi_0 changes the number of positive eigenvalues by one
+_turns = {k: [q[1] for q in turning_points(BR[k], "phi")] for k in FOLDED}
+_past = [sum(t0 > s[0] for t0 in _turns[(v["beta"], v["gamma"])])
+         for v, ev in zip(AMB, EV_AMB) for s, e in zip(v["states"], ev) if e > 0]
+print(f"{sum(n % 2 for n in _past)} of their {len(_past)} unstable states lie past an odd number of turns of "
+      f"phi_0, so they have an odd")
+print("number of positive eigenvalues. The steady problem, and with it the sign of the")
+print("determinant, does not depend on the Lewis number: those are unstable at every Lewis number.")
+
+
+# %%
+def stable_folds(rng_of):
+    """Fold depth of Phi along the stable states of each exothermic branch, in branch order."""
+    return [fold_depth(np.array([P for t, P in zip(BR[k].tau, BR[k].Phi)
+                                 if not in_range(t, rng_of(k))])) for k in exo]
+
+
+N_STF = claims.count("Phi_multivalued_cases_stable_states", stable_folds(RNG.get), 1e-4,
+                     min_margin=0.5)
+brk("unstable states counted as measurable", "Phi_multivalued_cases_stable_states",
+    sum(v > 1e-4 for v in stable_folds(lambda k: None)))
+print(f"On stable states alone Phi is multivalued in {N_STF} of the {len(exo)} exothermic cases: "
+      f"a measured Phi gives one eta.")
+
+
+def n_stable(br, target, rng):
+    """Number of stable states of a branch with Phi = target."""
+    n, lt, lp = 0, np.log(target), np.log(br.Phi)
+    for i in range(len(lp) - 1):
+        if (lp[i] - lt) * (lp[i + 1] - lt) < 0:
+            a, b = br.tau[i], br.tau[i + 1]
+            if in_range(a, rng) != in_range(b, rng):   # the bracket holds a turn of phi_0
+                a = brentq(lambda tt: np.log(br.state(tt)[2]) - lt, *sorted((a, b)), xtol=1e-12)
+            n += not in_range(a, rng)
+    return n
+
+
+UNCLEAN = [v for v in ROWS if v["beta"] > 0 and v["eq1"] and not v["clean"]]
+RNG_OBS = {k: (TURN[k][0][1:], TURN[k][-1][1:]) if k in TURN else None for k in exo}
+
+
+def n_never(rng):
+    return sum(n_stable(BR[(v["beta"], v["gamma"])], v["P"], rng[(v["beta"], v["gamma"])]) == 0
+               for v in UNCLEAN)
+
+
+claims.exact("fn_eq1_exothermic_no_stable_state", n_never(RNG))
+brk("unstable stretch taken between the turns of Phi, not of phi_0", "fn_eq1_exothermic_no_stable_state",
+    n_never(RNG_OBS))
+print(f"Of the {len(UNCLEAN)} unclean exothermic values of Phi that eq. (1) passes, "
+      f"{claims['fn_eq1_exothermic_no_stable_state']} belong to no stable state;")
+print(f"the other {len(UNCLEAN) - claims['fn_eq1_exothermic_no_stable_state']} belong to a stable one, so "
+      f"eq. (1) does fail for exothermic pellets, by up to the factor {ETA_ST[K_ST]:.2f} above.")
+
+
+# how far below the folds a threshold that keeps eta near 1 lies
+def fold_margin(mode="capped"):
+    return min(min(P for *_, P in tp) / Phi_c_reduced(*k, mode) for k, tp in TURN.items())
+
+
+claims.value("lowest_fold_over_reduced_threshold", fold_margin(), rtol=1e-3)
+brk(_lab_r, "lowest_fold_over_reduced_threshold", fold_margin("isothermal"))
+print("\nlowest turning point of Phi against the two thresholds for exothermic pellets")
+for k, tp in TURN.items():
+    print(f"  beta = {k[0]}, gamma = {k[1]:.0f}: {min(P for *_, P in tp):.4f} against "
+          f"{Phi_c_reduced(*k):.4f} = 0.75/max(1, |1 - gamma beta|) and {MAP[k]['Phi_c']:.2g} of eq. (10a)")
+print(f"A tighter threshold removes the ambiguity altogether: every fold lies at least a factor "
+      f"{claims['lowest_fold_over_reduced_threshold']:.1f} above both.")
+_r3 = RNG[(0.3, 40.0)]
+print(f"\nbeta = 0.3, gamma = 40, the curve of Fig. 7(d) that folds: ignition at Phi = {_r3[0][3]:.3f}, "
+      f"extinction at {_r3[1][3]:.2f};")
+print("the fold lies between them, on the stretch the paper dashes.")
+
+# %% [markdown]
+# Where $\Phi$ folds, one $\Phi$ belongs to several steady states. At most one of them
+# is stable: every fold lies on the segment between the turning points of $\phi_0$, the
+# dashed part of Fig. 7, which the paper says cannot be realized. A measured rate
+# therefore still fixes $\eta$; the fold matters for a solver that is given $\Phi$, not
+# for an experimenter.
+#
+# What $\Phi < 1$ guarantees for a pellet that can exist is therefore modest but not
+# empty: it is not ignited, and its rate is between the endothermic and the exothermic
+# extreme printed above. It does not say that the rate is within 5 % of the intrinsic
+# one. For that, use $\Phi < 0.75/\max(1, |1 - \gamma\beta|)$ for either sign of $\beta$.
+
+# %%
+def draw(ax, k, x, **kw):
+    """Curve eta(x) of branch k: solid where the states are stable, dashed where not."""
+    br, rng = BR[k], RNG[k]
+    lab, ends = kw.pop("label", None), [] if rng is None else [(q[0], *q[1:]) for q in rng]
+    pts = sorted([(t, p, e, P) for t, p, e, P in zip(br.tau, br.phi, br.eta, br.Phi)] + ends,
+                 reverse=True)
+    t = np.array([q[0] for q in pts])
+    xx, yy = np.array([q[x] for q in pts]), np.array([q[2] for q in pts])
+    if rng is None:
+        ax.loglog(xx, yy, label=lab, **kw)
+        return
+    for sel, ls in ((t >= rng[0][0], "-"), (t <= rng[1][0], "-"),
+                    ((t <= rng[0][0]) & (t >= rng[1][0]), ":")):
+        ax.loglog(xx[sel], yy[sel], ls=ls, label=lab, **kw)
+        lab = None
+
+
 fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
 for c, beta in zip(plt.cm.viridis(np.linspace(0.05, 0.85, 4)), (0.0, 0.2, 0.4, 0.6)):
-    br = BR[(beta, 20.0)]
-    axes[0].loglog(br.phi, br.eta, color=c, lw=1.6, label=rf"$\beta$ = {beta}")
-    axes[1].loglog(br.Phi, br.eta, color=c, lw=1.6)
+    draw(axes[0], (beta, 20.0), 1, color=c, lw=1.6, label=rf"$\beta$ = {beta}")
+    draw(axes[1], (beta, 20.0), 3, color=c, lw=1.6)
 axes[0].set_xlabel(r"Thiele modulus $\phi_0$ (-), needs $k$")
 axes[1].set_xlabel(r"observable $\Phi = \phi_0^2\eta$ (-), needs no $k$")
 for a in axes:
@@ -1314,17 +1705,16 @@ for a in axes:
 axes[1].axvline(1.0, color="crimson", lw=1.0, ls="--")
 axes[1].text(1.15, 4e-2, "eq. (1)", color="crimson", fontsize=9)
 axes[0].legend(fontsize=8, loc="lower left")
-axes[0].set_title(r"$\gamma = 20$: $\eta$ folds back in $\phi_0$")
+axes[0].set_title(r"$\gamma = 20$: $\eta$ folds back in $\phi_0$ (dotted: unstable)")
 axes[1].set_title("the same states against the observable")
 fig.tight_layout(); plt.show()
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
 for c, beta in zip(plt.cm.plasma(np.linspace(0.05, 0.7, 3)), (0.2, 0.4, 0.6)):
-    br = BR[(beta, 40.0)]
-    axes[0].loglog(br.phi, br.eta, color=c, lw=1.6, label=rf"$\beta$ = {beta}")
-    axes[1].loglog(br.Phi, br.eta, color=c, lw=1.6,
-                   label=rf"$\beta$ = {beta}, fold {FOLD[(beta, 40.0)][1]:.2f}")
+    draw(axes[0], (beta, 40.0), 1, color=c, lw=1.6, label=rf"$\beta$ = {beta}")
+    draw(axes[1], (beta, 40.0), 3, color=c, lw=1.6,
+         label=rf"$\beta$ = {beta}, fold {FOLD[(beta, 40.0)][1]:.2f}")
 axes[0].set_xlabel(r"$\phi_0$ (-)"); axes[1].set_xlabel(r"$\Phi$ (-)")
 for a in axes:
     a.set_ylabel(r"$\eta$ (-)"); a.axhline(1.0, color="0.5", lw=0.8, ls=":")
@@ -1333,8 +1723,8 @@ axes[0].set_xlim(1e-3, 3.0)
 axes[1].set_xlim(1e-3, 1e2)
 axes[1].axvline(1.0, color="crimson", lw=1.0, ls="--")
 axes[1].text(1.15, 0.7, "eq. (1)", color="crimson", fontsize=9)
-axes[0].set_title(r"$\gamma = 40$")
-axes[1].set_title(r"$\Phi$ folds back too: one $\Phi$, three $\eta$")
+axes[0].set_title(r"$\gamma = 40$ (dotted: unstable)")
+axes[1].set_title(r"$\Phi$ folds back only on unstable states")
 fig.tight_layout(); plt.show()
 
 # %%
@@ -1344,11 +1734,13 @@ for c, gamma in zip(plt.cm.viridis(np.linspace(0.05, 0.85, 4)), GAMMAS):
     e1 = [MAP[(x, gamma)]["eta_iso"] for x in b]
     e2 = [MAP[(x, gamma)]["eta_nis"] for x in b]
     ax.semilogy(b, e1, "o-", color=c, lw=1.5, ms=4, label=rf"eq. (1), $\gamma$ = {gamma:.0f}")
+    un = [x for x in b if EV_PHI1[(x, gamma)] > 0]
+    ax.semilogy(un, [MAP[(x, gamma)]["eta_iso"] for x in un], "o", mfc="white", mec=c, ms=5, zorder=4)
     ax.semilogy([x for x, v in zip(b, e2) if v], [v for v in e2 if v], "s--",
                 color=c, lw=1.0, ms=3, alpha=0.7)
 ax.axhspan(0.95, 1.05, color="0.85", zorder=0)
 ax.set_xlabel(r"Prater number $\beta$ (-)"); ax.set_ylabel(r"$\eta$ at the criterion's threshold (-)")
-ax.set_title("What each criterion admits (solid: eq. 1; dashed: eq. 10a)")
+ax.set_title("Steady state at each threshold (solid: eq. 1, open: unstable; dashed: eq. 10a)", fontsize=10)
 ax.legend(fontsize=8, loc="upper left")
 ax.set_xlim(-0.48, 0.85)
 fig.tight_layout(); plt.show()
@@ -1480,11 +1872,14 @@ print("rows that do not fail their claim: "
 #
 # **Nothing to the criterion, which is one line of algebra**, and nothing to
 # Weisz and Hicks' extension of it; both are reproduced as printed. What the page
-# adds is the part the sources leave as an order of magnitude, computed with two
-# independent solvers that agree to the levels printed above. pymrm supplies one
+# adds is the exact value of what Weisz and Hicks state as an order of magnitude,
+# computed with two independent solvers that agree to the levels printed above, and
+# an eigenvalue for each state, which confirms the stability that Weisz and Hicks
+# argue from heat production and removal (page 270, Fig. 6). pymrm supplies one
 # of them: the finite-volume pellet with operators assembled once, an exact
 # Jacobian through `construct_coefficient_matrix`, `newton` with bounds, the
-# surface gradient through `compute_boundary_values`, and the root scans of
+# surface gradient through `compute_boundary_values`, the Jacobian whose largest
+# eigenvalue decides stability, and the root scans of
 # `pymrm.checks.find_roots`. The other, the shooting branch tracer, uses SciPy
 # integration and a generic root scan (`find_roots`), independent of pymrm's
 # discretisation, and it carries every multiplicity result; pymrm's role there is to
@@ -1500,33 +1895,56 @@ display(Markdown(f"""
   Across kinetics on one shape the guarantee runs from exactly 1 (zero order)
   through ${claims['eta_at_Phi1_second_order']:.4f}$ (second order) to
   ${claims['eta_at_Phi1_inhibited_LH']:.4f}$ for a self-inhibited Langmuir-Hinshelwood
-  rate, above 1 with no heat effect.
+  rate ($K = 5$), above 1 with no heat effect.
 - **Where the isothermal form fails, quantified.** For an exothermic pellet eq. (1)
-  admits $\\eta$ up to ${claims['eta_at_Phi1_worst_exothermic']:.4g}$. Eq. (10a) passes
-  {claims['fn_eq10a_exothermic']} of the unclean measurements here and holds $\\eta$ within
-  ${100 * claims['eq10a_worst_eta_deviation_exothermic']:.1f}$ % of 1 at its threshold, paying
-  with a conservatism up to a factor ${claims['eq10a_max_conservatism']:.3g}$ in $\\Phi$.
-- **The endothermic case, where the extension inverts.** Its threshold exceeds 1;
+  admits a stable state with $\\eta$ up to
+  ${claims['eta_max_stable_below_threshold']:.2f}$ on this grid ($\\beta = {K_ST[0]}$,
+  $\\gamma = {K_ST[1]:.0f}$, at the ignition point). The steady state at exactly
+  $\\Phi = 1$ reaches $\\eta = {claims['eta_at_Phi1_worst_exothermic']:.4g}$, but it lies on
+  the unstable middle branch and cannot be measured. Every ignited pellet has
+  $\\Phi \\ge {claims['ignited_stable_Phi_min']:.2f}$, so eq. (1) rejects it.
+- **Eq. (10a), its price and its limit.** It passes {claims['fn_eq10a_exothermic']} of the
+  unclean measurements here and holds $\\eta$ within
+  ${100 * claims['eq10a_worst_eta_deviation_exothermic']:.1f}$ % of 1 at its threshold for
+  $\\beta \\ge {min(k[0] for k in exo):g}$, paying with a conservatism of a factor
+  ${claims['eq10a_min_conservatism']:.2g}$ to ${claims['eq10a_max_conservatism']:.3g}$ in $\\Phi$. For smaller $\\beta$ the deviation grows
+  to the isothermal ${100 * (1 - claims['eta_at_Phi1_sphere_first_order']):.1f}$ % as
+  $\\beta \\to 0$, so for $\\gamma\\beta$ below about
+  ${claims['eq10a_admits_5pc_below_gammabeta']:.2f}$ it too passes states outside 5 %.
+- **The endothermic case, a failure Mears (1971) states and this page quantifies.** He
+  writes that the criterion "fails to predict negative deviations for endothermic
+  reactions". Its threshold exceeds 1;
   it is reached only at $\\eta \\le {claims['eq10a_endothermic_eta_at_threshold_max']:.3g}$,
   so eq. (10a) passes {claims['fn_eq10a_endothermic']} of the
   {claims['not_clean_endothermic']} unclean endothermic measurements.
-- **A quantitative limit on the Section V claim.** The observable postpones the
+- **A threshold that works for either sign.** Mears' eq. (9) with 0.75 for its printed 1,
+  $\\Phi < 0.75/|1 - \\gamma\\beta|$, lies within
+  ${100 * claims['reduced_threshold_vs_5pc_point_worst']:.1f}$ % of the true 5 % point in
+  the {len(K_RED)} cases with $\\gamma\\beta \\le 0$ or $\\ge 2$; between them it is capped at
+  $0.75$ and stricter than needed ($0.75$ against
+  ${MAP[K_GB1]['Phi5']:.2f}$ at $\\gamma\\beta = 1$). At the $|\\beta| = {BETA_MEARS:g}$ that
+  Mears (page 543) calls typical, with $\\gamma = {GAMMA_MEARS:g}$, $\\Phi = 1$ admits
+  $\\eta$ from ${claims['eta_at_Phi1_mears_typical_endothermic']:.3f}$ to
+  ${claims['eta_at_Phi1_mears_typical_exothermic']:.3f}$.
+- **The Section V claim, tested.** Over all steady states the observable postpones the
   multiplicity, from $\\beta\\gamma = {claims['multiplicity_onset_betagamma_min']:.2f}$ to
   ${claims['multiplicity_onset_betagamma_max']:.2f}$ in $\\phi_0$ to
   ${claims['observable_fold_onset_betagamma_min']:.2f}$ to
   ${claims['observable_fold_onset_betagamma_max']:.2f}$ in $\\Phi$; $\\Phi$ is multivalued in
   {claims['Phi_multivalued_cases']} of the 32 swept cases, inside the range the paper
   says it computed.
-- **Every fold sits below $\\Phi = 1$** (largest turning point
-  ${claims['observable_fold_turning_point_Phi_max']:.4f}$), inside the band the criterion
-  certifies as safe; $\\Phi = 1$ keeps a unique root in {claims['Phi1_unique_root_cases']} of 32.
-  {claims['ambiguous_measurements']} measurements on this page's grid fit more than one state, the
-  worst with an $\\eta$ spread of a factor ${claims['ambiguous_measurement_worst_eta_spread']:.1f}$.
+- **On stable states the claim holds.** Every fold found lies below $\\Phi = 1$ (largest
+  turning point on this grid ${claims['observable_fold_turning_point_Phi_max']:.4f}$) and on the
+  unstable part of the branch; the stable states give one $\\eta$ per $\\Phi$ in all
+  {len(exo)} exothermic cases, as the paper's Section V says. Of the
+  {claims['ambiguous_measurements']} values of $\\Phi$ on this page's grid that fit several steady
+  states, {claims['ambiguous_measurements_two_stable_states']} have two stable ones and
+  {claims['ambiguous_measurements_no_stable_state']} have none.
 - **What Fig. 7 can settle, in pixels.** {claims['fig7_panels_with_folded_curve']} of its four
   panels draws a curve in the folded regime; that fold spans
   ${claims['fig7d_fold_width_px_at_600dpi']:.1f}$ px at 600 dpi against a 6 to 7 px stroke, so the
-  figure is silent. A limit on the claim, not a refutation: the criterion works
-  everywhere the authors apply it.
+  figure is silent. It lies on the stretch between ignition and extinction, which the
+  paper dashes as not realizable.
 """))
 
 # %% [markdown]
@@ -1534,9 +1952,9 @@ display(Markdown(f"""
 #
 # | Change | Where |
 # |---|---|
-# | Different geometry | `Pellet(geom=...)`, or a callable `nu` in `construct_div` |
+# | Different geometry | `Pellet(geom=...)`; for a callable `nu`, also replace the cell volumes and the factor `nu + 1` in `Pellet` |
 # | Different kinetics | any object with `r(y)` and `dr(y)`; `jacobian="numjac"` if `dr` is not available |
-# | Your own measurement | `Branch(nu, rate).all_where(lambda p, e, P: P - your_Phi)`: the inversion needs no $k$, and it returns *every* consistent state |
+# | Your own measurement | `Branch(nu, rate).all_where(lambda p, e, P: P - your_Phi)`: the inversion needs no $k$, and it returns every consistent state, unstable ones included; drop those with `in_range(tau, unstable_range(branch))` |
 # | Non-isothermal | `WeiszHicks(beta, gamma)`, the reduced eq. (9) |
 # | Two fields instead of one | [`B1.6`](../B1.6-prater-relation/)'s two-field pellet, if you do not want the Prater relation substituted |
 # | The unstable branch | `Branch`, parametrised by $y_c$, not $\phi_0$; `Branch.profile` seeds `Pellet.solve` there |
@@ -1545,9 +1963,16 @@ display(Markdown(f"""
 # $\Phi = r_{\mathrm{obs}}L^2/(D_ec_s)$ and **state the length scale**: the
 # threshold and the length are not separable, and quoting $\Phi < 1$ without
 # saying whether $L$ is $R$ or $V/S$ leaves a factor $(\nu+1)^2 = 9$ on a sphere.
-# If the reaction is exothermic, estimate $\beta$ and $\gamma$ and use eq. (10a),
-# not eq. (1). If $\beta\gamma$ is above the onsets printed in the fold section,
-# the observable may no longer determine the state. And a passing $\Phi$ still
+# If the reaction has a heat effect, estimate $\beta$ and $\gamma$ and require
+# $\Phi < 0.75/\max(|n|, |n - \gamma\beta|)$ with $\Phi$ on $R$ (Mears' eq. (9) with
+# 0.75 for its printed 1, capped at the isothermal value as on
+# [`B1.7`](../B1.7-mears-criteria/)): where $\gamma\beta \le 0$ or $\ge 2n$ it gives
+# the 5 % point of the map above, to the per cent printed there, for either sign of
+# $\beta$ at first order; between them it is stricter than needed. Eq. (10a) is safe
+# for exothermic pellets with $\beta \ge 0.1$ but stricter than needed there, by the
+# factors printed above, and must not be used for endothermic ones. If $\beta\gamma$ is above the onsets printed in the fold
+# section, several steady states share one $\Phi$, at most one of them stable. A
+# passing $\Phi$ under eq. (1) still
 # admits several per cent in $\eta$ and in the apparent activation energy; the
 # threshold section prints both, per geometry.
 #
@@ -1581,6 +2006,11 @@ display(Markdown(f"""
 # 600 dpi renders of journal pages 265, 267, 268, 269, 272 and 273; the two
 # references above from page 274; the Fig. 7(d) axis calibration and stroke width
 # from the render of page 272.
+#
+# Mears, D. E. (1971). *Tests for transport limitations in experimental catalytic
+# reactors.* Industrial & Engineering Chemistry Process Design and Development
+# **10**(4), 541-547. Read for [`B1.7`](../B1.7-mears-criteria/): the aims of eq. (1)
+# (page 542), eq. (9) and the remark on endothermic reactions (page 543).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

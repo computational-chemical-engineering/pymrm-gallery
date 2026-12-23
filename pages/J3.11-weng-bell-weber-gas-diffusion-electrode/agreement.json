@@ -1,0 +1,1346 @@
+{
+  "page": "J3.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "k_ratio": {
+      "kind": "bound",
+      "value": 1.0392559912896657,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "DIGITISED: largest over smallest of five k"
+    },
+    "k_over_34": {
+      "kind": "bound",
+      "value": 6.965338077055948,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "DIGITISED: least k over the largest of Eq. 34"
+    },
+    "k_first": {
+      "kind": "value",
+      "value": 4.9863971299337936e-05,
+      "rtol": 0.002
+    },
+    "k_second": {
+      "kind": "value",
+      "value": 5.0091551765898656e-05,
+      "rtol": 0.002
+    },
+    "k_co2": {
+      "kind": "value",
+      "value": 5.066193096978007e-05,
+      "rtol": 0.002
+    },
+    "s4a_f": {
+      "kind": "bound",
+      "value": 0.009969044381151532,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 4a"
+    },
+    "s4a_w": {
+      "kind": "bound",
+      "value": 0.022311705048793776,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 4a"
+    },
+    "s5cd_f": {
+      "kind": "bound",
+      "value": 0.06655735927419601,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 5cd"
+    },
+    "s5cd_w": {
+      "kind": "bound",
+      "value": 0.016012035957124027,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 5cd"
+    },
+    "s9_f": {
+      "kind": "bound",
+      "value": 0.9756370486380013,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 9"
+    },
+    "s9_w": {
+      "kind": "bound",
+      "value": 0.3117060590280837,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 9"
+    },
+    "s1011_f": {
+      "kind": "bound",
+      "value": 0.011832546176078387,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 1011"
+    },
+    "s1011_w": {
+      "kind": "bound",
+      "value": 0.014082802686273392,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "DIGITISED: distance from Fig. 1011"
+    },
+    "s4b_f": {
+      "kind": "value",
+      "value": 2.715856510301485,
+      "rtol": 0.005
+    },
+    "s4b_w": {
+      "kind": "value",
+      "value": 0.592904055392649,
+      "rtol": 0.005
+    },
+    "s5ab_f": {
+      "kind": "value",
+      "value": 0.2279186663064586,
+      "rtol": 0.005
+    },
+    "s5ab_w": {
+      "kind": "value",
+      "value": 0.6212120659993974,
+      "rtol": 0.005
+    },
+    "s6a_f": {
+      "kind": "value",
+      "value": 0.022866887658674343,
+      "rtol": 0.005
+    },
+    "s6a_w": {
+      "kind": "value",
+      "value": 0.01742600826589366,
+      "rtol": 0.005
+    },
+    "s6b_f": {
+      "kind": "value",
+      "value": 0.006504795016016372,
+      "rtol": 0.005
+    },
+    "s6b_w": {
+      "kind": "value",
+      "value": 0.01567505340171368,
+      "rtol": 0.005
+    },
+    "n_needed": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.20597781621620315,
+      "min_margin": 0.02,
+      "note": "of 6 printed values: put back alone, a score misses its limit"
+    },
+    "depth_off_f": {
+      "kind": "bound",
+      "value": 6.712508347207158,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "points: the turn stays without the reaction"
+    },
+    "depth_off_w": {
+      "kind": "bound",
+      "value": 24.074512053343476,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "points: the turn stays without the reaction"
+    },
+    "printed_off_f": {
+      "kind": "bound",
+      "value": 22.88640131945003,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "the same, set as printed"
+    },
+    "printed_off_w": {
+      "kind": "bound",
+      "value": 26.95121207079494,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "the same, set as printed"
+    },
+    "depth_held_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: no turn with the pH held"
+    },
+    "depth_held_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: no turn with the pH held"
+    },
+    "printed_held_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the same, set as printed"
+    },
+    "printed_held_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the same, set as printed"
+    },
+    "held_full_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: the same down to SHE -2.2 V"
+    },
+    "held_full_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: the same down to SHE -2.2 V"
+    },
+    "depth_buffer_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: no turn without the buffer"
+    },
+    "depth_buffer_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: no turn without the buffer"
+    },
+    "min_off_all": {
+      "kind": "bound",
+      "value": 6.695074985453253,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "least depth without the reaction over 8 sets and 2 layers"
+    },
+    "max_held_all": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest depth with the pH held over 8 sets and 2 layers"
+    },
+    "depth_base_f": {
+      "kind": "value",
+      "value": 3.128345732162352,
+      "rtol": 0.005
+    },
+    "depth_base_w": {
+      "kind": "value",
+      "value": 25.298745139874477,
+      "rtol": 0.005
+    },
+    "depth_half_f": {
+      "kind": "value",
+      "value": 0.31920833653323877,
+      "rtol": 0.005
+    },
+    "depth_half_w": {
+      "kind": "value",
+      "value": 18.276736178587853,
+      "rtol": 0.005
+    },
+    "printed_base_f": {
+      "kind": "value",
+      "value": 4.154816241238024,
+      "rtol": 0.005
+    },
+    "printed_base_w": {
+      "kind": "value",
+      "value": 10.33091989139298,
+      "rtol": 0.005
+    },
+    "off_size_f": {
+      "kind": "value",
+      "value": 6.712508347207158,
+      "rtol": 0.002
+    },
+    "off_size_w": {
+      "kind": "value",
+      "value": 24.074512053343476,
+      "rtol": 0.002
+    },
+    "printed_off_size_f": {
+      "kind": "value",
+      "value": 22.88640131945003,
+      "rtol": 0.002
+    },
+    "printed_off_size_w": {
+      "kind": "value",
+      "value": 26.95121207079494,
+      "rtol": 0.002
+    },
+    "depth_co_all_f": {
+      "kind": "value",
+      "value": 0.5908340333251827,
+      "rtol": 0.005
+    },
+    "depth_co_all_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: pH held for CO only, to SHE -2.2 V"
+    },
+    "depth_h2_all_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: pH held for H2 only, to SHE -2.2 V"
+    },
+    "depth_h2_all_w": {
+      "kind": "value",
+      "value": 41.254943960752776,
+      "rtol": 0.005
+    },
+    "depth_fix_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: another held pH, an identity: the held curve moved along the potential axis"
+    },
+    "depth_fix_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: another held pH, an identity: the held curve moved along the potential axis"
+    },
+    "depth_fine_base_f": {
+      "kind": "value",
+      "value": 4.131457793684412,
+      "rtol": 0.001
+    },
+    "depth_fine_base_w": {
+      "kind": "value",
+      "value": 26.387945265353117,
+      "rtol": 0.001
+    },
+    "depth_fine_off_f": {
+      "kind": "value",
+      "value": 7.486975029241605,
+      "rtol": 0.001
+    },
+    "depth_fine_off_w": {
+      "kind": "value",
+      "value": 24.134838754710756,
+      "rtol": 0.001
+    },
+    "depth_fine_half_f": {
+      "kind": "value",
+      "value": 1.355614726783183,
+      "rtol": 0.001
+    },
+    "depth_fine_half_w": {
+      "kind": "value",
+      "value": 18.86532974414975,
+      "rtol": 0.001
+    },
+    "printed_start_f": {
+      "kind": "value",
+      "value": -1.2,
+      "rtol": 0.001
+    },
+    "printed_start_w": {
+      "kind": "value",
+      "value": -1.2,
+      "rtol": 0.001
+    },
+    "hco3_av_f": {
+      "kind": "value",
+      "value": 5.414772388327424,
+      "rtol": 0.005
+    },
+    "hco3_av_w": {
+      "kind": "value",
+      "value": 5.1147759454009085,
+      "rtol": 0.005
+    },
+    "ratio_off_f": {
+      "kind": "bound",
+      "value": 0.9311783219125664,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "SHE -1.6 V: without the reaction the CO current is lower"
+    },
+    "ratio_off_w": {
+      "kind": "bound",
+      "value": 0.7425627940423347,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "SHE -1.6 V: without the reaction the CO current is lower"
+    },
+    "ratio_held_f": {
+      "kind": "bound",
+      "value": 6.221345318340135,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "SHE -1.6 V: with the pH held it is much higher"
+    },
+    "ratio_held_w": {
+      "kind": "bound",
+      "value": 15.489198024457252,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "SHE -1.6 V: with the pH held it is much higher"
+    },
+    "ratio_off_size_f": {
+      "kind": "value",
+      "value": 0.9311783219125664,
+      "rtol": 0.001
+    },
+    "ratio_off_size_w": {
+      "kind": "value",
+      "value": 0.7425627940423347,
+      "rtol": 0.001
+    },
+    "ratio_held_size_f": {
+      "kind": "value",
+      "value": 6.221345318340135,
+      "rtol": 0.002
+    },
+    "ratio_held_size_w": {
+      "kind": "value",
+      "value": 15.489198024457252,
+      "rtol": 0.002
+    },
+    "k_held_f": {
+      "kind": "value",
+      "value": 4.669250826041673,
+      "rtol": 0.002
+    },
+    "k_held_w": {
+      "kind": "value",
+      "value": 13.575092407383533,
+      "rtol": 0.002
+    },
+    "ph_rise_f": {
+      "kind": "value",
+      "value": 0.2065180582790198,
+      "rtol": 0.005
+    },
+    "ph_rise_w": {
+      "kind": "value",
+      "value": 0.3111996118533469,
+      "rtol": 0.005
+    },
+    "per_ph": {
+      "kind": "value",
+      "value": 2.7547315587025833,
+      "rtol": 1e-06
+    },
+    "off_165": {
+      "kind": "bound",
+      "value": 0.9335163848637772,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "flooded, SHE -1.65 V, ratio without/with the reaction"
+    },
+    "off_185": {
+      "kind": "bound",
+      "value": 1.04804533698327,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "flooded, SHE -1.85 V"
+    },
+    "cost_max": {
+      "kind": "bound",
+      "value": 1.0589574370918087,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "flooded, largest ratio to SHE -2.2 V"
+    },
+    "cost_size": {
+      "kind": "value",
+      "value": 1.0589574370918087,
+      "rtol": 0.001
+    },
+    "cost_from": {
+      "kind": "value",
+      "value": -1.7411088908972547,
+      "rtol": 0.001
+    },
+    "cost_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.0004521239360830709,
+      "min_margin": 0.0001,
+      "note": "flooded potentials of 23 with a ratio above 1"
+    },
+    "x_reaction_f": {
+      "kind": "bound",
+      "value": 1.0318894514793209,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "SHE -1.6 V: a doubled reaction raises the CO current"
+    },
+    "x_reaction_w": {
+      "kind": "bound",
+      "value": 1.1345487288986091,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "SHE -1.6 V: a doubled reaction raises the CO current"
+    },
+    "x_henry_f": {
+      "kind": "value",
+      "value": 1.5339085197628546,
+      "rtol": 0.001
+    },
+    "x_henry_w": {
+      "kind": "value",
+      "value": 1.6279483352117614,
+      "rtol": 0.001
+    },
+    "x_k_f": {
+      "kind": "value",
+      "value": 1.2766804885175893,
+      "rtol": 0.001
+    },
+    "x_k_w": {
+      "kind": "value",
+      "value": 1.3247740313914143,
+      "rtol": 0.001
+    },
+    "x_area_f": {
+      "kind": "value",
+      "value": 1.1586404857489128,
+      "rtol": 0.001
+    },
+    "x_area_w": {
+      "kind": "value",
+      "value": 1.411530749344892,
+      "rtol": 0.001
+    },
+    "x_dco2_f": {
+      "kind": "value",
+      "value": 1.1878720218170051,
+      "rtol": 0.001
+    },
+    "x_dco2_w": {
+      "kind": "value",
+      "value": 1.000002705573259,
+      "rtol": 0.001
+    },
+    "x_sigma_f": {
+      "kind": "value",
+      "value": 1.0074082812585683,
+      "rtol": 0.001
+    },
+    "x_sigma_w": {
+      "kind": "value",
+      "value": 1.025692144319926,
+      "rtol": 0.001
+    },
+    "x_ph_f": {
+      "kind": "value",
+      "value": 1.9835871564287693,
+      "rtol": 0.001
+    },
+    "x_ph_w": {
+      "kind": "value",
+      "value": 4.190641419750682,
+      "rtol": 0.001
+    },
+    "loss_f": {
+      "kind": "value",
+      "value": 0.12261629266002842,
+      "rtol": 0.002
+    },
+    "loss_w": {
+      "kind": "value",
+      "value": 0.30722586173499644,
+      "rtol": 0.002
+    },
+    "supply": {
+      "kind": "value",
+      "value": 236.20922025704786,
+      "rtol": 1e-06
+    },
+    "j_turn_f": {
+      "kind": "value",
+      "value": 209.96399494269238,
+      "rtol": 0.002
+    },
+    "j_turn_w": {
+      "kind": "value",
+      "value": 203.29229981056918,
+      "rtol": 0.002
+    },
+    "turn_half_f": {
+      "kind": "bound",
+      "value": 0.9804447733307916,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "current at the turn over F k c_HCO3"
+    },
+    "turn_half_w": {
+      "kind": "bound",
+      "value": 0.9586574902251135,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "current at the turn over F k c_HCO3"
+    },
+    "turn_one_f": {
+      "kind": "bound",
+      "value": 0.8888899201911133,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "current at the turn over F k c_HCO3"
+    },
+    "turn_one_w": {
+      "kind": "bound",
+      "value": 0.8606450653761195,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "current at the turn over F k c_HCO3"
+    },
+    "turn_two_f": {
+      "kind": "bound",
+      "value": 0.7318839629261219,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "current at the turn over F k c_HCO3"
+    },
+    "turn_two_w": {
+      "kind": "bound",
+      "value": 0.7296889368948085,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "current at the turn over F k c_HCO3"
+    },
+    "gain_eps_w": {
+      "kind": "value",
+      "value": 81.0773295385739,
+      "rtol": 0.005
+    },
+    "gain_q_f": {
+      "kind": "value",
+      "value": 113.51689341657564,
+      "rtol": 0.005
+    },
+    "gain_q_w": {
+      "kind": "value",
+      "value": 257.776685599649,
+      "rtol": 0.005
+    },
+    "pl_fall": {
+      "kind": "bound",
+      "value": 0.9861377348483782,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "planar, 130 um: fall after the maximum"
+    },
+    "pl_drop_off": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "planar: largest fall without the reaction"
+    },
+    "pl_max": {
+      "kind": "value",
+      "value": 5.45686908854389,
+      "rtol": 0.001
+    },
+    "pl_at": {
+      "kind": "value",
+      "value": -1.6684317567254416,
+      "rtol": 0.001
+    },
+    "pl_over_lim": {
+      "kind": "value",
+      "value": 0.9939291824145232,
+      "rtol": 0.0001
+    },
+    "pl_rms_j": {
+      "kind": "bound",
+      "value": 0.03968110808090032,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "DIGITISED, after the fit of the thickness"
+    },
+    "pl_rms_fe": {
+      "kind": "value",
+      "value": 0.6813857169340367,
+      "rtol": 0.01
+    },
+    "pl_n_max": {
+      "kind": "exact",
+      "value": 9,
+      "note": "of 9 electrolytes and layers: a maximum with the reaction"
+    },
+    "pl_n_none": {
+      "kind": "exact",
+      "value": 9,
+      "note": "of 9: no fall above 1 % without the reaction"
+    },
+    "pl_held_gap": {
+      "kind": "bound",
+      "value": 9.443001935949269e-12,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "planar: the pH held only shifts the potential"
+    },
+    "pl_identity": {
+      "kind": "bound",
+      "value": 9.825258384665858e-10,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "J = J_lim (1 - c_s/c_b) without the reaction"
+    },
+    "route_13_f": {
+      "kind": "bound",
+      "value": 1.4339645696526127e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "finite volumes against collocation, SHE -1.3 V"
+    },
+    "route_13_w": {
+      "kind": "bound",
+      "value": 1.1457915117474293e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "finite volumes against collocation, SHE -1.3 V"
+    },
+    "route_16_f": {
+      "kind": "bound",
+      "value": 5.208217955943173e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "finite volumes against collocation, SHE -1.6 V"
+    },
+    "route_16_w": {
+      "kind": "bound",
+      "value": 1.9087175244791865e-06,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "finite volumes against collocation, SHE -1.6 V"
+    },
+    "order": {
+      "kind": "bound",
+      "value": 2.0011262463384187,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "self-convergence, flooded, 40, 80, 160 cells"
+    },
+    "limit_gap": {
+      "kind": "bound",
+      "value": 2.393624098928626e-08,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "extrapolated limit against collocation"
+    },
+    "grid_16": {
+      "kind": "value",
+      "value": 0.0007521673228720882,
+      "rtol": 0.02
+    },
+    "grid_22": {
+      "kind": "value",
+      "value": 0.002101639325074456,
+      "rtol": 0.02
+    },
+    "path_f": {
+      "kind": "bound",
+      "value": 5.681721759742686e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "two continuation paths"
+    },
+    "path_w": {
+      "kind": "bound",
+      "value": 1.5852097412505373e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "two continuation paths"
+    },
+    "phi_f": {
+      "kind": "bound",
+      "value": 7.912388050150283e-06,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "mV, solved against integrated potential"
+    },
+    "phi_w": {
+      "kind": "bound",
+      "value": 6.540114163124458e-05,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "mV, solved against integrated potential"
+    },
+    "charge_f": {
+      "kind": "bound",
+      "value": 1.2212453270876722e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "residual over the total"
+    },
+    "charge_w": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "residual over the total"
+    },
+    "carbon_f": {
+      "kind": "bound",
+      "value": 1.0044919193264975e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "residual over the total"
+    },
+    "carbon_w": {
+      "kind": "bound",
+      "value": 1.4299137632150044e-12,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "residual over the total"
+    },
+    "jac_flooded": {
+      "kind": "bound",
+      "value": 8.555759969177246e-07,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "coded Jacobian against central differences"
+    },
+    "jac_wetted": {
+      "kind": "bound",
+      "value": 3.483514467267242e-06,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "coded Jacobian against central differences"
+    },
+    "jac_planar": {
+      "kind": "bound",
+      "value": 1.7564001025606948e-07,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "coded Jacobian against central differences"
+    },
+    "roughness": {
+      "kind": "value",
+      "value": 114.39466158245949,
+      "rtol": 0.001
+    },
+    "mesh": {
+      "kind": "value",
+      "value": 481.31553860819827,
+      "rtol": 0.001
+    },
+    "c_co2_bulk": {
+      "kind": "value",
+      "value": 5.187498639718408,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "depth_base_w": [
+      "25"
+    ],
+    "off_size_w": [
+      "24"
+    ],
+    "per_ph": [
+      "2.75"
+    ],
+    "depth_base_f": [
+      "3.1"
+    ],
+    "off_size_f": [
+      "6.7"
+    ],
+    "depth_held_f": [
+      "0"
+    ],
+    "j_turn_f": [
+      "210"
+    ],
+    "j_turn_w": [
+      "203"
+    ],
+    "supply": [
+      "236"
+    ],
+    "hco3_av_f": [
+      "5"
+    ],
+    "hco3_av_w": [
+      "5"
+    ]
+  },
+  "breaks": {
+    "s4a_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s4a_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s5cd_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s5cd_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s9_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s9_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s1011_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s1011_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s4b_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s4b_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s5ab_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s5ab_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s6a_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s6a_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "s6b_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "s6b_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "depth_off_f": [
+      "reaction off and pH held together"
+    ],
+    "depth_off_w": [
+      "reaction off and pH held together"
+    ],
+    "depth_base_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "depth_base_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "depth_half_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "depth_half_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "off_size_f": [
+      "temperature 293.15 K as printed",
+      "reaction off and pH held together"
+    ],
+    "off_size_w": [
+      "temperature 293.15 K as printed",
+      "reaction off and pH held together"
+    ],
+    "depth_co_all_f": [
+      "temperature 293.15 K as printed",
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_co_all_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_h2_all_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_h2_all_w": [
+      "temperature 293.15 K as printed",
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "ratio_off_f": [
+      "reaction off judged at SHE -1.9 V flooded, -2.2 V wetted"
+    ],
+    "ratio_off_w": [
+      "reaction off judged at SHE -1.9 V flooded, -2.2 V wetted"
+    ],
+    "ratio_held_f": [
+      "three quarters of the pH term in place of a held pH"
+    ],
+    "ratio_held_w": [
+      "three quarters of the pH term in place of a held pH"
+    ],
+    "ratio_off_size_f": [
+      "temperature 293.15 K as printed",
+      "reaction off judged at SHE -1.9 V flooded, -2.2 V wetted"
+    ],
+    "ratio_off_size_w": [
+      "temperature 293.15 K as printed",
+      "reaction off judged at SHE -1.9 V flooded, -2.2 V wetted"
+    ],
+    "ratio_held_size_f": [
+      "temperature 293.15 K as printed",
+      "three quarters of the pH term in place of a held pH"
+    ],
+    "ratio_held_size_w": [
+      "temperature 293.15 K as printed",
+      "three quarters of the pH term in place of a held pH"
+    ],
+    "k_held_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "k_held_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "ph_rise_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "ph_rise_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "cost_max": [
+      "coefficients of Eq. 34"
+    ],
+    "cost_size": [
+      "coefficients of Eq. 34"
+    ],
+    "cost_from": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_reaction_f": [
+      "reaction halved in place of doubled"
+    ],
+    "x_reaction_w": [
+      "reaction halved in place of doubled"
+    ],
+    "x_henry_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_henry_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_k_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_k_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_area_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_area_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_dco2_f": [
+      "temperature 293.15 K as printed",
+      "CO2 diffusivity doubled, the two layers exchanged"
+    ],
+    "x_dco2_w": [
+      "CO2 diffusivity doubled, the two layers exchanged"
+    ],
+    "x_sigma_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_sigma_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_ph_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "x_ph_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "loss_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "loss_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "j_turn_f": [
+      "temperature 293.15 K as printed"
+    ],
+    "j_turn_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "gain_eps_w": [
+      "temperature 293.15 K as printed"
+    ],
+    "gain_q_f": [
+      "flow rate 2.5 in place of 5 ml/min"
+    ],
+    "gain_q_w": [
+      "flow rate 2.5 in place of 5 ml/min"
+    ],
+    "k_ratio": [
+      "k from the current of the other layer"
+    ],
+    "k_over_34": [
+      "k from the current of the other layer"
+    ],
+    "k_first": [
+      "k from the current of the other layer"
+    ],
+    "k_second": [
+      "k from the current of the other layer"
+    ],
+    "k_co2": [
+      "CO2 line of Fig. 5a without the porosity factor"
+    ],
+    "n_needed": [
+      "no printed value put back"
+    ],
+    "printed_off_f": [
+      "printed set: pH held in place of the reaction off"
+    ],
+    "printed_off_w": [
+      "printed set: pH held in place of the reaction off"
+    ],
+    "printed_off_size_f": [
+      "printed set: pH held in place of the reaction off"
+    ],
+    "printed_off_size_w": [
+      "printed set: pH held in place of the reaction off"
+    ],
+    "depth_held_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_held_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "printed_held_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "printed_held_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "held_full_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "held_full_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_buffer_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_buffer_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_fix_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_fix_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "min_off_all": [
+      "all sets: pH held in place of the reaction off, and the reverse"
+    ],
+    "max_held_all": [
+      "all sets: pH held in place of the reaction off, and the reverse"
+    ],
+    "printed_base_f": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "printed_base_w": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "printed_start_f": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "printed_start_w": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "depth_fine_base_f": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_base_w": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_off_f": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_off_w": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_half_f": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_half_w": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "hco3_av_f": [
+      "bicarbonate read at SHE -1.1 V in place of the turn"
+    ],
+    "hco3_av_w": [
+      "bicarbonate read at SHE -1.1 V in place of the turn"
+    ],
+    "per_ph": [
+      "three quarters of the pH term in place of a held pH"
+    ],
+    "off_165": [
+      "flooded ratios judged at SHE -1.8 and -1.6 V"
+    ],
+    "off_185": [
+      "flooded ratios judged at SHE -1.8 and -1.6 V",
+      "wetted layer in place of the flooded one"
+    ],
+    "cost_count": [
+      "wetted layer in place of the flooded one"
+    ],
+    "turn_one_f": [
+      "coefficients of Eq. 34"
+    ],
+    "turn_one_w": [
+      "coefficients of Eq. 34"
+    ],
+    "turn_half_f": [
+      "supply of the baseline kept for the other coefficients"
+    ],
+    "turn_half_w": [
+      "supply of the baseline kept for the other coefficients"
+    ],
+    "turn_two_f": [
+      "supply of the baseline kept for the other coefficients"
+    ],
+    "turn_two_w": [
+      "supply of the baseline kept for the other coefficients"
+    ],
+    "supply": [
+      "supply with twice the coefficient"
+    ],
+    "pl_fall": [
+      "planar layer 60 um"
+    ],
+    "pl_drop_off": [
+      "planar: pH held in place of the reaction off"
+    ],
+    "pl_max": [
+      "planar layer 120 um",
+      "planar layer 60 um"
+    ],
+    "pl_at": [
+      "planar layer 120 um",
+      "planar layer 60 um"
+    ],
+    "pl_over_lim": [
+      "planar layer 120 um",
+      "planar layer 60 um"
+    ],
+    "pl_rms_j": [
+      "planar layer 120 um",
+      "planar layer 60 um"
+    ],
+    "pl_rms_fe": [
+      "planar layer 120 um",
+      "planar layer 60 um"
+    ],
+    "pl_n_none": [
+      "planar: pH held in place of the reaction off"
+    ],
+    "pl_n_max": [
+      "planar: reaction off in place of all terms"
+    ],
+    "pl_held_gap": [
+      "planar: pH held for CO only"
+    ],
+    "pl_identity": [
+      "planar: 1 % of the reaction left on"
+    ],
+    "route_13_f": [
+      "page route with Henry's constant 34.1"
+    ],
+    "route_13_w": [
+      "page route with Henry's constant 34.1"
+    ],
+    "route_16_f": [
+      "page route with Henry's constant 34.1"
+    ],
+    "route_16_w": [
+      "page route with Henry's constant 34.1"
+    ],
+    "order": [
+      "uniform grid"
+    ],
+    "limit_gap": [
+      "uniform grid"
+    ],
+    "grid_16": [
+      "sweep grid of 40 cells"
+    ],
+    "grid_22": [
+      "sweep grid of 40 cells"
+    ],
+    "path_f": [
+      "second path stopped 1 uV further"
+    ],
+    "path_w": [
+      "second path stopped 1 uV further"
+    ],
+    "phi_f": [
+      "Eq. 19 with the sign as printed"
+    ],
+    "phi_w": [
+      "Eq. 19 with the sign as printed"
+    ],
+    "charge_f": [
+      "hydroxide made with H2 left out of the charge row"
+    ],
+    "charge_w": [
+      "hydroxide made with H2 left out of the charge row"
+    ],
+    "carbon_f": [
+      "CO2 used by the electrode left out of the carbon row"
+    ],
+    "carbon_w": [
+      "CO2 used by the electrode left out of the carbon row"
+    ],
+    "jac_flooded": [
+      "Jacobian taken 1 % away from the state"
+    ],
+    "jac_wetted": [
+      "Jacobian taken 1 % away from the state"
+    ],
+    "jac_planar": [
+      "Jacobian taken 1 % away from the state"
+    ],
+    "mesh": [
+      "porosity 0.6 in the closed forms"
+    ],
+    "roughness": [
+      "half loading in the roughness factor"
+    ],
+    "c_co2_bulk": [
+      "bulk saturated with CO2"
+    ]
+  },
+  "rows": {
+    "defined": 38,
+    "recorded": 38
+  }
+}
