@@ -74,7 +74,7 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
   each form separately, Griffith-Wallis is still the best: rms 0.0071 <!-- claim: r4_fit_rms_gw --> at
   0.2342 <!-- claim: r4_fit_ub_gw --> m/s, against 0.0165 <!-- claim: r4_fit_rms_marrucci --> for Marrucci, the
   runner-up, and 0.0327 <!-- claim: r4_fit_rms_rz --> for Richardson-Zaki at 0.2444 <!-- claim: r4_fit_ub_rz --> m/s.
-- The kinematic wave speed at fixed total flux is `(1 - eps) dj_h/deps`:
+- The kinematic wave speed at fixed total flux, without liquid flow, is `(1 - eps) dj_h/deps`:
   0.1077 <!-- claim: r2_c_pair --> m/s at the printed holdup on the Griffith-Wallis line. A finite-volume run
   with a small step in the gas feed gives 0.1076 <!-- claim: r2_c_front --> m/s.
 - The holdup `0.210` is printed for air-water, a column of `0.15` m at an aspect ratio of `10` and plate A;
@@ -97,12 +97,12 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
 ## Corrections
 
 - 2026-12-23: the page said that the pair holds for one column, aspect ratio and plate only and that Figs. 4 to
-  10 show it moving with distributor, geometry and liquid. That is true of the holdup and of the extent of the
-  homogeneous range; the velocity `0.04` m/s the paper also finds at aspect ratios of 7, for all distributors
-  compared, and 25 (pp. 3814, 3817).
+  10 show it moving with distributor, geometry and liquid. The pair is printed for that column only, but
+  the velocity `0.04` m/s the paper also finds at an aspect ratio of 7, for all distributors compared, and at 25
+  (pp. 3814, 3817).
 - 2026-12-23: the README said that with the terminal velocity free Richardson-Zaki overtakes Griffith-Wallis. The
   velocity had been imposed, equal for both. With it fitted for each form, Griffith-Wallis is still the best.
-- 2026-12-23: `dj_h/deps` was called the kinematic wave speed (`0.1363` and `0.1328` m/s). At fixed total flux the wave
+- 2026-12-23: `dj_h/deps` was called the kinematic wave speed (`0.1363` and `0.1328` m/s). At fixed total flux, without liquid flow, the wave
   speed is `(1 - eps)` times that: `0.1077` and `0.1039` m/s.
 - 2026-12-23: the use of one symbol for the velocities of eqs. 5 and 10 was listed as a misprint. The drift-flux
   model assumes the two to be equal (p. 3822).

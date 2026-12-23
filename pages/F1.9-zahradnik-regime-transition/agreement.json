@@ -639,6 +639,11 @@
       "value": 0.194204,
       "rtol": 1e-06
     },
+    "r4_eps_fig9": {
+      "kind": "value",
+      "value": 0.20178620689655175,
+      "rtol": 1e-06
+    },
     "r4_eps_H3p5": {
       "kind": "value",
       "value": 0.1590632911392405,
@@ -2055,6 +2060,10 @@
       "Fig. 11(a) marker us_over_ubinf x 0.97, every",
       "Fig. 11(a) marker us_over_ubinf x 1.05, every 2th"
     ],
+    "r4_eps_fig9": [
+      "u_G_crit 0.04 -> 0.044",
+      "Fig. 9 water holdups x 1.05"
+    ],
     "r4_eps_H3p5": [
       "u_G_crit 0.04 -> 0.044",
       "Fig. 10 water holdups x 1.05"
@@ -2476,7 +2485,7 @@
     ]
   },
   "rows": {
-    "defined": 84,
-    "recorded": 84
+    "defined": 85,
+    "recorded": 85
   }
 }

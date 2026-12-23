@@ -156,7 +156,7 @@ def say(text, **v):
 # | E9 | eq. 10 $\varepsilon = u_G/(2.02u_G + 0.257)$; eq. 11 $u_G/(2u_G + u_{b\infty})$; eq. 12 $u_G/(2u_G + 0.3)$, "virtually identical" | eqs. 10-12, p. 3823 |
 # | E10 | $u_{drift} = 1.53(\sigma g\Delta\rho/\rho_L^2)^{1/4}$, printed value 0.250 m/s | eq. 13, p. 3823 |
 # | E11 | $u_{b\infty} = (\mu_L/(\rho_L d_b))Mo^{-0.149}(J - 0.857)$, $J = 0.94H_d^{0.757}$ ($2 < H_d < 59.3$), $3.42H_d^{0.441}$ ($H_d > 59.3$), $H_d = \tfrac43 Eo\,Mo^{-0.149}(\mu_L/\mu_w)^{-0.14}$, $d_b = 1.8(\sigma/(\Delta\rho g))^{0.5}$, printed value 0.267 m/s | eq. 14, p. 3823 |
-# | E12 | page: the kinematic limit of the homogeneous branch, $dj_h/d\varepsilon = 0$; the kinematic wave speed, at fixed total flux $j$, is $(\partial u_G/\partial\varepsilon)_j = (1-\varepsilon)\,dj_h/d\varepsilon$, because E1 (cocurrent) with E2 gives $u_G = \varepsilon j + (1-\varepsilon)j_h$ | page |
+# | E12 | page: the kinematic limit of the homogeneous branch, $dj_h/d\varepsilon = 0$; the kinematic wave speed, at fixed total flux $j$ and without liquid flow, is $(\partial u_G/\partial\varepsilon)_j = (1-\varepsilon)\,dj_h/d\varepsilon$, because E1 (cocurrent) with E2 gives $u_G = \varepsilon j + (1-\varepsilon)j_h$ and $j = j_h$ there; a cocurrent liquid flow adds $u_L/(1-\varepsilon)$ | page |
 # | E13 | page: the branches meet where $u_{b\infty}\phi(\varepsilon)(1 - C_0\varepsilon) = u_d$; since $\phi(\varepsilon)(1 - C_0\varepsilon) \le 1$ for all six forms (Davidson-Harrison: $(1 - C_0\varepsilon)/(1 - \varepsilon) < 1$ as $C_0 > 1$) and $u_{b\infty} < u_d$ the left side never reaches $u_d$; with $u_{b\infty} = u_d$ it does so at $\varepsilon = 0$ only | page |
 # | E14 | page: each Fig. 11(a) marker gives $u_G = y\,\varepsilon\,u_{b\infty}$, $y = u_s/u_{b\infty}$ (semibatch) | page |
 #
@@ -197,9 +197,9 @@ def say(text, **v):
 #   converted with the same value (E14).
 # - The airlift riser rows (R5) use the printed slope breaks; the riser $u_L$ is not
 #   printed except through them.
-# - Two readings by eye from a 300 ppi crop, used for one sentence each: the intercept of
+# - Three readings by eye from 300 ppi crops, used for one sentence each: the intercept of
 #   the first line section in Fig. 12(a), 0.174 ± 0.005 m/s (R5), and the two water
-#   markers of Fig. 10 on either side of 0.04 m/s (the finding).
+#   markers of Figs. 9 and 10 on either side of 0.04 m/s (the finding).
 
 # %%
 PN = load_data("zahradnik-1997-printed-numbers.csv", page=PAGE, dtype=str)
@@ -291,6 +291,8 @@ class Data:
     common: float = 1.0             # u_binf over u_d in the test with one value in both equations (R3)
     wave_fixed_total: bool = True   # wave speed at fixed total flux (E12); False: at fixed liquid flux
     riser_intercept: float = 0.174  # m/s, first line section of Fig. 12(a), read by eye
+    fig9_u: tuple = (0.0321, 0.0611)      # m/s, two water markers of Fig. 9 (plate A), read by eye
+    fig9_eps: tuple = (0.174, 0.276)
     fig10_u: tuple = (0.0305, 0.0463)     # m/s, two water markers of Fig. 10, read by eye
     fig10_eps: tuple = (0.129, 0.179)
     sig_eps: float = SIG_EPS
@@ -383,7 +385,7 @@ def djh(form, e, K, C):
 
 
 def wave_speed(form, e, K, C):
-    """The kinematic wave speed (du_G/deps) at fixed total flux, (1 - eps) dj_h/deps (E12)."""
+    """The kinematic wave speed (du_G/deps) at fixed total flux, without liquid flow, (1 - eps) dj_h/deps (E12)."""
     return (1.0 - e if C.wave_fixed_total else 1.0) * djh(form, e, K, C)
 
 
@@ -427,7 +429,14 @@ def roots(f, lo, hi, split=1e-2):
 
 def eps_roots(form, u, K, C, ub=None):
     """All holdups on the homogeneous branch at gas velocity ``u`` (E3)."""
+    hindrance(form, C)      # find_roots would turn an unknown name into "no root"
     return roots(lambda e: jh(form, e, K, C, ub) - u, 1e-9, 1.0 - 1e-9)
+
+
+def flux_maxima(form, K, C):
+    """Holdups at which the gas flux at zero liquid flow has its maximum (E12)."""
+    hindrance(form, C)
+    return roots(lambda e: djh_numerator(form, e, K, C), 1e-9, 1.0 - 1e-9)
 
 
 def eps_fixed_point(form, u, K, C):
@@ -448,6 +457,7 @@ def eps10(u, K, keys=("C0_column_plateB", "u_drift_column_plateB")):
 
 def crossing_roots(form, K, C, ub):
     """Holdups where the homogeneous branch (u_binf = ub) meets eq. 10 (E13)."""
+    hindrance(form, C)
     C0, ud = K["C0_column_plateB"], K["u_drift_column_plateB"]
     return roots(lambda e: ub * phi(form, e, K, C) * (1.0 - C0 * e) - ud, 1e-9, min(1.0 / C0, 1.0) - 1e-12)
 
@@ -808,6 +818,7 @@ def r4(K, C):
     M["r4_slip_min_marker"], M["r4_slip_min"] = int(num[k0]), float(slip[k0])
     M["r4_slip_min_marker__margin"] = float(np.partition(slip, 1)[1] / slip[k0] - 1.0)
     M["r4_slip_before"], M["r4_slip_after"] = float(slip[k0 - 1]), float(slip[min(k0 + 1, len(e) - 1)])
+    M["r4_eps_fig9"] = float(np.interp(K["u_G_crit"], C.fig9_u, C.fig9_eps))   # Fig. 9, water, plate A, H0/D_r = 3.5
     M["r4_eps_H3p5"] = float(np.interp(K["u_G_crit"], C.fig10_u, C.fig10_eps))   # Fig. 10, water, H0/D_r = 3.5
     im = int(np.argmax(e))     # the largest holdup among the markers (a data maximum, not a root)
     M["r4_eps_max"], M["r4_uG_eps_max"] = float(e[im]), float(u[im])
@@ -962,15 +973,16 @@ def v4(K, C):
     """The Reuse advice, run: another hindrance function, a misspelt name, another eq. 10."""
     M, ub = {}, K["u_b_inf_homogeneous"]
     add_form("square", lambda e, K: (1.0 - e) ** 2, lambda e, K: -2.0 * (1.0 - e))
-    r = roots(lambda e: djh_numerator("square", e, K, C), 1e-9, 1 - 1e-9)
+    r = flux_maxima("square", K, C)
     em = r[0] if r else np.nan
     M["v4_epsmax"], M["v4_uGmax"] = em, jh("square", em, K, C)
     M["v4_closed_gap"] = max(abs(em - 1.0 / 3.0), abs(M["v4_uGmax"] - 4.0 / 27.0 * ub),
                              abs(djh("square", 0.2, K, C) - ub * 0.8 * 0.4))
     refused = 0
-    for f in (phi, djh_numerator, djh):
+    typo = "griffith-wallis"                         # a hyphen for the underscore
+    for f in (lambda: eps_roots(typo, 0.02, K, C), lambda: crossing_roots(typo, K, C, ub), lambda: flux_maxima(typo, K, C)):
         try:
-            f("griffith-wallis", 0.2, K, C)          # a hyphen for the underscore
+            f()
         except ValueError:
             refused += 1
     M["v4_n_refused"] = refused
@@ -1082,7 +1094,7 @@ would bring the maximum there; its holdup, twice the printed one, decides it. Th
 $(1-\\varepsilon)j_h$, has its peak at a holdup of <<dg:.3f>> (<<dug:.4f>> m/s) for Griffith-Wallis and
 <<dr:.3f>> (<<dur:.4f>> m/s) for Richardson-Zaki, also not at 0.210.
 The kinematic wave speed,
-$(\\partial u_G/\\partial\\varepsilon)_j = (1-\\varepsilon)\\,dj_h/d\\varepsilon$ at fixed total flux, is <<c1:.4f>> m/s
+$(\\partial u_G/\\partial\\varepsilon)_j = (1-\\varepsilon)\\,dj_h/d\\varepsilon$ at fixed total flux, without liquid flow, is <<c1:.4f>> m/s
 at the printed holdup on the Griffith-Wallis line and <<c2:.4f>> m/s at its root at 0.04 m/s; below $\\varepsilon$ = 1 it is zero
 only at the flux maximum. A finite-volume run with a small step in the gas feed gives a front at <<cf:.4f>> m/s (V1).
 <<na>> of the <<n>> Fig. 11(a) markers lie at a velocity above $u_{b\\infty}/4$, where the
@@ -1318,14 +1330,14 @@ the Griffith-Wallis line. The page's checks agree with it: the pair lies on that
 and the data rejoin eq. 10 from the printed 0.125 m/s (R4). In the riser, eq. 6 is Zuber-Findlay by an exact
 identity, and the first slope break sits just above the printed limit 0.15 (R5).
 
-What this does not say: the holdup 0.210 is printed for air-water, the 0.15 m column at $H_0/D_r$ = 10 and
-plate A; at an aspect ratio of 3.5 the same plate gives about <<e35:.2f>> at 0.04 m/s (read from Fig. 10). The
-velocity is less special. The paper also finds about 0.04 m/s from gas and liquid mixing in a 0.14 m column
+What this does not say: the pair is printed for air-water, the 0.15 m column at $H_0/D_r$ = 10 and
+plate A. For the same column and plate with water at an aspect ratio of 3.5 the paper shows a holdup at 0.04 m/s of about
+<<e9:.2f>> in Fig. 9 and about <<e35:.2f>> in Fig. 10: two of its own series differ by that much. The paper also finds about 0.04 m/s from gas and liquid mixing in a 0.14 m column
 at an aspect ratio of 25 (plate A, Fig. 2, p. 3814) and, at an aspect ratio of 7, for all the distributors it compares in
 Fig. 6(a) (p. 3817). It reports that the homogeneous range does change with hole diameter, free plate area,
-small aspect ratios, dissolved salts and alcohols, and viscosity (Figs. 5 to 10). Whether a stability
+column diameter, small aspect ratios, dissolved salts and alcohols, and viscosity (Figs. 5 to 10, pp. 3823-3824). Whether a stability
 theory would predict the pair is not tested.""",
-    ug=M["r2_uGmax_gw"], eg=M["r2_epsmax_gw"], ur=M["r2_uGmax_rz"], er=M["r2_epsmax_rz"], e35=M["r4_eps_H3p5"])
+    ug=M["r2_uGmax_gw"], eg=M["r2_epsmax_gw"], ur=M["r2_uGmax_rz"], er=M["r2_epsmax_rz"], e35=M["r4_eps_H3p5"], e9=M["r4_eps_fig9"])
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1347,10 +1359,11 @@ theory would predict the pair is not tested.""",
 # - Another hindrance function: register it once, with its derivative, for example
 #   `add_form("square", lambda e, K: (1 - e)**2, lambda e, K: -2*(1 - e))`. Then
 #   `eps_roots("square", u, K, C)` gives the holdups at gas velocity `u`,
-#   `roots(lambda e: djh_numerator("square", e, K, C), 1e-9, 1 - 1e-9)` the flux maximum
+#   `flux_maxima("square", K, C)` the holdup at the flux maximum
 #   and `crossing_roots("square", K, C, ub)` a meeting with eq. 10 (V4). Below its maximum
 #   velocity such a form has two roots of eq. 5, above it none. The tables run over the six names in
-#   `FORMS` and do not pick it up; a name that is not registered raises a `ValueError`.
+#   `FORMS` and do not pick it up; a name that is not registered raises a
+#   `ValueError`. The derivative is not checked: a wrong one gives a wrong maximum.
 # - Another heterogeneous fit: change `C0_column_plateB` and `u_drift_column_plateB`;
 #   E13 says the branches can meet only where $u_{b\infty}\phi(1 - C_0\varepsilon)$ reaches
 #   $u_d$. A crossing is not by itself a transition (V4).
@@ -1484,6 +1497,7 @@ DEFECTS = [mistyped(k, 1.01 if k == "C0_zuber_findlay_theory" else 1.1) for k in
     ("wave speed at fixed liquid flux for fixed total flux", K, replace(C, wave_fixed_total=False)),
     ("0.267 over 0.257 as the common velocity", K, replace(C, common=K["u_b_inf_clift"] / K["u_drift_column_plateB"])),
     ("riser: plate B intercept on the plate A line", K, replace(C, riser_intercept=K["u_drift_riser_plateB"])),
+    ("Fig. 9 water holdups x 1.05", K, replace(C, fig9_eps=tuple(1.05 * x for x in C.fig9_eps))),
     ("Fig. 10 water holdups x 1.05", K, replace(C, fig10_eps=tuple(1.05 * x for x in C.fig10_eps))),
     ("V4: Griffith-Wallis in place of the added form", K, replace(C, forms={**C.forms, "square": "griffith_wallis"})),
     ("V4: Turner in place of the added form", K, replace(C, forms={**C.forms, "square": "turner"})),
