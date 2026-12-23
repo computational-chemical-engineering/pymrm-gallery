@@ -400,6 +400,16 @@
       "value": 5.986388756161699,
       "rtol": 1e-06
     },
+    "r4_m95": {
+      "kind": "value",
+      "value": 4.294745152478471,
+      "rtol": 1e-06
+    },
+    "r4_mstar_sigma5": {
+      "kind": "value",
+      "value": 3.6205940880441463,
+      "rtol": 1e-06
+    },
     "r4_ci_lo": {
       "kind": "value",
       "value": 3.650832190922632,
@@ -625,6 +635,16 @@
       "basis": "theory",
       "note": "m/(m+3g+3) = 0.4 with a window fixed before the run"
     },
+    "r3_m_app_count_growth": {
+      "kind": "value",
+      "value": 5.91910595458706,
+      "rtol": 1e-06
+    },
+    "v5_m_app_m6_g2": {
+      "kind": "value",
+      "value": 4.3348678295840495,
+      "rtol": 1e-06
+    },
     "r23_max_minR": {
       "kind": "bound",
       "value": 0.5831746001940746,
@@ -700,6 +720,27 @@
     ],
     "r4_outside_ci_count": [
       "12"
+    ],
+    "r2_m_app_nref1e-6": [
+      "5.000"
+    ],
+    "r2_m_app_nref1": [
+      "7.896"
+    ],
+    "r2_m_app_nref1e-1": [
+      "5.274"
+    ],
+    "r3_m_app_count_growth": [
+      "5.919"
+    ],
+    "r4_m95": [
+      "4.29"
+    ],
+    "r4_mstar_sigma5": [
+      "3.62"
+    ],
+    "v5_m_app_m6_g2": [
+      "4.335"
     ],
     "r4_ci_lo": [
       "3.651"
@@ -1104,6 +1145,13 @@
       "sigma of one Dt_max [sigma_rel=0.03]",
       "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
     ],
+    "r4_m95": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_mstar_sigma5": [
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
     "r4_ci_lo": [
       "sigma of one Dt_max [sigma_rel=0.03]",
       "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
@@ -1125,10 +1173,16 @@
     "r4_ci_margin": [
       "sigma of one Dt_max [sigma_rel=0.03]",
       "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r3_m_app_count_growth": [
+      "growth off in the count march with growth [gam_ref=0.0]"
+    ],
+    "v5_m_app_m6_g2": [
+      "marches left at m = 4, g = 1 for a model of other orders [ph=None]"
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 19,
+    "recorded": 19
   }
 }

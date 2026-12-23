@@ -7,7 +7,9 @@ two time-marching routes that share nothing with model.py: scipy's Radau with th
 switching the independent variable, and a plain numpy Crank-Nicolson march. ``check_rows`` computes all
 rows of ``data/check_values.csv`` by these routes.
 
-Constants live in ``CONST`` (every function takes ``C``) so that a break row is one call.
+Constants live in ``CONST``; the functions that take ``C`` (the closed form, the scaling with ``b``, ``peak_events``,
+``reduced_peak`` and the statistics) read ``m`` and ``g`` from it. The others take ``m`` and ``g`` as arguments with the
+page's values as defaults; ``cn_numpy_event`` and the elementary count integral hold for m = 4 (and g = 1) only.
 """
 
 from __future__ import annotations
@@ -111,9 +113,11 @@ def curved_local_slope_fd(C=CONST, h=1e-4):
 def count_integral(u, m=4.0, nm=1.0, route="quad"):
     """``y0`` at supersaturation ``u`` for gam = 0: ``int_0^u v^m/(1 - nm v^m) dv`` (E14).
 
-    ``route="elementary"`` is the closed form for m = 4, nm = 1: ``-u + (atanh u + atan u)/2``.
+    ``route="elementary"`` is the closed form for m = 4, nm = 1: ``-u + (atanh u + atan u)/2``; it raises for other values.
     """
     if route == "elementary":
+        if m != 4.0 or nm != 1.0:
+            raise ValueError(f"the elementary count integral holds for m = 4, nm = 1 only, not m = {m:g}, nm = {nm:g}")
         return -u + 0.5 * (math.atanh(u) + math.atan(u))
     return quad(lambda v: v ** m / (1.0 - nm * v ** m), 0.0, u, epsabs=1e-17, epsrel=1e-13, limit=400)[0]
 
@@ -237,10 +241,10 @@ def refined_event(f, grad, n_y, rule, level=None, rtol=1e-12, method="Radau", sm
     return Ze[-1], Ze[:-1]
 
 
-def ode_event(gam, rule, level=None, rtol=None, **kw):
-    """Event of the full model by ``refined_event`` (Radau, ``rtol`` 1e-10 below ``gam = 1e-4`` where the peak is flat, else 1e-9)."""
+def ode_event(gam, rule, level=None, rtol=None, m=4.0, g=1.0, **kw):
+    """Event of the full model at the orders ``m`` and ``g`` by ``refined_event`` (Radau, ``rtol`` 1e-10 below ``gam = 1e-4`` where the peak is flat, else 1e-9)."""
     rtol = (1e-10 if gam < 1e-4 else 1e-9) if rtol is None else rtol
-    return refined_event(lambda s, Y: rhs(s, Y, gam), lambda Y: grad_fu(Y, gam), 5, rule, level, rtol=rtol, **kw)
+    return refined_event(lambda s, Y: rhs(s, Y, gam, m, g), lambda Y: grad_fu(Y, gam, m, g), 5, rule, level, rtol=rtol, **kw)
 
 
 def lam_scale(gam, m=4.0, g=1.0):
@@ -250,12 +254,13 @@ def lam_scale(gam, m=4.0, g=1.0):
 
 def reduced_peak(C=CONST):
     """Peak of the parameter-free growth-only system: ``(theta_p, X_p)`` (Radau, ``rtol`` 1e-10)."""
-    r1 = refined_event(rhs_reduced, grad_fu_reduced, 4, "peak", rtol=1e-10)
+    m, g = C["m"], C["g"]
+    r1 = refined_event(lambda s, X: rhs_reduced(s, X, g, m), lambda X: grad_fu_reduced(X, g), 4, "peak", rtol=1e-10)
     return r1[0], r1[1][0]
 
 
 def cn_numpy_event(gam, h, rule, level=None):
-    """Plain numpy Crank-Nicolson march with a numpy Newton and the cubic Hermite event (independent of model.py)."""
+    """Plain numpy Crank-Nicolson march with a numpy Newton and the cubic Hermite event (independent of model.py; m = 4, g = 1 only)."""
     def jac(Y):
         u, y0, y1, y2, _ = Y
         dum, dug, ug = 4.0 * u ** 3, 1.0, u
@@ -298,7 +303,11 @@ def cn_numpy_event(gam, h, rule, level=None):
 
 # ------------------------------------------------------------------ R4: what three rates resolve
 def three_rate_stats(C=CONST, sigma_rel=None):
-    """``Sxx``, ``sigma_s``, ``z``, the 95 % interval for m at ``m = C['m']`` and the separation limit ``m*``."""
+    """``Sxx``, ``sigma_s``, ``z``, the 95 % interval for m at ``m = C['m']``, the order ``m*`` and the order ``m95``.
+
+    At ``m*`` the upper interval limit at the expected slope equals ``m + 1``, so half of the experiments leave ``m + 1``
+    out; at ``m95`` 95 % of them do: ``1/m - 1/(m + 1) = (z + z95) sigma_s`` with the one-sided normal quantile ``z95``.
+    """
     sig = C["sigma_rel"] if sigma_rel is None else sigma_rel
     lb = np.log(C["b_rates"])
     sxx = float(np.sum((lb - lb.mean()) ** 2))
@@ -310,7 +319,8 @@ def three_rate_stats(C=CONST, sigma_rel=None):
     if len(out["roots"]) != 1:
         raise ValueError(f"m*: {out['message']}")
     return dict(sxx=sxx, sigma_s=sig_s, z=z, lo=lo, hi=hi, mstar=out["roots"][0],
-                mstar_closed=0.5 * (-1.0 + math.sqrt(1.0 + 4.0 / (z * sig_s))))
+                mstar_closed=0.5 * (-1.0 + math.sqrt(1.0 + 4.0 / (z * sig_s))),
+                m95=0.5 * (-1.0 + math.sqrt(1.0 + 4.0 / ((z + float(norm.ppf(0.95))) * sig_s))))
 
 
 def monte_carlo(C=CONST, seed=None, n_draw=None, sigma_rel=None):
@@ -343,7 +353,7 @@ def peak_events(gref, C=CONST):
     dl, up = [], []
     for b in C["b_rates"]:
         gam = gref * (b / C["b_ref"]) ** ((C["g"] + 1.0) / C["m"] - 1.0)
-        se, Ye = ode_event(gam, "peak")
+        se, Ye = ode_event(gam, "peak", m=C["m"], g=C["g"])
         dl.append(se)
         up.append(Ye[0])
     return dl, up
@@ -388,11 +398,11 @@ def check_rows(C=CONST):
         rows[f"R3_delta_p_gref{fmt(gr)}"], rows[f"R3_uP_gref{fmt(gr)}"] = dl[i], up[i]
         rows[f"R3_fN_gref{fmt(gr)}"], rows[f"R3_R15_gref{fmt(gr)}"] = up[i] ** m, up[i] / dl[i]
         if gr >= 1e4:
-            rows[f"R3_lim_delta_gref{fmt(gr)}"] = lam_scale(gr) * th_p
+            rows[f"R3_lim_delta_gref{fmt(gr)}"] = lam_scale(gr, m, g) * th_p
         rows[f"R3_m_app_gref{fmt(gr)}"] = m_app(dl, C)
         if gr == 1e-6:
             rows["R3_m_app_obs15_gref1e-6"] = m_app(up, C)
-    gaps = [ode_event(gr, "peak")[0] / (lam_scale(gr) * th_p) - 1.0 for gr in (1e6, 1e8)]
+    gaps = [ode_event(gr, "peak", m=m, g=g)[0] / (lam_scale(gr, m, g) * th_p) - 1.0 for gr in (1e6, 1e8)]
     rows["R3_lim_gap_rate_1e6_1e8"] = math.log(gaps[0] / gaps[1]) / math.log(100.0)
     st = three_rate_stats(C)
     rows["R4_Sxx_lnb"], rows["R4_sigma_s"], rows["R4_z975"] = st["sxx"], st["sigma_s"], st["z"]
