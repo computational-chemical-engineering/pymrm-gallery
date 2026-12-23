@@ -528,7 +528,7 @@ structural and now supports nothing.
 | `B1.4` Weisz–Prater criterion | The inverse problem: what an observed rate can tell you | Non-uniqueness *inside* the safe band: one Φ below 1 can fit steady states whose η differ by a factor 100.7 |
 | `H1.1` Sieverts permeation | The half-power law in its own right | α_H derived, not quoted; Figure 1's printed bore breaks the circularity |
 | `A4.4` Knudsen / Bosanquet | Bosanquet is exact under Knudsen control, worst under bulk | `D_Bos/D₁ = 1 + (ρ−1)x₁/(1+Kn)`, re-derived independently |
-| `D2.1` Barkelew diagram | The collapse drifts | τ_m 1.2879→1.1622 over S = 4–200, Richardson-extrapolated |
+| `D2.1` Barkelew diagram | One chart in two groups | the reduction to N and S is exact under the chart's conditions; only the hot spot at the critical point drifts, τ_m 1.2879→1.1622 over S = 4–200, Richardson-extrapolated |
 | `A4.3` Dusty gas model | The n-component form and the viscous term | Wall term proved to make [B] invertible; viscous flow lowers the centre pressure by at most 0.64 % in pores of 1 nm to 100 µm (hydrogen at 1 atm) |
 | `A1.1` Ergun | Four correlations on the data in Ergun's Figure 7 | **experimental** — k₁ = 151.9, k₂ = 1.697 vs his 150 and 1.75 |
 | `G1.7` Wammes–Westerterp | High-pressure trickle-bed hydrodynamics | **experimental** — 2.9 % holdup vs the paper's own 8 % |
