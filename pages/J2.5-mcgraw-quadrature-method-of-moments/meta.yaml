@@ -21,7 +21,7 @@ reference:
   container: "Aerosol Science and Technology 27(2), 255-265"
   doi: "10.1080/02786829708965471"
   note: >
-    Read from the page images (journal page = PDF page + 253; PDF page 1 is a cover): Eq. 3 (p. 256), Eqs. 10 and 11 and
+    Read from the page images (journal page = PDF page + 253; PDF page 1 is a cover): Eq. 3 (p. 256), Eqs. 8 and 9 (p. 258), Eqs. 10 and 11 and
     the parameters (p. 259), Fig. 1, Eqs. 12-14 and the text on the weights and the mu1 error (p. 260),
     Fig. 2 and its caption (p. 261), Fig. 3 and its caption (p. 262), Eqs. A5-A10 and Table 1 (p. 264).
     The gamma reading of the Laguerre higher moments is McGraw's p. 259. No PDF and no page image is stored in the repository.
@@ -51,7 +51,7 @@ origin_not_consulted:
   - authors: ["Hulburt, H. M.", "Katz, S."]
     year: 1964
     container: "as cited by McGraw (1997), reference list"
-    note: "Cited by McGraw for the Laguerre closure; page J2.1 is built from it. This page uses McGraw's Eq. 10 only."
+    note: "Cited by McGraw for the Laguerre closure; page J2.1 is built from it. This page uses McGraw's Eq. 10; of Hulburt and Katz only Eqs. 3.12, 3.14 and 3.15 (pp. 563-564) were read for it, the check of mu3 that R4 calls reading B."
   - authors: ["Fox, R. O."]
     year: 2003
     container: "as cited by Marchisio and Fox (2005), reference list"
@@ -85,12 +85,12 @@ agreement: >
   until the mu1 error changes sign shortly before 20 s. On mu3 and mu5 his QMOM errors are more than a
   hundred times smaller than those of the Laguerre closure from 0.05 s to 20 s if that closure reads the two
   moments from its gamma density, as the curves of his Fig. 2 do; if it integrates them from their own moment
-  equations, the Laguerre error is the smaller one for about the first 2 s, and about ten and six times the
+  equations, the Laguerre error is the smaller one for the first seconds, and about ten and six times the
   QMOM error at 20 s. The values are printed on the page and checked by CI.
 
 caveats: >
-  McGraw does not print his integrator or whether his QMOM run starts from rounded or exact moments, and he
-  describes the Laguerre higher moments in two ways (p. 259 and the caption of Fig. 2). The page chooses an
-  integrator and scores both QMOM starts and both Laguerre descriptions on digitised points of Figs. 3 and 2, respectively. For Section 4.1, Marchisio and Fox present d32 in
+  McGraw does not print his integrator or whether his QMOM run starts from rounded or exact moments. The page
+  chooses an integrator, scores both QMOM starts on digitised points of Fig. 3, and scores two ways to obtain the
+  Laguerre higher moments on Fig. 2, whose curves follow McGraw's p. 259. For Section 4.1, Marchisio and Fox present d32 in
   Fig. 1 and give no numerical d32 values or QMOM-DQMOM differences in the text. Pure growth in one internal coordinate only: no aggregation, breakage or nucleation. The
   sectional comparison is with first-order upwind on this case only.

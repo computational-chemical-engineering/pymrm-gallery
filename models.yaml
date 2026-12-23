@@ -8566,7 +8566,7 @@ models:
       and the nodes follow the characteristics, and confirms McGraw's two parts per thousand on the mean
       radius. On the third and fifth moments QMOM is more than a hundred times closer than the Laguerre
       closure from 0.05 to 20 s if that closure reads them from its gamma density; if it integrates their
-      own moment equations, the Laguerre error is the smaller one for about the first 2 s and about ten and
+      own moment equations, the Laguerre error is the smaller one for the first seconds and about ten and
       six times the QMOM error at 20 s. The page also measures how the error falls with the number of nodes and how many first-order upwind cells
       match three nodes.
     section: J
@@ -8594,9 +8594,9 @@ models:
     note: >
       Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
       follows from the printed six-digit moments. McGraw does not print his integrator or whether
-      his QMOM run starts from rounded or exact moments, and describes the Laguerre higher moments in two
-      ways (p. 259 and the caption of Fig. 2). The page chooses an integrator and scores both QMOM starts
-      against Fig. 3 and both Laguerre descriptions against Fig. 2, whose curves follow p. 259.
+      his QMOM run starts from rounded or exact moments. The page chooses an integrator, scores both QMOM
+      starts against Fig. 3, and scores two ways to obtain the Laguerre higher moments against Fig. 2, whose
+      curves follow McGraw's p. 259.
     related: [J2.1, J2.4, J2.6, J2.7]
 
   - id: J2.6

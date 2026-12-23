@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "McGraw (1997): the quadrature method of moments on diffusion-controlled droplet growth, and its direct form (Marchisio and Fox 2005)"
-# description: "For droplets that only grow, the quadrature method of moments follows a few representative droplets with fixed weights. Three give McGraw's mean radius to two parts per thousand. On the third and fifth moments the gain over the Laguerre closure is more than a hundredfold when that closure reads them from its gamma density, and six- to tenfold at 20 s, after a slower start, when it integrates their own equations. Also: Table 1 from its printed moments, the direct form, the node ladder and an upwind comparison."
+# description: "For droplets that only grow, the quadrature method of moments follows a few representative droplets with fixed weights. Three give McGraw's mean radius to two parts per thousand. On the third and fifth moments the gain over the Laguerre closure is more than a hundredfold when that closure reads them from its gamma density; when it integrates their own equations, its error is the smaller one in the first seconds and six to ten times the QMOM error at 20 s. Also: Table 1 from its printed moments, the direct form, the node ladder and an upwind comparison."
 # categories: [sec:J, struct:S1, struct:S11, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -36,15 +36,16 @@
 # transport the weights and weighted abscissas directly (DQMOM).
 #
 # **When droplets only grow, QMOM amounts to following a few representative droplets, each with a
-# fixed share of the droplet number, that grow as real droplets of their size do; Marchisio and Fox
-# print this (their Eqs. 25 and 26) and the page confirms it numerically. For McGraw's water droplets,
-# three of them give the mean radius within 0.2 % <!-- claim: c8_e1_absmax --> of the exact one over the 20 s he computes, as he states.
+# fixed share of the droplet number, that grow as real droplets of their size do; McGraw uses this for his
+# growth law (p. 260), Marchisio and Fox print it for the direct form (their Eqs. 25 and 26), and the page
+# confirms it numerically. For McGraw's water droplets, three such representative droplets give the mean radius
+# within 0.2 % <!-- claim: c8_e1_absmax --> of the exact one over the 20 s he computes, as he states.
 # How much better QMOM is than the Laguerre closure on the higher odd moments $\mu_3$ and $\mu_5$
-# depends on how that closure is used. If the two moments are read from the fitted gamma density, which
-# is what the curves in McGraw's Fig. 2 follow, the Laguerre error is at least 112 <!-- claim: c13_e3_min_ratio --> times
+# depends on how that closure is used. If the two moments are read from the fitted gamma density, as in
+# McGraw's Fig. 2, the Laguerre error is at least 112 <!-- claim: c13_e3_min_ratio --> times
 # the QMOM error from 0.05 s to 20 s. If they are integrated from their own moment equations, the
-# Laguerre error is the smaller one until 1.7 <!-- claim: c13b_e3_cross_t --> s ($\mu_3$) and 2.3 <!-- claim: c13b_e5_cross_t --> s ($\mu_5$), and at 20 s it is
-# 10 <!-- claim: c13b_e3_ratio_t20 --> and 6 <!-- claim: c13b_e5_ratio_t20 --> times the QMOM error.**
+# Laguerre error is the smaller one for the first seconds, and at 20 s it is
+# 10 <!-- claim: c13b_e3_ratio_t20 --> ($\mu_3$) and 6 <!-- claim: c13b_e5_ratio_t20 --> ($\mu_5$) times the QMOM error.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -186,8 +187,7 @@ def say(text, **v):
 #
 # Printed by McGraw: $k_2 = 0.78\ \mu$m$^2$/s (air at 278 K, 101 % saturation, p. 259), $b = 0.6\
 # \mu$m$^{-1}$, three nodes, 0 to 20 s. Not printed: the integrator and its tolerance, and
-# whether the QMOM run of Figs. 2-3 starts from rounded or exact moments (R3). The paper describes the
-# Laguerre curves for $\mu_3$-$\mu_5$ in two ways (R4). The page scores the Table 1 inputs against the table, the two QMOM starts against Fig. 3 and the
+# whether the QMOM run of Figs. 2-3 starts from rounded or exact moments (R3). The page scores the Table 1 inputs against the table, the two QMOM starts against Fig. 3 and the
 # higher-moment Laguerre readings against Fig. 2.
 #
 # CHOSEN by the page: the exact Gauss start for R3-R5 and R7 (which moments the paper's run used is a reading, R3); the
@@ -385,13 +385,12 @@ say("Start of the paper's run (reading A2). McGraw's run starts from Eq. 11, who
 # %% [markdown]
 # ### R4. The Laguerre closure, and where QMOM beats it
 #
-# Eq. 10 with $\mu_0 = 1$ and Eq. 13a for $\mu_2$ closes the $\mu_1$ equation. For $\mu_3$-$\mu_5$
-# the paper gives two descriptions, and they are not the same. Its text says that the first three moments
-# fix the function, "in terms of which all of the other moments can be expressed" (p. 259); **reading A**
-# takes the moments of the gamma density with the current $\mu_0$-$\mu_2$. The caption of Fig. 2 says that
-# the curves are "obtained from integration of Eqs. 9 and 10 using the Laguerre closure method" (p. 261);
-# **reading B** takes this literally for $k = 3, 4, 5$ and integrates $d\mu_k/dt = k k_2 \mu_{k-2}$ with
-# the Laguerre $\mu_1$ ($\mu_4$ is then exact).
+# Eq. 10 with $\mu_0 = 1$ and Eq. 13a for $\mu_2$ closes the $\mu_1$ equation. Eqs. 9 as printed (p. 258)
+# stop at $\mu_2$. For $\mu_3$-$\mu_5$ McGraw says that the first three moments fix the function, "in terms
+# of which all of the other moments can be expressed" (p. 259); **reading A** takes the moments of the gamma
+# density with the current $\mu_0$-$\mu_2$. **Reading B** is not McGraw's: it integrates $d\mu_k/dt = k k_2
+# \mu_{k-2}$ (Eq. 2c with Eq. 8) for $k = 3, 4, 5$ with the Laguerre $\mu_1$ ($\mu_4$ is then exact).
+# Hulburt and Katz (1964, Eqs. 3.14 and 3.15) compare the two for $\mu_3$ as a check of the closure.
 
 # %%
 lag, eL = B["lag_obj"]
@@ -419,8 +418,8 @@ say("At 20 s the Laguerre closure (reading A) gives $e_1$ = <<e1:+.4%>>, $e_3$ =
     "of the exact density at <<er:.4f>> um). Reading B gives $e_3$ = <<b3:+.3%>> and $e_5$ = <<b5:+.3%>>. "
     "Against the <<n:d>> DIGITISED thin-curve points of Fig. 2, reading A lies within 3 px at <<ha:d>> "
     "(worst <<ma:.1f>> px, margin <<mga:.2f>> px), reading B at <<hb:d>> (nearest <<mb:.1f>> px). "
-    "Reading B also leaves $\\mu_4$ exact. So the drawn curves follow the text on p. 259 (reading A, which "
-    "the page uses for them) and not the caption of Fig. 2 taken literally for every $k$ (reading B).",
+    "Reading B also leaves $\\mu_4$ exact, while the drawn $\\mu_4$ departs from the exact curve. So the drawn "
+    "curves follow reading A, which is what the paper describes.",
     e1=B["lag_e1_t20"], e3=B["lag_e3_t20"], e4=B["lag_e4_t20"], e5=B["lag_e5_t20"],
     lam=B["lag_shape_t20"], pr=B["lag_peak_r"], er=CV["b3_peak_r_t20"], b3=B["lag_B_e3_t20"],
     b5=B["lag_B_e5_t20"], n=B["fig2_n"], ha=B["fig2_a_hits"], ma=B["fig2_a_maxpx"],

@@ -675,7 +675,7 @@ def _start(cfg, B, which):
 
 
 def _compare_reading_b(cfg, E, solB, B):
-    """R4: QMOM against the Laguerre closure with mu3 and mu5 integrated from Eqs. 9 (reading B)."""
+    """R4: QMOM against the Laguerre closure with mu3 and mu5 integrated from dmu_k/dt = k k2 mu_(k-2) (reading B)."""
     T = cfg.t_end
 
     def eB(t, k):   # solB holds mu1, mu3, mu5
