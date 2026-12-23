@@ -41,6 +41,14 @@ acquisition:
 
 conditions: "The 12 fitted systems of Table 2, D 10 cm, uG 4.2 to 38.0 cm/s; (eps)cal is eq. 8."
 
+flagged_rows:
+  - rows: "H2_water, open square, eps_obs 0.27267 and 0.31971"
+    reason: >
+      Probably not H2: the key of these two squares is probably a drawing error of the figure. Eq. 8 needs a velocity
+      beyond the 38.0 cm/s of the experiments there. Figures 5 to 8 and 10 plot the same data with the same key and show
+      four H2 squares, up to a holdup of 0.22, as Figure 2 does. The rows are kept as drawn; the page takes its H2
+      result from the other four.
+
 missing:
   - "Markers hidden under others or not separable in the dense band: an estimated 7 to 12, not read."
 

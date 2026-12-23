@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Hikita et al.: gas holdup with liquid and gas properties"
-# description: "Hikita's holdup correlation (eq. 8) carries the gas density and viscosity; set beside Akita-Yoshida on the paper's own Table 2 systems, the gap splits into a velocity-shape factor and a property factor, and the paper's plotted points are asked which side they take."
+# description: "Hikita's gas-holdup correlation (eq. 8) carries the gas density and viscosity. It differs from Akita-Yoshida by more than 10 % somewhere in the paper's velocity range for every system it was fitted to, and the paper's own points for hydrogen, a hydrogen-nitrogen mixture and aniline lie closer to it. For aqueous methanol the paper reports holdups up to 50 % higher."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-27
 # ---
@@ -22,16 +22,17 @@
 #
 # **Catalog ID:** `F1.2` · **Structures:** `S1` (algebraic closure) · **Tier:** T1
 #
-# Hikita, Asai, Tanigawa, Segawa and Kitao (Chem. Eng. J. 20 (1980) 59-67) measured the
-# gas holdup of the gas-liquid systems of their Table 2 in one 10 cm bubble column and fitted eq. 8, a
-# product of four dimensionless groups that, unlike Akita-Yoshida, carries the gas
-# density and the gas viscosity. They report "an average deviation of 4.2% and a
-# maximum deviation of 10%" (p. 63). This page sets eq. 8 beside Akita-Yoshida (page
-# [F1.1](../F1.1-akita-yoshida-bubble-column/)) on the paper's own systems, splits the
-# gap between the two into a part common to all systems and a part set by the
-# properties, and reads the paper's Figures 2 and 3 to ask which formula the plotted
-# points side with where the property part is large. A correlation page: it calls no
-# pymrm operator.
+# **Over the gas velocities of the paper, 4.2 to 38.0 cm/s, the gas-holdup correlation of
+# Hikita and co-workers (1980, eq. 8), which carries the gas density and viscosity, and that
+# of Akita and Yoshida (1973), which does not, differ by more than the 10 % printed as the
+# maximum deviation of eq. 8 somewhere for each of the 12 systems to which
+# eq. 8 was fitted (for air-water only just); of the systems with three or more identified points
+# in the paper's Figure 3, the three whose properties matter most (hydrogen and a 5:1
+# hydrogen-nitrogen mixture in water, and air in aniline) lie closer to eq. 8.** These points
+# are part of the data that eq. 8 was fitted to, from one 10 cm column with one nozzle, so
+# this is no independent test. For aqueous methanol, which was not used in the fit, the paper
+# reports holdups up to 50 % above eq. 8, although the 53 wt % solution lies inside the
+# printed range of eq. 8. This is a correlation page: it calls no pymrm operator.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -101,25 +102,31 @@ def say(text, **v):
 #
 # Akita and Yoshida's holdup correlation (1973) uses the liquid density, viscosity and
 # surface tension and nothing of the gas; its constant is 0.20 for pure liquids and
-# non-electrolyte solutions and 0.25 for electrolytes. Hikita and co-workers measured the
+# non-electrolyte solutions and 0.25 for electrolytes. Hikita, Asai, Tanigawa, Segawa and
+# Kitao (Chem. Eng. J. 20 (1980) 59-67) measured the
 # holdup of air in water, sucrose solutions, methanol, n-butanol and aniline, and of
 # hydrogen, carbon dioxide, methane, propane and two hydrogen-nitrogen mixtures in
 # water, all in one column of 10 cm diameter with a single nozzle, at superficial gas
 # velocities from 4.2 to 38.0 cm/s. Their eq. 8 adds the gas-to-liquid density and
-# viscosity ratios to the liquid groups; they state that the gas terms "cannot be
+# viscosity ratios to the liquid groups; they report "an average deviation of 4.2% and a
+# maximum deviation of 10%" (p. 63), state that the gas terms "cannot be
 # eliminated" (p. 63) and that Akita-Yoshida is "in approximate agreement" with their
-# data, with the hydrogen data "somewhat lower" and the methanol, n-butanol and aniline
+# data, with the data for hydrogen and the 5:1 mixture "somewhat lower" and the methanol, n-butanol and aniline
 # data "slightly higher" (p. 65). Eq. 10 corrects eq. 8 for electrolyte solutions
 # through the ionic strength.
 #
 # The question here: inside both correlations' windows, how far apart are eq. 8 and
-# Akita-Yoshida on the paper's own systems, what part of the gap is common to all
-# systems and what part is set by the properties, and where the property part is
-# large, which formula do the paper's own plotted points side with?
+# Akita-Yoshida on the paper's own systems, what part of the gap is the same function of
+# the Akita-Yoshida holdup for every system and what part is set by the properties, and
+# where the property part is large, which formula do the paper's own plotted points side
+# with?
 #
 # Not covered: $k_La$ (Hikita's kLa correlation is a separate 1981 paper, used on
-# [F1.8](../F1.8-shah-bubble-column-kla/)), diameter and sparger effects (one column,
-# one nozzle), the other five correlations of Table 1, helium and gases outside Table 2.
+# [F1.8](../F1.8-shah-bubble-column-kla/)), diameter and sparger effects, which
+# this page does not check (the paper reports no appreciable effect of the diameter for
+# air-water in columns of 10 to 550 cm, pp. 62-63 and Fig. 1, and somewhat lower holdups
+# with a single nozzle than with a multi-nozzle or porous-plate sparger at lower
+# velocities, p. 65), the other five correlations of Table 1, helium and gases outside Table 2.
 
 # %% [markdown]
 # ## The published model
@@ -134,7 +141,7 @@ def say(text, **v):
 # | E6 | window membership: the four groups of E1 inside the printed bounds widened by half a unit of each bound's last printed digit | page (DECISION) |
 # | E7 | gas factor at the same liquid: $G = \varepsilon_{8,gas}/\varepsilon_{8,air}$ | page from E1 |
 # | E8 | velocity behind a plotted $(\varepsilon)_{cal}$ of Fig. 3: $u_G = ((\varepsilon)_{cal}/k_8)^{1/0.578}$, $k_8$ = E1 at 1 m/s | page from E1 |
-# | E9 | $f = 10^{0.0414 I}$ for $0 < I < 1.0$, $f = 1.1$ for $I > 1.0$, $\varepsilon = f\varepsilon_8$; $I = \tfrac12\sum c_i z_i^2$ | eq. 10, p. 66 |
+# | E9 | $f = 10^{0.0414 I}$ for $0 < I < 1.0$, $f = 1.1$ for $I > 1.0$, $\varepsilon = f\varepsilon_8$; $I = \tfrac12\sum c_i z_i^2$ in mol/L (the paper's g-ion/l) | eq. 10, p. 66 |
 # | E10 | $AD = \overline{\lvert obs/cal - 1\rvert}$ and $AD' = \overline{\lvert cal/obs - 1\rvert}$ | page |
 #
 # The window of E1 printed on p. 63 is
@@ -159,8 +166,9 @@ def say(text, **v):
 #   and surface tension ranges; $u_G$ 0.53 to 41.9 cm/s). DECISION: Table 1.
 #   Alternative: the Shah review's reprint used on F1.8. Reversible by: `ay_window`.
 # - E3 is evaluated at $D$ = 0.152 m, Akita-Yoshida's smallest column; by E4 the value is
-#   the same at any diameter (Validation V2), so the 10 cm column of the paper changes
-#   nothing.
+#   the same at any diameter (Validation V2). The 10 cm column of the paper is narrower than
+#   the columns of about 15 cm and wider for which Akita and Yoshida call the effect of the
+#   diameter negligible (1973, p. 77).
 # - Misprints and ambiguities, recorded and not corrected:
 #   **A1** the $\mu_G/\mu_L$ upper bound excludes air-methanol, a fitted system;
 #   **A2** the $Ca$ lower bound excludes the water systems at the low end of the
@@ -252,7 +260,7 @@ C = Data(T2, F2, F3)
 # ## PyMRM implementation
 #
 # There is no pymrm model on this page: the correlations are closed forms. The
-# functions take SI arguments, the dictionary `K` of printed constants and the data
+# functions take SI arguments (the ionic strength in mol/L), the dictionary `K` of printed constants and the data
 # container `C`. The Akita-Yoshida holdup E3 is implicit and is solved with
 # `pymrm.checks.find_roots` over the whole physical range $(10^{-9}, 0.99)$, raising
 # unless exactly one root is found. The crossings $R = 1$ and the band edges
@@ -371,12 +379,12 @@ def ay_inside(s, K, C):
 
 
 def ionic_strength(c, ions):
-    """I = 1/2 sum c_i z_i^2 for a salt giving (number, charge) ions per formula unit."""
+    """I = 1/2 sum c_i z_i^2 (mol/L, c in mol/L) for a salt giving (number, charge) ions per formula unit."""
     return 0.5 * sum(n * c * z**2 for n, z in ions)
 
 
 def f10(I, K):
-    """E9, eq. 10."""
+    """E9, eq. 10; the ionic strength I in mol/L (not mol/m3)."""
     return 10**(K["e10_a"] * I) if I < K["e10_I"] else K["e10_f"]
 
 
@@ -706,14 +714,21 @@ def r4_fig3(K, C):
     # a 10 px (600 dpi) shift of every H2 marker, in either coordinate: the largest change of the H2 pair mean
     mkd = C.f3[C.f3.kind == "marker"]
     ky, kx = math.log(10) / px_per_decade(mkd, "px_y", "eps_obs"), math.log(10) / px_per_decade(mkd, "px_x", "eps_cal")
-    base, worst = (h.pair.mean() if len(h) else math.nan), 0.0
-    for dy, dx in ((10, 0), (-10, 0), (0, 10), (0, -10)) if len(h) else ():
-        eo, ec = h.eps_obs * math.exp(dy * ky), h.eps_cal * math.exp(dx * kx)
-        us = [e8_velocity(e, fl["H2_water"], g, K) for e in ec]
-        pr = [abs(math.log(o / eps_ay(u, fl["H2_water"], C, K))) - abs(math.log(o / e)) for o, e, u in zip(eo, ec, us)]
-        worst = max(worst, abs(float(np.mean(pr)) - base))
-    M["f3_pair_H2_water_shift10px"] = worst if len(h) else math.nan
+
+    def shift10(d):
+        base, worst = (d.pair.mean() if len(d) else math.nan), 0.0
+        for dy, dx in ((10, 0), (-10, 0), (0, 10), (0, -10)) if len(d) else ():
+            eo, ec = d.eps_obs * math.exp(dy * ky), d.eps_cal * math.exp(dx * kx)
+            us = [e8_velocity(e, fl["H2_water"], g, K) for e in ec]
+            pr = [abs(math.log(o / eps_ay(u, fl["H2_water"], C, K))) - abs(math.log(o / e)) for o, e, u in zip(eo, ec, us)]
+            worst = max(worst, abs(float(np.mean(pr)) - base))
+        return worst if len(d) else math.nan
+
+    M["f3_pair_H2_water_shift10px"] = shift10(h)
     hin = h[h.u <= hi_umax]
+    M["f3_pair_H2_water_in_range_shift10px"] = shift10(hin)
+    # the pooled pair mean without the H2-key markers beyond the velocities of the experiments
+    M["f3_pair_all_in_range"], M["f3_pair_all_in_range_se"] = mean_se(a.pair[a.u <= hi_umax])
     M["f3_n_H2_water_in_range"] = len(hin)
     M["f3_pair_H2_water_in_range"], M["f3_pair_se_H2_water_in_range"] = mean_se(hin.pair) if len(hin) > 1 else (math.nan, math.nan)
     for s, d in a.groupby("system"):
@@ -811,12 +826,15 @@ say("Of the <<nf:d>> fitted systems, <<a:d>> lie inside the window of eq. 8 over
     "whose $\\mu_G/\\mu_L$ is <<mo:.3f>> times the printed upper bound (A1). The water systems enter the window only "
     "where $Ca$ reaches its lower bound, at $u_G$ = <<ua:.4f>> m/s for air-water (<<uar:.4f>> m/s with the "
     "allowance; CH4-water at 10 C <<uc:.4f>> m/s), although the velocities "
-    "ranged from <<umin:g>> cm/s (A2). Both held-out systems lie inside over the whole range (<<nh:d>> of <<nht:d>>). "
+    "ranged from <<umin:g>> cm/s (A2). Both held-out systems lie inside over the whole range (<<nh:d>> of <<nht:d>>), "
+    "but the window does not vouch for them: the paper reports the holdups of aqueous methanol "
+    "\"considerably higher than those estimated by eqn. (8), by a maximum of 50%\", and those of 7 % i-butanol "
+    "\"slightly higher\" (pp. 63-64), and says that this may be due to hindered coalescence. "
     "In half-units of each printed bound's last digit, positive inside, the fitted extremes sit at "
     "<<mlo:.2f>> ($Mo$ lower), <<mhi:.2f>> ($Mo$ upper), <<rlo:.2f>> ($\\rho_G/\\rho_L$ lower, H2-water), "
     "<<rhi:.2f>> ($\\rho_G/\\rho_L$ upper), <<chi:.2f>> ($Ca$ upper, 50 % sucrose at <<umax:.1f>> cm/s), "
     "<<mrl:.2f>> ($\\mu_G/\\mu_L$ lower) and <<mrh:.2f>> ($\\mu_G/\\mu_L$ upper without methanol) (A3): the two "
-    "negative ones are what the allowance decides. <<nay:d>> of <<ns:d>> liquids lie inside Akita-Yoshida's Table 1 ranges "
+    "negative ones are what the allowance decides. <<nay:d>> of <<ns:d>> systems lie inside Akita-Yoshida's Table 1 ranges "
     "(50 wt % sucrose is outside on its surface tension).",
     nf=len(FITTED), a=M["n_fitted_all_in"], as_=M["n_fitted_all_in_strict"], nv=M["n_fitted_never_in"],
     nvs=M["n_fitted_never_in_strict"], mo=M["mr_methanol_over_bound"], ua=M["u_enter_Ca_window_air_water"],
@@ -858,8 +876,9 @@ r2 = pd.DataFrame({s: {"P": M.get(f"P_{s}", 1.0), "R at 4.2 cm/s": M[f"R_lo_{s}"
                        "fraction with |R-1| <= 0.1": M[f"band_frac_{s}"]} for s in SYSTEMS}).T
 display(r2.round(4))
 say("$R$ has one maximum, at $\\varepsilon_{AY} = \\varepsilon^*$ = <<es:.4f>> for every system (E5); for air-water "
-    "it is <<sf:.4f>> at <<us:.4f>> m/s. This is the velocity-shape factor: Akita-Yoshida's $(1-\\varepsilon)^4$ "
-    "against eq. 8's single power. Every other system's maximum is this factor times its property factor $P$: "
+    "it is <<sf:.4f>> at <<us:.4f>> m/s. $R$ is the product of a shape factor, the same function of "
+    "$\\varepsilon_{AY}$ for every system (Akita-Yoshida's $(1-\\varepsilon)^4$ against eq. 8's single power), and the "
+    "property factor $P$; two systems at the same velocity have different $\\varepsilon_{AY}$, so different shape factors. Every other system's maximum is that of air-water times its property factor $P$: "
     "<<ph:.4f>> for H2, <<p5:.4f>> for the 5:1 mixture, <<pb:.4f>> for n-butanol, <<pm:.4f>> for methanol. Over the "
     "velocity range the two formulas differ by more than eq. 8's printed maximum deviation of <<md:g>> % somewhere for "
     "<<n:d>> of <<ns:d>> systems (<<nf:d>> of <<nft:d>> fitted ones), and in <<nr:d>> of <<ns:d>> (<<nrf:d>> fitted) by more than "
@@ -914,8 +933,8 @@ say("At matched velocity (intercepts with eq. 8's slope 0.578 fixed), the H2 dat
     "H2 against the 5:1 mixture: <<d:+.3f>> ± <<s:.3f>>, where eq. 8 says <<lgg:.3f>> ($t$ = <<t:+.1f>>). One "
     "reading error of a marker is <<er:.4f>> in $\\ln\\varepsilon$. The 1:1 mixture lies <<d1:.3f>> ± <<s1:.3f>> from air "
     "($t$ = <<t18:+.1f>> against eq. 8's <<lg1:.3f>>, <<t1ay:+.1f>> against 0). Both light gases hold less gas than air, "
-    "which Akita-Yoshida cannot give; H2 (misfit <<mh:pct1>> in holdup against eq. 8's gas factor <<gfh:.4f>>, inside "
-    "its printed maximum deviation of <<md:g>> %) and the 5:1 mixture miss eq. 8's gas factor, the 1:1 mixture follows "
+    "which Akita-Yoshida cannot give; H2 (misfit <<mh:pct1>> in holdup against eq. 8's gas factor <<gfh:.4f>>; "
+    "the H2 markers themselves lie <<h8:+.3f>> and the air markers <<a8:+.3f>> in $\\ln$ from eq. 8 on average) and the 5:1 mixture miss eq. 8's gas factor, the 1:1 mixture follows "
     "it, and H2 does not sit below the 5:1 mixture as eq. 8 puts it. The two lines drawn in Figure 2 have slopes <<lu:.3f>> (upper: air and 1:1) and "
     "<<ll:.3f>> (lower: 5:1 and H2), against the text's \"about the 0.58 power\" (p. 62); they are not eq. 8, "
     "which would give four lines.",
@@ -927,7 +946,7 @@ say("At matched velocity (intercepts with eq. 8's slope 0.578 fixed), the H2 dat
     lgg=math.log(M["H2_over_51_eq8"]), er=M["f2_read_err"], lu=M["f2_line_slope_upper"],
     ll=M["f2_line_slope_lower"], d1=M["f2_11_air"], s1=M["f2_11_air_se"], t18=M["f2_11_air_t8"],
     lg1=math.log(M["gasfactor_H2N2_11_water"]), t1ay=M["f2_11_air_tay"], mh=M["f2_H2_air_misfit"],
-    gfh=M["gasfactor_H2_water"], md=K["maxdev_eq8_pct"])
+    gfh=M["gasfactor_H2_water"], h8=M["f2_l8_H2_water"], a8=M["f2_l8_air_water"])
 
 # %% [markdown]
 # ### R4. The fitted set, Figure 3
@@ -944,6 +963,8 @@ fig, ax = plt.subplots(figsize=(6, 6))
 for s, d in a3.groupby("system"):
     p = ax.plot(d.eps_cal, d.eps_obs, "o", ms=4, label=T2.loc[s, "system"])
     ax.plot(d.eay, d.eps_obs, "x", ms=4, color=p[0].get_color())
+_x = a3[a3.u > K["uG_max_cm_s"] / 100]
+ax.plot(_x.eps_cal, _x.eps_obs, "s", ms=10, mfc="none", color="k", label="H$_2$ key, probably not H$_2$")
 un = C.f3[(C.f3.kind == "marker") & (C.f3.system == "unassigned")]
 ax.plot(un.eps_cal, un.eps_obs, ".", color="0.5", label="unassigned")
 xx = np.array([0.07, 0.6])
@@ -965,17 +986,20 @@ say("Over all <<n:d>> markers read, $AD$ = <<ad:pct2>> and $AD'$ = <<adp:pct2>>,
     "markers, eq. 8 gives $AD$ = <<ad8:pct2>> and Akita-Yoshida at the E8 velocity <<aday:pct2>>, against the "
     "<<p6:g>> % printed on Fig. 6 for Akita-Yoshida on all the data; the paired difference is "
     "<<pa:.4f>> ± <<ps:.4f>> (positive: eq. 8 closer; the ± values here are scatter of the markers only, not reading "
-    "error; a 10 px shift of every H2 marker moves the H2 mean by at most <<sh10:.4f>>). Of the <<na:d>> assigned markers, <<nbc:d>> has a $Ca$ below the printed lower bound and <<nau:d>> (H2) "
-    "plot where eq. 8 needs a velocity beyond the highest of the experiments, <<umaxf:.1f>> cm/s. The H2 pair value is "
-    "<<ph:.4f>> ± <<phs:.4f>> over all <<nh:d>> H2 markers and <<pi:.4f>> ± <<pis:.4f>> over the <<ni:d>> that plot "
-    "at or below <<umaxf:.1f>> cm/s. The lowest CH4-water marker sits at <<uc:.4f>> m/s ($Ca$ = <<cc:.2e>>) "
+    "error), and <<pr:.4f>> ± <<prs:.4f>> without the two H2-key markers discussed next. Of the <<na:d>> assigned markers, <<nbc:d>> has a $Ca$ below the printed lower bound and <<nau:d>> open squares, "
+    "the H2 key, plot where eq. 8 needs a velocity beyond the highest of the experiments, <<umaxf:.1f>> cm/s. The same data in "
+    "five other figures (5 to 8 and 10) show H2 only up to a holdup of 0.22, as Figure 2 does, so these are probably drawn "
+    "with the wrong key. The H2 pair value is therefore the <<pi:.4f>> ± <<pis:.4f>> of the other <<ni:d>> (a 10 px shift of "
+    "each moves it by at most <<shi:.4f>>); with all <<nh:d>> squares, as in the table, it is <<ph:.4f>> ± <<phs:.4f>> "
+    "(at most <<sh10:.4f>>). The lowest CH4-water marker sits at <<uc:.4f>> m/s ($Ca$ = <<cc:.2e>>) "
     "and the lowest air-water marker at <<ua:.4f>> m/s ($Ca$ = <<ca:.2e>>); Figure 2's air-water point at <<umin:g>> cm/s "
     "would plot at $(\\varepsilon)_{cal}$ = <<e42:.4f>>, and <<nn:d>> markers read lie within two reading errors "
     "of it. The drawn line of Figure 3 lies <<lm:.4f>> ± <<ls:.4f>> in $\\ln$ from $y = x$ (largest <<lx:.4f>>), "
     "inside one reading error.",
     n=M["f3_n"], ad=M["f3_AD"], adp=M["f3_ADp"], nb=M["f3_n_beyond"], nw=M["f3_n_within"], re=M["f3_ratio_err"],
     mx=M["f3_maxdev"], na=M["f3_n_assigned"], ad8=M["f3_AD8_assigned"], aday=M["f3_AD_ay"], p6=K["ad_fig6_ay_pct"],
-    pa=M["f3_pair_all"], ps=M["f3_pair_all_se"], nbc=M["f3_n_below_Ca"], nau=M["f3_n_above_umax"], umaxf=K["uG_max_cm_s"], ph=M["f3_pair_H2_water"], phs=M["f3_pair_se_H2_water"], nh=M["f3_n_H2_water"], pi=M["f3_pair_H2_water_in_range"], pis=M["f3_pair_se_H2_water_in_range"], ni=M["f3_n_H2_water_in_range"], sh10=M["f3_pair_H2_water_shift10px"], uc=M["f3_umin_CH4_water"],
+    pa=M["f3_pair_all"], ps=M["f3_pair_all_se"], nbc=M["f3_n_below_Ca"], nau=M["f3_n_above_umax"], umaxf=K["uG_max_cm_s"], ph=M["f3_pair_H2_water"], phs=M["f3_pair_se_H2_water"], nh=M["f3_n_H2_water"], pi=M["f3_pair_H2_water_in_range"], pis=M["f3_pair_se_H2_water_in_range"], ni=M["f3_n_H2_water_in_range"], sh10=M["f3_pair_H2_water_shift10px"],
+    shi=M["f3_pair_H2_water_in_range_shift10px"], pr=M["f3_pair_all_in_range"], prs=M["f3_pair_all_in_range_se"], uc=M["f3_umin_CH4_water"],
     cc=M["f3_Camin_CH4_water"], ua=M["f3_umin_air_water"], ca=M["f3_Camin_air_water"], e42=M["f3_cal_aw_u042"],
     nn=M["f3_n_near_aw_u042"], lm=M["f3_line_mean"], ls=M["f3_line_se"], lx=M["f3_line_max"])
 
@@ -997,8 +1021,9 @@ say("For 0.15 M Na2SO3 ($I$ = 0.45), eq. 10 gives $f$ = <<f:.4f>>; above $I$ = 1
 # %% [markdown]
 # **Not done, by plan and budget:** R5 (Figure 4, the held-out aqueous alcohols), the
 # Figure 13 part of R6 (the electrolyte markers) and the Figure 12 water line of
-# Validation V4 are not digitised. The page therefore makes no statement on the
-# held-out data or on the scatter of the electrolyte markers.
+# Validation V4 are not digitised. The page therefore gives no numbers of
+# its own on the held-out data or on the scatter of the electrolyte markers; what the paper
+# says of the held-out data is quoted in R1.
 
 # %% [markdown]
 # ## Validation
@@ -1046,39 +1071,43 @@ assert _far[:4] == ["H2_water", "H2N2_51_water", "air_aniline", "air_sucrose50"]
 say("**The gap.** Over the velocity range of the paper (<<umin:g>> to <<umax:.1f>> cm/s, any diameter: both formulas are "
     "diameter-free), eq. 8 and Akita-Yoshida differ by more than eq. 8's printed <<md:g>> % maximum deviation somewhere for "
     "<<n:d>> of the <<nft:d>> fitted systems (<<nr:d>> beyond the rounding of the $Mo$ exponent), and a fitted system "
-    "has on average <<fr:pct0>> of its range (in $\\ln u_G$) within <<md:g>> %. The gap is a product of a velocity-shape factor common to "
-    "all systems, at most <<sf:.4f>>, and a property factor $P$ from <<pmin:.3f>> to <<pmax:.3f>> over Table 2.\n\n"
+    "has on average <<fr:pct0>> of its range (in $\\ln u_G$) within <<md:g>> %. The gap is the product of a shape factor, the same function "
+    "of the Akita-Yoshida holdup for every system and at most <<sf:.4f>>, and a property factor $P$ from <<pmin:.3f>> to <<pmax:.3f>> over Table 2.\n\n"
     "**The points where $P$ is far from 1.** Of the Figure 3 systems with three or more assigned markers, the three "
     "with $P$ farthest from 1 are H2 (<<Ph:.3f>>), the 5:1 mixture (<<P5:.3f>>) and aniline (<<Pa:.3f>>); their "
     "markers lie closer to eq. 8 than to Akita-Yoshida at the E8 velocity, by a paired difference in "
     "$\\lvert\\ln\\rvert$ of <<ph:.3f>> ± <<phs:.3f>>, <<p5:.3f>> ± <<p5s:.3f>> and <<pa_:.3f>> ± <<pas:.3f>>, "
-    "against a ratio reading error of <<re:.4f>>. The next, 50 wt % sucrose (<<Ps:.3f>>), decides nothing "
+    "against a ratio reading error of <<re:.4f>> (H2: the <<ni:d>> markers inside the velocity range, see below). The next, 50 wt % sucrose (<<Ps:.3f>>), decides nothing "
     "(<<psu:+.3f>> ± <<psus:.3f>>). In Figure 2 H2 lies "
     "<<lh8:+.3f>> ± <<lh8s:.3f>> from eq. 8 and <<lhay:+.3f>> ± <<lhays:.3f>> from Akita-Yoshida. The points side with "
     "eq. 8 where $P$ is large, but two of the three gases miss its gas factor: at matched velocity H2 sits <<t8:+.1f>> "
     "and the 5:1 mixture <<t58:+.1f>> standard errors from eq. 8's ratio to air, the 1:1 mixture <<t18:+.1f>> (it follows "
     "eq. 8), and H2 does not sit below the 5:1 mixture as eq. 8 puts it (<<t:+.1f>>). The H2 miss is <<mh:pct1>> in holdup, "
-    "inside eq. 8's printed <<md:g>> % maximum deviation and several reading errors of a marker in size: the miss is in the ratio "
+    "several reading errors of a marker in size: the miss is in the ratio "
     "between gases. "
     "All of this is the fitting data of eq. 8: it shows how eq. 8 represents its own data, not that it holds "
-    "elsewhere. No n-butanol marker could be assigned in Figure 3, so the smallest property factor is not tested.\n\n"
-    "**The window.** The printed window is narrower than the plotted fitting data at both ends: <<nbc:d>> of the "
-    "<<na:d>> assigned Figure 3 markers (CH4-water, $Ca$ = <<cc:.2e>>) lies below the printed $Ca$ bound, and <<nau:d>> "
-    "H2 markers plot where eq. 8 needs a velocity beyond <<umaxf:.1f>> cm/s, the highest velocity of the "
-    "experiments, which the paper does not explain. The H2 pair value is <<ph:.3f>> ± <<phs:.3f>> with all <<nh:d>> H2 markers and "
-    "<<pi:.3f>> ± <<pis:.3f>> with the <<ni:d>> inside the velocity range; the ± are scatter only, and a 10 px shift "
-    "of every H2 marker moves the mean by at most <<sh10:.3f>>.",
+    "elsewhere. No n-butanol marker could be assigned in Figure 3, so this page puts no number on the "
+    "smallest property factor. The paper's Figure 6, not digitised here, shows the n-butanol data above the Akita-Yoshida "
+    "line, the side on which eq. 8 puts them.\n\n"
+    "**The window.** The printed window (with the half-unit allowance) leaves out part of the fitted data in two groups: "
+    "<<nbc:d>> of the <<na:d>> assigned Figure 3 markers (CH4-water, $Ca$ = <<cc:.2e>>) lies below the lower bound of $Ca$, "
+    "and air-methanol, which is in the key of Figure 3, lies above the upper bound of $\\mu_G/\\mu_L$ at every velocity. "
+    "It takes in aqueous methanol, for which the paper reports holdups up to 50 % above eq. 8 (R1).\n\n"
+    "**Two markers.** <<nau:d>> open squares of Figure 3, the H2 key, plot where eq. 8 needs a velocity beyond the "
+    "<<umaxf:.1f>> cm/s of the experiments. The same data in five other figures (5 to 8 and 10) show H2 only up to a holdup "
+    "of 0.22, as Figure 2 does, so these two are probably drawn with the wrong key. The H2 result is that of the other "
+    "<<ni:d>>, <<ph:.3f>> ± <<phs:.3f>>; the ± is scatter only, and a 10 px shift of each of them moves the mean by at most "
+    "<<shi:.3f>>.",
     n=M["n_fitted_maxdev_gt_10"], nft=len(FITTED), nr=M["n_fitted_maxdev_gt_10_beyond_rounding"],
     fr=M["mean_band_frac_fitted"], sf=M["shape_factor"],
     pmin=min(M[f"P_{s}"] for s in SYSTEMS if s != "air_water"), pmax=max(M[f"P_{s}"] for s in SYSTEMS if s != "air_water"),
     Ph=M["P_H2_water"], P5=M["P_H2N2_51_water"], Pa=M["P_air_aniline"], Ps=M["P_air_sucrose50"],
-    psu=M["f3_pair_air_sucrose50"], psus=M["f3_pair_se_air_sucrose50"], ph=M["f3_pair_H2_water"], phs=M["f3_pair_se_H2_water"], p5=M["f3_pair_H2N2_51_water"],
+    psu=M["f3_pair_air_sucrose50"], psus=M["f3_pair_se_air_sucrose50"], ph=M["f3_pair_H2_water_in_range"], phs=M["f3_pair_se_H2_water_in_range"], p5=M["f3_pair_H2N2_51_water"],
     p5s=M["f3_pair_se_H2N2_51_water"], pa_=M["f3_pair_air_aniline"], pas=M["f3_pair_se_air_aniline"],
     re=M["f3_ratio_err"], lh8=M["f2_l8_H2_water"], lh8s=M["f2_l8_se_H2_water"], lhay=M["f2_lay_H2_water"],
     lhays=M["f2_lay_se_H2_water"], t8=M["f2_H2_air_t8"], t=M["f2_H2_51_t8"], na=M["f3_n_assigned"],
-    nbc=M["f3_n_below_Ca"], nau=M["f3_n_above_umax"], umaxf=K["uG_max_cm_s"], nh=M["f3_n_H2_water"],
-    pi=M["f3_pair_H2_water_in_range"], pis=M["f3_pair_se_H2_water_in_range"], ni=M["f3_n_H2_water_in_range"],
-    sh10=M["f3_pair_H2_water_shift10px"], t58=M["f2_51_air_t8"], t18=M["f2_11_air_t8"],
+    nbc=M["f3_n_below_Ca"], nau=M["f3_n_above_umax"], umaxf=K["uG_max_cm_s"], ni=M["f3_n_H2_water_in_range"],
+    shi=M["f3_pair_H2_water_in_range_shift10px"], t58=M["f2_51_air_t8"], t18=M["f2_11_air_t8"],
     mh=M["f2_H2_air_misfit"], md=K["maxdev_eq8_pct"], cc=M["f3_Camin_CH4_water"])
 
 # %% [markdown]
@@ -1088,21 +1117,33 @@ say("**The gap.** Over the velocity range of the paper (<<umin:g>> to <<umax:.1f
 # `pymrm.checks.find_roots`, which solves the implicit Akita-Yoshida holdup at every
 # point, finds the crossings and band edges of $R$ on each monotone branch, and gives
 # the second route to the maximum of $R$, raising when the number of roots is not what
-# the algebra says. What the page adds to the paper is the split of the gap to
+# the algebra says. The paper itself compares both formulas with its data (Figures 3 and 6)
+# and names the systems that lie off Akita-Yoshida (p. 65). What the page adds is the split of the gap to
 # Akita-Yoshida into a shape and a property factor, the window checked against the
-# paper's own systems and plotted points, and the scatter of Figures 2 and 3 as numbers.
+# paper's own systems and plotted points, a paired comparison of the two formulas per
+# system on the Figure 3 markers, and the scatter of Figures 2 and 3 as numbers.
 
 # %% [markdown]
 # ## Reuse
 #
-# - `eps8`, `eps_ay` and `f10` take SI arguments and the dictionary `K`, and can be
-#   lifted into a reactor model as holdup closures; `window_u` returns the velocity
-#   interval inside the window of eq. 8 for a given fluid.
-# - Choosing eq. 8 over Akita-Yoshida is a choice of a holdup different by the factors of
-#   R2 (shape times property factor); for light gases eq. 8 is the one its own data side
-#   with (R3), for one column and one nozzle.
+# - `eps8` and `eps_ay` take SI arguments; `f10` takes the ionic strength in mol/L, and a
+#   value in mol/m3 gives a wrong factor without an error. All need the dictionary `K`;
+#   `eps8` also needs `g`, and `eps_ay` needs the data container `C` and one velocity per call.
+# - `window_u` returns the velocity interval inside the window of eq. 8 for a given fluid,
+#   with the bounds widened by half a unit of their last digit and cut to the velocities of
+#   the paper, or None.
+# - Do not use eq. 8 for aqueous alcohols on the strength of the window: `window_u` accepts
+#   53 wt % methanol at every velocity of the paper, while the paper reports holdups up to
+#   50 % above eq. 8 for aqueous methanol (p. 64).
+# - Choosing eq. 8 over Akita-Yoshida changes the holdup by the ratio $R$ of R2; compute it at
+#   your velocity as `eps_ay` over `eps8`. For hydrogen and the 5:1 mixture in water eq. 8 is the closer to its own
+#   data (R4), for one column and one nozzle. Akita and Yoshida measured helium in water too and neglected the effect of
+#   the gas density, although their holdup with helium "appears slightly lower at higher gas
+#   velocities" (1973, pp. 77-78); eq. 8 is not tested against those data here.
+# - Akita and Yoshida's holdup data are from columns of 15 to 60 cm and gas velocities of 19
+#   to 1510 m/h (1973, Table I).
 # - Use eq. 8 for water systems only above the velocity where $Ca$ enters its window
-#   (R1), or state that it is used outside.
+#   (R1 gives it with and without the allowance), or state that it is used outside.
 # - Related pages: [F1.1](../F1.1-akita-yoshida-bubble-column/) (Akita-Yoshida),
 #   [F1.8](../F1.8-shah-bubble-column-kla/) (kLa, with Hikita's 1981 correlation),
 #   [F1.3](../F1.3-wilkinson-high-pressure-holdup/) and

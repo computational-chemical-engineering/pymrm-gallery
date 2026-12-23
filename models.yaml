@@ -6189,11 +6189,12 @@ models:
     slug: hikita-gas-holdup
     title: "Hikita et al.: gas holdup with liquid and gas properties"
     description: >
-      Hikita's gas-holdup correlation carries the gas density and viscosity besides
-      the liquid properties. Set beside Akita-Yoshida on the paper's own systems, the
-      gap splits into a velocity-shape factor common to all systems and a property
-      factor; the paper's window and its plotted fitting data are checked against
-      each other. A correlation page; it calls no pymrm operator.
+      Hikita's gas-holdup correlation (eq. 8) carries the gas density and viscosity.
+      It differs from Akita-Yoshida by more than 10 % somewhere in the paper's
+      velocity range for every system it was fitted to, and the paper's own points
+      for hydrogen, a hydrogen-nitrogen mixture and aniline lie closer to it. For
+      aqueous methanol the paper reports holdups up to 50 % higher. A correlation
+      page; it calls no pymrm operator.
     section: F
     status: published
     page: pages/F1.2-hikita-gas-holdup/
@@ -6201,7 +6202,7 @@ models:
     priority: P1
     structures: [S1]
     phases: [gas-liquid]
-    predicts: [gas holdup from liquid and gas properties for pure liquids and non-electrolyte solutions, electrolyte correction factor from ionic strength]
+    predicts: [gas holdup from liquid and gas properties for pure liquids and non-electrolyte solutions other than aqueous alcohols, electrolyte correction factor from ionic strength]
     pymrm_api: [find_roots]
     reference:
       authors: ["Hikita, H.", "Asai, S.", "Tanigawa, K.", "Segawa, K.", "Kitao, M."]

@@ -22,7 +22,7 @@ reference:
     doi: 10.1016/0300-9467(80)85006-4
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 20
+runtime_seconds: 23
 datasets:
   - hikita-1980-printed-numbers.csv
   - hikita-1980-table2-properties.csv
@@ -45,13 +45,14 @@ adds: >
   the implicit Akita-Yoshida holdup, the crossings and band edges of the ratio to eq. 8
   and the second route to its maximum. What the page adds to the paper is the split of
   the gap to Akita-Yoshida into a shape and a property factor, the window checked
-  against the paper's own systems and plotted points, and the scatter of Figures 2 and
+  against the paper's own systems and plotted points, a paired comparison of the two
+  formulas per system on the Figure 3 markers, and the scatter of Figures 2 and
   3 as numbers.
 
 agreement: >
   Over the paper's velocity range eq. 8 and Akita-Yoshida differ by more than eq. 8's
   printed maximum deviation somewhere for all 12 <!-- claim: n_fitted_maxdev_gt_10 --> of
-  the 12 <!-- claim: n_fitted --> fitted systems (air-water by only 0.0032 <!-- claim: maxdev_air_water_excess -->); the ratio is a shape factor peaking at 1.0545
+  the 12 <!-- claim: n_fitted --> fitted systems (air-water by only 0.0032 <!-- claim: maxdev_air_water_excess -->); the ratio is a shape factor, the same function of the Akita-Yoshida holdup for every system, peaking at 1.0545
   <!-- claim: shape_factor --> times a property factor of 1.2671
   <!-- claim: P_H2_water --> for H2 and 0.8285 <!-- claim: P_air_nbutanol --> for
   n-butanol. On the 48 <!-- claim: f3_n --> Figure 3 markers read, the average deviation
@@ -60,16 +61,21 @@ agreement: >
   in absolute log ratio (fitting data; ± is marker scatter only). In Figure 2, H2 and the 5:1
   mixture miss eq. 8's gas factor, the 1:1 mixture follows it (t = -0.4 <!-- claim: f2_11_air_t8 -->);
   the H2 misfit is 8.222 % <!-- claim: f2_H2_air_misfit --> in holdup against eq. 8's gas factor of 0.7892
-  <!-- claim: gasfactor_H2_water -->, inside eq. 8's printed 10 % maximum deviation, and about one
-  reading error. The printed window is narrower than the plotted data at both ends: 1 <!-- claim: f3_n_below_Ca -->
-  of 33 <!-- claim: f3_n_assigned --> assigned markers is below its $Ca$ bound, 2 <!-- claim: f3_n_above_umax --> H2
-  markers need a velocity beyond the highest of the experiments.
+  <!-- claim: gasfactor_H2_water -->, several reading errors of a marker. On the 4 <!-- claim: f3_n_H2_water_in_range --> H2
+  markers of Figure 3 inside the velocity range eq. 8 is the closer by 0.1592 <!-- claim: f3_pair_H2_water_in_range --> ±
+  0.0181 <!-- claim: f3_pair_se_H2_water_in_range -->; 2 <!-- claim: f3_n_above_umax --> more open squares, the H2 key, need a
+  velocity beyond the 38.0 cm/s of the experiments and are probably drawn with the wrong key.
+  The printed window leaves out part of the fitted data: 1 <!-- claim: f3_n_below_Ca --> of
+  the 33 <!-- claim: f3_n_assigned --> assigned Figure 3 markers is below the lower $Ca$ bound, and
+  air-methanol is above the upper $\mu_G/\mu_L$ bound.
 
 caveats: >
   This is a correlation page, not a discretised model. Figures 2 and 3 are the fitting
-  data of eq. 8, so agreement with them is not validation; the held-out Figure 4, the
-  electrolyte Figures 12 and 13 are not digitised. Both figures are read by hand from
+  data of eq. 8, so agreement with them is not validation; the held-out Figure 4 and the
+  electrolyte Figures 12 and 13 are not digitised. The paper states that aqueous methanol lies up to 50 % above
+  eq. 8 (p. 64), although the 53 wt % solution is inside the window. Both figures are read by hand from
   the scan with the error stated in their sidecars, and the Figure 3 markers
-  read are a lower bound of the plotted set. One column and one nozzle: nothing here
-  bears on diameter or sparger effects. Window membership allows half a unit of each
+  read are a lower bound of the plotted set. The data are from one 10 cm column with one nozzle. The paper
+  reports no appreciable diameter effect for air-water between 10 and 550 cm (Fig. 1) and somewhat lower holdups than
+  with multi-nozzle or porous-plate spargers at lower velocities (p. 65); the page checks neither. Window membership allows half a unit of each
   bound's last printed digit; the page prints the strict counts beside.
