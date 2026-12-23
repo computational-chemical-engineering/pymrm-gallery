@@ -52,9 +52,9 @@ agreement: >
   of it, and 0.518 <!-- claim: noz_ratio_lo --> at the low end, a gap of 1.51
   <!-- claim: noz_gap_over_err --> printed mean errors at the closest point. Against
   Hikita it is lower up to D = 0.2752 <!-- claim: hik_cross_D --> m. It is not a lower
-  bound: the review cites kLa values of about 50 % of it (Mangartz and Pilhofer 1981),
-  and Fair's equation, in the page's own evaluation, gives 0.34
-  <!-- claim: ratio_fair_over_ay_T --> times it at the test condition. Its secant exponent
+  bound: the review cites kLa values of about 50 % of it (Mangartz and Pilhofer 1981).
+  Against the fit of Deckwer et al. (1974) to their own data of the nozzle column it gives
+  0.73 <!-- claim: dck_min_ratio --> to 0.86 <!-- claim: dck_max_ratio --> times. Its secant exponent
   over the nozzle window is 0.904 <!-- claim: secant_exp_noz_window -->, against the n
   of the fitted rows. In Figure 6-a.1, at matched gas velocity, the
   highest liquid velocity lies 0.222 <!-- claim: ul_pair_diff --> above the lowest in

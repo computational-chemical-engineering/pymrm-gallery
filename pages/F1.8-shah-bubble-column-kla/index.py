@@ -24,14 +24,13 @@
 #
 # The 1982 *AIChE Journal* review by Shah, Kelkar, Godbole and Deckwer recommends the
 # correlation of Akita and Yoshida (1973) for a conservative estimate of the volumetric
-# mass-transfer coefficient $k_La$ of bubble columns with less effective spargers. **In water at
-# 20 °C, at gas velocities $u_G$ of 0.003 to 0.08 m/s, Akita-Yoshida gives 0.52 to 0.73 times
-# the $k_La$ of the review's own fit for a 0.2 m column with 1 mm nozzles, but it is not a
-# lower bound: the review itself cites $k_La$ values of about 50 % of it (Mangartz and
-# Pilhofer, 1981).** The review also recommends $k_La = b\,u_G^n$ with $n$ = 0.8, whereas
-# Akita-Yoshida averages an exponent of 0.90 over the same gas velocities. Citing other work
-# as well, it states that the influence of the liquid velocity can be neglected; in the figure it
-# plots for this, $k_La$ at the highest liquid velocity is 25 % above that at the lowest, at
+# mass-transfer coefficient $k_La$ of bubble columns with less effective spargers (single or
+# multi-orifice). **In water at 20 °C, at gas velocities of 0.003 to 0.08 m/s, Akita-Yoshida gives
+# 0.52 to 0.73 times the $k_La$ of the review's own fit for a 0.2 m column with a cross of
+# nozzles. It is not a lower bound: the review itself cites $k_La$ values of about 50 % of it
+# (Mangartz and Pilhofer, 1981), without giving their conditions.** Citing other work as well, the
+# review states that the influence of the liquid velocity can be neglected; in the figure it plots
+# for this, $k_La$ at the highest liquid velocity is on average 25 % above that at the lowest, at
 # matched gas velocity.
 
 # %%
@@ -76,6 +75,7 @@ from gallery_utils import Claims, assert_check_values, cite_data, load_claims, l
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
 F11 = "F1.1-akita-yoshida-bubble-column"
+F21 = "F2.1-deckwer-bubble-column-dispersion"
 
 
 def fill(text, **v):
@@ -232,6 +232,10 @@ DVS = {"c": 26, "Bo": -0.5, "Ga": -0.12, "Fr": -0.12}   # stated for D up to 0.3
 #   read with `load_claims`). That finding concerns the rows this page uses only as a
 #   bound on how well the property values are known; nothing on F1.1 flags `water_20`.
 #   F1.1's printed constants of Akita and Yoshida are borrowed too, for Validation V1.
+# - **Deckwer's own fit**: the row "BC I, water" of F2.1's `deckwer-1974-table1.csv`, Table 1
+#   (p. 2185) of Deckwer et al. (1974), one of the three sources Table 4-a.1 names: tap water at
+#   16 C in the 0.2 m nozzle column. F2.1 uses the same row and prints its mean deviation of
+#   14.9 %; nothing on F2.1 flags it.
 # - **Figure 6-a.1** (p. 366): $k_La$ against $u_G$ in a 0.14 m column with a ring
 #   sparger at liquid velocities 0.054, 0.076 and 0.108 m/s, 21 markers and the dashed
 #   line of the nozzle row, digitised from the native 300 ppi scan.
@@ -250,9 +254,12 @@ WATER = load_data("akita-yoshida-1974-table2-properties.csv", page=F11).set_inde
 F11PN = load_data("akita-yoshida-printed-numbers.csv", page=F11, dtype=str)
 F6A1 = load_data("shah-1982-fig6a1.csv", page=PAGE, keep_default_na=False)
 F6A2 = load_data("shah-1982-fig6a2.csv", page=PAGE, keep_default_na=False)
+T1D = load_data("deckwer-1974-table1.csv", page=F21)
+DECKWER = T1D[(T1D.column == "BC I") & (T1D.liquid == "water")].iloc[0]   # b0 (uG in cm/s), b1
 for name in ("shah-1982-printed-numbers", "shah-1982-fig6a1", "shah-1982-fig6a2"):
     print(cite_data(load_meta(name + ".csv", page=PAGE)))
 print(cite_data(load_meta("akita-yoshida-1974-table2-properties.csv", page=F11)))
+print(cite_data(load_meta("deckwer-1974-table1.csv", page=F21)))
 F11C = load_claims(F11)
 say("F1.1 on its property table: the 1973 groups recomputed from it differ from the "
     "printed ones by at most <<w:pct2>> over <<n:d>> entries.",
@@ -287,6 +294,8 @@ class Data:
     D_T: float = D_T
     uG_T: float = UG_T
     dvs_factor: float = 1.0    # multiplies the bubble size of eq. 3.2 (a break row changes it)
+    dck_b0: float = float(DECKWER.b0)   # Deckwer et al. (1974), Table 1, BC I water: 1/s with uG in cm/s
+    dck_b1: float = float(DECKWER.b1)
 
 
 WATER20 = Liquid(WATER.density_g_cm3 * 1e3, WATER.viscosity_cP * 1e-3,
@@ -571,6 +580,11 @@ def r2_conservative(K, C):
     M["noz_ratio_lo"], M["noz_ratio_hi"] = (ay(u) / row(u) for u in (lo, hi))
     M["noz_gap_over_err"] = (1 - M["noz_max_ratio"]) / (K["noz_tap_err"] / 100)
     M["noz_gap_lo_over_err"] = (1 - M["noz_ratio_lo"]) / (K["noz_tap_err"] / 100)
+    # the same against the fit of Deckwer et al. (1974) to their own tap-water data of that column
+    dlo, dhi = DECKWER.uG_lo / 100, hi
+    dck = lambda u: C.dck_b0 * (100 * u) ** C.dck_b1
+    M["dck_max_ratio"], _ = window_max(ay, dck, C.dck_b1, dlo, dhi, D, L, g, K, C)
+    M["dck_min_ratio"] = min(ay(u) / dck(u) for u in (dlo, dhi))
     hlo, hhi, Dh, nh = K["hik_uG_min"], K["hik_uG_max"], D_T, K["hik_e1"] - 1
     hik = lambda u: kla_hikita(u, L, g, K)
     M["hik_max_ratio"], roots = window_max(lambda u: kla_ay(u, Dh, L, g, K, C), hik, nh, hlo, hhi, Dh, L, g, K, C)
@@ -813,8 +827,8 @@ say("At $D$ = <<D:g>> m and $u_G$ = <<u:g>> m/s, Akita-Yoshida gives $\\varepsil
 say("Table 4-a.2 also lists for gas-liquid systems an equation of Fair (1967), marked as a \"Theoretical "
     "Equation\": $k_La = <<c:g>>\\,(D_L\\varepsilon/d_b^2)\\,Sc^{1/3}\\,(d_b\\rho_L u_G/(\\mu_L\\varepsilon))^{1/2}$. It needs a "
     "bubble diameter $d_b$, so it is not counted. The page's own evaluation takes $d_b$ from the review's eq. 3.2 "
-    "(<<d:.1f>> mm) and the holdup from E1, and gives <<r:.2f>> times Akita-Yoshida at T: this printed equation lies "
-    "below it.", c=FAIR["c"], d=1e3 * M["_d_vs_T"], r=M["ratio_fair_over_ay_T"])
+    "(<<d:.1f>> mm) and the holdup from E1, and gives <<r:.2f>> times Akita-Yoshida at T: "
+    "the value depends on $d_b^{-1.5}$, so it is an illustration, not a measurement.", c=FAIR["c"], d=1e3 * M["_d_vs_T"], r=M["ratio_fair_over_ay_T"])
 
 # %%
 ug = np.geomspace(0.003, 0.4, 160)
@@ -854,7 +868,11 @@ say("Akita-Yoshida over the nozzle row at <<Dn:g>> m: <<lo:.3f>> at $u_G$ = <<l0
     "at <<Dt:g>> m: <<hl:.3f>> at <<hl0:g>> m/s, <<hh:.3f>> at <<hh0:g>> m/s and at most <<hm:.4f>> at <<hu:.4f>> m/s "
     "(two routes agree to <<hg:.1e>>). So at these diameters Akita-Yoshida is below both over the whole window: by at least "
     "<<p1:pct1>> against the nozzle row and at least <<p2:pct1>> against Hikita. Hikita prints no mean error, "
-    "so its gap has no printed scale.",
+    "so its gap has no printed scale.\n\nThe size of the gap depends on the fit. Deckwer et al. (1974, Table 1, p. 2185), one of the three "
+    "sources Table 4-a.1 names, fitted their own tap-water data of the <<Dn:g>> m nozzle column (at 16 °C, not corrected here) with "
+    "$k_La$ = <<q0:g>> $u_G^{<<q1:g>>}$, $u_G$ in cm/s. Against that fit Akita-Yoshida gives <<qa:.2f>> to <<qb:.2f>> times "
+    "over <<qu:g>> to <<h0:g>> m/s.",
+    q0=C.dck_b0, q1=C.dck_b1, qa=M["dck_min_ratio"], qb=M["dck_max_ratio"], qu=DECKWER.uG_lo / 100,
     lo=M["noz_ratio_lo"], hi=M["noz_ratio_hi"], mx=M["noz_max_ratio"], us=M["noz_uG_star"],
     es=M["noz_eps_star"], gap=M["noz_uG_star_root_gap"], g1=M["noz_gap_over_err"], err=K["noz_tap_err"],
     g2=M["noz_gap_lo_over_err"], hl=M["hik_ratio_lo"], hh=M["hik_ratio_hi"], hm=M["hik_max_ratio"],
@@ -894,7 +912,8 @@ say("Over the nozzle window at 0.2 m the local exponent of Akita-Yoshida falls f
     "<<d:.3f>> above the nozzle row's <<n:g>> and outside the printed range <<lo:g>> to <<hi:g>>. "
     "Hikita's exponent is <<h:g>> and Nakanoh-Yoshida's <<y:g>> by construction (structural). The printed "
     "body supports $n$ near 0.8 for the $b\\,u_G^n$ rows it fitted; Akita-Yoshida, the correlation it recommends, "
-    "has no single exponent and averages <<s:.2f>> over the same window.",
+    "has no single exponent and averages <<s:.2f>> over the same window. The fit of Deckwer et al. (1974) to their "
+    "own data of the nozzle column (R2) has an exponent of <<q:g>>, close to that average.", q=C.dck_b1,
     a=M["e6_noz_lo"], b=M["e6_noz_hi"], c=M["uG_e6_eq_0p8"], s=M["secant_exp_noz_window"],
     d=M["secant_minus_n_noz"], n=K["noz_tap_n"], lo=K["n_min_kastanek"], hi=K["n_max_kastanek"],
     h=round(K["hik_e1"] - 1, 2), y=K["ny_fr_exp"])
@@ -1083,8 +1102,7 @@ say("**Conservative.** At the test diameter <<Dt:g>> m, Akita-Yoshida lies below
     "$D$ = <<dc:.3f>> m, beyond Hikita's own diameters, and <<r3:.2f>> at <<a1:g>> m. These are "
     "gaps to three fits at the diameters named, not a lower bound on $k_La$. Directly after its recommendation the "
     "review adds that Mangartz and Pilhofer (1981) report values about 50 % of those predicted from Akita-Yoshida "
-    "(p. 366). In Figure 6-a.2, <<nb:d>> of the <<n2:d>> measured points lie below the Akita-Yoshida line (R5), and "
-    "Fair's equation, in the page's own evaluation, gives <<fr:.2f>> times Akita-Yoshida at T (R1).\n\n"
+    "(p. 366). In Figure 6-a.2, <<nb:d>> of the <<n2:d>> measured points lie below the Akita-Yoshida line (R5).\n\n"
     "**Exponent.** The fitted rows carry $n$ = <<nlo:g>> to <<nhi:g>>; Akita-Yoshida does not: its local exponent runs "
     "from <<ea:.2f>> to <<eb:.2f>> over the same window.\n\n"
     "**Liquid velocity.** Figure 6-a.1, taken outside the basis of the nozzle row, does not support \"an influence of $u_L$ on $k_La$ can be "
@@ -1100,7 +1118,7 @@ say("**Conservative.** At the test diameter <<Dt:g>> m, Akita-Yoshida lies below
     c=M["r1_n_above"], N=int(K["noz_tap_N"]), err=K["noz_tap_err"], g1=1 - M["noz_max_ratio"],
     g2=1 - M["noz_ratio_lo"], r1=M["noz_gap_over_err"], r2=M["noz_gap_lo_over_err"],
     h1=1 - M["hik_max_ratio"], h2=1 - M["hik_ratio_hi"], ea=M["e6_noz_lo"], eb=M["e6_noz_hi"],
-    nb=M["f2_n"] - M["f2_n_above"], n2=M["f2_n"], fr=M["ratio_fair_over_ay_T"],
+    nb=M["f2_n"] - M["f2_n_above"], n2=M["f2_n"],
     dp=M["ul_pair_kla_excess"], t=M["ul_pair_t"], np=M["ul_pair_n"], t2=M["ul_le08_diff_t"],
     t3=M["ul_nofirst_diff_t"], n=M["f1_n"], ga=M["f1_geo_ay"], na=M["f1_n_above_ay"],
     de=M["ul_pair_kla_excess"] / (K["noz_tap_err"] / 100), Dt=D_T, Dn=K["noz_D"], dc=M["hik_cross_D"],
@@ -1145,7 +1163,9 @@ say("**Diameters.** R1 sets the correlations against Akita-Yoshida at the test d
     "closes at $D$ = <<dc:.3f>> m, and at <<a1:g>> m, the largest diameter Akita-Yoshida states, it is up to "
     "<<r3:.2f>> times Hikita. Read the factors above at the diameter of the column in hand, up to <<dr:g>> m. For its "
     "wider columns (1 and 5.5 m) the review evaluates Akita-Yoshida with $D$ = <<dr:g>> m, as proposed by Kataoka et al. "
-    "(1979), because $k_La$ does not depend on the diameter there (p. 366); without that rule the correlation gives "
+    "(1979), because $k_La$ does not depend on the diameter there (p. 366). Elsewhere it "
+    "calls the effect of the diameter insignificant from 0.15 m on for less viscous liquids (p. 354); the $D^{0.17}$ is that of "
+    "Akita-Yoshida. Without that rule the correlation gives "
     "<<w:pct0>> more at <<dw:g>> m.\n\n"
     "**Liquid flow.** The review states that most reported data show no effect of the liquid flow rate on $k_La$ when "
     "the raw data are evaluated with realistic models (p. 368), and that a dependence others reported came from assuming "
@@ -1216,7 +1236,7 @@ def register(M):
 
 
 register(M)
-for literal, name in (("0.52", "noz_ratio_lo"), ("0.73", "noz_max_ratio"), ("0.90", "secant_exp_noz_window"),
+for literal, name in (("0.52", "noz_ratio_lo"), ("0.73", "noz_max_ratio"),
                       ("25 %", "ul_pair_kla_excess")):   # the numbers of the opening
     claims.says(literal, name)
 
@@ -1270,6 +1290,8 @@ DEFECTS = [mistyped(k) for k in K if k not in UNUSED | NONBINDING | {"hik_e1"}] 
     ("E1 Froude group without the root", K, replace(C, ay_fr_root=False)),
     ("E4 Froude group as printed, uG/(gD)", K, replace(C, ny_fr_root=False)),
     ("bubble size of eq. 3.2 x 1.1", K, replace(C, dvs_factor=1.1)),
+    ("prefactor of Deckwer's own fit x 1.05", K, replace(C, dck_b0=1.05 * C.dck_b0)),
+    ("exponent of Deckwer's own fit x 1.05", K, replace(C, dck_b1=1.05 * C.dck_b1)),
     ("test diameter 0.15 -> 0.16 m", K, replace(C, D_T=0.16)),
     ("test velocity 0.05 -> 0.055 m/s", K, replace(C, uG_T=0.055)),
     fig_change("f6a1", 0, "kLa_1_s", 1.05), fig_change("f6a1", 10, "uG_m_s", 1.05),

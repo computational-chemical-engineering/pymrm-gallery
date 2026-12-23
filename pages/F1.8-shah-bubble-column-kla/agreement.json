@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -135,6 +135,16 @@
     "noz_gap_lo_over_err": {
       "kind": "value",
       "value": 2.7241529700779634,
+      "rtol": 1e-06
+    },
+    "dck_max_ratio": {
+      "kind": "value",
+      "value": 0.8572655121486585,
+      "rtol": 1e-06
+    },
+    "dck_min_ratio": {
+      "kind": "value",
+      "value": 0.7302792373973638,
       "rtol": 1e-06
     },
     "hik_max_ratio": {
@@ -757,9 +767,6 @@
     "noz_max_ratio": [
       "0.73"
     ],
-    "secant_exp_noz_window": [
-      "0.90"
-    ],
     "ul_pair_kla_excess": [
       "25 %"
     ]
@@ -1170,6 +1177,47 @@
       "water sigma x 1.05",
       "water DL x 1.05",
       "E1 Froude group without the root"
+    ],
+    "dck_max_ratio": [
+      "ay_C 0.2 -> 0.22",
+      "ay_holdup_power 4 -> 4.4",
+      "ay_a_Bo 1/8 -> 0.1375",
+      "ay_b_Ga 1/12 -> 0.0916667",
+      "ay_c2 0.6 -> 0.66",
+      "ay_sc_exp 0.5 -> 0.55",
+      "ay_p_Bo 0.62 -> 0.682",
+      "ay_q_Ga 0.31 -> 0.341",
+      "ay_eps_exp 1.1 -> 1.21",
+      "noz_D 0.2 -> 0.22",
+      "gravity 9.81 -> 9.7",
+      "water rho x 1.02",
+      "water mu x 1.05",
+      "water sigma x 1.05",
+      "water DL x 1.05",
+      "E1 Froude group without the root",
+      "prefactor of Deckwer's own fit x 1.05",
+      "exponent of Deckwer's own fit x 1.05"
+    ],
+    "dck_min_ratio": [
+      "ay_C 0.2 -> 0.22",
+      "ay_holdup_power 4 -> 4.4",
+      "ay_a_Bo 1/8 -> 0.1375",
+      "ay_b_Ga 1/12 -> 0.0916667",
+      "ay_c2 0.6 -> 0.66",
+      "ay_sc_exp 0.5 -> 0.55",
+      "ay_p_Bo 0.62 -> 0.682",
+      "ay_q_Ga 0.31 -> 0.341",
+      "ay_eps_exp 1.1 -> 1.21",
+      "noz_tap_uG_max 0.08 -> 0.088",
+      "noz_D 0.2 -> 0.22",
+      "gravity 9.81 -> 9.7",
+      "water rho x 1.02",
+      "water mu x 1.05",
+      "water sigma x 1.05",
+      "water DL x 1.05",
+      "E1 Froude group without the root",
+      "prefactor of Deckwer's own fit x 1.05",
+      "exponent of Deckwer's own fit x 1.05"
     ],
     "hik_max_ratio": [
       "ay_C 0.2 -> 0.22",
@@ -2066,8 +2114,8 @@
     ]
   },
   "rows": {
-    "defined": 77,
-    "recorded": 77
+    "defined": 79,
+    "recorded": 79
   },
   "rows_nan": {
     "hik_uG_star": [
