@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Richardson-Zaki: the exponent, the wall term, and what the paper's own tables say about both"
-# description: "u/u_t = eps^n is quoted everywhere; the 1954 paper it comes from is a data paper that prints its measured exponents, two wall laws, and a piecewise n(Re, d/D) fitted to them. This page transcribes eight tables off 600 dpi renders, quantifies the correlation as the fit residual it is, decides between the two wall laws on the authors' own numbers, and puts the flux function into a pymrm conservation law."
+# description: "Richardson and Zaki's law V_c = V_i eps^n reproduces the slopes the authors measured to about 1 %, which is a fit residual. This page transcribes the eight tables of the 1954 paper, sets each expression for n(Re, d/D) beside a constant, shows that the authors' own tables cannot decide between the two wall laws (V_i = V_0 or log V_0 = log V_i + d/D), and puts the flux function into a pymrm conservation law."
 # categories: [sec:A, struct:S1, tier:T0, data:tier2, phase:liquid-solid]
 # date: 2026-08-02
 # ---
@@ -26,19 +26,28 @@
 #
 # **Catalog ID:** `A1.5` · **Structures:** `S1` · **Tier:** T0 · **Data tier:** 2 (printed tables of the authors' own measurements)
 #
-# Everybody quotes it as
+# **Richardson and Zaki's law $V_c = V_i\,\varepsilon^{\,n}$ gives the settling or
+# fluidising velocity $V_c$ of uniform spheres at voidage $\varepsilon$; with $n$ from
+# the Reynolds number and the ratio $d/D$ of particle to tube diameter it reproduces the
+# 58 slopes $n$ they measured outside two oils to 1.2 % on average. That is a fit
+# residual, because the law was fitted to these slopes, and it beats a constant $n$ by
+# a wide margin only for $1 < Re < 200$ (2.1 % against 15.8 % rms; 0.95 % against
+# 3.07 % below $Re = 0.2$). The authors set $V_i$ equal to the terminal velocity $V_0$
+# in sedimentation, and $\log V_i = \log V_0 - d/D$ in fluidisation. Their
+# sedimentation tables do not decide between the two: the wall coefficient is -0.24
+# when the line is forced through the calculated $V_0$, and +0.93 when that $V_0$ may
+# be off by a constant factor. Use the wall term for fluidised spheres only, because
+# for the paper's six non-spherical particles it makes $V_i$ worse.**
 #
-# $$\frac{u}{u_t} = \varepsilon^{\,n}.$$
-#
-# The paper does not write that. It writes
+# The law is usually quoted as $u/u_t = \varepsilon^{\,n}$. The paper writes
+# $V_c/V_i = \varepsilon^n$ (eq. 29), with $V_i$ the intercept at $\varepsilon = 1$ of
 #
 # $$\log V_c = n \log \varepsilon + \log V_i \tag{28}$$
 #
-# with $V_i$ the intercept at $\varepsilon = 1$, and then spends four pages
-# establishing that **$V_i$ is not $V_0$**. In sedimentation it is
-# ($V_i = V_0$, eq. 40); in fluidisation it is not
-# ($\log V_0 = \log V_i + d/D$, eq. 41). The famous form is the paper's
-# sedimentation special case with the wall term dropped.
+# and it prints the quoted form itself, $V_c = V_0\,\varepsilon^{4\cdot65}$, for
+# viscous sedimentation at $d/D = 0$ (page S98). In sedimentation it takes
+# $V_i = V_0$ (eq. 40), in fluidisation $\log V_0 = \log V_i + d/D$ (eq. 41). What is
+# lost in quotation is that wall term.
 #
 # Richardson and Zaki (1954) is a **data paper**. It prints:
 #
@@ -60,19 +69,18 @@
 # 2. Measures the correlation against the **measured exponents** it was fitted
 #    to, and labels that a **fit residual, not a prediction**, with a null
 #    baseline beside it in every Reynolds window.
-# 3. Tests the two wall laws, eq. (40) and eq. (41), against the intercept columns
-#    of the same tables, the one comparison on this page that is genuinely
-#    two-sided, because each law is falsifiable on the data set the other was
-#    fitted to.
+# 3. Fits the coefficient of $d/D$ in the two wall laws, eq. (40) and eq. (41), to the
+#    intercept columns of the same tables, and shows how far the answer depends on
+#    where the line is taken to start.
 # 4. Closes the internal identities the correlation must satisfy, including the
 #    one that could have failed and does not: eq. (39) at $Re = 500$ against the
 #    separately-stated eq. (34).
 # 5. Puts $f(\phi) = V_0\,\phi\,(1-\phi)^n$ into a **pymrm** conservation law and
 #    shows what that solve does and does not test.
 #
-# **What this page does not do.** It does not digitise a single figure. It makes
-# no claim about any curve in Figs. 5-24, and nothing here rests on a coordinate
-# read off a plot.
+# **What this page does not do.** It does not digitise a single figure, and no number
+# here is a coordinate read off a plot. Two figures are described in words: Fig. 16
+# (where the points leave the straight line) and Fig. 20 (whose scale hides a wall term).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -103,6 +111,9 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # matplotlib, pyyaml) are installed here with subprocess, not %pip. The
 # correlation is algebra; the only pymrm operator is construct_div, in the
 # batch-settling section.
+import re
+from fractions import Fraction
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -407,7 +418,7 @@ print(f"Tables I + II  : {len(sed):3d} (run, tube) rows, "
       f"{sed.groupby(['particle','liquid','d_cm']).ngroups} particle/liquid groups, "
       f"Re {sed.Re_printed.min():.2e} to {sed.Re_printed.max():.2f}")
 print(f"Tables III + IV: {len(flu):3d} (run, column) rows, "
-      f"{flu.groupby(['particle','liquid']).ngroups} particle/liquid groups, "
+      f"{flu.groupby(['particle','liquid','d_cm']).ngroups} particle/liquid groups, "
       f"Re {flu.Re_printed.min():.2f} to {flu.Re_printed.max():.0f}")
 print(f"Tables VI + VII: {n0t.n0_printed.notna().sum()} n0 values, "
       f"{n0t.slope_n_vs_dD_printed.notna().sum()} slope values")
@@ -647,7 +658,7 @@ def build_A(sed, flu):
     for _, r in flu.iterrows():
         parts.append(dict(source=f"Table {r.table}", kind="fluidisation",
                           label=f"{r.particle} in {r.liquid}, D = {r.column_in} in",
-                          group=f"{r.particle}|{r.liquid}",
+                          group=f"{r.particle}|{r.liquid}|{r.d_cm}",
                           Re=r.Re_printed, dD=r.d_over_D_printed, n_meas=r.slope_n, is_oil=int(r.is_oil),
                           rho_s=r.rho_s_g_cm3, rho=r.rho_g_cm3, mu=r.mu_cP, flag=r.flag))
     return pd.DataFrame(parts)
@@ -702,9 +713,9 @@ def section2_metrics(A):
 
 A = score_A(build_A(sed, flu))
 keep, oil = A[A.is_oil == 0], A[A.is_oil == 1]
-print(f"{len(A)} comparisons: {len(keep)} in water or glycerol-water, {len(oil)} in the two oils.\n")
+print(f"{len(A)} comparisons: {len(keep)} outside the two oils, {len(oil)} in the two oils.\n")
 summary = []
-for name, g in [(f"all {len(A)}", A), ("water / glycerol-water", keep), ("the two oils", oil)]:
+for name, g in [(f"all {len(A)}", A), ("not in oil", keep), ("the two oils", oil)]:
     summary.append([name, len(g), f"{g.dev.abs().mean():.2f}", f"{rms_pct(g.dev):.2f}",
                     f"{g.dev.abs().max():.2f}"])
 print(pd.DataFrame(summary, columns=["subset", "rows", "mean |dev| %", "rms %", "max |dev| %"]).to_string(index=False))
@@ -891,19 +902,22 @@ display(Markdown(
     f"$-0.03$ from a constant**, not that eq. (37) is worse than a constant."))
 
 # %%
-# The rows the authors exclude - and the confound that makes their reason untestable.
+# The rows the authors exclude, and what the tables say about the reason they give.
 def oil_metrics(A, edges=EDGES, dD_limit=0.04):
     """Rows above the paper's stated d/D limit, and which of them are oil rows."""
     keep, oil = A[A.is_oil == 0], A[A.is_oil == 1]
     win = A[(A.Re > edges[1]) & (A.Re <= edges[2])]
+    steel = oil[(oil.dD > dD_limit) & oil.label.str.contains("bearing", case=False)]
     return dict(oil_highdD_max_pct=oil[oil.dD > dD_limit].dev.abs().max(),
+                oil_highdD_steel_rows=len(steel), oil_highdD_steel_max_pct=steel.dev.abs().max(),
+                oil_lowdD_max_pct=oil[oil.dD <= dD_limit].dev.abs().max(),
                 oil_lowdD_mean_pct=mean_or_nan(oil[oil.dD <= dD_limit].dev.abs()),
                 nonoil_highdD_in_eq38_window=len(win[(win.dD > dD_limit) & (win.is_oil == 0)]))
 
 
 tab = []
-for nm, g in [("water / glycerol-water, d/D <= 0.04", keep[keep.dD <= 0.04]),
-              ("water / glycerol-water, d/D >  0.04", keep[keep.dD >  0.04]),
+for nm, g in [("not in oil, d/D <= 0.04",                keep[keep.dD <= 0.04]),
+              ("not in oil, d/D >  0.04",                keep[keep.dD >  0.04]),
               ("oil, d/D <= 0.04",                    oil[oil.dD <= 0.04]),
               ("oil, d/D >  0.04",                    oil[oil.dD >  0.04])]:
     tab.append([nm, len(g), f"{g.dev.abs().mean():.2f}", f"{g.dev.abs().max():.2f}"])
@@ -911,6 +925,8 @@ print(pd.DataFrame(tab, columns=["subset", "rows", "mean |dev| %", "max |dev| %"
 
 win = A[(A.Re > 1) & (A.Re <= 200)]
 hi  = win[win.dD > 0.04]
+hi_steel = hi[hi.label.str.contains("bearing", case=False)]
+hi_glass = hi[hi.label.str.contains("glass", case=False)]
 print(f"\nInside the eq. (38) window ({len(win)} rows), the rows above the stated d/D limit of 4e-2:")
 print(hi[["label", "Re", "dD", "n_meas", "n_pred", "dev", "is_oil"]].to_string(index=False))
 print(f"\nALL {len(hi)} of them are oil rows, and there are {len(win[(win.dD > 0.04) & (win.is_oil == 0)])} "
@@ -919,25 +935,31 @@ Mo = oil_metrics(A)
 claims.value("oil_highdD_max_pct", Mo["oil_highdD_max_pct"])
 claims.value("oil_lowdD_mean_pct", Mo["oil_lowdD_mean_pct"])
 claims.exact("nonoil_highdD_in_eq38_window", Mo["nonoil_highdD_in_eq38_window"])
+claims.exact("oil_highdD_steel_rows", Mo["oil_highdD_steel_rows"])
+claims.value("oil_highdD_steel_max_pct", Mo["oil_highdD_steel_max_pct"])
+claims.value("oil_lowdD_max_pct", Mo["oil_lowdD_max_pct"])
 
 # %%
 display(Markdown(
-    f"The authors' own excluded rows behave exactly as they say: in the two oils "
-    f"at $d/D > 0.04$ the correlation is out by a mean "
+    f"In oil R.O. I at $d/D > 0.04$ the correlation is out by a mean "
     f"**{oil[oil.dD > 0.04].dev.abs().mean():.1f} %** and a worst "
     f"**{oil[oil.dD > 0.04].dev.abs().max():.1f} %**, against "
     f"**{oil[oil.dD <= 0.04].dev.abs().mean():.2f} %** for the oil rows *below* "
     f"$d/D = 0.04$ and **{keep.dev.abs().mean():.2f} %** for everything not "
-    f"in oil. Finding that is not a result, the paper predicts it.\n\n"
-    f"**What is a result is that the paper's explanation cannot be tested on "
-    f"this data set.** Two candidate causes are perfectly confounded. Inside the "
-    f"eq. (38) window every one of the "
-    f"{len(hi)} rows above the paper's own stated $d/D$ limit of "
-    f"$4\\times10^{{-2}}$ is an oil row, and there are no non-oil rows there at "
-    f"all. So 'the oil flocculated the spheres' and 'the correlation was never "
-    f"claimed above $d/D = 0.04$' predict the same {len(hi)} failures, and nothing "
-    f"in Tables I-VIII separates them. The paper asserts the first; this page "
-    f"reports that the tables support neither over the other."))
+    f"in oil. The authors set these rows aside: the oil \"caused the smaller glass spheres to "
+    f"agglomerate into flocs and to adhere to the tube walls\" (page S95).\n\n"
+    f"**That explanation does not cover these rows.** It is about small glass spheres. "
+    f"Of the {len(hi)} failing rows, {len(hi_steel)} are 1/8 in. **steel** ball bearings "
+    f"({' and '.join(f'{v:+.1f} %' for v in hi_steel.dev)}), as far out as the glass rows "
+    f"({' and '.join(f'{v:+.1f} %' for v in hi_glass.dev)}), and that glass, "
+    f"{flu[flu.is_oil.eq(1) & flu.particle.eq('Glass spheres')].d_cm.max():.2f} cm in diameter, is the largest "
+    f"in the tables. The {int((oil.dD <= 0.04).sum())} rows of lead shot in the two oils at "
+    f"$d/D \\le 0.04$ fit within {oil[oil.dD <= 0.04].dev.abs().max():.1f} %. What all "
+    f"{len(hi)} failures share is that they lie above the authors' own limit $d/D = 0.04$, "
+    f"and that is the simpler reading. It is not proved: there are "
+    f"{len(win[(win.dD > 0.04) & (win.is_oil == 0)])} non-oil rows above 0.04 in this $Re$ window, "
+    f"so an effect of oil that acts only at high $d/D$ is not excluded."))
+
 
 # %%
 # Does the residual carry structure in a variable the correlation does not contain?
@@ -1020,7 +1042,7 @@ display(Markdown(
     f"would have understated the uncertainty; the clusters are the reason the intervals are wide."))
 
 # %% [markdown]
-# ### 3. The two wall laws, and the one test on this page that is genuinely two-sided
+# ### 3. The two wall laws, and why the tables do not decide between them
 #
 # Equations (40) and (41) are the same statement with a different coefficient:
 #
@@ -1029,26 +1051,29 @@ display(Markdown(
 #
 # Both sides of that are printed: the intercept column *is* $\log_{10} V_i$, and
 # $\log_{10} V_0$ and $d/D$ are their own columns. So $\alpha$ can be fitted, once
-# on the sedimentation tables and once on the fluidisation tables, and each fit is
-# a falsification test of the law the authors applied to the *other* data set.
-# **Neither law can be right on both sets**: that is the whole content of the two
-# equations, so this test has a real chance of embarrassing the paper.
+# on the sedimentation tables and once on the fluidisation tables.
 #
-# The clusters matter here more than anywhere else on the page: a particle/liquid
-# group contributes two or three rows that share one $V_0$, so their residuals move
-# together. The interval below is a cluster bootstrap over groups, and the
-# individual-row interval is printed beside it.
+# **What the line is forced through matters.** Written as above, the line starts
+# at the tabulated $\log V_0$. In Table I that $V_0$ is a Stokes value computed from
+# $d^2$ and the viscosity, so an error in either shifts $y = \log_{10} V_0 -
+# \log_{10} V_i$ by a constant, and for fluidisation the paper itself says only
+# that its lines start at "approximately $\log V_0$" (page S95). Each data set is
+# therefore fitted three ways:
 #
-# **First, though: which rows can fail?** The quantity the fit sees is one number
-# per row, $y = \log_{10} V_0 - \log_{10} V_i$. If a table's intercept column
-# simply *is* its $\log_{10} V_0$ column, then $y \equiv 0$ on every row of it,
-# those rows vote for $\alpha = 0$ whatever the wall is doing, and they cannot
-# detect a wall effect of **any** size, while still counting as data and
-# narrowing the interval. That is exactly what Table II turns out to be, and the
-# rows it supplies are counted below. The check that cannot fail, found inside the
-# page's strongest result. So the headline sedimentation fit is made on the rows
-# that can fail, the pooled fit is printed beside it, and the difference is stated
-# rather than averaged away.
+# - through the origin, one parameter $\alpha$;
+# - with one free offset $b$ common to all rows, $y = \alpha\,d/D + b$;
+# - for Table I also with an offset per particle, so that only the differences
+#   between tubes count.
+#
+# The clusters matter: a particle/liquid group contributes two or three rows that
+# share one $V_0$, so their residuals move together. Every interval is a cluster
+# bootstrap over groups.
+#
+# **Which rows can show a wall effect at all?** If a table's intercept column
+# simply *is* its $\log_{10} V_0$ column, then $y \equiv 0$ on every row of it, and
+# those rows vote for $\alpha = 0$ whatever the wall is doing. That is what Table II
+# turns out to be, and the rows it supplies are counted below. So the
+# sedimentation fit is made on Table I, and the pooled fit is printed beside it.
 
 # %%
 def alpha_fit(df):
@@ -1073,14 +1098,45 @@ def alpha_ci(df, gcol, rng, nboot=NBOOT):
     return np.percentile(out, [2.5, 97.5])
 
 
-def wall_study(sed, flu, rng, cluster="grp"):
-    """Every wall-law fit of section 3: the headline fits, the checks that could have
-    made the contrast an artefact, and the paired form. ``cluster="row"`` is a defect:
+def offset_fit(df, gcol=None, rng=None, nboot=NBOOT, within=None):
+    """Fit y = alpha d/D + b. ``within=None``: one offset b common to all rows;
+    ``within="grp"``: an offset per group, which leaves the differences inside it.
+    Returns alpha, b (nan for offsets per group), the rms residual in decades and the
+    95 % interval of alpha from resampling whole groups ``gcol`` (skipped if None)."""
+    x = df.d_over_D_printed
+    y = df.log10_V0_printed - df.intercept_log10_Vc_at_eps1
+    if within is not None:
+        x, y = x - x.groupby(df[within]).transform("mean"), y - y.groupby(df[within]).transform("mean")
+    x, y = x.values, y.values
+    free = within is None                       # is the common offset still to be eliminated?
+
+    def slope(n, sx, sy, sxx, sxy):
+        return (sxy - sx * sy / n) / (sxx - sx * sx / n) if free else sxy / sxx
+
+    alpha = float(slope(len(x), x.sum(), y.sum(), (x * x).sum(), (x * y).sum()))
+    b = float((y - alpha * x).mean()) if free else float("nan")
+    rms = float(np.sqrt(((y - alpha * x - (b if free else 0.0))**2).mean()))
+    ci = np.array([np.nan, np.nan])
+    if gcol is not None:
+        S = pd.DataFrame(dict(n=1.0, x=x, y=y, xx=x * x, xy=x * y)).groupby(df[gcol].values).sum()
+        S = S[S.xx > 1e-12]                     # a group with one row has no difference to offer
+        pick = rng.integers(0, len(S), size=(nboot, len(S)))
+        ci = np.percentile(slope(*[S[c].values[pick].sum(axis=1) for c in S]), [2.5, 97.5])
+    return alpha, b, rms, ci
+
+
+def rms_dec(v):
+    return float(np.sqrt((np.asarray(v, float)**2).mean()))
+
+
+def wall_study(sed, flu, rng, cluster="grp", seed_offset=20261222):
+    """Every wall-law fit of section 3: through the origin, with a free offset, on the
+    common d/D range and on the two halves of it. ``cluster="row"`` is a defect:
     each row its own cluster, so the intervals ignore that rows of one group share a V0."""
     sed_fit = sed[~sed.flag.str.contains("without_minus")].copy()
     sed_fit["grp"] = sed_fit.particle + "|" + sed_fit.liquid + "|" + sed_fit.d_cm.astype(str)
     sed_fit["y"] = sed_fit.log10_V0_printed - sed_fit.intercept_log10_Vc_at_eps1
-    flu_fit = flu.copy(); flu_fit["grp"] = flu_fit.particle + "|" + flu_fit.liquid
+    flu_fit = flu.copy(); flu_fit["grp"] = flu_fit.particle + "|" + flu_fit.liquid + "|" + flu_fit.d_cm.astype(str)
     flu_fit["y"] = flu_fit.log10_V0_printed - flu_fit.intercept_log10_Vc_at_eps1
     for d in (sed_fit, flu_fit):
         d["row"] = np.arange(len(d))
@@ -1089,7 +1145,7 @@ def wall_study(sed, flu, rng, cluster="grp"):
     flu_nooil = flu_fit[flu_fit.is_oil == 0]
     D = dict(sed_fit=sed_fit, flu_fit=flu_fit, tI=tI, tII=tII, flu_nooil=flu_nooil, gc=gc)
 
-    # headline fits, one cluster interval each, in a fixed order (the bootstrap stream)
+    # through-origin fits, one cluster interval each, in a fixed order (the bootstrap stream)
     fits = {}
     for key, d in [("tI", tI), ("tII", tII), ("sed", sed_fit), ("flu", flu_fit), ("fno", flu_nooil)]:
         fits[key] = (alpha_fit(d), alpha_ci(d, gc, rng))
@@ -1100,7 +1156,7 @@ def wall_study(sed, flu, rng, cluster="grp"):
     nb = (x1[pick] * y1[pick]).sum(axis=1) / (x1[pick] ** 2).sum(axis=1)
     D["ci_naive"] = np.percentile(nb, [2.5, 97.5])
 
-    # run 12, the sign-corrupted cell (a Table II row, so not in the headline fit)
+    # run 12, the sign-corrupted cell (a Table II row, so not in the Table I fit)
     sed_all = sed.copy(); sed_all["grp"] = sed_all.particle + "|" + sed_all.liquid + "|" + sed_all.d_cm.astype(str)
     sed_sgn = sed_all.copy()
     m12 = sed_sgn.flag.str.contains("without_minus")
@@ -1124,7 +1180,17 @@ def wall_study(sed, flu, rng, cluster="grp"):
     D["split"] = {"lo": (alpha_fit(f_lo_), alpha_ci(f_lo_, gc, rng)),
                   "hi": (alpha_fit(f_hi_), alpha_ci(f_hi_, gc, rng))}
 
+    # the same rows with the start of the line left free (own generator: the page's
+    # stream stays in cell order)
+    rng_o = np.random.default_rng(seed_offset)
+    D["offset"] = {"tI": offset_fit(tI, gc, rng_o), "tI_own": offset_fit(tI, gc, rng_o, within="grp"),
+                   "flu": offset_fit(flu_fit, gc, rng_o), "fov": offset_fit(f_ov, gc, rng_o)}
+    a_split = np.where(flu_fit.d_over_D_printed < SPLIT, D["split"]["lo"][0], D["split"]["hi"][0])
+    dD_span = tI.groupby("grp").d_over_D_printed.agg(np.ptp)   # what alpha = 1 predicts between tubes
+    D["dD_span"] = dD_span
+
     zero_y = np.abs(tII.y.values)
+    oI, oO, oF, oC = (D["offset"][k_] for k_ in ("tI", "tI_own", "flu", "fov"))
     ci = {k: v[1] for k, v in fits.items()}
     metrics = dict(
         wall_alpha_sed_tableI=fits["tI"][0], wall_alpha_sed_tableI_ci_lo=ci["tI"][0],
@@ -1148,10 +1214,19 @@ def wall_study(sed, flu, rng, cluster="grp"):
         wall_tableI_ci_width_ratio=float(np.ptp(ci["tI"]) / np.ptp(D["ci_naive"])),
         wall_pooled_ci_narrowing=float(np.ptp(ci["tI"]) / np.ptp(ci["sed"])),
         wall_alpha_flu_split_factor=D["split"]["lo"][0] / D["split"]["hi"][0],
-        # the verdicts, as distances of the relevant interval end from the excluded value
-        wall_tableI_gap_to_one=1.0 - ci["tI"][1],
-        wall_flu_gap_to_zero=ci["flu"][0],
-        wall_flu_common_gap_to_one=D["common"]["fov"][1][0] - 1.0,
+        # the start of the line left free
+        wall_tableI_offset_alpha=oI[0], wall_tableI_offset_ci_lo=oI[3][0], wall_tableI_offset_ci_hi=oI[3][1],
+        wall_tableI_offset_b=oI[1], wall_tableI_offset_d_pct=100.0 * (10**(abs(oI[1]) / 2.0) - 1.0),
+        wall_tableI_rms_origin=rms_dec(tI.y - fits["tI"][0] * tI.d_over_D_printed),
+        wall_tableI_rms_offset=oI[2],
+        wall_tableI_own_alpha=oO[0], wall_tableI_own_ci_lo=oO[3][0], wall_tableI_own_ci_hi=oO[3][1],
+        wall_tableI_tube_span_max=float(dD_span.max()),
+        wall_flu_offset_alpha=oF[0], wall_flu_offset_ci_lo=oF[3][0], wall_flu_offset_ci_hi=oF[3][1],
+        wall_flu_common_offset_alpha=oC[0], wall_flu_common_offset_ci_lo=oC[3][0],
+        wall_flu_offset_b=oF[1], wall_flu_rms_offset=oF[2],
+        wall_flu_rms_split=rms_dec(flu_fit.y - a_split * flu_fit.d_over_D_printed),
+        wall_flu_rms_eq41=rms_dec(flu_fit.y - flu_fit.d_over_D_printed),
+        wall_flu_rms_eq40=rms_dec(flu_fit.y),
     )
     D["metrics"] = metrics; D["zero_y"] = zero_y
     return D
@@ -1182,7 +1257,7 @@ print(f"  -> {len(tII_all)} rows over {tII_all.groupby(['particle','liquid','d_c
       f"row that differs is run 12, whose 0.45 is the group's -0.457 with the minus sign lost - which is "
       f"itself evidence that the column is a copy, not a measurement.")
 
-out = [["sedimentation, TABLE I ONLY  <- headline", len(tI), tI.grp.nunique(), f"{a_tI:+.3f}",
+out = [["sedimentation, Table I only", len(tI), tI.grp.nunique(), f"{a_tI:+.3f}",
         f"[{ci_tI[0]:+.3f}, {ci_tI[1]:+.3f}]"],
        ["sedimentation, Table II only (y == 0)", len(tII), tII.grp.nunique(), f"{a_tII:+.3f}",
         f"[{ci_tII[0]:+.3f}, {ci_tII[1]:+.3f}]"],
@@ -1195,8 +1270,7 @@ out = [["sedimentation, TABLE I ONLY  <- headline", len(tI), tI.grp.nunique(), f
 print("\n" + pd.DataFrame(out, columns=["data set", "rows", "groups", "fitted alpha",
                                         "cluster 95 % CI"]).to_string(index=False))
 print(f"\nThe pooled interval is {W['metrics']['wall_pooled_ci_narrowing']:.1f}x NARROWER than the Table I "
-      f"interval, on data of which {int((W['zero_y'] <= 5e-4).sum())} of {len(sed_fit)} rows cannot move it.  "
-      f"The headline is the wide one.")
+      f"interval, on data of which {int((W['zero_y'] <= 5e-4).sum())} of {len(sed_fit)} rows cannot move it.")
 print(f"individual-row bootstrap on the Table I alpha: [{ci_naive[0]:+.3f}, {ci_naive[1]:+.3f}] - "
       f"the cluster interval is {W['metrics']['wall_tableI_ci_width_ratio']:.2f}x wider.")
 for nm, d in [("sedimentation Table I", tI), ("sedimentation Table II", tII),
@@ -1206,10 +1280,26 @@ for nm, d in [("sedimentation Table I", tI), ("sedimentation Table II", tII),
     print(f"\n{nm}: rms residual  with eq. (40) [alpha=0] {np.sqrt((r40**2).mean()):.5f} decades"
           f"   with eq. (41) [alpha=1] {np.sqrt((r41**2).mean()):.5f} decades")
 
-# ---------- 2. the two things that could have made the contrast an artefact.
+# ---------- 2. where the line starts, run 12, and the range.
+off = W["offset"]
+print("\nWHERE THE LINE STARTS:  y = alpha d/D (through log V0)  or  y = alpha d/D + b")
+print(pd.DataFrame(
+    [["Table I, through log V0", f"{a_tI:+.3f}", f"[{ci_tI[0]:+.2f}, {ci_tI[1]:+.2f}]", "0 (fixed)",
+      f"{W['metrics']['wall_tableI_rms_origin']:.4f}"]]
+    + [[nm, f"{o[0]:+.3f}", f"[{o[3][0]:+.2f}, {o[3][1]:+.2f}]", b_, f"{o[2]:.4f}"] for nm, o, b_ in
+       [("Table I, one common offset", off["tI"], f"{off['tI'][1]:+.4f}"),
+        ("Table I, an offset per particle", off["tI_own"], "per particle")]]
+    + [["fluidisation, through log V0", f"{a_flu:+.3f}", f"[{ci_flu[0]:+.2f}, {ci_flu[1]:+.2f}]", "0 (fixed)",
+        f"{rms_dec(flu_fit.y - a_flu * flu_fit.d_over_D_printed):.4f}"]]
+    + [[nm, f"{o[0]:+.3f}", f"[{o[3][0]:+.2f}, {o[3][1]:+.2f}]", f"{o[1]:+.4f}", f"{o[2]:.4f}"] for nm, o in
+       [("fluidisation, one common offset", off["flu"]), ("  same, common d/D range", off["fov"])]],
+    columns=["fit", "alpha", "cluster 95 % CI", "offset b, decades", "rms, decades"]).to_string(index=False))
+print(f"between the tubes of one Table I particle alpha = 1 predicts {W['dD_span'].min():.4f} to "
+      f"{W['dD_span'].max():.4f} decades; the intercepts are printed to 0.01 or 0.005.")
+
 a_sed_all, a_sed_sgn = W["a_sed_all"], W["a_sed_sgn"]
 print(f"\nRUN 12, the intercept printed without its minus sign, is a TABLE II row, so it is not in the "
-      f"headline Table I fit ({a_tI:+.3f}) under any handling.  On the POOLED fit:")
+      f"Table I fit ({a_tI:+.3f}) under any handling.  On the POOLED fit:")
 print(f"  excluded (as above)                   alpha = {a_sed:+.3f}")
 print(f"  kept exactly as printed, +0.45        alpha = {a_sed_all:+.3f}   (shift {a_sed_all - a_sed:+.3f})")
 print(f"  minus sign restored, -0.45            alpha = {a_sed_sgn:+.3f}   (shift {a_sed_sgn - a_sed:+.3f})")
@@ -1229,12 +1319,12 @@ print(f"\nON THE COMMON d/D RANGE {lo:.2e} to {hi_:.3f}, WITH INTERVALS:")
 print(pd.DataFrame(rows, columns=["data set", "rows", "fitted alpha", "cluster 95 % CI"]).to_string(index=False))
 SPLIT, f_lo_, f_hi_ = W["SPLIT"], W["f_lo_"], W["f_hi_"]
 (a_flo, ci_flo), (a_fhi, ci_fhi) = W["split"]["lo"], W["split"]["hi"]
-print(f"\nIS THE FLUIDISATION alpha CONSTANT IN d/D, AS EQ. (41)'S LINEAR FORM REQUIRES?")
+print(f"\nTHE FLUIDISATION alpha THROUGH log V0, BELOW AND ABOVE d/D = {SPLIT}:")
 print(pd.DataFrame([[f"d/D < {SPLIT}", len(f_lo_), f"{a_flo:+.3f}", f"[{ci_flo[0]:+.3f}, {ci_flo[1]:+.3f}]"],
                     [f"d/D >= {SPLIT}", len(f_hi_), f"{a_fhi:+.3f}", f"[{ci_fhi[0]:+.3f}, {ci_fhi[1]:+.3f}]"]],
                    columns=["subset", "rows", "fitted alpha", "cluster 95 % CI"]).to_string(index=False))
-print(f"  -> alpha falls by a factor {a_flo/a_fhi:.2f} across the range; a single linear term in d/D "
-      f"cannot do that.")
+print(f"  -> two coefficients through log V0: rms {W['metrics']['wall_flu_rms_split']:.4f} decades; one "
+      f"coefficient and one offset: {W['metrics']['wall_flu_rms_offset']:.4f}. Two parameters each.")
 
 # register the claims of section 3, in the order of the old metrics
 mW = W["metrics"]
@@ -1242,17 +1332,45 @@ AT = 1e-3     # an absolute floor for alphas that are zero or near it
 
 
 # Seed-to-seed spread of each bootstrap statistic at NBOOT resamples: max minus min over
-# the page seed and 12 other seeds (scratch script, not on the page). The tolerance of
-# each is three times that, with a floor of 1e-3 (Table II's ends do not move at all).
+# the page seed and 40 other seeds of wall_study (a fresh Generator for each, the offset
+# fits on their own seed), rounded up in the fourth decimal. The tolerance of each is
+# three times that, with a floor of 1e-3 (Table II's ends do not move at all). Three
+# entries are set a little wider than the 41-seed range.
 WALL_SPREAD = {
-    "wall_alpha_sed_tableI_ci_lo": 0.0161, "wall_alpha_sed_tableI_ci_hi": 0.0026,
-    "wall_alpha_sed_tableII_ci_lo": 0.0, "wall_alpha_sed_tableII_ci_hi": 0.0,
-    "wall_alpha_sed_pooled_ci_lo": 0.0061, "wall_alpha_sed_pooled_ci_hi": 0.0024,
-    "wall_alpha_flu_ci_lo": 0.0016, "wall_alpha_flu_ci_hi": 0.0046,
-    "wall_alpha_sed_common_ci_lo": 0.0088, "wall_alpha_sed_common_ci_hi": 0.0011,
-    "wall_alpha_flu_common_ci_lo": 0.0029, "wall_alpha_flu_common_ci_hi": 0.0515,
-    "wall_tableI_ci_width_ratio": 0.0107, "wall_pooled_ci_narrowing": 0.0702,
+    "wall_alpha_sed_tableI_ci_lo": 0.0185,
+    "wall_alpha_sed_tableI_ci_hi": 0.0032,
+    "wall_alpha_sed_tableII_ci_lo": 0,
+    "wall_alpha_sed_tableII_ci_hi": 0,
+    "wall_alpha_sed_pooled_ci_lo": 0.009,
+    "wall_alpha_sed_pooled_ci_hi": 0.0025,
+    "wall_alpha_flu_ci_lo": 0.0028,
+    "wall_alpha_flu_ci_hi": 0.0059,
+    "wall_alpha_sed_common_ci_lo": 0.0189,
+    "wall_alpha_sed_common_ci_hi": 0.0023,
+    "wall_alpha_flu_common_ci_lo": 0.0075,
+    "wall_alpha_flu_common_ci_hi": 0.0145,
+    "wall_tableI_ci_width_ratio": 0.0124,
+    "wall_pooled_ci_narrowing": 0.0918,
+    "wall_tableI_offset_ci_lo": 0.0167,
+    "wall_tableI_offset_ci_hi": 0.0189,
+    "wall_tableI_own_ci_hi": 0.0091,
+    "wall_flu_offset_ci_lo": 0.0036,
+    "wall_flu_offset_ci_hi": 0.006,
+    "wall_flu_common_offset_ci_lo": 0.0481,
+    "wall_tableI_own_ci_lo": 0,
 }
+
+
+# How far the lower end of the offset interval on the shared d/D range moves with the
+# random stream: the verdict "starts just below 1" must not hang on one seed.
+SPREAD_SEEDS = 40
+fov_lo_seeds = np.array([offset_fit(f_ov, W["gc"], np.random.default_rng(8000 + i))[3][0]
+                         for i in range(SPREAD_SEEDS)])
+print(f"Resampling noise: the tolerance of each bootstrap end is three times its seed-to-seed spread, "
+      f"measured as the range over this run's seed and {SPREAD_SEEDS} other seeds of the same function at "
+      f"{NBOOT} resamples.")
+print(f"The lower end of the offset interval on the shared d/D range is {off['fov'][3][0]:.3f} in this run "
+      f"and {fov_lo_seeds.min():.3f} to {fov_lo_seeds.max():.3f} over {SPREAD_SEEDS} other seeds.")
 
 
 def wall_claim(k, x):
@@ -1260,7 +1378,7 @@ def wall_claim(k, x):
     noise left at NBOOT draws, three times its measured seed-to-seed spread."""
     if k in WALL_SPREAD:
         claims.value(k, x, rtol=0.0, atol=max(3 * WALL_SPREAD[k], 1e-3),
-                     note=f"seed-to-seed spread {WALL_SPREAD[k]:g} at {NBOOT} resamples, "
+                     note=f"seed-to-seed spread {WALL_SPREAD[k]:g} at {NBOOT} resamples (41 seeds), "
                           "tolerance three times that")
     else:
         claims.value(k, x, atol=AT)
@@ -1280,81 +1398,74 @@ for k in ["wall_alpha_fluidisation", "wall_alpha_flu_ci_lo", "wall_alpha_flu_ci_
           "wall_alpha_flu_dD_below_005", "wall_alpha_flu_dD_above_005",
           "wall_tableI_ci_width_ratio", "wall_pooled_ci_narrowing", "wall_alpha_flu_split_factor"]:
     wall_claim(k, mW[k])
-# The verdicts the page draws from the intervals. Each is the distance of the relevant end
-# from the value to be excluded; the floor is far above the seed spread of that end.
-claims.bound("wall_tableI_gap_to_one", mW["wall_tableI_gap_to_one"], min=0.3, basis="chosen",
-             note="Table I's upper end lies below eq. (41)'s alpha = 1 by far more than its "
-                  "seed spread of 0.003")
-claims.bound("wall_flu_gap_to_zero", mW["wall_flu_gap_to_zero"], min=0.3, basis="chosen",
-             note="the fluidisation lower end lies above eq. (40)'s alpha = 0 by far more than "
-                  "its seed spread of 0.002")
-claims.bound("wall_flu_common_gap_to_one", mW["wall_flu_common_gap_to_one"], min=0.1,
-             basis="chosen",
-             note="on the common d/D range the fluidisation lower end lies above 1 by more than "
-                  "ten times its seed spread of 0.003")
+for k in ["wall_tableI_offset_alpha", "wall_tableI_offset_ci_lo", "wall_tableI_offset_ci_hi",
+          "wall_tableI_own_alpha", "wall_tableI_own_ci_lo", "wall_tableI_own_ci_hi",
+          "wall_flu_offset_alpha", "wall_flu_offset_ci_lo", "wall_flu_offset_ci_hi",
+          "wall_flu_common_offset_alpha", "wall_flu_common_offset_ci_lo"]:
+    wall_claim(k, mW[k])
+for k in ["wall_tableI_offset_b", "wall_tableI_offset_d_pct", "wall_tableI_rms_origin", "wall_tableI_rms_offset",
+          "wall_tableI_tube_span_max", "wall_flu_offset_b", "wall_flu_rms_offset", "wall_flu_rms_split",
+          "wall_flu_rms_eq41", "wall_flu_rms_eq40"]:
+    claims.value(k, mW[k])
 
 # %%
 display(Markdown(
-    f"**The tables pick the same two laws the paper does, on the rows that could "
-    f"have said otherwise.**\n\n"
-    f"On the {len(tI)} **Table I** rows $\\alpha = {a_tI:+.3f}$, 95 % CI "
-    f"$[{ci_tI[0]:+.3f}, {ci_tI[1]:+.3f}]$, consistent with eq. (40)'s zero and "
-    f"**excluding eq. (41)'s $\\alpha = 1$**. On the fluidisation tables "
-    f"$\\alpha = {a_flu:+.3f}$, CI $[{ci_flu[0]:+.3f}, {ci_flu[1]:+.3f}]$, "
-    f"consistent with eq. (41)'s one and **excluding zero**. Dropping the oil rows "
-    f"moves it to {a_fno:+.3f}, CI $[{ci_fno[0]:+.3f}, {ci_fno[1]:+.3f}]$, so the "
-    f"verdict is not an artefact of the rows the authors themselves distrust.\n\n"
-    f"**Much of the sedimentation data cannot fail, and that is a finding about the "
-    f"paper, not an embarrassment for the page.** Table II's intercept column "
+    f"**The sedimentation tables cannot decide between eq. (40) and eq. (41).** Forced "
+    f"through $\\log V_0$, the {len(tI)} **Table I** rows give $\\alpha = {a_tI:+.2f}$ "
+    f"$[{ci_tI[0]:+.2f}, {ci_tI[1]:+.2f}]$, which would exclude 1. With one common offset the same "
+    f"rows give $\\alpha = {off['tI'][0]:+.2f}$ $[{off['tI'][3][0]:+.2f}, {off['tI'][3][1]:+.2f}]$, "
+    f"which would exclude 0, with {'half' if 0.45 < off['tI'][2]/mW['wall_tableI_rms_origin'] < 0.6 else 'part of'} "
+    f"the residual ({off['tI'][2]:.4f} against {mW['wall_tableI_rms_origin']:.4f} decades). With an offset "
+    f"per particle they give $\\alpha = {off['tI_own'][0]:+.2f}$ "
+    f"$[{off['tI_own'][3][0]:+.2f}, {off['tI_own'][3][1]:+.2f}]$. The fitted offset is "
+    f"{off['tI'][1]:+.3f} decades in $V_0$. Table I's $V_0$ is a Stokes value, so an error of "
+    f"{mW['wall_tableI_offset_d_pct']:.1f} % in $d$, or of {100*(10**abs(off['tI'][1]) - 1):.1f} % in the "
+    f"viscosity, would produce it. That is a possibility, not a finding: the tables do not say where the "
+    f"offset comes from.\n\n"
+    f"The comparison that needs no $V_0$, one particle in two or three tubes, is below the resolution of "
+    f"the table: $\\alpha = 1$ predicts {W['dD_span'].min():.3f} to {W['dD_span'].max():.3f} decades between "
+    f"tubes, and the intercepts are printed to 0.01 or 0.005. The authors do not argue from these "
+    f"differences either. They rest eq. (40) on Fig. 20, $\\log V_0$ against $\\log V_i$ over "
+    f"{np.ptp(sed.log10_V0_printed):.1f} decades, on which a wall term of this size does not show. **So eq. (40) is the authors' statement, "
+    f"and these tables neither support nor exclude it.**\n\n"
+    f"**Table II carries no information on the question.** Its intercept column "
     f"reproduces its own $\\log_{{10}} V_0$ column on all "
     f"{len(tII_all)} of its rows: the {n_zero_rows} that "
     f"enter the fit agree to $|y| \\le 0.0005$ across two and three tube "
     f"diameters per group, and the one that does not is the one whose minus sign "
-    f"is missing. The authors say as much on reprint page S95 (\"the "
+    f"is missing. The authors write that \"the "
     f"intercepts ... agree with those calculated for the terminal falling "
-    f"velocity ... so that $V_i = V_0$\"), and whether they tabulated the "
+    f"velocity\" (page S95), and whether they tabulated the "
     f"calculated value or measured that exactly cannot be told from the document. "
-    f"Either way those rows carry no information about a wall effect: fitted "
-    f"alone they give $\\alpha = {a_tII:+.3f}$, CI "
+    f"Fitted alone those rows give $\\alpha = {a_tII:+.3f}$ "
     f"$[{ci_tII[0]:+.3f}, {ci_tII[1]:+.3f}]$, an interval "
     f"{np.ptp(ci_tI)/np.ptp(ci_tII):.0f} times narrower than Table I's around a "
     f"number that is zero by construction. Pooling all {len(sed_fit)} rows gives "
-    f"{a_sed:+.3f} $[{ci_sed[0]:+.3f}, {ci_sed[1]:+.3f}]$, the same verdict with "
-    f"an interval {np.ptp(ci_tI)/np.ptp(ci_sed):.0f} times too narrow for the "
-    f"evidence behind it. **The verdict survives the correction; the precision "
-    f"does not, and the wide interval is the one quoted.**\n\n"
-    f"**This is the strongest thing on the page, and it is still not independent "
-    f"evidence.** Equation (41) was read off Fig. 21, and Fig. 21 was plotted "
-    f"from these intercept columns; so the fluidisation $\\alpha$ is a refit, and "
-    f"finding 1 is close to guaranteed. What is *not* guaranteed is the "
-    f"sedimentation number: eq. (40) was justified on a different figure "
-    f"(Fig. 20, $\\log V_0$ against $\\log V_i$, on which a wall term would show "
-    f"as scatter rather than as a slope), and a wall effect of the fluidisation "
-    f"size would have appeared here as $\\alpha \\approx 1$. It does not. **The "
-    f"two data sets disagree about $\\alpha$ by more than either interval is "
-    f"wide, and that disagreement is the paper's physical claim**, the wall "
-    f"drags on the liquid in fluidisation and there is no through-flow to drag "
-    f"on in sedimentation.\n\n"
-    f"**The restricted range does more than qualify the contrast, it rejects "
-    f"eq. (41)'s form.** The fits are through the origin, so the lever arm "
-    f"matters, and the two data sets do not cover the same $d/D$: fluidisation "
-    f"reaches {flu_fit.d_over_D_printed.max():.3f} where sedimentation stops at "
-    f"{sed_fit.d_over_D_printed.max():.3f}. On the range they share the "
-    f"fluidisation $\\alpha$ is {a_fov:+.3f}, CI "
-    f"$[{ci_fov[0]:+.3f}, {ci_fov[1]:+.3f}]$ on {len(f_ov)} rows, an interval "
-    f"that **excludes 1**, against sedimentation's {a_sovI:+.3f} "
-    f"$[{ci_sovI[0]:+.3f}, {ci_sovI[1]:+.3f}]$ on the {len(s_ovI)} Table I rows "
-    f"there. And $\\alpha$ is not constant in $d/D$ at all: "
-    f"**{a_flo:+.3f}** below $d/D = 0.05$ ({len(f_lo_)} rows) against "
-    f"**{a_fhi:+.3f}** above it ({len(f_hi_)} rows). A single linear term in "
-    f"$d/D$, which is what eq. (41) is, cannot halve its own coefficient across "
-    f"its own range. **So the full-range agreement with $\\alpha = 1$ is carried "
-    f"by the large particles; on the small ones the wall term is more than twice "
-    f"what eq. (41) writes.** The two-law verdict, a wall term in fluidisation, "
-    f"none in sedimentation, is untouched by this. The *coefficient* 1 is not "
-    f"supported outside the range that produced it.\n\n"
+    f"{a_sed:+.3f} $[{ci_sed[0]:+.3f}, {ci_sed[1]:+.3f}]$, an interval "
+    f"{np.ptp(ci_tI)/np.ptp(ci_sed):.0f} times too narrow for the evidence behind it.\n\n"
+    f"**In fluidisation the intercepts lie below $\\log V_0$ on average, and more so at larger $d/D$.** "
+    f"Through $\\log V_0$, $\\alpha = {a_flu:+.2f}$ "
+    f"$[{ci_flu[0]:+.2f}, {ci_flu[1]:+.2f}]$ ({a_fno:+.2f} without the oil rows); with an offset "
+    f"$\\alpha = {off['flu'][0]:+.2f}$ $[{off['flu'][3][0]:+.2f}, {off['flu'][3][1]:+.2f}]$. Both exclude 0 "
+    f"and contain eq. (41)'s 1. This is a refit, not independent evidence: eq. (41) was read off Fig. 21, "
+    f"and Fig. 21 was plotted from these intercept columns. Eq. (41) reproduces the {len(flu_fit)} printed "
+    f"intercepts to {mW['wall_flu_rms_eq41']:.3f} decades rms, "
+    f"{100*(10**mW['wall_flu_rms_eq41'] - 1):.0f} % in velocity, against {mW['wall_flu_rms_eq40']:.3f} "
+    f"without a wall term.\n\n"
+    f"**The coefficient depends on where the line starts.** Through $\\log V_0$, "
+    f"$\\alpha$ is {a_flo:.2f} below $d/D = {SPLIT}$ ({len(f_lo_)} rows) and {a_fhi:.2f} above it "
+    f"({len(f_hi_)} rows). One line with an offset of {off['flu'][1]:+.3f} decades "
+    f"({100*(10**off['flu'][1] - 1):.0f} % in $V_0$) and $\\alpha = {off['flu'][0]:.2f}$ describes all "
+    f"{len(flu_fit)} rows about equally well with the same number of parameters (rms "
+    f"{off['flu'][2]:.4f} against {mW['wall_flu_rms_split']:.4f} decades). The paper says only that its "
+    f"lines start at \"approximately $\\log V_0$\", so the split is no evidence against the linear form. "
+    f"On the {len(f_ov)} rows in the $d/D$ range the two data sets share the slope is steeper, "
+    f"{a_fov:+.2f} $[{ci_fov[0]:+.2f}, {ci_fov[1]:+.2f}]$ through $\\log V_0$, but with an offset its interval, "
+    f"$[{off['fov'][3][0]:+.2f}, {off['fov'][3][1]:+.2f}]$ around {off['fov'][0]:+.2f}, only just contains 1. A difference "
+    f"between the two columns that does not depend on $d/D$, which the pairs below show, would steepen the "
+    f"slope of small particles in this way.\n\n"
     f"And run 12, the intercept printed without its minus sign: it is a **Table "
-    f"II** row, so it is not in the headline fit under any handling. On the "
+    f"II** row, so it is not in the Table I fit under any handling. On the "
     f"pooled fit, keeping it exactly as printed gives {a_sed_all:+.3f} and "
     f"restoring the minus sign gives {a_sed_sgn:+.3f}, against {a_sed:+.3f} with "
     f"it excluded. The {a_sed_all - a_sed:+.2f} is what the cell *as printed* "
@@ -1363,29 +1474,32 @@ display(Markdown(
     f"than {abs(a_sed_sgn - a_sed):.3f}."))
 
 # %% [markdown]
-# #### The paired form, which removes the terminal velocity entirely, and mostly cannot resolve anything
+# #### The paired form, which removes the terminal velocity entirely
 #
 # Tables III and IV run most particles in **both** columns. Subtracting the two
-# intercepts kills $\log V_0$:
+# intercepts kills $\log V_0$, and with it any offset in $V_0$:
 #
 # $$\log_{10} V_i\big|_{2.44"} - \log_{10} V_i\big|_{1.5"}
 #  \;=\; \alpha\left(\frac{d}{D}\bigg|_{1.5"} - \frac{d}{D}\bigg|_{2.44"}\right).$$
 #
-# That is a much cleaner statement, no terminal velocity, no Stokes law, nothing
-# but four printed numbers per particle. It is also, for most rows, **below the
-# resolution of the printed table**, and saying so is the point of including it.
+# No terminal velocity and no Stokes law, only four printed numbers per pair.
+# Equation (41) says this difference is *proportional* to the difference in $d/D$. The
+# rival is a constant: the narrow column lowers the intercept by the same amount for
+# every particle. Both are fitted, on all pairs and on the pairs whose predicted
+# difference is clearly above the rounding of the printed intercepts.
 
 # %%
-QUANT = 0.01   # the intercepts are printed to 2 or 3 decimals: a difference of two is uncertain by ~0.01
+QUANT = 0.01   # the intercepts are printed to 2 or 3 decimals: the rounding of a difference of two is ~0.01
 
 
 def paired_study(flu, quant=QUANT):
-    """The paired wall test: slope of the intercept difference against the d/D difference."""
+    """The paired wall test: the intercept difference between the two columns against the
+    d/D difference (eq. 41) and against a constant."""
     pairs = []
-    for (t_, p_, l_), g in flu.groupby(["table", "particle", "liquid"]):
+    for (t_, p_, d_, l_), g in flu.groupby(["table", "particle", "d_cm", "liquid"]):
         if set(g.column_in) == {D_244_IN, D_15_IN}:
             a = g[g.column_in == D_244_IN].iloc[0]; b = g[g.column_in == D_15_IN].iloc[0]
-            pairs.append(dict(particle=p_, liquid=l_, is_oil=int(a.is_oil),
+            pairs.append(dict(particle=p_, d_cm=d_, liquid=l_, is_oil=int(a.is_oil),
                               measured=a.intercept_log10_Vc_at_eps1 - b.intercept_log10_Vc_at_eps1,
                               predicted=b.d_over_D_printed - a.d_over_D_printed))
     Pp = pd.DataFrame(pairs); Pp["ratio"] = Pp.measured / Pp.predicted
@@ -1401,7 +1515,14 @@ def paired_study(flu, quant=QUANT):
         bs.append(slope(resolvable.iloc[i]))
     ci = np.percentile(bs, [2.5, 97.5]) if bs else np.array([np.nan, np.nan])
     metrics = dict(wall_paired_slope=slope(resolvable), wall_paired_ci_lo=ci[0], wall_paired_ci_hi=ci[1],
-                   wall_paired_resolvable=len(resolvable), wall_paired_total=len(Pp))
+                   wall_paired_resolvable=len(resolvable), wall_paired_total=len(Pp),
+                   wall_paired_lower=int((Pp.measured > 0).sum()),
+                   wall_paired_const=float(Pp.measured.mean()),
+                   wall_paired_const_rms=rms_dec(Pp.measured - Pp.measured.mean()),
+                   wall_paired_eq41_rms=rms_dec(Pp.measured - Pp.predicted),
+                   wall_paired_big_const_rms=rms_dec(resolvable.measured - resolvable.measured.mean()),
+                   wall_paired_big_slope_rms=rms_dec(resolvable.measured
+                                                     - slope(resolvable) * resolvable.predicted))
     return dict(Pp=Pp, resolvable=resolvable, slope_all=slope(Pp), ci=ci, metrics=metrics)
 
 
@@ -1409,40 +1530,55 @@ P = paired_study(flu)
 Pp, resolvable, slope_all, ci = P["Pp"], P["resolvable"], P["slope_all"], P["ci"]
 slope_res = P["metrics"]["wall_paired_slope"]
 print(Pp.round(4).to_string(index=False))
-print(f"\nthe intercept columns are printed to 2-3 decimals, so a DIFFERENCE of two of them is "
-      f"uncertain by about +-{QUANT:.2f} decades.")
-print(f"{len(resolvable)} of {len(Pp)} pairs have a predicted difference above twice that; "
-      f"the other {len(Pp) - len(resolvable)} are predicted to differ by "
-      f"{Pp[Pp.predicted <= 2*QUANT].predicted.min():.4f} to "
-      f"{Pp[Pp.predicted <= 2*QUANT].predicted.max():.4f} decades and CANNOT TEST ANYTHING.")
+mP = P["metrics"]
+small = Pp[Pp.predicted <= 2 * QUANT]
+fine = small[small.particle.eq("Ballotini") & (small.d_cm < 0.1)]   # the two smaller Ballotini sizes, in water
+print(f"\n{len(resolvable)} of {len(Pp)} pairs have a predicted difference above twice the rounding of "
+      f"+-{QUANT:.2f} decades; the other {len(small)} are predicted to differ by "
+      f"{small.predicted.min():.4f} to {small.predicted.max():.4f} decades and measured to differ by "
+      f"{small.measured.min():.3f} to {small.measured.max():.3f}.")
+line = np.polyfit(Pp.predicted, Pp.measured, 1)[0]
+print(pd.DataFrame(
+    [[f"all {len(Pp)}", f"{mP['wall_paired_eq41_rms']:.4f}", f"{slope_all:.2f}, "
+      f"{rms_dec(Pp.measured - slope_all * Pp.predicted):.4f}",
+      f"{mP['wall_paired_const']:.3f}, {mP['wall_paired_const_rms']:.4f}"],
+     [f"{len(resolvable)} with the largest d/D difference", f"{rms_dec(resolvable.measured - resolvable.predicted):.4f}",
+      f"{slope_res:.2f}, {mP['wall_paired_big_slope_rms']:.4f}",
+      f"{resolvable.measured.mean():.3f}, {mP['wall_paired_big_const_rms']:.4f}"]],
+    columns=["pairs", "eq. (41) rms", "slope through 0, rms", "constant, rms"]).to_string(index=False))
+print(f"slope of a free line through all {len(Pp)} pairs: {line:+.2f} (eq. 41: +1, a constant: 0)")
 print(f"\nthrough-origin slope, all {len(Pp)} pairs           : {slope_all:.3f}")
-print(f"through-origin slope, {len(resolvable)} resolvable pairs   : {slope_res:.3f}   95 % CI "
+print(f"through-origin slope, {len(resolvable)} pairs above twice the rounding: {slope_res:.3f}   95 % CI "
       f"[{ci[0]:.3f}, {ci[1]:.3f}]")
 print(f"individual ratios on those pairs: {', '.join(f'{v:.2f}' for v in sorted(resolvable.ratio))}")
 
-mP = P["metrics"]
 claims.value("wall_paired_slope", mP["wall_paired_slope"], atol=AT)
 wall_claim("wall_paired_ci_lo", mP["wall_paired_ci_lo"])
 wall_claim("wall_paired_ci_hi", mP["wall_paired_ci_hi"])
 n_resolvable = claims.count("wall_paired_resolvable", Pp.predicted, 2 * QUANT, min_margin=0.05)
 claims.exact("wall_paired_total", mP["wall_paired_total"])
+claims.exact("wall_paired_lower", mP["wall_paired_lower"])
+for k in ["wall_paired_const", "wall_paired_const_rms", "wall_paired_eq41_rms",
+          "wall_paired_big_const_rms", "wall_paired_big_slope_rms"]:
+    claims.value(k, mP[k])
 
 # %%
 display(Markdown(
-    f"The paired slope on the {len(resolvable)} pairs that can resolve it is "
-    f"**{slope_res:.2f}**, 95 % CI $[{ci[0]:.2f}, {ci[1]:.2f}]$: consistent with "
-    f"eq. (41)'s coefficient of 1, and excluding 0. Individual pairs run from "
-    f"{resolvable.ratio.min():.2f} to {resolvable.ratio.max():.2f}, so what the "
-    f"paired test supports is 'of order one', not 'one'.\n\n"
-    f"**And {len(Pp) - len(resolvable)} of the {len(Pp)} pairs are pure noise for this "
-    f"purpose.** Their two columns differ in $d/D$ by "
-    f"{Pp[Pp.predicted <= 2*QUANT].predicted.max():.3f} decades or less, which is "
-    f"at or below the rounding of the printed intercepts. If those pairs are "
-    f"included the slope becomes {slope_all:.2f}, and it would be easy to quote "
-    f"that as agreement, it is not, it is the large-$d/D$ pairs doing all the "
-    f"work with the small-particle pairs contributing scatter. **A ratio "
-    f"computed from a difference the table cannot represent is not evidence, "
-    f"however close to 1 it lands.**"))
+    f"**The pairs show an effect of the column, not that it is proportional to $d/D$.** "
+    f"{len(Pp)} particle/liquid pairs were run in both columns. The intercept in the 1.5 in. column is lower on "
+    f"{'all ' if mP['wall_paired_lower'] == len(Pp) else ''}{mP['wall_paired_lower']} of them, by "
+    f"{mP['wall_paired_const']:.3f} decades ({100*(1 - 10**-mP['wall_paired_const']):.0f} % in velocity) on average, "
+    f"but the difference does not grow with $d/D$: a constant describes the {len(Pp)} pairs with rms "
+    f"{mP['wall_paired_const_rms']:.3f} decades, eq. (41) with {mP['wall_paired_eq41_rms']:.3f}. On the "
+    f"{len(resolvable)} pairs with the largest difference in $d/D$ the slope through the origin is "
+    f"{slope_res:.2f} $[{ci[0]:.2f}, {ci[1]:.2f}]$, consistent with eq. (41)'s 1, but a constant fits those "
+    f"pairs as well (rms {mP['wall_paired_big_const_rms']:.4f} against {mP['wall_paired_big_slope_rms']:.4f}).\n\n"
+    f"The other {len(small)} pairs are small particles, for which eq. (41) predicts "
+    f"{small.predicted.max():.3f} decades or less. Three Ballotini sizes in water are among the {len(Pp)}; the "
+    f"two smaller ones differ by {fine.measured.min():.2f} and {fine.measured.max():.2f} decades where eq. (41) predicts "
+    f"{fine.predicted.min():.3f} and {fine.predicted.max():.3f}. The scatter also shows that a "
+    f"difference of two intercepts is uncertain by about {mP['wall_paired_const_rms']:.2f} decades, "
+    f"more than the rounding of the printed values."))
 
 # %% [markdown]
 # ### 4. The identities the correlation has to satisfy
@@ -1587,7 +1723,7 @@ display(Markdown(
     f"finds {I4['exact175']:.1f}."))
 
 # %% [markdown]
-# ### 5. Non-spherical particles: eq. (42), with the null baseline that nearly matches it
+# ### 5. Non-spherical particles: eq. (42) with its null baseline, and eq. (41)
 #
 # Table VIII gives $n$, $K$ and $S$ for the non-spherical particles, all in fully
 # turbulent flow, where eq. (34) says $n$ should be a constant for spheres.
@@ -1598,14 +1734,38 @@ display(Markdown(
 # the page says so with numbers.
 
 # %%
-def nonspherical(nsp, c=COEF, slope_col="slope_244", k_power=3):
+def nominal_shape(name, dims, cm_per_in=CM_PER_IN, lying=True):
+    """d_s and d_p in cm from the sizes printed in Table V's Shape column, by the paper's
+    definitions: d_s from the volume, d_p from the projected area of the particle lying
+    on its side (cylinders and prisms), which is its most stable position."""
+    L = [float(Fraction(s)) * cm_per_in for s in re.findall(r"\d+/\d+", dims)]
+    a, h = L[0], L[-1]
+    if "Ball" in name:
+        V, area = np.pi / 6 * a**3, np.pi / 4 * a**2
+    elif "cylinder" in name:
+        V, area = np.pi / 4 * a**2 * h, (a * h if lying else np.pi / 4 * a**2)
+    elif "prism" in name:                        # a across the flats, 2 a / sqrt(3) across the corners
+        V, area = np.sqrt(3) / 2 * a**2 * h, (2 / np.sqrt(3) * a * h if lying else np.sqrt(3) / 2 * a**2)
+    elif "cube" in name:
+        V, area = a**3, a**2
+    else:                                        # plates
+        V, area = L[0] * L[1] * L[2], L[0] * L[1]
+    return (6 * V / np.pi)**(1 / 3), np.sqrt(4 * area / np.pi)
+
+
+def nonspherical(nsp, c=COEF, slope_col="slope_244", k_power=3, cm_per_in=CM_PER_IN, lying=True):
     """Eq. (42) against Table VIII, with the constant-n null, the plates dropped, and
-    the K identity recomputed from the printed d_s and d_p."""
+    K recomputed from the printed d_s and d_p and from the nominal sizes."""
     x = nsp.copy()
     x["n_eq42"]  = c["a42"] * x.K_printed**c["p42"]
     x["dev"]     = dev_pct(x.n_eq42, x.n_table8)
     x["K_recon"] = (np.pi / 6.0) * (x.d_s_cm / x.d_p_cm)**k_power     # the paper's own definition of K
     x["K_dev"]   = dev_pct(x.K_recon, x.K_printed)
+    geo = np.array([nominal_shape(p, d, cm_per_in, lying) for p, d in zip(x.particle, x.nominal_dimensions)])
+    x["d_s_nom"], x["d_p_nom"] = geo[:, 0], geo[:, 1]
+    x["K_nom"] = (np.pi / 6.0) * (x.d_s_nom / x.d_p_nom)**k_power
+    x["n_eq42_nom"] = c["a42"] * x.K_nom**c["p42"]
+    K_of = dict(zip(x.particle, x.K_nom))
     rms42, (rmsc, c_ns) = rms_pct(x.dev), null_rms(x.assign(n_meas=x.n_table8))
     y = x[~x.particle.str.contains("plates")]
     rms42_6, (rmsc_6, c6) = rms_pct(y.dev), null_rms(y.assign(n_meas=y.n_table8))
@@ -1616,6 +1776,11 @@ def nonspherical(nsp, c=COEF, slope_col="slope_244", k_power=3):
                    eq42_null_rms_pct_no_plates=rmsc_6,
                    eq42_at_sphere_K_vs_eq34_pct=dev_pct(n_sphere, c["n34"]),
                    tableVIII_n_equals_244_slope_maxdiff=(x.n_table8 - x[slope_col]).abs().max(),
+                   K_nominal_cylinder=K_of["Steel cylinder"], K_nominal_prism=K_of["Steel hexagonal prisms"],
+                   K_nominal_quarter_cylinder=K_of["Steel cylinders"],
+                   eq42_rms_pct_nominal_K=rms_pct(dev_pct(x.n_eq42_nom, x.n_table8)),
+                   nominal_ds_max_pct=np.abs(dev_pct(x.d_s_nom, x.d_s_cm)).max(),
+                   nominal_dp_max_pct=np.abs(dev_pct(x.d_p_nom, x.d_p_cm)).max(),
                    K_identity_max_pct=kdev.max(), K_identity_rows_ok=n_ok, K_identity_rows_bad=len(x) - n_ok)
     return dict(x=x, y=y, c_ns=c_ns, c6=c6, n_sphere=n_sphere, kdev=kdev, metrics=metrics,
                 margin=float(np.min(np.abs(kdev - 0.1)) / 0.1))
@@ -1643,6 +1808,11 @@ print(f"\n{len(ok)} of the {len(x)} rows reproduce to better than 0.1 %: "
 print(f"{len(bad)} do not (the two 1/4 in. cylinder rows share d_s, d_p and K):")
 for _, r in bad.iterrows():
     print(f"    {r.particle:24s} K printed {r.K_printed:.4f}, recomputed {r.K_recon:.4f}  ({r.K_dev:+.1f} %)")
+print("\nTHE SAME FROM THE NOMINAL SIZES IN TABLE V'S SHAPE COLUMN")
+print(x[["particle", "nominal_dimensions", "d_s_nom", "d_p_nom", "K_nom", "K_printed", "n_eq42_nom",
+         "n_table8"]].round(4).to_string(index=False))
+print(f"against the printed columns: d_s within {mN['nominal_ds_max_pct']:.2f} %, d_p within "
+      f"{mN['nominal_dp_max_pct']:.2f} %.  eq. (42) with these K: rms {mN['eq42_rms_pct_nominal_K']:.2f} %.")
 
 for k in ["eq42_rms_pct", "eq42_null_rms_pct", "eq42_rms_pct_no_plates", "eq42_null_rms_pct_no_plates",
           "eq42_at_sphere_K_vs_eq34_pct"]:
@@ -1651,6 +1821,9 @@ claims.bound("tableVIII_n_equals_244_slope_maxdiff", mN["tableVIII_n_equals_244_
              max=5e-4, basis="chosen",
              note="both columns are printed to two decimals; equality to the last printed digit")
 claims.value("K_identity_max_pct", mN["K_identity_max_pct"])
+for k in ["K_nominal_cylinder", "K_nominal_prism", "K_nominal_quarter_cylinder",
+          "eq42_rms_pct_nominal_K", "nominal_ds_max_pct", "nominal_dp_max_pct"]:
+    claims.value(k, mN[k])
 claims.exact("K_identity_rows_ok", mN["K_identity_rows_ok"], margin=NS["margin"], min_margin=0.05)
 claims.exact("K_identity_rows_bad", mN["K_identity_rows_bad"], margin=NS["margin"], min_margin=0.05)
 
@@ -1677,8 +1850,7 @@ display(Markdown(
     f"slope from Tables V and III, and *not* the 1.5 in. slope, which differs "
     f"by up to {(x.n_table8 - x.slope_15).abs().max():.2f}. Equation (42) is "
     f"therefore a correlation of the large-column slopes only, at $d_p/D$ around "
-    f"{nsp.dp_over_D_244.dropna().mean():.2f}, and the wall term of eq. (41) "
-    f"has not been removed from it.\n\n"
+    f"{nsp.dp_over_D_244.dropna().mean():.2f}.\n\n"
     f"**And the abscissa it is fitted against is internally inconsistent on "
     f"{len(bad)} of the {len(x)} rows.** $K = (\\pi/6)(d_s/d_p)^3$ is the "
     f"paper's own printed definition and $d_s$, $d_p$ are its own printed "
@@ -1688,12 +1860,76 @@ display(Markdown(
     f"{x[x.particle.str.contains('cylinders')].K_dev.iloc[0]:+.1f} %, the "
     f"hexagonal prisms by {x[x.particle.str.contains('hexagonal')].K_dev.iloc[0]:+.1f} %, "
     f"and the 1/8 x 1/4 in. cylinder by "
-    f"{x[x.particle == 'Steel cylinder'].K_dev.iloc[0]:+.1f} %. Note that Table "
+    f"{x[x.particle == 'Steel cylinder'].K_dev.iloc[0]:+.1f} %. Table "
     f"V's $d_s$ column is the one column of the whole paper that is *illegible* "
-    f"at 600 dpi in this scan, so the page attributes the discrepancy to no "
-    f"particular cell and draws no conclusion beyond this: **eq. (42)'s $x$-axis "
-    f"cannot be reconstructed from the paper for {len(bad)} of its {len(x)} "
-    f"points, {n_bad_shapes} shapes out of {n_shapes}.**"))
+    f"at 600 dpi in this scan, so this check alone does not say which column is off.\n\n"
+    f"**The nominal sizes settle it.** Table V prints the size of every particle. Those sizes "
+    f"reproduce the printed $d_p$ within {mN['nominal_dp_max_pct']:.1f} %; the blotted $d_s$ column, "
+    f"read with these sizes as support, agrees within {mN['nominal_ds_max_pct']:.1f} %, and with the paper's definition they give "
+    f"$K = {mN['K_nominal_cylinder']:.2f}$ for the 1/8 x 1/4 in. cylinder (printed "
+    f"{x[x.particle == 'Steel cylinder'].K_printed.iloc[0]:.2f}), {mN['K_nominal_prism']:.2f} for the "
+    f"hexagonal prisms (printed {x[x.particle.str.contains('hexagonal')].K_printed.iloc[0]:.3f}) and "
+    f"{mN['K_nominal_quarter_cylinder']:.2f} for the 1/4 in. cylinders (printed "
+    f"{x[x.particle == 'Steel cylinders'].K_printed.iloc[0]:.3f}). So the printed $K$ of these "
+    f"{n_bad_shapes} shapes out of {n_shapes} does not follow from its definition. Heywood's remark in the "
+    f"printed discussion (page S99) excludes 0.71 too: the maximum of $K$ is $0{{\\cdot}}696$, for an equidimensional "
+    f"particle such as a cube, and it falls when the particle is elongated. With the $K$ of the definition "
+    f"eq. (42) misses the {len(x)} slopes by **{mN['eq42_rms_pct_nominal_K']:.1f} %** rms instead of "
+    f"{mN['eq42_rms_pct']:.1f} %; for the 1/8 x 1/4 in. cylinder it gives $n = "
+    f"{x[x.particle == 'Steel cylinder'].n_eq42_nom.iloc[0]:.2f}$ against the measured "
+    f"{x[x.particle == 'Steel cylinder'].n_table8.iloc[0]:.2f}. Whoever computes $K$ from the definition "
+    f"should expect that error."))
+
+# %%
+# Does eq. (41), read off spheres, hold for the non-spherical particles of Table V?
+def nonsph_wall(nsp, wall=1.0, seed=20261223):
+    """log10 V0 - log10 Vi of Table V's non-spherical particles in both columns, with the
+    measured terminal velocity V_0e, against d_p/D: the fitted coefficient with a bootstrap
+    over particles, and the misfit of ``log V0 - log Vi = wall * d_p/D``."""
+    six = nsp[~nsp.particle.str.contains("Ball")].reset_index(drop=True)
+    X = six[["dp_over_D_244", "dp_over_D_15"]].values
+    Y = six.log10_V0e_printed.values[:, None] - six[["intercept_244", "intercept_15"]].values
+    sxy, sxx = (X * Y).sum(axis=1), (X * X).sum(axis=1)
+    pick = np.random.default_rng(seed).integers(0, len(six), size=(NBOOT, len(six)))
+    ci = np.percentile(sxy[pick].sum(axis=1) / sxx[pick].sum(axis=1), [2.5, 97.5])
+    dev = 100.0 * (10**(Y - wall * X) - 1.0)     # V_i of the recipe against the printed V_i
+    cube = int(np.flatnonzero(six.particle.str.contains("cubes"))[0])
+    metrics = dict(nonsph_wall_alpha=float(sxy.sum() / sxx.sum()), nonsph_wall_ci_lo=ci[0], nonsph_wall_ci_hi=ci[1],
+                   nonsph_wall_rms_none=rms_dec(Y), nonsph_wall_rms_eq41=rms_dec(Y - wall * X),
+                   nonsph_cube_Vi_244_pct=dev[cube, 0], nonsph_cube_Vi_15_pct=dev[cube, 1])
+    return dict(six=six, X=X, Y=Y, dev=dev, metrics=metrics)
+
+
+NW = nonsph_wall(nsp)
+six, mNW = NW["six"], NW["metrics"]
+print(pd.DataFrame({"particle": six.particle, "dp/D, 2.44 in.": NW["X"][:, 0], "dp/D, 1.5 in.": NW["X"][:, 1],
+                    "log V0e - log Vi, 2.44": NW["Y"][:, 0].round(3), "1.5": NW["Y"][:, 1].round(3),
+                    "eq. (41) Vi error %, 2.44": NW["dev"][:, 0].round(0), " 1.5": NW["dev"][:, 1].round(0)}
+                   ).to_string(index=False))
+for k, v in mNW.items():
+    claims.value(k, v)
+# the numbers typed in the opening paragraph of the page
+for lit, name in [("58", "n_rows_nonoil"), ("1.2", "corr_nonoil_mean_abs_pct"), ("2.1", "eq38_rz_rms_pct"),
+                  ("15.8", "eq38_null_rms_pct"), ("-0.24", "wall_alpha_sed_tableI"),
+                  ("+0.93", "wall_tableI_offset_alpha"), ("0.95", "eq33_rz_rms_pct"),
+                  ("3.07", "eq33_null_rms_pct")]:
+    claims.says(lit, name)
+_cube = six[six.particle.str.contains("cubes")].iloc[0]
+dY = NW["Y"][:, 1] - NW["Y"][:, 0]     # intercept difference between the columns, no V_0 in it
+dX = NW["X"][:, 1] - NW["X"][:, 0]     # what eq. (41) predicts for it
+cube_calc = 100 * (_cube.V0t_calc_cm_s * 10**-_cube.dp_over_D_244 / 10**_cube.intercept_244 - 1)
+display(Markdown(
+    f"**Equation (41) does not hold for these shapes.** For the {len(six)} non-spherical particles of Table V, "
+    f"at $d_p/D$ from {NW['X'].min():.2f} to {NW['X'].max():.2f}, $\\log V_0 - \\log V_i$ is "
+    f"${mNW['nonsph_wall_alpha']:.2f}\\,d_p/D$ $[{mNW['nonsph_wall_ci_lo']:.2f}, {mNW['nonsph_wall_ci_hi']:.2f}]$, "
+    f"not $d_p/D$. Setting $V_i = V_0$ reproduces the printed intercepts to {mNW['nonsph_wall_rms_none']:.3f} "
+    f"decades rms, eq. (41) to {mNW['nonsph_wall_rms_eq41']:.3f}. For the steel cubes eq. (41) puts $V_i$ "
+    f"{abs(mNW['nonsph_cube_Vi_244_pct']):.0f} % too low in the 2.44 in. column and "
+    f"{abs(mNW['nonsph_cube_Vi_15_pct']):.0f} % too low in the 1.5 in. column. $V_0$ here is the *measured* "
+    f"terminal velocity, and the paper does not say in what tube it was measured, so it may contain a wall "
+    f"effect of its own. The calculated value printed beside it gives the same picture: the cubes come out "
+    f"{abs(cube_calc):.0f} % too low in the 2.44 in. column. Without any $V_0$, the intercepts of the "
+    f"two columns differ by {dY.mean():.3f} decades on average where eq. (41) predicts {dX.mean():.3f}."))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -1989,6 +2225,9 @@ got, _ = corr_defect(build_A(sed, perturbed(flu, "slope_n", 10.0, pos_hi)))
 row_for(f"flu row {pos_hi} (Re above 500): slope_n x 10 (decimal point lost)", got)
 got, _ = corr_defect(build_A(sed, flu).assign(is_oil=0))
 row_for("oil flag lost on the oil rows", got)
+row_for("d/D limit for the oil rows taken as 0.06 instead of 0.04", oil_metrics(score_A(build_A(sed, flu)), dD_limit=0.06))
+row_for("flu row 24: slope_n x 0.9 (a lead shot row in oil below the limit)",
+        oil_metrics(score_A(build_A(sed, perturbed(flu, "slope_n", 0.9, 24)))))
 got, _ = corr_defect(build_A(sed[sed.table == "I"], flu))
 row_for("Table II not read", got)
 row_for("control: residual correlations, other cluster seed",
@@ -2016,6 +2255,13 @@ row_for("Table VIII row 0: n_table8 x 1.1",
 row_for(f"Table V row {pos_cyl} (Steel cylinder): d_s_cm x 1.1",
         nonspherical(perturbed(nsp, "d_s_cm", 1.1, pos_cyl))["metrics"])
 
+row_for("nominal sizes: 2.5 cm per inch", nonspherical(nsp, cm_per_in=2.5)["metrics"])
+row_for("nominal sizes: cylinders and prisms standing on end", nonspherical(nsp, lying=False)["metrics"])
+row_for("Table V: no wall term in the recipe for non-spherical particles", nonsph_wall(nsp, wall=0.0)["metrics"])
+row_for("Table V: both intercept columns read 0.03 decades high",
+        nonsph_wall(nsp.assign(intercept_244=nsp.intercept_244 + 0.03,
+                               intercept_15=nsp.intercept_15 + 0.03))["metrics"])
+
 # ---- worked example
 c_, lab = coef_row(a36=4.54)
 row_for(lab, worked_example(flu, c_)[3])
@@ -2029,6 +2275,13 @@ def shifted(df, delta, column_in=None):
     return out
 
 
+def one_cell(df, delta, row):
+    """Copy with ``delta`` added to the intercept of one row."""
+    out = df.copy()
+    out.loc[out.index[row], "intercept_log10_Vc_at_eps1"] += delta
+    return out
+
+
 def swapped(df):
     """Copy with the two columns of y = log10 V0 - intercept exchanged (alpha changes sign)."""
     return df.assign(log10_V0_printed=df.intercept_log10_Vc_at_eps1,
@@ -2039,10 +2292,22 @@ row_for("intercept column read 0.03 decades high on every row",
         wall_study(shifted(sed, 0.03), shifted(flu, 0.03), np.random.default_rng(7))["metrics"])
 row_for("log10 V0 and intercept columns exchanged (y with the wrong sign)",
         wall_study(swapped(sed), swapped(flu), np.random.default_rng(7))["metrics"])
+for tab_, pos_ in [("I", 0), ("III", 0)]:
+    s_, fl_ = (one_cell(sed, 0.1, pos_), flu) if tab_ == "I" else (sed, one_cell(flu, 0.1, pos_))
+    row_for(f"Table {tab_} row {pos_}: intercept read 0.1 decades high",
+            wall_study(s_, fl_, np.random.default_rng(7))["metrics"])
+row_for("sed row 0: d_over_D_printed x 3 (wall fits)",
+        wall_study(perturbed(sed, "d_over_D_printed", 3.0, 0), flu, np.random.default_rng(7))["metrics"])
 row_for("wall intervals with every row its own cluster",
         wall_study(sed, flu, np.random.default_rng(7), cluster="row")["metrics"])
 row_for("paired test: 2.44 in. column intercepts read 0.02 decades high",
         paired_study(shifted(flu, 0.02, D_244_IN))["metrics"])
+row_for("paired test: 2.44 in. column intercepts read 0.02 decades low",
+        paired_study(shifted(flu, -0.02, D_244_IN))["metrics"])
+row_for("paired test: particles paired without their diameter",
+        paired_study(flu.assign(d_cm=0.0))["metrics"])
+row_for("paired test: Table III row 0 intercept read 0.1 decades high",
+        paired_study(one_cell(flu, 0.1, 0))["metrics"])
 row_for("paired test: resolution of a difference taken as 0.05 instead of 0.01",
         paired_study(flu, quant=0.05)["metrics"])
 row_for("paired test: lead shot pairs missing",
@@ -2118,14 +2383,15 @@ display(Markdown(
 # | constant-$n$ null baseline per branch | §2 | it *is* the baseline; eq. (34) coincides with it |
 # | eq. (37) against its null | §2 | **no, it decides nothing**: the gap reverses under two sensitivities and splits under the third |
 # | residual against $\mu$, $\rho$, $\rho_s/\rho$ | §2 | **yes**, a null result, cluster-bootstrapped |
-# | wall coefficient $\alpha$, sedimentation vs fluidisation | §3 | **yes, on Table I and on Tables III+IV**: each law is falsifiable on the other's data |
-# | the Table II rows inside the pooled fit | §3 | **no**: their residual is zero to the printed digits because the intercept column reproduces $\log_{10}V_0$; excluded from the headline |
-# | paired wall test across the two columns | §3 | **yes, on the pairs above the printed resolution**; the others cannot resolve it |
+# | wall coefficient $\alpha$ through $\log V_0$ and with a free offset | §3 | **yes**, and on Table I the two disagree: the sedimentation tables do not decide between eqs. (40) and (41) |
+# | the Table II rows inside the pooled fit | §3 | **no**: their residual is zero to the printed digits because the intercept column reproduces $\log_{10}V_0$; left out of the Table I fit |
+# | paired wall test across the two columns | §3 | **yes**: a constant fits all the pairs better than eq. (41) |
 # | Table VI $\times$ Table VII transformation | §4 | **yes**: any transcription slip breaks it |
 # | eq. (39) at $Re = 500$ against eq. (34) | §4 | **as a transcription check, yes; as evidence of two independent fits, no**: Table VI's last row *is* eq. (34)'s constant |
 # | eqs. (35)/(36) against Table VI | §4 | fit residual |
 # | eq. (42) against Table VIII, with a null | §5 | **yes**, and the null nearly matches it |
-# | $K$ recomputed from printed $d_s$, $d_p$ | §5 | **yes**: it fails on some rows |
+# | $K$ recomputed from printed $d_s$, $d_p$ and from the nominal sizes | §5 | **yes**: it fails on some rows |
+# | eq. (41) on the non-spherical particles of Table V | §5 | **yes, and it fails** |
 # | pymrm $L1$ against the exact shock | Validation | **yes**: successive orders, break rows |
 # | pymrm solids balance | Validation | **almost never**: structural, and the break rows show which defect it does catch |
 # | RH speed against $V_0\varepsilon_0^n$ | Validation | **no**: algebraically identical, and said so |
@@ -2164,28 +2430,24 @@ parameter it fits, and splits under leave-one-out (the correlation is ahead in
 @@loo@@ of @@n37@@ deletions). That statement is not in the paper and it is the one a
 reader needs before trusting the $0.2 < Re < 1$ branch.
 
-**The two wall laws decided on the authors' own numbers, on the rows that could
-have decided otherwise.** Fitting the single coefficient $\alpha$ in
-$\log V_0 - \log V_i = \alpha(d/D)$ separately to the sedimentation and
-fluidisation tables gives intervals that exclude each other and that pick, in
-each case, the equation the authors applied there. This is the page's strongest
-result and its limits are stated: **Table II's intercept column reproduces its
-own $\log_{10} V_0$ column on all @@n2@@ rows**, @@nz@@ of them to the printed three
-decimals and the remaining one being the same number with its minus sign lost, so
-@@nz@@ of the @@nsed@@ sedimentation rows in the fit carry a residual of zero to the printed digits and cannot
-detect a wall effect of any size. The sedimentation fit is therefore quoted on
-Table I alone, at the @@narrow@@-times-wider interval §3 prints, and the verdict is
-unchanged. The fluidisation number is a refit of the data Fig. 21 was drawn from;
-the sedimentation number is not. And on the $d/D$ range the two data sets share,
-the fluidisation interval **excludes** eq. (41)'s coefficient of 1: $\alpha$ is
-@@alo@@ below $d/D = 0.05$ and @@ahi@@ above it, so the *linear* form of
-eq. (41) does not hold across its own range even though the two-law verdict does.
-All of these numbers are printed in §3.
+**The two wall laws tested on the authors' own numbers, with the result that they are
+not decided.** Whether $\alpha$ in $\log V_0 - \log V_i = \alpha(d/D)$ is 0 or 1 in
+sedimentation depends on whether the line is forced through the calculated
+$\log V_0$: Table I gives @@a0@@ through it and @@a1@@ with one free offset, at about half
+the residual. Table II cannot help, because its intercept column repeats its
+$\log_{10} V_0$ column on all @@n2@@ rows, one of them with its minus sign lost. In
+fluidisation the intercepts do lie below $\log V_0$ on average, but the @@np@@ pairs run in
+both columns are described better by a constant difference than by one proportional to
+$d/D$. And for the non-spherical particles of Table V eq. (41) makes $V_i$ worse.
+All of these numbers are printed in §3 and §5.
 
-**Three arithmetic findings, all small and all worth knowing.** The 17.5 and 18
+**A shape factor that does not follow from its definition.** The nominal sizes in
+Table V give $K$ = @@kc@@ for the 1/8 x 1/4 in. cylinder where the paper prints @@kp@@, and with the
+$K$ of the definition eq. (42) is out by @@e42n@@ % rms instead of @@e42@@ %.
+
+**Two arithmetic findings, both small and both worth knowing.** The 17.5 and 18
 of eqs. (37) and (38) are @@e175@@ and @@e18@@ rounded up, from the division displayed
-on the line above them. The mean of Table VII is @@mdd@@, not the 0.25 the text
-quotes. And the branch boundary at $Re = 200$ is discontinuous by @@j200@@ % in
+on the line above them. And the branch boundary at $Re = 200$ is discontinuous by @@j200@@ % in
 $n$ at $d/D = 0.04$ because eq. (39) drops the wall term, which anyone sweeping
 $Re$ through 200 in a solver will meet, and which is invisible at $d/D = 0$ where
 it is usually plotted.
@@ -2199,10 +2461,11 @@ unstable step and a coarse grid as well. The solve tests the integration, not th
 physics, and the page states that rather than banking the round-off.""",
     ncmp=claims["n_comparisons"], nn0=int(n0t.n0_printed.notna().sum()), mad=f"{claims['corr_nonoil_mean_abs_pct']:.1f}",
     fac38=f"{r38_null/r38_rz:.1f}", n38=len(b38), n37=len(b37),
-    gap37=f"{abs(r37_rz - r37_null):.2f}", loo=n_flip, n2=len(tII_all), nz=n_zero_rows, nsed=len(sed_fit),
-    narrow=f"{claims['wall_pooled_ci_narrowing']:.0f}",
-    alo=f"{claims['wall_alpha_flu_dD_below_005']:.1f}", ahi=f"{claims['wall_alpha_flu_dD_above_005']:.1f}",
-    e175=f"{I4['exact175']:.1f}", e18=f"{I4['exact18']:.1f}", mdd=f"{claims['tableVII_mean_dD']:.4f}",
+    gap37=f"{abs(r37_rz - r37_null):.2f}", loo=n_flip, n2=len(tII_all), np=len(Pp),
+    a0=f"{claims['wall_alpha_sed_tableI']:+.2f}", a1=f"{claims['wall_tableI_offset_alpha']:+.2f}",
+    kc=f"{claims['K_nominal_cylinder']:.2f}", kp=x[x.particle == "Steel cylinder"].K_printed.iloc[0], e42n=f"{claims['eq42_rms_pct_nominal_K']:.1f}",
+    e42=f"{claims['eq42_rms_pct']:.1f}",
+    e175=f"{I4['exact175']:.1f}", e18=f"{I4['exact18']:.1f}",
     j200=f"{abs(claims['crossover_Re200_dD004_pct']):.0f}")))
 
 # %% [markdown]
@@ -2212,17 +2475,16 @@ physics, and the page states that rather than banking the round-off.""",
 display(Markdown(fill(r"""**It is not experimentally validated.** The data are the authors' own
 measurements, so the *data tier* is 2, but eqs. (33)-(39) were fitted to these
 very slopes, and the @@mad@@ % is a fit residual. There is no hold-out set. The only
-rows the authors excluded, the two oils at high $d/D$, are excluded for a reason
-that is perfectly confounded with the correlation's own stated $d/D$ limit, so
-they cannot serve as one either.
+rows the authors excluded, those in oil R.O. I at high $d/D$, lie beyond the correlation's
+own stated $d/D$ limit, so they cannot serve as one either.
 
-**It says nothing about $\varepsilon$ outside roughly 0.42 to 0.96.** Equation
+**It says nothing about $\varepsilon$ below about @@emin@@.** Equation
 (28) is a straight line on $\log V_c$ against $\log\varepsilon$ over whatever
 range each run covered, and the tables record only its slope and intercept. The
-most extreme printed abscissa tick this page read on any of those figures is
-$\log\varepsilon = -0.38$ (Fig. 12, $\varepsilon = 0.42$), the least extreme
-$-0.02$ ($\varepsilon = 0.96$); those are **printed axis labels, not digitised
-coordinates**, and no point was read off any figure. Everything the pymrm section
+lowest printed abscissa tick on any of those figures is
+$\log\varepsilon = -0.48$ (Fig. 16, $\varepsilon$ = @@emin@@), and the plotted points
+of that figure leave the straight line before they reach it. That is a **printed axis label, not a digitised
+coordinate**, and no point was read off any figure. Everything the pymrm section
 does below that voidage, which is the whole basal sediment, is outside the
 correlation's measured range and is labelled so.
 
@@ -2233,20 +2495,17 @@ tests have all been carried out with uniform particles". Its mixed-size result i
 a single figure (Fig. 15) with no tabulated numbers, and this page does not
 reproduce it.
 
-**The wall verdict is about $\alpha$, not about the mechanism.** The fits show a
-$d/D$ term in the fluidisation intercepts and none in the sedimentation
-intercepts. That the difference is "a velocity gradient created in the liquid
-because of the drag exerted by the walls" is the authors' explanation, and
-nothing in the tables tests it.
+**It does not say whether sedimentation has a wall term.** Table I gives a
+coefficient near 0 or near 1 depending on where the line starts, and Table II's
+@@nz@@ rows in the fit cannot show a wall effect of any size. Eq. (40) is the
+authors' statement and is reported as one.
 
-**And it is about the *presence* of the term, not the coefficient 1.** The
-sedimentation half of that verdict rests on Table I alone, because Table II's
-intercept column reproduces its own $\log_{10} V_0$ column and its @@nz@@ rows
-in the fit cannot show a wall effect of any size; the interval on Table I is wide,
-and it is the one quoted. The fluidisation half is a refit of the figure eq. (41)
-was read off, and on the $d/D$ range the two data sets share it excludes 1 rather
-than containing it. The page claims a wall term in fluidisation and none in
-sedimentation. It does not claim that $\log V_0 - \log V_i$ equals $d/D$.
+**It does not say that the wall term in fluidisation is $d/D$.** The intercepts lie
+below $\log V_0$ on average, and the two columns differ, but the fit of $\alpha$ is a refit of
+the figure eq. (41) was read off, and the pairs do not show a difference proportional
+to $d/D$. That the effect is "a velocity gradient created in the liquid because of
+the drag exerted by the walls" is the authors' explanation, and nothing in the
+tables tests it.
 
 **The eq. (37) branch is not adjudicated.** Its rows cannot separate the
 correlation from a constant, in either direction, and §2 prints the three
@@ -2254,9 +2513,8 @@ sensitivities that show why. Nothing on this page says eq. (37) is worse than a
 constant.
 
 **Table V's $d_s$ column is illegible in this scan** and no result on this page
-depends on it. That is why §5's $K$ finding is stated as "eq. (42)'s abscissa
-cannot be reconstructed for @@nbad@@ of its @@nx@@ points" rather than as "the
-printed $K$ is wrong".
+depends on it. The finding about $K$ in §5 rests on the nominal sizes and on the $d_p$
+column, which are legible.
 
 **Three quantities used here are not printed in the paper.** Water at 20 °C
 ($\mu = 1$ cP, $\rho = 1$), used only to re-check Table III's $Re$ column; the
@@ -2266,13 +2524,13 @@ $g = 981$ cm s$^{-2}$, used only for Stokes' law in §1. None enters a result.
 **The batch-settling balance is not Richardson and Zaki's.** They write no
 conservation law. The balance in the pymrm section is derived on the page from a
 solids volume balance; the kinematic-wave treatment of batch sedimentation is
-standard and older than this paper, and no specific source is cited for it
-because none was consulted. What is theirs is $F(\phi)$.
+Kynch's (Trans. Faraday Soc. 48, 1952, 166), named here for orientation and not
+consulted. What is theirs is $F(\phi)$.
 
-**No figure was digitised, and no claim here rests on one.** The only
-figure-derived quantities anywhere on the page are printed axis tick labels,
-quoted as printed text.""", mad=f"{claims['corr_nonoil_mean_abs_pct']:.1f}", nz=n_zero_rows,
-    nbad=len(bad), nx=len(x))))
+**No figure was digitised, and no number here rests on one.** The figure-derived
+content is one printed axis tick label, quoted as printed text, and two descriptions
+in words, of Figs. 16 and 20.""", mad=f"{claims['corr_nonoil_mean_abs_pct']:.1f}", nz=n_zero_rows,
+    emin=f"{10**-0.48:.2f}")))
 
 # %% [markdown]
 # ## Reuse
@@ -2287,23 +2545,33 @@ quoted as printed text.""", mad=f"{claims['corr_nonoil_mean_abs_pct']:.1f}", nz=
 #     if Re <= 500:  return 4.45 * Re**-0.1                     # eq. (39)
 #     return 2.39                                               # eq. (34)
 #
-# # The authors' own recipe, page S97.  Do NOT drop the wall term in fluidisation.
-# V_i = V_0                              if sedimentation else V_0 * 10**(-d / D)   # eqs. (40), (41)
+# # The authors' own recipe, page S97. Eq. (41) was read off fluidised
+# # spheres. Do not use it for other shapes: for those of Table V, V_i = V_0 is much
+# # closer. The ranges of d/D behind both statements are in point 1 below.
+# wall = fluidised and sphere
+# V_i = V_0 * 10**(-d / D) if wall else V_0                                         # eqs. (41), (40)
 # n   = n_richardson_zaki(V_0 * d * rho / mu, d / D)
 # V_c = V_i * eps**n                                                                # eq. (28)
 #
 # # As a flux, which is what downstream models want:
-# F = lambda phi: phi * V_0 * (1.0 - phi)**n
+# F = lambda phi: phi * V_i * (1.0 - phi)**n
 # ```
 
 # %%
+_worst = keep.loc[keep.dev.abs().idxmax()]
+dn_worst = _worst.n_pred - _worst.n_meas       # the largest error in n, as an exponent of eps
 display(Markdown(fill(r"""**Three things to check before carrying this anywhere.**
 
 1. **Which velocity you have.** The famous $u/u_t = \varepsilon^n$ is eq. (28)
    with $V_i$ replaced by $V_0$, i.e. eq. (40). In a column with $d/D = 0.04$ the
-   wall term of eq. (41) is a factor $10^{-0.04} = @@fw@@$, a @@pw@@ % error, larger
-   than the worst deviation of the correlation from its own data on this page
-   (@@mx@@ %).
+   wall term of eq. (41) is a factor $10^{-0.04} = @@fw@@$, a @@pw@@ % change in velocity.
+   That is about as large as the scatter of the printed intercepts around eq. (41)
+   (@@sc@@ decades, @@scp@@ %), and as the worst deviation in $n$ (@@mx@@ %), which is
+   @@v6@@ % in velocity at $\varepsilon = 0.6$ and @@v5@@ % at 0.5. The
+   spheres cover $d/D$ from @@smin@@ to @@smax@@. For the @@nns@@ non-spherical particles of
+   Table V, at $d_p/D$ from @@nmin@@ to @@nmax@@, the wall term makes $V_i$ worse:
+   $\log V_0 - \log V_i$ is $@@ans@@\,d_p/D$, not $d_p/D$, and eq. (41) puts $V_i$ of
+   the steel cubes @@c24@@ % (2.44 in. column) and @@c15@@ % (1.5 in.) too low.
 2. **Where your $Re$ sits.** At $Re = 200$ the index jumps by up to @@j200@@ % because
    eq. (39) has no $d/D$ in it. At $Re = 0.2$ and $Re = 1$ there are smaller
    jumps. If you are sweeping $Re$, smooth the branches or expect kinks.
@@ -2316,20 +2584,26 @@ display(Markdown(fill(r"""**Three things to check before carrying this anywhere.
 - [`A1.1`](../A1.1-ergun-pressure-drop/): Ergun. The fixed-bed end of the same
   $\varepsilon(u)$ curve; the bed stops obeying Ergun and starts obeying
   Richardson-Zaki at minimum fluidisation.
-- `A1.6`: Wen and Yu's minimum fluidisation velocity. The other end of the
-  matching condition, and **not built here**.
+- [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/): Wen and Yu's minimum fluidisation
+  velocity, the other end of the matching condition.
 - [`A1.7`](../A1.7-geldart-classification/): Geldart. Decides which fluidised-bed
   model applies at all; its group A is defined by *smooth expansion before
   bubbling*, which is the regime this correlation describes.
-- `E1.1`: the two-phase theory. The gas-solid analogue of the expansion
-  question; parked, see its case file.
+- [`E1.1`](../E1.1-two-phase-theory/): the two-phase theory, the gas-solid analogue
+  of the expansion question.
 
 **What to change first if you reuse this.** $V_0$. Every branch boundary and
-every wall correction is computed from it, and the paper obtains it either by
+every $V_i$ is computed from it, and the paper obtains it either by
 measurement or from published drag data it does not reproduce. An error in
 $V_0$ moves $Re$ by the same fraction, which is enough to cross a branch boundary
 for a particle whose $Re$ sits near 1, 200 or 500.""",
     fw=f"{10**-0.04:.3f}", pw=f"{(1 - 10**-0.04) * 100:.0f}", mx=f"{claims['corr_nonoil_max_abs_pct']:.1f}",
+    sc=f"{claims['wall_flu_rms_eq41']:.3f}", scp=f"{100 * (10**claims['wall_flu_rms_eq41'] - 1):.0f}",
+    smin=f"{flu.d_over_D_printed.min():.3f}", smax=f"{flu.d_over_D_printed.max():.2f}", nns=len(six),
+    nmin=f"{NW['X'].min():.2f}", nmax=f"{NW['X'].max():.2f}",
+    v6=f"{100 * abs(0.6**dn_worst - 1):.0f}", v5=f"{100 * abs(0.5**dn_worst - 1):.0f}",
+    ans=f"{claims['nonsph_wall_alpha']:.2f}", c24=f"{abs(claims['nonsph_cube_Vi_244_pct']):.0f}",
+    c15=f"{abs(claims['nonsph_cube_Vi_15_pct']):.0f}",
     j200=f"{abs(claims['crossover_Re200_dD004_pct']):.0f}")))
 
 # %%
