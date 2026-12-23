@@ -572,6 +572,73 @@
       "value": 2.789842044013957,
       "rtol": 0.0001
     },
+    "utot_75_min": {
+      "kind": "value",
+      "value": -3.2797548807170895,
+      "rtol": 0.0001,
+      "note": "points of yield, 7.5 % O2, overall velocity in the diameter and rise formulas"
+    },
+    "utot_75_max": {
+      "kind": "value",
+      "value": -1.454260181218625,
+      "rtol": 0.0001,
+      "note": "the same, largest of nine conditions"
+    },
+    "cause_no_use_utot_min": {
+      "kind": "value",
+      "value": -1.3549815618671635,
+      "rtol": 0.0001,
+      "note": "points left with air if no oxygen is consumed, overall velocity"
+    },
+    "cause_no_use_utot_max": {
+      "kind": "value",
+      "value": -0.5987773177496325,
+      "rtol": 0.0001,
+      "note": "the same, largest of nine conditions"
+    },
+    "basis_air_utot_min": {
+      "kind": "value",
+      "value": -2.279317541050496,
+      "rtol": 0.0001,
+      "note": "points of yield, air, 9 % O2 kept in the distributor gas, overall velocity"
+    },
+    "basis_air_utot_max": {
+      "kind": "value",
+      "value": 0.08878434589058015,
+      "rtol": 0.0001,
+      "note": "the same, largest"
+    },
+    "meas_dY_min": {
+      "kind": "value",
+      "value": -1.0200000000000102,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 5, 40 % staged minus not staged, points of yield"
+    },
+    "meas_dY_max": {
+      "kind": "value",
+      "value": 2.710000000000008,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 5, 40 % staged minus not staged, points of yield"
+    },
+    "meas_dY_low_min": {
+      "kind": "value",
+      "value": -0.5799999999999983,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 5, 40 % staged minus not staged, points of yield"
+    },
+    "meas_dY_high_max": {
+      "kind": "value",
+      "value": -0.6499999999999915,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 5, 40 % staged minus not staged, points of yield"
+    },
+    "pfr_drawn_gap": {
+      "kind": "bound",
+      "value": 0.23999999999999577,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 10a and 10b, plug-flow curves at 0 and 40 %, points of X"
+    },
     "basis_n2_min": {
       "kind": "value",
       "value": -27.546265837103746,
@@ -600,68 +667,68 @@
       "kind": "value",
       "value": 0.5431850256747639,
       "rtol": 0.0001,
-      "note": "points of yield, bubble diameter alone at u_tot"
+      "note": "points of yield, overall velocity in the diameter formula alone"
     },
     "db_n2_max": {
       "kind": "value",
       "value": 1.2151942868890653,
       "rtol": 0.0001,
-      "note": "points of yield, bubble diameter alone at u_tot"
+      "note": "points of yield, overall velocity in the diameter formula alone"
     },
     "db_uniform_min": {
       "kind": "value",
       "value": -4.50562101212677,
       "rtol": 0.0001,
-      "note": "points of yield, bubble diameter alone at u_tot"
+      "note": "points of yield, overall velocity in the diameter formula alone"
     },
     "db_uniform_max": {
       "kind": "value",
       "value": -1.5944250415370065,
       "rtol": 0.0001,
-      "note": "points of yield, bubble diameter alone at u_tot"
+      "note": "points of yield, overall velocity in the diameter formula alone"
     },
     "db_air_min": {
       "kind": "value",
       "value": -21.04220719268336,
       "rtol": 0.0001,
-      "note": "points of yield, bubble diameter alone at u_tot"
+      "note": "points of yield, overall velocity in the diameter formula alone"
     },
     "db_air_max": {
       "kind": "value",
       "value": -16.760356618767446,
       "rtol": 0.0001,
-      "note": "points of yield, bubble diameter alone at u_tot"
+      "note": "points of yield, overall velocity in the diameter formula alone"
     },
     "utot_uniform_min": {
       "kind": "value",
       "value": -4.7246130106920585,
       "rtol": 0.0001,
-      "note": "points of yield, all bubble closures at u_tot"
+      "note": "points of yield, overall velocity in the diameter and rise formulas"
     },
     "utot_uniform_max": {
       "kind": "value",
       "value": -2.240269677695006,
       "rtol": 0.0001,
-      "note": "points of yield, all bubble closures at u_tot"
+      "note": "points of yield, overall velocity in the diameter and rise formulas"
     },
     "utot_air_min": {
       "kind": "value",
       "value": -21.164120854718306,
       "rtol": 0.0001,
-      "note": "points of yield, all bubble closures at u_tot"
+      "note": "points of yield, overall velocity in the diameter and rise formulas"
     },
     "utot_air_max": {
       "kind": "value",
       "value": -16.939683734197075,
       "rtol": 0.0001,
-      "note": "points of yield, all bubble closures at u_tot"
+      "note": "points of yield, overall velocity in the diameter and rise formulas"
     },
     "n2_bubble_part_min": {
       "kind": "bound",
       "value": 0.5674315826013969,
       "min": 0.5,
       "basis": "chosen",
-      "note": "part of the nitrogen gain that disappears when the total feed velocity is used in the bubble formulas, smallest of nine conditions and two readings"
+      "note": "part of the nitrogen gain that disappears when the overall velocity is used in the bubble formulas, smallest of nine conditions and two readings"
     },
     "n2_bubble_part_max": {
       "kind": "value",
@@ -769,6 +836,18 @@
       "value": 0.028628833916505614,
       "rtol": 0.001,
       "note": "DIGITISED"
+    },
+    "refit_step_utot_n2": {
+      "kind": "value",
+      "value": -0.069782490003089,
+      "rtol": 0.001,
+      "note": "DIGITISED, overall velocity"
+    },
+    "refit_step_utot_5": {
+      "kind": "value",
+      "value": -0.10017825655617929,
+      "rtol": 0.001,
+      "note": "DIGITISED, overall velocity"
     },
     "refit_step_9_min": {
       "kind": "value",
@@ -961,6 +1040,12 @@
     "gain_75_max": [
       "the other basis: distributor gas kept at 9 % O2"
     ],
+    "utot_75_min": [
+      "the other basis: distributor gas kept at 9 % O2"
+    ],
+    "utot_75_max": [
+      "the other basis: distributor gas kept at 9 % O2"
+    ],
     "basis_n2_min": [
       "total oxygen fixed where the other basis lets it vary"
     ],
@@ -973,6 +1058,12 @@
     "basis_air_max": [
       "total oxygen fixed where the other basis lets it vary"
     ],
+    "basis_air_utot_min": [
+      "total oxygen fixed where the other basis lets it vary"
+    ],
+    "basis_air_utot_max": [
+      "total oxygen fixed where the other basis lets it vary"
+    ],
     "one_uniform": [
       "no DME formation"
     ],
@@ -982,6 +1073,14 @@
     ],
     "one_step_max": [
       "the other basis, one phase, x_m from 5 %"
+    ],
+    "cause_no_use_utot_min": [
+      "the other basis, causes, profile and number of tanks",
+      "half of the oxygen consumed instead of none"
+    ],
+    "cause_no_use_utot_max": [
+      "the other basis, causes, profile and number of tanks",
+      "half of the oxygen consumed instead of none"
     ],
     "cause_no_dme_min": [
       "the other basis, causes, profile and number of tanks"
@@ -1208,6 +1307,21 @@
     "c9_gain_min": [
       "Fig. 10 read at f 1 for the staging"
     ],
+    "meas_dY_min": [
+      "conversion of Fig. 5 read instead of the yield"
+    ],
+    "meas_dY_max": [
+      "conversion of Fig. 5 read instead of the yield"
+    ],
+    "meas_dY_low_min": [
+      "conversion of Fig. 5 read instead of the yield"
+    ],
+    "meas_dY_high_max": [
+      "conversion of Fig. 5 read instead of the yield"
+    ],
+    "pfr_drawn_gap": [
+      "curves at f 0.8 read instead of the plug-flow curves of Fig. 10"
+    ],
     "c10_f0": [
       "bed height left out of the abscissa of Fig. 10"
     ],
@@ -1236,6 +1350,12 @@
       "refit with air where 9 %, 5 % and nitrogen are meant"
     ],
     "refit_step_5": [
+      "refit with air where 9 %, 5 % and nitrogen are meant"
+    ],
+    "refit_step_utot_n2": [
+      "refit with air where 9 %, 5 % and nitrogen are meant"
+    ],
+    "refit_step_utot_5": [
       "refit with air where 9 %, 5 % and nitrogen are meant"
     ],
     "refit_step_9_min": [
@@ -1342,7 +1462,7 @@
     ]
   },
   "rows": {
-    "defined": 45,
-    "recorded": 45
+    "defined": 47,
+    "recorded": 47
   }
 }
