@@ -3084,12 +3084,13 @@ models:
     slug: prater-relation
     title: "The Prater relation: temperature slaved to concentration in a catalyst particle"
     description: >
-      One linear identity fixes the temperature everywhere inside a catalyst
-      particle from the concentration alone, whatever the kinetics and whatever
-      the shape. Proved symbolically, confirmed across 324 pymrm solves and an
-      independent collocation solve, with the sensitivity of that confirmation
-      measured by injecting defects, and then broken on purpose: a film with
-      unequal Biot numbers, and a transient with Lewis number away from one.
+      At steady state, with one reaction, constant properties and uniform surface
+      values, the temperature inside a catalyst particle is a linear function of
+      the concentration, whatever the rate law and the shape. Proved symbolically
+      and confirmed on two-field solves, with injected defects showing what that
+      confirmation is worth. Written with bulk-gas values it fails when the two
+      film Biot numbers differ, and in a start-up it fails when the Lewis number
+      is not one.
     section: B
     status: published
     page: pages/B1.6-prater-relation/
