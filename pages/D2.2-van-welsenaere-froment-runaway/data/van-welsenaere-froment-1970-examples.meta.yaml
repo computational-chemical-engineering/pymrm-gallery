@@ -46,9 +46,11 @@ completeness:
     30 of the numbers printed in Section 6 are here, including the
     intermediate steps of Example 1(b), so that a reimplementation can be
     checked at each stage rather than only at the answer. Section 6 prints a few
-    more that are not in the file: the temperature difference of Example 1(b),
-    the wall temperature and inlet pressure of the critical case in Example 3,
-    and a coefficient in Example 4.
+    more that are not in the file: the temperature differences of Example 1
+    (31.6 and 29.6 K), the critical temperature quoted in Example 2 (printed as
+    T_M = 654.6 K, which is the value of the second criterion; T_M is 656.6 K in
+    Examples 1(a) and 4), the wall temperature and inlet pressure of the critical
+    case in Example 3 (641 K, 0.01095 atm), and a coefficient in Example 4 (15.49).
 
 columns:
   - {name: example,    unit: "-",    description: "1a, 1b, 2, 3 or 4"}

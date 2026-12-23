@@ -28,16 +28,18 @@
 #
 # **In a cooled tubular reactor with an exothermic first-order reaction, a small rise
 # of the inlet pressure can turn a mild hot spot into a runaway, and two criteria
-# from 1970 estimate the critical inlet pressure without integrating the reactor.
-# For the paper's base case, with feed and wall at the same temperature between 600
-# and 700 K, the mean of the two limits that the first criterion gives is 0.3 to
-# 1.2 % above the value from integration; for the second criterion it is 1.7 to
-# 4.7 % above. The limits themselves are far apart: by 27 to 66 % of the critical
-# pressure for the first criterion and 21 to 37 % for the second. The second
-# criterion is the more conservative one only in the simplified form the paper
-# uses: with the full locus of inflexion points its critical pressure is 4.9 to
-# 20.5 % above that of the first. Both mark the start of the sensitive region: at 625 K
-# the hot spot climbs most steeply about 10 % above the first criterion's critical
+# from 1970 estimate the critical inlet pressure without integrating the reactor: the
+# first from the highest point of the curve on which all temperature maxima lie in the
+# pressure-temperature plane, the second from the first inflexion point of the
+# temperature profile before its maximum. For the paper's base case, with feed and
+# wall at the same temperature between 600 and 700 K, each criterion gives a lower and
+# an upper limit that lie far apart, by 27 to 66 % of the critical pressure for the
+# first and 21 to 37 % for the second, but the mean of the two is only 0.3 to 1.2 %
+# (first) and 1.7 to 4.7 % (second) above that criterion's own value from integration.
+# The second criterion is the more conservative one only in the simplified form the
+# paper uses: with the full locus of inflexion points its critical pressure is 4.9 to
+# 20.5 % above that of the first. The first criterion marks the start of the sensitive
+# region: at 625 K the hot spot climbs most steeply about 10 % above its critical
 # pressure.**
 
 # %%
@@ -99,8 +101,9 @@ claims = Claims(PAGE.split("-")[0])
 # results into an empirical chart, which requires trial and error to use and is
 # tied to his modified rate expression.
 #
-# Van Welsenaere and Froment look instead for **intrinsic** features of the solution, characteristic points that exist in the temperature
-# profile whether or not anyone has computed it, and translated them into the
+# Van Welsenaere and Froment look instead for **intrinsic** features of the solution,
+# characteristic points that exist in the temperature profile whether or not anyone
+# has computed it, and translate them into the
 # *p*–*T* phase plane, where they become geometry. The result is a set of
 # closed-form inequalities on the inlet conditions. No computer, which in 1970 was
 # the point.
@@ -161,8 +164,8 @@ claims = Claims(PAGE.split("-")[0])
 #
 # **Second criterion, as modified by the paper.** An inflexion point *before* the
 # maximum marks a growing hot spot. With the simplified locus: **the critical
-# trajectory is the one tangent to the $p_s$ curve.** The tangency condition reduces to one implicit equation in
-# $t = a/T_i$ (Eq. 20),
+# trajectory is the one tangent to the $p_s$ curve.** The tangency condition reduces
+# to one implicit equation in $t = a/T_i$ (Eq. 20),
 #
 # $$
 # K = \frac{t-2}{t\,\mathrm{e}^{-t+20}}\left[1 - t\left(1 - \frac{t}{t_w}\right)\right],
@@ -483,7 +486,7 @@ print(f"steepest d ln T_max / d ln p0 at {STEEP_PCT:.1f} % above criterion 1's c
 # Their Fig. 8 gives the critical inlet pressure against the wall temperature from
 # 600 to 700 K: lower limit, upper limit, mean and exact value for both criteria,
 # with Barkelew's points. On the printed figure the means and the exact values
-# nearly coincide. Here the same quantities are recomputed at 21 wall temperatures,
+# nearly coincide up to about 660 K and separate above it. Here the same quantities are recomputed at 21 wall temperatures,
 # each criterion's exact value by the same back-integration, so that the *width of
 # the bracket* and the error of its mean can be read in percent. "Criterion 2" is
 # the paper's modified form, with the simplified $p_s$ curve.
@@ -843,6 +846,7 @@ def march(p_end, step, **kw):
 print("   the march with coarser steps, with and without its branch-jump check:")
 print("   " + march(0.019, 1e-3))
 print("   " + march(0.019, 1e-3, max_change=None) + "   (max_change=None)")
+print("   " + march(0.021, 1e-4) + "   (the check stops it however fine the steps)")
 
 # %%
 # 6. The full inflexion locus against the temperature profile itself: the root of the
@@ -1133,7 +1137,7 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # **Their Fig. 8 in numbers.** The figure draws both criteria's limits, means and
 # exact values from 600 to 700 K, and the text states that the second criterion is
 # the more conservative and has the narrower band. The recomputation puts percentages
-# on both statements and separates the means, which overlap on the printed figure.
+# on both statements and separates the means, which overlap on the printed figure below about 660 K.
 #
 # **The bracket is wide**: 27 % to 66 % of the value it brackets for the first
 # criterion, 21 % to 37 % for the second. So the useful output of the method was
@@ -1155,8 +1159,8 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # at every wall temperature: +0.3 % to +1.2 % against its own exact value, where
 # the second criterion's midpoint runs +1.7 % to +4.7 % high. Section 6 gives
 # numbers for both criteria only at $T_w$ = 625 K, where their exact critical
-# pressures differ by 0.9 %, and concludes they "entirely confirm" each other. Already there the first
-# criterion's midpoint is 0.8 % above its exact value and the second's 3.2 %:
+# pressures differ by 0.9 %, and concludes they "entirely confirm" each other.
+# Already there the first criterion's midpoint is 0.8 % above its exact value and the second's 3.2 %:
 # narrower bracket and better midpoint are different virtues, and here they
 # belong to different criteria.
 #
@@ -1202,10 +1206,13 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #
 # **The sweep.** `trace_inlet` follows the hot spot over a list of inlet pressures with
 # `pymrm.continuation`. At 625 K it reaches 0.019 atm in steps of 1e-4 atm. With coarser
-# steps the branch-jump check can stop it, as printed under check 5 of the validation,
-# and at higher pressures it stops the fine steps too. The message then suggests a
-# fold; the differential equations have none. Check `success`, take smaller steps, or pass `max_change=None`,
-# and compare the last state with an independent solve.
+# steps the branch-jump check can stop it, as printed under check 5 of the validation;
+# smaller steps then help. Above the pressure where the check stops the march with
+# steps of 1e-4 atm (printed under check 5) it stops however small the steps are, and
+# the message suggests a fold; the differential equations have none. There, pass
+# `max_change=None`, check `success`, and compare the hot spot with `integrate_profile`:
+# an independent `solve` from the inlet state does not converge that far above the
+# critical pressure.
 #
 # **Watch the units.** $c_p$ is volumetric here. If you take $c_p$ from a data
 # book in kcal/(kg·°C), multiply by $\rho_g$ before using it in $B$ and $C$.

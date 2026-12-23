@@ -2,21 +2,24 @@
 
 **In a cooled tubular reactor with an exothermic first-order reaction, a small rise of
 the inlet pressure can turn a mild hot spot into a runaway, and two criteria from 1970
-estimate the critical inlet pressure without integrating the reactor. For the paper's
-base case, with feed and wall at the same temperature between 600 and 700 K, the mean
-of the two limits that the first criterion gives is
-0.3 <!-- claim: mean_error_c1_min_pct --> to 1.2 <!-- claim: mean_error_c1_max_pct --> % above the
-value from integration; for the second criterion it is
-1.7 <!-- claim: mean_error_c2_min_pct --> to 4.7 <!-- claim: mean_error_c2_max_pct --> % above. The
-limits themselves are far apart: by 27 <!-- claim: bracket_width_c1_min_pct --> to
-66 <!-- claim: bracket_width_c1_max_pct --> % of the critical pressure for the first criterion
-and 21 <!-- claim: bracket_width_c2_min_pct --> to 37 <!-- claim: bracket_width_c2_max_pct --> % for
-the second. The second criterion is the more conservative one only in the simplified
-form the paper uses: with the full locus of inflexion points its critical pressure is
+estimate the critical inlet pressure without integrating the reactor: the first from
+the highest point of the curve on which all temperature maxima lie in the
+pressure-temperature plane, the second from the first inflexion point of the
+temperature profile before its maximum. For the paper's base case, with feed and wall
+at the same temperature between 600 and 700 K, each criterion gives a lower and an
+upper limit that lie far apart, by 27 <!-- claim: bracket_width_c1_min_pct --> to
+66 <!-- claim: bracket_width_c1_max_pct --> % of the critical pressure for the first and
+21 <!-- claim: bracket_width_c2_min_pct --> to 37 <!-- claim: bracket_width_c2_max_pct --> %
+for the second, but the mean of the two is only
+0.3 <!-- claim: mean_error_c1_min_pct --> to 1.2 <!-- claim: mean_error_c1_max_pct --> % (first) and
+1.7 <!-- claim: mean_error_c2_min_pct --> to 4.7 <!-- claim: mean_error_c2_max_pct --> % (second)
+above that criterion's own value from integration. The second criterion is the more
+conservative one only in the simplified form the paper uses: with the full locus of
+inflexion points its critical pressure is
 4.9 <!-- claim: inflexion_above_c1_min_pct --> to 20.5 <!-- claim: inflexion_above_c1_max_pct --> %
-above that of the first. Both mark the start of the sensitive region: at 625 K the hot
-spot climbs most steeply about 10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above
-the first criterion's critical pressure.**
+above that of the first. The first criterion marks the start of the sensitive region: at
+625 K the hot spot climbs most steeply about
+10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above its critical pressure.**
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Reference:** Van Welsenaere & Froment (1970), Chem Eng Sci 25(10) 1503–1516,
@@ -140,3 +143,6 @@ No PDF is needed to rebuild: both datasets are committed CSVs.
 - 2026-12-22: advised passing the wall temperature as an array to a constructor that accepted
   one number only; `RunawayTube` takes a profile of shape `(n_z,)` together with an explicit
   inlet temperature `T0`.
+- 2026-12-22: stated that the 30 example values are all the numbers printed in Section 6, and
+  that the paper's integrations are fourth-order Runge-Kutta; Section 6 prints a few more,
+  listed in the data sidecar, and the paper does not give the order.

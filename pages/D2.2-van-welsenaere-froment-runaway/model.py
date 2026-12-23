@@ -203,8 +203,8 @@ def inlet_limits(case, T_cr, Tw, T0=None):
 
     ``T0`` enters the lower limit only. Eq. 28, and with it the mean as an
     estimate of the critical inlet pressure, holds for ``T0 = T_w`` (the
-    default); for another inlet temperature use the lower limit alone, or
-    :func:`critical_p0` with ``T0``.
+    default); for ``T_w < T0 <= T_cr`` use the lower limit alone (the paper's
+    condition for Eq. 26), and below ``T_w`` use :func:`critical_p0` with ``T0``.
 
     Eq. 27 is the general lower limit; at the first criterion's ``T_M`` it
     coincides with Eq. 29, because Eq. 8 makes ``T_M^2 = a (T_M - T_w)``.
@@ -464,7 +464,9 @@ class RunawayTube:
         sub-step is halved. ``None`` switches the check off. In the runaway
         region the hot spot moves far for a small change of inlet pressure, so
         the check can stop the march there although the differential equations
-        have no fold: check ``success``, and take smaller steps or ``None``.
+        have no fold: check ``success``; take smaller steps, or ``None`` where
+        these do not help (at 625 K above about 0.0197 atm), and compare with
+        :func:`integrate_profile`.
 
         Uniqueness is a property of the differential equations (an
         initial-value problem in ``z``), not of the discrete system: on a
