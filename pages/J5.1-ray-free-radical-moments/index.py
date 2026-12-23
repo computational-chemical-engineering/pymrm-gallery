@@ -16,27 +16,23 @@
 
 # %% [markdown]
 # ---
-# title: "Free-radical moments (Ray, 1972): what the polydispersity band 1.5 to 2.0 allows"
-# description: "Ray's free-radical moment equations in dimensionless groups, tests his statement that dead polymer formed at any instant has 1.5 <= mu_w/mu_n <= 2.0 and that larger values must come from variations with time or special phenomena such as the gel effect, by his two routes: the moments and the dead-polymer distribution."
+# title: "Free-radical polymerisation (Ray, 1972): what the polydispersity band 1.5 to 2.0 means"
+# description: "In Ray's (1972) equations for free-radical polymerisation, long chains formed at one moment have a polydispersity between about 1.5 and just under 2. The page works out the values in between from his equations and shows one batch, with chosen parameters, in which the polymer collected over time exceeds 2 because chains made late are shorter than chains made early."
 # categories: [sec:J, struct:S1, tier:T0, data:tier0, phase:liquid]
 # date: 2026-12-14
 # ---
 #
-# # Free-radical moments (Ray, 1972): what the polydispersity band 1.5 to 2.0 allows
+# # Free-radical polymerisation (Ray, 1972): what the polydispersity band 1.5 to 2.0 means
 #
 # **Catalog ID:** `J5.1` · **Structures:** `S1` (an initial value problem in time that is explicit under the quasi-steady-state approximation, so the solve is a quadrature) · **Tier:** T0
 #
-# Ray (1972) works the free-radical polymerisation of styrene in a batch reactor with a generating function and states that the dead polymer
-# formed at any instant has a polydispersity between 1.5 and 2.0, and that measured values above 2 must come from variations in operating
-# conditions with time or special phenomena such as the gel effect. He shows only the two end cases and gives no numerical rate constants for the example, so this page rewrites his equations in dimensionless groups
-# (every group value is CHOSEN and labelled) and asks what his own equations say between the ends, at finite chain length, and in his own isothermal
-# batch where monomer and initiator deplete.
-#
-# **Ray's band is the range of instantaneous polydispersities in the long-chain limit: the dead polymer made at any instant has
-# $\mathrm{PDI}_{inst} = 2 - \beta^2/2 - (3 - 3\beta/2 - \beta^2)/\mu + O(1/\mu^2)$ ($\beta$ the share of growing chains stopped by combination,
-# $\mu$ the growing-chain number average of eq 199). The instantaneous polydispersity never reaches 2 at any finite chain length, and on the tested
-# grid it leaves Ray's printed precision on the low side only for short growing chains. In the CHOSEN isothermal batch B0 (no combination, so
-# $\beta = 0$ throughout) the accumulated polydispersity rises above the band as $\alpha$ drifts, where frozen conditions stay below 2.** The numbers are in Results; a different verdict would be a result.
+# A polymer sample holds chains of many lengths; its polydispersity is the weight-average chain length divided by the number-average, and is 1 when all
+# chains are equally long. **In Ray's (1972) equations for free-radical polymerisation, long chains formed at one moment have a polydispersity between
+# about 1.5 (all growing chains stop by joining in pairs) and just under 2 (none do).** Ray states this range, and says that larger measured values must
+# come from conditions that vary with time or from special phenomena such as the gel effect. This page works out the values in between from his equations
+# ($2 - \beta^2/2$ for long chains, $\beta$ being the share of growing chains that stop by joining) and shows one batch, with parameters chosen here, in
+# which the polymer collected over time reaches 2.35 because chains made late are shorter than chains made early. Nothing here is a prediction for
+# styrene: Ray prints no numerical rate constants for his example.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -135,17 +131,18 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # - after the two end cases (long chains with no combination, eqs 212-213; long chains with only combination, eqs 214-216) the statement on p. 48:
 #   "the dead polymer formed at any instant will have 1.5 $\le$ $\mu_w/\mu_n$ $\le$ 2.0 depending on the relative amounts of chain transfer,
 #   disproportionation, and combination termination", and "Measured values of polydispersity larger than 2 must be due to variations in operating
-#   conditions ... with time or special phenomena such as the gel effect";
+#   conditions ... with time or special phenomena such as the gel effect". He prints the number and weight averages for any mixture of stopping steps at
+#   constant conditions (eqs 208 and 209) and works out the polydispersity only for the two end cases (eqs 212 to 216);
 # - Figs. 14 to 17 (p. 48 to p. 51), the weight distribution of styrene polymer after 1 h at varied temperature, initiator, monomer and solvent
 #   concentration, "by solving numerically the differential equations (198)" (p. 49).
 #
-# **What Ray does not give for this example:** any numerical value of a rate constant or of the initiator efficiency, the base conditions of Figs. 14 to 17, any polydispersity of a plotted curve,
-# the polydispersity between the two end cases (the band is a range with no formula or curve), the polydispersity of accumulated dead polymer in the
-# batch with depleting monomer and initiator, any free-radical result for a continuous reactor, and any validity test of the QSSA or of the long-chain
+# **What Ray does not give for this example:** any numerical value of a rate constant or of the initiator efficiency, the base conditions of Figs. 14 to 17, a printed polydispersity for any plotted curve,
+# the quotient $\mu_w/\mu_n$ for a mixture of stopping steps (eqs 208 and 209 print its two factors for any mixture at constant conditions; he works out the
+# quotient only for the two end cases), any value for the polydispersity of accumulated dead polymer in the batch with depleting monomer and initiator, any free-radical result for a continuous reactor, and any validity test of the QSSA or of the long-chain
 # hypothesis (LCH). Rebuilding Figs. 14 to 17 from Ray's account would require the missing numerical rate constants and base conditions. Section V.C gives no experimental comparison.
 #
 # **The question.** The two end cases give 2 (no combination, long chains) and 1.5 (only combination, long chains). What do Ray's own equations say
-# in between, at finite chain length, and for the accumulated polymer of his own batch?
+# in between, at finite chain length, and for the polymer accumulated in a batch in which monomer and initiator deplete?
 
 # %% [markdown]
 # ## The published model
@@ -198,7 +195,7 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # **Also CHOSEN:** the instantaneous rows use $\alpha = 0.999$. The R3 grids use 400 log-spaced values of $1-\alpha$ from $10^{-7}$ to 0.999 and 1001 values of
 # $\beta$. The time integration uses composite Simpson on uniform $\tau$ with 2048 intervals. The distribution is truncated at $N = 45000$ (about 45 times the
 # largest growing-chain number average in the batch cases, which occurs at the start of B0 and B1) and includes its closed-form tail. The linear blend of the two printed band edges
-# tests one reading of "depending on the relative amounts." The thresholds are half a unit of the last printed digit (below), and the monomer-balance bound is 0.01.
+# is a comparison this page chose; Ray proposes no blend. The thresholds are half a unit of the last printed digit (below), and the monomer-balance bound is 0.01.
 #
 # **Assumptions Ray makes and this page inherits, not tests:** the QSSA (eqs 186-190), the LCH in the monomer balance (eq 196: monomer consumed by
 # initiation and transfer is dropped), constant solvent, isothermal operation, no transfer to polymer, no gel effect.
@@ -228,7 +225,7 @@ UPPER_HALF = UPPER_PRINTED + half_unit(PR.loc["N1_upper", "printed"])  # 2.05: t
 
 
 def blend(beta):
-    """Linear blend of the two printed edges (the competing reading of Ray's range): 2.0 at beta = 0, 1.5 at beta = 1."""
+    """Linear blend of the two printed edges (a comparison chosen by this page, not proposed by Ray): 2.0 at beta = 0, 1.5 at beta = 1."""
     return UPPER_PRINTED - (UPPER_PRINTED - LOWER_PRINTED) * beta
 
 
@@ -557,7 +554,7 @@ say("At $\\tau$ = <<t:.0f>> the B0 distribution has $\\mu_n$ = <<a:.1f>> and $\\
 # **Rules fixed before the run** (thresholds from half a unit of the last printed digit): BAND HOLDS iff no grid point has $\mu_w/\mu_n \ge 2$ and none with
 # $\alpha \ge \alpha_c$ falls below 1.45, where $\alpha_c$ is the root at which the pure-combination edge $1 + \alpha/2$ reaches 1.45;
 # QUADRATIC iff the exact long-chain limit at $\beta = 0.5$ equals $2 - \beta^2/2$ to $10^{-9}$ and lies at least 0.05 above the linear blend of Ray's two printed
-# edges (the competing reading of "depending on the relative amounts").
+# edges (a comparison CHOSEN by this page: Ray writes "depending on the relative amounts" and proposes no blend).
 
 # %%
 T_R3 = time.time()
@@ -604,10 +601,10 @@ plt.tight_layout()
 plt.show()
 
 # %% [markdown]
-# ### R4. Drift in Ray's own batch
+# ### R4. Drift in a batch by Ray's equations, with groups chosen here
 #
 # The batch of eqs 195-197 depletes monomer and initiator. $\alpha$ drifts in the chosen batches, and $\beta$ drifts in TC. For the accumulated dead polymer Ray prints no polydispersity (his
-# Figs. 14-17 show distributions only). **Rules fixed before the run:** DRIFT LIFTS iff the accumulated polydispersity of B0 at $\tau_{end}$ is at least the upper edge
+# Figs. 14-17 show distributions only). Ray's own batches are the styrene cases of Figs. 14 to 17; this page does not compute their polydispersity. **Rules fixed before the run:** DRIFT LIFTS iff the accumulated polydispersity of B0 at $\tau_{end}$ is at least the upper edge
 # at Ray's printed precision (2.05) while the frozen value (constant conditions at the initial state, eqs 208 and 209) is below 2; B1 INSIDE iff the largest accumulated polydispersity
 # found by the B1 scan on $[0.05, \tau_{end}]$ and its local refinement is at most 2.05.
 
@@ -621,6 +618,8 @@ say("- **B0** (no combination): accumulated $\\mu_w/\\mu_n$ = <<a:.6f>> at $\\ta
     "[0.05, 2]. The root from `brentq` on adaptive `quad` agrees to <<g:.1e>>.",
     a=S_B["r4_b0_pdi"], t=TAU_END, f=S_B["r4_b0_frozen"], v=S_B["verdict_drift"], m=S_B["_margin_drift"], ts=S_T["r4_tau_star"],
     xs=S_T["r4_X_star"], g=S_T["r4_tau_gap"])
+say("- With $\\kappa$ = <<k1:.0f>> instead of <<k2:.0f>> and all else equal the B0 batch ends at <<a:.4f>>: above 2, but inside the band at Ray's printed precision. "
+    "How far drift lifts the polydispersity depends on the chosen $\\kappa$.", k1=TC["kap"], k2=B0["kap"], a=S_B["r4_b0_kap1_pdi"])
 say("- **B1** (combination only): accumulated $\\mu_w/\\mu_n$ = <<a:.6f>> at $\\tau$ = <<t:.0f>>. The largest value found by the scan on $[0.05, \\tau_{end}]$ and local refinement is <<mx:.6f>>, "
     "with the scan maximum at $\\tau$ = <<ta:.2f>>. **<<v:s>>**, margin <<m:.4f>>.",
     a=S_B["r4_b1_pdi"], t=TAU_END, ta=S_B["_b1_argmax_tau"], mx=S_B["r4_b1_max"], v=S_B["verdict_b1"], m=S_B["_margin_b1"])
@@ -690,8 +689,8 @@ print(f"G4 identity, largest residual over the nodes (here {G4:.1e}); dead minus
 # %% [markdown]
 # **What the page does not claim.** Anything about styrene or Hamielec's model (no constant is printed; the groups are CHOSEN and B1 is not styrene); that Figs. 14 to 17
 # are reproduced (only the same axes, with CHOSEN groups); that the QSSA or the LCH hold (Ray asserts them, the QSSA by citation; page J5.3 tests a QSSA); anything about
-# continuous, segregated or micromixed reactors; the gel effect (page J5.3); the most probable distribution as a topic (page J5.2); that measured polydispersities above 2 come from
-# drift in practice: only that in Ray's equations constant conditions cannot exceed 2 and his own isothermal batch can, for the chosen groups; the Cauchy-Schwarz inequality without
+# continuous, segregated or micromixed reactors; the gel effect (page J5.3); the most probable distribution as a topic (catalogue number J5.2, no page yet); that measured polydispersities above 2 come from
+# drift in practice: only that in Ray's equations constant conditions cannot exceed 2 and an isothermal batch by his equations can, for the chosen groups; the Cauchy-Schwarz inequality without
 # its hypotheses ($q = 0$, no transfer, long chains); that a closure is used or needed; molar masses.
 
 # %% [markdown]
@@ -830,16 +829,26 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # (CHOSEN for a clean fourth order) and checked by `scipy.integrate.quad` and `solve_ivp`. pymrm contributes the checks: `pymrm.checks.find_roots` (through page J5.3's
 # `single_root`, which raises unless exactly one root is found) locates the band edge $\alpha_c$, the switch $\alpha_s$ and the crossing time $\tau^*$, and
 # `pymrm.checks.observed_orders` gives the Simpson orders and the order in $1/\nu_0$ at which the exact value approaches the long-chain form. What the page adds to
-# Ray is the question and its measurement: the polydispersity between and beyond his two end cases, and the accumulated polydispersity of his own batch.
+# Ray is the quotient of his eqs 208 and 209 written as one formula in $\beta$ and chain length, the proof that it stays below 2, and the accumulated
+# polydispersity of batches whose groups this page chose. Whether these results are already in the literature was not checked; Ray (p. 5) points to Bamford
+# et al. (1958) and Peebles (1971) for compiled distributions, not consulted here.
 
 # %% [markdown]
 # ## Reuse
 #
 # `model.py` holds Ray's moment equations for any set of the groups $\nu_0, \kappa, C_m, C_s, q$ (`moments`, `distribution`, `ivp_route`); `closed_form.py` holds the
 # constant-condition averages, the exact long-chain limit and the geometric tail. To adapt: pass other groups, or compute them from a rate-constant set
-# (page J5.3 prints PMMA constants, and Ray attributes the mechanism to Hamielec, Hodgins and Tebbens (1967), not consulted here; whether that paper prints the constants behind Figs. 14 to 17 is not checked). The QSSA and the LCH are inherited; use page J5.3's
-# non-QSSA system where they fail (high conversion, gel effect). Related pages: `J5.3` (bulk kinetics and the gel effect, imported for `single_root`),
-# `J5.6` (emulsion), `J5.2` (planned: the most probable distribution) and `J5.7` (planned: the full distribution by a population balance).
+# (page J5.3 prints PMMA constants, and Ray attributes the mechanism to Hamielec, Hodgins and Tebbens (1967), not consulted here; whether that paper prints the constants behind Figs. 14 to 17 is not checked). The QSSA and the LCH are inherited.
+#
+# - Page J5.3's system drops the QSSA for the growing chains and has the gel effect: use it where those matter. It keeps the LCH in its monomer balance and has
+#   no chain transfer, so it does not help for short chains.
+# - For short chains, put the monomer used by initiation and by transfer to monomer back into the balance (Ray's eq 184), which makes the monomer fraction a
+#   numerical solution instead of eq 197. `moments` returns the error of the LCH balance as `bal`. With eq 184 the monomer units balance once the dead chains of
+#   length one, which Ray's sums from $n = 2$ leave out, are counted as well.
+# - The termination constants here are defined by a radical loss of $(k_{tc}+k_{td})P^2$ (eq 183); double a tabulated value that is defined by $2k_tP^2$.
+#
+# Related pages: `J5.3` (bulk kinetics and the gel effect, imported for `single_root`) and `J5.6` (emulsion). The catalogue numbers `J5.2` (the most probable
+# distribution) and `J5.7` (the full distribution by a population balance) have no page yet.
 #
 # ## References
 #
@@ -852,8 +861,8 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
 SAYS = {
-    "r3_lch_limit": ["1.875"], "r3_quad_gap": ["0.125"], "r3_quad_gap_events": ["0.042"], "r3_grid_total": ["400400"], "r3_lch_slope": ["-2.000"], "r3_count_ge2": ["0"], "r3_max_gap_to_2": ["3.0e-07"],
-    "r3_alpha_c": ["0.9000"], "r3_alpha_s": ["0.5858"], "r3_lower_count": ["0"], "r3_lower_total": ["343343"], "r4_b0_kap1_pdi": ["2.0158"], "r4_b0_pdi": ["2.3526"], "r4_b0_frozen": ["1.9970"],
+    "r3_lch_limit": ["1.875"], "r3_grid_total": ["400400"], "r3_lch_slope": ["-2.000"], "r3_count_ge2": ["0"], "r3_max_gap_to_2": ["3.0e-07"],
+    "r3_alpha_c": ["0.9000"], "r3_alpha_s": ["0.5858"], "r3_lower_count": ["0"], "r3_lower_total": ["343343"], "r4_b0_kap1_pdi": ["2.0158"], "r4_b0_pdi": ["2.35", "2.3526"], "r4_b0_frozen": ["1.9970"],
     "r4_tau_star": ["0.4440"], "r4_X_star": ["0.5491"], "r4_b1_pdi": ["1.7689"], "r4_tc_pdi": ["1.9438"], "r4_tc_frozen": ["1.9106"],
     "r3_pdi_b0": ["1.9970"], "r3_pdi_b05": ["1.8730"], "r3_pdi_b1": ["1.4995"], "r1_m2_growing_pdi": ["1.999"], "v3_orders_inside": ["24"],
     "v3_orders_total": ["24"], "v7_balance_tc": ["1.48e-03"], "v7_balance_b1": ["1.88e-03"], "r1_eq216_gap": ["5.0e-04"],

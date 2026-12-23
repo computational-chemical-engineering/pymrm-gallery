@@ -1,12 +1,18 @@
-# J5.1: free-radical moments, what Ray's polydispersity band "1.5" to "2.0" allows
+# J5.1: Free-radical polymerisation (Ray, 1972): what the polydispersity band 1.5 to 2.0 means
 
-**A model paper with printed equations and calculated styrene distributions, no numerical rate constants for the example, and a polydispersity band its own equations can test.**
+A polymer sample holds chains of many lengths; its polydispersity is the weight-average chain length divided by the number-average, and is 1 when all
+chains are equally long. **In Ray's (1972) equations for free-radical polymerisation, long chains formed at one moment have a polydispersity between
+about 1.5 (all growing chains stop by joining in pairs) and just under 2 (none do).** Ray states this range, and says that larger measured values must
+come from conditions that vary with time or from special phenomena such as the gel effect. This page works out the values in between from his equations
+($2 - \beta^2/2$ for long chains, $\beta$ being the share of growing chains that stop by joining) and shows one batch, with parameters chosen here, in
+which the polymer collected over time reaches 2.35 <!-- claim: r4_b0_pdi --> because chains made late are shorter than chains made early. Nothing here is a prediction for
+styrene: Ray prints no numerical rate constants for his example.
 
 Ray (1972, section V.C) works the free-radical polymerisation of styrene in a batch reactor and states, p. 48, that "the dead polymer
 formed at any instant will have 1.5 $\le$ $\mu_w/\mu_n$ $\le$ 2.0", and that measured values "larger than 2 must be due to variations in operating
-conditions ... with time or special phenomena such as the gel effect" (the gel effect is page J5.3). The ellipsis hides Ray's parenthesis "(monomer, concentration, initiator concentration, temperature, etc.)"; it names monomer and initiator concentration, so B0 is an instance of his sentence. He shows only the two end cases (eqs 212 to 216) and gives no numerical rate constants for the example. This page rewrites his equations in
+conditions ... with time or special phenomena such as the gel effect" (the gel effect is page J5.3). The ellipsis hides Ray's parenthesis "(monomer, concentration, initiator concentration, temperature, etc.)"; it names monomer and initiator concentration, so B0 is an instance of his sentence. He prints the number and weight averages for any mixture of stopping steps at constant conditions (eqs 208 and 209) and works out the polydispersity only for the two end cases (eqs 212 to 216); he gives no numerical rate constants for the example. This page rewrites his equations in
 dimensionless groups (every group value is CHOSEN and labelled), solves them by his two routes, the moments (eqs 204 to 207) and the dead-polymer
-distribution (eq 198), and asks what they say between the ends, at finite chain length, and in his own isothermal batch.
+distribution (eq 198), and asks what they say between the ends, at finite chain length, and in an isothermal batch by his equations.
 
 - **Structures:** `S1` (an initial value problem in time, explicit under the quasi-steady-state approximation, so the solve is a quadrature)
 - **References:** W. H. Ray, J. Macromol. Sci.-Revs. Macromol. Chem. C8(1), 1-56 (1972), doi 10.1080/15321797208068168, read from the page
@@ -19,8 +25,7 @@ distribution (eq 198), and asks what they say between the ends, at finite chain 
 
 **Ray's band is the range of instantaneous polydispersities in the long-chain limit.** For the dead polymer formed at
 any instant, $\mu_w/\mu_n = 2 - \beta^2/2 - (3 - 3\beta/2 - \beta^2)/\mu + O(1/\mu^2)$ ($\beta$ the share of growing chains stopped by combination,
-$\mu$ the growing-chain number average of eq 199): at a combination share of one half the long-chain limit is 1.875 <!-- claim: r3_lch_limit -->, 0.125 <!-- claim: r3_quad_gap -->
-over the linear blend of Ray's two printed edges (verdict QUADRATIC, for blends linear in this CHOSEN $\beta$; counted as a share of termination events (a combination counted once) the same limit lies 0.042 <!-- claim: r3_quad_gap_events --> from its blend, inside half a unit), with slope -2.000 <!-- claim: r3_lch_slope --> in $1 - \alpha$. The polydispersity
+$\mu$ the growing-chain number average of eq 199): at a combination share of one half the long-chain limit is 1.875 <!-- claim: r3_lch_limit -->, with slope -2.000 <!-- claim: r3_lch_slope --> in $1 - \alpha$. The polydispersity
 stays below 2 at every chain length (a quadratic with a negative discriminant, by sympy); on the 400 by 1001 grid the count at or above 2 is
 0 <!-- claim: r3_count_ge2 --> of 400400 <!-- claim: r3_grid_total -->, the largest value lying 3.0e-07 <!-- claim: r3_max_gap_to_2 --> short of 2, at the long-chain end of the grid (the 3/$\mu$ term), so it measures the grid. The polydispersity tends to 2 as chains lengthen at $\beta=0$. The pure-combination edge reaches the low edge at Ray's printed precision (the printed edge less half a unit of its last digit) at
 $\alpha_c$ = 0.9000 <!-- claim: r3_alpha_c -->, a growing-chain number average of ten units. The two pure-case curves cross at
@@ -49,3 +54,9 @@ Misprints (R1 and V7 give numerical examples for eqs 185, 200 and 213; the page 
 `index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the moment, distribution and `solve_ivp` routes), `closed_form.py` (constant-condition
 averages, the exact long-chain limit, the geometric tail, the sympy re-derivations), `test_model.py`, `data/` (the printed values and the check values, each with a
 provenance sidecar), `meta.yaml`. `agreement.json` is written by the notebook.
+
+## Corrections
+
+- 2026-12-23: said that Ray does not give "the polydispersity between the two end cases (the band is a range with no formula or curve)" and named that polydispersity as the page's addition. Ray's eqs 208 and 209 (p. 47) print the number and the weight average for any mixture of stopping steps at constant conditions, and their quotient is that polydispersity. The page adds the quotient as one formula and the proof that it stays below 2.
+- 2026-12-23: advised page J5.3's system where the long-chain hypothesis fails. J5.3 keeps that hypothesis in its monomer balance and has no chain transfer, so it does not help for short chains. It does drop the quasi-steady state for the growing chains and has the gel effect.
+- 2026-12-23: called the batch of R4 Ray's "own batch". It uses his equations with groups chosen by the page. Ray's own batches are the styrene cases of Figs. 14 to 17, whose polydispersity the page does not compute.
