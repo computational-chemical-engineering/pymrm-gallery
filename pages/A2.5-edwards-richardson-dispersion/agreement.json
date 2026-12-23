@@ -508,7 +508,7 @@
       "kind": "value",
       "value": 0.8237875048368921,
       "rtol": 0.001,
-      "note": "read from Figure 15, reading error 0.00"
+      "note": "read from Figure 15, reading error 0.02"
     },
     "fig15_resid": {
       "kind": "value",
@@ -753,12 +753,6 @@
     ],
     "n_fig9_markers": [
       "55"
-    ],
-    "eq18_pe_max": [
-      "3.19"
-    ],
-    "eq18_re_at_pe_max": [
-      "3.2"
     ],
     "eq18_over_sinclair_potter_low_end": [
       "3.3"

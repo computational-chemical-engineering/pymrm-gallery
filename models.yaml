@@ -1268,9 +1268,10 @@ models:
     description: >
       Gas spreads along a packed bed by molecular diffusion at low Reynolds number
       and by mixing in the pores at high. Edwards and Richardson's correlation for
-      argon in air follows their own 55 points to 11.75 % on average for beads of
-      0.0377 to 0.60 cm; it does not hold for finer particles, and another
-      laboratory's curve for air lies a factor 2 to 3 lower at Re of 1 to 4. The
+      argon in air follows the 55 points read from their figure to 11.75 % on average
+      for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low
+      Reynolds number, and another laboratory's curve for air gives a dispersion
+      coefficient 2 to 3 times larger at Re of 1 to 4. The
       pulse experiment is simulated in pymrm and inverted with the paper's two-point
       moment method, which shows how much of a fitted dispersion coefficient can be
       the grid.

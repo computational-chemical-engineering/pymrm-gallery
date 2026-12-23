@@ -1,17 +1,16 @@
 # A2.5: Where the axial dispersion coefficient comes from
 
-**Gas flowing through a packed bed spreads along the flow by molecular diffusion,
-which dominates at low Reynolds number, and by mixing in the pores, which dominates
-at high. Edwards and Richardson measured this with pulses of argon in air and fitted
-a correlation that follows their own 55 <!-- claim: n_fig9_markers --> points with a
-mean deviation of 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev -->, for beads of
-"0.0377-0.60 cm" at Re "from 0.008 to 50". In it the ratio `u d_p/D_L` rises to 3.19
-<!-- claim: eq18_pe_max --> near Re = 3.2 <!-- claim: eq18_re_at_pe_max --> and falls
-back towards 2, but another laboratory's curve for air, drawn in the same paper,
-shows no maximum and lies a factor 3.3
-<!-- claim: eq18_over_sinclair_potter_low_end --> (Re = 1.1) to 2.1
-<!-- claim: eq18_over_sinclair_potter_re35 --> (Re = 3.5) lower. For particles finer
-than those beads the correlation does not hold: the measured coefficient is up to 4.0
+**Gas flowing through a packed bed spreads along the flow: by molecular diffusion
+when the flow is slow, by mixing in the pores when it is fast. Edwards and
+Richardson measured this with pulses of argon in air, and their formula follows
+the 55 <!-- claim: n_fig9_markers --> points read from their figure with a mean
+deviation of 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev -->, for beads of
+"0.0377-0.60 cm". That is the scatter of one laboratory about its own fit:
+another laboratory's curve for air, drawn in the same paper, means a dispersion
+coefficient 2.1 <!-- claim: eq18_over_sinclair_potter_re35 --> to 3.3
+<!-- claim: eq18_over_sinclair_potter_low_end --> times larger at Reynolds numbers
+of 3.5 to 1.1. For finer particles the formula holds only at very low Reynolds
+number; above that the measured coefficient is up to 4.0
 <!-- claim: fig8_max_over_eq17 --> times larger. A simulation of the experiment can
 go wrong just as quietly: a first-order upwind scheme with implicit Euler on 400
 cells returns 4.5 <!-- claim: upwind_n400_over_true --> times the true coefficient
@@ -42,7 +41,7 @@ air, two response curves, and the two-point moment method that turns them into
 | Eq. (18) vs the Figure 9 markers | 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev --> mean absolute deviation, bias 0.003 % <!-- claim: eq18_vs_fig9_bias --> |
 | null: Eq. (15), no radial-mixing term | 29.91 % <!-- claim: eq15_vs_fig9_mean_abs_dev --> with a -29.83 % <!-- claim: eq15_vs_fig9_bias --> bias; 30 <!-- claim: n_points_above_pe2 --> of the 55 <!-- claim: n_fig9_markers --> points lie above its ceiling of Pe = 2 |
 | the same form with γ and the eddy coefficient refitted | 19.7 % <!-- claim: eq15_refit_mean_abs_dev --> |
-| the paper's own Appendix B scheme at `u δt/δx` = 0.5 | returns 0.75 <!-- claim: appendix_b_D_ratio --> of the true `D_L`, as `1 − (u δt/δx)²` predicts |
+| the scheme of the paper's Appendix B at `u δt/δx` = 0.5 (chosen here; the paper does not print its steps) | returns 0.75 <!-- claim: appendix_b_D_ratio --> of the true `D_L`, as `1 − (u δt/δx)²` predicts |
 | refit β to the digitised points (γ fixed) | 8.98 <!-- claim: beta_refit_gamma_fixed --> against the printed 9.7; block bootstrap 95 % interval 7.50 <!-- claim: beta_ci_gamma_fixed_lo --> to 9.94 <!-- claim: beta_ci_gamma_fixed_hi --> |
 | refit both parameters, a *different* estimator | γ = 0.702 <!-- claim: gamma_refit_free -->, β = 8.58 <!-- claim: beta_refit_free --> |
 | Eq. (18)'s constants from Eq. (17)'s | 1.28 % <!-- claim: eq18_coeff1_from_eq17_rel_dev --> and 0.31 % <!-- claim: eq18_coeff2_from_eq17_rel_dev --> |
@@ -102,8 +101,9 @@ fast-minority lags are grid values good to about 50 %, not converged numbers.
 The beds give the sign of the authors' Figure 15 and not its size. Read from the
 figure, the computed peak is late by 0.21 <!-- claim: fig15_lag_over_width --> of the
 measured curve's width at half height (reading error 0.02), it is 0.82
-<!-- claim: fig15_height_ratio --> times as high, and the two scaled curves differ by
-42 % <!-- claim: fig15_resid --> of the peak. The largest lag of the scans is 0.085
+<!-- claim: fig15_height_ratio --> times as high, and the difference of the two curves,
+each scaled to its own peak, spans 42 % <!-- claim: fig15_resid --> of the peak
+from its lowest to its highest value. The largest lag of the scans is 0.085
 <!-- claim: split_scan_lag_over_width_max --> in the same units, 2.5
 <!-- claim: fig15_lag_over_scan_max --> times smaller. A slow zone alone is therefore
 not shown to be enough.
@@ -128,8 +128,8 @@ the production route.
 - The 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev --> is the scatter of one
   laboratory's data about its own fit; see the comparison with Sinclair and Potter
   above.
-- The plug-flow map holds for the fitted bead sizes only, not for the finer
-  particles of Figure 8.
+- The plug-flow map holds for the fitted bead sizes only; for the finer
+  particles of Figure 8 only at very low Reynolds number.
 - The two-zone section shows sufficiency for the *sign* of the discrepancy only.
 - No particle-size test. Figure 9's five marker shapes were deliberately not
   extracted, because Eq. (18) contains no particle-size term.
@@ -168,24 +168,24 @@ repository deliberately does not carry.
 
 ## Corrections
 
-- 2026-12-22: stated of the size of the fine-particle discrepancy "Not answerable from
-  the paper", and that the page "reproduces the sign and the order of magnitude" of
+- 2026-12-22: stated "Not answerable from the paper" of whether a discrepancy like that of its
+  two-zone bed would have been visible to the authors, and that the page "reproduces the sign and the order of magnitude" of
   it. Figure 15 prints it: a lag of 0.21 <!-- claim: fig15_lag_over_width --> of the
   width at half height, 2.5 <!-- claim: fig15_lag_over_scan_max --> times the largest
   one of the two-zone beds, which reproduce the sign only.
 - 2026-12-22: stated that Appendix B tested convergence "by halving the intervals"
   and that "this page shows what the untested version costs". The authors refined
-  with δx/2 and δt/4, and their scheme has no `u h/2` term: at `u δt/δx` = 0.5 it
+  with δx/2 and δt/4, and their scheme has no `u h/2` term: at `u δt/δx` = 0.5 (chosen here; the paper does not print its steps) it
   returns 0.75 <!-- claim: appendix_b_D_ratio --> of `D_L`, where the page's upwind
   scheme overestimates it.
 - 2026-12-22: quoted "the transition is sharper with the material with the narrowest
   size range, occurring only at velocities near those giving rise to bed expansion"
-  without the words "(0.0097 cm glass)" that stand after "size range", and concluded
+  without the parenthesis after "size range", which names the 0.0097 cm glass, and concluded
   that "the paper is in tension with itself here". The sentence is about the beads of
-  Figure 15 only, and Figure 8 agrees with it: `D_L` is above its plateau at 28 %
-  <!-- claim: fig8_departure_over_umf_diakon --> of the minimum fluidisation velocity
-  for the diakon, 34 % <!-- claim: fig8_departure_over_umf_sand --> for the sand and
-  55 % <!-- claim: fig8_departure_over_umf_glass --> for the glass.
+  Figure 15 only, and Figure 8 agrees with it: the first marker more than 20 % above
+  the plateau is at 28 % <!-- claim: fig8_departure_over_umf_diakon --> of the minimum
+  fluidisation velocity for the diakon, 34 % <!-- claim: fig8_departure_over_umf_sand -->
+  for the sand and 55 % <!-- claim: fig8_departure_over_umf_glass --> for the glass.
 - 2026-10-31: stated that the two-zone sign rule holds "in 10 of the 12 volume
   splits scanned, and in all 8 of the 8 where the peak moves by more than
   0.05 %", with two exceptions at θ₁ = 0.35 and 0.65, and a largest lag of 1.14 %

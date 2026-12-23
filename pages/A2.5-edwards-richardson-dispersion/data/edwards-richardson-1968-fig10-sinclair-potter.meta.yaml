@@ -40,8 +40,10 @@ review:
 
 validation:
   internal_consistency: >
-    The upper end reads Pe = 2.52; the text (p. 116) prints 0.77 to 2.49 for the
-    range of the Peclet number.
+    The text (p. 116) prints Pe from 0.77 to 2.49 over Re of 0.1 to 20. The drawn
+    line runs from Re = 1.12, Pe = 0.72 to Re = 23.5, Pe = 2.52: the Peclet numbers
+    agree to 7 % and 1 %, the lower Reynolds number does not (0.1 against 1.1). This
+    file follows the line.
 
 columns:
   - name: reynolds

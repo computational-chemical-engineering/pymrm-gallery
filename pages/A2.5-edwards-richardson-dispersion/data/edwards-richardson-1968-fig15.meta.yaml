@@ -47,7 +47,7 @@ review:
 validation:
   internal_consistency: >
     The two highest circles are 96 px apart and differ by 3 px in height, so the
-    maximum of the computed curve lies between them for any smooth interpolant.
+    maximum of the computed curve lies between them for a cubic, an Akima and a parabolic interpolant.
 
 columns:
   - name: series

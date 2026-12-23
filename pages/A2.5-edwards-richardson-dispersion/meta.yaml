@@ -35,8 +35,8 @@ validation:
   # THE SIMULATED EXPERIMENT
   - "the whole measurement simulated and inverted: a pulse propagated through a pymrm bed, sampled at two detectors 100 cm apart, and inverted with the paper's own Eqs. (6) and (7), returns the input dispersion coefficient to 1.38e-5 relative at n = 3200 with van Leer (limiter correction implicit) and Crank-Nicolson on the upwind and diffusive operator, at observed orders 2.99 to 3.05 on successive grids"
   - "the numerical dispersion of the cheaper schemes predicted before the runs, with no fitted constant: u h/2 for first-order upwind plus u^2 dt/2 for implicit Euler accounts for the measured excess to within 0.42 % over eight runs and a factor of eight in grid spacing. At n = 400 the bare upwind scheme reports a dispersion coefficient 4.5 times the truth"
-  - "the finite-difference scheme of the paper's Appendix B (Eqs. 20 to 23) run on the same experiment: it returns D_L (1 - (u dt/dx)^2) to better than 1e-9, 0.75 D_L at u dt/dx = 0.5"
-  - "Figure 15 read as three ratios that need no scale: lag 0.21 of the width at half height, height ratio 0.82, scaled difference 42 %; the largest lag of the two-zone scans is 0.085 <!-- claim: split_scan_lag_over_width_max --> in the same units"
+  - "the finite-difference scheme of the paper's Appendix B (Eqs. 20 to 23) run on the same experiment: it returns D_L (1 - (u dt/dx)^2) to better than 1e-9, 0.75 D_L at u dt/dx = 0.5 (chosen here; the paper does not print its steps)"
+  - "Figure 15 read as three ratios that need no scale: lag 0.21 of the width at half height, height ratio 0.82, difference of the peak-scaled curves 42 % from its lowest to its highest value; the largest lag of the two-zone scans is 0.085 <!-- claim: split_scan_lag_over_width_max --> in the same units"
   - "the TVD step equations solved two ways: deferred correction on one factorisation (the production route) and newton with the exact ConvFluxTVD Jacobian agree below 1e-7 in the recovered D_L on the Figure 13 run and on the two-zone bed; newton is slower here"
   - "the two-zone model against an independent closed form, D_add = th1^2 th2^2 (u1-u2)^2/kappa: 3.07e-5 at n = 2000, third order on successive grids; doubling kappa in the solve or dropping the volume fractions from the mass matrix fails the check"
   # DEFECT INJECTION
@@ -88,9 +88,9 @@ agreement: >
 caveats: >
   The 11.75 % is a goodness of fit, not a prediction, and the scatter of one
   laboratory: in the paper's Figure 10 the curve of Sinclair and Potter, also for
-  air, lies a factor 2.1 to 3.3 below Eq. (18) at Re of 1.1 to 3.5 and has no
+  air, gives a Peclet number a factor 2.1 to 3.3 below Eq. (18) at Re of 3.5 to 1.1, so a larger D_L, and has no
   maximum. The correlation holds for beads of 0.0377 to 0.60 cm; for the finer
-  particles of Figure 8 the measured D_L is up to 4.0 times larger. The page tests no
+  particles of Figure 8 it holds only at very low Re, and above that the measured D_L is up to 4.0 times larger. The page tests no
   particle-size dependence: Figure 9's five marker shapes were deliberately not
   extracted, because Eq. (18) contains no particle-size term. Only one gas pair
   was ever run, so the kinematic viscosity in the Reynolds number is untested.

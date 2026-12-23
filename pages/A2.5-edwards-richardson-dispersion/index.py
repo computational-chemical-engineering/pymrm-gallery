@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Where the axial dispersion coefficient comes from: Edwards & Richardson's packed bed"
-# description: "Gas spreads along a packed bed by molecular diffusion at low Reynolds number and by mixing in the pores at high. Edwards and Richardson's correlation for argon in air follows their own data to 11.75 % on average for beads of 0.0377 to 0.60 cm; it does not hold for finer particles, and another laboratory's data for air lie a factor 2 to 3 lower at Re of 1 to 4. The pulse experiment is simulated in pymrm and inverted with the paper's two-point moment method."
+# description: "Gas spreads along a packed bed by molecular diffusion at low Reynolds number and by mixing in the pores at high. Edwards and Richardson's correlation for argon in air follows the 55 points read from their figure to 11.75 % on average for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low Reynolds number, and another laboratory's curve for air gives a dispersion coefficient 2 to 3 times larger at Re of 1 to 4. The pulse experiment is simulated in pymrm and inverted with the paper's two-point moment method."
 # categories: [sec:A, struct:S4, tier:T1, data:tier2, phase:gas]
 # date: 2026-08-02
 # ---
@@ -27,18 +27,17 @@
 # **Catalog ID:** `A2.5` · **Structures:** `S4` (1-D transient advection-dispersion) ·
 # **Tier:** T1
 #
-# **Gas flowing through a packed bed spreads along the flow by molecular diffusion,
-# which dominates at low Reynolds number, and by mixing in the pores, which
-# dominates at high. Edwards and Richardson measured this with pulses of argon in
-# air and fitted a correlation that follows their own 55 points with a mean
-# deviation of 11.75 %, for beads of 0.0377 to 0.60 cm at Re = 0.008 to 50. In it
-# the ratio $u d_p/D_L$ rises to 3.19 near Re = 3.2 and falls back towards 2, but
-# another laboratory's curve for air, drawn in the same paper, shows no maximum and
-# lies a factor 2.1 to 3.3 lower between Re = 1.1 and 3.5. For particles finer than
-# those beads the correlation does not hold: the measured coefficient is up to 4.0
-# times larger. A simulation of the experiment can go wrong just as quietly: a
-# first-order upwind scheme with implicit Euler on 400 cells returns 4.5 times the
-# true coefficient from curves that look smooth.**
+# **Gas flowing through a packed bed spreads along the flow: by molecular diffusion
+# when the flow is slow, by mixing in the pores when it is fast. Edwards and
+# Richardson measured this with pulses of argon in air, and their formula follows
+# the 55 points read from their figure with a mean deviation of 11.75 %, for beads
+# of "0.0377-0.60 cm". That is the scatter of one laboratory about its own fit:
+# another laboratory's curve for air, drawn in the same paper, means a dispersion
+# coefficient 2.1 to 3.3 times larger at Reynolds numbers of 3.5 to 1.1. For finer
+# particles the formula holds only at very low Reynolds number; above that the
+# measured coefficient is up to 4.0 times larger. A simulation of the experiment can
+# go wrong just as quietly: a first-order upwind scheme with implicit Euler on 400
+# cells returns 4.5 times the true coefficient from curves that look smooth.**
 #
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) takes the axial-dispersion
 # reactor as given and asks what its boundary conditions mean.
@@ -858,8 +857,9 @@ Figure 13 conditions with {N_APP_B} cells it returns
 {APP_B[COURANTS[1]]:.4f} $D_L$ at {COURANTS[1]}, the predicted values to better than
 1e-9 (here {APP_B_GAP:.1e}). It *under*estimates the dispersion, where the upwind
 scheme overestimates it. They tested convergence with $\delta x/2, \delta t/4$, which
-halves $\delta t/\delta x$ and so divides this error by four; the steps they used are
-not printed.
+halves $\delta t/\delta x$ and so divides this error by four; they state the condition
+themselves: the solutions "converge as $\delta x\to 0$ and $\delta t/\delta x\to 0$"
+(p. 122). The steps they used are not printed.
 """))
 
 # %% [markdown]
@@ -940,10 +940,12 @@ regime (slow flow, small particles) where laboratory reactors live.
 
 The map holds for the fitted sizes, {P['particle_diameter_min']} to
 {P['particle_diameter_max']:.2f} cm. For the finer particles of Figure 8 the measured
-$D_L$ is up to {FIG8_MAX:.1f} times the one of Eq. (17), and more than
+$D_L$ is up to {FIG8_MAX:.1f} times the one of Eq. (17) (reading error about 2 %), and more than
 {FIG8_HIGH:g} times it at some Re between {fig8_high.reynolds.min():.2f} and
 {fig8_high.reynolds.max():.2f}, so $\mathrm{{Pe}}_L$ from this map is too high there by
-the same factor and the map must not be used for them (next section).
+the same factor. For such particles Eq. (17) holds only at very low Reynolds number
+(p. 121), where $D_L$ is still on its plateau; above that the map must not be used
+(next section).
 """))
 
 # %% [markdown]
@@ -1155,6 +1157,7 @@ _moved = [shape_ratios(*fig15_curves(a, b))
           for a, b in ((READ_PX, 0), (-READ_PX, 0), (0, READ_PX), (0, -READ_PX))]
 FIG15_ERR = {k: max(abs(m[k] - FIG15[k]) for m in _moved) for k in FIG15}
 FIG15_ERR["lag_w"] += abs(_lag_par - FIG15["lag_w"])
+FIG15_ERR["height"] += abs(FIG15["height"] - COMP15.concentration.max() / MEAS15.concentration.max())  # the highest circle taken as the peak
 SCAN_TOP = th_scan.iloc[I_MAX]                 # the bed of the largest lag of the volume scan
 LAG_W_RATIO_SCAN = float(FIG15["lag_w"] / max(th_scan.lag_w.max(), scan.lag_w.max()))
 
@@ -1281,6 +1284,8 @@ scale. In the same units the slow case plotted above gives {slow['lag_w']:.3f},
 {slow['height']:.2f} and {slow['resid']:.1%}, and the bed with the largest lag of the
 volume-split scan {SCAN_TOP.lag_w:.3f}, {SCAN_TOP.height:.2f} and {SCAN_TOP.resid:.0%}.
 The two-zone beds of this page give the sign of Figure 15 and not its size.
+If the computed peak were at the first of its two highest points, the lag would still
+be 0.12. The factor holds for the pulse and the 100 cm section assumed here.
 
 **Δx is assumed, and it matters.** Figure 15's legend prints {DP15} cm beads,
 $\mathrm{{Re}}$ = {RE15} and $D_L$ = {DL15} cm²/s, and **not** the detector
@@ -1336,8 +1341,8 @@ This is what E&R write on p. 120 about these beads: "the transition is sharper w
 the material with the narrowest size range (0.0097 cm glass), occurring only at
 velocities near those giving rise to bed expansion". Earlier in the paragraph they
 say of the phenomenon in general that it "occurs at velocities considerably below
-those at which either bed expansion or fluidisation takes place". The two fit
-together. In Figure 8 the first marker whose $D_L$ is more than {OFF_PLATEAU - 1:.0%} above
+those at which either bed expansion or fluidisation takes place". The two do not
+contradict each other: the glass departs last. In Figure 8 the first marker whose $D_L$ is more than {OFF_PLATEAU - 1:.0%} above
 the plateau lies at {DEPARTURE['diakon']:.0%} of $u_\mathrm{{mf}}$ for the diakon and
 {DEPARTURE['sand']:.0%} for the sand, and at {DEPARTURE['glass beads']:.0%} for the
 glass.
@@ -1945,7 +1950,6 @@ value("l_over_dp_needed_re_slow", LDP_SLOW, rtol=FIXED)
 value("l_over_dp_needed_at_max", LDP_MAX, rtol=FIXED)
 # the numbers of the opening, checked against the claims
 for lit, nm in (("11.75 %", "eq18_vs_fig9_mean_abs_dev"), ("55", "n_fig9_markers"),
-                ("3.19", "eq18_pe_max"), ("3.2", "eq18_re_at_pe_max"),
                 ("3.3", "eq18_over_sinclair_potter_low_end"),
                 ("2.1", "eq18_over_sinclair_potter_re35"), ("4.0", "fig8_max_over_eq17"),
                 ("4.5", "upwind_n400_over_true")):
@@ -2329,10 +2333,13 @@ display(Markdown(rf"""
 **Between laboratories.** Read from Figure 10, the curve of Sinclair and Potter is at
 $\mathrm{{Pe}}$ = {_pe_sp[0]:.2f} at $\mathrm{{Re}}$ = {RE_SP[0]:.1f} and {_pe_sp[1]:.2f} at
 $\mathrm{{Re}}$ = {RE_SP[1]}, where Eq. (18) gives {Pe_eq18(RE_SP[0]):.2f} and
-{Pe_eq18(RE_SP[1]):.2f}: a factor {SP_LOW:.1f} and {SP_HIGH:.1f}, against a mean
+{Pe_eq18(RE_SP[1]):.2f}: a factor {SP_LOW:.1f} and {SP_HIGH:.1f} (reading error about 4 % in each
+coordinate), against a mean
 deviation of {V1['mad']:.1%} of E&R's own points. The curve still rises at its upper
 end, $\mathrm{{Pe}}$ = {fig10_sp.peclet.iloc[-1]:.1f} at $\mathrm{{Re}}$ =
-{fig10_sp.reynolds.iloc[-1]:.0f}.
+{fig10_sp.reynolds.iloc[-1]:.0f}. The text on p. 116 gives the range of that curve as
+$\mathrm{{Re}}$ = 0.1 to 20 and $\mathrm{{Pe}}$ = 0.77 to 2.49; the drawn line starts
+at $\mathrm{{Re}}$ = 1.1, and the line is used here.
 """))
 
 # %% [markdown]
