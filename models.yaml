@@ -10019,18 +10019,20 @@ models:
     slug: chiu-gel-effect
     title: "The gel effect without a switch: Chiu, Carratt and Soong's diffusion-controlled termination"
     description: >
-      Chiu, Carratt & Soong (1983) build the Trommsdorff-Norrish gel effect out of ONE
-      UNBRANCHED CONSTITUTIVE EQUATION - 1/k_t = 1/k_t0 + theta_t P/f(x), a reaction
-      resistance and a mass-transfer resistance in series - and criticise earlier
-      treatments for switching diffusion control on at a prescribed critical conversion
-      "in a somewhat ad hoc fashion".  THEIR COMPARISON WITH EXPERIMENT LIVES ONLY IN
-      FIGURES 3-9, whose markers are Marten & Hamielec's data, SO THAT HALF OF THE CASE
-      IS OUT OF SCOPE AND NOTHING IS DIGITISED; the page establishes nothing about
-      whether the model describes PMMA and says so.  Every parameter in Table II is a
-      FITTED number by the table's own title, so everything computed from them is a
-      CONSISTENCY CHECK on the authors' fit and on this transcription.
+      Chiu, Carratt & Soong (1983) describe the Trommsdorff-Norrish gel effect with one
+      equation for the termination constant, 1/k_t = 1/k_t0 + theta_t P/f(x), a reaction
+      and a diffusion resistance in series, so that no critical conversion has to be
+      chosen.  With the printed tables for methyl methacrylate at the higher initiator
+      loading the model gives
+      onsets of 0.26 <!-- claim: onset_x_50C -->, 0.35 <!-- claim: onset_x_70C --> and
+      0.44 <!-- claim: onset_x_90C --> at 50, 70 and 90 degC, within
+      0.01 <!-- claim: onset_max_abs_dev --> of the approximate values the paper
+      reads on its own curves.  This checks the transcription and the code, not the model against
+      measurements: THE COMPARISON WITH EXPERIMENT LIVES ONLY IN FIGURES 3-9, whose
+      markers are Marten & Hamielec's data, and nothing is digitised.  Table II's
+      parameters are fitted numbers by the table's own title (B is fixed at 0.03).
       THE HEADLINE IS THE PAPER'S OWN GRAPHICAL ONSET CONSTRUCTION, reconstructed from
-      the sentence that defines it (book p. 354) and computed rather than read: a
+      the sentence that describes it (book p. 354) and computed rather than read: a
       least-squares line over the decades L0-2 to L0-4 gives
       0.25516 <!-- claim: onset_x_50C -->, 0.34838 <!-- claim: onset_x_70C --> and
       0.44034 <!-- claim: onset_x_90C -->, the largest miss against the printed onsets
@@ -10045,7 +10047,7 @@ models:
       relative and an independent integration reproduces it to below
       1e-10 <!-- claim: onset_two_route_max_rel --> relative.
       TWO OF THE PAPER'S OWN CORRELATIONS ARE RECOMPUTED FROM ITS OWN TABLE II.
-      Figure 13's Arrhenius plots give 34.908161 <!-- claim: dE_theta_t_0258_kcal -->
+      Least-squares lines give 34.908161 <!-- claim: dE_theta_t_0258_kcal -->
       and 34.516600 <!-- claim: dE_theta_t_01548_kcal --> kcal/mol for theta_t and
       27.771564 <!-- claim: dE_theta_p_kcal --> for theta_p.  Figure 15's "All three
       points fall on the same straight line" holds to
@@ -10057,16 +10059,18 @@ models:
       degC, so what the comparison establishes is CONCAVITY IN T, the second
       difference of A being -0.007000 <!-- claim: A_second_difference -->, and not the
       quadratic form.
-      THE PAPER'S OWN FRAMING IS TESTED RATHER THAN RESTATED.  "Only a small number of
-      adjustable parameters" means 13 <!-- claim: n_fitted_distinct --> fitted numbers;
+      THE PAPER'S OWN FRAMING IS TESTED RATHER THAN RESTATED.  The aim of "only a small
+      number of adjustable parameters" comes to 13 <!-- claim: n_fitted_distinct -->
+      distinct values in Table II, one of them the fixed B;
       the paper's own Figures 13 and 15 compress them, but reproduce theta_t only to
       18.8281 % <!-- claim: compress_theta_t_max_rel -->, which moves the onset
-      conversion by 0.01633 <!-- claim: onset_compressed_shift_max -->.  The "ad hoc"
-      criticism survives a quantitative test: eq. 31 and 32 carry no branch, theta_t
-      moves the onset by only -0.21735 <!-- claim: onset_per_decade_theta_t --> per
-      decade, and the same model switched on at a critical conversion is concave down
-      before its switch and jumps 0.760194 <!-- claim: switch_logkt_jump --> of a
-      decade in log k_t at it.
+      conversion by 0.01633 <!-- claim: onset_compressed_shift_max -->.  Eq. 31 and
+      32 carry no branch, but the fitted theta_t still sets the onset
+      (-0.21735 <!-- claim: onset_per_decade_theta_t --> per decade at 50 degC).  The
+      paper's curvature argument against a switch holds at 50 degC, where the published
+      curve turns concave up at x = 0.0841 <!-- claim: concave_up_50C -->, and at 90 degC
+      only for a switch later than x = 0.30643 <!-- claim: concave_up_lower_x_max -->, up
+      to where the published curve is concave down too.
       THE QUASI-STEADY-STATE ASSUMPTION IS MEASURED AT EVERY CONDITION: its "more than
       a factor of 2" is 3.5176 <!-- claim: qssa_lam0_ratio_50C --> at the condition the
       paper plots and holds at 3 <!-- claim: qssa_n_above_2 --> of the six.
@@ -10074,12 +10078,12 @@ models:
       symbolically from eq. 21 (exactly zero), eq. 22's "Since r_D >> r_m" shown to
       cost exactly r_m/r_D, symbolically and through the flux a pymrm spherical-shell
       BVP computes (1.858e-05 <!-- claim: eq22_rm_over_rD_max_dev -->), and the moment
-      equations 12-17 reproduced from the chain-length equations summed over a seeded
-      population to below 1e-14 <!-- claim: moment_identity_ktc_max_rel --> relative,
-      including the k_tc terms no condition the paper reports exercises.
-      THREE PRINTED FEATURES ARE REPORTED AND NOT REPAIRED: Figure 3's legend
+      equations 12-17 reproduced from the chain-length equations (eq. 5 extended to
+      n = 1) summed over a seeded population to
+      below 1e-14 <!-- claim: moment_identity_ktc_max_rel --> relative, including the k_tc terms no condition the paper reports exercises.
+      FOUR PRINTED FEATURES ARE REPORTED AND NOT REPAIRED: Figure 3's legend
       transposes two digits of the lower initiator loading; Table I gives the
-      first-order k_d the units "L/min"; and book p. 353 reads "The presence model"
+      first-order k_d the units "L/min"; eq. 5 is printed for n >= 2 only; and book p. 353 reads "The presence model"
       [sic].
     section: J
     status: published
