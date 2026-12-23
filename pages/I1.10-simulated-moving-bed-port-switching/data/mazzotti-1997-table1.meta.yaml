@@ -1,0 +1,40 @@
+dataset_id: mazzotti-1997-table1
+title: "Mazzotti et al. (1997), Table 1, flow-rate ratios and purities of three epoxide runs, as printed"
+status: complete
+source:
+  authors: ["Mazzotti, M.", "Storti, G.", "Morbidelli, M."]
+  year: 1997
+  title: "Optimal operation of simulated moving bed units for nonlinear chromatographic separations"
+  container: "Journal of Chromatography A 769, 3-24"
+  doi: 10.1016/S0021-9673(97)00048-4
+  pages: "Table 1, p. 21 (journal page = PDF page + 2)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: >
+    Printed table. The paper takes the runs from its ref. [9] (Kusters et al., 1995), which was not consulted; the m_j were calculated by the paper from the experimental flow rates (p. 20), which it does not print.
+acquisition:
+  method: table
+  date: 2026-12-22
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every entry read on the image. Every column is kept as printed
+    text, so that the half unit of the last digit is known.
+  operator: "Claude Opus 5.6 (builder), 2026-12-22, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit: 0.005 in m_j, 0.05 in a purity, 0.5 g/l in the feed concentration"
+use: "Runs 1 to 3 of the page: inputs of every ring and moving bed, printed purities of R1, R5 and R7."
+columns:
+- {name: run, unit: "-", description: "run label"}
+- {name: cT, unit: "g/l", description: "feed racemate concentration c_A + c_B"}
+- {name: m1, unit: "-", description: "flow-rate ratio of section 1, Eq. 7"}
+- {name: m1_min, unit: "-", description: "lower bound of m1, Eq. 18 (printed in brackets)"}
+- {name: m2, unit: "-", description: "flow-rate ratio of section 2, Eq. 7"}
+- {name: m3, unit: "-", description: "flow-rate ratio of section 3, Eq. 7"}
+- {name: m4, unit: "-", description: "flow-rate ratio of section 4, Eq. 7"}
+- {name: m4_max, unit: "-", description: "upper bound of m4, Eq. 20 (printed in brackets)"}
+- {name: PE, unit: "%", description: "extract purity, experimental"}
+- {name: PR, unit: "%", description: "raffinate purity, experimental"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
