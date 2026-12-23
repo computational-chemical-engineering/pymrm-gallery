@@ -160,6 +160,31 @@
       "value": 0.2781144077461738,
       "rtol": 1e-06
     },
+    "rule_loo_miss_water": {
+      "kind": "value",
+      "value": -0.16403066609131112,
+      "rtol": 1e-06
+    },
+    "rule_loo_miss_tetradecane": {
+      "kind": "value",
+      "value": -0.35311639754285695,
+      "rtol": 1e-06
+    },
+    "rule_loo_miss_paraffin": {
+      "kind": "value",
+      "value": 0.3205156319886515,
+      "rtol": 1e-06
+    },
+    "rule_loo_miss_tellus": {
+      "kind": "value",
+      "value": 0.400360862048766,
+      "rtol": 1e-06
+    },
+    "rule_pred_factor_95": {
+      "kind": "value",
+      "value": 2.690034945089736,
+      "rtol": 1e-06
+    },
     "exp_free_slope": {
       "kind": "value",
       "value": -0.4089718942708825,
@@ -401,6 +426,11 @@
       "value": 0.37205967147471847,
       "rtol": 1e-06
     },
+    "slurry_reduction_max": {
+      "kind": "value",
+      "value": 2.6877409100436465,
+      "rtol": 1e-06
+    },
     "diam_ratio_water_063_over_010": {
       "kind": "value",
       "value": 1.1060768704334374,
@@ -594,6 +624,61 @@
     "probe_rate_max_tellus": {
       "kind": "value",
       "value": 0.9300007500515022,
+      "rtol": 1e-06
+    },
+    "probe_rate_max_wt_nodead": {
+      "kind": "value",
+      "value": 0.7269653423499577,
+      "rtol": 1e-06
+    },
+    "probe_rate_min_wt_deadtime": {
+      "kind": "value",
+      "value": 0.8189802519355781,
+      "rtol": 1e-06
+    },
+    "probe_tetradecane37_log_rate_over_kLaL": {
+      "kind": "value",
+      "value": 0.9418240253395241,
+      "rtol": 1e-06
+    },
+    "probe_water37_log_rate_over_kLaL": {
+      "kind": "value",
+      "value": 0.8915467495136173,
+      "rtol": 1e-06
+    },
+    "probe_tellus37_log_rate_over_kLaL": {
+      "kind": "value",
+      "value": 0.9988839172772557,
+      "rtol": 1e-06
+    },
+    "probe_water14_log_rate_over_kLaL": {
+      "kind": "value",
+      "value": 0.9044364512303963,
+      "rtol": 1e-06
+    },
+    "probe_water14_es0136_log_rate_over_kLaL": {
+      "kind": "value",
+      "value": 0.9975182027981011,
+      "rtol": 1e-06
+    },
+    "probe_water14_es0213_log_rate_over_kLaL": {
+      "kind": "value",
+      "value": 0.9997220314430272,
+      "rtol": 1e-06
+    },
+    "probe_log_rate_min_wt": {
+      "kind": "value",
+      "value": 0.8915467495136173,
+      "rtol": 1e-06
+    },
+    "probe_log_rate_max_wt": {
+      "kind": "value",
+      "value": 0.9418240253395241,
+      "rtol": 1e-06
+    },
+    "probe_log_rate_min_wt_2080": {
+      "kind": "value",
+      "value": 0.8343379645697665,
       "rtol": 1e-06
     },
     "probe_tellus37_level_at_window": {
@@ -1063,6 +1148,16 @@
       "value": 0.02276317468111538,
       "rtol": 1e-06
     },
+    "r3_U_ratio_water": {
+      "kind": "value",
+      "value": 3.5951849335016015,
+      "rtol": 1e-06
+    },
+    "r3_power_water": {
+      "kind": "value",
+      "value": -0.06275221863182362,
+      "rtol": 1e-06
+    },
     "r3_t_nolow_water": {
       "kind": "value",
       "value": -2.088049296845073,
@@ -1120,6 +1215,16 @@
     "r3_resid_tetradecane": {
       "kind": "value",
       "value": 0.013653182534807903,
+      "rtol": 1e-06
+    },
+    "r3_U_ratio_tetradecane": {
+      "kind": "value",
+      "value": 4.147941081604128,
+      "rtol": 1e-06
+    },
+    "r3_power_tetradecane": {
+      "kind": "value",
+      "value": 0.0028670383942944193,
       "rtol": 1e-06
     },
     "r3_t_nolow_tetradecane": {
@@ -1181,6 +1286,16 @@
       "value": 0.010831627032017142,
       "rtol": 1e-06
     },
+    "r3_U_ratio_paraffin": {
+      "kind": "value",
+      "value": 4.32747686869737,
+      "rtol": 1e-06
+    },
+    "r3_power_paraffin": {
+      "kind": "value",
+      "value": 0.10942342773350823,
+      "rtol": 1e-06
+    },
     "r3_t_nolow_paraffin": {
       "kind": "value",
       "value": 3.015339326433427,
@@ -1238,6 +1353,16 @@
     "r3_resid_tellus_D0.10": {
       "kind": "value",
       "value": 0.0008172424543565253,
+      "rtol": 1e-06
+    },
+    "r3_U_ratio_tellus_D0.10": {
+      "kind": "value",
+      "value": 4.0620264673199316,
+      "rtol": 1e-06
+    },
+    "r3_power_tellus_D0.10": {
+      "kind": "value",
+      "value": 0.07936092285426391,
       "rtol": 1e-06
     },
     "r3_t_nolow_tellus_D0.10": {
@@ -1299,6 +1424,16 @@
       "value": 0.000777527955846394,
       "rtol": 1e-06
     },
+    "r3_U_ratio_tellus_D0.38": {
+      "kind": "value",
+      "value": 4.856471170502351,
+      "rtol": 1e-06
+    },
+    "r3_power_tellus_D0.38": {
+      "kind": "value",
+      "value": 0.1192813907431306,
+      "rtol": 1e-06
+    },
     "r3_t_nolow_tellus_D0.38": {
       "kind": "value",
       "value": 18.19173320887884,
@@ -1356,6 +1491,16 @@
     "r3_resid_slurry25": {
       "kind": "value",
       "value": 0.007101307074695638,
+      "rtol": 1e-06
+    },
+    "r3_U_ratio_slurry25": {
+      "kind": "value",
+      "value": 4.469322709163347,
+      "rtol": 1e-06
+    },
+    "r3_power_slurry25": {
+      "kind": "value",
+      "value": 0.05807357620392765,
       "rtol": 1e-06
     },
     "r3_t_nolow_slurry25": {
@@ -1500,7 +1645,35 @@
       "rtol": 1e-06
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r3_delta_tellus_D0.38": [
+      "20 %"
+    ],
+    "r3_U_ratio_water": [
+      "3.6"
+    ],
+    "r3_U_ratio_tellus_D0.38": [
+      "4.9"
+    ],
+    "rule_miss_tetradecane": [
+      "-27 %"
+    ],
+    "rule_miss_tellus": [
+      "30 %"
+    ],
+    "exp_ci_lo": [
+      "-0.67"
+    ],
+    "exp_ci_hi": [
+      "-0.15"
+    ],
+    "slurry_reduction_max": [
+      "2.7"
+    ],
+    "fig9_C_over_fig5_C": [
+      "0.72"
+    ]
+  },
   "breaks": {
     "Sc_water": [
       "rho_water 998 -> 1097.8",
@@ -1767,6 +1940,92 @@
       "Fig. 5 y scale stretched 1 %"
     ],
     "rule_rms_log_resid_fixed_slope": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Tellus and water D_L swapped",
+      "triangle centre at the box centre (Figs. 5, 9)",
+      "Fig. 5 y scale stretched 1 %"
+    ],
+    "rule_loo_miss_water": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Tellus and water D_L swapped",
+      "triangle centre at the box centre (Figs. 5, 9)",
+      "Fig. 5 y scale stretched 1 %"
+    ],
+    "rule_loo_miss_tetradecane": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Fig. 5 y scale stretched 1 %"
+    ],
+    "rule_loo_miss_paraffin": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Fig. 5 y scale stretched 1 %"
+    ],
+    "rule_loo_miss_tellus": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Tellus and water D_L swapped",
+      "triangle centre at the box centre (Figs. 5, 9)",
+      "Fig. 5 y scale stretched 1 %"
+    ],
+    "rule_pred_factor_95": [
       "rho_water 998 -> 1097.8",
       "mu_water 1 -> 1.1",
       "DL_water 2.11 -> 2.321",
@@ -2243,6 +2502,9 @@
     "slurry_ratio_water_es0.213": [
       "Fig. 7 y calibration 1 pt off"
     ],
+    "slurry_reduction_max": [
+      "Fig. 7 y calibration 1 pt off"
+    ],
     "diam_ratio_water_063_over_010": [
       "Fig. 11 y scale stretched 1 %"
     ],
@@ -2458,6 +2720,66 @@
       "Tw_fig3a 25 -> 27.5",
       "sensor removed: k_sensor -> 1e6",
       "Fig. 3a window 40 s for 25 s"
+    ],
+    "probe_rate_max_wt_nodead": [
+      "ks_tetradecane 0.86 -> 0.946",
+      "kLaL_tetradecane_U037 0.323 -> 0.3553",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_rate_min_wt_deadtime": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_U037 0.238 -> 0.2618",
+      "kLaL_water_es0_U014 0.223 -> 0.2453",
+      "Tw_fig3a 25 -> 27.5",
+      "sensor removed: k_sensor -> 1e6",
+      "Fig. 3a window 40 s for 25 s"
+    ],
+    "probe_tetradecane37_log_rate_over_kLaL": [
+      "ks_tetradecane 0.86 -> 0.946",
+      "kLaL_tetradecane_U037 0.323 -> 0.3553",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_water37_log_rate_over_kLaL": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_U037 0.238 -> 0.2618",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_tellus37_log_rate_over_kLaL": [
+      "ks_tellus 0.28 -> 0.308",
+      "kLaL_tellus_U037 0.03 -> 0.033",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_water14_log_rate_over_kLaL": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_es0_U014 0.223 -> 0.2453",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_water14_es0136_log_rate_over_kLaL": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_es0136_U014 0.061 -> 0.0671",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_water14_es0213_log_rate_over_kLaL": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_es0213_U014 0.038 -> 0.0418",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_log_rate_min_wt": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_U037 0.238 -> 0.2618",
+      "kLaL_water_es0_U014 0.223 -> 0.2453",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_log_rate_max_wt": [
+      "ks_tetradecane 0.86 -> 0.946",
+      "kLaL_tetradecane_U037 0.323 -> 0.3553",
+      "sensor removed: k_sensor -> 1e6"
+    ],
+    "probe_log_rate_min_wt_2080": [
+      "ks_water 0.47 -> 0.517",
+      "kLaL_water_U037 0.238 -> 0.2618",
+      "kLaL_water_es0_U014 0.223 -> 0.2453",
+      "sensor removed: k_sensor -> 1e6"
     ],
     "probe_tellus37_level_at_window": [
       "ks_tellus 0.28 -> 0.308",
@@ -2970,6 +3292,17 @@
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 4c every second marker 3 % high"
     ],
+    "r3_U_ratio_water": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 4c abscissa 0.002 m/s off"
+    ],
+    "r3_power_water": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 4c ordinate one minor tick off (0.04 1/s)",
+      "Fig. 4c every second marker 3 % high",
+      "Fig. 4c ordinate skewed by -0.04 1/s per m/s",
+      "Fig. 4c abscissa 0.002 m/s off"
+    ],
     "r3_t_nolow_water": [
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 4c every second marker 3 % high",
@@ -3036,6 +3369,17 @@
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 4c every second marker 3 % high"
     ],
+    "r3_U_ratio_tetradecane": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 4c abscissa 0.002 m/s off"
+    ],
+    "r3_power_tetradecane": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 4c ordinate one minor tick off (0.04 1/s)",
+      "Fig. 4c every second marker 3 % high",
+      "Fig. 4c ordinate skewed by -0.04 1/s per m/s",
+      "Fig. 4c abscissa 0.002 m/s off"
+    ],
     "r3_t_nolow_tetradecane": [
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 4c every second marker 3 % high",
@@ -3100,6 +3444,17 @@
     "r3_resid_paraffin": [
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 4c every second marker 3 % high"
+    ],
+    "r3_U_ratio_paraffin": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 4c abscissa 0.002 m/s off"
+    ],
+    "r3_power_paraffin": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 4c ordinate one minor tick off (0.04 1/s)",
+      "Fig. 4c every second marker 3 % high",
+      "Fig. 4c ordinate skewed by -0.04 1/s per m/s",
+      "Fig. 4c abscissa 0.002 m/s off"
     ],
     "r3_t_nolow_paraffin": [
       "threshold 0.08 -> 0.04 m/s",
@@ -3166,6 +3521,17 @@
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 10f every second marker 3 % high"
     ],
+    "r3_U_ratio_tellus_D0.10": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 10f abscissa 0.002 m/s off"
+    ],
+    "r3_power_tellus_D0.10": [
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 10f ordinate one minor tick off (0.004 1/s)",
+      "Fig. 10f every second marker 3 % high",
+      "Fig. 10f ordinate skewed by 0.005 1/s per m/s",
+      "Fig. 10f abscissa 0.002 m/s off"
+    ],
     "r3_t_nolow_tellus_D0.10": [
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 10f every second marker 3 % high",
@@ -3173,7 +3539,8 @@
     ],
     "r3_t_u010_tellus_D0.10": [
       "Fig. 10f every second marker 3 % high",
-      "Fig. 10f ordinate skewed by 0.005 1/s per m/s"
+      "Fig. 10f ordinate skewed by 0.005 1/s per m/s",
+      "Fig. 10f abscissa 0.002 m/s off"
     ],
     "r3_line_over_vector_tellus_D0.10": [
       "Fig. 11 y calibration 1 pt off",
@@ -3239,6 +3606,19 @@
       "U_churn 0.08 -> 0.088",
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 10f every second marker 3 % high"
+    ],
+    "r3_U_ratio_tellus_D0.38": [
+      "U_churn 0.08 -> 0.088",
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 10f abscissa 0.002 m/s off"
+    ],
+    "r3_power_tellus_D0.38": [
+      "U_churn 0.08 -> 0.088",
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 10f ordinate one minor tick off (0.004 1/s)",
+      "Fig. 10f every second marker 3 % high",
+      "Fig. 10f ordinate skewed by 0.005 1/s per m/s",
+      "Fig. 10f abscissa 0.002 m/s off"
     ],
     "r3_t_nolow_tellus_D0.38": [
       "U_churn 0.08 -> 0.088",
@@ -3316,6 +3696,19 @@
       "U_churn 0.08 -> 0.088",
       "threshold 0.08 -> 0.04 m/s",
       "Fig. 8c every second marker 3 % high"
+    ],
+    "r3_U_ratio_slurry25": [
+      "U_churn 0.08 -> 0.088",
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 8c abscissa 0.002 m/s off"
+    ],
+    "r3_power_slurry25": [
+      "U_churn 0.08 -> 0.088",
+      "threshold 0.08 -> 0.04 m/s",
+      "Fig. 8c ordinate one minor tick off (0.01 1/s)",
+      "Fig. 8c every second marker 3 % high",
+      "Fig. 8c ordinate skewed by -0.05 1/s per m/s",
+      "Fig. 8c abscissa 0.002 m/s off"
     ],
     "r3_t_nolow_slurry25": [
       "U_churn 0.08 -> 0.088",
@@ -3423,6 +3816,9 @@
       "Fig. 8c ordinate skewed by -0.05 1/s per m/s"
     ],
     "v5_rms_dU": [
+      "Fig. 4c abscissa 0.002 m/s off",
+      "Fig. 8c abscissa 0.002 m/s off",
+      "Fig. 10f abscissa 0.002 m/s off",
       "Fig. 4c abscissa stretched 1 %",
       "Fig. 8c abscissa stretched 1 %",
       "Fig. 10f abscissa stretched 1 %"
@@ -3437,7 +3833,7 @@
     ]
   },
   "rows": {
-    "defined": 97,
-    "recorded": 97
+    "defined": 100,
+    "recorded": 100
   }
 }

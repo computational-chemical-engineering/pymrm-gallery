@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Vandu and Krishna: kLa per unit gas holdup in the churn-turbulent regime"
-# description: "Vandu and Krishna's estimation rule kLa = eps_G P, with P independent of the gas velocity above 0.08 m/s and P proportional to Sc^-1/3, tested against the paper's own exact vector plateaus, its digitised points and its printed probe constants."
+# description: "Vandu and Krishna estimate kLa as the gas holdup times P, with P practically independent of the gas velocity above 0.08 m/s and, for pure liquids, proportional to Sc^-1/3. P changes by at most 20 % in six measured series; the Sc line misses the four liquids by -27 to +30 %."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-27
 # ---
@@ -22,16 +22,18 @@
 #
 # **Catalog ID:** `F1.5` · **Structures:** `S1` (algebraic closure) · **Tier:** T1
 #
-# Vandu and Krishna (Chem. Eng. Process. 43 (2004) 987-995) measured the volumetric
-# mass transfer coefficient in bubble columns of 0.1 to 0.63 m with four liquids and
-# with silica slurries, and summarised it in one rule: in the churn-turbulent regime
-# the coefficient per unit gas holdup, $P = k_La/\varepsilon_G$, does not depend on the
-# gas velocity $U$, and for pure liquids it follows $Sc^{-1/3}$. This page asks whether
-# the paper's own numbers carry that rule: the four plateaus of its Figure 5 (exact,
-# read from the PDF's vector paths) against the $-1/3$ exponent and a constant, the
-# digitised points of Figures 4c, 8c and 10f against "independent of U", and the
-# printed probe constants against the claim that the sensor correction was small. A
-# correlation-and-data page: it calls no pymrm operator.
+# Oxygen from air bubbled through a liquid dissolves at a rate set by $k_La$, the mass
+# transfer coefficient times the bubble surface per volume of the bubbly mixture. Vandu
+# and Krishna (Chem. Eng. Process. 43 (2004) 987-995) estimate it as
+# $k_La = \varepsilon_G P$, with $\varepsilon_G$ the volume fraction of gas and $P$
+# "practically independent" of the gas velocity $U$ above 0.08 m/s and, for liquids without
+# particles, proportional to $Sc^{-1/3}$ (the Schmidt number $Sc$ is the kinematic viscosity
+# of the liquid over the diffusivity of oxygen in it). **In the six measured series read here
+# (columns of 0.1 and 0.38 m) $P$ indeed changes by at most 20 % while $U$ rises 3.6 to 4.9
+# times, but the $Sc^{-1/3}$ line misses the measured $P$ of the four liquids by -27 to
+# +30 %.** Four liquids do not fix the exponent: the 95 % interval of a free fit runs from
+# -0.67 to -0.15. Silica particles lower $P$ by up to a factor 2.7, so a value for the pure
+# liquid must be corrected before it is used for a slurry.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -107,9 +109,11 @@ def say(text, **v):
 # $P = k_La/\varepsilon_G$ is "practically independent of U" with "a Sc$^{-1/3}$
 # dependence" (abstract, p. 987; Conclusions 1 and 2, p. 994), lowered by catalyst
 # particles and slightly raised by the column diameter. The abstract presents this as
-# "a simple method for estimation of kL a in industrial size slurry bubble columns". No
-# constant for the rule is printed: its only quantitative form is the drawn line of
-# Figure 5. The kLa itself comes from a dynamic oxygen-absorption experiment in which
+# "a simple method for estimation of kL a in industrial size slurry bubble columns". The
+# authors do not report a fit: they call this exponent "typical of boundary layer mass
+# transfer theories for kL" (p. 993) and draw a line of that slope through the four plateaus.
+# No constant is printed: the rule is given as drawn lines, Figure 5 for the four liquids and
+# Figure 9, 28 % lower, for Tellus oil and the 25 vol% tetradecane slurry. The kLa itself comes from a dynamic oxygen-absorption experiment in which
 # the probe lag is corrected with a sensor constant per liquid; the paper says that
 # correction "was small in all the experiments" (p. 992).
 
@@ -132,13 +136,15 @@ def say(text, **v):
 #   (Validation V3). Eq. 3 carries no dead time; the Figure 2a fit curves need one (V2).
 # - $f_s$, the skeleton fraction of the particle volume, is not printed; the page takes
 #   it from Table 3: $f_s = (1/\rho_{skel})/(1/\rho_{skel} + V_{pore})$.
-# - $C$ in E8 is printed nowhere and carries 1/s: the rule holds for these hydrodynamics.
+# - $C$ in E8 is not printed as a number and carries 1/s.
 #   The page reads $C$ from the two ends of the drawn Figure 5 line.
 # - The page's own forms: E9, the least-squares exponent $\ln P = \ln C' + b \ln Sc$ over
 #   the four liquids with its standard error on 2 degrees of freedom; E10, the rate an
-#   uncorrected single-exponential evaluation returns from the E5 curve, by four
+#   uncorrected single-exponential evaluation returns from the E5 curve, by five
 #   conventions (continuous least squares on the plotted window, first moment
-#   $k k_s/(k+k_s)$, half time, least squares with a dead time); E11, the holdup a
+#   $k k_s/(k+k_s)$, half time, least squares with a dead time, and the logarithmic formula
+#   $\ln[(1-c_1)/(1-c_2)]/(t_2-t_1)$ between two saturations $c_1$, $c_2$, eq. 2 of
+#   van 't Riet, Ind. Eng. Chem. Process Des. Dev. 18 (1979) 357-364, p. 357); E11, the holdup a
 #   caption $k_La_L$ and a plateau imply, $\varepsilon^* = k_La_L\phi/(P + k_La_L\phi)$
 #   with $\phi = 1 - f_s\varepsilon_s$; E14, the slope of $P$ on $U$ above the threshold
 #   per digitised series.
@@ -169,6 +175,7 @@ READ_PX, PARTIAL_PX = 2.0, 4.0              # reading error per centre, native p
 FLIP_DRAWS, FLIP_SEED = 20000, 20261127     # seeded redraws of the markers within the reading error (R3)
 U_ALT = 0.10                               # sensitivity threshold (m/s), A9
 T975 = stats.t.ppf(0.975, 2)               # Student t, two degrees of freedom
+LOG_WINDOW, LOG_WINDOW_ALT = (0.3, 0.9), (0.2, 0.8)   # saturations between which the logarithmic formula is applied (R4)
 # E13 (Validation V4 only; not from this paper): Wilke-Chang 7.4e-8 (phi M)^0.5 T/(mu V^0.6),
 # Hayduk-Minhas 13.3e-8 T^1.47 mu^(10.2/V - 0.791) V^-0.71, cm2/s with mu in cP
 E13 = {"wc": 7.4e-8, "hm": 13.3e-8, "hm_T": 1.47, "hm_a": 10.2, "hm_b": 0.791, "hm_v": 0.71,
@@ -181,8 +188,8 @@ E13 = {"wc": 7.4e-8, "hm": 13.3e-8, "hm_T": 1.47, "hm_a": 10.2, "hm_b": 0.791, "
 #   caption values, the plotted time windows of Fig. 3, the threshold and temperature.
 # - `vandu-krishna-2004-vector.csv`: Figures 2b, 5, 7, 9 and 11 are vector paths in the
 #   PDF; `data/digitise.py` reads their marker centres and polyline vertices from the
-#   decompressed content streams. These values are exact to 0.001 pt: no digitising
-#   error. Figure 5 gives the four plateaus the rule rests on.
+#   decompressed content streams. Positions are read to 0.001 pt, without digitising
+#   error; the measurement behind each marker has its own. Figure 5 gives the four plateaus the rule rests on.
 # - `vandu-krishna-2004-fig2a-curves.csv`: the five drawn fit curves of Figure 2a.
 # - `vandu-krishna-2004-fig4c.csv`, `-fig8c.csv`, `-fig10f.csv`: $P$ against $U$ read
 #   from the native 600 ppi bitmaps by template matching (`data/digitise_raster.py`):
@@ -232,6 +239,7 @@ class Data:
     line_shift: tuple = ()             # ((figure, pt), ...): the right end of a drawn line read pt high
     raster_tilt: tuple = ()            # ((figure, dP/dU), ...): a skewed ordinate
     raster_uscale: tuple = ()          # ((figure, f), ...): the abscissa stretched by f
+    raster_ushift: tuple = ()          # ((figure, dU), ...): the abscissa off by dU
 
 
 C = Data(VEC, CURVES, RASTER, AY)
@@ -353,6 +361,14 @@ def t_half(k, ks):
     return one_root(lambda t: eq5(t, k, ks) - 0.5, 1e-6, 50.0 / min(k, ks), n_scan=200, log=True, xtol=1e-14)
 
 
+@lru_cache(maxsize=None)
+def log_rate(k, ks, c1, c2):
+    """E10e: rate from van 't Riet (1979) eq. 2 between the times at which E5 reaches c1 and c2."""
+    t = [one_root(lambda t: eq5(t, k, ks) - c, 1e-6, 50.0 / min(k, ks), n_scan=200, log=True, xtol=1e-14)
+         for c in (c1, c2)]
+    return math.log((1 - c1) / (1 - c2)) / (t[1] - t[0])
+
+
 def _ssr_dead(kap, td, k, ks, T):
     """Closed form of the integral of (model - E5)^2 on [0, T], model 0 before td, 1 - exp(-kap (t - td)) after."""
     A, B = ks / (ks - k), k / (ks - k)
@@ -392,6 +408,12 @@ def probe_cases(K, C):
             "water37": (K["kLaL_water_U037"], ks("water"), tw),
             "tellus37": (K["kLaL_tellus_U037"], ks("tellus"), tw),
             "water14": (K["kLaL_water_es0_U014"], ks("water"), K["Tw_fig3b"])}
+
+
+def slurry_cases(K, C):
+    """The two slurries of Fig. 3b, with the sensor constant printed for water."""
+    ks = C.ks_set if C.ks_set is not None else K["ks_water"]
+    return {"water14_es0136": (K["kLaL_water_es0136_U014"], ks), "water14_es0213": (K["kLaL_water_es0213_U014"], ks)}
 
 
 def f_s(K, C):
@@ -462,6 +484,10 @@ def study(K, C):
         M[f"rule_miss_{k}"] = miss[k]
         M[f"rule_LS_miss_{k}"] = C_LS * Sc[k] ** (-1 / 3) / P5[k] - 1
     M["rule_rms_log_resid_fixed_slope"] = math.sqrt(np.sum((y - math.log(C_LS) + x / 3) ** 2) / 3)
+    z = y + x / 3                                    # ln C of each liquid at the fixed slope
+    for i, k in enumerate(LIQ4):                     # each liquid predicted from the other three
+        M[f"rule_loo_miss_{k}"] = math.exp(np.delete(z, i).mean() - z[i]) - 1
+    M["rule_pred_factor_95"] = math.exp(stats.t.ppf(0.975, 3) * z.std(ddof=1) * math.sqrt(1 + 1 / 4))
     # R2: the exponent
     b, a, se, s = ols(x, y)
     M["exp_free_slope"], M["exp_free_se"], M["exp_free_C"], M["exp_resid_s_log"] = b, se, math.exp(a), s
@@ -527,6 +553,7 @@ def study(K, C):
     for k, v in P7.items():
         for es, p in v[1:]:
             M[f"slurry_ratio_{k}_es{es:.3f}"] = p / v[0][1]
+    M["slurry_reduction_max"] = max(v[0][1] / p for v in P7.values() for _, p in v[1:])
     w = P11["water"]
     M["diam_ratio_water_063_over_010"], M["diam_ratio_water_063_over_015"] = w[3][1] / w[0][1], w[3][1] / w[1][1]
     M["diam_ratio_water_038_over_010"] = w[2][1] / w[0][1]
@@ -551,6 +578,15 @@ def study(K, C):
     wt = [r for n_, v in rates.items() if not n_.startswith("tellus") for r in v]      # water and tetradecane
     M["probe_rate_min_wt"], M["probe_rate_max_wt"] = min(wt), max(wt)
     M["probe_rate_min_tellus"], M["probe_rate_max_tellus"] = min(rates["tellus37"]), max(rates["tellus37"])
+    M["probe_rate_max_wt_nodead"] = max(r for n_, v in rates.items() if not n_.startswith("tellus") for r in v[:3])
+    M["probe_rate_min_wt_deadtime"] = min(v[3] for n_, v in rates.items() if not n_.startswith("tellus"))
+    lc = {n_: c[:2] for n_, c in probe_cases(K, C).items()} | slurry_cases(K, C)
+    for n_, (k, ks) in lc.items():
+        M[f"probe_{n_}_log_rate_over_kLaL"] = log_rate(k, ks, *LOG_WINDOW) / k
+    lwt = [n_ for n_ in rates if not n_.startswith("tellus")]
+    M["probe_log_rate_min_wt"] = min(M[f"probe_{n_}_log_rate_over_kLaL"] for n_ in lwt)
+    M["probe_log_rate_max_wt"] = max(M[f"probe_{n_}_log_rate_over_kLaL"] for n_ in lwt)
+    M["probe_log_rate_min_wt_2080"] = min(log_rate(*lc[n_], *LOG_WINDOW_ALT) / lc[n_][0] for n_ in lwt)
     kt, kst, twt = probe_cases(K, C)["tellus37"]
     M["probe_tellus37_level_at_window"] = float(eq5(twt, kt, kst))
     M["probe_tellus37_deadtime_rate_long"] = dead_time_fit(kt, kst, LONG_WINDOW * twt)[0] / kt
@@ -689,6 +725,9 @@ def markers(C, fig, s, partial=False):
     for f, fac in C.raster_uscale:
         if f == fig:
             U = U * fac
+    for f, du in C.raster_ushift:
+        if f == fig:
+            U = U + du
     return U, P
 
 
@@ -738,7 +777,7 @@ def flat(U, P, lo, strict=True, drop_lowest=False):
     b, a, se, s = ols(U, P)
     span = (U.max() - U.min()) / P.mean()
     return {"n": len(U), "slope": b, "se": se, "t": b / se, "delta": b * span, "delta_se": se * span,
-            "mean": P.mean(), "sem": P.std(ddof=1) / math.sqrt(len(P)), "resid": s}
+            "U_ratio": U.max() / U.min(), "power": ols(np.log(U), np.log(P))[0], "mean": P.mean(), "sem": P.std(ddof=1) / math.sqrt(len(P)), "resid": s}
 
 
 def flatness(K, C, P5, P9, P11):
@@ -762,6 +801,7 @@ def flatness(K, C, P5, P9, P11):
                 M[f"r3_mean_over_vector_{s}"] = r["mean"] / ref[s] - 1
                 M[f"r3_mean_t_vs_vector_{s}"] = (r["mean"] - ref[s]) / r["sem"]
                 M[f"r3_resid_{s}"] = r["resid"]
+                M[f"r3_U_ratio_{s}"], M[f"r3_power_{s}"] = r["U_ratio"], r["power"]
             else:
                 M[f"r3_t_{tag}_{s}"] = r["t"]
         line = drawn_thick(C, fig, s)
@@ -835,7 +875,12 @@ say("The drawn line of Figure 5 has a slope of <<s:.5f>> (a drawn $-1/3$) and gi
     "ends (which differ by <<e:+.1e>>). The least-squares constant at a fixed $-1/3$ is <<cls:.4f>> 1/s; the drawn "
     "line sits <<r:.4f>> times above it. The rule with the drawn $C$ misses the four plateaus by <<m0:+.1%>> (water), "
     "<<m1:+.1%>> (tetradecane), <<m2:+.1%>> (paraffin oil) and <<m3:+.1%>> (Tellus oil); the rms log residual at the "
-    "fixed slope is <<rr:.3f>>.",
+    "fixed slope is <<rr:.3f>>.\n\n"
+    "These are misses for liquids that are in the fit. Predicting each liquid from a line of slope $-1/3$ through the other "
+    "three misses by <<l0:+.0%>> (water), <<l1:+.0%>> (tetradecane), <<l2:+.0%>> (paraffin oil) and <<l3:+.0%>> (Tellus "
+    "oil); the 95 % prediction interval for another liquid is a factor <<pf:.1f>> either way (3 degrees of freedom).",
+    l0=M["rule_loo_miss_water"], l1=M["rule_loo_miss_tetradecane"], l2=M["rule_loo_miss_paraffin"],
+    l3=M["rule_loo_miss_tellus"], pf=M["rule_pred_factor_95"],
     s=M["fig5_line_slope"], c=M["fig5_line_C"], e=M["fig5_line_C_end_spread"], cls=M["rule_C_LS_fixed_slope"],
     r=M["fig5_line_C_over_C_LS"], m0=M["rule_miss_water"], m1=M["rule_miss_tetradecane"], m2=M["rule_miss_paraffin"],
     m3=M["rule_miss_tellus"], rr=M["rule_rms_log_resid_fixed_slope"])
@@ -876,18 +921,18 @@ say("Least squares over the four plateaus give $b$ = <<b:.4f>> ± <<se:.4f>> (st
     m9=M["fig9_ratio_measured"], s9=M["fig9_ratio_Sc_third"])
 
 # %% [markdown]
-# ### R3. Flat in $U$ above 0.08 m/s (digitised)
+# ### R3. $P$ against $U$ above 0.08 m/s (digitised)
 
 # %%
 rows = []
 for fig_, s in CORE:
     if f"r3_slope_{s}" in M:
         rows.append({"series": s, "figure": fig_, "n above 0.08": M[f"r3_n_{s}"], "slope (1/s per m/s)": M[f"r3_slope_{s}"],
-                     "SE": M[f"r3_se_{s}"], "t": M[f"r3_t_{s}"], "Delta": M[f"r3_delta_{s}"], "SE(Delta)": M[f"r3_delta_se_{s}"],
+                     "SE": M[f"r3_se_{s}"], "t": M[f"r3_t_{s}"], "U max / min": M[f"r3_U_ratio_{s}"], "power of U": M[f"r3_power_{s}"], "Delta": M[f"r3_delta_{s}"], "SE(Delta)": M[f"r3_delta_se_{s}"],
                      "t without lowest": M.get(f"r3_t_nolow_{s}", np.nan), "t at U >= 0.10": M.get(f"r3_t_u010_{s}", np.nan),
                      "mean / vector P - 1": M[f"r3_mean_over_vector_{s}"], "line / vector P - 1": M.get(f"r3_line_over_vector_{s}", np.nan)})
 _r3tab = pd.DataFrame(rows).set_index("series")
-_r3cols = ["slope (1/s per m/s)", "SE", "t", "Delta", "SE(Delta)", "t without lowest", "t at U >= 0.10", "mean / vector P - 1", "line / vector P - 1"]
+_r3cols = ["slope (1/s per m/s)", "SE", "t", "U max / min", "power of U", "Delta", "SE(Delta)", "t without lowest", "t at U >= 0.10", "mean / vector P - 1", "line / vector P - 1"]
 _r3tab[_r3cols] = _r3tab[_r3cols].map(lambda v: f"{v:.4g}" if isinstance(v, (float, int)) and not isinstance(v, bool) else v)
 display(_r3tab)
 _tn = min((abs(M[f"r3_t_{s}"]), s) for _, s in CORE if f"r3_t_{s}" in M and abs(abs(M[f"r3_t_{s}"]) - 2) == M["r3_n_t_beyond_2__margin"])
@@ -935,33 +980,35 @@ plt.show()
 # ### R4. What the plateaus rest on: the probe correction
 
 # %%
-ptab = pd.DataFrame({n: {"kLa_L (caption)": c[0], "k_sensor": c[1], "window (s)": c[2],
-                         "sensor share k/(k+k_s)": M[f"probe_{n}_sensor_share"],
-                         "least squares / kLa_L": M[f"probe_{n}_ls_rate_over_kLaL"],
-                         "first moment / kLa_L": M[f"probe_{n}_moment_rate_over_kLaL"],
-                         "half time (s)": M[f"probe_{n}_t_half"], "half time / kLa_L": M[f"probe_{n}_half_rate_over_kLaL"],
-                         "dead time / kLa_L": M[f"probe_{n}_deadtime_rate_over_kLaL"], "dead time (s)": M[f"probe_{n}_deadtime_td"]}
-                     for n, c in probe_cases(K, C).items()}).T
-display(ptab.map(lambda v: f"{v:.4g}" if isinstance(v, (float, int)) and not isinstance(v, bool) else v))
-_CONV = {"ls": "least squares", "moment": "first moment", "half": "half time", "deadtime": "dead time"}
 _pc = probe_cases(K, C)
-_rate = {(n_, c_): M[f"probe_{n_}_{c_}_rate_over_kLaL"] for n_ in _pc for c_ in _CONV}
-_lo = min((v, k_) for k_, v in _rate.items() if not k_[0].startswith("tellus"))[1]
-_hi = max((v, k_) for k_, v in _rate.items() if not k_[0].startswith("tellus"))[1]
-say("An evaluation that ignored the sensor would return between <<a:.3f>> and <<b:.3f>> of the corrected $k_La_L$ for "
-    "water and tetradecane (three captioned cases, four conventions; the paper calls the correction \"small in all "
-    "the experiments\"): the lowest ratio is <<lo:s>>, the highest <<hi:s>>. For Tellus oil the four conventions give "
-    "<<ta:.3f>> to <<tb:.3f>> on the plotted window of Figure 3a (<<tw:g>> s), where the sensor response has "
-    "reached <<lv:.3f>> of saturation; the dead-time ratio on a record <<lw:d>> times longer is <<tl:.3f>>. "
-    "If the water sensor constant were 10 % lower or higher, the corrected "
+_full = lambda n, c: M[f"probe_{n}_{c}_rate_over_kLaL"] if n != "tellus37" else np.nan
+ptab = pd.DataFrame({n: {"kLa_L (caption)": c[0], "k_sensor": c[1], "k/k_s": c[0] / c[1],
+                         "log formula, 30-90 % / kLa_L": M[f"probe_{n}_log_rate_over_kLaL"],
+                         "first moment / kLa_L": c[1] / (c[0] + c[1]),
+                         "half time / kLa_L": math.log(2) / t_half(*c[:2]) / c[0],
+                         **({"least squares / kLa_L": _full(n, "ls"), "dead time / kLa_L": _full(n, "deadtime"),
+                             "dead time (s)": M[f"probe_{n}_deadtime_td"] if n != "tellus37" else np.nan} if n in _pc else {})}
+                     for n, c in (_pc | slurry_cases(K, C)).items()}).T
+display(ptab.map(lambda v: "" if np.isnan(v) else f"{v:.4g}"))
+say("What a neglected sensor costs depends on how the record is evaluated. The logarithmic formula between two times "
+    "(van 't Riet 1979, eq. 2), applied to eq. 5 between <<c1:.0%>> and <<c2:.0%>> of saturation, returns <<a:.2f>> to "
+    "<<b:.2f>> of the corrected $k_La_L$ for water and tetradecane (three captioned cases), <<t:.3f>> for Tellus oil and "
+    "<<s1:.3f>> and <<s2:.3f>> for the two water slurries of Figure 3b (taken with the sensor constant of water); between "
+    "<<d1:.0%>> and <<d2:.0%>> the lowest of the three is <<al:.2f>>. One exponential fitted to the whole curve, its first "
+    "moment or its half time returns <<pa:.2f>> to <<pn:.2f>> for water and tetradecane, and <<pd:.2f>> to <<pb:.2f>> with "
+    "a fitted dead time. The authors fitted eq. 5, with the sensor, to the curves (caption of Figure 3) and call the "
+    "influence of the correction \"small in all the experiments\" (p. 992). The two least-squares columns are left empty where "
+    "the plot stops well before saturation: the paper states that every run went on to saturation (p. 991).",
+    c1=LOG_WINDOW[0], c2=LOG_WINDOW[1], d1=LOG_WINDOW_ALT[0], d2=LOG_WINDOW_ALT[1], a=M["probe_log_rate_min_wt"],
+    b=M["probe_log_rate_max_wt"], t=M["probe_tellus37_log_rate_over_kLaL"], s1=M["probe_water14_es0136_log_rate_over_kLaL"],
+    s2=M["probe_water14_es0213_log_rate_over_kLaL"], al=M["probe_log_rate_min_wt_2080"], pa=M["probe_rate_min_wt"],
+    pn=M["probe_rate_max_wt_nodead"], pd=M["probe_rate_min_wt_deadtime"], pb=M["probe_rate_max_wt"])
+say("If the water sensor constant were 10 % lower or higher, the corrected "
     "$k_La_L$ at the same half time would move by <<s1:+.2%>> and <<s2:+.2%>>; by one standard deviation of the "
     "Figure 2b scatter (<<sd:.4f>> 1/s), <<s3:+.2%>> and <<s4:+.2%>>. The caption sensor constants lie beyond two "
     "standard errors of their Figure 2b means for <<nb:d>> of 5 liquids (ratios caption/mean <<r1:.3f>> to <<r2:.3f>>). "
     "Scaling the three captioned plateaus by the first-moment ratio changes the three-liquid exponent from <<e0:.3f>> "
     "to <<e1:.3f>>.",
-    a=M["probe_rate_min_wt"], b=M["probe_rate_max_wt"], lo=f"{_lo[0]} by {_CONV[_lo[1]]}",
-    hi=f"{_hi[0]} by {_CONV[_hi[1]]}", ta=M["probe_rate_min_tellus"], tb=M["probe_rate_max_tellus"], tw=_pc["tellus37"][2],
-    lv=M["probe_tellus37_level_at_window"], lw=LONG_WINDOW, tl=M["probe_tellus37_deadtime_rate_long"],
     s1=M["probe_water37_kLaL_shift_ks_x0.9"], s2=M["probe_water37_kLaL_shift_ks_x1.1"], sd=M["fig2b_water_sd"],
     s3=M["probe_water37_kLaL_shift_ks_minus_sd"], s4=M["probe_water37_kLaL_shift_ks_plus_sd"],
     nb=M["fig2b_n_caption_beyond_2se"], r1=min(M[f"fig2b_{k}_caption_over_mean"] for k in LIQ5),
@@ -975,6 +1022,7 @@ say("The holdups a caption $k_La_L$ and the plateau imply (E11, $f_s$ = <<fs:.4f
 # ### R5. Against Akita and Yoshida (F1.1)
 
 # %%
+_ay01 = {k: ay_kla(props(K, C)[k], K["D_T_1"], EPS_TEST, C) / (EPS_TEST * P5[k]) for k in LIQ4}   # A-Y over eps_G P at 0.1 m
 say("At the test condition (air-water, $D_T$ = 0.38 m, $\\varepsilon_G$ = 0.25), Akita and Yoshida give "
     "$k_La$ = <<a:.4f>> 1/s, <<r1:.3f>> of the paper's 0.38 m water plateau times the holdup and <<r2:.3f>> of the "
     "rule with Figure 5's $C$ (the rule itself is <<r3:.3f>> of that plateau). Their property factors against water "
@@ -982,7 +1030,11 @@ say("At the test condition (air-water, $D_T$ = 0.38 m, $\\varepsilon_G$ = 0.25),
     "measure <<mt:.3f>> and <<mp:.3f>> and $Sc^{-1/3}$ gives <<st:.3f>> and <<sp:.3f>>. Tellus oil (factor <<fu:.3f>>, "
     "measured <<mu:.3f>>) lies outside their basis: its $Sc$ is <<so:.2f>> times the largest of their Table II "
     "(<<smax:.0f>>), and no hydrocarbon is in it. Their $D^{<<de:.2f>>}$ gives <<ad1:.3f>> from 0.15 to 0.63 m where "
-    "Figure 11 shows <<pd1:.3f>> for water. Page F1.8 discusses Akita and Yoshida as a conservative estimate.",
+    "Figure 11 shows <<pd1:.3f>> for water. Page [F1.8](../F1.8-shah-bubble-column-kla/) discusses "
+    "Akita and Yoshida as a conservative estimate. Against these plateaus it is conservative for water only: at 0.1 m (below "
+    "their columns) and a holdup of 0.25 it gives <<c0:.2f>> of the water value, <<c1:.2f>> of tetradecane's, <<c2:.2f>> of "
+    "paraffin oil's and <<c3:.1f>> of Tellus oil's.",
+    c0=_ay01["water"], c1=_ay01["tetradecane"], c2=_ay01["paraffin"], c3=_ay01["tellus"],
     a=M["T_kLa_AY"], r1=M["T_AY_over_paper_D038"], r2=M["T_AY_over_rule"], r3=M["T_rule_over_paper_D038"],
     ft=M["AY_factor_tetradecane"], fp=M["AY_factor_paraffin"], mt=M["measured_ratio_tetradecane"],
     mp=M["measured_ratio_paraffin"], st=M["Sc_third_ratio_tetradecane"], sp=M["Sc_third_ratio_paraffin"],
@@ -996,7 +1048,10 @@ say("At the test condition (air-water, $D_T$ = 0.38 m, $\\varepsilon_G$ = 0.25),
 say("Water: $P$ falls to <<w1:.3f>> and <<w2:.3f>> of its solids-free value at $\\varepsilon_s$ = 0.136 and 0.213; "
     "tetradecane to <<t1:.3f>>, <<t2:.3f>> and <<t3:.3f>> at 0.045, 0.15 and 0.25. From 0.1 to 0.63 m the water "
     "plateau rises by a factor <<d1:.3f>> (0.15 to 0.63 m: <<d2:.3f>>), Tellus oil from 0.1 to 0.38 m by <<d3:.3f>>; "
-    "the paper calls this \"a slight increase with DT\" (pp. 987, 994).",
+    "the paper calls this \"a slight increase with DT\" (pp. 987, 994). The 0.63 m column also has another sparger (spider, "
+    "2.5 mm holes; the others are sieve plates with 0.5 mm holes, Table 1), so diameter and sparger change together there; "
+    "over the three sieve-plate columns, 0.1 to 0.38 m, the water factor is <<d4:.3f>>, \"virtually the same\" (p. 994).",
+    d4=M["diam_ratio_water_038_over_010"],
     w1=M["slurry_ratio_water_es0.136"], w2=M["slurry_ratio_water_es0.213"], t1=M["slurry_ratio_tetradecane_es0.045"],
     t2=M["slurry_ratio_tetradecane_es0.150"], t3=M["slurry_ratio_tetradecane_es0.250"],
     d1=M["diam_ratio_water_063_over_010"], d2=M["diam_ratio_water_063_over_015"], d3=M["diam_ratio_tellus_038_over_010"])
@@ -1044,10 +1099,9 @@ say("E5 against a DOP853 integration of E4 with E2 driven by $C_L(t)$: <<a:.1e>>
 # ### V4. Table 2's diffusivities against E13
 
 # %%
-say("At 293 K and an oxygen molar volume of 25.6 cm3/mol, E13 lands within half a unit of the printed $D_L$ for "
-    "<<n:d>> of 5 liquids; in half-units: <<h:s>> (water, ethanol, tetradecane, paraffin oil, Tellus oil).",
-    n=M["v4_n_within_halfunit"],
-    h=", ".join(f"{M[f'DL_calc_{k}_halfunits']:+.2f}" for k in ("water", "ethanol", "tetradecane", "paraffin", "tellus")))
+say("At 293 K and an oxygen molar volume of 25.6 cm3/mol, E13 lies <<h:s>> above the printed $D_L$ (water, ethanol, "
+    "tetradecane, paraffin oil, Tellus oil).",
+    h=", ".join(f"{X[f'DL_calc_{k}'] / props(K, C)[k][3] - 1:.1%}" for k in ("water", "ethanol", "tetradecane", "paraffin", "tellus")))
 
 # %% [markdown]
 # ### V5. The digitised figures
@@ -1069,29 +1123,39 @@ say("**The exponent.** The paper's own plateaus give $b$ = <<b:.3f>> ± <<se:.3f
     "$-1/3$ is <<t:.2f>> standard errors away and the 95 % interval runs from <<lo:.2f>> to <<hi:.2f>>. The data "
     "neither confirm nor refute $Sc^{-1/3}$; one liquid (Tellus oil, leverage <<lev:.2f>>) sets the slope, and "
     "Schmidt number and viscosity cannot be told apart (r = <<r:.4f>>).\n\n"
-    "**The constant.** The drawn line, the only printed form of the rule, misses its own four plateaus by "
-    "<<m1:+.0%>> to <<m2:+.0%>>, each plateau being exact; the drawn line's constant is <<cr:.3f>> times the least-squares constant.\n\n"
-    "**Flat in U.** <<k:d>> of <<n:d>> digitised series have a slope beyond two standard errors above 0.08 m/s; "
+    "**The constant.** The drawn line of Figure 5 misses its own four plateaus by "
+    "<<m1:+.0%>> to <<m2:+.0%>>, each plateau being read from the PDF without digitising error; its constant is <<cr:.3f>> "
+    "times the least-squares constant. A liquid left out of the fit is missed by <<l1:+.0%>> to <<l2:+.0%>>.\n\n"
+    "**Practically independent of U.** The fitted $P$ changes by at most <<dm:.0%>> of its mean while $U$ rises <<u1:.1f>> "
+    "to <<u2:.1f>> times ($P \\propto U^{<<q1:.2f>>}$ to $U^{<<q2:.2f>>}$), which supports the authors' words for these "
+    "<<n:d>> series. The slope is nevertheless beyond two standard errors in <<k:d>> of them: "
     "their fitted line changes by <<d1:+.1%>> to <<d2:+.1%>> of the mean $P$ between the lowest and the highest "
     "marker. Tetradecane changes by <<dt:+.1%>>. Water changes by <<dw:+.1%>> and is undecided: $t$ = <<tw:.2f>>, "
     "and <<twp:.2f>> with its two half-hidden markers read; its slope is beyond two standard errors in <<ff:.0%>> of "
-    "the seeded redraws within the reading error. \"For all systems studied\" (Conclusion 1) is a statement about size "
-    "as well as about slope; the numbers above are both. The mean of the markers above 0.08 m/s lies within <<mm:.1%>> "
-    "of the exact plateau of every series, the drawn thick line within <<ml:.1%>>: which of the two the paper plotted "
+    "the seeded redraws within the reading error. The mean of the markers above 0.08 m/s lies within <<mm:.1%>> "
+    "of the plotted plateau of every series, the drawn thick line within <<ml:.1%>>: which of the two the paper plotted "
     "as its plateau stays open.\n\n"
-    "**The probe correction.** An uncorrected evaluation would return <<pa:.2f>> to <<pb:.2f>> of the corrected value "
-    "for water and tetradecane, over four conventions; for Tellus oil <<ta:.2f>> to <<tb:.2f>> on the plotted window of "
-    "Figure 3a, where the response has reached <<lv:.2f>> of saturation, and <<tl:.2f>> with a dead time on a record "
-    "<<lw:d>> times longer. The paper writes \"small in all the experiments\" (p. 992). The page sizes this from "
-    "printed numbers; it does not redo the authors' fits.",
+    "**The probe correction.** Its size depends on how the record is evaluated. The logarithmic formula between 30 and "
+    "90 % of saturation, applied to eq. 5 without a sensor model, returns <<ga:.2f>> to <<gb:.2f>> of the corrected "
+    "$k_La_L$ for water and tetradecane, and <<gt:.3f>> to <<gu:.3f>> for Tellus oil and the two water slurries. One exponential fitted to "
+    "the whole curve, its first moment or its half time returns <<pa:.2f>> to <<pn:.2f>> for water and tetradecane, "
+    "<<pd:.2f>> to <<pb:.2f>> with a fitted dead time. So the paper's \"small in all the experiments\" (p. 992) holds within "
+    "<<gc:.0%>> for that formula and window, and not for a whole-curve fit that ignores the sensor. The page sizes this from printed "
+    "constants; it does not redo the authors' fits.",
     b=M["exp_free_slope"], se=M["exp_free_se"], t=abs(M["exp_t_vs_minus_third"]), lo=M["exp_ci_lo"], hi=M["exp_ci_hi"],
     lev=M["exp_leverage_tellus"], r=M["corr_lnSc_lnmu"], m1=min(M[f"rule_miss_{k}"] for k in LIQ4),
     m2=max(M[f"rule_miss_{k}"] for k in LIQ4), cr=M["fig5_line_C_over_C_LS"], k=M["r3_n_t_beyond_2"], n=M["r3_n_series"],
     d1=min(M[f"r3_delta_{s}"] for s in _beyond), d2=max(M[f"r3_delta_{s}"] for s in _beyond),
     dt=M["r3_delta_tetradecane"], dw=M["r3_delta_water"], tw=M["r3_t_water"], twp=M["r3_t_water_partial"],
-    ff=M["r3_water_flip_frac"], pa=M["probe_rate_min_wt"], pb=M["probe_rate_max_wt"],
-    ta=M["probe_rate_min_tellus"], tb=M["probe_rate_max_tellus"], lv=M["probe_tellus37_level_at_window"],
-    tl=M["probe_tellus37_deadtime_rate_long"], lw=LONG_WINDOW,
+    ff=M["r3_water_flip_frac"], pa=M["probe_rate_min_wt"], pb=M["probe_rate_max_wt"], pn=M["probe_rate_max_wt_nodead"],
+    pd=M["probe_rate_min_wt_deadtime"], ga=M["probe_log_rate_min_wt"], gb=M["probe_log_rate_max_wt"],
+    gc=1 - M["probe_log_rate_min_wt"],
+    gt=min(M[f"probe_{n_}_log_rate_over_kLaL"] for n_ in ("tellus37", "water14_es0136", "water14_es0213")),
+    gu=max(M[f"probe_{n_}_log_rate_over_kLaL"] for n_ in ("tellus37", "water14_es0136", "water14_es0213")),
+    l1=min(M[f"rule_loo_miss_{k}"] for k in LIQ4), l2=max(M[f"rule_loo_miss_{k}"] for k in LIQ4),
+    dm=max(abs(M[f"r3_delta_{s}"]) for _, s in CORE), u1=min(M[f"r3_U_ratio_{s}"] for _, s in CORE),
+    u2=max(M[f"r3_U_ratio_{s}"] for _, s in CORE), q1=min(M[f"r3_power_{s}"] for _, s in CORE),
+    q2=max(M[f"r3_power_{s}"] for _, s in CORE),
     mm=max(abs(M[f"r3_mean_over_vector_{s}"]) for _, s in CORE), ml=max(abs(M[f"r3_line_over_vector_{s}"]) for _, s in CORE))
 
 # %% [markdown]
@@ -1103,23 +1167,40 @@ say("**The exponent.** The paper's own plateaus give $b$ = <<b:.3f>> ± <<se:.3f
 # raising when the number of roots is not one. A transient gas-liquid model of the
 # dynamic method (with gas-phase depletion) would need an oxygen solubility the paper
 # does not print, and is not built. What the page adds to the paper is the exponent with
-# its uncertainty from the paper's own exact plateaus, the flatness test on its plotted
-# points, and the size of the probe correction from its printed constants.
+# its uncertainty from the plotted plateaus (read from the vector paths), the size of the
+# change of $P$ with $U$ in its plotted points, and the size of the probe correction for five
+# ways of evaluating the record.
 
 # %% [markdown]
 # ## Reuse
 #
-# - The rule $k_La = \varepsilon_G\,C\,Sc^{-1/3}$ with $C$ from `drawn_line` reproduces
-#   the paper's line, not its plateaus: use the plateau of the liquid if it is one of the
-#   four, and carry the misses of R1 as the uncertainty otherwise. $C$ is in 1/s and
-#   holds for these columns, spargers and ambient air only.
-# - `ls_rate`, `t_half` and `dead_time_fit` size a probe-lag correction for any
-#   $(k_La_L, k_s)$: use them before trusting a dynamic-method $k_La$ without its sensor
-#   model.
-# - Related pages: [F1.1](../F1.1-akita-yoshida-bubble-column/) (Akita-Yoshida),
-#   [F1.4](../F1.4-krishna-ellenberger-holdup/) (holdup in churn flow),
-#   [F1.8](../F1.8-shah-bubble-column-kla/) (kLa correlations), F1.3 and
-#   [F1.2](../F1.2-hikita-gas-holdup/) (holdup correlations).
+# The estimates below are for ambient air above 0.08 m/s and, with solids, for silica particles.
+
+# %%
+_rw = {d: M["fig5_line_C"] * Sc["water"] ** (-1 / 3) / p - 1 for d, p in polylines(C, "fig11")["water"]}
+_low = sorted(-v for d, v in _rw.items() if d > 0.11)
+say("- For a pure liquid of the paper take its measured plateau. For another pure liquid $k_La = \\varepsilon_G\\,C\\,Sc^{-1/3}$ "
+    "with $C$ from `drawn_line` gives the order of magnitude: predicting each of the four liquids from the other three misses by "
+    "<<l1:+.0%>> to <<l2:+.0%>>, and the 95 % prediction interval is a factor <<pf:.1f>> either way. $C$ is in 1/s, comes from "
+    "the 0.1 m column and goes with oxygen diffusivities estimated by Wilke-Chang and Hayduk-Minhas (p. 991); the rule is "
+    "<<r1:.0%>> to <<r2:.0%>> low for water in the 0.15 to 0.63 m columns.\n"
+    "- With silica particles multiply by the ratio of R6: water <<w1:.2f>> at 13.6 vol% and <<w2:.2f>> at 21.3 vol%; tetradecane "
+    "<<t1:.2f>>, <<t2:.2f>> and <<t3:.2f>> at 4.5, 15 and 25 vol%, all in the 0.1 m column. The plateau of the pure liquid "
+    "alone is up to <<sm:.1f>> times too high for these slurries.\n"
+    "- $k_La$ here is per volume of dispersion; per volume of liquid divide by $1-\\varepsilon_G$, for a slurry by "
+    "$(1-\\varepsilon_G)(1-f_s\\varepsilon_s)$ (eq. 6).\n"
+    "- `ls_rate(k, ks, T)` and `dead_time_fit(k, ks, T)[0]` give the rate that a whole-curve exponential fit without sensor model "
+    "returns for a true rate `k`, on a record of length `T`; `log(2)/t_half(k, ks)` gives the rate from the half time and "
+    "`log_rate(k, ks, c1, c2)` that from the logarithmic formula, which needs a smaller correction (R4). All need `k` different "
+    "from `ks`.\n"
+    "- Related pages: [F1.1](../F1.1-akita-yoshida-bubble-column/) (Akita-Yoshida), "
+    "[F1.4](../F1.4-krishna-ellenberger-holdup/) (holdup in churn flow), [F1.8](../F1.8-shah-bubble-column-kla/) (kLa "
+    "correlations), [F1.3](../F1.3-wilkinson-high-pressure-holdup/) and [F1.2](../F1.2-hikita-gas-holdup/) (holdup correlations), "
+    "[A3.7](../A3.7-vant-riet-kla/) (the logarithmic formula and the probe lag in stirred vessels).",
+    l1=min(M[f"rule_loo_miss_{k}"] for k in LIQ4), l2=max(M[f"rule_loo_miss_{k}"] for k in LIQ4), pf=M["rule_pred_factor_95"],
+    r1=_low[0], r2=_low[-1], w1=M["slurry_ratio_water_es0.136"], w2=M["slurry_ratio_water_es0.213"],
+    t1=M["slurry_ratio_tetradecane_es0.045"], t2=M["slurry_ratio_tetradecane_es0.150"], t3=M["slurry_ratio_tetradecane_es0.250"],
+    sm=M["slurry_reduction_max"])
 
 # %% [markdown]
 # ### The break table
@@ -1179,6 +1260,11 @@ def register(M):
 
 
 register(M)
+# the numbers written by hand in the opening, the description and the Background
+for lit, name in (("20 %", "r3_delta_tellus_D0.38"), ("3.6", "r3_U_ratio_water"), ("4.9", "r3_U_ratio_tellus_D0.38"),
+                  ("-27 %", "rule_miss_tetradecane"), ("30 %", "rule_miss_tellus"), ("-0.67", "exp_ci_lo"), ("-0.15", "exp_ci_hi"), ("2.7", "slurry_reduction_max"),
+                  ("0.72", "fig9_C_over_fig5_C")):
+    claims.says(lit, name)
 
 # %%
 UNUSED = {"U_fig3a", "U_fig3b", "sigma_ethanol"}
@@ -1217,6 +1303,7 @@ DEFECTS = [mistyped(k) for k in K if k not in UNUSED] + [
     *[(f"Fig. {f[3:]} drawn line's right end read 1 pt high", K, replace(C, line_shift=((f, 1.0),))) for f in ("fig5", "fig9")],
     *[(f"Fig. {f[3:]} ordinate skewed by {t:g} 1/s per m/s", K, replace(C, raster_tilt=((f, t),)))
       for f, t in (("fig4c", -0.04), ("fig8c", -0.05), ("fig10f", 0.005))],
+    *[(f"Fig. {f[3:]} abscissa 0.002 m/s off", K, replace(C, raster_ushift=((f, 0.002),))) for f in ("fig4c", "fig8c", "fig10f")],
     *[(f"Fig. {f[3:]} abscissa stretched 1 %", K, replace(C, raster_uscale=((f, 1.01),))) for f in ("fig4c", "fig8c", "fig10f")],
 ]
 CONTROLS = [("control: clean rerun", K, C),

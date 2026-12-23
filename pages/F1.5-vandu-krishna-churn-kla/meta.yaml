@@ -21,8 +21,18 @@ reference:
     container: "Chemical Engineering and Processing 43 987-995"
     doi: 10.1016/j.cep.2003.09.007
 
+other_sources_used:
+  - authors: ["van 't Riet, K."]
+    year: 1979
+    title: "Review of measuring methods and results in nonviscous gas-liquid mass transfer in stirred vessels"
+    container: "Industrial & Engineering Chemistry Process Design and Development 18(3) 357-364"
+    doi: 10.1021/i260071a001
+    role: >
+      Eq. 2 (p. 357), the logarithmic formula between two times for the dynamic oxygen
+      method; read from the page image.
+
 pymrm_min_version: "3.4.0"
-runtime_seconds: 16
+runtime_seconds: 26
 datasets:
   - vandu-krishna-2004-printed-numbers.csv
   - vandu-krishna-2004-vector.csv           # Figs. 2b, 5, 7, 9, 11 by vector extraction
@@ -47,31 +57,38 @@ adds: >
   Little: the page is algebra and statistics, and pymrm contributes only
   pymrm.checks.find_roots for the least-squares probe rate, the half time of eq. 5 and
   the sensor-sensitivity root. What the page adds to the paper is the exponent with its
-  uncertainty from the paper's own exact plateaus, the flatness test on its plotted
-  points, and the size of the probe correction from its printed constants.
+  uncertainty from the plotted plateaus (read from the vector paths), the size of the change
+  of P with U in its plotted points, and the size of the probe correction for five ways of
+  evaluating the record.
 
 agreement: >
-  From the four exact Figure 5 plateaus the free exponent is -0.409 <!-- claim: exp_free_slope -->
+  From the four plotted Figure 5 plateaus the free exponent is -0.409 <!-- claim: exp_free_slope -->
   ± 0.061 <!-- claim: exp_free_se --> on two degrees of freedom; the free slope differs from the paper's -1/3 by t = -1.24
   <!-- claim: exp_t_vs_minus_third --> standard errors (95 % interval -0.671
   <!-- claim: exp_ci_lo --> to -0.147 <!-- claim: exp_ci_hi -->), so the data neither
   confirm nor refute it. The drawn line misses the plateaus by -27.4 % <!-- claim: rule_miss_tetradecane -->
-  to +29.6 % <!-- claim: rule_miss_tellus -->. Above the paper's threshold velocity, 4 <!-- claim: r3_n_t_beyond_2 -->
+  to +29.6 % <!-- claim: rule_miss_tellus -->; a liquid left out of the fit is missed by
+  -35 % <!-- claim: rule_loo_miss_tetradecane --> to +40 % <!-- claim: rule_loo_miss_tellus -->. Above the paper's
+  threshold velocity P changes by at most 20 % <!-- claim: r3_delta_tellus_D0.38 --> of its mean while U rises
+  3.6 <!-- claim: r3_U_ratio_water --> to 4.9 <!-- claim: r3_U_ratio_tellus_D0.38 --> times, which supports "practically
+  independent of U" for these series; 4 <!-- claim: r3_n_t_beyond_2 -->
   of 6 <!-- claim: r3_n_series --> digitised series have a slope beyond two standard
   errors, a fitted change of +9.5 % <!-- claim: r3_delta_slurry25 --> to
   +19.7 % <!-- claim: r3_delta_tellus_D0.38 --> of the mean P across the markers; water is
   undecided (t = -1.99 <!-- claim: r3_t_water -->, -2.16 <!-- claim: r3_t_water_partial -->
   with its two half-hidden markers read, beyond two standard errors in
-  42 % <!-- claim: r3_water_flip_frac --> of seeded redraws). An uncorrected evaluation would
-  return 0.562 <!-- claim: probe_rate_min_wt --> to 0.879 <!-- claim: probe_rate_max_wt -->
-  of the corrected kLa_L for water and tetradecane; for Tellus oil at most
-  0.930 <!-- claim: probe_rate_max_tellus --> on the plotted window and
-  0.985 <!-- claim: probe_tellus37_deadtime_rate_long --> on a much longer record.
+  42 % <!-- claim: r3_water_flip_frac --> of seeded redraws). Without a sensor model the
+  logarithmic formula between 30 and 90 % of saturation returns 0.89 <!-- claim: probe_log_rate_min_wt --> to
+  0.94 <!-- claim: probe_log_rate_max_wt --> of the corrected kLa_L for water and tetradecane, and
+  0.998 <!-- claim: probe_water14_es0136_log_rate_over_kLaL --> to 1.000 <!-- claim: probe_water14_es0213_log_rate_over_kLaL -->
+  for Tellus oil and two water slurries; a whole-curve exponential, its first moment or half time
+  returns 0.56 <!-- claim: probe_rate_min_wt --> to 0.73 <!-- claim: probe_rate_max_wt_nodead -->, and
+  0.82 <!-- claim: probe_rate_min_wt_deadtime --> to 0.88 <!-- claim: probe_rate_max_wt --> with a fitted dead time (water and tetradecane).
 
 caveats: >
   This is a correlation-and-data page, not a discretised model. The Figure 5, 7, 9 and
-  11 values are exact (vector paths); Figures 4c, 8c and 10f are read by template
+  11 values are read from the vector paths without digitising error; Figures 4c, 8c and 10f are read by template
   matching with the error stated in their sidecars, and two half-hidden water markers
   of Figure 4c are read by hand (larger error) and kept out of the main statistics. Figures 4a and 6a are not digitised, so the holdups the
   captions imply are not compared with plotted holdups. The paper prints no constant
-  for its rule; the page reads it from the drawn line. Ambient air only; nothing beyond the paper's largest column.
+  for its rule; the page reads it from the drawn line of Figure 5. Ambient air only; nothing beyond the paper's largest column.
