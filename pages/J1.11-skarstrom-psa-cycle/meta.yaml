@@ -85,7 +85,8 @@ agreement: >
 caveats: >
   The finite-rate results use the page's chosen pressure history, pressurisation boundary conditions and pressure-step
   dispersion and mass-transfer prescriptions. The purge target holds for adsorption that continues in the pressure
-  steps; without it (the pressure step of Ruthven's Table 11.4) the product at 2 feed volumes is still more than four
-  <!-- claim: r5_noexchange_over_target --> times the target. Equilibrium theory is isothermal, linear and trace; Ruthven reports large
+  steps; without it in either step the product at 2 feed volumes is still more than four
+  <!-- claim: r5_noexchange_over_target --> times the target (Ruthven's Table 11.4 prints the blowdown without adsorption and no
+  balance for the pressurisation). Equilibrium theory is isothermal, linear and trace; Ruthven reports large
   deviations from experiment for this system. Dispersion leaves the interior drift root unchanged when D is uniform in z
   within each step and endpoint contributions are negligible.

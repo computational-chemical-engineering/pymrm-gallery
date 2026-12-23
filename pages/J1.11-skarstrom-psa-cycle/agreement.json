@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -200,7 +200,7 @@
     },
     "r3_pe53_shift": {
       "kind": "value",
-      "value": -6.309687133843056e-05,
+      "value": -6.309687137973086e-05,
       "rtol": 0.01
     },
     "r3_pe53_leak": {

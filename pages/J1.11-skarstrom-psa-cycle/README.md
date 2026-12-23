@@ -23,15 +23,16 @@ computes the product at finite rates with and without adsorption while the press
 ## Finding
 
 **Skarstrom's 1960 rule for a heatless drier, a purge volume at the low pressure equal to the gas volume that passed
-the bed at the high pressure, is the equilibrium boundary of the cycle in the limit of a trace component that is
-almost wholly adsorbed. With a linear isotherm, a carrier that is not adsorbed and a bed long enough to keep the feed
-front, equilibrium theory puts the boundary at (P_H/P_L)^beta' feed volumes, beta' being the share of the component
-that is in the gas: 1.015 <!-- claim: r2_gcrit_co2 --> for Ruthven's CO2 in helium on silica gel, where Skarstrom's
+the bed at the high pressure, is the least purge that keeps a bed clean when gas and adsorbent are in equilibrium, in
+the limit of a trace component that is almost wholly adsorbed. With a linear isotherm, a carrier that is not adsorbed
+and a bed long enough to keep the feed front, this least purge is (P_H/P_L)^beta' feed volumes, beta' being the share
+of the component that is in the gas: 1.015 <!-- claim: r2_gcrit_co2 --> for the CO2 in helium on silica gel of Ruthven's 1984 textbook, where Skarstrom's
 equality leaves 0.5 % <!-- claim: r4_G9_100 --> of the feed concentration in the product. At Ruthven's finite rates
 the purge needed depends on what the model assumes while the pressure changes. If adsorption continues during the
 pressure steps, 1.27 <!-- claim: r5_target_coupled --> feed volumes give a product with 1 part in 4000 of the feed
-concentration; if the adsorbed phase stays unchanged in them, as in the pressure step that Ruthven's Table 11.4 writes
-out, 2 feed volumes still leave more than four <!-- claim: r5_noexchange_over_target --> times that.**
+concentration; if the adsorbed phase stays unchanged in both, 2 feed volumes still leave more than
+four <!-- claim: r5_noexchange_over_target --> times that. Ruthven's Table 11.4 prints this for the blowdown; it prints no
+balance for the pressurisation, the step that decides.**
 
 Chan, Hill and Wong derived the critical purge to feed ratio in 1981 (Ruthven, p. 363; their paper was not read for
 this page). Ruthven reprints their curves without the formula, and this page derives it again from his equations.
@@ -74,7 +75,7 @@ this page). Ruthven reprints their curves without the formula, and this page der
   the page's reading.
 - **Misprints in the source:** Ruthven's eq. 11.8 is inconsistent as printed (the page uses the form that reproduces
   eq. 11.7); the Fig. 11.21 label and caption disagree on two parameters (the caption is used).
-- **Where the page differs from the source:** Table 11.4 has no adsorption term in the pressure step it writes out (step 2), so
+- **Where the page differs from the source:** Table 11.4 has no adsorption term in the pressure step it writes out (step 2, the blowdown), so
   there the adsorbed phase stays as it is while the pressure changes; it gives no separate balance for pressurisation. The page
   lets the adsorbed phase exchange in both pressure steps, as equilibrium theory does, and gives the results without exchange
   beside it. With velocity along +z the signs of step 2 change.
@@ -108,8 +109,8 @@ provenance sidecar.
 
 - 2026-12-23: the page said that at Ruthven's printed finite rates a 1-in-4000 product needs a purge inside his "between one and
   two times". That holds for the page's own model, in which adsorption continues during the pressure steps. Without adsorption
-  in them, as in the pressure step of Table 11.4, the product at 2 feed volumes still holds more than four times that
-  concentration.
+  in either of them the product at 2 feed volumes still holds more than four times that concentration. Table 11.4 prints the
+  blowdown that way and has no balance for the pressurisation.
 - 2026-12-23: the missing adsorption term in step 2 of Table 11.4 was listed as a misprint. As printed, the adsorbed
   phase does not change while the pressure does, and the curve of Fig. 11.22 agrees with that at the two points read.
 - 2026-12-23: the first Reuse item said that changing `P` sizes the purge of another linear trace bed. `thetaF` has to change with
