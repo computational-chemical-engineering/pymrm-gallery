@@ -1651,7 +1651,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5, J6.9]
+    related: [A2.1, A2.5, J6.9, J6.7]
 
   - id: A3.1
     slug: whitman-two-film
@@ -9889,7 +9889,7 @@ models:
       marker or hold under every reading. The plateaus are for isotropic scattering; the
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
-    related: [B1.1, B1.6, H1.1, J6.9]
+    related: [B1.1, B1.6, H1.1, J6.7, J6.9]
   - id: J6.9
     slug: roibu-actinometry-photon-flux
     title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
@@ -9920,7 +9920,30 @@ models:
       Read from the page images (300 ppi). The average absorption coefficient, the error of the path length
       and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
       the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
-    related: [J6.1, A2.3]
+    related: [J6.1, A2.3, J6.7]
+  - id: J6.7
+    slug: aillet-microphotoreactor-diffusion-limitation
+    title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
+    description: >
+      The two-dimensional model of Aillet et al. for a photoreaction in a thin channel: light that fades with
+      depth, laminar flow and diffusion over the depth. In the paper's example at ten times the advised light
+      flux 6.3 points of conversion are lost: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
+      and the rest only because the slow liquid lies at the lit walls. If only the reactant absorbs and the
+      velocity is even, nothing is lost in this model.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S6, S5]
+    phases: [liquid]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, NumJac, newton]
+    reference:
+      authors: ["Aillet, T.", "Loubiere, K.", "Prat, L.", "Dechy-Cabaret, O."]
+      year: 2015
+      container: "AIChE Journal 61(4), 1284-1299"
+      doi: 10.1002/aic.14718
+    data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
+    related: [J6.1, J6.9, A2.3, H1.3]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
