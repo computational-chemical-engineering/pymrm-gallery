@@ -749,48 +749,33 @@ models:
     slug: gas-solid-drag-closures
     title: "Two ways to close gas-solid drag: Syamlal-O'Brien against Ergun, and against the velocity-voidage law it stands in for"
     description: >
-      The scalar that decides almost everything a two-fluid fluidised-bed
-      simulation does is the gas-solids drag coefficient, and the MFIX Theory
-      Guide states in one paragraph why there is no single answer: there are two
-      kinds of experiment it can be built from, packed-bed pressure drop and
-      hindered settling, and the first "must be supplemented" where it was never
-      measured. This page builds both and divides them. At a packed-bed voidage of
-      0.44 they agree in the viscous limit to 19 <!-- claim: limit_gap_viscous_pct_eps044 --> % and in the inertial limit to 4 <!-- claim: limit_gap_inertial_pct_eps044 --> %
-      and disagree by a factor 1.73 <!-- claim: disagreement_factor_eps044 --> in between, at Re_m = 4.1 <!-- claim: dip_Re_m_eps044 -->, found as the root of the
-      analytic derivative of their ratio; that is a bubbling bed and not an exotic
-      corner, and agreement in both limits turns out to be no evidence of agreement
-      at all. In the dilute limit the packed-bed form gives 7.9 <!-- claim: ergun_isolated_Re1_pct --> % of the drag on an
-      isolated sphere at Reynolds number one and 0.10 <!-- claim: ergun_isolated_Re0p01_pct --> % at a hundredth of it, which is
-      that sentence made quantitative and the whole reason a blend rule exists. The
-      Syamlal-O'Brien branch needs none: V_rm(1) = 1 exactly, at every Reynolds
-      number, because the radicand of eq. (12) is a perfect square. The page also
-      derives what the report never states, that V_rm is a slip-velocity ratio,
-      proved from the momentum equations (the force balance returns it to a
-      residual below 1e-9 <!-- claim: check2_force_balance_identity -->), and uses it to cost the substitution eq. (12)
-      makes for the Richardson-Zaki correlation it is admitted to be standing in
-      for: against their Table VI the implied index is biased +3.2 <!-- claim: check3_index_bias_pct_eps045 --> % (standard
-      error 1.2 <!-- claim: check3_index_bias_se_pct_eps045 --> %) at eps_g = 0.45 and +29.2 <!-- claim: check3_index_bias_pct_eps095 --> % (2.9 <!-- claim: check3_index_bias_se_pct_eps095 --> %) at 0.95. That result is
-      conditional on a reading the document does not settle: eq. (11) forces V_rm to
-      be a slip-velocity ratio while the report's own prose introducing it implies
-      Richardson and Zaki's superficial one, the two are exactly one unit of index
-      apart, and under the alternative the same comparison reads -26.3 <!-- claim: check3_alt_reading_bias_pct_eps045 --> % and -0.3 <!-- claim: check3_alt_reading_bias_pct_eps095 --> %.
-      Both are printed and tracked. Put to the minimum-fluidisation velocities
-      Geldart measured on eight spherical cuts in 1973, all three closures
-      overpredict at the voidage his own columns imply: Ergun +42 <!-- claim: check4_ergun_bias_pct --> %,
-      Syamlal-O'Brien +101 <!-- claim: check4_syamlal_obrien_bias_pct --> %, Richardson-Zaki +111 <!-- claim: check4_richardson_zaki_bias_pct --> %. None is validated, and the
-      absolute bias is a statement about a voidage nobody measured: at a textbook
-      voidage Ergun is +4.8 <!-- claim: check4_ergun_bias_pct_at_eps042 --> %. What the data do support is narrower: Ergun has the
-      smallest absolute bias at 4 <!-- claim: check4_ergun_least_abs_bias_voidages --> of five voidages tried, the order of Syamlal-O'Brien
-      and Richardson-Zaki is resolved (more than two standard errors of their paired
-      difference) at only 1 <!-- claim: check4_so_rz_order_resolved_voidages --> of them, and the voidage each closure would need in order
-      to be unbiased on those rows is 0.4147 <!-- claim: check4_eps_erasing_ergun_bias --> for Ergun and 0.3708 <!-- claim: check4_eps_erasing_richardson_zaki_bias --> and 0.3538 <!-- claim: check4_eps_erasing_syamlal_obrien_bias --> for the
-      other two, all below the lowest voidage in the rows. The two closure-to-closure
-      ratios are reported as algebra rather than evidence, since the terminal
-      velocity cancels identically out of Syamlal-O'Brien over Richardson-Zaki, and
-      the Syamlal-O'Brien over Ergun ratio runs 0.97 <!-- claim: ratio_SO_over_Ergun_min_diakon --> to 1.68 <!-- claim: ratio_SO_over_Ergun_max_diakon --> and turns over before the last
-      of the eight cuts rather than running monotonically with Reynolds number. The
-      catalogue's other two drag closures are absent from the document on disk and
-      nothing is written about them from memory.
+      The drag coefficient decides almost everything a two-fluid fluidised-bed simulation
+      does, and the MFIX Theory Guide names two kinds of experiment it can be built from:
+      packed-bed pressure drop and hindered settling. This page builds both and divides them.
+      At a voidage of 0.44 Syamlal-O'Brien's law and Ergun's equation agree to 19 <!-- claim: limit_gap_viscous_pct_eps044 --> % in the
+      viscous limit and 4 <!-- claim: limit_gap_inertial_pct_eps044 --> % in the inertial limit and disagree by a factor 1.73 <!-- claim: disagreement_factor_eps044 --> in between, at
+      Re_m = 4.1 <!-- claim: dip_Re_m_eps044 -->. Over six sets of Ergun constants that factor stays between 1.70 <!-- claim: factor_over_constant_sets_min --> and 2.06 <!-- claim: factor_over_constant_sets_max -->,
+      while the gaps in the limits change with the constants and with the voidage (at 0.40 they are
+      36 <!-- claim: limit_gap_viscous_pct_eps040 --> and 11 <!-- claim: limit_gap_inertial_pct_eps040 --> %). Three drag laws from particle-resolved simulations of static random arrays
+      (A1.10) side with Ergun there: they give 1.12 <!-- claim: dns_over_ergun_min --> to 1.28 <!-- claim: dns_over_ergun_max --> times Ergun's drag and 1.93 <!-- claim: dns_over_syamlal_obrien_min --> to 2.21 <!-- claim: dns_over_syamlal_obrien_max -->
+      times Syamlal-O'Brien's. The report defines V_rm as the ratio of the terminal velocity of a group
+      of particles to that of an isolated particle; with eq. (11) the force balance shows that it is a ratio of
+      slip velocities, v_slip = V_rm v_t (residual below 1e-9 <!-- claim: check2_force_balance_identity -->).
+      Against Richardson and Zaki's Table VI the hindered velocity it implies is -9 <!-- claim: check3_velocity_bias_pct_eps045 --> % off on
+      average at eps_g = 0.45 (0.69 <!-- claim: check3_velocity_ratio_min_eps045 --> to 1.11 <!-- claim: check3_velocity_ratio_max_eps045 --> of theirs), -17 <!-- claim: check3_velocity_bias_pct_eps070 --> % at 0.70 and -5 <!-- claim: check3_velocity_bias_pct_eps095 --> % at 0.95.
+      As an index the bias is +3.2 <!-- claim: check3_index_bias_pct_eps045 --> % at 0.45 and +29.2 <!-- claim: check3_index_bias_pct_eps095 --> % at 0.95, but near eps_g = 1 a large
+      difference in index is a small difference in velocity. Put to the minimum-fluidisation
+      velocities Geldart measured on eight spherical cuts in 1973, all three closures overpredict
+      at the voidage his own columns imply: Ergun +42 <!-- claim: check4_ergun_bias_pct --> %, Syamlal-O'Brien +101 <!-- claim: check4_syamlal_obrien_bias_pct --> %,
+      Richardson-Zaki +111 <!-- claim: check4_richardson_zaki_bias_pct --> %. None is validated. The absolute bias depends strongly on the
+      voidage: at a textbook 0.42 Ergun is +4.8 <!-- claim: check4_ergun_bias_pct_at_eps042 --> %. But on the two rows where Geldart reports the
+      voidage at minimum fluidisation itself Ergun is still +47 <!-- claim: check4_ergun_dev_pct_second_coarsest --> and +61 <!-- claim: check4_ergun_dev_pct_coarsest --> %. Ergun has the smallest
+      absolute bias at every voidage from 0.39 <!-- claim: check4_ergun_least_bias_from_eps --> to 0.60, which includes all those Geldart's columns
+      give. In the dilute limit the packed-bed form gives 7.9 <!-- claim: ergun_isolated_Re1_pct --> % of the drag on an isolated sphere
+      at Reynolds number one, which is why it is supplemented there. The hybrid rule attributed to
+      Gidaspow and the Wen-Yu law are evaluated from the reprint in Beetstra et al. (2007): at the
+      switch, eps_g = 0.8, Ergun's drag is 1.14 <!-- claim: hybrid_jump_ratio_Re0 --> times Wen-Yu's at low Reynolds number and 1.71 <!-- claim: hybrid_jump_ratio_Re100 --> times at
+      Re = 100.
     section: A
     status: published
     page: pages/A1.8-gas-solid-drag-closures/
@@ -831,8 +816,16 @@ models:
           "only numerically", and which eq. (12) is a closed-form substitute for.
           Read from the verbatim Golden Jubilee reprint, Trans IChemE 75 (Dec 1997)
           S82-S100, doi:10.1016/S0263-8762(97)80006-8, on 300 dpi renders. Table VI
-          is shipped with this page. This is A1.5's source paper; A1.5 remains
-          unclaimed and only one of its tables is used here.
+          is shipped with this page. This is A1.5's source paper; only one of its
+          tables is used here.
+      - authors: ["Beetstra, R.", "van der Hoef, M. A.", "Kuipers, J. A. M."]
+        year: 2007
+        container: AIChE Journal 53(2) 489-501
+        doi: 10.1002/aic.11065
+        note: >
+          Reprints the Wen-Yu drag law (page 492, with Table 1) and the hybrid
+          Ergun/Wen-Yu rule it attributes to Gidaspow (page 493); both are read here.
+          Its own drag law, and those of Tang et al. and Tenneti et al., are read on A1.10.
     origin_not_consulted:
       - authors: ["Syamlal, M.", "O'Brien, T. J."]
         year: 1987
@@ -865,26 +858,18 @@ models:
         year: 1994
         container: "Multiphase Flow and Fluidization, Academic Press"
         note: >
-          NOT ON DISK AND NOT USED. The blended Ergun/Wen-Yu closure the catalogue
-          names for this case. The 1993 report prints NO Gidaspow drag closure and
-          NO blend rule; it cites a different Gidaspow paper - "Hydrodynamics of
-          Fluidization and Heat Transfer: Supercomputer Modeling", Appl. Mech. Rev.
-          39, 1-23 (1986) - exactly once in section 2.2.1, for the observation that
-          a packed-bed correlation must be supplemented at low solids fraction.
-          That is the whole of the load-bearing claim. It is NOT true that
-          "Gidaspow is cited only in passing", as an earlier version of this entry
-          said: the name occurs 28 times in the extracted text across ten reference
-          entries, four of them Gidaspow-first-author, and the report adopts a Ding
-          & Gidaspow (1990) expression as its own eq. (88) and a Syamlal & Gidaspow
-          (1985) conductivity model. Nothing about the 1994 blended closure appears
-          on the page; its voidage switch and the size of its jump are explicitly
-          NOT computed.
+          Not on disk. The hybrid Ergun/Wen-Yu closure the catalogue names is read from
+          the reprint in Beetstra et al. (2007), page 493. The 1993 report prints no
+          Gidaspow drag closure and no blend rule; in section 2.2.1 it cites Gidaspow's
+          "Hydrodynamics of Fluidization and Heat Transfer: Supercomputer Modeling",
+          Appl. Mech. Rev. 39, 1-23 (1986), once, for the observation that a packed-bed
+          correlation must be supplemented at low solids fraction.
       - authors: ["Wen, C. Y.", "Yu, Y. H."]
         year: 1966
         container: "Chem. Eng. Progr. Symposium Series No. 62, 62, 100-111"
         note: >
-          NOT ON DISK AND NOT USED. The drag correlation the catalogue names. The
-          strings "Wen and Yu" and "Wen & Yu" do not occur anywhere in the 1993
+          Not on disk. The drag law is read from the reprint in Beetstra et al. (2007),
+          page 492. The strings "Wen and Yu" and "Wen & Yu" do not occur in the 1993
           report. This is a DIFFERENT paper from the A.I.Ch.E. Journal
           communication on disk that A1.6 is built from, which contains no drag
           law; it is that communication's own reference 23.
@@ -899,6 +884,7 @@ models:
       - A1.6
       - A1.7
       - A1.5
+      - A1.10
       - E1.2
       - E2.1
 
