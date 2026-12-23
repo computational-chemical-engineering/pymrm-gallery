@@ -7,9 +7,9 @@ without saying what the percent is of. This page computes the exact curve by two
 that share only the transform, and compares the error-function form with it at conditions that
 span his stated range, a bed length group $\gamma x \ge 50$ and a film group $\nu \le 0.01$.
 **Over that range the form gives the time to reach a breakthrough between 5 and 95 percent,
-counted from the arrival of the liquid, within 0.73 % <!-- claim: r3_b_worst_big -->, but the concentration at a given
+counted from the moment the liquid that entered at the step reaches the outlet, within 0.73 % <!-- claim: r3_b_worst_big -->, but the concentration at a given
 time only within 0.014 <!-- claim: r3_a_worst_big --> of the feed.** Both largest errors occur in the shortest bed with the
-largest film. The error in concentration comes mostly from the skewness of the exact curve,
+largest film. There the error in concentration comes mostly from the skewness of the exact curve,
 which the symmetric form cannot carry.
 
 From Rosen, J. B., *Kinetics of a fixed bed system for solid diffusion into spherical
@@ -54,8 +54,8 @@ a central band of breakthrough fractions (stated on the page). The paper's model
   it is 1.59 % <!-- claim: r3_b_sens_gx50_nu0 --> without a film at that length and
   1.46 % <!-- claim: r3_b_sens_T --> at the corner with the film.
 - **Cause.** Eq. 37 is eq. 26 with Table II's small-argument forms and no film, an
-  identity to round-off. It carries the mean and variance of the curve and not its
-  skewness. Adding the film's variance moves the largest error at the corner only to
+  identity to round-off. It carries the mean of the curve and, without a film, its variance,
+  but not its skewness. Adding the film's variance moves the largest error at the corner only to
   0.0127 <!-- claim: r4_filmvar_T -->; adding the third cumulant brings it to
   0.00060 <!-- claim: r4_edgeworth_T -->. For a bed length group from 5 and a film group up to
   0.1 the largest error of that Edgeworth form is 0.008 <!-- claim: ew_worst -->. Rosen's later paper
@@ -88,8 +88,8 @@ breakthrough curve is compared.
 ## Corrections
 
 - 2026-12-23: the Reuse advice gave `Exact(gx, nu, st_max)` for any linear bed with a film, and its `ldf` form,
-  without a range. Without a cut-off of your own `Exact` needs γx/ν > 40, and the `ldf` form γx > 8(1 + 5ν); below
-  that it stops with an error, and `talbot` (for `ldf`, a cut-off `L`) is the way to go.
+  without a range. Without a cut-off of your own `Exact` was tested for γx ≥ 0.1 with γx/ν ≥ 50 (or ν = 0), and the `ldf` form
+  needs γx > 8(1 + 5ν); at γx/ν ≤ 40, or below the `ldf` limit, it stops with an error, and `talbot` (for `ldf`, a cut-off `L`) is the way to go.
 - 2026-12-23: said that Rosen evaluated the integral "by hand quadrature". The paper says that it was evaluated
   numerically and names no method; Mrs. Theresa Ames and Miss Anna Potter did the computing for Tables II and IV (p. 393).
 - 2026-12-23: said that a relative error in concentration "cannot be meant". It is a possible reading, and eq. 37

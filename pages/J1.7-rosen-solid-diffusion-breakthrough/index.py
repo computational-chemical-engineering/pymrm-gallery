@@ -33,9 +33,9 @@
 # that share only the transform, and compares the error-function form with it at conditions that
 # span his stated range, a bed length group $\gamma x \ge 50$ and a film group $\nu \le 0.01$.
 # **Over that range the form gives the time to reach a breakthrough between 5 and 95 percent,
-# counted from the arrival of the liquid, within 0.73 %, but the concentration at a given
+# counted from the moment the liquid that entered at the step reaches the outlet, within 0.73 %, but the concentration at a given
 # time only within 0.014 of the feed.** Both largest errors occur in the shortest bed with the
-# largest film. The error in concentration comes mostly from the skewness of the exact curve,
+# largest film. There the error in concentration comes mostly from the skewness of the exact curve,
 # which the symmetric form cannot carry.
 
 # %%
@@ -315,7 +315,7 @@ class Exact:
             r = find_roots(f, 1e-3, 1e4, n_scan=200, log=True)["roots"]
             if len(r) != 1:
                 raise RuntimeError(f"cut-off of eq. 25: {len(r)} roots of gx H1(L) = {Lcut:g} (gx {gx:g}, nu {nu:g}); "
-                                   f"one needs gx/nu > {Lcut:g}, else use talbot(gx, nu, st); "
+                                   f"one needs gx/nu > {Lcut:g} (50 or more is safe), else use talbot(gx, nu, st); "
                                    f"form ldf needs gx > {Lcut / 5:g} (1 + 5 nu), else pass L")
             L = r[0]
         self.L = L
@@ -345,10 +345,12 @@ class Exact:
         y = y / (1 + self.nu * y)
         return y.real, y.imag
 
-    def u(self, st):
+    def u(self, st, block=4_000_000):
+        """Eq. 25 at the times ``st``, evaluated in blocks of times to bound the memory."""
         st = np.atleast_1d(np.asarray(st, float))
-        return 0.5 + self.K["c_int"] * ((np.sin(np.outer(st, self.l ** 2) - self.ph0) / self.l)
-                                        @ self.amp)
+        l2, a, m = self.l ** 2, self.amp / self.l, max(1, block // self.l.size)
+        return 0.5 + self.K["c_int"] * np.concatenate(
+            [np.sin(np.outer(st[i:i + m], l2) - self.ph0) @ a for i in range(0, st.size, m)])
 
     def dudst(self, st):
         st = np.atleast_1d(np.asarray(st, float))
@@ -1241,10 +1243,11 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 #   fraction $\epsilon$. With the superficial velocity for $v$, $\gamma x$ comes out too large by a
 #   factor $1/\epsilon$.
 # - For a linear bed with film and solid diffusion in spheres, `Exact(gx, nu, st_max)` gives
-#   the breakthrough curve for $\sigma\theta \le$ `st_max`, below 1e-12 where checked, when
-#   $\gamma x/\nu > 40$ (always at $\nu = 0$). At $\gamma x/\nu \le 40$ its cut-off
-#   $\gamma x H_1(L) = 40$ has no root and the constructor stops with an error, and just above 40 it is
-#   slow. Use `talbot(gx, nu, st)` there, one $\sigma\theta$ per call.
+#   the breakthrough curve for $\sigma\theta \le$ `st_max`, with an error below 1e-12 where checked,
+#   for $\gamma x \ge 0.1$ and $\gamma x/\nu \ge 50$ (or $\nu = 0$). At $\gamma x/\nu \le 40$ its cut-off
+#   $\gamma x H_1(L) = 40$ has no root and the constructor stops with an error; between 40 and 50, and
+#   for shorter beds, it can be slow, run out of memory or stop as well. Use
+#   `talbot(gx, nu, st)` there, one $\sigma\theta$ per call.
 # - Use eq. 37 for throughput (the time to reach a given breakthrough fraction, as
 #   $\tau = 3\sigma\theta/2$, so counted from the arrival of the liquid at $t = z/v$ and not from the start of the feed) in the stated
 #   range for fractions inside the band tested above; outside it its error at $\gamma x = 50$
@@ -1254,7 +1257,7 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # - Another particle model changes only $y_D(s)$: the `ldf` form of `Exact` is the
 #   linear-driving-force particle of [`J1.5`](../J1.5-ldf-breakthrough/) in the same inversion.
 #   Without a cut-off of your own it needs $\gamma x > 8(1 + 5\nu)$; for a shorter bed pass one, for
-#   example `L=30` at $\gamma x = 5$.
+#   example `L=30` at $\gamma x = 5$ (at $\gamma x = 1$ the same `L` leaves an error up to 7e-5).
 #
 # **Related pages.** [`J1.5`](../J1.5-ldf-breakthrough/) (the single sphere and the LDF
 # constant), `J1.6` (planned) (Thomas and Bohart-Adams),
