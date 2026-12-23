@@ -47,7 +47,7 @@ def _shell_factor(y1, y2, nu):
 
 
 class SEILayer:
-    """The growing SEI layer of the page (planar or a spherical shell), one implicit step at a time.
+    """The growing SEI layer of the page (planar, or a cylindrical or spherical shell), one implicit step at a time.
 
     The cell unknown is the solvent deficit w = 1 - c^ (c^ = c / c_eq), so that the gradients, which are
     of the size of s^ at early times, are differenced from small numbers and keep their relative precision.
@@ -58,8 +58,8 @@ class SEILayer:
         eps = c_eq V, the solvent concentration times the SEI molar volume.
     n : int
         Finite-volume cells in xi.
-    nu : {0, 2}
-        0 planar (Pinson's constant area), 2 a spherical particle of radius ``Rhat`` (in D/k).
+    nu : {0, 1, 2}
+        0 planar (Pinson's constant area), 1 a cylinder, 2 a sphere (the page's particle), of radius ``Rhat`` (in D/k).
     Rhat : float
         Particle radius R k / D (ignored for nu = 0).
     growth : {"outward", "inward"}
@@ -141,6 +141,15 @@ class SEILayer:
         W = s * self.dxi * _shell_factor(y[:-1], y[1:], nu)
         return {"a_f": a_f, "W": W, "vol": vol, "convfac": convfac, "a0": a0, "u": u}
 
+    # -- kinetics -------------------------------------------------------------
+    def rate(self, cb):
+        """Reaction rate per unit graphite area over its value at c = c_eq, for c^ = cb at the reacting face: first
+        order (Pinson's assumption). A subclass that returns another function of cb, with rate(1) = 1, changes the
+        kinetics everywhere: the reacting-face row, the volume row, the solid velocity and the quadrature companion
+        read it here. k is then the rate at c_eq divided by c_eq. The march still starts from the first-order state
+        at t^ = 1e-4, where c^ is within about 1e-4 of 1."""
+        return cb
+
     # -- residual -------------------------------------------------------------
     def split(self, z):
         """(w, w_b, s^) from the unknowns (w, w_b, ln s^); c_b = 1 - w_b."""
@@ -154,7 +163,7 @@ class SEILayer:
         if not self.transient:
             return gw, diff
         wf = self.Cf @ w + self.c_b * wb
-        return gw, (1.0 - wb) * geo["convfac"] * (1.0 - wf) + diff
+        return gw, self.rate(1.0 - wb) * geo["convfac"] * (1.0 - wf) + diff
 
     def residual(self, z, hist, coef):
         """Rows: n cells (the conservative form times eps), the reacting-face condition, the volume ODE."""
@@ -169,9 +178,10 @@ class SEILayer:
                 for k, hq in enumerate(hist):
                     acc = acc + coef[k + 1] * (hq["W"] - hq["Ww"])
                 rc = rc + acc / self.dxi
-            # at xi = 0: D dc/dr = k c_b (1 + eps c_b), scaled: (1/s) dc/dxi = c_b + fill eps c_b^2
-            rb = (self.fill * self.eps * cb * cb if self.transient else 0.0) + cb + gw[0] / s
-            rv = coef[0] * geo["vol"] - geo["a0"] * cb           # d vol / dt^ = a0 c_b (lithium lost)
+            # at xi = 0: D dc/dr = r (1 + eps c_b), scaled: (1/s) dc/dxi = r + fill eps r c_b, r = c_b at first order
+            r = self.rate(cb)
+            rb = (self.fill * self.eps * r * cb if self.transient else 0.0) + r + gw[0] / s
+            rv = coef[0] * geo["vol"] - geo["a0"] * r            # d vol / dt^ = a0 r (lithium lost)
             for k, hq in enumerate(hist):
                 rv = rv + coef[k + 1] * hq["vol"]
         return np.concatenate((self.eps * rc, [rb, rv]))
@@ -264,7 +274,7 @@ class SEILayer:
     def companions(self, z, coef, hs):
         """Round-off companions of one solved step: the discrete solvent balance (sum of the cell rows plus the
         two boundary fluxes, relative to the reacting-face flux; 0 for the quasi-steady mode) and the gap between
-        vol and the BDF2 quadrature of a0 c_b (relative to vol). Also returns the history entry of the step."""
+        vol and the BDF2 quadrature of a0 rate(c_b) (relative to vol). Also returns the history entry of the step."""
         w, wb, s = self.split(z)
         geo = self.geometry(s)
         bal = 0.0
@@ -274,7 +284,7 @@ class SEILayer:
             acc = coef[0] * (geo["W"].sum() - (geo["W"] * w).sum())
             acc += sum(cf * (hq["W"].sum() - hq["Ww"].sum()) for cf, hq in zip(coef[1:], hs))
             bal = abs(acc + F[-1] - F[0]) / abs(F[0])
-        vq = (geo["a0"] * (1.0 - wb) - sum(cf * hq["vol"] for cf, hq in zip(coef[1:], hs))) / coef[0]
+        vq = (geo["a0"] * self.rate(1.0 - wb) - sum(cf * hq["vol"] for cf, hq in zip(coef[1:], hs))) / coef[0]
         quad = abs(vq - geo["vol"]) / geo["vol"]
         return bal, quad, {"W": geo["W"], "Ww": geo["W"] * w, "vol": geo["vol"]}
 

@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +29,20 @@ def test_short_transient_march():
     r = M.SEILayer(0.01, n=20).march([1.0, 10.0], m=8)
     assert r["balance"] < 1e-12 and r["quadrature"] < 1e-12
     assert abs(r["s"][1] / CHECK.loc["T_P_s_t10", "value"] - 1) < 2e-4      # one coarse run, not extrapolated
+
+
+def test_rate_override():
+    class SecondOrder(M.SEILayer):
+        def rate(self, cb):
+            return cb * cb
+
+    r = SecondOrder(1e-4, n=20).march([1.0, 10.0], m=8)
+    s, t = r["s"], r["t"]
+    cb = (np.sqrt(1 + 4 * s) - 1) / (2 * s)                      # quasi-steady face value: s cb^2 = 1 - cb
+    # d t / d s = 1 / cb^2 integrated in closed form with p = 1 / cb, s = p^2 - p: t = p^4 / 2 - p^3 / 3 - 1/6
+    p = 1 / cb
+    assert np.all(np.abs((p ** 4 / 2 - p ** 3 / 3 - 1 / 6) / t - 1) < 1e-3)
+    assert r["quadrature"] < 1e-12
 
 
 def test_similarity_lambda():

@@ -24,6 +24,8 @@ R_GAS = 8.314462618          # J/(mol K), CODATA 2018
 CAL = 4184.0                 # J per kcal (1 cal = 4.184 J)
 K_B = 8.617333262e-5         # eV/K, CODATA 2018
 T_ZERO = 273.15              # K at 0 C
+Q_GRAPHITE = 372.0           # mAh/g, LiC6 (handbook value)
+RHO_GRAPHITE = 2.26e6        # g/m3 (handbook value)
 M_LI2CO3 = 2 * 6.94 + 12.011 + 3 * 15.999   # g/mol, 73.888 (Li2CO3; Ploehn prints c_P in g/cm3)
 YEAR = 365.25 * 86400.0      # s
 T_GRID = 10.0 ** (np.arange(-30, 41) / 10.0)   # CHOSEN output grid of t^, 10 per decade, 1e-3 to 1e4
@@ -247,6 +249,11 @@ def arrhenius_miss_over_se(P, fit_temps=(30, 40, 60), T_target=15, cell="MP"):
     return float((math.log(val(P, f"D_{cell}_15")) - (a + b * x0)) / se)
 
 
+def fig8_loss_pct(capacity, Q0):
+    """Capacity loss (%) of a capacity read from Pinson's Fig. 8 against the initial capacity Q0 (same unit)."""
+    return 100.0 * (1.0 - capacity / Q0)
+
+
 # ---------------------------------------------------------------- Pinson p. A248 (fresh surface)
 def per_cycle_exponent(P, tau_ratio=None):
     """K5: per-cycle fade proportional to tau^n with tau proportional to 1 / C-rate (CHOSEN reading of
@@ -257,6 +264,14 @@ def per_cycle_exponent(P, tau_ratio=None):
     c, h = (val(P, "fade_slow"), val(P, "fade_fast")), (P["fade_slow"][1], P["fade_fast"][1])
     lo, hi = corner_range(f, c, h)
     return f(*c), lo, hi
+
+
+def offset_for_ratio(P):
+    """The offset D/k, as a fraction of the diffusion term at the fast rate, with which Pinson's per-cycle rule
+    sqrt(2 c m D tau / rho) - D/k gives the printed ratio of the fade rates (tau proportional to 1 / C-rate)."""
+    q = math.sqrt(val(P, "crate_fast") / val(P, "crate_slow"))
+    ratio = val(P, "fade_slow") / val(P, "fade_fast")
+    return (ratio - q) / (ratio - 1.0)                    # (q - x) / (1 - x) = ratio
 
 
 # ---------------------------------------------------------------- Pinson p. A249 (unstable SEI)
@@ -284,6 +299,13 @@ def unstable_q_ode(thetas):
             raise ValueError(f"theta = {th}: {len(r)} roots")
         out.append(float(sol.sol(r[0])[1]))
     return np.array(out)
+
+
+def unstable_long_rate(dk_over_s):
+    """Long-term fade rate of eqs. [10]-[11] with f = s / t0 at a finite k, over its value for k -> infinity.
+    The steady thickness solves s^2 + (D/k) s = eps D t0; ``dk_over_s`` is D/k over the k -> infinity thickness."""
+    x = 0.5 * dk_over_s
+    return math.sqrt(1.0 + x * x) - x
 
 
 # ---------------------------------------------------------------- the page's model, closed forms
@@ -348,6 +370,28 @@ def c5_excess_pct(P, D, years=10.0, t_c=3600.0):
     """C5: the lithium-loss excess (%) of an outward-growing sphere over the planar eq. [3] after ``years``, for a
     diffusivity ``D`` (m2/s) and the time scale ``t_c`` (s)."""
     return 100.0 * sphere_qs(years * YEAR / (2.0 * t_c), sphere_scales(P, D, t_c)[1])[1]
+
+
+def plain_law_excess_pct(years, t_c):
+    """The square root of time without the term D/k over eq. [3], minus 1 (%), after ``years`` at the time scale t_c (s)."""
+    t = years * YEAR / (2.0 * t_c)
+    return 100.0 * (math.sqrt(2.0 * t) / float(s_eq3(t)) - 1.0)
+
+
+def graphite_layer_equivalent(P, q=Q_GRAPHITE):
+    """SEI volume per unit graphite area (m) that holds all the lithium a graphite sphere of Pinson's radius can store
+    (one Li per LiF): V (R / 3) rho_graphite q / F."""
+    return molar_volume(P) * val(P, "R_particle") / 3.0 * RHO_GRAPHITE * q * 3.6 / F_CONST
+
+
+def excess_at_lithium_fraction(P, fraction, q=Q_GRAPHITE):
+    """C5 for diffusion-limited growth (k -> infinity): the lithium-loss excess (%) of the outward-growing sphere over
+    the plane at the moment when the SEI holds ``fraction`` of the lithium the graphite can store. With u = s / R the
+    volume per area over R is u + u^2 + u^3/3 and the plane has reached sqrt(u^2 + 2 u^3 / 3) in the same time, so D,
+    k and time drop out, and R too because the graphite volume per area scales with it."""
+    v = fraction * graphite_layer_equivalent(P, q) / val(P, "R_particle")
+    u = (1.0 + 3.0 * v) ** (1.0 / 3.0) - 1.0
+    return 100.0 * (v / math.sqrt(u * u + 2.0 * u ** 3 / 3.0) - 1.0)
 
 
 def sphere_scales(P, D, t_c=3600.0):
