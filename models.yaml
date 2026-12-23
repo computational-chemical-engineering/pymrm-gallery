@@ -9022,7 +9022,8 @@ models:
       paper's `0.26 V` it gives twice the charge of the model after one diffusion time. The page adds conduction along
       the pore walls, which the model leaves out, with the terms of Shocron and Suss (2017), and shows what it changes.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.32-biesheuvel-bazant-capacitive-charging/
     tier: T1
     priority: P2
     structures: [S4, S10]

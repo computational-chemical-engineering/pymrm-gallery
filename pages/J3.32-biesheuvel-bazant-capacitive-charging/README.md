@@ -5,7 +5,7 @@ Biesheuvel and Bazant (2010) model the charging of a porous electrode whose doub
 - **Structures:** `S4` (transient, one space dimension), `S10` (charge balance)
 - **Reference:** P. M. Biesheuvel and M. Z. Bazant, Phys. Rev. E 81, 031502 (2010), doi `10.1103/PhysRevE.81.031502`. Page numbers are the last part of the article's own (p. 8 is 031502-8). The group in the rule is that of M. Z. Bazant, K. Thornton and A. Ajdari, Phys. Rev. E 70, 021506 (2004).
 - **Data:** Figs. 4 and 5, DIGITISED from the vector graphics (tier 6): model curves, no measurements. Two tables of independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

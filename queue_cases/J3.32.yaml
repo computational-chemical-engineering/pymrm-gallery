@@ -19,10 +19,10 @@ reference:
   container: Physical Review E 81, 031502
   doi: 10.1103/PhysRevE.81.031502
 paper:
-  on_disk: /home/eajfpeters/papers/pymrm-gallery/Biesheuvel2010-nonlinear-dynamics-capacitive-charging-desalination-PRE81-031502-repository-copy.pdf
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Biesheuvel2010-nonlinear-dynamics-capacitive-charging-desalination-PRE81-031502.pdf
   open_access: true
   checked: '2026-12-23'
 blocker: null
-notes: 'The copy prints its equations and parameters (confirmed); results are figures only. Journal version wanted before publication. Case
+notes: 'The paper prints its equations and parameters (confirmed); results are figures only. The page was checked against the journal article (23 Dec); the source_decision above was written from the repository copy. Case
   file corrected: structures was a string, on_disk had no folder, and the notes still said judged from abstracts.'
 updated: '2026-12-23'

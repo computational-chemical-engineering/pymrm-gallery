@@ -590,3 +590,5 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 563 | 2026-12-23 | `A2.7` | A headline on "the outlet" is computed for both readings (mixing cup and area mean) when the paper does not say which: here the ranking of the two terms reverses. |
 | 564 | 2026-12-23 | `C2.14` | A staging gain depends on what is held equal (time, mean coke, coke of the leaving catalyst): state the basis with every gain; here the sign changes with it. |
 | 565 | 2026-12-23 | `C2.14` | After inserting a sentence, reread the next ones: "they" and "the loss" had silently changed what they referred to. |
+| 566 | 2026-12-23 | `J3.32` | A digitised path can hold points outside the figure frame, which the printed figure does not show: check digitised maxima against the axis range. |
+| 567 | 2026-12-23 | `J3.32` | When a drawn derivative differs from the model at a boundary, difference the paper's own profile on its own grid before looking for a physical cause. |
