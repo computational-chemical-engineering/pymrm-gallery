@@ -4525,10 +4525,11 @@ models:
     description: >
       Levenspiel's power-law and Arrhenius rate laws fitted to the book's own printed tables, with Rawlings
       and Ekerdt's Example 9.1 as the source of the centring step and as a check. In separate fits of the order
-      and of the activation energy, the log rate constant at the centre of the data is uncorrelated with the slope.
+      and of the activation energy, there is a reference concentration or temperature at which the log rate constant is
+      uncorrelated with the slope, and its standard error there is smaller than that of the conventional log prefactor.
       In the four designs of its verdict table the conventional log prefactor correlates strongly with its slope and
-      has a standard error 5.6 <!-- claim: R2_nls_se_ratio_lnk_over_lnkref --> to 177 <!-- claim: R3_melon_se_ratio --> times that of the centred log rate constant; the ratio depends on the design and
-      on the unit of concentration. Also reports what the printed integer
+      has a standard error 5.6 <!-- claim: R2_nls_se_ratio_lnk_over_lnkref --> to 177 <!-- claim: R3_melon_se_ratio --> times that of the centred log rate constant; the ratio depends on the design and,
+      for the order, on the unit of concentration. Also reports what the printed integer
       precision of Example 3.1 can exclude under two readings of the charge, which of Table 2.1's cells the
       doubling rule reproduces, and how weakly a T^m prefactor is constrained on the reconstructed Arrhenius
       design. The Example 3.1 points have no source in the book.

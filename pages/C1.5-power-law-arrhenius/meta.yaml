@@ -38,7 +38,7 @@ reference_read_from:
     container: "Chemical Reactor Analysis and Design Fundamentals, 2nd ed., 5th printing, Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9"
     doi: null
     note: >
-      Source of the centring step and a check: Eq 5.37 and k0 = A T^B (p. 204), Example 9.1 with Eqs 9.9-9.13 (pp. 514-520) and
+      Source of the centring step and a check: Eq 5.37 and k0 = A T^B (p. 204), Example 9.1 with Eqs 9.9-9.13 (pp. 514-520), Example 9.4 (pp. 537-538) and
       Section 9.2.6 with Figure 9.19 (pp. 530-533); the example data are synthetic by the authors' account.
 
 pymrm_min_version: "3.4.0"

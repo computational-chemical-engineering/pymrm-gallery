@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Power-law + Arrhenius: what a baseline empirical fit determines"
-# description: "Levenspiel's (1999) power-law and Arrhenius rate laws, fitted to the book's own printed tables, with Rawlings and Ekerdt's (2025) Example 9.1 as the source of the centring step and as a check. In separate fits of the order and of the activation energy, the log rate constant at the centre of the data is uncorrelated with the slope and has a smaller standard error than the conventional log prefactor."
+# description: "Levenspiel's (1999) power-law and Arrhenius rate laws, fitted to the book's own printed tables, with Rawlings and Ekerdt's (2025) Example 9.1 as the source of the centring step and as a check. In separate fits of the order and of the activation energy, there is a reference concentration or temperature at which the log rate constant is uncorrelated with the slope, and its standard error there is smaller than that of the conventional log prefactor."
 # categories: [sec:C, struct:S1, tier:T0, data:tier4]
 # date: 2026-12-06
 # ---
@@ -26,12 +26,15 @@
 #
 # **Catalog ID:** `C1.5` · **Structures:** `S1` · **Tier:** T0
 #
-# **A fitted rate law is best reported with the rate constant at the centre of the data: there it is uncorrelated with
-# the slope (order or activation energy), and its logarithm has a standard error 5.6 to 177 times smaller than that of
-# the usual log prefactor.** These factors come from four designs, fitted separately for order and activation energy,
-# and depend on the design and the concentration unit. The step is not new: Rawlings and Ekerdt (2025) give it for the
-# Arrhenius law, and for a least-squares line it is algebra; the page applies it to Levenspiel's (1999) tables. For
-# Levenspiel's Example 3.1 the fitted order is 1.46 with standard error 0.08, if the rate is a power law.
+# **A fitted rate law is best reported with the rate constant at the reference concentration or temperature where its
+# correlation with the slope (order or activation energy) vanishes; in four fits its logarithm then has a standard error
+# 5.6 to 177 times smaller than that of the usual log prefactor.** For an unweighted Arrhenius line that point is the
+# harmonic mean temperature; for the order in Levenspiel's (1999) Example 3.1 it is 5.9 mol/L, not the mean
+# concentration. The factor depends on the design (177 comes from the growing times of watermelons, Problem 2.13, used
+# only for their temperatures, which span a narrow range; two other lines on the page give 2.1 and 2.5) and, for the
+# order, on the concentration unit. The step is not new: Rawlings and Ekerdt (2025) give it for the Arrhenius law, and
+# for a least-squares line it is algebra. For Example 3.1 the fitted order is 1.46 with standard error 0.08, if the
+# rate is a power law.
 #
 # The fitted law is $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits the concentration dependence to a batch table graphically and
 # states that the frequency factor $k_0$ "does not affect the temperature sensitivity".
@@ -103,7 +106,7 @@ def say(text, **v):
 # Figure 2.2, findings 1 to 4, Example 2.3, Problems 2.11 and 2.13; Chapter 3, pp. 46-49 and 60-66: Examples 3.1
 # and 3.2; pp. 72-74: Example 3.4), and, as the source of the centring step and as a check, J. B. Rawlings and J. G. Ekerdt, *Chemical
 # Reactor Analysis and Design Fundamentals*, 2nd ed., Nob Hill 2025 (Eq. 5.37 and $k_0 = A T^B$, p. 204;
-# Example 9.1 and Section 9.2.6, pp. 514-533). Neither book is a paper that reports a measurement of a
+# Example 9.1 and Section 9.2.6, pp. 514-533; Example 9.4, pp. 537-538). Neither book is a paper that reports a measurement of a
 # reaction: the page tests what the printed numbers can and cannot determine.
 #
 # **The book gives no source for the Example 3.1 batch points.** Example 3.1 prints seven batch points under "Reported data", and the book labels
@@ -118,11 +121,13 @@ def say(text, **v):
 # lines (p. 61), and gives the fitted values without uncertainty estimates. His finding 4 (p. 29) says
 # that "the value of the frequency factor $k_0$ does not affect the temperature sensitivity". Rawlings and
 # Ekerdt (pp. 518-519) call plus/minus limits on $\ln k_0$ and $E$ misleading, because they hide the strong
-# correlation of the two, and show that referring the rate constant to a mean temperature reduces it. What do the
+# correlation of the two, and show that referring the rate constant to a mean temperature reduces it. They also fit the
+# order of batch concentration data by nonlinear least squares in Example 9.4 (pp. 537-538), with the charge as a third
+# parameter and plus/minus limits on each; with the charge fitted, Example 3.1 gives an order of 1.47 with standard error
+# 0.085. What do the
 # printed numbers determine in a power-law + Arrhenius fit, and what do they leave open? The page's finding is one
 # message: **in separate fits of the order (one concentration-time table) and of the activation energy (rate constants at
-# several temperatures), the log rate constant at the centre of the data is uncorrelated with the slope and has a smaller
-# standard error than the conventional log prefactor.** No table here varies both concentration and temperature, so
+# several temperatures), there is a reference concentration or temperature at which the log rate constant is uncorrelated with the slope, and its standard error there is smaller than that of the conventional log prefactor.** No table here varies both concentration and temperature, so
 # $k_0$, $E$ and $n$ are never fitted together. The inequality itself is least-squares algebra; the tables give its
 # size, and the verdict rule fixed before the run is a correlation of at least 0.95 in magnitude and a ratio of at
 # least three in each of the four designs (the numbers are in "What the numbers say"). In the unweighted Arrhenius
@@ -644,10 +649,12 @@ plt.show()
 # ### R4. Temperature in the prefactor moves into the slope (Levenspiel Eq. 36 and Example 3.4; Rawlings and Ekerdt Eq. 5.37)
 #
 # For $k = A T^m e^{-E/RT}$ the local slope of $\ln k$ against $-1/(RT)$ is $E + mRT$ exactly. On the
-# ten-temperature design tested here, allowing a $T^m$ prefactor makes $E$ much less precise. Levenspiel (p. 27) takes
-# the opposite view of the prefactor's temperature dependence: because "the exponential term is so much more
-# temperature-sensitive than the pre-exponential term, the variation of the latter with temperature is effectively masked".
-# Rawlings and Ekerdt (p. 204) write that the Arrhenius expression with $k_0 = A T^B$ is "accurate provided $E_a \gg B k_B T$".
+# ten-temperature design tested here, allowing a $T^m$ prefactor makes $E$ much less precise. Levenspiel (p. 27) leaves
+# the factor out: because "the exponential term is so much more temperature-sensitive than the pre-exponential term, the
+# variation of the latter with temperature is effectively masked". Rawlings and Ekerdt (p. 204) give the condition for
+# this: with $k_0 = A T^B$, the Arrhenius expression with a constant $k_0$ "is accurate provided $E_a \gg B k_B T$". The
+# fit below agrees that the factor is hard to see in the data; the slope of a line fitted without it is then close to
+# $E + mRT$, not $E$.
 
 # %%
 say("**Apparent activation energy.** $E_\\mathrm{app} = E + mRT$: <<eapp:.2f>> J/mol at $E$ = 100 kJ/mol, $m$ = 1, "
@@ -960,14 +967,15 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
     "| R&E Example 9.1 | $1/T$ = 0 | <<r2:.4f>> | <<q2:.2f>> | below 1e-10 (here <<c2:.0e>>) | <<m2>> |\n"
     "| Problem 2.11 | $1/T$ = 0 | <<r3:.5f>> | <<q3:.1f>> | below 1e-10 (here <<c3:.0e>>) | <<m3>> |\n"
     "| Problem 2.13 | $1/T$ = 0 | <<r4:.6f>> | <<q4:.1f>> | below 1e-10 (here <<c4:.0e>>) | <<m4>> |\n\n"
-    "**In separate fits of the order and of the activation energy, the log rate constant at the centre of the data is "
-    "uncorrelated with the slope and has a smaller standard error than the conventional log prefactor.** For the three "
+    "**In separate fits of the order and of the activation energy, there is a reference concentration or temperature at "
+    "which the log rate constant is uncorrelated with the slope, and its standard error there is smaller than that of "
+    "the conventional log prefactor.** For the three "
     "unweighted Arrhenius fits, a common positive error variance scales both standard errors equally, leaving their "
     "ratio and the parameter correlation fixed by the design. In every design the ratio equals $1/\\sqrt{1-\\rho^2}$ (largest "
     "gap <<idg:.0e>>), so the two columns carry one number per design. Across the four designs the largest centred correlation "
     "is below 1e-10 (here <<cmax:.0e>>). The nonlinear Example 3.1 fit's correlation depends on the fitted $k$ and $n$. "
     "In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
-    "<<r1s:.5f>>. The ratio is a property of the design and the unit: the log-log lines through Levenspiel's Example 3.2 "
+    "<<r1s:.5f>>. The ratio is a property of the design and, for the order, of the unit: the log-log lines through Levenspiel's Example 3.2 "
     "and fractional-life tables give <<l32:.1f>> and <<lfl:.1f>> ($C$ in mol/L), and Example 3.1 gives <<llc:.1f>> instead of "
     "<<q1:.1f>> when $\\ln C$ is fitted. No table here varies both concentration and temperature, so $k_0$, $E$ and $n$ "
     "are never fitted together. If the rate is a power law, its order is determined to <<se:.3f>> (dof 4). The "
@@ -1015,10 +1023,13 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
 # - For another constant-volume batch table use the pieces of `closed_form.py`, not `r2`, which is written for
 #   Example 3.1 (charge 10 mol/L, times to 300 s, integers, an order between 1 and 2). `fit_power(t, c, c0)`, with the
 #   readings after $t = 0$, fits $\ln k$ and $n$; `nls_stats` gives their covariance `cov`, and
-#   `exp(-cov[0, 1]/cov[1, 1])` is the concentration at which $\ln k_\mathrm{ref}$ and $n$ are uncorrelated.
-#   `minimax_c0fixed(t, c, n, c0)` gives the smallest possible largest residual at a fixed order, for $k$ between 1e-6
-#   and 1; compare it with half a unit of the last printed digit of your table. `closed_form.arrhenius(T, k)` fits
-#   $\ln k$ against $1/T$ (at least three temperatures); its `rho` is the correlation of $\ln k_0$ with the slope
+#   `exp(-cov[0, 1]/cov[1, 1])` is the concentration $C_\mathrm{ref}$ at which $\ln k_\mathrm{ref}$ and $n$ are uncorrelated, with
+#   $k_\mathrm{ref} = k\,C_\mathrm{ref}^{\,n-1}$.
+#   `minimax_c0fixed(t, c, n, c0)` gives, for orders of 1 and above, the smallest possible largest residual at a fixed
+#   order, for $k$ between 1e-6 and 1 (tried at orders 0.3 to 3, charges 2 and 10 mol/L; for orders below 1 it stops with a
+#   `ValueError`, also before the reactant runs out); compare it with half a unit of the last printed digit of your
+#   table. For orders below 1 leave readings after exhaustion out of `fit_power`: it returns nan on them.
+#   `closed_form.arrhenius(T, k)` fits $\ln k$ against $1/T$ ($T$ in K, at least three temperatures); its `rho` is the correlation of $\ln k_0$ with the slope
 #   $-E/R$, so the correlation with $E$ has the opposite sign. (Tried on a table of two decimals with charge 3 mol/L,
 #   order 1.7 and times to 600 s: the order and its standard error agree with the construction, and the box value is
 #   below half a unit of the last digit for the true order and above it for order 1.)
@@ -1029,7 +1040,7 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
 #   sink; swap the sink for another rate law by changing `residual`. For orders below 1 use it only while reactant
 #   remains: past exhaustion an order-0 sink returns negative concentrations and an order-0.5 sink does not converge.
 # - Related pages: `C1.1` (Langmuir-Hinshelwood), `C1.2` (Eley-Rideal), `C1.3` (Mars-van Krevelen, compared there with
-#   Boreskov's power law); `C2.8` goes from per-temperature rate-constant estimates to Arrhenius lines.
+#   Boreskov's power law); `C2.8` compares printed Arrhenius lines with the tabulated rate-constant estimates.
 #
 # ## References
 #
@@ -1038,11 +1049,11 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
 # Chapter 3, pp. 46-49 (Eqs. 28, 29, 33b), pp. 60-66 (Examples 3.1 and 3.2), pp. 72-74 (Example 3.4).
 #
 # Froment, G. F., De Wilde, J. and Bischoff, K. B. (2011). *Chemical Reactor Analysis and Design*, 3rd ed. Wiley, p. 436
-# (the propane-cracking example; the paper it cites, Van Damme, Narayanan and Froment, 1965, was not consulted).
+# (the propane-cracking example; the paper it cites, Van Damme, Narayanan and Froment, *AIChE J.* 21, 1065, 1975, printed there as 1965 on p. 436, was not consulted).
 #
 # Rawlings, J. B. and Ekerdt, J. G. (2025). *Chemical Reactor Analysis and Design Fundamentals*, 2nd ed., 5th
 # printing. Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9. Read for this page, as the source of the centring step and as a check: Eq. 5.37
-# and $k_0 = A T^B$ (p. 204); Example 9.1, Eqs. 9.9-9.13 (pp. 514-520); Section 9.2.6 (pp. 530-533).
+# and $k_0 = A T^B$ (p. 204); Example 9.1, Eqs. 9.9-9.13 (pp. 514-520); Section 9.2.6 (pp. 530-533); Example 9.4 (pp. 537-538).
 
 # %%
 # Prose literals of this notebook, README.md, meta.yaml and models.yaml, each
@@ -1050,7 +1061,8 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
 SAYS = {
     "R2_nls_n": ["1.456", "1.46"], "R2_nls_se_n": ["0.081", "0.08"], "R2_nls_dof": ["4"],
     "R2_nls_rho_lnk_n_molL": ["-0.9837"], "R2_nls_rho_lnk_n_SI": ["-0.99930"],
-    "R2_nls_se_ratio_lnk_over_lnkref": ["5.57", "5.6"], "R2_nls_se_ratio_SI": ["26.8"],
+    "R2_nls_se_ratio_lnk_over_lnkref": ["5.57", "5.6"], "R2_nls_Cref_decorrelating_mol_L": ["5.9"],
+    "R2_c0free_n": ["1.47"], "R2_c0free_se_n": ["0.085"], "R2_nls_se_ratio_SI": ["26.8"],
     "R3_re91_rho_lnk0_E": ["0.9867"], "R3_re91_se_ratio_lnk0_over_lnkc": ["6.16"],
     "R3_ants_rho_lnk0_E": ["0.99983"], "R3_ants_se_ratio": ["54"],
     "R3_melon_rho_lnk0_E": ["0.999984"], "R3_melon_se_ratio": ["177"],
