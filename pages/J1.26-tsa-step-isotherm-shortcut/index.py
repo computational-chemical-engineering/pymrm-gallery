@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The TSA shortcut model with step isotherms: what an isothermal adsorption step leaves out"
-# description: "The equilibrium shortcut of Joss et al. for a temperature swing cycle, with the step isotherms of Hefti et al., against a non-isothermal column: at the shortcut's step times the column falls short because of heat, not mass transfer; longer cooling restores the recovery at a lower productivity."
+# description: "The equilibrium shortcut of Joss et al. for a temperature swing cycle, with the step isotherms of Hefti et al., against a non-isothermal column: at the shortcut's step times two materials take up less because the bed warms, while the printed uptake rate costs little; for one of them a shorter adsorption step with longer cooling restores the recovery at a lower productivity."
 # categories: [sec:J, struct:S4, struct:S5, struct:S10, tier:T2, data:tier2]
 # date: 2026-12-23
 # ---
@@ -26,13 +26,12 @@
 #
 # **Catalog ID:** `J1.26` · **Structures:** `S4`, `S5`, `S10` · **Tier:** T2
 #
-# **For CO₂ capture with adsorbents whose isotherm has a step, the shortcut cycle model leaves out the heat of
-# adsorption, and with the printed data that costs far more uptake than the finite uptake rate. At the step time that
-# just saturates an isothermal bed, a resolved column has reached 88 % of the isothermal uptake with MOF-Mn (80 to 96 %
-# over the readings run) and 50 % with MOF-Fe (47 to 60 %), while the printed uptake rate alone costs less than 1 %. In
-# the full cycle at the shortcut's step times the recovery with MOF-Mn falls from 0.90 to 0.77, and longer cooling
-# brings it back to 0.90 at a productivity of 58 instead of 84 kg/(m³ h). For 80 % of the isothermal uptake with
-# adsorption at 305 K, the step of MOF-Mn must lie about 45 K above the coolant (36 to 55 K over the readings run).**
+# **The shortcut model of Joss et al. for temperature swing capture of CO₂ keeps the bed at constant temperature while it
+# adsorbs. For MOF-Mn and MOF-Fe, two metal-organic frameworks whose CO₂ isotherm has a step, a column with a heat
+# balance takes up only 88 % and 50 % of what the shortcut counts on in the same step time, while the printed uptake rate
+# alone costs less than 1 %. In the full cycle at the shortcut's step times the recovery with MOF-Mn falls from 0.90 to
+# 0.77; longer cooling alone does not restore it, a shorter adsorption step together with longer cooling does, at a
+# productivity about 30 % below the shortcut's. These are model results for one wall-cooled column, not measurements.**
 #
 # In temperature swing adsorption (TSA) a packed bed takes up CO₂ cold and releases it hot. Joss et al. (2015) replace the
 # simulation of the column by balances over the whole bed: local equilibrium, uniform states, and an adsorption step
@@ -42,10 +41,17 @@
 # assumption at a time.
 #
 # The first two percentages hold for MOF-Mn with adsorption at 326 K and desorption at 387 K, and for MOF-Fe with 305 K
-# and 351 K. Over the nodes run, the uptake falls short up to an adsorption temperature of 334 K (MOF-Mn) and 309 K
-# (MOF-Fe). Closer to the step the column passes the isothermal uptake, because the coolant at 300 K keeps cooling the bed.
-# The missing uptake is late, not lost: with 1.3 times (MOF-Mn) and 2.7 times (MOF-Fe) the step time the column
-# catches up, at the price of CO₂ that leaves with the off-gas.
+# and 351 K; over the readings run they are 80 to 96 % and 45 to 60 %. Over the nodes run, the uptake falls short up to
+# an adsorption temperature of 334 K (MOF-Mn) and 309 K (MOF-Fe). Closer to the step the column passes the isothermal
+# uptake, because the coolant at 300 K keeps cooling the bed. The missing uptake is late, not lost: with 1.3 times
+# (MOF-Mn) and 2.7 times (MOF-Fe) the step time the column catches up, at the price of CO₂ that leaves with the off-gas.
+#
+# For 80 % of the isothermal uptake with adsorption at 305 K, the step of MOF-Mn must lie about 45 K above the coolant.
+# With four times the heat transfer coefficient the shortfall of MOF-Mn is gone. The changed step times cost
+# productivity, 58 instead of the shortcut's 84 kg/(m³ h) (the column at the shortcut's step times gives 71.4, at the lower
+# recovery), and heat, 3.5 instead of 2.8 MJ/kg. The 45 K hold for the printed column and flow (36 to 55 K over the
+# readings run). The column is a model too, not a measurement: it shares with the shortcut the printed isotherm, the
+# constant heat of adsorption, no nitrogen uptake, uniform pressure and the lumped wall coefficient.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -126,11 +132,20 @@ def study(*names):
 # difficult" (p. 3035). And: "the temperature rise is neglected, the breakthrough time is overestimated and the width of
 # the front is not accounted for" (p. 3036). Hefti et al. describe the isothermal step as "infinitely fast heat transfer
 # during that step" (p. 162), ask for a "safety-margin" between the adsorption temperature and the step (p. 166),
-# note that a temperature rise "in excess of 15 K results in a drastic drop" (p. 172), and rank their
-# materials with the detailed model, not with the shortcut (p. 171).
+# note for MOF-Fe and MOF-Zn that a temperature rise "in excess of 15 K results in a drastic drop" (p. 172), and rank
+# their materials with the detailed model, not with the shortcut (p. 171).
 #
-# So the direction of the effect is known. **What this page adds is its size for step isotherms, and its split into
-# heat and mass transfer**; neither paper prints these.
+# Of the lower performance of their detailed model Joss et al. write: "First and most importantly, heat effects and mass
+# transfer resistance, which are accounted for in the detailed model, lead to an incomplete loading of the bed at the end
+# of the adsorption step" (p. 3035). Hefti et al. say of MOF-Fe and MOF-Zn that "only a fraction of the nominal cyclic
+# capacity is exploited", because of the adsorption heat, and of MOF-Mn that "most of the nominal capacity is used"
+# (p. 172).
+#
+# So the direction of the effect is known, and Hefti et al. print one size of it. In their detailed model the loading
+# averaged over the column at the end of the adsorption step is 1.90 mol/kg for MOF-Mn and 2.19 mol/kg for material B,
+# whose step lies at a higher temperature; they ascribe the difference to the temperature rise (p. 174), and do not say at
+# which step times. **What this page adds is the comparison of one adsorption step with its isothermal limit, and the
+# split of the shortfall into heat and mass transfer.**
 
 # %% [markdown]
 # ## The published model
@@ -180,16 +195,17 @@ def study(*names):
 # heating at 420 K, cooling at 300 K; feed 303 K, 1.1 bar, $3.5\times10^{-4}$ m³/s with 12 % CO₂; bed density 575 kg/m³;
 # overall coefficient 16.8 W/(m² K); $k$ = 0.15 1/s; heat capacity 1600 J/(kg K) for MOF-Mn and 1500 for the others.
 #
-# **CHOSEN by the page, because neither paper prints it:** bed pressure 1.0 bar; the feed flux evaluated at 1.1 bar and
-# 303 K; void fraction $\varepsilon = 1 - 575/3200$; gas heat capacity 30 J/(mol K); no axial dispersion and no pressure
-# drop; wall lumped with the coolant. **CHOSEN study settings:** two head points, MOF-Mn at 326 and 387 K (the best node that meets recovery
-# 0.90 and purity 0.96) and MOF-Fe at 305 and 351 K (the printed optimum); the flat state of the shortcut as the start of the
-# adsorption step; 305 and 419 K in the study of the step position; the step times of the run with longer cooling; every
-# threshold in a verdict.
+# **CHOSEN by the page:** bed pressure 1.0 bar, the atmospheric level both papers use (Joss Table 2; Hefti p. 166 and Fig. 5),
+# although the feed is printed at 1.1 bar; the feed flux evaluated at 1.1 bar and 303 K, the printed feed state; void
+# fraction $\varepsilon = 1 - 575/3200$ from the printed bed and material densities; gas heat capacity 30 J/(mol K), which
+# neither paper prints; no axial dispersion and no pressure drop; wall lumped with the coolant. **CHOSEN study
+# settings:** two head points, MOF-Mn at 326 and 387 K (the best node that meets recovery 0.90 and purity 0.96) and MOF-Fe
+# at 305 and 351 K (the printed optimum); the flat state of the shortcut as the start of the adsorption step; 305 and
+# 419 K in the study of the step position; the changed step times of the cycle; every threshold in a verdict.
 #
-# **An inconsistency of the source model.** Both papers put one constant heat of adsorption in the energy balance (Hefti p. 159). For
-# MOF-Mn that is 58.1 kJ/mol, a mean that starts at zero loading. The same isotherm has a larger heat where the bed crosses
-# the step. The page keeps the printed mean and runs the local value as a reading.
+# **A simplification the authors state (Hefti p. 161).** Both papers put one constant heat of adsorption in the energy
+# balance (Hefti p. 159). For MOF-Mn that is 58.1 kJ/mol, a mean that starts at zero loading. The same isotherm has a larger
+# heat where the bed crosses the step. The page keeps the printed mean and runs the local value as a reading.
 #
 # **Left out:** the heat capacity of the adsorbed CO₂, water, and any second adsorbing gas.
 
@@ -235,11 +251,12 @@ print({k: len(v) for k, v in DATA.items()}, "rows")
 #   time derivative of their unknown (structure `S10`).
 # - `newton` starts from the extrapolated last two steps. Where full steps fail it is restarted with damping, and if that
 #   fails too the time step is halved and counted.
+# - Below $10^{-6}$ bar the isotherm goes on linearly, so that a Newton iterate cannot leave its range.
 #
 # The shortcut, the envelope, the slice estimate and the cycle loop are plain NumPy and SciPy in `model.py`.
 
 # %%
-study("heats", "isothermal", "heads", "cycles")
+study("heats", "isothermal", "heads", "cycles", "onechange")
 CHECK = assert_check_values(M.check_rows(B), page=PAGE)
 _r = DATA["cv"].rtol
 _worst = max(CHECK, key=lambda k: abs(CHECK[k]) / _r[k])
@@ -247,6 +264,8 @@ print(f"{len(CHECK)} check rows agree within their rtol; closest to its limit: {
       f"deviation {CHECK[_worst]:.1e} of {_r[_worst]:.0e}")
 _guard = [k for k in CHECK if k.startswith(("Tstep_", "n_", "dTstar_", "margin_", "H_"))]
 print(f"{len(_guard)} rows (Tstep, n, dTstar, margin, H) repeat closed forms: they guard the transcription only")
+print(f"the two uptake_f_iso rows are compared after extrapolation from {C0.N_iso // 2} and {C0.N_iso} cells; at {C0.N_iso} cells MOF-Fe "
+      f"is {abs(B['f_iso_Fe'] / DATA['cv'].value['uptake_f_iso_Fe'] - 1):.1e} from its row, against an rtol of {_r['uptake_f_iso_Fe']:.0e}")
 print("mean heats and shortcut: other quadratures and time integration. Column and cycle rows: scipy BDF instead of")
 print("backward Euler and pymrm.newton, but the same upwind discretisation in space, extrapolated in the number of cells")
 
@@ -324,23 +343,24 @@ say("**Late, not lost.** Behind the front the bed warms to <<c8_gap_Mn:.1f>> K (
     a=100 * B["lost1_Mn"], b=100 * B["lost1_Fe"])
 
 # %% [markdown]
-# ### Inputs that are not printed, and the materials left out
+# ### Inputs the page chooses, and the materials left out
 
 # %%
 study("readings", "materials")
 print("  U    cpg   flux at  bed P      f MOF-Mn  f MOF-Fe   isothermal MOF-Mn  MOF-Fe")
 for r in B["readings"]:
-    lab = "  ".join(f"{q:4.1f}" for q in r[0]) if len(r[0]) == 4 else "local isosteric heat"
+    lab = "  ".join(f"{q:4.1f}" for q in r[0]) if isinstance(r[0], tuple) else r[0]
     print(f"  {lab:<26}  {r[1]:.3f}     {r[2]:.3f}      {r[3]:.3f}              {r[4]:.3f}")
 print("other printed materials, adsorption at 305 K: f with heat / isothermal")
 for key, b in (("Zn", 351), ("A", 385), ("B", 398), ("Mg", 419)):
     print(f"  {'MOF-' + key if len(key) == 2 else 'material ' + key:<11} desorption {b} K: {B['mat_f_' + key]:.3f} / {B['mat_iso_' + key]:.3f}")
 say("Over the <<n:d>> readings run, $f$ is <<read_min_Mn:.3f>> to <<read_max_Mn:.3f>> for MOF-Mn and <<read_min_Fe:.3f>> to <<read_max_Fe:.3f>> for "
-    "MOF-Fe. This is a list of readings, not an error bound. In each of them the isothermal column stays at least <<c6_gap_min:.3f>> above the column with heat. The coefficient of "
+    "MOF-Fe. This is a list of readings, not an error bound. In each of them the isothermal column stays at least <<g:.3f>> above the column with heat. The coefficient of "
     "20 W/(m² K) is the one Hefti et al. call a \"conservative value\" (p. 162): with four times the 16.8 used here the shortfall of MOF-Mn is gone "
     "($f$ = <<var_U4_Mn:.2f>>). For MOF-Zn and materials A and B heat is again the larger loss; MOF-Mg desorbs incompletely at 419 K, since its step "
-    "at 1 bar lies at <<Tdes_Mg:.0f>> K.",
-    n=len(B["readings"]))
+    "at 1 bar lies at <<Tdes_Mg:.0f>> K. MOF-Co is not run: its step at the feed pressure lies at <<TF_Co:.0f>> K, below the "
+    "coolant at 300 K, so the cooled bed stays above its step.",
+    n=len(B["readings"]), g=np.floor(1000 * B["c6_gap_min"]) / 1000)
 
 # %% [markdown]
 # ### An estimate from one slice of the bed
@@ -361,8 +381,7 @@ say("Over the <<n:d>> readings run, $f$ is <<read_min_Mn:.3f>> to <<read_max_Mn:
 study("nodes")
 print("material  T_ads  T_des     f       H     max T - T_F   slice estimate")
 for (key, a, b), r in B["nodes"].items():
-    e = B["est"].get((key, a, b))
-    print(f"  {NAME[key]}  {a:.0f}    {b:.0f}   {r['f']:.3f}   {r['H']:.2f}    {r['over']:6.2f}      {'' if e is None else format(e, '.3f')}")
+    print(f"  {NAME[key]}  {a:.0f}    {b:.0f}   {r['f']:.3f}   {r['H']:.2f}    {r['over']:6.2f}      {B['est_all'][key, a, b]:.3f}")
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 4))
 for key, mk in (("Mn", "o"), ("Fe", "s")):
     q = [k for k in B["est"] if k[0] == key]
@@ -381,7 +400,7 @@ for a in ax:
 fig.tight_layout()
 plt.show()
 _b = B["budget_Mn"], B["budget_Fe"]
-say("The slice estimate is within <<e:.2f>> of the column at the six nodes compared, which supports the picture behind it: slices that the front "
+say("At the six nodes of the left figure the slice estimate is within <<e:.2f>> of the column, which supports the picture behind it: slices that the front "
     "reaches late, or leaves hot, are still loading at $t_{ads}$. The ceiling alone does not predict $f$: for MOF-Mn it is above 1. At the <<c10_n:d>> nodes where $H<1$ and the bed stays below $T_F$, "
     "$f$ is at least <<low:.2f>> below $H$; MOF-Fe at 309 and 410 K overshoots $T_F$ by <<over:.1f>> K and is not judged. In the resolved column the "
     "wall takes <<w1:.2f>> (MOF-Mn) and <<w2:.2f>> (MOF-Fe) of the heat of the isothermal uptake, the gas <<g1:.2f>> and <<g2:.2f>>, and the bed keeps "
@@ -414,24 +433,26 @@ for lab, k in (("baseline", "base"), ("U doubled", "U2"), ("U halved", "Uhalf"),
                ("local isosteric heat", "local"), ("U = 20, no gas heat capacity, flux at 1.0 bar", "combo")):
     print(f"  {lab:<48} {B['margin_' + k]:6.1f}     " + (f"{45 * _rule[k]**0.6:.1f}  (dT* = {_dT * _rule[k]:.0f} K)" if k in _rule else ""))
 say("**80 % of the isothermal uptake needs a margin of about <<margin_base:.0f>> K** (<<margin_combo:.0f>> to <<margin_local:.0f>> K over the readings run). "
-    "Hefti et al. ask that the adsorption temperature be \"at least a few degrees lower\" than the step (p. 166) and give no size; "
+    "Hefti et al. ask that the adsorption temperature be \"at least a few degrees lower\" than the step (p. 166) and show one example, "
+    "about 34 K below it (Fig. 4, open circle, read by eye); "
     "the margin here is counted from the coolant, a different and larger distance. The curve has a flat top, $f$ = <<top_f:.2f>> near <<top_x:.0f>> K: "
     "a step further away gains nothing. There the bed no longer regenerates fully at 419 K: "
     "the loading left before adsorption is <<n1b:.2f>> mol/kg at 96 K, against <<n1a:.2f>> at 50 K.", n1a=_m[4]["sc"]["n1"], n1b=_m[8]["sc"]["n1"])
-say("**It is not a material property.** It scales with $\\Delta T^{\\ast} = F_0 y_F \\Delta H/(U S L)$, the superheat at which the wall removes the heat of all CO₂ fed "
+say("**It is not a material property.** For this material and feed it follows $\\Delta T^{\\ast} = F_0 y_F \\Delta H/(U S L)$, the superheat at which the wall removes the heat of all CO₂ fed "
     "(<<d:.0f>> K here). The fit $45\\,\\mathrm{K}\\,(\\Delta T^{\\ast}/56\\,\\mathrm{K})^{0.6}$ stays within <<e:.1f>> K for $\\Delta T^{\\ast}$ of 28, 56 and 112 K when $U$ "
-    "changes. Halving the flow or doubling the length gives the same $f$ as doubling $U$, and halving the length the same as halving $U$ (within <<g:.3f>>). "
+    "changes. Halving the flow or doubling the length gives the same $f$ as doubling $U$, and halving the length the same as halving $U$. "
+    "This follows from the equations: $U$, flow and length enter through one group, and only the uptake rate breaks it (within <<g:.3f>>). "
     "It does not cover a change of the heat of adsorption: with half of it the margin is <<m:.1f>> K lower than the fit.",
     d=_dT, e=np.ceil(10 * B["rule_err"]) / 10, g=np.ceil(1000 * B["rule_group"]) / 1000, m=-B["rule_err_dH2"])
 
 # %% [markdown]
 # ### The full cycle
 #
-# All four steps in the resolved column, repeated until recovery and loading change by less than $10^{-5}$ per cycle. First with the shortcut's
-# step times, then for MOF-Mn with longer cooling (heating 1300 s, cooling 900 s, adsorption 509 s, CHOSEN from a coarse scan; not an optimum).
+# All four steps in the resolved column, repeated until recovery and loading change by less than $10^{-5}$ per cycle. First with
+# the shortcut's step times; then for MOF-Mn with changed step times (heating 1300 s, cooling 900 s, adsorption 509 s,
+# CHOSEN from a coarse scan; not an optimum), and with longer cooling and a shorter adsorption step each alone.
 
 # %%
-study("cycle345")
 print("                                       recovery  purity  kg/(m3 h)  MJ/kg   T end of cooling, K   cycles")
 for key, (a, b) in M.HEAD.items():
     s = B[f"sc_{key}_r"], B[f"sc_{key}_Phi"], B[f"sc_{key}_Pr"], B[f"sc_{key}_e"]
@@ -439,30 +460,44 @@ for key, (a, b) in M.HEAD.items():
     for lab, d in (("resolved, isothermal uptake steps", B[f"iso_{key}"]), ("resolved", B[f"cyc_{key}"])):
         print(f"   {lab:<35} {d['r']:.3f}    {d['Phi']:.3f}   {d['Pr']:5.1f}     {d['e']:.2f}    {d['TL']:.1f}                {d['passes']}")
 d = B["cyc_long"]
-print(f"   {'MOF-Mn, resolved, longer cooling':<35} {d['r']:.3f}    {d['Phi']:.3f}   {d['Pr']:5.1f}     {d['e']:.2f}    {d['TL']:.1f}                {d['passes']}")
-print(f"MOF-Mn 345/387 K: recovery {B['sc_r345']:.3f} (shortcut), {B['r345']:.3f} (resolved, 40 cells)")
+print(f"   {'MOF-Mn, resolved, changed step times':<35} {d['r']:.3f}    {d['Phi']:.3f}   {d['Pr']:5.1f}     {d['e']:.2f}    {d['TL']:.1f}                {d['passes']}")
+_one = [("shortcut's own times", B["own_times"], B["cyc_Mn_r"], B["cyc_Mn_Pr"]),
+        ("cooling only", B["cool_only_times"], B["cool_only_r"], B["cool_only_Pr"]),
+        ("cooling only, longer", B["cool_long_times"], B["cool_long_r"], B["cool_long_Pr"]),
+        ("adsorption only", B["ads_only_times"], B["ads_only_r"], B["ads_only_Pr"]),
+        ("changed step times", B["long_times"], B["long_r"], B["long_Pr"])]
+say("MOF-Mn at 326 and 387 K, resolved column:\n\n| step times | heating, s | cooling, s | adsorption, s | recovery | kg/(m³ h) |\n"
+    "|---|---|---|---|---|---|\n" + "\n".join(f"| {n} | {t[0]:.0f} | {t[1]:.0f} | {t[2]:.0f} | {r:.3f} | {pr:.1f} |" for n, t, r, pr in _one))
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.8))
 for key, c in (("Mn", "C0"), ("Fe", "C1")):
     h = B[f"cyc_{key}"]["hist"]
     ax[0].plot(range(1, len(h) + 1), h, "o-", color=c, label=f"{NAME[key]}, resolved")
     ax[0].axhline(B[f"sc_{key}_r"], color=c, ls=":", label=f"{NAME[key]}, shortcut")
 h = B["cyc_long"]["hist"]
-ax[0].plot(range(1, len(h) + 1), h, "^-", color="C2", label="MOF-Mn, longer cooling (from the end of the blue run)")
-ax[0].set(xlabel="cycle", ylabel="CO$_2$ recovery", title="Approach to the cyclic steady state", ylim=(0, 1.15))
-ax[0].legend(fontsize=8)
+ax[0].plot(range(1, len(h) + 1), h, "^-", color="C2", label="MOF-Mn, changed step times (started from the blue run)")
+ax[0].set(xlabel="cycle", ylabel="CO$_2$ recovery", title="Approach to the cyclic steady state", ylim=(0, 1.55))
+ax[0].legend(fontsize=8, loc="upper center")
 for lab, r, p, c, mk in (("MOF-Mn, shortcut", B["sc_Mn_r"], B["sc_Mn_Pr"], "C0", "s"), ("MOF-Mn, resolved", B["cyc_Mn_r"], B["cyc_Mn_Pr"], "C0", "o"),
-                         ("MOF-Mn, longer cooling", B["long_r"], B["long_Pr"], "C2", "^"), ("MOF-Fe, shortcut", B["sc_Fe_r"], B["sc_Fe_Pr"], "C1", "s"),
+                         ("MOF-Mn, changed times", B["long_r"], B["long_Pr"], "C2", "^"), ("MOF-Fe, shortcut", B["sc_Fe_r"], B["sc_Fe_Pr"], "C1", "s"),
                          ("MOF-Fe, resolved", B["cyc_Fe_r"], B["cyc_Fe_Pr"], "C1", "o")):
     ax[1].plot(p, r, mk, color=c, ms=8)
     ax[1].annotate(lab, (p, r), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8)
 ax[1].set(xlabel="productivity (kg CO$_2$/(m$^3$ h))", ylabel="CO$_2$ recovery", title="What the heat costs in the cycle", xlim=(20, 100), ylim=(0.1, 1.02))
 fig.tight_layout()
 plt.show()
-say("At the shortcut's step times the recovery of MOF-Mn falls from <<sc_Mn_r:.2f>> to <<cyc_Mn_r:.2f>>, and longer cooling brings it back to <<long_r:.2f>> at a "
-    "productivity of <<long_Pr:.0f>> instead of <<sc_Mn_Pr:.0f>> kg/(m³ h): **with longer cooling the heat costs productivity, not recovery.** For MOF-Fe the recovery at the shortcut's "
-    "step times falls from <<sc_Fe_r:.2f>> to <<cyc_Fe_r:.2f>>; no other step times were tried. At the third node, MOF-Mn at 345 and 387 K, the cycle also recovers less than the shortcut, although $f$ of its single adsorption step is above 1. "
+say("At the shortcut's step times the recovery of MOF-Mn falls from <<sc_Mn_r:.2f>> to <<cyc_Mn_r:.2f>>. Longer cooling alone gives "
+    "<<cool_only_r:.3f>> with <<c1:.0f>> s and <<cool_long_r:.3f>> with <<c2:.0f>> s, when the bed is cooled to <<cool_long_TL:.1f>> K; the "
+    "shorter adsorption step alone gives <<ads_only_r:.3f>>. The changed step times, with slightly shorter heating too, give <<long_r:.2f>> at "
+    "a productivity of <<long_Pr:.0f>> instead of the shortcut's <<sc_Mn_Pr:.0f>> kg/(m³ h) and a heat demand of <<long_e:.2f>> instead of "
+    "<<sc_Mn_e:.2f>> MJ/kg: **the recovery can be had back, but it costs productivity and heat.** For MOF-Fe the recovery at the shortcut's "
+    "step times falls from <<sc_Fe_r:.2f>> to <<cyc_Fe_r:.2f>>; no other step times were tried. "
     "For context, the detailed model of Hefti et al. reaches a productivity of up to <<p8:.1f>> kg/(m³ h) with MOF-Mn in the DIGITISED points of Fig. 8, at step times "
-    "that the paper does not print; the page does not reproduce that model.", p8=DATA["fig8"].productivity_kg_m3_h.max())
+    "that the paper does not print; the page does not reproduce that model.", p8=DATA["fig8"].productivity_kg_m3_h.max(),
+    c1=B["cool_only_times"][1], c2=B["cool_long_times"][1])
+say("**The one printed loading.** Hefti et al. give 1.90 mol/kg for MOF-Mn at the end of the adsorption step of their detailed model (p. 174), "
+    "at step times they do not state. The shortcut's saturated bed at 326 K holds <<n0:.2f>> mol/kg, and the page's cycle with changed step "
+    "times ends its adsorption step at <<long_n:.2f>>. The step times differ or are unknown, so this does not test the column.",
+    n0=B["head_Mn"]["sc"]["n0"])
 
 # %% [markdown]
 # ### The shortcut against the printed figures
@@ -505,10 +540,11 @@ plt.show()
 B["spec_nodes_Fe_070"] = int(np.sum((B["maps"]["Fe"]["Phi"] >= 0.96) & (B["maps"]["Fe"]["r"] >= 0.70)))
 say("The four optima fall within <<c2_dev_max:.0f>> K of the printed nodes. **The productivity level is missed**: <<c3_Pr_Mn:.1f>> against the printed 91 (<<a:.0f>> %) and "
     "<<c3_Pr_Fe:.1f>> against 72 (<<b:.0f>> %); the smallest heat demand of MOF-Mn is <<c3_e_Mn:.2f>> against 2.4 MJ/kg, and of MOF-Fe <<c3_e_Fe:.2f>> against 2.6. None of these was "
-    "tuned, and the cause is open. The contours of MOF-Mn at 410 K lie within <<m1:.2f>> K of the drawn ones, those of MOF-Fe at 410 K within "
+    "tuned, and the cause is open. The two computed productivities stand in the ratio <<ratio:.2f>>, against 1.26 for the labels; the text "
+    "(p. 169) calls that of MOF-Mn \"20% higher\". The contours of MOF-Mn at 410 K lie within <<m1:.2f>> K of the drawn ones, those of MOF-Fe at 410 K within "
     "<<m2:.2f>> K and at 390 K within <<m3:.2f>> K. On the 1 K nodes of the map the shortcut finds "
     "<<spec_nodes_Fe:d>> points of MOF-Fe with recovery 0.90 and purity 0.96 (highest recovery at that purity: <<spec_r_max_Fe:.2f>>).",
-    a=100 * B["dPr"][0], b=100 * B["dPr"][1],
+    a=100 * B["dPr"][0], b=100 * B["dPr"][1], ratio=B["c3_Pr_Mn"] / B["c3_Pr_Fe"],
     **{m: np.ceil(100 * B[q]) / 100 for m, q in (("m1", "c4_mn_max"), ("m2", "c4_fe_max"), ("m3", "c4_fe390_max"))})
 
 # %% [markdown]
@@ -556,7 +592,7 @@ claims.bound("c2_dev_max", B["c2_dev_max"], max=1.0, basis=CH, note="K, four opt
 claims.bound("c3_Pr_dev", B["c3_Pr_dev"], max=0.10, basis=CH, note="two productivity labels")
 claims.bound("c3_e_dev", B["c3_e_dev"], max=0.1, basis=CH, note="MJ/kg, two energy labels")
 claims.bound("c5_f_iso_min", B["c5_f_iso_min"], min=0.99, basis=CH, note="isothermal f, printed uptake rate, 120 cells")
-claims.bound("c6_gap_min", B["c6_gap_min"], min=0.03, basis=CH, note="isothermal f minus f, worst of 17 readings, both materials")
+claims.bound("c6_gap_min", B["c6_gap_min"], min=0.03, basis=CH, note="isothermal f minus f, worst of 18 readings, both materials")
 claims.bound("c6_order_min", B["c6_order_min"], min=0.2, basis=CH, note="f(MOF-Mn) minus f(MOF-Fe), worst reading")
 claims.bound("c9_margin", B["margin_base"], min=35.0, max=60.0, basis=CH, note="K, for f = 0.80")
 claims.bound("c10_min", B["c10_min"], min=0.0, basis="theory", note=f"H - f, the {B['c10_n']} nodes with H < 1 and T below T_F")
@@ -574,13 +610,14 @@ VALUES = ["f_Mn", "f_Fe", "f_iso_Mn", "f_iso_Fe", "f_iso_eq_Mn", "f_iso_eq_Fe", 
           "t1_Mn", "t1_Fe", "lost1_Mn", "lost1_Fe", "t5_Mn", "t5_Fe", "map_f_min_Mn", "map_f_max_Mn", "map_f_min_Fe", "map_f_max_Fe",
           "margin_U2", "margin_Uhalf", "margin_dH2", "margin_local", "margin_combo", "top_f",
           "mat_f_Zn", "mat_f_A", "mat_f_B", "mat_f_Mg", "sc_Mn_r", "sc_Fe_r", "sc_Mn_Pr", "sc_Fe_Pr", "cyc_Mn_r", "cyc_Fe_r", "cyc_Mn_Pr", "cyc_Fe_Pr", "cyc_Mn_Phi",
-          "long_r", "long_Pr", "long_Phi", "r345", "c3_Pr_Mn", "c3_Pr_Fe", "c3_e_Mn", "c3_e_Fe", "spec_r_max_Fe"]
+          "long_r", "long_Pr", "long_Phi", "long_e", "sc_Mn_e", "long_Pr_drop", "cool_only_r", "cool_long_r", "ads_only_r", "iso_loss", "c3_Pr_Mn", "c3_Pr_Fe", "c3_e_Mn", "c3_e_Fe", "spec_r_max_Fe"]
 for name in VALUES:
     claims.value(name, float(B[name]), **V)
 # the numbers written by hand in the opening paragraphs
-for lit, name in (("88 %", "f_Mn"), ("50 %", "f_Fe"), ("80 %", "read_min_Mn"), ("96 %", "read_max_Mn"), ("47 %", "read_min_Fe"), ("60 %", "read_max_Fe"),
-                  ("0.90", "sc_Mn_r"), ("0.77", "cyc_Mn_r"), ("0.90", "long_r"), ("58", "long_Pr"), ("84", "sc_Mn_Pr"), ("45", "c9_margin"),
-                  ("36", "margin_combo"), ("55", "margin_local"), ("1.3", "t1_Mn"), ("2.7", "t1_Fe")):
+for lit, name in (("88 %", "f_Mn"), ("50 %", "f_Fe"), ("less than 1 %", "iso_loss"), ("0.90", "sc_Mn_r"), ("0.77", "cyc_Mn_r"),
+                  ("30 %", "long_Pr_drop"), ("80 %", "read_min_Mn"), ("96 %", "read_max_Mn"), ("45 %", "read_min_Fe"), ("60 %", "read_max_Fe"),
+                  ("1.3", "t1_Mn"), ("2.7", "t1_Fe"), ("45", "c9_margin"), ("58", "long_Pr"), ("84", "sc_Mn_Pr"), ("71.4", "cyc_Mn_Pr"),
+                  ("3.5", "long_e"), ("2.8", "sc_Mn_e"), ("36", "margin_combo"), ("55", "margin_local")):
     claims.says(lit if "." in lit or "%" in lit else lit + ".", name)
 
 # %%
@@ -591,7 +628,8 @@ ROWS = [
     ("mean heats with T0 = 300 K", RE(replace(C0, T0_heat=300.0), "heats")),
     ("bed at 1.1 bar", RE(_P(P=1.1), "optima", "contours")),
     ("shortcut with twice the heat transfer coefficient", RE(_P(U=2 * PR.U), "optima")),
-    ("wall left out of the heat demand", RE(_P(c_wall=0.0), "optima")),
+    ("wall left out of the heat demand", lambda: M.run(_P(c_wall=0.0), ("optima",), DATA)
+     | {"sc_Mn_e": M._sc(C0.mn, replace(PR, c_wall=0.0), *M.HEAD["Mn"])["e"]}),
     ("isotherm with T0 = 313.15 K", RE(replace(C0, mn=replace(M.MN, T0=313.15), fe=replace(M.FE, T0=313.15)), "contours")),
     ("MOF-Fe with b_L = 1.1e-8 instead of 1.0e-8 1/bar", RE(replace(C0, fe=replace(M.FE, bL=1.1e-8)), "contours")),
     ("isothermal rows with k = 0.005 1/s, 60 cells", RE(replace(C0, k_iso=0.005, N_iso=60), "isothermal")),
@@ -599,12 +637,13 @@ ROWS = [
     ("full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)", RE(replace(C0, k_full=(0.002, 0.0005)), "heads")),
     ("heat of adsorption 1 % of the printed one", RE(replace(C0, mn=replace(M.MN, dH=581.0), fe=replace(M.FE, dH=546.0)), "heads")),
     ("gas heat convection left out", RE(replace(C0, gas_heat=False), "c14")),
+    ("changed step times on 10 cells instead of 30", RE(replace(C0, N=10), "onechange")),
     ("U = 20 W/(m2 K)", RE(_P(U=20.0), "time")),
     ("coolant at T_ads in the adsorption step", RE(replace(C0, wall_at_ads=True), "nodes")),
     ("MOF-Mn at 334 K with 4 times the coefficient", lambda: {"c15_f334": M._ads(M.MN, replace(PR, U=4 * PR.U), 334.0, 387.0, C0.N)["f"]}),
     ("slice estimate without the CO2 supply", lambda: {"c11_max": M.study_nodes(replace(C0, supply=False), DATA)["c11_max"]}),
     ("wall term left out of the ceiling H", SW(c10_min="c10_min_nowall")),
-    ("reference case reported for each changed input", SW(
+    ("label swap: reference case reported for each changed input", SW(
         f_iso_eq_Mn="f_iso_Mn", f_iso_eq_Fe="f_iso_Fe", f_heq_Mn="f_Mn", f_heq_Fe="f_Fe",
         **{f"var_{q}_{k}": f"var_base_{k}" for q in ("local", "wall", "U4") for k in M.HEAD},
         **{f"mat_f_{k}": "f_Mn" for k in ("Zn", "A", "B", "Mg")},
@@ -615,8 +654,8 @@ ROWS = [
     ("feed steps of the cycle held at T_ads", SW(c12_drop_Mn="c13_gap_Mn", c12_drop_Fe="c13_gap_Fe",
         **{f"cyc_{k}_{q}": f"iso_{k}_{q}" for k in M.HEAD for q in ("r", "Pr")}, cyc_Mn_Phi="iso_Mn_Phi")),
     ("real wall in the isothermal limit", SW(c13_gap_Mn="c12_drop_Mn", c13_gap_Fe="c12_drop_Fe")),
-    ("the shortcut's step times reported for longer cooling", SW(long_r="cyc_Mn_r", long_Pr="cyc_Mn_Pr", long_Phi="cyc_Mn_Phi")),
-    ("resolved and shortcut recovery exchanged", SW(r345="sc_r345", sc_Mn_r="cyc_Mn_r", sc_Fe_r="cyc_Fe_r", sc_Mn_Pr="cyc_Mn_Pr", sc_Fe_Pr="cyc_Fe_Pr")),
+    ("label swap: the shortcut's step times reported for the changed ones", SW(long_r="cyc_Mn_r", long_Pr="cyc_Mn_Pr", long_Phi="cyc_Mn_Phi")),
+    ("label swap: resolved and shortcut recovery exchanged", SW(sc_Mn_r="cyc_Mn_r", sc_Fe_r="cyc_Fe_r", sc_Mn_Pr="cyc_Mn_Pr", sc_Fe_Pr="cyc_Fe_Pr")),
     ("Eq. 18 without the factor 1/(1 - y_F)", lambda: {"front_max": max(abs(B["front_no_inert_Mn"]), abs(B["front_no_inert_Fe"]))}),
     ("feed of the pressurisation not counted", SW(balance_max="balance_no_press")),
     ("Jacobian with twice the time step", RE(replace(C0, jac_dt=2.0), "checks")),
@@ -650,7 +689,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the shortcut is unusable: its authors present it as an upper bound. That it overstates the uptake
+# **What the page does not claim.** That the shortcut is unusable: Joss et al. present it as an upper bound. That it overstates the uptake
 # everywhere: close to the step $f$ is above 1. That the page reproduces the detailed model of either paper, or that anything
 # here is tested by experiment. That mass transfer can be ignored at another uptake rate. That a margin of tens of kelvin is a property
 # of a material. That MOF-Fe has no useful operating point. Anything about zeolite 13X. The confidence intervals of the isotherm
@@ -667,16 +706,26 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Screen with the shortcut, then estimate $f$ with `model.slice_estimate`** before trusting a productivity. It needs the isotherm, the
-#   column data and the shortcut's state, no column solve. It was compared with the column at six nodes of two materials.
-# - **Size the step position** with $45\,\mathrm{K}\,(\Delta T^{\ast}/56\,\mathrm{K})^{0.6}$ for 80 % of the isothermal uptake. It was run at $\Delta T^{\ast}$ of 28, 56 and 112 K
-#   by changing $U$, flow and length, with adsorption at 305 K and MOF-Mn. For another heat of adsorption solve `model.step_run`.
-# - **Do not take the shortcut's step times as an operating schedule** for a step isotherm: give the cooling more time first.
-# - **Another adsorbent:** make a `Material` with its constants, call `shortcut`, `adsorption` and `cycle`. Use the isosteric heat of the
-#   isotherm (`heat="isotherm"`) if its mean heat hides a large value at the step.
-# - **Related pages:** `J1.5` (isothermal bed with a linear driving force), `J1.9` and `J1.13` (equilibrium theory of fronts), `J1.11`
-#   (isothermal pressure swing cycle).
+
+# %%
+_below = [r for r in B["nodes"].values() if r["f"] < 1]
+study("othersteps")
+say("- **Screen with the shortcut, then estimate $f$ with `model.slice_estimate`** where the adsorption temperature is well below the step. It needs "
+    "no column solve. At the printed inputs it lies within <<b:.2f>> of the column at the <<n:d>> nodes of the table above where $f$ is below 1. It "
+    "does not follow $f$ above 1 (<<est_345:.2f>> against <<c15_f345:.2f>> for MOF-Mn at 345 K), and with twice the heat transfer coefficient it was "
+    "0.12 too high for MOF-Fe at 305 and 351 K (run once outside the page).\n"
+    "- **Size the step position** with $45\\,\\mathrm{K}\\,(\\Delta T^{\\ast}/56\\,\\mathrm{K})^{0.6}$ for 80 % of the isothermal uptake, for an "
+    "isotherm like that of MOF-Mn. It was run at $\\Delta T^{\\ast}$ of 28, 56 and 112 K by changing $U$, flow and length, with adsorption at 305 K. "
+    "With the isotherms of MOF-Fe and MOF-Zn moved in the same way, 80 % was not reached at the margins run, 10, 30, 40 and 75 K (highest <<fe_step_max:.2f>> and "
+    "<<zn_step_max:.2f>>). For another feed composition, place the step at the new feed pressure with `mat.with_step_at(T, p=y_F*P)` and call "
+    "`model.adsorption`; `model.step_run` places it at 0.12 bar. Run once outside the page in that way, the margin at 6 and 18 % CO₂ was 29 and "
+    "55 K, against 30 and 57 K from the fit. For another heat of adsorption solve `model.step_run`.\n"
+    "- **Do not take the shortcut's step times as an operating schedule** for a step isotherm: search the step times with `model.cycle`. For MOF-Mn "
+    "a shorter adsorption step raised the recovery more than longer cooling, and longer cooling alone did not restore it.\n"
+    "- **Another adsorbent:** make a `Material` with its constants and call `shortcut`, `adsorption` and `cycle`. If its mean heat hides a large "
+    "value at the step, run `adsorption` with `heat=\"isotherm\"`; `shortcut` and `cycle` take the constant `dH` of the `Material` only.\n"
+    "- **Related pages:** `J1.5` (isothermal bed with a linear driving force), `J1.9` and `J1.13` (equilibrium theory of fronts), `J1.11` "
+    "(isothermal pressure swing cycle).", b=np.ceil(100 * B["slice_below"]) / 100, n=len(_below))
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

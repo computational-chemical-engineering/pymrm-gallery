@@ -35,7 +35,7 @@ reference_read_from:
     comparison. Read from the page images (journal page = PDF page + 152).
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 164
+runtime_seconds: 213
 datasets:
   - hefti2016-fig6-recovery-contours.csv
   - hefti2016-fig7-optima.csv
@@ -61,6 +61,7 @@ agreement: >
   checked by CI.
 
 caveats: >
-  Bed pressure, gas heat capacity, void fraction and the pressure of the feed flux are not printed and are CHOSEN; the page
-  runs them as readings. The constant printed heat of adsorption is smaller than the isosteric heat of the same isotherm at
-  the step. No detailed run of the papers is reproduced, since their step times are not printed. No experiment is used.
+  The gas heat capacity is not printed and is CHOSEN. The bed pressure (1.0 bar, the atmospheric level of both papers) and
+  the pressure of the feed flux are readings of the text; the page runs the alternatives. The void fraction follows from
+  the printed densities. The constant printed heat of adsorption is smaller than the isosteric heat of the same isotherm
+  at the step. No detailed run of the papers is reproduced: Hefti et al. do not print their step times. No experiment is used.

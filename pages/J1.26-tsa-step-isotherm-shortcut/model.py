@@ -119,7 +119,7 @@ MATERIALS = {"Mg": MG, "Mn": MN, "Fe": FE, "Co": CO, "Zn": ZN, "A": A, "B": B}
 
 @dataclass(frozen=True)
 class Process:
-    """Column and operating data (Hefti Tables 2 and 3); fields marked CHOSEN are not printed."""
+    """Column and operating data (Hefti Tables 2 and 3); CHOSEN marks a value the page picks where none, or more than one, is printed."""
 
     L: float = 1.2
     r_i: float = 15e-3
@@ -137,7 +137,7 @@ class Process:
     k: float = 0.15
     P: float = 1.0              # bar, bed pressure in the open steps (CHOSEN)
     cpg: float = 30.0           # J/(mol K), CHOSEN
-    eps_: float = None          # total void; None: 1 - rho/rho_s (CHOSEN)
+    eps_: float = None          # total void; None: 1 - rho/rho_s, from the printed densities
 
     @property
     def eps(self):
@@ -690,7 +690,8 @@ def cycle(mat, pr, TL, times, N=30, steps=(60, 60, 120), dt_press=0.2, tol=1e-5,
         hist.append(d["r"])
         if old and max(abs(d["r"] - old["r"]), abs(d["n"] - old["n"])) < tol:
             halved = {q: real.halved[q] + (ads.halved[q] if ads is not real else 0) for q in real.halved}
-            return d | dict(passes=i + 1, halved=halved, hist=hist, state=u, steps=real.n_steps,
+            damped = real.damped + (ads.damped if ads is not real else 0)
+            return d | dict(passes=i + 1, halved=halved, damped=damped, hist=hist, state=u, steps=real.n_steps,
                             later=real.halved_later + (ads.halved_later if ads is not real else 0))
         old = d
     raise RuntimeError(f"cycle: not periodic after {max_pass} passes")
@@ -707,7 +708,9 @@ SLICE_NODES = (("Mn", 310.0, 387.0), ("Mn", 326.0, 387.0), ("Mn", 334.0, 387.0),
                ("Fe", 305.0, 351.0), ("Fe", 309.0, 351.0))
 T_HOLD = {"Mn": 334.0, "Fe": 309.0}          # the verdict on f is judged up to these adsorption temperatures
 LONGER = (1300.0, 900.0, 509.0)              # s, heating, cooling, adsorption (CHOSEN)
+COOL_LONG = 3000.0                           # s, the longest cooling step run alone (CHOSEN)
 R4_T = (305.0, 419.0)                        # K, adsorption and desorption in the margin study (CHOSEN)
+OTHER_X = (10.0, 30.0, 40.0, 75.0)   # K, margins run for MOF-Fe and MOF-Zn (CHOSEN)
 
 
 @dataclass(frozen=True)
@@ -760,7 +763,7 @@ def _cycle(mat, pr, TL, times, N, isothermal=False, start=None):
     n = 2 * N
     first = None if start is None else _cycle(*start)["state"]
     d = cycle(mat, pr, TL, times, N=N, steps=(n, n, 2 * n), isothermal=isothermal, start=first)
-    RUNS.append((d["later"], sum(d["halved"].values()), 0))
+    RUNS.append((d["later"], sum(d["halved"].values()), d["damped"]))
     return d
 
 
@@ -851,6 +854,7 @@ def study_isothermal(cfg, data):
         half = _ads(cfg.mat(key), cfg.pr, a, b, cfg.N_iso // 2, isothermal=True, **k)["f"]
         out[f"f_iso_limit_{key}"] = 2 * out[f"f_iso_{key}"] - half        # first order in N, 4 N steps
     out["c5_f_iso_min"] = min(out["f_iso_Mn"], out["f_iso_Fe"])
+    out["iso_loss"] = 1 - out["c5_f_iso_min"]
     return out
 
 
@@ -928,7 +932,7 @@ def _reading(cfg, label, pr, **kw):
 
 
 def study_readings(cfg, data):
-    """C6: the 16 combinations of four inputs that are not printed, and the isotherm's own heat."""
+    """C6: the 16 combinations of four inputs, and the isotherm's own heat with and without gas heat capacity."""
     pr = cfg.pr
     combos = [(pr.U, pr.cpg, pr.p_flux, pr.P)]
     if cfg.all_readings:
@@ -936,6 +940,7 @@ def study_readings(cfg, data):
     rows = [_reading(cfg, c, replace(pr, U=c[0], cpg=c[1], p_flux=c[2], P=c[3])) for c in combos]
     if cfg.all_readings:
         rows.append(_reading(cfg, "local isosteric heat", pr, heat="isotherm"))
+        rows.append(_reading(cfg, "local heat, no gas heat capacity", replace(pr, cpg=0.0), heat="isotherm"))
     f = np.array([r[1:] for r in rows])
     return dict(readings=rows, c6_gap_min=float((f[:, 2:] - f[:, :2]).min()), c6_order_min=float((f[:, 0] - f[:, 1]).min()),
                 read_min_Mn=f[:, 0].min(), read_max_Mn=f[:, 0].max(), read_min_Fe=f[:, 1].min(), read_max_Fe=f[:, 1].max())
@@ -955,9 +960,11 @@ def _f_range(rows, key):
 def study_nodes(cfg, data):
     """R3 and R5: f over adsorption and desorption temperatures, the ceiling H and the slice estimate."""
     rows = {(key, a, b): _node(cfg, key, a, b) for key in NODES for a, b in NODES[key]}
-    est = {q: slice_estimate(cfg.mat(q[0]), cfg.pr, q[1], rows[q]["sc"], supply=cfg.supply) for q in SLICE_NODES}
+    every = {q: slice_estimate(cfg.mat(q[0]), cfg.pr, q[1], r["sc"], supply=cfg.supply) for q, r in rows.items()}
+    est = {q: every[q] for q in SLICE_NODES}
+    below = max(abs(every[q] - r["f"]) for q, r in rows.items() if r["f"] < 1)
     low = [r for r in rows.values() if r["H"] < 1 and r["over"] <= 0]
-    out = dict(nodes=rows, est=est, c11_max=max(abs(est[q] - rows[q]["f"]) for q in est), c10_n=len(low),
+    out = dict(nodes=rows, est=est, est_all=every, slice_below=below, est_345=every["Mn", 345.0, 387.0], c11_max=max(abs(est[q] - rows[q]["f"]) for q in est), c10_n=len(low),
                c10_min=min(r["H"] - r["f"] for r in low), c10_min_nowall=min(r["H_nowall"] - r["f"] for r in low),
                c15_f334=rows["Mn", 334.0, 387.0]["f"], c15_f345=rows["Mn", 345.0, 387.0]["f"])
     return out | _f_range(rows, "Mn") | _f_range(rows, "Fe")
@@ -1012,7 +1019,7 @@ def study_materials(cfg, data):
 
 
 def study_cycles(cfg, data):
-    """R6: the resolved cycle at the shortcut's step times, its isothermal limit, and longer cooling."""
+    """R6: the resolved cycle at the shortcut's step times, its isothermal limit, and the changed step times."""
     out = {}
     for key, (a, b) in HEAD.items():
         m, sc = cfg.mat(key), _sc(cfg.mat(key), cfg.pr, a, b)
@@ -1037,11 +1044,27 @@ def study_cycles(cfg, data):
     return out
 
 
-def study_cycle345(cfg, data):
-    """R6: the cycle at the printed energy optimum of MOF-Mn, 40 cells."""
-    sc = _sc(cfg.mn, cfg.pr, 345.0, 387.0)
-    d = _cycle(cfg.mn, cfg.pr, 345.0, (sc["th"], sc["tc"], sc["ta"]), 40)
-    return dict(cyc_345=d, r345=d["r"], sc_r345=sc["r"])
+def study_onechange(cfg, data):
+    """R6: the step times of MOF-Mn changed one at a time, and the page's changed step times."""
+    a, b = HEAD["Mn"]
+    m, sc = cfg.mn, _sc(cfg.mn, cfg.pr, a, b)
+    own = (sc["th"], sc["tc"], sc["ta"])
+    runs = dict(cool_only=(own[0], LONGER[1], own[2]), cool_long=(own[0], COOL_LONG, own[2]),
+                ads_only=(own[0], own[1], LONGER[2]), long=LONGER)
+    out = dict(own_times=own, sc_Mn_e=sc["e"])
+    for tag, t in runs.items():
+        d = _cycle(m, cfg.pr, a, t, cfg.N, start=(m, cfg.pr, a, own, cfg.N))
+        out |= {f"{tag}_r": d["r"], f"{tag}_Pr": d["Pr"], f"{tag}_e": d["e"], f"{tag}_TL": d["TL"], f"{tag}_times": t}
+    out["long_Pr_drop"] = 1 - out["long_Pr"] / sc["Pr"]
+    return out
+
+
+def study_othersteps(cfg, data):
+    """R4: the step of MOF-Fe and of MOF-Zn moved as that of MOF-Mn is; the highest f over the margins run."""
+    out = {}
+    for tag, key in (("fe", "Fe"), ("zn", "Zn")):
+        out[f"{tag}_step_max"] = max(step_run(cfg, float(x), mat=cfg.mat(key))["f"] for x in OTHER_X)
+    return out
 
 
 def study_ladder(cfg, data):
@@ -1097,7 +1120,8 @@ def study_checks(cfg, data):
 
 STUDIES = dict(heats=study_heats, optima=study_optima, contours=study_contours, isothermal=study_isothermal,
                heads=study_heads, variants=study_variants, time=study_time, readings=study_readings, nodes=study_nodes,
-               margin=study_margin, materials=study_materials, cycles=study_cycles, cycle345=study_cycle345,
+               margin=study_margin, materials=study_materials, cycles=study_cycles, onechange=study_onechange,
+               othersteps=study_othersteps,
                ladder=study_ladder, c14=study_c14, checks=study_checks)
 
 

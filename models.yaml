@@ -7944,7 +7944,7 @@ models:
       non-isothermal pymrm column with the gas flow as an unknown and changes one assumption at a time. It separates the uptake
       lost to the heat of adsorption from that lost to mass transfer, finds how far the step must lie above the coolant
       temperature, and shows in the full cycle that the recovery of one material falls at the shortcut's own step times and
-      returns with longer cooling, at a lower productivity.
+      returns with a shorter adsorption step and longer cooling, at a lower productivity.
     section: J
     status: planned
     tier: T2

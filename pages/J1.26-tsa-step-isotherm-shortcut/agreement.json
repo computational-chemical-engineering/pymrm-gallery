@@ -135,7 +135,7 @@
       "value": 0.03769913288671478,
       "min": 0.03,
       "basis": "chosen",
-      "note": "isothermal f minus f, worst of 17 readings, both materials"
+      "note": "isothermal f minus f, worst of 18 readings, both materials"
     },
     "c6_order_min": {
       "kind": "bound",
@@ -324,7 +324,7 @@
     },
     "read_min_Fe": {
       "kind": "value",
-      "value": 0.47635240954667685,
+      "value": 0.45142958977129216,
       "rtol": 0.0001
     },
     "read_max_Fe": {
@@ -492,9 +492,39 @@
       "value": 0.9737417343308542,
       "rtol": 0.0001
     },
-    "r345": {
+    "long_e": {
       "kind": "value",
-      "value": 0.46660712249194125,
+      "value": 3.467808764599912,
+      "rtol": 0.0001
+    },
+    "sc_Mn_e": {
+      "kind": "value",
+      "value": 2.814039850470147,
+      "rtol": 0.0001
+    },
+    "long_Pr_drop": {
+      "kind": "value",
+      "value": 0.3078026266871964,
+      "rtol": 0.0001
+    },
+    "cool_only_r": {
+      "kind": "value",
+      "value": 0.79492599694313,
+      "rtol": 0.0001
+    },
+    "cool_long_r": {
+      "kind": "value",
+      "value": 0.8107827531647717,
+      "rtol": 0.0001
+    },
+    "ads_only_r": {
+      "kind": "value",
+      "value": 0.838891521860365,
+      "rtol": 0.0001
+    },
+    "iso_loss": {
+      "kind": "value",
+      "value": 0.005624125039491834,
       "rtol": 0.0001
     },
     "c3_Pr_Mn": {
@@ -530,17 +560,8 @@
     "f_Fe": [
       "50 %"
     ],
-    "read_min_Mn": [
-      "80 %"
-    ],
-    "read_max_Mn": [
-      "96 %"
-    ],
-    "read_min_Fe": [
-      "47 %"
-    ],
-    "read_max_Fe": [
-      "60 %"
+    "iso_loss": [
+      "less than 1 %"
     ],
     "sc_Mn_r": [
       "0.90"
@@ -548,8 +569,29 @@
     "cyc_Mn_r": [
       "0.77"
     ],
-    "long_r": [
-      "0.90"
+    "long_Pr_drop": [
+      "30 %"
+    ],
+    "read_min_Mn": [
+      "80 %"
+    ],
+    "read_max_Mn": [
+      "96 %"
+    ],
+    "read_min_Fe": [
+      "45 %"
+    ],
+    "read_max_Fe": [
+      "60 %"
+    ],
+    "t1_Mn": [
+      "1.3"
+    ],
+    "t1_Fe": [
+      "2.7"
+    ],
+    "c9_margin": [
+      "45."
     ],
     "long_Pr": [
       "58."
@@ -557,20 +599,20 @@
     "sc_Mn_Pr": [
       "84."
     ],
-    "c9_margin": [
-      "45."
+    "cyc_Mn_Pr": [
+      "71.4"
+    ],
+    "long_e": [
+      "3.5"
+    ],
+    "sc_Mn_e": [
+      "2.8"
     ],
     "margin_combo": [
       "36."
     ],
     "margin_local": [
       "55."
-    ],
-    "t1_Mn": [
-      "1.3"
-    ],
-    "t1_Fe": [
-      "2.7"
     ]
   },
   "breaks": {
@@ -616,6 +658,9 @@
     "spec_r_max_Fe": [
       "bed at 1.1 bar"
     ],
+    "sc_Mn_e": [
+      "wall left out of the heat demand"
+    ],
     "c5_f_iso_min": [
       "isothermal rows with k = 0.005 1/s, 60 cells"
     ],
@@ -627,11 +672,14 @@
     ],
     "f_iso_eq_Mn": [
       "isothermal rows with k = 0.005 1/s, 60 cells",
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "f_iso_eq_Fe": [
       "isothermal rows with k = 0.005 1/s, 60 cells",
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
+    ],
+    "iso_loss": [
+      "isothermal rows with k = 0.005 1/s, 60 cells"
     ],
     "c6_gap_min": [
       "4 times the heat transfer coefficient"
@@ -674,11 +722,11 @@
     ],
     "f_heq_Mn": [
       "heat of adsorption 1 % of the printed one",
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "f_heq_Fe": [
       "heat of adsorption 1 % of the printed one",
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "T_max_Mn": [
       "full run only: k = 0.002 (MOF-Mn), 0.0005 1/s (MOF-Fe)",
@@ -701,6 +749,29 @@
     ],
     "c14_gap_Fe": [
       "gas heat convection left out"
+    ],
+    "long_r": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: the shortcut's step times reported for the changed ones"
+    ],
+    "long_Pr": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: the shortcut's step times reported for the changed ones"
+    ],
+    "long_e": [
+      "changed step times on 10 cells instead of 30"
+    ],
+    "long_Pr_drop": [
+      "changed step times on 10 cells instead of 30"
+    ],
+    "cool_only_r": [
+      "changed step times on 10 cells instead of 30"
+    ],
+    "cool_long_r": [
+      "changed step times on 10 cells instead of 30"
+    ],
+    "ads_only_r": [
+      "changed step times on 10 cells instead of 30"
     ],
     "t1_Mn": [
       "U = 20 W/(m2 K)"
@@ -746,52 +817,52 @@
       "coolant at T_ads in the adsorption step"
     ],
     "var_local_Mn": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "var_local_Fe": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "var_wall_Mn": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "var_wall_Fe": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "var_U4_Mn": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "var_U4_Fe": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "margin_U2": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "margin_Uhalf": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "margin_dH2": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "margin_local": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "margin_combo": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "top_f": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "mat_f_Zn": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "mat_f_A": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "mat_f_B": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "mat_f_Mg": [
-      "reference case reported for each changed input"
+      "label swap: reference case reported for each changed input"
     ],
     "c9_margin": [
       "margin with twice the heat transfer coefficient"
@@ -829,29 +900,20 @@
     "c13_gap_Fe": [
       "real wall in the isothermal limit"
     ],
-    "long_r": [
-      "the shortcut's step times reported for longer cooling"
-    ],
-    "long_Pr": [
-      "the shortcut's step times reported for longer cooling"
-    ],
     "long_Phi": [
-      "the shortcut's step times reported for longer cooling"
+      "label swap: the shortcut's step times reported for the changed ones"
     ],
     "sc_Mn_r": [
-      "resolved and shortcut recovery exchanged"
+      "label swap: resolved and shortcut recovery exchanged"
     ],
     "sc_Fe_r": [
-      "resolved and shortcut recovery exchanged"
+      "label swap: resolved and shortcut recovery exchanged"
     ],
     "sc_Mn_Pr": [
-      "resolved and shortcut recovery exchanged"
+      "label swap: resolved and shortcut recovery exchanged"
     ],
     "sc_Fe_Pr": [
-      "resolved and shortcut recovery exchanged"
-    ],
-    "r345": [
-      "resolved and shortcut recovery exchanged"
+      "label swap: resolved and shortcut recovery exchanged"
     ],
     "front_max": [
       "Eq. 18 without the factor 1/(1 - y_F)"
@@ -864,7 +926,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 29,
+    "recorded": 29
   }
 }
