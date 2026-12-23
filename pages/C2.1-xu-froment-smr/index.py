@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Steam methane reforming: the Xu-Froment intrinsic kinetics"
-# description: "The most-used rate equations in reformer modelling, rebuilt from the 1989 tables and put back against the runs plotted in the paper's own Figures 2 and 3."
+# description: "The Xu-Froment rate equations, rebuilt from the printed 1989 tables, reproduce the 61 conversions of the paper's Figures 2 and 3, which are among the data the constants were fitted to, to 0.0017 on average."
 # categories: [sec:C, struct:S1, struct:S2, tier:T1, data:tier2, data:tier4, phase:gas, phase:gas-solid]
 # date: 2026-07-26
 # ---
@@ -26,12 +26,13 @@
 #
 # **Catalog ID:** `C2.1` · **Structures:** `S1` (0D/1D reaction network), `S2` (plug flow with reaction) · **Tier:** T1
 #
-# Almost every steam-reformer simulation published since 1989 uses the same three
-# rate equations. They come from one paper, and getting them wrong is easy: the
-# scan mangles the exponents, the reference temperature is not the same for all
-# seven parameters, and two different activity factors float around the text.
-# This page rebuilds them from the tables and puts them back against the
-# measurements they were fitted to.
+# Many steam-reformer models use the three rate equations of Xu and Froment (1989).
+# This page rebuilds them from the printed tables and solves them for the isothermal
+# laboratory bed. **With nothing fitted here, they reproduce the paper's 61 plotted
+# measurements of conversion at 773 to 848 K, 10 bar and H₂O/CH₄ = 3 to 0.0017 on average, 2.7 % of
+# the mean measured conversion.** These runs are among those the constants were estimated
+# from, so the agreement tests the transcription and the solution, not the law beyond its
+# data. The equilibrium constants are not printed in the paper and come from a correlation.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -92,10 +93,10 @@ def brk(row, metric, broken):
 # actually runs, and therefore how much heat has to cross the tube wall and
 # where, is a materials question as much as a chemical one.
 #
-# Before 1989 most published kinetics were *effective* rate equations: fitted on
-# industrial-size pellets, with the (severe) internal diffusion limitation
-# absorbed into the constants. Those cannot be transferred to a different pellet,
-# and they cannot be combined with a diffusion model without double-counting.
+# Most kinetic studies, the paper says, either neglect the (severe) diffusion
+# limitation or resort to *effective* rate equations, which do not
+# account for it explicitly. Effective constants have it absorbed in them, so they
+# cannot be combined with a diffusion model without double-counting.
 #
 # Xu and Froment set out to measure the **intrinsic** kinetics instead, on
 # catalyst crushed to 0.18-0.25 mm, where they show diffusion no longer limits,
@@ -116,7 +117,8 @@ def brk(row, metric, broken):
 # with reaction III a *parallel* route to CO₂ rather than CO₂ being formed only
 # through CO. That was the paper's substantive claim, and it came from the data:
 # the ratio $V(\mathrm{II})$ does not extrapolate to the origin as space time
-# goes to zero, so some CO₂ must be produced directly from methane.
+# goes to zero, from which the authors conclude that CO₂ is unlikely to be formed
+# exclusively out of CO.
 
 # %% [markdown]
 # ## The published model
@@ -200,9 +202,9 @@ def brk(row, metric, broken):
 #
 # 1. **The reference temperature is not the same for all parameters.**
 #    $T_r = 648$ K for $k_1, k_2, k_3, K_{\mathrm{CO}}$ and $K_{\mathrm{H_2}}$,
-#    but $T_r = 823$ K for $K_{\mathrm{CH_4}}$ and $K_{\mathrm{H_2O}}$. Using one
-#    reference for all seven biases the temperature dependence (Validation, check 1,
-#    prints by how much).
+#    but $T_r = 823$ K for $K_{\mathrm{CH_4}}$ and $K_{\mathrm{H_2O}}$. Using
+#    648 K for all seven multiplies $K_{\mathrm{CH_4}}$ and $K_{\mathrm{H_2O}}$ by a
+#    constant factor at every temperature (Validation, check 1, prints both).
 # 2. **Three activity levels.** Table 6 is footnoted *reference activity*, the
 #    partially deactivated catalyst. Multiply the rate coefficients by **1.225**
 #    for the reverse water-gas shift and methanation reference level (the curves
@@ -262,6 +264,8 @@ print(par[["symbol", "A", "E_or_dH_kJ_per_mol", "value_at_Tref", "T_ref_K"]]
 print()
 print(obs.groupby(["quantity", "temperature_K"]).size().unstack().to_string())
 N_OBS = len(obs)
+claims.exact("n_measurements", N_OBS, note="digitised markers of Figures 2 and 3")
+brk("the markers of Figure 2 only", "n_measurements", int((obs.figure == 2).sum()))
 print(f"\n{N_OBS} measurements ({(obs.quantity == 'x_CH4').sum()} x_CH4, "
       f"{(obs.quantity == 'x_CO2').sum()} x_CO2), W/F from {obs.W_F.min():.3f} to "
       f"{obs.W_F.max():.3f} g_cat h/mol_CH4")
@@ -326,7 +330,7 @@ for T, m in models.items():
 #
 # The two panels are the paper's Figures 2 and 3 rebuilt: markers are the
 # digitised measurements, lines are this implementation. Nothing was fitted:
-# every parameter is Table 6 as printed.
+# the preexponential factors are Table 6 and the energies Table 5, as printed.
 
 # %%
 COL = {773.0: "tab:blue", 798.0: "tab:green", 823.0: "tab:orange", 848.0: "tab:red"}
@@ -349,7 +353,7 @@ for ax, (q, lab) in zip(axes, [("x_CH4", r"$x_{\mathrm{CH_4}}$, total methane co
 handles, labels = axes[0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=9, frameon=False,
            title="markers: measured   ·   lines: pymrm")
-fig.suptitle("Xu & Froment (1989) Figures 2 and 3, reproduced from Table 6", fontsize=11)
+fig.suptitle("Xu & Froment (1989) Figures 2 and 3, reproduced from Tables 5 and 6", fontsize=11)
 fig.tight_layout(rect=(0, 0.13, 1, 1))
 plt.show()
 
@@ -381,15 +385,16 @@ print(f"\noverall: n = {len(res)}   MAD = {res.dev.abs().mean():.5f}   "
 # through an argument or a parameter, and prints whether the claim's own check
 # fails. The break table at the end of "What pymrm adds" collects every row.
 #
-# **A blind spot in the obvious summary of check 1.** The worst per-row
-# round-trip deviation is a `max()` over seven rows, and its baseline scatter is
-# set by the *printed precision of the activation energies*: E is given to
-# 0.1 kJ/mol, and at $T_r = 648$ K that alone is worth 0.93 % on `A`. So `k1` and
-# `k3` carry the largest deviations in the table with nothing wrong at all, and a single-digit slip
-# that lands below that ceiling leaves the worst deviation unchanged. A `max()` is
-# only as sharp as its own baseline scatter. The page therefore also normalises
-# each row by *its own* printed precision and sums the seven ratios, a statistic
-# that every row reaches.
+# **What the deviations of check 1 are.** 5 of the 7 rows deviate by more than the
+# printed digits of $E$, $A$ and the reference value allow together, so rounding
+# is not the cause, although the 0.1 kJ/mol digit of $E$ alone allows 0.93 % on the
+# `A` of `k1`. The deviations grow with $|E|/(R\,T_r)$, and all seven fall inside the
+# rounding if $R\,T_r$ is slightly smaller, for example with $R = 8.312$ instead of
+# 8.314 J/(mol K). The paper prints no value of $R$, so which of the two differs is
+# not established. This common offset hides single-digit slips from the worst
+# deviation, a `max()` over seven rows. The page therefore also divides each row by
+# *its own* printed precision and sums the seven ratios, a statistic that every row
+# reaches.
 
 # %%
 # 1. Table 5 -> Table 6 round trip. A = value(T_ref) exp(E / (R T_ref)) for the rate
@@ -401,8 +406,8 @@ ROWS = [dict(symbol=r.symbol, A=r.A, E=r.E_or_dH_kJ_per_mol, val=r.value_at_Tref
              T_ref=float(r.T_ref_K)) for r in par_txt.itertuples()]
 
 
-def rt_metrics(rows, T_ref=None):
-    rt = round_trip(rows, T_ref=T_ref)
+def rt_metrics(rows, T_ref=None, R=R_KJ):
+    rt = round_trip(rows, T_ref=T_ref, R=R)
     return (max(r["rel_pct"] for r in rt), max(r["ratio"] for r in rt),
             sum(r["ratio"] for r in rt), rt)
 
@@ -429,6 +434,20 @@ print(f"   worst deviation {RT_WORST_PCT:.4f} %; half a unit of E = {ROWS[0]['E'
 print(f"   worst ratio to printed precision {RT_WORST_RATIO:.2f}, sum over the seven rows "
       f"{RT_RATIO_SUM:.3f}")
 
+# The same rows with a slightly smaller gas constant: the common offset goes.
+R_ALT = 8.312e-3   # kJ/(mol K)
+ALT_PCT, ALT_RATIO, ALT_SUM, RT_ALT = rt_metrics(ROWS, R=R_ALT)
+N_OVER = claims.count("param_round_trip_rows_over_precision", [r["ratio"] for r in RT], 1.0,
+                      min_margin=0.05, note="rows whose deviation exceeds their printed precision")
+print(f"   {N_OVER} of {len(RT)} rows deviate by more than their printed digits allow")
+print(f"   with R = {R_ALT * 1e3:.3f} instead of {R_KJ * 1e3:.3f} J/(mol K) (R T_ref smaller by "
+      f"{(1 - R_ALT / R_KJ) * 100:.3f} %): worst deviation {ALT_PCT:.4f} %, worst ratio "
+      f"{ALT_RATIO:.2f}, sum {ALT_SUM:.3f}")
+claims.value("param_round_trip_worst_ratio_R8312", ALT_RATIO,
+             note="worst ratio to printed precision with R = 8.312 J/(mol K)")
+brk("R = 8.312 instead of 8.314 J/(mol K) (round_trip(..., R=8.312e-3))",
+    "param_round_trip_rows_over_precision", int(sum(r["ratio"] > 1 for r in RT_ALT)))
+
 # The same round trip with 648 K forced on every parameter: the split reference
 # temperature is not a detail one can round off.
 TREF = {r["symbol"]: r["A_computed"] / r["A"] for r in round_trip(ROWS, T_ref=648.0)}
@@ -444,8 +463,11 @@ claims.value("tref_slip_factor_K_CH4", TREF["K_CH4"])
 claims.value("tref_slip_factor_K_H2O", TREF["K_H2O"])
 
 print("\n   injected transcription defects (each re-runs the round trip):")
-print(f"   {'injected defect':46s}{'worst %':>10}{'worst ratio':>13}{'sum ratios':>12}")
-print(f"   {'as printed':46s}{RT_WORST_PCT:10.4f}{RT_WORST_RATIO:13.2f}{RT_RATIO_SUM:12.3f}")
+print(f"   {'injected defect':46s}{'worst %':>10}{'worst ratio':>13}{'sum ratios':>12}"
+      f"{'worst ratio, R = 8.312':>24}")
+print(f"   {'as printed':46s}{RT_WORST_PCT:10.4f}{RT_WORST_RATIO:13.2f}{RT_RATIO_SUM:12.3f}"
+      f"{ALT_RATIO:24.2f}")
+ALT_DEFECT = []
 RT_DEFECTS = [("K_CO", "A", "8.32e-5"), ("k3", "A", "1.002e15"), ("K_H2O", "A", "1.71e5"),
               ("k2", "A", "1.965e6"), ("k1", "A", "4.226e15"), ("k1", "E", "240.2"),
               ("K_CH4", "val", "0.1719"), ("k1", "E", "241.1"), ("k1", "A", "4.225e14"),
@@ -457,11 +479,14 @@ for sym, key, new in RT_DEFECTS:
     brk(lab, "param_round_trip_worst_pct", w)
     brk(lab, "param_round_trip_worst_ratio_to_precision", wr)
     brk(lab, "param_round_trip_ratio_sum", sm)
-    print(f"   {lab[:46]:46s}{w:10.4f}{wr:13.2f}{sm:12.3f}")
+    ALT_DEFECT.append(rt_metrics(rows_with(sym, key, new), R=R_ALT)[1])
+    brk(lab, "param_round_trip_worst_ratio_R8312", ALT_DEFECT[-1])
+    print(f"   {lab[:46]:46s}{w:10.4f}{wr:13.2f}{sm:12.3f}{ALT_DEFECT[-1]:24.2f}")
 _sum_rows = [c for r, mt, _, _, c in BREAK if mt == "param_round_trip_ratio_sum"]
 _max_rows = [c for r, mt, _, _, c in BREAK if mt == "param_round_trip_worst_pct"]
 print(f"   the sum fails its check for {sum(_sum_rows)} of {len(_sum_rows)} rows, the worst "
-      f"deviation for {sum(_max_rows)} of {len(_max_rows)}")
+      f"deviation for {sum(_max_rows)} of {len(_max_rows)}; with R = 8.312 the worst ratio "
+      f"exceeds 1 for {sum(v > 1 for v in ALT_DEFECT)} of {len(ALT_DEFECT)}")
 _r = rows_with("k1", "E", "240.10")
 brk("k1 E printed as 240.10 (one more digit)", "e_precision_share_pct",
     half_ulp(_r[0]["E"]) / (R_KJ * _r[0]["T_ref"]) * 100)
@@ -652,6 +677,9 @@ def data_metrics(dev):
     for T in TEMPS:
         s = ch4[(ch4.temperature_K == T) & (ch4.W_F >= LONG)]
         out[f"bias_long_{T:.0f}K"] = s.dev.mean()
+    for T in (TEMPS[0], TEMPS[-1]):
+        s = d[d.temperature_K == T]
+        out[f"mad_rel_{T:.0f}K_pct"] = s.dev.abs().mean() / s.value.mean() * 100
     return {k: float(v) for k, v in out.items()}
 
 
@@ -660,7 +688,8 @@ print(f"5. deviation from the {N_OBS} digitised measurements")
 print(f"   MAD {DM['mad_conversion']:.5f}   worst {DM['max_dev_conversion']:.5f}   "
       f"bias {DM['bias_conversion']:+.5f} in conversion")
 print(f"   relative to the mean measured conversion ({obs.value.mean():.4f}): "
-      f"{DM['mad_rel_mean_pct']:.1f} %")
+      f"{DM['mad_rel_mean_pct']:.1f} %; at 773 K alone {DM['mad_rel_773K_pct']:.1f} %, at 848 K "
+      f"{DM['mad_rel_848K_pct']:.1f} %")
 for k, v in DM.items():
     claims.value(k, v, unit="%" if k.endswith("_pct") else "-")
 
@@ -696,7 +725,7 @@ ax.plot(lim, lim, "k-", lw=0.8)
 ax.plot(lim, [v + 0.005 for v in lim], "k--", lw=0.6)
 ax.plot(lim, [v - 0.005 for v in lim], "k--", lw=0.6)
 ax.set(xlim=lim, ylim=lim, xlabel="measured conversion (-)",
-       ylabel="pymrm, Table 6 parameters (-)",
+       ylabel="pymrm, parameters of Tables 5 and 6 (-)",
        title="Parity: open $x_{CH_4}$, filled $x_{CO_2}$; dashed $\\pm$0.005")
 ax.legend(fontsize=8)
 fig.tight_layout()
@@ -709,8 +738,9 @@ plt.show()
 # round trip has to be sharp enough to see it.
 #
 # **The activity factors quoted in Reuse are exercised here, not validated.** The
-# runs they belong to (the paper's Figures 4 and 5, and fresh catalyst) are
-# different chemistry that this page does not model. The rate coefficients
+# runs they belong to have a CO₂/H₂ feed (the paper's Figures 4 and 5, and the
+# fresh catalyst). The same three rate equations describe them, but this page does
+# not solve that feed. The rate coefficients
 # multiplied by each factor are run against *these* data, the reference-level
 # runs, so the fit can only get worse.
 
@@ -729,8 +759,7 @@ for f in ACT:
 # %% [markdown]
 # ## What pymrm adds
 #
-# The paper draws four curves through its points and stops. Two questions it
-# leaves open can be answered by running the model rather than reading it.
+# Two questions about this rate law can be answered by running it.
 #
 # None of this needs pymrm as such: the same two ODEs integrate with `solve_ivp`,
 # and check 4 does exactly that. What the pymrm form buys is reuse (see Reuse).
@@ -795,6 +824,22 @@ def k_halfspan(k, shift=0.05):
 
 
 HS = k_halfspan(kin)
+
+
+def k_halfspan_product(k, shift=0.05):
+    """The same with K1 and K2 shifted and K3 kept at their product."""
+    a1, b1, a2, b2 = k.eq
+    out = {}
+    for T in TEMPS:
+        s = obs[(obs.quantity == "x_CH4") & (obs.W_F >= LONG) & (obs.temperature_K == T)]
+        lo, hi = (SteamReformer(replace(k, eq=(a1, b1 + np.log(f), a2, b2 + np.log(f))),
+                                T, P_T, SR, HR, TAU_MAX, N_TAU)
+                  .solve().at(s.W_F.to_numpy(), 0) for f in (1 - shift, 1 + shift))
+        out[T] = float(np.mean(np.abs(hi - lo)) / 2)
+    return out
+
+
+HSP = k_halfspan_product(kin)
 print(f"\nsensitivity of x_CH4 to a 5 % shift in every K_i, at the measured points with "
       f"W/F >= {LONG}, against the bias there")
 for T in TEMPS:
@@ -802,6 +847,8 @@ for T in TEMPS:
     print(f"   {T:.0f} K (n = {n:2d}):  |half-span| {HS[T]:.4f}   observed bias "
           f"{DM[f'bias_long_{T:.0f}K']:+.4f}   ratio {HS[T] / DM[f'bias_long_{T:.0f}K']:.2f}")
     claims.value(f"k_halfspan_long_{T:.0f}K", HS[T])
+print("   with K1 and K2 shifted and K3 = K1 K2 kept: "
+      + ", ".join(f"{HSP[T]:.4f} at {T:.0f} K" for T in TEMPS))
 RATIO = {T: HS[T] / DM[f"bias_long_{T:.0f}K"] for T in TEMPS}
 for T in TEMPS:
     claims.value(f"k_halfspan_bias_ratio_{T:.0f}K", RATIO[T],
@@ -837,22 +884,27 @@ display(Markdown(
     f"{HS[823.0]:.4f} at 823 K and {HS[848.0]:.4f} at 848 K, against observed biases of "
     f"{DM['bias_long_823K']:+.4f} and {DM['bias_long_848K']:+.4f} there (ratios "
     f"{RATIO[823.0]:.2f} and {RATIO[848.0]:.2f}): the same size. Xu and Froment do not report "
-    f"the $K_i$ they used, so at those two temperatures the residual at long space time is "
-    f"inside the uncertainty of an ingredient the paper does not supply, and cannot be "
-    f"charged to the kinetics. **At 773 and 798 K that argument fails.** There the gas is further from "
+    f"the $K_i$ they used, so a 5 % error in these constants could account for most of the "
+    f"residual at 823 K and all of it at 848 K. It does not show that it does: the curves the paper "
+    f"prints in Figure 2, drawn with the authors' own constants, also run above the markers at "
+    f"these space times, above all of them at 773 and 798 K, most at 823 K and the last one at "
+    f"848 K. The cause is not established. "
+    f"**At 773 and 798 K a 5 % error is not enough.** There the gas is further from "
     f"equilibrium ($\\beta_\\mathrm{{I}}$ down to {BL[:, 0].min():.2f} at the measured points), "
     f"the same shift moves the prediction by only {HS[773.0]:.4f} and {HS[798.0]:.4f}, "
     f"{RATIO[773.0]:.2f} and {RATIO[798.0]:.2f} of the biases ({DM['bias_long_773K']:+.4f} and "
-    f"{DM['bias_long_798K']:+.4f}), and the equilibrium constants do not explain the residual. "
+    f"{DM['bias_long_798K']:+.4f}). "
     f"At short space time the bias is {DM['bias_short_over_long']:.2f} of its long-space-time "
     f"value."))
 
 # %% [markdown]
-# **Where does each reaction stop being kinetically controlled?** The $\beta$
-# values split the reactor into regimes: the water-gas shift equilibrates first
-# and well before the reforming reactions do, which is the behaviour the paper
-# asserts from its $V(\mathrm{II})$ plot but never shows against space time.
-# Below, the same thing across all four temperatures; the space time at which
+# **Where does each reaction of this law stop being kinetically controlled?** In the
+# law the water-gas shift comes close to equilibrium before the two reforming
+# reactions do. The paper plots the measured ratio of the shift, $V(\mathrm{II})$
+# (the $\beta$ of this page), against space time at 3 and 5 bar (its Figure 6) and
+# states that at 10 to 15 bar it is always close to 1; Part II (AIChE J. 35(1)
+# 97-103) plots all three ratios along a commercial tube (its Figure 5). The $\beta$
+# values below are those of the law, not measurements. The space time at which
 # each reaction reaches $\beta = 0.90$ is root-found on the Radau reference
 # profile (dense output), so it carries no grid error.
 
@@ -871,7 +923,7 @@ for ax, ttl in zip(axes, ["reforming: I (solid), III (dotted)", "water-gas shift
            xlim=(0, TAU_MAX), ylim=(0, 1.05), title=ttl)
 axes[0].set_ylabel(r"$\beta = Q/K$  (-), 1 = equilibrated")
 axes[0].legend(fontsize=8, loc="lower right")
-fig.suptitle("Where each reaction stops being kinetically controlled", fontsize=11)
+fig.suptitle("Approach to equilibrium of each reaction in the Xu-Froment law", fontsize=11)
 fig.tight_layout()
 plt.show()
 
@@ -946,6 +998,49 @@ for T in (823.0, 848.0):
 for (T, i) in ((798.0, 1), (823.0, 0), (823.0, 1), (848.0, 0), (848.0, 1), (848.0, 2)):
     brk(_lab, f"tau90_{('I', 'II', 'III')[i]}_{T:.0f}K", tau90(_k, _rs_long[T], T, i, TAU_LONG))
 
+# %%
+# V(II) of the measurements: each x_CH4 marker with the x_CO2 marker of the same run.
+# At 773 K the CO in the gas, x_CH4 - x_CO2, is within the digitisation error, so V(II)
+# cannot be formed there.
+V2_T = (798.0, 823.0, 848.0)
+
+
+def shift_ratios(k, ms, dx_co=0.0):
+    """Measured and computed V(II) at every paired marker of 798 to 848 K."""
+    out = []
+    for T in V2_T:
+        a, c = (obs[(obs.quantity == q) & (obs.temperature_K == T)] for q in ("x_CH4", "x_CO2"))
+        for r in a.itertuples():
+            y = c.value.iloc[int(np.abs(c.W_F.to_numpy() - r.W_F).argmin())]
+            out.append((k.beta(r.value + dx_co, y, T, P_T, SR, HR)[1], ms[T].beta(r.W_F)[1]))
+    return np.array(out, dtype=float)
+
+
+V2 = shift_ratios(kin, models)
+V2_MED = np.median(V2, axis=0)
+claims.value("v2_measured_median", V2_MED[0], note="paired markers at 798 to 848 K, K2 of this page")
+claims.value("v2_law_median", V2_MED[1], note="the law at the same space times")
+N_V2 = claims.count("v2_law_below_measured", V2[:, 1] - V2[:, 0], 0.0, above=False, min_margin=1e-4,
+                    note="paired markers at which the law's V(II) is below the measured one")
+_v2 = shift_ratios(_k, CASE_MODELS[_lab])
+for j, name in enumerate(("v2_measured_median", "v2_law_median")):
+    brk(_lab, name, float(np.median(_v2[:, j])))
+brk(_lab, "v2_law_below_measured", int(np.sum(_v2[:, 1] < _v2[:, 0])))
+# a CO content larger by twice the reading error of the difference of two markers
+_dx = 2 * np.sqrt(2) * claims["digitisation_error_conversion"]
+N_V2_CLEAR = int(np.sum(V2[:, 1] < shift_ratios(kin, models, _dx)[:, 0]))
+print(f"V(II) at {len(V2)} paired markers, 798 to 848 K: measured median {V2_MED[0]:.2f}, law "
+      f"{V2_MED[1]:.2f}; the law is lower at {N_V2}, by more than twice the reading error at "
+      f"{N_V2_CLEAR}")
+display(Markdown(
+    f"**The times above are for the law.** The measured conversions at 798 to 848 K give a "
+    f"$V(\\mathrm{{II}})$ with median {V2_MED[0]:.2f} against {V2_MED[1]:.2f} for the law at the "
+    f"same space times, so the measurements put the shift closer to equilibrium than the law "
+    f"does. This holds for the median and for a $K_2$ within 5 % of the one used here; single "
+    f"markers scatter widely around 1. In the paper's estimates per temperature $k_2$ comes only from the CO₂/H₂ runs at "
+    f"573 to 673 K, because in the reforming runs the shift was too close to equilibrium to "
+    f"estimate it."))
+
 # %% [markdown]
 # ### The break table
 #
@@ -991,27 +1086,35 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # The last two are **transcriptions from the paper's text that nothing on this
 # page validates.** Check 5 executes them, so they are at least run, and shows
 # what they do to the fit against *these* data, which is to make it worse, as it
-# must. Reproducing Figures 4 and 5 would need the reverse water-gas shift and
-# methanation feeds, which this page does not model. Treat both factors as
+# must. Reproducing Figures 4 and 5 would need a CO₂/H₂ feed, which the same three
+# rate equations describe but this page does not solve. Treat both factors as
 # unchecked.
+#
+# **Range.** The paper's steam-reforming runs cover 773 to 848 K and 3 to 15 bar with
+# H₂/CH₄ = 1.25; this page tests the set at 10 bar and H₂O/CH₄ = 3. Industrial tubes
+# go up to 1000 K at about 30 bar, so use there is an extrapolation. The rates
+# diverge as $p_{\mathrm{H_2}}$ goes to zero, as the paper notes: give the feed some
+# hydrogen (`hr` > 0; `hr=0` stops with an error).
 #
 # **The round trip is the check on the parameter reading, and it has a floor.**
 # Check 1 measures it: a slip smaller than a row's own printed precision is
-# invisible, and the worst per-row deviation cannot see anything smaller than the
-# baseline scatter that the 0.1 kJ/mol precision of $E$ already produces. If you
-# re-read these tables from your own render, compare
-# `param_round_trip_ratio_sum`, not the worst percentage.
+# invisible, and the worst per-row deviation also hides slips below the common
+# offset described there. If you re-read these tables from your own render, compute
+# with $R = 8.312$ J/(mol K) (`round_trip(rows, R=8.312e-3)`): each row as printed is
+# then inside its rounding, and a ratio above 1 points to a slip.
 #
-# **The equilibrium constants are the weak ingredient.** They are not from this
-# paper, check 2 cannot see their intercepts, and at the two hotter temperatures
-# the long-space-time residual is the size of a 5 % change in them. A model that
-# replaces them by a thermodynamic database should re-run check 5.
+# **The equilibrium constants are the least tested ingredient.** They are not from
+# this paper and check 2 cannot see their intercepts. At the two hotter temperatures
+# the long-space-time residual is the size of a 5 % change in them, but do not tune
+# them to remove it: the paper's own curves run above most of the same markers. A
+# model that replaces them by a thermodynamic database should re-run check 5.
 #
 # **Going further with the same residual.** `SteamReformer.residual` is the whole
 # model. To make the tube non-isothermal, add an enthalpy field to the state (a
 # third entry on the last axis) and a wall-flux term; to resolve the pellet, keep
 # this as the bulk equation and couple a `B1.1`-style intraparticle model to it,
-# which is `D1.4`. First-order upwind is enough here because the error is checked
+# which is `D1.4`; `D3.1` puts these kinetics into a catalyst slab inside a reformer
+# tube. First-order upwind is enough here because the error is checked
 # at the points used (check 4); a profile with a sharp front would want
 # `ConvFluxTVD`.
 #
@@ -1026,5 +1129,9 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 
 # %%
 # Prose numbers: each literal as written in the Markdown above, checked against its claim.
-claims.says("0.93", "e_precision_share_pct")           # Validation intro, Reuse
+claims.says("61", "n_measurements")                    # opening
+claims.says("0.0017", "mad_conversion")                # opening
+claims.says("2.7", "mad_rel_mean_pct")                 # opening
+claims.says("5", "param_round_trip_rows_over_precision")   # Validation intro
+claims.says("0.93", "e_precision_share_pct")           # Validation intro
 claims.report();   # the semicolon keeps the notebook from echoing the payload

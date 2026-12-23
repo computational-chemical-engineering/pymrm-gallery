@@ -1,12 +1,16 @@
 # C2.1: Steam methane reforming, the Xu-Froment intrinsic kinetics
 
-Three rate equations from 1989 that almost every published reformer simulation
-still uses. This page rebuilds them from the printed tables and puts them back
-against the measurements they were fitted to.
+Many steam-reformer models use the three rate equations of Xu and Froment (1989).
+This page rebuilds them from the printed tables and solves them for the isothermal
+laboratory bed. **With nothing fitted here, they reproduce the paper's 61 <!-- claim: n_measurements --> plotted
+measurements of conversion at 773 to 848 K, 10 bar and H₂O/CH₄ = 3 to 0.0017 <!-- claim: mad_conversion --> on average, 2.7 <!-- claim: mad_rel_mean_pct --> % of
+the mean measured conversion.** These runs are among those the constants were estimated
+from, so the agreement tests the transcription and the solution, not the law beyond its
+data. The equilibrium constants are not printed in the paper and come from a correlation.
 
 - **Structures:** `S1` (0D/1D reaction network), `S2` (plug flow with reaction)
 - **Reference:** Xu & Froment (1989), AIChE J 35(1) 88-96, doi:10.1002/aic.690350109
-- **Runtime:** about 10 s
+- **Runtime:** about 16 s
 - **Files:** `index.py` (the page, paired with `index.ipynb`), `model.py`
   (`XuFroment` kinetics, `SteamReformer` plug flow, the Radau reference and the
   round trip), `test_model.py`
@@ -16,9 +20,11 @@ against the measurements they were fitted to.
 0.0017 <!-- claim: mad_conversion --> mean absolute deviation in conversion over
 61 digitised measurements at four temperatures (773-848 K), worst point
 0.0058 <!-- claim: max_dev_conversion -->, which is
-2.7 <!-- claim: mad_rel_mean_pct --> % of the mean measured conversion. The
-digitisation error is about 0.0006 <!-- claim: digitisation_error_conversion -->. **Nothing was fitted**: every kinetic
-parameter is Table 6 as printed.
+2.7 <!-- claim: mad_rel_mean_pct --> % of the mean measured conversion
+(8.3 <!-- claim: mad_rel_773K_pct --> % at 773 K, where the conversions are small, and
+1.5 <!-- claim: mad_rel_848K_pct --> % at 848 K). The
+digitisation error is about 0.0006 <!-- claim: digitisation_error_conversion -->. **Nothing was fitted**: the
+preexponential factors are Table 6 and the energies Table 5, as printed.
 
 The model is biased high, and the bias in methane conversion grows with space
 time. At 823 and 848 K a 5 % shift in the equilibrium constants moves the
@@ -27,11 +33,21 @@ predictions at the long-space-time measurements by
 0.0035 <!-- claim: k_halfspan_long_848K -->, the size of the bias there
 (0.0035 <!-- claim: bias_long_823K --> and 0.0023 <!-- claim: bias_long_848K -->);
 the equilibrium constants are the one ingredient that does not come from this
-paper. At 773 and 798 K the same shift moves them by only
+paper. A 5 % error in them could account for most of the bias at 823 K and all of it at
+848 K, but the paper's own curves in Figure 2 also run above the markers at these space
+times, above all of them at 773 and 798 K, most at 823 K and the last one at 848 K, so the
+cause is not established. At 773 and 798 K the same shift moves them by only
 0.0005 <!-- claim: k_halfspan_long_773K --> and
 0.0014 <!-- claim: k_halfspan_long_798K --> against biases of
 0.0028 <!-- claim: bias_long_773K --> and 0.0039 <!-- claim: bias_long_798K -->,
-so there the residual is not explained by them.
+so there a 5 % error is not enough.
+
+The computed approach to equilibrium of the water-gas shift, V(II), is a value of the
+law. At 798 to 848 K the measured conversions give a V(II) with median
+1.01 <!-- claim: v2_measured_median -->, the law
+0.90 <!-- claim: v2_law_median -->: the measurements put the shift closer to
+equilibrium than the law does. This holds for the median and for a K2 within 5 % of the
+one used here; single markers scatter widely around 1.
 
 The discretisation does not enter: first-order upwind on 1000 cells meets an
 independent Radau integration of the same ODEs to
@@ -57,16 +73,19 @@ checks of the two independent digitisations.
 
 The worst per-row round-trip deviation is
 1.4432 <!-- claim: param_round_trip_worst_pct --> %. It is a `max()` over seven
-rows, and its baseline scatter comes from the *printed precision of the
-activation energies*: E is given to 0.1 kJ/mol, which at T_ref = 648 K is worth
-0.93 <!-- claim: e_precision_share_pct --> % on A by itself. A single-digit slip
-landing under that ceiling leaves it unchanged; a transposition in `k3`, the row
+rows, 5 <!-- claim: param_round_trip_rows_over_precision --> of which deviate by more
+than their printed digits allow. The offset is common to all rows: if R T_ref is
+slightly smaller (for example R = 8.312 instead of 8.314 J/(mol K); the paper prints no
+R) all seven are inside their rounding, with a worst ratio of
+0.36 <!-- claim: param_round_trip_worst_ratio_R8312 -->. A single-digit slip below this
+offset leaves the maximum unchanged; a transposition in `k3`, the row
 that sets the maximum, moves it down. Dividing each row by its own printed
 precision and summing the seven ratios
 (10.438 <!-- claim: param_round_trip_ratio_sum -->) gives a statistic every row
 reaches: it fails its check for every injected slip except a one-unit change in
 the fourth figure of `k1`'s A, which no round trip built from these digits can
-resolve. Compare the sum, not the max. The notebook's break table has every row.
+resolve. Compare the sum, not the max, or compute with R = 8.312 and look for a ratio
+above 1. The notebook's break table has every row.
 
 ## Three traps in this paper
 
@@ -78,8 +97,9 @@ resolve. Compare the sum, not the max. The notebook's break table has every row.
    level (partially deactivated catalyst), which is what the Figure 2/3 data are,
    so no correction. Multiply the rate coefficients by **1.225** to reproduce the
    paper's Figures 4 and 5, and by **2.246** for fresh catalyst. **Neither factor
-   is validated here**: the runs they belong to are chemistry this page does not
-   model. The page executes them and says so.
+   is validated here**: the runs they belong to have a CO₂/H₂ feed, which the same
+   three rate equations describe but this page does not solve. The page executes them
+   and says so.
 3. **No K_CO2 term.** It was never statistically significant and correctly has
    no term in the denominator. Adding one silently changes the model.
 
@@ -123,7 +143,7 @@ and carbon-closure checks, exiting non-zero if any of them fails.
   long-space-time predictions by 0.0026 to 0.0039, the size of the bias, so the
   residual there cannot be charged to the kinetics. That was computed at 823 and
   848 K only, at W/F = 0.35, on a coarser grid than the model it was compared
-  with. At the measured points it holds at 823 and 848 K, but at 773 and 798 K
+  with. At the measured points the shift is the size of the bias at 823 and 848 K, but at 773 and 798 K
   the shift is 0.0005 <!-- claim: k_halfspan_long_773K --> and 0.0014
   <!-- claim: k_halfspan_long_798K --> against biases of 0.0028
   <!-- claim: bias_long_773K --> and 0.0039 <!-- claim: bias_long_798K -->.
@@ -140,3 +160,22 @@ and carbon-closure checks, exiting non-zero if any of them fails.
   <!-- claim: tau90_I_848K --> when root-found.
 - 2026-11-02: printed beta at W/F = 0.45 as "the end of the measured range"; the
   last measurement is at 0.405 <!-- claim: W_F_measured_max -->, and 0.45 is the outlet of the computed bed.
+- 2026-12-23: said the paper asserts from its V(II) plot, but never shows, that the
+  water-gas shift equilibrates before the reforming reactions, and that it draws four
+  curves and stops. Figure 6 of the paper plots the measured V(II) against space time,
+  and Figure 5 of Part II plots all three ratios along a commercial tube.
+- 2026-12-23: said the deviations of the Table 5 to Table 6 round trip come from the
+  printed precision of the activation energies. 5
+  <!-- claim: param_round_trip_rows_over_precision --> of the 7 rows deviate by more than
+  their printed digits allow; the offset is common to all rows and disappears if
+  R T_ref is slightly smaller.
+- 2026-12-23: said the residual at 823 and 848 K cannot be charged to the kinetics. A
+  5 % error in the equilibrium constants could account for most or all of it, but the
+  paper's own curves also run above most of the long-space-time markers at 823 K and above
+  the last one at 848 K; the cause is not established.
+- 2026-12-23: said the runs behind the factors 1.225 and 2.246 are different chemistry.
+  They are the same three reactions with a CO₂/H₂ feed, which this page does not solve.
+- 2026-12-23: said that one reference temperature for all seven parameters biases the
+  temperature dependence. It multiplies K_CH4 and K_H2O by a constant factor.
+- 2026-12-23: the parameter sidecar said that the factor 2.246 comes from extrapolating
+  Figure 1. The paper finds it by least squares on experiments with fresh catalyst (p. 94).
