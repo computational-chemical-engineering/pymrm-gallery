@@ -4,20 +4,18 @@ Borman, P. C. and Westerterp, K. R. (1995), *Ind. Eng. Chem. Res.* 34, 49-58,
 doi:10.1021/ie00040a002. Criterion: Morbidelli, M. and Varma, A. (1988), *Chem. Eng. Sci.*
 43, 91-102.
 
-**With the rate law that Borman and Westerterp (1995) prefer (model III), a cooled tube for
-ethylene oxide can run away at coolant temperatures inside the range of their measurements, but
-only after the combustion rate constant is corrected: as printed, no tube tested does.** The
-paper prints no tube, so the page borrows one from page `C2.10` and asks at which coolant
-temperature small changes move the hot spot strongly (the criterion of Morbidelli and Varma).
-For 3 % ethene at 0.5 MPa that is 508 <!-- claim: Tc_crit_C210_03_F6 --> K with the factor of
-page `C2.11`, fitted at 476 K, and 525 <!-- claim: Tc_crit_C210_03_Frow1 -->, 511
-<!-- claim: Tc_crit_C210_03_Frow2 --> and 508 <!-- claim: Tc_crit_C210_03_Frow3 --> K with the
-factors of three runs at 500 K. Models I and II fit the data almost as well and give 524
-<!-- claim: Tc_crit_C210_03_modelI --> and 510 <!-- claim: Tc_crit_C210_03_modelII --> K
-uncorrected. At 40 % catalyst activity, the paper's last series, it is 534
-<!-- claim: Tc_crit_C210_03_a04 --> K, above the measured temperatures.
+**Do not use the preferred ethylene oxide rate law of Borman and Westerterp (1995, model III) as
+printed for a cooled tube: it gives no runaway in any case tested, but with its combustion
+constant multiplied by 113 <!-- claim: F_fig6 -->, as their Figure 6 needs (page `C2.11`), it
+does.** In a borrowed 25 mm tube (3 % ethene in air, 0.5 MPa) the hot spot is then most sensitive
+at 508 <!-- claim: Tc_crit_C210_03_F6 --> K coolant, where it reaches 750
+<!-- claim: Tstar_crit_C210_03_F6 --> K, far above the measured 454 to 527 K: extrapolated
+kinetics. Models I and II, fitted with almost the same accuracy, give 524
+<!-- claim: Tc_crit_C210_03_modelI --> and 510 <!-- claim: Tc_crit_C210_03_modelII --> K as
+printed. At 40 % catalyst activity, 508 becomes 534 <!-- claim: Tc_crit_C210_03_a04 --> K.
 
-The paper prints no tube and no packed-bed measurement; it cites Borman's thesis on the
+Most sensitive is meant in the sense of Morbidelli and Varma: a small change of the coolant
+temperature moves the hot spot most. The paper prints no tube and no packed-bed measurement; it cites Borman's thesis on the
 wall-cooled packed bed (Twente, 1992), which was not read for this page. The tube diameter, wall
 coefficient and heat capacity are those of `C2.10`, as named page choices. The window tested is
 the paper's own: air with ethene up to the lower explosion limit (3 %), coolant between 454 and
@@ -36,7 +34,7 @@ inlet) temperature.
   and 510.3 <!-- claim: Tc_crit_C210_03_modelII --> K; at 500 K and 3 % the critical cooling is
   7.75 <!-- claim: hcrit_MV_M_modelI --> and 13.40 <!-- claim: hcrit_MV_M_modelII --> W/(kg K);
 - with the factor `F_fig6` that reproduces the authors' Figure 6 (`C2.11`) the boundary runs
-  through the window, for a cooling h/a below 38.8 <!-- claim: hcrit_527_03_F6 --> W/(kg K): at
+  through the window, for a cooling h/a below 38.8 <!-- claim: hcrit_527_03_F6 --> W/(kg K) (the critical value at 527 K and 3 % ethene; lower for a leaner feed): at
   the explosion limit and 500 K the critical cooling is 14.449 <!-- claim: hcrit_MV_M_F6 --> W/(kg
   K), 0.4326 <!-- claim: hcrit_over_hSem_M_F6 --> of the Semenov tangency, with a sensitivity peak
   of about -418 <!-- claim: smin_MV_M_F6 --> (three grids, two Richardson steps); at 1.8 % ethene
@@ -64,12 +62,18 @@ inlet) temperature.
   1.031 <!-- claim: dlnh_dlnF_M -->); the h scan covers U, d_t, voidage and activity, but not c_p;
 - `C2.11` fits the factor at 476 K, where the Figure 6 curves agree to 0.148
   <!-- claim: F_fig6_curve_spread_pct --> percent (0.153 <!-- claim: hcrit_move_F_spread_pct -->
-  percent in the critical cooling); at 500 K the three runs of Table 4 need 62.0, 100.7 and 113.1,
-  and nothing tests it above 500 K. With these three the `C2.10` tube is critical at 525.3
-  <!-- claim: Tc_crit_C210_03_Frow1 -->, 511.0 <!-- claim: Tc_crit_C210_03_Frow2 --> and 507.8
-  <!-- claim: Tc_crit_C210_03_Frow3 --> K at 3 % ethene, and at 549.2
-  <!-- claim: Tc_crit_C210_018_Frow1 -->, 530.2 <!-- claim: Tc_crit_C210_018_Frow2 --> and 526.0
-  <!-- claim: Tc_crit_C210_018_Frow3 --> K at 1.8 %, the first two above the window;
+  percent in the critical cooling); at 500 K the three runs of Table 4 need 62.0
+  <!-- claim: F_run1 -->, 100.7 <!-- claim: F_run2 --> and 113.1 <!-- claim: F_run3 -->, and
+  nothing tests it above 500 K. The runs are three fresh samples, not the batch of the rate law,
+  and each has its own two rates, in units of model III as printed: epoxidation at 0.21
+  <!-- claim: act_epox_run1 -->, 0.61 <!-- claim: act_epox_run2 --> and 0.56
+  <!-- claim: act_epox_run3 -->, combustion at 13 <!-- claim: rate_comb_run1 -->, 61
+  <!-- claim: rate_comb_run2 --> and 64 <!-- claim: rate_comb_run3 -->. With the two rates of each
+  run the `C2.10` tube is critical at 579 <!-- claim: Tc_crit_C210_03_run1 -->, 525
+  <!-- claim: Tc_crit_C210_03_run2 --> and 524 <!-- claim: Tc_crit_C210_03_run3 --> K at 3 %
+  ethene, and at 611 <!-- claim: Tc_crit_C210_018_run1 -->, 546
+  <!-- claim: Tc_crit_C210_018_run2 --> and 544 <!-- claim: Tc_crit_C210_018_run3 --> K at 1.8 %,
+  against the top of the window at 527 K;
 - the hot spot costs selectivity: at half conversion 0.0149 <!-- claim: sel_cost_hotspot_B --> in
   the base tube (1.8 % ethene) and 0.0663 <!-- claim: sel_cost_hotspot_nc --> near the boundary (3
   % ethene), with a hot spot 51.3 <!-- claim: dTstar_nc --> K above 500 K, past the highest
@@ -102,15 +106,17 @@ it. Nothing here is compared with reactor or plant data.
   does not say that its tube was sensitive, and it chose the feed for safety and because of the
   mass flows.
 - 2026-12-23: the spread of the combustion factor was given as 0.148 percent. That is the spread
-  between three curves of one figure at 476 K; the runs at 500 K need 62.0, 100.7 and 113.1, and
-  with the first two the `C2.10` tube is not critical inside the window at 1.8 % ethene.
+  between three curves of one figure at 476 K; the runs at 500 K need 62.0 <!-- claim: F_run1 -->,
+  100.7 <!-- claim: F_run2 --> and 113.1 <!-- claim: F_run3 -->, and with their own two rates the
+  `C2.10` tube is critical at 3 % ethene at 579 <!-- claim: Tc_crit_C210_03_run1 -->, 525
+  <!-- claim: Tc_crit_C210_03_run2 --> and 524 <!-- claim: Tc_crit_C210_03_run3 --> K.
 - 2026-12-23: "No packed-bed data exist for comparison" is withdrawn. The paper prints none; it
   cites Borman's thesis on the packed bed, which was not read for this page.
 - 2026-12-23: the selectivity loss of 0.0311 <!-- claim: sel_cost_products_B --> was attributed
   to the products. It is the change of composition: 0.0104 <!-- claim: sel_cost_noproducts_B -->
   remains without any adsorption of products.
 - 2026-12-23: the page said that the runaway boundary lies inside the window without giving the
-  conditions: at 0.5 MPa, for a cooling h/a below 38.8 <!-- claim: hcrit_527_03_F6 --> W/(kg K).
+  conditions: at 0.5 MPa, for a cooling h/a below 38.8 <!-- claim: hcrit_527_03_F6 --> W/(kg K) (the critical value at 527 K and 3 % ethene; lower for a leaner feed).
   At activity 0.4 the `C2.10` tube is critical above the window.
 - 2026-12-23: the largest sensitivity over the whole window without the factor was compared with
   the peak of about -418 with it, without naming its point. That is the peak at 500 K and 3 %

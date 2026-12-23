@@ -63,9 +63,13 @@ agreement: >
 
 caveats: >
   Tube geometry, wall coefficient and heat capacity are borrowed from C2.10; the one
-  figure-derived input is C2.11's factor F_fig6, fitted at 476 K; the runs at 500 K need other
-  factors, which move the critical coolant temperature at the explosion limit up to
-  525.3 <!-- claim: Tc_crit_C210_03_Frow1 --> K. At activity 0.4 the tube is critical at
+  figure-derived input is C2.11's factor F_fig6, fitted at 476 K; the three runs at 500 K
+  (fresh samples, not the batch of the rate law) need other factors and have their own two rates,
+  which move the critical coolant temperature of the C2.10 tube at the explosion limit up to
+  578.8 <!-- claim: Tc_crit_C210_03_run1 --> K. At activity 0.4 the tube is critical at
   534.0 <!-- claim: Tc_crit_C210_03_a04 --> K, above the window. Every critical hot spot with F_fig6 lies above the
-  highest kinetic temperature, so the boundary is located by extrapolated kinetics.
+  highest kinetic temperature, so the boundary is located by extrapolated kinetics. In C2.10 the
+  1-D model puts the o-xylene runaway limit of the same tube above its 2-D model (the gap is that
+  page's claim runaway_gap_C); this page is 1-D only, so its critical coolant temperatures may be
+  too high, the unsafe side.
   Flammability, radial and interphase gradients and ethene oxide oxidation are not modelled.

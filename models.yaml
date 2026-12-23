@@ -5520,8 +5520,8 @@ models:
       inside the paper's own window. With the model III constants as printed no sensitive
       point is found (largest normalised sensitivity 0.0770 <!-- claim: max_abs_Sh_window_F1 -->);
       with the combustion factor of C2.11, fitted at 476 K, the borrowed tube of C2.10 with
-      fresh catalyst (activity 1) reaches the runaway boundary inside the window, located only
-      by extrapolated kinetics. Models I and II as printed reach it at 3 % ethene without a
+      catalyst at the activity of the paper's first series (activity 1) reaches the runaway
+      boundary inside the window, located only by extrapolated kinetics. Models I and II as printed reach it at 3 % ethene without a
       factor.
     section: D
     status: published

@@ -181,6 +181,39 @@ class Kinetics:
         return r1 / (r1 + self.nu * r2)
 
 
+# codehealth: allow params -- two measured rates, catalyst mass, gas flow, feed and temperature
+def run_rates_vs_model(par, R1, R2, W, mdot, y_E, T, P_total, dH=(105e3, 1323e3)):
+    """Each rate of a gradientless-reactor run in units of model III as printed.
+
+    The outlet composition follows from the measured rates alone (the species sources of
+    :class:`Kinetics` times the catalyst mass, on the inlet of ``y_E`` ethene in dry air).
+    Model III as printed (``F = 1``, activity 1) is then evaluated there.
+
+    Parameters
+    ----------
+    par : dict
+        From :func:`table6_model3`.
+    R1, R2 : float
+        Measured epoxidation and CO2 production rates (mol/(kg_cat s)).
+    W, mdot : float
+        Catalyst mass (kg) and gas mass flow (kg/s).
+    y_E, T, P_total : float
+        Feed ethene fraction, temperature (K) and total pressure (bar).
+
+    Returns
+    -------
+    tuple of float
+        ``(R1/r1, R2/r2)``: the epoxidation activity and the combustion rate, both relative
+        to model III as printed.
+    """
+    k = Kinetics(par, P_total=P_total, dH=dH)
+    burnt = k.nu * R2
+    dn = np.array([-(R1 + burnt), -(0.5 * R1 + k.o2 * burnt), R2, R1, R2, 0.0])
+    n_out = inlet(y_E) + W * dn / mdot
+    m1, m2 = k.rates(T, n_out)
+    return R1 / m1, R2 / m2
+
+
 class KineticsI_II(Kinetics):
     """Models I and II of Table 5 with the constants of Table 6: only ``rates`` differs.
 

@@ -350,40 +350,40 @@
       "rtol": 0.0001,
       "note": "critical point; rtol from the kernel spread"
     },
-    "Tc_crit_C210_03_Frow1": {
+    "Tc_crit_C210_03_run1": {
       "kind": "value",
-      "value": 525.3277737787319,
+      "value": 578.8114015026506,
       "rtol": 1e-05,
       "note": "critical point; rtol from the kernel spread"
     },
-    "Tc_crit_C210_018_Frow1": {
+    "Tc_crit_C210_018_run1": {
       "kind": "value",
-      "value": 549.1817682235934,
+      "value": 610.9694745793787,
+      "rtol": 0.0001,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_run2": {
+      "kind": "value",
+      "value": 524.8609607888528,
       "rtol": 1e-05,
       "note": "critical point; rtol from the kernel spread"
     },
-    "Tc_crit_C210_03_Frow2": {
+    "Tc_crit_C210_018_run2": {
       "kind": "value",
-      "value": 510.9756235992344,
+      "value": 546.2279301286917,
+      "rtol": 0.0001,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_run3": {
+      "kind": "value",
+      "value": 523.6621110642128,
       "rtol": 1e-05,
       "note": "critical point; rtol from the kernel spread"
     },
-    "Tc_crit_C210_018_Frow2": {
+    "Tc_crit_C210_018_run3": {
       "kind": "value",
-      "value": 530.206885731682,
-      "rtol": 1e-05,
-      "note": "critical point; rtol from the kernel spread"
-    },
-    "Tc_crit_C210_03_Frow3": {
-      "kind": "value",
-      "value": 507.77218958276393,
-      "rtol": 1e-05,
-      "note": "critical point; rtol from the kernel spread"
-    },
-    "Tc_crit_C210_018_Frow3": {
-      "kind": "value",
-      "value": 526.0387530388431,
-      "rtol": 1e-05,
+      "value": 544.4028100597224,
+      "rtol": 0.0001,
       "note": "critical point; rtol from the kernel spread"
     },
     "Tc_crit_C210_03_a04": {
@@ -437,6 +437,66 @@
       "value": -417.53542208699935,
       "rtol": 0.002,
       "note": "peak height of a near-cliff extremum, two Richardson steps on 500, 1000 and 2000 cells"
+    },
+    "act_epox_run1": {
+      "kind": "value",
+      "value": 0.20598950620193388,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "rate_comb_run1": {
+      "kind": "value",
+      "value": 12.769951339507896,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "F_run1": {
+      "kind": "value",
+      "value": 61.99321302799457,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "act_epox_run2": {
+      "kind": "value",
+      "value": 0.6103860996452583,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "rate_comb_run2": {
+      "kind": "value",
+      "value": 61.466479038078376,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "F_run2": {
+      "kind": "value",
+      "value": 100.70098102463542,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "act_epox_run3": {
+      "kind": "value",
+      "value": 0.5638711670727325,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "rate_comb_run3": {
+      "kind": "value",
+      "value": 63.79280745453765,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "F_run3": {
+      "kind": "value",
+      "value": 113.13365743758477,
+      "rtol": 1e-09,
+      "note": "Table 4 run inverted at its outlet composition"
+    },
+    "F_fig6": {
+      "kind": "value",
+      "value": 112.77776376737435,
+      "rtol": 1e-09,
+      "note": "C2.11's claim F_fig6, loaded"
     },
     "F_fig6_curve_spread_pct": {
       "kind": "value",
@@ -851,23 +911,71 @@
     "sel_cost_noproducts_B": [
       "isothermal reference at T_c + 10 K"
     ],
-    "Tc_crit_C210_03_Frow1": [
-      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    "act_epox_run1": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
     ],
-    "Tc_crit_C210_018_Frow1": [
-      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    "rate_comb_run1": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
     ],
-    "Tc_crit_C210_03_Frow2": [
-      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    "F_run1": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
     ],
-    "Tc_crit_C210_018_Frow2": [
-      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    "Tc_crit_C210_03_run1": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)"
     ],
-    "Tc_crit_C210_03_Frow3": [
-      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    "Tc_crit_C210_018_run1": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)"
     ],
-    "Tc_crit_C210_018_Frow3": [
-      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    "act_epox_run2": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
+    ],
+    "rate_comb_run2": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
+    ],
+    "F_run2": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
+    ],
+    "Tc_crit_C210_03_run2": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_018_run2": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "act_epox_run3": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
+    ],
+    "rate_comb_run3": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
+    ],
+    "F_run3": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)",
+      "Table 4 feed 1.8 % ethene read as 1.6 % in the run inversion",
+      "Table 4 catalyst masses read ten times too large"
+    ],
+    "Tc_crit_C210_03_run3": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_018_run3": [
+      "Table 4 runs taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "F_fig6": [
+      "F_fig6 read as the Table 4 row 2 factor"
     ],
     "Tc_crit_C210_03_a04": [
       "activity of the last series read as f3 of r2 (Table 6)"
@@ -919,7 +1027,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 28,
+    "recorded": 28
   }
 }
