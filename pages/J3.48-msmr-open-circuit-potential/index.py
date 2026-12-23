@@ -29,10 +29,10 @@
 # The diffusivity of lithium in graphite, the usual negative electrode of a lithium-ion battery, can be measured by changing the electrode
 # potential in small steps and timing the charge that follows each step. **Even when the diffusion coefficient $D_0$ that multiplies the
 # chemical driving force is constant, such a measurement on graphite reads a value that changes with the potential and with the direction of
-# the step.** In simulated 10 mV steps on a sphere between 0.05 and 0.25 V, with the equilibrium curve that Verbrugge et al. (2017) fitted to
-# graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and a step and its reverse differ by up to a factor
+# the step.** In simulated 10 mV steps on a sphere between 0.05 and 0.25 V, with the equilibrium curve (potential against lithium content) that
+# Verbrugge et al. (2017) fitted to graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and a step and its reverse differ by up to a factor
 # of 2.85. Dividing by a mean over the step of the thermodynamic factor, which is Fick's diffusivity over $D_0$ and follows from the curve,
-# returns $D_0$ within 5 % if the mean is weighted, the surface is at equilibrium and the curve is known exactly; an error of 1 mV in
+# returns $D_0$ within 5 % if the mean is weighted towards the end composition of the step, the surface is at equilibrium and the curve is known exactly; an error of 1 mV in
 # potential can already put it more than 30 % off. A slow surface reaction without any diffusion resistance gives the same two effects, so
 # they do not show that $D_0$ is constant.
 #
@@ -162,8 +162,8 @@ def say(text, **v):
 #   \left.\frac{\partial u}{\partial r}\right|_{0} = 0, \quad u(1,\tau) = u_{end}, \quad u(r,0) = u_{start}.$$
 #
 # This equation is not new. Baker and Verbrugge (2018, doi 10.1149/2.0771816jes) print it for spheres with a constant coefficient (Eq. 21,
-# p. A3954) and use it for slow voltammetry of a manganese oxide electrode. The MSMR example in the documentation of the battery
-# package PyBaMM (read 2026-12-23) solves it with the potential as the unknown.
+# p. A3954), rewrite it with the potential as the unknown (Eq. 24), and use it for slow voltammetry of a manganese oxide electrode. The MSMR example in the documentation of the battery
+# package PyBaMM (read 2026-12-23) also solves it in that form.
 #
 # **Reading a step.** $q$ is the fraction of the step's charge that has passed. A sphere with a constant diffusivity reaches $q$ at the Fourier number
 # $\theta(q)$ (Crank's series), so the experimenter reads $D_{app}/D_0 = \theta(q)/\tau(q)$. The page corrects one step with
