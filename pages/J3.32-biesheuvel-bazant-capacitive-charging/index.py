@@ -31,31 +31,28 @@
 # model of Biesheuvel and Bazant (2010), which follows the salt, a constant-salt model whose capacity grows with
 # voltage overestimates the charge after a voltage step by about 12 % <!-- claim: a_rule_all --> at most in the
 # cases run here, as long as the charged pore walls hold in the end less than a third as much salt as the pores
-# did at the start.** The authors expect constant salt at small voltages or early times: in their example with
-# `10 mM` salt the rule means less than about 0.08 <!-- claim: rule_v --> V between the electrode and the
-# solution. At the `0.26 V` of that example the constant-salt model is within `10 %` for the first 0.05
-# <!-- claim: early_10pct --> diffusion times but gives twice the charge after one, the time salt needs to diffuse
-# through the electrode. These are results of a model and not predictions for a real electrode: at `0.26 V` two
-# effects that the authors name and leave out, conduction along the pore walls and crowding of the ions, matter as
-# well.
+# did at the start.** In their example with `10 mM` salt that limit is reached at about 0.08
+# <!-- claim: rule_v --> V between the electrode and the solution. At the `0.26 V` of that example the
+# constant-salt model is within `10 %` for the first 0.05 <!-- claim: early_10pct --> diffusion times (the authors
+# expect constant salt at small voltages or early times) but gives twice the charge after one, the time salt needs
+# to diffuse through the electrode. These are results of a model and not predictions for a real electrode: at
+# `0.26 V` two effects that the authors name and leave out, conduction along the pore walls and crowding of the
+# ions, matter as well.
 #
 # The `0.26 V` of the paper breaks a condition that the paper sets itself, that the pore walls conduct much less
 # than the pore solution (p. 3): the wall conductance that is left out grows to 18 <!-- claim: m_wall_ratio -->
 # times that of the solution. Where the salt is lowest the Debye length is 0.58 <!-- claim: m_debye --> of the
-# pore thickness. The paper expects its thin-layer approximation to remain accurate "even approaching the pore
-# thickness" (p. 3), but in that run the co-ion content averaged over the pore comes out slightly negative, which
-# is impossible. The rule can also end outside the model: for `100 mM` salt in the same `25 nm` pores it allows
-# 121 <!-- claim: rule_mv100 --> mV, where the formula puts 11 <!-- claim: rule_wall_molar100 --> M of
-# counter-ions at the wall. And it is wider than the paper's own condition, Eq. 22, by which a similar group must
-# be much smaller than 1 at the scale of one pore: at the limit of the rule that group is 0.54
-# <!-- claim: eq22_e121 --> in the paper's example and 5.4 <!-- claim: eq22_e00121 --> for double layers a hundred
-# times thinner. The rule is for the capacity that grows with voltage; the final charge is then the same as in the
-# full model. The classical line with a fixed capacity gives half of the charge at `0.26 V` after one diffusion
-# time and, without a Stern layer, misses `10 %` of the final charge from 41 <!-- claim: fixed_10pct_mv --> mV on.
-# With conduction along the pore walls in the model the largest error in the cases run is 11.6 %
-# <!-- claim: b_rule_all -->, and at `0.26 V` after one diffusion time constant salt is 66 %
-# <!-- claim: d_growing_wall --> too high and the classical line -60 % <!-- claim: d_fixed_wall --> off. The group
-# behind the rule is the Dukhin number, printed by Bazant, Thornton and Ajdari (2004).
+# pore thickness. The paper assumes thin double layers, but says that the approximation remains accurate "even
+# approaching the pore thickness" (p. 3); in that run, however, the co-ion content averaged over the pore comes
+# out slightly negative, which is impossible. The rule can also end outside the model: for `100 mM` salt in the
+# same `25 nm` pores it allows 121 <!-- claim: rule_mv100 --> mV, where the formula puts 11
+# <!-- claim: rule_wall_molar100 --> M of counter-ions at the wall. And it is wider than the paper's own
+# condition, Eq. 22, by which a similar group must be much smaller than 1 at the scale of one pore: at the limit
+# of the rule that group is 0.54 <!-- claim: eq22_e121 --> in the paper's example and 5.4
+# <!-- claim: eq22_e00121 --> for double layers a hundred times thinner. The rule is for the capacity that grows
+# with voltage; the final charge is then the same as in the full model. The classical line with a fixed capacity
+# and the runs with conduction along the pore walls are compared below. The group behind the rule is the Dukhin
+# number, printed by Bazant, Thornton and Ajdari (2004).
 #
 # Four terms, in words. The **double layer** is the thin film of ions that gathers at a charged pore wall and
 # balances the charge of the solid. It attracts more ions of one sign than it repels of the other, so it also
@@ -144,7 +141,7 @@ def say(text, **v):
 #
 # The paper itself names two conditions for constant salt: "small voltages and/or early times" (p. 1, also pp. 6
 # and 9) and, from the scalings in Eq. 22, "highly concentrated electrolytes (very thin double layers) and/or
-# small voltages" (p. 7). The runs show the effect of time: at `0.26 V` Eq. 21 is 2 % <!-- claim: early_t001 -->
+# small voltages" (p. 7). The paper puts early times at $t=O(\epsilon)$ (p. 6); here $\epsilon$ is 0.121. The runs show the effect of time: at `0.26 V` Eq. 21 is 2 % <!-- claim: early_t001 -->
 # too high after `0.01` diffusion times, `10 %` after 0.05 <!-- claim: early_10pct --> (with wall conduction after
 # 0.09 <!-- claim: early_10pct_wall -->) and 18 % <!-- claim: early_t01 --> after `0.1`. The condition that the
 # uptake be small against the salt in the solution is that of Bazant, Thornton and Ajdari (2004, Eq. 127), for
@@ -199,7 +196,8 @@ def say(text, **v):
 # it as Eq. 127 (p. 19), $\alpha_s=(4\lambda_D/L)\sinh^2(ze\zeta_0/4kT)\ll1$, and note that it is the Dukhin number
 # of their Eq. 8 without electro-osmosis: the conductivity of the double layers over that of the solution. Their $L$
 # is half the gap between two flat electrodes, the solution volume per electrode area; $h_p$ is the same quantity
-# for a pore. The criterion that Biesheuvel and Bazant print, Eq. 22, is
+# for a pore. The criterion that Biesheuvel and Bazant print, Eq. 22, has $\sqrt{\epsilon/(\pi c)}$; at the initial
+# concentration, $c=1$, it is
 #
 # $$\alpha_d = 4\sqrt{\epsilon/\pi}\,\sinh^2(D/4) = \alpha_s/\sqrt{\pi\epsilon} \ll 1,$$
 #
@@ -500,7 +498,7 @@ WR, COION, CMW = FULL["wall_ratio"].max(), FULL["coion"].min(), CHECK_W["wall_cm
 DEB = 0.121 / np.sqrt(CMIN)
 say("**This case breaks a condition of the paper, that the walls conduct much less than the pore solution (p. 3), so its numbers are results of the model.** In the run the wall conductance that is left out grows to <<wr:.0f>> times "
     "that of the pore solution (mean over the electrode at $t$ = 1: <<wm:.0f>>). The lowest concentration is <<c:.3f>>; there the Debye length is <<d:.2f>> of the pore thickness, a range in which "
-    "the paper still expects its approximation to be accurate (p. 3), but the co-ion content averaged over the pore, which cannot be negative, comes out as <<n:.4f>>. At the end the concentration at the wall would be <<cw:.0f>> M, "
+    "the paper says that its approximation remains accurate (p. 3), but the co-ion content averaged over the pore, which cannot be negative, comes out as <<n:.4f>>. At the end the concentration at the wall would be <<cw:.0f>> M, "
     "far above what fits. At the voltage where the error is 10 % the same formula gives <<cx:.2f>> M. With wall conduction the salt falls less, to <<x:.3f>>, above the "
     "value of <<f:.3f>> at which the page would stop the run.",
     wr=WR, wm=M.at(FULL["t"], FULL["wall_mean"], 1.0)[0], c=CMIN, d=DEB, n=COION, cw=0.01 * np.exp(10), cx=0.01 * np.exp(TH[0.121]["V"]), x=CMW, f=M.wall_floor(0.121))
@@ -981,13 +979,13 @@ print("- : eps outside the range computed here, 0.00121 to 0.121")
 # %% [markdown]
 # - **Look at the concentration at the wall as well.** Where it comes out at several mol per litre or more, ions no longer fit as the
 #   dilute theory assumes, and the voltage in the table is a limit of the model and not of the electrode.
-# - **Compare with the paper's own condition, Eq. 22.** It asks that
+# - **Compare with the paper's own condition, Eq. 22.** It asks that, at the initial concentration,
 #   $4\sqrt{\epsilon/\pi}\,\sinh^2(D/4)=\alpha_s/\sqrt{\pi\epsilon}$ be much smaller than 1 at the scale of one pore. At
 #   the limit of the rule it is 0.54 <!-- claim: eq22_e121 --> at $\epsilon$ = 0.121, 1.7 <!-- claim: eq22_e0121 --> at
 #   0.0121 and 5.4 <!-- claim: eq22_e00121 --> at 0.00121: the rule allows voltages that this condition excludes, most
 #   of all for thin double layers. The model here averages over the pore and cannot tell which of the two holds in a real pore.
 # - **`voltage_limit` does not check the range.** For pores about as narrow as the Debye length use another double-layer
-#   model, as Shocron and Suss (2017, p. 4) do for micropores.
+#   model, as Shocron and Suss (2017, p. 3) do for micropores.
 # - **The rule is for a voltage step, blocking electrodes and the charge.** The range of the runs is printed below.
 # - **At higher voltage** use `Electrode(Case(...))`, and run it with `wall=True` as well: if the two answers differ,
 #   wall conduction decides, and this model does not settle it. There is an upper end: at a strongly charged wall the
