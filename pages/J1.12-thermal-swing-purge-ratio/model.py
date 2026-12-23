@@ -217,7 +217,8 @@ def _repeat(psi, xa, ta, lam, xd, td, lamd, G, phi_purge, theta, film, tol, cap)
 class Bed:
     """One operating condition and rate law for the second route.
 
-    kf multiplies k in both steps, kd in the purge step only. film replaces the linear driving force
+    kf multiplies k in both steps, kd in the purge step only. qs is q_s(Td)/q_s(Ta) (the book: 1); gam then stands
+    for the affinity alone, so that B stays b(Td)/b(Ta). film replaces the linear driving force
     k (q* - q) by film control, k' (c - c*(q)). theta selects the scheme (see ``_step``).
     """
 
@@ -227,6 +228,7 @@ class Bed:
     gam: float = 1.0
     kf: float = 1.0
     kd: float = 1.0
+    qs: float = 1.0
     film: bool = False
     phi_purge: float = 0.0
     crit: float = CRIT
@@ -242,7 +244,7 @@ class Bed:
         psi = np.zeros(n + 1) if psi is None else psi
         k, kd = self.kf, self.kf * self.kd
         psi_d, psi_a, out_a, out_d, count = _repeat(psi, k * self.xi, k * self.tauc, self.lam, kd * self.xi / R,
-                                                    kd * self.tauc, self.gam * self.lam, self.gam, self.phi_purge,
+                                                    kd * self.tauc, self.gam * self.lam, self.qs * self.gam, self.phi_purge,
                                                     self.theta, self.film, self.tol, 20000)
         if count < 0:
             raise RuntimeError(f"no cyclic steady state: {self}, R = {R}")

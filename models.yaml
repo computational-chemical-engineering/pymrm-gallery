@@ -7970,9 +7970,10 @@ models:
       The two-bed thermal-swing cycle of Ruthven's 1984 book (Langmuir isotherm, linear rate, clean countercurrent
       purge; after Chao's 1981 thesis), solved in pymrm as one periodic space-time problem that returns the cyclic
       steady state and the purge ratio together. In the printed model a temperature swing multiplies the purge ratio by
-      b(Td)/b(Ta) and leaves the best bed length where it was. For any rate law the same ratio is a floor set by the mass
-      balance. The thermal-swing curves that the book draws from Chao's data lie below this floor in long beds; the cause is
-      not established.
+      b(Td)/b(Ta) and leaves the best bed length where it was. With that isotherm (one capacity at both temperatures)
+      the same ratio, times the fraction of the feed held back, is a floor for any rate law, set by the mass balance. The three
+      thermal-swing curves that the book draws from Chao's data go below this floor, one of them within the rounding of its labels;
+      the cause is not established.
     section: J
     status: planned
     tier: T1

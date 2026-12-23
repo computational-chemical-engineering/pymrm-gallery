@@ -23,7 +23,8 @@ reference:
   doi: null
   note: >
     Read from the page images (book page = PDF page - 30): Eqs. 11.1-11.4 and the groups (pp. 347-348), Figs. 11.6-11.8
-    (pp. 349-351), Eq. 8.15 (p. 228), and the remarks on purge volume (pp. 343, 387, 388). A book of 1984 without a DOI. No PDF
+    (pp. 349-351), Eq. 8.15 (p. 228), the remarks on purge volume (pp. 343, 353, 387, 388), Eq. 12.24 (p. 389), and
+    Fig. 11.12b with the heat balance (pp. 355-357). A book of 1984 without a DOI. No PDF
     and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -35,7 +36,7 @@ origin_not_consulted:
       Figs. 11.6-11.8 from Chao or from data presented by Chao.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 120
+runtime_seconds: 127
 datasets:
   - ruthven-1984-fig11-6.csv
   - ruthven-1984-fig11-7.csv
@@ -50,14 +51,16 @@ validation:
 
 adds: >
   pymrm returns the repeating cycle and the purge ratio at a set breakthrough from one newton solve with an exact Jacobian and
-  bounds. The scaling of the purge with b(Td)/b(Ta) and the floor are pencil and paper.
+  bounds. The scaling of the purge with b(Td)/b(Ta) and the floor are pencil and paper. The book prints the same ratio as the limit of a
+  countercurrent unit with straight equilibrium lines (Eq. 12.24); the page carries it over to the cyclic bed with a Langmuir isotherm and adds
+  the leak.
 
 agreement: >
-  The printed equations and the drawn curves do not agree. The thermal-swing curves lie below the mass-balance floor of the printed
-  equations in long beds, and the isothermal curves are not redrawn either. The best bed length hardly moves with temperature in both. The
+  The printed equations and the drawn curves do not agree. The three thermal-swing curves go below the mass-balance floor of the printed
+  equations, also at their best bed length (one of them within the rounding of its labels), and the isothermal curves are not redrawn either. The best bed length hardly moves with temperature in both. The
   values are printed on the page and checked by CI.
 
 caveats: >
   The breakthrough concentration (phi = 0.01) is CHOSEN; the book prints none. The verdicts on the figures rest on digitised points of
-  calculated curves. The model has isothermal steps, no heating or cooling time and negligible gas hold-up, so its numbers are
+  calculated curves. The model has isothermal steps, no heating or cooling time, no heat balance, one capacity at both temperatures and negligible gas hold-up, so its numbers are
   not design numbers. The cause of the disagreement is not established.

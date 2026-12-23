@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Purge of a thermal-swing adsorber: what the temperature does in Ruthven's two-bed model"
-# description: "In Ruthven's printed two-bed model, heating the purge multiplies the purge ratio by b(Td)/b(Ta) and leaves the best bed length where it was; the thermal-swing curves drawn in the book lie, in long beds, lower than the mass balance of the printed equations allows."
+# description: "In Ruthven's printed two-bed model, heating the purge multiplies the purge ratio by b(Td)/b(Ta) and leaves the best bed length where it was; the thermal-swing curves drawn in the book go below the floor that the mass balance of the printed equations sets."
 # categories: [sec:J, struct:S4, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-23
 # ---
@@ -26,10 +26,18 @@
 #
 # **Catalog ID:** `J1.12` · **Structures:** `S4`, `S7` · **Tier:** T1
 #
-# Two beds take turns: one cleans the feed while a hot purge gas, flowing the other way, cleans the other. How
-# much purge does a hotter bed save? Ruthven's book (1984, section 11.2) prints a model for this and draws the
-# answer from J. Chao's thesis data. This page solves the printed model, derives its answer exactly, and compares both
-# with the drawn curves. The message, with its numbers, opens the Results.
+# **In the two-bed model printed in Ruthven's book (1984), heating the purge gas lowers the purge volume that just prevents
+# breakthrough in proportion to the adsorption affinity, $b(T_d)/b(T_a)$, at every bed length and cycle time.** This needs a
+# Langmuir isotherm with the same capacity at both temperatures, one linear rate constant, a clean countercurrent purge,
+# isothermal steps and negligible gas hold-up, and it leaves out the heat that the purge must bring. For any rate law that
+# drives the bed towards equilibrium, the mass balance makes the same ratio, times the fraction of the feed that is held back,
+# a floor for the purge. **The three hot-purge curves that the book draws from J. Chao's data go below this floor, by up to
+# 1.3 <!-- claim: c5_factor_a -->, 2.8 <!-- claim: c5_factor_b --> and 1.9 <!-- claim: c5_factor_c --> times (digitised from Fig. 11.8);
+# the first lies within the rounding of its labels.** The book's isothermal curves do not follow the printed equations either,
+# and the cause is not established.
+#
+# Two beds take turns: one cleans the feed while the purge gas, flowing the other way, cleans the other.
+# Volumes are each at their own temperature; $T_a$ is the adsorption and $T_d$ the purge temperature. Chao's thesis was not available.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -160,10 +168,10 @@ for lam_, tc_, gam_ in M.THERMAL:
 # The book has no table of results. Its Figs. 11.6 to 11.8 were digitised (tier 6). **They are calculated curves, not
 # measurements**: Fig. 11.6 is "From Chao", Figs. 11.7 and 11.8 are "Calculated from data presented by Chao". Reading errors:
 # 0.02 in $v_d/v_a$ (Fig. 11.7); 0.0006 in the ordinate of Fig. 11.8, 0.01 on its upper scale ($\lambda_a$ 0.8, $\gamma$ 0.5).
-# Since the ordinate of Fig. 11.8 is $v_a/(\xi_a v_d)$, it gives $v_d/v_a$ a second time. Fig. 11.5 is a sketch without numbers; the driers of
-# Figs. 11.10 to 11.13 are adiabatic. Neither is used.
+# Since the ordinate of Fig. 11.8 is $v_a/(\xi_a v_d)$, it gives $v_d/v_a$ a second time. Fig. 11.5 is a sketch without numbers and is not used; the driers of
+# Figs. 11.10 to 11.13 are adiabatic (Fig. 11.12b: see Reuse).
 # The caption of Fig. 11.8 prints $\lambda_d=0.2$ where the panel prints $\lambda_a=0.2$.
-# The check values come from two scripts that share no code with this page.
+# The check values come from three scripts that share no code with this page.
 
 # %%
 FILES = [f"ruthven-1984-fig11-{i}.csv" for i in (6, 7, 8)]
@@ -284,6 +292,23 @@ def study_laws(k_hot=10.0, film_k_hot=1.0, floor=M.affinity_ratio, show=False):
                 film_lo=min(ratio["film"]), film_hi=max(ratio["film"]))
 
 
+CAPACITY = {}
+
+
+def study_capacity(qs=0.9, sigma=0.9, show=False):
+    """The floor when q_s(Td)/q_s(Ta) = qs: R/(1 - leak) over B and over B(sigma - lambda_a)/(1 - lambda_a), at a condition off the figures (60 intervals)."""
+    lam, B = 0.6, float(np.exp(-40e3 / 8.314 * (1 / 298 - 1 / 340)))       # b from a heat of adsorption of 40 kJ/mol, 298 and 340 K
+    if qs not in CAPACITY:
+        CAPACITY[qs] = M.Bed(60.0, 6.0, lam, B / (1 - lam + lam * B), qs=qs).root(60)
+    r, q = CAPACITY[qs]
+    over = r / (B * (1 - q["leak"]))
+    out = dict(cap_over_B=over, cap_over_low=over * (1 - lam) / (sigma - lam))
+    if show:
+        print(f"  lambda_a {lam} xi  60  printed, q_s x {qs}, B {B:.4f}:  R {r:.4f}   R/(B(1 - leak)) {over:.3f}   "
+              f"R/(B(sigma - lambda_a)/(1 - lambda_a)(1 - leak)) {out['cap_over_low']:.3f}")
+    return out
+
+
 def study_best(k_hot=1.0):
     """C6b: best bed length and 1/(xi R) there for gam 1, 0.8, 0.5 (lambda_a 0.8, tau_c 7.5)."""
     q = [BEST_T] + [M.best_length(replace(T, gam=g, kd=k_hot), 14, 23) for g in (0.8, 0.5)]
@@ -353,6 +378,7 @@ def study_drawn(dgam=0.0, floor_test=M.THERMAL, gain=None, ordinate=None, rivals
         out[f"gain_raw_{t}"] = top[2] / iso[2] if gain is None else gain(k)
         out[f"model_gain_{t}"] = 1 / Bk[k]
         out[f"xi_drawn_{t}"] = top[0]
+        out[f"best_over_B_{t}"] = 1 / (top[0] * top[1] * Bk[k])      # drawn vd/va at the drawn best length over B
         cold = [d.ratio(f, (k[0], k[1], 1.0), M.SAMPLE[k]) for f in (7, 8)]
         hot[k] = [np.nanmedian((d.ratio(f, k, M.SAMPLE[k]) if ordinate is None else ordinate(c, k)) / c) for f, c in zip((7, 8), cold)]
         out[f"hot7_{t}"], out[f"hot8_{t}"] = hot[k]
@@ -362,6 +388,8 @@ def study_drawn(dgam=0.0, floor_test=M.THERMAL, gain=None, ordinate=None, rivals
     out["c6_margin_raw"] = min(out[f"gain_raw_{t}"] * Bk[k] ** 1.5 for t, k in zip(TAG, M.THERMAL))
     corner = {k: min(M.affinity_ratio(k[0] + a, k[2] + b) for a in (-0.05, 0.05) for b in (-0.05, 0.05)) for k in M.THERMAL}
     out["c5_corner_05"] = max(d.lowest(f, k, True) / corner[k] for k in M.THERMAL[1:] for f in (7, 8))
+    single = min(M.affinity_ratio(0.8 + a, 0.8 + b) for a, b in ((-0.05, 0), (0.05, 0), (0, -0.05), (0, 0.05)))
+    out["c5_single_08"] = max(d.lowest(f, M.THERMAL[0], True) for f in (7, 8)) / single
     out["c5_corner_08"] = min(d.lowest(f, M.THERMAL[0]) for f in (7, 8)) / corner[M.THERMAL[0]]
     m = [d.exponent(f, k, ordinate) for k in M.THERMAL for f in (7, 8)]
     if dgam:
@@ -385,10 +413,10 @@ def study_drawn(dgam=0.0, floor_test=M.THERMAL, gain=None, ordinate=None, rivals
         miss.append(np.max((v[:, None] / drawn)[ok]))
         clear.append(np.min(np.array([d.lowest(8, k) for k in M.THERMAL])[ok] / v[ok]))
     out["rival_miss"], out["rival_clear"] = min(miss), max(clear)
-    qs = []                                                         # qs(Td)/qs(Ta) that would lower the floor to B^2
+    qs = []                                                         # qs(Td)/qs(Ta) that lowers the floor to the lowest drawn point
     for k in M.THERMAL:
         ld = k[0] * (k[2] + dgam)
-        qs.append(k[0] * (1 + Bk[k] ** 2 * (1 - ld) / ld))
+        qs.append(k[0] * (1 + d.lowest(8, k) * (1 - ld) / ld))
     out.update({f"qs_{t}": q for t, q in zip(TAG, qs)})
     return out
 
@@ -414,6 +442,33 @@ def study_book(kf=1.0):
     return out
 
 
+CRITS = (0.2, 0.1, 0.05, 0.01, 0.002, 0.001)          # CHOSEN: breakthrough criteria tried besides 0.01
+LEAK_AT = ((0.8, 15.0), (0.8, 19.0), (0.2, 30.0), (0.2, 70.0))          # (lambda_a, xi_a) at tau_c 7.5
+
+
+def study_criterion(crits=CRITS, high=0.2, kf=1.0):
+    """Drawn isothermal curves over the model for other criteria (60 intervals), and the mean leak at the highest one."""
+    d, k = M.DrawnCurves(FIG7, FIG8), (0.2, 15.0, 1.0)
+    q = [float(d.ratio(f, k, np.array([60.0]))[0]) / M.Bed(60.0, 15.0, 0.2, crit=c, kf=kf).root(60)[0] for c in crits for f in (7, 8)]
+    k, r, g = (0.8, 7.5, 1.0), [], None
+    for x in M.SAMPLE[k][::-1]:
+        g = M.Bed(float(x), 7.5, 0.8, crit=high, kf=kf).root(60, g)[0]
+        r.append(g)
+    p = np.concatenate([d.ratio(f, k, M.SAMPLE[k]) / np.array(r[::-1]) for f in (7, 8)])
+    leak = max(M.Bed(x, 7.5, lam, crit=high, kf=kf).root(60)[1]["leak"] for lam, x in LEAK_AT)
+    return dict(crit_lo=min(q), crit_hi=max(q), crit02_lo=np.nanmin(p), crit02_hi=np.nanmax(p), leak02_max=leak)
+
+
+# Fig. 11.12b (p. 355), 4A sieve at 1 atm: kg dry purge per kg dry air at 10, 40 and 75 % relative humidity, read by eye at 600 ppi
+EYE = {100: (1.48, 4.7, 8.6), 200: (0.39, 1.41, 2.5), 300: (0.20, 0.565, 1.05)}
+
+
+def study_drier(cold=100):
+    """Factor by which the purge of the adiabatic drier falls up to 300 degC (EYE READING, about 5 %)."""
+    q = [a / b for a, b in zip(EYE[cold], EYE[300])]
+    return dict(drier_lo=min(q), drier_hi=max(q))
+
+
 def study_product_purge(levels=(0.002, 0.005)):
     """R(gam)/(B R(1)) at T when the purge carries phi = level in all runs (60 and 120 intervals)."""
     out = {}
@@ -427,15 +482,15 @@ def study_product_purge(levels=(0.002, 0.005)):
 def study_cycles(tol=1e-10):
     """Cycles that route 2 needs from an empty bed at the purge ratio of the criterion (60 intervals)."""
     out = {}
-    for tag, bed in (("short", T), ("long", M.Bed(60.0, 15.0, 0.2))):
+    for tag, bed in (("short", T), ("long", M.Bed(40.0, 7.5, 0.8))):
         out[f"cycles_{tag}"] = replace(bed, tol=tol).cycle(bed.root(60)[0], 60)["cycles"]
     return out
 
 
 MODEL, A = {}, {}
-for name_, fun_ in (("similarity", study_similarity), ("routes", study_routes), ("order", study_order), ("laws", study_laws),
+for name_, fun_ in (("similarity", study_similarity), ("routes", study_routes), ("order", study_order), ("laws", study_laws), ("capacity", study_capacity),
                     ("best", study_best), ("cycle", study_cycle), ("limit", study_limit), ("drawn", study_drawn),
-                    ("book", study_book), ("product", study_product_purge),
+                    ("book", study_book), ("criterion", study_criterion), ("drier", study_drier), ("product", study_product_purge),
                     ("cycles", study_cycles)):
     _t = time.time()
     A.update(fun_())
@@ -444,23 +499,11 @@ DRAWN = M.DrawnCurves(FIG7, FIG8)
 
 # %% [markdown]
 # ## Results
-#
-# ### The message
 
 # %%
-MESSAGE = (
-    "**In Ruthven's printed two-bed model, heating the purge saves purge gas in proportion to the loss of affinity: with a Langmuir "
-    "isotherm of one saturation capacity, a linear driving force with one rate constant, a clean countercurrent purge, isothermal "
-    "steps and negligible gas hold-up, the purge ratio $v_d/v_a$ that just prevents breakthrough is $b(T_d)/b(T_a)$ times its value "
-    "without a swing, at every bed length and cycle time, and the best bed length does not move.** The same ratio, times the fraction of the feed "
-    "that is held back, is a floor for any rate law that drives the loading towards equilibrium: a smaller purge volume cannot carry away what the feed "
-    "brings. **The thermal-swing curves that the book draws from Chao's data go below this floor in long beds, by factors of "
-    "<<fa:.1f>>, <<fb:.1f>> and <<fc:.1f>> (Fig. 11.8, digitised), and at the best bed length they give <<ga:.1f>>, <<gb:.0f>> and <<gc:.1f>> times the "
-    "isothermal useful load per unit of purge, where the printed equations give <<ia:.2f>>, <<ib:.0f>> and <<ic:.2f>>.** The cause is not established; Chao's thesis was not available.")
-say(MESSAGE, fa=A["c5_factor_a"], fb=A["c5_factor_b"], fc=A["c5_factor_c"], ga=A["gain_a"], gb=A["gain_b"], gc=A["gain_c"],
-    ia=A["model_gain_a"], ib=A["model_gain_b"], ic=A["model_gain_c"])
-say("The three numbers belong to $(\\lambda_a,\\gamma)$ = (0.8, 0.8), (0.8, 0.5) and (0.2, 0.5) at $\\tau_c=7.5$. The limits and verdict rules below were "
-    "written with planning values already known; they are not blind tests.")
+say("The three thermal-swing curves of the book have $(\\lambda_a,\\gamma)$ = (0.8, 0.8), (0.8, 0.5) and (0.2, 0.5) at $\\tau_c=7.5$, which makes $B$ = "
+    "<<a:.3f>>, <<b:.3f>> and <<c:.3f>>. The limits and verdict rules below were written with planning values already known; they are not blind tests.",
+    **{t: M.affinity_ratio(k[0], k[2]) for t, k in zip(TAG, M.THERMAL)})
 
 # %% [markdown]
 # ### R1. The purge ratio scales with the affinity, and the best bed length stays
@@ -473,12 +516,14 @@ say("The three numbers belong to $(\\lambda_a,\\gamma)$ = (0.8, 0.8), (0.8, 0.5)
 #
 # The same steps work for any isotherm of the form $q^*=f(b(T)\,c)$ with one $q_s$, and for any rate that depends on $q^*(c)$ and $\bar q$
 # with one constant. They fail when the rate sees the fluid directly (film control), when $k$ or $q_s$ changes with
-# temperature, or when the purge carries adsorbate.
+# temperature, when the purge carries adsorbate, or when the gas held in the bed counts: with $\phi=\phi'/B$ its term in the purge
+# step keeps a factor $1/B$ that the isothermal problem does not have.
 
 # %%
 say("In pymrm at the condition of Fig. 11.6 the two sides agree to better than 1e-8 (here <<g:.0e>>). This is an identity of the discrete equations too: it tests the "
-    "algebra from the printed $\\gamma,\\lambda$ form to $B$, not the physics. Three rate laws on route 2:", g=A["c1_similarity"])
+    "algebra from the printed $\\gamma,\\lambda$ form to $B$, not the physics. Three rate laws on route 2, and a run in which $q_s$ too is lower when hot:", g=A["c1_similarity"])
 study_laws(show=True)
+study_capacity(show=True)
 say("With $k$ ten times larger in the hot step the purge ratio is <<a:.2f>> to <<b:.2f>> times $B\\,R(1)$, and under film control <<c:.2f>> to <<d:.2f>> times.",
     a=A["khot_lo"], b=A["khot_hi"], c=A["film_lo"], d=A["film_hi"])
 say("**The best bed length.** The book's objective is the useful load per unit of purge, $\\Delta\\bar\\psi\\,v_a/(\\tau_c v_d)=1/(\\xi_aR)$ (p. 351). At $\\lambda_a=0.8$, "
@@ -497,14 +542,20 @@ say("**The best bed length.** The book's objective is the useful load per unit o
 #
 # $$\frac{v_d}{v_a}\ \ge\ \frac{b(T_d)}{b(T_a)}\,(1-\text{leak}).$$
 #
-# It needs a clean purge, the isotherm at $T_d$, a loading nowhere above $q_0^a$, no part of the bed hotter than $T_d$, and equal step times. It does not need $\xi_a$, $\tau_c$, $k$ or
-# the rate law. The book has the ingredients in words: for the isothermal case "the volume of purge always exceeds the volume of feed"
+# It needs one $q_s$ at both temperatures, a clean purge, the isotherm at $T_d$, a loading nowhere above $q_0^a$, no part of the bed hotter than $T_d$, and equal step times. It does not need $\xi_a$, $\tau_c$, $k$ or
+# the rate law. If $q_s$ falls by a factor $\sigma=q_s(T_d)/q_s(T_a)$, replace $B$ by $B(\sigma-\lambda_a)/(1-\lambda_a)$: the floor is lower.
+#
+# The book has the ingredients: for the isothermal case "the volume of purge always exceeds the volume of feed"
 # (p. 387), and for the countercurrent analogue the purge effluent "has an upper limit" where "operating and equilibrium lines intersect" (p. 388).
-# This page puts the number $b(T_d)/b(T_a)$ on them. The boundary in `J1.11` is the pressure-swing counterpart, by actual volume.
+# For straight equilibrium lines it also prints the limit, $(y_E/y_F)_{max}=K_{ads}/K_{des}$ at infinite reflux (Eq. 12.24, p. 389), and for
+# adiabatic driers it estimates the purge per unit feed from the slope of an operating line (p. 353). This page carries that ratio over to
+# the cyclic bed with a Langmuir isotherm, and adds the leak. The boundary in `J1.11` is the pressure-swing counterpart, by actual volume.
 
 # %%
 _cond = ["(0.8, 0.8)", "(0.8, 0.5)", "(0.2, 0.5)"]
-say("In the model the floor holds for all three rate laws of the table above: the smallest $R/(B(1-\\text{leak}))$ is <<m:.2f>>.", m=down(A["c5b_floor"]))
+say("In the model the floor holds for all three rate laws of the table above: the smallest $R/(B(1-\\text{leak}))$ is <<m:.2f>>. "
+    "In the run with $\\sigma=0.9$ it is <<b:.2f>>, so $B$ is no floor there; against the lower floor $B(\\sigma-\\lambda_a)/(1-\\lambda_a)$ the same run gives <<l:.2f>>.",
+    m=down(A["c5b_floor"]), b=A["cap_over_B"], l=A["cap_over_low"])
 fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
 _col = {1.0: "k", 0.8: "tab:blue", 0.5: "tab:red"}
 for ax, lam_ in zip(axes, (0.8, 0.2)):
@@ -529,13 +580,11 @@ for t_, c_, k_ in zip(TAG, _cond, M.THERMAL):
     B_ = M.affinity_ratio(k_[0], k_[2])
     print(f"{c_:17s}  {DRAWN.lowest(7, k_) / B_:9.3f}   {1 / A[f'c5_factor_{t_}']:9.3f}     {100 * (1 - 1 / A[f'c5_factor_{t_}']):6.0f} %             {A[f'c5_from_{t_}']:.1f}")
 say("**All three thermal-swing curves go below the floor in both figures.** With the reading error added in full, the lowest point of each curve is at most "
-    "<<w:.2f>> of $B$ (limit CHOSEN: 0.9, a mean leak of 10 %). Such a leak does not fit \"just prevent breakthrough\" (p. 350). Rounding of the printed labels (half a unit in $\\lambda_a$ and $\\gamma$) does "
-    "not change this for the two $\\gamma=0.5$ curves (at most <<c5:.2f>> of the smallest $B$); it does for $\\gamma=0.8$, whose lowest point is <<c8:.2f>> times the smallest $B$ of its corners. "
-    "The factors in the message come from Fig. 11.8, because 0.02 is a large part of the lowest readings in Fig. 11.7.",
-    w=up(A["c5_worst"]), c5=up(A["c5_corner_05"]), c8=A["c5_corner_08"])
-say("**The gain at the best bed length.** From $\\gamma=1$ the maximum of Fig. 11.8 rises <<a:.2f>>, <<b:.1f>> and <<c:.2f>> times (parabola through the digitised points within 15 % of the top; "
-    "<<ra:.2f>>, <<rb:.1f>> and <<rc:.2f>> from the highest points themselves); the model gives $1/B$. Each gain exceeds $B^{-1.5}$, midway between the first power and the square.",
-    a=A["gain_a"], b=A["gain_b"], c=A["gain_c"], ra=A["gain_raw_a"], rb=A["gain_raw_b"], rc=A["gain_raw_c"])
+    "<<w:.2f>> of $B$ (limit CHOSEN: 0.9, a mean leak of 10 %). Such a leak does not fit \"just prevent breakthrough\" (p. 350). Rounding of the printed labels (half a unit in $\\lambda_a$ and $\\gamma$, both labels together) does "
+    "not change this for the two $\\gamma=0.5$ curves (at most <<c5:.2f>> of the smallest $B$); it does for $\\gamma=0.8$, whose lowest point is <<c8:.2f>> times the smallest $B$ of its corners. One label alone does not lift that curve: with the reading error added "
+    "its lowest points are at most <<c1:.2f>> times the smallest $B$ that one label gives. "
+    "The factors in the opening come from Fig. 11.8, because 0.02 is a large part of the lowest readings in Fig. 11.7.",
+    w=up(A["c5_worst"]), c5=up(A["c5_corner_05"]), c8=A["c5_corner_08"], c1=up(A["c5_single_08"]))
 say("Relative to the book's own isothermal curves the thermal-swing curves fall about as the square of $B$: the median exponent per curve is <<l:.2f>> to <<h:.2f>> at the CHOSEN "
     "abscissae and at least <<e:.2f>> over all digitised points, where the printed model has 1.", l=A["c4_lo"], h=A["c4_hi"], e=down(A["c4_all_lo"]))
 
@@ -554,14 +603,15 @@ _why = ["definition on p. 348, and the numbers", "definition on p. 348; negative
 for (n_, fun_), w_ in zip(FACTOR.items(), _why):
     _lines.append(f"| {n_} | " + " | ".join(_f(fun_(k[0], k[2])) for k in M.THERMAL) + f" | {w_} |")
 _lines += ["| purge volume counted at $T_a$ | " + " | ".join(f"needs $T_d/T_a$ = {A['c5_factor_' + t]:.2f}" for t in TAG) + " | only to reach the floor; plausibility (basis not printed) |",
-           "| $q_s$ falls with temperature | " + " | ".join(f"needs $q_s$ ratio {A['qs_' + t]:.2f}" for t in TAG) + " | for a floor of $B^2$; one $q_s$ is printed (11.3, p. 348) |",
+           "| $q_s$ falls with temperature | " + " | ".join(f"needs $q_s$ ratio {A['qs_' + t]:.3f}" for t in TAG) + " | only to reach the floor; one $q_s$ is printed (11.3, p. 348) |",
            "| another rate law | floor stays | floor stays | floor stays | the floor needs no rate law |",
            "| gas hold-up counted | floor stays | floor stays | floor stays | the cycle balance is the same, as long as no loading exceeds $q_0^a$ |",
            "| a leak | " + " | ".join(f"needs {100 * (1 - 1 / A['c5_factor_' + t]):.0f} %" for t in TAG) + " | \"just prevent breakthrough\", p. 350 |"]
 display(Markdown("\n".join(_lines)))
 say("Each of the four readings with a factor misses a drawn median ratio by at least <<m:.1f>> times, and leaves at least one curve of Fig. 11.8 at <<c:.2f>> times its own floor or lower. "
-    "Reading $\\gamma=q_0^d/q_0^a$ is the printed definition, since there is one $q_s$. The thermal-swing curves the book draws from Chao's data and the equations it prints do not agree; the cause is not established.",
-    m=down(A["rival_miss"], 1), c=up(A["rival_clear"]))
+    "Reading $\\gamma=q_0^d/q_0^a$ is the printed definition, since there is one $q_s$. The thermal-swing curves the book draws from Chao's data and the equations it prints do not agree; the cause is not established. "
+    "For the curve with $\\gamma=0.8$ little is needed: a capacity <<q:.1f>> % lower when hot removes the finding.",
+    q=100 * (1 - A["qs_a"]), m=down(A["rival_miss"], 1), c=up(A["rival_clear"]))
 
 # %% [markdown]
 # ### R3. Is the page's model the book's?
@@ -578,6 +628,17 @@ say("Drawn (digitised) over computed $v_d/v_a$ at the CHOSEN abscissae, criterio
     "At the printed conditions of Fig. 11.6 the model ends the feed step with $\\phi=$ <<p:.2f>> at the outlet and a loading of <<q:.2f>> at $x=$ <<x:.2f>>, where the drawn steady curve reads <<d:.2f>>. "
     "So the printed equations do not redraw the isothermal curves either. Cause not established. The comparison above between thermal and isothermal curves uses the book's own curves on both sides, and the floor uses none of them.",
     g=100 * A["gap_7_8"], g2=up(100 * A["gap_7_8_second"], 0), p=A["fig6_model_phi"], q=A["fig6_model_psi"], x=A["fig6_x"], d=A["fig6_psi"])
+say("**The criterion.** None of six values of $\\phi$ from <<c0:g>> to <<c1:g>> repairs this. At $\\phi=0.2$ the drawn curves for $\\lambda_a=0.8$, $\\tau_c=7.5$ are <<a:.2f>> to <<b:.2f>> times the computed one, but at "
+    "$\\xi_a=60$, $\\lambda_a=0.2$, $\\tau_c=15$ the drawn purge stays <<l:.1f>> to <<h:.1f>> times the computed one for all six. The floor verdict does not rest on the criterion: at $\\phi=0.2$ the mean leak in the "
+    "model is at most <<k:.0f>> % at the four conditions tested ($\\tau_c=7.5$; $\\lambda_a=0.8$ with $\\xi_a$ 15 and 19, $\\lambda_a=0.2$ with $\\xi_a$ 30 and 70), while the lowest points of the three thermal-swing curves need "
+    "<<n0:.0f>>, <<n1:.0f>> and <<n2:.0f>> %.",
+    c0=min(CRITS), c1=max(CRITS), a=A["crit02_lo"], b=A["crit02_hi"], l=A["crit_lo"], h=A["crit_hi"], k=up(100 * A["leak02_max"], 0),
+    **{f"n{i}": 100 * (1 - 1 / A["c5_factor_" + t]) for i, t in enumerate(TAG)})
+say("**The savings at the best bed length.** From $\\gamma=1$ the maximum of Fig. 11.8, the useful load per unit of purge, rises <<a:.1f>>, <<b:.0f>> and <<c:.1f>> times (parabola through the digitised points within 15 % of the top; "
+    "<<ra:.2f>>, <<rb:.1f>> and <<rc:.2f>> from the highest points themselves), where the printed equations give $1/B$ = <<ia:.2f>>, <<ib:.0f>> and <<ic:.2f>>. Each gain exceeds $B^{-1.5}$, midway between the first power and the square. "
+    "The curves are below the floor there too: at its own best length the drawn $v_d/v_a$ is <<oa:.2f>>, <<ob:.2f>> and <<oc:.2f>> times $B$.",
+    a=A["gain_a"], b=A["gain_b"], c=A["gain_c"], ra=A["gain_raw_a"], rb=A["gain_raw_b"], rc=A["gain_raw_c"],
+    ia=A["model_gain_a"], ib=A["model_gain_b"], ic=A["model_gain_c"], oa=A["best_over_B_a"], ob=A["best_over_B_b"], oc=A["best_over_B_c"])
 
 # %% [markdown]
 # ### R4. Fast exchange: the purge ratio in closed form, and why a best bed length exists
@@ -614,7 +675,7 @@ say("- **Two routes.** The largest gap is <<g:.1e>> (limit 1e-2). The routes sha
     "- **Identity (holds by construction).** The balance $1-\\text{leak}=R\\,\\overline{\\phi}_{purge\\ out}$, net of what enters with the purge, closes to less than 1e-9 in the pymrm solutions (here <<c:.0e>>).",
     g=A["c2_route_gap"], o=A["c3_order"], r=A["R_T"], q=A["c7_gap"], b=A["c9_gap"], l=A["c8_lo"], h=A["c8_hi"], c=_bal)
 print(f"newton iterations per solve: {min(_nit)} to {max(_nit)}; cycles of route 2 from an empty bed to a profile that "
-      f"returns within 1e-10: {A['cycles_short']} (xi_a 15, lambda_a 0.8, tau_c 7.5) and {A['cycles_long']} (60, 0.2, 15)")
+      f"returns within 1e-10: {A['cycles_short']} (xi_a 15, lambda_a 0.8, tau_c 7.5) and {A['cycles_long']} (40, 0.8, 7.5)")
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
 _q = fv(100, 15.0, 7.5, 0.8, 1.0)
@@ -640,7 +701,8 @@ plt.show()
 # ### Claims and break table
 #
 # Each claim is registered with its check. The break table injects one defect or one competing reading at a time and shows which claims
-# fail. The tests of the message that could have failed are `c5_worst`, `c5b_floor` and `c6_margin`; `c1_similarity` and `c6b_spread` are consequences of the algebra.
+# fail. The tests of the message that could have failed are `c5_worst` and `c6_margin`; `c1_similarity`, `c6b_spread` and
+# `c5b_floor` follow from the algebra and the cycle balance and test the derivation and the code.
 
 # %%
 CH = "chosen"
@@ -653,6 +715,9 @@ SPEC = {
     "c5_worst": ("bound", dict(max=0.9, basis=CH, note="DIGITISED; lowest vd/va plus reading error over B, worst of 6; a 10 % leak")),
     "c5_corner_05": ("bound", dict(max=1.0, basis=CH, note="DIGITISED; gamma 0.5 curves against the smallest B of the label corners")),
     "c5_corner_08": ("bound", dict(min=1.0, basis=CH, note="DIGITISED; gamma 0.8 curve: rounding of the labels can lift it over the floor")),
+    "c5_single_08": ("bound", dict(max=1.0, basis=CH, note="DIGITISED; gamma 0.8 curve plus reading error over the smallest B with one label moved")),
+    "cap_over_B": ("bound", dict(max=1.0, basis="theory", note="q_s 10 % lower when hot: B is no floor")),
+    "cap_over_low": ("bound", dict(min=1.0, basis="theory", note="the same run against B(sigma - lambda_a)/(1 - lambda_a)")),
     "c5b_floor": ("bound", dict(min=1.0, basis="theory", note="R/(B(1 - leak)), three rate laws, 18 runs")),
     "c6_margin": ("bound", dict(min=1.0, basis=CH, note="DIGITISED; gain over B^-1.5, smallest of 3")),
     "c6_margin_raw": ("bound", dict(min=1.0, basis=CH, note="DIGITISED; the same from the highest points")),
@@ -665,7 +730,7 @@ SPEC = {
     "rival_miss": ("bound", dict(min=1.5, basis=CH, note="DIGITISED; worst miss of the best of four readings")),
     "rival_clear": ("bound", dict(max=0.9, basis=CH, note="DIGITISED; lowest vd/va of Fig. 11.8 over the reading's own floor")),
 }
-_rtol = {**{k: 1e-3 for k in A if k.startswith(("book", "fig6_model", "khot", "film", "product", "obj_best", "cycle_obj"))},
+_rtol = {**{k: 1e-3 for k in A if k.startswith(("book", "fig6_model", "khot", "film", "product", "crit", "leak02", "obj_best", "cycle_obj"))},
          **{k: 2e-3 for k in A if k.startswith(("xi_best", "cycle_xi"))}, "R_T": 1e-4, "cycles_short": 0.03, "cycles_long": 0.03}
 _skip = {"c5_factor_lo", "obj_best_1", "fig6_x", "fig6_psi"}       # the first two repeat a claim, the others are rows of the CSV
 for name_, v_ in A.items():
@@ -675,6 +740,8 @@ for name_, v_ in A.items():
     elif name_ not in _skip:
         claims.value(name_, v_, rtol=_rtol.get(name_, 1e-6))
 claims.bound("balance_identity", _bal, max=1e-9, basis="identity", structural=True, note="holds in the discrete equations for any inputs")
+for text_, name_ in (("1.3", "c5_factor_a"), ("2.8", "c5_factor_b"), ("1.9", "c5_factor_c")):     # the numbers of the opening
+    claims.says(text_, name_)
 
 _T1 = [(15.0, 7.5, 0.8, 1.0)]
 ROWS = [
@@ -687,6 +754,8 @@ ROWS = [
     ("floor computed with gamma instead of B", lambda: study_laws(floor=lambda l, g: g)),
     ("k 5 instead of 10 times larger when hot", lambda: study_laws(k_hot=5.0)),
     ("film coefficient twice as large when hot", lambda: study_laws(film_k_hot=2.0)),
+    ("q_s not lowered in the run with a lower q_s", lambda: study_capacity(qs=1.0)),
+    ("lower floor computed without the ratio of q_s", lambda: study_capacity(sigma=1.0)),
     ("best bed length with k ten times larger when hot", lambda: study_best(k_hot=10.0)),
     ("objective without its division by tau_c", lambda: study_cycle(divide=False)),
     ("best bed lengths with k 1.2 times larger", lambda: study_cycle(kf=1.2)),
@@ -702,6 +771,9 @@ ROWS = [
     ("parabola through the points within 40 %", lambda: study_drawn(window=0.4)),
     ("a reading with the factor B^2", lambda: study_drawn(rivals={**FACTOR, "B^2": lambda l, g: M.affinity_ratio(l, g) ** 2})),
     ("k 1.4 times larger in both steps", lambda: study_book(kf=1.4)),
+    ("k 1.4 times larger in the runs with other criteria", lambda: study_criterion(kf=1.4)),
+    ("sensitivity: criteria 0.005 to 0.1, highest 0.1", lambda: study_criterion((0.1, 0.05, 0.02, 0.01, 0.005), 0.1)),
+    ("the 200 degC curve of the drier read as the 100 degC one", lambda: study_drier(200)),
     ("purge with phi = 0.003 and 0.006 instead of 0.002 and 0.005", lambda: study_product_purge((0.003, 0.006))),
     ("cycles stopped when the profile returns within 1e-6", lambda: study_cycles(tol=1e-6)),
 ]
@@ -725,17 +797,26 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # The similarity and the floor are pencil and paper, not pymrm. pymrm supplies the transport operators along the bed and along $\tau$, `newton` with bounds and
 # an exact Jacobian, and the checks. What this adds to the book is one solve that returns the repeating cycle and the purge ratio together.
-# No cycling is needed, which helps in long beds: route 2, started from an empty bed, needs more cycles the longer the bed (two counts are printed under Validation).
+
+# %%
+say("No cycling is needed. Route 2, started from an empty bed, needs <<s>> cycles at $\\xi_a=15$ and <<l>> at $\\xi_a=40$ ($\\lambda_a=0.8$, $\\tau_c=7.5$). "
+    "These are counts of cycles, not computing times.", s=A["cycles_short"], l=A["cycles_long"])
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Scale the purge with the affinity.** Take $b(T)$ from your own isotherm. If it has the form $q^*=f(b(T)\,c)$ with one capacity and the rate is a linear driving force with
 #   one $k$, the purge ratio at $T_d$ is $b(T_d)/b(T_a)$ times the isothermal one at equal bed, feed and step times. Do not read it from the $\gamma<1$ curves of Figs. 11.7 and 11.8.
-# - **A quick lower bound:** purge volume at least feed volume times $b(T_d)/b(T_a)$ times the fraction removed, each volume at the temperature of its own step. In moles, at equal pressure, multiply by $T_a/T_d$ as well.
-# - **Where the scaling stops:** a $q_s$ or $k$ that changes with temperature, film control (R1), and the time to heat and cool the bed, which the model leaves out. The bound stays for another rate law, not for another $q_s$.
+#   Here $b$ is per unit concentration. For $b_p$ per unit partial pressure, $b(T_d)/b(T_a) = [b_p(T_d)/b_p(T_a)]\,T_d/T_a$; the purge ratio in moles at
+#   equal pressure then scales with $b_p(T_d)/b_p(T_a)$ alone.
+# - **A quick lower bound, for one $q_s$ and a clean purge:** purge volume at least feed volume times $b(T_d)/b(T_a)$ times the fraction removed, each volume at the temperature of its own step. In moles, at equal pressure, multiply by $T_a/T_d$ as well.
+#   For any other isotherm use $c_0/c^*$ in place of $b(T_d)/b(T_a)$, with $c^*$ the concentration in equilibrium at $T_d$ with the loading $q_0^a$.
 
 # %%
+say("- **Where the scaling stops:** a $q_s$ or $k$ that changes with temperature, film control and gas hold-up (R1), and heat, which the model leaves out. The purge must also heat the bed: at atmospheric pressure the cycle is "
+    "\"commonly thermally limited\" and the smallest purge \"may then be determined by the heat balance\" (p. 357). In Fig. 11.12b (p. 355, adiabatic equilibrium theory, heat balance included) the purge for water on 4A sieve at 1 atm falls <<l:.0f>> to <<h:.0f>> times "
+    "from 100 to 300 °C (this page's eye reading at 10, 40 and 75 % relative humidity, error about 5 %). The purge must meet both demands. The bound stays for another rate law; for a $q_s$ that is lower at $T_d$ it is the lower one of R2.",
+    l=A["drier_lo"], h=A["drier_hi"])
 say("- **Purge taken from the product** (\"common practice\", p. 343) changes little at the condition of Fig. 11.6: with $\\phi=0.002$ in the purge, $R(\\gamma)/(B\\,R(1))$ is "
     "<<a:.3f>> ($\\gamma=0.8$) and <<b:.3f>> (0.5); with $\\phi=0.005$, <<c:.3f>> and <<d:.3f>>.",
     a=A["product_lo_0.8"], b=A["product_lo_0.5"], c=A["product_hi_0.8"], d=A["product_hi_0.5"])
