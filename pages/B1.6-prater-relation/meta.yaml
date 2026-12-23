@@ -38,9 +38,11 @@ adds: >
   lines. What the page works out is the size of the error when its assumptions
   fail. With an external film the interior relation survives referenced to the
   SURFACE, while the bulk-referenced form is wrong by beta(1-y_s)(Bi_m/Bi_h - 1),
-  uniformly in position, for a slab, a long cylinder or a sphere. That closed form
-  is written out on the page but is not new: its largest value is the bound of
-  Hatfield and Aris (1969), as quoted by Chandra et al. (2020). The page adds the
+  uniformly in position, for a slab, a long cylinder or a sphere in a film
+  that is the same all round. That closed form
+  is written out on the page but is not new: the largest temperature rise
+  above the bulk that follows from it, beta max(1, Bi_m/Bi_h), is the bound of
+  Hatfield and Aris (1969), as reported by Chandra et al. (2020). The page adds the
   magnitudes (99.8 % <!-- claim: film_external_share_bih3 --> of the temperature
   rise sits outside the pellet in the ignited case) and shows that on a square
   prism with unequal Biot numbers, whose surface is not uniform, the relation
@@ -51,7 +53,8 @@ adds: >
   0.146 <!-- claim: transient_peak_Le0p01 --> at Le = 0.01 for phi = 1 and beta =
   0.2, and more at larger phi in every run made: at phi = 2, beta = 0.1 and Le =
   10 the pellet ignites and the peak is 7.66
-  <!-- claim: transient_peak_Le10_phi2 --> times beta. The identity also makes a
+  <!-- claim: transient_peak_Le10_phi2 --> times beta (Le beta = 1, far more reactant in the
+  pores than a gas holds). The identity also makes a
   cheap unit test for any non-isothermal pellet code, for one specific class of
   bug: it catches an inconsistency between the two source terms or between the two
   boundary conditions, linearly in the size of the defect, and nothing else; the

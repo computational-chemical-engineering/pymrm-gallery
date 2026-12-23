@@ -9,7 +9,9 @@ surface: with bulk-gas values it fails when the external film resists mass and h
 transfer unequally (film Biot numbers $Bi_m \neq Bi_h$). During a start-up it fails
 unless heat and mass diffuse equally fast ($Le = 1$): in one start-up on this page, a
 sphere that ignites at $Le = 10$, the temperature rise exceeds seven times the Prater
-maximum.**
+maximum. That sphere's pores hold enough reactant to heat it by its own absolute
+surface temperature (`Le beta = 1`); a gas at atmospheric pressure holds enough for
+only a few kelvin.**
 
     lambda (T - T_s) = (-dH) D_e (c_s - c)
 
@@ -73,9 +75,10 @@ resolved Le = 1 start-up to below 1e-8 <!-- claim: phi04_state_vs_startup -->.
 **A film with unequal Biot numbers.** The interior relation survives, referenced
 to the *surface*. The bulk-referenced form, the one usually written down, is wrong
 by `beta (1-y_s) (Bi_m/Bi_h - 1)`, uniformly in position, for a slab, a long
-cylinder or a sphere (phi = 3, beta = 0.05, gamma = 20 below). That closed form is
-derived on the page but is not new: its largest value is the bound of Hatfield &
-Aris (1969), quoted from Chandra et al. (2020), eq. 50. The numerics match it to
+cylinder or a sphere in a film that is the same all round (phi = 3, beta = 0.05, gamma = 20 below). That closed form is
+derived on the page but is not new: the largest temperature rise above
+the bulk that follows from it, `beta max(1, Bi_m/Bi_h)`, is the bound of Hatfield &
+Aris (1969), as reported by Chandra et al. (2020), eqs. 50 and 51. The numerics match it to
 round-off, but that match is forced (both steps of the derivation hold in the
 discrete system, and an 8-cell grid matches it as well), so it confirms the
 algebra, not the solve. The content is the magnitudes: at Bi_m = 100, Bi_h = 10
@@ -154,7 +157,9 @@ The scan's text layer is unusable for equations: eq. (7) OCRs as
   0.357 <!-- claim: prism_bulk_eps_midface --> of beta over the surface, so no single
   pair of surface values repairs it.
 - 2026-12-23: presented the closed form of the film error as derived here and its size
-  as new. Its largest value is the bound of Hatfield & Aris (1969).
+  as new. The largest temperature rise that follows from it,
+  `beta max(1, Bi_m/Bi_h)`, is the bound of Hatfield & Aris (1969), as reported by
+  Chandra et al. (2020).
 - 2026-12-23: the Reuse table said that a callable `nu` is all another geometry needs.
   `eta` also needs the factor `nu + 1` replaced by the surface area over the volume.
 - 2026-12-23: called the Weisz-Prater criterion the observable counterpart of beta. It

@@ -35,7 +35,9 @@
 # transfer unequally (film Biot numbers $Bi_m \neq Bi_h$). During a start-up it fails
 # unless heat and mass diffuse equally fast ($Le = 1$): in one start-up on this page, a
 # sphere that ignites at $Le = 10$, the temperature rise exceeds seven times the Prater
-# maximum.**
+# maximum. That sphere's pores hold enough reactant to heat it by its own absolute
+# surface temperature ($Le\,\beta = 1$); a gas at atmospheric pressure holds enough for
+# only a few kelvin.**
 #
 # Inside a working catalyst particle, reactant is consumed and heat is released at
 # the same points, in fixed proportion. Prater showed in 1958 that this makes the
@@ -471,7 +473,9 @@ WH_LIMIT_K = 70e3 * 2e-5 * 5e-2 / 1e-4   # eq. (12): H c_0 D_max/K_min in cal, c
 claims.value("beta_table_max_dT_K", max(dt for _, dt in beta_table()), rtol=1e-9, unit="K")
 display(Markdown(
     f"The largest rise in the table is {claims['beta_table_max_dT_K']:.0f} K, for undiluted "
-    "reactant; it falls in proportion as the reactant is diluted. Weisz and Hicks (their Section "
+    "reactant; it falls in proportion as the reactant is diluted (a fuel that needs two O$_2$ is at most "
+    f"{100 / (1 + 2 / 0.21):.1f} % of its mixture with air, which leaves about "
+    f"{claims['beta_table_max_dT_K'] / (1 + 2 / 0.21):.0f} K). Weisz and Hicks (their Section "
     f"IV, eq. 12) put the upper limit at about {WH_LIMIT_K:.0f} K, for undiluted reactant, a heat "
     "of reaction of 70 kcal/mol, the largest gas diffusivity and the poorest conductor, and at 2 "
     "to 14 K for oxides with Knudsen pores, both at atmospheric pressure. A higher pressure does "
@@ -1069,7 +1073,8 @@ display(Markdown(
 # $$\underbrace{(\theta - 1)}_{\text{true}} - \underbrace{\beta(1-y)}_{\text{bulk Prater}}
 # \;=\; \beta\,(1-y_s)\left(\frac{Bi_m}{Bi_h} - 1\right).$$
 #
-# This holds for a slab, a long cylinder and a sphere, whose surface is uniform. On a
+# This holds for a slab, a long cylinder and a sphere in a film that is the same all
+# round, so that the surface is uniform. On a
 # finite cylinder, a cube or a prism with $Bi_m \neq Bi_h$ the surface values vary
 # over the surface, there is no single $(c_s, T_s)$, and the relation fails inside as
 # well; the square prism at the end of this section measures it. The freedom of shape
@@ -1365,7 +1370,12 @@ claims.says("0.124", "transient_peak_Le0p1")
 #
 # At $Le > 1$ the heat of reaction accumulates faster than reactant can diffuse in.
 # Burning the initial charge alone, without heat loss, warms the pellet by $Le\,\beta$,
-# so a pellet that ignites overshoots the Prater maximum itself. Since
+# so a pellet that ignites overshoots the Prater maximum itself. In units of temperature
+# this warming is $\varepsilon_p c_s(-\Delta H)/(\rho_p c_p)$. In the runs below at
+# $Le = 10$ and $\beta = 0.1$ it equals $T_s$. The gas of section 3 (70 kcal/mol,
+# $2\times10^{-5}$ mol/cm$^3$) gives only a few kelvin with round values chosen here,
+# $\varepsilon_p = 0.5$ and $\rho_p c_p = 10^6$ J/(m$^3$ K), so those runs do not describe a
+# gas-filled pellet. Since
 # $(\theta-1)/\beta = \varepsilon + (1-y)$ where $\theta$ is above the relation, a
 # violation larger than 1 means a temperature rise larger than the Prater maximum.
 
@@ -1393,6 +1403,15 @@ claims.value("transient_peak_Le0p01_phi3", LOW[1e-2, 3.0][0], rtol=1e-3)
 claims.value("transient_peak_Le1em4_phi3", LOW[1e-4, 3.0][0], rtol=1e-3)
 claims.value("transient_peak_Le10_phi2", HIGH[2.0][0], rtol=2e-3, note="beta = 0.1")
 claims.says("more than 7", "transient_peak_Le10_phi2")   # the opening
+
+
+def gas_charge_K(c_s=2e-5 * 1e6, dH=70e3 * 4.184, eps_p=0.5, rho_cp=1e6):
+    """Warming (K) by burning the gas in the pores: Weisz and Hicks' c_s and heat, two round values."""
+    return eps_p * c_s * dH / rho_cp
+
+
+claims.value("gas_charge_warming_K", gas_charge_K(), rtol=1e-6, unit="K", note="porosity 0.5 and 1e6 J/(m3 K), chosen")
+brk("initial charge at 10 atm", "gas_charge_warming_K", gas_charge_K(c_s=200.0))
 T_GRID2 = max(abs(ivp_peak(10.0, 2.0, BETA_HI, 0.5, n=2 * N_T)[0] / HIGH[2.0][0] - 1.0),
               abs(ivp_peak(1e-2, 3.0, BETA_T, 40.0, n=2 * N_T)[0] / LOW[1e-2, 3.0][0] - 1.0))
 T_TOL2 = max(abs(ivp_peak(10.0, 2.0, BETA_HI, 0.5, rtol=1e-8)[0] / HIGH[2.0][0] - 1.0),
@@ -1419,7 +1438,8 @@ display(Markdown(
     f"{claims['transient_peak_Le1em4_phi3']:.3f}, above the isothermal depletion of "
     f"{1 - 3 / np.sinh(3):.3f}. At $Le = 10$, $\\beta = 0.1$ and $\\phi = 2$ the pellet ignites "
     f"and the peak is {claims['transient_peak_Le10_phi2']:.2f}: for a moment some point of the pellet is "
-    "hotter than the surface by at least that many times the Prater maximum."))
+    "hotter than the surface by at least that many times the Prater maximum. Here $Le\\,\\beta = 1$; "
+    f"the gas described above warms a pellet by {claims['gas_charge_warming_K']:.1f} K when it burns."))
 
 # %% [markdown]
 # ## Validation
@@ -1576,12 +1596,15 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # - **A film with $Bi_m \neq Bi_h$.** The interior relation survives, referenced
 #   to the surface. The bulk-referenced form, the one that gets written down, is
 #   wrong by $\beta(1-y_s)(Bi_m/Bi_h-1)$, uniformly in position, for a slab, a long
-#   cylinder or a sphere. The derivation is written out here because neither source
-#   gives it, but the result is not new: its largest value over $y$ and $y_s$ is
-#   the bound of Hatfield and Aris (1969),
-#   $T_{\max}/T_b = 1+\beta\max(1, Bi_m/Bi_h)$, and Carberry (1966) had shown that a
-#   film can lift the pellet above the Prater value; both are quoted here from a later
-#   paper (Chandra et al. 2020, eq. 50). The numerics agree with the closed form to
+#   cylinder or a sphere in a film that is the same all round. The derivation is written out here because neither source
+#   gives it, but the result is not new: it gives
+#   $\theta - 1 = \beta(1-y) + \beta(1-y_s)(Bi_m/Bi_h - 1)$, and the largest rise this
+#   allows for $0 \le y \le y_s \le 1$ is $\beta\max(1, Bi_m/Bi_h)$. That is the bound
+#   of Hatfield and Aris (1969) on the temperature rise in a catalyst particle, and
+#   Carberry (1966) had shown that the rise can exceed $\beta$ when $Bi_m/Bi_h \gg 1$.
+#   Both are quoted here from a later paper (Chandra et al. 2020), which prints the
+#   bound for an average temperature in its eq. (50) and uses it for the maximum in its
+#   eq. (51). The numerics agree with the closed form to
 #   round-off because the derivation holds step for step in the discrete system,
 #   so what the computation supplies is the magnitude: how much of the
 #   temperature rise moves out of the pellet and into the film, and what is left of
@@ -1592,7 +1615,8 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   elsewhere (section 9). A quasi-steady pellet model that carries the Prater
 #   relation into a dynamic simulation makes an error that grew with $\phi$ in the
 #   runs of section 9. In the limit of small $Le$ its peak is at least the isothermal
-#   depletion of the centre, $1-\phi/\sinh\phi$ of $\beta$ for a sphere, and more where
+#   depletion of the centre, $1-\phi/\sinh\phi$ of $\beta$ for a sphere with a
+#   first-order rate that starts full of reactant, and more where
 #   the warming speeds up the reaction. At $Le > 1$ the temperature can rise above the
 #   Prater maximum, because burning the initial charge alone, without heat loss, heats
 #   the pellet by $Le\,\beta$.
@@ -1638,7 +1662,7 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # with the bulk concentration and bulk temperature, because that is what is
 # measurable. That version is only correct when the surface and bulk coincide, or
 # when $Bi_m = Bi_h$. Referenced to the surface it is exact for a slab, a long
-# cylinder and a sphere; referenced to the bulk it is not, and section 8 gives the
+# cylinder and a sphere in a film that is the same all round; referenced to the bulk it is not, and section 8 gives the
 # error in closed form. On a finite cylinder or a cube with $Bi_m \neq Bi_h$ the
 # surface is not uniform and neither version holds; for a square prism section 8
 # gives the size of the error.
