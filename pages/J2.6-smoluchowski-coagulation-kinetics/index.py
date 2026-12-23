@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"
-# description: "Smoluchowski's closed forms for rapid coagulation, and his reading of Zsigmondy's gold-sol counts that the particles must nearly touch to coagulate, tested with the paper's own printed tables."
+# description: "Smoluchowski's closed forms for rapid coagulation, and his reading of Zsigmondy's gold-sol counts that the particles must nearly touch to coagulate. The printed counts support contact as an order of magnitude but do not fix it as a sharp value: the three series differ, and single choices of the conversion move the capture radius by more than the scatter of the rows."
 # categories: [sec:J, struct:S11, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-11-23
 # ---
@@ -22,16 +22,26 @@
 #
 # **Catalog ID:** `J2.6` · **Structures:** `S11` (population balance) · **Tier:** T0
 #
-# In 1916 Smoluchowski wrote down the population balance of a coagulating sol: every
-# particle captures any other that enters a sphere of radius $R$ around it, by Brownian
-# diffusion. With one rate constant for all pairs the equations integrate in closed form,
-# and the number of single particles falls as $\nu_0/(1+t/T)^2$. He fitted this law to
-# Zsigmondy's counts of single gold particles (Versuche D, E and F), turned the fitted
-# coagulation time $T$ into the ratio $R/r$ of the capture radius to the particle radius,
-# found 1.40, 3.12 and 2.63, and concluded that the particles must nearly touch
-# ($R/r$ of order 2, where 2 is contact) to coagulate. This page rebuilds the closed forms, recomputes his
-# arithmetic from the printed tables, and asks how precisely the counts fix $R/r$ and
-# whether 2 lies inside that precision once the choices he made are varied.
+# **Smoluchowski (1917) read Zsigmondy's counts of single particles in three coagulating
+# gold sols with his diffusion theory, and concluded that the particles must nearly touch
+# to coagulate. Recomputed from the printed counts with his equations, the capture radius
+# is 1.41, 3.10 and 2.62 particle radii, where 2 is contact, so the counts support contact
+# as an order of magnitude. They do not fix it as a sharp value: changing one choice of the
+# conversion at a time, such as the rate law or the rows left out, can move each of the
+# three by more than the scatter of its rows, and together they then span 1.30 to 4.61. The
+# lowest of the three values lies below contact; the paper names two possible reasons, that
+# not every encounter unites the particles or a chance error, and does not decide between
+# them.**
+#
+# The theory is a population balance: every particle captures any other that enters a
+# sphere of radius $R$ around it, by Brownian diffusion. With one rate constant for all
+# pairs the equations integrate in closed form, and the number of single particles falls
+# as $\nu_0/(1+t/T)^2$. Smoluchowski, who had given the main results in lectures in 1916
+# (p. 130), fitted this law to the counts (Versuche D, E and F) and turned the fitted
+# coagulation time $T$ into the ratio $R/r$ of the capture radius to the particle radius:
+# 1.40, 3.12 and 2.63. This page rebuilds the closed forms, recomputes his arithmetic from
+# the printed tables, and asks how precisely the counts fix $R/r$ and whether 2 lies inside
+# that precision once the choices he made are varied.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -65,6 +75,7 @@ import math
 import re
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
+from itertools import combinations
 
 import numpy as np
 import pandas as pd
@@ -104,10 +115,12 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# Zsigmondy had measured how fast a gold sol changes colour after salt is added, and
-# from 1915 counted under the ultramicroscope the single particles left after a given
-# time, the coagulation being stopped by a protective colloid (p. 149). Smoluchowski's
-# paper turns these counts into a test of a diffusion theory of rapid coagulation. Its
+# Zsigmondy had measured how fast a gold sol changes colour after salt is added, and had
+# counted under the ultramicroscope the single particles left after a given time, the
+# coagulation being stopped by a protective colloid (p. 149). Smoluchowski's
+# paper turns these counts into a test of a diffusion theory of rapid coagulation. The
+# basic assumption, a sphere of attraction that holds any particle that enters it, was
+# first proposed to him by Zsigmondy in a letter (p. 136, footnote 2; p. 130). The paper's
 # Section III derives the kinetics, Section IV (pp. 148 to 151) fits them to three
 # series of counts, Versuche D, E and F, and point IV of the summary (p. 168) states the
 # result:
@@ -123,9 +136,16 @@ def say(text, **v):
 # $R/r$ = 2 sein, so würde dies bedeuten, dass die Teilchen sich erst bei
 # unmittelbarer Berührung anziehen" ("if $R/r$ were 2, this would mean that the
 # particles attract only on direct contact"), and adds that values of $R/r$
-# below 2 are impossible in his theory, "Kleinere Werte als 2 würde allerdings
+# below 2 do not fit the theory as developed so far, "Kleinere Werte als 2 würde allerdings
 # unsere bisherige Theorie überhaupt nicht zulassen" ("values smaller than 2, however,
-# our theory so far would not allow at all"), and leaves Versuch D's 1.40 open: "Ob dies
+# our theory so far would not allow at all"). He then names a way out: "Doch werden wir
+# weiterhin sehen, dass scheinbar auch kleinere Werte jenes Verhältnisses zum Vorschein
+# kommen können, falls nämlich die Voraussetzung nicht richtig ist, dass bei jedem
+# Zusammentreffen sofortige Vereinigung der Teilchen eintritt" ("but we shall see further
+# on that apparently smaller values of that ratio can also appear, namely if the
+# assumption is not right that every encounter unites the particles at once"). Section V
+# (p. 152) puts this into the equations as a coefficient $\varepsilon$ for the fraction of
+# contacts that unite the particles. He leaves open whether it explains Versuch D's 1.40: "Ob dies
 # die Erklärung des im Versuch D berechneten $R$-Wertes ist, oder ob da zufällige
 # experimentelle Fehlerquellen mitgespielt haben, wage ich nicht zu entscheiden"
 # ("whether this is the explanation of the $R$ value computed in Versuch D, or whether
@@ -186,6 +206,11 @@ def say(text, **v):
 # $$\frac Rr = \frac{N}{H\Theta}\,\frac{3\mu}{2\nu_0}\,\frac1T = \frac{C}{\nu_0 T},
 #   \qquad C = \frac{3\mu N}{2H\Theta}\ \mathrm{[s/cm^3]}.$$
 #
+# When only a fraction of the contacts unites the particles, Section V keeps (24) and
+# replaces $\alpha = 4\pi DR$ by $8\pi rD\varepsilon$ (p. 152, eq. 27): contact, $R = 2r$,
+# with a coefficient $\varepsilon$ for that fraction. The $R/r$ of eq. 26 is then
+# $2\varepsilon$, below 2 when $\varepsilon < 1$.
+#
 # | symbol | meaning | unit | code |
 # |---|---|---|---|
 # | $\nu_k$, $\nu_0$ | count of $k$-fold particles, total at $t = 0$ | 1/cm³ (table counts in arbitrary units) | `n_k` ($\nu_k/\nu_0$) |
@@ -207,7 +232,8 @@ def say(text, **v):
 #   $t + \delta(t)$, $\delta = 2R\sqrt{t}/\sqrt{\pi D_{12}}$. $D$ and $R$ need only $C$:
 #   $D = 1/(4\pi rC)$, $R = (R/r)\,r$ (E18).
 # - **E16, the delay.** The paper's explanation of the early rows (p. 150): the sol
-#   needs time to mix with the protective colloid. With a delay $t_0$,
+#   needs time to mix with the protective colloid that stops the coagulation, so its
+#   state belongs to a later moment than the stated $t$. With a delay $t_0$,
 #   $\sqrt{\nu_{10}/\nu_1} - 1 = (t + t_0)/T$, a straight line in $t$ over the rows in
 #   the mean (three rows, two parameters, one degree of freedom).
 # - **E17, kernel (18) for aggregates.** In units of $\alpha$ and with
@@ -492,6 +518,31 @@ def delay_fit(v, cfg):
     g = np.array([1 / b, -a / b**2])          # gradient of t0 = a/b
     return {"invT": b, "invT_se": math.sqrt(cov[1, 1]), "dof": len(t) - 2, "t0": a / b, "t0_se": math.sqrt(g @ cov @ g)}
 
+
+def delay_pooled(cfg):
+    """E16 fitted to ln nu1 (rows in the mean) per Versuch, with the residual scatter of the
+    three Versuche pooled: ln(nu10/nu1) = 2 ln(a + 1 + b t), t0 = a/b. Returns the pooled
+    scatter of a count, its degrees of freedom and, per Versuch, t0, 1/T, the standard
+    error of t0 on the pooled scatter and the Versuch's own scatter."""
+    fits, ssr, dof = {}, 0.0, 0
+    for v in VS:
+        m = used(v, cfg)
+        t, q = times(v, cfg)[m], nu10(v, cfg) / cfg.data[v]["nu1"][m]
+        b0, a0 = np.polyfit(t, np.sqrt(q) - 1, 1)
+        sol = least_squares(lambda x: 2 * np.log(x[0] + 1 + x[1] * t) - np.log(q), [a0, b0],
+                            x_scale=[1, abs(b0)], xtol=1e-15, ftol=1e-15, gtol=1e-15)
+        if not sol.success:
+            raise RuntimeError(f"pooled delay fit {v}: {sol.message}")
+        a, b = sol.x
+        J = 2 * np.c_[np.ones_like(t), t] / (a + 1 + b * t)[:, None]
+        g = np.array([1 / b, -a / b**2])          # gradient of t0 = a/b
+        ss, n = float(sol.fun @ sol.fun), len(t) - 2
+        fits[v] = {"t0": a / b, "invT": b, "unit_se": math.sqrt(g @ np.linalg.inv(J.T @ J) @ g),
+                   "scatter": math.sqrt(ss / n)}
+        ssr, dof = ssr + ss, dof + n
+    sd = math.sqrt(ssr / dof)
+    return sd, dof, {v: f | {"t0_se": sd * f["unit_se"]} for v, f in fits.items()}
+
 # %% [markdown]
 # ### The coagulation equations: closed forms and the truncated system
 
@@ -528,11 +579,12 @@ def rhs(n, c, rev=False):
     return gain - n * 0.5 * (2 * S0 + c * Sm + S1 / c)
 
 
-def march(cfg, n_steps, c_exp=None, rev=False, k_trunc=None, tau_max=TAU_MAX):
-    """Fixed-step march of E17 from n = (1, 0, ...) to tau_max; all step states."""
+def march(cfg, n_steps, c_exp=None, rev=False, k_trunc=None, tau_max=TAU_MAX, rhs_fn=None):
+    """Fixed-step march of E17 from n = (1, 0, ...) to tau_max; all step states.
+    ``rhs_fn(n, c)`` replaces ``rhs`` for a kernel outside its family."""
     K = k_trunc or cfg.k_trunc
     c = np.arange(1, K + 1, dtype=cfg.dtype) ** (cfg.c_exp if c_exp is None else c_exp)
-    f = lambda n: rhs(n, c, rev)
+    f = (lambda n: rhs(n, c, rev)) if rhs_fn is None else (lambda n: rhs_fn(n, c))
     h = tau_max / n_steps
     n = np.zeros(K, dtype=cfg.dtype)
     n[0] = 1.0
@@ -545,6 +597,23 @@ def march(cfg, n_steps, c_exp=None, rev=False, k_trunc=None, tau_max=TAU_MAX):
             n = n + h * f(n)
         out.append(n)
     return np.linspace(0, tau_max, n_steps + 1), np.array(out), c
+
+
+def rhs_additive(n, c):
+    """The kernel K_ij = i + j in the units of ``rhs`` (c is not used). Its exact solution
+    from single particles has Sum n = exp(-tau) and n_1 = exp(-tau - 1 + exp(-tau))."""
+    k = np.arange(1, len(n) + 1, dtype=n.dtype)
+    gain = np.zeros_like(n)
+    gain[1:] = np.convolve(k * n, n)[:len(n) - 1]
+    return gain - n * (k * np.sum(n) + np.sum(k * n))
+
+
+def additive_check(cfg, n_steps=256):
+    """Kernel i + j at the page's truncation: the mass lost by TAU_MAX, and the relative
+    error of n_1 there against the exact solution."""
+    n = march(cfg, n_steps, rhs_fn=rhs_additive)[1][-1]
+    exact = math.exp(-TAU_MAX - 1 + math.exp(-TAU_MAX))
+    return 1 - float(np.arange(1, len(n) + 1) @ n), float(n[0]) / exact - 1
 
 
 def at_taus(tau, N, taus):
@@ -848,6 +917,7 @@ def r4_excluded(cfg):
             pub = "r4_" if (v, tag) == ("E", "t2") else "_r4_"   # only E at 2 s is printed
             M[f"{pub}{v}_need_{tag}"] = need
             M[f"{pub}{v}_delta_{tag}"] = tr["delta"](t)
+            M[f"r4_{v}_early_over_mean_{tag}"] = s / t / st["invT"]
             M[f"r4_{v}_t0_implied_{tag}"] = s / dl["invT"] - t
             imp.append(M[f"r4_{v}_t0_implied_{tag}"])
         # verdict: undetermined when |t0| is below the two-sided 95 % t quantile of the fit's
@@ -866,6 +936,18 @@ def r4_excluded(cfg):
     M["r4_transient_ratio_min"], M["r4_transient_ratio_max"] = min(ratios), max(ratios)
     M["r4_n_early"] = len(ratios)
     M["r4_t_crit"] = M["_r4_D_t_crit"]   # one degree of freedom for each Versuch
+    sd, dof, pooled = delay_pooled(cfg)
+    D = pooled["D"]
+    M["r4_count_scatter_pooled"], M["r4_D_count_scatter"] = sd, D["scatter"]
+    M["r4_D_t0_pooled"], M["r4_D_t0_pooled_se"] = D["t0"], D["t0_se"]
+    M["_r4_pooled_dof"], M["_r4_pooled_t_crit"] = dof, stats.t.ppf(0.975, dof)
+    return M
+
+
+def reuse_truncation(cfg):
+    """Reuse: a kernel outside the family of ``rhs`` at the page's truncation."""
+    M = {}
+    M["reuse_additive_mass_lost"], M["reuse_additive_nu1_error"] = additive_check(cfg)
     return M
 
 
@@ -996,6 +1078,36 @@ CHOICES = ("printed rows, C_P", "C_A1 for C_P", "nu10 +5 %", "nu10 -5 %", "nu10 
            "early rows in", "law (16)", "shape, pooled p", "delay t0", "kernel (18)")
 
 
+# The changes of R6 that act on the rows or on C and can be combined; a pair changes two
+# different settings. The fitted nu10, the pooled shape and kernel (18) are not paired.
+PAIRABLE = {"law (16)": {"law": "16"}, "nu10 +5 %": {"nu10_factor": 1 + NU10_REL},
+            "nu10 -5 %": {"nu10_factor": 1 - NU10_REL}, "C_A1": {"c_choice": "A1"},
+            "(?) rows in": {"doubtful_in": True}, "early rows in": {"early_in": True},
+            "delay t0": {"delay": True}}
+
+
+def rr_changed(v, cfg, delay=False, **change):
+    """R/r with the changes of ``PAIRABLE`` applied together: the mean of the per-row rates,
+    or with ``delay`` the slope of the law's linear form against t."""
+    if "nu10_factor" in change:
+        change["nu10_factor"] *= cfg.nu10_factor
+    c = replace(cfg, **change)
+    if not delay:
+        return rr_stats(v, c)["Rr"]
+    m = used(v, c)
+    t = times(v, c)[m]
+    return rr_of(v, c, np.polyfit(t, t * inv_t_rows(v, c)[m], 1)[0])
+
+
+def pair_range(v, cfg):
+    """Lowest and highest R/r of a Versuch over every pair of ``PAIRABLE`` changes."""
+    names = [k for k in PAIRABLE if v == "F" or k != "(?) rows in"]
+    rr = {f"{a} and {b}": rr_changed(v, cfg, **PAIRABLE[a], **PAIRABLE[b])
+          for a, b in combinations(names, 2) if not PAIRABLE[a].keys() & PAIRABLE[b].keys()}
+    lo, hi = min(rr, key=rr.get), max(rr, key=rr.get)
+    return (rr[lo], lo), (rr[hi], hi), rr
+
+
 def r6_synthesis(cfg, M):
     """R6: per Versuch, R/r under every choice of R2 to R5 (laws (11) and (14) are left out:
     they hold the nucleus fixed, p. 143), its range against 2, and 2 tested on each choice's
@@ -1043,6 +1155,11 @@ def r6_synthesis(cfg, M):
     out["r6_n_contain_2"] = int(sum(out[f"r6_{v}_contains_2"] for v in VS))
     out["r6_n_contain_2__margin"] = min(min(abs(out[f"r6_{v}_lo"] - 2), abs(out[f"r6_{v}_hi"] - 2)) for v in VS) / 2
     out["r6_all_lo"], out["r6_all_hi"] = min(out[f"r6_{v}_lo"] for v in VS), max(out[f"r6_{v}_hi"] for v in VS)
+    for v in ("E", "F"):   # law (16) gives their upper ends
+        out[f"r6_{v}_hi_without_eq16"] = max(x for k, x in tab[v].items() if k != "law (16)" and np.isfinite(x))
+    for v in VS:
+        (out[f"r6_{v}_pair_lo"], lo_), (out[f"r6_{v}_pair_hi"], hi_), out[f"_r6_{v}_pairs"] = pair_range(v, cfg)
+        out[f"_r6_{v}_pair_names"] = (lo_, hi_)
     out["_r6_table"] = pd.DataFrame(tab)
     return out
 
@@ -1052,7 +1169,7 @@ def study(cfg):
     and tables, ``name__margin`` the margins of counts and labels."""
     M = r1_arithmetic(cfg) | r2_precision(cfg) | r3_law(cfg) | r4_excluded(cfg) | r5_kernel(cfg)
     M |= v_closed_forms(cfg)
-    M |= r6_synthesis(cfg, M)
+    M |= r6_synthesis(cfg, M) | reuse_truncation(cfg)
     for v in VS:
         del M[f"r6_{v}_contains_2"]   # summarised by the count
     return M
@@ -1155,7 +1272,7 @@ say("With $C_P$ the counts give $R/r$ = <<d:.3f>> ± <<sd:.3f>> (D), <<e:.2f>> �
     "1.93, 1.97, 1.97, and $R/r$ = <<rd:.2f>>, <<re:.2f>>, <<rf:.2f>>. F's two \"(?)\" rows in the mean give "
     "<<fq:.2f>>; $C_{A1}$ for $C_P$ moves every $R/r$ by <<ca:+pct1>>.\n\n"
     "What the standard errors leave out: the $t = 0$ count shared by every row of a Versuch, the absolute "
-    "$\\nu_0$, $r$ and temperature, none printed with an error. A common error in $\\nu_0$ or $C$ moves a whole "
+    "$\\nu_0$ and the temperature and viscosity (through $C$), none printed with an error. A common error in $\\nu_0$ or $C$ moves a whole "
     "Versuch; the factors above say how large it would have to be.",
     d=M["r2_D_Rr"], sd=M["r2_D_se"], e=M["r2_E_Rr"], se=M["r2_E_se"], f=M["r2_F_Rr"], sf=M["r2_F_se"],
     gd=abs(M["r2_D_Rr_printed_gap"]), ge=abs(M["r2_E_Rr_printed_gap"]), gf=abs(M["r2_F_Rr_printed_gap"]),
@@ -1226,12 +1343,20 @@ if any(M[f"_r3_{v}_p_at_bound"] for v in VS) or M["_r3_pooled_at_bound"]:
 # %% [markdown]
 # ### R4. The rows the paper left out
 #
-# The 2, 3 and 5 s rows give a rate two to three times the later one. The paper weighs
-# two explanations (p. 150): the transient term it dropped on p. 141, which it rejects,
-# and a delay before coagulation starts, which it adopts without correcting any row.
+# The paper weighs two explanations of the high rates in the 2, 3 and 5 s rows (p. 150):
+# the transient term it dropped on p. 141, which it rejects, and a delay in stopping the
+# coagulation. Mixing with the protective colloid takes time, "so dass der tatsächliche
+# Zustand der Lösung einem späteren Moment entsprach als die angegebenen Zeitpunkte" ("so
+# that the actual state of the solution corresponded to a later moment than the stated
+# times"). It adopts this one, and leaves the rows out of the mean instead of correcting
+# them.
 
 # %%
-say("**(a) The transient.** With $D = 1/(4\\pi rC)$ and the Versuch's own $R/r$, $R^2/D$ = <<a:.1e>> s (D), "
+EARLY_23 = ("D_early_over_mean_t2", "E_early_over_mean_t2", "F_early_over_mean_t3")
+HALF_D = [half_unit(DATA["D"]["nu1_s"][i]) / DATA["D"]["nu1"][i] for i in np.where(used("D", C0))[0]]   # relative
+say("The 2 and 3 s rows give a rate <<rlo:.1f>> to <<rhi:.1f>> times the mean of the accepted rows, Versuch E's "
+    "5 s row <<r5:.2f>> times.\n\n"
+    "**(a) The transient.** With $D = 1/(4\\pi rC)$ and the Versuch's own $R/r$, $R^2/D$ = <<a:.1e>> s (D), "
     "<<b:.1e>> s (E) and <<c:.1e>> s (F), against the paper's \"ca. $10^{-3}$ bis $10^{-4}$ Sekunden\" (p. 141); "
     "$4\\pi R^3\\nu_0$, which the footnote of p. 141 needs small, is at most <<d:.1e>>. Kept in the kernel (E15, "
     "pair diffusivity $2D$), the transient shifts each early row by <<lo:pct2>> to <<hi:pct1>> of the shift that "
@@ -1244,9 +1369,19 @@ say("**(a) The transient.** With $D = 1/(4\\pi rC)$ and the Versuch's own $R/r$,
     "degrees of freedom (<<tc:.2f>>) in place of 2: undetermined when $|t_0|$ is below that many standard errors "
     "(it is <<z0d:.1f>> (D), <<z0e:.2f>> (E), <<z0f:.2f>> (F)), consistent when every early row lies within that "
     "many standard errors of $t_0$ (the largest distance is <<zid:.1f>> (D), <<zie:.1f>> (E), <<zif:.1f>> (F)), "
-    "inconsistent otherwise. Verdicts: D <<vd>>, E <<ve>>, F <<vf>>. D's accepted rows fall on a line with a negative intercept ($t_0$ < 0 above), so a delay "
-    "cannot explain its 2 s row; for E and F the three rows do not fix $t_0$. With the delay fitted, $R/r$ = "
+    "inconsistent otherwise. Verdicts: D <<vd>>, E <<ve>>, F <<vf>>. D's accepted rows fall on a line with a negative intercept ($t_0$ < 0 above), so on their "
+    "own scatter a delay does not explain its 2 s row; for E and F the three rows do not fix $t_0$.\n\n"
+    "D's verdict rests on an unusually close fit: fitted in $\\ln\\nu_1$, its three rows scatter by <<sD:pct2>> of a "
+    "count, less than the rounding of the printed counts (<<hlo:pct1>> to <<hhi:pct1>>). With the scatter of the three "
+    "Versuche pooled (<<sP:pct1>> of a count, <<dP:d>> degrees of freedom), D's $t_0$ is <<tP:.1f>> ± <<seP:.1f>> s. "
+    "That is <<zP:.1f>> standard errors from zero, against a 95 % quantile of <<tcP:.2f>>, so by the same rule D is "
+    "undetermined too.\n\n"
+    "With the delay fitted, $R/r$ = "
     "<<rd:.2f>>, <<re:.2f>>, <<rf:.2f>>. The delay is inferred under $(24)_1$, not measured.",
+    rlo=min(M[f"r4_{k}"] for k in EARLY_23), rhi=max(M[f"r4_{k}"] for k in EARLY_23),
+    r5=M["r4_E_early_over_mean_t5"], sD=M["r4_D_count_scatter"], sP=M["r4_count_scatter_pooled"],
+    hlo=min(HALF_D), hhi=max(HALF_D), dP=M["_r4_pooled_dof"], tP=M["r4_D_t0_pooled"], seP=M["r4_D_t0_pooled_se"],
+    zP=abs(M["r4_D_t0_pooled"]) / M["r4_D_t0_pooled_se"], tcP=M["_r4_pooled_t_crit"],
     a=M["r4_D_R2_D"], b=M["r4_E_R2_D"], c=M["r4_F_R2_D"], d=max(M[f"_r4_{v}_4piR3nu0"] for v in VS), tc=M["r4_t_crit"],
     z0d=M["r4_D_t0_z"], z0e=M["r4_E_t0_z"], z0f=M["r4_F_t0_z"], zid=M["r4_D_t0_implied_z_max"],
     zie=M["r4_E_t0_implied_z_max"], zif=M["r4_F_t0_implied_z_max"],
@@ -1263,8 +1398,11 @@ say("**(a) The transient.** With $D = 1/(4\\pi rC)$ and the Versuch's own $R/r$,
 # The paper sets every pair constant to its equal-size value and argues that "die
 # Grössenordnung des betreffenden Ausdrucks auch bei einigermassen verschiedenem
 # Radienverhältnis die gleiche bleibt" (p. 145: the order of magnitude of the
-# expression stays the same even for somewhat different radii). E17 keeps kernel (18)
-# with compact aggregates (A3).
+# expression stays the same even for somewhat different radii). For Zsigmondy's runs it
+# adds that an error in the aggregate terms matters little, "da anfangs der Einfluss der
+# mehrfachen Teilchen überhaupt wenig ausmacht" (p. 144: because at first the influence of
+# the multiple particles is small in any case). E17 keeps kernel (18) with compact
+# aggregates (A3).
 
 # %%
 say("With kernel (18), $\\nu_1$ is <<a:.4f>> and <<b:.4f>> times its (24) value at $\\tau$ = 1 and 2, and "
@@ -1272,7 +1410,7 @@ say("With kernel (18), $\\nu_1$ is <<a:.4f>> and <<b:.4f>> times its (24) value 
     "faster. Inverting the kernel-(18) curve row by row (`find_roots` on the Hermite interpolant of the march) "
     "moves $R/r$ by <<d:+pct2>> (D), <<e:+pct2>> (E) and <<f:+pct2>> (F), to <<rd:.3f>>, <<re:.3f>>, <<rf:.3f>>. "
     "Each shift is below the Versuch's standard error of R2 (<<nw:d>> of 3; the largest is <<mx:.2f>> of it): the "
-    "paper's simplification holds in the sense it states.",
+    "paper's expectation of p. 144, a small effect in these runs, holds.",
     a=M["r5_nu1_ratio_tau1"], b=M["r5_nu1_ratio_tau2"], c=M["r5_sum_ratio_tau2"], d=M["r5_D_shift"],
     e=M["r5_E_shift"], f=M["r5_F_shift"], rd=M["r5_D_Rr"], re=M["r5_E_Rr"], rf=M["r5_F_Rr"],
     nw=M["r5_n_within_se"], mx=M["r5_shift_over_se_max"])
@@ -1281,7 +1419,7 @@ say("With kernel (18), $\\nu_1$ is <<a:.4f>> and <<b:.4f>> times its (24) value 
 # ### R6. R/r under every choice
 #
 # Every choice of R2 to R5 applied alone, laws (11) and (14) excepted (stated below the
-# table); the vertical line is contact, $R/r = 2$, the bar the base value ± one standard
+# table), and below that some of them applied in pairs; the vertical line is contact, $R/r = 2$, the bar the base value ± one standard
 # error of R2.
 
 # %%
@@ -1298,10 +1436,15 @@ for ax, v in zip(axs, VS):
 axs[0].invert_yaxis()
 plt.tight_layout()
 plt.show()
+PAIR_ENDS = {f"p{v.lower()}{e[0]}": M[f"r6_{v}_pair_{e}"] for v in VS for e in ("lo", "hi")}
+if sum(x < 2 for x in M["_r6_F_pairs"].values()) != 1:
+    raise ValueError("the text says that one pair brings F below 2")
 display(tab6.map(lambda x: "-" if not np.isfinite(x) else f"{x:.3f}"))
-say("Ranges over the choices kept: D <<dl:.3f>> to <<dh:.3f>>, E <<el:.2f>> to <<eh:.2f>>, F <<fl:.2f>> to <<fh:.2f>>, "
+say("Ranges over the choices kept, one change at a time: D <<dl:.3f>> to <<dh:.3f>>, E <<el:.2f>> to <<eh:.2f>>, F <<fl:.2f>> to <<fh:.2f>>, "
     "<<dr:.1f>>, <<er:.1f>> and <<fr:.1f>> times each base value's distance from 2. Laws (11) and (14) are left out: "
     "they hold the nucleus fixed ($D$ for $D_1 + D_2$, p. 143) and give Versuch D <<la:.2f>> and <<lb:.2f>>. "
+    "Law (16) is kept as an outer bound: it leaves out the capture of single particles by multiple ones (p. 143) and "
+    "alone sets the upper ends of E and F; without it they are <<ehx:.2f>> and <<fhx:.2f>>. "
     "<<n:d>> of 3 ranges contain 2: D's, and among the choices kept only through its 2 s row: the 2, 3, 5 s rows in the "
     "mean give <<de:.3f>>, <<dre:.1f>> of the movement that rounding the counts can cause above 2, so the printed "
     "digits do not decide whether D's range reaches 2. <<sd:d>> of D's <<cd:d>> choices give values below 2. E "
@@ -1309,7 +1452,15 @@ say("Ranges over the choices kept: D <<dl:.3f>> to <<dh:.3f>>, E <<el:.2f>> to <
     "mean, standard error and degrees of freedom (the row scatter, or the covariance of the fit that gives it), and "
     "2 is tested against the two-sided 95 % quantile of $t$ at those degrees of freedom: 2 is excluded in "
     "<<xe:d>> of E's <<ce:d>> choices and <<xf:d>> of F's <<cf:d>>, and in <<nk:d>> of the <<nt:d>> choices other "
-    "than the base (the base: <<nx:d>> of 3).",
+    "than the base (the base: <<nx:d>> of 3).\n\n"
+    "**Two changes together** go further. Over the pairs of law (16), $\\nu_{10}$ ± 5 %, $C_{A1}$, the early rows, the "
+    "\"(?)\" rows and the delay (the fitted $\\nu_{10}$, the pooled shape and kernel (18) are not paired), D runs from "
+    "<<pdl:.2f>> to <<pdh:.2f>>, E from <<pel:.2f>> to <<peh:.2f>> and F from <<pfl:.2f>> to <<pfh:.2f>>. The lowest "
+    "value is D's (`<<ndl>>`), the highest E's (`<<neh>>`). F falls below 2 under one pair (`<<nfl>>`); D rises above 2 also "
+    "without its 2 s row, to <<pd2:.2f>> by law (16) with the delay.",
+    ehx=M["r6_E_hi_without_eq16"], fhx=M["r6_F_hi_without_eq16"], **PAIR_ENDS,
+    ndl=M["_r6_D_pair_names"][0], neh=M["_r6_E_pair_names"][1], nfl=M["_r6_F_pair_names"][0],
+    pd2=M["_r6_D_pairs"]["law (16) and delay t0"],
     dl=M["r6_D_lo"], dh=M["r6_D_hi"], el=M["r6_E_lo"], eh=M["r6_E_hi"], fl=M["r6_F_lo"], fh=M["r6_F_hi"],
     dr=M["r6_D_range_over_gap"], er=M["r6_E_range_over_gap"], fr=M["r6_F_range_over_gap"], n=M["r6_n_contain_2"],
     la=M["r3_D_Rr_eq11"], lb=M["r3_D_Rr_eq14"],
@@ -1370,7 +1521,7 @@ say("Kernel (19): orders <<a:.4f>> to <<b:.4f>> (theory 4); the 1024-step values
     est=M["v2_rk4_error_estimate"], tr=M["v2_truncation_change"], dop=M["v2_dop853_gap"])
 
 # %% [markdown]
-# ### V3. Eq. 29 and Figure 2 redrawn
+# ### V3. Eq. 29 and the curve y of Figure 2 redrawn
 #
 # The bracket of E13 is checked against the direct sum of (24) (M1), and the large-$k$
 # limit against eq. 29 at $x = t/(kT)$ (M2).
@@ -1438,20 +1589,27 @@ say("**How precisely the counts fix $R/r$.** On the scatter of its three accepte
     "freedom; it leaves out the shared $t = 0$ count, and ±5 % on it moves $R/r$ by ±<<sd5:pct1>>, ±<<se5:pct1>> and "
     "±<<sf5:pct1>>), and the three are not one value (F = <<F:.0f>>).\n\n"
     "**What the choices do.** Replacing the paper's choices by the alternatives of R2 to R5 moves $R/r$ by more than its scatter: over the conversion "
-    "law, the $t = 0$ count, the excluded rows, the delay, the kernel and the constant $C$, D runs from "
+    "law, the $t = 0$ count, the excluded rows, the delay, the kernel and the constant $C$, changed one at a time, D runs from "
     "<<dl:.2f>> to <<dh:.2f>>, E from <<el:.2f>> to <<eh:.2f>>, F from <<fl:.2f>> to <<fh:.2f>>. <<n:d>> of 3 "
     "ranges contain 2, D's, and among the choices kept only by readmitting the 2 s row the paper rejects, by less than "
-    "the rounding of the counts can move it; E and F lie above 2 in value under every choice (<<ne:d>> of <<ce:d>>, "
+    "the rounding of the counts can move it; E and F lie above 2 in value under every single change (<<ne:d>> of <<ce:d>>, "
     "<<nf:d>> of <<cf:d>>), and 2 is excluded on their own standard error in <<xe:d>> of <<ce:d>> and <<xf:d>> of "
-    "<<cf:d>>.\n\n"
+    "<<cf:d>>. Two changes together go further (R6): F falls to <<pfl:.2f>>, D rises to <<pdh:.2f>> and E to "
+    "<<peh:.2f>>.\n\n"
     "**The reading.** Point IV is a statement of order, and p. 151 itself reports $R/r$ from <<pl:.2f>> to <<ph:.2f>>. "
-    "Across the choices the counts put $R/r$ between <<lo:.2f>> and <<hi:.2f>>, so the reading holds. Contact as a "
+    "Across the single changes the counts put $R/r$ between <<lo:.2f>> and <<hi:.2f>>, and across the pairs of R6 between "
+    "<<pdl:.2f>> and <<peh:.2f>>, so the reading holds as one of order. Contact as a "
     "sharp value is a separate question: on each choice's own standard error, 2 is excluded under the paper's "
     "conversion in <<nx:d>> of 3 Versuche and under <<nk:d>> of the <<nt:d>> other choices, on both sides of it. D lies below 2 under <<ns:d>> of its "
-    "<<nc:d>> choices, which the theory does not allow ($R/r = 2$ is contact, p. 151; it would need $\\nu_0$ or $C$ "
-    "off by a factor <<fd:.2f>>). The page "
-    "names no cause for D's low value; the paper leaves it open too. Three short series that Zsigmondy called "
-    "preliminary, with no counting error printed, neither validate nor refute the theory.",
+    "<<nc:d>> choices. The theory gives such values only if not every encounter unites the particles (p. 151): with "
+    "contact, $R = 2r$, the coefficient $\\varepsilon$ of eq. 27 would be <<eps:.2f>> for D; with every encounter "
+    "effective, $\\nu_0$ or $C$ would have to be off by a factor <<fd:.2f>>. The paper names incomplete union and "
+    "chance experimental error and does not decide between them; nor does this page.\n\n"
+    "**The theory.** The paper goes further and calls the experiments direct evidence, \"ein direktes Zeugnis\", that the "
+    "diffusion theory corresponds to reality in its essential features (p. 151). This page does not test that claim. It "
+    "notes that the counts do not choose between (16) and $(24)_1$ (R3), and that the three series are short, were called "
+    "preliminary by Zsigmondy and carry no counting error.",
+    eps=M["r2_D_nu0_factor"], **PAIR_ENDS,
     d=M["r2_D_Rr"], sd=M["r2_D_se"], e=M["r2_E_Rr"], se=M["r2_E_se"], f=M["r2_F_Rr"], sf=M["r2_F_se"],
     td=M["r2_D_t2"], te=M["r2_E_t2"], tf=M["r2_F_t2"], F=M["r2_anova_F"], dl=M["r6_D_lo"], dh=M["r6_D_hi"],
     el=M["r6_E_lo"], eh=M["r6_E_hi"], fl=M["r6_F_lo"], fh=M["r6_F_hi"], n=M["r6_n_contain_2"],
@@ -1471,19 +1629,25 @@ say("**How precisely the counts fix $R/r$.** On the scatter of its three accepte
 # spatial operator, and calls no pymrm operator and no Newton solve. pymrm contributes
 # two checks. `pymrm.checks.find_roots` brackets every root the page reports (the
 # maxima of $\nu_k$, the inflection of eq. 29, and the inversion of the kernel-(18)
-# curve at each count) and raises unless exactly one root lies in the scanned range.
+# curve at each count). It returns every root it finds in the scanned range, and the
+# page's own code raises unless there is exactly one.
 # `pymrm.checks.observed_orders` measures the order of the RK4 ladder and gives the
 # Richardson error estimate of the march. What the page adds to the paper is a set of
 # checks it does not print: its arithmetic in half-units, the constant $C$ its tables
 # imply, the scatter of each Versuch as a standard error, and the conversion choices
-# varied one at a time.
+# varied one at a time and in pairs.
 
 # %% [markdown]
 # ## Reuse
 #
 # - `n_k`, `y_k` and `y29` are the closed forms of constant-kernel coagulation; `rhs`
 #   and `march` integrate the truncated Smoluchowski system for any kernel of the form
-#   $\tfrac12(2 + c_i/c_j + c_j/c_i)$, and a different `rhs` gives any other kernel.
+#   $\tfrac12(2 + c_i/c_j + c_j/c_i)$, and `march(..., rhs_fn=...)` takes the right-hand
+#   side of another kernel. Check $\sum k\nu_k/\nu_0 = 1$ at the last step and raise
+#   `k_trunc` until the counts stop changing; a kernel that grows with size also needs
+#   more steps then, because RK4 is explicit. The example below the list shows a loss. A
+#   kernel that gels, such as $K_{ij} = 2ij$, loses mass after its gel point whatever
+#   `k_trunc` is.
 # - `inv_t_rows`, `rr_stats` and `shape_fit` turn a table of single-particle counts into
 #   a coagulation time and a capture radius. Quote the standard error over rows and the
 #   range over the conversion choices together: on these data the second is the larger.
@@ -1493,6 +1657,11 @@ say("**How precisely the counts fix $R/r$.** On the scatter of its three accepte
 # - A population balance with growth or a size grid belongs to the J2 pages on the
 #   general population balance (J2.1), MSMPR (J2.2), the fixed-pivot method (J2.4) and
 #   QMOM (J2.5).
+
+# %%
+say("With the kernel $K_{ij} = i + j$ (`rhs_additive`, exact solution known) the default <<K:d>> sizes lose <<m:pct1>> "
+    "of the mass by $\\tau$ = <<t:.0f>>, and $\\nu_1$ there is <<e:pct1>> too high.",
+    K=C0.k_trunc, t=TAU_MAX, m=M["reuse_additive_mass_lost"], e=M["reuse_additive_nu1_error"])
 
 # %% [markdown]
 # ### The break table
