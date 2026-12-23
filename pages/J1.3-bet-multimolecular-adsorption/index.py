@@ -27,12 +27,14 @@
 # **Catalog ID:** `J1.3` · **Structures:** `S1` (pointwise algebra / equilibrium
 # ladder), `S10` (constrained algebraic system) · **Tier:** T0
 #
-# **On the numbers printed in Brunauer, Emmett and Teller's 1938 paper, the polarization between
-# successive argon layers is about 100 times weaker than Bradley's fit of the older polarization theory
-# needs, and their own equation yields the size of one layer, and so the surface, that the older theory
-# had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
+# **On the numbers printed in Brunauer, Emmett and Teller's 1938 paper on gas adsorbed on a solid in
+# several layers, the polarization of one argon layer by the layer below it is about 100 times weaker
+# than Bradley's fit of the older polarization theory needs; and their own equation yields the amount of
+# gas in one complete layer, and with the area of one molecule the surface of the solid, which the older
+# theory had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
 # not a fit is that different gases must give one surface: over seven isotherms on silica gel the largest deviation from
-# the mean falls from 46.9 % in the fitted volume of one layer to 10.6 % in area. Most of that is
+# the mean falls from 46.9 % in the fitted volume of one layer to 10.6 % in area, on the better of the paper's
+# two packings. Most of that is
 # butane; without it the change is only 16.2 % to 10.5 %. The older theory is judged here as its
 # opponents restate it; its own papers were not read.
 #
@@ -58,13 +60,14 @@
 #    $k = 0.615$: a factor 96.8 in $C$ and 9361 in the binding energy from the printed inputs.
 #    Bradley's $k$ also lies above the limit 1/2 of eq. (1b), as footnote 3 notes, but that $k$ came
 #    from his fitted $K_1$ through the approximate eq. (1c). In the exact recursion the same
-#    $K_1 = 0.978$ gives $k = 0.49997$ and a film that decays by 1.1 % per layer. The case against
+#    $K_1 = 0.978$ gives $k = 0.49997$ and dipoles that decay by 1.1 % per layer. The case against
 #    the theory rests on the size of $C$, not on this limit.
 # 2. **Which parts of the BET case are fits, and which are tests?** The isotherm agreement is a fit.
 #    The test is that seven isotherms of six different gases, each with its own fitted
 #    $v_\mathrm{m}$, must give the same surface area once converted through cross-sections computed
 #    from bulk densities. That brings the largest deviation from 46.9 % in $v_\mathrm{m}$ to 10.6 % in
-#    area on silica gel. Most of that is butane, whose $v_\mathrm{m}$ is half that of the others:
+#    area on silica gel with the density of the liquefied gas (with that of the solidified gas the
+#    paper gives "15%"). Most of that is butane, whose $v_\mathrm{m}$ is half that of the others:
 #    without it the change is 16.2 % to 10.5 %. On charcoal, with butane left out as in the paper, it
 #    is 18.6 % to 7.9 %. The polarization theory cannot supply this test from a fit: $v_\mathrm{m}$
 #    enters it through $n = v/v_\mathrm{m}$, but the fit gives only the ratio
@@ -76,7 +79,8 @@
 #    at or below that inflection therefore cannot exceed $v_\mathrm{m}$ by more than 15.5 %. The bound
 #    is one-sided: on the butane isotherm of Table III point B is only 0.4828 of $v_\mathrm{m}$. The
 #    authors report the two "seldom differing by as much as 10 %" over the twelve isotherms of
-#    Table I; the shape of their equation already limited the excess to 15.5 %.
+#    Table I; the shape of their equation already limited the excess to 15.5 %. In Table I point B
+#    lies above $v_\mathrm{m}$ in 3 of the 12 rows only, so the limit says nothing about the others.
 #
 # One printed statement does not agree with its own table. The paper's $\pm$ is decoded from Table II
 # (four gases, centre to the nearest 10 cal, half-width to the nearest 5). Applied to Table I it shows
@@ -276,7 +280,7 @@
 # Every $E_1-E_\mathrm{L}$ printed in this paper is therefore $2.303\,RT\log c$
 # **with the prefactor already set to 1 by the authors**, and inverting footnote 16 returns
 # the authors' own fitted $c$. At one temperature the prefactor cannot be separated from
-# $E_1-E_\mathrm{L}$. Table IV gives $c$ at six temperatures, and section 8 uses them: if the
+# $E_1-E_\mathrm{L}$. Table IV gives $c$ for sulfur dioxide on silica gel at six temperatures, and section 8 uses them: if the
 # prefactor and $E_1-E_\mathrm{L}$ are both taken as independent of temperature, the prefactor comes
 # out as 6.2 and not 1, so setting it to 1 is an assumption, not a result.
 
@@ -540,7 +544,7 @@ print(f"dipole ladder, k = 0.01, 50 layers: mu_1/mu_0 = {dipole_ladder(0.01, 50)
 # %% [markdown]
 # ## Results
 #
-# ### 1. The rival theory, refuted on its own constants
+# ### 1. The polarization between layers is about 100 times too weak
 #
 # The paper's chain, reproduced input by input. Nothing here is fitted to
 # anything: $\alpha/r^3$ comes from a refractive index and a solid density, $d$
@@ -1284,6 +1288,7 @@ def pointB_stats(t1_=t1, t3_=t3, c_scale=1.0, with_butane=False):
             "inflection_over_pointB_mean": ratio, "inflection_above_pointB_pct": (ratio - 1) * 100,
             "pointB_below_inflection_pct": (1 - 1 / ratio) * 100,
             "t1_worst_vm_vs_B_pct": float(dev1.max()), "t1_rows_vm_vs_B_over_tolerance": n_over_tol,
+            "t1_rows_B_above_vm": int((t1_.point_B_cc_per_g > t1_.v_m_cc_per_g).sum()),
             "t1_rows_at_tolerance": at_tol, "t1_worst_row": str(t1_.substance.iloc[int(np.argmax(dev1.to_numpy()))]),
             "t3_butane_vm_over_B": float((t3_.v_m_cc_per_g / t3_.point_B_cc_per_g)[t3_.gas == "C4H10"].item()),
             "lowest_pointB_over_vm": float(ob.min())}
@@ -1322,6 +1327,7 @@ print(f"  worst |v_m - B|/B = {T1_WORST_VM_B:.4f} % ({PBS['t1_worst_row']}, wher
 print(f"  carry only two significant figures); rows above {_tol:g} % in exact arithmetic on the printed")
 print(f"  cells: {T1_ROWS_OVER_10} of {len(t1)}; at exactly {_tol:g} %: {', '.join(PBS['t1_rows_at_tolerance'])}")
 print("  (the paper's 'as much as' includes equality). The claim holds.")
+print(f"Point B lies above v_m in {PBS['t1_rows_B_above_vm']} of the {len(t1)} rows; only there can the ceiling matter.")
 print(f"Table III butane, which the authors flag: v_m / B = {T3_BUTANE_RATIO:.4f} "
       f"against their 'twice as large'.")
 
@@ -1365,7 +1371,7 @@ C_FLAT = (25.0, 350.0)          # the decade of c the reconstructed values span
 _flat = [inflection_ratio(cv) for cv in np.logspace(*np.log10(C_FLAT), 200)]
 print(f"authors' own fitted c to the {0.5 / (R_CAL * T_TABLE1) * 100:.2f} % the integer rounding of E "
       "allows. The ceiling")
-print(f"above them holds for every c whatever, and the curve varies by {(1 - min(_flat) / max(_flat)) * 100:.1f} % "
+print(f"above them holds for every c of the infinite-layer equation, and the curve varies by {(1 - min(_flat) / max(_flat)) * 100:.1f} % "
       "of its maximum over")
 print(f"{C_FLAT[0]:g} < c < {C_FLAT[1]:g}, so this panel is insensitive to c either way --")
 print("which is a property of the ceiling, NOT evidence that anything else on the page is.")
@@ -1379,7 +1385,7 @@ print("which is a property of the ceiling, NOT evidence that anything else on th
 # adsorbents with which we have worked that gave S-shaped isotherms". The paper adds that this amounts
 # to $v_\mathrm{m} = v(1-p/p_0)$, and gives $p/p_0 = 1/3$ as an example. Where the 760 mm point itself
 # lies it does not print. The curve of Fig. 4 for nitrogen at −183 °C, with the constants printed
-# beside it, says so: the cell below reads one point off that curve and gets about 0.28.
+# beside it, gives it: the cell below reads one point off that curve and gets about 0.28.
 #
 # That statement has an exact content. On the BET isotherm,
 #
@@ -1586,8 +1592,8 @@ print(f"  ln A = {T4F['t4_ln_prefactor']:.2f} +- {T4F['t4_ln_prefactor_se']:.2f}
       f"E1 - EL = {T4F['t4_E1_minus_EL_fit_cal']:.0f} +- {T4F['t4_E1_minus_EL_fit_se_cal']:.0f} cal/mol,")
 print(f"  against the printed {t4.E1_minus_EL_cal_per_mol.min()} to {t4.E1_minus_EL_cal_per_mol.max()} cal/mol, which "
       "assume A = 1.")
-print("If E1 - EL itself changes with temperature, which journal pp. 317-318 allow, this fit cannot")
-print("separate the two either. Setting the prefactor to 1 is an assumption, not a result.")
+print("(+- one standard error of the line). The paper itself reads these six values as an E1 - EL that")
+print("decreases with temperature (journal p. 317); then this fit cannot separate the two either. Setting the prefactor to 1 is an assumption, not a result.")
 
 
 # %% [markdown]
@@ -1989,6 +1995,7 @@ claims.exact("t1_rows_breaching_scaled", T1_ROWS_BREACHING_SCALED,
 claims.exact("t1_rows_breaching_760", SPT_760["rows_past"],
              note="Table I rows past 5 % at the 760 mm point read from Fig. 4")
 claims.exact("t1_rows_vm_vs_B_over_tolerance", T1_ROWS_OVER_10, note="Table I rows with |v_m - B|/B above 10 %")
+claims.exact("t1_rows_B_above_vm", PBS["t1_rows_B_above_vm"], note="Table I rows with point B above v_m, printed cells")
 claims.exact("t3_rows_below_threshold", n_below, note="Table III isotherms with c below the threshold 38")
 print(f"{len(claims.metrics)} claims registered")
 
@@ -2254,6 +2261,8 @@ ROWS = [
         "pointB_below_inflection_pct")),
     ("Table I Commercial Cu v_m 0.09 read as 0.08", pick(
         lambda: pointB_stats(t1_=with_cell(t1, 8, "v_m_cc_per_g", 0.08)), "t1_rows_vm_vs_B_over_tolerance")),
+    ("Table I Commercial Cu v_m 0.09 read as 0.19", pick(
+        lambda: pointB_stats(t1_=with_cell(t1, 8, "v_m_cc_per_g", 0.19)), "t1_rows_B_above_vm")),
     ("butane row put back in (the authors exclude it)", pick(
         lambda: pointB_stats(with_butane=True), "pointB_over_vm_mean", "inflection_over_pointB_mean",
         "inflection_above_pointB_pct", "pointB_below_inflection_pct")),
@@ -2434,7 +2443,7 @@ SAYS = {
     "t3_liquid_maxdev_permanent_pct": ["10.3"], "t5_vm_maxdev_with_butane_pct": ["65.2"],
     "t5_liquid_maxdev_with_butane_pct": ["31.2"], "t4_ln_prefactor": ["1.83"], "t4_ln_prefactor_se": ["0.16"],
     "t4_prefactor": ["6.2"], "t4_E1_minus_EL_fit_cal": ["674"], "t4_E1_minus_EL_fit_se_cal": ["79"],
-    "t1_rows_vm_vs_B_over_tolerance": ["1"], "single_point_threshold_two_route_reldev": ["below 1e-12"],
+    "t1_rows_B_above_vm": ["3"], "t1_rows_vm_vs_B_over_tolerance": ["1"], "single_point_threshold_two_route_reldev": ["below 1e-12"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:
@@ -2532,8 +2541,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #    Journal page 313 says the energies were obtained *from* $c$ through
 #    footnote 16 with the prefactor set to 1, so converting back returns the
 #    authors' fit and nothing more. With $c$ at several temperatures the two can be separated if both
-#    are constant: Table IV then gives a prefactor of 6.2 ($\ln A$ = 1.83 ± 0.16) and 674 ± 79
-#    cal/mol. What the paper also shows is that a $c$ carried to another
+#    are constant: Table IV then gives, for sulfur dioxide on silica gel, a prefactor of 6.2
+#    ($\ln A$ = 1.83 ± 0.16) and 674 ± 79 cal/mol (± one standard error of the line). What the paper also shows is that a $c$ carried to another
 #    temperature with a constant $E_1-E_\mathrm{L}$ can be far off: a factor 2.24 for nitrogen on
 #    catalyst 954 from 90.1 to 77.3 K (Fig. 4 calculated against Fig. 3 fitted). Fit $c$ again at each
 #    temperature.

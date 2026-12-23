@@ -1,11 +1,13 @@
 # J1.3: BET 1938, the theory that yields the surface, against the theory that has to be given it
 
-**On the numbers printed in Brunauer, Emmett and Teller's 1938 paper, the polarization between
-successive argon layers is about 100 times weaker than Bradley's fit of the older polarization theory
-needs, and their own equation yields the size of one layer, and so the surface, that the older theory
-had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
+**On the numbers printed in Brunauer, Emmett and Teller's 1938 paper on gas adsorbed on a solid in
+several layers, the polarization of one argon layer by the layer below it is about 100 times weaker
+than Bradley's fit of the older polarization theory needs; and their own equation yields the amount of
+gas in one complete layer, and with the area of one molecule the surface of the solid, which the older
+theory had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
 not a fit is that different gases must give one surface: over seven isotherms on silica gel the largest deviation from
-the mean falls from 46.9 <!-- claim: t3_vm_maxdev_pct --> % in the fitted volume of one layer to 10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area. Most of that is
+the mean falls from 46.9 <!-- claim: t3_vm_maxdev_pct --> % in the fitted volume of one layer to 10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area,
+on the better of the paper's two packings. Most of that is
 butane; without it the change is only 16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> %. The older theory is judged here as its
 opponents restate it; its own papers were not read.
 
@@ -79,11 +81,11 @@ $\mu_i = k(\mu_{i-1}+\mu_{i+1})$ itself. At the computed $k$ it returns eq. (1b)
 1e-12 <!-- claim: ladder_vs_eq1b_reldev -->, wherever the ladder is cut (relative spread below
 1e-12 <!-- claim: ladder_truncation_spread_physical --> over 100 to 600 layers). At $k$ = "0.615" the
 spread is 4.48 <!-- claim: ladder_truncation_spread_bradley -->, which tests eq. (1c) and not the
-theory: his $K_1$ = 0.978 <!-- claim: bradley_K1 --> needs
-$k$ = 0.49997 <!-- claim: bradley_k_exact --> in the recursion, and there the film decays by
+theory: his $K_1$ = 0.978 <!-- claim: bradley_K1 --> for aluminum sulfate needs
+$k$ = 0.49997 <!-- claim: bradley_k_exact --> in the recursion, and there the dipoles decay by
 1.1 <!-- claim: bradley_film_decay_pct --> % per layer. The case against the theory rests on the size
-of $C$. With BET's own surface for Bradley's copper sulfate his fit gives
-$C$ = 0.50 <!-- claim: bradley_C_area_corrected -->, still
+of $C$. For his copper sulfate BET take as one layer what he counted as
+"about 18.5 layers"; with the slope of his fit kept, his $C$ becomes 0.50 <!-- claim: bradley_C_area_corrected -->, still
 49 <!-- claim: C_factor_area_corrected --> times the computed ratio.
 
 **3. The BET evidence, split into what was fitted and what was not.** The
@@ -92,8 +94,9 @@ reports it as a metric. What is *not* a fit is that seven isotherms of six diffe
 its own fitted $v_\mathrm{m}$, must give the same surface area once converted through
 cross-sections computed from bulk densities. That brings the largest deviation from
 46.9 <!-- claim: t3_vm_maxdev_pct --> % in $v_\mathrm{m}$ to
-10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area on silica gel (factor
-4.42 <!-- claim: discrimination_factor_silica -->). Most of that is butane, whose $v_\mathrm{m}$ is
+10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area on silica gel with the density of the
+liquefied gas (factor 4.42 <!-- claim: discrimination_factor_silica -->; with that of the solidified gas the
+paper gives "15%"). Most of that is butane, whose $v_\mathrm{m}$ is
 half that of the others: without it the change is
 16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to
 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> %, and for the five isotherms of N₂, A, O₂ and CO
@@ -119,7 +122,9 @@ that is 1.1547 <!-- claim: bet_inflection_ceiling -->, for every $c$.
 So on such an isotherm a point read at or below the inflection sits *above*
 $v_\mathrm{m}$ by 15.5 <!-- claim: ceiling_excess_pct --> % at the very most. With at most $n$ layers,
 eq. (B), the limit is higher: 1.164 <!-- claim: ceiling_eqB_n6 --> at $n = 6$ and
-1.194 <!-- claim: ceiling_eqB_n5 --> at $n = 5$. **The bound is one-sided**: nothing
+1.194 <!-- claim: ceiling_eqB_n5 --> at $n = 5$. In Table I point B lies above
+$v_\mathrm{m}$ in 3 <!-- claim: t1_rows_B_above_vm --> of the twelve rows only, so the limit says nothing
+about the others. **The bound is one-sided**: nothing
 limits such a point from below, and on this paper's own Table III
 butane isotherm point B is only 0.4828 <!-- claim: lowest_pointB_over_vm --> of
 $v_\mathrm{m}$. Over the eighteen non-butane pairs mean(inflection / point B) =
@@ -231,10 +236,12 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   returns the authors' fitted $c$ to the 0.28 <!-- claim: c_rounding_cost_pct --> %
   the integer $E$ column costs.
 - **The prefactor of footnote 16 is an assumption.** At one temperature it cannot be separated from
-  $E_1-E_\mathrm{L}$. Table IV gives $c$ at six temperatures: if prefactor and $E_1-E_\mathrm{L}$ are
-  both taken as constant, they come out as 6.2 <!-- claim: t4_prefactor -->
+  $E_1-E_\mathrm{L}$. Table IV gives $c$ for sulfur dioxide on silica gel at six temperatures. The paper
+  reads them as an $E_1-E_\mathrm{L}$ that decreases markedly with decreasing temperature. If instead
+  prefactor and $E_1-E_\mathrm{L}$ are both taken as constant, they come out as 6.2 <!-- claim: t4_prefactor -->
   ($\ln A$ = 1.83 <!-- claim: t4_ln_prefactor --> ± 0.16 <!-- claim: t4_ln_prefactor_se -->) and
-  674 <!-- claim: t4_E1_minus_EL_fit_cal --> ± 79 <!-- claim: t4_E1_minus_EL_fit_se_cal --> cal/mol.
+  674 <!-- claim: t4_E1_minus_EL_fit_cal --> ± 79 <!-- claim: t4_E1_minus_EL_fit_se_cal --> cal/mol (± one
+  standard error of the line).
 - **A $c$ carried to another temperature can be far off.** Nitrogen on catalyst 954 at 77.3 K has
   $c$ = "156.7" fitted directly in Fig. 3, against 350.36 <!-- claim: c_fig4_at_77K --> implied by the
   "900" cal that Fig. 4 carries over from the −183 °C fit for its *calculated* curve, a factor
@@ -285,7 +292,7 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   eq. (1c); in the exact recursion the same $K_1$ gives $k$ = 0.49997 <!-- claim: bradley_k_exact -->
   and a decaying film.
 - 2026-12-23: said that the prefactor of footnote 16 is "**not measurable anywhere in this paper**".
-  Table IV gives $c$ at six temperatures, and with both constants independent of temperature the
+  Table IV gives $c$ for sulfur dioxide on silica gel at six temperatures, and with both constants independent of temperature the
   prefactor is 6.2 <!-- claim: t4_prefactor -->.
 - 2026-12-23: said that the single-point rule "does not survive" the factor
   2.24 <!-- claim: c_two_routes_factor_77K -->, and took that factor as the doubt on every $c$. It is
@@ -295,3 +302,6 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   4.1 <!-- claim: single_point_worst_760_pct --> % low.
 - 2026-12-23: said that other gases failing the 5 % "is why the authors scoped the sentence to
   nitrogen". The paper gives no reason, and carbon monoxide on the same silica gel passes.
+- 2026-12-23: called the ceiling $2/\sqrt3$ "the page's own result" and gave it "for every $c$ whatever". A
+  web search summary of Gregg and Sing's textbook gives its content, and it holds for the infinite-layer
+  equation only; with at most five layers the limit is 1.194 <!-- claim: ceiling_eqB_n5 -->.

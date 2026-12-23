@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -619,6 +619,11 @@
       "value": 1,
       "note": "Table I rows with |v_m - B|/B above 10 %"
     },
+    "t1_rows_B_above_vm": {
+      "kind": "exact",
+      "value": 3,
+      "note": "Table I rows with point B above v_m, printed cells"
+    },
     "t3_rows_below_threshold": {
       "kind": "exact",
       "value": 4,
@@ -918,6 +923,9 @@
     "t4_E1_minus_EL_fit_se_cal": [
       "79"
     ],
+    "t1_rows_B_above_vm": [
+      "3"
+    ],
     "t1_rows_vm_vs_B_over_tolerance": [
       "1"
     ],
@@ -1177,6 +1185,9 @@
     "t1_rows_vm_vs_B_over_tolerance": [
       "Table I Commercial Cu v_m 0.09 read as 0.08"
     ],
+    "t1_rows_B_above_vm": [
+      "Table I Commercial Cu v_m 0.09 read as 0.19"
+    ],
     "t3_butane_vm_over_B": [
       "Table III butane point B 28.1 read as 58.1"
     ],
@@ -1316,7 +1327,7 @@
     ]
   },
   "rows": {
-    "defined": 75,
-    "recorded": 75
+    "defined": 76,
+    "recorded": 76
   }
 }
