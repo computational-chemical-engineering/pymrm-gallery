@@ -60,6 +60,13 @@ flagged_rows:
      tenths of a degree. Three constants fitted to three rows leaves zero degrees
      of freedom, so their agreement with his formula is exact by construction and
      is not evidence. Anything validating against those rows must say so."
+  - "Six rows print a k/c that does not follow from their own T_in, T_out, T_bath and
+     mass flow by his working formula (with mu_1 = 2.7043). Formula over printed
+     column, minus 1: water I at T_in 39.24 C +6.3 %, cuso4 III at 38.50 C +5.3 %, alcohol II at
+     34.52 C -3.4 %, nacl I at 34.06 C -2.7 %, nacl II at 35.47 C -2.7 %, znso4 I at
+     27.08 C -1.5 %. The other 45
+     rows agree within 0.8 %. The rows on journal pages 91 and 92 agree with the
+     page image, so this is in the print; which of the printed entries is wrong is not known."
   - "Water has no specific_heat column value: Graetz gives c = 1.001 at 23 C and
      1.003 at 35 C rather than one number, and applies it row by row."
 

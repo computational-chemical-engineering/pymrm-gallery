@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import GraetzTube, amplitudes, decay, eigen  # noqa: E402
+from model import GraetzTube, amplitudes, decay, eigen, film_modes  # noqa: E402
 
 PAGE = HERE.name
 
@@ -29,6 +29,26 @@ def test_coarse_solve_close_to_series():
     s = GraetzTube(n_z=60, n_r=16).solve()
     mu, _ = decay(s["x"], s["cup"])
     assert abs(mu / 2.7043644 - 1) < 2e-2
+
+
+def test_slab_means_and_nusselt():
+    """The slab takes slab weights: Nu on the hydraulic diameter is 7.541."""
+    tube = GraetzTube(n_z=100, n_r=32, nu_r=0)
+    s = tube.solve()
+    assert abs(tube.area_w.sum() - 1.0) < 1e-12
+    nu = tube.nusselt(s["theta"])[1][np.argmin(abs(s["x"] - 0.5))]
+    assert abs(2 * nu / 7.5407 - 1) < 5e-3
+
+
+def test_wall_resistance():
+    """At Bi = 10 the solve, the film modes and the closed form of Nu agree."""
+    tube = GraetzTube(n_z=200, n_r=48, inv_bi=0.1)
+    s = tube.solve()
+    mus, ps = film_modes(eigen(n_modes=1, hi=4.0), [0.0, 0.1])
+    mu, p = decay(s["x"], s["cup"])
+    assert abs(mu / mus[1, 0] - 1) < 5e-3 and abs(p / ps[1, 0] - 1) < 1e-2
+    nu = tube.nusselt(s["theta"])[1][np.argmin(abs(s["x"] - 0.5))]
+    assert abs(nu * (4 / mus[1, 0] ** 2 - 0.1) / 2 - 1) < 5e-3
 
 
 def test_stored_claims_reproduced():

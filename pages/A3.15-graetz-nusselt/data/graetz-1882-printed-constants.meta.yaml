@@ -21,12 +21,14 @@ acquisition:
     resolution - rendering higher only interpolates). Ambiguous glyphs were
     magnified 10x and compared against unambiguous instances of both candidate
     digits elsewhere on the same page.
-    ONE GLYPH HAD TO BE ARGUED RATHER THAN READ, and a headline claim turns on
-    it: the third digit-group of `series_coeff_mu10` is broken on the bitmap and
-    renders as a bracket. At 16x it has an open left side, two left-hand
-    terminals and no closed upper bowl, so it is a 3 and the coefficient is
-    3.4938e-9. See printed_defects for what the alternative reading would have
-    cost.
+    ONE GLYPH HAD TO BE ARGUED RATHER THAN READ: the leading digit of
+    `series_coeff_mu10` is damaged on the bitmap. What is left of the ink has an
+    open left side and two left-hand terminals, which looks like a 3, but it is also
+    what a 9 with a broken bowl leaves: at native resolution the ink of the glyph is
+    covered 98 % by the intact 9 of "459" on the same line and 76 % by the 3 of
+    "493". The csv row holds the reading 9, the one the page uses, and its note says
+    the digit is damaged. The page also computes with the other reading, 3, and prints
+    both; the reasons for 9 are under printed_defects.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-08-05
   estimated_error: "None beyond the paper's own rounding."
@@ -50,8 +52,8 @@ validation:
     terms of the V(x) power series term for term. It does NOT reproduce
     `series_coeff_mu8` (exact 1.4507983788e-6 against the printed 1.4592e-6,
     +0.58 %) or `series_coeff_mu10` (exact 9.2671448198e-9 against the printed
-    3.4938e-9, a factor of 2.65). Those two are arithmetic slips in the paper,
-    established against a derivation rather than against another printing.
+    9.4938e-9, +2.4 %, with the damaged digit read as 9). Those two are small slips
+    in the paper, established against a derivation rather than against another printing.
 
 printed_defects:
   - "`mu1_working_formula` = 2.4013. The exponent of the working formula on
@@ -61,19 +63,17 @@ printed_defects:
      deviation, with 2.4013 to 26.3 %. It is a misprint, not a different
      calculation. Note that 2.401 appears on page 86 as the brass-wall-corrected
      Bessel root, a plausible compositor's substitution."
-  - "`series_coeff_mu8` and `series_coeff_mu10` are wrong; see what_it_tests.
-     CAUTION ON THE mu^10 READING. Its third digit-group is a broken glyph (see
-     acquisition.procedure). Read as 3 - which is what the magnified glyph is -
-     the printed value is 3.4938e-9, a factor of 2.65 from exact. Read as 9 it
-     would be 9.4938e-9, only 2.4 % from exact, i.e. an ordinary rounding slip
-     and no 'factor of 2.65' claim at all. The notebook prints both alternatives
-     side by side. The mu^8 slip (+0.58 %) does not depend on this glyph, and
-     neither does anything else on the page."
+  - "`series_coeff_mu8` (+0.58 %) and `series_coeff_mu10` (+2.4 %) are slightly
+     wrong; see what_it_tests. THE mu^10 ROW OF THE CSV HOLDS 9.4938e-9, the reading
+     of its damaged leading digit as a 9, and its note says the digit is damaged (see
+     acquisition.procedure); reading a 3 would give 3.4938e-9. Two things decide it. With 9 his polynomial has its first root at
+     2.70439, with 3 at 2.70464, and he prints 2.7043. And the exact coefficient is
+     9.2671e-9. The notebook computes with both readings and prints them side by side."
   - "`graetz_root_mu2` = 6.50 is 2.68 % below the true second eigenvalue
-     6.6790309. It cannot be recovered from his own printed polynomial either -
-     truncated at mu^10 that polynomial has its second positive root at 5.955, and
-     truncated with the *correct* coefficients it has no second positive root at
-     all. The 10-term series locates mu_1 to 1e-4 and cannot locate mu_2."
+     6.6790309. It cannot be recovered from his own printed polynomial either:
+     truncated at mu^10, that polynomial has no second positive root, and neither has
+     the one with the exact coefficients. The truncated series locates mu_1 to 1e-4
+     and cannot locate mu_2."
 
 columns:
   - {name: quantity, unit: "-",    description: "identifier used in the notebook"}
