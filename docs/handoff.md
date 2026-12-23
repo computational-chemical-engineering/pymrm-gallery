@@ -490,7 +490,7 @@ structural and now supports nothing.
 | `A3.3` Danckwerts renewal | The √D exponent is not testable from this paper | both fits have zero residual **by construction**; a real test needs a factor 1.53 in D |
 | `A3.6` Calderbank–Moo-Young | Three misprints proved in the F2.3 order | eq. (6) cannot produce eq. (7); citation read past a text layer claiming "1981, vol 19" |
 | `A3.7` van 't Riet | Eqs. 8/9 **originate** in this review; one exponent of four is unsupported | the fixer's diameter-for-height bug became the page's best break row |
-| `A3.8` Onda | A structural ceiling (2/3, 0.800) that two of his own six exponents violate | fourteen constants verified across two separate typesettings in the same PDF |
+| `A3.8` Onda | A structural ceiling (2/3, 0.800) that two of his own six exponents violate | thirteen of the fourteen constants verified across two separate typesettings in the same PDF |
 | `A3.12` Yagi–Kunii | "Two independent tabulations" were one reading — 0.000000 % thrice | γ is identifiable after all; figure review still owed (see decisions page) |
 | `A3.15` Graetz 1882 | His 3-constant calibration cannot fail; computing the constants breaks it | the three fitted runs then differ by 15.6 % between the lowest and the highest flow, 6.5σ on the widest error budget; among the runs never fitted the spread rests on the lowest head, with two consistent runs. The cause is open |
 | `A4.5` Fuller–Schettler–Giddings | The held-out test the authors said was impossible: LOO +31 % | text layer silently altered 24 of 340 digits; φ′ impossible as printed |

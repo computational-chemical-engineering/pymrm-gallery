@@ -9,7 +9,7 @@ err_eq1_pct,20.0,%,56,"Eq. (1) applicable within +-20% error for Raschig rings, 
 err_kL_pct,20.0,%,57,"k_L correlated by Eq. (2) within an error of +-20% for organic solvents as well as water"
 err_vaporization_pct,30.0,%,61,"Eq. (3) for gas absorption is also applicable to the vaporization process within +-30% error"
 err_height_pct,30.0,%,60,"agreements of Z_cal with Z_act are within +-30% except columns higher than 1.0 m"
-norman_ratio,0.61,-,57,"the exponent of Re_L in Eq. (2) is nearly equal to 0.61 of that derived by Norman"
+norman_exponent_printed,0.61,-,57,"The exponent of Re_L in Eq. (2) coincides with that derived on the wetted area basis by Krevelen-Hoftijzer and Fujita-Hayakawa, and also is nearly equal to 0.61 of that derived by Norman in a model apparatus."
 sigma_min_water_dyn_cm,50.0,dyn/cm,61,"water systems of higher surface tension than about 50 dynes/cm"
 sigma_surfactant_dyn_cm,47.0,dyn/cm,57,"surface tensions of the surfactant solutions in this work were 47 dynes/cm"
 L_fig4_kg_m2_hr,7800.0,kg/(m2 hr),59,"Fig. 4 caption: comparison of k_G a data for vaporization at L = 7800 kg/m2 hr"

@@ -13,7 +13,7 @@ equation,role,symbol,value,printed_as,page,term
 2,exponent,e_Sc_L,-0.5,-1/2,57,Sc_L = mu_L/(rho_L D_L)
 2,exponent,e_atDp_L,0.4,0.4,57,a_t D_p
 3,prefactor,C_kG,5.23,5.23,58,prefactor of the gas-side coefficient (upper group)
-3,prefactor,C_kG_small,2.0,2.00,58,prefactor for Raschig rings < 15 mm and Berl saddles < 1/2 in (lower group)
+3,prefactor,C_kG_small,2.0,2.00,58,prefactor of the lower group of Fig. 3 (Raschig rings of 3/8 in to 15 mm and Berl saddles of 1/2 in)
 3,exponent,e_Re_G,0.7,0.7,58,Re_G = G/(a_t mu_G)
 3,exponent,e_Sc_G,0.3333333333333333,1/3,58,Sc_G = mu_G/(rho_G D_G)
 3,exponent,e_atDp_G,-2.0,-2.0,58,a_t D_p

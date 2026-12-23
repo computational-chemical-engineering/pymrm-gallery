@@ -16,92 +16,69 @@
 
 # %% [markdown]
 # ---
-# title: "The Onda correlations, and which of their fourteen constants the paper can see"
-# description: "Three coupled correlations - wetted area, liquid-side and gas-side coefficients - with the area feeding the other two. The gas-side constants are pinned to 0.45 % by an identity the paper prints twice and never checks; the liquid-side exponent set turns out to cap the measured slope of k_L a against L at 0.800, and two of Onda's own six runs sit above that cap. Every printed constant is then placed inside a pymrm counter-current absorber and its elasticity computed two ways, which is what shows that one exponent is inert wherever the packing and the liquid have the same surface tension."
+# title: "The Onda correlations, and which of their fourteen constants a column design can feel"
+# description: "Three coupled correlations, for wetted area, liquid-side and gas-side coefficients, put into a pymrm counter-current absorber to see how far each printed constant moves the packed height. At the design point the gas-side Reynolds exponent counts most, and the gas-side Schmidt exponent counts only when the Schmidt number differs from 1. Eq. (4) of the paper is recovered from eq. (3) to 0.45 %. The exponents of eqs. (1) and (2) cap the predicted slope of k_L a against L at 0.800, and two of the six measured slopes in Onda's Table 1 lie above it."
 # categories: [sec:A, struct:S3, tier:T1, data:tier3, phase:gas-liquid]
 # date: 2026-08-05
 # ---
 #
-# # The Onda correlations, and which of their fourteen constants the paper can see
+# # The Onda correlations, and which of their fourteen constants a column design can feel
 #
 # **Catalog ID:** `A3.8` · **Structures:** `S3` (1D steady BVP) · **Tier:** T1
 #
-# Onda, Takeuchi and Okumoto (1968) is the packed-column workhorse: three
-# correlations that between them give the wetted area, the liquid-side coefficient
-# and the gas-side coefficient, from packing geometry and fluid properties alone.
-# It is still the default in process simulators.
+# Onda, Takeuchi and Okumoto (1968) give the wetted area and the liquid-side and
+# gas-side mass transfer coefficients of a packed column in three correlations
+# with fourteen printed constants. **In one design (95 % removal, air and water on
+# 1-in spheres) the packed height feels these constants very unequally: 1 % more on
+# the gas-side Reynolds exponent shortens the column by 2.8 %, the most of all,
+# while even doubling the gas-side Schmidt exponent moves it by only 0.73 %.** That
+# small effect belongs to a gas with a Schmidt number near 1; at a Schmidt number of
+# 0.6 the same doubling gives 12.7 %. The exponent on the surface tensions has no
+# effect at all when the packing's critical surface tension equals the surface
+# tension of the liquid. Whatever the prefactors, the exponents also cap the slope of
+# $\ln(k_L a)$ against $\ln L$ at 0.8, and two of the six slopes in the authors'
+# Table 1 lie above that cap.
 #
-# Structurally it is not one correlation but **three coupled ones**, and the
-# coupling runs one way: the wetted area $a_w$ appears inside the liquid-side
-# Reynolds number, so eq. (1) feeds eq. (2), while eq. (3) for the gas side is
-# built on the *total* area and does not see $a_w$ at all. That asymmetry is the
-# whole reason the page is worth building, and it is where the interesting numbers
-# turn out to be.
+# The three correlations are coupled one way: the wetted area $a_w$ appears inside
+# the liquid-side Reynolds number, so eq. (1) feeds eq. (2), while eq. (3) for the gas
+# side is built on the *total* area and does not see $a_w$.
 #
-# The page does four separate things and keeps them apart.
+# The page does four separate things.
 #
-# 1. **Transcribes fourteen printed constants** - eq. (3)'s prefactor is branched,
-#    so it is printed twice - and checks the transcription
-#    against a *second printing of the same three equations* inside the same PDF,
-#    the companion article that starts on journal page 62 restates all of them.
+# 1. **Transcribes fourteen printed constants**, two of them alternative prefactors
+#    of eq. (3), and checks thirteen of them against a second printing on journal
+#    page 62.
 # 2. **Recovers eq. (4) from eq. (3).** The authors rearrange the gas-side
-#    correlation into a $j_D$ factor and print the result without showing the
-#    working. Redoing that working two independent ways gives 0.774443 against
-#    their printed **0.771**, and the exponent to machine precision. It is the only
-#    check on this page that pins all four gas-side constants at once.
-# 3. **Finds a ceiling the correlation cannot exceed.** Combining eqs. (1) and (2)
-#    forces the local slope $\mathrm{d}\ln(k_L a)/\mathrm{d}\ln L$ into the window
-#    $(2/3,\,0.8]$, **for any packing, any liquid and any flow rate**, because it
-#    depends on the exponent set alone and on no prefactor. Onda's own Table 1
-#    prints six measured slopes. Two of them, both spheres, are **above the
-#    ceiling**.
-# 4. **Puts all fourteen constants inside a pymrm counter-current absorber** and
-#    measures the elasticity of the packed height to each, analytically and by
-#    finite differences on the solved column. That is what shows which constants a
-#    design calculation can actually feel, and that one of them,
-#    $(\sigma_c/\sigma)^{0.75}$, is **exactly inert** whenever the packing's
-#    critical surface tension equals the liquid's.
+#    correlation into a $j_D$ factor and print the result without the working.
+#    Redoing it two ways gives 0.774443 against their printed **0.771**. This checks
+#    the four gas-side constants together: the exponent tests 0.7, the missing
+#    Schmidt number tests 1/3, and the prefactor tests 5.23 and $-2.0$ as one product.
+# 3. **Finds the ceiling** of $\mathrm{d}\ln(k_L a)/\mathrm{d}\ln L$, which holds for
+#    any packing, liquid and flow rate, and compares it with Table 1.
+# 4. **Puts the constants inside a pymrm counter-current absorber** and measures how
+#    far each one moves the packed height.
 #
-# **What this page is not.** Eqs. (2) and (3) were fitted to the very $k_L a$ and
-# $k_G a$ data any comparison here would use, including Onda's own Table 1 runs,
-# which page 57 says were replotted against eq. (2) in Fig. 2. Nothing on this page
-# is an out-of-sample test of those fits and nothing is labelled as one. The two
-# comparisons that *are* free of that circularity are named where they occur:
-# the eq. (4) identity, which is arithmetic the paper owes and never shows; and
-# the exponent window, which no prefactor can move.
+# **What this page is not.** It does not repeat the paper's own tests of eqs. (2) and
+# (3). The paper draws eq. (2) through the water data of Fig. 1 and eq. (3) through
+# the absorption data of Fig. 3, and then compares them with organic-solvent data
+# (Fig. 2, which includes the runs of Table 1), vaporization data (Fig. 7) and
+# distillation heights (Fig. 8). This page uses the six printed exponents of Table 1
+# and no point of any figure.
 
 # %% [markdown]
 # ## Background
 #
-# **Which paper this is, and how that was established.** The file on disk is
-# `Onda1968-gas-liquid-mass-transfer-packed-columns-JCEJ1-56.pdf`. A filename carries
-# no verified metadata, so the article was identified by reading it. Journal page 56 carries the title *"MASS TRANSFER COEFFICIENTS BETWEEN GAS
-# AND LIQUID PHASES IN PACKED COLUMNS"*, the byline *"KAKUSABURO ONDA, HIROSHI
-# TAKEUCHI\*\* AND YOSHIO OKUMOTO / Dept. of Chem. Eng., University of Nagoya,
-# Nagoya"*, and the footnote *"Received on July 10, 1967"*. The running feet read
-# *"JOURNAL OF CHEMICAL ENGINEERING OF JAPAN"* and *"VOL.1 NO.1 1968"*, and the
-# printed folios run 56 to 62, so the filename encodes volume 1, page 56.
-#
-# That reading was then checked against CrossRef for `10.1252/jcej.1.56`, which
-# returns the same title, the same three author surnames, container *Journal of
-# Chemical Engineering of Japan*, volume 1, issue 1, pages 56–62, 1968. **Title,
-# authors, volume, issue, page range and year all agree with the page images**, so
-# the DOI is verified rather than auto-resolved from a terse citation.
+# **Which paper this is.** The article was identified by reading it: journal page 56
+# carries the title, the three-author byline and *"Received on July 10, 1967"*, the
+# running feet read *"VOL.1 NO.1 1968"*, and CrossRef returns the same title, authors,
+# volume, issue and pages 56 to 62 for `10.1252/jcej.1.56`.
 #
 # Two other articles sit inside the same seven-page PDF and neither is used: page
 # 56 opens with the last column of a preceding bubble-column paper, and page 62
 # begins *"Gas absorption with chemical reaction in packed columns"* by Onda, Sada
-# and Takeuchi. That companion article earns exactly one job here, it **reprints
-# all three correlations verbatim in its introduction**, giving a second,
-# independently typeset printing against which every constant was checked.
-#
-# **Where the resolution rule bites.** `pdfimages -list` reports all seven pages as
-# CCITT-G4 bilevel, 2456 × 3330 px at **300 ppi native**. Rendering at 600 dpi
-# would interpolate and add nothing. Every equation and every table cell here was
-# read from a 300 dpi render, **cropped to a single line and re-read at that
-# resolution**, necessary because the 1968 typesetting sets exponents at roughly a
-# quarter of body size, and at page scale `-0.05` and `0.05`, or `-2.0` and `-2.6`,
-# are not separable.
+# and Takeuchi. That companion article has one job here: it **reprints the three
+# correlations in its introduction**, with 5.23 only, which gives a second printing
+# of thirteen of the fourteen constants.
 #
 # **The problem Onda is solving.** A packed absorption column has three unknowns a
 # designer cannot measure: how much of the packing surface is actually wet, how
@@ -119,8 +96,9 @@
 # by wetting experiments; $a$ is the *interfacial* area for mass transfer. Setting
 # them equal is a modelling choice, and the paper's own conclusion states it as
 # one: *"Assuming that the wetted surface area evaluated by Eq. (1) is identical
-# with the gas-liquid interfacial area…"*. Nothing on this page tests it, nothing
-# in the paper can, because $a_w$ never appears except multiplied by a coefficient.
+# with the gas-liquid interfacial area…"*. Nothing on this page tests it. The
+# companion article that starts on page 62 announces a test with pseudo-first-order
+# absorption data; only its first page was read here.
 #
 # **Neighbouring pages.** `A3.1` (Whitman) is the two-film theory whose $k_G$ and
 # $k_L$ these correlations supply; `F3.1` (Hatta) and `F3.5` cover what happens when
@@ -179,7 +157,9 @@
 # spheres under **vaporization** *"the constant of Eq.(3) might be changed into
 # 2.00"*. The paper gives no mechanism, *"this cause is not clear at present"*,
 # only the observation that $k_G a$ for packings below 15 mm falls with increasing
-# $a_t$. Both branches are exercised below.
+# $a_t$. The two limits differ, and Fig. 3 settles it for absorption: its lower group
+# holds Raschig rings of 3/8 in, 10 mm, 1/2 in and 15 mm and Berl saddles of 1/2 in.
+# Both branches are exercised below.
 #
 # **Eq. (4), the same thing as a $j_D$ factor** (page 58). The authors note that
 # $a_t D_p = 6(1-\varepsilon) = 3.4$ for spheres and state, without showing the
@@ -202,8 +182,8 @@
 #
 # and Onda remarks that *"the agreement between Eqs. (4) and (5) is fairly good
 # within the region of $100 < GD_p'/\mu_G(1-\varepsilon) < 10{,}000$"*. That
-# sentence is the one comparison in the paper against data the authors did not fit,
-# and it is quantified below.
+# compares eq. (4) with another author's correlation for a gas-solid experiment, and
+# it is quantified below.
 #
 # **Eq. (6), the design equation** (page 60):
 #
@@ -235,8 +215,9 @@
 #   print the sphere relation $a_t D_p = 6(1-\varepsilon) = 3.4$, so every
 #   calculation on this page that needs a geometry uses **spheres**, with $a_t$ and
 #   $\varepsilon$ taken from that printed statement and from nothing else.
-# - **$\sigma_c$ for any packing material.** Not printed in this article; it lives
-#   in ref. 18. So $\sigma_c/\sigma$ is carried as an **explicit page parameter**,
+# - **$\sigma_c$ for any packing material.** Not printed in this article, which
+#   takes eq. (1) from ref. 18 (not read for this page). So $\sigma_c/\sigma$ is
+#   carried as an **explicit page parameter**,
 #   set to 0.85 for the base case and swept from 0.5 to 1.5 below. That value is a
 #   page choice and is labelled as one everywhere it is used; the sweep says what it
 #   costs. It also produces the page's cleanest negative result: at
@@ -250,7 +231,7 @@
 # standard property tables, at gas and liquid loadings inside the ranges the paper
 # itself prints for its vaporization runs ($L$ = 5000–8000 kg/(m² hr), Figs. 4
 # and 6). **No metric derived from that column is a claim about the paper.** The
-# column exists to make all fourteen constants live simultaneously and to measure
+# column exists to make the constants live simultaneously and to measure
 # which of them a design calculation can feel; its elasticities are properties of
 # the correlation set, and the two that matter, $f_G$ and the wetting function
 # $\varphi$, are reported so the numbers can be re-scaled to any other case.
@@ -271,7 +252,7 @@
 # - A straight equilibrium line $y^* = m x$. Onda's Fig. 9 is precisely a study of
 #   what happens when $m$ varies down a column; that is not attempted here and the
 #   page says so.
-# - $a = a_w$, Onda's assumption, untested here and untestable from this paper.
+# - $a = a_w$, Onda's assumption, untested here.
 # - Isothermal, no reaction, plug flow in both phases, no axial dispersion. Axial
 #   dispersion in a packed absorber is `A2.6`'s subject, not this page's.
 
@@ -319,16 +300,12 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 #   captions and legends of Figs. 4 and 6.
 #
 # **Tier.** The correlation constants are tier 6, the authors' own fits. Table 1
-# reduces the authors' own measurements, so it is tier 3 in origin, but it is
-# **not out-of-sample**: page 57 states these runs were replotted against eq. (2)
-# in Fig. 2. The page's Table 1 comparison is therefore in-sample, and is presented
-# as such. What makes it worth doing anyway is that the quantity compared, the
-# exponent window, cannot be moved by any fit of any prefactor.
+# reduces the authors' own measurements, so it is tier 3 in origin. Page 57 compares
+# these runs with eq. (2) in Fig. 2, after drawing eq. (2) through the water data of
+# Fig. 1; it does not say that they were used in the fit. The quantity compared here,
+# the exponent window, cannot be moved by any fit of any prefactor.
 #
-# **This page loads no other page's dataset**, so no cross-page reconciliation is
-# owed. It is a deliberate choice: `A3.1` holds Whitman's HCl equilibrium data and
-# `A3.4` holds a digitised Sherwood-number scatter, and neither contains a packed-
-# column mass velocity that could be compared with anything here.
+# This page loads no other page's dataset.
 
 # %%
 import gallery_utils as gu
@@ -377,7 +354,9 @@ display(T1)
 # main article on pages 56–58, and again in the introduction of the companion
 # article that begins on page 62, renumbered (there $a_w$ is eq. 1, $k_G$ eq. 2 and
 # $k_L$ eq. 3). The two printings were cropped and read independently, and agree
-# character for character on all fourteen constants.
+# character for character on the thirteen constants they share. The fourteenth, the
+# lower-branch 2.00, is not in the companion article; this article prints it on page
+# 58, in Fig. 3 and on page 60.
 #
 # That is a genuine transcription check, two separate typesettings of the same
 # equations, but it is worth being precise about **what it cannot catch**: a
@@ -387,7 +366,7 @@ display(T1)
 # derived from them.
 
 # %%
-# The fourteen constants of eqs. (1)-(3), as read from the two printings.
+# The fourteen constants of eqs. (1)-(3), thirteen of them read from two printings.
 # Fourteen, not thirteen, because eq. (3) prints its prefactor twice: 5.23 and 2.00.
 C_AW, E_SIG, E_RE_L, E_FR_L, E_WE_L = (c("C_aw"), c("e_sigma"), c("e_Re_L"),
                                        c("e_Fr_L"), c("e_We_L"))
@@ -399,7 +378,8 @@ C_JD_ONDA, E_JD_ONDA = c("C_jD_onda"), c("e_jD_onda")
 C_JD_SHUL, E_JD_SHUL = c("C_jD_shulman"), c("e_jD_shulman")
 
 both = K[K.equation.isin([1, 2, 3])]
-print(f"{len(both)} constants in eqs. (1)-(3), each read from two independent printings")
+print(f"{len(both)} constants in eqs. (1)-(3); {len(both) - 1} read from two printings, "
+      f"{C_KG_SMALL:.2f} from this article only")
 print("  eq. (1):", ", ".join(both[both.equation == 1].printed_as))
 print("  eq. (2):", ", ".join(both[both.equation == 2].printed_as))
 print("  eq. (3):", ", ".join(both[both.equation == 3].printed_as))
@@ -440,8 +420,8 @@ print("The Weber group closes ONLY with sigma in kg/hr2, which is what page 62 s
 #
 # Two objects. First the correlation set itself, assembled once from the CSV
 # constants; then Onda's eq. (6) rebuilt as a **counter-current two-point boundary
-# value problem** rather than a quadrature, which is what makes the packed height a
-# solved quantity instead of an integral evaluated along an assumed operating line.
+# value problem** rather than a quadrature, which gives both concentration profiles
+# at a given height.
 #
 # **The correlations.** `OndaSet` holds the three equations and the derived
 # $K_G a$. Every constant enters as a named argument with the CSV value as its
@@ -516,7 +496,7 @@ D_P = 0.0254                                      # 1-in spheres: a size the pap
 A_T = ATDP_SPHERES / D_P
 
 SIGMA_RATIO = 0.85    # sigma_c/sigma: a PAGE PARAMETER. Onda does not print sigma_c
-                      # for any packing material in this article; it lives in ref. 18.
+                      # for any packing material in this article.
 
 PROPS = dict(  # air / water at 25 C, 1 atm, from standard tables - NOT from Onda
     rho_L=997.0, mu_L=8.90e-4 * HR, D_L=1.92e-9 * HR, sigma=0.0720 * HR**2,
@@ -549,8 +529,8 @@ AW_FRACTION_REF = float(AW_REF / A_T)
 # ### 1. Eq. (4) is eq. (3) rearranged, and the rearrangement recovers 0.771
 #
 # The paper writes eq. (4) with no working. The working is worth doing, because it
-# is the only place where all four constants of eq. (3) are tested against a number
-# printed independently of them.
+# is the only place where the four constants of eq. (3) are tested, together, against
+# another printed number.
 #
 # **One thing has to be assumed, and it is worth naming before the result.** Onda's
 # Nomenclature defines $j_D$ only as *"mass transfer factor defined by Eq. (4)"*,
@@ -726,7 +706,7 @@ print(f"   i.e. eps = {1-JD_ATDP_FOR_0771/SIX:.5f} against the printed {EPS_SPHE
 # %% [markdown]
 # ### 2. Eq. (4) against Shulman's naphthalene, over the range the paper states
 #
-# This is the one comparison in the article against data the authors did not fit.
+# This compares eq. (4) with a correlation of other authors' data.
 # Eq. (5) comes from Shulman, Ullrich, Proulx and Zimmerman (1955), who **sublimed
 # dry naphthalene packings**, a gas–solid experiment with no liquid, no wetted
 # area and no absorption in it. Onda's remark is that the two agree *"fairly
@@ -776,7 +756,7 @@ print(f"   {np.sqrt(EQ45_ONDA_SPAN):.2f} at each end - about {100*(np.sqrt(EQ45_
 print(f"   against the {EQ45_MAX_DEV_PCT:.1f} % the two correlations differ by. That is what")
 print(f'   "fairly good" is worth: better than a constant by a factor '
       f'{100*(np.sqrt(EQ45_ONDA_SPAN)-1)/EQ45_MAX_DEV_PCT:.1f}.')
-print(f"\nThis is the only comparison on this page against data Onda did not fit -")
+print(f"\nA comparison with a correlation of data from another experiment,")
 print("but note it is correlation against correlation, not correlation against")
 print("measurement: Shulman's own scatter about eq. (5) is not printed here.")
 
@@ -801,10 +781,9 @@ fig.tight_layout(); plt.show()
 # %% [markdown]
 # ### 3. The exponent window, and where Onda's own Table 1 sits
 #
-# This is the page's one comparison against measured numbers, and the one place
-# the correlation can be caught out.
+# This is the page's one comparison against measured numbers.
 #
-# Onda's Table 1 reduces each of the authors' runs to a power law
+# Onda's Table 1 reduces each of six series of the authors' runs to a power law
 # $k_L a = \alpha L^{n}$. In his own framework $a = a_w$, so the correlation
 # predicts the same product:
 #
@@ -827,9 +806,8 @@ fig.tight_layout(); plt.show()
 #
 # **for every packing, every liquid and every flow rate.** The bound involves no
 # prefactor at all, not 1.45, not 0.0051, not $\sigma_c/\sigma$, not $a_t D_p$,
-# not the Schmidt number. It is a property of the exponent *set*, so no fit can
-# move it, which is exactly what makes it testable against a table those fits have
-# already seen.
+# not the Schmidt number. It is a property of the exponent *set*: refitting 1.45 or
+# 0.0051 does not move it, refitting the exponents would.
 #
 # The window is derived twice below: from the algebra above, and by numerically
 # differentiating the composed functions `a_w(L)` and `k_L(L)` as coded, with no
@@ -887,28 +865,29 @@ for _, r in outs.iterrows():
 print(f"\nworst excess over the ceiling: {TABLE1_WORST_EXCESS:+.3f}")
 print(f"Table 1's n spans {TABLE1_N_RANGE:.2f}; the window is only "
       f"{WINDOW_HI-WINDOW_LO:.4f} wide. The correlation's exponent set cannot")
-print("generate the spread the authors' own six runs display.")
+print("generate the spread the authors' six series display.")
 
 
 # %% [markdown]
-# **Null baselines, beside it.** A window is a prediction with no free
-# parameters, so it must be scored against predictors that have none either, and
-# against one that has a single fitted parameter, which is the honest hard case.
+# **Null baselines, beside it.** The ceiling is a limit and not Onda's prediction
+# for any row, which would need the liquid rates that Table 1 does not give. As a
+# single number it is scored against others with no free parameter and against one
+# with a single fitted parameter.
 
 # %%
 def mae(pred):
     return float(np.abs(n_meas - pred).mean())
 
 BEST_CONST = float(np.median(n_meas))     # the 1-parameter null, MAE-optimal
-MAE_WINDOW_TOP = mae(WINDOW_HI)           # Onda at his own ceiling, 0 free parameters
+MAE_WINDOW_TOP = mae(WINDOW_HI)           # the ceiling as a predictor, 0 free parameters
 MAE_WINDOW_MID = mae(0.5 * (WINDOW_LO + WINDOW_HI))
 MAE_NULL_23 = mae(WINDOW_LO)              # drop the wetted-area coupling entirely
 MAE_NULL_1 = mae(1.0)                     # k_L a proportional to L
 MAE_NULL_FITTED = mae(BEST_CONST)         # 1 fitted parameter on 6 points
 
 scores = pd.DataFrame([
-    ("Onda, at the window ceiling n = 0.800", 0, MAE_WINDOW_TOP),
-    ("Onda, at the window midpoint", 0, MAE_WINDOW_MID),
+    ("the window ceiling n = 0.800 (a limit)", 0, MAE_WINDOW_TOP),
+    ("the window midpoint", 0, MAE_WINDOW_MID),
     ("null: n = 2/3, i.e. NO wetted-area coupling", 0, MAE_NULL_23),
     ("null: n = 1, k_L a proportional to L", 0, MAE_NULL_1),
     (f"null: best constant, fitted = {BEST_CONST:.4f}", 1, MAE_NULL_FITTED),
@@ -1087,8 +1066,7 @@ BASE = dict(C_aw=C_AW, e_sigma=E_SIG, e_Re_L=E_RE_L, e_Fr_L=E_FR_L, e_We_L=E_WE_
             C_kG=C_KG, e_Re_G=E_RE_G, e_Sc_G=E_SC_G, e_atDp_G=E_ATDP_G)
 
 def onda_with(**over):
-    kw = dict(BASE); kw.update(over)
-    return OndaSet(a_t=A_T, D_p=D_P, sigma_ratio=SIGMA_RATIO, **PROPS, **kw)
+    return OndaSet(**{**dict(a_t=A_T, D_p=D_P, sigma_ratio=SIGMA_RATIO), **PROPS, **BASE, **over})
 
 def elasticity_numeric(name, h=1e-4, m=M_SLOPE, L=L_REF, G=G_REF):
     """dlnZ/dln(param) for a prefactor, dlnZ/d(param) for an exponent.
@@ -1129,19 +1107,41 @@ print(f"   residual {SUM_RULE:.2e}   <- structural, cannot fail; reported as an 
 EL_MAX = float(el["|elasticity|"].max())
 EL_MIN = float(el["|elasticity|"].min())
 EL_ARGMIN = str(el.iloc[-1]["printed constant"])    # the table row with the smallest |elasticity|
-print(f"\nlargest  |elasticity|: {EL_MAX:.4f}  ({el.iloc[0]['printed constant']})")
+print(f"\nlargest  semi-elasticity, per unit of exponent: {EL_MAX:.4f}  ({el.iloc[0]['printed constant']})")
 print(f"smallest |elasticity|: {EL_MIN:.4g}  ({EL_ARGMIN})")
-print(f"\nTHE SECOND NEARLY-INERT EXPONENT. eq. (3)'s Schmidt exponent 1/3 has")
-print(f"semi-elasticity -f_G ln(Sc_G) = {ana['e_Sc_G']:+.5f}, because Sc_G = "
-      f"{onda.Sc_G:.4f} for this")
-print(f"gas and ln(Sc_G) = {np.log(onda.Sc_G):+.5f} is nearly zero. Replacing 1/3 by 2/3")
-_o23 = onda_with(e_Sc_G=2 * E_SC_G)
-E_SCG_2X_RELDEV = abs(height_for_duty(_o23)[0] / Z_STAR - 1.0)
-print(f"moves the packed height by {100*E_SCG_2X_RELDEV:.3f} %. Almost every gas of")
-print("industrial interest has Sc_G within a factor two of 1, so a design")
-print("calculation essentially cannot see this exponent - which is precisely why")
-print("the eq. (4) identity, where it shows up STRUCTURALLY through the Schmidt")
-print("cancellation rather than numerically, is the check that pins it.")
+
+
+def one_pct_changes(o_with, Z0):
+    """Relative change of Z when each printed constant is made 1 % larger in magnitude."""
+    base = o_with()
+    return {k: height_for_duty(o_with(**{k: 1.01 * getattr(base, k)}))[0] / Z0 - 1.0 for k in BASE}
+
+
+PCT = pd.Series(one_pct_changes(onda_with, Z_STAR)).sort_values(key=abs, ascending=False)
+LARGEST_1PCT_CONSTANT, LARGEST_1PCT_RELDEV = str(PCT.index[0]), float(abs(PCT.iloc[0]))
+LARGEST_1PCT_MARGIN = float(abs(PCT.iloc[0]) / abs(PCT.iloc[1]) - 1.0)
+print("\nThat ranks prefactors and exponents on different scales. On one scale, each constant")
+print("made 1 % larger in magnitude, the change of the packed height is:")
+print("   " + ",  ".join(f"{k} {100 * v:+.2f} %" for k, v in PCT.items()))
+
+
+def schmidt_doubled(Sc_G, o_with=onda_with, props=PROPS):
+    """Relative change of Z when eq. (3)'s Schmidt exponent is doubled at a given Sc_G.
+
+    ``Sc_G`` is set through the gas diffusivity; everything else is kept."""
+    p = {**props, "D_G": props["mu_G"] / (props["rho_G"] * Sc_G)}
+    e = o_with().e_Sc_G
+    return height_for_duty(o_with(e_Sc_G=2 * e, **p))[0] / height_for_duty(o_with(**p))[0] - 1.0
+
+
+SC_LOW, SC_HIGH = 0.6, 1.8      # two chosen Schmidt numbers on either side of 1
+E_SCG_2X_RELDEV = abs(height_for_duty(onda_with(e_Sc_G=2 * E_SC_G))[0] / Z_STAR - 1.0)
+E_SCG_2X_LOW, E_SCG_2X_HIGH = schmidt_doubled(SC_LOW), schmidt_doubled(SC_HIGH)
+print(f"\nA NEARLY INERT EXPONENT AT THIS OPERATING POINT. Replacing eq. (3)'s 1/3 by 2/3")
+print(f"moves the packed height by {100*E_SCG_2X_RELDEV:.3f} %, because Sc_G is {onda.Sc_G:.3f} here.")
+print(f"At Sc_G = {SC_LOW} the same change gives {100*E_SCG_2X_LOW:+.1f} %, at Sc_G = {SC_HIGH} it gives "
+      f"{100*E_SCG_2X_HIGH:+.1f} %:")
+print("check Sc_G of your solute.")
 
 
 # %% [markdown]
@@ -1195,10 +1195,8 @@ print("error in either derivation - the closed-form route agrees to "
 # point.** The semi-elasticity of $Z$ to the exponent 0.75 is proportional to
 # $\ln(\sigma_c/\sigma)$. When the packing's critical surface tension equals the
 # liquid's, that logarithm is zero and **the exponent 0.75 can be set to any value
-# whatever without moving anything**, it is not merely small, it is identically
-# zero: a term that is provably inert for a whole class of callers, and it needs
-# saying, because $\sigma_c \approx \sigma$ is not exotic
-# (it is roughly the ceramic/water case).
+# whatever without moving anything**: a term that is inert for every caller with
+# $\sigma_c = \sigma$. At the base case it is live.
 #
 # The cell below demonstrates it rather than asserting it: with
 # $\sigma_c/\sigma = 1$, replacing 0.75 by 7.5 leaves every digit of $Z$.
@@ -1219,8 +1217,10 @@ Z_ne, _ = height_for_duty(o_ne); Z_ne_bad, _ = height_for_duty(o_ne_bad)
 LIVE_075_RELDEV = abs(Z_ne_bad / Z_ne - 1.0)
 print(f"\nat sigma_c/sigma = {SIGMA_RATIO}:  the same substitution moves Z by "
       f"{100*LIVE_075_RELDEV:.2f} %")
+E_SIGMA_2X_RELDEV = abs(height_for_duty(onda_with(e_sigma=2 * E_SIG))[0] / Z_STAR - 1.0)
+print(f"   and doubling the exponent moves Z by {100*E_SIGMA_2X_RELDEV:.1f} %")
 print("So 0.75 is live only when the packing and the liquid differ in surface")
-print("tension, and this ARTICLE prints no sigma_c for any material - it is in ref. 18.")
+print("tension, and this article prints no sigma_c for any material.")
 
 # %%
 sr = np.linspace(0.5, 1.5, 21)
@@ -1297,19 +1297,19 @@ fig.tight_layout(); plt.show()
 #
 # Eq. (3)'s prefactor is branched, and a branched correlation is exactly where a
 # page can test only one branch without noticing, and then the other branch's
-# constant is never read. So both branches are run here, at the geometry the paper itself assigns
-# to the lower one.
+# constant is never read. So both branches are run here.
 #
 # The paper's criterion, stated three times: *"Raschig rings and Berl saddles
 # smaller than 15 mm"* (page 58), *"Raschig rings smaller than 15 mm and Berl
 # saddles smaller than 1/2""* (page 61), and for vaporization *"for 1/2-in. sphere
 # the constant of Eq.(3) might be changed into 2.00"* (page 60). Half-inch spheres
-# are therefore the one geometry for which this article explicitly names the lower
-# branch **and** supplies $a_t D_p$, so they are what is used.
+# are used because the article supplies $a_t D_p$ for spheres only. For them it suggests
+# the lower branch in vaporization only; its absorption data for them follow 5.23
+# (Fig. 3). The pair is run here to show what the choice of branch costs.
 
 # %%
 BRANCH_FACTOR = C_KG / C_KG_SMALL
-D_P_SMALL = 0.0127                      # 1/2-in spheres: the paper's own branch example
+D_P_SMALL = 0.0127                      # 1/2-in spheres
 A_T_SMALL = ATDP_SPHERES / D_P_SMALL
 rows = []
 for label, dp, at_, Ck in [("1-in spheres, upper branch", D_P, A_T, C_KG),
@@ -1331,7 +1331,7 @@ print("On a gas-film-controlled duty the two factors would coincide; that is the
 print("reason the branch is reported as a height, not as a coefficient ratio.")
 
 # %% [markdown]
-# ### 7. The bands the authors claim, and one arithmetic remark of theirs
+# ### 7. The bands the authors claim, and the exponents they compare with
 #
 # Quoted here because they are cited in the Reuse section and every number on this
 # page must be printed by the code rather than typed into prose.
@@ -1341,15 +1341,13 @@ for q in ("err_eq1_pct", "err_kL_pct", "err_vaporization_pct", "err_height_pct",
           "sigma_min_water_dyn_cm"):
     print(f"   {q:<26} = {stated(q):8.1f}   {SR.loc[q, 'unit']:<8} (page {int(SR.loc[q,'page'])})")
     print(f"      \"{SR.loc[q, 'statement']}\"")
-NORMAN = stated("norman_ratio")
-print(f"\nOne arithmetic remark of the authors', page 57: Eq. (2)'s Reynolds exponent is")
-print(f'"nearly equal to {NORMAN} of that derived by Norman", so Norman\'s exponent must be')
-print(f"   {E_RE_LW:.6f} / {NORMAN} = {E_RE_LW/NORMAN:.4f}")
-NORMAN_EXPONENT = float(E_RE_LW / NORMAN)
-print("i.e. very nearly 1 - a coefficient proportional to the liquid rate. Onda's")
-print("2/3 is the difference between a model apparatus and a packed column, and it")
-print("is stated here because it is the only comparison the paper makes to a")
-print("mechanistically derived exponent rather than to a fitted one.")
+NORMAN = stated("norman_exponent_printed")
+print("\nThe height band is for the distillation columns of Fig. 8; the paper compares no")
+print("absorber height.")
+print("\nPage 57 compares eq. (2)'s Reynolds exponent with others: it \"coincides\" with that of")
+print("Van Krevelen and Hoftijzer and of Fujita and Hayakawa, and is \"nearly equal to")
+print(f"{NORMAN} of that derived by Norman in a model apparatus\". Read as Norman's exponent,")
+print(f"{NORMAN} is {100 * (1 - NORMAN / E_RE_LW):.0f} % below 2/3.")
 
 # %% [markdown]
 # ## Validation
@@ -1359,13 +1357,13 @@ print("mechanistically derived exponent rather than to a fitted one.")
 #
 # **V1: the eq. (4) identity, two independent routes.** Route A is symbolic;
 # Route B evaluates eq. (3) numerically at four thousand random property
-# combinations and regresses, doing no algebra at all. It is the only check that
-# pins all four gas-side constants at once.
+# combinations and regresses, doing no algebra at all. It checks the
+# four gas-side constants together, 5.23 and $-2.0$ only as one product.
 #
 # **V2: eq. (4) against Shulman's eq. (5).** Two correlations fitted to disjoint
 # experiments; the paper claims "fairly good" and the page puts a number on it.
 #
-# **V3: the exponent window against Table 1.** In-sample, with two rows above the
+# **V3: the exponent window against Table 1.** Six printed exponents, two above the
 # ceiling.
 #
 # **V4: the pymrm column against the closed form of the same BVP.** A
@@ -1530,7 +1528,6 @@ EL_SORTED = el["|elasticity|"].to_numpy()
 EL_SMALLEST_MARGIN = float(EL_SORTED[-2] / EL_SORTED[-1] - 1.0)
 ATDP_HALFUNIT = 0.05                       # half a unit of the last printed digit of 3.4
 JD_ATDP_HALFUNITS = abs(JD_ATDP_FOR_0771 - ATDP_SPHERES) / ATDP_HALFUNIT
-E_SCG_OVER_BAND = E_SCG_2X_RELDEV / (stated("err_height_pct") / 100.0)
 N_HALFUNIT = 0.005                         # half a unit of Table 1's printed n
 _edge = np.minimum(np.abs(n_meas - WINDOW_LO), np.abs(n_meas - WINDOW_HI))
 
@@ -1591,16 +1588,21 @@ for k, x in (("Z_star_m", Z_STAR), ("f_G_ref", F_G_REF), ("phi_ref", PHI_REF),
              ("branch_factor", BRANCH_FACTOR), ("branch_Z_factor", BRANCH_Z_FACTOR),
              ("elasticity_max", EL_MAX), ("live_075_reldev", LIVE_075_RELDEV),
              ("e_ScG_doubled_reldev", E_SCG_2X_RELDEV), ("sigma_sweep_Z_factor", SIGMA_SWEEP_Z_FACTOR),
-             ("norman_exponent", NORMAN_EXPONENT)):
+             ("e_ScG_doubled_dev_Sc06", E_SCG_2X_LOW), ("e_ScG_doubled_dev_Sc18", E_SCG_2X_HIGH),
+             ("e_sigma_doubled_reldev", E_SIGMA_2X_RELDEV),
+             ("largest_1pct_reldev", LARGEST_1PCT_RELDEV)):
     value(k, x)
+claims.exact("largest_1pct_constant", LARGEST_1PCT_CONSTANT, margin=LARGEST_1PCT_MARGIN, min_margin=0.05,
+             note="the constant whose 1 % increase moves Z most; margin to the next")
+for lit, k in (("2.8 %", "largest_1pct_reldev"), ("0.73 %", "e_ScG_doubled_reldev"),
+               ("12.7 %", "e_ScG_doubled_dev_Sc06"), ("0.8", "window_hi")):
+    claims.says(lit, k)               # the numbers of the opening
 claims.exact("elasticity_smallest_constant", EL_ARGMIN, margin=EL_SMALLEST_MARGIN, min_margin=0.05,
              note="row of the elasticity table with the smallest |dlnZ/dp|; margin to the next")
 bound("elasticity_two_routes", ELASTICITY_TWO_ROUTES, max=1e-6, basis="tolerance",
       note="central differences on Z at relative step 1e-4")
 bound("elasticity_column_route", ELASTICITY_COLUMN_ROUTE, max=1e-5, basis="tolerance",
       note="central differences at relative step 1e-3 through the column at 400 cells")
-bound("e_ScG_doubled_over_height_band", E_SCG_OVER_BAND, max=0.1, basis="chosen",
-      note="Z change from 1/3 -> 2/3 over the paper's own +/-30 % height band: unseen")
 bound("inert_075_reldev", INERT_075_RELDEV, max=1e-14, basis="identity",
       note="(sigma_c/sigma)^e is 1 for every e when the ratio is 1")
 bound("resistance_sum_rule", SUM_RULE, max=1e-15, basis="identity", structural=True,
@@ -1734,6 +1736,9 @@ def column_study(over=None, sigma_ratio=SIGMA_RATIO, props=None, area_feedback=T
     absel = sorted(((abs(v), k) for k, v in ana_.items()), reverse=True)
     sweep = [height_for_duty(make_onda(over, r_, props))[0] for r_ in np.linspace(0.5, 1.5, 21)]
     z_sc = height_for_duty(mk(e_Sc_G=2 * o.e_Sc_G))[0]
+    with_props = lambda **q: make_onda({**(over or {}), **{k: v for k, v in q.items() if k in BASE}},
+                                       sigma_ratio, {k: q.get(k, v) for k, v in (props or PROPS).items()})
+    pct = sorted(((abs(v), k) for k, v in one_pct_changes(mk, Z0).items()), reverse=True)
     return dict(Z_star_m=Z0, f_G_ref=fG, phi_ref=ph, a_w_fraction_ref=float(o.a_w(L_REF) / A_T),
                 m_for_equal_resistance=one_root(lambda m: o.f_G(L_REF, G_REF, m, C_AV) - 0.5,
                                                 1e-3, 1e4, "equal resistances", log=True),
@@ -1741,7 +1746,10 @@ def column_study(over=None, sigma_ratio=SIGMA_RATIO, props=None, area_feedback=T
                 elasticity_column_route=col_gap,
                 elasticity_max=absel[0][0], elasticity_smallest_constant=absel[-1][1],
                 e_ScG_doubled_reldev=abs(z_sc / Z0 - 1.0),
-                e_ScG_doubled_over_height_band=abs(z_sc / Z0 - 1.0) / (stated("err_height_pct") / 100),
+                e_ScG_doubled_dev_Sc06=schmidt_doubled(SC_LOW, with_props, props or PROPS),
+                e_ScG_doubled_dev_Sc18=schmidt_doubled(SC_HIGH, with_props, props or PROPS),
+                e_sigma_doubled_reldev=abs(height_for_duty(mk(e_sigma=2 * o.e_sigma))[0] / Z0 - 1.0),
+                largest_1pct_reldev=pct[0][0], largest_1pct_constant=pct[0][1],
                 live_075_reldev=abs(height_for_duty(mk(e_sigma=10 * o.e_sigma))[0] / Z0 - 1.0),
                 sigma_sweep_Z_factor=max(sweep) / min(sweep))
 
@@ -1757,13 +1765,8 @@ def branch_study(C_low=C_KG_SMALL):
     return dict(branch_factor=C_KG / C_low, branch_Z_factor=z(C_low) / z(C_KG))
 
 
-def norman_study(ratio=NORMAN):
-    return dict(norman_exponent=E_RE_LW / ratio)
-
-
 STUDIES = dict(jd=jd_study, eq45=eq45_study, window=window_study, column=column_study,
-               inert=inert_study, branch=branch_study, norman=norman_study, col=col_study,
-               pinch=pinch_study)
+               inert=inert_study, branch=branch_study, col=col_study, pinch=pinch_study)
 # each study run with no defect returns the registered values
 BASES = {key: COL if key == "col" else PINCH if key == "pinch" else f()
          for key, f in STUDIES.items()}
@@ -1800,6 +1803,7 @@ ROWS = [
     ("eq. (1) 0.75 read as 0.075", "column", dict(over=dict(e_sigma=0.075))),
     ("eq. (1) 0.1 read as 1.0, in the column", "column", dict(over=dict(e_Re_L=1.0))),
     ("eq. (3) 1/3 read as 2/3", "column", dict(over=dict(e_Sc_G=2 / 3))),
+    ("eq. (3) 0.7 read as 0.07, in the column", "column", dict(over=dict(e_Re_G=0.07))),
     ("chain rule without the a_w feedback on k_L (one route only)", "column",
      dict(area_feedback=False)),
     ("gas diffusivity a tenth (Sc_G near 10)", "column",
@@ -1807,7 +1811,6 @@ ROWS = [
     ("sigma_c/sigma 0.85 set to 1.0", "column", dict(sigma_ratio=1.0)),
     ("sigma_c/sigma 1.0 set to 1.000001", "inert", dict(sigma_ratio=1.0 + 1e-6)),
     ("eq. (3) lower branch 2.00 read as 3.00", "branch", dict(C_low=3.0)),
-    ("Norman's 0.61 read as 0.16", "norman", dict(ratio=0.16)),
     ("van Leer switched off (first-order upwind)", "col", dict(scheme="upwind")),
     ("outlets read at the last cell centre", "col", dict(read="cell")),
     ("co-current column in place of counter-current", "col", dict(cocurrent=True)),
@@ -1857,7 +1860,7 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # 1. **A constant mis-set identically in both printings.** The transcription check
 #    is two typesettings of the same equations; one editorial error upstream of
 #    both defeats it. Only eq. (4) escapes, because it is a *fifth* number derived
-#    from the four.
+#    from the four of eq. (3), 5.23 and $-2.0$ as one product.
 # 2. **A transcription error in a published column no check consumes.** Table 1's
 #    $\alpha$ and temperature columns and three stated-results rows ship in the
 #    CSVs but feed nothing on this page, so a wrong digit there would reach a
@@ -1871,15 +1874,12 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 #    co-current column conserves solute just as well; reading the outlets at the
 #    last cell centres moves it. So it detects an inconsistency between the flux
 #    operator and the outlet reading, and nothing else.
-# 4. **Whether $a = a_w$.** Onda's central assumption. Nothing in the article
-#    separates the area from the coefficient, so nothing here can either, and no
-#    break row can be written for it.
-# 5. **Whether the correlations are right.** They were fitted to the data any
-#    comparison here would use. The exponent window is the only quantity on the
-#    page that a refit could not have absorbed, and even that is scored on a table
-#    of six rows with no error bars, where the paired comparisons above separate
-#    neither the ceiling from the no-coupling null nor a fitted constant from the
-#    ceiling.
+# 4. **Whether $a = a_w$.** Onda's central assumption. The article assumes it and
+#    this page does not test it.
+# 5. **Whether the correlations are right.** The page repeats none of the paper's
+#    comparisons with data. The exponent window is scored on a table of six rows with
+#    no error bars, where the paired comparisons above separate neither the ceiling
+#    from the no-coupling null nor a fitted constant from the ceiling.
 # 6. **The illustrative operating point.** Air, water, 25 °C and $\sigma_c/\sigma$
 #    = 0.85 are page choices. Every elasticity is reported alongside the two
 #    numbers ($f_G$ and $\varphi$) that carry the operating-point dependence, so a
@@ -1893,9 +1893,8 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # would be the same without pymrm.
 #
 # What pymrm adds is eq. (6) as a **boundary value problem instead of a
-# quadrature**. Onda integrates $\mathrm{d}y/(y^*-y)$ along an operating line
-# assumed in advance. Written as two counter-current convective fluxes with an
-# interphase source, the liquid profile is solved rather than assumed, and the two
+# quadrature**. Written as two counter-current convective fluxes with an interphase
+# source, the same solute balance gives both profiles at a given height, and the two
 # inlet conditions sit at opposite ends of the domain:
 # `construct_convflux_upwind` with the two-component velocity `[[G_M, -L_M]]`, one
 # `construct_div`, a per-cell coupling matrix from `construct_coefficient_matrix`,
@@ -1905,7 +1904,7 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # in a few iterations (the column cell prints the count).
 #
 # On this page that buys one thing: the elasticities of packed height to the
-# printed constants are measured a third way, through the solved column, which is
+# three prefactors are measured a third way, through the solved column, which is
 # what reaches the operator assembly and the boundary conditions. It adds no
 # accuracy: the closed form of the same constant-coefficient problem is exact, and
 # the grid study measures how far the column is from it. Varying $G_M$, a curved
@@ -1917,27 +1916,33 @@ _md = r"""## Reuse
 
 **`OndaSet` is the reusable object.** It takes packing geometry and fluid
 properties in Onda's units and returns $a_w$, $k_L$, $k_G$ and the combined
-$K_G a$. Before using it, four things about it are worth carrying with the code,
-because none of them is visible from the function signature.
+$K_G a$. Call `set_printed_constants(...)` once with the thirteen constants of the CSV,
+as this page does, before you build an `OndaSet`; without it the default constants are
+missing and the constructor raises a `KeyError`. Four more things are not visible from
+the signature.
 
-1. **Give it Onda's units, not SI.** $\\mu$ in kg/(m hr), $D$ in m²/hr, $g$ in
-   m/hr², $\\sigma$ in **kg/hr²**, $R$ in m³ atm/(kg-mole K). Passing SI viscosity
+1. **Give it Onda's units, not SI.** $\mu$ in kg/(m hr), $D$ in m²/hr, $g$ in
+   m/hr², $\sigma$ in **kg/hr²**, $R$ in m³ atm/(kg-mole K). Passing SI viscosity
    changes $Re_L$ by 3600 and $a_w$ silently, eq. (1) returns a plausible
    fraction for almost any input, which is exactly how this class of error
    survives.
 2. **`C_kG` is branched and the default is the upper branch.** Pass
-   `C_kG=2.00` for Raschig rings below 15 mm and Berl saddles below 1/2 in, the
-   paper's own criterion, restated on pages 58, 60 and 61. At the illustrative
-   duty the branch is worth a factor **`branch_Z_factor`** on packed height, less
-   than the factor `branch_factor` on the constant itself because the liquid film
+   `C_kG=2.00` for absorption with Raschig rings of 15 mm or smaller and Berl
+   saddles of 1/2 in or smaller: these are the packings on the lower line of Fig. 3.
+   The text gives two limits, "smaller than 15 mm" for both (page 58) and "smaller
+   than 1/2"" for saddles (page 61). For 1/2-in spheres the paper suggests 2.00 for
+   vaporization (page 60), while its absorption points lie on the 5.23 line (Fig. 3).
+   At the illustrative duty the branch is worth a factor
+   **`branch_Z_factor`** on packed height, less than the factor `branch_factor` on the constant itself because the liquid film
    does not move with it. On a gas-film-controlled duty the two coincide.
-3. **`e_sigma` (the 0.75) is inert whenever $\\sigma_c = \\sigma$**, exactly, not
-   approximately. And this article prints $\\sigma_c$ for **no** packing material;
-   it is in Onda, Takeuchi & Koyama (1967), ref. 18. So a caller who does not
-   have that reference has no $\\sigma_c$, and should treat $\\sigma_c/\\sigma$ as
-   what it is here: a parameter to be swept, not a known.
+3. **`e_sigma` (the 0.75) is inert whenever $\sigma_c = \sigma$**, exactly, not
+   approximately. This article prints $\sigma_c$ for no packing material and takes
+   eq. (1) from ref. 18, which was not read for this page. Take $\sigma_c$ from
+   another source (Taylor and Krishna 1993, Example 12.3.1, use 0.075 N/m for steel Pall
+   rings), or sweep the ratio; with organic liquids it can pass 2, as in that example
+   (0.075 over 0.035 N/m).
 4. **`a_t` for a named packing is not in this article either.** The only geometry
-   Onda supplies is $a_t D_p = 6(1-\\varepsilon) = 3.4$ for spheres, which is what
+   Onda supplies is $a_t D_p = 6(1-\varepsilon) = 3.4$ for spheres, which is what
    every calculation on this page uses. Do not take an $a_t$ from a vendor table
    and present the result as this paper's.
 
@@ -1945,16 +1950,16 @@ because none of them is visible from the function signature.
 Eq. (2) within ±20 % for Raschig rings, Berl saddles, spheres and rods irrigated
 with organic solvents *and* with water systems above about 50 dyn/cm; eq. (3)
 within ±30 % for vaporization as well as absorption; eq. (6) with all three
-within ±30 % on packed height, *"except columns higher than 1.0 m in which the
-maldistribution of liquid might have occured"*. Those bands are the authors'
-assessments of their own fits against their own data and are not independent
-validations, they are quoted here as claims, which is how they should be passed
-on.
+within ±30 % on packed height, for the distillation columns of Fig. 8, *"except
+columns higher than 1.0 m in which the maldistribution of liquid might have
+occured"*; the paper compares no absorber height. Those bands are the authors' own
+assessments, on their own and other authors' data; single points in Figs. 1, 2, 3
+and 7 lie outside them.
 
 **And the finding a reuser most needs.** The exponent set caps
-$\\mathrm{d}\\ln(k_L a)/\\mathrm{d}\\ln L$ at **`window_hi`**, whatever the packing
-and whatever the liquid. Two of Onda's own six runs, both spheres, one in CCl₄
-and one in methanol, show measured exponents above that cap. If your data show
+$\mathrm{d}\ln(k_L a)/\mathrm{d}\ln L$ at **`window_hi`**, whatever the packing
+and whatever the liquid. Two of the six series in Onda's Table 1, both
+spheres, one in CCl₄ and one in methanol, have measured exponents above that cap. If your data show
 $k_L a$ rising faster than $L^{0.8}$, the correlation cannot follow it and no
 adjustment of 1.45 or 0.0051 will make it.
 
