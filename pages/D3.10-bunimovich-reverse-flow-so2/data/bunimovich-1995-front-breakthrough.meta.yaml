@@ -1,0 +1,35 @@
+dataset_id: bunimovich-1995-front-breakthrough
+title: "Temperature front and SO3 breakthrough of Bunimovich et al. (1995), Figs. 3(a) and 4(b), digitised"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Figs. 3(a) and 4(b), pp. 569-570"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figures not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "dark-pixel runs on 600 dpi page renders (native scan 300 dpi), axes calibrated on the tick marks (own script digitise_bunimovich.py, not stored here)"
+  figure: "Fig. 4(b) lines 2 to 5 at the height of 325 C; Fig. 3(a) lines 1 to 3 at an SO3 mole fraction of 0.03"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "column reading_error; line 3 of Fig. 3(a) has a printed gap from 0.020 to 0.031 and is interpolated"
+
+columns:
+  - {name: quantity, unit: "-", description: "front position (fraction of the bed) or breakthrough time (fraction of the half-cycle)"}
+  - {name: time_min, unit: "min", description: "time after the reversal; empty for the breakthrough"}
+  - {name: value, unit: "-", description: "digitised value"}
+  - {name: reading_error, unit: "-", description: "estimated reading error"}
+  - {name: figure, unit: "-", description: "panel"}
+
+notes: >
+  Comparison only; no result uses these points as input. The rows for Theta* = 400 C and for no Theta* rule are
+  not reproduced and not scored on the page.
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). The original figure images are NOT reproduced.

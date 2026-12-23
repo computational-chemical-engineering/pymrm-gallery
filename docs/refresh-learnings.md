@@ -549,3 +549,8 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 522 | 2026-12-22 | `J3.31` | Before a page says where a paper's advice stops, read what the paper says on the next page: it had already named the high-power case. |
 | 523 | 2026-12-22 | `J3.31` | Three-point boundary gradients show a low order on coarse grids; state the missed rule and use a Richardson gap. |
 | 524 | 2026-12-22 | `J3.31` | An exact charge balance exposed a wrong check row. |
+| 525 | 2026-12-22 | `D3.10` | Compute the equilibrium constant that printed rate constants imply before using them (here 4.93 times too large at 770 K; 54 K in the maximum temperature). |
+| 526 | 2026-12-22 | `D3.10` | A one-input refit scans at least to the factor that the diagnosed error itself requires (here 24.3; the first scan ended at 8). |
+| 527 | 2026-12-22 | `D3.10` | A refit row whose cycle did not converge is not a rejection: name it and leave the input open (H3, beta0, Cs rho_s). |
+| 528 | 2026-12-22 | `J3.27` | The Knudsen part of a dusty-gas permeability term scales with 1/p: a check script and the page shared the mistake, so the check table could not see it. Test the pressure dependence against the cited theory. |
+| 529 | 2026-12-22 | `J3.27` | A model function offered for reuse refuses feeds it cannot treat (ValueError), measured per option: without carbon or hydrogen it returned silent zeros. |

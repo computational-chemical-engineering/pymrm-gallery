@@ -8,8 +8,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import (nu_shell, sh_closed, sh_stefan, stefan_threshold,  # noqa: E402
-                   stefan_threshold_lambertw)
+from model import (nu_cell, nu_cell_closed, nu_shell, sh_closed, sh_stefan,  # noqa: E402
+                   stefan_threshold, stefan_threshold_lambertw)
 
 PAGE = HERE.name
 
@@ -20,6 +20,11 @@ def test_stagnant_sphere_floor():
     ratio = 1.0e4
     assert abs(nu_shell(400, ratio) * (1 - 1 / ratio) / 2.0 - 1) < 1e-3
     assert abs(nu_shell(400, ratio) / nu_shell(400, ratio, at="shell") - 1) < 1e-9
+
+
+def test_closed_cell():
+    """The no-flux cell of ten radii against its closed form, 1e-3 on 200 cells."""
+    assert abs(nu_cell(200, 10.0) / nu_cell_closed(10.0) - 1) < 1e-3
 
 
 def test_threshold_two_routes():

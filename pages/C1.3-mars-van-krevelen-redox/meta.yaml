@@ -73,7 +73,8 @@ validation:
     Defect injection on every claim that is not structural: transcription slips
     in each table, the eq. (8) slope and intercept, the O2 content of air, the
     retardation term, alpha_eq set to 1, the rate form, the activation energy,
-    the k window of the discrimination fits, quadrature tolerance, spline nodes,
+    the k window of the discrimination fits, the conversion range of Boreskov's
+    law, quadrature tolerance, spline nodes,
     grid, crossing read and Newton iterations; each is failed by at least one
     row.
   - >-
@@ -88,8 +89,9 @@ adds: >
   them are corrected from the paper's own neighbours. What is added is the audit
   and the reproduction. The paper's one complete worked calculation, the
   two-stage SO2 converter catalyst split along the optimum temperature curve, is
-  reproduced end to end from printed inputs alone (Table 3's two rate groups,
-  eq. 8, the converter targets, a printed Table 4 feed pair): converter 1 takes
+  reproduced end to end from printed inputs (Table 3's two rate groups,
+  eq. 8, the converter targets) and an assumed feed (a Table 4 pair; the paper does
+  not state the plant's feed): converter 1 takes
   23.6 <!-- claim: split_converter1_pct_quad --> per cent against the paper's 23, by
   adaptive quadrature and by a pymrm plug-flow solve
   0.08 <!-- claim: split_routes_gap_points --> split-points apart, with nothing
@@ -100,15 +102,24 @@ adds: >
   puts the MvK integrated form at 1.01 <!-- claim: discrimination_rms_mvk -->
   conversion-points rms against 2.47 <!-- claim: discrimination_rms_boreskov -->
   for Boreskov's power law and 2.85 <!-- claim: discrimination_rms_first_order -->
-  for first order to equilibrium: the retardation term measurably earns its
-  place. Four printed defects found: eq. (16)'s transposed RHS, the
-  alpha_eq-power mismatch between (13a) and (14), the 425 C k'-average slip,
-  and Table 4's unstated stoichiometry settled as pyrite-roaster gas (fitted
+  for first order to equilibrium; the paper starts from SO3 retardation and the
+  fit confirms it on these data. The paper gives Boreskov's law for 45 to 60 per
+  cent conversion only, and 30 <!-- claim: discrimination_rows_above_boreskov_range -->
+  of the 32 <!-- claim: discrimination_rows --> rows lie above that. With an
+  equilibrium term of this page's own construction (the paper gives none for this
+  law) it reaches 2.18 <!-- claim: discrimination_rms_boreskov_reversible --> or
+  1.78 <!-- claim: discrimination_rms_boreskov_eq13_term -->, depending on the form
+  chosen; the MvK form stays best. Three printed defects
+  found: eq. (16)'s transposed RHS, the alpha_eq-power mismatch between (13a) and
+  (14), and the 425 C k'-average slip. Separately, Table 4's gas pairs, for
+  which the paper does not say whether sulphur or pyrite was burnt, fit pyrite-roaster gas (fitted
   nu = 1.386 <!-- claim: table4_nu_bestfit --> against 11/8; sulphur burning
   excluded at 22 <!-- claim: table4_sulphur_over_pyrite --> times the rms). And an
-  attribution result: the paper prints no rate constant for any aromatic
-  oxidation (the famous constants live in figures only), and its authors
-  explicitly disclaim mechanistic proof in the printed discussion.
+  attribution result: the paper gives the rate constants of the aromatic
+  oxidations in figures only, with no table and no printed value, and its authors
+  say in the printed discussion that agreement with data is no proof of the
+  mechanism, though it "makes it superfluous to consider other mechanisms and may
+  be held to support the assumed mechanism".
 
 agreement: >
   Tier 2 in provenance (printed tables), but the measurements are Kuster's
@@ -124,7 +135,7 @@ agreement: >
   (fit only); discrimination rms 1.01 <!-- claim: discrimination_rms_mvk -->,
   2.47 <!-- claim: discrimination_rms_boreskov --> and
   2.85 <!-- claim: discrimination_rms_first_order --> conversion points for MvK,
-  Boreskov and first order.
+  Boreskov (mostly outside the conversions the paper gives it for) and first order.
 
 caveats: >
   The aromatic oxidations, the reactions the mechanism is named for, are

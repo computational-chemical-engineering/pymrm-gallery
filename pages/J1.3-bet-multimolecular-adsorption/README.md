@@ -243,5 +243,5 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   the paper does not print) and the Darco statement (refers to an isotherm that
   appears nowhere in the paper). Footnote 18's eqs. (C) and (D) are transcribed
   and deliberately not exercised, because the paper never evaluates them either.
-- **This page is not a rate.** Adsorption breakthrough and the linear-driving-force
-  law are `J1.5`; a BET equilibrium drops into that page's isotherm slot.
+- **This page is not a rate.** The linear-driving-force constant is `J1.5` and
+  breakthrough with a linear isotherm `J1.7`; neither contains a BET isotherm.

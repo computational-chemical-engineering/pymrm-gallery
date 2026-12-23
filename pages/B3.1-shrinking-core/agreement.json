@@ -2,13 +2,19 @@
   "page": "B3.1",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
+    "kc1_prefactor": {
+      "kind": "value",
+      "value": 65306083.333333336,
+      "rtol": 0.001,
+      "unit": "cm/(s K^0.5)"
+    },
     "eq6_endpoint_x1": {
       "kind": "bound",
       "value": 0.0,
@@ -93,6 +99,52 @@
       "basis": "theory",
       "note": "finest difference of the ladder over the conservation gap, which is the round-off of the same solve"
     },
+    "inward_normal_flow_ratio_max": {
+      "kind": "value",
+      "value": 15.286153979741549,
+      "rtol": 0.05
+    },
+    "inward_normal_negative_core_cases": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0011709601884195703,
+      "min_margin": 1e-06,
+      "note": "cases with a negative core-face concentration when the core condition uses the inward normal"
+    },
+    "frac_time_within_5pct": {
+      "kind": "value",
+      "value": 0.42679591049382715,
+      "rtol": 0.05
+    },
+    "frac_time_within_2pct": {
+      "kind": "value",
+      "value": 0.2894926697530864,
+      "rtol": 0.05
+    },
+    "sum_of_times_gap": {
+      "kind": "bound",
+      "value": 1.453948073049105e-12,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "eq. (6) is the sum of the three laws, each with the time of its own resistance; round-off of the powers of 1 - X near complete conversion"
+    },
+    "time_error_identity_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-14,
+      "basis": "identity",
+      "note": "the error of one law read off the curves against one minus its share, on a 25 x 25 grid; round-off only"
+    },
+    "example_shape_error": {
+      "kind": "value",
+      "value": 0.04995190414718853,
+      "rtol": 0.05
+    },
+    "example_reaction_share": {
+      "kind": "value",
+      "value": 0.49411764705882355,
+      "rtol": 0.05
+    },
     "frac_within_5pct": {
       "kind": "value",
       "value": 0.7083198302469136,
@@ -154,6 +206,9 @@
   },
   "quoted": {},
   "breaks": {
+    "kc1_prefactor": [
+      "32 g of oxygen in place of 12 g of carbon per mole (kc1_prefactor(molar_mass=32))"
+    ],
     "eq6_endpoint_x1": [
       "cubic coefficient read as omega (1 - gamma) (eq6(..., cubic='misread'))"
     ],
@@ -172,6 +227,12 @@
     ],
     "limit_gap_scaling_dev": [
       "ladder 1e-1 and 1e-5: outside the linear range"
+    ],
+    "inward_normal_flow_ratio_max": [
+      "core condition written with the outward normal, the correct one (inward_case('outward'))"
+    ],
+    "inward_normal_negative_core_cases": [
+      "core condition written with the outward normal, the correct one (inward_case('outward'))"
     ],
     "shell_solve_worst_rel_err": [
       "spherical geometry replaced by cylindrical (Shell(..., nu=1))",
@@ -193,6 +254,24 @@
     ],
     "shell_finest_over_roundoff": [
       "ladder 200 to 3200 cells, where the differences approach round-off"
+    ],
+    "frac_time_within_5pct": [
+      "ash resistance dropped from the sum (time_error_map(..., ash=0))"
+    ],
+    "frac_time_within_2pct": [
+      "ash resistance dropped from the sum (time_error_map(..., ash=0))"
+    ],
+    "time_error_identity_gap": [
+      "ash resistance dropped from the sum (time_error_map(..., ash=0))"
+    ],
+    "sum_of_times_gap": [
+      "ash law with (1-X) in place of 2(1-X) (sum_of_times(..., laws=...))"
+    ],
+    "example_shape_error": [
+      "example point taken at omega = 10 in place of 1"
+    ],
+    "example_reaction_share": [
+      "example point taken at omega = 10 in place of 1"
     ],
     "frac_within_5pct": [
       "ash law with (1-X) in place of 2(1-X), on the 90 x 90 grid (regime_map(..., laws=...))",

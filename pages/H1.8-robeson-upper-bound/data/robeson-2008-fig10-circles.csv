@@ -1,0 +1,9 @@
+# Robeson, L. M., J. Membr. Sci. 320(1-2) 390-400 (2008), Fig. 10, p. 396: the five circles of the
+# H2/CO2 plot with P(H2) near 0.05 barrer and alpha above 20. EYE READINGS on a 600 dpi render
+# (the embedded figure is 200 ppi), good to about 5 % in either coordinate. At least two of the circles overlap.
+P_H2_barrer,alpha
+0.056,100
+0.047,61
+0.066,50
+0.065,47
+0.059,27

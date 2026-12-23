@@ -129,5 +129,4 @@ caveats: >
 
   WHAT THE PAGE DOES NOT SETTLE: whether ideality (gamma = 1) holds for any
   real mixture (the paper's own empirical claim) and anything dynamic;
-  breakthrough is J1.5, and this page's solver drops into that page's
-  mixture-equilibrium slot.
+  breakthrough is J1.7, and a column with a mixture at local equilibrium is J1.9.

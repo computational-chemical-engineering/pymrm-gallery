@@ -49,6 +49,19 @@ def test_newton_matches_brentq():
     assert np.all(cl.sign_changes(200) == 1)
 
 
+def test_reynolds_groups():
+    """Range check on eps/a_s (p. 411): the Fig. 7 count is the stored claim."""
+    _, op = _fig7()
+    P = _params()
+    s = HoldupPressureClosure(op).solve()
+    u_g = op.v_g / (op.eps * (1.0 - s["beta_t"]))
+    np.testing.assert_allclose(s["Re_g_hyd"], op.rho_g * u_g * (op.eps / op.a_s) / op.eta_g,
+                               rtol=1e-12)
+    np.testing.assert_allclose(s["Re_g_eq8"], 6.0 * s["Re_g_hyd"], rtol=1e-12)
+    inside = (s["Re_g_hyd"] >= P["Re_g_min"]) & (s["Re_g_hyd"] <= P["Re_g_max"])
+    assert int(inside.sum()) == load_claims(PAGE)["fig7_n_re_g_in_range"]
+
+
 def test_absorber_first_order_and_stored_value():
     """Exit-face conversion converges at first order onto Eq. 2 integrated."""
     P = _params()

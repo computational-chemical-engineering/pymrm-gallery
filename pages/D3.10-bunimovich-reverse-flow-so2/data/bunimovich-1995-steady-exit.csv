@@ -1,0 +1,10 @@
+quantity,value,reading_error,figure
+x1_so2,0.0102,0.0003,6a
+x2_o2,0.1254,0.0002,6b
+x3_so3,0.0495,0.0005,6c
+theta1_peroxo,0.1015,0.002,5a
+theta2_oxo,0.807,0.002,5b
+theta3_sulfite,0.0264,0.001,5c
+theta4_v4,0.0619,0.002,5d
+temperature_C,570.4,2.5,4a
+c3_over_c0,0.0164,0.0003,4c

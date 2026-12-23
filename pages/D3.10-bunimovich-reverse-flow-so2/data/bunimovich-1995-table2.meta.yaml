@@ -1,0 +1,37 @@
+dataset_id: bunimovich-1995-table2
+title: "Table 2 of Bunimovich et al. (1995): seven model variants, conversion and maximum temperature"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 2, p. 573"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figures not reproduced)"
+
+acquisition:
+  method: table
+  tool: "transcribed from a 300 dpi page image"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "printed digits: half a unit is 0.05 % and 0.5 C"
+
+columns:
+  - {name: variant, unit: "-", description: "number printed in the table"}
+  - {name: intermediates, unit: "-", description: "catalyst intermediates non-steady or quasi-steady"}
+  - {name: dissolved_so3, unit: "-", description: "SO3 in the melt non-steady or quasi-steady"}
+  - {name: step_iv, unit: "-", description: "no: k4 = k-4 = 0"}
+  - {name: dissolution_heat, unit: "-", description: "no: Q_D = 0 at all temperatures"}
+  - {name: conversion_pct, unit: "%", description: "cycle-average SO2 conversion"}
+  - {name: tmax_C, unit: "C", description: "maximum temperature of the bed"}
+
+notes: >
+  Computed numbers of the paper, not measurements. Case: 6 % SO2, 15 % O2, cycle period 40 min (text, p. 573).
+  The table prints variant 6 as variant 2 without step IV; the text on p. 574 calls variants 5 and 6 similar to
+  variants 3 and 4. The table is used.
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). The original figure images are NOT reproduced.
