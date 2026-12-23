@@ -6339,7 +6339,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 5 and 8 to 11 of part 2 digitised; Table 2 is printed"}
     note: >
       Read from the page images of both parts. Not printed and chosen by the page: gas viscosity, density, diffusivity and mean
-      particle size; the gas velocity is inferred from the time axis of Fig. 10 and is about twice the flow printed in Fig. 1. Two closures are printed with exponents that
+      particle size; the gas velocity is inferred from the time axis of Fig. 10 and is about twice the flow printed at the after burner in Fig. 1. Two closures are printed with exponents that
       are not dimensionless; every reading is scored. The thesis cited for the kinetics (Deshmukh, Twente, 2004) was not consulted.
     related: [E2.1, E2.2, E1.1, E1.4, E2.4, H1.5, C1.3]
 

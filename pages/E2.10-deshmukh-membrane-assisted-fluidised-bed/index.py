@@ -207,7 +207,7 @@ def span(lo, hi, digits=1, sign=""):
 # (notation, p. 5964). In staged beds too the authors use the symbol for the overall velocity (part 2, Fig. 11c, 40 % permeation, p. 5974). In the bubble
 # flow formula that velocity would give more bubble gas than there is gas low in a staged bed (checked at 0.20 m, 10 $u_{mf}$, 40 %
 # staged), so the page uses the local gas velocity there. The baseline uses the local velocity in all closures, which is the
-# page's choice. The second main case has the overall velocity in the diameter and rise formulas. Numbers without a remark on the velocity are for the local one.
+# page's choice. Neither part says which velocity the calculations for staged beds used: Table 2 also prints $u^s_e=u_0-u^s_b$, and with the inlet flows of Table 3, $(1-F)u_{tot}$ together, that holds in a staged bed only if $u_0$ is the local velocity. The second main case has the overall velocity in the diameter and rise formulas. Numbers without a remark on the velocity are for the local one.
 #
 # The main result is repeated under sixteen readings, which include changes of $D_g$, $d_p$ and $u$.
 
@@ -844,8 +844,8 @@ BUB = {(n, v): 100 * (M.solve(C(_H, _N, 0.4, 0.8, v), replace(r, membrane="bubbl
 say("In the paper's own curves staging at one factor adds no conversion at these three velocities (at most <<a:.1f>> points), and the step in the factor adds <<b:.1f>> points or more. Over the page's nine conditions the step 0.9 to 0.8 is worth <<x>> points of conversion and "
     "<<y>> points of yield.".replace("<<x>>", span(D["step_X_min"], D["step_X_max"])).replace("<<y>>", span(D["step_Y_min"], D["step_Y_max"])),
     a=D["c9_gain_max"], b=D["c9_step_min"])
-say("**Two results of the authors speak against nitrogen in the membranes.** In their curves of Fig. 10 at $f_{db}$ = 0.8 staging lowers the conversion by <<a:.1f>> to <<b:.1f>> points (DIGITISED, inferred bed height), and the model gives a rise with nitrogen at both velocities tried. "
-    "And they report that conversions were \"grossly underpredicted\" when all membrane gas enters the bubbles (part 1, p. 5963). In the model with nitrogen that change moves the conversion by less than <<c:.1f>> points at the nine conditions ($f_{db}$ = 0.8, both velocities); at 9 % O2 it costs <<d>> points.".replace("<<d>>", span(-max(BUB[n, 0.09].max() for n in ("local", "overall")), -min(BUB[n, 0.09].min() for n in ("local", "overall")))),
+say("**The gas in the membranes was not nitrogen alone:** \"additional oxygen and nitrogen were fed via the membranes\" (part 2, p. 5967). Two results of the authors agree with that. In their curves of Fig. 10 at $f_{db}$ = 0.8 staging lowers the conversion by <<a:.1f>> to <<b:.1f>> points (DIGITISED, inferred bed height), and the model gives a rise with nitrogen at both velocities tried. "
+    "And they report that conversions were \"grossly underpredicted\" when all membrane gas enters the bubbles (part 1, p. 5963). In the model with nitrogen that change moves the conversion by less than <<c:.1f>> points at the nine conditions ($f_{db}$ = 0.8, both velocities); at 9 % O2 it costs <<d>> points, which is not a gross underprediction either.".replace("<<d>>", span(-max(BUB[n, 0.09].max() for n in ("local", "overall")), -min(BUB[n, 0.09].min() for n in ("local", "overall")))),
     a=-D["c9_gain_max"], b=-D["c9_gain_min"], c=0.4)
 assert max(np.abs(BUB[n, 0.0]).max() for n in ("local", "overall")) < 0.4
 
@@ -1233,7 +1233,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **Oxygen near zero:** keep the step of `NumJac` far below the smallest oxygen flow (`eps_jac`), or continue in `oxygen_use`, as `solve` does.
 # - **Do not take the CO selectivity of the printed kinetics as calibrated** for this reactor: the drawn curves in Fig. 11a lie above it by a factor of more than two.
 # - **Other kinetics:** change `NU`, `constants` and `rates` in `model.py`, for the same eight species. `Reading.nu` writes the formaldehyde made per DME oxidised into the
-#   fifth row of `NU`: keep that reaction there and add others below it, or override `Reading.nu` in a subclass. With fewer than five reactions the code stops unless you override it.
+#   fifth row of `NU`: keep that reaction there and add others below it, or override `Reading.nu` in a subclass. With fewer than five reactions the code stops unless you override it. An override must also multiply the O2 column by `self.oxygen_use`, as the original does; otherwise that switch has no effect and gives no warning.
 # - **Related pages:** `E2.1` and `E2.2` (two-phase beds with one first-order reaction and no side feed), `E1.1` (flow split), `E1.4`
 #   (exchange coefficient), `E2.4` (dispersion in both phases), `H1.5` (removal through a wall), `C1.3` (a redox rate law; the law here is of
 #   the adsorption type).
