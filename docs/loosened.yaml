@@ -1903,3 +1903,7 @@
   metric: c6_cell_12_dh93
   date: 2026-12-23
   reason: "break row replaced, value 134.6 -> 136.2, tolerance unchanged: with the drawn curve now ending at 0.70 V, the row 'cell run to 0.6 V instead of the last voltage read' moves this value by less than its 2 % tolerance; the new row 'printed 2017 s where the drawn charge time of 1 mL/s is meant' moves it to 116.6"
+- page: D3.2
+  metric: r4_c23rule_fail_total
+  date: 2026-12-23
+  reason: "renamed r4_loose_fail_total: the count (2 % and 10 % on the bed volume) was called page C2.3's rule, which is set on the effectiveness factor at a point and also fails Eq 39 above 1; the number is unchanged"
