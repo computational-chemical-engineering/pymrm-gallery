@@ -370,22 +370,22 @@
     },
     "refit_miss_free_rho_1em4": {
       "kind": "value",
-      "value": 22.500796484596346,
+      "value": 22.5,
       "rtol": 0.05
     },
     "refit_miss_free_rho_1e4": {
       "kind": "value",
-      "value": 16.15499248758854,
+      "value": 16.2,
       "rtol": 0.05
     },
     "refit_miss_total_rho_1em4": {
       "kind": "value",
-      "value": 0.6981128195519901,
+      "value": 0.698,
       "rtol": 0.05
     },
     "refit_miss_total_rho_1e4": {
       "kind": "value",
-      "value": 8.659759336311133,
+      "value": 8.66,
       "rtol": 0.05
     },
     "qssa_group_spread_CE0_over_cA0_plus_KM_rho100": {
