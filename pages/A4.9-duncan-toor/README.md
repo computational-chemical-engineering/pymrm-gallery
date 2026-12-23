@@ -8,7 +8,8 @@ diffusivity cannot give.** The Maxwell–Stefan equations do give it with consta
 binary measurements, nothing fitted: their mean deviation from the measured mole
 fractions after the start is 0.75 % <!-- claim: mean_abs_dev_after_t0 --> (absolute). Scalar Wilke diffusivities from the
 same constants give the crossing too when a correction flux makes the fluxes sum to
-zero, but then the mean error in the nitrogen difference over the five sampled times is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolute), against
+zero, but then the mean error in the nitrogen difference over the start and the four
+later sampling times is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolute), against
 1.4 % <!-- claim: ms_n2_dev --> for Maxwell–Stefan.
 
 - **Structures:** `S3` (1D steady BVP), `S9` (implicit multicomponent flux)

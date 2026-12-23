@@ -35,8 +35,8 @@
 # binary measurements, nothing fitted: their mean deviation from the measured mole
 # fractions after the start is 0.75 % (absolute). Scalar Wilke diffusivities from the
 # same constants give the crossing too when a correction flux makes the fluxes sum to
-# zero, but then the mean error in the nitrogen difference over the five sampled times is
-# 2.7 % (absolute), against 1.4 % for Maxwell–Stefan.
+# zero, but then the mean error in the nitrogen difference over the start and the four
+# later sampling times is 2.7 % (absolute), against 1.4 % for Maxwell–Stefan.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -936,8 +936,10 @@ for (_what, _), _r in zip(WRONG_READINGS, WRONG_RATIOS):
 # Maxwell–Stefan offers here is a prediction from binary data; these four runs do not
 # rule out a fitted scalar form.
 #
-# The paper makes a similar distinction (p. 38): one of Wilke's two methods, as
-# modified by Toor, shows the interaction effects and the other does not.
+# Duncan and Toor note (p. 38) that Wilke's method 2, as modified by Toor, shows the
+# three interaction effects and that his method 1 does not. Method 1 is Wilke's formula
+# at a mean composition; method 2 puts the flux ratios into the diffusivity (Wilke 1950,
+# pp. 98 and 100). It is neither of the two repairs above.
 
 # %%
 t_fine = np.linspace(0.0, T_END, 1601)
