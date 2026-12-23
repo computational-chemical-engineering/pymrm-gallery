@@ -234,6 +234,53 @@
       "basis": "chosen",
       "note": "1/mu_o1 at the support of the steady film"
     },
+    "c8_eq33": {
+      "kind": "bound",
+      "value": 0.06296095566348492,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "Eq. 33 in the first cell of the steady film: largest relative departure of a rate from the mean"
+    },
+    "c9_inerts_10": {
+      "kind": "value",
+      "value": 49.6278691792994,
+      "rtol": 0.001
+    },
+    "c9_inerts_30": {
+      "kind": "value",
+      "value": 92.39456750086512,
+      "rtol": 0.001
+    },
+    "c9_inerts_100": {
+      "kind": "value",
+      "value": 99.16245675156597,
+      "rtol": 0.001
+    },
+    "c9_inerts_ss": {
+      "kind": "value",
+      "value": 99.90724713396561,
+      "rtol": 0.001
+    },
+    "c9_S1_low_100": {
+      "kind": "value",
+      "value": 2.8561046141559854,
+      "rtol": 0.02
+    },
+    "c9_mo1_10d": {
+      "kind": "value",
+      "value": -0.0998852962538913,
+      "rtol": 0.001
+    },
+    "c9_mo2_10d": {
+      "kind": "value",
+      "value": -0.09986368250866808,
+      "rtol": 0.001
+    },
+    "c9_mean_10d": {
+      "kind": "value",
+      "value": 6.217973660594535e-05,
+      "rtol": 0.02
+    },
     "c10_margin": {
       "kind": "bound",
       "value": 0.10838741799863522,
@@ -277,6 +324,16 @@
       "kind": "value",
       "value": 3.2513066666666792,
       "rtol": 0.02
+    },
+    "c11_uL_lo_um": {
+      "kind": "value",
+      "value": 157.88459809743483,
+      "rtol": 0.001
+    },
+    "c11_uL_hi_um": {
+      "kind": "value",
+      "value": 160.03505012438814,
+      "rtol": 0.001
     },
     "c12_off_um": {
       "kind": "bound",
@@ -492,6 +549,23 @@
       "value": 0.13700857081399698,
       "rtol": 0.01
     },
+    "c22_fig8_uptake": {
+      "kind": "value",
+      "value": 0.8735,
+      "rtol": 0.001
+    },
+    "c22_uptake_model": {
+      "kind": "value",
+      "value": 0.8050909316231577,
+      "rtol": 0.001
+    },
+    "c22_fig8_minus_6k": {
+      "kind": "bound",
+      "value": 0.10950000000000004,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "g/(m2 d), DIGITISED: uptake from Fig. 8 minus Fig. 6k at 9.5 d, against the sum of the reading errors"
+    },
     "c23_central_stop_d": {
       "kind": "bound",
       "value": 33.88462217694756,
@@ -500,7 +574,29 @@
       "note": "day at which newton stops with linear face values, 56 cells"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c3_case1": [
+      "at most 1 %"
+    ],
+    "c3_case4": [
+      "at most 1 %"
+    ],
+    "c6_excess": [
+      "at most 1 %"
+    ],
+    "c12_depth_um": [
+      "433"
+    ],
+    "c9_inerts_10": [
+      "49.6"
+    ],
+    "c9_inerts_30": [
+      "92.4"
+    ],
+    "c9_inerts_ss": [
+      "99.9"
+    ]
+  },
   "breaks": {
     "c1_gap": [
       "b1 = 0 in the finite volumes only",
@@ -654,6 +750,33 @@
     "c7_b1_fine": [
       "10-day state taken for the steady state"
     ],
+    "c9_inerts_ss": [
+      "10-day state taken for the steady state"
+    ],
+    "c9_inerts_10": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c9_inerts_30": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c9_inerts_100": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c9_S1_low_100": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c9_mo1_10d": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c9_mo2_10d": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c9_mean_10d": [
+      "k1 = k2 = 0.05 1/d in the sheared film"
+    ],
+    "c8_eq33": [
+      "lambda = 1500, film at the end of the march to 3000 d"
+    ],
     "c9_support_d": [
       "steady film with lambda = 900"
     ],
@@ -679,6 +802,12 @@
       "diffusivities ten times larger"
     ],
     "c11_t_rise_d": [
+      "diffusivities ten times larger"
+    ],
+    "c11_uL_lo_um": [
+      "diffusivities ten times larger"
+    ],
+    "c11_uL_hi_um": [
       "diffusivities ten times larger"
     ],
     "c12_off_um": [
@@ -753,6 +882,12 @@
     "c14_ammonium": [
       "organics kept in the water after 6 d"
     ],
+    "c22_fig8_uptake": [
+      "feed 0.4 instead of 0.5 m3/d in the balance for Fig. 8"
+    ],
+    "c22_fig8_minus_6k": [
+      "feed 0.4 instead of 0.5 m3/d in the balance for Fig. 8"
+    ],
     "c15_rounded": [
       "Q = 1 m3/d",
       "no sublayer"
@@ -770,6 +905,9 @@
     "c22_fig8_worst": [
       "sublayer 100 um in case 5"
     ],
+    "c22_uptake_model": [
+      "sublayer 100 um in case 5"
+    ],
     "c17_quasi": [
       "storage of substrate 100 times larger"
     ],
@@ -778,7 +916,7 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 40,
+    "recorded": 40
   }
 }
