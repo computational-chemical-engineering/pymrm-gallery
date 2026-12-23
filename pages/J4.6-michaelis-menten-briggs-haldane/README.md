@@ -4,8 +4,8 @@
 binds and releases its substrate.** An enzyme binds a substrate reversibly (rate
 constants k_1 for binding and k_-1 for release), and the complex then gives the
 product (k_2). Froment, De Wilde and Bischoff derive the same rate law,
-r = r_m C_A/(K_M + C_A) with C_A the substrate concentration, from two
-assumptions: with binding at equilibrium K_M is k_-1/k_1, with the complex at
+r = r_m C_A/(K_M + C_A) with C_A the substrate concentration, r_m the highest rate
+and K_M the concentration at which half of it is reached, from two assumptions: with binding at equilibrium K_M is k_-1/k_1, with the complex at
 steady state it is (k_-1 + k_2)/k_1. Rates measured at steady state give r_m and
 K_M and cannot give the ratio k_2/k_-1, however many or precise they are. A batch
 run started with substrate c_A0 and enzyme C_E0 does depend on the ratio, but at
@@ -76,8 +76,9 @@ K_M = 0.503055 <!-- claim: mm_fit_KM_cmol_per_L --> cmol/L at
 first-order null. Pinning rho anywhere in [1e-4, 1e4] and re-optimising the rest
 moves the achievable sum of squares by 8.6 % <!-- claim: rho_profile_sse_span_fraction -->,
 monotonically, and the two elementary-step parameters give
-F = 1.90 <!-- claim: full_model_F_statistic --> against
-F(2, 3) = 9.55 <!-- claim: full_model_F_crit_95 --> at 95 %. The table is only
+F = 1.27 <!-- claim: full_model_F_statistic --> against
+F(2, 2) = 19.0 <!-- claim: full_model_F_crit_95 --> at 95 % (both models start from the
+first point, so six points are free). The table is only
 approximate for these models: in simulated runs of the two-parameter law F comes out
 that large in about 7 % <!-- claim: full_model_F_simulated_share --> of the cases. So the
 two parameters are not justified at the 5 % level, by a small margin.
@@ -133,7 +134,8 @@ Fundamentals*, 2nd edn (2025 printing), Exercise 9.15: seven c_S-versus-time
 pairs, provenance unstated by the source. The table is not an exactly-rounded
 model evaluation (maximum residual 13.87 <!-- claim: mm_fit_maxres_over_print_resolution -->
 times the print resolution), and K_M sits within 0.61 % <!-- claim: mm_fit_KM_rel_dev_from_half -->
-of the round value 0.5 cmol/L. Nothing the page concludes depends on it.
+of the round value 0.5 cmol/L. Nothing the page
+concludes about the rate law depends on it.
 
 **Levenspiel**, *Chemical Reaction Engineering*, 3rd edn (1999), p. 615, is used
 for the reciprocal plot's axes and for his statement that fitting C_A versus tau
@@ -181,13 +183,13 @@ move K_M by 14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
 Fit eq. (1.5.1-15), or its integral for a batch run, directly and report
 (r_m, K_M). Do not report k_-1/k_1 or (k_-1 + k_2)/k_1 as though the data
 distinguished them. If you need them, use transient experimentation, or a batch run
-at eps of order `0.1` with samples inside the induction time 1/[k_1(c_A0 + K_M)] and, if
-possible, a known C_E0, and fit the mass-action scheme; with neither, such a run gives at
-most a bound on k_2/k_-1. If you linearise, the
+at eps of order `0.1` with a known C_E0; if C_E0 is not known, take samples inside the
+induction time 1/[k_1(c_A0 + K_M)] too. Fit the mass-action scheme. With neither, such a
+run may give no more than a bound on k_2/k_-1. If you linearise, the
 abscissa is 1/C_A; and consider not linearising.
 
 If you check the quasi-steady state, the group is eps = C_E0/(c_A0 + K_M), the
-parameter of Segel and Slemrod. The largest error in C_A(t) is at most about
+parameter of Segel and Slemrod. The largest error in the free substrate C_A(t) is at most about
 eps c_A0: over 72 cases (rho `0.01` to 100, K_M `0.05` to `5` and c_A0 `0.05` to `20 cmol/L`,
 eps `1e-3` and `0.1`) it was 0.013 <!-- claim: qssa_error_over_eps_cA0_min --> to
 1.00 <!-- claim: qssa_error_over_eps_cA0_max --> times that. At rho = 1, comparing C_E0 with the
@@ -196,13 +198,15 @@ substrate alone mispredicts the error by a factor
 1.91 <!-- claim: qssa_group_spread_CE0_over_cA0_plus_KM --> for the group. At rho = 100 the group
 is only an upper bound: the error per eps falls by a factor
 32.9 <!-- claim: qssa_group_spread_CE0_over_cA0_plus_KM_rho100 --> over the same sweep.
+The error in the product does not fall with it, so keep eps small.
 
 To put this rate law in a pellet, give `Pellet.solve_nonlinear` of `B1.1` the rate
 R(y) = y/(K_M/c_s + y), with c_s the surface concentration. That is minus
 `BatchReduced(1, K_M/c_s).source(y)`, because that page wants a positive consumption
 rate. Start from `y_init=np.zeros(n_r)` and check that no y is negative: beyond the
 pole of R at y = -K_M/c_s there are other solutions. The eta it returns is relative
-to r_m; divide by R(1) for the usual effectiveness factor. The page on the immobilised
+to r_m; divide by R(1) for the usual effectiveness factor. The
+modulus is phi = R_p sqrt(r_m/(D_e c_s)), with R_p the pellet radius. The page on the immobilised
 enzyme particle, `J4.7`, is planned and not built.
 
 ## Corrections
@@ -213,5 +217,6 @@ enzyme particle, `J4.7`, is planned and not built.
 - 2026-12-23: stated "take `BatchReduced.source` to `J4.7` or `B1.1` unchanged". `J4.7` has no page, and `B1.1` wants a positive consumption rate, which is minus that source; unchanged, the pellet makes substrate.
 - 2026-12-23: gave the time 2.011e-7 <!-- claim: rho_spread_induction_peak_min --> min of the largest spread without its enzyme loading, and called it "the number behind it" for Froment's sentence on stopped flow. The time is proportional to C_E0 and belongs to `1e-4 cmol/L`; at 8.59e-2 <!-- claim: CE0_discrimination_cmol_per_L --> cmol/L it is 1.74e-4 <!-- claim: rho_spread_peak_min_at_discrimination --> min. Froment's sentence gives no number.
 - 2026-12-23: stated that over 2000 random draws the floating-point round trips are "inexact in most". They are inexact in about one draw in twenty-five.
-- 2026-12-23: stated "A boundary null makes the true null distribution stochastically no larger, so 'not justified' holds a fortiori." It is the other way round: simulated, F is that large in about 7 % <!-- claim: full_model_F_simulated_share --> of the runs, against 29 % from the table. The conclusion at the 5 % level stands, by a small margin.
+- 2026-12-23: stated "A boundary null makes the true null distribution stochastically no larger, so 'not justified' holds a fortiori." The first half is right, the conclusion is not: a smaller null distribution makes a large F rarer. Simulated, F is that large in about 7 % <!-- claim: full_model_F_simulated_share --> of the runs, against 44 % from the table. The conclusion at the 5 % level stands, by a small margin.
+- 2026-12-23: gave F = `1.90` against F(2, 3) = `9.55` for the two elementary-step parameters. Both models start from the first point, so six points are free, not seven: F = 1.27 <!-- claim: full_model_F_statistic --> against F(2, 2) = 19.0 <!-- claim: full_model_F_crit_95 -->.
 - 2026-12-23: stated that the text layer of the book drops the leading term of eq. (1.5.1-17). The term is there; only the operators are stored as private characters.

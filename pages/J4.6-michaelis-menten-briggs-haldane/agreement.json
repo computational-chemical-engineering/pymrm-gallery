@@ -475,18 +475,18 @@
     },
     "full_model_F_statistic": {
       "kind": "value",
-      "value": 1.9009294887581318,
+      "value": 1.2672863258387543,
       "rtol": 0.001
     },
     "full_model_F_crit_95": {
       "kind": "value",
-      "value": 9.552094495921152,
+      "value": 18.999999999999982,
       "rtol": 0.05,
-      "note": "definitional: the 95 % point of F(2, 3)"
+      "note": "definitional: the 95 % point of F(2, 2): six free points, four parameters"
     },
     "full_model_F_simulated_share": {
       "kind": "value",
-      "value": 0.07,
+      "value": 0.072,
       "rtol": 0.1,
       "note": "share of 1000 seeded simulated runs of the two-parameter law with F at least that of the data; standard error 0.008"
     },
@@ -728,12 +728,12 @@
       "8.6 %"
     ],
     "full_model_F_statistic": [
-      "1.90",
-      "1.9009"
+      "1.27",
+      "1.2673"
     ],
     "full_model_F_crit_95": [
-      "9.55",
-      "9.5521"
+      "19.0",
+      "19.0000"
     ],
     "full_model_F_simulated_share": [
       "7 %"

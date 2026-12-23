@@ -31,7 +31,8 @@
 # (rate constants $k_1$ for binding and $k_{-1}$ for release), and the complex then
 # gives the product ($k_2$). Froment, De Wilde and Bischoff derive the same rate
 # law, $r = r_m C_{\rm A}/(K_M + C_{\rm A})$ with $C_{\rm A}$ the substrate
-# concentration, from two assumptions: with binding at equilibrium $K_M$ is
+# concentration, $r_m$ the highest rate and $K_M$ the concentration at which half of it
+# is reached, from two assumptions: with binding at equilibrium $K_M$ is
 # $k_{-1}/k_1$, with the complex at steady state it is $(k_{-1} + k_2)/k_1$. Rates
 # measured at steady state give $r_m$ and $K_M$ and cannot give the ratio
 # $k_2/k_{-1}$, however many or precise they are. A batch run started with
@@ -57,9 +58,9 @@
 # Catholique de Louvain, Belgium / John Wiley & Sons"), its imprint page and its
 # Library of Congress CIP record. **The file's name says "Froment_Bischoff"; the
 # document is the THIRD edition and De Wilde is a full author.** The file is
-# born-digital with embedded TrueType subsets, so the text layer is clean -
-# including equation numbers, Greek and sub/superscripts - and the only raster
-# image in it is the 200 ppi cover JPEG.
+# born-digital with embedded TrueType subsets, so the text layer holds the letters,
+# digits and equation numbers, but stores the operators of the displayed equations as
+# private characters. The only raster image in it is the 200 ppi cover JPEG.
 #
 # **The text layer was still not trusted for the two lines this page's defect
 # findings rest on.** Both were rendered at 300 ppi and cropped to the line: p.
@@ -67,11 +68,7 @@
 # and the line reads "...becomes zero order with respect to the reactant,
 # $r_A = k_1C_E^0$. At low $C_A$ (1.5.1-8) degenerates into a first order rate
 # equation") and p. 25's "Lineweaver-Burke plot of $1/r$ versus $C_A$" (the
-# argument is $C_A$, not $1/C_A$). The extractor also silently mangled
-# eq. (1.5.1-17) on p. 26 - it drops the leading "$= C_{A-E} +$" so that the
-# equation reads as an identity for $C_{A-E}$ - which is a text-layer artefact,
-# not a defect in the book; the render shows the equation is correct. That
-# equation is outside this page's scope in any case (see *Scope*).
+# argument is $C_A$, not $1/C_A$).
 #
 # ### The two names, and what was read
 #
@@ -421,7 +418,8 @@ print("    d/drho of that expression =", DEG_DRHO, " identically")
 #
 # $\rho$ is the whole difference between the two derivations:
 # $K_M^{\rm BH} = (1+\rho)\,K_M^{\rm MM}$. $\varepsilon\,c_{\rm A0}$ is an
-# upper estimate of the quasi-steady-state error in $C_{\rm A}$: the page checks it on
+# upper estimate of the quasi-steady-state error in $C_{\rm A}$ (Segel and Slemrod's own
+# estimate of the change of the substrate before the steady state): the page checks it on
 # a fixed set of cases, and checks the $K_M$ term by a sweep of $K_M$ over three
 # decades at **fixed** $C_{\rm E}^0/c_{\rm A0}$. Froment's own printed criterion
 # compares $C_{\rm E}^0$ with the substrate alone ("in particular if the enzyme
@@ -1620,8 +1618,9 @@ RHO_PROFILE = (1e-4, 1e-2, 1.0, 1e2, 1e4)
 
 
 def f_crit(level=0.95, n=len(t_d)):
-    """The `level` point of F(2, n - 4)."""
-    return float(f_dist.ppf(level, 2, n - 4))
+    """The `level` point of F(2, n - 5): both models start from the first point, so
+    n - 1 points are free, and the full model has four parameters."""
+    return float(f_dist.ppf(level, 2, n - 5))
 
 
 def rho_profile(y=c_d, rhos=RHO_PROFILE):
@@ -1630,7 +1629,7 @@ def rho_profile(y=c_d, rhos=RHO_PROFILE):
     sse_mm = float(np.sum(fit_mm(t_d, y)[3]**2))
     best = float(sses.min())
     return dict(span=float(sses.max()/sses.min() - 1),
-                F=float(((sse_mm - best)/2)/(best/(len(t_d) - 4))))
+                F=float(((sse_mm - best)/2)/(best/(len(t_d) - 5))))
 
 
 PROF = {r_: sse_pin_rho(r_) for r_ in RHO_PROFILE}
@@ -1641,13 +1640,13 @@ for r_, (s_, q_) in PROF.items():
 sses = np.array([v[0] for v in PROF.values()])
 M["rho_profile_sse_span_fraction"] = float(sses.max()/sses.min() - 1)
 sse_best = float(sses.min())
-M["full_model_F_statistic"] = float(((sse_fit - sse_best)/2)/(sse_best/(len(t_d) - 4)))
+M["full_model_F_statistic"] = float(((sse_fit - sse_best)/2)/(sse_best/(len(t_d) - 5)))
 M["full_model_F_crit_95"] = f_crit()
 print(f"\nSSE span across eight decades of rho: "
       f"{100*M['rho_profile_sse_span_fraction']:.2f} %, monotone, no interior optimum")
 print(f"two-parameter Michaelis-Menten SSE {sse_fit:.6e}; best four-parameter "
       f"mass-action SSE {sse_best:.6e}")
-print(f"F = {M['full_model_F_statistic']:.4f} against F(2, {len(t_d)-4}) = "
+print(f"F = {M['full_model_F_statistic']:.4f} against F(2, {len(t_d)-5}) = "
       f"{M['full_model_F_crit_95']:.4f} at 95 %, the tabulated limit")
 
 # %% [markdown]
@@ -1709,12 +1708,12 @@ def f_simulated(full_truth=False, draws=NULL_DRAWS):
         return s_closed(t_d, c_d[0], *np.exp(q))
     q0 = np.log([rm_fit, KM_fit])
     truth = library_sse(c_d)[1] if full_truth else two(q0)
-    rng, sd, out = np.random.default_rng(20260813), np.sqrt(sse_fit/(n - 2)), []
+    rng, sd, out = np.random.default_rng(20260813), np.sqrt(sse_fit/(n - 3)), []
     for _ in range(draws):
         y = truth + np.r_[0.0, rng.normal(0.0, sd, n - 1)]
         s2 = 2*least_squares(lambda q: two(q) - y, q0, xtol=1e-12, ftol=1e-12).cost
         s4 = min(library_sse(y)[0], s2)
-        out.append(((s2 - s4)/2)/(s4/(n - 4)))
+        out.append(((s2 - s4)/2)/(s4/(n - 5)))
     return np.array(out)
 
 
@@ -1724,8 +1723,8 @@ def share_above(full_truth=False):
 
 
 M["full_model_F_simulated_share"] = share_above()
-print(f"tabulated: F(2, {len(t_d)-4}) exceeds {M['full_model_F_statistic']:.2f} in "
-      f"{100*f_dist.sf(M['full_model_F_statistic'], 2, len(t_d)-4):.0f} % of the cases")
+print(f"tabulated: F(2, {len(t_d)-5}) exceeds {M['full_model_F_statistic']:.2f} in "
+      f"{100*f_dist.sf(M['full_model_F_statistic'], 2, len(t_d)-5):.0f} % of the cases")
 print(f"simulated, with the two-parameter law as the truth: "
       f"about {100*M['full_model_F_simulated_share']:.0f} % of {NULL_DRAWS} runs")
 print("\nThe table overstates the chance: the tabulated limit is too high for these models.")
@@ -2035,7 +2034,7 @@ claims.value("rho_profile_sse_span_fraction", M["rho_profile_sse_span_fraction"]
              "refits); the tolerance is 20 times that, below the one-print-ulp row's move")
 claims.value("full_model_F_statistic", M["full_model_F_statistic"], rtol=1e-3)
 claims.value("full_model_F_crit_95", M["full_model_F_crit_95"],
-             note="definitional: the 95 % point of F(2, 3)")
+             note="definitional: the 95 % point of F(2, 2): six free points, four parameters")
 claims.value("full_model_F_simulated_share", M["full_model_F_simulated_share"],
              rtol=0.1, note="share of 1000 seeded simulated runs of the "
              "two-parameter law with F at least that of the data; standard error 0.008")
@@ -2304,8 +2303,8 @@ SAYS = {
     "qssa_error_over_eps_cA0_min": ["0.013"],
     "qssa_error_over_eps_cA0_max": ["1.00"],
     "rho_profile_sse_span_fraction": ["8.6 %"],
-    "full_model_F_statistic": ["1.90", "1.9009"],
-    "full_model_F_crit_95": ["9.55", "9.5521"],
+    "full_model_F_statistic": ["1.27", "1.2673"],
+    "full_model_F_crit_95": ["19.0", "19.0000"],
     "full_model_F_simulated_share": ["7 %"],
     "lineweaver_printed_axes_nonlinearity_minimax": ["31.7 %", "31.72 %", "31.7256 %"],
     "lineweaver_printed_axes_nonlinearity": ["50.3 %", "50.32 %"],
@@ -2391,10 +2390,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # $(r_m, K_M)$. Do **not** report $k_{-1}/k_1$ or $(k_{-1}+k_2)/k_1$ as though
 # your data distinguished them. They do not, and this is exact, not approximate. If
 # you need the elementary constants, use transient experimentation, or a batch run
-# at $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ of order 0.1 with samples inside the
-# induction time $1/[k_1(c_{\rm A0}+K_M)]$ and, if possible, a known $C_{\rm E}^0$,
-# and fit the mass-action model. Without early samples such a run gives only a bound
-# on $k_2/k_{-1}$. `s_closed` overflows when $c_{\rm A0}/K_M$ exceeds about 700.
+# at $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ of order 0.1 with a known
+# $C_{\rm E}^0$; if $C_{\rm E}^0$ is not known, take samples inside the induction time
+# $1/[k_1(c_{\rm A0}+K_M)]$ too. Fit the mass-action model. With neither, such a run may
+# give no more than a bound on $k_2/k_{-1}$. `s_closed` overflows when $c_{\rm A0}/K_M$ exceeds about 700.
 #
 # **If you are linearising:** the abscissa is $1/C_{\rm A}$, and even then
 # consider not doing it. On the one table here the reciprocal plot, with rates by
@@ -2409,8 +2408,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # $\varepsilon\,c_{\rm A0}$. In 72 cases ($\rho$ 0.01 to 100, $K_M$ 0.05 to 5 and
 # $c_{\rm A0}$ 0.05 to 20 cmol/L, $\varepsilon$ 1e-3 and 0.1) it was 0.013 to 1.00
 # times that: near the bound when $\rho$ is small or $c_{\rm A0}$ is well above
-# $K_M$, far below it when $\rho$ is large and $K_M$ is well above $c_{\rm A0}$. A
-# small $\varepsilon$ is therefore sufficient, not necessary. The bound with the
+# $K_M$, far below it when $\rho$ is large and $K_M$ is well above $c_{\rm A0}$. This
+# holds for the free substrate only: in the same cases the error in the product stays of
+# the order of $\varepsilon\,c_{\rm A0}$. So keep $\varepsilon$ small, as Segel and
+# Slemrod require (eq. 18b). The bound with the
 # substrate alone, $C_{\rm E}^0$, is larger by the factor $1 + K_M/c_{\rm A0}$: over
 # $K_M$ from 0.05 to 50 cmol/L at $\rho = 1$ the error per $C_{\rm E}^0/c_{\rm A0}$
 # varies by a factor 95.0 and the error per $\varepsilon$ by 1.91. At $\rho = 100$ the
@@ -2423,8 +2424,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # consumption rate. Start Newton from `y_init=np.zeros(n_r)` and check that no $y$ is
 # negative: $R$ has a pole at $y = -K_M/c_s$, and from the default start $y = 1$ a
 # fast reaction can end, with `success` true, on a solution beyond it. The effectiveness
-# factor it returns is relative to $r_m$; divide by $R(1)$ for the usual one. The page
-# on the immobilised enzyme particle, `J4.7`, is planned and not built.
+# factor it returns is relative to $r_m$; divide by $R(1)$ for the usual one. The modulus
+# is $\phi = R_p\sqrt{r_m/(D_e c_s)}$, with $R_p$ the pellet radius. The page on the immobilised enzyme particle, `J4.7`, is planned and not built.
 #
 # **What NOT to reuse.** The seven-point table is an exercise dataset whose
 # provenance the source book does not state. It is used here because the gallery
