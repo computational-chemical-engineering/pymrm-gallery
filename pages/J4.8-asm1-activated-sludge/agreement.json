@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -229,6 +229,20 @@
       "rtol": 0.05,
       "unit": "g N m-3"
     },
+    "tn_at_optimum_fine": {
+      "kind": "value",
+      "value": 10.466397496078251,
+      "rtol": 0.05,
+      "unit": "g N m-3",
+      "note": "the fraction of tn_optimum_fraction on 1600 cells"
+    },
+    "n_out_soluble": {
+      "kind": "value",
+      "value": 51.62625815987287,
+      "rtol": 0.05,
+      "unit": "g N m-3",
+      "note": "base lane, 30 % unaerated, dinitrogen included; the raw water brings 45"
+    },
     "tn_no_anoxic": {
       "kind": "value",
       "value": 47.20855290455574,
@@ -353,8 +367,13 @@
       "0.50"
     ],
     "tn_at_optimum": [
-      "10.6",
       "10.59"
+    ],
+    "tn_at_optimum_fine": [
+      "10.5"
+    ],
+    "n_out_soluble": [
+      "51.6"
     ],
     "tn_no_anoxic": [
       "47.21"
@@ -513,6 +532,9 @@
     "tn_at_optimum": [
       "anoxic growth switched off (eta_g = 0)"
     ],
+    "tn_at_optimum_fine": [
+      "anoxic growth switched off (eta_g = 0)"
+    ],
     "tn_reduction_at_optimum": [
       "anoxic growth switched off (eta_g = 0)"
     ],
@@ -521,6 +543,9 @@
     ],
     "alk_need_f50": [
       "anoxic growth switched off (eta_g = 0)"
+    ],
+    "n_out_soluble": [
+      "influent ammonia doubled"
     ],
     "tn_no_anoxic": [
       "influent ammonia doubled"

@@ -11,10 +11,12 @@ stoichiometric coefficient in each box. **Once dinitrogen, which the table leave
 is added as a component, the printed table conserves charge and nitrogen exactly in
 every process and COD in 6 <!-- claim: cod_closed_count --> of them; the other two miss by exactly the two-decimal
 rounding of two printed conversion factors.** In a plug-flow lane at an operating
-point chosen here, the effluent holds least inorganic nitrogen, 10.6 <!-- claim: tn_at_optimum --> g N m⁻³, with half
-of the lane unaerated, and 50 % is also the most the paper advises, because of sludge
-settling. The raw water then needs 3.4 <!-- claim: alk_need_f50 --> mol m⁻³ of alkalinity to keep the outlet at the
-paper's pH limit, against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone.
+point chosen here, with the same return-sludge solids at every unaerated fraction, the
+effluent holds least inorganic nitrogen, about 10.5 <!-- claim: tn_at_optimum_fine --> g N m⁻³, with half of the lane
+unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
+then needs 3.4 <!-- claim: alk_need_f50 --> mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
+against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone; part of both comes from nitrogen those solids
+release.
 
 ## Contents
 
@@ -91,9 +93,9 @@ profiles". `construct_convflux_upwind` + `construct_div` for transport with an
 for the steady state, and both returns inside the same Newton system: the inlet
 value enters through `shapes_d` and the outlet value is the exit-face row of the
 convection operator, so one solve replaces the fixed-point iteration on the
-inlet. The settler is a separation point, as the paper advises: the dissolved
+inlet. The settler is a separation point, as the paper allows: the dissolved
 components of the return sludge are those of the lane outlet, except oxygen, which
-is taken as used up; its particulates are chosen. That iteration is kept as a second route: it needs
+is taken as used up; its particulates are chosen. The fixed-point iteration is kept as a second route: it needs
 123 <!-- claim: picard_iterations --> lane solves, its updates shrinking by
 0.83 <!-- claim: picard_contraction --> per iterate, close to the returned share of
 the inlet, and agrees with the one-solve route to below
@@ -119,7 +121,7 @@ at least 0.9 <!-- claim: lane_order_min --> and at most
 1.1 <!-- claim: lane_order_max -->; the other outlet values are not yet in the
 asymptotic range on that ladder (orders below 0.8 <!-- claim: lane_order_preasymptotic_max -->),
 and total inorganic nitrogen on the sweeps' 100-cell grid differs from the
-1600-cell value by 0.7 % <!-- claim: tn_grid_change -->.
+1600-cell value by 0.7 % <!-- claim: tn_grid_change --> at 30 % unaerated and by about 1 % at the optimum.
 
 ## What the alkalinity column is for
 
@@ -134,14 +136,19 @@ parameter in it. On the lane (an operating point of ours: the paper gives none,
 of 0.50 <!-- claim: tn_optimum_fraction -->, 10.59 <!-- claim: tn_at_optimum -->
 against 47.21 <!-- claim: tn_no_anoxic --> g N m⁻³ with no anoxic zone, a
 78 % <!-- claim: tn_reduction_at_optimum --> reduction. The paper advises an
-unaerated fraction of at most 50 %, because of sludge settling (p. 514); the
-optimum lies at that limit, and the sweep beyond it is outside the paper's range.
+unaerated fraction of at most 50 %, because of sludge settling (p. 514); for
+these solids the optimum lies at that limit, and the sweep beyond it is outside the paper's range.
 
 The raw-water alkalinity that keeps the outlet at the paper's 50 g CaCO₃ m⁻³ is
 6.46 <!-- claim: alk_need_f0 --> mol m⁻³ with no anoxic zone,
 4.59 <!-- claim: alk_need_f30 --> at 30 % unaerated and
-3.40 <!-- claim: alk_need_f50 --> at 50 %. The 6 mol m⁻³ of this page's raw water
-is therefore too little with no anoxic zone and enough at 30 and 50 %. The charge
+3.40 <!-- claim: alk_need_f50 --> at 50 %. With these return-sludge solids, the
+6 mol m⁻³ of this page's raw water is too little with no anoxic zone and enough at 30 and
+50 %. The solids are chosen and do not close over the lane, and they release nitrogen: at
+30 % unaerated 51.6 <!-- claim: n_out_soluble --> g N m⁻³ leaves in solution, nitrogen gas
+included, against 45 in the raw water. Those 45 alone could need at most
+1 + 30/14 + 45/14 = 6.36 mol m⁻³. In a plant the solids follow from the sludge age, which this
+page does not solve; the optimum and the requirement change with it. The charge
 balance over lane and settler gives the same requirement from the outlet ammonium
 and nitrate alone, to below 1e-8 <!-- claim: alk_need_charge_gap --> mol m⁻³.
 
@@ -204,8 +211,8 @@ they admit no free parameter.
   sludge held at 4 mol m⁻³ alkalinity and 8 g m⁻³ nitrate N whatever the lane
   discharged. With the dissolved part of the return sludge equal to the outlet they are
   6.46 <!-- claim: alk_need_f0 -->, 4.59 <!-- claim: alk_need_f30 --> and
-  3.40 <!-- claim: alk_need_f50 -->, and 6 mol m⁻³ is too little
-  with no anoxic zone. The lowest total inorganic nitrogen is
+  3.40 <!-- claim: alk_need_f50 -->, and, with the chosen return-sludge solids,
+  6 mol m⁻³ is too little with no anoxic zone. The lowest total inorganic nitrogen is
   10.59 <!-- claim: tn_at_optimum --> g N m⁻³, not 8.73, against
   47.21 <!-- claim: tn_no_anoxic --> with no anoxic zone, not 26.85.
 - 2026-12-23. The page said the paper gives the alkalinity threshold "and then never
@@ -219,3 +226,7 @@ they admit no free parameter.
   the ammonium and the alkalinity of a new process. That holds for an aerobic process.
   An anoxic one has the nitrogen gas as a fourth unknown, to be tied to the nitrate
   first; otherwise the row comes out as nitrate reduction to ammonium.
+- 2026-12-23. The page said oxygen is "held at 2 g m⁻³ in the aerated section"; it is supplied
+  towards that level and stays below it (the notebook prints the range). A panel title said
+  "denitrification gives back half of it"; half is the ratio per gram of nitrogen, not the
+  share this lane recovers.

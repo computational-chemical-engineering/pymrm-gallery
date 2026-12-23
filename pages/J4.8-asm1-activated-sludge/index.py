@@ -32,10 +32,12 @@
 # is added as a component, the printed table conserves charge and nitrogen exactly in
 # every process and COD in 6 of them; the other two miss by exactly the two-decimal
 # rounding of two printed conversion factors.** In a plug-flow lane at an operating
-# point chosen here, the effluent holds least inorganic nitrogen, 10.6 g N m⁻³, with half
-# of the lane unaerated, and 50 % is also the most the paper advises, because of sludge
-# settling. The raw water then needs 3.4 mol m⁻³ of alkalinity to keep the outlet at the
-# paper's pH limit, against 6.5 mol m⁻³ with no unaerated zone.
+# point chosen here, with the same return-sludge solids at every unaerated fraction, the
+# effluent holds least inorganic nitrogen, about 10.5 g N m⁻³, with half of the lane
+# unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
+# then needs 3.4 mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
+# against 6.5 mol m⁻³ with no unaerated zone; part of both comes from nitrogen those solids
+# release.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -217,8 +219,8 @@ claims = Claims(PAGE.split("-")[0])
 # the blended flow, and oxygen supplied in the aerated section at
 # $k_La = 2000$ d⁻¹ towards 2 g m⁻³ (the level it reaches is printed with the lane).
 #
-# **The return sludge comes from the lane itself.** The settler is a separation point, as
-# the paper advises (p. 514): it separates solids and nothing else. The dissolved
+# **The dissolved part of the return sludge comes from the lane itself.** The settler is a
+# separation point, as the paper allows (p. 514): it separates solids and nothing else. The dissolved
 # components of the return sludge, alkalinity and nitrate among them, are therefore
 # those of the lane outlet, solved together with the lane. Two things are chosen: the
 # particulates of the return sludge, and its oxygen, taken as used up in the settler.
@@ -348,8 +350,10 @@ for k in ("Y_H", "Y_A", "f_P", "i_XB", "i_XP", "mu_hat_H", "K_S", "K_OH", "K_NO"
 #
 # **What is specified rather than predicted.** The solids of the return sludge, and
 # with them the mixed-liquor solids entering the lane. In a real plant they are set by
-# the sludge age, which is a plant-level control loop outside a single lane; over one
-# pass the biomass barely moves (printed below).
+# the sludge age, which is a plant-level control loop outside a single lane. Here
+# they are the same at every unaerated fraction, and they do not close: more heterotrophs are
+# returned than arrive at the settler. The difference releases nitrogen, so the water leaves
+# with more nitrogen than the raw water brings (both printed with the lane below).
 
 # %%
 gamma = asm.composition_vectors(COMPS)
@@ -482,6 +486,18 @@ print("\noxygen in the aerated section, from 0.05 of the lane length behind its 
 print(f"oxygen transfer rate {S['otr']:.1f} g O2 per m3 of lane per day")
 xbh_change = S["c_out"][IX["X_BH"]] / c_in[IX["X_BH"]] - 1
 print(f"heterotroph biomass over one pass: {100 * xbh_change:+.1f} %")
+N_RAW = WW["S_NH"] + WW["S_ND"] + WW["X_ND"]
+
+
+def soluble_n(c_out):
+    """Nitrogen leaving in solution, dinitrogen included, g N per m3 of raw water."""
+    return float(sum(c_out[IX[k]] for k in ("S_NO", "S_NH", "S_ND", "S_N2")))
+
+
+print(f"per m3 of raw water, {(1 - BLEND) / BLEND * RAS['X_BH']:.0f} g of heterotrophs are returned and "
+      f"{S['c_out'][IX['X_BH']] / BLEND:.0f} g arrive at the settler;")
+print(f"{soluble_n(S['c_out']):.1f} g of nitrogen leave in solution (nitrogen gas included), "
+      f"the raw water brings {N_RAW:.0f} g")
 
 fig, ax = plt.subplots(1, 3, figsize=(13.6, 4.1))
 for k, col in (("S_O", "tab:blue"), ("S_NO", "tab:orange"), ("S_NH", "tab:green"),
@@ -777,8 +793,8 @@ print("   rates and the outlet face value; they differ in how the returns are cl
 # %% [markdown]
 # ## What pymrm adds
 #
-# Nothing to the matrix. The matrix is the paper's contribution and it is exact;
-# the page's job was to reproduce it and show that it closes, and that part runs
+# Nothing to the matrix. The matrix is the paper's contribution; the page's job was
+# to reproduce it and show that it closes once dinitrogen is added, and that part runs
 # on sympy alone.
 #
 # What pymrm contributes is the lane: a fourteen-component reaction network on a
@@ -934,12 +950,12 @@ print(f"of {OPT['f']:.3f} (scan of {F_GRID[0]:.2f} to {F_GRID[-1]:.2f}, refined 
       f"minimisation), at {OPT['tn']:.2f} g N m-3,")
 print(f"against {OPT['tn0']:.2f} with no anoxic zone at all: a "
       f"{100 * (1 - OPT['tn'] / OPT['tn0']):.0f} % reduction.")
-print(f"The same fraction on {NS[-1]} cells gives "
-      f"{tn(lane(n=NS[-1], f_anox=OPT['f'])['c_out']):.2f}, and {N_SWEEP} cells with the outlet's oxygen left in")
+TN_FINE = tn(lane(n=NS[-1], f_anox=OPT["f"])["c_out"])
+print(f"The same fraction on {NS[-1]} cells gives {TN_FINE:.2f}, and {N_SWEEP} cells with the outlet's oxygen left in")
 print("the return sludge give "
       f"{tn(lane(n=N_SWEEP, f_anox=OPT['f'], returned=RETURNED + (np.arange(NC) == IX['S_O']))['c_out']):.2f}.")
 print(f"The paper advises at most {F_ADVISED:.2f}, because larger unaerated fractions may harm the")
-print("settling of the sludge: the optimum lies at that limit, and the sweep beyond it is")
+print("settling of the sludge: for these solids the optimum lies at that limit, and the sweep beyond it is")
 print("outside the paper's range.")
 print("Beyond the optimum, nitrification runs out of aerated volume: effluent ammonia goes from")
 print(f"{OUT3[0.50][NH]:.2f} at 0.50 to {OPT['out'][-1, NH]:.2f} g N m-3 at {F_GRID[-1]:.2f}.\n")
@@ -955,8 +971,10 @@ print("makes it the limit, plus 1/14 mol per g of ammonium N the water loses, pl
 print(f"of nitrate N it gains. The two routes agree to below 1e-8 mol m-3 (here {NEED_GAP:.0e}).")
 print(f"With no anoxic zone, {WW['S_NH'] - OUT3[0.0][NH]:.1f} g m-3 of ammonium N disappear and "
       f"{OUT3[0.0][NO]:.1f} g m-3 of nitrate N")
-print("appear, more than the ammonium lost because organic nitrogen is ammonified and")
-print("nitrified as well.")
+print("appear, more than the ammonium lost because organic nitrogen, of the raw water and of the")
+print("chosen return-sludge solids, is ammonified and nitrified as well. The raw water holds")
+print(f"{N_RAW:.0f} g m-3 of nitrogen in all; that alone could need at most 1 + {WW['S_NH']:.0f}/14 + "
+      f"{N_RAW:.0f}/14 = {1 + (WW['S_NH'] + N_RAW) / 14:.2f} mol m-3.")
 
 # %%
 def ka_study(values=None):
@@ -1132,6 +1150,10 @@ claims.bound("alk_linearity_dev", ALK_DEV, max=1e-8, basis="identity",
              note="alkalinity is read by no rate: a passive tracer")
 claims.value("tn_optimum_fraction", OPT["f"])
 claims.value("tn_at_optimum", OPT["tn"], unit="g N m-3")
+claims.value("tn_at_optimum_fine", TN_FINE, unit="g N m-3",
+             note="the fraction of tn_optimum_fraction on 1600 cells")
+claims.value("n_out_soluble", soluble_n(S["c_out"]), unit="g N m-3",
+             note="base lane, 30 % unaerated, dinitrogen included; the raw water brings 45")
 claims.value("tn_no_anoxic", OPT["tn0"], unit="g N m-3")
 claims.value("tn_reduction_at_optimum", 1 - OPT["tn"] / OPT["tn0"])
 claims.value("alk_need_f0", NEED[0.0], unit="mol m-3")
@@ -1235,10 +1257,12 @@ ROWS = [
     ("anoxic growth switched off (eta_g = 0)", {
         "tn_optimum_fraction": lambda: opt_or_nan("f", P_ETA0),
         "tn_at_optimum": lambda: opt_or_nan("tn", P_ETA0),
+        "tn_at_optimum_fine": lambda: tn(lane(n=NS[-1], f_anox=OPT["f"], p=P_ETA0)["c_out"]),
         "tn_reduction_at_optimum": lambda: opt_or_nan("red", P_ETA0),
         "alk_need_f30": lambda: alk_need_at(0.30, P_ETA0, alk=3.0),
         "alk_need_f50": lambda: alk_need_at(0.50, P_ETA0, alk=3.0)}),
     ("influent ammonia doubled", {
+        "n_out_soluble": lambda: soluble_n(lane(c_feed=feed(nh=2.0, alk=3.0))["c_out"]),
         "tn_no_anoxic": lambda: tn(lane(n=N_SWEEP, f_anox=0.0, c_feed=feed(nh=2.0, alk=3.0))["c_out"]),
         "alk_need_f0": lambda: alk_need_at(0.0, nh=2.0, alk=3.0)}),
     ("nitrification switched by alkalinity, K_ALK = 0.5 mol m-3 (not in ASM1)", {
@@ -1308,7 +1332,9 @@ SAYS = {
     "tn_grid_change": ["0.7 %"],
     "alk_nit_den_ratio": ["2"],
     "tn_optimum_fraction": ["0.50"],
-    "tn_at_optimum": ["10.6", "10.59"],
+    "tn_at_optimum": ["10.59"],
+    "tn_at_optimum_fine": ["10.5"],
+    "n_out_soluble": ["51.6"],
     "tn_no_anoxic": ["47.21"],
     "tn_reduction_at_optimum": ["78 %"],
     "alk_need_f0": ["6.5", "6.46"],

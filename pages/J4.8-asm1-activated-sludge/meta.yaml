@@ -43,7 +43,7 @@ adds: >
   for a plant. Charge continuity fixes the arithmetic with no parameter in it:
   denitrification returns exactly half the alkalinity nitrification destroys, a
   ratio of 2 <!-- claim: alk_nit_den_ratio -->. On this lane, with the dissolved
-  part of the return sludge equal to the outlet, the raw water needs
+  part of the return sludge equal to the outlet and its solids fixed, the raw water needs
   6.46 <!-- claim: alk_need_f0 --> mol m-3 of alkalinity with no unaerated volume
   to keep the outlet at the paper's limit, 4.59 <!-- claim: alk_need_f30 --> with
   30 % unaerated and 3.40 <!-- claim: alk_need_f50 --> with 50 %. Total inorganic
@@ -83,10 +83,10 @@ caveats: >
   being chosen by inference. The reactor operating point, the influent, the 1:1
   return-sludge blend, the solids of the return sludge and the geometric-mean parameter rule are ours, not the
   paper's; the paper supplies no example to reproduce. Plug flow with no axial
-  dispersion; the settler is a separation point, as the paper advises, so the
+  dispersion; the settler is a separation point, as the paper allows, so the
   dissolved components of the return sludge equal the lane outlet, except oxygen,
   which is taken as used up; the return-sludge solids are imposed rather than set
-  by a sludge age. The unaerated fractions above 0.50 are outside the range the
+  by a sludge age, and they release nitrogen, which raises the alkalinity needed. The unaerated fractions above 0.50 are outside the range the
   paper advises. Continuity
   constrains stoichiometry only - it says nothing about whether the rate
   expressions or the parameter ranges are right.
