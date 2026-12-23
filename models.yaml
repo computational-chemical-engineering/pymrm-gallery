@@ -9738,40 +9738,26 @@ models:
     slug: michaelis-menten-briggs-haldane
     title: "Michaelis-Menten and Briggs-Haldane: one rate law, two constants, and what data can decide between them"
     description: >
-      Froment, De Wilde & Bischoff section 1.5.1 derives the enzyme rate law
-      twice: by rapid equilibrium, eq. (1.5.1-8) with K_M = k_-1/k_1, named there
-      "the Michaelis-Menten equation", and by the pseudo steady state "formulated
-      by Briggs and Haldane", the identical expression with K_M = (k_-1 + k_2)/k_1,
-      eq. (1.5.1-14). The page asks what an experiment can settle. No
-      steady-state rate measurement can: under the reparameterisation
-      k_2 = r_m/C_E0, k_-1 = k_2/rho, k_1 = (k_-1+k_2)/K_M, eq. (1.5.1-13) is
-      eq. (1.5.1-15) and d r/d rho = 0, proved in sympy and checked to below
-      1e-14 <!-- claim: rate_law_rho_degeneracy_max_rel --> over eight decades of
-      rho. A batch transient does see rho, at order eps = C_E0/(c_A0 + K_M), but
-      the largest spread, 0.9773 <!-- claim: rho_spread_induction_over_eps --> eps,
-      sits in the induction layer at t = 2.011e-7 <!-- claim: rho_spread_induction_peak_min -->
-      min. Over the window the source table samples only
-      0.242 <!-- claim: rho_spread_over_eps_trace_limit --> eps survives, and with
-      r_m, K_M and C_E0 free to compensate, telling rho = 1e-4 from 1e4 at the
-      table's 5e-4 cmol/L resolution needs eps = 5.798e-2 <!-- claim: eps_star_discrimination_with_compensation -->,
-      a factor 18.20 <!-- claim: eps_star_compensation_penalty --> more enzyme than
-      the same statistic with nothing free, at which the quasi-steady-state
-      approximation is itself off by 88.9 <!-- claim: qssa_error_at_discrimination_eps_over_resolution -->
-      times that resolution. The seven-point batch table of Rawlings & Ekerdt
-      Exercise 9.15 gives r_m = 0.162583 <!-- claim: mm_fit_rm_cmol_per_L_min -->
-      cmol/(L min) and K_M = 0.503055 <!-- claim: mm_fit_KM_cmol_per_L --> cmol/L
-      at 4.02e-3 <!-- claim: mm_fit_rms_cmol_per_L --> RMS against
-      3.90e-2 <!-- claim: null_first_order_rms_cmol_per_L --> for a first-order
-      null, and the two elementary-step parameters are not significant
-      (F = 1.90 <!-- claim: full_model_F_statistic --> against
-      F_crit,95 = 9.55 <!-- claim: full_model_F_crit_95 -->). The quasi-steady
-      state is controlled by C_E0/(c_A0 + K_M), not C_E0/c_A0, and rho* for the
-      rapid-equilibrium route is computed twice, 0.080 % <!-- claim: rho_star_equilibrium_two_route_rel_diff -->
-      apart. Two printed defects, reported and not repaired: p. 24's limit
-      "rA = k1CE0" [sic], contradicted by the book's own equations, and p. 25's
-      "Lineweaver-Burke plot of 1/r versus CA" [sic], where 1/r is strictly convex
-      in C_A and no straight line comes closer than 31.7 % <!-- claim: lineweaver_printed_axes_nonlinearity_minimax -->
-      of its range over 0.05 to 1.0 cmol/L.
+      The Michaelis constant K_M of an enzyme does not tell you how fast the enzyme
+      binds and releases its substrate. Froment, De Wilde & Bischoff (section 1.5.1)
+      derive the same rate law from binding at equilibrium, with K_M = k_-1/k_1, and
+      from a complex at steady state, with K_M = (k_-1 + k_2)/k_1. Steady-state rates
+      give r_m and K_M and cannot give the ratio rho = k_2/k_-1, proved in sympy. A
+      batch run does depend on rho, but at the same r_m and K_M it changes the
+      substrate concentration by at most about eps c_A0, with
+      eps = C_E0/(c_A0 + K_M) the parameter of Segel and Slemrod (1989), and most in
+      the first moments, while the complex forms. To tell rho = 1e4 from 1e-4 with 25
+      samples in 18 min at a resolution of 5e-4 cmol/L, eps must be
+      7.0e-3 <!-- claim: eps_star_comp_CE0_known --> when C_E0 is known and
+      5.798e-2 <!-- claim: eps_star_discrimination_with_compensation --> when it is not. The
+      seven-point batch table of Rawlings & Ekerdt Exercise 9.15 gives
+      r_m = 0.162583 <!-- claim: mm_fit_rm_cmol_per_L_min --> cmol/(L min) and
+      K_M = 0.503055 <!-- claim: mm_fit_KM_cmol_per_L --> cmol/L; it supports a second
+      parameter but does not show saturation, since a power law fits to
+      1.23 <!-- claim: power_law_rms_ratio --> times the same RMS. Two printed defects,
+      reported and not repaired: p. 24's limit "rA = k1CE0" [sic], contradicted by the
+      book's own equations, and p. 25's "Lineweaver-Burke plot of 1/r versus CA"
+      [sic], where 1/r is linear in 1/C_A and not in C_A.
     section: J
     status: published
     page: pages/J4.6-michaelis-menten-briggs-haldane/
@@ -9822,30 +9808,31 @@ models:
         second route as "formulated by Briggs and Haldane" - plus Problem 2.4's
         compound name "The Michaelis-Menten (Briggs-Haldane) mechanism", under
         which the book prints the BRIGGS-HALDANE constant. No sentence of the form
-        "Michaelis and Menten showed/assumed/argued" appears anywhere on the page
-        or in its metadata; that sweep was done deliberately, against the A3.2
-        attribution-drift defect class.
+        "Michaelis and Menten showed/assumed/argued" is attributed to Froment.
+        LEVENSPIEL DOES CITE BOTH: Problem 2.23 (p. 37) says that Michaelis and
+        Menten (1913) used an equilibrium assumption and that Briggs and Haldane,
+        Biochem. J. 19, 338 (1925), used a steady-state assumption in its place.
         AND THE BOOK PRINTS NO CITATION FOR EITHER ORIGIN - a checked negative
         claim, with the search described on the page: a full-text search of all
         902 PDF pages for michaelis|menten|briggs|haldane returns FOURTEEN lines -
         five in sections 1.5.1-1.5.2, three in Problem 2.4, three in later running
         text, three in the Subject Index, the same fourteen in all three
         pdftotext modes - none a bibliographic entry; the Chapter 1 REFERENCES list (book pp. 58-59)
-        was read in full at the alphabetical positions the entries would occupy,
-        and Graef & Andrews [1973], Monod [1949] and Williams [1967] - the other
-        named results of section 1.5 - ARE there; the Subject Index carries page
-        numbers only.
+        was read in full at the alphabetical positions the entries would occupy;
+        it does hold Graef & Andrews [1973], Monod [1949] and Williams [1967], and
+        the Lineweaver-Burke plot, also named in section 1.5, is not cited either.
+        THE GROUP eps = C_E0/(c_A0 + K_M) is from Segel, L. A. & Slemrod, M., SIAM
+        Review 31, 446-477 (1989), read on pp. 450 (eq. 18b) and 451.
         LEVENSPIEL, "Chemical Reaction Engineering", 3rd edn (1999), p. 615, is
         NOT a second canonical source and nothing is adjudicated between the two
-        books. He is cited for exactly two printed things, both read at 600 ppi
+        books. Page 615 is cited for two printed things, both read at 600 ppi
         native: the reciprocal plot's axes "1/(-r_A) versus 1/C_A", which
-        corroborates the second printed defect independently of Froment's own
-        algebra; and his claim that the direct C_A-versus-tau fit "is direct, is
-        less prone to fiddling, and is more reliable", which this page measures
-        (the reciprocal construction returns K_M -46.7 % <!-- claim: lb_KM_bias_vs_nls -->
-        and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls --> off the direct fit on the
-        one dataset, of which 14.0 % <!-- claim: lb_KM_bias_finite_difference_only -->
-        on K_M is the differencing alone).
+        corroborates the second printed defect; and his statement that the method
+        that fits C_A versus tau "is direct, is less prone to fiddling, and is more
+        reliable". On the one table the reciprocal construction returns K_M
+        -46.7 % <!-- claim: lb_KM_bias_vs_nls --> and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls --> off
+        the page's nonlinear fit; the differencing alone moves K_M by
+        14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
     data:
       tier: 2
       method: >
@@ -9867,7 +9854,7 @@ models:
         0.61 % <!-- claim: mm_fit_KM_rel_dev_from_half --> of 0.5 cmol/L.
         C_E0 is not printed either, so r_m cannot be split into k_2 and the enzyme
         loading and eps cannot be evaluated for that run at all. NOTHING THE PAGE
-        CONCLUDES DEPENDS ON THE TABLE. The second dataset is the FIRST FIFTEEN of
+        CONCLUDES ABOUT THE RATE LAW DEPENDS ON THE TABLE. The second dataset is the FIRST FIFTEEN of
         the eighteen numbered equations of Froment 1.5.1 ((1.5.1-16) to
         (1.5.1-18) are competitive inhibition and are out of scope) plus nine
         prose claims, quoted verbatim with the two printed defects flagged and not
@@ -9885,10 +9872,13 @@ models:
       The seven Exercise 9.15 points are the same points the fit is reported
       against, so that agreement is a goodness of fit; the one empirical claim is
       the 9.71 <!-- claim: null_first_order_rms_ratio --> times RMS ratio against
-      the best first-order null, a claim about saturation. Everything else is an
+      the best first-order null, which supports a second parameter and does not show
+      saturation. Everything else is an
       exact algebraic identity or a computed property of the printed equations.
-      The F test's nesting is non-regular (the null sits on the boundary C_E0 = 0),
-      and the boundary makes "not justified" hold a fortiori. The misfit of a
+      The F test's nesting is non-regular (the null sits on the boundary C_E0 = 0), so
+      the table is only approximate; in simulated runs of the two-parameter law F is as
+      large as in the data in about 7 % <!-- claim: full_model_F_simulated_share --> of
+      the cases, so the extra parameters are not justified, by a small margin. The misfit of a
       wrong-rho model comes from an optimiser, an upper bound on a minimum, so
       "cannot be separated" is the safe direction. Every maximum over t is a root
       of the analytic time derivative after a logarithmic and uniform scan, and
