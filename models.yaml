@@ -6493,7 +6493,7 @@ models:
     description: >
       Where reaction and diffusion compete in a liquid film: the exact
       first-order solution, and how far the Van Krevelen–Hoftijzer and DeCoursey
-      enhancement approximations can be trusted, and where each is worst: Van
+      enhancement factors depart from the film solution, and where each is worst: Van
       Krevelen-Hoftijzer in the fast-to-instantaneous transition, DeCoursey at
       the slow-to-fast transition, where its error is the film against the
       surface-renewal model it was derived for.
@@ -6507,11 +6507,26 @@ models:
       authors: ["Hatta, S."]
       year: 1932
       container: "Technological Reports of Tohoku University 10, 119-128"
+      note: >
+        Origin not consulted, and neither is the 1948 paper under `also`; both are
+        cited, not used (see reference_read_from).
     also:
       authors: ["Van Krevelen, D. W.", "Hoftijzer, P. J."]
       year: 1948
       container: "Recueil des Travaux Chimiques des Pays-Bas 67(7) 563-586"
       doi: 10.1002/recl.19480670708
+    reference_read_from:
+      authors: ["DeCoursey, W. J."]
+      year: 1974
+      container: "Chemical Engineering Science 29(9), 1867-1872"
+      doi: 10.1016/0009-2509(74)85003-7
+      note: >
+        Eq. (21) is DeCoursey's own relation and Eq. (22) Van Krevelen-Hoftijzer's;
+        p. 1867 quotes de Santiago and Farina for its maximum error, below 3 per
+        cent. Second source: Froment, De Wilde and Bischoff (2011), "Chemical Reactor
+        Analysis and Design", 3rd edition, Eq. (6.3.5-1) on p. 340 and Table 6.4.2.1
+        on p. 354. The definition of the Hatta number is Eq. (22) on p. 534 of
+        Levenspiel (1999), "Chemical Reaction Engineering", 3rd edition.
     predicts: [enhancement factor, absorption regime]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}

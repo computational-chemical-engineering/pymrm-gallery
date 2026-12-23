@@ -16,7 +16,7 @@
 # %% [markdown]
 # ---
 # title: "Hatta number and the gas–liquid reaction regimes"
-# description: "Where reaction and diffusion compete in a liquid film: the exact first-order solution, and how far the Van Krevelen–Hoftijzer and DeCoursey enhancement approximations can be trusted."
+# description: "Where reaction and diffusion compete in a liquid film: the exact first-order solution, and how far the Van Krevelen–Hoftijzer and DeCoursey enhancement factors depart from the film solution."
 # categories: [sec:F, struct:S3, tier:T0, data:tier6, phase:gas-liquid]
 # date: 2026-07-26
 # ---
@@ -25,12 +25,18 @@
 #
 # **Catalog ID:** `F3.1` · **Structures:** `S3` (1D steady BVP) · **Tier:** T0
 #
-# A gas dissolving into a reacting liquid can behave in three completely different
-# ways depending on one number. Get the regime wrong and an absorber is sized
-# against the wrong resistance entirely. This page solves the stagnant-film
-# equations with pymrm, checks the solve against the exact pseudo-first-order
-# result, and measures how far the Van Krevelen-Hoftijzer and DeCoursey
-# approximations depart from the film solution, and where.
+# When a gas dissolves into a liquid that reacts with it, the reaction multiplies the
+# absorption rate by the enhancement factor $E$, which depends on the Hatta number
+# $\mathrm{Ha}$ (reaction against diffusion in the liquid film) and on $E_i$, the value
+# of $E$ for an infinitely fast reaction. **For a stagnant film with an irreversible
+# reaction, first order in each reactant, and no dissolved gas left in the bulk liquid,
+# the formula of Van Krevelen and Hoftijzer is within 2.1 % of the numerical solution at
+# $E_i$ = 5, 20 and 100, while DeCoursey's formula is up to 8.7 % away from it.**
+# DeCoursey's largest error, at $\mathrm{Ha}$ = 1.43, is 0.991 of the largest difference
+# between the film model and the surface-renewal model his formula was derived for. With
+# $E_i$ varied continuously, the Van Krevelen-Hoftijzer error is largest at $E_i$ = 2.52,
+# where it is 2.80 %, in line with the maximum below 3 % that DeCoursey (1974) quotes
+# from de Santiago and Farina.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -75,30 +81,34 @@ claims = Claims(PAGE.split("-")[0])
 # ## Background
 #
 # When a gas dissolves into a liquid that consumes it, reaction and diffusion
-# compete inside a thin film at the interface. The **Hatta number** compares the
-# two:
+# compete inside a thin film at the interface. The square of the **Hatta number**
+# compares the two (Levenspiel 1999, p. 534):
 #
 # $$
-# \mathrm{Ha} = \frac{\text{reaction rate in the film}}{\text{diffusion rate through the film}} .
+# \mathrm{Ha}^2 = \frac{\text{largest possible reaction rate in the film}}{\text{largest diffusion rate through the film}} .
 # $$
 #
-# Three regimes follow, and they call for different equipment:
+# Three regimes follow:
 #
-# - $\mathrm{Ha} \ll 1$: **slow reaction.** Nothing reacts in the film; the
-#   dissolved gas reaches the bulk and reacts there. Performance scales with
-#   *liquid holdup*, so a bubble column beats a packed tower.
-# - $\mathrm{Ha} \gg 1$: **fast reaction.** Everything is consumed within the
-#   film and the bulk never sees it. Performance scales with *interfacial area*,
-#   so the ranking reverses.
-# - $\mathrm{Ha}$ large **and** the co-reactant depleted: **instantaneous**
-#   regime, where the reaction collapses to a plane inside the film and the rate
-#   is set by how fast the co-reactant can be supplied.
+# - $\mathrm{Ha} \ll 1$: **slow reaction.** Almost nothing reacts in the film; the
+#   dissolved gas reaches the bulk and reacts there. What limits the rate then
+#   depends on a second group, $\mathrm{Ha}^2\,\varepsilon_L/(a_v\,\delta)$, the
+#   film resistance over the bulk resistance, with $\varepsilon_L$ the liquid
+#   holdup, $a_v$ the interfacial area per reactor volume and $\delta$ the film
+#   thickness. When it is large the bulk is depleted, as assumed on this page, and
+#   absorption scales with *interfacial area*; when it is small the bulk is nearly
+#   saturated and absorption scales with *liquid holdup*.
+# - $\mathrm{Ha} \gg 1$: **fast reaction.** Nearly everything is consumed within the
+#   film, and absorption scales with *interfacial area*.
+# - $\mathrm{Ha} \gg E_i$, the ceiling set by the supply of the co-reactant:
+#   **instantaneous** regime, where the reaction collapses to a plane inside the
+#   film and the rate is set by how fast the co-reactant can be supplied.
 #
 # The **enhancement factor** $E$ measures how much faster absorption is than
 # physical dissolution alone. For a pseudo-first-order reaction it has an exact
 # closed form. For the second-order case that actually occurs in practice, CO₂
-# into an amine, for instance, it does not, and the field runs on two
-# approximations: Van Krevelen and Hoftijzer's implicit expression (1948) and
+# into an amine, for instance, it does not, and two approximations
+# are widely used: Van Krevelen and Hoftijzer's implicit expression (1948) and
 # DeCoursey's explicit one (1974).
 #
 # This page reproduces the exact case, then asks how much the approximations cost.
@@ -157,6 +167,11 @@ claims = Claims(PAGE.split("-")[0])
 # pseudo-first-order result, while the film gives $\mathrm{Ha}/\tanh\mathrm{Ha}$.
 # Van Krevelen-Hoftijzer becomes $\mathrm{Ha}/\tanh\mathrm{Ha}$ exactly.
 #
+# The 1948 paper was not consulted: the relation is printed by DeCoursey (1974,
+# Eq. 22) and Froment et al. (2011, Eq. 6.3.5-1). According to DeCoursey it was
+# first given for equal diffusivities and extended later. Hatta (1932) was not
+# consulted either.
+#
 # | Symbol | Code | Meaning |
 # |---|---|---|
 # | $a, b$ | `u[:, 0]`, `u[:, 1]` | dimensionless concentrations in the film |
@@ -175,8 +190,8 @@ claims = Claims(PAGE.split("-")[0])
 # The problem is dimensionless: only $\mathrm{Ha}$ and $E_i$ matter.
 #
 # **What serves as "data" here.** As with `B1.1`, the sources are analytical:
-# Hatta's regimes and the first-order enhancement are exact, and the Van
-# Krevelen–Hoftijzer and DeCoursey expressions are published *approximations*, not
+# Hatta's regimes are limits of the film equations, the first-order enhancement is
+# exact, and the Van Krevelen–Hoftijzer and DeCoursey expressions are published *approximations*, not
 # measurements. This page is provenance tier 6: validated against exact solutions
 # and limiting cases, not against experiment. The interesting comparison is
 # therefore not "does pymrm match the data" but "how far do the standard
@@ -317,7 +332,9 @@ def worst_study(name, e_is=E_I, n_x=N_X, refine=True, denom="q", q_power=2):
     if refine and not interior:
         raise RuntimeError(f"{name}: largest error at the window end Ha = {x:g}")
     return {f"{name}_worst_error_pct": f, f"{name}_worst_ha": x,
-            f"{name}_worst_ha_over_ei": x / e_w, "_e_i": e_w, "_table": table}
+            # the lowest of the worst Ha, one per E_i
+            f"{name}_worst_ha_lowest": min(t[0] for t in table.values()),
+            "_e_i": e_w, "_table": table}
 
 
 def worst_grid_study(name, n_x=N_X):
@@ -457,10 +474,10 @@ print(pd.DataFrame(rows, columns=["approximation", "E_i", "worst error [%]", "at
 # The concentration profiles behind the three regimes.
 film2 = Film(N_X, 2)
 fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.7), sharey=True)
-for ax, h, tag in zip(axes, [0.3, 3.0, 50.0],
+for ax, h, tag in zip(axes, [0.3, 3.0, 300.0],
                       ["slow: reaction happens in the bulk",
                        "fast: consumed inside the film",
-                       "instantaneous: reaction plane"]):
+                       "nearly instantaneous: narrow reaction zone"]):
     u, E = film2.solve_second_order(h, 20.0)
     ax.plot(film2.x_c, u[:, 0], color="tab:blue", lw=2.2, label="$a$ (gas)")
     ax.plot(film2.x_c, u[:, 1], color="tab:red", lw=2.2, label="$b$ (co-reactant)")
@@ -478,12 +495,13 @@ PL = pfo_limit_study()
 share = abs(WD["decoursey_worst_error_pct"]) / PL["decoursey_pfo_limit_max_error_pct"]
 display(Markdown(
     f"Van Krevelen-Hoftijzer is worst at E_i = {WV['_e_i']:g}: "
-    f"{WV['vkh_worst_error_pct']:+.4f} % at Ha = {WV['vkh_worst_ha']:.3f}, that is "
-    f"Ha = {WV['vkh_worst_ha_over_ei']:.2f} E_i, in the transition from the fast to "
+    f"{WV['vkh_worst_error_pct']:+.4f} % at Ha = {WV['vkh_worst_ha']:.3f}, "
+    f"in the transition from the fast to "
     f"the instantaneous regime. DeCoursey is worst at E_i = {WD['_e_i']:g}: "
     f"{WD['decoursey_worst_error_pct']:+.4f} % at Ha = {WD['decoursey_worst_ha']:.3f}, "
-    f"Ha = {WD['decoursey_worst_ha_over_ei']:.4f} E_i, which is the transition from "
-    f"the slow to the fast regime and far from the instantaneous one. With the "
+    f"which is the transition from "
+    f"the slow to the fast regime and far from the instantaneous one; over the three "
+    f"E_i its worst Ha is never below {WD['decoursey_worst_ha_lowest']:.3f}. With the "
     f"co-reactant in excess DeCoursey becomes Danckwerts' sqrt(1 + Ha^2), and that "
     f"differs from the film's Ha/tanh(Ha) by up to "
     f"{PL['decoursey_pfo_limit_max_error_pct']:.3f} % (at Ha = {PL['_ha']:.3f}); "
@@ -558,7 +576,21 @@ print(f"6. F3.2, root-found on its reference, same three E_i: "
 print(f"   F3.2 also finds this page's sampled VKH maximum within "
       f"{F32['f31_stored_vs_recomputed_rel']:.0e} relative on its reference, and states it")
 print("   is a sampled maximum on 55 Ha points at three E_i: the refined values above")
-print("   are the extrema; the sampled ones are kept as the sweep's own numbers.")
+print("   are the extrema in Ha at these three E_i; the sampled ones are the sweep's own.")
+
+
+def any_ei_study(e_i=1.0 + F32["vkh_worst_q"]):
+    """VKH on this page's film at the point F3.2 finds worst with E_i varied too."""
+    return {"vkh_any_ei_worst_error_pct": abs(err_pct(F32["vkh_worst_gamma"], e_i,
+                                                      Film(N_X, 2), vkh)),
+            "vkh_any_ei_worst_e_i": e_i}
+
+
+# 7. The largest VKH error over E_i as well: F3.2's worst point, on this film.
+AE = any_ei_study()
+print(f"7. VKH worst with E_i varied too (F3.2): Ha = {F32['vkh_worst_gamma']:.3f}, "
+      f"E_i = {AE['vkh_any_ei_worst_e_i']:.3f}; error there {F32['vkh_worst_rel_error_pct']:.4f} % "
+      f"in F3.2, {AE['vkh_any_ei_worst_error_pct']:.4f} % in size on this film")
 
 # %%
 # Register every number the page states.
@@ -589,8 +621,7 @@ claims.value("vkh_max_error_pct", SW["vkh_max_error_pct"], rtol=1e-6)
 claims.value("decoursey_max_error_pct", SW["decoursey_max_error_pct"], rtol=1e-6)
 for _k in ("vkh_worst_error_pct", "decoursey_worst_error_pct"):
     claims.value(_k, (WV if _k.startswith("vkh") else WD)[_k], rtol=1e-6)
-for _k in ("vkh_worst_ha", "vkh_worst_ha_over_ei", "decoursey_worst_ha",
-           "decoursey_worst_ha_over_ei"):
+for _k in ("vkh_worst_ha", "decoursey_worst_ha", "decoursey_worst_ha_lowest"):
     claims.value(_k, (WV if _k.startswith("vkh") else WD)[_k], rtol=1e-4)
 claims.value("decoursey_pfo_limit_max_error_pct", PL["decoursey_pfo_limit_max_error_pct"],
              rtol=1e-6)
@@ -605,6 +636,8 @@ claims.bound("decoursey_worst_grid_rel_change", GD["decoursey_worst_grid_rel_cha
 claims.bound("vkh_worst_vs_f32_rootfound_rel", F32S["vkh_worst_vs_f32_rootfound_rel"],
              max=1e-4, basis="chosen", note="F3.2's graded, extrapolated reference against this page's "
              "uniform 400-cell film, at the same three E_i")
+claims.value("vkh_any_ei_worst_error_pct", AE["vkh_any_ei_worst_error_pct"], rtol=1e-6)
+claims.value("vkh_any_ei_worst_e_i", AE["vkh_any_ei_worst_e_i"], rtol=1e-4)
 print(f"{len(claims.metrics)} claims registered")
 
 # %% [markdown]
@@ -628,7 +661,7 @@ def take(study, *keys):
         return {k: np.nan for k in keys}
 
 
-W_KEYS = ("_worst_error_pct", "_worst_ha", "_worst_ha_over_ei")
+W_KEYS = ("_worst_error_pct", "_worst_ha")
 ROWS = [
     ("pseudo-first-order sweep on n_x = 200", lambda: take(
         lambda: first_order_study(n_x=200), "first_order_max_rel_error",
@@ -666,7 +699,10 @@ ROWS = [
     ("worst points read off the 55-point scan, not refined", lambda: {
         **take(lambda: worst_study("vkh", refine=False), *("vkh" + k for k in W_KEYS)),
         **take(lambda: worst_study("decoursey", refine=False),
-               *("decoursey" + k for k in W_KEYS))}),
+               *("decoursey" + k for k in W_KEYS), "decoursey_worst_ha_lowest")}),
+    ("F3.2's q taken for E_i at its worst point", lambda: take(
+        lambda: any_ei_study(e_i=F32["vkh_worst_q"]), "vkh_any_ei_worst_error_pct",
+        "vkh_any_ei_worst_e_i")),
     ("DeCoursey limit against sqrt(1 + Ha^2) (exact by construction)", lambda: {
         **take(lambda: pfo_limit_study(reference="renewal"),
                "decoursey_pfo_limit_max_error_pct"),
@@ -703,11 +739,18 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 #
 # **For the pseudo-first-order case, nothing**, and as on `B1.1`, that is the
 # point. The closed form is exact; the film solve reproduces it to the error
-# printed under the first figure, with the observed orders of the grid studies, and
-# that is what licenses the second-order result, where no closed form exists.
+# printed under the first figure, with the observed orders of the grid studies. The
+# second-order result, where no closed form exists, rests on its own checks: the
+# excess limit, the worst points on a finer film and the comparison with `F3.2`.
 #
-# **For the second-order case, an error bar on the two standard formulas, at
-# three values of $E_i$.** The film equations are solved with pymrm operators
+# **For the second-order case, the size and place of the error of the two formulas
+# at three values of $E_i$.** That Van Krevelen-Hoftijzer is close to the film
+# solution was known: DeCoursey (1974, p. 1867) quotes de Santiago and Farina for a
+# maximum error below 3 %, and Froment et al. (2011, p. 340) print "within 10
+# percent". The difference between the film and surface renewal at first order is
+# tabulated by Froment et al. (Table 6.4.2.1, after Beek). This page computes where
+# in $\mathrm{Ha}$ the errors peak and sets DeCoursey's relation against the film.
+# The film equations are solved with pymrm operators
 # and `newton` on a `NumJac((n_x, 2))` Jacobian, every solve checked; the worst
 # point of each approximation is refined from a scan of the whole $\mathrm{Ha}$
 # window by `pymrm.checks.find_roots`, and the film's own discretisation is
@@ -715,7 +758,9 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 # worst where it is: Van Krevelen-Hoftijzer in the fast-to-instantaneous
 # transition, DeCoursey at the slow-to-fast transition, where nearly all of its
 # error is the difference between the film model and the surface-renewal model
-# it was derived for. `F3.2` maps Van Krevelen-Hoftijzer over the whole chart
+# it was derived for. For Van Krevelen-Hoftijzer the largest of the three errors is at
+# the smallest of the three $E_i$; with $E_i$ varied continuously it is 2.80 % at
+# $E_i$ = 2.52. `F3.2` maps Van Krevelen-Hoftijzer over the whole chart
 # with a continuously varying $q$.
 #
 # The full solve is not expensive: a few hundred cells and a Newton iteration
@@ -726,19 +771,21 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 #
 # | Change | Where |
 # |---|---|
-# | Reversible reaction / equilibrium | extend `rate` and add the product as a third component |
-# | Surface renewal instead of a film | replace the steady BVP with a transient penetration solve (`S4`) |
-# | Non-depleted bulk, $a(1) = a_b > 0$ | change `d` in the right-hand boundary dictionary |
-# | Gas-side resistance | make the interface a Robin condition instead of Dirichlet |
-# | Couple to a column | this is the local closure inside `F2.1`/`F3.5` |
+# | Reversible reaction / equilibrium | extend `rate`, both boundary dictionaries and the start profile to three fields, and let `Film` and `solve_second_order` accept `n_c = 3` |
+# | Surface renewal instead of a film | a transient penetration solve (`S4`) averaged over the exponential age distribution, as on `F3.3` |
+# | Non-depleted bulk, $a(1) = a_b > 0$ | set the first entry of `d` in the right-hand boundary dictionary to $a_b$ and divide the result of `enhancement` by $1 - a_b$; both formulas on this page assume $a_b = 0$ |
+# | Gas-side resistance | in the left-hand boundary dictionary set the first entry of `a` to 1 and those of `b` and `d` to $\mathrm{Bi}$, the gas-side over the liquid-side coefficient on a liquid-concentration basis. `enhancement` then returns the overall flux $J$; the interface value is $a_0 = 1 - J/\mathrm{Bi}$, $E = J/a_0$, and the instantaneous factor at the interface is $1 + q/a_0$ |
+# | Couple to a column | where the bulk is depleted of dissolved gas, evaluate $E$ at the local $\mathrm{Ha}$ and $E_i$ and multiply $k_L$ by it in the column balance |
 #
 # DeCoursey's relation belongs with a surface-renewal model; compared with a
 # film solution, most of its error at the slow-to-fast transition is that model
 # difference, so do not read it as a second-order correction to the film.
+# For unequal diffusivities give it the instantaneous factor of the surface-renewal
+# model, not $1 + q$; the two are equal only for $D_A = D_B$ (`F3.3`).
 #
 # **Related pages:** `F3.2` Van Krevelen–Hoftijzer · `F3.3` DeCoursey ·
-# `F3.5` CO₂–amine absorption · `B1.1` Thiele (the same `S3` equation with the
-# boundary conditions swapped) · `A4.9` Duncan–Toor.
+# `F3.5` CO₂–amine absorption · `B1.1` Thiele (the same `S3` equation, with zero
+# gradient at the pellet centre where the film has $a = 0$) · `A4.9` Duncan–Toor.
 #
 # ## References
 #
@@ -754,6 +801,12 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 # 1867–1872. [doi:10.1016/0009-2509(74)85003-7](https://doi.org/10.1016/0009-2509(74)85003-7)
 #
 # Danckwerts, P. V. (1970). *Gas-Liquid Reactions.* McGraw-Hill.
+#
+# Froment, G. F., De Wilde, J. and Bischoff, K. B. (2011). *Chemical Reactor Analysis
+# and Design*, 3rd edition. John Wiley & Sons. Sections 6.3.5 and 6.4.2.
+#
+# Levenspiel, O. (1999). *Chemical Reaction Engineering*, 3rd edition. John Wiley &
+# Sons. Chapter 23.
 
 # %% [markdown]
 # ### Claims and the prose
@@ -770,10 +823,11 @@ SAYS = {
     "decoursey_max_error_pct": ["8.7"],
     "vkh_worst_error_pct": ["-2.08"],
     "vkh_worst_ha": ["8.23"],
-    "vkh_worst_ha_over_ei": ["1.65"],
     "decoursey_worst_error_pct": ["8.73"],
     "decoursey_worst_ha": ["1.43"],
-    "decoursey_worst_ha_over_ei": ["0.0143"],
+    "decoursey_worst_ha_lowest": ["1.30"],
+    "vkh_any_ei_worst_error_pct": ["2.80"],
+    "vkh_any_ei_worst_e_i": ["2.52"],
     "decoursey_pfo_limit_max_error_pct": ["8.81"],
     "decoursey_worst_share_of_pfo_limit": ["0.991"],
     "convergence_order": ["between 2.9 and 3.1"],

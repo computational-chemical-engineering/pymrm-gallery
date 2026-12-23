@@ -11,7 +11,7 @@ authors:
   - name: "PyMRM Gallery contributors"
     orcid: null
 pymrm_min_version: "3.4.0"
-runtime_seconds: 20
+runtime_seconds: 16
 datasets: []
 validation:
   - "pseudo-first-order E against the exact Ha/tanh(Ha): largest relative error 6.3e-3 <!-- claim: first_order_max_rel_error --> over the sweep on 400 cells, concentrated at high Ha"
@@ -20,15 +20,20 @@ validation:
   - "the worst point of each approximation refined from a scan of the whole Ha window, checked against a 1600-cell film and, for Van Krevelen-Hoftijzer, reconciled with F3.2's reference"
   - "a defect-injection table: every claim fails at least one row, two of them making an approximation exact by construction"
 adds: >
-  An error bar on the two enhancement-factor approximations, at three values
-  of E_i, against the film equations solved with pymrm operators and newton.
-  Van Krevelen-Hoftijzer is worst at -2.08 <!-- claim: vkh_worst_error_pct --> %
-  at Ha = 1.65 <!-- claim: vkh_worst_ha_over_ei --> E_i, the transition from the
-  fast to the instantaneous regime. DeCoursey is worst at
-  8.73 <!-- claim: decoursey_worst_error_pct --> % at Ha =
-  0.0143 <!-- claim: decoursey_worst_ha_over_ei --> E_i, the slow-to-fast
-  transition, and that error is
-  0.991 <!-- claim: decoursey_worst_share_of_pfo_limit --> of the difference
+  The size and place of the error of the two enhancement-factor approximations, at
+  three values of E_i, against the film equations solved with pymrm operators and
+  newton; a maximum error below 3 % for Van Krevelen-Hoftijzer was already quoted by
+  DeCoursey (1974) from de Santiago and Farina. Van Krevelen-Hoftijzer is worst at
+  -2.08 <!-- claim: vkh_worst_error_pct --> % (E_i = 5, Ha =
+  8.23 <!-- claim: vkh_worst_ha -->), in the transition from the fast to the
+  instantaneous regime; with E_i varied continuously (F3.2) the largest error is
+  2.80 <!-- claim: vkh_any_ei_worst_error_pct --> % at E_i =
+  2.52 <!-- claim: vkh_any_ei_worst_e_i -->. DeCoursey is worst at
+  8.73 <!-- claim: decoursey_worst_error_pct --> % (E_i = 100, Ha =
+  1.43 <!-- claim: decoursey_worst_ha -->), the slow-to-fast transition; its worst Ha
+  stays between 1.30 <!-- claim: decoursey_worst_ha_lowest --> and that value for the
+  three E_i. That error is
+  0.991 <!-- claim: decoursey_worst_share_of_pfo_limit --> of the largest difference
   between Danckwerts' sqrt(1 + Ha^2) and the film's Ha/tanh(Ha), which it keeps
   with the co-reactant in excess: it is the film versus the surface-renewal
   model DeCoursey was derived for, not a second-order effect.
@@ -41,6 +46,6 @@ agreement: >
   large excess.
 caveats: >
   Provenance tier 6: validated against exact solutions and limiting cases, not
-  against experiment. Hatta's regimes and the first-order enhancement are
-  analytical; VKH and DeCoursey are published approximations, not measurements.
+  against experiment. Hatta's regimes are limits of the film equations and the
+  first-order enhancement is exact; VKH and DeCoursey are published approximations, not measurements.
   The film model only: surface-renewal and penetration models give different E.

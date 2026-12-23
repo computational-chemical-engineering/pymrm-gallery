@@ -1,11 +1,28 @@
 # F3.1: Hatta number and the gas-liquid reaction regimes
 
-Whether a dissolving gas reacts in the film or in the bulk decides which
-absorber you should build. One number settles it.
+When a gas dissolves into a liquid that reacts with it, the reaction multiplies the
+absorption rate by the enhancement factor E, which depends on the Hatta number
+Ha (reaction against diffusion in the liquid film) and on E_i, the value
+of E for an infinitely fast reaction. **For a stagnant film with an irreversible
+reaction, first order in each reactant, and no dissolved gas left in the bulk liquid,
+the formula of Van Krevelen and Hoftijzer is within
+2.1 <!-- claim: vkh_max_error_pct --> % of the numerical solution at
+E_i = 5, 20 and 100, while DeCoursey's formula is up to
+8.7 <!-- claim: decoursey_max_error_pct --> % away from it.**
+DeCoursey's largest error, at Ha = 1.43 <!-- claim: decoursey_worst_ha -->, is
+0.991 <!-- claim: decoursey_worst_share_of_pfo_limit --> of the largest difference
+between the film model and the surface-renewal model his formula was derived for. With
+E_i varied continuously, the Van Krevelen-Hoftijzer error is largest at
+E_i = 2.52 <!-- claim: vkh_any_ei_worst_e_i -->, where it is
+2.80 <!-- claim: vkh_any_ei_worst_error_pct --> %, in line with the maximum below 3 %
+that DeCoursey (1974) quotes from de Santiago and Farina.
 
 - **Structure:** `S3` (1D steady BVP), data tier 6 (nothing measured)
 - **References:** Hatta (1932); Van Krevelen & Hoftijzer (1948)
-  doi:10.1002/recl.19480670708; DeCoursey (1974) doi:10.1016/0009-2509(74)85003-7
+  doi:10.1002/recl.19480670708; DeCoursey (1974) doi:10.1016/0009-2509(74)85003-7.
+  Hatta (1932) and Van Krevelen & Hoftijzer (1948) were not consulted; the relation is read
+  from DeCoursey (Eq. 22) and Froment, De Wilde & Bischoff (2011, Eq. 6.3.5-1), the
+  definition of Ha from Levenspiel (1999, p. 534)
 
 ## Results
 
@@ -21,10 +38,17 @@ E -> E_i at large Ha.
 Accuracy of the standard approximations against the film solution, at
 E_i = 5, 20 and 100:
 
-| approximation | largest error on the sweep | worst point, refined | where |
+| approximation | largest error on the sweep | worst point, refined | transition |
 |---|---|---|---|
-| Van Krevelen-Hoftijzer | 2.1 <!-- claim: vkh_max_error_pct --> % | -2.08 <!-- claim: vkh_worst_error_pct --> % at Ha = 8.23 <!-- claim: vkh_worst_ha -->, E_i = 5 | Ha = 1.65 <!-- claim: vkh_worst_ha_over_ei --> E_i: fast to instantaneous |
-| DeCoursey | 8.7 <!-- claim: decoursey_max_error_pct --> % | 8.73 <!-- claim: decoursey_worst_error_pct --> % at Ha = 1.43 <!-- claim: decoursey_worst_ha -->, E_i = 100 | Ha = 0.0143 <!-- claim: decoursey_worst_ha_over_ei --> E_i: slow to fast |
+| Van Krevelen-Hoftijzer | 2.1 <!-- claim: vkh_max_error_pct --> % | -2.08 <!-- claim: vkh_worst_error_pct --> % at Ha = 8.23 <!-- claim: vkh_worst_ha -->, E_i = 5 | fast to instantaneous |
+| DeCoursey | 8.7 <!-- claim: decoursey_max_error_pct --> % | 8.73 <!-- claim: decoursey_worst_error_pct --> % at Ha = 1.43 <!-- claim: decoursey_worst_ha -->, E_i = 100 | slow to fast |
+
+For Van Krevelen-Hoftijzer the largest error in the table is at the smallest E_i
+tried; with E_i varied continuously (`F3.2`) it is
+2.80 <!-- claim: vkh_any_ei_worst_error_pct --> % at
+E_i = 2.52 <!-- claim: vkh_any_ei_worst_e_i -->. DeCoursey's worst Ha stays between
+1.30 <!-- claim: decoursey_worst_ha_lowest --> and
+1.43 <!-- claim: decoursey_worst_ha --> for the three E_i.
 
 The worst points are refined from a scan of the whole Ha window, and refining
 the film fourfold moves neither by more than its claim bound.
@@ -44,7 +68,7 @@ this page loads that value and agrees with it within the bound of
 ## Data
 
 **Provenance tier 6, not experimental.** The sources are analytical: Hatta's
-regimes and the first-order enhancement are exact, and VKH and DeCoursey are
+regimes are limits of the film equations, the first-order enhancement is exact, and VKH and DeCoursey are
 published approximations. Validation is against exact solutions and limiting
 cases.
 
@@ -52,7 +76,7 @@ cases.
 
 - 2026-11-19. The page said "DeCoursey is worst in the transition between the
   fast and instantaneous regimes". It is worst at
-  Ha = 1.43 <!-- claim: decoursey_worst_ha --> (Ha = 0.0143 <!-- claim: decoursey_worst_ha_over_ei --> E_i),
+  Ha = 1.43 <!-- claim: decoursey_worst_ha -->,
   the transition from the slow to the fast regime, and the error there is
   0.991 <!-- claim: decoursey_worst_share_of_pfo_limit --> of the difference
   that remains with the co-reactant in excess, the film against the
@@ -61,3 +85,20 @@ cases.
   At the top of the pseudo-first-order sweep the layer spans
   2 <!-- claim: reaction_layer_cells_at_ha_max --> cells.
 - 2026-11-19. The page said "reproducing it to $10^{-4}$". The largest relative error over the sweep is 6.3e-3 <!-- claim: first_order_max_rel_error -->.
+- 2026-12-23. The page defined Ha as the reaction rate over the diffusion rate in the
+  film. That ratio is Ha squared (Levenspiel 1999, p. 534).
+- 2026-12-23. The page said that for Ha << 1 performance scales with liquid holdup, "so a
+  bubble column beats a packed tower", that the ranking reverses at large Ha, and that one
+  number settles which absorber to build. At small Ha the holdup controls only if the bulk
+  is nearly saturated, that is if Ha^2 times the holdup over (area per volume times film
+  thickness) is small as well; with a depleted bulk, the case of this page, the
+  interfacial area controls. Ha alone does not rank the equipment.
+- 2026-12-23. The page presented the error bar on Van Krevelen-Hoftijzer as its own
+  addition. DeCoursey (1974, p. 1867) already quotes a maximum error below 3 % from de
+  Santiago and Farina, and Froment et al. (2011, p. 340) print "within 10 percent".
+- 2026-12-23. The profile at Ha = 50, E_i = 20 was titled "instantaneous: reaction plane".
+  The reactants still overlap there and E is well below E_i; the figure now shows Ha = 300.
+- 2026-12-23. The reuse advice for a non-depleted bulk and for a gas-side resistance gave
+  a flux, not E: it has to be divided by 1 - a_b and by the interface value a_0.
+- 2026-12-23. The reuse advice called this film the closure inside `F2.1` and `F3.5`. `F2.1`
+  has no reaction and `F3.5` is not a column; neither uses it.
