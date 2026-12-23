@@ -26,7 +26,7 @@ reference:
     image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 177
+runtime_seconds: 160
 datasets:
   - fig4_polarisation.csv
   - fig4_planar.csv
