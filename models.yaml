@@ -2978,13 +2978,15 @@ models:
       Mears' 1971 review collects the diagnostic inequalities in observables
       (intraparticle, interphase, interparticle) that decide whether a measured
       rate is chemistry or transport, almost all claiming a 5 % tolerance. This
-      page solves the pellet, film and dispersion problems exactly at every
-      criterion's own boundary and reports what each actually admits: eq. 17 is
-      exact at first order, the intraparticle family is liberal by its
-      admitted 0.75-to-1 rounding, eq. 9 has a measured window of no power
-      around the compensation point, the combined criterion fails structurally
-      at low Biot number and tolerances stack to 11 %, and Mears' own axial
-      criterion is the one that holds its claim everywhere.
+      page solves the pellet, film and dispersion problems exactly at the
+      boundary of the pellet, film and axial criteria and reports what each
+      actually admits: eq. 17 is exact at first order, the isothermal
+      intraparticle family is liberal by its admitted 0.75-to-1 rounding, eq. 9
+      is unsafe in a measured window around the compensation point (a capped bound
+      of this page's own is tested as a repair), the combined criterion covers the pellet effect only and
+      must be paired with eq. 17, tolerances stack to 11 % for an isothermal
+      first-order reaction, and Mears' own axial criterion holds its claim at
+      all conversions computed for orders 1 to 3.
     section: B
     status: published
     tier: T0
@@ -2994,7 +2996,7 @@ models:
     predicts:
       - deviation admitted at each criterion's boundary
       - exact 5 % thresholds across kinetics
-      - eq. 9 compensation window of no power
+      - eq. 9 unsafe window around compensation
       - stacked-tolerance worst case for combined criteria
       - axial-dispersion length penalty at the eq. 30 boundary
     pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, ConvFluxTVD, interp_cntr_to_stagg_tvd, construct_coefficient_matrix, compute_boundary_values, NumJac, newton, find_roots, observed_orders]
@@ -3005,10 +3007,10 @@ models:
       doi: 10.1021/i260040a020
     data: {tier: 6, method: analytical, status: complete}
     note: >
-      The paper is a review; its three "derived by the author" criteria come
-      from two companion papers (Mears 1971a Chem. Eng. Sci. in press; Mears
-      1971b J. Catal. 20, 127), neither consulted; the page audits the criteria
-      as the review states them, which is how the literature cites them. The
+      The paper is a review; its axial criterion (eqs. 29-32) and its heat
+      criteria eqs. 14 and 23 come from two companion papers (Mears 1971a Chem.
+      Eng. Sci. in press; Mears 1971b J. Catal. 20, 127), neither consulted; the
+      page audits the criteria as the review states them, which is how the literature cites them. The
       scan's text layer destroys the criteria's symbols; everything was read
       from 300 dpi native renders, and the PDF opens with the tail of the
       preceding article.

@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 340
+runtime_seconds: 390
 datasets: []
 
 validation:
@@ -24,6 +24,7 @@ validation:
   - "the headline number (the deviation eq. 1 admits at its bound, 6.47 %) by three routes: closed form, shooting (gap below 1e-8) and pymrm on 800 cells (gap 1.0e-7, its grid error)"
   - "pymrm (exact Jacobian through construct_coefficient_matrix, newton with bounds and stagnation, every solve required to report success) against the shooting reference at eight threshold states, Dirichlet and film surfaces, isothermal and Weisz-Hicks kinetics: worst 8.2e-8 on 800 cells, observed orders 2.00 from 100 to 800 cells, the finest difference at least 1e3 times the round-off of eta; the NumJac Jacobian gives the same states to below 1e-10"
   - "the pymrm dispersion vessel (van Leer TVD by ConvFluxTVD, newton with monotone damping) against the classical closed-vessel closed form: 7.1e-8 on 1600 cells, observed orders 1.8 to 1.9 rising towards 2; van Leer deferred correction solves the same discrete equations to below 1e-8"
+  - "the stability of the states with multiple steady states from the leading eigenvalue of the linearised pellet balance at Lewis number 1 on the pymrm Laplacian (800 cells): it vanishes to below 5e-3 D_e/r_p^2 at ignition and at the start of the ignited branch (the outer turning points of the Thiele modulus), and its sign agrees with the branch on every sampled state"
   - "the film criteria audited by exact algebra (the lumped balances make the deviation a closed function of the observables) and cross-checked by dimensional solves that never touch the closed forms, both below 1e-12"
   - "a break table of one injected defect per row (geometry index, reaction order, film area factor, heat-of-reaction sign, sign of beta, Dirichlet inlet, last-cell outlet, upwind convection, two-point surface gradient, edges and turning points read off scan grids, crossing selection); every claim except three structural transcription identities is failed by at least one row"
   - "three committed B1.4 claims read with load_claims: eta at Phi = 1 for the inhibited Langmuir-Hinshelwood rate, compared, agrees below 1e-8 (same shooting construction on both pages, so a bookkeeping check), and the two fold onsets, printed beside this page's values"
@@ -34,22 +35,31 @@ adds: >
   so each "less than 5 %" becomes a measured number. Eq. 17, the most-quoted
   "Mears criterion", is exact at first order: the film balance makes the
   deviation omega/3 identically, and zero order is exactly unaffected. The
-  intraparticle family (eqs. 1-3) is liberal by its own rounding of 0.75 to 1:
-  at the printed bounds the deviation is 6.29-6.79 %, at the unrounded 0.75/n
-  it is 4.78-5.07 %. Eq. 9 over-certifies even with the unrounded constant for
-  gamma*beta in (0.222, 1.159) around n = 1 at gamma = 30, asymmetric about n,
-  and Petersen's 13 there admits 37.8 %, a transition-region marker. Past
+  isothermal intraparticle family (eqs. 1-3) is liberal by its own rounding of
+  0.75 to 1: at the printed bounds the deviation is 6.29-6.79 % for orders 1/2
+  to 3, 7.7 % (upward) for order -1 and 7.6 % (upward) for the inhibited rate;
+  at the unrounded 0.75/n it is 4.78-5.07 % for orders 1/2 to 3. Eq. 9 is unsafe
+  near compensation: even the unrounded constant admits more than 5 % for
+  gamma*beta in (0.222, 1.159) at n = 1, gamma = 30 and in (0.900, 2.216) at
+  n = 2, and Petersen's 13 at gamma*beta = n = 1 admits 37.8 %, a
+  transition-region marker. This page's own capped bound
+  Phi < 0.75/max(n, |n - gamma*beta|) admits at most 5.3 % over |beta| up to 0.1
+  (orders 1, 2 and 3 at gamma = 30, order 1 at gamma = 10 and 40). At n = 1, past
   gamma*beta = 1.95, where the band has three crossings and the unrounded bound
   overtakes the kinetic-side one, it re-admits a mild 5.03-5.22 % up to the
-  paper's beta range edge. On the folded branch of gamma*beta = 24, eq. 1's
-  band certifies a deviation of 3135 while eq. 9's band edge admits 7.20 %,
-  because its bound has shrunk below the ignited branch's reach. Eq. 14 is
-  liberal by construction but only just (5.10-5.12 %), and the film
-  observables determine the deviation, so film multiplicity cannot produce a
-  false pass. Eq. 21 fails structurally at low Biot number, and passing eqs.
-  1, 17 and 21 at once still admits 11.15 % at an interior optimum
-  Bi_m = 6.33 where two criteria bind. Mears' axial criterion (eqs. 30/32)
-  holds: 3.91-4.95 % at first order, 4.81 % at most at second order
+  paper's beta range edge. Far outside the paper's range (beta = 0.6,
+  gamma = 40) the isothermal eq. 1, used where it does not apply, passes stable
+  states up to 85 % above the surface rate; the branch also has eta = 3136 at
+  Phi = 1, but that state is unstable (Lewis number 1) and cannot be measured. Eq. 9 admits
+  7.20 % there. Eq. 14 is liberal by construction but only just (5.10-5.12 %),
+  and the film observables determine the deviation on every branch, so film
+  multiplicity cannot produce a false pass. Eq. 21 covers the pellet effect
+  only: against the rate at surface conditions its boundary admits
+  5.8-7.0 % for Bi_m from 1 to 100, and it must be paired with eq. 17 because
+  the film loss is not in it. Passing eqs. 1, 17 and 21 at once still admits
+  11.15 % for an isothermal first-order reaction, at an interior optimum
+  Bi_m = 6.33 where eqs. 1 and 17 bind. Mears' axial criterion (eqs. 30/32)
+  holds: 3.91-4.95 % at first order, 4.89 % at most at orders 1.5, 2 and 3
   (3.80-4.73 % under the co-varying-length reading), where Petersen's
   alpha < 1 admits 23-51 %.
 
@@ -63,17 +73,20 @@ agreement: >
   reproduced from other printed constants (0.22, "four and a half", the Biot
   threshold 10), and its prose statements are given numbers: Petersen's 13
   admits 37.8 %; the 80 % compensation statement holds conservatively (centre
-  value 0.45); eq. 12 is conservative in all six exothermic cases and admits
-  27.6 % at gamma*beta = -1. Everything else on the page is an audit finding
+  value 0.45); eq. 12 is conservative for gamma*beta from 0.2 to 2, admits more
+  than 5 % for gamma*beta from 0 to 0.13 (up to 6.5 %, the isothermal value; the paper
+  claims safety only for positive deviations), and admits 27.6 % at
+  gamma*beta = -1. Everything else on the page is an audit finding
   rather than an agreement, and is labelled that way.
 
 caveats: >
   Provenance tier 6 and not experimental validation: the source contains no
   measurement, no figure and no table beyond its nomenclature. This paper is a
-  review; the criteria "derived by the author" are derived in two companion
+  review; several criteria "derived by the author" are derived in two companion
   papers (Mears 1971a Chem. Eng. Sci. "in press" for the axial criterion;
-  Mears 1971b J. Catal. 20, 127 for the interphase and interparticle heat
-  criteria), and neither companion was consulted: the page audits the criteria
+  Mears 1971b J. Catal. 20, 127 for the interphase heat criterion eq. 14 and the
+  interparticle radial criterion eq. 23; eqs. 17 and 21 are presented in this
+  paper without a citation), and neither companion was consulted: the page audits the criteria
   exactly as the review states them, which is how the literature cites them.
   The remaining criteria are attributed by the review to Weisz & Prater,
   Weisz, Hudgins, Anderson, Kubota & Yamanaka, Weisz & Hicks, Carberry,
@@ -84,7 +97,9 @@ caveats: >
   nomenclature), eqs. 23-27 (interparticle; they test reactor-scale fields
   against correlations in other papers), and the thermal part of eqs. 21-22
   (needs the two-field film pellet). The eq. 9 window is measured at
-  gamma = 30, n = 1 and depends mildly on both; eq. 9 thresholds are the
+  gamma = 30, n = 1; it depends little on gamma (10 to 40) but moves with n:
+  (0.90, 2.22) at n = 2. The states called stable or unstable are judged at
+  Lewis number 1. Eq. 9 thresholds are the
   deep-side band crossings unless stated, and above gamma*beta = 1.45 the band
   has three crossings, all printed. All pellet results assume the sphere,
   steady state, constant properties and the Prater relation (tested on B1.6).
