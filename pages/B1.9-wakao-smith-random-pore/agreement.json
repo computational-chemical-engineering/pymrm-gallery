@@ -250,6 +250,14 @@
       "basis": "chosen",
       "note": "atm, one root on 1 to 12 atm"
     },
+    "c9s_P": {
+      "kind": "bound",
+      "value": 6.479681233202612,
+      "min": 6.0,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "atm, series path alone is 10 % of the total, run B2, one root on 1 to 12 atm"
+    },
     "c10_P": {
       "kind": "bound",
       "value": 3.677990864173805,
@@ -261,6 +269,11 @@
     "c9_P_value": {
       "kind": "value",
       "value": 4.411181193969917,
+      "rtol": 1e-06
+    },
+    "c9s_P_value": {
+      "kind": "value",
+      "value": 6.479681233202612,
       "rtol": 1e-06
     },
     "c9_low": {
@@ -528,6 +541,38 @@
       "value": 1.3550732689336376,
       "rtol": 1e-05
     },
+    "reuse_de_min": {
+      "kind": "value",
+      "value": 1.5136936660129963,
+      "rtol": 1e-06
+    },
+    "reuse_de_max": {
+      "kind": "value",
+      "value": 1.7119689268175544,
+      "rtol": 1e-06
+    },
+    "reuse_pair_min": {
+      "kind": "value",
+      "value": 0.5667464633669241,
+      "rtol": 1e-06
+    },
+    "reuse_pair_max": {
+      "kind": "value",
+      "value": 0.960491776295746,
+      "rtol": 1e-06
+    },
+    "low3_over_network": {
+      "kind": "value",
+      "value": 1.2081431218466019,
+      "rtol": 1e-06
+    },
+    "net_worse": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 0.002639975220700308,
+      "min_margin": 0.001,
+      "note": "runs where the network is further from the measured flux than the formula, of 22"
+    },
     "cube_D5": {
       "kind": "bound",
       "value": 1.1611666412304895,
@@ -571,6 +616,24 @@
     ],
     "net_ratio_max": [
       "89%"
+    ],
+    "reuse_de_min": [
+      "1.5"
+    ],
+    "reuse_de_max": [
+      "1.7"
+    ],
+    "reuse_pair_min": [
+      "0.57"
+    ],
+    "reuse_pair_max": [
+      "0.96"
+    ],
+    "low3_over_network": [
+      "1.2"
+    ],
+    "c9s_P_value": [
+      "6.5"
     ]
   },
   "breaks": {
@@ -798,16 +861,41 @@
       "identity tested with three planes"
     ],
     "c9_P": [
-      "micropore Knudsen diffusivity halved"
+      "micropore Knudsen diffusivity halved",
+      "micropore Knudsen diffusivity doubled"
+    ],
+    "c9s_P": [
+      "micropore Knudsen diffusivity doubled"
     ],
     "c9_P_value": [
-      "micropore Knudsen diffusivity halved"
+      "micropore Knudsen diffusivity halved",
+      "micropore Knudsen diffusivity doubled"
+    ],
+    "c9s_P_value": [
+      "micropore Knudsen diffusivity doubled"
     ],
     "c9_low": [
-      "micropore Knudsen diffusivity halved"
+      "micropore Knudsen diffusivity halved",
+      "micropore Knudsen diffusivity doubled"
     ],
     "c9_high": [
-      "micropore Knudsen diffusivity halved"
+      "micropore Knudsen diffusivity halved",
+      "micropore Knudsen diffusivity doubled"
+    ],
+    "reuse_de_min": [
+      "alpha = -0.5 in every run: a gas pair with a mass ratio of 2.25"
+    ],
+    "reuse_de_max": [
+      "alpha = -0.5 in every run: a gas pair with a mass ratio of 2.25"
+    ],
+    "reuse_pair_min": [
+      "helium-nitrogen alpha replaced by -0.5 in the reaction comparison"
+    ],
+    "reuse_pair_max": [
+      "helium-nitrogen alpha replaced by -0.5 in the reaction comparison"
+    ],
+    "low3_over_network": [
+      "cubes: D_ki halved, sample 0, 1 and 3 cells per edge"
     ],
     "c10_P": [
       "macropore radius of pellet E 1000 A"
@@ -870,6 +958,9 @@
     "mean_y_error": [
       "network: micropore radius doubled (21 grains per side)"
     ],
+    "net_worse": [
+      "network: joints across the flux times 1e4 (21 grains per side)"
+    ],
     "lateral_zero": [
       "network: micropore radius doubled (21 grains per side)"
     ],
@@ -920,7 +1011,15 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 33,
+    "recorded": 33
+  },
+  "rows_nan": {
+    "c9s_P": [
+      "micropore Knudsen diffusivity halved"
+    ],
+    "c9s_P_value": [
+      "micropore Knudsen diffusivity halved"
+    ]
   }
 }
