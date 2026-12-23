@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Krishna et al. (1997): the two-class holdup split in slurry bubble columns, and what it means for a reactor"
-# description: "Tests the paper's split of the gas holdup (dense-phase voidage scale-independent and falling with slurry concentration; large-bubble holdup slurry-independent and falling with column diameter) against the paper's own figures, and works out what the split, as the correlations encode it, does to a first-order gas-consuming reaction."
+# description: "Tests the 1997 split of the gas holdup in slurry bubble columns against the paper's own figures: the small-bubble voidage lies higher in the 0.10 m than in the 0.38 m column at both solids fractions run in both, and the large-bubble holdup is higher in concentrated slurry. Works out what the split, as the correlations encode it, means for a first-order reaction per volume of gas (rate constant illustrative)."
 # categories: [sec:F, struct:S7, tier:T1, data:tier4, phase:gas-liquid-solid]
 # date: 2026-11-27
 # ---
@@ -26,16 +26,20 @@
 #
 # **Catalog ID:** `F2.2` · **Structures:** `S7` (multiphase coupling) · **Tier:** T1
 #
-# Krishna, de Swart, Ellenberger, Martina and Maretto measured the gas holdup of air in
-# paraffin oil with up to 36 vol. % porous silica in columns of 0.10, 0.19 and 0.38 m,
-# and split it, by dynamic gas disengagement, into a dense phase (small bubbles in the
-# slurry) and a dilute phase (large bubbles). They conclude that the dense-phase
-# voidage depends on the slurry and not on the column, and the large-bubble holdup on
-# the column and not on the slurry. This page takes the numbers from the paper's own
-# figures and tests each half of that split, with standard errors and read errors. It
-# then asks what the split, as the paper's correlations encode it, means for a reactor
-# with a first-order gas-consuming reaction (rate constant illustrative): closed forms,
-# checked by a pymrm finite-volume solve.
+# Krishna, de Swart, Ellenberger, Martina and Maretto (1997) split the gas holdup of air in
+# paraffin oil with porous silica into small bubbles, whose share of the slurry they found
+# practically independent of the column diameter, and large bubbles, whose holdup they found
+# virtually independent of the slurry concentration. **On the paper's own figures each half
+# holds only roughly: at both solids fractions run in the 0.10 m and in the 0.38 m column the
+# small-bubble share is higher in the 0.10 m one, and the large-bubble holdup is higher in concentrated
+# slurry, 1.12 times in the paper's own correlation at the same gas flow through the large bubbles.** For a
+# reactor this page combines the paper's correlations with a first-order reaction per volume of gas (rate
+# constant illustrative, the same in both bubble classes, small-bubble phase stirred). In the 0.38 m column
+# at a gas velocity of 0.30 m/s, a solids fraction of 0.36 instead of none halves the gas holdup, but at the
+# same gas-free height the rate constant needed for 90 % conversion rises only 1.24 times.
+#
+# The numbers are read from the paper's figures, with standard errors and read errors. The
+# reactor has closed forms, checked by a pymrm finite-volume solve.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -66,6 +70,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
+from scipy.stats import f as f_dist
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import (load_data, load_meta, cite_data, load_claims, Claims,
                            assert_check_values)
@@ -110,8 +115,9 @@ def md(text):
 # 1996); `F2.3` builds the Fischer-Tropsch reactor on eqs. 2 to 7 at one diameter;
 # `A2.1` owns the Danckwerts vessel used for the dispersed dense phase. Not covered:
 # the effect of pressure and the Reilly correlation (pp. 314-315), the disengagement
-# theory itself (Fig. 3), Fig. 4 (total holdup per concentration; Fig. 4a was not
-# digitised on this page, Fig. 4b has six overlapping series).
+# theory itself (Fig. 3), the slurry series of Fig. 4 (total holdup per concentration). The
+# four series of Fig. 4a separate above about 0.15 m/s and would give the slurry test of R3
+# without its selection of markers; this page reads only the series without solids.
 
 # %% [markdown]
 # ## The published model
@@ -197,6 +203,7 @@ print("Table 1 H0 [m]:", H0)
 #
 # | dataset | content | read |
 # |---|---|---|
+# | `krishna-1997-fig4` | Fig. 4: total holdup without solids, 0.38 m (4a) and 0.10 m (4b), U ≥ 0.19 m/s | circle interiors |
 # | `krishna-1997-fig5-lines` | Fig. 5: the six drawn lines of total holdup at low U, 0.10 m | column crossings |
 # | `krishna-1997-fig6` | Fig. 6: dense-phase voidage markers, 0.38 m, four concentrations | template matching |
 # | `krishna-1997-fig7-line`, `-fig7-stacks` | Fig. 7: the eq. 4 line; per Table 1 group the range of marker centres | crossings; stack extents |
@@ -205,11 +212,11 @@ print("Table 1 H0 [m]:", H0)
 #
 # What the figures allow, and what they do not. Fig. 7's markers overlap in stacks, so
 # no marker can be counted and the page never forms a mean from a stack: it uses the
-# range of marker centres. At ε_s = 0 the three diameters overlap on the y-axis line and
-# cannot be separated. Fig. 8b's markers form one dense band; only the markers isolated
-# from it carry a series label (circles below the band, pluses and crosses at its edges),
+# range of marker centres. At ε_s = 0 the three diameters overlap on the y-axis line;
+# only its top (open 0.10 m circles) and its bottom (open 0.19 m squares) can be read by diameter. Fig. 8b's markers form one dense band; only the markers isolated
+# from it or visible at its edge carry a series label (circles below, pluses and crosses at the edges),
 # which can bias those series' amplitudes, and the page says so where it uses them.
-# Fig. 9's template shapes are confused where markers sit on the curves, so the page
+# Fig. 9's template shapes are often confused, so the page
 # assigns each Fig. 9 marker to the nearest drawn curve instead. Fig. 6's legend glyphs
 # are carried as rows flagged `legend = yes` and excluded.
 #
@@ -238,6 +245,7 @@ def to_values(df, cal, dx=0.0, dy=0.0, x0_px=None):
     return a * (df.x_px.values + dx) + b, y * (1.0 + dy / 150.0)
 
 
+F4 = load_data("krishna-1997-fig4.csv", page=PAGE, dtype={"D_T": str})
 F5 = load_data("krishna-1997-fig5-lines.csv", page=PAGE)
 F6 = load_data("krishna-1997-fig6.csv", page=PAGE, dtype={"eps_s": str})
 F7L = load_data("krishna-1997-fig7-line.csv", page=PAGE)
@@ -249,6 +257,8 @@ F9L = load_data("krishna-1997-fig9-lines.csv", page=PAGE)
 CAL = {k: calib(f"krishna-1997-{k}.csv") for k in ("fig5-lines", "fig6", "fig7-line", "fig9")}
 cal8 = load_meta("krishna-1997-fig8.csv", page=PAGE)["acquisition"]["calibration"]
 CAL["fig8a"], CAL["fig8b"] = cal8["panel_a"], cal8["panel_b"]
+cal4 = load_meta("krishna-1997-fig4.csv", page=PAGE)["acquisition"]["calibration"]
+CAL["fig4a"], CAL["fig4b"] = cal4["panel_a"], cal4["panel_b"]
 print(cite_data(load_meta("krishna-1997-fig6.csv", page=PAGE)))
 for k, c in CAL.items():
     print(f"   {k:11s} largest tick residual: x {c['x_tick_residual_px_max']:.2f} px, "
@@ -403,6 +413,8 @@ ROWS = [
     "dense-phase inlet sign flipped",
     "cell Peclet number held fixed instead of the column Peclet number",
     "round-off companion against the next coarser grid",
+    "Fig. 4 read 3 px low with a 2 % y scale",
+    "eq. 1 inverted without its overlap (eps_df = eps - eps_b)",
 ]
 claims.define_rows(ROWS)
 
@@ -619,8 +631,14 @@ def study_dense(p=P, dy6=0.0, legend=False, glyph=True, swap016=False, err7=ERR7
     out["dense_016_gap_D010_minus_fig6"] = c10.centre_low - out["fig6_mean_es016"]
     out["dense_016_margin"] = (out["dense_016_gap_D010_minus_fig6"] - err7 - 2 * out["fig6_se_es016"])
     out["dense_016_eq4_minus_fig6"] = float(eps_df(0.16, p)) - out["fig6_mean_es016"]
-    c25 = st[(st.eps_s == 0.25) & (st.D_T == "0.10")].iloc[0]
-    out["dense_025_D010_eq4_miss"] = float(eps_df(0.25, p)) - (c25.centre_high + err7)
+    # the 0.38 m means interpolated in eps_s where only the 0.10 m column was run
+    means = [out[f"fig6_mean_es{TAG[float(s)]}"] for s in ES6]
+    for es in (0.25, 0.35):
+        g = st[(st.eps_s == es) & (st.D_T == "0.10")].iloc[0]
+        m38 = float(np.interp(es, [float(s) for s in ES6], means))
+        out[f"dense_D038_interp_es{TAG[es]}"] = m38
+        out[f"dense_D038_interp_inside_es{TAG[es]}"] = min(m38 - g.centre_low, g.centre_high - m38)
+    out["fig6_max_es0"], out["fig6_min_es0"] = e[lab == "0"].max(), e[lab == "0"].min()
     spans = {r.eps_s: r.centre_high - r.centre_low for r in st[(st.D_T == "0.10") & st.eps_s.isin([0.05, 0.10, 0.25])].itertuples()}
     out["fig7_016_D010_span"] = c10.centre_high - c10.centre_low
     out["fig7_D010_span_min"], out["fig7_D010_span_max"] = min(spans.values()), max(spans.values())
@@ -633,7 +651,78 @@ def study_dense(p=P, dy6=0.0, legend=False, glyph=True, swap016=False, err7=ERR7
     return out
 
 
+PAIR_TOL = 0.003     # abscissa read error of Fig. 8 [m/s]
+
+
+def eq1_runs(D, p=P, dy4=0.0, dy8=0.0, overlap=True):
+    """eps_df of single runs without solids: eq. 1 solved for eps_df from the total and eps_b.
+
+    The total is a circle of Fig. 4 (U), eps_b a marker of Fig. 8a (U - U_df) of the same column. One
+    shift U_df per column pairs them: the one with most pairs within PAIR_TOL, then the smallest misfit.
+    """
+    pan = {"0.38": "a", "0.10": "b"}[D]
+    U, eps = to_values(F4[F4.panel == pan], CAL[f"fig4{pan}"], dy=dy4)
+    k = (F8.panel == "a") & (F8.D_T == D) if D == "0.38" else (
+        (F8.panel == "a") & (F8["shape"] == "circle") & F8.D_T.isin(["0.10", "unassigned"]))
+    x, y = to_values(F8[k], CAL["fig8a"], dy=dy8)
+    eb = y * (float(D) / p["D_ref"]) ** -p["N"]
+    best = None
+    for shift in np.linspace(0.0, 0.03, 301):
+        r = np.abs(U[None] - x[:, None] - shift)
+        ok = r.min(1) <= PAIR_TOL
+        key = (-int(ok.sum()), r.min(1)[ok].sum())
+        if best is None or key < best[0]:
+            best = (key, r.argmin(1)[ok], ok)
+    _, j, ok = best
+    if len(set(j)) != len(j):
+        raise RuntimeError("two Fig. 8a markers paired with one Fig. 4 circle")
+    e, b = eps[j], eb[ok]
+    order = np.argsort(U[j])
+    return U[j][order], ((e - b) / ((1.0 - b) if overlap else 1.0))[order], e[order], b[order]
+
+
+def study_eps0(p=P, dy4=0.0, dy8=0.0, dy6=0.0, dy9=0.0, overlap=True):
+    """Runs without solids: eps_df by eq. 1, and the total holdup of the three columns."""
+    out = {}
+    U1, ed1, _, _ = eq1_runs("0.10", p, dy4, dy8, overlap)
+    U3, ed3, _, _ = eq1_runs("0.38", p, dy4, dy8, overlap)
+    _, e6 = to_values(F6[(F6.legend == "no") & (F6.eps_s == "0")], CAL["fig6"], dy=dy6)
+    out["eq1_n_D010"], out["eq1_n_D038"] = len(U1), len(U3)
+    out["eq1_U_lo"], out["eq1_U_hi"] = U1.min(), U1.max()
+    out["eq1_edf_D010_low"], out["eq1_edf_D010_high"] = ed1.min(), ed1.max()
+    out["eq1_edf_D038_mean"] = ed3.mean()
+    out["eq1_gap_D010_minus_fig6"] = ed1.min() - e6.mean()
+    tot = {}
+    for D, pan in (("010", "b"), ("038", "a")):
+        U, e = to_values(F4[F4.panel == pan], CAL[f"fig4{pan}"], dy=dy4)
+        o = np.argsort(U)
+        tot[D] = (U[o], e[o])
+    U, e = to_values(F9, CAL["fig9"], dy=dy9)
+    near = np.argmin(np.abs(np.array([eps_total(U, D, es, P) for es, D in ((0.35, 0.10), (0.0, 0.19), (0.36, 0.38))]) - e), axis=0)
+    o = np.argsort(U[near == 1])
+    tot["019"] = (U[near == 1][o], e[near == 1][o])
+    for D, (u, e) in tot.items():
+        out[f"total_es0_U033_D{D}"] = float(np.interp(0.33, u, e))
+    lo, hi = max(u.min() for u, _ in tot.values()), min(u.max() for u, _ in tot.values())
+    uu = np.linspace(lo, hi, 200)
+    t = {D: np.interp(uu, u, e) for D, (u, e) in tot.items()}
+    out["total_es0_U_lo"], out["total_es0_U_hi"] = lo, hi
+    out["total_es0_gap_D010_D019_min"] = (t["010"] - t["019"]).min()
+    out["total_es0_gap_D019_D038_min"] = (t["019"] - t["038"]).min()
+    # eps_b(0.19 m)/eps_b(0.10 m) if both columns had the 0.38 m dense-phase voidage
+    r = (t["019"] - e6.mean()) / (t["010"] - e6.mean())
+    out["dilute_common_edf_ratio_low"], out["dilute_common_edf_ratio_high"] = r.min(), r.max()
+    return out
+
+
 R2 = study_dense()
+E0 = study_eps0()
+for k, v in E0.items():
+    if k.startswith("eq1_n_"):
+        claims.exact(k, v, structural=True, note="pairs of committed reads of Figs. 4 and 8a within 0.003 m/s")
+    elif k not in ("eq1_U_lo", "eq1_U_hi", "total_es0_U_lo", "total_es0_U_hi"):     # x data: printed, not a claim
+        claims.value(k, v, rtol=1e-6)
+err_eq1 = 0.002 / (1 - 0.25) + 0.0035 * (1 - 0.45) / (1 - 0.25) ** 2    # Fig. 4 and Fig. 8 read errors through eq. 1
 NOTE_N = "count of committed labelled reads; no model or calibration defect changes which read carries which label"
 for k, v in R2.items():
     if k.startswith("fig6_n_"):
@@ -688,25 +777,34 @@ md(f"**Against eq. 4.** At 0.38 m the Fig. 6 means sit below eq. 4 in {n_below} 
    f"{R2['fig6_slope_t_es016']:+.1f} standard errors from zero: "
    f"{R2['fig6_slope_es016'] * 0.5:+.4f} in ε_df over 0.5 m/s, against a mean of {R2['fig6_mean_es016']:.3f}. "
    f"\"Approximately constant\" holds to that size.\n\n"
-   f"**Diameter independence.** At ε_s = 0.16 the 0.10 m circles of Fig. 7 have centres from "
-   f"{R2['fig7_016_D010_low']:.4f} to {R2['fig7_016_D010_high']:.4f} and the 0.38 m diamonds from "
-   f"{R2['fig7_016_D038_low']:.4f} to {R2['fig7_016_D038_high']:.4f}; Fig. 6's 0.38 m mean is "
-   f"{R2['fig6_mean_es016']:.4f}. The lowest 0.10 m centre is {R2['dense_016_gap_D010_minus_fig6']:.4f} above "
-   f"the 0.38 m mean, {R2['dense_016_margin']:.4f} after subtracting the Fig. 7 read error and two Fig. 6 "
-   f"standard errors: the visible centres of the two diameters are {'disjoint' if R2['dense_016_margin'] > 0 else 'not separated'} at "
-   f"this concentration, and eq. 4 ({float(eps_df(0.16, P)):.3f}) lies "
+   f"**Diameter independence.** At ε_s = 0.16 the 0.10 m circles of Fig. 7 have visible centres from "
+   f"{R2['fig7_016_D010_low']:.3f} to {R2['fig7_016_D010_high']:.3f} and the 0.38 m diamonds from "
+   f"{R2['fig7_016_D038_low']:.3f} to {R2['fig7_016_D038_high']:.3f}; Fig. 6's 0.38 m mean is "
+   f"{R2['fig6_mean_es016']:.4f}. The lowest visible 0.10 m centre is {R2['dense_016_gap_D010_minus_fig6']:.4f} above "
+   f"that mean ({R2['dense_016_gap_D010_minus_fig6'] / R2['fig6_mean_es016'] * 100:.0f} %), "
+   f"{R2['dense_016_margin']:.4f} after subtracting the Fig. 7 read error and two Fig. 6 standard errors. "
+   f"Eq. 4 ({float(eps_df(0.16, P)):.3f}) lies "
    f"{'inside' if R2['fig7_eq4_distance_D0.10_es016'] > 0 else 'outside'} the 0.10 m range and "
    f"{'inside' if R2['fig7_eq4_distance_D0.38_es016'] > 0 else 'outside'} the 0.38 m range (each widened by the "
-   f"read error). At ε_s = 0 the three diameters overlap in one "
-   f"stack on the axis (centres {R2['fig7_es0_low']:.3f} to {R2['fig7_es0_high']:.3f}) and cannot be "
-   f"separated, so the figures compare the diameters at one concentration. There the difference is "
-   f"{R2['dense_016_gap_D010_minus_fig6'] / R2['fig6_mean_es016'] * 100:.0f} % of the 0.38 m value, where the "
-   f"paper writes \"virtually independent of the column diameter\". One pair of groups does not show that the "
-   f"diameter is the cause: the 0.10 m column's own ε_s = 0.25 group misses eq. 4 by "
-   f"{R2['dense_025_D010_eq4_miss']:.4f} after the read error, as much as the gap, and a 0.10 m circle inside the "
-   f"solid mass of 0.38 m diamonds could not be seen (the visible 0.10 m centres span "
-   f"{R2['fig7_016_D010_span']:.4f}; the other three isolated 0.10 m stacks span {R2['fig7_D010_span_min']:.4f} "
-   f"to {R2['fig7_D010_span_max']:.4f}).")
+   f"read error). A 0.10 m circle inside the solid mass of 0.38 m diamonds could not be seen (the visible 0.10 m "
+   f"centres span {R2['fig7_016_D010_span']:.4f}; the other three isolated 0.10 m stacks span "
+   f"{R2['fig7_D010_span_min']:.4f} to {R2['fig7_D010_span_max']:.4f}).\n\n"
+   f"At ε_s = 0 the stack on the axis (centres {R2['fig7_es0_low']:.3f} to {R2['fig7_es0_high']:.3f}) has open "
+   f"0.10 m circles at its top, the highest centred at {R2['fig7_es0_high']:.3f}, above the highest 0.38 m marker of "
+   f"Fig. 6 ({R2['fig6_max_es0']:.3f}). Eq. 1, with the 0.10 m totals of Fig. 4b and the ε_b circles of Fig. 8a, "
+   f"gives ε_df = {E0['eq1_edf_D010_low']:.3f} to {E0['eq1_edf_D010_high']:.3f} at U = {E0['eq1_U_lo']:.2f} to "
+   f"{E0['eq1_U_hi']:.2f} m/s ({E0['eq1_n_D010']} runs, read to about ±{err_eq1:.3f}), against the 0.38 m mean of "
+   f"{R2['fig6_mean_es0']:.3f}: the lowest is {E0['eq1_gap_D010_minus_fig6']:.3f} above it. The same route on "
+   f"{E0['eq1_n_D038']} runs of the 0.38 m column (Figs. 4a and 8a) gives a mean of {E0['eq1_edf_D038_mean']:.3f}, "
+   f"beside Fig. 6's {R2['fig6_mean_es0']:.3f}. The voidage does not fall steadily with diameter: the bottom of the same "
+   f"stack is open 0.19 m squares, the lowest centred at {R2['fig7_es0_low']:.3f}, below the lowest 0.38 m marker of Fig. 6 "
+   f"({R2['fig6_min_es0']:.3f}). So the 0.10 m column lies higher at both concentrations that "
+   f"Table 1 lists for these two columns. At ε_s = 0.25 and 0.35 its stacks "
+   f"{'contain' if min(R2['dense_D038_interp_inside_es025'], R2['dense_D038_interp_inside_es035']) > 0 else 'do not both contain'} "
+   f"the 0.38 m means interpolated in ε_s ({R2['dense_D038_interp_es025']:.3f} and "
+   f"{R2['dense_D038_interp_es035']:.3f}), as the paper's \"virtually independent of the column diameter\" says. "
+   f"Table 1 lists one column of each diameter and each system once, so the figures do not show what causes the "
+   f"difference.")
 
 # %% [markdown]
 # ### R3. Dilute phase: is ε_b independent of the slurry, and does it scale as $D_T^{-0.18}$?
@@ -805,6 +903,10 @@ def study_dilute(p=P, dy8=0.0, pool_a=False):
         pred = (D / p["D_ref"]) ** -p["N"]
         out[f"dilute_series_z_vs_1_{key}"] = np.log(r) / np.hypot(se_one, se_ref)
         out[f"dilute_series_z_vs_N018_{key}"] = np.log(r / pred) / np.hypot(se_one, se_ref)
+    # the same formal fit with the scatter between series as the unit; sd rests on three series (2 degrees)
+    chi2_s = wfit([Au[k][0] for k in low], [se_ref, se_one, se_one])[2]
+    out["dilute_free_N_chi2_series"] = chi2_s
+    out["dilute_free_N_series_p"] = float(f_dist.sf(chi2_s, 1, 2))
     out["N018_factor_D019"] = (0.19 / p["D_ref"]) ** -p["N"]
     out["N018_factor_D038"] = (0.38 / p["D_ref"]) ** -p["N"]
     out["alpha2_ratio"] = p["a2_high"] / p["a2_low"]
@@ -884,10 +986,12 @@ md(f"**Diameter (ε_s ≤ 0.10, Fig. 8a).** Relative to 0.10 m, the ε_b amplitu
    f"from {computed['diameter_factor_019']:.3f}, the 0.38 m ratio {R3['dilute_series_z_vs_1_D038_low']:+.1f} from 1 "
    f"and {R3['dilute_series_z_vs_N018_D038_low']:+.1f} from {computed['diameter_factor_038']:.3f}. With only the "
    f"{R3['fig8_n_es0_reference']} circles of ε_s 0 as reference the ratios are {R3['dilute_ratio_D019_es0ref']:.3f} "
-   f"and {R3['dilute_ratio_D038_es0ref']:.3f}, so the direction of the 0.19 m and 0.38 m results stands. A formal "
+   f"and {R3['dilute_ratio_D038_es0ref']:.3f}, so the direction does not depend on the choice of reference series. A formal "
    f"weighted fit of the three columns gives N = {R3['dilute_free_N']:.2f} ({R3['dilute_free_N_se']:.2f} formal "
    f"standard error; it is not a fit): its chi-square is {R3['dilute_free_N_chi2']:.0f} on one degree of freedom, "
-   f"so no single power of D_T fits the three columns. Pair by pair the exponent is "
+   f"so judged by the marker scatter no single power of D_T fits the three columns. With the scatter between the "
+   f"three 0.10 m series as the unit chi-square is {R3['dilute_free_N_chi2_series']:.1f}, and since that scatter rests "
+   f"on three series (F test, p = {R3['dilute_free_N_series_p']:.2f}) a single power is not excluded. Pair by pair the exponent is "
    f"{R3['dilute_pair_N_010_019']:+.3f} (0.10 to 0.19 m), {R3['dilute_pair_N_010_038']:+.3f} (0.10 to 0.38 m) and "
    f"{R3['dilute_pair_N_019_038']:+.3f} (0.19 to 0.38 m). The amplitudes are taken at the printed exponent 0.58 "
    f"over different abscissa ranges; on the range the three series share "
@@ -896,16 +1000,24 @@ md(f"**Diameter (ε_s ≤ 0.10, Fig. 8a).** Relative to 0.10 m, the ε_b amplitu
    f"pools {R3['fig8_n_D010_es0']}, {R3['fig8_n_D010_es005']} and {R3['fig8_n_D010_es010']} markers of ε_s 0, "
    f"0.05 and 0.10, and its 0.05 and 0.10 series differ by {R3['dilute_D010_subseries_gap'] * 100:.1f} % "
    f"({R3['dilute_D010_subseries_z']:.1f} marker standard errors) in one column. Every standard error here is "
-   f"of the marker scatter and holds no run-to-run scatter and no selection. "
+   f"of the marker scatter and holds no scatter between series or repeated campaigns and no selection. "
    + (f"What the figure shows is the order: ε_b at 0.19 m sits higher than at 0.10 m and at 0.38 m lower, which "
-      f"no positive N gives between 0.10 and 0.19 m. "
+      f"no positive N gives between 0.10 and 0.19 m. The total holdup does not show this order: without solids it "
+      f"is at least {E0['total_es0_gap_D010_D019_min']:.3f} lower at 0.19 than at 0.10 m at every U from "
+      f"{E0['total_es0_U_lo']:.2f} to {E0['total_es0_U_hi']:.2f} m/s, and lower again at 0.38 m, by as little as "
+      f"{E0['total_es0_gap_D019_D038_min']:.3f} (less than the read error) at the closest "
+      f"({E0['total_es0_U033_D010']:.2f}, {E0['total_es0_U033_D019']:.2f} and {E0['total_es0_U033_D038']:.2f} at "
+      f"0.33 m/s for 0.10, 0.19 and 0.38 m; Figs. 4b, 9 and 4a, interpolated between markers). Eq. 1 turns a higher "
+      f"ε_df into a lower ε_b at the same total, so the two halves are not independent tests: with the 0.38 m mean "
+      f"ε_df in both columns the 0.19 m ε_b would be {E0['dilute_common_edf_ratio_low']:.2f} to "
+      f"{E0['dilute_common_edf_ratio_high']:.2f} times the 0.10 m one. "
       if R3['dilute_pair_N_010_019'] < 0 < R3['dilute_pair_N_010_038'] else "")
    + "\n\n"
    f"**Slurry (Fig. 8b against 8a).** At 0.38 m the high-slurry amplitude (ε_s 0.29 and 0.36 pooled) is "
    f"{R3['slurry_ratio_D038']:.3f} ± {R3['slurry_ratio_se_D038']:.3f} times the low-slurry one. The paper's own "
    f"step in α₂ is {R3['alpha2_ratio']:.3f}, {R3['slurry_ratio_z_vs_alpha2_D038']:+.1f} marker-level standard "
-   f"errors away ({R3['slurry_series_z_vs_alpha2_D038']:+.1f} series-level), so the figure agrees with the paper's "
-   f"α₂ pair; \"virtually independent of slurry concentration\" (p. 315) and \"the influence on the dilute-phase "
+   f"errors away ({R3['slurry_series_z_vs_alpha2_D038']:+.1f} series-level), so within the series scatter the figure agrees with "
+   f"the paper's α₂ pair; \"virtually independent of slurry concentration\" (p. 315) and \"the influence on the dilute-phase "
    f"gas holdup is small\" (abstract) are the paper's words for that step. A ratio of exactly 1 is "
    f"{R3['slurry_ratio_z_vs_1_D038']:+.1f} marker-level and {R3['slurry_series_z_vs_1_D038']:+.1f} series-level "
    f"away. These Fig. 8b markers are the ones isolated from the dense band (pluses and crosses at its edges): "
@@ -1007,6 +1119,9 @@ def study_reactor(p=P, udf_form="paper", overlap_in_tau=True, H_is_H0=False, k_r
                     f"cross_a_{sfx}": crossing(s), f"cross_a_roots_{sfx}": crossing(s, "roots")})
         out[f"D_disp_Pe1_{sfx}"] = d_required(s, X_TARGET, "dispersed", 1.0, k_ratio=k_ratio)
         out[f"D_disp_Pe100_{sfx}"] = d_required(s, X_TARGET, "dispersed", 100.0, k_ratio=k_ratio)
+    s = split(0.10, 0.38, 0.16, p, **kw)       # low velocity, 0.16 solids: where the mixing matters more
+    out["mixing_effect_es016_U010"] = (d_required(s, X_TARGET, "stirred", k_ratio=k_ratio)
+                                       / d_required(s, X_TARGET, "plug", k_ratio=k_ratio) - 1)
     out["eps_ratio_T0_T"] = out["eps_T0"] / out["eps_T"]
     out["capacity_ratio_k0"] = (out["eps_T0"] / (1 - out["eps_T0"])) / (out["eps_T"] / (1 - out["eps_T"]))
     out["k_ratio_T_T0_stirred"] = out["k_stirred_T"] / out["k_stirred_T0"]
@@ -1042,15 +1157,16 @@ ax[1].set(xlabel="U [m/s]", ylabel=r"$k H_0/U$ for X = 0.9", title="required k H
 ax[1].legend(fontsize=7); fig.tight_layout(); plt.show()
 md(f"At U = 0.30 m/s in the 0.38 m column the correlations give ε = {R5['eps_T0']:.3f} without solids and "
    f"{R5['eps_T']:.3f} at ε_s = 0.36: the slurry divides the holdup by {R5['eps_ratio_T0_T']:.2f}. At low "
-   f"conversion the reactor's capacity scales with ε/(1 - ε), which drops "
+   f"conversion, for a rate per volume of gas, the reactor's capacity scales with ε/(1 - ε), which drops "
    f"{R5['capacity_ratio_k0']:.2f}-fold. At X = 0.9 with the dense phase stirred, the required k H₀/U rises "
    f"only {R5['k_ratio_T_T0_stirred']:.3f}-fold ({R5['k_stirred_T0']:.2f} to {R5['k_stirred_T']:.2f}). The "
    f"reason is the split: without solids {R5['phi_T0'] * 100:.0f} % of the gas holdup is stirred dense phase "
    f"carrying {(1 - R5['beta_T0']) * 100:.1f} % of the flow, so most of the holdup the slurry removes held gas "
    f"that was already converted, and the large bubbles, which carry the flow, keep their holdup "
-   f"(ε_b {computed['eps_b_T0']:.3f} to {computed['eps_b_T']:.3f}). How the dense phase is mixed hardly "
-   f"matters: stirred instead of plug flow raises the required D by {R5['mixing_effect_T0'] * 100:.1f} % "
-   f"without solids and {R5['mixing_effect_T'] * 100:.1f} % at ε_s = 0.36; over the Péclet band 1 to 100 "
+   f"(ε_b {computed['eps_b_T0']:.3f} to {computed['eps_b_T']:.3f}). At these two conditions the mixing of the "
+   f"dense phase matters little: stirred instead of plug flow raises the required D by {R5['mixing_effect_T0'] * 100:.1f} % "
+   f"without solids and {R5['mixing_effect_T'] * 100:.1f} % at ε_s = 0.36 (at ε_s = 0.16 and 0.10 m/s "
+   f"it is {R5['mixing_effect_es016_U010'] * 100:.0f} %); over the Péclet band 1 to 100 "
    f"D runs from {R5['D_disp_Pe1_T0']:.3f} to {R5['D_disp_Pe100_T0']:.3f} at ε_s = 0. Two sensitivities of "
    f"the ratio {R5['k_ratio_T_T0_stirred']:.3f}: with the Fig. 6 mean dense-phase voidage "
    f"({R2['fig6_mean_es036']:.4f} instead of eq. 4's {float(eps_df(0.36, P)):.3f}) it is {r_meas:.4f}; with "
@@ -1176,7 +1292,7 @@ record(ROWS[9], study_reactor(H_is_H0=True))
 record(ROWS[10], study_fig5(x0_px=273.0))
 d9 = study_total(dy9=3.0)
 d9e, d9a = study_total(dy9=3.0, edf036=study_dense(dy6=3.0)["fig6_mean_es036"]), study_total(dy9=3.0, a2_036=P["a2_low"])
-record(ROWS[11], {**study_dense(dy6=3.0), **d9, **study_lines(dy7=3.0, dy9=3.0), "fig9_mad_es036_fig6_edf": d9e["fig9_mad_es036"],
+record(ROWS[11], {**study_eps0(dy6=3.0, dy9=3.0), **study_dense(dy6=3.0), **d9, **study_lines(dy7=3.0, dy9=3.0), "fig9_mad_es036_fig6_edf": d9e["fig9_mad_es036"],
                   "fig9_bias_es036_fig6_edf": d9e["fig9_bias_es036"], "fig9_mad_es036_alpha2_0268": d9a["fig9_mad_es036"],
                   "fig9_bias_es036_alpha2_0268": d9a["fig9_bias_es036"]})
 record(ROWS[12], study_dense(legend=True))
@@ -1185,12 +1301,14 @@ record(ROWS[14], study_dense(err7=0.015))
 record(ROWS[15], study_dense(u_min=0.2))
 record(ROWS[16], study_fv(root="stirred"))
 record(ROWS[17], study_dense(swap016=True))
-record(ROWS[18], {**study_dilute(dy8=3.0)[0], **study_lines(dy8=3.0)})
+record(ROWS[18], {**study_eps0(dy8=3.0), **study_dilute(dy8=3.0)[0], **study_lines(dy8=3.0)})
 record(ROWS[19], study_dilute(pool_a=True)[0])
 record(ROWS[20], study_fv(b_outlet="zero_gradient"))
 record(ROWS[21], study_fv(inlet_sign=-1.0))
 record(ROWS[22], study_fv(cell_pe=True))
 record(ROWS[23], study_fv(companion="coarser"))
+record(ROWS[24], study_eps0(dy4=3.0))
+record(ROWS[25], study_eps0(overlap=False))
 caught_rows = {r for r, _, _, _, c in BREAK if c}
 print(f"{len(ROWS)} rows defined; rows that catch no claim: "
       f"{[r for r in ROWS if r not in caught_rows] or 'none'}")
@@ -1218,13 +1336,18 @@ for row in ROWS:
 # %% [markdown]
 # ## Reuse
 #
-# - To apply the correlations to another column: change `T`; outside 0.10 to 0.38 m,
-#   paraffin oil and silica they are untested, and between ε_s 0.10 and 0.16 `alpha2`
-#   raises on purpose.
-# - To test them on other data: the `study_*` functions take a parameter dictionary and
-#   pixel reads with a sidecar calibration; a new figure needs only a CSV of that form.
+# - To apply the correlations to another column, leave `T` alone and call
+#   `s = split(U, D_T, eps_s, P, H0=H0_value)`, then `kH0_over_U(d_required(s), s)`. Between
+#   ε_s 0.10 and 0.16 `alpha2` raises on purpose, and above ε_s = 0.27/0.7 eq. 4 is negative
+#   without a warning. This page tests the correlations only for 0.10 to 0.38 m, ε_s up to
+#   0.36, paraffin oil and silica; for columns above 1 m Maretto and Krishna (1999, p. 283)
+#   set $D_T$ = 1 m in eq. 6.
+# - To test them on other data, compare your own values with `eps_df`, `eps_b` and
+#   `eps_total` of `model.py`. The `study_*` functions of the notebook are written for the
+#   figures and series of this paper.
 # - The reactor: `split` gives β, φ and the residence-time ratios; `conversion` and
-#   `d_required` take any dense-phase mixing model; `TwoClassReactor` is the pymrm form
+#   `d_required` take the dense phase as `stirred`, `plug` or `dispersed`, and another
+#   mixing model is a new branch in `x_dense`; `TwoClassReactor` is the pymrm form
 #   to extend with exchange between the classes or a liquid phase (as `F2.3` does).
 # - Related pages: `F1.4` (eq. 6's origin in gas-liquid columns), `F2.3` (the
 #   Fischer-Tropsch reactor on the same correlations), `F2.1` (axial dispersion in bubble

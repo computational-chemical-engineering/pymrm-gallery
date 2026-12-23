@@ -19,10 +19,20 @@ acquisition:
     vertical extent of the ink (components over 25 px) in a column band around the eps_s position, after
     removing a +-3.5 px strip around the drawn line, the legend, the axis line and tick marks; centre
     range = extent shrunk by the glyph half height (circle 10.5 px, square 11.5, diamond 13). eps_s 0:
-    all three diameters overlap on the y-axis line and are not separable; the whole stack is given (top
-    glyph circle, bottom glyph square). eps_s 0.16: open 0.10 m circles above a solid mass of 0.38 m diamonds,
-    split by the row profile (lowest open circle interior; first and last full-width rows of the diamond
-    mass). eps_s 0.35 and 0.36 overlap: narrow +-4 px bands around each position.'
+    all three diameters overlap on the y-axis line; only the top (0.10 m circles) and the bottom (0.19 m
+    squares) can be told apart; the whole stack is given. eps_s 0.16: open 0.10 m circles above a solid mass of 0.38 m diamonds,
+    split by the row profile (first and last full-width rows of the diamond mass); the lowest visible circle
+    from its outline width: 23 px down to row 556, 21 at 557, 20 at 558, 19 at 559, the widths that the
+    lowest circle of the eps_s 0.05 stack has at rows 456, 458, 459 and 460 with its centre at 453.7, so
+    the centre is at row 553.5 +-1.5. eps_s 0.35 and 0.36 overlap: the 0.36 diamonds in a narrow +-4 px
+    band; the 0.35 circles by their arcs, top at row 695 (crossed below by the drawn line) and bottom at
+    row 736, clear of the axis line that starts at row 741.'
+  second_read:
+    date: '2026-12-23'
+    rows: 'D_T 0.10 m at eps_s 0.16 (lowest centre) and at eps_s 0.35 (highest centre, axis flag); top of the
+      eps_s 0 stack, whose arc crosses the axis line, from the outline widths of the isolated 0.05 stack
+      (row_top 402): row_top 306'
+    method: by eye on a 600 ppi rendering and by the ink width of each pixel row at 300 ppi
   calibration:
     dpi: 300
     x_ticks_px_value:

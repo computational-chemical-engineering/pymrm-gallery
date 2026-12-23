@@ -23,6 +23,7 @@ reference:
   doi: 10.1002/aic.690430204
 datasets:
   - krishna-1997-printed-numbers.csv
+  - krishna-1997-fig4.csv
   - krishna-1997-fig5-lines.csv
   - krishna-1997-fig6.csv
   - krishna-1997-fig7-line.csv
@@ -37,20 +38,21 @@ datasets:
 # with one defect injected.
 validation:
   - >-
-    PRIMARY - the dense-phase half of the split against Fig. 6 and Fig. 7: at
-    eps_s = 0.16 the lowest visible 0.10 m centre sits 0.0198 <!-- claim: dense_016_gap_D010_minus_fig6 -->
-    from the 0.38 m Fig. 6 mean, 0.0149 <!-- claim: dense_016_margin --> clear of the
-    read error and two standard errors, at the paper's strength "virtually independent
-    of the column diameter" not borne out there, with the 0.10 m eps_s = 0.25 group
-    missing eq. 4 by 0.0207 <!-- claim: dense_025_D010_eq4_miss --> as a scale; the 0.38 m mean has a residual of -0.0342
+    PRIMARY - the dense-phase half of the split against Figs. 4, 6, 7 and 8a: at
+    eps_s = 0.16 the lowest visible 0.10 m centre sits 0.0146 <!-- claim: dense_016_gap_D010_minus_fig6 -->
+    above the 0.38 m Fig. 6 mean, 0.0098 <!-- claim: dense_016_margin --> clear of the
+    read error and two standard errors; without solids eq. 1 gives at least 0.303
+    <!-- claim: eq1_edf_D010_low --> at 0.10 m against 0.256 <!-- claim: fig6_mean_es0 --> at
+    0.38 m; the 0.38 m mean at eps_s = 0.16 has a residual of -0.0342
     <!-- claim: fig6_minus_eq4_es016 --> against eq. 4 at that concentration
   - >-
     PRIMARY - the dilute-phase half against Fig. 8a and 8b: amplitude ratios 1.104
     <!-- claim: dilute_ratio_D019_low --> (0.19 m) and 0.880 <!-- claim: dilute_ratio_D038_low -->
     (0.38 m) to 0.10 m against 0.891 <!-- claim: N018_factor_D019 --> and 0.786
-    <!-- claim: N018_factor_D038 --> for N = 0.18; no single N fits the three columns, pairwise N
+    <!-- claim: N018_factor_D038 --> for N = 0.18; judged by the marker scatter no single N fits the
+    three columns, with the scatter between series it is not excluded; pairwise N
     -0.154 <!-- claim: dilute_pair_N_010_019 -->, 0.096 <!-- claim: dilute_pair_N_010_038 -->,
-    0.327 <!-- claim: dilute_pair_N_019_038 -->; slurry ratio 1.152 <!-- claim: slurry_ratio_D038 -->
+    0.327 <!-- claim: dilute_pair_N_019_038 -->; slurry ratio 1.148 <!-- claim: slurry_ratio_D038 -->
     at 0.38 m against 1 and the paper's own alpha2 ratio 1.119 <!-- claim: alpha2_ratio -->
   - >-
     the printed constants against the drawn lines: Fig. 5 lines -16.6 %
@@ -79,13 +81,17 @@ agreement: >
   below eq. 4 in 4 <!-- claim: fig6_series_below_eq4 --> of 4 series.
 
 caveats: >
-  Fig. 4a is not digitised. Fig. 7's stacks give ranges, never means, and at eps_s = 0
-  the diameters cannot be separated, so diameter independence of eps_df is tested at
-  eps_s = 0.16 only, which is one pair of groups, and the lowest 0.10 m centre is the
-  lowest visible one. The 0.10 m reference of Fig. 8a pools three series (eps_s 0,
-  0.05, 0.10); the standard errors are of the marker scatter and hold no run-to-run
-  scatter. In Fig. 8b only markers isolated from the dense band carry a
-  label, which can bias those amplitudes; the 0.10 m high-slurry series has 7
+  Of Fig. 4 only the series without solids are digitised. Fig. 7's stacks give ranges,
+  never means; at eps_s = 0 only the top (0.10 m circles) and the bottom (0.19 m
+  squares) of the stack can be read by diameter, so the range test of eps_df is made at eps_s = 0.16, where the lowest 0.10 m
+  centre is the lowest visible one, and eq. 1 with Figs. 4b and 8a gives eps_df of the
+  0.10 m column at eps_s = 0. Eq. 1 couples the two halves: at one total holdup a higher eps_df
+  gives a lower eps_b, so they are not independent tests. Table 1 lists one column of each diameter, so the cause of the
+  difference is not established. The 0.10 m reference of Fig. 8a pools three series (eps_s 0,
+  0.05, 0.10); the standard errors are of the marker scatter and hold no scatter between
+  series or repeated campaigns. In Fig. 8b only markers isolated from the dense band or visible
+  at its edge carry a
+  label, which can bias those amplitudes; the 0.10 m high-slurry series has 6
   <!-- claim: fig8_n_D010_high --> labelled markers and gets no amplitude. The reactor
-  numbers are consequences of the correlations with an illustrative rate constant,
-  equal in both classes; nothing in the paper measures a conversion.
+  numbers are consequences of the correlations with an illustrative rate constant per
+  volume of gas, equal in both classes; nothing in the paper measures a conversion.

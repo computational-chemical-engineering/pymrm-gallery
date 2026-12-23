@@ -6474,9 +6474,12 @@ models:
     slug: krishna-slurry-two-class-holdup
     title: "Two-bubble-class reactor model"
     description: >
-      Tests Krishna et al.'s 1997 slurry holdup split (dense-phase voidage, eq. 4;
-      large-bubble holdup, eq. 6) against the paper's own figures, and what it implies
-      for a first-order reaction (rate constant illustrative).
+      Tests Krishna et al.'s 1997 split of the gas holdup in slurry bubble columns
+      against the paper's own figures: the small-bubble voidage lies higher in the 0.10 m
+      than in the 0.38 m column at both solids fractions run in both, and the large-bubble
+      holdup is higher in concentrated slurry. Works out what the split, as the
+      correlations encode it, means for a first-order reaction per volume of gas (rate
+      constant illustrative).
     section: F
     status: published
     page: pages/F2.2-krishna-slurry-two-class-holdup/
