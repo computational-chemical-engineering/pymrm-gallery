@@ -1675,3 +1675,55 @@
   metric: altb_best_powerlaw_worst_miss
   date: 2026-12-23
   reason: "part of the argument that no reparameterisation can keep the printed legend, which is false (the f_e values of ALT B do it); replaced by the comparison with the printed f_e column (audit W2)"
+- page: J4.8
+  metric: alk_need_zero_fraction
+  date: 2026-12-23
+  reason: "the zero at an unaerated fraction of 0.566 came from a return sludge held at 4 mol m-3 alkalinity whatever the lane discharged; with the dissolved part of the return sludge equal to the outlet the requirement does not reach zero (README Corrections)"
+- page: J4.8
+  metric: alk_need_f0
+  date: 2026-12-23
+  reason: "value changes from 3.375 to 6.46, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: alk_need_f30
+  date: 2026-12-23
+  reason: "value changes from 1.475 to 4.586, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: alk_need_f50
+  date: 2026-12-23
+  reason: "value changes from 0.2605 to 3.399, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: tn_at_optimum
+  date: 2026-12-23
+  reason: "value changes from 8.732 to 10.59, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: tn_no_anoxic
+  date: 2026-12-23
+  reason: "value changes from 26.85 to 47.21, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: tn_reduction_at_optimum
+  date: 2026-12-23
+  reason: "value changes from 0.6748 to 0.7757, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: tn_grid_change
+  date: 2026-12-23
+  reason: "value changes from 0.00579 to 0.007047, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: ka_tn_rel_change
+  date: 2026-12-23
+  reason: "value changes from 0.2085 to 0.1369, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: ka_soluble_n_rel_change
+  date: 2026-12-23
+  reason: "value changes from -0.004983 to -0.003644, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: picard_iterations
+  date: 2026-12-23
+  reason: "value changes from 57 to 123, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: picard_contraction
+  date: 2026-12-23
+  reason: "value changes from 0.6456 to 0.8337, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J4.8
+  metric: reactor_cod_leak_grid_change
+  date: 2026-12-23
+  reason: "value changes from 0.001899 to 0.001696, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
