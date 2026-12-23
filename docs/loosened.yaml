@@ -1819,3 +1819,15 @@
   metric: r3_quad_gap_events
   date: 2026-12-23
   reason: "the README no longer repeats this number (the sentence went when Ray's own formulas between the end cases were credited); the claim, its value and its check are unchanged and the notebook prints it from the computation"
+- page: F1.9
+  metric: r4_ub_rz_overtakes
+  date: 2026-12-23
+  reason: "it found where the residuals of two forms cross when both get the same imposed terminal velocity (both fit badly there), and was quoted as the result of a free velocity; replaced by the least-squares fit of the velocity for each form: r4_fit_ub_*, r4_fit_rms_*, r4_fit_best, r4_fit_second"
+- page: F1.9
+  metric: r2_c_pair
+  date: 2026-12-23
+  reason: "value corrected from 0.1363 to 0.107677 m/s: the kinematic wave speed at fixed total flux is (1 - eps) dj_h/deps, not dj_h/deps; checked by the front speed of a finite-volume run (r2_c_front, v1_wave_front_gap)"
+- page: F1.9
+  metric: r2_c_gw_ucrit
+  date: 2026-12-23
+  reason: "value corrected from 0.132759 to 0.103880 m/s for the same reason as r2_c_pair"
