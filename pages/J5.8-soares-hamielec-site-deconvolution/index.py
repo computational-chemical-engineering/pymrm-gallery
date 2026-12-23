@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
-# description: "Some polymerisation catalysts hold several kinds of active site, and the chain-length distribution is a sum of one simple curve per kind. Soares and Hamielec (1995) find all six kinds in a computed test because its data are almost free of error; with random errors as large as those left in their polypropylene fit, the best possible test finds the sixth in about 13 % of cases (71 independent points, 5 % false alarms)."
+# description: "Some polymerisation catalysts hold several kinds of active site, and the chain-length distribution is a sum of one simple curve per kind. Soares and Hamielec (1995) find all six kinds in a computed test because its data are almost free of error; with random errors as large as those left in their polypropylene fit, the best possible test finds the sixth in about 13 % of cases (71 independent points with errors of equal size, 5 % false alarms)."
 # categories: [sec:J, tier:T1, data:tier2, phase:liquid]
 # date: 2026-12-22
 # ---
@@ -1210,7 +1210,7 @@ whether the SSR improves "significantly" and prints no threshold, so two reading
 | SSR must fall to <<strict:.3f>> times (the step from four to five sites that it accepts) | four sites in (here <<c16_strict_stop4>>) of 100 | |
 
 With these chosen readings the sum-of-squares part of the rule stops at five sites on at least nine in ten copies of the six-site curve; read strictly, this part alone stops at four. The rule also asks
-that the residuals are not correlated (p. 2259), which is why the paper itself goes on from four sites to five in its test (p. 2260). That part is not simulated here, so four is not a result of the whole rule. The simulated detection rate stays below the
+that the residuals are not correlated (p. 2259), which is why the paper itself goes on from four sites to five, and from five to six, in its test (p. 2260). That part is not simulated here, so neither four nor five is a result of the whole rule. The simulated detection rate stays below the
 bound.
 
 The F test is the page's reading, not the paper's practice. On Table 4 the F test would accept the sixth polypropylene site (F = <<v_ft_f71:.1f>> against a critical <<v_ft_fc71:.2f>> with 71 points,
@@ -1237,7 +1237,7 @@ one site fewer 3.29 $\\sigma$ away, at the error level of R5:
 Two sites 9 % apart can be told from one. That rests on knowing the shape of a single site exactly, so it need not hold
 for a measured curve. Each further site needs a wider spacing. Six equal sites need a factor of <<c17_q6:.2f>>, and the test catalyst has <<paper_ratio:.3f>> on average. With the paper's masses the
 factor is <<c17_paper_masses:.3f>>. Moving the centre of the chain by a factor of two either way, or widening the window to $\\log r$ = 0.5 to 6.5, gives <<c17_low:.3f>> to
-<<c17_high:.3f>>. The verdict turns with the error: below <<c17_flip_share:.3%>> of the peak, six equal sites at the paper's mean ratio could be told from five.
+<<c17_high:.3f>>. The verdict turns with the error: below <<c17_flip_share:.3%>> of the peak of the test curve, six equal sites at the paper's mean ratio could be told from five.
 
 For two close sites the distance is known in closed form: the sum of squares tends to 0.94442 $(\\ln q)^4$. At $q$ = 1.01 the fit gives <<c18_pair:.5f>>.
 """)
@@ -1564,8 +1564,10 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # - **Your own distribution:** $w(\log r)$ per decade of chain length and with unit area, and the chain lengths, go into `ladder(w, n_max, r)`. It takes its starts from the
 #   averages of your curve and the range of your chain lengths, and returns the lowest fit with positive masses that it finds for each number of sites. The starts can be set with `first` and `places`. An infinite sum of squares means
 #   that none of the starts reached a fit with positive masses: take a smaller `n_max`. If the area is not 1, a false extra site can appear.
-#   Do not rely on two optimisers agreeing; use several starts.
-# - **Before counting sites**, estimate the error of your curve from repeated measurements. Take the best fit with one site fewer (`one_site_fewer`) and compute $d'$ = the square root of the sum of squares it returns, over the error per point.
+#   The result does not show whether a lower fit was missed, and with these starts that can happen. Compare with `convex_optimum(w, r, lo, hi)`, with `lo` = 1/max(r) and
+#   `hi` = the smaller of 4/min(r) and 0.5: when its certificate is zero, no positive sites in that range give a smaller sum of squares. A value of `ladder` far above it means too
+#   few sites or a missed fit: try more values in `first` and `places`. Do not rely on two optimisers agreeing.
+# - **Before counting sites**, estimate the error of your curve from repeated measurements. Take the best fit with one site fewer (`one_site_fewer(tau, m, r)`; without `r` it uses the grid of the test case) and compute $d'$ = the square root of the sum of squares it returns, over the error per point.
 #   Below about 3.3 no test finds the last site in 95 % of cases at 5 % false alarms. For correlated errors use `correlated_distance`, with `step` and `spacing_pp` set to your point spacing.
 # - **Check a fit** with `convex_optimum`: if its certificate is zero with $n$ sites, more positive sites with $\tau$ between `lo` and `hi` will not improve the sum of squares.
 # - **Limits.** The page takes Eq. 1 as exact for each site. Peak broadening, conditions that change during the polymerisation and transport limitation all broaden the curve of a

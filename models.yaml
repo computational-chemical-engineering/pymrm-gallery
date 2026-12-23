@@ -10274,7 +10274,8 @@ models:
       distribution is a sum of one simple curve per kind. Soares and Hamielec (1995) find all
       six kinds in a computed test because its data are almost free of error; with random errors
       as large as those left in their polypropylene fit, the best possible test finds the sixth
-      in about 13 % of cases (71 independent points, 5 % false alarms).
+      in about 13 % of cases (71 independent points with errors of equal
+      size, 5 % false alarms).
     section: J
     status: published
     page: pages/J5.8-soares-hamielec-site-deconvolution/
