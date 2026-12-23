@@ -15,7 +15,7 @@ import numpy as np
 
 from pymrm.checks import find_roots, observed_orders
 
-from model import (CAPS, K_xf, PlugFlow, Printed, adiabatic_equilibrium, corners, half,
+from model import (CAPS, K_xf, PlugFlow, Printed, adiabatic_equilibrium, carbon_activity, corners, half,
                    march, one_root, operator_residual, outlet, R, q_ratio, quotients, radau, repairs,
                    spline_peak, surplus, T_ad_eq_nested, T_H, NM3)
 
@@ -46,6 +46,8 @@ class Cfg:
     probe_scale: float = 0.3             # R5: scale of the BV no-peak statement
     disclose_scale: float = 13.2         # R5: scale beyond the sweep where the VDR over BV margin is reported
     E1_probe: float = 60.0e3             # R5: activation energy of the no-peak probe at scale 1 (rate matched at T0)
+    slow_scale: float = 0.0066           # R5: scale that puts the VDR peak near the printed position
+    outlet_scale: float = 0.03           # R5: scale that puts the BV outlet near the printed temperature
     flip_lo: float = 0.3                 # R5: bracket of the scale where the BV excess reaches flip_excess
     flip_hi: float = 0.66
     flip_excess: float = 10.0            # K, the plan's threshold of a BV peak above its outlet
@@ -56,6 +58,7 @@ class Cfg:
     peak_rule: str = "spline"            # R5: "spline" (rule N4) or "argmax" (the hottest cell, a read-off)
     h2co_F_rounding: bool = True         # R1: the H2/CO allowance includes the rounding of F_H2 and F_CO
     T2_basis: str = "wet"                # R1: Table 2 mole fractions on the wet basis ("dry" drops H2O)
+    air_nitrogen: bool = True            # R2, R3: the air columns of Table 7 carry the nitrogen of the air
     override: tuple = ()                 # ((table, column, quantity), string) read in place of the print
 
 
@@ -70,6 +73,13 @@ def apply(pr, cfg):
     return new
 
 
+def air_O2_fraction(pr, pB):
+    """O2 fraction of the air of Table 7's feed B: the partial pressures of feed 2 at the total ``pB`` (bar)."""
+    pt2 = pr.f("T6", "2", "p_t0")
+    y2 = {k: pr.f("T5", "2", "y_" + k) for k in ("CH4", "O2", "H2")}
+    return y2["O2"] * pt2 / pB / (1 - y2["CH4"] * pt2 / pB - y2["H2"] * pt2 / pB)
+
+
 # ----------------------------------------------------------------- R1: audit of the printed tables
 def r1_audit(pr, cfg=Cfg()):
     cv, M = {}, {}
@@ -82,11 +92,10 @@ def r1_audit(pr, cfg=Cfg()):
         cv[f"A_F_CH4_0_feed{f}_over_3483"] = FCH4[f] / T2basis
     basis = {f: (FCH4[f] if cfg.F_CH4_basis is None else cfg.F_CH4_basis) for f in "12345"}
     # feed B: the partial pressures of feed 2 at 61.423 bar give the O2 fraction of the air
-    pt2, sB = pr.f("T6", "2", "p_t0"), pr.s("T7", "B", "p_t0")
-    y2 = {k: pr.f("T5", "2", "y_" + k) for k in ("CH4", "O2", "H2")}
+    sB = pr.s("T7", "B", "p_t0")
 
     def air(pB):
-        return y2["O2"] * pt2 / pB / (1 - y2["CH4"] * pt2 / pB - y2["H2"] * pt2 / pB)
+        return air_O2_fraction(pr, pB)
     cv["A_feedB_air_O2_fraction"] = air(float(sB))
     cv["A_feedB_air_O2_fraction_corner_lo"], cv["A_feedB_air_O2_fraction_corner_hi"] = corners(
         air, [float(sB)], [half(sB)])
@@ -232,6 +241,39 @@ def r2_fingerprint(th, pr, cfg=Cfg()):
     M["r2_VDR_f3_FCO_smr_xf"] = cv["Q_VDR_f3_FCOreading_smr_xf"]
     M["r2_VDR_f3_FCO_wgs_xf"] = cv["Q_VDR_f3_FCOreading_wgs_xf"]
     return cv, M
+
+
+def air_columns(th, pr, b2_interval, cfg=Cfg()):
+    """R2 and R3 on the two methane/air columns of Table 7: feed 2 plus the nitrogen of the air.
+
+    The air is that of feed B (``air_O2_fraction``), the feed temperature ``cfg.T0``: Table 7 states neither.
+    ``b2_interval`` is the WGS intercept interval common to the eight consistent columns of R2.
+    """
+    M = {}
+    pr = apply(pr, cfg)
+    x = air_O2_fraction(pr, pr.f("T7", "B", "p_t0"))
+    r, n0 = pr.feed_ratios("2"), pr.feed_moles("2")
+    N2 = r["O2"] * (1 - x) / x if cfg.air_nitrogen else 0.0
+    smr_gap, b2_gap = [], []
+    for c in ("A", "B"):
+        cen, hal, _ = pr.column("T7", c)
+
+        def f(*a):
+            n = {**outlet(r, *a[:5])[0], "N2": N2}
+            T = a[5] + cfg.T_out_shift
+            qs, qw, _ = quotients(n, a[6])
+            return qs / K_xf(T)[0], np.log(qw) - 4400.0 / T
+        M[f"r2_air_{c}_smr_xf"] = f(*cen)[0]
+        lo, hi = corners(lambda *a: f(*a)[0], cen, hal, CAPS)
+        smr_gap.append(min(1 - lo, hi - 1))                                  # >= 0: the box contains 1
+        lo, hi = corners(lambda *a: f(*a)[1], cen, hal, CAPS)
+        b2_gap.append(min(b2_interval[0] - lo, hi - b2_interval[1]))         # >= 0: contains the common interval
+        out = {**outlet(r, *cen[:5])[0], "N2": N2}
+        M[f"r3_air_{c}_surplus"] = (th.H({**n0, "N2": N2}, cfg.T0) - th.H(out, cen[5])) / 1e3
+    for name, gap in (("r2_air_n_smr_corner_has_1", smr_gap), ("r2_air_n_b2_common", b2_gap)):
+        M[name] = int(sum(g >= 0 for g in gap))
+        M[name + "__margin"] = float(min(abs(g) for g in gap))
+    return M
 
 
 # ----------------------------------------------------------------- R3: energy balance of the printed outlets
@@ -407,6 +449,14 @@ def r4_equilibrium(th, pr, b2_mean, cfg=Cfg()):
     M["r4_Tcomb"] = Tcomb
     M["r4_eq_H2_CO"] = cv["E_feed1_eq_H2_CO"]
     M["r4_aC_crack"] = cv["E_feed1_eq_carbon_activity_cracking"]
+    # O2 pressure left at equilibrium: H2 + 1/2 O2 = H2O
+    lnKw = -sum(v * (th.hA(sp, Tad1) - Tad1 * th.sA(sp, Tad1))
+                for sp, v in (("H2O", 1.0), ("H2", -1.0), ("O2", -0.5))) / (R_ * Tad1)
+    M["r4_pO2_bar"] = float((y["H2O"] / y["H2"] / np.exp(lnKw)) ** 2)
+    # reuse: dry methane/oxygen feeds, with less oxygen atoms than carbon at O2/CH4 = 0.40
+    for tag, x in (("040", 0.40), ("050", 0.50)):
+        Td, nd, _ = adiabatic_equilibrium(thn, {"CH4": 1.0, "O2": x}, 25.0, KA, T0=T0)
+        M[f"r4_dry{tag}_T"], M[f"r4_dry{tag}_aC"] = Td, carbon_activity(th, nd, Td, 25.0)
     M["r4_backward_error"] = float(np.max(np.abs(res.fun_value)))
     # V4: the newton route against the nested bracketed route (route A, the page's thermo)
     Tn = T_ad_eq_nested(th, n01, p1, lambda T: th.K_janaf(T), T0=T0)
@@ -427,6 +477,7 @@ def plugflow(th, pr, xf_table, **changes):
 
 
 SWEEP_CV = (0.0066, 0.066, 0.66, 6.6)
+N_RED_CV = (4, 8, 16)          # reduction exponents run beside the printed 12
 
 
 def r5_radau(m0, Tcomb):
@@ -451,7 +502,7 @@ def r5_radau(m0, Tcomb):
     cv["P_VDR_Tout_K_Tform"] = rT.T(3.0)
     cv["P_VDR_Tout_Tform_minus_Hform_K"] = rT.T(3.0) - cv["P_VDR_Tout_K"]
     cv["P_T_comb_minus_VDR_Tmax_K"] = Tcomb - cv["P_VDR_Tmax_K"]
-    for nr in (4, 8, 16):
+    for nr in N_RED_CV:
         rr = radau_run(replace(m0, n_red=nr, L=3.0))
         runs[f"VDR_n{nr}"] = rr
         pk = rr.peak()
@@ -476,17 +527,22 @@ _RADAU = {}
 _MARCH = {}
 
 
+def _key(m):
+    """Every number of a ``PlugFlow`` (its data dicts, the kinetics and the feed, are the same all over the page)."""
+    return (m.n_red, m.L, m.scale, m.E1, m.A1, m.eta, m.T0, m.p, m.rho_b, m.d_r, m.F_CH4)
+
+
 def march_run(m, N, **kw):
-    """``model.march`` remembered by every field a study changes (same inputs, same solution)."""
-    key = (m.n_red, m.L, m.scale, m.E1, m.A1, m.eta, N, tuple(sorted(kw.items())))
+    """``model.march`` remembered by its inputs (same inputs, same solution)."""
+    key = (_key(m), N, tuple(sorted(kw.items())))
     if key not in _MARCH:
         _MARCH[key] = march(m, N, **kw)
     return _MARCH[key]
 
 
 def radau_run(m, form="H"):
-    """``model.radau`` remembered by every field a study changes (same inputs, same run)."""
-    key = (m.n_red, m.L, m.scale, m.E1, m.A1, m.eta, form)
+    """``model.radau`` remembered by its inputs (same inputs, same run)."""
+    key = (_key(m), form)
     if key not in _RADAU:
         _RADAU[key] = radau(m, form)
     return _RADAU[key]
@@ -509,31 +565,35 @@ def r5_radau_claims(m0, Tad, Tcomb, cfg=Cfg(), sweep=True):
     if not sweep:
         return M, R_, []
     # the sweep: T_max of both schemes at each combustion scale (scale 1: the base beds)
-    rows = []
+    rows, swept = [], []
     for fac in cfg.scales:
         if fac == 1.0:
             rv, rb, L = radau_run(vdr), radau_run(bv), None
         else:
             rv = radau_run(replace(vdr, L=6.0, scale=fac))
             rb = radau_run(replace(bv, scale=fac))
+            swept += [rv, rb]
         pv, pb = rv.peak(), rb.peak()
         Tv = pv[1] if pv else rv.T(rv.model.L)
         Tout_b = rb.T(rb.model.L)
         Tb = max(pb[1], Tout_b) if pb else Tout_b
-        rows.append((fac, Tv, Tb, Tb - Tout_b))
+        rows.append((fac, Tv, Tb, Tb - Tout_b, pv[0] if pv else np.nan))
     M["k10_vdr_minus_tad_min"] = min(r[1] for r in rows) - Tad
     M["k10_tcomb_minus_vdr_min"] = Tcomb - max(r[1] for r in rows)
     M["k10_vdr_minus_bv_min"] = min(r[1] - r[2] for r in rows)
     peaks = [r[3] for r in rows]
     M["k11_n_bv_peaks"] = int(sum(p > cfg.flip_excess for p in peaks))
+    M["k11_n_bv_peaks__margin"] = float(min(abs(p - cfg.flip_excess) for p in peaks))     # K
     M["k11_bv_peak_excess_max"] = max(peaks)
-    # K9 (identity of the conservative form): runs that burn their oxygen end at T_ad,eq
+    # K9 (identity of the conservative form): of the two base beds, the VDR bed with n = 4, 8, 16 and
+    # both beds at the other sweep scales, the runs that burn their oxygen end at T_ad,eq
     if cfg.energy_form == "T":
         runs = [radau_run(vdr, form="T")]
     else:
-        runs = [r for k, r in _RADAU.items() if k[6] == "H" and k[3] == cfg.E1]
+        runs = [radau_run(vdr), radau_run(bv), *(radau_run(replace(vdr, n_red=n)) for n in N_RED_CV), *swept]
     burned = [r for r in runs if r.sol.y[0, -1] < -18.0]
-    M["k9_n_runs"] = len(burned)
+    M["k9_n_runs"], M["_k9_n_listed"] = len(burned), len(runs)
+    M["k9_n_runs__margin"] = float(min(abs(r.sol.y[0, -1] + 18.0) for r in runs))
     M["k9_max_gap_K"] = max(abs(r.T(r.model.L) - Tad) for r in burned)
     return M, R_, rows
 
@@ -640,6 +700,26 @@ def r5_probe(m0, cfg=Cfg()):
     M["k10_vdr_minus_bv_disclosed_K"] = Tv[1] - Tb[1]
     a1 = m0.A1 * np.exp((cfg.E1_probe - cfg.E1) / (R * m0.T0))
     M["k11_bv_excess_E1probe_K"] = _bv_excess(radau_run(replace(bv, E1=cfg.E1_probe, A1=a1)))
+    return M
+
+
+def r5_slow(m0, cfg=Cfg()):
+    """Both beds at the two slow combustion scales, for comparison with the printed feed-1 peak and outlet.
+
+    The VDR runs use the 6 m bed of the sweep and are read at 3 m, the printed VDR length.
+    """
+    m0 = replace(m0, E1=cfg.E1)
+    M = {}
+    for tag, s in (("slow", cfg.slow_scale), ("outlet", cfg.outlet_scale)):
+        rv = radau_run(replace(m0, n_red=cfg.n_red_vdr, L=6.0, scale=s))
+        rb = radau_run(replace(m0, n_red=0, L=6.0, scale=s))
+        pk = rv.peak()
+        M[f"r5_{tag}_VDR_zmax_m"], M[f"r5_{tag}_VDR_Tmax"] = pk if pk else (np.nan, np.nan)
+        M[f"r5_{tag}_VDR_T_3m"] = rv.T(3.0)
+        M[f"r5_{tag}_VDR_o2_3m_pct"] = -100.0 * float(np.expm1(rv.sol.sol(3.0)[0]))
+        M[f"r5_{tag}_BV_Tout"] = rb.T(6.0)
+        M[f"r5_{tag}_BV_o2_pct"] = -100.0 * float(np.expm1(rb.sol.y[0, -1]))
+        M[f"k11_{tag}_bv_excess_K"] = _bv_excess(rb)
     return M
 
 
