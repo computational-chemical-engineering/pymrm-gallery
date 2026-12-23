@@ -1,12 +1,11 @@
 # D3.3: Methanol synthesis tube: does a cooled tube beat the best isothermal tube?
 
-**At equal catalyst, a wall-cooled methanol tube whose temperature rises and then falls makes more methanol
-than the best isothermal tube: 4 <!-- claim: r4_more_pct --> % more with the rate law of Graaf et al. (1988), 1 <!-- claim: r5_vbf_more_pct --> % more with that of
-Vanden Bussche and Froment.** This holds at the feed and 9.8 MPa of Vanden Bussche and Froment (1996), at the best coolant
-temperature and with nearly the best cooling for Graaf's rate law; three times stronger cooling halves that gain. That the
-best temperature falls with conversion is textbook knowledge; the page gives the size of the effect. Tube, cooling and
-catalyst load are the page's own choices. The hot spot, 267 <!-- claim: r3_T_max_C --> °C, lies above Graaf's fitted range, which ends
-at 245 °C.
+**At equal catalyst, a wall-cooled methanol tube with a temperature maximum makes more methanol than the best isothermal
+tube: 4 <!-- claim: r4_more_pct --> % more with the rate law of Graaf et al. (1988), 1 <!-- claim: r5_vbf_more_pct --> % more with that of
+Vanden Bussche and Froment.** This holds at the feed and 9.8 MPa of Vanden Bussche and Froment (1996), the feed entering at the coolant
+temperature, set at its best value; 10 K colder, it falls behind the isothermal tube. Tube, cooling and catalyst load are chosen here.
+The best temperature falling with conversion is textbook knowledge; the page gives the size. Both rate laws are extrapolated: the
+pressure and the hot spot (267 <!-- claim: r3_T_max_C --> and 285 <!-- claim: r5_vbf_T_max_C --> °C) exceed their data (to 245 and 280 °C).
 
 Vanden Bussche and Froment set two methanol reactors against the usual multibed adiabatic one: multitubular reactors
 "provide quasi isothermal conditions, yielding higher conversions" (p. 729), and in their reversed-flow reactor "the
@@ -43,11 +42,17 @@ the printed interval of one rate constant) beat the isothermal tube, the smalles
 
 - **The rate law sets the size of the gain.** With the 1990 constants of Graaf's group it is 0.0031 <!-- claim: r5_g90_Delta -->, and it exceeds 5e-4
   over NTU 4.1 <!-- claim: r5_g90_NTU_lo --> to 84 <!-- claim: r5_g90_NTU_hi -->. With the CO2-route rate law of page C2.5 it is 0.00075 <!-- claim: r5_vbf_Delta -->, and it exceeds 5e-4 only
-  between NTU 8.0 <!-- claim: r5_vbf_NTU_lo --> and 55 <!-- claim: r5_vbf_NTU_hi -->.
-- **The chosen cooling is nearly the best one.** With U = 600 instead of 200 W/(m2 K) the hot spot is 15.0 <!-- claim: r3_U600_rise --> K above the
+  between NTU 8.0 <!-- claim: r5_vbf_NTU_lo --> and 55 <!-- claim: r5_vbf_NTU_hi -->. With that rate law the hot spot is
+  285 <!-- claim: r5_vbf_T_max_C --> °C, above the 280 °C and the 51 bar at which its data end (J. Catal. 161, p. 1), so that gain is an
+  extrapolation too. Equilibrium, heats, feed and catalyst are the same in all three, the best coolant temperature is not: each rate law
+  has its own, and at the best value of the one the tube of the other falls behind its isothermal tube.
+- **With Graaf's rate law the chosen cooling is nearly the best one** for a feed that enters at the coolant temperature (the gain
+  at the chosen tube, 0.00276 <!-- claim: r4_Delta_design -->, against 0.00277 <!-- claim: r4_Delta_peak --> at the best cooling). The page does
+  not compute the best cooling for the other rate laws or feeds. With U = 600 instead of 200 W/(m2 K) the hot spot is 15.0 <!-- claim: r3_U600_rise --> K above the
   coolant and the gain is 0.0013 <!-- claim: r3_U600_Delta -->.
-- **The coolant temperature must be near its best value.** With the coolant 10 K lower the chosen tube falls behind the best
-  isothermal tube (difference -0.0055 <!-- claim: r3_Delta_10K_low -->); 10 K higher it is still ahead (0.0012 <!-- claim: r3_Delta_10K_high -->).
+- **The coolant temperature must be near its best value.** With Graaf's rate law and the coolant 10 K lower the chosen tube falls behind
+  the best isothermal tube (difference -0.0055 <!-- claim: r3_Delta_10K_low -->); 10 K higher it is still ahead (0.0012 <!-- claim: r3_Delta_10K_high -->).
+  With the rate law of page C2.5 it falls behind on both sides (-0.0010 <!-- claim: r5_vbf_Delta_10K_low --> and -0.0009 <!-- claim: r5_vbf_Delta_10K_high -->).
 - **What the printed feed allows:** the equilibrium of the Table 1 feed leaves exactly the computed MBAR exit fraction
   at 549.41 <!-- claim: r1_Teq_MBAR --> K, and one adiabatic bed fed at the Table 1 temperature ends, in the long-tube limit, at its adiabatic
   equilibrium, 578.58 <!-- claim: r1_T_ad_eq --> K with the chosen heat capacity, where the methanol fraction is
@@ -64,9 +69,10 @@ the printed interval of one rate constant) beat the isothermal tube, the smalles
 The tube, its cooling, the bulk density, the molar heat capacity of the feed and the inert are this page's choices. Published
 designs exist: Nestler et al. (Chem. Eng. J. 394 (2020) 124881, Table 1) print the dimensions and temperatures of a
 steam-cooled methanol tube taken from other papers (0.038 m inside diameter, 7.022 m of catalyst, inlet 230 °C, coolant
-252 °C). They print no plant data, bulk density or value of the wall coefficient, and this page does not use their tube. A test
-against a plant would need a design with those values and measured temperatures. VB's MBAR, RFR and STAR results and the STAR's
-gain of "at least 5 percent" (abstract) cannot be rebuilt (model, catalyst, recycle fraction and phase times are not printed)
+252 °C). They print no plant data, bulk density or value of the wall coefficient, and this page does not use their tube. In their simulations of it (65 bar, COR 0.75, SN 2.0, a feed richer
+in CO2) the hot spots are 265 and 268 °C (p. 7) over the 252 °C coolant, 13 to 16 K above it, against 46.0 <!-- claim: r3_rise --> K in the tube of this
+page. A test against a plant would need a design with those values and measured temperatures. VB's MBAR, RFR and STAR results and the STAR's
+gain of "at least 5 percent" over the single reversed-flow reactor (abstract) cannot be rebuilt (model, catalyst, recycle fraction and phase times are not printed)
 and are only quoted. The hot zone and the pressure lie outside Graaf's fitted ranges (extrapolated kinetics). Graaf et al.
 observed intra-particle diffusion limitation above 245 °C and left those runs out (p. 3189), so the intrinsic rates used in the
 hot zone are an upper estimate.
@@ -84,13 +90,14 @@ fractions and the check values, each with a provenance sidecar), `meta.yaml`. `a
 
 - 2026-12-23: quoted two sentences of Vanden Bussche and Froment (p. 729 and p. 730) as if they bear on an isothermal against
   a cooled tube. Both compare with the multibed adiabatic reactor; the paper does not compare the two tubes.
-- 2026-12-23: said that no Lurgi tube design was available and that a published design was missing. Nestler et al. (2020),
-  Table 1, print the dimensions and temperatures of a steam-cooled methanol tube taken from other papers.
+- 2026-12-23: said that no Lurgi tube design was available and that a published design with plant data was missing. Nestler et al.
+  (2020), Table 1, print the dimensions and temperatures of a steam-cooled methanol tube taken from other papers; they print no plant data.
 - 2026-12-23: said that `CooledTube` "knows nothing of methanol" and takes any kinetics object. It is written for five species
   with CH3OH as the product, and the rate law must accept complex temperatures; the `Kinetics` class of page C2.5 does not.
 - 2026-12-23: the title asked whether the quasi-isothermal tube is the best tube. The page compares an exactly isothermal tube
   with a cooled one, and the quasi-isothermal reactor of Vanden Bussche and Froment is itself a multitubular reactor.
 - 2026-12-23: called the question what the page adds to the papers. That the best temperature of a reversible exothermic
   reaction falls as the conversion rises is textbook knowledge (Levenspiel, 1999, p. 220); the page adds the size of the gain.
-- 2026-12-23: called the chosen tube "Lurgi-like". Its cooling was chosen on this page and lies close to the best one for the
-  feed, so its gain is nearly the largest that any cooling gives.
+- 2026-12-23: called the chosen tube "Lurgi-like". Its tube and cooling are the page's own choices, not a Lurgi design; with
+  Graaf's rate law and a feed entering at the coolant temperature that cooling lies close to the best one, and the page does not claim it
+  optimal otherwise.

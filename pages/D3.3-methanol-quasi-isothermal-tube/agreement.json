@@ -223,6 +223,22 @@
       "value": -0.0069249635623961315,
       "rtol": 0.0001
     },
+    "r5_vbf_T_max_C": {
+      "kind": "value",
+      "value": 284.8619230054526,
+      "rtol": 0.0001,
+      "unit": "degC"
+    },
+    "r5_vbf_Delta_10K_low": {
+      "kind": "value",
+      "value": -0.001024989739383549,
+      "rtol": 0.001
+    },
+    "r5_vbf_Delta_10K_high": {
+      "kind": "value",
+      "value": -0.00089367361622907,
+      "rtol": 0.001
+    },
     "r5_g90_Delta": {
       "kind": "value",
       "value": 0.0030520551052466796,
@@ -509,6 +525,15 @@
     "r3_Delta_10K_high": [
       "0.0012"
     ],
+    "r5_vbf_T_max_C": [
+      "285"
+    ],
+    "r5_vbf_Delta_10K_low": [
+      "-0.0010"
+    ],
+    "r5_vbf_Delta_10K_high": [
+      "-0.0009"
+    ],
     "r5_g90_Delta": [
       "0.0031"
     ],
@@ -735,6 +760,14 @@
     "r3_iso_10K_low": [
       "temperature offset 8 K instead of 10 K"
     ],
+    "r5_vbf_Delta_10K_low": [
+      "temperature offset 8 K instead of 10 K",
+      "C2.5 rate law without its water term over f_H2"
+    ],
+    "r5_vbf_Delta_10K_high": [
+      "temperature offset 8 K instead of 10 K",
+      "C2.5 rate law without its water term over f_H2"
+    ],
     "r5_g90_Delta": [
       "1990 constants with k_A3 of 1988"
     ],
@@ -746,6 +779,9 @@
     ],
     "r5_g90_NTU_hi": [
       "1990 constants with k_A3 of 1988"
+    ],
+    "r5_vbf_T_max_C": [
+      "C2.5 rate law without its water term over f_H2"
     ],
     "r5_vbf_Delta": [
       "C2.5 rate law without its water term over f_H2"

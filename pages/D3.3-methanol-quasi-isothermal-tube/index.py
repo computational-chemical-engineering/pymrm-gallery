@@ -26,12 +26,11 @@
 #
 # **Catalog ID:** `D3.3` · **Structures:** `S2` (a steady wall-cooled plug-flow tube, one sparse finite-volume Newton system) · **Tier:** T1
 #
-# **At equal catalyst, a wall-cooled methanol tube whose temperature rises and then falls makes more methanol than the best isothermal
-# tube: 4 % more with the rate law of Graaf et al. (1988), 1 % more with that of Vanden Bussche and Froment.** This holds at the feed and 9.8 MPa of
-# Vanden Bussche and Froment (1996), at the best coolant temperature and with nearly the best cooling for Graaf's rate law; three times stronger cooling
-# halves that gain. That the best temperature falls with conversion is textbook knowledge; the page gives the size of the effect. Tube, cooling and
-# catalyst load are the page's own choices. The hot spot, 267 °C, lies above Graaf's fitted range, which ends
-# at 245 °C.
+# **At equal catalyst, a wall-cooled methanol tube with a temperature maximum makes more methanol than the best isothermal tube: 4 % more with the rate
+# law of Graaf et al. (1988), 1 % more with that of Vanden Bussche and Froment.** This holds at the feed and 9.8 MPa of Vanden Bussche and Froment (1996),
+# the feed entering at the coolant temperature, set at its best value; 10 K colder, it falls behind the isothermal tube. Tube, cooling and catalyst load
+# are chosen here. The best temperature falling with conversion is textbook knowledge; the page gives the size. Both rate laws are extrapolated: the
+# pressure and the hot spot (267 and 285 °C) exceed their data (to 245 and 280 °C).
 #
 # Vanden Bussche and Froment set two methanol reactors against the usual multibed adiabatic one: multitubular reactors "provide quasi isothermal
 # conditions, yielding higher conversions" (p. 729), and in their reversed-flow reactor "the temperature decrease towards the reactor exit allows for a
@@ -149,7 +148,9 @@ NU, SPECIES = C24.NU, C24.SPECIES
 #
 # **Published tube designs exist.** Nestler et al. (2020), Table 1 (p. 3), print the dimensions and temperatures of a steam-cooled methanol tube taken
 # from other papers (0.038 m inside diameter, 7.022 m of catalyst, inlet 230 °C, coolant 252 °C). They print no plant data, bulk density or value of the
-# wall coefficient, and this page does not use their tube. A test against a plant would need a design with those values and measured temperatures.
+# wall coefficient, and this page does not use their tube. In their simulations of it (65 bar, COR 0.75, SN 2.0, a feed richer in CO$_2$, p. 6) the hot
+# spots are 265 and 268 °C (p. 7) over the 252 °C coolant, 13 to 16 K above it; the rise of this page's tube is computed in R3 below. A test against a plant
+# would need a design with those values and measured temperatures.
 #
 # **What this page chooses** (each labelled CHOSEN below, with why): the inert's molar mass, the bulk density, the tube, the wall coefficient,
 # the molar heat capacity of the feed, the inlet temperature, the coolant window and the verdict threshold. With these the Table 1 vessel fixes the catalyst
@@ -639,17 +640,39 @@ def part_u3(factor=3.0, cfg=BASE):
     return {"r3_U600_rise": rich(lv, "T_max") - rich(lv, "T"), "r3_U600_Delta": y - y_iso, "r3_U600_more_pct": more_pct(y, y_iso)}
 
 
-def part_offset(d=10.0):
+def part_offset(d=10.0, cfg=BASE, ns=NS_RICH, tag="r3"):
     """The chosen tube with its coolant ``d`` K below and above the best one, and the isothermal tube ``d`` K below its
-    best temperature: outlet methanol minus that of the best isothermal tube."""
+    best temperature: outlet methanol minus that of the best isothermal tube. Keys ``<tag>_Delta_10K_low`` and ``_high``."""
     lv = []
-    for n in NS_RICH:
-        i, c = best(n, iso=True), best(n)
-        ti, tc = make_tube(n, iso=True), make_tube(n)
+    for n in ns:
+        i, c = best(n, iso=True, cfg=cfg), best(n, cfg=cfg)
+        ti, tc = make_tube(n, iso=True, cfg=cfg), make_tube(n, cfg=cfg)
         ti.solve_at(WINDOW[0]), tc.solve_at(WINDOW[0])
         lv.append({"lo": tc.solve_at(c["T"] - d).y_out() - i["y"], "hi": tc.solve_at(c["T"] + d).y_out() - i["y"],
                    "iso": ti.solve_at(i["T"] - d).y_out() - i["y"]})
-    return {"r3_Delta_10K_low": rich(lv, "lo"), "r3_Delta_10K_high": rich(lv, "hi"), "r3_iso_10K_low": rich(lv, "iso")}
+    out = {f"{tag}_Delta_10K_low": rich(lv, "lo"), f"{tag}_Delta_10K_high": rich(lv, "hi")}
+    if tag == "r3":
+        out["r3_iso_10K_low"] = rich(lv, "iso")
+    return out
+
+
+def part_hot(cfg, ns=NS_LAW, tag="r5_vbf"):
+    """The hot spot (deg C) of the chosen tube at its best coolant temperature, for the rate law of ``cfg``."""
+    lv = [best(n, cfg=cfg, profile=True) for n in ns]
+    return {f"{tag}_T_max_C": rich(lv, "T_max") - 273.15, "_Tc": rich(lv, "T")}
+
+
+def part_cross(ns=NS_LAW):
+    """Each rate law's tube at the best coolant temperature of the other: outlet methanol minus that of its own best isothermal tube."""
+    cv, out = cfg_vbf(), {}
+    for key, cfg, other in (("graaf_at_vbf", BASE, cv), ("vbf_at_graaf", cv, BASE)):
+        lv = []
+        for n in ns:
+            t = make_tube(n, cfg=cfg)
+            t.solve_at(WINDOW[0])
+            lv.append({"d": t.solve_at(best(n, cfg=other)["T"]).y_out() - best(n, iso=True, cfg=cfg)["y"]})
+        out[key] = rich(lv, "d")
+    return out
 
 
 def part_law(tag, cfg=None, levels=None, ns=NS_LAW):
@@ -805,6 +828,7 @@ jobs2 = {
     "brk_dh0b": lambda: part_r4_design(cfg_of(dH=DH0B)), "brk_dh0b_r3": lambda: part_r3(cfg_of(dH=DH0B)),
     "brk_p98": lambda: part_r2(cfg_of(p=P_BAR / 10.0)), "brk_a64": lambda: part_r3(a=64.0),
     "brk_dh0": lambda: part_r4_design(cfg_of(dH=np.zeros(3))),
+    "vbf_hot": lambda: part_hot(cfg_vbf()), "vbf_off": lambda: part_offset(cfg=cfg_vbf(), ns=NS_LAW, tag="r5_vbf"), "cross": part_cross,
 }
 with np.errstate(all="ignore"):
     B2 = dict(zip(jobs2, D.pmap(list(jobs2.values()))))
@@ -945,14 +969,15 @@ say("The chosen tube (0.040 m, U = 200 W/(m$^2$ K), NTU <<ntu:.3f>>) fed at its 
     "with <<y:.6f>> methanol at the exit. Its temperature rises to a hot spot of <<tm:.3f>> K at $\\tau$ = <<tt:.3f>> kg s/mol, <<rise:.2f>> K above the coolant "
     "and <<over:.1f>> K above the top of Graaf's fitted range, so the hot zone runs on extrapolated kinetics "
     "(and on intrinsic rates, where Graaf et al. observed intra-particle diffusion limitation, p. 3189), and falls back to <<to:.3f>> K at the exit, where the "
-    "methanol reaches an approach of <<ap:.4f>> to the equilibrium at the exit temperature. The hot spot, <<tmc:.0f>> °C, lies inside the operating window of 220 to 280 °C that "
+    "methanol reaches an approach of <<ap:.4f>> to the equilibrium at the exit temperature. With this rate law the hot spot, <<tmc:.0f>> °C, lies inside the operating window of 220 to 280 °C that "
     "Nestler et al. (2020, p. 3) give for methanol synthesis, with fast catalyst deactivation above 300 °C.\n\n"
-    "The chosen wall coefficient lies close to the best cooling for this feed (R4), so its gain is nearly the largest one. With U = 600 W/(m$^2$ K) the "
+    "With Graaf's rate law and the feed at the coolant temperature, the chosen wall coefficient lies close to the best one (R4). With U = 600 W/(m$^2$ K) the "
     "hot spot is <<ur:.1f>> K above the coolant and the gain is <<ud:.4f>> in methanol fraction, <<um:.1f>> % more methanol formed.\n\n"
-    "The gain holds near the best coolant temperature only. With the coolant 10 K lower the chosen tube gives <<ol:.4f>> less than the best isothermal "
-    "tube; 10 K higher it still gives <<oh:.4f>> more. An isothermal tube run 10 K below its own best temperature loses <<oi:.4f>>.",
+    "The gain holds near the best coolant temperature only. With Graaf's rate law and the coolant 10 K lower the chosen tube gives <<ol:.4f>> less than the best isothermal "
+    "tube; 10 K higher it still gives <<oh:.4f>> more. With the rate law of page C2.5 (R4 below) the chosen tube falls behind on both sides, by <<vl:.4f>> and <<vh:.4f>>. An isothermal tube run 10 K below its own best temperature loses <<oi:.4f>>.",
     tmc=R3["r3_T_max_C"], ur=U3["r3_U600_rise"], ud=U3["r3_U600_Delta"], um=U3["r3_U600_more_pct"],
     ol=-OFF["r3_Delta_10K_low"], oh=OFF["r3_Delta_10K_high"], oi=-OFF["r3_iso_10K_low"],
+    vl=-B2["vbf_off"]["r5_vbf_Delta_10K_low"], vh=-B2["vbf_off"]["r5_vbf_Delta_10K_high"],
     ntu=NTU_D, tc=R3["r3_Tc_star"], ins="inside" if T_GRAAF[0] < R3["r3_Tc_star"] < T_GRAAF[1] else "outside", y=R3["r3_y_star"], tm=R3["r3_T_max"], tt=R3["r3_tau_max"], rise=R3["r3_rise"], over=R3["r3_T_max"] - T_GRAAF[1],
     to=R3["r3_T_out"], ap=R3["r3_approach"])
 
@@ -997,9 +1022,13 @@ VBF = part_law("vbf", levels=[RES[("vbf", n)] for n in NS_LAW])
 say("The gain depends on the rate law. With the constants that Graaf's group published in 1990 (Nestler et al., 2020, Table 6) the chosen tube gains "
     "<<gd:.5f>> (<<gm:.1f>> % more methanol formed), and it exceeds 5e-4 from NTU <<gl:.2f>> to <<gh:.1f>>. With the CO$_2$-route rate law of Vanden Bussche "
     "and Froment (J. Catal. 161, 1996; page C2.5) it gains <<vd:.5f>> (<<vm:.1f>> %), and it exceeds 5e-4 only between NTU <<vl:.2f>> and <<vh:.1f>>. "
-    "Equilibrium, heats, feed and catalyst are the same in all three.",
+    "With the rate law of page C2.5 the hot spot is <<vhot:.0f>> °C, above the 280 °C and the 51 bar at which its data end (J. Catal. 161, p. 1), so that gain is an "
+    "extrapolation too. Equilibrium, heats, feed and catalyst are the same in all three; the best coolant temperature is not: it is <<tcg:.1f>> K with Graaf's constants "
+    "of 1988 and <<tcv:.1f>> K with the rate law of page C2.5. At the best coolant temperature of the other rate law, the tube gives, against its own best isothermal tube, <<xg:+.4f>> with Graaf's constants (at <<tcv:.1f>> K) "
+    "and <<xv:+.4f>> with the rate law of page C2.5 (at <<tcg:.1f>> K).",
     gd=G90["r5_g90_Delta"], gm=G90["r5_g90_more_pct"], gl=G90["r5_g90_NTU_lo"], gh=G90["r5_g90_NTU_hi"],
-    vd=VBF["r5_vbf_Delta"], vm=VBF["r5_vbf_more_pct"], vl=VBF["r5_vbf_NTU_lo"], vh=VBF["r5_vbf_NTU_hi"])
+    vd=VBF["r5_vbf_Delta"], vm=VBF["r5_vbf_more_pct"], vl=VBF["r5_vbf_NTU_lo"], vh=VBF["r5_vbf_NTU_hi"],
+    vhot=B2["vbf_hot"]["r5_vbf_T_max_C"], tcg=R3["r3_Tc_star"], tcv=B2["vbf_hot"]["_Tc"], xg=B2["cross"]["graaf_at_vbf"], xv=B2["cross"]["vbf_at_graaf"])
 
 # %% [markdown]
 # ## Validation
@@ -1040,7 +1069,7 @@ print(f"V8 optimum: root of the exact derivative against bounded maximisation, s
 # Claims: every number the page states, with how it is checked. Temperatures to 1e-7 relative (about 0.05 mK), fractions to 1e-6,
 # roots of the R4 scan to 1e-4 (the undefected 500-cell values used by the break rows pass at that tolerance, printed below).
 CL = {}
-CL.update(U3); CL.update(OFF); CL.update(G90); CL.update(VBF)
+CL.update(U3); CL.update(OFF); CL.update(B2["vbf_hot"]); CL.update(B2["vbf_off"]); CL.update(G90); CL.update(VBF)
 CL.update(R1); CL.update(R2); CL.update(TM); CL.update(R3); CL.update(R4D); CL.update(R4R); CL.update(COR); CL.update(PRE)
 CL.update(VAL); CL.update(V5P); CL.update(CMP); CL.update(V7P); CL.update(V8T); CL.update(R4O)
 for k_ in ("r1_dH_A", "r1_dH_B", "r1_dH_C"):
@@ -1066,6 +1095,9 @@ claims.value("r4_margin_design", CL["r4_margin_design"], rtol=1e-4)
 claims.value("r4_more_pct", CL["r4_more_pct"], rtol=1e-4, unit="%")
 for k_ in ("r3_U600_rise", "r3_U600_Delta", "r3_U600_more_pct", "r3_Delta_10K_low", "r3_Delta_10K_high", "r3_iso_10K_low"):
     claims.value(k_, CL[k_], rtol=1e-4)
+claims.value("r5_vbf_T_max_C", CL["r5_vbf_T_max_C"], rtol=1e-4, unit="degC")
+for k_ in ("Delta_10K_low", "Delta_10K_high"):
+    claims.value("r5_vbf_" + k_, CL["r5_vbf_" + k_], rtol=1e-3)
 for k_ in ("Delta", "more_pct", "NTU_lo", "NTU_hi"):
     claims.value("r5_g90_" + k_, CL["r5_g90_" + k_], rtol=1e-4)
     claims.value("r5_vbf_" + k_, CL["r5_vbf_" + k_], rtol=1e-4)
@@ -1116,9 +1148,10 @@ DEFECTS = [
     ("minimum catalyst for the plant's 5.1 mol% instead of 5.0", [lambda: part_taumin(y_t=float(PRS["plant_p730"]) / 100.0)]),
     ("wall coefficient times 3.84 (a = 64 W/(kg K))", [lambda: B2["brk_a64"]]),
     ("wall coefficient 700 instead of 600 W/(m2 K)", [lambda: part_u3(factor=3.5)]),
-    ("temperature offset 8 K instead of 10 K", [lambda: part_offset(d=8.0)]),
+    ("temperature offset 8 K instead of 10 K", [lambda: part_offset(d=8.0), lambda: part_offset(d=8.0, cfg=cfg_vbf(), ns=(125, 250), tag="r5_vbf")]),
     ("1990 constants with k_A3 of 1988", [lambda: part_law("g90", cfg_of(kin=replace(kin, par=dict(GRAAF1990, k_A3=C24.GRAAF1988["k_A3"]))), ns=(125, 250))]),
-    ("C2.5 rate law without its water term over f_H2", [lambda: part_law("vbf", cfg_vbf(A_Kw=0.0), ns=(125, 250))]),
+    ("C2.5 rate law without its water term over f_H2", [lambda: part_law("vbf", cfg_vbf(A_Kw=0.0), ns=(125, 250)),
+                                                         lambda: part_hot(cfg_vbf(A_Kw=0.0), ns=(125, 250)), lambda: part_offset(cfg=cfg_vbf(A_Kw=0.0), ns=(125, 250), tag="r5_vbf")]),
     ("no heat of reaction (dH = 0)", [lambda: B2["brk_dh0"]]),
     ("design tube at NTU 1.5", [lambda: part_r4_design(ntu_d=NTU_WINDOW[0])]),
     ("no heat of reaction in every corner", [lambda: part_corners(dH=np.zeros(3))]),
@@ -1182,7 +1215,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 
 # %% [markdown]
 # **What the page does not claim.** A Lurgi reactor, a plant or a published design (the tube and its cooling are the page's own); that the chosen
-# tube is optimal (the optimal temperature progression is not computed; only that it beats the best isothermal tube at equal catalyst); VB's MBAR, RFR or STAR results or their gain of "at least 5 percent" (abstract; their model is not
+# tube is optimal (the optimal temperature progression is not computed; only that it beats the best isothermal tube at equal catalyst); VB's MBAR, RFR or STAR results or the STAR's gain of "at least 5 percent" over the single reversed-flow reactor (abstract; their model is not
 # printed; the page quotes them); that the ratio of the minimum isothermal catalyst to the chosen load measures VB's MBAR catalyst; that the hot zone is
 # inside Graaf's ranges (it lies above 518.15 K, and 98 bar lies above Graaf's 50 bar, as in VB's own use); that intrinsic rates hold in industrial
 # pellets; fugacity effects (ideal gas); a rule beyond these conditions (that an isothermal tube is never best); anything about reversed flow beyond VB's
@@ -1240,7 +1273,7 @@ SAYS = {
     "r4_Delta_peak": ["0.00277"], "r4_NTU_even": ["3.821"], "r3_Tc_star": ["494.58"], "r3_T_max": ["540.56"], "r3_rise": ["46.0"],
     "r2_T_iso_star": ["508.19"], "r2_y_iso_star": ["0.06848"], "r3_y_star": ["0.07125"], "r2_tau_min_ratio": ["0.165"], "r4_corners_beats": ["8"],
     "r4_more_pct": ["4", "3.9"], "r5_vbf_more_pct": ["1", "1.2"], "r3_T_max_C": ["267"], "r3_U600_rise": ["15.0"], "r3_U600_Delta": ["0.0013"],
-    "r3_U600_more_pct": ["1.9"], "r3_Delta_10K_low": ["-0.0055"], "r3_Delta_10K_high": ["0.0012"], "r5_g90_Delta": ["0.0031"],
+    "r3_U600_more_pct": ["1.9"], "r3_Delta_10K_low": ["-0.0055"], "r3_Delta_10K_high": ["0.0012"], "r5_vbf_T_max_C": ["285"], "r5_vbf_Delta_10K_low": ["-0.0010"], "r5_vbf_Delta_10K_high": ["-0.0009"], "r5_g90_Delta": ["0.0031"],
     "r5_g90_NTU_lo": ["4.1"], "r5_g90_NTU_hi": ["84"], "r5_vbf_Delta": ["0.00075"], "r5_vbf_NTU_lo": ["8.0"], "r5_vbf_NTU_hi": ["55"],
     "r4_corner_min_margin": ["0.00180"], "v5_orders_inside": [str(CL["v5_orders_inside"])], "r1_Teq_MBAR": ["549.41"], "r1_T_ad_eq": ["578.58"],
     "r1_y_ad_eq": ["0.03246"], "r2_T_opt_tau_min": ["541.60"], "v5_orders_total": ["20"],

@@ -37,7 +37,7 @@ reference_kinetics:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py]
-runtime_seconds: 220
+runtime_seconds: 305  # measured 2026-12-23, notebook execution on 6 cores (12 worker processes)
 datasets:
   - vandenbussche-1996-table1.csv
   - vandenbussche-1996-printed.csv
@@ -60,5 +60,5 @@ agreement: >
 
 caveats: >
   The tube, its cooling, the bulk density, the molar heat capacity of the feed and the inert are the page's choices on VB's Table 1.
-  The tube and its cooling are not a published design. The hot zone (540.56 <!-- claim: r3_T_max --> K) and 98 bar lie outside Graaf's fitted ranges: extrapolated kinetics. Graaf et al.
+  The tube and its cooling are not a published design. With the rate law of page C2.5 the hot spot is 285 <!-- claim: r5_vbf_T_max_C --> °C, above the 280 °C at which its data end, so that gain is extrapolated too. The hot zone (540.56 <!-- claim: r3_T_max --> K) and 98 bar lie outside Graaf's fitted ranges: extrapolated kinetics. Graaf et al.
   observed intra-particle diffusion limitation above 245 °C (p. 3189), so the intrinsic rates (activity 1) used there are an upper estimate. Ideal gas, constant heats and heat capacity.
