@@ -608,34 +608,39 @@ models:
     slug: wen-yu-minimum-fluidisation
     title: "Wen and Yu's minimum fluidisation velocity: where 33.7 and 0.0408 come from, and what they cost"
     description: >
-      The one-line estimate of u_mf that everyone uses, taken apart. Substituting
+      The widely used one-line estimate of u_mf, taken apart. For small spheres it
+      acts as the Ergun equation at a bed voidage of 0.383, so by that equation it is too
+      low when the bed is looser than that. Substituting
       the paper's two voidage-group approximations into the Ergun force balance
-      recovers its printed 33.7 and 0.0408 to -0.08 % and +0.04 %, which fixes from
-      the outside which friction law it encodes - a thing the communication does
-      not state, since it prints neither the Ergun equation nor the derivation.
+      recovers its printed 33.7 and 0.0408 to -0.08 % and +0.04 %. The communication
+      names Ergun's equation but prints neither its constants nor the derivation;
+      the recovery fits Ergun's 150 and 1.75 and rules out 180 or 154.
       Solved simultaneously, those two approximations pin the effective particle
       down uniquely: sphericity 0.669 at a voidage of 0.474, which is not a sphere;
-      forced onto a sphere they contradict each other by 8 %, and the branch that
-      survives into the viscous term sits at 0.383, below the paper's own stated
-      voidage floor. The cost against the unapproximated balance depends on the
+      forced onto a sphere they contradict each other by 8 %, and the one that sets
+      the viscous term demands 0.383, just below the lowest of the three averages the
+      paper gives for spheres (0.386, 0.40, 0.42). The cost against the unapproximated balance depends on the
       voidage: at 0.42 it is 28.9 % low in the viscous limit and 1.8 % low in the
-      turbulent one, but at 0.385 the turbulent end is the worse one. Like for
-      like at 0.42, that voidage cost outweighs the uncertainty in Ergun's own
-      constants (A1.1's refit of them) by 22.7x in the viscous limit and 1.17x in
-      the turbulent one. Tested against 21 minimum fluidisation velocities Geldart
+      turbulent one, but at 0.386 the turbulent end is the worse one. At 0.42 that
+      voidage cost is larger in the viscous limit than the effect of any of five
+      refits of Ergun's constants (0.7 to 11 %, the upper end from the fit without a weight); in the turbulent limit the two are
+      of the same size (1.8 % against 0.6 to 4.4 %). Tested against 21 minimum fluidisation velocities Geldart
       measured seven years later and the authors never saw, it is biased -17.4 %
       with a 38.1 % rms about zero against their claimed 34 % - though a standard
       deviation about the mean, which the paper never defines either way, gives
       33.9 % and matches them. On the eight spherical cuts it is low on every row,
-      by 25.2 % on average and by anything from 5.5 % to 54.5 % row by row. The
-      page also reports the contrary evidence: the same balance is unbiased at
+      by 25.2 % on average, from 54.5 % for the finest to 5.5 % for the coarsest. The
+      rms there is 29.0 %, within the 34.1 % the paper prints for its 55 spherical
+      points, and the mean deviation of 25.2 % equals the +-25 % it gives over all 284 points; what these rows add
+      is that all eight are low. The page also reports the contrary evidence: the same balance is unbiased at
       those powders' own inverted voidage only because that inversion is a change
-      of variables on the same measurement, and at the bed voidage Geldart himself
-      reports - 0.444 with no inference at all on two rows where he prints
-      U_MB = U_0 and H_MB/H_0 = 1.000 - it is +58 % biased, worse than the
-      correlation it is being used to judge. Which reading is right is left open,
+      of variables on the same measurement, and at the voidage at minimum
+      fluidisation that follows from Geldart's own columns (0.44 to 0.50) it is
+      +42 % biased, and +47 and +61 % on the two rows where he prints U_MB = U_0 and
+      no conversion is needed: worse than the correlation it is being used to judge. Which reading is right is left open,
       as is the sphericity the headline rides on: phi_s = 1 comes from six words
-      of Geldart's prose, and 0.864 would erase the bias entirely.
+      of Geldart's prose, and, if his microscope sizes are true surface/volume
+      diameters, 0.864 would erase the bias.
     section: A
     status: published
     page: pages/A1.6-wen-yu-minimum-fluidisation/
