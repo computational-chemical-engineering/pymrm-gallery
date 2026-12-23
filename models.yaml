@@ -8904,7 +8904,8 @@ models:
       as three coupled temperature fields under one uniform cell voltage. With an ohmic law read from the paper's
       cross-flow maps, the rebuilt cell gives at 300 mA/cm2 the voltage order of the paper's table (counter-, cross-,
       co-flow) and the most even current in co-flow for all 14 tested combinations of the inputs that the paper does
-      not print; the co- and counter-flow rows agree within the page's windows for only 4 of them. Freezing the
+      not print; the co- and counter-flow rows agree within 5 mV, 5 °C and
+      10 % of the current spread for only 4 of them. Freezing the
       temperature dependence of the three resistances (their Arrhenius factors) at 900 to 1000 degC removes the
       counter-flow lead of 23.6 mV; at 1061 degC, the highest solid temperature in the table, 3.0 mV of it is left.
     section: J

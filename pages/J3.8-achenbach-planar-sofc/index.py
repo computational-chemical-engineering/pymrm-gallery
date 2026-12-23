@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
-# description: "Achenbach's adiabatic planar solid oxide fuel cell with methane reforming, rebuilt as three coupled temperature fields under one voltage. With an ohmic law read from the paper's cross-flow maps, the rebuilt cell gives at 300 mA/cm² the voltage order of the paper's table and the most even current in co-flow for all 14 tested combinations of the inputs that the paper does not print; the co- and counter-flow rows agree within the page's windows for only 4 of them."
+# description: "Achenbach's adiabatic planar solid oxide fuel cell with methane reforming, rebuilt as three coupled temperature fields under one voltage. With an ohmic law read from the paper's cross-flow maps, the rebuilt cell gives at 300 mA/cm² the voltage order of the paper's table and the most even current in co-flow for all 14 tested combinations of the inputs that the paper does not print; the co- and counter-flow rows agree within 5 mV, 5 °C and 10 % of the current spread for only 4 of them."
 # categories: [sec:J, struct:S6, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -27,14 +27,15 @@
 # **Catalog ID:** `J3.8` · **Structures:** `S6`, `S7`, `S10` · **Tier:** T1
 #
 # Achenbach simulates a planar solid oxide fuel cell that reforms methane inside its fuel channel, and compares
-# three arrangements of the fuel and air streams at 300 mA/cm². The paper prints its rate laws and a table of
-# results, but no ohmic resistance, no heat transfer coefficients of the channels and no effective in-plane
-# conductivity, so the table cannot be recomputed from the paper alone. **With an ohmic law read from the
-# paper's cross-flow maps, the rebuilt cell gives the voltage order of the table (counter-, cross-, co-flow) and
-# the most even current in co-flow for all 14 tested combinations of the missing inputs.** The co- and
-# counter-flow rows agree within 5 mV, 5 °C and 10 % of the current spread for only 4 <!-- claim: s_inside -->
-# of them. With the page's base inputs the printed largest temperature gradients of co- and counter-flow are not
-# met.
+# three arrangements of the fuel and air streams (air across, along or against the fuel) at 300 mA/cm². The
+# paper prints its rate laws and a table of results, but no ohmic resistance, no heat transfer coefficients of
+# the channels and no effective in-plane conductivity, so the table cannot be recomputed from the paper alone.
+# **With an ohmic law read from the paper's cross-flow maps, the rebuilt cell gives the voltage order of the
+# table (counter-, cross-, co-flow) and the most even current in co-flow for all 14 tested combinations of the
+# other missing inputs (heat transfer coefficients, in-plane conduction, and the area on which the reforming
+# rate acts).** The co- and counter-flow rows agree within 5 mV, 5 °C and 10 % of the current spread for only 4
+# <!-- claim: s_inside --> of them. With the page's base inputs the printed largest temperature gradients of co-
+# and counter-flow are not met.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -302,7 +303,7 @@ say("**The paper never prints the ohmic resistance of its cell. Under Eqs. 9 to 
     "number set on the cross-flow row, the page computes co- and counter-flow without directly fitting either row. At the base inputs they agree "
     "with Table 2 within <<u:.1f>> mV, <<t:.1f>> °C (solid extremes and air outlet) and <<j:.1f>> % (current spread). Over the <<n>> combinations "
     "of the unprinted inputs all windows of these two rows hold together in <<k>>. At 300 mA/cm² the voltage order is counter-, cross-, co-flow in all <<n>>, and co-flow has "
-    "the most even current.** In the paper's Fig. 7 (p. 344), where the air flow changes with the load, co-flow lies above cross-flow at the highest loads; the page does not treat that range.",
+    "the most even current.** In the paper's Fig. 7 (p. 344), where the air flow changes with the load, co-flow lies above cross-flow beyond about 900 mA/cm². The rebuilt cell does not give this change of order at 1000 mA/cm² (run at the fuel utilisation and the air temperature rise of that figure, on two grids).",
     R=B["c5_Ro"], E=B["c5_Eo"], rms=B["c5_rms"], u=_uw, t=_tw, j=_jw, n=len(B["scan"]), k=B["s_inside"])
 say("The ohmic law, the conduction number and the area factor were set on the cross-flow case; the other inputs were chosen with all of Table 2 in view. "
     "A constant resistance is closer on co-flow voltage, current spread and isotherms (<<ku:+.1f>> mV, <<kj:+.1f>> %, <<ki:.1f>> °C rms) and misses the counter-flow voltage by <<kc:.1f>> mV. "
@@ -761,9 +762,12 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # ## Reuse
 #
 # - **Another flow arrangement:** `solve_cell(th, cfg, flow, nx, ny, n_frame)` with `flow` one of `"cross"`, `"co"`, `"counter"`; the streams, the load,
-#   the kinetics and the heat transfer numbers are fields of `Config`.
-# - **Another size:** the cell is square. Set `Config.side` (active area) and `Config.frame_width`, both in m, and scale `n_fuel` and `n_air` with
-#   the active area to keep the utilisation and the air ratio. With twice both lengths, four times both flows and four times $\ell$ the voltages stay the same.
+#   the kinetics and the heat transfer numbers are fields of `Config`. The ohmic law was read at 300 mA/cm²; at 1000 mA/cm² the cell does not give the voltage
+#   order of the paper's Fig. 7.
+# - **Another size:** the cell is square. Make the case with `replace(M.BASE, side=..., frame_width=..., n_fuel=..., n_air=...)` (m and mol/s), with both flows scaled
+#   with the active area to keep the utilisation and the air ratio. Keep `ld` for a cell of the same build: it is conductivity times thickness. At twice the side and frame
+#   width the solid temperatures then spread further in all three flows. Scaling `ld` with the area as well returns the voltages of the base case, which is a check and
+#   not a larger cell of the same build.
 # - **A gas without carbon** (hydrogen and steam only) stops with "Non-finite residual: at the initial guess". With 0.1 % carbon dioxide in the gas it solves.
 # - **Replace the ohmic law first.** `R_ohmic` uses an Arrhenius fit to resistance estimates from the paper's maps. For a real cell use the measured resistance of its layers.
 # - **Choose the thermal inputs with care.** At 300 mA/cm² counter-flow has the highest voltage in every scan case, and the temperature extremes vary with the chosen inputs. They

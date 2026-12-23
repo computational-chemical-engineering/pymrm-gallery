@@ -67,4 +67,4 @@ caveats: >
   the ceramic design without saying that it holds in the plane; times the cell pitch this is twice the page's value and puts the cross-flow minimum at 875 degC, against 823. The ohmic law and the area
   factor are fitted to estimates from its figures, one conduction number is set on its cross-flow row, and the rest is CHOSEN.
   The co- and counter-flow rows were known while the inputs were chosen, so their agreement at the base inputs shows
-  consistency. The reference results taken from the paper are simulated. The paper gives no comparison with a measured cell. Only 300 mA/cm2 is treated.
+  consistency. The reference results taken from the paper are simulated. The paper gives no comparison with a measured cell. The page's results are for 300 mA/cm2; at 1000 mA/cm2 the rebuilt cell does not give the voltage order of the paper's Fig. 7.
