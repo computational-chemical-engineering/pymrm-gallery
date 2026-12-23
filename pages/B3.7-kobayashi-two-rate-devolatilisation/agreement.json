@@ -110,6 +110,36 @@
       "value": 25.849385099133187,
       "rtol": 0.001
     },
+    "c5_time80_min_ms": {
+      "kind": "value",
+      "value": 4.749314720409024,
+      "rtol": 0.001
+    },
+    "c5_time80_max_ms": {
+      "kind": "value",
+      "value": 41.60298039165406,
+      "rtol": 0.001
+    },
+    "c5_time90_min_ms": {
+      "kind": "value",
+      "value": 6.794733237402081,
+      "rtol": 0.001
+    },
+    "c5_time90_max_ms": {
+      "kind": "value",
+      "value": 59.52040879232649,
+      "rtol": 0.001
+    },
+    "c5_time95_min_ms": {
+      "kind": "value",
+      "value": 8.840151754395135,
+      "rtol": 0.001
+    },
+    "c5_time95_max_ms": {
+      "kind": "value",
+      "value": 77.4378371929989,
+      "rtol": 0.001
+    },
     "c6_same_min": {
       "kind": "bound",
       "value": 0.9129001557334163,
@@ -239,6 +269,11 @@
       "kind": "value",
       "value": 0.7813249920932216,
       "rtol": 0.001
+    },
+    "c10_range": {
+      "kind": "value",
+      "value": 0.07845644630551618,
+      "rtol": 0.02
     },
     "c11_fast_spread": {
       "kind": "bound",
@@ -521,6 +556,21 @@
       "value": 0.4988860424578889,
       "rtol": 0.004
     },
+    "c12_fig2_ratio_a0": {
+      "kind": "value",
+      "value": 1.8101377599832558,
+      "rtol": 0.003
+    },
+    "c12_fig2_ratio_a1": {
+      "kind": "value",
+      "value": 1.4343601686017553,
+      "rtol": 0.003
+    },
+    "c12_fig2_ratio_a2": {
+      "kind": "value",
+      "value": 1.1649158624859488,
+      "rtol": 0.003
+    },
     "c12_fig2_ratio_a3": {
       "kind": "value",
       "value": 0.9833633386182796,
@@ -544,6 +594,21 @@
     "c12_fig2_ratio_free": {
       "kind": "value",
       "value": 0.867692510414895,
+      "rtol": 0.003
+    },
+    "c12_ratio_a0": {
+      "kind": "value",
+      "value": 1.6537041137060386,
+      "rtol": 0.003
+    },
+    "c12_ratio_a1": {
+      "kind": "value",
+      "value": 1.272669658214793,
+      "rtol": 0.003
+    },
+    "c12_ratio_a2": {
+      "kind": "value",
+      "value": 1.0010373202492937,
       "rtol": 0.003
     },
     "r5_consec_a5_rms": {
@@ -595,6 +660,41 @@
       "kind": "value",
       "value": 0.6196670705267207,
       "rtol": 0.005
+    },
+    "r6_lignite_mid_min": {
+      "kind": "value",
+      "value": 0.1714405004355227,
+      "rtol": 0.01
+    },
+    "r6_lignite_mid_max": {
+      "kind": "value",
+      "value": 0.5186144182235964,
+      "rtol": 0.01
+    },
+    "r6_bituminous_mid_min": {
+      "kind": "value",
+      "value": 0.4086935280656818,
+      "rtol": 0.01
+    },
+    "r6_bituminous_mid_max": {
+      "kind": "value",
+      "value": 0.5063287057015259,
+      "rtol": 0.01
+    },
+    "r6_cond_fast_min": {
+      "kind": "value",
+      "value": 0.6178750031663156,
+      "rtol": 0.005
+    },
+    "r6_cond_fast_max": {
+      "kind": "value",
+      "value": 0.6349357113546177,
+      "rtol": 0.005
+    },
+    "r4_cond_ratio_bituminous": {
+      "kind": "value",
+      "value": 0.5894989776283398,
+      "rtol": 0.001
     },
     "r6_loss_fast_min": {
       "kind": "value",
@@ -807,6 +907,27 @@
     ],
     "c11_slow_spread": [
       "0.28"
+    ],
+    "c11_fast_spread": [
+      "0.02"
+    ],
+    "c10_range": [
+      "8 %"
+    ],
+    "r6_fast": [
+      "0.638"
+    ],
+    "c11_fast_min": [
+      "0.570"
+    ],
+    "c11_fast_max": [
+      "0.592"
+    ],
+    "r6_cond_fast_min": [
+      "0.618"
+    ],
+    "r6_cond_fast_max": [
+      "0.635"
     ]
   },
   "breaks": {
@@ -966,6 +1087,48 @@
       "curves read with B1 ten times larger",
       "reading: constant heating rate, then hold"
     ],
+    "c5_time80_min_ms": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
+    "c5_time80_max_ms": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
+    "c5_time90_min_ms": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
+    "c5_time90_max_ms": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
+    "c5_time95_min_ms": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
+    "c5_time95_max_ms": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
     "c6_same_min": [
       "bituminous 1260 K curve run at 1220 K"
     ],
@@ -1063,6 +1226,17 @@
     "r5_best_over_scatter": [
       "replicates within 30 ms instead of 1 ms"
     ],
+    "c12_ratio_a0": [
+      "coals and schemes exchanged in the comparisons",
+      "consecutive scheme with the caption constants"
+    ],
+    "c12_ratio_a1": [
+      "coals and schemes exchanged in the comparisons",
+      "consecutive scheme with the caption constants"
+    ],
+    "c12_ratio_a2": [
+      "consecutive scheme with the caption constants"
+    ],
     "r5_consec_a5_rms": [
       "bituminous coal alone where both are meant"
     ],
@@ -1084,6 +1258,10 @@
       "alpha1 changed without refitting the rates"
     ],
     "c10_ratio_min": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "c10_range": [
+      "alpha1 = 0.7 added to the refits",
       "alpha1 changed without refitting the rates"
     ],
     "c11_fast_spread": [
@@ -1219,6 +1397,18 @@
     "r6_bituminous_fast_max": [
       "coals and schemes exchanged in the comparisons"
     ],
+    "r6_lignite_mid_min": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_lignite_mid_max": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_bituminous_mid_min": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_bituminous_mid_max": [
+      "coals and schemes exchanged in the comparisons"
+    ],
     "fig2_consec_a3_1740": [
       "the two Fig. 2 symbols given each other's temperature"
     ],
@@ -1249,6 +1439,17 @@
     "fig2_compete_max_1510": [
       "the two Fig. 2 symbols given each other's temperature"
     ],
+    "c12_fig2_ratio_a0": [
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "c12_fig2_ratio_a1": [
+      "the two Fig. 2 symbols given each other's temperature",
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "c12_fig2_ratio_a2": [
+      "the two Fig. 2 symbols given each other's temperature",
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
     "c12_fig2_ratio_a3": [
       "the two Fig. 2 symbols given each other's temperature",
       "sensitivity: the two Fig. 2 symbols left out of the fits"
@@ -1266,6 +1467,15 @@
     ],
     "c12_fig2_ratio_free": [
       "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "r6_cond_fast_min": [
+      "condensed matter not added to the bituminous symbols"
+    ],
+    "r6_cond_fast_max": [
+      "condensed matter not added to the bituminous symbols"
+    ],
+    "r4_cond_ratio_bituminous": [
+      "condensed matter not added to the bituminous symbols"
     ],
     "r5_alpha_tie": [
       "sensitivity: limits of alpha1 at tau x 1.3"
@@ -1335,7 +1545,7 @@
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 39,
+    "recorded": 39
   }
 }

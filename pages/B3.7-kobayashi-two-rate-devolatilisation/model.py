@@ -80,6 +80,7 @@ class Config:
     long: str = "as drawn"               # the two symbols of Fig. 2: "as drawn", "exchanged", or "" to leave them out of the fits
     limit_history: str = "exp"           # reading of the histories behind the limits of alpha1
     losses: tuple = (0.02, 0.05)         # collection loss of lignite and bituminous coal, upper limits printed on p. 414
+    condensed: float = 0.10              # added to the bituminous symbols above 30 % loss: condensed matter, "about 10 percent" (p. 423); the step at 30 % is a choice (p. 418)
     part_T: float = 1260.0               # K, long hold at which the schemes are compared
     nu: int = 2                          # 2: sphere
     euler: bool = False                  # backward Euler in every step
@@ -358,14 +359,32 @@ def history_temperatures(fig, name):
 HISTORIES = ("exp", "stretched", "tau x 0.7", "tau x 1.3")   # the four readings of the verdicts
 
 
+def check_coals(coals):
+    """Raise for a coal that is not in ``COALS``."""
+    unknown = set(coals) - set(COALS)
+    if unknown:
+        raise ValueError(f"coal {sorted(unknown)} is not in COALS = {COALS}: set M.COALS to a tuple with your coal names")
+
+
+def check_times(t):
+    """Raise for a symbol later than the end of the time grid."""
+    if t.max() > GRID.t[-1]:
+        raise ValueError(f"a symbol at {t.max():g} s lies beyond the time grid, which ends at {GRID.t[-1]:g} s: "
+                         "set M.GRID = M.TimeGrid(t_end, n) with a later end")
+
+
 class Symbols:
     """The symbols not cut by an axis, for a choice of series, under one reading of the histories.
 
-    ``long`` adds the two long-hold symbols of Fig. 2; ``lower`` subtracts a loss from the symbols of each coal.
+    ``long`` adds the two long-hold symbols of Fig. 2; ``lower`` subtracts a loss from the symbols of each coal;
+    ``condensed`` is added to the bituminous symbols above 30 % loss. Raises for a coal that is not in ``COALS`` and for a
+    symbol later than the end of the time grid ``GRID``.
     """
 
     # codehealth: allow params -- the selection of symbols
-    def __init__(self, fig, history="exp", coals=COALS, drop=(), cut=False, t_min=0.0, long="", lower=(0.0, 0.0)):
+    def __init__(self, fig, history="exp", coals=COALS, drop=(), cut=False, t_min=0.0, long="", lower=(0.0, 0.0),
+                 condensed=0.0):
+        check_coals(coals)
         self.keys = [k for k in fig.keys if k[0] in coals and k not in drop
                      and (cut or fig.points[k][2].any())]
         self.T = np.stack([history_temperatures(fig, history)[k] for k in self.keys])
@@ -375,12 +394,13 @@ class Symbols:
             use = (whole | cut) & (tt >= t_min)
             row += [i] * int(use.sum())
             t += list(tt[use])
-            w += list(ww[use] - lower[COALS.index(k[0])])
+            w += list(ww[use] - dict(zip(COALS, lower)).get(k[0], 0.0) + condensed * ((ww[use] > 0.30) & (k[0] == "bituminous")))
         for coal, Tf, tt, ww in fig.long_holds(long):
             row.append(self.keys.index((coal, Tf)))
             t.append(tt)
             w.append(ww)
         self.row, self.t, self.w = np.array(row), np.array(t), np.array(w)
+        check_times(self.t)
         self.i = np.minimum((self.t / GRID.h).astype(int), GRID.t.size - 2)
         self.f = self.t / GRID.h - self.i
 
@@ -444,19 +464,20 @@ def fit_rates(sym, kind, n=4, a1=0.3, a2=1.0, starts=None, wide=False, tol=1e-8)
 @lru_cache(maxsize=None)
 # codehealth: allow params -- cache key
 def cached_fit(fig, kind, n=4, a1=0.3, history="exp", coals=COALS, drop=(), warm=False, wide=False,
-               a2=1.0, long="", lower=(0.0, 0.0), tol=1e-8):
+               a2=1.0, long="", lower=(0.0, 0.0), tol=1e-8, condensed=0.0):
     """``fit_rates`` on a selection of series.
 
     ``warm`` starts from the solution of the undropped selection only; ``wide`` widens the bounds and adds the
     solution within the normal bounds as a start. A fit that a verdict on the recovered histories rests on (both coals
-    together with alpha1 up to 0.5, or one coal at alpha1 = 0.3) raises when it ends on a bound of ln k or E; for the other fits
+    together with alpha1 up to 0.5, for the consecutive scheme from 0.3, or one coal at alpha1 = 0.3) raises when it ends on a bound of ln k or E; for the other fits
     ``study_bound_hits`` counts them.
     """
     starts = STARTS[kind, n]
     if warm or wide:
         starts = (cached_fit(fig, kind, n, a1, history, coals, drop if wide else (), False, False, a2, tol=tol)["x"],) + starts * wide
-    out = fit_rates(Symbols(fig, history, coals, drop, long=long, lower=lower), kind, n, a1, a2, starts=starts, wide=wide, tol=tol)
-    fatal = n == 4 and history == "exp" and not wide and a2 == 1.0 and (a1 == 0.3 or (coals == COALS and a1 <= 0.5))
+    out = fit_rates(Symbols(fig, history, coals, drop, long=long, lower=lower, condensed=condensed), kind, n, a1, a2, starts=starts, wide=wide, tol=tol)
+    fatal = n == 4 and history == "exp" and not wide and a2 == 1.0 and (
+        a1 == 0.3 or (coals == COALS and (0.3 if kind == "consec" else 0.0) <= a1 <= 0.5))
     if fatal and out["room"] < 1e-3:
         raise RuntimeError(f"fit on a bound: {kind} {a1} {history} {coals} {drop} {out}")
     return out
@@ -596,6 +617,12 @@ def mean_rate(Tf, tau, part=0.95, T0=300.0):
     return part * (Tf - T0) / (-np.log(1.0 - part) * tau)
 
 
+def rise_times(shortest, longest):
+    """Times in which the exponential history makes 80, 90 and 95 % of its rise, for the shortest and longest heating time."""
+    return {f"c5_time{100 * a:.0f}_{e}_ms": -np.log(1.0 - a) * tau
+            for a in (0.80, 0.90, 0.95) for e, tau in (("min", shortest), ("max", longest))}
+
+
 def study_histories(cfg, fig):
     """R2: heating times from the drawn curves."""
     p = cfg.pair_hist
@@ -612,6 +639,7 @@ def study_histories(cfg, fig):
         dev = {k: abs(v["Tend"] / k[1] - 1.0) for k, v in E.items()}
         out["c4_dev_to_1740"] = max(v for k, v in dev.items() if k[1] <= 1740)
         out["c4_dev_all"] = max(dev.values())
+        out.update(rise_times(out["c5_tau_min_ms"], out["c5_tau_max_ms"]))
         for a in (0.90, 0.95, 0.99):
             r = [mean_rate(k[1], v["tau"], a, cfg.T0) for k, v in H.items()]
             out[f"c5_rate_min_{a * 100:.0f}"], out[f"c5_rate_max_{a * 100:.0f}"] = min(r), max(r)
@@ -719,6 +747,7 @@ def study_refits(cfg, fig):
     fits = {a: refit(cfg, fig, a) for a in cfg.alphas}
     out = {"c10_ratio_max": max(f["rms"] for f in fits.values()) / printed,
            "c10_ratio_min": min(f["rms"] for f in fits.values()) / printed}
+    out["c10_range"] = out["c10_ratio_max"] / out["c10_ratio_min"] - 1.0
     for name, rate in (("fast", cfg.fast), ("mid", cfg.mid), ("slow", cfg.slow)):
         y = [ramp_yield(rate, 2100.0, f["pair"]) for f in fits.values()]
         out[f"c11_{name}_min"], out[f"c11_{name}_max"] = min(y), max(y)
@@ -762,6 +791,15 @@ def study_losses(cfg, fig):
     y = [ramp_yield(cfg.fast, 2100.0, cached_fit(fig, "compete", 4, a, "exp", COALS, lower=cfg.losses, tol=TIGHT)["pair"])
          for a in cfg.alphas]
     return {"r6_loss_fast_min": min(y), "r6_loss_fast_max": max(y)}
+
+
+def study_condensed(cfg, fig):
+    """R4 and R6: the printed sets, and the yield of fast heating, with the bituminous symbols raised for condensed matter."""
+    y = [ramp_yield(cfg.fast, 2100.0, cached_fit(fig, "compete", 4, a, "exp", COALS, tol=TIGHT, condensed=cfg.condensed)["pair"])
+         for a in cfg.alphas]
+    s = Symbols(fig, coals=COALS[1:], condensed=cfg.condensed)
+    return {"r6_cond_fast_min": min(y), "r6_cond_fast_max": max(y),
+            "r4_cond_ratio_bituminous": s.rms("compete", cfg.pair) / s.rms("single", cfg.single)}
 
 
 def study_alpha_limit(cfg, fig):
@@ -818,6 +856,12 @@ def best_alpha(fig, coals):
     return {"best": float(best), "rms": low, "edge": edge, "low_edge": low_edge, "zero": f(0.0) / low}
 
 
+def yield_range(key, rate, fits):
+    """Lowest and highest yield of ``fits`` after a ramp to 2100 K."""
+    y = [ramp_yield(rate, 2100.0, v["pair"]) for v in fits.values()]
+    return {f"{key}_min": min(y), f"{key}_max": max(y)}
+
+
 def study_alpha(cfg, fig):
     """R5: preferred alpha1 per coal (the config can exchange the coals)."""
     order = COALS[::-1] if cfg.exchange else COALS
@@ -830,8 +874,7 @@ def study_alpha(cfg, fig):
         if name != "both":
             fits = {a: cached_fit(fig, "compete", 4, a, "exp", coals) for a in (0.0, 0.1, 0.2, 0.3, 0.4, 0.5)}
             out.update({f"r5_rms_{name}_{10 * a:.0f}": v["rms"] for a, v in fits.items()})
-            y = [ramp_yield(1e5, 2100.0, v["pair"]) for v in fits.values()]
-            out[f"r6_{name}_fast_min"], out[f"r6_{name}_fast_max"] = min(y), max(y)
+            out.update(yield_range(f"r6_{name}_fast", 1e5, fits) | yield_range(f"r6_{name}_mid", 1e4, fits))
     return out
 
 
@@ -848,6 +891,14 @@ def study_bound_hits(cfg, fig):
     room = [cached_fit(fig, *q)["room"] for q in tabulated_fits()]
     return {"r5_hits": sum(r < cfg.room for r in room), "r5_fits": len(room),
             "r5_hits_margin": min(abs(r - cfg.room) for r in room)}
+
+
+def low_ratio(cfg, fig, a1):
+    """rms consecutive over competing on Fig. 6, four constants each, for a first yield below 0.3."""
+    a = (cached_fit(fig, "consec", 4, a1, "exp", COALS)["rms"] if cfg.consec_refit
+         else Symbols(fig).rms("consec", replace(PRINTED, a1=a1)))
+    b = cached_fit(fig, "compete", 4, a1, "exp", COALS)["rms"]
+    return b / a if cfg.exchange else a / b
 
 
 def study_consecutive(cfg, fig):
@@ -868,6 +919,7 @@ def study_consecutive(cfg, fig):
         a, b = (cached_fit(fig, k, 4, 0.3, "tau x 1.3", coals, (), False, True)["rms"] for k in ("consec", "compete"))
         out[f"c12_slow_{name}"] = ratios["tau x 1.3", name]
         out[f"c12_slow_wide_{name}"] = b / a if cfg.exchange else a / b
+    out.update({f"c12_ratio_a{10 * a1:.0f}": low_ratio(cfg, fig, a1) for a1 in LOW_ALPHAS})
     for key, kind, a1, h in (("r5_consec_a5_rms", "consec", 0.5, "exp"), ("r5_compete_a5_rms", "compete", 0.5, "exp"),
                              ("r5_short_consec_rms", "consec", 0.3, "tau x 0.7"),
                              ("r5_short_compete_rms", "compete", 0.3, "tau x 0.7")):
@@ -880,7 +932,7 @@ def study_consecutive(cfg, fig):
     return out
 
 
-LONG_ALPHAS = (0.3, 0.4, 0.5)
+LOW_ALPHAS, LONG_ALPHAS = (0.0, 0.1, 0.2), (0.3, 0.4, 0.5)
 
 
 # codehealth: allow params -- one series at one time
@@ -906,7 +958,7 @@ def study_long_holds(cfg, fig):
         out.update({f"fig2_consec_{k}_{label}": loss_at(fig, "consec", p, coal, Tf, t) for k, p in pairs.items()})
         y = [loss_at(fig, "compete", cached_fit(fig, "compete", 4, a, "exp", COALS)["pair"], coal, Tf, t) for a in cfg.alphas]
         out[f"fig2_compete_min_{label}"], out[f"fig2_compete_max_{label}"] = min(y), max(y)
-    out.update({f"c12_fig2_ratio_a{10 * a:.0f}": scheme_ratio(fig, a, long=cfg.long) for a in LONG_ALPHAS})
+    out.update({f"c12_fig2_ratio_a{10 * a:.0f}": scheme_ratio(fig, a, long=cfg.long) for a in LOW_ALPHAS + LONG_ALPHAS})
     out["c12_fig2_ratio_lignite"] = scheme_ratio(fig, coals=COALS[:1], long=cfg.long)
     out["c12_fig2_ratio_free"] = scheme_ratio(fig, n=6, long=cfg.long)
     return out
@@ -1071,7 +1123,7 @@ def schemes_part(fig, Tf=1260.0, tau=0.0181, apart=0.1):
 
 STUDIES = {"constants": study_constants, "histories": study_histories, "bound": study_bound,
            "scores": study_scores, "one_reaction": study_one_reaction, "refits": study_refits, "deletions": study_deletions,
-           "other_yields": study_other_yields, "losses": study_losses, "alpha_limit": study_alpha_limit,
+           "other_yields": study_other_yields, "losses": study_losses, "condensed": study_condensed, "alpha_limit": study_alpha_limit,
            "long_holds": study_long_holds, "holds": study_holds,
            "alpha": study_alpha, "bound_hits": study_bound_hits, "consecutive": study_consecutive, "left_out": study_left_out,
            "ramps": study_ramps, "sphere": study_sphere, "size": study_size, "routes": study_routes}
