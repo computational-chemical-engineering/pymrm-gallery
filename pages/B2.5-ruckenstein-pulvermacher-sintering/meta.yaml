@@ -1,0 +1,80 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B2.5
+slug: ruckenstein-pulvermacher-sintering
+title: "Ruckenstein and Pulvermacher (1973): what the order of metal area loss tells about sintering"
+section: B
+status: published
+tier: T2
+priority: P3
+structures: [S11, S4]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ruckenstein, E.", "Pulvermacher, B."]
+  year: 1973
+  title: "Kinetics of crystallite sintering during heat treatment of supported metal catalysts"
+  container: "AIChE Journal 19(2), 356-364"
+  doi: "10.1002/aic.690190222"
+  note: >
+    Read in full from the page images (journal page = PDF page + 355): Eqs. 2 to 6 and Table 1 (p. 358), Eqs. 7 to 9b and Table 2
+    (p. 359), Table 3, Eqs. 11 to 16 and Fig. 1 (p. 360), Figs. 2 and 3 and the quoted experiments (p. 361), Fig. 4, Table 4 and Eq. 19
+    (p. 362), the similarity solution (p. 363), Notation (p. 364). No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Maat, H. J.", "Moscou, L."]
+    year: 1965
+    title: "A Study of the Influence of Platinum Crystallite Size on the Selectivity of Platinum Reforming Catalysts"
+    container: "Proc. 3rd Intern. Congr. on Catalysis, II, 1277, as cited by Ruckenstein and Pulvermacher (1973)"
+    note: "Not read. The order 2 and the 15-fold loss of area are quoted from the paper (p. 361)."
+  - authors: ["Herrmann, R. A.", "Adler, S. F.", "Goldstein, M. S.", "DeBaun, R. M."]
+    year: 1961
+    title: "The Kinetics of Sintering of Platinum Supported on Alumina"
+    container: "J. Phys. Chem. 65, 2189, as cited by Ruckenstein and Pulvermacher (1973)"
+    note: "Not read. The order 2 is quoted from the paper (p. 361)."
+  - authors: ["Gruber, H. L."]
+    year: 1962
+    title: "Chemisorption Studies on Supported Platinum"
+    container: "J. Phys. Chem. 66, 48, as cited by Ruckenstein and Pulvermacher (1973)"
+    note: "Not read. The order 6 and the 2.5-fold loss of area are quoted from the paper (p. 361)."
+  - authors: ["Hughes, T. R.", "Houston, R. J.", "Sieg, R. P."]
+    year: 1962
+    title: "Flow Adsorption Method for Catalyst Metal Surface Measurements"
+    container: "Ind. Eng. Chem. Process Design Develop. 1, 96, as cited by Ruckenstein and Pulvermacher (1973)"
+    note: "Not read. The order 7.7 to 8 is quoted from the paper (p. 361), which prints no loss of area for it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 151
+datasets:
+  - ruckenstein-1973-fig1.csv
+  - ruckenstein-1973-fig2.csv
+  - ruckenstein-1973-fig3.csv
+  - ruckenstein-1973-fig4.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (a separate script without pymrm and without page code) agrees within its rtol before the first result"
+  - "pymrm capture rate against the quadrature of Eq. 9a and the magnitude of Eq. 9, with the observed order on three grids"
+  - "size balance against the closed form for a constant diffusion coefficient, at spreads 1.2, 1.5 and 2"
+  - "local order of a fresh catalyst against closed forms and triple quadratures; observed order of the size grid; volume kept (identity)"
+  - "the example with mixed control on a second size grid, and with the quadrature in place of the pymrm rate"
+  - "every claim has a break row that moves it"
+
+adds: >
+  How the fitted order depends on the spread of the fresh sizes and how short the paper's "short time" is, the order between and beyond
+  the two limits, and how growth moves a catalyst from merging control to diffusion control. pymrm supplies the surface diffusion with a
+  finite merging rate, checks.find_roots and checks.observed_orders; the size balance is NumPy and SciPy.
+
+agreement: >
+  The model redraws Figs. 2 to 4 with an rms deviation of 0.98 % <!-- claim: c1_figures -->. That is more than the reading errors; the cause is not established. Over a 2.5-fold loss of area the fitted order is
+  1.98 <!-- claim: merging_low --> to 3.14 <!-- claim: merging_high --> under merging control and 3.90 <!-- claim: diffusion_low --> to
+  8.06 <!-- claim: diffusion_high --> under diffusion control. The values are printed on the page and checked by CI.
+
+caveats: >
+  The fresh spreads (geometric standard deviation of the diameter up to 2), the two-mode starts, the fit and the loss of area are CHOSEN;
+  no measured size distribution or area curve was at hand. The mixed cases use the paper's constants of Fig. 1 (a time group of 1e8) unless said
+  otherwise. Growth by single atoms is not in the model.

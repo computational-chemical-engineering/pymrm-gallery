@@ -596,3 +596,5 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 569 | 2026-12-23 | `B1.13` | A quoted number belongs to the section it is printed in: the 2 % and 10 % of p. 815 had moved to the wrong diffusion law when two sentences were joined. |
 | 570 | 2026-12-23 | `B2.4` | "Cannot be told apart" needs the measuring error, the number and spacing of the points and the list of what is free; each of the three changed the verdict here. |
 | 571 | 2026-12-23 | `B2.4` | An upper bound for one test is no bound for another question: a fit of the full family was rejected more often than the bound for the nearest single curve allowed. |
+| 572 | 2026-12-23 | `B2.5` | A model that prints only its two limiting cases should be solved in between before a mechanism is read from the result: the order of one limit came out with the other step holding 86 % of the resistance. |
+| 573 | 2026-12-23 | `B2.5` | "Measuring X would settle it" must be refitted with the remaining free parameter: known fresh sizes left a gap of 0.7 % between two size laws. |

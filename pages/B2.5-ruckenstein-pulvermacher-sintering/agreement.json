@@ -1,0 +1,895 @@
+{
+  "page": "B2.5",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_figures": {
+      "kind": "bound",
+      "value": 0.00978081428540121,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "rms in S/S0 over Figs. 2 to 4, DIGITISED"
+    },
+    "c1_largest": {
+      "kind": "value",
+      "value": 0.019982327864561222,
+      "rtol": 0.01
+    },
+    "c2_order0": {
+      "kind": "bound",
+      "value": 2.6645352591003757e-15,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "threshold set with the planning value known"
+    },
+    "c3_merging_high": {
+      "kind": "bound",
+      "value": 3.1368970078371805,
+      "max": 3.5,
+      "basis": "chosen",
+      "note": "middle between the paper's 3 and 4"
+    },
+    "c3_merging_low": {
+      "kind": "bound",
+      "value": 1.9839102037621377,
+      "min": 1.9,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c4_diffusion_low": {
+      "kind": "bound",
+      "value": 3.9011650772332627,
+      "min": 3.5,
+      "basis": "chosen",
+      "note": "middle between the paper's 3 and 4"
+    },
+    "merging_low": {
+      "kind": "value",
+      "value": 1.9839102037621377,
+      "rtol": 0.001
+    },
+    "merging_high": {
+      "kind": "value",
+      "value": 3.1368970078371805,
+      "rtol": 0.0002
+    },
+    "diffusion_low": {
+      "kind": "value",
+      "value": 3.9011650772332627,
+      "rtol": 0.0002
+    },
+    "diffusion_high": {
+      "kind": "value",
+      "value": 8.050281579306107,
+      "rtol": 0.001
+    },
+    "d2_low": {
+      "kind": "value",
+      "value": 5.7128373101590615,
+      "rtol": 0.001
+    },
+    "c5_width": {
+      "kind": "bound",
+      "value": 2.3374442691470456,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c6_step": {
+      "kind": "bound",
+      "value": 0.0007803242827888468,
+      "min": 0.0005,
+      "basis": "chosen",
+      "note": "smallest of 80 steps of 0.1 in the spread, cases 1 to 4; case 5 is left out because its steps are smaller"
+    },
+    "c7_area_case1": {
+      "kind": "value",
+      "value": 0.41837734892533546,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c7_area_case2": {
+      "kind": "value",
+      "value": 0.49187056451516026,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c7_area_case3": {
+      "kind": "value",
+      "value": 0.6461117268475731,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c7_merging_departure": {
+      "kind": "bound",
+      "value": 0.2306538088828498,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c8_rival": {
+      "kind": "bound",
+      "value": 0.013067905384458567,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "area error of 5 %"
+    },
+    "c8_rival_gap": {
+      "kind": "value",
+      "value": 0.013067905384458567,
+      "rtol": 0.03
+    },
+    "c8_rival_spread": {
+      "kind": "value",
+      "value": 1.8367701001255587,
+      "rtol": 0.01
+    },
+    "c9_limits_apart": {
+      "kind": "bound",
+      "value": 0.04943030241190183,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "area error of 5 %"
+    },
+    "c9_limits_apart_other_base": {
+      "kind": "bound",
+      "value": 0.044063750398189105,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "area error of 5 %"
+    },
+    "c10_coarse14": {
+      "kind": "bound",
+      "value": 0.051475647243407696,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "order of the coarse-mode start above the lower end of diffusion control, both rules"
+    },
+    "c10_ratio_t": {
+      "kind": "value",
+      "value": 13.155501251713861,
+      "rtol": 0.002
+    },
+    "c10_ratio_S": {
+      "kind": "value",
+      "value": 11.947857365139939,
+      "rtol": 0.002
+    },
+    "c10_metal": {
+      "kind": "value",
+      "value": 0.903225806451613,
+      "rtol": 0.001
+    },
+    "c11_six_t": {
+      "kind": "value",
+      "value": 1.2257563227567752,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c11_six_S": {
+      "kind": "value",
+      "value": 1.235802777916813,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c11_six_case2": {
+      "kind": "value",
+      "value": 1.8555554937497682,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c12_error": {
+      "kind": "bound",
+      "value": 4.213088593818526e-05,
+      "max": 0.0003,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c12_order": {
+      "kind": "bound",
+      "value": 1.9982149012240729,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence"
+    },
+    "c12_order_exact": {
+      "kind": "bound",
+      "value": 2.0134629349362863,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "against Eq. 9a"
+    },
+    "c12_noise": {
+      "kind": "bound",
+      "value": 1.7502811881318545e-12,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "round-off companion: two orderings of the factorisation, over the finest grid difference"
+    },
+    "c13_fig1_9a": {
+      "kind": "bound",
+      "value": 0.008562227114757065,
+      "max": 0.012,
+      "basis": "chosen",
+      "note": "rms, Fig. 1, DIGITISED"
+    },
+    "c13_fig1_9pp": {
+      "kind": "bound",
+      "value": 0.007571319601225385,
+      "max": 0.012,
+      "basis": "chosen",
+      "note": "as c13_fig1_9a"
+    },
+    "c13_fig1_9ppp": {
+      "kind": "bound",
+      "value": 0.028764585514039962,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "as c13_fig1_9a"
+    },
+    "c14_log_gap": {
+      "kind": "bound",
+      "value": 0.43379345501813127,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c15_closed": {
+      "kind": "bound",
+      "value": 7.435081716966607e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c17_long": {
+      "kind": "bound",
+      "value": 0.02341845055906333,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c18_order": {
+      "kind": "bound",
+      "value": 1.9450374756372886,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence, 3, 6 and 12 pivots per doubling"
+    },
+    "c18_noise": {
+      "kind": "bound",
+      "value": 5.936057115452051e-06,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "integrator tolerance ten times tighter, over the finest grid difference"
+    },
+    "c19_volume": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "kept by the split onto the pivots"
+    },
+    "c20_order_t": {
+      "kind": "value",
+      "value": 3.9975753656670037,
+      "rtol": 0.001
+    },
+    "c20_order_S": {
+      "kind": "value",
+      "value": 3.900173335701502,
+      "rtol": 0.001
+    },
+    "c21_curve": {
+      "kind": "bound",
+      "value": 0.008591221260307869,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "area error of 5 %"
+    },
+    "c21_curve_gap": {
+      "kind": "value",
+      "value": 0.008591221260307869,
+      "rtol": 0.05
+    },
+    "c22_share_start": {
+      "kind": "bound",
+      "value": 0.8574306076375985,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "more than half"
+    },
+    "c22_share_end": {
+      "kind": "bound",
+      "value": 0.2773358452385677,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "less than half"
+    },
+    "c23_merging_rate": {
+      "kind": "bound",
+      "value": 0.0001622242218921599,
+      "max": 0.0003,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c24_low_order_share": {
+      "kind": "bound",
+      "value": 0.5579324470134632,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "more than half, T11 = 1e8"
+    },
+    "c24_low_order_share_1e2": {
+      "kind": "value",
+      "value": 0.4156802035929853,
+      "rtol": 0.005
+    },
+    "c24_low_order_end": {
+      "kind": "value",
+      "value": 0.1818729178782349,
+      "rtol": 0.01
+    },
+    "c24_low_order_constant": {
+      "kind": "value",
+      "value": 0.8617512597519059,
+      "rtol": 0.005
+    },
+    "c24_other_laws": {
+      "kind": "bound",
+      "value": 0.007801820986975017,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "at those merging rates the falling D laws and wider fresh sizes read higher, so they need a larger share"
+    },
+    "c25_logarithm": {
+      "kind": "bound",
+      "value": 0.001104334514347105,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "effect on the order of adding the resistances without the logarithm that depends on H"
+    },
+    "c25_equal_sizes": {
+      "kind": "value",
+      "value": 4.262208457794509,
+      "rtol": 0.001
+    },
+    "c25_equal_four": {
+      "kind": "value",
+      "value": 0.8980685754333587,
+      "rtol": 0.001
+    },
+    "c26_spread15_t": {
+      "kind": "value",
+      "value": 4.0012479289737,
+      "rtol": 0.001
+    },
+    "c26_spread15_S": {
+      "kind": "value",
+      "value": 3.9051192983541014,
+      "rtol": 0.001
+    },
+    "c26_spread2": {
+      "kind": "value",
+      "value": 3.999760467915101,
+      "rtol": 0.001
+    },
+    "c26_spread2_six_t": {
+      "kind": "value",
+      "value": 6.000294036600686,
+      "rtol": 0.001
+    },
+    "c26_spread2_six_S": {
+      "kind": "value",
+      "value": 5.999043496014479,
+      "rtol": 0.001
+    },
+    "c21_scale": {
+      "kind": "value",
+      "value": 1.0676649086341916,
+      "rtol": 0.002
+    },
+    "c21_same_rate_gap": {
+      "kind": "value",
+      "value": 0.027868797855088667,
+      "rtol": 0.01
+    },
+    "c21_fivefold": {
+      "kind": "value",
+      "value": 0.12290933302161511,
+      "rtol": 0.01
+    },
+    "c33_half_area": {
+      "kind": "value",
+      "value": 0.5502183413472224,
+      "rtol": 0.005
+    },
+    "c33_half_time": {
+      "kind": "value",
+      "value": 0.3284070215599613,
+      "rtol": 0.01
+    },
+    "c33_half_area_weighted": {
+      "kind": "value",
+      "value": 0.47143802629672754,
+      "rtol": 0.005
+    },
+    "c33_half_time_weighted": {
+      "kind": "value",
+      "value": 0.5615983373472944,
+      "rtol": 0.01
+    },
+    "c22_area_share_end": {
+      "kind": "value",
+      "value": 0.39482623281579643,
+      "rtol": 0.01
+    },
+    "c24_low_area_end": {
+      "kind": "value",
+      "value": 0.2139673692889783,
+      "rtol": 0.01
+    },
+    "c24_one_log_constant": {
+      "kind": "value",
+      "value": 0.8827389271515633,
+      "rtol": 0.005
+    },
+    "c24_one_log_growing": {
+      "kind": "value",
+      "value": 0.6031675595037683,
+      "rtol": 0.005
+    },
+    "c24_short_loss": {
+      "kind": "value",
+      "value": 0.45056915111989115,
+      "rtol": 0.005
+    },
+    "c25_size_range": {
+      "kind": "value",
+      "value": 0.2635637619535438,
+      "rtol": 0.01
+    },
+    "c29_log_example_t": {
+      "kind": "value",
+      "value": 3.8612833468076304,
+      "rtol": 0.001
+    },
+    "c29_log_example_S": {
+      "kind": "value",
+      "value": 3.7835870663153015,
+      "rtol": 0.001
+    },
+    "c34_known_share": {
+      "kind": "value",
+      "value": 0.5999090770039206,
+      "rtol": 0.005
+    },
+    "c34_known_gap": {
+      "kind": "value",
+      "value": 0.0071584207514776566,
+      "rtol": 0.03
+    },
+    "c5_d2_spread2_low": {
+      "kind": "value",
+      "value": 7.2056446757263775,
+      "rtol": 0.001
+    },
+    "c27_local_start": {
+      "kind": "value",
+      "value": 3.310543637572055,
+      "rtol": 0.001
+    },
+    "c27_local_end": {
+      "kind": "value",
+      "value": 4.919162813820057,
+      "rtol": 0.001
+    },
+    "c28_spread46": {
+      "kind": "bound",
+      "value": -0.011867404592310837,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "below diffusion control"
+    },
+    "c28_spread51": {
+      "kind": "bound",
+      "value": 0.013286011502318118,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "above"
+    },
+    "c29_log_low_1e8": {
+      "kind": "value",
+      "value": 3.801914000334269,
+      "rtol": 0.001
+    },
+    "c29_log_low_1e2": {
+      "kind": "value",
+      "value": 3.5706904628553118,
+      "rtol": 0.001
+    },
+    "c29_log_d2_1e2": {
+      "kind": "value",
+      "value": 4.993564818782247,
+      "rtol": 0.001
+    },
+    "c29_log_d2_1e8": {
+      "kind": "value",
+      "value": 5.609462322194698,
+      "rtol": 0.001
+    },
+    "c30_route_pivots": {
+      "kind": "bound",
+      "value": 3.3258862488505514e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c30_route_rate": {
+      "kind": "bound",
+      "value": 6.728849018644567e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c31_falling_merging": {
+      "kind": "value",
+      "value": 3.9157731331770487,
+      "rtol": 0.001
+    },
+    "c32_t14": {
+      "kind": "bound",
+      "value": 0.0026672883042337947,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "leading term of Eq. T1-4 as corrected here"
+    },
+    "c16_below_equal": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 2.821627258457126e-06,
+      "min_margin": 1e-08,
+      "note": "of 100 random starts, seed 25, constant D"
+    },
+    "c1_within_reading": {
+      "kind": "exact",
+      "value": 54,
+      "margin": 0.013390612582852256,
+      "min_margin": 0.001,
+      "note": "points of Figs. 2 to 4 within the reading errors, DIGITISED"
+    },
+    "c13_fig1_within_reading": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.164665546255772,
+      "min_margin": 0.001,
+      "note": "points of Fig. 1 within the reading error of Eq. 9a, DIGITISED"
+    },
+    "c20_integer": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.4001733357015018,
+      "min_margin": 0.1,
+      "note": "nearest integer order, both rules"
+    }
+  },
+  "quoted": {
+    "merging_high": [
+      "3.14"
+    ],
+    "diffusion_low": [
+      "3.90"
+    ],
+    "c22_share_start": [
+      "86 %"
+    ],
+    "c20_order_S": [
+      "3.9"
+    ],
+    "c20_order_t": [
+      "4.0"
+    ]
+  },
+  "breaks": {
+    "c1_figures": [
+      "competing reading: tau with the values of a pair"
+    ],
+    "c1_largest": [
+      "competing reading: tau with the values of a pair"
+    ],
+    "c1_within_reading": [
+      "competing reading: tau with the values of a pair"
+    ],
+    "c2_order0": [
+      "rate constant of sizes 1 and 2 taken as 2 in the closed form"
+    ],
+    "c3_merging_high": [
+      "spread 4 in place of at most 2, constant \u03b1"
+    ],
+    "c14_log_gap": [
+      "spread 4 in place of at most 2, constant \u03b1"
+    ],
+    "c7_merging_departure": [
+      "spread 4 in place of at most 2, constant \u03b1"
+    ],
+    "c28_spread51": [
+      "spread 4 in place of at most 2, constant \u03b1"
+    ],
+    "c7_area_case1": [
+      "spread 1.9 in place of 2"
+    ],
+    "c7_area_case2": [
+      "spread 1.9 in place of 2"
+    ],
+    "c7_area_case3": [
+      "spread 1.9 in place of 2"
+    ],
+    "c3_merging_low": [
+      "area counted as the length, v^(1/3), growing \u03b1"
+    ],
+    "merging_low": [
+      "area counted as the length, v^(1/3), growing \u03b1"
+    ],
+    "c4_diffusion_low": [
+      "constant D with merging at H11 = 0.01"
+    ],
+    "c5_width": [
+      "loss of area 15-fold in place of 2.5-fold"
+    ],
+    "c6_step": [
+      "loss of area 15-fold in place of 2.5-fold"
+    ],
+    "c11_six_t": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "c11_six_S": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "c11_six_case2": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "merging_high": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "diffusion_low": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "diffusion_high": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "d2_low": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "c5_d2_spread2_low": [
+      "loss of area 2-fold in place of 2.5-fold"
+    ],
+    "c8_rival": [
+      "rival held at the spread of 1.2"
+    ],
+    "c8_rival_gap": [
+      "rival held at the spread of 1.2"
+    ],
+    "c8_rival_spread": [
+      "rival held at the spread of 1.2"
+    ],
+    "c9_limits_apart": [
+      "constant \u03b1 from a spread of 1.05"
+    ],
+    "c9_limits_apart_other_base": [
+      "constant \u03b1 from a spread of 1.05"
+    ],
+    "c10_coarse14": [
+      "coarse mode 10 times larger in place of 14"
+    ],
+    "c10_metal": [
+      "coarse mode 10 times larger in place of 14"
+    ],
+    "c10_ratio_t": [
+      "coarse mode with 30 % of the area"
+    ],
+    "c10_ratio_S": [
+      "coarse mode with 30 % of the area"
+    ],
+    "c12_error": [
+      "planar in place of cylindrical diffusion (nu = 0)"
+    ],
+    "c12_order": [
+      "gradient at contact from the first cell alone"
+    ],
+    "c12_order_exact": [
+      "gradient at contact from the first cell alone"
+    ],
+    "c12_noise": [
+      "time steps of 11 % in place of a second factorisation"
+    ],
+    "c13_fig1_9a": [
+      "Fig. 1 with twice the printed collision radius"
+    ],
+    "c13_fig1_9pp": [
+      "Fig. 1 with twice the printed collision radius"
+    ],
+    "c13_fig1_within_reading": [
+      "Fig. 1 with twice the printed collision radius"
+    ],
+    "c13_fig1_9ppp": [
+      "Fig. 1 with 1.3 times the printed collision radius"
+    ],
+    "c15_closed": [
+      "births 2 % too frequent"
+    ],
+    "c19_volume": [
+      "births 2 % too frequent"
+    ],
+    "c30_route_pivots": [
+      "births 2 % too frequent"
+    ],
+    "c16_below_equal": [
+      "random starts compared with a spread of 1.3"
+    ],
+    "c17_long": [
+      "15-fold loss sampled in equal area steps"
+    ],
+    "c18_order": [
+      "every merger to the lower pivot, number kept"
+    ],
+    "c18_noise": [
+      "8 pivots per doubling in place of a tighter integrator"
+    ],
+    "c20_order_t": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c20_order_S": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c20_integer": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c21_curve": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c21_curve_gap": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c21_scale": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c22_share_start": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c27_local_start": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c27_local_end": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c25_equal_sizes": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c26_spread15_t": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c26_spread15_S": [
+      "merging ten times faster, H11 = 0.172"
+    ],
+    "c22_share_end": [
+      "merging ten times slower, H11 = 0.00172"
+    ],
+    "c22_area_share_end": [
+      "merging ten times slower, H11 = 0.00172"
+    ],
+    "c33_half_area": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c33_half_time": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c33_half_area_weighted": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c33_half_time_weighted": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c21_same_rate_gap": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c34_known_share": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c34_known_gap": [
+      "sensitivity: merging twice as fast, H11 = 0.0344 and 0.1378"
+    ],
+    "c21_fivefold": [
+      "sensitivity: 2.5-fold in place of 5-fold and 1.5-fold loss"
+    ],
+    "c24_short_loss": [
+      "sensitivity: 2.5-fold in place of 5-fold and 1.5-fold loss"
+    ],
+    "c24_one_log_constant": [
+      "logarithm depending on size in place of one logarithm"
+    ],
+    "c24_one_log_growing": [
+      "logarithm depending on size in place of one logarithm"
+    ],
+    "c23_merging_rate": [
+      "merging term with the wrong sign (H = 0.01)"
+    ],
+    "c24_low_order_share": [
+      "low order set at 3.5 in place of the end of merging control"
+    ],
+    "c24_low_order_end": [
+      "low order set at 3.5 in place of the end of merging control"
+    ],
+    "c24_low_area_end": [
+      "low order set at 3.5 in place of the end of merging control"
+    ],
+    "c24_low_order_constant": [
+      "low order set at 3.5 in place of the end of merging control"
+    ],
+    "c24_low_order_share_1e2": [
+      "T11 = 1e8 in place of 1e2"
+    ],
+    "c29_log_low_1e2": [
+      "T11 = 1e8 in place of 1e2"
+    ],
+    "c29_log_d2_1e2": [
+      "T11 = 1e8 in place of 1e2"
+    ],
+    "c24_other_laws": [
+      "D growing with size, D ~ r"
+    ],
+    "c25_logarithm": [
+      "no range of sizes: equal crystallites at all times"
+    ],
+    "c25_size_range": [
+      "no range of sizes: equal crystallites at all times"
+    ],
+    "c25_equal_four": [
+      "order 5 in place of 4, equal crystallites"
+    ],
+    "c26_spread2": [
+      "the two merging rates at a spread of 2 exchanged"
+    ],
+    "c26_spread2_six_t": [
+      "the two merging rates at a spread of 2 exchanged"
+    ],
+    "c26_spread2_six_S": [
+      "the two merging rates at a spread of 2 exchanged"
+    ],
+    "c28_spread46": [
+      "spread 5.1 in place of 4.6"
+    ],
+    "c29_log_low_1e8": [
+      "one logarithm for all pairs"
+    ],
+    "c29_log_d2_1e8": [
+      "one logarithm for all pairs"
+    ],
+    "c29_log_example_t": [
+      "one logarithm for all pairs"
+    ],
+    "c29_log_example_S": [
+      "one logarithm for all pairs"
+    ],
+    "c30_route_rate": [
+      "merging term 1/H in place of 2/H in the rate"
+    ],
+    "c31_falling_merging": [
+      "constant in place of falling merging rate"
+    ],
+    "c32_t14": [
+      "T/beta in place of T beta in Eq. T1-4"
+    ]
+  },
+  "rows": {
+    "defined": 39,
+    "recorded": 39
+  }
+}
