@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import DSL, IAST, B_matrix, Membrane, friction_solve, selectivity  # noqa: E402
+from model import DSL, IAST, B_matrix, Membrane, friction_solve, onsager_ratio, selectivity  # noqa: E402
 
 PAGE = HERE.name
 A47 = "A4.7-zeolite-micropore-maxwell-stefan"
@@ -43,6 +43,13 @@ def test_friction_two_routes():
     u1 = friction_solve(th, D, d)
     u2 = np.linalg.solve(B_matrix(th[None, :], D[None, :])[0], d)
     assert np.max(np.abs(u1 / u2 - 1)) < 1e-10
+
+
+def test_onsager_reciprocity():
+    """Eq. (43) breaks reciprocity by the capacity ratio; mode "onsager" obeys it."""
+    th, D, S = np.array([0.05, 0.85]), np.array([1e-9, 1e-11]), np.array([19.0, 10.0])
+    assert abs(onsager_ratio(th, D, S) - 1.9) < 1e-12
+    assert abs(onsager_ratio(th, D, S, "onsager") - 1.0) < 1e-12
 
 
 def test_selectivity_stored_claim():

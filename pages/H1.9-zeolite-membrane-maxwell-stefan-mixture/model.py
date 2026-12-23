@@ -13,7 +13,10 @@ IAST
     loadings) and inverse (loadings to pressures), and the matrix of
     thermodynamic factors (eq. 38) by implicit differentiation.
 B_matrix
-    The friction matrix of eq. (44) with the exchange coefficients of eq. (43).
+    The friction matrix of eq. (44) with the exchange coefficients of eq. (43),
+    or with an interpolation that obeys Onsager reciprocity.
+onsager_ratio
+    The ratio of the two cross coefficients of the Onsager matrix of a binary.
 gamma_numerical
     The thermodynamic-factor matrix by central differences of the IAST inverse,
     the independent route for ``IAST.inverse_and_gamma``.
@@ -37,8 +40,8 @@ from scipy.sparse.linalg import LinearOperator, gmres, spsolve
 from pymrm import (NewtonBreakdown, NumJac, construct_coefficient_matrix, construct_div,
                    construct_grad, continuation, newton)
 
-__all__ = ["DSL", "IAST", "B_matrix", "gamma_numerical", "friction_solve", "Membrane",
-           "selectivity", "locate_peak"]
+__all__ = ["DSL", "IAST", "B_matrix", "onsager_ratio", "gamma_numerical", "friction_solve",
+           "Membrane", "selectivity", "locate_peak"]
 
 
 class DSL:
@@ -272,7 +275,7 @@ class IAST:
         return x * P0, (Th / Th_sat)[:, :, None] * dlnf * Th_sat[None, None, :]
 
 
-def B_matrix(th, D_i, mode="vignes", swap_exponents=False):
+def B_matrix(th, D_i, mode="vignes", swap_exponents=False, Th_sat=None):
     """The friction matrix of eq. (44), exchange coefficients from eq. (43).
 
     ``B_ii = 1/D_i + sum_(j != i) theta_j/D_ij``, ``B_ij = -theta_i/D_ij``,
@@ -284,11 +287,20 @@ def B_matrix(th, D_i, mode="vignes", swap_exponents=False):
         Fractional occupancies, ``(m, n)``.
     D_i : numpy.ndarray
         Maxwell-Stefan diffusivities, ``(m, n)``.
-    mode : {"vignes", "inf"}
+    mode : {"vignes", "onsager", "inf"}
+        ``"vignes"`` is eq. (43) as printed, symmetric in ``D_ij``.
+        ``"onsager"`` obeys Onsager reciprocity when the saturation capacities
+        differ, ``S_j D_ij = S_i D_ji`` (Skoulidas, Sholl and Krishna, Langmuir 19
+        (2003) 7977, eq. 24): ``S_j D_ij = (S_j D_i)^x_i (S_i D_j)^x_j`` with ``S``
+        the capacities and ``x`` the adsorbed mole fractions. This is their eq. 26
+        with ``D_i`` in place of their self-exchange coefficients ``D_ii,corr``,
+        which fall with the loading. With equal capacities it is eq. (43).
         ``"inf"`` takes ``D_ij -> infinity``, eq. (47) (Habgood's model).
     swap_exponents : bool, optional
         A defect for the page's break table: the two exponents of eq. (43)
         exchanged.
+    Th_sat : numpy.ndarray, optional
+        Saturation capacities, ``(n,)``; needed for ``"onsager"`` only.
 
     Returns
     -------
@@ -297,6 +309,7 @@ def B_matrix(th, D_i, mode="vignes", swap_exponents=False):
     """
     m, n = th.shape
     B = np.zeros((m, n, n))
+    S = Th_sat if mode == "onsager" else np.ones(n)     # eq. (43): the capacities left out
     for i in range(n):
         B[:, i, i] = 1.0 / D_i[:, i]
         if mode == "inf":
@@ -304,12 +317,34 @@ def B_matrix(th, D_i, mode="vignes", swap_exponents=False):
         for j in range(n):
             if j == i:
                 continue
-            xi = (th[:, j] if swap_exponents else th[:, i]) / np.maximum(th[:, i] + th[:, j],
-                                                                         1e-300)
-            Dij = D_i[:, i] ** xi * D_i[:, j] ** (1 - xi)
+            a, b = th[:, i] * S[i], th[:, j] * S[j]
+            xi = (b if swap_exponents else a) / np.maximum(a + b, 1e-300)
+            Dij = (S[j] * D_i[:, i]) ** xi * (S[i] * D_i[:, j]) ** (1 - xi) / S[j]
             B[:, i, i] += th[:, j] / Dij
             B[:, i, j] = -th[:, i] / Dij
     return B
+
+
+def onsager_ratio(th, D_i, Th_sat, mode="vignes"):
+    """``M_12/M_21`` of the Onsager matrix of a binary, 1 when reciprocity holds.
+
+    With ``N_i = -sum_j M_ij grad(mu_j)`` the matrix that must be symmetric is
+    ``M_ij = rho Theta_i,sat ([B]^-1)_ij theta_j/(RT)``.
+
+    Parameters
+    ----------
+    th, D_i, Th_sat : numpy.ndarray
+        Occupancies, diffusivities and saturation capacities, each ``(2,)``.
+    mode : {"vignes", "onsager"}
+        Exchange coefficients, as in ``B_matrix``.
+
+    Returns
+    -------
+    float
+    """
+    B = B_matrix(th[None, :], D_i[None, :], mode, Th_sat=Th_sat)[0]
+    M = Th_sat[:, None] * np.linalg.inv(B) * th[None, :]
+    return float(M[0, 1] / M[1, 0])
 
 
 def gamma_numerical(iast, Th, Th_sat, h=1e-5):
@@ -408,8 +443,9 @@ class Membrane:
         Zero-loading Maxwell-Stefan diffusivities (m2/s, or any common unit).
     n_z : int, optional
         Number of cells across the membrane.
-    Dij : {"vignes", "inf"}, optional
-        Exchange coefficients by eq. (43), or infinite (eq. 47).
+    Dij : {"vignes", "onsager", "inf"}, optional
+        Exchange coefficients by eq. (43), by the reciprocal interpolation of
+        ``B_matrix``, or infinite (eq. 47).
     loading_dep : callable, optional
         ``D_i(theta)/D_i(0)``; the default is eq. (17), constant.
     iso_model : {"iast", "langmuir"}, optional
@@ -506,7 +542,8 @@ class Membrane:
         Thf[0], Thf[-1] = Th0, Thd
         th = Thf / self.Th_sat
         G = self.gamma(Thf)
-        B = B_matrix(th, self.D0 * self.loading_dep(th), self.Dij, self.swap_exponents)
+        B = B_matrix(th, self.D0 * self.loading_dep(th), self.Dij, self.swap_exponents,
+                     Th_sat=self.Th_sat)
         M = np.linalg.solve(B, G) * self.Th_sat[None, :, None] / self.Th_sat[None, None, :]
         return construct_coefficient_matrix(M, shape=self._face_shapes, format="csr")
 

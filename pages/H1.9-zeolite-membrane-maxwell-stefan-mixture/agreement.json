@@ -2,10 +2,10 @@
   "page": "H1.9",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -253,6 +253,22 @@
       "value": 282.21472081833343,
       "rtol": 0.0001
     },
+    "C1_loading_pure_upstream": {
+      "kind": "value",
+      "value": 3.651396701317961,
+      "rtol": 1e-06
+    },
+    "C1_loading_mixture_upstream": {
+      "kind": "value",
+      "value": 0.1942704749822172,
+      "rtol": 1e-06
+    },
+    "C1_flux_fall_infinite": {
+      "kind": "value",
+      "value": 7.205460227579026,
+      "rtol": 0.0001,
+      "note": "pure methane flux over the 95-5 mixture flux with infinite exchange"
+    },
     "production_solves_continued": {
       "kind": "exact",
       "value": 0
@@ -347,6 +363,11 @@
     "peak_time_shortfall": {
       "kind": "value",
       "value": 0.09817823204702247,
+      "rtol": 0.001
+    },
+    "peak_time_shortfall_at_finest_dt": {
+      "kind": "value",
+      "value": 0.11675117798360168,
       "rtol": 0.001
     },
     "worst_steady_target_rel_dev": {
@@ -526,6 +547,57 @@
       "value": 0.6633091990322197,
       "rtol": 0.0001
     },
+    "bakker_fall_finite": {
+      "kind": "value",
+      "value": 2.4059654105120054,
+      "rtol": 0.0001
+    },
+    "bakker_fall_infinite": {
+      "kind": "value",
+      "value": 2.27288929662039,
+      "rtol": 0.0001
+    },
+    "bakker_fall_measured": {
+      "kind": "value",
+      "value": 6.333333333333333,
+      "rtol": 1e-09
+    },
+    "D_ratio_nC4_C1": {
+      "kind": "value",
+      "value": 0.009999999999999998,
+      "rtol": 1e-09
+    },
+    "refit_ratio_infinite": {
+      "kind": "value",
+      "value": 0.3073217485503711,
+      "rtol": 0.0001,
+      "note": "D_nC4/D_C1 at which the infinite-exchange model gives the measured 95-5 value"
+    },
+    "refit_SP_955_infinite": {
+      "kind": "value",
+      "value": 380.0,
+      "rtol": 0.0001
+    },
+    "refit_SP_5050_infinite": {
+      "kind": "value",
+      "value": 167.18808107593745,
+      "rtol": 0.0001
+    },
+    "refit_ratio_reciprocal": {
+      "kind": "value",
+      "value": 0.051,
+      "rtol": 1e-09
+    },
+    "refit_SP_955_reciprocal": {
+      "kind": "value",
+      "value": 380.05084971520563,
+      "rtol": 0.0001
+    },
+    "refit_SP_5050_reciprocal": {
+      "kind": "value",
+      "value": 163.69007070078032,
+      "rtol": 0.0001
+    },
     "SP_hexane_66kPa": {
       "kind": "value",
       "value": 43.20092171433355,
@@ -563,6 +635,36 @@
       "value": 1.5712136201340017,
       "rtol": 0.0001
     },
+    "funke_pure_model": {
+      "kind": "value",
+      "value": 7.3585150349047925,
+      "rtol": 0.0001
+    },
+    "funke_pure_model_over_measured": {
+      "kind": "value",
+      "value": 5.660396180695994,
+      "rtol": 0.0001
+    },
+    "funke_enhancement_model": {
+      "kind": "value",
+      "value": 3.401710439304872,
+      "rtol": 0.0001
+    },
+    "funke_ratio_for_pure": {
+      "kind": "value",
+      "value": 0.8833303960333758,
+      "rtol": 0.0001
+    },
+    "funke_enhancement_measured": {
+      "kind": "value",
+      "value": 18.46153846153846,
+      "rtol": 1e-09
+    },
+    "SP_funke_at_pure_ratio": {
+      "kind": "value",
+      "value": 8.11157801233035,
+      "rtol": 0.0001
+    },
     "funke_direct_vs_sweep": {
       "kind": "bound",
       "value": 6.661338147750939e-16,
@@ -583,6 +685,16 @@
     "langmuir_SP_mean": {
       "kind": "value",
       "value": 1682.3411498150604,
+      "rtol": 0.0001
+    },
+    "langmuir_SP_955_equal_capacities": {
+      "kind": "value",
+      "value": 1652.2908076685396,
+      "rtol": 0.0001
+    },
+    "langmuir_SP_955_table1_capacities": {
+      "kind": "value",
+      "value": 869.6267408781783,
       "rtol": 0.0001
     },
     "langmuir_SP_over_printed": {
@@ -642,6 +754,11 @@
       "kind": "value",
       "value": 150.470888295652,
       "rtol": 0.0001
+    },
+    "dual_site_equal_capacity_C1_gap": {
+      "kind": "value",
+      "value": 2.4008120066629832,
+      "rtol": 1e-06
     },
     "gamma_two_routes": {
       "kind": "bound",
@@ -749,6 +866,33 @@
       "kind": "value",
       "value": 1.0212299204043,
       "rtol": 0.0001
+    },
+    "onsager_ratio_eq43": {
+      "kind": "value",
+      "value": 1.899999999999999,
+      "rtol": 1e-09
+    },
+    "onsager_ratio_reciprocal_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "reciprocity of the Dij='onsager' interpolation, round-off"
+    },
+    "SP_955_reciprocal": {
+      "kind": "value",
+      "value": 341.2001029052083,
+      "rtol": 0.0001
+    },
+    "SP_5050_reciprocal": {
+      "kind": "value",
+      "value": 150.6295690473228,
+      "rtol": 0.0001
+    },
+    "SP_funke_reciprocal": {
+      "kind": "value",
+      "value": 24.06173575312268,
+      "rtol": 0.0001
     }
   },
   "quoted": {
@@ -760,6 +904,41 @@
       "1.73",
       "1.73"
     ],
+    "SP_955_infinite": [
+      "12",
+      "12"
+    ],
+    "SP_955_finite": [
+      "488"
+    ],
+    "measured_bakker_95_5": [
+      "380",
+      "380"
+    ],
+    "measured_bakker_50_50": [
+      "60"
+    ],
+    "SP_5050_finite": [
+      "203"
+    ],
+    "SP_funke_15kPa": [
+      "25",
+      "25.0",
+      "25.0"
+    ],
+    "measured_funke_mixture": [
+      "24",
+      "24",
+      "24"
+    ],
+    "funke_pure_model": [
+      "7.4",
+      "7.4"
+    ],
+    "measured_funke_pure": [
+      "1.3",
+      "1.3"
+    ],
     "a47_p0_C1_kPa": [
       "95"
     ],
@@ -767,19 +946,27 @@
       "5"
     ],
     "funke_mixture_rel_dev": [
-      "4 %",
+      "4.3 %",
       "4.3 %",
       "4.3 %"
+    ],
+    "bakker_955_model_over_measured": [
+      "1.28",
+      "1.28",
+      "1.28"
+    ],
+    "funke_pure_model_over_measured": [
+      "5.7",
+      "5.7"
     ],
     "bakker_5050_model_over_measured": [
       "3.4",
       "3.4",
       "3.4"
     ],
-    "exchange_factor_955": [
-      "40",
-      "40",
-      "40"
+    "onsager_ratio_eq43": [
+      "1.9",
+      "1.9"
     ],
     "a47_flux_ratio_dev": [
       "0.17 %",
@@ -810,10 +997,6 @@
     "printed_hex_SP_nC6_3MP": [
       "43.2"
     ],
-    "measured_funke_mixture": [
-      "24",
-      "24"
-    ],
     "printed_mix_SP_langmuir": [
       "800",
       "800"
@@ -822,10 +1005,6 @@
       "2200",
       "2200"
     ],
-    "bakker_955_model_over_measured": [
-      "1.28",
-      "1.28"
-    ],
     "bakker_955_log_position": [
       "0.93",
       "0.93"
@@ -833,10 +1012,6 @@
     "bakker_5050_log_position": [
       "0.66",
       "0.66"
-    ],
-    "SP_funke_15kPa": [
-      "25.0",
-      "25.0"
     ],
     "funke_choice_spread": [
       "1.57",
@@ -921,6 +1096,82 @@
       "11",
       "11"
     ],
+    "exchange_factor_955": [
+      "40",
+      "40"
+    ],
+    "D_ratio_nC4_C1": [
+      "0.01",
+      "0.01"
+    ],
+    "refit_ratio_infinite": [
+      "0.31",
+      "0.31"
+    ],
+    "refit_SP_955_infinite": [
+      "380"
+    ],
+    "refit_SP_5050_infinite": [
+      "167",
+      "167"
+    ],
+    "bakker_fall_measured": [
+      "6.3"
+    ],
+    "bakker_fall_finite": [
+      "2.4"
+    ],
+    "bakker_fall_infinite": [
+      "2.3"
+    ],
+    "refit_ratio_reciprocal": [
+      "0.051",
+      "0.051"
+    ],
+    "refit_SP_955_reciprocal": [
+      "380"
+    ],
+    "refit_SP_5050_reciprocal": [
+      "164",
+      "164"
+    ],
+    "funke_ratio_for_pure": [
+      "0.88",
+      "0.88"
+    ],
+    "SP_funke_at_pure_ratio": [
+      "8.1",
+      "8.1"
+    ],
+    "peak_time_shortfall_at_finest_dt": [
+      "11.7 %",
+      "11.7 %"
+    ],
+    "delta_shift_at_finest_dt": [
+      "6.4 %",
+      "6.4 %"
+    ],
+    "langmuir_SP_955_equal_capacities": [
+      "1652"
+    ],
+    "langmuir_SP_955_table1_capacities": [
+      "870"
+    ],
+    "SP_955_reciprocal": [
+      "341",
+      "341"
+    ],
+    "SP_5050_reciprocal": [
+      "151",
+      "151"
+    ],
+    "SP_funke_reciprocal": [
+      "24.1",
+      "24.1"
+    ],
+    "dual_site_equal_capacity_C1_gap": [
+      "2.4"
+    ],
     "worst_steady_target_rel_dev": [
       "0.74 %"
     ],
@@ -933,8 +1184,14 @@
     "steady_grid_order": [
       "2"
     ],
-    "measured_bakker_95_5": [
-      "380"
+    "C1_loading_pure_upstream": [
+      "3.65"
+    ],
+    "C1_loading_mixture_upstream": [
+      "0.19"
+    ],
+    "C1_flux_fall_infinite": [
+      "7.2"
     ]
   },
   "breaks": {
@@ -1059,6 +1316,15 @@
       "membrane solved with nu = 1 (cylinder) instead of 0",
       "the two M-S diffusivities swapped",
       "Table 1: nC4 b_A read a decade low"
+    ],
+    "bakker_fall_measured": [
+      "data files read one row off"
+    ],
+    "refit_ratio_infinite": [
+      "data files read one row off"
+    ],
+    "funke_enhancement_measured": [
+      "data files read one row off"
     ],
     "SP_955_finite": [
       "IAST replaced by the multicomponent Langmuir (eq. 39)",
@@ -1204,6 +1470,23 @@
       "the two M-S diffusivities swapped",
       "Table 1: nC4 b_A read a decade low"
     ],
+    "bakker_fall_finite": [
+      "IAST replaced by the multicomponent Langmuir (eq. 39)",
+      "exchange coefficients removed (eq. 47) in the finite runs",
+      "eq. (43): the two exponents swapped",
+      "[Gamma] replaced by the identity",
+      "[Gamma] off-diagonal elements zeroed",
+      "membrane solved with nu = 1 (cylinder) instead of 0",
+      "the two M-S diffusivities swapped",
+      "Table 1: nC4 b_A read a decade low"
+    ],
+    "bakker_fall_infinite": [
+      "IAST replaced by the multicomponent Langmuir (eq. 39)",
+      "[Gamma] replaced by the identity",
+      "[Gamma] off-diagonal elements zeroed",
+      "membrane solved with nu = 1 (cylinder) instead of 0",
+      "Table 1: nC4 b_A read a decade low"
+    ],
     "flux_worst_rel_dev": [
       "IAST replaced by the multicomponent Langmuir (eq. 39)",
       "exchange coefficients removed (eq. 47) in the finite runs",
@@ -1262,6 +1545,45 @@
     "n1_collapse_solver_vs_eq12": [
       "membrane solved with nu = 1 (cylinder) instead of 0"
     ],
+    "D_ratio_nC4_C1": [
+      "the two M-S diffusivities swapped"
+    ],
+    "refit_SP_955_infinite": [
+      "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "refit_SP_5050_infinite": [
+      "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "refit_ratio_reciprocal": [
+      "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "C1_flux_fall_infinite": [
+      "exchange kept finite, eq. (43), at the refitted diffusivity ratio"
+    ],
+    "refit_SP_955_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "refit_SP_5050_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "SP_955_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "SP_5050_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "SP_funke_reciprocal": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "onsager_ratio_reciprocal_gap": [
+      "the saturation capacities left out of the reciprocal interpolation (eq. 43)"
+    ],
+    "onsager_ratio_eq43": [
+      "the reciprocal interpolation in place of eq. (43)"
+    ],
+    "dual_site_equal_capacity_C1_gap": [
+      "the dual-site isotherms replaced by single-site ones"
+    ],
     "continuation_path_dev": [
       "continuation ending at half the feed pressures"
     ],
@@ -1311,8 +1633,17 @@
     "langmuir_SP_over_printed": [
       "Table 1: nC4 b_A read a decade low"
     ],
+    "langmuir_SP_955_equal_capacities": [
+      "Table 1: nC4 b_A read a decade low"
+    ],
+    "C1_loading_pure_upstream": [
+      "Table 1: C1 b_A read 10 % high"
+    ],
     "theta_mix_at_S2200": [
       "Table 1: C1 b_A read 10 % high"
+    ],
+    "C1_loading_mixture_upstream": [
+      "IAST replaced by the multicomponent Langmuir (eq. 39)"
     ],
     "nc4_loading_drop_to_1e8": [
       "IAST replaced by the multicomponent Langmuir (eq. 39)"
@@ -1338,6 +1669,21 @@
     "SP_funke_15kPa": [
       "D_nC6 = 4 D_3MP instead of 5"
     ],
+    "funke_pure_model": [
+      "D_nC6 = 4 D_3MP instead of 5"
+    ],
+    "funke_pure_model_over_measured": [
+      "D_nC6 = 4 D_3MP instead of 5"
+    ],
+    "funke_enhancement_model": [
+      "D_nC6 = 4 D_3MP instead of 5"
+    ],
+    "funke_ratio_for_pure": [
+      "15 kPa of each hexane instead of 15 kPa total"
+    ],
+    "SP_funke_at_pure_ratio": [
+      "15 kPa of each hexane instead of 15 kPa total"
+    ],
     "funke_choice_spread": [
       "the 15-kPa-each reading computed at 15 kPa total"
     ],
@@ -1355,6 +1701,9 @@
     ],
     "langmuir_capacity_independence": [
       "Langmuir counterfactual with the Table 1 capacities (unequal)"
+    ],
+    "langmuir_SP_955_table1_capacities": [
+      "Langmuir with equal capacities in place of Table 1's"
     ],
     "langmuir_composition_spread": [
       "counterfactual run with the Table 1 isotherms through IAST"
@@ -1482,6 +1831,9 @@
       "time-step study levels read one off (0.025/0.0125 compared first)"
     ],
     "delta_shift_at_finest_dt": [
+      "time-step study levels read one off (0.025/0.0125 compared first)"
+    ],
+    "peak_time_shortfall_at_finest_dt": [
       "time-step study levels read one off (0.025/0.0125 compared first)"
     ],
     "front_jump_worst": [
