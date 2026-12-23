@@ -240,6 +240,60 @@
       "value": 2.2110003782954575,
       "rtol": 0.0001
     },
+    "r4p_agree_total": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.002603423701974441,
+      "min_margin": 1e-09
+    },
+    "r4p_marginal_total": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.0009757484601125056,
+      "min_margin": 1e-09
+    },
+    "r4p_fail_total": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.04212018500076299,
+      "min_margin": 1e-09
+    },
+    "r4p_within4_total": {
+      "kind": "exact",
+      "value": 19,
+      "margin": 0.004182448621583325,
+      "min_margin": 1e-09
+    },
+    "r4p_dist_I150_b3": {
+      "kind": "value",
+      "value": -0.025796340040341724,
+      "rtol": 0.0001
+    },
+    "r4p_dist_I150_b4": {
+      "kind": "value",
+      "value": -0.092120185000763,
+      "rtol": 0.0001
+    },
+    "r4p_dist_I225_b3": {
+      "kind": "value",
+      "value": -0.035817551378416676,
+      "rtol": 0.0001
+    },
+    "r4p_dist_I225_b4": {
+      "kind": "value",
+      "value": -0.12841782178074798,
+      "rtol": 0.0001
+    },
+    "r4p_under_I150_b4": {
+      "kind": "value",
+      "value": 0.092120185000763,
+      "rtol": 0.0001
+    },
+    "r4p_under_I225_b4": {
+      "kind": "value",
+      "value": 0.12841782178074798,
+      "rtol": 0.0001
+    },
     "r4_agree_total": {
       "kind": "exact",
       "value": 17,
@@ -347,6 +401,11 @@
       "value": 17,
       "margin": 3.553370831641473,
       "min_margin": 1e-09
+    },
+    "r4_above_Tstar_max_dist": {
+      "kind": "value",
+      "value": 0.004723502324715529,
+      "rtol": 0.0001
     },
     "r4_largest_grid_estimate": {
       "kind": "bound",
@@ -535,6 +594,43 @@
       "margin": 0.023998326345248233,
       "min_margin": 1e-09
     },
+    "r4p_cp6p3_agree": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.00048233402932770265,
+      "min_margin": 1e-09
+    },
+    "r4p_cp6p3_marginal": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.0008277905409672919,
+      "min_margin": 1e-09
+    },
+    "r4p_cp6p3_fail": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.023998326345248233,
+      "min_margin": 1e-09
+    },
+    "r4p_cp6p3_within4": {
+      "kind": "exact",
+      "value": 19,
+      "margin": 0.014486068937660655,
+      "min_margin": 1e-09
+    },
+    "r4_cp6p3_above_Tstar_beds": {
+      "kind": "exact",
+      "value": 19
+    },
+    "r4_cp6p3_above_Tstar_notagree": {
+      "kind": "exact",
+      "value": 3
+    },
+    "r4_cp6p3_above_Tstar_max_dist": {
+      "kind": "value",
+      "value": 0.016328040895432053,
+      "rtol": 0.0001
+    },
     "r4_cp7p7_agree": {
       "kind": "exact",
       "value": 17,
@@ -551,6 +647,30 @@
       "kind": "exact",
       "value": 3,
       "margin": 0.006950007569206967,
+      "min_margin": 1e-09
+    },
+    "r4p_cp7p7_agree": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.003772359204081991,
+      "min_margin": 1e-09
+    },
+    "r4p_cp7p7_marginal": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.00015932625837825239,
+      "min_margin": 1e-09
+    },
+    "r4p_cp7p7_fail": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.006950007569206967,
+      "min_margin": 1e-09
+    },
+    "r4p_cp7p7_within4": {
+      "kind": "exact",
+      "value": 18,
+      "margin": 0.0014506109390031094,
       "min_margin": 1e-09
     },
     "r4_cp7p7_nonlast_fail": {
@@ -586,13 +706,25 @@
       "margin": 0.0068249573449379805,
       "min_margin": 1e-09
     },
+    "r4p_tin703_fail_total": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0068249573449379805,
+      "min_margin": 1e-09
+    },
     "r4_tin734_nonagree_total": {
       "kind": "exact",
       "value": 0,
       "margin": 0.005276497675284471,
       "min_margin": 1e-09
     },
-    "r4_c23rule_fail_total": {
+    "r4p_tin734_nonagree_total": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.0012326952444531407,
+      "min_margin": 1e-09
+    },
+    "r4_loose_fail_total": {
       "kind": "exact",
       "value": 1,
       "margin": 0.007879814999237011,
@@ -609,6 +741,30 @@
       "value": 12,
       "structural": true,
       "note": "the quench beds of the design (four per pressure at three pressures, set by the label list); fixed by the design"
+    },
+    "r4p_within_tol": {
+      "kind": "exact",
+      "value": 0.04,
+      "structural": true,
+      "note": "the 4 % of the opening, a chosen limit on the volume distance; the count claim r4p_within4_total shows what moving the bed or the band does"
+    },
+    "r4_loose_agree_tol": {
+      "kind": "exact",
+      "value": 0.02,
+      "structural": true,
+      "note": "the AGREE threshold of the looser rule, a chosen value; the count claim r4_loose_fail_total shows what moving the FAIL threshold does"
+    },
+    "r4_loose_fail_tol": {
+      "kind": "exact",
+      "value": 0.1,
+      "structural": true,
+      "note": "the FAIL threshold of the looser rule, a chosen value"
+    },
+    "r4_tin_beds_total": {
+      "kind": "exact",
+      "value": 8,
+      "structural": true,
+      "note": "the eight beds of the intercooled converters at 150 and 225 atm (bed 1 and beds 2 to 4 at two pressures), set by the label list"
     },
     "r4_agree_tol": {
       "kind": "exact",
@@ -704,6 +860,75 @@
     ],
     "r4_cp7p7_nonlast_fail": [
       "1"
+    ],
+    "r4p_within4_total": [
+      "19"
+    ],
+    "r4p_within_tol": [
+      "4%"
+    ],
+    "r4p_dist_I150_b4": [
+      "-9.2%"
+    ],
+    "r4p_dist_I225_b4": [
+      "-12.8%"
+    ],
+    "r4p_under_I150_b4": [
+      "9%"
+    ],
+    "r4p_under_I225_b4": [
+      "13%"
+    ],
+    "r4p_agree_total": [
+      "9"
+    ],
+    "r4p_marginal_total": [
+      "10"
+    ],
+    "r4p_fail_total": [
+      "2"
+    ],
+    "r4p_cp6p3_agree": [
+      "7"
+    ],
+    "r4p_cp6p3_marginal": [
+      "12"
+    ],
+    "r4p_cp6p3_fail": [
+      "2"
+    ],
+    "r4p_cp7p7_agree": [
+      "7"
+    ],
+    "r4p_cp7p7_marginal": [
+      "11"
+    ],
+    "r4p_cp7p7_fail": [
+      "3"
+    ],
+    "r4p_tin703_fail_total": [
+      "0"
+    ],
+    "r4p_tin734_nonagree_total": [
+      "2"
+    ],
+    "r4_tin703_fail_total": [
+      "0"
+    ],
+    "r4_tin734_nonagree_total": [
+      "0"
+    ],
+    "r4_tin_beds_total": [
+      "8"
+    ],
+    "r4_loose_fail_total": [
+      "1"
+    ],
+    "r4_loose_agree_tol": [
+      "2%"
+    ],
+    "r4_loose_fail_tol": [
+      "10%"
     ],
     "r4_above_Tstar_beds": [
       "17"
@@ -931,6 +1156,79 @@
       "band of the highest reading only",
       "pellet on 10 and 20 cells"
     ],
+    "r4p_agree_total": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "AGREE threshold 0.03 instead of 0.01",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_marginal_total": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "AGREE threshold 0.03 instead of 0.01",
+      "FAIL threshold 0.10 instead of 0.05",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_fail_total": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "FAIL threshold 0.10 instead of 0.05"
+    ],
+    "r4p_within4_total": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04"
+    ],
+    "r4p_dist_I150_b3": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_dist_I150_b4": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_dist_I225_b3": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "pellet on 10 and 20 cells",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_dist_I225_b4": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_under_I150_b4": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the single printed reading A2b/A3a"
+    ],
+    "r4p_under_I225_b4": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the single printed reading A2b/A3a"
+    ],
     "r4_agree_total": [
       "pellet rate times (1 - eps) instead of divided by it",
       "Table I row of the neighbouring pressure",
@@ -1051,6 +1349,15 @@
       "T* read 10 K high",
       "band of the highest reading only"
     ],
+    "r4_above_Tstar_max_dist": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "T* of the neighbouring pressure",
+      "band of the highest reading only",
+      "pellet on 10 and 20 cells"
+    ],
     "r4_largest_grid_estimate": [
       "pellet on 10 and 20 cells"
     ],
@@ -1084,6 +1391,29 @@
     "r4_cp6p3_fail": [
       "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
     ],
+    "r4p_cp6p3_agree": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp6p3_marginal": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp6p3_fail": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp6p3_within4": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp6p3_above_Tstar_beds": [
+      "T* read 40 K high at both heat capacities"
+    ],
+    "r4_cp6p3_above_Tstar_notagree": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7",
+      "T* read 40 K high at both heat capacities"
+    ],
+    "r4_cp6p3_above_Tstar_max_dist": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7",
+      "T* read 40 K high at both heat capacities"
+    ],
     "r4_cp7p7_agree": [
       "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
     ],
@@ -1091,6 +1421,18 @@
       "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
     ],
     "r4_cp7p7_fail": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp7p7_agree": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp7p7_marginal": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp7p7_fail": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4p_cp7p7_within4": [
       "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
     ],
     "r4_cp7p7_nonlast_fail": [
@@ -1108,11 +1450,17 @@
     "r4_tin703_fail_total": [
       "variant inlet 673.15 K"
     ],
+    "r4p_tin703_fail_total": [
+      "variant inlet 673.15 K"
+    ],
     "r4_tin734_nonagree_total": [
       "variant inlet 673.15 K"
     ],
-    "r4_c23rule_fail_total": [
-      "C2.3 verdict thresholds with FAIL at 0.05"
+    "r4p_tin734_nonagree_total": [
+      "variant inlet 673.15 K"
+    ],
+    "r4_loose_fail_total": [
+      "thresholds 2 % and 10 % with FAIL at 0.05"
     ],
     "r4_cp_base": [
       "base heat capacity 9.0 instead of 7.0 in the bed 3 verdict"
@@ -1164,7 +1512,7 @@
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 37,
+    "recorded": 37
   }
 }

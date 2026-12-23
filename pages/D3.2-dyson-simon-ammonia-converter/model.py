@@ -10,9 +10,11 @@ fugacity coefficients, ``Ka`` and the effectiveness factor are passed in as call
 dictionary ``const`` (C2.3's ``CONSTANTS``; every function takes it so that a break row is one call; the optional keys ``ln10``, ``lr_sign`` and ``dlngamma_h2_term`` exist only so
 that a break row can move D3 and D4). The generic
 part (``adiabatic_line``, ``bed_exit``, ``bed_nodes``, ``bed_integral``, ``quench_step``, ``intercool_step``,
-``converter``) knows nothing of ammonia and can be reused by another converter page; the ammonia-specific part
-(``dlnka_dT``, ``dh0_half_cal``, ``dlngamma_dT``, ``dh_real_full_cal``, ``max_rate_ratio``, ``max_rate_temperature``,
-``eta_from_x3``) reads the printed constants.
+``flow_fractions``) knows nothing of ammonia and can be reused by another converter page; ``converter`` is for
+ammonia only, because it takes the temperature rise from ``adiabatic_rise``, the ammonia heat of Eqs 2 and 6 to 8
+(for another reaction, compute your own ``dtad`` and loop over the beds with the generic functions). The
+ammonia-specific part (``dlnka_dT``, ``dh0_half_cal``, ``dlngamma_dT``, ``dh_real_full_cal``, ``adiabatic_rise``,
+``converter``, ``max_rate_ratio``, ``max_rate_temperature``, ``eta_from_x3``) reads the printed constants.
 
 The values the page CHOOSES (the paper prints none of them) sit in the dictionary ``DESIGN``.
 """
