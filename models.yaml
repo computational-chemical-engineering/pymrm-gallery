@@ -6273,12 +6273,13 @@ models:
       constants, but for R from 0.01 to 100 they miss the integrals by up to 6.7 % <!-- claim: maxrel_gam --> for the dissipation and 1.7 % <!-- claim: maxrel_pxy --> for the
       shear stress, beyond three significant figures, read as a relative deviation of at most half a percent (CHOSEN). The restitution coefficient reaches
       zero at R = 2.78 <!-- claim: R_e0_fit --> from the fits and R = 2.96 <!-- claim: R_e0_exact --> from the integrals,
-      neither the printed value. The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off. At the four tested restitution values, the sampled slopes of tan phi_D above nu = 0.3
+      neither the printed value. Both maxima lie where eq 3.17 gives e < 0 <!-- claim: e_at_max_gam -->; for 0 <= e <= 1 (R up to 2.96 <!-- claim: R_e0_exact -->) the largest deviations are 5.5 % <!-- claim: maxrel_gam_e01 --> for the dissipation
+      and 0.4 % <!-- claim: maxrel_pxy_e01 --> for the shear stress.
+      The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off. At the four tested restitution values, the sampled slopes of tan phi_D above nu = 0.3
       are positive, consistent with the rise the paper reports and attributes to a failure of the model at large nu. With its closures, pymrm solves a sheared granular layer between walls held below
       the homogeneous granular temperature, a case the paper does not pose, under that chosen wall condition, at a solids fraction in the range where the paper attributes the rise of tan phi_D with nu to "a failure of the present model at large ν" (p. 254).
     section: E
     status: published
-    page: pages/E2.9-lun-kinetic-theory-granular-shear/
     page: pages/E2.9-lun-kinetic-theory-granular-shear/
     tier: T1
     priority: P3
