@@ -292,7 +292,7 @@ def orders_with_ratio(vals, ratio):
 #    conductivity's is $\kappa\epsilon^{3/2}$, as J3.4 established from the
 #    paper's own Figure 2.
 # 3. **The factor 2 in the concentration term** of the current equation
-#    (thermodynamics of a 1:1 salt) is kept, as on J3.4.
+#    (the authors' erratum of 2018, and thermodynamics of a 1:1 salt) is kept, as on J3.4.
 #
 # Reduction-specific assumptions, both first-order consistent: the transference
 # number is evaluated at $c_0$ in the SPMe (the DFN lets it vary with $c$), and

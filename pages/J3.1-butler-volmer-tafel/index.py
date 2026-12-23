@@ -283,10 +283,11 @@
 # every threshold below scales with it. Both are reported.
 #
 # **One thing this page takes over from `J3.4`: the factor $\nu=2$** in the
-# concentration term of Doyle's Eq. 5. Thermodynamics requires it for a 1:1 salt and
-# the printed equation omits it, so `J3.4` uses it, and so does this page. The
+# concentration term of Doyle's Eq. 5. The equation printed in 1993 omits it; the
+# authors added it in an erratum in 2018 (doi 10.1149/2.1181811jes), and thermodynamics
+# requires it for a 1:1 salt. `J3.4` uses it, and so does this page. The
 # published curves may have been computed without it; that is an inference on `J3.4`,
-# not a statement of the paper. The factor is about the electrolyte potential, not the
+# not a statement of the paper or the erratum. The factor is about the electrolyte potential, not the
 # kinetics. The cell is run with the factor 2, and at $I=10$ and $20$ A/m² also with 1:
 # the overpotentials keep their place, the utilisation at the cutoff does not.
 #
@@ -367,8 +368,8 @@ J34 = load_claims(PAGE_J34)          # J3.4's committed claims, quoted beside th
 # * **The Bruggeman exponent of the salt flux** is read as $D\varepsilon^{0.5}$
 #   on `J3.4`, which this page's cell inherits; it enters the cell's transport,
 #   not the kinetics.
-# * **The factor $\nu=2$ in Eq. 5** is used on `J3.4` because thermodynamics requires
-#   it; the printed equation has 1. The cell is run both ways below: the regime of each
+# * **The factor $\nu=2$ in Eq. 5** is used on `J3.4` because the authors' erratum of
+#   2018 and thermodynamics require it; the equation printed in 1993 has 1. The cell is run both ways below: the regime of each
 #   electrode does not depend on it, the utilisation at the cutoff does.
 
 # %%
@@ -2289,8 +2290,8 @@ print("measured above, so this is an error class worth being able to see.")
 # ### The factor in Eq. 5 moves the cutoff, not the regimes
 #
 # The page uses $\nu=2$ in the concentration term of Doyle's Eq. 5, as `J3.4` does,
-# because thermodynamics requires it; the printed equation has 1, and the published
-# curves may have been computed with that. The term is in the electrolyte potential
+# because the authors' erratum and thermodynamics require it; the equation printed in 1993
+# has 1, and the published curves may have been computed with that. The term is in the electrolyte potential
 # equation, not in the kinetics, so it should not move the overpotentials much. "Should not" is not a check, so the cell is run
 # both ways, at $I=10$ and at $I=20$ A/m².
 

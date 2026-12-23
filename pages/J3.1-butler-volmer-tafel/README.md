@@ -211,6 +211,9 @@ and the salt identity are measured on this page, each with a break row.
 
 ## Corrections
 
+- 2026-12-23. The page gave thermodynamics as the only ground for the factor 2 in Eq. 5.
+  Doyle, Fuller and Newman added it themselves in an erratum of 2018
+  (doi:10.1149/2.1181811jes). The page always used the factor, so no number changes.
 - 2026-08-02. The *I* = 20 A/m² envelope was read at the march endpoint, where
   `v_stop = 1.55` V stops the stepper, instead of at Doyle's cutoff. The page
   said "collapses at *u* = 0.40" and gave the cathode peak there as "the largest
@@ -277,5 +280,5 @@ No dataset of its own, and **no figure was digitised**. Two files are loaded
 cross-page from `J3.4`: its reviewed parameter set and its stated-results table.
 The page lists `J3.4`'s findings about those rows (the reconstructed
 conductivity, the Bruggeman exponent of the salt flux, the factor ν = 2 that
-Eq. 5 as printed omits) and whether each matters here. `J3.4` must stay published for this page
+Eq. 5 as printed omits and the authors' erratum of 2018 adds) and whether each matters here. `J3.4` must stay published for this page
 to execute.

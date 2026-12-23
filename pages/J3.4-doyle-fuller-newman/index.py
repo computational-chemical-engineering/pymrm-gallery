@@ -37,15 +37,15 @@
 # the result against the paper's own simulated curves and stated numbers.
 #
 # **Solved with a constant conductivity recovered from the paper's own dimensionless
-# groups, with twice the printed concentration term in the potential equation (Eq. 5),
-# which thermodynamics requires for this salt, and with the porosity exponent that the
+# groups, with the factor 2 in the concentration term of the potential equation (Eq. 5)
+# that the authors added in an erratum in 2018, and with the porosity exponent that the
 # paper's own figures select, the model follows the paper's four discharge curves with a
 # mean absolute deviation of 25.5 mV; no parameter value is fitted. It loses too much voltage on
 # discharge and on charge, and at the same current density about 3 times as much on charge.
 # The cause is not identified: a doubled conductivity (8.5 mV) and a tenfold exchange
 # current density at the lithium (7.7 mV) fit the discharge curves about equally well, and the paper's
-# printed values exclude both. Eq. 5 as printed comes closer on discharge and on charge, so
-# the published curves may have been computed with it. Those curves are simulations, so
+# printed values exclude both. Eq. 5 as first printed, without that factor, comes closer on discharge
+# and on charge, so the published curves may have been computed with it. Those curves are simulations, so
 # none of this is a test against experiment.**
 
 # %%
@@ -242,8 +242,10 @@ def brk(row, metric, broken):
 # reproduce the emf of the concentration cell
 # Li $\vert$ LiX($c_1$) $\vert$ LiX($c_2$) $\vert$ Li, which is
 # $\frac{\nu RT}{F}\int(1-t^0_+)\,\mathrm{d}\ln c$ with $\nu=\nu_++\nu_-=2$:
-# a thermodynamic identity, not a modelling choice. The page uses the factor 2 and
-# shows below what the printed version does to the results.
+# a thermodynamic identity, not a modelling choice. The authors corrected the
+# equation themselves in 2018: their erratum (reference below) says that Eq. 5
+# "includes a typographical error" and prints it with the factor 2. The page uses the
+# corrected equation and shows below what the first printed version does to the results.
 #
 # **3. The one input that is not in the paper at all: the conductivity.**
 # Appendix A says the conductivity of PEO-LiCF$_3$SO$_3$ "was fit to a
@@ -1166,7 +1168,8 @@ claims.count("brug_newton_ends_salt_exhausted", -np.log10(np.maximum(ends_newton
 # ### 4b. The factor the printed Eq. 5 is missing
 #
 # Eq. 5 as printed gives $-\frac{RT}{F}(1-t^0_+)$ for the coefficient of
-# $\nabla\ln c$; a 1:1 salt requires twice that, as argued under *Parameters*.
+# $\nabla\ln c$; a 1:1 salt requires twice that, as argued under *Parameters*, and the
+# authors' erratum of 2018 prints it so.
 # The table runs both on the discharge curves, the charge curve and the porosity the
 # paper finds best.
 
@@ -1219,8 +1222,9 @@ display(Markdown(
     f"the 1.9 V crossings, which the two versions bracket at {N_BRACKET} of {len(CURVES)} currents, and "
     f"the 1.7 V cutoff ({NU1M['nu1_u_at_cutoff_I10']:.3f} against the stated {U84_TXT:.2f}, where the "
     f"factor 2 gives {CM['u_at_cutoff_I10']:.3f}). The published curves may therefore have been "
-    f"computed with Eq. 5 as printed; that is an inference, the paper does not say it. The page uses "
-    f"the factor 2 because the thermodynamic identity requires it, not because the figure does."))
+    f"computed with Eq. 5 as printed; that is an inference. Neither the paper nor the erratum, which "
+    f"calls the error typographical, says which form was computed. The page uses the factor 2 because "
+    f"the erratum and the thermodynamic identity require it, not because the figure does."))
 
 # %% [markdown]
 # ### 5. The utilisation the paper states
@@ -1472,8 +1476,8 @@ display(Markdown(
 #
 # **It confronts two ambiguities in the printed model** with the paper's own
 # figures: the Bruggeman exponent in the salt flux, which Figure 2 decides, and
-# the factor in Eq. 5, where the printed form comes closer to the discharge and
-# charge curves and thermodynamics requires twice it.
+# the factor in Eq. 5, where the form first printed comes closer to the discharge and
+# charge curves, while the authors' erratum and thermodynamics require twice it.
 #
 # **It sweeps the optimisation the paper reports in one sentence**, a maximum of
 # utilisation over cathode porosity at constant capacity. Swept and refined, the
@@ -1533,6 +1537,8 @@ display(Markdown(
 # *Modeling of galvanostatic charge and discharge of the lithium/polymer/insertion
 # cell*, J. Electrochem. Soc. **140**(6) 1526–1533 (1993),
 # [doi:10.1149/1.2221597](https://doi.org/10.1149/1.2221597).
+# Erratum, which adds the factor 2 to Eq. 5: J. Electrochem. Soc. **165**(11) X13 (2018),
+# [doi:10.1149/2.1181811jes](https://doi.org/10.1149/2.1181811jes).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
