@@ -1,0 +1,15 @@
+# Vortmeyer and Berninger (1982), AIChE J. 28(3), 508-510, doi 10.1002/aic.690280321. Table 1 (journal page 509 = PDF page 2).
+# Every value read from a 300 ppi render of the page image; the text layer was not used. Read with dtype=str.
+quantity,value,unit,note
+cf,1013,J kg-1 K-1,fluid specific heat
+cs,837.4,J kg-1 K-1,solid specific heat
+dp,0.003,m,printed 3 10^-3
+ks,0.1826,W m-1 K-1,bed conductivity without flow
+kf_molecular,0.0307,W m-1 K-1,molecular conductivity of the fluid
+T0,293,K,initial temperature
+Tin,433,K,inlet temperature
+eps,0.4,-,mean bed voidage
+eta,21.3889e-6,kg m-1 s-1,fluid viscosity (printed 21.3889 10^-6)
+rho_f,0.994,kg m-3,fluid density
+rho_s,2480,kg m-3,solid density
+Pr,0.706,-,Prandtl number

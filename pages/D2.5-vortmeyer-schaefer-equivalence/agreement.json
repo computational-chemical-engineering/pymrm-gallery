@@ -244,6 +244,11 @@
       "value": 0.06012289946712112,
       "rtol": 1e-06
     },
+    "gas_onephase_max_t005": {
+      "kind": "value",
+      "value": 0.05040031419009072,
+      "rtol": 1e-06
+    },
     "theta2_z0_t015": {
       "kind": "value",
       "value": 0.9989191394378154,
@@ -324,6 +329,11 @@
       "value": 0.03391496790531012,
       "rtol": 1e-06
     },
+    "gas_onephase_max_t015": {
+      "kind": "value",
+      "value": 0.027494731426210645,
+      "rtol": 1e-06
+    },
     "lead_over_invSt_t005": {
       "kind": "value",
       "value": 0.0005872849417787318,
@@ -333,6 +343,13 @@
       "kind": "value",
       "value": -0.00022808190027567843,
       "rtol": 0.001
+    },
+    "onepct_max_abs_diff": {
+      "kind": "bound",
+      "value": 0.009966154690632265,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the opening's 1 % of the step: the larger of the two largest differences, at tau = 0.05 and 0.15"
     },
     "space_order_min": {
       "kind": "bound",
@@ -636,6 +653,12 @@
       "structural": true,
       "note": "the chosen round time of the profile reads"
     },
+    "tau_round_second": {
+      "kind": "exact",
+      "value": 0.15,
+      "structural": true,
+      "note": "the second round time of the profile reads"
+    },
     "check_values_reproduced": {
       "kind": "exact",
       "value": 47,
@@ -801,6 +824,13 @@
       "first-order upwind convection",
       "space ladder with 2000 cells for 2430"
     ],
+    "gas_onephase_max_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
     "theta2_z0_t015": [
       "Nu from Eq. 18 for Eq. 19",
       "first-order upwind convection"
@@ -895,6 +925,13 @@
       "first-order upwind convection",
       "space ladder with 2000 cells for 2430"
     ],
+    "gas_onephase_max_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
     "lead_over_invSt_t005": [
       "Nu from Eq. 18 for Eq. 19",
       "first-order upwind convection",
@@ -903,6 +940,12 @@
     "lead_over_invSt_t015": [
       "Nu from Eq. 18 for Eq. 19",
       "space ladder with 2000 cells for 2430"
+    ],
+    "onepct_max_abs_diff": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection"
     ],
     "space_order_min": [
       "Nu from Eq. 18 for Eq. 19",
