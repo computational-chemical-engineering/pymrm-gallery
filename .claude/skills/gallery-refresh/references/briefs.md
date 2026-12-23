@@ -95,6 +95,10 @@ Read first, and nothing else up front:
 7. When the facts file lists borrowed data (`load_data(..., page=<another page>)`):
    AGENTS.md section "Data rules", and the source page's README findings on the rows
    you use.
+8. .claude/skills/gallery-refresh/references/message-checks.md. Answer its nine questions
+   from the source PDF for the old page's opening, description, "What pymrm adds" and
+   Reuse before you carry them over: old text is not presumed true. Put one line per
+   question in the progress file.
 Everything else (AGENTS.md, claims-design, page-infrastructure, api-map,
 style-guide, numerics, learnings rows) by grep when a question needs it. The old page
 is pages/<PAGE>/build_page.py: its cells are the strings passed to
@@ -184,7 +188,9 @@ models.yaml, and new rows appended at the end of docs/refresh-learnings.md (re-r
 each shared file's end right before editing it).
 
 Read first, and nothing else up front: the refresh checklist
-(.claude/skills/gallery-refresh/references/refresh-checklist.md, all of it); <FACTS>;
+(.claude/skills/gallery-refresh/references/refresh-checklist.md, all of it);
+message-checks.md beside it, its nine questions answered from the source PDF for the old
+opening, description, "What pymrm adds" and Reuse before you carry them over; <FACTS>;
 templates/index.py and templates/bootstrap_cell.py; pages/<WORKED>/index.py (layout,
 Claims cell, break table) and its README Corrections; the old build_page.py by range;
 when the facts file lists borrowed data, AGENTS.md section "Data rules" and the
@@ -217,7 +223,12 @@ end; it skips test_model.py and check_model.py when the page has none).
 Report at most 400 words, as in A.
 ```
 
-## B. Review (`gallery-reviewer`)
+## B. Review: two reviewers at the same time
+
+`gallery-reviewer` with the brief below, and `gallery-source-reviewer` with the same page,
+checkout, venv and source lines and nothing else. Neither sees the other's report. In a test
+on two pages (22 Dec 2026) the two kinds of review had 6 must-fix items in common out of 21.
+Merge the lists yourself before the fix round.
 
 ```
 Review the refreshed gallery page <ID> (<title>) before it is committed. Advice only.
@@ -229,6 +240,8 @@ index.ipynb on origin/main. Facts: <FACTS>. Implementer notes:
 learnings rows <ROWS>.
 
 Implementer's findings to verify: <the report restated as facts, with numbers>.
+
+Source: <PDF path(s) in ~/papers/pymrm-gallery, or "not on disk">.
 
 What to check, in this order:
 1. <the riskiest judgement call: a reversed conclusion, a changed reading, a cited page>
@@ -273,3 +286,23 @@ Acceptance: the standard acceptance in your agent definition, for pages/<PAGE>
 (<lane>; expected non-OK agreement lines: <...>).
 Report at most 250 words: one line per item, the accept_page summary, new claim values.
 ```
+
+## D. Check of a correction (`gallery-source-reviewer`), when a published statement changed
+
+```
+Independent check of the corrections to gallery page <ID> before they are merged. You are
+neither the finder nor the fixer. Try to refute the new text. Advice only.
+Look at: `git -C <WT> diff origin/main...HEAD -- pages/<PAGE> models.yaml` (skip
+index.ipynb and agreement.json) and the source: <PDF paths>. Read the audit or review
+(<path>) only AFTER you have judged each changed statement yourself.
+For every changed or new statement: the nine questions of message-checks.md; is a number a
+claim with a finite break row; did the correction go too far (a sound statement removed, an
+eye reading given without its error); is the old wording left anywhere; are the dated
+Corrections lines true about the old text?
+Special points: <coordinator's>
+Output: verdict (merge / fix first), numbered items MUST or SHOULD with file:line, evidence
+and exact replacement, how many source statements you read on the image, what you did not check.
+```
+
+One check is enough when the fix round after it changes only what the check asked for;
+the coordinator then reads the opening and that diff.
