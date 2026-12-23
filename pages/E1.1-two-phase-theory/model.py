@@ -1,9 +1,9 @@
 """Model of page E1.1: a compressible gas column through a bubbling fluidised bed.
 
 Toomey and Johnstone (1952) note that the gas must expand as the pressure falls
-through the bed and never compute the effect. ``CompressibleBed`` solves for the
+through the bed and do not compute the effect. ``CompressibleBed`` solves for the
 pressure profile and the expanded bed height with their own equation (1)
-expansion law and their own measured bed weight, by a pymrm finite-volume Newton
+expansion law and the bed weight of their Table 2, by a pymrm finite-volume Newton
 solve, and gives two validation routes: the closed form (the equation
 separates) and an adaptive Runge-Kutta integration with a terminal event.
 """

@@ -67,14 +67,14 @@ acquisition:
       ratio_..._smudged                    read, but with reduced confidence
 
     A PARTIAL RECOVERY EXISTS AND IS NOT WRITTEN INTO THIS FILE. Table 3 prints
-    dP_ke/L for thirteen runs, and dividing by dP_mf/L_mf gives an independent
-    estimate of the same ratio. The notebook computes it in section 5b and prints
+    dP_ke/L for thirteen runs, and dividing by dP_mf/L_mf gives the same ratio,
+    apparently from the authors' fitted lines. The notebook computes it in section 5b and prints
     both columns side by side. Ten of the thirteen Table-3 runs have a legible
     Table-2 ratio AND an unambiguous row match (bead 2 at G = 737 matches two
     different Table-2 rows; bead 2 at G = 141 and bead 4 at G = 346 have no
     legible ratio). Over those ten the two agree to a median of 5.25 %, a worst
     of 24.5 % and an RMS of 9.41 % - good enough to quote as an inference and to
-    use as the page's only guard on the dP_ke/L column itself, and NOT good
+    use as a guard on the dP_ke/L column itself, and NOT good
     enough to store as data. Their deviations scatter about zero rather than
     about +18.5 %, which is what decides that the L of Table 3 is L_mf and not
     the expanded L_f.

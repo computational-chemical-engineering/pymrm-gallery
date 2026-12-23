@@ -1,5 +1,18 @@
 # E1.1: Two-phase theory of fluidisation
 
+**If the dense phase keeps a constant flow, Toomey and Johnstone's equation (3),
+$(u_f-u_{mf})A = V_g$, gives the bubbles 31 % <!-- claim: postulate_excess_at_2umf -->
+too much gas at twice the minimum fluidisation velocity, by the mean of the paper's own
+four estimates of where bubbling starts.** Here $u_f$ is the superficial gas velocity, $u_{mf}$ its value at minimum
+fluidisation, $A$ the bed area and $V_g$ the gas flow in the bubbles. Their two-phase
+theory of 1952 says that a bed stays one phase up to a critical velocity $u_e$ and that
+all gas beyond it passes as bubbles; equation (3) puts $u_{mf}$ in the place of $u_e$,
+while the four estimates put $u_e$ 15 to 45 % <!-- claim: ue_excess_max --> above $u_{mf}$. On the same assumption the
+excess falls to under 3 % <!-- claim: Y_at_10umf_excess --> at $10u_{mf}$, but the paper reports no measured bubble flow,
+so nothing here tests that assumption. The estimates are extrapolated from pressure
+drops of Lewis, Gilliland and Bauer on four particle sizes; the authors' own beads do
+not reach low enough velocities, as the paper says.
+
 From Toomey, R. D. & Johnstone, H. F., *Gaseous Fluidization of Solid Particles*,
 Chemical Engineering Progress **48**(5) 220–226, May 1952 (presented at the
 Forty-third Annual Meeting, AIChE, Columbus, Ohio).
@@ -26,7 +39,7 @@ verified from the scan's own title page and running footers.
 
 Each CSV has a `.meta.yaml` provenance sidecar.
 
-## Read this first: whose particles the headline is about
+## Whose particles the ratios describe
 
 The four intercept ratios this page turns on, `u_mf/u_e` = 0.85, 0.69, 0.83,
 0.87, are printed by Toomey and Johnstone, but they are read off **Lewis,
@@ -36,21 +49,24 @@ sizes tabulated in this paper. The authors say so in the sentence before them:
 > *"Only the data of Lewis, Gilliland and Bauer (12) extend to low enough
 > velocities to obtain an accurate indication of the point of intersection."*
 
-and their Figure 3 separates the two sets in its own legend, three filled
+and their Figure 3 separates the two sets in its own legend, three
 curves, *"AUTHORS' DATA"*, at `D_p` = 0.0148, 0.00861, 0.00418 in., and four
-open curves, *"DATA OF LEWIS, GILLILAND AND BAUER"*, at 0.0224, 0.0178, 0.0112,
-0.00881 in. Four open curves, four printed ratios.
+curves, *"DATA OF LEWIS, GILLILAND AND BAUER"*, at 0.0224, 0.0178, 0.0112,
+0.0061 in. Four of their curves, four printed ratios.
 
-So this page tests **the postulate**, on numbers this paper printed and read. It
-is **not** a measurement of `u_e` for this apparatus, and the notebook says so in
-its title cell, in Results §4 and in the Reuse section as well as here.
+So this page is about **equation (3)**, with numbers this paper printed. It is
+**not** a measurement of `u_e` for this apparatus, and the notebook says so in its
+title cell, in Results §4 and in the Reuse section as well as here.
 
-The page runs the refit on the authors' own beads anyway, the one it declines to
-rely on. Fitting equation (11) on the legible cells, restricted to runs sharing a
-bed height, gives `u_mf/u_e` = **2.05, 0.93, 0.47** for beads 2, 3 and 4: a
-factor 4.4 spread **straddling 1**. Their own apparatus cannot fix even the sign
-of the effect. That is what makes Lewis, Gilliland and Bauer's ratios
-load-bearing rather than incidental.
+The authors' own beads do not reach low enough velocities to test the ratio, as the
+paper says. A refit of equation (11) on the three or four legible cells per bead of
+Table 2 gives `u_mf/u_e` = 2.05, 0.93 and 0.47, too few points to use: with bead 2's
+lowest run taken from Table 3 its 2.05 becomes
+1.16 <!-- claim: own_bead2_ratio_with_table3_run -->. The authors' own lines for these
+beads (Figure 3, and the `ΔP_ke/L` column of Table 3, which lies on them) give
+1.02 <!-- claim: own_line_ratio_bead2 -->, 0.99 <!-- claim: own_line_ratio_bead3 -->
+and 1.01 <!-- claim: own_line_ratio_bead4 --> with air at 200 °F. Those lines appear to
+be drawn through the calculated `u_mf` points, so they do not test the ratio either.
 
 ## Why this page exists next to `E2.1`
 
@@ -58,7 +74,8 @@ load-bearing rather than incidental.
 `δ = (u₀ − u_mf)/u_b` is **assumed**. That page is tier 6 and says so: nothing on
 it is compared with a measurement, and structurally nothing on it can be.
 
-Toomey and Johnstone printed the postulate *and* the data. This page is the test.
+Toomey and Johnstone print the equation *and* four estimates of the velocity at which
+bubbling starts. This page puts the two together.
 
 ## The reprint route was tried and failed
 
@@ -71,45 +88,50 @@ Davidson and Harrison instead. `AGENTS.md` records this as the canonical example
 of a reprint that carries the equation but not the case. Only the original would
 do, and this page is built from it.
 
-## The postulate has two halves and the printed numbers separate them
+## The paper keeps two velocities apart; equation (3) does not
 
-Equation (3), journal page 223:
+The postulate (p. 222) is that the bed stays single-phase up to a critical condition,
+reached at the velocity `u_e`, and that all gas beyond it passes as bubbles. Equation
+(3), journal page 223, puts `u_mf` in the place of `u_e`:
 
 ```
 (u_f − u_mf) A = V_g
 ```
 
-Four columns later, on page 224, the authors report where the intercept of the
-equation (11) lines actually lands, for Lewis, Gilliland and Bauer's particles,
-as the section above explains:
+On page 224 the authors report where the intercept of the equation (11) lines lands,
+for Lewis, Gilliland and Bauer's particles, as the section above explains:
 
 > *"For the four particle diameters, the ratio u_mf/u_e is 0.85, 0.69, 0.83,
 > 0.87."*
 
-- **The half that survives**: the dense-phase flow really is constant,
-  independent of `u_f`. That is what the straight lines demonstrate.
-- **The half that fails**: that constant is not `u_mf`. It is about 1.23 `u_mf`,
-  so the visible bubble flow is `Y = 0.765` of the postulate's at `u_f = 2 u_mf`,
-  and `0.646` (200 °F) or `0.756` (70 °F) at the lowest of Toomey and Johnstone's
-  own runs that robustly bubbles.
+- These ratios put `u_e` 15 to 45 % above `u_mf`, so equation (3) assigns
+  `(u_e − u_mf)A` too much gas to the bubbles. At the mean ratio `u_e` is about
+  1.23 `u_mf`, and the bubble flow is `Y` = 0.765 <!-- claim: Y_at_2umf --> of equation
+  (3)'s at `u_f = 2 u_mf`, if the dense phase keeps the constant flow `u_e`.
+- For bead 3 at its lowest run `Y` would be 0.646 (200 °F) or 0.756 (70 °F), if Lewis,
+  Gilliland and Bauer's mean ratio is assumed for that bead; the authors' own line for
+  bead 3 gives 0.99 for that ratio.
+- The paper takes the good fit of the straight lines of Figure 3 as support for a
+  dense-phase flow that does not depend on `u_f` (p. 225). The lines are consistent with
+  that, but they would be equally straight if the dense phase took a fixed share of the
+  extra gas. The paper reports no measured bubble flow.
 
-Everything after 1952 kept the second half.
+## The other results
 
-## The three results, in order of how hard they are to argue with
-
-**1. The bed-weight identity, and the claim Toomey makes without quantifying it.**
+**1. The bed weight: Tables 1 and 2 are consistent.**
 In the printed Discussion, Max Leva asks whether ΔP_ke is an increase over what
 one would calculate from the weight of the bed, and Toomey replies that the
 pressure drop at incipient fluidisation *"has been both calculated and measured
-and the results checked very closely"*. He never says how closely.
-`ΔP_mf/L_mf` from Table 2 must equal `(1−ε)(ρ_s−ρ_g)g` from Table 1, a
-manometer over a ruler against a pycnometer and a tapped-bed voidage. Worst
-single run **0.49 %** over 25 runs and four independently printed voidages, and
-that residual is not the voidages' fault, as the page's printed rounding budget
-shows: ε buys 0.079–0.086 %, ρ_s about 0.28 %, and Table 2's own last digits
-0.31–0.85 %. The worst run sits essentially on its own Table-2 rounding floor
-(0.4884 % against 0.3782 %), so the identity holds to the resolution the printed
-data allow.
+and the results checked very closely"*. The tables cannot test that with certainty.
+`ΔP_mf/L_mf` from Table 2 agrees with `(1−ε)(ρ_s−ρ_g)g` from Table 1 (maximum void
+fraction of the fixed bed): worst single run **0.49 %** over 25 runs and four printed
+voidages, which is 0.69 <!-- claim: bedweight_worst_over_rounding --> of the rounding of
+the printed inputs of that run. Within a bead size `ΔP_mf/L_mf` scatters by
+0.198 % <!-- claim: bedweight_within_bead_rms -->, and rounding of the printed digits
+alone gives 0.193 % <!-- claim: bedweight_rounding_rms -->, while the paper gives 2 % as
+the average agreement of duplicate pressure drops. So the column is probably the
+calculated bed weight, and the check shows that the two tables are consistent and that
+the digits are read correctly.
 
 The identity is also the tool that decided four otherwise ambiguous digits of
 Table 2 and recovered bead 3's illegible void fraction (0.41929 → printed 0.420).
@@ -123,9 +145,9 @@ recomputes to within 0.79 % for bead sizes 3 and 4 across nine rows. Bead size
 divisor requires, with a peak-to-peak spread about that offset of 0.089 %,
 forty-five times smaller than the offset. Reading noise cannot do that; a single
 wrong constant can. The column was evaluated with `D_p ≈ 0.0160 in.` where
-**three independent printings** say 0.0148 in.: Table 1's inch column, Table 1's
-micron column, and the label on the authors' own curve in Figure 3. So the error
-is in Table 3's arithmetic, not in the particle size. **Reported, not repaired.**
+Table 1 (inch and micron columns), Table 2 and the label on the authors' own curve in
+Figure 3 all print 0.0148 in. or its equivalent. So the error is in Table 3's
+arithmetic, not in the particle size. **Reported, not repaired.**
 
 Bead 4 carries the same signature six times weaker, offset +0.690 %, spread
 0.180 %, implied `D_p` = 0.00424 in. against a printed 0.00418 in., and the page
@@ -138,28 +160,27 @@ of the particle diameter"*; it says on p. 224 that `u_mf/u_e` shows no dependenc
 on particle diameter; and the five printed incipient-fluidisation Reynolds
 numbers give `u_mf ~ D_p^1.51 ± 0.13` (and `D_p^1.47` from the two end points
 with no fit at all). The gap is a full unit, 7.9 standard errors. All three
-cannot be true. (Equation (13) itself is printed for `u_t`, the terminal
-velocity, not `u_e`, the p. 226 Notation separates the subscripts, so the page
-quotes the prose sentence, which is where the identification is actually made.)
+cannot be true if the velocity of the p. 225 sentence is `u_e`. The paper marks the weak
+one itself: extending a constant Reynolds number to a range of particle sizes *"needs
+further verification"* (p. 225), and the `D_p^0.5` of equation (13) rests on that.
+(Equation (13) is printed for `u_t`, which the p. 226 Notation keeps apart from `u_e`.)
 
-**4. A cross-check on the column nothing else can see.** Table 3's `ΔP_ke/L` is
-used in exactly one place, as Figure 5's ordinate, and `fig5_null_gain` is a poor
-guard on it (a +30 % single-cell error drifts that metric 0.07–12 %, mostly
-inside CI's 5 % tolerance). Dividing `ΔP_ke/L` by `ΔP_mf/L_mf` gives an
-independent estimate of Table 2's `ΔP_ke/ΔP_mf` column: over the ten runs where
-both are legible and the row match is unambiguous, median **5.25 %**, worst
-24.5 %, RMS 9.41 %. That is `dPke_cross_check_rms`, it has its own break rows,
-and it is the *partial recovery* the dataset sidecar refers to, computed, not
-asserted.
+**4. Two checks on Table 3's `ΔP_ke/L`.** `fig5_null_gain` is a poor
+guard on this column (a +30 % single-cell error drifts that metric 0.07-12 %, mostly
+inside CI's 5 % tolerance). Table 3's column lies on straight lines in `ln G` to
+0.001 <!-- claim: table3_line_worst_residual --> in `ΔP_ke/ΔP_mf`, so it appears to be
+taken from the authors' fitted lines, and a misread cell stands out. Against Table 2's
+legible `ΔP_ke/ΔP_mf` cells, over the ten runs where the row match is unambiguous, it
+deviates by a median **5.25 %**, worst 24.5 %, RMS 9.41 %: the scatter of Table 2's runs
+about those lines. That is `dPke_cross_check_rms`, and it is the *partial recovery* the
+dataset sidecar refers to.
 
 ## What pymrm does here, and what it does not
 
-Results 1, 2 and 4 are arithmetic on printed tables. There is no PDE in a
-bed-weight identity and none was manufactured.
+Results 1, 2 and 4 are arithmetic on printed tables. There is no PDE in them.
 
-The pymrm solve answers the one question the authors raise and drop: they say the
-gas must expand as the pressure changes through the bed, and that this *"would
-cause the data in Figure 3 to show a slight curvature near the abscissa"*. Their
+The pymrm solve computes an effect the authors name and do not compute: the gas must
+expand as the pressure changes through the bed. Their
 deepest bed drops 44.3 in. H2O against one atmosphere and the reference run used
 here drops 40.7 in. over 24.6 in. of bed. The solve (`model.py`) is a nonlinear,
 piecewise, two-point problem with an unknown domain length:
@@ -170,17 +191,22 @@ on its physical range (`pymrm.checks.find_roots`). It gives:
 
 * the excess velocity `u_f - u_mf` varies by 25.85 % <!-- claim: excess_velocity_spread -->
   across the bed at the paper's stated 200 °F and by 20.52 % <!-- claim: excess_velocity_spread_70F -->
-  at 70 °F; both exceed the shortfall the intercepts report on the additive
-  reading, `1 - u_mf/u_e` = 19.0 % <!-- claim: shortfall_additive --> (on the
-  multiplicative reading, `u_e/u_mf - 1` = 23.5 %
-  <!-- claim: shortfall_multiplicative -->, only the 200 °F figure does, and the
-  page states which it means);
-* equation (1) applied with a single `u_f` over-predicts the expansion by
-  4.2 % <!-- claim: eq1_overprediction -->;
+  at 70 °F. The gas velocity changes across this bed by
+  64 % <!-- claim: uf_change_over_intercept --> (200 °F) or
+  76 % <!-- claim: uf_change_over_intercept_70F --> (70 °F) of the difference `u_e - u_mf`
+  that the mean intercept gives, so the expansion of the gas is smaller than the
+  intercept effect but not negligible beside it;
+* equation (1) with `u_f` read at the bed surface over-predicts the expansion by
+  4.2 % <!-- claim: eq1_overprediction -->; with `u_f` at the mean bed pressure it is
+  within about 0.2 % <!-- claim: eq1_mean_pressure_worst --> from 1.4 to 2 `u_mf`, and at
+  the distributor it is 3.8 % low;
 * a band of `u_f/u_mf` from 1.235 <!-- claim: window_lower_switch --> to 1.358
   <!-- claim: window_upper_switch -->, exactly as wide as the bed's pressure
   ratio, in which the top bubbles and the bottom does not, straddling the
   threshold the Figure-3 intercepts are extrapolated to.
+
+The model has no `ΔP_ke`, so it does not give the curvature of Figure 3 itself, for
+which the paper names two causes: particle rotation due to the wall, and gas expansion.
 
 Reported numbers are the `n = 1600` values. The bed height is checked against a
 closed form (the equation separates) and an adaptive Runge-Kutta route that share
@@ -203,8 +229,8 @@ bead sizes.
 The transferable method is the **arithmetic pin**: four digits of Table 2 were
 decided not by looking harder at the pixels but by the constraint the table
 imposes on itself. Where no such constraint exists, the whole `ΔP_ke/ΔP_mf`
-column, cells are **empty**, not guessed. Seventeen of forty-one are empty, and
-that is why this page takes the four intercept ratios the authors print instead
+column, cells are **empty**, not guessed. Seventeen of forty-one are empty: eleven
+have no printed value and six are blotted. That is why this page takes the four intercept ratios the authors print instead
 of refitting equation (11).
 
 ## Corrections
@@ -232,3 +258,43 @@ of refitting equation (11).
   higher datum moves the spread by -9.3 % <!-- claim: datum_plus10_spread_change -->
   and `L_f/L_mf` by +0.35 % <!-- claim: datum_plus10_Lf_change -->, and both are
   printed.
+- 2026-12-23: said that the paper treats a constant dense-phase flow and its value `u_mf`
+  as one statement, and credited their separation to this page. The
+  paper postulates a critical velocity `u_e` (p. 222) and defines it apart from `u_mf`
+  (p. 226); only equation (3) puts `u_mf` in its place.
+- 2026-12-23: said that the authors' own beads give `u_mf/u_e` = 2.05, 0.93, 0.47 and so
+  cannot fix even the sign of the effect. Those fits have three or four points; the
+  authors' own lines for these beads give 1.02, 0.99, 1.01, appear to be drawn through the
+  calculated `u_mf` points, and do not test the ratio.
+- 2026-12-23: called the bed-weight identity a comparison of two independent measurements
+  and the strongest result. Table 2's `ΔP_mf` scatters no more than its rounding, so it is
+  probably the calculated bed weight, and Table 1 gives the maximum void fraction of the
+  fixed bed, not a tapped-bed voidage. The check shows that the tables are consistent.
+- 2026-12-23: said that the straight lines demonstrate a constant dense-phase flow and
+  that equation (3) is a high-velocity approximation. The lines are equally straight if
+  the dense phase takes a fixed share of the extra gas; the 3 % at `10 u_mf` assumes a
+  constant dense-phase flow.
+- 2026-12-23: said that the excess-velocity spread exceeds the shortfall of the
+  intercepts. The two percentages had different denominators; on one basis the change of
+  `u_f` across the bed is 64 % (200 °F) or 76 % (70 °F) of `u_e - u_mf`.
+- 2026-12-23: said that the pymrm solve computes the curvature of Figure 3 and that it is
+  entirely a compressibility effect. The model has no `ΔP_ke`, and the paper names two
+  causes, wall rotation of particles and gas expansion.
+- 2026-12-23: called a conversion computed from the two-phase split at low excess velocity
+  "optimistic about bypass". The split sends too much gas through the bubbles, so the
+  computed conversion is too low.
+- 2026-12-23: said that the error of equation (1) with a single `u_f` grows with velocity
+  because `δ` is nonlinear in `u`. Equation (1) is linear in `u`. The 4.2 % comes from
+  reading `u_f` at the bed surface; it grows because the change of `u_f` across the bed is
+  proportional to `u_f` and `L_f/L_mf = 1/(1-δ)` amplifies it.
+- 2026-12-23: said that everything in `CompressibleBed` carries over to another expansion
+  law. `Lf_analytic` and `mean_excess_velocity` hold for equation (1) only.
+- 2026-12-23: gave the smallest of Lewis, Gilliland and Bauer's sizes as 0.00881 in. Figure 3
+  prints four decimals, 0.0061 in., and Figure 4 plots that size at a square root of 0.078.
+- 2026-12-23: said that the excess velocity varies by a quarter at the velocities where the
+  intercept is taken. That holds for the run computed, at 1.66 `u_mf`; the intercepts lie
+  lower, where the variation is larger.
+- 2026-12-23: said that the paper never says which of its statements on the power of `D_p`
+  gives way. It asks for further verification of the constant Reynolds number over a range
+  of particle sizes (p. 225), and the contradiction needs the reading that the
+  velocity of the p. 225 sentence is `u_e`.

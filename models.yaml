@@ -5741,13 +5741,12 @@ models:
     slug: two-phase-theory
     title: "Two-phase theory of fluidisation"
     description: >
-      The postulate the whole bubbling-bed literature is built on, gas beyond
-      what minimum fluidisation needs passes through as bubbles, so the dense
-      phase sees the same flow however hard the bed is blown, tested against the
-      intercepts printed four columns after it in the paper that states it. Those
-      intercepts are read off Lewis, Gilliland and Bauer's particles rather than
-      the authors' own, and the paper says so; the page tests the postulate, not
-      this apparatus, and measures why the authors' own beads cannot settle it.
+      The two-phase theory of fluidisation: beyond a critical gas velocity all
+      additional gas passes as bubbles. The paper writes the minimum fluidisation
+      velocity for the critical one in its equation (3); the page works out what that
+      costs, from the four ratios of the two velocities the paper prints, which are read
+      off Lewis, Gilliland and Bauer's particles: 31 % too much bubble gas at twice
+      minimum fluidisation for the mean ratio, if the dense-phase flow is constant.
     section: E
     status: published
     tier: T0
@@ -5780,44 +5779,42 @@ models:
       sizes of Tables 1-3. The paper says so ("Only the data of Lewis, Gilliland
       and Bauer extend to low enough velocities to obtain an accurate indication of
       the point of intersection") and Figure 3 separates the two sets in its legend:
-      three filled "AUTHORS' DATA" curves, four open "DATA OF LEWIS, GILLILAND AND
-      BAUER" curves. The page tests THE POSTULATE on numbers this paper printed; it
-      does not measure u_e for this apparatus, and it says so in the title cell, the
-      front matter, Results section 4, Reuse, meta.yaml and README.md.
+      three "AUTHORS' DATA" curves, four "DATA OF LEWIS, GILLILAND AND BAUER"
+      curves. The page is about EQUATION (3), with numbers this paper printed; it does
+      not measure u_e for this apparatus.
 
-      What the page finds. The postulate has two testable halves and those printed
-      intercepts separate them: they support "the dense-phase flow is constant,
-      independent of u_f" and refute "that constant is u_mf", the ratios put the
-      dense phase at 1.23 u_mf, so the visible bubble flow factor is Y = 0.765 at
-      u_f = 2 u_mf and 0.646 (200 F) / 0.756 (70 F) at the lowest of Toomey and
-      Johnstone's own robustly bubbling runs. E2.1's delta = (u_0-u_mf)/u_b
-      inherits the half that fails. The page also RUNS the refit on the authors'
-      own beads, which it declines to rely on: u_mf/u_e = 2.05, 0.93, 0.47 for
-      beads 2, 3, 4, a factor 4.4 spread straddling 1, so their own apparatus
-      cannot fix even the sign. That is why the borrowed ratios are load-bearing.
+      What the page finds. The paper postulates a critical velocity u_e and keeps it
+      apart from u_mf; equation (3) puts u_mf in its place. The printed ratios put u_e at
+      1.23 u_mf on average, so the visible bubble flow factor is Y = 0.765 at
+      u_f = 2 u_mf, if the dense phase keeps the constant flow u_e. The straight lines of
+      Figure 3 are consistent with that and do not show it. E2.1's
+      delta = (u_0-u_mf)/u_b also takes u_mf for u_e. The authors' own beads do not reach
+      low enough velocities to test the ratio, as the paper says: a refit of the three or
+      four legible cells per bead gives u_mf/u_e = 2.05, 0.93, 0.47, and the authors' own
+      lines give 1.02, 0.99, 1.01 and appear to be drawn through the calculated u_mf.
 
-      Four further results. The bed-weight identity Toomey claims in the printed
-      Discussion but never quantifies holds to 0.49 % over 25 runs, which is
-      essentially the rounding floor of Table 2's own printed digits. Table 3's own
+      Four further results. Tables 1 and 2 agree on the bed weight to 0.49 % over 25
+      runs, within the rounding of the printed digits; Table 2's column is probably the
+      calculated weight, so this checks the tables and not the physics. Table 3's own
       derived column u_p/D_p^0.5 was evaluated with a wrong particle diameter for
       bead size 2, the printed column is LOW by 3.81 %, uniform across all four
-      rows to 0.089 %, against a diameter that Table 1's two columns AND Figure 3's
-      own curve label all print as 0.0148 in.; bead 4 carries the same signature six
+      rows to 0.089 %, against a diameter that Tables 1 and 2 and Figure 3's
+      own curve label print as 0.0148 in.; bead 4 carries the same signature six
       times weaker and is reported as such. Reported, not repaired. The paper's
       p. 225 claim that the continuous-phase velocity goes as D_p^0.5, its claim
       that u_mf/u_e is independent of particle size, and its five printed
       incipient-fluidisation Reynolds numbers (which give u_mf ~ D_p^1.51) cannot
-      all be true; the gap is a full unit at 7.9 standard errors. And Table 3's
-      dPke/L column, which nothing else on the page can check, is cross-checked
-      against Table 2's legible dPke/dPmf column to a median 5.25 % over ten runs.
+      all be true if the velocity of the p. 225 sentence is u_e; the gap is a full unit at
+      7.9 standard errors. And Table 3's
+      dPke/L column lies on the authors' fitted lines to 0.001 in dPke/dPmf; Table 2's
+      legible cells scatter about them by a median 5.25 % over ten runs.
 
       The pymrm content is the one transport problem in the paper: the authors say
-      the gas expands as the pressure changes through the bed and that this would
-      curve Figure 3 near the abscissa, and never compute it. It does, the excess
-      velocity u_f - u_mf varies by 25.8 % (200 F) or 20.5 % (70 F) across a deep
-      bed near the threshold, and there is a band of superficial velocities exactly
+      the gas expands as the pressure changes through the bed, and do not compute it. The
+      excess velocity u_f - u_mf varies by 25.8 % (200 F) or 20.5 % (70 F) across the
+      deep bed of bead 3's lowest run (1.66 and 1.96 u_mf), and there is a band of superficial velocities exactly
       as wide as the bed's pressure ratio in which the top bubbles and the bottom
-      does not.
+      does not. The model has no dP_ke, so it does not give the curvature of Figure 3.
     related: [E2.1, E1.2, E1.4, E1.3, E1.5]
 
   - id: E1.4
