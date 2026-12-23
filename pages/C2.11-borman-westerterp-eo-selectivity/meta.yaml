@@ -48,8 +48,8 @@ validation:
     inversion of every Table 4 row, at two newton tolerances.
   - >-
     Check values from an independent second route reproduced; claims format 2: every claim
-    except the one structural claim (the point count of the committed CSV) is failed by at
-    least one break row.
+    except the structural claims (the point count and the curve ends of the committed CSV, and
+    the hand reading of Figure 4b) is failed by at least one break row.
 
 adds: >
   Little: the finding needs no solver. pymrm provides the forward solve of the gradientless
@@ -64,11 +64,12 @@ agreement: >
   112.8 <!-- claim: F_fig6 --> (112.4 <!-- claim: F_fig6_K476 --> to
   112.8 <!-- claim: F_fig6 --> over the printed forms of the constants); per curve the factor
   is 112.72 <!-- claim: F_fig6_C -->, 112.89 <!-- claim: F_fig6_EO --> and
-  112.75 <!-- claim: F_fig6_W -->. No other reading restores the printed constants: the
+  112.75 <!-- claim: F_fig6_W -->. None of the three other readings tested restores the printed constants: the
   deactivation factors refer later series to series 1 (eq. 6) and move r2/r1 by
   0.886 <!-- claim: f3_factor --> or 1.128 <!-- claim: f3_factor_inv --> (selectivity
   99.66 <!-- claim: sigma_T_f3_pct --> or 99.57 <!-- claim: sigma_T_f3inv_pct --> %); models I
-  and II as printed miss the curves (root mean square 3.55 <!-- claim: fig6_rms_modelI --> and
+  and II, with the adsorption constants as printed at 476 K, need no factor and still miss the
+  curves (root mean square 3.55 <!-- claim: fig6_rms_modelI --> and
   1.52 <!-- claim: fig6_rms_modelII --> points). The ratio 100 f3(r1)/f3(r2) =
   112.8 <!-- claim: f3_ratio_x100 --> matches the factor, but its rounding interval,
   110.1 <!-- claim: f3_ratio_x100_lo --> to 115.6 <!-- claim: f3_ratio_x100_hi -->, covers every

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ethene epoxidation selectivity over silver (Borman and Westerterp, 1995)"
-# description: "Do the paper's selectivity conclusions follow from its preferred model III with the printed parameters? Not as printed: one factor on the combustion rate constant restores the authors' own Figure 6."
+# description: "Do the paper's selectivity conclusions follow from its preferred model III with the printed parameters? The directions do, the level does not: as printed the model gives 99.6 % selectivity where the authors' own Figure 6 shows 66 to 75 %, and one factor on the combustion rate constant restores that figure."
 # categories: [sec:C, struct:S1, tier:T1, data:tier4]
 # date: 2026-11-27
 # ---
@@ -25,6 +25,17 @@
 # # Ethene epoxidation selectivity over silver
 #
 # **Catalog ID:** `C2.11` · **Structures:** `S1` · **Tier:** T1
+#
+# **With the parameters printed in the paper, the preferred rate law (model III) of Borman and
+# Westerterp (1995) for ethene epoxidation over silver gives a selectivity to ethene oxide of 99.6 %
+# at the condition of their Figure 6, where the authors' own calculated curves lie between 66 and 75 %.**
+# One factor of 112.8 on the rate constant of the combustion reaction brings the model onto all three
+# curves of their Figure 6; the page does not know where the factor comes from. The directions of the
+# paper's conclusions do follow from the printed parameters: at the composition of that figure CO2
+# raises the selectivity, and ethene oxide and a higher temperature lower it, whatever the factor.
+# The measured selectivities at the authors' standard condition are 69 to 80 %. The factor is fitted at
+# 476 K; at 500 K the three runs of Table 4 need 62.0, 100.7 and 113.1 (run 1 is another sample), and
+# nothing here tests it above 500 K.
 #
 # Borman and Westerterp (1995) measured the rates of ethene epoxidation and of ethene
 # combustion over an industrial silver on alpha-alumina catalyst in an internal-recycle
@@ -68,14 +79,14 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import HTML, Markdown, display
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize, minimize_scalar
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
 from model import (R_GAS, SPECIES, T_REF, Y_O2_AIR, BertyReactor, adsorption, air_feed,
                    apparent_activation, conversions_from_fractions, denominator,
                    dln_ratio_dP, dsigma_dT, element_balances, factor_for_selectivity,
                    invert_berty, orders, outlet_fractions, pressures, r3_eq8, rate_models_I_II,
-                   rates, selectivity, table6_params)
+                   rate, rates, selectivity, table6_params)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -192,7 +203,9 @@ def show(frame, uuid, fmt=None):
 # ## Parameters and assumptions
 #
 # Table 6 (p. 54) prints the constants of all three models without units or confidence
-# intervals; the units follow from Table 5 by dimension. They are loaded as printed
+# intervals; the Nomenclature (p. 57) gives the units of the adsorption constants (1/bar), the
+# pressures (bar), the rates (mol/(kg s)) and the temperatures (K), and those of the rate
+# constants follow from Table 5 by dimension. They are loaded as printed
 # strings, so that the last printed digit of each entry sets its rounding interval. An
 # integer printed with trailing zeros is read to its last nonzero digit: every
 # temperature in Table 6 ends in 0, so its half-unit is half of the tens digit.
@@ -203,10 +216,10 @@ def show(frame, uuid, fmt=None):
 #   in dry, CO2-free air (O2 mole fraction of air as in `model.Y_O2_AIR`). The effect
 #   of atmospheric CO2 in the feed is computed below as a sensitivity.
 # - **A2, one activity factor.** The Table 4 runs used fresh catalyst samples, not the
-#   kinetic batch (pp. 51, 53). The comparison with them rests on the paper's own premise
-#   that "deactivation in our experiments with one batch of catalyst can be corrected
-#   for using a multiplication factor" (p. 56): the same factor on both rates leaves the
-#   selectivity unchanged.
+#   kinetic batch (pp. 51, 53). The paper fits one factor per reaction for its one batch
+#   and finds the two equal within experimental error (p. 55), so the selectivity did not
+#   change. This page assumes the same for the other samples; the last column of the table
+#   below tests it.
 # - **The r2 factor $F$.** Every model selectivity is computed with a factor $F$ on the
 #   combustion rate constant: $F = 1$ is Table 6 as printed, $F = 100$ a stated test
 #   value, and $F_{fig6}$ the value the page fits to the authors' Figure 6 curves
@@ -228,6 +241,8 @@ def printed(q, pn=PN):
 T_FIG = printed("fig6_T")                                    # K, Figure 6 caption
 P_FIG = np.array([printed(f"fig6_P_{j}") for j in SPECIES])   # bar, Figure 6 caption
 P_HI = {r.component: float(r.highest_bar) for r in T3.itertuples()}  # Table 3, bar
+P_LO = {r.component: float(r.lowest_bar) for r in T3.itertuples()}   # Table 3, bar
+T_EXP = [float(v) for v in PN.loc["T_experiments", "value"].split(";")]  # K, p. 51
 RANGE = {"C": P_HI["carbon dioxide"], "EO": P_HI["ethene oxide"], "W": P_HI["water"]}
 print(f"Figure 6 condition: T = {T_FIG:g} K, P = "
       + ", ".join(f"{j} {p:g}" for j, p in zip(SPECIES, P_FIG)) + " bar")
@@ -260,6 +275,10 @@ T4 = load_data("borman-1995-table4.csv", page=PAGE, dtype=str)
 FIG6 = load_data("borman-1995-fig6.csv", page=PAGE)
 FIG6_META = load_meta("borman-1995-fig6.csv", page=PAGE)
 BAND = float(FIG6_META["acquisition"]["reading_band_points"])
+# Figure 4b (p. 55, 400 ppi): the highest calculated combustion rate of model III is at
+# 10^(-4 + 0.625) mol/(kg s) on the logarithmic axis; the reading error is 5 pixels of 288
+# per decade, about 4 %, taken as 5 %.
+FIG4B_R2_MAX, FIG4B_READ_ERR = 4.2e-4, 0.05
 show(T4[["experiment", "r1_1e-6_mol_per_kg_s", "r2_1e-6_mol_per_kg_s", "W_g", "T_K",
          "P_MPa", "flow_g_per_s"]], "c211t4")
 show(T7[T7.model == "III"][["reaction", "statistic", "value", "unit"]], "c211t7")
@@ -361,6 +380,19 @@ def table6_audit(t6):
                              half_units=abs(t_lump - float(g("T_lump")))
                              / (0.5 * unit_of(g("T_lump"))), miss=np.nan))
     return pd.DataFrame(rows)
+
+
+def max_rate_in_ranges(par_rx, T):
+    """Largest rate of one reaction at ``T`` over the pressure ranges of Table 3 (a
+    geometric grid, then a bounded maximisation of the log rate from its best node)."""
+    names = ("ethene", "oxygen", "carbon dioxide", "ethene oxide", "water")
+    lo, hi = (np.array([d[n] for n in names]) for d in (P_LO, P_HI))
+    axes = [np.geomspace(a, b, 9) for a, b in zip(lo, hi)]
+    G = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 5)
+    start = G[int(np.argmax(rate(par_rx, T, G)))]
+    res = minimize(lambda x: -np.log(rate(par_rx, T, np.exp(x))), np.log(start),
+                   bounds=list(zip(np.log(lo), np.log(hi))), method="L-BFGS-B")
+    return float(np.exp(-res.fun))
 
 
 def fig6_pressures(curve, p):
@@ -536,6 +568,7 @@ def part_fig6(M, c, par):
     M["fig6_F1_min_pct"], M["fig6_F1_max_pct"] = float(s1.min()), float(s1.max())
     F = fit_factor(par, c.half, c.form, T=c.T_fig) if c.F_fix is None else c.F_fix
     M["F_fig6"] = F
+    M["fig6_curves_min_pct"], M["fig6_curves_max_pct"] = round(float(y.min()), 1), round(float(y.max()), 1)
     for cv in ("C", "EO", "W"):
         M[f"F_fig6_{cv}"] = (fit_factor(par, c.half, c.form, (cv,), T=c.T_fig)
                              if c.F_fix is None else c.F_fix)
@@ -551,6 +584,7 @@ def part_fig6(M, c, par):
         M[f"fig6_maxdev_{tag}"] = float(np.max(np.abs(dev)))
         M[f"fig6_mean_{tag}"] = float(np.mean(dev))
         M[f"fig6_inside_{tag}"] = int(np.sum(np.abs(dev) <= BAND))
+    M["sigma_T_Ffit_pct"] = 100.0 * selectivity(r1T, F * r2T, c.half)
     M["F_fig6_lumpform"] = fit_factor(par, c.half, "lump", T=c.T_fig)
     # the printed 476 K adsorption constants in place of the (K_inf, T_ads) pairs
     par476 = {rx: {**p, "pair": {}} for rx, p in par.items()}
@@ -576,6 +610,8 @@ def part_fig6(M, c, par):
         dev = fig6_model_I_II(name, pp, c.T_fig) - y
         devs.append(np.abs(dev))
         M[f"fig6_rms_model{name}"] = float(np.sqrt(np.mean(dev ** 2)))
+        M[f"sigma_T_model{name}_pct"] = 100.0 * selectivity(
+            *(rate_models_I_II(name, pp[rx], c.T_fig, P_FIG) for rx in ("r1", "r2")), c.half)
     M["_fig6_margin_modelsI_II"] = BAND - np.minimum(*devs)
     M["fig6_inside_modelsI_II"] = int(np.sum(M["_fig6_margin_modelsI_II"] >= 0.0))
     # the closed-form F for 70.0 % at the base point against a find_roots root
@@ -597,9 +633,18 @@ def part_trends(M, c, par, F):
                            else "changes sign")
         M[f"sign_margin_{cv}"] = float(np.min(np.abs(d)))
         M[f"dlnratio_dP{cv}_T"] = float(dln_ratio_dP(par, T, P_FIG, cv))
-    s_w = [selectivity(*rates(par, T, fig6_pressures("W", pw), F), c.half)[0]
-           for pw in (0.0, RANGE["W"])]
-    M["water_sigma_rise_pts"] = 100.0 * (s_w[1] - s_w[0])
+    def water_rise(TT):
+        s_w = [selectivity(*rates(par, TT, fig6_pressures("W", pw), F), c.half)[0]
+               for pw in (0.0, RANGE["W"])]
+        return 100.0 * (s_w[1] - s_w[0])
+
+    M["water_sigma_rise_pts"] = water_rise(T)
+    # the factor stays at its 476 K value: the sign of the water effect does not depend on it
+    M["water_sigma_rise_500K_pts"] = water_rise(T_EXP[2])
+    M["water_sigma_rise_527K_pts"] = water_rise(T_EXP[3])
+    zero = find_roots(water_rise, T_EXP[0], T_EXP[3])["roots"]
+    M["water_sign_change_K"] = zero[0] if len(zero) == 1 else np.nan
+    M["r2_max_table3_527K"] = max_rate_in_ranges(par["r2"], T_EXP[3])
     M["KW2_over_KW1"] = adsorption(par["r2"], T)["W"] / adsorption(par["r1"], T)["W"]
     M["D2_over_D1"] = float(denominator(par["r2"], T, P_FIG) / denominator(par["r1"], T, P_FIG))
     (M["nO1_T"], M["nE1_T"]), (M["nO2_T"], M["nE2_T"]) = (
@@ -932,15 +977,20 @@ say("As printed ($F = 1$), model III gives <<s1:.2f>> % at the caption condition
 # **Readings of the factor that do not restore the printed constants.** Three further
 # readings are computed. The deactivation factors $f_3$ of Table 6 refer later series to
 # series 1 (eq. 6), so they scale $r_2/r_1$ by $f_3(r_2)/f_3(r_1)$ or its inverse. Models I
-# and II of Table 5 are evaluated with their printed constants and no factor. The printed
+# and II of Table 5 are evaluated with their printed constants (the adsorption constants as
+# printed at 476 K) and no factor. The printed
 # 476 K adsorption constants replace the pairs $(K_\infty, T_{ads})$ in a refit of $F$.
 
 # %%
-say("No other reading restores the printed constants: the deactivation factors refer "
+say("None of the three other readings tested restores the printed constants: the deactivation "
+    "factors refer "
     "later series to series 1 (eq. 6) and move $r_2/r_1$ by <<a:.3f>> or <<b:.3f>> "
     "(selectivity <<s1:.2f>> or <<s2:.2f>> % at the caption condition, against <<s0:.2f>> %); "
-    "models I and II as printed miss the curves (root mean square <<r1:.2f>> and <<r2:.2f>> "
-    "points, <<ni:d>> of the <<n:d>> digitised points within the band for either). The ratio "
+    "models I and II, with the adsorption constants as printed at 476 K, need no factor and "
+    "still miss the curves (root mean square <<r1:.2f>> and <<r2:.2f>> "
+    "points, <<ni:d>> of the <<n:d>> digitised points within the band for either); at the "
+    "caption condition they give <<sI:.1f>> and <<sII:.1f>> %, against <<sF:.1f>> % for model "
+    "III with the factor. The ratio "
     "100 $f_3(r_1)/f_3(r_2)$ = <<q:.1f>> matches the factor, but its rounding interval, "
     "<<lo:.1f>> to <<hi:.1f>>, covers all <<nf:d>> factors the printed forms give (the "
     "caption form, the lump form and the printed 476 K adsorption constants), so it cannot "
@@ -949,14 +999,16 @@ say("No other reading restores the printed constants: the deactivation factors r
     a=M["f3_factor"], b=M["f3_factor_inv"], s1=M["sigma_T_f3_pct"], s2=M["sigma_T_f3inv_pct"],
     s0=M["sigma_T_F1_pct"], r1=M["fig6_rms_modelI"], r2=M["fig6_rms_modelII"],
     ni=M["fig6_inside_modelsI_II"], n=len(FIG6), q=M["f3_ratio_x100"],
+    sI=M["sigma_T_modelI_pct"], sII=M["sigma_T_modelII_pct"], sF=M["sigma_T_Ffit_pct"],
     lo=M["f3_ratio_x100_lo"], hi=M["f3_ratio_x100_hi"], nf=M["f3_interval_forms_inside"],
     fk=M["F_fig6_K476"], F=M["F_fig6"])
 
 # %% [markdown]
 # **The trends.** The sign of $\partial\sigma/\partial P_j$ is the sign of
 # $\partial\ln(r_1/r_2)/\partial P_j = -2K_j^1/D_1 + 2K_j^2/D_2$, in which the factor on
-# $r_2$ does not appear: the trend signs hold for any $F$. They are evaluated at every
-# digitised point and on the Table 3 range of each component.
+# $r_2$ does not appear: the trend signs hold for any $F$. They are evaluated at 476 K,
+# at every digitised point and on the Table 3 range of each component; the effect of
+# water is also evaluated at the other temperatures of the paper.
 
 # %%
 say("At every point: CO2 <<sc>> (smallest magnitude <<mc:.3f>> 1/bar), ethene oxide "
@@ -964,15 +1016,18 @@ say("At every point: CO2 <<sc>> (smallest magnitude <<mc:.3f>> 1/bar), ethene ox
     "<<dc:.3f>>, <<deo:.3f>> and <<dw:.3f>> 1/bar. CO2 raises and ethene oxide lowers the "
     "selectivity, as the paper states. For water the paper's argument, approximately equal "
     "adsorption constants, holds ($K_W^2/K_W^1$ = <<kw:.3f>>), but the combustion sites are "
-    "less covered ($D_2/D_1$ = <<dd:.3f>>), so water raises the selectivity: by <<wr:.2f>> "
+    "less covered ($D_2/D_1$ = <<dd:.3f>>), so water raises the selectivity at 476 K: by <<wr:.2f>> "
     "points over 0 to <<pw:g>> bar at $F_{fig6}$, which the paper calls hardly affecting it "
-    "and its own Figure 6 shows as a rising line. The oxygen orders at the caption point are "
+    "and its own Figure 6 shows as a rising line. The effect of water has no fixed sign: with "
+    "the printed $K_W$ pairs and the factor of 476 K it is <<w5:.2f>> points at 500 K and "
+    "<<w6:.2f>> points at 527 K, and it changes sign at <<tw:.1f>> K. The oxygen orders at the caption point are "
     "<<no1:.3f>> (epoxidation) and <<no2:.3f>> (combustion), the \"near zero order behavior "
     "in oxygen partial pressure\" of p. 54; the ethene orders are <<ne1:.3f>> and <<ne2:.3f>>.",
     sc=M["sign_C"], mc=M["sign_margin_C"], seo=M["sign_EO"], meo=M["sign_margin_EO"],
     sw=M["sign_W"], mw=M["sign_margin_W"], dc=M["dlnratio_dPC_T"], deo=M["dlnratio_dPEO_T"],
     dw=M["dlnratio_dPW_T"], kw=M["KW2_over_KW1"], dd=M["D2_over_D1"],
-    wr=M["water_sigma_rise_pts"], pw=RANGE["W"], no1=M["nO1_T"], no2=M["nO2_T"],
+    wr=M["water_sigma_rise_pts"], pw=RANGE["W"], w5=M["water_sigma_rise_500K_pts"],
+    w6=M["water_sigma_rise_527K_pts"], tw=M["water_sign_change_K"], no1=M["nO1_T"], no2=M["nO2_T"],
     ne1=M["nE1_T"], ne2=M["nE2_T"])
 
 # %% [markdown]
@@ -1000,8 +1055,8 @@ say("The conversions are at most <<zmax:.3f>>, so the reactor runs at nearly the
     "as printed gives <<m1:.2f>> % (row 2), $F = 100$ <<m100:.2f>> %, $F_{fig6}$ <<mf:.2f>> %. "
     "The factor that matches each row is <<f1:.1f>>, <<f2:.1f>> and <<f3:.1f>>, against "
     "$F_{fig6}$ = <<F:.1f>> from Figure 6; rows 2 and 3 are the two the paper calls equal in "
-    "activity. In activity terms, with one factor $a_i = r_i/r_{i,model}$ per rate, $a_2/a_1$ "
-    "is <<q1:.2f>>, <<q2:.2f>> and <<q3:.2f>> at $F_{fig6}$, where the paper's premise A2 (one "
+    "activity, and their factors differ from $F_{fig6}$ by <<d2:+.1f>> and <<d3:+.1f>> %. In activity terms, with one factor $a_i = r_i/r_{i,model}$ per rate, $a_2/a_1$ "
+    "is <<q1:.2f>>, <<q2:.2f>> and <<q3:.2f>> at $F_{fig6}$, where assumption A2 (one "
     "factor on both rates) would make it 1. An O2 fraction of <<yo:g>> in the air instead of "
     "<<yo0:g>> moves the model selectivity of row 2 by <<do2:+.4f>> points. With <<xc:g>> % CO2 "
     "in the feed air instead of "
@@ -1010,7 +1065,7 @@ say("The conversions are at most <<zmax:.3f>>, so the reactor runs at nearly the
     zmax=M["zetaE_max"], s1=M["sigma_meas_row1_pct"], s2=M["sigma_meas_row2_pct"],
     s3=M["sigma_meas_row3_pct"], m1=M["sigma_T4_F1_pct"], m100=M["sigma_T4_F100_pct"],
     mf=M["sigma_T4_Ffit_pct"], f1=M["F_row1"], f2=M["F_row2"], f3=M["F_row3"], F=M["F_fig6"],
-    q1=M["a2_over_a1_row1"], q2=M["a2_over_a1_row2"], q3=M["a2_over_a1_row3"],
+    d2=100 * (M["F_row2"] / M["F_fig6"] - 1), d3=100 * (M["F_row3"] / M["F_fig6"] - 1), q1=M["a2_over_a1_row1"], q2=M["a2_over_a1_row2"], q3=M["a2_over_a1_row3"],
     dco2=M["sigma_T4_CO2feed_shift_pts"], fco2=M["F_row2_CO2feed"], xc=100 * X_CO2_ALT,
     yo=Y_O2_ALT, yo0=Y_O2_AIR, do2=M["sigma_T4_O2_shift_pts"])
 say("The forward Berty solve (pymrm) shows the point the paper makes on p. 53: in a stirred "
@@ -1040,8 +1095,8 @@ plt.show()
 say("At the Figure 6 composition and <<tf:g>> K, $E_{app}$ is <<e1:.1f>> kJ/mol for epoxidation "
     "and <<e2:.1f>> kJ/mol for combustion, against the lumped <<l1:.1f>> and <<l2:.1f>>: the "
     "gap is <<g:.1f>> kJ/mol instead of <<gl:.1f>>. The factor on $r_2$ does not enter $E_{app}$, "
-    "so the conclusion that the selectivity falls with temperature holds for any factor and "
-    "is stronger than printed: $d\\sigma/dT$ = <<d1:.5f>> 1/K at $F_{fig6}$ and <<d2:.5f>> 1/K at "
+    "so at the Figure 6 composition the selectivity falls with temperature for any factor, "
+    "more steeply than printed: $d\\sigma/dT$ = <<d1:.5f>> 1/K at $F_{fig6}$ and <<d2:.5f>> 1/K at "
     "$F = 100$. Labelled illustration, not a reactor result: at fixed composition the "
     "selectivity changes by <<t10:.2f>>, <<t20:.2f>> and <<t30:.2f>> points at <<d1_:d>>, <<d2_:d>> "
     "and <<d3_:d>> K above <<tf:g>> K ($F_{fig6}$), and the <<dg:g>> K gas-particle bound of p. 51 "
@@ -1065,8 +1120,10 @@ say("At the Figure 6 composition and <<tf:g>> K, $E_{app}$ is <<e1:.1f>> kJ/mol 
 say("At the Figure 6 condition eq. 8 gives $r_3/r_1$ = <<a:.3f>> (<<b:.3f>> if $r_3$ counts "
     "CO2 formed), outside the printed <<lo>> to <<hi>> (printed as $r_1/r_3$) on either basis. Eq. 8 was measured without "
     "ethene, and the paper itself expects $r_3$ to be much smaller under reaction conditions "
-    "(competitive adsorption), which this page cannot test; it does not claim that ethene "
-    "oxide oxidation matters.",
+    "(competitive adsorption), which this page cannot test. The paper also reports that in its kinetic "
+    "experiments \"no systematic deviation of the reaction rates was found at higher ethene oxide "
+    "partial pressures\" (p. 56), which does not depend on this ratio. The page does not claim "
+    "that ethene oxide oxidation matters.",
     a=M["r3_over_r1_T"], b=M["r3_over_r1_T_CO2basis"],
     lo=PN.loc["r3_ratio_text", "value"].split("-")[0],
     hi=PN.loc["r3_ratio_text", "value"].split("-")[1])
@@ -1131,6 +1188,11 @@ for name in ("I", "II", "III"):
     cl.value(f"lumpratio21_476_model{name}", M[f"lumpratio21_476_model{name}"])
 # R2
 cl.value("sigma_T_F1_pct", M["sigma_T_F1_pct"], rtol=0.005, unit="%")
+cl.value("sigma_T_Ffit_pct", M["sigma_T_Ffit_pct"], rtol=0.005, unit="%",
+         note="model III with the fitted factor at the Figure 6 condition")
+for name in ("I", "II"):
+    cl.value(f"sigma_T_model{name}_pct", M[f"sigma_T_model{name}_pct"], rtol=0.005, unit="%",
+             note=f"model {name} as printed (adsorption constants at 476 K) at the Figure 6 condition")
 cl.value("fig6_F1_min_pct", M["fig6_F1_min_pct"], rtol=0.005, unit="%")
 cl.value("fig6_F1_max_pct", M["fig6_F1_max_pct"], rtol=0.005, unit="%")
 cl.value("F_fig6", M["F_fig6"], rtol=0.01)
@@ -1141,6 +1203,10 @@ cl.bound("F_fig6_curve_spread", M["F_fig6_curve_spread"], max=0.01, basis="chose
 cl.bound("fig6_rms_Ffit", M["fig6_rms_Ffit"], max=0.1, basis="chosen",
          unit="selectivity points", note="stop rule: the one-factor reading fails above 0.1")
 cl.value("fig6_maxdev_Ffit", M["fig6_maxdev_Ffit"], rtol=0.2, unit="selectivity points")
+for ext in ("min", "max"):
+    cl.bound(f"fig6_curves_{ext}_pct", M[f"fig6_curves_{ext}_pct"], basis="identity",
+             min=M[f"fig6_curves_{ext}_pct"] - 0.05, max=M[f"fig6_curves_{ext}_pct"] + 0.05,
+             structural=True, unit="%", note="end of the digitised curves of the committed CSV; no break row can change the data file")
 cl.exact("fig6_n_points", int(len(FIG6)), structural=True,
          note="rows of the committed digitised CSV; no break row can change the data file")
 cl.count("fig6_inside_Ffit", BAND - np.abs(M["_fig6_dev_Ffit"]), 0.0, min_margin=0.002,
@@ -1177,6 +1243,17 @@ for c in ("C", "EO", "W"):
     cl.exact(f"sign_{c}", M[f"sign_{c}"], margin=M[f"sign_margin_{c}"], min_margin=0.05)
     cl.value(f"dlnratio_dP{c}_T", M[f"dlnratio_dP{c}_T"], unit="1/bar")
 cl.value("water_sigma_rise_pts", M["water_sigma_rise_pts"], rtol=0.1, unit="selectivity points")
+for TT in ("500", "527"):
+    cl.value(f"water_sigma_rise_{TT}K_pts", M[f"water_sigma_rise_{TT}K_pts"], rtol=0.05,
+             unit="selectivity points", note=f"water 0 to the Table 3 maximum at {TT} K, factor of 476 K")
+cl.value("water_sign_change_K", M["water_sign_change_K"], rtol=0.002, unit="K",
+         note="temperature at which the effect of water over its plotted range changes sign")
+cl.value("r2_max_table3_527K", M["r2_max_table3_527K"], rtol=0.02, unit="mol/(kg s)",
+         note="largest model III combustion rate as printed over the ranges of Table 3 at 527 K")
+cl.exact("fig4b_r2_max_read", FIG4B_R2_MAX, structural=True,
+         note="hand read of Figure 4b, p. 55, at 400 ppi, to 5 %; no break row can move a reading")
+cl.exact("fig4b_read_err_pct", 100 * FIG4B_READ_ERR, structural=True,
+         note="reading error of the Figure 4b maximum, 5 pixels of 288 per decade, taken as 5 %")
 cl.value("KW2_over_KW1", M["KW2_over_KW1"], rtol=0.005)
 cl.value("D2_over_D1", M["D2_over_D1"], rtol=0.005)
 for q in ("nO1_T", "nO2_T", "nE1_T", "nE2_T"):
@@ -1352,25 +1429,30 @@ say("As printed, model III gives <<s1:.2f>> % selectivity at the Figure 6 condit
     "<<s4:.2f>> % at the Table 4 condition, where the digitised points of the authors' own model III curves lie at "
     "<<ylo:.1f>> to <<yhi:.1f>> % (<<i1:d>> of <<n:d>> digitised points within the reading "
     "band) and the measured selectivities are <<m1:.1f>>, <<m2:.1f>> and <<m3:.1f>> %. What the "
-    "numbers show: the model III combustion rate constant, in both of its printed forms, is "
-    "smaller by a factor of <<F:.1f>> (<<fk:.1f>> to <<F:.1f>> over the printed forms of the "
-    "constants) than the paper's own Figure 6 requires. With that one "
-    "factor all three curves are reproduced: root mean square <<rms:.3f>> points, largest "
+    "numbers show: Figure 6 fixes only the ratio $r_2/r_1$, which as printed is too small by a "
+    "factor of <<F:.1f>> (<<fk:.1f>> to <<F:.1f>> over the printed forms of the constants). The "
+    "combustion constant is the one that is off: the largest CO2 rate that model III as printed "
+    "gives anywhere in the ranges of Table 3 up to <<tm:.0f>> K is <<r2m:.1e>> mol/(kg s), while the "
+    "paper's own Figure 4b (p. 55) shows calculated values up to about <<f4:.1e>> (our "
+    "reading, to <<f4e:.0%>>). With one "
+    "factor on the combustion constant all three curves are reproduced: root mean square <<rms:.3f>> points, largest "
     "residual <<mx:.3f>>, <<ifit:d>> of <<n:d>> points within the reading band of <<band:g>> "
     "points, the three per-curve factors within <<spr:.2f>> % of each other. The Table 4 runs, "
     "on other catalyst samples, need <<f1:.1f>>, <<f2:.1f>> and <<f3:.1f>>. The trend signs do "
-    "not depend on the factor: CO2 <<wc>> the selectivity, ethene oxide <<weo>> it and water "
-    "<<ww>> it. Nor does the fall of the selectivity with temperature: at the Figure 6 "
+    "not depend on the factor: at the Figure 6 composition CO2 <<wc>> the selectivity and ethene "
+    "oxide <<weo>> it. Water <<ww>> it at 476 K and lowers it above <<tw:.0f>> K. Nor does the fall of the selectivity with temperature: at the Figure 6 "
     "composition the apparent activation energies are <<e1:.1f>> and <<e2:.1f>> kJ/mol, "
     "against the printed <<p1:g>> and <<p2:g>>. Eq. 8 gives $r_3/r_1$ = <<r3:.3f>>, against "
     "the printed range <<lo>> to <<hi>> (printed as $r_1/r_3$).",
     s1=M["sigma_T_F1_pct"], s4=M["sigma_T4_F1_pct"], ylo=FIG6.selectivity_pct.min(),
     yhi=FIG6.selectivity_pct.max(), i1=M["fig6_inside_F1"], n=len(FIG6),
     m1=M["sigma_meas_row1_pct"], m2=M["sigma_meas_row2_pct"], m3=M["sigma_meas_row3_pct"],
-    F=M["F_fig6"], fk=M["F_fig6_K476"], rms=M["fig6_rms_Ffit"], mx=M["fig6_maxdev_Ffit"],
+    F=M["F_fig6"], fk=M["F_fig6_K476"], r2m=M["r2_max_table3_527K"], tm=T_EXP[3],
+    f4=FIG4B_R2_MAX, f4e=FIG4B_READ_ERR, rms=M["fig6_rms_Ffit"], mx=M["fig6_maxdev_Ffit"],
     ifit=M["fig6_inside_Ffit"], band=BAND, spr=100 * M["F_fig6_curve_spread"], f1=M["F_row1"], f2=M["F_row2"],
     f3=M["F_row3"], wc=WORD[M["sign_C"]], weo=WORD[M["sign_EO"]], ww=WORD[M["sign_W"]],
-    e1=M["Eapp1_T_kJmol"], e2=M["Eapp2_T_kJmol"], p1=printed("E_app_epoxidation"),
+    tw=M["water_sign_change_K"], e1=M["Eapp1_T_kJmol"], e2=M["Eapp2_T_kJmol"],
+    p1=printed("E_app_epoxidation"),
     p2=printed("E_app_combustion"), r3=M["r3_over_r1_T"],
     lo=PN.loc["r3_ratio_text", "value"].split("-")[0],
     hi=PN.loc["r3_ratio_text", "value"].split("-")[1])
@@ -1395,16 +1477,36 @@ say("As printed, model III gives <<s1:.2f>> % selectivity at the Figure 6 condit
 # - **The r2 factor.** Model III with Table 6 as printed gives nearly complete
 #   selectivity at the Figure 6 and Table 4 conditions. To reproduce the authors' own curves, multiply the
 #   combustion rate constant by $F_{fig6}$ (claim `F_fig6` in this page's
-#   `agreement.json`; `D3.5` should load it with `load_claims`, not retype it). $F = 100$
+#   `agreement.json`; `D3.5` loads it with `load_claims`, not retyped). $F = 100$
 #   is not a substitute: it misses Figure 6 by the offset shown above. Say which factor
-#   you use; the paper does not print one.
+#   you use; the paper does not print one. The factor is fitted at 476 K: R3 above gives
+#   the factors the three runs at 500 K need, and nothing on this page tests it at 527 K.
 # - **Temperature.** Use the full apparent activation energies at the composition of
 #   interest, not the lumped values the paper prints: the gap between the two reactions is larger
 #   at the Figure 6 composition, so the selectivity falls faster with temperature.
-# - **Activity.** Table 4 shows that samples of one catalyst differ in activity, and not
-#   always by one factor on both rates (row 1). Fit the activity of your own sample.
-# - **Structure.** A 0-D gradientless reactor (S1): change `model.table6_params` for
-#   another rate law, keep `BertyReactor` for the forward solve.
+
+# %%
+rows_ = M["_rows"]
+say("- **Activity.** The constants of Table 6 refer to the first series of the kinetic batch "
+    "(eq. 6). With $F_{fig6}$ they give <<lo:.1f>> to <<hi:.1f>> times the stabilised rates of "
+    "runs 2 and 3 of Table 4 and more for run 1 (<<a:.1f>> for $r_1$, <<b:.1f>> for $r_2$). The "
+    "paper says that the activity of a batch must be corrected for (p. 56): fit it to your own "
+    "sample, one factor per rate.",
+    lo=min(1 / rows_[k][a] for k in (1, 2) for a in ("a1", "a2")),
+    hi=max(1 / rows_[k][a] for k in (1, 2) for a in ("a1", "a2")),
+    a=1 / rows_[0]["a1"], b=1 / rows_[0]["a2"])
+say("- **Models I and II.** They need no factor: as printed they give <<sI:.1f>> and <<sII:.1f>> "
+    "% at the Figure 6 condition, against <<sF:.1f>> % for model III with the factor, and the "
+    "paper finds that the models fit its data \"with almost the same accuracy\" (p. 55). "
+    "`model.rate_models_I_II` keeps their adsorption constants at the 476 K values: use it at "
+    "476 K only.",
+    sI=M["sigma_T_modelI_pct"], sII=M["sigma_T_modelII_pct"], sF=M["sigma_T_Ffit_pct"])
+
+# %% [markdown]
+# - **Structure.** A 0-D gradientless reactor (S1). `BertyReactor` takes its rates from
+#   `model.rates`, which is model III. For another rate law replace that function (it takes
+#   `(par, T, P, F)` and returns r1 and r2, with `P` the pressures [E, O, C, EO, W] in bar);
+#   new constants from `table6_params` alone would go into the model III law without an error.
 # - Related pages: `D3.5` (the multitubular reactor tube with this kinetics, loading `F_fig6` from this page), `C2.10`
 #   (hot spot in a cooled fixed bed), `C2.1` (parity and refit of a fitted kinetics),
 #   `C2.13` (an integral reactor against the authors' calculated curves), `C1.1`
