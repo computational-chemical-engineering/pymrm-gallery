@@ -1,0 +1,73 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B2.4
+slug: beeckman-froment-pore-blockage
+title: "Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends"
+section: B
+status: planned
+tier: T2
+priority: P3
+structures: [S3, S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1979
+  title: "Catalyst Deactivation by Active Site Coverage and Pore Blockage"
+  container: "Industrial & Engineering Chemistry Fundamentals 18(3), 245-256"
+  doi: "10.1021/i160071a009"
+  note: >
+    Read from the page images (journal page = PDF page + 244): Eqs. 14 to 42 (pp. 246 to 248), Tables I and II (p. 249),
+    Figs. 5 and 6 (pp. 249 and 250). The proofs, the half gap, the dead-end imitations, the noise bounds and tests and the exact chain are
+    the page's own. No PDF and no page image is stored in the repository.
+
+reference_read_from:
+  - authors: ["Beeckman, J. W.", "Froment, G. F."]
+    year: 1982
+    title: "Deactivation of Catalysts by Coke Formation in the Presence of Internal Diffusional Limitation"
+    container: "Industrial & Engineering Chemistry Fundamentals 21(3), 243-250"
+    doi: 10.1021/i100007a009
+    note: "Read in full from the page images; source of the pore with diffusion: Eq. 1 (p. 243), Eqs. 6 to 13 (p. 244), Eqs. 14, 15, constants and Figs. 2 and 3 (p. 245)."
+  - authors: ["Beeckman, J. W.", "Froment, G. F."]
+    year: 1980
+    title: "Catalyst deactivation by site coverage and pore blockage: finite rate of growth of the carbonaceous deposit"
+    container: "Chemical Engineering Science 35(4), 805-815"
+    doi: 10.1016/0009-2509(80)85064-0
+    note: "Read in full from the page images; cited for the delay before blockage (p. 806), for the similar curves of pores with one and two open ends (p. 809) and for the convex curves of Fig. 9 (pp. 812 to 814). No number of the page comes from it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 130
+datasets:
+  - beeckman1979-table1.csv
+  - beeckman1979-table2.csv
+  - beeckman1979-fig5-fig6-drawn.csv
+  - beeckman1979-fig6-monte-carlo.csv
+  - beeckman1982-fig2.csv
+  - beeckman1982-fig3.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol"
+  - "the closed sums of the 1979 paper against a direct random simulation"
+  - "the pore with diffusion: pymrm against shooting solutions and time integration with SciPy, and grid refinement with a round-off companion"
+  - "the averaged equations of the 1982 paper against its Figs. 2 and 3 (DIGITISED), with one miss recorded, and against a random simulation"
+  - "each claim has a break row that moves it, except four counts"
+
+adds: >
+  Nothing for the 1979 model, which is algebra. For the pore of 1982 pymrm solves the reversible Langmuir kinetics for all
+  blockage positions at once: construct_grad, construct_div, construct_coefficient_matrix, NumJac, newton, and
+  checks.find_roots for the Thiele moduli.
+
+agreement: >
+  Three of the four panels of Figs. 2 and 3 of the 1982 paper are redrawn within the rule fixed for the digitising error; the
+  last curve of Fig. 2b misses it near its maximum, cause not established. The values are printed on the page and checked by CI.
+
+caveats: >
+  The papers print no measured activity, so nothing here is compared with an experiment. The 1000 sites of the pore set are
+  the authors' choice. The diffusivity of the product is not in the printed list of constants and is taken equal to that of
+  the reactant, which Fig. 2b of the 1982 paper supports. The Thiele moduli hold for the pore of the 1982 paper with one site
+  per slice.

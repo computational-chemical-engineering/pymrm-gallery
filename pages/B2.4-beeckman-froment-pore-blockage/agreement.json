@@ -1,0 +1,1546 @@
+{
+  "page": "B2.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "sim_z": {
+      "kind": "bound",
+      "value": 2.485890649874378,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "largest distance, simulated means and closed sums, in standard errors"
+    },
+    "sim_se": {
+      "kind": "bound",
+      "value": 0.0008879846104459743,
+      "max": 0.0011,
+      "basis": "chosen",
+      "note": "largest standard error of a simulated mean"
+    },
+    "sim_means": {
+      "kind": "exact",
+      "value": 72,
+      "structural": true,
+      "note": "number of means compared: 3 pores, 2 kinds, 6 times, 2 quantities"
+    },
+    "one_way_rise": {
+      "kind": "bound",
+      "value": 0.0,
+      "min": -1e-10,
+      "basis": "identity",
+      "note": "one way out, 2000 random sets: smallest step of the slope; a theorem"
+    },
+    "two_way_start": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "two ways out, the same sets: largest start second derivative; a theorem"
+    },
+    "counter_start": {
+      "kind": "value",
+      "value": -0.5916436369120759,
+      "rtol": 0.0001
+    },
+    "counter_steepest": {
+      "kind": "value",
+      "value": -0.7777834845281366,
+      "rtol": 0.0001
+    },
+    "rate_start": {
+      "kind": "value",
+      "value": -1.3366834170854272,
+      "rtol": 0.0001
+    },
+    "rate_steepest": {
+      "kind": "value",
+      "value": -1.4081307669078271,
+      "rtol": 0.0001
+    },
+    "delay_gap": {
+      "kind": "value",
+      "value": 0.018179648994067737,
+      "rtol": 0.0001
+    },
+    "inert_gap": {
+      "kind": "value",
+      "value": 0.0577737856579309,
+      "rtol": 0.0001
+    },
+    "start_two_50": {
+      "kind": "value",
+      "value": -11.394000000000002,
+      "rtol": 1e-06
+    },
+    "start_one_50": {
+      "kind": "value",
+      "value": 9.920030999999994,
+      "rtol": 1e-06
+    },
+    "half_gap_50": {
+      "kind": "value",
+      "value": 0.006395311006072914,
+      "rtol": 0.0001
+    },
+    "flip_50": {
+      "kind": "value",
+      "value": 0.4960258181470893,
+      "rtol": 1e-06
+    },
+    "strict_50": {
+      "kind": "value",
+      "value": 0.006113978496956579,
+      "rtol": 0.001
+    },
+    "few_50": {
+      "kind": "value",
+      "value": 0.0018168910967338442,
+      "rtol": 0.001
+    },
+    "many_50": {
+      "kind": "value",
+      "value": 0.0076445570566887125,
+      "rtol": 0.001
+    },
+    "known_50": {
+      "kind": "value",
+      "value": 0.02383486605021856,
+      "rtol": 0.001
+    },
+    "same_size_50": {
+      "kind": "value",
+      "value": 0.06949580265739952,
+      "rtol": 0.001
+    },
+    "square_1_50": {
+      "kind": "value",
+      "value": 0.03724005288127783,
+      "rtol": 0.001
+    },
+    "square_2_50": {
+      "kind": "value",
+      "value": 0.05334972555050977,
+      "rtol": 0.001
+    },
+    "exp_1_50": {
+      "kind": "value",
+      "value": 0.08893043685655888,
+      "rtol": 0.001
+    },
+    "exp_2_50": {
+      "kind": "value",
+      "value": 0.11871996438129528,
+      "rtol": 0.001
+    },
+    "rival_50": {
+      "kind": "value",
+      "value": 0.012702885189196558,
+      "rtol": 0.005
+    },
+    "rival_pairs_50": {
+      "kind": "value",
+      "value": 0.012893282410389117,
+      "rtol": 0.005
+    },
+    "power_convex_50_1": {
+      "kind": "value",
+      "value": 0.31079226712573543,
+      "rtol": 0.02
+    },
+    "power_convex_50_2": {
+      "kind": "value",
+      "value": 0.1424830753420266,
+      "rtol": 0.02
+    },
+    "power_envelope_50_1": {
+      "kind": "value",
+      "value": 0.541447334831019,
+      "rtol": 0.02
+    },
+    "power_envelope_50_2": {
+      "kind": "value",
+      "value": 0.22053533596744312,
+      "rtol": 0.02
+    },
+    "power_rival_50_1": {
+      "kind": "value",
+      "value": 0.8372429553347661,
+      "rtol": 0.02
+    },
+    "power_rival_50_2": {
+      "kind": "value",
+      "value": 0.37038570550576444,
+      "rtol": 0.02
+    },
+    "start_two_75": {
+      "kind": "value",
+      "value": -39.147999999999996,
+      "rtol": 1e-06
+    },
+    "start_one_75": {
+      "kind": "value",
+      "value": 26.70303099999998,
+      "rtol": 1e-06
+    },
+    "half_gap_75": {
+      "kind": "value",
+      "value": 0.01057291747472476,
+      "rtol": 0.0001
+    },
+    "flip_75": {
+      "kind": "value",
+      "value": 0.5320796907363978,
+      "rtol": 1e-06
+    },
+    "strict_75": {
+      "kind": "value",
+      "value": 0.009154015541398795,
+      "rtol": 0.001
+    },
+    "few_75": {
+      "kind": "value",
+      "value": 0.004810772199878674,
+      "rtol": 0.001
+    },
+    "many_75": {
+      "kind": "value",
+      "value": 0.012437503634491483,
+      "rtol": 0.001
+    },
+    "known_75": {
+      "kind": "value",
+      "value": 0.04234827148715947,
+      "rtol": 0.001
+    },
+    "same_size_75": {
+      "kind": "value",
+      "value": 0.09609739048328654,
+      "rtol": 0.001
+    },
+    "square_1_75": {
+      "kind": "value",
+      "value": 0.06359793038005479,
+      "rtol": 0.001
+    },
+    "square_2_75": {
+      "kind": "value",
+      "value": 0.039244331041639484,
+      "rtol": 0.001
+    },
+    "exp_1_75": {
+      "kind": "value",
+      "value": 0.057253859844270415,
+      "rtol": 0.001
+    },
+    "exp_2_75": {
+      "kind": "value",
+      "value": 0.10243824293841601,
+      "rtol": 0.001
+    },
+    "rival_75": {
+      "kind": "value",
+      "value": 0.020985225904737573,
+      "rtol": 0.005
+    },
+    "rival_pairs_75": {
+      "kind": "value",
+      "value": 0.021066323777667484,
+      "rtol": 0.005
+    },
+    "power_convex_75_1": {
+      "kind": "value",
+      "value": 0.5858445144244103,
+      "rtol": 0.02
+    },
+    "power_convex_75_2": {
+      "kind": "value",
+      "value": 0.23761586030204496,
+      "rtol": 0.02
+    },
+    "power_envelope_75_1": {
+      "kind": "value",
+      "value": 0.8702792044361884,
+      "rtol": 0.02
+    },
+    "power_envelope_75_2": {
+      "kind": "value",
+      "value": 0.39798319199601445,
+      "rtol": 0.02
+    },
+    "power_rival_75_1": {
+      "kind": "value",
+      "value": 0.9935237571748896,
+      "rtol": 0.02
+    },
+    "power_rival_75_2": {
+      "kind": "value",
+      "value": 0.6627973438089088,
+      "rtol": 0.02
+    },
+    "start_two_100": {
+      "kind": "value",
+      "value": -68.57,
+      "rtol": 1e-06
+    },
+    "start_one_100": {
+      "kind": "value",
+      "value": 38.216975999999995,
+      "rtol": 1e-06
+    },
+    "half_gap_100": {
+      "kind": "value",
+      "value": 0.014659083163692431,
+      "rtol": 0.0001
+    },
+    "flip_100": {
+      "kind": "value",
+      "value": 0.5580878543187031,
+      "rtol": 1e-06
+    },
+    "strict_100": {
+      "kind": "value",
+      "value": 0.014173954695931364,
+      "rtol": 0.001
+    },
+    "few_100": {
+      "kind": "value",
+      "value": 0.007381432922988707,
+      "rtol": 0.001
+    },
+    "many_100": {
+      "kind": "value",
+      "value": 0.017185219648577915,
+      "rtol": 0.001
+    },
+    "known_100": {
+      "kind": "value",
+      "value": 0.052977182266937095,
+      "rtol": 0.001
+    },
+    "same_size_100": {
+      "kind": "value",
+      "value": 0.09619993358137757,
+      "rtol": 0.001
+    },
+    "square_1_100": {
+      "kind": "value",
+      "value": 0.06267121268485493,
+      "rtol": 0.001
+    },
+    "square_2_100": {
+      "kind": "value",
+      "value": 0.04202473893479008,
+      "rtol": 0.001
+    },
+    "exp_1_100": {
+      "kind": "value",
+      "value": 0.04001504570591699,
+      "rtol": 0.001
+    },
+    "exp_2_100": {
+      "kind": "value",
+      "value": 0.1025130256738964,
+      "rtol": 0.001
+    },
+    "rival_100": {
+      "kind": "value",
+      "value": 0.029049768424503686,
+      "rtol": 0.005
+    },
+    "rival_pairs_100": {
+      "kind": "value",
+      "value": 0.029304326138478998,
+      "rtol": 0.005
+    },
+    "power_convex_100_1": {
+      "kind": "value",
+      "value": 0.8446735513367095,
+      "rtol": 0.02
+    },
+    "power_convex_100_2": {
+      "kind": "value",
+      "value": 0.3761909080151395,
+      "rtol": 0.02
+    },
+    "power_envelope_100_1": {
+      "kind": "value",
+      "value": 0.992958447139952,
+      "rtol": 0.02
+    },
+    "power_envelope_100_2": {
+      "kind": "value",
+      "value": 0.6573132458938137,
+      "rtol": 0.02
+    },
+    "power_rival_100_1": {
+      "kind": "value",
+      "value": 0.9999745877507563,
+      "rtol": 0.02
+    },
+    "power_rival_100_2": {
+      "kind": "value",
+      "value": 0.8856036383435968,
+      "rtol": 0.02
+    },
+    "power_design_50_1": {
+      "kind": "value",
+      "value": 0.8188064656099217,
+      "rtol": 0.001
+    },
+    "power_design_50_2": {
+      "kind": "value",
+      "value": 0.3568043543341297,
+      "rtol": 0.001
+    },
+    "power_design_75_1": {
+      "kind": "value",
+      "value": 0.9950981451075178,
+      "rtol": 0.001
+    },
+    "power_design_75_2": {
+      "kind": "value",
+      "value": 0.6804335944921048,
+      "rtol": 0.001
+    },
+    "power_design_100_1": {
+      "kind": "value",
+      "value": 0.9999875989971033,
+      "rtol": 0.001
+    },
+    "power_design_100_2": {
+      "kind": "value",
+      "value": 0.9007558046626414,
+      "rtol": 0.001
+    },
+    "power_fit_50_1": {
+      "kind": "value",
+      "value": 0.34199999999999997,
+      "rtol": 0.0,
+      "atol": 0.042778116411899214
+    },
+    "power_fit_50_2": {
+      "kind": "value",
+      "value": 0.10599999999999998,
+      "rtol": 0.0,
+      "atol": 0.02803808971738269
+    },
+    "power_fit_75_1": {
+      "kind": "value",
+      "value": 0.8045,
+      "rtol": 0.0,
+      "atol": 0.03616911139010745
+    },
+    "power_fit_75_2": {
+      "kind": "value",
+      "value": 0.19599999999999995,
+      "rtol": 0.0,
+      "atol": 0.03696016360556319
+    },
+    "power_fit_100_1": {
+      "kind": "value",
+      "value": 0.9905,
+      "rtol": 0.0,
+      "atol": 0.006715679414623653
+    },
+    "power_fit_100_2": {
+      "kind": "value",
+      "value": 0.39849999999999997,
+      "rtol": 0.0,
+      "atol": 0.05281455055190759
+    },
+    "power_known_50": {
+      "kind": "value",
+      "value": 0.8594999999999999,
+      "rtol": 0.0,
+      "atol": 0.029268989989406864
+    },
+    "power_known_75": {
+      "kind": "value",
+      "value": 0.8335,
+      "rtol": 0.0,
+      "atol": 0.036762261219897785
+    },
+    "power_known_100": {
+      "kind": "value",
+      "value": 0.888,
+      "rtol": 0.0,
+      "atol": 0.028986923668268078
+    },
+    "power_same_50": {
+      "kind": "bound",
+      "value": 1.0,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "same pores and coke size known, error 0.02: resolved"
+    },
+    "power_same_75": {
+      "kind": "bound",
+      "value": 1.0,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "same pores and coke size known, error 0.02: resolved"
+    },
+    "power_same_100": {
+      "kind": "bound",
+      "value": 1.0,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "same pores and coke size known, error 0.02: resolved"
+    },
+    "fit_se": {
+      "kind": "bound",
+      "value": 0.017604850183969196,
+      "max": 0.022,
+      "basis": "chosen",
+      "note": "standard error of the simulated percentages, about 2 points"
+    },
+    "mixed_start": {
+      "kind": "value",
+      "value": 0.6233333333333335,
+      "rtol": 0.0001
+    },
+    "fig2b_vertical": {
+      "kind": "value",
+      "value": 0.035921439526145904,
+      "rtol": 0.005
+    },
+    "fig2b_later": {
+      "kind": "value",
+      "value": 0.003718291397724097,
+      "rtol": 0.005
+    },
+    "fig3b_vertical": {
+      "kind": "value",
+      "value": 0.03578265888406951,
+      "rtol": 0.005
+    },
+    "fig2b_DB_miss": {
+      "kind": "value",
+      "value": 0.07645493693901106,
+      "rtol": 0.005
+    },
+    "hull_route": {
+      "kind": "bound",
+      "value": 1.714144860359701e-07,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "half gap, two routes"
+    },
+    "rival_route": {
+      "kind": "bound",
+      "value": 0.0002545577139753119,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "best dead-end set, two optimisers"
+    },
+    "rival_margin": {
+      "kind": "bound",
+      "value": 0.0063075741831236445,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "no dead-end set is closer than the half gap"
+    },
+    "square_uniform": {
+      "kind": "value",
+      "value": 0.02277526105830264,
+      "rtol": 0.001
+    },
+    "drawn_max": {
+      "kind": "bound",
+      "value": 0.003181251501700816,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "coverage, DIGITISED curves of Figs. 5 and 6 (1979)"
+    },
+    "drawn_points": {
+      "kind": "exact",
+      "value": 63,
+      "structural": true,
+      "note": "rows of the digitised file"
+    },
+    "dumez": {
+      "kind": "value",
+      "value": 0.037257989455594165,
+      "rtol": 0.001
+    },
+    "dumez_other": {
+      "kind": "value",
+      "value": 0.014310216678864784,
+      "rtol": 0.001
+    },
+    "fig2a": {
+      "kind": "value",
+      "value": 0.002234921350737885,
+      "rtol": 0.005
+    },
+    "fig2b": {
+      "kind": "value",
+      "value": 0.016783460224300627,
+      "rtol": 0.005
+    },
+    "fig3a": {
+      "kind": "value",
+      "value": 0.0023183902492568682,
+      "rtol": 0.005
+    },
+    "fig3b": {
+      "kind": "value",
+      "value": 0.004828113034100317,
+      "rtol": 0.005
+    },
+    "figures_passed": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0011718869658996827,
+      "min_margin": 0.0005,
+      "note": "of 4 DIGITISED panels of 1982 within 0.006; a miss is recorded"
+    },
+    "fig2b_first4": {
+      "kind": "bound",
+      "value": 0.00496130826934314,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "Fig. 2b without its last curve"
+    },
+    "fig2b_grid": {
+      "kind": "bound",
+      "value": 0.0012205734224065568,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "change of the last curve of Fig. 2b on a grid and time step refined by two"
+    },
+    "fig2b_outside": {
+      "kind": "exact",
+      "value": 4,
+      "note": "points of Fig. 2b beyond 0.006"
+    },
+    "fig2b_points": {
+      "kind": "exact",
+      "value": 50,
+      "structural": true,
+      "note": "points of Fig. 2b"
+    },
+    "thiele": {
+      "kind": "value",
+      "value": 1.4500371005791053,
+      "rtol": 1e-06
+    },
+    "effectiveness": {
+      "kind": "value",
+      "value": 0.615710100397335,
+      "rtol": 0.0001
+    },
+    "route_B": {
+      "kind": "bound",
+      "value": 4.353374715035385e-06,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "activity curve, pymrm against SciPy, exact chain"
+    },
+    "route_even": {
+      "kind": "bound",
+      "value": 3.3892505230115333e-07,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "activity curve, pymrm against SciPy, exact chain"
+    },
+    "route_A": {
+      "kind": "bound",
+      "value": 1.4424145944325062e-07,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "activity curve, pymrm against SciPy, exact chain"
+    },
+    "sign_B": {
+      "kind": "bound",
+      "value": -0.6409675452965027,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "start second derivative at the printed constants, exact chain"
+    },
+    "sign_even": {
+      "kind": "bound",
+      "value": 2.1666921295932866,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the same, even coking"
+    },
+    "sign_A": {
+      "kind": "bound",
+      "value": 4.877676049992971,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the same, coke from A"
+    },
+    "start_B": {
+      "kind": "value",
+      "value": -0.6409675452965027,
+      "rtol": 0.001
+    },
+    "start_even": {
+      "kind": "value",
+      "value": 2.1666921295932866,
+      "rtol": 0.001
+    },
+    "start_A": {
+      "kind": "value",
+      "value": 4.877676049992971,
+      "rtol": 0.001
+    },
+    "start_averaged_B": {
+      "kind": "value",
+      "value": 2.8905962459429966,
+      "rtol": 0.001
+    },
+    "averaging_A": {
+      "kind": "value",
+      "value": 0.006133670485715059,
+      "rtol": 0.001
+    },
+    "first_slice_ratio": {
+      "kind": "value",
+      "value": 10.668784191819569,
+      "rtol": 0.001
+    },
+    "averaging_even": {
+      "kind": "bound",
+      "value": 1.5971919954201915e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "averaging changes nothing when coking does not depend on the blockage"
+    },
+    "averaging_B": {
+      "kind": "bound",
+      "value": 0.061481087139309415,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "averaged equations against the exact chain, coke from B"
+    },
+    "averaging_B_value": {
+      "kind": "value",
+      "value": 0.061481087139309415,
+      "rtol": 0.001
+    },
+    "straight_B": {
+      "kind": "value",
+      "value": 1.2846776631881531,
+      "rtol": 0.0001
+    },
+    "straight_even": {
+      "kind": "value",
+      "value": 1.725228348897782,
+      "rtol": 0.0001
+    },
+    "straight_A": {
+      "kind": "value",
+      "value": 2.198351128822282,
+      "rtol": 0.0001
+    },
+    "straight_averaged_B": {
+      "kind": "value",
+      "value": 1.9249066282424288,
+      "rtol": 0.0001
+    },
+    "straight_averaged_random": {
+      "kind": "value",
+      "value": 1.6752072140207948,
+      "rtol": 0.0001
+    },
+    "straight_B_slow": {
+      "kind": "value",
+      "value": 1.301865667769505,
+      "rtol": 0.0001
+    },
+    "straight_B_fast": {
+      "kind": "value",
+      "value": 1.2706942507546661,
+      "rtol": 0.0001
+    },
+    "equal_50": {
+      "kind": "value",
+      "value": 1.7719723366971771,
+      "rtol": 0.0001
+    },
+    "equal_75": {
+      "kind": "value",
+      "value": 1.9309956935617103,
+      "rtol": 0.0001
+    },
+    "equal_100": {
+      "kind": "value",
+      "value": 2.0692889449686516,
+      "rtol": 0.0001
+    },
+    "gap_B_printed": {
+      "kind": "value",
+      "value": 0.0006896977706343788,
+      "rtol": 0.005
+    },
+    "gap_B_30": {
+      "kind": "value",
+      "value": 0.04673067966487032,
+      "rtol": 0.005
+    },
+    "gap_even_30": {
+      "kind": "value",
+      "value": 0.018711001074472156,
+      "rtol": 0.005
+    },
+    "gap_A_30": {
+      "kind": "value",
+      "value": 0.003850904329188165,
+      "rtol": 0.005
+    },
+    "straight_scipy_gap": {
+      "kind": "bound",
+      "value": 4.103143263600728e-06,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "straight start for coke from B, pymrm against SciPy"
+    },
+    "safe_start": {
+      "kind": "bound",
+      "value": 0.003879596953802665,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest start second derivative, dead-end pores of 2 to 200 sites at a Thiele modulus of 0.9"
+    },
+    "safe_cases": {
+      "kind": "exact",
+      "value": 126,
+      "structural": true,
+      "note": "number of cases behind safe_start"
+    },
+    "random_B": {
+      "kind": "bound",
+      "value": 0.04076591023910603,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "averaged equations against the random simulation, coke from B"
+    },
+    "random_B_value": {
+      "kind": "value",
+      "value": 0.04076591023910603,
+      "rtol": 0.15
+    },
+    "random_B_errors": {
+      "kind": "bound",
+      "value": 19.990638559376585,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "the same in standard errors"
+    },
+    "random_A": {
+      "kind": "bound",
+      "value": 0.0033519741947847237,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the same difference for coke from A"
+    },
+    "order_low": {
+      "kind": "bound",
+      "value": 1.8936865516523518,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "smallest order against SciPy"
+    },
+    "order_high": {
+      "kind": "bound",
+      "value": 1.9951003383006312,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "largest order against SciPy"
+    },
+    "own_low": {
+      "kind": "bound",
+      "value": 1.8739249385651207,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "smallest order from successive grids"
+    },
+    "own_high": {
+      "kind": "bound",
+      "value": 1.988475955627361,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "largest order from successive grids"
+    },
+    "companion_low": {
+      "kind": "bound",
+      "value": 2.001744164538638,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "round-off companion, smallest order"
+    },
+    "companion_high": {
+      "kind": "bound",
+      "value": 2.0035455948748573,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "round-off companion, largest order"
+    },
+    "limit_gap": {
+      "kind": "bound",
+      "value": 2.8201161961227683e-08,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "extrapolated start second derivative against SciPy, relative"
+    }
+  },
+  "quoted": {
+    "rival_50": [
+      "0.013"
+    ],
+    "rival_100": [
+      "0.029"
+    ],
+    "same_size_50": [
+      "0.07"
+    ],
+    "same_size_100": [
+      "0.10"
+    ],
+    "equal_50": [
+      "2"
+    ],
+    "equal_100": [
+      "2"
+    ],
+    "thiele": [
+      "1.45"
+    ],
+    "gap_B_printed": [
+      "below 0.001"
+    ],
+    "exp_2_75": [
+      "0.10"
+    ],
+    "exp_2_50": [
+      "0.12"
+    ],
+    "exp_1_100": [
+      "0.04"
+    ],
+    "exp_1_50": [
+      "0.09"
+    ]
+  },
+  "breaks": {
+    "sim_z": [
+      "last term of Eqs. 32 and 34 left out"
+    ],
+    "sim_se": [
+      "50000 simulated pores instead of 200000"
+    ],
+    "one_way_rise": [
+      "random sets: coke mass per site as (pore size)^3"
+    ],
+    "two_way_start": [
+      "random sets: dead-end pores where two open ends belong"
+    ],
+    "counter_start": [
+      "counterexample with equal coke mass"
+    ],
+    "counter_steepest": [
+      "counterexample with equal coke mass"
+    ],
+    "rate_start": [
+      "counterexample with equal covering rate"
+    ],
+    "rate_steepest": [
+      "counterexample with equal covering rate"
+    ],
+    "delay_gap": [
+      "half the delay"
+    ],
+    "inert_gap": [
+      "no coke on inert places"
+    ],
+    "mixed_start": [
+      "mixed set without its dead-end pores"
+    ],
+    "start_two_50": [
+      "printed set with one open end",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "start_one_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "half_gap_50": [
+      "printed set with one open end",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "flip_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "strict_50": [
+      "a quarter of the sites per pore"
+    ],
+    "few_50": [
+      "half and four times the sites, instead of 1/4 and 8"
+    ],
+    "many_50": [
+      "half and four times the sites, instead of 1/4 and 8"
+    ],
+    "known_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "same_size_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "square_1_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "square_2_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "exp_1_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "exp_2_50": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "start_two_75": [
+      "printed set with one open end",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "start_one_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "half_gap_75": [
+      "printed set with one open end",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "flip_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "strict_75": [
+      "a quarter of the sites per pore"
+    ],
+    "few_75": [
+      "half and four times the sites, instead of 1/4 and 8"
+    ],
+    "many_75": [
+      "half and four times the sites, instead of 1/4 and 8"
+    ],
+    "known_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "same_size_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "square_1_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "square_2_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "exp_1_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "exp_2_75": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "start_two_100": [
+      "printed set with one open end",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "start_one_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "half_gap_100": [
+      "printed set with one open end",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "flip_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "strict_100": [
+      "a quarter of the sites per pore"
+    ],
+    "few_100": [
+      "half and four times the sites, instead of 1/4 and 8"
+    ],
+    "many_100": [
+      "half and four times the sites, instead of 1/4 and 8"
+    ],
+    "known_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "same_size_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "square_1_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "square_2_100": [
+      "a quarter of the sites per pore"
+    ],
+    "exp_1_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "exp_2_100": [
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "power_design_50_1": [
+      "sensitivity: one point at each of the three places",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "power_design_50_2": [
+      "sensitivity: one point at each of the three places",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "power_design_75_1": [
+      "sensitivity: one point at each of the three places",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "power_design_75_2": [
+      "sensitivity: one point at each of the three places",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "power_design_100_1": [
+      "sensitivity: one point at each of the three places",
+      "a quarter of the sites per pore"
+    ],
+    "power_design_100_2": [
+      "sensitivity: one point at each of the three places",
+      "a quarter of the sites per pore",
+      "coke blocks D < Dc"
+    ],
+    "hull_route": [
+      "second route of the half gap with 40 points"
+    ],
+    "square_uniform": [
+      "pores of one size from 5 sites instead of 10"
+    ],
+    "drawn_max": [
+      "coke blocks D < Dc"
+    ],
+    "dumez": [
+      "coke blocks D < Dc"
+    ],
+    "dumez_other": [
+      "coke blocks D < Dc"
+    ],
+    "power_fit_50_1": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments",
+      "fit test given pairs with two open ends"
+    ],
+    "power_fit_50_2": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments",
+      "fit test given pairs with two open ends"
+    ],
+    "power_fit_75_1": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments",
+      "fit test given pairs with two open ends"
+    ],
+    "power_fit_75_2": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments",
+      "fit test given pairs with two open ends"
+    ],
+    "power_fit_100_1": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments",
+      "fit test given pairs with two open ends"
+    ],
+    "power_fit_100_2": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments",
+      "fit test given pairs with two open ends"
+    ],
+    "fit_se": [
+      "sensitivity: half the measuring error, 1000 and 500 experiments"
+    ],
+    "power_known_50": [
+      "fit test given pairs with two open ends",
+      "sensitivity: known pores, error as large as the difference"
+    ],
+    "power_known_75": [
+      "fit test given pairs with two open ends",
+      "sensitivity: known pores, error as large as the difference"
+    ],
+    "power_known_100": [
+      "fit test given pairs with two open ends",
+      "sensitivity: known pores, error as large as the difference"
+    ],
+    "power_same_50": [
+      "fit test given pairs with two open ends"
+    ],
+    "power_same_75": [
+      "fit test given pairs with two open ends"
+    ],
+    "power_same_100": [
+      "fit test given pairs with two open ends"
+    ],
+    "fig2b_later": [
+      "sensitivity: last curve of Fig. 2b at the printed time"
+    ],
+    "fig2b_DB_miss": [
+      "sensitivity: D_B of 0.9 and 1.1 times D_A against Fig. 2b"
+    ],
+    "rival_50": [
+      "printed set with one open end",
+      "first optimiser with the coke scale fixed at 1.5 (50 angstrom)",
+      "rival given two open ends (50 angstrom)"
+    ],
+    "rival_pairs_50": [
+      "printed set with one open end",
+      "rival given two open ends (50 angstrom)"
+    ],
+    "power_convex_50_1": [
+      "printed set with one open end"
+    ],
+    "power_convex_50_2": [
+      "printed set with one open end"
+    ],
+    "power_envelope_50_1": [
+      "printed set with one open end"
+    ],
+    "power_envelope_50_2": [
+      "printed set with one open end"
+    ],
+    "power_rival_50_1": [
+      "printed set with one open end",
+      "rival given two open ends (50 angstrom)"
+    ],
+    "power_rival_50_2": [
+      "printed set with one open end",
+      "rival given two open ends (50 angstrom)"
+    ],
+    "rival_75": [
+      "printed set with one open end"
+    ],
+    "rival_pairs_75": [
+      "printed set with one open end"
+    ],
+    "power_convex_75_1": [
+      "printed set with one open end"
+    ],
+    "power_convex_75_2": [
+      "printed set with one open end"
+    ],
+    "power_envelope_75_1": [
+      "printed set with one open end"
+    ],
+    "power_envelope_75_2": [
+      "printed set with one open end"
+    ],
+    "power_rival_75_1": [
+      "printed set with one open end"
+    ],
+    "power_rival_75_2": [
+      "printed set with one open end"
+    ],
+    "rival_100": [
+      "printed set with one open end"
+    ],
+    "rival_pairs_100": [
+      "printed set with one open end"
+    ],
+    "power_convex_100_1": [
+      "printed set with one open end"
+    ],
+    "power_convex_100_2": [
+      "printed set with one open end"
+    ],
+    "power_envelope_100_1": [
+      "printed set with one open end"
+    ],
+    "power_envelope_100_2": [
+      "printed set with one open end"
+    ],
+    "power_rival_100_1": [
+      "printed set with one open end"
+    ],
+    "power_rival_100_2": [
+      "printed set with one open end"
+    ],
+    "rival_route": [
+      "printed set with one open end",
+      "first optimiser with the coke scale fixed at 1.5 (50 angstrom)",
+      "rival given two open ends (50 angstrom)"
+    ],
+    "rival_margin": [
+      "rival given two open ends (50 angstrom)"
+    ],
+    "fig2b_vertical": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig3b_vertical": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig2a": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig2b": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig3a": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig3b": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "figures_passed": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged"
+    ],
+    "fig2b_first4": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig2b_outside": [
+      "diffusivities four times larger",
+      "coke from A and from B exchanged",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "thiele": [
+      "diffusivities four times larger"
+    ],
+    "effectiveness": [
+      "diffusivities four times larger",
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "fig2b_grid": [
+      "averaged equations on 12 cells instead of 48"
+    ],
+    "route_B": [
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage"
+    ],
+    "route_even": [
+      "blockage half a cell too deep, pymrm route only",
+      "coke from B where even coking belongs"
+    ],
+    "route_A": [
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage"
+    ],
+    "sign_B": [
+      "averaged covering rate where the exact chain belongs",
+      "constants at a Thiele modulus of 1.2"
+    ],
+    "sign_even": [
+      "coke from B where even coking belongs",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "sign_A": [
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "start_B": [
+      "averaged covering rate where the exact chain belongs",
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "start_even": [
+      "blockage half a cell too deep, pymrm route only",
+      "coke from B where even coking belongs",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "start_A": [
+      "averaged covering rate where the exact chain belongs",
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "start_averaged_B": [
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "averaging_A": [
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "first_slice_ratio": [
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "averaging_even": [
+      "coke from B where even coking belongs"
+    ],
+    "averaging_B": [
+      "covering rate independent of the blockage"
+    ],
+    "averaging_B_value": [
+      "blockage half a cell too deep, pymrm route only",
+      "covering rate independent of the blockage",
+      "equilibrium constant 4 instead of 2",
+      "constants at a Thiele modulus of 1.2",
+      "constants at a Thiele modulus of 2.5"
+    ],
+    "straight_B": [
+      "averaged covering rate where the exact chain belongs",
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_even": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_A": [
+      "averaged covering rate where the exact chain belongs",
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_averaged_B": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_averaged_random": [
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_B_slow": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_B_fast": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "equal_50": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "equal_75": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "equal_100": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "gap_B_printed": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "gap_B_30": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "gap_even_30": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "gap_A_30": [
+      "blockage half a cell too deep, pymrm route only",
+      "equilibrium constant 4 instead of 2"
+    ],
+    "straight_scipy_gap": [
+      "averaged covering rate where the exact chain belongs",
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "order_low": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "order_high": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "own_low": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "own_high": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "companion_low": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "companion_high": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "limit_gap": [
+      "blockage half a cell too deep, pymrm route only"
+    ],
+    "random_B": [
+      "covering rate independent of the blockage"
+    ],
+    "random_B_value": [
+      "covering rate independent of the blockage",
+      "6 time steps in the random simulation and the averaged equations"
+    ],
+    "random_B_errors": [
+      "covering rate independent of the blockage"
+    ],
+    "random_A": [
+      "6 time steps in the random simulation and the averaged equations"
+    ],
+    "safe_start": [
+      "first-order pores at a Thiele modulus of 1.5 instead of 0.9"
+    ]
+  },
+  "rows": {
+    "defined": 35,
+    "recorded": 35
+  }
+}

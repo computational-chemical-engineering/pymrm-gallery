@@ -1,0 +1,27 @@
+dataset_id: beeckman1979-fig6-monte-carlo
+title: "Fig. 6: Monte Carlo points of Dumez (1975)"
+status: complete
+source:
+  authors: ["Beeckman, J. W.", "Froment, G. F."]
+  year: 1979
+  title: "Catalyst Deactivation by Active Site Coverage and Pore Blockage"
+  container: "Industrial & Engineering Chemistry Fundamentals 18(3), 245-256"
+  doi: 10.1021/i160071a009
+  access: "institutional subscription (lawful access)"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+acquisition:
+  method: digitised
+  tool: "300 ppi page image, symbols read by eye on 8x crops against the frame lines"
+  figure: Figure 6, p. 250 (PDF p. 6)
+  operator: "Claude Opus 5.6 (assisted), plan agent"
+  date: 2026-12-23
+  estimated_error: "0.003 in coverage and in activity"
+columns:
+  - {name: coke_size_A, unit: "angstrom", description: "coke size D_c"}
+  - {name: activity, unit: "-", description: "relative activity of the point (all points lie on multiples of 0.1)"}
+  - {name: coverage, unit: "-", description: "fraction of all sites covered"}
+redistribution_basis: >
+  Numerical values are facts; extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The original figure or table image is not reproduced.
+notes: >
+  Pixel axes: column 395 is coverage 0, 758.7 columns per unit; row 1024 is activity 0, 763.5 rows per unit. The number of simulated pore sets behind a point is not printed.
