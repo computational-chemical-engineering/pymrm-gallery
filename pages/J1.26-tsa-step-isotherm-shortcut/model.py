@@ -709,6 +709,7 @@ SLICE_NODES = (("Mn", 310.0, 387.0), ("Mn", 326.0, 387.0), ("Mn", 334.0, 387.0),
 T_HOLD = {"Mn": 334.0, "Fe": 309.0}          # the verdict on f is judged up to these adsorption temperatures
 LONGER = (1300.0, 900.0, 509.0)              # s, heating, cooling, adsorption (CHOSEN)
 COOL_LONG = 3000.0                           # s, the longest cooling step run alone (CHOSEN)
+ADS_SHORT = 300.0                            # s, the shortest adsorption step run alone (CHOSEN)
 R4_T = (305.0, 419.0)                        # K, adsorption and desorption in the margin study (CHOSEN)
 OTHER_X = (10.0, 30.0, 40.0, 75.0)   # K, margins run for MOF-Fe and MOF-Zn (CHOSEN)
 
@@ -726,6 +727,7 @@ class Config:
     N_iso: int = 120                # the isothermal rows
     k_iso: float = None             # uptake rate in the isothermal rows only
     k_full: tuple = (None, None)    # uptake rate in the full runs only, (Mn, Fe)
+    k_slow: float = 0.015           # 1/s, the slower uptake rate, a tenth of the one Hefti et al. assume (CHOSEN)
     gas_heat: bool = True
     wall_at_ads: bool = False       # coolant at T_ads in the adsorption step
     supply: bool = True             # slice estimate with the CO2 supply
@@ -871,6 +873,15 @@ def study_heads(cfg, data):
                 f"H_{key}": d["H"], f"budget_{key}": d["budget"]}
     out["c7_share_min"] = min(out["c7_share_Mn"], out["c7_share_Fe"])
     out["c8_gap_min"], out["c8_gap_max"] = sorted((out["c8_gap_Mn"], out["c8_gap_Fe"]))
+    return out
+
+
+def study_slowrate(cfg, data):
+    """R3: the head points with a slower uptake rate, isothermal and with heat, at the scan grid."""
+    out = {}
+    for key, (a, b) in HEAD.items():
+        out[f"f_iso_slow_{key}"] = _ads(cfg.mat(key), cfg.pr, a, b, cfg.N, isothermal=True, k=cfg.k_slow)["f"]
+        out[f"f_slow_{key}"] = _ads(cfg.mat(key), cfg.pr, a, b, cfg.N, k=cfg.k_slow)["f"]
     return out
 
 
@@ -1050,11 +1061,13 @@ def study_onechange(cfg, data):
     m, sc = cfg.mn, _sc(cfg.mn, cfg.pr, a, b)
     own = (sc["th"], sc["tc"], sc["ta"])
     runs = dict(cool_only=(own[0], LONGER[1], own[2]), cool_long=(own[0], COOL_LONG, own[2]),
-                ads_only=(own[0], own[1], LONGER[2]), both=(own[0], LONGER[1], LONGER[2]), long=LONGER)
+                ads_only=(own[0], own[1], LONGER[2]), ads_short=(own[0], own[1], ADS_SHORT),
+                both=(own[0], LONGER[1], LONGER[2]), long=LONGER)
     out = dict(own_times=own, sc_Mn_e=sc["e"])
     for tag, t in runs.items():
         d = _cycle(m, cfg.pr, a, t, cfg.N, start=(m, cfg.pr, a, own, cfg.N))
-        out |= {f"{tag}_r": d["r"], f"{tag}_Pr": d["Pr"], f"{tag}_e": d["e"], f"{tag}_TL": d["TL"], f"{tag}_times": t}
+        out |= {f"{tag}_r": d["r"], f"{tag}_Pr": d["Pr"], f"{tag}_Phi": d["Phi"], f"{tag}_e": d["e"], f"{tag}_TL": d["TL"],
+                f"{tag}_times": t}
     out["long_Pr_drop"] = 1 - out["long_Pr"] / sc["Pr"]
     return out
 
@@ -1129,7 +1142,7 @@ def study_checks(cfg, data):
 
 
 STUDIES = dict(heats=study_heats, optima=study_optima, contours=study_contours, isothermal=study_isothermal,
-               heads=study_heads, variants=study_variants, time=study_time, readings=study_readings, nodes=study_nodes,
+               heads=study_heads, slowrate=study_slowrate, variants=study_variants, time=study_time, readings=study_readings, nodes=study_nodes,
                margin=study_margin, materials=study_materials, cycles=study_cycles, onechange=study_onechange,
                othersteps=study_othersteps,
                ladder=study_ladder, c14=study_c14, checks=study_checks)

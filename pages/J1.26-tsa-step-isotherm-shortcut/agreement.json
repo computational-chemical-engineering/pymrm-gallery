@@ -522,6 +522,46 @@
       "value": 0.838891521860365,
       "rtol": 0.0001
     },
+    "ads_short_r": {
+      "kind": "value",
+      "value": 0.9112955545243009,
+      "rtol": 0.0001
+    },
+    "ads_short_Pr": {
+      "kind": "value",
+      "value": 42.6472579829145,
+      "rtol": 0.0001
+    },
+    "ads_short_Phi": {
+      "kind": "value",
+      "value": 0.9566913171491012,
+      "rtol": 0.0001
+    },
+    "ads_short_e": {
+      "kind": "value",
+      "value": 5.31615802408154,
+      "rtol": 0.0001
+    },
+    "f_iso_slow_Mn": {
+      "kind": "value",
+      "value": 0.9597180497162461,
+      "rtol": 0.0001
+    },
+    "f_iso_slow_Fe": {
+      "kind": "value",
+      "value": 0.9593074561847883,
+      "rtol": 0.0001
+    },
+    "f_slow_Mn": {
+      "kind": "value",
+      "value": 0.8692674602610321,
+      "rtol": 0.0001
+    },
+    "f_slow_Fe": {
+      "kind": "value",
+      "value": 0.4970761868770707,
+      "rtol": 0.0001
+    },
     "both_r": {
       "kind": "value",
       "value": 0.9082578455850437,
@@ -686,6 +726,18 @@
     "iso_loss": [
       "isothermal rows with k = 0.005 1/s, 60 cells"
     ],
+    "f_iso_slow_Mn": [
+      "slower rate 0.005 instead of 0.015 1/s"
+    ],
+    "f_iso_slow_Fe": [
+      "slower rate 0.005 instead of 0.015 1/s"
+    ],
+    "f_slow_Mn": [
+      "slower rate 0.005 instead of 0.015 1/s"
+    ],
+    "f_slow_Fe": [
+      "slower rate 0.005 instead of 0.015 1/s"
+    ],
     "c6_gap_min": [
       "4 times the heat transfer coefficient"
     ],
@@ -763,6 +815,9 @@
       "changed step times on 10 cells instead of 30",
       "label swap: the shortcut's step times reported for the changed ones"
     ],
+    "long_Phi": [
+      "label swap: the shortcut's step times reported for the changed ones"
+    ],
     "long_e": [
       "changed step times on 10 cells instead of 30"
     ],
@@ -777,6 +832,22 @@
     ],
     "ads_only_r": [
       "changed step times on 10 cells instead of 30"
+    ],
+    "ads_short_r": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: adsorption step of 509 s reported for that of 300 s"
+    ],
+    "ads_short_Pr": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: adsorption step of 509 s reported for that of 300 s"
+    ],
+    "ads_short_Phi": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: adsorption step of 509 s reported for that of 300 s"
+    ],
+    "ads_short_e": [
+      "changed step times on 10 cells instead of 30",
+      "label swap: adsorption step of 509 s reported for that of 300 s"
     ],
     "both_r": [
       "changed step times on 10 cells instead of 30"
@@ -908,9 +979,6 @@
     "c13_gap_Fe": [
       "real wall in the isothermal limit"
     ],
-    "long_Phi": [
-      "label swap: the shortcut's step times reported for the changed ones"
-    ],
     "sc_Mn_r": [
       "label swap: resolved and shortcut recovery exchanged"
     ],
@@ -934,7 +1002,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 31,
+    "recorded": 31
   }
 }
