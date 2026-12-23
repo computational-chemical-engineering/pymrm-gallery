@@ -30,7 +30,7 @@ conditions: >
 
 missing:
   - "eps_mf, U_B, U-bar_B and D-bar_B: not printed (page inputs)"
-  - "the per-bubble data behind 9.6, 8.5 and 1.8: in reference [14], not printed"
+  - "the per-bubble data behind 9.6 and 8.5: plotted in Figs. 5, 6, 8 and 10, not digitised here; the data behind 3.4 (reference [5]) and the match behind 1.8 (reference [14]): not on this page"
 
 columns:
   - {name: name, unit: "-", description: "page identifier of the printed value"}
