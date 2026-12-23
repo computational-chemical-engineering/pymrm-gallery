@@ -52,8 +52,9 @@ catalog_reference: "Westerterp, Dil'man & Kronberg, AIChE J. (1995)"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (AICHE J 41(9)
   2013-2028, PAGE = PDF + 2012). THEORY ONLY: NO TABLE, NO FIGURE, NO RESULT AS A NUMBER. PRINTED IN FULL: EQS 1-42 AND A1-A28,
   THE THREE CONSTANTS OF THE LAMINAR TUBE (P. 2018), INLET AND INITIAL CONDITIONS. THE PAGE JUDGES THE MODEL AGAINST ITS OWN
-  EQ. 3. EQ. 42 HAS A SIGN MISPRINT. SEQUELS NOT ON DISK AND NOT READ: 10.1002/aic.690410903 (1995) AND 10.1002/aic.690421113
-  (1996, LAMINAR TUBULAR REACTOR, THE CASE OF THE HEADLINE): REQUESTED, NOT BLOCKING, NO NOVELTY CLAIMED.'
+  EQ. 3. EQ. 42 HAS A SIGN MISPRINT. 10.1002/aic.690421113 (1996, LAMINAR
+  TUBULAR REACTOR) ON DISK AND USED; 10.1002/aic.690410903 (1995) NOT ON DISK, ABSTRACT ONLY, REQUESTED, NOT BLOCKING.
+  NO NOVELTY CLAIMED FOR THE COMPARISON.'
 structures: [S5, S6]
 reference:
   authors:
@@ -71,5 +72,5 @@ paper:
 blocker: null
 notes: 'Corrections to the case file: the series is in AIChE J. only (Crossref), not split over two journals; the small-tau limit
   is not a test for this case, because for unidirectional flow tau, ua and De are linked and "the SDM never follows" (p. 2023);
-  the sequels are not needed for the model but do cover the application. The Danckwerts data and page are used as Eq. 34 only.'
+  the sequels are not needed for the model; the 1996 one covers the application and is used. The Danckwerts data and page are used as Eq. 34 only.'
 updated: '2026-12-23'

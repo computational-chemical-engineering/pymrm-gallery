@@ -884,6 +884,23 @@
       "value": 0.024921062246088033,
       "rtol": 0.001
     },
+    "c24_first": {
+      "kind": "value",
+      "value": 0.08732919318107779,
+      "rtol": 0.0001
+    },
+    "c24_second": {
+      "kind": "value",
+      "value": 0.16564987866757308,
+      "rtol": 0.0001
+    },
+    "c25_fig3_dev": {
+      "kind": "bound",
+      "value": 0.0010348311909909036,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "Eqs. 41-42 with +8/105 over the tube, K = 100, Da 10 to 20, distance from 1"
+    },
     "id_variance": {
       "kind": "bound",
       "value": 0.0,
@@ -1488,6 +1505,18 @@
     ],
     "c19_to": [
       "wave model: ua = 1/8"
+    ],
+    "c24_first": [
+      "wave model: ua = 1/8",
+      "wave model: tau doubled"
+    ],
+    "c24_second": [
+      "wave model: ua = 1/8",
+      "wave model: tau doubled"
+    ],
+    "c25_fig3_dev": [
+      "v1 with its sign reversed",
+      "wave model: tau doubled"
     ],
     "c17_low": [
       "wave model: tau doubled"

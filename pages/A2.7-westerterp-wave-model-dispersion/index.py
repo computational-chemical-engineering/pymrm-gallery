@@ -126,10 +126,14 @@ def down(x, digits=1):
 # parameters are "universal for a given system" (p. 2023), and that the treatment "does not specify the region
 # of validity" (p. 2023). It expects the simplest form to serve where dispersion "is dominated by one spatial
 # scale of flow nonuniformities" (pp. 2023-2024), as in the tube of this page. It leaves the demonstration to later articles. Kronberg, Benneker and
-# Westerterp (AIChE J. 42, 3133, 1996) made the comparison for the laminar tubular reactor and report, in
-# the abstract, that "In many practical cases, the solutions of the wave model agree closely with the exact
-# data." **The full 1996 paper was not read for this page.** The page recomputes the comparison from Eq. 3 and
-# claims no novelty for it.
+# Westerterp (AIChE J. 42, 3133, 1996) made it for the laminar tubular reactor. They compare the wave model
+# with the resolved tube for first- and second-order reactions, and state that for arbitrary rate constants and
+# a conversion of 99 % the error in the bulk concentration "does not exceed 8.7%" for the first order and
+# "16.7% for a second-order reaction" (p. 3134), and that the dispersion model "gives adequate results only if
+# $\alpha_{1,2} \le 15$", with $\alpha = ka^2/D$ (p. 3137). This page recomputes that comparison from Eq. 3 of the 1995 paper. It adds
+# which term of the flux equation brings the gain, the comparison with a dispersion model that has the reaction
+# rate in its coefficient, the error as a fraction of the feed and the constant of the refined equation. It
+# claims no more for these than that they are not in the two papers read.
 
 # %% [markdown]
 # ## The published model
@@ -158,7 +162,10 @@ def down(x, digits=1):
 # $$ j = -\frac{D_e}{1 + \tau q'(\bar c)}\,\bar c_x , $$
 #
 # which is an ordinary dispersion model with the reaction rate in its coefficient. The page solves it with
-# Eq. 2. We did not find this form in the 1995 paper; whether a later paper of the series has it was not checked.
+# Eq. 2. We did not find this form in the 1995 or the 1996 paper. The 1996 paper says that agreement of a
+# Fickian equation with the exact model "can be reached only with an empirical reaction-dependent dispersion
+# coefficient (Kulkarni and Vasudeva, 1976) or through empirical manipulation with the boundary conditions"
+# (p. 3137).
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -187,8 +194,8 @@ print(f"lengths scanned for a largest error: Da from {M.LENGTHS[0]:g} to {M.LENG
 # %% [markdown]
 # ## The data
 #
-# The paper has no table, figure or measured value, so nothing is digitised. The reference is Eq. 3 itself,
-# solved by the page. One file is loaded: check values computed by a separate script (NumPy, SciPy and
+# The 1995 paper has no table, figure or measured value, and nothing is digitised. Fig. 3 of the 1996 paper is
+# read by eye (R3). The reference is Eq. 3 itself, solved by the page. One file is loaded: check values computed by a separate script (NumPy, SciPy and
 # SymPy, no pymrm). One set of numbers comes from `A2.3` through its stored claims: the times at which the growth
 # of the variance settles, for a slug with $u_0a/D$ = 50. `A2.3` includes axial molecular diffusion; the
 # comparison in R4 corrects for it.
@@ -250,7 +257,8 @@ say("**In a laminar tube reactor with a fast first-order reaction, the wave mode
     "equation: Taylor-Aris dispersion with the rate put into its coefficient, $D_e/(1 + ka^2/15D)$, stays within <<r:.1f>> %, and none of the "
     "three has a fitted number. For an error below 1 % of the feed, Taylor-Aris dispersion is good enough up to $K = ka^2/D$ = <<k1:.0f>>, "
     "with the rate in its coefficient up to <<k3:.0f>>, and the wave model up to <<k4:.0f>>. The two flux derivatives are needed at high "
-    "conversion or when the area mean is read at the outlet, and they do harm for a fast second-order reaction. The price of two velocities is "
+    "conversion or when the area mean is read at the outlet, and, compared with the rate in the coefficient alone, they do harm for a fast "
+    "second-order reaction. The price of two velocities is "
     "a tracer front that arrives as two jumps.**",
     w=up(100 * B["t_wave_limit"]), d=100 * B["t_disp_limit"], r=up(100 * B["t_rateonly_limit"]), k1=down(B["K_1pct_disp"], 0),
     k3=down(B["K_1pct_rateonly"], 0), k4=down(B["K_1pct_wave"], 0))
@@ -314,7 +322,8 @@ fig.tight_layout()
 plt.show()
 say("**Reading the right panel.** An error of 1 % is passed at $K$ = <<a:.2f>> by Taylor-Aris dispersion, at <<b:.1f>> with the rate in the coefficient and "
     "at <<c:.1f>> by the wave model. The first is a reaction time of <<rt:.3f>> $a^2/D$, close to the time that `A2.3` finds for the growth of the variance to come "
-    "within 10 % of Taylor's value (<<s:.3f>>). The paper gives the same limit in words: Eq. 11 \"is applicable only for slow spatial variations in and "
+    "within 10 % of Taylor's value (<<s:.3f>>). The 1996 paper names a higher limit for Eqs. 1-2, with the looser word \"adequate\": "
+    "\"The SDM gives adequate results only if $\\alpha_{1,2} \\le 15$, as is well known\" (p. 3137; $\\alpha = ka^2/D$). The 1995 paper states a limit in words: Eq. 11 \"is applicable only for slow spatial variations in and "
     "slow temporal evolutions of the concentration\" (p. 2017). Above $K$ = <<kp:.1f>>, far outside that range, the largest error of Eqs. 1-2 exceeds that of plug "
     "flow, because $D_ek/\\bar u^2$ grows without bound. With Eq. 2 the model then turns into a stirred tank, $1/(1+Da)$; in an endless tube it does "
     "worse still (R2). The wave model's error rises with $K$ at every step of the scan, and over the scan "
@@ -340,6 +349,16 @@ say("| largest relative error while the outlet is above 1 % of the feed | |\n|--
 for _m in ("wave", "rateonly", "disp"):
     _v = [M.relative_error(_m, K, M._of(M.C0, _m)) for K in M.KS]
     assert max(_v) == _v[-1]
+
+# %%
+say("**Against the authors' own limit.** Kronberg et al. (1996, p. 3134) state, for \"arbitrary values of the reaction constants and a "
+    "conversion of 99%\", that the maximum error in the bulk concentration \"does not exceed 8.7% in the case of a steady-state reactor "
+    "with a first-order chemical reaction and 16.7% for a second-order reaction.\" The page reads these as percentages of the exact value: in % of the feed its own errors are far below "
+    "them. In the limit $K \\to \\infty$ the largest error relative to the exact outlet, for outlets above 1 % of the feed, is <<a:.2f>> % for the first order and <<b:.2f>> % for the second. The first "
+    "belongs to the same first-order solution whose largest error is <<f:.2f>> % of the feed over all rate constants and lengths (R1): one "
+    "result in two measures.",
+    a=100 * B["c24_first"], b=100 * B["c24_second"], f=100 * B["t_wave_limit"])
+assert B["c5_max"] <= B["t_wave_limit"] + 1e-12
 
 # %% [markdown]
 # **A second-order rate**, $q = kc^2$. Eq. 22 takes any rate through $q'$. There is no closed form; the twelve
@@ -436,12 +455,24 @@ say("With the minus sign the error falls about one order faster as the reaction 
     "for $K$ = 500.", n=B["c14_minus_closer"])
 assert (B["_c14_lead"][:, 0] < 0).all() and (B["_c14_lead"][-1] < 0).all()
 
+# %%
+_t = B["_c25_table"]
+say("**The authors' own figure.** The 1996 paper prints the refined flux equation again (Eq. 14, p. 3136), with the same + sign and "
+    "$v = 7\\bar u/1{,}558$. Its Fig. 3 (second order, $k_2c_0a^2/D$ = 100) has the refined model on 1 from $X_2 = k_2c_0x/\\bar u$ = 10 to 20 "
+    "(read by eye, about 1.00, to about 0.01). Outlet of the refined model over the tube's, computed, for three coefficients of $\\frac12q''j^2$:")
+display(Markdown("| $X_2$ | +8/105 | -8/105 (1995, as printed) | +1558/105 (1996, as printed) | Fig. 3, by eye |\n|---|---|---|---|---|\n"
+                 + "".join(f"| {x} | {_t[0][i]:.4f} | {_t[1][i]:.4f} | {_t[2][i]:.3f} | 1.00 |\n" for i, x in enumerate((10, 15, 20)))))
+say("With +8/105 the ratio stays within <<m:.2f>> % of 1 from $X_2$ = 10 to 20. The printed constants of both papers do not give the authors' "
+    "own curve; +8/105 does.", m=up(100 * B["c25_fig3_dev"], 2))
+
 # %% [markdown]
 # ### R4. The price: a tracer front
 #
 # Without reaction, a step in the feed (or a step released at $t = 0$: in the tube and in the wave model
 # nothing moves upstream, so the two are one problem). For Eq. 1 the page uses the solution on an **open line**,
-# not Eq. 2, so R4 does not test the reactor model of R1.
+# not Eq. 2, so R4 does not test the reactor model of R1. The authors describe the jumps themselves: for a sharp
+# pulse at an early stage the wave model "predicts unrealistic concentration peaks", and for a smoother initial
+# distribution its results "are not unrealistic anymore at any stage of dispersion" (1996, p. 3141).
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.9))
@@ -622,6 +653,8 @@ SPEC = [  # (name, kind, options)
     *[(f"rel_{m}_K5", "value", dict(rtol=1e-3, note="relative error at K = 5, outlets above 1 % of the feed"))
       for m in ("disp", "rival", "wave")],
     ("c17_tau_alone", "value", V(1e-3)),
+    ("c24_first", "value", V(1e-4)), ("c24_second", "value", V(1e-4)),
+    ("c25_fig3_dev", "bound", lim("Eqs. 41-42 with +8/105 over the tube, K = 100, Da 10 to 20, distance from 1", max=0.005)),
     ("id_variance", "bound", dict(max=1e-10, basis="identity", structural=True, note="tau De = mean g1^2 by Eq. 23")),
     ("id_third", "bound", dict(max=1e-9, basis="identity", structural=True, note="6 De tau ua by Eq. 23")),
 ]
@@ -672,13 +705,13 @@ ROWS = [  # (label, configuration, studies rerun)
     ("wave model: De 20 % high", wave(De=1.2 / 48), ("ua",)),
     ("wave model: ua = -1/4", wave(ua=-0.25), ("errors", "front")),
     ("wave model: ua = 1/2", wave(ua=0.5), ("roots",)),
-    ("wave model: ua = 1/8", wave(ua=0.125), ("roots", "second", "front", "relative")),
+    ("wave model: ua = 1/8", wave(ua=0.125), ("roots", "second", "front", "relative", "authors")),
     ("wave model: ua = 0", wave(ua=0.0), ("moments",)),
     ("fast limits judged on the area mean", replace(C0, area_mean=True), ("limits",)),
     ("De fitted to Eqs. 1-2 instead of the tube", replace(C0, refit_truth="disp"), ("refit",)),
     ("De fitted to the wave model instead of the tube", replace(C0, refit_truth="wave"), ("refit",)),
-    ("v1 with its sign reversed", wave(v1=7 / 8), ("closure", "eq42")),
-    ("wave model: tau doubled", wave(tau=2 / 15), ("eq42", "moments")),
+    ("v1 with its sign reversed", wave(v1=7 / 8), ("closure", "eq42", "authors")),
+    ("wave model: tau doubled", wave(tau=2 / 15), ("eq42", "moments", "authors")),
     ("wave model: tau halved", wave(tau=1 / 30), ("moments",)),
     ("tube with the peaked profile 3(1 - r^2)^2 in the moments", replace(C0, profile="peaked"), ("moments",)),
     ("Laplace integral compared with the mixing cup", replace(C0, steady_read="cup"), ("link",)),
@@ -723,8 +756,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # page use those. pymrm supplies the resolved tube, the two streams and the dispersion model for a rate law
 # without a closed form (the second-order outlets of R2, the example below), the independent route of the
 # Validation section, and the three constants for a given velocity profile. The step response is NumPy
-# and SciPy. The paper prints no solution; the comparison, the term-by-term split and the check of
-# Eq. 42 are computed here.
+# and SciPy. The 1995 paper prints no solution. The comparison with the resolved tube is also in the
+# 1996 paper; the term-by-term split and the check of Eq. 42 are computed here and are not in the two papers read.
 
 # %% [markdown]
 # ## Reuse

@@ -529,6 +529,39 @@ def second_tube(K):
     return tube_second(K)
 
 
+def relative_error_second_limit(k=PRINTED, floor=0.01):
+    """``relative_error`` of Eqs. 21-22 for ``q = K c^2`` in the closed limit ``K -> infinity``.
+
+    The tube's mixing cup is then ``1 - Da + Da^2 ln(1 + 2/Da)/2``: every fluid layer reacts on its own.
+    """
+    def exact(x):
+        return 1 - x + x * x / 2 * np.log1p(2 / x)
+
+    end = crossings(lambda Da: exact(Da) - floor, 1.0, 500.0)
+    if len(end) != 1:
+        raise RuntimeError("the outlet passes the floor more than once")
+    f, Da = wave_second(np.inf, k, Da_max=1.01 * end[0]), np.geomspace(1e-3, end[0], 400)
+
+    def err(x):
+        return np.abs(f(x) / exact(x) - 1)
+
+    v = err(Da)
+    if np.argmax(v) == len(Da) - 1:                           # largest where the outlet reaches the floor
+        return float(v.max())
+    return peak(err, Da)[0]
+
+
+@lru_cache(None)
+def fig3_tube():
+    """Second-order tube at ``K = 100`` to ``Da = 20``, the case of Fig. 3 of Kronberg et al. (1996)."""
+    return tube_second(100.0, Da_max=20.0)
+
+
+def fig3_ratio(k, refined, Da):
+    """Mixing cup of Eqs. 41-42 over the tube's at ``K = 100``; ``refined`` = +1 (sign as printed) or -1."""
+    return wave_second(100.0, k, refined=refined, Da_max=20.0)(Da) / fig3_tube()(Da)
+
+
 # ---------------------------------------------------------------- release and step without reaction
 
 def variance_tube(t, zeros=400):
@@ -1151,10 +1184,19 @@ def study_settling(cfg, reference):
             "c17_tau_alone": float(cfg.wave.tau * np.log(100 / BANDS[0]) / reference[BANDS[0]] - 1)}
 
 
+def study_authors(cfg):
+    """The limits and the refined curve that Kronberg et al. (1996) report for their comparison."""
+    ratio = fig3_ratio(cfg.wave, -1, np.linspace(10, 20, 41))
+    Da = np.array([10.0, 15.0, 20.0])
+    table = [fig3_ratio(k, sign, Da) for k, sign in ((cfg.wave, -1), (cfg.wave, 1), (replace(cfg.wave, v1=7 / 1558), 1))]
+    return {"c24_first": relative_error("wave", np.inf, cfg.wave), "c24_second": relative_error_second_limit(cfg.wave),
+            "c25_fig3_dev": float(np.max(np.abs(ratio - 1))), "_c25_table": table}
+
+
 STUDIES = {"closure": study_closure, "fv_tube": study_fv_tube, "fv_wave": study_fv_wave, "fv_second": study_fv_second,
            "errors": study_errors, "relative": study_relative, "limits": study_limits, "roots": study_roots, "refit": study_refit, "ua": study_ua,
            "readings": study_readings, "second": study_second, "eq42": study_eq42, "moments": study_moments,
-           "front": study_front, "link": study_link, "modes": study_modes, "reuse": study_reuse}
+           "front": study_front, "link": study_link, "modes": study_modes, "reuse": study_reuse, "authors": study_authors}
 
 
 def run(cfg, names):

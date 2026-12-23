@@ -26,12 +26,17 @@ reference:
     laminar tube (p. 2018), Eqs. 26-27 (p. 2019), Eqs. 34-37 (p. 2021), Eqs. 40-42 (p. 2024). The paper has no
     table and no figure. No PDF and no page image is stored in the repository.
 
+reference_secondary:
+  authors: ["Kronberg, A. E.", "Benneker, A. H.", "Westerterp, K. R."]
+  year: 1996
+  title: "Wave Model for Longitudinal Dispersion: Application to the Laminar-Flow Tubular Reactor"
+  container: "AIChE Journal 42(11), 3133-3145"
+  doi: "10.1002/aic.690421113"
+  note: >
+    The wave model against the resolved laminar tube. Used: p. 3134 (largest errors), p. 3136 (Eq. 14 and v) and p. 3137 (Fig. 3, the limit of the
+    dispersion model), checked on the page images (journal page = PDF page + 3132). No PDF and no page image is stored in the repository.
+
 origin_not_consulted:
-  - authors: ["Kronberg, A. E.", "Benneker, A. H.", "Westerterp, K. R."]
-    year: 1996
-    container: "AIChE Journal 42, 3133"
-    doi: "10.1002/aic.690421113"
-    note: "The wave model applied to the laminar-flow tubular reactor. Only the abstract is known; the full paper was not read."
   - authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E.", "Benneker, A. H."]
     year: 1995
     container: "AIChE Journal 41, 2029"
@@ -61,11 +66,11 @@ adds: >
   closed form, and the constants of Eq. 22 for a given velocity profile.
 
 agreement: >
-  The paper prints no solution, so the wave model is judged against the paper's own Eq. 3. Its three printed
+  The 1995 paper prints no solution, so the wave model is judged against its own Eq. 3. Its three printed
   constants are recovered. The pair Eq. 42 and v1 is inconsistent by a sign. The errors of each model are
   printed on the page and checked by CI.
 
 caveats: >
   A statement about Eq. 3, without axial molecular diffusion, with a uniform feed and the mixing cup as outlet
   (CHOSEN). The thresholds were set with planning values known. Packed beds and turbulent flow were not
-  tested. The full 1996 paper that applies the model to this reactor was not read, and no novelty is claimed.
+  tested. Kronberg, Benneker and Westerterp (1996) compare the model with the resolved tube, and no novelty is claimed for that comparison.
