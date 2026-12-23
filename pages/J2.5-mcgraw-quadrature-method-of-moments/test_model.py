@@ -40,6 +40,18 @@ def test_qmom_ode_equals_closed_form():
     assert abs(mq[-1, 2] / ref - 1) <= rtol
 
 
+def test_constant_growth_rate():
+    """Constant rate, ("lin", c0, 0): every node moves by c0 t, and both ODE routes agree."""
+    law = ("lin", 0.1, 0.0)
+    r0, w0 = M.gauss_f0(3, M.C0.b)
+    ts = np.array([0.0, 10.0, 20.0])
+    mc = M.qmom_closed(r0, w0, ts, range(6), law=law)
+    assert np.allclose(mc[:, 1], 5.0 + 0.1 * ts, rtol=1e-12, atol=0.0)   # mean radius 5 um at t = 0
+    mq = M.qmom_ode(mc[0], 3, ts, law=law)
+    md, _ = M.dqmom_ode(r0, w0, ts, law=law)
+    assert np.max(np.abs(mq / mc - 1)) < 1e-10 and np.max(np.abs(md / mc - 1)) < 1e-10
+
+
 def test_stored_claim():
     """A stored claim: the largest |e1| of three-node QMOM."""
     E = M.Errors(M.C0, *M.gauss_f0(3, M.C0.b))
