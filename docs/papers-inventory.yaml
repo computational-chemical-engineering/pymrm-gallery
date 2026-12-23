@@ -992,6 +992,27 @@
   notes: >-
     Parameters are in running text, not tables. Serves J3.1 and J3.4.
 
+- file: Doyle2018-erratum-lithium-polymer-insertion-cell-JES165-X13.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Doyle, M., Fuller, T. F. & Newman, J., Erratum to "Modeling of Galvanostatic Charge and
+    Discharge of the Lithium/Polymer/Insertion Cell", Journal of The Electrochemical Society
+    165(11) X13 (2018)
+  doi: "10.1149/2.1181811jes"
+  verified_by: >-
+    page image read 2026-12-23; it corrects Eq. 5 on p. 1527 of J. Electrochem. Soc. 140 (1993):
+    a factor of 2 on the gradient of ln c
+  native_ppi: null
+  pages: 2
+  text_layer: >-
+    born-digital; page 1 is the publisher's cover sheet; read the equation from a render
+  supports:
+    - {case: J3.4, role: "erratum to the origin", status: published}
+    - {case: J3.1, role: "erratum to the origin", status: published}
+  notes: >-
+    Arrived 2026-12-23 via zotero.
+
 - file: Duncan1962-three-component-gas-diffusion-AIChEJ8-38.pdf
   old_names: ["AIChE Journal - March 1962 - Duncan - An experimental study of three component gas diffusion.pdf"]
   kind: paper
@@ -1213,6 +1234,25 @@
     table that LOOKS right. It was verified against the image and the text layer had SILENTLY
     ALTERED DIGITS in Table III, 24 of them. Verify anyway. A published erratum to this paper is not
     on disk.
+
+- file: Fuller1966-errata-predicting-gas-diffusivities-IEC58-83.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Errata, Industrial & Engineering Chemistry 58(8) 83 (1966), entry "Predicting Gas
+    Diffusivities" for Fuller, Schettler & Giddings, 58(5), 23
+  doi: "10.1021/ie50680a601"
+  verified_by: >-
+    page image read 2026-12-23; it corrects the order of the eight column headings after FSG in
+    Table III to the order of Table II; the DOI is the one in the download stamp of the file
+  native_ppi: null
+  pages: 1
+  text_layer: >-
+    scan with OCR layer; the headings garble, read them from a render
+  supports:
+    - {case: A4.5, role: "erratum to the origin", status: published}
+  notes: >-
+    Arrived 2026-12-23 via zotero.
 
 - file: Geldart1973-types-of-gas-fluidization-PowderTechnol7-285.pdf
   old_names: ["1-s2.0-0032591073800373-main.pdf"]

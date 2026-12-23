@@ -5,8 +5,8 @@ battery model descends from, rebuilt in pymrm from the paper, including the one
 transport property the paper never prints.
 
 **Solved with a constant conductivity recovered from the paper's own dimensionless
-groups, with twice the printed concentration term in the potential equation (Eq. 5),
-which thermodynamics requires for this salt, and with the porosity exponent that
+groups, with the factor 2 in the concentration term of the potential equation (Eq. 5)
+that the authors added in an erratum in 2018, and with the porosity exponent that
 the paper's own figures select, the model follows the paper's four discharge curves
 with a mean absolute deviation of 25.5 <!-- claim: discharge_pooled_mad_mV -->
 mV; no parameter value is fitted. It loses too much voltage on discharge and on charge, and at the same current
@@ -14,8 +14,8 @@ density about 3 <!-- claim: charge_to_discharge_bias_I10 --> times as much on ch
 identified: a doubled conductivity (8.5 <!-- claim: alt_kappa_x2_mad_mV --> mV) and a tenfold
 exchange current density at the lithium (7.7 <!-- claim: alt_i01_x10_mad_mV --> mV) fit the
 discharge curves about equally well, and the paper's printed values exclude both.
-Eq. 5 as printed comes closer on discharge and on charge, so the published curves
-may have been computed with it. Those curves are simulations, so none of this is
+Eq. 5 as first printed, without that factor, comes closer on discharge and on charge, so the
+published curves may have been computed with it. Those curves are simulations, so none of this is
 a test against experiment.**
 
 - **Structures:** `S8` (coupled multi-phase transport with electroneutrality),
@@ -119,10 +119,13 @@ of the three curves drawn that far.
    of the published utilisation (mean |Δu| 0.294 <!-- claim: brug_mean_du_eps15 -->
    against 0.023 <!-- claim: u19_shortfall_mean -->). Dropping the correction
    entirely overshoots at `I = 10`, 13 and 20 (mean |Δu| 0.086 <!-- claim: brug_mean_du_eps0 -->). The page uses `Dε^0.5`.
-2. **A missing factor ν = 2 in Eq. 5.** As printed, the coefficient of ∇ln c is
-   half what a 1:1 salt requires: at zero current the equation must reproduce the
-   emf of a lithium concentration cell, which is (2RT/F)∫(1−t⁰₊)dln c. The page
-   uses the corrected form because the identity requires it, not because the
+2. **A missing factor ν = 2 in Eq. 5.** The authors corrected it themselves in 2018
+   (erratum, *J. Electrochem. Soc.* **165**(11) X13, doi:10.1149/2.1181811jes): the
+   equation "includes a typographical error" and lacks a factor 2 on the gradient of
+   ln c; they thank Edmund Dickinson and Gareth Hinds for the notice. The factor also
+   follows from thermodynamics: at zero current the equation must reproduce the
+   emf of a lithium concentration cell, which is (2RT/F)∫(1−t⁰₊)dln c for a 1:1 salt.
+   The page uses the corrected form for these reasons, not because the
    figure does. **Figure 2 leans towards the printed factor**: it gives a smaller
    deviation on discharge (18.2 <!-- claim: nu1_mad_mV --> against
    25.5 <!-- claim: discharge_pooled_mad_mV --> mV) and on charge (21.7 <!-- claim: nu1_mad_charge_mV -->
@@ -136,7 +139,8 @@ of the three curves drawn that far.
    every discharge current; on charge both are over-polarised, the printed version
    by a third as much (bias 21.3 <!-- claim: nu1_charge_bias_mV --> against 64.9 <!-- claim: charge_bias_mV -->
    mV). The published curves may therefore have been computed with Eq. 5 as
-   printed. That is an inference; the paper does not say it.
+   printed. That is an inference; neither the paper nor the erratum, which calls the
+   error typographical, says which form was computed.
 
 ## What the page adds
 
@@ -148,6 +152,9 @@ within the flatness of the maximum, with the loss above the optimum the larger a
 
 ## Corrections
 
+- 2026-12-23: gave thermodynamics as the only ground for the factor 2 in Eq. 5. The authors
+  had added it in an erratum of 2018 (doi:10.1149/2.1181811jes), which the page did not
+  name. The page always used the factor, so no number changes.
 - 2026-12-22: gave the opposite biases on charge and discharge as "the
   signature of a series resistance, not of the kinetics or the open-circuit
   potential", and the constant conductivity as the likely reason. The sign excludes only the
