@@ -1295,3 +1295,67 @@
   metric: one_section_1pct_own_pressure_runs_inside_column
   date: 2026-12-23
   reason: "claim removed: it counted 1 % lengths below 7 ft with Table 3's mid-column pressure used as the inlet; replaced by the six one-section errors of a 7 ft bed whose end pressures average to Table 3's value, their count above 1 %, and the outlet pressures of the beds started at the printed value"
+- page: E1.1
+  metric: spreads_above_additive_shortfall
+  date: 2026-12-23
+  reason: "the claim compared the excess-velocity spread (divided by the mean excess velocity) with the intercept shortfall (divided by u_e or u_mf), two different denominators; replaced by uf_change_over_intercept and uf_change_over_intercept_70F, both velocities in one unit"
+- page: E1.1
+  metric: spreads_above_multiplicative_shortfall
+  date: 2026-12-23
+  reason: "the claim compared the excess-velocity spread (divided by the mean excess velocity) with the intercept shortfall (divided by u_e or u_mf), two different denominators; replaced by uf_change_over_intercept and uf_change_over_intercept_70F, both velocities in one unit"
+- page: E1.1
+  metric: postulate_excess_at_2umf
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: ue_excess_min
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: ue_excess_max
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_at_2umf
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_at_10umf_excess
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_lowest_robust_run
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Y_lowest_robust_run_70F
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: lowest_robust_bead
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: shortfall_additive
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: shortfall_multiplicative
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: window_lower_switch
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: window_upper_switch
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: partial_bubbling_fraction_at_1p30
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
+- page: E1.1
+  metric: Lf_over_Lmf
+  date: 2026-12-23
+  reason: "the break row 'u_mf/u_e forced to 1.0 (the postulate itself)' is renamed 'u_mf/u_e forced to 1.0 (equation (3) as printed)', because the paper's postulate keeps u_e apart from u_mf; same defect, same broken value, still caught"
