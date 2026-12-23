@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
-# description: "The paper's case for sorption-enhanced reforming rests on a batch equilibrium of steam reforming and the water-gas shift with a fraction f of the CO2 removed; this page re-solves its Eqs. 3 to 10 and tests the printed numbers and the sentences built on them."
+# description: 'Hufton, Mayorga and Sircar (1999) support sorption-enhanced reforming with sorbent tests, a bench-scale run and a batch equilibrium. This page re-solves the equilibrium (steam reforming and the water-gas shift with a fraction f of the CO2 removed) and tests its printed numbers: "< 100 ppm" carbon oxides need about 99.96 % CO2 removal, not the stated 99.9 %.'
 # categories: [sec:I, struct:S10, tier:T1, data:tier6, phase:gas-solid]
 # date: 2026-11-27
 # ---
@@ -22,15 +22,22 @@
 #
 # **Catalog ID:** `I1.9` · **Structures:** `S10` (algebraic equilibrium system) · **Tier:** T1
 #
-# Sorption-enhanced reaction (SERP) packs a steam-reforming catalyst with a CO2 sorbent, so
-# that removing CO2 drives methane conversion and the shift towards hydrogen at a much lower
-# temperature than a conventional reformer. Hufton, Mayorga and Sircar make the case for it
-# with one calculation: the batch equilibrium of steam reforming (SMR) and the water-gas
-# shift (WGS) when a fraction $f$ of the CO2 made is removed (Eqs. 3 to 10, p. 250). Its
-# results are printed as numbers (p. 251 and the two SMR rows of Table 1, p. 255) and as
-# Fig. 3. The rest of the paper is a sorbent and a bench-scale experiment, for which it
-# prints no column model. This page re-solves the printed equilibrium and asks whether the
-# printed numbers, and the sentences built on them, follow from it.
+# **Sorption-enhanced reforming packs a steam-reforming catalyst with a CO2 sorbent, so that
+# removing CO2 drives methane towards hydrogen at a lower temperature than a conventional
+# reformer needs. Hufton, Mayorga and Sircar (1999) support it with sorbent tests, one
+# bench-scale run and a batch equilibrium; this page re-solves the equilibrium. At its
+# conditions (450 °C, 50 psig, 6 mol of steam per mol of methane) the paper says that a gas
+# with "< 100 ppm" of carbon oxides can be produced when "99.9% or more" of the CO2 made is
+# removed. At 99.9 % the equilibrium leaves 257 ppm in the dry gas, close to what the
+# paper's own Fig. 3b shows, and 100 ppm takes about 99.96 %. The finding is about that
+# sentence, not about the process: for the bench-scale run the paper reports < 50 ppm.**
+#
+# The equilibrium is that of steam reforming (SMR) and the water-gas shift (WGS) when a
+# fraction $f$ of the CO2 made is removed (Eqs. 3 to 10, p. 250). Its results are printed
+# as numbers (p. 251 and the two SMR rows of Table 1, p. 255) and as Fig. 3. The paper
+# prints no column model for its sorption-enhanced reaction process (SERP). This page asks
+# whether the printed numbers, and the sentences built on them, follow from the printed
+# equations.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -71,7 +78,7 @@ from IPython.display import Markdown, display
 from pymrm.checks import check_jacobian
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
 from model import (Branch, Case, half_unit_interval, langmuir_theta, psig_to_atm,
-                   serp_closure, solve_extents, solve_species, unique_root, with_om,
+                   cut_interval, f0_k_ranges, serp_closure, solve_extents, solve_species, unique_root, with_om,
                    extent_residual)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -123,7 +130,8 @@ def page_module(page):
 # CO2 removed (Eqs. 3 to 10) and its Fig. 3 at 450 °C; the sorbent (isotherm, breakthrough,
 # desorption at 400 °C, dry); and one bench-scale SERP run at 450 °C and 55 psig, compared
 # with the equilibrium of a conventional reformer in Table 1. Only the first part is a
-# model with printed equations. The paper prints no kinetics, no sorbent capacity at
+# reactor model with printed equations; the sorbent part prints one more, the Langmuir
+# isotherm at 400 °C (R7). The paper prints no kinetics, no sorbent capacity at
 # 450 °C (Figs. 4 and 5 are at 400 °C), no void fraction and no mass-transfer coefficient;
 # the desorption model behind Fig. 8 (p. 253) is cited, not printed. So the SERP column
 # cannot be re-solved from it; that is out of scope here, not judged. The question this
@@ -171,7 +179,7 @@ def page_module(page):
 # | Eqs. (8), (9) | residuals in $\ln$ of both sides | `extent_residual` |
 #
 # Reading notes, each checked against the page image: (M1) Eq. (6) as printed has
-# $[y_{H_2}]^{0.5}$ in the denominator; eliminating $y_{H_2O}$ between (3) and (4) gives
+# $[y_{H_2}]^{0.5}$ in the denominator; eliminating $y_{H_2}$ between (3) and (4) gives
 # $[y_{H_2O}]^{0.5}$ there. The Validation measures the printed form's error. Eq. (6) feeds
 # only the remark "the gas-phase CO mole fraction decreases as the corresponding CO2 mole
 # fraction decreases" (p. 250), which holds in both forms. (M6) "Y_CH4" with a capital Y in
@@ -183,13 +191,13 @@ def page_module(page):
 #
 # | quantity | value | source |
 # |---|---|---|
-# | $\alpha$ | printed | p. 251, Table 1 |
+# | $\alpha$ | 6 | p. 251, Table 1 |
 # | $T$, $P$ of Fig. 3 and the p. 251 numbers | 450 °C, 50 psig | p. 251 |
 # | $T$, $P$ of Table 1's SMR rows | 450 and 645 °C, 55 psig | p. 255 |
 # | psig to kPa | "kPa = (psig+ 14.7) × 6.89" | Table 1 footnote, p. 255 |
-# | $K_{SMR}(T)$, $K_{WGS}(T)$ | the correlations of page `C2.1` | not printed in this paper |
+# | $K_{SMR}(T)$, $K_{WGS}(T)$ | the correlations of page `C2.1` | only curves in this paper (Fig. 2) |
 #
-# **The equilibrium constants are not printed.** The paper cites them to Twigg (1989) and
+# **The equilibrium constants are not printed as numbers.** The paper cites them to Twigg (1989) and
 # shows them only as curves on the logarithmic K axis of Fig. 2 (1.E-11 to 1.E+07), which
 # cannot pin K at the per-cent level. The page uses the correlations of gallery page
 # `C2.1` (attributed there to the same handbook), loaded from that page's `model.py`:
@@ -198,7 +206,8 @@ def page_module(page):
 # below is also evaluated with each K multiplied independently by $1 \pm e$ (the four
 # corners and the centre). **The band $e$ is an assumption**, set in the next cell: twice
 # the 5 % shift `C2.1` applies to the same constants as its own sensitivity. It is chosen,
-# not measured: the page cannot compare the correlation with the tables the authors read.
+# not measured; the tables the authors read are not used here. The paper's own numbers do
+# narrow K, and R1 and R5 say how far.
 # A verdict that changes inside the band is reported as undecided.
 #
 # Assumptions of the paper's model, kept: ideal gas, constant $T$ and $P$, a batch with no
@@ -219,8 +228,8 @@ print("K(T) from page C2.1, XuFroment.eq =", KIN.eq, "(K_SMR in bar^2, K_WGS dim
 # The printed numbers are in `data/hufton-1999-printed-numbers.csv`, read as strings so
 # that each is compared in half-units of its last printed digit. They are computed
 # results (p. 251, Table 1's SMR rows) and the reported numbers of one experiment (Table 1's
-# SERP row, p. 254 to 255); nothing on this page is a measurement fitted or tested by the
-# model. `data/check_values.csv` holds independent values from a second route (a scipy
+# SERP row, p. 254 to 255), which R6 sets beside the batch equilibrium; the model is fitted
+# to none of them. `data/hufton-1999-fig3b-markers.csv` holds three markers read from Fig. 3b. `data/check_values.csv` holds independent values from a second route (a scipy
 # script with two formulations, no pymrm and no page code).
 #
 # From page `C2.1` only the equilibrium correlation is used (its parameter table is loaded
@@ -239,6 +248,8 @@ for item in ("p251_f0_conv_pct", "p251_f0_H2_pct", "t1_450_H2_pct", "t1_645_H2_p
              "t1_645_conv_pct", "p253_langmuir_b_per_atm"):
     r = PN.set_index("item").loc[item]
     print(f"  {item:26s} {r['printed']:>6s} {r['unit']:7s} p. {r['page']}  {r['meaning']}")
+F3B = load_data("hufton-1999-fig3b-markers.csv", page=PAGE).set_index("species")["value"]
+print("Fig. 3b, markers at 0.1 % CO2 remaining (digitised):", F3B.to_dict())
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -384,6 +395,40 @@ def part_r5(c, M):
     M["r5_n_consistent_band5__margin"] = Mn["n_n_consistent__margin"]
 
 # %% [markdown]
+# The same rows read the other way: which K give every cell of a printed row at once
+# (`model.f0_k_ranges`), with the last digit rounded to nearest or cut. The paper does not
+# say which it did.
+
+# %%
+R5_CELLS = {"H2": "t1_645_H2_pct", "CH4": "t1_645_CH4_pct", "COx": "t1_645_COx_pct",
+            "X": "t1_645_conv_pct"}
+K_PAIR = (0.99, 1.00)      # (K_SMR, K_WGS) relative to C2.1: one pair tried on p. 251
+
+
+def k_ranges(c, cellmap, T_item, P_item, interval):
+    """``f0_k_ranges`` of a printed row, relative to C2.1's K at the row's temperature."""
+    case = c.case(T_item, P_item)
+    iv = {n: tuple(v / 100 for v in interval(c.pn[i])) for n, i in cellmap.items()}
+    out = f0_k_ranges(iv, case.alpha, case.P_atm)
+    return None if out is None else [tuple(v / k for v in r) for r, k in zip(out, case.K())]
+
+
+def part_kbox(c, M):
+    p251 = (R1_CELLS, "p251_T_C", "p251_P_psig")
+    M["k_p251_rounded_possible"] = k_ranges(c, *p251, half_unit_interval) is not None
+    for tag, args in (("p251_cut", (*p251, cut_interval)),
+                      ("645_rounded", (R5_CELLS, "t1_645_T_C", "t1_645_P_psig", half_unit_interval))):
+        r = k_ranges(c, *args) or [(float("nan"),) * 2] * 2
+        for name, (lo, hi) in zip(("SMR", "WGS"), r):
+            M[f"k_{tag}_{name}_lo"], M[f"k_{tag}_{name}_hi"] = lo, hi
+    for tag, k in (("centre", (1.0, 1.0)), ("pair", K_PAIR)):
+        v = cells(solve_extents(c.case("p251_T_C", "p251_P_psig", k=k)))
+        m = [min(v[n] - a, b - v[n]) for n, i in R1_CELLS.items()
+             for a, b in (cut_interval(c.pn[i]),)]
+        M[f"r1_n_cut_{tag}"] = int(sum(x >= 0 for x in m))
+        M[f"r1_n_cut_{tag}__margin"] = float(min(abs(x) for x in m))
+
+# %% [markdown]
 # R2, the sentence on Fig. 3 (p. 251): the state at the printed 99.9 % removal and the
 # thresholds in $1-f$ at which the dry H2 reaches 95 %, the dry carbon oxides fall to
 # 100 ppm and $\chi/4$ reaches 80 %, each a root in $\ln(1-f)$ on [1e-6, 0.5].
@@ -414,6 +459,9 @@ def part_r2(c, M):
             M[f"r2_om_star_{n}"] = om_threshold(c, (1.0, 1.0), i, levels[i])
         except ValueError:
             M[f"r2_om_star_{n}"] = float("nan")
+    M["r2_removed_star_pct"] = 100 * (1 - M["r2_om_star_COx_ppm"])
+    M["r2_fig3b_COx_ratio"] = (F3B["CO2"] + F3B["CO"]) / M["r2_999_COx_ppm"]
+    M["r2_fig3b_H2_gap"] = F3B["H2"] - M["r2_999_H2"]
     stars = [om_threshold(c, k, 1, levels[1]) for k in c.ksets()[1:]]
     M["r2_om_star_COx_ppm_band_max"] = max(stars)
     M["r2_cox_holds"] = bool(q[:, 1].max() < levels[1])
@@ -436,7 +484,7 @@ def part_r2(c, M):
     M["_r2_band"] = q
 
 # %% [markdown]
-# R3, which conversion Table 1 carries: the printed composition of the 645 °C row gives
+# R3, which conversion Table 1's 645 °C row carries: the printed composition of the 645 °C row gives
 # both conversions by arithmetic alone, and the re-solve gives the temperature at which
 # each reaches the printed 82, as a root in $T$ on [500, 900] °C at 55 psig. With the
 # printed 82's rounding interval and the K band, each definition gives a temperature
@@ -519,6 +567,9 @@ def part_r4(c, M):
 # and the Langmuir coverages behind the sentence on Figs. 4 and 5 (p. 253).
 
 # %%
+SORBENT_SHARE = 0.5     # sorbent in the bed, "(1:1 weight ratio)" with the catalyst (p. 254)
+
+
 def part_r6_r7(c, M):
     X = c.num("p255_conv_pct") / 100
     M["r6_yH2_closure"] = serp_closure(X)
@@ -532,6 +583,46 @@ def part_r6_r7(c, M):
     M["r7_theta_hi"] = langmuir_theta(c.num("p253_pCO2_hi_atm"), b)
     M["r7_theta_ratio"] = M["r7_theta_lo"] / M["r7_theta_hi"]
     M["r7_theta_y0"] = langmuir_theta(c.num("p253_y0"), b)
+    M["r6_CO2_per_sorbent"] = c.num("p255_net_H2_molkg") / 4 / SORBENT_SHARE
+
+# %% [markdown]
+# The run beside the batch equilibrium, at the batch's steam content and 55 psig: the dry
+# CH4 of the batch at the printed limit of 50 ppm carbon oxides, and the carbon oxides and
+# dry H2 of the batch at the run's conversion. Both are taken over the K band at 450 °C and
+# at the low end of the printed "450 ± 10°C" (p. 254).
+
+# %%
+def batch_at(c, T_C, k, which, level):
+    """The state at 55 psig where ``which`` (``cox_ppm`` or ``X``) equals ``level``."""
+    br = Branch()
+    base = c.case(P_item="t1_450_P_psig", T_C=T_C, k=k)
+    f = lambda lo: getattr(br.solve(with_om(base, np.exp(lo))), which) - level
+    return br.solve(with_om(base, np.exp(unique_root(f, np.log(1e-6), np.log(0.5), n_scan=12,
+                                                      xtol=1e-11))))
+
+
+def part_run(c, M):
+    T = c.num("p251_T_C")
+    ppm, conv = c.num("t1_serp_COx_ppm"), c.num("p255_conv_pct") / 100
+    for tag, T_C in (("450", T), ("440", T - c.num("p254_T_tol_C"))):
+        ch4 = [100 * batch_at(c, T_C, k, "cox_ppm", ppm).ydry["CH4"] for k in c.ksets()]
+        at82 = [batch_at(c, T_C, k, "X", conv) for k in c.ksets()]
+        M[f"r6_CH4_at_50ppm_{tag}"] = ch4[0]
+        M[f"r6_CH4_at_50ppm_{tag}_lo"], M[f"r6_CH4_at_50ppm_{tag}_hi"] = min(ch4), max(ch4)
+        cox = [s.cox_ppm for s in at82]
+        M[f"r6_COx_at_82_{tag}"] = cox[0]
+        M[f"r6_COx_at_82_{tag}_lo"] = min(cox)
+        if tag == "450":
+            M["r6_H2_at_82_450"] = 100 * at82[0].ydry["H2"]
+
+
+def part_reuse(c, M):
+    """X minus chi/4 (points) at f = 0, for the advice on naming the conversion."""
+    base = c.case("p251_T_C", "p251_P_psig")
+    for tag, T_C, P in (("600", 600.0, base.P_atm), ("900", 900.0, base.P_atm),
+                        ("600_25atm", 600.0, 25.0)):
+        st = solve_extents(replace(base, T_C=T_C, P_atm=P))
+        M[f"reuse_X_minus_chi4_{tag}"] = 100 * (st.X - st.chi4)
 
 # %% [markdown]
 # Validation parts: route A against route B on sweeps in $1-f$ and $T$ (with the element
@@ -597,7 +688,8 @@ def part_v4(c, M):
 
 # %%
 PARTS = {"r1": part_r1, "r2": part_r2, "r3": part_r3, "r4": part_r4, "r5": part_r5,
-         "r67": part_r6_r7, "v13": part_v1_v3, "v2": part_v2, "v4": part_v4}
+         "r67": part_r6_r7, "kbox": part_kbox, "run": part_run,
+         "reuse": part_reuse, "v13": part_v1_v3, "v2": part_v2, "v4": part_v4}
 
 
 def study(c, parts=tuple(PARTS)):
@@ -655,8 +747,8 @@ say("Check values: <<n:d>> of <<t:d>> rows agree, each inside its own tolerance;
 # ### Fig. 3 re-solved
 #
 # The equilibrium against the fraction of CO2 left in the gas, at 450 °C and 50 psig, as
-# in the paper's Fig. 3 (no figure is digitised here; the paper's curves are not
-# reproduced). The shaded range is the K band; the dashed lines are the levels of the
+# in the paper's Fig. 3 (the paper's curves are not reproduced; only the markers
+# of its Fig. 3b at 0.1 % CO2 remaining are read, for R2). The shaded range is the K band; the dashed lines are the levels of the
 # sentence on p. 251.
 
 # %%
@@ -711,8 +803,15 @@ say("At 450 °C and 50 psig with $f = 0$ the re-solve gives χ/4 = <<c:.2f>> % "
     "and 0.34 % (gaps <<gh:+.2f>>, <<gm:+.2f>>, <<go2:+.2f>> and <<go:+.3f>> points). With the "
     "assumed ±<<b:.0f>> % K band in both constants, <<n:d>> of <<t:d>> printed cells are consistent, each tested alone (smallest overlap "
     "<<mg:.3f>> points); the four printed dry fractions sum to <<ps:.2f>> %, <<al:.2f>> of their "
-    "rounding allowance short of 100, so no K reproduces all at once. Only <<nr:d>> of <<t:d>> round to the printed string at the centre K, which is "
-    "what an unprinted K allows: the cells move by tenths of a point inside the band.",
+    "rounding allowance short of 100, so no K gives all five by rounding to the nearest digit. If the last digit was cut instead, "
+    "all five follow at once for $K_{SMR}$ between <<sl:.3f>> and <<su:.3f>> and $K_{WGS}$ between "
+    "<<wl:.3f>> and <<wu:.3f>> times the values of `C2.1` (<<np:d>> of <<t:d>> at <<pa:.2f>> and "
+    "<<pb:.2f>> times). Which of the two the authors did on p. 251 is not known; Table 1's 645 °C row was not cut, because its three "
+    "fractions sum to 100.0 and cut fractions stay below that. At the centre K <<nr:d>> of "
+    "<<t:d>> cells round to the printed string and <<nc:d>> of <<t:d>> give it when cut.",
+    sl=M["k_p251_cut_SMR_lo"], su=M["k_p251_cut_SMR_hi"], wl=M["k_p251_cut_WGS_lo"],
+    wu=M["k_p251_cut_WGS_hi"], np=M["r1_n_cut_pair"], nc=M["r1_n_cut_centre"],
+    pa=K_PAIR[0], pb=K_PAIR[1],
     c=M["r1_chi4"], x=M["r1_X"], h=M["r1_H2"], m=M["r1_CH4"], o2=M["r1_CO2"], o=M["r1_CO"],
     gh=M["r1_gap_H2"], gm=M["r1_gap_CH4"], go2=M["r1_gap_CO2"], go=M["r1_gap_CO"],
     n=M["r1_n_consistent"], t=len(R1_CELLS), mg=M["r1_n_consistent__margin"],
@@ -745,7 +844,12 @@ say("At 99.9 % removal ($1-f$ = 1e-3) the re-solve gives dry H2 <<h:.2f>> % (K b
     "χ/4 reaches 80 % at $1-f$ = <<ov:.3e>>; the \"when\" clause governs (b) only.\n\n"
     "Read as a rounded number, 99.9 % reaches $1-f$ = 0.0005: there the dry H2 is <<h5:.3f>> %, "
     "above 95 % across the K band, and the carbon oxides are <<p5:.1f>> ppm, above 100 ppm "
-    "across the band.",
+    "across the band.\n\n"
+    "The paper's own Fig. 3b agrees: its markers at 0.1 % remaining read about <<fa:.0f>> ppm "
+    "CO2, <<fb:.0f>> ppm CO and <<fh:.0f>> % H2 (one pixel is 3.5 % in ppm and 0.2 points in H2), "
+    "together <<fr:.2f>> times the carbon oxides computed here. The sentence therefore departs "
+    "from the figure it describes, whatever K is.",
+    fa=F3B["CO2"], fb=F3B["CO"], fh=F3B["H2"], fr=M["r2_fig3b_COx_ratio"],
     h5=M["r2_9995_H2"], p5=M["r2_9995_COx_ppm"],
     h=M["r2_999_H2"], hl=q[:, 0].min(), hh=q[:, 0].max(), p=M["r2_999_COx_ppm"],
     pl=q[:, 1].min(), ph=q[:, 1].max(), c=M["r2_999_chi4"], cl=q[:, 2].min(), ch=q[:, 2].max(),
@@ -756,7 +860,7 @@ say("At 99.9 % removal ($1-f$ = 1e-3) the re-solve gives dry H2 <<h:.2f>> % (K b
     v3=M["r2_conv_verdict"], vm=M["r2_conv_verdict__margin"])
 
 # %% [markdown]
-# ### R3: which conversion Table 1 carries (p. 255)
+# ### R3: which conversion Table 1's 645 °C row carries (p. 255)
 #
 # Table 1's column is "CH4 Conversion (%)"; p. 251 defines "the CH4 to H2 conversion (=
 # χ/4)". The text built on Table 1 (p. 255): "Table 1 also shows that a reaction temperature
@@ -787,9 +891,11 @@ say("From the printed 645 °C composition alone, the carbon-based conversion is 
     "which holds 645 °C (<<mx:.1f>> °C from the nearer end), and χ/4 = 82 needs <<ca:.1f>> "
     "to <<cb:.1f>> °C, <<mc:.1f>> °C above it. Table 1's 645 °C matches only the carbon-based "
     "conversion; matching the defined χ/4 of the SERP run's 82 would take <<ca:.0f>> °C or "
-    "more, not ~650 °C. Both readings of Table 1 (the carbon-based conversion, and the 50 psig "
+    "more, not ~650 °C. The other two rows cannot tell the two definitions apart: at 450 °C "
+    "without removal they are <<x0:.2f>> and <<c0:.2f>> %, both printed as 28, and with almost no "
+    "carbon oxide in the product they coincide ($\\delta = \\beta$). Both readings of Table 1 (the carbon-based conversion, and the 50 psig "
     "numbers in the row labelled 55 psig) are inferences from the printed cells.",
-    px=M["r3_printed_Xcarbon"], pc=M["r3_printed_chi4"], tx=M["r3_Tstar_X"],
+    x0=M["r1_X"], c0=M["r1_chi4"], px=M["r3_printed_Xcarbon"], pc=M["r3_printed_chi4"], tx=M["r3_Tstar_X"],
     tc=M["r3_Tstar_chi4"], xa=xi[0], xb=xi[1], ca=ci[0], cb=ci[1],
     mx=M["r3_645_in_table1_interval__margin"], mc=M["r3_645_in_other_interval__margin"])
 
@@ -809,7 +915,11 @@ say("Moving the p. 251 numbers (50 psig) by the model's change from 50 to 55 psi
     "$X_{CH_4}$ <<x:.2f>> % against 75.5, 4.4, 20.1 and 82; <<n5:d>> of 4 cells are consistent "
     "under the assumed ±<<b:.0f>> % band (smallest overlap <<m5:.2f>> points), <<r5:d>> of 4 round "
     "at the centre K, and <<n5b:d>> of 4 are consistent at ±<<bn:.0f>> % (smallest overlap "
-    "<<m5b:.3f>> points).",
+    "<<m5b:.3f>> points). The four cells, rounded, hold at once only with $K_{SMR}$ between "
+    "<<ka:.2f>> and <<kb:.2f>> times `C2.1`'s value (and $K_{WGS}$ between <<kc:.2f>> and "
+    "<<kd:.2f>> times), if the row's temperature is exactly 645 °C.",
+    ka=M["k_645_rounded_SMR_lo"], kb=M["k_645_rounded_SMR_hi"],
+    kc=M["k_645_rounded_WGS_lo"], kd=M["k_645_rounded_WGS_hi"],
     sh=M["r4_shift_H2"], sm=M["r4_shift_CH4"], so=M["r4_shift_COx"], sc=M["r4_shift_conv"],
     n55=M["r4_n_p55"], n50=M["r4_n_p50"], m55=M["r4_n_p55__margin"], m50=M["r4_n_p50__margin"],
     d0=M["r4_direct_n55_centre"], dm=M["r4_direct_n55_band_max"], h=M["r5_H2"], m=M["r5_CH4"],
@@ -822,22 +932,50 @@ say("Moving the p. 251 numbers (50 psig) by the model's change from 50 to 55 psi
 #
 # The SERP run, quoted from p. 255: "The conversion is 82% when the net H2 product is 0.8
 # mol/kg and the H2 product purity is 96% (balance CH4 + trace amounts of CO and CO2)." The
-# product is a cumulative average of a run whose CH4 fed, void volume and step time are not
-# printed, so no equilibrium verdict is possible; only the arithmetic of the printed numbers
-# is.
+# product is a cumulative average whose steam content and CO/CO2 split are not printed, so
+# the run has no exact place on the equilibrium curve. With the batch's steam content a
+# comparison is possible, because dry CH4 against carbon oxides is a concave curve: an
+# average of gases on it holds at most the CH4 of the curve at the average carbon oxides.
 #
 # The sorbent sentence, p. 253: "fractional coverage of CO2 approaches unity when
 # $p_{CO_2}$ ≥ 0.3", with "[b = 39.9 atm⁻¹]" from the Fig. 6 fit at 400 °C, dry.
 
 # %%
+# The concavity that R6 uses, checked on the curves of every K and both temperatures.
+OM_RUN = np.geomspace(1e-6, 1.0, 25)
+for T_ in (C0.num("p251_T_C"), C0.num("p251_T_C") - C0.num("p254_T_tol_C")):
+    for k_ in C0.ksets():
+        br = Branch()
+        sts = [br.solve(C0.case(P_item="t1_450_P_psig", T_C=T_, om=o_, k=k_)) for o_ in OM_RUN[::-1]]
+        xc = np.array([s_.cox_ppm for s_ in sts])[::-1]
+        yc = np.array([s_.ydry["CH4"] for s_ in sts])[::-1]
+        assert np.all(np.diff(np.diff(yc) / np.diff(xc)) < 0), "dry CH4 not concave"
+print(f"dry CH4 against carbon oxides is concave on {2 * len(C0.ksets())} curves of {len(OM_RUN)} states")
+
+# %%
 say("If all CO2 is held and all unconverted CH4 leaves with the product, conversion 82 % "
     "gives a dry H2 fraction of <<a:.4f>>, <<g:.2f>> points short of the printed 96 %; 96 % "
     "would need a conversion of <<x:.4f>>. Counting the printed pressurisation H2 into the "
-    "product gives <<b:.4f>> (<<gb:.2f>> points short). The gap is the size of the unprinted "
-    "CH4 hold-up and averaging; no verdict.\n\n"
+    "product gives <<b:.4f>> (<<gb:.2f>> points short). CH4 held up in the "
+    "reactor may explain the gap; its amount is not printed.\n\n"
+    "Table 1 prints 4 % CH4 with < 50 ppm carbon oxides. Gases on the 450 °C, 55 psig curve that "
+    "average 50 ppm hold at most <<m0:.2f>> % CH4 (<<ml:.2f>> to <<mh:.2f>> % over the K band), and at "
+    "440 °C, the low end of the printed 450 ± 10 °C, <<n0:.2f>> % (<<nl:.2f>> to <<nh:.2f>> %). So with the "
+    "batch's steam content the product held more CH4 than equilibrium allows at 450 °C over the "
+    "whole K band, and at 440 °C at the centre K; only at 440 °C with both K at the low end of "
+    "the band would the curve round to the printed 4. The comparison leans on that steam content: less steam "
+    "raises the CH4 on the curve, and the column started filled with H2 (0.11 mol/kg, p. 254), "
+    "which the batch does not have. The cause is not established.\n\n"
+    "At the run's conversion of 82 % the batch gives <<z0:.0f>> ppm carbon oxides and <<zh:.1f>> % H2 at "
+    "450 °C (<<z4:.0f>> ppm at 440 °C, and at least <<zl:.0f>> ppm over the K band at both), where the run "
+    "printed < 50 ppm and 96 % H2: the column was cleaner than one batch at the same conversion.\n\n"
     "The Langmuir form with the printed $b$ gives coverages <<t3:.3f>> at 0.3 atm and "
     "<<t7:.3f>> at 0.7 atm (ratio <<r:.3f>>), which supports the sentence at its own "
     "condition, 400 °C and dry CO2/N2. Nothing on this page uses $b$ at 450 °C in steam.",
+    m0=M["r6_CH4_at_50ppm_450"], ml=M["r6_CH4_at_50ppm_450_lo"], mh=M["r6_CH4_at_50ppm_450_hi"],
+    n0=M["r6_CH4_at_50ppm_440"], nl=M["r6_CH4_at_50ppm_440_lo"], nh=M["r6_CH4_at_50ppm_440_hi"],
+    z0=M["r6_COx_at_82_450"], zh=M["r6_H2_at_82_450"], z4=M["r6_COx_at_82_440"],
+    zl=min(M["r6_COx_at_82_450_lo"], M["r6_COx_at_82_440_lo"]),
     a=M["r6_yH2_closure"], g=M["r6_gap_pts"], x=M["r6_X_for_purity"],
     b=M["r6_yH2_closure_press"], gb=M["r6_gap_press_pts"], t3=M["r7_theta_lo"],
     t7=M["r7_theta_hi"], r=M["r7_theta_ratio"])
@@ -878,7 +1016,7 @@ STRUCTURAL = {
     "r6_yH2_closure_press": "closed form of printed numbers", "r6_gap_pts": "closed form of printed numbers",
     "r6_gap_press_pts": "closed form of printed numbers", "r7_theta_lo": "Langmuir closed form",
     "r7_theta_hi": "Langmuir closed form", "r7_theta_ratio": "Langmuir closed form",
-    "r7_theta_y0": "Langmuir closed form",
+    "r7_theta_y0": "Langmuir closed form", "r6_CO2_per_sorbent": "closed form of printed numbers",
     "v3_eq6_printed_ratio": "equals sqrt(y_H2O/y_H2) by algebra (v3_eq6_ratio_vs_sqrt)"}
 BOUNDS = {"v1_route_gap": (None, 1e-10, "tolerance", "route A against route B, newton tol 1e-10 and 1e-12", False),
           "v1_element_balance": (None, 1e-14, "identity", "Eq. (7) is built from the extents", True),
@@ -888,11 +1026,11 @@ BOUNDS = {"v1_route_gap": (None, 1e-10, "tolerance", "route A against route B, n
           "v2_X_P_low": (0.9999, 1.0, "theory", "X -> 1 as P -> 0 at f = 0", True),
           "v4_jacobian": (None, 1e-6, "tolerance", "central differences, cbrt(eps) step", False),
           "v4_tol_effect": (None, 1e-8, "tolerance", "newton tol and backward_tol 1e-8 against 1e-12", False)}
-MARGINS = {"r1_n_consistent": 0.01, "r1_n_round": 1e-6, "r5_n_consistent": 0.01,
+MARGINS = {"r1_n_cut_centre": 1e-3, "r1_n_cut_pair": 2e-3, "r1_n_consistent": 0.01, "r1_n_round": 1e-6, "r5_n_consistent": 0.01,
            "r5_n_round": 1e-3, "r5_n_consistent_band5": 0.005, "r4_n_p55": 0.05, "r4_n_p50": 0.05, "r2_cox_holds": 0.1,
            "r2_h2_holds": 0.1, "r2_h2_holds_rounded": 0.1, "r2_cox_holds_rounded": 0.1, "r2_conv_verdict": 0.1, "r3_645_in_table1_interval": 0.5,
            "r3_645_in_other_interval": 0.5}
-EXACT = {"r4_direct_n55_centre", "r4_direct_n55_band_max"}
+EXACT = {"k_p251_rounded_possible", "r4_direct_n55_centre", "r4_direct_n55_band_max"}
 
 
 def register(M):
@@ -914,6 +1052,9 @@ def register(M):
 
 
 register(M)
+# The numbers typed in the opening and the description.
+claims.says("257", "r2_999_COx_ppm")
+claims.says("99.96", "r2_removed_star_pct")
 
 # %% [markdown]
 # ### The break table
@@ -952,6 +1093,7 @@ DEFECTS = [
     printed_row("t1_645_H2_pct", "75.7", ("r5",)),
     printed_row("p251_f0_H2_pct", "54.8", ("r1", "r4")),
     printed_row("p251_f0_CO_pct", "0.44", ("r1",)),
+    printed_row("p251_f0_CH4_pct", "33.9", ("kbox",)),
     printed_row("p251_claim_COx_ppm", "300", ("r2",)),
     printed_row("p251_claim_H2_pct", "93", ("r2",)),
     printed_row("p251_claim_H2_pct", "97", ("r2",)),
@@ -1003,16 +1145,17 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # ### The finding
 
 # %%
-say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when its unprinted "
-    "K is allowed an assumed band, but three statements do not follow as worded.**\n\n"
+say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when "
+    "K, which it shows only as curves, is allowed an assumed band, but three statements do not follow as worded.**\n\n"
     "1. The printed states are consistent under an assumed ±<<b:.0f>> % band in both K "
     "(chosen, not measured): <<n1:d>> of 5 cells of the $f = 0$ state of p. 251, each tested "
     "alone (the four printed dry fractions sum to <<ps:.2f>> %, <<al:.2f>> of their rounding "
-    "allowance short of 100, so no K reproduces all at once), and <<n5:d>> "
+    "allowance short of 100, so no K gives all five by rounding; with the last digit cut, "
+    "<<np:d>> of 5 follow at <<pa:.2f>> times `C2.1`'s $K_{SMR}$; which of the two is not known), and <<n5:d>> "
     "of 4 of Table 1's 645 °C row; at the centre K <<r1:d>> of 5 and <<r5:d>> of 4 round; at "
     "±<<bn:.0f>> % <<n5b:d>> of 4.\n"
-    "2. Table 1's \"CH4 Conversion\" is the carbon-based conversion, not the χ/4 the text "
-    "defines: 645 °C lies inside the interval that gives $X_{CH_4}$ = 82 and <<mc:.1f>> °C "
+    "2. Table 1's 645 °C row prints the carbon-based conversion, not the χ/4 the text "
+    "defines (the other two rows cannot tell them apart): 645 °C lies inside the interval that gives $X_{CH_4}$ = 82 and <<mc:.1f>> °C "
     "below the one that gives χ/4 = 82, under every K in the band. Table 1's 645 °C matches "
     "only the carbon-based conversion (an inference from the printed cells).\n"
     "3. The 450 °C row labelled 55 psig carries the 50 psig numbers (an inference from the "
@@ -1025,10 +1168,12 @@ say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when i
     "<<h:.2f>> %, not \"> 95%\" (95 % needs $1-f$ ≤ <<oh:.2e>>). Read as a rounded number, "
     "99.9 % reaches $1-f$ = 0.0005: the dry H2 is <<h5:.3f>> %, above 95 % across the K band, "
     "and the carbon oxides are <<p5:.1f>> ppm, above 100 ppm across the band. Clause (a), \"> 80%\" at 450 °C, has no removal condition and holds: χ/4 reaches "
-    "80 % at $1-f$ = <<ov:.3e>>. At exactly 99.9 % the conversion is <<v3>> within the band.\n\n"
+    "80 % at $1-f$ = <<ov:.3e>>. At exactly 99.9 % the conversion is <<v3>> within the band. "
+    "The bench-scale run itself printed 96 % H2 and < 50 ppm carbon oxides (Table 1): the finding "
+    "is about the sentence on the batch equilibrium, not about what the process reached.\n\n"
     "Out of scope, not judged: the SERP column's dynamics, kinetics, sorbent capacity at "
     "450 °C and the cycle, none of which the paper prints (Figs. 4 and 5 are at 400 °C).",
-    n1=M["r1_n_consistent"], n5=M["r5_n_consistent"], r1=M["r1_n_round"],
+    np=M["r1_n_cut_pair"], pa=K_PAIR[0], n1=M["r1_n_consistent"], n5=M["r5_n_consistent"], r1=M["r1_n_round"],
     ps=M["r1_printed_dry_sum"], al=M["r1_dry_sum_allowance"],
     h5=M["r2_9995_H2"], p5=M["r2_9995_COx_ppm"],
     r5=M["r5_n_round"], b=100 * C0.band, bn=100 * C0.band_narrow, n5b=M["r5_n_consistent_band5"],
@@ -1050,20 +1195,32 @@ say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when i
 
 # %% [markdown]
 # ## Reuse
-#
-# - `model.solve_extents(Case(T_C, P_atm, om, kfun, alpha))` returns the batch equilibrium
-#   with a fraction 1 - `om` of the CO2 removed, for any K(T) given as a function; `State`
-#   gives wet and dry fractions and both conversions. Pass `kfun` explicitly: the paper
-#   gives none, and every number here depends on that choice. `model.Branch` follows a
-#   branch with warm starts for sweeps and root scans.
-# - Quote "conversion" with its definition: χ/4 (H2 yield) and the carbon-based conversion
-#   differ by several points at $f = 0$ above 600 °C.
-# - This is an equilibrium bound, not a reactor model. A sorption-enhanced column needs
-#   reforming kinetics (`C2.1`), a CO2 isotherm at the reaction temperature in steam, a
-#   sorbent capacity at that temperature and a mass-transfer model, none of which this
-#   paper prints (its Figs. 4 and 5 are at 400 °C).
-# - Related pages: `C2.1` (the K(T) correlations used here, and the kinetics),
-#   `I1.2` and `I1.3` (neighbouring entries in section I), `D2.6`.
+
+# %%
+say(r"""
+- `model.solve_extents(Case(T_C, P_atm, om, kfun, alpha))` returns the batch equilibrium
+  with a fraction 1 - `om` of the CO2 removed, for any K(T) given as a function; `State`
+  gives wet and dry fractions and both conversions. Pass `kfun` explicitly: the paper
+  shows K only as curves (Fig. 2), and every number here depends on that choice.
+  `model.Branch` follows a branch with warm starts for sweeps and root scans.
+- Quote "conversion" with its definition: the carbon-based conversion is above χ/4 (H2
+  yield) at $f = 0$ by <<a:.1f>> points at 600 °C and <<b:.1f>> at 900 °C (50 psig,
+  H2O/CH4 = 6), and by <<c:.1f>> at 600 °C and 25 atm.
+- This is the batch equilibrium at a chosen $f$, not a reactor model, and it does not
+  bound a column's carbon oxides: at 82 % conversion, 450 °C and 55 psig it gives <<d:.0f>>
+  ppm, and the paper's run printed < 50 ppm.
+- A sorption-enhanced column needs reforming kinetics (`C2.1`), a CO2 isotherm and a
+  sorbent capacity at the reaction temperature in steam, and a check on mass transfer, none
+  of which this paper prints for 450 °C in steam (its Figs. 4 and 5 are at 400 °C). Two printed facts help: the
+  run's 0.80 mol/kg of net H2, at four H2 per CO2 and equal weights of sorbent and catalyst,
+  means about <<e:.1f>> mol CO2 taken up per kg of sorbent at 450 °C (gas hold-up neglected);
+  and at 400 °C the paper finds the desorption by purge "essentially local-equilibrium
+  controlled" (p. 253). That is for the sorption alone, in dry gas; no column model was
+  run on this page.
+- Related pages: `C2.1` (the K(T) correlations used here, and the kinetics),
+  `I1.2` and `I1.3` (neighbouring entries in section I), `D2.6`.
+""", a=M["reuse_X_minus_chi4_600"], b=M["reuse_X_minus_chi4_900"],
+    c=M["reuse_X_minus_chi4_600_25atm"], d=M["r6_COx_at_82_450"], e=M["r6_CO2_per_sorbent"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

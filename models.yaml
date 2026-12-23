@@ -10368,9 +10368,11 @@ models:
     description: >
       The batch equilibrium of steam reforming and the water-gas shift with a fraction f of
       the CO2 removed (Eqs. 3 to 10 of the paper), re-solved and tested against the paper's
-      printed numbers (p. 251 and Table 1) and the sentences built on them, with the
-      unprinted equilibrium constants taken from C2.1 and every verdict checked over a band
-      in them. The paper prints no column model, so the SERP experiment is not modelled.
+      printed numbers (p. 251 and Table 1) and the sentences built on them: "< 100 ppm" carbon
+      oxides need about 99.96 % CO2 removal, not the stated 99.9 %. The equilibrium constants,
+      which the paper shows only as curves, are taken from C2.1 and every verdict is checked
+      over a band in them. The paper prints no column model, so the SERP experiment is not
+      modelled.
     section: I
     status: published
     tier: T1
@@ -10379,7 +10381,8 @@ models:
     # note: the catalogue line (docs/catalog-B-reactors.md, I1 table) gives S4+S12; the
     # paper prints no kinetics, no sorbent capacity at 450 C (its Figs. 4 and 5 are at 400 C),
     # no void fraction and no mass-transfer coefficient (the Fig. 8 desorption model is
-    # cited, not printed), only an algebraic batch equilibrium, which is S10 in docs/taxonomy.md.
+    # cited, not printed), only an algebraic batch equilibrium and a 400 C Langmuir isotherm;
+    # the page is filed under S10 (docs/taxonomy.md) for the first.
     phases: [gas-solid]
     reference:
       authors: ["Hufton, J. R.", "Mayorga, S.", "Sircar, S."]
