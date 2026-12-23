@@ -4540,7 +4540,8 @@ models:
       830 degrees C do not pin down. Three of the five rate ratios that the paper quotes at one complete
       state do not follow from the table; for the first two the measured runs side with the table.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.15-stansch-oxidative-coupling-methane/
     tier: T2
     priority: P2
     structures: [S2]

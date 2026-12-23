@@ -5,7 +5,7 @@ Stansch, Mleczko and Baerns (1997) fitted ten rate equations to 135 runs of oxid
 - **Structures:** `S2` (plug flow)
 - **Reference:** Z. Stansch, L. Mleczko and M. Baerns, Ind. Eng. Chem. Res. 36(7), 2568-2579 (1997), doi `10.1021/ie960562k` (journal page = PDF page + 2567).
 - **Data:** Figs. 2, 3, 4, 5 (700 °C), 6, 7 and the upper points of 9c, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
