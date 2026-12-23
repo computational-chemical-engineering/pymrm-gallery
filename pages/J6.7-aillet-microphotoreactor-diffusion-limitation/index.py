@@ -457,8 +457,9 @@ TIMES["paper"] = time.time() - _s
 
 # %% [markdown]
 # Not used: Figs. 3, 4 and 11 show the mixed channel. Fig. 10 is the paper's design diagram: the channel width at which
-# $Da_{II}=1$, with the residence time of the mixed channel. Fig. 9 is the reciprocal of Fig. 8A (Eq. 36). Fig. 8 follows next.
-# Every marker and curve above has the laminar profile and the fading light together, so none of them tests the split of R1.
+# $Da_{II}=1$, with the residence time of the mixed channel for a transparent product. Fig. 9 is the reciprocal of Fig. 8A (Eq. 36). Fig. 8 follows next.
+# Every result above is either for the mixed channel or has the laminar profile and the fading light together, so none of
+# them tests the split of R1.
 
 # %% [markdown]
 # ### R5. A product that does not absorb: how much more light
@@ -534,7 +535,8 @@ TIMES["rule"] = time.time() - _s
 #
 # **Routes.** For $b=1/2$ the light does not depend on the conversion and the model is linear: eigenvalues give the exit
 # conversion at any $Da_{II}$, one quadrature gives it without diffusion. For other $b$ `model.Spectral` integrates the
-# collocation equations, and even light without diffusion is a scalar quadrature (`model.spectral_conversion`). Neither shares the grid, the light scheme or the time stepping of the pymrm route. All routes share
+# collocation equations, and even light without diffusion follows from one scalar equation along the channel
+# (`model.spectral_conversion`). None of them shares the grid, the light scheme or the time stepping of the pymrm route. All routes share
 # the boundary conditions, equal diffusivities and collimated light, which no table of the paper tests.
 
 # %%
@@ -720,7 +722,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **To reduce the loss** at absorbance 10, lower the flux and lengthen the stay at the same dose (table of R1); the
 #   amount converted per lit area and time then falls almost in proportion to the flux. If the solubility allows it,
 #   halve the depth and double the inlet concentration and keep the flux (the geometry of the paper's second case,
-#   p. 1297, where the flux is doubled): absorbance and residence time stay the same and $Da_{II}$ falls to a quarter.
+#   p. 1297; the paper doubles its maximum flux there, but by its Eq. 40 the limit $Da_{II}=1$ allows four times that flux):
+#   absorbance and residence time stay the same and $Da_{II}$ falls to a quarter.
 #   The cell below computes both for the example at $Da_{II}=10$.
 # - **Related pages:** `J6.1` (light in a scattering slurry, no flow), `A2.3` (laminar flow with diffusion over the
 #   cross-section, no reaction), `H1.3` (a laminar march with a flux at the wall), `J6.9` (photon flux by actinometry
