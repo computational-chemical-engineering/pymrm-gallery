@@ -6,7 +6,7 @@ to coagulate. Recomputed from the printed counts with his equations, the capture
 is 1.41 <!-- claim: r2_D_Rr -->, 3.10 <!-- claim: r2_E_Rr --> and 2.62 <!-- claim: r2_F_Rr --> particle radii, where 2 is contact, so the counts support contact
 as an order of magnitude. They do not fix it as a sharp value: changing one choice of the
 conversion at a time, such as the rate law or the rows left out, can move each of the
-three by more than the scatter of its rows, and together they then span 1.30 <!-- claim: r6_all_lo --> to 4.61 <!-- claim: r6_all_hi -->. The
+three by more than the scatter of its rows, and over these single changes the three values span 1.30 <!-- claim: r6_all_lo --> to 4.61 <!-- claim: r6_all_hi -->. The
 lowest of the three values lies below contact; the paper names two possible reasons, that
 not every encounter unites the particles or a chance error, and does not decide between
 them.**
@@ -38,7 +38,8 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
   3.10 <!-- claim: r2_E_Rr --> ± 0.18 <!-- claim: r2_E_se --> (E) and
   2.617 <!-- claim: r2_F_Rr --> ± 0.053 <!-- claim: r2_F_se --> (F). The choices of the
   conversion, changed one at a time (the law inverted, law (16) for (24)_1, the initial count, the rows left out,
-  the delay, the kernel, the constant C) move R/r far more: D 1.30 <!-- claim: r6_D_lo --> to
+  the delay, the kernel, the constant C), can move R/r far more, although the kernel and C each
+  move it by less than one standard error: D 1.30 <!-- claim: r6_D_lo --> to
   2.03 <!-- claim: r6_D_hi -->, E 2.27 <!-- claim: r6_E_lo --> to
   4.61 <!-- claim: r6_E_hi -->, F 2.35 <!-- claim: r6_F_lo --> to
   3.58 <!-- claim: r6_F_hi -->. Quote the two together. Laws (11) and (14) are left out
@@ -48,7 +49,8 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
   4.06 <!-- claim: r6_E_hi_without_eq16 --> and 3.40 <!-- claim: r6_F_hi_without_eq16 -->.
 - Two changes together go further: over the pairs the page runs, R/r goes from
   1.28 <!-- claim: r6_D_pair_lo --> (D) to 5.23 <!-- claim: r6_E_pair_hi --> (E), F falls to
-  1.61 <!-- claim: r6_F_pair_lo --> and D rises to 2.43 <!-- claim: r6_D_pair_hi -->.
+  1.61 <!-- claim: r6_F_pair_lo --> and D rises to 2.43 <!-- claim: r6_D_pair_hi -->;
+  the upper values of D and E are with law (16), the outer bound.
 - Point IV of the paper is a statement of order, and the counts support it: across these
   single changes R/r lies between 1.30 <!-- claim: r6_all_lo --> and
   4.61 <!-- claim: r6_all_hi -->. Contact as a sharp value is a separate question: on each choice's
@@ -90,3 +92,11 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
   2.29 <!-- claim: r4_E_early_over_mean_t2 --> (E) and
   2.20 <!-- claim: r4_F_early_over_mean_t3 --> (F) times the mean of the accepted rows, the
   5 s row of E 1.26 <!-- claim: r4_E_early_over_mean_t5 --> times.
+- 2026-12-23: said that a delay cannot explain the 2 s row of Versuch D. That holds only on
+  that series' own scatter, which is smaller than the rounding of its counts; with the
+  scatter of the three series pooled the delay is undetermined.
+- 2026-12-23: said that E and F lie above 2 under every choice. That holds for one change at
+  a time; with the "(?)" rows and the delay together F falls to
+  1.61 <!-- claim: r6_F_pair_lo -->.
+- 2026-12-23: said that a different `rhs` gives any other kernel. `march` takes it as
+  `rhs_fn`, and the truncation must be checked.

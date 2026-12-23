@@ -8312,7 +8312,7 @@ models:
       Smoluchowski's closed forms for rapid coagulation, and his reading of Zsigmondy's
       gold-sol counts that the particles must nearly touch to coagulate. The printed counts
       support contact as an order of magnitude but do not fix it as a sharp value: the three
-      series differ, and single choices of the conversion move the capture radius by more
+      series differ, and single choices of the conversion can move the capture radius by more
       than the scatter of the rows. A closed-form page; it calls no pymrm operator.
     section: J
     status: published

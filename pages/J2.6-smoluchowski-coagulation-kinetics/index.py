@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"
-# description: "Smoluchowski's closed forms for rapid coagulation, and his reading of Zsigmondy's gold-sol counts that the particles must nearly touch to coagulate. The printed counts support contact as an order of magnitude but do not fix it as a sharp value: the three series differ, and single choices of the conversion move the capture radius by more than the scatter of the rows."
+# description: "Smoluchowski's closed forms for rapid coagulation, and his reading of Zsigmondy's gold-sol counts that the particles must nearly touch to coagulate. The printed counts support contact as an order of magnitude but do not fix it as a sharp value: the three series differ, and single choices of the conversion can move the capture radius by more than the scatter of the rows."
 # categories: [sec:J, struct:S11, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-11-23
 # ---
@@ -28,7 +28,8 @@
 # is 1.41, 3.10 and 2.62 particle radii, where 2 is contact, so the counts support contact
 # as an order of magnitude. They do not fix it as a sharp value: changing one choice of the
 # conversion at a time, such as the rate law or the rows left out, can move each of the
-# three by more than the scatter of its rows, and together they then span 1.30 to 4.61. The
+# three by more than the scatter of its rows, and over these single changes the three values
+# span 1.30 to 4.61. The
 # lowest of the three values lies below contact; the paper names two possible reasons, that
 # not every encounter unites the particles or a chance error, and does not decide between
 # them.**
@@ -941,6 +942,11 @@ def r4_excluded(cfg):
     M["r4_count_scatter_pooled"], M["r4_D_count_scatter"] = sd, D["scatter"]
     M["r4_D_t0_pooled"], M["r4_D_t0_pooled_se"] = D["t0"], D["t0_se"]
     M["_r4_pooled_dof"], M["_r4_pooled_t_crit"] = dof, stats.t.ppf(0.975, dof)
+    # the t0 that D's 2 s row needs, in standard errors from the pooled fit, and E's share
+    d, i = cfg.data["D"], int(np.where(cfg.data["D"]["t"] == 2)[0][0])
+    need = (math.sqrt(nu10("D", cfg) / d["nu1"][i]) - 1) / D["invT"] - times("D", cfg)[i]
+    M["_r4_D_z_2s"] = abs(need - D["t0"]) / D["t0_se"]
+    M["_r4_pooled_share_E"] = pooled["E"]["scatter"]**2 * (int(used("E", cfg).sum()) - 2) / (sd**2 * dof)
     return M
 
 
@@ -1375,13 +1381,15 @@ say("The 2 and 3 s rows give a rate <<rlo:.1f>> to <<rhi:.1f>> times the mean of
     "count, less than the rounding of the printed counts (<<hlo:pct1>> to <<hhi:pct1>>). With the scatter of the three "
     "Versuche pooled (<<sP:pct1>> of a count, <<dP:d>> degrees of freedom), D's $t_0$ is <<tP:.1f>> ± <<seP:.1f>> s. "
     "That is <<zP:.1f>> standard errors from zero, against a 95 % quantile of <<tcP:.2f>>, so by the same rule D is "
-    "undetermined too.\n\n"
+    "undetermined too. It is a near call: the $t_0$ that the 2 s row needs lies <<z2:.1f>> standard errors from the fitted one, and "
+    "Versuch E supplies <<shE:pct0>> of the pooled sum of squares.\n\n"
     "With the delay fitted, $R/r$ = "
     "<<rd:.2f>>, <<re:.2f>>, <<rf:.2f>>. The delay is inferred under $(24)_1$, not measured.",
     rlo=min(M[f"r4_{k}"] for k in EARLY_23), rhi=max(M[f"r4_{k}"] for k in EARLY_23),
     r5=M["r4_E_early_over_mean_t5"], sD=M["r4_D_count_scatter"], sP=M["r4_count_scatter_pooled"],
     hlo=min(HALF_D), hhi=max(HALF_D), dP=M["_r4_pooled_dof"], tP=M["r4_D_t0_pooled"], seP=M["r4_D_t0_pooled_se"],
     zP=abs(M["r4_D_t0_pooled"]) / M["r4_D_t0_pooled_se"], tcP=M["_r4_pooled_t_crit"],
+    z2=M["_r4_D_z_2s"], shE=M["_r4_pooled_share_E"],
     a=M["r4_D_R2_D"], b=M["r4_E_R2_D"], c=M["r4_F_R2_D"], d=max(M[f"_r4_{v}_4piR3nu0"] for v in VS), tc=M["r4_t_crit"],
     z0d=M["r4_D_t0_z"], z0e=M["r4_E_t0_z"], z0f=M["r4_F_t0_z"], zid=M["r4_D_t0_implied_z_max"],
     zie=M["r4_E_t0_implied_z_max"], zif=M["r4_F_t0_implied_z_max"],
@@ -1588,14 +1596,14 @@ say("**How precisely the counts fix $R/r$.** On the scatter of its three accepte
     "scatter alone, 2 is excluded in <<nx:d>> of 3 Versuche ($t$ = <<td:.1f>>, <<te:.2f>>, <<tf:.1f>>, two degrees of "
     "freedom; it leaves out the shared $t = 0$ count, and ±5 % on it moves $R/r$ by ±<<sd5:pct1>>, ±<<se5:pct1>> and "
     "±<<sf5:pct1>>), and the three are not one value (F = <<F:.0f>>).\n\n"
-    "**What the choices do.** Replacing the paper's choices by the alternatives of R2 to R5 moves $R/r$ by more than its scatter: over the conversion "
-    "law, the $t = 0$ count, the excluded rows, the delay, the kernel and the constant $C$, changed one at a time, D runs from "
+    "**What the choices do.** Replacing one of the paper's choices at a time by an alternative of R2 to R5 can move $R/r$ by more than its scatter, although the kernel and the constant $C$ each move it by less than one standard error. Over the conversion "
+    "law, the $t = 0$ count, the excluded rows, the delay, the kernel and the constant $C$, D runs from "
     "<<dl:.2f>> to <<dh:.2f>>, E from <<el:.2f>> to <<eh:.2f>>, F from <<fl:.2f>> to <<fh:.2f>>. <<n:d>> of 3 "
     "ranges contain 2, D's, and among the choices kept only by readmitting the 2 s row the paper rejects, by less than "
     "the rounding of the counts can move it; E and F lie above 2 in value under every single change (<<ne:d>> of <<ce:d>>, "
     "<<nf:d>> of <<cf:d>>), and 2 is excluded on their own standard error in <<xe:d>> of <<ce:d>> and <<xf:d>> of "
     "<<cf:d>>. Two changes together go further (R6): F falls to <<pfl:.2f>>, D rises to <<pdh:.2f>> and E to "
-    "<<peh:.2f>>.\n\n"
+    "<<peh:.2f>>; the upper values of D and E are with law (16), the outer bound.\n\n"
     "**The reading.** Point IV is a statement of order, and p. 151 itself reports $R/r$ from <<pl:.2f>> to <<ph:.2f>>. "
     "Across the single changes the counts put $R/r$ between <<lo:.2f>> and <<hi:.2f>>, and across the pairs of R6 between "
     "<<pdl:.2f>> and <<peh:.2f>>, so the reading holds as one of order. Contact as a "
