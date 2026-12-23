@@ -62,6 +62,8 @@ class Config:
     outlet_mean: str = "flow"  # outlet mean of the grid study: weighted with the "flow" or the "area"
     eps_factor_fit: float = 1.0  # factor on eps_avg inside the fit only (scaling identity)
     c_8mA: float = 3.0e-4  # M, concentration of the 8.1 mA run
+    n_hexane: float = 1.375  # index of hexane, CHOSEN: a handbook value, not from the paper
+    noise: float = 1e-3  # error of a sample as a fraction of c(0), in the cost of the design rule
     # resolved channel, TEST CONDITION of the check table
     path0: float = 0.0847  # cm, mean path
     flux0: float = 8.23  # 1e-8 Einstein/s
@@ -451,6 +453,9 @@ def study_fits(cfg, data):
     # share of the excess path that the spread of the chords explains
     out["excess_single"], out["excess_chords"] = s.p / cfg.mu0 - 1, t.p / cfg.mu0 - 1
     out["tilt"] = float(np.degrees(np.arccos(min(1.0, cfg.mu0 / t.p))))
+    # the same tilt in air: n sin(angle to the channel axis) is kept at the walls
+    out["tilt_air"] = float(np.degrees(np.arcsin(cfg.n_hexane * np.sin(np.radians(out["tilt"])))))
+    out["A_d_lo"], out["A_d_hi"] = cfg.eps * cfg.d * c0[0], cfg.eps * cfg.d * c0[-1]
     # largest gap between the two fitted curves of the absorbed flux inside the measured range
     rat = lambda c: t.I * chords(t.p)(c) / (s.I * single(s.p)(c)) - 1
     grid = np.linspace(*cfg.gap_range, 241)
@@ -597,8 +602,76 @@ def study_spectrum(cfg, data):
             "DaII": (da(11.7e-4, 7.9), da(3e-4, 7.9), da(3e-4, 23.7))}
 
 
+# codehealth: allow params -- the fits, the run and the size of the error
+def noise_cost(cfg, fits, A, times, err=1e-3):
+    """Change of the flux of one run for an error in its concentrations, data made with the fitted chords.
+
+    Parameters
+    ----------
+    cfg : Config
+    fits : tuple of Fit
+        One path and chords, as fitted to Table 2.
+    A : float
+        Decadic absorbance over the diameter.
+    times : array_like
+        Residence times of the run, s.
+    err : float
+        Error as a fraction of the inlet concentration.
+
+    Returns
+    -------
+    rand : float
+        Percent; root of the summed squares of the flux changes from ``err`` at one outlet at a time
+        (random, independent errors of the outlets).
+    syst : float
+        Percent; flux change from ``err`` at the inlet, which all samples share (systematic).
+    x_first, x_last : float
+        Conversion at the first and the last residence time.
+    """
+    f, c = law(cfg, "chords", fits[1].p), A / (cfg.eps * cfg.d)
+    y = march(cfg, f, c, fits[1].I, times)
+
+    def read(c_, y_):
+        return fluxes(cfg, f, c_, y_, times)[0]
+
+    I0 = read(c, y)
+    g = [read(c, y + err * c * (np.arange(len(times)) == j)) / I0 - 1 for j in range(len(times))]
+    return (100 * float(np.linalg.norm(g)), float(100 * (read(c * (1 + err), y) / I0 - 1)),
+            float(1 - np.ravel(y)[0] / c), float(1 - np.ravel(y)[-1] / c))
+
+
+def normal_levels(cfg, data, fits):
+    """Absorbance (over the diameter) at which the normal beam and one path differ by ``cfg.gap_level``.
+
+    The run is made with chords of mean ``cfg.mu0`` and the flux fitted to Table 2, and read with the one
+    path fitted to Table 2; one root each for the short and the long residence times.
+    """
+    c0, y, n, s2 = base_runs(cfg, data)
+    s = fits[0]
+    fs, fn = law(cfg, "single", s.p), law(cfg, "chords", cfg.mu0)
+    In = score(fluxes(cfg, fn, c0, y), n, s2)[1]
+
+    def gap(A, times):
+        c = np.array([A / (cfg.eps * cfg.d)])
+        return In / fluxes(cfg, fs, c, march(cfg, fn, c, In, times), times)[0] - 1
+
+    return [one_root(lambda A: gap(A, t) - cfg.gap_level, 1.1, 15.0, n_scan=24, xtol=1e-9)
+            for t in (cfg.times, cfg.times_long)]
+
+
 def study_design(cfg, data):
-    """Where one run, or the trend over the runs, tells the two fitted light models apart (R5)."""
+    """Where one run, or the trend over the runs, tells the two fitted light models apart (R5).
+
+    Only for the channel diameter of the paper: the fitted paths belong to Table 2, so another ``cfg.d``
+    would keep a path of the 0.1 cm channel.
+
+    Raises
+    ------
+    ValueError
+        If ``cfg.d`` is not the diameter of the paper.
+    """
+    if cfg.d != Config.d:
+        raise ValueError("study_design keeps the paths fitted to Table 2; it holds for d = 0.1 cm only")
     c0, y, n, s2 = base_runs(cfg, data)
     s = fit(cfg, lambda p: law(cfg, "single", p), c0, y, n, s2)
     t = fit(cfg, lambda p: law(cfg, cfg.chord_law, p), c0, y, n, s2)
@@ -610,9 +683,14 @@ def study_design(cfg, data):
 
     hi = 15.0 if cfg.chord_law == "chords" else 40.0
     out = {"gap": gap, "A_level": one_root(lambda A: gap(A) - cfg.gap_level, 1.1, hi, n_scan=24, xtol=1e-9)}
-    out["c8_mM"] = out["A_level"] / (cfg.eps * cfg.d) * 1e3
-    out["c8_cell"] = 0.7889 * out["c8_mM"]  # absorbance in the 0.0730 cm flow cell, 788.9 per M (SI Fig. S3)
     out["A_long"] = one_root(lambda A: gap(A, cfg.times_long) - cfg.gap_level, 1.1, hi, n_scan=24, xtol=1e-9)
+    out["A_run"] = float(np.ceil(out["A_long"] * 10) / 10)  # the recommended run, for the long residence times
+    out["c8_mM"] = out["A_run"] / (cfg.eps * cfg.d) * 1e3
+    out["c8_cell"] = 0.7889 * out["c8_mM"]  # absorbance in the 0.0730 cm flow cell, 788.9 per M (SI Fig. S3)
+    short = float(np.ceil(out["A_level"] * 10) / 10)
+    for key, A, times in (("short", short, cfg.times), ("long", out["A_run"], cfg.times_long)):
+        rand, syst, x0, x1 = noise_cost(cfg, (s, t), A, times, cfg.noise)
+        out.update({f"noise_{key}_out": rand, f"noise_{key}_in": abs(syst), f"X_{key}_first": x0, f"X_{key}_last": x1})
     ratio = lambda c: float(np.ravel(fs(np.array([c])) / ft(np.array([c])))[0])
     small = lambda A: ratio(A / (cfg.eps * cfg.d)) - 1  # the same gap in the limit of small conversion
     out["A_small"] = one_root(lambda A: small(A) - cfg.gap_level, 1.1, hi, n_scan=40, xtol=1e-9)
@@ -688,7 +766,7 @@ def ray_matrix(n, own=0.5):
         val += list(dl)
     P = np.zeros((n * n, n * n))
     np.add.at(P, (rows, cols), val)
-    P[np.diag_indices_from(P)] += (own - 0.5) * 2 / n
+    P[np.diag_indices_from(P)] += (own - 0.5) / n
     return P
 
 
@@ -989,7 +1067,8 @@ def claim_values(R):
         "normal_gain_pct": lambda q: 100 * q["normal_flux_gain"], "normal_p": lambda q: q["normal_p5"],
         "excess_single_pct": lambda q: 100 * q["excess_single"], "excess_chords_pct": lambda q: 100 * q["excess_chords"],
         "c7_spread_pct": lambda q: 100 * (q["n_chords"].I / q["n_single"].I - 1), "c8_A": lambda q: q["A_level"],
-        "c8_A_value": lambda q: q["A_level"], "c8_A_long": lambda q: q["A_long"], "c8_dQ": lambda q: q["dQ"],
+        "c8_A_value": lambda q: q["A_level"], "c8_A_run": lambda q: q["A_run"], "A_d_low": lambda q: q["A_d_lo"], "A_d_high": lambda q: q["A_d_hi"],
+        "tilt_air_deg": lambda q: q["tilt_air"], "c8_A_long": lambda q: q["A_long"], "c8_dQ": lambda q: q["dQ"],
         "c9_base_pct": lambda q: q["flux_base"], "c10_laminar_value": lambda q: q["c10_laminar"],
         "c13_hi": lambda q: q["c13_hi"], "c15_low_value": lambda q: q["c15_low"],
         "gamma_mu_flux": lambda q: q["gamma_mu"].I, "exponential_flux": lambda q: q["exponential"].I,

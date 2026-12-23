@@ -367,13 +367,57 @@
     },
     "c8_mM": {
       "kind": "value",
-      "value": 3.1858774119145026,
+      "value": 3.6508841985168283,
       "rtol": 0.0001
     },
     "c8_cell": {
       "kind": "value",
-      "value": 2.513338690259351,
+      "value": 2.880182544209926,
       "rtol": 0.0001
+    },
+    "c8_A_run": {
+      "kind": "value",
+      "value": 3.2,
+      "rtol": 1e-06
+    },
+    "A_d_low": {
+      "kind": "value",
+      "value": 0.266456,
+      "rtol": 0.0001
+    },
+    "A_d_high": {
+      "kind": "value",
+      "value": 1.0290110000000001,
+      "rtol": 0.0001
+    },
+    "tilt_air_deg": {
+      "kind": "value",
+      "value": 30.992812812858055,
+      "rtol": 0.001
+    },
+    "noise_short_out": {
+      "kind": "value",
+      "value": 2.4447425408978196,
+      "rtol": 0.01,
+      "note": "percent, random error of the outlets, 3 to 33 s"
+    },
+    "noise_short_in": {
+      "kind": "value",
+      "value": 5.0332805096042765,
+      "rtol": 0.01,
+      "note": "percent, systematic error of the inlet, 3 to 33 s"
+    },
+    "noise_long_out": {
+      "kind": "value",
+      "value": 0.29300655358551286,
+      "rtol": 0.01,
+      "note": "percent, random error of the outlets, 33 to 330 s"
+    },
+    "noise_long_in": {
+      "kind": "value",
+      "value": 0.523921407050687,
+      "rtol": 0.01,
+      "note": "percent, systematic error of the inlet, 33 to 330 s"
     },
     "c8_dQ": {
       "kind": "bound",
@@ -823,6 +867,20 @@
       "photon weights instead of energy weights",
       "channel 77 cm long"
     ],
+    "A_d_low": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "A_d_high": [
+      "eps_avg 9200, outside the printed products"
+    ],
+    "tilt_air_deg": [
+      "Table 2 taken as evaluated at 0.1 cm",
+      "chords uniform in angle instead of in offset",
+      "half of the light on one path, half on chords",
+      "no free path: every model held at 0.1 cm",
+      "eps_avg 9200, outside the printed products",
+      "sensitivity: index 1.45 in place of the CHOSEN 1.375"
+    ],
     "c13_hi": [
       "Table 2 taken as evaluated at 0.1 cm",
       "last on-line run taken at 0.5 ml/min",
@@ -879,6 +937,25 @@
     ],
     "c8_cell": [
       "chords uniform in angle instead of in offset"
+    ],
+    "c8_A_run": [
+      "chords uniform in angle instead of in offset"
+    ],
+    "noise_short_out": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "noise_short_in": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "noise_long_out": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
+    ],
+    "noise_long_in": [
+      "chords uniform in angle instead of in offset",
+      "sensitivity: sample error 0.2 % for the CHOSEN 0.1 %"
     ],
     "c8_dQ": [
       "chords uniform in angle instead of in offset",
@@ -1013,7 +1090,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 35,
+    "recorded": 35
   }
 }

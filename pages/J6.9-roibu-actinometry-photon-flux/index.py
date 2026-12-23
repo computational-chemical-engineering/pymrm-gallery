@@ -101,10 +101,11 @@ def say(text, **v):
 #
 # **What the paper already says.** The path of a ray depends on where it enters the circle, from the full
 # diameter at the centre to zero at the side; the paper describes this and then takes the average, $A/d$ (p. 5,
-# Fig. 3a, Eq. 8). A wrong average path makes the flux depend on concentration; the paper reads the right path from the
+# Fig. 3a, Eq. 8), a procedure it takes from Russo et al. (its reference 25, caption of Fig. 3). A wrong average path makes the flux depend on concentration; the paper reads the right path from the
 # absence of a trend, gives the direction of the error, and notes that the error is smallest at high
-# concentration (p. 8). By the two criteria of its supplement the channel is not mixed by diffusion, but no effect was
-# observed (SI p. 13).
+# concentration (p. 8). By the two criteria of its supplement, taken from Aillet et al. (2015), the channel is not mixed by
+# diffusion, but no effect was observed; the supplement cites the same authors for the finding that with one absorbing
+# species the outlet conversion is not affected (SI p. 13).
 #
 # **What the page adds.** The size of the change in the flux when the spread of the chords is kept, at an equally flat
 # trend; a confidence interval for the path; the absorbance at which the choice of light model stops
@@ -148,7 +149,8 @@ def say(text, **v):
 #   paths, and chords with some transmitted light sent back.
 #
 # These hold for a straight cylinder, uniform irradiance over its width, no scattering, and no loss by
-# reflection near grazing incidence. Refraction at the wall then does not change the distribution of the chords.
+# reflection near grazing incidence. Refraction at the wall then does not change the distribution of the chords, because
+# glass has a higher index than hexane; with a wall of lower index the short chords are missing.
 #
 # **The resolved channel (CHOSEN).** A straight channel in laminar flow, $r$ in units of $R$, $t = z/U$, $C = c/c(0)$:
 #
@@ -207,7 +209,7 @@ DATA = dict(
 #
 # | source | what the page does with it |
 # |---|---|
-# | Table 2 (p. 6), analytical | the fits; three rows are means of 4 replicates, three are single runs |
+# | Table 2 (p. 6), analytical | the fits; three rows are means of 4 replicates, three carry no replicate mark and are taken as single runs |
 # | Table 2, numerical | the same fits with the DIGITISED spectrum of Fig. 2b |
 # | Table 3 (p. 9) | the same runs evaluated at a longer path: checks the transcription |
 # | Fig. 2d, DIGITISED (14 of 42 markers) | conversions of the same runs: checks the rebuilt outlets |
@@ -263,14 +265,14 @@ s1, ch = B["single"], B["chords"]
 # ### The message
 
 # %%
-say("**A photon flux that comes out equal at every actinometer concentration is not proof of the flux. Roibu et al. fit one optical path for "
-    "all rays through a round channel; if every ray keeps its own chord instead, which the paper describes and then averages, the same printed "
-    "table (absorbances <<a1:.2f>> to <<a2:.2f>>) fits as well and the flux is <<g:.1f>> % higher. With chords and no fitted path at all the flux is <<n:.1f>> % higher than the paper's, and the scatter of the "
-    "replicates still does not reject that fit (p = <<p:.2f>>). The table does not rank the two fitted models; the geometry of a round channel favours the chords. "
-    "One run at an absorbance of at least <<A:.1f>> over the channel diameter, at the paper's residence times of 3 to 33 s, makes the choice between these two "
-    "worth 2 % or less.**",
-    g=D0["c3_gain_pct"], n=D0["normal_gain_pct"], p=D0["normal_p"], A=np.ceil(B["A_level"] * 10) / 10,
-    a1=DATA["A2"][0], a2=DATA["A2"][-1])
+say("**An actinometer, a solution of known quantum yield, measures the light that the liquid in a photoreactor absorbs; to get the light "
+    "it receives one also needs the path of the light through the liquid, and Roibu et al. choose the one path that makes the flux "
+    "equal at all their concentrations. Equal fluxes do not prove that flux. In their round channel every ray has its own length; with "
+    "that spread kept and the mean length fitted, the same printed table fits as well and the flux is <<g:.1f>> % higher. The table cannot "
+    "choose between the two models, because over its absorbances (<<a1:.2f>> to <<a2:.2f>> across the channel diameter) they predict the same "
+    "conversions within the scatter of the replicates. For one run at an absorbance of <<A:.1f>> or more and residence times of <<t0:.0f>> to <<t1:.0f>> s, "
+    "the fluxes from the two fitted models differ by less than <<gl:g>> %.**",
+    g=D0["c3_gain_pct"], A=B["A_run"], a1=B["A_d_lo"], a2=B["A_d_hi"], t0=C0.times_long[0], t1=C0.times_long[-1], gl=100 * C0.gap_level)
 
 # %% [markdown]
 # ### The paper's path recovered, with its interval
@@ -308,10 +310,14 @@ _txt = "| light model | fitted besides the flux | mean path (cm) | flux (1e-8 Ei
 for nm_, what, p_, r_ in _rows:
     _txt += f"| {nm_} | {what} | {p_:.4f} | {r_.I:.3f} | {100 * (r_.I / s1.I - 1):+.1f} % | {_q(r_)} | {M.limit(r_.dof):.2f} |\n"
 display(Markdown(_txt))
+say("With chords and no fitted path the flux is <<n:.1f>> % higher than the paper's. The scatter alone does not reject that fit (p = <<p:.2f>>), but a "
+    "fitted path is preferred over it (p = <<q:.4f>>).", n=D0["normal_gain_pct"], p=D0["normal_p"], q=B["c6_p"])
 say("**5 % is the gap between one path and the chords, both fitted.** The ratio of the two fluxes is <<r:.4f>>. It is <<u:.4f>> with equal weights and <<a:.4f>> to <<b:.4f>> when each row in turn is left "
     "out; over the 64 rounding corners it runs from <<c:.4f>> to <<d:.4f>>. Between <<e1:.2f>> and <<e2:.2f>> × 10⁻⁴ M the two fitted models differ by at most <<g:.2f>> % in absorbed light, and one replicate scatters by <<s:.1f>> %, "
     "so these runs do not tell them apart. The numerical column with the DIGITISED spectrum gives the same verdict: <<np:.4f>> cm (print 0.0889) and a ratio of <<nr:.4f>>; "
-    "there the chords with a normal beam give <<ng:.1f>> % more than one fitted path (p = <<n5:.2f>> on their own).",
+    "there the chords with a normal beam give <<ng:.1f>> % more than one fitted path (p = <<n5:.2f>> on their own). "
+    "The preference for the chords comes from the geometry and not from the fit: \"the distance travelled by each ray depends on its entry "
+    "point relative to the center of the circle\" (p. 5, Fig. 3a), and one average path is exact only at small absorbance.",
     r=B["c3_ratio"], u=B["c3_unweighted"], a=B["c3_drop"].min(), b=B["c3_drop"].max(), c=B["corner_ratio"][0], d=B["corner_ratio"][1],
     e1=DATA["c0"][0] * 1e4, e2=DATA["c0"][-1] * 1e4, g=np.ceil(B["c4_gap"] * 100) / 100, s=100 * B["s_rel"], np=B["n_single"].p, nr=B["c7_ratio"],
     ng=100 * (B["n_normal"][1] / B["n_single"].I - 1), n5=B["n_normal"][3])
@@ -363,22 +369,28 @@ plt.show()
 _c = B["cal"]
 _se = lambda need: [abs(need - k_) / s_ for k_, s_ in _c.values()]   # noqa: E731
 say("The fitted path is <<x1:.1f>> % longer than $\\pi d/4$ with one path and <<x2:.1f>> % longer with chords. The paper reads the excess as rays \"slightly deviating from fully collimated light\" (p. 8). "
-    "About a third of it (<<sh:.0f>> %) is the spread of the chords. With 0.0785 cm as one path the flux falls by <<d1:.2f>> % from the lowest to the highest concentration; with chords of the same mean it falls by <<d2:.2f>> %. "
+    "About a third of it (<<sh:.0f>> %) is the spread of the chords. With 0.0785 cm as one path the flux at the lowest concentration is <<d1:.2f>> % higher than at the highest; with chords of the same mean it is <<d2:.2f>> % higher. "
     "A fitted longer path is still preferred when no light returns to the liquid (p = <<p1:.4f>>), and no longer when 4 % of the transmitted light does (p = <<p2:.2f>>; <<p3:.2f>> against a path refitted with the same return). "
     "The preference is lost at a return of <<fr:.1f>> %, or if the replicate scatter were <<fs:.2f>> times larger.",
     x1=D0["excess_single_pct"], x2=D0["excess_chords_pct"], sh=100 * (1 - B["excess_chords"] / B["excess_single"]), d1=100 * B["c6_drop_single"], d2=100 * B["c6_drop_chords"],
     p1=B["c6_p"], p2=B["c6_p_return"], p3=B["c6_p_return_nested"], fr=100 * B["c6_flip_return"], fs=B["c6_flip_scatter"])
 say("Three candidates for the rest, which the table cannot tell apart:\n\n"
     "| candidate, all with chords | what it takes | flux (1e-8 Einstein/s) | Q per degree of freedom |\n|---|---|---|---|\n"
-    "| a beam tilted along the channel | one tilt of <<ti:.0f>>° in the liquid; the LEDs have a viewing angle of 30° (p. 9) | <<i1:.3f>> | <<q1:.2f>> |\n"
+    "| a beam tilted along the channel | one tilt of <<ti:.0f>>° in the liquid, which is <<ta:.0f>>° in air (hexane, index <<nh:g>>, CHOSEN: a handbook value, not from the paper) | <<i1:.3f>> | <<q1:.2f>> |\n"
     "| light returned at a glass-air face | 3.6 % of the transmitted light, a CHOSEN value for normal incidence on glass; the paper prints no reflectance | <<i2:.3f>> | <<q2:.2f>> |\n"
     "| a flow cell that reads low at high absorbance | <<k:.1f>> % at the highest concentration | <<i3:.3f>> | <<q3:.2f>> |\n\n"
     "The calibration of the flow cell (SI Fig. S3, DIGITISED, nine points) bends by <<k0:.1f>> ± <<s0:.1f>> % at that concentration, or <<k1:.1f>> ± <<s1:.1f>> % with a free zero. "
     "Over these two fits and the same two without the last point, the <<k:.1f>> % lies <<a:.1f>> to <<b:.1f>> standard errors away. With one path at $\\pi d/4$ the cell would have to read <<ks:.1f>> % low, "
     "which lies <<c:.1f>> to <<d:.1f>> standard errors away.",
-    ti=B["tilt"], i1=ch.I, q1=B["q_chords"], i2=B["return_036"].I, q2=B["return_036"].Q / 5, k=D0["cell_chords_pct"], i3=B["cell_chords"].I, q3=B["cell_chords"].Q / 4,
+    ta=B["tilt_air"], nh=C0.n_hexane, ti=B["tilt"], i1=ch.I, q1=B["q_chords"], i2=B["return_036"].I, q2=B["return_036"].Q / 5, k=D0["cell_chords_pct"], i3=B["cell_chords"].I, q3=B["cell_chords"].Q / 4,
     k0=100 * _c[False, False][0], s0=100 * _c[False, False][1], k1=100 * _c[True, False][0], s1=100 * _c[True, False][1],
     a=min(_se(B["cell_chords"].p)), b=max(_se(B["cell_chords"].p)), ks=D0["cell_single_pct"], c=min(_se(B["cell_single"].p)), d=max(_se(B["cell_single"].p)))
+_half = np.degrees(np.arccos(0.5 ** (1 / B["cosm"].p)))   # half intensity of the cos^m law, in the liquid
+say("The LEDs have a viewing angle of 30° (p. 9), the angle θ of Fig. 3b, so 15° to either side. A tilt of 15° in air makes the chords only "
+    "<<e:.1f>> % longer, against the <<x:.1f>> % of the fitted path, so the printed angle alone does not give the tilt that the fit needs. "
+    "The $\\cos^m$ light of the table above is a broad pattern too: m = <<m:.2f>> in the liquid means half intensity at <<h:.0f>>° in air.",
+    e=100 * (1 / np.cos(np.arcsin(np.sin(np.radians(15.0)) / C0.n_hexane)) - 1), x=D0["excess_chords_pct"], m=B["cosm"].p,
+    h=np.degrees(np.arcsin(C0.n_hexane * np.sin(np.radians(_half)))))
 
 # %% [markdown]
 # ### A design rule for the experiment
@@ -394,23 +406,50 @@ _fine = np.linspace(1.0, 20, 60)
 assert np.all(np.diff([B["gap"](a) for a in _fine]) < 0) and np.all(np.diff([B["gap"](a, C0.times_long) for a in _fine]) < 0)
 _mM = np.array([1.5, 2.0, 2.5, 3.22, 4.0, 5.0, 6.7, 10.0, 20.0])
 _add = [B["added"](m) for m in _mM]
-say("**One run.** The flux of one run differs between the two fitted models by 3, 2 and 1 % at absorbances of <<a3:.2f>>, <<a2:.2f>> and <<a1:.2f>> over the diameter, and by less beyond (computed up to 20). "
-    "The highest absorbance used in the paper is <<am:.2f>>, where the difference is <<g0:.1f>> %. "
-    "So: **measure one run at an absorbance of at least <<A:.1f>> over the diameter.** That holds for residence times of 3 to 33 s; for 33 to 330 s the conversion is higher, the solution bleaches, and 2 % needs an absorbance of <<al:.2f>>. "
+say("**One run.** The flux of one run differs between the two fitted models by 3, 2 and 1 % at absorbances of <<a3:.2f>>, <<a2:.2f>> and <<a1:.2f>> over the diameter, and by less beyond (computed up to 20), for residence times of 3 to 33 s. "
+    "The highest absorbance used in the paper is <<am:.2f>> over the diameter, where the difference is <<g0:.1f>> %. "
+    "So: **measure one run at an absorbance of at least <<A:.1f>> over the diameter, with residence times of 33 to 330 s**, where the conversion reaches <<x3:.0f>> %. "
+    "At 3 to 33 s an absorbance of <<a2:.2f>> is enough for the same gap, but the conversion is then at most <<x:.1f>> %. "
     "In concentration the rule is <<mM:.2f>> mM, which contains the CHOSEN $\\varepsilon_{avg}$.",
-    a3=B["A_levels"][0.03], a2=B["A_level"], a1=B["A_levels"][0.01], am=C0.eps * DATA["c0"][-1] * C0.d, g0=100 * B["gap"](C0.eps * DATA["c0"][-1] * C0.d), A=np.ceil(B["A_level"] * 10) / 10,
-    al=B["A_long"], mM=B["c8_mM"])
+    a3=B["A_levels"][0.03], a2=B["A_level"], a1=B["A_levels"][0.01], am=B["A_d_hi"], g0=100 * B["gap"](B["A_d_hi"]), A=B["A_run"],
+    x3=100 * B["X_long_last"], x=100 * B["X_short_last"], mM=B["c8_mM"])
 print("added seventh concentration, 4 replicates, noise-free data made with chords; one path refitted to all seven")
-print("  mM    absorbance  gap at old fit   miss after refit   rise of Q (limit %.2f)   flux of this run read with one path / chords" % B["F1"])
+print("  mM    abs./diam.  gap at old fit   miss after refit   rise of Q (limit %.2f)   flux of this run read with one path / chords" % B["F1"])
 for m_, r_ in zip(_mM, _add):
     print(f"  {m_:5.2f}  {m_ * C0.eps * C0.d * 1e-3:6.2f}      {100 * r_['held']:5.2f} %          {100 * r_['miss']:5.2f} %             {r_['dQ']:5.2f}                     {r_['alone']:.3f} / {ch.I:.3f}")
+_t, _s = B["fits"][1], B["fits"][0]
+_X33 = lambda mM: 1 - np.ravel(M.march(C0, M.law(C0, "chords", _t.p), mM * 1e-3, _t.I))[-1] / (mM * 1e-3)   # noqa: E731
+_Xt = 1 - M.outlets_eq11(C0, DATA["c0"], DATA["I2"])[:, -1] / DATA["c0"]
 say("**The trend is the weaker tool.** At 3.22 mM the two models, held at their old fits, differ by <<h:.1f>> %, but a user refits the path after adding the run, and then one path misses it by only <<m:.2f>> %: Q rises by <<q:.2f>>, short of "
-    "the <<F:.2f>> that would reject one path. An even chance (<<pe:.0f>> %) needs <<c5:.2f>> mM and 80 % power needs <<c8:.1f>> mM.\n\n"
-    "**What it costs.** The paper calls 25 × 10⁻⁴ M difficult to use because of the on-line detection (SI p. 13). In its 0.0730 cm flow cell <<mM:.2f>> mM reads an absorbance of about <<cell:.1f>> (788.9 per M, SI Fig. S3), "
-    "and for the open form at 268 nm the same cell already reads <<l1:.0f>> and <<l2:.0f>> % low at absorbances of <<b1:.2f>> and <<b2:.2f>> (SI Fig. S2, DIGITISED, against the printed line). So dilute the samples or use a shorter cell. "
-    "The conversion at 33 s is only <<x:.1f>> %. The solubility at this concentration is not printed.",
-    h=100 * _add[3]["held"], m=100 * _add[3]["miss"], q=B["dQ"], F=B["F1"], pe=100 * B["power_even"], c5=B["mM_even"], c8=B["mM_80"], mM=B["c8_mM"], cell=B["c8_cell"],
-    l1=D0["s2_low_1"], l2=D0["s2_low_2"], b1=DATA["s2"][-2, 1], b2=DATA["s2"][-1, 1], x=100 * B["flow_rows"][1][2])
+    "the <<F:.2f>> that would reject one path. An even chance (<<pe:.0f>> %) needs <<c5:.2f>> mM and 80 % power needs <<c8:.1f>> mM. "
+    "Both assume the scatter of Table 2, measured at conversions of <<lo:.0f>> to <<hi:.0f>> % at 33 s; at these two concentrations the conversion is <<x5:.1f>> and <<x8:.1f>> %, so the power of a real run is probably lower.",
+    h=100 * _add[3]["held"], m=100 * _add[3]["miss"], q=B["dQ"], F=B["F1"], pe=100 * B["power_even"], c5=B["mM_even"], c8=B["mM_80"],
+    lo=100 * _Xt.min(), hi=100 * _Xt.max(), x5=100 * _X33(B["mM_even"]), x8=100 * _X33(B["mM_80"]))
+# cost of the run: an error in the samples, for the short and the long residence times
+_as = float(np.ceil(B["A_level"] * 10) / 10)
+_e3 = {}
+for _k, _A_, _tt in (("short", B["A_level"], C0.times), ("long", B["A_run"], C0.times_long)):
+    _rand, _syst, _, _ = M.noise_cost(C0, B["fits"], _A_, _tt, 3 * C0.noise)
+    _e3[_k] = np.hypot(_rand, _syst)
+_X3s = M.noise_cost(C0, B["fits"], B["A_d_lo"], C0.times)[2]   # conversion after 3 s at the lowest concentration
+say("**Use the long residence times.** At 3 to 33 s and an absorbance of <<as:.1f>> over the diameter the conversion is only <<x0:.1f>> to <<x:.1f>> %. "
+    "The supplement gives a detection noise of 8 % of the change of absorbance after 3 s at 3 × 10⁻⁴ M (SI p. 7), which is about <<p:.1f>> % of the absorbance. "
+    "An error of <<er:.1f>> % of $c(0)$ at each outlet (random, independent) moves the flux by <<n1:.1f>> %, and the same error at the inlet "
+    "(systematic: all samples share it) by <<n2:.1f>> %, both more than the <<gl:g>> % that the run should settle. "
+    "At 33 to 330 s and an absorbance of <<A:.1f>> over the diameter the conversion reaches <<x3:.0f>> % and the same errors give <<n3:.1f>> and <<n4:.1f>> %. "
+    "The paper analysed its 33 to 330 s samples off-line (p. 7), and dilution needs that as well.\n\n"
+    "**What it costs.** The paper calls 25 × 10⁻⁴ M difficult to use because of the on-line detection (SI p. 13). In its 0.0730 cm flow cell <<mM:.2f>> mM reads an absorbance of about <<cell:.2f>> (788.9 per M, SI Fig. S3), "
+    "and for the open form at 268 nm the same cell already reads <<l1:.0f>> and <<l2:.0f>> % low at absorbances of <<b1:.2f>> and <<b2:.2f>> (SI Fig. S2, DIGITISED, against the printed line). "
+    "So use a shorter cell, or dilute the samples of the long run only: a random error of <<er3:.1f>> % in each diluted sample gives a standard deviation of the flux of "
+    "<<d3:.1f>> % for 33 to 330 s at <<mM:.2f>> mM, and of <<ds:.0f>> % for 3 to 33 s at <<mMs:.2f>> mM. The solubility at this concentration is not printed.",
+    x0=100 * B["X_short_first"], x=100 * B["X_short_last"], p=0.08 * 100 * _X3s, er=100 * C0.noise, n1=B["noise_short_out"], n2=B["noise_short_in"],
+    gl=100 * C0.gap_level, A=B["A_run"], x3=100 * B["X_long_last"], n3=B["noise_long_out"], n4=B["noise_long_in"], mM=B["c8_mM"], cell=B["c8_cell"],
+    l1=D0["s2_low_1"], l2=D0["s2_low_2"], b1=DATA["s2"][-2, 1], b2=DATA["s2"][-1, 1], er3=300 * C0.noise, d3=_e3["long"], ds=_e3["short"],
+    mMs=B["A_level"] / (C0.eps * C0.d) * 1e3, **{"as": _as})
+_ns, _nl = M.normal_levels(C0, DATA, B["fits"])
+say("With chords and a normal beam the flux of one run comes within <<gl:g>> % of the one-path value at an absorbance of <<s:.2f>> (3 to 33 s) or <<l:.2f>> (33 to 330 s) over the diameter. "
+    "A run at <<r:.1f>> or more at the long times therefore brings both fluxes with chords, fitted and normal beam, within <<gl:g>> % of the one-path value.",
+    gl=100 * C0.gap_level, s=_ns, l=_nl, r=np.ceil(_nl * 10) / 10)
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.9))
 ax[0].plot(_A, _g, "C0", label="3 to 33 s")
 ax[0].plot(_A, _gl, "C0--", label="33 to 330 s")
@@ -430,7 +469,8 @@ plt.show()
 # %% [markdown]
 # ### The channel resolved: laminar flow and slow diffusion
 #
-# The supplement tests mixing with $Fo = Dt/d^2$ and a Damköhler number (Eqs. S31 to S35). The article then infers from the straight line of $S$ against time, and from
+# The supplement tests mixing with $Fo = Dt/d^2$ and a Damköhler number, both from Aillet et al. (2015) (Eqs. S31 to S35), and made the 8.1 mA run
+# to see whether slow mixing shows (SI p. 13). The article then infers from the straight line of $S$ against time, and from
 # the good prediction of the concentrations, that its runs "are not affected by diffusion limitations" (p. 8). The model gives the size of the effect in a straight channel. Bends are not
 # modelled; they are expected to mix better.
 
@@ -447,11 +487,15 @@ say("With the assumed diffusivity, $Fo$ is <<f1:.4f>>, <<f2:.3f>> and <<f3:.2f>>
     "Slow mixing lowers the flux of a single run at 2.76 mA by <<a:.2f>> to <<b:.2f>> %. In the fit over six concentrations this goes into the path (<<p:+.2f>> %) and hardly into the flux (<<i:+.2f>> %). "
     "The laminar profile makes most of the effect: in plug flow at the same diffusivity the path moves by <<pp:+.2f>> %.",
     f1=_fo[0], f2=_fo[1], f3=_fo[2], d1=B["DaII"][0], d2=B["DaII"][1], d3=B["DaII"][2], a=-B["app_last"], b=-B["app_first"], p=B["c10_laminar"], i=B["flux_base"], pp=100 * (_a["path"] - 1))
+_lD = {D: M.study_strong(replace(C0, D_8mA=D), DATA)["c15_low"] for D in C0.D_all}
 say("**A straight line of $S$ against time does not show that the channel is mixed.** In the 8.1 mA run (TEST CONDITION in the parameter table) the resolved channel gives a flux <<lo:.1f>> % below that of the mixed one, and yet $R^2$ of $S$ against $t$ is <<r2:.5f>>; "
-    "the mixed channel gives <<r2m:.6f>>. (The paper prints 0.9997 for its 330 s run and none for this one.) Over the six runs at 2.76 mA and the four diffusivities the lowest $R^2$ is <<r2r:.6f>>. A straight line does not show poor mixing either: in these runs it carries almost no information on mixing.\n\n"
-    "**An open question of the supplement.** The flux read from a single residence time rises by 5.4 % from 1 to 10 ml/min, which \"could be due to\" detection or to gradients (SI p. 7). In the resolved channel the gradients raise it by <<g1:.2f>> % at 3.04 × 10⁻⁴ M and "
-    "<<g2:.2f>> % at 8.34 × 10⁻⁴ M, beyond what a mixed channel read with one path shows.",
-    lo=-B["c15_low"], r2=np.floor(B["c15_r2"] * 1e5) / 1e5, r2m=B["c15_r2_mixed"], r2r=np.floor(B["r2_runs"] * 1e6) / 1e6, g1=B["rise_304"], g2=B["rise_834"])
+    "the mixed channel gives <<r2m:.6f>>. (The paper prints $R^2$ above 0.9996 for its on-line runs (p. 7) and 0.9997 for the 330 s run (p. 8), and none for this one, which it made to test diffusion limitations (SI p. 13).) "
+    "The size hangs on the assumed diffusivity: at 5e-6, 1.5e-5 and 5e-5 cm²/s the flux is <<l1:.1f>>, <<l3:.1f>> and <<l4:.1f>> % low. These are values for a straight channel; bends are not modelled. Over the six runs at 2.76 mA and the four diffusivities the lowest $R^2$ is <<r2r:.6f>>. A straight line does not show poor mixing either: in these runs it carries almost no information on mixing.\n\n"
+    "**Why the flux changes with the flow rate.** The flux read from a single residence time rises by <<r7:.1f>> % from 1 to 10 ml/min in one run. The supplement names detection and gradients as "
+    "possible causes and settles on \"mainly\" the detection, because another run shows the opposite trend (SI p. 7). The resolved channel is in line with that: its gradients raise the flux by only "
+    "<<g1:.2f>> % at 3.04 × 10⁻⁴ M and <<g2:.2f>> % at 8.34 × 10⁻⁴ M, beyond what a mixed channel read with one path shows, and in neither case do they make it fall.",
+    lo=-B["c15_low"], r2=np.floor(B["c15_r2"] * 1e5) / 1e5, r2m=B["c15_r2_mixed"], r2r=np.floor(B["r2_runs"] * 1e6) / 1e6, g1=B["rise_304"], g2=B["rise_834"],
+    r7=D0["rise_s7c_pct"], l1=-_lD[5e-6], l3=-_lD[1.5e-5], l4=-_lD[5e-5])
 _L1, _L2 = M.long_models(C0, DATA, s1, ch)
 say("**The 330 s run.** Read with Eq. 11 at 0.0785 cm, the paper's flux at 33 to 330 s is <<pr:.4f>> times that at 3 to 33 s (8.31 and 8.18, p. 8). A mixed channel gives <<m1:.4f>> with one path and <<m2:.4f>> with chords, so this run does not rank the light models either. "
     "The laminar channel gives <<l1:.4f>> at $D$ = 1e-5 and <<l2:.4f>> at 1e-6 cm²/s. With two standard deviations of the on-line replicates as the margin (<<tol:.4f>>; the scatter of the off-line run is not printed), "
@@ -496,10 +540,11 @@ say("**Table 3 follows from Table 2.** Read at 0.0882 cm, the analytical column 
     g=B["c1_gap"], n=B["c1_inside"], gn=B["t3n_gap"], e1=B["eps_lo"], e2=B["eps_hi"], ed=B["eps_dig"], em=B["c3_eps_move"])
 say("**Misprints.**\n\n"
     "- Table 3 (p. 9) repeats the column $\\varepsilon_{avg}cl$ of Table 2, which belongs to 0.0785 cm; at 0.0882 cm it would run from <<m1:.2f>> to <<m2:.2f>>.\n"
-    "- The flux at 8.1 mA is printed as 2.37·10⁻⁸ (p. 8); it must be 2.37·10⁻⁷. Eq. 11 then gives a conversion of <<hi:.1f>> % at 33 s (print 31.8 %), against <<lo:.1f>> % with 10⁻⁸; the slope of Fig. 4d (DIGITISED) gives <<sl:.1f>> × 10⁻⁸.\n"
+    "- The flux at 8.1 mA is printed as 2.37·10⁻⁸ (p. 8); it must be 2.37·10⁻⁷. Eq. 11 then gives a conversion of <<hi:.1f>> % at 33 s (print 31.8 %), against <<lo:.1f>> % with 10⁻⁸; the slope of Fig. 4d (DIGITISED) gives <<sl:.1f>> × 10⁻⁸. "
+    "The supplement's $Da$ of 6.8 against 2.3 at the same concentration (SI p. 13) gives 7.9 × 10⁻⁸ × 6.8/2.3 = <<da:.2f>> × 10⁻⁷.\n"
     "- The caption of Fig. 4d (p. 7) gives 11.7·10⁻⁴ M; its legend and the text give 3·10⁻⁴ M. At 11.7·10⁻⁴ M the conversion would be <<cap:.1f>> %.\n"
     "- The text sends the reader to Fig. 2c for the quantum yield (p. 5), which is in Fig. 2b. The caption of SI Fig. S7 (SI p. 8) says 8.3·10⁻⁴ M, its legend 3·10⁻⁴ M.",
-    m1=B["m1_first"], m2=B["m1_last"], hi=B["c13_hi"], lo=B["c13_lo"], sl=B["I_4d"], cap=B["X_caption"])
+    m1=B["m1_first"], m2=B["m1_last"], da=7.9e-8 * 6.8 / 2.3 * 1e7, hi=B["c13_hi"], lo=B["c13_lo"], sl=B["I_4d"], cap=B["X_caption"])
 
 # %% [markdown]
 # ## Validation
@@ -577,6 +622,11 @@ SPEC = [  # (name, kind, options)
     ("fig5_gap", "value", V(1e-2)), ("da_low", "value", V(1e-4)), ("da_high", "value", V(1e-4)),
     ("c8_A", "bound", dict(min=2.6, max=3.0, basis=CH, note="absorbance over the diameter, one-run gap 2 %")),
     ("c8_A_value", "value", V(1e-4)), ("c8_A_long", "value", V(1e-4)), ("c8_mM", "value", V(1e-4)), ("c8_cell", "value", V(1e-4)),
+    ("c8_A_run", "value", V(1e-6)), ("A_d_low", "value", V(1e-4)), ("A_d_high", "value", V(1e-4)), ("tilt_air_deg", "value", V(1e-3)),
+    ("noise_short_out", "value", dict(rtol=0.01, note="percent, random error of the outlets, 3 to 33 s")),
+    ("noise_short_in", "value", dict(rtol=0.01, note="percent, systematic error of the inlet, 3 to 33 s")),
+    ("noise_long_out", "value", dict(rtol=0.01, note="percent, random error of the outlets, 33 to 330 s")),
+    ("noise_long_in", "value", dict(rtol=0.01, note="percent, systematic error of the inlet, 33 to 330 s")),
     ("c8_dQ", "bound", dict(max=B["F1"], basis="theory", note="rise of Q at 3.22 mM after the refit, F(0.95; 1, 9)")),
     ("mM_even", "value", V(1e-3)), ("mM_80", "value", V(1e-3)),
     ("c9_flux", "bound", dict(max=0.3, basis=CH, note="percent, refitted flux, worst of four diffusivities")),
@@ -633,19 +683,21 @@ ROWS = [  # (label, configuration, studies rerun)
     ("trend of Table 2 read at 0.0882, not 0.0785 cm", replace(C0, trend_path=0.0882), ("fits",)),
     ("SI Figs. S7c, S8 read from the second marker", replace(C0, first_marker=1), ("patterns",)),
     ("concentrations, not eps_avg, 10 % off in the fit", replace(C0, scaled="c"), ("scaling",)),
-    ("outlet taken as the area mean, not the flow mean", replace(C0, outlet_mean="area"), ("ladder",)),
+    ("outlet taken as the area mean, not the flow mean", replace(C0, outlet_mean="area", ladder=(4, 8, 16)), ("ladder",)),
     ("added run at 5.0 instead of 3.22 mM", replace(C0, added_mM=5.0), ("design",)),
     ("added run with 8 replicates", replace(C0, added_reps=8.0), ("power",)),
     ("last on-line run taken at 0.5 ml/min", replace(C0, flow_rates=(10, 8, 5, 4, 3, 1.5, 0.5)), ("printed",)),
     ("8.1 mA run at 11.7e-4 M (caption of Fig. 4d)", replace(C0, c_8mA=11.7e-4), ("printed",)),
     ("ray matrix transposed in the Jacobian", replace(C0, transposed=True), ("jacobian",)),
     ("own cell counted fully in the ray", replace(C0, own_cell=1.0), ("ladder",)),
-    ("plug and laminar profiles exchanged", replace(C0, flow="plug", flow_alt="laminar"), ("channel", "designflow")),
+    ("plug and laminar profiles exchanged", replace(C0, flow="plug", flow_alt="laminar", D_all=(C0.D,), flow_absorbances=(2.8,)), ("channel", "designflow")),
     ("channel runs read with the path held", replace(C0, refit_path=False), ("channel",)),
     ("330 s run: D = 5e-6 for 1e-6, 1e-6 for 1e-5", replace(C0, D_low=5e-6, D=1e-6), ("long",)),
     ("limit of D with half the scatter", replace(C0, scatter=0.5), ("edge",)),
     ("8.1 mA run with D = 5e-5 cm2/s", replace(C0, D_8mA=5e-5), ("strong",)),
     ("conversion instead of S against time", replace(C0, straight="X"), ("strong", "channel")),
+    ("sensitivity: index 1.45 in place of the CHOSEN 1.375", replace(C0, n_hexane=1.45), ("fits",)),
+    ("sensitivity: sample error 0.2 % for the CHOSEN 0.1 %", replace(C0, noise=2e-3), ("design",)),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
 _s = time.time()
@@ -680,18 +732,23 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # ## What pymrm adds
 #
 # To the headline, nothing: the light models and the fits are NumPy and SciPy. pymrm supplies the resolved cross-section, which the paper does not have: the operators in $(r,\theta)$, the Newton
-# solver with a dense Jacobian, and the checks. With it the page puts a size on two statements that the paper leaves at a criterion or a guess: how far slow mixing in a straight channel lowers the flux
-# although $S$ stays straight, and how much of the rise of the flux with flow rate gradients can explain.
+# solver with a dense Jacobian, and the checks. With it the page puts a size on two effects: how far slow mixing in a straight channel lowers the flux
+# although $S$ stays straight, and how much of the rise of the flux with flow rate gradients can explain, a rise that the supplement attributes mainly to the
+# detection.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Report the light model with the flux.** `fit(cfg, family, c0, y, n, s2)` reads outlet concentrations with any absorbed fraction $f(c)$; run it with one path and with chords and give both fluxes.
-# - **Plan one run at high absorbance** (the design rule above, with its residence times). `study_design` gives the absorbance for another channel or another accuracy (`Config.gap_level`). The rule covers the choice between these two
-#   models; at high absorbance the reading of the flow cell becomes the weak point.
+# - **Plan one run at high absorbance** (the design rule above: at least the absorbance printed there, at residence times of 33 to 330 s). For another
+#   accuracy set `Config.gap_level` (0.005 to 0.04 tried) in `study_design`. Do not change `Config.d` there: the function keeps the paths fitted to
+#   Table 2 and raises an error. For another round channel with the same conversions the absorbance over the diameter stays the same, so the
+#   concentration goes with $1/d$. The rule covers the choice between these two models; at high absorbance the reading of the flow cell becomes the
+#   weak point.
+# - **Fit another diameter:** pass `lo` and `hi` around $\pi d/4$ to `fit`, because its default bounds are for 0.1 cm; `Fit.dof` assumes six runs.
 # - **Another channel shape:** replace the distribution of the paths in `law`. For a rectangular channel under a normal beam all paths are equal, and one path is exact.
 # - **Another reaction or slower mixing:** `Channel` takes the absorbance on the radius, the rate constant $K$ and $D/R^2$. For a second species that absorbs, the ray integral needs both concentrations.
-# - **At absorbances of 10 and more** the light is absorbed in a thin layer: refine the grid, or compare two diffusivities on the same grid as `design_flow` does.
+# - **At absorbances of 10 and more over the diameter** the light is absorbed in a thin layer: refine the grid, or compare two diffusivities on the same grid as `design_flow` does.
 # - **Related pages:** `J6.1` (light absorption with scattering in a slab), `A2.3` (laminar flow and diffusion in a tube).
 
 # %%
