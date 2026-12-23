@@ -3278,7 +3278,8 @@ models:
       different amounts of catalyst, computes how flat, under strong diffusion limitation, the best yield is in
       that amount, and compares the networks at equal catalyst content.
     section: B
-    status: planned
+    status: published
+    page: pages/B1.13-gheorghiu-coppens-pore-networks/
     tier: T2
     priority: P2
     structures: [S6]

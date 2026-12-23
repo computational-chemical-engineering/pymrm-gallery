@@ -5,7 +5,7 @@ A square nanoporous pellet with a first-order reaction is crossed by straight la
 - **Structures:** `S6` (elliptic problem in two dimensions, resolved geometry)
 - **Reference:** S. Gheorghiu and M.-O. Coppens, AIChE J. 50(4), 812-820 (2004), doi `10.1002/aic.10076` (journal page = PDF page + 811). Later work read for comparison: E. Johannessen, G. Wang and M.-O. Coppens, Ind. Eng. Chem. Res. 46, 4245-4256 (2007), doi `10.1021/ie061444s`; its effectiveness factor divides by the volume of the whole pellet, so it is not the one of the 2004 paper.
 - **Data:** Figs. 1, 4, 5 and 6 and the insets, DIGITISED (tier 6): computed curves and drawings of the paper, not measurements; two tables of independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
