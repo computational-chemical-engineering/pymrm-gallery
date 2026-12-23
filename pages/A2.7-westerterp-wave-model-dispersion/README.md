@@ -5,7 +5,7 @@ The page solves the paper's wave model (two first-order equations for the mean c
 - **Structures:** `S5` (convection only, two streams), `S6` (the resolved tube)
 - **Reference:** K. R. Westerterp, V. V. Dil'man and A. E. Kronberg, AIChE J. 41(9), 2013-2028 (1995), doi `10.1002/aic.690410902` (journal page = PDF page + 2012). Kronberg, Benneker and Westerterp compare the model with the resolved tube in AIChE J. 42(11), 3133-3145 (1996), doi `10.1002/aic.690421113` (journal page = PDF page + 3132). The other 1995 sequel, AIChE J. 41, 2029, is known by its abstract only.
 - **Data:** none digitised; the 1995 paper has no table or figure (tier 6, analytical). `data/check_values.csv` holds check values from a separate script; most use the same kind of scheme as the page and guard the transcription.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -581,3 +581,10 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 554 | 2026-12-23 | `J3.11` | Test the title against the figure: the first title said that the CO current turns, while at the gas-diffusion electrode only the effect of halving the loading turns. |
 | 555 | 2026-12-23 | `J3.11` | "Holds only with A" needs the run with B switched off too: the reaction with hydroxide is not needed for the reversal, but it carries a large part of the falling CO share at the planar electrode. |
 | 556 | 2026-12-23 | `J3.11` | A depth or a maximum read at sampled points depends on the spacing: repeat it with a finer one before printing it. |
+| 557 | 2026-12-23 | `J3.48` | A correction that is exact in the model needs a test with its input slightly wrong: 1 mV in the potential curve turned "within 5 %" into 0.70 to 1.33. Then tell the reader how to test the own case. |
+| 558 | 2026-12-23 | `J3.48` | Print the potentials of a step with the digits of its offset: with two decimals the text named the wrong step as the largest. |
+| 559 | 2026-12-23 | `J1.26` | A remedy that names two changes is run with each change alone before a sentence names one of them: "longer cooling restores the recovery" was two changes, and longer cooling alone gives 0.80 of 0.90. |
+| 560 | 2026-12-23 | `J1.26` | "Not printed" and "this page adds" are written against everything the paper points to: both papers name a supplement that makes the same comparison; the page has to say that it was not read. |
+| 561 | 2026-12-23 | `J1.26` | Search for a published correction of each source paper before planning, by title: the Crossref field `updated-by` was empty for a paper that has one (gallery-p-notes/sprint/find_corrections.py). |
+| 562 | 2026-12-23 | `A2.7` | Test the rate law that Reuse recommends at high conversion too: here the solver returned a negative outlet without a warning until the unknown was bounded. |
+| 563 | 2026-12-23 | `A2.7` | A headline on "the outlet" is computed for both readings (mixing cup and area mean) when the paper does not say which: here the ranking of the two terms reverses. |

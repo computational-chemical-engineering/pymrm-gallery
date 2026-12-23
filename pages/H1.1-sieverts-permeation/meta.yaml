@@ -64,7 +64,7 @@ adds: >
   fraction y = 7.2e-3 (19x that 3.8e-4), the driving difference tends to zero, and
   the conversion is a function of K_p and the purge split alone. That EXPLAINS,
   rather than restates, H1.4's verified finding that its measured conversion is
-  completely insensitive to alpha_H.
+  insensitive to alpha_H from 0.3 to 10 times its printed value.
 
   The half-power exponent is also given its two structural consequences: a
   finite extinction length (an exponent of 1 never empties the tube, because the

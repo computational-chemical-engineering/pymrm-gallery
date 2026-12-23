@@ -4,7 +4,7 @@ id: A2.7
 slug: westerterp-wave-model-dispersion
 title: "Westerterp, Dil'man and Kronberg (1995): the wave model for longitudinal dispersion, tested term by term on the laminar tube reactor"
 section: A
-status: planned
+status: published
 tier: T2
 priority: P2
 structures: [S5, S6]

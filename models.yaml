@@ -1446,7 +1446,8 @@ models:
       and the shape of a tracer front, where two velocities are too few. One sign in the paper's refined
       equations is corrected.
     section: A
-    status: planned
+    status: published
+    page: pages/A2.7-westerterp-wave-model-dispersion/
     tier: T2
     priority: P2
     structures: [S5, S6]
@@ -7003,7 +7004,8 @@ models:
       feed side spare membrane capacity is worth its square. Those numbers give
       Itoh's tube, at the feed of his reported run, 18x the capacity it would need on a clean
       permeate; in the purged reactor of H1.4 the margin at that run is about 7x, so
-      the reported conversion does not depend on the permeance.
+      the reported conversion does not depend on the permeance from 0.3 to 10 times the
+      printed value.
     section: H
     status: published
     page: pages/H1.1-sieverts-permeation/
@@ -8213,7 +8215,8 @@ models:
       temperature, and shows in the full cycle that the recovery of one material falls at the shortcut's own step times and
       returns with a shorter adsorption step and longer cooling, at a lower productivity.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.26-tsa-step-isotherm-shortcut/
     tier: T2
     priority: P2
     structures: [S4, S5, S10]
@@ -8970,7 +8973,8 @@ models:
       weighted mean of the thermodynamic factor returns the constant within 5 %, with x(U) known exactly. A slow surface
       reaction without any such factor also gives a spread and an asymmetry. No measured diffusivity is compared.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.48-msmr-open-circuit-potential/
     tier: T3
     priority: P2
     structures: [S4]

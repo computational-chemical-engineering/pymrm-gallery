@@ -1199,3 +1199,83 @@
   metric: k9_n_runs
   date: 2026-12-23
   reason: "the count is of an explicit list of 13 runs, which a feed temperature of 650 K no longer changes (the row still moves other claims); three other rows still fail it, and the oxygen cutoff is named in the README"
+- page: C1.1
+  metric: DEF_verdict_flips_thr5pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'sign-test threshold 1 % instead of 5 %' is now '\"should be 0\" threshold 1 % instead of 5 %' (the book's test is not a sign test only); same defect, same broken value 0"
+- page: C1.1
+  metric: DEF_joint_set_same_at_all_thresholds
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'sensitivity: sign-test sweep extended to 50% (i, l then pass)' is now 'sensitivity: \"should be 0\" sweep extended to 50% (i, l then pass)'; same defect, same broken value False"
+- page: E2.1
+  metric: eq57_optimism
+  date: 2026-12-23
+  reason: "renamed to eq49_excess_over_eq57, same value and tolerance: the name had the sign reversed (equation 57 predicts less conversion than equation 49, not more)"
+- page: A4.1
+  metric: table1_m1_cells_within_print
+  date: 2026-12-23
+  reason: "count 3 -> 5: the Method-1 N_A of Examples VII and VIII were misread in the CSV (10.72, 15.72; printed 10.73, 15.73); the check and its margin are unchanged"
+- page: A4.1
+  metric: eq23_pairs_inside_round_bound
+  date: 2026-12-23
+  reason: "count 4 -> 5: Example I's preferred Method-3 pair was stored with the double dagger read as a digit (4.862, -4.652; printed 4.86, -4.65), so its rounding bound was ten times too small; the check and its margin are unchanged"
+- page: A4.1
+  metric: eq23_max_resid_consistent_rows
+  date: 2026-12-23
+  reason: "0.00413 -> 0.00448: same correction of Example I's preferred pair in the CSV; tolerance unchanged"
+- page: A4.5
+  metric: loco_n_compounds
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_n_points
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: n_hetero_reproduced
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: n_rows_irreproducible
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: n_rows_reproduced
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: irreproducible_are_named
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: max_abs_delta_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: median_abs_delta_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: n_free_rows_failing
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: the increments C 15.9, H 2.31, O 6.11, N 4.54 were labelled 'in no document on disk' and are now named as four increments of the authors' 1969 revision"
+- page: A4.5
+  metric: loco_held_out_pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_in_sample_refit_pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_in_sample_published_pct
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_gap_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"
+- page: A4.5
+  metric: loco_gap_se_pp
+  date: 2026-12-23
+  reason: "break row relabelled, not removed: 'compounds with a single point skipped' is now 'compounds or pairs with a single point skipped', because the same defect also reaches the new leave-one-system-out test"

@@ -1949,7 +1949,8 @@ print("\n".join(out))
 # there Itoh's tube, at $\Pi \approx$ 51 against $\Pi_\mathrm{crit} \approx$ 2.8, has
 # 18× the capacity it needs. For the reported run of his purged reactor the page measures the margin
 # with `H1.4`'s own model, about 7×. That *explains*, rather than restates, `H1.4`'s
-# finding that its measured conversion cannot see $\alpha_H$: at the printed
+# finding that the modelled conversion does not change when $\alpha_H$ is
+# 0.3 to 10 times its printed value: at the printed
 # permeance the model is on its co-current fast-permeation ceiling, where the
 # conversion depends on $K_p$ and the purge split alone, so the permeance has no
 # observable left to move.

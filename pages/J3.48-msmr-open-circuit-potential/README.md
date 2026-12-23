@@ -5,7 +5,7 @@ Verbrugge et al. (2017) write the open-circuit potential of an insertion electro
 - **Structures:** `S4` (transient diffusion in a sphere)
 - **Reference:** M. Verbrugge, D. Baker, B. Koch, X. Xiao and W. Gu, J. Electrochem. Soc. 164(11), E3243-E3253 (2017), doi `10.1149/2.0341708jes` (journal page = PDF page + 3241). The flux law and the Fick diffusivity (Eqs. 8 and 28) are from D. R. Baker and M. W. Verbrugge, J. Electrochem. Soc. 159(8), A1341-A1350 (2012), doi `10.1149/2.002208jes`, who compared it with measured diffusivities of graphite; the sphere (Eq. 21) is in Baker and Verbrugge, J. Electrochem. Soc. 165(16), A3952-A3964 (2018), doi `10.1149/2.0771816jes`. The finite steps and their correction are the page's own.
 - **Data:** Table I (tier 2); Figs. 1, 3 and 10, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
