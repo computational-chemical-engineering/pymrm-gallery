@@ -1455,3 +1455,7 @@
   metric: R1_expected_misses
   date: 2026-12-23
   reason: "0.80 -> 0.65: the iso-butane lines of k8, k12 and k15 also rest on two estimates only (part II p. 611), so three more pairs pass by construction; the check is unchanged"
+- page: D1.1
+  metric: crossover_R_t
+  date: 2026-12-23
+  reason: "the tube radius at which the rung-5 shift is 1 % was found with rung 1's wall coefficient held at its 12.5 mm value; with the coefficient of eq. (11.7.4-1) at each radius there is no such radius between 12.5 and 7.5 mm. Replaced by shift_rung5_R10mm_pct and shift_rung5_R7p5mm_pct; its break row 'tube-radius crossover read as 2 %, not 1 %' goes with it"
