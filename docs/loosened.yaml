@@ -1287,3 +1287,11 @@
   metric: toor_gap_equal_d
   date: 2026-12-23
   reason: "break row relabelled, not removed: \"vol_2 78.63 -> 87.63 in Toor's closed form only (all D_ij equal)\" is now \"vol_2 78.63 -> 87.63 in the linearised closed form only (all D_ij equal)\"; same perturbation, same effect"
+- page: G1.1
+  metric: two_phase_recipe_1pct_runs_inside_commercial_reactor
+  date: 2026-12-23
+  reason: "claim removed: it counted the 1 % lengths below the 40 ft commercial reactor with every run started at the 90 psig equipment limit, which is not that reactor's inlet pressure; the lengths from each run's own average pressure are claims now (one_section_1pct_own_pressure_*)"
+- page: G1.1
+  metric: one_section_1pct_own_pressure_runs_inside_column
+  date: 2026-12-23
+  reason: "claim removed: it counted 1 % lengths below 7 ft with Table 3's mid-column pressure used as the inlet; replaced by the six one-section errors of a 7 ft bed whose end pressures average to Table 3's value, their count above 1 %, and the outlet pressures of the beds started at the printed value"
