@@ -198,6 +198,16 @@
       "value": 0.916,
       "rtol": 1e-06
     },
+    "fig6_reading_eps_s_030_U040": {
+      "kind": "value",
+      "value": 0.619,
+      "rtol": 1e-06
+    },
+    "fig6_reading_eps_s_035_U030": {
+      "kind": "value",
+      "value": 0.871,
+      "rtol": 1e-06
+    },
     "fig6_u90_eps_s_030": {
       "kind": "value",
       "value": 0.15764705882352806,
@@ -313,6 +323,16 @@
       "value": 0.024781162792173496,
       "rtol": 0.0001
     },
+    "p_co_liquid_measured_U012": {
+      "kind": "value",
+      "value": 3.778894901297466,
+      "rtol": 0.0001
+    },
+    "p_co_liquid_measured_U040": {
+      "kind": "value",
+      "value": 8.440063099370514,
+      "rtol": 0.0001
+    },
     "products_per_syngas": {
       "kind": "value",
       "value": 0.3178947368421053,
@@ -408,6 +428,16 @@
       "value": 0.6571299231110688,
       "rtol": 0.0001
     },
+    "rate_gain_lower_co_kla_third": {
+      "kind": "value",
+      "value": 0.06456983164747254,
+      "rtol": 0.0001
+    },
+    "rate_loss_lower_h2_kla_third": {
+      "kind": "value",
+      "value": 0.04915822665729119,
+      "rtol": 0.0001
+    },
     "u90_eps_s_030": {
       "kind": "value",
       "value": 0.18976784236398106,
@@ -478,6 +508,11 @@
     "holdup_mad_038m": {
       "kind": "value",
       "value": 0.02073867519905814,
+      "rtol": 1e-06
+    },
+    "holdup_mad_038m_centroid": {
+      "kind": "value",
+      "value": 0.03376472726592787,
       "rtol": 1e-06
     },
     "holdup_bias_038m_no_exponent": {
@@ -559,6 +594,32 @@
     }
   },
   "quoted": {
+    "fig6_reading_eps_s_030_U012": [
+      "92 %"
+    ],
+    "fig6_reading_eps_s_030_U040": [
+      "62 %"
+    ],
+    "fig6_reading_eps_s_035_U030": [
+      "87 %"
+    ],
+    "holdup_mad_038m_centroid": [
+      "3.4 %"
+    ],
+    "rate_gain_lower_co_kla_third": [
+      "6.5 %"
+    ],
+    "rate_loss_lower_h2_kla_third": [
+      "4.9 %"
+    ],
+    "fig6_absdev_max_eps_s_035": [
+      "0.3 %",
+      "0.003"
+    ],
+    "fig6_dev_max_eps_s_020": [
+      "13.5 %",
+      "0.135"
+    ],
     "conversion_U012": [
       "93.5 %"
     ],
@@ -598,9 +659,6 @@
     "conversion_a-3_syngas_U040": [
       "24.3 %"
     ],
-    "fig6_absdev_max_eps_s_035": [
-      "0.003"
-    ],
     "fig6_dev_min_eps_s_030": [
       "0.018"
     ],
@@ -615,9 +673,6 @@
     ],
     "fig6_dev_min_eps_s_020": [
       "0.089"
-    ],
-    "fig6_dev_max_eps_s_020": [
-      "0.135"
     ],
     "fig6_rms": [
       "0.067"
@@ -1114,6 +1169,24 @@
     "fig6_reading_eps_s_030_U012": [
       "Figure 6 read on the eps_s = 0.25 curve (eps_s)"
     ],
+    "fig6_reading_eps_s_030_U040": [
+      "Figure 6 read on the eps_s = 0.25 curve (eps_s)"
+    ],
+    "fig6_reading_eps_s_035_U030": [
+      "Figure 6 read on the eps_s = 0.30 curve (eps_s)"
+    ],
+    "p_co_liquid_measured_U012": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "p_co_liquid_measured_U040": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "rate_gain_lower_co_kla_third": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
+    "rate_loss_lower_h2_kla_third": [
+      "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+    ],
     "holdup_mad_038m": [
       "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)",
       "0.38 m markers evaluated at 0.10 m (d_t)"
@@ -1123,6 +1196,9 @@
     ],
     "holdup_bias_038m_double_exponent": [
       "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)"
+    ],
+    "holdup_mad_038m_centroid": [
+      "0.38 m markers evaluated at 0.10 m (d_t)"
     ],
     "paper_implied_conversion_U012": [
       "inert 0.05 -> 0.50 (inert)"

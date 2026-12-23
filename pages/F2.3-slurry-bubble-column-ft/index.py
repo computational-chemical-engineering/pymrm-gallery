@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "A Fischer–Tropsch slurry bubble column: a misprinted prefactor, and a rate used three times over"
+# title: "A Fischer–Tropsch slurry bubble column: a misprinted prefactor, and a rate three times the measured one"
 # description: "Maretto and Krishna's 7 m slurry column: large bubbles in plug flow over a well-mixed slurry. Their conversions are reproduced only with the printed rate prefactor divided by 10⁶ and with a rate measured in moles of CO plus H₂ used as moles of CO, three times the measured activity; the model follows their Figure 6 at 35 vol % solids and lies increasingly above it at lower solids."
 # categories: [sec:F, struct:S7, struct:S8, tier:T1, data:tier4, phase:gas-liquid-solid]
 # date: 2026-07-30
 # ---
 #
-# # A Fischer–Tropsch slurry bubble column: a misprinted prefactor, and a rate used three times over
+# # A Fischer–Tropsch slurry bubble column: a misprinted prefactor, and a rate three times the measured one
 #
 # **Catalog ID:** `F2.3` · **Structures:** `S7` (multiphase coupling), `S8` (reactor
 # plus transport) · **Tier:** T1
@@ -34,13 +34,13 @@
 #
 # **Maretto and Krishna's (1999) model of that reactor, at 240 °C, 30 bar and 30 vol %
 # solids in the slurry, converts 93.5 % of the syngas at a gas velocity of 0.12 m/s and
-# 65.8 % at 0.40 m/s, against the 96 % and 63 % they state. It does so only with their
-# own use of the kinetics: the printed rate prefactor divided by $10^6$, and a rate
-# that was measured as moles of CO plus H₂ entered as moles of CO, which is three times
-# the measured activity. With the rate as measured the same column converts 73.1 % and
-# 24.3 %. The model follows the authors' conversion curves (their Figure 6) within
-# 0.003 at 35 vol % solids, but lies above them by up to 0.135 at 20 vol %, for a reason
-# this page does not find. Every reactor comparison is model against model.**
+# 65.8 % at 0.40 m/s, where the authors' own curve (their Figure 6) shows 92 % and 62 %.
+# It does so only with their use of the kinetics: the printed rate prefactor divided by
+# $10^6$, and a rate that was measured as moles of CO plus H₂ entered as moles of CO, which
+# is three times the measured activity. With the rate as measured the same column converts
+# 73.1 % and 24.3 %. At 35 vol % solids the model follows the authors' curve within 0.3
+# percentage points; at lower solids it lies above it, by up to 13.5 percentage points at 20 vol %,
+# for a reason this page does not find. Every reactor comparison is model against model.**
 #
 # The whole reactor, gas profiles and liquid concentrations together, is one Newton
 # solve on pymrm operators, checked against an independent ODE route. The holdup
@@ -76,7 +76,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from pymrm.checks import find_roots, observed_orders
-from gallery_utils import load_data, load_meta, cite_data, Claims
+from gallery_utils import load_data, load_meta, load_claims, cite_data, Claims
 from model import (D_L_PRINTED, NU_MEASURED, PARAMS, ColumnSolution, Operating, SlurryColumn,
                    hydrodynamics, reactor_ode)
 
@@ -212,7 +212,9 @@ def brk(row, metric, broken):
 #    and Satterfield measured: moles of H₂ plus CO converted per mass of unreduced
 #    catalyst (1991, p. 168). Eqs. 19 and 20 nevertheless put it into the CO balance with
 #    coefficient 1 and into the H₂ balance with 2, that is, as a CO rate: three times the
-#    measured activity. The page computes both. It follows eqs. 19 and 20 by default,
+#    measured activity. Krishna and Sie (2000, eq. 17) label the same law as the rate of
+#    CO, in "mole CO per kilogram" of catalyst, so this is how the authors read it. The
+#    page computes both. It follows eqs. 19 and 20 by default,
 #    because only they reproduce the paper, and gives the rate as measured beside it.
 # 3. **The diffusivities.** Page 284 gives "17.2" and "45.5" for "the H₂ and CO species",
 #    in that order, which makes H₂ the slower molecule. Krishna and Sie (2000, p. 93)
@@ -431,7 +433,8 @@ for s in SERIES:
 # %% [markdown]
 # This comparison is in-sample. The paper calls eq. 7 "obtained by experimental data
 # fitting", and Krishna et al. (1997) fitted 0.3 to these experiments for slurries above
-# $\varepsilon_s = 0.16$, keeping 0.268 below 0.10. Nothing is refitted here, so the
+# $\varepsilon_s = 0.16$, keeping 0.268 below 0.10. The exponents 0.18 and 0.58 come from
+# the gas-liquid fit of 1996. Nothing is refitted here, so the
 # agreement checks the transcription, not how well the correlation predicts.
 #
 # 0.3 is the more consistent of the two across the three concentrations. 0.268
@@ -543,6 +546,8 @@ print(f"rms over {len(fig6)} readings: {F6['fig6_rms']:.3f}; with the rate as me
 for k, v in F6.items():
     claims.value(k, v, rtol=1e-3)
 claims.value("fig6_reading_eps_s_030_U012", f6_text, rtol=1e-6)
+claims.value("fig6_reading_eps_s_030_U040", f6_text40, rtol=1e-6)
+claims.value("fig6_reading_eps_s_035_U030", fig6_reading(0.30, eps_s=0.35), rtol=1e-6)
 U90_F6 = {e: fig6_u90(e) for e in (0.30, 0.35)}
 print(f"Figure 6 passes 90 % at U = {U90_F6[0.30]:.3f} (eps_s = 0.30) and {U90_F6[0.35]:.3f} m/s (0.35)")
 claims.value("fig6_u90_eps_s_030", U90_F6[0.30], rtol=1e-4)
@@ -583,6 +588,8 @@ display(Markdown(
     "at 30 bar and 240 °C, 5 % inert, a 7 m column) and the CH₂ unit of \"t C1\".\n\n"
     f"The text's 96 % is not what the paper's own Figure 6 shows: its curve for "
     f"$\\varepsilon_s$ = 0.30 reads {f6_text:.2f} at $U$ = 0.12 and {f6_text40:.2f} at 0.40. "
+    f"At $U$ = 0.12 the text's two numbers, {PAPER['conv_U012'] * 100:.0f} % and "
+    f"{PAPER['prod_U012']:.0f} t/day, are what Figures 6 and 7 show for $\\varepsilon_s$ = 0.35. "
     "Against Figure 6 the model lies within 0.003 of the $\\varepsilon_s$ = 0.35 curve at "
     "all seven velocities, the size of the reading error, and above the other three: by "
     "0.018 to 0.039 at 0.30, by 0.044 to 0.082 at 0.25 and by 0.089 to 0.135 at 0.20. This "
@@ -669,9 +676,37 @@ for k, v in DT_TAB.items():
 # Figure 6 the rms deviation is 0.067 with the authors' use and 0.33 with the measured
 # basis. The authors' results are therefore reproduced only with their own reading of
 # the rate, and that reading makes the catalyst three times as active as the
-# measurement it cites. For the reactor itself the lower conversions are the ones that
-# follow from the measured kinetics.
-#
+# measurement it cites.
+
+# %%
+C27 = load_claims("C2.7-yates-satterfield-fischer-tropsch")
+P_CO_FIT = tuple(10.0 * C27[k] for k in ("r3_common_lo", "r3_common_hi"))   # MPa to bar
+P_FIT = (5.0, 15.0)   # bar: total pressures of the Yates and Satterfield measurements
+#                       (Maretto and Krishna 1999, p. 280)
+
+
+def p_co_liquid(**over):
+    """CO partial pressure [bar] of the gas in equilibrium with the liquid, with the rate
+    as measured, at eps_s = 0.30 and U = 0.12 and 0.40."""
+    out = {}
+    for U in (0.12, 0.40):
+        sol = solve(U, op_kw={**over, "nu": NU_MEASURED}, record=not over)
+        out[f"p_co_liquid_measured_{UTAG[U]}"] = float(sol.x[0] * sol.col.op.to_bar[0])
+    return out
+
+
+PCO = p_co_liquid()
+for k, v in PCO.items():
+    claims.value(k, v, rtol=1e-4)
+display(Markdown(
+    "The lower conversions are the ones that rest on the measured rate. Yates and "
+    f"Satterfield measured at {P_FIT[0]:.0f} to {P_FIT[1]:.0f} bar, with CO partial pressures "
+    f"of {P_CO_FIT[0]:.1f} to {P_CO_FIT[1]:.1f} bar (`C2.7`); the liquid here is in "
+    f"equilibrium with {PCO['p_co_liquid_measured_U012']:.1f} bar of CO at $U$ = 0.12 and "
+    f"{PCO['p_co_liquid_measured_U040']:.1f} at 0.40, so the "
+    f"{DT_TAB['conversion_a-3_syngas_U040'] * 100:.1f} % is an extrapolation of their fit."))
+
+# %% [markdown]
 # ### What the contraction does
 #
 # At 100 % conversion eq. 21 shrinks the large-bubble flow to $1+\alpha$ = 0.352 of
@@ -767,12 +802,32 @@ print(f"conversion at eps_s = 0.30, U = 0.12 and 0.40, with the printed pair: "
 for k, v in {**SE, **SP, **XP}.items():
     claims.value(k, v, rtol=1e-3 if k.startswith("kla_tenfold") else 1e-4)
 
+
+def single_effects(**over):
+    """Change of the rate at U = 0.40, eps_s = 0.25 when only the CO, or only the H2, of the
+    liquid takes its value at kLa / 3 (the other stays at its value at kLa)."""
+    xs = {k: solve(0.40, 0.25, op_kw={**over, "kla_factor": k}, record=not over).x
+          for k in (1.0, 1 / 3)}
+    rate = lambda x: Operating(0.40, 0.25, **over).liquid_sink(x)[2]
+    r0 = rate(xs[1.0])
+    return dict(rate_gain_lower_co_kla_third=rate([xs[1 / 3][0], xs[1.0][1]]) / r0 - 1.0,
+                rate_loss_lower_h2_kla_third=1.0 - rate([xs[1.0][0], xs[1 / 3][1]]) / r0)
+
+
+SINGLE = single_effects()
+print(f"kLa / 3, one species at a time: the rate rises by "
+      f"{SINGLE['rate_gain_lower_co_kla_third'] * 100:.1f} % with the CO alone and falls by "
+      f"{SINGLE['rate_loss_lower_h2_kla_third'] * 100:.1f} % with the H2 alone")
+for k, v in SINGLE.items():
+    claims.value(k, v, rtol=1e-4)
+
 # %% [markdown]
 # Doubling $a$ adds 56.9 %, against the paper's 60 %. Ten times the mass transfer
 # changes the productivity by -0.01 %, a third of it by +1.2 %: both negligible, as the
-# paper says, and the reactor is kinetically controlled at this condition. The sign of
-# the second follows from the kinetics: $b\,p_{\mathrm{CO}}$ is well above 1, so CO
-# inhibits the rate, and slower transfer lowers CO, the slower molecule, more than H₂. With the diffusivities in the order they are
+# paper says. The tenfold increase shows that the reactor is kinetically controlled at
+# this condition. The small effect of the reduction is a net one: $b\,p_{\mathrm{CO}}$ is
+# well above 1, so CO inhibits the rate; the lower CO in the liquid would raise the rate
+# by 6.5 %, and the lower H₂ would reduce it by 4.9 %. With the diffusivities in the order they are
 # printed, CO the faster molecule, the reduction would give -6.8 %, and the
 # conversions at $\varepsilon_s$ = 0.30 would be 93.3 % and 65.7 %. The conversion
 # comparison above therefore tests the kinetics, and hardly the mass transfer.
@@ -812,8 +867,8 @@ claims.exact("u90_crossings", sum(v is not None for v in U90.values()),
 # %% [markdown]
 # At $\varepsilon_s$ = 0.30 the model crosses 90 % at 0.19 m/s and at 0.35 at
 # 0.26 m/s; at 0.20 it never reaches 90 %. The paper's Figure 6 crosses 90 % at 0.16 m/s
-# for 0.30 and at 0.26 m/s for 0.35, so "below 0.3 m/s" is the limit of the most
-# concentrated slurry only.
+# for 0.30 and at 0.26 m/s for 0.35, and at 0.30 m/s its highest curve reads 87 %.
+# "Below 0.3 m/s" is therefore a rough limit, and only for the most concentrated slurry.
 #
 # ### Can the dropped liquid outflow explain the misfit?
 #
@@ -895,14 +950,19 @@ claims.bound("holdup_rescaled_C_shift", resc, max=1e-15, basis="identity", struc
              note="all markers at one diameter: only C*D_T^n enters")
 
 # %%
-def holdup_038(dt_exp=PARAMS["dt_exp"], rho_g=FIG["rho_g"], d_t=0.38, **over):
-    """Mean |dev| and mean dev of eq. 9 at Figure 3's 0.38 m markers, eps_s = 0.35.
+CENTROID_SHIFT = 0.0024   # holdup: the symbol's centroid lies this far below its half height
+#                           (sidecar of the Figure 3 data)
+
+
+def holdup_038(dt_exp=PARAMS["dt_exp"], rho_g=FIG["rho_g"], d_t=0.38, shift=0.0, **over):
+    """Mean |dev| and mean dev of eq. 9 at Figure 3's 0.38 m markers, eps_s = 0.35;
+    ``shift`` is added to the markers' holdup.
 
     ``C`` is rescaled so that ``C * 0.10**n`` keeps the value Figure 2 fixes."""
     c = PARAMS["C9"] * 0.10 ** (PARAMS["dt_exp"] - dt_exp)
     h = hydrodynamics(fig3.U_m_s.values, 0.35, d_t=d_t, rho_g=rho_g,
                       **{"C9": c, "dt_exp": dt_exp, **over})
-    dev = h["eps"] / fig3.eps_total.values - 1.0
+    dev = h["eps"] / (fig3.eps_total.values + shift) - 1.0
     return float(np.abs(dev).mean()), float(dev.mean())
 
 
@@ -912,6 +972,7 @@ H038 = {n: holdup_038(n) for n in (-0.18, 0.0, -0.09, -0.36)}
 for n, (mad, bias) in H038.items():
     print(f"   exponent {n:5.2f}   mean |dev| {mad * 100:5.1f} %   mean dev {bias * 100:+6.1f} %")
 claims.value("holdup_mad_038m", H038[-0.18][0], rtol=1e-6)
+claims.value("holdup_mad_038m_centroid", holdup_038(shift=-CENTROID_SHIFT)[0], rtol=1e-6)
 claims.value("holdup_bias_038m_no_exponent", H038[0.0][1], rtol=1e-6)
 claims.value("holdup_bias_038m_double_exponent", H038[-0.36][1], rtol=1e-6)
 
@@ -919,7 +980,8 @@ claims.value("holdup_bias_038m_double_exponent", H038[-0.36][1], rtol=1e-6)
 # Deleting the exponent leaves the reactor's conversion unchanged, exactly. Figure 2
 # alone cannot separate $C$ from the exponent: rescaling $C$ to hold $C\,D_T^{n}$ = 0.454
 # reproduces it with any exponent. **Figure 3 can.** In its 0.38 m column at
-# $\varepsilon_s$ = 0.35 eq. 9 is within 2.1 % of the markers on average, while the same
+# $\varepsilon_s$ = 0.35 eq. 9 is within 2.1 % of the markers on average (3.4 % if the
+# symbols are read at their centroid), while the same
 # $C\,D_T^{n}$ with no exponent is 26 % too high and with twice the exponent 17 % too low.
 # Between 0.38 m and the 1 m cap the exponent is an extrapolation of these data, and it
 # matters: eq. 9 at a 0.10 m column gives $\varepsilon_b$ 1.514 times the 7 m reactor's
@@ -1130,11 +1192,19 @@ for es in (0.30, 0.35):
     brk(row, f"fig6_u90_eps_s_{F6TAG[es]}", fig6_u90(es, level=0.89))
 brk("Figure 6 read on the eps_s = 0.25 curve (eps_s)", "fig6_reading_eps_s_030_U012",
     fig6_reading(0.12, eps_s=0.25))
+brk("Figure 6 read on the eps_s = 0.25 curve (eps_s)", "fig6_reading_eps_s_030_U040",
+    fig6_reading(0.40, eps_s=0.25))
+brk("Figure 6 read on the eps_s = 0.30 curve (eps_s)", "fig6_reading_eps_s_035_U030",
+    fig6_reading(0.30, eps_s=0.30))
+run_row("a 8.8533e-3 -> 8.5833e-3 (a_pre)", p_co_liquid(a_pre=8.5833e-3))
+run_row("a 8.8533e-3 -> 8.5833e-3 (a_pre)", single_effects(a_pre=8.5833e-3))
 row = "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)"
 brk(row, "holdup_mad_038m", holdup_038(rho_g=PARAMS["rho_g"])[0])
 brk(row, "holdup_bias_038m_no_exponent", holdup_038(0.0, rho_g=PARAMS["rho_g"])[1])
 brk(row, "holdup_bias_038m_double_exponent", holdup_038(-0.36, rho_g=PARAMS["rho_g"])[1])
 brk("0.38 m markers evaluated at 0.10 m (d_t)", "holdup_mad_038m", holdup_038(d_t=0.10)[0])
+brk("0.38 m markers evaluated at 0.10 m (d_t)", "holdup_mad_038m_centroid",
+    holdup_038(d_t=0.10, shift=-CENTROID_SHIFT)[0])
 row = "inert 0.05 -> 0.50 (inert)"
 brk(row, "paper_implied_conversion_U012", implied_conversion(PAPER["prod_U012"], 0.12, inert=0.5))
 brk(row, "paper_implied_conversion_U040", implied_conversion(PAPER["prod_U040"], 0.40, inert=0.5))
@@ -1274,7 +1344,7 @@ display(Markdown(
 # simulation output. The model lies above their Figure 6 by an amount that grows as the
 # solids fraction falls, and the cause is not identified.
 # The holdup is compared with measurements in 0.10 m and 0.38 m columns at ambient
-# pressure, to which the correlation was fitted, while the reactor runs at 7 m and
+# pressure, to which its coefficient was fitted, while the reactor runs at 7 m and
 # 30 bar: eq. 11's pressure factor and the $D_T$ cap are used outside anything tested
 # here. Axial dispersion in the slurry is assumed away.
 #
@@ -1315,15 +1385,16 @@ display(Markdown(
 #
 # **For a design with the Yates-Satterfield catalyst** pass `nu=(1/3, 2/3)`
 # (`NU_MEASURED` in `model.py`): the default `nu=(1, 2)` reproduces the paper, not the
-# measured rate (see [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/)).
+# measured rate (see [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/)). The rate was
+# fitted at 5 to 15 bar; at 30 bar and low conversion it is extrapolated.
 #
 # **To adapt it:** replace `rate` and `kinetics`, set the solubilities,
 # diffusivities, `inert` and `alpha` for the feed; the reactor geometry is `DT` and
 # `H` in `PARAMS`. Change `rho_g` together with `P`: the gas density sets the
 # small-bubble holdup and does not follow the pressure by itself.
 #
-# **Related pages.** [`F1.4`](../F1.4-krishna-ellenberger-holdup/) (the holdup
-# correlation this consumes), [`E2.1`](../E2.1-kunii-levenspiel-bubbling-bed/) (a
+# **Related pages.** [`F1.4`](../F1.4-krishna-ellenberger-holdup/) (the gas-liquid
+# form of its holdup correlation), [`E2.1`](../E2.1-kunii-levenspiel-bubbling-bed/) (a
 # fast, catalyst-poor phase exchanging with a slow one), `F2.2`, `C2.7`,
 # [`F3.1`](../F3.1-hatta-regimes/) (when reaction moves into the film).
 #
@@ -1341,7 +1412,11 @@ display(Markdown(
 
 # %%
 # Numbers stated in the Markdown cells, each checked against its claim.
-PROSE = [("93.5 %", "conversion_U012"), ("65.8 %", "conversion_U040"),
+PROSE = [("92 %", "fig6_reading_eps_s_030_U012"), ("62 %", "fig6_reading_eps_s_030_U040"),
+         ("87 %", "fig6_reading_eps_s_035_U030"), ("3.4 %", "holdup_mad_038m_centroid"),
+         ("6.5 %", "rate_gain_lower_co_kla_third"), ("4.9 %", "rate_loss_lower_h2_kla_third"),
+         ("0.3 %", "fig6_absdev_max_eps_s_035"), ("13.5 %", "fig6_dev_max_eps_s_020"),
+         ("93.5 %", "conversion_U012"), ("65.8 %", "conversion_U040"),
          ("96.3 %", "paper_implied_conversion_U012"), ("63.5 %", "paper_implied_conversion_U040"),
          ("8.852e-3", "a_from_yates_table_v"),
          ("1.6e4", "rate_feed_printed"), ("1.6e-2", "rate_feed_corrected"),

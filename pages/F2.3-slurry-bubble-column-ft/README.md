@@ -7,15 +7,15 @@ Fischer–Tropsch synthesis*, *Catalysis Today* **52**(2–3) 279–289 (1999),
 **Maretto and Krishna's model of a 7 m Fischer–Tropsch slurry column, at 240 °C, 30 bar
 and 30 vol % solids in the slurry, converts 93.5 % <!-- claim: conversion_U012 --> of the
 syngas at a gas velocity of 0.12 m/s and 65.8 % <!-- claim: conversion_U040 --> at
-0.40 m/s, against the 96 % and 63 % they state. It does so only with their own use of the
+0.40 m/s, where the authors' own curve (their Figure 6) shows 92 % <!-- claim: fig6_reading_eps_s_030_U012 --> and
+62 % <!-- claim: fig6_reading_eps_s_030_U040 -->. It does so only with their use of the
 kinetics: the printed rate prefactor divided by 10⁶, and a rate that was measured as moles
 of CO plus H₂ entered as moles of CO, which is three times the measured activity. With the
 rate as measured the same column converts 73.1 % <!-- claim: conversion_a-3_syngas_U012 --> and
-24.3 % <!-- claim: conversion_a-3_syngas_U040 -->. The model follows the authors'
-conversion curves (their Figure 6) within 0.003 <!-- claim: fig6_absdev_max_eps_s_035 --> at
-35 vol % solids, but lies above them by up to 0.135 <!-- claim: fig6_dev_max_eps_s_020 --> at
-20 vol %, for a reason this page does not find. Every reactor comparison is model against
-model.**
+24.3 % <!-- claim: conversion_a-3_syngas_U040 -->. At 35 vol % solids the model follows the
+authors' curve within 0.3 percentage points <!-- claim: fig6_absdev_max_eps_s_035 -->; at lower solids it
+lies above it, by up to 13.5 percentage points <!-- claim: fig6_dev_max_eps_s_020 --> at 20 vol %,
+for a reason this page does not find. Every reactor comparison is model against model.**
 
 - **Structures:** `S7` (multiphase coupling), `S8` (reactor plus transport)
 - **Runtime:** about 20 s.
@@ -46,11 +46,13 @@ model.**
 2. **The rate basis.** Eq. 1 is labelled `-R_CO+H2`, and that is what Yates and
    Satterfield measured: moles of H₂ plus CO per mass of unreduced catalyst (1991,
    p. 168). Eqs. 19 and 20 put it into the CO balance with coefficient 1 and the H₂
-   balance with 2, that is, as a CO rate, three times the measured activity. Both are
+   balance with 2, that is, as a CO rate, three times the measured activity. Krishna and
+   Sie (2000, eq. 17) label the same law as a CO rate. Both are
    computed: 93.5 % <!-- claim: conversion_U012 --> and
    65.8 % <!-- claim: conversion_U040 --> with the authors' use,
    73.1 % <!-- claim: conversion_a-3_syngas_U012 --> and
-   24.3 % <!-- claim: conversion_a-3_syngas_U040 --> with the rate as measured.
+   24.3 % <!-- claim: conversion_a-3_syngas_U040 --> with the rate as measured (at
+   0.40 m/s outside the pressure range of the measurement).
    Over Figure 6 the rms deviation is 0.067 <!-- claim: fig6_rms --> and
    0.33 <!-- claim: fig6_rms_measured_rate -->: the authors' results are reproduced only
    with their own reading.
@@ -80,12 +82,13 @@ rms deviations are 0.067 <!-- claim: fig6_rms --> and
 - **Hydrodynamics: reproduced.** 5.9 % <!-- claim: holdup_mad_eps_s_0 -->,
   6.3 % <!-- claim: holdup_mad_eps_s_016 --> and 4.9 % <!-- claim: holdup_mad_eps_s_035 -->
   mean deviation at ε_s = 0, 0.16, 0.35 from 79 <!-- claim: n_used_total --> markers above 2 U_df, one set of
-  constants. The constants were fitted by Krishna et al. (1997) to the same experiments;
-  this page refits nothing. The agreement checks the transcription, not the correlation's
+  constants. The coefficient was fitted by Krishna et al. (1997) to the same experiments
+  and the exponents come from the gas-liquid fit of 1996; this page refits nothing. The agreement checks the transcription, not the correlation's
   predictive power.
 - **Reactor conversions: reproduced, not validated.** The comparison is against
   the authors' simulation output; the paper compares with no reactor measurement. The
-  text's 96 % at U = 0.12 is not what the paper's Figure 6 shows (0.92 <!-- claim: fig6_reading_eps_s_030_U012 -->).
+  text's 96 % at U = 0.12 is not what the paper's Figure 6 shows for 30 vol % solids
+  (0.92 <!-- claim: fig6_reading_eps_s_030_U012 -->); it is what the figure shows for 35 vol %.
   Against that figure the model is within 0.003 <!-- claim: fig6_absdev_max_eps_s_035 --> on the
   ε_s = 0.35 curve and above the others: by 0.018 <!-- claim: fig6_dev_min_eps_s_030 --> to
   0.039 <!-- claim: fig6_dev_max_eps_s_030 --> at 0.30, by
@@ -96,7 +99,7 @@ rms deviations are 0.067 <!-- claim: fig6_rms --> and
   dropped liquid outflow term is not it: it can only raise the conversion, by
   0.31 % <!-- claim: liquid_outflow_gain_ul01 --> (points) at 0.1 m/s of liquid.
 - **Sensitivity: as the paper says.** A 3-fold kLa reduction changes the productivity by
-  1.2 % <!-- claim: kla_third_change -->, a 10-fold increase by
+  +1.2 % <!-- claim: kla_third_change -->, a 10-fold increase by
   -0.01 % <!-- claim: kla_tenfold_change -->, doubling a by
   56.9 % <!-- claim: a_double_change --> (paper 60 %).
 - **Numerics.** The pymrm conversion converges at first order to an independent
@@ -143,7 +146,15 @@ tests both on the same markers: they are not interchangeable.
   the same reading (χ = 1 − c/c_in) the model gives 93.2 % <!-- claim: conversion_concentration_reading_U012 -->
   and 63.7 % <!-- claim: conversion_concentration_reading_U040 -->. Separately, the
   page now reads χ as the molar conversion, giving 93.5 % <!-- claim: conversion_U012 -->
-  and 65.8 % <!-- claim: conversion_U040 -->: a change of reading, not a fix.
+  and 65.8 % <!-- claim: conversion_U040 -->: a change of reading, not a fix. (The four
+  numbers include the diffusivities corrected on 2026-12-22.)
+- 2026-12-22: said the model's 90 % crossings are compatible with the paper's "below 0.3
+  m/s" "but tighter, as it must be for a model that sits 3 points below the paper".
+  Figure 6 crosses 90 % at 0.16 <!-- claim: fig6_u90_eps_s_030 --> m/s (30 vol %), before
+  the model's 0.19 <!-- claim: u90_eps_s_030 -->: the model is looser there. The paper's
+  "below 0.3 m/s" is the 90 % limit of no curve of the figure.
+- 2026-12-22: said "No commercial FT slurry column data are public". That was not
+  checked; what holds is that the paper compares with no reactor measurement.
 - 2026-11-03: said "The likely candidate is the liquid outflow term" for the gap at
   low velocity. A liquid outflow of 0.1 m/s, as fast as the gas, adds
   0.31 % <!-- claim: liquid_outflow_gain_ul01 --> (points of conversion); 1 m/s adds
@@ -161,7 +172,7 @@ tests both on the same markers: they are not interchangeable.
   the productivity by "-6.8 %", and in this list "the reactor is mostly, not fully,
   kinetically controlled". That came from the paper's two diffusivities, printed in the
   wrong order. With CO 17.2 and H₂ 45.5 × 10⁻⁹ m²/s the change is
-  1.2 % <!-- claim: kla_third_change -->: the reactor is kinetically controlled, as the
+  +1.2 % <!-- claim: kla_third_change -->: the reactor is kinetically controlled, as the
   paper states. The conversions stated as "93.3 % and 65.7 %" are
   93.5 % <!-- claim: conversion_U012 --> and 65.8 % <!-- claim: conversion_U040 -->.
 - 2026-12-22: said "Eq. 1's rate is the CO rate, despite the subscript" and called the
@@ -178,8 +189,9 @@ tests both on the same markers: they are not interchangeable.
 - 2026-12-22: said of the exponent of eq. 9 that "nothing on this page tests it" and
   called the holdup comparison "validated against measurement". The paper's Figure 3
   has a second diameter, 0.38 m, where eq. 9 holds within
-  2.1 % <!-- claim: holdup_mad_038m -->; and the constants were fitted to these same
-  experiments.
+  2.1 % <!-- claim: holdup_mad_038m --> on average; and the coefficient 0.3 was fitted to
+  these same experiments; the exponent was carried over from the gas-liquid fit of
+  Krishna and Ellenberger (1996).
 - 2026-11-03: the README and `meta.yaml` counted 99 digitised markers; the CSV has
   115 <!-- claim: data_rows --> rows, 95 <!-- claim: data_resolved --> resolved markers
   and 20 <!-- claim: data_cluster --> cluster detections.

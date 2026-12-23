@@ -26,8 +26,9 @@ datasets:
 validation:
   - >-
     PRIMARY - the hydrodynamic model against the digitised Figure 2 markers above
-    2 U_df, one set of constants fitted by Krishna et al. (1997) to the same experiments
-    and not refitted here (a check of the transcription): 5.9 % <!-- claim: holdup_mad_eps_s_0 -->,
+    2 U_df, one set of constants, the coefficient fitted by Krishna et al. (1997) to the same
+    experiments and the exponents taken from the gas-liquid fit of 1996, not refitted here
+    (a check of the transcription): 5.9 % <!-- claim: holdup_mad_eps_s_0 -->,
     6.3 % <!-- claim: holdup_mad_eps_s_016 --> and 4.9 % <!-- claim: holdup_mad_eps_s_035 -->
     mean deviation at eps_s = 0, 0.16, 0.35; eq. 9 with F1.4's 0.268 on the same
     markers for comparison
@@ -42,7 +43,7 @@ validation:
     the curves by up to 0.135 <!-- claim: fig6_dev_max_eps_s_020 --> at 0.20
   - >-
     the paper's sensitivity test: doubling a adds 56.9 % <!-- claim: a_double_change -->
-    to the productivity (paper +60 %); a 3-fold kLa reduction changes it by 1.2 %
+    to the productivity (paper +60 %); a 3-fold kLa reduction changes it by +1.2 %
     <!-- claim: kla_third_change -->, a 10-fold increase by -0.01 % <!-- claim:
     kla_tenfold_change -->, both negligible as the paper says
   - >-
@@ -79,7 +80,7 @@ adds: >
   print; as printed in 1999 the conversion is 99.6 % <!-- claim: conversion_a+3_CO_U012 -->
   whatever the throughput. The two diffusivities, printed in the wrong order in 1999, are
   used as CO 17.2 and H2 45.5e-9 m2/s; the printed order would turn the effect of a 3-fold
-  kLa reduction from 1.2 % <!-- claim: kla_third_change --> into -6.8 % <!-- claim:
+  kLa reduction from +1.2 % <!-- claim: kla_third_change --> into -6.8 % <!-- claim:
   kla_third_change_printed_D -->.
 
   The contraction of eq. 21 is read as a molar conversion, the only reading under
@@ -104,12 +105,12 @@ caveats: >
   The reactor is never compared with a measurement: the paper compares with none, so every
   conversion is a check against the authors' own simulation. That simulation is matched
   only with a measured CO + H2 rate used as a CO rate; for a design with this catalyst the
-  measured basis is the one to use. The model lies above the authors' Figure 6 by an amount
+  measured basis is the one to use, within the pressure range at which it was fitted. The model lies above the authors' Figure 6 by an amount
   that grows as the solids fraction falls, and the page does not identify why. The paper's
-  text (96 % at U = 0.12, eps_s = 0.30) and its Figure 6 disagree with each other. Which
+  text (96 % at U = 0.12, eps_s = 0.30) and its Figure 6 disagree with each other; the text's 96 % is what Figure 6 shows for eps_s = 0.35. Which
   reading of eq. 21 the authors used is not stated, and their results do not decide it.
   The holdup comparisons are with columns of 0.10 and 0.38 m at ambient pressure, to which
-  the correlation was fitted, while the reactor runs at 7 m and 30 bar, so eq. 11's
+  its coefficient was fitted, while the reactor runs at 7 m and 30 bar, so eq. 11's
   pressure factor and the D_T cap at 1 m are used outside anything tested here, and the
   -0.18 diameter exponent is an extrapolation between 0.38 m and the cap. 20
   detections in a merged cluster at the origin are carried in the CSV flagged
