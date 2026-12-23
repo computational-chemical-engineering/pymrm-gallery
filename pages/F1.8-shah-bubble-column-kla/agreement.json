@@ -84,6 +84,16 @@
       "value": 0.20099999999999996,
       "rtol": 1e-06
     },
+    "ratio_fair_over_ay_T": {
+      "kind": "value",
+      "value": 0.33626923944657877,
+      "rtol": 1e-06
+    },
+    "ay_wide_over_rule": {
+      "kind": "value",
+      "value": 1.2271266464406814,
+      "rtol": 1e-06
+    },
     "noz_max_ratio": {
       "kind": "value",
       "value": 0.7335642720385719,
@@ -351,6 +361,11 @@
       "value": 5,
       "margin": 0.025301204819277168,
       "min_margin": 0.013
+    },
+    "ul_pair_kla_excess": {
+      "kind": "value",
+      "value": 0.24884409638279048,
+      "rtol": 1e-06
     },
     "ul_le08_mean_lr_uL0.054": {
       "kind": "value",
@@ -735,7 +750,20 @@
       "min_margin": 0.02
     }
   },
-  "quoted": {},
+  "quoted": {
+    "noz_ratio_lo": [
+      "0.52"
+    ],
+    "noz_max_ratio": [
+      "0.73"
+    ],
+    "secant_exp_noz_window": [
+      "0.90"
+    ],
+    "ul_pair_kla_excess": [
+      "25 %"
+    ]
+  },
   "breaks": {
     "kla_ay_T": [
       "ay_C 0.2 -> 0.22",
@@ -990,6 +1018,34 @@
     "mu_water_over_ny_muL_min": [
       "ny_muL_min 0.005 -> 0.0055",
       "water mu x 1.05"
+    ],
+    "ratio_fair_over_ay_T": [
+      "ay_C 0.2 -> 0.22",
+      "ay_holdup_power 4 -> 4.4",
+      "ay_a_Bo 1/8 -> 0.1375",
+      "ay_b_Ga 1/12 -> 0.0916667",
+      "ay_c2 0.6 -> 0.66",
+      "ay_sc_exp 0.5 -> 0.55",
+      "ay_p_Bo 0.62 -> 0.682",
+      "ay_q_Ga 0.31 -> 0.341",
+      "ay_eps_exp 1.1 -> 1.21",
+      "gravity 9.81 -> 9.7",
+      "water rho x 1.02",
+      "water mu x 1.05",
+      "water sigma x 1.05",
+      "water DL x 1.05",
+      "E1 Froude group without the root",
+      "bubble size of eq. 3.2 x 1.1",
+      "test diameter 0.15 -> 0.16 m",
+      "test velocity 0.05 -> 0.055 m/s"
+    ],
+    "ay_wide_over_rule": [
+      "ay_a_Bo 1/8 -> 0.1375",
+      "ay_b_Ga 1/12 -> 0.0916667",
+      "ay_p_Bo 0.62 -> 0.682",
+      "ay_q_Ga 0.31 -> 0.341",
+      "f6a2_Dc_large 0.6 -> 0.66",
+      "E1 Froude group without the root"
     ],
     "noz_max_ratio": [
       "ay_C 0.2 -> 0.22",
@@ -1640,6 +1696,11 @@
     "ul_pair_n": [
       "f6a1 row 4 uG_m_s x 1.15"
     ],
+    "ul_pair_kla_excess": [
+      "noz_tap_n 0.82 -> 0.902",
+      "f6a1 row 4 uG_m_s x 1.15",
+      "f6a1 row 17 kLa_1_s x 0.95"
+    ],
     "ul_le08_mean_lr_uL0.054": [
       "noz_tap_b 0.467 -> 0.5137",
       "noz_tap_n 0.82 -> 0.902",
@@ -2005,8 +2066,8 @@
     ]
   },
   "rows": {
-    "defined": 75,
-    "recorded": 75
+    "defined": 77,
+    "recorded": 77
   },
   "rows_nan": {
     "hik_uG_star": [

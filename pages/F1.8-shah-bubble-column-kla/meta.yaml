@@ -22,7 +22,7 @@ reference:
     doi: 10.1002/aic.690280302
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 90
+runtime_seconds: 93
 datasets:
   - shah-1982-printed-numbers.csv
   - shah-1982-fig6a1.csv
@@ -47,13 +47,16 @@ adds: >
   check of each correlation, and the scatter of its two kLa figures as numbers.
 
 agreement: >
-  Akita-Yoshida lies below the nozzle row of Table 4-a.1 over the part of the row's
+  For water, Akita-Yoshida lies below the nozzle row of Table 4-a.1 over the part of the row's
   window it covers, at the row's diameter: at most 0.7336 <!-- claim: noz_max_ratio -->
   of it, and 0.518 <!-- claim: noz_ratio_lo --> at the low end, a gap of 1.51
   <!-- claim: noz_gap_over_err --> printed mean errors at the closest point. Against
-  Hikita it is lower up to D = 0.2752 <!-- claim: hik_cross_D --> m. Its secant exponent
+  Hikita it is lower up to D = 0.2752 <!-- claim: hik_cross_D --> m. It is not a lower
+  bound: the review cites kLa values of about 50 % of it (Mangartz and Pilhofer 1981),
+  and Fair's equation, in the page's own evaluation, gives 0.34
+  <!-- claim: ratio_fair_over_ay_T --> times it at the test condition. Its secant exponent
   over the nozzle window is 0.904 <!-- claim: secant_exp_noz_window -->, against the n
-  of the fitted rows. In the held-out Figure 6-a.1, at matched gas velocity, the
+  of the fitted rows. In Figure 6-a.1, at matched gas velocity, the
   highest liquid velocity lies 0.222 <!-- claim: ul_pair_diff --> above the lowest in
   log ratio to the drawn line, at t = 6.7 <!-- claim: ul_pair_t --> over 5
   <!-- claim: ul_pair_n --> pairs (unmatched, all markers: 0.300
@@ -61,13 +64,16 @@ agreement: >
   absolute deviation of 12.4 % <!-- claim: f1_mad_row -->.
 
 caveats: >
-  This is a correlation page, not a discretised model. Table 4-a.1 and Figure 6-a.2
-  are fitted or selected data, so agreement with them is not validation; only Figure
-  6-a.1 is held out, and it was taken in a 0.14 m column with a ring sparger, outside
-  the basis of the nozzle row it is compared with. Both figures are digitised by
+  This is a correlation page, not a discretised model. Table 4-a.1
+  is the basis of the b uG^n rows and Figure 6-a.2 holds data of other authors that the
+  review selected, so agreement with them is not validation. Figure 6-a.1 is held out
+  from the nozzle row: it was taken in a 0.14 m column with a ring sparger, outside the
+  basis of that row. Figures 6-a.3 and 6-a.4 (with glass beads) and the other work the
+  review cites on the liquid velocity are not used. The holdup in the abscissa of Figure
+  6-a.2 is taken as measured; the review does not say. Both figures are digitised by
   hand from the 300 ppi scan with the error stated in their sidecars. The water
   properties are F1.1's (borrowed dataset); the air viscosity is a page input. The
   Nakanoh-Yoshida group is used with the square root restored (the printed form is
   not dimensionless) and only for comparison, since water lies outside its viscosity
   range. The Akita-Yoshida liquid-velocity range is printed twice, a factor of ten
-  apart, and the page does not decide which is right.
+  apart; the original paper (1973, p. 78) confirms the lower one, 0.044 m/s.
