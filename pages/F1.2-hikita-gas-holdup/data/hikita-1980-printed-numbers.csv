@@ -25,7 +25,7 @@ uG_max_cm_s,38.0,p. 62,highest superficial gas velocity of the experiments (cm/s
 D_cm,10.0,p. 61,column diameter (cm)
 ad_eq8_pct,4.2,p. 63 and Fig. 3,average deviation of eq. 8 (per cent)
 maxdev_eq8_pct,10,p. 63,maximum deviation of eq. 8 (per cent)
-ad_fig6_ay_pct,11.1,Fig. 6 (p. 65),average deviation printed for Akita-Yoshida on the same data (per cent)
+ad_fig6_ay_pct,11.1,Fig. 6 (p. 64),average deviation printed for Akita-Yoshida on the same data (per cent)
 e10_a,0.0414,eq. 10a (p. 66),f = 10^(a I) for 0 < I < 1.0
 e10_I,1.0,eq. 10 (p. 66),ionic strength that separates 10a and 10b (g-ion/l)
 e10_f,1.1,eq. 10b (p. 66),f for I > 1.0
