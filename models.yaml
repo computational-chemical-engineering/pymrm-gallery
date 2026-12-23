@@ -10201,7 +10201,7 @@ models:
       Mazzotti, Storti and Morbidelli's 1997 design theory treats a simulated moving bed as the equivalent true moving bed.
       This page solves the switched bed itself, fixed columns in a ring whose ports jump one column per switch, at cyclic
       steady state, and counts what the jumps cost in mixed tanks: how many tanks per section a ring with one-tank port jumps
-      needs for the same purities, for the paper's four printed runs and for one to ten columns per section. A second part sets this cost
+      needs for the same purities, for the paper's four printed runs and for one to five columns per section (runs 1 and 3 also ten). A second part sets this cost
       beside the distance between the equilibrium theory and the printed purities, and says what the four runs can and
       cannot decide.
     section: I

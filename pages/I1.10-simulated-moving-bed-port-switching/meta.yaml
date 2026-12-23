@@ -29,6 +29,9 @@ reference:
     Adsorption Processes (1984), p. 400. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
+  - authors: ["Ruthven, D. M.", "Ching, C. B."]
+    year: 1989
+    note: "Review of counter-current and simulated counter-current adsorption, not on disk; named by Storti et al., AIChE Journal 39 (1993) 471, p. 472, which was read."
   - authors: ["Küsters, E.", "Gerber, G.", "Antia, F. D."]
     year: 1995
     container: "Chromatographia 40, 387"
@@ -70,7 +73,7 @@ caveats: >
   The paper prints no plate count, no extra-column volume and no layout of the second unit, and does not say how the
   products were sampled; the flow rates follow from Eq. 7 with the printed ratios, column volumes and switch times.
   Tanks in series, their number and the reference of the tank count are CHOSEN; with
-  the Fickian moving bed as reference the shares at 20 tanks per column are 84.0 <!-- claim: alt_min_NP20 --> to
-  89.3 <!-- claim: alt_max_NP20 --> %, and a cascade of equilibrium stages needs 62 <!-- claim: stage_least --> to
+  the Fickian moving bed as reference the shares of the same seven purities at 20 tanks per column are
+  84 <!-- claim: alt_min_NP20 --> to 89 <!-- claim: alt_max_NP20 --> %, and a cascade of equilibrium stages needs 62 <!-- claim: stage_least --> to
   104 <!-- claim: stage_most --> stages per section to match 60 tanks. The page
   names no cause for the purities of run X or for the distance between theory and print in runs 2 and 3.
