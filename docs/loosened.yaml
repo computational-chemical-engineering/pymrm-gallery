@@ -1863,3 +1863,43 @@
   metric: c13_flip_um
   date: 2026-12-23
   reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level; with both levels solved together the gas verdict does not turn at 79.0 um (the particle cannot show 4000 g/(g cat h) at that size); removed"
+- page: J3.10
+  metric: c4_cell_2_dh0
+  date: 2026-12-23
+  reason: "value 6.877 -> 6.632, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c4_cell_2_dh93
+  date: 2026-12-23
+  reason: "value 4.954 -> 5.306, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_12
+  date: 2026-12-23
+  reason: "value 124 -> 133.8, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_12_dh0
+  date: 2026-12-23
+  reason: "value 102 -> 120, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_23
+  date: 2026-12-23
+  reason: "value 31.97 -> 22.19, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_23_dh0
+  date: 2026-12-23
+  reason: "value 24.57 -> 6.643, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_23_dh93
+  date: 2026-12-23
+  reason: "value 56.17 -> 54.54, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_drawn_12
+  date: 2026-12-23
+  reason: "value 160.2 -> 171, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_drawn_23
+  date: 2026-12-23
+  reason: "value 43.2 -> 32.4, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_12_dh93
+  date: 2026-12-23
+  reason: "break row replaced, value 134.6 -> 136.2, tolerance unchanged: with the drawn curve now ending at 0.70 V, the row 'cell run to 0.6 V instead of the last voltage read' moves this value by less than its 2 % tolerance; the new row 'printed 2017 s where the drawn charge time of 1 mL/s is meant' moves it to 116.6"
