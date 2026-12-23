@@ -413,7 +413,7 @@
     },
     "r3_fail_cold_near_eq_total": {
       "kind": "exact",
-      "value": 59
+      "value": 65
     },
     "r3_fail_hot_low_total": {
       "kind": "exact",
@@ -421,7 +421,7 @@
     },
     "r3_fail_elsewhere_total": {
       "kind": "exact",
-      "value": 6
+      "value": 0
     },
     "r3_agree_P150": {
       "kind": "exact",
@@ -491,6 +491,29 @@
       "kind": "exact",
       "value": 4
     },
+    "r3_default_gap_max": {
+      "kind": "value",
+      "value": 0.052203268288780524,
+      "rtol": 1e-06
+    },
+    "r3_near_points": {
+      "kind": "exact",
+      "value": 135,
+      "structural": true,
+      "note": "the number of map points at 730 K or below and eta/eta_eq of 0.6 or more (9 temperatures, 5 conversions, 3 pressures)"
+    },
+    "r3_near_above": {
+      "kind": "exact",
+      "value": 84,
+      "margin": 0.00035623783927287225,
+      "min_margin": 1e-09
+    },
+    "r3_near_below": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.01830447967839131,
+      "min_margin": 1e-09
+    },
     "r3_agree_P150_printed": {
       "kind": "exact",
       "value": 90,
@@ -526,6 +549,29 @@
       "value": 16,
       "margin": 0.002388788655005525,
       "min_margin": 1e-09
+    },
+    "r3_traj_points": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "the number of trajectory points (4 beds, 6 points per bed)"
+    },
+    "r3_traj_agree": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 0.006708973801836531,
+      "min_margin": 1e-09
+    },
+    "r3_traj_fail": {
+      "kind": "exact",
+      "value": 0,
+      "margin": Infinity,
+      "min_margin": 1e-09
+    },
+    "r3_traj_max_dist": {
+      "kind": "value",
+      "value": 0.033276855631139024,
+      "rtol": 1e-06
     },
     "r2_xi_uref_gap": {
       "kind": "bound",
@@ -705,13 +751,31 @@
       "67"
     ],
     "r3_fail_cold_near_eq_total": [
-      "59"
+      "65"
     ],
     "r3_fail_hot_low_total": [
       "4"
     ],
     "r3_fail_elsewhere_total": [
-      "6"
+      "0"
+    ],
+    "r3_near_points": [
+      "135"
+    ],
+    "r3_traj_points": [
+      "24"
+    ],
+    "r3_traj_agree": [
+      "22"
+    ],
+    "r3_traj_fail": [
+      "0"
+    ],
+    "r3_near_above": [
+      "84"
+    ],
+    "r3_near_below": [
+      "0"
     ],
     "r3_min_margin_over_estimate": [
       "25.9"
@@ -953,6 +1017,22 @@
       "R = 8.314 in Eq 18",
       "pellet rate times (1 - eps) instead of divided by it (A1)"
     ],
+    "r3_traj_agree": [
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "Table I row of the neighbouring pressure",
+      "Eq 38 read as D proportional to P",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_traj_fail": [
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r3_traj_max_dist": [
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "Table I row of the neighbouring pressure",
+      "Eq 38 read as D proportional to P",
+      "map solved on 50 and 100 cells"
+    ],
     "r4_p_trend_solve": [
       "Eq 38 read as D proportional to P"
     ],
@@ -1084,6 +1164,8 @@
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_fail_cold_near_eq_total": [
+      "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_fail_hot_low_total": [
@@ -1093,9 +1175,7 @@
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_fail_elsewhere_total": [
-      "Table I row of the neighbouring pressure",
-      "FAIL tolerance 0.12 instead of 0.10",
-      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+      "Table I row of the neighbouring pressure"
     ],
     "r3_agree_P150": [
       "Table I row of the neighbouring pressure",
@@ -1162,6 +1242,18 @@
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_default_gap_max": [
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_near_above": [
+      "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02"
+    ],
+    "r3_near_below": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
     ],
     "r3_agree_P150_printed": [
       "Table I row of the neighbouring pressure",

@@ -26,11 +26,11 @@
 #
 # **Catalog ID:** `C2.3` · **Structures:** `S3` (steady 1-D spherical pellet BVP) · **Tier:** T0
 #
-# **The polynomial of Dyson and Simon (1968) for the effectiveness factor of ammonia synthesis catalyst agrees with their own pellet model where the conversion is 20 to 40 % of the equilibrium conversion, and fails mostly close to equilibrium at 730 K or below.**
-# The paper prints a rate law, a diffusion model for an equivalent sphere of radius 2.85 mm and a polynomial (Eq 39) that replaces the solution of that model, the effectiveness factor (the mean reaction rate in the pellet divided by the rate at the conditions of the gas around it), at 150, 225 and 300 atm, without numerical limits in temperature or conversion.
-# This page solves the pellet model with pymrm, under four readings of two inputs the paper leaves open, on a map of 528 points from 650 to 800 K: the polynomial lies within 0.02 of the band of the four solutions at 342 points and fails at 69 (0.10 or more outside it, or below 0 or above 1), of which 65 lie at 60 % or more of the equilibrium conversion and at 730 K or below.
-# The rule is an absolute difference, so it hides large relative errors: at 750 K or more and a conversion of 10 % of equilibrium or less, where the effectiveness factor is small, the shortfall of the polynomial from the lowest of the four solutions exceeds 25 % at 19 of 36 points, and only 4 of them count as failures.
-# Nothing here is compared with measured rates of pellets.
+# **Dyson and Simon's (1968) polynomial for the effectiveness factor in ammonia synthesis agrees with their own pellet model at 20 to 40 % of equilibrium conversion, but is often too high near equilibrium at 730 K or below and too low at low conversion at 750 K or more.**
+# The effectiveness factor is the mean reaction rate in the pellet divided by the rate at the conditions of the gas around it.
+# This page solved four variants of the paper's pellet model (two readings of the gas compressibility, for which the paper gives no value, and two of its diffusivity formula) at 528 points (150, 225 and 300 atm, 650 to 800 K) and compared the polynomial (Eq 39) with the band they span.
+# The polynomial fails (0.10 or more outside the band, or below 0 or above 1) at 69 points, 65 of them at 60 % of the equilibrium conversion or more and 730 K or below, where it lies above the band by 0.02 or more at 84 of 135 points and below it by that much at 0.
+# At 750 K or more and 10 % of the equilibrium conversion or less its shortfall from the lowest of the four solutions exceeds 25 % at 19 of 36 points.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -113,6 +113,10 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
+# **What the opening rests on.** The polynomial lies within 0.02 of the band at 342 of the 528 points of the map. The pellet is the paper's equivalent sphere of radius 2.85 mm.
+# The failure rule is an absolute difference, so it hides large relative errors where the effectiveness factor is small: at 750 K or more and 10 % of the equilibrium conversion or less,
+# the shortfall of the polynomial from the lowest of the four solutions exceeds 25 % at 19 of 36 points, and only 4 of them count as failures. Nothing here is compared with measured rates of pellets.
+#
 # This page models ammonia synthesis over iron catalyst at 150, 225 and 300 atm (the pressures of Table I; the abstract gives the rate expression for 150 to 300 atm) and 650 to 800 K (the range of this page's map, a page choice), using the paper's equivalent sphere for 6- to 10-mm particles. The rate law is fitted to the data of Nielsen, Kjaer and Hansen (1964).
 # The effectiveness factor accounts for the effect of pore diffusion on the pellet reaction rate, and an industrial
 # converter model needs it. Dyson and Simon printed a Temkin-type rate law fitted to laboratory data on
@@ -185,7 +189,8 @@ def say(text, **v):
 # - **A4** the paper gives no numerical temperature and conversion limits for Eq 39; the page's map domain (R3) is a page choice. The paper ties Eq 39 to 6- to 10-mm particles
 #   (pp. 605, 610), to a reference mixture with a 3 to 1 H$_2$/N$_2$ ratio and 12.7 % inerts (p. 609) and to "the process conditions found in modern synthesis units" (p. 605). In its discussion of the rate,
 #   Figure 2 (150 atm, inert-free) shows one plausible industrial trajectory, "so that one may observe the approximate region of the $\eta$, T plane which is of industrial importance" (p. 607).
-#   The map is wider than that trajectory, so a FAIL on the map is not shown to lie where the paper intends Eq 39. Page D3.2 holds the digitised trajectory.
+#   The map is wider than that trajectory. On the trajectory itself, as digitised by page D3.2 and for the reference mixture, Eq 39 is within 0.02 of the band at 22 of 24 points and fails at 0 (The data, and the trajectory table in the results).
+#   For other H$_2$/N$_2$ ratios the paper says that similar calculations gave other effectiveness factors, with a negligible over-all effect on the design of converters for industrial use (p. 610).
 # - **A5** no rule is printed for pressures between the three rows of Table I; the page uses only 150, 225 and 300 atm.
 # - **A6** the void-fraction sentence on p. 609 contradicts the paper's own Eq 33 (R4).
 # - **A7** Eq 6's superscript decimals print like commas ("0,125", "15,980", "5,941") and are read as decimal points.
@@ -216,7 +221,15 @@ print(f"map: {len(PRESSURES)} pressures x {len(TEMPS)} temperatures x {len(FRACS
 # Two datasets, both extracted from the page images of the paper by the planning step (no figure is digitised and
 # no page image is reproduced; sidecars hold the provenance): `dyson-simon-1968-printed.csv` (every constant the page
 # types, as printed, with its journal page) and `dyson-simon-1968-table1.csv` (Table I). Both are read as strings for
-# every half-unit comparison. The data are this page's own; no other page's dataset is loaded.
+# every half-unit comparison.
+#
+# A third file is not this page's: `dyson-simon-1968-fig2-trajectory.csv` belongs to page D3.2 and is loaded from it with
+# `load_data(..., page="D3.2-dyson-simon-ammonia-converter")`. What D3.2 says about its rows: they are the eight stroke ends of the four bold
+# segments of Figure 2's "plausible cold shot trajectory", read by eye on gridded 300 dpi crops, with the reading error printed below and ill-defined stroke ends;
+# they are for orientation only, because the paper prints none of the trajectory's conditions (feed, inerts, inlet ammonia, quench temperature, bed sizes)
+# and the contours it is drawn on are for a stoichiometric inert-free mixture; no claim of D3.2 rests on them. None of that is changed here. This page uses the rows
+# only to place six points on each bold segment (linear between the stroke ends, a choice of this page) and evaluates them at 150 atm for the reference
+# mixture, to which the paper ties Eq 39 (p. 609); the paper's contours are for the inert-free mixture, so this is a reading of the figure, not a reproduction of its conditions.
 #
 # `check_values.csv` holds 90 independent check values computed from the paper's equations by a separate script
 # (numpy and scipy; no pymrm, no page code): the closed forms with a second transcription, the pellet by shooting and
@@ -227,6 +240,8 @@ print(f"map: {len(PRESSURES)} pressures x {len(TEMPS)} temperatures x {len(FRACS
 TABLE = load_data("dyson-simon-1968-table1.csv", page=PAGE)
 TABLE_STR = load_data("dyson-simon-1968-table1.csv", page=PAGE, dtype=str)
 PRINTED = load_data("dyson-simon-1968-printed.csv", page=PAGE, dtype=str, keep_default_na=False)
+TRAJ_PAGE = "D3.2-dyson-simon-ammonia-converter"                 # the page that digitised Figure 2's trajectory
+TRAJ = load_data("dyson-simon-1968-fig2-trajectory.csv", page=TRAJ_PAGE)
 for f_ in ("dyson-simon-1968-printed.csv", "dyson-simon-1968-table1.csv", "check_values.csv"):
     print(cite_data(load_meta(f_, page=PAGE)))
 print(f"{len(PRINTED)} printed items, Table I rows at {list(TABLE.pressure_atm)} atm")
@@ -572,16 +587,15 @@ def margin_over_est(CL):
 MAPDEF = {"r3_map_T_lo": float(TEMPS[0]), "r3_map_T_hi": float(TEMPS[-1]), "r3_map_points": len(PRESSURES) * TEMPS.size * FRACS.size,
           "r3_mid_pct_lo": 20, "r3_mid_pct_hi": 40, "r3_near_T_max": 730.0, "r3_near_pct_min": 60, "r3_hot_T_min": 750.0,
           "r3_hot_pct_max": 10, "r3_below_band_pct": 25}
-COLD = np.outer(TEMPS <= 700.0, FRACS >= 0.5)       # cold and near equilibrium
 HOT = np.outer(TEMPS >= MAPDEF["r3_hot_T_min"], FRACS <= MAPDEF["r3_hot_pct_max"] / 100.0)        # hot and at low conversion
 NEAR = np.outer(TEMPS <= MAPDEF["r3_near_T_max"], FRACS >= MAPDEF["r3_near_pct_min"] / 100.0)     # near equilibrium, 730 K or below
 PRINTED_READINGS = [i_ for i_, rd_ in enumerate(READINGS.values()) if rd_[1] == "printed"]   # Eq 37 as printed (A3a), both readings of delta
 
 
 def corner_counts(CL, ip):
-    """FAIL points of one pressure: cold near equilibrium (T <= 700 K, eta/eta_eq >= 0.5), hot at low conversion (T >= 750 K, <= 0.1), other."""
+    """FAIL points of one pressure: near equilibrium (T <= 730 K, eta/eta_eq >= 0.6), hot at low conversion (T >= 750 K, <= 0.1), other."""
     fail = (CL["cls"][ip] == 2) & ~CL["undecided"][ip]
-    return int((fail & COLD).sum()), int((fail & HOT).sum()), int((fail & ~COLD & ~HOT).sum())
+    return int((fail & NEAR).sum()), int((fail & HOT).sum()), int((fail & ~NEAR & ~HOT).sum())
 
 
 def count_claims(CL):
@@ -613,11 +627,20 @@ def count_claims(CL):
     out["r3_fail_by_distance_total"] = int((fail & (CL["dist"] >= CL["fail_tol"])).sum())
     hot = np.broadcast_to(HOT[None], CL["cls"].shape)
     frac = MAPDEF["r3_below_band_pct"] / 100.0
-    low = CL["x39"] < (1.0 - frac) * CL["lo"]                  # Eq 39 more than 25 % below the lower edge of the band
+    low = CL["x39"] < (1.0 - frac) * CL["lo"]                  # the shortfall of Eq 39 from the lower edge of the band exceeds 25 % of the band
     out["r3_hot_low_points"] = int(hot.sum())
     out["r3_hot_low_below25"] = int((low & hot).sum())
     out["r3_hot_low_below25__margin"] = float(np.abs(CL["x39"] - (1.0 - frac) * CL["lo"])[hot].min())
     out["r3_hot_low_below25_fail"] = int((low & hot & fail).sum())
+    out["r3_default_gap_max"] = float((CL["xr"][0] - CL["xr"].min(axis=0)).max())    # default reading A2a/A3a above the lowest reading
+    near = np.broadcast_to(NEAR[None], CL["cls"].shape)
+    out["r3_near_points"] = int(near.sum())
+    above = CL["x39"] >= CL["hi"] + CL["agree_tol"]           # Eq 39 above the band by the AGREE tolerance or more
+    below = CL["x39"] <= CL["lo"] - CL["agree_tol"]
+    out["r3_near_above"] = int((above & near).sum())
+    out["r3_near_above__margin"] = float(np.abs(CL["x39"] - CL["hi"] - CL["agree_tol"])[near].min())
+    out["r3_near_below"] = int((below & near).sum())
+    out["r3_near_below__margin"] = float(np.abs(CL["x39"] - CL["lo"] + CL["agree_tol"])[near].min())
     return out
 
 
@@ -632,11 +655,52 @@ def printed_counts(CL):
     return out
 
 
+def traj_points(npb=6):
+    """Temperature (K) and conversion at npb points on each bold segment (bed) of the digitised Figure 2 trajectory."""
+    T_ = (TRAJ["T_F"].to_numpy() - 32.0) / 1.8 + 273.15
+    e_ = TRAJ["eta"].to_numpy()
+    return [(T_[b_] + s_ * (T_[b_ + 1] - T_[b_]), e_[b_] + s_ * (e_[b_ + 1] - e_[b_]))
+            for b_ in range(0, len(T_), 2) for s_ in np.linspace(0.0, 1.0, npb)]
+
+
+def traj_counts(table=TABLE, ns=(400, 800), readings=None, range_rule=True, agree_tol=None, fail_tol=None, const=None):
+    """AGREE and FAIL counts of the map's rule on the trajectory points at 150 atm (reference mixture), with the largest distance."""
+    at_ = AGREE_TOL if agree_tol is None else agree_tol
+    ft_ = FAIL_TOL if fail_tol is None else fail_tol
+    pts = traj_points()
+    rds = list(READINGS.values())
+    rds = rds if readings is None else [rds[i_] for i_ in readings]
+    xi = np.zeros((len(rds), len(ns), len(pts)))
+    for ir, rd in enumerate(rds):
+        for ip, (T, eta) in enumerate(pts):
+            s = setup_for(T, 150.0, eta, rd, const)
+            for ig, n in enumerate(ns):
+                xi[ir, ig, ip] = xi_fv(s, n)[0]
+    xr = xi[:, 1] + (xi[:, 1] - xi[:, 0]) / 3.0
+    est = (np.abs(xi[:, 1] - xi[:, 0]) / 3.0).max(axis=0)
+    lo, hi = xr.min(axis=0), xr.max(axis=0)
+    x39 = np.array([M.effectiveness_eq39(T, eta, 150, table) for T, eta in pts])
+    dist = np.maximum(np.maximum(lo - x39, x39 - hi), 0.0)
+    fail = (dist >= ft_) | (((x39 > 1.0) | (x39 < 0.0)) & range_rule)
+    agree = (dist <= at_) & ~fail
+    m_marg = np.minimum(np.minimum(dist - at_, ft_ - dist), np.minimum(1.0 - x39, x39))
+    margin = np.where(fail, np.maximum(np.maximum(dist - ft_, x39 - 1.0), -x39),
+                      np.where(agree, np.minimum(np.minimum(at_ - dist, 1.0 - x39), x39), m_marg))
+    dec = margin >= 10.0 * est
+    sel_a, sel_f = agree & dec, fail & dec
+    return {"r3_traj_points": len(pts), "r3_traj_agree": int(sel_a.sum()), "r3_traj_fail": int(sel_f.sum()),
+            "r3_traj_agree__margin": float(margin[sel_a].min()) if sel_a.any() else float("inf"),
+            "r3_traj_fail__margin": float(margin[sel_f].min()) if sel_f.any() else float("inf"),
+            "r3_traj_max_dist": float(dist.max()), "r3_traj_undecided": int((~dec).sum())}
+
+
 t0 = time.time()
 MAP = run_map()
 CL = classify(MAP)
 CNT = count_claims(CL)
 CNT.update(printed_counts(classify(MAP, readings=PRINTED_READINGS)))
+CNT.update(traj_counts())
+TRAJ_UNDEC = CNT.pop("r3_traj_undecided")          # a count of the page, printed, not a claim
 T_MAP = time.time() - t0
 assert not FAILS, FAILS
 GRID_EST = float(CL["est"].max())
@@ -995,6 +1059,8 @@ STRUCT = {"r3_eq39_mixed_difference_scale": "Eq 39 is additive in T and eta (no 
           "no argument of the page can move it",
           "r4_p_trend_n": "the number of points of the fixed grid (16 temperatures times 5 conversions)",
           "r4_eps_sign_n": "the number of map points (528)",
+          "r3_near_points": "the number of map points at 730 K or below and eta/eta_eq of 0.6 or more (9 temperatures, 5 conversions, 3 pressures)",
+          "r3_traj_points": "the number of trajectory points (4 beds, 6 points per bed)",
           "r3_hot_low_points": "the number of map points at 750 K or more and eta/eta_eq up to 0.1 (6 temperatures, 2 conversions, 3 pressures)",
           "r3_pellet_radius_mm": "the printed radius of the equivalent sphere (p. 609), a constant of the page"}
 STRUCT.update({k_: "a definition of the map or of a region chosen by the page; no argument can move it" for k_ in MAPDEF})
@@ -1099,6 +1165,10 @@ def part_map(table=TABLE, ns=(400, 800), readings=None, range_rule=True, agree_t
     return out
 
 
+def part_traj(**kw):
+    return traj_counts(**kw)
+
+
 def part_ladder(**kw):
     return ladder(**kw)[0]
 
@@ -1109,7 +1179,7 @@ DEFECTS = [
     ("R = 8.314 in Eq 18", [(part_r1, dict(const=with_c(eq18_R=8.314))), (part_tc, dict(const=with_c(eq18_R=8.314))),
                             (part_edge, dict(const=with_c(eq18_R=8.314))), (part_approach, dict(const=with_c(eq18_R=8.314))),
                             (part_eqline, dict(const=with_c(eq18_R=8.314))), (mixed_solve, dict(const=with_c(eq18_R=8.314)))]),
-    ("pellet rate times (1 - eps) instead of divided by it (A1)", [(part_tc, dict(const=with_c(rate_times_one_minus_eps=True))),
+    ("pellet rate times (1 - eps) instead of divided by it (A1)", [(part_tc, dict(const=with_c(rate_times_one_minus_eps=True))), (part_traj, dict(const=with_c(rate_times_one_minus_eps=True))),
                                                                    (part_edge, dict(const=with_c(rate_times_one_minus_eps=True))),
                                                                    (part_approach, dict(const=with_c(rate_times_one_minus_eps=True))),
                                                                    (mixed_solve, dict(const=with_c(rate_times_one_minus_eps=True)))]),
@@ -1117,18 +1187,18 @@ DEFECTS = [
                                                                (part_edge, dict(const=with_c(pellet_radius=1987.0))),
                                                                (part_eqline, dict(const=with_c(pellet_radius=1987.0)))]),
     ("no bulk flow (diffusion-only closure) in the solve", [(part_tc, dict(bulk_both=True)), (part_approach, dict(bulk_flow=False))]),
-    ("Table I row of the neighbouring pressure", [(part_map, dict(table=TAB_ROT)), (part_anchors, dict(table=TAB_ROT)),
+    ("Table I row of the neighbouring pressure", [(part_map, dict(table=TAB_ROT)), (part_traj, dict(table=TAB_ROT)), (part_anchors, dict(table=TAB_ROT)),
                                                   (part_tc, dict(table=TAB_ROT)), (part_edge, dict(table=TAB_ROT)),
                                                   (part_eqline, dict(table=TAB_ROT)), (p_trend, dict(table=TAB_ROT))]),
     ("surface rate read at the last cell centre, not the face", [(part_ladder, dict(face_read=True))]),
     ("gamma_i = 1 in the equilibrium (ideal gas)", [(part_r1, dict(const=with_c(ideal_gas=True))),
                                                    (part_anchors, dict(const=with_c(ideal_gas=True)))]),
-    ("Eq 38 read as D proportional to P", [(part_tc, dict(const=with_c(eq38_P_exponent=1.0))),
+    ("Eq 38 read as D proportional to P", [(part_tc, dict(const=with_c(eq38_P_exponent=1.0))), (part_traj, dict(const=with_c(eq38_P_exponent=1.0))),
                                            (p_trend, dict(const=with_c(eq38_P_exponent=1.0)))]),
-    ("AGREE tolerance 0.03 instead of 0.02", [(part_map, dict(agree_tol=0.03))]),
+    ("AGREE tolerance 0.03 instead of 0.02", [(part_map, dict(agree_tol=0.03)), (part_traj, dict(agree_tol=0.03))]),
     ("FAIL tolerance 0.12 instead of 0.10", [(part_map, dict(fail_tol=0.12))]),
-    ("map solved on 50 and 100 cells", [(part_map, dict(ns=(50, 100)))]),
-    ("band of one reading (A2a/A3a) instead of four", [(part_map, dict(readings=(0,)))]),
+    ("map solved on 50 and 100 cells", [(part_map, dict(ns=(50, 100))), (part_traj, dict(ns=(50, 100)))]),
+    ("band of one reading (A2a/A3a) instead of four", [(part_map, dict(readings=(0,))), (part_traj, dict(readings=(0,)))]),
     ("FAIL range rule (Eq 39 outside [0, 1]) dropped", [(part_map, dict(range_rule=False))]),
     ("Newton-settings comparison on 1500 cells instead of 1600", [(part_ladder, dict(comp_n=1500))]),
     ("shooting reference of the pellet without bulk flow", [(part_ladder, dict(ref_kw=dict(bulk_flow=False)))]),
@@ -1188,7 +1258,7 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s); total run t
 
 # %%
 CORN = {P: corner_counts(CL, ip) for ip, P in enumerate(PRESSURES)}
-print(f"{'P/atm':>6s} {'FAIL cold, near eq.':>20s} {'FAIL hot, low conv.':>20s} {'FAIL elsewhere':>15s}")
+print(f"{'P/atm':>6s} {'FAIL near eq.':>20s} {'FAIL hot, low conv.':>20s} {'FAIL elsewhere':>15s}")
 for P in PRESSURES:
     print(f"{P:6d} {CORN[P][0]:20d} {CORN[P][1]:20d} {CORN[P][2]:15d}")
 
@@ -1199,8 +1269,8 @@ UN = {P: sum(CNT[f"r3_undecided_P{P}_{r}"] for r in REGIONS) for P in PRESSURES}
 say("Over the 176 points of each pressure the band of the four readings brackets Eq 39 within 0.02 (AGREE) at <<a1:d>>, <<a2:d>> and <<a3:d>> points at 150, 225 and "
     "300 atm, and Eq 39 FAILs (at least 0.10 from the band, or outside [0, 1]) at <<f1:d>>, <<f2:d>> and <<f3:d>>; the others (<<m1:d>>, <<m2:d>>, <<m3:d>>) are MARGINAL. "
     "In the middle band ($\\eta/\\eta_\\mathrm{eq}$ 0.2 to 0.4, 48 points per pressure) Eq 39 AGREEs at <<b1:d>>, <<b2:d>> and <<b3:d>> and FAILs at <<g1:d>>, <<g2:d>> and <<g3:d>>. "
-    "The <<ft:d>> FAIL points lie cold and near equilibrium (T up to 700 K, $\\eta/\\eta_\\mathrm{eq}$ from 0.5: <<fc:d>>), hot at low conversion (T from 750 K, up to 0.1: <<fh:d>>) "
-    "or elsewhere (<<fe:d>>). Over the whole map Eq 39 AGREEs at <<at:d>> of <<np:d>> points and FAILs at <<ftt:d>>, <<fn:d>> of them at 60 % or more of the equilibrium conversion and 730 K or below; "
+    "The <<ft:d>> FAIL points lie near equilibrium (T up to 730 K, $\\eta/\\eta_\\mathrm{eq}$ from 0.6: <<fc:d>>), hot at low conversion (T from 750 K, up to 0.1: <<fh:d>>) "
+    "or elsewhere (<<fe:d>>). Of the <<npt:d>> points of the near-equilibrium region Eq 39 lies above the band by 0.02 or more at <<nab:d>> and below it by 0.02 or more at <<nbe:d>>. Over the whole map Eq 39 AGREEs at <<at:d>> of <<np:d>> points and FAILs at <<ftt:d>>, <<fn:d>> of them at 60 % or more of the equilibrium conversion and 730 K or below; "
     "<<fd:d>> of the FAIL points are 0.10 or more from the band. With Eq 37 as printed only (A3a, both readings of $\\delta$) the AGREE counts are <<p1:d>>, <<p2:d>> and <<p3:d>> and the FAIL counts <<q1:d>>, <<q2:d>> and <<q3:d>>. "
     "At $\\eta/\\eta_\\mathrm{eq}$ up to 0.1 (32 points per pressure) Eq 39 AGREEs at <<l1a:d>>, <<l2a:d>> and <<l3a:d>>. The rule is absolute: at 750 K or more and up to 0.1, where the effectiveness factor is small, "
     "the shortfall of Eq 39 from the lowest of the four solutions exceeds 25 % at <<hb:d>> of <<hp:d>> points, <<hf:d>> of them FAIL. In the mapped temperature range, Eq 39 exceeds 1 on the equilibrium line below $T^*$ = <<t1:.1f>>, "
@@ -1215,15 +1285,23 @@ say("Over the 176 points of each pressure the band of the four readings brackets
     q1=CNT["r3_fail_P150_printed"], q2=CNT["r3_fail_P225_printed"], q3=CNT["r3_fail_P300_printed"],
     l1a=CNT["r3_agree_P150_low"], l2a=CNT["r3_agree_P225_low"], l3a=CNT["r3_agree_P300_low"],
     hb=CNT["r3_hot_low_below25"], hp=CNT["r3_hot_low_points"], hf=CNT["r3_hot_low_below25_fail"],
-    fc=CNT["r3_fail_cold_near_eq_total"], fh=CNT["r3_fail_hot_low_total"], fe=CNT["r3_fail_elsewhere_total"],
+    npt=CNT["r3_near_points"], nab=CNT["r3_near_above"], nbe=CNT["r3_near_below"], fc=CNT["r3_fail_cold_near_eq_total"], fh=CNT["r3_fail_hot_low_total"], fe=CNT["r3_fail_elsewhere_total"],
     t1=AN["r3_Tstar_P150"], t2=AN["r3_Tstar_P225"], t3=AN["r3_Tstar_P300"], x1=EQ_LINE[150][0], x2=EQ_LINE[225][0], x3=EQ_LINE[300][0],
     l1=EQ_LINE[150][1], l2=EQ_LINE[225][1], l3=EQ_LINE[300][1], z1=AN["r3_T0_P150"], z2=AN["r3_T0_P225"], z3=AN["r3_T0_P300"],
     ge=GRID_EST, mm=float(CL["margin"][~CL["undecided"]].min()), un=UNDEC, hu=HU, mr=MOE["all"])
 
+# %%
+_tm = load_meta("dyson-simon-1968-fig2-trajectory.csv", page=TRAJ_PAGE)
+print(cite_data(_tm))
+say("**The Figure 2 trajectory** as digitised by page D3.2 (reading error of its sidecar: <<err>>), <<np:d>> points at 150 atm, reference mixture: Eq 39 lies within 0.02 of the band of the four readings at "
+    "<<na:d>> points and fails at <<nf:d>>; the largest distance from the band is <<md:.3f>>, <<nu:d>> points are undecided, and the vertices are read by eye, so the counts hold for the points as read.",
+    err=_tm["acquisition"]["estimated_error"], np=CNT["r3_traj_points"], na=CNT["r3_traj_agree"], nf=CNT["r3_traj_fail"],
+    md=CNT["r3_traj_max_dist"], nu=TRAJ_UNDEC)
+
 # %% [markdown]
 # **What the page does not claim.** Agreement with experiment (the paper's Figure 4 compares with Nielsen's data, which are only plotted, and
 # is not reproduced); that $\alpha$ = 0.5 is identified; anything about Temkin and Pyzhev, which was not consulted, or about a mechanism;
-# that it reproduces the authors' own computation (the readings of $\delta$ and Eq 37 are reconstructions, and the paper prints no numerical temperature and conversion limits for Eq 39);
+# that it reproduces the authors' own computation (the paper gives no value of $\delta$, one of the two readings of Eq 37 is this page's own, and the paper prints no numerical temperature and conversion limits for Eq 39);
 # a cause for the void-fraction contradiction or for the failures of the polynomial (the missing $T$-$\eta$ term is an observation); that the Prater
 # temperature difference, the centre sum or the H$_2$/N$_2$ statement is confirmed; any converter result (page D3.2's).
 
@@ -1247,7 +1325,7 @@ say("Over the 176 points of each pressure the band of the four readings brackets
 # C23.rate_nh3(T_K, P_atm, x_n2, x_h2, x_nh3)            # kmol NH3/(m3 bed h), fine catalyst; the paper gives it for 150 to 300 atm; +inf at x_nh3 = 0
 # C23.equilibrium_conversion(T_K, P_atm, C23.REFERENCE_FEED)
 # C23.effectiveness_eq39(T_K, eta, P_atm, table)         # only 150, 225 and 300 atm; eta of the reference mixture
-# C23.effectiveness_pellet(T_K, P_atm, eta, feed, pellet=B11.Pellet("sphere", n_r=400))   # eta > 0
+# C23.effectiveness_pellet(T_K, P_atm, eta, feed, pellet=B11.Pellet("sphere", n_r=400))   # returns (xi, y, setup); eta > 0
 # ```
 #
 # The interface is `REFERENCE_FEED`, `STOICH_FEED`, `ka_gillespie_beattie`, `fugacity_coefficients`, `k_reverse`, `rate_nh3`, `mole_fractions`,
@@ -1255,6 +1333,7 @@ say("Over the 176 points of each pressure the band of the four readings brackets
 # Integrate a converter in the conversion (the rate diverges at zero ammonia but $1/V_3 \to 0$; `effectiveness_pellet` raises at exactly zero ammonia) or with ammonia in the feed (`x_nh3_in`).
 # Eq 39 takes the conversion counted from the ammonia-free reference mixture: for that mixture with ammonia added, pass $X_3/(2F_1(1 + X_3))$ with $F_1$ = `C23.REFERENCE_FEED[0]` (Eq 17), not the conversion of the feed with ammonia.
 # The claims of this page (`load_claims("C2.3-dyson-simon-ammonia")`) are counts per region and do not say where Eq 39 can be trusted: compare `effectiveness_eq39` with `effectiveness_pellet` at your own conditions.
+# The defaults ($\delta$ = 1, Eq 37 as printed) are one of the four readings; the example below prints how far below them the lowest reading lies.
 # The AGREE and FAIL rule is absolute, while a converter uses $V_3\,\xi$, so a MARGINAL point can matter (the example is printed below). Related pages: `B1.1` (Thiele and Weisz-Hicks, whose `Pellet` is the solver here),
 # `C2.1` (named LHHW kinetics), `C1.1` (LHHW estimation), `A4.1` (Eq 37 is the Wilke rule), `D3.2`.
 
@@ -1262,8 +1341,8 @@ say("Over the 176 points of each pressure the band of the four readings brackets
 IPX, ITX = PRESSURES.index(300), int(np.flatnonzero(TEMPS == 780.0)[0])
 assert CL["cls"][IPX, ITX, 0] == 1 and FRACS[0] == 0.05 and not CL["undecided"][IPX, ITX, 0]
 say("Example: at 300 atm, 780 K and $\\eta/\\eta_\\mathrm{eq}$ = 0.05, a MARGINAL point, Eq 39 gives <<x:.3f>> and the band of the pellet solves is <<lo:.3f>> to <<hi:.3f>>, "
-    "so Eq 39 is <<r:.1f>> times too low at the lower edge of the band.",
-    x=CL["x39"][IPX, ITX, 0], lo=CL["lo"][IPX, ITX, 0], hi=CL["hi"][IPX, ITX, 0], r=CL["lo"][IPX, ITX, 0] / CL["x39"][IPX, ITX, 0])
+    "so Eq 39 is <<r:.1f>> times too low at the lower edge of the band. Over the map the lowest of the four readings is lower than the default reading by up to <<gap:.3f>>.",
+    x=CL["x39"][IPX, ITX, 0], lo=CL["lo"][IPX, ITX, 0], hi=CL["hi"][IPX, ITX, 0], r=CL["lo"][IPX, ITX, 0] / CL["x39"][IPX, ITX, 0], gap=CNT["r3_default_gap_max"])
 
 # %% [markdown]
 # ## References
@@ -1282,7 +1361,8 @@ SAYS = {
     "r3_agree_tolerance": ["0.02"], "r3_fail_tolerance": ["0.10"],
     "r3_agree_P150_mid": ["48"], "r3_agree_P225_mid": ["46"], "r3_agree_P300_mid": ["45"],
     "r3_agree_P150_high": ["44"], "r3_agree_P225_high": ["44"], "r3_agree_P300_high": ["67"],
-    "r3_fail_cold_near_eq_total": ["59"], "r3_fail_hot_low_total": ["4"], "r3_fail_elsewhere_total": ["6"],
+    "r3_fail_cold_near_eq_total": ["65"], "r3_fail_hot_low_total": ["4"], "r3_fail_elsewhere_total": ["0"],
+    "r3_near_points": ["135"], "r3_traj_points": ["24"], "r3_traj_agree": ["22"], "r3_traj_fail": ["0"], "r3_near_above": ["84"], "r3_near_below": ["0"],
     "r3_min_margin_over_estimate": ["25.9"], "r3_largest_grid_estimate": ["3.2e-5"],
     "r2_xi_TC": ["0.695120"], "r2_band_low": ["0.658981"], "r2_band_high": ["0.695120"],
     "r3_agree_total": ["342"], "r3_fail_total": ["69"], "r3_fail_near_eq_total": ["65"], "r3_fail_by_distance_total": ["57"],
