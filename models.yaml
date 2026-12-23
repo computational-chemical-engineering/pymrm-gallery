@@ -4580,6 +4580,36 @@ models:
     page: pages/C2.13-voltz-co-propylene-oxidation/
     related: [I1.2, C1.1, C2.1, C2.10, C2.15]
 
+  - id: C2.14
+    slug: bos-methanol-olefins-solids-staging
+    title: "Bos, Tromp and Akse (1995): what a second solids stage does in a methanol-to-olefins fluidised bed"
+    description: >
+      Methanol to olefins over SAPO-34 in a fluidised bed whose catalyst cokes as it ages, with the twelve
+      rate and deactivation constants of the paper. The paper computes a clear ethene gain from a second mixed
+      solids stage. The page shows that the averaged rate constants behind it give the whole bed the coke of the
+      leaving catalyst, which breaks the coke balance, solves the staged bed as a population balance over the
+      coke content coupled to the gas, and finds that at equal solids residence time little of the gain is left,
+      that at equal mean coke, the comparison the paper draws, about two points remain, and that the order in
+      which the gas meets the stages decides.
+    section: C
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S2, S7, S11]
+    phases: [gas-solid]
+    reference:
+      authors: ["Bos, A. N. R.", "Tromp, P. J. J.", "Akse, H. N."]
+      year: 1995
+      container: "Industrial & Engineering Chemistry Research 34(11), 3808-3816"
+      doi: 10.1021/ie00038a018
+    pymrm_api: [ConvFluxTVD, construct_div, NumJac, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Tables 1 and 2 typed from the page images; Figs. 5, 6 and 8 digitised, model curves of the paper"}
+    note: >
+      Read in full from the page images (300 ppi). The inlet methanol pressure of the beds, the gas path through
+      two stages and the residence times of Fig. 8 are not printed; every reading is scored. The gas paths are
+      the page's own choice, and no measurement with staged solids exists in the paper.
+    related: [B2.1, B2.2, B2.3, C2.11]
+
   - id: C2.15
     slug: stansch-oxidative-coupling-methane
     title: "Stansch, Mleczko and Baerns (1997): what limits the C2 yield in oxidative coupling of methane, and which printed rates to use"

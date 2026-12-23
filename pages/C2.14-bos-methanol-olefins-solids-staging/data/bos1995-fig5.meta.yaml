@@ -1,0 +1,42 @@
+dataset_id: bos1995-fig5
+title: 'Fig. 5 of Bos et al. (1995): computed riser selectivities against the coke content at the inlet (DIGITISED)'
+status: complete
+source:
+  authors:
+  - Bos, A. N. R.
+  - Tromp, P. J. J.
+  - Akse, H. N.
+  year: 1995
+  title: Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection
+  container: Industrial & Engineering Chemistry Research 34(11), 3808-3816
+  doi: 10.1021/ie00038a018
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  method: digitised
+  figure: Fig. 5, journal page 3814
+  tool: poppler pdftoppm at 300 ppi with numpy and scipy.ndimage (the plan agent's digitising script, kept with
+    the notes outside the repository)
+  procedure: Axes from the frame lines and printed ticks (linear). Marker centres from the bounding box after a
+    morphological opening that removes the lines; curve points from the centres of dark runs along a pixel row or
+    column. No model value was used.
+  estimated_error: +-0.1 points; ethene and propene at 6 wt% are merged (both near 39.8) and left blank
+  resolution: 300 ppi, the native resolution of the 1-bit scan
+conditions: DIGITISED markers of curves the paper computed, not measurements. CATOIL 30, 99 % conversion, 1.7 bar
+columns:
+- name: coke_inlet_wt_pct
+  unit: wt%
+  description: coke on the catalyst entering the riser
+- name: S_C2H4
+  unit: wt%
+  description: ethene
+- name: S_C3H6
+  unit: wt%
+  description: propene
+- name: S_C4
+  unit: wt%
+  description: butenes
+redistribution_basis: Numerical values are facts; extracted for scientific research. No figure or page image is
+  reproduced.

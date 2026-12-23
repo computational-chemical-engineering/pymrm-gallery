@@ -1,0 +1,51 @@
+dataset_id: bos1995-fig6
+title: 'Fig. 6 of Bos et al. (1995): computed one-stage fast fluidised bed, selectivities and bed volume against
+  solids residence time (DIGITISED)'
+status: complete
+source:
+  authors:
+  - Bos, A. N. R.
+  - Tromp, P. J. J.
+  - Akse, H. N.
+  year: 1995
+  title: Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection
+  container: Industrial & Engineering Chemistry Research 34(11), 3808-3816
+  doi: 10.1021/ie00038a018
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  method: digitised
+  figure: Fig. 6, journal page 3815
+  tool: poppler pdftoppm at 300 ppi with numpy and scipy.ndimage (the plan agent's digitising script, kept with
+    the notes outside the repository)
+  procedure: Axes from the frame lines and printed ticks (linear). Marker centres from the bounding box after a
+    morphological opening that removes the lines; curve points from the centres of dark runs along a pixel row or
+    column. No model value was used. The two largest bed volumes were read by eye. No number on the page rests on
+    the bed volumes.
+  estimated_error: +-0.1 points (propene at 5 min +-0.4, merged marker); bed volume as in its own column
+  resolution: 300 ppi, the native resolution of the 1-bit scan
+conditions: DIGITISED markers of curves the paper computed, not measurements. 1.7 bar, 450 C, 99 % conversion, fast
+  bed with 10 % solids holdup and 3 m/s; Fig. 7 (turbulent bed) shows the same selectivities
+columns:
+- name: tau_cat_min
+  unit: min
+  description: solids residence time, abscissa
+- name: bed_volume_m3
+  unit: m3
+  description: bed volume
+- name: S_C2H4
+  unit: wt%
+  description: ethene
+- name: S_C3H6
+  unit: wt%
+  description: propene
+- name: S_C4
+  unit: wt%
+  description: butenes
+- name: bed_volume_err_m3
+  unit: m3
+  description: reading error of the bed volume
+redistribution_basis: Numerical values are facts; extracted for scientific research. No figure or page image is
+  reproduced.

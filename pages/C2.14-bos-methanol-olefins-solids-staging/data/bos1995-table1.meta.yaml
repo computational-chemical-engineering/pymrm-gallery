@@ -1,0 +1,54 @@
+dataset_id: bos1995-table1
+title: 'Table 1 of Bos et al. (1995): selectivities and conversion in pulse experiments, SAPO-34, 450 C'
+status: complete
+source:
+  authors:
+  - Bos, A. N. R.
+  - Tromp, P. J. J.
+  - Akse, H. N.
+  year: 1995
+  title: Conversion of methanol to lower olefins. Kinetic modeling, reactor simulation, and selection
+  container: Industrial & Engineering Chemistry Research 34(11), 3808-3816
+  doi: 10.1021/ie00038a018
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  method: table
+  table: Table 1, journal page 3809
+  procedure: Read from the page image at 300 ppi, digit by digit. Blank cells are blank or starred in the paper
+    (propane at 3.7 wt%, 0.01 h is starred). Selectivities do not all add up to 100.
+  estimated_error: none (printed digits)
+  resolution: printed digits
+conditions: Pulses of 50 vol% methanol in helium at 1.25 bar, 450 C
+columns:
+- name: coke_wt_pct
+  unit: wt%
+  description: coke on the catalyst before the pulse
+- name: tau_star_h
+  unit: h
+  description: 1/WHSV on the CH2-free methanol basis of eq 8
+- name: S_CH4
+  unit: wt% on CH2 basis
+  description: selectivity to methane, coke excluded
+- name: S_C2H4
+  unit: wt% on CH2 basis
+  description: selectivity to ethene, coke excluded
+- name: S_C3H6
+  unit: wt% on CH2 basis
+  description: selectivity to propene, coke excluded
+- name: S_C3H8
+  unit: wt% on CH2 basis
+  description: selectivity to propane, coke excluded
+- name: S_C4
+  unit: wt% on CH2 basis
+  description: selectivity to butenes, coke excluded
+- name: S_C5
+  unit: wt% on CH2 basis
+  description: selectivity to C5, coke excluded
+- name: conversion_pct
+  unit: '%'
+  description: methanol conversion
+redistribution_basis: Numerical values are facts; extracted for scientific research. No figure or page image is
+  reproduced.

@@ -1,0 +1,776 @@
+{
+  "page": "C2.14",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_rms_060": {
+      "kind": "bound",
+      "value": 1.9304786648373766,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "points, Table 1, P* 0.6 bar"
+    },
+    "c1_rms_0625": {
+      "kind": "bound",
+      "value": 1.9257445083759226,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "points, Table 1, P* 0.625 bar"
+    },
+    "k1_activity": {
+      "kind": "value",
+      "value": 8.892689326324813,
+      "rtol": 1e-05
+    },
+    "c2_rms": {
+      "kind": "bound",
+      "value": 0.4779995004983399,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "points, DIGITISED Fig. 5, 22 markers"
+    },
+    "c3_minutes": {
+      "kind": "bound",
+      "value": 7.368403787860662,
+      "min": 6.5,
+      "max": 7.5,
+      "basis": "chosen",
+      "note": "within 0.5 min of the printed 7"
+    },
+    "c3_coke": {
+      "kind": "bound",
+      "value": 8.291329319259855,
+      "min": 8.05,
+      "max": 8.35,
+      "basis": "chosen",
+      "note": "within 0.15 wt% of the printed 8.2"
+    },
+    "d1_fig6_rms": {
+      "kind": "value",
+      "value": 0.9480779534119195,
+      "rtol": 1e-05
+    },
+    "d1_fig8_rms": {
+      "kind": "value",
+      "value": 1.0448378034897783,
+      "rtol": 1e-05
+    },
+    "c4_ratio_min": {
+      "kind": "bound",
+      "value": 1.2639245318587178,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "coke leaving over made, Eq. 38, five times"
+    },
+    "c4_ratio_max": {
+      "kind": "value",
+      "value": 2.482167248507856,
+      "rtol": 1e-05
+    },
+    "c4_ratio_30": {
+      "kind": "value",
+      "value": 2.2035409273577247,
+      "rtol": 1e-05
+    },
+    "c5_gap_max": {
+      "kind": "bound",
+      "value": 0.002071792034023301,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "averaged bed; the rest is coke from propene"
+    },
+    "c6_gap_max": {
+      "kind": "bound",
+      "value": 5.551115123125783e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "exponential integral against quadrature"
+    },
+    "c6_ratio_30": {
+      "kind": "value",
+      "value": 2.207367527196671,
+      "rtol": 1e-05
+    },
+    "c7_rms": {
+      "kind": "bound",
+      "value": 0.5169485752161292,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "points, four gains of DIGITISED Fig. 8"
+    },
+    "c23_formula": {
+      "kind": "bound",
+      "value": 0.1772150222244273,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "Eq. 38 with four constants freed, 20 DIGITISED values"
+    },
+    "c23_rival": {
+      "kind": "bound",
+      "value": 1.075611270076677,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "best other reading, 20 values"
+    },
+    "c23_formula_locus": {
+      "kind": "bound",
+      "value": 0.04544120504171439,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "the same without times, 10 values"
+    },
+    "c23_rival_locus": {
+      "kind": "bound",
+      "value": 0.40649858500854125,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "best other reading, 10 values"
+    },
+    "d2_counted_high": {
+      "kind": "bound",
+      "value": -0.08519961584964397,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "bed coke of the beds that count both stages minus one stage, wt%"
+    },
+    "d2_shift_low": {
+      "kind": "bound",
+      "value": 0.40700000000000003,
+      "min": 0.3,
+      "basis": "chosen",
+      "structural": true,
+      "note": "DIGITISED Fig. 8 only: no model input can move it"
+    },
+    "c9_min": {
+      "kind": "bound",
+      "value": 0.18984094521276518,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "older first, smallest gain at five times"
+    },
+    "c9_max": {
+      "kind": "bound",
+      "value": 0.8825091816719066,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "older first, largest gain at five times"
+    },
+    "c9_peak": {
+      "kind": "bound",
+      "value": 0.8826376253661934,
+      "min": 0.0,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "bounded maximum, 1 to 60 min"
+    },
+    "c9_peak_min": {
+      "kind": "value",
+      "value": 31.363755606172663,
+      "rtol": 0.001
+    },
+    "c9_gain_30": {
+      "kind": "value",
+      "value": 0.8825091816719066,
+      "rtol": 1e-05
+    },
+    "c9_formula_30": {
+      "kind": "value",
+      "value": 5.993696764462442,
+      "rtol": 1e-05
+    },
+    "c10_co_max": {
+      "kind": "bound",
+      "value": -0.22864650806034348,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "fresh first, largest gain at five times"
+    },
+    "c10_split_max": {
+      "kind": "bound",
+      "value": -0.5264900580572345,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "gas split, largest"
+    },
+    "c10_averaged_max": {
+      "kind": "bound",
+      "value": -0.12026386732348726,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "averaged bed, largest"
+    },
+    "scan_loss": {
+      "kind": "bound",
+      "value": -0.12026386732348726,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "the three together, 25 times from 1 to 60 min"
+    },
+    "c11_min": {
+      "kind": "bound",
+      "value": 0.18451935459893332,
+      "min": 0.18,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "share of catalyst saved, smallest at five times"
+    },
+    "c11_max": {
+      "kind": "bound",
+      "value": 0.2440471710297275,
+      "min": 0.18,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "largest at five times"
+    },
+    "c11_peak": {
+      "kind": "bound",
+      "value": 0.24408857721028654,
+      "min": 0.18,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "bounded maximum, 1 to 60 min"
+    },
+    "c11_saved_30": {
+      "kind": "value",
+      "value": 0.2440471710297275,
+      "rtol": 1e-05
+    },
+    "closed_balance": {
+      "kind": "bound",
+      "value": 2.6201263381153694e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "coke leaving over made minus 1, dose route, three paths"
+    },
+    "c12_size": {
+      "kind": "bound",
+      "value": 3.1007124721649006,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "30 min, equal catalyst"
+    },
+    "c12_bed_coke": {
+      "kind": "bound",
+      "value": 2.1253145812006196,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "30 min, equal mean coke"
+    },
+    "c12_leaving_coke": {
+      "kind": "bound",
+      "value": -2.835395866073604,
+      "max": -2.0,
+      "basis": "chosen",
+      "note": "30 min, equal coke of the leaving catalyst"
+    },
+    "c12_counter_low": {
+      "kind": "value",
+      "value": 1.754673724366917,
+      "rtol": 1e-05
+    },
+    "c12_counter_top": {
+      "kind": "value",
+      "value": 2.1492468445300474,
+      "rtol": 1e-05
+    },
+    "c12_formula_low": {
+      "kind": "value",
+      "value": 0.8864743892252918,
+      "rtol": 1e-05
+    },
+    "c12_formula_high": {
+      "kind": "value",
+      "value": 5.563388189364119,
+      "rtol": 1e-05
+    },
+    "c12_split_low": {
+      "kind": "bound",
+      "value": 0.5986881317974309,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "gas split gains at equal coke, seven contents"
+    },
+    "c12_co_high": {
+      "kind": "bound",
+      "value": -0.06371738045810815,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "fresh first loses at equal coke, seven contents"
+    },
+    "c12_cross": {
+      "kind": "value",
+      "value": 7.387224185008596,
+      "rtol": 1e-05
+    },
+    "c14_low": {
+      "kind": "bound",
+      "value": 1.9925297701140336,
+      "min": 1.95,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "lowest order, successive differences, 100 to 800"
+    },
+    "c14_high": {
+      "kind": "bound",
+      "value": 2.068962569837956,
+      "min": 1.95,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "highest order, the same"
+    },
+    "c15_ethene": {
+      "kind": "bound",
+      "value": 3.6476542686347813e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "population balance against dose route, 15 beds"
+    },
+    "c15_tau": {
+      "kind": "bound",
+      "value": 1.5160253621804287e-05,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "the same, tau*"
+    },
+    "c16_coke": {
+      "kind": "bound",
+      "value": 1.4432899320127035e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "coke out = coke made, every grid"
+    },
+    "c16_ch2": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "sum of w = 1; every reaction column sums to 0"
+    },
+    "c19_roots": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of zero gain between 50 and 99.99 % conversion, 30 min"
+    },
+    "c19_all_single": {
+      "kind": "exact",
+      "value": 1,
+      "note": "1: exactly one crossing at each of the five times"
+    },
+    "c19_conversion": {
+      "kind": "bound",
+      "value": 0.9469017630228724,
+      "min": 0.94,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "30 min"
+    },
+    "c19_highest": {
+      "kind": "value",
+      "value": 0.9748444811746334,
+      "rtol": 1e-05
+    },
+    "c21_leaving_ratio": {
+      "kind": "bound",
+      "value": 0.05877736838505917,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "share below 5 wt%, leaving over one stage, 30 min"
+    },
+    "c21_bed_ratio": {
+      "kind": "bound",
+      "value": 1.4384048935436573,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same in the bed over the larger of the two single stages"
+    },
+    "c21_bed": {
+      "kind": "value",
+      "value": 0.08818579673479618,
+      "rtol": 1e-05
+    },
+    "c21_leaving": {
+      "kind": "value",
+      "value": 0.0027715296728381134,
+      "rtol": 1e-05
+    },
+    "c21_one": {
+      "kind": "value",
+      "value": 0.04715300716904193,
+      "rtol": 1e-05
+    },
+    "c21_one_coke": {
+      "kind": "value",
+      "value": 0.061308048332303335,
+      "rtol": 1e-05
+    },
+    "c22_min": {
+      "kind": "bound",
+      "value": 0.6510952533352281,
+      "min": 0.5,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "older first, equal time, four sets, 5 to 60 min, smallest"
+    },
+    "c22_max": {
+      "kind": "bound",
+      "value": 1.3579762401574413,
+      "min": 0.5,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c22_ratio": {
+      "kind": "bound",
+      "value": 0.20717599619580426,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "the same over the gain of Eq. 38, largest"
+    },
+    "c22_balance": {
+      "kind": "bound",
+      "value": 8.970602038971265e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "coke balance of the closed bed, all sets"
+    },
+    "r1_conv90": {
+      "kind": "value",
+      "value": -0.3033790381847439,
+      "rtol": 1e-05
+    },
+    "r1_conv90_coke": {
+      "kind": "value",
+      "value": 0.8184703854088369,
+      "rtol": 1e-05
+    },
+    "r2_pressure": {
+      "kind": "value",
+      "value": 1.2051565382692786,
+      "rtol": 1e-05
+    },
+    "r3_small_first": {
+      "kind": "bound",
+      "value": 0.08956955366340935,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "fresh first, first stage 0.5 and 1 %, 30 and 60 min"
+    },
+    "r4_three_30": {
+      "kind": "value",
+      "value": 1.1579990070971604,
+      "rtol": 0.001
+    },
+    "r4_three_1": {
+      "kind": "bound",
+      "value": -0.0008025848430222027,
+      "min": -0.05,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "three stages, older first, 1 min"
+    }
+  },
+  "quoted": {
+    "c9_gain_30": [
+      "0.9"
+    ],
+    "c9_formula_30": [
+      "6.0"
+    ],
+    "c12_cross": [
+      "7.39"
+    ],
+    "c11_saved_30": [
+      "24 %"
+    ],
+    "k1_activity": [
+      "8.9"
+    ],
+    "c4_ratio_30": [
+      "above 2.2"
+    ],
+    "c12_counter_top": [
+      "2.1"
+    ],
+    "c12_counter_low": [
+      "1.75"
+    ],
+    "c12_formula_low": [
+      "0.89"
+    ],
+    "c12_formula_high": [
+      "5.56"
+    ]
+  },
+  "breaks": {
+    "c1_rms_060": [
+      "secondary rates with mole fractions of the lumps",
+      "one deactivation constant 0.23 for all reactions"
+    ],
+    "c1_rms_0625": [
+      "secondary rates with mole fractions of the lumps",
+      "one deactivation constant 0.23 for all reactions"
+    ],
+    "k1_activity": [
+      "one deactivation constant 0.23 for all reactions"
+    ],
+    "c2_rms": [
+      "P* = 1.4 bar in the reactors",
+      "coke left out of the selectivity basis"
+    ],
+    "c3_minutes": [
+      "P* = 1.4 bar in the reactors",
+      "factor 1 instead of 14/32 in the coke balance"
+    ],
+    "c3_coke": [
+      "P* = 1.4 bar in the reactors"
+    ],
+    "d1_fig6_rms": [
+      "P* = 1.4 bar in the reactors"
+    ],
+    "d1_fig8_rms": [
+      "P* = 1.4 bar in the reactors"
+    ],
+    "d2_counted_high": [
+      "Eq. 38 in the place of the averaged bed"
+    ],
+    "c9_min": [
+      "gas path reversed in both two-stage beds",
+      "conversion 90 %"
+    ],
+    "c9_max": [
+      "P* = 1.4 bar in the reactors",
+      "Eq. 38 in the place of the closed bed"
+    ],
+    "c9_gain_30": [
+      "P* = 1.4 bar in the reactors",
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "c9_formula_30": [
+      "P* = 1.4 bar in the reactors",
+      "both stages averaged in the place of Eq. 38",
+      "conversion 90 %"
+    ],
+    "c10_co_max": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "c10_split_max": [
+      "gas split taken as older catalyst first"
+    ],
+    "c10_averaged_max": [
+      "Eq. 38 in the place of the averaged bed"
+    ],
+    "c11_min": [
+      "P* = 1.4 bar in the reactors",
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "c11_max": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "c11_saved_30": [
+      "P* = 1.4 bar in the reactors",
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "closed_balance": [
+      "Eq. 38 in the place of the closed bed"
+    ],
+    "c12_counter_low": [
+      "P* = 1.4 bar in the reactors",
+      "gas path reversed in both two-stage beds"
+    ],
+    "c12_counter_top": [
+      "P* = 1.4 bar in the reactors",
+      "gas path reversed in both two-stage beds"
+    ],
+    "c12_formula_low": [
+      "P* = 1.4 bar in the reactors",
+      "both stages averaged in the place of Eq. 38"
+    ],
+    "c12_formula_high": [
+      "P* = 1.4 bar in the reactors",
+      "both stages averaged in the place of Eq. 38"
+    ],
+    "c12_split_low": [
+      "fresh catalyst first taken for the split bed"
+    ],
+    "c12_co_high": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "c12_cross": [
+      "P* = 1.4 bar in the reactors"
+    ],
+    "c4_ratio_min": [
+      "both stages averaged in the place of Eq. 38"
+    ],
+    "c4_ratio_max": [
+      "factor 1 instead of 14/32 in the coke balance",
+      "both stages averaged in the place of Eq. 38"
+    ],
+    "c4_ratio_30": [
+      "factor 1 instead of 14/32 in the coke balance",
+      "both stages averaged in the place of Eq. 38"
+    ],
+    "c5_gap_max": [
+      "Eq. 38 in the place of the averaged bed"
+    ],
+    "c6_gap_max": [
+      "total time taken as time per stage in the closed form"
+    ],
+    "c6_ratio_30": [
+      "factor 1 instead of 14/32 in the coke balance",
+      "total time taken as time per stage in the closed form"
+    ],
+    "c7_rms": [
+      "both stages averaged in the place of Eq. 38"
+    ],
+    "c9_peak": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "c9_peak_min": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "scan_loss": [
+      "Eq. 38 in the place of the averaged bed",
+      "gas path reversed in both two-stage beds",
+      "gas split taken as older catalyst first"
+    ],
+    "c11_peak": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 90 %"
+    ],
+    "c23_formula": [
+      "best other reading and Eq. 38 exchanged in the refits"
+    ],
+    "c23_rival": [
+      "best other reading and Eq. 38 exchanged in the refits"
+    ],
+    "c23_formula_locus": [
+      "best other reading and Eq. 38 exchanged in the refits"
+    ],
+    "c23_rival_locus": [
+      "best other reading and Eq. 38 exchanged in the refits"
+    ],
+    "c12_size": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "c12_bed_coke": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "c12_leaving_coke": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed"
+    ],
+    "c21_leaving_ratio": [
+      "gas path reversed in both two-stage beds",
+      "stage 1 taken for the leaving catalyst"
+    ],
+    "c21_bed_ratio": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "c21_bed": [
+      "gas path reversed in both two-stage beds",
+      "conversion 95 %"
+    ],
+    "c21_leaving": [
+      "gas path reversed in both two-stage beds",
+      "conversion 95 %",
+      "stage 1 taken for the leaving catalyst"
+    ],
+    "c21_one": [
+      "conversion 95 %"
+    ],
+    "c21_one_coke": [
+      "gas path reversed in both two-stage beds",
+      "conversion 95 %"
+    ],
+    "c22_min": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 95 %"
+    ],
+    "c22_max": [
+      "gas path reversed in both two-stage beds",
+      "Eq. 38 in the place of the closed bed",
+      "conversion 95 %"
+    ],
+    "c22_ratio": [
+      "Eq. 38 in the place of the closed bed"
+    ],
+    "c22_balance": [
+      "Eq. 38 in the place of the closed bed"
+    ],
+    "r1_conv90": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "r1_conv90_coke": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "r2_pressure": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "r4_three_30": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "r4_three_1": [
+      "gas path reversed in both two-stage beds"
+    ],
+    "c19_roots": [
+      "Eq. 38 in the place of the closed bed"
+    ],
+    "c19_all_single": [
+      "Eq. 38 in the place of the closed bed",
+      "fresh catalyst first in the search for the crossing"
+    ],
+    "r3_small_first": [
+      "first stage of 20 and 50 % where 0.5 and 1 % are meant"
+    ],
+    "c19_conversion": [
+      "P* = 0.6 bar in the reactors",
+      "fresh catalyst first in the search for the crossing"
+    ],
+    "c19_highest": [
+      "P* = 0.6 bar in the reactors",
+      "fresh catalyst first in the search for the crossing"
+    ],
+    "c14_low": [
+      "first-order upwind"
+    ],
+    "c14_high": [
+      "first-order upwind"
+    ],
+    "c15_ethene": [
+      "first-order upwind",
+      "factor 14/32 raised by 0.1 % in the population balance only"
+    ],
+    "c15_tau": [
+      "first-order upwind",
+      "factor 14/32 raised by 0.1 % in the population balance only"
+    ],
+    "c16_coke": [
+      "coking average from cell sums"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}
