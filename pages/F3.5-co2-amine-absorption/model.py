@@ -319,7 +319,7 @@ class Film:
         """Steady film by Newton, continued along a ladder of ``k_inst``.
 
         The instantaneous equilibria are stiff at ``k_inst = 1e7`` 1/s: from the
-        flat bulk start Newton does not reach that solution directly, so each
+        flat bulk start Newton does not always reach that solution directly, so each
         rung starts from the converged profile of the one below. The page
         measures that a further decade moves ``E`` far below its tolerance.
 

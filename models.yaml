@@ -6457,12 +6457,14 @@ models:
     title: "CO2 absorption into amine-promoted carbonate solutions"
     description: >
       Seven species, two kinetic reactions and two acid-base equilibria in a
-      stagnant film: the rigorous reversible-network model that settled the
-      shuttle-versus-homogeneous-catalysis debate for amine-promoted hot
-      potash, reproduced against the paper's Table 2 and desorption result -
-      including a one-scalar reconstruction, from the paper's own numbers, of
-      the equilibrium constant its code must have used, with the evidence
-      against that reconstruction reported alongside the evidence for it.
+      stagnant film: the rigorous reversible-network model behind the argument
+      that shuttle and homogeneous catalysis both oversimplify the promotion of
+      hot potash by amines, reproduced against the paper's Table 2 and
+      desorption result. The printed constants give enhancement factors that
+      are too high; a one-scalar reconstruction, from the paper's own numbers,
+      of K3 = Kw/Kc2 removes most of the difference. The promotion factors of
+      Table 2 prefer the scalar on Kc2 and the desorption case prefers it on
+      Kw, so its place inside K3 stays open.
     section: F
     status: published
     tier: T1

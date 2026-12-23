@@ -14,13 +14,13 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 290
+runtime_seconds: 314
 datasets:
   - bosch1989-table1-parameters.csv
   - bosch1989-table2-results.csv
 
 validation:
-  - "PSEUDO-FIRST-ORDER LIMIT: the film against the closed form E = Ha(cosh Ha - cb/ci)/(sinh Ha (1 - cb/ci)) over a Hatta sweep, at most 1e-4 <!-- claim: pfo_max_rel_err --> relative; grid doubling moves E of the stiffest case by at most 1e-4 <!-- claim: grid_delta --> and a further decade of k_inst by at most 1e-4 <!-- claim: kinst_delta -->."
+  - "PSEUDO-FIRST-ORDER LIMIT: the film against the closed form E = Ha(cosh Ha - cb/ci)/(sinh Ha (1 - cb/ci)) over a Hatta sweep, at most 1e-4 <!-- claim: pfo_max_rel_err --> relative; grid doubling moves E of the stiffest case by at most 1e-4 <!-- claim: grid_delta --> and a further decade of k_inst by at most 1e-4 <!-- claim: kinst_delta -->, and E of all eight cases with amine by at most 1e-3 <!-- claim: kinst_delta_promoted_max -->."
   - "VAN KREVELEN-HOFTIJZER, an external approximation, within at most 1e-3 <!-- claim: vkh_dev --> at the DEA Hatta number, nothing tuned to it."
   - "PENETRATION INSTEAD OF FILM: the same network as a Higbie penetration model, backward Euler with newton per step, gives E larger by up to 11.3% <!-- claim: pen_vs_film_max --> at n_t = 640; time orders between 0.9 and 1.1 <!-- claim: pen_time_order --> on the ladder 160 to 1280, Richardson limit 11.57% <!-- claim: pen_vs_film_max_richardson -->."
   - "CONSISTENCY CHECKS, true by construction: physical absorption E = 1 to at most 1e-9 <!-- claim: physical_E1 -->; a dimensionless assembly sharing grid and operators, at most 1e-6 <!-- claim: second_order_cross -->; carbon-flux uniformity at most 1e-8 <!-- claim: carbon_flux_closure -->, testing the stoichiometry matrix; electroneutrality at most 1e-9 <!-- claim: electroneutrality -->, testing the equal ion diffusivities."
@@ -37,8 +37,8 @@ adds: >
   s = 1.4585 <!-- claim: k3_scale_fitted -->, fitted to the paper's own c_b
   identity, reproduces the unpromoted fluxes within
   3.8% <!-- claim: Ju_maxdev_reconstructed -->. It is a reconstruction, not a
-  closure: the Kc2-versus-Kw split is undetermined and the paper's two
-  out-of-sample numbers prefer the printed constants.
+  closure: the promotion factors of Table 2 prefer Kc2 and the desorption case
+  prefers Kw, so the place inside K3 stays open.
 
 agreement: >
   Deviation is (model - paper)/paper throughout. With Table 1 exactly as
@@ -49,10 +49,11 @@ agreement: >
   promoted E within 7.6% <!-- claim: E_promoted_maxdev_reconstructed --> and the
   eight promotion factors within 5.6% <!-- claim: F_maxdev_reconstructed -->.
   The unpromoted E agree to 0.6% <!-- claim: Eu_maxdev_reconstructed -->, a
-  flattered number: the fitted cb sits in E's denominator. ADVERSE: the
+  flattered number: the fitted cb sits in E's denominator. The
   desorption promotion factor misses by
   -2.3% <!-- claim: desorption_F_dev_printed_constants --> with the printed
-  constants against -12.0% <!-- claim: desorption_F_dev --> reconstructed.
+  constants, -12.0% <!-- claim: desorption_F_dev --> with the scalar on Kc2 and
+  -4.8% <!-- claim: desorption_F_dev_Kw --> with the same scalar on Kw.
 
 caveats: >
   Provenance tier 6: the comparison targets are the authors' own numerics; the
@@ -65,6 +66,7 @@ caveats: >
   determined here. Figures 2 and 3 are labelled with twice the loading whose
   composition they plot; this page follows Table 2 and Figure 4. All figure
   readings are a cross-check pending maintainer visual review; no CSV is
-  shipped and nothing on the page depends on them. H3O+ is eliminated
+  shipped. The fit does not use them; the scalar from the figures, the loading
+  of Figures 2 and 3 and the bulk CO2 of Figure 4 rest on them. H3O+ is eliminated
   analytically and the instantaneous equilibria are imposed as fast kinetics,
   continued in k_inst.
