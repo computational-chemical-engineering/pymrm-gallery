@@ -86,7 +86,7 @@ predicts eta to 0.030 <!-- claim: aris_bischoff_combined_cyl_n2_max_abs -->
 absolute (4.4 % <!-- claim: aris_bischoff_combined_cyl_n2_max_rel --> relative);
 reading Figure 1's slab curve costs
 0.099 <!-- claim: slab_curve_estimate_cyl_n2_max_abs -->
-(17.8 % <!-- claim: slab_curve_estimate_cyl_n2_max_rel --> relative, the B1.2 shape band);
+(17.8 % <!-- claim: slab_curve_estimate_cyl_n2_max_rel --> relative), mostly the effect of shape;
 Pan & Zhu's 1998 "arbitrary kinetics, < 1.5%" polynomial misses by
 0.090 <!-- claim: pan_zhu_n2_out_of_sample_max_abs -->,
 6 <!-- claim: pan_zhu_n2_over_claimed_bound --> times its claimed bound. The

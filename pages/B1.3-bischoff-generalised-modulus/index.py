@@ -1340,7 +1340,7 @@ print(f"  slab Fig.-1 curve at m(v_p/s_x) (shape ignored):    {DEV_BI:.3f} at ph
 print(f"  cylinder 1st-order curve at equal m (Aris+Bischoff): {DEV_AB:.3f} at phi = {PHI_AB:.2f} "
       f"({REL_AB:.1%} relative at its own maximum)")
 print(f"first order, against the exact series: the slab reading errs {BI1:.3f} at phi = "
-      f"{PHI_BI1:.2f} (the B1.2 shape band), Pan & Zhu {PZ1:.4f} at phi = {PHI_PZ1:.2f} "
+      f"{PHI_BI1:.2f} (inside the B1.2 shape band), Pan & Zhu {PZ1:.4f} at phi = {PHI_PZ1:.2f} "
       f"(their tested case)")
 print(f"Pan & Zhu's matched coefficients at Q1 = 2, Q2 = sqrt(2/3): q1 = {Q_N2[0]:.2f}, "
       f"q2 = {Q_N2[1]:.2f}, q3 = {Q_N2[2]:.2f}")
@@ -1374,7 +1374,7 @@ display(Markdown(
     f"$Q_1 = 2$ puts large coefficients of opposite sign ($q_2 = {Q_N2[1]:.2f}$, "
     f"$q_3 = {Q_N2[2]:.2f}$) between them. **Reading Bischoff's Figure 1 literally errs "
     f"on the shape**: the slab curve at $m(v_p/s_x)$ errs by up to {DEV_BI:.3f} "
-    f"({REL_BI:.1%} relative) for $n = 2$, more than the polynomial, and {BI1:.3f} for first order, which is the shape band `B1.2` measured, "
+    f"({REL_BI:.1%} relative) for $n = 2$, more than the polynomial, and {BI1:.3f} for first order, inside the band that `B1.2` measured over fourteen shapes, "
     f"not a kinetics error. **The shape's own first-order curve read at Bischoff's "
     f"generalised modulus, a combination of Aris's and Bischoff's ideas, does best at second "
     f"order**: {DEV_AB:.3f} absolute, {REL_AB:.1%} relative, with no fitted constant. "
@@ -2054,7 +2054,7 @@ display(Markdown(
     f"{std_asymptote(KEYS_15):.1%} for orders one-half to three. On the second-order "
     f"finite cylinder the shape's first-order curve at the generalised modulus is within "
     f"{DEV_AB:.3f} absolute ({REL_AB:.1%} relative); the slab curve misses by up to "
-    f"{DEV_BI:.3f}, the shape band `B1.2` measured; Pan & Zhu's eq. (32) by {DEV_PZ:.3f}, "
+    f"{DEV_BI:.3f}, mostly the effect of shape; Pan & Zhu's eq. (32) by {DEV_PZ:.3f}, "
     f"{DEV_PZ / 0.015:.0f} times their claimed bound. For the six adsorption rate laws of the table (zeta* = 0.01 to 10) on the same "
     f"cylinder the first-order curve errs by up to {AUD['ab_lhhw']:.3f} and the polynomial by "
     f"up to {AUD['pz_lhhw']:.3f}."))

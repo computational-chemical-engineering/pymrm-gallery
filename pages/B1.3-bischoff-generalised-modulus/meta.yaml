@@ -98,7 +98,7 @@ adds: >
   second-order kinetics, the shape's own first-order curve read at the
   generalised modulus (the Aris + Bischoff combination) predicts the 2-D
   pymrm solution to 0.030 absolute (4.4% relative), reading Figure 1's slab
-  curve costs 0.099 (17.8% relative, the B1.2 shape band), and Pan & Zhu's 1998
+  curve costs 0.099 (17.8% relative), mostly the effect of shape, and Pan & Zhu's 1998
   "arbitrary kinetics, < 1.5%" polynomial misses by 0.090, six times its claimed
   bound. For the six adsorption rate laws tried (zeta* = 0.01 to 10) and for
   orders one-half and three-quarters the ranking of the first and the last
