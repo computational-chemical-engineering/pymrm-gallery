@@ -1041,7 +1041,7 @@ HELD = {}
 for TC in (50, 70, 90):
     HELD[TC] = [concave_from((TC, 0.0258), h) for h in ("initiator", "monomer")]
     print(f"{TC:4d} {CONCAVE[(TC, 0.0258)]['x_up_from']:11.5f} "
-          + " ".join(f"{'from 0.02 on' if v is None else format(v, '.5f'):>14}"
+          + " ".join(f"{'from 0.02 on' if v is None else format(v, '.4f'):>14}"
                      for v in HELD[TC]))
 print("  -> monomer consumption, the cause the paper names for a switched curve, makes most of it; initiator"
       "\n     decay adds a smaller part, largest at 90 degC.")
@@ -1721,8 +1721,8 @@ METRICS = {
     # --- the switch
     "concave_up_50C": CONCAVE_50,
     "concave_up_lower_x_max": CONCAVE_LOW_MAX,
-    "concave_up_90C_initiator_held": HELD[90][0],
-    "concave_up_90C_monomer_held": HELD[90][1],
+    "concave_up_90C_initiator_held": round(HELD[90][0], 4),   # the crossing is resolved to about 1e-5
+    "concave_up_90C_monomer_held": round(HELD[90][1], 4),
     "concave_onset_margin_min": CONCAVE_ONSET_MARGIN,
     "switch_d2x_max_pre": SWITCH_D2_MAX_PRE,
     "switch_d2x_max_pre_90C": SWITCH90_D2_MAX_PRE,

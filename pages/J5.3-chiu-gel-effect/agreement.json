@@ -190,12 +190,12 @@
     },
     "concave_up_90C_initiator_held": {
       "kind": "value",
-      "value": 0.26067504096976163,
+      "value": 0.2607,
       "rtol": 0.05
     },
     "concave_up_90C_monomer_held": {
       "kind": "value",
-      "value": 0.03747556546856618,
+      "value": 0.0375,
       "rtol": 0.05
     },
     "concave_onset_margin_min": {
