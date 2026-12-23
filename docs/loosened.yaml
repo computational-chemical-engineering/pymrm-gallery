@@ -1587,3 +1587,91 @@
   metric: R3_T_K_outside_gt4
   date: 2026-12-23
   reason: "a count of Fig. 3 readings outside the reading error; at the duty of the new axis reading it is 10 (was 13), and the rows 'eps_B = 0.40' and 'zones split at 2 m instead of 4 m' no longer change it; the rows 'Fig. 3's conversion axis read as x' and 'activity 1.225 in the base tube' do"
+- page: G1.8
+  metric: slope_model_fitted
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_figure_mean
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_figure_min
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_figure_max
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_gap
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_gap_e2e_pct
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_gap_lo_over_abscissa_calibrations
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: retrace_rescale_gap
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_gap_lo_e2e_pct
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_gap_hi_over_abscissa_calibrations
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: slope_gap_hi_e2e_pct
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: model_straightline_fit_rms_decades
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: figure_gap_drift_over_window_decades
+  date: 2026-12-23
+  reason: "the comparison of log-log slopes rested on straight lines fitted to bent curves and read on rectangular axes while the printed grid is rotated in the scan; the slopes are not used, so the slope section, its claims and break rows are removed (audit W1)"
+- page: G1.8
+  metric: chi_dev_shifted_worst_2to30
+  date: 2026-12-23
+  reason: "the deviation was read away from phi = 10 along the fitted straight lines, whose slopes are not used; the comparison with the figure is at phi = 10 only (audit W1)"
+- page: G1.8
+  metric: chi_dev_shifted_worst_2to30_printed_Lm_only
+  date: 2026-12-23
+  reason: "the deviation was read away from phi = 10 along the fitted straight lines, whose slopes are not used; the comparison with the figure is at phi = 10 only (audit W1)"
+- page: G1.8
+  metric: chi_dev_printed_worst_2to30
+  date: 2026-12-23
+  reason: "the deviation was read away from phi = 10 along the fitted straight lines, whose slopes are not used; the comparison with the figure is at phi = 10 only (audit W1)"
+- page: G1.8
+  metric: curve4_dev_worst_at_reconstructed_Lm
+  date: 2026-12-23
+  reason: "the deviation was read away from phi = 10 along the fitted straight lines, whose slopes are not used; the comparison with the figure is at phi = 10 only (audit W1)"
+- page: G1.8
+  metric: chi_top_curve_at_phi_max
+  date: 2026-12-23
+  reason: "the deviation was read away from phi = 10 along the fitted straight lines, whose slopes are not used; the comparison with the figure is at phi = 10 only (audit W1)"
+- page: G1.8
+  metric: dlogg_forced_shifted_worst_rel_err
+  date: 2026-12-23
+  reason: "part of the argument that no reparameterisation can keep the printed legend, which is false (the f_e values of ALT B do it); replaced by the comparison with the printed f_e column (audit W2)"
+- page: G1.8
+  metric: altb_powerlaw_miss_curve2_pct
+  date: 2026-12-23
+  reason: "part of the argument that no reparameterisation can keep the printed legend, which is false (the f_e values of ALT B do it); replaced by the comparison with the printed f_e column (audit W2)"
+- page: G1.8
+  metric: altb_powerlaw_miss_curve3_pct
+  date: 2026-12-23
+  reason: "part of the argument that no reparameterisation can keep the printed legend, which is false (the f_e values of ALT B do it); replaced by the comparison with the printed f_e column (audit W2)"
+- page: G1.8
+  metric: altb_best_powerlaw_worst_miss
+  date: 2026-12-23
+  reason: "part of the argument that no reparameterisation can keep the printed legend, which is false (the f_e values of ALT B do it); replaced by the comparison with the printed f_e column (audit W2)"
