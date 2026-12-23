@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -944,19 +944,19 @@
   "quoted": {},
   "breaks": {
     "c15_spread": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "Fig. 14 compared with the FB line"
     ],
     "c15_lo": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "Sc 0.9 instead of 0.75 (sensitivity)",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "Fig. 14 compared with the FB line"
     ],
     "c15_hi": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "Sc 0.9 instead of 0.75 (sensitivity)",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
@@ -967,17 +967,17 @@
       "foam friction doubled (changed input)"
     ],
     "n1_share_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "n1_share_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "inlet concentration set to the feed, pymrm route only"
     ],
     "n2_V_min": [
       "bed friction without (1 - eps)/eps^3"
     ],
     "n3_mean": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "n4_N_ratio": [
       "bed friction without (1 - eps)/eps^3",
@@ -986,27 +986,27 @@
       "inlet concentration set to the feed, pymrm route only"
     ],
     "foams_share_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "foams_share_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "back_above_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower"
     ],
     "back_above_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
     "back_all_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
     "back_all_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
@@ -1014,31 +1014,31 @@
       "measured Sh 10 % lower"
     ],
     "V_T2_10": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "V_T2_20": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "V_T2_30": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "V_T2_50": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "V_T2_76": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
@@ -1284,14 +1284,14 @@
       "inlet concentration set to the feed, pymrm route only"
     ],
     "share_low": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "share_high": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "stagnant dispersion term 0.28 instead of 20 (sensitivity)",
@@ -1301,13 +1301,13 @@
       "inlet concentration set to the feed, pymrm route only"
     ],
     "scan_T2_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "scan_T2_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
@@ -1327,14 +1327,14 @@
       "foam friction doubled (changed input)"
     ],
     "scan_share_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "scan_share_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "stagnant dispersion term 0.28 instead of 20 (sensitivity)",
@@ -1343,13 +1343,13 @@
       "foam friction doubled (changed input)"
     ],
     "front_T2_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "front_T2_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
@@ -1376,14 +1376,14 @@
       "foam friction doubled (changed input)"
     ],
     "depth_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "Sc 0.9 instead of 0.75 (sensitivity)",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "bed_re_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
@@ -1417,33 +1417,33 @@
       "foam friction doubled (changed input)"
     ],
     "pair_share_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "Sc 0.9 instead of 0.75 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "pair_share_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "Sc 0.9 instead of 0.75 (sensitivity)",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "corner_rest_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3"
     ],
     "corner_rest_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "stagnant dispersion term 40 in the corner scan (changed input)"
     ],
     "corner_low_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "stagnant dispersion term 40 in the corner scan (changed input)"
     ],
     "corner_low_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "stagnant dispersion term 40 in the corner scan (changed input)"
     ],
@@ -1451,13 +1451,13 @@
       "bed friction without (1 - eps)/eps^3"
     ],
     "idx_sameRe_T2_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "idx_sameRe_T2_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
@@ -1489,11 +1489,11 @@
       "foam friction doubled (changed input)"
     ],
     "n3_ratio_mean": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower"
     ],
     "n3_least": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower"
     ],
     "mean_FB": [
@@ -1509,7 +1509,7 @@
       "measured Sh 10 % lower"
     ],
     "rms_T2": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower"
     ],
     "rms_FB": [
@@ -1525,23 +1525,23 @@
       "measured Sh 10 % lower"
     ],
     "back_mean_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
     "back_mean_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
     "conv_low": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "conv_high": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "conv_switch": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "foams_V_min": [
       "bed friction without (1 - eps)/eps^3",
@@ -1570,7 +1570,7 @@
       "foam friction doubled (changed input)"
     ],
     "foams_ratio_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1578,14 +1578,14 @@
       "foam friction doubled (changed input)"
     ],
     "foams_ratio_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "bed void fraction 0.37 instead of 0.40 (sensitivity)",
       "foam friction doubled (changed input)"
     ],
     "share10_A": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1593,7 +1593,7 @@
       "foam friction doubled (changed input)"
     ],
     "share10_B": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1601,7 +1601,7 @@
       "foam friction doubled (changed input)"
     ],
     "share10_C": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1609,7 +1609,7 @@
       "foam friction doubled (changed input)"
     ],
     "share10_D": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1617,7 +1617,7 @@
       "foam friction doubled (changed input)"
     ],
     "share10_E": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1625,7 +1625,7 @@
       "foam friction doubled (changed input)"
     ],
     "share10_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1633,7 +1633,7 @@
       "foam friction doubled (changed input)"
     ],
     "share10_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "bed friction without (1 - eps)/eps^3",
       "no dispersion in the WF bed",
       "Sc 0.9 instead of 0.75 (sensitivity)",
@@ -1678,12 +1678,12 @@
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
     "back_low_min": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
     "back_low_max": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower",
       "plug-flow reading with beds of 0.2 and 40 particles (changed input)"
     ],
@@ -1693,16 +1693,16 @@
       "foam friction doubled (changed input)"
     ],
     "conv_dev_lo": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "conv_dev_hi": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "conv_dev_switch": [
-      "Table 2's bed Re read on the area, G/(SV mu)"
+      "Table 2's bed Re and Sh read on the area, 1/SV"
     ],
     "n3_above": [
-      "Table 2's bed Re read on the area, G/(SV mu)",
+      "Table 2's bed Re and Sh read on the area, 1/SV",
       "measured Sh 10 % lower"
     ],
     "equal_dp_min": [
