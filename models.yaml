@@ -4861,7 +4861,11 @@ models:
       constants) put back against the paper's own adiabatic bench-reactor
       simulations (Figs. 5 to 7) and its Klier comparison (Fig. 8), with pymrm
       solving the plug-flow reactors and the printed statistics rechecked from
-      their own digits.
+      their own digits. The plateaus of Figs. 5 to 7, which are adiabatic equilibria,
+      are reproduced with heats, heat capacities and an inert gas that the paper
+      does not give, apart from the temperatures of Fig. 7a; over part of its
+      range of CO2 in the feed the curve of Fig. 8 lies above the equilibrium of
+      the paper's own constants at its stated condition.
     section: C
     status: published
     tier: T1
@@ -4884,7 +4888,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation

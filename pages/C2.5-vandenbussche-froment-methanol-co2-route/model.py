@@ -149,7 +149,8 @@ class Kinetics:
         """``(r_MeOH, r_RWGS)`` in mol/(kg_cat s), shape ``(..., 2)``; ``p`` in bar.
 
         The approach terms are multiplied out, so both rates are smooth and exactly zero
-        at ``p_CO2 = p_W = 0``.
+        at ``p_CO2 = p_W = 0``. At ``p_H2 = 0`` eq. 3 has ``p_H2`` in a denominator
+        and the result is nan.
         """
         c = self.constants(T)
         pco, pco2, ph2, pm, pw = (p[..., i] for i in range(5))
