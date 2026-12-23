@@ -2,7 +2,7 @@
   "page": "A4.6",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -185,6 +185,109 @@
       "kind": "value",
       "value": 1.2269583131196204,
       "rtol": 1e-06
+    },
+    "d12_linear_n_pairs": {
+      "kind": "exact",
+      "value": 10
+    },
+    "d12_rest_n_pairs": {
+      "kind": "exact",
+      "value": 17
+    },
+    "d12_linear_visc_pct": {
+      "kind": "value",
+      "value": 6.655962467648917,
+      "rtol": 1e-06
+    },
+    "d12_linear_other_pct": {
+      "kind": "value",
+      "value": 20.109762480282512,
+      "rtol": 1e-06
+    },
+    "d12_linear_rigid_pct": {
+      "kind": "value",
+      "value": 20.161430087904364,
+      "rtol": 1e-06
+    },
+    "d12_linear_other_sigma_only_pct": {
+      "kind": "value",
+      "value": 20.722895097087495,
+      "rtol": 1e-06
+    },
+    "d12_rest_visc_pct": {
+      "kind": "value",
+      "value": 2.6373648160456886,
+      "rtol": 1e-06
+    },
+    "d12_rest_other_pct": {
+      "kind": "value",
+      "value": 4.425086812555745,
+      "rtol": 1e-06
+    },
+    "d12_rest_rigid_pct": {
+      "kind": "value",
+      "value": 14.450221976592857,
+      "rtol": 1e-06
+    },
+    "d12_rest_diff_pp": {
+      "kind": "value",
+      "value": 1.7877219965100568,
+      "rtol": 1e-06
+    },
+    "d12_rest_diff_se_pp": {
+      "kind": "value",
+      "value": 0.6277064495359808,
+      "rtol": 1e-06
+    },
+    "d12_all_linear_n_pairs": {
+      "kind": "exact",
+      "value": 11
+    },
+    "d12_all_rest_n_pairs": {
+      "kind": "exact",
+      "value": 28
+    },
+    "d12_all_linear_mean_abs_pct": {
+      "kind": "value",
+      "value": 6.460520254530857,
+      "rtol": 1e-06
+    },
+    "d12_all_linear_bias_pct": {
+      "kind": "value",
+      "value": -5.908797366129278,
+      "rtol": 1e-06
+    },
+    "d12_all_rest_mean_abs_pct": {
+      "kind": "value",
+      "value": 2.5412149878093944,
+      "rtol": 1e-06
+    },
+    "d12_all_rest_bias_pct": {
+      "kind": "value",
+      "value": -1.500173840278927,
+      "rtol": 1e-06
+    },
+    "d12_second_mean_abs_dev_pct": {
+      "kind": "value",
+      "value": 3.4964855390884915,
+      "rtol": 1e-06
+    },
+    "d12_second_bias_pct": {
+      "kind": "value",
+      "value": -1.7409609863728024,
+      "rtol": 1e-06
+    },
+    "d12_second_bias_se_pct": {
+      "kind": "value",
+      "value": 0.6552955752045819,
+      "rtol": 1e-06
+    },
+    "d12_rigid_identity_gap_pp": {
+      "kind": "bound",
+      "value": 0.4174556456113212,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "rigid-sphere deviation against (sigma12/half-sum)^2 - 1 of Table 22's columns: the same number up to the rounding of the printed entries"
     },
     "quad_joint_change_at_T05_pct": {
       "kind": "value",
@@ -405,6 +508,26 @@
       "basis": "theory",
       "note": "tail bound of the cosine series at the smallest D of the inversion range"
     },
+    "cell_fourier_HeXe": {
+      "kind": "value",
+      "value": 0.057272392583009604,
+      "rtol": 1e-06
+    },
+    "cell_fourier_HeXe_long": {
+      "kind": "value",
+      "value": 0.572723925830096,
+      "rtol": 1e-06
+    },
+    "cell_apparent_excess_pct_HeXe_scaled_C": {
+      "kind": "value",
+      "value": 3.6832764708717827,
+      "rtol": 1e-06
+    },
+    "cell_apparent_excess_pct_HeXe_long": {
+      "kind": "value",
+      "value": 2.655040744113159,
+      "rtol": 1e-06
+    },
     "t22_sigma12_1bar_positive": {
       "kind": "exact",
       "value": 50,
@@ -448,7 +571,38 @@
       "note": "steps He-Xe -> H2-N2 -> N2-CO, of 2, where the shortfall falls"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "d12_n_pairs": [
+      "39"
+    ],
+    "d12_mean_abs_dev_pct": [
+      "3.65"
+    ],
+    "d12_rigid_sphere_mean_abs_pct": [
+      "17.24"
+    ],
+    "d12_linear_n_pairs": [
+      "10"
+    ],
+    "d12_linear_visc_pct": [
+      "6.7"
+    ],
+    "d12_linear_other_pct": [
+      "20.1"
+    ],
+    "d12_rest_n_pairs": [
+      "17"
+    ],
+    "d12_rest_visc_pct": [
+      "2.6"
+    ],
+    "d12_rest_other_pct": [
+      "4.4"
+    ],
+    "cell_apparent_excess_pct_HeXe": [
+      "2.5"
+    ]
+  },
   "breaks": {
     "t22_sigma12_bias_z": [
       "p = 1 bar for 1 atm: state",
@@ -522,7 +676,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_bias_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -533,7 +688,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_bias_se_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -544,7 +700,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_rms_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -555,7 +712,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_worst_dev_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -564,30 +722,35 @@
       "sigma12 scaled by 1.01: deviations",
       "T = 293.15 K for 273.15 K: deviations",
       "p = 1 bar for 1 atm: deviations",
-      "eps/k of argon misread 124 -> 12.4: deviations"
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_worst_pair": [
       "eps12 arithmetic for geometric mean: deviations",
       "W11 = 1, collision integral deleted: deviations",
       "T = 293.15 K for 273.15 K: deviations",
-      "eps/k of argon misread 124 -> 12.4: deviations"
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_n_pairs": [
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_rigid_sphere_mean_abs_pct": [
       "sigma12 geometric for arithmetic mean: deviations",
       "sigma12 scaled by 1.01: deviations",
       "T = 293.15 K for 273.15 K: deviations",
       "p = 1 bar for 1 atm: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_rigid_sphere_bias_pct": [
       "sigma12 geometric for arithmetic mean: deviations",
       "sigma12 scaled by 1.01: deviations",
       "T = 293.15 K for 273.15 K: deviations",
       "p = 1 bar for 1 atm: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_rigid_over_126_ratio": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -598,7 +761,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_mean_abs_geometric_sigma_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -608,7 +772,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_mean_abs_1bar_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -619,10 +784,12 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_subset_n_pairs": [
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_visc_params_subset_mean_abs_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -633,7 +800,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_other_params_subset_mean_abs_pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -642,7 +810,8 @@
       "sigma12 scaled by 1.01: deviations",
       "T = 293.15 K for 273.15 K: deviations",
       "p = 1 bar for 1 atm: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_other_over_visc_ratio": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -653,7 +822,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_subset_diff_pp": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -664,7 +834,8 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_subset_diff_se_pp": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -675,7 +846,201 @@
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
       "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_linear_n_pairs": [
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_rest_n_pairs": [
       "argon missing from Table 17: deviations"
+    ],
+    "d12_linear_visc_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_linear_other_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_linear_rigid_pct": [
+      "sigma12 geometric for arithmetic mean: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_linear_other_sigma_only_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_rest_visc_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_rest_other_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_rest_rigid_pct": [
+      "sigma12 geometric for arithmetic mean: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_rest_diff_pp": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_rest_diff_se_pp": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_all_linear_n_pairs": [
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_all_rest_n_pairs": [
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_all_linear_mean_abs_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_all_linear_bias_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_all_rest_mean_abs_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_all_rest_bias_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations"
+    ],
+    "d12_second_mean_abs_dev_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_second_bias_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_second_bias_se_pct": [
+      "eps12 arithmetic for geometric mean: deviations",
+      "sigma12 geometric for arithmetic mean: deviations",
+      "W11 = 1, collision integral deleted: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations",
+      "eps/k of argon misread 124 -> 12.4: deviations",
+      "sigma of argon misread 3.42 -> 3.24: deviations",
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
+    ],
+    "d12_rigid_identity_gap_pp": [
+      "sigma12 geometric for arithmetic mean: deviations",
+      "sigma12 scaled by 1.01: deviations",
+      "T = 293.15 K for 273.15 K: deviations",
+      "p = 1 bar for 1 atm: deviations"
     ],
     "d12_within_5pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -683,7 +1048,8 @@
       "sigma12 scaled by 1.01: deviations",
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_within_10pct": [
       "eps12 arithmetic for geometric mean: deviations",
@@ -692,10 +1058,12 @@
       "sigma12 scaled by 1.01: deviations",
       "p = 1 bar for 1 atm: deviations",
       "eps/k of argon misread 124 -> 12.4: deviations",
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "d12_rigid_sphere_n_under": [
-      "argon missing from Table 17: deviations"
+      "argon missing from Table 17: deviations",
+      "CO2 missing from Table 17: deviations"
     ],
     "quad_joint_change_at_T05_pct": [
       "n_b = 30 per panel: quadrature",
@@ -865,10 +1233,23 @@
     ],
     "cell_shortfall_falls_with_mass_ratio": [
       "C = 0 (Maxwellian molecules): cell"
+    ],
+    "cell_fourier_HeXe": [
+      "C at the 12,6 value, the two run times exchanged: He-Xe variants"
+    ],
+    "cell_fourier_HeXe_long": [
+      "C at the 12,6 value, the two run times exchanged: He-Xe variants"
+    ],
+    "cell_apparent_excess_pct_HeXe_scaled_C": [
+      "C at the 12,6 value for 1.2 times it: He-Xe variants",
+      "C at the 12,6 value, the two run times exchanged: He-Xe variants"
+    ],
+    "cell_apparent_excess_pct_HeXe_long": [
+      "C at the 12,6 value, the two run times exchanged: He-Xe variants"
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 39,
+    "recorded": 39
   }
 }

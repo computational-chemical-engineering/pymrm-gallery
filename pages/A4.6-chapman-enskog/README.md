@@ -1,9 +1,20 @@
-# A4.6: Chapman–Enskog binary diffusion
+# A4.6: Chapman–Enskog binary diffusion: how far it depends on the force constants
 
-A binary diffusivity that is *derived* from the intermolecular potential rather
-than fitted to diffusion data, and the question that makes it worth building:
-how much of its accuracy is the kinetic theory, and how much is the
-two-parameter fit underneath it.
+**Kinetic theory with a Lennard-Jones potential whose constants were fitted to
+pure-gas viscosities predicts the measured diffusivities of 39 <!-- claim: d12_n_pairs --> pairs of
+small molecules at 0 °C and 1 atm with a mean absolute deviation of
+3.65 <!-- claim: d12_mean_abs_dev_pct --> %, on average too low; rigid spheres miss by
+17.24 <!-- claim: d12_rigid_sphere_mean_abs_pct --> %.** How much this depends on the source of the
+constants differs by molecule: with the book's second set, mainly from virial
+coefficients, the 10 <!-- claim: d12_linear_n_pairs --> pairs with CO₂ or N₂O that can be
+compared go from 6.7 <!-- claim: d12_linear_visc_pct --> to 20.1 <!-- claim: d12_linear_other_pct --> %,
+and the 17 <!-- claim: d12_rest_n_pairs --> other pairs from 2.6 <!-- claim: d12_rest_visc_pct --> to
+4.4 <!-- claim: d12_rest_other_pct --> %. So check the force constants before quoting an
+accuracy, first of all σ of CO₂ and N₂O. A closed diffusion tube modelled with the
+composition-dependent second approximation reports, for He–Xe, a diffusivity
+2.5 <!-- claim: cell_apparent_excess_pct_HeXe --> % above the first approximation, comparable to the
+"several per cent" by which, the book says, a measured value may be wrong in unfavourable
+cases.
 
 **Source.** Chapman, S. and Cowling, T. G. (1970), *The Mathematical Theory of
 Non-Uniform Gases: An Account of the Kinetic Theory of Viscosity, Thermal
@@ -27,7 +38,8 @@ scan's native resolution**, twice.
   (`omega_11_22`), and `DiffusionCell`, the closed Loschmidt tube solved with
   pymrm.
 - `test_model.py`: the Lorentz limit against the stored value, a turning point,
-  a constant-D cell against its series and one composition-dependent cell.
+  a constant-D cell against its series, one composition-dependent cell and the
+  second approximation at 500 K.
 - `data/chapman-cowling-1970-table22.csv`: the **measured D₁₂ at S.T.P.** with
   the book's own literature references (**tier 2**).
 - `data/chapman-cowling-1970-table6.csv`: the collision integrals.
@@ -47,33 +59,59 @@ predicts the **measured** D₁₂ with a **mean absolute deviation of 3.65 <!-- 
 and a worst case of **-10.06 <!-- claim: d12_worst_dev_pct --> %** (N₂–CO₂);
 29 <!-- claim: d12_within_5pct --> pairs deviate by less than 5 % and
 38 <!-- claim: d12_within_10pct --> by less than 10 %. That is what §14.4's
-"in general agree fairly well" is worth, and the book prints no such number
-anywhere.
+"in general agree fairly well" is worth on the book's own tables; the book gives no
+number. Wilke and Lee (1955, Table IV) print an average deviation of "7.0" % for 64
+systems with constants from viscosity and "10.1" to "12.0" % with the length constant
+estimated from critical constants or molar volumes (at "12.0" % also ε/k, from the
+boiling point); Fuller et al. (1966) call the method "quite reliable with an average
+error of only 6.4%", of which Table II prints "5.4" % where the force constants were
+available and "8.9" % where they were estimated from critical properties.
+
+The 11 <!-- claim: d12_all_linear_n_pairs --> pairs with CO₂ or N₂O deviate by
+6.46 <!-- claim: d12_all_linear_mean_abs_pct --> % (bias -5.91 <!-- claim: d12_all_linear_bias_pct --> %), the other
+28 <!-- claim: d12_all_rest_n_pairs --> by 2.54 <!-- claim: d12_all_rest_mean_abs_pct --> % (bias
+-1.50 <!-- claim: d12_all_rest_bias_pct --> %). Pairs that share a gas are not independent, so the
+standard errors here are probably too small. Part of the bias is the first approximation: the
+second approximation at equimolar composition gives 3.50 <!-- claim: d12_second_mean_abs_dev_pct --> %
+with a bias of -1.74 <!-- claim: d12_second_bias_pct --> % (standard error 0.66 <!-- claim: d12_second_bias_se_pct --> %).
 
 The comparison is **out of sample**: the force constants were fitted to pure-gas
 *viscosity* (p. 235, explicitly), and no diffusion measurement enters the
 prediction at any point. Table 23's constants, which *are* derived from D₁₂ data,
 are deliberately not used.
 
-**But most of that accuracy is the parameter fit, not the theory.** The book
+**How much depends on the parameter fit differs by molecule.** The book
 prints a second set of force constants for the same molecules, obtained mainly
 from virial coefficients, and warns that other authors' values "often differ
-appreciably". Running the *identical* calculation on them gives **10.23 <!-- claim: d12_other_params_subset_mean_abs_pct --> %** where the viscosity
-constants give **4.13 <!-- claim: d12_visc_params_subset_mean_abs_pct --> %** on
-the same 27 <!-- claim: d12_subset_n_pairs --> pairs, 2.48 <!-- claim: d12_other_over_visc_ratio --> times worse; the paired difference of
-the absolute deviations is 6.11 <!-- claim: d12_subset_diff_pp --> percentage
-points with a standard error of 1.23 <!-- claim: d12_subset_diff_se_pp -->.
-Nothing about the kinetic theory changed between those two numbers. So the page
-reports the headline as what it is: *the 12,6 model transfers a two-parameter
-fit from pure-gas viscosity to binary diffusion with a few per cent penalty, and
-from equilibrium virial data with about ten per cent.*
+appreciably". On the 27 <!-- claim: d12_subset_n_pairs --> pairs that have both sets the *identical*
+calculation gives 10.23 <!-- claim: d12_other_params_subset_mean_abs_pct --> % with them and
+4.13 <!-- claim: d12_visc_params_subset_mean_abs_pct --> % with the viscosity constants, a ratio of
+2.48 <!-- claim: d12_other_over_visc_ratio --> (paired difference 6.11 <!-- claim: d12_subset_diff_pp -->
+percentage points, standard error 1.23 <!-- claim: d12_subset_diff_se_pp -->). The class with CO₂ or
+N₂O carries that contrast, because the second set gives these two molecules a much
+larger σ: with only those two values exchanged its pairs already give
+20.7 <!-- claim: d12_linear_other_sigma_only_pct --> %.
 
-The **null model** shows the collision integrals are nonetheless doing real work:
+| pairs | number | rigid spheres, % | viscosity constants, % | second set, % |
+|---|---|---|---|---|
+| with CO₂ or N₂O | 10 <!-- claim: d12_linear_n_pairs --> | 20.16 <!-- claim: d12_linear_rigid_pct --> | 6.66 <!-- claim: d12_linear_visc_pct --> | 20.11 <!-- claim: d12_linear_other_pct --> |
+| the others | 17 <!-- claim: d12_rest_n_pairs --> | 14.45 <!-- claim: d12_rest_rigid_pct --> | 2.64 <!-- claim: d12_rest_visc_pct --> | 4.43 <!-- claim: d12_rest_other_pct --> |
+
+On the others the paired difference is 1.79 <!-- claim: d12_rest_diff_pp --> points with a standard
+error of 0.63 <!-- claim: d12_rest_diff_se_pp -->. So for most pairs the 12,6 theory brings most of the
+gain over rigid spheres with either set; for CO₂ and N₂O the set decides. The
+classes were chosen after the deviations were seen.
+
+The **null model** shows the collision integrals are doing real work:
 the same expression with 𝒲⁽¹⁾(1) deleted and Table 11's viscosity diameters gives
 **17.24 <!-- claim: d12_rigid_sphere_mean_abs_pct --> %**, biased -17.24 <!-- claim: d12_rigid_sphere_bias_pct --> %, every pair under-predicted
-(39 <!-- claim: d12_rigid_sphere_n_under --> of 39), 4.7 <!-- claim: d12_rigid_over_126_ratio --> times worse. That bias is predicted
-independently by the book's own statement that the viscosity half-sum exceeds
-the diffusion σ₁₂ "by about 10 per cent", reproduced here at 10.46 <!-- claim: sigma_ratio_mean_pct --> % over all 50 rows.
+(39 <!-- claim: d12_rigid_sphere_n_under --> of 39), 4.7 <!-- claim: d12_rigid_over_126_ratio --> times worse. That bias is the book's "about 10 per cent" in another form: Table 22's
+σ₁₂ is computed from the measured D₁₂, so the rigid-sphere deviation is
+(σ₁₂/half-sum)² - 1, and the two agree within 0.5 <!-- claim: d12_rigid_identity_gap_pp -->
+percentage points for every pair (rounding of the printed columns). The half-sum
+exceeds σ₁₂ by 10.46 <!-- claim: sigma_ratio_mean_pct --> % on average over all 50 rows; the book
+(p. 262) puts "about 5 per cent" of it down to the difference between the diffusion
+and viscosity diameters.
 
 ## Validation
 
@@ -146,12 +184,15 @@ the exact Jacobian, `newton` per backward-Euler step with every step checked,
 `pymrm.checks.observed_orders` for the refinement ladders. The Chapman–Enskog
 algebra and the quadrature are the page's own.
 
-§14.32 states that "the variation of D₁₂ with the proportions of a mixture is
-ignored" when the data are discussed, but the apparatus behind many Table 22
-entries is a closed tube whose composition runs from 0 to 1 along its own length.
+§14.31 states that "the variation of D₁₂ with the proportions of a mixture is
+ignored" when the data are discussed, but a classical apparatus for D₁₂ (the book
+does not say which rows of Table 22 came from one) is a closed tube whose
+composition runs from 0 to 1 along its own length.
 Solving that cell with D₁₂ = [D₁₂]₂(x₁) and inverting the constant-D closed form
 for the apparent D, exactly as an experimenter would, gives **+2.53 <!-- claim: cell_apparent_excess_pct_HeXe --> %** above [D₁₂]₁ for He–Xe,
 +1.80 <!-- claim: cell_apparent_excess_pct_H2N2 --> % for H₂–N₂ and **+0.31 <!-- claim: cell_apparent_excess_pct_N2CO --> % for the equal-mass control N₂–CO**,
+for a run of [D₁₂]₁t/L² = 0.057 <!-- claim: cell_fourier_HeXe --> for He–Xe (at
+0.57 <!-- claim: cell_fourier_HeXe_long --> its excess is 2.66 <!-- claim: cell_apparent_excess_pct_HeXe_long --> %),
 each extrapolated to zero cell size and zero step (the production level is
 within 0.01 <!-- claim: cell_excess_discretisation_pp --> percentage points; the
 observed orders lie of at least 1.9 <!-- claim: cell_grid_order --> and at most 2.1 <!-- claim: cell_grid_order --> in cell
@@ -159,9 +200,12 @@ size and of at least 0.9 <!-- claim: cell_time_order --> and at most 1.1 <!-- cl
 *not* the equimolar second approximation (+2.68 <!-- claim: cell_equimolar_excess_pct_HeXe --> %, +1.89 <!-- claim: cell_equimolar_excess_pct_H2N2 --> %, +0.31 <!-- claim: cell_equimolar_excess_pct_N2CO --> %): the cell falls short by 0.15 <!-- claim: cell_shortfall_pp_HeXe --> and 0.09 <!-- claim: cell_shortfall_pp_H2N2 --> percentage points for the first two, the
 shortfall growing with the mass ratio at both steps
 (2 <!-- claim: cell_shortfall_falls_with_mass_ratio --> of 2) and vanishing for the
-control. A transient cell reports a weighted average over a composition
-history, not a value at a stated composition. The page states plainly that this
-is a model of the apparatus, not the apparatus, and is not a correction to be
+control. The equimolar [D₁₂]₂ is therefore a good stand-in for what the cell
+reports. The book reports (p. 262) that mixtures with helium need a C "at least 20
+per cent greater" than the 12,6 value used here; with 1.2 C the He–Xe excess is
+3.68 <!-- claim: cell_apparent_excess_pct_HeXe_scaled_C --> %. That is a lower estimate: the book says
+"at least", and that fit used B = 3/4 (p. 261) where this page takes B from Table 6. The
+"several per cent" of §14.32 is the error of a measured value "in unfavourable cases". This is a model of the apparatus, not the apparatus, and no correction to be
 applied to Table 22.
 
 ## Scope
@@ -179,6 +223,27 @@ mixture rule is not stated, named or attributed anywhere.
 
 ## Corrections
 
+- 2026-12-22: "But most of that accuracy is the parameter fit, not the theory." The
+  larger error with the virial constants sits in the pairs with CO₂ or N₂O; on the
+  other pairs those constants cost about two points and still recover most of the
+  gain over rigid spheres.
+- 2026-12-22: `d12_second` ignored the temperature it was given in its prefactor, so
+  He–Xe at 500 K came out at the 273.15 K value. `T` now enters both factors, the
+  pure-gas viscosities at `T` must be passed, and the default `n` of `d12_first` and
+  `d12_second` is that of 1 atm at `T` (it was that of 273.15 K, which made `d12_first(T=500)`,
+  the call this page recommended, far too low for He–Xe). No number at 273.15 K changes.
+- 2026-12-22: "the apparatus behind many Table 22
+  entries is a closed tube whose composition runs from 0 to 1 along its own length". The book
+  does not name the apparatus of any row.
+- 2026-12-22: the notebook called the difference between the cell and the equimolar second
+  approximation "resolvable" for He–Xe. It is 0.15 <!-- claim: cell_shortfall_pp_HeXe --> percentage
+  points, far below the measurement error.
+- 2026-12-22: "The same skeleton is a Stefan tube or a two-bulb cell with a different
+  boundary condition." It holds for equimolar counter-diffusion only; a Stefan tube
+  needs the net molar flux and a two-bulb cell a balance for each bulb.
+- 2026-12-22: the rigid-sphere bias "is predicted independently by the book's own
+  statement" about the two diameters. It is the same comparison, because Table 22's
+  σ₁₂ is computed from the measured D₁₂.
 - 2026-11-16: "worst 0.0075 x 1e-8 cm, consistent with rounding" said of Table
   22's half-sum rebuilt from Table 11's σ. On the O₂–Xe row the residual is
   1.36 <!-- claim: t22_halfsum_max_over_rounding --> of its rounding allowance

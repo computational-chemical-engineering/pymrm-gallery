@@ -182,7 +182,7 @@ class ChapmanEnskog:
         """kT/eps_12 of the pair."""
         return T / self.pair_constants(g1, g2, **kw)[2]
 
-    def d12_first(self, g1, g2, T=T_STP, n=N_STP, W=None, **kw):
+    def d12_first(self, g1, g2, T=T_STP, n=None, W=None, **kw):
         """Eq. (14.2, 4); ``W = 1`` with Table 11 diameters is eq. (14.2, 1).
 
         Parameters
@@ -191,8 +191,9 @@ class ChapmanEnskog:
             Formulas of the two gases.
         T : float
             Temperature, K.
-        n : float
-            Number density, 1/cm^3.
+        n : float, optional
+            Number density, 1/cm^3. Default: that of 1 atm at ``T``, ``P_ATM/(k T)``;
+            at another pressure p pass ``p/(k T)``.
         W : float, optional
             W^(1)_12(1) to use instead of the table.
         **kw
@@ -203,36 +204,75 @@ class ChapmanEnskog:
         float
             [D12]_1 in cm^2/s.
         """
+        n = P_ATM / (KB * T) if n is None else n
         m1, m2, e12, s12 = self.pair_constants(g1, g2, **kw)
         w = self.table.w11(T / e12) if W is None else W
         return float(3.0 / (8.0 * n * s12 ** 2 * w)
                      * np.sqrt(KB * T * (m1 + m2) / (2.0 * np.pi * m1 * m2)))
 
-    def delta_args(self, g1, g2, T=T_STP, A=None, B=None, C=None, swap_masses=False):
+    def viscosity_first(self, g, T):
+        """First approximation to the viscosity of pure gas ``g``, in poise.
+
+        ``[mu]_1 = (5/16) sqrt(k m T/pi) / (sigma^2 Omega^(2,2)*)`` on the 12,6
+        model, with ``Omega^(2,2)* = (1/2) W^(2)(2) = (5/2) A W^(1)(1)`` (eq. 9.8, 7)
+        from Table 6 at ``kT/eps`` of the pure gas.
+        """
+        ts = T / self.eps[g]
+        om22 = 2.5 * self.table.abc(ts)[0] * float(self.table.w11(ts))
+        return (5.0 / 16.0 * math.sqrt(KB * T * self.M[g] / N_A / math.pi)
+                / ((self.sig[g] * 1e-8) ** 2 * om22))
+
+    def delta_args(self, g1, g2, T=T_STP, W=None, mu=None, A=None, B=None, C=None, c_scale=1.0,
+                   swap_masses=False, **kw):
         """The arguments ``(M1, M2, P1, P2, A, B, C)`` of :func:`delta_generic` for a pair.
 
         ``E = kT / (8 M1 M2 Omega^(1)_12(1))`` (eq. 9.8, 8) with Omega
-        eliminated through eq. (14.2, 4). A, B, C default to Table 6.
+        eliminated through eq. (14.2, 4). A, B, C default to Table 6;
+        ``c_scale`` multiplies C.
+
+        Parameters
+        ----------
+        T : float
+            Temperature, K.
+        W : float, optional
+            W^(1)_12(1) to use in E instead of the table.
+        mu : dict, optional
+            Pure-gas viscosities at ``T``, poise. The instance's own values hold at
+            273.15 K, so ``mu`` is required at any other temperature
+            (:meth:`viscosity_first` gives the 12,6 value).
+        **kw
+            Passed to :meth:`pair_constants`.
         """
-        m1, m2, e12, s12 = self.pair_constants(g1, g2)
+        if mu is None:
+            if T != T_STP:
+                raise ValueError(f"mu holds at {T_STP} K: pass mu={{gas: viscosity at {T} K, poise}}")
+            mu = self.mu
+        m1, m2, e12, s12 = self.pair_constants(g1, g2, **kw)
         if swap_masses:
             m1, m2 = m2, m1
         ts = T / e12
-        w = float(self.table.w11(ts))
+        w = float(self.table.w11(ts)) if W is None else W
         a, b, c = self.table.abc(ts)
         m0 = m1 + m2
         E = (m0 / (4.0 * s12 ** 2 * w)) * np.sqrt(KB * T * m0 / (2.0 * np.pi * m1 * m2))
         M1, M2 = m1 / m0, m2 / m0
-        return (M1, M2, M1 * E / self.mu[g1], M2 * E / self.mu[g2],
-                a if A is None else A, b if B is None else B, c if C is None else C)
+        return (M1, M2, M1 * E / mu[g1], M2 * E / mu[g2],
+                a if A is None else A, b if B is None else B,
+                c_scale * (c if C is None else C))
 
     def delta(self, g1, g2, x1, **kw):
         """Delta of eqs. (14.21, 2-6) at mole fraction ``x1`` of gas 1."""
         return delta_generic(np.asarray(x1, float), *self.delta_args(g1, g2, **kw))
 
-    def d12_second(self, g1, g2, x1, **kw):
-        """[D12]_2 = [D12]_1 / (1 - Delta), eq. (14.21, 1), in cm^2/s."""
-        return self.d12_first(g1, g2) / (1.0 - self.delta(g1, g2, x1, **kw))
+    def d12_second(self, g1, g2, x1, T=T_STP, n=None, W=None, mu=None, **kw):
+        """[D12]_2 = [D12]_1 / (1 - Delta), eq. (14.21, 1), in cm^2/s.
+
+        ``T``, ``W`` and ``**kw`` (:meth:`pair_constants`) enter both factors;
+        ``n`` is as in :meth:`d12_first` and ``mu`` as in :meth:`delta_args`
+        (required away from 273.15 K).
+        """
+        return (self.d12_first(g1, g2, T=T, n=n, W=W, **kw)
+                / (1.0 - self.delta(g1, g2, x1, T=T, W=W, mu=mu, **kw)))
 
 
 # ---- 12,6 collision integrals by quadrature --------------------------------

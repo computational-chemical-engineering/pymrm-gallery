@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A4.6
 slug: chapman-enskog
-title: "Chapman–Enskog binary diffusion"
+title: "Chapman–Enskog binary diffusion: how far it depends on the force constants"
 section: A
 status: published
 tier: T0
@@ -24,8 +24,8 @@ datasets:
 
 validation:
   - "PRIMARY: the Chapman-Enskog first approximation against the 39 <!-- claim: d12_n_pairs --> usable pairs of Table 22's MEASURED D12 at S.T.P. Mean absolute deviation 3.65 <!-- claim: d12_mean_abs_dev_pct --> %, bias -2.74 <!-- claim: d12_bias_pct --> % (standard error 0.59 <!-- claim: d12_bias_se_pct --> %), r.m.s. 4.57 <!-- claim: d12_rms_pct --> %, worst -10.06 <!-- claim: d12_worst_dev_pct --> % (N2-CO2). Out of sample: the Lennard-Jones constants were fitted to pure-gas VISCOSITY (book p. 235) and no diffusion measurement enters the prediction."
-  - "THE FIT AGAINST THE THEORY: the same theory with the book's own alternative force constants (Table 17's 'Other values', mainly from virial coefficients) gives 10.23 <!-- claim: d12_other_params_subset_mean_abs_pct --> % on the 27 <!-- claim: d12_subset_n_pairs --> pairs that have both sets, against 4.13 <!-- claim: d12_visc_params_subset_mean_abs_pct --> % for the viscosity constants; paired difference 6.11 <!-- claim: d12_subset_diff_pp --> percentage points, standard error 1.23 <!-- claim: d12_subset_diff_se_pp -->."
-  - "NULL MODEL: the same expression with the collision integral deleted and Table 11's viscosity diameters gives 17.24 <!-- claim: d12_rigid_sphere_mean_abs_pct --> % with a bias of -17.24 <!-- claim: d12_rigid_sphere_bias_pct --> %, predicted by the book's statement that the viscosity half-sum exceeds the diffusion sigma_12 'by about 10 per cent', reproduced at 10.46 <!-- claim: sigma_ratio_mean_pct --> %."
+  - "THE SOURCE OF THE FORCE CONSTANTS: the same theory with the book's own alternative force constants (Table 17's 'Other values', mainly from virial coefficients) gives 10.23 <!-- claim: d12_other_params_subset_mean_abs_pct --> % on the 27 <!-- claim: d12_subset_n_pairs --> pairs that have both sets, against 4.13 <!-- claim: d12_visc_params_subset_mean_abs_pct --> % for the viscosity constants; paired difference 6.11 <!-- claim: d12_subset_diff_pp --> percentage points, standard error 1.23 <!-- claim: d12_subset_diff_se_pp -->. The 10 <!-- claim: d12_linear_n_pairs --> pairs with CO2 or N2O carry the contrast (6.66 <!-- claim: d12_linear_visc_pct --> % against 20.11 <!-- claim: d12_linear_other_pct --> %, rigid spheres 20.16 <!-- claim: d12_linear_rigid_pct --> %); on the other 17 <!-- claim: d12_rest_n_pairs --> pairs it is 2.64 <!-- claim: d12_rest_visc_pct --> % against 4.43 <!-- claim: d12_rest_other_pct --> %, rigid spheres 14.45 <!-- claim: d12_rest_rigid_pct --> %."
+  - "NULL MODEL: the same expression with the collision integral deleted and Table 11's viscosity diameters gives 17.24 <!-- claim: d12_rigid_sphere_mean_abs_pct --> % with a bias of -17.24 <!-- claim: d12_rigid_sphere_bias_pct --> %. This is the same comparison as the book's statement that the viscosity half-sum exceeds the diffusion sigma_12 'by about 10 per cent', reproduced at 10.46 <!-- claim: sigma_ratio_mean_pct --> %, because Table 22's sigma_12 is computed from the measured D12."
   - "INDEPENDENT RECOMPUTATION: the 12,6 collision integrals by quadrature of the classical deflection angle (turning point as the largest real root of a sextic), no table used, reproduce Table 6 to 0.18 <!-- claim: omega11_quad_vs_t6_max_pct --> % and 0.30 <!-- claim: omega22_quad_vs_t6_half_max_pct --> % at worst, on the kT/eps = 100 row where the quadrature's own refinement error is at most 1e-3 <!-- claim: quad_refinement_at_worst_row_pct --> %; at the lowest (orbiting) rows the quadrature's error reaches 0.16 <!-- claim: quad_refinement_max_pct --> %. Every D12 through the quadrature instead of Table 6 changes by at most 0.1 <!-- claim: d12_two_routes_max_pct --> %."
   - "TABLE 6'S ILLEGIBLE HEADER FRACTION is 1/2: eq. (9.8, 7)'s A identity holds to 2.9e-4 <!-- claim: t6_A_identity_max_rel --> relative with 1/2, and both it and the quadrature fail with 1/3 (rows of the break table)."
   - "PRINTED-TABLE ROUND TRIPS against rounding allowances: Table 22's sigma12 from D12, worst 0.00509 <!-- claim: t22_sigma12_from_D_max_abs -->, unbiased at 1 atm (at most 2 <!-- claim: t22_sigma12_bias_z --> standard errors from zero in magnitude) and 34.8 <!-- claim: t22_sigma12_bias_z_1bar --> standard errors off at 1 bar, which pins the state; Table 22's half-sum from Table 11's sigma, worst 0.0075 <!-- claim: t22_halfsum_from_t11_max_abs --> (O2-Xe, 1.36 <!-- claim: t22_halfsum_max_over_rounding --> of its allowance); Table 11's sigma from mu, 8.7e-4 <!-- claim: t11_sigma_from_mu_max_rel --> (D2, 2.07 <!-- claim: t11_sigma_from_mu_max_over_rounding --> of its allowance), 8.8e-3 <!-- claim: t11_sigma_from_mu_no_corr_max_rel --> without the 1.016 correction; Table 17's r_m, 0.0052 <!-- claim: t17_rm_max_abs -->."
@@ -41,7 +41,9 @@ adds: >
   find_roots for inverting the constant-D series and observed_orders for the
   refinement ladders. With it the page answers the question the book sets aside
   (section 14.31 ignores the composition dependence of D12): a Loschmidt cell run
-  on the second approximation reports an apparent D12 2.53 <!-- claim: cell_apparent_excess_pct_HeXe --> % above [D12]_1 for He-Xe, against
+  on the second approximation reports an apparent D12 2.53 <!-- claim: cell_apparent_excess_pct_HeXe --> % above [D12]_1 for He-Xe
+  (3.68 <!-- claim: cell_apparent_excess_pct_HeXe_scaled_C --> % with C raised by 20 per cent,
+  the least the book reports for helium mixtures), against
   2.68 <!-- claim: cell_equimolar_excess_pct_HeXe --> % for the equimolar second
   approximation, a shortfall of 0.15 <!-- claim: cell_shortfall_pp_HeXe -->
   percentage points that falls with the mass ratio and vanishes for the
