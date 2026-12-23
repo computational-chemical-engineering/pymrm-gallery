@@ -33,4 +33,4 @@ The page records one miss of a planned window: the count without depletion, at t
 ## Corrections
 
 - 2026-12-23. The page said "To adapt: change `m`, `g` and the grids in `CONST`, or add a detection rule as another event function of the state." The marches do not read `m` and `g` from `CONST`: they need `ph=dict(m=..., g=...)`, without which a model of m = 6, g = 2 was marched at m = 4, g = 1. The grids of thresholds and growth groups are `N_REF` and `GAM_REF`, not entries of `CONST`, and an unknown detection rule returned the supersaturation peak; it raises an error.
-- 2026-12-23. The page said "At a 2 % error a three-rate fit tells m from m + 1 only below m* =" `5.986`. At m* the 95 % interval, with the error known, leaves m + 1 out in half of the experiments; it does so in 95 % of them up to m = 4.29 <!-- claim: r4_m95 -->.
+- 2026-12-23. The page said that at a `2` % "error a three-rate fit tells m from m + 1 only below m* =" `5.986`. At m* the 95 % interval, with the error known, leaves m + 1 out in half of the experiments; it does so in 95 % of them up to m = 4.29 <!-- claim: r4_m95 -->.
