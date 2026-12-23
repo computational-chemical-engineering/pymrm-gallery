@@ -47,6 +47,9 @@ class Cfg:
     lp_half_scale: float = 1.0     # half unit of D_B cal in the LP route only
     fig5_umf: float = None         # Fig. 5's u_mf [cm/s] (None: Fig. 3's lower panel; not printed with Fig. 5)
     prof_dh1: float = None         # first compartment of the Figs 4 and 5 profiles [cm] (None: printed 1.0)
+    dr_scale: float = 1.0          # multiplies the column diameter of the cap in the Fig. 4 cap rows (defect injection)
+    f3_shift: float = 0.0          # added to every digitised Fig. 3 level in the nearer-reading count (defect injection)
+    f7_shift: float = 0.0          # added to every digitised Fig. 7 point in the nearer-reading count (defect injection)
     t4_u_half: float = 0.5         # uncertainty of the Table 4 velocities [cm/s] in the slope-window overlap
 
 
@@ -58,7 +61,7 @@ FIELDS = {
     "r3_first_compartment": _MODEL + ("cloud_exp",),
     "r4_staging": _MODEL,
     "r5_emulsion": _MODEL + ("ue_range", "exchange_scale", "exchange_asym", "tvd", "freeze_first"),
-    "r6_profiles": _MODEL + ("fig5_umf", "prof_dh1"),
+    "r6_profiles": _MODEL + ("fig5_umf", "prof_dh1", "f7_shift", "dr_scale"),
 }
 
 
@@ -381,6 +384,22 @@ def r3_first_compartment(PR, cfg=C0):
     return out
 
 
+CAP_CURVE = 35.3         # the Fig. 4 curve whose bubble outgrows the column in reading E
+UMF_TOL = 0.05           # agreement of Fig. 7's implied u_mf with the assumed one (CHOSEN)
+READ_ERR_F3 = 0.003      # reading error of Fig. 3's digitised levels (sidecar)
+
+
+def f3_nearer(cfg, levels, x_a, x_e):
+    """Conditions at which reading A is nearer to Fig. 3's drawn level than reading E by more than the reading error.
+
+    ``levels``, ``x_a`` and ``x_e`` are sequences over the nine conditions; ``cfg.f3_shift`` moves every level.
+    Returns the count and the smallest distance of any gain |E - level| - |A - level| from the reading error.
+    """
+    lv = np.asarray(levels, dtype=float) + cfg.f3_shift
+    gain = np.abs(np.asarray(x_e) - lv) - np.abs(np.asarray(x_a) - lv)
+    return int(np.sum(gain > READ_ERR_F3)), float(np.min(np.abs(gain - READ_ERR_F3)))
+
+
 # --- Figs 4 and 5: the drawn bubble-phase profiles ------------------------------------------------------------------
 def profile(p, cfg, reading, middle=False):
     """Heights over L_mf and bubble-phase concentrations of one cascade, from the feed (0, 1) to the bed top.
@@ -411,8 +430,32 @@ def r6_profiles(PR, cfg=C0, middle=False):
             out[f"prof_rms_{rd}_{t}"] = e[rd]
             curves[(fig, r, rd)] = (h, cb)
         rms.append(e["A"] - e["E"])
+        if fig == "Fig 4" and abs(r - CAP_CURVE) < 1e-9:
+            for rd in ("A", "E"):
+                h, cb = profile(state(PR, cfg, name, r, c=c, dh1=cfg.prof_dh1, first_only=rd == "E",
+                                      cap=cfg.dr_scale * PR["cond"][name]["val"]["DR"]), cfg, rd, middle)
+                out[f"prof_rms_cap{rd}_{t}"] = float(np.sqrt(np.mean((np.interp(g.h_over_Lmf, h, cb) - g.Cb_over_C0) ** 2)))
     out["prof_n_nearer_E"] = sum(1 for d in rms if d > 0.0)
     out["prof_margin"] = min(abs(d) for d in rms)
+    f7 = PR["fig7"].dropna(subset=["x_level"])
+    g5 = PR["fig45"][PR["fig45"].figure == "Fig 5"].iloc[0]
+    c7 = dict(PR["cond"]["koba"]["val"], Lmf=float(g5.L_mf_cm), k=float(g5.k_per_s))
+    if cfg.fig5_umf is not None:
+        c7["umf"] = cfg.fig5_umf
+    gains, xs7 = [], []
+    for r, y in zip(f7.u_over_umf, f7.x_level + cfg.f7_shift):
+        xa = casc(state(PR, cfg, "koba", r, c=c7, dh1=cfg.prof_dh1), cfg)["x"]
+        xe = casc(state(PR, cfg, "koba", r, c=c7, dh1=cfg.prof_dh1, first_only=True), cfg, reading="E")["x"]
+        gains.append(abs(xe - y) - abs(xa - y))
+        xs7.append((xa, xe))
+    umf_i = c7["Lmf"] * c7["k"] / (PR["fig7"].meas_kLmf_over_u * PR["fig7"].u_over_umf)    # u_mf implied by each circle
+    dev = np.abs(umf_i / c7["umf"] - 1.0)
+    out["fig7_umf_implied"] = [float(v) for v in umf_i]
+    out["fig7_n_umf_agree"] = int(np.sum(dev < UMF_TOL))
+    out["fig7_umf_margin"] = float(np.min(np.abs(dev - UMF_TOL)))
+    out["fig7_x_A"], out["fig7_x_E"] = [float(v[0]) for v in xs7], [float(v[1]) for v in xs7]
+    out["fig7_n_nearer_A"] = sum(1 for d in gains if d > 0.0)
+    out["fig7_margin"] = min(abs(d) for d in gains)
     out["_n_fig5"] = sum(1 for d, k_ in zip(rms, list(curves)[::2]) if k_[0] == "Fig 5" and d > 0.0)
     out["_curves"] = curves
     return out

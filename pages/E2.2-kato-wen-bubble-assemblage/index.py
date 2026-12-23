@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Kato–Wen bubble assemblage: whether the assumed first compartment matters depends on the bubble size just above it"
-# description: "How much the assumed first compartment of Kato and Wen's bubble assemblage model moves the predicted conversion depends on the bubble size just above it. With the porous-plate growth law (eq 6) above that compartment (reading E) the conversion varies little over Fig. 3's axis; with the initial bubble size tied to the compartment (reading A) it varies appreciably, also in the continuum limit. The text does not say which was used; the calculated profiles of Fig. 4 lie nearer to the first, and so do those of Fig. 5 with Fig. 3's u_mf. Each untruncated compartment has the interchange coefficient 11 delta_n. At the nine Fig. 3 conditions the conversion change at the chosen emulsion-velocity endpoints (solved in pymrm as a countercurrent two-phase problem) is smaller than reading A's continuum first-compartment spread; and at the printed velocities the Table 4 diameters are inconsistent with a single powder's eq 7 within the tested diameter rounding. No measured data are judged."
+# description: "How much the assumed first compartment of Kato and Wen's bubble assemblage model moves the predicted conversion depends on the bubble size just above it. With the porous-plate growth law (eq 6) above that compartment (reading E) the conversion varies little over Fig. 3's axis; with the initial bubble size tied to the compartment (reading A) it varies appreciably, also in the continuum limit. The text does not say which was used, and the calculated figures point both ways: the profiles of Fig. 4, and those of Fig. 5 with Fig. 3's u_mf, lie nearer to reading E, the conversions of Fig. 3 at 1.0 cm mostly nearer to reading A. Each untruncated compartment has the interchange coefficient 11 delta_n. At the nine Fig. 3 conditions the conversion change at the chosen emulsion-velocity endpoints (solved in pymrm as a countercurrent two-phase problem) is smaller than reading A's continuum first-compartment spread; and at the printed velocities the Table 4 diameters are inconsistent with a single powder's eq 7 within the tested diameter rounding. No measured data are judged."
 # categories: [sec:E, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-17
 # ---
@@ -29,9 +29,11 @@
 # **The conversion that the bubble assemblage model of Kato and Wen (1969) predicts depends little on its assumed first
 # compartment if the bubbles above that compartment follow the paper's growth law for porous plates: a height of 1 to 3 cm
 # then moves the conversion by less than 0.06. If the compartment also fixes the initial bubble size, it moves by 0.07 to
-# 0.14.** The text does not say which was computed, but the calculated profiles in its Fig. 4 lie nearer to the first, as
-# do those in Fig. 5 if u_mf is 2.1 cm/s. The conversion changes hold for the nine conditions of Fig. 3,
-# small beds with the porous-plate assumption. The page judges no measured conversion.
+# 0.14 (0.01 to 0.13 with bubbles capped at the column diameter).** The text does not say which was computed, and the
+# paper's calculated figures point both ways: the concentration profiles of Figs 4 and 5 lie nearer to the first (Fig. 5
+# if u_mf is 2.1 cm/s), the conversions of Fig. 3 at 1.0 cm nearer to the second at most of the nine conditions. The
+# conversion changes hold for the nine conditions of Fig. 3, small beds with the porous-plate assumption. The page
+# judges no measured conversion.
 #
 # Kato and Wen (1969) divide a bubbling fluidized bed into compartments one bubble diameter high, the bubble
 # growing linearly with height from an initial size $D_0$ (eqs 7, 15), each compartment with a well-mixed bubble
@@ -199,15 +201,16 @@ print(f"CHOSEN: g = {C0.g} cm/s2, eps_mf = {C0.eps}, test condition {S.TEST}")
 # %% [markdown]
 # ## The data
 #
-# Four files, each with a provenance sidecar. `kato-wen-1969-printed-tables.csv` holds Table 4 (p. 1357), the
+# Five files, each with a provenance sidecar. `kato-wen-1969-printed-tables.csv` holds Table 4 (p. 1357), the
 # Fig. 3 panel labels (p. 1362), the two Fig. 8 table rows (p. 1365) and the printed constants, as strings: the scan
 # drops baseline decimal points ("16 2"), and the column `read_as` restores each one. Table 4's $D_B$ obs are Cooke
 # et al.'s (1968) measurements as Kato and Wen print them (cited, not consulted); $D_B$ cal are Kato and Wen's eq 7
-# values, whose particle diameter is not printed. Two files are digitised. `kato-wen-1969-fig3-levels.csv` holds the
+# values, whose particle diameter is not printed. Three files are digitised. `kato-wen-1969-fig3-levels.csv` holds the
 # level of each of Fig. 3's nine drawn lines at $\Delta h_1$ = 1.0 cm (300 dpi, calibration in the sidecar). It is
 # reported beside the page's values. The page registers the differences from the digitised levels as reported values,
 # without an agreement threshold. `kato-wen-1969-fig4-fig5-bubble-curves.csv` holds the seven calculated bubble-phase
-# curves of Figs 4 and 5 (8 to 14 points each, reading error 0.005 to 0.008 in $C/C_0$). `check_values.csv` holds
+# curves of Figs 4 and 5 (8 to 14 points each, reading error 0.005 to 0.008 in $C/C_0$). `kato-wen-1969-fig7-kobayashi-curve.csv` holds three points of
+# Fig. 7's calculated conversion curve for the bed of Fig. 5 (reading error 0.01) and the abscissae of that bed's four measured circles. `check_values.csv` holds
 # independent check values (next section). No other page's data are loaded.
 
 # %%
@@ -222,6 +225,9 @@ PR["fig45"] = load_data("kato-wen-1969-fig4-fig5-bubble-curves.csv", page=PAGE)
 print(PR["fig45"].groupby(["figure", "u_over_umf"], sort=False).agg(
     points=("error", "size"), h_first=("h_over_Lmf", "min"), h_last=("h_over_Lmf", "max"),
     largest_error=("error", "max")).to_string())
+print(cite_data(load_meta("kato-wen-1969-fig7-kobayashi-curve.csv", page=PAGE)))
+PR["fig7"] = load_data("kato-wen-1969-fig7-kobayashi-curve.csv", page=PAGE)
+print(PR["fig7"].to_string(index=False))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -301,7 +307,10 @@ say("With eq 6's porous-plate law $D_B = m h$ above the first compartment (readi
     "first compartment \"does not affect greatly on overall conversion even for fast reactions\" (p. 1360) and Fig. 3 "
     "draws nearly flat lines. The bubble-phase profiles that the paper calculates (Figs 4 and 5) lie nearer to reading "
     "E than to reading A at <<pn:d>> of 7 gas velocities, with $u_{mf}$ taken from Fig. 3; neither reading reproduces all "
-    "of them within the reading error, and the page claims neither as Kato and Wen's computation.\n\n"
+    "of them within the reading error, and the page claims neither as Kato and Wen's computation. The paper's calculated "
+    "conversions point the other way: Fig. 3's levels at 1.0 cm lie nearer to reading A than to reading E by more than "
+    "the reading error at <<f3n:d>> of the nine conditions, and Fig. 7's calculated curve for the 20 cm bed at <<f7n:d>> "
+    "of its three points.\n\n"
     "Each untruncated compartment has the interchange coefficient $K_n = 11\\delta_n$ (cm/s), because $F_0 = 11/D_B$ "
     "(eq 14, based on Kobayashi, Arai and Sunagawa [19]) falls as the compartment grows and cancels its height; each full "
     "compartment in the dense bed, where $\\delta = \\delta_0$, therefore contributes the same $11\\delta_0$.\n\n"
@@ -324,7 +333,9 @@ say("With eq 6's porous-plate law $D_B = m h$ above the first compartment (readi
     "printed $n_0$ = 0.1. No measured point is judged.",
     a0=min(BASE[f"a_spread_{t}"] for *_, t in FIG), a1=max(BASE[f"a_spread_{t}"] for *_, t in FIG),
     e0=BASE["rE_spread_min"], e1=BASE["rE_spread_max"], en=BASE["rE_n_below_005"],
-    pn=BASE["prof_n_nearer_E"], al=min(_dA[t] for t in _eight), ah=max(_dA[t] for t in _eight),
+    pn=BASE["prof_n_nearer_E"], f7n=BASE["fig7_n_nearer_A"],
+    f3n=S.f3_nearer(C0, F3.x_level, [BASE[f"a_x_dh1_{t}"] for t in F3.tag], [BASE[f"rE_x_dh1_{t}"] for t in F3.tag])[0],
+    al=min(_dA[t] for t in _eight), ah=max(_dA[t] for t in _eight),
     el=min(_dE[t] for t in _eight), eh=max(_dE[t] for t in _eight),
     fl=LAB[_far], fa=_dA[_far], fe=_dE[_far], fc=_dC[_far],
     q0=min(BASE[f"q_spread21_{t}"] for *_, t in FIG), q1=max(BASE[f"q_spread21_{t}"] for *_, t in FIG),
@@ -436,7 +447,7 @@ print(f"(here: eq 15 gap {R2['v_eq15_gap']:.1e}, K/(11 delta) {R2['k3_K_over_11d
 # draws. At $n = 1$, eq 15 gives $\Delta h_1 = D_0/(1 - m/2)$ (p. 1359), which reading A uses to set
 # $D_0$. Eq 6 gives $D_B = mh$ for porous plates (p. 1355), and the text directs readers to eq 15 for the $n$-th
 # compartment. The text does not say which one Kato and Wen computed; the profiles of Figs 4 and 5 (below) lie nearer to
-# E. Both are run. In reading E the first
+# E, the levels of Fig. 3 mostly nearer to A. Both are run. In reading E the first
 # compartment has height and bubble size $\Delta h_1$, every later one $D_n = m h_{n-1}/(1 - m/2)$ (eq 15 with
 # $D_0$ = 0), and $D_0$ = 0 in eq 10's mean bubble size. For reading A, B (Table 5 literal), C (bubbles capped at $D_R$, assumption 7;
 # Table 5 reads $D_R$ without saying where it enters), D ($\varepsilon_{mf}$ 0.4, 0.6),
@@ -518,7 +529,7 @@ _d2 = {t: (lambda m: m * BASE_DH1 / (1.0 - m / 2.0))(S.state(PR, C0, nm, rr)["m"
 _sm = [v for v in _d2.values() if v < BASE_DH1]
 say("**Reading E lets the bubble shrink once.** Above a first compartment with a <<d1:.1f>> cm bubble, the second bubble "
     "$m\\Delta h_1/(1 - m/2)$ is smaller at <<n:d>> of the nine conditions (<<lo:.2f>> to <<hi:.2f>> cm), against assumption "
-    "7's continuous growth (p. 1355). Eq 6 in the first compartment too would remove this step; that reading is not run.",
+    "7's continuous growth (p. 1355). Eq 6 in the first compartment too would remove this step; that reading is not run, and it may lie nearer to the drawn curves than reading E, which the page therefore does not call the nearest reading.",
     d1=BASE_DH1, n=len(_sm), lo=min(_sm), hi=max(_sm))
 
 # %% [markdown]
@@ -526,7 +537,9 @@ say("**Reading E lets the bubble shrink once.** Above a first compartment with a
 # height for Lewis et al.'s bed (Fig. 4, p. 1362) and Kobayashi et al.'s 20 cm bed [21] (Fig. 5, p. 1363). Here they
 # are compared with readings A and E at $\Delta h_1$ = 1.0 cm, each compartment's concentration placed at its
 # upper end. The captions print $D_R$, $L_{mf}$ and $k$, not $u_{mf}$: the page takes 0.73 and 2.1 cm/s from Fig. 3, whose
-# lower panel is another bed with the same $d_p$ and $\rho_p$ (Fig. 8 table, p. 1365).
+# lower panel is another bed with the same $d_p$ and $\rho_p$ (Fig. 8 table, p. 1365). Fig. 7 (p. 1364) draws the calculated conversion of
+# the bed of Fig. 5, and the abscissae of its measured circles (the ordinates are not read) imply a $u_{mf}$ for it, below. Figs 6 and 9
+# draw further calculated profiles that the page does not use.
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
@@ -650,8 +663,9 @@ _u13 = {LAB[t]: S.eq13_ue(PR, nm, rr, 0.25) for nm, rr, t in FIG}
 _out = [k_ for k_, v in _u13.items() if abs(v) > 1.0]
 say("For comparison, eq 13 with a wake fraction of 0.25 (the paper gives 0.2 to 0.3), $\\varepsilon_{mf}$ = 0.5 and "
     "$u_b$ at reading A's mean bubble size gives $u_e/u_{mf}$ = <<lo:.1f>> to <<hi:.2f>> over the nine conditions, "
-    "outside the page's $\\pm 1$ at <<o>>; the comparison above does not cover those values.",
-    lo=min(_u13.values()), hi=max(_u13.values()), o=", ".join(_out))
+    "outside the page's $\\pm 1$ at <<o>>; the comparison above does not cover those values. The paper says that eq 13 "
+    "yields 0 for $u/u_{mf}$ = 5 to 6 (p. 1358); here it gives <<v59:.2f>> at 5.9.",
+    lo=min(_u13.values()), hi=max(_u13.values()), o=", ".join(_out), v59=_u13["Kobayashi 5.9"])
 
 # %% [markdown]
 # ### R6: reported, no claim of agreement
@@ -697,6 +711,27 @@ say("V1: the smallest and largest of the <<nq:d>> x 3 orders are <<o0:.4f>> and 
     nq=R5["v1_n_quantities"], o0=R5["v1_order_min"], o1=R5["v1_order_max"], q=R5["v2_quad_ratio_max"],
     b=R5["v2_bvp_gap_max"], c=max(R5["v3_companion_max"], 1e-16), v5=max(R1["v5_lp_closed_gap"], 1e-17))
 
+# %%
+_f7 = PR["fig7"]
+_ca, _ce = (R6[f"prof_rms_cap{rd}_fig4_35p3"] for rd in "AE")
+_g4 = PR["fig45"][(PR["fig45"].figure == "Fig 4") & (PR["fig45"].u_over_umf == 35.3)].iloc[0]
+_pE = S.state(PR, C0, "lewis", 35.3, c=dict(PR["cond"]["lewis"]["val"], Lmf=float(_g4.L_mf_cm), k=float(_g4.k_per_s)),
+              first_only=True)
+_dbE = M.bubble_size(_pE, _pE["Ltop"])
+say("Fig. 7's measured circles for the bed of Fig. 5 (abscissae only) imply $u_{mf}$ = <<ui>> cm/s at $u/u_{mf}$ = <<ur>>; "
+    "<<n:d>> of the four agree with the assumed <<umf:.1f>> cm/s within <<tol:.0%>> (CHOSEN). Fig. 7's calculated curve for this "
+    "bed, read at $u/u_{mf}$ = <<r7>> (reading error <<er:.2f>>), is <<yc>>, against reading A <<ya>> and reading E <<ye>>: "
+    "reading A is nearer at <<n7:d>> of the three points. At $u/u_{mf}$ = 35.3 in Fig. 4 the bubble of reading E "
+    "reaches <<db:.0f>> cm, in a <<dr:.1f>> cm column, and the cap at the column diameter (assumption 7) matters as much as the choice of "
+    "reading: the rms distance to the drawn curve is <<ca:.3f>> for A and <<ce:.3f>> for E with the cap, against "
+    "<<a0:.3f>> and <<e0:.3f>> without it.",
+    ui=", ".join(f"{v:.2f}" for v in R6["fig7_umf_implied"]), ur=", ".join(f"{v:g}" for v in _f7.u_over_umf),
+    n=R6["fig7_n_umf_agree"], tol=S.UMF_TOL, er=_f7.error.max(), umf=PR["cond"]["koba"]["val"]["umf"], n7=R6["fig7_n_nearer_A"],
+    r7=", ".join(f"{v:g}" for v in _f7.u_over_umf.dropna()[_f7.x_level.notna()]),
+    yc=", ".join(f"{v:.3f}" for v in _f7.x_level.dropna()),
+    ya=", ".join(f"{v:.3f}" for v in R6["fig7_x_A"]), ye=", ".join(f"{v:.3f}" for v in R6["fig7_x_E"]),
+    ca=_ca, ce=_ce, db=float(_dbE), dr=PR["cond"]["lewis"]["val"]["DR"], a0=R6["prof_rms_A_fig4_35p3"], e0=R6["prof_rms_E_fig4_35p3"])
+
 # %% [markdown]
 # ### Claims
 #
@@ -726,6 +761,10 @@ for t in PROF:
     for rd in ("A", "E"):
         claims.value(f"prof_rms_{rd}_{t}", BASE[f"prof_rms_{rd}_{t}"], rtol=1e-6,
                      note=f"rms distance of reading {rd} at 1.0 cm from the digitised bubble-phase curve")
+for rd in ("A", "E"):
+    claims.value(f"prof_rms_cap{rd}_fig4_35p3", BASE[f"prof_rms_cap{rd}_fig4_35p3"], rtol=1e-6,
+                 note=f"rms distance of reading {rd} at 1.0 cm with the bubble capped at the column diameter from the "
+                      "digitised Fig. 4 curve at u/u_mf 35.3")
 claims.exact("prof_n_nearer_E", BASE["prof_n_nearer_E"], margin=BASE["prof_margin"], min_margin=0.01,
              note="curves of Figs 4 and 5 nearer to reading E than to A, of 7 (u_mf of Fig. 5 taken as 2.1 cm/s); "
                   "margin = smallest difference of the two rms distances")
@@ -744,6 +783,16 @@ for t, lv in zip(F3.tag, F3.x_level):
                  note="reported only: reading A at 1.0 cm minus Fig. 3's digitised level")
     claims.value(f"fig3_C_minus_level_{t}", BASE[f"fig3_C_minus_level_{t}"], rtol=1e-6,
                  note="reported only: reading C at 1.0 cm minus Fig. 3's digitised level")
+_n3, _m3 = S.f3_nearer(C0, F3.x_level, [BASE[f"a_x_dh1_{t}"] for t in F3.tag], [BASE[f"rE_x_dh1_{t}"] for t in F3.tag])
+claims.exact("fig3_n_nearer_A", _n3, margin=_m3, min_margin=0.004,
+             note="Fig. 3 conditions at which reading A at 1.0 cm is nearer to the drawn level than reading E by more than the "
+                  "reading error 0.003, of 9; margin = smallest distance of any gain from 0.003")
+claims.exact("fig7_n_nearer_A", BASE["fig7_n_nearer_A"], margin=BASE["fig7_margin"], min_margin=0.01,
+             note="points of Fig. 7's calculated curve for the 20 cm bed (u_mf 2.1 cm/s) nearer to reading A than to E, of 3; "
+                  "margin = smallest difference of the two distances")
+claims.exact("fig7_n_umf_agree", BASE["fig7_n_umf_agree"], margin=BASE["fig7_umf_margin"], min_margin=0.005,
+             note="measured circles of Fig. 7 for the 20 cm bed whose abscissa implies u_mf within 5 % (CHOSEN) of Fig. 5's "
+                  "assumed value, of 4; margin = smallest distance of any deviation from 0.05")
 CH = "threshold fixed before the run (CHOSEN)"
 BOUNDS = [  # name, min, max, basis, note, structural
     ("t4_gap_24_above_others", 0.0, None, "chosen", "24 cm/s A-window above the 36 and 18 windows; hypothesis: the printed u/u_mf entered eq 7; " + CH, False),
@@ -820,6 +869,9 @@ ROWS = [  # (label, configuration)
     ("u_e range +-3 u_mf", replace(C0, ue_range=3.0)),
     ("Figs 4 and 5: first compartment 2 cm", replace(C0, prof_dh1=2.0)),
     ("Fig. 5: u_mf 1.5 cm/s in place of 2.1", replace(C0, fig5_umf=1.5)),
+    ("Fig. 4: column diameter of the cap read twice as large", replace(C0, dr_scale=2.0)),
+    ("Fig. 3: every digitised level read 0.06 too high", replace(C0, f3_shift=0.06)),
+    ("Fig. 7: every digitised point read 0.15 too high", replace(C0, f7_shift=0.15)),
     ("K' x 1.01 in the pymrm route only", replace(C0, exchange_scale=1.01)),
     ("K' x 1.01 in the pymrm emulsion rows only", replace(C0, exchange_asym=1.01)),
     ("linear-upwind (second-order) bubble fluxes in the pymrm route", replace(C0, tvd=True)),
@@ -847,6 +899,9 @@ for row, cfg in ROWS:
             Mb[f"fig3_A_minus_level_{t}"] = Mb[f"a_x_dh1_{t}"] - lv
             Mb[f"fig3_C_minus_level_{t}"] = Mb["_xsC"][t][0] - lv
             Mb[f"fig3_E_minus_level_{t}"] = Mb[f"rE_x_dh1_{t}"] - lv
+    if all(f"a_x_dh1_{t}" in Mb and f"rE_x_dh1_{t}" in Mb for t in F3.tag):
+        Mb["fig3_n_nearer_A"], _ = S.f3_nearer(cfg, F3.x_level, [Mb[f"a_x_dh1_{t}"] for t in F3.tag],
+                                               [Mb[f"rE_x_dh1_{t}"] for t in F3.tag])
     for name in claims.metrics:
         if name == "a_n_dh1_count_above_10" and "_n_margins" in Mb:
             x_ = Mb["a_n_dh1_count_above_10"]
@@ -875,15 +930,15 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # **What the page does not claim.** That Fig. 3's drawn lines or Table 4's calculated diameters are misprints, or
 # what Kato and Wen's program did: reading A uses eq 15 to tie $D_0$ to the assumed first height, reading E sets that
-# height separately and uses eq 6 above it, and the text leaves the porous-plate offset unspecified (Figs 4 and 5 lie
-# nearer to reading E, Fig. 5 on an assumed $u_{mf}$). That any reading reproduces the flat lines of Fig. 3 and their levels: the page reports sampled spreads
+# height separately and uses eq 6 above it, and the text leaves the porous-plate offset unspecified (the profiles of Figs 4 and 5 lie
+# nearer to reading E, Fig. 5 on an assumed $u_{mf}$; the levels of Fig. 3 mostly nearer to reading A). That any reading reproduces the flat lines of Fig. 3 and their levels: the page reports sampled spreads
 # and compares readings A, C and E with the drawn levels at $\Delta h_1$ = 1.0 cm. That the model is wrong about real beds, or that
 # any measured conversion was judged: the measured points of Figs 7 to 9 are not used, and the cited data sets were not consulted. That
 # $\Delta h_1$ is the true distributor bubble size of any bed. That the CHOSEN $\varepsilon_{mf}$, $g$, cloud cap or
 # $u_e$ closure are Kato and Wen's, or that reading C or E is what they computed. That Cooke et al.'s particles had any
 # particular size, or that $n_0$ had any value other than the printed one (the windows above are windows). That
 # $u_e$ is small in real beds: only that at the nine conditions the change from $u_e = 0$ at $\pm u_{mf}$ is smaller than reading A's continuum $\Delta h_1$ spread. Anything about Fig. 7
-# beyond its caption and the position of its Lewis curve, or about Fig. 8 beyond its table.
+# beyond its caption, the position of its Lewis curve, the three points of its curve for the bed of Fig. 5 and the abscissae of that bed's four measured circles, or about Fig. 8 beyond its table.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -904,9 +959,10 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## Reuse
 #
 # - Another bed: change `d_p`, `rho_p`, `u_mf`, `L_mf`, `k` and `u/u_mf`. Three limits: $u_b > u_{mf}/\varepsilon_{mf}$
-#   (asserted); $m = 1.4\rho_pd_p\,u/u_{mf}$ below 2, otherwise eq 15 has no solution and the functions return nan; and
+#   (asserted); $m = 1.4\rho_pd_p\,u/u_{mf}$ below 2, because eq 15 has no positive solution otherwise (`bed_state` and the functions that take its result raise a
+#   `ValueError` naming $m$ before any march); and
 #   the bubble at the top must stay below the column diameter and the maximum stable size (assumption 7, p. 1355).
-#   Reading A does not bound it: pass that size as `cap` to `bed_state`. The paper assumes $\Delta h_1$ for small
+#   Neither reading bounds it: pass the smaller of the two as `cap` to `bed_state`. The paper assumes $\Delta h_1$ for small
 #   beds on porous plates; for a perforated plate take $D_0$ from eq 7 (`eq7_D0`) and pass
 #   `dh1` = $D_0/(1 - m/2)$. Report the conversion over a plausible $D_0$ range.
 # - Another reaction order: the cascade becomes a nonlinear recursion per compartment; the continuum model becomes

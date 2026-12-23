@@ -33,11 +33,12 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.0"
 modules: [studies.py]
-runtime_seconds: 53
+runtime_seconds: 56
 datasets:
   - kato-wen-1969-printed-tables.csv
   - kato-wen-1969-fig3-levels.csv
   - kato-wen-1969-fig4-fig5-bubble-curves.csv
+  - kato-wen-1969-fig7-kobayashi-curve.csv
   - check_values.csv
 
 validation:
@@ -60,8 +61,8 @@ agreement: >
   With eq 7's initial bubble tied to the first compartment (reading A, eq 15 as printed on p. 1359) the conversion
   varies by several percentage points over Fig. 3's axis at all nine conditions and the continuum limit keeps the
   effect. With eq 6's porous-plate law above the first compartment (reading E) it varies by 0.0003 <!-- claim: rE_spread_min --> to 0.058 <!-- claim: rE_spread_max -->,
-  below 0.05 at 8 <!-- claim: rE_n_below_005 --> of 9; the text does not say which was used; the calculated profiles of Fig. 4, and those of Fig. 5
-  with Fig. 3's u_mf, lie nearer to the second (7 <!-- claim: prof_n_nearer_E --> of 7 curves), and the page claims neither. At the printed velocities, the Table 4
+  below 0.05 at 8 <!-- claim: rE_n_below_005 --> of 9; the text does not say which was used, and the calculated figures point both ways: the profiles of Fig. 4, and those of Fig. 5
+  with Fig. 3's u_mf, lie nearer to reading E (7 <!-- claim: prof_n_nearer_E --> of 7 curves), the conversions of Fig. 3 at 1.0 cm mostly nearer to reading A (7 <!-- claim: fig3_n_nearer_A --> of 9 lines), and the page claims neither. At the printed velocities, the Table 4
   diameters are inconsistent with a single powder's eq 7 within the tested diameter rounding. At the paper's own first compartment, reading A minus the level drawn in Fig. 3 is -0.033 <!-- claim: fig3_A_minus_level_lewis_25p6 --> to +0.037 <!-- claim: fig3_A_minus_level_lewis_12p8 -->
   at eight lines and -0.198 <!-- claim: fig3_A_minus_level_lewis_47p0 --> at Lewis 47.0, where reading C is +0.102 <!-- claim: fig3_C_minus_level_lewis_47p0 -->; reading E minus the
   drawn level is +0.031 <!-- claim: fig3_E_minus_level_lewis_25p6 --> to +0.084 <!-- claim: fig3_E_minus_level_lewis_12p8 --> at the same eight and -0.156 <!-- claim: fig3_E_minus_level_lewis_47p0 --> at Lewis 47.0. The differences from the digitised levels are
@@ -71,5 +72,5 @@ agreement: >
 caveats: >
   The paper supplies no numerical eps_mf or g and leaves the final-compartment rule and the within-compartment height
   for eq 12 unspecified. Assumption 7 limits bubble growth, and eq 15 and Table 5 leave out the implementation of that
-  limit. The page's reading A and its values are CHOSEN, and readings B, C, D, E, F and g = 981 are rerun. The text does not say whether the first compartment's size also fixes eq 7's D_0 (eq 15 as printed, reading A) or only the first compartment, with eq 6 above it (reading E). The paper's calculated bubble-phase profiles do bear on it: the curves of Fig. 4 (p. 1362) lie nearer to reading E than to reading A at all three gas velocities, and those of Fig. 5 (p. 1363) at all four if u_mf is Fig. 3's 2.1 cm/s, though E does not reproduce the Fig. 4 curves within the reading error. The page claims neither as Kato and Wen's computation. The
+  limit. The page's reading A and its values are CHOSEN, and readings B, C, D, E, F and g = 981 are rerun. The text does not say whether the first compartment's size also fixes eq 7's D_0 (eq 15 as printed, reading A) or only the first compartment, with eq 6 above it (reading E). The paper's calculated figures bear on it but do not agree: the curves of Fig. 4 (p. 1362) lie nearer to reading E than to reading A at all three gas velocities, and those of Fig. 5 (p. 1363) at all four if u_mf is Fig. 3's 2.1 cm/s, though E does not reproduce the Fig. 4 curves within the reading error; the conversions drawn in Fig. 3 at 1.0 cm lie nearer to reading A at most of the nine conditions. The page claims neither as Kato and Wen's computation. The
   emulsion-velocity closure and its range are page choices. Fig. 3's levels are digitised and reported only. The Fig. 5 comparison assumes u_mf, which is not printed with it.

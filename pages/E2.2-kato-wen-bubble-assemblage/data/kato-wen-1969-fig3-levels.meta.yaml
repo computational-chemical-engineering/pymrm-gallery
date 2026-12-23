@@ -14,7 +14,7 @@ provenance_tier:
   tier: 6
   note: >
     Model conversions drawn by Kato and Wen (no measurement). The page reports these levels beside its own
-    reading A and reading C values; no claim, verdict or threshold rests on them.
+    reading A and reading C values; the count of conditions at which reading A is nearer than reading E (by more than the reading error) rests on them; no agreement threshold does.
 acquisition:
   method: digitised
   date: 2026-12-17
@@ -33,7 +33,7 @@ acquisition:
   operator: "Claude Opus 5.5 (builder), 2026-12-17"
   estimated_error: "about 0.003 in x (one pixel of line centre plus the tick-calibration residual)"
 use: >
-  Reported only, beside the page's reading A and reading C conversions at Delta h_1 = 1.0 cm. No claim rests on it.
+  Reported only, beside the page's reading A and reading C conversions at Delta h_1 = 1.0 cm. Only the count of conditions at which reading A is nearer than reading E rests on it.
 columns:
 - {name: panel, unit: "-", description: "upper (Lewis et al. conditions) or lower (Kobayashi et al. conditions)"}
 - {name: u_over_umf, unit: "-", description: "the line's printed label u/u_mf"}

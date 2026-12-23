@@ -6048,8 +6048,9 @@ models:
       proportional to bubble size. The text says the assumed first compartment "does not affect greatly" the
       conversion. With eq 6's porous-plate law above that compartment (reading E) this holds over Fig. 3's axis: the
       conversion varies little. With eq 7's initial bubble tied to the first compartment (reading A) it varies
-      appreciably, also in the continuum limit. The text does not say which was used; the calculated profiles of
-      Fig. 4, and those of Fig. 5 with Fig. 3's u_mf, lie nearer to the first. Each full compartment in the dense bed
+      appreciably, also in the continuum limit. The text does not say which was used, and the calculated
+      figures point both ways: the profiles of Fig. 4, and those of Fig. 5 with Fig. 3's u_mf, lie nearer to reading E,
+      the conversions of Fig. 3 at 1.0 cm mostly nearer to reading A. Each full compartment in the dense bed
       contributes the same interchange coefficient. Solved in pymrm as a countercurrent two-phase problem, the conversion
       change at the chosen emulsion-velocity endpoints plus and minus u_mf is smaller, at the nine Fig. 3 conditions,
       than reading A's continuum first-compartment spread. At the printed velocities, the paper's table of calculated

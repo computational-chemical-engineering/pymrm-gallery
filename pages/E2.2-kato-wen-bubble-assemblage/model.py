@@ -59,6 +59,15 @@ def cloud_radius_exact(u_f, u_br, nu=2):
 # --------------------------------------------------------------------------------------------------------------
 
 
+def check_slope(m, c_db=1.4):
+    """Raise ``ValueError`` unless the growth slope m = c_db rho_p d_p u/u_mf is below 2.
+
+    Eq 15 has a positive bubble-size ratio q = (2 + m)/(2 - m) only for m < 2; at and above 2 no march exists.
+    """
+    if np.any(np.asarray(m) >= 2.0):
+        raise ValueError(f"m = {c_db:g} rho_p d_p u/u_mf = {np.max(m):.4g} is not below 2: eq 15 has no positive solution")
+
+
 # codehealth: allow params -- one condition, its u/u_mf and Delta h_1, two CHOSEN values (eps_mf, g) and the printed constants each break row reaches
 def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, c_db=1.4, c_ub=0.711,
               first_only=False):
@@ -94,6 +103,7 @@ def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, 
     """
     u = r * c["umf"]
     m = c_db * c["rho"] * c["dp"] * r
+    check_slope(m, c_db)
     D0 = np.asarray(dh1, dtype=float) * (1.0 - m / 2.0)
     if first_only:
         D0 = np.zeros_like(D0)
@@ -185,6 +195,7 @@ def integral(p, f, epsrel=1e-13):
 
 def x_continuum(p):
     """Conversion of the continuum limit, 1 - exp(-int r dh/u), and the exponent."""
+    check_slope(p["m"])
     ln_c = -integral(p, lambda h: rate(p, h)) / p["u"]
     return -math.expm1(ln_c), ln_c
 
@@ -221,6 +232,7 @@ def cascade(p, s=1, reading="A", plug=False, exchange_on="bubble", cloud_exp=1.0
         ``x``, ``ln_c``, ``n`` (compartments), ``n_dense`` (ending at or below L_mf), ``ntu`` (sum K/u),
         ``k_ratio`` (K/(11 delta) over untruncated compartments, max and min), and the arrays when kept.
     """
+    check_slope(p["m"])
     D0 = np.atleast_1d(np.asarray(p["D0"], dtype=float))
     Ltop = np.broadcast_to(p["Ltop"], D0.shape)
     shape = D0.shape
@@ -407,6 +419,7 @@ class ContinuumBed:
 
     # codehealth: allow params -- bed state, cells, u_e and four defect switches of this route
     def __init__(self, p, n, ue_rel=0.0, exchange_scale=1.0, exchange_asym=1.0, tvd=False, freeze_first=False):
+        check_slope(p["m"])
         self.p, self.tvd = p, tvd
         self.ue = ue_rel * p["umf"]
         self.vb, self.ve = p["u"] - self.ue, self.ue
@@ -547,6 +560,7 @@ def x_ue_bvp(p, ue_rel, tol=1e-9, exchange_scale=1.0, nodes=400):
     float
         Conversion; raises unless the solver reports status 0.
     """
+    check_slope(p["m"])
     ue = ue_rel * p["umf"]
     vb, k = p["u"] - ue, p["k"]
     Ltop = p["Ltop"]
