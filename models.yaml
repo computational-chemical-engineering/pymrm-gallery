@@ -5169,11 +5169,11 @@ models:
     slug: barkelew-runaway-diagram
     title: "Barkelew's runaway diagram"
     description: >
-      The 1959 chart that collapses the runaway boundary of a cooled tubular
-      reactor onto two dimensionless groups - rebuilt from the paper that
-      reprints it, with the envelope computed instead of drawn, and the collapse
-      tested over a range six times wider than the four curves that fitted on
-      Barkelew's sheet.
+      Barkelew's 1959 chart puts the runaway boundary of a cooled tubular
+      reactor on two dimensionless groups. The page rebuilds it from a paper
+      that reprints it, computes the critical point on each curve, and compares
+      the critical inlet partial pressure of the reactant with a criterion that
+      keeps the Arrhenius law.
     section: D
     status: published
     tier: T0
@@ -5196,28 +5196,29 @@ models:
         numerical property of his critical locus (tau_m = 1.275 at the tangency,
         for all S) and applies their own first criterion in his notation
         (tau_m = 1). Barkelew's own paper is pre-DOI, is not on disk and was NOT
-        consulted. The definition of his dimensionless temperature is a
-        reconstruction, labelled as such on the page: the reduced system, the
-        reference temperature and the fact that the exponent is tau itself are
-        forced by printed sentences, but the temperature at which the exponent is
-        linearised is a modelling choice the paper never states. Verified on a
+        consulted. The definition of his dimensionless temperature is not written
+        out in Section 5; it is printed in Froment (1967, Ind. Engng Chem. 59(2) 18,
+        p. 19), reference 3 of the paper, tau = (E/RT_s^2)(T - T_s) with T_s the
+        coolant temperature. Also read: Froment, De Wilde and Bischoff (2011, p. 513
+        and 514) and Morbidelli and Varma (1982). Section 5 verified on a
         600 dpi render of journal pages 1504 and 1511-1513.
     predicts: [runaway boundary, hot spot temperature, critical inlet partial pressure]
     pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton]
     data: {tier: 6, method: table, status: complete}
     note: >
-      Tier 6: neither paper contains experimental data. No figure was digitised
+      Tier 6: Van Welsenaere and Froment's paper contains no experimental data
+      (Barkelew's was not read). No figure was digitised
       into the committed data - the only values in the CSVs from Figs. 9 and 10
       are labels printed inside them. The tangency hot spot, at a step size
       Richardson-extrapolated to zero, matches their stated 1.275 to 1.575 % over
-      the four S-curves Barkelew drew and 3.512 % over S = 3 to 200; Barkelew's
+      the four S-curves of their Fig. 9 and 3.512 % over S = 3 to 200; Barkelew's
       critical inlet pressure matches the criterion-1 back-integration to 1.767 %
       mean over 600-700 K, and that disagreement factorises exactly into a
       rate-law part (-5.05 to -7.70 %) and a criterion part (+2.82 to +12.73 %)
       with opposite signs that partly cancel. The page prints a deliberate-break
       table, a table of what each check is blind to, and one row printed because
-      it cannot fail. Four Fig. 10 blow-up positions were measured to
-      discriminate the one unforced step of the reconstruction; they are
+      it cannot fail. Four Fig. 10 blow-up positions were measured as
+      an independent test of the linearisation temperature; they are
       quarantined on the page and awaiting maintainer review, and nothing depends
       on them.
     page: pages/D2.1-barkelew-runaway-diagram/

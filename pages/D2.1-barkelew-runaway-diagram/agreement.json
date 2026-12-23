@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -57,6 +57,13 @@
       "kind": "value",
       "value": 0.058624473579032,
       "rtol": 0.0001
+    },
+    "ns_change_tau1275_max_pct": {
+      "kind": "value",
+      "value": 1.1139804186556468,
+      "rtol": 0.0001,
+      "unit": "%",
+      "note": "critical N/S read at tau_m = 1.275 against the tangency, 25 values of S, 3 to 200"
     },
     "gap_right_S4_pct": {
       "kind": "value",
@@ -447,9 +454,43 @@
       "kind": "value",
       "value": 2.2413869505667927,
       "rtol": 0.0001
+    },
+    "order_half_vs_first_ns_S4_pct": {
+      "kind": "value",
+      "value": 36.518565838577935,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "order_half_vs_first_ns_S32_pct": {
+      "kind": "value",
+      "value": 8.456192976619592,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "order_two_vs_first_ns_S4_pct": {
+      "kind": "value",
+      "value": -39.0919243979467,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "arrhenius_vs_exp_ns_S4_pct": {
+      "kind": "value",
+      "value": -14.468278396537249,
+      "rtol": 0.0001,
+      "unit": "%",
+      "note": "critical N/S at S = 4 with gamma = a/T_w at 625 K against the exponential law"
     }
   },
   "quoted": {
+    "barkelew_vs_vwf_worst_dev_pct": [
+      "4.1"
+    ],
+    "rate_law_alone_dev_pct_600K": [
+      "-5.05"
+    ],
+    "rate_law_alone_dev_pct_700K": [
+      "-7.70"
+    ],
     "zeta_peak_S4": [
       "0.5"
     ],
@@ -476,6 +517,9 @@
     ],
     "tau_m_drop_S4_S32": [
       "0.06"
+    ],
+    "ns_change_tau1275_max_pct": [
+      "1.1"
     ],
     "gap_right_S4_pct": [
       "24"
@@ -512,6 +556,18 @@
     ],
     "square_dropped_pct": [
       "99.8"
+    ],
+    "order_half_vs_first_ns_S4_pct": [
+      "37"
+    ],
+    "order_half_vs_first_ns_S32_pct": [
+      "8.5"
+    ],
+    "order_two_vs_first_ns_S4_pct": [
+      "-39"
+    ],
+    "arrhenius_vs_exp_ns_S4_pct": [
+      "-14"
     ]
   },
   "breaks": {
@@ -541,6 +597,9 @@
     ],
     "richardson_pair_gap_pct": [
       "second Richardson pair (0.02, 0.01) instead of (0.005, 0.0025)"
+    ],
+    "ns_change_tau1275_max_pct": [
+      "one hot spot tau_m = 1.3 instead of 1.275 for every S"
     ],
     "tau_m_tangency_mad_pct_wide": [
       "the stated 1.275 read as 1.257"
@@ -710,6 +769,18 @@
     ],
     "order_abscissa_factor_S4": [
       "exponent 1.1 tau instead of tau"
+    ],
+    "order_half_vs_first_ns_S4_pct": [
+      "exponent 1.1 tau instead of tau"
+    ],
+    "order_half_vs_first_ns_S32_pct": [
+      "exponent 1.1 tau instead of tau"
+    ],
+    "order_two_vs_first_ns_S4_pct": [
+      "exponent 1.1 tau instead of tau"
+    ],
+    "arrhenius_vs_exp_ns_S4_pct": [
+      "gamma taken at T_w = 700 K instead of 625 K"
     ]
   },
   "rows_missing_only": [

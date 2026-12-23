@@ -30,7 +30,7 @@ Tube
     The dimensional tube as a pymrm model, true or exponential rate law.
 profile_ivp, blowup_z, linearisations
     The dimensional tube marched as an initial-value problem (in ``z``, or in
-    the phase plane), and the rate-law linearisations the printed text permits.
+    the phase plane), and the linearisations of the rate law that the page compares.
 """
 
 from __future__ import annotations
@@ -635,12 +635,13 @@ def blowup_z(case, Tw, k_wall, slope, p0, length=1.0, T_stop=800.0, rtol=1e-10,
 
 
 def linearisations(case, Tw):
-    """The linearisations of ``ln k`` that every printed sentence permits.
+    """The linearisations of ``ln k`` that the page compares on Fig. 10.
 
     Each is ``ln k(T) ~ ln k(T_r) + (T - T_r) a / T_r^2`` written as
     ``k_w,eff e^tau`` with ``tau = a (T - T_w) / D``: all vanish at the wall and
-    are linear in ``T - T_w``; only ``D`` differs. The last one drops the square
-    and is a defect, not a permitted reading.
+    are linear in ``T - T_w``; only ``D`` differs. The tangent at the wall is the
+    definition printed in Froment (1967, p. 19); Section 5 alone also leaves room
+    for the next two. The last one drops the square and is a defect.
 
     Returns
     -------
