@@ -20,6 +20,11 @@
       "value": 0.2847713181181325,
       "rtol": 0.0001
     },
+    "gamma_e_zero_u0": {
+      "kind": "value",
+      "value": 55.865313387537384,
+      "rtol": 1e-06
+    },
     "ceiling_conversion_db37": {
       "kind": "value",
       "value": 0.9913283060764155,
@@ -58,11 +63,28 @@
       "value": 6,
       "note": "of the 6 bubble sizes in the table"
     },
+    "limit_passed_Km_gb001": {
+      "kind": "value",
+      "value": 372.48486995216894,
+      "rtol": 1e-06,
+      "note": "find_roots; gamma_b = 0.001"
+    },
+    "limit_passed_Km_gb01": {
+      "kind": "value",
+      "value": 109.20466081785172,
+      "rtol": 1e-06,
+      "note": "find_roots; gamma_b = 0.01"
+    },
     "ceiling_u0_spread": {
       "kind": "bound",
-      "value": 3.7415172783438725e-16,
+      "value": 1.8707586391719365e-16,
       "max": 1e-14,
       "basis": "identity"
+    },
+    "ceiling_conversion_db70_Lm68": {
+      "kind": "value",
+      "value": 0.9654022716104591,
+      "rtol": 1e-06
     },
     "extension_min_change": {
       "kind": "value",
@@ -115,6 +137,22 @@
       "kind": "value",
       "value": 0.08210392586193138,
       "rtol": 0.0001
+    },
+    "extension_db50_change_Km1": {
+      "kind": "value",
+      "value": 0.05630060097778666,
+      "rtol": 1e-06
+    },
+    "extension_db50_change_Km8": {
+      "kind": "value",
+      "value": -0.019982791389561272,
+      "rtol": 1e-06
+    },
+    "distributed_passes_limit_Km": {
+      "kind": "value",
+      "value": 194.760917986803,
+      "rtol": 1e-06,
+      "note": "exact eigenmode route, overall balance, gamma_b = 0"
     },
     "exact_route_condition": {
       "kind": "bound",
@@ -198,7 +236,7 @@
       "max": 1e-14,
       "basis": "identity"
     },
-    "eq57_optimism": {
+    "eq49_excess_over_eq57": {
       "kind": "value",
       "value": 0.18918918918918948,
       "rtol": 1e-06
@@ -213,7 +251,7 @@
       "kind": "value",
       "value": -8.106057031096332e-06,
       "rtol": 0.001,
-      "note": "signed gap of the retired zero-gradient construction"
+      "note": "signed gap with zero-gradient outlets"
     },
     "extension_order_worst_dev": {
       "kind": "bound",
@@ -274,6 +312,27 @@
     "ceiling_conversion_db37": [
       "99.1 %",
       "99.13 %"
+    ],
+    "limit_passed_Km_gb001": [
+      "372"
+    ],
+    "limit_passed_Km_gb01": [
+      "109"
+    ],
+    "ceiling_conversion_db70_Lm68": [
+      "96.5 %"
+    ],
+    "distributed_passes_limit_Km": [
+      "195"
+    ],
+    "extension_db50_change_Km1": [
+      "5.6 %"
+    ],
+    "extension_db50_change_Km8": [
+      "-2.0 %"
+    ],
+    "gamma_e_zero_u0": [
+      "56"
     ],
     "equivalent_db_Km2": [
       "4.20"
@@ -350,6 +409,39 @@
       "c_kbc_diff 5.85 -> 5.58 (coef)",
       "c_ubr 0.711 -> 0.171 (coef)"
     ],
+    "ceiling_conversion_db70_Lm68": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_ubr 0.711 -> 0.171 (coef)"
+    ],
+    "gamma_e_zero_u0": [
+      "c_ubr 0.711 -> 0.171 (coef)"
+    ],
+    "limit_passed_Km_gb001": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "limit_passed_Km_gb01": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "extension_db50_change_Km1": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "extension_db50_change_Km8": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "distributed_passes_limit_Km": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
     "backmix_crossing_db37": [
       "c_kbc_visc 4.5 -> 3.5 (coef)",
       "c_kbc_diff 5.85 -> 5.58 (coef)",
@@ -364,7 +456,7 @@
       "c_kbc_visc 4.5 -> 3.5 (coef)",
       "c_kbc_diff 5.85 -> 5.58 (coef)"
     ],
-    "eq57_optimism": [
+    "eq49_excess_over_eq57": [
       "gamma_e x 1.10, off eq. 15's closure (parameter set)"
     ],
     "cloud_wake_share_upflow": [

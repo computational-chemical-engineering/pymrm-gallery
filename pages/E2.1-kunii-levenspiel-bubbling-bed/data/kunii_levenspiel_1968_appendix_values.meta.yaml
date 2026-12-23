@@ -39,12 +39,10 @@ acquisition:
 
     Every value was read off a 600 dpi render of the printed page, not from the
     PDF text layer. The text layer of this scan is good by 1968 standards
-    (12.4k characters per page) but it still drops decimal points and mangles
-    every displayed equation - it renders appendix C's "13.2 K_m" as "1.32 K_m",
-    for instance, and equations 49, 50 and 56 come out as fragments. Nothing here
-    was transcribed mechanically.
+    (12.4k characters per page) but it mangles the displayed equations: equations
+    49, 50 and 56 come out as fragments. Nothing here was transcribed mechanically.
 
-    Two printed slips are recorded as printed rather than corrected:
+    The appendices contain three printed slips:
 
     (1) Appendix C prints u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2 cm/s. Four terms
     divided by five. The result 13.2 is the value used in every subsequent step
@@ -58,6 +56,10 @@ acquisition:
     Nu_apparent = 0.070 + 0.051 Re follows from 8.70, so 8.70 is what the authors
     used throughout; 8.70 corresponds to eps_mf = 0.447. The row is stored as
     printed and the page reports both.
+
+    (3) Appendix C prints K_r = 1.32 K_m/[(1 - 0.45)(34)] = 0.706 K_m. The result
+    needs 13.2, the value of u_0, so the decimal point is misplaced in the numerator.
+    The row Kr_per_Km holds the printed result, 0.706.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-07-30
   estimated_error: >
